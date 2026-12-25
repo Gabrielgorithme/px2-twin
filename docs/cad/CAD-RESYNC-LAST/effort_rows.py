@@ -54,7 +54,7 @@ def cam_row(rid, region, check, load, tag_note, fatigue=False, only=None):
     cases = [only] if only else ["shot", "neck" if load == "Tp_N" else "cable"]
     c = max(cases, key=lambda k: E["cam"][k]["MPa"][region] / E["cam"][k][load])
     a, b = E["cam"][c]["both_meshes"][region]
-    src = {"shot": "190 gr shot, string 646 / cable 1416 N", "neck": "string's dry-fire peak, string 2630 / cable 2170 N", "cable": "cable's dry-fire peak, cable 5050 N"}[c]
+    src = {"shot": "190 gr shot, string 646 / cable 1416 N", "neck": "string's first dry-fire peak, string 2630 / cable 2170 N", "cable": "cable's dry-fire peak, cable 5050 N"}[c]
     when = "bolt shots, 25 000 cycles: linear" if fatigue else ("shots 154 / 250 / 400 gr and dry fire: linear")
     return row(rid, CAMS, check + (", fatigue over 25 000 shots" if fatigue else ", yield"), load,
                {"kind": "json_point", "stress": [SRC, ["cam", c, "MPa", region]], "load": [SRC, ["cam", c, load]]}, SRC, f"cam.{c}.MPa.{region} / {load}",
@@ -72,7 +72,7 @@ def new_rows():
     pt = lambda p: {"kind": "json_point", "stress": [SRC, ["clamp", p]], "load": [SRC, ["clamp", "axle_N"]]}  # noqa: E731
     est = "simulated, estimate (elastic-plastic contact solve at axle 4750 N, two meshes, strain turned into elastic stress by hand)"
     out = [
-        cam_row("cam_post_neck", "post_neck", neck, "Tp_N", f"u 1.40 in a dry fire (string 2630 N); {pic}. The solved mark is 0.40 % strain (docs/dryfire/settle/parts_fe.json), of the kind Gabriel accepts on the cams. At the shot the same spot reads 17 % less per newton", only="neck"),
+        cam_row("cam_post_neck", "post_neck", neck, "Tp_N", f"u 1.65 in a dry fire (string 3100 N, docs/dryfire/swing; 1.40 at the first swing's 2630 N); {pic}. The solved mark is 0.50 % strain (docs/dryfire/count/cam_cycle.json, string 3130 N; 0.40 % at 2630 N), of the kind Gabriel accepts on the cams. At the shot the same spot reads 17 % less per newton", only="neck"),
         cam_row("cam_post_neck_fatigue", "post_neck", neck, "Tp_N", "the cam's worst spot over the shots: u 0.64 at the design case, margin 1.57 against the cams' 1.3. Taken from the string-peak solve, 20 % more per newton than the shot's own", True, "neck"),
         cam_row("cam_post_foot_cf", "post_foot", "string post, foot (z 0 to 0.6)", "Tp_N", "below the neck"),
         cam_row("cam_post_lug_cf", "post_lug", "string post, lug under the post (z under 0.28)", "Tp_N", "below the neck"),

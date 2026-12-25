@@ -128,6 +128,286 @@
    "u": 0.59,
    "along_the_bow_N": 76.0,
    "lug_bearing_MPa": 36.0
+  },
+  "draw 00": {
+   "push_N": 411.0,
+   "bending_MPa": 128.0,
+   "u": 0.46,
+   "along_the_bow_N": 76.0,
+   "lug_bearing_MPa": 36.0
+  },
+  "draw 01": {
+   "push_N": 505.0,
+   "bending_MPa": 426.0,
+   "u": 1.55,
+   "along_the_bow_N": 73.0,
+   "lug_bearing_MPa": 35.0
+  },
+  "draw 03": {
+   "push_N": 901.0,
+   "bending_MPa": 204.0,
+   "u": 0.74,
+   "along_the_bow_N": 82.0,
+   "lug_bearing_MPa": 39.0
+  },
+  "draw 04": {
+   "push_N": 961.0,
+   "bending_MPa": 214.0,
+   "u": 0.78,
+   "along_the_bow_N": 31.0,
+   "lug_bearing_MPa": 15.0
+  },
+  "draw 06": {
+   "push_N": 437.0,
+   "bending_MPa": 253.0,
+   "u": 0.92,
+   "along_the_bow_N": 77.0,
+   "lug_bearing_MPa": 36.0
+  },
+  "draw 08": {
+   "push_N": 289.0,
+   "bending_MPa": 193.0,
+   "u": 0.7,
+   "along_the_bow_N": 78.0,
+   "lug_bearing_MPa": 37.0
+  },
+  "draw 09": {
+   "push_N": 647.0,
+   "bending_MPa": 245.0,
+   "u": 0.89,
+   "along_the_bow_N": 109.0,
+   "lug_bearing_MPa": 52.0
+  },
+  "draw 10": {
+   "push_N": 281.0,
+   "bending_MPa": 208.0,
+   "u": 0.75,
+   "along_the_bow_N": 84.0,
+   "lug_bearing_MPa": 40.0
+  },
+  "draw 11": {
+   "push_N": 1447.0,
+   "bending_MPa": 280.0,
+   "u": 1.01,
+   "along_the_bow_N": 130.0,
+   "lug_bearing_MPa": 62.0
+  },
+  "draw 13": {
+   "push_N": 249.0,
+   "bending_MPa": 147.0,
+   "u": 0.53,
+   "along_the_bow_N": 35.0,
+   "lug_bearing_MPa": 16.0
+  },
+  "draw 14": {
+   "push_N": 1007.0,
+   "bending_MPa": 110.0,
+   "u": 0.4,
+   "along_the_bow_N": 83.0,
+   "lug_bearing_MPa": 39.0
+  },
+  "draw 15": {
+   "push_N": 575.0,
+   "bending_MPa": 169.0,
+   "u": 0.61,
+   "along_the_bow_N": 99.0,
+   "lug_bearing_MPa": 47.0
+  },
+  "draw 16": {
+   "push_N": 687.0,
+   "bending_MPa": 267.0,
+   "u": 0.97,
+   "along_the_bow_N": 106.0,
+   "lug_bearing_MPa": 50.0
+  },
+  "draw 17": {
+   "push_N": 432.0,
+   "bending_MPa": 128.0,
+   "u": 0.46,
+   "along_the_bow_N": 59.0,
+   "lug_bearing_MPa": 28.0
+  },
+  "draw 18": {
+   "push_N": 121.0,
+   "bending_MPa": 128.0,
+   "u": 0.46,
+   "along_the_bow_N": 36.0,
+   "lug_bearing_MPa": 17.0
+  },
+  "draw 07": {
+   "push_N": 286.0,
+   "bending_MPa": 54.0,
+   "u": 0.2,
+   "along_the_bow_N": 19.0,
+   "lug_bearing_MPa": 9.0
+  },
+  "draw 05": {
+   "push_N": 226.0,
+   "bending_MPa": 145.0,
+   "u": 0.53,
+   "along_the_bow_N": 24.0,
+   "lug_bearing_MPa": 11.0
+  },
+  "draw 12": {
+   "push_N": 314.0,
+   "bending_MPa": 118.0,
+   "u": 0.43,
+   "along_the_bow_N": 91.0,
+   "lug_bearing_MPa": 43.0
+  },
+  "draw 02": {
+   "push_N": 1509.0,
+   "bending_MPa": 239.0,
+   "u": 0.86,
+   "along_the_bow_N": 36.0,
+   "lug_bearing_MPa": 17.0
+  },
+  "draw 19": {
+   "push_N": 180.0,
+   "bending_MPa": 98.0,
+   "u": 0.35,
+   "along_the_bow_N": 13.0,
+   "lug_bearing_MPa": 6.0
+  },
+  "draw 20": {
+   "push_N": 275.0,
+   "bending_MPa": 175.0,
+   "u": 0.63,
+   "along_the_bow_N": 113.0,
+   "lug_bearing_MPa": 54.0
+  },
+  "draw 21": {
+   "push_N": 1024.0,
+   "bending_MPa": 147.0,
+   "u": 0.53,
+   "along_the_bow_N": 89.0,
+   "lug_bearing_MPa": 42.0
+  },
+  "draw 22": {
+   "push_N": 599.0,
+   "bending_MPa": 437.0,
+   "u": 1.58,
+   "along_the_bow_N": 168.0,
+   "lug_bearing_MPa": 80.0
+  },
+  "draw 23": {
+   "push_N": 594.0,
+   "bending_MPa": 264.0,
+   "u": 0.96,
+   "along_the_bow_N": 298.0,
+   "lug_bearing_MPa": 142.0
+  },
+  "draw 24": {
+   "push_N": 301.0,
+   "bending_MPa": 244.0,
+   "u": 0.89,
+   "along_the_bow_N": 60.0,
+   "lug_bearing_MPa": 28.0
+  },
+  "draw 25": {
+   "push_N": 962.0,
+   "bending_MPa": 169.0,
+   "u": 0.61,
+   "along_the_bow_N": 63.0,
+   "lug_bearing_MPa": 30.0
+  },
+  "draw 26": {
+   "push_N": 390.0,
+   "bending_MPa": 157.0,
+   "u": 0.57,
+   "along_the_bow_N": 41.0,
+   "lug_bearing_MPa": 20.0
+  },
+  "draw 27": {
+   "push_N": 1272.0,
+   "bending_MPa": 231.0,
+   "u": 0.84,
+   "along_the_bow_N": 111.0,
+   "lug_bearing_MPa": 53.0
+  },
+  "draw 28": {
+   "push_N": 757.0,
+   "bending_MPa": 298.0,
+   "u": 1.08,
+   "along_the_bow_N": 63.0,
+   "lug_bearing_MPa": 30.0
+  },
+  "draw 29": {
+   "push_N": 283.0,
+   "bending_MPa": 243.0,
+   "u": 0.88,
+   "along_the_bow_N": 31.0,
+   "lug_bearing_MPa": 15.0
+  },
+  "EA 272, loss 0.05": {
+   "push_N": 339.0,
+   "bending_MPa": 380.0,
+   "u": 1.38,
+   "along_the_bow_N": 111.0,
+   "lug_bearing_MPa": 53.0
+  },
+  "EA 272, loss 0.08": {
+   "push_N": 818.0,
+   "bending_MPa": 252.0,
+   "u": 0.91,
+   "along_the_bow_N": 62.0,
+   "lug_bearing_MPa": 29.0
+  },
+  "EA 340, loss 0.02": {
+   "push_N": 526.0,
+   "bending_MPa": 190.0,
+   "u": 0.69,
+   "along_the_bow_N": 78.0,
+   "lug_bearing_MPa": 37.0
+  },
+  "EA 340, loss 0.05": {
+   "push_N": 469.0,
+   "bending_MPa": 733.0,
+   "u": 2.65,
+   "along_the_bow_N": 129.0,
+   "lug_bearing_MPa": 62.0
+  },
+  "no air": {
+   "push_N": 592.0,
+   "bending_MPa": 236.0,
+   "u": 0.86,
+   "along_the_bow_N": 74.0,
+   "lug_bearing_MPa": 35.0
+  },
+  "loss 0.02": {
+   "push_N": 471.0,
+   "bending_MPa": 189.0,
+   "u": 0.69,
+   "along_the_bow_N": 114.0,
+   "lug_bearing_MPa": 54.0
+  },
+  "loss 0.08": {
+   "push_N": 914.0,
+   "bending_MPa": 230.0,
+   "u": 0.83,
+   "along_the_bow_N": 28.0,
+   "lug_bearing_MPa": 13.0
+  },
+  "nut +20 um": {
+   "push_N": 403.0,
+   "bending_MPa": 113.0,
+   "u": 0.41,
+   "along_the_bow_N": 39.0,
+   "lug_bearing_MPa": 19.0
+  },
+  "two sides, one limb 5 % softer": {
+   "push_N": 258.0,
+   "bending_MPa": 44.0,
+   "u": 0.16,
+   "along_the_bow_N": 28.0,
+   "lug_bearing_MPa": 13.0
+  },
+  "limb loss 0.05": {
+   "push_N": 292.0,
+   "bending_MPa": 172.0,
+   "u": 0.62,
+   "along_the_bow_N": 69.0,
+   "lug_bearing_MPa": 33.0
   }
  }
 }

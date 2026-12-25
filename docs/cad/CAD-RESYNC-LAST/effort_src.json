@@ -174,7 +174,7 @@
   },
   "dry_fire": {
    "Ts": 5050.0,
-   "Tp": 2630.0,
+   "Tp": 3100.0,
    "pin": 4750.0,
    "clamp": 3920.0
   }
@@ -182,8 +182,8 @@
  "table": {
   "cams": {
    "shot": 0.636,
-   "dry_fire": 1.396,
-   "from": "this file, cam (the saved cam's own solves)"
+   "dry_fire": 1.645,
+   "from": "this file, cam (the saved cam's own solves, linear in the load)"
   },
   "tensioner": {
    "shot": 0.5645,

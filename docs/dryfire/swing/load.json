@@ -65,7 +65,8 @@
  "guide_raises_the_peak_in": 10,
  "cut_short": {
   "draw 07": 30.6,
-  "draw 25": 58.9
+  "draw 25": 58.9,
+  "no air": 39.5
  },
  "others": {
   "cable": {
@@ -109,13 +110,18 @@
   "likely": 2584.4,
   "nut -20 um": 2895.8,
   "nut -10 um": 2725.5,
-  "nut +10 um": 3107.0
+  "nut +10 um": 3107.0,
+  "nut +20 um": 2906.9
  },
  "other_cords": {
   "EA 272, loss 0.05": 2992.3,
   "EA 272, loss 0.05, no contact": 3251.9,
   "EA 272, loss 0.08": 2466.5,
-  "EA 272, loss 0.08, no contact": 2636.5
+  "EA 272, loss 0.08, no contact": 2636.5,
+  "EA 340, loss 0.02": 2708.7,
+  "EA 340, loss 0.02, no contact": 3086.3,
+  "EA 340, loss 0.05": 2611.3,
+  "EA 340, loss 0.05, no contact": 2466.4
  },
  "guide_push_N": [
   121,
