@@ -52,6 +52,7 @@ Not re-run yet: `docs/twin/RANGES/runs.json`. The old one is in its `_archive/`,
 - 2026-12-25 Decided: stretch is a solved input in the RANGES study (170 +/- 25 kN), no longer a hand correction; why: the model has it now.
 
 ## Next steps
-1. When the coordinator writes that the PC is free, at most two heavy processes: `python -m docs.twin.RANGES.study` (17 runs, 3 were done and are cached, about an hour). It now saves after each run. Then replace the two hand sums above and add its pins, old against new.
+1. When the coordinator writes that the PC is free, at most two heavy processes: `python -m docs.twin.RANGES.study` (17 runs, about an hour; the draw curves of the first 3 are cached in `scratch/ranges/cache`, their rows are not saved). It now saves after each run. Then replace the two hand sums above and add its pins, old against new.
 2. Tests not run since the switch: `tests/test_twin_consistency.py`, `test_twin_api.py`, `test_latch_margin.py`, `test_twin_ranges.py`; `px2_twin/twin/test_build.py`, `test_timeline_gaps.py`, `test_toy_*_pack.py`; `sims/toy_dynamics/test_lever_model.py`; the slow part of `sims/shot_dynamics`; `web/3d/test_twin_honest.py` and `test_ranges.py` (browser, alone).
 3. For the coordinator: `run2/lock/0_rules_and_sources.md` rows 1 and 3 name 331 N as the low latched force; it is 323 N now.
+4. Run the study here, not on Winder: Winder's Python (`run2/coord/winder_py_requirements.txt`) has no pydantic or shapely.
