@@ -15,7 +15,7 @@ WHY = {
     "LimbClamp": ("bore end chamfer and slot 0.1 mm further from the axle (DRYFIRE-GAINS, 12-23); renewed values in the Effort rows", "next clamp solve"),
     "MirrorLimbClamp": ("bore end chamfer and slot 0.1 mm further from the axle (DRYFIRE-GAINS, 12-23); renewed values in the Effort rows", "next clamp solve"),
     "CableKnob": ("thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows", "CAD-RESYNC-MOUNT"),
-    "RearLimbHolder": ("inner corner enlarged 12-23 (DRYFIRE-GAINS); renewed value in the Effort rows", "next holder solve"),
+    "RearLimbHolder": ("inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)", "next holder solve"),
     "Sear": ("nose corner R1.5 and axle lugs R2.2 since 12-24 (SEAR-ROUNDS-CAD); renewed values in the Effort rows", "next latched sear solve"),
     "Tensioner": ("0.009 % volume change on 12-23, away from the slot", "CAD-RESYNC-MOUNT"),
     "TriggerLeft": ("safety pocket deepened 12-24 (SAFE-POCKET-CAD), away from the cheek", "next trigger solve"),
