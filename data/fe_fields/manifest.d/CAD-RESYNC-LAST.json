@@ -1,0 +1,487 @@
+{
+ "supersedes": [
+  {
+   "part": "LeftCam#1",
+   "load_case": "latched_E35_p2_sized",
+   "why": "solved on the cam of 12-13; replaced by the entry of the same phase below (CAD-RESYNC-LAST, 12-25)"
+  },
+  {
+   "part": "LeftCam#1",
+   "load_case": "shot_154gr_E35_p2_sized",
+   "why": "solved on the cam of 12-13; replaced by the entry of the same phase below (CAD-RESYNC-LAST, 12-25)"
+  },
+  {
+   "part": "LeftCam#1",
+   "load_case": "dry_fire_EA300_b_plastic",
+   "why": "solved on the cam of 12-13; replaced by the entry of the same phase below (CAD-RESYNC-LAST, 12-25)"
+  },
+  {
+   "part": "LimbClamp#1",
+   "load_case": "shot_peak_154gr_E40_c_assembly",
+   "why": "solved on the clamp of 12-17; replaced by the entry of the same phase below (CAD-RESYNC-LAST, 12-25)"
+  }
+ ],
+ "entries": [
+  {
+   "part": "LeftCam#1",
+   "mirror_parts": [
+    {
+     "part": "MirrorLeftCam#1",
+     "mirror_y": true,
+     "rotate_B": {
+      "R": [
+       [
+        0.999986853,
+        0.005127702,
+        3.8e-08
+       ],
+       [
+        -0.005127702,
+        0.999986853,
+        -9e-09
+       ],
+       [
+        -3.9e-08,
+        9e-09,
+        1.0
+       ]
+      ],
+      "about": [
+       -65.086542,
+       -84.962993,
+       23.317207
+      ],
+      "deg": 0.2938,
+      "fit": "FE-CAM's solve frame to the part's place in the CAD read data/cad_sync/pending/2026-12-25_resynclast.json (exact, not fitted)"
+     },
+     "translate_B": [
+      -0.214908,
+      -1.004797,
+      0.083063
+     ]
+    }
+   ],
+   "fe_key": "13207ee8caf13bc7",
+   "body": 0,
+   "load_case": "latched_E35_cf1",
+   "case_group": "latched",
+   "load": "simulated (latched, limb E 35, p2_sized of CAD-RESYNC-LAST): Tp 202 N on the string groove and post, Ts 580 N on the cable groove and boss; frictionless pin in the bore",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "source": "the saved cam, docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step (the saved part's shape, 6899.5 mm3); one density (u 0.15)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "Ts_N",
+    "ref_load_N": 579.6440144534906,
+    "ref_source": "simulated (latched, limb E 35, p2_sized of CAD-RESYNC-LAST)",
+    "ratio_check": {
+     "other_channel": "Tp_N",
+     "ref_ratio": 0.34803055451735293,
+     "tol": 0.15
+    },
+    "valid_u_max": 1.0,
+    "note": "linear elastic LeftCam (7075-T6); scales with Ts_N; ratio_check watches Tp/Ts drift"
+   },
+   "display_mesh": false,
+   "peak_to_nearest_vertex": true,
+   "rotate_B": {
+    "R": [
+     [
+      0.999986853,
+      -0.005127702,
+      3.8e-08
+     ],
+     [
+      0.005127702,
+      0.999986853,
+      9e-09
+     ],
+     [
+      -3.9e-08,
+      -9e-09,
+      1.0
+     ]
+    ],
+    "about": [
+     -65.086542,
+     84.962993,
+     23.317207
+    ],
+    "deg": 0.2938,
+    "fit": "FE-CAM's solve frame to the part's place in the CAD read data/cad_sync/pending/2026-12-25_resynclast.json (exact, not fitted)"
+   },
+   "translate_B": [
+    -0.214908,
+    0.904797,
+    0.083063
+   ]
+  },
+  {
+   "part": "LeftCam#1",
+   "mirror_parts": [
+    {
+     "part": "MirrorLeftCam#1",
+     "mirror_y": true,
+     "rotate_B": {
+      "R": [
+       [
+        0.999986853,
+        0.005127702,
+        3.8e-08
+       ],
+       [
+        -0.005127702,
+        0.999986853,
+        -9e-09
+       ],
+       [
+        -3.9e-08,
+        9e-09,
+        1.0
+       ]
+      ],
+      "about": [
+       -65.086542,
+       -84.962993,
+       23.317207
+      ],
+      "deg": 0.2938,
+      "fit": "FE-CAM's solve frame to the part's place in the CAD read data/cad_sync/pending/2026-12-25_resynclast.json (exact, not fitted)"
+     },
+     "translate_B": [
+      -0.214908,
+      -1.004797,
+      0.083063
+     ]
+    }
+   ],
+   "fe_key": "0f9f7402c2ac80a7",
+   "body": 0,
+   "load_case": "shot_190gr_E37_cf1",
+   "case_group": "shot_peak",
+   "load": "simulated (190 gr shot, limb E 37, DRYFIRE-PARTS set): Tp 646 N on the string groove and post, Ts 1416 N on the cable groove and boss; frictionless pin in the bore",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "source": "the saved cam, docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step (the saved part's shape, 6899.5 mm3); two densities, 171.8 / 170.8 MPa at the cable groove's foot",
+   "scaling": {
+    "mode": "linear",
+    "channel": "Ts_N",
+    "ref_load_N": 1415.75,
+    "ref_source": "simulated (190 gr shot, limb E 37, DRYFIRE-PARTS set)",
+    "ratio_check": {
+     "other_channel": "Tp_N",
+     "ref_ratio": 0.4561892989581494,
+     "tol": 0.15
+    },
+    "valid_u_max": 1.0,
+    "note": "linear elastic LeftCam (7075-T6); scales with Ts_N; ratio_check watches Tp/Ts drift"
+   },
+   "display_mesh": false,
+   "peak_to_nearest_vertex": true,
+   "rotate_B": {
+    "R": [
+     [
+      0.999986853,
+      -0.005127702,
+      3.8e-08
+     ],
+     [
+      0.005127702,
+      0.999986853,
+      9e-09
+     ],
+     [
+      -3.9e-08,
+      -9e-09,
+      1.0
+     ]
+    ],
+    "about": [
+     -65.086542,
+     84.962993,
+     23.317207
+    ],
+    "deg": 0.2938,
+    "fit": "FE-CAM's solve frame to the part's place in the CAD read data/cad_sync/pending/2026-12-25_resynclast.json (exact, not fitted)"
+   },
+   "translate_B": [
+    -0.214908,
+    0.904797,
+    0.083063
+   ]
+  },
+  {
+   "part": "LeftCam#1",
+   "mirror_parts": [
+    {
+     "part": "MirrorLeftCam#1",
+     "mirror_y": true,
+     "rotate_B": {
+      "R": [
+       [
+        0.999986853,
+        0.005127702,
+        3.8e-08
+       ],
+       [
+        -0.005127702,
+        0.999986853,
+        -9e-09
+       ],
+       [
+        -3.9e-08,
+        9e-09,
+        1.0
+       ]
+      ],
+      "about": [
+       -65.086542,
+       -84.962993,
+       23.317207
+      ],
+      "deg": 0.2938,
+      "fit": "FE-CAM's solve frame to the part's place in the CAD read data/cad_sync/pending/2026-12-25_resynclast.json (exact, not fitted)"
+     },
+     "translate_B": [
+      -0.214908,
+      -1.004797,
+      0.083063
+     ]
+    }
+   ],
+   "fe_key": "fab6fd4091825c74",
+   "body": 0,
+   "load_case": "dry_fire_5050N_cf1",
+   "case_group": "dry_fire",
+   "load": "simulated (DRYFIRE-SETTLE, the instant the cable peaks): Tp 150 N on the string groove and post, Ts 5050 N on the cable groove and boss; frictionless pin in the bore",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "source": "the saved cam, docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step (the saved part's shape, 6899.5 mm3); two densities, 600.8 / 598.0 MPa at the cable groove's foot",
+   "scaling": {
+    "mode": "none",
+    "channel": "Ts_N",
+    "ref_load_N": 5050.0,
+    "ref_source": "simulated (DRYFIRE-SETTLE, the instant the cable peaks)",
+    "note": "elastic solve, shown at its own load: over 460 MPa it says the spot yields, not how high the stress goes. The string post's neck peaks earlier, at string 2630 N (642 MPa elastic, u 1.40): row cam_post_neck, not in this picture"
+   },
+   "display_mesh": false,
+   "peak_to_nearest_vertex": true,
+   "rotate_B": {
+    "R": [
+     [
+      0.999986853,
+      -0.005127702,
+      3.8e-08
+     ],
+     [
+      0.005127702,
+      0.999986853,
+      9e-09
+     ],
+     [
+      -3.9e-08,
+      -9e-09,
+      1.0
+     ]
+    ],
+    "about": [
+     -65.086542,
+     84.962993,
+     23.317207
+    ],
+    "deg": 0.2938,
+    "fit": "FE-CAM's solve frame to the part's place in the CAD read data/cad_sync/pending/2026-12-25_resynclast.json (exact, not fitted)"
+   },
+   "translate_B": [
+    -0.214908,
+    0.904797,
+    0.083063
+   ]
+  },
+  {
+   "part": "LimbClamp#1",
+   "rotate_B": {
+    "R": [
+     [
+      0.999965241,
+      0.008337627,
+      3.8e-08
+     ],
+     [
+      -0.008337627,
+      0.999965241,
+      -1.4e-08
+     ],
+     [
+      -3.8e-08,
+      1.4e-08,
+      1.0
+     ]
+    ],
+    "about": [
+     -55.843998,
+     76.323712,
+     44.917223
+    ],
+    "deg": 0.4777,
+    "fit": "the solve's part frame to the part's place in the CAD read data/cad_sync/pending/2026-12-25_resynclast.json (exact, not fitted)"
+   },
+   "translate_B": [
+    -0.287259,
+    0.828032,
+    0.083067
+   ],
+   "mirror_parts": [
+    {
+     "part": "MirrorLimbClamp#1",
+     "mirror_y": true,
+     "rotate_B": {
+      "R": [
+       [
+        0.999965241,
+        -0.008337627,
+        3.8e-08
+       ],
+       [
+        0.008337627,
+        0.999965241,
+        1.4e-08
+       ],
+       [
+        -3.8e-08,
+        -1.4e-08,
+        1.0
+       ]
+      ],
+      "about": [
+       -55.843998,
+       -76.323712,
+       44.917223
+      ],
+      "deg": 0.4777,
+      "fit": "the solve's part frame to the part's place in the CAD read data/cad_sync/pending/2026-12-25_resynclast.json (exact, not fitted)"
+     },
+     "translate_B": [
+      -0.287259,
+      -0.928032,
+      0.083067
+     ]
+    },
+    {
+     "part": "LimbClamp_Lower#1",
+     "mirror_y": true,
+     "rotate_B": {
+      "R": [
+       [
+        0.999965241,
+        -0.008337627,
+        3.436e-06
+       ],
+       [
+        -0.008337627,
+        -0.999965241,
+        -1.5e-08
+       ],
+       [
+        3.436e-06,
+        -1.4e-08,
+        -1.0
+       ]
+      ],
+      "about": [
+       -55.843998,
+       -76.323712,
+       44.917223
+      ],
+      "deg": 180.0,
+      "fit": "the solve's part frame to the part's place in the CAD read data/cad_sync/pending/2026-12-25_resynclast.json (exact, not fitted)"
+     },
+     "translate_B": [
+      -0.287189,
+      153.475456,
+      -43.11694
+     ]
+    },
+    {
+     "part": "MirrorLimbClamp1_Lower#1",
+     "mirror_y": false,
+     "rotate_B": {
+      "R": [
+       [
+        0.999965241,
+        0.008337627,
+        3.436e-06
+       ],
+       [
+        0.008337627,
+        -0.999965241,
+        1.5e-08
+       ],
+       [
+        3.436e-06,
+        1.4e-08,
+        -1.0
+       ]
+      ],
+      "about": [
+       -55.843998,
+       76.323712,
+       44.917223
+      ],
+      "deg": 180.0,
+      "fit": "the solve's part frame to the part's place in the CAD read data/cad_sync/pending/2026-12-25_resynclast.json (exact, not fitted)"
+     },
+     "translate_B": [
+      -0.277139,
+      -153.674946,
+      -43.11694
+     ]
+    }
+   ],
+   "fe_key": "fd45c2e34c25c8b8",
+   "body": 0,
+   "load_case": "shot_190gr_E37_axle2020",
+   "case_group": "shot_peak",
+   "load": "axle 2020 N (1010 N per clamp), the design shot's (SHOT-CORD), the 6.00 axle in contact in the 6.05 bore; limb loads in balance",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "source": "today's clamp and cap as one body, DRYFIRE-SETTLE's model at the shot load (docs/cad/CAD-RESYNC-LAST/clamp_shot.py), elastic-plastic, one density",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 2020.0,
+    "note": "contact solve, shown at its own load only. Highest outside the two spots not judged: 226 MPa on the slot face over the bore (u 0.49)"
+   },
+   "not_converged": [
+    {
+     "where": "blind end of the bore, where the axle's end presses",
+     "at_B": [
+      -67.4,
+      83.0,
+      35.45
+     ],
+     "radius_mm": 1.8,
+     "values_MPa": [
+      575.0
+     ],
+     "note": "contact pressure: permanent strain 1.2 % at a node, all in compression, none in tension (clamp_shot.json); judged by strain in docs/dryfire/clamp_bore, not by this colour"
+    },
+    {
+     "where": "the solve's own hold at the cap's outer corner (not a real load)",
+     "at_B": [
+      -74.569,
+      85.59,
+      27.917
+     ],
+     "radius_mm": 2.0,
+     "values_MPa": [
+      604.0
+     ],
+     "note": "a 0.9 mm ball is kept from moving along z there so the clamp cannot drift; it carries 52 N and bends the metal around it, nothing on the crossbow does"
+    }
+   ],
+   "display_mesh": false,
+   "peak_to_nearest_vertex": true
+  }
+ ]
+}

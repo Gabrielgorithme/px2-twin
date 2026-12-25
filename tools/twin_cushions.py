@@ -1,7 +1,7 @@
 """TWIN-COCK: the iglidur cushions (oblong sliders) as their own rigid parts in a twin part map.
 
-    python -m tools.twin_cushions --mesh px2_2026-12-22           # write into the map (build: the map's own preset)
-    python -m tools.twin_cushions --mesh px2_2026-12-22 --check   # exit 1 if the map differs
+    python -m tools.twin_cushions --mesh px2_2026-12-25           # write into the map (build: the map's own preset)
+    python -m tools.twin_cushions --mesh px2_2026-12-25 --check   # exit 1 if the map differs
 
 CUSHIONS-BACK: ``tools/twin_partmap.py`` calls :func:`patch` for every map of a twin build, so ``cad_sync`` and a map
 made by hand both carry the three parts; this command is only needed for a map written before that. The sets of 12-20

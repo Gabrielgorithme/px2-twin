@@ -56,6 +56,7 @@ def turn_back_margin(design, cad, edit: Callable[[dict[str, Any]], None] | None 
 # latch_contact's own closer pin and bushing come from the 2026-11-29 STEP, whose carriage stood 2.28 deg tilted, and they are
 # used on a level carriage: the pin is 0.49 mm from the drawn one (0.43 mm forward, 0.22 mm low) and the bushing is an old one.
 CLOSER_DOWEL, CLOSER_BUSH, MIDARM = "3x7.5 Dowel#1", "2x1 Oblong Slider Trimmed#1", "PlateMidarmV2#1"
+CLOSER_BUSH_M = "Mirror2x1 Oblong Slider Trimmed#1"      # its mirror on the other plate, a file of its own
 REAR_DOWEL, FRONT_DOWEL = "5x33 Dowel#1", "3x33 Dowel#1"
 Y_BUSH = 3.0                 # the bushing's collar, the only part of it as wide as the nut reaches (nut |y| <= 3.31)
 Y_MIDARM = (0.6, 1.5, 2.4)   # the midarm's thin eye, inside the nut's width
@@ -90,7 +91,10 @@ def drawn_closer(design, mesh_set: str | None = None) -> dict[str, Any]:
     a = math.atan2(cg.zF - cg.zR, cg.dx) - math.atan2(f[1] - r[1], f[0] - r[0])
     dx, dz = c - r
     pin = (dx * math.cos(a) - dz * math.sin(a), dx * math.sin(a) + dz * math.cos(a))
-    return {"pin_C": pin, "bush_C": _place(CC._cut_y(CC._mesh(sc, CLOSER_BUSH), Y_BUSH), c, (0.0, 0.0), BUSH_TURN_DEG)}
+    cut, other = CC._cut_y(CC._mesh(sc, CLOSER_BUSH), Y_BUSH), CC._cut_y(CC._mesh(sc, CLOSER_BUSH_M), -Y_BUSH)
+    if cut.hausdorff_distance(other) > CC.TOL_MM:
+        raise RuntimeError("the two closer bushings do not have the same outline: solve each side")
+    return {"pin_C": pin, "bush_C": _place(cut, c, (0.0, 0.0), BUSH_TURN_DEG)}
 
 
 def put_drawn_closer(cfg: dict[str, Any], closer: dict[str, Any]) -> None:

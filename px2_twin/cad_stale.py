@@ -28,6 +28,10 @@ Such a row must be current whatever else it says: an ``unknown`` source (no CAD 
 one, fails it even when the row is ``pinned`` or ``superseded_by``. These rows are listed under GOVERNING and count in
 the exit code. A governing loader calls ``require_current(path, governing=True)``, which ignores ``allow_stale`` and
 ``PX2_ALLOW_STALE_GEOM``. ``merge_problems(changed_paths)`` is the orchestrator's merge check (see its docstring).
+
+Effort rows (CAD-RESYNC-LAST): every active typed row of ``px2_twin/effort/rows.json`` and ``rows_hand.json`` names in
+``px2_twin/effort/geometry.json`` the CAD file(s) and SHA-256 its stress stands on. A row whose file differs, or that
+names none, is listed under EFFORT ROWS and counts in the exit code.
 """
 from __future__ import annotations
 
@@ -42,6 +46,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 MANIFEST = REPO / "data" / "cad_sync" / "derived.json"
 PENDING_DIR = REPO / "data" / "cad_sync" / "pending"
+EFFORT = REPO / "px2_twin" / "effort"
 ENV_ALLOW = "PX2_ALLOW_STALE_GEOM"
 ENV_CAD = "PX2_ONEDRIVE"
 DEFAULT_CAD = Path(r"C:\Users\gabri\OneDrive\PX2")
@@ -145,7 +150,29 @@ def open_pending(pending_dir: Path = PENDING_DIR) -> list[dict]:
     return out
 
 
-def stale_report(cad: str | Path | None = None, manifest: Path = MANIFEST, pending_dir: Path = PENDING_DIR) -> dict:
+def effort_stale(h: "_Hasher", folder: Path = EFFORT) -> list[dict]:
+    """The active typed Effort rows whose part was saved since (or that name no part file): id, basis, files behind."""
+    geom = json.loads((folder / "geometry.json").read_text(encoding="utf-8"))["rows"]
+    out = []
+    for f in ("rows.json", "rows_hand.json"):
+        for r in json.loads((folder / f).read_text(encoding="utf-8"))["rows"]:
+            if not r.get("active", True) or r["derive"]["kind"] == "identity":
+                continue
+            g = geom.get(r["id"])
+            if g is None:
+                out.append({"row": r["id"], "basis": "", "behind": [{"cad": ", ".join(r["cad_products"]), "state": "unknown",
+                                                                      "why": "no entry in px2_twin/effort/geometry.json"}]})
+                continue
+            bad = [s for s in (source_state(p, h) for p in g["parts"]) if s["state"] != "current"]
+            if bad:
+                out.append({"row": r["id"], "basis": g["basis"], "behind": bad})
+    return out
+
+
+def stale_report(cad: str | Path | None = None, manifest: Path = MANIFEST, pending_dir: Path = PENDING_DIR,
+                 effort: Path | None = None) -> dict:
+    """``effort``: the folder of the Effort tables; by default the repo's, with the repo's own manifest only (a test's
+    temporary CAD folder and manifest have no Effort rows)."""
     root = cad_dir(cad)
     if not root.is_dir():
         raise NoCadFolder(f"CAD folder not found: {root}. Set {ENV_CAD} to Gabriel's PX2 CAD folder or pass --cad.")
@@ -156,13 +183,15 @@ def stale_report(cad: str | Path | None = None, manifest: Path = MANIFEST, pendi
     live_stale = [r for r in rows if r["kind"] == "live" and r["state"] != "current"]
     gov = [r for r in rows if r["governing"] and r["state"] != "current"]
     frozen = frozen_changed(h)
+    folder = effort or (EFFORT if Path(manifest) == MANIFEST else None)
+    eff = effort_stale(h, folder) if folder else []
     return {"cad_folder": str(root), "checked": _dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
             "n_rows": len(rows), "stale": live_stale, "governing_stale": gov,
             "current": [r["derived"] for r in rows if r["kind"] == "live" and r["state"] == "current"],
             "pinned": [r for r in rows if r["kind"] == "pinned"],
             "superseded": [r for r in rows if r["kind"] == "superseded"],
-            "pending_refusals": pend, "frozen_changed": frozen,
-            "ok": not live_stale and not pend and not gov and not [f for f in frozen if f["state"] == "changed"]}
+            "pending_refusals": pend, "frozen_changed": frozen, "effort_stale": eff,
+            "ok": not live_stale and not eff and not pend and not gov and not [f for f in frozen if f["state"] == "changed"]}
 
 
 def frozen_changed(h: "_Hasher", frozen: dict | None = None) -> list[dict]:
@@ -199,8 +228,10 @@ def for_parts(rep: dict, parts: list[str]) -> dict:
             pend.append(dict(d, refused=hit))
     gov = [dict(r, behind=[b for b in r["behind"] if _part_of(b["cad"]) in want])
            for r in rep.get("governing_stale", []) if any(_part_of(b["cad"]) in want for b in r["behind"])]
+    eff = [dict(r, behind=[b for b in r["behind"] if _part_of(b["cad"]) in want])
+           for r in rep.get("effort_stale", []) if any(_part_of(b["cad"]) in want for b in r["behind"])]
     return dict(rep, parts=sorted(parts, key=str.lower), stale=stale, pending_refusals=pend, governing_stale=gov,
-                ok=not stale and not pend and not gov)
+                effort_stale=eff, ok=not stale and not pend and not gov and not eff)
 
 
 def _row_for(path: str | Path, man: dict) -> dict | None:
@@ -336,6 +367,11 @@ def _print(rep: dict) -> None:
             print(f"- {r['derived']}  (read {r['read_on']} by {r['task']}), governing: {', '.join(r['governing'][:4])}")
             for b in r["behind"][:4]:
                 print(f"    {b['cad']}: {b['state']}" + (f" ({b['why']})" if b.get("why") else ""))
+    if rep.get("effort_stale"):
+        print(f"\nEFFORT ROWS ({len(rep['effort_stale'])}): the part was saved since the row was solved. Re-solve it, or record "
+              "the new hash in px2_twin/effort/geometry.json with why the edit does not reach the row:")
+        for r in rep["effort_stale"]:
+            print(f"- {r['row']}: " + "; ".join(f"{b['cad']} {b['state']}" + (f" ({b['why']})" if b.get("why") else "") for b in r["behind"]))
     if rep["pending_refusals"]:
         print(f"\nPENDING RESYNC ({len(rep['pending_refusals'])} committed cad_sync refusal(s), parts not accepted yet):")
         for p in rep["pending_refusals"]:

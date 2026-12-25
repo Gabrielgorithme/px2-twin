@@ -601,7 +601,7 @@ class CycleModel:
         self.cad = cad
         from px2_twin.sims.draw_force.sim import limb_frame_cad  # noqa: PLC0415
 
-        # LIMB-TWIN: the limb frame draw_force solves (TipGrip on root_model 'crown_tpu': axle (10, 7.76) from the
+        # LIMB-TWIN: the limb frame draw_force solves (TipGrip on root_model 'crown_tpu': axle (10, 7.86) from the
         # s 212 end); the snapshot's limb otherwise
         self.limb_frame = limb_frame_cad(design, cad).limb
         self.preset_name = preset_name or design.name

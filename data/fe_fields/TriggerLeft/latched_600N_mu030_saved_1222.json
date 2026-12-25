@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "TriggerLeft#1",
- "mesh_set": "px2_2026-12-22",
- "glb_sha256": "29dff5330ca78ba62b8d6fe0c6b233029310a94ffdd8c38b15d881003982330d",
- "n_vertices": 2549,
+ "mesh_set": "px2_2026-12-25",
+ "glb_sha256": "09cc22dace49c99666a6691bc1e2c4c407fefeccc57cc2dc39481a81479b122e",
+ "n_vertices": 2511,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "91f9b710e04225fe9daf2217f6149e8a555b827f21503685d8fc81f90cd82b45",
+ "vertices_sha256": "e8f32a7a163b6979bb59fdcb88cee1bfb39b9a3e6069833bafff4517e9b719ac",
  "load_case": "latched_600N_mu030_saved_1222",
  "case_group": "latched",
  "load_applied": "latched at the 600 N string, mu 0.30: roller push N_st 420.4 N on the block's R4 face, balanced by the finger pull in the groove; pivot pin held at |y| >= 5.5 mm, block bonded to its pocket at three patches",
@@ -42,12 +42,12 @@
    "radius_mm": 0.6,
    "reason": "The block is bonded to its pocket at patches that end here: a corner of the model, not of the part.",
    "vertices": [
-    1409,
-    1651,
-    1653,
-    1657,
-    1695,
-    1696
+    1423,
+    1721,
+    1723,
+    1727,
+    1765,
+    1766
    ]
   }
  ],
@@ -101,7 +101,7 @@
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": true,
   "n_matching_points": 24,
-  "n_surface_points": 2302,
+  "n_surface_points": 2250,
   "max_rel_diff_pct": 0.05,
   "p95_rel_diff_pct": 0.05,
   "median_vertex_to_fe_mm": 0.0,

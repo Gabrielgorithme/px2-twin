@@ -515,6 +515,10 @@
      5090.859,
      9326.416
     ]
+   },
+   "older": {
+    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
+    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {
@@ -533,6 +537,10 @@
      5090.859,
      9326.416
     ]
+   },
+   "older": {
+    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
+    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {
@@ -551,6 +559,10 @@
      5090.859,
      9326.416
     ]
+   },
+   "older": {
+    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
+    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {
@@ -569,6 +581,10 @@
      5090.858,
      9326.416
     ]
+   },
+   "older": {
+    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
+    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {
@@ -587,6 +603,10 @@
      5090.858,
      9326.416
     ]
+   },
+   "older": {
+    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
+    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {
@@ -605,6 +625,10 @@
      5090.858,
      9326.416
     ]
+   },
+   "older": {
+    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
+    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {
@@ -763,208 +787,181 @@
   },
   {
    "part": "LeftCam#1",
-   "load_case": "dry_fire_EA300_b_plastic",
-   "fe_key": "35d7c685ab2bace8",
+   "load_case": "dry_fire_5050N_cf1",
+   "fe_key": "fab6fd4091825c74",
    "source": {
-    "step": "docs/fe/inputs/LeftCam_2026-12-12_trial13.step",
-    "sha256": "f5243bacb263b864",
-    "volume_mm3": 6240.432,
-    "cad_mm3": 6240.4531
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
    },
    "shape": {
-    "volume_mm3": 6247.5212,
-    "area_mm2": 5432.0746,
+    "volume_mm3": 6916.5729,
+    "area_mm2": 5404.8639,
     "inertia_mm5": [
-     756021.195,
-     1326633.708,
-     2029284.5
+     837178.243,
+     1442036.932,
+     2218456.507
     ]
    }
   },
   {
    "part": "LeftCam#1",
-   "load_case": "latched_E35_p2_sized",
-   "fe_key": "134aaa058208425e",
+   "load_case": "latched_E35_cf1",
+   "fe_key": "13207ee8caf13bc7",
    "source": {
-    "step": "docs/fe/inputs/LeftCam_2026-12-12_trial13.step",
-    "sha256": "f5243bacb263b864",
-    "volume_mm3": 6240.432,
-    "cad_mm3": 6240.4531
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
    },
    "shape": {
-    "volume_mm3": 6247.5212,
-    "area_mm2": 5432.0746,
+    "volume_mm3": 6916.5729,
+    "area_mm2": 5404.8639,
     "inertia_mm5": [
-     756021.195,
-     1326633.708,
-     2029284.5
+     837178.243,
+     1442036.932,
+     2218456.507
     ]
    }
   },
   {
    "part": "LeftCam#1",
-   "load_case": "shot_154gr_E35_p2_sized",
-   "fe_key": "7d722f28235479d0",
+   "load_case": "shot_190gr_E37_cf1",
+   "fe_key": "0f9f7402c2ac80a7",
    "source": {
-    "step": "docs/fe/inputs/LeftCam_2026-12-12_trial13.step",
-    "sha256": "f5243bacb263b864",
-    "volume_mm3": 6240.432,
-    "cad_mm3": 6240.4531
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
    },
    "shape": {
-    "volume_mm3": 6247.5212,
-    "area_mm2": 5432.0746,
+    "volume_mm3": 6916.5729,
+    "area_mm2": 5404.8639,
     "inertia_mm5": [
-     756021.195,
-     1326633.708,
-     2029284.5
+     837178.243,
+     1442036.932,
+     2218456.507
     ]
    }
   },
   {
    "part": "LimbClamp#1",
-   "load_case": "shot_peak_154gr_E40_c_assembly",
-   "fe_key": "7d844d7b306c3121",
+   "load_case": "shot_190gr_E37_axle2020",
+   "fe_key": "fd45c2e34c25c8b8",
    "source": {
-    "step": "docs/fe/inputs/LimbClamp.step",
-    "sha256": "0e186be827545b56",
-    "volume_mm3": 4473.85,
-    "cad_mm3": 4473.8503,
-    "note": "solved with its spacer fused on"
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on DRYFIRE-GAINS' clamp (s31), the saved part's shape (clamp_fields.py)"
    },
    "shape": {
-    "volume_mm3": 4475.6176,
-    "area_mm2": 3994.3286,
+    "volume_mm3": 4579.7002,
+    "area_mm2": 4003.4697,
     "inertia_mm5": [
-     219898.545,
-     633069.754,
-     734441.757
+     225901.786,
+     646487.208,
+     749356.532
     ]
    }
   },
   {
    "part": "LimbClamp_Lower#1",
-   "load_case": "shot_peak_154gr_E40_c_assembly",
-   "fe_key": "7d844d7b306c3121",
+   "load_case": "shot_190gr_E37_axle2020",
+   "fe_key": "fd45c2e34c25c8b8",
    "source": {
-    "step": "docs/fe/inputs/LimbClamp.step",
-    "sha256": "0e186be827545b56",
-    "volume_mm3": 4473.85,
-    "cad_mm3": 4473.8503,
-    "note": "solved with its spacer fused on; mirror of LimbClamp#1"
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on DRYFIRE-GAINS' clamp (s31), the saved part's shape (clamp_fields.py)"
    },
    "shape": {
-    "volume_mm3": 4475.6186,
-    "area_mm2": 3994.3257,
+    "volume_mm3": 4579.7028,
+    "area_mm2": 4003.467,
     "inertia_mm5": [
-     219897.94,
-     633069.443,
-     734443.533
+     225901.226,
+     646487.16,
+     749358.87
     ]
    }
   },
   {
    "part": "MirrorLeftCam#1",
-   "load_case": "dry_fire_EA300_b_plastic",
-   "fe_key": "35d7c685ab2bace8",
+   "load_case": "dry_fire_5050N_cf1",
+   "fe_key": "fab6fd4091825c74",
    "source": {
-    "step": "docs/fe/inputs/LeftCam_2026-12-12_trial13.step",
-    "sha256": "f5243bacb263b864",
-    "volume_mm3": 6240.432,
-    "cad_mm3": 6240.4531,
-    "note": "mirror of LeftCam#1"
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
    },
    "shape": {
-    "volume_mm3": 6247.4282,
-    "area_mm2": 5432.2282,
+    "volume_mm3": 6916.8679,
+    "area_mm2": 5405.4666,
     "inertia_mm5": [
-     756305.216,
-     1326957.224,
-     2029347.844
+     837302.608,
+     1442175.148,
+     2218717.769
     ]
    }
   },
   {
    "part": "MirrorLeftCam#1",
-   "load_case": "latched_E35_p2_sized",
-   "fe_key": "134aaa058208425e",
+   "load_case": "latched_E35_cf1",
+   "fe_key": "13207ee8caf13bc7",
    "source": {
-    "step": "docs/fe/inputs/LeftCam_2026-12-12_trial13.step",
-    "sha256": "f5243bacb263b864",
-    "volume_mm3": 6240.432,
-    "cad_mm3": 6240.4531,
-    "note": "mirror of LeftCam#1"
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
    },
    "shape": {
-    "volume_mm3": 6247.4282,
-    "area_mm2": 5432.2282,
+    "volume_mm3": 6916.8679,
+    "area_mm2": 5405.4666,
     "inertia_mm5": [
-     756305.216,
-     1326957.224,
-     2029347.844
+     837302.608,
+     1442175.148,
+     2218717.769
     ]
    }
   },
   {
    "part": "MirrorLeftCam#1",
-   "load_case": "shot_154gr_E35_p2_sized",
-   "fe_key": "7d722f28235479d0",
+   "load_case": "shot_190gr_E37_cf1",
+   "fe_key": "0f9f7402c2ac80a7",
    "source": {
-    "step": "docs/fe/inputs/LeftCam_2026-12-12_trial13.step",
-    "sha256": "f5243bacb263b864",
-    "volume_mm3": 6240.432,
-    "cad_mm3": 6240.4531,
-    "note": "mirror of LeftCam#1"
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
    },
    "shape": {
-    "volume_mm3": 6247.4282,
-    "area_mm2": 5432.2282,
+    "volume_mm3": 6916.8679,
+    "area_mm2": 5405.4666,
     "inertia_mm5": [
-     756305.216,
-     1326957.224,
-     2029347.844
+     837302.608,
+     1442175.148,
+     2218717.769
     ]
    }
   },
   {
    "part": "MirrorLimbClamp#1",
-   "load_case": "shot_peak_154gr_E40_c_assembly",
-   "fe_key": "7d844d7b306c3121",
+   "load_case": "shot_190gr_E37_axle2020",
+   "fe_key": "fd45c2e34c25c8b8",
    "source": {
-    "step": "docs/fe/inputs/LimbClamp.step",
-    "sha256": "0e186be827545b56",
-    "volume_mm3": 4473.85,
-    "cad_mm3": 4473.8503,
-    "note": "solved with its spacer fused on; mirror of LimbClamp#1"
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on DRYFIRE-GAINS' clamp (s31), the saved part's shape (clamp_fields.py)"
    },
    "shape": {
-    "volume_mm3": 4475.6143,
-    "area_mm2": 3994.3302,
+    "volume_mm3": 4579.6965,
+    "area_mm2": 4003.4711,
     "inertia_mm5": [
-     219898.249,
-     633069.043,
-     734440.999
+     225901.383,
+     646486.444,
+     749355.717
     ]
    }
   },
   {
    "part": "MirrorLimbClamp1_Lower#1",
-   "load_case": "shot_peak_154gr_E40_c_assembly",
-   "fe_key": "7d844d7b306c3121",
+   "load_case": "shot_190gr_E37_axle2020",
+   "fe_key": "fd45c2e34c25c8b8",
    "source": {
-    "step": "docs/fe/inputs/LimbClamp.step",
-    "sha256": "0e186be827545b56",
-    "volume_mm3": 4473.85,
-    "cad_mm3": 4473.8503,
-    "note": "solved with its spacer fused on; mirror of LimbClamp#1"
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on DRYFIRE-GAINS' clamp (s31), the saved part's shape (clamp_fields.py)"
    },
    "shape": {
-    "volume_mm3": 4475.6176,
-    "area_mm2": 3994.3283,
+    "volume_mm3": 4579.7011,
+    "area_mm2": 4003.4695,
     "inertia_mm5": [
-     219897.857,
-     633069.259,
-     734443.493
+     225901.081,
+     646486.871,
+     749358.698
     ]
    }
   },
@@ -1181,6 +1178,10 @@
      4145376.249,
      4993338.49
     ]
+   },
+   "older": {
+    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
+    "until": "next holder solve"
    }
   },
   {
@@ -1201,6 +1202,10 @@
      4145376.249,
      4993338.49
     ]
+   },
+   "older": {
+    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
+    "until": "next holder solve"
    }
   },
   {
@@ -1221,6 +1226,10 @@
      4145376.249,
      4993338.49
     ]
+   },
+   "older": {
+    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
+    "until": "next holder solve"
    }
   },
   {
@@ -1241,6 +1250,10 @@
      4145375.097,
      4993337.094
     ]
+   },
+   "older": {
+    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
+    "until": "next holder solve"
    }
   },
   {
@@ -1261,6 +1274,10 @@
      4145375.097,
      4993337.094
     ]
+   },
+   "older": {
+    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
+    "until": "next holder solve"
    }
   },
   {
@@ -1281,6 +1298,10 @@
      4145375.097,
      4993337.094
     ]
+   },
+   "older": {
+    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
+    "until": "next holder solve"
    }
   },
   {
@@ -1410,6 +1431,10 @@
      29162.988,
      35247.365
     ]
+   },
+   "older": {
+    "note": "nose corner R1.5 and axle lugs R2.2 since 12-24 (SEAR-ROUNDS-CAD); renewed values in the Effort rows",
+    "until": "next latched sear solve"
    }
   },
   {
@@ -1518,6 +1543,10 @@
      14286721.306,
      20675126.633
     ]
+   },
+   "older": {
+    "note": "0.009 % volume change on 12-23, away from the slot",
+    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {
@@ -1538,6 +1567,10 @@
      14286721.306,
      20675126.633
     ]
+   },
+   "older": {
+    "note": "0.009 % volume change on 12-23, away from the slot",
+    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {
@@ -1558,6 +1591,10 @@
      14286721.306,
      20675126.633
     ]
+   },
+   "older": {
+    "note": "0.009 % volume change on 12-23, away from the slot",
+    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {
@@ -1698,6 +1735,10 @@
      592487.183,
      750227.095
     ]
+   },
+   "older": {
+    "note": "safety pocket deepened 12-24 (SAFE-POCKET-CAD), away from the cheek",
+    "until": "next trigger solve"
    }
   },
   {

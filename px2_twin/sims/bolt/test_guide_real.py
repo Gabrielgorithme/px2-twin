@@ -54,10 +54,11 @@ def test_guide_profile_within_0_05_of_the_cad(guide):
     # between and ahead of the two lugs (at each lug's root a plan relief cuts the bar at |y| 3.1 down to 2.8)
     for lo, hi in ((-160.0, -42.0), (-30.0, x1 - 0.1)):
         co.assert_outline_matches(sim, top, region=((lo, 22.0), (hi, 26.0)), what="BoltGuide wall", closed=False)
-    # BOLTGUIDE-WALLS' STEP read: 1.78 high, 1.35 or more over 6.04 mm centred at x -19.18
+    # BOLT-GUIDE-WALL-CAD's read: 1.98 high (1.78 before 12-23). The slopes stayed, so 1.35 or more still runs over
+    # BOLTGUIDE-WALLS' 6.04 mm centred at x -19.18
     w = guide.wall(x)
     held = x[w >= 1.35]
-    assert w.max() == pytest.approx(1.78, abs=0.01)
+    assert w.max() == pytest.approx(1.98, abs=0.01)
     assert held[-1] - held[0] == pytest.approx(6.04, abs=0.1) and held.mean() == pytest.approx(-19.18, abs=0.05)
 
 
@@ -109,7 +110,10 @@ def test_shaft_gap_is_the_rail_models_own_lift(guide):
 
 def test_raised_wall_keeps_the_cad_shape(guide):
     xs = np.arange(-25.4, -13.0, 0.01)
-    assert np.abs(gr.raised(guide, 0.0, xs) - guide.wall(xs)).max() < 0.02
+    today, guide = guide, gr.load(gr.WALL_178_SET)  # the raise was sized on the 1.78 mm wall
+    for g in (today, guide):
+        assert np.abs(gr.raised(g, 0.0, xs) - g.wall(xs)).max() < 0.02
+    assert np.abs(gr.raised(guide, 0.2, xs) - today.wall(xs)).max() < 0.02  # and is what his CAD has now
     up = gr.raised(guide, 0.2, xs)
     assert up.max() == pytest.approx(guide.wall(xs).max() + 0.2)
     assert (up - guide.wall(xs)).min() > -0.02  # metal added only, slopes where they were

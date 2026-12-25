@@ -8,7 +8,7 @@ import numpy as np
 from px2_twin.cad_outline import REPO
 from px2_twin.sims.bolt import guide_real as gr
 
-G = gr.load()
+G = gr.load(gr.WALL_178_SET)
 x = np.arange(-25.4, -12.83, 0.01)
 now, new = G.wall(x), gr.raised(G, 0.2, x)
 fig, ax = plt.subplots(figsize=(12, 5.6), dpi=100)

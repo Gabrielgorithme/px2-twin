@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "RiserLeft#1",
- "mesh_set": "px2_2026-12-22",
- "glb_sha256": "29dff5330ca78ba62b8d6fe0c6b233029310a94ffdd8c38b15d881003982330d",
+ "mesh_set": "px2_2026-12-25",
+ "glb_sha256": "09cc22dace49c99666a6691bc1e2c4c407fefeccc57cc2dc39481a81479b122e",
  "n_vertices": 6378,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "28415c676f1929ad4f6e0ae8876976576febc6aea110d4da28384ab89e272567",
+ "vertices_sha256": "bd238565ffb505cebd6484b39959e8175dd57e397784df94bed339336c0d462c",
  "load_case": "dry_fire_EA300_E40",
  "case_group": "dry_fire",
  "load_applied": "DRY-PAST (b) EA 300 peak 6 mm past brace: brace pair bounds the bending, 3789 N tip push along the limb: both left limbs, crown 200.2 N per retainer, rear 156.7 N per flat, butt push 1894.5 N per limb, through the fused retainers and holders",
@@ -1341,7 +1341,7 @@
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 892.05,
+  "vm_MPa": 892.1,
   "at_B": [
    -306.077,
    17.65,

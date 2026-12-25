@@ -1,0 +1,26 @@
+{
+ "label": "CAD volume x database density (assumed); nothing weighed",
+ "method_check_trial13": {
+  "step": "docs/fe/inputs/LeftCam_2026-12-12_trial13.step",
+  "volume_mm3": 6240.4324,
+  "com_mm": [
+   -6.90248,
+   1.71571,
+   0.80083
+  ],
+  "Izz_com_gmm2": 5681.586,
+  "I_axle_gmm2": 6568.676
+ },
+ "solidworks_trial13_I_axle_gmm2": 6568.546,
+ "now": {
+  "step": "docs/cad/CAM-FLOW-CAD/LeftCam_saved.step",
+  "volume_mm3": 6897.974,
+  "com_mm": [
+   -5.98152,
+   1.98072,
+   0.84953
+  ],
+  "Izz_com_gmm2": 6198.778,
+  "I_axle_gmm2": 6968.331
+ }
+}

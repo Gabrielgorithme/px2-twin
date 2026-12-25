@@ -25,16 +25,16 @@
   "provenance": "assumed"
  },
  "cam_mass_properties": {
-  "file": "data/cad_exports/2026-12-14_TWIN-MESH_cam/cam_mass_properties.json",
+  "file": "data/cad_exports/2026-12-25_CAD-RESYNC-LAST_cam/cam_mass_properties.json",
   "component": "A. Cam-1/LeftCam-1",
-  "source": "TWIN-MESH: the drawn cam D after FE-1212's 12-13 edit (Gabriel approved, in his CAD; 7075-T6) read from SolidWorks: mass 17.535 g, I about the axle 6568.5 g mm2, CoM (-6.902, 1.716) mm in the part frame; MirrorLeftCam agrees to 1.1e-6. Was TWIN-1C's 17.340 g / 6556.9 g mm2 / (-6.423, 1.380). Replaces the CAD-01 export's frozen 6061 cam (19.168 g, 7710 g mm2) in the shot only (shot_dynamics moving-mass overrides); the rest of A. Cam stays the CAD-01 export's. p2_pick_strbal keeps the frozen cam for STR-03 / BAL-04",
+  "source": "CAD-RESYNC-LAST: the smooth cam in his CAD since 12-24 (CAM-FLOW-CAD; 7075-T6) read from SolidWorks 12-25: mass 19.388 g, I about the axle 6968.3 g mm2, CoM (-5.979, 1.979) mm in the part frame. Was TWIN-MESH's 12-13 cam, 17.535 g / 6568.5 g mm2 / (-6.902, 1.716), which p2_pick (the comparison build, mesh set px2_2026-12-14) keeps. Used in the shot only (shot_dynamics moving-mass overrides); the rest of A. Cam stays the CAD-01 export's CoM and radius of gyration",
   "provenance": "assumed"
  },
  "tip_assembly_mass": {
-  "value": 73.08,
+  "value": 75.71,
   "unit": "g",
   "provenance": "assumed",
-  "source": "BOW-CAD CAD read 2026-12-14 (data/cad_snapshots/2026-12-14_BOW-CAD.json tip_assembly_g_per_side): A. Cam per side with the HK0608 (solid tube, 3.10 g; a real one is about 2 g) 72.89 g + 0.19 g for the black POM spacers = 73.08 g, CAD volume x database density; was the CAD-01 export's rest 43.89 g + cam 17.54 g = 61.43 g. Switched by E37-SWITCH (coordinator 12-15)"
+  "source": "CAD-RESYNC-LAST CAD read 2026-12-25 (data/cad_sync/pending/2026-12-25_resynclast.json): A. Cam per side, 27 parts, 75.706 g (cam 19.39, clamps 25.73, 26.1 mm axle 5.62, HK0608 drawn as a solid tube 3.10; a real one is about 2 g), CAD volume x database density; was BOW-CAD's 73.08 g of 12-14 (cam 17.54, clamps 25.15, axle 5.43)"
  },
  "length_kink_y": {
   "value": 3.5236,

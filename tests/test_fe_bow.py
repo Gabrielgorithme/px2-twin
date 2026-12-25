@@ -130,10 +130,10 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
     # LimbClamp checks: all 4 mirrored/lower nodes, median dist ~0, strict 5% match & peak checks, blind-end corner in not_converged
     for part in CLAMP_PARTS:
         pdir = twin._safe(part)
-        jp = FIELDS_DIR / pdir / "shot_peak_154gr_E40_c_assembly.json"
+        jp = FIELDS_DIR / pdir / "shot_190gr_E37_axle2020.json"  # CAD-RESYNC-LAST: today's clamp at the design shot
         meta = json.loads(jp.read_text(encoding="utf-8"))
         assert meta["format"] == "px2.fe_field" and meta["version"] == "1.1"
-        assert meta["fe_key"] == "7d844d7b306c3121"
+        assert meta["fe_key"] == "fd45c2e34c25c8b8"
         assert meta["glb_sha256"] == glb_sha
         assert meta["allowable_MPa"] == 460.0
         assert meta["allowable_name"] == "7075-T6 Sy 460 MPa (rows.json)"
@@ -145,10 +145,10 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
         assert meta["check"]["peak_within_one_element"] is True
         assert meta["check"]["peak_value_within_5pct"] is True
         assert meta["check"]["n_surface_points"] >= 1000
-        assert len(meta["not_converged"]) == 1
-        nc = meta["not_converged"][0]
-        assert nc["where"] and nc["note"]
-        assert len(nc["values_MPa"]) == 3
+        # two spots not judged by colour: the bore's blind end (contact; it was a sharp corner growing over three meshes, 628 to
+        # 818 MPa, until DRYFIRE-GAINS re-cut it) and the solve's own hold on the cap, which only grazes the clamp
+        nc, hold = meta["not_converged"]
+        assert nc["where"].startswith("blind end") and nc["note"] and hold["note"]
         assert len(nc["vertices"]) >= 5
         vm = np.frombuffer((FIELDS_DIR / pdir / meta["files"]["vm"]).read_bytes(), "<f2")
         u = np.frombuffer((FIELDS_DIR / pdir / meta["files"]["u"]).read_bytes(), "<f2")
