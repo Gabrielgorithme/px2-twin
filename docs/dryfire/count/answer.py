@@ -59,7 +59,7 @@ def rows() -> list[dict]:
                     label="strength assumed; rope curve measured on another rope. Not one number: read by_strength_N", plain="Cable (strength unknown)"))
     st = O["string"]
     out.append(dict(part="String", first_mark="unknown", replace=[1, 1, 1], crack=[0, r(st["likely 5050 N"][k]["4000"]), r(st["likely 5050 N, first swing only"][k]["4660"])],
-                    by_strength_N={x: {n: r(st[n][k][x]) for n in st} for x in st["likely 5050 N"][k]}, label="as the cable; its second-swing peak is less sure", plain="String (strength unknown)"))
+                    by_strength_N={x: {n: r(st[n][k][x]) for n in st if n != "normal shot"} for x in st["likely 5050 N"][k]}, label="as the cable; its second-swing peak is less sure", plain="String (strength unknown)"))
     out.append(dict(part="Cam needle bearings", first_mark="1st", replace=[1, 5, 20], crack=[None] * 3, label=f"assumed; {O['bearing']['load_over_static_rating']} x its static rating, dent about {O['bearing']['dent_um_one_fire']} um; no data on cracking",
                     plain="Cam bearings, rough running (a guess)"))
     return out

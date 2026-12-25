@@ -1,0 +1,133 @@
+{
+ "label": "simulated on assumed loads, hand sections",
+ "where": {
+  "run": "likely",
+  "note": "gap from the served string's skin; 5 mm is the search range",
+  "closest_parts": [
+   {
+    "part": "BoltHoldArm#1",
+    "gap_mm": 2.96,
+    "t_ms": 14.54,
+    "at_B": [
+     -158.1999969482422,
+     0.0,
+     24.899999618530273
+    ]
+   }
+  ],
+  "first_over_the_cradle": {
+   "t_ms": 18.76,
+   "z_mm": 26.84,
+   "speed_mps": 73.7
+  },
+  "farthest_back_mm": -158.3,
+  "farthest_forward_mm": 9.8
+ },
+ "bend": {
+  "likely": {
+   "push_N": 372.0,
+   "bending_MPa": 254.0,
+   "u": 0.92,
+   "along_the_bow_N": 110.0,
+   "lug_bearing_MPa": 53.0
+  },
+  "string pieces 1.7 mm": {
+   "push_N": 375.0,
+   "bending_MPa": 104.0,
+   "u": 0.38,
+   "along_the_bow_N": 52.0,
+   "lug_bearing_MPa": 25.0
+  },
+  "half step": {
+   "push_N": 554.0,
+   "bending_MPa": 224.0,
+   "u": 0.81,
+   "along_the_bow_N": 54.0,
+   "lug_bearing_MPa": 26.0
+  },
+  "wall 1e5": {
+   "push_N": 176.0,
+   "bending_MPa": 132.0,
+   "u": 0.48,
+   "along_the_bow_N": 39.0,
+   "lug_bearing_MPa": 19.0
+  },
+  "wall 1e7": {
+   "push_N": 1841.0,
+   "bending_MPa": 167.0,
+   "u": 0.6,
+   "along_the_bow_N": 75.0,
+   "lug_bearing_MPa": 36.0
+  },
+  "string pieces 1.25 mm": {
+   "push_N": 310.0,
+   "bending_MPa": 190.0,
+   "u": 0.69,
+   "along_the_bow_N": 29.0,
+   "lug_bearing_MPa": 14.0
+  },
+  "wall friction 0.05": {
+   "push_N": 643.0,
+   "bending_MPa": 190.0,
+   "u": 0.69,
+   "along_the_bow_N": 18.0,
+   "lug_bearing_MPa": 8.0
+  },
+  "wall friction 0.3": {
+   "push_N": 429.0,
+   "bending_MPa": 121.0,
+   "u": 0.44,
+   "along_the_bow_N": 97.0,
+   "lug_bearing_MPa": 46.0
+  },
+  "wall without loss": {
+   "push_N": 657.0,
+   "bending_MPa": 214.0,
+   "u": 0.77,
+   "along_the_bow_N": 66.0,
+   "lug_bearing_MPa": 32.0
+  },
+  "bare string": {
+   "push_N": 416.0,
+   "bending_MPa": 235.0,
+   "u": 0.85,
+   "along_the_bow_N": 107.0,
+   "lug_bearing_MPa": 51.0
+  },
+  "string at the CAD sketch's height": {
+   "push_N": 810.0,
+   "bending_MPa": 262.0,
+   "u": 0.95,
+   "along_the_bow_N": 59.0,
+   "lug_bearing_MPa": 28.0
+  },
+  "bearing friction 0.15": {
+   "push_N": 466.0,
+   "bending_MPa": 202.0,
+   "u": 0.73,
+   "along_the_bow_N": 33.0,
+   "lug_bearing_MPa": 16.0
+  },
+  "nut -20 um": {
+   "push_N": 565.0,
+   "bending_MPa": 166.0,
+   "u": 0.6,
+   "along_the_bow_N": 31.0,
+   "lug_bearing_MPa": 15.0
+  },
+  "nut -10 um": {
+   "push_N": 495.0,
+   "bending_MPa": 155.0,
+   "u": 0.56,
+   "along_the_bow_N": 127.0,
+   "lug_bearing_MPa": 61.0
+  },
+  "nut +10 um": {
+   "push_N": 407.0,
+   "bending_MPa": 162.0,
+   "u": 0.59,
+   "along_the_bow_N": 76.0,
+   "lug_bearing_MPa": 36.0
+  }
+ }
+}
