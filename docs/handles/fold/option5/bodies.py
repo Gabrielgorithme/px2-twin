@@ -62,6 +62,12 @@ def soften(body, pick, r, name=""):
             v = sum(occ.getMass(3, n[1]) for n in new)
             assert new and abs(v / v0 - 1) < 0.1
             print("round", name, len(e), "edges R", round(r * k, 2), flush=True)
+            occ.synchronize()
+            if len(occ.getEntities(3)) == len(new):                # alone in the model: read back, for clean numbering (a cut after a round could lose the body)
+                gmsh.write(f)
+                occ.remove(occ.getEntities(3), recursive=True)
+                occ.synchronize()
+                new = [q for q in occ.importShapes(f) if q[0] == 3]
             return new
         except Exception as err:                                   # noqa: BLE001
             print("round", name, r * k, len(e), str(err)[:90], flush=True)
@@ -110,9 +116,13 @@ def foot_bead(sg):
 
 def long_link(plain=False):
     yi, yo = D["long_in"], D["long_out"]
-    q = L.long_link()                                              # the cam's inner edge round where the key bears: the key bends a little and would press on a sharp one
-    ring = L.circ(B, D["cam_out"] + 2.5, 128).difference(L.circ(B, D["cam_in"] - 0.5, 128))
-    a = soften(plate(q, yi, yo), lambda k, m: k[4] - k[1] < 0.01 and abs(m[1] - yi) < 0.01 and ring.contains(Point(m[0], m[2])), D["cam_edge_r"], "cam's inner edge")
+    seg = L.long_link_path()                                       # exact lines and arcs: the rounded edges need it
+    pt = [occ.addPoint(p[0], yi, p[1]) for p, _, _ in seg]
+    pt.append(pt[0])
+    ln = [occ.addLine(pt[i], pt[i + 1]) if c is None else occ.addCircleArc(pt[i], occ.addPoint(c[0], yi, c[1]), pt[i + 1]) for i, (_, _, c) in enumerate(seg)]
+    a = [q for q in occ.extrude([(2, occ.addPlaneSurface([occ.addCurveLoop(ln)]))], 0, yo - yi, 0) if q[0] == 3]
+    # the inner edge round all along: the key bends a little and would press on a sharp one
+    a = soften(a, lambda k, m: k[4] - k[1] < 0.01 and abs(m[1] - yi) < 0.01, D["cam_edge_r"], "long link, inner edge")
     if not plain:                                                  # nothing sharp near the hand
         a = soften(a, lambda k, m: k[4] - k[1] < 0.01 and abs(m[1] - yo) < 0.01, 0.8, "long link edge")
     return cut(a, cyl(B0, P8, yi - 1, yo + 1), cyl(B, P8, yi - 1, yo + 1))

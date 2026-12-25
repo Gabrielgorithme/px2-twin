@@ -34,21 +34,23 @@
   "short_top_r": 6.7,
   "pocket_top_deg": 186.0,
   "long_top_r": 7.5,
-  "long_low_r": 12.0,
+  "long_low_r": 12.5,
+  "long_corner_r": 2.0,
   "key_deg": -4.0,
-  "cam_in": 9.6,
-  "cam_out": 18.5,
-  "horn_back": 1.0,
-  "key_h": 8.0,
-  "key_len": 7.0,
+  "cam_in": 11.6,
+  "cam_out": 20.5,
+  "horn_back": 0.5,
+  "key_h": 9.0,
+  "key_len": 7.5,
   "wedge_deg": 4.0,
-  "key_tip": 13.0,
+  "key_tip": 15.0,
   "key_corner_r": 0.5,
+  "key_step": 0.15,
   "slot_r": 3.0,
-  "cam_edge": 0.5,
+  "cam_edge_r": 0.8,
+  "slot_edge_r": 1.0,
   "horn_foot_r": 3.0,
-  "horn_foot_at": 12.6,
-  "horn_tip_r": 0.6,
+  "horn_tip_r": 0.8,
   "travel": 7.0,
   "bone_gap_bow": 0.4,
   "bone_corner_r": 3.5,
@@ -97,7 +99,7 @@
   "pocket_edge_r": 1.5,
   "root_z": [
    -7.0,
-   5.0
+   3.4
   ],
   "root_top_r": 3.0,
   "ear_window": [
@@ -106,8 +108,8 @@
     8.4
    ],
    [
-    -324.0,
-    3.4
+    -324.5,
+    2.0
    ],
    [
     -333.0,
@@ -143,12 +145,12 @@
    13.0
   ],
   "pad_y": 17.0,
-  "wood_from_B": 26.0,
+  "wood_from_B": 28.5,
   "wood_to_lever": 1.0,
   "wood_line_r": 5.0,
   "spring_1": [
-   20.0,
-   35.0,
+   22.5,
+   37.5,
    -1.8
   ],
   "spring_2": [
@@ -196,42 +198,42 @@
    "ear": 0.34,
    "bow_from_2_percent_on": 2.24
   },
-  "long_link_to_base_least_mm": 8.94,
+  "long_link_to_base_least_mm": 8.56,
   "pins_A_B_to_short_link_least_mm": {
    "B": 1.58,
    "B0": 17.94
   },
   "short_link_on_middle_to_go_mm": 0.24,
-  "key_and_pins_to_middle_least_mm": 2.54,
+  "key_and_pins_to_middle_least_mm": 2.13,
   "short_link_on_middle_mm2": 0.0,
-  "key_lift_max_mm": 6.5,
+  "key_lift_max_mm": 6.0,
   "key_lift_ends_mm": [
-   0.033,
+   0.0,
    0.28,
    0.61,
-   0.041
+   0.0
   ],
   "to_arm_sweep_folded_mm": {
    "bone": 22.2,
    "bow_piece": 17.1,
-   "long_link": 22.0
+   "long_link": 20.5
   },
   "large_hand_folded_mm": {
-   "to_links_and_bow_piece": 1.8,
+   "to_links_and_bow_piece": 1.2,
    "to_bow": 29.4,
    "to_arm_sweep": 48.1
   },
   "large_hand_down_overlap_mm2": {
-   "long_link": 59.3
+   "long_link": 84.5
   },
   "rearmost_folded_x": -436.2,
   "areas_mm2": {
    "bone": 6521,
-   "ear": 1214,
-   "middle": 952,
-   "long_link": 1399,
+   "ear": 1180,
+   "middle": 932,
+   "long_link": 1516,
    "short_link": 400,
-   "core": 5339,
+   "core": 5322,
    "lever": 347
   }
  }

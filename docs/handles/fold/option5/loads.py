@@ -18,7 +18,7 @@ STOP = [np.array([x, I.CHEEK_CUT_Z]) for x in (-309.0, -266.0)]          # the b
 
 def key_r():
     """middle of the flank that carries, from pin B"""
-    return (max(D["horn_foot_at"], D["key_tip"] + 0.93 * D["key_corner_r"]) + D["cam_out"]) / 2
+    return (max(D["cam_in"] + D["horn_foot_r"], D["key_tip"] + 0.93 * D["key_corner_r"]) + D["cam_out"] - 0.5) / 2
 
 
 def stroke():

@@ -26,6 +26,7 @@ from tools import fe
 
 W = S.W
 KC = 2.0e5
+FINE = 0.72                                                       # every size of the second mesh, against the first
 v3 = lambda p, y=0.0: [float(p[0]), float(y), float(p[1])]
 STEEL = {"name": "hardened dowel", "E": 210000.0, "nu": 0.3, "Sy": 1100.0}
 SY, FAT = 460.0, 338.0
@@ -59,10 +60,17 @@ def half_space(y0, y1):
 def grip_bodies(folded):
     """bone, long link, half key, half pin B, all in the lowered handle's frame; folded: the link turned to its other notch"""
     def make():
-        yi, yo = D["plate_in"], D["long_out"]
-        b = S.bone(1, plain=True, slot=0.0)
-        b = S.cut(b, S.plate(L.O2.below(-104), 0, 20))            # the grip below the second screw carries nothing new
-        k = S.long_link(True)
+        yo, got = D["long_out"], []
+        for f, g in (("bone", lambda: S.cut(S.bone(1, plain=True, slot=0.0), S.plate(L.O2.below(-104), 0, 20))), ("link", lambda: S.long_link(True))):      # each alone in the kernel; the grip below the second screw carries nothing new
+            S.begin(f)
+            q = g()
+            S.occ.synchronize()
+            assert len(q) == 1, f
+            S.occ.remove([e for e in S.occ.getEntities(3) if e not in q], recursive=True)
+            gmsh.write(str(W / f"_fe_{f}.brep"))
+            gmsh.finalize()
+        S.begin("grip")
+        b, k = ([e for e in S.occ.importShapes(str(W / f"_fe_{f}.brep")) if e[0] == 3] for f in ("bone", "link"))
         if folded:
             S.occ.rotate(k, B[0], 0, B[1], 0, 1, 0, -math.radians(L.REL))     # ccw in the side view, as links.lift
         e = S.fuse(S.plate(L.key_mid(), 0, D["long_in"]), S.plate(L.key_end(), D["long_in"], yo))
@@ -167,12 +175,13 @@ def bow_case(name, key, top_tension, size=0.8):
     lo, hi = (-12, 4) if top_tension else (19, 24)
     fix.append(fe.fix({**fe.box([-326, -0.1, lo], [-296, 24, hi], centroid=True), "normal": [-q for q in n3]}, "x", rect=[n3, [0.0, 1.0, 0.0]]))
     top = M.face_pt(D["root_z"][1] + 1.5, 12.0)
-    f = size / 0.8
+    f = max(0.8, size / 0.8)                                       # the finer mesh: 0.8 of every size (0.62 passed the memory cap)
+    size = 0.8 * f
     return dict(name=name, geometry=step("bow_half", bow_half, 1), material="7075-T6", fix=fix, loads=lds, h=2.6 * f, curvature=int(10 / f),
                 refine=[{"at": v3(top, y), "r": 5.0, "h": 0.7 * f} for y in (2, 8)] + [{"at": v3(A0 + L.FN * 6.7, 3.7), "r": 4.0, "h": 0.5 * f}, {"at": v3(A0 + L.R(math.radians(70)) @ L.FN * 6.7, 3.7), "r": 4.0, "h": 0.6 * f}] + [{"at": v3(c, ym), "r": 6.5, "h": size} for c in (A0, B0)], converge=False)
 
 
-CASES = {"lock_down": lambda z: grip_case("o5_lock_down", 0, 195, 0.6 * z), "lock_folded": lambda z: grip_case("o5_lock_folded", 1, 185, 0.6 * z), "arm_folded": lambda z: grip_case("o5_arm_folded", 1, 35, 0.6 * z),
+CASES = {"lock_down": lambda z: grip_case("o5_lock_down", 0, 195, 0.7 * z), "lock_folded": lambda z: grip_case("o5_lock_folded", 1, 185, 0.7 * z), "arm_folded": lambda z: grip_case("o5_arm_folded", 1, 35, 0.7 * z),
          "bow_down": lambda z: bow_case("o5_bow_down", "knock down 185", True, 0.8 * z), "bow_folded": lambda z: bow_case("o5_bow_folded", "knock folded 35", True, 0.8 * z), "bow_folded_back": lambda z: bow_case("o5_bow_folded_back", "knock folded 240", False, 0.8 * z),
          "contact_bow_down": lambda z: bow_contact_case("o5_bow_down", "knock down 185", 0.8 * z)}
 PART = {"contact": ("bow piece", "pin A0", "pin B0", "block of the bow"), "lock": ("bone", "long link", "key", "pin B"), "arm": ("bone", "long link", "key", "pin B"), "bow": ("bow piece",)}
@@ -205,7 +214,7 @@ def main():
     f, fine = HERE / "fe.json", "--fine" in sys.argv
     for n in [a for a in sys.argv[1:] if not a.startswith("--")] or CASES:
         try:
-            r = fe.solve(CASES[n](0.62 if fine else 1.0), timeout_s=1500.0)
+            r = fe.solve(CASES[n](FINE if fine else 1.0), timeout_s=1500.0)
         except fe.FEError as err:
             print(n, "FAILED", str(err)[:1500], flush=True)
             continue

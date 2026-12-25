@@ -1,6 +1,6 @@
 {
  "mass_g": {
-  "bow piece": 77.4,
+  "bow piece": 76.9,
   "M6 left": 3.1,
   "M6 middle": 3.1,
   "M6 right": 3.1,
@@ -9,14 +9,14 @@
   "pin A": 7.1,
   "pin B": 11.0,
   "short link": 6.5,
-  "long link left": 18.1,
-  "long link right": 18.2,
-  "bone left": 74.6,
-  "bone right": 75.5,
+  "long link left": 19.7,
+  "long link right": 19.8,
+  "bone left": 74.3,
+  "bone right": 75.1,
   "core": 28.8,
   "wood left": 9.4,
   "wood right": 15.2,
-  "key": 6.2,
+  "key": 6.9,
   "lever": 4.3,
   "crank pin": 1.6,
   "lever pin": 4.9,
@@ -24,8 +24,8 @@
   "clamp screw 1": 4.5,
   "clamp screw 2": 4.5,
   "clamp screw 3": 4.5,
-  "total": 401,
-  "without_wood": 347,
+  "total": 403,
+  "without_wood": 350,
   "goes_away_today": 343,
   "option_2": 336
  },
@@ -141,13 +141,13 @@
  "checks": {
   "overlaps_over_mm3": 0.5,
   "parts_that_stay_together_down": {
-   "bow piece / pin A0": 0.63
+   "bow piece / pin A0": 0.69
   },
   "overlaps_worst_mm3_at_way_at_pull": {
    "bow piece / pin B0": [
     1.97,
     0.125,
-    6.55
+    6.05
    ],
    "pin A0 / short link": [
     0.76,
@@ -157,7 +157,7 @@
    "pin A / short link": [
     0.88,
     0.996,
-    4.83
+    4.58
    ]
   },
   "cutter_r1_1_misses_mm2": {
@@ -187,37 +187,37 @@
      0.0,
      -0.0,
      0.0,
-     8.9
+     8.6
     ],
     [
      0.125,
      22.0,
      11.8,
-     12.5
+     12.3
     ],
     [
      0.25,
      44.0,
      22.2,
-     14.9
+     14.7
     ],
     [
      0.375,
      67.0,
      23.8,
-     17.1
+     17.0
     ],
     [
      0.5,
      90.0,
      24.5,
-     18.7
+     18.6
     ],
     [
      0.625,
      112.0,
      25.1,
-     19.5
+     19.4
     ],
     [
      0.75,
@@ -229,16 +229,16 @@
      0.875,
      151.0,
      23.0,
-     19.2
+     19.1
     ],
     [
      1.0,
      159.0,
      17.4,
-     16.7
+     16.5
     ]
    ],
-   "grip_middle_to_links_folded_mm": 24.9,
+   "grip_middle_to_links_folded_mm": 23.9,
    "everything_folded_to_arm_sweep_mm": 17.1
   },
   "width_mm": {
@@ -275,21 +275,21 @@
     2.25
    ],
    "key_still_out_mm": [
-    5.11,
-    5.81
+    4.6,
+    5.31
    ],
    "holds_the_full_pull_to_mm": 0.75
   },
   "down": {
    "slips_mm_short_of_home": [
-    3.25,
-    5.75
+    2.75,
+    6.0
    ],
    "key_still_out_mm": [
-    4.93,
-    5.64
+    4.06,
+    5.06
    ],
-   "holds_the_full_pull_to_mm": 3.0
+   "holds_the_full_pull_to_mm": 2.5
   }
  }
 }

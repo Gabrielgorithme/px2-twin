@@ -31,21 +31,21 @@ DIM = {
     "short_half": 4.0, "plate_in": 4.2, "plate_out": 9.2, "long_in": 9.4, "long_out": 14.4, "core_half": 4.15,
     "pin_short_len": 18.0, "pin_long_len": 28.0,
     # links
-    "short_r": 7.0, "short_top_r": 6.7, "pocket_top_deg": 186.0, "long_top_r": 7.5, "long_low_r": 12.0,
+    "short_r": 7.0, "short_top_r": 6.7, "pocket_top_deg": 186.0, "long_top_r": 7.5, "long_low_r": 12.5, "long_corner_r": 2.0,
     # key and cam, seen from pin B: direction of the key, radii
-    "key_deg": -4.0, "cam_in": 11.6, "cam_out": 20.5, "horn_back": 1.0, "key_h": 9.0, "key_len": 7.5, "wedge_deg": 4.0, "key_tip": 15.0, "key_corner_r": 0.5, "slot_r": 3.0, "cam_edge_r": 1.0, "slot_edge_r": 1.0, "horn_foot_r": 3.0, "horn_foot_at": 14.6, "horn_tip_r": 0.6,
+    "key_deg": -4.0, "cam_in": 11.6, "cam_out": 20.5, "horn_back": 0.5, "key_h": 9.0, "key_len": 7.5, "wedge_deg": 4.0, "key_tip": 15.0, "key_corner_r": 0.5, "key_step": 0.15, "slot_r": 3.0, "cam_edge_r": 0.8, "slot_edge_r": 1.0, "horn_foot_r": 3.0, "horn_tip_r": 0.8,
     "travel": 7.0,
     # bones round the pins
     "bone_gap_bow": 0.4, "bone_corner_r": 3.5,
     "neck": {"flat_end": (-309.8, -24.0), "flat_r": 3.0, "top_front": (-318.0, -24.6), "dip_r": 8.0, "top_rear": (-346.0, -20.2), "tip_r": 8.9, "low_left": (-353.2, -35.65), "low_rear": (-338.5, -44.4), "low_r": 14.0, "low_front": (-312.0, -44.2), "web_r": 11.0}, "neck_edge_r": 1.5,
     # bow piece
-    "ear_r": 7.5, "ear_low_r": 6.9, "ear_gap": 0.35, "slot_gap": 0.5, "seat": (1.2, 8.0), "seat_front_x": -311.5, "ear_foot_r": 3.0, "pocket_edge_r": 1.5, "root_z": (-7.0, 5.0), "root_top_r": 3.0,
-    "ear_window": ((-345.0, 8.4), (-324.0, 3.4), (-333.0, -8.6)), "ear_window_r": 2.5,
+    "ear_r": 7.5, "ear_low_r": 6.9, "ear_gap": 0.35, "slot_gap": 0.5, "seat": (1.2, 8.0), "seat_front_x": -311.5, "ear_foot_r": 3.0, "pocket_edge_r": 1.5, "root_z": (-7.0, 3.4), "root_top_r": 3.0,
+    "ear_window": ((-345.0, 8.4), (-324.5, 2.0), (-333.0, -8.6)), "ear_window_r": 2.5,
     # windows in the bones, hidden by the wood: u from-to, v from-to down the grip
     "bone_windows_uv": ((66.0, 89.5, 6.0, 31.5), (108.5, 115.0, 5.0, 33.0)), "bone_window_r": 3.0,
     # rod and thumb lever (left side)
     "rod_at": 2.2, "rod_h": 3.0, "lever_pin_u": 52.0, "crank": 9.0, "lever_arm": 18.0, "lever_pin_d": 6.0, "crank_pin_d": 4.0, "rod_half": 3.0, "lever_y": (9.5, 13.0), "pad_y": 17.0,
-    "wood_from_B": 26.0, "wood_to_lever": 1.0, "wood_line_r": 5.0, "spring_1": (20.0, 35.0, -1.8), "spring_2": (52.6, 67.0, 2.2), "spring_d": 5.0,
+    "wood_from_B": 28.5, "wood_to_lever": 1.0, "wood_line_r": 5.0, "spring_1": (22.5, 37.5, -1.8), "spring_2": (52.6, 67.0, 2.2), "spring_d": 5.0,
     "screws_uv": ((30.0, 19.0), (56.0, 18.0), (99.0, 17.5)), "screw_d": 5.0, "screw_head_d": 8.5, "screw_head_h": 3.5,
 }
 D = DIM
@@ -143,52 +143,70 @@ WEDGE_END = D["cam_out"] + 0.6
 
 
 def half(u):
-    return D["key_h"] / 2 - TW * max(0.0, WEDGE_END - u)
+    return D["key_h"] / 2 - D["key_step"] - TW * max(0.0, WEDGE_END - u)
 
 
 def key_end():
     """The key's end outside the bones: a wedge that sits between the horn and the free side of the cam."""
-    u0, e, w, r = D["key_tip"], D["key_tip"] + D["key_len"], D["key_h"] / 2, D["key_corner_r"]
-    q = Polygon([loc(u0, -half(u0)), loc(WEDGE_END, -w), loc(e, -w), loc(e, w), loc(WEDGE_END, w), loc(u0, half(u0))])
-    return unary_union([q.buffer(-r, 32).buffer(r, 32), q.intersection(rect(D["cam_out"] - 0.5, 60, -30, 30))])
+    u0, e, w, r, k = D["key_tip"], D["key_tip"] + D["key_len"], half(99), D["key_corner_r"], D["key_step"]
+    q = Polygon([loc(u0, -half(u0)), loc(WEDGE_END, -w), loc(e, -w), loc(e, w), loc(WEDGE_END, w), loc(u0, half(u0))]).buffer(-r, 32).buffer(r, 32)
+    return q.intersection(unary_union([key_mid().buffer(-k, 32), rect(u0 - 1, u0 + 3, -30, 30)]))      # a small step inside the block in the bones all round, so that it can't rub there
 
 
-def _mirror(g):
-    c = np.array(g.exterior.coords) - B
-    return Polygon([tuple(B + U * (q @ U) - V * (q @ V)) for q in c])
-
-
-def _cam_r(x):
-    """Radius of the cam's back, x deg behind the horn that stops the opening (one round back, a little lower at the horns' tips)."""
-    k = D["horn_back"]
-    xs, ys = [0, 14, 40, 65, 105, 122, 140], [0, k, k, k, k, k, 0]
-    i = min(5, max(0, int(np.searchsorted(xs, x)) - 1))
-    z = min(1.0, max(0.0, (x - xs[i]) / (xs[i + 1] - xs[i])))
-    return D["cam_out"] + ys[i] + (ys[i + 1] - ys[i]) * z * z * (3 - 2 * z)
+@lru_cache(1)
+def long_link_path():
+    """Outline of the long link as exact lines and arcs, tangent to each other: [(from, to, centre or None)], clockwise. Arm, notch for the key down, round back, notch folded."""
+    ri, ro, rl, rt = D["cam_in"], D["cam_out"] + D["horn_back"], D["long_low_r"], D["long_top_r"]
+    turn = R(-math.radians(REL))
+    lp = lambda u, t: U * u + V * t                                # everything about B; a line is (point, direction), the metal on its right
+    wall, flank = (lp(ri, 0), -V), (lp(WEDGE_END, -half(99)), unit(U - V * TW))
+    m = lambda q: U * (q @ U) - V * (q @ V)                        # upside down: the same notch for the folded place
+    wall2, flank2 = ((turn @ m(q), -(turn @ m(d))) for q, d in (wall, flank))
+    e = B0 - B
+    g, h = math.asin((rl - rt) / np.linalg.norm(e)), math.atan2(e[1], e[0])
+    side = lambda k: (lambda n: (n * rl, n))(np.array([math.cos(h + k * (math.pi / 2 - g)), math.sin(h + k * (math.pi / 2 - g))]))
+    (pf, nf), (pb, nb) = side(-1), side(1)
+    right = lambda d: np.array([d[1], -d[0]])
+    front, back = (pf, np.array([nf[1], -nf[0]])), (pb, np.array([nb[1], -nb[0]]))
+    def two(l1, l2, r, inside):                                    # arc between two lines; inside: a hollow corner
+        k = -r if inside else r
+        a1, a2 = l1[0] + right(l1[1]) * k, l2[0] + right(l2[1]) * k
+        t = np.linalg.solve(np.array([l1[1], -l2[1]]).T, a2 - a1)[0]
+        c = a1 + l1[1] * t
+        return c - right(l1[1]) * k, c - right(l2[1]) * k, c
+    def tip(l, r, first):                                          # arc between a flank and the round back
+        a = l[0] + right(l[1]) * r
+        z = a @ l[1]
+        t = -z + (1 if first else -1) * math.sqrt(z * z - a @ a + (ro - r) ** 2)
+        c = a + l[1] * t
+        q = c - right(l[1]) * r, unit(c) * ro
+        return (*q, c) if first else (*q[::-1], c)
+    rc, rf, rh = D["long_corner_r"], D["horn_foot_r"], D["horn_tip_r"]
+    top = (e + nb * rt, e + nf * rt, e)
+    arcs = [top, two(front, wall, rc, False), two(wall, flank, rf, True), tip(flank, rh, True), tip(flank2, rh, False), two(flank2, wall2, rf, True), two(wall2, back, rc, False)]
+    arcs.insert(4, (arcs[3][1], arcs[4][0], np.zeros(2)))
+    out = []
+    for i, (p, q, c) in enumerate(arcs):
+        out.append((p + B, q + B, c + B))
+        n = arcs[(i + 1) % len(arcs)][0]
+        if np.linalg.norm(n - q) > 1e-6:
+            out.append((q + B, n + B, None))
+    return out
 
 
 @lru_cache(1)
 def long_link():
-    ri, ro, k = D["cam_in"], D["cam_out"], D["key_deg"]
-    w = D["key_h"] / 2
-    ext = Polygon([loc(ri - 3, -half(ri - 3)), loc(WEDGE_END, -w), loc(40, -w), loc(40, 60), loc(ri - 3, 60)])
-    ray = lambda a, q: tuple(B + q * np.array([math.cos(math.radians(a)), math.sin(math.radians(a))]))
-    land = Polygon([tuple(B)] + [ray(a, _cam_r(k - a)) for a in np.arange(k - REL, k + 0.1, 1.5)])
-    land = land.difference(ext).difference(affinity.rotate(_mirror(ext), -REL, origin=tuple(B)))
-    arm = unary_union([circ(B0, D["long_top_r"]), circ(B, D["long_low_r"])]).convex_hull
-    way = Polygon([tuple(B)] + [ray(a, 40) for a in np.arange(k - REL - 27, k + 27.1, 2)])
-    q = big(unary_union([arm.difference(way), circ(B, ri), land]))
-    q = big(q.buffer(0.6).buffer(-1.2).buffer(0.6))
-    rf, uf = D["horn_foot_r"], D["horn_foot_at"]
-    for sg in (1, -1):
-        c = circ(loc(uf, sg * (rf - half(uf))), rf)
-        f = Polygon([loc(uf - rf - 1.5, -sg * (half(uf) + 0.3)), loc(uf, -sg * (half(uf) + 0.3)), loc(uf, sg * (rf - half(uf))), loc(uf - rf - 1.5, sg * (rf - half(uf)))])
-        if sg < 0:
-            c, f = (affinity.rotate(g, -REL, origin=tuple(B)) for g in (c, f))
-        q = q.union(f).difference(c)
-    q = big(q.buffer(-0.4, 32).buffer(1.5, 32).buffer(-1.1, 32))   # no hollow corner under R1.1
-    t = D["horn_tip_r"]                                            # the horns' tips are near the hand: rounder there only
-    return big(unary_union([q.buffer(-t, 32).buffer(t + 0.004, 32), q.intersection(circ(B, D["cam_out"] - 1.8, 128))]).buffer(1.2, 32).buffer(-1.6, 32).buffer(0.4, 32).simplify(0.004))
+    pts = []
+    for p, q, c in long_link_path():
+        pts.append(p)
+        if c is not None:
+            r, a0, a1 = np.linalg.norm(p - c), math.atan2(*(p - c)[::-1]), math.atan2(*(q - c)[::-1])
+            da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+            n = max(2, int(abs(da) / math.radians(1.5)) + 1)
+            pts += [c + r * np.array([math.cos(a0 + da * i / n), math.sin(a0 + da * i / n)]) for i in range(1, n)]
+    g = Polygon([tuple(p) for p in pts])
+    assert g.is_valid and g.exterior.is_ccw is False
+    return g
 
 
 # the folded short link lands with its front side on a flat of the bow piece, in the middle layer
