@@ -4,7 +4,7 @@
 DRYFIRE-PARTS proves the shapes; this puts them in Gabriel's CAD so the twin and the order use them.
 
 ## Steps
-1. If DRYFIRE-PARTS says the look changes, park until the coordinator writes Gabriel's yes here. Otherwise go on.
+1. **Gabriel said yes on 12-25 13:15** to the slim shape `w13` on its picture (`docs/cards/DRYFIRE-PARTS-SLIM_look.png`). A visible change from that picture: park.
 2. Back up the parts. Correct the original sketch or feature instead of stacking features; few, named, editable round dimensions; his own old sketches stay (skill `solidworks-2025-mcp`, rehearse on copies on Winder first).
 3. Material, clearances, mates and rebuild checked; the solved STEP and the CAD within 0.02 mm, else solved again.
 4. Old against new in one picture and a small table.
@@ -25,3 +25,4 @@ Any shape DRYFIRE-PARTS did not prove; the cam; the Tensioner's mount.
 - Lower right limb clamp: `MirrorLimbClamp1-3` with its spacer, nuts and washers 2-4 sits 0.1 mm toward its cap (axle 7.75 mm from the clamp's origin, 7.85 on the other three), left by DRYFIRE-GAINS. These parts are fixed, not mated: move the group back 0.1 mm, or mate it if that is as quick, and check against the other three corners.
 - New rebuild warnings to look at: `A. Slider-1` (code 1), `Mates` (code 47).
 - **From DRYFIRE-PARTS-SLIM's audit:** the shape is `w13` (`docs/handoffs/DRYFIRE-PARTS-SLIM.md`, `Tensioner_slim.step`, `CableKnob_slim.step`). When the drawn part is solved, refine the rear corner (-219.5, 12.5, 23) and the middle pocket corner (-202.7, 3.4, 18.9) in the second mesh: both read u 0.75 to 0.78 without a convergence check. Keep the knob groove's middle at z 21, level with the cable's cam end, and put the cable's real slope in that solve: one degree is about 88 N and could take the rear corner past 0.85. Solve the ends of the take-up slot too, not only today's place.
+- **Order of work:** draw it on copies, export, compare and solve there first; save in his CAD last, in one go. The twin tasks that merge meanwhile are checked against his saved files, and CAD-RESYNC-MOUNT follows right after the save.

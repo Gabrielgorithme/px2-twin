@@ -2493,10 +2493,10 @@
    "needs_sw": "edit",
    "priority": 6,
    "deps": [
-    "DRYFIRE-PARTS", "DRYFIRE-PARTS-SLIM"
+    "DRYFIRE-PARTS", "DRYFIRE-PARTS-SLIM", "CAD-RESYNC-LAST"
    ],
    "dep_reason": {
-    "DRYFIRE-PARTS": "the proven shapes", "DRYFIRE-PARTS-SLIM": "the slimmer shape Gabriel asked for"
+    "DRYFIRE-PARTS": "the proven shapes", "DRYFIRE-PARTS-SLIM": "the slimmer shape Gabriel asked for", "CAD-RESYNC-LAST": "it merges only while his CAD is as it read it"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
    "title": "The stronger Tensioner, knob and screw drawn in his CAD",
