@@ -57,7 +57,7 @@ def half_space(y0, y1):
     return [(3, S.occ.addBox(-460, y0, -200, 260, y1 - y0, 300))]
 
 
-def grip_bodies(folded):
+def grip_bodies(folded, pin=False):
     """bone, long link, half key, half pin B, all in the lowered handle's frame; folded: the link turned to its other notch"""
     def make():
         yo, got = D["long_out"], []
@@ -74,7 +74,7 @@ def grip_bodies(folded):
         if folded:
             S.occ.rotate(k, B[0], 0, B[1], 0, 1, 0, -math.radians(L.REL))     # ccw in the side view, as links.lift
         e = S.fuse(S.plate(L.key_mid(), 0, D["long_in"]), S.plate(L.key_end(), D["long_in"], yo))
-        return b + k + e + S.cyl(B, P8, 0, yo)
+        return b + k + e + (S.cyl(B, P8, 0, yo) if pin else [])
     return make
 
 
@@ -82,7 +82,8 @@ def in_handle(vec, s):
     return L.R(L.pose(s)[1]).T @ np.asarray(vec, float)
 
 
-def grip_case(name, s, deg, size=0.6):
+def grip_case(name, s, deg, size=0.6, pin=False):
+    """pin: the round pin B as a steel body in contact (slow); without it the two holes are tied in the mean, as a pin does, and only the key is in contact."""
     r = Q.solve(*Q.cases()[f"knock {'folded' if s else 'down'} {deg}"])
     F = in_handle(400.0 * np.array([math.cos(math.radians(deg)), math.sin(math.radians(deg))]), s) / 2
     FA = in_handle(r["A"], s) / 2
@@ -103,7 +104,8 @@ def grip_case(name, s, deg, size=0.6):
     kc = np.array(loc((D["key_tip"] + D["cam_out"]) / 2, 0))
     ks = np.array(loc(D["key_tip"] + D["key_len"] / 2, 0))
     con = [fe.contact(near(kc, 7.2, yl + 0.01, yo - 0.01, 2), near(kc, 7.6, yl + 0.01, yo - 0.01, 1), mu=0.0, k=KC),
-           fe.contact(near(ks, 7.2, yi - 0.5, yb + 0.5, 2), near(ks, 7.6, yi + 0.01, yb - 0.01, 0), mu=0.0, k=KC),
+           fe.contact(near(ks, 7.2, yi - 0.5, yb + 0.5, 2), near(ks, 7.6, yi + 0.01, yb - 0.01, 0), mu=0.0, k=KC)]
+    con += [] if not pin else [
            fe.contact(hole(B, P8, 0, ym), {**hole(B, P8, 3, ym), **fe.box([-400, yi - 1, -100], [-300, yb + 0.1, 0], centroid=True)}, mu=0.0, k=KC),
            fe.contact(hole(B, P8, 1, ym), {**hole(B, P8, 3, ym), **fe.box([-400, yl - 0.1, -100], [-300, yo + 0.1, 0], centroid=True)}, mu=0.0, k=KC)]
     flat = lambda y, body, *cs: [fe.plane("y", y, **fe.box([c[0] - k, y - 0.1, c[1] - k], [c[0] + k, y + 0.1, c[1] + k]), body=body) for c, k in cs]
@@ -111,14 +113,13 @@ def grip_case(name, s, deg, size=0.6):
     away = lambda c, to, d: np.asarray(c) + L.unit(np.asarray(to) - c) * d
     fix = [fe.fix(hole(b0, P8, 1, (yl + yo) / 2), "x", cyl=[v3(b0), [0, 1, 0]]),
            fe.fix(flat(yo, 1, (away(b0, B, -5.6), 2.2), (away(b0, B, 6.5), 2.2), (away(B, b0, 8.0), 2.6)), "y"),
-           fe.fix(fe.plane("y", 0.0, body=2), "y"), fe.fix(fe.plane("y", 0.0, body=3), "y"),
+           fe.fix(fe.plane("y", 0.0, body=2), "y"),
            fe.fix(flat(yi, 0, (h1, 5.5), (h2, 5.5), (away(B, A, -7.5), 2.2)), "y"),
            fe.fix({**near(loc(D["key_tip"] + D["key_len"], 0), 4.6, -0.1, 3.0, 2), "normal": ux}, "x", rect=[ux, [0.0, 1.0, 0.0]]),
-           fe.stabilize(v3(B, 0.0), "x", body=3), fe.stabilize(v3(B, 0.0), "z", body=3)]
-    fix = fix[:-2] + [fe.stabilize(v3(B + (4, 0), 0.0), "z", body=3)]                # the pin may not spin
-    return dict(name=name, geometry=step("grip_folded" if s else "grip_down", grip_bodies(bool(s)), 4), material=["7075-T6", "7075-T6", "7075-T6", STEEL], fix=fix, loads=lds, contacts=con,
-                first_inc=1.0, h=2.6, curvature=8, refine=[{"at": v3(loc(D["key_tip"] + 1, t), 11), "r": 5.0, "h": size} for t in (-hk, hk)] + [{"at": v3(loc(D["key_tip"] + D["key_len"] / 2, t), 8.5), "r": 5.0, "h": size} for t in (-hk, hk)]
-                + [{"at": v3(c, ym), "r": 6.5, "h": size * 1.7} for c in (A, B)] + [{"at": v3(loc(D["key_tip"] - 1.4, hk - 1), ym), "r": 4.0, "h": size}], converge=False)
+           *([fe.fix(fe.plane("y", 0.0, body=3), "y"), fe.stabilize(v3(B + (4, 0), 0.0), "z", body=3)] if pin else [])]                # the pin may not spin
+    return dict(name=name, geometry=step(("grip_folded" if s else "grip_down") + ("_pin" if pin else ""), grip_bodies(bool(s), pin), 4 if pin else 3), material=["7075-T6"] * 3 + [STEEL] * pin, ties=[] if pin else [fe.tie(hole(B, P8, 0, ym), hole(B, P8, 1, (yl + yo) / 2), "xz")], fix=fix, loads=lds, contacts=con,
+                first_inc=1.0, h=2.7, curvature=6, refine=[{"at": v3(loc(D["key_tip"] + 2, t), 11), "r": 4.0, "h": size} for t in (-hk, hk)] + [{"at": v3(loc(D["key_tip"] + D["key_len"] / 2, t), 8.5), "r": 4.0, "h": size} for t in (-hk, hk)]
+                + [{"at": v3(c, ym), "r": 5.0, "h": 1.7} for c in (A, B)] + [{"at": v3(loc(D["key_tip"] - 1.4, hk - 1), ym), "r": 3.0, "h": size}], converge=False)
 
 
 def bow_bodies():
@@ -214,7 +215,7 @@ def main():
     f, fine = HERE / "fe.json", "--fine" in sys.argv
     for n in [a for a in sys.argv[1:] if not a.startswith("--")] or CASES:
         try:
-            r = fe.solve(CASES[n](FINE if fine else 1.0), timeout_s=1500.0)
+            r = fe.solve(CASES[n](FINE if fine else 1.0), timeout_s=3000.0)
         except fe.FEError as err:
             print(n, "FAILED", str(err)[:1500], flush=True)
             continue
