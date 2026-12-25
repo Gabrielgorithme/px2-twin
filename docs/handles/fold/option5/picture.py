@@ -1,0 +1,50 @@
+"""HANDLE-DESIGN-5: Gabriel's one picture: the handle down and folded on the bow, and one close-up of the finish (his knurl beside the faded one).
+
+Run after bodies.py and "knurl.py draw": C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/option5/picture.py [--draw]
+-> docs/cards/HANDLE-DESIGN-5_handle.png
+"""
+import sys
+
+from PIL import Image, ImageDraw, ImageFont
+
+import bodies as S
+from links import I
+
+sys.path.insert(0, str(I.ROOT / "docs" / "handles" / "fold"))
+import render as V  # noqa: E402
+
+OUT = S.W / "pic"
+g = I.g(70, 18)
+V.CAMS["o5"] = {"target": [-330, 6, -45], "dir": [-0.62, 0.70, 0.35], "dist": 640, "fov": 25}
+V.CAMS["o5_near"] = {"target": [g[0], 13, g[1]], "dir": [-0.42, 0.88, 0.22], "dist": 260, "fov": 17}
+V.SHOTS.update({"o5_all": ("o5", 0, False), "o5_near": ("o5_near", 0, False)})
+
+
+def font(n):
+    return ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", n)
+
+
+def main():
+    if "--draw" in sys.argv:
+        for style, tag, shots in (("faded", "down", ["o5_all", "o5_near"]), ("faded", "folded", ["o5_all"]), ("his", "down", ["o5_near"])):
+            V.render(S.W / style / f"{tag}.json", OUT / f"{style}_{tag}", only=shots, gif=False)
+    im = lambda a, n: Image.open(OUT / a / f"{n}.png").convert("RGB")
+    bg = (244, 245, 246)
+    c = Image.new("RGB", (1600, 1500), bg)
+    d = ImageDraw.Draw(c)
+    ink = (34, 38, 44)
+    d.text((40, 22), "Your wood handle on two metal bones, folding up", font=font(46), fill=ink)
+    box = (330, 60, 1330, 1160)
+    for x, a, t in ((0, "faded_down", "Down"), (800, "faded_folded", "Folded")):
+        c.paste(im(a, "o5_all").crop(box).resize((800, 880), Image.LANCZOS), (x, 100))
+        d.text((x + 40, 112), t, font=font(38), fill=ink)
+    for x, a, t in ((0, "his_down", "Your ball-mill grip"), (800, "faded_down", "Same, fading out at the edges")):
+        c.paste(im(a, "o5_near").crop((200, 330, 1400, 870)).resize((790, 356), Image.LANCZOS), (x + 5, 1070))
+        d.text((x + 40, 1008), t, font=font(38), fill=ink)
+    f = I.ROOT / "docs" / "cards" / "HANDLE-DESIGN-5_handle.png"
+    c.resize((1280, 1200), Image.LANCZOS).quantize(220, method=Image.Quantize.MEDIANCUT).save(f, optimize=True)
+    print(f, f.stat().st_size // 1000, "kB")
+
+
+if __name__ == "__main__":
+    main()

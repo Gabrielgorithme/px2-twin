@@ -1,0 +1,190 @@
+"""HANDLE-DESIGN-5: CalculiX solves of the metal in both positions, on Winder, real contact at pins, key and bow. Writes fe.json.
+
+Load: the 400 N knock at the grip end (assumed, once, no yield), in the worst of 72 directions per part (loads.py). Halves: y = 0 is a mirror plane.
+  lock_down / lock_folded    left bone, left long link, half the key, half of pin B: the knock on the grip, the short link's pull on pin A's hole
+  arm_folded                 the same bodies, folded, short link on its seat: largest pull on pin A
+  bow_down / bow_folded ...  half the bow piece with pins A0 and B0, held under the M6 heads and pressed on a block of the bow
+Run: C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/option5/fe.py [case ...] [--fine]
+"""
+import hashlib
+import inspect
+import json
+import math
+import sys
+
+import gmsh
+import numpy as np
+from shapely import affinity
+from shapely.geometry import Polygon
+
+import links as L
+import loads as Q
+import bodies as S
+from links import A0, B0, A, B, D, HERE, I, M, O2, loc
+from tools import fe
+
+W = S.W
+KC = 2.0e5
+v3 = lambda p, y=0.0: [float(p[0]), float(y), float(p[1])]
+STEEL = {"name": "hardened dowel", "E": 210000.0, "nu": 0.3, "Sy": 1100.0}
+SY, FAT = 460.0, 338.0
+P8 = D["pin_d"]
+
+
+def step(name, make, n):
+    """STEP written once per shape (outlines and the functions that build it): its bytes are part of the solve's cache key."""
+    gs = [L.bone(), L.long_link(), L.key_mid(), L.key_end(), L.key_slot(0.0), L.crank_window(), *L.bone_windows()] if name.startswith("grip") else [L.ear(), L.fin(), L.pocket(), L.ear_window()]
+    fs = [S.bone, S.long_link, grip_bodies] if name.startswith("grip") else [S.bow_piece, S.foot_bead, bow_bodies]
+    src = hashlib.sha256((name + "".join(g.wkb_hex for g in gs) + "".join(inspect.getsource(q) for q in fs) + repr([D[k] for k in ("A", "B", "A0", "B0", "pin_d", "pin_short_len", "screws_uv", "screw_d", "lever_pin_d", "plate_in", "plate_out", "long_in", "long_out")])).encode()).hexdigest()
+    f, tag = W / f"fe_{name}.step", W / f"fe_{name}.sha"
+    if f.exists() and tag.exists() and tag.read_text() == src:
+        return str(f)
+    W.mkdir(parents=True, exist_ok=True)
+    S.begin(name)
+    b = make()
+    S.occ.remove([e for e in S.occ.getEntities(3) if e not in b], recursive=True)
+    S.occ.synchronize()
+    assert len(b) == n, (name, len(b))
+    gmsh.write(str(f))
+    gmsh.finalize()
+    tag.write_text(src)
+    return str(f)
+
+
+def half_space(y0, y1):
+    return [(3, S.occ.addBox(-460, y0, -200, 260, y1 - y0, 300))]
+
+
+def grip_bodies(folded):
+    """bone, long link, half key, half pin B, all in the lowered handle's frame; folded: the link turned to its other notch"""
+    def make():
+        yi, yo = D["plate_in"], D["long_out"]
+        b = S.bone(1, plain=True, slot=0.0)
+        b = S.cut(b, S.plate(L.O2.below(-104), 0, 20))            # the grip below the second screw carries nothing new
+        k = S.long_link(True)
+        if folded:
+            S.occ.rotate(k, B[0], 0, B[1], 0, 1, 0, math.radians(L.REL))
+        e = S.fuse(S.plate(L.key_mid(), 0, D["long_in"]), S.plate(L.key_end(), D["long_in"], yo))
+        return b + k + e + S.cyl(B, P8, 0, yo)
+    return make
+
+
+def in_handle(vec, s):
+    return L.R(L.pose(s)[1]).T @ np.asarray(vec, float)
+
+
+def grip_case(name, s, deg, size=0.6):
+    r = Q.solve(*Q.cases()[f"knock {'folded' if s else 'down'} {deg}"])
+    F = in_handle(400.0 * np.array([math.cos(math.radians(deg)), math.sin(math.radians(deg))]), s) / 2
+    FA = in_handle(r["A"], s) / 2
+    yi, yb, yl, yo = D["plate_in"], D["plate_out"], D["long_in"], D["long_out"]
+    ym = (yi + yb) / 2
+    h1, h2 = L.screw_at()[0], L.screw_at()[1]                     # the force at the grip end as two forces on the clamp screws
+    a, e = h2 - h1, Q.END - h1
+    # statically the same: F at the end = F at h2 + a couple, given as a pair square to h1-h2
+    n = np.array([-a[1], a[0]]) / np.linalg.norm(a)
+    m = L.cr(Q.END - h2, F)
+    pair = n * m / np.linalg.norm(a)                              # +pair at h2, -pair at h1: moment cr(a, pair) = m
+    hole = lambda c, d, body, y: fe.cyl(v3(c, y), [0, 1, 0], d / 2, tol=0.05, body=body)
+    lds = [fe.force(hole(h2, D["screw_d"], 0, ym), v3(F + pair)), fe.force(hole(h1, D["screw_d"], 0, ym), v3(-pair)), fe.bearing(hole(A, P8, 0, ym), v3(FA))]
+    turn = math.radians(-L.REL) if s else 0.0
+    b0 = B + L.R(turn) @ (B0 - B)
+    near = lambda c, k, y0, y1, body: {**fe.box([c[0] - k, y0, c[1] - k], [c[0] + k, y1, c[1] + k], centroid=True), "body": body}
+    kc = np.array(loc((D["key_tip"] + D["cam_out"]) / 2, 0))
+    ks = np.array(loc(D["key_tip"] + D["key_len"] / 2, 0))
+    con = [fe.contact(near(kc, 7.2, yl + 0.01, yo - 0.01, 2), near(kc, 7.6, yl + 0.01, yo - 0.01, 1), mu=0.0, k=KC),
+           fe.contact(near(ks, 7.2, yi - 0.5, yb + 0.5, 2), near(ks, 7.6, yi + 0.01, yb - 0.01, 0), mu=0.0, k=KC),
+           fe.contact(hole(B, P8, 0, ym), {**hole(B, P8, 3, ym), **fe.box([-400, yi - 1, -100], [-300, yb + 0.1, 0], centroid=True)}, mu=0.0, k=KC),
+           fe.contact(hole(B, P8, 1, ym), {**hole(B, P8, 3, ym), **fe.box([-400, yl - 0.1, -100], [-300, yo + 0.1, 0], centroid=True)}, mu=0.0, k=KC)]
+    flat = lambda y, body, *cs: [fe.plane("y", y, **fe.box([c[0] - k, y - 0.1, c[1] - k], [c[0] + k, y + 0.1, c[1] + k]), body=body) for c, k in cs]
+    ux = v3(L.U)
+    away = lambda c, to, d: np.asarray(c) + L.unit(np.asarray(to) - c) * d
+    fix = [fe.fix(hole(b0, P8, 1, (yl + yo) / 2), "x", cyl=[v3(b0), [0, 1, 0]]),
+           fe.fix(flat(yo, 1, (away(b0, B, -5.6), 2.2), (away(b0, B, 6.5), 2.2), (away(B, b0, 8.0), 2.6)), "y"),
+           fe.fix(fe.plane("y", 0.0, body=2), "y"), fe.fix(fe.plane("y", 0.0, body=3), "y"),
+           fe.fix(flat(yi, 0, (h1, 5.5), (h2, 5.5), (away(B, A, -7.5), 2.2)), "y"),
+           fe.fix({**near(loc(D["key_tip"] + D["key_len"], 0), 4.6, -0.1, 3.0, 2), "normal": ux}, "x", rect=[ux, [0.0, 1.0, 0.0]]),
+           fe.stabilize(v3(B, 0.0), "x", body=3), fe.stabilize(v3(B, 0.0), "z", body=3)]
+    fix = fix[:-2] + [fe.stabilize(v3(B + (4, 0), 0.0), "z", body=3)]                # the pin may not spin
+    return dict(name=name, geometry=step("grip_folded" if s else "grip_down", grip_bodies(bool(s)), 4), material=["7075-T6", "7075-T6", "7075-T6", STEEL], fix=fix, loads=lds, contacts=con,
+                first_inc=1.0, h=2.6, curvature=8, refine=[{"at": v3(loc(D["key_tip"] + 1, t), 11), "r": 5.0, "h": size} for t in (-4, 4)] + [{"at": v3(loc(D["key_tip"] + D["key_len"] / 2, t), 7), "r": 5.0, "h": size * 1.5} for t in (-4, 4)]
+                + [{"at": v3(c, ym), "r": 6.5, "h": size * 1.7} for c in (A, B)], converge=False)
+
+
+def bow_bodies():
+    d, yo = O2.D_, D["long_out"]
+    b = S.both(S.bow_piece(), half_space(0, 60))
+    b = b + S.cyl(A0, P8, 0, D["pin_short_len"] / 2) + S.cyl(B0, P8, 0, yo)                # in this order: the STEP keeps it
+    blk = S.plate(M.biggest(O2.bow_line().intersection(Polygon([(-330, -21), (-330, 40), (-306.25, 22.2), (-294, 22.2), (-294, -21)]))), 0, 7.3, 0.005)
+    return b + blk
+
+
+def bow_case(name, key, size=0.8):
+    r = Q.solve(*Q.cases()[key])
+    yi, yb, yo = D["plate_in"], D["plate_out"], D["long_out"]
+    ym = (yi + yb) / 2
+    pinface = lambda c, body, y0, y1: {**fe.cyl(v3(c), [0, 1, 0], P8 / 2, tol=0.05, body=body), **fe.box([c[0] - 5, y0, c[1] - 5], [c[0] + 5, y1, c[1] + 5], centroid=True)}
+    bore = lambda c: fe.cyl(v3(c, ym), [0, 1, 0], P8 / 2, tol=0.05, body=0)
+    lds = [fe.bearing(pinface(A0, 1, -0.1, D["short_half"]), v3(r["A0"] / 2)), fe.bearing(pinface(B0, 2, D["long_in"], yo + 0.1), v3(r["B0"] / 2))]
+    if np.linalg.norm(r["seat"]) > 1:
+        m, lo, hi = (L.SEAT[0] + L.SEAT[1]) / 2, np.minimum(*L.SEAT) - 0.6, np.maximum(*L.SEAT) + 0.6
+        lds.append(fe.force({**fe.box([lo[0], -0.1, lo[1]], [hi[0], yi, hi[1]], centroid=True), "normal": v3(-L.FN), "body": 0}, v3(r["seat"] * -1 / 2 if r["seat"] @ L.FN < 0 else r["seat"] / 2)))
+    n3 = v3(M.N)
+    n_ = [-q for q in n3]
+    fix = [fe.fix(fe.plane("y", 0.0, body=k), "y") for k in range(4)]
+    for y in (0.0, 15.0):
+        o = M.face_pt(I.M6_Z, O2.D_["base_t_screws"] - 4.0)
+        fix.append(fe.fix({**fe.box([o[0] - 6, y - 5.6, o[1] - 6], [o[0] + 6, y + 5.6, o[1] + 6], centroid=True), "normal": n3, "body": 0}, "xyz"))
+    fix.append(fe.fix({**fe.box([-316, -1, -20], [-285, 21, 20], centroid=True), "normal": n_, "body": 3}, "xyz"))
+    face = lambda body, sg: {**fe.box([-326, -0.1, -11], [-300, 21, 23], centroid=True), "normal": [sg * q for q in n3], "body": body}
+    fix += [fe.stabilize(v3(c + (4, 0), 0.0), "z", body=k) for c, k in ((A0, 1), (B0, 2))]
+    con = [fe.contact(bore(A0), pinface(A0, 1, yi - 0.6, yb + 0.1), mu=0.0, k=KC), fe.contact(bore(B0), pinface(B0, 2, -0.1, yb + 0.6), mu=0.0, k=KC), fe.contact(face(0, -1), face(3, 1), mu=0.0, k=KC)]
+    return dict(name=name, geometry=step("bow", bow_bodies, 4), material=["7075-T6", STEEL, STEEL, "7075-T6"], fix=fix, loads=lds, contacts=con, first_inc=1.0, h=2.8, curvature=8,
+                refine=[{"at": v3(A0, ym), "r": 6.5, "h": size}, {"at": v3(B0, ym), "r": 6.5, "h": size}], converge=False)
+
+
+CASES = {"lock_down": lambda z: grip_case("o5_lock_down", 0, 195, 0.6 * z), "lock_folded": lambda z: grip_case("o5_lock_folded", 1, 185, 0.6 * z), "arm_folded": lambda z: grip_case("o5_arm_folded", 1, 35, 0.6 * z),
+         "bow_down": lambda z: bow_case("o5_bow_down", "knock down 185", 0.8 * z), "bow_folded": lambda z: bow_case("o5_bow_folded", "knock folded 35", 0.8 * z), "bow_folded_back": lambda z: bow_case("o5_bow_folded_back", "knock folded 240", 0.8 * z)}
+PART = {"lock": ("bone", "long link", "key", "pin B"), "arm": ("bone", "long link", "key", "pin B"), "bow": ("bow piece", "pin A0", "pin B0", "block of the bow")}
+
+
+def peaks(r, names):
+    """The highest places of every body, 2.5 mm apart."""
+    q = r.fields()
+    X, vm, body, out = q["nodes"], q["vm"], np.asarray(q["body"]), {}
+    for i, n in enumerate(names):
+        nd = np.unique(q["tets"][body == i])
+        t, far = nd[np.argsort(-vm[nd])[:1500]], []
+        for j in t:
+            if all(np.linalg.norm(X[j] - X[m]) > 2.5 for m in far) and len(far) < 6:
+                far.append(j)
+        lim = 1100.0 if n.startswith("pin") else SY
+        out[n] = {"u_knock": round(float(vm[t[0]]) / lim, 3), "MPa_at_x_y_z": [[round(float(vm[j])), *np.round(X[j], 1).tolist()] for j in far]}
+    return out
+
+
+def short_lane(secs, gb):
+    """Tell Winder's queue how long these solves take, so that they run beside a long one."""
+    from tools.fe import api
+    run = api.ccx.run_ccx
+    api.ccx.run_ccx = lambda inp, where, timeout_s, hint=None: run(inp, where, timeout_s, hint={**(hint or {}), "expect_s": secs, "peak_gb": gb})
+
+
+def main():
+    short_lane(280.0, 4.0)
+    f, fine = HERE / "fe.json", "--fine" in sys.argv
+    for n in [a for a in sys.argv[1:] if not a.startswith("--")] or CASES:
+        try:
+            r = fe.solve(CASES[n](0.62 if fine else 1.0), timeout_s=1500.0)
+        except fe.FEError as err:
+            print(n, "FAILED", str(err)[:1500], flush=True)
+            continue
+        out = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        k = n + ("_fine" if fine else "")
+        out[k] = {"key": r["key"], "nodes": r["n_nodes"], "max_disp_mm": round(float(r["max_disp"]), 3), "warnings": [str(w)[:260] for w in (r.warnings or [])], "parts": peaks(r, PART[n.split("_")[0]])}
+        f.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+        print(k, json.dumps(out[k]), flush=True)
+
+
+if __name__ == "__main__":
+    main()

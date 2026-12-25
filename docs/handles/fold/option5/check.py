@@ -1,0 +1,91 @@
+"""HANDLE-DESIGN-5: overlaps of the finished 3D bodies over the whole motion, inside corners against the cutter, hand and pinch room -> numbers.json, "checks".
+
+Motion: 0 down .. 1 folded in 41 poses, the key held out as far as the cam pushes it (plus the thumb pulling it right out, both ends).
+Run after bodies.py: C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/option5/check.py
+"""
+import json
+
+import numpy as np
+import trimesh
+from shapely.geometry import box
+from shapely.ops import unary_union
+
+import bodies as S
+import links as L
+from links import D, HERE, I, O2
+
+TOL = 0.5
+B = {}
+for _n in S.PARTS:
+    m = trimesh.load(S.W / f"{_n}.stl")
+    m.merge_vertices(digits_vertex=5)
+    m.update_faces(m.nondegenerate_faces())
+    assert m.is_volume, _n
+    B[_n] = m
+KIND = {n: k for n, (_, k) in S.PARTS.items()}
+
+
+def clashes(s, pull, same=False):
+    pos = {n: m.copy().apply_transform(S.where(KIND[n], s, pull)) for n, m in B.items()}
+    bad, names = {}, list(pos)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            if (KIND[a] == KIND[b]) != same or {a, b} == {"crank pin", "key"}:
+                continue
+            p, q = pos[a], pos[b]
+            if (p.bounds[0] > q.bounds[1] - 0.01).any() or (q.bounds[0] > p.bounds[1] - 0.01).any():
+                continue
+            x = trimesh.boolean.intersection([p, q])
+            v = abs(float(x.volume)) if len(x.faces) else 0.0
+            if v > TOL:
+                bad[f"{a} / {b}"] = round(v, 2)
+    return bad
+
+
+def motion():
+    out = {}
+    T = D["travel"]
+    poses = [(0, 0), (1, 0), (0, T / 2), (1, T / 2), (0, T), (1, T)] + [(float(s), min(T, L.lift(float(s)) + 0.05)) for s in np.r_[0.004, np.linspace(0, 1, 41)[1:-1], 0.996]]
+    for s, d in poses:
+        for k, v in clashes(s, d).items():
+            if v > out.get(k, [0])[0]:
+                out[k] = [v, round(s, 3), round(d, 2)]
+    return out
+
+
+def corners(r=1.1):
+    """mm2 of every outline a cutter of radius r cannot reach (0: every hollow corner is r or larger)."""
+    miss = lambda g: round(g.buffer(r, 64).buffer(-r, 64).difference(g.buffer(0.01)).area, 2)                    # outside walls
+    hole = lambda g: round(g.difference(g.buffer(-r, 64).buffer(r, 64).buffer(0.01)).area, 2)                     # openings
+    pc = L.pocket().intersection(box(-366, -30, -300, 0))
+    return {"outlines": {k: miss(g) for k, g in dict(bone=L.bone(), ear=L.ear(), long_link=L.long_link(), short_link=L.short_link(), key_end=L.key_end(), key_mid=L.key_mid(), rod=L.rod(), lever=L.lever(), core=L.core()).items()},
+            "openings": {**{k: hole(g) for k, g in dict(key_slot=L.key_slot(), crank_window=L.crank_window(), crank_slot=L.crank_slot(), ear_window=L.ear_window(), short_link_room=pc).items()}, "bone_windows": sum(hole(w) for w in L.bone_windows())}}
+
+
+def hand():
+    """A 25 mm finger and the hand's room near what moves."""
+    o = {}
+    moving = lambda s: unary_union([L.on_bow(L.bone(), s)])
+    still = unary_union([L.bow17(), L.base(), L.ear()])
+    # where can skin be caught: gap between the handle's top edge / links and bow parts, by turn
+    rows = []
+    for s in np.linspace(0, 1, 9):
+        g = moving(s)
+        rows.append([round(float(s), 3), round(float(-np.degrees(L.pose(s)[1])), 0), round(g.distance(unary_union([L.bow17(), L.base()])), 1), round(L.long_at(L.long_link(), s).distance(unary_union([I.body(24), L.base()])), 1)])
+    o["way_turn_deg_bone_to_bow_long_link_to_bow_mm"] = rows
+    grip = O2.grip_side(0).intersection(O2.below(-45))
+    o["grip_middle_to_links_folded_mm"] = round(L.on_bow(grip, 1).distance(unary_union([L.long_at(L.long_link(), 1), still])), 1)
+    sw = I.sweep()
+    all_folded = unary_union([L.on_bow(L.bone(), 1), L.on_bow(O2.grip_side(0), 1), L.on_bow(L.lever_way(0.0), 1), L.long_at(L.long_link(), 1), L.short_at(L.short_link(), 1), L.seat_block(), still.difference(L.bow17())])
+    o["everything_folded_to_arm_sweep_mm"] = round(all_folded.distance(sw), 1)
+    return o
+
+
+if __name__ == "__main__":
+    f = HERE / "numbers.json"
+    c = {"overlaps_over_mm3": TOL, "parts_that_stay_together_down": clashes(0, 0, True), "overlaps_worst_mm3_at_way_at_pull": motion(), "cutter_r1_1_misses_mm2": corners(), "hand": hand(),
+         "width_mm": {n: round(float(np.ptp(m.bounds[:, 1])), 2) for n, m in B.items()}}
+    d = json.loads(f.read_text(encoding="utf-8"))
+    d["checks"] = c
+    f.write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps(c, indent=1))
