@@ -1,13 +1,21 @@
-import shutil
 B=r"C:\PX2work\sw_jobs\DRYFIRE-PARTS-CAD"
-swApp.CloseDoc("s5"); shutil.copy2(B+r"\explore\s4.SLDPRT",B+r"\explore\s5.SLDPRT")
-exec(compile(open(r"C:\PX2work\wt2\w6\docs\cad\DRYFIRE-PARTS-CAD\tensioner_edit.py",encoding="utf8").read(),"tensioner_edit.py","exec"),globals())
-d=open_doc(B+r"\explore\s5.SLDPRT"); activate(d)
+for n in ("handles_edit.py",):
+    exec(compile(open(r"C:\PX2work\wt2\w6\docs\cad\DRYFIRE-PARTS-CAD\\"[:-1]+n,encoding="utf8").read(),n,"exec"),globals())
+swApp.CloseAllDocuments(True)
+d=open_doc(B+r"\full\Components\Tensioner.SLDPRT")
+for a_,b_ in (("Sketch10","Sketch_Arm"),("Sketch7","Sketch_KnobSlot"),("Sketch6","Sketch_Plate")):
+    if any((f["name"] if isinstance(f,dict) else f.Name)==a_ for f in features(d)): print(rename(d,a_,b_))
+print(d.Save3(1,0,0)); swApp.CloseAllDocuments(True)
+h=open_doc(B+r"\full\Assemblies\A. Handles.SLDASM"); activate(h)
+state["pos"]=snapshot_all(h)
+print("before",whats_wrong(h))
+for m in mates(h):
+    if m["nom"] in OLD_MATES or m["erreur"]: print(m["nom"],m["erreur"])
+import traceback,sys
 with quiet():
-    try: break_edges(d)
-    finally: print(whats_wrong(d), mass(d)["volume_mm3"])
-for q in feature(d,"Chamfer1").GetFaces():
-    b=[round(v*1000,2) for v in cast(q,"IFace2").GetBox()]
-    if b[2]<0.1: print(face_info(q)["type"],b)
-print(export_step(d,B+r"\explore\Tensioner_x2.step")["ok"])
-print("BOX",[round(v*1000,3) for v in cast(bodies(d)[0],"IBody2").GetBodyBox()])
+    try: h=edit_handles(B+r"\full")
+    except Exception: traceback.print_exc(file=sys.stdout); h=active_doc()
+print("after",whats_wrong(h))
+print("moved",{k:str(v)[:200] for k,v in nothing_moved(state["pos"],snapshot_all(h)).items()} )
+for c in comps(h):
+    if any(k in c.Name2 for k in("M8","CableKnob")): print(c.Name2,c.GetConstrainedStatus(),[round(v*1000,2) for v in c.Transform2.ArrayData[9:12]],[round(v,2) for v in c.Transform2.ArrayData[:9]])

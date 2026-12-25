@@ -39,6 +39,8 @@ def cable_knob(d):
     f = cast(d.FeatureManager, "IFeatureManager").InsertFeatureChamfer(0, 1, 0.3e-3, math.pi / 4, 0, 0, 0, 0)
     cast(f, "IFeature").Name = "Chamfer1"
     dim_rename(d, "D1@Chamfer1", "Edge_W")
+    dim_rename(d, "D2@Chamfer1", "Edge_A")
+    rename(d, "Sketch1", "Sketch_Knob")
 
 
 def shoulder_screw(d):

@@ -3,6 +3,24 @@ Part frame, mm: X forward, Y up (0 = the plate's top), Z sideways. u, v of Sketc
 EDITS = ["Components/Tensioner.SLDPRT"]
 
 
+SKETCHES = {"Sketch10": "Sketch_Arm", "Sketch7": "Sketch_KnobSlot", "Sketch6": "Sketch_Plate"}
+HIS = "Gabriel's own value, unchanged"
+NAMES = {"Sketch10": {"D1": "RootCorner_R", "D3": "RearEnd_R", "D5": "RootStep_X", "D6": "RootStep_Z", "D7": "Root_X"},
+         "Sketch7": {"D1": "Slot_R", "D2": "SlotFront_X", "D3": "SlotFront_Z", "D4": "LegFront_L", "D5": "LegRear_L", "D6": "LegFront_A", "D7": "LegRear_A", "D8": "Knob_Place"},
+         "Sketch6": {"D1": "Front_R", "D2": "Front_X", "D3": "FrontFlat_Z", "D4": "FrontRound_Z", "D5": "FrontCorner_X", "D6": "FrontCorner_Z", "D7": "FrontEdge_Z", "D8": "PlateSide_Z",
+                     "D9": "BlockSide_Z", "D10": "Inner_X", "D11": "FrontCorner_R"}}
+ODD = ("RootStep_X", "RootStep_Z", "Root_X", "SlotFront_X", "SlotFront_Z", "LegFront_L", "LegFront_A", "LegRear_A", "Knob_Place", "FrontFlat_Z", "FrontCorner_X", "Inner_X")
+
+
+def names(d):
+    """Say what each dimension of the three corrected sketches is."""
+    for s, q in NAMES.items():
+        rename(d, s, SKETCHES[s])
+        for a, b in q.items():
+            dim_rename(d, a + "@" + SKETCHES[s], b, why=HIS if b in ODD else None)
+    dim_rename(d, "RearEdge_A@Sketch_Arm", why="the arm's rear edge as Gabriel drew it")
+
+
 def drop(d, name):
     d.ClearSelection2(True)
     assert feature(d, name).Select2(False, 0), name
@@ -69,7 +87,7 @@ def wing(d):
                 entities={"Corner": ("arc", "CC", "Line126.end", "E", "ccw"), "WingFace": ("line", "E", "Line121.start")},
                 relations=[("tangent", "Line126", "Corner"), ("along_x", "WingFace")],
                 dims={"WingFace_Z": ("z", "O", "E", 13.95), "RearEdge_A": ("angle", "WingFace", "Line126", 75.4), "Corner_R": ("rad", "Corner", 8), "Corner_Z": ("z", "O", "CC", 17.55)},
-                why={"RearEdge_A": "the arm's rear edge as Gabriel drew it"})
+                why={"RearEdge_A": "see names()"})
 
 
 def plate(d):
@@ -211,6 +229,7 @@ def edit(root):
     assert not whats_wrong(d), whats_wrong(d)
     corner_rib(d)
     finish(d)
+    names(d)
     return {"volume_mm3": [v0, mass(d)["volume_mm3"]]}
 
 

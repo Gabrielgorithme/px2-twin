@@ -1,13 +1,13 @@
-"""Largest distance between two STEP solids in one frame, both ways, from fine surface meshes (chord error under 0.005 mm).
+"""Largest distance between two STEP solids in one frame, both ways, from fine surface meshes (chord error about 0.01 mm at R5, less on smaller rounds).
 
-    python -m docs.cad.DRYFIRE-PARTS-CAD.compare is not importable (dash): run it as a file:  python docs/cad/DRYFIRE-PARTS-CAD/compare.py A.step B.step"""
+    python docs/cad/DRYFIRE-PARTS-CAD/compare.py A.step B.step"""
 import sys
 
 import numpy as np
 import trimesh
 
 
-def surface(path, h=0.8, curv=90):
+def surface(path, h=1.5, curv=48):
     import gmsh
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
