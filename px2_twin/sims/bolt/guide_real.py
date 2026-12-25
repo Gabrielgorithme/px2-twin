@@ -26,6 +26,7 @@ from px2_twin import cad_outline
 from .design import GuideClearance, _section_segments
 
 MESH_SET = "px2_2026-12-25"
+WALL_178_SET = "px2_2026-12-22"  # the guide before the wall was raised from 1.78 to 1.98 mm: the study sized the raise on it
 NODE = "BoltGuide#1"
 WALL_NEED = 1.35  # mm, BOLT-G's rule rounded up (guideline; need_wall gives 1.342)
 WALL_Y = 3.1  # |y| on the wall's flat top (trough edge 2.74, side face 3.40)

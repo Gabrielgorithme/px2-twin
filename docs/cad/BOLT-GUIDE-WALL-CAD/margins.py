@@ -60,7 +60,7 @@ def as_guide(m, name: str) -> gr.RealGuide:
 
 
 def main() -> None:
-    today = gr.load()
+    today = gr.load(gr.WALL_178_SET)
     old, new = mesh_of(sys.argv[1]), mesh_of(sys.argv[2])
     a = math.atan(today.slope)  # part X runs along the trough bottom, z 0 on it
     M = np.eye(4)

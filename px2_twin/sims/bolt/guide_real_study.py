@@ -9,6 +9,8 @@
    regression row; both slack bounds; friction 0.1 / 0.2 / 0.3. Also the frozen build (SHOT-REGISTRY-REAUDIT's basis).
 3. Roll-out: wall left beside the lifted, pitched shaft at every x of the trough and every instant (`guide_real.roll_out`).
 4. The higher wall that leaves 0.2 mm over the rule after 0.05 mm of machining error.
+The guide here is the one with the 1.78 mm wall (`guide_real.WALL_178_SET`) that the raise was sized on. His CAD has had the
+1.98 mm wall since 12-23; its margins are in docs/cad/BOLT-GUIDE-WALL-CAD/margins.json.
 Everything simulated on assumed inputs. Single process; --check peaks at 1.2 GB (measured), and each further case keeps about 3 MB.
 """
 from __future__ import annotations
@@ -98,7 +100,7 @@ def poses(C: Chain, b, mu: float, slack: str, mu_nock: float | None = None):
     body = bolt_body(b)
     gap, cov = gr.shaft_gap(XS, C.x_r0 + h["travel_mm"][s], h["z_mm"][s],
                             np.radians(h["theta_deg"][s]) + math.atan(C.trough.slope), body.xi_g, 0.5 * b.od,
-                            body.shaft_xi, gr.load())
+                            body.shaft_xi, gr.load(gr.WALL_178_SET))
     row = {"bolt": b.id, "length_mm": b.length, "mu": mu, "slack": slack, "v_mps": r1.v_bolt_mps, "KE_J": r1.KE_bolt_J,
            "nose_lift_mm": pr.max_gap_front_mm, "tail_lift_mm": pr.max_gap_rear_mm, "exit_angle_deg": pr.theta_exit_deg,
            "floor_force_peak_N": pr.N_floor_peak_N}
@@ -116,14 +118,14 @@ def judged(row: dict, walls: dict[str, np.ndarray], gap, cov, travel, x_held: fl
 
 def main() -> None:
     t0 = time.time()
-    G = gr.load()
+    G = gr.load(gr.WALL_178_SET)
     wall = np.maximum(G.wall(XS), 0.0)
     full = XS[wall > wall.max() - 0.01]
     x_held = float(full[0])
     over = XS[wall >= gr.WALL_NEED]
     old = read_guide(latest_cad_export())
     res: dict = {"label": "simulated on assumed inputs (BAL-05 rail model, BAL-03 shot); guide cut from the CAD export",
-                 "guide": {"mesh_set": gr.MESH_SET, "need_exact_mm": gr.need_wall(G.R), "need_used_mm": gr.WALL_NEED,
+                 "guide": {"mesh_set": gr.WALL_178_SET, "need_exact_mm": gr.need_wall(G.R), "need_used_mm": gr.WALL_NEED,
                            "today": {**G.as_read_guide(), "wall_top_mm": float(wall.max()),
                                      "full_wall_x": [float(full[0]), float(full[-1])],
                                      "wall_over_need_x": [float(over[0]), float(over[-1])]},

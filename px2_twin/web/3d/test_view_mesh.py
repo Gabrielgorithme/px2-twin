@@ -33,6 +33,9 @@ KNOWN_GEOMETRY_DIFF = {
     "SliderBody_MidPlate2#1": "FE corners off the final CAD plate by up to 1.62 mm (FE-EXPORT)",
     "SliderBody_MidPlate2#2": "as SliderBody_MidPlate2#1",
 }
+# TEMPORARY until CAD-RESYNC-MOUNT: the knob was solved before its lip got thicker (12-23), 0.31 mm at most off the part. The
+# page marks these fields "older shape"; once that mark is gone the exemption fails the test below.
+OLDER_SHAPE = {"CableKnob#1": 0.35, "CableKnob#2": 0.35}
 
 
 def _index() -> dict:
@@ -61,14 +64,20 @@ def test_fe_mesh_index_covers_every_target_and_files_match():
 
 
 def test_fe_mesh_counts_and_positions():
+    from tools.fe.field_shape import rows as shape_rows
+
     idx = _index()
+    older = {p for (p, _), r in shape_rows().items() if r.get("older")}
+    assert set(OLDER_SHAPE) <= older
     lim = idx["limits"]
     assert lim == {"mid_dist_p95_mm": 0.25, "mid_dist_max_mm": 1.0}
     for part, rows in idx["checks"].items():
         for r in rows:
             assert r["count_ok"] and r["n_edges"] == r["edges_expected"] == r["n_edges_read_back_unique"], (part, r)
             assert r["mid_dist_p50_mm"] <= 0.01, (part, r)  # a pose / mirror / shift error moves the median
-            if part not in KNOWN_GEOMETRY_DIFF:
+            if part in OLDER_SHAPE:
+                assert r["mid_dist_max_mm"] <= OLDER_SHAPE[part], (part, r)
+            elif part not in KNOWN_GEOMETRY_DIFF:
                 assert r["position_ok"], (part, r)
                 assert r["mid_dist_p95_mm"] <= lim["mid_dist_p95_mm"] and r["mid_dist_max_mm"] <= lim["mid_dist_max_mm"]
             if not r["clipped"]:
