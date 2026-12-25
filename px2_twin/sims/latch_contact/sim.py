@@ -3095,6 +3095,9 @@ TRIGGER_PULL_MIN_N = 10.0
 TRIGGER_PULL_TARGET_N = 15.0
 TRIGGER_PULL_CAP_N = 45.0
 PULL_JUDGED_F_N = 331.0
+# STRETCH-ON: the same lightest bow with strings that stretch, for a design that has them (limbs_strings.string_ea_draw_N):
+# 331 x 379.8 / 389.7 (latched force at E 37 with and without, docs/handoffs/DRAW-STRETCH.md). Lighter pull: the stricter case
+PULL_JUDGED_F_STRETCH_N = 322.6
 PULL_JUDGED_MU = 0.05
 PULL_JUDGED_R_MM = 38.0
 PULL_JUDGED_MU_ST = 0.001
@@ -3190,6 +3193,11 @@ def _judged_pull_spec(lt: LatchSpec) -> LatchSpec:
     })
 
 
+def pull_judged_force(design: DesignSpec) -> float:
+    """The lightest latched force of the bow as built, on the strings the design is solved with (N)."""
+    return PULL_JUDGED_F_N if design.limbs_strings.string_ea_draw_N is None else PULL_JUDGED_F_STRETCH_N
+
+
 def _rest_text(lt: LatchSpec) -> str:
     """The trigger rest setting the pull is judged at, named (Gabriel 12-21)."""
     if lt.profile_spec_file and _spec_geometry(lt.profile_spec_file)[0].get("cad_contact"):
@@ -3202,8 +3210,9 @@ def _pull_min_status(pull_N: float) -> str:
     return "FAIL" if pull_N < TRIGGER_PULL_MIN_N else ("WARN" if pull_N < TRIGGER_PULL_TARGET_N else "PASS")
 
 
-def _pull_min_check(sim_name: str, lt: LatchSpec, judged: tuple[float | None, float] | None) -> CheckResult:
-    """latch_trigger_pull_min: lt = the judged latch spec (_judged_pull_spec), judged = pull_from_latched there."""
+def _pull_min_check(sim_name: str, lt: LatchSpec, judged: tuple[float | None, float] | None,
+                    f_N: float = PULL_JUDGED_F_N) -> CheckResult:
+    """latch_trigger_pull_min: lt = the judged latch spec (_judged_pull_spec), judged = pull_from_latched there at f_N."""
     pull = float(judged[1]) if judged is not None else 0.0
     return CheckResult(
         id="latch_trigger_pull_min",
@@ -3218,7 +3227,7 @@ def _pull_min_check(sim_name: str, lt: LatchSpec, judged: tuple[float | None, fl
         fix_id="#31",
         note=(("" if judged is not None else "The trigger never latched: no pull to judge. ")
               + f"FAIL under {TRIGGER_PULL_MIN_N:.0f} N, WARN under the {TRIGGER_PULL_TARGET_N:.0f} N target (Gabriel 12-21). "
-              f"Judged at the bow's lightest latched force {PULL_JUDGED_F_N:.0f} N, nut-sear mu {lt.mu}, finger at r "
+              f"Judged at the bow's lightest latched force {f_N:.0f} N{'' if f_N == PULL_JUDGED_F_N else ' (331 N before string stretch)'}, nut-sear mu {lt.mu}, finger at r "
               f"{lt.trigger_finger_radius_mm:.0f} mm, {_rest_text(lt)}; springs at their lightest-pull ends (assumed): trigger "
               f"{lt.trigger_spring_torque_Nmm:g} / sear {lt.sear_spring_torque_Nmm:g} N.mm, sear-trigger mu {_mu_st(lt.mu, lt):g}. "
               f"This run's own load is in latch_trigger_pull."),
@@ -3234,7 +3243,8 @@ class LatchContactSim(SimModule):
     # latch_trigger_pull keeps this run's pull against the 45 N cap only. Outputs unchanged.
     # CLOSER-IN-SIM 2.8.0: the closer as drawn and the midarm as the nut's stop, from the latch spec's cad_contact; specs
     # without them unchanged.
-    version = "2.8.0"  # 2.6.0 TRIG-HOLD: R6 one-sided (hold <= -2 deg at latch, Gabriel 12-14), check row only; outputs unchanged. 2.5.0 STR-HAND: attach_handover (per-frame contact set and support forces from px2_twin.core.string_handover); default run unchanged. 2.4.0 STR-SEAT: optional f_string_N (the nut-held force at the latched x from a build); default unchanged. 2.3.0
+    # STRETCH-ON 2.9.0: latch_trigger_pull_min judged at 322.6 N where the strings stretch (331 N unchanged elsewhere).
+    version = "2.9.0"  # 2.6.0 TRIG-HOLD: R6 one-sided (hold <= -2 deg at latch, Gabriel 12-14), check row only; outputs unchanged. 2.5.0 STR-HAND: attach_handover (per-frame contact set and support forces from px2_twin.core.string_handover); default run unchanged. 2.4.0 STR-SEAT: optional f_string_N (the nut-held force at the latched x from a build); default unchanged. 2.3.0
     requires = ["draw_force", "stow_kinematics"]
     design_sections = ("carriage", "plates_sliders", "lever", "latch", "limits", "solver")
     OutputModel = LatchContactOutput
@@ -3253,6 +3263,7 @@ class LatchContactSim(SimModule):
             "lever": {k: (design_dict.get("lever") or {}).get(k) for k in ("pivot_B", "crank_radius_mm", "midarm_length_mm")},
             # Content hash, not just the file name: editing a spec must invalidate the cache.
             "profile_spec_sha256": profile_spec_sha256(design_dict["latch"].get("profile_spec_file")),
+            "string_ea_draw_N": design_dict.get("limbs_strings", {}).get("string_ea_draw_N"),  # the pull minimum's judged force
             "export_facet_k": EXPORT_FACET_K,
             "corner_export_k": CORNER_EXPORT_K,
             "limits": design_dict["limits"],
@@ -3430,7 +3441,8 @@ class LatchContactSim(SimModule):
         trig_status = ("PASS" if 0.0 < f_trig <= TRIGGER_PULL_CAP_N
                        else ("FAIL" if f_trig > 70.0 or f_trig <= 0.0 else "WARN"))
         judged_lt = _judged_pull_spec(design.latch)
-        judged_pull = sim.pull_from_latched(PULL_JUDGED_F_N, judged_lt, trig_step)
+        judged_f = pull_judged_force(design)
+        judged_pull = sim.pull_from_latched(judged_f, judged_lt, trig_step)
         stress_status = "PASS" if hertz_mpa <= ns_lim else "WARN"
         self_hold_status = (
             "FAIL"
@@ -3524,7 +3536,7 @@ class LatchContactSim(SimModule):
                       f"{out.string_seat_is_cad}; peaks "
                       + ", ".join(f"{k} {v:.1f}" for k, v in out.peak_pull_models_N.items()) + " N)."),
             ),
-            _pull_min_check(self.name, judged_lt, judged_pull),
+            _pull_min_check(self.name, judged_lt, judged_pull, judged_f),
             CheckResult(
                 id="latch_self_hold",
                 sim=self.name,

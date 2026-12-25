@@ -284,8 +284,14 @@ export async function lookCheck(mode) {
   const lum = (c) => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b; // linear
   const res = { mode };
   if (mode === "2") {
+    // PLAY-CSS-WAIT: a.js starts this check from its own 50 ms poll of the two ready flags, bootLook applies the saved
+    // choices from a 100 ms one: on a loaded PC the check read the page first (choices stored and read, not yet applied).
+    // At most 10 s: choices that are never applied still fail below
+    for (let k = 0; k < 200 && applied.steps.at(-1) !== "true|1"; k++) await wait(50);
     res.dark = body.classList.contains("va-dark");
     res.materials = look.colour === "materials" && !S.effortOn;
+    // what the page read, what it shows and which readiness steps had run: says which of them a failure is about
+    Object.assign(res, { stored: { theme: store.get(KEY_THEME), colour: store.get(KEY_COLOUR) }, colour: look.colour, effort_on: S.effortOn, steps: applied.steps.slice() });
     res.pass = res.dark && res.materials;
   } else {
     document.querySelector('#va-theme [data-theme="dark"]').click();

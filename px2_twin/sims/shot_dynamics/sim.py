@@ -16,6 +16,7 @@ import numpy as np
 
 from px2_twin.core.registry import SimModule
 from px2_twin.core.schema import CadSnapshot, CheckResult, DesignSpec
+from px2_twin.sims.draw_force.stretch import state_of, stored_J
 from px2_twin.sims.shot_dynamics.build import solve_family
 from px2_twin.sims.shot_dynamics.model import (
     DT_US_NOMINAL,
@@ -246,7 +247,7 @@ class ShotDynamicsSim(SimModule):
     name = "shot_dynamics"
     label = "Shot dynamics, time domain (0D + timeline)"
     plane = "XY"
-    version = "1.5.0"  # SHOT-SEAM: the string stiffness passes brace without a kink, stretch table wide enough for a soft cord (one-step force spikes gone; peaks of the string stop up to 1 % higher). 1.4.0 STR-MODEL: optional nock_kink_r (sized cord round the nock's rear round); default None unchanged. 1.3.0 STR-SEAT: optional nut_kink_r (the nut seat's arc radius) for the nut-held energy probe; default None unchanged. 1.2.1 TWIN-CHK: additive timeline field v_nock_mps (the model's own history column); nothing computed changes. 1.2.0 TWIN-5: additive timeline fields (load directions, tangent points, limb strain) and dry_fire_timeline; nothing computed changes. 1.1.0 TWIN-1: optional cam_polylines argument (a proposed cam, e.g. STR-03's cam D), passed to its own draw_force solves (family and nut probe); default None unchanged. 1.0.0 BAL-03
+    version = "1.6.0"  # STRETCH-ON: runs on the draw curve of strings that stretch when the design asks for it, energy for the shot limbs + strings; fixed lengths unchanged. 1.5.0 SHOT-SEAM: the string stiffness passes brace without a kink, stretch table wide enough for a soft cord (one-step force spikes gone; peaks of the string stop up to 1 % higher). 1.4.0 STR-MODEL: optional nock_kink_r (sized cord round the nock's rear round); default None unchanged. 1.3.0 STR-SEAT: optional nut_kink_r (the nut seat's arc radius) for the nut-held energy probe; default None unchanged. 1.2.1 TWIN-CHK: additive timeline field v_nock_mps (the model's own history column); nothing computed changes. 1.2.0 TWIN-5: additive timeline fields (load directions, tangent points, limb strain) and dry_fire_timeline; nothing computed changes. 1.1.0 TWIN-1: optional cam_polylines argument (a proposed cam, e.g. STR-03's cam D), passed to its own draw_force solves (family and nut probe); default None unchanged. 1.0.0 BAL-03
     requires = ["draw_force", "latch_contact", "shot_energy"]
     design_sections = ("limbs_strings", "solver", "latch")
     # CORE-03: the engine passes this package's calibration items (BAL-01 mass items, the shape
@@ -301,12 +302,16 @@ class ShotDynamicsSim(SimModule):
             dfn, probes = DRAW_SIM.solve_at_string_x(design, cad, [x_l], kink_y=nut_ky, length_kink_y=length_kink_y,
                                                      cam_polylines=cam_polylines, kink_r=nut_kink_r)
             if probes and probes[0] is not None:
-                e_shot = float(probes[0].U_J) - float(dfn.brace.U_J)
+                e_shot = stored_J(dfn, probes[0]) - stored_J(dfn, dfn.brace)
+                st = state_of(dfn)
                 nut_held = True
-                basis = (f"nut-held latched state: limb energy above brace with the string on the nut (kink {nut_ky:.4f}) "
+                basis = (f"nut-held latched state: {'limb' if st is None else 'limb and string'} energy above brace with the string on the nut (kink {nut_ky:.4f}) "
                          f"at the latched x {x_l:.3f}, draw_force.solve_at_string_x on the preset's string (length kink "
-                         f"{cad.hook_pin_y_B if length_kink_y is None else length_kink_y}, Lp {dfn.Lp_mm:.3f}); rigid string, "
-                         "i.e. the lengths read as loaded lengths (STR-11 section 9); simulated, limb E assumed")
+                         f"{cad.hook_pin_y_B if length_kink_y is None else length_kink_y}, Lp {dfn.Lp_mm:.3f}); "
+                         + ("rigid string, i.e. the lengths read as loaded lengths (STR-11 section 9)" if st is None else
+                            f"strings that stretch, EA {st.ea_primary_N / 1000.0:g} kN in the slow draw (assumed), lengths "
+                            "true at brace")
+                         + "; simulated, limb E assumed")
         if e_shot is None:
             e_shot = e_bal02 if e_bal02 is not None else f.energy_above_brace_at_x(x_l)
             basis = ("NOT nut-held: the nut probe at the latched x did not converge; "

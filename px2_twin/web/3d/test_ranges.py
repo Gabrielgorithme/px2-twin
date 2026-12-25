@@ -68,7 +68,7 @@ def test_ranges_on_click_and_readings(twin_server):
         drawn = c.js("RG.diff(RG.clean, RG.pix())")
         over = c.js("""(() => { const p = PX2WS.plots['ws-p-draw'], g = p.base.getContext('2d');
           return { px: p.points.map((q) => [...g.getImageData(Math.round(p.X(q.x) * p.dpr), Math.round(p.Y(q.y) * p.dpr), 1, 1).data].slice(0, 3)), hollow: p.points.map((q) => q.hollow),
-                   at: RM.curveAt(PX2V.S.payload, 100) }; })()""")
+                   at: RM.curveAt(PX2V.S.payload, 100), at120: RM.curveAt(PX2V.S.payload, 120), full: RM.curveAt(PX2V.S.payload, 140.5) }; })()""")
         read = {k: c.js(f"RG.click('#ws-readouts .ro[data-k=\"{k}\"]')")["text"] for k in ("F", "hand", "v")}
         if SHOTS:
             c.js("document.querySelector('#ws-readouts .ro[data-k=\"F\"]').click(); true")
@@ -102,6 +102,10 @@ def test_ranges_on_click_and_readings(twin_server):
     assert o["bolt_speed_190"]["title"] in hud["text"]
     assert over["hollow"] == [False, False, True] and max(over["px"][1]) < 80 and min(over["px"][2]) > 200, over
     assert f"170 N at 100 mm, {100 * (170 / over['at'] - 1):+.1f}".replace("-", "−") in read["F"] and "measured" in read["F"], read["F"]
+    # past 103 mm the pull goes on in the timeline's latch phase: the 120 mm reading gets its difference too (STRETCH-ON)
+    assert over["at"] < over["at120"] < over["full"], over
+    assert f"200 N at 120 mm, letting down, {100 * (200 / over['at120'] - 1):+.1f}".replace("-", "−") in read["F"], read["F"]
+    assert read["F"].count("% from the page's pull curve, string on the hooks") == 3, read["F"]
     assert "92 N" in read["hand"] and "43.2 m/s" in read["v"]
     assert "154, 190, 250 and 400 gr" in odd and "no bolt" in dry and "222.5 kN" in cord and "changed" in old
 

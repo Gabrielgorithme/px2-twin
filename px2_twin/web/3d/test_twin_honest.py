@@ -32,7 +32,7 @@ def _offered(build):
 def test_best_estimate_is_the_study_and_stays_under_the_upper_estimate_at_every_ea(build):
     from px2_twin.core.bolt_estimate import best_estimate, losses
 
-    runs, e = _runs(), 15.510161
+    runs, e = _runs(), 15.237844
     for ea in _offered(build):
         for gr in (154, 190, 250, 400):
             need, up = runs[gr, ea, "needle"], runs[gr, ea, "upper "]
@@ -104,7 +104,7 @@ def test_the_page_has_one_likely_bolt_energy(answers):
     assert b["KE_bolt_J"] == pytest.approx(r["likely"], abs=0.05) and c.value == pytest.approx(r["likely"], abs=0.05) and c.limit == 11.0
     assert b["v_bolt_mps"] == pytest.approx(out["bolt_speed_190"]["likely"], abs=0.1)
     for gr in (154, 250, 400):      # the ranges table's own upper value, taken down by the page's rule
-        r, e = out[f"bolt_energy_{gr}"], 15.510161
+        r, e = out[f"bolt_energy_{gr}"], 15.237844
         assert best_estimate(gr, e, 222.5, r["value"] / e)["KE_bolt_J"] == pytest.approx(r["likely"], abs=0.05), gr
 
 

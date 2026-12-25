@@ -854,9 +854,9 @@
   "shot_energy": {
    "audits": [
     {
-     "task": "SHOT-REAUDIT",
-     "audit_report": "ops/audits/SHOT-REAUDIT.1.md",
-     "commit": "bb0c31ec2b1b1cf8e022a3a62ee8c56414252437",
+     "task": "STRETCH-ON",
+     "audit_report": "ops/audits/STRETCH-ON.1.md",
+     "commit": "b22d70cbb924f2087b31f0a0a979180a51f993d7",
      "merged_as": null,
      "credited_by": "run2: its audited branch changed these files"
     },
@@ -997,8 +997,8 @@
      "task": "BAL-02"
     },
     "px2_twin/sims/shot_energy/energy.py": {
-     "sha256": "3ae50d50ed5b3c6184f80656c4b5da1d62d83c5a40c11a958280eb93a026ead1",
-     "task": "BAL-02"
+     "sha256": "566fe33decea278d008eae6d408e40d482308f2a2b8767c8e35e739f218b885a",
+     "task": "STRETCH-ON"
     },
     "px2_twin/sims/shot_energy/masses.py": {
      "sha256": "ee575a6bfe27c36130c1b3ab94c4ce0bbdb84e804a00deebb7f8cdbc878717b6",
@@ -1013,8 +1013,8 @@
      "task": "BAL-02"
     },
     "px2_twin/sims/shot_energy/sim.py": {
-     "sha256": "904b099e00f2477f116fc4d65da92cb926de3c9429065ccd6df8cf0524fb7e31",
-     "task": "SHOT-REAUDIT"
+     "sha256": "36286680c9e688c346e0677ad5e81794f8aeabcdf1ccffc2524b483fc9147aee",
+     "task": "STRETCH-ON"
     },
     "px2_twin/sims/shot_energy/study.py": {
      "sha256": "333471e6d248a870a4ec5a0f732fa8c74251f4315de1a46f587dc78198b40ab4",

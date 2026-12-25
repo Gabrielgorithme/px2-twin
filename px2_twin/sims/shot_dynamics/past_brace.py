@@ -271,9 +271,14 @@ def past_wrap_table(fam: Any, beta: np.ndarray, cam_polyline: tuple, poses: list
     p1, s1, tau1 = cam_polyline
     s = fam.s
     idx = [i for i in range(len(s)) if s[i] <= 12.0 or i % pose_every == 0 or i == len(s) - 1]
-    rows = [(p.beta_mm, np.array(p.axle_xy), p.phi_deg) for p in sorted(poses, key=lambda q: q.beta_mm)
-            if p.beta_mm < -1e-6]
+    # the string's length on the static path at each bow state (Lp, plus its stretch where the family has it, STRETCH-ON)
+    def lp_at(tp: float) -> float:
+        return fam.Lp + float(fam.static_stretch_mm(tp))
+
+    past = [p for p in sorted(poses, key=lambda q: q.beta_mm) if p.beta_mm < -1e-6]
+    rows = [(p.beta_mm, np.array(p.axle_xy), p.phi_deg) for p in past]
     rows += [(float(beta[i]), np.array(fam.pts[i]["axle_xy"], float), float(fam.pts[i]["phi_deg"])) for i in idx]
+    lps = [lp_at(p.Tp_N) for p in past] + [lp_at(float(fam.Tp[i])) for i in idx]
     s_grid = np.r_[np.arange(float(s_min), 20.0, s_step_near), np.arange(20.0, float(s[-1]), s_step_far),
                    float(s[-1])]
     dl = np.full((len(rows), len(s_grid)), np.nan)
@@ -282,7 +287,7 @@ def past_wrap_table(fam: Any, beta: np.ndarray, cam_polyline: tuple, poses: list
         for j, sn in enumerate(s_grid):
             try:
                 w = _primary_wrap(p1, s1, tau1, fam.kink_y, fam.pin_r, axle, phi, fam.x_brace - float(sn) + fam.pin_r)
-                dl[a, j] = w["L"] - fam.Lp
+                dl[a, j] = w["L"] - lps[a]
                 tan[a, j] = w["t"]
             except Exception:  # noqa: BLE001
                 pass
@@ -293,9 +298,9 @@ def past_wrap_table(fam: Any, beta: np.ndarray, cam_polyline: tuple, poses: list
             for j in range(int(g[0]) - 1, -1, -1) if len(g) else ():
                 w = _unwound(np.asarray(p1[0], float), fam.kink_y, fam.pin_r, axle, phi,
                              fam.x_brace - float(s_grid[j]) + fam.pin_r)
-                if abs(w["L"] - fam.Lp - dl[a, j + 1]) > 1.05 * float(s_grid[j + 1] - s_grid[j]):
+                if abs(w["L"] - lps[a] - dl[a, j + 1]) > 1.05 * float(s_grid[j + 1] - s_grid[j]):
                     break  # not the same string: left as not computed
-                dl[a, j], tan[a, j] = w["L"] - fam.Lp, w["t"]
+                dl[a, j], tan[a, j] = w["L"] - lps[a], w["t"]
                 unwound += 1
     computed = ~np.isnan(dl)
     for a in range(len(rows)):
