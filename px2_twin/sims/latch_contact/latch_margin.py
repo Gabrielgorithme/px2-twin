@@ -16,7 +16,7 @@ from px2_twin.sims.latch_contact.cad_contact import (  # noqa: F401  (names docs
 
 NEAR_MM = 2.0      # states kept from this travel to the stop
 AWAY_MM = 3.0      # the sear holds the nut, or not, well before this travel on the way out
-START_MM = 8.0     # the closer meets the open nut at 4.8 mm: nothing touches the nut before
+START_MM = 8.0     # the closer meets the open nut at 5.5 mm: nothing touches the nut before
 
 
 def catches(sim, step: float) -> bool:

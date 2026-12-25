@@ -1,0 +1,56 @@
+{
+ "build": "p2_sized",
+ "timeline": {
+  "n": 241,
+  "closer bushing": {
+   "overlap_mm": 0.0012,
+   "at": "115 close rear pin -182.45"
+  },
+  "closer pin": {
+   "overlap_mm": 0.0,
+   "at": "18 unstow rear pin -26.33"
+  },
+  "midarm": {
+   "overlap_mm": 0.0,
+   "at": "18 unstow rear pin -26.33"
+  }
+ },
+ "play close": {
+  "n": 321,
+  "closer bushing": {
+   "overlap_mm": 0.0031,
+   "at": "travel 0.050"
+  },
+  "closer pin": {
+   "overlap_mm": 0.0,
+   "at": "travel 0.000"
+  },
+  "midarm": {
+   "overlap_mm": 0.0,
+   "at": "travel 0.000"
+  }
+ },
+ "play pull_away": {
+  "n": 321,
+  "closer bushing": {
+   "overlap_mm": 0.0006,
+   "at": "travel 0.000"
+  },
+  "closer pin": {
+   "overlap_mm": 0.0,
+   "at": "travel 0.000"
+  },
+  "midarm": {
+   "overlap_mm": 0.0,
+   "at": "travel 0.000"
+  }
+ },
+ "margin_mm": {
+  "play": [
+   0.45,
+   0.47500000000000003
+  ],
+  "check list": 0.45,
+  "study": 0.45
+ }
+}

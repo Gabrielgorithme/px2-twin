@@ -6,6 +6,7 @@ Model against model, computed here; no reference number is pinned."""
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -142,7 +143,7 @@ def test_play_and_the_check_list_give_one_margin(pack, inp):
     closer now: the pack's turn-backs (whole strokes) and the study (docs/latch_margin) find the same step."""
     row = {c.id: c for c in inp["res"].checks}["latch_turn_back_margin"]
     nr = pack["manifest"]["reversal"]["no_return"]
-    study = json.loads((T.REPO / "docs/latch_margin/margin.json").read_text(encoding="utf-8"))["result"]
+    study = json.loads((Path(T.__file__).parents[2] / "docs/latch_margin/margin.json").read_text(encoding="utf-8"))["result"]
     assert nr["last_catch_turn_mm"] == pytest.approx(row.value, abs=1e-9)
     assert (row.value, nr["first_miss_turn_mm"]) == pytest.approx((study["last_catch_mm"], study["first_miss_mm"]), abs=1e-9)
 

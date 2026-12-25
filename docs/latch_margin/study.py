@@ -40,15 +40,11 @@ BANDS = {
 SHORT = ("slot_end", "slider", "pocket")      # cost their own length by definition
 
 
-def edit(d: dict[str, float], closer: dict | None = None):
-    """The tolerances of one build put into the sim's cfg (forward = -x there), on its own closer or on another one."""
+def edit(d: dict[str, float]):
+    """The tolerances of one build put into the sim's cfg (forward = -x there)."""
     def f(cfg):
         from shapely.geometry import Polygon
 
-        from px2_twin.sims.latch_contact.latch_margin import put_drawn_closer
-
-        if closer is not None:
-            put_drawn_closer(cfg, closer)
         p = cfg["slider"]["pins"][2]
         assert p["name"] == "closer rod" and cfg["bushings"][0]["name"] == "closer bushing"
         p["p"] = [p["p"][0] - d.get("closer_x", 0.0), p["p"][1] + d.get("closer_z", 0.0)]
