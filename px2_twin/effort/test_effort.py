@@ -334,7 +334,10 @@ def test_cam_rows_are_the_saved_cams_own_solves():
     is active, and each row is at or above both solves it could be read from (the shot's and the dry fire's)."""
     src = _json("docs/cad/CAD-RESYNC-LAST/effort_src.json")["cam"]
     fields = _json("data/fe_fields/manifest.d/CAD-RESYNC-LAST.json")["entries"]
-    assert {e["fe_key"] for e in fields if e["case_group"] != "latched"} <= {k for c in src.values() for k in c["fe_keys"]}
+    # the file also holds the limb clamps' field (tests/test_fe_bow.py checks it): the cam's own entries only, and both are there
+    cam = [e for e in fields if e["part"] == "LeftCam#1" and e["case_group"] != "latched"]
+    assert sorted(e["case_group"] for e in cam) == ["dry_fire", "shot_peak"]
+    assert {e["fe_key"] for e in cam} <= {k for c in src.values() for k in c["fe_keys"]}
     act = [r for r in ROWS if r["part"] == "cams" and r["active"] and not r["id"].startswith("cam_bore_")]
     assert len(act) == 9 and all(r["source_file"] == "docs/cad/CAD-RESYNC-LAST/effort_src.json" for r in act)
     for r in act:

@@ -1,6 +1,6 @@
 # CAD-RESYNC-LAST: the twin, its stress colours and its Effort numbers are on the CAD he has today
 
-## Result (session 1, 2026-12-25)
+## Result (session 2, 2026-12-25)
 Status: ready.
 - **`cad_stale`: 0 live rows behind his CAD except `reference.json`**, 0 governing, 0 Effort rows. That row and the four open refusals wait for the accepts below.
   Nothing was written in his CAD folder: all 179 files hash as read, newest file in `STEP` is 12-22.
@@ -87,7 +87,8 @@ python docs/cad/CAD-RESYNC-LAST/reference_row_after_accept.py
   pinch 0.30 -> 0 mm; governing Effort rows and stress-picture names to today's.
   **To judge:** (1) `test_fe_cam`: the masked sharp edge of the old cam is gone, now "nothing masked"; (2) `test_fe_bow`: the clamp's masked corner no longer needs three mesh values,
   and two spots are masked; (3) `test_latch_margin`: bushing "longer along the slot" -> round 5.1 +-0.05 mm; (4) `test_fe_pick`: the sear's picture must carry "older shape" (was: must not);
-  (5) `test_effort_timeline`: the bearing leads that sample, not the cams; (6) `render_checks.py`: cam row name, not run.
+  (5) `test_effort_timeline`: the bearing leads that sample, not the cams; (6) `render_checks.py`: cam row name, not run;
+  (7) `test_effort`, cam solves: compared the whole field list, which also holds the clamp's; now the cam's own two entries, and both must be there.
 
 ## Next steps
 None for this task. CAD-RESYNC-MOUNT reads the cable mount; it could also put the lower right clamp group back on its limb.
