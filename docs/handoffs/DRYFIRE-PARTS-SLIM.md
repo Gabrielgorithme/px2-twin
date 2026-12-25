@@ -6,7 +6,7 @@ Status: ready. Shape `w13`, whole part with contact and rope load (`simulated` o
 - **5050 N: worst spot u 0.79 on both meshes** (slot edge 362 / 361 MPa of 460). **5350 N: 0.84** (386 MPa), one mesh. Target 0.85, limit 1.
 - **Safety button to the arm: 2.5 mm** (today 3.9, `s9` 0.5), the same at Safe, Fire and over-push.
 - How: the arm's top goes up 1 mm as well as its underside down 1.4, with the cable at the height `s9` gave it. The knob is smaller, Ø18 x 5, without the thin lip under the cable. The screw head stands 2 mm lower above the arm than in `s9`.
-- Two spots agree less well between the meshes: rear corner 347 / 312 MPa (11 %), middle pocket 359 / 335 (7 %). The higher one is used.
+- Two spots, not refined in the second mesh, agree less well between the solves: rear corner 347 / 312 MPa (11 %), middle pocket 359 / 335 (7 %). The higher one is used.
 - Parts to buy differ from `s9`: shoulder screw 12 long instead of 16, and a large hard washer. Nothing in his CAD was touched.
 
 Check first: README 8; `tens.json` rows `w13`, `w13_fine`, `w13_5350`; `rope()` and `band()` in `tens.py` (the load on the uneven groove).
@@ -16,8 +16,8 @@ Check first: README 8; `tens.json` rows `w13`, `w13_fine`, `w13_5350`; `rope()` 
 |---|---|---|---|---|---|
 | Whole height | 14.0 mm | 14.5 | - | read off the STEP | `docs/dryfire/parts/Tensioner_slim.step` |
 | Slot edge, 5050 N | 362 / 361 MPa | 391 (0.85), 460 yield | 0.79 | simulated, two densities | `docs/dryfire/parts/tens.json` w13, w13_fine |
-| Middle pocket's corner | 359 / 335 | 391 | 0.78 | simulated, two densities, 7 % apart | same |
-| Rear corner | 347 / 312 | 391 | 0.75 | simulated, two densities, 11 % apart | same |
+| Middle pocket's corner | 359 / 335 | 391 | 0.78 | simulated, two solves, same local mesh, 7 % apart | same |
+| Rear corner | 347 / 312 | 391 | 0.75 | simulated, two solves, same local mesh, 11 % apart | same |
 | Arm's front edge at the root | 323 / 316 | 391 | 0.70 | simulated, two densities | same |
 | Knob, foot's edge, squeezed | 327 / 363 | 391 | 0.79 | simulated, one node, still climbing | same |
 | Knob, groove / bore | 275 / 283 | 391 | 0.60 / 0.62 | simulated, higher of two densities | same |

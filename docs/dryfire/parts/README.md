@@ -308,8 +308,8 @@ Then, with contact:
 | Knob, groove / bore | 275 / 208 | 246 / 283 | 0.60 / 0.62 | 291 / 222 | 0.63 |
 | Screw, shoulder / thread core, of 1080 | 352 / 396 | 362 / 387 | 0.33 / 0.37 | 364 / 419 | 0.39 |
 
-- Slot edge and front edge agree within 3 %. **The pocket and the rear corner differ by 7 and 11 % between the meshes**, more than the 5 % asked. The likely cause is the load, not the mesh size: the coarse solve leans 30 N down, the fine one 16 N up,
-  and the linear model, two sizes on the same places in `s9`, agrees within 1 %. The higher reading is used.
+- Slot edge and front edge agree within 3 %. **The pocket and the rear corner differ by 7 and 11 % between the two solves**, though both have the same local mesh there (only the slot, front edge and knob were refined). The likely cause is the load: the coarse solve leans 30 N down, the fine one 16 N up,
+  and the linear model, two local sizes, agrees within 1 % (`root.json`: rear corner `q1c21` and `q1c21:m`, pocket `y5h:m` and `y5h:n`, near-same shapes). The higher reading is used.
 - The knob's foot edge is a contact edge in pure compression (principal stresses -447, -212, -29 MPa), sharp in the model, at one node, and still climbs with the mesh: break it 0.3 on the part. The bore's 283 is the same kind of spot.
 - Not solved: the fine mesh at 5350 N, and the other places in the take-up slot. Shot by shot (1520 N) the slot edge scales to 109 MPa of 338, u 0.32 (scaled, not solved).
 
