@@ -39,6 +39,12 @@ CASES |= {"x6d05": X4(6.0, 0.5), "x8d1": X4(8.0, 1.0), "x7d07": X4(7.0, 0.7), "x
 Y7 = lambda blend=5.0, **k: dict(dict(rs=5.05, rn=15.0, rc=12.0, drop=4.0, blend=blend, relief=0.6, relief_y=21.0, top_r=4.0, chamb=0.5, post=True, zc=21.0,  # noqa: E731    the s7 shape; :a :b :c = three sizes at the wing's front edge
                                  corner=dict(R=8.0, dip=1.0, r_edge=0, under=dict(slope=0.5, Rc=4.0, rise=0.35, zt=17.88))), **k)
 CASES |= {"y5": Y7(), "y5n": Y7(topc=False), "y5m": Y7(topc=False, mid_r=0.75), "y5h": Y7(topc=False, mid_r=0.75, nohole=True)}       # nohole: the empty d 1.6 hole left out
+# DRYFIRE-PARTS-SLIM: underside at z 8.5 (whole part 14.5 high), no pocket; rise = the wing's top above today's z 18, zc = the cable's height
+Z14 = lambda rise, zc, **k: Y7(**dict(dict(topc=False, mid_r=0.75, nohole=True, drop=1.9, relief=0.0, rise=rise, zc=zc), **k))  # noqa: E731
+CASES |= {"q0c21": Z14(0.0, 21.0), "q1c21": Z14(1.0, 21.0), "q1c22": Z14(1.0, 22.0), "q2c22": Z14(2.0, 22.0), "q2c23": Z14(2.0, 23.0)}
+CASES |= {"q1m95": Z14(1.0, 21.0, mid_r=0.95), "q1c205": Z14(1.0, 20.5), "q05c21": Z14(0.5, 21.0)}
+# still slimmer: underside at z 9.0 (14.0 high), nose R14
+CASES |= {"q3": Z14(1.0, 21.0, drop=1.4, rn=14.0, blend=8.0, rc=11.0), "q4": Z14(1.0, 21.0, drop=1.4), "q5": Z14(1.0, 21.0, drop=1.4, rn=14.0, blend=5.0, rc=11.0)}
 FRONT_H = {"a": 0.8, "b": 0.42, "c": 0.25, "m": 0.4, "n": 0.25}       # :m :n = the plate's middle and the root's rear end finer
 
 
