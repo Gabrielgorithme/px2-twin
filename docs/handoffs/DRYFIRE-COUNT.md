@@ -2,7 +2,7 @@
 
 ## Result (session 1, 2026-12-25)
 Status: ready. Calculated on assumed loads; no dry fire was ever measured. Rule 28 is not judged again.
-- **Cam:** the first dry fire marks it and the mark then stops growing; a crack is likely after about 500 dry fires, with a range from 9 to 8 000 (simulated).
+- **Cam:** the first dry fire marks it and at the likely load the mark then stops growing (at the high load it may still creep, 0.80 to 0.98 % over 50); a crack is likely after about 500 dry fires, with a range from 9 to 8 000 (simulated).
 - **Whole bow:** the cable ends it first, somewhere between the first dry fire and about the 60th (25 to 86 over the load band), because its real strength is unknown (assumed 4777 to 7200 N against a 5050 N pull).
 - **The string is as doubtful (new):** the bow swings back, and the second swing pulls it to 3130 N at 20 ms, not the 2630 N of DRYFIRE-SETTLE, which stopped at 8 ms. Its assumed strength is 3091 N. Less sure: the string meets the bolt guide on the way and that contact is left out.
 - **The mark:** 0.50 % permanent strain at the string post neck, 0.26 % by the cable groove; the second dry fire adds none. The cam's tracks move 2 um at most, against 50 that would matter.
