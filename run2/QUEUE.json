@@ -2507,6 +2507,28 @@
    "audit": "full"
   },
   {
+   "id": "HOLDER-SLIP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "FIELDS-TODAY"
+   ],
+   "dep_reason": {
+    "FIELDS-TODAY": "its solve script and today's shape"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Does the rear limb holder survive a dry fire when its screws slip",
+   "spec": "run2/specs/HOLDER-SLIP.md",
+   "acceptance": [
+    "Holder, its three M4 and the riser threads judged at 3920 N with contact and slip, glued against real joint; a fix proposed if something yields."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-MOUNT",
    "tier": 2,
    "mode": "auto",
