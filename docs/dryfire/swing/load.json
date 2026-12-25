@@ -1,0 +1,126 @@
+{
+ "label": "simulated on assumed inputs; per side, at the cam post, limb E 37 GPa, EA 313 kN",
+ "design_N": 3100.0,
+ "typical_N": 2800.0,
+ "with_guide": {
+  "runs": 30,
+  "peak_N": {
+   "low": 2296.0,
+   "p10": 2576.0,
+   "median": 2810.0,
+   "p90": 3080.0,
+   "high": 3462.0
+  },
+  "first_swing_N": {
+   "low": 2296.0,
+   "p10": 2422.0,
+   "median": 2608.0,
+   "p90": 2877.0,
+   "high": 3078.0
+  },
+  "later_N": {
+   "low": 2116.0,
+   "p10": 2379.0,
+   "median": 2749.0,
+   "p90": 3059.0,
+   "high": 3462.0
+  },
+  "later_peak_in_second_swing": 28,
+  "later_swing_is_the_higher": 19,
+  "p90_sampling_error_N": [
+   2938.0,
+   3135.0
+  ]
+ },
+ "no_contact": {
+  "runs": 30,
+  "peak_N": {
+   "low": 2386.0,
+   "p10": 2579.0,
+   "median": 2873.0,
+   "p90": 3162.0,
+   "high": 3394.0
+  },
+  "first_swing_N": {
+   "low": 2296.0,
+   "p10": 2422.0,
+   "median": 2608.0,
+   "p90": 2877.0,
+   "high": 3078.0
+  },
+  "later_N": {
+   "low": 2323.0,
+   "p10": 2467.0,
+   "median": 2853.0,
+   "p90": 3162.0,
+   "high": 3394.0
+  },
+  "later_peak_in_second_swing": 28,
+  "later_swing_is_the_higher": 21,
+  "p90_sampling_error_N": [
+   3086.0,
+   3204.0
+  ]
+ },
+ "guide_raises_the_peak_in": 10,
+ "cut_short": {
+  "draw 07": 30.6,
+  "draw 25": 58.9
+ },
+ "others": {
+  "cable": {
+   "first": [
+    4938,
+    5078,
+    5157
+   ],
+   "later": [
+    2874,
+    3326,
+    4094
+   ]
+  },
+  "axle": {
+   "first": [
+    4528,
+    4720,
+    4937
+   ],
+   "later": [
+    3414,
+    3986,
+    4884
+   ]
+  },
+  "limb end": {
+   "first": [
+    3798,
+    4001,
+    4191
+   ],
+   "later": [
+    3055,
+    3775,
+    4241
+   ]
+  }
+ },
+ "same_case_string_height_within_20_um": {
+  "likely": 2584.4,
+  "nut -20 um": 2895.8,
+  "nut -10 um": 2725.5,
+  "nut +10 um": 3107.0
+ },
+ "other_cords": {
+  "EA 272, loss 0.05": 2992.3,
+  "EA 272, loss 0.05, no contact": 3251.9,
+  "EA 272, loss 0.08": 2466.5,
+  "EA 272, loss 0.08, no contact": 2636.5
+ },
+ "guide_push_N": [
+  121,
+  471,
+  1049,
+  1509
+ ]
+}

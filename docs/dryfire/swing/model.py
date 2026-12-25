@@ -26,6 +26,8 @@ from px2_twin.sims.bolt import guide_real
 CACHE = Path(__file__).resolve().parents[3] / "scratch" / "settle"
 Y_WALL = 3.07e-3  # middle of a wall's top (2.74 to 3.40)
 GRID = 1e-4
+DEEP = 3e-5  # m: a slack string that turns up more than this inside the guide or deck in one step came in by a way the model has no wall for
+DEEP_G = 5e-6  # the same in the cams' far stiffer grooves
 Y_DECK = (4.5e-3, 11.5e-3)  # the deck runs from 3.5 to 12.5 each side
 
 
@@ -34,7 +36,7 @@ def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, 
     """settle/model.py's forces, line for line, but: the string's nodes carry a height z (after the planar entries of q: nock, then each
     side), so its pieces are straight lines in space; the guide pushes the string; air drags on it; no ties, no bolt.
     gp: contact on/off, -, -, friction, -, grid x0, z0, step, the cams' z, gravity. stn, one row per place under the string: its y,
-    stiffness N/m, loss N s/m, outline number. sd: signed distance of the string's centre to an outline less the string's radius.
+    stiffness N/m, loss N s/m, outline number, then the memory of `DEEP` per side. sd: signed distance of the string's centre to an outline less the string's radius.
     gout: force on the string x, z, push, power lost: 0-3 the guide, 4-7 the deck."""
     F[:] = 0.0
     out[:] = 0.0
@@ -54,6 +56,7 @@ def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, 
     U = 0.0
     D = 0.0
     gout[:] = 0.0
+    low = np.zeros(4)
     zc = gp[8]
     iz0 = 3 + nside * (2 * (ns - 1) + 2 * (nc - 1) + 1 + 3 * (nl - 1) + 6)
     nps = 2 * (ns - 1) + 2 * (nc - 1) + 1 + 3 * (nl - 1) + 6
@@ -160,6 +163,8 @@ def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, 
                     h1, g1 = zc, 0.0
                 rate_m = tot / ltot if it else 0.0
                 izs = iz0 + 1 + k * (ns - 1)
+                if it and j == 0:
+                    low[:] = 0.0
                 for e in range(n):
                     if e < n - 1:
                         i2 = on + 2 * e
@@ -229,8 +234,14 @@ def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, 
                             rx, ry = x2 - Xc, y2 - Yc
                             lx, ly = cc * rx + sc * ry, -sc * rx + cc * ry
                             if lx * lx + ly * ly < 2.5e-3:
-                                pen, nx, ny, icon[k, j, e] = _contact(lx, ly, cur, icon[k, j, e])
+                                shut = icon[k, j, e] < 0  # came in from beyond the groove's end or from under it: no push until it has been outside
+                                pen, nx, ny, ic = _contact(lx, ly, cur, -1 - icon[k, j, e] if shut else icon[k, j, e])
                                 if pen > 0.0:
+                                    shut = shut and pen > DEEP_G
+                                else:
+                                    shut = (nx == 0.0 and ny == 0.0) or (lx - cur[ic, 0]) * nx + (ly - cur[ic, 1]) * ny < -1e-3
+                                icon[k, j, e] = -1 - ic if shut else ic
+                                if pen > 0.0 and not shut:
                                     kk = hc * l0[e]
                                     U += 0.5 * kk * pen * pen
                                     wx, wy = kk * pen * (cc * nx - sc * ny), kk * pen * (sc * nx + cc * ny)
@@ -279,6 +290,11 @@ def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, 
                                 dist = (1 - fa) * (1 - fb) * s00 + fa * (1 - fb) * s10 + (1 - fa) * fb * s01 + fa * fb * s11
                                 if dist >= 0.0:
                                     continue
+                                low[st] = min(low[st], dist)
+                                if dist < stn[st, 4 + k] - DEEP:  # it slid in sideways: no push until it has been outside
+                                    stn[st, 6 + k] = 1.0
+                                if stn[st, 6 + k] > 0.5:
+                                    continue
                                 nx = ((1 - fb) * (s10 - s00) + fb * (s11 - s01)) / gp[7]
                                 nz = ((1 - fa) * (s01 - s00) + fa * (s11 - s10)) / gp[7]
                                 vx, vz, vy = u1 + a * (u2 - u1), g1 + a * (g2 - g1), z1 + a * (z2 - z1)
@@ -313,6 +329,11 @@ def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, 
                                     F[i2 + 1] += a * gy
                                     F[izs + e] += a * gz
                     x1, y1, u1, z1, h1, g1 = x2, y2, u2, z2, h2, g2
+                if it and j == 0:
+                    for st in range(stn.shape[0]):
+                        stn[st, 4 + k] = low[st]
+                        if low[st] == 0.0:
+                            stn[st, 6 + k] = 0.0
     if nside == 1:
         U *= 2.0
         D *= 2.0
@@ -512,6 +533,7 @@ class SwingBow(Bow):
         c = 2 * o.zeta_wall * math.sqrt(o.k_wall * 5.8e-3 * 5e-3)
         self.gp = np.array([float(o.guide or o.deck), 0.0, 0.0, o.mu_wall, 0.0, x0, z0, GRID, o.z_cam, o.g])
         self.stn = np.array([[Y_WALL, o.k_wall * o.guide, c * o.guide, 0.0]] + [[y, o.k_wall * 3 * o.deck, c * 3**0.5 * o.deck, 1.0] for y in Y_DECK])
+        self.stn = np.hstack([self.stn, np.zeros((3, 4))])  # per side: how deep the string was a step ago, and whether its push is shut off
         self.sd = sd
         mid = np.cumsum(self.l0s) - self.l0s / 2
         d = np.where((mid > 0.050) & (mid < 0.127), 1.895e-3, 2.673e-3)
