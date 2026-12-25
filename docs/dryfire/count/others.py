@@ -5,6 +5,7 @@
 Cords. Humeau et al. 2018 (Polymer Testing 65, fig. 3.3; Dyneema SK78 rope, pull from 10 % to 100 % at 0.1 and 1 Hz, 23 C, broke at the clamps by rubbing):
 log10 N = 6.5 - 0.0033 s (MPa), measured from 580 to 1380 MPa, with 2000 MPa as the fibre's strength, so N = 10^(6.5 - 6.6 f), f = pull / strength.
 Beyond f 0.69 this is stretched past its data; at f = 1 it gives 0.8, so it meets the plain break. Read N as within a factor of 5 either way (assumed).
+4660 N for the string is 3091 x 7200 / 4777: the same doubt as for the cable (assumed).
 Axle. Steel through two points: breaks at 5350 MPa in one pull (AXLE-BEND, ASP23), and 25 000 cycles from zero at 951.6 (low, ground surface, HSS-FATIGUE's
 allowable) or 1300 (likely, test bars of the sister steel at R 0.1).
 Screws. VDI 2230: 0.85 (150 / d + 45) MPa of amplitude at 2e6 cycles, slope 3 (rolled before hardening), on the thread core's stress.
@@ -35,10 +36,13 @@ def main() -> None:
     runs = {"low 4740 N, EA 272": "dry fire, softer cord EA 272", "likely 5050 N": "dry fire, likely", "high 5350 N": "dry fire, high corner"}
     for nm, r in runs.items():
         h = history(ring[r])
-        k = dict(col=1, S=(4777, 5050, 5500, 5940, 6500, 7200, 8000)), dict(col=2, S=(3091, 3500, 4000, 4500))
+        k = dict(col=1, S=(4777, 5050, 5500, 5940, 6500, 7200, 8000)), dict(col=2, S=(3091, 3500, 4000, 4660))
         for key, q in zip(("cable", "string"), k):
             p = swings(h[:, q["col"]])
             out[key][nm] = {"highest pull N": round(max(a for a, _ in p)), "dry fires to a break, by real strength N": {str(s): cord(p, s) for s in q["S"]}}
+    h = history(ring["dry fire, likely"])
+    p = swings(np.r_[h[h[:, 0] < 9.0, 2], 0.0])
+    out["string"]["likely 5050 N, first swing only"] = {"highest pull N": round(max(a for a, _ in p)), "dry fires to a break, by real strength N": {str(s): cord(p, s) for s in (3091, 3500, 4000, 4660)}}
     p = swings(history(ring["shot 190 gr"])[:, 1])
     out["cable"]["normal shot"] = {"highest pull N": round(max(a for a, _ in p)), "shots to a break, by real strength N": {str(s): cord(p, s) for s in (4777, 7200)}}
     ax = swings(history(ring["dry fire, likely"])[:, 3])

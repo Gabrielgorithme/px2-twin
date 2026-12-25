@@ -8,7 +8,7 @@ Materials (kinematic, straight hardening line; sources in README):
   cyc   453 MPa + 18000 MPa x strain: the measured cyclic curve K' 787, n' 0.07 (Meggiolaro & Castro 2004, 7075-T6) at 0.05 and 0.5 % plastic
   soft  376 MPa + 5000 MPa x strain: Agius 2018's cyclic yield, hardening set far below theirs: a pessimistic bound for the growth
     python -m docs.dryfire.count.cam_cycle check                    one cube pulled and pushed: is the solver's kinematic rule right
-    python -m docs.dryfire.count.cam_cycle mid:cyc:2 fine:cyc:2 mid:soft:2:local      -> cam_cycle.json
+    python -m docs.dryfire.count.cam_cycle mid:cyc:2 fine:cyc:1 mid:soft:2      -> cam_cycle.json
 """
 from __future__ import annotations
 
@@ -22,7 +22,6 @@ from docs.cam_stronger import run_fe as R
 from docs.dryfire.clamp_bore.cycle import steps
 from tools.fe import ccx
 from tools.fe.case import settings
-from tools.fe.memgate import wait_for_memory
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "cam_cycle.json"
@@ -90,9 +89,9 @@ def rigid(X: np.ndarray, U: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 
 def moved(X: np.ndarray, U: np.ndarray) -> dict:
-    """What stays, um and mrad, seen from the hub (material within 4.5 mm of the bore's axis)."""
+    """What stays, um and mrad, seen from the hub (metal within 6 mm of the bore's axis)."""
     r = np.hypot(X[:, 0], X[:, 1])
-    hub = r < 4.5
+    hub = r < 6.0
     q, _ = rigid(X[hub], U[hub])
     A = np.cross(np.broadcast_to(q[3:], X.shape), X) + q[:3]
     W = U - A
@@ -106,18 +105,15 @@ def moved(X: np.ndarray, U: np.ndarray) -> dict:
 
 
 def main(arg: str) -> None:
-    mesh, mat, n = arg.split(":")[:3]
-    where = "local" if arg.endswith(":local") else "winder"
-    arg = f"{mesh}:{mat}:{n}"
+    mesh, mat, n = arg.split(":")
     w = settings()["cache"] / f"dryfire_count_{mesh}_{mat}_{n}"
     w.mkdir(exist_ok=True)
     inp = w / f"dfc_{mesh}_{mat}_{n}.inp"
     t = deck(mesh, mat, int(n))
-    if not inp.with_suffix(".frd").exists():
+    if not (w / "done.txt").exists():                              # a stopped solve leaves a partial .frd: only this file says it ended well
         inp.write_text(t, encoding="ascii", newline="\n")
-        if where == "local":
-            wait_for_memory(3.0)
-        print(arg, ccx.run_ccx(inp, where, 10800, hint=dict(n_nodes=len(nodes_of(t)), nonlinear=True, expect_s=3600)), flush=True)
+        print(arg, ccx.run_ccx(inp, "winder", 10800, hint=dict(n_nodes=len(nodes_of(t)), nonlinear=True, expect_s=3600)), flush=True)
+        (w / "done.txt").write_text("ok\n", encoding="ascii")
     B = nodes_of(t)
     X = R.B_to_part(B)
     # displacement directions into the part frame: the map is rigid, so take it from three unit steps

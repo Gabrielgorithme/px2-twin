@@ -1,6 +1,6 @@
 """DRYFIRE-COUNT step 2: dry fires to a crack, by strain-life with the mean stress in it. Reads ring.json, cam_cycle.json, life_in.json; writes life.json.
 
-    python -m docs.dryfire.count.life spots      once: stress per newton of string and cable at the cam's spots (linear solves in the FE cache) -> life_in.json
+    python -m docs.dryfire.count.life spots fine fine:cyc:1     once: stress per newton of string and cable at the cam's spots (linear solves in the FE cache) -> life_in.json
     python -m docs.dryfire.count.life            needs only the JSON files in this folder
 
 Method. After the first dry fire the cam answers elastically (cam_cycle.json), so its stress is: what stays at no load + string x a + cable x b.
@@ -161,15 +161,18 @@ def summary(d: dict) -> dict:
     return dict(by_curve={k: N(q) for k, q in d.items()}, worst_curve=N(v[-1]), middle=N(v[len(v) // 2]), best_curve=N(v[0]), worst_curve_safe=N(v[-1] * SAFE))
 
 
-def spots() -> None:
+LINEAR = {"fine": ("982b4a09a30d6b90", "4f11495e9c61171b"), "mid": ("f6859821b779bdd3", "6d19173ddbddb65d")}
+
+
+def spots(mesh: str, run: str) -> None:
     from docs.dryfire.count.cam_cycle import R, SPOT
 
-    c, s = (np.load(f"C:/PX2work/fe_cache/{k}/fields.npz") for k in ("982b4a09a30d6b90", "4f11495e9c61171b"))
+    c, s = (np.load(f"C:/PX2work/fe_cache/{k}/fields.npz") for k in LINEAR[mesh])
     X = R.B_to_part(c["nodes"])
     A = np.linalg.inv(np.array([[150.0, 5050.0], [2500.0, 2000.0]]))
     a, b = (A[i, 0] * c["stress"] + A[i, 1] * s["stress"] for i in (0, 1))
-    cyc = load("cam_cycle.json")["fine:cyc:2"]
-    out = {"what": "cam t5, fine mesh, frame B: stress (xx yy zz xy yz zx, MPa) per N of string (a) and of cable (b); linear solves 982b4a09a30d6b90 and 4f11495e9c61171b",
+    cyc = load("cam_cycle.json")[run]
+    out = {"what": f"cam t5, {mesh} mesh, residual stress from cam_cycle {run}, frame B: stress (xx yy zz xy yz zx, MPa) per N of string (a) and of cable (b); linear solves {LINEAR[mesh]}",
            "spots": {}}
     pick = {k: v[0] for k, v in cyc["spot_nodes"].items()}
     # the places in highest tension when the cable, or the string, pulls
@@ -203,12 +206,11 @@ def main() -> None:
                 S1 = r0 + np.array([[q[2] for q in sorted(p)]]).T * a + np.array([[q[1] for q in sorted(p)]]).T * b
                 row["dry fire, likely, first swing only | plane"] = summary(damage(np.vstack([r0, S1, r0]), "plane"))
         out["cam"][k] = row
-    c = history(ring["dry fire, likely"])
-    cab, axl = c[:, 1] / 5050.0, c[:, 3] / c[:, 3].max()
+    # share of the design peak through the ringing; the high corner's share goes above 1
+    share = {k: (lambda h: dict(cable=h[:, 1] / 5050.0, axle=h[:, 3] / 4750.0))(history(ring[k])) for k in ("dry fire, likely", "dry fire, high corner")}
     for k, v in PARTS.items():
-        rel = cab if v["follows"] == "cable" else axl
         q = {a: v[a] for a in ("su", "e", "only_median") if a in v}
-        out["parts"][k] = dict(v, dry=summary(scalar(v["smax"], v["smin"], rel, **q)))
+        out["parts"][k] = dict(v, **{k2: summary(scalar(v["smax"], v["smin"], g[v["follows"]], **q)) for k2, g in share.items()})
     (HERE / "life.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     for k, r in out["cam"].items():
         print(k, r["at_part"])
@@ -216,7 +218,7 @@ def main() -> None:
             if isinstance(v, dict):
                 print("   ", n, v["worst_curve"], v["middle"], v["best_curve"], "| safe", v["worst_curve_safe"])
     for k, r in out["parts"].items():
-        print(k, r["dry"])
+        print(k, {q: (r[q]["worst_curve_safe"], r[q]["worst_curve"], r[q]["middle"], r[q]["best_curve"]) for q in share})
 
 
 # spots whose stress follows one load. smax: elastic or, over yield, the solved elastic-plastic value; smin = smax - elastic swing
@@ -231,4 +233,4 @@ PARTS = {
 }
 
 if __name__ == "__main__":
-    spots() if sys.argv[1:] == ["spots"] else main()
+    spots(*sys.argv[2:4]) if sys.argv[1:2] == ["spots"] else main()

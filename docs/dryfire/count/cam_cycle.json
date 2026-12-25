@@ -28,5 +28,865 @@
     "hand_MPa": 649.9
    }
   ]
+ },
+ "mid:cyc:2": {
+  "label": "simulated, elastic-plastic, mid mesh",
+  "material": {
+   "name": "cyc",
+   "yield_MPa": 453.0,
+   "hardening_MPa": 18000.0,
+   "rule": "kinematic"
+  },
+  "folder": "dryfire_count_mid_cyc_2",
+  "fields": "steps.npz",
+  "n_nodes": 98303,
+  "spot_nodes": {
+   "string post neck": [
+    36548,
+    [
+     12.743,
+     11.054,
+     2.1
+    ]
+   ],
+   "hub foot, by the cable groove": [
+    19486,
+    [
+     -1.376,
+     11.902,
+     -0.693
+    ]
+   ],
+   "cable post foot": [
+    30584,
+    [
+     -8.112,
+     12.348,
+     -0.693
+    ]
+   ]
+  },
+  "steps": [
+   {
+    "fire": 1,
+    "state": "cable peak",
+    "plastic strain added in this step, largest anywhere, %": 0.2622,
+    "nodes that flowed": 3045,
+    "whole cam, total, %": [
+     0.2622,
+     [
+      -1.38,
+      11.9,
+      -0.69
+     ]
+    ],
+    "spots": {
+     "string post neck": {
+      "total_pct": 0.0,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       -5.3,
+       -13.8,
+       27.7,
+       -1.4,
+       0.5,
+       -2.6
+      ],
+      "strain_B": [
+       -0.000138,
+       -0.0002949,
+       0.0004743,
+       -2.57e-05,
+       8.9e-06,
+       -4.95e-05
+      ]
+     },
+     "hub foot, by the cable groove": {
+      "total_pct": 0.2622,
+      "added_pct": 0.26223,
+      "stress_B_MPa": [
+       -141.0,
+       -488.9,
+       -66.1,
+       39.1,
+       175.4,
+       -16.7
+      ],
+      "strain_B": [
+       0.0013468,
+       -0.0077707,
+       0.003243,
+       0.0009962,
+       0.0046745,
+       -0.0004408
+      ]
+     },
+     "cable post foot": {
+      "total_pct": 0.255,
+      "added_pct": 0.25505,
+      "stress_B_MPa": [
+       -158.9,
+       -488.6,
+       -69.8,
+       13.9,
+       -184.6,
+       -0.0
+      ],
+      "strain_B": [
+       0.0010149,
+       -0.0077181,
+       0.0034185,
+       0.0003529,
+       -0.0046926,
+       -1.19e-05
+      ]
+     }
+    }
+   },
+   {
+    "fire": 1,
+    "state": "string peak",
+    "plastic strain added in this step, largest anywhere, %": 0.323,
+    "nodes that flowed": 1131,
+    "whole cam, total, %": [
+     0.323,
+     [
+      13.22,
+      10.98,
+      2.1
+     ]
+    ],
+    "spots": {
+     "string post neck": {
+      "total_pct": 0.2702,
+      "added_pct": 0.27017,
+      "stress_B_MPa": [
+       -110.8,
+       -239.8,
+       312.3,
+       -21.2,
+       2.2,
+       -6.2
+      ],
+      "strain_B": [
+       -0.0026341,
+       -0.0060609,
+       0.0086303,
+       -0.0005586,
+       -0.0001228,
+       -0.00022
+      ]
+     },
+     "hub foot, by the cable groove": {
+      "total_pct": 0.2622,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       -34.5,
+       -145.4,
+       -19.9,
+       -8.2,
+       51.9,
+       2.2
+      ],
+      "strain_B": [
+       0.0010231,
+       -0.0037768,
+       0.0018364,
+       0.0001445,
+       0.0023653,
+       -9.22e-05
+      ]
+     },
+     "cable post foot": {
+      "total_pct": 0.255,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       -57.5,
+       -132.3,
+       -17.2,
+       7.4,
+       -48.4,
+       0.7
+      ],
+      "strain_B": [
+       0.0005344,
+       -0.0034501,
+       0.0019604,
+       0.0002421,
+       -0.0022734,
+       1.08e-05
+      ]
+     }
+    }
+   },
+   {
+    "fire": 1,
+    "state": "no load",
+    "plastic strain added in this step, largest anywhere, %": 0.0,
+    "nodes that flowed": 0,
+    "whole cam, total, %": [
+     0.323,
+     [
+      13.22,
+      10.98,
+      2.1
+     ]
+    ],
+    "spots": {
+     "string post neck": {
+      "total_pct": 0.2702,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       0.2,
+       1.9,
+       -130.6,
+       0.3,
+       -3.0,
+       2.5
+      ],
+      "strain_B": [
+       -0.0001843,
+       -0.0012003,
+       0.0007773,
+       -0.0001675,
+       -9.5e-05,
+       -2.26e-05
+      ]
+     },
+     "hub foot, by the cable groove": {
+      "total_pct": 0.2622,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       -0.1,
+       120.9,
+       17.0,
+       -12.9,
+       -45.1,
+       4.6
+      ],
+      "strain_B": [
+       0.0001063,
+       -0.0004128,
+       0.0009621,
+       6.33e-05,
+       0.0005697,
+       -5e-05
+      ]
+     },
+     "cable post foot": {
+      "total_pct": 0.255,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       2.9,
+       116.4,
+       16.6,
+       -4.7,
+       42.8,
+       -1.7
+      ],
+      "strain_B": [
+       7.49e-05,
+       -0.0004252,
+       0.0009963,
+       1.95e-05,
+       -0.000594,
+       -3.23e-05
+      ]
+     }
+    },
+    "stays": {
+     "hub, out of round, um": 0.0,
+     "string post, mean shift, um": [
+      0.0,
+      -0.02,
+      0.04
+     ],
+     "cable post, mean shift, um": [
+      0.0,
+      -0.06,
+      -0.03
+     ],
+     "string groove side (z > 0.5), largest, um": 0.45,
+     "cable groove side (z < -0.5), largest, um": 0.31
+    }
+   },
+   {
+    "fire": 1,
+    "state": "second swing, string peak",
+    "plastic strain added in this step, largest anywhere, %": 0.2646,
+    "nodes that flowed": 1682,
+    "whole cam, total, %": [
+     0.5485,
+     [
+      13.22,
+      10.98,
+      2.1
+     ]
+    ],
+    "spots": {
+     "string post neck": {
+      "total_pct": 0.5044,
+      "added_pct": 0.23419,
+      "stress_B_MPa": [
+       -142.0,
+       -288.1,
+       312.1,
+       -24.1,
+       3.0,
+       -6.1
+      ],
+      "strain_B": [
+       -0.0034792,
+       -0.0081684,
+       0.0112932,
+       -0.0007638,
+       -0.0001874,
+       -0.0002831
+      ]
+     },
+     "hub foot, by the cable groove": {
+      "total_pct": 0.2622,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       27.0,
+       96.0,
+       13.9,
+       -32.7,
+       -36.6,
+       12.4
+      ],
+      "strain_B": [
+       0.0006122,
+       -0.0008667,
+       0.0009066,
+       -0.0003046,
+       0.0007279,
+       9.38e-05
+      ]
+     },
+     "cable post foot": {
+      "total_pct": 0.255,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       8.5,
+       113.7,
+       16.2,
+       0.6,
+       41.7,
+       0.4
+      ],
+      "strain_B": [
+       0.0001683,
+       -0.0004899,
+       0.0009798,
+       0.0001208,
+       -0.0006101,
+       8e-06
+      ]
+     }
+    }
+   },
+   {
+    "fire": 1,
+    "state": "no load, after the ringing",
+    "plastic strain added in this step, largest anywhere, %": 0.0,
+    "nodes that flowed": 0,
+    "whole cam, total, %": [
+     0.5485,
+     [
+      13.22,
+      10.98,
+      2.1
+     ]
+    ],
+    "spots": {
+     "string post neck": {
+      "total_pct": 0.5044,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       -9.8,
+       -1.1,
+       -215.4,
+       1.2,
+       -3.0,
+       3.4
+      ],
+      "strain_B": [
+       -0.000564,
+       -0.0024103,
+       0.0019111,
+       -0.0003057,
+       -0.0001345,
+       -6.11e-05
+      ]
+     },
+     "hub foot, by the cable groove": {
+      "total_pct": 0.2622,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       -0.1,
+       120.9,
+       17.0,
+       -12.9,
+       -45.1,
+       4.6
+      ],
+      "strain_B": [
+       0.0001064,
+       -0.0004129,
+       0.0009621,
+       6.33e-05,
+       0.0005697,
+       -5e-05
+      ]
+     },
+     "cable post foot": {
+      "total_pct": 0.255,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       2.9,
+       116.4,
+       16.6,
+       -4.7,
+       42.8,
+       -1.7
+      ],
+      "strain_B": [
+       7.49e-05,
+       -0.0004252,
+       0.0009963,
+       1.96e-05,
+       -0.000594,
+       -3.23e-05
+      ]
+     }
+    },
+    "stays": {
+     "hub, out of round, um": 0.0,
+     "string post, mean shift, um": [
+      -0.0,
+      -0.18,
+      0.26
+     ],
+     "cable post, mean shift, um": [
+      0.0,
+      -0.06,
+      -0.03
+     ],
+     "string groove side (z > 0.5), largest, um": 2.05,
+     "cable groove side (z < -0.5), largest, um": 0.31
+    }
+   },
+   {
+    "fire": 2,
+    "state": "cable peak",
+    "plastic strain added in this step, largest anywhere, %": 0.0,
+    "nodes that flowed": 0,
+    "whole cam, total, %": [
+     0.5485,
+     [
+      13.22,
+      10.98,
+      2.1
+     ]
+    ],
+    "spots": {
+     "string post neck": {
+      "total_pct": 0.5044,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       -15.1,
+       -14.8,
+       -187.7,
+       -0.2,
+       -2.5,
+       0.5
+      ],
+      "strain_B": [
+       -0.0007019,
+       -0.0027035,
+       0.0023873,
+       -0.0003312,
+       -0.0001255,
+       -0.0001107
+      ]
+     },
+     "hub foot, by the cable groove": {
+      "total_pct": 0.2622,
+      "added_pct": 1e-05,
+      "stress_B_MPa": [
+       -141.0,
+       -488.9,
+       -66.1,
+       39.1,
+       175.4,
+       -16.7
+      ],
+      "strain_B": [
+       0.0013469,
+       -0.0077708,
+       0.003243,
+       0.0009962,
+       0.0046745,
+       -0.0004408
+      ]
+     },
+     "cable post foot": {
+      "total_pct": 0.255,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       -158.9,
+       -488.6,
+       -69.8,
+       14.0,
+       -184.6,
+       -0.0
+      ],
+      "strain_B": [
+       0.001015,
+       -0.0077181,
+       0.0034185,
+       0.0003529,
+       -0.0046926,
+       -1.19e-05
+      ]
+     }
+    }
+   },
+   {
+    "fire": 2,
+    "state": "string peak",
+    "plastic strain added in this step, largest anywhere, %": 0.0,
+    "nodes that flowed": 0,
+    "whole cam, total, %": [
+     0.5485,
+     [
+      13.22,
+      10.98,
+      2.1
+     ]
+    ],
+    "spots": {
+     "string post neck": {
+      "total_pct": 0.5044,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       -120.6,
+       -242.5,
+       227.5,
+       -20.2,
+       1.1,
+       -5.6
+      ],
+      "strain_B": [
+       -0.0030127,
+       -0.0072562,
+       0.0097824,
+       -0.0006947,
+       -0.000162,
+       -0.0002582
+      ]
+     },
+     "hub foot, by the cable groove": {
+      "total_pct": 0.2622,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       -34.5,
+       -145.4,
+       -19.9,
+       -8.2,
+       51.9,
+       2.2
+      ],
+      "strain_B": [
+       0.0010231,
+       -0.0037769,
+       0.0018364,
+       0.0001445,
+       0.0023654,
+       -9.21e-05
+      ]
+     },
+     "cable post foot": {
+      "total_pct": 0.255,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       -57.5,
+       -132.3,
+       -17.2,
+       7.4,
+       -48.4,
+       0.7
+      ],
+      "strain_B": [
+       0.0005344,
+       -0.0034501,
+       0.0019604,
+       0.0002422,
+       -0.0022734,
+       1.09e-05
+      ]
+     }
+    }
+   },
+   {
+    "fire": 2,
+    "state": "no load",
+    "plastic strain added in this step, largest anywhere, %": 0.0,
+    "nodes that flowed": 0,
+    "whole cam, total, %": [
+     0.5485,
+     [
+      13.22,
+      10.98,
+      2.1
+     ]
+    ],
+    "spots": {
+     "string post neck": {
+      "total_pct": 0.5044,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       -9.8,
+       -1.1,
+       -215.4,
+       1.2,
+       -3.0,
+       3.4
+      ],
+      "strain_B": [
+       -0.000564,
+       -0.0024103,
+       0.0019111,
+       -0.0003057,
+       -0.0001345,
+       -6.11e-05
+      ]
+     },
+     "hub foot, by the cable groove": {
+      "total_pct": 0.2622,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       -0.1,
+       120.9,
+       17.0,
+       -12.9,
+       -45.1,
+       4.6
+      ],
+      "strain_B": [
+       0.0001064,
+       -0.0004129,
+       0.0009621,
+       6.33e-05,
+       0.0005698,
+       -5e-05
+      ]
+     },
+     "cable post foot": {
+      "total_pct": 0.255,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       2.9,
+       116.4,
+       16.6,
+       -4.7,
+       42.8,
+       -1.7
+      ],
+      "strain_B": [
+       7.49e-05,
+       -0.0004252,
+       0.0009963,
+       1.96e-05,
+       -0.000594,
+       -3.23e-05
+      ]
+     }
+    },
+    "stays": {
+     "hub, out of round, um": 0.0,
+     "string post, mean shift, um": [
+      -0.0,
+      -0.18,
+      0.26
+     ],
+     "cable post, mean shift, um": [
+      0.0,
+      -0.06,
+      -0.03
+     ],
+     "string groove side (z > 0.5), largest, um": 2.05,
+     "cable groove side (z < -0.5), largest, um": 0.31
+    }
+   },
+   {
+    "fire": 2,
+    "state": "second swing, string peak",
+    "plastic strain added in this step, largest anywhere, %": 0.0,
+    "nodes that flowed": 0,
+    "whole cam, total, %": [
+     0.5485,
+     [
+      13.22,
+      10.98,
+      2.1
+     ]
+    ],
+    "spots": {
+     "string post neck": {
+      "total_pct": 0.5044,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       -142.0,
+       -288.1,
+       312.1,
+       -24.1,
+       3.0,
+       -6.1
+      ],
+      "strain_B": [
+       -0.0034792,
+       -0.0081684,
+       0.0112932,
+       -0.0007638,
+       -0.0001874,
+       -0.0002831
+      ]
+     },
+     "hub foot, by the cable groove": {
+      "total_pct": 0.2622,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       27.0,
+       96.0,
+       13.9,
+       -32.7,
+       -36.6,
+       12.4
+      ],
+      "strain_B": [
+       0.0006122,
+       -0.0008667,
+       0.0009066,
+       -0.0003046,
+       0.0007279,
+       9.38e-05
+      ]
+     },
+     "cable post foot": {
+      "total_pct": 0.255,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       8.5,
+       113.7,
+       16.2,
+       0.6,
+       41.7,
+       0.4
+      ],
+      "strain_B": [
+       0.0001683,
+       -0.0004899,
+       0.0009798,
+       0.0001208,
+       -0.0006101,
+       8e-06
+      ]
+     }
+    }
+   },
+   {
+    "fire": 2,
+    "state": "no load, after the ringing",
+    "plastic strain added in this step, largest anywhere, %": 0.0,
+    "nodes that flowed": 0,
+    "whole cam, total, %": [
+     0.5485,
+     [
+      13.22,
+      10.98,
+      2.1
+     ]
+    ],
+    "spots": {
+     "string post neck": {
+      "total_pct": 0.5044,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       -9.8,
+       -1.1,
+       -215.4,
+       1.2,
+       -3.0,
+       3.4
+      ],
+      "strain_B": [
+       -0.000564,
+       -0.0024103,
+       0.0019111,
+       -0.0003057,
+       -0.0001345,
+       -6.11e-05
+      ]
+     },
+     "hub foot, by the cable groove": {
+      "total_pct": 0.2622,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       -0.1,
+       120.9,
+       17.0,
+       -12.9,
+       -45.1,
+       4.6
+      ],
+      "strain_B": [
+       0.0001064,
+       -0.0004129,
+       0.0009621,
+       6.33e-05,
+       0.0005698,
+       -5e-05
+      ]
+     },
+     "cable post foot": {
+      "total_pct": 0.255,
+      "added_pct": 0.0,
+      "stress_B_MPa": [
+       2.9,
+       116.4,
+       16.6,
+       -4.7,
+       42.8,
+       -1.7
+      ],
+      "strain_B": [
+       7.49e-05,
+       -0.0004252,
+       0.0009963,
+       1.96e-05,
+       -0.000594,
+       -3.23e-05
+      ]
+     }
+    },
+    "stays": {
+     "hub, out of round, um": 0.0,
+     "string post, mean shift, um": [
+      -0.0,
+      -0.18,
+      0.26
+     ],
+     "cable post, mean shift, um": [
+      0.0,
+      -0.06,
+      -0.03
+     ],
+     "string groove side (z > 0.5), largest, um": 2.05,
+     "cable groove side (z < -0.5), largest, um": 0.31
+    }
+   }
+  ]
  }
 }

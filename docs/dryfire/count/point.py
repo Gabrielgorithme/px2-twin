@@ -2,7 +2,7 @@
 
 Chaboche, three back-stresses, constants of 7075-T6 fitted on +-1.8 % cycles (Agius et al. 2018, table 1; their small fourth term left out):
 yield 376 MPa, C 330000 / 8050 / 2849 MPa, g 2505 / 202 / 15. The elastic metal around the spot is a spring: stress = elastic stress - Kc x plastic
-strain, Kc read from the FE (cam_cycle.json, `soft` run at the spot, first loading). Kc / 4 and 0 are run too; 0 is a bar with nothing around it.
+strain, Kc read from the FE (cam_cycle.json, `mid:cyc:2` at the spot, first loading). Kc / 4 and 0 are run too; 0 is a bar with nothing around it.
 Uniaxial, von Mises size, elastic stress with the whole ringing of ring.json.
     python -m docs.dryfire.count.point      -> point.json"""
 from __future__ import annotations
@@ -43,7 +43,7 @@ def main() -> None:
     for name, st in (("string post neck", "string peak"), ("hub foot, by the cable groove", "cable peak")):
         s = inp[name]
         a, b = np.array(s["a"]), np.array(s["b"])
-        soft = next(r for r in cyc["mid:soft:2"]["steps"] if r["state"] == st)["spots"][name]
+        soft = next(r for r in cyc["mid:cyc:2"]["steps"] if r["state"] == st)["spots"][name]
         tp, ts = (2630, 2170) if st == "string peak" else (150, 5050)
         se = float(vm(a * tp + b * ts))
         kc = (se - float(vm(np.array(soft["stress_B_MPa"])))) / (soft["total_pct"] / 100)
