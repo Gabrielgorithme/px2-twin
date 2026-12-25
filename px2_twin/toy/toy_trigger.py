@@ -36,7 +36,7 @@ import numpy as np
 
 from px2_twin.twin import toy_pack as TP
 
-TRIGGER_PART_VERSION = "1.4.1"   # 1.4.1 CAD-RESYNC-LAST: mesh set px2_2026-12-25 (sear and trigger inertia, the deeper safety pocket); 1.4.0 TWIN-TRUTH-FIX: nut and sear open stops where the drawn parts meet, the nut on its sleeve law; 1.3.0 TOY-SAFE: the `safety` block; 1.2.2 CAD-RESYNC-NEXT: lattice breaks solved on the lattice, two inner steps in the baseline scheme, inertia of the 12-22 CAD; 1.2.1 TRIG-INSERT: rerun at the build's unrounded latched force, roll floor scanned up from the break; 1.1.0 TWIN-SEAR-1219: release replay on the approved sear stop; 1.2.0 roll_limit
+TRIGGER_PART_VERSION = "1.4.2"   # 1.4.2 STRETCH-ON: the breaks table rounds a crossing that sits on a lattice angle by the exact pose there (lattice_break); 1.4.1 CAD-RESYNC-LAST: mesh set px2_2026-12-25 (sear and trigger inertia, the deeper safety pocket); 1.4.0 TWIN-TRUTH-FIX: nut and sear open stops where the drawn parts meet, the nut on its sleeve law; 1.3.0 TOY-SAFE: the `safety` block; 1.2.2 CAD-RESYNC-NEXT: lattice breaks solved on the lattice, two inner steps in the baseline scheme, inertia of the 12-22 CAD; 1.2.1 TRIG-INSERT: rerun at the build's unrounded latched force, roll floor scanned up from the break; 1.1.0 TWIN-SEAR-1219: release replay on the approved sear stop; 1.2.0 roll_limit
 H_DEG = 2.0 ** -6            # pose and force table spacing: the sim's hold-scan lattice (nested in the break lattice)
 PHI_MAX_DEG = 5.0            # tables run to here (or to the last pose the sim can solve): every break below lies inside
 CHECK_FORCES_N = (331.0, 517.0, 600.0)
@@ -1111,8 +1111,8 @@ def _manifest(raw: dict[str, Any], m0: dict[str, Any], tables: dict[str, Any]) -
         F = b["F_N"]
         ys = [table_force(tables, m0, "pull", x, F) for x in xs_all]
         c = crossing(xs_all, np.array([v if ln < 0.0 else -math.inf for v, ln in ys]))
-        brk.append({**b, "table_crossing_deg": c, "table_break_lattice_deg": lattice_up(c, q),
-                    "agree": lattice_up(c, q) == b["sim_break_deg"]})
+        up = lattice_break(S, c, q, fr, F, r)   # a crossing on a lattice angle is decided by the exact pose there
+        brk.append({**b, "table_crossing_deg": c, "table_break_lattice_deg": up, "agree": up == b["sim_break_deg"]})
     build_brk = lc["sear_break_deg"]
     # band of the pull models at the latched force (the curve rows of the build, and the table's own)
     band = {"models": ["statics", "statics_cad_seat", "statics_flat", "legacy"],

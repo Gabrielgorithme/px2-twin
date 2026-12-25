@@ -38,9 +38,11 @@ export function rangeFor(key, R, shot) {
   return o ? { o } : { why: "The range is worked out for the 154, 190, 250 and 400 gr bolts only." };
 }
 
-// The page's own draw force at a draw length (the timeline's draw curve, straight line between its samples), or null
+// The page's own draw force at a draw length: the first time the string gets there on the way out, string on the carriage
+// hooks (the nut's own curve differs a little at full draw), straight line between the timeline's samples, or null. The
+// 'draw' phase ends where the hand-over zone starts (103 mm); the rest of the pull to full draw is in the 'latch' phase.
 export function curveAt(P, mm) {
-  const c = pairs(readChannels(P), "draw", "F", ["draw"]);
+  const c = pairs(readChannels(P), "draw", "F", ["draw", "latch"]);
   for (let i = 1; i < c.x.length; i++) {
     const a = c.x[i - 1], b = c.x[i];
     if (b !== a && (mm - a) * (mm - b) <= 0) return c.y[i - 1] + ((mm - a) / (b - a)) * (c.y[i] - c.y[i - 1]);
@@ -52,16 +54,16 @@ export function curveAt(P, mm) {
 export function readingsFor(key, M, o, P) {
   const out = [];
   for (const p of M?.points || []) {
-    let value, page = null, unit, at = "";
+    let value, page = null, unit, at = "", than = "the page";
     if (key === "latch_force" && p.kind === "draw_force") {
-      value = p.force_N; unit = "N"; page = curveAt(P, p.draw_mm); at = ` at ${p.draw_mm} mm${p.way === "let_down" ? ", letting down" : ""}`;
+      value = p.force_N; unit = "N"; page = curveAt(P, p.draw_mm); at = ` at ${p.draw_mm} mm${p.way === "let_down" ? ", letting down" : ""}`; than = "the page's pull curve, string on the hooks";
     } else if (key === "hand_force" && p.kind === "hand_force") {
       value = p.force_N; unit = "N"; page = o?.value ?? null;
     } else if (key === "bolt_speed" && p.kind === "bolt_speed" && p.bolt_gr === o?.bolt_gr) {
       value = p.speed_mps; unit = "m/s"; page = o.value;
     } else continue;
     const diff = page ? 100 * (value / page - 1) : null;
-    out.push({ value, page, diff_pct: diff, text: `${num(value, unit)} ${unit}${at}${diff === null ? "" : `, ${signed(diff, "m/s")} % from the page`} (${p.tool}, ${p.date})` });
+    out.push({ value, page, diff_pct: diff, text: `${num(value, unit)} ${unit}${at}${diff === null ? "" : `, ${signed(diff, "m/s")} % from ${than}`} (${p.tool}, ${p.date})` });
   }
   return out;
 }

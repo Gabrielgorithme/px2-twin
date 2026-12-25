@@ -3,7 +3,7 @@
 From sear release (string on the nut at the latched position) to bolt departure, as an
 energy balance on the quasi-static draw_force path.
 
-Notation: s = draw (mm, 0 at brace, positive rearward), U(s) = limb energy (draw_force U_J),
+Notation: s = draw (mm, 0 at brace, positive rearward), U(s) = limb energy (draw_force U_J; limbs + strings where the strings stretch),
 m(s) = bow mass referred to the nock (BAL-01 ``virtual_mass``, both sides), m_b = bolt.
 
 1. Energy for the shot: E = U(s_L) - U(brace), s_L the latched string position.
@@ -46,6 +46,7 @@ from typing import Any
 
 import numpy as np
 
+from px2_twin.sims.draw_force.stretch import stored_J
 from px2_twin.sims.shot_energy.elastic import ElasticFields, bow_response, reference_2dof
 from px2_twin.sims.shot_energy.masses import GRAIN_G
 
@@ -88,11 +89,13 @@ class ShotPath:
         pts = draw_out["points"]
         self.s = np.array([p["draw_mm"] for p in pts], float)
         self.x = np.array([p["string_x_B"] for p in pts], float)
-        self.U = np.array([p["U_J"] for p in pts], float)
+        # STRETCH-ON: limbs + strings where the strings stretch in the draw (the limbs' U_J alone otherwise), so that
+        # dU = H ds holds on the path either way
+        self.U = np.array([stored_J(draw_out, p) for p in pts], float)
         self.H = np.array([p["hook_N"] for p in pts], float)
         self.Tp = np.array([p["Tp_N"] for p in pts], float)
         self.Ts = np.array([p["Ts_N"] for p in pts], float)
-        self.U_brace = float(draw_out["brace"]["U_J"])
+        self.U_brace = stored_J(draw_out, draw_out["brace"])
         self.x_brace = float(draw_out["brace"]["x_B"])
         self.Tp_brace = float(draw_out["brace"]["Tp_N"])
         self.Ts_brace = float(draw_out["brace"]["Ts_N"])

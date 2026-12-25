@@ -126,6 +126,16 @@ class DrawForceTracks:
     # TWIN-GAB5: draw_force's over-travel points (string past full draw toward the rear stop), key = -string_x_B;
     # only the limb strain is read from it (the cams and limbs stay drawn at full draw there, as before)
     overtravel: Track | None = None
+    stretch: dict[str, Any] | None = None  # STRETCH-ON: draw_force's string_stretch when its strings stretch
+
+    def strings_J(self, tp: float, ts: float) -> float:
+        """Elastic energy of the strings above brace at these tensions (0 for strings of fixed length)."""
+        if self.stretch is None:
+            return 0.0
+        from px2_twin.sims.draw_force.stretch import StretchState
+
+        st, b = StretchState.model_validate(self.stretch), self.by_string.rows[0]
+        return st.energy_J(tp, ts) - st.energy_J(float(b["Tp_N"]), float(b["Ts_N"]))
 
 
 def adapt_draw_force(df: dict[str, Any]) -> DrawForceTracks:
@@ -153,7 +163,7 @@ def adapt_draw_force(df: dict[str, Any]) -> DrawForceTracks:
         cam_primary_local_xy=df.get("cam_primary_local_xy", []),
         cam_secondary_local_xy=df.get("cam_secondary_local_xy", []),
         kink_y_B=df.get("kink_y_B"), kink_r_mm=df.get("kink_r_mm"),
-        overtravel=_overtravel_track(df),
+        overtravel=_overtravel_track(df), stretch=df.get("string_stretch"),
     )
 
 
@@ -2054,17 +2064,20 @@ class CycleModel:
         if "limb_energy_J" not in sa.scalars:
             return []
         u_b = self.df.by_string.rows[0]["U_J"]  # brace row
-        before = float(sa.scalars["limb_energy_J"].value) - float(u_b)
+        # STRETCH-ON: the shot starts from the limbs' and the strings' energy, so the held state counts both
+        before = (float(sa.scalars["limb_energy_J"].value) - float(u_b)
+                  + self.df.strings_J(float(sa.scalars["Tp_N"].value), float(sa.scalars["Ts_N"].value)))
         after = float(sd["E_shot_J"])
         x_l = float(sd["latched_string_x_B"])
         same_x = ""
         if self.df.by_string.in_range(-x_l, tol=1e-6):
-            e_l = float(self.df.by_string.at(-x_l)["U_J"]) - float(u_b)
+            r_l = self.df.by_string.at(-x_l)
+            e_l = float(r_l["U_J"]) - float(u_b) + self.df.strings_J(float(r_l["Tp_N"]), float(r_l["Ts_N"]))
             same_x = (f". Of the jump, the string x: draw_force at the shot's latched x gives {e_l:.4f} J; the rest "
                       f"({after - e_l:+.4f} J) is the kink basis (hook pins in draw_force, the nut in shot_dynamics)")
         return [Seam(u=lau.meta.u0, between="release.release -> launch.launch", quantity="bow_energy_above_brace_J",
                      before=before, after=after, delta=after - before, unit="J",
-                     note=(f"before: draw_force's limb energy above brace at latch_contact's last fire-frame string x "
+                     note=(f"before: draw_force's limb {'' if self.df.stretch is None else 'and string '}energy above brace at latch_contact's last fire-frame string x "
                            f"{float(sa.scalars['string_x_B'].value):.3f} (hook-pin kink {self.cad.hook_pin_y_B}, held "
                            f"static state); after: shot_dynamics E_shot_J at its latched x "
                            f"{x_l:.3f}, basis: {sd['E_shot_basis']}{same_x}"))]

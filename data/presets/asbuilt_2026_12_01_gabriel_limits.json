@@ -14,7 +14,8 @@
       -188.187,
       27.677
     ],
-    "root_model": "rigid"
+    "root_model": "rigid",
+    "string_ea_draw_N": null
   },
   "carriage": {
     "zR": 6.0,

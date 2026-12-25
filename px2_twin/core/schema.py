@@ -121,6 +121,11 @@ class LimbsStringsSpec(BaseModel):
     # f_R300e crown with the pre-squeezed TPU pad (E 30 MPa assumed) and the CAD tip grip (free 212, axle 10 mm), the
     # model LIMB-PATH drew the limbs from (px2_twin/sims/draw_force/sim.py twin_root_option).
     root_model: Literal["rigid", "crown_tpu"] = "rigid"
+    # STRETCH-ON (Gabriel 12-22 "what's needed for the twin to be accurate"): the strings' stiffness EA (N) while they are
+    # drawn slowly. None = strings of fixed length (the default, bit-identical to before). With a value every draw_force
+    # solve of the design lets the strings stretch (draw_force/stretch.py, lengths true at brace); the shot runs on that
+    # same draw curve, its own EA (shot_dynamics ea_n) acting on what the string moves away from it.
+    string_ea_draw_N: float | None = None
 
 
 class CarriageSpec(BaseModel):
