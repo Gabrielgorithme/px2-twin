@@ -2,10 +2,10 @@
 
 ## Result (session 1, 2026-12-25)
 Status: continue. The design is drawn and its motion is clean, but the lock's contact edges are over the strength target; no card to Gabriel yet. Nothing in the CAD.
-- One design in `docs/handles/fold/option5/`: `DESIGN.md` (one page), solids down and folded (STEP), named sizes in `links.py` / `knurl.py`, picture `docs/cards/HANDLE-DESIGN-5_handle.png`.
+- One design in `docs/handles/fold/option5/`: `DESIGN.md` (one page), solids from `bodies.py` (STEP, not committed yet), named sizes in `links.py` / `knurl.py`, picture `docs/cards/HANDLE-DESIGN-5_handle.png`.
 - Same grip and wood as option 2. The two bones are the links' handle plates. The card's layers are swapped (short link in the middle, long links outside), so the four one-sided stubs he asked about are gone: two plain dowels held on both sides.
 - Against the card: 28.8 mm wide everywhere (33 over screw heads), 8 metal parts and about 16 set-ups (11 / 20), band down 2.75 to 5.75 mm (same engine gives the card 2.25 to 7.75), 347 g without wood (390). Play stays (four pins).
-- **Not closed:** grip down, 400 N knock, real contact, one density: slot edge of the bones 551 MPa (u 1.20), cam 635 (u 1.38), key 422 (u 0.92), all where an edge presses because the key bends. Away from the edges u 0.78 or less. Bow piece u 0.21 down. Folded cases, second meshes and cocking are open.
+- **Not closed:** grip down, 400 N knock, real contact, one density: slot edge of the bones 551 MPa (u 1.20), cam 635 (u 1.38), key 422 (u 0.92), all where an edge presses because the key bends. Away from the edges u 0.78 or less. Folded the lock is at u 0.36 or less, the bow piece at u 0.78. Open: second meshes, the largest pull on pin A folded, cocking.
 - His ball-mill knurl is on the outer woods, two zones a side; drawn as his (sharp border) and fading out over the last 3 mm, which is the one proposed.
 - Auditor first: `fe.py` (loads and holds), `check.py` (45 poses), `loads.py`.
 
@@ -17,6 +17,9 @@ Status: continue. The design is drawn and its motion is clean, but the lock's co
 | Key, down | 422 MPa | same | **u 0.92, over target** | simulated, one density | fe.json |
 | Bones beside the slot, down | 358 MPa | same | u 0.78 | simulated, one density | fe.json |
 | Bow piece, down (`bow_down`) | 97 MPa | same | u 0.21 | simulated, one density, slightly older foot | fe.json |
+| Lock folded: cam / bones / key (`lock_folded`) | 166 / 130 / 116 MPa | same | u 0.36 or less | simulated, one density | fe.json |
+| Bow piece, folded, pushed back (`bow_folded_back`) | 361 MPa | same | u 0.78 | simulated, one density | fe.json |
+| Bow piece, folded, 35 degrees (`bow_folded`) | 304 MPa | same | u 0.66 | simulated, one density | fe.json |
 | Overlap over the motion, 45 poses, 3D | none above 0.5 mm3 but pins in their holes | 0 | - | geometry | numbers.json |
 | Folded handle to the arm's sweep | 17.1 mm | 2 | 15.1 | geometry | numbers.json |
 | Bone to bow during the swing | 2.2 mm | 0.5 | - | geometry | dims.json |
@@ -40,9 +43,9 @@ Status: continue. The design is drawn and its motion is clean, but the lock's co
 ## Next steps
 Session 1 lost about 80 min to Winder's queue. A contact solve takes 10 to 17 min there, the linear bow piece 1 to 3 min.
 1. Lock edges (`links.py`, `bodies.py`). Try in this order: round R0.6 to 0.8 on the slot's outer edge, the cam's inner edge and the key's step (now a 0.5 mm set-back in `long_link`); cam and key 2 mm further out (`cam_out` 18.5 to 20.5: about 12 % less force); a key 9 to 10 mm high (bends less). Check the half-locked band again (`horn_tip_r`, `key_corner_r` govern it) and the motion (`links.py`, `check.py`).
-2. Solve: `fe.py lock_down`, `lock_folded`, `arm_folded`, `bow_folded_back`, `bow_folded`, `bow_down`; `--fine` where u is 0.6 or more. Older folded solves of the lock had the link turned the wrong way (fixed): ignore any with 50 mm of displacement.
+2. Solve: `fe.py lock_down` after the change, `arm_folded` (never solved right), `bow_down` (only an older foot); `--fine` for `lock_down`, `bow_folded_back`, `bow_folded` (u 0.6 or more). In the cache, folded lock solves with 50 mm of displacement had the link turned the wrong way (fixed): ignore them.
 3. Cocking and jammed lever against 338 MPa: scale from `loads.json` (A0 1.20 / 2.00 kN against 3.21).
 4. If 0.85 can't be held: draw the same grip with Thumb ledge (spec step 5).
-5. `bodies.py` (solids, 3 min), `check.py`, `knurl.py`, `knurl.py draw`, `picture.py --draw`; commit STEP and GLB (left out now, they change); update `DESIGN.md`; then the card for Gabriel: is this the handle to put in the CAD?
+5. `bodies.py` (solids, 3 min), `check.py`, `knurl.py`, `knurl.py draw`, `picture.py --draw`; commit STEP and GLB (now only in `scratch/handle_fold/opt5/out/`, they change); update `DESIGN.md`; then the card for Gabriel: is this the handle to put in the CAD?
 
 The picture `docs/cards/HANDLE-DESIGN-5_handle.png` is ready and will look the same; not shown to him yet.

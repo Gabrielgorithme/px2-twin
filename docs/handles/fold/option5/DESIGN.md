@@ -4,7 +4,7 @@
 
 The grip, wood and two visible bones of option 2. They now fold on the catalogue's Swing links: the bones are the links' own handle plates. Push the thumb lever, swing, it clicks.
 
-Picture: `docs/cards/HANDLE-DESIGN-5_handle.png`. Solids: `option5_down.step`, `option5_folded.step` (and `.glb`). Every size has a name in `links.py` (`DIM`) and `knurl.py` (`K`), listed in `dims.json`. Results: `numbers.json`, `loads.json`, `fe.json`. **Nothing is in the CAD.**
+Picture: `docs/cards/HANDLE-DESIGN-5_handle.png`. Solids: `bodies.py` writes `option5_down.step`, `option5_folded.step` (and `.glb`); they are committed when the shape is final. Every size has a name in `links.py` (`DIM`) and `knurl.py` (`K`), listed in `dims.json`. Results: `numbers.json`, `loads.json`, `fe.json`. **Nothing is in the CAD.**
 
 **The one idea:** the layers of the card are swapped. The short link runs in the middle, the two long links outside. The short link's pins cross the long link when it swings, so on the card they had to be four stubs, each held on one side. Here they are two plain dowels right through, held on both sides, and the long links keep them in.
 
@@ -64,14 +64,16 @@ Knock 400 N at the grip end (assumed, once) = 55.4 N m; limit 460 MPa for 7075, 
 | Part | Knock | Label |
 |---|---|---|
 | Bow piece, grip down | 97 MPa, u 0.21 (was 349 before the foot was lowered and rounded) | simulated, one density, linear, shape before the last 2.6 mm lowering of the ears' top |
-| Bow piece, folded, both ways | not solved on this shape; before it 326 MPa (one spot beside the pocket) and 443 MPa (foot at the middle screw's seat) | simulated, one density |
+| Bow piece, folded, pushed back at the grip end (240 degrees) | 361 MPa, u 0.78, at the foot under the middle screw | simulated, one density, linear; second mesh open |
+| Bow piece, folded, largest pull on the pins (35 degrees) | 304 MPa, u 0.66, one spot beside the pocket; 131 elsewhere | simulated, one density, linear; second mesh open |
 | Bones beside the key slot, grip down | 358 MPa, u 0.78 (was 609 with a thinner strip and R1.5 corners) | simulated, one density, real contact |
 | Bones, outer edge of the slot under the key | **551 MPa, u 1.20**, edge contact | simulated, one density, real contact |
 | Cam of the long links, inner edge at the key's tip | **635 MPa, u 1.38**, edge contact | simulated, one density, real contact |
 | Key, same place | **422 MPa, u 0.92** | simulated, one density, real contact |
 | Pins | 220 MPa, u 0.20 of 1100 | simulated, one density |
 | Short link beside its hole | 167 MPa, u 0.36 | hand calc., factor 2.5 |
-| Lock folded, pull on pin A folded | open | |
+| Lock folded: bones / cam / key | 130 / 166 / 116 MPa, u 0.28 / 0.36 / 0.25 | simulated, one density, real contact |
+| Folded, largest pull on pin A (35 degrees) | open | |
 | Cocking (the folded grip sits on its seat, the key carries nothing) | A0 1.2 kN, against 3.2 kN in the knock | hand calc.; stresses open |
 
 **Why the edges are over:** the cam pushes the key 5 mm outside the bones, 2.3 kN a side. The key bends a little, so it presses the bones at their outer edge and the cam at its inner edge. The rest of these parts is at or under 0.78. The card's flat 2D solves could not show this.
