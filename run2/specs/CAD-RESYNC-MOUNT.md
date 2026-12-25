@@ -21,7 +21,8 @@ DRYFIRE-PARTS-CAD draws the slimmer, dry-fire-proof mount (Tensioner, cable knob
 1. Read-back: what changed since CAD-RESYNC-LAST. A change nobody listed is named first.
 2. Meshes, masses, screws and the cable's end point and length of these parts in the twin, old against new; draw force, latched force and bolt energy old against new.
 3. The effort rows of the Tensioner, knob lip and knob screw from the solve of the saved shape, with part file and hash.
-4. Safety button and cable clearances in Play over the whole cycle.
+4. Stress pictures of the Tensioner and cable knob on the saved shape; drop their "older shape" marks (`tests/test_field_shape.py` `OLDER`).
+5. Safety button and cable clearances in Play over the whole cycle.
 
 ## Done when
 `cad_stale` lists none of these parts, and the numbers above are in the handoff.
@@ -32,6 +33,8 @@ DRYFIRE-PARTS-CAD draws the slimmer, dry-fire-proof mount (Tensioner, cable knob
 ## Depends on
 - DRYFIRE-PARTS-CAD: the parts it reads
 - CAD-RESYNC-LAST: its scripts and the same data files
+
+- EFFORT-EYE-AXLE, FIELDS-TODAY: same rows and marks
 
 ## Out of scope; stop and park if
 A changed computed value that these parts don't explain.
