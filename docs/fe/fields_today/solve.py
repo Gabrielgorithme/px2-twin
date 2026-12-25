@@ -1,0 +1,137 @@
+"""FIELDS-TODAY: the rear limb holders, the latched sear and the left trigger, solved on the shapes in Gabriel's CAD since 12-23/12-24.
+
+Models unchanged, only the STEP is new:
+  holder  FE-RISER's rear_holder_case (docs/fe/riser/run_fe_riser.py), both sides, each at its place in the CAD record;
+          latched and shot at FE-RISER's loads; dry fire at ledger #28's limb end 3920 N per cam (was 3789 N, DRY-PAST).
+          dry_old_load: the left holder at 3789 N too, so that shape and load can be told apart in the old/new table
+  sear    SEAR-EDGE's latched case, stages A, B, C (docs/fe/sear_edge/latched.py), 600 N mu 0.30
+  trigger TRIGGER-FIELD's service model (docs/fe/trig_field/solve.py), two densities, 600 N mu 0.30
+    python -m docs.fe.fields_today.solve [holder] [sear] [trigger]   -> results.json (solves cached by input hash)
+Labels: geometry measured (SolidWorks STEP); loads simulated; stresses simulated (CalculiX C3D10, tools/fe).
+"""
+import gc
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT))
+from docs.fe.riser import run_fe_riser as H  # noqa: E402
+from docs.fe.riser.loads import load_cases  # noqa: E402
+from docs.fe.sear_edge import latched as S  # noqa: E402
+from docs.fe.trig_field import solve as T  # noqa: E402
+from tools import fe  # noqa: E402
+
+OUT = HERE / "results.json"
+STEPS = {
+    "RearLimbHolder": ("docs/cad/DRYFIRE-GAINS/RearLimbHolder_o5.step", "e6960a328eb43a71c12d2505aa9c7ee10cc5b6487bff0c503deeee85dfade6c7"),
+    "Sear": ("docs/cad/SEAR-ROUNDS-CAD/Sear_saved.step", "86bac2e77f2f09a6dd6cb4a3bc917dbc4ba8fb30ee0cd26978dbc49cdfc1e5e9"),
+    "TriggerLeft": ("docs/cad/SAFE-POCKET-CAD/TriggerLeft_saved.step", "c922a5c704d5ad08b2d247750f6f3b74fc2ece57bf6b2063733f156f12e5e803"),
+}
+LIMB_END_N = 3920.0                         # per cam, two limbs: run2/lock/0_rules_and_sources.md #28
+CORNERS = [[-342.7, 55.8, 29.0], [-342.7, 55.8, 18.0], [-341.8, 58.8, 30.6], [-341.8, 58.8, 16.2]]   # FE-RISER's and DRYFIRE-GAINS' peaks
+
+
+def tag(part):
+    return "today_" + STEPS[part][1][:12]
+
+
+# ---- rear limb holders
+def geo_holder(gmsh, side=1):
+    """Part frame -> frame B by the instance transform of the CAD record (rows of the rotation, then the place)."""
+    t = json.loads((ROOT / "data/cad_sync/reference.json").read_text(encoding="utf-8"))["parts"]["RearLimbHolder"]["instances"][side - 1]["transform"]
+    R, o = np.reshape(t[:9], (3, 3)).T, t[9:12]
+    occ = gmsh.model.occ
+    occ.affineTransform(occ.importShapes(str(ROOT / STEPS["RearLimbHolder"][0])), [float(v) for r in range(3) for v in (*R[r], o[r])])
+    occ.synchronize()
+
+
+def holder_load(state):
+    lc = dict(load_cases()["dry_fire_EA300_E40" if state.startswith("dry") else state])
+    if state == "dry_5050":
+        lc.update(axial_N=LIMB_END_N / 2, clamp_N_cam=LIMB_END_N)
+    return lc
+
+
+def holder_case(state, side=1):
+    c = H.rear_holder_case(holder_load(state))
+    c.update(refine=[{"at": p, "r": 2.5, "h": 0.3} for p in CORNERS], h_peak=0.15)
+    if side == 2:
+        c = H.mirror_case(c, "RearLimbHolder#2")
+    c.update(name=f"today_holder{side}_{state}", geometry={"py": "docs.fe.fields_today.solve:geo_holder", "args": {"side": side}, "cache_tag": f"{tag('RearLimbHolder')}_{side}"})
+    return c
+
+
+# ---- sear
+def geo_sear(gmsh):
+    S.STEP = ROOT / STEPS["Sear"][0]
+    S.geo(gmsh)
+
+
+def sear_case(stage, peaks=None):
+    c = S.case(stage, peaks)
+    c.update(name=f"today_sear_{stage}", geometry={"py": "docs.fe.fields_today.solve:geo_sear", "args": {}, "cache_tag": tag("Sear")})
+    return c
+
+
+# ---- left trigger
+def geo_trigger(gmsh):
+    T.STEPS["TriggerLeft"] = STEPS["TriggerLeft"][0]
+    T.geo(gmsh)
+
+
+def trigger_case(h_hole, h_neck):
+    c = T.case(h_hole, h_neck)
+    c.update(name=f"today_trigger_h{round(1000 * h_hole)}", geometry={"py": "docs.fe.fields_today.solve:geo_trigger", "cache_tag": tag("TriggerLeft")})
+    return c
+
+
+def run_holder():
+    out = {}
+    for state, side in [(s, i) for s in ("latched_E40", "shot_154gr_E40", "dry_5050") for i in (1, 2)] + [("dry_old_load", 1)]:
+        r = fe.solve(holder_case(state, side), where="winder", timeout_s=3600)
+        lc = holder_load(state)
+        out[f"{side}_{state}"] = {"key": r["key"], "nodes": int(r["n_nodes"]), "rear_N": lc["rear_N"], "axial_N": lc["axial_N"], "clamp_N_cam": lc["clamp_N_cam"],
+                                  "strain_root_pct": lc["strain_root_pct"], **H.post_spots(r), "warnings": r.get("warnings") or []}
+        print(state, side, json.dumps(out[f"{side}_{state}"]), flush=True)
+    return out
+
+
+def run_sear():
+    out, peaks = {}, None
+    for stage in "ABC":
+        r = fe.solve(sear_case(stage, peaks), where="winder", timeout_s=5400)
+        out[stage] = S.post(r)
+        peaks = peaks or [s["at_B"] for s in out[stage]["spots"]]
+        print(stage, out[stage]["key"], out[stage]["n_nodes"], out[stage]["peak_vm_MPa"], out[stage]["peak_at"], flush=True)
+        del r
+        gc.collect()
+    return out
+
+
+def run_trigger():
+    out = {}
+    for h in ((0.14, 0.28), (0.07, 0.20)):
+        c = trigger_case(*h)
+        r = fe.solve(c, where="winder", timeout_s=3600)
+        out[c["name"]] = T.read(r, c)
+        print(json.dumps(out[c["name"]]), flush=True)
+    return out
+
+
+def main(what):
+    for p, (f, sha) in STEPS.items():
+        assert hashlib.sha256((ROOT / f).read_bytes()).hexdigest() == sha, p
+    for k in what or ("holder", "sear", "trigger"):
+        res = {"holder": run_holder, "sear": run_sear, "trigger": run_trigger}[k]()
+        out = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"labels": __doc__.split("Labels: ")[1].strip(), "steps": STEPS}
+        out[k] = res
+        OUT.write_text(json.dumps(out, indent=1, default=str) + "\n", encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
