@@ -8,7 +8,7 @@ like every other input, for every bolt; before, DRAW-STRETCH's solves were added
 
 The limb root's table (draw_force/root_table.py) has a few grid points whose contact does not converge. With the limb
 softer than about 34 GPa or thicker than 5.04 mm one of them lies on the draw path: the draw then stops 137 mm out and
-its check draw_work_energy fails. Such a run is solved again with that point taken as the mean of two neighbours further
+its check draw_work_energy fails, or the strings' stretch finds no solution there. Such a run is solved again with that point taken as the mean of two neighbours further
 apart (``fill_root``, in this study's process only; the latched force moves by under 0.001 N), and its row says so.
 Simulated slopes on assumed bands; nothing here is measured but the limb modulus.
 
@@ -24,7 +24,7 @@ import json
 import math
 import subprocess
 import sys
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -103,16 +103,27 @@ def run_case(job: tuple[str, float]) -> dict:
         return s
 
     B.build_design = moved
-    solve_build = lambda: B._run_uncached(BUILD, defn, TwinEngine(), load_snapshot(defn["cad_snapshot"]["value"]))  # noqa: E731
+
+    def solve_build() -> Any:
+        """The build, or None where the strings' stretch cannot be carried past a root point that does not converge."""
+        try:
+            return B._run_uncached(BUILD, defn, TwinEngine(), load_snapshot(defn["cad_snapshot"]["value"]))
+        except RuntimeError as err:
+            if "no solution with stretching strings" not in str(err):
+                raise
+            return None
+
     filled: list = []
     try:
         r = solve_build()
-        if failing(r):
+        if r is None or failing(r):
             B.CACHE_DIR = B.CACHE_DIR / "filled"  # never beside the unfilled solve of the same design
             filled = fill_root()
             r = solve_build()
     finally:
         B.build_design = plain
+    if r is None:
+        raise SystemExit(f"{key} {d:+g}: no solution with stretching strings, root points filled {sorted(set(filled))}")
     if failing(r) or min(p["draw_mm"] for p in r.sims["draw_force"]["points"]) > 5.0:
         raise SystemExit(f"{key} {d:+g}: not a whole solve, {failing(r)}")
     row = {"input": key, "change": d, "outputs": outputs(r), "not_pass": sorted(c.id for c in r.checks if c.status != "PASS"),
@@ -167,11 +178,11 @@ def solve(rows: list[dict], save: Any = lambda rows: None) -> list[dict]:
 
     nominal = B.run_build(BUILD)
     have = {(r["input"], r["change"]) for r in rows}
-    jobs = [("nominal", 0.0)] + [(k, d) for k, v in INPUTS.items() for d in v["runs"]]
-    jobs = [j for j in jobs if j not in have]
+    order = [("nominal", 0.0)] + [(k, d) for k, v in INPUTS.items() for d in v["runs"]]
+    jobs = [j for j in order if j not in have]
     with ProcessPoolExecutor(2, max_tasks_per_child=1) as ex:  # two at once (memory, 12-25); a fresh process per run: no run sees another's changes
-        for got_row in ex.map(run_case, jobs):
-            rows = [*rows, got_row]
+        for done in as_completed([ex.submit(run_case, j) for j in jobs]):
+            rows = sorted([*rows, done.result()], key=lambda r: order.index((r["input"], r["change"])))
             save(rows)
     want, got = outputs(nominal), next(r for r in rows if r["input"] == "nominal")["outputs"]
     bad = {k: (v, got[k]) for k, v in want.items() if abs(got[k] - v) > 1e-9 * abs(v)}
