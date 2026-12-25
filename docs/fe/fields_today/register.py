@@ -29,6 +29,11 @@ def holder(side, case):
     assert r["converged"] and abs(r["change_pct"]) < 5 and r["eq_ok"], r
     e.update(fe_key=r["key"], load_case=new,
              source=f"FIELDS-TODAY ({RUN}): FE-RISER's model on the holder saved 12-23 (outer round R5); peak {r['peak_vm']:.1f} MPa, {r['change_pct']:+.1f} % between two densities")
+    # the same held-face corner at the slot's other end (the holder is symmetric about z 23.4); the old mesh was too coarse to show it
+    up = e["not_converged"][0]
+    e["not_converged"].append(dict(up, where=up["where"].replace("slot top", "slot bottom"), at_B=[*up["at_B"][:2], round(46.8 - up["at_B"][2], 2)],
+                                   note="the same edge of the face held bonded to a rigid riser, at the other end of the slot: 370 to 391 MPa at the settled dry fire on "
+                                        "either mesh, 270 to 319 MPa in the old solves; a boundary artefact of the model, not judged"))
     if state == "dry_5050":
         limbs = "left" if side == 1 else "right"
         e["load"] = (f"one dry fire at the settled load (cable 5050 N, limb end {r['clamp_N_cam']:.0f} N per cam; ledger #28, DRYFIRE-SETTLE): rear reaction {r['rear_N']:.1f} N "
@@ -46,7 +51,9 @@ def sear():
     e.update(fe_key=c["key"], load_case=SEAR, material="7075-T6",
              source=f"FIELDS-TODAY ({RUN}): SEAR-EDGE's model on the sear saved 12-23/12-24 (nose corner R1.5, axle lugs R2.2), h 0.1; peak {c['peak_vm_MPa']:.1f} MPa; every spot "
                     f"over 200 MPa within {100 * ch:.1f} % from h 0.2 to 0.1",
-             peak_projection_note="The peak falls between two vertices of the twin's sear: it is carried to the nearest one (never lowers a value), as SEAR-EDGE's field was.")
+             peak_to_nearest_vertex="bore_wall",
+             peak_projection_note="The peak is halfway along the nose-dowel hole's wall, where the twin's sear has vertices only at the two rims (246 MPa there): it is carried to "
+                                  "the nearest rim vertex, 0.63 mm away (never lowers a value).")
     return e
 
 

@@ -4,8 +4,8 @@ Models unchanged, only the STEP is new:
   holder  FE-RISER's rear_holder_case (docs/fe/riser/run_fe_riser.py), both sides, each at its place in the CAD record;
           latched and shot at FE-RISER's loads; dry fire at ledger #28's limb end 3920 N per cam (was 3789 N, DRY-PAST).
           Latched: the original's own refinement loop. Shot and dry fire: one solve on each of two fixed meshes, h 0.3 then 0.15 at the
-          corners where the old and new peaks sit (short solves, beside other tasks' long ones). At 3789 N the left holder is the exact
-          sum of its two solves on the finer mesh (linear), so that shape and load can be told apart in the old/new table
+          corners where the old and new peaks sit (short solves, beside other tasks' long ones). At 3789 N the left holder is the weighted
+          sum of its two finer solves (linear, 0.96 x dry + 0.01 x shot), so that shape and load can be told apart in the old/new table
   sear    SEAR-EDGE's latched case (docs/fe/sear_edge/latched.py), 600 N mu 0.30, meshed under Winder's 250 000 node cap of 12-24:
           A h 0.2 at the spots SEAR-EDGE read over 220 MPa, 0.3 at its others (0.2 there); B adds h 0.1 at every spot or local peak of A
           over 200 MPa. SEAR-EDGE's third density (h 0.05, 608 000 nodes) moved those spots by 0.3 % at most
@@ -120,14 +120,14 @@ def run_holder():
             print(side, state, json.dumps(q), flush=True)
     # the left holder at the old dry-fire load, on the finer mesh: (rear, butt) = a x dry + b x shot
     d, s = (fine[1, k].fields() for k in ("dry_5050", "shot_154gr_E40"))
-    assert np.array_equal(d["nodes"], s["nodes"])
     L = [holder_load(k) for k in ("dry_5050", "shot_154gr_E40", "dry_fire_EA300_E40")]
     a, b = np.linalg.solve([[L[0]["rear_N"], L[1]["rear_N"]], [L[0]["axial_N"], L[1]["axial_N"]]], [L[2]["rear_N"], L[2]["axial_N"]])
-    from tools.fe.twin import vm_of
-    vm, at = vm_of(a * d["stress"] + b * s["stress"]), out["1_dry_5050"]["peak_at"]
-    near = np.linalg.norm(d["nodes"] - np.array(at), axis=1) < 1.0
-    i = int(np.argmax(np.where(near, vm, -1)))
-    out["1_dry_3789_sum"] = {"weights": [float(a), float(b)], "peak_vm": float(vm[i]), "peak_at": d["nodes"][i].tolist()}
+    from tools.fe.twin import interpolate, vm_of
+    ids = np.flatnonzero(np.linalg.norm(d["nodes"] - np.array(out["1_dry_5050"]["peak_at"]), axis=1) < 1.0)
+    X, got = d["nodes"][ids], interpolate(s["nodes"], s["tets"], s["stress"], d["nodes"][ids])        # the two meshes differ by a few nodes
+    vm = vm_of(a * d["stress"][ids] + b * (got[0] if isinstance(got, tuple) else got))
+    i = int(np.argmax(vm))
+    out["1_dry_3789_sum"] = {"weights": [float(a), float(b)], "peak_vm": float(vm[i]), "peak_at": X[i].tolist()}
     print(out["1_dry_3789_sum"], flush=True)
     return out
 

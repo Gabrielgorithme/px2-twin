@@ -215,6 +215,9 @@ def test_fe_fields_manifest_and_exported_v11():
             # none and its peak is a converged one. FIELDS-TODAY: the same check on today's sear, read from its results
             st = _load_json(REPO / "docs" / "fe" / "fields_today" / "results.json")["sear"]
             assert not meta["not_converged"] and ent["fe_key"] == st["B"]["key"], part
+            ck = meta["check"]      # the peak sits mid-wall in the dowel hole: carried to a rim vertex, and the picture says from what
+            assert ck["peak_projection_mode"] == "bore_wall" and ck["nearest_vertex_to_fe_peak_mm"] <= 1.0
+            assert 0.9 < ck["peak_vertex_lifted_from_MPa"] / meta["governing_peak"]["fe_vm_MPa"] < 1.0
             assert len(st["B"]["spots"]) == 22
             for b, q in zip(st["A"]["spots"], st["B"]["spots"]):      # h 0.2 -> 0.1 over 200 MPa; one density below
                 assert abs(q["vm_MPa"] / b["vm_MPa"] - 1) < 0.05, q

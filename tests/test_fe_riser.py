@@ -202,7 +202,7 @@ def test_manifest_and_exported_fields_v11():
     new = [e for e in today["entries"] if e["part"].startswith("RearLimbHolder")]
     ents = [e for e in ents if (e["part"], e["load_case"]) not in gone] + new
     assert len(new) == 6 and all(e in manifest_entries() for e in ents)
-    held = {c["key"]: c for c in _j(REPO / "docs" / "fe" / "fields_today" / "results.json")["holder"].values()}
+    held = {c["key"]: c for c in _j(REPO / "docs" / "fe" / "fields_today" / "results.json")["holder"].values() if "key" in c}
     for e in new:
         c = held[e["fe_key"]]
         assert c["converged"] is True and abs(c["change_pct"]) <= 5.0 and c["eq_ok"] and 0.0 < c["u"] < 1.0, e["part"]
