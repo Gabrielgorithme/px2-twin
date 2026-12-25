@@ -260,6 +260,23 @@ async function getPack(url, what, onWait = () => {}) {
   }
 }
 
+// PLAY-CSS-WAIT: Play's style sheet, added to the page; `styled` resolves once it is loaded. Play measures and places its
+// strip and hint on it (without it the hint is a line as wide as the page). A missing file, or none after CSS_WAIT_MS, does
+// not keep Play from starting. Every rule in it is under a .toy- class: the page before Play does not change.
+export const CSS_WAIT_MS = 5000;
+function addStyle() {
+  document.getElementById("toy-css")?.remove(); // left by a start that failed
+  const css = el("link", { rel: "stylesheet", href: "/web/3d/toy/toy.css", id: "toy-css" });
+  const styled = new Promise((ok) => {
+    const t = setTimeout(() => (console.warn("Play: toy.css not loaded yet, going on without it"), ok(false)), CSS_WAIT_MS);
+    const end = (loaded) => () => (clearTimeout(t), ok(loaded));
+    css.addEventListener("load", end(true));
+    css.addEventListener("error", end(false));
+  });
+  document.head.append(css);
+  return { css, styled };
+}
+
 // api: { S, host, canvas, camera, controls, pickAt, draw, setU, applyLive, useLive, endLive, build }
 export async function enterPlay(api) {
   const { S } = api;
@@ -279,11 +296,13 @@ export async function enterPlay(api) {
     progress(`Play: preparing… baking the ${list} tables on the server (once per build): ${mmss(el)}${ex ? ` of about ${mmss(ex)}` : ""}`);
   };
   const pk = (part, what) => getPack(`/api/twin/toy_pack?build=${b}&part=${part}`, what, onWait);
+  const { css, styled } = addStyle(); // asked for beside the packs: no wait of its own
   // PLAY-CUSHIONS: mechanism_geometry's `cushions`, the inputs of the timeline's cushion law (the build is warm by now)
   const [pack, lpack, latchPack, tpack, tlpack, railPack, mgeo, decPack] = await Promise.all([pk("cocking", "cocking"), pk("lever", "lever"),
     pk("latch", "latch"), pk("trigger", "trigger"), pk("trigger_loads", "trigger load"), pk("bolt_rail", "bolt rail"),
     getPack(`/api/twin/mechanism_geometry?build=${b}`, "mechanism geometry", onWait),
     pk("decock", "letting-down").catch((e) => (console.warn(`Play: no letting down on this build (${e.message})`), null))]);
+  await styled;
   const lever = pack.manifest.lever;
   const linkage = makeLinkage(lever, pack.tables.stow);
   const P = leverTables(lpack);
@@ -449,8 +468,6 @@ export async function enterPlay(api) {
   const tlrow = foot?.querySelector(".ws-tl-row");
   const tray = foot?.querySelector("#va-tray");
   const rowH = tlrow ? tlrow.getBoundingClientRect().height : 52;
-  const css = el("link", { rel: "stylesheet", href: "/web/3d/toy/toy.css", id: "toy-css" });
-  document.head.append(css);
   const strip = el("div", { id: "toy-strip", class: "toy-strip", role: "group", "aria-label": "Play state" });
   strip.style.height = `${rowH}px`;
   strip.innerHTML = `<b class="toy-name">Play</b>
