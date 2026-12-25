@@ -2624,6 +2624,24 @@
    "test_budget_min": 5
   },
   {
+   "id": "DRYFIRE-HITS",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "STRING-SWING"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "What the loose string hits in a dry fire, and does it reach the shooter",
+   "spec": "run2/specs/DRYFIRE-HITS.md",
+   "acceptance": [
+    "One table (part, load, u, verdict) and one plain safety sentence; the string's rearward reach with the BoltHoldArm in its way."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 5
+  },
+  {
    "id": "CAD-RESYNC-MOUNT",
    "tier": 2,
    "mode": "auto",
