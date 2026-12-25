@@ -1,7 +1,10 @@
 # CLOSER-IN-SIM: one closer, the drawn one, everywhere; the latch margin is 0.45 mm in all four places
 
-## Result (session 2, 2026-12-25)
-Status: ready. Main merged (PULL-CHECK-ALIGN); the latch sim is now 2.8.0. The only conflict was the version line.
+## Result (session 3, 2026-12-25)
+Status: ready. Latch sim 2.8.0. This session changed no code of the sim, only the CAD record that had stopped the merge.
+- **The CAD export is still his CAD.** DRYFIRE-PARTS-CAD had saved `PX2.SLDASM` (cable mount, lower right limb clamp). A read-only read of the
+  saved file: all 17 latch parts are where the export has them, to 0.00008 mm (limit 0.001), and their files are byte-identical.
+  PX2's new hash is in the export's row of `derived.json`; `merge_problems` is empty. **A later save of PX2 stops the merge again** (Next steps).
 - **One closer.** `latch_contact` now takes the closer pin, its bushing and the midarm from the CAD export `latch_2026-12-25`
   (`cad_contact.closer_parts`, written into `p2_pick_latch_spec.json`). Its own pin was 0.49 mm off, with an old bushing.
 - **One margin: 0.45 mm** (misses at 0.475) in the sim, Play and the check list. Play said 0.20 before. The timeline is drawn from the same sim.
@@ -13,7 +16,7 @@ Status: ready. Main merged (PULL-CHECK-ALIGN); the latch sim is now 2.8.0. The o
 - **Not finished: `test_toy_accuracy.py::test_play_accuracy`** (Play against the timeline, browser). It was still baking its table after
   about 15 min, when my pytest allowance ended, so I stopped it. The merge suite is its first full run with this closer.
 
-Auditor first: `closer_parts`, the midarm block in `sim.py` `relax`, and the test edits below.
+Auditor first: `docs/cad/CLOSER-IN-SIM/latch_places.json`, `closer_parts`, the midarm block in `sim.py` `relax`, and the test edits below.
 
 ## Numbers
 All simulated, rigid outlines from the CAD export. Nothing is measured on hardware.
@@ -51,6 +54,9 @@ All simulated, rigid outlines from the CAD export. Nothing is measured on hardwa
 - 2026-12-25 Test edits, for the auditor: `test_latch_margin.py` asserted that the sim's pin is 0.49 mm from the CAD's; it now asks for under
   0.01 mm, pin and bushing. Its slow margin test solves the sim's own closer. No limit was loosened.
 
+- 2026-12-25 Decided: the export is re-stamped, not cut again, since no latch part moved. Of all instances of the same part files, one moved:
+  `3x10 Dowel-2` in `MirrorA. Cam-3`, 0.100 mm, the clamp move DRYFIRE-PARTS-CAD lists. Each latch part was tied to its own instance by its centre.
+
 ## Checked, and not
 - New in `test_cad_contact.py`: the sim's closer and midarm against the raw mesh within 0.05 mm, on `p2_sized` and `p2_pick` (it also checks that a
   0.08 mm shift is caught), and no clash in any frame of the sim's cycle. All three passed. Of the older tests there, only the outline
@@ -64,9 +70,12 @@ All simulated, rigid outlines from the CAD export. Nothing is measured on hardwa
   drawn closer: main measured those sizes on the old one.
 - Other browser tests of Play, `test_twin_consistency.py` and the other suites that read the build: not run.
 - Session 1: pytest used 22 min against the 15 allowed: the run of the Play pack tests also baked its table.
-- `cad_stale.merge_problems` on this branch: empty.
+- `cad_stale.merge_problems` on this branch: empty after the re-stamp (session 3). Other rows of `cad_stale` that name PX2 (mesh set, cad_sync
+  reference) stay stale: CAD-RESYNC-MOUNT's work.
 - The bushing's circle is the export's faceted one, up to about 0.02 mm inside the true round.
 
 ## Next steps
-None. `docs/cad/CLOSER-CLEAR-CAD/margin.py`, a finished study, swapped its bushing in through the old margin study and no longer can;
+- If PX2 is saved again before this merges (MOUNT-TAKEUP will): `python docs/cad/CLOSER-IN-SIM/latch_places.py`, then `--stamp`. About 4 min, SolidWorks lane
+  free. It refuses if a latch part moved. Once merged, CAD-RESYNC-MOUNT has the same row to refresh.
+- `docs/cad/CLOSER-CLEAR-CAD/margin.py`, a finished study, swapped its bushing in through the old margin study and no longer can;
 `compare.py` beside it still does.

@@ -8087,9 +8087,10 @@
     },
     {
      "cad": "Assemblies/PX2.SLDASM",
-     "sha256": "fd28aed92b678f8ae7ec129adbcc6ad7f14e5998f958348e53dc84d6d5b06d33",
-     "mtime": "2026-12-24 19:34",
-     "why": "read by build_latch_export.py; positions"
+     "sha256": "fbc61d35db29b6f549d6358e0f2dbc267a2fbd52bbc46ce084a1d0f614f21cba",
+     "mtime": "2026-12-25 15:36",
+     "why": "read by build_latch_export.py; positions",
+     "basis": "re-stamped by CLOSER-IN-SIM after DRYFIRE-PARTS-CAD's save: the other 22 source files are byte-identical and the 17 latch parts of the export moved at most 7.6e-05 mm (docs/cad/CLOSER-IN-SIM/latch_places.json)"
     },
     {
      "cad": "Assemblies/A. Slider.SLDASM",
