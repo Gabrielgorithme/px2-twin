@@ -2608,6 +2608,22 @@
    "test_budget_min": 30
   },
   {
+   "id": "HANDLE-DESIGN-5",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "His handle picks in one design: wood on two metal bones, folding on the swing links",
+   "spec": "run2/specs/HANDLE-DESIGN-5.md",
+   "acceptance": [
+    "One design with solids, clearances and strength checked in both positions, one picture; parked for Gabriel's yes before any CAD."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 5
+  },
+  {
    "id": "CAD-RESYNC-MOUNT",
    "tier": 2,
    "mode": "auto",
