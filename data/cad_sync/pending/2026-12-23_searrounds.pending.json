@@ -1,5 +1,5 @@
 {
- "status": "open",
+ "status": "closed",
  "date": "2026-12-23",
  "tag": "searrounds",
  "task": "SEAR-ROUNDS-CAD",
@@ -39,5 +39,7 @@
  "clear_by": [
   "re-validate each part (python -m tools.cad_sync sim <part>, or the task its registry recipe names), then: python -m tools.cad_sync accept <parts> --by <task> --record data/cad_sync/pending/2026-12-23_searrounds.json",
   "python -m tools.cad_sync pending --close data/cad_sync/pending/2026-12-23_searrounds.pending.json --by <task> (closes only when the guard on this record passes against the reference)"
- ]
+ ],
+ "closed_by": "CAD-RESYNC-LAST",
+ "closed": "2026-12-25"
 }
