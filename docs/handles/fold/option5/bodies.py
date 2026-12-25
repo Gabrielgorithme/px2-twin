@@ -1,4 +1,4 @@
-"""HANDLE-DESIGN-5: solids of links.py (OpenCASCADE through gmsh) -> option5_down.step, option5_folded.step, option5_down.glb, option5_folded.glb,
+"""HANDLE-DESIGN-5: solids of links.py (OpenCASCADE through gmsh) -> option5_down.step, option5_folded.step; in scratch/handle_fold/opt5: the .glb of both and
 design_down.json, design_folded.json (for ../render.py), masses in numbers.json.
 
 Run: C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/option5/bodies.py [part,part]
@@ -265,7 +265,7 @@ def assemble():
         sc = trimesh.Scene()
         for n, (_, k) in PARTS.items():
             sc.add_geometry(trimesh.load(W / f"{n}.stl").apply_transform(where(k, s)), node_name=n, geom_name=n)
-        sc.export(HERE / f"option5_{tag}.glb")
+        sc.export(W / f"option5_{tag}.glb")
         begin(tag)
         for n, (_, k) in PARTS.items():
             b = [e for e in occ.importShapes(str(W / f"{n}.brep")) if e[0] == 3]
@@ -282,7 +282,7 @@ def assemble():
         gmsh.write(str(HERE / f"option5_{tag}.step"))
         gmsh.finalize()
         ps = [{"mesh": f"option5_{tag}.glb", "node": n, "material": m, "group": "fixed"} for n, (m, _) in PARTS.items()]
-        (HERE / f"design_{tag}.json").write_text(json.dumps({"title": f"Option 5, {tag}", "pivot": list(I.PIVOT), "fold_deg": 0.0, "parts": ps}, indent=1) + "\n", encoding="utf-8", newline="\n")
+        (W / f"design_{tag}.json").write_text(json.dumps({"title": f"Option 5, {tag}", "pivot": list(I.PIVOT), "fold_deg": 0.0, "parts": ps}, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

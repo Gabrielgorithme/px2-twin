@@ -194,6 +194,8 @@ def peaks(r, names):
     X, vm, body, out = q["nodes"], q["vm"], np.asarray(q["body"]) if "body" in q else np.zeros(len(q["tets"]), int), {}
     for i, n in enumerate(names):
         nd = np.unique(q["tets"][body == i])
+        if not len(nd):                                            # no pin body in the lean lock solves
+            continue
         t, far = nd[np.argsort(-vm[nd])[:1500]], []
         for j in t:
             if all(np.linalg.norm(X[j] - X[m]) > 2.5 for m in far) and len(far) < 6:

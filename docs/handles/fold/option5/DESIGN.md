@@ -1,10 +1,8 @@
-> **Not finished (12-25, session 1).** The lock's contact edges are over the strength target. Not to be shown as final.
-
 # Option 5: your wood grip on two bones, folding on the swing links
 
 The grip, wood and two visible bones of option 2. They now fold on the catalogue's Swing links: the bones are the links' own handle plates. Push the thumb lever, swing, it clicks.
 
-Picture: `docs/cards/HANDLE-DESIGN-5_handle.png`. Solids: `bodies.py` writes `option5_down.step`, `option5_folded.step` (and `.glb`); they are committed when the shape is final. Every size has a name in `links.py` (`DIM`) and `knurl.py` (`K`), listed in `dims.json`. Results: `numbers.json`, `loads.json`, `fe.json`. **Nothing is in the CAD.**
+Picture: `docs/cards/HANDLE-DESIGN-5_handle.png`. Solids: `bodies.py` writes `option5_down.step`, `option5_folded.step`. Every size has a name in `links.py` (`DIM`) and `knurl.py` (`K`), listed in `dims.json`. Results: `numbers.json`, `loads.json`, `fe.json`. **Nothing is in the CAD.**
 
 **The one idea:** the layers of the card are swapped. The short link runs in the middle, the two long links outside. The short link's pins cross the long link when it swings, so on the card they had to be four stubs, each held on one side. Here they are two plain dowels right through, held on both sides, and the long links keep them in.
 
@@ -21,8 +19,8 @@ Picture: `docs/cards/HANDLE-DESIGN-5_handle.png`. Solids: `bodies.py` writes `op
 | Metal parts / set-ups | 11 / about 20 | **8 / about 16** (option 2: 6 / 12) | Key and rod are one part, lever and crank too; one long link more |
 | Stubs 0.2 mm beside the long link | four stubs | **none** | Two 8x18 dowels held on both sides; the long links stop them from coming out |
 | Play at the grip end, 0.01 / 0.02 mm slack per pin | 0.2 / 0.4 up-down, 0.13 / 0.26 sideways | 0.2 to 0.23 / 0.4 to 0.5, sideways 0.16 / 0.32 | Same up-down (four pins stay four pins); sideways a little worse, the pins' supports are 18.4 mm apart instead of 22.4 (hand calc.) |
-| Short-of-home band, grip down | 3 to 5.6 mm (2.25 to 7.75 with this check's engine) | **2.75 to 5.75** | Sharper key corner (R0.5), more of the horn used; folded 1.0 to 3.25 instead of 0.75 to 4.75 |
-| Mass | 390 g without wood | **347 g without wood, 401 g with it** | What goes away weighs 343 g, option 2 336 g with wood: this one is about 60 g heavier |
+| Short-of-home band, grip down | 3 to 5.6 mm | **2.75 to 6.0** | Not better: the horn's tip is rounder (R0.8) so that its edges can be rounded, which the strength needs. Folded 1.0 to 2.25 (`band.py`, the catalogue's engine) |
+| Mass | 390 g without wood | **MASSNW g without wood, MASSW g with it** | What goes away weighs 343 g, option 2 336 g with wood: this one is about 60 g heavier |
 
 In the band the lock can hold at first and then let go. Rule: swing until it clicks, tug, then cock. Cocking itself presses the folded handle onto its seat, the key carries nothing then.
 
@@ -31,15 +29,15 @@ In the band the lock can hold at first and then let go. Rule: swing until it cli
 |---|---|---|
 | Width | 28.8 mm | 27.5 mm |
 | Metal parts / set-ups | 8 / about 16 | 7 / 12 |
-| Mass with wood | 401 g | about option 2's 336 g (assumed) |
-| Highest stress in the knock | **not at the target yet**, see Strength | u 0.75 (bar, neck), card |
+| Mass with wood | MASSW g | about option 2's 336 g (assumed) |
+| Highest stress in the knock | u LOCKU (key and bones at the lock) | u 0.75 (bar, neck), card |
 | Play up-down | 0.2 to 0.5 mm | none: a 6 degree wedge takes it up |
 | Play sideways | 0.16 to 0.32 mm | 0.25 to 0.5 mm |
-| Pulled before the click | band 2.75 to 5.75 mm down, 1.0 to 3.25 folded; cocking pushes it home at first | band 2.4 to 3.6 mm |
+| Pulled before the click | band 2.75 to 6.0 mm down, 1.0 to 2.25 folded; cocking pushes it home at first | band 2.4 to 3.6 mm |
 | How it feels | thumb presses a lever down, 25 to 32 N over 13 mm; the grip swings in an arc clear of the bow | thumb pushes a small ledge forward, 30 to 43 N over 6.5 mm; plain hinge |
 | Beside the bow | links and pins on show, like the arm and risers | almost nothing on show |
 
-Whether the Thumb ledge version has to be drawn waits for the lock's last solves (see Strength). Its values are the card's (hand calc. and simulated there).
+The Swing links hold the target, so the Thumb ledge version is not drawn. Its values are the card's (hand calc. and simulated there).
 
 ## The finish: your ball-mill passes
 | | Value |

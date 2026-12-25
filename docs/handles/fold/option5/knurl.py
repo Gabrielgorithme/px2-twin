@@ -110,7 +110,7 @@ def dress(tag, faded=True):
             m = cut(m, n.endswith("left"), faded)
         sc.add_geometry(m.apply_transform(S.where(k, int(tag == "folded"))), node_name=n, geom_name=n)
     sc.export(out / f"{tag}.glb")
-    j = json.loads((HERE / f"design_{tag}.json").read_text(encoding="utf-8"))
+    j = json.loads((S.W / f"design_{tag}.json").read_text(encoding="utf-8"))
     for p in j["parts"]:
         p["mesh"] = f"{tag}.glb"
     (out / f"{tag}.json").write_text(json.dumps(j) + "\n", encoding="utf-8", newline="\n")
