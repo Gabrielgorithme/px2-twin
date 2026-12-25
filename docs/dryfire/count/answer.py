@@ -50,7 +50,7 @@ def rows() -> list[dict]:
     m8, m4 = (v["dry_fires"] for v in s.values())
     add("Shoulder screw M8 12.9 (w13)", "none expected", (m8 / 25, m8 / 5, m8), (m8 / 5, m8, 5 * m8), "estimate, VDI 2230", "Cable mount screws")
     add("Cable mount screws M4", "none expected", (m4 / 25, m4 / 5, m4), (m4 / 5, m4, 5 * m4), "estimate, VDI 2230, stress assumed", None)
-    add("Limbs", "none expected", (1e3, 1e4, CAP), (1e4, CAP, CAP), "assumed: 0.147 % reversed strain (BAL-04, older load) of 0.78 %, 10 % less strength per tenfold cycles; not solved here", "Limbs")
+    add("Limbs", "none expected", (1e3, 1e4, CAP), (1e4, CAP, CAP), "assumed: 0.147 % reversed strain (BAL-04, older load) of 0.78 %, 10 % less strength per tenfold cycles; not solved here", "Limbs (a guess)")
     c = O["cable"]
     k = "dry fires to a break, by real strength N"
     q = lambda run, S: O["cable"][run][k][S]  # noqa: E731
@@ -61,7 +61,7 @@ def rows() -> list[dict]:
     out.append(dict(part="String", first_mark="unknown", replace=[1, 1, 1], crack=[0, r(st["likely 5050 N"][k]["4000"]), r(st["likely 5050 N, first swing only"][k]["4660"])],
                     by_strength_N={x: {n: r(st[n][k][x]) for n in st} for x in st["likely 5050 N"][k]}, label="as the cable; its second-swing peak is less sure", plain="String (strength unknown)"))
     out.append(dict(part="Cam needle bearings", first_mark="1st", replace=[1, 5, 20], crack=[None] * 3, label=f"assumed; {O['bearing']['load_over_static_rating']} x its static rating, dent about {O['bearing']['dent_um_one_fire']} um; no data on cracking",
-                    plain="Cam bearings (a guess)"))
+                    plain="Cam bearings, rough running (a guess)"))
     return out
 
 
@@ -93,7 +93,7 @@ def picture(R: list[dict]) -> None:
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
     fig.text(0.05, 0.965, "The cable could break at the first dry fire", fontsize=21, weight="bold", color="#b3390b", va="center")
-    fig.text(0.05, 0.93, "How many dry fires until each part breaks or cracks", fontsize=15, color="#444", va="center")
+    fig.text(0.05, 0.93, "How many dry fires until each part breaks, cracks or wears out", fontsize=15, color="#444", va="center")
     fig.text(0.05, 0.02, "Bar: lowest to highest. Dot: best estimate. Striped: we don't know enough.\nCalculated, never tested. A dry fire can always break the bow.", fontsize=13, color="#444")
     fig.subplots_adjust(left=0.05, right=0.96, top=0.905, bottom=0.125)
     fig.savefig(HERE.parents[2] / "docs" / "cards" / "DRYFIRE-COUNT_parts.png")
