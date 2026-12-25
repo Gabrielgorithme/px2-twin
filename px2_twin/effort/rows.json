@@ -1289,6 +1289,50 @@
    }
   },
   {
+   "id": "axle_pin_limbs_fatigue",
+   "part": "axle_pin",
+   "contract_parts": [
+    "limb_tip_left",
+    "limb_tip_right"
+   ],
+   "cad_products": [
+    "^(Mirror)?6X25$"
+   ],
+   "check": "6 x 26.1 axle: bending between the two limbs, fatigue over 25 000 shots",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 0.289887,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 951.6,
+   "allowable_basis": "high-speed steel fatigue 951.6 MPa at 25 000 cycles, 0 to max (docs/hss_fatigue/allowable.json: M2 at about 63 HRC, ground; that ASP23 does as well is assumed)",
+   "material": "ASP23 powder high-speed steel, 64 +-2 HRC, cut from a DIN 9861 punch",
+   "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+   "source_key": "axle.bending_MPa / axle.axle_N (docs/axle_bend/results.json chosen, 190 gr shot)",
+   "tag": "simulated (beam and rod model in time, limbs' twist included; on assumed limb shear stiffness and damping)",
+   "valid_for": "bolt shots, 25 000 cycles: linear in the axle load, from the 190 gr shot solved at 1814.5 N",
+   "active": true,
+   "bolt_only": true,
+   "note": "EFFORT-EYE-AXLE: u 0.62 at the design case (axle 2020 N), as docs/ballistics/cord/parts.md. The model at 10 % more load reads 575 MPa where this line gives 579.",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "axle",
+      "bending_MPa"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "axle",
+      "axle_N"
+     ]
+    ]
+   }
+  },
+  {
    "id": "limbclamp_half_bore",
    "part": "limb_tips",
    "contract_parts": [
@@ -1716,21 +1760,23 @@
    "cad_products": [
     "^LoadPrimaryString\\^"
    ],
-   "check": "primary string half: tension vs 6000 N at the served eye",
+   "check": "primary string half: tension vs 3091 N at the cam post eye",
    "load": "Tp_N",
    "mode": "scaled",
    "k": 1.0,
    "n": 1.0,
    "stress_unit": "N",
-   "allowable": 6000.0,
-   "allowable_basis": "cord break at the eye 6000 N, assumed",
+   "allowable": 3091.0,
+   "allowable_basis": "cord break at the cam post eye (10 strands) 3091 N, assumed (STR-SIZE: a shop's strand strength x 0.75 for the assembly x the bend; not measured). Other estimate: 6000 N (AS-SIZE, assumed)",
+   "source_allowable": 6000.0,
+   "source_allowable_basis": "cord break at the eye 6000 N, assumed",
    "material": "Dyneema-class cord (assumed)",
    "source_file": "docs/as_size/hand_checks.json",
    "source_key": "rows[part='Primary string half, served eye on the R4.0 post', check='tension vs 6000 N cord strength at the eye (half the fibre strength left at a 2.7 d bend (cad_grooves.md, assumed))']",
    "tag": "assumed",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
    "active": true,
-   "note": "",
+   "note": "EFFORT-EYE-AXLE: judged on the lower of two assumed strengths, as docs/dryfire/settle/parts.md does (6000 N before). u 0.28 in the design shot, 0.85 in a dry fire (2630 N). One pull: no fatigue data exists. A break test of a finished cord would settle it.",
    "derive": {
     "kind": "hand_rows",
     "part": "Primary string half, served eye on the R4.0 post",
@@ -1750,21 +1796,23 @@
    "cad_products": [
     "^LoadSecondarySpring\\^"
    ],
-   "check": "cable: tension vs 7200 N at the eyes",
+   "check": "cable: tension vs 4777 N at the knob eye",
    "load": "Ts_N",
    "mode": "scaled",
    "k": 1.0,
    "n": 1.0,
    "stress_unit": "N",
-   "allowable": 7200.0,
-   "allowable_basis": "cord break at the eye 7200 N, assumed",
+   "allowable": 4777.0,
+   "allowable_basis": "cord break at the CableKnob eye (14 strands) 4777 N, assumed (STR-SIZE: a shop's strand strength x 0.75 for the assembly x the bend; not measured). Other estimate: 7200 N (AS-SIZE, assumed)",
+   "source_allowable": 7200.0,
+   "source_allowable_basis": "cord break at the eye 7200 N, assumed",
    "material": "Dyneema-class cord (assumed)",
    "source_file": "docs/as_size/hand_checks.json",
    "source_key": "rows[part='Cable, eyes on the R8 H1 boss and the R7.5 knob', check='tension vs 7200 N cord strength at the eye (bends of 5 cord diameters, 0.6 of the fibre strength (assumed))']",
    "tag": "assumed",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
    "active": true,
-   "note": "",
+   "note": "EFFORT-EYE-AXLE: judged on the lower of two assumed strengths, as docs/dryfire/settle/parts.md does (7200 N before). u 0.32 in the design shot, 1.06 in a dry fire (5050 N): it may break. One pull: no fatigue data exists. A break test of a finished cord would settle it.",
    "derive": {
     "kind": "hand_rows",
     "part": "Cable, eyes on the R8 H1 boss and the R7.5 knob",

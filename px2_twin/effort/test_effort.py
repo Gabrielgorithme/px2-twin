@@ -493,8 +493,14 @@ def test_str08_crown_and_limb():
 
 
 def test_strings_and_pass_through():
-    """String rows use 6000 N and 7200 N; pass-through rows keep the sims' own limits (pick preset)."""
-    assert BY_ID["primary_string_eye"]["allowable"] == 6000.0 and BY_ID["cable_eye"]["allowable"] == 7200.0
+    """String rows use STR-SIZE's eye strengths, as DRYFIRE-SETTLE does (EFFORT-EYE-AXLE; AS-SIZE's 6000 and 7200 N before); pass-through rows keep the sims' own limits (pick preset)."""
+    settle = {(r["part"], r["spot"]): r for r in _json("docs/dryfire/settle/parts.json")["rows"]}
+    dry = load_table()["design_case"]["dry_fire"]["loads"]
+    for rid, key, old in (("primary_string_eye", ("String", "at the cam post, on 3091 N"), 6000.0), ("cable_eye", ("Cable", "at the knob eye, on 4777 N"), 7200.0)):
+        r = BY_ID[rid]
+        assert (r["allowable"], r["source_allowable"], r["tag"]) == (settle[key]["limit"], old, "assumed"), rid
+        assert f"{old:.0f} N" in r["allowable_basis"], rid  # the other estimate is named
+        assert round(row_value(r, dry)["u"], 2) == settle[key]["u"]["**settled 5050**"], rid
     preset = _json("data/presets/str03_pick_camD_30x5.json")["limits"]
     assert BY_ID["carriage_flank"]["allowable"] == preset["w300_static_limit_MPa"]
     assert BY_ID["carriage_pin_bending"]["allowable"] == preset["pin_bending_limit_MPa"]
@@ -564,7 +570,8 @@ def test_parts_without_model():
 def test_table_has_no_threshold_of_its_own():
     """Every allowable is one of the handoffs' (listed), nothing invented; 7075-T6 has the build's one value (460 yield,
     265.42 shear, 338 fatigue at 25 000 cycles, 768 line contact; px2_twin/core/allowables.py)."""
-    allowed = {460.0, 265.42, 338.0, 768.0, 276.0, 159.252, 200.0, 620.4, 1300.0, 542.38, 940.0, 840.0, 6000.0, 7200.0, 0.77,
+    allowed = {460.0, 265.42, 338.0, 768.0, 276.0, 159.252, 200.0, 620.4, 1300.0, 542.38, 940.0, 840.0, 0.77,
+               4777.0, 3091.0,  # EFFORT-EYE-AXLE: N, STR-SIZE's knob eye and cam post eye, assumed (docs/dryfire/settle/parts.json; were 7200 and 6000)
                60.0, 500.0, 1000.0, 763.5, 3000.0, 250.0, 600.0, 1500.0,
                0.4, 0.6,   # TWIN-SEAR-1219: SEAR-CAD's 98A strain caps
                1100.0,  # TWIN-HONEST: 12.9 screw yield, the dry-fire design table's own limit (docs/dryfire/rejudge/rejudge.py GRADES)
@@ -586,7 +593,7 @@ def test_table_has_no_threshold_of_its_own():
 # CAD-RESYNC-LAST: the design table is docs/cad/CAD-RESYNC-LAST/effort_src.json "table", compiled from SHOT-CORD's (shot) and
 # DRYFIRE-SETTLE's (dry fire) part tables on the shapes saved 12-23 and 12-24. Before: docs/dryfire/rejudge/results.json, the
 # shapes of 12-22 at 2519 and 3585 N of cable. The two bounds (0.5 % under, 3 % over) are unchanged.
-DESIGN_PARTS = ("cams", "tensioner", "cable_anchor", "knob_screw", "limb_tips", "riser", "axle_pin")
+DESIGN_PARTS = ("cams", "tensioner", "cable_anchor", "knob_screw", "limb_tips", "riser", "axle_pin", "string")
 
 
 @pytest.mark.parametrize("case", ["shot", "dry_fire"])
@@ -595,8 +602,6 @@ def test_rows_are_not_below_the_design_table(part, case):
     """At the design table's own loads, each part's u on the page's rows is the table's worst spot: never lower
     (0.5 % for the table's rounding), and at most 3 % higher (a line taken on the safe side)."""
     j = _json("docs/cad/CAD-RESYNC-LAST/effort_src.json")
-    if case not in j["table"][part]:
-        pytest.skip("the shot table judges the axle on another steel's fatigue limit: no row")
     L = j["loads_N"][case]
     loads = {"Tp_N": L["Tp"], "Ts_N": L["Ts"], "axle_N": L["pin"], "clamp_N": L["clamp"]}
     rows = [r for r in ROWS if case == "shot" or not r.get("bolt_only")]
@@ -611,10 +616,11 @@ def test_the_design_table_is_the_two_studies_own():
     t = _json("docs/cad/CAD-RESYNC-LAST/effort_src.json")["table"]
     settle = _json("docs/dryfire/settle/parts.json")["rows"]
     cord = _json("docs/ballistics/cord/parts.json")["rows"]
-    dry = {"tensioner": "Tensioner", "cable_anchor": "Cable knob", "limb_tips": "Limb clamp", "riser": "Riser", "axle_pin": "Cam axle"}
+    dry = {"tensioner": "Tensioner", "cable_anchor": "Cable knob", "limb_tips": "Limb clamp", "riser": "Riser", "axle_pin": "Cam axle", "string": "Cable"}
     for p, n in dry.items():
         assert t[p]["dry_fire"] >= max(r["u"]["**settled 5050**"] for r in settle if r["part"] == n) - 0.0051, p
-    for p, n in (("tensioner", "Tensioner"), ("cable_anchor", "Cable knob"), ("limb_tips", "Limb clamp"), ("riser", "Riser")):
+    for p, n in (("tensioner", "Tensioner"), ("cable_anchor", "Cable knob"), ("limb_tips", "Limb clamp"), ("riser", "Riser"),
+                 ("axle_pin", "Cam axle, ASP23"), ("string", "Cable")):
         assert t[p]["shot"] >= max(r["u_set"] for r in cord if re.fullmatch(n + "( cap)?", r["part"])) - 0.0051, p  # their two decimals
     assert t["cams"]["dry_fire"] >= max(r["u"]["**settled 5050**"] for r in settle if r["part"].startswith("Cam, "))
 
@@ -657,13 +663,29 @@ def test_knob_screw_fatigue_is_the_parts_table():
     assert r["tag"].startswith("assumed (hand, upper bound") and answers(r, dry=False) and not answers(r, dry=True)
     assert [round(row_value(r, {"Ts_N": t})["u"], 2) for t in (1415.7, 1290.0)] == [0.91, 0.83]
     c = BY_ID["knob_screw_fatigue_contact"]
-    assert {x["id"] for x in ROWS if x.get("bolt_only") and not x["material"].startswith("7075")} == {r["id"], c["id"]}
+    assert {x["id"] for x in ROWS if x.get("bolt_only") and not x["material"].startswith("7075")} == {r["id"], c["id"], "axle_pin_limbs_fatigue"}
     assert (r["active"], c["active"]) == (False, True) and c["allowable"] == r["allowable"]
     assert answers(c, dry=False) and not answers(c, dry=True)
     assert round(row_value(c, {"Ts_N": 1520.0})["u"], 2) == 0.65 and round(row_value(r, {"Ts_N": 1520.0})["u"], 2) == 0.97
     dc = design_case()
     # the bending on yield (0.79, hand) is now the worse of the two in a shot too
     assert {dc[k]["parts"]["knob_screw"]["row"] for k in ("shot", "dry_fire")} == {"knob_screw_bending_t6"}
+
+
+def test_axle_fatigue_row_is_the_shot_table():
+    """EFFORT-EYE-AXLE: the cam axle in the design shot is judged on bending over 25 000 shots (u 0.24 on yield -> 0.62), on the
+    sourced high-speed steel limit; a dry fire stays on yield, 0.56."""
+    from px2_twin.twin.effort_timeline import answers, design_case
+    r = BY_ID["axle_pin_limbs_fatigue"]
+    assert r["allowable"] == _json("docs/hss_fatigue/allowable.json")["allowable_R0_MPa"] and not answers(r, dry=True)
+    (cord,) = [x for x in _json("docs/ballistics/cord/parts.json")["rows"] if x["part"] == "Cam axle, ASP23"]
+    dc = design_case()
+    s, d = (dc[c]["parts"]["axle_pin"] for c in ("shot", "dry_fire"))
+    assert (s["row"], round(s["u"], 2), cord["limit"]) == (r["id"], cord["u_set"], r["allowable"])
+    assert (d["row"], round(d["u"], 2)) == ("axle_pin_limbs", 0.56)
+    # the model's own run at 10 % more load: the line is not under it
+    more = _json("docs/axle_bend/results.json")["variations"]["load +10 %"]["190 gr shot"]
+    assert row_value(r, {"axle_N": 1.1 * 1814.5})["stress"] >= more["sigma_peak_MPa"]
 
 
 def test_the_cam_turns_on_its_needle_bearing_and_the_knob_on_its_m6x20():
