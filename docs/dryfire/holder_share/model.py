@@ -1,0 +1,100 @@
+"""HOLDER-SHARE: the proposed holder `t1r2e` (docs/dryfire/holder/variants.py) with its three screws drilled together, or with stock dowels.
+
+Everything not named here (bodies, contact, friction, preload, loads, axes) is docs/dryfire/holder/model.py, unchanged.
+Dowels: ISO 8734 4 m6 x 10 between the screws (s -37.25, -48.75), one metal with the riser below the joint, drilled and reamed through
+holder and riser together. In the holder 0.01 mm loose (radius); 0.3 mm chamfer on both mouths at the joint; an open pocket O5 x 1.1 above, so
+no razor edge is left against the counterbores (O7.5 at 5.75 mm). The three screws then only clamp: holder holes O4.3, screws centred.
+Labels: geometry from the CAD export, loads simulated, friction, preload, fits and yield curves assumed, results simulated.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+from docs.dryfire.holder import model as M
+from docs.dryfire.holder import variants as V
+from tools import fe
+
+DOWELS = {"dowel front": -37.25, "dowel rear": -48.75}
+R_D, R_DH, TOP, END, CH, FLOOR = 2.0, 2.01, 7.3, -2.7, 0.3, 7.4   # FLOOR: bottom of the pocket, 0.1 below the seats (no 1 um step in the mesh)
+R_CLEAR = 2.15                                  # holder's screw holes beside dowels (O4.3, ISO 273 fine)
+SHAPE = dict(r_out=2.0, thick=1.0, front=1.0)
+
+
+def build(gmsh, gaps, dgaps):
+    """dgaps: play left at each dowel when the load starts (0 = touching)."""
+    occ = gmsh.model.occ
+    M.R_HOLE = R_CLEAR
+    V.build_round(gmsh, gaps, **SHAPE)
+    vols = sorted(gmsh.model.getEntities(3), key=lambda v: -occ.getMass(*v))
+    span = lambda v: occ.getBoundingBox(*v)  # noqa: E731
+    hold = [v for v in vols if span(v)[5] > 20]
+    ris = [v for v in vols if v not in hold and span(v)[3] - span(v)[0] > 20]
+    assert len(hold) == len(ris) == 1
+    cyl = lambda x, y, h, r: (3, occ.addCylinder(x, y, 0, 0, h, 0, r))  # noqa: E731
+    J = M.JOINT
+    tools = [cyl(x, 3.0, 4.55, R_CLEAR) for n, x in M.SCREWS.items() if n != "rear"]        # the rear one is drawn at R_CLEAR already
+    tools.append((3, occ.addBox(-75, 8.49, -2, 70, 6, 45)))      # skims 0.01 mm: one flat outer face, no 1e-5 step where V.build_round joins its two parts
+    for x in DOWELS.values():
+        tools += [cyl(x, 3.0, 7.0, R_DH), cyl(x, FLOOR, 3.0, 2.5), (3, occ.addCone(x, J - 0.2, 0, 0, CH + 0.2, 0, R_DH + CH + 0.2, R_DH))]
+    hold, _ = occ.cut(hold, tools)
+    pins = []
+    for x, g in zip(DOWELS.values(), dgaps):
+        cx = x + (R_DH - R_D) - g
+        ris, _ = occ.cut(ris, [(3, occ.addCone(cx, J - CH, 0, 0, CH + 0.2, 0, R_D, R_D + CH + 0.2))])
+        pins += occ.intersect([cyl(cx, END, TOP - END, R_D)], [(3, occ.addBox(cx - 9, END - 1, 0, 18, 14, 9))])[0]
+    bars = [v for v in vols if v not in hold and v not in ris and span(v)[3] - span(v)[0] < 10]
+    ris, _ = occ.cut(ris, pins, removeTool=False)
+    occ.fragment(ris, pins + bars)
+    occ.synchronize()
+    assert len(gmsh.model.getEntities(3)) == 13, len(gmsh.model.getEntities(3))
+
+
+_order = M.order
+
+
+def order(mesh, holder_first=True):
+    """M.order for 11 bodies; with dowels, the dowels are 11 (front) and 12 (rear)."""
+    if mesh.n_bodies == 11:
+        return _order(mesh)
+    lab = []
+    for b in range(mesh.n_bodies):
+        n = mesh.nodes[np.unique(mesh.tets[mesh.body == b])]
+        lo, hi = n.min(0), n.max(0)
+        x, wide = 0.5 * (lo[0] + hi[0]), hi[0] - lo[0]
+        near = [abs(x - d) for d in DOWELS.values()]
+        if hi[2] > 20:
+            lab.append(0)
+        elif wide > 20:
+            lab.append(1)
+        elif min(near) < 1:
+            lab.append(11 + int(np.argmin(near)))
+        else:
+            i = int(np.argmin([abs(x - v) for v in M.SCREWS.values()]))
+            lab.append(2 + 3 * i + (1 if lo[1] > 6 else 0 if lo[1] > 3 else 2))
+    assert sorted(lab) == list(range(13)), lab
+    lab = np.array(lab)
+    mesh.body = lab[mesh.body]
+    if hasattr(mesh, "bf_body"):
+        mesh.bf_body = lab[mesh.bf_body]
+    return mesh
+
+
+M.order = order                                  # M.solve looks it up by name
+
+
+def case(kind, gaps, mu, axial, rear, hw, name):
+    """kind "screws": gaps = play left at the front, middle, rear screw. kind "dowels": gaps = play left at the front, rear dowel."""
+    v = V.VARIANTS["t1r2e"]
+    v["prepare"]()
+    if kind == "screws":
+        M.R_HOLE = 2.05
+        return v["apply"](M.case(gaps, mu, axial, rear, h=3.0, hw=hw, hb=0.26, only=True, name=name), gaps, mu), gaps
+    M.R_HOLE = R_CLEAR
+    centred = (R_CLEAR - M.R_SHANK,) * 3
+    c = M.case(centred, mu, axial, rear, h=3.0, hw=0.9, hb=0.26, only=True, name=name)
+    c["geometry"] = {"py": "docs.dryfire.holder_share.model:build", "args": {"gaps": list(centred), "dgaps": list(gaps)}}
+    for i, (x, g) in enumerate(zip(DOWELS.values(), gaps)):
+        c["contacts"].append(fe.contact({"cyl": [[x, 0, 0], [0, 1, 0], R_DH], "tol": 0.004, "body": 0, "box": [[x - 3, 4.2, -0.1], [x + 3, 7.6, 4]]},
+                                        {"cyl": [[x + R_DH - R_D - g, 0, 0], [0, 1, 0], R_D], "tol": 0.004, "body": 11 + i, "box": [[x - 3, 3.9, -0.1], [x + 3, 7.6, 4]]}, mu, M.K))
+        c["fields"].append(f"{hw}+0.35*Max(0,Max(Sqrt((x-({x}))^2+z^2)-2.5,Max(3.4-y,y-7.6)))")
+    return c, centred
