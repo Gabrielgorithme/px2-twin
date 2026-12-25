@@ -24,6 +24,8 @@ DRYFIRE-PARTS-CAD draws the slimmer, dry-fire-proof mount (Tensioner, cable knob
 4. Stress pictures of the Tensioner and cable knob on the saved shape; drop their "older shape" marks (`tests/test_field_shape.py` `OLDER`).
 5. Safety button and cable clearances in Play over the whole cycle.
 
+6. The same for the two rear limb holders (HOLDER-CAD): meshes, masses, effort rows and stress picture from the slipping-joint solve of the saved shape, which replaces the glued one.
+
 ## Done when
 `cad_stale` lists none of these parts, and the numbers above are in the handoff.
 
@@ -36,6 +38,7 @@ DRYFIRE-PARTS-CAD draws the slimmer, dry-fire-proof mount (Tensioner, cable knob
 
 - EFFORT-EYE-AXLE, FIELDS-TODAY: same rows and marks
 - MOUNT-TAKEUP: the mount's last edit
+- HOLDER-CAD: the holders' last edit
 
 ## Out of scope; stop and park if
 A changed computed value that these parts don't explain.

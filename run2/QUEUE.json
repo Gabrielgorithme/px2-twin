@@ -2624,6 +2624,67 @@
    "test_budget_min": 5
   },
   {
+   "id": "DRYFIRE-HITS",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "STRING-SWING"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "What the loose string hits in a dry fire, and does it reach the shooter",
+   "spec": "run2/specs/DRYFIRE-HITS.md",
+   "acceptance": [
+    "One table (part, load, u, verdict) and one plain safety sentence; the string's rearward reach with the BoltHoldArm in its way."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 5
+  },
+  {
+   "id": "HOLDER-SHARE",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "HOLDER-SLIP"
+   ],
+   "dep_reason": {
+    "HOLDER-SLIP": "its model and shape"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The rear limb holder's three screws share the load, whatever the hole play",
+   "spec": "run2/specs/HOLDER-SHARE.md",
+   "acceptance": [
+    "One shape and one drilling method with worst u <= 0.85 in dry fire and shot at a realistic hole play, or the smallest miss said plainly."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 5
+  },
+  {
+   "id": "HOLDER-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "HOLDER-SHARE"
+   ],
+   "dep_reason": {
+    "HOLDER-SHARE": "the holes it draws"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The stronger rear limb holders in his CAD",
+   "spec": "run2/specs/HOLDER-CAD.md",
+   "acceptance": [
+    "Both holders saved with a clean rebuild; clearances over draw and ringing; old against new picture; screws 12.9 in the notes."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-MOUNT",
    "tier": 2,
    "mode": "auto",
@@ -2633,10 +2694,10 @@
     "CAD-RESYNC-LAST",
     "EFFORT-EYE-AXLE",
     "FIELDS-TODAY",
-    "MOUNT-TAKEUP"
+    "HOLDER-CAD", "MOUNT-TAKEUP"
    ],
    "dep_reason": {
-    "MOUNT-TAKEUP": "it saves the mount again; one read-in after it",
+    "HOLDER-CAD": "one read-in for both edits", "MOUNT-TAKEUP": "it saves the mount again; one read-in after it",
     "FIELDS-TODAY": "it edits the same marks in test_field_shape",
     "EFFORT-EYE-AXLE": "it edits the same Effort rows",
     "DRYFIRE-PARTS-CAD": "the parts it reads",
