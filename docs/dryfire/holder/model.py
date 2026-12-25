@@ -39,6 +39,9 @@ PRELOAD = 3500.0
 AL6061 = {"name": "6061-T6 ep", "E": 68900.0, "nu": 0.33, "Sy": 276.0, "plastic": [[276.0, 0.0], [310.0, 0.08]]}
 AL7075 = {"name": "7075-T6 ep", "E": 71700.0, "nu": 0.33, "Sy": 460.0, "plastic": [[460.0, 0.0], [529.0, 0.05]]}
 STEEL = {"name": "steel", "E": 210000.0, "nu": 0.30, "Sy": None}
+SEATS = {n: SEAT for n in SCREWS}               # n of the face under each head
+ALPHA = 0.004                                   # shrink of the free shank that gives PRELOAD, seat 6.5
+EDGE = (-58.25, 6.95)                          # x, y of the edge behind the rear screw
 GAPS = {"all": (0.0, 0.0, 0.0), "front": (0.0, 0.1, 0.1), "rear": (0.1, 0.1, 0.0), "centred": (0.05, 0.05, 0.05)}
 
 
@@ -48,7 +51,8 @@ def to_local(occ, vols):
     occ.affineTransform(vols, [float(v) for r in range(3) for v in (*R[r], o[r])])
 
 
-def build(gmsh, gaps=(0, 0, 0)):
+def build(gmsh, gaps=(0, 0, 0), plug=False):
+    """plug: the riser's drawn rear hole (s -54.5, r 1.65) filled first, for a rear screw drawn elsewhere."""
     occ = gmsh.model.occ
     p = ROOT / FT.STEPS["RearLimbHolder"][0]
     FT.geo_holder(gmsh, 1)
@@ -63,13 +67,15 @@ def build(gmsh, gaps=(0, 0, 0)):
     ris = sorted(ris, key=lambda v: -occ.getMass(*v))
     occ.remove(ris[1:], recursive=True)
     ris = ris[:1]
+    if plug:
+        ris, _ = occ.fuse(ris, occ.intersect([(3, occ.addCylinder(-54.5, -4.6, 0, 0, 8.6, 0, 1.9))], [(3, occ.addBox(-58, -6, 0, 8, 12, 9))])[0])
     bars, tops = [], []
-    for x, g in zip(SCREWS.values(), gaps):
+    for x, seat, g in zip(SCREWS.values(), SEATS.values(), gaps):
         cx = x + (R_HOLE - R_SHANK) - g         # the holder moves to -x: its hole's +x wall meets the shank's +x side
         ris, _ = occ.cut(ris, [(3, occ.addCylinder(cx, THREAD0, 0, 0, 1, 0, 2.2))])
         half = lambda y, h, r: occ.intersect([(3, occ.addCylinder(cx, y, 0, 0, h, 0, r))], [(3, occ.addBox(cx - 9, y - 1, 0, 18, h + 2, 9))])[0]  # noqa: E731
         bars += half(TIP, THREAD0 - TIP, R_SHANK)
-        tops += half(THREAD0, SEAT - 2 * PRESS - THREAD0, R_SHANK) + half(SEAT - 2 * PRESS, 4.0, R_HEAD)
+        tops += half(THREAD0, seat - 2 * PRESS - THREAD0, R_SHANK) + half(seat - 2 * PRESS, 4.0, R_HEAD)
     ris, _ = occ.cut(ris, bars, removeTool=False)
     occ.fragment(ris, bars + tops)
     occ.synchronize()
@@ -78,25 +84,25 @@ def build(gmsh, gaps=(0, 0, 0)):
 def case(gaps, mu, axial, rear, h=1.0, hw=None, hb=None, only=False, geometry=None, name="hs"):
     """h: general mesh factor; hw, hb: element size (mm) at the hole walls and at the slot corners;
     only: the fine size at the two judged corners alone (small enough for Winder's short lane)."""
-    behind = ((-58.2, 6.9, 0.7, 0.9),) if hb else ()          # where the rear counterbore breaks out through the outer round
+    behind = ((EDGE[0] + 0.05, EDGE[1], 0.7, 0.9),) if hb else ()          # where the rear counterbore breaks out through the outer round
     hw, hb = hw or 0.35 * h, hb or 0.28 * h
-    sizes = [f"{hw}+0.35*Max(0,Max(Sqrt((x-({x}))^2+z^2)-2.7,Max(3-y,y-6.6)))" for x in SCREWS.values()]
+    sizes = [f"{hw}+0.35*Max(0,Max(Sqrt((x-({x}))^2+z^2)-2.7,Max(3-y,y-{s + 0.1})))" for x, s in zip(SCREWS.values(), SEATS.values())]
     sizes += [f"{hb}+0.3*Max(0,Sqrt((x-({a}))^2+(y-({b}))^2+(z-({c}))^2)-{r})" for a, b, c, r in
               ((-56.66, 1.46, 7.2, 1.0), (-56.84, 4.0, 6.61, 1.0), (-57.3, 2.6, 6.2, 1.4), (-58.5, -1.75, 5.0, 0.6), *behind)]
     if only:
-        sizes = sizes[:3] + [f"{hb}+0.45*Max(0,Sqrt((x-({a}))^2+(y-({b}))^2+(z-({c}))^2)-{r})" for a, b, c, r in ((-56.66, 1.46, 7.0, 0.5), (-58.3, 6.95, 0.7, 0.7 if hb > 0.2 else 0.45))]
+        sizes = sizes[:3] + [f"{hb}+0.45*Max(0,Sqrt((x-({a}))^2+(y-({b}))^2+(z-({c}))^2)-{r})" for a, b, c, r in ((-56.66, 1.46, 7.0, 0.5), (EDGE[0] - 0.05, EDGE[1], 0.7, 0.7 if hb > 0.2 else 0.45))]
     sizes += [f"{0.75 * h}+0.4*Max(0,Max(Abs(y-4)-0.4,Max(z-6.8,x+28)))"]
     face = {"plane": ["y", JOINT], "tol": 0.01}
     con = [fe.contact({**face, "body": 0, "normal": [0, -1, 0]}, {**face, "body": 1, "normal": [0, 1, 0]}, mu, K),
            fe.contact({"plane": ["x", -58.0], "tol": 0.01, "body": 0, "normal": [1, 0, 0], "box": [[-59, -3, -1], [-57, 5, 5.2]]},
                       {"plane": ["x", -58.0], "tol": 0.01, "body": 1, "normal": [-1, 0, 0]}, mu, K)]
-    for i, (x, g) in enumerate(zip(SCREWS.values(), gaps)):
+    for i, (x, seat, g) in enumerate(zip(SCREWS.values(), SEATS.values(), gaps)):
         cx = x + (R_HOLE - R_SHANK) - g
-        near = [[x - 3.9, 3.9, -0.1], [x + 3.9, 6.6, 4]]
-        con += [fe.contact({"plane": ["y", SEAT], "tol": 0.01, "normal": [0, -1, 0], "body": 3 + 3 * i, "box": near},
-                           {"plane": ["y", SEAT], "tol": 0.01, "normal": [0, 1, 0], "body": 0, "box": near}, mu, K),
+        near = [[x - 3.9, 3.9, -0.1], [x + 3.9, seat + 0.1, 4]]
+        con += [fe.contact({"plane": ["y", seat], "tol": 0.01, "normal": [0, -1, 0], "body": 3 + 3 * i, "box": near},
+                           {"plane": ["y", seat], "tol": 0.01, "normal": [0, 1, 0], "body": 0, "box": near}, mu, K),
                 fe.contact({"cyl": [[x, 0, 0], [0, 1, 0], R_HOLE], "tol": 0.01, "body": 0, "box": near},
-                           {"cyl": [[cx, 0, 0], [0, 1, 0], R_SHANK], "tol": 0.01, "body": 2 + 3 * i, "box": [[x - 3, 3.6, -0.1], [x + 3, 6.55, 4]]}, mu, K)]
+                           {"cyl": [[cx, 0, 0], [0, 1, 0], R_SHANK], "tol": 0.01, "body": 2 + 3 * i, "box": [[x - 3, 3.6, -0.1], [x + 3, seat + 0.05, 4]]}, mu, K)]
     return dict(name=name, geometry=geometry or {"py": "docs.dryfire.holder.model:build", "args": {"gaps": list(gaps)}}, h=min(4.0, 1.8 * h), fields=sizes, curvature=10 if h < 1.5 else 5,
                 fix=[fe.fix(fe.plane("z", 0.0), "z"), fe.fix([fe.plane("y", -18.0), fe.plane("x", -18.0)], "xyz")],
                 contacts=con, high_order_optimize=0,
@@ -161,8 +167,9 @@ def straighten(mesh, tol=0.1):
 
 def deck(text, mesh, alpha, n_contacts, steps):
     """One-step deck -> preload (shank bodies shrink along y by alpha), then the load factors in `steps`."""
-    for b in (2, 5, 8):
-        text = text.replace(f"*MATERIAL, NAME=M{b}\n", f"*MATERIAL, NAME=M{b}\n*EXPANSION, TYPE=ORTHO, ZERO=0\n0,{alpha:.9g},0\n")
+    for b, seat in zip((2, 5, 8), SEATS.values()):                # a longer free shank needs less shrink for the same pull
+        a_b = alpha * (2.18e-6 + (seat - THREAD0) / 2.64e6) / (2.18e-6 + (SEAT - THREAD0) / 2.64e6) * (SEAT - THREAD0) / (seat - THREAD0)
+        text = text.replace(f"*MATERIAL, NAME=M{b}\n", f"*MATERIAL, NAME=M{b}\n*EXPANSION, TYPE=ORTHO, ZERO=0\n0,{a_b:.9g},0\n")
     head, step = text.split("*STEP", 1)
     head += "*INITIAL CONDITIONS, TYPE=TEMPERATURE\nNALL,0\n"
     step = "*STEP" + step
@@ -179,7 +186,9 @@ def deck(text, mesh, alpha, n_contacts, steps):
     return out
 
 
-BALLS = [{"at": [-56.66, 1.46, 7.1], "r": 0.15, "h": 0.2}, {"at": [-58.45, 6.87, 0.4], "r": 0.3, "h": 0.21}]        # mesh s2
+def balls(fine=1.0):
+    """Mesh s2 (fine 1) and s3."""
+    return [{"at": [-56.66, 1.46, 7.1], "r": 0.15, "h": 0.2}, {"at": [EDGE[0] - 0.2, EDGE[1] - 0.08, 0.4], "r": 0.3, "h": 0.21 * fine}]
 
 
 def solve(c, mu, alpha, mats=None, steps=(1.0, 0.02, 1.0), timeout=5400, first_inc=0.5, balls=()):
