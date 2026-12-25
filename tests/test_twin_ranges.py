@@ -55,7 +55,7 @@ def test_the_directions_are_the_ones_physics_gives():
     up = lambda i, o: s[i][o][max(s[i][o], key=float)]  # noqa: E731  change at the band's upper run
     assert up("limb_E", "latch_force") > 0 > up("cable_L", "latch_force") and up("primary_L", "stored_energy") < 0
     assert up("slider_mu", "hand_force") > 0 == up("slider_mu", "latch_force") and up("cord_EA", "bolt_speed_190") > 0 > up("tip_mass", "bolt_speed_190")
-    assert abs(up("limb_E", "limb_strain")) < 1e-3  # the strain does not depend on E
+    assert -2e-3 < up("limb_E", "limb_strain") < 0  # a stiffer limb pulls harder, the strings stretch more, the limb bends a little less
     # thin beam: force goes with E, and with thickness cubed
     f0 = DATA["outputs"]["latch_force"]["value"]
     assert up("limb_E", "latch_force") / f0 == pytest.approx(2 / 35, rel=0.05)

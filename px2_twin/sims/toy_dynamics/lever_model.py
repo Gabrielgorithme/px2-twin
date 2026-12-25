@@ -663,6 +663,7 @@ def lever_context(name: str) -> dict[str, Any]:
 def _probe_string(ctx: dict[str, Any], xRs: list[float]) -> list[dict[str, float]]:
     """draw_force solved with the string on the hooks at rear-pin x (TOY-TAB's call): string force and energy."""
     from px2_twin.sims.draw_force.sim import DrawForceSim
+    from px2_twin.sims.draw_force.stretch import stored_J
     from px2_twin.twin.build import _v, cam_polylines
 
     raw, defn, design = ctx["raw"], ctx["defn"], ctx["design"]
@@ -674,12 +675,12 @@ def _probe_string(ctx: dict[str, Any], xRs: list[float]) -> list[dict[str, float
                                                    length_kink_y=float(_v(defn, "length_kink_y")),
                                                    cam_polylines=cam_polylines(defn, design), points_seat=raw["seat"],
                                                    hook_seat=raw["seat"])
-    got = {}
+    got = {}  # U: limbs, and strings when they stretch (STRETCH-ON): what the hook force works against
     for x, p in zip(want, probes):
         if p is None:
             raise RuntimeError(f"draw_force did not converge on the hooks at rear pin x {x:.4f}")
-        got[x] = {"F": float(p.hook_N), "U": float(p.U_J)}
-    ub = float(raw["df"]["brace"]["U_J"])
+        got[x] = {"F": float(p.hook_N), "U": stored_J(out, p)}
+    ub = stored_J(raw["df"], raw["df"]["brace"])
     return [got.get(x, {"F": 0.0, "U": ub}) for x in xRs]
 
 
@@ -698,6 +699,8 @@ def _statics(design: Any, xR: float, F: float, mu: float) -> dict[str, float]:
 
 
 def _rows(ctx: dict[str, Any], ths: np.ndarray, branch: str, mu0: float) -> list[dict[str, float]]:
+    from px2_twin.sims.draw_force.stretch import stored_J
+
     inert, kin, design = ctx["inertia"], ctx["kin"], ctx["design"]
     e2 = 2e-4
     rows = []
@@ -721,7 +724,7 @@ def _rows(ctx: dict[str, Any], ths: np.ndarray, branch: str, mu0: float) -> list
                     r.update(pull_hand_N=st["pull_hand"], return_hand_N=st["return_hand"],
                              frictionless_hand_N=st["frictionless_hand"], Qs_Nm=-st["frictionless_tau"])
     else:
-        ub = float(ctx["raw"]["df"]["brace"]["U_J"])
+        ub = stored_J(ctx["raw"]["df"], ctx["raw"]["df"]["brace"])
         for r in rows:
             r.update(Fs_N=0.0, U_bow_J=ub, pull_hand_N=0.0, return_hand_N=0.0, frictionless_hand_N=0.0, Qs_Nm=0.0)
             for mu in MU_BAND:

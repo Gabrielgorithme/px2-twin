@@ -121,7 +121,7 @@
   "merge_frees_worker": true,
   "merge_skip_rerun_targeted": true,
   "merge_skip_same_base_targeted": true,
-  "workers_live": 6,
+  "workers_live": 3,
   "sw_mcp_env": {
    "MCP_TIMEOUT": "120000"
   },
@@ -2547,9 +2547,81 @@
     "Every knob place the slot allows has no yield at 5050 N (target u 0.85); BUILD_STRINGS.md's cable length and slot limits match the CAD."
    ],
    "est_h": 3,
-   "mem_class": "medium",
+   "mem_class": "heavy",
    "test_budget_min": 15,
    "audit": "full"
+  },
+  {
+   "id": "STRING-SWING",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "DRYFIRE-COUNT"
+   ],
+   "dep_reason": {
+    "DRYFIRE-COUNT": "its model and results"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
+   "title": "The string's real peak in a dry fire, with the bolt guide in its way",
+   "spec": "run2/specs/STRING-SWING.md",
+   "acceptance": [
+    "String peak over 60 ms with and without the guide contact, with a band; loads and verdicts that change, old against new; proposed text for rule 28."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "PLAY-CSS-WAIT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_polish.py px2_twin/web/3d/ws_v/a/test_va_look.py",
+   "title": "Play opens with its style loaded; the look test keeps what it saved",
+   "spec": "run2/specs/PLAY-CSS-WAIT.md",
+   "acceptance": [
+    "Both tests green 5 of 5; a delayed-style-sheet test red before and green after."
+   ],
+   "est_h": 1,
+   "mem_class": "medium",
+   "test_budget_min": 20
+  },
+  {
+   "id": "STRETCH-TIDY",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "STRETCH-ON"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_trigger.py",
+   "title": "The trigger's rest band keeps 10 N of pull at the new low string force",
+   "spec": "run2/specs/STRETCH-TIDY.md",
+   "acceptance": [
+    "No rest the bench sheet allows gives under 10 N or a self-opening trigger in the all-worst build at 322.6 N; old against new shown."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 30
+  },
+  {
+   "id": "HANDLE-DESIGN-5",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "His handle picks in one design: wood on two metal bones, folding on the swing links",
+   "spec": "run2/specs/HANDLE-DESIGN-5.md",
+   "acceptance": [
+    "One design with solids, clearances and strength checked in both positions, one picture; parked for Gabriel's yes before any CAD."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 5
   },
   {
    "id": "CAD-RESYNC-MOUNT",
