@@ -2574,6 +2574,22 @@
    "audit": "full"
   },
   {
+   "id": "PLAY-CSS-WAIT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_polish.py px2_twin/web/3d/ws_v/a/test_va_look.py",
+   "title": "Play opens with its style loaded; the look test keeps what it saved",
+   "spec": "run2/specs/PLAY-CSS-WAIT.md",
+   "acceptance": [
+    "Both tests green 5 of 5; a delayed-style-sheet test red before and green after."
+   ],
+   "est_h": 1,
+   "mem_class": "medium",
+   "test_budget_min": 20
+  },
+  {
    "id": "CAD-RESYNC-MOUNT",
    "tier": 2,
    "mode": "auto",
