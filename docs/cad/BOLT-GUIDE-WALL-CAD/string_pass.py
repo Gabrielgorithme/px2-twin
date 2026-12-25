@@ -138,7 +138,7 @@ def main() -> None:
     if not src.exists():
         payload(src)
     m = motion(src)
-    G = gr.load()
+    G = gr.load(gr.WALL_178_SET)
     old = np.maximum(gr._upper(G.outline, X), 20.0)
     if len(sys.argv) > 2:
         new, basis = np.load(sys.argv[2])["top"], "exported new shape"

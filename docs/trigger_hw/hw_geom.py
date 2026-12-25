@@ -38,7 +38,7 @@ from px2_twin.cad_stale import require_current  # noqa: E402
 SPEC = json.loads((ROOT / "docs" / "trigger_fix" / "trigfix_spec.json").read_text(encoding="utf-8"))
 ALLOW_STALE = False
 # CAD-RESYNC-NEXT 12-22: TRIG-STOP-TRIM's stop window supersedes docs/cad/CAD-STALE/trigL_faces_2026-12-19.json (kept).
-TRIGGER_FACES = "docs/cad/CAD-STALE/trigL_faces_2026-12-22.json"
+TRIGGER_FACES = "docs/cad/CAD-STALE/trigL_faces_2026-12-25.json"
 # SEAR-BACKER 12-20: the MidPlateV2 backer slot re-cut (4.05 x 2.05 + r0.75 reliefs) supersedes
 # docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-19.json (old 8-sided slot hole); the rest of that file is unchanged.
 # CAD-RESYNC-1220 12-21: SLOT-TBONE's T-bone slot (envelope) and SEAR-EDGE's rounded Sear (rest silhouette, nut slice)
@@ -46,9 +46,11 @@ TRIGGER_FACES = "docs/cad/CAD-STALE/trigL_faces_2026-12-22.json"
 # docs/cad/CAD-RESYNC-1219/sear_vs_nut_2026-12-20.json (kept; superseded_by in data/cad_sync/derived.json).
 # CAD-RESYNC-NEXT 12-22: the slot-nose Tensioner and HandleLeft's nose break supersede
 # docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-21.json (kept).
-ENVELOPE = "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-22.json"
-SEAR_REST = "docs/cad/CAD-STALE/sear_rest_2026-12-21.json"
-SEAR_VS_NUT = "docs/cad/CAD-RESYNC-1220/sear_vs_nut_2026-12-21.json"   # CAD-RESYNC-1220: SEAR-EDGE's rounded sear (12-21)
+# CAD-RESYNC-LAST 12-25: the safety pocket (trigL_faces), DRYFIRE-GAINS' Tensioner (envelope) and SEAR-ROUNDS-CAD's sear supersede the
+# 12-22 and 12-21 files (kept).
+ENVELOPE = "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-25.json"
+SEAR_REST = "docs/cad/CAD-STALE/sear_rest_2026-12-25.json"
+SEAR_VS_NUT = "docs/cad/CAD-RESYNC-LAST/sear_vs_nut_2026-12-25.json"
 OLD = {"trigger": "docs/cad/CAD-D3/trigL_faces_after.json",
        "plates": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
        "sear": "docs/trigger_fix/trigfix_spec.json"}
@@ -173,7 +175,7 @@ def plate_material(historical=False):
 def sear_vs_nut_B(historical=False):
     """The sear as the nut sees it (|y| <= 3.33: the material in the nut's plate, and the nose dowel), rest pose.
     CAD-RESYNC-1219 / CAD-RESYNC-1220: read from the Sear as saved (12-21: SEAR-EDGE's rounds,
-    docs/cad/CAD-RESYNC-1220/sear_vs_nut_2026-12-21.json, holes kept, the Ø3 nose dowel added last); historical=True gives TRIG-FIX's spec outline."""
+    docs/cad/CAD-RESYNC-LAST/sear_vs_nut_2026-12-25.json, holes kept, the Ø3 nose dowel added last); historical=True gives TRIG-FIX's spec outline."""
     if not historical:
         d = _load(SEAR_VS_NUT)
         T = np.array(d["pivot_B"])

@@ -248,22 +248,22 @@ def test_pick_differs_from_strbal_only_in_the_shot(pick, res):
 
 
 def test_sized_uses_the_as_built_tip_assembly():
-    """E37-SWITCH: p2_sized's shot takes BOW-CAD's tip assembly (73.08 g per side) through tip_assembly_mass; the cam keeps
-    its record, and p2_pick (the comparison row) keeps the CAD-01 rest + cam."""
+    """E37-SWITCH: p2_sized's shot takes the tip assembly read in the CAD (75.71 g per side since CAD-RESYNC-LAST,
+    73.08 g in BOW-CAD's read of 12-14) through tip_assembly_mass, and its own cam's record; p2_pick (the comparison row) keeps the CAD-01 rest + cam."""
     from px2_twin.core.cad_import import load_snapshot
 
-    snap = json.loads((REPO / "data" / "cad_snapshots" / "2026-12-14_BOW-CAD.json").read_text(encoding="utf-8"))
-    as_built = snap["tip_assembly_g_per_side"]["with_pom_spacers"]
+    read = json.loads((REPO / "data" / "cad_sync" / "pending" / "2026-12-25_resynclast.json").read_text(encoding="utf-8"))["parts"]
+    as_built = round(sum(p["mass_g"] * sum(i["name"].startswith("A. Cam-1/") for i in p["instances"]) for p in read.values()), 2)
     out = {}
     for name in ("p2_sized", "p2_pick"):
         defn = B.load_definition(name)
         design = B.build_design(defn)
         out[name] = B.cam_mass_overrides(defn, design, load_snapshot(B._v(defn, "cad_snapshot")))
-    assert B.load_definition("p2_sized")["tip_assembly_mass"]["value"] == as_built == 73.08
+    assert B.load_definition("p2_sized")["tip_assembly_mass"]["value"] == as_built == 75.71
     assert out["p2_sized"]["tip_assembly_total"]["value"] == as_built
     assert out["p2_sized"]["tip_assembly_total"]["provenance"] == "assumed"
-    for k in ("cam_mass", "cam_I_axle", "cam_com_local"):
-        assert out["p2_sized"][k] == out["p2_pick"][k], k
+    assert out["p2_sized"]["cam_mass"]["value"] == pytest.approx(read["LeftCam"]["mass_g"], abs=5e-4)
+    assert out["p2_sized"]["cam_I_axle"]["value"] > out["p2_pick"]["cam_I_axle"]["value"]  # the stronger cam is heavier
     rec = json.loads(CAM_REC_1213.read_text(encoding="utf-8"))["components"]["A. Cam-1/LeftCam-1"]
     assert abs(out["p2_pick"]["tip_assembly_total"]["value"] - (63.060808 - 19.167941 + rec["mass_g"])) < 1e-6
 
@@ -308,13 +308,11 @@ def test_bolt190_cam_h1_root_factor_recorded():
 
 def test_bolt190_cad_cam_fatigue_factor():
     """ALLOWABLE-7075, CAM-FLOW-CAD (12-24): the cam in Gabriel's CAD (the smooth shape, "t5" as drawn, "cf1") keeps a 190 gr fatigue
-    factor >= 1.0 at the higher of the recorded shot loads at the design limb E 37 (BOLT-190's 1404.3 N, from before DRYFIRE-SIGN and
-    the old limb root), from the highest FE peak on the final SolidWorks export at two mesh densities.
+    factor >= 1.0 at the design shot's cable load (SHOT-CORD's set, 1520 N; 1404.3 N before CAD-RESYNC-LAST), from the highest FE peak on the final SolidWorks export at two mesh densities.
 
     The FE cam is tied to the CAD by hash: the saved LeftCam's export is the STEP the FE solved. Every current row of
-    data/cad_sync/derived.json (the p2_sized mesh set among them) was read from one and the same cam: this one, or, until
-    CAD-RESYNC-LAST reads his CAD again, the 12-20 cam the twin still shows. A third cam turns this red until its own FE is
-    in; re-solve it then, do not re-pin the hash."""
+    data/cad_sync/derived.json (the p2_sized mesh set among them) was read from this
+    cam. Another cam turns this red until its own FE is in; re-solve it then, do not re-pin the hash."""
     from px2_twin.core.allowables import FATIGUE_7075_25K_MPA
     from tools.fe.twin import mesh_set_info
 
@@ -324,22 +322,22 @@ def test_bolt190_cad_cam_fatigue_factor():
     assert edit["export_comparison"]["verdict"].startswith("same")
     assert edit["export_comparison"]["fe_shape"] == "cf1"
     solved = edit["read_back_after"]["LeftCam"]["sha256"]
-    before = load("data", "cad_snapshots", "2026-12-23_CAM-STRONGER-CAD.json")["read_back_before"]["LeftCam"]["sha256"]  # 12-20, what the twin reads
     current = {r["derived"]: s["sha256"] for r in load("data", "cad_sync", "derived.json")["rows"]
                for s in r["sources"]
                if s["cad"] == "Components/LeftCam.SLDPRT" and not r.get("pinned") and not r.get("superseded_by")}
     assert f"data/meshes/{mesh_set_info()['id']}" in current
-    assert set(current.values()) in ({solved}, {before}), current
+    assert set(current.values()) == {solved}, current
 
-    shot = next(r for r in load("docs", "dryfire", "rejudge", "shot_load.json")["rows"]
-                if r["limb_E_GPa"] == 37.0 and r["EA_kN"] == 222.5)
-    ts = max(shot["Ts"], _bolt190_run()["shots"]["190"]["Ts_peak_N"])  # the higher of the recorded 190 gr loads
+    set_ = load("docs", "ballistics", "cord", "loads.json")["set"]
+    ts = max(set_["Ts"], _bolt190_run()["shots"]["190"]["Ts_peak_N"])  # the highest of the recorded 190 gr loads
     # two densities, balls of h 0.10 / 0.05 mm on the hot spots
     runs = [fe[f"cf1_shot_{q}"] for q in ("mid", "fine")]
     peak = max(p["vm_MPa"] * ts / v["Ts_N"] for v in runs for p in v["peaks"])  # linear
     factor = FATIGUE_7075_25K_MPA / peak
     assert factor >= 1.0, factor
-    assert abs(1.0 / factor - 0.504) < 1e-3  # u; 0.515 on the cam of before 12-24 (d13)
+    # u at 1520 N, linear in the cable's load; 0.504 at 1404.3 N. The string post's neck follows the string instead, whose peak falls
+    # at another instant: u 0.64 at 880 N (effort row cam_post_neck_fatigue, margin 1.57)
+    assert abs(1.0 / factor - 0.546) < 1e-3
 
 
 def test_cached_build_names_this_checkouts_latch_spec(tmp_path, monkeypatch):

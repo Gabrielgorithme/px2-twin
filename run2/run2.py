@@ -3982,6 +3982,18 @@ def clear_main_red(st: dict, files: list[str], sha: str) -> None:
     write_main_red(st)
 
 
+def nightly_files(settings: dict) -> set[str]:
+    """Test files with a nightly-only test (tests/nightly_tests.txt), when the run leaves those out by day: a pass
+    without them does not clear such a file (12-25: test_perf went green 2 min after its red, its test skipped)."""
+    if not settings.get("nightly_marker"):
+        return set()
+    try:
+        with open(os.path.join(FULL_WT, "tests", "nightly_tests.txt"), encoding="utf-8") as fh:
+            return {ln.split("::")[0].split("#")[0].strip() for ln in fh if ln.strip() and not ln.startswith("#")}
+    except OSError:
+        return set()
+
+
 def bg_red_recheck(settings: dict, st: dict, sha: str, due: list[str], abort: threading.Event | None = None) -> str:
     """Main moved since these red files were judged: they alone run on it (FULL_WT, TEST_LOCK held) before the cycle
     goes on. A file that passes is off the red list; one that fails (or a run that ends otherwise) stays red, judged
@@ -3993,7 +4005,7 @@ def bg_red_recheck(settings: dict, st: dict, sha: str, due: list[str], abort: th
                    recheck=True)
     failed: list[str] = []
     res, _, _ = ("pass", 0.0, "") if not here else run_tests(
-        settings, FULL_WT, None, settings["suite_timeout_s"], failed, only_files=here, lock_held=True, abort=abort)
+        dict(settings, _run_nightly=bool(nightly_files(settings) & set(here))), FULL_WT, None, settings["suite_timeout_s"], failed, only_files=here, lock_held=True, abort=abort)
     if res == "stopped":
         return "busy" if abort is not None and abort.is_set() and not os.path.exists(STOP_NOW) else "stopped"
     still = [] if res == "pass" else [f for f in (failed or here) if f in here] if res == "fail" else here
@@ -4554,6 +4566,8 @@ def bg_full_step(settings: dict, st: dict) -> str:
         times = load_suite_times()
         at = st.get("main_red_at") or {}
         due = [f for f in (st.get("main_red") or []) if at.get(f) != sha]
+        if due and not pc_idle(st):     # a file with nightly-only tests is judged with them, on an idle PC
+            due = [f for f in due if f not in nightly_files(settings)]
         if cyc.get("todo") and due:     # main moved since they were judged: the red files first (a new cycle starts with them)
             return bg_red_recheck(settings, st, sha, due, abort)
         if settle:
@@ -4629,7 +4643,9 @@ def bg_full_step(settings: dict, st: dict) -> str:
             say(f"background full suite: {what} ended '{res}' twice; left out of this cycle: {', '.join(chunk) or what}")
             cyc["red"] = sorted(set(cyc["red"]) | ({f"{f} ({res})" for f in chunk} or {f"{what} ({res})"}))
         cyc.pop("tries", None)
-        back = [f for f in (st.get("main_red") or []) if f in (here or []) and f not in still and res in ("pass", "fail")]
+        nf = nightly_files(settings)        # judged by the run that runs their nightly-only tests, not by a day's chunk
+        judged = (nf if not any(f.startswith("(") for f in still) else set()) if here is None else set(here) - nf
+        back = [f for f in (st.get("main_red") or []) if f in judged and f not in still and res in ("pass", "fail")]
         if back:
             clear_main_red(st, back, sha)
         cyc["todo"] = [f for f in cyc["todo"] if f not in chunk]

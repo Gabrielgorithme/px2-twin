@@ -167,14 +167,14 @@ def build_leftcam_B(
 
 
 def _cam_group_shifts() -> tuple[np.ndarray, np.ndarray]:
-    """translate_B of LeftCam#1 and MirrorLeftCam#1 from manifest.d/FE-CAM.json (first LeftCam entry)."""
+    """translate_B of LeftCam#1 and MirrorLeftCam#1 from the live FE manifest (first LeftCam entry)."""
     ent, mir = _cam_group_entries()
     return np.asarray(ent.get("translate_B", [0.0, 0.0, 0.0]), float), np.asarray(mir.get("translate_B", [0.0, 0.0, 0.0]), float)
 
 
 def _cam_group_entries() -> tuple[dict, dict]:
-    man = json.loads((REPO / "data" / "fe_fields" / "manifest.d" / "FE-CAM.json").read_text(encoding="utf-8"))
-    ent = next(e for e in man["entries"] if e["part"] == "LeftCam#1")
+    from tools.fe import twin  # CAD-RESYNC-LAST: the live entries (retired ones left out), not FE-CAM.json's own
+    ent = next(e for e in twin.manifest_entries() if e["part"] == "LeftCam#1")
     mir = next((m for m in ent.get("mirror_parts", []) if isinstance(m, dict) and m["part"] == "MirrorLeftCam#1"), {})
     return ent, mir
 

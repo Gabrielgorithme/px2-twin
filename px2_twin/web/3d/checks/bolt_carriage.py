@@ -5,8 +5,8 @@ At heights y across the bolt (vanes included) every part of the drawn carriage i
 is stored in the carriage's frame (rear pin at 0, 0; upright). The rule needs only the highest point of the turned
 carriage at each y, and a set's highest point is its hull's, so nothing is lost. CAD geometry, no simulation.
 
-    python px2_twin/web/3d/checks/bolt_carriage.py --mesh px2_2026-12-22          # writes px2_twin/core/bolt_carriage.json
-    python px2_twin/web/3d/checks/bolt_carriage.py --mesh px2_2026-12-22 --check  # exit 1 if the committed file is stale
+    python px2_twin/web/3d/checks/bolt_carriage.py --mesh px2_2026-12-25          # writes px2_twin/core/bolt_carriage.json
+    python px2_twin/web/3d/checks/bolt_carriage.py --mesh px2_2026-12-25 --check  # exit 1 if the committed file is stale
 """
 from __future__ import annotations
 

@@ -1,9 +1,11 @@
 """DRYFIRE-PARTS: the picked shapes as STEP, in his parts' own frames, for DRYFIRE-PARTS-CAD and the clearance check.
 
-    python -m docs.dryfire.parts.export      -> Tensioner_dp.step, CableKnob_dp.step, export.json"""
+    python -m docs.dryfire.parts.export                 -> Tensioner_dp.step, CableKnob_dp.step, export.json          (PICK)
+    python -m docs.dryfire.parts.export <case> slim     -> Tensioner_slim.step, CableKnob_slim.step, export_slim.json"""
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -33,10 +35,11 @@ def mesh_volume(gmsh):
     return abs(v)
 
 
-def main():
+def main(name=PICK, tag="dp"):
     import gmsh
     out = {}
-    kw = CASES[PICK]
+    kw = CASES[name]
+    zs = G.Z_TOP + kw["shape"].get("rise", 0.0)                  # the knob's seat
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
     occ = gmsh.model.occ
@@ -53,23 +56,23 @@ def main():
     occ.affineTransform(full, [1, 0, 0, 247.4868, 0, 0, 1, -23.0, 0, -1, 0, -0.05])      # back to the part's frame: X, Y = z_B - 23, Z = -y_B - 0.05
     occ.synchronize()
     G.tidy(gmsh, full)
-    gmsh.write(str(HERE / "Tensioner_dp.step"))
-    out["Tensioner"] = dict(case=PICK, shape=kw["shape"], volume_mm3=round(v, 1), mass_g=round(v * 2.81e-3, 2), old_volume_mm3=21312.323, old_mass_g=round(21312.323 * 2.81e-3, 2))
+    gmsh.write(str(HERE / f"Tensioner_{tag}.step"))
+    out["Tensioner"] = dict(case=name, shape=kw["shape"], volume_mm3=round(v, 1), mass_g=round(v * 2.81e-3, 2), old_volume_mm3=21312.323, old_mass_g=round(21312.323 * 2.81e-3, 2))
     gmsh.clear()
     zt, rk, rb, c = kw.get("zt", 22.0), kw.get("knob_r", 7.5), kw.get("bore", 4.05), kw.get("kc", 0.0)
-    k, steel = joint(gmsh, zt, G.Z_BOT - kw["shape"].get("drop", 0.0), 0.0, **{a: kw[a] for a in ("knob_r", "bore", "kc", "ls", "zg", "m8", "kr") if a in kw})
+    k, steel = joint(gmsh, zt, G.Z_BOT - kw["shape"].get("drop", 0.0), 0.0, **{a: kw[a] for a in ("knob_r", "bore", "kc", "ls", "zg", "m8", "kr", "foot_r") if a in kw}, zs=zs)
     occ.remove(steel, recursive=True)                            # the solved knob itself, put on its own axis, foot on z 0
     at = G.F + (GAP + rb - SCREW[0]) * D
-    occ.translate(k, -at[0], -at[1], -18.0)
+    occ.translate(k, -at[0], -at[1], -zs)
     occ.synchronize()
     v = occ.getMass(*k[0])
     G.tidy(gmsh, k)
-    gmsh.write(str(HERE / "CableKnob_dp.step"))
-    out["CableKnob"] = dict(volume_mm3=round(v, 1), mass_g=round(v * 2.81e-3, 2), old_volume_mm3=328.770, old_mass_g=round(0.92384, 2), diameter=2 * rk, height=zt - 18.0, bore=2 * rb, groove_height=kw.get("zg", 20.0) - 18.0, bore_edge_top_45=c, bore_round_foot=kw.get("kr", 0.0))
+    gmsh.write(str(HERE / f"CableKnob_{tag}.step"))
+    out["CableKnob"] = dict(volume_mm3=round(v, 1), mass_g=round(v * 2.81e-3, 2), old_volume_mm3=328.770, old_mass_g=round(0.92384, 2), diameter=2 * rk, height=zt - zs, bore=2 * rb, groove_height=kw.get("zg", 20.0) - zs, bore_edge_top_45=c, bore_round_foot=kw.get("kr", 0.0), **(dict(foot_diameter=2 * kw["foot_r"]) if kw.get("foot_r") else {}))
     gmsh.finalize()
-    (HERE / "export.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    (HERE / ("export.json" if tag == "dp" else f"export_{tag}.json")).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:])

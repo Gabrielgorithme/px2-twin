@@ -1,0 +1,202 @@
+{
+ "old": {
+  "shot": {
+   "label": "190 gr bolt, limb E 37 GPa, cord EA 222.5 kN",
+   "loads": {
+    "Tp_N": 626.7,
+    "Ts_N": 1376.1,
+    "axle_N": 1763.5,
+    "clamp_N": 1488.3
+   },
+   "source_file": "docs/dryfire/rejudge/shot_load.json",
+   "source_key": "rows[2] (Tp, Ts, pin, clamp)",
+   "parts": {
+    "cams": {
+     "u": 0.9946283876627218,
+     "row": "cam_window_corner_fatigue"
+    },
+    "cam_bearing": {
+     "u": 0.9043589743589744,
+     "row": "cam_needle_bearing"
+    },
+    "axle_pin": {
+     "u": 0.20941730452380952,
+     "row": "axle_pin_limbs"
+    },
+    "limb_tips": {
+     "u": 0.4978266585798816,
+     "row": "limbclamp_bore_end_fatigue"
+    },
+    "cable_anchor": {
+     "u": 0.7828302252366863,
+     "row": "cableknob_lip_fatigue"
+    },
+    "tensioner": {
+     "u": 0.5110635906213018,
+     "row": "tensioner_slot_edge_fatigue"
+    },
+    "string": {
+     "u": 0.191125,
+     "row": "cable_eye"
+    },
+    "riser": {
+     "u": 0.4036027421005917,
+     "row": "riser_window_end_fatigue"
+    },
+    "knob_screw": {
+     "u": 0.8811985359374999,
+     "row": "knob_screw_fatigue"
+    }
+   }
+  },
+  "dry_fire": {
+   "label": "dry fire, limb E 37 GPa, cord EA 313 kN (3380 to 3760 N for the cord's own spread; about 4900 N with limb tip and cam free to move)",
+   "loads": {
+    "Tp_N": 1767.7,
+    "Ts_N": 3584.8,
+    "axle_N": 4675.9,
+    "clamp_N": 3870.8
+   },
+   "source_file": "docs/dryfire/rejudge/results.json",
+   "source_key": "loads_N['313']",
+   "parts": {
+    "cams": {
+     "u": 1.9434915269565218,
+     "row": "cam_window_corner"
+    },
+    "cam_bearing": {
+     "u": 2.397897435897436,
+     "row": "cam_needle_bearing"
+    },
+    "axle_pin": {
+     "u": 0.5552675782380951,
+     "row": "axle_pin_limbs"
+    },
+    "limb_tips": {
+     "u": 0.9698995739999999,
+     "row": "limbclamp_bore_end"
+    },
+    "cable_anchor": {
+     "u": 1.029052559826087,
+     "row": "cableknob_lip"
+    },
+    "tensioner": {
+     "u": 0.9398332504347826,
+     "row": "tensioner_slot_edge"
+    },
+    "string": {
+     "u": 0.49788888888888894,
+     "row": "cable_eye"
+    },
+    "riser": {
+     "u": 0.7712998153913043,
+     "row": "riser_window_end"
+    },
+    "knob_screw": {
+     "u": 1.435508555927273,
+     "row": "knob_screw_bending"
+    }
+   }
+  }
+ },
+ "new": {
+  "shot": {
+   "label": "190 gr bolt, limb E 37 GPa, cord EA 313 kN, cam free, highest of 12 runs (likely cord 209 kN: cable about 1250 N)",
+   "loads": {
+    "Tp_N": 880.0,
+    "Ts_N": 1520.0,
+    "axle_N": 2020.0,
+    "clamp_N": 1720.0
+   },
+   "source_file": "docs/ballistics/cord/loads.json",
+   "source_key": "set (Tp, Ts, pin, clamp)",
+   "parts": {
+    "cams": {
+     "u": 0.6356424852071005,
+     "row": "cam_post_neck_fatigue"
+    },
+    "cam_bearing": {
+     "u": 1.035897435897436,
+     "row": "cam_needle_bearing"
+    },
+    "axle_pin": {
+     "u": 0.2398769238095238,
+     "row": "axle_pin_limbs"
+    },
+    "limb_tips": {
+     "u": 0.6970290887573964,
+     "row": "limbclamp_cap_mouth_fatigue"
+    },
+    "cable_anchor": {
+     "u": 0.7829564862177516,
+     "row": "cableknob_lip_dg_fatigue"
+    },
+    "tensioner": {
+     "u": 0.5645059644970415,
+     "row": "tensioner_slot_edge_fatigue"
+    },
+    "string": {
+     "u": 0.2111111111111111,
+     "row": "cable_eye"
+    },
+    "riser": {
+     "u": 0.46643601183431954,
+     "row": "riser_window_end_fatigue"
+    },
+    "knob_screw": {
+     "u": 0.7946786607927273,
+     "row": "knob_screw_bending_t6"
+    }
+   }
+  },
+  "dry_fire": {
+   "label": "dry fire, limb E 37 GPa, cord EA 313 kN (cable 5050 N, 4620 to 5350)",
+   "loads": {
+    "Tp_N": 2630.0,
+    "Ts_N": 5050.0,
+    "axle_N": 4750.0,
+    "clamp_N": 3920.0
+   },
+   "source_file": "docs/dryfire/settle/runs.json",
+   "source_key": "'real, cam t5, flat loss 0.05' (rounded: docs/dryfire/settle/README.md)",
+   "parts": {
+    "cams": {
+     "u": 1.3958696413043477,
+     "row": "cam_post_neck"
+    },
+    "cam_bearing": {
+     "u": 2.4358974358974357,
+     "row": "cam_needle_bearing"
+    },
+    "axle_pin": {
+     "u": 0.5640670238095238,
+     "row": "axle_pin_limbs"
+    },
+    "limb_tips": {
+     "u": 1.2043480434782607,
+     "row": "limbclamp_cap_mouth"
+    },
+    "cable_anchor": {
+     "u": 1.330285823195652,
+     "row": "cableknob_lip_dg"
+    },
+    "tensioner": {
+     "u": 1.2835464239130434,
+     "row": "tensioner_slot_edge_3481"
+    },
+    "string": {
+     "u": 0.7013888888888888,
+     "row": "cable_eye"
+    },
+    "riser": {
+     "u": 0.7811034608695652,
+     "row": "riser_window_end"
+    },
+    "knob_screw": {
+     "u": 1.92537339755,
+     "row": "knob_screw_bending_t6"
+    }
+   }
+  }
+ }
+}

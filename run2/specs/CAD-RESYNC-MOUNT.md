@@ -1,0 +1,37 @@
+# CAD-RESYNC-MOUNT: the twin takes in the new cable mount
+
+## Why
+DRYFIRE-PARTS-CAD draws the slimmer, dry-fire-proof mount (Tensioner, cable knob, knob screw; Gabriel 12-25). CAD-RESYNC-LAST ran before it so that the rest of the twin did not wait. This reads in those parts only.
+
+## Inputs to use, not re-derive
+- `docs/handoffs/CAD-RESYNC-LAST.md` (steps, scripts), `docs/handoffs/DRYFIRE-PARTS-CAD.md` and `docs/handoffs/DRYFIRE-PARTS-SLIM.md` (shape, stresses, clearances).
+
+## Lock lines
+`run2/lock/6_solidworks.md`; `run2/lock/2_build.md` "Tensioner in 15 mm stock".
+
+## Files
+- Read: his CAD, read-only
+- Change: as CAD-RESYNC-LAST, for these parts; `docs/cad/CAD-RESYNC-MOUNT/`, its handoff
+- Must not change: any CAD file; `reference.json` accepts (write the commands, the coordinator runs them)
+
+## Numeric rules
+- Ledger #13, #19
+
+## Steps
+1. Read-back: what changed since CAD-RESYNC-LAST. A change nobody listed is named first.
+2. Meshes, masses, screws and the cable's end point and length of these parts in the twin, old against new; draw force, latched force and bolt energy old against new.
+3. The effort rows of the Tensioner, knob lip and knob screw from the solve of the saved shape, with part file and hash.
+4. Safety button and cable clearances in Play over the whole cycle.
+
+## Done when
+`cad_stale` lists none of these parts, and the numbers above are in the handoff.
+
+## Size and budget
+- Size: 1 agent-hour. Test budget: 20 min. Memory class: heavy. needs_sw: read. Audit tier hint: full
+
+## Depends on
+- DRYFIRE-PARTS-CAD: the parts it reads
+- CAD-RESYNC-LAST: its scripts and the same data files
+
+## Out of scope; stop and park if
+A changed computed value that these parts don't explain.

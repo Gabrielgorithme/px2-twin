@@ -62,22 +62,24 @@ def test_point_results_carry_the_shot_maxima():
     (pt,) = e["points"]
     assert {k: v["value"] for k, v in pt["loads"].items()} == {"Tp_N": 679.0, "Ts_N": 1310.9, "axle_N": 1702.0,
                                                               "clamp_N": 1407.1}
-    assert e["governing"]["part"] == "cams" and e["peaks"]["cams"]["at"]["kind"] == "point_result"
+    # the needle bearing leads since CAD-RESYNC-LAST (u 0.87); the cams did, u 1.0 on the old window corner
+    assert e["governing"]["part"] == "cam_bearing" and e["peaks"]["cams"]["at"]["kind"] == "point_result"
     ref = next(r for r in pt["rows"] if r["id"] == "cam_post_root_r025")
     assert round(ref["stress"]) == 378  # AS-SIZE table 2, 154 gr, R0.25 (a reference row: shown, never colours)
 
 
 def test_fatigue_rows_answer_for_a_bolt_and_not_for_a_dry_fire():
     """TWIN-HONEST: the same loads as a bolt shot and as a dry fire: the 338 MPa rows answer only in the first, the
-    yield rows (the lip's and the window corner's among them) in both."""
-    # each load 1 to 2 % under the design shot's (Tp 626.7, Ts 1376.1, axle 1763.5, tip 1488.3 N), as the last line needs a
+    yield rows (the lip's and the cam's among them) in both."""
+    # each load under the design shot's (Tp 880, Ts 1520, axle 2020, tip 1720 N since CAD-RESYNC-LAST; 626.7 / 1376.1 / 1763.5 /
+    # 1488.3 before, 1 to 2 % over this sample), as the last line needs a
     # shot inside the design case. Until DRYFIRE-SIGN (12-24) that was Ts 1415.7 N and the sample 640 / 1400 / 1800 / 1500 N:
     # the shot's cable peak falls 5 mm in front of the string's straight line, where the arc's sign was wrong for a bolt too
     s = _sample("after_shot", {"Tp_N": 620.0, "Ts_N": 1360.0}, {"pin_load_left": 1740.0, "tip_on_limb_left": 1470.0})
     fat = {r["id"] for r in all_rows() if r.get("bolt_only")}
     bolt, dry = (effort_block({"samples": [s], "point_results": [], "shot": {"mode": m}}) for m in ("bolt", "dry_fire"))
     assert fat <= set(bolt["sample_rows"][0]) and not fat & set(dry["sample_rows"][0])
-    assert {"cam_window_corner", "cableknob_lip", "knob_screw_bending"} <= set(dry["sample_rows"][0])
-    assert bolt["samples"][0]["cams"]["row"] == "cam_window_corner_fatigue"
-    assert dry["samples"][0]["cams"]["row"] == "cam_window_corner"
+    assert {"cam_cable_foot", "cam_post_neck", "cableknob_lip_dg", "knob_screw_bending_t6"} <= set(dry["sample_rows"][0])
+    assert bolt["samples"][0]["cams"]["row"] == "cam_cable_foot_fatigue"
+    assert dry["samples"][0]["cams"]["row"] == "cam_cable_foot"
     assert bolt["design_case"]["shot"]["parts"]["cams"]["u"] > bolt["samples"][0]["cams"]["u"]

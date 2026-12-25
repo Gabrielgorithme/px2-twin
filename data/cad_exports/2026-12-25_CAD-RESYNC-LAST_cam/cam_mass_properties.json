@@ -1,0 +1,82 @@
+{
+ "format": "TWIN-MESH cam mass record (the fields px2_twin.twin.build.cam_mass_overrides reads, in TWIN-1C's layout): mass_g, material, density, volume and part_frame com_mm / I_axle_gmm2 (inertia about the part z axis through the origin = the axle bore).",
+ "units": {
+  "mass": "g",
+  "length": "mm",
+  "inertia": "g*mm^2"
+ },
+ "source": {
+  "task": "CAD-RESYNC-LAST",
+  "date": "2026-12-25",
+  "cad": "LeftCam.SLDPRT / MirrorLeftCam.SLDPRT as CAM-FLOW-CAD saved them (12-24, the smooth cam). Mass, volume, CoM: cad_sync record 2026-12-25_resynclast; inertia: SolidWorks, same day, same files",
+  "provenance": {
+   "geometry": "CAD",
+   "mass_com_inertia": "assumed",
+   "density": "assumed",
+   "note": "CAD volume x SolidWorks database density (7075-T6 2.81 g/cm3); nothing weighed"
+  },
+  "replaces": "data/cad_exports/2026-12-14_TWIN-MESH_cam/cam_mass_properties.json in p2_sized (p2_pick, the comparison build, keeps it: its mesh set draws that cam)"
+ },
+ "components": {
+  "A. Cam-1/LeftCam-1": {
+   "file": "Components/LeftCam.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "group": "cam_left",
+   "mass_g": 19.387519,
+   "material": "7075-T6 (SN)",
+   "density_g_cm3": 2.81,
+   "volume_mm3": 6899.4731,
+   "sha256": "89c32f105fef6ae77f5fc99fe037812a2dc303e8e5024712d2929b30183dcfa6",
+   "part_frame": {
+    "com_mm": [
+     -5.97882,
+     1.97933,
+     0.84972
+    ],
+    "I_axle_gmm2": 6968.306,
+    "I_axle_source": "SolidWorks mass properties at the part origin, read-only 2026-12-25 (OpenCASCADE on the STEP of the saved part: 6968.33, docs/cad/CAD-RESYNC-LAST/cam_inertia.json)",
+    "Izz_com_gmm2": 6199.319
+   },
+   "was_TWIN-MESH": {
+    "mass_g": 17.535464,
+    "I_axle_gmm2": 6568.546,
+    "com_mm": [
+     -6.9024,
+     1.71577,
+     0.80081
+    ]
+   }
+  },
+  "MirrorA. Cam-3/MirrorLeftCam-1": {
+   "file": "Components/MirrorLeftCam.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "group": "cam_right",
+   "mass_g": 19.387724,
+   "material": "7075-T6 (SN)",
+   "density_g_cm3": 2.81,
+   "volume_mm3": 6899.5459,
+   "sha256": "c2f70fc09fcb3ff01ab818e00a60f7c439024e5c5032764ec17f5fc001ae200a",
+   "part_frame": {
+    "com_mm": [
+     -5.97885,
+     1.97774,
+     -0.84974
+    ],
+    "I_axle_gmm2": 6968.975,
+    "I_axle_source": "SolidWorks mass properties at the part origin, read-only 2026-12-25 (OpenCASCADE on the STEP of the saved part: 6968.33, docs/cad/CAD-RESYNC-LAST/cam_inertia.json)",
+    "Izz_com_gmm2": 6200.095
+   },
+   "was_TWIN-MESH": {
+    "mass_g": 17.535445,
+    "I_axle_gmm2": 6568.546,
+    "com_mm": [
+     -6.90239,
+     1.71576,
+     -0.80081
+    ]
+   }
+  }
+ }
+}

@@ -225,10 +225,11 @@ class RootOption:
 @dataclass(frozen=True)
 class TipGrip:
     """Tip boundary as the CAD's LimbClamp grips it (CAD-09 limb_tip_clamp): the limb is free up to 20 mm
-    from its end and held rigidly over the last 20 mm; the axle is 10 mm from the start of the grip."""
+    from its end and held rigidly over the last 20 mm; the axle is 10 mm from the start of the grip. The axle sits
+    7.86 mm off the limb's centre plane since DRYFIRE-GAINS (12-23, the clamp's slot 0.1 mm further out; 7.76 before)."""
 
     free_length_mm: float = 212.0
-    axle_offset_local: tuple[float, float] = (10.0, 7.76)
+    axle_offset_local: tuple[float, float] = (10.0, 7.86)
 
 
 def _hermite(xi: np.ndarray, h: np.ndarray):

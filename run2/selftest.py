@@ -3414,6 +3414,38 @@ def B09_nightly_tests_wait_for_an_idle_pc_and_run_with_px2_run_nightly():
 
 
 @test
+def B11_a_red_nightly_test_is_not_cleared_by_a_run_that_skips_it():
+    # 12-25: test_perf (nightly-only) failed at 04:13 and the first day chunk, which skips it, took it off the red list.
+    import contextlib, io
+    P = "tests/test_perf.py"
+    st = {"main_red": [P], "main_red_at": {P: "sha1" + "0" * 36}, "main_red_sha": "sha1" + "0" * 36,
+          "full_bg": {"sha0": "sha1" + "0" * 36, "n": 1, "todo": [P], "red": [], "flaky": [], "last_sha": "", "chunks": 0,
+                      "t0": time.time()}}
+    r2, _, head = bg_unit("b11", {P: True}, st)
+    open(os.path.join(r2.FULL_WT, "tests", "nightly_tests.txt"), "w").write(f"# why\n{P}::test_ratio  # 90 s\n")
+    envs = []
+
+    def fake(settings, cwd, tests, timeout_s, failed_files=None, only_files=None, marker="", **kw):
+        envs.append((marker, r2.compute_env(dict(settings, omp_threads=1)).get("PX2_RUN_NIGHTLY")))
+        return "pass", 1.0, ""
+    r2.run_tests = fake
+    s = dict(BG_S, nightly_marker="nightly", python=PY)
+    with contextlib.redirect_stdout(io.StringIO()):
+        assert r2.bg_full_step(s, st) == "ran" and st["main_red"] == [P], ("cleared by a day chunk", st, envs)
+        assert r2.bg_full_step(s, st) == "ran" and not st.get("main_red"), ("the nightly run clears it", st, envs)
+        assert envs == [("not nightly", None), ("nightly", "1")], envs
+        # main moves: re-checked with its nightly-only test, and only on an idle PC
+        st.update(main_red=[P], main_red_at={P: head[0]}, main_red_sha=head[0], tasks={"W": {"status": "doing"}})
+        st["full_bg"].update(todo=["tests/test_z.py"], night_todo=False)
+        head[0] = "sha2" + "0" * 36
+        r2.bg_full_step(s, st)
+        assert st["main_red"] == [P], ("judged beside a working session", st, envs)
+        st["tasks"]["W"]["status"] = "done"
+        st["full_bg"].update(todo=["tests/test_z.py"], night_todo=False)
+        assert r2.bg_full_step(s, st) == "ran" and not st.get("main_red") and envs[-1] == ("", "1"), (st, envs)
+
+
+@test
 def B10_queue_errors_and_heavy_tasks():
     """A missing test path is the queue's error (no second run); the background suite pauses while a heavy task
     runs; only the merge train's runs ask for browser-lock priority, only the nightly run for the nightly tests."""

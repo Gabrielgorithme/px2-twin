@@ -665,7 +665,7 @@ def main(argv=None) -> int:
             c.js("(()=>{const S=PX2V.S;const u=S.payload.effort.peaks.cams.at.u;let b=0;S.payload.samples.forEach((x,i)=>{if(Math.abs(x.u-u)<Math.abs(S.payload.samples[b].u-u))b=i});PX2V.setSample(b);PX2V.select(S.parts.find(p=>p.product==='LeftCam').node);return true})()")
             c.js("PX2V.fitSelected('iso', 70)")
             st = snap16("16c_stop_peak_154gr_cam.png", "stop_peak_154gr")
-            ok16 = ok16 and st["bolt_gr"] == 154 and st["mode"] == "peak" and abs(st["cam"]["u"] - st["peak_cams"]["u"]) < 1e-12 and "cam_post_root" in st["peak_cams"]["row"]
+            ok16 = ok16 and st["bolt_gr"] == 154 and st["mode"] == "peak" and abs(st["cam"]["u"] - st["peak_cams"]["u"]) < 1e-12 and st["peak_cams"]["row"] in ("cam_post_neck_fatigue", "cam_cable_foot_fatigue")
             # d: dry fire at EA 1200 (the EA select and the dry-fire switch), peak of this shot: the cam over 1
             c.js("(()=>{const e=document.getElementById('ea-kn');e.value='1200';e.dispatchEvent(new Event('change',{bubbles:true}));return true})()")
             c.wait("!PX2V.shot.pending && PX2V.S.payload.shot.ea_kN===1200", timeout=300)

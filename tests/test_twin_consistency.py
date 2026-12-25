@@ -470,8 +470,9 @@ def test_bc_cam_rows_as_drawn_are_the_edited_cam_figures(client):
             assert s is None or _prints_as(stress, s), (gr, rid, stress)
             assert r["margin"] == pytest.approx(r["allowable"] / r["stress"], rel=1e-9), (gr, rid)
             assert _prints_as(r["allowable"] / stress, m), (gr, rid, r["allowable"] / stress)
-        # TWIN-HONEST: with a bolt the window corner's fatigue row (338 MPa, 25 000 cycles) is the worse one
-        assert pt["effort"]["cams"]["row"] == ("cam_post_root" if gr is None else "cam_window_corner_fatigue")
+        # CAD-RESYNC-LAST: those rows are the older cam's, kept as references (never colours); the colour is the saved cam's own
+        # (with a bolt TWIN-HONEST's fatigue row, 338 MPa at 25 000 cycles, is the worse one)
+        assert pt["effort"]["cams"]["row"] in (("cam_post_neck", "cam_cable_foot") if gr is None else ("cam_post_neck_fatigue", "cam_cable_foot_fatigue"))
 
 
 def test_bc_peak_loads_are_bal04_loads(client):

@@ -18,7 +18,7 @@ import pytest
 from tools.fe import api as fe_api
 from tools.fe import twin
 
-FINAL = "px2_2026-12-22"  # CAD-RESYNC-NEXT: p2_sized on the 12-22 CAD set; CAD-RESYNC-1220: p2_sized on the 12-21 CAD set (housekeeping, Gabriel 12-12); TWIN-MESH-1220: 12-20; LIMB-TWIN 12-17: 12-17; TWIN-MESH 12-15: 12-14
+FINAL = "px2_2026-12-25"  # CAD-RESYNC-LAST: 12-25; CAD-RESYNC-NEXT: p2_sized on the 12-22 CAD set; CAD-RESYNC-1220: p2_sized on the 12-21 CAD set (housekeeping, Gabriel 12-12); TWIN-MESH-1220: 12-20; LIMB-TWIN 12-17: 12-17; TWIN-MESH 12-15: 12-14
 
 
 @functools.lru_cache(maxsize=4)

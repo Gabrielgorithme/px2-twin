@@ -1,0 +1,224 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "MirrorLimbClamp1_Lower#1",
+ "mesh_set": "px2_2026-12-25",
+ "glb_sha256": "09cc22dace49c99666a6691bc1e2c4c407fefeccc57cc2dc39481a81479b122e",
+ "n_vertices": 1803,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "67b905d0572fac764b566f9d15e69344e507dc904a2d4f017146c2481832bbdc",
+ "load_case": "shot_peak_154gr_E40_c_assembly",
+ "case_group": "shot_peak",
+ "load_applied": "clamp_N 1985.0 N total (992.5 N per clamp) at brace 154 gr E40 (c), self-equilibrating 3-body assembly: 6X25 steel pin contact + bolted ExtLimbClamp (two M3 ties) + split-face contact (100 % load through pin)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "shot_peak_154gr_E40_c_assembly.vm.f16",
+  "u": "shot_peak_154gr_E40_c_assembly.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": false,
+ "scaling_note": "Nonlinear 3-body surface-to-surface contact (pin bores + split face): valid at 1985.0 N reference clamp load only.",
+ "scaling": {
+  "mode": "none",
+  "note": "Nonlinear 3-body surface-to-surface contact (pin bores + split face): valid at 1985.0 N reference clamp load only.",
+  "ref_load_N": 1985.0,
+  "channel": "clamp_N"
+ },
+ "not_converged": [
+  {
+   "where": "blind-end pin bore corner (z_loc = -9.1 mm)",
+   "at_B": [
+    -67.631,
+    -83.925,
+    10.917
+   ],
+   "radius_mm": 1.8,
+   "values_MPa": [
+    628.46,
+    739.33,
+    818.27
+   ],
+   "note": "sharp 90 deg CAD corner (628.5 -> 739.3 -> 818.3 MPa from h 0.25 -> 0.14 -> 0.09 mm): singular, masked #ff00ff and excluded from finite margins",
+   "vertices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    377,
+    386,
+    387,
+    388,
+    389,
+    390,
+    999,
+    1000,
+    1001,
+    1002,
+    1379,
+    1380,
+    1381,
+    1382,
+    1383,
+    1384,
+    1385,
+    1386,
+    1387,
+    1388,
+    1389
+   ]
+  }
+ ],
+ "tensor_order": [
+  "xx",
+  "yy",
+  "zz",
+  "xy",
+  "yz",
+  "zx"
+ ],
+ "tensor_units": "MPa",
+ "governing_peak": {
+  "fe_vm_MPa": 184.61,
+  "fe_at_B": [
+   -69.625,
+   -84.207,
+   8.806
+  ],
+  "twin_vm_MPa": 102.91,
+  "twin_u": 0.2237,
+  "twin_at_B": [
+   -68.432,
+   -85.733,
+   10.3
+  ],
+  "sampling": "vertex",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
+ },
+ "part_max": {
+  "vm_MPa": 281.45,
+  "at_B": [
+   -62.467,
+   -84.983,
+   18.8
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-BOW LimbClamp 3-body assembly contact FE (docs/fe/crosscheck/fe_bow.py, febow_clamp_assembly_e40; rigid baseline 4332e028aa28a700)",
+ "fe_case": "febow_clamp_assembly_e40",
+ "fe_key": "7d844d7b306c3121",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 2.446,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.7295,
+  "element_size_at_peak_mm": 0.24,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": -44.25,
+  "peak_value_within_5pct": false,
+  "peak_projected_to_vertex": false,
+  "n_matching_points": 0,
+  "n_surface_points": 1135,
+  "max_rel_diff_pct": null,
+  "p95_rel_diff_pct": null,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.748
+ },
+ "translate_B": [
+  -0.278347,
+  -0.916716,
+  0.083081
+ ],
+ "rotate_B": {
+  "R": [
+   [
+    0.999965241,
+    -0.008337668,
+    -5e-09
+   ],
+   [
+    0.008337668,
+    0.999965241,
+    1.8e-08
+   ],
+   [
+    5e-09,
+    -1.8e-08,
+    1.0
+   ]
+  ],
+  "about": [
+   -66.429161,
+   -78.54654,
+   -1.524296
+  ],
+  "deg": 0.4777,
+  "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh on the unchanged faces (98 % of vertices): 0.478 deg, residual median 0.00000 mm (LIMB-PATH's cam-group re-pose)"
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 281.45,
+  "at_B": [
+   -62.467,
+   -84.983,
+   18.8
+  ],
+  "n_masked_vertices": 77
+ }
+}

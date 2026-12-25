@@ -1,0 +1,602 @@
+[
+ {
+  "part": "A. Cam-1/3x10 Dowel-1",
+  "clamp": "A. Cam-1/LimbClamp-1",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 0.0,
+  "against": [
+   0.0,
+   -0.1,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/3x10 Dowel-2",
+  "clamp": "A. Cam-1/LimbClamp-2",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 0.0,
+  "against": [
+   0.0,
+   -0.1,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/6X25-1",
+  "clamp": "A. Cam-1/LimbClamp-2",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 0.0,
+  "against": [
+   -0.0,
+   -0.1,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/ExtLimbClamp-1",
+  "clamp": "A. Cam-1/LimbClamp-1",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 0.0,
+  "against": [
+   0.0,
+   -0.1,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/ExtLimbClamp-2",
+  "clamp": "A. Cam-1/LimbClamp-2",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 0.0,
+  "against": [
+   -0.0,
+   -0.1,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/HK0608-1",
+  "clamp": "A. Cam-1/LimbClamp-2",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 1.7e-06,
+  "against": [
+   0.0,
+   -0.1,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/LeftCam-1",
+  "clamp": "A. Cam-1/LimbClamp-2",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 1.7e-06,
+  "against": [
+   -0.0,
+   -0.1,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/LimbClampSpacer-1",
+  "clamp": "A. Cam-1/LimbClamp-1",
+  "moved_in_twin_mm": 0.0,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 0.0,
+  "against": [
+   0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/LimbClampSpacer-2",
+  "clamp": "A. Cam-1/LimbClamp-2",
+  "moved_in_twin_mm": 0.0,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 0.0,
+  "against": [
+   0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/M3x8 Countersunk-1",
+  "clamp": "A. Cam-1/LimbClamp-1",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 1.83e-05,
+  "against": [
+   -0.0,
+   -0.1,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/M3x8 Countersunk-2",
+  "clamp": "A. Cam-1/LimbClamp-1",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 1.83e-05,
+  "against": [
+   -0.0,
+   -0.1,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/M3x8 Countersunk-3",
+  "clamp": "A. Cam-1/LimbClamp-2",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 1.83e-05,
+  "against": [
+   0.0,
+   -0.1,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/M3x8 Countersunk-4",
+  "clamp": "A. Cam-1/LimbClamp-2",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 1.83e-05,
+  "against": [
+   0.0,
+   -0.1,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/M4 Nut-1",
+  "clamp": "A. Cam-1/LimbClamp-1",
+  "moved_in_twin_mm": 0.0,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 2.01e-05,
+  "against": [
+   0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/M4 Nut-2",
+  "clamp": "A. Cam-1/LimbClamp-1",
+  "moved_in_twin_mm": 0.0,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 2.01e-05,
+  "against": [
+   0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/M4 Nut-3",
+  "clamp": "A. Cam-1/LimbClamp-2",
+  "moved_in_twin_mm": 0.0,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 2.01e-05,
+  "against": [
+   0.0,
+   -0.0,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/M4 Nut-4",
+  "clamp": "A. Cam-1/LimbClamp-2",
+  "moved_in_twin_mm": 0.0,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 2.01e-05,
+  "against": [
+   0.0,
+   -0.0,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/M4 Washer-1",
+  "clamp": "A. Cam-1/LimbClamp-1",
+  "moved_in_twin_mm": 0.0,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 2.18e-05,
+  "against": [
+   0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/M4 Washer-2",
+  "clamp": "A. Cam-1/LimbClamp-1",
+  "moved_in_twin_mm": 0.0,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 2.18e-05,
+  "against": [
+   0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/M4 Washer-3",
+  "clamp": "A. Cam-1/LimbClamp-2",
+  "moved_in_twin_mm": 0.0,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 2.18e-05,
+  "against": [
+   -0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/M4 Washer-4",
+  "clamp": "A. Cam-1/LimbClamp-2",
+  "moved_in_twin_mm": 0.0,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 2.18e-05,
+  "against": [
+   0.0,
+   -0.0,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/M4x14-1",
+  "clamp": "A. Cam-1/LimbClamp-1",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 1.69e-05,
+  "against": [
+   -0.0,
+   -0.1,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/M4x14-2",
+  "clamp": "A. Cam-1/LimbClamp-1",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 1.69e-05,
+  "against": [
+   0.0,
+   -0.1,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/M4x14-3",
+  "clamp": "A. Cam-1/LimbClamp-2",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 1.69e-05,
+  "against": [
+   0.0,
+   -0.1,
+   -0.0
+  ]
+ },
+ {
+  "part": "A. Cam-1/M4x14-4",
+  "clamp": "A. Cam-1/LimbClamp-2",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 1.69e-05,
+  "against": [
+   -0.0,
+   -0.1,
+   -0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/3x10 Dowel-1",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp-1",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 0.0,
+  "against": [
+   0.0,
+   -0.1,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/3x10 Dowel-2",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp1-3",
+  "moved_in_twin_mm": 0.2,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 0.0,
+  "against": [
+   0.0,
+   -0.1,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/HK0608-1",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp-1",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 1.7e-06,
+  "against": [
+   0.0,
+   -0.1,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/M4x14-25",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp-1",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 0.0,
+  "against": [
+   -0.0,
+   -0.1,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/M4x14-26",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp-1",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 0.0,
+  "against": [
+   0.0,
+   -0.1,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/M4x14-27",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp1-3",
+  "moved_in_twin_mm": 0.2,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 0.0,
+  "against": [
+   0.0,
+   -0.1,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/M4x14-28",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp1-3",
+  "moved_in_twin_mm": 0.2,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 0.0,
+  "against": [
+   -0.0,
+   -0.1,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/Mirror6X25-1",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp1-3",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 0.0,
+  "against": [
+   -0.0,
+   -0.0,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/MirrorExtLimbClamp-1",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp-1",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 0.0,
+  "against": [
+   0.0,
+   -0.1,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/MirrorExtLimbClamp-2",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp1-3",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 0.0,
+  "against": [
+   -0.0,
+   -0.0,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/MirrorLeftCam-1",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp1-3",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 1.7e-06,
+  "against": [
+   -0.0,
+   -0.0,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/MirrorLimbClampSpacer-1",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp-1",
+  "moved_in_twin_mm": 0.0,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 0.0,
+  "against": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/MirrorLimbClampSpacer-2",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp1-3",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 0.0,
+  "against": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/MirrorM3x8 Countersunk-1",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp-1",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 0.0,
+  "against": [
+   -0.0,
+   -0.1,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/MirrorM3x8 Countersunk-2",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp-1",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 0.0,
+  "against": [
+   -0.0,
+   -0.1,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/MirrorM3x8 Countersunk-3",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp1-3",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 0.0,
+  "against": [
+   -0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/MirrorM3x8 Countersunk-4",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp1-3",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 0.0,
+  "against": [
+   0.0,
+   -0.0,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/MirrorM4 Nut-1",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp-1",
+  "moved_in_twin_mm": 0.0,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 0.0,
+  "against": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/MirrorM4 Nut-2",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp-1",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 0.0,
+  "against": [
+   -0.0,
+   -0.1,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/MirrorM4 Nut-3",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp1-3",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 0.0,
+  "against": [
+   -0.0,
+   -0.0,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/MirrorM4 Nut-4",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp1-3",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 0.0,
+  "against": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/MirrorM4 Washer-1",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp-1",
+  "moved_in_twin_mm": 0.0,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 0.0,
+  "against": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/MirrorM4 Washer-2",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp-1",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.1,
+  "turned_against_clamp": 0.0,
+  "against": [
+   -0.0,
+   -0.1,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/MirrorM4 Washer-3",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp1-3",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 0.0,
+  "against": [
+   -0.0,
+   -0.0,
+   0.0
+  ]
+ },
+ {
+  "part": "MirrorA. Cam-3/MirrorM4 Washer-4",
+  "clamp": "MirrorA. Cam-3/MirrorLimbClamp1-3",
+  "moved_in_twin_mm": 0.1,
+  "moved_against_clamp_mm": 0.0,
+  "turned_against_clamp": 0.0,
+  "against": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+]

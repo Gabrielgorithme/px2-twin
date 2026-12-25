@@ -1942,7 +1942,6 @@
     "CAD-SKETCH-SWEEP",
     "DRYFIRE-SIGN",
     "DRYFIRE-SETTLE",
-    "DRYFIRE-PARTS-CAD",
     "SHOT-CORD",
     "CLOSER-CLEAR-CAD"
    ],
@@ -1963,7 +1962,6 @@
     "CUSHION-ONE-OP": "it saves his cushions; one resync after the last edit",
     "DRYFIRE-SIGN": "the effort rows are renewed at the corrected load",
     "DRYFIRE-SETTLE": "the settled dry-fire load for the effort rows",
-    "DRYFIRE-PARTS-CAD": "it saves his CAD; one resync after the last edit",
     "SHOT-CORD": "the shot loads the effort rows use",
     "CLOSER-CLEAR-CAD": "the closer shape goes into the same export"
    },
@@ -1974,7 +1972,7 @@
     "cad_stale has no live row behind his CAD except the reference row; nothing written in OneDrive\\PX2\\STEP; accept commands written."
    ],
    "est_h": 1.5,
-   "mem_class": "heavy",
+   "mem_class": "medium",
    "test_budget_min": 30,
    "audit": "full"
   },
@@ -1988,13 +1986,13 @@
     "SEAR-STOP-RESOLVE",
     "NUT-CATCH-REAL",
     "CAD-RESYNC-NEXT",
-    "CAD-RESYNC-LAST",
+    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT",
     "BUILD-DOCS-FIX",
     "DRYFIRE-REJUDGE",
     "PLATE-CORNER-FILLET",
     "ALLOWABLE-7075"
    ],
-   "dep_reason": {
+   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it",
     "STRING-PATH-REAL": "slider plates and cams are cut only if the string does not rub on them",
     "SEAR-STOP-RESOLVE": "the sear is only ready to cut with this number",
     "NUT-CATCH-REAL": "a possible hang at the shot is settled before he cuts",
@@ -2419,16 +2417,86 @@
    "audit": "full"
   },
   {
+   "id": "DRYFIRE-PARTS-SLIM",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [
+    "DRYFIRE-PARTS"
+   ],
+   "dep_reason": {
+    "DRYFIRE-PARTS": "the shape and scripts it starts from"
+   },
+   "tests": "tests/test_line_endings.py tests/test_inside_corners.py",
+   "title": "The dry-fire-proof cable mount made slimmer, inside 15 mm stock",
+   "spec": "run2/specs/DRYFIRE-PARTS-SLIM.md",
+   "acceptance": [
+    "A mount at most 14.5 mm tall with no yield at 5050 and 5350 N (target u 0.85) on two meshes, more finger room than 0.5 mm at the safety button, clearances over the cycle checked, STEP files, named dimensions and a picture on the bow; or the best that fits, with what it lacks said plainly."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "EFFORT-EYE-AXLE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "CAD-RESYNC-LAST"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-LAST": "it rewrote these rows and tests"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
+   "title": "The Effort view stops flattering the cable eye and the cam axle",
+   "spec": "run2/specs/EFFORT-EYE-AXLE.md",
+   "acceptance": [
+    "Cable eye judged on 4777 N as in DRYFIRE-SETTLE; the cam axle has a fatigue row; no skip left in the design-table test."
+   ],
+   "est_h": 0.5,
+   "mem_class": "medium",
+   "test_budget_min": 15
+  },
+  {
+   "id": "CAD-RESYNC-MOUNT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "read",
+   "deps": [
+    "DRYFIRE-PARTS-CAD",
+    "CAD-RESYNC-LAST",
+    "EFFORT-EYE-AXLE"
+   ],
+   "dep_reason": {
+    "EFFORT-EYE-AXLE": "it edits the same Effort rows",
+    "DRYFIRE-PARTS-CAD": "the parts it reads",
+    "CAD-RESYNC-LAST": "its scripts and the same data files"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py px2_twin/effort/test_effort.py",
+   "title": "The new cable mount reaches the twin",
+   "spec": "run2/specs/CAD-RESYNC-MOUNT.md",
+   "acceptance": [
+    "cad_stale lists none of the mount's parts; draw force, latched force, bolt energy and clearances old against new in the handoff."
+   ],
+   "est_h": 1,
+   "mem_class": "heavy",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
    "id": "DRYFIRE-PARTS-CAD",
    "tier": 2,
    "mode": "auto",
    "needs_sw": "edit",
    "priority": 6,
    "deps": [
-    "DRYFIRE-PARTS"
+    "DRYFIRE-PARTS", "DRYFIRE-PARTS-SLIM", "CAD-RESYNC-LAST"
    ],
    "dep_reason": {
-    "DRYFIRE-PARTS": "the proven shapes"
+    "DRYFIRE-PARTS": "the proven shapes", "DRYFIRE-PARTS-SLIM": "the slimmer shape Gabriel asked for", "CAD-RESYNC-LAST": "it merges only while his CAD is as it read it"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
    "title": "The stronger Tensioner, knob and screw drawn in his CAD",

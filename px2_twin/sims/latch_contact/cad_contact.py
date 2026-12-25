@@ -6,7 +6,7 @@ sim's sear still carried TRIG-FIX's Ø6 tail roller at its old axle, while the C
 release arc R1.5, 0.1 breaks) stands up to 0.28 mm proud of the generated trigger outline at its top corner.
 
 This module cuts, from the CAD mesh export (data/latch_export/<set>/px2.glb, frame B, the assembly's Load pose; the parts the
-latch reads and no other, LATCH_NODES, built by docs/cad/TWIN-TRUTH-FIX/build_latch_export.py):
+latch reads and no other, LATCH_NODES, built by docs/cad/CAD-RESYNC-LAST/build_latch_export.py):
 
 - the trigger outline: the projection along y of TriggerLeft + TriggerRight + TriggerReleaseBlock, with the block's
   true arcs (R6 face, R1.5 release arc; radii read back in SolidWorks) fitted to the export's vertices and drawn
@@ -22,7 +22,7 @@ latch reads and no other, LATCH_NODES, built by docs/cad/TWIN-TRUTH-FIX/build_la
 
 The nut and the sear's nut-side rings (sear_vs_nut) are not touched. Geometry only: labels "measured (CAD export)".
 
-    python -m px2_twin.sims.latch_contact.cad_contact --mesh latch_2026-12-24 --write data/twin/builds/p2_pick_latch_spec.json
+    python -m px2_twin.sims.latch_contact.cad_contact --mesh latch_2026-12-25 --write data/twin/builds/p2_pick_latch_spec.json
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ from typing import Any
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[3]
-MESH_SET = "latch_2026-12-24"
+MESH_SET = "latch_2026-12-25"
 MESH_ROOTS = ("data/latch_export", "data/meshes")
 TRIGGER_NODES = ("TriggerLeft#1", "TriggerRight#1", "TriggerReleaseBlock#1")
 BLOCK_NODE = "TriggerReleaseBlock#1"
@@ -63,7 +63,7 @@ RELEASE_R_MM = 1.5
 # holds these and no other, so a part read without being here fails (test_latch_reads_only_the_parts_of_its_export)
 LATCH_NODES = TRIGGER_NODES + SEAR_NODES + (
     ROLLER_NODE, NOSE_NODE, SLEEVE_NODE, STOP_BLOCK_NODE, "NutV2#1", "TriggerPivotPin#2", "TriggerPivotPin#3",
-    "3x7.5 Dowel#1", "2x1 Oblong Slider Trimmed#1", "PlateMidarmV2#1", "5x33 Dowel#1", "3x33 Dowel#1")
+    "3x7.5 Dowel#1", "2x1 Oblong Slider Trimmed#1", "Mirror2x1 Oblong Slider Trimmed#1", "PlateMidarmV2#1", "5x33 Dowel#1", "3x33 Dowel#1")
 ARC_SAG_MM = 2e-4              # sampling of the exact arcs
 SIMPLIFY_MM = 2e-3             # chord tolerance of the written outlines
 TOL_MM = 0.05                  # acceptance: sim outline vs CAD export

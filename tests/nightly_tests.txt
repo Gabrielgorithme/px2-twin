@@ -1,7 +1,7 @@
 # Nightly-only tests (marker `nightly`): skipped in every run unless PX2_RUN_NIGHTLY=1, `-m` names nightly, or the
 # test is named on the command line as file::test. The nightly full run (and an idle PC) runs them all.
 # Why each line is here, the date and how to undo: TEST_SETS.md (repo root). Seconds: run2_state/test_durations.json.
-# -- Gabriel 2026-12-21 (answer 8): perf ratio tests on an idle PC or nightly only; the 1.15 limit is unchanged
+# -- Gabriel 2026-12-21 (answer 8): perf ratio tests on an idle PC or nightly only; the 1.15 limit is unchanged; 6 ms per frame on a graphics card since 2026-12-25
 px2_twin/web/3d/test_perf.py::test_perf_harness_desktop_and_phone  # 1812 s
 px2_twin/web/3d/test_toy_perf.py::test_play_frame_counters  # 1365 s
 # -- phone-size duplicates of desktop self-tests (audit a02 F6); the small-screen polish check stays in every run

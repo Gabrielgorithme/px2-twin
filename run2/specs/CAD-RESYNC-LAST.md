@@ -57,3 +57,7 @@ A changed computed value that is not explained by the edits.
 - **The new closer bushing.** Take both bushing files into the latch export (`data/latch_export/`) and the mesh set, run `docs/latch_margin/study.py` again (expected: catches 0.45 mm before the stop, no pinch at nominal) and update the pinch expectation in `tests/test_latch_margin.py`, old against new. Until then the twin judges the old bushing (0.925 mm, 0.30 mm pinch).
 - **End the one-time merge exception** in `docs/handoffs/TWIN-TRUTH-FIX.md` ("Merge exception"): answer the three open cad_sync refusals it lists (its notes say what was checked and what was not: the cams' four 3x10 dowels are still open). The coordinator accepts them before this task merges.
 - 11 J at the bolt is a target since 12-24, not a limit: report old against new, no stop on it.
+
+## Added 12-25 (coordinator): runs without the cable mount
+- It no longer waits for DRYFIRE-PARTS-CAD: the mount (Tensioner, cable knob, knob screw) is being made slimmer and goes in his CAD after his yes. CAD-RESYNC-MOUNT reads those parts in. Leave them as they are in his CAD today; their typed effort rows (knob lip, Tensioner) stay on today's shape.
+- Memory: it runs beside DRYFIRE-PARTS-SLIM, whose solves are on Winder. One twin build or one browser at a time here; anything over 3 GB goes through `tools.fe.pyjob`.

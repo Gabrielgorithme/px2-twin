@@ -1122,7 +1122,7 @@ def twin_root_option() -> RootOption:
 def limb_frame_cad(design: DesignSpec, cad: CadSnapshot) -> CadSnapshot:
     """LIMB-TWIN: the snapshot in the limb frame draw_force solves for this design, for the mass models placed on
     draw_force's poses (shot_energy, bolt, shot_dynamics). With limbs_strings.root_model 'crown_tpu' draw_force runs on
-    the CAD tip grip (TipGrip: free 212, axle (10, 7.76)), so its free-length end, from which the tip-rest CoM and the
+    the CAD tip grip (TipGrip: free 212, axle (10, 7.86)), so its free-length end, from which the tip-rest CoM and the
     rigid limb tip are measured, is 30 mm further along the limb than the snapshot's (free 182, axle (40, 7.76)): the
     same parts, the same axle, measured from the end draw_force really has. 'rigid': the snapshot unchanged."""
     if getattr(design.limbs_strings, "root_model", "rigid") != "crown_tpu":
