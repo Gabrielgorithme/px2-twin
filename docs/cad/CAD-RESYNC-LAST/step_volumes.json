@@ -1,0 +1,2164 @@
+{
+ "A. Arm-1/PlateArm-1": {
+  "sw_mm3": 15420.0317,
+  "step_mm3": 15420.4824,
+  "centre_mm": 0.00347,
+  "solids": [
+   1
+  ],
+  "diff_pct": 0.00292
+ },
+ "A. Arm-1/ArmSpacer-1": {
+  "sw_mm3": 1096.7926,
+  "step_mm3": 1096.7926,
+  "centre_mm": 1e-05,
+  "solids": [
+   2
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Arm-1/PlateMidarmV2-2": {
+  "sw_mm3": 7775.0041,
+  "step_mm3": 7775.221,
+  "centre_mm": 0.00545,
+  "solids": [
+   4
+  ],
+  "diff_pct": 0.00279
+ },
+ "A. Arm-1/PlateMidarmV2_M-1": {
+  "sw_mm3": 7575.7061,
+  "step_mm3": 7576.3357,
+  "centre_mm": 0.00425,
+  "solids": [
+   5
+  ],
+  "diff_pct": 0.00831
+ },
+ "A. Arm-1/PlateArm_ M-1": {
+  "sw_mm3": 15199.725,
+  "step_mm3": 15200.9738,
+  "centre_mm": 0.00686,
+  "solids": [
+   3
+  ],
+  "diff_pct": 0.00822
+ },
+ "A. Arm-1/M3x25-1": {
+  "sw_mm3": 237.1642,
+  "step_mm3": 237.1642,
+  "centre_mm": 1e-05,
+  "solids": [
+   10
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Arm-1/M3x25-2": {
+  "sw_mm3": 237.1642,
+  "step_mm3": 237.1642,
+  "centre_mm": 0.0,
+  "solids": [
+   11
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/M3x25-1": {
+  "sw_mm3": 237.1642,
+  "step_mm3": 237.1642,
+  "centre_mm": 1e-05,
+  "solids": [
+   33
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/M3x25-2": {
+  "sw_mm3": 237.1642,
+  "step_mm3": 237.1642,
+  "centre_mm": 1e-05,
+  "solids": [
+   34
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Arm-1/3x33 Dowel-1": {
+  "sw_mm3": 280.1305,
+  "step_mm3": 280.1305,
+  "centre_mm": 1e-05,
+  "solids": [
+   6
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/3x33 Dowel-1": {
+  "sw_mm3": 280.1305,
+  "step_mm3": 280.1305,
+  "centre_mm": 0.0,
+  "solids": [
+   21
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Arm-1/3x27 Dowel-1": {
+  "sw_mm3": 190.8518,
+  "step_mm3": 190.8518,
+  "centre_mm": 0.0,
+  "solids": [
+   7
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Arm-1/M3x8-1": {
+  "sw_mm3": 116.9982,
+  "step_mm3": 116.9982,
+  "centre_mm": 0.0,
+  "solids": [
+   8
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Arm-1/M3x8-2": {
+  "sw_mm3": 116.9982,
+  "step_mm3": 116.9982,
+  "centre_mm": 1e-05,
+  "solids": [
+   9
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M3x8-1": {
+  "sw_mm3": 116.9982,
+  "step_mm3": 116.9982,
+  "centre_mm": 1e-05,
+  "solids": [
+   138
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M3x8-2": {
+  "sw_mm3": 116.9982,
+  "step_mm3": 116.9982,
+  "centre_mm": 1e-05,
+  "solids": [
+   160
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M3x8-3": {
+  "sw_mm3": 116.9982,
+  "step_mm3": 116.9982,
+  "centre_mm": 1e-05,
+  "solids": [
+   176
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M3x8-4": {
+  "sw_mm3": 116.9982,
+  "step_mm3": 116.9982,
+  "centre_mm": 1e-05,
+  "solids": [
+   177
+  ],
+  "diff_pct": 0.0
+ },
+ "Bolt_B250-1": {
+  "sw_mm3": 3487.9304,
+  "step_mm3": 3487.9324,
+  "centre_mm": 5e-05,
+  "solids": [
+   251
+  ],
+  "diff_pct": 6e-05
+ },
+ "A. Cam-1/6X25-1": {
+  "sw_mm3": 730.4722,
+  "step_mm3": 730.4722,
+  "centre_mm": 0.0,
+  "solids": [
+   182
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/M3x8 Countersunk-1": {
+  "sw_mm3": 61.2014,
+  "step_mm3": 61.2014,
+  "centre_mm": 0.0,
+  "solids": [
+   193
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/M3x8 Countersunk-2": {
+  "sw_mm3": 61.2014,
+  "step_mm3": 61.2014,
+  "centre_mm": 1e-05,
+  "solids": [
+   194
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/M3x8 Countersunk-3": {
+  "sw_mm3": 61.2014,
+  "step_mm3": 61.2014,
+  "centre_mm": 1e-05,
+  "solids": [
+   195
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/M3x8 Countersunk-4": {
+  "sw_mm3": 61.2014,
+  "step_mm3": 61.2014,
+  "centre_mm": 0.0,
+  "solids": [
+   196
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/M3x8 Countersunk-1": {
+  "sw_mm3": 61.2014,
+  "step_mm3": 61.2014,
+  "centre_mm": 0.0,
+  "solids": [
+   104
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/M3x8 Countersunk-4": {
+  "sw_mm3": 61.2014,
+  "step_mm3": 61.2014,
+  "centre_mm": 1e-05,
+  "solids": [
+   121
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/M3x8 Countersunk-5": {
+  "sw_mm3": 61.2014,
+  "step_mm3": 61.2014,
+  "centre_mm": 1e-05,
+  "solids": [
+   122
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/M4 Washer-1": {
+  "sw_mm3": 22.4486,
+  "step_mm3": 22.4486,
+  "centre_mm": 0.0,
+  "solids": [
+   187
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/M4 Washer-2": {
+  "sw_mm3": 22.4486,
+  "step_mm3": 22.4486,
+  "centre_mm": 0.0,
+  "solids": [
+   191
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/M4 Washer-3": {
+  "sw_mm3": 22.4486,
+  "step_mm3": 22.4486,
+  "centre_mm": 1e-05,
+  "solids": [
+   202
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/M4 Washer-4": {
+  "sw_mm3": 22.4486,
+  "step_mm3": 22.4486,
+  "centre_mm": 0.0,
+  "solids": [
+   204
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/M4x14-1": {
+  "sw_mm3": 314.2788,
+  "step_mm3": 314.2788,
+  "centre_mm": 1e-05,
+  "solids": [
+   188
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/M4x14-2": {
+  "sw_mm3": 314.2788,
+  "step_mm3": 314.2788,
+  "centre_mm": 1e-05,
+  "solids": [
+   192
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/M4x14-3": {
+  "sw_mm3": 314.2788,
+  "step_mm3": 314.2788,
+  "centre_mm": 1e-05,
+  "solids": [
+   198
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/M4x14-4": {
+  "sw_mm3": 314.2788,
+  "step_mm3": 314.2788,
+  "centre_mm": 0.0,
+  "solids": [
+   199
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/M4x14-25": {
+  "sw_mm3": 314.2788,
+  "step_mm3": 314.2788,
+  "centre_mm": 1e-05,
+  "solids": [
+   215
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/M4x14-26": {
+  "sw_mm3": 314.2788,
+  "step_mm3": 314.2788,
+  "centre_mm": 1e-05,
+  "solids": [
+   219
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/M4x14-27": {
+  "sw_mm3": 314.2788,
+  "step_mm3": 314.2788,
+  "centre_mm": 0.0,
+  "solids": [
+   225
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/M4x14-28": {
+  "sw_mm3": 314.2788,
+  "step_mm3": 314.2788,
+  "centre_mm": 1e-05,
+  "solids": [
+   226
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/M4 Nut-1": {
+  "sw_mm3": 92.065,
+  "step_mm3": 92.0683,
+  "centre_mm": 1e-05,
+  "solids": [
+   186
+  ],
+  "diff_pct": 0.00358
+ },
+ "A. Cam-1/M4 Nut-2": {
+  "sw_mm3": 92.065,
+  "step_mm3": 92.0683,
+  "centre_mm": 1e-05,
+  "solids": [
+   190
+  ],
+  "diff_pct": 0.00358
+ },
+ "A. Cam-1/M4 Nut-3": {
+  "sw_mm3": 92.065,
+  "step_mm3": 92.0683,
+  "centre_mm": 1e-05,
+  "solids": [
+   200
+  ],
+  "diff_pct": 0.00358
+ },
+ "A. Cam-1/M4 Nut-4": {
+  "sw_mm3": 92.065,
+  "step_mm3": 92.0683,
+  "centre_mm": 1e-05,
+  "solids": [
+   203
+  ],
+  "diff_pct": 0.00358
+ },
+ "A. Handles-1/M4 Nut-1": {
+  "sw_mm3": 92.065,
+  "step_mm3": 92.0683,
+  "centre_mm": 1e-05,
+  "solids": [
+   115
+  ],
+  "diff_pct": 0.00358
+ },
+ "A. Cam-1/LimbClampSpacer-1": {
+  "sw_mm3": 628.2354,
+  "step_mm3": 628.2354,
+  "centre_mm": 0.0,
+  "solids": [
+   189
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/LimbClampSpacer-2": {
+  "sw_mm3": 628.2354,
+  "step_mm3": 628.2354,
+  "centre_mm": 0.0,
+  "solids": [
+   197
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/HK0608-1": {
+  "sw_mm3": 402.1239,
+  "step_mm3": 402.1239,
+  "centre_mm": 0.0,
+  "solids": [
+   208
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/HK0608-1": {
+  "sw_mm3": 402.1239,
+  "step_mm3": 402.1239,
+  "centre_mm": 0.0,
+  "solids": [
+   235
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/LimbClamp-1": {
+  "sw_mm3": 4577.9684,
+  "step_mm3": 4577.9683,
+  "centre_mm": 1e-05,
+  "solids": [
+   185
+  ],
+  "diff_pct": -0.0
+ },
+ "A. Cam-1/3x10 Dowel-1": {
+  "sw_mm3": 70.6858,
+  "step_mm3": 70.6858,
+  "centre_mm": 0.0,
+  "solids": [
+   206
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/3x10 Dowel-2": {
+  "sw_mm3": 70.6858,
+  "step_mm3": 70.6858,
+  "centre_mm": 0.0,
+  "solids": [
+   207
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/3x10 Dowel-1": {
+  "sw_mm3": 70.6858,
+  "step_mm3": 70.6858,
+  "centre_mm": 0.0,
+  "solids": [
+   84
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/3x10 Dowel-1": {
+  "sw_mm3": 70.6858,
+  "step_mm3": 70.6858,
+  "centre_mm": 0.0,
+  "solids": [
+   233
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/3x10 Dowel-2": {
+  "sw_mm3": 70.6858,
+  "step_mm3": 70.6858,
+  "centre_mm": 0.0,
+  "solids": [
+   234
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/LeftCam-1": {
+  "sw_mm3": 6899.4731,
+  "step_mm3": 6897.974,
+  "centre_mm": 0.00304,
+  "solids": [
+   183
+  ],
+  "diff_pct": -0.02173
+ },
+ "A. Cam-1/ExtLimbClamp-1": {
+  "sw_mm3": 701.4547,
+  "step_mm3": 701.4547,
+  "centre_mm": 1e-05,
+  "solids": [
+   184
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/ExtLimbClamp-2": {
+  "sw_mm3": 701.4547,
+  "step_mm3": 701.4547,
+  "centre_mm": 1e-05,
+  "solids": [
+   205
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Cam-1/LimbClamp-2": {
+  "sw_mm3": 4578.0423,
+  "step_mm3": 4577.9683,
+  "centre_mm": 0.00015,
+  "solids": [
+   201
+  ],
+  "diff_pct": -0.00162
+ },
+ "MirrorA. Cam-3/MirrorExtLimbClamp-1": {
+  "sw_mm3": 701.4547,
+  "step_mm3": 701.4547,
+  "centre_mm": 1e-05,
+  "solids": [
+   211
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/MirrorExtLimbClamp-2": {
+  "sw_mm3": 701.4547,
+  "step_mm3": 701.4547,
+  "centre_mm": 1e-05,
+  "solids": [
+   232
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/MirrorM4 Washer-1": {
+  "sw_mm3": 22.4486,
+  "step_mm3": 22.4486,
+  "centre_mm": 0.0,
+  "solids": [
+   214
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/MirrorM4 Washer-2": {
+  "sw_mm3": 22.4486,
+  "step_mm3": 22.4486,
+  "centre_mm": 1e-05,
+  "solids": [
+   218
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/MirrorM4 Washer-3": {
+  "sw_mm3": 22.4486,
+  "step_mm3": 22.4486,
+  "centre_mm": 1e-05,
+  "solids": [
+   229
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/MirrorM4 Washer-4": {
+  "sw_mm3": 22.4486,
+  "step_mm3": 22.4486,
+  "centre_mm": 0.0,
+  "solids": [
+   231
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/MirrorLimbClampSpacer-1": {
+  "sw_mm3": 628.2354,
+  "step_mm3": 628.2354,
+  "centre_mm": 0.0,
+  "solids": [
+   216
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/MirrorLimbClampSpacer-2": {
+  "sw_mm3": 628.2354,
+  "step_mm3": 628.2354,
+  "centre_mm": 1e-05,
+  "solids": [
+   224
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/MirrorLeftCam-1": {
+  "sw_mm3": 6899.5459,
+  "step_mm3": 6900.739,
+  "centre_mm": 0.00139,
+  "solids": [
+   210
+  ],
+  "diff_pct": 0.01729
+ },
+ "MirrorA. Cam-3/MirrorM4 Nut-1": {
+  "sw_mm3": 92.0635,
+  "step_mm3": 92.0683,
+  "centre_mm": 1e-05,
+  "solids": [
+   213
+  ],
+  "diff_pct": 0.00521
+ },
+ "MirrorA. Cam-3/MirrorM4 Nut-2": {
+  "sw_mm3": 92.0635,
+  "step_mm3": 92.0683,
+  "centre_mm": 1e-05,
+  "solids": [
+   217
+  ],
+  "diff_pct": 0.00521
+ },
+ "MirrorA. Cam-3/MirrorM4 Nut-3": {
+  "sw_mm3": 92.0635,
+  "step_mm3": 92.0683,
+  "centre_mm": 0.0,
+  "solids": [
+   227
+  ],
+  "diff_pct": 0.00521
+ },
+ "MirrorA. Cam-3/MirrorM4 Nut-4": {
+  "sw_mm3": 92.0635,
+  "step_mm3": 92.0683,
+  "centre_mm": 1e-05,
+  "solids": [
+   230
+  ],
+  "diff_pct": 0.00521
+ },
+ "MirrorA. Cam-3/Mirror6X25-1": {
+  "sw_mm3": 730.4722,
+  "step_mm3": 730.4722,
+  "centre_mm": 0.0,
+  "solids": [
+   209
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/MirrorLimbClamp-1": {
+  "sw_mm3": 4577.8997,
+  "step_mm3": 4577.9685,
+  "centre_mm": 0.00013,
+  "solids": [
+   212
+  ],
+  "diff_pct": 0.0015
+ },
+ "MirrorA. Cam-3/MirrorM3x8 Countersunk-1": {
+  "sw_mm3": 61.2014,
+  "step_mm3": 61.2014,
+  "centre_mm": 0.0,
+  "solids": [
+   220
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/MirrorM3x8 Countersunk-2": {
+  "sw_mm3": 61.2014,
+  "step_mm3": 61.2014,
+  "centre_mm": 1e-05,
+  "solids": [
+   221
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/MirrorM3x8 Countersunk-3": {
+  "sw_mm3": 61.2014,
+  "step_mm3": 61.2014,
+  "centre_mm": 1e-05,
+  "solids": [
+   222
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/MirrorM3x8 Countersunk-4": {
+  "sw_mm3": 61.2014,
+  "step_mm3": 61.2014,
+  "centre_mm": 0.0,
+  "solids": [
+   223
+  ],
+  "diff_pct": 0.0
+ },
+ "MirrorA. Cam-3/MirrorLimbClamp1-3": {
+  "sw_mm3": 4577.9045,
+  "step_mm3": 4577.9685,
+  "centre_mm": 0.00013,
+  "solids": [
+   228
+  ],
+  "diff_pct": 0.0014
+ },
+ "A. Riser-1/FrontLimbHolder-1": {
+  "sw_mm3": 2340.0432,
+  "step_mm3": 2340.0432,
+  "centre_mm": 0.0,
+  "solids": [
+   129
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/FrontLimbHolder-2": {
+  "sw_mm3": 2340.0432,
+  "step_mm3": 2340.0432,
+  "centre_mm": 0.0,
+  "solids": [
+   169
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/LimbCushion-1": {
+  "sw_mm3": 1486.9325,
+  "step_mm3": 1486.8606,
+  "centre_mm": 0.0004,
+  "solids": [
+   132
+  ],
+  "diff_pct": -0.00484
+ },
+ "A. Riser-1/LimbCushion-2": {
+  "sw_mm3": 1486.9325,
+  "step_mm3": 1486.8606,
+  "centre_mm": 0.0004,
+  "solids": [
+   159
+  ],
+  "diff_pct": -0.00484
+ },
+ "A. Riser-1/LimbCushion-3": {
+  "sw_mm3": 1486.9325,
+  "step_mm3": 1486.8606,
+  "centre_mm": 0.0004,
+  "solids": [
+   168
+  ],
+  "diff_pct": -0.00484
+ },
+ "A. Riser-1/LimbCushion-4": {
+  "sw_mm3": 1486.9325,
+  "step_mm3": 1486.8606,
+  "centre_mm": 0.00039,
+  "solids": [
+   175
+  ],
+  "diff_pct": -0.00484
+ },
+ "A. Riser-1/RiserClamp-1": {
+  "sw_mm3": 15180.6092,
+  "step_mm3": 15171.5015,
+  "centre_mm": 0.00265,
+  "solids": [
+   131
+  ],
+  "diff_pct": -0.06
+ },
+ "A. Riser-1/M5x50-1": {
+  "sw_mm3": 1161.2417,
+  "step_mm3": 1161.7988,
+  "centre_mm": 0.01005,
+  "solids": [
+   136
+  ],
+  "diff_pct": 0.04797
+ },
+ "A. Riser-1/M5x50-2": {
+  "sw_mm3": 1161.2417,
+  "step_mm3": 1161.7988,
+  "centre_mm": 0.01005,
+  "solids": [
+   164
+  ],
+  "diff_pct": 0.04797
+ },
+ "A. Riser-1/TopCylLimbRetainer-1": {
+  "sw_mm3": 4259.861,
+  "step_mm3": 4259.7691,
+  "centre_mm": 0.00038,
+  "solids": [
+   127
+  ],
+  "diff_pct": -0.00216
+ },
+ "A. Riser-1/TopCylLimbRetainer-3": {
+  "sw_mm3": 4259.861,
+  "step_mm3": 4259.7691,
+  "centre_mm": 0.00038,
+  "solids": [
+   163
+  ],
+  "diff_pct": -0.00216
+ },
+ "A. Riser-1/BottomCylLimbRetainer-1": {
+  "sw_mm3": 4697.7076,
+  "step_mm3": 4697.5831,
+  "centre_mm": 0.00044,
+  "solids": [
+   128
+  ],
+  "diff_pct": -0.00265
+ },
+ "A. Riser-1/BottomCylLimbRetainer-2": {
+  "sw_mm3": 4697.7076,
+  "step_mm3": 4697.5831,
+  "centre_mm": 0.00044,
+  "solids": [
+   181
+  ],
+  "diff_pct": -0.00265
+ },
+ "A. Riser-1/RiserRight-1": {
+  "sw_mm3": 34541.13,
+  "step_mm3": 34541.9022,
+  "centre_mm": 0.00056,
+  "solids": [
+   126
+  ],
+  "diff_pct": 0.00224
+ },
+ "A. Riser-1/RiserLeft-1": {
+  "sw_mm3": 34540.8184,
+  "step_mm3": 34556.9281,
+  "centre_mm": 0.01388,
+  "solids": [
+   125
+  ],
+  "diff_pct": 0.04664
+ },
+ "A. Riser-1/RearLimbHolder-1": {
+  "sw_mm3": 10246.0134,
+  "step_mm3": 10246.1874,
+  "centre_mm": 0.00063,
+  "solids": [
+   130
+  ],
+  "diff_pct": 0.0017
+ },
+ "A. Riser-1/RearLimbHolder-2": {
+  "sw_mm3": 10246.0134,
+  "step_mm3": 10246.1874,
+  "centre_mm": 0.00063,
+  "solids": [
+   180
+  ],
+  "diff_pct": 0.0017
+ },
+ "A. Riser-1/M4x8-1": {
+  "sw_mm3": 238.8805,
+  "step_mm3": 238.8805,
+  "centre_mm": 0.0,
+  "solids": [
+   133
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x8-10": {
+  "sw_mm3": 238.8805,
+  "step_mm3": 238.8805,
+  "centre_mm": 0.0,
+  "solids": [
+   174
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x8-2": {
+  "sw_mm3": 238.8805,
+  "step_mm3": 238.8805,
+  "centre_mm": 1e-05,
+  "solids": [
+   137
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x8-3": {
+  "sw_mm3": 238.8805,
+  "step_mm3": 238.8805,
+  "centre_mm": 1e-05,
+  "solids": [
+   139
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x8-4": {
+  "sw_mm3": 238.8805,
+  "step_mm3": 238.8805,
+  "centre_mm": 0.0,
+  "solids": [
+   140
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x8-5": {
+  "sw_mm3": 238.8805,
+  "step_mm3": 238.8805,
+  "centre_mm": 0.0,
+  "solids": [
+   141
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x8-6": {
+  "sw_mm3": 238.8805,
+  "step_mm3": 238.8805,
+  "centre_mm": 1e-05,
+  "solids": [
+   170
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x8-7": {
+  "sw_mm3": 238.8805,
+  "step_mm3": 238.8805,
+  "centre_mm": 1e-05,
+  "solids": [
+   171
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x8-8": {
+  "sw_mm3": 238.8805,
+  "step_mm3": 238.8805,
+  "centre_mm": 0.0,
+  "solids": [
+   172
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x8-9": {
+  "sw_mm3": 238.8805,
+  "step_mm3": 238.8805,
+  "centre_mm": 0.0,
+  "solids": [
+   173
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x18-1": {
+  "sw_mm3": 364.5443,
+  "step_mm3": 364.5443,
+  "centre_mm": 1e-05,
+  "solids": [
+   134
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x18-2": {
+  "sw_mm3": 364.5443,
+  "step_mm3": 364.5443,
+  "centre_mm": 0.0,
+  "solids": [
+   142
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x18-3": {
+  "sw_mm3": 364.5443,
+  "step_mm3": 364.5443,
+  "centre_mm": 1e-05,
+  "solids": [
+   143
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x18-4": {
+  "sw_mm3": 364.5443,
+  "step_mm3": 364.5443,
+  "centre_mm": 1e-05,
+  "solids": [
+   144
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x18-5": {
+  "sw_mm3": 364.5443,
+  "step_mm3": 364.5443,
+  "centre_mm": 1e-05,
+  "solids": [
+   145
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x18-6": {
+  "sw_mm3": 364.5443,
+  "step_mm3": 364.5443,
+  "centre_mm": 1e-05,
+  "solids": [
+   146
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x18-7": {
+  "sw_mm3": 364.5443,
+  "step_mm3": 364.5443,
+  "centre_mm": 0.0,
+  "solids": [
+   147
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x18-8": {
+  "sw_mm3": 364.5443,
+  "step_mm3": 364.5443,
+  "centre_mm": 1e-05,
+  "solids": [
+   148
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M3x16-1": {
+  "sw_mm3": 173.5469,
+  "step_mm3": 173.5469,
+  "centre_mm": 0.0,
+  "solids": [
+   135
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M3x16-2": {
+  "sw_mm3": 173.5469,
+  "step_mm3": 173.5469,
+  "centre_mm": 1e-05,
+  "solids": [
+   150
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M3x16-3": {
+  "sw_mm3": 173.5469,
+  "step_mm3": 173.5469,
+  "centre_mm": 1e-05,
+  "solids": [
+   151
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M3x16-4": {
+  "sw_mm3": 173.5469,
+  "step_mm3": 173.5469,
+  "centre_mm": 1e-05,
+  "solids": [
+   165
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M3x16-5": {
+  "sw_mm3": 173.5469,
+  "step_mm3": 173.5469,
+  "centre_mm": 1e-05,
+  "solids": [
+   166
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M3x16-6": {
+  "sw_mm3": 173.5469,
+  "step_mm3": 173.5469,
+  "centre_mm": 0.0,
+  "solids": [
+   167
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/25mm Limb-1": {
+  "sw_mm3": 41446.5274,
+  "step_mm3": 41446.4502,
+  "centre_mm": 0.00028,
+  "solids": [
+   149
+  ],
+  "diff_pct": -0.00019
+ },
+ "A. Riser-1/25mm Limb-2": {
+  "sw_mm3": 41446.5274,
+  "step_mm3": 41446.4502,
+  "centre_mm": 0.00028,
+  "solids": [
+   158
+  ],
+  "diff_pct": -0.00019
+ },
+ "A. Riser-1/25mm Limb-3": {
+  "sw_mm3": 41446.5274,
+  "step_mm3": 41446.4502,
+  "centre_mm": 0.00028,
+  "solids": [
+   161
+  ],
+  "diff_pct": -0.00019
+ },
+ "A. Riser-1/25mm Limb-4": {
+  "sw_mm3": 41446.5274,
+  "step_mm3": 41446.4502,
+  "centre_mm": 0.00028,
+  "solids": [
+   162
+  ],
+  "diff_pct": -0.00019
+ },
+ "A. Riser-1/M4x12 Countersunk-1": {
+  "sw_mm3": 183.9301,
+  "step_mm3": 183.9301,
+  "centre_mm": 0.0,
+  "solids": [
+   178
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M4x12 Countersunk-2": {
+  "sw_mm3": 183.9301,
+  "step_mm3": 183.9301,
+  "centre_mm": 0.0,
+  "solids": [
+   179
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M3 Washer-1": {
+  "sw_mm3": 14.9658,
+  "step_mm3": 14.9658,
+  "centre_mm": 0.0,
+  "solids": [
+   152
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M3 Washer-2": {
+  "sw_mm3": 14.9658,
+  "step_mm3": 14.9658,
+  "centre_mm": 0.0,
+  "solids": [
+   156
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M3 Washer-3": {
+  "sw_mm3": 14.9658,
+  "step_mm3": 14.9658,
+  "centre_mm": 0.0,
+  "solids": [
+   157
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Riser-1/M3 Nut-1": {
+  "sw_mm3": 50.1583,
+  "step_mm3": 50.1541,
+  "centre_mm": 9e-05,
+  "solids": [
+   153
+  ],
+  "diff_pct": -0.00837
+ },
+ "A. Riser-1/M3 Nut-2": {
+  "sw_mm3": 50.1583,
+  "step_mm3": 50.1541,
+  "centre_mm": 9e-05,
+  "solids": [
+   154
+  ],
+  "diff_pct": -0.00837
+ },
+ "A. Riser-1/M3 Nut-3": {
+  "sw_mm3": 50.1583,
+  "step_mm3": 50.1541,
+  "centre_mm": 9e-05,
+  "solids": [
+   155
+  ],
+  "diff_pct": -0.00837
+ },
+ "A. Slider-1/M3 Nut-1": {
+  "sw_mm3": 50.1583,
+  "step_mm3": 50.1541,
+  "centre_mm": 9e-05,
+  "solids": [
+   35
+  ],
+  "diff_pct": -0.00837
+ },
+ "A. Slider-1/M3 Nut-2": {
+  "sw_mm3": 50.1583,
+  "step_mm3": 50.1541,
+  "centre_mm": 9e-05,
+  "solids": [
+   36
+  ],
+  "diff_pct": -0.00837
+ },
+ "A. Slider-1/SliderSpacer-1": {
+  "sw_mm3": 177.6537,
+  "step_mm3": 177.6537,
+  "centre_mm": 0.0,
+  "solids": [
+   46
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/2x1 Oblong Slider-4": {
+  "sw_mm3": 98.1748,
+  "step_mm3": 98.1748,
+  "centre_mm": 1e-05,
+  "solids": [
+   53
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/2x1 Oblong Slider-5": {
+  "sw_mm3": 98.1748,
+  "step_mm3": 98.1748,
+  "centre_mm": 1e-05,
+  "solids": [
+   54
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/3x7.5 Dowel-1": {
+  "sw_mm3": 53.0144,
+  "step_mm3": 53.0144,
+  "centre_mm": 0.0,
+  "solids": [
+   51
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/3x7.5 Dowel-2": {
+  "sw_mm3": 53.0144,
+  "step_mm3": 53.0144,
+  "centre_mm": 0.0,
+  "solids": [
+   52
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/M5 4mm Thick Spacer-2": {
+  "sw_mm3": 119.3491,
+  "step_mm3": 119.3491,
+  "centre_mm": 0.0,
+  "solids": [
+   50
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/TriggerPivotPin-1": {
+  "sw_mm3": 168.8543,
+  "step_mm3": 168.8543,
+  "centre_mm": 0.0,
+  "solids": [
+   57
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/TriggerPivotPin-2": {
+  "sw_mm3": 168.8543,
+  "step_mm3": 168.8543,
+  "centre_mm": 0.0,
+  "solids": [
+   58
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/TriggerPivotPin-3": {
+  "sw_mm3": 168.8543,
+  "step_mm3": 168.8543,
+  "centre_mm": 0.0,
+  "solids": [
+   59
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/TriggerReleaseBlock-1": {
+  "sw_mm3": 38.3071,
+  "step_mm3": 38.3071,
+  "centre_mm": 0.0,
+  "solids": [
+   63
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/M2.5x16-1": {
+  "sw_mm3": 114.3134,
+  "step_mm3": 114.3134,
+  "centre_mm": 0.0,
+  "solids": [
+   45
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/M3 4mm Thick Spacer-1": {
+  "sw_mm3": 82.9066,
+  "step_mm3": 82.9066,
+  "centre_mm": 0.0,
+  "solids": [
+   49
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SearRollerAxle-1": {
+  "sw_mm3": 32.3584,
+  "step_mm3": 32.3584,
+  "centre_mm": 1e-05,
+  "solids": [
+   60
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SearRoller-1": {
+  "sw_mm3": 154.6756,
+  "step_mm3": 154.6756,
+  "centre_mm": 1e-05,
+  "solids": [
+   61
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SearNeedle-1": {
+  "sw_mm3": 4.5553,
+  "step_mm3": 4.5553,
+  "centre_mm": 0.0,
+  "solids": [
+   62
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SearNeedle-2": {
+  "sw_mm3": 4.5553,
+  "step_mm3": 4.5553,
+  "centre_mm": 0.0,
+  "solids": [
+   65
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SearNeedle-3": {
+  "sw_mm3": 4.5553,
+  "step_mm3": 4.5553,
+  "centre_mm": 0.0,
+  "solids": [
+   66
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SearNeedle-4": {
+  "sw_mm3": 4.5553,
+  "step_mm3": 4.5553,
+  "centre_mm": 0.0,
+  "solids": [
+   67
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SearNeedle-5": {
+  "sw_mm3": 4.5553,
+  "step_mm3": 4.5553,
+  "centre_mm": 0.0,
+  "solids": [
+   68
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SearNeedle-6": {
+  "sw_mm3": 4.5553,
+  "step_mm3": 4.5553,
+  "centre_mm": 1e-05,
+  "solids": [
+   69
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SearNeedle-7": {
+  "sw_mm3": 4.5553,
+  "step_mm3": 4.5553,
+  "centre_mm": 1e-05,
+  "solids": [
+   70
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SearNeedle-8": {
+  "sw_mm3": 4.5553,
+  "step_mm3": 4.5553,
+  "centre_mm": 0.0,
+  "solids": [
+   71
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SearNeedle-9": {
+  "sw_mm3": 4.5553,
+  "step_mm3": 4.5553,
+  "centre_mm": 0.0,
+  "solids": [
+   72
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/StopDowel3x24-2": {
+  "sw_mm3": 168.8543,
+  "step_mm3": 168.8543,
+  "centre_mm": 0.0,
+  "solids": [
+   73
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/StopDowel3x24-4": {
+  "sw_mm3": 168.8543,
+  "step_mm3": 168.8543,
+  "centre_mm": 0.0,
+  "solids": [
+   75
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SafetyBolt-1": {
+  "sw_mm3": 310.6098,
+  "step_mm3": 310.6098,
+  "centre_mm": 0.0,
+  "solids": [
+   82
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/StopPin2x24-3": {
+  "sw_mm3": 78.3052,
+  "step_mm3": 78.3052,
+  "centre_mm": 0.0,
+  "solids": [
+   74
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SafetyStopBolt-1": {
+  "sw_mm3": 298.7131,
+  "step_mm3": 298.7131,
+  "centre_mm": 0.0,
+  "solids": [
+   78
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/EccentricBush-1": {
+  "sw_mm3": 102.1678,
+  "step_mm3": 102.1678,
+  "centre_mm": 0.0,
+  "solids": [
+   76
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/EccentricBush-2": {
+  "sw_mm3": 102.1678,
+  "step_mm3": 102.1678,
+  "centre_mm": 1e-05,
+  "solids": [
+   77
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/TriggerPlunger-1": {
+  "sw_mm3": 45.8536,
+  "step_mm3": 45.8536,
+  "centre_mm": 0.0,
+  "solids": [
+   79
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/TriggerSpring-1": {
+  "sw_mm3": 178.9596,
+  "step_mm3": 178.9596,
+  "centre_mm": 0.0,
+  "solids": [
+   80
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/TriggerBlockDowel-1": {
+  "sw_mm3": 7.2257,
+  "step_mm3": 7.2257,
+  "centre_mm": 0.0,
+  "solids": [
+   64
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SearSpring-1": {
+  "sw_mm3": 164.5172,
+  "step_mm3": 164.5172,
+  "centre_mm": 1e-05,
+  "solids": [
+   81
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SearSpringSpacerA-1": {
+  "sw_mm3": 60.1342,
+  "step_mm3": 60.1342,
+  "centre_mm": 0.0,
+  "solids": [
+   86
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SearSpringSpacerB-1": {
+  "sw_mm3": 5.1371,
+  "step_mm3": 5.1371,
+  "centre_mm": 0.0,
+  "solids": [
+   87
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/StopBlock98A-1": {
+  "sw_mm3": 166.9272,
+  "step_mm3": 166.9272,
+  "centre_mm": 1e-05,
+  "solids": [
+   91
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SafetyDetentWire-1": {
+  "sw_mm3": 6.9212,
+  "step_mm3": 6.9212,
+  "centre_mm": 2e-05,
+  "solids": [
+   83
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/M2 Washer-1": {
+  "sw_mm3": 4.7501,
+  "step_mm3": 4.7501,
+  "centre_mm": 1e-05,
+  "solids": [
+   88
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/M2 Washer-2": {
+  "sw_mm3": 4.7501,
+  "step_mm3": 4.7501,
+  "centre_mm": 1e-05,
+  "solids": [
+   89
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/NutStopSleeve-1": {
+  "sw_mm3": 276.8136,
+  "step_mm3": 276.8136,
+  "centre_mm": 0.0,
+  "solids": [
+   85
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/BackerFlatHSS2x4-1": {
+  "sw_mm3": 118.4,
+  "step_mm3": 118.4,
+  "centre_mm": 1e-05,
+  "solids": [
+   90
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/4.3x0 Oblong Slider-2": {
+  "sw_mm3": 119.9258,
+  "step_mm3": 119.9258,
+  "centre_mm": 0.0,
+  "solids": [
+   24
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/4.3x0 Oblong Slider-3": {
+  "sw_mm3": 119.9258,
+  "step_mm3": 119.9258,
+  "centre_mm": 0.0,
+  "solids": [
+   27
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/MirrorSliderBody_OutPlateV2-2": {
+  "sw_mm3": 7867.4841,
+  "step_mm3": 7867.4841,
+  "centre_mm": 1e-05,
+  "solids": [
+   26
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SliderBody_MidPlate2-1": {
+  "sw_mm3": 8125.0475,
+  "step_mm3": 8125.0475,
+  "centre_mm": 0.0,
+  "solids": [
+   12
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SliderBody_MidPlate2-2": {
+  "sw_mm3": 8125.0475,
+  "step_mm3": 8125.0475,
+  "centre_mm": 0.0,
+  "solids": [
+   25
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/FrontSpacer-1": {
+  "sw_mm3": 455.03,
+  "step_mm3": 455.03,
+  "centre_mm": 0.0,
+  "solids": [
+   15
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/FrontSpacer-2": {
+  "sw_mm3": 455.03,
+  "step_mm3": 455.03,
+  "centre_mm": 0.0,
+  "solids": [
+   32
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2": {
+  "sw_mm3": 52.6555,
+  "step_mm3": 52.6555,
+  "centre_mm": 1e-05,
+  "solids": [
+   28
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/2x2 Oblong Slider-1": {
+  "sw_mm3": 85.7459,
+  "step_mm3": 85.7459,
+  "centre_mm": 1e-05,
+  "solids": [
+   17
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/2x2 Oblong Slider-3": {
+  "sw_mm3": 85.7459,
+  "step_mm3": 85.7459,
+  "centre_mm": 1e-05,
+  "solids": [
+   29
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/2x2 Oblong Slider-2": {
+  "sw_mm3": 133.8268,
+  "step_mm3": 133.8268,
+  "centre_mm": 1e-05,
+  "solids": [
+   18
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/2x2 Oblong Slider-4": {
+  "sw_mm3": 133.8268,
+  "step_mm3": 133.8268,
+  "centre_mm": 1e-05,
+  "solids": [
+   30
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/MirrorSliderBody_MidPlateV2-2": {
+  "sw_mm3": 12688.2913,
+  "step_mm3": 12688.2913,
+  "centre_mm": 1e-05,
+  "solids": [
+   31
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SliderBody_OutPlateV2-1": {
+  "sw_mm3": 7867.4841,
+  "step_mm3": 7867.4841,
+  "centre_mm": 1e-05,
+  "solids": [
+   14
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/SliderBody_MidPlateV2-1": {
+  "sw_mm3": 12688.2913,
+  "step_mm3": 12688.2913,
+  "centre_mm": 1e-05,
+  "solids": [
+   13
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/BoltGuide-1": {
+  "sw_mm3": 3139.8652,
+  "step_mm3": 3139.8729,
+  "centre_mm": 8e-05,
+  "solids": [
+   16
+  ],
+  "diff_pct": 0.00025
+ },
+ "A. Slider-1/TriggerLeft-1": {
+  "sw_mm3": 3395.0346,
+  "step_mm3": 3395.1026,
+  "centre_mm": 0.00047,
+  "solids": [
+   38
+  ],
+  "diff_pct": 0.002
+ },
+ "A. Slider-1/NutV2-1": {
+  "sw_mm3": 745.0369,
+  "step_mm3": 745.0339,
+  "centre_mm": 3e-05,
+  "solids": [
+   41
+  ],
+  "diff_pct": -0.0004
+ },
+ "A. Slider-1/FrontLock-1": {
+  "sw_mm3": 1302.514,
+  "step_mm3": 1302.514,
+  "centre_mm": 0.0,
+  "solids": [
+   19
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/PlateSliderV3-4": {
+  "sw_mm3": 959.9656,
+  "step_mm3": 959.9553,
+  "centre_mm": 8e-05,
+  "solids": [
+   20
+  ],
+  "diff_pct": -0.00107
+ },
+ "A. Slider-1/5x33 Dowel-2": {
+  "sw_mm3": 784.1047,
+  "step_mm3": 784.1047,
+  "centre_mm": 1e-05,
+  "solids": [
+   22
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/2x1 Oblong Slider Trimmed-1": {
+  "sw_mm3": 52.6555,
+  "step_mm3": 52.6555,
+  "centre_mm": 1e-05,
+  "solids": [
+   23
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/TriggerRight-1": {
+  "sw_mm3": 3284.2977,
+  "step_mm3": 3284.2956,
+  "centre_mm": 1e-05,
+  "solids": [
+   37
+  ],
+  "diff_pct": -6e-05
+ },
+ "A. Slider-1/M3x6-1": {
+  "sw_mm3": 102.8611,
+  "step_mm3": 102.8611,
+  "centre_mm": 1e-05,
+  "solids": [
+   42
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/M3x4-1": {
+  "sw_mm3": 88.7239,
+  "step_mm3": 88.7239,
+  "centre_mm": 0.0,
+  "solids": [
+   43
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Slider-1/PlateSliderV3_M-2": {
+  "sw_mm3": 915.3819,
+  "step_mm3": 915.3575,
+  "centre_mm": 0.00015,
+  "solids": [
+   44
+  ],
+  "diff_pct": -0.00267
+ },
+ "A. Handles-1/M6x16-1": {
+  "sw_mm3": 858.6763,
+  "step_mm3": 858.6763,
+  "centre_mm": 1e-05,
+  "solids": [
+   96
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/M6x16-2": {
+  "sw_mm3": 858.6763,
+  "step_mm3": 858.6763,
+  "centre_mm": 1e-05,
+  "solids": [
+   101
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/M6x16-3": {
+  "sw_mm3": 858.6763,
+  "step_mm3": 858.6763,
+  "centre_mm": 1e-05,
+  "solids": [
+   102
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/M4x30-1": {
+  "sw_mm3": 515.3407,
+  "step_mm3": 515.3407,
+  "centre_mm": 0.0,
+  "solids": [
+   95
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/M4x30-3": {
+  "sw_mm3": 515.3407,
+  "step_mm3": 515.3407,
+  "centre_mm": 0.0,
+  "solids": [
+   98
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/M4x30-4": {
+  "sw_mm3": 515.3407,
+  "step_mm3": 515.3407,
+  "centre_mm": 0.0,
+  "solids": [
+   99
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/M4x30-5": {
+  "sw_mm3": 515.3407,
+  "step_mm3": 515.3407,
+  "centre_mm": 0.0,
+  "solids": [
+   100
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/M4x30-6": {
+  "sw_mm3": 515.3407,
+  "step_mm3": 515.3407,
+  "centre_mm": 1e-05,
+  "solids": [
+   113
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/M4x30-7": {
+  "sw_mm3": 515.3407,
+  "step_mm3": 515.3407,
+  "centre_mm": 0.0,
+  "solids": [
+   114
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/M6x20 Countersunk-1": {
+  "sw_mm3": 675.4331,
+  "step_mm3": 675.4331,
+  "centre_mm": 0.0,
+  "solids": [
+   106
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/M6x20 Countersunk-2": {
+  "sw_mm3": 675.4331,
+  "step_mm3": 675.4331,
+  "centre_mm": 0.0,
+  "solids": [
+   109
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/CableKnob-1": {
+  "sw_mm3": 328.7702,
+  "step_mm3": 328.7702,
+  "centre_mm": 0.0,
+  "solids": [
+   105
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/CableKnob-2": {
+  "sw_mm3": 328.7702,
+  "step_mm3": 328.7702,
+  "centre_mm": 0.0,
+  "solids": [
+   110
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/M6 Nut-1": {
+  "sw_mm3": 332.5996,
+  "step_mm3": 332.6168,
+  "centre_mm": 2e-05,
+  "solids": [
+   108
+  ],
+  "diff_pct": 0.00517
+ },
+ "A. Handles-1/M6 Nut-2": {
+  "sw_mm3": 332.5996,
+  "step_mm3": 332.6168,
+  "centre_mm": 2e-05,
+  "solids": [
+   111
+  ],
+  "diff_pct": 0.00517
+ },
+ "A. Handles-1/M6 Washer-1": {
+  "sw_mm3": 122.8873,
+  "step_mm3": 122.8873,
+  "centre_mm": 0.0,
+  "solids": [
+   107
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/M6 Washer-2": {
+  "sw_mm3": 122.8873,
+  "step_mm3": 122.8873,
+  "centre_mm": 0.0,
+  "solids": [
+   112
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/Tensioner-1": {
+  "sw_mm3": 21312.3227,
+  "step_mm3": 21312.2006,
+  "centre_mm": 9e-05,
+  "solids": [
+   103
+  ],
+  "diff_pct": -0.00057
+ },
+ "A. Handles-1/HandleMiddle-1": {
+  "sw_mm3": 34877.7103,
+  "step_mm3": 34877.6093,
+  "centre_mm": 5e-05,
+  "solids": [
+   92
+  ],
+  "diff_pct": -0.00029
+ },
+ "A. Handles-1/HandleRight-1": {
+  "sw_mm3": 60570.769,
+  "step_mm3": 60568.8392,
+  "centre_mm": 0.00266,
+  "solids": [
+   94
+  ],
+  "diff_pct": -0.00319
+ },
+ "A. Handles-1/TopHandle-1": {
+  "sw_mm3": 30315.8391,
+  "step_mm3": 30323.5067,
+  "centre_mm": 0.00384,
+  "solids": [
+   97
+  ],
+  "diff_pct": 0.02529
+ },
+ "A. Handles-1/BoltHoldArm-1": {
+  "sw_mm3": 636.6009,
+  "step_mm3": 636.6008,
+  "centre_mm": 1e-05,
+  "solids": [
+   118
+  ],
+  "diff_pct": -2e-05
+ },
+ "A. Handles-1/BoltHoldBracket-1": {
+  "sw_mm3": 1222.8818,
+  "step_mm3": 1222.8818,
+  "centre_mm": 1e-05,
+  "solids": [
+   117
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/2x10 Dowel-2": {
+  "sw_mm3": 30.556,
+  "step_mm3": 30.556,
+  "centre_mm": 0.0,
+  "solids": [
+   123
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/M2x4 SetScrew-1": {
+  "sw_mm3": 9.9976,
+  "step_mm3": 9.9976,
+  "centre_mm": 0.0,
+  "solids": [
+   119
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/M2x10-1": {
+  "sw_mm3": 53.0846,
+  "step_mm3": 53.0846,
+  "centre_mm": 0.0,
+  "solids": [
+   124
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Handles-1/BoltHoldSpring-1": {
+  "sw_mm3": 32.5139,
+  "step_mm3": 32.5141,
+  "centre_mm": 0.0006,
+  "solids": [
+   120
+  ],
+  "diff_pct": 0.00062
+ },
+ "BoltFletch-1": {
+  "sw_mm3": 556.0998,
+  "step_mm3": 556.0998,
+  "centre_mm": 1e-05,
+  "solids": [
+   252
+  ],
+  "diff_pct": 0.0
+ },
+ "A. Strings-1/LoadCableM_ext-1": {
+  "sw_mm3": 1212.5129,
+  "step_mm3": 1212.534,
+  "centre_mm": 0.00106,
+  "solids": [
+   247,
+   248,
+   249,
+   250
+  ],
+  "diff_pct": 0.00174
+ },
+ "A. Strings-1/LoadCableP_ext-1": {
+  "sw_mm3": 1212.6813,
+  "step_mm3": 1212.7024,
+  "centre_mm": 0.00107,
+  "solids": [
+   243,
+   244,
+   245,
+   246
+  ],
+  "diff_pct": 0.00174
+ },
+ "A. Strings-1/LoadPrimaryString_ext-1": {
+  "sw_mm3": 2802.2424,
+  "step_mm3": null,
+  "best": [
+   13.135,
+   4
+  ]
+ },
+ "A. Slider-1/IgliCoating-1": {
+  "sw_mm3": 1195.0859,
+  "step_mm3": 1195.0858,
+  "centre_mm": 1e-05,
+  "solids": [
+   47,
+   48
+  ],
+  "diff_pct": -1e-05
+ },
+ "A. Slider-1/IgliCoating-5": {
+  "sw_mm3": 1195.0859,
+  "step_mm3": null,
+  "best": [
+   15.5,
+   2
+  ]
+ },
+ "A. Slider-1/IgliCoating-6": {
+  "sw_mm3": 1195.0859,
+  "step_mm3": null,
+  "best": [
+   2.5,
+   2
+  ]
+ },
+ "A. Slider-1/IgliCoating-7": {
+  "sw_mm3": 1195.0859,
+  "step_mm3": 1195.0858,
+  "centre_mm": 1e-05,
+  "solids": [
+   55,
+   56
+  ],
+  "diff_pct": -1e-05
+ },
+ "A. Slider-1/Sear-1": {
+  "sw_mm3": 959.1709,
+  "step_mm3": 959.1658,
+  "centre_mm": 4e-05,
+  "solids": [
+   39,
+   40
+  ],
+  "diff_pct": -0.00053
+ },
+ "A. Handles-1/HandleLeft-1": {
+  "sw_mm3": 62599.5211,
+  "step_mm3": 62593.2738,
+  "centre_mm": 0.03092,
+  "solids": [
+   93
+  ],
+  "diff_pct": -0.00998
+ },
+ "A. Handles-1/HandleSwivel-1": {
+  "sw_mm3": 35463.6871,
+  "step_mm3": 35403.984,
+  "centre_mm": 0.04071,
+  "solids": [
+   116
+  ],
+  "diff_pct": -0.16835
+ },
+ "A. Handles-1/HandleStock-1": {
+  "sw_mm3": 63440.4647,
+  "step_mm3": null,
+  "best": null
+ }
+}
