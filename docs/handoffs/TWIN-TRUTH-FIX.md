@@ -61,6 +61,8 @@ Files: `docs/cad/TWIN-TRUTH-FIX/` (`latch_old_new.json`, `safe_today.json`), `do
 - `test_latch_reads_only_the_parts_of_its_export` fails if the latch reads a part, or names one, that the export or its hashes do not hold.
 
 ## Merge exception (coordinator, 2026-12-24)
+**Ended 2026-12-25 by CAD-RESYNC-LAST:** all three parts are answered in `docs/handoffs/CAD-RESYNC-LAST.md`, whose accept commands close the three files. No merge may use this exception again.
+
 Branch `run2/TWIN-TRUTH-FIX`, this merge only, landed by the coordinator by hand after the audit; CAD-RESYNC-LAST removes it. It covers exactly TriggerLeft, StopBlock98A
 and 3x10 Dowel in the three files below. If `merge_problems` lists anything else, the exception does not cover it. Its output on this branch, whole:
 ```
