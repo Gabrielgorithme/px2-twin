@@ -33,7 +33,7 @@ def main():
     B = {b.id: b for b in gs.design_bolts(C)}
     z0 = C.zs_cut
     out = {"label": __doc__.strip().splitlines()[-1], "E_limbs_only_J": limb, "E_with_strings_J": full, "wall_top_mm": float(wall.max()), "rows": []}
-    for tag, i, z in [("design", k, None) for k in B] + [("string 24.93 at latch", "B190-short", 24.93)]:
+    for tag, i, z in [("regression" if k == "B154" else "design", k, None) for k in B] + [("string 24.93 at latch", "B190-short", 24.93)]:
         C.zs_cut = z0 if z is None else np.where(C.st_tr == 0.0, z, z0)
         r = {"case": tag, "bolt": i}
         for k, e in (("limbs_only", limb), ("with_strings", full)):
