@@ -5,6 +5,9 @@ Model against model, computed here; no reference number is pinned."""
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -133,6 +136,16 @@ def test_turning_back_rule_against_a_fresh_reversal_run(pack, inp):
             for c in ("nut_deg", "sear_deg", "trigger_deg"):
                 lim = nm["columns"][c]["limit_deg"] if c in st["no_model"] else rv["rule_error"][c]["bound"]
                 assert abs(st[c] - s[c]) <= lim, (t_turn, t, c, st[c], s[c])
+
+
+def test_play_and_the_check_list_give_one_margin(pack, inp):
+    """CLOSER-IN-SIM: Play's point of no return and the check list's latch margin were 0.20 and 0.93 mm, on two closers. One
+    closer now: the pack's turn-backs (whole strokes) and the study (docs/latch_margin) find the same step."""
+    row = {c.id: c for c in inp["res"].checks}["latch_turn_back_margin"]
+    nr = pack["manifest"]["reversal"]["no_return"]
+    study = json.loads((Path(T.__file__).parents[2] / "docs/latch_margin/margin.json").read_text(encoding="utf-8"))["result"]
+    assert nr["last_catch_turn_mm"] == pytest.approx(row.value, abs=1e-9)
+    assert (row.value, nr["first_miss_turn_mm"]) == pytest.approx((study["last_catch_mm"], study["first_miss_mm"]), abs=1e-9)
 
 
 def test_trigger_held_limit_with_fresh_runs(pack, inp):

@@ -80,6 +80,8 @@ class LatchContactOutput(BaseModel):
     interf_what: str
     min_pin_gap_mm: float
     min_pin_gap_at_mm: float | None
+    min_midarm_gap_mm: float | None = None      # least gap of the nut to the midarm's plate, < 0 = overlap; None = no midarm in this latch
+    min_midarm_gap_at_mm: float | None = None   # carriage travel where it is least
     max_string_lift_mm: float
     min_push_deg: float
     min_push_at_mm: float | None
