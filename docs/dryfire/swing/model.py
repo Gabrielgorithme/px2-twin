@@ -5,6 +5,8 @@
 - the guide's two 0.66 mm walls and the deck beside it (plates, front lock, stowed carriage) push a string of its served diameter
   along the normal of his CAD's side outline (signed distance on a 0.1 mm grid), with a stiffness, a loss and friction; they stand
   still;
+- since DRYFIRE-HITS, with `behind` on (off by default, and then every number is as before): the hinged bolt hold-down arm and what stands
+  behind x -180, see docs/dryfire/hits;
 - air drag across the string (cylinder, Cd 1.1); gravity.
 Left out against settle's: the bolt and the study's ties. Not modelled: the string touching the cams' faces, itself or any other part,
 its bending stiffness, a cut or worn string. `check` compares it with settle's own run when all four are off.
@@ -32,12 +34,16 @@ Y_DECK = (4.5e-3, 11.5e-3)  # the deck runs from 3.5 to 12.5 each side
 
 
 @njit(cache=True)
-def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, stn, sd, drag, F, T, out, gout):
+def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, stn, sd, drag, F, T, out, gout, sdb, gb, arm, hit, fset, fphi, fq, fv, ff):
     """settle/model.py's forces, line for line, but: the string's nodes carry a height z (after the planar entries of q: nock, then each
     side), so its pieces are straight lines in space; the guide pushes the string; air drags on it; no ties, no bolt.
     gp: contact on/off, -, -, friction, -, grid x0, z0, step, the cams' z, gravity. stn, one row per place under the string: its y,
     stiffness N/m, loss N s/m, outline number, then the memory of `DEEP` per side. sd: signed distance of the string's centre to an outline less the string's radius.
-    gout: force on the string x, z, push, power lost: 0-3 the guide, 4-7 the deck."""
+    gout: force on the string x, z, push, power lost: 0-3 the guide, 4-7 the deck; 8 power lost on the places behind.
+    stn[:, 8]: 0 guide or deck, 1 a fixed part behind, 2 the arm; the last two use the outlines sdb on the grid gb (x0, z0, step).
+    arm: angle (foot up +), speed, torque from the string, hinge x, z. hit, per place: force on the string x, z, push, where x, z.
+    stn[:, 9]: 0, or 1 + the number of the beam that gives way (up and down) under that place: fset (x0, step, force share, energy share), its
+    shapes fphi[beam, place, shape], their size and speed fq, fv; ff: the push on each."""
     F[:] = 0.0
     out[:] = 0.0
     ns, nc, nl, nside = int(p[0]), int(p[1]), int(p[2]), int(p[3])
@@ -56,7 +62,11 @@ def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, 
     U = 0.0
     D = 0.0
     gout[:] = 0.0
-    low = np.zeros(4)
+    low = np.zeros(max(4, stn.shape[0]))
+    hit[:] = 0.0
+    arm[2] = 0.0
+    ff[:] = 0.0
+    ca, sa = math.cos(arm[0]), math.sin(arm[0])
     zc = gp[8]
     iz0 = 3 + nside * (2 * (ns - 1) + 2 * (nc - 1) + 1 + 3 * (nl - 1) + 6)
     nps = 2 * (ns - 1) + 2 * (nc - 1) + 1 + 3 * (nl - 1) + 6
@@ -277,11 +287,29 @@ def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, 
                                 D -= 0.5 * cd * (wx * u2 + wy * z2 + wz * g2)  # the eye's half is not applied
                             # what stands under the string (guide's wall, deck): at the point of the string that is over it now
                             for st in range(stn.shape[0] if gp[0] > 0.5 else 0):
-                                ys, ks, cs, sf = stn[st, 0], stn[st, 1], stn[st, 2], sd[int(stn[st, 3])]
+                                ys, ks, cs, sf = stn[st, 0], stn[st, 1], stn[st, 2], (sd if stn[st, 8] == 0.0 else sdb)[int(stn[st, 3])]
                                 if (y1 - ys) * (y2 - ys) > 0.0 or y1 == y2:
                                     continue
                                 a = (ys - y1) / (y2 - y1)
-                                gi, gj = (x1 + a * ddx - gp[5]) / gp[7], (h1 + a * ddz - gp[6]) / gp[7]
+                                kind = stn[st, 8]
+                                gx0, gz0, gst = (gp[5], gp[6], gp[7]) if kind == 0.0 else (gb[0], gb[1], gb[2])
+                                px, pz = x1 + a * ddx, h1 + a * ddz
+                                rax, raz = px - arm[3], pz - arm[4]
+                                if kind == 2.0:  # into the arm's own frame
+                                    px, pz = arm[3] + ca * rax + sa * raz, arm[4] - sa * rax + ca * raz
+                                fl, wv = int(stn[st, 9]) - 1, 0.0
+                                if fl >= 0:
+                                    fg = (px - fset[fl, 0]) / fset[fl, 1]
+                                    fi = int(fg)
+                                    if fg < 0.0 or fi >= fphi.shape[1] - 1:
+                                        fl = -1
+                                    else:
+                                        fg -= fi
+                                        for m in range(fphi.shape[2]):
+                                            ph = (1 - fg) * fphi[fl, fi, m] + fg * fphi[fl, fi + 1, m]
+                                            pz -= ph * fq[fl, m]
+                                            wv += ph * fv[fl, m]
+                                gi, gj = (px - gx0) / gst, (pz - gz0) / gst
                                 ii, jj = int(gi), int(gj)
                                 if not (gi > 0.0 and gj > 0.0 and ii < sf.shape[0] - 1 and jj < sf.shape[1] - 1):
                                     continue
@@ -295,9 +323,14 @@ def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, 
                                     stn[st, 6 + k] = 1.0
                                 if stn[st, 6 + k] > 0.5:
                                     continue
-                                nx = ((1 - fb) * (s10 - s00) + fb * (s11 - s01)) / gp[7]
-                                nz = ((1 - fa) * (s01 - s00) + fa * (s11 - s10)) / gp[7]
+                                nx = ((1 - fb) * (s10 - s00) + fb * (s11 - s01)) / gst
+                                nz = ((1 - fa) * (s01 - s00) + fa * (s11 - s10)) / gst
+                                if kind == 2.0:
+                                    nx, nz = ca * nx - sa * nz, sa * nx + ca * nz
                                 vx, vz, vy = u1 + a * (u2 - u1), g1 + a * (g2 - g1), z1 + a * (z2 - z1)
+                                vz -= wv
+                                if kind == 2.0:
+                                    vx, vz = vx + arm[1] * raz, vz - arm[1] * rax
                                 nyv = -(nx * ddx + nz * ddz) / (y2 - y1) if abs(y2 - y1) > 0.3 * L else 0.0  # the point slides along the string
                                 vn = nx * vx + nz * vz + nyv * vy
                                 N = -ks * dist
@@ -311,11 +344,23 @@ def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, 
                                 lost = -Nd * vn - Ff * vt
                                 D += lost
                                 gx, gy, gz = N * nx + Ff * tx, N * nyv, N * nz + Ff * tz
-                                o4 = 0 if st == 0 else 4
-                                gout[o4] += gx
-                                gout[o4 + 1] += gz
-                                gout[o4 + 2] += N
-                                gout[o4 + 3] += lost
+                                if fl >= 0:
+                                    for m in range(fphi.shape[2]):
+                                        ff[fl, m] -= fset[fl, 2] * gz * ((1 - fg) * fphi[fl, fi, m] + fg * fphi[fl, fi + 1, m])
+                                if kind == 0.0:
+                                    o4 = 0 if st == 0 else 4
+                                    gout[o4] += gx
+                                    gout[o4 + 1] += gz
+                                    gout[o4 + 2] += N
+                                    gout[o4 + 3] += lost
+                                else:
+                                    gout[8] += lost
+                                    if kind == 2.0:
+                                        arm[2] += raz * gx - rax * gz
+                                hit[st, 0] += gx
+                                hit[st, 1] += gz
+                                hit[st, 2] += N
+                                hit[st, 3], hit[st, 4] = x1 + a * ddx, h1 + a * ddz
                                 if e == 0:
                                     F[0] += (1 - a) * gx
                                     F[1] += sg * (1 - a) * gy
@@ -387,10 +432,14 @@ def _branches(q, p, l0s, l0c, eas, eac, pr_q, branch, zc, dt):
 
 
 @njit(cache=True)
-def march(q, v, minv, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, stn, sd, drag, dt, nstep, every, hist, pk, pkt, gh, snap, severy):
+def march(q, v, minv, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, stn, sd, drag, dt, nstep, every, hist, pk, pkt, gh, snap, severy, sdb, gb, arm, hits, fset, fphi, fw2, fw, flug, fb, fh):
     """Leapfrog. hist rows: t, U, KE, loss, nock x, y, bolt v, then per side Ts knob, Ts cam, Tp nock, Tp cam, axle load,
     limb end load, axle x, y, phi, tip angle, mean Ts, mean Tp. pk: peaks per side of the first six and of the means.
-    gh: means over `every` steps of gout (both halves), then work lost there so far, x and z of the nock. snap: q now and then."""
+    gh: means over `every` steps of gout (both halves), then work lost there so far, x and z of the nock. snap: q now and then.
+    arm goes on with: on/off, inertia, spring torque at rest, rate, stop stiffness and loss, largest angle. gh 11, 12: its angle and speed.
+    hits: per row and place, `hit` of `forces`: means of the three forces, the last place.
+    fw2, fw, flug, fb: the beams' frequencies squared, weight, shapes at the floors under them, stress per shape. fh, per row and beam: the
+    largest stress along it, the piece, and its largest move."""
     nq = len(q)
     ns, nc = int(p[0]), int(p[1])
     F = np.zeros(nq)
@@ -405,7 +454,15 @@ def march(q, v, minv, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch,
     loss = 0.0
     nps = 2 * (ns - 1) + 2 * (nc - 1) + 1 + 3 * (int(p[2]) - 1) + 6
     iz0 = 3 + nside * nps
-    gout = np.zeros(8)
+    gout = np.zeros(9)
+    hit = np.zeros((stn.shape[0], 5))
+    hs = np.zeros((stn.shape[0], 5))
+    nf, nm = fphi.shape[0], fphi.shape[2]
+    fq, fv, ff = np.zeros((nf, nm)), np.zeros((nf, nm)), np.zeros((nf, nm))
+    fnow = np.zeros((nf, 3))
+    at = 0
+    flex = stn[:, 9].max() > 0.5
+    look = max(1, int(round(4e-6 / dt)))
     lg = 0.0
     sr = 0
     row = 0
@@ -415,12 +472,52 @@ def march(q, v, minv, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch,
     dl = 0.0
     gsum = np.zeros(8)
     for it in range(nstep + 1):
-        forces(q, vh, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, stn, sd, drag, F, T, out, gout)
+        forces(q, vh, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, stn, sd, drag, F, T, out, gout, sdb, gb, arm, hit, fset, fphi, fq, fv, ff)
         a_dt = dt if it > 0 else 0.5 * dt
+        ta = ka = 0.0
+        if arm[5] > 0.5:
+            over = arm[0] if arm[0] < 0.0 else max(arm[0] - arm[11], 0.0)
+            on = 1.0 if over != 0.0 else 0.0
+            ta = half * arm[2] - arm[7] - arm[8] * arm[0] - arm[9] * over - on * arm[10] * arm[1]
+            out[0] += arm[7] * arm[0] + 0.5 * arm[8] * arm[0]**2 + 0.5 * arm[9] * over**2
+            out[1] += on * arm[10] * arm[1]**2
+            wn = arm[1] + a_dt * ta / arm[6]
+            ka = 0.5 * arm[6] * (0.5 * (arm[1] + wn))**2 / half
+            arm[1] = wn
+        for fl in range(nf if flex else 0):
+            for m in range(nm):
+                ff[fl, m] += fw[fl, m]
+                out[0] += fset[fl, 3] * (0.5 * fw2[fl, m] * fq[fl, m]**2 - fw[fl, m] * fq[fl, m])
+            for g_ in range(flug.shape[1]):
+                w = 0.0
+                for m in range(nm):
+                    w += flug[fl, g_, m] * fq[fl, m]
+                if w < 0.0:
+                    out[0] += fset[fl, 3] * 0.5 * 5e7 * w * w
+                    for m in range(nm):
+                        ff[fl, m] -= 5e7 * w * flug[fl, g_, m]
+            for m in range(nm):
+                cm = 0.02 * math.sqrt(fw2[fl, m])
+                out[1] += fset[fl, 3] * cm * fv[fl, m]**2
+                wn = fv[fl, m] + a_dt * (ff[fl, m] - fw2[fl, m] * fq[fl, m] - cm * fv[fl, m])
+                ka += 0.5 * (0.5 * (fv[fl, m] + wn))**2 * fset[fl, 3] / half
+                fv[fl, m] = wn
+            if it % look == 0:
+                bent = moved = 0.0
+                for e in range(fb.shape[1]):
+                    w = z1 = 0.0
+                    for m in range(nm):
+                        w += fb[fl, e, m] * fq[fl, m]
+                        z1 += fphi[fl, e, m] * fq[fl, m]
+                    if abs(w) > bent:
+                        bent, at = abs(w), e
+                    if abs(z1) > abs(moved):
+                        moved = z1
+                fnow[fl, 0], fnow[fl, 1], fnow[fl, 2] = bent, at, moved
         for i in range(iz0, nq):  # weight, for the string only
             F[i] -= gp[9] / minv[i]
             out[0] += gp[9] / minv[i] * q[i] * half
-        ke = 0.0
+        ke = ka
         for i in range(nq):
             vn = vh[i] + a_dt * F[i] * minv[i]
             if minv[i] > 0.0:
@@ -430,9 +527,14 @@ def march(q, v, minv, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch,
         loss += 0.5 * dt * (out[1] + dl) if it > 0 else 0.0
         dl = out[1]
         t = it * dt
-        lg += half * dt * (gout[3] + gout[7])
+        lg += half * dt * (gout[3] + gout[7] + gout[8])
         for i in range(8):
             gsum[i] += half * gout[i] / every
+        for st in range(stn.shape[0]):
+            if hit[st, 2] > 0.0:
+                for i in range(3):
+                    hs[st, i] += half * hit[st, i] / every
+                hs[st, 3], hs[st, 4] = hit[st, 3], hit[st, 4]
         for k in range(nside):
             ms = mp = lt = 0.0
             for e in range(nc):
@@ -462,12 +564,18 @@ def march(q, v, minv, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch,
             gh[row, :8] = gsum
             gsum[:] = 0.0
             gh[row, 8], gh[row, 9], gh[row, 10] = lg, q[0], q[iz0]
+            gh[row, 11], gh[row, 12] = arm[0], arm[1]
+            hits[row] = hs
+            fh[row] = fnow
+            hs[:] = 0.0
             row += 1
         if it % severy == 0 and sr < snap.shape[0]:
             snap[sr] = q
             sr += 1
         for i in range(nq):
             q[i] += dt * vh[i]
+        arm[0] += dt * arm[1]
+        fq += dt * fv
         if prony:
             _branches(q, p, l0s, l0c, eas, eac, pr_q, branch, gp[8], dt)
         if not (abs(vh[0]) < 1e4):
@@ -488,6 +596,9 @@ class Swing(Opt):
     z_cam: float = 25.51e-3
     cd: float = 1.1  # cylinder across the wind, Re 3 000 to 15 000
     g: float = 9.81
+    behind: bool = False  # the hold-down arm and the parts behind x -180 (docs/dryfire/hits/behind.py)
+    arm: bool = True  # with `behind`: the arm itself
+    gives: bool = False  # the guide and OutPlateV2's top strip bend under the string (docs/dryfire/hits/parts.py)
 
 
 _SD: dict = {}
@@ -533,12 +644,30 @@ class SwingBow(Bow):
         c = 2 * o.zeta_wall * math.sqrt(o.k_wall * 5.8e-3 * 5e-3)
         self.gp = np.array([float(o.guide or o.deck), 0.0, 0.0, o.mu_wall, 0.0, x0, z0, GRID, o.z_cam, o.g])
         self.stn = np.array([[Y_WALL, o.k_wall * o.guide, c * o.guide, 0.0]] + [[y, o.k_wall * 3 * o.deck, c * 3**0.5 * o.deck, 1.0] for y in Y_DECK])
-        self.stn = np.hstack([self.stn, np.zeros((3, 4))])  # per side: how deep the string was a step ago, and whether its push is shut off
+        self.stn = np.hstack([self.stn, np.zeros((3, 6))])  # per side: how deep the string was a step ago, and whether its push is shut off; kind of place
+        self.sdb, self.gb, self.arm = np.zeros((1, 2, 2)), np.array([0.0, 0.0, 1.0]), np.zeros(12)
+        if o.behind:
+            from docs.dryfire.hits import behind
+
+            sdb, self.gb, ys, self.arm = behind.places(o.arm)
+            self.sdb = sdb - o.r_str
+            for i, y in enumerate(ys):  # the arm first
+                f = 1.0 if i == 0 else 3.0
+                self.stn = np.vstack([self.stn, [y, o.k_wall * f * (o.arm or i > 0), c * f**0.5 * (o.arm or i > 0), i, 0, 0, 0, 0, 2.0 if i == 0 else 1.0, 0.0]])
         self.sd = sd
         mid = np.cumsum(self.l0s) - self.l0s / 2
         d = np.where((mid > 0.050) & (mid < 0.127), 1.895e-3, 2.673e-3)
         self.drag = 0.5 * 1.2 * o.cd * d * self.l0s
         assert len(self.minv3) == self.nq + nz
+
+        z3 = np.zeros((1, 1, 1))
+        self.fl = (np.array([[0.0, 1.0, 0.0, 0.0]]), np.zeros((1, 2, 1)), np.zeros((1, 1)), np.zeros((1, 1)), z3, z3)
+        if o.gives:
+            from docs.dryfire.hits import parts
+
+            assert o.nside == 1
+            self.fl = parts.flex()
+            self.stn[0, 9], self.stn[2, 9] = 1, 2
 
     def run3(self, q: np.ndarray, t_ms: float, every_us: float = 1.0, snap_us: float = 20.0, z: np.ndarray | None = None) -> dict:
         """From the static planar latched pose; the string's height runs straight from the nut to the cams."""
@@ -550,12 +679,14 @@ class SwingBow(Bow):
             y = np.abs(q[self.sidx + 1])
             z = o.z_nut + (o.z_cam - o.z_nut) * np.clip((y - 3.4e-3) / 60e-3, 0, 1)
         q3 = np.r_[q, z]
-        hist, gh = np.zeros((n // every + 2, 7 + 12 * o.nside)), np.zeros((n // every + 2, 11))
+        hist, gh = np.zeros((n // every + 2, 7 + 12 * o.nside)), np.zeros((n // every + 2, 13))
+        hits = np.zeros((n // every + 2, len(self.stn), 5), np.float32)
         snap = np.zeros((n // sev + 1, len(q3)))
         pk, pkt = np.zeros((2, 8)), np.zeros((2, 8))
         v = np.zeros(len(q3))
+        fh = np.zeros((n // every + 2, len(self.fl[0]), 3), np.float32)
         row = march(q3, v, self.minv3, self.p, self.l0s, self.l0c, self.eas, self.eac, o.hc, self.kcs, self.kcc, self.icon,
-                    np.zeros((2, 2, max(self.ns, self.nc), NBR + 1)), self.branch, self.gp, self.stn, self.sd, self.drag, o.dt, n, every, hist, pk, pkt, gh, snap, sev)
+                    np.zeros((2, 2, max(self.ns, self.nc), NBR + 1)), self.branch, self.gp, self.stn, self.sd, self.drag, o.dt, n, every, hist, pk, pkt, gh, snap, sev, self.sdb, self.gb, self.arm, hits, *self.fl, fh)
         h = hist[:row]
         e = h[:, 1] + h[:, 2] + h[:, 3]
-        return dict(h=h, g=gh[:row], snap=snap, E0=float(e[0] - 2 * o.g * (z * (1 / self.minv3[self.nq:])).sum() / o.nside), err=np.abs(e - e[0]), done=row >= n // every)
+        return dict(h=h, g=gh[:row], hits=hits[:row], bend=fh[:row], snap=snap, E0=float(e[0] - 2 * o.g * (z * (1 / self.minv3[self.nq:])).sum() / o.nside), err=np.abs(e - e[0]), done=row >= n // every)
