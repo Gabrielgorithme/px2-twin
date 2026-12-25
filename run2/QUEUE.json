@@ -2507,6 +2507,51 @@
    "audit": "full"
   },
   {
+   "id": "HOLDER-SLIP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "FIELDS-TODAY"
+   ],
+   "dep_reason": {
+    "FIELDS-TODAY": "its solve script and today's shape"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Does the rear limb holder survive a dry fire when its screws slip",
+   "spec": "run2/specs/HOLDER-SLIP.md",
+   "acceptance": [
+    "Holder, its three M4 and the riser threads judged at 3920 N with contact and slip, glued against real joint; a fix proposed if something yields."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "MOUNT-TAKEUP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 2,
+   "deps": [
+    "DRYFIRE-PARTS-CAD"
+   ],
+   "dep_reason": {
+    "DRYFIRE-PARTS-CAD": "the part it corrects"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The cable mount holds a dry fire wherever its take-up slot is used; string sheet matches",
+   "spec": "run2/specs/MOUNT-TAKEUP.md",
+   "acceptance": [
+    "Every knob place the slot allows has no yield at 5050 N (target u 0.85); BUILD_STRINGS.md's cable length and slot limits match the CAD."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-MOUNT",
    "tier": 2,
    "mode": "auto",
@@ -2515,9 +2560,11 @@
     "DRYFIRE-PARTS-CAD",
     "CAD-RESYNC-LAST",
     "EFFORT-EYE-AXLE",
-    "FIELDS-TODAY"
+    "FIELDS-TODAY",
+    "MOUNT-TAKEUP"
    ],
    "dep_reason": {
+    "MOUNT-TAKEUP": "it saves the mount again; one read-in after it",
     "FIELDS-TODAY": "it edits the same marks in test_field_shape",
     "EFFORT-EYE-AXLE": "it edits the same Effort rows",
     "DRYFIRE-PARTS-CAD": "the parts it reads",

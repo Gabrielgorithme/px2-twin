@@ -1,4 +1,5 @@
-"""TWIN-TRUTH-FIX: the latch's margin at the rear stop, on the closer as drawn (docs/latch_margin/study.py)."""
+"""TWIN-TRUTH-FIX: the latch's margin at the rear stop, on the closer as drawn (docs/latch_margin/study.py). Since
+CLOSER-IN-SIM that closer, and the midarm that stops the nut, are latch_contact's own."""
 
 from __future__ import annotations
 
@@ -7,6 +8,7 @@ import math
 from pathlib import Path
 
 import pytest
+from shapely.geometry import Polygon
 
 from px2_twin.core.cad_import import load_snapshot
 from px2_twin.sims.latch_contact import latch_margin as L
@@ -32,7 +34,8 @@ def test_the_study_is_of_todays_latch(design):
 
 
 def test_the_drawn_closer_is_the_cads(design):
-    """The pin the drift check reads in the CAD, on its slot's centre line at the stop; 0.49 mm from latch_contact's own."""
+    """The pin the drift check reads in the CAD, on its slot's centre line at the stop, and latch_contact's own (it was 0.49 mm
+    away, with an older bushing, until CLOSER-IN-SIM)."""
     from px2_twin.sims.latch_contact.sim import _build_latch_cfg
 
     c = L.drawn_closer(design)
@@ -41,8 +44,10 @@ def test_the_drawn_closer_is_the_cads(design):
     x0, z0, x1, z1 = c["bush_C"].bounds
     # its flange is a plain round of 5.1 mm since CLOSER-CLEAR-CAD (12-24); it was longer along the slot, with a square corner
     assert x1 - x0 == pytest.approx(5.1, abs=0.05) and z1 - z0 == pytest.approx(5.1, abs=0.05)
-    p = _build_latch_cfg(design, load_snapshot())["slider"]["pins"][2]["p"]
-    assert math.dist((-p[0], p[1]), c["pin_C"]) == pytest.approx(0.49, abs=0.01)
+    cfg = _build_latch_cfg(design, load_snapshot())
+    p = cfg["slider"]["pins"][2]["p"]
+    assert math.dist((-p[0], p[1]), c["pin_C"]) < 0.01
+    assert Polygon([(-x, z) for x, z in cfg["bushings"][0]["poly"]]).hausdorff_distance(c["bush_C"]) < 0.01
 
 
 def test_the_pinch_is_solved_again(design):
@@ -55,9 +60,33 @@ def test_the_pinch_is_solved_again(design):
 
 @pytest.mark.slow
 def test_the_margin_is_solved_again(design):
-    cl = L.drawn_closer(design)
-    m = L.turn_back_margin(design, load_snapshot(), lambda cfg: L.put_drawn_closer(cfg, cl))
+    m = L.turn_back_margin(design, load_snapshot())
     assert (m["last_catch_mm"], m["first_miss_mm"]) == (DATA["result"]["last_catch_mm"], DATA["result"]["first_miss_mm"])
+
+
+def test_the_midarm_stops_the_nut(design):
+    """A bushing 0.2 mm proud asks for more than the midarm allows: the nut stays on the midarm and the overlap is said, at the
+    bushing. Without the midarm the same bushing closes the nut 3.7 deg further and nothing shows. As drawn nothing overlaps."""
+    from px2_twin.sims.latch_contact.sim import _build_latch_cfg, _LatchSim
+
+    def at_stop(proud: float, midarm: bool = True):
+        cfg = _build_latch_cfg(design, load_snapshot())
+        cfg["travelMax"] = L.START_MM
+        if proud:
+            cfg["bushings"][0]["poly"] = [list(q) for q in Polygon(cfg["bushings"][0]["poly"]).buffer(proud, join_style=2).exterior.coords[:-1]]
+        if not midarm:
+            cfg.pop("midarm")
+        s = _LatchSim(cfg)
+        s.reset()
+        s.move_to(0.0, "approach", None, travel_step=0.05)
+        s.relax(60)
+        return s
+
+    drawn, proud, bare = at_stop(0.0), at_stop(0.2), at_stop(0.2, midarm=False)
+    assert drawn.metrics["maxInterf"] == 0.0 and 0.0 < drawn.metrics["minMidarmGap"] < 0.05      # 0.4 deg to spare
+    assert proud.metrics["minMidarmGap"] > -0.01 and proud.metrics["maxInterf"] > 0.1
+    assert proud.metrics["interfWhat"] == "closer bushing into nut"
+    assert bare.nut.deg < proud.nut.deg - 3.0 and bare.metrics["maxInterf"] == 0.0
 
 
 def test_adding_the_tolerances_up_is_right():

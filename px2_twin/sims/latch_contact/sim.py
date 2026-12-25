@@ -831,6 +831,10 @@ class _LatchSim:
         if self.trigB:
             self.trigB.upper = [self.searB, self.nut] if self.searB else [self.nut]
 
+        # CLOSER-IN-SIM: the midarm turns on the rear pin; its plate stops the closing nut. Not a bushing: it is on the lever.
+        m = c.get("midarm")
+        self.midarm = _Body("midarm", 0.0, 0.0, 0.0, _ensure_ccw(m["poly"])) if m else None
+
         self.bush = []
         for b in c.get("bushings", []):
             body = _Body(b.get("name", "bushing"), 0.0, 0.0, 0.0, _ensure_ccw(b["poly"]))
@@ -856,6 +860,16 @@ class _LatchSim:
             body.px = fx
             body.py = fy
             body.set(fa / DEG)
+        if self.midarm is not None:
+            m = self.cfg["midarm"]
+            x, y = self.pose["x"], self.pose["y"]
+            dx, dy = m["pivot"][0] - x, m["pivot"][1] - y
+            D, r, L = math.hypot(dx, dy), m["crank_r"], m["length"]
+            # the angle at the rear pin between the lever pivot and the lever joint, which stands below the line of the two
+            # (N: x rearward, y up); at the ends of the reach the three are in line
+            b = math.acos(_clamp((D * D + L * L - r * r) / (2.0 * D * L), -1.0, 1.0))
+            self.midarm.px, self.midarm.py = x, y
+            self.midarm.set((math.atan2(dy, dx) - b) / DEG)
 
     def reset(self) -> None:
         c = self.cfg
@@ -914,6 +928,8 @@ class _LatchSim:
             "interfWhat": "",
             "minPinGap": 1e9,
             "minPinGapAt": None,
+            "minMidarmGap": 1e9,
+            "minMidarmGapAt": None,
             "maxLift": 0.0,
             "latchT": None,
             "maxStringX": -1e9,
@@ -1084,6 +1100,17 @@ class _LatchSim:
         d_arr, _, _ = self.nut.g.sd_batch(lx, ly)
         return float(np.min(d_arr))
 
+    def _midarm_gap(self) -> float:
+        """Least gap of the nut to the midarm (mm), each outline's points against the other when they are near."""
+        gap = self._bush_gap(self.midarm)
+        if gap > 1.0:
+            return gap
+        n, a = self.nut, self.midarm
+        pts = n.g.pts
+        wx = n.px + pts[:, 0] * n.c - pts[:, 1] * n.s - a.px
+        wy = n.py + pts[:, 0] * n.s + pts[:, 1] * n.c - a.py
+        return min(gap, float(np.min(a.g.sd_batch(wx * a.c + wy * a.s, -wx * a.s + wy * a.c)[0])))
+
     def relax(self, iters: int) -> None:
         c = self.cfg
         kc = self.kinematic_circles()
@@ -1119,6 +1146,16 @@ class _LatchSim:
                     push_seen = pa
                 if self.free(lever, rx, ry):
                     self.turn(nut, _clamp(d["depth"] / lever / DEG, -3.0, 3.0))
+            # the midarm last: where the closer asks for more than it allows, the nut rests on the metal arm and the overlap
+            # is left at the closer's plastic bushing
+            for _ in range(4 if self.midarm is not None else 0):
+                d = _deepest(self.midarm, nut)
+                if not d or d["depth"] <= TOL:
+                    break
+                rx, ry = d["x"] - nut.px, d["y"] - nut.py
+                lever = (-1.0 if d["inB"] else 1.0) * (rx * d["ny"] - ry * d["nx"])
+                if not self.free(lever, rx, ry) or not self.turn(nut, _clamp(d["depth"] / lever / DEG, -3.0, 3.0)):
+                    break
 
         def string_vs_kin():
             lx, ly = _to_local(self.pose, (self.sx, self.sy))
@@ -1247,6 +1284,16 @@ class _LatchSim:
                 gap = min(gap, -d["depth"])
             else:
                 gap = min(gap, self._bush_gap(body))
+
+        if self.midarm is not None:
+            d = _deepest(self.midarm, nut)
+            arm_gap = -d["depth"] if d else self._midarm_gap()
+            if -arm_gap > worst:
+                worst = -arm_gap
+                what = "midarm into nut"
+            if arm_gap < m["minMidarmGap"]:
+                m["minMidarmGap"] = arm_gap
+                m["minMidarmGapAt"] = self.t
 
         ct = self.nut_contact(self.sx, self.sy, rs)
         lx, ly = _to_local(self.pose, (self.sx, self.sy))
@@ -2146,6 +2193,8 @@ class _LatchSim:
             "interfWhat": m["interfWhat"],
             "minPinGap": m["minPinGap"],
             "minPinGapAt": m["minPinGapAt"],
+            "minMidarmGap": m["minMidarmGap"],
+            "minMidarmGapAt": m["minMidarmGapAt"],
             "maxLift": m["maxLift"],
             "minPush": m["minPush"],
             "minPushAt": m["minPushAt"],
@@ -2683,6 +2732,23 @@ def _spec_stops(design: DesignSpec) -> dict[str, float]:
     return {k: float(v) for k, v in ((raw.get("cad_contact") or {}).get("stops_deg") or {}).items()}
 
 
+def _spec_closer(design: DesignSpec) -> dict[str, Any] | None:
+    """CLOSER-IN-SIM: the closer pin, its bushing and the midarm as drawn (cad_contact.closer_parts), when the profile spec
+    carries them; None for every other spec and for the frozen presets, which keep the 2026-11-29 STEP's closer and no midarm."""
+    if not design.latch.profile_spec_file:
+        return None
+    raw, _ = _spec_geometry(design.latch.profile_spec_file)
+    return (raw.get("cad_contact") or {}).get("closer")
+
+
+def closer_pin_C(design: DesignSpec, closer: dict[str, Any]) -> tuple[float, float]:
+    """The drawn closer pin in the level carriage frame C (mm): it is kept relative to the line from the rear to the front pin."""
+    cg = design.carriage
+    a = math.atan2(cg.zF - cg.zR, cg.dx)
+    x, z = closer["pin_rel_pins"]
+    return x * math.cos(a) - z * math.sin(a), x * math.sin(a) + z * math.cos(a)
+
+
 def _nut_outline_pivot_z_b(design: DesignSpec) -> float:
     """B z of the pivot the nut outline is drawn about (TRIG-23): the spec's pivots_B["nut"] when the latch runs on a
     profile spec (outline relative to it), else the design's nut_pivot_B. A design pivot offset on top of it (the
@@ -2722,6 +2788,7 @@ def _build_latch_cfg(design: DesignSpec, cad: CadSnapshot) -> dict[str, Any]:
     step_str_n = b_to_n(lc.step_string_B[0], lc.step_string_B[1], nut_origin_b=DEFAULT_NUT_ORIGIN_B)
     seat_n = [round(step_str_n[0] - step_pin_n[0], 3), round(step_str_n[1] - step_pin_n[1], 3)]
 
+    drawn = _spec_closer(design)
     dz = cg.zF - cg.zR
     x0_n, y_low_n = b_to_n(cg.rear_stop_x_B, cg.zR, nut_origin_b=DEFAULT_NUT_ORIGIN_B)
     y_up_n = y_low_n + dz
@@ -2742,7 +2809,11 @@ def _build_latch_cfg(design: DesignSpec, cad: CadSnapshot) -> dict[str, Any]:
             {"name": "rear pin", "p": [0.0, 0.0], "r": 1.5, "hitsNut": True},
             {"name": "front pin", "p": [-cg.dx, dz], "r": 1.5, "hitsNut": True},
         ]
-        if cg.has_closer_rod:
+        if cg.has_closer_rod and drawn:
+            cx, cz = closer_pin_C(design, drawn)
+            pins.append({"name": "closer rod", "p": [-cx - lt.closer_offset_B[0], cz + lt.closer_offset_B[1]], "r": 1.5, "hitsNut": True})
+            bush_upper_plate_n = [[-x, z] for x, z in drawn["bush_rel_pin"]]
+        elif cg.has_closer_rod:
             cx_l = -(lc.step_pin_upper_C[0] + (cg.closer_rod_C[0] - 5.32)) - lt.closer_offset_B[0]
             cz_l = lc.step_pin_upper_C[1] + (cg.closer_rod_C[1] - 11.0) + lt.closer_offset_B[1]
             pins.append({"name": "closer rod", "p": [cx_l, cz_l], "r": 1.5, "hitsNut": True})
@@ -2752,6 +2823,14 @@ def _build_latch_cfg(design: DesignSpec, cad: CadSnapshot) -> dict[str, Any]:
         if cg.has_closer_rod:
             bushings.append({"name": "closer bushing", "pin": 2, "follow": "plate", "hitsNut": True, "poly": bush_upper_plate_n})
         bushings.append({"name": "rear bushing", "pin": 0, "follow": "track", "hitsNut": True, "poly": bush_lower_track_n})
+
+    midarm = None
+    if drawn and not lt.rear_curve_enabled:
+        lv = design.lever
+        if abs(lv.midarm_length_mm - drawn["midarm_joint_mm"]) > 0.05:
+            raise ValueError(f"midarm: the build's {lv.midarm_length_mm} mm is not the drawn {drawn['midarm_joint_mm']} mm")
+        midarm = {"poly": [[x, -z] for x, z in drawn["midarm_rel_eye"]], "crank_r": lv.crank_radius_mm, "length": lv.midarm_length_mm,
+                  "pivot": list(b_to_n(lv.pivot_B[0], lv.pivot_B[1], nut_origin_b=DEFAULT_NUT_ORIGIN_B))}
 
     stops = _spec_stops(design)
     return {
@@ -2783,6 +2862,7 @@ def _build_latch_cfg(design: DesignSpec, cad: CadSnapshot) -> dict[str, Any]:
         "string": {"r": cad.hook_pin_r_mm, "y0": step_str_n[1], "floor": 7.5, "seat": seat_n},
         "actuator": {"enabled": False, "onAt": 14.0, "offAt": 1.5, "angle": 42.0},
         "bushings": bushings,
+        **({"midarm": midarm} if midarm else {}),
     }
 
 
@@ -3161,9 +3241,12 @@ class LatchContactSim(SimModule):
     # TWIN-1B 2.3.0: optional run(..., nut_sear_contact_limit=) for latch_nut_sear_stress; default 450 MPa unchanged.
     # PULL-CHECK-ALIGN 2.7.0: new row latch_trigger_pull_min (10 N minimum / 15 N target at 331 N, mu 0.05, r 38 mm);
     # latch_trigger_pull keeps this run's pull against the 45 N cap only. Outputs unchanged.
-    version = "2.8.0"  # STRETCH-ON: latch_trigger_pull_min judged at 322.6 N where the strings stretch (331 N unchanged elsewhere). 2.6.0 TRIG-HOLD: R6 one-sided (hold <= -2 deg at latch, Gabriel 12-14), check row only; outputs unchanged. 2.5.0 STR-HAND: attach_handover (per-frame contact set and support forces from px2_twin.core.string_handover); default run unchanged. 2.4.0 STR-SEAT: optional f_string_N (the nut-held force at the latched x from a build); default unchanged. 2.3.0
+    # CLOSER-IN-SIM 2.8.0: the closer as drawn and the midarm as the nut's stop, from the latch spec's cad_contact; specs
+    # without them unchanged.
+    # STRETCH-ON 2.9.0: latch_trigger_pull_min judged at 322.6 N where the strings stretch (331 N unchanged elsewhere).
+    version = "2.9.0"  # 2.6.0 TRIG-HOLD: R6 one-sided (hold <= -2 deg at latch, Gabriel 12-14), check row only; outputs unchanged. 2.5.0 STR-HAND: attach_handover (per-frame contact set and support forces from px2_twin.core.string_handover); default run unchanged. 2.4.0 STR-SEAT: optional f_string_N (the nut-held force at the latched x from a build); default unchanged. 2.3.0
     requires = ["draw_force", "stow_kinematics"]
-    design_sections = ("carriage", "plates_sliders", "latch", "limits", "solver")
+    design_sections = ("carriage", "plates_sliders", "lever", "latch", "limits", "solver")
     OutputModel = LatchContactOutput
 
     def design_cache_slice(self, design_dict: dict) -> dict:
@@ -3176,6 +3259,8 @@ class LatchContactSim(SimModule):
                 "mid_outer_y_mm": ps.get("mid_outer_y_mm", 7.5),
             },
             "latch": design_dict["latch"],
+            # the midarm that stops the nut (CLOSER-IN-SIM)
+            "lever": {k: (design_dict.get("lever") or {}).get(k) for k in ("pivot_B", "crank_radius_mm", "midarm_length_mm")},
             # Content hash, not just the file name: editing a spec must invalidate the cache.
             "profile_spec_sha256": profile_spec_sha256(design_dict["latch"].get("profile_spec_file")),
             "string_ea_draw_N": design_dict.get("limbs_strings", {}).get("string_ea_draw_N"),  # the pull minimum's judged force
@@ -3287,6 +3372,8 @@ class LatchContactSim(SimModule):
             interf_what=str(res["interfWhat"]),
             min_pin_gap_mm=float(res["minPinGap"]),
             min_pin_gap_at_mm=float(res["minPinGapAt"]) if res["minPinGapAt"] is not None else None,
+            min_midarm_gap_mm=float(res["minMidarmGap"]) if sim.midarm is not None else None,
+            min_midarm_gap_at_mm=float(res["minMidarmGapAt"]) if sim.midarm is not None else None,
             max_string_lift_mm=float(res["maxLift"]),
             min_push_deg=float(res["minPush"]),
             min_push_at_mm=float(res["minPushAt"]) if res["minPushAt"] is not None else None,

@@ -35,6 +35,7 @@ DRYFIRE-PARTS-CAD draws the slimmer, dry-fire-proof mount (Tensioner, cable knob
 - CAD-RESYNC-LAST: its scripts and the same data files
 
 - EFFORT-EYE-AXLE, FIELDS-TODAY: same rows and marks
+- MOUNT-TAKEUP: the mount's last edit
 
 ## Out of scope; stop and park if
 A changed computed value that these parts don't explain.

@@ -1418,6 +1418,7 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     # is raised to the FE peak on purpose; in "fe_node" mode it is an FE node, so check 2 would compare the lift with
     # that node's own value; FE-MOVE2: +34.7 % at the groove edge). The lift is recorded in the check instead.
     vmv_mapped = vmv.copy()
+    surf_pt, surf_dist = _closest_point_on_triangles(np.asarray(m.triangles, float), p_fe)
     if peak_to_nearest_vertex:
         # opt-in (manifest "peak_to_nearest_vertex", FE-CAM): a converged R0.2 fillet peak between coarse twin vertices.
         # The nearest unmasked twin vertex is not an FE node and reads > 5 % low -> carry the FE peak onto that one vertex
@@ -1428,17 +1429,19 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
             vmv[i_near] = fe_peak_vm
             uv[i_near] = fe_peak_vm / al
             peak_projected = True
-        elif (peak_to_nearest_vertex == "fe_node" and dv_min <= min(1.0, h_peak)
+        elif ((peak_to_nearest_vertex == "fe_node" and dv_min <= min(1.0, h_peak)
+               or peak_to_nearest_vertex == "bore_wall" and dv_min <= 1.0 and surf_dist <= 0.05)
               and float(vmv[i_near]) < fe_peak_vm):
             # opt-in "fe_node" (FE-COCK): the FE peak lies inside the wall just below a face (bore wall, through-thickness
             # plateau), its nearest twin vertex is an FE node within one element and reads a little lower than a vertex
             # on the far face -> carry the FE peak onto that vertex and its seam duplicates (never lowers a value).
+            # opt-in "bore_wall" (FIELDS-TODAY): the FE peak is ON a face whose twin vertices are all on its rims (a pin hole's
+            # wall, peak mid-thickness), so the nearest one is an FE node and True above does not lift it. Same 1.0 mm reach.
             dup = valid_v & (np.linalg.norm(X_q - X_q[i_near], axis=1) < 1e-6)
             lifted_from = float(vmv[i_near])
             vmv[dup] = fe_peak_vm
             uv[dup] = fe_peak_vm / al
             peak_projected = True
-    surf_pt, surf_dist = _closest_point_on_triangles(np.asarray(m.triangles, float), p_fe)
     local = (dv < 3.0) & valid_v
     cad_mismatch = bool(allow_cad_mismatch and (np.median(dist) > 0.2 or dist.max() > 1.0 or surf_dist > 1.0))
     if dv_min <= max(1.0, 2.0 * h_peak) or cad_mismatch:
@@ -1669,8 +1672,8 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
         p95_rel_diff_pct=round(float(np.nanpercentile(rel, 95) * 100), 2) if pick.any() else None,
         median_vertex_to_fe_mm=round(float(np.median(dist)), 4), max_vertex_to_fe_mm=round(float(dist.max()), 3),
     )
-    if peak_to_nearest_vertex == "fe_node":
-        check_dict["peak_projection_mode"] = "fe_node"
+    if peak_to_nearest_vertex in ("fe_node", "bore_wall"):
+        check_dict["peak_projection_mode"] = peak_to_nearest_vertex
         if glb_check is not None:
             check_dict["peak_check_mesh"] = "display_mesh"
             check_dict.update(glb_check)
@@ -1899,7 +1902,8 @@ def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, e
     elif expected_scaling is not None and not (isinstance(expected_scaling, dict) and expected_scaling.get("mode") == "moving"):
         if meta.get("scaling") != expected_scaling:
             return False
-    if entry.get("peak_to_nearest_vertex") == "fe_node" and (meta.get("check") or {}).get("peak_projection_mode") != "fe_node":
+    mode = entry.get("peak_to_nearest_vertex")
+    if mode in ("fe_node", "bore_wall") and (meta.get("check") or {}).get("peak_projection_mode") != mode:
         return False
     if not _nc_matches(meta.get("not_converged") or [], entry.get("not_converged") or [], mirror_y, mirror_z=mirror_z,
                        mirror_y0=mirror_y0, translate_B=translate_B, rotate_B=rotate_B):
@@ -2023,7 +2027,7 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
                 allow_cad_mismatch=bool(entry.get("allow_cad_mismatch", False)),
                 cad_mismatch_note=entry.get("cad_mismatch_note"),
                 display_mesh=bool(entry.get("display_mesh", True)),
-                peak_to_nearest_vertex=("fe_node" if entry.get("peak_to_nearest_vertex") == "fe_node"
+                peak_to_nearest_vertex=(entry["peak_to_nearest_vertex"] if entry.get("peak_to_nearest_vertex") in ("fe_node", "bore_wall")
                                         else bool(entry.get("peak_to_nearest_vertex", False))),
                 moving_root=root, moving_cache=moving_cache, translate_B=t_target,
                 rotate_B=target_rotation(entry, part),

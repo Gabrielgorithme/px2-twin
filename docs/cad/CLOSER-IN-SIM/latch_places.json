@@ -1,0 +1,257 @@
+{
+ "label": "measured in CAD (SolidWorks, read-only, Load, rebuilt in memory)",
+ "read": "2026-12-25 16:50",
+ "before": "data/cad_sync/pending/2026-12-25_resynclast.json",
+ "after": "PX2.SLDASM on disk",
+ "px2_sha256_at_export": "fd28aed92b678f8ae7ec129adbcc6ad7f14e5998f958348e53dc84d6d5b06d33",
+ "px2_sha256": "fbc61d35db29b6f549d6358e0f2dbc267a2fbd52bbc46ce084a1d0f614f21cba",
+ "px2_mtime": "2026-12-25 15:36",
+ "open": {
+  "errors": 0,
+  "warnings": 32,
+  "rebuild_ok": true,
+  "whats_wrong": []
+ },
+ "limit_mm": 0.001,
+ "n_files": 22,
+ "n_instances": 28,
+ "max_shift_mm": 7.6e-05,
+ "same": true,
+ "differences": [],
+ "rows": [
+  {
+   "part": "2x1 Oblong Slider Trimmed",
+   "instance": "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+   "shift_mm": 4.5e-05
+  },
+  {
+   "part": "3x10 Dowel",
+   "instance": "A. Cam-1/3x10 Dowel-1",
+   "shift_mm": 1e-05
+  },
+  {
+   "part": "3x10 Dowel",
+   "instance": "A. Cam-1/3x10 Dowel-2",
+   "shift_mm": 1e-05
+  },
+  {
+   "part": "3x10 Dowel",
+   "instance": "A. Slider-1/3x10 Dowel-1",
+   "shift_mm": 0.0
+  },
+  {
+   "part": "3x10 Dowel",
+   "instance": "MirrorA. Cam-3/3x10 Dowel-1",
+   "shift_mm": 1e-05
+  },
+  {
+   "part": "3x10 Dowel",
+   "instance": "MirrorA. Cam-3/3x10 Dowel-2",
+   "shift_mm": 0.100006
+  },
+  {
+   "part": "3x33 Dowel",
+   "instance": "A. Arm-1/3x33 Dowel-1",
+   "shift_mm": 0.0
+  },
+  {
+   "part": "3x33 Dowel",
+   "instance": "A. Slider-1/3x33 Dowel-1",
+   "shift_mm": 7.6e-05
+  },
+  {
+   "part": "3x7.5 Dowel",
+   "instance": "A. Slider-1/3x7.5 Dowel-1",
+   "shift_mm": 4.5e-05
+  },
+  {
+   "part": "3x7.5 Dowel",
+   "instance": "A. Slider-1/3x7.5 Dowel-2",
+   "shift_mm": 4.5e-05
+  },
+  {
+   "part": "5x33 Dowel",
+   "instance": "A. Slider-1/5x33 Dowel-2",
+   "shift_mm": 0.0
+  },
+  {
+   "part": "Mirror2x1 Oblong Slider Trimmed",
+   "instance": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+   "shift_mm": 4.5e-05
+  },
+  {
+   "part": "NutStopSleeve",
+   "instance": "A. Slider-1/NutStopSleeve-1",
+   "shift_mm": 0.0
+  },
+  {
+   "part": "NutV2",
+   "instance": "A. Slider-1/NutV2-1",
+   "shift_mm": 0.0
+  },
+  {
+   "part": "PlateMidarmV2",
+   "instance": "A. Arm-1/PlateMidarmV2-2",
+   "shift_mm": 1.2e-05
+  },
+  {
+   "part": "SafetyStopBolt",
+   "instance": "A. Slider-1/SafetyStopBolt-1",
+   "shift_mm": 0.0
+  },
+  {
+   "part": "Sear",
+   "instance": "A. Slider-1/Sear-1",
+   "shift_mm": 0.0
+  },
+  {
+   "part": "SearRoller",
+   "instance": "A. Slider-1/SearRoller-1",
+   "shift_mm": 0.0
+  },
+  {
+   "part": "SearSpring",
+   "instance": "A. Slider-1/SearSpring-1",
+   "shift_mm": 0.0
+  },
+  {
+   "part": "StopBlock98A",
+   "instance": "A. Slider-1/StopBlock98A-1",
+   "shift_mm": 0.0
+  },
+  {
+   "part": "TriggerLeft",
+   "instance": "A. Slider-1/TriggerLeft-1",
+   "shift_mm": 0.0
+  },
+  {
+   "part": "TriggerPivotPin",
+   "instance": "A. Slider-1/TriggerPivotPin-1",
+   "shift_mm": 0.0
+  },
+  {
+   "part": "TriggerPivotPin",
+   "instance": "A. Slider-1/TriggerPivotPin-2",
+   "shift_mm": 0.0
+  },
+  {
+   "part": "TriggerPivotPin",
+   "instance": "A. Slider-1/TriggerPivotPin-3",
+   "shift_mm": 0.0
+  },
+  {
+   "part": "TriggerPlunger",
+   "instance": "A. Slider-1/TriggerPlunger-1",
+   "shift_mm": 0.0
+  },
+  {
+   "part": "TriggerReleaseBlock",
+   "instance": "A. Slider-1/TriggerReleaseBlock-1",
+   "shift_mm": 0.0
+  },
+  {
+   "part": "TriggerRight",
+   "instance": "A. Slider-1/TriggerRight-1",
+   "shift_mm": 0.0
+  },
+  {
+   "part": "TriggerSpring",
+   "instance": "A. Slider-1/TriggerSpring-1",
+   "shift_mm": 0.0
+  }
+ ],
+ "nodes": {
+  "TriggerLeft#1": {
+   "instance": "A. Slider-1/TriggerLeft-1",
+   "centre_apart_mm": 0.009,
+   "shift_mm": 0.0
+  },
+  "TriggerRight#1": {
+   "instance": "A. Slider-1/TriggerRight-1",
+   "centre_apart_mm": 0.0054,
+   "shift_mm": 0.0
+  },
+  "TriggerReleaseBlock#1": {
+   "instance": "A. Slider-1/TriggerReleaseBlock-1",
+   "centre_apart_mm": 0.0053,
+   "shift_mm": 0.0
+  },
+  "Sear#1": {
+   "instance": "A. Slider-1/Sear-1",
+   "centre_apart_mm": 0.009,
+   "shift_mm": 0.0
+  },
+  "SearRoller#1": {
+   "instance": "A. Slider-1/SearRoller-1",
+   "centre_apart_mm": 0.0,
+   "shift_mm": 0.0
+  },
+  "3x10 Dowel#5": {
+   "instance": "A. Slider-1/3x10 Dowel-1",
+   "centre_apart_mm": 0.0,
+   "shift_mm": 0.0
+  },
+  "NutStopSleeve#1": {
+   "instance": "A. Slider-1/NutStopSleeve-1",
+   "centre_apart_mm": 0.0,
+   "shift_mm": 0.0
+  },
+  "StopBlock98A#1": {
+   "instance": "A. Slider-1/StopBlock98A-1",
+   "centre_apart_mm": 0.0023,
+   "shift_mm": 0.0
+  },
+  "NutV2#1": {
+   "instance": "A. Slider-1/NutV2-1",
+   "centre_apart_mm": 0.0015,
+   "shift_mm": 0.0
+  },
+  "TriggerPivotPin#2": {
+   "instance": "A. Slider-1/TriggerPivotPin-2",
+   "centre_apart_mm": 0.0,
+   "shift_mm": 0.0
+  },
+  "TriggerPivotPin#3": {
+   "instance": "A. Slider-1/TriggerPivotPin-3",
+   "centre_apart_mm": 0.0,
+   "shift_mm": 0.0
+  },
+  "3x7.5 Dowel#1": {
+   "instance": "A. Slider-1/3x7.5 Dowel-1",
+   "centre_apart_mm": 0.0,
+   "shift_mm": 4.5e-05
+  },
+  "2x1 Oblong Slider Trimmed#1": {
+   "instance": "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+   "centre_apart_mm": 0.0017,
+   "shift_mm": 4.5e-05
+  },
+  "Mirror2x1 Oblong Slider Trimmed#1": {
+   "instance": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+   "centre_apart_mm": 0.0017,
+   "shift_mm": 4.5e-05
+  },
+  "PlateMidarmV2#1": {
+   "instance": "A. Arm-1/PlateMidarmV2-2",
+   "centre_apart_mm": 0.0195,
+   "shift_mm": 1.2e-05
+  },
+  "5x33 Dowel#1": {
+   "instance": "A. Slider-1/5x33 Dowel-2",
+   "centre_apart_mm": 0.0032,
+   "shift_mm": 0.0
+  },
+  "3x33 Dowel#1": {
+   "instance": "A. Slider-1/3x33 Dowel-1",
+   "centre_apart_mm": 0.0083,
+   "shift_mm": 7.6e-05
+  }
+ },
+ "moved_outside_the_latch": [
+  {
+   "part": "3x10 Dowel",
+   "instance": "MirrorA. Cam-3/3x10 Dowel-2",
+   "shift_mm": 0.100006
+  }
+ ]
+}
