@@ -39,8 +39,8 @@ DIM = {
     "bone_gap_bow": 0.4, "bone_corner_r": 1.5,
     "neck": {"flat_end": (-309.8, -24.0), "flat_r": 3.0, "top_front": (-316.5, -26.2), "dip_r": 8.0, "top_rear": (-346.0, -20.2), "tip_r": 8.9, "low_left": (-353.2, -35.65), "low_rear": (-338.5, -43.75), "low_r": 14.0, "low_front": (-312.0, -43.4), "web_r": 11.0}, "neck_edge_r": 1.5,
     # bow piece
-    "ear_r": 7.5, "ear_low_r": 6.9, "ear_gap": 0.35, "slot_gap": 0.5, "seat": (1.2, 8.0), "seat_front_x": -311.5, "ear_foot_r": 3.0, "root_z": (-7.0, 9.5),
-    "ear_window": ((-345.5, 9.6), (-321.5, 7.4), (-333.0, -8.6)), "ear_window_r": 2.5,
+    "ear_r": 7.5, "ear_low_r": 6.9, "ear_gap": 0.35, "slot_gap": 0.5, "seat": (1.2, 8.0), "seat_front_x": -311.5, "ear_foot_r": 3.0, "root_z": (-7.0, 7.6), "root_top_r": 3.0,
+    "ear_window": ((-345.0, 8.8), (-323.0, 5.0), (-333.0, -8.6)), "ear_window_r": 2.5,
     # windows in the bones, hidden by the wood: u from-to, v from-to down the grip
     "bone_windows_uv": ((66.0, 89.5, 6.0, 31.5), (108.5, 115.0, 5.0, 33.0)), "bone_window_r": 3.0,
     # rod and thumb lever (left side)
@@ -224,7 +224,10 @@ def ear():
     a, b = circ(A0, D["ear_low_r"]), circ(B0, D["ear_r"])
     hull = lambda *g: unary_union(g).convex_hull
     q = unary_union([hull(a, b), hull(b, Polygon([f(z1, 0.5), f(z1, 9), f(0, 9), f(0, 0.5)])), hull(circ(A0, 4.5), Polygon([f(z0 + 0.4, 0.5), f(z0 + 0.4, 5), f(4, 5), f(4, 0.5)])), Polygon([tuple(A0), tuple(B0), f(0, 5)])])
-    return big(q.buffer(4, 64).buffer(-4, 64).difference(O2.bow_line()))
+    q = big(q.buffer(4, 64).buffer(-4, 64).difference(O2.bow_line()))
+    r, pl = D["root_top_r"], O2.base_side(True)                    # round where the top of the ears runs into the plate, just under the middle screw's head
+    c = big(unary_union([q, pl]).buffer(r, 64).buffer(-r, 64)).difference(pl).intersection(box(-332, 3, -300, 30))
+    return big(unary_union([q, c]).buffer(0.01).buffer(-0.01))
 
 
 @lru_cache(1)
@@ -284,7 +287,7 @@ def rod():
     u0, h = D["key_tip"], D["rod_h"] / 2
     c = UP - D["travel"] / 2
     q = unary_union([rect(u0 + 2, c + 4.2, TR - h, TR + h), circ(PC, 4.2)])
-    return q
+    return q.buffer(1.2, 32).buffer(-1.2, 32)
 
 
 def crank_slot():

@@ -1,0 +1,236 @@
+{
+ "dims": {
+  "A0": [
+   -333.2,
+   -18.5
+  ],
+  "B0": [
+   -351.2,
+   8.4
+  ],
+  "A": [
+   -348.6,
+   -27.9
+  ],
+  "B": [
+   -333.3,
+   -33.3
+  ],
+  "fold_deg": 159.0,
+  "A_folded": [
+   -332.4,
+   -36.4
+  ],
+  "pin_d": 8.0,
+  "short_half": 4.0,
+  "plate_in": 4.2,
+  "plate_out": 9.2,
+  "long_in": 9.4,
+  "long_out": 14.4,
+  "core_half": 4.15,
+  "pin_short_len": 18.0,
+  "pin_long_len": 28.0,
+  "short_r": 7.0,
+  "short_top_r": 6.7,
+  "pocket_top_deg": 186.0,
+  "long_top_r": 7.5,
+  "long_low_r": 12.0,
+  "key_deg": -4.0,
+  "cam_in": 9.6,
+  "cam_out": 18.5,
+  "horn_back": 1.0,
+  "key_h": 8.0,
+  "key_len": 7.0,
+  "wedge_deg": 4.0,
+  "key_tip": 13.0,
+  "key_corner_r": 0.5,
+  "horn_foot_r": 3.0,
+  "horn_foot_at": 12.6,
+  "horn_tip_r": 0.6,
+  "travel": 7.0,
+  "bone_gap_bow": 0.4,
+  "bone_corner_r": 1.5,
+  "neck": {
+   "flat_end": [
+    -309.8,
+    -24.0
+   ],
+   "flat_r": 3.0,
+   "top_front": [
+    -316.5,
+    -26.2
+   ],
+   "dip_r": 8.0,
+   "top_rear": [
+    -346.0,
+    -20.2
+   ],
+   "tip_r": 8.9,
+   "low_left": [
+    -353.2,
+    -35.65
+   ],
+   "low_rear": [
+    -338.5,
+    -43.75
+   ],
+   "low_r": 14.0,
+   "low_front": [
+    -312.0,
+    -43.4
+   ],
+   "web_r": 11.0
+  },
+  "neck_edge_r": 1.5,
+  "ear_r": 7.5,
+  "ear_low_r": 6.9,
+  "ear_gap": 0.35,
+  "slot_gap": 0.5,
+  "seat": [
+   1.2,
+   8.0
+  ],
+  "seat_front_x": -311.5,
+  "ear_foot_r": 3.0,
+  "root_z": [
+   -7.0,
+   7.6
+  ],
+  "root_top_r": 3.0,
+  "ear_window": [
+   [
+    -345.0,
+    8.8
+   ],
+   [
+    -323.0,
+    5.0
+   ],
+   [
+    -333.0,
+    -8.6
+   ]
+  ],
+  "ear_window_r": 2.5,
+  "bone_windows_uv": [
+   [
+    66.0,
+    89.5,
+    6.0,
+    31.5
+   ],
+   [
+    108.5,
+    115.0,
+    5.0,
+    33.0
+   ]
+  ],
+  "bone_window_r": 3.0,
+  "rod_at": 2.2,
+  "rod_h": 3.0,
+  "lever_pin_u": 52.0,
+  "crank": 9.0,
+  "lever_arm": 18.0,
+  "lever_pin_d": 6.0,
+  "crank_pin_d": 4.0,
+  "rod_half": 3.0,
+  "lever_y": [
+   9.5,
+   13.0
+  ],
+  "pad_y": 17.0,
+  "wood_from_B": 26.0,
+  "wood_to_lever": 1.0,
+  "wood_line_r": 5.0,
+  "spring_1": [
+   20.0,
+   35.0,
+   -1.8
+  ],
+  "spring_2": [
+   52.6,
+   67.0,
+   2.2
+  ],
+  "spring_d": 5.0,
+  "screws_uv": [
+   [
+    30.0,
+    19.0
+   ],
+   [
+    56.0,
+    18.0
+   ],
+   [
+    99.0,
+    17.5
+   ]
+  ],
+  "screw_d": 5.0,
+  "screw_head_d": 8.5,
+  "screw_head_h": 3.5
+ },
+ "side_checks": {
+  "path": {
+   "short_link_turns": 61.2,
+   "long_link_turns": -20.0,
+   "long_link_seen_from_handle": 139.2,
+   "A_folded": [
+    -332.4,
+    -36.52
+   ],
+   "B_folded": [
+    -348.62,
+    -36.91
+   ]
+  },
+  "bone_on_ear_mm2": 0.0,
+  "bone_to_bow_mm2": 0.0,
+  "bone_to_base_mm2": 0.0,
+  "bone_least_gap_mm": {
+   "ear": 0.27,
+   "bow_from_2_percent_on": 2.24
+  },
+  "long_link_to_base_least_mm": 8.94,
+  "pins_A_B_to_short_link_least_mm": {
+   "B": 1.58,
+   "B0": 17.94
+  },
+  "short_link_on_middle_to_go_mm": 0.24,
+  "key_and_pins_to_middle_least_mm": 2.54,
+  "short_link_on_middle_mm2": 0.0,
+  "key_lift_max_mm": 6.5,
+  "key_lift_ends_mm": [
+   0.033,
+   0.28,
+   0.61,
+   0.041
+  ],
+  "to_arm_sweep_folded_mm": {
+   "bone": 22.5,
+   "bow_piece": 17.1,
+   "long_link": 22.0
+  },
+  "everything_to_arm_sweep_from_a_third_of_the_way_mm": 0.0,
+  "large_hand_folded_mm": {
+   "to_links_and_bow_piece": 1.8,
+   "to_bow": 29.4,
+   "to_arm_sweep": 48.1
+  },
+  "large_hand_down_overlap_mm2": {
+   "long_link": 59.3
+  },
+  "rearmost_folded_x": -436.2,
+  "areas_mm2": {
+   "bone": 6457,
+   "ear": 1141,
+   "middle": 990,
+   "long_link": 1399,
+   "short_link": 400,
+   "core": 5324,
+   "lever": 347
+  }
+ }
+}

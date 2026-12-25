@@ -30,19 +30,18 @@ def main():
             V.render(S.W / style / f"{tag}.json", OUT / f"{style}_{tag}", only=shots, gif=False)
     im = lambda a, n: Image.open(OUT / a / f"{n}.png").convert("RGB")
     bg = (244, 245, 246)
-    c = Image.new("RGB", (1600, 1500), bg)
+    c = Image.new("RGB", (1600, 1290), bg)
     d = ImageDraw.Draw(c)
     ink = (34, 38, 44)
-    d.text((40, 22), "Your wood handle on two metal bones, folding up", font=font(46), fill=ink)
-    box = (330, 60, 1330, 1160)
+    d.text((40, 22), "Your wood handle on two metal bones", font=font(46), fill=ink)
     for x, a, t in ((0, "faded_down", "Down"), (800, "faded_folded", "Folded")):
-        c.paste(im(a, "o5_all").crop(box).resize((800, 880), Image.LANCZOS), (x, 100))
-        d.text((x + 40, 112), t, font=font(38), fill=ink)
-    for x, a, t in ((0, "his_down", "Your ball-mill grip"), (800, "faded_down", "Same, fading out at the edges")):
-        c.paste(im(a, "o5_near").crop((200, 330, 1400, 870)).resize((790, 356), Image.LANCZOS), (x + 5, 1070))
-        d.text((x + 40, 1008), t, font=font(38), fill=ink)
+        c.paste(im(a, "o5_all").crop((330, 100, 1330, 1000)).resize((800, 720), Image.LANCZOS), (x, 100))
+        d.text((x + 40, 640), t, font=font(44), fill=ink)
+    for x, a, t in ((0, "his_down", "Your ball-mill finish"), (800, "faded_down", "The same, fading out (shown above)")):
+        c.paste(im(a, "o5_near").crop((200, 330, 1400, 870)).resize((790, 356), Image.LANCZOS), (x + 5, 920))
+        d.text((x + 40, 850), t, font=font(38), fill=ink)
     f = I.ROOT / "docs" / "cards" / "HANDLE-DESIGN-5_handle.png"
-    c.resize((1280, 1200), Image.LANCZOS).quantize(220, method=Image.Quantize.MEDIANCUT).save(f, optimize=True)
+    c.resize((1280, 1032), Image.LANCZOS).quantize(220, method=Image.Quantize.MEDIANCUT).save(f, optimize=True)
     print(f, f.stat().st_size // 1000, "kB")
 
 

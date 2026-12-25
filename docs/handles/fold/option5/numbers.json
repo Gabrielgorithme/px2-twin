@@ -1,0 +1,271 @@
+{
+ "mass_g": {
+  "bow piece": 74.3,
+  "M6 left": 3.1,
+  "M6 middle": 3.1,
+  "M6 right": 3.1,
+  "pin A0": 7.1,
+  "pin B0": 11.0,
+  "pin A": 7.1,
+  "pin B": 11.0,
+  "short link": 6.7,
+  "long link left": 18.2,
+  "long link right": 18.2,
+  "bone left": 73.8,
+  "bone right": 74.6,
+  "core": 28.8,
+  "wood left": 9.4,
+  "wood right": 15.2,
+  "key": 6.2,
+  "lever": 4.3,
+  "crank pin": 1.6,
+  "lever pin": 4.9,
+  "lever screw": 1.0,
+  "clamp screw 1": 4.5,
+  "clamp screw 2": 4.5,
+  "clamp screw 3": 4.5,
+  "total": 396,
+  "without_wood": 343,
+  "goes_away_today": 343,
+  "option_2": 336
+ },
+ "knurl": {
+  "sizes": {
+   "ball_d": 3.0,
+   "pitch": 3.0,
+   "depth": 0.6,
+   "angle_deg": 45.0,
+   "fade": 3.0,
+   "wood_left": 1.4,
+   "from_holes": 1.5,
+   "from_lever": 3.0,
+   "border_r": 2.0,
+   "front_border": [
+    [
+     10,
+     27.0
+    ],
+    [
+     28,
+     24.5
+    ],
+    [
+     50,
+     23.0
+    ],
+    [
+     72,
+     23.5
+    ],
+    [
+     95,
+     27.0
+    ],
+    [
+     115,
+     34.0
+    ]
+   ],
+   "back_border": [
+    [
+     32,
+     3.0
+    ],
+    [
+     44,
+     10.0
+    ],
+    [
+     62,
+     14.0
+    ],
+    [
+     84,
+     15.0
+    ],
+    [
+     102,
+     13.0
+    ],
+    [
+     116,
+     7.0
+    ]
+   ],
+   "feed_mm_min": 800.0,
+   "lift_s": 2.0
+  },
+  "left": {
+   "areas_mm2": [
+    818,
+    827
+   ],
+   "u_from_to": [
+    [
+     22.0,
+     112.1
+    ],
+    [
+     35.2,
+     116.0
+    ]
+   ],
+   "passes": 93,
+   "cut_mm": 1097,
+   "minutes_assumed": 4.5,
+   "smooth_band_least_mm": 8.8
+  },
+  "right": {
+   "areas_mm2": [
+    952,
+    827
+   ],
+   "u_from_to": [
+    [
+     10.0,
+     112.1
+    ],
+    [
+     35.2,
+     116.0
+    ]
+   ],
+   "passes": 99,
+   "cut_mm": 1186,
+   "minutes_assumed": 4.8,
+   "smooth_band_least_mm": 8.8
+  },
+  "groove_width_mm": 2.4,
+  "flat_top_mm": 0.6
+ },
+ "checks": {
+  "overlaps_over_mm3": 0.5,
+  "parts_that_stay_together_down": {
+   "bow piece / pin A0": 0.63
+  },
+  "overlaps_worst_mm3_at_way_at_pull": {
+   "bow piece / pin B0": [
+    1.97,
+    0.125,
+    6.55
+   ],
+   "pin A0 / short link": [
+    0.76,
+    0.15,
+    6.55
+   ],
+   "pin A / short link": [
+    0.88,
+    0.996,
+    4.83
+   ]
+  },
+  "cutter_r1_1_misses_mm2": {
+   "outlines": {
+    "bone": 0.0,
+    "ear": 0.0,
+    "long_link": 0.0,
+    "short_link": 0.0,
+    "key_end": 0.0,
+    "key_mid": 0.0,
+    "rod": 0.19,
+    "lever": 0.0,
+    "core": 0.72
+   },
+   "openings": {
+    "key_slot": 0.0,
+    "crank_window": 0.0,
+    "crank_slot": 0.0,
+    "ear_window": 0.0,
+    "short_link_room": 0.7,
+    "bone_windows": 0.0
+   }
+  },
+  "hand": {
+   "way_turn_deg_bone_to_bow_long_link_to_bow_mm": [
+    [
+     0.0,
+     -0.0,
+     0.0,
+     8.9
+    ],
+    [
+     0.125,
+     22.0,
+     11.8,
+     12.5
+    ],
+    [
+     0.25,
+     44.0,
+     22.3,
+     14.9
+    ],
+    [
+     0.375,
+     67.0,
+     23.8,
+     17.1
+    ],
+    [
+     0.5,
+     90.0,
+     24.7,
+     18.7
+    ],
+    [
+     0.625,
+     112.0,
+     25.4,
+     19.5
+    ],
+    [
+     0.75,
+     133.0,
+     25.3,
+     19.7
+    ],
+    [
+     0.875,
+     151.0,
+     23.3,
+     19.2
+    ],
+    [
+     1.0,
+     159.0,
+     17.7,
+     16.7
+    ]
+   ],
+   "grip_middle_to_links_folded_mm": 24.9,
+   "everything_folded_to_arm_sweep_mm": 17.1
+  },
+  "width_mm": {
+   "bow piece": 46.6,
+   "M6 left": 10.0,
+   "M6 middle": 10.0,
+   "M6 right": 10.0,
+   "pin A0": 18.0,
+   "pin B0": 28.0,
+   "pin A": 18.0,
+   "pin B": 28.0,
+   "short link": 8.0,
+   "long link left": 5.0,
+   "long link right": 5.0,
+   "bone left": 5.0,
+   "bone right": 5.0,
+   "core": 8.3,
+   "wood left": 5.6,
+   "wood right": 12.32,
+   "key": 28.8,
+   "lever": 7.5,
+   "crank pin": 16.0,
+   "lever pin": 22.0,
+   "lever screw": 2.2,
+   "clamp screw 1": 23.5,
+   "clamp screw 2": 23.5,
+   "clamp screw 3": 23.5
+  }
+ }
+}

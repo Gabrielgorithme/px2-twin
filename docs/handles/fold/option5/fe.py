@@ -3,7 +3,8 @@
 Load: the 400 N knock at the grip end (assumed, once, no yield), in the worst of 72 directions per part (loads.py). Halves: y = 0 is a mirror plane.
   lock_down / lock_folded    left bone, left long link, half the key, half of pin B: the knock on the grip, the short link's pull on pin A's hole
   arm_folded                 the same bodies, folded, short link on its seat: largest pull on pin A
-  bow_down / bow_folded ...  half the bow piece with pins A0 and B0, held under the M6 heads and pressed on a block of the bow
+  bow_down / bow_folded ...  half the bow piece, linear: pin forces on the holes, held under the M6 heads and on the bow's face
+  contact_bow_down           the same with pins A0, B0 and a block of the bow in real contact
 Run: C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/option5/fe.py [case ...] [--fine]
 """
 import hashlib
@@ -119,7 +120,7 @@ def bow_bodies():
     return b + blk
 
 
-def bow_case(name, key, size=0.8):
+def bow_contact_case(name, key, size=0.8):
     r = Q.solve(*Q.cases()[key])
     yi, yb, yo = D["plate_in"], D["plate_out"], D["long_out"]
     ym = (yi + yb) / 2
@@ -143,15 +144,43 @@ def bow_case(name, key, size=0.8):
                 refine=[{"at": v3(A0, ym), "r": 6.5, "h": size}, {"at": v3(B0, ym), "r": 6.5, "h": size}], converge=False)
 
 
+def bow_half():
+    return S.both(S.bow_piece(), half_space(0, 60))
+
+
+def bow_case(name, key, top_tension, size=0.8):
+    """Linear: the pins' forces on the ears' holes, the plate held under the M6 heads and against the bow where it is pressed."""
+    r = Q.solve(*Q.cases()[key])
+    yi, yb = D["plate_in"], D["plate_out"]
+    ym = (yi + yb) / 2
+    bore = lambda c: fe.cyl(v3(c, ym), [0, 1, 0], P8 / 2, tol=0.05)
+    lds = [fe.bearing(bore(A0), v3(r["A0"] / 2)), fe.bearing(bore(B0), v3(r["B0"] / 2))]
+    if np.linalg.norm(r["seat"]) > 1:
+        lo, hi = np.minimum(*L.SEAT) - 0.6, np.maximum(*L.SEAT) + 0.6
+        lds.append(fe.force({**fe.box([lo[0], -0.1, lo[1]], [hi[0], yi, hi[1]], centroid=True), "normal": v3(-L.FN)}, v3(r["seat"] * -1 / 2 if r["seat"] @ L.FN < 0 else r["seat"] / 2)))
+    n3 = v3(M.N)
+    fix = [fe.fix(fe.plane("y", 0.0), "y")]
+    for y in (0.0, 15.0):
+        o = M.face_pt(I.M6_Z, O2.D_["base_t_screws"] - 4.0)
+        fix.append(fe.fix({**fe.box([o[0] - 6, y - 5.6, o[1] - 6], [o[0] + 6, y + 5.6, o[1] + 6], centroid=True), "normal": n3}, "xyz"))
+    lo, hi = (-12, 4) if top_tension else (19, 24)
+    fix.append(fe.fix({**fe.box([-326, -0.1, lo], [-296, 24, hi], centroid=True), "normal": [-q for q in n3]}, "x", rect=[n3, [0.0, 1.0, 0.0]]))
+    top = M.face_pt(D["root_z"][1] + 1.5, 12.0)
+    f = size / 0.8
+    return dict(name=name, geometry=step("bow_half", bow_half, 1), material="7075-T6", fix=fix, loads=lds, h=2.6 * f, curvature=int(10 / f),
+                refine=[{"at": v3(top, y), "r": 5.0, "h": 0.7 * f} for y in (2, 8)] + [{"at": v3(c, ym), "r": 6.5, "h": size} for c in (A0, B0)], converge=False)
+
+
 CASES = {"lock_down": lambda z: grip_case("o5_lock_down", 0, 195, 0.6 * z), "lock_folded": lambda z: grip_case("o5_lock_folded", 1, 185, 0.6 * z), "arm_folded": lambda z: grip_case("o5_arm_folded", 1, 35, 0.6 * z),
-         "bow_down": lambda z: bow_case("o5_bow_down", "knock down 185", 0.8 * z), "bow_folded": lambda z: bow_case("o5_bow_folded", "knock folded 35", 0.8 * z), "bow_folded_back": lambda z: bow_case("o5_bow_folded_back", "knock folded 240", 0.8 * z)}
-PART = {"lock": ("bone", "long link", "key", "pin B"), "arm": ("bone", "long link", "key", "pin B"), "bow": ("bow piece", "pin A0", "pin B0", "block of the bow")}
+         "bow_down": lambda z: bow_case("o5_bow_down", "knock down 185", True, 0.8 * z), "bow_folded": lambda z: bow_case("o5_bow_folded", "knock folded 35", True, 0.8 * z), "bow_folded_back": lambda z: bow_case("o5_bow_folded_back", "knock folded 240", False, 0.8 * z),
+         "contact_bow_down": lambda z: bow_contact_case("o5_bow_down", "knock down 185", 0.8 * z)}
+PART = {"contact": ("bow piece", "pin A0", "pin B0", "block of the bow"), "lock": ("bone", "long link", "key", "pin B"), "arm": ("bone", "long link", "key", "pin B"), "bow": ("bow piece",)}
 
 
 def peaks(r, names):
     """The highest places of every body, 2.5 mm apart."""
     q = r.fields()
-    X, vm, body, out = q["nodes"], q["vm"], np.asarray(q["body"]), {}
+    X, vm, body, out = q["nodes"], q["vm"], np.asarray(q["body"]) if "body" in q else np.zeros(len(q["tets"]), int), {}
     for i, n in enumerate(names):
         nd = np.unique(q["tets"][body == i])
         t, far = nd[np.argsort(-vm[nd])[:1500]], []

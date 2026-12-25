@@ -241,6 +241,7 @@ def where(kind, s, pull=0.0):
 
 
 def assemble():
+    import knurl as K
     for s, tag in ((0, "down"), (1, "folded")):
         sc = trimesh.Scene()
         for n, (_, k) in PARTS.items():
@@ -252,6 +253,13 @@ def assemble():
             occ.affineTransform(b, where(k, s).flatten().tolist())
             occ.synchronize()
             gmsh.model.setEntityName(3, b[0][1], n)
+        for sg in (1, -1):                                         # the borders of the knurl as curves beside the wood
+            for z in K.zones(sg > 0):
+                c = np.array(z.simplify(0.05).exterior.coords[:-1])
+                p = [occ.addPoint(*(where("handle", s) @ [*np.insert(I.g(*q), 1, sg * 15.0), 1.0])[:3]) for q in c]
+                e = [occ.addLine(p[i], p[(i + 1) % len(p)]) for i in range(len(p))]
+                occ.addWire(e)
+        occ.synchronize()
         gmsh.write(str(HERE / f"option5_{tag}.step"))
         gmsh.finalize()
         ps = [{"mesh": f"option5_{tag}.glb", "node": n, "material": m, "group": "fixed"} for n, (m, _) in PARTS.items()]
