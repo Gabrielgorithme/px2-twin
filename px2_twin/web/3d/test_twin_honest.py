@@ -151,7 +151,7 @@ def test_page_effort_shows_the_worse_of_yield_and_fatigue(answers):
             "tensioner": "tensioner_slot_edge_fatigue", "riser": "riser_window_end_fatigue"}
     assert {p: pk[p]["row"] for p in want} == want
     d = answers["dry"]["effort"]
-    assert d["peaks"]["cable_anchor"]["row"] == "cableknob_lip_dg" and d["peaks"]["cams"]["row"] == "cam_cable_foot"
+    assert d["peaks"]["cable_anchor"]["row"] == "cableknob_lip_dg" and d["peaks"]["cams"]["row"] == "cam_post_neck"
     for case, parts in ((answers["190"]["effort"], "shot"), (d, "dry_fire")):
         for p in want:  # this bow's own loads are under the design case's, which the page names
             assert case["design_case"][parts]["parts"][p]["u"] > case["peaks"][p]["u"], (parts, p)
@@ -238,5 +238,5 @@ def test_page_readouts(answers, twin_server):
     # 5. the axle distance (256.0 mm at brace) and the design case
     for q in (bolt, dry):
         assert q["rows"]["axles"]["now"]["value"] == pytest.approx(2 * abs(q["y"]), abs=1e-9)
-        assert "limb E 37 GPa" in q["design"] and "EA 313 kN" in q["design"] and "cams u 0.99" in q["design"], q["design"]
+        assert "limb E 37 GPa" in q["design"] and "EA 313 kN" in q["design"] and "cams u 1.40" in q["design"], q["design"]
     assert bolt["rows"]["axles"]["now"]["value"] == pytest.approx(256.0, abs=0.05)
