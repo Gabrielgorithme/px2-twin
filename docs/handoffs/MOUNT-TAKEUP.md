@@ -7,7 +7,8 @@ Status: continue. **Nothing saved in his CAD.** The design has changed: the stra
 - **Loose piece in the slot: dropped.** It stops the sliding, but the face under the foot still peaks at 620 MPa (coarse).
 - **Proposal: a plain Ø10.1 hole at today's knob place; a larger knob takes up a longer cable.** Groove floor Ø15.0 to 17.4 = 0 to 2.8 mm of cable, 2.7 needed (computed). Drawn on a copy, 0 rebuild errors.
 - **The cable's knob eye must be longer:** closed at 22, not 17, or it does not go over the largest knob.
-- **The hole holds in the arm's end (coarse, largest knob, clamp 6.8 and 13.8 kN):** arm at most 261 MPa, u 0.57; knob 358, u 0.78. The whole part with the hole is not solved yet, nor a second density for the knob.
+- **The arm holds with the hole (coarse, arm's end alone, both knob sizes, clamp 6.5 to 13.8 kN):** at most 276 MPa, u 0.60. Pocket and rear corner with the hole are not solved yet.
+- **Mesh still open on two edges.** Each reads over the target on the coarser mesh only, at single nodes: knob bore 488 then 257 (whole knob) with a finer knob; hole's top edge 276, but 414 where the arm was meshed coarser. `hole_small` on Winder settles both.
 
 Check first: `docs/dryfire/parts/README.md` 9 and 10; `docs/strings/knob_size.json`; the string sheet is written for the hole and says it is a proposal.
 
@@ -25,7 +26,9 @@ Check first: `docs/dryfire/parts/README.md` 9 and 10; `docs/strings/knob_size.js
 | Loose piece as high as the arm, 6.3 kN / 0.10: same face | 436 MPa | 391 | 0.95 | simulated, one density, arm's end alone | `tips` tip_flush_lo |
 | **Plain hole, knob Ø17.4 floor**, 6.8 kN / 0.10: arm / knob bore / screw core | 240 / 358 / 504 MPa | 391 / 391 / 1080 | 0.52 / 0.78 / 0.47 | simulated, coarse, arm's end alone | `tips` tip_hole_big_lo_c |
 | Same, 13.8 kN / 0.35 | 261 / 319 / 720 MPa | same | 0.57 / 0.69 / 0.67 | same | `tips` tip_hole_big_hi_c |
-SMALLROWS
+| **Plain hole, knob Ø15.0 floor (today's)**, 6.5 kN / 0.10: arm / knob bore / screw core | 276 / **488** / 504 MPa | 391 / 391 / 1080 | 0.60 / **1.06** / 0.47 | simulated, coarse, arm's end alone | `tips` tip_hole_lo_c |
+| Same, 13.1 kN / 0.35 | 250 / 349 / 700 MPa | same | 0.54 / 0.76 / 0.65 | same | `tips` tip_hole_hi_c |
+| Same as 6.5 kN / 0.10, knob finer, arm coarser: arm (hole's top edge) / knob, anywhere | 414 / 257 MPa | 391 | 0.90 / 0.56 | same | `tips` tip_hole_lo_fine_c |
 | Take-up, floor Ø15.0 / 15.8 / 16.6 / 17.4 | 0 / 0.89 / 1.82 / 2.79 mm | 2.7 needed | - | computed, cord radii assumed | `docs/strings/knob_size.json` |
 | Pull per leg of the eye, smallest / largest knob (old Ø12 knob) | 0.548 / 0.590 (0.591) | 0.591 | - | computed | same |
 | Slack of the eye over the largest rim | 2.5 mm | > 0 | - | computed | same |
@@ -47,7 +50,7 @@ SMALLROWS
 
 ## Next steps
 `PYTHONPATH=.` from the worktree; Python as in CLAUDE.md. **Open question (with Gabriel, through the coordinator): are you okay for changing the slot to a plain hole and swapping the knob for a larger one when the cable is long, so that the knob cannot slide and the mount survives a dry fire?** Picture `docs/cards/MOUNT-TAKEUP_knobs.png`.
-1. If yes: `python -m docs.dryfire.parts.takeup solve hole_big hole_small` on Winder (keys ba174c968a0619a4, 18813fd2e50ce555; about 100 000 nodes, 25 to 30 min each once started), then `sub hole_big` for the second density of pocket and rear corner, and one finer solve for the knob's bore (u 0.78, top edge and mid-height at the cable's far side). `tip_front_hi` is done.
+1. If yes: `python -m docs.dryfire.parts.takeup solve hole_big hole_small` on Winder (keys ba174c968a0619a4, 18813fd2e50ce555; about 100 000 nodes, 25 to 30 min each once started), then `sub hole_big` for the second density of pocket and rear corner. Read the hole's top edge and the knob's bore in both; those two spots need two densities at friction 0.10 as well.
 2. If all spots are at u 0.85 or less: send the coordinator the numbers and wait for its go (the go of 12-25 is withdrawn). Rework `apply.py` (its `HERE` names w3, its `ZIP` the older zip) to call `hole_edit.py`'s `edit_hole`, with CableKnob's `Knob_R` and `Foot_R` as the size (configurations Ø15.0 to 17.4). Copy with the hole: `scratch/mt/hole`; its STEP: `docs/cad/MOUNT-TAKEUP/Tensioner_hole.step`. Backup: `PX2_backup_2026-12-25_MOUNT-TAKEUP_run2.zip`.
 3. Before the assemblies: places of PX2, Load then Preload, before and after, `places.json`, limit 0.001 mm for all but the knobs and screws (0.01). Then the change log with `sketch_quality`, `edit_test`, `patch_audit`, a snapshot, the saved STEP against the solved one, `docs/cad/CLOSER-IN-SIM/latch_places.py --stamp`, `px2_twin.cad_stale.merge_problems` empty, and the `cad_sync` accepts for the coordinator.
 4. Take "Proposed" out of `BUILD_STRINGS.md`. `docs/procurement/SHOPPING_LIST.md` still lists the old M6 knob screw.

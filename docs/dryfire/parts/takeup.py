@@ -48,6 +48,7 @@ TIPS |= {"tip_flush_hi": dict(TIP, end="rear_s", spacer=True, low=0.0), "tip_flu
          "tip_low02_lo": dict(TIP, end="rear_s", spacer=True, low=0.02, delta=0.03, mu=0.1)}      # the piece as high as the arm, or 0.02 lower at top and bottom: it carries the foot too
 HOLES = {"hole_big": dict(DR.BASE, end="hole", delta=0.06, knob_r=10.2, foot_r=9.2), "hole_small": dict(DR.BASE, end="hole", delta=0.06)}      # groove floors D17.4 and D15, 9.2 kN of clamp
 HT = dict(DR.BASE, end="hole", tip=True, root=False, hr=0.0, hm=0.0, h=0.55, hk=1.3)      # the arm's end alone, on this PC: both ends of clamp and friction
+HOLES["tip_hole_lo_fine_c"] = dict(HT, delta=0.03, mu=0.1, h=1.1, hk=0.8)      # second density for the knob's bore
 HOLES |= {"tip_hole_lo_c": dict(HT, delta=0.03, mu=0.1), "tip_hole_hi_c": dict(HT, delta=0.06, mu=0.35), "tip_hole_big_lo_c": dict(HT, delta=0.03, mu=0.1, knob_r=10.2, foot_r=9.2), "tip_hole_big_hi_c": dict(HT, delta=0.06, mu=0.35, knob_r=10.2, foot_r=9.2)}
 CASES |= HOLES
 TIPS |= {k + "_c": dict(v, h=0.9, hk=1.6, coarse=True) for k, v in TIPS.items()}      # coarser, for this PC: the first density
