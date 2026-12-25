@@ -1,5 +1,7 @@
 # DRYFIRE-PARTS: notes behind the handoff
 
+**The shape to draw is section 8's `w13` (14.0 mm tall, DRYFIRE-PARTS-SLIM), once Gabriel says yes to it; `s9` is over his 15 mm stock.**
+
 Per side, `simulated` on `assumed` loads unless said otherwise. Settled dry fire: cable 5050 N (band to 5350), axle 4750 N. 7075 yield 460 MPa, target u 0.85 = 391 MPa.
 
 ## 1. Knob joint: shoulder screw instead of the M6x20 countersunk
@@ -263,3 +265,84 @@ Screw head to cable 3.5 mm (cable drawn at today's height; today 1.55), nut 13.7
 The bolt moves freely, but the fingertip must press from a little lower: to try on a printed part.
 Bolt energy 14.4 J, unchanged, because the cable's stiffness and the limbs are not touched (`strands.json`).
 The screw head stands 7 mm above the knob, whose top is 3 mm higher than today: **this, the bigger nose and the deeper wing show at arm's length, so Gabriel sees them before they go in his CAD** (`docs/cards/DRYFIRE-PARTS_new.png`).
+
+## 8. The slim shape, inside 15 mm stock (DRYFIRE-PARTS-SLIM, shape `w13`, replaces `s9`)
+Gabriel, 12-25, on the picture of `s9` (16.6 mm tall): "Slimmer shape and make sure it fits within 15mm stock". Heights are z of frame B; the plate's top is z 23.
+
+**What made it possible: the arm is raised as well as lowered.** The bending comes from the cable pulling above the arm's middle, so metal added on top counts twice: thicker arm and shorter lever.
+
+| Way (hand estimate, slot edge against `s9`, bending share = lever / thickness²) | Height | Slot | Finger room | Verdict |
+|---|---|---|---|---|
+| `s9` cut to 14.5: arm z 8.5 to 18, cable z 21 | 14.5 | x 1.31, about u 1.0 | 2.0 mm | too weak |
+| **Arm z 8.5 to 19, cable kept at z 21** | 14.5 | x 1.0 | 2.0 | **chosen**; the knob's groove is then 2 mm above its foot, not 3 |
+| Arm to z 20, cable at z 22 or 23 | 14.5 | x 0.9 to 1.0 | 2.0 | rear corner 431 to 539 MPa (`q2c22`, `q2c23`): out |
+| Knob sunk in the arm | 14.5 | loses the thickness at the slot | 2.0 | the pocket takes nearly the whole nose: out |
+
+Linear post model at 5050 N (`root.json`, one density unless `:m`): only the nose feels the new height.
+
+| Case | Rear corner | Middle pocket | Wing's front edge at the root |
+|---|---|---|---|
+| `s9`'s shape (`y5h:m`) | 318 MPa | 335 | 270 |
+| arm z 8.5 to 18, cable z 21 (`q0c21`) | 318 | 381 (coarse) | 336 |
+| arm z 8.5 to 19, cable z 21 (`q1c21:m`) | 320 | 333 | 250 |
+| same, cable z 22 (`q1c22`) | 414 | 461 (coarse) | 266 |
+| **arm z 9.0 to 19, nose R14 (`q3:m`)** | 317 | 334 | 244 |
+
+Then, with contact:
+- **Knob.** With the groove 2 mm above the foot the 0.5 mm lip under it opens: 520 MPa (`u1`, over yield). The lip does nothing, since the arm lies 0.5 mm under the cable, so it is cut back 1 mm all round.
+- **Load on that knob.** The rope now presses on an equal height above and below its middle. Two earlier solves are not used: the first `w10` pressed on the uneven groove and lifted the knob with 3250 N
+  (deleted), and `w11` leaned 81 N downwards, which alone put about 45 MPa on the rear corner (kept in `tens.json`, do not quote). From `w12` on the groove's face ends where the load ends; what is left is 30 N or less.
+- **Large washer Ø24 x 2 under the nut** in place of Ø16: the slot's lower rim, 395 MPa in `w11`, drops out of the highest spots (`w12`: 260 at most on the clamped faces; the load was also levelled between the two).
+- `w12` (14.5 mm tall, nose R15, knob Ø20) then read 354 MPa at worst, so there was room to go slimmer: **`w13`, 14.0 mm tall, nose R14, knob Ø18.**
+
+**`w13`, whole part with contact, rope load** (`simulated` on `assumed` loads; the reactions read 5063, 5057 and 5364 N along the cable; stresses as solved, MPa, `tens.json`):
+
+| Spot | `w13`, 5050 N (92 000 nodes) | `w13_fine`, 5050 N (121 000) | u, higher one | `w13_5350`, 5350 N | u |
+|---|---|---|---|---|---|
+| Slot edge | 362 | 361 | **0.79** | 386 | **0.84** |
+| Middle pocket's corner, R0.75 | 359 | 335 | 0.78 | 381 | 0.83 |
+| Rear corner, top edge | 347 | 312 | 0.75 | 368 | 0.80 |
+| Wing's front edge at the root | 323 | 316 | 0.70 | 343 | 0.75 |
+| Faces under the knob and the washer, slot's lower rim | 289 | 288 | 0.63 | 309 | 0.67 |
+| Knob, foot's outer edge (squeezed) | 327 | 363 | 0.79 | 325 | 0.71 |
+| Knob, groove / bore | 275 / 208 | 246 / 283 | 0.60 / 0.62 | 291 / 222 | 0.63 |
+| Screw, shoulder / thread core, of 1080 | 352 / 396 | 362 / 387 | 0.33 / 0.37 | 364 / 419 | 0.39 |
+
+- Slot edge and front edge agree within 3 %. **The pocket and the rear corner differ by 7 and 11 % between the meshes**, more than the 5 % asked. The likely cause is the load, not the mesh size: the coarse solve leans 30 N down, the fine one 16 N up,
+  and the linear model, two sizes on the same places in `s9`, agrees within 1 %. The higher reading is used.
+- The knob's foot edge is a contact edge in pure compression (principal stresses -447, -212, -29 MPa), sharp in the model, at one node, and still climbs with the mesh: break it 0.3 on the part. The bore's 283 is the same kind of spot.
+- Not solved: the fine mesh at 5350 N, and the other places in the take-up slot. Shot by shot (1520 N) the slot edge scales to 109 MPa of 338, u 0.32 (scaled, not solved).
+
+### Dimensions of `w13`, for DRYFIRE-PARTS-CAD
+What is not listed is as in section 3 (slot 5.05 half width, 0.5 x 45 deg at both ends of the slot, rear corner R8 / 1.0 and the metal under it, R4 root round, R0.75 in the middle pocket, no 1.6 mm hole, no 45 deg edge round the top).
+
+| Where | Today | `s9` | Slim |
+|---|---|---|---|
+| **Whole height** | 12.6 | 16.6 | **14.0** |
+| Arm's top, below the plate's top | 5.0 | 5.0 | **4.0** |
+| Arm's thickness | 7.6 | 11.6 | **10.0** |
+| Arm's underside, down by | 0 | 4.0 | **1.4** |
+| Pocket over the SafetyBolt | none | 0.6 deep | **none** |
+| Nose radius about the slot's front centre (Sketch10 D2) | 10 | 15 | **14** |
+| Outline round about the slot's bend | 10 | 12 | **11** |
+| Round where the nose meets today's front edge | none | R5 | **R8** |
+| Knob, diameter x height | 15 x 4 | 20 x 7 | **18 x 5** |
+| Knob below the groove | 15 | 20 | **Ø16** |
+| Groove's middle above the knob's foot | 2 | 3 | **2** |
+| Knob's bore, its foot round, its top edge | - | 10.05, R1, 0.5 x 45 deg | same |
+| Screw | M6x20 countersunk | ISO 7379 Ø10 x 16, M8 | **ISO 7379 Ø10 x 12, M8, 12.9** |
+| Washer / nut | M6 | M8 Ø16 | **M8 Ø24 x 2, 300 HV (ISO 7093-1)** / M8 |
+| Screw head's top above the arm | 4.5 | 14 | **12** |
+| Mass, mount / knob | 59.9 / 0.9 g | 87.4 / 4.0 | **74.7 / 1.8** |
+| Each cable longer than today by (hand, pi/2 x radius) | 0 | 3.9 mm | **2.4 mm** |
+
+`Tensioner_slim.step`, `CableKnob_slim.step`, `export_slim.json`. Tools as in section 3; the arm's top and underside are flat faces, nothing new to cut. 15 mm stock leaves 1.0 mm for facing both sides.
+Stack: knob 5 + arm 10 = 15 > 12, so the nut clamps before the shoulder bottoms. The thread's end stands 1.5 mm below the nut.
+Parts: the Ø10 x 12, M8, 12.9 screw is a catalogue size ([RS](https://int.rsdelivers.com/product/rs-pro/rs-pro-m8x-12-mm-shoulder-bolt/1247267), 32 mm overall = 12 + 13 + head 7; stock not shown); some ranges start at 16. The 300 HV washer: [Würth](https://eshop.wuerth.de/Flat-washer-with-large-external-diameter-ISO-7093-1-steel-300-HV-zinc-flake-silver-ZFSH-WSH-ISO7093-1-300HV-ZFSH-8/515006048.sku/en/US/EUR/). Seen in search results, nothing bought, price not read.
+The washer reads 453 MPa where the nut's edge starts (`w13`; the model's nut is a Ø11.7 cylinder, narrower than a real one), hence 300 HV and not a soft one.
+
+### Room (`clear_slim.json`, `clear_nose_slim.json`, `overlap.py`)
+- **Safety button to the arm 2.5 mm** (today 3.9, `s9` 0.5); from the button's middle up to the arm 4.5 mm (5.9, 1.9). The underside is one flat face, so it is the same at Safe, Fire and over-push.
+- Over the cycle: sear 1.27 mm (`s9` 1.21), 5x33 dowel 3.9 (2.33), moving cables 0.79 with the cable drawn at today's height; it is 1 mm higher at the knob, so the real gap is larger. Under the cable at the knob 0.5 mm, as today.
+- At rest: OutPlateV2 0.27, MidPlate2 0.3, handle 0.02 (its seat). Screw head to cable 2.5 (today 1.55), washer to SafetyBolt 9.4 at the slot's far end. The washer overhangs the nose by up to 2.5 mm if the slot is ever used to its far end.
+- `inside_corners`: along the cutter's axis the same list as `s9`, nothing sharp, nothing small. Bolt energy unchanged, 14.4 J.

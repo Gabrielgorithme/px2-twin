@@ -38,7 +38,7 @@ def band(R, foot_r):
 
 def joint(gmsh, zt, zb, delta, knob_r=7.5, bore=4.05, kc=0.0, ls=12.0, zg=20.0, m8=False, kr=0.0, zs=18.0, foot_r=0.0, wash=()):
     """Knob and screw. zt: knob's top face, zb: wing's underside. m8: the next size of shoulder screw. kr: round at the bore's lower end, in place of kc there. zs: the wing's top, the knob's seat.
-    foot_r: knob's radius below the groove, when smaller than knob_r: no thin lip under the cable; the groove is then cut in two
+    foot_r: knob's radius below the groove, when smaller than knob_r: no thin lip under the cable; the groove is then cut in
     bands, so that the rope's pressure stops on an edge of the mesh. wash: washer's radius and thickness, in place of 8 (6 for M6) x 1.5."""
     RS, RC, DK, K_HEAD = M8.values() if m8 else SCREW
     occ = gmsh.model.occ
