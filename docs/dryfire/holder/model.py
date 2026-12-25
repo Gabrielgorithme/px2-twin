@@ -17,6 +17,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -83,7 +84,7 @@ def case(gaps, mu, axial, rear, h=1.0, hw=None, hb=None, only=False, geometry=No
     sizes += [f"{hb}+0.3*Max(0,Sqrt((x-({a}))^2+(y-({b}))^2+(z-({c}))^2)-{r})" for a, b, c, r in
               ((-56.66, 1.46, 7.2, 1.0), (-56.84, 4.0, 6.61, 1.0), (-57.3, 2.6, 6.2, 1.4), (-58.5, -1.75, 5.0, 0.6), *behind)]
     if only:
-        sizes = sizes[:3] + [f"{hb}+0.45*Max(0,Sqrt((x-({a}))^2+(y-({b}))^2+(z-({c}))^2)-{r})" for a, b, c, r in ((-56.66, 1.46, 7.0, 0.5), (-58.3, 6.95, 0.7, 0.7))]
+        sizes = sizes[:3] + [f"{hb}+0.45*Max(0,Sqrt((x-({a}))^2+(y-({b}))^2+(z-({c}))^2)-{r})" for a, b, c, r in ((-56.66, 1.46, 7.0, 0.5), (-58.3, 6.95, 0.7, 0.7 if hb > 0.2 else 0.45))]
     sizes += [f"{0.75 * h}+0.4*Max(0,Max(Abs(y-4)-0.4,Max(z-6.8,x+28)))"]
     face = {"plane": ["y", JOINT], "tol": 0.01}
     con = [fe.contact({**face, "body": 0, "normal": [0, -1, 0]}, {**face, "body": 1, "normal": [0, 1, 0]}, mu, K),
@@ -178,10 +179,14 @@ def deck(text, mesh, alpha, n_contacts, steps):
     return out
 
 
-def solve(c, mu, alpha, mats=None, steps=(1.0, 0.02, 1.0), timeout=5400, first_inc=0.5):
-    """Mesh, write, run on Winder, cache under a hash of the deck. Returns (folder, mesh)."""
+BALLS = [{"at": [-56.66, 1.46, 7.1], "r": 0.15, "h": 0.2}, {"at": [-58.45, 6.87, 0.4], "r": 0.3, "h": 0.21}]        # mesh s2
+
+
+def solve(c, mu, alpha, mats=None, steps=(1.0, 0.02, 1.0), timeout=5400, first_inc=0.5, balls=()):
+    """balls: local sizes. Without them gmsh never goes below a tenth of the general size (0.40 mm on meshes c and s, 0.36 on a).
+    Mesh, write, run on Winder, cache under a hash of the deck. Returns (folder, mesh)."""
     c = normalise({**c, "material": mats or [AL6061, AL7075] + [STEEL] * 9, "first_inc": first_inc})
-    mesh, _ = build_mesh(c, c["h"], [])
+    mesh, _ = build_mesh(c, c["h"], balls)
     order(mesh)
     print(c['name'], len(mesh.nodes), 'nodes, straightened', straighten(mesh), flush=True)
     tmp = ROOT / "scratch" / "holder"
@@ -199,6 +204,12 @@ def solve(c, mu, alpha, mats=None, steps=(1.0, 0.02, 1.0), timeout=5400, first_i
         q = ccx.run_ccx(inp, "winder", timeout, hint=dict(n_nodes=len(mesh.nodes), nonlinear=True))
         (d / "done.json").write_text(json.dumps(q), encoding="utf-8", newline="\n")
     return d, inp, mesh
+
+
+def saved(folder, name):
+    d = settings()["cache"] / folder
+    z = np.load(d / "mesh.npz")
+    return d, d / f"{name}.inp", SimpleNamespace(nodes=z["nodes"], tets=z["tets"], body=z["body"])
 
 
 if __name__ == "__main__":

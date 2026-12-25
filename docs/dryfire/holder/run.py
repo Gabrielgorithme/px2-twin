@@ -1,7 +1,8 @@
 """HOLDER-SLIP: the runs and what is read from them. Whole holder, whole screws.
 
     python -m docs.dryfire.holder.run <load>:<gap>:<mu>:<mesh>[:<variant>] ...     -> results.json
-load dry | shot; gap all | front | rear | centred (model.GAPS); mesh c (coarse: forces and movement only) | s | a | b (stresses)
+    python -m docs.dryfire.holder.run <case>@<folder in fe_cache>     reads a solve that finished after its session ended
+load dry | shot; gap all | front | rear | centred (model.GAPS); mesh c (coarse: forces and movement only) | s and s2 (two sizes at the judged corners) | a | b (stresses)
 """
 from __future__ import annotations
 
@@ -17,7 +18,7 @@ from tools.fe import ccx
 
 OUT = M.HERE / "results.json"
 LOADS = {"dry": "dry_5050", "shot": "shot_154gr_E40"}
-MESH = {"c": dict(h=3.0), "s": dict(h=3.0, hb=0.26, only=True), "a": dict(h=2.0, hw=0.45, hb=0.30), "b": dict(h=2.0, hw=0.45, hb=0.17)}
+MESH = {"c": dict(h=3.0), "s": dict(h=3.0, hb=0.26, only=True), "s2": dict(h=3.0, hb=0.26, only=True), "a": dict(h=2.0, hw=0.45, hb=0.30), "b": dict(h=2.0, hw=0.45, hb=0.17)}
 NAMES = ("preload", "fire", "after", "fire 2")
 AS, DS = 8.78, 3.344                                                    # M4: stress area, its diameter (mm)
 SY_BOLT = {"12.9": 1100.0, "8.8": 640.0}
@@ -93,6 +94,7 @@ def read(d, inp, mesh, gaps):
 
 def main():
     for a in sys.argv[1:]:
+        a, tail = (a.split("@")[0], a) if "@" in a else (a, "")
         q = a.split(":")
         lc = M.FT.holder_load(LOADS[q[0]])
         gaps = M.GAPS[q[1]]
@@ -104,13 +106,16 @@ def main():
         c = M.case(gaps, float(q[2]), lc["axial_N"], lc["rear_N"], name="HS_" + a.replace(":", "_").replace(".", ""), **kw)
         if mod:
             c = mod["apply"](c, gaps, float(q[2]))
-        d, inp, mesh = M.solve(c, float(q[2]), 0.004, mats=mod.get("mats"), steps=(1.0, 0.02))
+        if "@" in tail:                                                  # read a finished folder (the mesher is not repeatable, so a rerun would solve again)
+            d, inp, mesh = M.saved(tail.split("@")[1], c["name"])
+        else:
+            d, inp, mesh = M.solve(c, float(q[2]), 0.004, mats=mod.get("mats"), balls=list(M.BALLS) if q[3] == "s2" else [], steps=(1.0,) if mod or q[3] == "s2" else (1.0, 0.02))        # those: no unloading step
         r = read(d, inp, mesh, gaps)
         out = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
         out[a] = r
         OUT.write_text(json.dumps(out, indent=1, default=lambda v: float(f"{float(v):.5g}")) + "\n", encoding="utf-8", newline="\n")
         f = r["steps"]["fire"]
-        print("DONE", a, r["nodes"], r["solve"], "friction", round(f["joint_friction_N"]), "move", f["move_mm"], r["steps"]["after"]["move_mm"], "yield", f["yielded_mm3"], flush=True)
+        print("DONE", a, r["nodes"], r["solve"], "friction", round(f["joint_friction_N"]), "move", f["move_mm"], r["steps"].get("after", {}).get("move_mm"), "yield", f["yielded_mm3"], flush=True)
         for n, v in f["screws"].items():
             print("  ", n, {k: round(float(x), 2) for k, x in v.items()}, flush=True)
         for n, v in f["spots"].items():
