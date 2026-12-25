@@ -1,7 +1,7 @@
 # CLOSER-IN-SIM: one closer, the drawn one, everywhere; the latch margin is 0.45 mm in all four places
 
-## Result (session 1, 2026-12-25)
-Status: ready.
+## Result (session 2, 2026-12-25)
+Status: ready. Main merged (PULL-CHECK-ALIGN); the latch sim is now 2.8.0. The only conflict was the version line.
 - **One closer.** `latch_contact` now takes the closer pin, its bushing and the midarm from the CAD export `latch_2026-12-25`
   (`cad_contact.closer_parts`, written into `p2_pick_latch_spec.json`). Its own pin was 0.49 mm off, with an old bushing.
 - **One margin: 0.45 mm** (misses at 0.475) in the sim, Play and the check list. Play said 0.20 before. The timeline is drawn from the same sim.
@@ -9,7 +9,9 @@ Status: ready.
   the nut rests on the midarm and the overlap is reported at the bushing.
 - **No clash** of nut with closer or midarm in 241 timeline samples and 642 Play poses: at most 0.003 mm, the solver's contact tolerance.
 - Pull, latched pose, sear break and every other check of the build: unchanged. The frozen and 11-29 presets keep their old closer.
-- **Not run after my edits:** `tests/test_latch_margin.py` (one new test in it), `test_sim.py`, `test_line_endings.py`. My pytest budget ran out.
+- **Main's new lightest-pull check is unchanged** by the drawn closer: 14.2 N, WARN (10 N minimum, 15 N target).
+- **Not finished: `test_toy_accuracy.py::test_play_accuracy`** (Play against the timeline, browser). It was still baking its table after
+  about 15 min, when my pytest allowance ended, so I stopped it. The merge suite is its first full run with this closer.
 
 Auditor first: `closer_parts`, the midarm block in `sim.py` `relax`, and the test edits below.
 
@@ -29,6 +31,7 @@ All simulated, rigid outlines from the CAD export. Nothing is measured on hardwa
 | 2D flag "string held by the nut" | 1.725 mm | 1.15 mm | - | nut more closed at the stop | same |
 | Catch on the way back / trigger-held limit | 2.30 mm / 6.19 deg | same | - | - | same |
 | Pull / sear break / latched nut | 17.0 N / 3.71 deg / -1.67 deg | same | 15-45 N | - | build |
+| Lightest pull (331 N, mu 0.05, r 38 mm), `p2_sized` and `p2_pick` | 14.2 N | 14.2 N | 10 N minimum, 15 N target | - | `_pull_min_check`, by script |
 | String squeezed when the nut starts at 27 deg or less | 2.33 mm | 2.36 mm | 0 from 28 deg | drawn bushing, midarm | `docs/trigger_hw/nut_start.json` |
 
 | Bushing proud by (probe by script) | Nut at the stop | Gap to the midarm | Overlap, bushing into nut |
@@ -53,10 +56,14 @@ All simulated, rigid outlines from the CAD export. Nothing is measured on hardwa
   0.08 mm shift is caught), and no clash in any frame of the sim's cycle. All three passed. Of the older tests there, only the outline
   and export-parts ones were run; they passed.
 - `test_toy_latch_pack.py`: only the new one-margin test failed, on a wrong path in the test; fixed, then passed alone.
-- `test_latch_margin.py` was never run after the edits, including the new `test_the_midarm_stops_the_nut`. The probe table above covers the same
-  situation, solved by script after the last change to the solver.
-- Browser tests of Play, `test_twin_consistency.py` and the other suites that read the build: not run.
-- Pytest used 22 min against the 15 allowed: the run of the Play pack tests also baked its table.
+- After the merge: `test_latch_margin.py -m "not slow"` 5 passed (with the new `test_the_midarm_stops_the_nut`); in `test_sim.py`, the frozen
+  baseline test and `test_pull_minimum_at_the_judged_case` passed. The second checks main's shortcut pull against a full run, midarm included.
+- After the merge, not run: the slow margin test, the rest of `test_sim.py` and `test_cad_contact.py`. The stored studies were not solved again:
+  the merge changes no contact code, and the test that they belong to today's latch passes.
+- `test_play_accuracy` was stopped unfinished (Result). If it fails on a size listed in `docs/handoffs/TOY-ACC.md`, compare first with the
+  drawn closer: main measured those sizes on the old one.
+- Other browser tests of Play, `test_twin_consistency.py` and the other suites that read the build: not run.
+- Session 1: pytest used 22 min against the 15 allowed: the run of the Play pack tests also baked its table.
 - `cad_stale.merge_problems` on this branch: empty.
 - The bushing's circle is the export's faceted one, up to about 0.02 mm inside the true round.
 
