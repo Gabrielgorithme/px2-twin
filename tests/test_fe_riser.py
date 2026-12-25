@@ -192,8 +192,21 @@ def test_manifest_and_exported_fields_v11():
     cases = {c["fe_key"]: c for c in _cases().values()}
     import sys
     sys.path.insert(0, str(REPO))
-    from tools.fe.twin import _safe, mesh_set_info
+    from tools.fe.twin import _safe, manifest_entries, mesh_set_info
     ms = mesh_set_info()
+    # FIELDS-TODAY 12-25: the rear holders were re-solved on the holder of 12-23; their entries here are retired, and the ones
+    # that replace them pass the same checks against their own results
+    today = _j(FIELDS / "manifest.d" / "FIELDS-TODAY.json")
+    gone = {(q["part"], q["load_case"]) for q in today["supersedes"]} & mine
+    assert gone == {(f"RearLimbHolder#{i}", s) for i in (1, 2) for s in ("latched_E40", "shot_154gr_E40", "dry_fire_EA300_E40")}
+    new = [e for e in today["entries"] if e["part"].startswith("RearLimbHolder")]
+    ents = [e for e in ents if (e["part"], e["load_case"]) not in gone] + new
+    assert len(new) == 6 and all(e in manifest_entries() for e in ents)
+    held = {c["key"]: c for c in _j(REPO / "docs" / "fe" / "fields_today" / "results.json")["holder"].values()}
+    for e in new:
+        c = held[e["fe_key"]]
+        assert c["converged"] is True and abs(c["change_pct"]) <= 5.0 and c["eq_ok"] and 0.0 < c["u"] < 1.0, e["part"]
+    cases.update(held)
     for e in ents:
         assert e["fe_key"] in cases, e["part"]
         assert e["case_group"] in ("latched", "shot_peak", "dry_fire")

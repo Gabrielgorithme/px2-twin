@@ -17,9 +17,10 @@ FE_FIELDS_DIR = REPO / "data" / "fe_fields"
 NUT_STEP_SHA256 = "26183262b974b765f7555e08bdeffcbc21c23fff48278a43d63b650b4b55c45b"
 EXPECTED_TRIG_PARTS = (
     ("NutV2#1", "L2_latched_600N_mu030_D2", 1000.0, False, "none"),
-    ("Sear#1", "L2_latched_600N_mu030_4140", 460.0, True, "linear"),   # 7075-T6 at 600 N (FE-SEAR-1219; id kept, manifest says 7075-T6)
+    # FIELDS-TODAY 12-25: sear and left trigger on the shapes of 12-24 (were L2_latched_600N_mu030_4140 and ..._saved_1222)
+    ("Sear#1", "latched_600N_mu030_saved_1224", 460.0, True, "linear"),   # 7075-T6 at 600 N
     # TRIGGER-FIELD 12-23: solves of the shapes saved 12-21/12-22 (were L2_latched_600N_mu030_7075 x2 and ..._O1_D2)
-    ("TriggerLeft#1", "latched_600N_mu030_saved_1222", 460.0, True, "linear"),
+    ("TriggerLeft#1", "latched_600N_mu030_saved_1224", 460.0, True, "linear"),
     ("TriggerRight#1", "latched_600N_mu030_saved_1222", 460.0, True, "linear"),
     ("TriggerReleaseBlock#1", "latched_600N_mu030_saved_1222", 460.0, True, "linear"),  # 7075-T6 (Gabriel 12-11, TWIN-FIX4)
 )
@@ -210,9 +211,13 @@ def test_fe_fields_manifest_and_exported_v11():
         if part in ("NutV2#1", "TriggerLeft#1", "TriggerRight#1"):
             assert meta["not_converged"], f"{part} should register sharp corner regions under not_converged"
         if part == "Sear#1":
-            # SEAR-EDGE rounded all 28 layer steps R0.75; its stage C (79b21b56) converges at every one of FE-SEAR-1219's
-            # 22 spots (largest change 1.20 %), so the field registers none and its peak is a converged one
-            assert not meta["not_converged"] and ent["fe_key"] == "79b21b56fb5a4a75", part
+            # SEAR-EDGE rounded all 28 layer steps R0.75: every one of FE-SEAR-1219's 22 spots converges, so the field registers
+            # none and its peak is a converged one. FIELDS-TODAY: the same check on today's sear, read from its results
+            st = _load_json(REPO / "docs" / "fe" / "fields_today" / "results.json")["sear"]
+            assert not meta["not_converged"] and ent["fe_key"] == st["B"]["key"], part
+            assert len(st["B"]["spots"]) == 22
+            for b, q in zip(st["A"]["spots"], st["B"]["spots"]):      # h 0.2 -> 0.1 over 200 MPa; one density below
+                assert abs(q["vm_MPa"] / b["vm_MPa"] - 1) < 0.05, q
         for nc in meta["not_converged"]:
             assert nc["radius_mm"] > 0.0 and nc["vertices"], f"{part}: not_converged region resolves to no twin vertex"
         c = meta["check"]
