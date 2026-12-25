@@ -47,6 +47,7 @@ class BuildChain(Chain):
     def __init__(self, build: str, E_GPa: float, guide: gr.RealGuide):
         from px2_twin.core.cad_import import load_snapshot
         from px2_twin.sims.draw_force.sim import SIM as DRAW
+        from px2_twin.sims.draw_force.stretch import stored_J
         from px2_twin.sims.shot_dynamics.sim import family_setup
         from px2_twin.twin import build as B
 
@@ -58,7 +59,7 @@ class BuildChain(Chain):
         nut = B.string_seats(d)["nut"]
         df, probes = DRAW.solve_at_string_x(design, cad, [self.x_l], kink_y=nut.kink_y_B, length_kink_y=lky,
                                             cam_polylines=polys, kink_r=nut.kink_r_mm)
-        self.E_shot = float(probes[0].U_J) - float(df.brace.U_J)
+        self.E_shot = stored_J(df, probes[0]) - stored_J(df, df.brace)  # limbs, and strings when they stretch
         nky, nkr = B.nock_kink(d)
         self.family = family_setup(design, cad, nky, lky, B.cam_mass_overrides(d, design, cad), polys, nock_kink_r=nkr)
         self.ea = float(B._v(d, "ea_kN")) * 1e3
