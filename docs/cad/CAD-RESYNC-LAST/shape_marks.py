@@ -1,4 +1,4 @@
-"""CAD-RESYNC-LAST: field_shapes.json on mesh set px2_2026-12-25. The cam rows are confirmed (solved on the saved shape); every field
+"""CAD-RESYNC-LAST: field_shapes.json on mesh set px2_2026-12-25. The cam and limb-clamp rows are confirmed (solved on the saved shapes); every field
 whose part changed since its solve gets the page's quiet "older shape" marker, with what changed. The effort rows, not these
 pictures, carry the renewed numbers.
 
@@ -12,8 +12,6 @@ from tools.fe import field_shape as F  # noqa: E402
 
 SET = "px2_2026-12-25"
 WHY = {
-    "LimbClamp": ("bore end chamfer and slot 0.1 mm further from the axle (DRYFIRE-GAINS, 12-23); renewed values in the Effort rows", "next clamp solve"),
-    "MirrorLimbClamp": ("bore end chamfer and slot 0.1 mm further from the axle (DRYFIRE-GAINS, 12-23); renewed values in the Effort rows", "next clamp solve"),
     "CableKnob": ("thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows", "CAD-RESYNC-MOUNT"),
     "RearLimbHolder": ("inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)", "next holder solve"),
     "Sear": ("nose corner R1.5 and axle lugs R2.2 since 12-24 (SEAR-ROUNDS-CAD); renewed values in the Effort rows", "next latched sear solve"),
@@ -25,6 +23,9 @@ if __name__ == "__main__":
     got, shown, new = F.rows(), {}, []
     for e, part in F.targets():
         name = part.split("#")[0].replace("_Lower", "").replace("Clamp1", "Clamp")
+        if "LimbClamp" in name:
+            new.append(F.make_row(e, part, mesh_set=SET, note="solved on DRYFIRE-GAINS' clamp (s31), the saved part's shape (clamp_fields.py)"))
+            continue
         if name in ("LeftCam", "MirrorLeftCam"):
             new.append(F.make_row(e, part, mesh_set=SET, note="solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"))
             continue

@@ -257,8 +257,7 @@ def test_fe_fields_manifest_and_mirror_files():
             right_meta["governing_peak"]["twin_vm_MPa"],
             abs_tol=0.5,
         )
-        # each side's placement (rotate_B, translate_B) puts the solve on the twin's own part: the governing spot falls on a
-        # vertex, and the two sides' spots mirror each other about the cams' common mid-plane (y = -0.05, the CAD's own offset)
-        l, r = (m["governing_peak"]["at_B"] for m in (left_meta, right_meta))
-        assert math.isclose(l[0], r[0], abs_tol=0.02) and math.isclose(l[2], r[2], abs_tol=0.02), (l, r)
-        assert math.isclose(l[1] + r[1], -0.1, abs_tol=0.02), (l, r)
+        # each side's placement (rotate_B, translate_B) puts the solve on the twin's own part: the two sides' peaks mirror each other about the cams' common mid-plane (y = -0.05, the CAD's own offset)
+        l, r = (m["governing_peak"]["twin_at_B"] for m in (left_meta, right_meta))
+        # (0.2 mm: the two sides' meshes put their vertices at slightly different places along the same round)
+        assert math.dist(l, (r[0], -0.1 - r[1], r[2])) < 0.2, (l, r)

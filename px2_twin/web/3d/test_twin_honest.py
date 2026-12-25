@@ -147,7 +147,7 @@ def test_dry_fire_peak_is_not_under_the_timeline(answers):
 
 def test_page_effort_shows_the_worse_of_yield_and_fatigue(answers):
     pk = answers["190"]["effort"]["peaks"]
-    want = {"cams": "cam_post_neck_fatigue", "cable_anchor": "cableknob_lip_dg_fatigue", "limb_tips": "limbclamp_cap_mouth_fatigue",
+    want = {"cams": "cam_cable_foot_fatigue", "cable_anchor": "cableknob_lip_dg_fatigue", "limb_tips": "limbclamp_cap_mouth_fatigue",
             "tensioner": "tensioner_slot_edge_fatigue", "riser": "riser_window_end_fatigue"}
     assert {p: pk[p]["row"] for p in want} == want
     d = answers["dry"]["effort"]

@@ -60,7 +60,7 @@ def main():
                    "note": "linear elastic LeftCam (7075-T6); scales with Ts_N; ratio_check watches Tp/Ts drift"}
         else:
             sc["note"] = ("elastic solve, shown at its own load: over 460 MPa it says the spot yields, not how high the stress goes. The string post's "
-                          "neck peaks earlier, at string 2630 N (642 MPa elastic, u 1.40): row cam_cf1_post_neck, not in this picture")
+                          "neck peaks earlier, at string 2630 N (642 MPa elastic, u 1.40): row cam_post_neck, not in this picture")
         entries.append({"part": "LeftCam#1", "mirror_parts": [{"part": "MirrorLeftCam#1", "mirror_y": True, **right}], "fe_key": key, "body": 0,
                         "load_case": name, "case_group": group,
                         "load": f"{src}: Tp {tp:.0f} N on the string groove and post, Ts {ts:.0f} N on the cable groove and boss; frictionless pin in the bore",

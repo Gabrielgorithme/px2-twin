@@ -22,13 +22,13 @@
  },
  "dtype": "float16 little-endian, one per vertex",
  "scales_linearly": false,
- "scaling_note": "elastic solve, shown at its own load: over 460 MPa it says the spot yields, not how high the stress goes. The string post's neck peaks earlier, at string 2630 N (642 MPa elastic, u 1.40): row cam_cf1_post_neck, not in this picture",
+ "scaling_note": "elastic solve, shown at its own load: over 460 MPa it says the spot yields, not how high the stress goes. The string post's neck peaks earlier, at string 2630 N (642 MPa elastic, u 1.40): row cam_post_neck, not in this picture",
  "scaling": {
   "mode": "none",
   "channel": "Ts_N",
   "ref_load_N": 5050.0,
   "ref_source": "simulated (DRYFIRE-SETTLE, the instant the cable peaks)",
-  "note": "elastic solve, shown at its own load: over 460 MPa it says the spot yields, not how high the stress goes. The string post's neck peaks earlier, at string 2630 N (642 MPa elastic, u 1.40): row cam_cf1_post_neck, not in this picture"
+  "note": "elastic solve, shown at its own load: over 460 MPa it says the spot yields, not how high the stress goes. The string post's neck peaks earlier, at string 2630 N (642 MPa elastic, u 1.40): row cam_post_neck, not in this picture"
  },
  "not_converged": [],
  "tensor_order": [

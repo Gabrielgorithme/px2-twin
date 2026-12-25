@@ -62,7 +62,8 @@ def test_point_results_carry_the_shot_maxima():
     (pt,) = e["points"]
     assert {k: v["value"] for k, v in pt["loads"].items()} == {"Tp_N": 679.0, "Ts_N": 1310.9, "axle_N": 1702.0,
                                                               "clamp_N": 1407.1}
-    assert e["governing"]["part"] == "cams" and e["peaks"]["cams"]["at"]["kind"] == "point_result"
+    # the needle bearing leads since CAD-RESYNC-LAST (u 0.87); the cams did, u 1.0 on the old window corner
+    assert e["governing"]["part"] == "cam_bearing" and e["peaks"]["cams"]["at"]["kind"] == "point_result"
     ref = next(r for r in pt["rows"] if r["id"] == "cam_post_root_r025")
     assert round(ref["stress"]) == 378  # AS-SIZE table 2, 154 gr, R0.25 (a reference row: shown, never colours)
 

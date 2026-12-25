@@ -39,7 +39,8 @@ def test_the_drawn_closer_is_the_cads(design):
     assert math.dist(c["pin_C"], design.carriage.closer_rod_C) < 0.01
     assert design.carriage.zR + c["pin_C"][1] == pytest.approx(17.0, abs=0.01)
     x0, z0, x1, z1 = c["bush_C"].bounds
-    assert x1 - x0 > z1 - z0          # long side along the slot
+    # its flange is a plain round of 5.1 mm since CLOSER-CLEAR-CAD (12-24); it was longer along the slot, with a square corner
+    assert x1 - x0 == pytest.approx(5.1, abs=0.05) and z1 - z0 == pytest.approx(5.1, abs=0.05)
     p = _build_latch_cfg(design, load_snapshot())["slider"]["pins"][2]["p"]
     assert math.dist((-p[0], p[1]), c["pin_C"]) == pytest.approx(0.49, abs=0.01)
 

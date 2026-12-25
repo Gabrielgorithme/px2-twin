@@ -841,52 +841,38 @@
   },
   {
    "part": "LimbClamp#1",
-   "load_case": "shot_peak_154gr_E40_c_assembly",
-   "fe_key": "7d844d7b306c3121",
+   "load_case": "shot_190gr_E37_axle2020",
+   "fe_key": "fd45c2e34c25c8b8",
    "source": {
-    "step": "docs/fe/inputs/LimbClamp.step",
-    "sha256": "0e186be827545b56",
-    "volume_mm3": 4473.85,
-    "cad_mm3": 4473.8503,
-    "note": "solved with its spacer fused on"
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on DRYFIRE-GAINS' clamp (s31), the saved part's shape (clamp_fields.py)"
    },
    "shape": {
-    "volume_mm3": 4475.6176,
-    "area_mm2": 3994.3286,
+    "volume_mm3": 4579.7002,
+    "area_mm2": 4003.4697,
     "inertia_mm5": [
-     219898.545,
-     633069.754,
-     734441.757
+     225901.786,
+     646487.208,
+     749356.532
     ]
-   },
-   "older": {
-    "note": "bore end chamfer and slot 0.1 mm further from the axle (DRYFIRE-GAINS, 12-23); renewed values in the Effort rows",
-    "until": "next clamp solve"
    }
   },
   {
    "part": "LimbClamp_Lower#1",
-   "load_case": "shot_peak_154gr_E40_c_assembly",
-   "fe_key": "7d844d7b306c3121",
+   "load_case": "shot_190gr_E37_axle2020",
+   "fe_key": "fd45c2e34c25c8b8",
    "source": {
-    "step": "docs/fe/inputs/LimbClamp.step",
-    "sha256": "0e186be827545b56",
-    "volume_mm3": 4473.85,
-    "cad_mm3": 4473.8503,
-    "note": "solved with its spacer fused on; mirror of LimbClamp#1"
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on DRYFIRE-GAINS' clamp (s31), the saved part's shape (clamp_fields.py)"
    },
    "shape": {
-    "volume_mm3": 4475.6186,
-    "area_mm2": 3994.3257,
+    "volume_mm3": 4579.7028,
+    "area_mm2": 4003.467,
     "inertia_mm5": [
-     219897.94,
-     633069.443,
-     734443.533
+     225901.226,
+     646487.16,
+     749358.87
     ]
-   },
-   "older": {
-    "note": "bore end chamfer and slot 0.1 mm further from the axle (DRYFIRE-GAINS, 12-23); renewed values in the Effort rows",
-    "until": "next clamp solve"
    }
   },
   {
@@ -945,52 +931,38 @@
   },
   {
    "part": "MirrorLimbClamp#1",
-   "load_case": "shot_peak_154gr_E40_c_assembly",
-   "fe_key": "7d844d7b306c3121",
+   "load_case": "shot_190gr_E37_axle2020",
+   "fe_key": "fd45c2e34c25c8b8",
    "source": {
-    "step": "docs/fe/inputs/LimbClamp.step",
-    "sha256": "0e186be827545b56",
-    "volume_mm3": 4473.85,
-    "cad_mm3": 4473.8503,
-    "note": "solved with its spacer fused on; mirror of LimbClamp#1"
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on DRYFIRE-GAINS' clamp (s31), the saved part's shape (clamp_fields.py)"
    },
    "shape": {
-    "volume_mm3": 4475.6143,
-    "area_mm2": 3994.3302,
+    "volume_mm3": 4579.6965,
+    "area_mm2": 4003.4711,
     "inertia_mm5": [
-     219898.249,
-     633069.043,
-     734440.999
+     225901.383,
+     646486.444,
+     749355.717
     ]
-   },
-   "older": {
-    "note": "bore end chamfer and slot 0.1 mm further from the axle (DRYFIRE-GAINS, 12-23); renewed values in the Effort rows",
-    "until": "next clamp solve"
    }
   },
   {
    "part": "MirrorLimbClamp1_Lower#1",
-   "load_case": "shot_peak_154gr_E40_c_assembly",
-   "fe_key": "7d844d7b306c3121",
+   "load_case": "shot_190gr_E37_axle2020",
+   "fe_key": "fd45c2e34c25c8b8",
    "source": {
-    "step": "docs/fe/inputs/LimbClamp.step",
-    "sha256": "0e186be827545b56",
-    "volume_mm3": 4473.85,
-    "cad_mm3": 4473.8503,
-    "note": "solved with its spacer fused on; mirror of LimbClamp#1"
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on DRYFIRE-GAINS' clamp (s31), the saved part's shape (clamp_fields.py)"
    },
    "shape": {
-    "volume_mm3": 4475.6176,
-    "area_mm2": 3994.3283,
+    "volume_mm3": 4579.7011,
+    "area_mm2": 4003.4695,
     "inertia_mm5": [
-     219897.857,
-     633069.259,
-     734443.493
+     225901.081,
+     646486.871,
+     749358.698
     ]
-   },
-   "older": {
-    "note": "bore end chamfer and slot 0.1 mm further from the axle (DRYFIRE-GAINS, 12-23); renewed values in the Effort rows",
-    "until": "next clamp solve"
    }
   },
   {
