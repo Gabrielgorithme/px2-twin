@@ -159,6 +159,12 @@ function shotXY(ch, key) {
   return { x: p.x.map((s) => s * 1000), y: p.y, basis: p.basis, color: COL[key] }; // display: s -> ms
 }
 
+// STRETCH-ON: what the draw curve stands on; a build whose strings stretch says so, with the assumed stiffness
+export function drawNote(P) {
+  const st = P?.build?.definition?.string_stretch;
+  return st ? `shaded: work stored in the limbs and strings (strings stretch, EA ${fmt(st.value, 0)} kN ${st.provenance})` : "shaded: work stored in the limbs";
+}
+
 function fillPhys() {
   const ch = W.dch || W.chs;
   const T = thresholds();
@@ -166,7 +172,7 @@ function fillPhys() {
   const pd = (k) => pairs(ch, "draw", k, drawPhases);
   if (W.plots["ws-p-draw"]) {
     const p = pd("F");
-    W.plots["ws-p-draw"].setData({ series: [{ x: p.x, y: p.y, basis: p.basis, color: COL.F, fill: "rgba(0,114,189,0.10)" }], points: drawPoints(), note: "shaded: work stored in the limbs" });
+    W.plots["ws-p-draw"].setData({ series: [{ x: p.x, y: p.y, basis: p.basis, color: COL.F, fill: "rgba(0,114,189,0.10)" }], points: drawPoints(), note: drawNote(W.P) });
   }
   if (W.plots["ws-p-hand"]) {
     const p = pd("hand");

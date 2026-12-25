@@ -2,8 +2,9 @@
 
 Each run is px2_twin.twin.build's own build with one input moved to one end of its band; nothing the page computes is
 changed. The nominal run must give the cached build's numbers, and every run must pass the checks the nominal passes, or
-the study stops. Not solved again: the nut-to-hook hand-over table (it feeds no output here), the strings' stretch
-(DRAW-STRETCH's solves) and the losses no shot model has (TWIN-HONEST's data file).
+the study stops. Not solved again: the nut-to-hook hand-over table (it feeds no output here) and the losses no shot
+model has (TWIN-HONEST's data file). STRETCH-ON (12-25): the strings' stretch is in the build now, so its band is solved
+like every other input, for every bolt; before, DRAW-STRETCH's solves were added beside a build without it.
 
 The limb root's table (draw_force/root_table.py) has a few grid points whose contact does not converge. With the limb
 softer than about 34 GPa or thicker than 5.04 mm one of them lies on the draw path: the draw then stops 137 mm out and
@@ -11,7 +12,7 @@ its check draw_work_energy fails. Such a run is solved again with that point tak
 apart (``fill_root``, in this study's process only; the latched force moves by under 0.001 N), and its row says so.
 Simulated slopes on assumed bands; nothing here is measured but the limb modulus.
 
-    python -m docs.twin.RANGES.study          runs what runs.json lacks (3 processes), then writes the data file
+    python -m docs.twin.RANGES.study          runs what runs.json lacks (2 processes), then writes the data file
     python -m docs.twin.RANGES.study --post   only the data file, from runs.json
 
 -> docs/twin/RANGES/runs.json (every run), data/twin/output_ranges.json (what the page reads: value, low, high, slopes).
@@ -52,13 +53,14 @@ INPUTS: dict[str, dict[str, Any]] = {
     "cord_EA": dict(name="cord stiffness", unit="kN", nominal=222.5, lo=170.0 - 222.5, best=209.0 - 222.5, hi=250.0 - 222.5,
                     runs=(170.0 - 222.5, 250.0 - 222.5), label="assumed",
                     source="docs/strings/CORD_STIFFNESS_2026-12-22.md: normal shot 209 (170 to 250) kN, from published cords"),
+    "stretch": dict(name="strings stretching as they load (cord stiffness, slow)", unit="kN", nominal=170.0, lo=-25.0, best=0.0, hi=25.0,
+                    runs=(-25.0, 25.0), label="assumed",
+                    source="docs/strings/CORD_STIFFNESS_2026-12-22.md: slow drawing 170 (145 to 195) kN, from published cords"),
     "slider_mu": dict(name="slider friction", unit="-", nominal=0.2, lo=-0.1, best=0.0, hi=0.1, runs=(-0.1, 0.1),
                       label="assumed", source="docs/reviews/TWIN_ACCURACY_2026-12-22.md section 2: 0.1 to 0.3"),
     "tip_mass": dict(name="limb tip mass", unit="g per side", nominal=75.71, lo=-2.0, best=0.0, hi=2.0, runs=(-2.0, 2.0),
                      label="assumed", source="docs/reviews/TWIN_ACCURACY_2026-12-22.md section 2; CAD volume x density, not weighed"),
 }
-STRETCH_FILE = "docs/strings/DRAW-STRETCH/results.json"  # DRAW-STRETCH: slow cord 170 (145 to 195) kN, lengths true at brace
-BOLT_STRETCH_J = dict(lo=-0.07, best=-0.065, hi=-0.05)  # its 190 gr shots (E 35 and 37, EA 145 to 222.5); same J for every bolt, assumed
 PIN_FRICTION = dict(lo=0.03, best=0.035, hi=0.04)  # share of the hand force (TWIN_ACCURACY section 2, estimate)
 BOLTS = ("154", "190", "250", "400")
 
@@ -79,6 +81,8 @@ def run_case(job: tuple[str, float]) -> dict:
     defn = B.load_definition(BUILD)
     if key == "cord_EA":
         defn["ea_kN"]["value"] += d
+    if key == "stretch":
+        defn["string_stretch"]["value"] += d
     if key == "tip_mass":
         defn["tip_assembly_mass"]["value"] += d
     plain = B.build_design
@@ -164,26 +168,13 @@ def solve(rows: list[dict]) -> list[dict]:
     have = {(r["input"], r["change"]) for r in rows}
     jobs = [("nominal", 0.0)] + [(k, d) for k, v in INPUTS.items() for d in v["runs"]]
     jobs = [j for j in jobs if j not in have]
-    with ProcessPoolExecutor(3, max_tasks_per_child=1) as ex:  # a fresh process per run: no run sees another's changes
+    with ProcessPoolExecutor(2, max_tasks_per_child=1) as ex:  # two at once (memory, 12-25); a fresh process per run: no run sees another's changes
         rows = rows + list(ex.map(run_case, jobs))
     want, got = outputs(nominal), next(r for r in rows if r["input"] == "nominal")["outputs"]
     bad = {k: (v, got[k]) for k, v in want.items() if abs(got[k] - v) > 1e-9 * abs(v)}
     if bad:
         raise SystemExit(f"the study's nominal run is not the cached build: {bad}")
     return rows
-
-
-def stretch_terms() -> dict[str, dict[str, float]]:
-    """What the strings' stretch takes off (the page's draw model has none): DRAW-STRETCH's solves at limb E 35 for the
-    middle cord, and its spread over the soft and stiff cord at E 37."""
-    c = json.loads((REPO / STRETCH_FILE).read_text(encoding="utf-8"))["cases"]
-    get = {"latch_force": lambda x: x["latch"]["F"], "stored_energy": lambda x: x["latch"]["dU"],
-           "hand_force": lambda x: x["hand"]["hand_peak_whole_travel_N"], "limb_strain": lambda x: x["full"]["strain"]}
-    res: dict[str, dict[str, float]] = {}
-    for side, case in (("lo", "ea145"), ("best", "ea170"), ("hi", "ea195")):
-        res[side] = {k: (g(c["ea170_E35"]) - g(c["rigid_E35"])) * (g(c[case]) - g(c["rigid"])) / (g(c["ea170"]) - g(c["rigid"])) for k, g in get.items()}
-        res[side]["bolt_energy"] = BOLT_STRETCH_J[side]
-    return res
 
 
 def span(v0: float, pts: list[tuple[float, float]], b: dict) -> tuple[float, float, float]:
@@ -196,8 +187,6 @@ def span(v0: float, pts: list[tuple[float, float]], b: dict) -> tuple[float, flo
 
 
 NOT_IN_MODEL = {
-    "stretch": dict(name="strings stretching as they load (the draw model has none)", label="assumed",
-                    source=f"{STRETCH_FILE} (solved at 170, 145 and 195 kN); the bolt's share solved for 190 gr only"),
     "pins": dict(name="friction in the lever's pins (not in the model)", label="assumed", source="docs/reviews/TWIN_ACCURACY_2026-12-22.md section 2: +3 to +4 %"),
     "losses": dict(name="losses the shot model leaves out", label="assumed", source="data/twin/bolt_best_estimate.json (TWIN-HONEST)"),
 }
@@ -208,7 +197,6 @@ def post(rows: list[dict], commit: str) -> dict:
 
     by = {(r["input"], r["change"]): r for r in rows}
     nom = by["nominal", 0.0]["outputs"]
-    st = stretch_terms()
     loss = table()["ea_kN"]["222.5"]
 
     def terms(name: str) -> list[dict]:
@@ -220,12 +208,9 @@ def post(rows: list[dict], commit: str) -> dict:
                 t.append(dict(id=k, name=b["name"], label=b["label"], low=lo, best=best, high=hi))
         extra: dict[str, tuple[float, float, float]] = {}
         gr = name.rsplit("_", 1)[-1]
-        if name in ("latch_force", "stored_energy", "hand_force", "limb_strain"):
-            extra["stretch"] = tuple(st[s][name] for s in ("lo", "best", "hi"))
         if name == "hand_force":
             extra["pins"] = tuple(PIN_FRICTION[s] * v0 for s in ("lo", "best", "hi"))
         if name.startswith("bolt_energy"):
-            extra["stretch"] = tuple(st[s]["bolt_energy"] for s in ("lo", "best", "hi"))
             extra["losses"] = tuple(-loss[gr][s] * nom["stored_energy"] for s in ("loss_low", "loss", "loss_simulated"))
         return t + [dict(id=k, name=NOT_IN_MODEL[k]["name"], label="assumed", low=v[0], best=v[1], high=v[2]) for k, v in extra.items()]
 

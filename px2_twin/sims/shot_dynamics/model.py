@@ -19,8 +19,8 @@ What is modelled (frame B, plan view, both sides symmetric; each force below is 
   STRETCH-ON: with a family whose strings stretch (Family.stretch), delta is measured from the string's length on the
   draw curve at that bow state, L_static(beta) = Lp + Lp (Tp(beta) - Tp0) / EA_draw, so the shot starts exactly on the
   draw curve (tension, pose, energy). EA_draw (slow) shapes that curve, EA (this module's) the string's motion about it.
-  Simplification: the string gives back all the energy the slow draw put in it; one that stays at EA in the shot would
-  give back about 0.1 J less (docs/strings/STRETCH-ON).
+  Simplification: the string gives back all the energy the slow draw put in it. DRAW-STRETCH's other reduction (fixed-length
+  family, start energy corrected) gives the 190 gr bolt about 0.08 J more: that is the size of what is not settled.
 - Internal loads (audit BAL-03.1 F2): the cam and the tip are slaved to beta, so their accelerations are
   x'(beta) beta_dd + x''(beta) beta_dot^2. Newton-Euler on the cam (BAL-01 mass, inertia about the axle, CoM)
   gives the cable tension, I_A alpha + m_c r_c x a_A = Tp dp + Ts ds, and the load of the cam on its axle pin,
