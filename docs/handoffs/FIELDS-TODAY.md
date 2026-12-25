@@ -5,7 +5,7 @@ Status: ready. **One test fix is not re-run** (below): the coordinator asked for
 - 8 pictures re-solved on Winder and registered; their "older shape" marks are gone. Only the Tensioner and the two cable knobs keep one (CAD-RESYNC-MOUNT).
 - Every peak is under the 0.85 target. Highest: rear holder in a dry fire, 224 MPa, **u 0.81** (was 0.87, on a lower load).
 - Geometry: the three STEPs match the CAD volumes within 0.002 %; the CAD files' hashes today are the ones in the CAD records.
-- **Caveat, holder:** where the model glues the holder to a rigid riser, the corners of the glued face read 371 to 391 MPa in the dry fire (yield 276). FE-RISER
+- **Caveat, holder:** where the model glues the holder to a rigid riser, the corners of the glued face read 368 to 391 MPa in the dry fire (yield 276). FE-RISER
   called this an artefact of the model and masked the upper corner; I masked the lower one too. The old solves read 270 to 402 MPa there. It is not judged, and not proven harmless.
 - Tests: `test_field_shape.py` 7 passed. In `test_fe_trig`, `test_fe_pick` and `test_fe_riser`, the selected field tests gave 4 passed, 1 failed: a KeyError in my edit of
   `test_manifest_and_exported_fields_v11`. Fixed by edit, **not re-run**. Also not run after the change to `tools/fe/twin.py`: `tools/fe/test_fe.py`, `test_fe_export.py`,
@@ -18,9 +18,9 @@ All simulated (CalculiX). Peaks in MPa, places in frame B. Sources: new `docs/fe
 | Picture | Old peak, place | New peak, place | Limit | u old -> new | Mesh | What explains it |
 |---|---|---|---|---|---|---|
 | Left holder, latched | 89.9 (-342.8, 55.7, 29.4) | 87.0 (-342.8, 55.7, 29.2) | 276 | 0.33 -> 0.32 | -0.1 % | outer round R6 -> R5, more metal at the corner |
-| Right holder, latched | 89.8 (-342.8, -55.8, 29.4) | 87.1 (-342.8, -55.8, 17.7) | 276 | 0.33 -> 0.32 | see file | same; the two slot ends are equal |
+| Right holder, latched | 89.8 (-342.8, -55.8, 29.4) | 87.1 (-342.8, -55.8, 17.7) | 276 | 0.33 -> 0.32 | -0.1 % | same; the two slot ends are equal |
 | Left holder, shot | 107.7 (-342.6, 55.9, 18.4) | 104.2 (-342.5, 55.9, 18.8) | 276 | 0.39 -> 0.38 | -0.2 % | same |
-| Right holder, shot | 107.4 (-342.5, -56.0, 18.7) | 104.4 | 276 | 0.39 -> 0.38 | see file | same |
+| Right holder, shot | 107.4 (-342.5, -56.0, 18.7) | 104.4 (-342.5, -56.0, 18.9) | 276 | 0.39 -> 0.38 | -0.1 % | same |
 | Left holder, dry fire | 237.5 at 3789 N (-341.5, 59.5, 30.6) | 224.3 at 3920 N (-341.5, 59.5, 16.2) | 276 | 0.86 -> 0.81 | +3.0 % | shape: 237.5 -> 216.7 at the old load; load: 216.7 -> 224.3 |
 | Right holder, dry fire | 239.5 at 3789 N (-341.6, -59.6, 30.6) | 222.5 at 3920 N (-341.5, -59.6, 30.6) | 276 | 0.87 -> 0.81 | +2.8 % | same |
 | Sear, 600 N, whole part | 275.0, axle hole (-202.4, 4.0, 2.0) | 270.5, nose-dowel hole (-190.4, 4.6, 14.9) | 460 | 0.60 -> 0.59 | -0.1 % | the axle hole dropped, so the dowel hole leads |
