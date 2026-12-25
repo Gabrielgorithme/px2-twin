@@ -140,7 +140,7 @@ The eye's centre line is then 2.5 mm further from the axis than today: each cabl
 - Not done: second mesh with contact, 5350 N. Scaling `s5` by 5350 / 5050 gives u 0.93 at the lower rim and 0.83 at the slot's upper edge (scaled, not solved).
 - Only today's place in the take-up slot is solved.
 
-### Session 5: three notches taken out (shape `s8`)
+### Session 5: four weak spots taken out (shapes `s8`, `s9`)
 `s6` (45 deg edge at the slot's lower rim) works: rim under the washer 402 to **336 MPa**, everything else as `s5`; worst spot 372 (u 0.81) at the wing's front edge, (-190.2, 23.0, 17.6).
 Second meshes then showed that two spots were **not** what they read. Linear post model, `root.json`, 5050 N:
 
@@ -148,7 +148,7 @@ Second meshes then showed that two spots were **not** what they read. Linear pos
 |---|---|---|---|
 | Wing's front edge at the root: the end of the 1 x 45 deg edge round the wing's top makes a small step against the new R4 round | 252 / 302 / 422, still climbing (`y5`) | **264 / 269 / 270** (`y5n`) | no 45 deg edge round the wing's top (break it by hand, 0.2 to 0.3); the R4 round follows the new outline |
 | Plate's middle, floor corner of the 1 mm deep pocket under it, sharp in his CAD, (-202.6, 3.8, 18.9) | 338 / 381 / 418, still climbing (`y5n`) | **- / 346 / 347** (`y5m`) | R0.75 in that corner |
-| Edge of the 1.6 mm hole through the plate's middle, (-204.7, 0, 19.4) | - / 372 / 374 | - / 374 / 375 | none |
+| Edge of the 1.6 mm hole through the plate's middle, (-204.7, 0, 19.4) | - / 374 / 375 | gone; the plate's middle then reads - / 335 / 332 (`y5h`) | hole left out in `s9` |
 | Wing's rear edge at the root | 288 with the 45 deg edge | - / 271 / 272 | same as the front edge |
 
 The pocket corner is a notch of today's part, not of this change; no earlier session listed it. Its round touches no screw or seat of the mount.
@@ -160,7 +160,7 @@ bolt's top beyond that, so an over-push would have jammed. It now ends at y 21.0
 
 | Spot | `s8` | Other mesh, same place | u of the higher one |
 |---|---|---|---|
-| Edge of the 1.6 mm hole in the plate's middle | 396 MPa | linear 374 / 375 (sizes 0.4 / 0.25) | **0.86 as solved, 0.84 at exactly 5050 N** |
+| Edge of the 1.6 mm hole in the plate's middle | 396 MPa | 418 (`s8_5350` brought back to this load); linear 374 / 375 | **0.91 as solved, 0.89 at exactly 5050 N: over the target** |
 | Slot edge | 359 | `s7_fine` 364, `s6` 364 | 0.79 |
 | Slot's lower rim, under the washer | 341 | 346, 336 | 0.75 |
 | Wing's front edge at the root | 363 | linear 264 / 269 / 270 | 0.79 |
@@ -171,10 +171,26 @@ bolt's top beyond that, so an over-push would have jammed. It now ends at y 21.0
 
 - `s6`, `s7_fine` and `s8` differ in shape only at the root's edge, the pocket over the safety bolt and the middle pocket, 9 mm or more from the slot; they compare for the slot, its rim and the knob. The three spots that changed shape have
   their mesh pair in the linear model, which reads the wing's front edge about a quarter low against contact; that spot has one contact density at 0.45 mm.
-- **The hole in the plate's middle is now the highest spot, with no margin beyond the target.** It is in today's part too, and nothing sits in it in the CAD. Leaving it out drops the plate's middle to 335 MPa in the linear model (`y5h`, one density). Its purpose is not written anywhere found, so it stays in the shape.
-- `inside_corners`: no sharp corner along y; along x one 0.1 mm high step under the rear corner (R3.25 today), 195 MPa at most; today's sharp corner in the middle pocket is gone.
-@@5350@@
-## 3. Dimensions of `s8`, for DRYFIRE-PARTS-CAD
+- **The hole in the plate's middle does not hold 0.85.** It is in today's part too. Between `s8` and `s8_5350` every other spot follows the load (+6 %), this one rises 12 %: the mesh, not the load. Nothing sits in it in the CAD and the bracket of the
+  bolt hold-down covers its top; its purpose is not written anywhere found. **`s9` leaves it out**: less work, and the spot is gone.
+- `inside_corners`: no sharp corner along y. Along x one 0.1 mm high step under the rear corner (R3.25 today), 195 MPa at most; today's sharp corner in the middle pocket is gone.
+
+**`s8_5350`, 5350 N (107 000 nodes; the reactions read 5474 N, 2.3 % high):** slot edge 384, root edge 384, rim 371, knob 368, rear corner 347 MPa, screw 416 of 1080: **worst u 0.84**. The hole, 444 (u 0.97), is gone in `s9`.
+
+**`s9`, the shape to draw, 5050 N, whole part with contact (108 300 nodes; the reactions read 5168 N, 2.3 % high; stresses as solved):**
+
+| Spot | `s9` | Other contact meshes | Highest u |
+|---|---|---|---|
+| Slot edge | 361 MPa | 359, 364, 364 | 0.79 |
+| Slot's lower rim, under the washer | 363 | 341, 346, 336 | 0.79 |
+| Wing's front edge at the root | 363 | 363 (`s8`) | 0.79 |
+| Middle pocket's corner, R0.75 | 348 | 337 (`s8`) | 0.76 |
+| Rear corner | 326 | 315, 337, 327 | 0.73 |
+| Knob, groove / bore | 348 / 216 | 357 / 205, 342 / 213 | 0.78 / 0.47 |
+| Screw, shoulder / thread core | 315 / 397 | 343 / 379, 313 / 399 | 0.32 / 0.37 of 1080 |
+
+Every spot holds 0.85 on every mesh. All agree within 5 % except the rim, a contact edge that scatters by 8 %; its highest reading is the one used. Not solved: `s9` at 5350 N. `s8_5350` covers every spot but the plate's middle, which scales to 369 MPa (u 0.80).
+## 3. Dimensions of `s9`, for DRYFIRE-PARTS-CAD
 | Where | Today | New |
 |---|---|---|
 | Slot half width (Sketch7 D1) | 3.05 | 5.05 |
@@ -187,6 +203,7 @@ bolt's top beyond that, so an over-push would have jammed. It now ends at y 21.0
 | 1 x 45 deg edge round the wing's top | yes | none, broken by hand 0.2 to 0.3 (sharp in the model) |
 | 45 deg edge at the slot's lower rim | none | 0.5 |
 | Floor corner of the 1 mm deep pocket under the plate's middle | sharp | R0.75 (R0.75 corner-radius mill) |
+| 1.6 mm hole through the plate's middle | yes, empty | none (first check what it was for) |
 | Inside round, wing to plate top | R1.5 | R4 |
 | Rear inside corner (Sketch6 D12) | R3.25 | R8, cut 1.0 into the block's side |
 | Metal under that corner | R1.5 round | from the block's underside at y 10.6 down at slope 0.5 into R4 on the wing's face, climbing 0.35 per mm forward until it runs out |
@@ -194,7 +211,7 @@ bolt's top beyond that, so an over-push would have jammed. It now ends at y 21.0
 | Knob | countersunk, Ø15 x 4, groove 2 above the foot | plain, Ø20 x 7, groove 3 above the foot, bore 10.05, R1 at the bore's foot, 0.5 x 45 deg at its top |
 | Screw, washer, nut | M6x20 countersunk, M6 | ISO 7379 Ø10 x 16, M8, 12.9; M8 washer Ø16, M8 nut |
 
-`Tensioner_dp.step` (whole part) and `CableKnob_dp.step` are these shapes, in his parts' frames; `export.json` has volumes and masses: 87.3 g against 59.9, knob 4.0 g against 0.9.
+`Tensioner_dp.step` (whole part) and `CableKnob_dp.step` are these shapes, in his parts' frames; `export.json` has volumes and masses: 87.4 g against 59.9, knob 4.0 g against 0.9.
 Tools: slot Ø8 or Ø10 end mill, R4 ball end mill for the round and the metal under the corner (a 3D pass from below, a bit more work than today's fillet), small ball end mill for the bore's R1.
 
 ## 4. Clamp cap, mouth of the axle bore, 4750 N (elastic-plastic, one density unless noted; `clamp.json`)
@@ -239,7 +256,7 @@ If the knob could move along the cable once the pull passes a set force, by crus
 
 Bolt energy and speed cost: none, a normal shot (1520 N) never reaches it. Price: one small part to replace after a dry fire. At 4000 N the 14-strand eye drops from u 1.06 to 0.84. Not designed. Limb and string stops are not proposed: Gabriel refused them on 12-13.
 
-## 7. Room (`clear.json`, `clear_nose.json`, `cablepath.json`, shape `s8`)
+## 7. Room (`clear.json`, `clear_nose.json`, `cablepath.json`, shape `s9`)
 Screw head to cable 3.5 mm (cable drawn at today's height; today 1.55), nut 13.7, washer 12.1 at today's place; everything else 13 mm or more along the slot. The added metal keeps 1.8 mm to the moving cables,
 2.3 mm to the closest carriage part (5x33 dowel) over the cycle, 0.08 mm to the handles (their seat, as today). `overlap.py`: SafetyBolt 0.5, OutPlateV2 0.27, MidPlate2 0.3, handle 0.02, no overlap. No sharp inside corner (`inside_corners`).
 **Safety button:** the bolt's end (top z 6.5) had **3.9 mm** of air under the wing, now **0.5 mm** in the pocket. For the finger: from the middle of the button up to the wing **5.9 mm before, 1.9 mm after** (beyond the pocket's end); below the button it stays open.
