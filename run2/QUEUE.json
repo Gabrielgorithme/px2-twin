@@ -2440,15 +2440,38 @@
    "audit": "full"
   },
   {
+   "id": "EFFORT-EYE-AXLE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "CAD-RESYNC-LAST"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-LAST": "it rewrote these rows and tests"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
+   "title": "The Effort view stops flattering the cable eye and the cam axle",
+   "spec": "run2/specs/EFFORT-EYE-AXLE.md",
+   "acceptance": [
+    "Cable eye judged on 4777 N as in DRYFIRE-SETTLE; the cam axle has a fatigue row; no skip left in the design-table test."
+   ],
+   "est_h": 0.5,
+   "mem_class": "medium",
+   "test_budget_min": 15
+  },
+  {
    "id": "CAD-RESYNC-MOUNT",
    "tier": 2,
    "mode": "auto",
    "needs_sw": "read",
    "deps": [
     "DRYFIRE-PARTS-CAD",
-    "CAD-RESYNC-LAST"
+    "CAD-RESYNC-LAST",
+    "EFFORT-EYE-AXLE"
    ],
    "dep_reason": {
+    "EFFORT-EYE-AXLE": "it edits the same Effort rows",
     "DRYFIRE-PARTS-CAD": "the parts it reads",
     "CAD-RESYNC-LAST": "its scripts and the same data files"
    },

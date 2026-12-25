@@ -20,3 +20,7 @@ Parts saved, assembly rebuilds without errors, compare within 0.02 mm, backup pa
 
 ## Out of scope; stop and park if
 Any shape DRYFIRE-PARTS did not prove; the cam; the Tensioner's mount.
+
+## Added 12-25 (coordinator, found by CAD-RESYNC-LAST)
+- Lower right limb clamp: `MirrorLimbClamp1-3` with its spacer, nuts and washers 2-4 sits 0.1 mm toward its cap (axle 7.75 mm from the clamp's origin, 7.85 on the other three), left by DRYFIRE-GAINS. These parts are fixed, not mated: move the group back 0.1 mm, or mate it if that is as quick, and check against the other three corners.
+- New rebuild warnings to look at: `A. Slider-1` (code 1), `Mates` (code 47).
