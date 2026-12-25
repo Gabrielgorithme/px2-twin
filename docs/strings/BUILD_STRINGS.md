@@ -83,7 +83,7 @@ Measure on the same pins under a **light load: string 3 kg, cable 8 kg** (their 
 | String, per half (2 mm in all) | +0.9 | -6 N (-2 %) | -0.3 J (-2 %) |
 
 All (5) [S]. Wider than when new: the cords have grown. Correct the cables first, on the Tensioner.
-- **Strength in a dry fire, quoted, not re-judged here:** cable 3481 N [S], 0.48 of the 7200 N assumed for the cord (8) [A]. On the stricter eye strength of section 3 that is a factor of 1.4. After a dry fire, look for broken strands and measure both lengths again.
+- **A dry fire may break a cable:** it pulls about 5050 N [S], 1.06 times the 4777 N assumed for the knob eye (1) [A]; the other estimate, 7200 N [A], would hold (8). Only a break test can tell. After a dry fire, look for broken strands and measure both lengths again.
 - Don't leave it cocked: the cord creeps under a held load (1).
 
 ## 7. If you skip a step
@@ -101,5 +101,5 @@ All (5) [S]. Wider than when new: the cords have grown. Correct the cables first
 (1) `docs/handoffs/STR-SIZE.md` sections 1 to 4, `data/string_spec.json`. (2) The hook boss (round) and the string post have kept their size through the 12-23 cam change: `docs/handoffs/CAM-STRONGER.md`; knob setting (b): `docs/established/CAD-A3.md`.
 (3) `docs/strings/CORD_STIFFNESS_2026-12-22.md` section 3; [BCY FAQ](https://bcyfibers.com/FAQs.php). BCY publishes no bedding load.
 (4) `docs/strings/DRAW-STRETCH/README.md`, limb E 37, cord 222.5 kN. (5) The twin's draw model, build p2_sized, limb E 35: `docs/handoffs/_log/BUILD-STRINGS.md`.
-(6) `docs/handoffs/TENS-OPT.md` section 8. (7) `docs/established/STR-MODEL-CAD.md`: at 2.85 only 0.02 is left beside the nut. (8) `docs/dryfire/rejudge/table.md`.
+(6) `docs/handoffs/TENS-OPT.md` section 8. (7) `docs/established/STR-MODEL-CAD.md`: at 2.85 only 0.02 is left beside the nut. (8) `docs/dryfire/settle/parts.md`.
 Post and pin distances, cord lengths and mm per turn: formulas in the same log as (5). They rest on assumed cord diameters: take mm per turn as ±20 %.
