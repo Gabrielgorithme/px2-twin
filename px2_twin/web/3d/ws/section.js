@@ -222,7 +222,7 @@ export class TriggerSection extends Section2D {
     if (cg.has_closer_rod && cg.closer_rod_C) {
       const [cx, cz] = pl([cg.closer_rod_C])[0];
       // TWIN-UI4-A: the trimmed iglidur bushing on the split closer rod (two, one each side of the nut, CAD-GAB2 item 3);
-      // its flat faces the nut. No stress model: the no-sim grey (Gabriel 12-09; was cream, hatched), with an iglidur outline
+      // its round collar meets the nut (CLOSER-CLEAR-CAD). No stress model: the no-sim grey (Gabriel 12-09; was cream, hatched), with an iglidur outline
       if (this.bush) {
         this.poly(pl(this.bush), { ...NO_SIM_STYLE, stroke: "#7a5d12", lw: 1.4 });
         const bp = pl(this.bush);

@@ -20,6 +20,9 @@ latch reads and no other, LATCH_NODES, built by docs/cad/CAD-RESYNC-LAST/build_l
 - the exact sear-trigger contact features (roller circle on the block chain face / release arc / spine), in the
   format of trigger_v3.contact_features()["sear_trigger"].
 
+- the closer (CLOSER-IN-SIM): its pin beside the carriage's two pins, its bushing's collar, and the midarm's plate where
+  it passes inside the nut's width (closer_parts).
+
 The nut and the sear's nut-side rings (sear_vs_nut) are not touched. Geometry only: labels "measured (CAD export)".
 
     python -m px2_twin.sims.latch_contact.cad_contact --mesh latch_2026-12-25 --write data/twin/builds/p2_pick_latch_spec.json
@@ -59,6 +62,13 @@ SEAR_CLOSE_DEG = 5.31
 SLEEVE_NODE, SLEEVE_R_MM = "NutStopSleeve#1", 3.25
 STOP_BLOCK_NODE = "StopBlock98A#1"
 RELEASE_R_MM = 1.5
+# the closer that pushes the nut shut, and the lever's midarm that stops the nut (closer_parts)
+CLOSER_DOWEL, CLOSER_BUSH, MIDARM = "3x7.5 Dowel#1", "2x1 Oblong Slider Trimmed#1", "PlateMidarmV2#1"
+CLOSER_BUSH_M = "Mirror2x1 Oblong Slider Trimmed#1"      # its mirror on the other plate, a file of its own
+REAR_DOWEL, FRONT_DOWEL = "5x33 Dowel#1", "3x33 Dowel#1"
+Y_BUSH = 3.0                 # the bushing's collar, the only part of it as wide as the nut reaches (nut |y| <= 3.31)
+Y_MIDARM = (0.6, 1.5, 2.4)   # the midarm's plate, inside the nut's width
+BUSH_TURN_DEG = 90.0         # stowed drawing to straight slot: long side along the slot, no half turn on the way
 # every CAD part latch_contact takes an outline or a position from (latch_margin and mesh_clearance too): the latch export
 # holds these and no other, so a part read without being here fails (test_latch_reads_only_the_parts_of_its_export)
 LATCH_NODES = TRIGGER_NODES + SEAR_NODES + (
@@ -294,6 +304,43 @@ def open_stops(sc, nut_rel, N: np.ndarray, S: np.ndarray, sear_ref: float) -> di
             "block_cut_y_B": y}
 
 
+def section_centre(sc, node: str, y: float) -> np.ndarray:
+    """Centre (B x, z) of a round part's section at y."""
+    s = _mesh(sc, node).section(plane_origin=[0.0, y, 0.0], plane_normal=[0.0, 1.0, 0.0])
+    q = np.vstack([np.asarray(e) for e in s.discrete])[:, [0, 2]]
+    return (q.max(0) + q.min(0)) / 2
+
+
+def midarm_joint(sc) -> np.ndarray:
+    """Centre (B x, z) of the midarm's 3.1 mm hole, the lever joint, as exported."""
+    s = _mesh(sc, MIDARM).section(plane_origin=[0, 1.5, 0], plane_normal=[0, 1, 0])
+    q = np.vstack([np.asarray(e) for e in s.discrete if abs(np.ptp(np.asarray(e)[:, 0]) - 3.1) < 0.05])[:, [0, 2]]
+    return (q.max(0) + q.min(0)) / 2
+
+
+def closer_parts(sc) -> dict[str, Any]:
+    """The closer and the midarm from the export (CLOSER-IN-SIM), each in the frame of the part that carries it, so the pose
+    of the export (stowed) does not matter:
+    - pin_rel_pins: the closer pin, origin the rear pin, x axis towards the front pin;
+    - bush_rel_pin: the bushing's collar about the pin, turned to the straight slot (x along the slot);
+    - midarm_rel_eye: the midarm's outline inside the nut's width, origin its eye on the rear pin, x axis towards the
+      lever joint, joint_mm away."""
+    from shapely import affinity
+    from shapely.ops import unary_union
+
+    r, f, c = (section_centre(sc, n, 5.0) for n in (REAR_DOWEL, FRONT_DOWEL, CLOSER_DOWEL))
+    u = (f - r) / np.hypot(*(f - r))
+    cut, other = _cut_y(_mesh(sc, CLOSER_BUSH), Y_BUSH), _cut_y(_mesh(sc, CLOSER_BUSH_M), -Y_BUSH)
+    if cut.hausdorff_distance(other) > TOL_MM:
+        raise RuntimeError("the two closer bushings do not have the same outline: solve each side")
+    j = midarm_joint(sc)
+    arm = unary_union([_cut_y(_mesh(sc, MIDARM), y) for y in Y_MIDARM])
+    arm = affinity.rotate(arm, -math.degrees(math.atan2(j[1] - r[1], j[0] - r[0])), origin=tuple(r))
+    return {"pin_rel_pins": [round(float((c - r) @ u), 5), round(_cross(u, c - r), 5)],
+            "bush_rel_pin": _ring(affinity.rotate(cut, BUSH_TURN_DEG, origin=tuple(c)), c, 5e-4),
+            "midarm_rel_eye": _ring(arm, r), "midarm_joint_mm": round(float(np.hypot(*(j - r))), 4)}
+
+
 def extract(mesh_set: str = MESH_SET, pivots_B: dict[str, Any] | None = None) -> dict[str, Any]:
     """CAD contact outlines and features in the sim frames (relative to the spec pivots, B axes)."""
     from shapely import affinity
@@ -345,6 +392,7 @@ def extract(mesh_set: str = MESH_SET, pivots_B: dict[str, Any] | None = None) ->
         "stops_deg": {"sear_close": SEAR_CLOSE_DEG, "nut_open": stops["nut_open_deg"]},
         "pivots_B": {"trigger": T.tolist(), "sear": S.tolist()},
         "profiles_rel_B": {"trigger": _ring(trig, T, 5e-4), "sear": _ring(sear, S)},
+        "closer": closer_parts(sc),
         "sear_trigger": {"dowel": {"c_rel_sear_B": (roller_c_sim - S).tolist(), "r": ROLLER_R_MM},
                          "blade": {"chain_rel_trigger_B": chain}},
         "readback": {"nose_dowel": nose, "open_stops": stops, "roller": rol, "block": {k: v for k, v in blk.items() if k != "polygon"},
