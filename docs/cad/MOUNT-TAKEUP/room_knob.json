@@ -1,0 +1,145 @@
+{
+ "label": "simulated, distances to the twin meshes px2_2026-12-21, whole cycle with a dry fire",
+ "knob_axis_B": [
+  -190.5,
+  38.5
+ ],
+ "groove floor D15": {
+  "eye_outside_r": 10.46,
+  "closest": [
+   [
+    "5x33 Dowel#1",
+    13.9,
+    [
+     120,
+     "latch.pull_away"
+    ]
+   ],
+   [
+    "M5 4mm Thick Spacer#1",
+    14.77,
+    [
+     120,
+     "latch.pull_away"
+    ]
+   ],
+   [
+    "SliderBody_OutPlateV2#1",
+    15.54,
+    [
+     0,
+     "return.rest"
+    ]
+   ],
+   [
+    "MirrorSliderBody_OutPlateV2#1",
+    15.54,
+    [
+     0,
+     "return.rest"
+    ]
+   ],
+   [
+    "StopDowel3x24#1",
+    16.07,
+    [
+     0,
+     "return.rest"
+    ]
+   ],
+   [
+    "TriggerPivotPin#1",
+    16.82,
+    [
+     0,
+     "return.rest"
+    ]
+   ],
+   [
+    "SliderBody_MidPlate2#1",
+    17.54,
+    [
+     0,
+     "return.rest"
+    ]
+   ],
+   [
+    "SliderBody_MidPlate2#2",
+    17.54,
+    [
+     0,
+     "return.rest"
+    ]
+   ]
+  ]
+ },
+ "groove floor D17": {
+  "eye_outside_r": 11.46,
+  "closest": [
+   [
+    "5x33 Dowel#1",
+    13.2,
+    [
+     120,
+     "latch.pull_away"
+    ]
+   ],
+   [
+    "M5 4mm Thick Spacer#1",
+    14.05,
+    [
+     120,
+     "latch.pull_away"
+    ]
+   ],
+   [
+    "SliderBody_OutPlateV2#1",
+    14.54,
+    [
+     0,
+     "return.rest"
+    ]
+   ],
+   [
+    "MirrorSliderBody_OutPlateV2#1",
+    14.54,
+    [
+     0,
+     "return.rest"
+    ]
+   ],
+   [
+    "StopDowel3x24#1",
+    15.07,
+    [
+     0,
+     "return.rest"
+    ]
+   ],
+   [
+    "TriggerPivotPin#1",
+    15.85,
+    [
+     0,
+     "return.rest"
+    ]
+   ],
+   [
+    "SliderBody_MidPlate2#1",
+    16.54,
+    [
+     0,
+     "return.rest"
+    ]
+   ],
+   [
+    "SliderBody_MidPlate2#2",
+    16.54,
+    [
+     0,
+     "return.rest"
+    ]
+   ]
+  ]
+ }
+}

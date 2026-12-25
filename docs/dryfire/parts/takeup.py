@@ -39,19 +39,25 @@ TIPS = {"tip_rear": TIP, "tip_rear_cl": dict(TIP, delta=0.045), "tip_rear_r08": 
         "tip_rear_cl_ep": dict(TIP, delta=0.045, ep=True)}
 DR.ENDS["rear_s"] = REAR                                      # the shoulder against a loose spacer that fills the slot from there to its front end
 TIPS |= {"tip_spacer_hi": dict(TIP, end="rear_s", spacer=True), "tip_spacer_lo": dict(TIP, end="rear_s", spacer=True, delta=0.03, mu=0.1)}
+DR.ENDS["cad_s"] = FRONT - 1.0 * E
+TIPS |= {"tip_spacer1_hi": dict(TIP, end="cad_s", spacer=1.0), "tip_front_hi": dict(TIP, end="front")}      # the shortest piece; no piece
+TIPS |= {"tip_flush_hi": dict(TIP, end="rear_s", spacer=True, low=0.0), "tip_flush_lo": dict(TIP, end="rear_s", spacer=True, low=0.0, delta=0.03, mu=0.1),
+         "tip_low02_lo": dict(TIP, end="rear_s", spacer=True, low=0.02, delta=0.03, mu=0.1)}      # the piece as high as the arm, or 0.02 lower at top and bottom: it carries the foot too
+TIPS |= {k + "_c": dict(v, h=0.9, hk=1.6, coarse=True) for k, v in TIPS.items()}      # coarser, for this PC: the first density
 CASES |= TIPS
 
 
-def spacer(gmsh, half=4.5, low=0.05):
+def spacer(gmsh, t=3.5, half=4.5, low=0.05):
     """The loose piece ahead of the shoulder: both its rounds R5.05 like the slot, 9 wide, 0.05 lower than the arm above and below."""
     occ = gmsh.model.occ
+    P = FRONT - t * E
     z0, h = G.Z_BOT - 1.4 + low, G.Z_TOP + 1.0 - G.Z_BOT + 1.4 - 2 * low
     a = np.radians(42.0)
-    q = [(3, occ.addBox(REAR[0], REAR[1] - half, z0, 3.5, 2 * half, h)), (3, occ.addBox(REAR[0] + 3.5, REAR[1] - half, z0, 8.0, 2 * half, h))]
-    occ.rotate(q, *REAR, 0, 0, 0, 1, a)
+    q = [(3, occ.addBox(P[0], P[1] - half, z0, t, 2 * half, h)), (3, occ.addBox(P[0] + t, P[1] - half, z0, 8.0, 2 * half, h))]
+    occ.rotate(q, *P, 0, 0, 0, 1, a)
     nose, _ = occ.intersect([q[1]], [(3, occ.addCylinder(*FRONT, z0, 0, 0, h, 5.05))])
     body, _ = occ.fuse([q[0]], nose)
-    body, _ = occ.cut(body, [(3, occ.addCylinder(*REAR, z0 - 1, 0, 0, h + 2, 5.05))])
+    body, _ = occ.cut(body, [(3, occ.addCylinder(*P, z0 - 1, 0, 0, h + 2, 5.05))])
     occ.synchronize()
     G.tidy(gmsh, gmsh.model.getEntities(3))
     if len(body) != 1:
@@ -68,14 +74,14 @@ def rim_round(gmsh, knob, s, zt, zs, r_top, r_foot, bore, R):
     return occ.cut(knob, top + ring)[0]
 
 
-def build(gmsh, rim=0.0, spacer_on=False, **p):
+def build(gmsh, rim=0.0, spacer_on=False, spacer_t=3.5, spacer_low=0.05, **p):
     old = DR.edges03
     if rim:
         DR.edges03 = lambda *a: rim_round(*a, rim)
     try:
         DR.build(gmsh, **p)
         if spacer_on:
-            spacer(gmsh)
+            spacer(gmsh, spacer_t, low=spacer_low)
     finally:
         DR.edges03 = old
 
@@ -92,6 +98,7 @@ def case(name):
     from tools import fe
     kw = dict(CASES[name])
     rim, sp = kw.pop("rim", 0.0), kw.pop("spacer", False)
+    coarse, low = kw.pop("coarse", False), kw.pop("low", None)
     c = DR.case("MTU_" + name, **kw)
     if rim:
         c["geometry"]["args"]["rim"] = rim
@@ -104,18 +111,27 @@ def case(name):
             c["contacts"][1] = fe.contact(c["contacts"][1]["slave"], {"box": [[-260, 0, zb + 0.55], [-170, 60, zs - 0.55]], "ball": [S[0], S[1], 14.0, 7.4], "body": 0, "centroid": True}, mu=kw["mu"], k=T.sc.KC)
         else:
             c["geometry"]["args"]["spacer_on"] = True
+            if sp is not True:
+                c["geometry"]["args"]["spacer_t"] = sp
             c["material"].append(dict(c["material"][0]))
             c["contacts"][1]["master"]["body"] = 3
             fr = [*(FRONT + 6.0 * E), 14.0]
             arc = lambda b: fe.cyl([*FRONT, 0], [0, 0, 1], 5.05, body=b, tol=0.05, centroid=True, box=[[-260, 0, zb + 0.06], [-170, 60, zs - 0.51]], ball=[*fr, 7.4])  # noqa: E731
             c["contacts"].append(fe.contact(arc(3), arc(0), mu=kw["mu"], k=T.sc.KC))
-            c["fix"].append(fe.stabilize([*(FRONT + 5.05 * E), zb + 0.05], "z", body=3))
         c["refine"].append(dict(at=[S[0], S[1], 19.0], r=8.5, h=0.6))      # the faces under the knob carry the load here
         if kw.get("tip"):
             c["refine"][-1]["h"] = 0.8
-            c["refine"] += HOT
+            hot = [dict(b, at=[b["at"][0] + S[0] - REAR[0], b["at"][1] + S[1] - REAR[1], 19.0]) for b in HOT] if kw["end"] == "cad_s" else HOT
+            c["refine"] += hot
+            if coarse:
+                c["refine"] = [b for b in c["refine"] if not (b["r"] == 8.5 and b["h"] == 0.8)]
+                c["refine"][-2:] = [dict(b, h=0.5) for b in hot]
             K = S + (kw["bore"] - T.M8["RS"]) * T.D
             foot = fe.box([-260, 0, 18.99], [-170, 60, 19.0 + (0.12 if rim else 0.01)])
+            if low is not None:
+                c["geometry"]["args"]["spacer_low"] = low
+                c["contacts"] += [fe.contact(fe.plane("z", 19.0 - low, body=3), dict(foot, body=1, centroid=True), mu=kw["mu"], k=T.sc.KC),
+                                  fe.contact(fe.plane("z", 9.0 + low, body=3), fe.plane("z", 9.0 + kw["delta"], body=2), mu=kw["mu"], k=T.sc.KC)]
             c["contacts"][0] = fe.contact(fe.plane("z", 19.0, body=0, ball=[K[0], K[1], 19.0, 10.0]), dict(foot, body=1, centroid=True), mu=kw["mu"], k=T.sc.KC)
     return c
 
@@ -134,7 +150,7 @@ def solve(names):
     from tools import fe
     for n in names:
         kw = CASES[n]
-        r = fe.solve(case(n), timeout_s=7200, quiet=True)
+        r = fe.solve(case(n), where="local" if n.endswith("_c") else "winder", timeout_s=7200, quiet=True)
         t, g = T.sc.increments(r)[-1]
         with DR.at(kw.get("end", "front")):
             p = T.post(g, kw["zt"], G.Z_BOT - 1.4, kw["ls"], *list(T.M8.values())[:2], kw["zg"], kw["bore"], G.Z_TOP + 1.0)
@@ -149,6 +165,32 @@ def solve(names):
         for k, v in p["spots_MPa"].items():
             print("   ", k, v)
         print("   ", p["screw_sections"][-1], flush=True)
+
+
+def tips(names):
+    """What the arm's end solves say where it matters: faces under the knob's foot, slot's front round, the piece and the screw."""
+    for n in names:
+        kw = CASES[n]
+        f = np.load(DS.CACHE / load()[n]["key"] / "fields.npz")
+        X, vm, tt, b = f["nodes"], f["vm"], f["tets"], f["body"]
+        on = {k: np.isin(np.arange(len(X)), np.unique(tt[b == k])) for k in range(int(b.max()) + 1)}
+        with DR.at(kw["end"]):
+            S = G.F + T.GAP * T.D
+        P = X[tt[:, :4]]
+        vol, mid, q = np.abs(np.linalg.det(P[:, 1:] - P[:, :1])) / 6, vm[tt].mean(1), P.mean(1)
+        r, rf = np.linalg.norm(X[:, :2] - S, axis=1), np.linalg.norm(X[:, :2] - FRONT, axis=1)
+        away = X[:, 1] > 26.0                                    # not the cut face
+        near = (b == 0) & (np.linalg.norm(q[:, :2] - S, axis=1) < 13) & (q[:, 1] > 26)
+        d = {"arm, top face under the foot": T.top(X, vm, on[0] & away & (X[:, 2] > 18.0) & (r < 9.5), 2), "arm, under the washer": T.top(X, vm, on[0] & away & (X[:, 2] < 9.6) & (r < 12.5), 2),
+             "arm, slot's front round": T.top(X, vm, on[0] & (rf < 5.6) & (X[:, 2] > 9.6) & (X[:, 2] < 18.4) & ((X[:, :2] - FRONT) @ E > 0), 2), "arm, anywhere": T.top(X, vm, on[0] & away, 2),
+             "knob": T.top(X, vm, on[1], 2), "screw core": T.top(X, vm, on[2] & (X[:, 2] < 11.7) & (np.linalg.norm(X[:, :2] - S, axis=1) < 3.3), 1)}
+        if 3 in on:
+            d["piece"] = T.top(X, vm, on[3], 3)
+        d["arm, mm3 over 391 and 460 MPa"] = [round(float(vol[near & (mid > v)].sum()), 2) for v in (391.0, 460.0)]
+        w = load()[n]["screw_sections"][-1]
+        d["clamp_N"] = w["tension_N"]
+        save("tips", dict(load().get("tips", {}), **{n: d}))
+        print(n, json.dumps(d), flush=True)
 
 
 def places():
@@ -196,4 +238,4 @@ def sub(names):
 
 
 if __name__ == "__main__":
-    {"solve": lambda a: solve(a), "places": lambda a: places(), "sub": lambda a: sub(a)}[sys.argv[1]](sys.argv[2:])
+    {"solve": lambda a: solve(a), "places": lambda a: places(), "sub": lambda a: sub(a), "tips": lambda a: tips(a)}[sys.argv[1]](sys.argv[2:])
