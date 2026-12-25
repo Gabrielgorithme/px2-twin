@@ -19,22 +19,22 @@
  "knob centre to cam eye throat, mean": 165.25,
  "eye loops": {
   "cam": 53.2,
-  "knob": 67.1,
+  "knob": 75.9,
   "knob_before": 55.6,
-  "knob_throat": 17.0
+  "knob_throat": 22.0
  },
  "pin to pin": {
   "knob or D15 pin, D13": 177.25,
   "knob or D15 pin, D12": 178.61,
-  "D12, D12": 182.01
+  "D12, D12": 181.71
  },
  "winding": {
-  "throat_to_throat": 148.25,
-  "twist_3": 0.75,
-  "per_turn": 0.5,
-  "turn": 418.3,
-  "posts": 187.8,
-  "cord_m": 2.93
+  "throat_to_throat": 143.25,
+  "twist_3": 0.78,
+  "per_turn": 0.52,
+  "turn": 417.2,
+  "posts": 187.3,
+  "cord_m": 2.92
  },
  "take-up per mm of slot": {
   "Load": 0.958,

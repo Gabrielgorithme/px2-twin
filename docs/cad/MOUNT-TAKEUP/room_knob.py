@@ -23,7 +23,7 @@ owner = {n: pid for pid, p in pm["parts"].items() for n in p["nodes"]}
 names = [p.get("node") or p.get("name") for p in json.loads((G.REPO / "data/meshes/px2_2026-12-21/parts.json").read_text(encoding="utf-8"))["parts"]]
 M = {n: part_mesh(n) for n in names if not n.startswith(SKIP)}
 a = np.radians(np.arange(0, 360, 6))
-for floor in (15.0, 17.0):
+for floor in (15.0, 17.4):
     eye, top = floor / 2 + 2.957, floor / 2 + 1.5
     best = {}
     for i in range(0, len(P["samples"]), 6):

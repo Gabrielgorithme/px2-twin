@@ -43,7 +43,7 @@ def main():
             out[f"{cfg} {side}"] = dict(knob_to_cam_throat=round(q["knobcentre_to_cam_throat"], 3), pull_deg=round(math.degrees(math.atan2(s * (q["tangent"][1] - k[1]), q["tangent"][0] - k[0])), 2))
     centre = sum(out["Preload " + s]["knob_to_cam_throat"] for s in ("+y", "-y")) / 2       # both cables are made alike
     cam13, cam12 = SP.THROAT_H1, throat(loop(SP.THROAT_H1, SP.R_H1), R_CAM12)
-    x = 17.0                                                     # the knob eye is closed here: the same angle between its legs as before, 14 on the old knob
+    x = 22.0                                                     # the knob eye is closed here: on the largest knob (floor D17.4) its legs then open no more than before, 14 on the old D12 knob
     eye = loop(x, R_NEW)
     x12 = throat(eye, 6.0 + LEG_KNOB)
     out["knob centre to cam eye throat, mean"] = round(centre, 2)

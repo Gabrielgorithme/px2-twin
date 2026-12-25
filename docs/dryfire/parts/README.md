@@ -365,4 +365,17 @@ the old one was 38 deg off, took about 3100 N on a line, and kept a mark. If fri
 
 Whole contact at the front end (30 N down): pocket 359, finer cut-outs 382 then 391; rear corner 358, 358, 358; arm's front edge 272; slot edge under the shoulder **225 (old slot 362)**; faces under the knob 226; screw core 387 of 1080.
 The finer cut-outs read the pocket 1.07 times the arm-alone value for the same pull. With that factor the real pull gives 370 at the front, 367 at the CAD place, 373 in the middle, 360 at the rear: **u 0.78 to 0.81** (scaled).
-**Not in yet:** the whole contact with the knob held at the rear end (`rear_holds`): the slot edge and the faces under the knob there.
+**Knob held at the rear end (`rear_holds`, 9.2 kN of clamp, friction 0.35, one density): it fails.** Pocket 344, rear corner 340, slot edge 234, but the arm's top face under the knob's foot reads **1031 MPa** (elastic), 1.5 mm3 over yield: the knob tips forward and the open slot leaves its foot without metal in front, so its rim digs in at two spots 45 deg either side of the pull.
+
+**Friction does not hold a normal shot either.** Both faces grip 2 x friction x clamp: 1040 N at 5.2 kN and 0.10, against 1350 N in a shot (2025 with a margin of 1.5). So the straight slot alone is dropped.
+
+**A loose piece ahead of the screw (tried, dropped):** 3.5 long, 0.05 lower than the arm, 5.2 kN, friction 0.10: it stops the sliding, the slot walls read 207, but the face under the foot still 620 MPa (`tip_spacer_lo_c`, arm's end alone, coarse). A piece exactly as high as the arm was not solved to the end; it would have to fit within about 0.02 mm (the knob tips about 2.7 mrad more than the arm).
+
+## 10. Proposal: a plain hole, and a knob sized to the cable (12-25, waits for Gabriel)
+Hole D10.1 at today's knob place (`Tensioner_hole.step`, drawn on a copy, 0 rebuild errors, 81.6 g, same outline and height). The screw always bears in a full round and the foot has metal all round, as at the slot's front end (faces 226 MPa at 5.8 kN of clamp). Nothing can slide.
+- **Take-up:** a groove floor of D15.0 to D17.4 takes up 0 to 2.8 mm of cable, 2.7 needed (`docs/strings/knob_size.py`, computed, cord radii assumed).
+- **Eye:** closed at 22 from the pin in place of 17. Left at 17, the legs of the eye open so far on the largest knob that each carries 0.76 of the pull (0.59 on the old D12 knob, which the assumed 4777 N was made for), and the eye would not slip over the rim. At 22: 0.55 to 0.59, 2.5 mm of slack over the largest rim, and every bend is wider than on today's knob or equal.
+- **Cam timing and limb strain:** the way from the knob's axis to the cam is the same for every size, so only the misfit of the size counts: at most 0.5 mm long, -8 N at the nut, -0.5 J, strain 0.01 % lower. Never short.
+- **Pull line:** the eye wraps the knob evenly, so the cable pulls through the knob's axis at the same height for every size: lever arm on the arm and bending of the screw should not change (by reasoning; `hole_big` is to confirm it).
+- **Room:** the largest knob and its eye keep ROOM mm to the nearest part over the cycle (`docs/cad/MOUNT-TAKEUP/room_knob.json`).
+- **Not solved yet:** `hole_big` (ba174c968a0619a4), `hole_small` (18813fd2e50ce555), the front end at 9.2 kN `tip_front_hi` (567205ecd8d31026).
