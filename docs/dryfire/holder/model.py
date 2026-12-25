@@ -74,7 +74,8 @@ def build(gmsh, gaps=(0, 0, 0), plug=False):
         cx = x + (R_HOLE - R_SHANK) - g         # the holder moves to -x: its hole's +x wall meets the shank's +x side
         ris, _ = occ.cut(ris, [(3, occ.addCylinder(cx, THREAD0, 0, 0, 1, 0, 2.2))])
         half = lambda y, h, r: occ.intersect([(3, occ.addCylinder(cx, y, 0, 0, h, 0, r))], [(3, occ.addBox(cx - 9, y - 1, 0, 18, h + 2, 9))])[0]  # noqa: E731
-        bars += half(TIP, THREAD0 - TIP, R_SHANK)
+        tip = TIP + seat - SEAT                  # the same M4x8 reaches 1 mm less deep from a seat 1 mm further out
+        bars += half(tip, THREAD0 - tip, R_SHANK)
         tops += half(THREAD0, seat - 2 * PRESS - THREAD0, R_SHANK) + half(seat - 2 * PRESS, 4.0, R_HEAD)
     ris, _ = occ.cut(ris, bars, removeTool=False)
     occ.fragment(ris, bars + tops)
