@@ -171,6 +171,19 @@
    ],
    "basis": "the 26.1 mm axle the row was solved for, drawn 12-23 (AXLE-LENGTH-CAD)"
   },
+  "axle_pin_limbs_fatigue": {
+   "parts": [
+    {
+     "cad": "Bearings/6X25.SLDPRT",
+     "sha256": "215a80ed8f3bd4dbf6512bfc4cca96f8137f73c4a91711cb1e986be3ed5ca81c"
+    },
+    {
+     "cad": "Bearings/Mirror6X25.SLDPRT",
+     "sha256": "d1c10e610ae6053b9c2d715cd09ddd392a3b7131cb055143f8c6b17dff1af45c"
+    }
+   ],
+   "basis": "the 26.1 mm axle the row was solved for, drawn 12-23 (AXLE-LENGTH-CAD)"
+  },
   "limbclamp_half_bore": {
    "parts": [
     {

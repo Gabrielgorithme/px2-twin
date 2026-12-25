@@ -4,7 +4,8 @@
 
 Writes effort_src.json: "cam" (largest von Mises stress of each region of the saved cam at the shot, at the string's and at the cable's
 dry-fire peak; the denser mesh where there are two, the larger of both), "sear" (stop case, rounded sear), "clamp" (elastic stress that
-leaves the solved permanent strain, Neuber by hand), and "table": the design table (u per part at the new shot and dry-fire loads) that
+leaves the solved permanent strain, Neuber by hand), "axle" (SHOT-CORD's bending of the cam axle at the shot it was solved at;
+EFFORT-EYE-AXLE), and "table": the design table (u per part at the new shot and dry-fire loads) that
 test_effort.py holds the page's rows against. All simulated on assumed inputs unless a row says hand."""
 import json
 import sys
@@ -73,10 +74,14 @@ def main():
                        "from": "cord/parts.json; rejudge.py screw() at 5050 N and the new torque's 6250 N clamp"},
         "limb_tips": {"shot": big(shot, "Limb clamp"), "dry_fire": round(clamp["cap_mouth_MPa"] / 460, 3), "from": "cord/parts.json; this file, clamp"},
         "riser": {"shot": shot["Riser", "window end"], "dry_fire": settle["Riser", "window end"], "from": "cord/parts.json, settle/parts.json"},
-        "axle_pin": {"dry_fire": settle["Cam axle", "bending, ASP23"], "from": "settle/parts.json"}}
+        "axle_pin": {"shot": shot["Cam axle, ASP23", "bending"], "dry_fire": settle["Cam axle", "bending, ASP23"], "from": "cord/parts.json (fatigue, 951.6 MPa), settle/parts.json (yield)"},
+        "string": {"shot": max(shot["Cable", "at the knob eye, one pull"], shot["String", "at the cam post, one pull"]),
+                   "dry_fire": max(settle["Cable", "at the knob eye, on 4777 N"], settle["String", "at the cam post, on 3091 N"]), "from": "cord/parts.json, settle/parts.json (STR-SIZE's strengths, assumed)"}}
+    axle = {"axle_N": 1814.5, "bending_MPa": round(shot["Cam axle, ASP23", "bending"] * 951.6 / S["pin"] * 1814.5, 1), "from": "docs/ballistics/cord/parts.py; docs/axle_bend/results.json chosen, 190 gr shot"}
+    assert abs(axle["bending_MPa"] - J("docs/axle_bend/results.json")["chosen"]["190 gr shot"]["sigma_peak_MPa"]) < 0.51
     assert abs(table["cams"]["dry_fire"] - J("docs/dryfire/settle/parts.json")["rows"][0]["u"]["**settled 5050**"]) < 0.03      # t5 -> the saved cf1: CAM-FLOW-CAD
     table = {p: {k: v if isinstance(v, str) else round(v, 4) for k, v in t.items()} for p, t in table.items()}
-    out = {"note": __doc__, "cam": c, "sear": sear, "clamp": clamp, "loads_N": {"shot": S, "dry_fire": D}, "table": table,
+    out = {"note": __doc__, "cam": c, "sear": sear, "clamp": clamp, "axle": axle, "loads_N": {"shot": S, "dry_fire": D}, "table": table,
            "lip_rope_wrap_u": round(knob("eye", 5050.0) / 460, 3)}
     (HERE / "effort_src.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: v for k, v in out.items() if k != "note"}, indent=0))

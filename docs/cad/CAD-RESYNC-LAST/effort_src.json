@@ -1,5 +1,5 @@
 {
- "note": "CAD-RESYNC-LAST: the numbers behind the renewed Effort rows, each read from the last solve of the saved shape. No new solve.\n\n    python -m docs.cad.CAD-RESYNC-LAST.effort_src      (or run the file from the repo root with PYTHONPATH=.)\n\nWrites effort_src.json: \"cam\" (largest von Mises stress of each region of the saved cam at the shot, at the string's and at the cable's\ndry-fire peak; the denser mesh where there are two, the larger of both), \"sear\" (stop case, rounded sear), \"clamp\" (elastic stress that\nleaves the solved permanent strain, Neuber by hand), and \"table\": the design table (u per part at the new shot and dry-fire loads) that\ntest_effort.py holds the page's rows against. All simulated on assumed inputs unless a row says hand.",
+ "note": "CAD-RESYNC-LAST: the numbers behind the renewed Effort rows, each read from the last solve of the saved shape. No new solve.\n\n    python -m docs.cad.CAD-RESYNC-LAST.effort_src      (or run the file from the repo root with PYTHONPATH=.)\n\nWrites effort_src.json: \"cam\" (largest von Mises stress of each region of the saved cam at the shot, at the string's and at the cable's\ndry-fire peak; the denser mesh where there are two, the larger of both), \"sear\" (stop case, rounded sear), \"clamp\" (elastic stress that\nleaves the solved permanent strain, Neuber by hand), \"axle\" (SHOT-CORD's bending of the cam axle at the shot it was solved at;\nEFFORT-EYE-AXLE), and \"table\": the design table (u per part at the new shot and dry-fire loads) that\ntest_effort.py holds the page's rows against. All simulated on assumed inputs unless a row says hand.",
  "cam": {
   "shot": {
    "Tp_N": 645.85,
@@ -160,6 +160,11 @@
   },
   "from": "docs/dryfire/settle/parts_fe.json clamp_t, clamp_s; Neuber as docs/ballistics/cord/parts.py"
  },
+ "axle": {
+  "axle_N": 1814.5,
+  "bending_MPa": 526.0,
+  "from": "docs/ballistics/cord/parts.py; docs/axle_bend/results.json chosen, 190 gr shot"
+ },
  "loads_N": {
   "shot": {
    "Ts": 1520.0,
@@ -206,8 +211,14 @@
    "from": "cord/parts.json, settle/parts.json"
   },
   "axle_pin": {
+   "shot": 0.6154,
    "dry_fire": 0.5641,
-   "from": "settle/parts.json"
+   "from": "cord/parts.json (fatigue, 951.6 MPa), settle/parts.json (yield)"
+  },
+  "string": {
+   "shot": 0.3182,
+   "dry_fire": 1.0571,
+   "from": "cord/parts.json, settle/parts.json (STR-SIZE's strengths, assumed)"
   }
  },
  "lip_rope_wrap_u": 1.067
