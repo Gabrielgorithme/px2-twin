@@ -60,3 +60,4 @@ A changed computed value that is not explained by the edits.
 
 ## Added 12-25 (coordinator): runs without the cable mount
 - It no longer waits for DRYFIRE-PARTS-CAD: the mount (Tensioner, cable knob, knob screw) is being made slimmer and goes in his CAD after his yes. CAD-RESYNC-MOUNT reads those parts in. Leave them as they are in his CAD today; their typed effort rows (knob lip, Tensioner) stay on today's shape.
+- Memory: it runs beside DRYFIRE-PARTS-SLIM, whose solves are on Winder. One twin build or one browser at a time here; anything over 3 GB goes through `tools.fe.pyjob`.

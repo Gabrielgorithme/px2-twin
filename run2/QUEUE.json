@@ -1972,7 +1972,7 @@
     "cad_stale has no live row behind his CAD except the reference row; nothing written in OneDrive\\PX2\\STEP; accept commands written."
    ],
    "est_h": 1.5,
-   "mem_class": "heavy",
+   "mem_class": "medium",
    "test_budget_min": 30,
    "audit": "full"
   },
