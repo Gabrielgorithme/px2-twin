@@ -187,9 +187,10 @@ def deck(text, mesh, alpha, n_contacts, steps):
     return out
 
 
-def balls(fine=1.0):
-    """Mesh s2 (fine 1) and s3."""
-    return [{"at": [-56.66, 1.46, 7.1], "r": 0.15, "h": 0.2}, {"at": [EDGE[0] - 0.2, EDGE[1] - 0.08, 0.4], "r": 0.3, "h": 0.21 * fine}]
+def balls(fine=1.0, wall=None):
+    """Mesh s2 (fine 1) and s3; wall: element size (mm) in the wall ahead of the front screw (meshes f1, f2)."""
+    more = [{"at": [-28.7, y, 0.4], "r": 0.9, "h": wall} for y in (4.6, 5.6, SEATS["front"] - 0.4)] if wall else []
+    return more + [{"at": [-56.66, 1.46, 7.1], "r": 0.15, "h": 0.2}, {"at": [EDGE[0] - 0.2, EDGE[1] - 0.08, 0.4], "r": 0.3, "h": 0.21 * fine}]
 
 
 def solve(c, mu, alpha, mats=None, steps=(1.0, 0.02, 1.0), timeout=5400, first_inc=0.5, balls=()):

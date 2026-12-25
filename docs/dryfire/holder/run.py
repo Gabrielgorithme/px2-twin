@@ -2,7 +2,7 @@
 
     python -m docs.dryfire.holder.run <load>:<gap>:<mu>:<mesh>[:<variant>] ...     -> results.json
     python -m docs.dryfire.holder.run <case>@<folder in fe_cache>     reads a solve that finished after its session ended
-load dry | shot; gap all | front | rear | centred (model.GAPS); mesh c (coarse: forces and movement only) | s, s2, s3 (three sizes at the judged corners) | a | b (stresses)
+load dry | shot; gap all | front | rear | centred (model.GAPS); mesh c (coarse: forces and movement only) | s, s2, s3 (three sizes at the judged corners) | f1, f2 (s2 plus two sizes in the wall ahead of the front screw) | a | b (stresses)
 """
 from __future__ import annotations
 
@@ -18,7 +18,8 @@ from tools.fe import ccx
 
 OUT = M.HERE / "results.json"
 LOADS = {"dry": "dry_5050", "shot": "shot_154gr_E40"}
-MESH = {"c": dict(h=3.0), "s": dict(h=3.0, hb=0.26, only=True), "s2": dict(h=3.0, hb=0.26, only=True), "s3": dict(h=3.0, hb=0.18, only=True), "a": dict(h=2.0, hw=0.45, hb=0.30), "b": dict(h=2.0, hw=0.45, hb=0.17)}
+MESH = {"c": dict(h=3.0), "s": dict(h=3.0, hb=0.26, only=True), "s2": dict(h=3.0, hb=0.26, only=True), "s3": dict(h=3.0, hb=0.18, only=True), "f1": dict(h=3.0, hb=0.26, only=True), "f2": dict(h=3.0, hb=0.26, only=True), "a": dict(h=2.0, hw=0.45, hb=0.30), "b": dict(h=2.0, hw=0.45, hb=0.17)}
+WALL = {"f1": 0.36, "f2": 0.24}                                         # s2 plus this element size in the wall ahead of the front screw
 NAMES = ("preload", "fire", "after", "fire 2")
 AS, DS = 8.78, 3.344                                                    # M4: stress area, its diameter (mm)
 SY_BOLT = {"12.9": 1100.0, "8.8": 640.0}
@@ -82,6 +83,8 @@ def read(d, inp, mesh, gaps):
                  move_mm=dict(along=float(U[lip, 0].mean() - U[end, 0].mean()), out=float(U[lip, 1].mean() - U[end, 1].mean())),
                  yielded_mm3=dict(holder=el(0), riser=el(1)))
         z = {n: around(X, vm, pe, hold[np.linalg.norm(X[hold] - c, axis=1) < r]) for n, (c, r) in {**SPOTS, "behind the rear screw": ((M.EDGE[0] + 0.05, M.EDGE[1], 0.7), 1.2)}.items()}
+        face = X[hold][np.abs(X[hold, 2]) < 0.05][:, 0].max()                # the holder's free front face
+        z["front wall, free face"] = around(X, vm, pe, hold[(X[hold, 0] > face - 0.02) & (X[hold, 2] < 5) & (X[hold, 1] > 3.9)])
         for nm, x in M.SCREWS.items():
             z[f"hole {nm}"] = around(X, vm, pe, hold[(np.hypot(X[hold, 0] - x, X[hold, 2]) < 3.8) & (X[hold, 1] > 3.9)])
             z[f"riser thread {nm}"] = around(X, vm, pe, ris[(np.hypot(X[ris, 0] - x, X[ris, 2]) < 3.4) & (X[ris, 1] > -2)])
@@ -110,7 +113,7 @@ def main():
         if "@" in tail:                                                  # read a finished folder (the mesher is not repeatable, so a rerun would solve again)
             d, inp, mesh = M.saved(tail.split("@")[1], c["name"])
         else:
-            d, inp, mesh = M.solve(c, float(q[2]), M.ALPHA, mats=mod.get("mats"), balls=M.balls(0.7 if q[3] == "s3" else 1.0) if q[3] in ("s2", "s3") else [], steps=(1.0,) if q[0] == "dry" and (mod or q[3] in ("s2", "s3")) else (1.0, 0.02))        # those: no unloading step
+            d, inp, mesh = M.solve(c, float(q[2]), M.ALPHA, mats=mod.get("mats"), balls=M.balls(0.7 if q[3] == "s3" else 1.0, WALL.get(q[3])) if q[3] in ("s2", "s3", "f1", "f2") else [], steps=(1.0,) if q[0] == "dry" and (mod or q[3] in ("s2", "s3", "f1", "f2")) else (1.0, 0.02))        # those: no unloading step
         r = read(d, inp, mesh, gaps)
         out = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
         out[a] = r
