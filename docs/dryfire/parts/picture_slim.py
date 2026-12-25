@@ -39,7 +39,7 @@ def tint(n):
 
 
 def cylinder(c, r, z0, z1):
-    return pv.Cylinder((c[0], c[1], 0.5 * (z0 + z1)), (0, 0, 1), r, z1 - z0, 72)
+    return pv.Cylinder(center=(c[0], c[1], 0.5 * (z0 + z1)), direction=(0, 0, 1), radius=r, height=z1 - z0, resolution=72)
 
 
 def joint(kw, side):
@@ -48,6 +48,7 @@ def joint(kw, side):
     zs, zt, zg, rk = G.Z_TOP + kw["shape"].get("rise", 0.0), kw["zt"], kw["zg"], kw["knob_r"]
     zb = G.Z_BOT - kw["shape"]["drop"]
     _, _, dk, hk = M8.values()
+    rw, tw = kw.get("wash") or (8.0, 1.6)
     t = np.linspace(0, np.pi, 24)
     prof = [(rk, zg - 1.5), *[(rk - 1.5 * np.sin(a), zg - 1.5 * np.cos(a)) for a in t], (rk, zg + 1.5), (rk, zt), (5.0, zt)]
     foot = kw.get("foot_r", rk)
@@ -57,8 +58,8 @@ def joint(kw, side):
     prof = [(5.0, zs), (foot, zs)] + prof
     line = pv.lines_from_points(np.array([[r, 0, z] for r, z in prof]))
     knob = line.extrude_rotate(resolution=90, capping=False).translate([*c, 0])
-    out = [(knob, NEW), (cylinder(c, dk, zt, zt + hk), "#6d747e"), (pv.Cylinder((c[0], c[1], zt + hk + 0.02), (0, 0, 1), 3.45, 0.06, 6), "#15181c"),
-           (cylinder(c, 8.0, zb - 1.6, zb), "#3a3f46"), (pv.Cylinder((c[0], c[1], zb - 4.85), (0, 0, 1), 7.5, 6.5, 6), "#3a3f46")]
+    out = [(knob, NEW), (cylinder(c, dk, zt, zt + hk), "#6d747e"), (pv.Cylinder(center=(c[0], c[1], zt + hk + 0.02), direction=(0, 0, 1), radius=3.45, height=0.06, resolution=6), "#15181c"),
+           (cylinder(c, rw, zb - tw, zb), "#3a3f46"), (pv.Cylinder(center=(c[0], c[1], zb - tw - 3.25), direction=(0, 0, 1), radius=7.5, height=6.5, resolution=6), "#3a3f46")]
     d = D * [1, side]
     n = np.array([-d[1], d[0]])
     th = np.linspace(-0.62 * np.pi, 0.62 * np.pi, 60)
@@ -114,17 +115,17 @@ def main(name):
             ("Slimmer", [(slim, NEW)] + [q for s in (1, -1) for q in joint(CASES[name], s)], slim, NEW)]
     base = [(m, tint(n)) for n, m in rest.items()]
     cam = [(-95.0, 175.0, 260.0), (-196.0, 13.0, 14.0), (0, 0, 1)]
-    fig = plt.figure(figsize=(18, 13), facecolor=BG)
-    fig.text(0.5, 0.965, "The cable mount that survives a dry fire, made slimmer", ha="center", va="center", fontsize=30, weight="bold", color=INK)
+    fig = plt.figure(figsize=(18, 11), facecolor=BG)
+    fig.text(0.5, 0.96, "The cable mount that survives a dry fire, made slimmer", ha="center", va="center", fontsize=30, weight="bold", color=INK)
     y = old.bounds[1]
     for i, (title, extra, m, col) in enumerate(sets):
         x0 = 0.01 + i * 0.33
         new = i > 0
-        fig.text(x0 + 0.16, 0.915, title, ha="center", va="center", fontsize=27, weight="bold", color=WARM if new else INK)
-        ax = fig.add_axes([x0, 0.44, 0.32, 0.45])
+        fig.text(x0 + 0.16, 0.9, title, ha="center", va="center", fontsize=27, weight="bold", color=WARM if new else INK)
+        ax = fig.add_axes([x0, 0.335, 0.32, 0.535])
         ax.imshow(shot(base, extra, cam, (1150, 1170), 1.75))
         ax.set_axis_off()
-        ax = fig.add_axes([x0, 0.02, 0.32, 0.38])
+        ax = fig.add_axes([x0, 0.02, 0.32, 0.30])
         for n, q in rest.items():
             lo, hi = q.bounds
             if lo[0] < X_CUT < hi[0] and hi[1] > 0 and lo[1] < 50 and hi[2] > -4 and lo[2] < 30:

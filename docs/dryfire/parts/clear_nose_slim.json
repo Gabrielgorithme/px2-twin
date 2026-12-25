@@ -1,20 +1,20 @@
 {
  "label": "simulated (mesh distances, twin mesh set px2_2026-12-21 and the twin's dry-fire cycle)",
  "added_metal": {
-  "points": 6268,
+  "points": 5856,
   "box_B": [
    [
     -221.73,
-    -53.48,
-    8.5
+    -52.48,
+    9.0
    ],
    [
-    -174.98,
-    53.38,
+    -175.98,
+    52.38,
     23.0
    ]
   ],
-  "furthest_out_mm": 5.39
+  "furthest_out_mm": 4.48
  },
  "at_rest": [
   [
@@ -30,27 +30,9 @@
    "LoadCableM_ext#1",
    0.0,
    [
-    -192.93,
-    -46.81,
+    -192.6,
+    -30.3,
     19.0
-   ]
-  ],
-  [
-   "M6 Nut#1",
-   0.0,
-   [
-    -187.63,
-    43.41,
-    8.5
-   ]
-  ],
-  [
-   "M6 Nut#2",
-   0.0,
-   [
-    -187.63,
-    -43.51,
-    8.5
    ]
   ],
   [
@@ -63,39 +45,39 @@
    ]
   ],
   [
-   "CableKnob#1",
+   "M6 Washer#1",
    0.01,
    [
-    -186.8,
-    33.29,
+    -186.34,
+    34.19,
+    9.0
+   ]
+  ],
+  [
+   "M6 Washer#2",
+   0.01,
+   [
+    -191.98,
+    -44.38,
+    9.25
+   ]
+  ],
+  [
+   "CableKnob#1",
+   0.02,
+   [
+    -186.82,
+    33.32,
     19.0
    ]
   ],
   [
    "CableKnob#2",
-   0.01,
+   0.02,
    [
-    -186.8,
-    -33.41,
+    -186.82,
+    -33.42,
     19.0
-   ]
-  ],
-  [
-   "M6 Washer#1",
-   0.06,
-   [
-    -194.86,
-    34.32,
-    9.52
-   ]
-  ],
-  [
-   "M6 Washer#2",
-   0.07,
-   [
-    -192.63,
-    -44.27,
-    9.52
    ]
   ],
   [
@@ -114,6 +96,24 @@
     -221.58,
     -10.76,
     19.21
+   ]
+  ],
+  [
+   "M6 Nut#1",
+   0.3,
+   [
+    -188.17,
+    43.63,
+    9.0
+   ]
+  ],
+  [
+   "M6 Nut#2",
+   0.32,
+   [
+    -192.89,
+    -33.46,
+    9.0
    ]
   ],
   [
@@ -144,18 +144,6 @@
   "moving_parts": 13,
   "closest": [
    [
-    "cable_secondary_right",
-    0.79,
-    "shape, radius 1.5 taken off",
-    45,
-    "draw.draw",
-    [
-     -176.41,
-     -38.82,
-     19.0
-    ]
-   ],
-   [
     "cable_secondary_left",
     0.79,
     "shape, radius 1.5 taken off",
@@ -168,6 +156,18 @@
     ]
    ],
    [
+    "cable_secondary_right",
+    0.79,
+    "shape, radius 1.5 taken off",
+    81,
+    "draw.draw",
+    [
+     -184.28,
+     -30.81,
+     19.0
+    ]
+   ],
+   [
     "Sear#1",
     1.27,
     "sear",
@@ -176,14 +176,7 @@
    ],
    [
     "5x33 Dowel#1",
-    2.94,
-    "carriage",
-    120,
-    "latch.pull_away"
-   ],
-   [
-    "M5 4mm Thick Spacer#1",
-    5.27,
+    3.9,
     "carriage",
     120,
     "latch.pull_away"
@@ -194,6 +187,13 @@
     "sear",
     220,
     "launch.launch"
+   ],
+   [
+    "M5 4mm Thick Spacer#1",
+    5.78,
+    "carriage",
+    120,
+    "latch.pull_away"
    ],
    [
     "TriggerLeft#1",
@@ -211,28 +211,28 @@
    ],
    [
     "PlateArm#1",
-    7.04,
+    7.29,
     "lever",
     0,
     "return.rest"
    ],
    [
     "PlateArm_ M#1",
-    7.04,
+    7.29,
     "lever",
     0,
     "return.rest"
    ],
    [
     "2x2 Oblong Slider_RearPin_D5#1",
-    8.13,
+    8.28,
     "cushion_rear",
     120,
     "latch.pull_away"
    ],
    [
     "2x2 Oblong Slider_RearPin_D5#2",
-    8.19,
+    8.34,
     "cushion_rear",
     120,
     "latch.pull_away"
@@ -246,7 +246,7 @@
    ],
    [
     "PlateSliderV3#1",
-    10.73,
+    10.85,
     "carriage",
     120,
     "latch.pull_away"
