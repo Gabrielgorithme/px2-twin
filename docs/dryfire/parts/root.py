@@ -43,6 +43,8 @@ CASES |= {"y5": Y7(), "y5n": Y7(topc=False), "y5m": Y7(topc=False, mid_r=0.75), 
 Z14 = lambda rise, zc, **k: Y7(**dict(dict(topc=False, mid_r=0.75, nohole=True, drop=1.9, relief=0.0, rise=rise, zc=zc), **k))  # noqa: E731
 CASES |= {"q0c21": Z14(0.0, 21.0), "q1c21": Z14(1.0, 21.0), "q1c22": Z14(1.0, 22.0), "q2c22": Z14(2.0, 22.0), "q2c23": Z14(2.0, 23.0)}
 CASES |= {"q1m95": Z14(1.0, 21.0, mid_r=0.95), "q1c205": Z14(1.0, 20.5), "q05c21": Z14(0.5, 21.0)}
+# still slimmer: underside at z 9.0 (14.0 high), nose R14
+CASES |= {"q3": Z14(1.0, 21.0, drop=1.4, rn=14.0, blend=8.0, rc=11.0), "q4": Z14(1.0, 21.0, drop=1.4), "q5": Z14(1.0, 21.0, drop=1.4, rn=14.0, blend=5.0, rc=11.0)}
 FRONT_H = {"a": 0.8, "b": 0.42, "c": 0.25, "m": 0.4, "n": 0.25}       # :m :n = the plate's middle and the root's rear end finer
 
 

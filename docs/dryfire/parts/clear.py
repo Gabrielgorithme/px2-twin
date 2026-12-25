@@ -39,9 +39,10 @@ def main(name=T.PICK, tag="dp"):
     m8 = kw.get("m8")                                            # shoulder d 10: M8 nut 13 across flats, 8 high; washer d 16
     _, _, dk, hk = T.M8.values() if m8 else T.SCREW
     rn, hn, rw, rt = (7.5, 6.5, 8.0, 4.0) if m8 else (5.8, 5.0, 6.0, 3.0)
+    rw, tw = kw.get("wash") or (rw, 1.6)
     lt = 13.0 if m8 else 11.0                                    # thread length, ISO 7379
-    pieces = {"cable's eye": (kw.get("knob_r", 7.5) + 1.5, kw.get("zg", 20.0) - 1.5, kw.get("zg", 20.0) + 1.5), "knob": (kw.get("knob_r", 7.5), G.Z_TOP + kw["shape"].get("rise", 0.0), zt), "screw head": (dk, zt, zt + hk), "nut": (rn, zb - 1.6 - hn, zb - 1.6), "washer": (rw, zb - 1.6, zb),
-              "thread's end": (rt, zt - kw.get("ls", 12.0) - lt, zb - 1.6 - hn)}
+    pieces = {"cable's eye": (kw.get("knob_r", 7.5) + 1.5, kw.get("zg", 20.0) - 1.5, kw.get("zg", 20.0) + 1.5), "knob": (kw.get("knob_r", 7.5), G.Z_TOP + kw["shape"].get("rise", 0.0), zt), "screw head": (dk, zt, zt + hk), "nut": (rn, zb - tw - hn, zb - tw), "washer": (rw, zb - tw, zb),
+              "thread's end": (rt, zt - kw.get("ls", 12.0) - lt, zb - tw - hn)}
     for k, (r, z0, z1) in pieces.items():
         rows = []
         for i, c in enumerate(centres):

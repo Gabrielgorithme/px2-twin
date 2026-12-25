@@ -31,15 +31,26 @@ TIP = 24.0
 M8 = dict(RS=5.0, RC=3.23, DK=8.0, K_HEAD=7.0)                 # shoulder d 10, thread M8 (core 6.47), head d 16 x 7
 
 
-def joint(gmsh, zt, zb, delta, knob_r=7.5, bore=4.05, kc=0.0, ls=12.0, zg=20.0, m8=False, kr=0.0, zs=18.0, foot_r=0.0):
+def band(R, foot_r):
+    """Half height of the groove where both its sides are there."""
+    return float(np.sqrt(1.5**2 - (R - foot_r) ** 2))
+
+
+def joint(gmsh, zt, zb, delta, knob_r=7.5, bore=4.05, kc=0.0, ls=12.0, zg=20.0, m8=False, kr=0.0, zs=18.0, foot_r=0.0, wash=()):
     """Knob and screw. zt: knob's top face, zb: wing's underside. m8: the next size of shoulder screw. kr: round at the bore's lower end, in place of kc there. zs: the wing's top, the knob's seat.
-    foot_r: knob's radius below the groove, when smaller than knob_r: no thin lip under the cable."""
+    foot_r: knob's radius below the groove, when smaller than knob_r: no thin lip under the cable; the groove is then cut in two
+    bands, so that the rope's pressure stops on an edge of the mesh. wash: washer's radius and thickness, in place of 8 (6 for M6) x 1.5."""
     RS, RC, DK, K_HEAD = M8.values() if m8 else SCREW
     occ = gmsh.model.occ
     s = G.F + GAP * D
     k = s + (bore - RS) * D
     knob, _ = occ.cut([(3, occ.addCylinder(k[0], k[1], zs, 0, 0, zt - zs, knob_r))],
-                      [(3, occ.addCylinder(k[0], k[1], zs - 1.0, 0, 0, 12.0, bore)), (3, occ.addTorus(k[0], k[1], zg, knob_r, 1.5))])
+                      [(3, occ.addCylinder(k[0], k[1], zs - 1.0, 0, 0, 12.0, bore)), *([] if foot_r else [(3, occ.addTorus(k[0], k[1], zg, knob_r, 1.5))])])
+    if foot_r:
+        b = band(knob_r, foot_r)
+        for z0, z1 in ((-b, b), (b, 2.0), (-2.0, -b)):
+            t, _ = occ.intersect([(3, occ.addTorus(k[0], k[1], zg, knob_r, 1.5))], [(3, occ.addCylinder(k[0], k[1], zg + z0, 0, 0, z1 - z0, knob_r + 3.0))])
+            knob, _ = occ.cut(knob, t)
     if kc:                                                       # kc x 45 deg at both ends of the knob's bore
         o = 0.2
         if not kr:
@@ -51,22 +62,23 @@ def joint(gmsh, zt, zb, delta, knob_r=7.5, bore=4.05, kc=0.0, ls=12.0, zg=20.0, 
         rim, _ = occ.cut([(3, occ.addCylinder(k[0], k[1], zs - 1.0, 0, 0, zg - zs + 1.0, knob_r + 1.0))], [(3, occ.addCylinder(k[0], k[1], zs - 1.0, 0, 0, zg - zs + 1.0, foot_r))])
         knob, _ = occ.cut(knob, rim)
     x, y = s
+    rw, tw = wash or (8.0 if m8 else 6.0, 1.5)
     ze = zt - ls
     if ze < zb + 0.05:
         raise RuntimeError(f"the shoulder (ends z {ze}) would bottom on the washer (z {zb})")
     parts = [(3, occ.addCylinder(x, y, ze, 0, 0, ls, RS)), (3, occ.addCylinder(x, y, zt, 0, 0, K_HEAD, DK)),
-             (3, occ.addCylinder(x, y, zb - 6.5, 0, 0, ze - zb + 6.5, RC)), (3, occ.addCylinder(x, y, zb - 6.5, 0, 0, 5.0, RC + 2.613))]
-    ring, _ = occ.cut([(3, occ.addCylinder(x, y, zb - 1.5, 0, 0, 1.5 + delta, 8.0 if m8 else 6.0))], [(3, occ.addCylinder(x, y, zb - 1.5, 0, 0, 2.0, RC + 0.813))])
+             (3, occ.addCylinder(x, y, zb - 5.0 - tw, 0, 0, ze - zb + 5.0 + tw, RC)), (3, occ.addCylinder(x, y, zb - 5.0 - tw, 0, 0, 5.0, RC + 2.613))]
+    ring, _ = occ.cut([(3, occ.addCylinder(x, y, zb - tw, 0, 0, tw + delta, rw))], [(3, occ.addCylinder(x, y, zb - tw, 0, 0, tw + 0.5, RC + 0.813))])
     steel, _ = occ.fuse(parts[:1], parts[1:] + ring)
     return knob, steel
 
 
-def build(gmsh, zt=22.0, delta=0.03, bore=4.05, kc=0.0, ls=12.0, knob_r=7.5, zg=20.0, tip=False, m8=False, kr=0.0, foot_r=0.0, **p):
+def build(gmsh, zt=22.0, delta=0.03, bore=4.05, kc=0.0, ls=12.0, knob_r=7.5, zg=20.0, tip=False, m8=False, kr=0.0, foot_r=0.0, wash=(), **p):
     occ = gmsh.model.occ
     w = G.wing(gmsh, **p)
     if tip:                                                      # the wing's end alone, held at y 24: to compare knobs and slot edges
         w, _ = occ.intersect(w, [(3, occ.addBox(-260, TIP, 0, 90, 60, 40))])
-    knob, steel = joint(gmsh, zt, G.Z_BOT - p.get("drop", 0.0), delta, bore=bore, kc=kc, ls=ls, knob_r=knob_r, zg=zg, m8=m8, kr=kr, zs=G.Z_TOP + p.get("rise", 0.0), foot_r=foot_r)
+    knob, steel = joint(gmsh, zt, G.Z_BOT - p.get("drop", 0.0), delta, bore=bore, kc=kc, ls=ls, knob_r=knob_r, zg=zg, m8=m8, kr=kr, zs=G.Z_TOP + p.get("rise", 0.0), foot_r=foot_r, wash=wash)
     occ.synchronize()
     if len(knob) != 1 or len(steel) != 1:
         raise RuntimeError(f"joint bodies {knob} {steel}")
@@ -91,7 +103,7 @@ def rope(K, R, zg, Ts, foot_r=0.0):
     if foot_r:
         a, seg = np.sqrt(1.5**2 - (R - foot_r) ** 2), lambda z: 0.5 * (z * np.sqrt(1.5**2 - z * z) + 1.5**2 * np.arcsin(z / 1.5))
         area = 4 * (R * a - seg(a))
-    b = min(1.49, np.sqrt(1.5**2 - (R - foot_r) ** 2)) if foot_r else 1.49
+    b = band(R, foot_r) if foot_r else 1.49
     box = [[-260, 0, zg - b], [-170, 60, zg + b]]
     return fe.pressure([{"ball": [q[0], q[1], zg, 1.62], "box": box, "body": 1, "centroid": True} for q in at], Ts / area)
 
@@ -161,7 +173,7 @@ def rings(names):
         print("DONE", n, r["key"], len(X), round(r["solve_s"]), r.get("mem_GB"), d[n]["applied_N"], o, r["warnings"], flush=True)
 
 
-def case(name, shape, Ts=5050.0, zt=22.0, delta=0.03, h=0.4, hc=0.35, mu=0.2, ep=False, inc=1.0, wrap=False, hk=0.9, bore=4.05, kc=0.0, tag="v1", root=False, ls=12.0, knob_r=7.5, zg=20.0, tip=False, m8=False, kr=0.0, lean=False, hr=0.0, hm=0.0, foot_r=0.0):
+def case(name, shape, Ts=5050.0, zt=22.0, delta=0.03, h=0.4, hc=0.35, mu=0.2, ep=False, inc=1.0, wrap=False, hk=0.9, bore=4.05, kc=0.0, tag="v1", root=False, ls=12.0, knob_r=7.5, zg=20.0, tip=False, m8=False, kr=0.0, lean=False, hr=0.0, hm=0.0, foot_r=0.0, wash=()):
     """hr: size at the front edge where the wing leaves the root (0.9 otherwise). hm: size at the pocket corner and the M2 hole in the plate's middle. lean: the screw's head and the knob's unloaded front half meshed coarser, to keep the solve under Winder's 12 GB. h: slot edge; hc: rear corner; hk: knob. wrap: the cord presses the same all round the back half of the groove, else cos law."""
     from tools import fe
     zb, zs = G.Z_BOT - shape.get("drop", 0.0), G.Z_TOP + shape.get("rise", 0.0)
@@ -189,7 +201,7 @@ def case(name, shape, Ts=5050.0, zt=22.0, delta=0.03, h=0.4, hc=0.35, mu=0.2, ep
         wing["plastic"] = sc.PLASTIC
     c = dict(name=name, h=2.5, curvature=0, clamp_skip=1.4, converge=False, second_order_linear=1, high_order_optimize=0, fields=fields, refine=balls,
              peak_in={"box": [[-230, 21, 9], [-170, 53, zs + 1.0]], "body": 0}, first_inc=inc,
-             geometry={"py": "docs.dryfire.parts.tens:build", "cache_tag": tag, "args": dict(zt=zt, delta=delta, bore=bore, **(dict(kc=kc) if kc else {}), **(dict(ls=ls) if ls != 12.0 else {}), **(dict(knob_r=knob_r) if knob_r != 7.5 else {}), **(dict(zg=zg) if zg != 20.0 else {}), **(dict(tip=True) if tip else {}), **(dict(m8=True) if m8 else {}), **(dict(kr=kr) if kr else {}), **(dict(foot_r=foot_r) if foot_r else {}), **shape)})
+             geometry={"py": "docs.dryfire.parts.tens:build", "cache_tag": tag, "args": dict(zt=zt, delta=delta, bore=bore, **(dict(kc=kc) if kc else {}), **(dict(ls=ls) if ls != 12.0 else {}), **(dict(knob_r=knob_r) if knob_r != 7.5 else {}), **(dict(zg=zg) if zg != 20.0 else {}), **(dict(tip=True) if tip else {}), **(dict(m8=True) if m8 else {}), **(dict(kr=kr) if kr else {}), **(dict(foot_r=foot_r) if foot_r else {}), **(dict(wash=list(wash)) if wash else {}), **shape)})
     c["material"] = [wing, dict(wing), {"name": "steel", "E": 210000.0, "nu": 0.30, "Sy": 1080.0}]
     c["fix"] = [fe.fix(fe.plane("y", G.Y_SYM, body=0), "y", label="mirror plane"),
                 fe.fix({"plane": ["y", 10.5], "box": [[-251, 10.4, 13.0], [-224.5, 10.6, 23.5]], "body": 0}, label="handle clamp")]
@@ -207,7 +219,7 @@ def case(name, shape, Ts=5050.0, zt=22.0, delta=0.03, h=0.4, hc=0.35, mu=0.2, ep
         fe.contact(fe.plane("z", zs, body=0, ball=[K[0], K[1], zs, 9.0]), fe.plane("z", zs, body=1), mu=mu, k=sc.KC),
         fe.contact(fe.cyl([S[0], S[1], 0], [0, 0, 1], RS, body=2, tol=0.05, centroid=True, box=[[-260, 0, zb - 0.1], [-170, 60, zs - 0.6]], ball=[*fr, 9.6 if not m8 else 9.4]),
                    {"cyl": [[G.F[0], G.F[1], 0], [0, 0, 1], RS + 0.05], "tol": 0.05, "box": [[-260, 0, zb], [-170, 60, zs - 0.4]], "ball": [*fr, 9.6 if not m8 else 9.4], "body": 0, "centroid": True}, mu=mu, k=sc.KC),
-        fe.contact(fe.plane("z", zb, body=0, ball=[K[0], K[1], zb, 7.5]), fe.plane("z", zb + delta, body=2), mu=mu, k=sc.KC),
+        fe.contact(fe.plane("z", zb, body=0, ball=[K[0], K[1], zb, wash[0] - 0.3 if wash else 7.5]), fe.plane("z", zb + delta, body=2), mu=mu, k=sc.KC),
         fe.contact(fe.plane("z", zt, body=1), fe.plane("z", zt, body=2), mu=mu, k=sc.KC),
         fe.contact(fe.cyl([K[0], K[1], 0], [0, 0, 1], bore, body=1, tol=0.05, centroid=True, box=[[-260, 0, zs - 0.1], [-170, 60, zt + 0.1]], ball=[*rear, 9.6 if not m8 else 9.4]),
                    fe.cyl([S[0], S[1], 0], [0, 0, 1], RS, body=2, tol=0.05, centroid=True, box=[[-260, 0, zs - 0.5], [-170, 60, zt + 0.1]], ball=[*rear, 9.6 if not m8 else 9.4]), mu=mu, k=sc.KC)]
@@ -306,6 +318,13 @@ def SL(rise=1.0, tip=False, shape=None, **k):
 
 CASES |= {"t9": dict(TP(**dict(S8, nohole=True), h=0.4, hc=0.7), hr=0.0, hm=0.0), "u0": SL(0.0, True), "u1": SL(1.0, True), "u1k11": SL(1.0, True, knob_r=11.0), "u05": SL(0.5, True)}
 CASES |= {"w10": SL(foot_r=9.0), "w10_fine": SL(foot_r=9.0, h=0.32, hk=0.62, hr=0.36), "w10_5350": SL(foot_r=9.0, Ts=5350.0)}
+# w11: thrown away, its load leaned 81 N downwards (see rope)
+# w12 = w11 with the groove cut so that the load is level, and a large M8 washer (d 24 x 2, ISO 7093) under the nut
+W12 = dict(foot_r=9.0, zt=24.0, ls=12.0, wash=(12.0, 2.0), tag="w2")
+CASES |= {"w12": SL(**W12), "w12_fine": SL(**W12, h=0.32, hk=0.68, hr=0.36), "w12_5350": SL(**W12, Ts=5350.0)}
+# w13 = w12 made slimmer again: underside at z 9.0 (14.0 high), nose R14, knob d 18
+W13 = dict(W12, knob_r=9.0, foot_r=8.0, shape=dict(drop=1.4, rn=14.0, blend=8.0, rc=11.0))
+CASES |= {"w13": SL(**W13), "w13_fine": SL(**W13, h=0.32, hk=0.62, hr=0.36), "w13_5350": SL(**W13, Ts=5350.0)}
 # w11 = w10 with a 5 mm knob and a 12 mm shoulder, so the screw head stands 1 mm lower. Ts is what is asked: the band of whole faces gives 1.6 % less, so 5135 is 5050 N on the cable and 5440 is 5350
 CASES |= {"w11": SL(foot_r=9.0, zt=24.0, ls=12.0, Ts=5135.0), "w11_fine": SL(foot_r=9.0, zt=24.0, ls=12.0, h=0.32, hk=0.62, hr=0.36), "w11_5350": SL(foot_r=9.0, zt=24.0, ls=12.0, Ts=5440.0)}
 PICK = "s9"
