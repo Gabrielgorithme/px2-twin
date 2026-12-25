@@ -73,12 +73,12 @@
    ]
   ]
  },
- "groove floor D17": {
-  "eye_outside_r": 11.46,
+ "groove floor D17.4": {
+  "eye_outside_r": 11.66,
   "closest": [
    [
     "5x33 Dowel#1",
-    13.2,
+    13.07,
     [
      120,
      "latch.pull_away"
@@ -86,7 +86,7 @@
    ],
    [
     "M5 4mm Thick Spacer#1",
-    14.05,
+    13.91,
     [
      120,
      "latch.pull_away"
@@ -94,7 +94,7 @@
    ],
    [
     "SliderBody_OutPlateV2#1",
-    14.54,
+    14.34,
     [
      0,
      "return.rest"
@@ -102,7 +102,7 @@
    ],
    [
     "MirrorSliderBody_OutPlateV2#1",
-    14.54,
+    14.34,
     [
      0,
      "return.rest"
@@ -110,7 +110,7 @@
    ],
    [
     "StopDowel3x24#1",
-    15.07,
+    14.87,
     [
      0,
      "return.rest"
@@ -118,7 +118,7 @@
    ],
    [
     "TriggerPivotPin#1",
-    15.85,
+    15.66,
     [
      0,
      "return.rest"
@@ -126,7 +126,7 @@
    ],
    [
     "SliderBody_MidPlate2#1",
-    16.54,
+    16.34,
     [
      0,
      "return.rest"
@@ -134,7 +134,7 @@
    ],
    [
     "SliderBody_MidPlate2#2",
-    16.54,
+    16.34,
     [
      0,
      "return.rest"
