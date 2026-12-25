@@ -108,10 +108,10 @@ def slot_seg(r):
             ("line", (L - r * nv, inner)), ("line", (inner, F - r * nu))]
 
 
-def slot_tools(occ, r, cham, low=0.0, zb=0.0):
+def slot_tools(occ, r, cham, low=0.0, zb=0.0, top=Z_TOP):
     """The slot, r half wide, with a cham x 45 deg edge at the top, and low x 45 deg at the underside zb, under the washer."""
     out = [e for e in occ.extrude([(2, wire_face(occ, slot_seg(r), 5.0))], 0, 0, 14.0) if e[0] == 3]
-    w = [occ.addWire(wire_curves(occ, slot_seg(rr), z)) for z, rr in ((Z_TOP - cham, r), (Z_TOP + 0.5, r + cham + 0.5))]
+    w = [occ.addWire(wire_curves(occ, slot_seg(rr), z)) for z, rr in ((top - cham, r), (top + 0.5, r + cham + 0.5))]
     out += [e for e in occ.addThruSections(w, makeSolid=True, makeRuled=True) if e[0] == 3]
     if low:
         w = [occ.addWire(wire_curves(occ, slot_seg(rr), z)) for z, rr in ((zb - 0.5, r + low + 0.5), (zb + low, r))]
@@ -266,13 +266,15 @@ def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5, ramp=True, rcove=1.5, low=0.0, 
     return w
 
 
-def root_round(occ, R, seg=None):
+def root_round(occ, R, seg=None, top=Z_TOP):
     """Metal that makes the R1.5 inside round between the wing's top (z 18) and the plate's rounded edge (R3 about y 16.5, z 20) an R
     one, tangent to both, between today's rear and front edges, side faces flush with them (the 1 x 45 deg edges are filled there).
-    seg: the new wing's outline, which its side faces follow from SEAM on: no step where the wing's front edge turns away."""
-    yc = 16.5 + math.sqrt((R + 3) ** 2 - (R - 2) ** 2)
-    t = np.array([16.5, 20.0]) + 3 * np.array([yc - 16.5, R - 2]) / (R + 3)
-    p = [occ.addPoint(-222.0, y, z) for y, z in ((15.6, 21.0), t, (yc, 18.0 + R), (yc, 18.0), (yc, 16.2), (17.5, 16.2), (17.5, 18.2), (15.6, 18.2))]
+    seg: the new wing's outline, which its side faces follow from SEAM on: no step where the wing's front edge turns away.
+    top: the wing's top face, 18 today."""
+    h = top + R - 20.0                                           # the round's centre above the plate edge's
+    yc = 16.5 + math.sqrt((R + 3) ** 2 - h**2)
+    t = np.array([16.5, 20.0]) + 3 * np.array([yc - 16.5, h]) / (R + 3)
+    p = [occ.addPoint(-222.0, y, z) for y, z in ((15.6, 21.0), t, (yc, top + R), (yc, top), (yc, 16.2), (17.5, 16.2), (17.5, 18.2), (15.6, 18.2))]
     c = [occ.addLine(p[0], p[1]), occ.addCircleArc(p[1], p[2], p[3]), *[occ.addLine(p[i], p[(i + 1) % 8]) for i in range(3, 8)]]
     s = [e for e in occ.extrude([(2, occ.addPlaneSurface([occ.addCurveLoop(c)]))], 40.0, 0, 0) if e[0] == 3]
     at = lambda q, d, y: q + d * ((y - q[1]) / d[1])  # noqa: E731
@@ -318,12 +320,13 @@ def tidy(gmsh, keep):
     occ.synchronize()
 
 
-def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, cham=0.5, blend=0.0, relief=0.0, relief_y=18.5, top_r=0.0, plain=False, rtop=0.0, chamb=0.0, topc=True, mid_r=0.0, nohole=False):
+def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, cham=0.5, blend=0.0, relief=0.0, relief_y=18.5, top_r=0.0, plain=False, rtop=0.0, chamb=0.0, topc=True, mid_r=0.0, nohole=False, rise=0.0, bevel=1.0):
     """dimtags of the half part. relief: pocket this deep in the underside over the SafetyBolt's end, up to y relief_y. top_r: see root_round.
     rtop: round on the slot's top edge, in place of the cham x 45 deg one. plain: his CAD's shape untouched. chamb: 45 deg edge at the slot's lower end.
     topc: False leaves out the 1 x 45 deg edge round the wing's top, whose end at the root is a notch.
     mid_r: round in the floor corner of the 1 mm deep pocket under the plate's middle (sharp in his CAD).
-    nohole: the 1.6 mm hole through the plate's middle, empty in the CAD, left out."""
+    nohole: the 1.6 mm hole through the plate's middle, empty in the CAD, left out.
+    rise: the wing's top face this much higher than today's z 18. bevel: 45 deg edge round the wing's underside."""
     occ = gmsh.model.occ
     w = occ.importShapes(str(STEP))
     occ.affineTransform(w, AFFINE)
@@ -336,7 +339,7 @@ def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, ch
         w = pocket_round(gmsh, w, mid_r)
     if not plain:
         w, _ = occ.cut(w, [(3, occ.addBox(-225, SEAM, 0, 60, 40, 40))])                       # today's wing off, the new one on
-        zb = Z_BOT - drop
+        zb, zt = Z_BOT - drop, Z_TOP + rise
         if drop:                                                 # the root's underside, with its R3, goes down as a whole
             zc = 13.45
             low, _ = occ.intersect(w, [(3, occ.addBox(-225, 12.0, 0, 60, 20, zc))], removeObject=False)
@@ -348,9 +351,9 @@ def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, ch
             mid = [q for q in occ.extrude(occ.copy(face), 0, 0, -drop) if q[0] == 3]
             occ.translate(low, 0, 0, -drop)
             w, _ = occ.fuse(w, low + mid)
-        body = [e for e in occ.extrude([(2, wire_face(occ, outline(rn, rc, rl, blend), zb))], 0, 0, Z_TOP - zb) if e[0] == 3]
+        body = [e for e in occ.extrude([(2, wire_face(occ, outline(rn, rc, rl, blend), zb))], 0, 0, zt - zb) if e[0] == 3]
         occ.synchronize()
-        ed = edges_at(gmsh, Z_TOP, body[0]) + edges_at(gmsh, zb, body[0])
+        ed = edges_at(gmsh, zt, body[0]) + edges_at(gmsh, zb, body[0])
         inner = []
         for t in ed:                                             # no chamfer on the closing lines inside the wing's root
             b = gmsh.model.getBoundingBox(1, t)
@@ -360,15 +363,15 @@ def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, ch
         fc = [t for _, t in gmsh.model.getBoundary(body, oriented=False)]
         flat = {round(gmsh.model.getBoundingBox(2, t)[2], 3): t for t in fc if abs(gmsh.model.getBoundingBox(2, t)[2] - gmsh.model.getBoundingBox(2, t)[5]) < 1e-4}
         surf = [flat[min(flat, key=lambda z: abs(z - gmsh.model.getBoundingBox(1, t)[2]))] for t in ed]
-        body = occ.chamfer([body[0][1]], ed, surf, [1.0], removeVolume=True)
+        body = occ.chamfer([body[0][1]], ed, surf, [bevel], removeVolume=True)
         body, _ = occ.cut(body, [(3, occ.addBox(-225, 0, 0, 60, SEAM, 40))])                   # they meet on one plane
         if rtop:
             body = slot_round(gmsh, body, rs, rtop)
         w, _ = occ.fuse(w, body)
         if top_r:
-            w, _ = occ.fuse(w, root_round(occ, top_r, None if topc else outline(rn, rc, rl, blend)))
+            w, _ = occ.fuse(w, root_round(occ, top_r, None if topc else outline(rn, rc, rl, blend), zt))
         if not rtop:
-            w, _ = occ.cut(w, slot_tools(occ, rs, cham, chamb, zb))
+            w, _ = occ.cut(w, slot_tools(occ, rs, cham, chamb, zb, zt))
         if relief:                                               # SafetyBolt: x -211.5 to -207.5, y up to 17.5, top z 6.5; round-ended pocket
             t = [(3, occ.addBox(-213.0, 0, zb - 5, 7.0, relief_y - 3.5, 5.0 + relief)), (3, occ.addCylinder(-209.5, relief_y - 3.5, zb - 5, 0, 0, 5.0 + relief, 3.5))]
             w, _ = occ.cut(w, t)
