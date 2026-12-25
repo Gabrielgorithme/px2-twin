@@ -1,0 +1,277 @@
+{
+ "task": "DRYFIRE-PARTS-CAD",
+ "date": "2026-12-25",
+ "label": "measured in CAD (read back from disk after save, local SolidWorks 2025)",
+ "approval": "Gabriel 12-25 13:15: yes to the slim cable mount (shape w13)",
+ "backup": {
+  "zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-25_CAD-RESYNC-LAST_run2.zip",
+  "zip_sha256": "325651a89b71afef4210e3d5231dab6785aee243e2f3009f78614e2923e21e59",
+  "note": "taken before this task; the four edited files had the same hashes as in it when the edit started"
+ },
+ "changed_files": {
+  "Assemblies/A. Handles.SLDASM": {
+   "before": "9f8b0e846064c67128bcb806a8e34e7d50b0a889a5a00f458c560fa2129c5eb1",
+   "after": "4a40653cbcb336af79ac41e33535c26d6334e6fcd4f3420f352cfb243b7763bc"
+  },
+  "Assemblies/PX2.SLDASM": {
+   "before": "fd28aed92b678f8ae7ec129adbcc6ad7f14e5998f958348e53dc84d6d5b06d33",
+   "after": "fbc61d35db29b6f549d6358e0f2dbc267a2fbd52bbc46ce084a1d0f614f21cba"
+  },
+  "Components/CableKnob.SLDPRT": {
+   "before": "46afc14e1a9803d4f1f11911dbdc55e6eb41b4f40ab5ad86ba45aab86b3f5f6a",
+   "after": "5658c0424b8db20d0e8441fce08bff008ce32d4fe2436f77176684dee291a696"
+  },
+  "Components/Tensioner.SLDPRT": {
+   "before": "b1686a72be64ebfde8e0203cb2e320601ab6aa07c6b54ffbc6c214db094175e2",
+   "after": "e8ff716a538d223fe326f6919107c6a3c1a97257adc53d48125bddbca1615071"
+  },
+  "Fasteners/M8/M8 Nut.SLDPRT": {
+   "before": null,
+   "after": "eb48458d367e7c8d6b32d4b4148841ec7b0b59a0710ed3ba2b0349c5b1131f53"
+  },
+  "Fasteners/M8/M8 Washer.SLDPRT": {
+   "before": null,
+   "after": "d703283ed63fd5797824adc23aa0e38be1fed21f8a1c8b47f675312f0983558b"
+  },
+  "Fasteners/M8/M8x12 Shoulder.SLDPRT": {
+   "before": null,
+   "after": "2120043ba5847f4aa1f5f8846ee72dbf4f81ee5c298c8ffa52266f625ef38ab2"
+  }
+ },
+ "volume_before_mm3": {
+  "Tensioner": 21312.323,
+  "CableKnob": 328.77
+ },
+ "read_back_after": {
+  "Tensioner": {
+   "volume_mm3": 26594.052,
+   "mass_g": 74.7293,
+   "material": "7075-T6 (SN)",
+   "errors": []
+  },
+  "CableKnob": {
+   "volume_mm3": 641.162,
+   "mass_g": 1.8017,
+   "material": "7075-T6 (SN)",
+   "errors": []
+  },
+  "M8 Nut": {
+   "volume_mm3": 756.399,
+   "mass_g": 5.8243,
+   "material": "Alloy Steel",
+   "errors": []
+  },
+  "M8 Washer": {
+   "volume_mm3": 793.943,
+   "mass_g": 6.1134,
+   "material": "Alloy Steel",
+   "errors": []
+  },
+  "M8x12 Shoulder": {
+   "volume_mm3": 2938.411,
+   "mass_g": 22.6258,
+   "material": "Alloy Steel",
+   "errors": []
+  },
+  "Preload": {
+   "errors": [],
+   "axle": [
+    7.85,
+    7.85,
+    7.85,
+    7.85
+   ],
+   "outside": [],
+   "knob": [
+    [
+     "A. Handles-1/M6x16-1",
+     [
+      -316.393,
+      15.0,
+      18.803
+     ]
+    ],
+    [
+     "A. Handles-1/M8 Washer-1",
+     [
+      -190.496,
+      38.499,
+      7.0
+     ]
+    ],
+    [
+     "A. Handles-1/M8 Nut-1",
+     [
+      -190.496,
+      38.499,
+      3.6
+     ]
+    ],
+    [
+     "A. Handles-1/M8x12 Shoulder-1",
+     [
+      -190.496,
+      38.499,
+      31.0
+     ]
+    ],
+    [
+     "A. Handles-1/CableKnob-1",
+     [
+      -190.496,
+      38.499,
+      19.0
+     ]
+    ],
+    [
+     "A. Handles-1/M6x16-3",
+     [
+      -316.393,
+      -15.0,
+      18.803
+     ]
+    ],
+    [
+     "A. Handles-1/M6x16-2",
+     [
+      -316.393,
+      -0.0,
+      18.803
+     ]
+    ],
+    [
+     "A. Handles-1/CableKnob-2",
+     [
+      -190.496,
+      -38.599,
+      19.0
+     ]
+    ],
+    [
+     "A. Handles-1/M8x12 Shoulder-2",
+     [
+      -190.496,
+      -38.599,
+      31.0
+     ]
+    ],
+    [
+     "A. Handles-1/M8 Nut-2",
+     [
+      -190.496,
+      -38.599,
+      3.6
+     ]
+    ],
+    [
+     "A. Handles-1/M8 Washer-2",
+     [
+      -190.496,
+      -38.599,
+      9.0
+     ]
+    ]
+   ]
+  },
+  "Load": {
+   "errors": [],
+   "axle": [
+    7.85,
+    7.85,
+    7.85,
+    7.85
+   ],
+   "outside": [],
+   "knob": [
+    [
+     "A. Handles-1/CableKnob-2",
+     [
+      -190.496,
+      -38.599,
+      19.0
+     ]
+    ],
+    [
+     "A. Handles-1/M8 Nut-2",
+     [
+      -190.496,
+      -38.599,
+      3.6
+     ]
+    ],
+    [
+     "A. Handles-1/M8x12 Shoulder-2",
+     [
+      -190.496,
+      -38.599,
+      31.0
+     ]
+    ],
+    [
+     "A. Handles-1/M8 Washer-2",
+     [
+      -190.496,
+      -38.599,
+      9.0
+     ]
+    ],
+    [
+     "A. Handles-1/M6x16-2",
+     [
+      -316.393,
+      0.0,
+      18.803
+     ]
+    ],
+    [
+     "A. Handles-1/M6x16-3",
+     [
+      -316.393,
+      -15.0,
+      18.803
+     ]
+    ],
+    [
+     "A. Handles-1/M8x12 Shoulder-1",
+     [
+      -190.496,
+      38.499,
+      31.0
+     ]
+    ],
+    [
+     "A. Handles-1/CableKnob-1",
+     [
+      -190.496,
+      38.499,
+      19.0
+     ]
+    ],
+    [
+     "A. Handles-1/M6x16-1",
+     [
+      -316.393,
+      15.0,
+      18.803
+     ]
+    ],
+    [
+     "A. Handles-1/M8 Washer-1",
+     [
+      -190.496,
+      38.499,
+      7.0
+     ]
+    ],
+    [
+     "A. Handles-1/M8 Nut-1",
+     [
+      -190.496,
+      38.499,
+      3.6
+     ]
+    ]
+   ]
+  }
+ }
+}
