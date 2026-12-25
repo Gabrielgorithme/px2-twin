@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "PlateSliderV3#1",
- "mesh_set": "px2_2026-12-22",
- "glb_sha256": "29dff5330ca78ba62b8d6fe0c6b233029310a94ffdd8c38b15d881003982330d",
+ "mesh_set": "px2_2026-12-25",
+ "glb_sha256": "09cc22dace49c99666a6691bc1e2c4c407fefeccc57cc2dc39481a81479b122e",
  "n_vertices": 2040,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "a99b0352d000a8b822a27e97f5abbf29172a60ca97231899398f4c43b2b6d426",
+ "vertices_sha256": "ad1aca2ccd4dc143ca7962575e9d1c831829d88d9b9baad28c8ba13bcffe9044",
  "load_case": "latched_rear_stop_E40_cock",
  "case_group": "latched",
  "load_applied": "tooth seat Fx 221.4 N forward, Fy 197.5 N inward per side; E40 rear stop",
@@ -108,11 +108,11 @@
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 282.48,
+  "vm_MPa": 282.43,
   "at_B": [
    3.617,
    8.1,
-   10.375
+   10.376
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -132,8 +132,8 @@
   "peak_projected_to_vertex": true,
   "n_matching_points": 86,
   "n_surface_points": 2040,
-  "max_rel_diff_pct": 0.31,
-  "p95_rel_diff_pct": 0.03,
+  "max_rel_diff_pct": 0.3,
+  "p95_rel_diff_pct": 0.09,
   "median_vertex_to_fe_mm": 0.0001,
   "max_vertex_to_fe_mm": 0.044,
   "peak_projection_mode": "fe_node",
