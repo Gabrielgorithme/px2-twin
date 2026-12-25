@@ -26,6 +26,10 @@ Rule 28; `run2/lock/2_build.md` "Tensioner in 15 mm stock" (approved `w13`: 14.0
 
 6. **Before saving in his CAD, ask the session COORDINATOR (SendMessage) and wait for its go:** each save of `PX2.SLDASM` stops merges that read it (CLOSER-IN-SIM, STRETCH-ON). Compare the places of all parts you did not touch before and after the save (limit 0.001 mm) and put that in your branch as JSON.
 
+7. **From DRYFIRE-PARTS-CAD's second audit (12-25), read its handoff first; its newer numbers replace the ones above:** on the drawn part the pocket corner reads 482 to 494 MPa at 2.6 mm back; u 0.85 is passed at 0.87 mm, yield at about 2.4 mm.
+   - The screw marks the slot's wall in a dry fire at the drawn knob place: 1.2 % plastic over about 1 mm3 with 9.6 kN of clamping; at 5.3 kN the screw slides about 0.5 mm and the wall still peaks at 539 MPa (elastic). Rule 28's accepted marks don't include it. Fix it by geometry or knob place first; if a small mark stays, park with that question for Gabriel.
+   - Set the M8 shoulder screw's tightening torque (the sheet's 5.4 to 6.0 N m is for the old M6): sourced friction, and which clamp force is wanted. Write it in the string sheet.
+
 ## Done when
 The slot's whole travel in the CAD meets rule 28, and the sheet matches the CAD's cable path within 0.1 mm.
 
