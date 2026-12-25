@@ -262,7 +262,7 @@
     "channel": "Ts_N",
     "ref_load_N": 5050.0,
     "ref_source": "simulated (DRYFIRE-SETTLE, the instant the cable peaks)",
-    "note": "elastic solve, shown at its own load: over 460 MPa it says the spot yields, not how high the stress goes. The string post's neck peaks earlier, at string 2630 N (642 MPa elastic, u 1.40): row cam_post_neck, not in this picture"
+    "note": "elastic solve, shown at its own load: over 460 MPa it says the spot yields, not how high the stress goes. The string post's neck peaks at another instant, at string 3100 N (757 MPa elastic, u 1.65): row cam_post_neck, not in this picture"
    },
    "display_mesh": false,
    "peak_to_nearest_vertex": true,

@@ -39,9 +39,17 @@
   },
   "normal shot": {
    "highest pull N": 1442,
-   "shots to a break, by real strength N": {
+   "shots to a break, by real strength N, line": {
     "4777": 2740.0,
     "7200": 7090.0
+   },
+   "shots to a break, by real strength N, power": {
+    "4777": 3970.0,
+    "7200": 24200.0
+   },
+   "share of the line's damage from pulls nobody measured": {
+    "4777": 0.91,
+    "7200": 1.0
    }
   }
  },
@@ -81,6 +89,21 @@
     "4000": 45.3,
     "4660": 160.0
    }
+  },
+  "normal shot": {
+   "highest pull N": 806,
+   "shots to a break, by real strength N, line": {
+    "3091": 2500.0,
+    "4660": 5250.0
+   },
+   "shots to a break, by real strength N, power": {
+    "3091": 5140.0,
+    "4660": 31400.0
+   },
+   "share of the line's damage from pulls nobody measured": {
+    "3091": 1.0,
+    "4660": 1.0
+   }
   }
  },
  "axle": {
@@ -98,6 +121,11 @@
    "stress_MPa": 1700.0,
    "slope": 7.16,
    "dry_fires": 1460.0
+  },
+  "limb gives no help": {
+   "stress_MPa": 2250.0,
+   "slope": 7.16,
+   "dry_fires": 197.0
   }
  },
  "screws": {

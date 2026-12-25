@@ -8,7 +8,7 @@ Per side, limb E 37 GPa, cord EA 313 kN, cam t5 as in his CAD, cable mount `w13`
 
 ## 1. The ringing (`ring.json`)
 DRYFIRE-SETTLE's model, unchanged, run 60 ms instead of 8. The first swing is the same (cable 5050 N). The second swing, at 20 ms, pulls the cable to 3270 N and **the string to 3130 N at its cam post, more than the 2630 N of the first 8 ms**. Finer cords 3160 N, half the time step 3120 N, softer cord 3210 N, high corner 3980 N.
-Less sure than the first peak: the string passes through the bolt guide's cradle on the way back and that contact is not modelled. The spec's low corner (EA 272, loss 0.1) loses its energy balance after the first swing (72 J off) and was refused; EA 272 with loss 0.05 (4740 N) replaces it.
+The string passes through the bolt guide's cradle on the way back, a contact this run leaves out. STRING-SWING (`docs/dryfire/swing/README.md`) put it in: the later peak scatters from 2300 to 3460 N, nine in ten dry fires stay under **3100 N**, so the 3130 N used here stands (1 % on the safe side), and the high corner's 3980 N is above every run of the fuller model at EA 313 kN. The spec's low corner (EA 272, loss 0.1) loses its energy balance after the first swing (72 J off) and was refused; EA 272 with loss 0.05 (4740 N) replaces it.
 
 ## 2. The cam, pulled again and again (`cam_cycle.json`)
 CalculiX, SETTLE's mesh and supports; one dry fire is cable peak, string peak, no load, second-swing string peak, no load.
@@ -26,6 +26,8 @@ High corner: elastic stresses of the higher load on the likely load's residual s
 ## 4. The rest (`others.json`, `life.json` parts)
 - **Cords:** the only repeated high-load data found is a Dyneema SK78 rope that broke at its clamps, 580 to 1380 MPa of 2010, extended to its own breaking load. Not his cord, not his eye, not his speed. A search for bowstring data found none.
 - **Rear limb holders: uncertain.** Their u 0.83 comes from a holder glued to the riser. The joint holds about 2100 N by friction (assumed) against 3920 N, so it slips onto the three M4. The count belongs to the glued model; the M4 get none. HOLDER-SLIP solves the real joint.
+- **Cam axle:** 1780 MPa at 4750 N, not the clamp contact solve's 2258. That one is real bending too, not a contact edge, but of a clamp free to lean: by hand F/2 x (21.6 - 1.5) mm gives 2250 MPa. On the bow the limb holds the clamp. The count stays about 1000; 197 would need a limb that gives no help (`others.json` axle).
+- **Normal shots:** 91 to 100 % of the cords' damage comes from pulls under 0.29 of the strength, where nobody measured. Read two ways, `line` and `power`: cable 2740 / 3970 shots at 4777 N and 7090 / 24 200 at 7200 N, string 2500 / 5140 at 3091 N and 5250 / 31 400 at 4660 N, each within a factor of 5. So 5000 shots on one set of cords is not shown.
 - Clamps: a second dry fire adds 0.2 points of strain in the dent and no depth (CLAMP-BORE, at 4535 N).
 - Bearings: load 2.4 x the static rating; the dent rule and the count are guesses.
 

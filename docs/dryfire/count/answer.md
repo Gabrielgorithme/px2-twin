@@ -14,5 +14,5 @@ Written by `answer.py`. Dry fires, low / likely / high; 0 = the first one can do
 | Cable mount screws M4 | none expected | 100 / 520 / 2 600 | 520 / 2 600 / 13 000 | estimate, VDI 2230, stress assumed |
 | Limbs | none expected | 1 000 / 10 000 / 100 000+ | 10 000 / 100 000+ / 100 000+ | assumed: 0.147 % reversed strain (BAL-04, older load) of 0.78 %, 10 % less strength per tenfold cycles; not solved here |
 | Cable | unknown | 1 / 1 / 1 | 0 / 7.4 / 86 | strength assumed; rope curve measured on another rope. Not one number: read by_strength_N |
-| String | unknown | 1 / 1 / 1 | 0 / 5.9 / 160 | as the cable; its second-swing peak is less sure |
+| String | unknown | 1 / 1 / 1 | 0 / 5.9 / 160 | as the cable; highest pull 3130 N, nine in ten dry fires stay under 3100 N (docs/dryfire/swing) |
 | Cam needle bearings | 1st | 1 / 5 / 20 | no data | assumed; 2.44 x its static rating, dent about 2.17 um; no data on cracking |
