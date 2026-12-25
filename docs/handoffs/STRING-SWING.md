@@ -3,13 +3,13 @@
 ## Result (session 1, 2026-12-25)
 Status: ready. All loads `simulated` on `assumed` inputs, per side, limb E 37 GPa, cord EA 313 kN.
 - **String: 3100 N, band 2300 to 3460 N** (typical 2800). Nine dry fires in ten stay under 3100. The first swing gives 2300-3080 N at 7 ms; the second, at 20 ms, is higher in 19 draws of 30. Without the guide: 3160, band 2390 to 3390.
-- Why a band and not a run: the second swing is chaotic. The string 0.01 mm higher at the nut moves its peak by hundreds of N. 30 sets of inputs were drawn over their ranges, each with and without contact.
-- The cable's peak stays the first swing's (median 5080 N), axle 4720, limb end 4000: rule 28's 5050 / 4750 / 3920 stand.
-- **What moves:** string u 0.85 -> **1.00** on the lower assumed strength (3091 N), 0.67 on the higher (4660 N): like the cable (1.06), it may break at the first dry fire. Cam string post neck u 1.40 -> 1.65 elastic, permanent strain 0.40 -> 0.50 % (his accepted mark on the cams, larger). Bearings unchanged (2.44 x static rating). COUNT used 3130 N, so its counts stand.
-- **The string hits the guide in every draw**, 471 N typical, 1510 N at most. The guide holds in 26 of 30; it may bend a little for good in the others (hand beam, u 0.72 typical, 1.58 worst).
-- Cam axle: 2258 MPa is real bending, but of a clamp free to lean; the limb holds it. 1780 MPa and about 1000 dry fires stay.
-- Cords in normal shots: 5000 shots on one set is not shown. Proposed: string and cables every 500 shots or once a year, and after any dry fire (`assumed`).
-- Auditor, check first: `docs/dryfire/swing/README.md` 2 and 3, `load.json`, the pins below.
+- The second swing is chaotic (0.01 mm of string height at the nut moves it by hundreds of N), so 30 sets of inputs were drawn and read as a crowd.
+- Cable, axle and limb end: rule 28's 5050 / 4750 / 3920 N stand (draws' medians within 2 %).
+- **What moves:** string u 0.85 -> **1.00** on the lower assumed strength (3091 N), 0.67 on the higher (4660 N): like the cable (1.06), it may break at the first dry fire. Cam string post neck u 1.40 -> 1.65 elastic, permanent strain 0.40 -> 0.50 % (his accepted mark, larger). Bearings unchanged. COUNT used 3130 N: its counts stand.
+- **The string hits the guide in every draw**, 471 N typical, 1510 N at most. The guide holds in 26 of 30; it may bend a little for good in the others (hand beam, u 0.72 typical).
+- Cam axle: 2258 MPa is real bending of a clamp free to lean; the limb holds it, so 1780 MPa and about 1000 dry fires stay.
+- 5000 normal shots on one set of cords is not shown. Proposed: string and cables every 500 shots or once a year, and after any dry fire (`assumed`).
+- Auditor: check `docs/dryfire/swing/README.md` 2 and 3 first.
 
 ## Numbers
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
@@ -48,7 +48,7 @@ The last sentence adds an accepted consequence, so it is Gabriel's to accept; th
 - 2026-12-25 Decided: the string's load is the value nine dry fires in ten stay under (3080, rounded to 3100 N); alternatives the median 2800, the highest draw 3460; why: one run is chance, the highest of 30 depends on how many are drawn, and COUNT's solves at 3130 N stay valid.
 - 2026-12-25 Decided: cable, axle and limb end loads stay; the draws' medians are within 2 % of them.
 - 2026-12-25 Decided: the axle count stays on 1780 MPa; the free-leaning clamp's 197 dry fires is kept as a bound the bow can't reach.
-- 2026-12-25 Decided: cam strain read from COUNT's solve at 3130 N (another material curve, mid mesh) instead of waiting for the new one; why: same spot, load 1 % higher.
+- 2026-12-25 Decided: cam strain read from COUNT's solve at 3130 N (another material curve, mid mesh) ; alternative a new solve at 3100 N, queued on Winder 35 min without starting and withdrawn; why: same spot, load 1 % higher.
 - 2026-12-25 Decided: replacement at 500 shots or a year: 2500 shots over the factor of 5, and a maker's own figure.
 
 ## Next steps

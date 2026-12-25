@@ -2,7 +2,7 @@
 
 Per side, limb E 37 GPa, `simulated` on `assumed` inputs; no dry fire has been measured. DRYFIRE-SETTLE's bow model with the string free to climb, the bolt guide and the deck in its way, air and gravity (`model.py`).
 
-    python -m docs.dryfire.swing.study [check | one | draws | cords | nearby] ; .load ; .guide ; .neck
+    python -m docs.dryfire.swing.study [check | one | draws | cords | nearby] ; .load ; .guide
 
 `study` needs numba and `scratch/settle/case_t5.pkl` as settle's README says; `guide` needs the `.npz` files `study` leaves in `scratch/settle/swing`. The guide's shape is his CAD's outline (BoltGuide.SLDPRT 8b99ae99, the file behind mesh set px2_2026-12-25), through `px2_twin/cad_outline.py`.
 
