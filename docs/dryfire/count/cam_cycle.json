@@ -1,0 +1,32 @@
+{
+ "check": {
+  "what": "one cube, kinematic rule, solver against the hand answer",
+  "rows": [
+   {
+    "strain": 0.02,
+    "ccx_MPa": 649.2,
+    "hand_MPa": 649.9
+   },
+   {
+    "strain": -0.02,
+    "ccx_MPa": -649.9,
+    "hand_MPa": -649.9
+   },
+   {
+    "strain": 0.02,
+    "ccx_MPa": 650.6,
+    "hand_MPa": 649.9
+   },
+   {
+    "strain": 0.0,
+    "ccx_MPa": -360.1,
+    "hand_MPa": -362.1
+   },
+   {
+    "strain": 0.02,
+    "ccx_MPa": 651.0,
+    "hand_MPa": 649.9
+   }
+  ]
+ }
+}
