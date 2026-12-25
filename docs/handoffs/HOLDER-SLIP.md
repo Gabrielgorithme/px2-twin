@@ -57,6 +57,7 @@ Geometry: holder and riser CAD files' SHA-256 are the ones in `data/cad_sync/der
 - 2026-12-25 Decided (rework, replaces `t1r2`): 1 mm thicker, R2, and the front end 1 mm longer; why: geometry first, one part, no hole moved in the riser. In the model the front counterbore stays open ahead, as he drew it.
 - 2026-12-25 Decided: M4x8 kept (4.15 mm of thread instead of 5.15); why: already on the list, threads at u 0.57 when the screws share.
 - 2026-12-25 Decided: gmsh is not repeatable here, so a finished solve is read back from its folder (`run.py <case>@<folder>`), never re-run.
+- 2026-12-26 Decided (merge rework): main itself failed `test_export_all_idempotent_from_cache`: STRING-SWING reworded the cam field's note in `CAD-RESYNC-LAST.json` (string 2630 -> 3100 N, neck 642 -> 757 MPa, u 1.40 -> 1.65) without re-exporting. This branch takes main's line and the exporter's own output for `LeftCam` and `MirrorLeftCam`: note text only, no stress value or test touched.
 
 ## Next steps
 Open weakness, today and proposed: one screw carrying alone. Real play differences depend on how well the holder's and riser's holes line up (not measured).
