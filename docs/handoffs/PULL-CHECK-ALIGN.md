@@ -1,14 +1,12 @@
 # PULL-CHECK-ALIGN: the twin judges the trigger pull at 331 N, mu 0.05, r 38 mm: 10 N minimum, 15 N target; the current build reads 14.2 N (WARN)
 
-## Result (session 3, 2026-12-23, main merged in with CAD-RESYNC-NEXT)
-Status: ready; **the merge check needs one coordinator step first**. `A. Slider.SLDASM` was saved at 03:58 by SLIDER-STOP-MATE
-(still running in w4), after the 12-22 read, so `cad_stale.merge_problems` names `data/meshes/px2_2026-12-22` again. That
-task's read-back (690abd79, `px2_after.json`) shows no component of PX2 moved by more than 0.004 mm and it changes no part
-file, so the pull is not affected. Its new hash has to be re-stamped once that task is final; not done here.
+## Result (session 4, 2026-12-25, main merged in with CAD-RESYNC-LAST)
+Status: ready. **The refusal that stopped the last merge is gone:** CAD-RESYNC-LAST moved the build to the 12-25 CAD read.
+`cad_stale` lists no live file behind his CAD, and `merge_problems` on this branch's files is empty. No code changed this session.
 - Scorecard row `latch_trigger_pull_min`: FAIL under 10 N, WARN from 10 to 15 N, PASS from 15 N (Gabriel 12-21, ledger #1), judged at
   331 N latched, nut-sear mu 0.05, finger at r 38 mm, bench rest -0.80 deg; its note names all four.
-- **Current build (`p2_sized`, CAD of 12-22): 14.2 N, WARN, 4.2 N over the minimum, 0.8 N under the target** (simulated;
-  springs, friction and rest assumed). Recomputed on merged main; same as the trial merge of session 2.
+- **Current build (`p2_sized`, CAD of 12-25): 14.2 N, WARN, 4.2 N over the minimum, 0.8 N under the target** (simulated;
+  springs, friction and rest assumed). Recomputed on merged main; same as on the 12-22 CAD.
 - CAD-RESYNC-NEXT's 15.6 N at 331 N is the same latch at mu 0.15 with the build's own springs, not the judged case. This
   code gives 15.6 N there too; mu 0.05 alone makes it 15.0 N, the springs' lightest ends and oiled roller 14.2 N.
 - `latch_trigger_pull` stays as the pull at the run's own load, held only against the 45 N cap (ledger #2, guideline).
@@ -20,7 +18,7 @@ Auditor, check first: the two changed tests in `test_sim.py` (Decisions, session
 ## Numbers
 All pulls simulated (2D latch twin). Old = the 12-21 rule, 15-45 N at the run's own load.
 
-p2 rows: CAD of 12-22, in brackets the old block (session 1). At 368.9 N (the trigger pack's load) p2_sized's own pull is 16.9 N. The other presets do not read the CAD contact.
+p2 rows: CAD of 12-25 (re-run, same as 12-22), in brackets the old block (session 1). At 368.9 N (the trigger pack's load) p2_sized's own pull is 16.9 N. The other presets do not read the CAD contact.
 
 | Build / preset | Own load | Pull at own load | Old status | Cap row now | Pull at 331 N, mu 0.05 | Minimum row now |
 |---|---|---|---|---|---|---|
@@ -69,6 +67,6 @@ p2 rows: CAD of 12-22, in brackets the old block (session 1). At 368.9 N (the tr
 | second pull solved at mu 0.15 instead of 0.05 | 1 failed |
 
 ## Next steps
-- Coordinator: when SLIDER-STOP-MATE is final, re-stamp `A. Slider.SLDASM` in `derived.json` (as for the 00:37 save), then merge.
+- Merge; no coordinator step is left.
 - If the pull should reach the 15 N target: 0.8 N short, geometry first; not part of this task.
-- SEAR-ROUNDS-CAD and CAD-RESYNC-LAST already carry the note to re-judge this row if the rest moves (`CAD_BENCH_REST_DEG`).
+- The rest is still -0.80 deg after SEAR-ROUNDS-CAD (CAD-RESYNC-LAST, measured in CAD); re-judge this row if it ever moves (`CAD_BENCH_REST_DEG`).
