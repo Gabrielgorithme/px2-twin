@@ -267,5 +267,29 @@
    "clamp screw 2": 23.5,
    "clamp screw 3": 23.5
   }
+ },
+ "band": {
+  "folded": {
+   "slips_mm_short_of_home": [
+    1.0,
+    2.25
+   ],
+   "key_still_out_mm": [
+    5.11,
+    5.81
+   ],
+   "holds_the_full_pull_to_mm": 0.75
+  },
+  "down": {
+   "slips_mm_short_of_home": [
+    3.25,
+    5.75
+   ],
+   "key_still_out_mm": [
+    4.93,
+    5.64
+   ],
+   "holds_the_full_pull_to_mm": 3.0
+  }
  }
 }

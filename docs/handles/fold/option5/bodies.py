@@ -110,9 +110,9 @@ def foot_bead(sg):
 
 def long_link(plain=False):
     yi, yo = D["long_in"], D["long_out"]
-    e, q = D["cam_edge"], L.long_link()                            # the cam's inner edge set back near the key, so that the key is not pressed on its step beside the bones
-    ring = L.circ(B, 21, 128).difference(L.circ(B, 10.5, 128))
-    a = cut(plate(q, yi, yo), *[plate(g, yi - 1, yi + e) for g in L.parts(ring.difference(q.buffer(-e, 32).simplify(0.03)))])
+    q = L.long_link()                                              # the cam's inner edge round where the key bears: the key bends a little and would press on a sharp one
+    ring = L.circ(B, D["cam_out"] + 2.5, 128).difference(L.circ(B, D["cam_in"] - 0.5, 128))
+    a = soften(plate(q, yi, yo), lambda k, m: k[4] - k[1] < 0.01 and abs(m[1] - yi) < 0.01 and ring.contains(Point(m[0], m[2])), D["cam_edge_r"], "cam's inner edge")
     if not plain:                                                  # nothing sharp near the hand
         a = soften(a, lambda k, m: k[4] - k[1] < 0.01 and abs(m[1] - yo) < 0.01, 0.8, "long link edge")
     return cut(a, cyl(B0, P8, yi - 1, yo + 1), cyl(B, P8, yi - 1, yo + 1))
@@ -137,7 +137,10 @@ def bone(s, plain=False, slot=0.01):
         far = [(3, occ.addBox(-420, yi - 1, -200, 220, yo - yi + 2, 200 + I.CHEEK_CUT_Z + 0.5))]
         far = cut(far, plate(L.neck_zone(), yi - 2, yo + 2))
         a = cut(a, cut(far, S2.grip_loft()), cyl(A0, 2 * (D["ear_low_r"] + D["ear_gap"]), yi - 1, yo + 1))
-    return mirror(cut(a, *hollow, *[cyl(c, d, yi - 1, yo + 1) for c, d in holes]), s)
+    a = cut(a, *hollow, *[cyl(c, d, yi - 1, yo + 1) for c, d in holes])
+    z = L.key_slot(slot).exterior                                  # the slot's outer edge round, for the same reason
+    a = soften(a, lambda k, m: k[4] - k[1] < 0.01 and abs(m[1] - yo) < 0.01 and z.distance(Point(m[0], m[2])) < 0.03, D["slot_edge_r"], "slot's outer edge")
+    return mirror(a, s)
 
 
 def key():

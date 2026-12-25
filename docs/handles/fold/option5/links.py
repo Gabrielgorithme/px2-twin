@@ -33,7 +33,7 @@ DIM = {
     # links
     "short_r": 7.0, "short_top_r": 6.7, "pocket_top_deg": 186.0, "long_top_r": 7.5, "long_low_r": 12.0,
     # key and cam, seen from pin B: direction of the key, radii
-    "key_deg": -4.0, "cam_in": 9.6, "cam_out": 18.5, "horn_back": 1.0, "key_h": 8.0, "key_len": 7.0, "wedge_deg": 4.0, "key_tip": 13.0, "key_corner_r": 0.5, "slot_r": 3.0, "cam_edge": 0.5, "horn_foot_r": 3.0, "horn_foot_at": 12.6, "horn_tip_r": 0.6,
+    "key_deg": -4.0, "cam_in": 11.6, "cam_out": 20.5, "horn_back": 1.0, "key_h": 9.0, "key_len": 7.5, "wedge_deg": 4.0, "key_tip": 15.0, "key_corner_r": 0.5, "slot_r": 3.0, "cam_edge_r": 1.0, "slot_edge_r": 1.0, "horn_foot_r": 3.0, "horn_foot_at": 14.6, "horn_tip_r": 0.6,
     "travel": 7.0,
     # bones round the pins
     "bone_gap_bow": 0.4, "bone_corner_r": 3.5,

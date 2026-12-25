@@ -36,7 +36,7 @@ def step(name, make, n):
     """STEP written once per shape (outlines and the functions that build it): its bytes are part of the solve's cache key."""
     gs = [L.bone(), L.long_link(), L.key_mid(), L.key_end(), L.key_slot(0.0), L.crank_window(), *L.bone_windows()] if name.startswith("grip") else [L.ear_full(), L.fin(), L.pocket(), L.ear_window()]
     fs = [S.bone, S.long_link, grip_bodies] if name.startswith("grip") else [S.bow_piece, S.foot_bead, bow_bodies]
-    src = hashlib.sha256((name + "".join(g.wkb_hex for g in gs) + "".join(inspect.getsource(q) for q in fs) + repr([D[k] for k in ("A", "B", "A0", "B0", "pin_d", "pin_short_len", "screws_uv", "screw_d", "lever_pin_d", "plate_in", "plate_out", "long_in", "long_out")])).encode()).hexdigest()
+    src = hashlib.sha256((name + "".join(g.wkb_hex for g in gs) + "".join(inspect.getsource(q) for q in fs) + (repr([D["cam_edge_r"], D["slot_edge_r"]]) if name.startswith("grip") else "") + repr([D[k] for k in ("A", "B", "A0", "B0", "pin_d", "pin_short_len", "screws_uv", "screw_d", "lever_pin_d", "plate_in", "plate_out", "long_in", "long_out")])).encode()).hexdigest()
     f, tag = W / f"fe_{name}.step", W / f"fe_{name}.sha"
     if f.exists() and tag.exists() and tag.read_text() == src:
         return str(f)
@@ -91,6 +91,7 @@ def grip_case(name, s, deg, size=0.6):
     turn = math.radians(L.REL) if s else 0.0
     b0 = B + L.R(turn) @ (B0 - B)
     near = lambda c, k, y0, y1, body: {**fe.box([c[0] - k, y0, c[1] - k], [c[0] + k, y1, c[1] + k], centroid=True), "body": body}
+    hk = D["key_h"] / 2
     kc = np.array(loc((D["key_tip"] + D["cam_out"]) / 2, 0))
     ks = np.array(loc(D["key_tip"] + D["key_len"] / 2, 0))
     con = [fe.contact(near(kc, 7.2, yl + 0.01, yo - 0.01, 2), near(kc, 7.6, yl + 0.01, yo - 0.01, 1), mu=0.0, k=KC),
@@ -108,8 +109,8 @@ def grip_case(name, s, deg, size=0.6):
            fe.stabilize(v3(B, 0.0), "x", body=3), fe.stabilize(v3(B, 0.0), "z", body=3)]
     fix = fix[:-2] + [fe.stabilize(v3(B + (4, 0), 0.0), "z", body=3)]                # the pin may not spin
     return dict(name=name, geometry=step("grip_folded" if s else "grip_down", grip_bodies(bool(s)), 4), material=["7075-T6", "7075-T6", "7075-T6", STEEL], fix=fix, loads=lds, contacts=con,
-                first_inc=1.0, h=2.6, curvature=8, refine=[{"at": v3(loc(D["key_tip"] + 1, t), 11), "r": 5.0, "h": size} for t in (-4, 4)] + [{"at": v3(loc(D["key_tip"] + D["key_len"] / 2, t), 7), "r": 5.0, "h": size * 1.5} for t in (-4, 4)]
-                + [{"at": v3(c, ym), "r": 6.5, "h": size * 1.7} for c in (A, B)] + [{"at": v3(loc(11.6, 3.0), ym), "r": 4.0, "h": size}], converge=False)
+                first_inc=1.0, h=2.6, curvature=8, refine=[{"at": v3(loc(D["key_tip"] + 1, t), 11), "r": 5.0, "h": size} for t in (-hk, hk)] + [{"at": v3(loc(D["key_tip"] + D["key_len"] / 2, t), 8.5), "r": 5.0, "h": size} for t in (-hk, hk)]
+                + [{"at": v3(c, ym), "r": 6.5, "h": size * 1.7} for c in (A, B)] + [{"at": v3(loc(D["key_tip"] - 1.4, hk - 1), ym), "r": 4.0, "h": size}], converge=False)
 
 
 def bow_bodies():
