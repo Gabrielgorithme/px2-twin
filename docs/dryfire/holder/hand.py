@@ -1,7 +1,7 @@
 """HOLDER-SLIP: hand checks on the contact forces of results.json (assumed formulas, simulated forces). Prints, and writes hand.json.
 
 - bearing of the shank on the holder's hole: wall force / (4.0 x 2.5 mm), against 1.4 x yield (6061-T6, edge distance 1.5 d; assumed)
-- riser threads, pull: tension / (0.875 pi d L), L = 5.15 mm engaged (4.15 for the rear screw of variant r2f and all three of t1, t1r2), against shear 265 MPa (7075)
+- riser threads, pull: tension / (0.875 pi d L), L = 5.15 mm engaged (4.15 for the rear screw of variant r2f and all three of t1, t1r2, t1r2e), against shear 265 MPa (7075)
 - riser threads, sideways: a stiff pin in a soft hole, shear V and moment M at the first thread: largest line load V/L + 6 (M + V L/2)/L^2
   over the diameter, against 1.5 x yield 460 (assumed)
 - riser end behind the rear screw: two shear planes 3.5 - 1.65 mm long, L deep, against 265 MPa
@@ -18,7 +18,7 @@ out = {}
 for k, r in R.items():
     row = {}
     for n, s in r["steps"]["fire"]["screws"].items():
-        L = L0 - (1.0 if k.endswith((":t1", ":t1r2")) or k.endswith(":r2f") and n == "rear" else 0.0)
+        L = L0 - (1.0 if k.endswith((":t1", ":t1r2", ":t1r2e")) or k.endswith(":r2f") and n == "rear" else 0.0)
         V, T, W, m = abs(s["shear_N"]), s["tension_N"], abs(s["wall_N"]), abs(s["bend_Nmm"])
         side = (V / L + 6 * (m + V * L / 2) / L**2) / D
         row[n] = {"hole bearing MPa": W / (D * 2.5), "u hole": W / (D * 2.5) / (1.4 * 276), "thread pull MPa": T / (0.875 * np.pi * D * L),

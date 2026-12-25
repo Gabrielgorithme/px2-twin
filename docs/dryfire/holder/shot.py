@@ -2,7 +2,7 @@
 
 - M4: the shot adds bending and pull on the thread section: amplitude = half the range between the start of the shot (preload or unloaded, the
   further one) and full load. Allowed amplitude, 12.9 rolled thread: 0.85 (150/d + 45) MPa endless, x (2e6 / 25 000)^(1/3) (VDI 2230 form, assumed)
-- edge behind the rear screw: the shot stress there is compression (0 to peak). Judged on yield, and on an amplitude of half the peak against
+- edge behind the rear screw (compression, 0 to peak) and front wall (tension, 0 to peak): judged on yield, and the peak against
   6061-T6 at 25 000 cycles, 311 MPa at R 0 (MIL-HDBK-5 smooth curve quoted from memory, assumed) x 0.85 machined = 264 MPa peak, tension or not
 """
 import json
@@ -24,7 +24,7 @@ for k, r in R.items():
         amp = max(0.5 * (abs(f["tension_N"] - s["tension_N"]) / AS + abs(f["bend_Nmm"] - s["bend_Nmm"]) / W)
                   for s in (st[p]["screws"][n] for p in ("preload", "after") if p in st))
         row[n] = {"amplitude MPa": amp, "allowed MPa": A_M4, "u fatigue": amp / A_M4, "u 12.9 static": f["u_129"], "shear N": f["shear_N"]}
-    for n in ("slot corner", "behind the rear screw"):
+    for n in ("slot corner", "behind the rear screw", "front wall, free face"):
         s = st["fire"]["spots"].get(n)
         if s:
             row[n] = {"MPa": s["vm"], "strain %": s["peeq_pct"], "u yield": s["vm"] / 276, "u fatigue": s["vm"] / 264}
