@@ -1,0 +1,51 @@
+{
+ "label": "path measured in CAD (cam and knob places), cord radii assumed (STR-SIZE)",
+ "Load +y": {
+  "knob_to_cam_throat": 165.234,
+  "pull_deg": 25.27
+ },
+ "Load -y": {
+  "knob_to_cam_throat": 165.234,
+  "pull_deg": 25.27
+ },
+ "Preload +y": {
+  "knob_to_cam_throat": 165.248,
+  "pull_deg": 40.97
+ },
+ "Preload -y": {
+  "knob_to_cam_throat": 165.259,
+  "pull_deg": 40.98
+ },
+ "knob centre to cam eye throat, mean": 165.25,
+ "eye loops": {
+  "cam": 53.2,
+  "knob": 67.1,
+  "knob_before": 55.6,
+  "knob_throat": 17.0
+ },
+ "pin to pin": {
+  "knob or D15 pin, D13": 177.25,
+  "knob or D15 pin, D12": 178.61,
+  "D12, D12": 182.01
+ },
+ "winding": {
+  "throat_to_throat": 148.25,
+  "twist_3": 0.75,
+  "per_turn": 0.5,
+  "turn": 418.3,
+  "posts": 187.8,
+  "cord_m": 2.93
+ },
+ "take-up per mm of slot": {
+  "Load": 0.958,
+  "Preload": 1.0
+ },
+ "slot": {
+  "length": 3.5,
+  "knob_place": 0.5,
+  "angle_deg": 42.0,
+  "back_mm": 3.0,
+  "takes_up": 2.87,
+  "gives_back": 0.48
+ }
+}

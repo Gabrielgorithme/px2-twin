@@ -6,7 +6,7 @@ Two ways a dry fire can end at any knob place:
   holds:  the clamp keeps the knob where it was (friction 0.35 so that it does; clamp as torqued)  -> rear_holds, mid_holds
     python -m docs.dryfire.parts.takeup solve <case> ...      -> takeup.json
     python -m docs.dryfire.parts.takeup places                -> takeup.json "places"        the arm alone at the slot's ends and between
-    python -m docs.dryfire.parts.takeup sub <case> ...        -> takeup.json "<case>"["sub"]  the three far spots, meshed finer"""
+    python -m docs.dryfire.parts.takeup sub <case|place/+9> -> takeup.json "sub"         the three far spots, meshed finer"""
 from __future__ import annotations
 
 import hashlib
@@ -113,21 +113,23 @@ def arm(name, S, up):
 
 
 def sub(names):
+    """names: solved cases, or places as front/+9 (the arm alone there)."""
     from tools import fe
     for n in names:
-        key = load()[n]["key"]
+        at_place = n.split("/") if "/" in n else None
+        key = load()["places"][at_place[0]][at_place[1] + " N"]["key"] if at_place else load()[n]["key"]
         for s, (at, box) in DS.SPOTS.items():
             fix = [fe.fix(fe.plane(a, v), "y") if abs(v - G.Y_SYM) < 1e-9 else fe.fix_field(fe.plane(a, v), key) for a, v in DS.cuts(box)]
             row = {}
             for h in (0.25, 0.12):
-                c = dict(name=f"MTU_sub_{n}_{s}_{int(h * 100)}", material=T.case("x", **DR.BASE)["material"][0], fix=fix, loads=[], h=1.2, refine=[dict(at=at, r=1.5, h=h)], curvature=0,
+                c = dict(name=f"MTU_sub_{n.replace('/', '_').replace(' ', '_').replace('+', 'u')}_{s}_{int(h * 100)}", material=T.case("x", **DR.BASE)["material"][0], fix=fix, loads=[], h=1.2, refine=[dict(at=at, r=1.5, h=h)], curvature=0,
                          peak_in={"ball": [*at, 2.5]}, converge=False, second_order_linear=1, high_order_optimize=0, geometry={"py": "docs.dryfire.parts.takeup:sub_build", "cache_tag": "t1", "args": {"box": box, "sha": SHA}})
                 r = fe.solve(c, timeout_s=1800, quiet=True)
                 f = np.load(DS.CACHE / r["key"] / "fields.npz")
                 row[f"h {h}"] = [*T.top(f["nodes"], f["vm"], np.linalg.norm(f["nodes"] - at, axis=1) < 2.5, 1)[0], r["key"], r["n_nodes"]]
-            d = load()[n]
-            d.setdefault("sub", {})[s] = row
-            save(n, d)
+            d = load().get("sub", {})
+            d.setdefault(n, {})[s] = row
+            save("sub", d)
             print(n, s, row, flush=True)
 
 

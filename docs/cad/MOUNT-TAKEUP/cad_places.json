@@ -1,0 +1,56 @@
+{
+ "label": "measured in CAD, PX2 opened 2026-12-25 without saving, frame B, mm; the new Tensioner's copy in place",
+ "Load": {
+  "cam +y": {
+   "axle": [
+    -65.3015,
+    85.8678
+   ],
+   "phi": 174.9023
+  },
+  "cam -y": {
+   "axle": [
+    -65.3015,
+    -85.9678
+   ],
+   "phi": 174.9023
+  },
+  "knob +y": [
+   -190.5084,
+   38.5154
+  ],
+  "knob -y": [
+   -190.5084,
+   -38.6154
+  ]
+ },
+ "Preload": {
+  "cam +y": {
+   "axle": [
+    -71.1671,
+    128.0875
+   ],
+   "phi": 273.5969
+  },
+  "cam -y": {
+   "axle": [
+    -71.1714,
+    -128.2095
+   ],
+   "phi": 273.5971
+  },
+  "knob +y": [
+   -190.5083,
+   38.5154
+  ],
+  "knob -y": [
+   -190.5083,
+   -38.6154
+  ]
+ },
+ "slot": {
+  "length": 3.5,
+  "knob_place": 0.5,
+  "angle_deg": 42.0
+ }
+}

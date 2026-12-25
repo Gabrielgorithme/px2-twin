@@ -4,7 +4,7 @@ EDITS = ["Components/Tensioner.SLDPRT"]
 VOLUME = 26594.052                                               # of the file this was written on
 VALUES = {"SlotFront_X": 57.35, "SlotFront_Z": 38.9, "Slot_L": 3.5, "Knob_Place": 0.5}
 ARM = {"Nose_X": ("x", "Line119.start", 57.5), "Nose_Z": ("z", "Line119.start", 38.45), "Bend_X": ("x", "Line119.end", 50.55), "Bend_Z": ("z", "Line119.end", 40.05),
-       "RearEnd_X": ("x", "Line118.end", 46.1), "RearEnd_Z": ("z", "Line118.end", 37.75)}      # rounded, at most 0.02 mm from where the old slot held them
+       "RearEnd_Z": ("z", "Line118.end", 37.75)}      # rounded, at most 0.02 mm from where the old slot held them
 SLOT_A = 42                                                      # from the bow's length, along the cable's pull in a shot or dry fire
 
 
@@ -51,7 +51,7 @@ def free_arm(d):
     for r in used:
         assert rm.DeleteRelation(r)
     sm.InsertSketch(True)
-    sketch_edit(d, "Sketch_Arm", dims={n: (a, "O", p, v) for n, (a, p, v) in ARM.items()})
+    sketch_edit(d, "Sketch_Arm", dims=dict({n: (a, "O", p, v) for n, (a, p, v) in ARM.items()}, RearLeg_L=("len", "Line118", 5)))
 
 
 def edit(root):
