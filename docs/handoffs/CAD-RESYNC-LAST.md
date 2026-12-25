@@ -1,11 +1,10 @@
 # CAD-RESYNC-LAST: the twin, its stress colours and its Effort numbers are on the CAD he has today
 
-## Result (session 2, 2026-12-25)
+## Result (session 3, 2026-12-25)
 Status: ready.
-- **`cad_stale`: 0 live rows behind his CAD except `reference.json`**, 0 governing, 0 Effort rows. That row and the four open refusals wait for the accepts below.
-  Nothing was written in his CAD folder: all 179 files hash as read, newest file in `STEP` is 12-22.
-- **Coordinator, before the merge:** run "Accept commands". Until then `merge_problems` lists the four refusals, and
-  `test_build.py::test_bolt190_cad_cam_fatigue_factor` is red: `{before}` is gone as the spec asks, and `reference.json` still holds the old cam.
+- **`cad_stale`: 0 live rows behind his CAD, 0 open refusals, `merge_problems` empty.** The coordinator ran the accepts after the audit passed (7e27ca15).
+  Nothing was written in his CAD folder: all 179 files hashed as read in session 2, newest file in `STEP` is 12-22.
+- `test_build.py::test_bolt190_cad_cam_fatigue_factor` was red until the accepts and now passes, on today's cam only.
 - **Bow, 190 gr:** heavier cam 12.64 -> 12.60 J (page), likely 11.37 -> 11.32 J (9.97 to 12.4). Latch pull and creep unchanged. Safety stop 1.87 -> 1.29 deg.
 - **Design shot:** cams u 0.99 -> 0.64, knob screw 0.88 -> 0.80, limb clamp 0.50 -> 0.70, bearing 0.90 -> 1.04 (guideline, closed 12-20).
 - **Dry fire at 5050 N is still over yield** (cams 1.40, clamp 1.20, lip 1.33, Tensioner 1.28, knob screw 1.93 elastic). That is DRYFIRE-SETTLE's verdict on
@@ -63,7 +62,7 @@ Auditor first: `docs/cad/CAD-RESYNC-LAST/derived_update.py`, `accept_order_check
 - **Cams, clamps, axle, knob, rear holder, Tensioner:** Effort rows above; rear holder 0.83 in a dry fire (DRYFIRE-SETTLE).
 - **Cushions:** body, bore and overall size unchanged (CUSHION-ONE-OP), so SLIDE-CHK's pressures stand; closer bushing by the latch margin.
 
-## Accept commands (coordinator; not run; replayed on a copy by `accept_order_check.py`, all four close)
+## Accept commands (run by the coordinator 2026-12-25, 7e27ca15; replayed on a copy by `accept_order_check.py`, all four close)
 An old refusal closes only while the reference holds that day's parts, so keep this order.
 ```
 python -m tools.cad_sync accept M4x14 SearNeedle TriggerLeft --by CAD-RESYNC-LAST --record data/cad_sync/pending/2026-12-23_safepocket.json
@@ -75,6 +74,7 @@ python -m tools.cad_sync pending --close data/cad_sync/pending/2026-12-23_stopbl
 python -m tools.cad_sync accept "2x1 Oblong Slider Trimmed" 6X25 LeftCam M4x14 "Mirror2x1 Oblong Slider Trimmed" Mirror6X25 MirrorLeftCam PlateSliderV3 PlateSliderV3_M SearNeedle Tensioner BoltGuide Sear --by CAD-RESYNC-LAST --record data/cad_sync/pending/2026-12-25_resynclast.json
 python -m tools.cad_sync pending --close data/cad_sync/pending/2026-12-25_resynclast.pending.json --by CAD-RESYNC-LAST
 python docs/cad/CAD-RESYNC-LAST/reference_row_after_accept.py
+cp data/cad_sync/pending/2026-12-25_resynclast.json data/cad_sync/records/
 ```
 
 ## Decisions
