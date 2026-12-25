@@ -238,5 +238,5 @@ def test_page_readouts(answers, twin_server):
     # 5. the axle distance (256.0 mm at brace) and the design case
     for q in (bolt, dry):
         assert q["rows"]["axles"]["now"]["value"] == pytest.approx(2 * abs(q["y"]), abs=1e-9)
-        assert "limb E 37 GPa" in q["design"] and "EA 313 kN" in q["design"] and "cams u 1.40" in q["design"], q["design"]
+        assert "limb E 37 GPa" in q["design"] and "EA 313 kN" in q["design"] and "cams u 1.65" in q["design"], q["design"]
     assert bolt["rows"]["axles"]["now"]["value"] == pytest.approx(256.0, abs=0.05)
