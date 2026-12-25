@@ -57,10 +57,10 @@ T-state is 0.1 % of the quantity's scale over the timeline:
 
 | # | quantity | largest difference (Play minus timeline), segment by segment |
 |---|---|---|
-| E1 | `scalar.string_on_carriage_N` | `latch/ease_off` -0.702 N |
+| E1 | `scalar.string_on_carriage_N` | `latch/ease_off` -0.703 N |
 | E3 | `scalar.latch_t_mm` | `draw/draw` +104 mm; `stow/return_cocked` +103 mm |
 | E4 | `pose.trigger.angle_deg` | `return/rest` -0.0813 deg |
-| E6 | `force.trigger_finger` | `trigger_pull/trigger_pull` -0.548 N |
+| E6 | `force.trigger_finger` | `trigger_pull/trigger_pull` -0.550 N |
 | E7 | `pose.trigger.angle_deg` | `launch/launch` -0.0581 deg |
 
 These samples are not compared:
@@ -70,6 +70,10 @@ These samples are not compared:
 - the shot samples after 20 ms of ring-down: outside the window the acceptance names.
 
 The walk compares the shot at the timeline's own bolt (250 gr) and EA, read from the page's timeline.
+
+## Sizes re-measured on today's CAD (12-25)
+After CAD-RESYNC-LAST (heavier cams, axles and closer as in his CAD): E1 -0.702 -> -0.703 N (measured 0.7027), E6 -0.548 -> -0.550 N (0.5496). Same causes,
+0.17 % and 3.4 % of the values as before.
 
 ## Sizes re-measured with the release fix (12-23)
 

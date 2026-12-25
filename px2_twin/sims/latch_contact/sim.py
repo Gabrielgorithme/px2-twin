@@ -2081,6 +2081,7 @@ class _LatchSim:
                 self.sx, self.sy = ref["sx"], ref["sy"]
         cap_x = self.sx
         th_latched = self.th
+        self.latched_ref = self._pose_ref() if cap and self.searB is not None and self.trigB is not None else None
         latched_fi = _eval_trigger_forces(self, f_string, mu, lt_spec) if cap else _eval_trigger_forces(self, 0.0, mu, lt_spec)
         self.peak_models = {}
         latched_models: dict[str, dict] = {}
@@ -2211,6 +2212,24 @@ class _LatchSim:
             "ok": bool(cap and released and m["maxInterf"] < 0.05),
         }
         return res, frames, trigger_curve
+
+
+    def pull_from_latched(self, f_string: float, lt: LatchSpec, trigger_step_deg: float) -> tuple[float | None, float] | None:
+        """PULL-CHECK-ALIGN: (break deg, peak pull N) of a second pull from the latched pose the last auto_test
+        solved, at another string force, friction (lt.mu, lt.mu_st) and spring set. The latched pose is geometric (no
+        force enters it), so this is auto_test's own _static_pull without the carriage travel: the same numbers as a
+        full auto_test at that load with cfg["mu"] = lt.mu (auto_test takes its nut-sear friction from the cfg). None = the run did not latch. Moves the bodies and logs events: call it after
+        the run's results are read."""
+        ref = getattr(self, "latched_ref", None)
+        if ref is None:
+            return None
+        self.trig_pull_override_deg = None
+        self.pull = 0.0
+        self.nut.set(ref["nut"]); self.searB.set(ref["sear"]); self.trigB.set(0.0)
+        self.sx, self.sy = ref["sx"], ref["sy"]
+        self.peak_models = {}
+        step = max(1e-3, float(trigger_step_deg))
+        return self._static_pull(step, int(math.floor(14.0 / step + 1e-9)) + 1, float(f_string), float(lt.mu), lt, [], [], 0.0)
 
 
 ST_EXACT_REACH_MM = 0.01
@@ -3067,7 +3086,21 @@ def _corner_check(sim_name: str, corner: dict[str, Any], corner_all: dict[str, A
 # latch_nut_sear_stress default limit: a 7075-T6 nut (the value every preset ran with). A build with another nut
 # passes its own (run(..., nut_sear_contact_limit=)), TWIN-1B.
 NUT_SEAR_LIMIT_7075_MPA = 450.0
-TRIGGER_PULL_FLOOR_N = 15.0  # DESIGN_LOCK 3: trigger pull window 15-45 N; "the 15 N floor stays" (Gabriel 12-14)
+# Trigger pull (Gabriel 12-21, run2/lock/3_trigger.md; rows 1 and 2 of run2/lock/0_rules_and_sources.md): 10 N hard
+# minimum (real limit), 15 N target, 45 N cap (guideline, brief R8). The minimum is judged at the lightest case of the
+# bow as built, not at the run's own load: 331 N latched, mu 0.05, finger at r 38 mm, and the lightest end of the bought
+# springs' accepted bands with an oiled roller (TRIG-REAL-LOAD's mu 0.05 column, docs/trig_real_load/real_load.py
+# SPRINGS). A design whose own springs or roller friction already give a lighter pull keeps them.
+TRIGGER_PULL_MIN_N = 10.0
+TRIGGER_PULL_TARGET_N = 15.0
+TRIGGER_PULL_CAP_N = 45.0
+PULL_JUDGED_F_N = 331.0
+PULL_JUDGED_MU = 0.05
+PULL_JUDGED_R_MM = 38.0
+PULL_JUDGED_MU_ST = 0.001
+PULL_JUDGED_TRIGGER_SPRING_NMM = 134.4  # S1, soft end
+PULL_JUDGED_SEAR_SPRING_NMM = 43.1      # P02, stiff end
+CAD_BENCH_REST_DEG = -0.80  # rest-bush setting the CAD trigger is drawn at = twin trigger angle 0 (TRIG-INSERT section 4)
 
 CONV_TOL = {
     "thLatched": 0.02,          # deg
@@ -3146,12 +3179,62 @@ def _convergence_check(sim_name: str, conv: dict[str, Any]) -> CheckResult:
     )
 
 
+def _judged_pull_spec(lt: LatchSpec) -> LatchSpec:
+    """The design's latch at the pull minimum's judged case (friction, springs, finger radius); geometry unchanged."""
+    return lt.model_copy(update={
+        "mu": PULL_JUDGED_MU,
+        "mu_st": None if lt.mu_st is None else min(float(lt.mu_st), PULL_JUDGED_MU_ST),
+        "trigger_spring_torque_Nmm": min(float(lt.trigger_spring_torque_Nmm), PULL_JUDGED_TRIGGER_SPRING_NMM),
+        "sear_spring_torque_Nmm": max(float(lt.sear_spring_torque_Nmm), PULL_JUDGED_SEAR_SPRING_NMM),
+        "trigger_finger_radius_mm": PULL_JUDGED_R_MM,
+    })
+
+
+def _rest_text(lt: LatchSpec) -> str:
+    """The trigger rest setting the pull is judged at, named (Gabriel 12-21)."""
+    if lt.profile_spec_file and _spec_geometry(lt.profile_spec_file)[0].get("cad_contact"):
+        return f"bench rest {CAD_BENCH_REST_DEG:.2f} deg (the CAD trigger as drawn, twin angle 0)"
+    return "rest as this preset's trigger outline is drawn (twin angle 0; no bench setting)"
+
+
+def _pull_min_status(pull_N: float) -> str:
+    """FAIL under the 10 N minimum, WARN up to the 15 N target, PASS from it."""
+    return "FAIL" if pull_N < TRIGGER_PULL_MIN_N else ("WARN" if pull_N < TRIGGER_PULL_TARGET_N else "PASS")
+
+
+def _pull_min_check(sim_name: str, lt: LatchSpec, judged: tuple[float | None, float] | None) -> CheckResult:
+    """latch_trigger_pull_min: lt = the judged latch spec (_judged_pull_spec), judged = pull_from_latched there."""
+    pull = float(judged[1]) if judged is not None else 0.0
+    return CheckResult(
+        id="latch_trigger_pull_min",
+        sim=sim_name,
+        name="Lightest trigger pull (10 N minimum, 15 N target)",
+        value=round(pull, 1),
+        limit=TRIGGER_PULL_MIN_N,
+        unit="N",
+        margin=round(pull - TRIGGER_PULL_MIN_N, 1),
+        status=_pull_min_status(pull),
+        validation_level="simulated",
+        fix_id="#31",
+        note=(("" if judged is not None else "The trigger never latched: no pull to judge. ")
+              + f"FAIL under {TRIGGER_PULL_MIN_N:.0f} N, WARN under the {TRIGGER_PULL_TARGET_N:.0f} N target (Gabriel 12-21). "
+              f"Judged at the bow's lightest latched force {PULL_JUDGED_F_N:.0f} N, nut-sear mu {lt.mu}, finger at r "
+              f"{lt.trigger_finger_radius_mm:.0f} mm, {_rest_text(lt)}; springs at their lightest-pull ends (assumed): trigger "
+              f"{lt.trigger_spring_torque_Nmm:g} / sear {lt.sear_spring_torque_Nmm:g} N.mm, sear-trigger mu {_mu_st(lt.mu, lt):g}. "
+              f"This run's own load is in latch_trigger_pull."),
+    )
+
+
 class LatchContactSim(SimModule):
     name = "latch_contact"
     label = "Nut Latch & Closer Bushing (XZ)"
     plane = "XZ"
     # TWIN-1B 2.3.0: optional run(..., nut_sear_contact_limit=) for latch_nut_sear_stress; default 450 MPa unchanged.
-    version = "2.7.0"  # CLOSER-IN-SIM: the closer as drawn and the midarm as the nut's stop, from the latch spec's cad_contact; specs without them unchanged. 2.6.0 TRIG-HOLD: R6 one-sided (hold <= -2 deg at latch, Gabriel 12-14), check row only; outputs unchanged. 2.5.0 STR-HAND: attach_handover (per-frame contact set and support forces from px2_twin.core.string_handover); default run unchanged. 2.4.0 STR-SEAT: optional f_string_N (the nut-held force at the latched x from a build); default unchanged. 2.3.0
+    # PULL-CHECK-ALIGN 2.7.0: new row latch_trigger_pull_min (10 N minimum / 15 N target at 331 N, mu 0.05, r 38 mm);
+    # latch_trigger_pull keeps this run's pull against the 45 N cap only. Outputs unchanged.
+    # CLOSER-IN-SIM 2.8.0: the closer as drawn and the midarm as the nut's stop, from the latch spec's cad_contact; specs
+    # without them unchanged.
+    version = "2.8.0"  # 2.6.0 TRIG-HOLD: R6 one-sided (hold <= -2 deg at latch, Gabriel 12-14), check row only; outputs unchanged. 2.5.0 STR-HAND: attach_handover (per-frame contact set and support forces from px2_twin.core.string_handover); default run unchanged. 2.4.0 STR-SEAT: optional f_string_N (the nut-held force at the latched x from a build); default unchanged. 2.3.0
     requires = ["draw_force", "stow_kinematics"]
     design_sections = ("carriage", "plates_sliders", "lever", "latch", "limits", "solver")
     OutputModel = LatchContactOutput
@@ -3343,10 +3426,11 @@ class LatchContactSim(SimModule):
         nut_z = design.latch.nut_pivot_B[1]
         cad_nut_z = cad.latch.nut_pivot_cad_B[1]
         f_trig = out.peak_trigger_pull_N
-        # TWIN-REVIEW-FIX: both bounds of the established pull window 15-45 N (DESIGN_LOCK 3, 12-03; "the 15 N floor
-        # stays", Gabriel 12-14; TRIG-HW). The lower end was 5 N, a pre-lock placeholder. FAIL limits unchanged.
-        trig_status = ("PASS" if TRIGGER_PULL_FLOOR_N <= f_trig <= 45.0
+        # the run's own load against the cap (guideline); the minimum has its own row at its own load case
+        trig_status = ("PASS" if 0.0 < f_trig <= TRIGGER_PULL_CAP_N
                        else ("FAIL" if f_trig > 70.0 or f_trig <= 0.0 else "WARN"))
+        judged_lt = _judged_pull_spec(design.latch)
+        judged_pull = sim.pull_from_latched(PULL_JUDGED_F_N, judged_lt, trig_step)
         stress_status = "PASS" if hertz_mpa <= ns_lim else "WARN"
         self_hold_status = (
             "FAIL"
@@ -3424,14 +3508,14 @@ class LatchContactSim(SimModule):
                 sim=self.name,
                 name="Peak trigger pull force",
                 value=round(f_trig, 1),
-                limit=45.0,
+                limit=TRIGGER_PULL_CAP_N,
                 unit="N",
-                margin=round(min(45.0 - f_trig, f_trig - TRIGGER_PULL_FLOOR_N), 1),
+                margin=round(TRIGGER_PULL_CAP_N - f_trig, 1),
                 status=trig_status,
                 validation_level="simulated",
                 fix_id="#31",
-                note=(f"Window {TRIGGER_PULL_FLOOR_N:.0f}-45 N (DESIGN_LOCK 3; WARN outside, FAIL above 70 N); "
-                      f"string force held by the nut {f_string:.0f} N (this build's; TRIG-HW's 15.6-29.0 N were at 517 / 600 N). "
+                note=(f"Cap {TRIGGER_PULL_CAP_N:.0f} N (guideline: WARN above, FAIL above 70 N); the 10 N minimum is judged at its own "
+                      f"load in latch_trigger_pull_min. String force held by the nut {f_string:.0f} N (this run's). "
                       f"N_st={n_st:.0f} N (envelope), mu={design.latch.mu}, r_finger={design.latch.trigger_finger_radius_mm} mm, "
                       f"springs trigger {design.latch.trigger_spring_torque_Nmm} / sear {design.latch.sear_spring_torque_Nmm} N.mm. "
                       f"Pull model {out.pull_model_governing} (TRIG-12: the largest pull of every model while the "
@@ -3440,6 +3524,7 @@ class LatchContactSim(SimModule):
                       f"{out.string_seat_is_cad}; peaks "
                       + ", ".join(f"{k} {v:.1f}" for k, v in out.peak_pull_models_N.items()) + " N)."),
             ),
+            _pull_min_check(self.name, judged_lt, judged_pull),
             CheckResult(
                 id="latch_self_hold",
                 sim=self.name,

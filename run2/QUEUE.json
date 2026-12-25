@@ -2461,6 +2461,52 @@
    "test_budget_min": 15
   },
   {
+   "id": "FIELDS-TODAY",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "CAD-RESYNC-LAST"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-LAST": "today's shapes and the marks this removes"
+   },
+   "tests": "tests/test_line_endings.py tests/test_field_shape.py",
+   "title": "Stress pictures of the rear holder, sear and left trigger on today's shapes",
+   "spec": "run2/specs/FIELDS-TODAY.md",
+   "acceptance": [
+    "test_field_shape passes with only the Tensioner and cable knob marked older; peaks old against new in the handoff."
+   ],
+   "est_h": 1.5,
+   "mem_class": "medium",
+   "test_budget_min": 15
+  },
+  {
+   "id": "DRYFIRE-COUNT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 1,
+   "deps": [
+    "DRYFIRE-PARTS-SLIM",
+    "CAD-RESYNC-LAST"
+   ],
+   "dep_reason": {
+    "DRYFIRE-PARTS-SLIM": "the approved mount's shape",
+    "CAD-RESYNC-LAST": "the cam as in his CAD"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "How many dry fires the bow survives",
+   "spec": "run2/specs/DRYFIRE-COUNT.md",
+   "acceptance": [
+    "Per part a number of dry fires to a mark, to replacement and to a crack, with a range and label; the bow's weakest part named; cable given as a function of its unknown strength."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-MOUNT",
    "tier": 2,
    "mode": "auto",
@@ -2468,9 +2514,11 @@
    "deps": [
     "DRYFIRE-PARTS-CAD",
     "CAD-RESYNC-LAST",
-    "EFFORT-EYE-AXLE"
+    "EFFORT-EYE-AXLE",
+    "FIELDS-TODAY"
    ],
    "dep_reason": {
+    "FIELDS-TODAY": "it edits the same marks in test_field_shape",
     "EFFORT-EYE-AXLE": "it edits the same Effort rows",
     "DRYFIRE-PARTS-CAD": "the parts it reads",
     "CAD-RESYNC-LAST": "its scripts and the same data files"
