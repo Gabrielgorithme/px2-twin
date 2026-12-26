@@ -20,7 +20,7 @@ SIDE = 0.05  # gap along the bow at each end of a lug, as today
 FRONT_GAP = 1.5  # and at the front lug, which carries but does not place the guide: room for its rounds
 RC = 0.6  # corner reliefs: a 1.2 mm cutter
 R_LUG = 2.0  # round from the front lug's ends into the bar's side, instead of a relief cut into the bar where it bends most: a 4 mm cutter
-LUG_Y, POCKET_Y, FACE_Y, BAR_Y = 3.9, 4.1, 3.5, 3.4
+LUG_Y, POCKET_Y, FACE_Y, BAR_Y = 4.4, 4.6, 3.5, 3.4  # lug and pocket today 3.9 and 4.1: 0.9 mm of the lug lies over the plate instead of 0.4
 
 
 def z_under(x: float) -> float:
@@ -38,7 +38,7 @@ def mid(gmsh, new: bool = True, deeper: float = DEEPER, roof: float = ROOF, r: f
     v = occ.importShapes(str(BREP / "mid.brep"))
     if not new:
         return
-    fill = [occ.addBox(a, FACE_Y, 20.0, b - a, POCKET_Y + 0.5 - FACE_Y, 3.0) for a, b in ((-169.3, -164.9), (-37.9, -33.5))]
+    fill = [occ.addBox(a, FACE_Y, 20.0, b - a, 4.6 - FACE_Y, 3.0) for a, b in ((-169.3, -164.9), (-37.9, -33.5))]
     v, _ = occ.fuse(v, [(3, q) for q in fill])
     cut = []
     for n, (a, b) in LUGS.items():
@@ -58,7 +58,7 @@ def guide(gmsh, new: bool = True, deeper: float = DEEPER, lug_top: float = LUG_T
         return
     add = []
     for s in (1, -1):  # today's lugs off, today's reliefs filled
-        off = [occ.addBox(a, min(s * BAR_Y, s * 4.5), 19, b - a, 4.5 - BAR_Y, 5) for a, b in ((-169.5, -164.5), (-38, -33))]
+        off = [occ.addBox(a, min(s * BAR_Y, s * 6.0), 19, b - a, 6.0 - BAR_Y, 5) for a, b in ((-169.5, -164.5), (-38, -33))]
         v, _ = occ.cut(v, [(3, q) for q in off])
         for x0, x1, zt in ((-170.0, -168.4, 23.36), (-165.7, -164.3, 23.36), (-38.5, -37.0, 23.64), (-34.3, -32.9, 23.64)):
             add.append(_prism(occ, [(x0, z_under(x0)), (x1, z_under(x1)), (x1, zt), (x0, zt)], *sorted((s * 2.6, s * BAR_Y))))
@@ -89,8 +89,8 @@ def main() -> None:
             V = sum(gmsh.model.occ.getMass(*q) for q in e)
             out[f"{n}, {'new' if new else 'today'}"] = dict(bodies=len(e), volume=round(V, 1), mass_g=round(V * rho, 2), box=[round(q, 2) for q in gmsh.model.getBoundingBox(-1, -1)])
             gmsh.finalize()
-    # flat floor left between a pocket's two corner reliefs, times the lug's 0.4 mm over the plate
-    out["one lug's flat seat"] = dict(today_mm=[0.60, 0.40], new_mm=dict(rear=[round(8.1 - 2 * math.sqrt(2) * RC, 2), 0.40], front=[8.0, 0.40]))
+    # flat floor left between a pocket's two corner reliefs, times the lug's width over the plate
+    out["one lug's flat seat"] = dict(today_mm=[0.60, 0.40], new_mm=dict(rear=[round(8.1 - 2 * math.sqrt(2) * RC, 2), 0.90], front=[8.0, 0.90]))
     (HERE / "shapes.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(out, indent=1))
 

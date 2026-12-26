@@ -2,6 +2,7 @@
 
     python -m docs.dryfire.guide_glue.glue [workers]
 
+Pushes below come from the runs with the stiff tie, for every glue.
 `never lets go`: the highest stress the glue would have to stand, for glues from rubbery to stiff (G, shear stiffness, MPa; EA 9466 has 614).
 `breaks at`: the stiff glue letting go, place by place, at 24.1 MPa (DP460 on abraded aluminium, fresh, 23 C, data sheet) and at 6.5 MPa (what can be
 counted on: x 0.7 scatter, 0.6 at 50 C, 0.8 home work as in docs/handoffs/TRIG-GLUE.md, x 0.8 for ageing). Pushes: study.py `glued`, 2 us steps.
