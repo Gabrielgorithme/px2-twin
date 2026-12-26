@@ -60,7 +60,7 @@ def take(plate: str, bar: str) -> None:
         gmsh.initialize(interruptible=False)
         gmsh.option.setNumber("General.Terminal", 0)
         v = [q for q in gmsh.model.occ.importShapes(str(f), highestDimOnly=True) if q[0] == 3]
-        gmsh.model.occ.affineTransform(v, m)
+        src.place(gmsh.model.occ, v, m)
         gmsh.model.occ.synchronize()
         (one,) = gmsh.model.getEntities(3)
         name = f"{n}_{h}.brep"

@@ -18,14 +18,18 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
+from importlib import import_module  # noqa: E402
+
+place = import_module("docs.cad.PLATE-CAD.src").place
 from docs.dryfire.mid_web import room as R  # noqa: E402
 from docs.dryfire.mid_web import web as W  # noqa: E402
 
 X0 = 235.88673      # part y of frame B's x = 0
 
 
-def points(make, fine: float = 0.12, y1: float = 8.2) -> tuple:
-    """(nodes, triangles) of the surface near the notch; `make(gmsh)` builds the solid in frame B."""
+def points(make, fine: float = 0.12, y1: float = 8.2, flip: float | None = None) -> tuple:
+    """(nodes, triangles) of the surface near the notch; `make(gmsh)` builds the solid in frame B, or its reflection
+    in y = `flip`, undone on the nodes (gmsh spoils faces when it reflects a solid)."""
     import gmsh
 
     gmsh.initialize(interruptible=False)
@@ -33,7 +37,8 @@ def points(make, fine: float = 0.12, y1: float = 8.2) -> tuple:
     make(gmsh)
     gmsh.model.occ.synchronize()
     f = gmsh.model.mesh.field.add("Box")
-    for k, v in dict(VIn=fine, VOut=3.0, XMin=-14, XMax=7, YMin=3, YMax=y1, ZMin=8, ZMax=23.1, Thickness=6).items():
+    ya, yb = (3, y1) if flip is None else (2 * flip - y1, 2 * flip - 3)
+    for k, v in dict(VIn=fine, VOut=3.0, XMin=-14, XMax=7, YMin=ya, YMax=yb, ZMin=8, ZMax=23.1, Thickness=6).items():
         gmsh.model.mesh.field.setNumber(f, k, v)
     gmsh.model.mesh.field.setAsBackgroundMesh(f)
     gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 0)
@@ -45,16 +50,20 @@ def points(make, fine: float = 0.12, y1: float = 8.2) -> tuple:
     T = at[np.concatenate([gmsh.model.mesh.getElementsByType(2, t)[1] for _, t in gmsh.model.getEntities(2)]).astype(int)].reshape(-1, 3)
     vol = sum(gmsh.model.occ.getMass(*v) for v in gmsh.model.getEntities(3))
     gmsh.finalize()
-    return X.reshape(-1, 3), T, vol
+    used, T = np.unique(T, return_inverse=True)     # construction points also carry a node: left out
+    X = X.reshape(-1, 3)[used]
+    if flip is not None:
+        X[:, 1] = 2 * flip - X[:, 1]
+    return X, T.reshape(-1, 3), vol
 
 
-def cad(step: str, layer: float, mirror: bool = False):
-    """The part's STEP in frame B on the +y side: x = part y - X0, |y| = layer - part z (plate) or layer + part z (liner), z = -part x."""
+def cad(step: str, layer: float):
+    """The part's STEP in frame B on the +y side: x = part y - X0, |y| = layer - part z, z = -part x
+    (mirror plate and liner: |y| = layer + part z, by `flip` = layer in points())."""
     def make(gmsh):
         occ = gmsh.model.occ
         v = [q for q in occ.importShapes(str(step), highestDimOnly=True) if q[0] == 3]
-        s = 1.0 if mirror else -1.0
-        occ.affineTransform(v, [0, 1, 0, -X0, 0, 0, s, layer, -1, 0, 0, 0])
+        place(occ, v, [0, 1, 0, -X0, 0, 0, -1, layer, -1, 0, 0, 0])
     return make
 
 
@@ -95,7 +104,7 @@ def main() -> None:
     out = Path(sys.argv[4]) if len(sys.argv) > 4 else Path(__file__).with_name("check.json")
     o = dict(label="simulated on CAD geometry, nominal, mm", shape={}, room={})
     want = points(lambda g: W.mid(g, "scratch/mw/mid.brep", "new"))
-    got = {"plate": points(cad(plate, 7.5)), "mirror": points(cad(mirror, 7.5, mirror=mirror_flips(mirror)))}
+    got = {"plate": points(cad(plate, 7.5)), "mirror": points(cad(mirror, 7.5), flip=7.5 if mirror_flips(mirror) else None)}
     A = trimesh.Trimesh(want[0], want[1], process=False)
     for n, (X, T, vol) in got.items():
         B = trimesh.Trimesh(X, T, process=False)
@@ -108,7 +117,7 @@ def main() -> None:
         o["shape"][n] = row
         print(n, row, flush=True)
     trees = carriage()
-    lin = points(cad(liner, 7.5, mirror=True), y1=8.4)
+    lin = points(cad(liner, 7.5), y1=8.4, flip=7.5)
     for n, X, side in (("plate", got["plate"][0], 1), ("mirror", got["mirror"][0], -1), ("liner", lin[0], 1), ("liner_mirror_side", lin[0], -1)):
         r = np.hypot(X[:, 0] - W.SLOT[0], X[:, 2])
         k = near(X) & (X[:, 2] > 8.4) & (r > 19.2)

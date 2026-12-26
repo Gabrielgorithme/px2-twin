@@ -146,6 +146,8 @@ def pockets(d):
     print(extrude_named(d, sk, "Cut_PocketMouth", 0.55, "Mouth_Depth", cut=True, toward="-z"))
     fm.EditRollback(C.swMoveRollbackBarToEnd, "")
     assert not rebuild(d), whats_wrong(d)
+    rename(d, feature(d, n), "Sketch_LugPockets")
+    rename(d, feature(d, "Cut-Extrude12"), "Cut-LugPockets")
 
 
 def guide(d):
