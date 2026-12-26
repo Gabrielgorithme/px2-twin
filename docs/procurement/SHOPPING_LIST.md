@@ -15,6 +15,14 @@ plate: line P35 under "Already on hand"), release block (7075, milled), eccentri
 strings, TPU cushions, the limb-clamp spacers (now black POM from your scrap, P31). Parts you already have are listed
 under "Already on hand" (no cost).
 
+## What changed for the rear limb holders (HOLDER-CAD, 12-26)
+
+Gabriel 12-26: "Yes, the pin". Nothing ordered.
+- **New P43: dowel Ø8 x 12, hardened, 2 needed**, one per rear limb holder instead of its middle M4 x 8. A stock length: no cutting. Seen on eBay (GCr15, 10 pieces,
+  about 2.74 USD) and at GWR Fasteners (DIN 6325, out of stock) on 12-26; no French price read, so not in the totals.
+- **M4 x 8: 8 instead of 10.** The 4 of the rear holders (K22) must be **12.9, with threadlocker**.
+- Holes: Ø7.8 milled through holder and riser together, then the Ø8 H7 reamer of the T01 set.
+
 ## What changed for the cam axle (AXLE-BEND, 12-23)
 
 Gabriel 12-23: "Ok if it can reasonably be bought". It can. Nothing ordered.
@@ -510,7 +518,8 @@ drawn" means the CAD's alloy steel (12.9 was bought in the first pass); only two
 | K03-K07 | M3 x 4 (1), x 6 (1), x 8 (6), x 16 (6), x 25 (4) | socket head ISO 4762 | as drawn | 18 | General M3 fixing: trigger halves, clamps, BoltHold bracket. Cut M3 x 4 and x 6 from an M3 x 8, and x 25 from a x 30, if the kit lacks them (S7) |
 | K08 | M3 x 8 | countersunk ISO 10642 | any steel grade (no load case quoted, S7) | 13 | Countersunk M3 joints in the BOM |
 | K09 | M3 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 5 + 3 | With the M3 screws |
-| K10-K13 | M4 x 8 (10), x 14 (8), x 18 (8), x 30 (6) | socket head ISO 4762 | as drawn | 32 | Riser, handle and plate bolts (cut x 18 from a x 20 if needed). The 8 limb-clamp M4 x 14 (through the POM spacer): **1.0 N·m**, re-tighten once after the first session (BOW-PAPER) |
+| K10-K13 | M4 x 8 (4), x 14 (8), x 18 (8), x 30 (6) | socket head ISO 4762 | as drawn | 26 | Front limb holders, riser, handle and plate bolts (cut x 18 from a x 20 if needed). The 8 limb-clamp M4 x 14 (through the POM spacer): **1.0 N·m**, re-tighten once after the first session (BOW-PAPER) |
+| K22 | M4 x 8 | socket head ISO 4762 | **12.9 only** (dry fire: u 0.43 in 12.9, 0.74 in 8.8, simulated) | 4 | Rear limb holders, 2 per side, with medium threadlocker (C02) (HOLDER-CAD) |
 | K14 | M4 x 12 | countersunk ISO 10642 | **12.9** (HANDLES: margin 2.16 in 12.9, 1.26 in 8.8) | 2 | Hold the tensioner on the riser lip |
 | K15 | M4 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 9 + 8 | With the M4 screws |
 | K16 | M5 x 50 | socket head ISO 4762 | as drawn | 2 | Bottom limb retainer bolts |
