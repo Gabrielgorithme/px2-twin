@@ -25,7 +25,7 @@ SY, SAR = 460.0, 338.0 / np.sqrt(2)
 NAMES = ("preload", "on", "off", "on again")
 
 
-def forces(text, n_pairs):
+def forces(text, n_pairs, times=4):
     """{(time 1-4, thread ring): force} on the riser's flanks: the k-th print of each pair."""
     out, seen, lines = {}, {}, text.splitlines()
     for i, ln in enumerate(lines):
@@ -34,7 +34,9 @@ def forces(text, n_pairs):
             j = int(q.group(1))
             seen[j] = seen.get(j, 0) + 1
             out[seen[j], j] = np.array([float(x) for x in next(x.split() for x in lines[i + 3:i + 7] if len(x.split()) == 6)])
-    assert all(seen[j] == 4 for j in range(n_pairs)), seen
+    if times < 4 and (len(seen) < n_pairs or min(seen.values()) < times):
+        return None                                                   # stopped by hand at the peak: the force print was not (wholly) written out
+    assert all(seen[j] == times for j in range(n_pairs)), seen
     return out
 
 
@@ -107,8 +109,16 @@ def roots(q, info, S):
 
 def record(name, q, d, inp, info, loads, el2):
     n = len(info["X"])
-    S = frd_steps(inp.with_suffix(".frd"), n)
-    cf = forces(inp.with_suffix(".dat").read_text(errors="replace"), len(info["pairs"]))
+    ends = [float(x.split()[4]) for x in inp.with_suffix(".sta").read_text(errors="replace").splitlines() if len(x.split()) >= 7 and x.split()[0].isdigit() and "U" not in x.split()[2]]
+    whole, frd = int(max(ends) + 1e-6), inp.with_suffix(".frd")       # a solve that stopped while letting go: only the times it finished
+    if whole < 4:
+        raw, at = frd.read_bytes(), -1
+        for _ in range(whole + 1):
+            at = raw.find(b" -4  DISP", at + 1)
+        frd = frd.with_name("whole.frd")
+        frd.write_bytes(raw[:at] if at > 0 else raw)
+    S = frd_steps(frd, n)
+    cf = forces(inp.with_suffix(".dat").read_text(errors="replace"), len(info["pairs"]), whole)
     ris, r, y, ang, ys = info["riser"], info["r"], info["y"], info["ang"], info["ys"]
     rc = 2.1031 - 2 * q["rho"]
     zone = np.full(n, -1)
@@ -122,7 +132,7 @@ def record(name, q, d, inp, info, loads, el2):
     pk = lambda s: s["PE" if "PE" in s else "PEEQ"][:, 0]  # noqa: E731
     for k, s in enumerate(S):
         vm, pe = ccx.von_mises(s["STRESS"]), np.maximum(pk(s), 0)
-        f = np.array([2 * cf[k + 1, j][:3] for j in range(len(info["pairs"]))])
+        f = np.array([2 * cf[k + 1, j][:3] if cf else [np.nan] * 3 for j in range(len(info["pairs"]))])
         t = dict(pull_N=f[:, 1].round(1).tolist(), side_N=f[:, 0].round(1).tolist(), share=(f[:, 1] / f[:, 1].sum()).round(3).tolist(), root=roots(q, info, s["STRESS"]))
         t["point"] = []
         for g in range(min(4, len(ys))):
@@ -135,28 +145,28 @@ def record(name, q, d, inp, info, loads, el2):
         i = out_[vm[out_].argmax()]
         t["body"] = dict(MPa=float(vm[i]), u=float(vm[i] / SY), at=where(i))
         row["steps"][NAMES[k]] = t
-    cap = 2 / np.sqrt(3) * (SY + 69.0 / 0.05 * np.maximum(pk(S[3])[inner], 0))
-    pairs = [(S[1], S[2]), (S[2], S[3])]                              # on -> off and off -> on again: friction makes them differ a little; the worse one counts
-    got = [swt(a["STRESS"][inner], b["STRESS"][inner], cap) for a, b in pairs]
-    raw = np.max([swt(a["STRESS"][inner], b["STRESS"][inner], np.full(len(inner), np.inf))[0] for a, b in pairs], axis=0)
-    w = np.argmax([g[0] for g in got], axis=0)
-    v, hi, am = (np.where(w == 0, got[0][c], got[1][c]) for c in range(3))
-    crush = inner[pk(S[3])[inner] > 1e-4]
     row["fatigue"] = []
-    for nm, m in [(f"groove {g}", zone[inner] == g) for g in range(len(ys) - 1)] + [("mouth", np.isin(inner, mouth)), ("anywhere", np.ones(len(inner), bool))]:
-        i = np.nonzero(m)[0][v[m].argmax()]
-        row["fatigue"].append(dict(where=nm, u=float(v[i] / SAR), u_uncapped=float(raw[m].max() / SAR), max_MPa=float(hi[i]), amplitude_MPa=float(am[i]), at=where(inner[i]),
-                                   new_strain_pct=100 * float((pk(S[3]) - pk(S[2]))[inner[m]].max())))
-    row["yielded_nodes"] = len(crush)
+    if len(S) == 4:
+        cap = 2 / np.sqrt(3) * (SY + 69.0 / 0.05 * np.maximum(pk(S[3])[inner], 0))
+        pairs = [(S[1], S[2]), (S[2], S[3])]                              # on -> off and off -> on again: friction makes them differ a little; the worse one counts
+        got = [swt(a["STRESS"][inner], b["STRESS"][inner], cap) for a, b in pairs]
+        raw = np.max([swt(a["STRESS"][inner], b["STRESS"][inner], np.full(len(inner), np.inf))[0] for a, b in pairs], axis=0)
+        w = np.argmax([g[0] for g in got], axis=0)
+        v, hi, am = (np.where(w == 0, got[0][c], got[1][c]) for c in range(3))
+        for nm, m in [(f"groove {g}", zone[inner] == g) for g in range(len(ys) - 1)] + [("mouth", np.isin(inner, mouth)), ("anywhere", np.ones(len(inner), bool))]:
+            i = np.nonzero(m)[0][v[m].argmax()]
+            row["fatigue"].append(dict(where=nm, u=float(v[i] / SAR), u_uncapped=float(raw[m].max() / SAR), max_MPa=float(hi[i]), amplitude_MPa=float(am[i]), at=where(inner[i]),
+                                       new_strain_pct=100 * float((pk(S[3]) - pk(S[2]))[inner[m]].max())))
+    row["yielded_nodes"] = int((pk(S[-1])[inner] > 1e-4).sum())
     out = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     out[name] = row
-    OUT.write_text(json.dumps(out, indent=1, default=lambda v: float(f"{float(v):.5g}")) + "\n", encoding="utf-8", newline="\n")
+    OUT.write_text(json.dumps(out, indent=1, default=lambda v: float(f"{float(v):.5g}")).replace("NaN", "null") + "\n", encoding="utf-8", newline="\n")
     show(name, row)
 
 
 def show(name, row):
     print("DONE", name, row["folder"], row["nodes"], row["solve"], flush=True)
-    for st in ("preload", "on", "off", "on again"):
+    for st in row["steps"]:
         t = row["steps"][st]
         print("  ", st, "share", t["share"], "side", t["side_N"])
         print("     mean", [(round(x["mean"]), round(x["u_mean"], 2)) for x in t["root"]], "bent", [(round(x["bent"]), round(x["u_bent"], 2)) for x in t["root"]],

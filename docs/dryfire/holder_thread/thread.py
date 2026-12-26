@@ -392,8 +392,13 @@ def solve(name):
           "check", [round(x["check"]["tension_N"]) for x in loads], flush=True)
     if not inp.with_suffix(".frd").exists():
         inp.write_text(text, encoding="ascii", newline="\n")
-        s = ccx.run_ccx(inp, "winder", 5400, hint=dict(n_nodes=len(info["X"]), nonlinear=True))
+        try:
+            s = ccx.run_ccx(inp, "winder", 5400, hint=dict(n_nodes=len(info["X"]), nonlinear=True))
+        except ccx.FEError as e:                                        # stopped while letting go: the preload and the peak are whole times and still count
+            s = dict(stopped=str(e).split(";")[0])
         (d / "done.json").write_text(json.dumps(s), encoding="utf-8", newline="\n")
+    if not (d / "done.json").exists():
+        (d / "done.json").write_text(json.dumps(dict(stopped="no convergence")), encoding="utf-8", newline="\n")
     np.savez_compressed(d / "info.npz", **info, el2=np.array([np.r_[e, [-1] * (8 - len(e))] for e in el2]))
     return q, d, inp, info, loads, el2
 
