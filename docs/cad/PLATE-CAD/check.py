@@ -6,7 +6,8 @@
 1. Shape: distance between the CAD plate's surface and MID-WEB's solved shape `new` (web.py, needs scratch/mw/mid.brep: `web take`), both ways, in
    the changed zone x -14 to 7, z 8 to 23.
 2. Room: MID-WEB's room.py (same carriage, same path, same 0.12 mm points) on the CAD plates and on the liner's pocket walls. The liner's rubbing face
-   (|y| 8.0 side towards the carriage) runs at its designed 0.1 mm and is left out; so is the curved slot, where the carriage's plastic slider touches."""
+   (|y| 8.0) runs at its designed 0.1 mm beside the slider plate and is left out: its walls are measured to what of the carriage stands inside the
+   notch, |y| < 8.05 (to the slider plate they read 0.1 + 0.05 mm, today's liner too). So is the curved slot, where the carriage's plastic slider touches."""
 from __future__ import annotations
 
 import json
@@ -116,7 +117,10 @@ def main() -> None:
             row[k] = dict(largest=round(float(d[i]), 3), at=P[i].round(2).tolist(), p99=round(float(np.quantile(d, 0.99)), 3))
         o["shape"][n] = row
         print(n, row, flush=True)
+    from scipy.spatial import cKDTree
+
     trees = carriage()
+    inside = {k: cKDTree(t.data[t.data[:, 1] < 8.05]) for k, t in trees.items()}
     lin = points(cad(liner, 7.5), y1=8.4, flip=7.5)
     for n, X, side in (("plate", got["plate"][0], 1), ("mirror", got["mirror"][0], -1), ("liner", lin[0], 1), ("liner_mirror_side", lin[0], -1)):
         r = np.hypot(X[:, 0] - W.SLOT[0], X[:, 2])
@@ -124,7 +128,7 @@ def main() -> None:
         if n.startswith("liner"):       # only its walls, not the face the carriage runs along
             k &= X[:, 1] < 7.99
         X = X[k]
-        D = room(X, trees[side])
+        D = room(X, inside[side] if n.startswith("liner") else trees[side])
         i = int(D.argmin())
         o["room"][n] = dict(least=round(float(D[i]), 3), at=X[i].round(2).tolist(), points=len(X))
         print(n, o["room"][n], flush=True)

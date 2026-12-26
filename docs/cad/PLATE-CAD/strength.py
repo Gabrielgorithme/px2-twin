@@ -32,6 +32,7 @@ OUT = Path(__file__).resolve().parent / "strength"
 KEEP = REPO / "scratch/pc"
 X0 = 235.88673  # plate: part y of frame B's x = 0
 PLAYS = (0.05, 0.10, 0.15)
+AT = {"front": -33.19, "middle": -100.0, "rear": -164.59}  # where web.py's 100 N lands on this plate: middle of the new, longer pocket floors
 
 
 def _load(gmsh, brep: str) -> None:
@@ -135,7 +136,7 @@ def loads(workers: int) -> None:
 
 def main() -> None:
     a = sys.argv[1:]
-    F.HERE, F.cases, W.HERE, W.cases = OUT, lug_cases, OUT, web_cases
+    F.HERE, F.cases, W.HERE, W.cases, W.AT = OUT, lug_cases, OUT, web_cases, AT
     if a[0] == "take":
         take(*a[1:3])
     elif a[0] == "lugs":
@@ -154,6 +155,8 @@ def main() -> None:
                 keep.write_text(old, encoding="utf-8", newline="\n")
     elif a[0] == "web":
         W.solve("cad", [float(q) for q in a[1:]] or [1.0])
+        W.fit("cad")
+    elif a[0] == "fit":
         W.fit("cad")
     elif a[0] == "loads":
         loads(int(a[1]) if a[1:] else 3)
