@@ -177,13 +177,49 @@ def _build_mesh(c: dict, h: float | None, balls: list[dict], threads: int, k: fl
     pos = order[np.searchsorted(tags[order], used)]
     nodes = xyz.reshape(-1, 3)[pos]
     tets = np.searchsorted(used, els)[:, [0, 1, 2, 3, 4, 5, 6, 7, 9, 8]].astype(np.int32)  # gmsh -> C3D10
-    c = nodes[tets[:, :4]]
+    c0, c = c, nodes[tets[:, :4]]
     vol = np.einsum("ij,ij->i", c[:, 1] - c[:, 0], np.cross(c[:, 2] - c[:, 0], c[:, 3] - c[:, 0])) / 6.0
     flat = vol <= 1e-9 * h**3
     if flat.any():   # a sliver of a faceted twin part (degenerate STL facets): ccx stops on it ("nonpositive jacobian")
         raise FEError(f"bad geometry: gmsh could not mesh it cleanly: {int(flat.sum())} flat element(s) near "
                       f"{np.round(c[flat][0].mean(0), 2).tolist()}")
+    if c0.get("straighten_bad"):
+        nodes = straighten_bad(nodes, tets)
     return finish(nodes, tets, body), h
+
+
+EDGES = np.array([[0, 1], [1, 2], [2, 0], [0, 3], [1, 3], [2, 3]])      # corners of mid nodes 4..9
+
+
+def min_jacobian(X):
+    """Smallest Jacobian determinant of quadratic tets X (M, 10, 3) over the 4 integration points and the 4 corners, over 6 x the straight volume."""
+    k, m = (5 + 3 * 5**0.5) / 20, (5 - 5**0.5) / 20
+    out = np.full(len(X), np.inf)
+    v6 = np.linalg.det(X[:, 1:4] - X[:, :1])
+    for hi, lo in ((k, m), (1.0, 0.0)):
+        for i in range(4):
+            q = np.full(4, lo)
+            q[i] = hi
+            dn = np.zeros((10, 4))
+            dn[range(4), range(4)] = 4 * q - 1
+            for n, (a, b) in enumerate(EDGES):
+                dn[4 + n, a], dn[4 + n, b] = 4 * q[b], 4 * q[a]
+            out = np.minimum(out, np.linalg.det(np.einsum("eni,nj->eij", X, dn[:, 1:] - dn[:, :1])) / v6)
+    return out
+
+
+def straighten_bad(nodes, tets, least=0.1):
+    """Case key straighten_bad: where a curved element is nearly folded (Jacobian under `least` of the straight one), its mid nodes go back to the
+    middle of their edges; the other elements keep their curved edges. For solids with thin strips that gmsh's own optimiser gives up on."""
+    nodes = nodes.copy()
+    for _ in range(20):
+        bad = min_jacobian(nodes[tets]) < least
+        if not bad.any():
+            return nodes
+        for n, (a, b) in enumerate(EDGES):
+            t = tets[bad]
+            nodes[t[:, 4 + n]] = (nodes[t[:, a]] + nodes[t[:, b]]) / 2
+    raise FEError(f"bad geometry: {int(bad.sum())} folded elements left after straightening")
 
 
 def _memory_watchdog(h: float):

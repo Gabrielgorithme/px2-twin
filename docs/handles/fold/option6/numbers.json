@@ -1,0 +1,700 @@
+{
+ "band": {
+  "folded": {
+   "slips_mm_short_of_home": [
+    0.75,
+    2.0
+   ],
+   "key_still_out_mm": [
+    3.21,
+    3.92
+   ],
+   "holds_the_full_pull_to_mm": 0.5
+  },
+  "down": {
+   "slips_mm_short_of_home": [
+    1.0,
+    3.25
+   ],
+   "key_still_out_mm": [
+    3.22,
+    4.22
+   ],
+   "holds_the_full_pull_to_mm": 0.75
+  }
+ },
+ "checks": {
+  "overlaps_over_mm3": 0.5,
+  "parts_that_stay_together_down": {
+   "pin A0 / short link": 0.55,
+   "pin A / short link": 0.53,
+   "short link / set screw A0": 1.08,
+   "short link / set screw A": 1.07
+  },
+  "overlaps_worst_mm3_at_way_at_pull": {
+   "bow piece / pin A0": [
+    0.94,
+    0.9,
+    4.54
+   ],
+   "bow piece / pin B0": [
+    0.79,
+    0.075,
+    5.4
+   ]
+  },
+  "cutter_r1_1_misses_mm2": {
+   "outlines": {
+    "bone": 0.0,
+    "ear": 0.17,
+    "long_link": 0.0,
+    "short_link": 0.0,
+    "tongue": 2.03,
+    "bar": 0.0,
+    "key_end": 0.0,
+    "key_mid": 0.0,
+    "rod": 0.0,
+    "lever": 0.0,
+    "core": 1.0
+   },
+   "openings": {
+    "key_slot": 0.0,
+    "crank_window": 0.0,
+    "crank_slot": 0.0,
+    "bar_slot": 0.0,
+    "short_link_room": 0.66,
+    "bone_windows": 0.0
+   }
+  },
+  "hand": {
+   "way_turn_deg_bone_to_bow_long_link_to_bow_mm": [
+    [
+     0.0,
+     -0.0,
+     0.0,
+     9.0
+    ],
+    [
+     0.125,
+     22.0,
+     10.6,
+     12.9
+    ],
+    [
+     0.25,
+     44.0,
+     20.2,
+     14.1
+    ],
+    [
+     0.375,
+     67.0,
+     24.6,
+     14.1
+    ],
+    [
+     0.5,
+     91.0,
+     24.8,
+     14.1
+    ],
+    [
+     0.625,
+     114.0,
+     24.7,
+     14.1
+    ],
+    [
+     0.75,
+     137.0,
+     24.8,
+     14.1
+    ],
+    [
+     0.875,
+     155.0,
+     23.0,
+     14.1
+    ],
+    [
+     1.0,
+     159.0,
+     17.7,
+     14.1
+    ]
+   ],
+   "grip_middle_to_links_folded_mm": 24.2,
+   "everything_folded_to_arm_sweep_mm": 4.7
+  },
+  "pins_held_in": {
+   "way_A0_covered_mm2_gap_mm_A_covered_gap": [
+    [
+     0.0,
+     44.0,
+     0.0,
+     0.7,
+     0.0
+    ],
+    [
+     0.05,
+     37.0,
+     0.0,
+     4.2,
+     0.0
+    ],
+    [
+     0.1,
+     29.1,
+     0.0,
+     9.4,
+     0.0
+    ],
+    [
+     0.15,
+     21.1,
+     0.0,
+     15.8,
+     0.0
+    ],
+    [
+     0.2,
+     13.6,
+     0.0,
+     23.1,
+     0.0
+    ],
+    [
+     0.25,
+     7.1,
+     0.0,
+     30.9,
+     0.0
+    ],
+    [
+     0.3,
+     2.2,
+     0.0,
+     38.5,
+     0.0
+    ],
+    [
+     0.35,
+     0.0,
+     0.1,
+     45.3,
+     0.0
+    ],
+    [
+     0.4,
+     0.0,
+     0.8,
+     50.0,
+     0.0
+    ],
+    [
+     0.45,
+     0.0,
+     1.5,
+     50.3,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     2.0,
+     50.3,
+     0.0
+    ],
+    [
+     0.55,
+     0.0,
+     2.3,
+     50.3,
+     0.0
+    ],
+    [
+     0.6,
+     0.0,
+     2.6,
+     50.3,
+     0.0
+    ],
+    [
+     0.65,
+     0.0,
+     2.8,
+     50.3,
+     0.0
+    ],
+    [
+     0.7,
+     0.0,
+     2.8,
+     50.3,
+     0.0
+    ],
+    [
+     0.75,
+     0.0,
+     2.8,
+     49.5,
+     0.0
+    ],
+    [
+     0.8,
+     0.0,
+     2.8,
+     37.4,
+     0.0
+    ],
+    [
+     0.85,
+     0.0,
+     2.8,
+     19.5,
+     0.0
+    ],
+    [
+     0.9,
+     0.0,
+     2.7,
+     4.5,
+     0.0
+    ],
+    [
+     0.95,
+     0.0,
+     2.4,
+     0.0,
+     0.5
+    ],
+    [
+     1.0,
+     0.0,
+     1.6,
+     0.0,
+     1.7
+    ]
+   ],
+   "covered_least_mm2": {
+    "A0": 0.0,
+    "A": 0.0
+   },
+   "glued_pin_end_at_most_mm": 9.2,
+   "long_link_inner_face_at_least_mm": 9.2,
+   "glue_MPa": {
+    "repeated": 2.4,
+    "once": 3.25
+   },
+   "friction": {
+    "greased": 0.12,
+    "dry": 0.2
+   },
+   "glue_u": {
+    "cocking, A0": {
+     "pin_N": 1438,
+     "greased": 0.36,
+     "dry": 0.6
+    },
+    "cocking, A": {
+     "pin_N": 1327,
+     "greased": 0.33,
+     "dry": 0.55
+    },
+    "cocking, B0": {
+     "pin_N": 1305,
+     "greased": 0.26,
+     "dry": 0.43
+    },
+    "cocking, B": {
+     "pin_N": 1305,
+     "greased": 0.26,
+     "dry": 0.43
+    },
+    "jammed, A0": {
+     "pin_N": 2309,
+     "greased": 0.42,
+     "dry": 0.71
+    },
+    "jammed, A": {
+     "pin_N": 2236,
+     "greased": 0.41,
+     "dry": 0.68
+    },
+    "jammed, B0": {
+     "pin_N": 2134,
+     "greased": 0.31,
+     "dry": 0.52
+    },
+    "jammed, B": {
+     "pin_N": 2134,
+     "greased": 0.31,
+     "dry": 0.52
+    },
+    "knock down, A0": {
+     "pin_N": 879,
+     "greased": 0.16,
+     "dry": 0.27
+    },
+    "knock down, A": {
+     "pin_N": 879,
+     "greased": 0.16,
+     "dry": 0.27
+    },
+    "knock down, B0": {
+     "pin_N": 1506,
+     "greased": 0.22,
+     "dry": 0.37
+    },
+    "knock down, B": {
+     "pin_N": 1506,
+     "greased": 0.22,
+     "dry": 0.37
+    },
+    "knock folded, A0": {
+     "pin_N": 3118,
+     "greased": 0.57,
+     "dry": 0.95
+    },
+    "knock folded, A": {
+     "pin_N": 3112,
+     "greased": 0.57,
+     "dry": 0.95
+    },
+    "knock folded, B0": {
+     "pin_N": 3405,
+     "greased": 0.5,
+     "dry": 0.83
+    },
+    "knock folded, B": {
+     "pin_N": 3602,
+     "greased": 0.53,
+     "dry": 0.88
+    }
+   }
+  },
+  "width_mm": {
+   "body left": 13.0,
+   "body right": 13.0,
+   "body middle": 21.1,
+   "cheek left": 6.3,
+   "cheek right": 6.4,
+   "bow piece": 46.6,
+   "M6 left": 10.0,
+   "M6 middle": 10.0,
+   "M6 right": 10.0,
+   "pin A0": 18.0,
+   "pin B0": 28.0,
+   "pin A": 18.0,
+   "pin B": 28.0,
+   "short link": 8.0,
+   "long link left": 5.0,
+   "long link right": 5.0,
+   "set screw A0": 3.0,
+   "set screw A": 3.0,
+   "set screw B0 left": 3.0,
+   "set screw B0 right": 3.0,
+   "set screw B left": 3.0,
+   "set screw B right": 3.0,
+   "bone left": 5.0,
+   "bone right": 5.0,
+   "core": 8.3,
+   "wood left": 13.51,
+   "wood right": 13.51,
+   "spacer 1": 8.4,
+   "spacer 2": 8.4,
+   "spacer 3": 8.4,
+   "key": 28.8,
+   "lever": 4.8,
+   "crank pin": 16.0,
+   "lever pin": 20.0,
+   "lever screw": 2.2,
+   "clamp screw 1": 23.5,
+   "clamp screw 2": 23.5,
+   "clamp screw 3": 23.5
+  }
+ },
+ "mass_g": {
+  "body left": 74.4,
+  "body right": 69.7,
+  "body middle": 97.2,
+  "cheek left": 3.2,
+  "cheek right": 3.1,
+  "bow piece": 61.7,
+  "M6 left": 3.1,
+  "M6 middle": 3.1,
+  "M6 right": 3.1,
+  "pin A0": 7.1,
+  "pin B0": 11.0,
+  "pin A": 7.1,
+  "pin B": 11.0,
+  "short link": 6.9,
+  "long link left": 9.4,
+  "long link right": 9.4,
+  "set screw A0": 0.2,
+  "set screw A": 0.2,
+  "set screw B0 left": 0.2,
+  "set screw B0 right": 0.2,
+  "set screw B left": 0.3,
+  "set screw B right": 0.3,
+  "bone left": 74.0,
+  "bone right": 74.7,
+  "core": 27.2,
+  "wood left": 11.5,
+  "wood right": 15.6,
+  "spacer 1": 1.4,
+  "spacer 2": 1.4,
+  "spacer 3": 1.4,
+  "key": 9.2,
+  "lever": 3.0,
+  "crank pin": 1.6,
+  "lever pin": 4.4,
+  "lever screw": 1.0,
+  "clamp screw 1": 4.5,
+  "clamp screw 2": 4.5,
+  "clamp screw 3": 4.5,
+  "total": 622,
+  "without_wood": 561,
+  "goes_away_today": 343,
+  "option_2": 336
+ },
+ "knurl": {
+  "sizes": {
+   "ball_d": 3.0,
+   "pitch": 3.0,
+   "depth": 0.6,
+   "angle_deg": 45.0,
+   "fade": 3.0,
+   "wood_left": 1.4,
+   "from_holes": 1.5,
+   "from_lever": 3.0,
+   "border_r": 2.0,
+   "front_border": [
+    [
+     10,
+     27.0
+    ],
+    [
+     28,
+     24.5
+    ],
+    [
+     50,
+     23.0
+    ],
+    [
+     72,
+     23.5
+    ],
+    [
+     95,
+     27.0
+    ],
+    [
+     115,
+     34.0
+    ]
+   ],
+   "back_border": [
+    [
+     32,
+     3.0
+    ],
+    [
+     44,
+     10.0
+    ],
+    [
+     62,
+     14.0
+    ],
+    [
+     84,
+     15.0
+    ],
+    [
+     102,
+     13.0
+    ],
+    [
+     116,
+     7.0
+    ]
+   ],
+   "feed_mm_min": 800.0,
+   "lift_s": 2.0
+  },
+  "left": {
+   "areas_mm2": [
+    853,
+    827
+   ],
+   "u_from_to": [
+    [
+     18.5,
+     112.1
+    ],
+    [
+     35.2,
+     116.0
+    ]
+   ],
+   "passes": 95,
+   "cut_mm": 1120,
+   "minutes_assumed": 4.6,
+   "smooth_band_least_mm": 8.8
+  },
+  "right": {
+   "areas_mm2": [
+    953,
+    827
+   ],
+   "u_from_to": [
+    [
+     10.0,
+     112.1
+    ],
+    [
+     35.2,
+     116.0
+    ]
+   ],
+   "passes": 99,
+   "cut_mm": 1187,
+   "minutes_assumed": 4.8,
+   "smooth_band_least_mm": 8.8
+  },
+  "groove_width_mm": 2.4,
+  "flat_top_mm": 0.6
+ },
+ "hand_calc": {
+  "set_screws": {
+   "one_set_screw_holds_N": 480,
+   "its_core_in_shear_N": 1932,
+   "friction_pushes_A0_out_with_N": {
+    "cocking": {
+     "greased": 173,
+     "dry": 288
+    },
+    "knock folded": {
+     "greased": 374,
+     "dry": 624
+    }
+   },
+   "sideways_150_N_all_on_one_pin": {
+    "glue_u": 0.23,
+    "set_screw_u": 0.31
+   }
+  },
+  "cocking_25000": {
+   "bow_folded": {
+    "knock_MPa": 186,
+    "scale": 0.46,
+    "cocking_MPa": 86,
+    "u_of_338": 0.25
+   },
+   "bow_folded_turn": {
+    "knock_MPa": 219,
+    "scale": 0.53,
+    "cocking_MPa": 116,
+    "u_of_338": 0.34
+   },
+   "bow_folded_back": {
+    "knock_MPa": 167,
+    "scale": 0.53,
+    "cocking_MPa": 88,
+    "u_of_338": 0.26
+   },
+   "arm_folded, bone": {
+    "knock_MPa": 164,
+    "scale": 0.43,
+    "cocking_MPa": 70,
+    "u_of_338": 0.21
+   },
+   "arm_folded, long link": {
+    "knock_MPa": 77,
+    "scale": 0.43,
+    "cocking_MPa": 33,
+    "u_of_338": 0.1
+   },
+   "arm_folded, key": {
+    "knock_MPa": 143,
+    "scale": 0.43,
+    "cocking_MPa": 61,
+    "u_of_338": 0.18
+   },
+   "short link beside its hole": {
+    "cocking_MPa": 69,
+    "u_of_338": 0.2,
+    "knock_u_of_460": 0.35
+   }
+  },
+  "play_at_the_grip_end": {
+   "folded_mm_slack_0.01": 0.16,
+   "folded_mm_slack_0.02": 0.33,
+   "folded_arm_mm": 13.0,
+   "sideways_folded_mm_slack_0.01": 0.11,
+   "sideways_folded_mm_slack_0.02": 0.22,
+   "down": {
+    "lip_x": -304.0,
+    "bow_body_presses_from_x_to_x": [
+     -310.5,
+     -294.0
+    ],
+    "lip_between": true,
+    "wedge_takes_up_mm": 0.035
+   }
+  },
+  "springs_close_with": {
+   "down": {
+    "least_Nm_friction_0.08_0.15_0.3": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "key_out_from_to_mm": [
+     0.75,
+     4.86
+    ],
+    "steps": 59,
+    "finish_alone_from_mm_short_friction_0.15": {
+     "held level": 5.9,
+     "worst way up": 4.5
+    },
+    "looked_at_to_mm_short": 12.2
+   },
+   "folded": {
+    "least_Nm_friction_0.08_0.15_0.3": [
+     2.51,
+     2.09,
+     1.34
+    ],
+    "key_out_from_to_mm": [
+     0.39,
+     4.14
+    ],
+    "steps": 59,
+    "finish_alone_from_mm_short_friction_0.15": {
+     "held level": 2.9,
+     "worst way up": 2.9
+    },
+    "looked_at_to_mm_short": 2.9
+   },
+   "bow_weight_against_it_Nm": {
+    "held level": 0.11,
+    "worst way up": 0.31
+   }
+  },
+  "thumb": {
+   "pad_way_mm": 11.7,
+   "N_start_end": [
+    15,
+    13
+   ],
+   "N_start_end_springs_half_as_strong_again": [
+    23,
+    20
+   ]
+  }
+ }
+}
