@@ -1,7 +1,7 @@
-"""HANDLE-DESIGN-5: Gabriel's one picture: the handle down and folded on the bow, and one close-up of the finish (his knurl beside the faded one).
+"""HANDLE-DESIGN-5: Gabriel's one picture, the handle down and folded on the bow; beside it, for the design page, a close-up of the finish (his knurl and the faded one).
 
 Run after bodies.py and "knurl.py draw": C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/option5/picture.py [--draw]
--> docs/cards/HANDLE-DESIGN-5_handle.png
+-> docs/cards/HANDLE-DESIGN-5_handle.png, finish.png here
 """
 import sys
 
@@ -40,9 +40,15 @@ def main():
     for x, a, t in ((0, "his_down", "Your ball-mill finish"), (800, "faded_down", "The same, fading out (shown above)")):
         c.paste(im(a, "o5_near").crop((200, 330, 1400, 870)).resize((790, 356), Image.LANCZOS), (x + 5, 920))
         d.text((x + 40, 850), t, font=font(38), fill=ink)
-    f = I.ROOT / "docs" / "cards" / "HANDLE-DESIGN-5_handle.png"
-    c.resize((1280, 1032), Image.LANCZOS).quantize(220, method=Image.Quantize.MEDIANCUT).save(f, optimize=True)
-    print(f, f.stat().st_size // 1000, "kB")
+    c = c.resize((1280, 1032), Image.LANCZOS)
+    split(c)
+
+
+def split(c):
+    from links import HERE
+    for f, a in ((I.ROOT / "docs" / "cards" / "HANDLE-DESIGN-5_handle.png", (0, 0, 1280, 672)), (HERE / "finish.png", (0, 672, 1280, 1032))):
+        c.crop(a).quantize(220, method=Image.Quantize.MEDIANCUT).save(f, optimize=True)
+        print(f, f.stat().st_size // 1000, "kB")
 
 
 if __name__ == "__main__":

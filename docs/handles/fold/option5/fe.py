@@ -26,7 +26,7 @@ from tools import fe
 
 W = S.W
 KC = 2.0e5
-COARSE = 1.45                                                     # for the lock: its finer mesh takes 50 min on Winder's short lane
+COARSE = 1.45                                                     # for the lock: its first mesh takes 13 min on Winder, the fine one about 55
 FINE = 0.72                                                       # every size of the second mesh, against the first
 v3 = lambda p, y=0.0: [float(p[0]), float(y), float(p[1])]
 STEEL = {"name": "hardened dowel", "E": 210000.0, "nu": 0.3, "Sy": 1100.0}
@@ -123,6 +123,29 @@ def grip_case(name, s, deg, size=0.6, pin=False):
                 + [{"at": v3(c, ym), "r": 5.0, "h": 1.7} for c in (A, B)] + [{"at": v3(loc(D["key_tip"] - 1.4, hk - 1), ym), "r": 3.0, "h": size}], converge=False)
 
 
+CUT = [-324.0, -299.0, -50.0, -15.0]                               # x and z of the cut-out round the key; no load, pin or side hold of the bone and link lies in it
+
+
+def key_bodies():
+    b = grip_bodies(False)()
+    keep = lambda: [(3, S.occ.addBox(CUT[0], 1.0, CUT[2], CUT[1] - CUT[0], 20, CUT[3] - CUT[2]))]
+    return S.both(b[:1], keep()) + S.both(b[1:2], keep()) + b[2:]
+
+
+def key_case(name, whole, size):
+    """The key with the metal round it cut out of lock_down (its finished solve: whole), the cut faces moved as there; the key itself is complete and
+    pushed only through its contacts. For finer meshes than the whole handle allows."""
+    g = grip_case(name, 0, 195, size)
+    x0, x1, z0, z1 = CUT
+    e = 1e-3
+    side = lambda k, x: {**fe.box([x - e, 0, z0 - 1], [x + e, 20, z1 + 1]), "body": k}
+    low = lambda k: {**fe.box([x0 - 1, 0, z0 - e], [x1 + 1, 20, z0 + e]), "body": k}
+    fix = [fe.fix_field([side(0, x0), side(0, x1), low(0)], whole), fe.fix_field([side(1, x0), low(1)], whole)]
+    fix += [f for f in g["fix"] if isinstance(f["on"], dict) and f["on"].get("body") == 2]
+    tip = [{"at": v3(loc(D["key_tip"] + 0.6, t), 10.6), "r": 1.6, "h": size} for t in (-D["key_h"] / 2,)]
+    return {**{k: v for k, v in g.items() if k not in ("ties",)}, "geometry": step("grip_key", key_bodies, 3), "ties": [], "loads": [], "fix": fix, "h": 2.2, "refine": tip + [{**q, "h": 0.8} for q in g["refine"][:4]]}
+
+
 def bow_bodies():
     d, yo = O2.D_, D["long_out"]
     b = S.both(S.bow_piece(), half_space(0, 60))
@@ -159,8 +182,13 @@ def bow_half():
     return S.both(S.bow_piece(), half_space(0, 60))
 
 
-def bow_case(name, key, top_tension, size=0.8):
-    """Linear: the pins' forces on the ears' holes, the plate held under the M6 heads and against the bow where it is pressed."""
+def anchors():
+    return S.both(S.bow_piece(), half_space(0, 60)) + [(3, S.occ.addBox(-250, y, 60, 4, 4, 4)) for y in (0.0, 15.0)]
+
+
+def bow_case(name, key, top_tension, size=0.8, screws=False):
+    """Linear: the pins' forces on the ears' holes, the plate held under the M6 heads and against the bow where it is pressed.
+    screws: each head holds its seat in the mean (force spread over the seat, no moment, no rigid rim), through a small fixed block."""
     r = Q.solve(*Q.cases()[key])
     yi, yb = D["plate_in"], D["plate_out"]
     ym = (yi + yb) / 2
@@ -170,23 +198,32 @@ def bow_case(name, key, top_tension, size=0.8):
         lo, hi = np.minimum(*L.SEAT) - 0.6, np.maximum(*L.SEAT) + 0.6
         lds.append(fe.force({**fe.box([lo[0], -0.1, lo[1]], [hi[0], yi, hi[1]], centroid=True), "normal": v3(-L.FN)}, v3(r["seat"] * -1 / 2 if r["seat"] @ L.FN < 0 else r["seat"] / 2)))
     n3 = v3(M.N)
-    fix = [fe.fix(fe.plane("y", 0.0), "y")]
-    for y in (0.0, 15.0):
+    fix = [fe.fix(fe.plane("y", 0.0, body=0), "y")]
+    ties = []
+    for j, y in enumerate((0.0, 15.0)):
         o = M.face_pt(I.M6_Z, O2.D_["base_t_screws"] - 4.0)
-        fix.append(fe.fix({**fe.box([o[0] - 6, y - 5.6, o[1] - 6], [o[0] + 6, y + 5.6, o[1] + 6], centroid=True), "normal": n3}, "xyz"))
+        seat = {**fe.box([o[0] - 6, y - 5.6, o[1] - 6], [o[0] + 6, y + 5.6, o[1] + 6], centroid=True), "normal": n3, "body": 0}
+        if screws:
+            ties.append(fe.tie(seat, fe.plane("z", 64.0, body=j + 1), "xyz"))
+            fix.append(fe.fix(fe.plane("z", 60.0, body=j + 1), "xyz"))
+        else:
+            fix.append(fe.fix(seat, "xyz"))
     lo, hi = (-12, 4) if top_tension else (19, 24)
-    fix.append(fe.fix({**fe.box([-326, -0.1, lo], [-296, 24, hi], centroid=True), "normal": [-q for q in n3]}, "x", rect=[n3, [0.0, 1.0, 0.0]]))
+    fix.append(fe.fix({**fe.box([-326, -0.1, lo], [-296, 24, hi], centroid=True), "normal": [-q for q in n3], "body": 0}, "x", rect=[n3, [0.0, 1.0, 0.0]]))
     top = M.face_pt(D["root_z"][1] + 1.5, 12.0)
     f = max(0.8, size / 0.8)                                       # the finer mesh: 0.8 of every size (0.62 passed the memory cap)
     size = 0.8 * f
-    return dict(name=name, geometry=step("bow_half", bow_half, 1), material="7075-T6", fix=fix, loads=lds, h=2.6 * f, curvature=int(10 / f),
+    return dict(name=name, geometry=step("bow_screws", anchors, 3) if screws else step("bow_half", bow_half, 1), material=["7075-T6", STEEL, STEEL] if screws else "7075-T6", ties=ties, fix=fix, loads=lds, h=2.6 * f, curvature=int(10 / f),
                 refine=[{"at": v3(top, y), "r": 5.0, "h": 0.7 * f} for y in (2, 8)] + [{"at": v3(A0 + L.FN * 6.7, 3.7), "r": 4.0, "h": 0.5 * f}, {"at": v3(A0 + L.R(math.radians(70)) @ L.FN * 6.7, 3.7), "r": 4.0, "h": 0.6 * f}] + [{"at": v3(c, ym), "r": 6.5, "h": size} for c in (A0, B0)], converge=False)
 
 
-CASES = {"lock_down": lambda z: grip_case("o5_lock_down", 0, 195, 0.7 * z), "lock_folded": lambda z: grip_case("o5_lock_folded", 1, 185, 0.7 * z), "arm_folded": lambda z: grip_case("o5_arm_folded", 1, 35, 0.7 * z),
+BOW = {"bow_down": ("knock down 185", True), "bow_folded": ("knock folded 35", True), "bow_folded_back": ("knock folded 240", False)}
+WHOLE = "d5eae1cbb82b4e0f"                                          # lock_down on the present shape
+CASES = {"key_part": lambda z: key_case("o5_key_part", WHOLE, 0.5 * z), "lock_down": lambda z: grip_case("o5_lock_down", 0, 195, 0.7 * z), "lock_folded": lambda z: grip_case("o5_lock_folded", 1, 185, 0.7 * z), "arm_folded": lambda z: grip_case("o5_arm_folded", 1, 35, 0.7 * z),
          "bow_down": lambda z: bow_case("o5_bow_down", "knock down 185", True, 0.8 * z), "bow_folded": lambda z: bow_case("o5_bow_folded", "knock folded 35", True, 0.8 * z), "bow_folded_back": lambda z: bow_case("o5_bow_folded_back", "knock folded 240", False, 0.8 * z),
+         **{k + "_screws": lambda z, k=k, v=v: bow_case(f"o5_{k}_screws", *v, 0.8 * z, True) for k, v in BOW.items()},
          "contact_bow_down": lambda z: bow_contact_case("o5_bow_down", "knock down 185", 0.8 * z)}
-PART = {"contact": ("bow piece", "pin A0", "pin B0", "block of the bow"), "lock": ("bone", "long link", "key", "pin B"), "arm": ("bone", "long link", "key", "pin B"), "bow": ("bow piece",)}
+PART = {"key": ("bone", "long link", "key"), "contact": ("bow piece", "pin A0", "pin B0", "block of the bow"), "lock": ("bone", "long link", "key", "pin B"), "arm": ("bone", "long link", "key", "pin B"), "bow": ("bow piece",)}      # the small blocks of the screw cases are left out
 
 
 def peaks(r, names):
@@ -206,17 +243,21 @@ def peaks(r, names):
     return out
 
 
-def short_lane(secs, gb):
-    """Tell Winder's queue how long these solves take, so that they run beside a long one."""
+_run = None
+
+
+def declare(secs, gb):
+    """Tell Winder's queue how long the next solve takes: it picks the lane from this."""
+    global _run
     from tools.fe import api
-    run = api.ccx.run_ccx
+    _run = run = _run or api.ccx.run_ccx
     api.ccx.run_ccx = lambda inp, where, timeout_s, hint=None: run(inp, where, timeout_s, hint={**(hint or {}), "expect_s": secs, "peak_gb": gb})
 
 
 def main():
-    short_lane(280.0, 4.0)
     f, fine, coarse = HERE / "fe.json", "--fine" in sys.argv, "--coarse" in sys.argv
     for n in [a for a in sys.argv[1:] if not a.startswith("--")] or CASES:
+        declare(*((3300.0, 6.0) if fine else (800.0, 4.0)) if n.startswith(("lock", "arm", "contact")) else (280.0, 4.0))      # measured: 55, 13 and 4 min
         try:
             r = fe.solve(CASES[n](FINE if fine else COARSE if coarse else 1.0), timeout_s=5400.0)
         except fe.FEError as err:
