@@ -42,7 +42,7 @@ def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, 
     gout: force on the string x, z, push, power lost: 0-3 the guide, 4-7 the deck; 8 power lost on the places behind.
     stn[:, 8]: 0 guide or deck, 1 a fixed part behind, 2 the arm; the last two use the outlines sdb on the grid gb (x0, z0, step).
     arm: angle (foot up +), speed, torque from the string, hinge x, z. hit, per place: force on the string x, z, push, where x, z.
-    stn[:, 9]: 0, or 1 + the number of the beam that gives way (up and down) under that place: fset (x0, step, force share, energy share), its
+    stn[:, 9]: 0, or 1 + the number of the beam that gives way (up and down) under that place, 10: what to add to x to find the place in its shapes: fset (x0, step, force share, energy share), its
     shapes fphi[beam, place, shape], their size and speed fq, fv; ff: the push on each."""
     F[:] = 0.0
     out[:] = 0.0
@@ -299,7 +299,7 @@ def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, 
                                     px, pz = arm[3] + ca * rax + sa * raz, arm[4] - sa * rax + ca * raz
                                 fl, wv, sl = int(stn[st, 9]) - 1, 0.0, 0.0
                                 if fl >= 0:
-                                    fg = (px - fset[fl, 0]) / fset[fl, 1]
+                                    fg = (px + stn[st, 10] - fset[fl, 0]) / fset[fl, 1]
                                     fi = int(fg)
                                     if fg < 0.0 or fi >= fphi.shape[1] - 1:
                                         fl = -1
@@ -601,6 +601,7 @@ class Swing(Opt):
     behind: bool = False  # the hold-down arm and the parts behind x -180 (docs/dryfire/hits/behind.py)
     arm: bool = True  # with `behind`: the arm itself
     gives: bool = False  # the guide and OutPlateV2's top strip bend under the string (docs/dryfire/hits/parts.py)
+    strips: str = ""  # with `gives`: a shape of docs/dryfire/guide_hold/hold.py SHAPES; MidPlateV2's strips bend too, and OutPlateV2 has its own outline
 
 
 _SD: dict = {}
@@ -646,7 +647,7 @@ class SwingBow(Bow):
         c = 2 * o.zeta_wall * math.sqrt(o.k_wall * 5.8e-3 * 5e-3)
         self.gp = np.array([float(o.guide or o.deck), 0.0, 0.0, o.mu_wall, 0.0, x0, z0, GRID, o.z_cam, o.g])
         self.stn = np.array([[Y_WALL, o.k_wall * o.guide, c * o.guide, 0.0]] + [[y, o.k_wall * 3 * o.deck, c * 3**0.5 * o.deck, 1.0] for y in Y_DECK])
-        self.stn = np.hstack([self.stn, np.zeros((3, 6))])  # per side: how deep the string was a step ago, and whether its push is shut off; kind of place
+        self.stn = np.hstack([self.stn, np.zeros((3, 7))])  # per side: how deep the string was a step ago, and whether its push is shut off; kind of place
         self.sdb, self.gb, self.arm = np.zeros((1, 2, 2)), np.array([0.0, 0.0, 1.0]), np.zeros(12)
         if o.behind:
             from docs.dryfire.hits import behind
@@ -655,7 +656,7 @@ class SwingBow(Bow):
             self.sdb = sdb - o.r_str
             for i, y in enumerate(ys):  # the arm first
                 f = 1.0 if i == 0 else 3.0
-                self.stn = np.vstack([self.stn, [y, o.k_wall * f * (o.arm or i > 0), c * f**0.5 * (o.arm or i > 0), i, 0, 0, 0, 0, 2.0 if i == 0 else 1.0, 0.0]])
+                self.stn = np.vstack([self.stn, [y, o.k_wall * f * (o.arm or i > 0), c * f**0.5 * (o.arm or i > 0), i, 0, 0, 0, 0, 2.0 if i == 0 else 1.0, 0.0, 0.0]])
         self.sd = sd
         mid = np.cumsum(self.l0s) - self.l0s / 2
         d = np.where((mid > 0.050) & (mid < 0.127), 1.895e-3, 2.673e-3)
@@ -670,6 +671,13 @@ class SwingBow(Bow):
             assert o.nside == 1
             self.fl = parts.flex()
             self.stn[0, 9], self.stn[2, 9] = 1, 2
+            if o.strips:
+                from docs.dryfire.guide_hold import hold
+
+                self.fl, self.stn[1, 10] = hold.flex(o.strips)
+                self.stn[1, 9] = 1
+                self.sd = np.concatenate([sd, hold.outplate_distance(x0, z0, sd.shape[1:], GRID)[None] - o.r_str])
+                self.stn[2, 3] = 2.0
 
     def run3(self, q: np.ndarray, t_ms: float, every_us: float = 1.0, snap_us: float = 20.0, z: np.ndarray | None = None) -> dict:
         """From the static planar latched pose; the string's height runs straight from the nut to the cams."""

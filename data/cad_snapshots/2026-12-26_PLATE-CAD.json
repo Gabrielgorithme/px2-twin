@@ -1,0 +1,126 @@
+{
+ "task": "PLATE-CAD",
+ "date": "2026-12-26",
+ "label": "measured in CAD (read back from disk after the save, local SolidWorks 2025)",
+ "approval": "Gabriel 12-26: closed pockets and longer lugs (run2/lock/2_build.md, Bolt guide, settled); notch: margin by geometry without asking (12-21)",
+ "backup": {
+  "zip": "PX2/_backups/PX2_backup_2026-12-26_PLATE-CAD_run2.zip",
+  "note": "213 CAD files compared after the save and after SolidWorks' crash at 16:35: only the five below differ, each equal to the replay's end hash"
+ },
+ "changed_files": {
+  "Components/BoltGuide.SLDPRT": {
+   "before": "8b99ae99e0e39c9c4bffc6b49e50fd826254cb16110383da497f350e2d9b679a",
+   "after": "fa8402548bbbffcb0c94719f585fb865a10182946ebe88d2fbc5d6e7ab4b0e09"
+  },
+  "Components/IgliCoating.SLDPRT": {
+   "before": "e3873e6f7767f3e5dd6b51250e278495499f3555674c13d6623fbd56798a34b3",
+   "after": "e30d3fd4c037836184e1b5f2ede9929c9c33d9c2737f2f09cbe79e61e98edbfb"
+  },
+  "Components/MirrorSliderBody_MidPlateV2.SLDPRT": {
+   "before": "6011308b6fbed3aabbb87d103ab5e3318758a284433f701f73195c1c5640be63",
+   "after": "54cc4519f132e82d1d7a33341e1d30bace631a6627d7d3e6589b75ea1a3451dd"
+  },
+  "Components/SliderBody_MidPlateV2.SLDPRT": {
+   "before": "54200f03acb52af9c7117396a7b932260ab2a1bbf389b5b6cfc1c89eb62ab4c5",
+   "after": "3ff41b6cce14ecfccb4267980816d045c90cc940527b58c91bae395349739b3d"
+  },
+  "Components/SliderBody_SlotMaster.SLDPRT": {
+   "before": "d12f431fb0a288966216c6d9a0da9c4da9d8ae29987cdf23dfc7e2af9318fe69",
+   "after": "fb1e3b7dbe74eff0bc75f89d31854219b29cd915dcb1224b78dbf5125ba6a1f9"
+  }
+ },
+ "read_back_after": {
+  "Components/BoltGuide.SLDPRT": {
+   "volume_mm3": 3745.302,
+   "mass_g": 10.1123,
+   "material": "6061-T6 (SS)",
+   "errors": [],
+   "box_mm": [
+    0.96,
+    -4.4,
+    -3.18,
+    161.45984,
+    4.4,
+    1.98
+   ],
+   "volume_before_mm3": 3139.865
+  },
+  "Components/IgliCoating.SLDPRT": {
+   "volume_mm3": 1195.179,
+   "mass_g": 1.482,
+   "material": "iglidur W300",
+   "errors": [],
+   "box_mm": [
+    -23.0,
+    53.4,
+    0.0,
+    10.646659,
+    242.087,
+    0.500012
+   ],
+   "volume_before_mm3": 1195.086
+  },
+  "Components/MirrorSliderBody_MidPlateV2.SLDPRT": {
+   "volume_mm3": 12641.649,
+   "mass_g": 35.523,
+   "material": "7075-T6, Plate (SS)",
+   "errors": [],
+   "box_mm": [
+    -25.4,
+    -29.786969,
+    -4.000013,
+    10.646659,
+    249.887,
+    0.0
+   ],
+   "volume_before_mm3": 12688.291
+  },
+  "Components/SliderBody_MidPlateV2.SLDPRT": {
+   "volume_mm3": 12641.654,
+   "mass_g": 35.523,
+   "material": "7075-T6, Plate (SS)",
+   "errors": [],
+   "box_mm": [
+    -25.4,
+    -29.786969,
+    0.0,
+    10.646659,
+    249.887,
+    4.000013
+   ],
+   "volume_before_mm3": 12688.291
+  },
+  "Components/SliderBody_SlotMaster.SLDPRT": {
+   "volume_mm3": 0.0,
+   "mass_g": 0.0,
+   "material": null,
+   "errors": [],
+   "box_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "volume_before_mm3": null
+  }
+ },
+ "PX2_read_only": {
+  "Preload": {
+   "errors_after_rebuild": [],
+   "components": 263,
+   "moved_mm": {
+    "BoltGuide": 0.008,
+    "SearNeedles_max": 0.0036
+   },
+   "guide_overlaps": []
+  },
+  "Load": {
+   "errors_after_rebuild": [],
+   "components": 263,
+   "moved_mm": {},
+   "guide_overlaps": "not read (SolidWorks crashed in this step); the slider is the same in both"
+  }
+ }
+}

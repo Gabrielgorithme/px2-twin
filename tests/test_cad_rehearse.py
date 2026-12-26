@@ -442,3 +442,12 @@ def test_comparison_catches_each_difference(key, value):
 
 def test_no_user_folder_in_a_public_record():
     assert cr.scrub({"why": ["can't open C:\\Users\\someone\\OneDrive\\a"]}) == {"why": ["can't open ~\\OneDrive\\a"]}
+
+
+def test_a_result_over_the_servers_output_cap_is_read_from_its_file(tmp_path):
+    f = tmp_path / "data.txt"
+    f.write_text(json.dumps({"ok": True, "why": []}), encoding="utf-8")
+    cut = {"ok": True, "data": {"truncated": True, "chars": 59388, "file": str(f)}}
+    assert cr.outcome(json.dumps(cut)) == {"ok": True, "why": []}
+    f.unlink()
+    assert not cr.outcome(json.dumps(cut))["ok"]
