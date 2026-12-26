@@ -170,10 +170,10 @@
   "metal between pin hole and rear thread, worst MPa": 134.1017348877277
  },
  "dry:2600:p10new:100LR30:mu50:snug": {
-  "metal between pin hole and rear thread, worst MPa": 192.37519673723352
+  "metal between pin hole and rear thread, worst MPa": 138.72252188641943
  },
  "dry:2600:p10new:60LR20:mu50:snug": {
-  "metal between pin hole and rear thread, worst MPa": 151.0805988197646
+  "metal between pin hole and rear thread, worst MPa": 137.08464946112238
  },
  "shot:4300:p10new:100LR30:mu50": {
   "metal between pin hole and rear thread, worst MPa": 149.0086749614223,
@@ -201,6 +201,30 @@
   }
  },
  "dry:2600:p10new:100LR30B30:mu50:snug": {
-  "metal between pin hole and rear thread, worst MPa": 189.56577045650513
+  "metal between pin hole and rear thread, worst MPa": 135.3754315765647
+ },
+ "dry:2600:p10new:60LR20B30:mu50:snug": {
+  "metal between pin hole and rear thread, worst MPa": 167.29234889982268
+ },
+ "dry:2600:p10out:100LR30B30:mu50:snug": {
+  "metal between pin hole and rear thread, worst MPa": 130.67209541119135
+ },
+ "dry:2600:p10cut:100LR30B30:mu50:snug": {
+  "metal between pin hole and rear thread, worst MPa": 120.69121555449448
+ },
+ "dry:2600:p10cut:60LR20B30:mu50:snug": {
+  "metal between pin hole and rear thread, worst MPa": 140.68940949792315
+ },
+ "dry:2600:p10cutr:60LR20B20:mu50:snug": {
+  "metal between pin hole and rear thread, worst MPa": 167.24576800757947
+ },
+ "dry:4300:p10cut:60LR20B30:mu50:snug": {
+  "metal between pin hole and rear thread, worst MPa": 130.4373314201065
+ },
+ "dry:2600:p10new:60LR20B30:mu50:snug:7075": {
+  "metal between pin hole and rear thread, worst MPa": 166.65382791861975
+ },
+ "dry:4300:p10new:60LR20B30:mu50:snug:7075": {
+  "metal between pin hole and rear thread, worst MPa": 147.4776547050349
  }
 }
