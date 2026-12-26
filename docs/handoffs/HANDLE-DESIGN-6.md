@@ -40,7 +40,7 @@ The bow cases carry an equilibrium warning: the forces are 8 to 63 N out of bala
 
 ## Next steps
 `P=C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe`, in `docs/handles/fold/option6`. Solids, STEP pair, sections (`scratch/logs6/*.png`) and solve logs are in this worktree's `scratch/` (w5), which git ignores; the solids take about 12 min to rebuild with `$P bodies.py`, and its STEP pair then has to be moved out of this folder.
-1. `$P fe.py arm_folded`, then `tongue_down`, then `side_down`, one process each: a mesher crash ("ScaledJac") ends the whole process, and lock_folded passed on a second try unchanged. arm_folded was cut off at this pause. Its support at z -104 must read about 0 N. A second mesh only where u is 0.6 or more.
+1. `$P fe.py arm_folded`, then `tongue_down`, then `side_down`, one process each: a mesher crash ("ScaledJac") ends the whole process, and lock_folded passed on a second try unchanged. arm_folded was already running on Winder when the pause came (sent 14:18) and was left to end by itself: look in `C:/PX2work/fe_cache/61c7c68831a6b7c4` before solving again; it was not read. Its support at z -104 must read about 0 N. A second mesh only where u is 0.6 or more.
 2. The width step at the joint (Result): smooth it in the wood's ovals (`O2.DIM["grip"]` in `links.py`, `BODY_FRONT` in `bodies.py`) or keep it; a change means new solids and checks.
 3. `$P loads.py`, `$P hand.py`. Look at the 2.03 mm2 a R1.1 cutter misses on the tongue's outline, and 0.66 in the short link's room: real corner or edge of the test box?
 4. `$P page.py` writes `C:/PX2work/scratch/handle_3d/page_v2/`. Check that the size texts change with before / new, the wood switch and the fold; the drawn "29.6 mm" label in `viewer.js` is fixed text.
