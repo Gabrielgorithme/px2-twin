@@ -1,7 +1,7 @@
 # MOUNT-TAKEUP: the cable mount holds a dry fire wherever its take-up is used
 
 ## Result (session 4, 2026-12-26)
-Status: solves finished. **Nothing saved in his CAD: Gabriel has not answered on the plain hole** (the coordinator asked 12-25; don't ask him again).
+Status: continue, held by the coordinator until Gabriel answers; only the save is left. **Nothing saved in his CAD: Gabriel has not answered on the plain hole** (the coordinator asked 12-25; don't ask him again).
 - **Proposal: a plain Ø10.1 hole at today's knob place instead of the slot; a larger knob takes up a longer cable** (groove floor Ø15.0 to 17.4 = 0 to 2.8 mm, 2.7 needed, computed). Nothing can slide. The straight slot (1031 MPa) and the stop piece (436 at best) failed; his "Sure they can add it" of 12-25 covers only the stop piece.
 - **The whole arm holds 5050 N with the smallest and the largest knob, at the top of the clamp range, both arm corners on two densities (simulated):** pocket 390 MPa today's knob, u 0.85 (0.847), 371 largest, u 0.81; rear corner 357, u 0.78, and 336, u 0.73. No yield (460). Today's knob is solved with the load leaning 30 N down; the real cable climbs, which gives about 368 (scaled).
 - **Hole's top edge 235, u 0.51; knob's bore 225 and 241, u 0.49 and 0.52.** The earlier 358 and 488 at the bore were coarse meshes.
@@ -47,9 +47,9 @@ Check first: `docs/dryfire/parts/README.md` section 10; `docs/cad/MOUNT-TAKEUP/C
 ## Next steps
 `PYTHONPATH=.` from the worktree; Python as in CLAUDE.md. Both PCs restart 12-26 at 08:30: nothing open or solving, all committed, by 08:05.
 No solve is owed.
-1. **On his yes:** send COORDINATOR the numbers and wait for its go. Then `apply.py` in SolidWorks with `ROOT = C:/Users/gabri/OneDrive/PX2`, `OUT` a scratch folder, nothing open, one stage per call: `before` (read-only), `parts`, `assemblies` (about 4 min each; close with `close_own(discard=True)` after). It checks every file against the backup `PX2_backup_2026-12-25_MOUNT-TAKEUP_run2.zip`: if his CAD has changed since, make a fresh backup and rehearse again. `HERE` names w4.
+1. **On his yes:** send COORDINATOR the numbers and wait for its go. Then `apply.py` in SolidWorks with `ROOT = C:/Users/gabri/OneDrive/PX2`, `OUT` a scratch folder, nothing open, one stage per call: `before` (read-only), `parts`, `assemblies` (about 4 min each; close with `close_own(discard=True)` after). It checks every file against the backup `PX2_backup_2026-12-25_MOUNT-TAKEUP_run2.zip`: if his CAD has changed since, make a fresh backup and rehearse again. `HERE` names the worktree w3: change it if you run in another.
 2. After the save: `places.json` in the branch, STEP against `Tensioner_hole.step` with `compare_rest.py`, a snapshot, `docs/cad/CLOSER-IN-SIM/latch_places.py --stamp`, `px2_twin.cad_stale.merge_problems` empty, the `cad_sync` accepts for the coordinator, "Not saved" out of the change log.
-3. Take "Proposed" out of `BUILD_STRINGS.md`. `docs/procurement/SHOPPING_LIST.md` (lines 237, 295, 454) still has the old M6 knob screw at 5.4 to 6.0 N·m.
+3. Take "Proposed" out of `BUILD_STRINGS.md`. `docs/procurement/SHOPPING_LIST.md` (lines 237, 295, 454 to 462, 517, 531: K17) still has the old M6 knob screw at 5.4 to 6.0 N·m.
 4. **On his no:** the slot needs another stop; start from README 9.
 
 ## Open for Gabriel

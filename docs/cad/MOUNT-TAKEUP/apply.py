@@ -6,7 +6,7 @@ nothing is saved then. SAVE = False: the assemblies are opened and compared, not
 import hashlib
 import zipfile
 
-HERE = r"C:/PX2work/wt2/w4/docs/cad/MOUNT-TAKEUP/"
+HERE = r"C:/PX2work/wt2/w3/docs/cad/MOUNT-TAKEUP/"
 ZIP = r"C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-25_MOUNT-TAKEUP_run2.zip"
 FLOORS = [15.4, 15.8, 16.2, 16.6, 17.0, 17.4]                    # groove floors, docs/strings/knob_size.py; Default is 15.0
 MOVES = ("CableKnob", "M8x12 Shoulder", "M8 Nut", "M8 Washer")   # they follow the hole's centre by 0.009 mm
