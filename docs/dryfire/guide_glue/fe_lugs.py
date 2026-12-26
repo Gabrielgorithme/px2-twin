@@ -6,7 +6,8 @@ One MidPlateV2, held as GUIDE-HOLD's plate_fe.py:
 middle       100 N down on the strip's top at x -100 (the strip bent as a whole; no lug load)
 up_/down_    100 N of one lug up on the roof, or down on the floor, of the rear or front pocket, over the lug's 0.4 mm of seat
 today_*      the same on today's open pockets (floor flats 0.6 mm long)
-The guide, pushed at mid span with 100 N, held at its lugs: guide_down (its undersides) and guide_up (its tops); two lugs share a pair's load.
+The guide: guide_bend, 100 N down at mid span on its two pairs of lugs; guide_down_/guide_up_, 100 N on one pair of lugs from below / above against the same
+on the bar right over them (the lug alone, no bending of the bar); two lugs share a pair's load.
 Simulated, still loads, elastic."""
 from __future__ import annotations
 
@@ -36,23 +37,34 @@ def cases(q: float = 1.0) -> dict:
     c = {}
     for tag, new, lugs in (("", True, S.LUGS), ("today_", False, old)):
         f = [near(a, b, 21.2, 0.2 * q) for a, b in lugs.values()] + [f"{0.6 * q}+0.3*Max(0, Sqrt((x+179.6)^2+(z-19)^2)-2.5)", f"{0.9 * q}+0.25*Max(0, Abs(x+5)-9)+0.25*Max(0, 9-z)"]
-        base = dict(geometry={"py": M + "mid", "args": {"new": new}, "cache_tag": "gg1"}, material="7075-T6", fix=HOLD, h=3.0, fields=f)
+        base = dict(geometry={"py": M + "mid", "args": {"new": new}, "cache_tag": "gg3"}, material="7075-T6", fix=HOLD, h=3.0, fields=f)
         c[tag + "middle"] = base | dict(loads=[fe.force({"box": [[-104, 3.4, 22.9], [-96, 7.6, 23.1]], "normal": [0, 0, 1], "centroid": True}, [0, 0, -100.0])])
         for n, (a, b) in lugs.items():
-            k = 0.9 if new else 1.25
+            k = (0.9 if n == "rear" else 0.05) if new else 1.25
             zf = (S.z_under(a) + S.z_under(b)) / 2 - (S.DEEPER if new else 0)
             c[f"{tag}down_{n}"] = base | dict(loads=[fe.force({"box": [[a + k, 3.49, zf - 0.05], [b - k, 3.9, zf + 0.05]], "normal": [0, 0, 1], "tol": 0.1, "centroid": True}, [0, 0, -100.0])])
             if new:
                 c[f"up_{n}"] = base | dict(loads=[fe.force({"box": [[a + k, 3.49, S.ROOF - 0.05], [b - k, 3.9, S.ROOF + 0.05]], "normal": [0, 0, -1], "tol": 0.1, "centroid": True}, [0, 0, 100.0])])
-    f = [f"{0.25 * q}+0.5*Max(0, Sqrt(Max(0,Abs(x-({(a + b) / 2}))-4.6)^2+Max(0, 3.0-Abs(y))^2)-0.3)" for a, b in S.LUGS.values()]
-    for n, z0, nz, F in (("guide_down", None, -1, -100.0), ("guide_up", S.LUG_TOP, 1, 100.0)):
-        fix = [fe.fix({"box": [[a + 0.8, y0, (z0 or S.z_under(a) - S.DEEPER) - 0.06], [b - 0.8, y1, (z0 or S.z_under(b) - S.DEEPER) + 0.06]], "normal": [0, 0, nz], "tol": 0.1, "centroid": True}, "yz" if i else "xyz")
-               for i, (a, b) in enumerate(S.LUGS.values()) for y0, y1 in ((3.5, 4.0), (-4.0, -3.5))]  # only what lies over the plate
-        c[n] = dict(geometry={"py": M + "guide", "args": {"new": True}, "cache_tag": "gg1"}, material="6061-T6", h=2.0, fields=["0.9"] + f, fix=fix,
-                    loads=[fe.force({"box": [[-102, -3.5, 23.3], [-96, 3.5, 23.7]], "normal": [0, 0, 1], "tol": 0.3, "centroid": True}, [0, 0, F])])
+    f = [f"{0.35 * q}+0.5*Max(0, Sqrt(Max(0,Abs(x-({(a + b) / 2}))-5.2)^2+Max(0, 2.6-Abs(y))^2)-0.3)" for a, b in S.LUGS.values()]
+    base = dict(geometry={"py": M + "guide", "args": {"new": True}, "cache_tag": "gg3"}, material="6061-T6", h=2.0, fields=[f"{0.9 * q}"] + f)
+    still = fe.stabilize_321([-172.0, 3.4, 20.2], [-12.0, 3.4, 20.6], [-90.0, -3.4, 20.2])
+
+    def seat(n, up, N):
+        """N on the two lugs of a pair, up on their undersides or down on their tops, over the 0.4 mm that lies over the plate."""
+        a, b = S.LUGS[n]
+        z = S.z_under((a + b) / 2) - S.DEEPER if up else S.LUG_TOP
+        e = 0.0 if n == "front" else 0.9
+        return [fe.force({"box": [[a + e, y0, z - 0.06], [b - e, y1, z + 0.06]], "normal": [0, 0, -1 if up else 1], "tol": 0.1, "centroid": True}, [0, 0, N / 2 if up else -N / 2]) for y0, y1 in ((3.5, 4.0), (-4.0, -3.5))]
+
+    def top(x0, x1, N):
+        return fe.force({"box": [[x0, -3.5, 23.2], [x1, 3.5, 23.75]], "normal": [0, 0, 1], "tol": 0.2, "centroid": True}, [0, 0, N])
+    c["guide_bend"] = base | dict(fix=still, loads=[top(-102, -96, -100.0)] + seat("rear", True, 50.0) + seat("front", True, 50.0))
+    for n, (a, b) in S.LUGS.items():
+        c[f"guide_down_{n}"] = base | dict(fix=still, loads=[top(a, b, -100.0)] + seat(n, True, 100.0))
+        c[f"guide_up_{n}"] = base | dict(fix=still, loads=[top(a, b, 100.0)] + seat(n, False, 100.0))
     for k, v in c.items():
         z = "front" if "front" in k else "rear"
-        v["peak_in"] = {"box": [[-40, -4, 19], [-26.5, 4, 24]]} if k.startswith("guide") else {"box": list(ZONE[z])}
+        v["peak_in"] = {"box": [[-171, -4, 19], [-158, 4, 24]] if z == "rear" and k != "guide_bend" else [[-40, -4, 19], [-26.5, 4, 24]]} if k.startswith("guide") else {"box": list(ZONE[z])}
     return {k: dict(v, name="gg_" + k) for k, v in c.items()}
 
 

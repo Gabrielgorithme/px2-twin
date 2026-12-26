@@ -3,46 +3,48 @@
  "cases": {
   "middle": {
    "mesh_scale": 1.0,
-   "fe_key": "25d681d35e24dece",
-   "nodes": 99709,
+   "fe_key": "cf2fecd113fc252c",
+   "nodes": 98911,
    "equilibrium": true,
-   "warnings": [],
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 586.3 MPa at (2.23, 6.20, 10.80) mm (dist clamp 6.41 mm, contact n/a) EXCEEDS peak_in 317.2 MPa \u2014 check pea"
+   ],
    "spots": {
     "rear": {
-     "MPa": 294.6,
+     "MPa": 317.2,
      "at": [
       -168.23,
-      3.69,
+      3.61,
       19.72
      ],
-     "next_99_9": 234.0
+     "next_99_9": 304.6
     },
     "front": {
-     "MPa": 51.4,
+     "MPa": 51.9,
      "at": [
       -26.53,
       7.5,
       19.1
      ],
-     "next_99_9": 41.8
+     "next_99_9": 42.2
     },
     "slot's rear end": {
-     "MPa": 361.9,
+     "MPa": 367.5,
      "at": [
-      -180.3,
-      3.97,
-      19.0
+      -180.09,
+      4.14,
+      19.05
      ],
-     "next_99_9": 358.1
+     "next_99_9": 356.7
     },
     "web": {
-     "MPa": 732.4,
+     "MPa": 586.3,
      "at": [
-      2.21,
+      2.23,
       6.2,
-      10.71
+      10.8
      ],
-     "next_99_9": 634.3
+     "next_99_9": 451.8
     }
    }
   },
@@ -133,6 +135,293 @@
       10.71
      ],
      "next_99_9": 732.4
+    }
+   }
+  },
+  "down_rear": {
+   "mesh_scale": 1.0,
+   "fe_key": "fcdca47837118b8a",
+   "nodes": 100443,
+   "equilibrium": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 172.6 MPa at (-180.32, 4.19, 18.99) mm (dist clamp 4.01 mm, contact n/a) EXCEEDS peak_in 154.0 MPa \u2014 check "
+   ],
+   "spots": {
+    "rear": {
+     "MPa": 154.0,
+     "at": [
+      -166.94,
+      4.1,
+      19.93
+     ],
+     "next_99_9": 123.6
+    },
+    "front": {
+     "MPa": 5.7,
+     "at": [
+      -26.53,
+      7.5,
+      19.1
+     ],
+     "next_99_9": 5.0
+    },
+    "slot's rear end": {
+     "MPa": 172.6,
+     "at": [
+      -180.32,
+      4.19,
+      18.99
+     ],
+     "next_99_9": 170.9
+    },
+    "web": {
+     "MPa": 55.2,
+     "at": [
+      2.23,
+      6.2,
+      10.8
+     ],
+     "next_99_9": 43.0
+    }
+   }
+  },
+  "up_rear": {
+   "mesh_scale": 1.0,
+   "fe_key": "2b99775974494c64",
+   "nodes": 103660,
+   "equilibrium": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 177.2 MPa at (-180.11, 4.65, 19.05) mm (dist clamp 4.32 mm, contact n/a) EXCEEDS peak_in 143.0 MPa \u2014 check "
+   ],
+   "spots": {
+    "rear": {
+     "MPa": 143.0,
+     "at": [
+      -167.8,
+      4.07,
+      22.05
+     ],
+     "next_99_9": 123.3
+    },
+    "front": {
+     "MPa": 5.8,
+     "at": [
+      -26.53,
+      7.5,
+      19.1
+     ],
+     "next_99_9": 5.0
+    },
+    "slot's rear end": {
+     "MPa": 177.2,
+     "at": [
+      -180.11,
+      4.65,
+      19.05
+     ],
+     "next_99_9": 172.8
+    },
+    "web": {
+     "MPa": 55.3,
+     "at": [
+      2.23,
+      6.2,
+      10.8
+     ],
+     "next_99_9": 43.0
+    }
+   }
+  },
+  "today_middle": {
+   "mesh_scale": 1.0,
+   "fe_key": "596fc42bc53e4e4d",
+   "nodes": 81072,
+   "equilibrium": true,
+   "warnings": [],
+   "spots": {
+    "rear": {
+     "MPa": 634.2,
+     "at": [
+      -168.7,
+      4.1,
+      22.98
+     ],
+     "next_99_9": 469.4
+    },
+    "front": {
+     "MPa": 51.2,
+     "at": [
+      -26.64,
+      7.5,
+      19.1
+     ],
+     "next_99_9": 38.9
+    },
+    "slot's rear end": {
+     "MPa": 362.4,
+     "at": [
+      -180.31,
+      4.5,
+      18.99
+     ],
+     "next_99_9": 356.2
+    },
+    "web": {
+     "MPa": 574.5,
+     "at": [
+      2.23,
+      6.2,
+      10.8
+     ],
+     "next_99_9": 471.9
+    }
+   }
+  },
+  "guide_down": {
+   "mesh_scale": 1.0,
+   "fe_key": "e84f9ada18b079db",
+   "nodes": 146161,
+   "equilibrium": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 270.6 MPa at (-160.03, -2.80, 23.30) mm (dist clamp 3.72 mm, contact n/a) EXCEEDS peak_in 158.3 MPa \u2014 check"
+   ],
+   "spots": {
+    "rear": {
+     "MPa": 751.6,
+     "at": [
+      -161.38,
+      -3.9,
+      19.92
+     ],
+     "next_99_9": 360.5
+    },
+    "front": {
+     "MPa": 1005.8,
+     "at": [
+      -37.38,
+      -3.76,
+      20.3
+     ],
+     "next_99_9": 356.7
+    },
+    "middle": {
+     "MPa": 123.0,
+     "at": [
+      -98.67,
+      -2.27,
+      23.52
+     ],
+     "next_99_9": 122.8
+    }
+   }
+  },
+  "guide_bend": {
+   "mesh_scale": 1.0,
+   "fe_key": "acd231510ebb7c9b",
+   "nodes": 109424,
+   "equilibrium": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 255.3 MPa at (-99.14, -2.27, 23.52) mm (dist clamp 73.28 mm, contact n/a) EXCEEDS peak_in 27.0 MPa \u2014 check "
+   ],
+   "spots": {
+    "rear": {
+     "MPa": 44.0,
+     "at": [
+      -160.03,
+      -2.8,
+      23.39
+     ],
+     "next_99_9": 36.3
+    },
+    "front": {
+     "MPa": 27.0,
+     "at": [
+      -39.99,
+      -2.85,
+      20.29
+     ],
+     "next_99_9": 26.6
+    },
+    "middle": {
+     "MPa": 255.3,
+     "at": [
+      -99.14,
+      -2.27,
+      23.52
+     ],
+     "next_99_9": 255.1
+    }
+   }
+  },
+  "guide_down_front": {
+   "mesh_scale": 1.0,
+   "fe_key": "2cfd2e60d41d0844",
+   "nodes": 116130,
+   "equilibrium": true,
+   "warnings": [],
+   "spots": {
+    "rear": {
+     "MPa": 0.1,
+     "at": [
+      -160.03,
+      -2.8,
+      23.39
+     ],
+     "next_99_9": 0.1
+    },
+    "front": {
+     "MPa": 20.0,
+     "at": [
+      -32.79,
+      3.4,
+      22.03
+     ],
+     "next_99_9": 15.6
+    },
+    "middle": {
+     "MPa": 0.4,
+     "at": [
+      -90.18,
+      -3.4,
+      20.13
+     ],
+     "next_99_9": 0.2
+    }
+   }
+  },
+  "guide_up_front": {
+   "mesh_scale": 1.0,
+   "fe_key": "8dc032c2501f6f0a",
+   "nodes": 116038,
+   "equilibrium": true,
+   "warnings": [],
+   "spots": {
+    "rear": {
+     "MPa": 0.0,
+     "at": [
+      -159.95,
+      -2.8,
+      20.06
+     ],
+     "next_99_9": 0.0
+    },
+    "front": {
+     "MPa": 32.1,
+     "at": [
+      -35.36,
+      3.4,
+      22.03
+     ],
+     "next_99_9": 26.3
+    },
+    "middle": {
+     "MPa": 0.1,
+     "at": [
+      -90.18,
+      -3.4,
+      20.13
+     ],
+     "next_99_9": 0.0
     }
    }
   }
