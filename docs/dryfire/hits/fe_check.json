@@ -1,0 +1,18 @@
+{
+ "label": "simulated, still 100 N",
+ "cases": {
+  "rail": {
+   "fe_key": "22b05d8e3d32643a",
+   "converged": true,
+   "peak_MPa": 348.9,
+   "at": [
+    -160.41,
+    10.5,
+    19.1
+   ],
+   "beam_MPa": 409.0,
+   "beam_highest_MPa": 409.0,
+   "beam_highest_x": -165.6
+  }
+ }
+}
