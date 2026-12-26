@@ -297,7 +297,10 @@ def cad_parts():
 
 
 def cad(n):
-    return [e for e in occ.importShapes(str(CAD / f"{n}.brep")) if e[0] == 3]
+    a = [e for e in occ.importShapes(str(CAD / f"{n}.brep")) if e[0] == 3]
+    if I.LIFT:                                                     # the raised handle's frame: the bow comes down
+        occ.translate(a, 0, 0, -I.LIFT)
+    return a
 
 
 def above(z):
@@ -337,6 +340,9 @@ def body_middle():
     a = both(cad("HandleMiddle"), above(L.TOP_Z))
     h = D["tongue_half"]
     q = L.tongue(True)
+    if L.I.LIFT:                                                  # its back never stands behind the bow's own back face
+        f = O2.M.face_pt
+        q = L.big(q.intersection(L.Polygon([f(-60, -0.02), f(40, -0.02), f(40, -90), f(-60, -90)])))
     return fuse(a, plate(q, -h, h, 0.004))
 
 

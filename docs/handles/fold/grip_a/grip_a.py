@@ -6,6 +6,7 @@ Run: python grip_a.py [draft]   -> scratch/handle_fold/opt6/<part>.stl (smooth a
 """
 import json
 import math
+import os
 import sys
 import time
 
@@ -20,6 +21,7 @@ from shapely.ops import unary_union
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+os.environ.setdefault("LIFT", "21")                                # the raised handle; everything is drawn in the handle's frame, frame B = this + (0, 0, 21)
 sys.path[:0] = [str(HERE.parent / "option6"), str(HERE.parents[3])]
 import links as L  # noqa: E402
 from links import D, I, O2

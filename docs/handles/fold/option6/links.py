@@ -20,6 +20,7 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
+# Raised handle (grip_a/, I.LIFT 21): everything here stays drawn in the handle's old frame, the bow comes down by LIFT; "I.LIFT and" picks its few changed sizes.
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "option2"))
 import shape as O2  # noqa: E402  the grip, the wood and the base plate of option 2
@@ -45,7 +46,7 @@ DIM = {
     # bones round the pins
     "bone_corner_r": 3.5, "lobe_A_r": 8.9, "lobe_B_r": 10.6, "neck": {"top": (-326.0, -292.0, -21.0), "top_front": (-284.0, -24.0), "low_front": (-311.0, -44.4), "web_r": 11.0}, "neck_edge_r": 1.5,
     # bow piece
-    "ear_r": 7.5, "ear_low_r": 6.9, "ear_gap": 0.35, "slot_gap": 0.5, "seat": (2.1, 8.0), "seat_front_x": -318.5, "ear_foot_r": 3.0, "pocket_edge_r": 1.5, "root_z": (-7.0, 6.2), "root_top_r": 4.0,
+    "ear_r": 7.5, "ear_low_r": 6.9, "ear_gap": 0.35, "slot_gap": 0.5, "seat": (2.1, 8.0), "seat_front_x": -315.5 if I.LIFT else -318.5, "ear_foot_r": 3.0, "pocket_edge_r": 1.5, "root_z": (0.0 - I.LIFT, 22.0 - I.LIFT) if I.LIFT else (-7.0, 6.2), "root_top_r": 4.0,
     # windows in the bones, hidden by the wood: u from-to, v from-to down the grip
     "bone_windows_uv": ((66.0, 89.5, 6.0, 31.5), (108.5, 115.0, 5.0, 33.0)), "bone_window_r": 3.0,
     # rod and thumb lever (left side)
@@ -55,7 +56,7 @@ DIM = {
     # set screws M3 in the links' edges, each on a small flat of its pin: direction from the pin, deg; length
     "grub_d": 3.0, "grub_in": 0.5, "grub_long": ((123.4, 3.0), (33.0, 5.0)), "grub_short": 3.0,
     # wood cheeks in the bow body: floor |y| behind and in front of the diagonal of the lever's pocket, upper border
-    "cheek_floor": (17.2, 20.1), "cheek_step": ((-292.0, -24.0), (-272.0, -3.0)), "cheek_top": ((-330.0, -9.5), (-290.0, -4.5), (-235.0, -1.5)), "cheek_corner_r": 2.0,
+    "cheek_floor": (17.2, 20.1), "cheek_step": ((-292.0, -24.0 - I.LIFT), (-272.0, -3.0 - I.LIFT)), "cheek_top": ((-330.0, -9.5), (-290.0, -4.5), (-235.0, -1.5)), "cheek_corner_r": 2.0,
 }
 D = DIM
 A0, B0, A, B = (np.array(D[k]) for k in ("A0", "B0", "A", "B"))
@@ -253,11 +254,12 @@ def ear():
     f, (z0, z1) = M.face_pt, D["root_z"]
     a, b = circ(A0, D["ear_low_r"]), circ(B0, D["ear_r"])
     hull = lambda *g: unary_union(g).convex_hull
-    q = unary_union([hull(a, b), hull(b, Polygon([f(z1, 0.5), f(z1, 9), f(0, 9), f(0, 0.5)])), hull(a, Polygon([f(z0 + 0.4, 0.5), f(z0 + 0.4, 5), f(4, 5), f(4, 0.5)]))])
+    zb, za = (z0 + 9, z0 + 12) if I.LIFT else (0, 4)
+    q = unary_union([hull(a, b), hull(b, Polygon([f(z1, 0.5), f(z1, 9), f(zb, 9), f(zb, 0.5)])), hull(a, Polygon([f(z0 + 0.4, 0.5), f(z0 + 0.4, 5), f(za, 5), f(za, 0.5)]))])
     q = big(q.buffer(4, 64).buffer(-4, 64).difference(O2.bow_line()))
     r, pl = D["root_top_r"], O2.base_side(True)                    # round where the top of the ears runs into the plate, just under the middle screw's head
     c = unary_union([q, pl]).buffer(r, 64).buffer(-r, 64)
-    c = big(c.difference(unary_union([q, pl])).intersection(box(-332, 3, -300, 30)).buffer(-0.02).buffer(0.4)).intersection(c)      # runs 0.4 mm into both
+    c = Polygon() if I.LIFT else big(c.difference(unary_union([q, pl])).intersection(box(-332, 3, -300, 30)).buffer(-0.02).buffer(0.4)).intersection(c)      # runs 0.4 mm into both
     return big(unary_union([q, c]).buffer(0.01).buffer(-0.01))
 
 
@@ -378,10 +380,14 @@ def bow_mid():
 
 
 UP, TR = D["lever_pin_u"], D["rod_at"]
-PV = np.array(loc(UP, TR - D["crank"]))                         # the lever's pin
+SG = 1 if I.LIFT else -1                                           # raised handle: the lever's pin sits ABOVE the crank pin, so the pad must be LIFTED to unlock; a thumb resting or pressing on it only holds it shut
+if I.LIFT:
+    TR = -0.1                                                     # the rod runs straight on from under the tongue's lip
+    D["spring_1"], D["spring_2"], D["bar_out"] = (31.0, 41.0, 9.4), (50.0, 64.0, 0.4), 7.0
+PV = np.array(loc(UP, TR + SG * D["crank"]))                    # the lever's pin
 PC = np.array(loc(UP - D["travel"] / 2, TR))                   # the crank pin, locked
 _phi0 = math.degrees(math.atan2(-D["travel"] / 2, D["crank"]))
-lever_turn = lambda d: -(math.degrees(math.atan2(d - D["travel"] / 2, D["crank"])) - _phi0)      # deg ccw for the key pulled d mm
+lever_turn = lambda d: SG * (math.degrees(math.atan2(d - D["travel"] / 2, D["crank"])) - _phi0)      # deg ccw for the key pulled d mm
 
 
 def rod():
@@ -390,6 +396,8 @@ def rod():
     u0, u1 = D["key_tip"], D["bar"][1]
     w = D["lip_to_u"] + D["travel"] + 0.0
     q = unary_union([rect(u0, u0 + D["key_len"], -D["key_h"] / 2, b), rect(u0, u1, a, b), rect(w - 2.0, u1, a, D["bar"][3] - 0.5), rect(u1 - 3, c, TR - h, TR + h), circ(PC, 3.9)])
+    if I.LIFT:
+        q = unary_union([rect(u0, u0 + D["key_len"], -D["key_h"] / 2, b), rect(u0, c, a, b), rect(w - 2.0, u1, a, D["bar"][3] - 0.5), circ(PC, 3.9)])
     q = q.buffer(1.2, 32).buffer(-1.2, 32)
     keep = tongue_swept().buffer(-1.2, 32).buffer(1.2, 32)
     return big(unary_union([q.difference(keep), bar_nose()])).buffer(1.2, 32).buffer(-1.2, 32)      # the corner between rod and bar round for his cutter
@@ -409,7 +417,7 @@ def crank_slot():
     rmax = math.hypot(D["crank"], D["travel"] / 2)
     top = rmax - D["crank"]
     del rise
-    return LineString([tuple(c - V * 0.1), tuple(c + V * (top + 0.1))]).buffer(r, 32)
+    return LineString([tuple(c + V * SG * 0.1), tuple(c - V * SG * (top + 0.1))]).buffer(r, 32)
 
 
 def crank_window(gap=0.4):
@@ -417,7 +425,7 @@ def crank_window(gap=0.4):
     return unary_union([affinity.rotate(circ(PC, D["crank_pin_d"] / 2 + gap), lever_turn(d), origin=tuple(PV)) for d in np.linspace(-0.6, D["travel"] + 0.3, 24)]).buffer(1).buffer(-1)
 
 
-T0 = -lever_turn(D["travel"]) / 2
+T0 = -28.0 if I.LIFT else -lever_turn(D["travel"]) / 2
 TAB = PV + D["lever_arm"] * np.array([math.cos(math.radians(T0)), math.sin(math.radians(T0))])
 
 
@@ -432,7 +440,16 @@ def pad():
 
 
 def lever_way(gap):
-    return unary_union([affinity.rotate(lever(), lever_turn(d), origin=tuple(PV)) for d in np.linspace(-0.6, D["travel"] + 0.3, 12)]).buffer(gap)
+    return unary_union([affinity.rotate(lever(), lever_turn(d), origin=tuple(PV)) for d in np.linspace(-0.6, D["travel"] + 0.3, 90 if I.LIFT else 12)]).buffer(gap).simplify(0.01 if I.LIFT else 0)
+
+
+@lru_cache(1)
+def lever_pocket():
+    """Raised handle: the lever's pocket in the left bone and wood, one clean outline, open to the joint above the pad."""
+    w = lever_way(1.0)
+    up = unary_union([affinity.translate(w.intersection(box(-274.0, -60, -240, 0)), 0, k) for k in np.linspace(0, 10, 21)])
+    out = box(-262.0, -31.0, -235.0, -10.0)                       # and out through the front there: else a sharp thin lip stays between pocket and front edge
+    return unary_union([w, up, out]).buffer(4, 64).buffer(-4, 64).buffer(-2.5, 64).buffer(2.5, 64).simplify(0.005)
 
 
 @lru_cache(1)
@@ -488,18 +505,21 @@ def fin():
     f, x = M.face_pt, D["seat_front_x"]
     low = SEAT[1] + _fd * 1.2
     q = Polygon([tuple(low - FN * 3), (x, low[1] - 0.6), (x, -15.0), f(-3, -2.0), f(4, 5), f(4, 9), tuple(A0)])
+    if I.LIFT:
+        q = Polygon([tuple(low - FN * 3), (x, low[1] - 0.6), f(-I.LIFT + 1.5, -2.0), f(-I.LIFT + 15, -2.0), f(-I.LIFT + 15, 9), tuple(A0)])
+        return big(q.buffer(-1.5, 32).buffer(1.5, 32).difference(O2.bow_line()).difference(tongue().buffer(0.3, 32)).simplify(0.02))
     return big(q.buffer(-1.5, 32).buffer(1.5, 32).difference(O2.bow_line()).simplify(0.02))
 
 
 @lru_cache(1)
 def ear_full():
     """The ear, widened over the block with the seat as far as the turning bones leave room, so that the ears do not end in a notch beside it."""
-    q = unary_union([ear(), fin().intersection(box(-340, -19.5, -300, D["root_z"][0] + 4))])
+    q = unary_union([ear(), fin().intersection(box(-340, -20.6 if I.LIFT else -19.5, -300, D["root_z"][0] + (6 if I.LIFT else 4)))])
     for s in STEPS:
         q = q.difference(on_bow(bone(), s).buffer(D["ear_gap"], 16))
     q = big(q.buffer(-1.5, 32).buffer(1.5, 32))
     r = 3.0
-    q = unary_union([q.buffer(r, 64).buffer(-r, 64), ear().intersection(box(-340, 2, -300, 30))])      # the round at the ears' top is thin: the opening above takes it off
+    q = unary_union([q.buffer(r, 64).buffer(-r, 64), ear().intersection(box(-340, -8 if I.LIFT else 2, -300, 30))])      # the round at the ears' top is thin: the opening above takes it off
     return big(q.difference(O2.bow_line()).buffer(0.01).buffer(-0.01))
 
 

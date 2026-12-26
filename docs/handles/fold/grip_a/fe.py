@@ -1,12 +1,14 @@
-"""HANDLE-GRIP: option6's CalculiX solves again on the picked grip (Winder) -> fe.json. All of them WITHOUT the wood: glue and wood carry nothing.
+"""HANDLE-GRIP: option6's CalculiX solves again on the picked grip with the handle 21 mm higher (Winder) -> fe.json. All of them WITHOUT the wood: glue and wood carry nothing.
+Coordinates: the handle's own frame; the real place on the bow is 21 mm higher.
 
 The cases, contacts and supports are option6/fe.py's own; only these change:
-  bones   the real new ones, whole (solid.py): option6 cut them off below the second screw
+  bones   the real new ones, whole (solid.py, then up.py): option6 cut them off below the second screw
   knock   400 N on the toe's face of the butt, the farthest place from the hinge (assumed, once); half per bone; the pins' forces from loads.py with that lever
+  bow     the new bow piece; its pressed edges are the new plate's; body: the shorter HandleMiddle, held at the M4 it still has
 New cases:
   grip_left, grip_right   one bone held at its two pins and its top, 200 N square to the grip at the toe: the bending of the grip at its worst angle
   side_*_right            150 N sideways on the right bone
-  half_left, half_right   the bow body's halves (new outside, metal front): the bow piece's M6 pull and its push on the rear face
+  half_left, half_right, middle_m6   the bow body's three parts under the bow piece's M6 pull and its push on the rear face (after the bow cases: takes their reactions)
 Run: C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/grip_a/fe.py [case ...] [--fine] [--mesh]
 """
 import hashlib
@@ -37,12 +39,14 @@ W.mkdir(parents=True, exist_ok=True)
 FINE, v3 = F.FINE, F.v3
 b0, b1 = np.array(A.BUTT)
 BN = A._bn[0] * A.I.AX + A._bn[1] * A.I.NRM                        # out of the butt, side view
+LIFT = A.I.LIFT
+Q.ROOT = L.M.face_pt(-LIFT / 2 + 0.5, 9.0)                        # middle of the ears' foot on the shorter plate
 Q.END = np.array([-284.2, -162.7])                                # where the toe load lands (middle of the loaded faces, read from the mesh): u 125, v 45
 SIDE = {"left": "left"}
 
 
 def bone_file():
-    return SOL / f"fe_{SIDE['left']}.brep"
+    return SOL / f"up_bone_{SIDE['left']}.brep"
 
 
 def bone_part():
@@ -53,7 +57,7 @@ def bone_part():
 
 def step(name, make, n):
     """written once per bone and hinge: the bytes are part of the solve's cache key"""
-    src = hashlib.sha256((b"" if name.startswith(("body", "bow")) else bone_file().read_bytes()) + json.dumps(D, sort_keys=True).encode()).hexdigest()[:12]
+    src = hashlib.sha256(((SOL / "up_middle.brep").read_bytes() if name == "body" else b"" if name.startswith("bow") else bone_file().read_bytes()) + json.dumps(D, sort_keys=True).encode()).hexdigest()[:12]
     f = W / f"{name}_{src}.brep"
     if not f.exists():
         S.begin(name)
@@ -121,24 +125,35 @@ def today_case(z=1.0):
     return c
 
 
-M4 = ((-279.29, 12.95), (-272.63, 4.45), (-304.94, -0.15), (-290.31, -13.25))
+M4 = ((-279.29, 12.95 - LIFT), (-272.63, 4.45 - LIFT))              # the two cross screws that stay
+UPRIGHT = {"left": [(x, 13.5) for x in (-262.68, -292.68)], "right": [(x, -13.6) for x in (-262.68, -292.68)], "middle": [(x, y) for x in (-269.44, -284.44) for y in (-4.55, 4.45)]}      # M4 up into the riser
 
 
-def half_case(n, z=1.0):
-    """The outer M6 of the bow piece pulls in its thread, the bow piece's plate presses the rear face's top; held at the four M4 cross bolts. Forces: option6's
-    bow_folded_turn (its worst), times the new knock's foot moment over the old one."""
-    old = json.loads((HERE.parent / "option6" / "fe.json").read_text(encoding="utf-8"))["bow_folded_turn"]["reactions_N"]
-    k = FOOT / 45.0
-    s = 1 if n == "left" else -1
-    pull, press = np.array(old["FIX2"]) * [-k, 0, -k], np.array(old["FIX3"]) * [-k, 0, -k] * 13 / 23.5      # the half's share of the pressed width
-    fn = np.array(A.I.FACE_N)
-    c0 = np.array([-299.85, 11.7])
-    lo, hi = sorted((s * 10.4, s * 23.6))
-    rear = {**fe.box([-330, lo, 17.5], [-280, hi, 23.1], centroid=True), "normal": v3(fn)}
-    f = SOL / f"fe_body_{n}.brep"
-    return dict(name=f"gripa_half_{n}", geometry={"brep": str(f)}, material="7075-T6", fix=[fe.fix(fe.cyl(v3(q), [0, 1, 0], 1.65 if n == "left" else 3.75, tol=0.08), "xyz") for q in M4],      # left the threads, right the heads' seats
-                loads=[fe.force(fe.cyl(v3(c0, s * 15.0), v3(fn), 2.6, tol=0.08), pull.tolist()), fe.force(rear, press.tolist())], h=2.4 * z, curvature=10, high_order_optimize=0, straighten_bad=True, converge=False,
-                refine=[{"at": [-291.0, s * 15.0, 8.0], "r": 5.0, "h": 0.9 * z}, {"at": [-279.3, s * 13.0, 13.0], "r": 4.0, "h": 0.9 * z}, {"at": [-304.9, s * 13.0, 0.0], "r": 4.0, "h": 0.9 * z}])
+def held(n):
+    """by the screws only: the threads of the upright M4 and the cross M4 (the push of the riser and the side plates left out, careful side)"""
+    r = {"left": 1.65, "right": 3.75, "middle": 2.05}[n]             # left the threads, right the heads' seats, middle the clear holes
+    return [fe.fix(fe.cyl([x, y, 0], [0, 0, 1], 1.65, tol=0.08), "xyz") for x, y in UPRIGHT[n]] + [fe.fix(fe.cyl(v3(q), [0, 1, 0], r, tol=0.08), "xyz") for q in M4]
+
+
+C0 = np.array(L.M.face_pt(A.I.M6_Z))                               # M6 axis on the bow's rear face
+FN = np.array(A.I.FACE_N)
+BOWS = ("bow_folded_turn", "bow_folded_back", "bow_down", "bow_down_back")
+
+
+def m6_case(n, z=1.0):
+    """A part of the bow body: the bow piece's M6 pulls in its thread, the bow piece's plate presses the rear face at one edge. Forces: the hardest of the bow cases."""
+    o = json.loads((HERE / "fe.json").read_text(encoding="utf-8"))
+    k, half = ("FIX1", "FIX2")[n != "middle"], n != "middle"
+    pull = {b: -np.array(o[b]["reactions_N"][k]) * [1, 0, 1] * (1 if half else 2) for b in BOWS if b in o}      # the bow model is half: half the middle screw
+    b = max(pull, key=lambda q: np.linalg.norm(pull[q]))
+    press = -np.array(o[b]["reactions_N"]["FIX3"]) * [1, 0, 1] * (13 / 23.5 if half else 15 / 23.5)      # its share of the pressed width
+    y, w = {"left": (15.0, (10.4, 23.6)), "right": (-15.1, (-23.6, -10.4)), "middle": (-0.05, (-7.6, 7.6))}[n]
+    lo, hi = edge(b)
+    rear = {**fe.box([L.M.face_pt(lo - 1.5)[0] - 0.8, w[0], lo - 1.5], [L.M.face_pt(hi + 1.5)[0] + 0.8, w[1], hi + 1.5], centroid=True), "normal": v3(FN)}
+    into = C0 - FN * 4
+    return dict(name=f"gripa_m6_{n}", geometry={"brep": str(SOL / ("up_middle.brep" if n == "middle" else f"up_half_{n}.brep"))}, material="7075-T6", fix=held(n),
+                loads=[fe.force(fe.cyl(v3(C0, y), v3(FN), 2.6, tol=0.08), pull[b].tolist()), fe.force(rear, press.tolist())], h=2.4 * z, curvature=10, high_order_optimize=0, straighten_bad=True, converge=False,
+                refine=[{"at": v3(into, y), "r": 5.0, "h": 0.9 * z}] + [{"at": [x, yy, 1.0], "r": 3.5, "h": 0.8 * z} for x, yy in UPRIGHT[n]] + [{"at": v3(q, y), "r": 4.0, "h": 0.9 * z} for q in M4])
 
 
 def worst(group, f):
@@ -162,13 +177,12 @@ def arm_case(z):
 
 
 CASES = {"grip_today": lambda z: today_case(z), "grip_left": lambda z: on("left", grip_case, "left", z), "grip_right": lambda z: on("right", grip_case, "right", z),
-         "half_left": lambda z: half_case("left", z), "half_right": lambda z: half_case("right", z),
+         **{b: lambda z, b=b: bow(b, z) for b in BOWS}, "half_left": lambda z: m6_case("left", z), "half_right": lambda z: m6_case("right", z), "middle_m6": lambda z: m6_case("middle", z),
          "side_down": lambda z: scaled(on("left", F.side_case, "gripa_side_down", False, z), z), "side_folded": lambda z: scaled(on("left", F.side_case, "gripa_side_folded", True, z), z),
          "side_down_right": lambda z: scaled(on("right", F.side_case, "gripa_side_down_right", False, z), z),
          "tongue_down": lambda z: scaled(F.down_case("gripa_tongue_down", DEG["tongue"], 0.6 * z), z), "lock_folded": lambda z: scaled(F.grip_case("gripa_lock_folded", DEG["lock"], 0.55 * z), z), "arm_folded": lambda z: scaled(arm_case(z), z),
-         "body_down": lambda z: body_down(z),
-         "bow_folded_turn": lambda z: bow(z)}
-PART = {"grip": ("bone",), "half": ("body half",), "tongue": F.PART["tongue"], "lock": F.PART["lock"], "arm": F.PART["arm"], "side": F.PART["side"], "body": F.PART["body"], "bow": F.PART["bow"]}
+         "body_down": lambda z: body_down(z)}
+PART = {"grip": ("bone",), "half": ("body half",), "middle": ("body middle",), "tongue": F.PART["tongue"], "lock": F.PART["lock"], "arm": F.PART["arm"], "side": F.PART["side"], "body": F.PART["body"], "bow": F.PART["bow"]}
 
 
 def on(side, f, *a):
@@ -183,21 +197,45 @@ def body_down(z):
     k = worst("knock down", lambda r: r["tongue"])[0]
     keep, F.Q.cases = F.Q.cases, lambda: {"knock down 195": all_cases[k]}
     all_cases = keep()
+    F.S.body_middle, old = (lambda: S.occ.importShapes(str(SOL / "up_middle.brep"))), F.S.body_middle
     try:
         c = F.body_case("gripa_body_down", 0.6 * z)
     finally:
-        F.Q.cases = keep
+        F.Q.cases, F.S.body_middle = keep, old
+    return c | {"fix": held("middle")}
+
+
+def turn(r):
+    """moment of pins and seat on the bow piece about the M6 axis, N mm: its sign says which edge of the plate is pressed on the bow"""
+    seat = (Q.SEAT[0] + Q.SEAT[1]) / 2
+    return Q.cr(Q.A0 - C0, r["A0"]) + Q.cr(Q.B0 - C0, r["B0"]) + Q.cr(seat - C0, r["seat"])
+
+
+def bow_key(b):
+    g = "knock folded" if "folded" in b else "knock down"
+    return worst(g, (lambda r: turn(r)) if b in ("bow_folded_turn", "bow_down") else (lambda r: -turn(r)))[0]
+
+
+def edge(b):
+    """heights of the pressed edge: a push of the bow (against FN... on the plate along +FN) at C0 + e must turn against the pins"""
+    r = Q.table()[bow_key(b)]
+    up = Q.cr(np.array([0.0, 1.0]), FN) * turn(r) < 0               # pressed above the screws
+    return (-1.8, 2.0) if up else (-21.2, -16.0)
+
+
+def bow(b, z):
+    c = F.bow_case(f"gripa_{b}", bow_key(b), 0.8 * z, True)
+    lo, hi = edge(b)
+    n3 = v3(L.M.N)
+    c["fix"][-1] = fe.fix({**fe.box([L.M.face_pt(lo)[0] - 0.8, -0.1, lo], [L.M.face_pt(hi)[0] + 0.8, 24, hi], centroid=True), "normal": [-q for q in n3], "body": 0}, "x", rect=[n3, [0.0, 1.0, 0.0]])
+    c["refine"] += [{"at": v3(L.M.face_pt(zz, 9.0), 9.5), "r": 4.5, "h": 0.8 * z} for zz in (-19.0, -12.0, -5.0)]
     return c
-
-
-def bow(z):
-    return F.bow_case("gripa_bow_folded_turn", worst("knock folded", lambda r: -Q.foot(r))[0], 0.8 * z, True)
 
 
 def main():
     f, fine = HERE / "fe.json", "--fine" in sys.argv
     print("toe", Q.END.round(1), "foot moment", round(FOOT, 1), "worst directions", DEG, flush=True)
-    for n in sorted([a for a in sys.argv[1:] if not a.startswith("--")] or CASES, key=lambda k: k.startswith(("lock", "arm", "tongue"))):
+    for n in [a for a in sys.argv[1:] if not a.startswith("--")] or CASES:
         heavy = n.startswith(("lock", "arm", "tongue"))
         if heavy:                                                  # the linear ones: the queue's own guess from the size of the job is good
             F.declare(3300.0 if fine else 1500.0, 9.0 if fine else 6.5)
