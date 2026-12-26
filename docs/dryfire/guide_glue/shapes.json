@@ -1,0 +1,71 @@
+{
+ "label": "his CAD's export 2026-12-25; mm, mm3, g",
+ "MidPlateV2, today": {
+  "bodies": 1,
+  "volume": 12688.3,
+  "mass_g": 35.65,
+  "box": [
+   -265.67,
+   3.5,
+   -10.65,
+   14.0,
+   7.5,
+   25.4
+  ]
+ },
+ "MidPlateV2, new": {
+  "bodies": 1,
+  "volume": 12656.4,
+  "mass_g": 35.56,
+  "box": [
+   -265.67,
+   3.5,
+   -10.65,
+   14.0,
+   7.5,
+   25.4
+  ]
+ },
+ "BoltGuide, today": {
+  "bodies": 1,
+  "volume": 3139.9,
+  "mass_g": 8.48,
+  "box": [
+   -172.14,
+   -3.9,
+   20.38,
+   -11.66,
+   3.9,
+   25.55
+  ]
+ },
+ "BoltGuide, new": {
+  "bodies": 1,
+  "volume": 3742.8,
+  "mass_g": 10.11,
+  "box": [
+   -172.14,
+   -4.4,
+   19.89,
+   -11.66,
+   4.4,
+   25.55
+  ]
+ },
+ "one lug's flat seat": {
+  "today_mm": [
+   0.6,
+   0.4
+  ],
+  "new_mm": {
+   "rear": [
+    6.4,
+    0.9
+   ],
+   "front": [
+    8.0,
+    0.9
+   ]
+  }
+ }
+}
