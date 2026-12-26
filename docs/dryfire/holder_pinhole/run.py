@@ -1,9 +1,10 @@
 """HOLDER-PINHOLE: HOLDER-THREAD's joint (holder_ends.py) with other pins, at both ends of the screws' tightening.
 
-    python -m docs.dryfire.holder_pinhole.run <load>:<preload N>:<pin>:<hw>R<rim>[:mu50|:free][:loose|:snug] ...      -> results.json
-load dry | shot (the shot is also let off again, 2 % left on); preload 2600 -> 2.69 kN, 4300 -> about 4.1 kN (HOLDER-THREAD); mu50, free: friction under the heads, as in holder_ends.py.
+    python -m docs.dryfire.holder_pinhole.run <load>:<preload N>:<pin>:<hw>R<rim>[B<mouth>][:mu50|:free][:loose|:snug] ...      -> results.json
+B30: 0.30 mm elements at the worst point of the pin hole's mouth too. load dry | shot (the shot is also let off again, 2 % left on); preload 2600 -> 2.69 kN, 4300 -> about 4.1 kN (HOLDER-THREAD); mu50, free: friction under the heads, as in holder_ends.py.
 pin p8 (8 x 12, today's) | p8x14 (2.2 mm proud in the pocket) | p10 (10 x 12, end chamfers 2.0 mm x 15 deg assumed from ISO 8734) | p10s10, p10s15 (the same, 1.0 or 1.5 mm further
-back along the limb); loose: the pin in real contact with the riser's hole too, not one metal with it, 0.0045 mm radial play as
+back along the limb) | p10s15r1 (the same with the holder's outer rear round R1 instead of R2: more metal behind the rear screw head) | p10new (the same,
+and the pin 0.5 mm proud of the holder's face instead of 0.2 mm under it: the end chamfer leaves 2.9 mm of bearing instead of 2.2); loose: the pin in real contact with the riser's hole too, not one metal with it, 0.0045 mm radial play as
 if without glue; snug: the same with the play filled by the glue, which pushes but does not pull; all with their loosest H7/m6 play (9 um on the
 diameter for 8 and 10 mm alike) and a 0.1 mm mouth chamfer. p10 is cut in HOLDER-CAD's export; the others are exports of the CAD part (step_of).
 Loads simulated; friction 0.1, preload and yield curves assumed; results simulated."""
@@ -26,21 +27,21 @@ OUT = HERE / "results.json"
 NEW = M.ROOT / "docs/cad/HOLDER-PINHOLE/RearLimbHolder_new.step"
 OLD = C.STEP
 TRIAL = M.ROOT / "scratch/hp_cad"               # exports of a scratch copy of his part with the pin hole at 10 mm and moved back (s10: 1.0 mm)
-SHIFT = {"p8": 0.0, "p8x14": 0.0, "p10": 0.0, "p10s10": 1.0, "p10s15": 1.5}
-FINAL = None                                     # the pin of the saved CAD, whose export is NEW
+SHIFT = {"p8": 0.0, "p8x14": 0.0, "p10": 0.0, "p10s10": 1.0, "p10s15": 1.5, "p10s15r1": 1.5, "p10new": 1.5}
+FINAL = "p10new"                                 # the pin of the saved CAD, whose export is NEW
 for _p, _s in SHIFT.items():
     S.KINDS["m_" + _p] = {**S.KINDS["m8l"], "d": 10.0 if _p.startswith("p10") else 8.0, "at": -43.0 - _s}
 
 
 def step_of(pin):
-    return NEW if pin == FINAL else TRIAL / f"RearLimbHolder_s{SHIFT[pin] * 10:02.0f}.step" if SHIFT[pin] else OLD
+    return NEW if pin == FINAL else TRIAL / f"RearLimbHolder_{pin[3:]}.step" if SHIFT[pin] else OLD
 
 
-def _pin(d, length, c):
-    return dict(d=d, lo=8.3 - length + c, hi=8.3 - c, tip=8.3, r=d / 2 - c * C.TAN)
+def _pin(d, length, c, tip=8.3):
+    return dict(d=d, lo=tip - length + c, hi=tip - c, tip=tip, r=d / 2 - c * C.TAN)
 
 
-PINS = {"p8": _pin(8.0, 12, 1.6), "p8x14": _pin(8.0, 14, 1.6), "p10": _pin(10.0, 12, 2.0), "p10s10": _pin(10.0, 12, 2.0), "p10s15": _pin(10.0, 12, 2.0)}
+PINS = {"p8": _pin(8.0, 12, 1.6), "p8x14": _pin(8.0, 14, 1.6), "p10": _pin(10.0, 12, 2.0), "p10s10": _pin(10.0, 12, 2.0), "p10s15": _pin(10.0, 12, 2.0), "p10s15r1": _pin(10.0, 12, 2.0), "p10new": _pin(10.0, 12, 2.0, 9.0)}
 C.PINS.update({k: v for k, v in PINS.items()})
 _use = C._use
 
@@ -90,6 +91,7 @@ def main():
         play = {"loose": C.FIT, "snug": 0.0}.get(soft[-1] if soft else "")
         soft = soft if play is None else soft[:-1]
         sha = hashlib.sha256(step_of(pin).read_bytes()).hexdigest()[:12]
+        size, _, ball = size.partition("B")
         hw, _, rim = size.partition("R")
         lc = M.FT.holder_load(R.LOADS[load])
         kind = "m_" + pin
@@ -107,7 +109,8 @@ def main():
         if play is not None:
             loosen(c, PINS[pin]["lo"], play)
         d, inp, mesh = M.solve(c, 0.1, M.ALPHA * float(N) / 3100, mats=[M.AL6061, M.AL7075] + [M.STEEL] * 7,
-                               balls=[dict(at=[M.SCREWS["rear"] - M.R_HOLE, M.SEATS["rear"], 0.1], r=0.2, h=int(rim) / 100)], steps=(1.0,) if load == "dry" else (1.0, 0.02))
+                               balls=[dict(at=[M.SCREWS["rear"] - M.R_HOLE, M.SEATS["rear"], 0.1], r=0.2, h=int(rim) / 100)]
+                               + ([dict(at=[S.DOWELS["dowel middle"] + 4.08, M.JOINT + S.CH, 2.9], r=1.0, h=int(ball) / 100)] if ball else []), steps=(1.0,) if load == "dry" else (1.0, 0.02))
         r = SR.read(d, inp, mesh, kind, sg, (0.0,))
         r["holder_step"] = sha
         out = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}

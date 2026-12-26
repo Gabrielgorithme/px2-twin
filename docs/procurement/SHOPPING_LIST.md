@@ -18,10 +18,10 @@ under "Already on hand" (no cost).
 ## What changed for the rear limb holders (HOLDER-CAD, 12-26)
 
 Gabriel 12-26: "Yes, the pin". Nothing ordered.
-- **New P43: dowel Ø8 x 12, hardened, 2 needed**, one per rear limb holder instead of its middle M4 x 8. A stock length: no cutting. Seen on eBay (GCr15, 10 pieces,
-  about 2.74 USD) and at GWR Fasteners (DIN 6325, out of stock) on 12-26; no French price read, so not in the totals.
+- **P43: dowel Ø10 x 12, hardened, 2 needed** (HOLDER-PINHOLE 12-26; was Ø8 x 12), one per rear limb holder instead of its middle M4 x 8. No cutting. A German shop lists
+  diameter 10 and length 12; that this pair is in stock was not checked, and no price was read, so it is not in the totals. Fallback: 10 x 16 cut to 12, cut end inside the riser.
 - **M4 x 8: 8 instead of 10.** The 4 of the rear holders (K22) must be **12.9, with threadlocker**.
-- Holes: Ø7.8 milled through holder and riser together, then the Ø8 H7 reamer of the T01 set.
+- Holes: Ø9.8 milled through holder and riser together, then the Ø10 H7 reamer of the T01 set.
 
 ## What changed for the cam axle (AXLE-BEND, 12-23)
 
