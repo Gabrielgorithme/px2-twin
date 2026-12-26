@@ -9,7 +9,7 @@ Status: ready. **The plain hole is in his CAD** (Gabriel 12-26: "Yes, round hole
 - **The order list has the new screw:** shoulder screw Ø10 x 12, M8, 12.9, 10 N·m (RS France, 38.11 EUR for 10, from a search result), in place of the old M6.
 - **Not proven:** the cable itself may break in a dry fire (sheet, section 6); cord radii and the 10 N·m clamp are assumed.
 
-Check first: `docs/cad/MOUNT-TAKEUP/CHANGE_LOG.md`, `places.json`, `control.json`; `docs/dryfire/parts/README.md` section 10. Picture: `docs/cad/MOUNT-TAKEUP/old_new.png`.
+Check first: `docs/cad/MOUNT-TAKEUP/CHANGE_LOG.md` (with the `sketch_quality`, `edit_test` and `patch_audit` tables), `places.json`, `control.json`; `docs/dryfire/parts/README.md` section 10. Picture: `docs/cad/MOUNT-TAKEUP/old_new.png`.
 
 ## Numbers
 5050 N of cable, 7075-T6, target 391 MPa (u 0.85), yield 460, elastic. Whole arm: friction 0.2, clamp 12.7 to 13.7 kN.

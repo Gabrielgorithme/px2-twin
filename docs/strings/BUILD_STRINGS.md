@@ -90,14 +90,14 @@ Measure on the same pins under a **light load: string 3 kg, cable 8 kg** (their 
 - Finish with two pulls to the section 3 load and one last length check.
 
 ## 6. In the bow: check and correct
-- **Best check: ruler from cam axle to cam axle, uncocked: 256.0** (5) [S]. Take it before the first shot, after shot 20, then every 200. **Never tighten the Tensioner to less than 256.0:** that bends the limbs as much as a short cable does.
+- **Best check: ruler from cam axle to cam axle, uncocked: 256.0** (5) [S]. Take it before the first shot, after shot 20, then every 200. **Never fit a knob so large that it reads less than 256.0:** that bends the limbs as much as a short cable does.
 
 | 1 mm too long | Axle to axle | Force on the nut, latched | Energy stored |
 |---|---|---|---|
 | Both cables | +2.4 | -16 N (-4 %) | -1.0 J (-6 %) |
 | String, per half (2 mm in all) | +0.9 | -6 N (-2 %) | -0.3 J (-2 %) |
 
-All (5) [S]. Wider than when new: the cords have grown. Correct the cables first, on the Tensioner.
+All (5) [S]. Wider than when new: the cords have grown. Correct the cables first, with a larger pair of knobs (section 4).
 - **Knob screw (M8, 12.9): 10 N·m, on the nut, the head held with its key** (11) [A]. Thread dry or with a drop of the blue threadlocker, no grease. The hole holds the knob, the nut only keeps the joint quiet.
 - **Replace the string and both cables every 500 shots or once a year, and after every dry fire** [A]. That one set lasts 5000 shots has not been shown (STRING-SWING).
 - **A dry fire may break a cable:** it pulls about 5050 N [S], 1.06 times the 4777 N assumed for the knob eye (1) [A]; the other estimate, 7200 N [A], would hold (8). Only a break test can tell. After a dry fire, look for broken strands, then fit a new set all the same.
