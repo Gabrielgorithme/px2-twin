@@ -120,10 +120,12 @@ def pockets(d):
                          ("tangent", "Round3", "FrontEnd"), ("tangent", "Round3", "FrontRoof"), ("tangent", "Round4", "FrontRoof"), ("tangent", "Round4", "FrontStart"),
                          ("parallel", "FrontRoof", "FrontFloor"), ("perpendicular", "FrontStart", "FrontFloor"), ("parallel", "FrontEnd", "FrontStart"),
                          ("equal", "Round2", "Round1"), ("equal", "Round3", "Round1"), ("equal", "Round4", "Round1")],
-                      dims={"Relief_R": ("rad", "ReliefA", 0.6), "Relief_A": ("angle", "DiagA", "Line30", 45), "RearPocket_L": ("dist", "RearFront", "Line30", 8.2),
-                            "RearPocket_H": ("dist", "RearRoof", "Line27", 2.15), "RearFloor_X": ("x", "O", "RM", 19.9), "RearPocket_Y": ("y", "O", "RM", 71.3),
+                      # places first, and the relief by a length: an angle here turns the sketch or the relief over
+                      dims={"RearFloor_X": ("x", "O", "RM", 19.9), "RearPocket_Y": ("y", "O", "RM", 71.3), "FrontFloor_X": ("x", "O", "FM", 20.32),
+                            "Relief_R": ("rad", "ReliefA", 0.6), "Relief_L": ("dist", "Line30", "A3", 0.85), "RearPocket_L": ("dist", "RearFront", "Line30", 8.2),
+                            "RearPocket_H": ("dist", "RearRoof", "Line27", 2.15),
                             "FrontPocket_H": ("dist", "FrontRoof", "FrontFloor", 1.75), "FrontPocket_L": ("dist", "FrontEnd", "FrontStart", 11.5),
-                            "FrontPocket_R": ("rad", "Round1", 0.6), "FrontPocket_Y": ("dist", "FrontStart", "Line30", 129.75), "FrontFloor_X": ("x", "O", "FM", 20.32)},
+                            "FrontPocket_R": ("rad", "Round1", 0.6), "FrontPocket_Y": ("dist", "FrontStart", "Line30", 129.75)},
                       why={"FrontFloor_X": "keeps the bolt guide's slope: 0.42 up over 131.4"})
     set_dim(d, "D1@Cut-Extrude12", value_mm=1.1)
     dim_rename(d, "D1@Cut-Extrude12", "Pocket_Depth")
@@ -139,8 +141,8 @@ def pockets(d):
                             entities={"MFloor": ("line", "M1", "M2"), "MEnd": ("line", "M3", "M4"), "MRoof": ("line", "M5", "M6"), "MStart": ("line", "M6", "M1"),
                                       "MRound1": ("arc", "Q1", "M2", "M3", "ccw"), "MRound2": ("arc", "Q2", "M4", "M5", "ccw")},
                             relations=[("collinear", "MFloor", "Floor"), ("collinear", "MRoof", "Roof"), ("parallel", "MEnd", "End"), ("parallel", "MStart", "End"),
-                                       ("same_y", "Q1", "M2"), ("same_x", "Q1", "M3"), ("same_y", "Q2", "M5"), ("same_x", "Q2", "M4"), ("equal", "MRound2", "MRound1")],
-                            dims={"Mouth_L": ("dist", "MEnd", "End", 1.2), "MouthStart_L": ("dist", "MStart", "End", 1), "Mouth_R": ("rad", "MRound1", 0.6)})
+                                       ("tangent", "MRound1", "MFloor"), ("tangent", "MRound1", "MEnd"), ("tangent", "MRound2", "MEnd"), ("tangent", "MRound2", "MRoof"), ("equal", "MRound2", "MRound1")],
+                            dims={"Mouth_R": ("rad", "MRound1", 0.6), "Mouth_L": ("dist", "MEnd", "End", 1.2), "MouthStart_L": ("dist", "MStart", "End", 1)})
     print(extrude_named(d, sk, "Cut_PocketMouth", 0.55, "Mouth_Depth", cut=True, toward="-z"))
     fm.EditRollback(C.swMoveRollbackBarToEnd, "")
     assert not rebuild(d), whats_wrong(d)
