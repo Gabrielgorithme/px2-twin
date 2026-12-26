@@ -139,7 +139,7 @@ def pockets(d):
                             entities={"MFloor": ("line", "M1", "M2"), "MEnd": ("line", "M3", "M4"), "MRoof": ("line", "M5", "M6"), "MStart": ("line", "M6", "M1"),
                                       "MRound1": ("arc", "Q1", "M2", "M3", "ccw"), "MRound2": ("arc", "Q2", "M4", "M5", "ccw")},
                             relations=[("collinear", "MFloor", "Floor"), ("collinear", "MRoof", "Roof"), ("parallel", "MEnd", "End"), ("parallel", "MStart", "End"),
-                                       ("tangent", "MRound1", "MFloor"), ("tangent", "MRound1", "MEnd"), ("tangent", "MRound2", "MEnd"), ("tangent", "MRound2", "MRoof"), ("equal", "MRound2", "MRound1")],
+                                       ("same_y", "Q1", "M2"), ("same_x", "Q1", "M3"), ("same_y", "Q2", "M5"), ("same_x", "Q2", "M4"), ("equal", "MRound2", "MRound1")],
                             dims={"Mouth_L": ("dist", "MEnd", "End", 1.2), "MouthStart_L": ("dist", "MStart", "End", 1), "Mouth_R": ("rad", "MRound1", 0.6)})
     print(extrude_named(d, sk, "Cut_PocketMouth", 0.55, "Mouth_Depth", cut=True, toward="-z"))
     fm.EditRollback(C.swMoveRollbackBarToEnd, "")
