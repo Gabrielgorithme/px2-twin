@@ -39,6 +39,7 @@ R2N, R2S, BORE, RS_CREST, RHO_S = 1.800, 1.739, 1.65, 1.95, 0.10
 AN, AS_ = R2N + P / 4 / T30, R2S + P / 4 / T30                      # radii where the flanks would meet
 SHIFT = (AN - AS_) * T30 + 0.0003                                   # screw pulled up until its flanks touch (0.3 um overlap closes the contact)
 K = 3.0e5
+HEAD = 7.4                                                            # just under the screw's head (seat at 7.5: the 6 mm holder)
 FULL = {"dry": ("HS_3bdba43dc5c034f8", "HC_dry_stock_h7_60LR20"), "shot": ("HS_47b4e2665f4451c6", "HC_shot_stock_100LR30")}
 
 
@@ -87,7 +88,7 @@ def section(q):
         g.remove(ris[1:], recursive=True)                             # a loose sliver between a groove and the countersink
         ris = ris[:1]
         top = FACE + 0.7
-        scr = [(2, g.addRectangle(0.4, tip, 0, RS_CREST - 0.4, top - tip)), (2, g.addRectangle(0.4, top, 0, 1.75 - 0.4, CUT - top))]
+        scr = [(2, g.addRectangle(0.4, tip, 0, RS_CREST - 0.4, top - tip)), (2, g.addRectangle(0.4, top, 0, 1.75 - 0.4, (HEAD if q["head"] else CUT) - top))]
         scr, _ = g.fuse(scr[:1], scr[1:])
         teeth = [y + SHIFT for y in ys]
         gaps = [teeth[0] + P * (k + 0.5) for k in range(-12, 3) if tip - 0.3 < teeth[0] + P * (k + 0.5) < top - 0.1]
@@ -266,10 +267,19 @@ def write(q, path):
     sym = np.array([n for n in range(len(X)) if abs(X[n, 2]) < 1e-6])
     n_step = 3 if q["let_off"] and q["load"] == "shot" and len(fr) > 2 else 2
     U = [interp(mesh, fr[k]["DISP"], X[edge]) for k in range(n_step)]
+    head_mv = []
     for k, u in enumerate(U):                                         # the cut-out's rigid travel is taken out (small strain: stresses the same), else the free
         t, w, c0 = rigid(X[edge], u)                                  # screw is left behind in the first iteration and the contact diverges
         print("  travel taken out, step", k, "mm", t.round(4), "turn (rad)", w.round(6), flush=True)
         U[k] = u - t - np.cross(w, X[edge] - c0)
+        if q["head"]:                                                 # travel and turn of the full model's shank under its head, seen from the same riser
+            near = np.unique(mesh.tets[mesh.body == 5])
+            near = near[(np.abs(mesh.nodes[near, 1] - HEAD) < 0.3) & (np.hypot(mesh.nodes[near, 0] - AX, mesh.nodes[near, 2]) < 1.8)]
+            th, wh, ch = rigid(mesh.nodes[near], fr[k]["DISP"][near])
+            at = np.array([AX, HEAD, 0.0])
+            mv = th + np.cross(wh, at - ch) - t - np.cross(w, at - c0)
+            head_mv.append((mv[0] - (q["slip"] * 1e-3 if k == 1 else 0.0), wh[2] - w[2]))
+            print("  screw head against the riser, step", k, "um", round(1e3 * head_mv[-1][0], 2), "mrad", round(1e3 * head_mv[-1][1], 3), flush=True)
     # joint face: pressure of the full model, holder side of the contact
     from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator
     hold = np.unique(mesh.tets[mesh.body == 0])
@@ -291,7 +301,7 @@ def write(q, path):
             a, z = X2[src[e[i]]], X2[src[e[(i + 1) % c]]]
             if b == 0 and min(a[1], z[1]) > FACE - 1e-5:
                 top_f.append(quad(e, i, c, None))
-            elif b == 1 and min(a[1], z[1]) > CUT - 1e-5:
+            elif b == 1 and min(a[1], z[1]) > (HEAD if q["head"] else CUT) - 1e-5:
                 end_f.append(quad(e, i, c, None))
             else:
                 ap = AN if b == 0 else AS_
@@ -313,6 +323,8 @@ def write(q, path):
         f = face_loads(X, top_f, lambda x, p=pr[k], mu=mu: np.array([-mu, -1.0, 0]) * (p(x) if np.hypot(x[0] - AX, x[2]) > r_in else 0.0))
         area = np.pi * (1.75**2 - 0.4**2)
         ine = np.pi / 4 * (1.75**4 - 0.4**4)
+        if q["head"]:                                                 # the head's travel and turn are imposed below: only the pull is a force
+            V = m = 0.0
         f += face_loads(X, end_f, lambda x: np.array([V / area, N / area + m * (x[0] - AX) / ine, 0.0]))
         tot = 2 * f[used[1]].sum(0)
         assert abs(tot[1] - N) < 0.01 * abs(N) and abs(tot[0] - V) < 0.01 * abs(N), (tot, V, N)
@@ -343,6 +355,16 @@ def write(q, path):
     held = set(edge.tolist())
     L += ["*NSET, NSET=NSYM"] + [str(n + 1) for n in sym if n not in held] + ["*NSET, NSET=NEDGE"] + [str(n + 1) for n in edge] + ["*BOUNDARY", "NSYM,3,3"]
     nz = np.nonzero(sum(np.abs(f) for f in F) > 0)
+    if q["head"]:                                                     # the end section stays flat: u_y = u_y(ref) + turn * (x - x_ref); u_x and the turn are given
+        top = np.array([n for n in used[1] if y2[n] > HEAD - 1e-6])
+        ref, rot = int(top[np.argmax(X[top, 0])]), len(X) + 1
+        eq = []
+        for n in top:
+            if n != ref:
+                eq += ["*EQUATION", "3", f"{n + 1},2,1,{ref + 1},2,-1,{rot},1,{-(X[n, 0] - X[ref, 0]):.9g}"]
+        i = L.index("*NODE, NSET=NALL")
+        L.insert(i, f"*NODE, NSET=NROT\n{rot},0,20,0")
+        L += ["*NSET, NSET=NHEAD"] + [str(n + 1) for n in top] + [str(rot)] + eq
     seq = (0, 1, n_step - 1 if n_step == 3 else 0, 1)
     # one step, time 0 to 4, every load and every held node with its own time curve: at a new *STEP CalculiX lays its contact points out again,
     # and the disturbance often did not settle
@@ -355,11 +377,16 @@ def write(q, path):
                 continue
             amp += curve(f"U{n + 1}_{j + 1}", [U[k][i, j] for k in seq])
             bc.append(f"*BOUNDARY, AMPLITUDE=U{n + 1}_{j + 1}\n{n + 1},{j + 1},{j + 1},1")
+    if q["head"]:
+        amp += curve("HX", [head_mv[k][0] for k in seq]) + curve("HR", [head_mv[k][1] for k in seq])
+        bc += ["*BOUNDARY, AMPLITUDE=HX"] + [f"{n + 1},1,1,1" for n in top] + ["*BOUNDARY, AMPLITUDE=HR", f"{rot},1,1,1"]
     for n, j in zip(*nz):
         amp += curve(f"F{n + 1}_{j + 1}", [F[k][n, j] for k in seq])
         cl.append(f"*CLOAD, AMPLITUDE=F{n + 1}_{j + 1}\n{n + 1},{j + 1},1")
     L += amp + ["*TIME POINTS, NAME=TP", "1,2,3,4", "*STEP, INC=1000", "*STATIC, SOLVER=PARDISO", f"{q['inc']},4.0,1e-6,0.5"] + bc + cl
     L += ["*NODE FILE, TIME POINTS=TP", "U", "*EL FILE, TIME POINTS=TP", "S,PEEQ"]
+    if q["head"]:
+        L += ["*NODE PRINT, NSET=NHEAD, TIME POINTS=TP", "RF"]
     for j in range(len(pairs)):
         L += [f"*CONTACT PRINT, SLAVE=CS{j}, MASTER=CM{j}, TIME POINTS=TP", "CF"]
     L.append("*END STEP")
@@ -368,8 +395,8 @@ def write(q, path):
     return text, info, loads, [np.array(e) for e, b in zip(el2, body2) if b == 0]
 
 
-BASE = dict(iso=True, one_step=True, let_off=False, inc=0.2, near=3, far=0.05, flank=0.07, load="dry", preload=None, first=3.55, rho=0.05, csk=None, fine=0.03, tip=-0.5, sectors=10, mu=0.15, pull_only=False)
-CASES = {"dry": {}, "dry_fine": {"fine": 0.018, "sectors": 14}, "dry_low": {"first": 3.2}, "dry_csk": {"csk": 2.2, "first": 3.35}, "dry_csk_low": {"csk": 2.2, "first": 3.0}}
+BASE = dict(iso=True, one_step=True, let_off=False, inc=0.2, near=3, far=0.05, flank=0.07, load="dry", preload=None, first=3.55, rho=0.05, csk=None, fine=0.03, tip=-0.5, sectors=10, mu=0.15, pull_only=False, head=False, slip=0.0)
+CASES = {"dry": {}, "dry_fine": {"fine": 0.018, "sectors": 14}, "dry_low": {"first": 3.2}, "dry_thin": {"first": 3.8}, "dry_csk": {"csk": 2.2, "first": 3.35}, "dry_csk_low": {"csk": 2.2, "first": 3.0}}
 for _n, _q in list(CASES.items()):
     for _p in ("3500", "4300", "2800", "1500"):
         CASES[_n + _p] = {**_q, "preload": _p}                        # full-model solves at that screw preload (holder_ends.json)
@@ -379,6 +406,7 @@ CASES.update({k + "_A": {**v, "let_off": True} for k, v in list(CASES.items())})
 CASES.update({k + "_0": {**v, "mu": 0.0} for k, v in list(CASES.items())})             # no friction on the flanks: the screw rocks in its thread
 CASES.update({k + "_10": {**v, "mu": 0.10} for k, v in list(CASES.items()) if v.get("mu") is None})      # low end of BOW-PAPER's 0.10-0.14 for wet threadlocker
 CASES.update({k + "_x10": {**v, "tip": -2.5} for k, v in list(CASES.items())})             # M4 x 10 instead of M4 x 8
+CASES.update({k + "_H": {**v, "head": True} for k, v in list(CASES.items())} | {k + "_H3": {**v, "head": True, "slip": 3.0} for k, v in list(CASES.items())})   # side load by the head's travel, not a force; H3: 3 um more
 CASES.update({k.replace("dry", "shot"): {**v, "load": "shot"} for k, v in list(CASES.items())})
 
 
