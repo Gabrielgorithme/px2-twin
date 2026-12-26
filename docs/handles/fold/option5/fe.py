@@ -224,7 +224,7 @@ def bow_case(name, key, top_tension, size=0.8, screws=False):
 
 
 BOW = {"bow_down": ("knock down 185", True), "bow_folded": ("knock folded 35", True), "bow_folded_back": ("knock folded 240", False)}
-WHOLE = "387af909b223e22d"                                          # lock_down on the present shape (its side hold took 4 % of the moment: the key's force is 3 % low)
+WHOLE = "79b74223c029ef51"                                          # lock_down on the present shape
 SOFT = {"name": "7075, flat curve", "E": 71700.0, "nu": 0.33, "Sy": SY, "plastic": [[SY, 0.0], [SY + 2, 0.02]]}      # yields at 460 MPa and does not harden: the careful side
 CASES = {"key_part": lambda z: key_case("o5_key_part", WHOLE, 0.5 * z), "key_part_yield": lambda z: {**key_case("o5_key_part_yield", WHOLE, 0.5 * z), "material": [SOFT] * 3}, "key_spot_yield": lambda z: {**key_case("o5_key_spot_yield", WHOLE, 0.16 * z, True), "material": [SOFT] * 3}, "key_spot": lambda z: key_case("o5_key_spot", WHOLE, 0.16 * z, True), "lock_down": lambda z: grip_case("o5_lock_down", 0, 195, 0.7 * z), "lock_folded": lambda z: grip_case("o5_lock_folded", 1, 185, 0.7 * z), "arm_folded": lambda z: grip_case("o5_arm_folded", 1, 35, 0.7 * z),
          "bow_down": lambda z: bow_case("o5_bow_down", "knock down 185", True, 0.8 * z), "bow_folded": lambda z: bow_case("o5_bow_folded", "knock folded 35", True, 0.8 * z), "bow_folded_back": lambda z: bow_case("o5_bow_folded_back", "knock folded 240", False, 0.8 * z),
