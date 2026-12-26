@@ -8,10 +8,13 @@ screws  one pair at each place, K_TIE N/m up and down. lugs: the guide's four lu
 Units m, N in here; x in mm in the arguments. Simulated load on assumed inputs, hand beams."""
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 
+from docs.dryfire.guide_hold.shapes import UNDER, z_under
 from docs.dryfire.hits import behind, parts
 
 X0, X1, NB = -172.0, -11.8, 84  # the guide's beam, as hits/parts.py has it
@@ -21,14 +24,22 @@ N_WEB = 4  # pieces of beam that stand for the web, x -11.8 to -4.2
 # The runs were made with the fit to the first plate mesh; the final one (fit.json: 203.6, 0.24; 1.205, 756) gives the web's stress within 5 % of it.
 FRONT = (2e8, 2 * 225.46, 0.226)  # the strips' front end, both plates: N/m, N m/rad, and the web's bending stiffness over the strip's
 WEB = (0.937, 790.2)  # MPa on the web's sharp edge per N and per N m at the strips' front end, one plate
-LOCAL = 0.30  # MPa at a screw hole of the guide per N of its pair (plate_fe.json, guide_screw_*)
+HERE = Path(__file__).resolve().parent
+
+
+def factors() -> dict:
+    """FE's stress at the spots the beams do not see. Guide at each pair of screws (rear, front): MPa per N of the pair when the guide wants up (screws press on the
+    metal under them) and down, and how much the holes add to plain bending. MidPlateV2 at its lug pockets: FE over beam, and MPa per N on that plate's lug; `thread`: the same at its screw holes, per N of one screw."""
+    fit = json.loads((HERE / "fit.json").read_text(encoding="utf-8"))
+    p, e = fit["guide_holes_MPa_per_N_of_the_pair"], ("rear", "front")
+    return dict(up=[p[n]["up"] for n in e], down=[p[n]["down"] for n in e], bend=[fit["guide_holes_fe_over_beam"][n] for n in e], pocket=fit["pockets"], thread=[fit["screw_holes"][n] for n in e])
 
 
 @dataclass(frozen=True)
 class Shape:
     screws: tuple = ()  # mm: a pair of screws from the plates into the guide's sides, holding up and down
     lugs: tuple = (-166.1, -34.7)  # mm: the lugs stand on their pockets' floors, which push up only
-    deeper: float = 0.0  # mm added under the guide between |y| 3.4
+    under: float = 0.0  # z, mm, of a new level underside between |y| 3.4 and x -171 to -13; 0: today's
     front: tuple = FRONT
     web: tuple = WEB
 
@@ -69,10 +80,12 @@ def _deep(m, xs):
     return out
 
 
-def guide_section(deeper: float) -> np.ndarray:
+def guide_section(under: float) -> np.ndarray:
     """A, I, W per piece, m."""
     r = []
-    for z, w, d in sections()["g"]:
+    xg = sections()["xg"]
+    for x, (z, w, d) in zip((xg[1:] + xg[:-1]) / 2, sections()["g"]):
+        deeper = max(z_under(float(x)) - under, 0.0) if under and -171 < x < -13 else 0.0
         n = int(round(deeper / 0.02))
         z2, w2, d2 = np.r_[-(np.arange(n) + 0.5) * 0.02, z], np.r_[np.full(n, 6.8), w], np.r_[np.full(n, 0.02), np.full(len(z), d)]
         A = (w2 * d2).sum()
@@ -102,7 +115,7 @@ class Held:
         c = sections()
         self.s, self.x, self.xs, self.play = s, c["xg"] * 1e-3, c["xs"] * 1e-3, screws_play
         h = self.x[1] - self.x[0]
-        sg, sp = guide_section(s.deeper), c["p"] * 2.0
+        sg, sp = guide_section(s.under), c["p"] * 2.0
         sp[-N_WEB:, 1:] *= s.front[2]
         Kg, Mg, Bg = _km(sg, h, parts.AL6)
         Kp, Mp, Bp = _km(sp, h, parts.AL7)
@@ -148,12 +161,14 @@ class Held:
         hold, floor = np.zeros((2, nS)), np.zeros(len(self.F))
         mid = (self.x[1:] + self.x[:-1]) / 2
         near = [np.abs(mid - t * 1e-3) < 2.2e-3 for t in self.s.screws]
-        o |= {f"guide_at_screws_{i}_MPa": 0.0 for i in range(nS)}
+        o |= {f"guide_at_screws_{i}_MPa": 0.0 for i in range(nS)} | dict(strip_front_pocket_MPa=0.0, strip_rear_pocket_MPa=0.0) | {f"strip_at_screws_{i}_MPa": 0.0 for i in range(nS)}
+        k, ms = factors(), (self.xs[1:] + self.xs[:-1]) / 2 * 1e3
+        pocket = [np.abs(ms - t) < 2.9 for t in self.s.lugs]
         for _, p in groups:
             n = len(p[0][1])
             ig = np.clip(np.round((p[0][0] - self.x[0]) / (self.x[1] - self.x[0])).astype(int), 0, len(self.x) - 1)
             ip = np.clip(np.round((p[1][0] - self.xs[0]) / (self.xs[1] - self.xs[0])).astype(int), 0, len(self.xs) - 1)
-            Q, R = np.zeros((n + tail, len(w2))), np.zeros((n + tail, nS))
+            Q, R = np.zeros((n + tail, len(w2))), np.zeros((n + tail, len(L)))
             for i in range(n + tail):
                 a = self.weight - w2 * q - c * v
                 if i < n:
@@ -168,23 +183,28 @@ class Held:
                     r[:nS] = -K_TIE * (np.maximum(u[:nS] - gap, 0) - np.maximum(-u[:nS] - gap, 0))
                 v = v + (a + r @ L) * dt
                 q = q + v * dt
-                Q[i], R[i] = q, r[:nS]
+                Q[i], R[i] = q, r
                 floor = np.maximum(floor, r[nS:])
                 if self.play:
                     hold[0], hold[1] = np.maximum(hold[0], -r[:nS]), np.maximum(hold[1], r[:nS])
-            Q, R = Q[::2], np.abs(R[::2])
+            Q, R = Q[::2], R[::2]
             s = np.abs(Q @ self.Bg.T).max(0) * 1e-6
             if s.max() > o["guide_MPa"]:
                 o["guide_MPa"], o["guide_at_x"] = float(s.max()), float((self.x[s.argmax()] + self.x[s.argmax() + 1]) / 2 * 1e3)
             if not self.play and nS:
                 t = K_TIE * Q @ self.S.T
-                R = np.abs(t)
+                R[:, :nS] = -t
                 hold[0], hold[1] = np.maximum(hold[0], t.max(0)), np.maximum(hold[1], -t.min(0))
-            for i, k in enumerate(near):  # bending there, 1.2 times for the metal the holes take, plus the screws' own push, at the same moment
-                o[f"guide_at_screws_{i}_MPa"] = max(o[f"guide_at_screws_{i}_MPa"], float((1.2e-6 * np.abs(Q @ self.Bg[k].T).max(1) + LOCAL * R[:, i]).max()))
+            for i, near_i in enumerate(near):  # bending there, times what the holes add, plus the screws' own push, at the same moment
+                o[f"guide_at_screws_{i}_MPa"] = max(o[f"guide_at_screws_{i}_MPa"], float((k["bend"][i] * 1e-6 * np.abs(Q @ self.Bg[near_i].T).max(1) + np.where(R[:, i] < 0, -k["up"][i], k["down"][i]) * R[:, i]).max()))
+                a, b = k["thread"][i]
+                o[f"strip_at_screws_{i}_MPa"] = max(o[f"strip_at_screws_{i}_MPa"], float((a * 1e-6 * np.abs(Q @ self.Bp[np.abs(ms - self.s.screws[i]) < 2.2].T).max(1) + b * np.abs(R[:, i]) / 2).max()))
+            for i, e in enumerate(("rear", "front")):  # one plate takes half the lugs' push
+                a, b = k["pocket"][e]
+                o[f"strip_{e}_pocket_MPa"] = max(o[f"strip_{e}_pocket_MPa"], float((a * 1e-6 * np.abs(Q @ self.Bp[pocket[i]].T).max(1) + b * R[:, nS + i] / 2).max()))
             w, z = np.abs(Q @ self.W.T).max(0), Q @ self.G.T
-            for k, e in (("strip_MPa", np.abs(Q @ self.Bp[:-N_WEB].T).max() * 1e-6), ("web_MPa", w[0]), ("web_N", w[1]), ("guide_front_end_up_mm", z[:, -1].max() * 1e3), ("guide_down_mm", -z.min() * 1e3)):
-                o[k] = max(o[k], float(e))
+            for n_, e in (("strip_MPa", np.abs(Q @ self.Bp[:-N_WEB].T).max() * 1e-6), ("web_MPa", w[0]), ("web_N", w[1]), ("guide_front_end_up_mm", z[:, -1].max() * 1e3), ("guide_down_mm", -z.min() * 1e3)):
+                o[n_] = max(o[n_], float(e))
         for i in range(nS):
             o[f"screws_{i}_pull_N"], o[f"screws_{i}_push_N"] = float(hold[0, i]), float(hold[1, i])
         for i, e in enumerate(("rear", "front")[:len(self.F)]):
@@ -213,7 +233,8 @@ def pushes(z, h: Held) -> list:
     return out
 
 
-SHAPES = {"today": Shape(), "held": Shape(screws=(-150.0, -27.5), deeper=1.0)}
+SHAPES = {"today": Shape(), "held": Shape(screws=(-150.0, -27.5), under=UNDER),
+          "again": Shape(screws=(-150.0, -27.5), under=UNDER + 0.01)}  # the same but for 0.01 mm: the string's later hits fall elsewhere, a second set of 30
 
 
 def flex(name: str, modes: int = 44):

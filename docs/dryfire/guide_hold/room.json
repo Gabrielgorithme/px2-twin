@@ -10,18 +10,15 @@
    ]
   },
   "new": {
-   "gap": 0.9,
+   "gap": 0.91,
    "part": "3x7.5 Dowel#1",
    "at_x_z": [
-    -170.7,
+    -29.8,
     18.49
    ]
   }
  },
- "top_of_the_plates_slot_to_the_new_underside": {
-  "rear": 0.29,
-  "front": 0.77
- },
+ "top_of_the_plates_slot_to_the_new_underside": 0.3,
  "nut_when_it_turns": {
   "today": 1.09,
   "new_corner": 1.93
@@ -45,12 +42,12 @@
  },
  "metal_round_the_screw_holes": {
   "-150.0": {
-   "guide_below": 0.7,
-   "strip_above": 0.8,
-   "strip_below": 1.1
+   "guide_below": 0.9,
+   "strip_above": 0.65,
+   "strip_below": 1.25
   },
   "-27.5": {
-   "guide_below": 0.43,
+   "guide_below": 0.85,
    "strip_above": 0.7,
    "strip_below": 1.2
   }

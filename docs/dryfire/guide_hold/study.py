@@ -1,9 +1,9 @@
 """GUIDE-HOLD: the string model of docs/dryfire/hits (`gives`) with the bolt guide held down. One record per run in runs.json.
 
-    python -m docs.dryfire.guide_hold.study today|held [ms] [draws]        the likely run and the 30 draws; a record there is not run again
+    python -m docs.dryfire.guide_hold.study today|held|again [ms] [draws]        the likely run and the 30 draws; a record there is not run again
 
 Same bow, same 30 sets of inputs and the same rule for cutting a run (energy off by 2 %) as DRYFIRE-HITS. New: the guide stands on the MidPlateV2 strips,
-which bend with it (hold.py), `today` loose in its pockets or `held` by its screws, and OutPlateV2 is hit on its own outline, which has no notch.
+which bend with it (hold.py), `today` loose in its pockets or `held` by its screws (`again`: a second set, 0.01 mm off), and OutPlateV2 is hit on its own outline, which has no notch.
 Histories go to scratch/settle/guide_hold.
 Simulated on assumed inputs."""
 from __future__ import annotations

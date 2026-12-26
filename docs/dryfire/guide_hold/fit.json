@@ -220,19 +220,59 @@
  ],
  "fe_over_beam": {
   "mid_front": {
-   "front pocket": 2.99,
+   "front pocket": 2.52,
    "rear pocket": 1.62,
    "slot's rear end": 1.75
   },
   "mid_middle": {
    "front pocket": 1.8,
-   "rear pocket": 2.25,
+   "rear pocket": 2.18,
    "slot's rear end": 1.37
   },
   "mid_rear": {
    "front pocket": 3.49,
    "rear pocket": 6.66,
    "slot's rear end": 1.47
+  }
+ },
+ "pockets": {
+  "front": [
+   2.52,
+   0.0
+  ],
+  "rear": [
+   2.18,
+   0.837
+  ]
+ },
+ "pockets_sharp_over_rounded": {
+  "front": 1.23,
+  "rear": 1.22
+ },
+ "screw_holes": {
+  "rear": [
+   1.22,
+   0.672
+  ],
+  "front": [
+   2.06,
+   0.672
+  ]
+ },
+ "guide_holes_fe_over_beam": {
+  "rear": 1.11,
+  "front": 1.44
+ },
+ "guide_holes_MPa_per_N_of_the_pair": {
+  "rear": {
+   "up": 0.279,
+   "down": 0.26,
+   "span_bending_MPa": 11.6
+  },
+  "front": {
+   "up": 0.418,
+   "down": 0.227,
+   "span_bending_MPa": 10.0
   }
  }
 }

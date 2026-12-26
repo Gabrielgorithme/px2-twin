@@ -36,7 +36,7 @@ def main() -> None:
                     a.add_patch(Polygon(p, fc=c, ec=INK, lw=1))
         for p in cut(behind.part(sc, "BoltGuide#1")):
             if new:
-                u = shapely.union(shapely.Polygon(p), shapely.box(-3.4, S.z_under(X) - S.DEEPER, 3.4, S.z_under(X) + 0.2))
+                u = shapely.union(shapely.Polygon(p), shapely.box(-3.4, S.UNDER, 3.4, S.z_under(X) + 0.2))
                 p = np.array(u.exterior.coords)
             a.add_patch(Polygon(p, fc=BLUE, ec=INK, lw=1.4))
         if new:
@@ -45,7 +45,7 @@ def main() -> None:
                 a.add_patch(Rectangle((min(s * 10, s * 12.5), zs - 0.8), 2.5, 1.6, fc="white", ec="none"))
             a.annotate("small screw,\none each side", (5.2, zs + 0.9), (6.4, 26.0), fontsize=15, color=RED, ha="center", weight="bold", arrowprops=dict(arrowstyle="-|>", color=RED, lw=2))
             a.annotate("hole for\nthe key", (-11.3, zs - 0.5), (-10.6, 16.6), fontsize=13, color=INK, ha="center", arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.4))
-            a.annotate("1 mm thicker\nunderneath", (0, S.z_under(X) - 0.98), (0, 16.6), fontsize=13, color=INK, ha="center", arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.4))
+            a.annotate("1 to 1.5 mm thicker\nunderneath", (0, S.UNDER + 0.02), (0, 16.6), fontsize=13, color=INK, ha="center", arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.4))
         else:
             a.annotate("", (0, 27.6), (0, 24.2), arrowprops=dict(arrowstyle="-|>", color=RED, lw=5, mutation_scale=28))
             a.text(0.9, 26.0, "jumps out", fontsize=15, color=RED, weight="bold", va="center")

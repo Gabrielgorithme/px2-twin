@@ -227,17 +227,17 @@
    }
   },
   "mid_holes": {
-   "fe_key": "162f8d4145e697b9",
+   "fe_key": "e2c07f5511b82204",
    "converged": true,
-   "peak_MPa": 125.3,
+   "peak_MPa": 120.4,
    "at": [
-    -151.2,
-    3.57,
+    -151.18,
+    3.62,
     19.1
    ],
    "spots": {
     "web": {
-     "MPa": 560.3,
+     "MPa": 563.0,
      "at": [
       2.23,
       6.2,
@@ -245,62 +245,79 @@
      ]
     },
     "front pocket": {
-     "MPa": 37.6,
+     "MPa": 37.8,
      "at": [
-      -30.72,
+      -30.71,
       7.5,
-      19.1
+      19.11
      ]
     },
     "rear pocket": {
-     "MPa": 471.2,
+     "MPa": 367.8,
      "at": [
-      -168.68,
+      -168.69,
       4.1,
-      22.98
+      22.94
      ]
     },
     "slot's rear end": {
-     "MPa": 372.2,
+     "MPa": 367.1,
      "at": [
-      -180.09,
-      4.46,
-      19.05
+      -180.24,
+      4.23,
+      19.01
      ]
     },
     "rear screw hole": {
-     "MPa": 110.7,
+     "MPa": 118.8,
      "at": [
-      -149.92,
-      3.8,
-      20.2
+      -149.87,
+      7.21,
+      22.34
      ]
     },
     "front screw hole": {
-     "MPa": 91.9,
+     "MPa": 93.1,
      "at": [
-      -27.6,
-      7.34,
+      -27.59,
+      7.33,
       20.3
+     ]
+    },
+    "guide rear hole": {
+     "MPa": 120.4,
+     "at": [
+      -151.18,
+      3.62,
+      19.1
+     ]
+    },
+    "guide front hole": {
+     "MPa": 51.0,
+     "at": [
+      -26.77,
+      3.5,
+      23.0
      ]
     }
    },
+   "change_pct": -0.3601024123086476,
    "warnings": [
-    "peak_in blind spot on body 0: unmasked interior peak 560.3 MPa at (2.23, 6.20, 10.80) mm (dist clamp 6.10 mm, contact n/a) EXCEEDS peak_in 125.3 MPa \u2014 check peak_in selector bounds"
+    "peak_in blind spot on body 0: unmasked interior peak 563.0 MPa at (2.23, 6.20, 10.80) mm (dist clamp 6.10 mm, contact n/a) EXCEEDS peak_in 120.4 MPa \u2014 check peak_in selector bounds"
    ],
    "strip_down_um_per_100N": {
-    "-170": 153.27,
-    "-160": 419.57,
-    "-140": 1244.96,
-    "-120": 2108.42,
-    "-100": 2644.35,
-    "-80": 2597.3,
-    "-60": 2080.04,
-    "-45": 1498.36,
-    "-35": 1080.19,
-    "-25": 676.81,
-    "-18": 373.21,
-    "-12.5": 176.54
+    "-170": 153.16,
+    "-160": 419.35,
+    "-140": 1246.3,
+    "-120": 2108.03,
+    "-100": 2648.59,
+    "-80": 2604.02,
+    "-60": 2085.27,
+    "-45": 1505.78,
+    "-35": 1083.52,
+    "-25": 680.02,
+    "-18": 373.68,
+    "-12.5": 177.42
    }
   },
   "out_middle": {
@@ -533,95 +550,943 @@
     "peak_in blind spot on body 0: unmasked interior peak 211.6 MPa at (-12.10, 11.00, 18.91) mm (dist clamp 9.35 mm, contact n/a) EXCEEDS peak_in 76.7 MPa \u2014 check peak_in selector bounds"
    ]
   },
-  "guide_screw_rear": {
-   "fe_key": "6fa26878b39c0b9a",
-   "converged": true,
-   "peak_MPa": 2.3,
+  "mid_front_pocket": {
+   "fe_key": "287162e24fc7731c",
+   "converged": false,
+   "peak_MPa": 500.1,
    "at": [
-    -150.6,
-    1.26,
+    -37.27,
+    4.1,
+    22.98
+   ],
+   "spots": {
+    "web": {
+     "MPa": 651.6,
+     "at": [
+      2.23,
+      6.2,
+      10.8
+     ]
+    },
+    "front pocket": {
+     "MPa": 500.1,
+     "at": [
+      -37.27,
+      4.1,
+      22.98
+     ]
+    },
+    "rear pocket": {
+     "MPa": 143.1,
+     "at": [
+      -165.54,
+      4.1,
+      22.94
+     ]
+    },
+    "slot's rear end": {
+     "MPa": 148.2,
+     "at": [
+      -180.02,
+      4.03,
+      19.07
+     ]
+    },
+    "rear screw hole": {
+     "MPa": 43.5,
+     "at": [
+      -151.13,
+      3.5,
+      20.09
+     ]
+    },
+    "front screw hole": {
+     "MPa": 90.9,
+     "at": [
+      -28.75,
+      7.5,
+      22.55
+     ]
+    },
+    "guide rear hole": {
+     "MPa": 61.0,
+     "at": [
+      -151.65,
+      3.5,
+      19.1
+     ]
+    },
+    "guide front hole": {
+     "MPa": 92.7,
+     "at": [
+      -29.46,
+      3.5,
+      19.12
+     ]
+    }
+   },
+   "change_pct": 14.141219127911773,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 651.6 MPa at (2.23, 6.20, 10.80) mm (dist clamp 6.10 mm, contact n/a) EXCEEDS peak_in 500.1 MPa \u2014 check peak_in selector bounds"
+   ],
+   "strip_down_um_per_100N": {
+    "-170": 49.87,
+    "-160": 135.37,
+    "-140": 427.2,
+    "-120": 783.76,
+    "-100": 1114.52,
+    "-80": 1337.46,
+    "-60": 1360.07,
+    "-45": 1200.82,
+    "-35": 990.62,
+    "-25": 680.8,
+    "-18": 419.59,
+    "-12.5": 227.62
+   }
+  },
+  "mid_middle_rear_pocket": {
+   "fe_key": "c4cc75888829d642",
+   "converged": false,
+   "peak_MPa": 585.8,
+   "at": [
+    -168.7,
+    4.1,
+    22.98
+   ],
+   "spots": {
+    "web": {
+     "MPa": 565.8,
+     "at": [
+      2.23,
+      6.2,
+      10.8
+     ]
+    },
+    "front pocket": {
+     "MPa": 36.8,
+     "at": [
+      -38.92,
+      7.5,
+      23.0
+     ]
+    },
+    "rear pocket": {
+     "MPa": 585.8,
+     "at": [
+      -168.7,
+      4.1,
+      22.98
+     ]
+    },
+    "slot's rear end": {
+     "MPa": 367.9,
+     "at": [
+      -180.27,
+      4.85,
+      19.01
+     ]
+    },
+    "rear screw hole": {
+     "MPa": 55.7,
+     "at": [
+      -150.95,
+      3.5,
+      20.05
+     ]
+    },
+    "front screw hole": {
+     "MPa": 42.3,
+     "at": [
+      -26.65,
+      7.5,
+      19.75
+     ]
+    },
+    "guide rear hole": {
+     "MPa": 100.9,
+     "at": [
+      -151.78,
+      3.5,
+      19.1
+     ]
+    },
+    "guide front hole": {
+     "MPa": 35.2,
+     "at": [
+      -25.52,
+      3.5,
+      23.0
+     ]
+    }
+   },
+   "change_pct": 6.708073565727342,
+   "warnings": [],
+   "strip_down_um_per_100N": {
+    "-170": 160.25,
+    "-160": 418.34,
+    "-140": 1245.72,
+    "-120": 2110.95,
+    "-100": 2646.81,
+    "-80": 2601.6,
+    "-60": 2086.22,
+    "-45": 1501.04,
+    "-35": 1080.08,
+    "-25": 666.62,
+    "-18": 375.28,
+    "-12.5": 178.08
+   }
+  },
+  "mid_front_pocket_r": {
+   "fe_key": "e34a884a1312d400",
+   "converged": true,
+   "peak_MPa": 405.8,
+   "at": [
+    -37.11,
+    4.09,
+    22.9
+   ],
+   "spots": {
+    "web": {
+     "MPa": 672.6,
+     "at": [
+      2.23,
+      6.2,
+      10.8
+     ]
+    },
+    "front pocket": {
+     "MPa": 405.8,
+     "at": [
+      -37.11,
+      4.09,
+      22.9
+     ]
+    },
+    "rear pocket": {
+     "MPa": 116.5,
+     "at": [
+      -165.69,
+      4.1,
+      22.91
+     ]
+    },
+    "slot's rear end": {
+     "MPa": 148.9,
+     "at": [
+      -180.21,
+      3.87,
+      19.02
+     ]
+    },
+    "rear screw hole": {
+     "MPa": 44.1,
+     "at": [
+      -151.03,
+      3.5,
+      20.06
+     ]
+    },
+    "front screw hole": {
+     "MPa": 90.6,
+     "at": [
+      -28.75,
+      7.5,
+      22.55
+     ]
+    },
+    "guide rear hole": {
+     "MPa": 61.2,
+     "at": [
+      -151.65,
+      3.5,
+      19.1
+     ]
+    },
+    "guide front hole": {
+     "MPa": 92.5,
+     "at": [
+      -29.46,
+      3.5,
+      19.12
+     ]
+    }
+   },
+   "change_pct": 1.7781062896584607,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 672.6 MPa at (2.23, 6.20, 10.80) mm (dist clamp 6.37 mm, contact n/a) EXCEEDS peak_in 405.8 MPa \u2014 check peak_in selector bounds"
+   ],
+   "strip_down_um_per_100N": {
+    "-170": 48.95,
+    "-160": 136.37,
+    "-140": 428.69,
+    "-120": 786.15,
+    "-100": 1117.01,
+    "-80": 1343.33,
+    "-60": 1362.66,
+    "-45": 1199.97,
+    "-35": 992.3,
+    "-25": 681.74,
+    "-18": 420.22,
+    "-12.5": 227.9
+   }
+  },
+  "mid_middle_rear_pocket_r": {
+   "fe_key": "93c0f9a983f5aa29",
+   "converged": true,
+   "peak_MPa": 479.8,
+   "at": [
+    -168.54,
+    4.09,
+    22.92
+   ],
+   "spots": {
+    "web": {
+     "MPa": 562.9,
+     "at": [
+      2.23,
+      6.2,
+      10.8
+     ]
+    },
+    "front pocket": {
+     "MPa": 36.3,
+     "at": [
+      -38.92,
+      7.5,
+      23.0
+     ]
+    },
+    "rear pocket": {
+     "MPa": 479.8,
+     "at": [
+      -168.54,
+      4.09,
+      22.92
+     ]
+    },
+    "slot's rear end": {
+     "MPa": 367.4,
+     "at": [
+      -180.23,
+      4.05,
+      19.02
+     ]
+    },
+    "rear screw hole": {
+     "MPa": 53.7,
+     "at": [
+      -151.18,
+      3.5,
+      20.09
+     ]
+    },
+    "front screw hole": {
+     "MPa": 42.1,
+     "at": [
+      -26.65,
+      7.5,
+      19.75
+     ]
+    },
+    "guide rear hole": {
+     "MPa": 100.6,
+     "at": [
+      -151.78,
+      3.5,
+      19.1
+     ]
+    },
+    "guide front hole": {
+     "MPa": 35.4,
+     "at": [
+      -25.45,
+      3.5,
+      23.0
+     ]
+    }
+   },
+   "change_pct": 3.596381641521444,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 562.9 MPa at (2.23, 6.20, 10.80) mm (dist clamp 6.37 mm, contact n/a) EXCEEDS peak_in 479.8 MPa \u2014 check peak_in selector bounds"
+   ],
+   "strip_down_um_per_100N": {
+    "-170": 159.06,
+    "-160": 419.57,
+    "-140": 1249.34,
+    "-120": 2108.54,
+    "-100": 2642.93,
+    "-80": 2592.58,
+    "-60": 2075.36,
+    "-45": 1492.2,
+    "-35": 1077.3,
+    "-25": 661.83,
+    "-18": 371.41,
+    "-12.5": 176.05
+   }
+  },
+  "guide_rear_bend": {
+   "fe_key": "8d7cb010afcc9ac0",
+   "converged": true,
+   "peak_MPa": 141.0,
+   "at": [
+    -148.9,
+    3.29,
     23.41
    ],
    "spots": {
     "front pocket": {
      "MPa": 0.0,
      "at": [
-      -32.75,
-      3.4,
-      19.81
+      -38.27,
+      3.03,
+      21.07
      ]
     },
     "rear pocket": {
-     "MPa": 0.0,
+     "MPa": 42.7,
      "at": [
-      -162.18,
+      -162.01,
       3.4,
-      21.63
+      19.4
      ]
     },
     "rear screw hole": {
-     "MPa": 26.3,
+     "MPa": 134.2,
      "at": [
-      -149.06,
-      3.4,
-      20.73
+      -150.07,
+      3.06,
+      20.3
      ]
     },
     "front screw hole": {
-     "MPa": 0.3,
+     "MPa": 0.0,
      "at": [
-      -26.56,
+      -29.08,
       3.4,
-      20.83
+      21.84
+     ]
+    },
+    "guide rear hole": {
+     "MPa": 141.0,
+     "at": [
+      -148.9,
+      3.29,
+      23.41
+     ]
+    },
+    "guide front hole": {
+     "MPa": 0.0,
+     "at": [
+      -28.86,
+      1.48,
+      21.43
      ]
     }
    },
-   "warnings": []
+   "change_pct": -0.34264664373624615,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 239.1 MPa at (-127.59, -2.88, 23.46) mm (dist clamp 2.73 mm, contact n/a) EXCEEDS peak_in 141.0 MPa \u2014 check peak_in selector bounds"
+   ]
   },
-  "guide_screw_front": {
-   "fe_key": "81b481a0e5bb9dd8",
+  "guide_rear_down": {
+   "fe_key": "01a4b858e32e430c",
    "converged": true,
-   "peak_MPa": 2.2,
+   "peak_MPa": 26.0,
    "at": [
-    -27.35,
-    0.94,
-    23.68
+    -149.28,
+    -3.4,
+    22.11
    ],
    "spots": {
     "front pocket": {
-     "MPa": 1.7,
+     "MPa": 0.0,
      "at": [
-      -30.6,
+      -38.97,
+      3.01,
+      21.0
+     ]
+    },
+    "rear pocket": {
+     "MPa": 0.1,
+     "at": [
+      -162.12,
       3.4,
-      21.05
+      21.92
+     ]
+    },
+    "rear screw hole": {
+     "MPa": 25.7,
+     "at": [
+      -149.28,
+      3.4,
+      22.11
+     ]
+    },
+    "front screw hole": {
+     "MPa": 0.0,
+     "at": [
+      -29.08,
+      3.4,
+      21.84
+     ]
+    },
+    "guide rear hole": {
+     "MPa": 26.0,
+     "at": [
+      -149.28,
+      -3.4,
+      22.11
+     ]
+    },
+    "guide front hole": {
+     "MPa": 0.0,
+     "at": [
+      -28.94,
+      1.12,
+      21.39
+     ]
+    }
+   },
+   "change_pct": -0.004265062296165549,
+   "warnings": []
+  },
+  "guide_rear_up": {
+   "fe_key": "37044fb3491f099e",
+   "converged": true,
+   "peak_MPa": 39.5,
+   "at": [
+    -150.01,
+    -3.13,
+    19.4
+   ],
+   "spots": {
+    "front pocket": {
+     "MPa": 0.0,
+     "at": [
+      -38.94,
+      3.0,
+      21.36
+     ]
+    },
+    "rear pocket": {
+     "MPa": 0.1,
+     "at": [
+      -162.12,
+      3.4,
+      21.92
+     ]
+    },
+    "rear screw hole": {
+     "MPa": 36.7,
+     "at": [
+      -149.62,
+      3.4,
+      20.18
+     ]
+    },
+    "front screw hole": {
+     "MPa": 0.0,
+     "at": [
+      -29.08,
+      3.4,
+      21.84
+     ]
+    },
+    "guide rear hole": {
+     "MPa": 39.5,
+     "at": [
+      -150.01,
+      -3.13,
+      19.4
+     ]
+    },
+    "guide front hole": {
+     "MPa": 0.0,
+     "at": [
+      -28.97,
+      1.45,
+      21.18
+     ]
+    }
+   },
+   "change_pct": 0.7204890061144942,
+   "warnings": []
+  },
+  "mid_thread_rear": {
+   "fe_key": "a8a8199ca63f4253",
+   "converged": true,
+   "peak_MPa": 154.3,
+   "at": [
+    -150.07,
+    4.04,
+    22.35
+   ],
+   "spots": {
+    "web": {
+     "MPa": 144.3,
+     "at": [
+      2.23,
+      6.2,
+      10.8
+     ]
+    },
+    "front pocket": {
+     "MPa": 13.3,
+     "at": [
+      -34.09,
+      4.08,
+      22.94
+     ]
+    },
+    "rear pocket": {
+     "MPa": 240.7,
+     "at": [
+      -168.69,
+      4.1,
+      22.95
+     ]
+    },
+    "slot's rear end": {
+     "MPa": 261.6,
+     "at": [
+      -180.02,
+      4.76,
+      19.07
+     ]
+    },
+    "rear screw hole": {
+     "MPa": 154.3,
+     "at": [
+      -150.07,
+      4.04,
+      22.35
+     ]
+    },
+    "front screw hole": {
+     "MPa": 26.1,
+     "at": [
+      -27.66,
+      7.3,
+      20.16
+     ]
+    },
+    "guide rear hole": {
+     "MPa": 154.3,
+     "at": [
+      -150.13,
+      4.0,
+      22.34
+     ]
+    },
+    "guide front hole": {
+     "MPa": 14.2,
+     "at": [
+      -26.6,
+      3.5,
+      23.0
+     ]
+    }
+   },
+   "change_pct": -0.32146244644704103,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 261.6 MPa at (-180.02, 4.76, 19.07) mm (dist clamp 4.62 mm, contact n/a) EXCEEDS peak_in 154.3 MPa \u2014 check peak_in selector bounds"
+   ],
+   "strip_down_um_per_100N": {
+    "-170": -116.01,
+    "-160": -291.24,
+    "-140": -639.38,
+    "-120": -801.39,
+    "-100": -811.04,
+    "-80": -707.13,
+    "-60": -529.31,
+    "-45": -370.5,
+    "-35": -259.02,
+    "-25": -160.32,
+    "-18": -87.55,
+    "-12.5": -39.1
+   }
+  },
+  "mid_thread_front": {
+   "fe_key": "25233667b9dad80d",
+   "converged": true,
+   "peak_MPa": 283.7,
+   "at": [
+    -27.44,
+    7.28,
+    22.3
+   ],
+   "spots": {
+    "web": {
+     "MPa": 556.6,
+     "at": [
+      2.23,
+      6.2,
+      10.8
+     ]
+    },
+    "front pocket": {
+     "MPa": 219.7,
+     "at": [
+      -37.26,
+      4.1,
+      22.95
+     ]
+    },
+    "rear pocket": {
+     "MPa": 79.9,
+     "at": [
+      -166.16,
+      3.5,
+      20.14
+     ]
+    },
+    "slot's rear end": {
+     "MPa": 98.8,
+     "at": [
+      -180.01,
+      3.86,
+      19.07
+     ]
+    },
+    "rear screw hole": {
+     "MPa": 70.8,
+     "at": [
+      -149.83,
+      3.73,
+      20.36
+     ]
+    },
+    "front screw hole": {
+     "MPa": 283.7,
+     "at": [
+      -27.44,
+      7.28,
+      22.3
+     ]
+    },
+    "guide rear hole": {
+     "MPa": 70.8,
+     "at": [
+      -149.83,
+      3.73,
+      20.36
+     ]
+    },
+    "guide front hole": {
+     "MPa": 163.4,
+     "at": [
+      -27.5,
+      3.96,
+      22.3
+     ]
+    }
+   },
+   "change_pct": -0.09205040163468825,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 556.6 MPa at (2.23, 6.20, 10.80) mm (dist clamp 6.10 mm, contact n/a) EXCEEDS peak_in 283.7 MPa \u2014 check peak_in selector bounds"
+   ],
+   "strip_down_um_per_100N": {
+    "-170": -33.46,
+    "-160": -93.24,
+    "-140": -289.88,
+    "-120": -533.89,
+    "-100": -765.8,
+    "-80": -926.8,
+    "-60": -959.15,
+    "-45": -863.63,
+    "-35": -737.74,
+    "-25": -536.29,
+    "-18": -342.53,
+    "-12.5": -192.1
+   }
+  },
+  "guide_front_down": {
+   "fe_key": "12159d85fc9c0880",
+   "converged": true,
+   "peak_MPa": 22.7,
+   "at": [
+    -26.79,
+    -3.4,
+    22.08
+   ],
+   "spots": {
+    "front pocket": {
+     "MPa": 13.8,
+     "at": [
+      -35.51,
+      3.4,
+      23.5
      ]
     },
     "rear pocket": {
      "MPa": 0.0,
      "at": [
-      -162.1,
+      -162.08,
       3.4,
-      21.65
+      21.6
      ]
     },
     "rear screw hole": {
-     "MPa": 0.4,
+     "MPa": 0.0,
      "at": [
-      -150.94,
+      -148.44,
       3.4,
-      20.73
+      21.93
      ]
     },
     "front screw hole": {
-     "MPa": 30.2,
+     "MPa": 22.1,
      "at": [
-      -28.44,
+      -26.85,
       3.4,
-      20.83
+      22.13
+     ]
+    },
+    "guide rear hole": {
+     "MPa": 0.0,
+     "at": [
+      -148.08,
+      -0.01,
+      23.14
+     ]
+    },
+    "guide front hole": {
+     "MPa": 22.7,
+     "at": [
+      -26.79,
+      -3.4,
+      22.08
      ]
     }
    },
+   "change_pct": -0.1433975378980015,
    "warnings": []
+  },
+  "guide_front_up": {
+   "fe_key": "eff958506b2ae7a7",
+   "converged": true,
+   "peak_MPa": 41.8,
+   "at": [
+    -27.01,
+    -3.4,
+    20.29
+   ],
+   "spots": {
+    "front pocket": {
+     "MPa": 14.3,
+     "at": [
+      -35.51,
+      3.4,
+      23.5
+     ]
+    },
+    "rear pocket": {
+     "MPa": 0.0,
+     "at": [
+      -162.08,
+      3.4,
+      21.6
+     ]
+    },
+    "rear screw hole": {
+     "MPa": 0.0,
+     "at": [
+      -148.43,
+      3.4,
+      22.24
+     ]
+    },
+    "front screw hole": {
+     "MPa": 37.3,
+     "at": [
+      -27.16,
+      3.4,
+      20.14
+     ]
+    },
+    "guide rear hole": {
+     "MPa": 0.0,
+     "at": [
+      -148.63,
+      1.47,
+      21.36
+     ]
+    },
+    "guide front hole": {
+     "MPa": 41.8,
+     "at": [
+      -27.01,
+      -3.4,
+      20.29
+     ]
+    }
+   },
+   "change_pct": 1.625829392598827,
+   "warnings": []
+  },
+  "guide_front_bend": {
+   "fe_key": "80a168c0c142598f",
+   "converged": true,
+   "peak_MPa": 96.7,
+   "at": [
+    -27.38,
+    3.17,
+    20.26
+   ],
+   "spots": {
+    "front pocket": {
+     "MPa": 124.3,
+     "at": [
+      -38.91,
+      3.4,
+      19.4
+     ]
+    },
+    "rear pocket": {
+     "MPa": 0.0,
+     "at": [
+      -162.07,
+      3.4,
+      21.61
+     ]
+    },
+    "rear screw hole": {
+     "MPa": 0.0,
+     "at": [
+      -148.44,
+      3.4,
+      21.93
+     ]
+    },
+    "front screw hole": {
+     "MPa": 96.7,
+     "at": [
+      -27.38,
+      3.17,
+      20.26
+     ]
+    },
+    "guide rear hole": {
+     "MPa": 0.0,
+     "at": [
+      -148.53,
+      1.46,
+      21.16
+     ]
+    },
+    "guide front hole": {
+     "MPa": 96.7,
+     "at": [
+      -27.38,
+      3.17,
+      20.26
+     ]
+    }
+   },
+   "change_pct": 0.13524674953929905,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 269.2 MPa at (-37.80, 2.80, 23.66) mm (dist clamp 14.40 mm, contact n/a) EXCEEDS peak_in 96.7 MPa \u2014 check peak_in selector bounds"
+   ]
   }
  }
 }
