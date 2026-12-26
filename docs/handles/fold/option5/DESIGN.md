@@ -1,3 +1,5 @@
+> **Nearly finished (12-26, session 2).** One number is open: the key's stress on a finer mesh.
+
 # Option 5: your wood grip on two bones, folding on the swing links
 
 The grip, wood and two visible bones of option 2. They now fold on the catalogue's Swing links: the bones are the links' own handle plates. Push the thumb lever, swing, it clicks.
@@ -30,14 +32,14 @@ In the band the lock can hold at first and then let go. Rule: swing until it cli
 | Width | 28.8 mm | 27.5 mm |
 | Metal parts / set-ups | 8 / about 18 | 7 / 12 |
 | Mass with wood | 403 g | about option 2's 336 g (assumed) |
-| Highest stress in the knock | u LOCKU (key and bones at the lock) | u 0.75 (bar, neck), card |
+| Highest stress in the knock | u 0.75 (key; 0.85 on the coarser mesh, not converged) | u 0.75 (bar, neck), card |
 | Play up-down | 0.2 to 0.5 mm | none: a 6 degree wedge takes it up |
 | Play sideways | 0.16 to 0.32 mm | 0.25 to 0.5 mm |
 | Pulled before the click | band 2.75 to 6.0 mm down, 1.0 to 2.25 folded; cocking pushes it home at first | band 2.4 to 3.6 mm |
 | How it feels | thumb presses a lever down, 25 to 32 N over 13 mm; the grip swings in an arc clear of the bow | thumb pushes a small ledge forward, 30 to 43 N over 6.5 mm; plain hinge |
 | Beside the bow | links and pins on show, like the arm and risers | almost nothing on show |
 
-The Swing links hold the target, so the Thumb ledge version is not drawn. Its values are the card's (hand calc. and simulated there).
+The Swing links are at or under the target on both meshes, so the Thumb ledge version is not drawn. Its values are the card's (hand calc. and simulated there).
 
 ## The finish: your ball-mill passes
 | | Value |
@@ -57,18 +59,18 @@ Tried against yours, by judgement and geometry (no grip test):
 - Where the grooves start the wood is at least 1.4 mm thick, and it lies on the bone. No groove is over a moving part.
 
 ## Strength
-Knock 400 N at the grip end (assumed, once) = 55.4 N m; limit 460 MPa for 7075, target u 0.85. Cocking 23.6 N m, 25 000 times; limit 338 MPa. Each part at its worst of 72 directions. All held in the target.
+Knock 400 N at the grip end (assumed, once) = 55.4 N m; limit 460 MPa for 7075, target u 0.85. Cocking 23.6 N m, 25 000 times; limit 338 MPa. Each part at its worst of 72 directions. The key's number is still open, see below.
 
-| Part | Knock, first / finer mesh | Label |
+| Part | Knock, coarser / finer mesh | Label |
 |---|---|---|
-| Key, where the cam's inner edge bears, grip down | 346 / @KF MPa, **u @KU** | simulated, contact at the key |
-| Bones, slot under the key, grip down | 332 / @BF MPa, **u @BU** | simulated, contact at the key |
-| Cam of the long links, grip down | 280 / @LF MPa, u @LU | simulated, contact at the key |
+| Key, where the cam's inner edge bears, grip down | 393 / 346 MPa, **u 0.85 / 0.75** | simulated, contact at the key, **not converged** (12 % apart) |
+| Bones, slot under the key, grip down | 330 / 332 MPa, **u 0.72** | simulated, contact at the key, converged |
+| Cam of the long links, grip down | 260 / 280 MPa, u 0.61 | simulated, contact at the key, 7 % apart |
 | Bow piece, folded, pushed back (240 degrees) | 247 / 316 MPa, **u 0.69**, at the rim of the middle screw's seat | simulated, linear, **not converged**: the seat is held rigid in the solve, which overstates its rim |
 | Bow piece, folded, largest pull on the pins (35 degrees) | 306 / 291 MPa, u 0.67, one spot beside the pocket; 133 elsewhere | simulated, linear, converged |
 | Bow piece, grip down | 100 MPa, u 0.22 | simulated, one density, linear, foot 1.6 mm higher than now |
-| Bones and link at the pins, folded, largest pull on pin A | @AF | @AL |
-| Lock folded: bones / cam / key | @FF | @FL |
+| Bones and link at the pins, folded, largest pull on pin A | 165 / 117 MPa, u 0.36 / 0.25 | simulated, one density |
+| Lock folded: bones / cam / key | 130 / 166 / 116 MPa, u 0.28 / 0.36 / 0.25 | simulated, one density, on the shape of session 1 (sharper edges, 11 % more load) |
 | Pins | 220 MPa, u 0.20 of 1100 | simulated, one density, on the shape of session 1 (10 % more load) |
 | Short link beside its hole | 167 MPa, u 0.36 | hand calc., factor 2.5 |
 | Cocking, folded: bow piece's foot / beside the pocket | 169 / 115 MPa of 338, u 0.50 / 0.34 | hand calc.: the knock's solves scaled by the foot moment (23.9 / 44.8 N m) and pin force (1.20 / 3.21 kN) |
@@ -76,7 +78,7 @@ Knock 400 N at the grip end (assumed, once) = 55.4 N m; limit 460 MPa for 7075, 
 
 In cocking the folded grip sits on its seat: the key carries nothing.
 
-**What brought the lock down from u 1.38 to @TOP** (the key bent and pressed on sharp edges): cam and key 2 mm further from the pin (4.19 kN instead of 4.65), the key 9 mm high instead of 8, the bones' slot rounded R1 on its outer edge, the long links R0.8 on their inner edge. On the bow piece the top of the ears is 1.6 mm lower: a 0.4 mm lip beside the middle screw's seat is gone (it stood at 451 MPa).
+**What brought the lock down from u 1.38 to 0.75 (finer mesh; 0.85 on the coarser)** (the key bent and pressed on sharp edges): cam and key 2 mm further from the pin (4.19 kN instead of 4.65), the key 9 mm high instead of 8, the bones' slot rounded R1 on its outer edge, the long links R0.8 on their inner edge. On the bow piece the top of the ears is 1.6 mm lower: a 0.4 mm lip beside the middle screw's seat is gone (it stood at 451 MPa).
 
 In these lock solves pin B is not a body: the two holes are tied in the mean, as a round pin does. One finer-mesh spot of 280 MPa on the flat bow side of the bow piece is a seam of about 0.01 mm between two solids drawn flush; around it the stress is under 80 MPa.
 

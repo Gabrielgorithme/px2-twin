@@ -1,51 +1,51 @@
 # HANDLE-DESIGN-5: his picks in one handle, wood on two metal bones, folding on the swing links
 
-## Result (session 1, 2026-12-25)
-Status: continue. The design is drawn and its motion is clean, but the lock's contact edges are over the strength target; no card to Gabriel yet. Nothing in the CAD.
-- One design in `docs/handles/fold/option5/`: `DESIGN.md` (one page), solids from `bodies.py` (STEP, not committed yet), named sizes in `links.py` / `knurl.py`, picture `docs/cards/HANDLE-DESIGN-5_handle.png`.
-- Same grip and wood as option 2. The two bones are the links' handle plates. The card's layers are swapped (short link in the middle, long links outside), so the four one-sided stubs he asked about are gone: two plain dowels held on both sides.
-- Against the card: 28.8 mm wide everywhere (33 over screw heads), 8 metal parts and about 16 set-ups (11 / 20), band down 2.75 to 5.75 mm (same engine gives the card 2.25 to 7.75), 347 g without wood (390). Play stays (four pins).
-- **Not closed:** grip down, 400 N knock, real contact, one density: slot edge of the bones 551 MPa (u 1.20), cam 635 (u 1.38), key 422 (u 0.92), all where an edge presses because the key bends. Away from the edges u 0.78 or less. Folded the lock is at u 0.36 or less, the bow piece at u 0.78. Open: second meshes, the largest pull on pin A folded, cocking.
-- His ball-mill knurl is on the outer woods, two zones a side; drawn as his (sharp border) and fading out over the last 3 mm, which is the one proposed.
-- Auditor first: `fe.py` (loads and holds), `check.py` (45 poses), `loads.py`.
+## Result (session 2, 2026-12-26)
+Status: continue. One design, drawn as solids, moves freely, and is at or under u 0.85 in every solve; one number, the key's, is not converged. No card to Gabriel yet; nothing in the CAD.
+- Design page `docs/handles/fold/option5/DESIGN.md`; solids `option5_down.step`, `option5_folded.step`; named sizes `links.py` (`DIM`), `knurl.py` (`K`), listed in `dims.json`; picture `docs/cards/HANDLE-DESIGN-5_handle.png`.
+- Session 1's open point is closed: the lock's edges stood at u 1.38 (400 N knock, assumed). Lock 2 mm further out, key 9 mm high, contact edges rounded: now bones u 0.72 (converged), cam 0.61, **key 0.85 on the coarser mesh and 0.75 on the finer: 12 % apart, not converged** (simulated). A third, finer mesh hit its 50 min limit just before the end.
+- Bow piece folded u 0.69 after a thin lip beside the middle screw was removed (it stood at 451 MPa). That number is **not converged**: it sits on the rim of a rigidly held screw seat.
+- 28.8 mm wide everywhere, 8 metal parts, about 18 set-ups, 403 g (350 without wood; what goes away 343). Play stays, four pins.
+- Against the card it is not better in one thing: pulled 2.75 to 6.0 mm short of home (grip down) the lock can hold at first and then let go (card 3 to 5.6).
+- Thumb ledge is compared, not drawn: the Swing links are at or under the target.
+- Auditor first: `fe.py` (holds, loads; pin B is a mean tie in the lock solves), `check.py` (45 poses), `band.py`.
 
 ## Numbers
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
-| Bones, slot edge, down (`lock_down`) | 551 MPa | 460, target u 0.85 | **u 1.20, over** | simulated, one density | fe.json |
-| Cam of the long link, down | 635 MPa | same | **u 1.38, over** | simulated, one density | fe.json |
-| Key, down | 422 MPa | same | **u 0.92, over target** | simulated, one density | fe.json |
-| Bones beside the slot, down | 358 MPa | same | u 0.78 | simulated, one density | fe.json |
-| Bow piece, down (`bow_down`) | 97 MPa | same | u 0.21 | simulated, one density, slightly older foot | fe.json |
-| Lock folded: cam / bones / key (`lock_folded`) | 166 / 130 / 116 MPa | same | u 0.36 or less | simulated, one density | fe.json |
-| Bow piece, folded, pushed back (`bow_folded_back`) | 361 MPa | same | u 0.78 | simulated, one density | fe.json |
-| Bow piece, folded, 35 degrees (`bow_folded`) | 304 MPa | same | u 0.66 | simulated, one density | fe.json |
+| Key, down, coarser / finer mesh | 393 / 346 MPa | 460, target u 0.85 | **u 0.85 / 0.75** | simulated, not converged | fe.json |
+| Bones at the slot, down | 330 / 332 MPa | same | u 0.72 | simulated, converged | fe.json |
+| Cam of the long links, down | 260 / 280 MPa | same | u 0.61 | simulated, 7 % apart | fe.json |
+| Bow piece folded, pushed back | 247 / 316 MPa | same | u 0.69 | simulated, not converged | fe.json |
+| Bow piece folded, 35 degrees | 306 / 291 MPa | same | u 0.67 | simulated, converged | fe.json |
+| Bow piece, down | 100 MPa | same | u 0.22 | simulated, one density, foot 1.6 mm higher | fe.json |
+| Lock folded: cam / bones / key | 166 / 130 / 116 MPa | same | u 0.36 or less | simulated, one density, session 1's shape (11 % more load) | fe.json |
+| Pin A's holes, folded, 35 degrees | 165 MPa | same | u 0.36 | simulated, one density | fe.json |
+| Cocking, bow piece | 169 MPa | 338 | u 0.50 | hand calc., scaled | DESIGN.md |
 | Overlap over the motion, 45 poses, 3D | none above 0.5 mm3 but pins in their holes | 0 | - | geometry | numbers.json |
 | Folded handle to the arm's sweep | 17.1 mm | 2 | 15.1 | geometry | numbers.json |
-| Bone to bow during the swing | 2.2 mm | 0.5 | - | geometry | dims.json |
-| Mass with / without wood | 401 / 347 g | goes away 343, option 2 336 | - | simulated (volumes) | numbers.json |
-| Half-locked band down / folded | 2.75 to 5.75 / 1.0 to 3.25 mm | card 3 to 5.6 | - | simulated | DESIGN.md |
+| Half-locked band down / folded | 2.75 to 6.0 / 1.0 to 2.25 mm | card 3 to 5.6 | - | simulated, flat | numbers.json |
+| Mass with / without wood | 403 / 350 g | goes away 343 | - | simulated (volumes) | numbers.json |
 | Play at the grip end, 0.02 mm slack per pin | 0.4 to 0.5 up-down, 0.32 sideways | none set | - | hand calc. | DESIGN.md |
 | Thumb force | 25 to 32 N | about 30 | - | hand calc., springs assumed | DESIGN.md |
-| Pad against a dragged thumb | 5 against 17 N | - | 3x | hand calc., assumed drag | DESIGN.md |
 
 ## Decisions
 - 12-25 Decided: short link in the middle, two long links outside; alternative the card's layers; why: no stubs, no screw heads, both sides carry.
 - 12-25 Decided: key and rod in one 7075 part, crank and lever in one; why: three parts fewer.
 - 12-25 Decided: fold 159 degrees, the card's; why: 130 to 165 feels the same (HANDLE-ERGO) and the links are proven there.
-- 12-25 Decided: key corner R0.5, horn tip R0.6; alternatives R1.5 and R1.2; why: the half-locked band is 2 mm narrower.
+- 12-25 Decided: key corner R0.5; alternative R1.5; why: a narrower half-locked band (horn tip changed 12-26).
 - 12-25 Decided: top of the ears lowered 4.5 mm and rounded R3 into the plate; why: 349 MPa (u 0.76) in the sharp corner there.
 - 12-25 Decided: his knurl on the wood only, fading at the borders; alternatives sharp borders, passes along the curve, cross passes only; why: DESIGN.md, "The finish".
-- 12-25 Decided: Thumb ledge compared, not drawn; why: the grip is the same. **To be reopened** if the lock's edges can't be brought to 0.85 (spec step 5).
+- 12-25 Decided: Thumb ledge compared, not drawn; why: the grip is the same and the Swing links hold u 0.85 (12-26).
 - 12-25 Decided: key slot corners R3 and the bones' top raised 1.6 mm over it; why: 609 MPa in the thin strip, now 358.
 - 12-25 Decided: ears widened over the seat block as far as the bones leave room; why: a sharp notch at the end of the ears (416 MPa).
+- 12-26 Decided: cam and key 2 mm further from pin B, key 9 x 7.5 mm, slot's outer edge R1, long links' inner edge R0.8; alternative Thumb ledge; why: u 1.38 to 0.85 or less at the same width, and geometry comes first.
+- 12-26 Decided: horn tip R0.8 (was R0.6) and the long link's outline from exact lines and arcs; why: the rounded edges could not be made on the old outline. Cost: band 0.25 to 0.5 mm wider.
+- 12-26 Decided: top of the ears 1.6 mm lower; why: a 0.4 mm lip beside the middle screw's seat.
+- 12-26 Decided: GLB files stay in scratch (`bodies.py` writes them); why: 29 MB in a public repo for nothing the STEP lacks.
 
 ## Next steps
-Session 1 lost about 80 min to Winder's queue. A contact solve takes 10 to 17 min there, the linear bow piece 1 to 3 min.
-1. Lock edges (`links.py`, `bodies.py`). Try in this order: round R0.6 to 0.8 on the slot's outer edge, the cam's inner edge and the key's step (now a 0.5 mm set-back in `long_link`); cam and key 2 mm further out (`cam_out` 18.5 to 20.5: about 12 % less force); a key 9 to 10 mm high (bends less). Check the half-locked band again (`horn_tip_r`, `key_corner_r` govern it) and the motion (`links.py`, `check.py`).
-2. Solve: `fe.py lock_down` after the change, `arm_folded` (never solved right), `bow_down` (only an older foot); `--fine` for `lock_down`, `bow_folded_back`, `bow_folded` (u 0.6 or more). In the cache, folded lock solves with 50 mm of displacement had the link turned the wrong way (fixed): ignore them.
-3. Cocking and jammed lever against 338 MPa: scale from `loads.json` (A0 1.20 / 2.00 kN against 3.21).
-4. If 0.85 can't be held: draw the same grip with Thumb ledge (spec step 5).
-5. `bodies.py` (solids, 3 min), `check.py`, `knurl.py`, `knurl.py draw`, `picture.py --draw`; commit STEP and GLB (now only in `scratch/handle_fold/opt5/out/`, they change); update `DESIGN.md`; then the card for Gabriel: is this the handle to put in the CAD?
-
-The picture `docs/cards/HANDLE-DESIGN-5_handle.png` is ready and will look the same; not shown to him yet.
+1. `PYTHONPATH=. python docs/handles/fold/option5/fe.py lock_down --fine` (cached inputs; needs about 55 min on Winder, the time limit is now 90). Its declared time in `main()` (`short_lane(280, 4)`) is far too short for the lock solves: 13 min real, 55 for this one. Correct it, which puts them in the long lane. Compare with key `d5eae1cbb82b4e0f` (346 / 332 / 280 MPa).
+2. If the key ends above u 0.85: its peak is at the tip's corner (y 10.4), where the cam's round begins. Round the key's tip edge there or make the key 10 mm high; the bones have room (u 0.72). Nothing visible changes.
+3. While that runs: `fe.py bow_down lock_folded` on the last shape (4 and 13 min), to replace the two rows solved on older shapes.
+4. Update the rows in `DESIGN.md`, remove its first line, then park with the card. Picture `docs/cards/HANDLE-DESIGN-5_handle.png` is current: is this the handle to put in the CAD? A wooden mock-up first for the thumb's reach, the springs and the cam's back behind a large hand (85 mm2 into its zone, down).

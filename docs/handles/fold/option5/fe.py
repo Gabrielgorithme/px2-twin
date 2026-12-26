@@ -218,7 +218,7 @@ def main():
     f, fine, coarse = HERE / "fe.json", "--fine" in sys.argv, "--coarse" in sys.argv
     for n in [a for a in sys.argv[1:] if not a.startswith("--")] or CASES:
         try:
-            r = fe.solve(CASES[n](FINE if fine else COARSE if coarse else 1.0), timeout_s=3000.0)
+            r = fe.solve(CASES[n](FINE if fine else COARSE if coarse else 1.0), timeout_s=5400.0)
         except fe.FEError as err:
             print(n, "FAILED", str(err)[:1500], flush=True)
             continue
