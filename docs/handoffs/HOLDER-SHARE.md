@@ -3,11 +3,11 @@
 ## Result (session 2, 2026-12-26)
 Status: ready.
 **Pick `m8l`: holder `t1r2e`; the middle M4 becomes one stock Ø8 m6 hardened dowel, reamed through holder and riser together; the front and rear screw holes go from Ø4.1 to Ø4.3 with a 0.2 mm chamfer under the heads.** Friction 0.1 (worst, assumed); holder judged on 276 MPa.
-- Dry fire 3920 N, simulated: @DRY@. No strain in the holder. HOLDER-SLIP had 1.1-1.8 % strain when one screw touched first.
-- Shot 1608 N, simulated, one density: @SHOT@.
+- Dry fire 3920 N, simulated: worst 231 / 230 MPa, **u 0.84**, at the dowel hole's mouth (30 k / 40 k nodes, both equally coarse at that hole; with it refined, `m8` gave 212 / 210). Rear screw's rim 227 / 225, 0.82; front counterbore 220 / 219, 0.80. No strain in the holder. HOLDER-SLIP had 1.1-1.8 % strain when one screw touched first.
+- Shot 1608 N, simulated, one density: worst 209 MPa, **u 0.76**, the thin edge behind the rear screw (0.79 on 264 at 25 000 cycles, assumed); dowel hole 129 MPa.
 - Dowel hole's mouth in the riser: 387 MPa, u 0.84 on 460 on the light meshes; 276 MPa, u 0.60 on the 51 k one.
 - **Hole play:** the dowel has nothing to share. A screw must still not touch: in the Ø4.1 holes one that does reaches u 1.04 with 0.03 % strain. Seated on its lip while drilled, Ø4.3 leaves 0.10 mm typical, 0.03 mm worst (assumed shop errors); the holder moves 0.042 mm. In the very worst stack a shank touches for the last 0.01 mm (about 280 N by hand, not solved).
-- **Over 0.85, not judged:** the sharp rim of the first bonded thread in the riser, 510 MPa, at most 0.18 % strain. HOLDER-SLIP left the same model edge unjudged (0.4-0.5 % there).
+- **Over 0.85, not judged:** the sharp rim of the first bonded thread in the riser, 495 MPa here (u 1.08), at most 0.18 % strain on any dowel mesh. HOLDER-SLIP left the same model edge unjudged (0.4-0.5 % there).
 Auditor first: `docs/dryfire/holder_share/results.json` (`holder_scan`, `riser_scan`), then `model.py` (`KINDS`).
 
 ## Numbers
@@ -23,8 +23,8 @@ Simulated on assumed friction, preload and yield curves; dry fire unless said; h
 | + 0.3 mm chamfer under the heads (`m8c`, 30 k / 39 k) | 218 / 223, 0.79 / 0.81; rear rim 218 / 218 | 0 | 218 / 203 | 378 / 384 |
 | `m8c`, front screw already touching (30 k) | 287, 1.04, its hole at the joint | 0.03 % | 178 | 224 |
 | `m8c`, rear screw already touching (30 k) | 209, 0.76 | 0 | 185 | 330 |
-| **`m8l`: Ø4.3 holes, 0.2 mm chamfer (30 k / 40 k)** | @ROW@ |
-| `m8l`, shot 1608 N (30 k) | @SROW@ |
+| **`m8l`: Ø4.3 holes, 0.2 mm chamfer (30 k / 40 k)** | **231 / 230, 0.84**; rear rim 227 / 225, 0.82 | **0** | 231 / 230 (same mesh there) | 387 / 387 |
+| `m8l`, shot 1608 N (30 k) | 209, 0.76 | 0 | 129 | 155 |
 
 M4 12.9 in the dry fire (`m8l`): 0.42 front, 0.43 rear (8.8: 0.71, 0.74). Dowel 300 MPa. It carries 2720 N of the 3920.
 
