@@ -6,6 +6,9 @@ Cut-out: the riser within 3 mm of the screw's axis, n +4.0 (joint face) to 1.1 m
 - Edge of the cut-out (r 3 and the bottom): moves as in the full model (docs/dryfire/holder_cad and holder_ends.json solves), step by step.
 - Joint face: the holder's contact pressure of the same solve, with friction 0.1 along the limb while the load is on.
 - Screw: the full model's pull, side force and bending moment on the shank 1.5 mm above the joint, as forces.
+  Cases ending in _H (the ones that count): only the pull is a force. The shank runs up to the head and the end section gets the full model's travel and turn
+  seen from the same riser, so a thread that gives lets go of side force, as the real one does. _H3: the head travels 3 um further, more than the 2 um
+  or so the holder really adds once the screws let go (holder_ends.json: 4.6 um when they let go of everything, :free), so it bounds the side force.
 - Threads: ISO metric M4 x 0.7, tap drill 3.3; riser 6H mean pitch diameter 3.60, screw 6g 3.478 (mid-tolerance), so they touch on the
   pulled flanks only: real contact with friction. Rings, not a helix; the phase (where the first groove sits under the face) is a case.
   Groove bottom in the riser: a full round of radius rho (0.05 mm assumed: a tap's crest is about P/8 = 0.09 mm wide).
@@ -110,6 +113,8 @@ def section(q):
             h = fine if k < q["near"] else max(fine, q["far"])
             ball(AN - 2 * rho, y, h, 0.30, 1.3 * rho)
             ball(1.8, y + 0.2, q["flank"], 0.3, 0.15)
+            if k == 0 and q["edge"]:                                  # the screw's crest corner on the first flank
+                ball(RS_CREST, y + (AN - RS_CREST) * T30, q["edge"], 0.3, 0.05)
         f.setNumbers(f.add("Min", 99), "FieldsList", ids)
         f.setAsBackgroundMesh(99)
         for o, v in (("Mesh.MeshSizeExtendFromBoundary", 0), ("Mesh.MeshSizeFromPoints", 0), ("Mesh.MeshSizeFromCurvature", 0), ("Mesh.MeshSizeMax", 0.35), ("Mesh.MeshSizeMin", 0.004),
@@ -395,10 +400,10 @@ def write(q, path):
     return text, info, loads, [np.array(e) for e, b in zip(el2, body2) if b == 0]
 
 
-BASE = dict(iso=True, one_step=True, let_off=False, inc=0.2, near=3, far=0.05, flank=0.07, load="dry", preload=None, first=3.55, rho=0.05, csk=None, fine=0.03, tip=-0.5, sectors=10, mu=0.15, pull_only=False, head=False, slip=0.0)
+BASE = dict(iso=True, one_step=True, let_off=False, inc=0.2, near=3, far=0.05, flank=0.07, load="dry", preload=None, first=3.55, rho=0.05, csk=None, fine=0.03, tip=-0.5, sectors=10, mu=0.15, pull_only=False, head=False, slip=0.0, edge=None)
 CASES = {"dry": {}, "dry_fine": {"fine": 0.018, "sectors": 14}, "dry_low": {"first": 3.2}, "dry_thin": {"first": 3.8}, "dry_csk": {"csk": 2.2, "first": 3.35}, "dry_csk_low": {"csk": 2.2, "first": 3.0}}
 for _n, _q in list(CASES.items()):
-    for _p in ("3500", "4300", "2800", "1500"):
+    for _p in ("3500", "4300", "2800", "2600", "1500"):
         CASES[_n + _p] = {**_q, "preload": _p}                        # full-model solves at that screw preload (holder_ends.json)
 CASES.update({k + "_L": {**v, "near": 2, "far": 0.10, "flank": 0.12, "sectors": 6} for k, v in list(CASES.items())}     # light mesh: 18 k nodes instead of 46 k
              | {k + "_F": {**v, "near": 1, "fine": 0.018, "far": 0.10, "flank": 0.12, "sectors": 8, "inc": 0.15} for k, v in list(CASES.items()) if "fine" not in k})   # first groove finer
@@ -407,6 +412,8 @@ CASES.update({k + "_0": {**v, "mu": 0.0} for k, v in list(CASES.items())})      
 CASES.update({k + "_10": {**v, "mu": 0.10} for k, v in list(CASES.items()) if v.get("mu") is None})      # low end of BOW-PAPER's 0.10-0.14 for wet threadlocker
 CASES.update({k + "_x10": {**v, "tip": -2.5} for k, v in list(CASES.items())})             # M4 x 10 instead of M4 x 8
 CASES.update({k + "_H": {**v, "head": True} for k, v in list(CASES.items())} | {k + "_H3": {**v, "head": True, "slip": 3.0} for k, v in list(CASES.items())})   # side load by the head's travel, not a force; H3: 3 um more
+CASES.update({k + "_E": {**v, "edge": 0.015} for k, v in list(CASES.items()) if k.endswith("_H") and "_F" in k})     # crest corner finer too
+CASES.update({k + "_R35": {**v, "rho": 0.035, "fine": 0.012} for k, v in list(CASES.items()) if k.endswith("_H") and "_F" in k})      # a sharper tap
 CASES.update({k.replace("dry", "shot"): {**v, "load": "shot"} for k, v in list(CASES.items())})
 
 
