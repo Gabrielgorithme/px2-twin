@@ -2,15 +2,16 @@
 
     python -m docs.dryfire.holder_thread.thread <case> ...          -> thread.json      (cases: CASES below)
 
-Cut-out: the riser within 3 mm of the screw's axis, n +4.0 (joint face) to -1.6; half of it, cut on the plane of symmetry z = 0.
+Cut-out: the riser within 3 mm of the screw's axis, n +4.0 (joint face) to 1.1 mm under the screw's tip; half of it, cut on the plane of symmetry z = 0.
 - Edge of the cut-out (r 3 and the bottom): moves as in the full model (docs/dryfire/holder_cad and holder_ends.json solves), step by step.
 - Joint face: the holder's contact pressure of the same solve, with friction 0.1 along the limb while the load is on.
 - Screw: the full model's pull, side force and bending moment on the shank 1.5 mm above the joint, as forces.
 - Threads: ISO metric M4 x 0.7, tap drill 3.3; riser 6H mean pitch diameter 3.60, screw 6g 3.478 (mid-tolerance), so they touch on the
   pulled flanks only: real contact with friction. Rings, not a helix; the phase (where the first groove sits under the face) is a case.
   Groove bottom in the riser: a full round of radius rho (0.05 mm assumed: a tap's crest is about P/8 = 0.09 mm wide).
-- 7075: yield 460, kinematic hardening (so a repeated load is not flattered); screw elastic.
-- Steps: preload, load on, load off, load on. Load off (let_off): the full model's own let-off after a shot, where the slipped joint keeps some
+- 7075: yield 460, isotropic hardening; screw elastic. The first five solves (no "one_step" in thread.json) had kinematic hardening and four steps
+  instead of four times. The same here: the swing (under 220 MPa peak to peak) is far from yielding back (2 x 460).
+- Times: preload, load on, load off, load on. Load off (let_off): the full model's own let-off after a shot, where the slipped joint keeps some
   side force on the screw; without it (let_off False, or a dry fire) back to the preload state, the largest swing there can be.
 Frame as docs/dryfire/holder/model.py (x along the limb, y out of the riser edge). Forces printed for the WHOLE screw.
 Labels: thread sizes from ISO 965 tolerances, loads simulated, friction, rho and yield curve assumed, results simulated."""
@@ -32,7 +33,7 @@ from tools.fe.case import settings
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "thread.json"
-AX, FACE, BOT, RO, CUT, P = -54.5, 4.0, -1.6, 3.0, 5.5, 0.7
+AX, FACE, RO, CUT, P = -54.5, 4.0, 3.0, 5.5, 0.7
 T30 = np.tan(np.pi / 6)
 R2N, R2S, BORE, RS_CREST, RHO_S = 1.800, 1.739, 1.65, 1.95, 0.10
 AN, AS_ = R2N + P / 4 / T30, R2S + P / 4 / T30                      # radii where the flanks would meet
@@ -69,12 +70,13 @@ def section(q):
     """2-D meshes (8-node quads, 6-node triangles) of riser (0) and screw (1). Returns nodes (r, y), elements, body, groove centres."""
     import gmsh
     first, rho, csk, fine, tip = q["first"], q["rho"], q["csk"], q["fine"], q["tip"]
-    ys = [first - P * k for k in range(12) if first - P * k > -1.0]
+    ys = [first - P * k for k in range(12) if first - P * k > tip - 0.5]
+    bot = tip - 1.1
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
     try:
         g = gmsh.model.occ
-        ris = [(2, g.addRectangle(BORE, BOT, 0, RO - BORE, FACE - BOT))]
+        ris = [(2, g.addRectangle(BORE, bot, 0, RO - BORE, FACE - bot))]
         rin = BORE - 0.03
         tools = [groove_tool(gmsh, y, rho, rin) for y in ys]
         if csk:                                                       # 90 deg countersink of radius csk at the face
@@ -195,6 +197,17 @@ def full_steps(d, inp, n):
     return [dict(DISP=a, CONTACT=b) for a, b in zip(z["disp"], z["contact"])]
 
 
+def rigid(X, u):
+    """Best-fit travel along x, y and turn about z of a half model (nothing out of its plane of symmetry)."""
+    c = X.mean(0) * [1, 1, 0]
+    A = np.zeros((2 * len(X), 3))
+    A[0::2, 0] = 1
+    A[1::2, 1] = 1
+    A[0::2, 2], A[1::2, 2] = -(X[:, 1] - c[1]), X[:, 0] - c[0]
+    q = np.linalg.lstsq(A, u[:, :2].ravel(), rcond=None)[0]
+    return np.array([q[0], q[1], 0.0]), np.array([0.0, 0.0, q[2]]), c
+
+
 def interp(mesh, U, X):
     """Quadratic interpolation of the full model's riser displacement at points X."""
     T = mesh.tets[mesh.body == 1]
@@ -249,10 +262,14 @@ def write(q, path):
     cf = R.contact_forces(inp.with_suffix(".dat").read_text(errors="replace"))
     r2, y2 = X2[src, 0], X2[src, 1]
     used = {b: np.unique(np.concatenate([e for e, v in zip(E, B) if v == b])) for b in (0, 1)}
-    edge = np.array([n for n in used[0] if r2[n] > RO - 1e-5 or y2[n] < BOT + 1e-5])
+    edge = np.array([n for n in used[0] if r2[n] > RO - 1e-5 or y2[n] < q["tip"] - 1.1 + 1e-5])
     sym = np.array([n for n in range(len(X)) if abs(X[n, 2]) < 1e-6])
     n_step = 3 if q["let_off"] and q["load"] == "shot" and len(fr) > 2 else 2
     U = [interp(mesh, fr[k]["DISP"], X[edge]) for k in range(n_step)]
+    for k, u in enumerate(U):                                         # the cut-out's rigid travel is taken out (small strain: stresses the same), else the free
+        t, w, c0 = rigid(X[edge], u)                                  # screw is left behind in the first iteration and the contact diverges
+        print("  travel taken out, step", k, "mm", t.round(4), "turn (rad)", w.round(6), flush=True)
+        U[k] = u - t - np.cross(w, X[edge] - c0)
     # joint face: pressure of the full model, holder side of the contact
     from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator
     hold = np.unique(mesh.tets[mesh.body == 0])
@@ -314,42 +331,54 @@ def write(q, path):
                     L += [",".join(t[:11]) + ",", ",".join(t[11:])]
     if n_step:
         pl = "".join(f"{s},{e}\n" for s, e in M.AL7075["plastic"]).strip()
-        L += ["*MATERIAL, NAME=M0", "*ELASTIC", "71700,0.33", "*PLASTIC, HARDENING=KINEMATIC", pl, "*SOLID SECTION, ELSET=B0, MATERIAL=M0",
+        L += ["*MATERIAL, NAME=M0", "*ELASTIC", "71700,0.33", "*PLASTIC" + ("" if q["iso"] else ", HARDENING=KINEMATIC"), pl, "*SOLID SECTION, ELSET=B0, MATERIAL=M0",
               "*MATERIAL, NAME=M1", "*ELASTIC", "210000,0.3", "*SOLID SECTION, ELSET=B1, MATERIAL=M1"]
     for j, k in enumerate(pairs):
         for s, b in (("CS", 0), ("CM", 1)):
             L.append(f"*SURFACE, NAME={s}{j}, TYPE=ELEMENT")
             for e, i in flank[b][k]:
                 L.append(f"{e},S{i + 3}")                          # side faces: hex S3-S6, wedge S3-S5, over corner i, i+1 (same numbers after turning over)
-        L += [f"*SURFACE INTERACTION, NAME=SI{j}", "*SURFACE BEHAVIOR, PRESSURE-OVERCLOSURE=LINEAR", f"{K:g}", "*FRICTION", f"{q['mu']},{K / 10:g}",
+        L += [f"*SURFACE INTERACTION, NAME=SI{j}", "*SURFACE BEHAVIOR, PRESSURE-OVERCLOSURE=LINEAR", f"{K:g}", *(["*FRICTION", f"{q['mu']},{K / 10:g}"] if q["mu"] else []),
               f"*CONTACT PAIR, INTERACTION=SI{j}, TYPE=SURFACE TO SURFACE", f"CS{j},CM{j}"]
     held = set(edge.tolist())
     L += ["*NSET, NSET=NSYM"] + [str(n + 1) for n in sym if n not in held] + ["*NSET, NSET=NEDGE"] + [str(n + 1) for n in edge] + ["*BOUNDARY", "NSYM,3,3"]
     nz = np.nonzero(sum(np.abs(f) for f in F) > 0)
-    for k in (0, 1, n_step - 1 if n_step == 3 else 0, 1):
-        L += ["*STEP, INC=400", "*STATIC, SOLVER=PARDISO", q["inc"], "*BOUNDARY"]
-        for i, n in enumerate(edge):
-            for j in range(3):
-                L.append(f"{n + 1},{j + 1},{j + 1},{0.0 if j == 2 and abs(X[n, 2]) < 1e-6 else U[k][i, j]:.9g}")
-        L.append("*CLOAD")
-        L += [f"{n + 1},{j + 1},{F[k][n, j]:.9g}" for n, j in zip(*nz)]
-        L += ["*NODE FILE, FREQUENCY=1000", "U", "*EL FILE, FREQUENCY=1000", "S,PEEQ", "*NODE PRINT, NSET=NEDGE, TOTALS=ONLY, FREQUENCY=1000", "RF"]
-        for j in range(len(pairs)):
-            L += [f"*CONTACT PRINT, SLAVE=CS{j}, MASTER=CM{j}, FREQUENCY=1000", "CF"]
-        L.append("*END STEP")
+    seq = (0, 1, n_step - 1 if n_step == 3 else 0, 1)
+    # one step, time 0 to 4, every load and every held node with its own time curve: at a new *STEP CalculiX lays its contact points out again,
+    # and the disturbance often did not settle
+    amp, bc, cl = [], [], []
+    curve = lambda name, v: [f"*AMPLITUDE, NAME={name}", ",".join(f"{t},{x:.9g}" for t, x in zip((0, 1, 2, 3), (0.0, *v[:3]))), f"4,{v[3]:.9g}"]  # noqa: E731
+    for i, n in enumerate(edge):
+        for j in range(3):
+            if j == 2 and abs(X[n, 2]) < 1e-6:
+                bc.append(f"*BOUNDARY\n{n + 1},3,3,0")
+                continue
+            amp += curve(f"U{n + 1}_{j + 1}", [U[k][i, j] for k in seq])
+            bc.append(f"*BOUNDARY, AMPLITUDE=U{n + 1}_{j + 1}\n{n + 1},{j + 1},{j + 1},1")
+    for n, j in zip(*nz):
+        amp += curve(f"F{n + 1}_{j + 1}", [F[k][n, j] for k in seq])
+        cl.append(f"*CLOAD, AMPLITUDE=F{n + 1}_{j + 1}\n{n + 1},{j + 1},1")
+    L += amp + ["*TIME POINTS, NAME=TP", "1,2,3,4", "*STEP, INC=1000", "*STATIC, SOLVER=PARDISO", f"{q['inc']},4.0,1e-6,0.5"] + bc + cl
+    L += ["*NODE FILE, TIME POINTS=TP", "U", "*EL FILE, TIME POINTS=TP", "S,PEEQ"]
+    for j in range(len(pairs)):
+        L += [f"*CONTACT PRINT, SLAVE=CS{j}, MASTER=CM{j}, TIME POINTS=TP", "CF"]
+    L.append("*END STEP")
     text = "\n".join(L) + "\n"
     info = dict(X=X, r=r2, y=y2, ang=ang, X2=X2, src=src, riser=used[0], ys=np.array(ys), pairs=np.array(pairs))
     return text, info, loads, [np.array(e) for e, b in zip(el2, body2) if b == 0]
 
 
-BASE = dict(let_off=False, inc="0.2,1.0,1e-5,0.5", near=3, far=0.05, flank=0.07, load="dry", preload=None, first=3.55, rho=0.05, csk=None, fine=0.03, tip=-0.5, sectors=10, mu=0.15, pull_only=False)
+BASE = dict(iso=True, one_step=True, let_off=False, inc=0.2, near=3, far=0.05, flank=0.07, load="dry", preload=None, first=3.55, rho=0.05, csk=None, fine=0.03, tip=-0.5, sectors=10, mu=0.15, pull_only=False)
 CASES = {"dry": {}, "dry_fine": {"fine": 0.018, "sectors": 14}, "dry_low": {"first": 3.2}, "dry_csk": {"csk": 2.2, "first": 3.35}, "dry_csk_low": {"csk": 2.2, "first": 3.0}}
 for _n, _q in list(CASES.items()):
     for _p in ("3500", "4300", "2800", "1500"):
         CASES[_n + _p] = {**_q, "preload": _p}                        # full-model solves at that screw preload (holder_ends.json)
 CASES.update({k + "_L": {**v, "near": 2, "far": 0.10, "flank": 0.12, "sectors": 6} for k, v in list(CASES.items())}     # light mesh: 18 k nodes instead of 46 k
-             | {k + "_F": {**v, "near": 1, "fine": 0.018, "far": 0.10, "flank": 0.12, "sectors": 8, "inc": "0.15,1.0,1e-5,0.4"} for k, v in list(CASES.items()) if "fine" not in k})   # first groove finer
+             | {k + "_F": {**v, "near": 1, "fine": 0.018, "far": 0.10, "flank": 0.12, "sectors": 8, "inc": 0.15} for k, v in list(CASES.items()) if "fine" not in k})   # first groove finer
 CASES.update({k + "_A": {**v, "let_off": True} for k, v in list(CASES.items())})        # shots only: load off as the full model lets it off
+CASES.update({k + "_0": {**v, "mu": 0.0} for k, v in list(CASES.items())})             # no friction on the flanks: the screw rocks in its thread
+CASES.update({k + "_10": {**v, "mu": 0.10} for k, v in list(CASES.items()) if v.get("mu") is None})      # low end of BOW-PAPER's 0.10-0.14 for wet threadlocker
+CASES.update({k + "_x10": {**v, "tip": -2.5} for k, v in list(CASES.items())})             # M4 x 10 instead of M4 x 8
 CASES.update({k.replace("dry", "shot"): {**v, "load": "shot"} for k, v in list(CASES.items())})
 
 

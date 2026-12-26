@@ -6,23 +6,36 @@
   a solid section in bending: it only yields through at 1.5);
 - point: the peak at the groove bottom and the plastic strain there (a notch: it may pass yield, the strain says how much);
 - mouth: the riser's face and countersink, the place the glued model could not judge, outside the first groove's own peak;
-- fatigue: at every node, load off <-> load on (steps 3, 4), the worst plane: sqrt(largest pull x amplitude) against 239 MPa, which is the lock's
+- fatigue: at every node, load on -> off and off -> on again (times 2-3, 3-4), the worst plane: sqrt(largest pull x amplitude) against 239 MPa, which is the lock's
   338 MPa for a 0 -> max cycle written for any mean (Smith-Watson-Topper, 338 / sqrt 2). The largest pull is capped at 2/sqrt(3) x the yield curve, the most
   a free surface can hold: node values in the yielded skin are extrapolated from inside and overshoot (u_uncapped keeps them)."""
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import numpy as np
 
 from docs.dryfire.clamp_bore.cycle import steps as frd_steps
-from docs.dryfire.holder import run as R
 from tools.fe import ccx
 
 OUT = Path(__file__).resolve().parent / "thread.json"
 SY, SAR = 460.0, 338.0 / np.sqrt(2)
 NAMES = ("preload", "on", "off", "on again")
+
+
+def forces(text, n_pairs):
+    """{(time 1-4, thread ring): force} on the riser's flanks: the k-th print of each pair."""
+    out, seen, lines = {}, {}, text.splitlines()
+    for i, ln in enumerate(lines):
+        q = re.search(r"statistics for slave set CS(\d+)", ln)
+        if q:
+            j = int(q.group(1))
+            seen[j] = seen.get(j, 0) + 1
+            out[seen[j], j] = np.array([float(x) for x in next(x.split() for x in lines[i + 3:i + 7] if len(x.split()) == 6)])
+    assert all(seen[j] == 4 for j in range(n_pairs)), seen
+    return out
 
 
 def planes(n=400):
@@ -95,13 +108,13 @@ def roots(q, info, S):
 def record(name, q, d, inp, info, loads, el2):
     n = len(info["X"])
     S = frd_steps(inp.with_suffix(".frd"), n)
-    cf = R.contact_forces(inp.with_suffix(".dat").read_text(errors="replace"))
+    cf = forces(inp.with_suffix(".dat").read_text(errors="replace"), len(info["pairs"]))
     ris, r, y, ang, ys = info["riser"], info["r"], info["y"], info["ang"], info["ys"]
     rc = 2.1031 - 2 * q["rho"]
     zone = np.full(n, -1)
     for k, yy in enumerate(ys):
         zone[(np.hypot(r - rc, y - yy) < 1.6 * q["rho"]) & (r > 1.9)] = k
-    inner = ris[(r[ris] < 2.8) & (y[ris] > -1.3)]                      # away from the cut-out's edge
+    inner = ris[(r[ris] < 2.8) & (y[ris] > q["tip"] - 0.8)]                      # away from the cut-out's edge
     notch = np.min([np.hypot(r - rc, y - yy) for yy in ys], axis=0)
     mouth = inner[(y[inner] > ys[0]) & ((y[inner] > 3.9) | ((q["csk"] or 0) > 0) & (y[inner] > 4 - ((q["csk"] or 0) - r[inner]) - 1e-4)) & (notch[inner] > 3 * q["rho"])]
     where = lambda i: dict(r=round(float(r[i]), 3), y=round(float(y[i]), 3), deg=round(float(np.degrees(ang[i])), 1))  # noqa: E731
@@ -123,11 +136,14 @@ def record(name, q, d, inp, info, loads, el2):
         t["body"] = dict(MPa=float(vm[i]), u=float(vm[i] / SY), at=where(i))
         row["steps"][NAMES[k]] = t
     cap = 2 / np.sqrt(3) * (SY + 69.0 / 0.05 * np.maximum(pk(S[3])[inner], 0))
-    v, hi, am = swt(S[2]["STRESS"][inner], S[3]["STRESS"][inner], cap)
-    raw = swt(S[2]["STRESS"][inner], S[3]["STRESS"][inner], np.full(len(inner), np.inf))[0]
+    pairs = [(S[1], S[2]), (S[2], S[3])]                              # on -> off and off -> on again: friction makes them differ a little; the worse one counts
+    got = [swt(a["STRESS"][inner], b["STRESS"][inner], cap) for a, b in pairs]
+    raw = np.max([swt(a["STRESS"][inner], b["STRESS"][inner], np.full(len(inner), np.inf))[0] for a, b in pairs], axis=0)
+    w = np.argmax([g[0] for g in got], axis=0)
+    v, hi, am = (np.where(w == 0, got[0][c], got[1][c]) for c in range(3))
     crush = inner[pk(S[3])[inner] > 1e-4]
     row["fatigue"] = []
-    for nm, m in [(f"groove {g}", zone[inner] == g) for g in range(min(4, len(ys)))] + [("mouth", np.isin(inner, mouth)), ("anywhere", np.ones(len(inner), bool))]:
+    for nm, m in [(f"groove {g}", zone[inner] == g) for g in range(len(ys) - 1)] + [("mouth", np.isin(inner, mouth)), ("anywhere", np.ones(len(inner), bool))]:
         i = np.nonzero(m)[0][v[m].argmax()]
         row["fatigue"].append(dict(where=nm, u=float(v[i] / SAR), u_uncapped=float(raw[m].max() / SAR), max_MPa=float(hi[i]), amplitude_MPa=float(am[i]), at=where(inner[i]),
                                    new_strain_pct=100 * float((pk(S[3]) - pk(S[2]))[inner[m]].max())))
