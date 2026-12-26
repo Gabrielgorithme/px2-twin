@@ -4,7 +4,7 @@ The grip, wood and two visible bones of option 2. They now fold on the catalogue
 
 Picture: `docs/cards/HANDLE-DESIGN-5_handle.png`. Solids: `bodies.py` writes `option5_down.step`, `option5_folded.step`. Every size has a name in `links.py` (`DIM`) and `knurl.py` (`K`), listed in `dims.json`. Results: `numbers.json`, `loads.json`, `fe.json`. **Nothing is in the CAD.**
 
-**The one idea:** the layers of the card are swapped. The short link runs in the middle, the two long links outside. The short link's pins cross the long link when it swings, so on the card they had to be four stubs, each held on one side. Here they are two plain dowels right through, held on both sides, and the long links keep them in.
+**The one idea:** the layers of the card are swapped. The short link runs in the middle, the two long links outside. The short link's pins cross the long link when it swings, so on the card they had to be four stubs, each held on one side. Here they are two plain dowels right through, held on both sides and bonded in the short link.
 
 | Layer, mm from the middle | Part |
 |---|---|
@@ -17,7 +17,7 @@ Picture: `docs/cards/HANDLE-DESIGN-5_handle.png`. Solids: `bodies.py` writes `op
 |---|---|---|---|
 | Width at the links | 28.8 mm, 33 over screw heads | **28.8 mm everywhere** (grip 28.4 to 29.5) | No screw heads: pins B, B0 are bonded in the long links |
 | Metal parts / set-ups | 11 / about 20 | **8 / about 18** (option 2: 6 / 12) | Key and rod are one part, lever and crank too; one long link more |
-| Stubs 0.2 mm beside the long link | four stubs | **none** | Two 8x18 dowels held on both sides; the long links stop them from coming out |
+| Stubs 0.2 mm beside the long link | four stubs | **none** | Two 8x18 dowels held on both sides; bonded in the short link, see "What keeps the pins in" |
 | Play at the grip end, 0.01 / 0.02 mm slack per pin | 0.2 / 0.4 up-down, 0.13 / 0.26 sideways | 0.2 to 0.23 / 0.4 to 0.5, sideways 0.16 / 0.32 | Same up-down (four pins stay four pins); sideways a little worse, the pins' supports are 18.4 mm apart instead of 22.4 (hand calc.) |
 | Short-of-home band, grip down | 3 to 5.6 mm | **3.0 to 6.0** | Not better: the horn's tip is rounder (R0.8) so that its edges can be rounded, which the strength needs. Folded 1.0 to 2.25 (`band.py`, the catalogue's engine) |
 | Mass | 390 g without wood | **353 g without wood, 406 g with it** | What goes away weighs 343 g, option 2 336 g with wood: this one is about 70 g heavier |
@@ -91,6 +91,21 @@ In these lock solves pin B is not a body: the two holes are tied in the mean, as
 - **It is not opened by the hand:** the pad opens towards the butt. A hand sliding to the hinge (105 N) pushes it shut. A thumb dragged the other way gives about 5 N against 17 N of spring at the pad (hand calc., 10 N on the pad, friction 0.5).
 - Key wedge 4 degrees: friction holds it up to 9 degrees even greasy (0.08).
 
+## What keeps the pins in
+The long links don't: they cover pin A0 only up to 30 % of the swing, and folded they are 1.8 mm beside it. Of pin A they cover 1 of 50 mm2 when folded. So **A0 and A are bonded in the short link** and turn in the ears and bones; B and B0 are bonded in the long links and turn in the same two parts.
+
+- **Both ways, all the way:** the short link has 0.2 mm of room on each side, so a bonded pin can't move further than that. Its end then stands level with the ear at 9.2 mm; the long link's inner face comes no closer than 9.2. It can't catch, if the dowel is 18.0 mm or shorter.
+- **Why glue is enough:** nothing pulls a pin out but friction, when the ears or bones slide or turn on it under load. The most that friction can do, against the glue alone:
+
+| Glue used, u (friction 0.12 greased / 0.2 dry) | A0 | A | B0 | B |
+|---|---|---|---|---|
+| Cocking, 25 000 times (2.4 MPa) | 0.30 / 0.50 | 0.29 / 0.49 | 0.23 / 0.39 | 0.23 / 0.39 |
+| Lever jammed, once (3.25 MPa) | 0.37 / 0.61 | 0.37 / 0.61 | 0.28 / 0.47 | 0.28 / 0.47 |
+| Knock, worst of both positions, once (3.25 MPa) | 0.59 / 0.98 | 0.56 / 0.93 | 0.47 / 0.79 | 0.82 / **1.37** |
+
+Hand calc. (`check.py`, `pins`); friction and glue strengths are assumed: Loctite 641, 6.5 MPa or more on steel by its data sheet, 2.4 as derated for the trigger pins, half of 6.5 for once on 7075. The load also presses the pin in its link, and that grip is not counted. **Dry, pin B's glue could let go in a hard knock: grease the ears and bones.**
+- **Not checked:** the load bends the hole a little and can open the glue on its far side. That is why the pin ends are looked at: folded, both ends of A0 and A are in plain view.
+
 ## Making it
 | Part | 7075 | Set-ups |
 |---|---|---|
@@ -102,9 +117,11 @@ In these lock solves pin B is not a body: the two holes are tied in the mean, as
 | Thumb lever | 7.5 mm | 2 |
 | Core and two outer woods | maple | 2 each, the finish included |
 
-- **Bought, nothing shortened:** dowels 8x18 (2), 8x28 (2), 6x22 with M4 thread, 4x16; M4 screw; M6x20 (3), M5x20 (3); two springs 5 mm, 17 N seated and 25 N pressed (assumed, not chosen).
+- **Bought, nothing shortened** but the two short dowels if they measure over 18.0 mm (the standard allows about 0.5 more, assumed): grind one end. Dowels 8x18 (2), 8x28 (2), 6x22 with M4 thread, 4x16; M4 screw; M6x20 (3), M5x20 (3); two springs 5 mm, 17 N seated and 25 N pressed (assumed, not chosen).
 - Inside corners R1.1 or more in every metal outline (checked). Ream the holes of ears, bones and links in one stack: that is what sets the play.
-- Bond pins B and B0 in the long links. Bare 7075 slides on 7075 at the key and cam: **grease it**, or it tears. Wear is not simulated.
+- **Bond all four pins with Loctite 641** (on the trigger's list; comes apart cold with a punch): A0 and A in the short link first, B and B0 in the long links last. Degrease; glue in the link's holes only, none on the ears or bones; wipe the end that comes out; centre the pin, 0.2 mm under the face on both sides. Swing the parts now and then until it has set, so that no smear locks a joint. Then grease the ears and bones.
+- Test it before use: press each end of A0 and A with 40 kg (400 N, a third of the cocking pin force; over a bathroom scale). It must not move. Later, fold and look: a pin end level with or above the ear or bone means the glue has let go, bond it again.
+- Bare 7075 slides on 7075 at the key and cam: **grease it**, or it tears. Wear is not simulated.
 
 ## Still open
 - Springs, thumb reach and the cam behind the hand: a wooden mock-up first.

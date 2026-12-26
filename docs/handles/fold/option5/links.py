@@ -1,7 +1,8 @@
 """HANDLE-DESIGN-5, side views: the wooden grip and two bones of option 2, folding on the catalogue's "Swing links" (card move_swing-links).
 
 What changed against the card: the layers are swapped. The SHORT link runs in the middle and the two LONG links outside. The pins of the short link
-(A0, A) cross the long link in the side view, so on the card they had to be four stubs; here they are plain through pins that end under the long links.
+(A0, A) cross the long link in the side view, so on the card they had to be four stubs; here they are plain through pins, bonded in the short link.
+The long links do not keep them in: from 30 % of the way on they leave A0 free, and folded both (check.py, pins).
 
 Frame B, mm, everything drawn with the handle DOWN. |y|: 0 to 4 short link, key rod, wooden core | 4.2 to 9.2 ears and bones | 9.4 to 14.4 long links, lever.
 Run: C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/option5/links.py   -> dims.json with the side-view checks

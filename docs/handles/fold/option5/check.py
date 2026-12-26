@@ -1,9 +1,10 @@
-"""HANDLE-DESIGN-5: overlaps of the finished 3D bodies over the whole motion, inside corners against the cutter, hand and pinch room -> numbers.json, "checks".
+"""HANDLE-DESIGN-5: overlaps of the finished 3D bodies over the whole motion, inside corners against the cutter, hand and pinch room, what holds the pins in -> numbers.json, "checks".
 
 Motion: 0 down .. 1 folded in 41 poses, the key held out as far as the cam pushes it (plus the thumb pulling it right out, both ends).
 Run after bodies.py: C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/option5/check.py
 """
 import json
+import math
 
 import numpy as np
 import trimesh
@@ -12,6 +13,7 @@ from shapely.ops import unary_union
 
 import bodies as S
 import links as L
+import loads as Q
 from links import D, HERE, I, O2
 
 TOL = 0.5
@@ -81,9 +83,38 @@ def hand():
     return o
 
 
+GLUE = {"repeated": 2.4, "once": 3.25}                              # MPa, assumed: Loctite 641, 6.5 on steel (data sheet, at least); as derated for the trigger pins; half, for 7075
+MU = {"greased": 0.12, "dry": 0.2}                                 # assumed
+
+
+def pins():
+    """What keeps the four dowels in. A0 and A: how much of each end the long links cover on the way (4 mm radius, 50.3 mm2 is all of it), so whether they can
+    be the stop. Then the glue: under a load F the ears or bones can push or turn a pin with MU x F at most, whichever the direction; the glue alone takes it.
+    The same F presses the pin in its link, whose own grip is not counted."""
+    o, rows, end = {}, [], D["pin_short_len"] / 2
+    for s in np.linspace(0, 1, 21):
+        ll = L.long_at(L.long_link(), s)
+        rows.append([round(float(s), 2)] + [v for p in (L.A0, L.pt_on_bow(L.A, s)) for v in (round(L.circ(p, 4).intersection(ll).area, 1), round(L.circ(p, 4).distance(ll), 1))])
+    o["way_A0_covered_mm2_gap_mm_A_covered_gap"] = rows
+    o["covered_least_mm2"] = {"A0": min(r[1] for r in rows), "A": min(r[3] for r in rows)}
+    side = D["plate_in"] - D["short_half"]                         # a pin glued in the short link moves sideways with it, no further
+    o["glued_pin_end_at_most_mm"] = round(end + side, 2)
+    o["long_link_inner_face_at_least_mm"] = round(D["long_in"] - (D["long_in"] - D["plate_out"]), 2)
+    T, nn = Q.table(), lambda v: float(np.linalg.norm(v))
+    # B: the key's force and the one from B0, added as if in line (upper bound)
+    F = {"A0": lambda r: nn(r["A0"]), "A": lambda r: nn(r["A"]), "B0": lambda r: nn(r["FB0"]), "B": lambda r: nn(r["FB0"]) + abs(r["key"])}
+    wide = {"A0": 2 * D["short_half"], "A": 2 * D["short_half"], "B0": 2 * (D["long_out"] - D["long_in"]), "B": 2 * (D["long_out"] - D["long_in"])}
+    o["glue_MPa"], o["friction"], o["glue_u"] = GLUE, MU, {}
+    for g, k in (("cocking", "repeated"), ("jammed", "once"), ("knock down", "once"), ("knock folded", "once")):
+        for n, f in F.items():
+            N = max(f(r) for c, r in T.items() if c.startswith(g))
+            o["glue_u"][f"{g}, {n}"] = {"pin_N": round(N), **{m: round(mu * N / (math.pi * D["pin_d"] * wide[n] * GLUE[k]), 2) for m, mu in MU.items()}}
+    return o
+
+
 if __name__ == "__main__":
     f = HERE / "numbers.json"
-    c = {"overlaps_over_mm3": TOL, "parts_that_stay_together_down": clashes(0, 0, True), "overlaps_worst_mm3_at_way_at_pull": motion(), "cutter_r1_1_misses_mm2": corners(), "hand": hand(),
+    c = {"overlaps_over_mm3": TOL, "parts_that_stay_together_down": clashes(0, 0, True), "overlaps_worst_mm3_at_way_at_pull": motion(), "cutter_r1_1_misses_mm2": corners(), "hand": hand(), "pins_held_in": pins(),
          "width_mm": {n: round(float(np.ptp(m.bounds[:, 1])), 2) for n, m in B.items()}}
     d = json.loads(f.read_text(encoding="utf-8"))
     d["checks"] = c
