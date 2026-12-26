@@ -136,7 +136,7 @@ def half_case(n, z=1.0):
     lo, hi = sorted((s * 10.4, s * 23.6))
     rear = {**fe.box([-330, lo, 17.5], [-280, hi, 23.1], centroid=True), "normal": v3(fn)}
     f = SOL / f"fe_body_{n}.brep"
-    return dict(name=f"gripa_half_{n}", geometry={"brep": str(f)}, material="7075-T6", fix=[fe.fix(fe.cyl(v3(q), [0, 1, 0], 1.65 if n == "left" else 3.75, tol=0.08), "xyz") for q in M4]      # left the threads, right the heads' seats,
+    return dict(name=f"gripa_half_{n}", geometry={"brep": str(f)}, material="7075-T6", fix=[fe.fix(fe.cyl(v3(q), [0, 1, 0], 1.65 if n == "left" else 3.75, tol=0.08), "xyz") for q in M4],      # left the threads, right the heads' seats
                 loads=[fe.force(fe.cyl(v3(c0, s * 15.0), v3(fn), 2.6, tol=0.08), pull.tolist()), fe.force(rear, press.tolist())], h=2.4 * z, curvature=10, high_order_optimize=0, straighten_bad=True, converge=False,
                 refine=[{"at": [-291.0, s * 15.0, 8.0], "r": 5.0, "h": 0.9 * z}, {"at": [-279.3, s * 13.0, 13.0], "r": 4.0, "h": 0.9 * z}, {"at": [-304.9, s * 13.0, 0.0], "r": 4.0, "h": 0.9 * z}])
 
@@ -202,7 +202,7 @@ def main():
         if heavy:                                                  # the linear ones: the queue's own guess from the size of the job is good
             F.declare(3300.0 if fine else 1500.0, 9.0 if fine else 6.5)
         try:
-            c = CASES[n](FINE if fine else 1.0)
+            c = CASES[n](FINE if fine else 1.0) | {"high_order_optimize": 0, "straighten_bad": True}      # gmsh's own optimiser ends the process on some of these solids
             if "--mesh" in sys.argv:
                 from tools.fe import mesh
                 from tools.fe.case import normalise
