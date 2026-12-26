@@ -1,5 +1,5 @@
 """MOUNT-TAKEUP: the cable's length on the pins, from his CAD's cam and knob places (docs/cad/MOUNT-TAKEUP/cad_places.json, read in PX2) with
-CAD-A3's string_paths.py (sized cords), and what the Tensioner's slot can take up. Prints the numbers BUILD_STRINGS.md sections 1, 2, 4 and 6 use.
+CAD-A3's string_paths.py (sized cords). What the knob's size takes up: knob_size.py. Prints the numbers BUILD_STRINGS.md sections 1, 2, 4 and 6 use.
 
     python -m docs.strings.cable_length       -> docs/strings/cable_length.json"""
 from __future__ import annotations
@@ -54,11 +54,6 @@ def main():
     twist = (math.pi * 3 * 1.1215) ** 2 / t2t
     turn = 2 * (t2t + twist) + eye + loop(12.0, SP.R_H1)
     out["winding"] = dict(throat_to_throat=round(t2t, 2), twist_3=round(twist, 2), per_turn=round(2 * twist / 3, 2), turn=round(turn, 1), posts=round((turn - 2 * math.pi * (6 + 1.585 / 2)) / 2, 1), cord_m=round(7 * turn / 1000, 2))
-    slot = cad["slot"]
-    a = {c: math.radians(out[f"{c} +y"]["pull_deg"] - slot["angle_deg"]) for c in ("Load", "Preload")}
-    out["take-up per mm of slot"] = {c: round(math.cos(v), 3) for c, v in a.items()}
-    f = min(out["take-up per mm of slot"].values())
-    out["slot"] = dict(slot, back_mm=slot["length"] - slot["knob_place"], takes_up=round(f * (slot["length"] - slot["knob_place"]), 2), gives_back=round(f * slot["knob_place"], 2))
     (Path(__file__).with_suffix(".json")).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(out, indent=1))
 

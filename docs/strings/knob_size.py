@@ -1,4 +1,4 @@
-"""MOUNT-TAKEUP, proposal: a plain hole and a knob sized to the cable. Which groove floor suits which cable, and what a wrong size costs.
+"""MOUNT-TAKEUP: a plain hole and a knob sized to the cable. Which groove floor suits which cable, and what a wrong size costs.
 
 The eye's cord length does not change when it goes on a larger knob, so its throat comes nearer to the knob's axis: that is the take-up.
 The way from the knob's axis to the cam is the same for every knob, so cam timing and limb strain only see the misfit left by the size's step.

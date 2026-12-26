@@ -1,0 +1,126 @@
+{
+ "Load": {
+  "parts": 263,
+  "largest_rest_mm": 1e-05,
+  "largest_rest_rotation": 0.1735339,
+  "knob_group": {
+   "A. Handles-1/M8x12 Shoulder-1": [
+    0.00942,
+    0.0
+   ],
+   "A. Handles-1/CableKnob-1": [
+    0.00943,
+    0.0
+   ],
+   "A. Handles-1/M8 Nut-1": [
+    0.00942,
+    0.0
+   ],
+   "A. Handles-1/M8 Washer-1": [
+    0.00943,
+    0.0
+   ],
+   "A. Handles-1/M8x12 Shoulder-2": [
+    0.00942,
+    0.0
+   ],
+   "A. Handles-1/M8 Nut-2": [
+    0.00942,
+    0.0
+   ],
+   "A. Handles-1/M8 Washer-2": [
+    0.00942,
+    0.0
+   ],
+   "A. Handles-1/CableKnob-2": [
+    0.00943,
+    0.0
+   ]
+  },
+  "rest_over_0001": {},
+  "rolling_needles": {
+   "count": 9,
+   "largest_mm": 2.01848,
+   "largest_radius_change_mm": 1e-05
+  }
+ },
+ "Preload": {
+  "parts": 263,
+  "largest_rest_mm": 1e-05,
+  "largest_rest_rotation": 0.0,
+  "knob_group": {
+   "A. Handles-1/M8x12 Shoulder-2": [
+    0.00943,
+    0.0
+   ],
+   "A. Handles-1/M8 Nut-2": [
+    0.00943,
+    0.0
+   ],
+   "A. Handles-1/M8 Washer-2": [
+    0.00943,
+    0.0
+   ],
+   "A. Handles-1/CableKnob-2": [
+    0.00943,
+    0.0
+   ],
+   "A. Handles-1/CableKnob-1": [
+    0.00943,
+    0.0
+   ],
+   "A. Handles-1/M8 Nut-1": [
+    0.00943,
+    0.0
+   ],
+   "A. Handles-1/M8 Washer-1": [
+    0.00943,
+    0.0
+   ],
+   "A. Handles-1/M8x12 Shoulder-1": [
+    0.00943,
+    0.0
+   ]
+  },
+  "rest_over_0001": {},
+  "rolling_needles": {
+   "count": 9,
+   "largest_mm": 0.0,
+   "largest_radius_change_mm": 0.0
+  }
+ },
+ "knob_group_as_opened_no_rebuild": {
+  "A. Handles-1/M8x12 Shoulder-2": [
+   2e-05,
+   0.0
+  ],
+  "A. Handles-1/M8 Nut-2": [
+   2e-05,
+   0.0
+  ],
+  "A. Handles-1/M8 Washer-2": [
+   2e-05,
+   0.0
+  ],
+  "A. Handles-1/CableKnob-2": [
+   2e-05,
+   0.0
+  ],
+  "A. Handles-1/CableKnob-1": [
+   2e-05,
+   0.0
+  ],
+  "A. Handles-1/M8 Nut-1": [
+   2e-05,
+   0.0
+  ],
+  "A. Handles-1/M8 Washer-1": [
+   2e-05,
+   0.0
+  ],
+  "A. Handles-1/M8x12 Shoulder-1": [
+   2e-05,
+   0.0
+  ]
+ }
+}

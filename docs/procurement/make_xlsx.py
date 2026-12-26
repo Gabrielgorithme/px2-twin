@@ -101,7 +101,7 @@ def build(out):
         if not r["in_totals"].startswith("yes"):
             ws.append([r["order_group"], r["id"] + " " + r["part"], r["in_totals"], "", "", "", r["price_eur_ttc"]])
     maybe = round(sum(price(s["maybe_price_eur_ttc"]) or 0 for s in screws if s["maybe_if_not_in_kit"] == "yes"), 2)
-    ws.append(["maybe", "Screws you may not have (check your kits first)", "K01, K02, K14, K16, K17", maybe, "", "",
+    ws.append(["maybe", "Screws you may not have (check your kits first)", "K01, K02, K14, K16, K17 (K23: no price)", maybe, "", "",
                "not in the totals"])
     sheet(wb, "Parts", ["Order / shop", "Line id", "Part", "Purpose", "Quantity", "Price EUR (TTC)", "Link",
                         "Spec to buy", "Pack", "In totals?", "What changed (second pass)", "Notes / substitution"],

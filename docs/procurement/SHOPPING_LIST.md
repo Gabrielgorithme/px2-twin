@@ -15,6 +15,14 @@ plate: line P35 under "Already on hand"), release block (7075, milled), eccentri
 strings, TPU cushions, the limb-clamp spacers (now black POM from your scrap, P31). Parts you already have are listed
 under "Already on hand" (no cost).
 
+## What changed for the cable knobs (MOUNT-TAKEUP, 12-26)
+
+The stronger cable mount in the CAD takes a thicker screw, and since Gabriel's "Yes, round hole" (12-26) the knob sits in a plain hole. Nothing ordered.
+- **K17 is now a stock shoulder screw, Ø10 x 12 with M8 thread, 12.9**, 2 needed, instead of the M6 x 20 countersunk. Seen at
+  [RS France](https://fr.rs-online.com/web/p/vis-epaulees/1247267), 38.11 € for 10 (search result read 12-26, page not opened, shipping not read), so not in the totals.
+- **New K23: M8 nut and large hard washer Ø24 x 2 (300 HV)**, 2 of each. No French offer that states 300 HV was found; no price.
+- The M6 x 20 countersunk screws and their two nuts and washers are no longer needed.
+
 ## What changed for the rear limb holders (HOLDER-CAD, 12-26)
 
 Gabriel 12-26: "Yes, the pin". Nothing ordered.
@@ -222,7 +230,7 @@ cheapest basket that states hardness and m6 is 91.05 €, against 77.25 € (see
 | G | Scholz Mechanik (Germany) | cam axles: one ASP23 punch Ø6.00 x 100, No. 63814 (P17, AXLE-BEND) | **22.55 €** + shipping not shown |
 | E | norelem.fr (France) | sear roller: DIN 179 A 4 x 7 x 8 drill bush (P36, 2) | **needed, not counted**: price not read (the DIN 179 page shows from 3.49 €) |
 | not read | safety bolt stock | tube Ø4 x 1 E235+C (P28, shop to pick) and M2.5 threaded rod, 8.8 only (P29, eBay lead) | prices not read, not counted |
-| out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 61.57 € if your kits lack them |
+| out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 83.89 € if your kits lack them |
 
 All orders: 94.22 + 66.76 + 26.26 + 22.55 = **209.79 €** (shipping on C assumed, on F and G not read; was 187.24 € before AXLE-BEND, 185.98 € before HW-LIST6, 130.80 € before HW-LIST5), plus order D (the Koyo cam bearings on quote), order E (the sear roller bush P36, not read) and the safety bolt stock P28, P29 (not read).
 
@@ -242,7 +250,7 @@ Tools (separate list, `TOOLS_LIST.md`): 132.55 € for all seven, 54.09 € for 
 | S9 | P36 sear roller (SEAR-BUSH; replaces the old S9, the needle grinding) | A stock DIN 179 A 4 x 7 x 8 drill bush cut to 6.0 ± 0.1: hold it in a vice with a wet rag, cut it with a thin (0.8-1 mm) cut-off wheel about 6.1 from one end, square the cut face on a diamond plate until the calipers read 5.9-6.1 over the whole face, break both outer edges (about 0.3). The OD and the bore are not touched. The P23 needles (Ø1 x 5.8) are used as bought | Garage work as DESIGN_LOCK's hobby-hardware rule allows (cut-off wheel, diamond plate, ±0.1, one part). Uncut, the 8.0 bush is wider than the 7.0 release block: its contact would end on the block's edges and the trigger halves would need a relief (SEAR-BUSH layout L1). Cut to 6.0 it sits between the sear cheeks (7.0 apart) with an M2 washer each side, end play 0.15-0.65, and loads the block like today's roller | the sear's cheeks carry the axle, the centre plate's fork goes, lobe trim extended (SEAR-BUSH) |
 | S8 | P11, P18, P20, P21, P22 dowels | 1.4034 stainless, hardened and ground, ISO 8734 (type C, 460-560 HV) instead of steel type A | ISO 8734 type C is about Rm 1500-1800 MPa, above the 1300 MPa the lock and TWIN-12 use (3x27 crank pin 581 MPa = 0.45 of 1300). Second pass: P12 and P15 are now hardened steel DIN 6325, cut from the P14 stock | none |
 | S10 | C01 retaining compound | **Loctite 641** (10 ml, medium strength, removable) instead of 648 / 638 (TRIG-REVIEW-CHK) | the bond carries no load (metal does, DESIGN_LOCK 3); it stops pins turning and walking: 641 derated to 2.4 MPa gives about 0.27 N·m and 180 N per pin against 0.30 N·m of friction at 600 N (a pin that turns only wears its hole) and grams of axial load. 648/638 need about 250 °C to release, bad for 7075-T6, and would lock the release block in | none |
-| S11 | C02 threadlocker | generic medium (blue) threadlocker, INBUS 20 g, instead of Loctite 243 | same class as 243; it locks the BoltHold set screw, the eccentric bushes and the CableKnob M6 screws, whose 5.4-6.0 N·m assumes K 0.16-0.20 with a medium threadlocker wet (BOW-PAPER) | none |
+| S11 | C02 threadlocker | generic medium (blue) threadlocker, INBUS 20 g, instead of Loctite 243 | same class as 243; it locks the BoltHold set screw, the eccentric bushes and the CableKnob M6 screws, now M8 at 10 N·m, thread dry or with a drop of it (MOUNT-TAKEUP; was M6) | none |
 
 **S1 acceptance (P01, do this before fitting the spring): by force, on a kitchen scale (TRIG-REVIEW-CHK).**
 Counting coils does not fix the force: the 68.1/n rate assumes wire of exactly 0.70 and OD 4.00, and 0.02 mm of wire
@@ -300,7 +308,7 @@ carries 56.6-66.2 N·mm.~~
 | P11 | **Ø2 dowel stock 2 x 25** | Covers every Ø2 dowel: trigger stop pin C (used at its bought 25, flush, no grinding: PINS-SIMPLE), the BoltHold stop pin (P18, 2 x 10) and the sear roller axle (P22, 2 x 10.3, SEAR-BUSH). The sear stop, nut stop and pin D are Ø3 since STOPS-CAD. | 2 x 25 ISO 8734 1.4034 hardened and ground (S8); cut plan below | 3 / 10 | [B08194YYGF](https://www.amazon.fr/dp/B08194YYGF) | 10 | 7.40 |
 | P18 | Dowel 2 x 10 | BoltHold stop pin; the set screw rests on it to set the foot height. | cut from the P11 stock | 1 / in P11 | with P11 | - | 0 |
 | P21 | Dowel 1.5 x 10 | Sear lock pin: ties the centre plate and both cheeks together. | 1.5 x 16 ISO 8734 1.4034, cut to the stack length (10-10.5) | 1 / 10 | [B08194C5DD](https://www.amazon.fr/dp/B08194C5DD) | 10 | 7.40 |
-| C02 | Medium threadlocker (blue) | Locks the two CableKnob M6 screws (its friction is what the 5.4-6.0 N·m assumes), the BoltHold set screw and the eccentric bushes after setting. Skip if you have any blue threadlocker. | INBUS Freinfilet normal (S11) | 1 / 1 | [B0BN6B1Y84](https://www.amazon.fr/dp/B0BN6B1Y84) | 20 g | 6.95 |
+| C02 | Medium threadlocker (blue) | Locks the BoltHold set screw and the eccentric bushes after setting. Skip if you have any blue threadlocker. | INBUS Freinfilet normal (S11) | 1 / 1 | [B0BN6B1Y84](https://www.amazon.fr/dp/B0BN6B1Y84) | 20 g | 6.95 |
 | P41 | ~~7075-T6 plate 3 x 100 x 100, 2 pcs (HW-LIST5)~~ **not needed (HW-LIST6)** | Was the stock for the BackerBar7075; the backer bar is the HSS flat P42 since Gabriel 12-20. No other part uses this plate. | 7075 T6 (seller's claim) 3 x 100 x 100 | 0 | [B0D5CCXY71](https://www.amazon.fr/dp/B0D5CCXY71) | 2 pcs | 18.00 (not in the total) |
 | P42 | **HSS flat 2 x 4 x 200 mm, 1 strip** (HW-LIST6) | The sear backer bar (SEAR-BACKER): cut to 14.8 mm, it sits in the 4.05 x 2.05 slots of the two MidPlateV2 behind the 98A stop block and carries the block's push into the plates when the sear lands. | High-speed steel lathe-tool blank 2.0 x 4.0 x 200, hardened as sold; grade and hardness not stated (see "What changed", HW-LIST6). Calipers on arrival: 1.95-2.03 thick, 3.95-4.03 wide. Cut 14.8 ± 0.1 with an abrasive cut-off disc, dipping it in water between passes; square the ends and break every edge on the diamond plate or a stone. Fallback [B0H29HLHPZ](https://www.amazon.fr/dp/B0H29HLHPZ) (29.61, page read) | 1 bar per build (2) / 1 strip (about 12 bars) | [B0H2GGGVBK](https://www.amazon.fr/dp/B0H2GGGVBK) (variant 2x4x200mm) | 1 strip | 19.26 (search card) |
 | H01 | Wood-handle sleeves (optional) | Only if the handles are wood: steel sleeves round the cross bolts. M4 nyloc nuts and the M6 insert are not priced. | tube 6 x 4, 304 | optional | [B09ZV6ZJSF](https://www.amazon.fr/dp/B09ZV6ZJSF) | 2 x 250 mm | 8.99 (not in the total) |
@@ -459,15 +467,11 @@ Total: **26.26 €** + shipping (not read).
   `docs/trigger_hw/bench_sheet.md` section 3 (30.3° and 39.1° down at offset 0.20; 26.0° and 33.3° at 0.23; 36.4° and
   45° at 0.17, where 45° stops the rest at −0.95°).
 
-- **CableKnob M6 x 20 countersunk 12.9 (K17), both knobs:** 5.4-6.0 N·m (aim at 5.7) on the screw head with the nut held, with a
-  torque driver (without one, a luggage scale at the end of the 4 mm hex key's long arm: 5.7 N·m is 7.9 kg at 74 mm, so T / arm
-  with your key's measured arm). **Tighten twice:** first without threadlocker, to settle the cone's sharp lower edge into its seat; take the screw
-  out, put medium threadlocker (C02) on the thread, tighten again to 5.7. It gives 4.5-6.25 kN of clamp (K 0.16-0.20 assumed).
-  Under 4.43 kN a dry fire can lift the cone head if there is no friction on the cone, and a lifted head can snap the screw; with
-  friction 0.2 (assumed) it holds down to 2.95 kN. Over 6.25 kN was not checked for the knob's lip or its seat.
-- **After any dry fire:** throw both knob screws away and fit new 12.9 ones (Gabriel 12-22). **Check the knob seat** before you do: the cone
-  in the knob, above all its lower edge, and the thin lip beside the cable groove. A light ring is normal; a raised burr, a crack
-  or a head that sits lower than before means a new knob. Check the cams too.
+- **CableKnob shoulder screw Ø10 x 12, M8, 12.9 (K17), both knobs:** **10 N·m on the nut** (13 mm spanner), the screw's head held with its hex key; about 6.8 kg
+  pulled 150 mm out on the spanner. Thread dry or with a drop of blue threadlocker (C02), no grease. The large washer (K23) goes under the nut. It gives 5.2 to
+  7.8 kN of clamp (K 0.16-0.24 assumed). The hole holds the knob, the clamp only keeps the joint quiet (MOUNT-TAKEUP).
+- **After any dry fire:** fit two new knob screws (Gabriel 12-22, said of the old M6 that bent; this one is simulated at u 0.71 in a dry fire). **Check the knob:**
+  a raised burr, a crack or an oval bore means a new knob. Check the cams too.
   **Check the four limb clamps:** the slot face over the axle bore and the wall of the bore where the axle's end presses. The axle must
   still slide in and out; a crack or an axle that sticks means a new clamp (DRYFIRE-GAINS: 0.98 of yield at the slot face, a local mark in the bore, simulated).
 - **Limb-clamp M4 x 14 (8, two per clamp, through the black POM spacers):** 1.0 N·m, then re-tighten to 1.0 N·m once
@@ -523,9 +527,9 @@ drawn" means the CAD's alloy steel (12.9 was bought in the first pass); only two
 | K14 | M4 x 12 | countersunk ISO 10642 | **12.9** (HANDLES: margin 2.16 in 12.9, 1.26 in 8.8) | 2 | Hold the tensioner on the riser lip |
 | K15 | M4 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 9 + 8 | With the M4 screws |
 | K16 | M5 x 50 | socket head ISO 4762 | as drawn | 2 | Bottom limb retainer bolts |
-| K17 | M6 x 20 | countersunk ISO 10642 | **12.9 only** (DRYFIRE-GAINS: margin ≥ 1.31 at the 190 gr shot over the torque band; in a dry fire it bends but keeps 1.32 against bending through, 10.9 only 1.08; hand model, assumed; no stainless) | 2, plus 2 for each dry fire | Tensioner knob (DRY-FIX: 5 mm nut engagement; replaces the CAD's M6 x 16). **Tighten 5.4-6.0 N·m (aim 5.7) with medium threadlocker (C02) wet on the thread, torque driver; twice, see "Assembly notes"** (DRYFIRE-GAINS: a dry fire at his real cord lifts the head under 4.43 kN if nothing but the clamp holds it, and can then snap the screw). **Replace both after any dry fire** (Gabriel 12-22) |
+| K17 | Ø10 x 12 shoulder, M8 x 13 thread | shoulder screw ISO 7379, head Ø16 x 7 | **12.9 only** (dry fire: u 0.71 of 1080 MPa in the thread's core, simulated) | 2, plus 2 for each dry fire | Cable knobs on the Tensioner (DRYFIRE-PARTS-CAD, MOUNT-TAKEUP; replaces the M6 x 20 countersunk). **10 N·m on the nut**, see "Assembly notes" |
+| K23 | M8 nut / large washer 8.4 x 24 x 2 | ISO 4032 / ISO 7093-1 | nut 8 or better / **washer 300 HV** (a soft one dents: 453 MPa under the nut's edge, simulated) | 2 + 2 | With the K17 screws |
 | K18 | M6 x 16 | socket head ISO 4762 | as drawn | 3 | Other M6 fixings in the BOM |
-| K19 | M6 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 2 + 2 | With the M6 screws |
 
 ### Maybe: special screws your kits may not have (check your kits first)
 
@@ -537,6 +541,7 @@ Priced, not in the totals. Buy only what your kits lack.
 | K14 | M4 x 12 countersunk 12.9 (black) | countersunk screws in kits are usually 8.8, 10.9 or A2 | [B0GYPYBN1K](https://www.amazon.fr/dp/B0GYPYBN1K), pick M4x12 | 50 | 15.79 (variant) |
 | K01 | M2.5 x 16 12.9 | M2.5 is often missing from M3-M8 kits | [B0GSXC241N](https://www.amazon.fr/dp/B0GSXC241N) (kit, 20 x M2.5x16) | 300 | 9.09 |
 | K16 | M5 x 50 socket head | kits often stop at 30-40 mm | [B0G58MJRLF](https://www.amazon.fr/dp/B0G58MJRLF) (grade not stated: check the head marking) | 50 | 11.98 |
-| K17 | M6 x 20 countersunk 12.9 only | countersunk M6 is often missing, and kit countersunk screws are often A2 | [B0GYPYBN1K](https://www.amazon.fr/dp/B0GYPYBN1K), pick M6x20 (same 12.9 black listing as K14; if it has no M6x20, any ISO 10642 M6x20 marked 12.9) | 50 | 15.79 (assumed: listing's default-variant price, M6x20 variant not re-read, Amazon.fr refused automated reads 12-14) |
+| K17 | Shoulder screw ISO 7379 Ø10 x 12, M8, 12.9 | shoulder screws are in no usual kit | [RS France 1247267](https://fr.rs-online.com/web/p/vis-epaulees/1247267) | 10 | 38.11 (search result read 12-26, shipping not read) |
+| K23 | M8 large washer 24 x 2, 300 HV | kit washers are smaller and softer | not found with a stated 300 HV | - | not read |
 
-All five: 61.57 € (all Amazon.fr, free delivery; they join basket B).
+The priced ones: 83.89 € (K17 at RS France, shipping not read; the others Amazon.fr, free delivery, they join basket B).

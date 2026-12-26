@@ -1,0 +1,136 @@
+{
+ "label": "measured on a copy of his CAD before any edit, PX2 opened twice, Load: what moves by itself",
+ "needles_mm_first_and_second_opening": {
+  "A. Slider-1/SearNeedle-5": [
+   [
+    -201.32102,
+    -0.0,
+    -0.19063
+   ],
+   [
+    -200.81007,
+    0.0,
+    1.30094
+   ]
+  ],
+  "A. Slider-1/SearNeedle-4": [
+   [
+    -202.28892,
+    -0.0,
+    -0.5312
+   ],
+   [
+    -200.93874,
+    0.0,
+    0.28297
+   ]
+  ],
+  "A. Slider-1/SearNeedle-3": [
+   [
+    -203.24928,
+    -0.0,
+    -0.16994
+   ],
+   [
+    -201.69164,
+    0.0,
+    -0.41412
+   ]
+  ],
+  "A. Slider-1/SearNeedle-2": [
+   [
+    -203.75274,
+    -0.0,
+    0.72411
+   ],
+   [
+    -202.71648,
+    0.0,
+    -0.46417
+   ]
+  ],
+  "A. Slider-1/SearNeedle-1": [
+   [
+    -203.56373,
+    -0.0,
+    1.73261
+   ],
+   [
+    -203.53372,
+    0.0,
+    0.15624
+   ]
+  ],
+  "A. Slider-1/SearNeedle-7": [
+   [
+    -200.9658,
+    -0.0,
+    1.70473
+   ],
+   [
+    -202.34599,
+    0.0,
+    2.46693
+   ]
+  ],
+  "A. Slider-1/SearNeedle-9": [
+   [
+    -202.77069,
+    -0.0,
+    2.38368
+   ],
+   [
+    -203.76098,
+    0.0,
+    1.15682
+   ]
+  ],
+  "A. Slider-1/SearNeedle-8": [
+   [
+    -201.74469,
+    -0.0,
+    2.37267
+   ],
+   [
+    -203.2919,
+    0.0,
+    2.06938
+   ]
+  ],
+  "A. Slider-1/SearNeedle-6": [
+   [
+    -200.79849,
+    -0.0,
+    0.6924
+   ],
+   [
+    -201.36584,
+    0.0,
+    2.16345
+   ]
+  ]
+ },
+ "largest_other_mm": 0.0004999999999997229,
+ "screws_and_washers_that_spin": {
+  "A. Cam-1/M4 Washer-1": 0.0601,
+  "A. Cam-1/M4 Nut-1": 0.056,
+  "A. Cam-1/M3x8 Countersunk-1": 0.0514,
+  "A. Cam-1/M4x14-1": 0.0476,
+  "A. Cam-1/M4 Washer-2": 0.0601,
+  "A. Cam-1/M3x8 Countersunk-2": 0.0514,
+  "A. Cam-1/M4 Nut-2": 0.056,
+  "A. Cam-1/M4x14-2": 0.0476,
+  "A. Cam-1/M3x8 Countersunk-3": 0.0514,
+  "A. Cam-1/M4 Nut-3": 0.056,
+  "A. Cam-1/M4 Washer-3": 0.0601,
+  "A. Cam-1/M4x14-4": 0.0476,
+  "A. Cam-1/M4x14-3": 0.0476,
+  "A. Cam-1/M4 Nut-4": 0.056,
+  "A. Cam-1/M3x8 Countersunk-4": 0.0514,
+  "A. Cam-1/M4 Washer-4": 0.0601,
+  "A. Handles-1/M4x30-1": 0.1736,
+  "A. Handles-1/M4x30-5": 0.1736,
+  "A. Handles-1/M4x30-3": 0.1736,
+  "A. Handles-1/M4x30-4": 0.1736
+ }
+}

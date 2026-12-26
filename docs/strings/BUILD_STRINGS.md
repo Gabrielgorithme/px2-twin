@@ -1,6 +1,6 @@
-# Making the string and the two cables (one sheet, 2026-12-23; cable length, knob eye, slot and screw updated 2026-12-25 for the new Tensioner)
+# Making the string and the two cables (one sheet, 2026-12-23; cable length, knob eye, slot and screw updated 2026-12-26 for the new Tensioner)
 
-> **Proposed 2026-12-25, not in the CAD yet:** the knob eye, the knob sizes and the plain hole wait for Gabriel's answer.
+The plain hole and the knob sizes are in the CAD since 2026-12-26 (Gabriel's yes). Each knob size is a configuration of `CableKnob`: `Default` is Ø15.0, then `Floor_15.4` to `Floor_17.4`.
 
 For today's design: 1 string and 2 identical cables in Dynaflight 97, Halo .017 and .030 serving. mm unless said. Nothing here has been measured on PX2.
 Labels: **[M]** measured or maker's data, **[S]** simulated, **[C]** computed from assumed cord data, **[A]** assumed (shop practice or judgement). Numbers in brackets like (1) are the sources at the bottom.

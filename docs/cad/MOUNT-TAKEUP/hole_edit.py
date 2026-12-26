@@ -1,4 +1,4 @@
-"""MOUNT-TAKEUP: a plain round hole for the knob's screw in place of the slot (proposal: the knob's size takes up the cable's length).
+"""MOUNT-TAKEUP: a plain round hole for the knob's screw in place of the slot (the knob's size takes up the cable's length).
 His Sketch_KnobSlot is corrected: his knob point stays and is the hole's centre, so the mate in A. Handles keeps its reference. Uses tensioner_edit.py's free_arm."""
 HOLE = {"Hole_D": 10.1, "Hole_X": 57.0, "Hole_Z": 38.55}       # his knob place, 56.991 and 38.549
 

@@ -1,15 +1,15 @@
 # MOUNT-TAKEUP: the cable mount holds a dry fire wherever its take-up is used
 
-## Result (session 4, 2026-12-26)
-Status: continue, held by the coordinator until Gabriel answers; only the save is left. **Nothing saved in his CAD: Gabriel has not answered on the plain hole** (the coordinator asked 12-25; don't ask him again).
-- **Proposal: a plain Ø10.1 hole at today's knob place instead of the slot; a larger knob takes up a longer cable** (groove floor Ø15.0 to 17.4 = 0 to 2.8 mm, 2.7 needed, computed). Nothing can slide. The straight slot (1031 MPa) and the stop piece (436 at best) failed; his "Sure they can add it" of 12-25 covers only the stop piece.
-- **The whole arm holds 5050 N with the smallest and the largest knob, at the top of the clamp range, both arm corners on two densities (simulated):** pocket 390 MPa today's knob, u 0.85 (0.847), 371 largest, u 0.81; rear corner 357, u 0.78, and 336, u 0.73. No yield (460). Today's knob is solved with the load leaning 30 N down; the real cable climbs, which gives about 368 (scaled).
-- **Hole's top edge 235, u 0.51; knob's bore 225 and 241, u 0.49 and 0.52.** The earlier 358 and 488 at the bore were coarse meshes.
-- **The CAD edit is rehearsed end to end on a copy of his whole CAD**, saved there with 0 rebuild errors: knob, screw, washer, nut move 0.009 mm, the 255 other parts at most 0.0008. The saved part equals the solved one (0.000 mm). His CAD still equals the backup, 234 files (12-26 01:57).
-- **The string sheet is written for the hole as a draft:** eye closed at 22, knob table, 10 N·m, new cords every 500 shots, once a year and after a dry fire.
-- Left: his yes, then the save (Next steps, about 1 h).
+## Result (session 5, 2026-12-26)
+Status: ready. **The plain hole is in his CAD** (Gabriel 12-26: "Yes, round hole, put it in the CAD").
+- **Saved: Tensioner, CableKnob, A. Handles.** 0 rebuild errors, read back from disk. Backup equal to his CAD in all 235 files before the edit; only these three differ after it. **PX2.SLDASM was not saved**, on purpose (see Decisions).
+- **What it is:** a Ø10.1 hole at the old knob place instead of the slot, so the knob cannot slide; a longer cable takes a larger knob. Seven sizes, groove floor Ø15.0 to 17.4, are configurations of CableKnob and take up 0 to 2.8 mm (2.7 needed, computed).
+- **At 5050 N no yield with the smallest and the largest knob; worst spot u 0.85 (0.847)**, the pocket with today's knob, 390 of 460 MPa, two densities 2.5 % apart (simulated). Largest knob 0.81. The saved part equals the solved one, 0.000 mm.
+- **The string sheet matches the CAD:** knob to cam eye read again on the saved CAD, 165.22 to 165.25 mm; aim 178.6 to 180.6 unchanged. Slot limits are replaced by the knob table.
+- **The order list has the new screw:** shoulder screw Ø10 x 12, M8, 12.9, 10 N·m (RS France, 38.11 EUR for 10, from a search result), in place of the old M6.
+- **Not proven:** the cable itself may break in a dry fire (sheet, section 6); cord radii and the 10 N·m clamp are assumed.
 
-Check first: `docs/dryfire/parts/README.md` section 10; `docs/cad/MOUNT-TAKEUP/CHANGE_LOG.md`.
+Check first: `docs/cad/MOUNT-TAKEUP/CHANGE_LOG.md`, `places.json`, `control.json`; `docs/dryfire/parts/README.md` section 10. Picture: `docs/cad/MOUNT-TAKEUP/old_new.png`.
 
 ## Numbers
 5050 N of cable, 7075-T6, target 391 MPa (u 0.85), yield 460, elastic. Whole arm: friction 0.2, clamp 12.7 to 13.7 kN.
@@ -31,26 +31,25 @@ Check first: `docs/dryfire/parts/README.md` section 10; `docs/cad/MOUNT-TAKEUP/C
 | Take-up, floor Ø15.0 / 15.8 / 16.6 / 17.4 | 0 / 0.89 / 1.82 / 2.79 mm | 2.7 needed | - | computed, cord radii assumed | `docs/strings/knob_size.json` |
 | Pull per leg of the eye, smallest / largest knob | 0.548 / 0.590 | 0.591 (old Ø12 knob) | - | computed | same |
 | Room round the largest knob and eye, whole cycle | 13.1 mm (today's 13.9) | - | - | simulated, 1 sample in 6 | `docs/cad/MOUNT-TAKEUP/room_knob.json` |
-| Places on the copy: knob group / the rest | 0.0094 / 0.0008 mm | 0.01 / 0.001 | - | measured on a copy | `places_rehearsal.json` |
-| Tensioner mass | 74.7 -> 81.6 g | - | - | measured on a copy | CHANGE_LOG |
+| Places after the save: knob group / the rest / needles' distance to their axis | 0.0094 / 0.00001 / 0.00001 mm | 0.01 / 0.001 / 0.001 | - | measured in CAD | `docs/cad/MOUNT-TAKEUP/places.json` |
+| Knob centre to cam eye, saved CAD | 165.22 to 165.25 mm | sheet within 0.1 | - | measured in CAD, cord radii assumed | `docs/strings/cable_length.json` |
+| Tensioner mass | 74.7 -> 81.6 g | - | - | measured in CAD | CHANGE_LOG |
 
 ## Decisions
 - 2026-12-25 Decided: straight slot alone dropped; why: it needs friction in a normal shot and marks the arm in a dry fire.
 - 2026-12-25 Decided: loose piece dropped; why: 0.05 low it leaves 620 MPa under the foot; at exactly the arm's height still 436, u 0.95.
-- 2026-12-25 Decided (proposal): hole at today's knob place, not centred on the middle size; why: every size with its own cable gives the same path, and the shortest good cable suits the smallest knob.
-- 2026-12-25 Decided (proposal): he measures the bedded cables, then mills one pair of knobs to them, steps of 0.4 on the diameter, rounded to the long side; a second pair when they grow.
-- 2026-12-25 Decided (proposal): knob eye closed at 22, serving 76 long; why: the legs open no more than on the old Ø12 knob.
-- 2026-12-26 Decided (proposal): the knob sizes are configurations of his CableKnob (Default = Ø15.0, `Floor_15.4` to `Floor_17.4`); why: he opens the size his cable needs, and no assembly changes.
+- 2026-12-25 Decided: hole at today's knob place, not centred on the middle size; why: every size with its own cable gives the same path, and the shortest good cable suits the smallest knob.
+- 2026-12-25 Decided: he measures the bedded cables, then mills one pair of knobs to them, steps of 0.4 on the diameter, rounded to the long side; a second pair when they grow.
+- 2026-12-25 Decided: knob eye closed at 22, serving 76 long; why: the legs open no more than on the old Ø12 knob.
+- 2026-12-26 Decided: the knob sizes are configurations of his CableKnob (Default = Ø15.0, `Floor_15.4` to `Floor_17.4`); why: he opens the size his cable needs, and no assembly changes.
 - 2026-12-26 Decided: the hole's top edge is judged on the stress along the edge (235 MPa), not on single mid-side nodes (276, 281, 361, 414); why: the node 0.15 mm beside reads 235 and the element means agree within 4 % on four meshes.
 - 2026-12-26 Decided: root's front edge gets one density with the hole; why: u 0.53.
+- 2026-12-26 Decided: PX2.SLDASM is not saved; alternative: save it as first planned; why: the knob's mates are in A. Handles, so PX2 follows by itself, and each opening leaves the sear roller's free needles somewhere else (1.6 mm apart on an unedited copy), which a save would write into his file.
+- 2026-12-26 Decided: the 0.001 mm limit on untouched parts stays for all but those nine needles, which are judged on their distance to the roller's axis and listed; why: the limit stopped the rehearsal on them (0.058 mm), and the unedited control moves them more.
+- 2026-12-26 Decided: new knob screws after any dry fire is kept (Gabriel 12-22, said of the M6 that bent), though the new one reads u 0.71.
 
 ## Next steps
-`PYTHONPATH=.` from the worktree; Python as in CLAUDE.md. Both PCs restart 12-26 at 08:30: nothing open or solving, all committed, by 08:05.
-No solve is owed.
-1. **On his yes:** send COORDINATOR the numbers and wait for its go. Then `apply.py` in SolidWorks with `ROOT = C:/Users/gabri/OneDrive/PX2`, `OUT` a scratch folder, nothing open, one stage per call: `before` (read-only), `parts`, `assemblies` (about 4 min each; close with `close_own(discard=True)` after). It checks every file against the backup `PX2_backup_2026-12-25_MOUNT-TAKEUP_run2.zip`: if his CAD has changed since, make a fresh backup and rehearse again. `HERE` names the worktree w3: change it if you run in another.
-2. After the save: `places.json` in the branch, STEP against `Tensioner_hole.step` with `compare_rest.py`, a snapshot, `docs/cad/CLOSER-IN-SIM/latch_places.py --stamp`, `px2_twin.cad_stale.merge_problems` empty, the `cad_sync` accepts for the coordinator, "Not saved" out of the change log.
-3. Take "Proposed" out of `BUILD_STRINGS.md`. `docs/procurement/SHOPPING_LIST.md` (lines 237, 295, 454 to 462, 517, 531: K17) still has the old M6 knob screw at 5.4 to 6.0 N·m.
-4. **On his no:** the slot needs another stop; start from README 9.
-
-## Open for Gabriel
-Asked by the coordinator: are you okay for changing the slot to a plain hole, with a larger knob when the cable is long, so that the knob cannot slide and the mount survives a dry fire? Picture `docs/cards/MOUNT-TAKEUP_knobs.png`.
+None for this task. For the coordinator:
+1. `python -m tools.cad_sync cosmetic --task MOUNT-TAKEUP`, then `accept Tensioner CableKnob --by MOUNT-TAKEUP` with its record. Not run here: the resync reads all the pending edits (CAD-RESYNC-MOUNT).
+2. **Rebuild his Excel order list (`docs/procurement/make_xlsx.py`) after both this branch and HOLDER-THREAD are merged.** Not run here: HOLDER-THREAD wrote it at 17:12 from its own branch, and mine would have dropped its change. A test build to scratch passes.
+3. No French offer that states 300 HV was found for the M8 washer 24 x 2 (K23).

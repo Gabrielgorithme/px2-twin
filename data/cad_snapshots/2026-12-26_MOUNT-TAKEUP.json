@@ -1,0 +1,55 @@
+{
+ "task": "MOUNT-TAKEUP",
+ "date": "2026-12-26",
+ "label": "measured in CAD (read back from disk after the save, local SolidWorks 2025)",
+ "approval": "Gabriel 12-26: 'Yes, round hole, put it in the CAD' (run2/lock/2_build.md, Cable mount)",
+ "backup": {
+  "zip": "PX2/_backups/PX2_backup_2026-12-26_MOUNT-TAKEUP_run2.zip",
+  "note": "235 CAD files compared: all equal before the edit, only the three below differ after it; PX2.SLDASM not saved"
+ },
+ "changed_files": {
+  "Assemblies/A. Handles.SLDASM": {
+   "before": "4a40653cbcb336af79ac41e33535c26d6334e6fcd4f3420f352cfb243b7763bc",
+   "after": "e37d362c98e911eef6cc75b1f6298612d4aa15664a0d982ce40b27bf36fcb2ca"
+  },
+  "Components/CableKnob.SLDPRT": {
+   "before": "5658c0424b8db20d0e8441fce08bff008ce32d4fe2436f77176684dee291a696",
+   "after": "6fc41d983ca7ebaf558f1fa761793e18fe8d2f1265006f3c8f936bc635d314ae"
+  },
+  "Components/Tensioner.SLDPRT": {
+   "before": "e8ff716a538d223fe326f6919107c6a3c1a97257adc53d48125bddbca1615071",
+   "after": "d088c57d3f5932a2bf237d394385b5b65d7bfea4463a27d8515aa648ea1fc2f4"
+  }
+ },
+ "unchanged": {
+  "Assemblies/PX2.SLDASM": "5cc83afa933aaf744398418a5886ebe9319c264acb0d3187e62f9f7c4f4c71f5"
+ },
+ "read_back_after": {
+  "Tensioner": {
+   "volume_mm3": 29050.202,
+   "mass_g": 81.6311,
+   "material": "7075-T6 (SN)",
+   "errors": [],
+   "Hole_D": 10.1,
+   "Hole_X": 57.0,
+   "Hole_Z": 38.55,
+   "volume_before_mm3": 26594.052
+  },
+  "CableKnob": {
+   "volume_mm3": 641.162,
+   "mass_g": 1.8017,
+   "material": "7075-T6 (SN)",
+   "errors": [],
+   "configurations_volume_mm3": {
+    "Default": 641.2,
+    "Floor_15.4": 693.0,
+    "Floor_15.8": 746.1,
+    "Floor_16.2": 800.5,
+    "Floor_16.6": 856.1,
+    "Floor_17.0": 912.9,
+    "Floor_17.4": 971.1
+   }
+  }
+ },
+ "places": "docs/cad/MOUNT-TAKEUP/places.json"
+}
