@@ -109,7 +109,7 @@ def stage_before():
     activate(p)
     own_files()
     start = cast(p.ConfigurationManager, "IConfigurationManager").ActiveConfiguration.Name
-    json.dump(poses(p, start), open(OUT + "/places_before.json", "w"))
+    json.dump(poses(p, start), open(OUT + "/places_before.json", "w", newline="\n"))
     print("before", start)
     close_own(discard=True)
 
@@ -128,9 +128,9 @@ def stage_assemblies():
     own_files()
     start = cast(p.ConfigurationManager, "IConfigurationManager").ActiveConfiguration.Name
     after = poses(p, start)
-    json.dump(after, open(OUT + "/places_after.json", "w"))
+    json.dump(after, open(OUT + "/places_after.json", "w", newline="\n"))
     c = compare(before, after)
-    json.dump(c, open(OUT + "/places.json", "w"), indent=1)
+    json.dump(c, open(OUT + "/places.json", "w", newline="\n"), indent=1)
     print(json.dumps(c))
     assert all(not v["rest_over_0001"] and all(m[0] <= 0.01 for m in v["knob_group"].values()) for v in c.values()), "a part moved more than allowed: nothing saved"
     if globals().get("SAVE", True):

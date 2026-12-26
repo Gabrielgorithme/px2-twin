@@ -371,7 +371,7 @@ The finer cut-outs read the pocket 1.07 times the arm-alone value for the same p
 
 **A loose piece ahead of the screw (tried, dropped):** 3.5 long, 0.05 lower than the arm, 5.2 kN, friction 0.10: it stops the sliding, the slot walls read 207, but the face under the foot still 620 MPa (`tip_spacer_lo_c`, arm's end alone, coarse). A piece exactly as high as the arm (`tip_flush_lo`, 73 000 nodes, 6.3 kN, friction 0.10) also carries the foot, and still reads 436 MPa there, u 0.95: over the target even with a perfect fit.
 
-## 10. Proposal: a plain hole, and a knob sized to the cable (12-25, waits for Gabriel)
+## 10. Proposal: a plain hole, and a knob sized to the cable (12-25 and 12-26, waits for Gabriel)
 Hole D10.1 at today's knob place (`Tensioner_hole.step`, drawn on a copy, 0 rebuild errors, 81.6 g, same outline and height). The screw always bears in a full round and the foot has metal all round, which the slot does not give: at its front end the faces read 226 MPa at 5.8 kN of clamp, but 649 at 10.9 kN (`tip_front_hi`, friction 0.35, arm's end alone), where the foot's rim crosses the open slot behind it. Nothing can slide.
 - **Take-up:** a groove floor of D15.0 to D17.4 takes up 0 to 2.8 mm of cable, 2.7 needed (`docs/strings/knob_size.py`, computed, cord radii assumed).
 - **Eye:** closed at 22 from the pin in place of 17. Left at 17, the legs of the eye open so far on the largest knob that each carries 0.76 of the pull (0.59 on the old D12 knob, which the assumed 4777 N was made for), and the eye would not slip over the rim. At 22: 0.55 to 0.59, 2.5 mm of slack over the largest rim, and every bend is wider than on today's knob or equal.
@@ -379,5 +379,17 @@ Hole D10.1 at today's knob place (`Tensioner_hole.step`, drawn on a copy, 0 rebu
 - **Pull line:** the eye wraps the knob evenly, so the cable pulls through the knob's axis at the same height for every size: lever arm on the arm and bending of the screw should not change (by reasoning; `hole_big` is to confirm it).
 - **Room:** the largest knob and its eye keep 13.1 mm to the nearest part over the cycle (5x33 dowel; today 13.9; cams, cords and the arm left out) (`docs/cad/MOUNT-TAKEUP/room_knob.json`).
 - **Arm's end alone, knob floor D17.4, 5050 N (coarse, one density):** at 6.8 kN of clamp and friction 0.10 the arm reads 240 MPa, the knob's bore 358, the screw's core 504; at 13.8 kN and 0.35: 261, 319 and 720 (of 1080). The solve's clamp is higher than the 5.2 to 9.2 kN aimed at probably because the short model is stiffer (not checked).
-- **Same with today's knob, floor D15.0:** 6.5 kN and 0.10: arm 276, screw core 504, knob's bore 488 at one node of a coarse mesh; with the knob meshed finer the whole knob reads at most 257, but the hole's top edge, meshed coarser there, 414. At 13.1 kN and 0.35: 250, 700, 349. So each edge is under the target on its finer mesh; one mesh fine in both is still owed.
-- **Not solved yet:** the whole part with the hole, `hole_big` (ba174c968a0619a4) and `hole_small` (18813fd2e50ce555); one density fine at both the hole's top edge and the knob's bore.
+- **Same with today's knob, floor D15.0:** 6.5 kN and 0.10: arm 276, screw core 504, knob's bore 488 at one node of a coarse mesh. At 13.1 kN and 0.35: 250, 700, 349.
+- **Both edges on one mesh (`edge_small`, arm's end alone, 6.6 kN, friction 0.10, today's knob):** knob's bore 225, whole knob 242. The 488 was the coarse mesh.
+  Hole's top edge: 230 to 235 all along the loaded side on every mesh. The higher readings (276, 361, 414 on three meshes) are each one mid-side node that lies just off the round; the node 0.15 mm beside the 361 reads 235. Element means there: 225, 224, 217 MPa. So about **235, u 0.51**, simulated, three densities within 4 %.
+- **Whole arm with the hole, 5050 N, friction 0.2, 12.7 to 13.7 kN of clamp (the top of what the nut can give; `hole_big`, `hole_small`), then finer cut-outs (`sub`):**
+
+  | Spot | Largest knob, D17.4 floor | Today's knob, D15.0 floor |
+  |---|---|---|
+  | Pocket corner, whole / cut-out 0.25 / 0.12 | 341 / 362 / **371**, u 0.81 | 357, u 0.78 (cut-outs not solved; about 389, u 0.85, if they add the 1.09 of the largest knob; `scaled`) |
+  | Rear corner, same | 336 / 336 / **336**, u 0.73 | 356, u 0.77 (cut-outs not solved) |
+  | Hole's wall and edges | 216 | 212 |
+  | Knob, anywhere / its bore | 175 / 175 | 280 / 217 |
+  | Screw core (of 1080) | 772, u 0.71 | 767, u 0.71 |
+
+  The larger knob does not load the arm more, as reasoned. The two differ by how the meshed groove load leans: 4 N down on the largest knob, 30 N down on today's (the real cable climbs, 9 N up; the arm alone reads 6 % less with that, section 9), so today's knob is on the safe side: about 367 MPa, u 0.80, at the real pull (`scaled`). Its two cut-outs are still owed.

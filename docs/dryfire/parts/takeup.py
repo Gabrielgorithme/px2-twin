@@ -314,6 +314,8 @@ def sub(names):
         at_place = n.split("/") if "/" in n else None
         key = load()["places"][at_place[0]][at_place[1] + " N"]["key"] if at_place else load()[n]["key"]
         for s, (at, box) in DS.SPOTS.items():
+            if n in HOLES and s == "front":                     # u 0.53 on the whole arm: one density is enough
+                continue
             fix = [fe.fix(fe.plane(a, v), "y") if abs(v - G.Y_SYM) < 1e-9 else fe.fix_field(fe.plane(a, v), key) for a, v in DS.cuts(box)]
             row = {}
             for h in (0.25, 0.12):
