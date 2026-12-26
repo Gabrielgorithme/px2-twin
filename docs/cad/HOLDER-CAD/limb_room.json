@@ -1,0 +1,60 @@
+{
+ "4 x 15 (was)": {
+  "peak_N": 511.9,
+  "strain_pct": 0.974,
+  "energy_J": 20.051,
+  "contact_s": [
+   -42.35,
+   -40.42
+  ],
+  "cases": {
+   "full load": {
+    "contact_s": -40.05,
+    "smallest_gap": -0.0,
+    "gap_at_front_end": 3.3,
+    "root_moment_Nmm": -64631
+   },
+   "x 1.5": {
+    "contact_s": -38.8,
+    "smallest_gap": -0.0,
+    "gap_at_front_end": 3.03,
+    "root_moment_Nmm": -96946
+   },
+   "x 1.8": {
+    "contact_s": -38.09,
+    "smallest_gap": -0.0,
+    "gap_at_front_end": 2.88,
+    "root_moment_Nmm": -116335
+   }
+  }
+ },
+ "4 x 16 (new)": {
+  "peak_N": 512.3,
+  "strain_pct": 0.9748,
+  "energy_J": 20.063,
+  "contact_s": [
+   -42.26,
+   -40.08
+  ],
+  "cases": {
+   "full load": {
+    "contact_s": -39.68,
+    "smallest_gap": -0.0,
+    "gap_at_front_end": 3.27,
+    "root_moment_Nmm": -64544
+   },
+   "x 1.5": {
+    "contact_s": -38.3,
+    "smallest_gap": -0.0,
+    "gap_at_front_end": 2.99,
+    "root_moment_Nmm": -96816
+   },
+   "x 1.8": {
+    "contact_s": -37.53,
+    "smallest_gap": -0.0,
+    "gap_at_front_end": 2.84,
+    "root_moment_Nmm": -116179
+   }
+  }
+ }
+}

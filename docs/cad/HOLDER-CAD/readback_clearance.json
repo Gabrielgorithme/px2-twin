@@ -1,0 +1,412 @@
+{
+ "Preload": {
+  "errors": [],
+  "RearLimbHolder-1": [
+   {
+    "b": "A. Riser-1/M4x8-4",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/25mm Limb Preload-3",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/RiserLeft-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/M4x8-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/25mm Limb Preload-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/8x12 Dowel-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Handles-1/TopHandle-1",
+    "distance_mm": 10.9319,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/LimbCushion-2",
+    "distance_mm": 30.4345,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/FrontLimbHolder-1",
+    "distance_mm": 30.4345,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/LimbCushion-1",
+    "distance_mm": 30.4345,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/TopCylLimbRetainer-1",
+    "distance_mm": 31.3984,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/BottomCylLimbRetainer-1",
+    "distance_mm": 31.3984,
+    "interferes": false
+   }
+  ],
+  "RearLimbHolder-1 colour": "(-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0)",
+  "RearLimbHolder-3": [
+   {
+    "b": "A. Riser-1/M4x8-10",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/M4x8-9",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/25mm Limb Preload-2",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/25mm Limb Preload-4",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/RiserRight-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/8x12 Dowel-2",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Handles-1/TopHandle-1",
+    "distance_mm": 11.0186,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/LimbCushion-3",
+    "distance_mm": 30.4345,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/FrontLimbHolder-2",
+    "distance_mm": 30.4345,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/LimbCushion-4",
+    "distance_mm": 30.4345,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/TopCylLimbRetainer-3",
+    "distance_mm": 31.3984,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/BottomCylLimbRetainer-2",
+    "distance_mm": 31.3984,
+    "interferes": false
+   }
+  ],
+  "RearLimbHolder-3 colour": "(-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0)",
+  "8x12 Dowel-1": [
+   {
+    "b": "A. Riser-1/RiserLeft-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/RearLimbHolder-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/25mm Limb Preload-3",
+    "distance_mm": 2.6,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/25mm Limb Preload-1",
+    "distance_mm": 2.6,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/M4x8-4",
+    "distance_mm": 4.0792,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/M4x8-1",
+    "distance_mm": 4.0792,
+    "interferes": false
+   },
+   {
+    "b": "A. Handles-1/TopHandle-1",
+    "distance_mm": 26.1513,
+    "interferes": false
+   }
+  ],
+  "8x12 Dowel-1 colour": "(-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0)",
+  "8x12 Dowel-2": [
+   {
+    "b": "A. Riser-1/RiserRight-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/RearLimbHolder-3",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/25mm Limb Preload-2",
+    "distance_mm": 2.6,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/25mm Limb Preload-4",
+    "distance_mm": 2.6,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/M4x8-10",
+    "distance_mm": 4.0792,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/M4x8-9",
+    "distance_mm": 4.0792,
+    "interferes": false
+   },
+   {
+    "b": "A. Handles-1/TopHandle-1",
+    "distance_mm": 25.9838,
+    "interferes": false
+   }
+  ],
+  "8x12 Dowel-2 colour": "(-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0)"
+ },
+ "Load": {
+  "errors": [],
+  "RearLimbHolder-1": [
+   {
+    "b": "A. Riser-1/25mm Limb-2",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/M4x8-4",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/RiserLeft-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/M4x8-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/25mm Limb-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/8x12 Dowel-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Handles-1/TopHandle-1",
+    "distance_mm": 10.9319,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/LimbCushion-2",
+    "distance_mm": 30.4345,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/FrontLimbHolder-1",
+    "distance_mm": 30.4345,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/LimbCushion-1",
+    "distance_mm": 30.4345,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/TopCylLimbRetainer-1",
+    "distance_mm": 31.3984,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/BottomCylLimbRetainer-1",
+    "distance_mm": 31.3984,
+    "interferes": false
+   }
+  ],
+  "RearLimbHolder-1 colour": "(-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0)",
+  "RearLimbHolder-3": [
+   {
+    "b": "A. Riser-1/25mm Limb-4",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/M4x8-9",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/M4x8-10",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/25mm Limb-3",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/RiserRight-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/8x12 Dowel-2",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Handles-1/TopHandle-1",
+    "distance_mm": 11.0186,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/LimbCushion-3",
+    "distance_mm": 30.4345,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/FrontLimbHolder-2",
+    "distance_mm": 30.4345,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/LimbCushion-4",
+    "distance_mm": 30.4345,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/TopCylLimbRetainer-3",
+    "distance_mm": 31.3984,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/BottomCylLimbRetainer-2",
+    "distance_mm": 31.3984,
+    "interferes": false
+   }
+  ],
+  "RearLimbHolder-3 colour": "(-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0)",
+  "8x12 Dowel-1": [
+   {
+    "b": "A. Riser-1/RiserLeft-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/RearLimbHolder-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/25mm Limb-2",
+    "distance_mm": 2.6,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/25mm Limb-1",
+    "distance_mm": 2.6,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/M4x8-4",
+    "distance_mm": 4.0792,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/M4x8-1",
+    "distance_mm": 4.0792,
+    "interferes": false
+   },
+   {
+    "b": "A. Handles-1/TopHandle-1",
+    "distance_mm": 26.1513,
+    "interferes": false
+   }
+  ],
+  "8x12 Dowel-1 colour": "(-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0)",
+  "8x12 Dowel-2": [
+   {
+    "b": "A. Riser-1/RiserRight-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/RearLimbHolder-3",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "A. Riser-1/25mm Limb-4",
+    "distance_mm": 2.6,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/25mm Limb-3",
+    "distance_mm": 2.6,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/M4x8-9",
+    "distance_mm": 4.0792,
+    "interferes": false
+   },
+   {
+    "b": "A. Riser-1/M4x8-10",
+    "distance_mm": 4.0792,
+    "interferes": false
+   },
+   {
+    "b": "A. Handles-1/TopHandle-1",
+    "distance_mm": 25.9838,
+    "interferes": false
+   }
+  ],
+  "8x12 Dowel-2 colour": "(-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0)"
+ }
+}
