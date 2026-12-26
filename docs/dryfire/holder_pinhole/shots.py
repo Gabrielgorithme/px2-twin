@@ -11,6 +11,7 @@ import numpy as np
 
 from docs.dryfire.clamp_bore.cycle import steps
 from docs.dryfire.holder import model as M
+from docs.dryfire.holder_pinhole.run import SHIFT
 from tools.fe import ccx
 from tools.fe.case import settings
 
@@ -25,7 +26,7 @@ def main():
         z = np.load(d / "mesh.npz")
         X, T, B = z["nodes"], z["tets"], z["body"]
         fr = [s["STRESS"] for s in steps(next(d.glob("*.frd")), len(X))]
-        pin = -43.0 - (1.5 if "s15" in a else 1.0 if "s10" in a else 0.0)
+        pin = -43.0 - SHIFT[a.split(":")[2]]
         row = {}
         ris = np.unique(T[B == 1])
         web = ris[(X[ris, 0] < pin - 5.2) & (X[ris, 0] > -52.0) & (X[ris, 1] < 3.4) & (X[ris, 1] > -1.5) & (X[ris, 2] < 2.0)]
