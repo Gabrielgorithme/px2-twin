@@ -133,9 +133,10 @@ def key_bodies():
     return S.both(b[:1], keep()) + S.both(b[1:2], keep()) + b[2:]
 
 
-def key_case(name, whole, size):
+def key_case(name, whole, size, spot=False):
     """The key with the metal round it cut out of lock_down (its finished solve: whole), the cut faces moved as there; the key itself is complete and
-    pushed only through its contacts. For finer meshes than the whole handle allows."""
+    pushed only through its contacts. For finer meshes than the whole handle allows.
+    spot: only the place where the cam presses on the key is fine."""
     g = grip_case(name, 0, 195, size)
     x0, x1, z0, z1 = CUT
     e = 1e-3
@@ -144,7 +145,11 @@ def key_case(name, whole, size):
     fix = [fe.fix_field([side(0, x0), side(0, x1), low(0)], whole), fe.fix_field([side(1, x0), low(1)], whole)]
     fix += [f for f in g["fix"] if isinstance(f["on"], dict) and f["on"].get("body") == 2]
     tip = [{"at": v3(loc(D["key_tip"] + 0.6, t), 10.6), "r": 1.6, "h": size} for t in (-D["key_h"] / 2,)]
-    return {**{k: v for k, v in g.items() if k not in ("ties",)}, "geometry": step(name.replace("o5_key_part", "grip_key"), key_bodies, 3), "ties": [], "loads": [], "fix": fix, "h": 2.2, "refine": tip + [{**q, "h": 0.8} for q in g["refine"][:4]]}
+    fine = tip + [{**q, "h": 0.8} for q in g["refine"][:4]]
+    if spot:
+        c = np.array(loc(D["key_tip"] + 2.0, 0.6 - D["key_h"] / 2))
+        fine = [{"at": v3(c, 11.0), "r": 1.0, "h": size}, {"at": v3(c, 11.2), "r": 2.2, "h": 0.6}] + [{**q, "h": 1.2} for q in g["refine"][2:4]]
+    return {**g, "geometry": step("grip_key", key_bodies, 3), "ties": [], "loads": [], "fix": fix, "h": 2.2, "refine": fine}
 
 
 def bow_bodies():
@@ -219,8 +224,9 @@ def bow_case(name, key, top_tension, size=0.8, screws=False):
 
 
 BOW = {"bow_down": ("knock down 185", True), "bow_folded": ("knock folded 35", True), "bow_folded_back": ("knock folded 240", False)}
-WHOLE = "d5eae1cbb82b4e0f"                                          # lock_down on the present shape
-CASES = {"key_part": lambda z: key_case("o5_key_part", WHOLE, 0.5 * z), "lock_down": lambda z: grip_case("o5_lock_down", 0, 195, 0.7 * z), "lock_folded": lambda z: grip_case("o5_lock_folded", 1, 185, 0.7 * z), "arm_folded": lambda z: grip_case("o5_arm_folded", 1, 35, 0.7 * z),
+WHOLE = "387af909b223e22d"                                          # lock_down on the present shape (its side hold took 4 % of the moment: the key's force is 3 % low)
+SOFT = {"name": "7075, flat curve", "E": 71700.0, "nu": 0.33, "Sy": SY, "plastic": [[SY, 0.0], [SY + 2, 0.02]]}      # yields at 460 MPa and does not harden: the careful side
+CASES = {"key_part": lambda z: key_case("o5_key_part", WHOLE, 0.5 * z), "key_part_yield": lambda z: {**key_case("o5_key_part_yield", WHOLE, 0.5 * z), "material": [SOFT] * 3}, "key_spot_yield": lambda z: {**key_case("o5_key_spot_yield", WHOLE, 0.16 * z, True), "material": [SOFT] * 3}, "key_spot": lambda z: key_case("o5_key_spot", WHOLE, 0.16 * z, True), "lock_down": lambda z: grip_case("o5_lock_down", 0, 195, 0.7 * z), "lock_folded": lambda z: grip_case("o5_lock_folded", 1, 185, 0.7 * z), "arm_folded": lambda z: grip_case("o5_arm_folded", 1, 35, 0.7 * z),
          "bow_down": lambda z: bow_case("o5_bow_down", "knock down 185", True, 0.8 * z), "bow_folded": lambda z: bow_case("o5_bow_folded", "knock folded 35", True, 0.8 * z), "bow_folded_back": lambda z: bow_case("o5_bow_folded_back", "knock folded 240", False, 0.8 * z),
          **{k + "_screws": lambda z, k=k, v=v: bow_case(f"o5_{k}_screws", *v, 0.8 * z, True) for k, v in BOW.items()},
          "contact_bow_down": lambda z: bow_contact_case("o5_bow_down", "knock down 185", 0.8 * z)}
@@ -240,7 +246,8 @@ def peaks(r, names):
             if all(np.linalg.norm(X[j] - X[m]) > 2.5 for m in far) and len(far) < 6:
                 far.append(j)
         lim = 1100.0 if n.startswith("pin") else SY
-        out[n] = {"u_knock": round(float(vm[t[0]]) / lim, 3), "MPa_at_x_y_z": [[round(float(vm[j])), *np.round(X[j], 1).tolist()] for j in far]}
+        extra = {"plastic_strain_most": float(np.nanmax(q["peeq"][nd]))} if "peeq" in q else {}
+        out[n] = {**extra, "u_knock": round(float(vm[t[0]]) / lim, 3), "MPa_at_x_y_z": [[round(float(vm[j])), *np.round(X[j], 1).tolist()] for j in far]}
     return out
 
 
@@ -255,7 +262,18 @@ def declare(secs, gb):
     api.ccx.run_ccx = lambda inp, where, timeout_s, hint=None: run(inp, where, timeout_s, hint={**(hint or {}), "expect_s": secs, "peak_gb": gb})
 
 
+def record(label, key, kind):
+    """A finished solve by its key into fe.json (python fe.py record <label> <key> <kind of case>)."""
+    f, r = HERE / "fe.json", fe.load(key)
+    out = json.loads(f.read_text(encoding="utf-8"))
+    out[label] = {"key": key, "nodes": r["n_nodes"], "max_disp_mm": round(float(r["max_disp"]), 3), "contact_MPa": r.get("peak_cpress") and round(r["peak_cpress"]), "reactions_N": {k: np.round(v).tolist() for k, v in r["reactions"].items()}, "warnings": [str(w)[:260] for w in (r.warnings or [])], "parts": peaks(r, PART[kind])}
+    f.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(label, json.dumps(out[label]))
+
+
 def main():
+    if sys.argv[1:2] == ["record"]:
+        return record(*sys.argv[2:5])
     f, fine, coarse = HERE / "fe.json", "--fine" in sys.argv, "--coarse" in sys.argv
     for n in [a for a in sys.argv[1:] if not a.startswith("--")] or CASES:
         declare(*((3300.0, 6.0) if fine else (800.0, 4.0)) if n.startswith(("lock", "arm", "contact")) else (280.0, 4.0))      # measured: 55, 13 and 4 min

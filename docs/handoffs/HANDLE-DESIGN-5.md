@@ -1,26 +1,26 @@
 # HANDLE-DESIGN-5: his picks in one handle, wood on two metal bones, folding on the swing links
 
-## Result (session 2, 2026-12-26)
-Status: continue. One design, drawn as solids, moves freely, and is at or under u 0.85 in every solve; one number, the key's, is not converged. No card to Gabriel yet; nothing in the CAD.
-- Design page `docs/handles/fold/option5/DESIGN.md`; solids `option5_down.step`, `option5_folded.step`; named sizes `links.py` (`DIM`), `knurl.py` (`K`), listed in `dims.json`; picture `docs/cards/HANDLE-DESIGN-5_handle.png`.
-- Session 1's open point is closed: the lock's edges stood at u 1.38 (400 N knock, assumed). Lock 2 mm further out, key 9 mm high, contact edges rounded: now bones u 0.72 (converged), cam 0.61, **key 0.85 on the coarser mesh and 0.75 on the finer: 12 % apart, not converged** (simulated). A third, finer mesh hit its 50 min limit just before the end.
-- Bow piece folded u 0.69 after a thin lip beside the middle screw was removed (it stood at 451 MPa). That number is **not converged**: it sits on the rim of a rigidly held screw seat.
-- 28.8 mm wide everywhere, 8 metal parts, about 18 set-ups, 403 g (350 without wood; what goes away 343). Play stays, four pins.
-- Against the card it is not better in one thing: pulled 2.75 to 6.0 mm short of home (grip down) the lock can hold at first and then let go (card 3 to 5.6).
-- Thumb ledge is compared, not drawn: the Swing links are at or under the target.
-- Auditor first: `fe.py` (holds, loads; pin B is a mean tie in the lock solves), `check.py` (45 poses), `band.py`.
+## Result (session 3, 2026-12-26)
+Status: continue. One design, drawn as solids, moves freely. One solve is missing: the whole lock, grip down, with the key as it is now. No card to Gabriel yet; nothing in the CAD.
+- Design page `docs/handles/fold/option5/DESIGN.md`; solids `option5_down.step`, `option5_folded.step`; named sizes `links.py` (`DIM`), `knurl.py` (`K`), listed in `dims.json`; picture `docs/cards/HANDLE-DESIGN-5_handle.png` (finish close-up: `finish.png`).
+- **The 9 mm key was worse than session 2 said:** on finer meshes the small spot where the cam presses on it goes on rising, to u 0.87 (key 396, cam 402 MPa), over the target. The bones are converged at u 0.72.
+- **Now the key is 10 mm high** (same width, look and short-of-home band): spot u 0.82, cam 0.77, bones 0.73, from a cut-out that borrows the 9 mm key's movements. This needs its own whole solve before it counts.
+- Tried and dropped: key flanks falling away at the tip with a rounder cam edge. The cut-out liked it (u 0.63); the whole lock did not (bones 411 MPa, u 0.89). **Lesson: a cut-out is only good for the shape its movements came from.**
+- Bow piece folded, pushed back: u 0.55 converged beside the middle screw once the screws hold in the mean; the old u 0.69 was the rigid seat's rim (now 177 / 266 MPa, u 0.58, not converged).
+- Solids, motion and band redone on the 10 mm key: no overlap, band unchanged.
+- Auditor first: `fe.py` (`key_case`, screws, side holds), `check.py`, `band.py`.
 
 ## Numbers
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
-| Key, down, coarser / finer mesh | 393 / 346 MPa | 460, target u 0.85 | **u 0.85 / 0.75** | simulated, not converged | fe.json |
-| Bones at the slot, down | 330 / 332 MPa | same | u 0.72 | simulated, converged | fe.json |
-| Cam of the long links, down | 260 / 280 MPa | same | u 0.61 | simulated, 7 % apart | fe.json |
-| Bow piece folded, pushed back | 247 / 316 MPa | same | u 0.69 | simulated, not converged | fe.json |
+| Key 10 mm, spot under the cam, down | 377 MPa | 460, target u 0.85 | **u 0.82** | simulated on a cut-out, not converged | fe.json |
+| Cam at that spot / bones at the slot | 353 / 336 MPa | same | u 0.77 / 0.73 | same | fe.json |
+| Key 9 mm (before): key / cam, finest mesh | 396 / 402 MPa | same | u 0.86 / 0.87 | simulated, still rising | fe.json |
+| Bow piece folded, pushed back, beside the screw | 254 / 244 MPa | same | u 0.55 | simulated, converged | fe.json |
 | Bow piece folded, 35 degrees | 306 / 291 MPa | same | u 0.67 | simulated, converged | fe.json |
-| Bow piece, down | 100 MPa | same | u 0.22 | simulated, one density, foot 1.6 mm higher | fe.json |
+| Bow piece, down | 112 MPa | same | u 0.24 | simulated, one density | fe.json |
 | Lock folded: cam / bones / key | 166 / 130 / 116 MPa | same | u 0.36 or less | simulated, one density, session 1's shape (11 % more load) | fe.json |
-| Pin A's holes, folded, 35 degrees | 165 MPa | same | u 0.36 | simulated, one density | fe.json |
+| Pin A's holes, folded, 35 degrees | 165 MPa | same | u 0.36 | simulated, one density, key 9 mm | fe.json |
 | Cocking, bow piece | 169 MPa | 338 | u 0.50 | hand calc., scaled | DESIGN.md |
 | Overlap over the motion, 45 poses, 3D | none above 0.5 mm3 but pins in their holes | 0 | - | geometry | numbers.json |
 | Folded handle to the arm's sweep | 17.1 mm | 2 | 15.1 | geometry | numbers.json |
@@ -43,9 +43,13 @@ Status: continue. One design, drawn as solids, moves freely, and is at or under 
 - 12-26 Decided: horn tip R0.8 (was R0.6) and the long link's outline from exact lines and arcs; why: the rounded edges could not be made on the old outline. Cost: band 0.25 to 0.5 mm wider.
 - 12-26 Decided: top of the ears 1.6 mm lower; why: a 0.4 mm lip beside the middle screw's seat.
 - 12-26 Decided: GLB files stay in scratch (`bodies.py` writes them); why: 29 MB in a public repo for nothing the STEP lacks.
+- 12-26 Decided: key 10 mm high instead of 9; alternatives flanks falling away with cam edge R1.5 (bones u 0.89, band 0.5 mm wider), cam edge R1.5 alone (key u 0.93), as it was (u 0.87); why: the lowest spot, nothing visible, same band.
+- 12-26 Decided: the bow's screws hold their seats in the mean, not rigidly; why: the rigid rim made a stress that isn't there and hid the plate's own.
+- 12-26 Decided: the picture shows the handle only, the finish close-up moved to the design page; why: one message per card.
 
 ## Next steps
-1. `PYTHONPATH=. python docs/handles/fold/option5/fe.py lock_down --fine` (cached inputs; needs about 55 min on Winder, the time limit is now 90). Its declared time in `main()` (`short_lane(280, 4)`) is far too short for the lock solves: 13 min real, 55 for this one. Correct it, which puts them in the long lane. Compare with key `d5eae1cbb82b4e0f` (346 / 332 / 280 MPa).
-2. If the key ends above u 0.85: its peak is at the tip's corner (y 10.4), where the cam's round begins. Round the key's tip edge there or make the key 10 mm high; the bones have room (u 0.72). Nothing visible changes.
-3. While that runs: `fe.py bow_down lock_folded` on the last shape (4 and 13 min), to replace the two rows solved on older shapes.
-4. Update the rows in `DESIGN.md`, remove its first line, then park with the card. Picture `docs/cards/HANDLE-DESIGN-5_handle.png` is current: is this the handle to put in the CAD? A wooden mock-up first for the thumb's reach, the springs and the cam's back behind a large hand (85 mm2 into its zone, down).
+Run as `PYTHONPATH=. python docs/handles/fold/option5/fe.py ...`; `fe.py record <label> <key> <lock|key|bow>` puts a finished solve into fe.json by its key.
+1. `lock_down` with the 10 mm key: sent to Winder at 03:52 on 12-26, key `39564cc5cd768067` (about 5 min once it starts). See whether `C:/PX2work/fe_cache/39564cc5cd768067/result.json` is there; if so `record "lock_down" 39564cc5cd768067 lock`. If only the .inp is there, run `fe.py lock_down` again. (`ed3b1883eff74f72`, also in the queue then, is the dropped shape: ignore.)
+2. Put its key into `WHOLE` in fe.py, then `key_part`, `key_part --fine` (4 min each) and `key_spot_yield`, a very fine mesh with yielding: does the knock leave a dent, and how deep? The contact pressure (about 1000 MPa) is over 1.6 x 460, so a mark of a few hundredths at most is expected (assumed).
+3. If the bones or the key's body pass u 0.85, or the spot yields over more than a dent: cam and key 1 mm further from pin B (`key_tip`, `cam_in`, `cam_out`), 6 % less force. Then `bodies.py`, `check.py`, `band.py`, `links.py`, `loads.py`.
+4. Update the rows in `DESIGN.md`, remove its first line, then park with `docs/cards/HANDLE-DESIGN-5_handle.png`: is this the handle to put in the CAD? A wooden mock-up first for the thumb's reach, the springs and the cam's back behind a large hand (81 mm2 into its zone, down).

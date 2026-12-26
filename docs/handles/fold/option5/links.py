@@ -33,7 +33,7 @@ DIM = {
     # links
     "short_r": 7.0, "short_top_r": 6.7, "pocket_top_deg": 186.0, "long_top_r": 7.5, "long_low_r": 12.5, "long_corner_r": 2.0,
     # key and cam, seen from pin B: direction of the key, radii
-    "key_deg": -4.0, "cam_in": 11.6, "cam_out": 20.5, "horn_back": 0.5, "key_h": 9.0, "key_len": 7.5, "wedge_deg": 4.0, "key_tip": 15.0, "key_corner_r": 0.5, "key_crown": (3.0, 60.0), "key_step": 0.15, "slot_r": 3.0, "cam_edge_r": 1.5, "slot_edge_r": 1.0, "horn_foot_r": 3.0, "horn_tip_r": 0.8,
+    "key_deg": -4.0, "cam_in": 11.6, "cam_out": 20.5, "horn_back": 0.5, "key_h": 10.0, "key_len": 7.5, "wedge_deg": 4.0, "key_tip": 15.0, "key_corner_r": 0.5, "key_step": 0.15, "slot_r": 3.0, "cam_edge_r": 0.8, "slot_edge_r": 1.0, "horn_foot_r": 3.0, "horn_tip_r": 0.8,
     "travel": 7.0,
     # bones round the pins
     "bone_gap_bow": 0.4, "bone_corner_r": 3.5,
@@ -149,9 +149,7 @@ def half(u):
 def key_end():
     """The key's end outside the bones: a wedge that sits between the horn and the free side of the cam."""
     u0, e, w, r, k = D["key_tip"], D["key_tip"] + D["key_len"], half(99), D["key_corner_r"], D["key_step"]
-    a, rc = D["key_crown"]                                         # the last a mm of both flanks fall away on a large radius, so that the cam does not press on the end of a flat
-    tip = [(u, half(u) - (u0 + a - u) ** 2 / (2 * rc)) for u in np.linspace(u0, u0 + a, 25)] if rc else [(u0, half(u0))]
-    q = Polygon([*[loc(u, -t) for u, t in tip], loc(WEDGE_END, -w), loc(e, -w), loc(e, w), loc(WEDGE_END, w), *[loc(u, t) for u, t in tip[::-1]]]).buffer(-r, 32).buffer(r, 32)
+    q = Polygon([loc(u0, -half(u0)), loc(WEDGE_END, -w), loc(e, -w), loc(e, w), loc(WEDGE_END, w), loc(u0, half(u0))]).buffer(-r, 32).buffer(r, 32)
     return q.intersection(unary_union([key_mid().buffer(-k, 32), rect(u0 - 1, u0 + 3, -30, 30)]))      # a small step inside the block in the bones all round, so that it can't rub there
 
 

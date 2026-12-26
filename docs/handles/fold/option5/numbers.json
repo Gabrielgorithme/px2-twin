@@ -10,13 +10,13 @@
   "pin B": 11.0,
   "short link": 6.5,
   "long link left": 19.6,
-  "long link right": 19.6,
-  "bone left": 74.3,
-  "bone right": 75.1,
+  "long link right": 19.7,
+  "bone left": 74.0,
+  "bone right": 74.9,
   "core": 28.8,
   "wood left": 9.4,
   "wood right": 15.2,
-  "key": 6.9,
+  "key": 7.5,
   "lever": 4.3,
   "crank pin": 1.6,
   "lever pin": 4.9,
@@ -147,7 +147,7 @@
    "bow piece / pin B0": [
     1.97,
     0.125,
-    6.05
+    6.04
    ],
    "pin A0 / short link": [
     0.76,
@@ -157,7 +157,7 @@
    "pin A / short link": [
     0.88,
     0.996,
-    4.33
+    4.48
    ]
   },
   "cutter_r1_1_misses_mm2": {
@@ -238,7 +238,7 @@
      16.5
     ]
    ],
-   "grip_middle_to_links_folded_mm": 23.9,
+   "grip_middle_to_links_folded_mm": 24.3,
    "everything_folded_to_arm_sweep_mm": 17.1
   },
   "width_mm": {
@@ -271,25 +271,25 @@
  "band": {
   "folded": {
    "slips_mm_short_of_home": [
-    1.25,
-    2.5
+    1.0,
+    2.25
    ],
    "key_still_out_mm": [
-    4.73,
-    5.35
+    4.5,
+    5.2
    ],
-   "holds_the_full_pull_to_mm": 1.0
+   "holds_the_full_pull_to_mm": 0.75
   },
   "down": {
    "slips_mm_short_of_home": [
-    3.25,
-    6.5
+    2.75,
+    6.0
    ],
    "key_still_out_mm": [
-    4.11,
-    5.07
+    4.01,
+    4.95
    ],
-   "holds_the_full_pull_to_mm": 3.0
+   "holds_the_full_pull_to_mm": 2.5
   }
  }
 }
