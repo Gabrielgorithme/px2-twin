@@ -297,7 +297,7 @@ def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, 
                                 rax, raz = px - arm[3], pz - arm[4]
                                 if kind == 2.0:  # into the arm's own frame
                                     px, pz = arm[3] + ca * rax + sa * raz, arm[4] - sa * rax + ca * raz
-                                fl, wv = int(stn[st, 9]) - 1, 0.0
+                                fl, wv, sl = int(stn[st, 9]) - 1, 0.0, 0.0
                                 if fl >= 0:
                                     fg = (px - fset[fl, 0]) / fset[fl, 1]
                                     fi = int(fg)
@@ -309,6 +309,7 @@ def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, 
                                             ph = (1 - fg) * fphi[fl, fi, m] + fg * fphi[fl, fi + 1, m]
                                             pz -= ph * fq[fl, m]
                                             wv += ph * fv[fl, m]
+                                            sl += (fphi[fl, fi + 1, m] - fphi[fl, fi, m]) / fset[fl, 1] * fq[fl, m]
                                 gi, gj = (px - gx0) / gst, (pz - gz0) / gst
                                 ii, jj = int(gi), int(gj)
                                 if not (gi > 0.0 and gj > 0.0 and ii < sf.shape[0] - 1 and jj < sf.shape[1] - 1):
@@ -325,6 +326,7 @@ def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, 
                                     continue
                                 nx = ((1 - fb) * (s10 - s00) + fb * (s11 - s01)) / gst
                                 nz = ((1 - fa) * (s01 - s00) + fa * (s11 - s10)) / gst
+                                nx -= sl * nz  # the bent or tilted beam's own slope
                                 if kind == 2.0:
                                     nx, nz = ca * nx - sa * nz, sa * nx + ca * nz
                                 vx, vz, vy = u1 + a * (u2 - u1), g1 + a * (g2 - g1), z1 + a * (z2 - z1)
