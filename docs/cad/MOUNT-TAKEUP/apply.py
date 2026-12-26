@@ -1,13 +1,14 @@
 """MOUNT-TAKEUP: the whole edit in his CAD (the plain hole), run in SolidWorks (sw_run_script) with ROOT (a PX2 folder), OUT and STAGE set, nothing open.
 
-Stage "parts" edits and saves Tensioner and CableKnob; "assemblies" opens A. Handles and PX2, lets the knob's mate follow the hole's centre,
-compares every part's place before and after, and saves them. Each refuses if a file is not the one of the backup zip or a rebuild error appears;
-nothing is saved then. SAVE = False: the assemblies are opened and compared, not saved."""
+Stages in order: "before" (PX2 read-only, every part's place), "parts" (edits and saves Tensioner and CableKnob), "handles" (the knob's mate follows the
+hole's centre; saves A. Handles), "after" (PX2 read-only, places compared; PX2 is never saved). A stage refuses if a file is not the one of the backup
+zip or a rebuild error appears; nothing is saved then. Between stages call
+close_own(discard=True) on its own: a document a script activated closes only after that script has ended."""
 import hashlib
 import zipfile
 
-HERE = r"C:/PX2work/wt2/w3/docs/cad/MOUNT-TAKEUP/"
-ZIP = r"C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-25_MOUNT-TAKEUP_run2.zip"
+HERE = r"C:/PX2work/wt2/w6/docs/cad/MOUNT-TAKEUP/"
+ZIP = r"C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-26_MOUNT-TAKEUP_run2.zip"
 FLOORS = [15.4, 15.8, 16.2, 16.6, 17.0, 17.4]                    # groove floors, docs/strings/knob_size.py; Default is 15.0
 MOVES = ("CableKnob", "M8x12 Shoulder", "M8 Nut", "M8 Washer")   # they follow the hole's centre by 0.009 mm
 for _n in ("tensioner_edit.py", "hole_edit.py"):
@@ -81,13 +82,19 @@ def poses(p, start):
 
 
 def compare(a, b):
+    """The nine needles in the sear roller roll freely: opening the unedited PX2 twice puts them up to 1.6 mm apart (control.json). They are listed
+    on their own, with the change of their distance to the roller's axis."""
     out = {}
     for cfg in a:
         assert set(a[cfg]) == set(b[cfg]), (cfg, set(a[cfg]) ^ set(b[cfg]))
         moved = {k: [round(max(abs(x - y) for x, y in zip(a[cfg][k][9:], b[cfg][k][9:])), 5), round(max(abs(x - y) for x, y in zip(a[cfg][k][:9], b[cfg][k][:9])), 7)] for k in a[cfg]}
-        rest = {k: v for k, v in moved.items() if not any(m in k for m in MOVES)}
-        out[cfg] = dict(parts=len(moved), largest_rest_mm=max(v[0] for v in rest.values()), largest_rest_rotation=max(v[1] for v in rest.values()), knob_group={k: v for k, v in moved.items() if k not in rest},
-                        rest_over_0001={k: v for k, v in rest.items() if v[0] > 0.001})
+        knob = {k: v for k, v in moved.items() if any(m in k for m in MOVES)}
+        ndl = {k: v for k, v in moved.items() if "SearNeedle-" in k}
+        rest = {k: v for k, v in moved.items() if k not in knob and k not in ndl}
+        r = lambda q, k: math.dist(q[cfg][k][9:], q[cfg]["A. Slider-1/SearRoller-1"][9:])  # noqa: E731
+        out[cfg] = dict(parts=len(moved), largest_rest_mm=max(v[0] for v in rest.values()), largest_rest_rotation=max(v[1] for v in rest.values()), knob_group=knob,
+                        rest_over_0001={k: v for k, v in rest.items() if v[0] > 0.001},
+                        rolling_needles=dict(count=len(ndl), largest_mm=max(v[0] for v in ndl.values()), largest_radius_change_mm=round(max(abs(r(a, k) - r(b, k)) for k in ndl), 5)))
     return out
 
 
@@ -114,28 +121,35 @@ def stage_before():
     close_own(discard=True)
 
 
-def stage_assemblies():
-    for rel in ("Assemblies/A. Handles.SLDASM", "Assemblies/PX2.SLDASM"):
-        as_backed_up(rel)
-    before = json.load(open(OUT + "/places_before.json"))
+def stage_handles():
+    """The knob's mates are in A. Handles, so only this assembly is saved."""
+    as_backed_up("Assemblies/A. Handles.SLDASM")
     h = open_doc(ROOT + "/Assemblies/A. Handles.SLDASM")
     activate(h)
     own_files()
     h.EditRebuild3()
-    assert not whats_wrong(h), whats_wrong(h)
-    p = open_doc(ROOT + "/Assemblies/PX2.SLDASM")
+    print("A. Handles", keep(h))
+    close_own(discard=True)
+
+
+def stage_after():
+    """PX2 read-only: it takes the knob's new place from A. Handles, so its file stays as he left it."""
+    as_backed_up("Assemblies/PX2.SLDASM")
+    p = open_doc(ROOT + "/Assemblies/PX2.SLDASM", readonly=True)
     activate(p)
     own_files()
     start = cast(p.ConfigurationManager, "IConfigurationManager").ActiveConfiguration.Name
+    before = json.load(open(OUT + "/places_before.json"))
+    opened = compare({start: before[start]}, {start: places(p)})[start]["knob_group"]       # as opened, before any rebuild
     after = poses(p, start)
     json.dump(after, open(OUT + "/places_after.json", "w", newline="\n"))
     c = compare(before, after)
+    c["knob_group_as_opened_no_rebuild"] = opened
+    close_own(discard=True)
     json.dump(c, open(OUT + "/places.json", "w", newline="\n"), indent=1)
     print(json.dumps(c))
-    assert all(not v["rest_over_0001"] and all(m[0] <= 0.01 for m in v["knob_group"].values()) for v in c.values()), "a part moved more than allowed: nothing saved"
-    if globals().get("SAVE", True):
-        print("A. Handles", keep(h), "PX2", start, keep(p))
-    close_own(discard=not globals().get("SAVE", True))
+    for v in (c[k] for k in before):
+        assert not v["rest_over_0001"] and all(0.005 < m[0] <= 0.01 for m in v["knob_group"].values()) and v["rolling_needles"]["largest_radius_change_mm"] <= 0.001, "a part is not where it should be"
 
 
 if globals().get("STAGE"):
