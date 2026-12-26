@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Folding handle in 3D</title>
+<meta name="claude:search" content="Interactive 3D model of a folding wooden crossbow handle on two metal bones. Turn, zoom and pan it, slide it from down to folded, see through the wood, take it apart, hide the bow and tap a part for its name. A light or dark full-screen 3D viewer with a slider underneath.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#1d1f21);--ink:light-dark(#1f2326,#f1efeb);--soft:light-dark(#575d62,#b3b6b8);--panel:light-dark(#fff,#121415);--line:light-dark(#cfd1d1,#3d4245);--wood:light-dark(#a65a22,#e39a5b);--onwood:light-dark(#fff,#1f1206)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+#view{position:relative;flex:1;min-height:0;overflow:hidden}
+#view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}
+#view canvas:active{cursor:grabbing}
+h1{position:absolute;left:16px;top:12px;margin:0;font-size:clamp(23px,5.6vw,34px);line-height:1.05;font-weight:700;letter-spacing:-.01em;pointer-events:none;z-index:1}
+#reset{position:absolute;right:12px;top:8px;z-index:2}
+#ver{position:absolute;left:50%;top:8px;transform:translateX(-50%);display:flex;z-index:2}#ver button:first-child{border-radius:6px 0 0 6px}#ver button:last-child{border-radius:0 6px 6px 0;border-left:0}#ver button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+@media(max-width:760px){#ver{left:16px;top:52px;transform:none}}
+button:disabled{opacity:.45;cursor:default}
+#wait{position:absolute;left:16px;right:16px;top:44%;text-align:center;z-index:1}
+#wait progress{display:block;width:min(260px,70%);margin:10px auto 0;height:8px;accent-color:var(--wood)}
+#tag,.dim{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;z-index:1}
+#tag{background:var(--ink);color:var(--bg);font-weight:650;padding:6px 12px;border-radius:6px}
+#tag:after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.dim{background:var(--panel);color:var(--ink);font-size:14px;font-weight:600;padding:1px 7px;border-radius:4px;border:1px solid var(--line)}
+#sizes{position:absolute;left:16px;bottom:10px;margin:0;display:grid;grid-template-columns:auto auto;gap:2px 12px;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px;z-index:1;pointer-events:none;white-space:nowrap}
+#sizes dt{color:var(--soft)}#sizes dd{margin:0;font-variant-numeric:tabular-nums}
+#panel{background:var(--panel);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-left,0px)) 10px}
+#in{max-width:980px;margin:auto;display:grid;gap:10px}
+#fold{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;align-items:center}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 12px;cursor:pointer;touch-action:manipulation}
+#play{background:var(--wood);border-color:var(--wood);color:var(--onwood);min-width:84px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--wood);touch-action:none}
+#sw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.2fr) minmax(0,.8fr);gap:8px}
+#sw button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--wood);outline-offset:2px}
+#note{margin:0;text-wrap:balance;color:var(--soft);font-size:14px;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:560px){#sw{grid-template-columns:repeat(3,minmax(0,1fr))}#sw button{padding:0 6px;font-size:15px}}
+@media(min-width:900px){#in{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center;max-width:1320px;column-gap:24px}#note{grid-column:1/-1}}
+@media(max-height:480px){#sw{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.2fr) minmax(0,.8fr)}#note{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<main id="view">
+ <h1>Folding handle</h1>
+ <div id="ver" role="group" aria-label="Which design"><button id="before" type="button" aria-pressed="false">Before</button><button id="new" type="button" aria-pressed="true">New</button></div>
+ <button id="reset" type="button">Reset view</button>
+ <div id="wait" role="status"><span id="msg">Loading the 3D model</span><progress id="bar" max="1" value="0" aria-label="Loading"></progress></div>
+ <div id="tag" role="status" hidden></div>
+ <dl id="sizes" hidden><dt>Grip</dt><dd>29.6 mm wide, 140 long</dd><dt>Widest</dt><dd>38.5 mm wide</dd><dt>Down</dt><dd>184 mm high, 115 long</dd><dt>Folded</dt><dd>142 mm high, 130 long</dd></dl>
+</main>
+<section id="panel" aria-label="Controls"><div id="in">
+ <div id="fold"><button id="play" type="button">Fold</button><label for="way">Down</label><input id="way" type="range" min="0" max="360" step="1" value="0" aria-label="Fold the handle, from down to folded"><span>Folded</span></div>
+ <div id="sw"><button id="bow" type="button" aria-pressed="true">Bow</button><button id="top" type="button" aria-pressed="true">Wood on top</button><button id="glass" type="button" aria-pressed="false">See-through wood</button><button id="apart" type="button" aria-pressed="false">Take apart</button><button id="size" type="button" aria-pressed="false">Sizes</button></div>
+ <p id="note">Tap a part for its name. Simulated design, nothing built yet.</p>
+</div></section>
+<script type="module" src="./viewer.js"></script>
+</body></html>

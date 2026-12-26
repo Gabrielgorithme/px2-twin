@@ -1,0 +1,467 @@
+{
+ "band": {
+  "folded": {
+   "slips_mm_short_of_home": [
+    0.75,
+    2.0
+   ],
+   "key_still_out_mm": [
+    3.21,
+    3.92
+   ],
+   "holds_the_full_pull_to_mm": 0.5
+  },
+  "down": {
+   "slips_mm_short_of_home": [
+    1.0,
+    3.25
+   ],
+   "key_still_out_mm": [
+    3.22,
+    4.22
+   ],
+   "holds_the_full_pull_to_mm": 0.75
+  }
+ },
+ "checks": {
+  "overlaps_over_mm3": 0.5,
+  "parts_that_stay_together_down": {
+   "pin A0 / short link": 0.55,
+   "pin A / short link": 0.53,
+   "short link / set screw A0": 1.08,
+   "short link / set screw A": 1.07,
+   "wood right / lever pin": 8.43
+  },
+  "overlaps_worst_mm3_at_way_at_pull": {
+   "body middle / key": [
+    14.84,
+    0,
+    0
+   ],
+   "bow piece / pin A0": [
+    0.98,
+    0.9,
+    4.54
+   ],
+   "bow piece / pin B0": [
+    0.78,
+    0.075,
+    5.4
+   ]
+  },
+  "cutter_r1_1_misses_mm2": {
+   "outlines": {
+    "bone": 0.0,
+    "ear": 0.04,
+    "long_link": 0.0,
+    "short_link": 0.0,
+    "tongue": 2.03,
+    "bar": 0.0,
+    "key_end": 0.0,
+    "key_mid": 0.0,
+    "rod": 0.25,
+    "lever": 0.0,
+    "core": 1.0
+   },
+   "openings": {
+    "key_slot": 0.0,
+    "crank_window": 0.0,
+    "crank_slot": 0.0,
+    "bar_slot": 0.0,
+    "short_link_room": 0.66,
+    "bone_windows": 0.0
+   }
+  },
+  "hand": {
+   "way_turn_deg_bone_to_bow_long_link_to_bow_mm": [
+    [
+     0.0,
+     -0.0,
+     0.0,
+     9.0
+    ],
+    [
+     0.125,
+     22.0,
+     10.6,
+     12.9
+    ],
+    [
+     0.25,
+     44.0,
+     20.2,
+     14.1
+    ],
+    [
+     0.375,
+     67.0,
+     24.6,
+     14.1
+    ],
+    [
+     0.5,
+     91.0,
+     24.8,
+     14.1
+    ],
+    [
+     0.625,
+     114.0,
+     24.7,
+     14.1
+    ],
+    [
+     0.75,
+     137.0,
+     24.8,
+     14.1
+    ],
+    [
+     0.875,
+     155.0,
+     23.0,
+     14.1
+    ],
+    [
+     1.0,
+     159.0,
+     17.7,
+     14.1
+    ]
+   ],
+   "grip_middle_to_links_folded_mm": 24.2,
+   "everything_folded_to_arm_sweep_mm": 4.7
+  },
+  "pins_held_in": {
+   "way_A0_covered_mm2_gap_mm_A_covered_gap": [
+    [
+     0.0,
+     44.0,
+     0.0,
+     0.7,
+     0.0
+    ],
+    [
+     0.05,
+     37.0,
+     0.0,
+     4.2,
+     0.0
+    ],
+    [
+     0.1,
+     29.1,
+     0.0,
+     9.4,
+     0.0
+    ],
+    [
+     0.15,
+     21.1,
+     0.0,
+     15.8,
+     0.0
+    ],
+    [
+     0.2,
+     13.6,
+     0.0,
+     23.1,
+     0.0
+    ],
+    [
+     0.25,
+     7.1,
+     0.0,
+     30.9,
+     0.0
+    ],
+    [
+     0.3,
+     2.2,
+     0.0,
+     38.5,
+     0.0
+    ],
+    [
+     0.35,
+     0.0,
+     0.1,
+     45.3,
+     0.0
+    ],
+    [
+     0.4,
+     0.0,
+     0.8,
+     50.0,
+     0.0
+    ],
+    [
+     0.45,
+     0.0,
+     1.5,
+     50.3,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     2.0,
+     50.3,
+     0.0
+    ],
+    [
+     0.55,
+     0.0,
+     2.3,
+     50.3,
+     0.0
+    ],
+    [
+     0.6,
+     0.0,
+     2.6,
+     50.3,
+     0.0
+    ],
+    [
+     0.65,
+     0.0,
+     2.8,
+     50.3,
+     0.0
+    ],
+    [
+     0.7,
+     0.0,
+     2.8,
+     50.3,
+     0.0
+    ],
+    [
+     0.75,
+     0.0,
+     2.8,
+     49.5,
+     0.0
+    ],
+    [
+     0.8,
+     0.0,
+     2.8,
+     37.4,
+     0.0
+    ],
+    [
+     0.85,
+     0.0,
+     2.8,
+     19.5,
+     0.0
+    ],
+    [
+     0.9,
+     0.0,
+     2.7,
+     4.5,
+     0.0
+    ],
+    [
+     0.95,
+     0.0,
+     2.4,
+     0.0,
+     0.5
+    ],
+    [
+     1.0,
+     0.0,
+     1.6,
+     0.0,
+     1.7
+    ]
+   ],
+   "covered_least_mm2": {
+    "A0": 0.0,
+    "A": 0.0
+   },
+   "glued_pin_end_at_most_mm": 9.2,
+   "long_link_inner_face_at_least_mm": 9.2,
+   "glue_MPa": {
+    "repeated": 2.4,
+    "once": 3.25
+   },
+   "friction": {
+    "greased": 0.12,
+    "dry": 0.2
+   },
+   "glue_u": {
+    "cocking, A0": {
+     "pin_N": 1438,
+     "greased": 0.36,
+     "dry": 0.6
+    },
+    "cocking, A": {
+     "pin_N": 1327,
+     "greased": 0.33,
+     "dry": 0.55
+    },
+    "cocking, B0": {
+     "pin_N": 1305,
+     "greased": 0.26,
+     "dry": 0.43
+    },
+    "cocking, B": {
+     "pin_N": 1305,
+     "greased": 0.26,
+     "dry": 0.43
+    },
+    "jammed, A0": {
+     "pin_N": 2309,
+     "greased": 0.42,
+     "dry": 0.71
+    },
+    "jammed, A": {
+     "pin_N": 2236,
+     "greased": 0.41,
+     "dry": 0.68
+    },
+    "jammed, B0": {
+     "pin_N": 2134,
+     "greased": 0.31,
+     "dry": 0.52
+    },
+    "jammed, B": {
+     "pin_N": 2134,
+     "greased": 0.31,
+     "dry": 0.52
+    },
+    "knock down, A0": {
+     "pin_N": 1271,
+     "greased": 0.23,
+     "dry": 0.39
+    },
+    "knock down, A": {
+     "pin_N": 1271,
+     "greased": 0.23,
+     "dry": 0.39
+    },
+    "knock down, B0": {
+     "pin_N": 1945,
+     "greased": 0.29,
+     "dry": 0.48
+    },
+    "knock down, B": {
+     "pin_N": 1945,
+     "greased": 0.29,
+     "dry": 0.48
+    },
+    "knock folded, A0": {
+     "pin_N": 3118,
+     "greased": 0.57,
+     "dry": 0.95
+    },
+    "knock folded, A": {
+     "pin_N": 3112,
+     "greased": 0.57,
+     "dry": 0.95
+    },
+    "knock folded, B0": {
+     "pin_N": 3405,
+     "greased": 0.5,
+     "dry": 0.83
+    },
+    "knock folded, B": {
+     "pin_N": 3602,
+     "greased": 0.53,
+     "dry": 0.88
+    }
+   }
+  },
+  "width_mm": {
+   "body left": 13.0,
+   "body right": 13.0,
+   "body middle": 21.1,
+   "cheek left": 6.3,
+   "cheek right": 6.4,
+   "bow piece": 46.6,
+   "M6 left": 10.0,
+   "M6 middle": 10.0,
+   "M6 right": 10.0,
+   "pin A0": 18.0,
+   "pin B0": 28.0,
+   "pin A": 18.0,
+   "pin B": 28.0,
+   "short link": 8.0,
+   "long link left": 5.0,
+   "long link right": 5.0,
+   "set screw A0": 3.0,
+   "set screw A": 3.0,
+   "set screw B0 left": 3.0,
+   "set screw B0 right": 3.0,
+   "set screw B left": 3.0,
+   "set screw B right": 3.0,
+   "bone left": 5.0,
+   "bone right": 5.0,
+   "core": 8.3,
+   "wood left": 14.09,
+   "wood right": 14.46,
+   "spacer 1": 8.4,
+   "spacer 2": 8.4,
+   "spacer 3": 8.4,
+   "key": 28.8,
+   "lever": 4.8,
+   "crank pin": 16.0,
+   "lever pin": 22.0,
+   "lever screw": 2.2,
+   "clamp screw 1": 23.5,
+   "clamp screw 2": 23.5,
+   "clamp screw 3": 23.5
+  }
+ },
+ "mass_g": {
+  "body left": 74.4,
+  "body right": 69.7,
+  "body middle": 97.2,
+  "cheek left": 3.2,
+  "cheek right": 3.1,
+  "bow piece": 60.0,
+  "M6 left": 3.1,
+  "M6 middle": 3.1,
+  "M6 right": 3.1,
+  "pin A0": 7.1,
+  "pin B0": 11.0,
+  "pin A": 7.1,
+  "pin B": 11.0,
+  "short link": 6.9,
+  "long link left": 9.4,
+  "long link right": 9.4,
+  "set screw A0": 0.2,
+  "set screw A": 0.2,
+  "set screw B0 left": 0.2,
+  "set screw B0 right": 0.2,
+  "set screw B left": 0.3,
+  "set screw B right": 0.3,
+  "bone left": 75.0,
+  "bone right": 75.7,
+  "core": 22.0,
+  "wood left": 11.8,
+  "wood right": 16.5,
+  "spacer 1": 1.4,
+  "spacer 2": 1.4,
+  "spacer 3": 1.4,
+  "key": 9.1,
+  "lever": 3.0,
+  "crank pin": 1.6,
+  "lever pin": 4.4,
+  "lever screw": 1.0,
+  "clamp screw 1": 4.5,
+  "clamp screw 2": 4.5,
+  "clamp screw 3": 4.5,
+  "total": 618,
+  "without_wood": 561,
+  "goes_away_today": 343,
+  "option_2": 336
+ }
+}
