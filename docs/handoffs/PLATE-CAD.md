@@ -6,7 +6,7 @@ Status: ready.
 - **Room to the carriage over its whole path: 0.217 mm** (limit 0.2), at the plate's top edge; liner 0.226 (0.235 before). The 0.15 of session 3 was only the liner's rubbing face at its designed 0.1 mm.
 - **SolidWorks crashed at 16:35, after the save,** during a read-only overlap check of PX2. No real file was damaged: 213 files against the backup, only the five differ, all five equal to the replay's end hashes. Nothing restored.
 - **Strength, notch and pockets solved together on the saved shape,** 9 in 10: plates u 0.85 or less at 0.05 to 0.15 mm play.
-- **Miss: the guide at its front lug reads u 0.86 to 0.87 at 0.05 mm play** (target 0.85; 0.69 to 0.76 at more play). GUIDE-GLUE had 0.80 for the same round. **The worst of 30 passes yield:** guide 1.08, plate web 1.00, rear pocket up to 1.13 at loose play.
+- **Miss: the guide at its front lug reads u 0.86 to 0.87 at 0.05 mm play** (target 0.85; 0.69 to 0.76 at more play). GUIDE-GLUE had 0.80 for the same round. **The worst of 30 passes yield:** guide 1.08, plate web 1.02, rear pocket up to 1.13 at loose play.
 - **The CAD notch is up to 0.13 mm off MID-WEB's shape** (99 % within 0.067, spec 0.05), so it was solved again, as the spec asks.
 
 Check first: `strength.py` (`loads`, its two spring fits), `check.py` (`inside`), `edit.replay.json`.
@@ -20,7 +20,7 @@ Strength: typical / 9 in 10 / worst of 30 sets of inputs, the higher of two spri
 | Room, liner's walls | 0.29 / 0.226 mm (two sides) | 0.2 | 0.026 | same | `check.json` |
 | Guide to carriage pin; to the slot's edge | 1.39; 0.78 mm | 1.40; 0.79 expected | - | guide's corner read in CAD, pin and edge from GUIDE-GLUE | `guide_glue/room.json` |
 | Web, 0.05 mm play | 0.51 / 0.82 / 0.98 (finer mesh 0.84 at 9 in 10) | 460 MPa | 0.84 | simulated, two densities | `strength/loads_*.json` |
-| Web, 0.15 mm play | 0.51 / 0.82 / 1.00 (finer mesh 0.85) | 460 | 0.85 | same | same |
+| Web, 0.15 mm play | 0.51 / 0.82 / 1.00 (finer mesh 0.85, worst 1.02) | 460 | 0.85 | same | same |
 | Plate at the rear pocket, play 0.05 / 0.10 / 0.15 | 9 in 10: 0.62 / 0.75 / 0.85; worst 0.92 / 1.10 / 1.13 | 460 | 0.85 | simulated, bending converged +1.9 % | same |
 | Guide, front lug, 0.05 | 0.41 / 0.87 / 1.08 | 276 | **0.87** | simulated; bending +0.7 %, lug force 4 % on two densities | same |
 | Guide, rear lug, 0.05 | 0.35 / 0.60 / 0.82 | 276 | 0.60 | simulated, lug force one density | same |
