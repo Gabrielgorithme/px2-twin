@@ -2726,6 +2726,46 @@
    "test_budget_min": 5
   },
   {
+   "id": "HANDLE-WORRIES",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Everything that will really go wrong with the folding handle",
+   "spec": "run2/specs/HANDLE-WORRIES.md",
+   "acceptance": [
+    "One plain page: worries sorted into fix, mock-up, paranoid, each fix concrete."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 5
+  },
+  {
+   "id": "HANDLE-DESIGN-6",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [
+    "HANDLE-DESIGN-5"
+   ],
+   "dep_reason": {
+    "HANDLE-DESIGN-5": "the design it changes"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The handle with a smaller linkage, a harmonious upper part, and the real worries fixed",
+   "spec": "run2/specs/HANDLE-DESIGN-6.md",
+   "acceptance": [
+    "One design with solids, size behind the grip old against new, u <= 0.85, worries answered, a 3D page with before and new; parked for his go."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
    "id": "HOLDER-CAD",
    "tier": 2,
    "mode": "auto",
