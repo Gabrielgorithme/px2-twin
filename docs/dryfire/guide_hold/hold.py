@@ -18,8 +18,10 @@ X0, X1, NB = -172.0, -11.8, 84  # the guide's beam, as hits/parts.py has it
 S0, S1 = -181.6, -11.8
 K_TIE = 5e7
 N_WEB = 4  # pieces of beam that stand for the web, x -11.8 to -4.2
-FRONT = (2e8, 2 * 225.46, 0.226)  # the strips' front end, both plates: N/m, N m/rad, and the web's stiffness against the last piece of the strip (fit.py)
-WEB = (0.937, 790.2)  # MPa in the web per N and per N m at the strips' front end, one plate (fit.py)
+# The runs were made with the fit to the first plate mesh; the final one (fit.json: 203.6, 0.24; 1.205, 756) gives the web's stress within 5 % of it.
+FRONT = (2e8, 2 * 225.46, 0.226)  # the strips' front end, both plates: N/m, N m/rad, and the web's bending stiffness over the strip's
+WEB = (0.937, 790.2)  # MPa on the web's sharp edge per N and per N m at the strips' front end, one plate
+LOCAL = 0.30  # MPa at a screw hole of the guide per N of its pair (plate_fe.json, guide_screw_*)
 
 
 @dataclass(frozen=True)
@@ -144,11 +146,14 @@ class Held:
         L = np.vstack([self.S, self.F])
         o = dict(guide_MPa=0.0, guide_at_x=0.0, strip_MPa=0.0, web_MPa=0.0, web_N=0.0, guide_front_end_up_mm=0.0, guide_down_mm=0.0)
         hold, floor = np.zeros((2, nS)), np.zeros(len(self.F))
+        mid = (self.x[1:] + self.x[:-1]) / 2
+        near = [np.abs(mid - t * 1e-3) < 2.2e-3 for t in self.s.screws]
+        o |= {f"guide_at_screws_{i}_MPa": 0.0 for i in range(nS)}
         for _, p in groups:
             n = len(p[0][1])
             ig = np.clip(np.round((p[0][0] - self.x[0]) / (self.x[1] - self.x[0])).astype(int), 0, len(self.x) - 1)
             ip = np.clip(np.round((p[1][0] - self.xs[0]) / (self.xs[1] - self.xs[0])).astype(int), 0, len(self.xs) - 1)
-            Q = np.zeros((n + tail, len(w2)))
+            Q, R = np.zeros((n + tail, len(w2))), np.zeros((n + tail, nS))
             for i in range(n + tail):
                 a = self.weight - w2 * q - c * v
                 if i < n:
@@ -163,17 +168,20 @@ class Held:
                     r[:nS] = -K_TIE * (np.maximum(u[:nS] - gap, 0) - np.maximum(-u[:nS] - gap, 0))
                 v = v + (a + r @ L) * dt
                 q = q + v * dt
-                Q[i] = q
+                Q[i], R[i] = q, r[:nS]
                 floor = np.maximum(floor, r[nS:])
                 if self.play:
                     hold[0], hold[1] = np.maximum(hold[0], -r[:nS]), np.maximum(hold[1], r[:nS])
-            Q = Q[::2]
+            Q, R = Q[::2], np.abs(R[::2])
             s = np.abs(Q @ self.Bg.T).max(0) * 1e-6
             if s.max() > o["guide_MPa"]:
                 o["guide_MPa"], o["guide_at_x"] = float(s.max()), float((self.x[s.argmax()] + self.x[s.argmax() + 1]) / 2 * 1e3)
             if not self.play and nS:
                 t = K_TIE * Q @ self.S.T
+                R = np.abs(t)
                 hold[0], hold[1] = np.maximum(hold[0], t.max(0)), np.maximum(hold[1], -t.min(0))
+            for i, k in enumerate(near):  # bending there, 1.2 times for the metal the holes take, plus the screws' own push, at the same moment
+                o[f"guide_at_screws_{i}_MPa"] = max(o[f"guide_at_screws_{i}_MPa"], float((1.2e-6 * np.abs(Q @ self.Bg[k].T).max(1) + LOCAL * R[:, i]).max()))
             w, z = np.abs(Q @ self.W.T).max(0), Q @ self.G.T
             for k, e in (("strip_MPa", np.abs(Q @ self.Bp[:-N_WEB].T).max() * 1e-6), ("web_MPa", w[0]), ("web_N", w[1]), ("guide_front_end_up_mm", z[:, -1].max() * 1e3), ("guide_down_mm", -z.min() * 1e3)):
                 o[k] = max(o[k], float(e))

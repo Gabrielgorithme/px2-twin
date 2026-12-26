@@ -4,7 +4,7 @@
 
 Screw M2 x 6, plain steel 45H: core 1.51 mm; half a pair's load each; as a pin across the 0.1 mm gap, held in the thread on one side and in the guide on the
 other (arm 0.5 + 0.1 + 0.5 = 1.1 mm, a quarter of 2 mm on each side). Yield 1100 MPa assumed (450 HV class).
-Guide at a screw hole: FE stress per 100 N of a pair, plus the run's highest bending wherever it is (they rarely meet). Hand numbers unless said."""
+Guide at a screw hole: bending there (x 1.2 for the metal taken) plus FE's local stress per N, moment by moment (hold.py). Hand numbers unless said."""
 from __future__ import annotations
 
 import json
@@ -21,7 +21,6 @@ def main() -> None:
     F = json.loads((HERE / "plate_fe.json").read_text(encoding="utf-8"))["cases"]
     fit = json.loads((HERE / "fit.json").read_text(encoding="utf-8"))["fe_over_beam"]
     slot = max(v["slot's rear end"] for v in fit.values())
-    per = max(F["guide_screw_rear"]["spots"]["rear screw hole"]["MPa"], F["guide_screw_front"]["spots"]["front screw hole"]["MPa"]) / 100
     out = {}
     A, W = math.pi * CORE**2 / 4, math.pi * CORE**3 / 32
     for s in ("today", "held", "held_play"):
@@ -40,7 +39,7 @@ def main() -> None:
         add("OutPlateV2 strip, slot's rear end", [q * F["out_middle"]["peak_MPa"] / 409.0 for q in r["outplate_strip_MPa_in_the_run"]], AL7)
         if s != "today":
             N = [max(r[f"screws_{i}_{k}_N"][j] for i in (0, 1) for k in ("pull", "push")) for j in range(3)]
-            add("guide at a screw hole, with its bending", [q * per + b for q, b in zip(N, g)], AL6)
+            add("guide at a screw hole, with its bending", [max(a, b) for a, b in zip(r["guide_at_screws_0_MPa"], r["guide_at_screws_1_MPa"])], AL6)
             add("screw, bending with shear", [math.hypot(q / 2 * ARM / W, 3**0.5 * q / 2 / A) for q in N], STEEL)
             o["load on one screw, N"] = [round(q / 2) for q in N]
         out[s] = o
