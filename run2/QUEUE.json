@@ -2799,7 +2799,7 @@
     "MID-WEB": "the shape it draws"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
-   "title": "The inner plates' rounded notch in his CAD, with the bolt guide's screws if he said yes",
+   "title": "The inner plates' rounded notch and the bolt guide's closed pockets in his CAD",
    "spec": "run2/specs/PLATE-CAD.md",
    "acceptance": [
     "Saved with a clean rebuild; at least 0.2 mm to the carriage over its whole travel; old against new picture."
