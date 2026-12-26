@@ -2,45 +2,45 @@
  "label": "simulated on CAD geometry, nominal, mm",
  "shape": {
   "plate": {
-   "volume_mm3": 12631.18,
+   "volume_mm3": 12641.65,
    "solved_volume_mm3": 12674.88,
    "cad_to_solved": {
-    "largest": 0.132,
+    "largest": 0.131,
     "at": [
-     -9.64,
-     7.01,
-     22.87
+     -9.61,
+     6.9,
+     22.85
     ],
     "p99": 0.067
    },
    "solved_to_cad": {
-    "largest": 3.171,
+    "largest": 0.132,
     "at": [
-     -4.51,
-     3.0,
-     19.37
+     -9.61,
+     6.81,
+     23.0
     ],
     "p99": 0.067
    }
   },
   "mirror": {
-   "volume_mm3": 12631.17,
+   "volume_mm3": 12641.65,
    "solved_volume_mm3": 12674.88,
    "cad_to_solved": {
-    "largest": 0.132,
+    "largest": 0.131,
     "at": [
-     -9.64,
-     7.22,
-     22.87
+     -9.6,
+     7.29,
+     22.85
     ],
     "p99": 0.067
    },
    "solved_to_cad": {
-    "largest": 3.171,
+    "largest": 0.132,
     "at": [
-     -4.51,
-     3.0,
-     19.37
+     -9.61,
+     6.7,
+     23.0
     ],
     "p99": 0.067
    }
@@ -54,34 +54,34 @@
     6.15,
     23.0
    ],
-   "points": 25123
+   "points": 25118
   },
   "mirror": {
-   "least": 0.218,
+   "least": 0.217,
    "at": [
     -10.89,
     6.15,
     23.0
    ],
-   "points": 25121
+   "points": 25098
   },
   "liner": {
    "least": 0.15,
    "at": [
-    -9.75,
+    4.79,
     7.95,
-    22.92
+    8.95
    ],
-   "points": 8270
+   "points": 8274
   },
   "liner_mirror_side": {
    "least": 0.15,
    "at": [
-    -7.65,
+    4.79,
     7.95,
-    21.85
+    8.95
    ],
-   "points": 8270
+   "points": 8274
   }
  }
 }
