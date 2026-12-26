@@ -473,6 +473,10 @@ Total: **26.26 €** + shipping (not read).
 - **Limb-clamp M4 x 14 (8, two per clamp, through the black POM spacers):** 1.0 N·m, then re-tighten to 1.0 N·m once
   after the first shooting session (POM settles). Not more: at a full M4 hand torque the spacer sees up to 76 MPa.
   Without a torque driver, 1.0 N·m is about 1.5 kg pulled at the end of the long arm (70 mm) of the 3 mm hex key.
+- **Rear limb-holder M4 x 8 12.9 (K22, 4 screws, two per holder): 2.4 N·m**, with the 3 mm hex key. Without a torque driver: about 3.5 kg pulled at the end of
+  the long arm (70 mm). **Tighten twice:** the first time dry, before you mill and ream the pin hole, to settle the faces; at final assembly with medium
+  threadlocker (C02) wet on the thread, 2.4, loosen and tighten again to 2.4 one screw at a time before it sets. It gives about 3.3 kN per screw, 2.7 to 4.1 kN
+  (friction K 0.16-0.20 and a wrench within 10 % assumed). HOLDER-THREAD.
 - **Cam axle length (P17), before the final grind of each axle:** measure the bore depth of its two clamps and the cam-to-clamp room, and grind
   the axle to the measured floor-to-floor distance less 0.1 (26.2 nominal, so 26.1). Never under 26.0: the clamps would touch the cam. The 17 mm
   by the punch's head are not used.
@@ -519,7 +523,7 @@ drawn" means the CAD's alloy steel (12.9 was bought in the first pass); only two
 | K08 | M3 x 8 | countersunk ISO 10642 | any steel grade (no load case quoted, S7) | 13 | Countersunk M3 joints in the BOM |
 | K09 | M3 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 5 + 3 | With the M3 screws |
 | K10-K13 | M4 x 8 (4), x 14 (8), x 18 (8), x 30 (6) | socket head ISO 4762 | as drawn | 26 | Front limb holders, riser, handle and plate bolts (cut x 18 from a x 20 if needed). The 8 limb-clamp M4 x 14 (through the POM spacer): **1.0 N·m**, re-tighten once after the first session (BOW-PAPER) |
-| K22 | M4 x 8 | socket head ISO 4762 | **12.9 only** (dry fire: u 0.43 in 12.9, 0.74 in 8.8, simulated) | 4 | Rear limb holders, 2 per side, with medium threadlocker (C02) (HOLDER-CAD) |
+| K22 | M4 x 8 | socket head ISO 4762 | **12.9 only** (dry fire: u 0.43 in 12.9, 0.74 in 8.8, simulated) | 4 | Rear limb holders, 2 per side, with medium threadlocker (C02): **2.4 N·m**, tighten twice ("Assembly notes", HOLDER-THREAD) |
 | K14 | M4 x 12 | countersunk ISO 10642 | **12.9** (HANDLES: margin 2.16 in 12.9, 1.26 in 8.8) | 2 | Hold the tensioner on the riser lip |
 | K15 | M4 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 9 + 8 | With the M4 screws |
 | K16 | M5 x 50 | socket head ISO 4762 | as drawn | 2 | Bottom limb retainer bolts |
