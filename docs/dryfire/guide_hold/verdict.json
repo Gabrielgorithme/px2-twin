@@ -1,5 +1,5 @@
 {
- "label": "simulated load on assumed inputs, elastic; typical, 9 in 10, worst (30 runs today, 60 held, 30 in each set)",
+ "label": "simulated load on assumed inputs, elastic; typical, 9 in 10, worst (30 runs today, 60 held, 30 in each set alone)",
  "shapes": {
   "today": {
    "guide, bending": {
@@ -97,302 +97,706 @@
   "held": {
    "guide, bending": {
     "MPa": [
-     70,
-     103,
+     71,
+     106,
      142
     ],
     "limit_MPa": 276.0,
     "u": [
      0.26,
-     0.37,
+     0.38,
      0.51
     ]
    },
    "MidPlateV2 strip, slot's rear end": {
     "MPa": [
-     174,
-     301,
-     450
-    ],
-    "limit_MPa": 460.0,
-    "u": [
-     0.38,
-     0.65,
-     0.98
-    ]
-   },
-   "MidPlateV2 strip, front lug pocket, 0.2 mm corner": {
-    "MPa": [
-     148,
-     251,
-     334
-    ],
-    "limit_MPa": 460.0,
-    "u": [
-     0.32,
-     0.55,
-     0.73
-    ]
-   },
-   "MidPlateV2 strip, rear lug pocket, 0.2 mm corner": {
-    "MPa": [
-     180,
-     276,
-     402
-    ],
-    "limit_MPa": 460.0,
-    "u": [
-     0.39,
-     0.6,
-     0.87
-    ]
-   },
-   "MidPlateV2 web, on its sharp edge": {
-    "MPa": [
-     364,
-     543,
-     794
-    ],
-    "limit_MPa": 460.0,
-    "u": [
-     0.79,
-     1.18,
-     1.73
-    ]
-   },
-   "MidPlateV2 web, 0.8 mm from that edge": {
-    "MPa": [
-     218,
+     184,
      326,
-     476
-    ],
-    "limit_MPa": 460.0,
-    "u": [
-     0.47,
-     0.71,
-     1.04
-    ]
-   },
-   "OutPlateV2 strip, slot's rear end": {
-    "MPa": [
-     183,
-     342,
-     489
+     397
     ],
     "limit_MPa": 460.0,
     "u": [
      0.4,
-     0.74,
+     0.71,
+     0.86
+    ]
+   },
+   "MidPlateV2 strip, front lug pocket, 0.2 mm corner": {
+    "MPa": [
+     164,
+     251,
+     333
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.36,
+     0.55,
+     0.72
+    ]
+   },
+   "MidPlateV2 strip, rear lug pocket, 0.2 mm corner": {
+    "MPa": [
+     188,
+     309,
+     373
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.41,
+     0.67,
+     0.81
+    ]
+   },
+   "MidPlateV2 web, on its sharp edge": {
+    "MPa": [
+     394,
+     585,
+     765
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.86,
+     1.27,
+     1.66
+    ]
+   },
+   "MidPlateV2 web, 0.8 mm from that edge": {
+    "MPa": [
+     236,
+     351,
+     459
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.51,
+     0.76,
+     1.0
+    ]
+   },
+   "OutPlateV2 strip, slot's rear end": {
+    "MPa": [
+     169,
+     324,
+     489
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.37,
+     0.7,
      1.06
     ]
    },
    "MidPlateV2 strip, at its screw holes": {
     "MPa": [
-     171,
-     269,
-     374
+     180,
+     279,
+     416
     ],
     "limit_MPa": 460.0,
     "u": [
-     0.37,
-     0.58,
-     0.81
+     0.39,
+     0.61,
+     0.9
     ]
    },
    "guide at the rear screw holes, with its bending": {
     "MPa": [
-     94,
-     157,
-     174
+     93,
+     172,
+     192
     ],
     "limit_MPa": 276.0,
     "u": [
      0.34,
-     0.57,
-     0.63
+     0.62,
+     0.7
     ]
    },
    "guide at the front screw holes, with its bending": {
     "MPa": [
-     142,
-     202,
-     287
+     141,
+     234,
+     305
     ],
     "limit_MPa": 276.0,
     "u": [
      0.51,
-     0.73,
-     1.04
+     0.85,
+     1.11
     ]
    },
    "screw, bending with shear": {
     "MPa": [
-     404,
-     638,
+     399,
+     648,
      947
     ],
     "limit_MPa": 1100.0,
     "u": [
-     0.37,
-     0.58,
+     0.36,
+     0.59,
      0.86
     ]
    },
    "load on one screw, N": [
-    119,
-    188,
+    118,
+    191,
     279
-   ]
+   ],
+   "guide leaves at the rear screws: up pull on one hole, N, over what the metal under it holds": {
+    "N": [
+     105,
+     176,
+     234
+    ],
+    "holds_N": 426,
+    "u": [
+     0.25,
+     0.41,
+     0.55
+    ]
+   },
+   "guide leaves at the front screws: up pull on one hole, N, over what the metal under it holds": {
+    "N": [
+     118,
+     191,
+     258
+    ],
+    "holds_N": 380,
+    "u": [
+     0.31,
+     0.5,
+     0.68
+    ]
+   }
   },
   "held_play": {
    "guide, bending": {
     "MPa": [
-     74,
-     115,
+     83,
+     126,
      143
     ],
     "limit_MPa": 276.0,
     "u": [
-     0.27,
-     0.42,
+     0.3,
+     0.46,
      0.52
     ]
    },
    "MidPlateV2 strip, slot's rear end": {
     "MPa": [
-     156,
-     268,
-     369
-    ],
-    "limit_MPa": 460.0,
-    "u": [
-     0.34,
-     0.58,
-     0.8
-    ]
-   },
-   "MidPlateV2 strip, front lug pocket, 0.2 mm corner": {
-    "MPa": [
-     146,
-     259,
-     339
-    ],
-    "limit_MPa": 460.0,
-    "u": [
-     0.32,
-     0.56,
-     0.74
-    ]
-   },
-   "MidPlateV2 strip, rear lug pocket, 0.2 mm corner": {
-    "MPa": [
-     170,
-     271,
-     412
+     172,
+     306,
+     376
     ],
     "limit_MPa": 460.0,
     "u": [
      0.37,
-     0.59,
-     0.9
+     0.67,
+     0.82
     ]
    },
-   "MidPlateV2 web, on its sharp edge": {
+   "MidPlateV2 strip, front lug pocket, 0.2 mm corner": {
     "MPa": [
-     366,
-     591,
-     737
+     162,
+     249,
+     355
     ],
     "limit_MPa": 460.0,
     "u": [
-     0.8,
-     1.28,
-     1.6
+     0.35,
+     0.54,
+     0.77
     ]
    },
-   "MidPlateV2 web, 0.8 mm from that edge": {
+   "MidPlateV2 strip, rear lug pocket, 0.2 mm corner": {
     "MPa": [
-     220,
-     355,
-     442
-    ],
-    "limit_MPa": 460.0,
-    "u": [
-     0.48,
-     0.77,
-     0.96
-    ]
-   },
-   "OutPlateV2 strip, slot's rear end": {
-    "MPa": [
-     183,
-     342,
-     489
+     185,
+     300,
+     459
     ],
     "limit_MPa": 460.0,
     "u": [
      0.4,
-     0.74,
+     0.65,
+     1.0
+    ]
+   },
+   "MidPlateV2 web, on its sharp edge": {
+    "MPa": [
+     400,
+     595,
+     845
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.87,
+     1.29,
+     1.84
+    ]
+   },
+   "MidPlateV2 web, 0.8 mm from that edge": {
+    "MPa": [
+     240,
+     357,
+     507
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.52,
+     0.78,
+     1.1
+    ]
+   },
+   "OutPlateV2 strip, slot's rear end": {
+    "MPa": [
+     169,
+     324,
+     489
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.37,
+     0.7,
      1.06
     ]
    },
    "MidPlateV2 strip, at its screw holes": {
     "MPa": [
-     162,
-     270,
-     350
+     176,
+     280,
+     461
     ],
     "limit_MPa": 460.0,
     "u": [
-     0.35,
-     0.59,
-     0.76
+     0.38,
+     0.61,
+     1.0
     ]
    },
    "guide at the rear screw holes, with its bending": {
     "MPa": [
-     97,
-     165,
+     104,
+     187,
      234
     ],
     "limit_MPa": 276.0,
     "u": [
-     0.35,
-     0.6,
+     0.38,
+     0.68,
      0.85
     ]
    },
    "guide at the front screw holes, with its bending": {
     "MPa": [
-     136,
-     194,
-     233
+     142,
+     204,
+     318
     ],
     "limit_MPa": 276.0,
     "u": [
-     0.49,
-     0.7,
-     0.84
+     0.51,
+     0.74,
+     1.15
     ]
    },
    "screw, bending with shear": {
     "MPa": [
-     457,
-     715,
-     1132
+     489,
+     845,
+     1073
     ],
     "limit_MPa": 1100.0,
     "u": [
-     0.42,
-     0.65,
-     1.03
+     0.44,
+     0.77,
+     0.98
     ]
    },
    "load on one screw, N": [
-    134,
-    210,
-    334
-   ]
+    144,
+    249,
+    316
+   ],
+   "guide leaves at the rear screws: up pull on one hole, N, over what the metal under it holds": {
+    "N": [
+     144,
+     236,
+     294
+    ],
+    "holds_N": 426,
+    "u": [
+     0.34,
+     0.55,
+     0.69
+    ]
+   },
+   "guide leaves at the front screws: up pull on one hole, N, over what the metal under it holds": {
+    "N": [
+     129,
+     189,
+     272
+    ],
+    "holds_N": 380,
+    "u": [
+     0.34,
+     0.5,
+     0.72
+    ]
+   }
+  },
+  "held_play_1": {
+   "guide, bending": {
+    "MPa": [
+     78,
+     120,
+     143
+    ],
+    "limit_MPa": 276.0,
+    "u": [
+     0.28,
+     0.43,
+     0.52
+    ]
+   },
+   "MidPlateV2 strip, slot's rear end": {
+    "MPa": [
+     162,
+     306,
+     369
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.35,
+     0.67,
+     0.8
+    ]
+   },
+   "MidPlateV2 strip, front lug pocket, 0.2 mm corner": {
+    "MPa": [
+     152,
+     254,
+     310
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.33,
+     0.55,
+     0.67
+    ]
+   },
+   "MidPlateV2 strip, rear lug pocket, 0.2 mm corner": {
+    "MPa": [
+     180,
+     275,
+     370
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.39,
+     0.6,
+     0.8
+    ]
+   },
+   "MidPlateV2 web, on its sharp edge": {
+    "MPa": [
+     378,
+     574,
+     631
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.82,
+     1.25,
+     1.37
+    ]
+   },
+   "MidPlateV2 web, 0.8 mm from that edge": {
+    "MPa": [
+     227,
+     344,
+     379
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.49,
+     0.75,
+     0.82
+    ]
+   },
+   "OutPlateV2 strip, slot's rear end": {
+    "MPa": [
+     197,
+     435,
+     489
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.43,
+     0.95,
+     1.06
+    ]
+   },
+   "MidPlateV2 strip, at its screw holes": {
+    "MPa": [
+     174,
+     276,
+     344
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.38,
+     0.6,
+     0.75
+    ]
+   },
+   "guide at the rear screw holes, with its bending": {
+    "MPa": [
+     104,
+     187,
+     234
+    ],
+    "limit_MPa": 276.0,
+    "u": [
+     0.38,
+     0.68,
+     0.85
+    ]
+   },
+   "guide at the front screw holes, with its bending": {
+    "MPa": [
+     138,
+     188,
+     215
+    ],
+    "limit_MPa": 276.0,
+    "u": [
+     0.5,
+     0.68,
+     0.78
+    ]
+   },
+   "screw, bending with shear": {
+    "MPa": [
+     489,
+     805,
+     996
+    ],
+    "limit_MPa": 1100.0,
+    "u": [
+     0.44,
+     0.73,
+     0.91
+    ]
+   },
+   "load on one screw, N": [
+    144,
+    237,
+    294
+   ],
+   "guide leaves at the rear screws: up pull on one hole, N, over what the metal under it holds": {
+    "N": [
+     144,
+     237,
+     294
+    ],
+    "holds_N": 426,
+    "u": [
+     0.34,
+     0.56,
+     0.69
+    ]
+   },
+   "guide leaves at the front screws: up pull on one hole, N, over what the metal under it holds": {
+    "N": [
+     127,
+     174,
+     188
+    ],
+    "holds_N": 380,
+    "u": [
+     0.33,
+     0.46,
+     0.5
+    ]
+   }
+  },
+  "held_play_2": {
+   "guide, bending": {
+    "MPa": [
+     90,
+     130,
+     133
+    ],
+    "limit_MPa": 276.0,
+    "u": [
+     0.33,
+     0.47,
+     0.48
+    ]
+   },
+   "MidPlateV2 strip, slot's rear end": {
+    "MPa": [
+     178,
+     287,
+     376
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.39,
+     0.62,
+     0.82
+    ]
+   },
+   "MidPlateV2 strip, front lug pocket, 0.2 mm corner": {
+    "MPa": [
+     172,
+     247,
+     355
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.37,
+     0.54,
+     0.77
+    ]
+   },
+   "MidPlateV2 strip, rear lug pocket, 0.2 mm corner": {
+    "MPa": [
+     196,
+     346,
+     459
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.43,
+     0.75,
+     1.0
+    ]
+   },
+   "MidPlateV2 web, on its sharp edge": {
+    "MPa": [
+     444,
+     632,
+     845
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.97,
+     1.37,
+     1.84
+    ]
+   },
+   "MidPlateV2 web, 0.8 mm from that edge": {
+    "MPa": [
+     266,
+     379,
+     507
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.58,
+     0.82,
+     1.1
+    ]
+   },
+   "OutPlateV2 strip, slot's rear end": {
+    "MPa": [
+     164,
+     301,
+     340
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.36,
+     0.65,
+     0.74
+    ]
+   },
+   "MidPlateV2 strip, at its screw holes": {
+    "MPa": [
+     192,
+     301,
+     461
+    ],
+    "limit_MPa": 460.0,
+    "u": [
+     0.42,
+     0.65,
+     1.0
+    ]
+   },
+   "guide at the rear screw holes, with its bending": {
+    "MPa": [
+     105,
+     180,
+     228
+    ],
+    "limit_MPa": 276.0,
+    "u": [
+     0.38,
+     0.65,
+     0.83
+    ]
+   },
+   "guide at the front screw holes, with its bending": {
+    "MPa": [
+     145,
+     242,
+     318
+    ],
+    "limit_MPa": 276.0,
+    "u": [
+     0.53,
+     0.88,
+     1.15
+    ]
+   },
+   "screw, bending with shear": {
+    "MPa": [
+     487,
+     888,
+     1073
+    ],
+    "limit_MPa": 1100.0,
+    "u": [
+     0.44,
+     0.81,
+     0.98
+    ]
+   },
+   "load on one screw, N": [
+    144,
+    262,
+    316
+   ],
+   "guide leaves at the rear screws: up pull on one hole, N, over what the metal under it holds": {
+    "N": [
+     144,
+     234,
+     270
+    ],
+    "holds_N": 426,
+    "u": [
+     0.34,
+     0.55,
+     0.64
+    ]
+   },
+   "guide leaves at the front screws: up pull on one hole, N, over what the metal under it holds": {
+    "N": [
+     134,
+     214,
+     272
+    ],
+    "holds_N": 380,
+    "u": [
+     0.35,
+     0.56,
+     0.72
+    ]
+   }
   },
   "held_play_first": {
    "guide, bending": {
@@ -542,157 +946,33 @@
     126,
     201,
     334
-   ]
-  },
-  "held_play_final": {
-   "guide, bending": {
-    "MPa": [
-     78,
+   ],
+   "guide leaves at the rear screws: up pull on one hole, N, over what the metal under it holds": {
+    "N": [
+     126,
+     178,
+     213
+    ],
+    "holds_N": 426,
+    "u": [
+     0.3,
+     0.42,
+     0.5
+    ]
+   },
+   "guide leaves at the front screws: up pull on one hole, N, over what the metal under it holds": {
+    "N": [
      120,
-     143
+     184,
+     212
     ],
-    "limit_MPa": 276.0,
+    "holds_N": 380,
     "u": [
-     0.28,
-     0.43,
-     0.52
+     0.32,
+     0.48,
+     0.56
     ]
-   },
-   "MidPlateV2 strip, slot's rear end": {
-    "MPa": [
-     162,
-     306,
-     369
-    ],
-    "limit_MPa": 460.0,
-    "u": [
-     0.35,
-     0.67,
-     0.8
-    ]
-   },
-   "MidPlateV2 strip, front lug pocket, 0.2 mm corner": {
-    "MPa": [
-     152,
-     254,
-     310
-    ],
-    "limit_MPa": 460.0,
-    "u": [
-     0.33,
-     0.55,
-     0.67
-    ]
-   },
-   "MidPlateV2 strip, rear lug pocket, 0.2 mm corner": {
-    "MPa": [
-     180,
-     275,
-     370
-    ],
-    "limit_MPa": 460.0,
-    "u": [
-     0.39,
-     0.6,
-     0.8
-    ]
-   },
-   "MidPlateV2 web, on its sharp edge": {
-    "MPa": [
-     378,
-     574,
-     631
-    ],
-    "limit_MPa": 460.0,
-    "u": [
-     0.82,
-     1.25,
-     1.37
-    ]
-   },
-   "MidPlateV2 web, 0.8 mm from that edge": {
-    "MPa": [
-     227,
-     344,
-     379
-    ],
-    "limit_MPa": 460.0,
-    "u": [
-     0.49,
-     0.75,
-     0.82
-    ]
-   },
-   "OutPlateV2 strip, slot's rear end": {
-    "MPa": [
-     197,
-     435,
-     489
-    ],
-    "limit_MPa": 460.0,
-    "u": [
-     0.43,
-     0.95,
-     1.06
-    ]
-   },
-   "MidPlateV2 strip, at its screw holes": {
-    "MPa": [
-     174,
-     276,
-     344
-    ],
-    "limit_MPa": 460.0,
-    "u": [
-     0.38,
-     0.6,
-     0.75
-    ]
-   },
-   "guide at the rear screw holes, with its bending": {
-    "MPa": [
-     104,
-     187,
-     234
-    ],
-    "limit_MPa": 276.0,
-    "u": [
-     0.38,
-     0.68,
-     0.85
-    ]
-   },
-   "guide at the front screw holes, with its bending": {
-    "MPa": [
-     138,
-     188,
-     215
-    ],
-    "limit_MPa": 276.0,
-    "u": [
-     0.5,
-     0.68,
-     0.78
-    ]
-   },
-   "screw, bending with shear": {
-    "MPa": [
-     489,
-     805,
-     996
-    ],
-    "limit_MPa": 1100.0,
-    "u": [
-     0.44,
-     0.73,
-     0.91
-    ]
-   },
-   "load on one screw, N": [
-    144,
-    237,
-    294
-   ]
+   }
   }
  }
 }
