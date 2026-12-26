@@ -163,7 +163,7 @@ def shape_fields(shape: str, q: float) -> dict:
         f = fe.load(db[n]["fe_key"]).fields()
         X, s = np.asarray(f["nodes"], float), np.asarray(f["stress"], float)
         k = (np.abs(X[:, 0] - MID) < out) & (np.hypot(np.abs(X[:, 1]) - S.BAR_Y, X[:, 2] - S.LUG_TOP) > 0.2)
-        k &= (X[:, 0] < -26.4) | (X[:, 2] < 23)  # not the step where the bar's top flats end, x -25.9: there with any lug (u 0.72 at 9 in 10 by the same sum)
+        k &= (X[:, 0] < -26.4) | (X[:, 2] < 23)  # not the step where the bar's top flats end, x -25.9: there with any lug (1.35 x the bar's bending, u about 0.73 at 9 in 10)
         return X[k], s[k]
     f = {n: field(n) for n in db}
     vm, onto = L.vm, lambda n: f[n][1][cKDTree(f[n][0]).query(f["guide_even"][0])[1]]
