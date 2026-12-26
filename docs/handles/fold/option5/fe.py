@@ -26,7 +26,7 @@ from tools import fe
 
 W = S.W
 KC = 2.0e5
-COARSE = 1.45                                                     # for the lock: its first mesh takes 13 min on Winder, the fine one about 55
+COARSE = 1.45                                                     # for the lock: its first mesh takes 5 min on Winder with 4 threads, 13 with 2; the fine one 14
 FINE = 0.72                                                       # every size of the second mesh, against the first
 v3 = lambda p, y=0.0: [float(p[0]), float(y), float(p[1])]
 STEEL = {"name": "hardened dowel", "E": 210000.0, "nu": 0.3, "Sy": 1100.0}
@@ -276,7 +276,7 @@ def main():
         return record(*sys.argv[2:5])
     f, fine, coarse = HERE / "fe.json", "--fine" in sys.argv, "--coarse" in sys.argv
     for n in [a for a in sys.argv[1:] if not a.startswith("--")] or CASES:
-        declare(*((3300.0, 6.0) if fine else (800.0, 4.0)) if n.startswith(("lock", "arm", "contact")) else (280.0, 4.0))      # measured: 55, 13 and 4 min
+        declare(*((3300.0, 6.0) if fine else (800.0, 4.0)) if n.startswith(("lock", "arm", "contact")) else (280.0, 4.0))      # measured with 4 threads: 14, 5 and 4 min; with 2 much longer
         try:
             r = fe.solve(CASES[n](FINE if fine else COARSE if coarse else 1.0), timeout_s=5400.0)
         except fe.FEError as err:
