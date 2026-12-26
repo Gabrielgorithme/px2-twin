@@ -26,6 +26,8 @@ DRYFIRE-PARTS-CAD draws the slimmer, dry-fire-proof mount (Tensioner, cable knob
 
 6. The same for the two rear limb holders (HOLDER-CAD): meshes, masses, effort rows and stress picture from the slipping-joint solve of the saved shape, which replaces the glued one.
 7. The same for the inner plates (PLATE-CAD), and the bolt guide and outer plates if they changed: meshes, masses, effort rows, stress picture. Sweep the nut's turn against the new guide on the saved CAD (0.94 mm by hand in GUIDE-GLUE; the guide's rear underside is now 0.5 mm lower).
+8. `data/string_spec.json`, cable entry: it still has the old mount (knob groove floor R6, eye loop 55.59 mm, take-up at the Tensioner dial). Now: floor diameter 15.0 to 17.4, a 75.9 mm eye loop closed at 22, a plain hole (`docs/handoffs/MOUNT-TAKEUP.md`, BUILD_STRINGS.md). Re-check everything that reads it.
+9. The mount's arm pocket is at u 0.847 at 5050 N: if this read-in raises the dry-fire cable force or moves the pull height, say so and solve that spot again (`takeup.py` hole_small, sub).
 
 ## Done when
 `cad_stale` lists none of these parts, and the numbers above are in the handoff.
