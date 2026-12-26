@@ -3038,6 +3038,23 @@
    "mem_class": "medium",
    "test_budget_min": 15,
    "audit": "full"
+  },
+  {
+   "id": "HANDLE-GRIP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "The grip Gabriel picked: strength, fold and mock-up files",
+   "spec": "run2/specs/HANDLE-GRIP.md",
+   "acceptance": [
+    "Strength table of the picked grip on its final solids, u 0.85 or less, fold re-checked, mock-up STL files and the CAD list; nothing in his CAD."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "full"
   }
  ]
 }
