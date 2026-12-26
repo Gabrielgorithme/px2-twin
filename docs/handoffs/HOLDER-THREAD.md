@@ -10,8 +10,9 @@ Status: continue. Torque set; fatigue and dry fire read for today's screw; the f
   - friction 0.10, 3.1 kN: 0.71 / 0.98 (finer mesh 0.62 / 0.92)
   - friction 0.10, 4.09 kN (top of the torque range): **0.87 / 1.19, 0.09 % yield at the face. This corner fails.**
 - **M4 x 10 alone is better, not enough:** 0.74 / 1.03 in that corner (finer mesh 0.66 / 0.97). In fatigue it changes nothing (0.79).
-- **M4 x 10 with a Ø4.4 x 90° countersink: 0.54 / 0.57 in that corner, no yield.** Leading fix, but solved for one position of the thread under the cone only.
-  In the bad position (thread edge right at the cone, friction 0.15) its thin edge was crushed and the shot's fatigue read up to 1.00.
+- **What decides is the thin edge between the face and the first groove.** With the first groove 0.8 mm down instead of 0.45, M4 x 10 reads 0.54 / 0.49 in that
+  corner, no yield. A Ø4.4 x 90° countersink on top gives the same (0.54 / 0.57), so the countersink is not what helps.
+- A real thread is a helix: the thin edge covers only part of the turn. My rings put it all round, which is hard on the thread.
 - The model is hard on the thread: the side load is pushed on as a force; a real thread gives and passes part of it to the pin and the joint.
 - **Torque in the order list: 2.4 N·m**, tightened twice, 3.3 kN (2.7-4.1 kN). It may move if the thread needs a lower top end.
 
@@ -28,6 +29,7 @@ Light mesh 18-24 k nodes, finer 23-31 k. All u here are for the riser. "Bending"
 | Dry fire, M4 x 10 | 0.10 | 3.10 kN | 0.61 | 0.72 | 0.83 | simulated, one density |
 | Dry fire, M4 x 10 | 0.10 | 4.09 kN | 0.74 / 0.66 | 0.88 / 0.83 | 1.03 / 0.97 | simulated, light / finer |
 | Dry fire, M4 x 10, countersink Ø4.4 x 90°, first groove 1.0 mm down | 0.10 | 4.09 kN | **0.54** | **0.41** | **0.57** | simulated, one density |
+| Dry fire, M4 x 10, first groove 0.8 mm down, no countersink | 0.10 | 4.09 kN | 0.54 | 0.41 | 0.49 | simulated, one density |
 | Shot, M4 x 8 | 0.15 / 0.10 | 3.44 kN | 0.50 / 0.50 | 0.54 / 0.60 | 0.56 / 0.66 | simulated, light |
 | Shot, M4 x 8 | 0.15 | 4.10 kN | 0.58 | 0.70 | 0.79 | simulated, one density |
 
@@ -53,19 +55,18 @@ Torque: K 0.16-0.20 and a wrench within 10 % (assumed) give 2.70-4.13 kN; 8 µm 
 
 ## Decisions
 - 2026-12-26 Decided: 2.4 N·m on both screws, tightened twice; alternatives 2.2-2.8; why: lower loads the pin hole and the holder, higher loads the thread.
-- 2026-12-26 Decided: the countersink stays open, not rejected; why: no fatigue gain in its bad thread position, but the best dry-fire number in its good one.
+- 2026-12-26 Decided: no countersink; why: same dry fire as a plain mouth with the thread 0.8 mm down, no fatigue gain, and its thin edge is crushed.
 - 2026-12-26 Decided: judge friction 0.10 too, not only 0.15; why: K 0.16 with threadlocker means about 0.11 on the flanks, and the dry fire doubles there.
-- 2026-12-26 Decided: M4 x 10 with a countersink is the leading fix, not yet recommended; why: under 0.85 in the worst corner, but one thread position, one density.
+- 2026-12-26 Decided: M4 x 10 is the leading fix, not yet recommended; why: 14 % less than M4 x 8 in the same position, but 1.03 with the thin edge all round.
 - 2026-12-26 Decided: front screw not solved with real threads; why: about 10 % less pull in the glued model. An argument, not a result.
 - Dry-fire solves at friction 0.10 were read at the peak; letting go did not converge (4.09 kN, M4 x 8) or was stopped by me to free Winder.
 
 ## Next steps
-1. Prove the fix in every thread position. The real thread is a helix, so all positions exist around the hole. Solve at friction 0.10 and 4.09 kN:
-   `dry_csk4300_L_10_x10` (bad position), then the shots `shot_csk_low3500_L_A_10_x10` and `shot_csk3500_L_A_10_x10`, then `dry_csk_low4300_F_10_x10`.
-   Also `dry_csk_low4300_L_10`: if M4 x 8 passes with the countersink, the screw need not change. About 1 h of Winder.
-2. If the bad position still fails: let the thread give in the full model (soften the riser around the rear screw in `holder_ends.py` to the submodel's side
-   stiffness), re-read the screw's side force and moment and solve again.
-3. Dimensions if it passes: rear hole Ø3.3 drilled 10.5 mm deep (drawn 8.5; solid metal below), M4 full thread at least 7 mm deep, countersink Ø4.4 x 90°,
+1. Solve `dry_low4300_L_10`: today's M4 x 8 in the good thread position. Then judge the helix, where the first groove goes from 0 to 0.7 mm down over one turn:
+   either a real helix over the first two turns, or the ring with the thin edge only on the loaded half. 1 to 2 h.
+2. If it still fails: let the thread give in the full model (soften the riser around the rear screw in `holder_ends.py` to the submodel's side stiffness),
+   re-read the screw's side force and moment, solve again. Then the shot at friction 0.10 and 4.10 kN, two densities, and a finer mesh for the governing dry fire.
+3. Dimensions if it passes: rear hole Ø3.3 drilled 10.5 mm deep (drawn 8.5; solid metal below), M4 full thread at least 7 mm deep, plain mouth, deburred only,
    screw M4 x 10 12.9 (4 pieces). The tip ends 6 mm into the riser; at the front hole it stays 1 mm inside. The riser's outside is unchanged.
    Then change K22 and its CSV row.
 4. A dry fire's peak takes about 4 min; letting go often does not converge and is not needed. Finished solves are cached: `thread.py <case>` re-reads them.
