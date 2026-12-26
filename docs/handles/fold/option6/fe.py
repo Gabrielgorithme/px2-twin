@@ -126,6 +126,8 @@ def grip_case(name, deg, size=0.6):
     fix = [fe.fix(hole(b0, P8, 1, YK), "x", cyl=[v3(b0), [0, 1, 0]]),
            fe.fix(flat(YO, 1, (away(b0, B, 9.5), 2.8), (away(b0, B, 14.0), 2.8), (away(B, b0, 9.0), 2.6)), "y"),
            fe.fix(flat(YI, 0, (L.screw_at()[0], 5.5), (L.screw_at()[1], 5.5), (away(B, A, -7.0), 2.0)), "y"), *key_hold(2)]
+    if r["mode"] == "seat":                                        # the short link sits on its seat and the key carries nothing: the loads balance by themselves, so this only stops a free turn (its force must read about 0)
+        fix.append(fe.fix(fe.plane("z", -104.0, body=0), "x"))
     return dict(name=name, geometry=step("grip_folded", grip_bodies, 3), material=["7075-T6"] * 3, ties=[fe.tie(hole(B, P8, 0, YM), hole(B, P8, 1, YK), "xz")], fix=fix,
                 loads=[*end_load(F), fe.bearing(hole(A, P8, 0, YM), v3(in_handle(r["A"], 1) / 2))], contacts=con, first_inc=1.0, h=2.7 * size / 0.6, curvature=6, high_order_optimize=HOO,
                 refine=[{"at": v3(loc(D["key_tip"] + 2, t), 11), "r": 4.0, "h": size} for t in (-hk, hk)] + [{"at": v3(loc(D["key_tip"] + D["key_len"] / 2, t), 8.5), "r": 4.0, "h": size} for t in (-hk, hk)] + [{"at": v3(c, YM), "r": 5.0, "h": 1.7} for c in (A, B)], converge=False)

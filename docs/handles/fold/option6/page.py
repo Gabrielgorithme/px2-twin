@@ -80,6 +80,18 @@ def motion(n=360):
     return {"A": z(L.A), "A0": z(L.A0), "B0": z(L.B0), "U": z(L.U), "PV": z(L.PV), "rows": rows}
 
 
+def sizes():
+    """(name, value before, value new): measured on the solids that bodies.py wrote, the handle and its links without the bow body above it."""
+    was = {"Grip": "29.6 mm wide, 140 long", "Widest": "38.5 mm wide", "Down": "184 mm high, 115 long", "Folded": "142 mm high, 130 long", "Behind the bow": "38.7 mm"}
+    ours = [n for n, (_, g) in S.PARTS.items() if not n.startswith(("body", "cheek", "M6"))]
+    m = {n: trimesh.load(S.W / f"{n}.stl") for n in ours}
+    box = lambda s: np.array([f(np.vstack([q.copy().apply_transform(S.where(S.PARTS[n][1], s)).bounds for n, q in m.items()]), axis=0) for f in (np.min, np.max)])
+    d, f = np.ptp(box(0), axis=0), np.ptp(box(1), axis=0)
+    wood = np.ptp(np.vstack([m["wood left"].bounds, m["wood right"].bounds])[:, 1])
+    new = {"Grip": f"{wood:.1f} mm wide, 140 long", "Widest": f"{d[1]:.1f} mm wide", "Down": f"{d[2]:.0f} mm high, {d[0]:.0f} long", "Folded": f"{f[2]:.0f} mm high, {f[0]:.0f} long", "Behind the bow": f"{L.seen()['behind_the_bow_face_mm']:.1f} mm"}
+    return [(k, was[k], new[k]) for k in new]
+
+
 def pack():
     old = [{**r, "set": "before"} for r in json.load(open(R + "build/handle.json"))]
     recs = json.load(open(W / "handle.json")) + json.load(open(W / "bow.json")) + old
@@ -90,8 +102,13 @@ def pack():
     json.dump({"bytes": len(t), "new": motion(), "before": json.load(open(R + "build/motion.json"))}, open(OUT + "motion.json", "w", newline="\n"), separators=(",", ":"))
     for f in Path(R, "page", "lib").iterdir():
         shutil.copy(f, OUT + "lib/" + f.name)
-    for f in ("index.html", "viewer.js"):
-        shutil.copy(S.HERE / "page_src" / f, OUT + f)
+    shutil.copy(S.HERE / "page_src" / "viewer.js", OUT + "viewer.js")
+    rows = sizes()
+    print(rows)
+    h = (S.HERE / "page_src" / "index.html").read_text(encoding="utf-8")
+    assert "<!--sizes-->" in h
+    h = h.replace("<!--sizes-->", "".join(f'<dt>{k}</dt><dd data-before="{a}" data-new="{b}">{b}</dd>' for k, a, b in rows))
+    open(OUT + "index.html", "w", encoding="utf-8", newline="\n").write(h)
     print(round(len(t) / 1e6, 1), "MB")
 
 

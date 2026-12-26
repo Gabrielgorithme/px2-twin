@@ -14,6 +14,7 @@ import sys
 import gmsh
 import numpy as np
 import trimesh
+from scipy.interpolate import PchipInterpolator
 from shapely.geometry import LineString, Point
 
 import links as L
@@ -229,14 +230,21 @@ def core():
     return cut(a, *[cyl(c, D["spacer_d"] + 0.3, -h - 1, h + 1) for c in L.screw_at()], cyl(L.PV, D["lever_pin_d"] + 0.4, -h - 1, h + 1))
 
 
-def grip_loft():
-    """Squared ovals from the bow body down the grip (option 2's, more of them where the shape flares into the body); the butt rounded off."""
+# front edge v of the ovals that trim the bow body, by u: 1 to 20 mm wider in front than the grip's, so that they cut the back and sides only and today's front corner stays whole
+BODY_FRONT = ((-26, 50.0), (-16, 46.0), (-11, 43.0), (-6, 41.2), (-2, 40.7), (3, 40.3), (12, 39.6))
+
+
+def grip_loft(body=False):
+    """Squared ovals from the bow body down the grip (option 2's, more of them where the shape flares into the body); the butt rounded off.
+    body: the wider ones that trim the bow body."""
+    front = PchipInterpolator(*zip(*BODY_FRONT))
     r, end = O2.D_["butt_round"], O2.D_["butt_u"]
     st = [(u, 0.0) for u in (-26, -21, -18, -16, -13.5, -11, -8.5, -6, -4, -2, 0.5, 3, 6, 9, 12, 18, 25, 35, 45, 55, 65, 75, 85, 95, 105, end - r - 3, end - r)]
     st += [(end - r + r * math.sin(a), r * (1 - math.cos(a))) for a in np.radians((20, 40, 58, 74))]
     wires = []
     for u, off in st:
         v0, v1, b, n = O2.grip_at(u)
+        v1 = float(front(u)) if body and u < BODY_FRONT[-1][0] else v1
         c, a, b = (v0 + v1) / 2, (v1 - v0) / 2 - off, b - off
         pts = []
         for t in np.linspace(0, 2 * math.pi, 48, endpoint=False):
@@ -297,13 +305,13 @@ def above(z):
 
 
 def outside_flow():
-    """Everything below the oval at u -26 that lies outside the grip's ovals carried on upwards."""
+    """Everything below the oval at u -26 that lies outside the ovals carried on upwards."""
     o = I.g(-26.0, 0)
     a = [(3, occ.addBox(-200, -80, -150, 400, 160, 150))]          # its top face is turned into the oval's plane
     t = math.atan2(I.NRM[1], I.NRM[0])
     occ.rotate(a, 0, 0, 0, 0, 1, 0, -t)
     occ.translate(a, o[0], 0, o[1])
-    return cut(a, grip_loft())
+    return cut(a, grip_loft(body=True))
 
 
 def body_half(s, wood=True):
