@@ -1,0 +1,96 @@
+{
+ "task": "HOLDER-CAD",
+ "date": "2026-12-26",
+ "source": "read back from the saved files",
+ "backup": "PX2_backup_2026-12-25_DRYFIRE-PARTS-CAD_run2.zip",
+ "sha256": {
+  "Assemblies/A. Riser.SLDASM": {
+   "before": "f8f758b03305c5a5796bec9d18f649d187a1f520b7d9b4eeddb05ed2e7252b11",
+   "after": "18a0fa060ce9541b7616d4bd9d3d44ae34aad29408a9ad4b3b70505ead24174a"
+  },
+  "Assemblies/PX2.SLDASM": {
+   "before": "fbc61d35db29b6f549d6358e0f2dbc267a2fbd52bbc46ce084a1d0f614f21cba",
+   "after": "5cc83afa933aaf744398418a5886ebe9319c264acb0d3187e62f9f7c4f4c71f5"
+  },
+  "Components/RearLimbHolder.SLDPRT": {
+   "before": "172024659f297654352e39a6f7c0aee70f84e47526390b932de4baeddeb53882",
+   "after": "7727cee96edf340f38875465296bd9f18baf4e3de21de2a48d02cd5ce05150bc"
+  },
+  "Components/RiserLeft.SLDPRT": {
+   "before": "c74f2efe1502230e8bcd5021cdb8c814c6347df4ae03bc05b27fc5b6a05bebdb",
+   "after": "72fcb594a7c50aa5d3bdfd301a7f2846dbfb6ce477dd0e2a5855f04c901f733f"
+  },
+  "Components/RiserRight.SLDPRT": {
+   "before": "4260ad9f63f1f8353a021dbba9d88f0470db5af2421c2fd302de13afa937799a",
+   "after": "bce3f5a2c9327236df4c2a6b2e7e796fa9d763fd6872b13ec0494c64f284c9e6"
+  },
+  "Components/RiserStock.SLDPRT": {
+   "before": "2137cd8e2381751c6a2512374ce87beafbefc9713ae27dacd30014efb5e651d1",
+   "after": "2ad077e4c845d3db7d0627a7b156b044600b731153480686521bb1b5d7e32094"
+  },
+  "Fasteners/8mm/8x12 Dowel.SLDPRT": {
+   "before": null,
+   "after": "768befeaab1dcc01fd05b9c09879ae193d89a8992812867c75aa350bdb6a9482"
+  }
+ },
+ "mass_g": {
+  "RearLimbHolder": {
+   "before": 27.664,
+   "after": 34.986
+  },
+  "RiserLeft": {
+   "before": 97.06,
+   "after": 96.18
+  },
+  "RiserRight": {
+   "before": 97.061,
+   "after": 96.181
+  },
+  "8x12 Dowel": {
+   "after": 4.517
+  }
+ },
+ "volume_mm3": {
+  "RearLimbHolder": {
+   "before": 10246.0,
+   "after": 12957.896
+  },
+  "RiserStock": {
+   "before": 34540.8,
+   "after": 34227.848
+  }
+ },
+ "hole_axes_off_mm": {
+  "RearLimbHolder-1 / RiserLeft-1": [
+   0,
+   0,
+   0
+  ],
+  "RearLimbHolder-3 / RiserRight-1": [
+   0,
+   0,
+   0
+  ]
+ },
+ "clearance_mm": {
+  "front end to riser": 0.889,
+  "front end to limbs, Load": 3.567,
+  "front end to limbs, Preload": 3.816,
+  "dowel to limbs": 2.6,
+  "dowel to screws": 4.079,
+  "holder to TopHandle, left / right": [
+   10.932,
+   11.019
+  ]
+ },
+ "rebuild_errors": {
+  "A. Riser": {
+   "Load": 0,
+   "Preload": 0
+  },
+  "PX2": {
+   "Load": 0,
+   "Preload": 0
+  }
+ }
+}

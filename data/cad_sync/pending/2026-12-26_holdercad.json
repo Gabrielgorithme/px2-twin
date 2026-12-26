@@ -1,0 +1,11367 @@
+{
+ "date": "2026-12-26",
+ "tag": "holdercad",
+ "label": "measured from CAD (SolidWorks API, read-only)",
+ "px2": "C:\\Users\\gabri\\OneDrive\\PX2\\Assemblies\\PX2.SLDASM",
+ "cad_files": {
+  "n": 183,
+  "sha256": "dd0d9e71651368fc6da792a9254201d106f252f70ac36ea006440e4b1aa8c9da",
+  "files": {
+   "Assemblies/A. Arm.SLDASM": {
+    "size": 479672,
+    "mtime_ns": 1797544947013382700,
+    "sha256": "5552115a8ec59b0c0aa143ac7bd8440862151b96232da0f63c6e5a022ba13098"
+   },
+   "Assemblies/A. Cam.SLDASM": {
+    "size": 576960,
+    "mtime_ns": 1798033312184409900,
+    "sha256": "bd202978865bf92f15317b4c93b8a15fec73d0476081a87f44a941b5184d8e0f"
+   },
+   "Assemblies/A. Handles.SLDASM": {
+    "size": 1095944,
+    "mtime_ns": 1798208986655605700,
+    "sha256": "4a40653cbcb336af79ac41e33535c26d6334e6fcd4f3420f352cfb243b7763bc"
+   },
+   "Assemblies/A. Riser.SLDASM": {
+    "size": 1460381,
+    "mtime_ns": 1798275429668940900,
+    "sha256": "18a0fa060ce9541b7616d4bd9d3d44ae34aad29408a9ad4b3b70505ead24174a"
+   },
+   "Assemblies/A. Slider.SLDASM": {
+    "size": 1166769,
+    "mtime_ns": 1797994700182157200,
+    "sha256": "29f59964b909e3fb55a07ca49b9e961e09ada54a184bccd6a2de827a410c5fa7"
+   },
+   "Assemblies/A. Strings.SLDASM": {
+    "size": 294908,
+    "mtime_ns": 1797544945929918300,
+    "sha256": "7aca89b32fae8e9bd7f573120546b75efde30b3360601807ae78a4615fc4af44"
+   },
+   "Assemblies/MirrorA. Cam.SLDASM": {
+    "size": 552247,
+    "mtime_ns": 1798033289170965100,
+    "sha256": "24d2af4814132a2fc2dbc0f2487b1089ff747242a3fde1ddf7d5eb8351c4c7b4"
+   },
+   "Assemblies/PX2.SLDASM": {
+    "size": 4676550,
+    "mtime_ns": 1798275820713897500,
+    "sha256": "5cc83afa933aaf744398418a5886ebe9319c264acb0d3187e62f9f7c4f4c71f5"
+   },
+   "Bearings/2x1 Oblong Slider Trimmed.SLDPRT": {
+    "size": 50210,
+    "mtime_ns": 1798125056829025000,
+    "sha256": "e29fe7cec1435dada872a48d471229fb75a6a5c88c66524ed28babc665394479"
+   },
+   "Bearings/2x1 Oblong Slider.SLDPRT": {
+    "size": 110096,
+    "mtime_ns": 1798047613772962500,
+    "sha256": "30c8dd0a27421bbaf6d760a0496ba99d62cb6ece8c2ee683d270c846540f52e1"
+   },
+   "Bearings/2x2 Oblong Slider.SLDPRT": {
+    "size": 91099,
+    "mtime_ns": 1798047621781588100,
+    "sha256": "bf9b834a33ef9f2c1ffa0b55ae25ba772ee646b1236c88e6a0fc77b803140a72"
+   },
+   "Bearings/4.3x0 Oblong Slider.SLDPRT": {
+    "size": 77773,
+    "mtime_ns": 1796285463656507700,
+    "sha256": "9f2d0ad15c10bc3b1ad8a653bdb5bb223103349948f94fa78c9eb017a34b2a4c"
+   },
+   "Bearings/6X25.SLDPRT": {
+    "size": 70224,
+    "mtime_ns": 1798057562238007600,
+    "sha256": "215a80ed8f3bd4dbf6512bfc4cca96f8137f73c4a91711cb1e986be3ed5ca81c"
+   },
+   "Bearings/HK0608 Washer.SLDPRT": {
+    "size": 59023,
+    "mtime_ns": 1780836017511897100,
+    "sha256": "3432ef3375f76562e3aef2f2075fb238601b56bae9706b01550fc46f28936ed9"
+   },
+   "Bearings/HK0608.SLDPRT": {
+    "size": 53380,
+    "mtime_ns": 1797278342541294200,
+    "sha256": "070288b467287dbf6d64096afcde6f57841306eb2948666a71d1a8cf43e376b1"
+   },
+   "Bearings/Mirror2x1 Oblong Slider Trimmed.SLDPRT": {
+    "size": 38912,
+    "mtime_ns": 1798125057586295100,
+    "sha256": "66b5295a3b2987ce3ad4dad7c889323d40e161fd3af83e08bbf6d8e7ea1b60ed"
+   },
+   "Bearings/Mirror6X25.SLDPRT": {
+    "size": 59289,
+    "mtime_ns": 1798057562534273500,
+    "sha256": "d1c10e610ae6053b9c2d715cd09ddd392a3b7131cb055143f8c6b17dff1af45c"
+   },
+   "Components/25mm Limb Preload.SLDPRT": {
+    "size": 134091,
+    "mtime_ns": 1797475463401544000,
+    "sha256": "148869a53e06a188a012985d936e23f025f78361c433291051e90483d08aaf22"
+   },
+   "Components/25mm Limb.SLDPRT": {
+    "size": 116168,
+    "mtime_ns": 1797475461805394500,
+    "sha256": "785749c4338525f1c7da3d6e95d7274257a371f4e118ac1a3cf20281c9c24c48"
+   },
+   "Components/ArmSpacer.SLDPRT": {
+    "size": 426819,
+    "mtime_ns": 1797544946738286300,
+    "sha256": "603f79a9a2adeffb042dc5821518bb9bbce3abfc3f63a4f26d8be7e01515213f"
+   },
+   "Components/BackerBar7075.SLDPRT": {
+    "size": 43347,
+    "mtime_ns": 1797725590629486000,
+    "sha256": "c6153f5fafc9435a9b4a33473b1e4476b9108054d8fd077fa17d51ad9b6d578d"
+   },
+   "Components/BackerFlatHSS2x4.SLDPRT": {
+    "size": 50863,
+    "mtime_ns": 1797758245050760200,
+    "sha256": "6793c861d2d1f446369c2e719f7c39188cdcb4f12b4de693e3667cb2fdb74be7"
+   },
+   "Components/BoltFletch.SLDPRT": {
+    "size": 62220,
+    "mtime_ns": 1797001819610231500,
+    "sha256": "8de8b9bfa924d004c06fe21fbf01a2d28742299aa03c16bbb87fbfb759fd0649"
+   },
+   "Components/BoltGuide.SLDPRT": {
+    "size": 155293,
+    "mtime_ns": 1798003559421024200,
+    "sha256": "8b99ae99e0e39c9c4bffc6b49e50fd826254cb16110383da497f350e2d9b679a"
+   },
+   "Components/BoltHoldArm.SLDPRT": {
+    "size": 101514,
+    "mtime_ns": 1797396317355713500,
+    "sha256": "b5236312ee0a4d716938175c1903b92edd32a337f3fc0f6028486a65be25c402"
+   },
+   "Components/BoltHoldBracket.SLDPRT": {
+    "size": 125871,
+    "mtime_ns": 1797368241040828500,
+    "sha256": "6909ed7788637a0f15ddd28f7dd5a88e405e3d906d71f49e56775d2027703b9c"
+   },
+   "Components/BoltHoldSpring.SLDPRT": {
+    "size": 203364,
+    "mtime_ns": 1796581445269807200,
+    "sha256": "9ac0a81f99f60a9be6bdd895a0e338d7873b741d005d8130432d9b0bda9f7ffb"
+   },
+   "Components/BoltSpring.SLDPRT": {
+    "size": 237023,
+    "mtime_ns": 1795964992748476700,
+    "sha256": "ccd370c956cc1fd8f63110dae5492509b0e9d363dd4119d868d67d74676bfafc"
+   },
+   "Components/Bolt_B250.SLDPRT": {
+    "size": 124777,
+    "mtime_ns": 1797018811500266100,
+    "sha256": "021fe742fde0c65710ca08f6723467fb8c4fdc681e7006d208684619e378835b"
+   },
+   "Components/BottomCylLimbRetainer.SLDPRT": {
+    "size": 182375,
+    "mtime_ns": 1797044280132352700,
+    "sha256": "1c3804165fd7f3b3fdfec25feb7ed089624e20110cdac1630803e2ef73948bb4"
+   },
+   "Components/CableKnob.SLDPRT": {
+    "size": 87005,
+    "mtime_ns": 1798208605516811300,
+    "sha256": "5658c0424b8db20d0e8441fce08bff008ce32d4fe2436f77176684dee291a696"
+   },
+   "Components/CylLimbRetainerStock.SLDPRT": {
+    "size": 168466,
+    "mtime_ns": 1797044275198638200,
+    "sha256": "873c3bd3e4f5c21567dacfd13114c3ffaa2ee710f365124b04b3c6092ff2b22d"
+   },
+   "Components/DetentWire.SLDPRT": {
+    "size": 46449,
+    "mtime_ns": 1796362655560935500,
+    "sha256": "c7d556676ced5c7e5d735f38f143970dd55944d289f9fb05cf7dcc9f93c7385f"
+   },
+   "Components/EccentricBush.SLDPRT": {
+    "size": 57400,
+    "mtime_ns": 1797455581227429600,
+    "sha256": "68a0a2c7ea3a6d21b08bf6f0ee446a17d55941eda56959e0264ce9960f2bbfa6"
+   },
+   "Components/ExtLimbClamp.SLDPRT": {
+    "size": 93130,
+    "mtime_ns": 1797215721937128500,
+    "sha256": "f3bab3600760a52040c7120d6bec79f4b13618fdfe9f524dd5cbe3cca2ffae10"
+   },
+   "Components/FrontLimbHolder.SLDPRT": {
+    "size": 102243,
+    "mtime_ns": 1796144758512131100,
+    "sha256": "5d052ab416d3d4773a5558e59690ae394e885b38f133bf2bb8fcccbee0edac7b"
+   },
+   "Components/FrontLock.SLDPRT": {
+    "size": 108310,
+    "mtime_ns": 1796425166891785400,
+    "sha256": "030bc29df978c0daa4619f8526e765657e41587a2281dbae1eacb93ae51863a8"
+   },
+   "Components/FrontSpacer.SLDPRT": {
+    "size": 120065,
+    "mtime_ns": 1796544310220682800,
+    "sha256": "b593209f0296fc8272abf2e96a4879c46de1d88c593141b6eaa01e9f8386cdbe"
+   },
+   "Components/HandleLeft.SLDPRT": {
+    "size": 650527,
+    "mtime_ns": 1797908646132665300,
+    "sha256": "7f49be328a89ac6e9c0142548fc8e33bfd61768512d8ba04ca09de2a45d50bb9"
+   },
+   "Components/HandleMiddle.SLDPRT": {
+    "size": 542122,
+    "mtime_ns": 1795989131952826500,
+    "sha256": "c6807d788546e6cdf30039ceacd0bf72ec8036acd3fe2dc0d2cc392a3183e0e8"
+   },
+   "Components/HandleRight.SLDPRT": {
+    "size": 828371,
+    "mtime_ns": 1797908669875156200,
+    "sha256": "d9c9ab02bbbf579520166e13836ff8f55c80b22a2e7e58f5e324681ced4796cb"
+   },
+   "Components/HandleStock.SLDPRT": {
+    "size": 507542,
+    "mtime_ns": 1795964734161583900,
+    "sha256": "84a39de009da60a981d9129f4f18cdeba50dd9d4404a0ce90c6eaf25559ed609"
+   },
+   "Components/HandleSwivel.SLDPRT": {
+    "size": 624272,
+    "mtime_ns": 1795989132637703400,
+    "sha256": "f7acece44ec50923c3b97f0a6ab5a7f11465e67d2746f9149afa4d31d0866c42"
+   },
+   "Components/IgliCoating.SLDPRT": {
+    "size": 232229,
+    "mtime_ns": 1797915045127733400,
+    "sha256": "e3873e6f7767f3e5dd6b51250e278495499f3555674c13d6623fbd56798a34b3"
+   },
+   "Components/LeftCam.SLDPRT": {
+    "size": 945037,
+    "mtime_ns": 1798136074245326000,
+    "sha256": "89c32f105fef6ae77f5fc99fe037812a2dc303e8e5024712d2929b30183dcfa6"
+   },
+   "Components/LimbClamp.SLDPRT": {
+    "size": 243755,
+    "mtime_ns": 1798033166332840800,
+    "sha256": "d8b72cd8287239e49433c43a5a27e4ddff40de441137f08b856dba827ad63f67"
+   },
+   "Components/LimbClampSpacer.SLDPRT": {
+    "size": 71418,
+    "mtime_ns": 1797280669331266800,
+    "sha256": "8e557fa774f2b2f12bbdf276ccba62f525762b061f34d66230d57996e0d90314"
+   },
+   "Components/LimbCushion.SLDPRT": {
+    "size": 96960,
+    "mtime_ns": 1797544946048968200,
+    "sha256": "0c36d627094e2096c1a0be545bd22207e6671fa69805b153c0ccd6d4dadd8da0"
+   },
+   "Components/MirrorExtLimbClamp.SLDPRT": {
+    "size": 51216,
+    "mtime_ns": 1797215714312601300,
+    "sha256": "77290daaeae7ad88393c3a2861345d6ed83443c577ba44052c23485a83957fbc"
+   },
+   "Components/MirrorLeftCam.SLDPRT": {
+    "size": 789968,
+    "mtime_ns": 1798136204136333200,
+    "sha256": "c2f70fc09fcb3ff01ab818e00a60f7c439024e5c5032764ec17f5fc001ae200a"
+   },
+   "Components/MirrorLimbClamp.SLDPRT": {
+    "size": 183496,
+    "mtime_ns": 1798032892243344600,
+    "sha256": "a9ffa3297ba79c4a67097092f6d72bfd30b6d6bd550feac7170e847721e42b3a"
+   },
+   "Components/MirrorLimbClampSpacer.SLDPRT": {
+    "size": 69299,
+    "mtime_ns": 1797544945623292500,
+    "sha256": "8bfef076bfc8a156940f7e0a7ac92004ff84b341a2c251055f04da1c2eac490d"
+   },
+   "Components/MirrorSliderBody_MidPlateV2.SLDPRT": {
+    "size": 268932,
+    "mtime_ns": 1797802775027729700,
+    "sha256": "6011308b6fbed3aabbb87d103ab5e3318758a284433f701f73195c1c5640be63"
+   },
+   "Components/MirrorSliderBody_OutPlateV2.SLDPRT": {
+    "size": 159800,
+    "mtime_ns": 1798076353382685400,
+    "sha256": "fec2d20a07da441a57e658d6238df4754337e5539489b53ca0168c2664d59b12"
+   },
+   "Components/NutStopSleeve.SLDPRT": {
+    "size": 38601,
+    "mtime_ns": 1797348760835534800,
+    "sha256": "cbb84b17e31451ea67060b178d3f010aa147f85777eefea70568b412065da81f"
+   },
+   "Components/NutV2.SLDPRT": {
+    "size": 188350,
+    "mtime_ns": 1796325940519328000,
+    "sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645"
+   },
+   "Components/PlateArm.SLDPRT": {
+    "size": 497668,
+    "mtime_ns": 1797354956884125400,
+    "sha256": "9d3751a97e455e7903351156e88e08eea100eb5c7cc6781d4b3c9c00d096cb43"
+   },
+   "Components/PlateArm_ M.SLDPRT": {
+    "size": 637602,
+    "mtime_ns": 1797544946878325400,
+    "sha256": "5cd6603eefe863d110a6cc2c86183db534af4485fd6ce3dd02820666632435d9"
+   },
+   "Components/PlateMidarmV2.SLDPRT": {
+    "size": 297901,
+    "mtime_ns": 1796982523387058000,
+    "sha256": "a3d144ef5e169d02755b7fd6f6c4058d368abea0d9e4d68d305aa9354e9df7bd"
+   },
+   "Components/PlateMidarmV2_M.SLDPRT": {
+    "size": 406038,
+    "mtime_ns": 1796982584193616000,
+    "sha256": "4b7a6be64339fe9837426656b514da3cea637c6c1bcd6a6ac7b7d8b273a87787"
+   },
+   "Components/PlateSliderV3.SLDPRT": {
+    "size": 292860,
+    "mtime_ns": 1796586482125570200,
+    "sha256": "d0f6faed293fe3a27333fc3f76d07d3ec5a37e04fb749b5959eab4f3ce0a7865"
+   },
+   "Components/PlateSliderV3_M.SLDPRT": {
+    "size": 363953,
+    "mtime_ns": 1797915043815289700,
+    "sha256": "efde1ad9d2c9bcec7bb4e65dbcc60f5c44212b7bdcc91a56451afb0d221da416"
+   },
+   "Components/RearLimbHolder.SLDPRT": {
+    "size": 215808,
+    "mtime_ns": 1798273307066105000,
+    "sha256": "7727cee96edf340f38875465296bd9f18baf4e3de21de2a48d02cd5ce05150bc"
+   },
+   "Components/RiserClamp.SLDPRT": {
+    "size": 428133,
+    "mtime_ns": 1795969264591481900,
+    "sha256": "19e47f8acf1190378bcede90603bc8951c9f739a1b8cd8972f6beb3f550bea29"
+   },
+   "Components/RiserLeft.SLDPRT": {
+    "size": 784402,
+    "mtime_ns": 1798273979239464100,
+    "sha256": "72fcb594a7c50aa5d3bdfd301a7f2846dbfb6ce477dd0e2a5855f04c901f733f"
+   },
+   "Components/RiserRight.SLDPRT": {
+    "size": 1012640,
+    "mtime_ns": 1798273987248769000,
+    "sha256": "bce3f5a2c9327236df4c2a6b2e7e796fa9d763fd6872b13ec0494c64f284c9e6"
+   },
+   "Components/RiserStock.SLDPRT": {
+    "size": 739535,
+    "mtime_ns": 1798273975238505100,
+    "sha256": "2ad077e4c845d3db7d0627a7b156b044600b731153480686521bb1b5d7e32094"
+   },
+   "Components/SafetyBolt.SLDPRT": {
+    "size": 107610,
+    "mtime_ns": 1797259299246226300,
+    "sha256": "957f60a3f1a253f38a02e9b907d9f1e4e064f4a366f6698c6bc1eba7265aa156"
+   },
+   "Components/SafetyDetentWire.SLDPRT": {
+    "size": 46139,
+    "mtime_ns": 1796398049274350000,
+    "sha256": "149b15d52d3adb7fddbf6ca1a10b789baf631575a2da52aed8303c06f6ec2181"
+   },
+   "Components/SafetyStopBolt.SLDPRT": {
+    "size": 83167,
+    "mtime_ns": 1797454431606875800,
+    "sha256": "ccb6f47dba0530777eaa8c9eed8130bcb3d6c4bf292d22c43fe13269a79281d2"
+   },
+   "Components/Sear.SLDPRT": {
+    "size": 464653,
+    "mtime_ns": 1798075761194211200,
+    "sha256": "574bb050cfd1936dde4bbe764b18f1b644363b3ed228566885d33b67ca36202a"
+   },
+   "Components/SearNeedle.SLDPRT": {
+    "size": 41282,
+    "mtime_ns": 1797410062453780800,
+    "sha256": "e88106830ed71ec3260d2f3cac0bd470a6e14ce82917e5b186b62c78e9b1f192"
+   },
+   "Components/SearRoller.SLDPRT": {
+    "size": 59571,
+    "mtime_ns": 1797410060316315800,
+    "sha256": "bc5fef98f9a4cf663fe7ba6e2bfc7214577bbb3f0ef3772287cabe8218b51e19"
+   },
+   "Components/SearRollerAxle.SLDPRT": {
+    "size": 42675,
+    "mtime_ns": 1797410065429313600,
+    "sha256": "ecbe66c474eab96554a9af0cf5dd42c1ad57ec6c6aa81061c5b84c81ad779736"
+   },
+   "Components/SearSpring.SLDPRT": {
+    "size": 60561,
+    "mtime_ns": 1797710801592264300,
+    "sha256": "dae0a2e01a6d138a84e51cabed7fd8d28d1435256f3cd20850d3ab92eb2fd39a"
+   },
+   "Components/SearSpringSpacerA.SLDPRT": {
+    "size": 66434,
+    "mtime_ns": 1797759997765111300,
+    "sha256": "540c60c025191b47b0612272a924f7a7ec8c4671d6b09c912602a526ed7628da"
+   },
+   "Components/SearSpringSpacerB.SLDPRT": {
+    "size": 64833,
+    "mtime_ns": 1797759998346425600,
+    "sha256": "7a7520fdc23056c09683d6f139e5650b972ed017c82b6eb955574faa9dde0f92"
+   },
+   "Components/SearStopSleeve.SLDPRT": {
+    "size": 50215,
+    "mtime_ns": 1797348758254943300,
+    "sha256": "8dc8bf343e38859db21810095c84dd12d24cad0f0fca0dbdc46c182fe7e744a5"
+   },
+   "Components/SliderBody_MidPlate2.SLDPRT": {
+    "size": 184981,
+    "mtime_ns": 1798135907711649100,
+    "sha256": "e33c2fd1f93aad0795c7613970f8cb57f6fe1e8b4b474a2629b95e98743bdc9d"
+   },
+   "Components/SliderBody_MidPlateV2.SLDPRT": {
+    "size": 398179,
+    "mtime_ns": 1798135931936726300,
+    "sha256": "54200f03acb52af9c7117396a7b932260ab2a1bbf389b5b6cfc1c89eb62ab4c5"
+   },
+   "Components/SliderBody_OutPlateV2.SLDPRT": {
+    "size": 261486,
+    "mtime_ns": 1798135920875070900,
+    "sha256": "68751e4c650e94e72ca90d0b29b72fce403fc9030651eaca8023fc3e0ec5e9dc"
+   },
+   "Components/SliderBody_SlotMaster.SLDPRT": {
+    "size": 90044,
+    "mtime_ns": 1796542584138684100,
+    "sha256": "d12f431fb0a288966216c6d9a0da9c4da9d8ae29987cdf23dfc7e2af9318fe69"
+   },
+   "Components/SliderSpacer.SLDPRT": {
+    "size": 204113,
+    "mtime_ns": 1796586582154123500,
+    "sha256": "1687478f05ce329397b87912b1e53a3d97ae34d36aeb2068135618a5e9b92b9a"
+   },
+   "Components/StopBlock98A.SLDPRT": {
+    "size": 55345,
+    "mtime_ns": 1798050028292393400,
+    "sha256": "2f701f4e8783a3ffcc9eb1dacf7da7ef7ca2cd86e59f0e4b8826510e3aadaf73"
+   },
+   "Components/StopDowel3x24.SLDPRT": {
+    "size": 62130,
+    "mtime_ns": 1797348673133112400,
+    "sha256": "055484147c0b24efa3f501cdec96f562ebddbbbffa819e0b096fe723af7ee211"
+   },
+   "Components/StopPin2x24.SLDPRT": {
+    "size": 61938,
+    "mtime_ns": 1797368258582171700,
+    "sha256": "a0612748698fbfda8aa219c85fd504ddc46238f2942b258b51e50d972b6efb11"
+   },
+   "Components/Strings/LoadCableM_ext.SLDPRT": {
+    "size": 207952,
+    "mtime_ns": 1797477721653598200,
+    "sha256": "ec2e2576456fe41fff3b08ea785a57458d399c8dd0bffdbbbeb7878800fc3879"
+   },
+   "Components/Strings/LoadCableP_ext.SLDPRT": {
+    "size": 173086,
+    "mtime_ns": 1797477573957384600,
+    "sha256": "e42235f18360f31b8f4968ea097b864a5510990f8d97f8533dd90f9b5f1a00ec"
+   },
+   "Components/Strings/LoadPrimaryString_ext.SLDPRT": {
+    "size": 277111,
+    "mtime_ns": 1797478830579485400,
+    "sha256": "feaf9e43b7ce0728b3edf0c120f7dd9be4edbf7859e2e882f349537b5a2288dd"
+   },
+   "Components/Strings/PreloadCableM_ext.SLDPRT": {
+    "size": 203618,
+    "mtime_ns": 1797477229122394100,
+    "sha256": "b0af3b9c22f779034fce9efa544f466bb95d98a30fa54547cb38bd766dbf7652"
+   },
+   "Components/Strings/PreloadCableP_ext.SLDPRT": {
+    "size": 168406,
+    "mtime_ns": 1797477141084055400,
+    "sha256": "780be4987ec7b76db7d52bd7d482cc8bd9f696c2e3b79d312f0462cd60f3b96a"
+   },
+   "Components/Strings/PreloadPrimaryString_ext.SLDPRT": {
+    "size": 265858,
+    "mtime_ns": 1797478323111317500,
+    "sha256": "a32bd2905cb074a1c293745fe64dbb2a001f342cdbd20b43614489834bcc955c"
+   },
+   "Components/Tensioner.SLDPRT": {
+    "size": 479398,
+    "mtime_ns": 1798208875824635900,
+    "sha256": "e8ff716a538d223fe326f6919107c6a3c1a97257adc53d48125bddbca1615071"
+   },
+   "Components/TopCylLimbRetainer.SLDPRT": {
+    "size": 220977,
+    "mtime_ns": 1797044276312035200,
+    "sha256": "cba830bd796abd72723ebe2ec4b08fe40bda2d937e097c1fe20a5a97c77eeb08"
+   },
+   "Components/TopHandle.SLDPRT": {
+    "size": 476285,
+    "mtime_ns": 1795964733579756000,
+    "sha256": "cfcad33f5cc9a96d8b30bb762b54dad3b527ef9752f9339c1435b1b059d34346"
+   },
+   "Components/TriggerBlockDowel.SLDPRT": {
+    "size": 36412,
+    "mtime_ns": 1797368254551073300,
+    "sha256": "713908b34c5d852cc83f6c2f1bbc1642a95947cb1b26dbaa13dfd4959958d2cc"
+   },
+   "Components/TriggerLeft.SLDPRT": {
+    "size": 453414,
+    "mtime_ns": 1798076018867086700,
+    "sha256": "ec12b727fa8ce5b05bbe4303b1ffaa27885245f1558091181e254331603a571d"
+   },
+   "Components/TriggerPivotPin.SLDPRT": {
+    "size": 39873,
+    "mtime_ns": 1796337478768427600,
+    "sha256": "5367524811aaa5f920fc22fbae17b474ba809fa3ad45f52eca63e7a71e84fc9a"
+   },
+   "Components/TriggerPlunger.SLDPRT": {
+    "size": 71153,
+    "mtime_ns": 1797454445815291000,
+    "sha256": "0fd284751d48803faa7670c850f5768549f11bca77cc484dc60bf9b3fee95d4d"
+   },
+   "Components/TriggerReleaseBlock.SLDPRT": {
+    "size": 50932,
+    "mtime_ns": 1797889536652680000,
+    "sha256": "267a52c5aa853002661426826ac31aaee27bd3747b603edb68feb76238edfbfe"
+   },
+   "Components/TriggerRight.SLDPRT": {
+    "size": 383155,
+    "mtime_ns": 1798076019906327300,
+    "sha256": "06c4212171a6f0cee640ab5772e8366505b8c10966e5feadec475b7b4f1a1869"
+   },
+   "Components/TriggerSpring.SLDPRT": {
+    "size": 65605,
+    "mtime_ns": 1797454458738889800,
+    "sha256": "e5570eceabf0367ae7db55902f7517a79358e65497651181e5ba6cb383683051"
+   },
+   "Components/TriggerSpringSupport.SLDPRT": {
+    "size": 304613,
+    "mtime_ns": 1795964732154131800,
+    "sha256": "58ae0036467305e8bb5e67a837c7e8c9024344e3f7751771953e7b001e05d312"
+   },
+   "Fasteners/3mm/10.15.SLDPRT": {
+    "size": 504204,
+    "mtime_ns": 1780147542612354700,
+    "sha256": "6ee040ea574a36f9fef8df32513db53d08801c9df99baa92cbaaca3d690377bb"
+   },
+   "Fasteners/3mm/14.19.SLDPRT": {
+    "size": 464373,
+    "mtime_ns": 1780147522471609800,
+    "sha256": "88d57504b41f9110cbb4f56efcb440199c4222650e60937d90faed30af3c283f"
+   },
+   "Fasteners/3mm/16.21.SLDPRT": {
+    "size": 81456,
+    "mtime_ns": 1780756379764030300,
+    "sha256": "c01030a083c832235983d4758d24b49a0772459c0c670872518e90688e54672e"
+   },
+   "Fasteners/3mm/18.23.SLDPRT": {
+    "size": 389260,
+    "mtime_ns": 1780756380033543500,
+    "sha256": "8fd02e43e34e57e52c0e8edec5f9ff20bd57fce180c0fd0cb537bacc93e75f1d"
+   },
+   "Fasteners/3mm/20.25.SLDPRT": {
+    "size": 360335,
+    "mtime_ns": 1780756380112518300,
+    "sha256": "2854d5bd84dfece45c65f60e12d529a5737d2b23a1f939aac8b920b885b1e339"
+   },
+   "Fasteners/3mm/25.30.SLDPRT": {
+    "size": 273769,
+    "mtime_ns": 1780756380224018600,
+    "sha256": "c0e15e5f37ef3119df101812dfe28a0854d6fc6c8530adbf9d12cce8ab83a0db"
+   },
+   "Fasteners/3mm/3X11.9.SLDPRT": {
+    "size": 256671,
+    "mtime_ns": 1780167780395173000,
+    "sha256": "51149b98cf7c1d7bf1c2742a4948f2347eb4c177f4dfc29bc2dfccfb6506eec0"
+   },
+   "Fasteners/3mm/3x10 Dowel.SLDPRT": {
+    "size": 42441,
+    "mtime_ns": 1796407864621859600,
+    "sha256": "979145ea1fa12390c9c0f09993b6fba9a8b7b21f3dfdc72431626bdedfe7da03"
+   },
+   "Fasteners/3mm/3x10.SLDPRT": {
+    "size": 54743,
+    "mtime_ns": 1786307132173023600,
+    "sha256": "96560cc5bfbeb106e35de20cb90e3b4042c79ed0d6673778fadfb86894954b42"
+   },
+   "Fasteners/3mm/3x22 Dowel.SLDPRT": {
+    "size": 92135,
+    "mtime_ns": 1786281067549629100,
+    "sha256": "e677acb9395c640f8547f7d17f0b47ac44da5208cdc9cf7a39a7d79c2ff76fd1"
+   },
+   "Fasteners/3mm/3x27 Dowel.SLDPRT": {
+    "size": 72261,
+    "mtime_ns": 1796992114245170500,
+    "sha256": "f9e0e83adf2468a5915a4a3f26d09bd95ce03df1d84deaf21096c8b52ce2fafc"
+   },
+   "Fasteners/3mm/3x33 Dowel.SLDPRT": {
+    "size": 102698,
+    "mtime_ns": 1795964729881735200,
+    "sha256": "dcf5f3ebbd30a404b8e4368a66c8dabf183ae844a2906523388df65e10361ca5"
+   },
+   "Fasteners/3mm/3x7.5 Dowel.SLDPRT": {
+    "size": 40244,
+    "mtime_ns": 1795983156766585700,
+    "sha256": "1e76ed489a4c7c12e32b03054eb26f7c096e69f5e8d74c5a5d568efeb9e0ca8e"
+   },
+   "Fasteners/5mm/5x33 Dowel.SLDPRT": {
+    "size": 94517,
+    "mtime_ns": 1796285516965930300,
+    "sha256": "df654515ec9965edf4bd1798dc0cc6626fc3d78fea9b59998d08d2584d704dee"
+   },
+   "Fasteners/8mm/8x12 Dowel.SLDPRT": {
+    "size": 42146,
+    "mtime_ns": 1798273310034738200,
+    "sha256": "768befeaab1dcc01fd05b9c09879ae193d89a8992812867c75aa350bdb6a9482"
+   },
+   "Fasteners/M2.5/M2.5 Nut.SLDPRT": {
+    "size": 200739,
+    "mtime_ns": 1781780172670969300,
+    "sha256": "a86f8d3ab8dd31605d34184e60f72b6d57878250eae99a7e7a26bbd15523782b"
+   },
+   "Fasteners/M2.5/M2.5 Washer.SLDPRT": {
+    "size": 216304,
+    "mtime_ns": 1780167597625842100,
+    "sha256": "880f92e55302d2696787b8959493f7feecd23cbdee6bbaa1f094fd677333d630"
+   },
+   "Fasteners/M2.5/M2.5x16.SLDPRT": {
+    "size": 59624,
+    "mtime_ns": 1797915047625443800,
+    "sha256": "be1fa3ac8c756ee124cb730d64e2f73c0f5bde2e2fdb0ed6a01a03274d1c07a2"
+   },
+   "Fasteners/M2/2x10 Dowel.SLDPRT": {
+    "size": 81044,
+    "mtime_ns": 1796581084855807700,
+    "sha256": "5528a96b800c5620d1add897bddc0ee0d876e440820fe40875d58c23b0bd4034"
+   },
+   "Fasteners/M2/2x8 Dowel.SLDPRT": {
+    "size": 70966,
+    "mtime_ns": 1796576364703714700,
+    "sha256": "0fdacdf8e1d8c2009529771a5c652f9f2e17d609f3376e6f965ab3b03168ae86"
+   },
+   "Fasteners/M2/4mm Thick Spacer.SLDPRT": {
+    "size": 225618,
+    "mtime_ns": 1780168359029112300,
+    "sha256": "5145531c4fc80e692864d44f0079a10e6330a2de8e6d1a48de8bfdedbcab6329"
+   },
+   "Fasteners/M2/DIN6799_EClip_2mm.SLDPRT": {
+    "size": 63416,
+    "mtime_ns": 1796576393980757900,
+    "sha256": "48177969915726915d3072fbecc9bbf0722f1f9cbfb33e48ed1bb67fdd3469ae"
+   },
+   "Fasteners/M2/M2 Washer.SLDPRT": {
+    "size": 38111,
+    "mtime_ns": 1797410392168505600,
+    "sha256": "531e558dba61194ef1e29706405d4681be63f9aceed255bfce7a67d5f86ef8d5"
+   },
+   "Fasteners/M2/M2x10.SLDPRT": {
+    "size": 59492,
+    "mtime_ns": 1797368261519666200,
+    "sha256": "2894f9997c27f393ffcfed7b1a7a09bd4d236a517b0e8ed813e8a89c757f53c6"
+   },
+   "Fasteners/M2/M2x4 SetScrew.SLDPRT": {
+    "size": 57273,
+    "mtime_ns": 1796576380991664400,
+    "sha256": "469e7082fea1dc634ae2a5f1ef74fa03bbaf5c94793cf5c86f8e8b1199832fd7"
+   },
+   "Fasteners/M2/M2x4-2.5.SLDPRT": {
+    "size": 125438,
+    "mtime_ns": 1781897919159190200,
+    "sha256": "fd2475bd411f7230f1d145267c7a190c7c2323fe8069f727063c31263c192a5a"
+   },
+   "Fasteners/M2/M2x4.SLDPRT": {
+    "size": 242440,
+    "mtime_ns": 1780756379859450500,
+    "sha256": "998d3f0aa240b8ce958a3d49bcac6504046be3d1026c97560920f3d261226431"
+   },
+   "Fasteners/M2/M2x6.SLDPRT": {
+    "size": 239930,
+    "mtime_ns": 1780162748289934300,
+    "sha256": "ba0f662497d52169af7d92a35395764fc83f96cd44765b0221754a0e1e0426b4"
+   },
+   "Fasteners/M2/M2x8.SLDPRT": {
+    "size": 221381,
+    "mtime_ns": 1780165457964857200,
+    "sha256": "5f550cd22341db79f6bdc1504c844f2042df05c5c47467b6e4cbd00dc396869f"
+   },
+   "Fasteners/M3/M3 2mm Thick Spacer.SLDPRT": {
+    "size": 52527,
+    "mtime_ns": 1781780601726770900,
+    "sha256": "62e3da1fbbfa1fe869fd8f4aed164d1562517428f32563a448684ff0348e3664"
+   },
+   "Fasteners/M3/M3 4.5mm Thick Spacer.SLDPRT": {
+    "size": 54051,
+    "mtime_ns": 1781780601781741400,
+    "sha256": "726ba45495eebe01c825e14ada7561b0217e469e90c5b002c82e40649de75a4f"
+   },
+   "Fasteners/M3/M3 4mm Thick Spacer.SLDPRT": {
+    "size": 54977,
+    "mtime_ns": 1795969086834622800,
+    "sha256": "e1dc5bb6f004ea4ee5aba8bcf474ac3f752ad6eed084ecba04c0f6afe706faa9"
+   },
+   "Fasteners/M3/M3 5mm Thick Spacer.SLDPRT": {
+    "size": 52658,
+    "mtime_ns": 1781780241998894100,
+    "sha256": "312783d52855a0381b1db93ef0e6363e57baa149852407100ad705f0ae5ccf17"
+   },
+   "Fasteners/M3/M3 7mm Thick Spacer.SLDPRT": {
+    "size": 226598,
+    "mtime_ns": 1780167073105863600,
+    "sha256": "ddf582b1c0f908a55f32ce25f6796e63cd08cddf14d1b4a15e36952262cade28"
+   },
+   "Fasteners/M3/M3 Nut.SLDPRT": {
+    "size": 332194,
+    "mtime_ns": 1795964731535849500,
+    "sha256": "98394a9f3faefd718ba09491d64db757b313fa8d32adc043558a0956ac595b2b"
+   },
+   "Fasteners/M3/M3 Washer.SLDPRT": {
+    "size": 60221,
+    "mtime_ns": 1795964735911146700,
+    "sha256": "3929caa3f04de098063b6d9c251533afd03ac9f4bd7b6cadb2e388c3daf17ad8"
+   },
+   "Fasteners/M3/M3x10.SLDPRT": {
+    "size": 573994,
+    "mtime_ns": 1780836436787190200,
+    "sha256": "578f245ec94bd783d3a5d8c88eaf8cb09fa360fb240e10d57450dc89bc42a640"
+   },
+   "Fasteners/M3/M3x16.SLDPRT": {
+    "size": 258182,
+    "mtime_ns": 1795964735767899900,
+    "sha256": "ed8930cd5757455b80383f7403d04be9f7f86373208d74642b8a3d5f803bc81d"
+   },
+   "Fasteners/M3/M3x18.SLDPRT": {
+    "size": 78594,
+    "mtime_ns": 1780756379510843500,
+    "sha256": "e8a19323e827891af658bfc9169027927e50d1531b4986fead058659a6d9cace"
+   },
+   "Fasteners/M3/M3x20 Countersunk.SLDPRT": {
+    "size": 86814,
+    "mtime_ns": 1795964732479477700,
+    "sha256": "e3306788c1cbf8487a894884e4cb45b451e4bf8da19536084b1876f889f454da"
+   },
+   "Fasteners/M3/M3x20.SLDPRT": {
+    "size": 1159605,
+    "mtime_ns": 1780158888781501800,
+    "sha256": "f6ab3684f3fbecc3cf6e20806e83a42f35c2ae311167a8929cb433c571fac3fb"
+   },
+   "Fasteners/M3/M3x25.SLDPRT": {
+    "size": 1211062,
+    "mtime_ns": 1795964730084763300,
+    "sha256": "d79d27d97861cb7d63bd14db34f1c41534ba8d5158a6ef0963ea891913dd2db8"
+   },
+   "Fasteners/M3/M3x30-12.5.SLDPRT": {
+    "size": 60633,
+    "mtime_ns": 1781788422353064600,
+    "sha256": "5d19c89bb7125727da55f728e3fca9c0ec84bc924ded0032aa1768bbeef322f6"
+   },
+   "Fasteners/M3/M3x35-23.SLDPRT": {
+    "size": 80619,
+    "mtime_ns": 1795964732216913800,
+    "sha256": "bc59397d0d5f0bad05aeeb480b5e606b73a0f53c143cd1c35072ba8cf6e630b3"
+   },
+   "Fasteners/M3/M3x35.SLDPRT": {
+    "size": 55673,
+    "mtime_ns": 1781776895508120700,
+    "sha256": "7994411462ca79ea4c5155f5464d530e742b9b024c434cdf0027a756c0e95bc2"
+   },
+   "Fasteners/M3/M3x4.SLDPRT": {
+    "size": 125633,
+    "mtime_ns": 1795964732087401300,
+    "sha256": "fe41daec1a353d625b45f842a28a8ef105dea486da8bddaa9db8b0370c2beab5"
+   },
+   "Fasteners/M3/M3x50-32.SLDPRT": {
+    "size": 69900,
+    "mtime_ns": 1781777222761679800,
+    "sha256": "308f20df0e9f1c4d5af87815e9ddc52314261416bce71f1f23065b2415b83a31"
+   },
+   "Fasteners/M3/M3x50-36.SLDPRT": {
+    "size": 54465,
+    "mtime_ns": 1781789335241140700,
+    "sha256": "84f2230fdaa873893687ec506943391d4944145cf3fa3df8b112c9d6d24b5829"
+   },
+   "Fasteners/M3/M3x50-38.SLDPRT": {
+    "size": 64876,
+    "mtime_ns": 1781790320523663500,
+    "sha256": "3abc00e82af79bd867cd6f416606703e5cf7a52f4b18862389020b19925c933f"
+   },
+   "Fasteners/M3/M3x50.SLDPRT": {
+    "size": 54261,
+    "mtime_ns": 1781776917416677400,
+    "sha256": "2439fe49b5e00d5a6ef17334bd8dbc29f87086bd1e5536096c59b60a6c50361d"
+   },
+   "Fasteners/M3/M3x6.SLDPRT": {
+    "size": 111222,
+    "mtime_ns": 1795964732019871100,
+    "sha256": "f94f6acd3e70e1eaaf6c83c2b0a18491b4a5963c738c4572389360cf0dfc3375"
+   },
+   "Fasteners/M3/M3x8 Countersunk.SLDPRT": {
+    "size": 111588,
+    "mtime_ns": 1795964733777659500,
+    "sha256": "f1affa8ff4e82be4f30c30d43cfbb08e0a4ea524ad4893f32f2e69073a77d4e2"
+   },
+   "Fasteners/M3/M3x8.SLDPRT": {
+    "size": 694465,
+    "mtime_ns": 1795964730016250700,
+    "sha256": "ef7e259bc9526ac7d2297e0f286bc367380dede89f60dcb6887eebb16cfaf75c"
+   },
+   "Fasteners/M3/MirrorM3x8 Countersunk.SLDPRT": {
+    "size": 40406,
+    "mtime_ns": 1796458344482276700,
+    "sha256": "0825a38a1771a7ec8eaa723922be2fb62ee80dc76004cad3051478911ed277c1"
+   },
+   "Fasteners/M4/M4 Nut.SLDPRT": {
+    "size": 217842,
+    "mtime_ns": 1795964734227155400,
+    "sha256": "cb553799cf22132dd497bc3a94bfc80f69e932888730ecb90b104a8149c9182b"
+   },
+   "Fasteners/M4/M4 Washer.SLDPRT": {
+    "size": 66360,
+    "mtime_ns": 1795964736385890100,
+    "sha256": "a096e2665b296b23271126ff038c86971b3eab815ad60c436aa668e33aed61d8"
+   },
+   "Fasteners/M4/M4x10.SLDPRT": {
+    "size": 100198,
+    "mtime_ns": 1780756379165670500,
+    "sha256": "f28bcb2746c6666ad2df9b790a6daed598a7bd1181217b1fc5586fc2952c65f8"
+   },
+   "Fasteners/M4/M4x12 Countersunk.SLDPRT": {
+    "size": 102033,
+    "mtime_ns": 1795964735972626500,
+    "sha256": "52cfeefaa33b20db3c26eb8f9fcc87e9bd774c85f2a231af3d0d4f95aac88459"
+   },
+   "Fasteners/M4/M4x12.SLDPRT": {
+    "size": 97439,
+    "mtime_ns": 1795964736445896000,
+    "sha256": "3f9ad3b4efbf1ae8d4bafd131fedaa691fce0c184cb83a2b2294f1d83279dc14"
+   },
+   "Fasteners/M4/M4x14.SLDPRT": {
+    "size": 98470,
+    "mtime_ns": 1796428056500535000,
+    "sha256": "abe95d5f3889ea2051b2a27ec94dd8224fe9423ff03f369bc6daf30ab5337578"
+   },
+   "Fasteners/M4/M4x18.SLDPRT": {
+    "size": 86850,
+    "mtime_ns": 1795964735692381300,
+    "sha256": "da9b715f7145718c9b7a97cdd8256a30b44a8fffd5fed4ce75293f5719602a46"
+   },
+   "Fasteners/M4/M4x25.SLDPRT": {
+    "size": 78786,
+    "mtime_ns": 1783929960210257700,
+    "sha256": "b4ddb63d06c43ef3ae67d811ca587d4dd3f5f1aeab4e4d4a01143e022d85315c"
+   },
+   "Fasteners/M4/M4x30.SLDPRT": {
+    "size": 56649,
+    "mtime_ns": 1795964733402162800,
+    "sha256": "94014ab342ea1df8adb8f94518d20b659ece56bee287f367816c3ad5a91a8bf1"
+   },
+   "Fasteners/M4/M4x40.SLDPRT": {
+    "size": 55220,
+    "mtime_ns": 1780916032000000000,
+    "sha256": "e90f58490a8625f7754c30df5666373b83d66eeea3b79878f8be1ae0f042bcc0"
+   },
+   "Fasteners/M4/M4x8.SLDPRT": {
+    "size": 296803,
+    "mtime_ns": 1797544946155864700,
+    "sha256": "e04a22a38439cba473572670e7637308c0bfc2c7b86bf5e2084ba2c755187d60"
+   },
+   "Fasteners/M4/MirrorM4 Nut.SLDPRT": {
+    "size": 94163,
+    "mtime_ns": 1796458344486147900,
+    "sha256": "9f4dc167031ea1fe7ded89db8fc7ffa7ac5b550cb2c233840eae8a968beb7f59"
+   },
+   "Fasteners/M4/MirrorM4 Washer.SLDPRT": {
+    "size": 32117,
+    "mtime_ns": 1796458344488152400,
+    "sha256": "5a9c8b721dbd3ba10143a47d6ffb179b1829b9faab5b28adc684369faff7a464"
+   },
+   "Fasteners/M4/MirrorM4x12.SLDPRT": {
+    "size": 39739,
+    "mtime_ns": 1796458344489152000,
+    "sha256": "f3aa1b1365678090c48858f6dc3ef2073f09c3a1c4072d56c2ed8cf08677dcdf"
+   },
+   "Fasteners/M5/M5 4mm Thick Spacer.SLDPRT": {
+    "size": 55525,
+    "mtime_ns": 1796285519257083800,
+    "sha256": "bbf57801f820e8f8eb042b87976715d18a06109c4bf14a8c75b7dd1d1eb77224"
+   },
+   "Fasteners/M5/M5 Nut.SLDPRT": {
+    "size": 199931,
+    "mtime_ns": 1780758978945399300,
+    "sha256": "5395201687f32fe1000275f11d75df3109a3a32fbb70b09a277a75dafcf3c98a"
+   },
+   "Fasteners/M5/M5x46.SLDPRT": {
+    "size": 656713,
+    "mtime_ns": 1780339847732886700,
+    "sha256": "4bafb683fadcc042d8a1793432d4d92d9ebf0feefd4ce37a2b28edf5f14a292a"
+   },
+   "Fasteners/M5/M5x50.SLDPRT": {
+    "size": 765694,
+    "mtime_ns": 1795964735852936800,
+    "sha256": "5a30f74d4ab4329758a7d40ca3815e368e8b30e9f49c97de41bd829b537cff84"
+   },
+   "Fasteners/M6/M6 Nut.SLDPRT": {
+    "size": 208801,
+    "mtime_ns": 1795964734027690900,
+    "sha256": "797b18c2a26cf55ad438554fbc52c9d47b8b6fbec6c498738c6a978777ba9b18"
+   },
+   "Fasteners/M6/M6 Washer.SLDPRT": {
+    "size": 97924,
+    "mtime_ns": 1795964733960691500,
+    "sha256": "c374da5183c01eaf7ee82bd70a7c88f114fedaa5ed44858986d9cfe8b82d6b16"
+   },
+   "Fasteners/M6/M6x16 Countersunk.SLDPRT": {
+    "size": 110926,
+    "mtime_ns": 1795964733903172900,
+    "sha256": "e28c8406ec029babaa07c55efbe1e97be07ea8855dc981bc1a4872ab605ea82b"
+   },
+   "Fasteners/M6/M6x16.SLDPRT": {
+    "size": 94989,
+    "mtime_ns": 1795964733468680300,
+    "sha256": "31fc22960dd4c07d07c6abb78565979518081279b1428b38037a0c08161fb0cd"
+   },
+   "Fasteners/M6/M6x20 Countersunk.SLDPRT": {
+    "size": 118332,
+    "mtime_ns": 1797930369641543500,
+    "sha256": "cfa526ca09f53a54d06d4aac3a44dccbf68d581e54d77a572f804fcbe2eeee75"
+   },
+   "Fasteners/M8/M8 Nut.SLDPRT": {
+    "size": 108721,
+    "mtime_ns": 1798208578613002400,
+    "sha256": "eb48458d367e7c8d6b32d4b4148841ec7b0b59a0710ed3ba2b0349c5b1131f53"
+   },
+   "Fasteners/M8/M8 Washer.SLDPRT": {
+    "size": 39489,
+    "mtime_ns": 1798208583496339300,
+    "sha256": "d703283ed63fd5797824adc23aa0e38be1fed21f8a1c8b47f675312f0983558b"
+   },
+   "Fasteners/M8/M8x12 Shoulder.SLDPRT": {
+    "size": 52323,
+    "mtime_ns": 1798208591957335700,
+    "sha256": "2120043ba5847f4aa1f5f8846ee72dbf4f81ee5c298c8ffa52266f625ef38ab2"
+   }
+  },
+  "identical_after": true
+ },
+ "open": {
+  "errors": 0,
+  "warnings": 32,
+  "rebuild_ok": true
+ },
+ "whats_wrong": [],
+ "axle": {
+  "component": "A. Cam-1/6X25-1",
+  "origin_B_mm": [
+   -65.3015,
+   85.8678,
+   36.4503
+  ],
+  "axis": [
+   2e-06,
+   -0.0,
+   -1.0
+  ],
+  "axle_B": [
+   -65.3015,
+   85.8678
+  ]
+ },
+ "parts": {
+  "M4 Washer": {
+   "file": "Fasteners/M4/M4 Washer.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.172855,
+   "volume_mm3": 22.4486,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "box_mm": [
+    [
+     -3.5,
+     -3.5,
+     -0.375
+    ],
+    [
+     3.5,
+     3.5,
+     0.375
+    ]
+   ],
+   "read_s": 0.05,
+   "instances": [
+    {
+     "name": "A. Cam-1/M4 Washer-1",
+     "transform": [
+      -0.93605356,
+      0.09458108,
+      -0.33890728,
+      0.33719038,
+      -0.03407034,
+      -0.94081978,
+      -0.10053044,
+      -0.99493398,
+      -1.7e-07,
+      -60.61619,
+      72.55432,
+      63.58334
+     ]
+    },
+    {
+     "name": "A. Cam-1/M4 Washer-2",
+     "transform": [
+      -0.93605356,
+      0.09458108,
+      -0.33890728,
+      0.33719038,
+      -0.03407034,
+      -0.94081978,
+      -0.10053044,
+      -0.99493398,
+      -1.7e-07,
+      -72.5554,
+      73.76069,
+      63.58332
+     ]
+    },
+    {
+     "name": "A. Cam-1/M4 Washer-3",
+     "transform": [
+      -0.93605469,
+      0.09458108,
+      0.33890417,
+      0.33718726,
+      -0.03407034,
+      0.9408209,
+      0.10053044,
+      0.99493398,
+      1.7e-07,
+      -60.61606,
+      72.55432,
+      -16.7828
+     ]
+    },
+    {
+     "name": "A. Cam-1/M4 Washer-4",
+     "transform": [
+      -0.93605469,
+      0.09458108,
+      0.33890417,
+      0.33718726,
+      -0.03407034,
+      0.9408209,
+      0.10053044,
+      0.99493398,
+      1.7e-07,
+      -72.55526,
+      73.76069,
+      -16.78282
+     ]
+    }
+   ]
+  },
+  "M3x8 Countersunk": {
+   "file": "Fasteners/M3/M3x8 Countersunk.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.471251,
+   "volume_mm3": 61.2014,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    -3.53159
+   ],
+   "box_mm": [
+    [
+     -2.75,
+     -2.75,
+     -8.0
+    ],
+    [
+     2.75,
+     2.75,
+     0.0
+    ]
+   ],
+   "read_s": 0.02,
+   "instances": [
+    {
+     "name": "A. Cam-1/M3x8 Countersunk-1",
+     "transform": [
+      -0.7910781,
+      0.07993247,
+      -0.60647031,
+      -0.60339793,
+      0.0609686,
+      0.79510614,
+      0.10053044,
+      0.99493398,
+      1.7e-07,
+      -58.25408,
+      90.88473,
+      32.00027
+     ]
+    },
+    {
+     "name": "A. Cam-1/M3x8 Countersunk-2",
+     "transform": [
+      -0.7910781,
+      0.07993247,
+      -0.60647031,
+      -0.60339793,
+      0.0609686,
+      0.79510614,
+      0.10053044,
+      0.99493398,
+      1.7e-07,
+      -71.18822,
+      92.19162,
+      32.00025
+     ]
+    },
+    {
+     "name": "A. Cam-1/M3x8 Countersunk-3",
+     "transform": [
+      0.79108012,
+      -0.07993247,
+      -0.60646768,
+      -0.60339529,
+      0.0609686,
+      -0.79510814,
+      0.10053044,
+      0.99493398,
+      1.7e-07,
+      -71.1882,
+      92.19162,
+      14.80025
+     ]
+    },
+    {
+     "name": "A. Cam-1/M3x8 Countersunk-4",
+     "transform": [
+      0.79108012,
+      -0.07993247,
+      -0.60646768,
+      -0.60339529,
+      0.0609686,
+      -0.79510814,
+      0.10053044,
+      0.99493398,
+      1.7e-07,
+      -58.25405,
+      90.88473,
+      14.80027
+     ]
+    },
+    {
+     "name": "A. Handles-1/M3x8 Countersunk-1",
+     "transform": [
+      -1.0,
+      0.0,
+      -1.66e-06,
+      -0.0,
+      -1.0,
+      0.0,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -221.14705,
+      -0.05,
+      25.5001
+     ]
+    },
+    {
+     "name": "A. Handles-1/M3x8 Countersunk-4",
+     "transform": [
+      -1.0,
+      0.0,
+      -1.66e-06,
+      -0.0,
+      -1.0,
+      0.0,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -212.4868,
+      4.95,
+      25.50011
+     ]
+    },
+    {
+     "name": "A. Handles-1/M3x8 Countersunk-5",
+     "transform": [
+      -1.0,
+      0.0,
+      -1.66e-06,
+      -0.0,
+      -1.0,
+      0.0,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -212.4868,
+      -5.05,
+      25.50011
+     ]
+    }
+   ]
+  },
+  "LimbClampSpacer": {
+   "file": "Components/LimbClampSpacer.SLDPRT",
+   "config": "Default",
+   "material": "POM Acetal Copolymer",
+   "mass_g": 0.873247,
+   "volume_mm3": 628.2354,
+   "density_g_cm3": 1.39,
+   "com_mm": [
+    -0.93256,
+    -0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -5.0,
+     -2.55,
+     -10.0
+    ],
+    [
+     3.2417,
+     2.55,
+     10.0
+    ]
+   ],
+   "cylinders": [
+    [
+     2.05,
+     -1.0,
+     0.0,
+     -6.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     2.05,
+     -1.0,
+     0.0,
+     6.0,
+     -0.0,
+     1.0,
+     -0.0
+    ]
+   ],
+   "read_s": 0.16,
+   "instances": [
+    {
+     "name": "A. Cam-1/LimbClampSpacer-1",
+     "transform": [
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -0.10053044,
+      -0.99493398,
+      -1.7e-07,
+      -0.99493398,
+      0.10053044,
+      -1.65e-06,
+      -66.09068,
+      78.05756,
+      62.58333
+     ]
+    },
+    {
+     "name": "A. Cam-1/LimbClampSpacer-2",
+     "transform": [
+      -1.66e-06,
+      0.0,
+      1.0,
+      -0.10053044,
+      -0.99493398,
+      -1.7e-07,
+      0.99493398,
+      -0.10053044,
+      1.65e-06,
+      -66.09055,
+      78.05756,
+      -15.78281
+     ]
+    }
+   ]
+  },
+  "M4 Nut": {
+   "file": "Fasteners/M4/M4 Nut.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.7089,
+   "volume_mm3": 92.065,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "box_mm": [
+    [
+     -3.9915,
+     -3.5,
+     -1.375
+    ],
+    [
+     3.9915,
+     3.5,
+     1.375
+    ]
+   ],
+   "read_s": 0.03,
+   "instances": [
+    {
+     "name": "A. Cam-1/M4 Nut-1",
+     "transform": [
+      -0.86574971,
+      0.08747745,
+      -0.49277291,
+      0.49027653,
+      -0.04953853,
+      -0.87015795,
+      -0.10053044,
+      -0.99493398,
+      -1.7e-07,
+      -60.79212,
+      70.81319,
+      63.58334
+     ]
+    },
+    {
+     "name": "A. Cam-1/M4 Nut-2",
+     "transform": [
+      -0.86574971,
+      0.08747745,
+      -0.49277291,
+      0.49027653,
+      -0.04953853,
+      -0.87015795,
+      -0.10053044,
+      -0.99493398,
+      -1.7e-07,
+      -72.73133,
+      72.01955,
+      63.58332
+     ]
+    },
+    {
+     "name": "A. Cam-1/M4 Nut-3",
+     "transform": [
+      -0.86575134,
+      0.08747745,
+      0.49277004,
+      0.49027364,
+      -0.04953853,
+      0.87015958,
+      0.10053044,
+      0.99493398,
+      1.7e-07,
+      -72.73119,
+      72.01955,
+      -16.78282
+     ]
+    },
+    {
+     "name": "A. Cam-1/M4 Nut-4",
+     "transform": [
+      -0.86575134,
+      0.08747745,
+      0.49277004,
+      0.49027364,
+      -0.04953853,
+      0.87015958,
+      0.10053044,
+      0.99493398,
+      1.7e-07,
+      -60.79199,
+      70.81319,
+      -16.7828
+     ]
+    },
+    {
+     "name": "A. Handles-1/M4 Nut-1",
+     "transform": [
+      -0.86602457,
+      -0.0,
+      -0.50000145,
+      0.50000145,
+      -0.0,
+      -0.86602457,
+      -0.0,
+      -1.0,
+      0.0,
+      -226.38678,
+      -12.95938,
+      17.66814
+     ]
+    }
+   ]
+  },
+  "M4x14": {
+   "file": "Fasteners/M4/M4x14.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 2.419947,
+   "volume_mm3": 314.2788,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.0,
+    -7.08768
+   ],
+   "box_mm": [
+    [
+     -3.5,
+     -3.5,
+     -18.0
+    ],
+    [
+     3.5,
+     3.5,
+     0.0
+    ]
+   ],
+   "cylinders": [
+    [
+     2.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     3.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.16,
+   "instances": [
+    {
+     "name": "A. Cam-1/M4x14-1",
+     "transform": [
+      -0.72891187,
+      0.07365106,
+      -0.68063426,
+      -0.67718617,
+      0.06842434,
+      0.73262337,
+      0.10053044,
+      0.99493398,
+      1.7e-07,
+      -59.15096,
+      87.05549,
+      63.58335
+     ]
+    },
+    {
+     "name": "A. Cam-1/M4x14-2",
+     "transform": [
+      -0.72891187,
+      0.07365106,
+      -0.68063426,
+      -0.67718617,
+      0.06842434,
+      0.73262337,
+      0.10053044,
+      0.99493398,
+      1.7e-07,
+      -71.09017,
+      88.26185,
+      63.58333
+     ]
+    },
+    {
+     "name": "A. Cam-1/M4x14-3",
+     "transform": [
+      0.72891413,
+      -0.07365106,
+      -0.68063185,
+      -0.67718374,
+      0.06842434,
+      -0.73262561,
+      0.10053044,
+      0.99493398,
+      1.7e-07,
+      -59.15083,
+      87.05549,
+      -16.7828
+     ]
+    },
+    {
+     "name": "A. Cam-1/M4x14-4",
+     "transform": [
+      0.72891413,
+      -0.07365106,
+      -0.68063185,
+      -0.67718374,
+      0.06842434,
+      -0.73262561,
+      0.10053044,
+      0.99493398,
+      1.7e-07,
+      -71.09003,
+      88.26185,
+      -16.78282
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/M4x14-25",
+     "transform": [
+      -0.98546857,
+      -0.09957406,
+      -0.1376107,
+      0.13691358,
+      0.01383389,
+      -0.99048639,
+      0.10053044,
+      -0.99493398,
+      1.7e-07,
+      -59.15096,
+      -87.15549,
+      63.58336
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/M4x14-26",
+     "transform": [
+      -0.98546857,
+      -0.09957406,
+      -0.1376107,
+      0.13691358,
+      0.01383389,
+      -0.99048639,
+      0.10053044,
+      -0.99493398,
+      1.7e-07,
+      -71.09017,
+      -88.36185,
+      63.58334
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/M4x14-27",
+     "transform": [
+      0.98546905,
+      0.09957406,
+      -0.13760728,
+      0.13691014,
+      0.01383389,
+      0.99048687,
+      0.10053044,
+      -0.99493398,
+      1.7e-07,
+      -59.15082,
+      -87.15549,
+      -16.78278
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/M4x14-28",
+     "transform": [
+      0.98546905,
+      0.09957406,
+      -0.13760728,
+      0.13691014,
+      0.01383389,
+      0.99048687,
+      0.10053044,
+      -0.99493398,
+      1.7e-07,
+      -71.09003,
+      -88.36185,
+      -16.7828
+     ]
+    }
+   ]
+  },
+  "ExtLimbClamp": {
+   "file": "Components/ExtLimbClamp.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 1.971088,
+   "volume_mm3": 701.4547,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    0.0,
+    -0.17051,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -10.0,
+     -3.0,
+     -4.0
+    ],
+    [
+     10.0,
+     3.0,
+     4.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.55,
+     -6.5073,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.55,
+     6.5073,
+     0.0,
+     0.0,
+     -0.0,
+     1.0,
+     -0.0
+    ]
+   ],
+   "read_s": 0.22,
+   "instances": [
+    {
+     "name": "A. Cam-1/ExtLimbClamp-1",
+     "transform": [
+      -0.99493398,
+      0.10053044,
+      -1.65e-06,
+      -0.10053044,
+      -0.99493398,
+      -1.7e-07,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -65.02501,
+      88.60386,
+      32.00026
+     ]
+    },
+    {
+     "name": "A. Cam-1/ExtLimbClamp-2",
+     "transform": [
+      -0.99493398,
+      0.10053044,
+      -1.65e-06,
+      -0.10053044,
+      -0.99493398,
+      -1.7e-07,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -65.02498,
+      88.60386,
+      14.80026
+     ]
+    }
+   ]
+  },
+  "LimbClamp@Lower": {
+   "file": "Components/LimbClamp.SLDPRT",
+   "config": "Lower",
+   "material": "7075-T6 (SN)",
+   "mass_g": 12.864299,
+   "volume_mm3": 4578.0423,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    10.83489,
+    -1.32169,
+    0.45986
+   ],
+   "box_mm": [
+    [
+     0.0,
+     -7.6,
+     -17.0
+    ],
+    [
+     20.0,
+     4.55,
+     22.5831
+    ]
+   ],
+   "cylinders": [
+    [
+     1.25,
+     3.4927,
+     0.0,
+     -13.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.25,
+     16.5073,
+     0.0,
+     -13.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.5,
+     10.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     2.05,
+     4.0,
+     0.0,
+     18.5831,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     2.05,
+     16.0,
+     0.0,
+     18.5831,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     2.55,
+     0.0,
+     0.0,
+     -12.45,
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.55,
+   "instances": [
+    {
+     "name": "A. Cam-1/LimbClamp-2",
+     "transform": [
+      0.99493398,
+      -0.10053044,
+      1.65e-06,
+      -0.10053044,
+      -0.99493398,
+      -1.7e-07,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -76.03992,
+      79.06286,
+      1.80024
+     ]
+    }
+   ]
+  },
+  "6X25": {
+   "file": "Bearings/6X25.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 5.624636,
+   "volume_mm3": 730.4722,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "box_mm": [
+    [
+     -3.0,
+     -3.0,
+     -13.05
+    ],
+    [
+     3.0,
+     3.0,
+     13.05
+    ]
+   ],
+   "cylinders": [
+    [
+     3.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.05,
+   "instances": [
+    {
+     "name": "A. Cam-1/6X25-1",
+     "transform": [
+      -0.99493398,
+      0.10053044,
+      -1.65e-06,
+      -0.10053044,
+      -0.99493398,
+      -1.7e-07,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -65.30145,
+      85.86779,
+      23.40026
+     ]
+    }
+   ]
+  },
+  "LeftCam": {
+   "file": "Components/LeftCam.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 19.387519,
+   "volume_mm3": 6899.4731,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -5.97882,
+    1.97933,
+    0.84972
+   ],
+   "box_mm": [
+    [
+     -32.5606,
+     -32.5068,
+     -4.2
+    ],
+    [
+     16.5805,
+     29.332,
+     4.2
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     -0.2697,
+     -0.2295,
+     -2.1,
+     -0.64812,
+     0.76154,
+     0.0
+    ],
+    [
+     1.5,
+     7.6966,
+     -5.3893,
+     2.1,
+     0.57358,
+     0.81915,
+     0.0
+    ],
+    [
+     1.5,
+     11.2083,
+     19.4133,
+     2.1,
+     0.86603,
+     -0.5,
+     -0.0
+    ],
+    [
+     3.5,
+     -8.1149,
+     21.332,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     4.0,
+     12.5805,
+     8.5594,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     8.0,
+     -8.1149,
+     21.332,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     11.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 1.32,
+   "instances": [
+    {
+     "name": "A. Cam-1/LeftCam-1",
+     "transform": [
+      -0.99604469,
+      0.08885366,
+      -1.65e-06,
+      -0.08885366,
+      -0.99604469,
+      -1.5e-07,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -65.30145,
+      85.86779,
+      23.40026
+     ]
+    }
+   ]
+  },
+  "LimbClamp": {
+   "file": "Components/LimbClamp.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 12.864091,
+   "volume_mm3": 4577.9684,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    9.16499,
+    -1.32169,
+    0.45979
+   ],
+   "box_mm": [
+    [
+     0.0,
+     -7.6,
+     -17.0
+    ],
+    [
+     20.0,
+     4.55,
+     22.5831
+    ]
+   ],
+   "cylinders": [
+    [
+     1.25,
+     3.4927,
+     0.0,
+     -13.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.25,
+     16.5073,
+     0.0,
+     -13.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.5,
+     10.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     2.05,
+     4.0,
+     0.0,
+     18.5831,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     2.05,
+     16.0,
+     0.0,
+     18.5831,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     2.55,
+     0.0,
+     0.0,
+     -12.45,
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.58,
+   "instances": [
+    {
+     "name": "A. Cam-1/LimbClamp-1",
+     "transform": [
+      -0.99493398,
+      0.10053044,
+      -1.65e-06,
+      -0.10053044,
+      -0.99493398,
+      -1.7e-07,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -56.14131,
+      77.05225,
+      45.00028
+     ]
+    }
+   ]
+  },
+  "3x10 Dowel": {
+   "file": "Fasteners/3mm/3x10 Dowel.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.544281,
+   "volume_mm3": 70.6858,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "box_mm": [
+    [
+     -1.5,
+     -1.5,
+     -5.0
+    ],
+    [
+     1.5,
+     1.5,
+     5.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.06,
+   "instances": [
+    {
+     "name": "A. Cam-1/3x10 Dowel-1",
+     "transform": [
+      -0.99493398,
+      0.10053044,
+      -1.73e-06,
+      -1.74e-06,
+      1e-08,
+      1.0,
+      0.10053044,
+      0.99493398,
+      1.7e-07,
+      -66.02531,
+      78.70426,
+      45.00026
+     ]
+    },
+    {
+     "name": "A. Cam-1/3x10 Dowel-2",
+     "transform": [
+      -0.99493398,
+      0.10053044,
+      -1.73e-06,
+      -1.74e-06,
+      1e-08,
+      1.0,
+      0.10053044,
+      0.99493398,
+      1.7e-07,
+      -66.02523,
+      78.70426,
+      1.80026
+     ]
+    },
+    {
+     "name": "A. Slider-1/3x10 Dowel-1",
+     "transform": [
+      0.99881397,
+      -0.0,
+      -0.04868939,
+      0.04868939,
+      0.0,
+      0.99881397,
+      -0.0,
+      -1.0,
+      0.0,
+      -191.86496,
+      -0.0,
+      15.02342
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/3x10 Dowel-1",
+     "transform": [
+      -0.99493398,
+      -0.10053044,
+      -1.73e-06,
+      1.74e-06,
+      -0.0,
+      -1.0,
+      0.10053044,
+      -0.99493398,
+      1.7e-07,
+      -66.02531,
+      -78.80426,
+      45.00028
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/3x10 Dowel-2",
+     "transform": [
+      -0.99493398,
+      -0.10053044,
+      -1.73e-06,
+      1.74e-06,
+      -0.0,
+      -1.0,
+      0.10053044,
+      -0.99493398,
+      1.7e-07,
+      -66.02523,
+      -78.80426,
+      1.80028
+     ]
+    }
+   ]
+  },
+  "HK0608": {
+   "file": "Bearings/HK0608.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 3.096354,
+   "volume_mm3": 402.1239,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.0,
+    4.0
+   ],
+   "box_mm": [
+    [
+     -5.0,
+     -5.0,
+     0.0
+    ],
+    [
+     5.0,
+     5.0,
+     8.0
+    ]
+   ],
+   "cylinders": [
+    [
+     3.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.07,
+   "instances": [
+    {
+     "name": "A. Cam-1/HK0608-1",
+     "transform": [
+      -0.99619743,
+      0.0871245,
+      -1.65e-06,
+      -0.0871245,
+      -0.99619743,
+      -1.4e-07,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -65.30144,
+      85.86779,
+      19.40026
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/HK0608-1",
+     "transform": [
+      -0.03826684,
+      -0.99926756,
+      -7e-08,
+      -0.99926756,
+      0.03826684,
+      -1.74e-06,
+      1.74e-06,
+      -0.0,
+      -1.0,
+      -65.30146,
+      -85.96779,
+      27.40028
+     ]
+    }
+   ]
+  },
+  "LimbCushion": {
+   "file": "Components/LimbCushion.SLDPRT",
+   "config": "Default",
+   "material": "TPU 95A",
+   "mass_g": 1.799188,
+   "volume_mm3": 1486.9325,
+   "density_g_cm3": 1.21,
+   "com_mm": [
+    0.38091,
+    0.00016,
+    3.28009
+   ],
+   "box_mm": [
+    [
+     -7.5,
+     -8.5,
+     0.0
+    ],
+    [
+     7.5,
+     8.5,
+     7.5
+    ]
+   ],
+   "cylinders": [
+    [
+     1.25,
+     -0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.19,
+   "instances": [
+    {
+     "name": "A. Riser-1/LimbCushion-1",
+     "transform": [
+      1.66e-06,
+      -0.0,
+      -1.0,
+      0.96592583,
+      0.25881905,
+      1.6e-06,
+      0.25881905,
+      -0.96592583,
+      4.3e-07,
+      -277.36549,
+      85.00561,
+      40.89991
+     ]
+    },
+    {
+     "name": "A. Riser-1/LimbCushion-2",
+     "transform": [
+      -1.66e-06,
+      0.0,
+      1.0,
+      -0.96592583,
+      -0.25881905,
+      -1.6e-06,
+      0.25881905,
+      -0.96592583,
+      4.3e-07,
+      -277.36543,
+      85.00561,
+      5.89991
+     ]
+    },
+    {
+     "name": "A. Riser-1/LimbCushion-3",
+     "transform": [
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -0.96592583,
+      0.25881905,
+      -1.6e-06,
+      0.25881905,
+      0.96592583,
+      4.3e-07,
+      -277.36549,
+      -85.10561,
+      40.89991
+     ]
+    },
+    {
+     "name": "A. Riser-1/LimbCushion-4",
+     "transform": [
+      -1.66e-06,
+      0.0,
+      1.0,
+      0.96592583,
+      -0.25881905,
+      1.6e-06,
+      0.25881905,
+      0.96592583,
+      4.3e-07,
+      -277.36543,
+      -85.10561,
+      5.89991
+     ]
+    }
+   ]
+  },
+  "M3x8": {
+   "file": "Fasteners/M3/M3x8.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.900886,
+   "volume_mm3": 116.9982,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    -0.0,
+    -4.20457
+   ],
+   "box_mm": [
+    [
+     -2.75,
+     -2.75,
+     -11.0
+    ],
+    [
+     2.75,
+     2.75,
+     0.0
+    ]
+   ],
+   "read_s": 0.02,
+   "instances": [
+    {
+     "name": "A. Arm-1/M3x8-1",
+     "transform": [
+      -0.88538513,
+      -0.0,
+      0.46485823,
+      -0.46485823,
+      0.0,
+      -0.88538513,
+      -0.0,
+      -1.0,
+      -0.0,
+      -58.78034,
+      -6.45,
+      -17.16623
+     ]
+    },
+    {
+     "name": "A. Arm-1/M3x8-2",
+     "transform": [
+      -0.88538513,
+      0.0,
+      0.46485823,
+      -0.46485823,
+      -0.0,
+      -0.88538513,
+      -0.0,
+      -1.0,
+      0.0,
+      -110.48889,
+      -6.45,
+      -5.15256
+     ]
+    },
+    {
+     "name": "A. Riser-1/M3x8-1",
+     "transform": [
+      -0.46047336,
+      -0.12338307,
+      0.87905683,
+      0.84910364,
+      0.22751685,
+      0.476717,
+      -0.25881905,
+      0.96592583,
+      -4.3e-07,
+      -278.9184,
+      90.80117,
+      41.39991
+     ]
+    },
+    {
+     "name": "A. Riser-1/M3x8-2",
+     "transform": [
+      0.46047044,
+      0.12338307,
+      0.87905835,
+      0.84910522,
+      0.22751685,
+      -0.47671418,
+      -0.25881905,
+      0.96592583,
+      -4.3e-07,
+      -278.91834,
+      90.80117,
+      5.39991
+     ]
+    },
+    {
+     "name": "A. Riser-1/M3x8-3",
+     "transform": [
+      -0.46047044,
+      0.12338307,
+      -0.87905835,
+      0.84910522,
+      -0.22751685,
+      -0.47671418,
+      -0.25881905,
+      -0.96592583,
+      -4.3e-07,
+      -278.91834,
+      -90.90117,
+      5.39991
+     ]
+    },
+    {
+     "name": "A. Riser-1/M3x8-4",
+     "transform": [
+      0.46047336,
+      -0.12338307,
+      -0.87905683,
+      0.84910364,
+      -0.22751685,
+      0.476717,
+      -0.25881905,
+      -0.96592583,
+      -4.3e-07,
+      -278.9184,
+      -90.90117,
+      41.39991
+     ]
+    }
+   ]
+  },
+  "M4x12 Countersunk": {
+   "file": "Fasteners/M4/M4x12 Countersunk.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 1.416261,
+   "volume_mm3": 183.9301,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.0,
+    -4.98745
+   ],
+   "box_mm": [
+    [
+     -3.9,
+     -3.9,
+     -12.0
+    ],
+    [
+     3.9,
+     3.9,
+     0.0
+    ]
+   ],
+   "read_s": 0.02,
+   "instances": [
+    {
+     "name": "A. Riser-1/M4x12 Countersunk-1",
+     "transform": [
+      0.92372802,
+      -0.38304901,
+      1.53e-06,
+      0.38304901,
+      0.92372802,
+      6.4e-07,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -241.64365,
+      5.2,
+      26.94997
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x12 Countersunk-2",
+     "transform": [
+      -0.92372802,
+      -0.38304901,
+      -1.53e-06,
+      0.38304901,
+      -0.92372802,
+      6.4e-07,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -241.64365,
+      -5.3,
+      26.94997
+     ]
+    }
+   ]
+  },
+  "M4x8": {
+   "file": "Fasteners/M4/M4x8.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 1.83938,
+   "volume_mm3": 238.8805,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.0,
+    -4.59031
+   ],
+   "box_mm": [
+    [
+     -3.5,
+     -3.5,
+     -12.0
+    ],
+    [
+     3.5,
+     3.5,
+     0.0
+    ]
+   ],
+   "read_s": 0.02,
+   "instances": [
+    {
+     "name": "A. Riser-1/M4x8-1",
+     "transform": [
+      0.61926895,
+      0.16593227,
+      -0.7674454,
+      -0.74129527,
+      -0.19862975,
+      -0.6411143,
+      -0.25881905,
+      0.96592583,
+      -4.3e-07,
+      -342.05392,
+      69.74294,
+      23.3998
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x8-10",
+     "transform": [
+      -0.61926895,
+      0.16593227,
+      0.7674454,
+      -0.74129527,
+      0.19862975,
+      -0.6411143,
+      -0.25881905,
+      -0.96592583,
+      -4.3e-07,
+      -319.83763,
+      -75.79578,
+      23.39984
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x8-2",
+     "transform": [
+      -0.23812512,
+      -0.06380586,
+      -0.96913634,
+      -0.93611385,
+      -0.25083084,
+      0.24652537,
+      -0.25881905,
+      0.96592583,
+      -4.3e-07,
+      -283.04089,
+      90.73182,
+      23.3999
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x8-3",
+     "transform": [
+      -0.23812512,
+      -0.06380586,
+      -0.96913634,
+      -0.93611385,
+      -0.25083084,
+      0.24652537,
+      -0.25881905,
+      0.96592583,
+      -4.3e-07,
+      -275.31349,
+      92.80237,
+      23.39991
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x8-4",
+     "transform": [
+      0.61926895,
+      0.16593227,
+      -0.7674454,
+      -0.74129527,
+      -0.19862975,
+      -0.6411143,
+      -0.25881905,
+      0.96592583,
+      -4.3e-07,
+      -319.83763,
+      75.69578,
+      23.39984
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x8-6",
+     "transform": [
+      0.23812512,
+      -0.06380586,
+      0.96913634,
+      -0.93611385,
+      0.25083084,
+      0.24652537,
+      -0.25881905,
+      -0.96592583,
+      -4.3e-07,
+      -275.31349,
+      -92.90237,
+      23.39991
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x8-7",
+     "transform": [
+      0.23812512,
+      -0.06380586,
+      0.96913634,
+      -0.93611385,
+      0.25083084,
+      0.24652537,
+      -0.25881905,
+      -0.96592583,
+      -4.3e-07,
+      -283.04089,
+      -90.83182,
+      23.3999
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x8-9",
+     "transform": [
+      -0.61926895,
+      0.16593227,
+      0.7674454,
+      -0.74129527,
+      0.19862975,
+      -0.6411143,
+      -0.25881905,
+      -0.96592583,
+      -4.3e-07,
+      -342.05392,
+      -69.84294,
+      23.3998
+     ]
+    }
+   ]
+  },
+  "BottomCylLimbRetainer": {
+   "file": "Components/BottomCylLimbRetainer.SLDPRT",
+   "config": "Default",
+   "material": "6061-T6 (SS)",
+   "mass_g": 12.68381,
+   "volume_mm3": 4697.7076,
+   "density_g_cm3": 2.7,
+   "com_mm": [
+    8.3781,
+    -20.15086,
+    17.80094
+   ],
+   "box_mm": [
+    [
+     -4.7102,
+     -32.5009,
+     4.4062
+    ],
+    [
+     19.9898,
+     -7.8009,
+     39.7562
+    ]
+   ],
+   "cylinders": [
+    [
+     1.55,
+     -0.8602,
+     -20.1509,
+     -0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.55,
+     7.6398,
+     -28.6509,
+     -0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.55,
+     7.6398,
+     -11.6509,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.1,
+     7.6398,
+     -20.1509,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.55,
+     7.6398,
+     -28.6509,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.55,
+     7.6398,
+     -11.6509,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     4.85,
+     7.6398,
+     -20.1509,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     12.35,
+     7.6398,
+     -20.1509,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.47,
+   "instances": [
+    {
+     "name": "A. Riser-1/BottomCylLimbRetainer-1",
+     "transform": [
+      -0.25881905,
+      0.96592583,
+      -4.3e-07,
+      0.96592583,
+      0.25881905,
+      1.6e-06,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -248.36101,
+      67.78593,
+      26.55621
+     ]
+    },
+    {
+     "name": "A. Riser-1/BottomCylLimbRetainer-2",
+     "transform": [
+      -0.25881905,
+      -0.96592583,
+      -4.3e-07,
+      -0.96592583,
+      0.25881905,
+      -1.6e-06,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -287.28965,
+      -57.45503,
+      26.55614
+     ]
+    }
+   ]
+  },
+  "RiserLeft": {
+   "file": "Components/RiserLeft.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 96.180253,
+   "volume_mm3": 34227.848,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    8.01196,
+    -45.76298,
+    0.55299
+   ],
+   "box_mm": [
+    [
+     -41.8,
+     -87.8046,
+     -6.2
+    ],
+    [
+     66.0499,
+     -0.25,
+     7.0559
+    ]
+   ],
+   "read_s": 0.02,
+   "instances": [
+    {
+     "name": "A. Riser-1/RiserLeft-1",
+     "transform": [
+      -1.0,
+      0.0,
+      -1.66e-06,
+      -0.0,
+      -1.0,
+      0.0,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -277.44364,
+      -0.05,
+      22.99991
+     ]
+    }
+   ]
+  },
+  "RiserRight": {
+   "file": "Components/RiserRight.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 96.181128,
+   "volume_mm3": 34228.1596,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    8.01191,
+    45.76279,
+    0.55301
+   ],
+   "box_mm": [
+    [
+     -41.8,
+     0.25,
+     -6.2
+    ],
+    [
+     66.0499,
+     87.8046,
+     7.0559
+    ]
+   ],
+   "read_s": 0.02,
+   "instances": [
+    {
+     "name": "A. Riser-1/RiserRight-1",
+     "transform": [
+      -1.0,
+      0.0,
+      -1.66e-06,
+      -0.0,
+      -1.0,
+      0.0,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -277.44364,
+      -0.05,
+      22.99991
+     ]
+    }
+   ]
+  },
+  "RiserClamp": {
+   "file": "Components/RiserClamp.SLDPRT",
+   "config": "Default",
+   "material": "6061-T6 (SS)",
+   "mass_g": 40.987645,
+   "volume_mm3": 15180.6092,
+   "density_g_cm3": 2.7,
+   "com_mm": [
+    -36.18717,
+    -0.50004,
+    4.6755
+   ],
+   "box_mm": [
+    [
+     -65.0001,
+     -19.0,
+     0.0
+    ],
+    [
+     -1.2609,
+     18.0003,
+     9.0
+    ]
+   ],
+   "read_s": 0.03,
+   "instances": [
+    {
+     "name": "A. Riser-1/RiserClamp-1",
+     "transform": [
+      1.0,
+      -0.0,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      0.0,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -240.64366,
+      -0.55,
+      35.99997
+     ]
+    }
+   ]
+  },
+  "25mm Limb": {
+   "file": "Components/25mm Limb.SLDPRT",
+   "config": "Default",
+   "material": "GFRP UD glass-epoxy (bow limb)",
+   "mass_g": 78.748402,
+   "volume_mm3": 41446.5274,
+   "density_g_cm3": 1.9,
+   "com_mm": [
+    -141.39719,
+    -15.73005,
+    4e-05
+   ],
+   "box_mm": [
+    [
+     -279.6614,
+     -56.6663,
+     -15.0
+    ],
+    [
+     0.0162,
+     3.2567,
+     15.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.6,
+     -255.1875,
+     -96.7823,
+     0.0,
+     -0.35461,
+     0.93501,
+     -0.0
+    ],
+    [
+     2.5,
+     -17.0423,
+     44.9358,
+     -12.5,
+     0.93501,
+     0.35461,
+     -0.0
+    ],
+    [
+     2.5,
+     -17.0423,
+     44.9358,
+     12.5,
+     0.93501,
+     0.35461,
+     -0.0
+    ],
+    [
+     2.5,
+     -0.0147,
+     -0.4793,
+     -12.5,
+     0.99953,
+     -0.03056,
+     -0.0
+    ],
+    [
+     2.5,
+     -0.0147,
+     -0.4793,
+     12.5,
+     0.99953,
+     -0.03056,
+     -0.0
+    ]
+   ],
+   "read_s": 0.58,
+   "instances": [
+    {
+     "name": "A. Riser-1/25mm Limb-1",
+     "transform": [
+      -0.96592583,
+      -0.25881905,
+      -1.6e-06,
+      -0.25881905,
+      0.96592583,
+      -4.3e-07,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -342.45828,
+      57.72893,
+      44.9998
+     ]
+    },
+    {
+     "name": "A. Riser-1/25mm Limb-2",
+     "transform": [
+      -0.96592583,
+      -0.25881905,
+      -1.6e-06,
+      -0.25881905,
+      0.96592583,
+      -4.3e-07,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -342.45821,
+      57.72893,
+      1.7998
+     ]
+    },
+    {
+     "name": "A. Riser-1/25mm Limb-3",
+     "transform": [
+      -0.96592583,
+      0.25881905,
+      -1.6e-06,
+      -0.25881905,
+      -0.96592583,
+      -4.3e-07,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -342.45828,
+      -57.82893,
+      44.9998
+     ]
+    },
+    {
+     "name": "A. Riser-1/25mm Limb-4",
+     "transform": [
+      -0.96592583,
+      0.25881905,
+      -1.6e-06,
+      -0.25881905,
+      -0.96592583,
+      -4.3e-07,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -342.45821,
+      -57.82893,
+      1.7998
+     ]
+    }
+   ]
+  },
+  "FrontLimbHolder": {
+   "file": "Components/FrontLimbHolder.SLDPRT",
+   "config": "Default",
+   "material": "6061-T6 (SS)",
+   "mass_g": 6.318117,
+   "volume_mm3": 2340.0432,
+   "density_g_cm3": 2.7,
+   "com_mm": [
+    0.0,
+    -0.0,
+    1.5382
+   ],
+   "box_mm": [
+    [
+     -25.0,
+     -8.5,
+     0.0
+    ],
+    [
+     25.0,
+     8.5,
+     4.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.55,
+     -18.0,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.55,
+     18.0,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.05,
+     0.0,
+     -4.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.05,
+     -0.0,
+     4.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.21,
+   "instances": [
+    {
+     "name": "A. Riser-1/FrontLimbHolder-1",
+     "transform": [
+      1.66e-06,
+      -0.0,
+      -1.0,
+      0.96592583,
+      0.25881905,
+      1.6e-06,
+      0.25881905,
+      -0.96592583,
+      4.3e-07,
+      -278.14192,
+      87.90339,
+      23.39991
+     ]
+    },
+    {
+     "name": "A. Riser-1/FrontLimbHolder-2",
+     "transform": [
+      -1.66e-06,
+      0.0,
+      1.0,
+      0.96592583,
+      -0.25881905,
+      1.6e-06,
+      0.25881905,
+      0.96592583,
+      4.3e-07,
+      -278.14192,
+      -88.00339,
+      23.39991
+     ]
+    }
+   ]
+  },
+  "RearLimbHolder": {
+   "file": "Components/RearLimbHolder.SLDPRT",
+   "config": "Default",
+   "material": "6061-T6 (SS)",
+   "mass_g": 34.986319,
+   "volume_mm3": 12957.8961,
+   "density_g_cm3": 2.7,
+   "com_mm": [
+    17.83942,
+    1.34315,
+    -0.00129
+   ],
+   "box_mm": [
+    [
+     -1.0,
+     -5.85,
+     -34.15
+    ],
+    [
+     33.0,
+     4.5,
+     34.15
+    ]
+   ],
+   "cylinders": [
+    [
+     2.15,
+     3.5,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     2.15,
+     26.5,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     3.75,
+     3.5,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     3.75,
+     26.5,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     4.0,
+     15.0,
+     0.0,
+     0.0,
+     -0.0,
+     1.0,
+     -0.0
+    ]
+   ],
+   "read_s": 0.62,
+   "instances": [
+    {
+     "name": "A. Riser-1/RearLimbHolder-1",
+     "transform": [
+      -0.96592583,
+      -0.25881905,
+      -1.6e-06,
+      -0.25881905,
+      0.96592583,
+      -4.3e-07,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -314.51574,
+      69.3572,
+      23.39985
+     ]
+    },
+    {
+     "name": "A. Riser-1/RearLimbHolder-3",
+     "transform": [
+      -0.96592583,
+      0.25881905,
+      -1.6e-06,
+      -0.25881905,
+      -0.96592583,
+      -4.3e-07,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -314.51574,
+      -69.4572,
+      23.39985
+     ]
+    }
+   ]
+  },
+  "TopCylLimbRetainer": {
+   "file": "Components/TopCylLimbRetainer.SLDPRT",
+   "config": "Default",
+   "material": "6061-T6 (SS)",
+   "mass_g": 11.501625,
+   "volume_mm3": 4259.861,
+   "density_g_cm3": 2.7,
+   "com_mm": [
+    8.45399,
+    -20.15086,
+    16.62908
+   ],
+   "box_mm": [
+    [
+     -4.7102,
+     -32.5009,
+     4.4062
+    ],
+    [
+     19.9898,
+     -7.8009,
+     39.7562
+    ]
+   ],
+   "cylinders": [
+    [
+     1.55,
+     -0.8602,
+     -20.1509,
+     -0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.55,
+     7.6398,
+     -28.6509,
+     -0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.55,
+     7.6398,
+     -11.6509,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.55,
+     7.6398,
+     -20.1509,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.55,
+     7.6398,
+     -28.6509,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.55,
+     7.6398,
+     -11.6509,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     4.425,
+     7.6398,
+     -20.1509,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     4.85,
+     7.6398,
+     -20.1509,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     12.35,
+     7.6398,
+     -20.1509,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.41,
+   "instances": [
+    {
+     "name": "A. Riser-1/TopCylLimbRetainer-1",
+     "transform": [
+      -0.25881905,
+      0.96592583,
+      -4.3e-07,
+      -0.96592583,
+      -0.25881905,
+      -1.6e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -287.28964,
+      57.35503,
+      20.24365
+     ]
+    },
+    {
+     "name": "A. Riser-1/TopCylLimbRetainer-3",
+     "transform": [
+      -0.25881905,
+      -0.96592583,
+      -4.3e-07,
+      0.96592583,
+      -0.25881905,
+      1.6e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -248.361,
+      -67.88593,
+      20.24371
+     ]
+    }
+   ]
+  },
+  "M4x18": {
+   "file": "Fasteners/M4/M4x18.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 2.806991,
+   "volume_mm3": 364.5443,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.0,
+    -8.86811
+   ],
+   "box_mm": [
+    [
+     -3.5,
+     -3.5,
+     -22.0
+    ],
+    [
+     3.5,
+     3.5,
+     0.0
+    ]
+   ],
+   "read_s": 0.01,
+   "instances": [
+    {
+     "name": "A. Riser-1/M4x18-1",
+     "transform": [
+      0.54039316,
+      -0.84141264,
+      9e-07,
+      0.84141264,
+      0.54039316,
+      1.39e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -292.44366,
+      13.45,
+      35.99989
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x18-2",
+     "transform": [
+      0.54039316,
+      -0.84141264,
+      9e-07,
+      0.84141264,
+      0.54039316,
+      1.39e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -284.44366,
+      4.45,
+      35.9999
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x18-3",
+     "transform": [
+      0.54039316,
+      -0.84141264,
+      9e-07,
+      0.84141264,
+      0.54039316,
+      1.39e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -269.44366,
+      4.45,
+      35.99992
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x18-4",
+     "transform": [
+      0.54039316,
+      -0.84141264,
+      9e-07,
+      0.84141264,
+      0.54039316,
+      1.39e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -262.44366,
+      13.45,
+      35.99994
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x18-5",
+     "transform": [
+      0.54039316,
+      -0.84141264,
+      9e-07,
+      0.84141264,
+      0.54039316,
+      1.39e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -269.44366,
+      -4.55,
+      35.99992
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x18-6",
+     "transform": [
+      0.54039316,
+      -0.84141264,
+      9e-07,
+      0.84141264,
+      0.54039316,
+      1.39e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -262.44366,
+      -13.55,
+      35.99994
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x18-7",
+     "transform": [
+      0.54039316,
+      -0.84141264,
+      9e-07,
+      0.84141264,
+      0.54039316,
+      1.39e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -284.44366,
+      -4.55,
+      35.9999
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x18-8",
+     "transform": [
+      0.54039316,
+      -0.84141264,
+      9e-07,
+      0.84141264,
+      0.54039316,
+      1.39e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -292.44366,
+      -13.55,
+      35.99989
+     ]
+    }
+   ]
+  },
+  "M3x16": {
+   "file": "Fasteners/M3/M3x16.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 1.336311,
+   "volume_mm3": 173.5469,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    -0.0,
+    -7.72216
+   ],
+   "box_mm": [
+    [
+     -2.75,
+     -2.75,
+     -19.0
+    ],
+    [
+     2.75,
+     2.75,
+     0.0
+    ]
+   ],
+   "read_s": 0.01,
+   "instances": [
+    {
+     "name": "A. Riser-1/M3x16-1",
+     "transform": [
+      0.99630677,
+      -0.08586512,
+      1.65e-06,
+      0.08586512,
+      0.99630677,
+      1.4e-07,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -278.01305,
+      67.75004,
+      32.89991
+     ]
+    },
+    {
+     "name": "A. Riser-1/M3x16-2",
+     "transform": [
+      0.08586512,
+      0.99630677,
+      1.4e-07,
+      -0.99630677,
+      0.08586512,
+      -1.65e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -267.60272,
+      61.73963,
+      32.89993
+     ]
+    },
+    {
+     "name": "A. Riser-1/M3x16-3",
+     "transform": [
+      -0.99630677,
+      0.08586512,
+      -1.65e-06,
+      -0.08586512,
+      -0.99630677,
+      -1.4e-07,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -261.59231,
+      72.14996,
+      32.89994
+     ]
+    },
+    {
+     "name": "A. Riser-1/M3x16-4",
+     "transform": [
+      -0.08586512,
+      0.99630677,
+      -1.4e-07,
+      -0.99630677,
+      -0.08586512,
+      -1.65e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -267.60272,
+      -61.83963,
+      32.89993
+     ]
+    },
+    {
+     "name": "A. Riser-1/M3x16-5",
+     "transform": [
+      0.99630677,
+      0.08586512,
+      1.65e-06,
+      -0.08586512,
+      0.99630677,
+      -1.4e-07,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -261.59231,
+      -72.24996,
+      32.89994
+     ]
+    },
+    {
+     "name": "A. Riser-1/M3x16-6",
+     "transform": [
+      -0.99630677,
+      -0.08586512,
+      -1.65e-06,
+      0.08586512,
+      -0.99630677,
+      1.4e-07,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -278.01305,
+      -67.85004,
+      32.89991
+     ]
+    }
+   ]
+  },
+  "M5x50": {
+   "file": "Fasteners/M5/M5x50.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 8.941561,
+   "volume_mm3": 1161.2417,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.00128,
+    -8e-05,
+    -22.77745
+   ],
+   "box_mm": [
+    [
+     -4.325,
+     -4.325,
+     -55.0
+    ],
+    [
+     4.325,
+     4.325,
+     0.0
+    ]
+   ],
+   "read_s": 0.11,
+   "instances": [
+    {
+     "name": "A. Riser-1/M5x50-1",
+     "transform": [
+      -0.94590052,
+      0.32445678,
+      -1.57e-06,
+      -0.32445678,
+      -0.94590052,
+      -5.4e-07,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -269.80273,
+      69.95,
+      59.99992
+     ]
+    },
+    {
+     "name": "A. Riser-1/M5x50-2",
+     "transform": [
+      0.94590052,
+      0.32445678,
+      1.57e-06,
+      -0.32445678,
+      0.94590052,
+      -5.4e-07,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -269.80273,
+      -70.05,
+      59.99992
+     ]
+    }
+   ]
+  },
+  "8x12 Dowel": {
+   "file": "Fasteners/8mm/8x12 Dowel.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 4.516527,
+   "volume_mm3": 586.5619,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "box_mm": [
+    [
+     -4.0,
+     -4.0,
+     -6.0
+    ],
+    [
+     4.0,
+     4.0,
+     6.0
+    ]
+   ],
+   "read_s": 0.01,
+   "instances": [
+    {
+     "name": "A. Riser-1/8x12 Dowel-1",
+     "transform": [
+      0.93301313,
+      0.25,
+      -0.2588175,
+      -0.2499984,
+      -0.0669873,
+      -0.96592624,
+      -0.25881905,
+      0.96592583,
+      -4.3e-07,
+      -328.56464,
+      63.83284,
+      23.39983
+     ]
+    },
+    {
+     "name": "A. Riser-1/8x12 Dowel-2",
+     "transform": [
+      0.93301313,
+      -0.25,
+      -0.2588175,
+      0.2499984,
+      -0.0669873,
+      0.96592624,
+      -0.25881905,
+      -0.96592583,
+      -4.3e-07,
+      -328.56464,
+      -63.93284,
+      23.39983
+     ]
+    }
+   ]
+  },
+  "M3 Washer": {
+   "file": "Fasteners/M3/M3 Washer.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.115236,
+   "volume_mm3": 14.9658,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -3.5,
+     -3.5,
+     -0.25
+    ],
+    [
+     3.5,
+     3.5,
+     0.25
+    ]
+   ],
+   "read_s": 0.01,
+   "instances": [
+    {
+     "name": "A. Riser-1/M3 Washer-1",
+     "transform": [
+      0.99993768,
+      -0.01116376,
+      1.66e-06,
+      -0.01116376,
+      -0.99993768,
+      -2e-08,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -278.01302,
+      67.75004,
+      16.64991
+     ]
+    },
+    {
+     "name": "A. Riser-1/M3 Washer-2",
+     "transform": [
+      0.01116376,
+      0.99993768,
+      2e-08,
+      0.99993768,
+      -0.01116376,
+      1.66e-06,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -267.60269,
+      61.73963,
+      16.64993
+     ]
+    },
+    {
+     "name": "A. Riser-1/M3 Washer-3",
+     "transform": [
+      -0.99993768,
+      0.01116376,
+      -1.66e-06,
+      0.01116376,
+      0.99993768,
+      2e-08,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -261.59228,
+      72.14996,
+      16.64994
+     ]
+    }
+   ]
+  },
+  "M3 Nut": {
+   "file": "Fasteners/M3/M3 Nut.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.386219,
+   "volume_mm3": 50.1583,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    -9e-05,
+    2e-05
+   ],
+   "box_mm": [
+    [
+     -3.1254,
+     -2.75,
+     -1.2
+    ],
+    [
+     3.1254,
+     2.75,
+     1.2
+    ]
+   ],
+   "read_s": 0.02,
+   "instances": [
+    {
+     "name": "A. Riser-1/M3 Nut-1",
+     "transform": [
+      1.0,
+      -0.0,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      0.0,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -278.01302,
+      67.75004,
+      15.19991
+     ]
+    },
+    {
+     "name": "A. Riser-1/M3 Nut-2",
+     "transform": [
+      0.0,
+      1.0,
+      -0.0,
+      1.0,
+      -0.0,
+      1.66e-06,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -267.60269,
+      61.73963,
+      15.19993
+     ]
+    },
+    {
+     "name": "A. Riser-1/M3 Nut-3",
+     "transform": [
+      -1.0,
+      0.0,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -0.0,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -261.59228,
+      72.14996,
+      15.19994
+     ]
+    },
+    {
+     "name": "A. Slider-1/M3 Nut-1",
+     "transform": [
+      0.99827149,
+      -0.0,
+      -0.05877094,
+      0.05877094,
+      -0.0,
+      0.99827149,
+      -0.0,
+      -1.0,
+      -0.0,
+      10.30027,
+      -13.7,
+      18.0
+     ]
+    },
+    {
+     "name": "A. Slider-1/M3 Nut-2",
+     "transform": [
+      1.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      1.0,
+      -0.0,
+      -1.0,
+      -0.0,
+      9.50027,
+      -13.7,
+      1.0
+     ]
+    }
+   ]
+  },
+  "HandleMiddle": {
+   "file": "Components/HandleMiddle.SLDPRT",
+   "config": "Default",
+   "material": "6061-T6 (SS)",
+   "mass_g": 94.169818,
+   "volume_mm3": 34877.7103,
+   "density_g_cm3": 2.7,
+   "com_mm": [
+    -28.60242,
+    52.64913,
+    -14.47533
+   ],
+   "box_mm": [
+    [
+     -39.1524,
+     13.8419,
+     -42.6181
+    ],
+    [
+     -18.0524,
+     83.2429,
+     8.9942
+    ]
+   ],
+   "read_s": 0.02,
+   "instances": [
+    {
+     "name": "A. Handles-1/HandleMiddle-1",
+     "transform": [
+      0.0,
+      1.0,
+      -0.0,
+      -1.0,
+      0.0,
+      -1.66e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -236.80395,
+      28.55243,
+      14.00573
+     ]
+    }
+   ]
+  },
+  "TopHandle": {
+   "file": "Components/TopHandle.SLDPRT",
+   "config": "Default",
+   "material": "6061-T6 (SS)",
+   "mass_g": 81.852766,
+   "volume_mm3": 30315.8391,
+   "density_g_cm3": 2.7,
+   "com_mm": [
+    32.95639,
+    -0.03169,
+    0.01623
+   ],
+   "box_mm": [
+    [
+     0.0,
+     -45.0,
+     -5.0
+    ],
+    [
+     80.4347,
+     45.0,
+     5.0
+    ]
+   ],
+   "read_s": 0.07,
+   "instances": [
+    {
+     "name": "A. Handles-1/TopHandle-1",
+     "transform": [
+      0.89277242,
+      -0.0,
+      0.45050795,
+      0.0,
+      1.0,
+      -0.0,
+      -0.45050795,
+      0.0,
+      0.89277242,
+      -376.66725,
+      0.0,
+      -17.63699
+     ]
+    }
+   ]
+  },
+  "CableKnob": {
+   "file": "Components/CableKnob.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 1.801664,
+   "volume_mm3": 641.1616,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    0.0,
+    -0.0,
+    2.76613
+   ],
+   "box_mm": [
+    [
+     -9.0,
+     -9.0,
+     0.0
+    ],
+    [
+     9.0,
+     9.0,
+     5.0
+    ]
+   ],
+   "cylinders": [
+    [
+     5.025,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     8.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     9.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.1,
+   "instances": [
+    {
+     "name": "A. Handles-1/CableKnob-1",
+     "transform": [
+      -1.0,
+      0.0,
+      -1.66e-06,
+      -0.0,
+      -1.0,
+      0.0,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -190.49621,
+      38.49918,
+      19.00015
+     ]
+    },
+    {
+     "name": "A. Handles-1/CableKnob-2",
+     "transform": [
+      1.0,
+      -0.0,
+      1.66e-06,
+      0.0,
+      1.0,
+      -0.0,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -190.49621,
+      -38.59918,
+      19.00015
+     ]
+    }
+   ]
+  },
+  "M8 Washer": {
+   "file": "Fasteners/M8/M8 Washer.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 6.113363,
+   "volume_mm3": 793.9433,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "box_mm": [
+    [
+     -12.0,
+     -12.0,
+     0.0
+    ],
+    [
+     12.0,
+     12.0,
+     2.0
+    ]
+   ],
+   "read_s": 0.01,
+   "instances": [
+    {
+     "name": "A. Handles-1/M8 Washer-1",
+     "transform": [
+      -1.0,
+      0.0,
+      -1.66e-06,
+      -0.0,
+      -1.0,
+      0.0,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -190.49619,
+      38.49918,
+      7.00015
+     ]
+    },
+    {
+     "name": "A. Handles-1/M8 Washer-2",
+     "transform": [
+      -1.0,
+      0.0,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -0.0,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -190.49619,
+      -38.59918,
+      9.00015
+     ]
+    }
+   ]
+  },
+  "Tensioner": {
+   "file": "Components/Tensioner.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 74.729287,
+   "volume_mm3": 26594.0523,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    40.72606,
+    -7.21719,
+    1e-05
+   ],
+   "box_mm": [
+    [
+     -3.2,
+     -14.0,
+     -52.43
+    ],
+    [
+     71.507,
+     0.0,
+     52.43
+    ]
+   ],
+   "cylinders": [
+    [
+     1.25,
+     26.3397,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.25,
+     35.0,
+     0.0,
+     -5.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.25,
+     35.0,
+     0.0,
+     5.0,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.65,
+     5.6,
+     0.0,
+     -5.25,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.65,
+     5.6,
+     0.0,
+     5.25,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     2.05,
+     21.1,
+     -5.3319,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     4.0,
+     42.0,
+     0.0,
+     0.0,
+     -0.0,
+     1.0,
+     0.0
+    ],
+    [
+     5.05,
+     46.094,
+     0.0,
+     -37.737,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     5.05,
+     46.094,
+     0.0,
+     37.737,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     5.05,
+     57.507,
+     0.0,
+     -38.43,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     5.05,
+     57.507,
+     0.0,
+     38.43,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "read_s": 1.32,
+   "instances": [
+    {
+     "name": "A. Handles-1/Tensioner-1",
+     "transform": [
+      1.0,
+      -0.0,
+      1.66e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -0.0,
+      -1.0,
+      0.0,
+      -247.48679,
+      -0.05,
+      23.00005
+     ]
+    }
+   ]
+  },
+  "HandleRight": {
+   "file": "Components/HandleRight.SLDPRT",
+   "config": "Default",
+   "material": "6061-T6 (SS)",
+   "mass_g": 163.541076,
+   "volume_mm3": 60570.769,
+   "density_g_cm3": 2.7,
+   "com_mm": [
+    19.41114,
+    -36.73625,
+    -42.3173
+   ],
+   "box_mm": [
+    [
+     13.8603,
+     -105.3494,
+     -133.911
+    ],
+    [
+     26.8603,
+     -1.8432,
+     15.317
+    ]
+   ],
+   "read_s": 0.02,
+   "instances": [
+    {
+     "name": "A. Handles-1/HandleRight-1",
+     "transform": [
+      0.0,
+      1.0,
+      -0.0,
+      -1.0,
+      0.0,
+      -1.67e-06,
+      -1.67e-06,
+      0.0,
+      1.0,
+      -326.50907,
+      -37.46028,
+      7.68287
+     ]
+    }
+   ]
+  },
+  "M4x30": {
+   "file": "Fasteners/M4/M4x30.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 3.968123,
+   "volume_mm3": 515.3407,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.0,
+    -14.46639
+   ],
+   "box_mm": [
+    [
+     -3.5,
+     -3.5,
+     -34.0
+    ],
+    [
+     3.5,
+     3.5,
+     0.0
+    ]
+   ],
+   "read_s": 0.01,
+   "instances": [
+    {
+     "name": "A. Handles-1/M4x30-1",
+     "transform": [
+      -0.29472534,
+      0.0,
+      0.95558201,
+      -0.95558201,
+      -0.0,
+      -0.29472534,
+      -0.0,
+      -1.0,
+      0.0,
+      -304.94399,
+      -15.6,
+      -0.1629
+     ]
+    },
+    {
+     "name": "A. Handles-1/M4x30-3",
+     "transform": [
+      -0.29472534,
+      0.0,
+      0.95558201,
+      -0.95558201,
+      -0.0,
+      -0.29472534,
+      -0.0,
+      -1.0,
+      0.0,
+      -279.29597,
+      -15.6,
+      12.99991
+     ]
+    },
+    {
+     "name": "A. Handles-1/M4x30-4",
+     "transform": [
+      -0.29472534,
+      0.0,
+      0.95558201,
+      -0.95558201,
+      -0.0,
+      -0.29472534,
+      -0.0,
+      -1.0,
+      0.0,
+      -290.30503,
+      -15.6,
+      -13.27627
+     ]
+    },
+    {
+     "name": "A. Handles-1/M4x30-5",
+     "transform": [
+      -0.29472534,
+      0.0,
+      0.95558201,
+      -0.95558201,
+      -0.0,
+      -0.29472534,
+      -0.0,
+      -1.0,
+      0.0,
+      -272.62739,
+      -15.6,
+      4.40143
+     ]
+    },
+    {
+     "name": "A. Handles-1/M4x30-6",
+     "transform": [
+      -0.23597301,
+      -0.0,
+      -0.97175961,
+      0.97175961,
+      -0.0,
+      -0.23597301,
+      -0.0,
+      -1.0,
+      0.0,
+      -304.6983,
+      -15.6,
+      -36.89305
+     ]
+    },
+    {
+     "name": "A. Handles-1/M4x30-7",
+     "transform": [
+      1.0,
+      -0.0,
+      1.74e-06,
+      1.74e-06,
+      -0.0,
+      -1.0,
+      0.0,
+      1.0,
+      -0.0,
+      -226.38678,
+      17.0,
+      17.66814
+     ]
+    }
+   ]
+  },
+  "M6x16": {
+   "file": "Fasteners/M6/M6x16.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 6.611808,
+   "volume_mm3": 858.6763,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.0,
+    -8.90876
+   ],
+   "box_mm": [
+    [
+     -5.0,
+     -5.0,
+     -22.0
+    ],
+    [
+     5.0,
+     5.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.01,
+   "instances": [
+    {
+     "name": "A. Handles-1/M6x16-1",
+     "transform": [
+      -0.39199693,
+      0.10844379,
+      -0.9135526,
+      -0.04276182,
+      -0.99410258,
+      -0.09965682,
+      -0.91897216,
+      0.0,
+      0.39432242,
+      -316.39315,
+      15.0,
+      18.80267
+     ]
+    },
+    {
+     "name": "A. Handles-1/M6x16-2",
+     "transform": [
+      -0.39199693,
+      0.10844379,
+      -0.9135526,
+      -0.04276182,
+      -0.99410258,
+      -0.09965682,
+      -0.91897216,
+      0.0,
+      0.39432242,
+      -316.39315,
+      0.0,
+      18.80267
+     ]
+    },
+    {
+     "name": "A. Handles-1/M6x16-3",
+     "transform": [
+      -0.39199693,
+      0.10844379,
+      -0.9135526,
+      -0.04276182,
+      -0.99410258,
+      -0.09965682,
+      -0.91897216,
+      0.0,
+      0.39432242,
+      -316.39315,
+      -15.0,
+      18.80267
+     ]
+    }
+   ]
+  },
+  "HandleLeft": {
+   "file": "Components/HandleLeft.SLDPRT",
+   "config": "Default",
+   "material": "6061-T6 (SS)",
+   "mass_g": 169.018707,
+   "volume_mm3": 62599.5211,
+   "density_g_cm3": 2.7,
+   "com_mm": [
+    20.64104,
+    4.73251,
+    -53.48875
+   ],
+   "box_mm": [
+    [
+     13.2212,
+     -63.8342,
+     -146.0806
+    ],
+    [
+     26.2212,
+     39.6719,
+     3.1473
+    ]
+   ],
+   "read_s": 0.02,
+   "instances": [
+    {
+     "name": "A. Handles-1/HandleLeft-1",
+     "transform": [
+      0.0,
+      1.0,
+      -0.0,
+      -1.0,
+      0.0,
+      -1.66e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -284.99392,
+      -2.72116,
+      19.85258
+     ]
+    }
+   ]
+  },
+  "M8x12 Shoulder": {
+   "file": "Fasteners/M8/M8x12 Shoulder.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 22.625762,
+   "volume_mm3": 2938.4107,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    -11.48369
+   ],
+   "box_mm": [
+    [
+     -8.0,
+     -8.0,
+     -32.0
+    ],
+    [
+     8.0,
+     8.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.01,
+   "instances": [
+    {
+     "name": "A. Handles-1/M8x12 Shoulder-1",
+     "transform": [
+      0.32314088,
+      -0.94635087,
+      5.4e-07,
+      0.94635087,
+      0.32314088,
+      1.57e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -190.49623,
+      38.49918,
+      31.00015
+     ]
+    },
+    {
+     "name": "A. Handles-1/M8x12 Shoulder-2",
+     "transform": [
+      -0.32314088,
+      -0.94635087,
+      -5.4e-07,
+      0.94635087,
+      -0.32314088,
+      1.57e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -190.49623,
+      -38.59918,
+      31.00015
+     ]
+    }
+   ]
+  },
+  "BoltHoldSpring": {
+   "file": "Components/BoltHoldSpring.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.250357,
+   "volume_mm3": 32.5139,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    1.6906,
+    -0.7393,
+    0.0481
+   ],
+   "box_mm": [
+    [
+     -2.75,
+     -3.7,
+     -4.5
+    ],
+    [
+     10.5,
+     2.3,
+     2.75
+    ]
+   ],
+   "cylinders": [],
+   "read_s": 0.09,
+   "instances": [
+    {
+     "name": "A. Handles-1/BoltHoldSpring-1",
+     "transform": [
+      1.0,
+      -0.0,
+      1.66e-06,
+      0.0,
+      1.0,
+      -0.0,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -206.00007,
+      -2.35,
+      35.50012
+     ]
+    }
+   ]
+  },
+  "HandleSwivel": {
+   "file": "Components/HandleSwivel.SLDPRT",
+   "config": "Default",
+   "material": "6061-T6 (SS)",
+   "mass_g": 95.751955,
+   "volume_mm3": 35463.6871,
+   "density_g_cm3": 2.7,
+   "com_mm": [
+    20.61677,
+    -27.77297,
+    -67.0105
+   ],
+   "box_mm": [
+    [
+     5.6167,
+     -50.7814,
+     -114.6074
+    ],
+    [
+     35.6167,
+     -5.9574,
+     -18.2491
+    ]
+   ],
+   "cylinders": [
+    [
+     2.05,
+     0.0,
+     -25.9248,
+     -25.2724,
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.52,
+   "instances": [
+    {
+     "name": "A. Handles-1/HandleSwivel-1",
+     "transform": [
+      -0.0,
+      1.0,
+      -0.0,
+      -0.99991936,
+      -0.0,
+      -0.01269958,
+      -0.01269958,
+      0.0,
+      0.99991936,
+      -330.94198,
+      -20.4167,
+      -11.95193
+     ]
+    }
+   ]
+  },
+  "BoltHoldBracket": {
+   "file": "Components/BoltHoldBracket.SLDPRT",
+   "config": "Default",
+   "material": "5052-H32",
+   "mass_g": 3.277323,
+   "volume_mm3": 1222.8818,
+   "density_g_cm3": 2.68,
+   "com_mm": [
+    7.89062,
+    -0.83769,
+    3.06595
+   ],
+   "box_mm": [
+    [
+     -5.0,
+     -10.0,
+     0.0
+    ],
+    [
+     18.15,
+     10.0,
+     17.5
+    ]
+   ],
+   "cylinders": [
+    [
+     1.0,
+     12.147,
+     0.0,
+     15.0,
+     -0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.55,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.55,
+     8.6603,
+     -5.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.55,
+     8.6603,
+     5.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.2,
+   "instances": [
+    {
+     "name": "A. Handles-1/BoltHoldBracket-1",
+     "transform": [
+      1.0,
+      -0.0,
+      1.66e-06,
+      0.0,
+      1.0,
+      -0.0,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -221.14705,
+      -0.05,
+      23.0001
+     ]
+    }
+   ]
+  },
+  "BoltHoldArm": {
+   "file": "Components/BoltHoldArm.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6, Plate (SS)",
+   "mass_g": 1.788849,
+   "volume_mm3": 636.6009,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    27.50138,
+    -0.0,
+    -1.42936
+   ],
+   "box_mm": [
+    [
+     -5.0,
+     -1.5,
+     -7.791
+    ],
+    [
+     51.2,
+     1.5,
+     2.2
+    ]
+   ],
+   "cylinders": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.24,
+   "instances": [
+    {
+     "name": "A. Handles-1/BoltHoldArm-1",
+     "transform": [
+      1.0,
+      -0.0,
+      1.66e-06,
+      0.0,
+      1.0,
+      -0.0,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -206.00007,
+      -0.05,
+      35.50012
+     ]
+    }
+   ]
+  },
+  "M8 Nut": {
+   "file": "Fasteners/M8/M8 Nut.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 5.824272,
+   "volume_mm3": 756.3989,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -7.4556,
+     -6.5,
+     -3.4
+    ],
+    [
+     7.4556,
+     6.5,
+     3.4
+    ]
+   ],
+   "read_s": 0.01,
+   "instances": [
+    {
+     "name": "A. Handles-1/M8 Nut-1",
+     "transform": [
+      -1.0,
+      0.0,
+      -1.66e-06,
+      -0.0,
+      -1.0,
+      0.0,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -190.49619,
+      38.49918,
+      3.60015
+     ]
+    },
+    {
+     "name": "A. Handles-1/M8 Nut-2",
+     "transform": [
+      -1.0,
+      0.0,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -0.0,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -190.49619,
+      -38.59918,
+      3.60015
+     ]
+    }
+   ]
+  },
+  "M2x4 SetScrew": {
+   "file": "Fasteners/M2/M2x4 SetScrew.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.076981,
+   "volume_mm3": 9.9976,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    -0.0,
+    2.2307
+   ],
+   "box_mm": [
+    [
+     -1.0,
+     -1.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     4.0
+    ]
+   ],
+   "read_s": 0.01,
+   "instances": [
+    {
+     "name": "A. Handles-1/M2x4 SetScrew-1",
+     "transform": [
+      -0.92372802,
+      -0.38304901,
+      -1.53e-06,
+      -0.38304901,
+      0.92372802,
+      -6.4e-07,
+      1.66e-06,
+      -0.0,
+      -1.0,
+      -209.00007,
+      -0.05,
+      37.00012
+     ]
+    }
+   ]
+  },
+  "HandleStock": {
+   "file": "Components/HandleStock.SLDPRT",
+   "config": "Default",
+   "material": "6061-T6 (SS)",
+   "mass_g": 171.289255,
+   "volume_mm3": 63440.4647,
+   "density_g_cm3": 2.7,
+   "com_mm": [
+    7.38691,
+    33.66661,
+    -56.2054
+   ],
+   "box_mm": [
+    [
+     0.0,
+     -35.0001,
+     -149.2279
+    ],
+    [
+     13.0,
+     68.779,
+     0.0
+    ]
+   ],
+   "read_s": 0.04,
+   "instances": [
+    {
+     "name": "A. Handles-1/HandleStock-1",
+     "transform": [
+      0.0,
+      1.0,
+      -0.0,
+      -1.0,
+      0.0,
+      -1.66e-06,
+      -1.66e-06,
+      0.0,
+      1.0,
+      -255.88685,
+      10.5,
+      22.99995
+     ]
+    }
+   ]
+  },
+  "2x10 Dowel": {
+   "file": "Fasteners/M2/2x10 Dowel.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.235281,
+   "volume_mm3": 30.556,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    4.90995,
+    -0.0
+   ],
+   "box_mm": [
+    [
+     -1.0,
+     0.0,
+     -1.0
+    ],
+    [
+     1.0,
+     10.0,
+     1.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.09,
+   "instances": [
+    {
+     "name": "A. Handles-1/2x10 Dowel-2",
+     "transform": [
+      1.0,
+      -0.0,
+      1.74e-06,
+      0.0,
+      1.0,
+      -0.0,
+      -1.74e-06,
+      0.0,
+      1.0,
+      -209.00007,
+      -7.55,
+      38.00012
+     ]
+    }
+   ]
+  },
+  "M2x10": {
+   "file": "Fasteners/M2/M2x10.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.408751,
+   "volume_mm3": 53.0846,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    -2.58348
+   ],
+   "box_mm": [
+    [
+     -2.0,
+     -2.0,
+     -10.0
+    ],
+    [
+     2.0,
+     2.0,
+     2.0
+    ]
+   ],
+   "read_s": 0.01,
+   "instances": [
+    {
+     "name": "A. Handles-1/M2x10-1",
+     "transform": [
+      -1.0,
+      0.0,
+      -1.74e-06,
+      -1.74e-06,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      -0.0,
+      -206.00007,
+      1.65,
+      35.50012
+     ]
+    }
+   ]
+  },
+  "PlateMidarmV2_M": {
+   "file": "Components/PlateMidarmV2_M.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 21.287734,
+   "volume_mm3": 7575.7061,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    29.94953,
+    -44.25907,
+    16.27195
+   ],
+   "box_mm": [
+    [
+     -34.0796,
+     -61.8453,
+     13.0183
+    ],
+    [
+     99.5178,
+     -20.2386,
+     19.4683
+    ]
+   ],
+   "cylinders": [
+    [
+     1.55,
+     12.6364,
+     -36.1676,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.55,
+     62.6569,
+     -53.9455,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.55,
+     96.0178,
+     -58.3453,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.55,
+     -29.3296,
+     -54.712,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.1,
+     12.6364,
+     -36.1676,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.1,
+     62.6569,
+     -53.9455,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.5,
+     96.0178,
+     -58.3453,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "dims": {
+    "D14@Sketch1": null
+   },
+   "read_s": 0.45,
+   "instances": [
+    {
+     "name": "A. Arm-1/PlateMidarmV2_M-1",
+     "transform": [
+      -0.99359923,
+      -0.0,
+      -0.11296271,
+      0.11296271,
+      -0.0,
+      -0.99359923,
+      -0.0,
+      -1.0,
+      0.0,
+      -42.13918,
+      13.01828,
+      -51.6749
+     ]
+    }
+   ]
+  },
+  "M3x25": {
+   "file": "Fasteners/M3/M3x25.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 1.826164,
+   "volume_mm3": 237.1642,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    -0.0,
+    -11.95443
+   ],
+   "box_mm": [
+    [
+     -2.75,
+     -2.75,
+     -28.0
+    ],
+    [
+     2.75,
+     2.75,
+     0.0
+    ]
+   ],
+   "read_s": 0.01,
+   "instances": [
+    {
+     "name": "A. Arm-1/M3x25-1",
+     "transform": [
+      0.48696559,
+      -0.0,
+      -0.87342116,
+      0.87342116,
+      -0.0,
+      0.48696559,
+      -0.0,
+      -1.0,
+      0.0,
+      -8.70143,
+      -14.0,
+      -6.75717
+     ]
+    },
+    {
+     "name": "A. Arm-1/M3x25-2",
+     "transform": [
+      -0.88538513,
+      0.0,
+      0.46485823,
+      -0.46485823,
+      -0.0,
+      -0.88538513,
+      -0.0,
+      -1.0,
+      0.0,
+      -14.9031,
+      -14.0,
+      -6.80027
+     ]
+    },
+    {
+     "name": "A. Slider-1/M3x25-1",
+     "transform": [
+      -1.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      10.30027,
+      15.5,
+      18.0
+     ]
+    },
+    {
+     "name": "A. Slider-1/M3x25-2",
+     "transform": [
+      0.99717615,
+      -0.0,
+      0.0750981,
+      0.0750981,
+      0.0,
+      -0.99717615,
+      0.0,
+      1.0,
+      0.0,
+      9.50027,
+      15.5,
+      1.0
+     ]
+    }
+   ]
+  },
+  "3x33 Dowel": {
+   "file": "Fasteners/3mm/3x33 Dowel.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 2.157005,
+   "volume_mm3": 280.1305,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.01629,
+    -18.22537
+   ],
+   "box_mm": [
+    [
+     -3.0,
+     -2.5,
+     -37.0
+    ],
+    [
+     3.0,
+     3.0,
+     -0.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     -0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.0,
+     -0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.18,
+   "instances": [
+    {
+     "name": "A. Arm-1/3x33 Dowel-1",
+     "transform": [
+      0.45930391,
+      -0.0,
+      0.88827919,
+      0.88827919,
+      0.0,
+      -0.45930391,
+      0.0,
+      1.0,
+      0.0,
+      -229.88673,
+      17.9,
+      6.0
+     ]
+    },
+    {
+     "name": "A. Slider-1/3x33 Dowel-1",
+     "transform": [
+      -0.48433996,
+      0.0,
+      0.87487988,
+      0.87487988,
+      0.0,
+      0.48433996,
+      -0.0,
+      1.0,
+      -0.0,
+      1.28532,
+      15.5,
+      -4.11271
+     ]
+    }
+   ]
+  },
+  "3x27 Dowel": {
+   "file": "Fasteners/3mm/3x27 Dowel.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 1.469559,
+   "volume_mm3": 190.8518,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    -14.5
+   ],
+   "box_mm": [
+    [
+     -1.5,
+     -1.5,
+     -28.0
+    ],
+    [
+     1.5,
+     1.5,
+     -1.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.04,
+   "instances": [
+    {
+     "name": "A. Arm-1/3x27 Dowel-1",
+     "transform": [
+      -0.99999934,
+      0.0,
+      0.0011472,
+      -0.0011472,
+      0.0,
+      -0.99999934,
+      -0.0,
+      -1.0,
+      -0.0,
+      -144.1332,
+      -14.5,
+      -4.54944
+     ]
+    }
+   ]
+  },
+  "PlateMidarmV2": {
+   "file": "Components/PlateMidarmV2.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 21.847761,
+   "volume_mm3": 7775.0041,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    4.67238,
+    13.83451,
+    2.21056
+   ],
+   "box_mm": [
+    [
+     -59.666,
+     -3.6777,
+     -0.95
+    ],
+    [
+     73.9313,
+     37.929,
+     5.5
+    ]
+   ],
+   "cylinders": [
+    [
+     1.25,
+     -12.95,
+     22.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.25,
+     37.0705,
+     4.2221,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.55,
+     70.4313,
+     -0.1777,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.55,
+     -54.916,
+     3.4556,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     3.5,
+     70.4313,
+     -0.1777,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "dims": {
+    "D14@Sketch1": 125.4
+   },
+   "read_s": 0.42,
+   "instances": [
+    {
+     "name": "A. Arm-1/PlateMidarmV2-2",
+     "transform": [
+      -0.99359923,
+      -0.0,
+      -0.11296271,
+      0.11296271,
+      -0.0,
+      -0.99359923,
+      -0.0,
+      -1.0,
+      0.0,
+      -74.13263,
+      5.5,
+      3.23009
+     ]
+    }
+   ]
+  },
+  "ArmSpacer": {
+   "file": "Components/ArmSpacer.SLDPRT",
+   "config": "Default",
+   "material": "6061-T6 (SS)",
+   "mass_g": 2.96134,
+   "volume_mm3": 1096.7926,
+   "density_g_cm3": 2.7,
+   "com_mm": [
+    114.23911,
+    -16.24431,
+    14.89285
+   ],
+   "box_mm": [
+    [
+     101.3672,
+     -21.2584,
+     10.3929
+    ],
+    [
+     123.7906,
+     -9.885,
+     19.3929
+    ]
+   ],
+   "cylinders": [
+    [
+     1.55,
+     113.3004,
+     -15.9506,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.55,
+     119.4504,
+     -15.1506,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.1,
+     114.6414,
+     14.0762,
+     14.8929,
+     -0.12187,
+     0.99255,
+     -0.0
+    ]
+   ],
+   "read_s": 0.12,
+   "instances": [
+    {
+     "name": "A. Arm-1/ArmSpacer-1",
+     "transform": [
+      0.9925178,
+      0.0,
+      -0.12209999,
+      0.12209999,
+      0.0,
+      0.9925178,
+      0.0,
+      -1.0,
+      0.0,
+      -125.40822,
+      14.89285,
+      22.86492
+     ]
+    }
+   ]
+  },
+  "PlateArm_ M": {
+   "file": "Components/PlateArm_ M.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6, Plate (SS)",
+   "mass_g": 42.711228,
+   "volume_mm3": 15199.725,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -1.75717,
+    0.75929,
+    2.81468
+   ],
+   "box_mm": [
+    [
+     -116.5,
+     -19.4154,
+     -4.0
+    ],
+    [
+     113.9281,
+     19.6105,
+     8.4
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     -25.1,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.525,
+     -111.5,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.55,
+     103.438,
+     13.545,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.55,
+     109.588,
+     14.345,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     3.0,
+     103.438,
+     13.545,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.0,
+     109.588,
+     14.345,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.25,
+     -25.1,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     5.0,
+     -111.5,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "dims": {
+    "D6@Sketch1": null
+   },
+   "read_s": 0.69,
+   "instances": [
+    {
+     "name": "A. Arm-1/PlateArm_ M-1",
+     "transform": [
+      0.9925178,
+      0.0,
+      -0.12209999,
+      0.12209999,
+      0.0,
+      0.9925178,
+      0.0,
+      -1.0,
+      0.0,
+      -119.221,
+      -8.5,
+      -7.61415
+     ]
+    }
+   ]
+  },
+  "PlateArm": {
+   "file": "Components/PlateArm.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6, Plate (SS)",
+   "mass_g": 43.33029,
+   "volume_mm3": 15420.0317,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -0.43381,
+    0.92452,
+    -4.8258
+   ],
+   "box_mm": [
+    [
+     -116.5,
+     -19.4154,
+     -10.4
+    ],
+    [
+     113.9281,
+     19.6105,
+     2.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.25,
+     103.438,
+     13.545,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.25,
+     109.588,
+     14.345,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -25.1,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.525,
+     -111.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     5.0,
+     -111.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "dims": {
+    "D6@Sketch1": 86.4
+   },
+   "read_s": 0.68,
+   "instances": [
+    {
+     "name": "A. Arm-1/PlateArm-1",
+     "transform": [
+      0.9925178,
+      0.0,
+      -0.12209999,
+      0.12209999,
+      0.0,
+      0.9925178,
+      0.0,
+      -1.0,
+      0.0,
+      -119.221,
+      6.5,
+      -7.61415
+     ]
+    }
+   ]
+  },
+  "MirrorSliderBody_OutPlateV2": {
+   "file": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6, Plate (SS)",
+   "mass_g": 22.107631,
+   "volume_mm3": 7867.4841,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -10.68468,
+    118.32168,
+    -1.00122
+   ],
+   "box_mm": [
+    [
+     -25.4,
+     -29.787,
+     -2.0
+    ],
+    [
+     10.6467,
+     249.887,
+     0.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.0,
+     -13.2,
+     19.8867,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -22.4,
+     43.8867,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -16.0,
+     49.9,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -14.18,
+     33.3867,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -12.25,
+     25.3867,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -9.5901,
+     40.454,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -6.0,
+     6.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -6.0,
+     20.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.6,
+     -18.0,
+     246.187,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.6,
+     -1.0,
+     245.387,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.0,
+     -4.5,
+     26.39,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.1,
+     -17.0,
+     70.917,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.133,
+     5.5136,
+     236.7929,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.0,
+     -6.5,
+     12.99,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.1,
+     -6.0,
+     51.617,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     3.1,
+     -6.0,
+     219.157,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.39,
+   "instances": [
+    {
+     "name": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+     "transform": [
+      0.0,
+      -0.0,
+      -1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      0.0,
+      -235.88673,
+      -12.5,
+      -0.0
+     ]
+    }
+   ]
+  },
+  "SliderBody_MidPlate2": {
+   "file": "Components/SliderBody_MidPlate2.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6, Plate (SS)",
+   "mass_g": 22.831384,
+   "volume_mm3": 8125.0475,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -8.31632,
+    -22.47357,
+    1.5
+   ],
+   "box_mm": [
+    [
+     -25.4,
+     -84.1601,
+     0.0
+    ],
+    [
+     10.0,
+     53.4,
+     3.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.0,
+     -13.2,
+     19.8867,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -22.4,
+     43.8867,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -16.0,
+     49.9,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -14.18,
+     33.3867,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -12.25,
+     25.3867,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -9.5901,
+     40.454,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -6.0,
+     6.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -6.0,
+     20.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.0,
+     -12.9999,
+     -63.4092,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.0,
+     -12.9999,
+     -43.4092,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.0,
+     -4.5,
+     26.39,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.0,
+     -4.4014,
+     -36.7407,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.0,
+     0.1629,
+     -69.0573,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     3.0,
+     -6.5,
+     12.99,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.28,
+   "instances": [
+    {
+     "name": "A. Slider-1/SliderBody_MidPlate2-1",
+     "transform": [
+      -0.0,
+      -0.0,
+      -1.0,
+      1.0,
+      0.0,
+      -0.0,
+      0.0,
+      -1.0,
+      0.0,
+      -235.88673,
+      10.5,
+      -0.0
+     ]
+    },
+    {
+     "name": "A. Slider-1/SliderBody_MidPlate2-2",
+     "transform": [
+      -0.0,
+      0.0,
+      -1.0,
+      1.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -1.0,
+      -0.0,
+      -235.88673,
+      -7.5,
+      -0.0
+     ]
+    }
+   ]
+  },
+  "SearNeedle": {
+   "file": "Components/SearNeedle.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.035076,
+   "volume_mm3": 4.5553,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -0.5,
+     -0.5,
+     -2.9
+    ],
+    [
+     0.5,
+     0.5,
+     2.9
+    ]
+   ],
+   "cylinders": [],
+   "read_s": 0.04,
+   "instances": [
+    {
+     "name": "A. Slider-1/SearNeedle-1",
+     "transform": [
+      1.0,
+      -0.0,
+      0.0,
+      -0.0,
+      0.0,
+      -1.0,
+      0.0,
+      1.0,
+      0.0,
+      -203.33215,
+      -0.0,
+      2.0307
+     ]
+    },
+    {
+     "name": "A. Slider-1/SearNeedle-2",
+     "transform": [
+      0.76604444,
+      -0.0,
+      0.64278761,
+      0.64278761,
+      0.0,
+      -0.76604444,
+      -0.0,
+      1.0,
+      0.0,
+      -203.76694,
+      -0.0,
+      1.10132
+     ]
+    },
+    {
+     "name": "A. Slider-1/SearNeedle-3",
+     "transform": [
+      0.17364818,
+      -0.0,
+      0.98480775,
+      0.98480775,
+      0.0,
+      -0.17364818,
+      -0.0,
+      1.0,
+      0.0,
+      -203.50262,
+      -0.0,
+      0.10989
+     ]
+    },
+    {
+     "name": "A. Slider-1/SearNeedle-4",
+     "transform": [
+      -0.5,
+      -0.0,
+      0.8660254,
+      0.8660254,
+      0.0,
+      0.5,
+      -0.0,
+      1.0,
+      -0.0,
+      -202.66286,
+      -0.0,
+      -0.47969
+     ]
+    },
+    {
+     "name": "A. Slider-1/SearNeedle-5",
+     "transform": [
+      -0.93969262,
+      -0.0,
+      0.34202014,
+      0.34202014,
+      0.0,
+      0.93969262,
+      -0.0,
+      1.0,
+      -0.0,
+      -201.6406,
+      -0.0,
+      -0.39154
+     ]
+    },
+    {
+     "name": "A. Slider-1/SearNeedle-6",
+     "transform": [
+      -0.93969262,
+      -0.0,
+      -0.34202014,
+      -0.34202014,
+      0.0,
+      0.93969262,
+      0.0,
+      1.0,
+      -0.0,
+      -200.91415,
+      -0.0,
+      0.33308
+     ]
+    },
+    {
+     "name": "A. Slider-1/SearNeedle-7",
+     "transform": [
+      -0.5,
+      -0.0,
+      -0.8660254,
+      -0.8660254,
+      0.0,
+      0.5,
+      0.0,
+      1.0,
+      -0.0,
+      -200.82344,
+      -0.0,
+      1.35512
+     ]
+    },
+    {
+     "name": "A. Slider-1/SearNeedle-8",
+     "transform": [
+      0.17364818,
+      -0.0,
+      -0.98480775,
+      -0.98480775,
+      0.0,
+      -0.17364818,
+      0.0,
+      1.0,
+      -0.0,
+      -201.41091,
+      -0.0,
+      2.19636
+     ]
+    },
+    {
+     "name": "A. Slider-1/SearNeedle-9",
+     "transform": [
+      0.76604444,
+      -0.0,
+      -0.64278761,
+      -0.64278761,
+      0.0,
+      -0.76604444,
+      0.0,
+      1.0,
+      0.0,
+      -202.40168,
+      -0.0,
+      2.46317
+     ]
+    }
+   ]
+  },
+  "4.3x0 Oblong Slider": {
+   "file": "Bearings/4.3x0 Oblong Slider.SLDPRT",
+   "config": "Default",
+   "material": "iglidur W300",
+   "mass_g": 0.148708,
+   "volume_mm3": 119.9258,
+   "density_g_cm3": 1.24,
+   "com_mm": [
+    0.0,
+    1.70402,
+    1.85
+   ],
+   "box_mm": [
+    [
+     -3.05,
+     -3.55,
+     -0.3
+    ],
+    [
+     3.05,
+     5.55,
+     4.0
+    ]
+   ],
+   "cylinders": [
+    [
+     2.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     3.05,
+     0.0,
+     -0.5,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     3.05,
+     0.0,
+     2.5,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.06,
+   "instances": [
+    {
+     "name": "A. Slider-1/4.3x0 Oblong Slider-2",
+     "transform": [
+      -0.0,
+      0.0,
+      1.0,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      -0.0,
+      -19.17773,
+      3.5,
+      6.00003
+     ]
+    },
+    {
+     "name": "A. Slider-1/4.3x0 Oblong Slider-3",
+     "transform": [
+      0.0,
+      0.0,
+      -1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      -0.0,
+      -19.17773,
+      -3.5,
+      6.00003
+     ]
+    }
+   ]
+  },
+  "MirrorSliderBody_MidPlateV2": {
+   "file": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6, Plate (SS)",
+   "mass_g": 35.654099,
+   "volume_mm3": 12688.2913,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -10.71144,
+    127.96659,
+    -1.82198
+   ],
+   "box_mm": [
+    [
+     -25.4,
+     -29.787,
+     -4.0
+    ],
+    [
+     10.6467,
+     249.887,
+     0.0
+    ]
+   ],
+   "cylinders": [
+    [
+     0.9,
+     -21.0394,
+     69.7286,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.0,
+     -13.2,
+     19.8867,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -22.4,
+     43.8867,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -16.0,
+     49.9,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -12.25,
+     25.3867,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -9.5901,
+     40.454,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -6.0,
+     6.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -6.0,
+     20.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.6,
+     -18.0,
+     246.187,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.6,
+     -1.0,
+     245.387,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.0,
+     -4.5,
+     26.39,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.1,
+     -17.0,
+     56.237,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.133,
+     5.5136,
+     236.7929,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.1433,
+     -6.6837,
+     229.536,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.0,
+     -6.5,
+     12.99,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.1,
+     -6.0,
+     51.917,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     3.1,
+     -6.0,
+     219.157,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.77,
+   "instances": [
+    {
+     "name": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     "transform": [
+      0.0,
+      -0.0,
+      -1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      0.0,
+      -235.88673,
+      -7.5,
+      -0.0
+     ]
+    }
+   ]
+  },
+  "2x2 Oblong Slider@RearPin_D5": {
+   "file": "Bearings/2x2 Oblong Slider.SLDPRT",
+   "config": "RearPin_D5",
+   "material": "iglidur W300",
+   "mass_g": 0.165945,
+   "volume_mm3": 133.8268,
+   "density_g_cm3": 1.24,
+   "com_mm": [
+    0.0,
+    -1.24741,
+    -0.16639
+   ],
+   "box_mm": [
+    [
+     -4.0,
+     -5.55,
+     -2.0
+    ],
+    [
+     4.0,
+     4.0,
+     2.0
+    ]
+   ],
+   "cylinders": [
+    [
+     2.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     3.05,
+     -0.0,
+     -2.5,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     3.05,
+     -0.0,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.09,
+   "instances": [
+    {
+     "name": "A. Slider-1/2x2 Oblong Slider-2",
+     "transform": [
+      -0.0,
+      0.0,
+      1.0,
+      -1.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -1.0,
+      0.0,
+      -19.17773,
+      12.5,
+      6.00003
+     ]
+    },
+    {
+     "name": "A. Slider-1/2x2 Oblong Slider-4",
+     "transform": [
+      0.0,
+      0.0,
+      -1.0,
+      -1.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      1.0,
+      0.0,
+      -19.17773,
+      -12.5,
+      6.00003
+     ]
+    }
+   ]
+  },
+  "Mirror2x1 Oblong Slider Trimmed": {
+   "file": "Bearings/Mirror2x1 Oblong Slider Trimmed.SLDPRT",
+   "config": "Default",
+   "material": "iglidur W300",
+   "mass_g": 0.065293,
+   "volume_mm3": 52.6555,
+   "density_g_cm3": 1.24,
+   "com_mm": [
+    -0.0,
+    0.0,
+    -1.36571
+   ],
+   "box_mm": [
+    [
+     -2.55,
+     -2.55,
+     -4.0
+    ],
+    [
+     2.55,
+     2.55,
+     1.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.05,
+     0.0,
+     -0.45,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.05,
+     0.0,
+     0.45,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.55,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.08,
+   "instances": [
+    {
+     "name": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+     "transform": [
+      1.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -1.0,
+      0.0,
+      1.0,
+      0.0,
+      -7.11044,
+      -3.5,
+      7.92637
+     ]
+    }
+   ]
+  },
+  "FrontSpacer": {
+   "file": "Components/FrontSpacer.SLDPRT",
+   "config": "Default",
+   "material": "6061-T6 (SS)",
+   "mass_g": 1.228581,
+   "volume_mm3": 455.03,
+   "density_g_cm3": 2.7,
+   "com_mm": [
+    -7.71832,
+    246.48536,
+    1.5
+   ],
+   "box_mm": [
+    [
+     -23.0,
+     242.287,
+     0.0
+    ],
+    [
+     8.0321,
+     249.887,
+     3.0
+    ]
+   ],
+   "read_s": 0.01,
+   "instances": [
+    {
+     "name": "A. Slider-1/FrontSpacer-1",
+     "transform": [
+      0.0,
+      -0.0,
+      -1.0,
+      1.0,
+      0.0,
+      0.0,
+      -0.0,
+      -1.0,
+      0.0,
+      -235.88673,
+      10.5,
+      -0.0
+     ]
+    },
+    {
+     "name": "A. Slider-1/FrontSpacer-2",
+     "transform": [
+      0.0,
+      0.0,
+      -1.0,
+      1.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -1.0,
+      -0.0,
+      -235.88673,
+      -7.49997,
+      -0.0
+     ]
+    }
+   ]
+  },
+  "2x2 Oblong Slider": {
+   "file": "Bearings/2x2 Oblong Slider.SLDPRT",
+   "config": "Default",
+   "material": "iglidur W300",
+   "mass_g": 0.106325,
+   "volume_mm3": 85.7459,
+   "density_g_cm3": 1.24,
+   "com_mm": [
+    0.0,
+    0.0,
+    -0.14007
+   ],
+   "box_mm": [
+    [
+     -3.0,
+     -3.55,
+     -2.0
+    ],
+    [
+     3.0,
+     3.55,
+     2.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.05,
+     0.0,
+     -1.5,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.05,
+     0.0,
+     1.5,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.12,
+   "instances": [
+    {
+     "name": "A. Slider-1/2x2 Oblong Slider-1",
+     "transform": [
+      -0.97029573,
+      0.0,
+      0.2419219,
+      -0.2419219,
+      0.0,
+      -0.97029573,
+      -0.0,
+      -1.0,
+      -0.0,
+      1.28532,
+      12.5,
+      -4.11271
+     ]
+    },
+    {
+     "name": "A. Slider-1/2x2 Oblong Slider-3",
+     "transform": [
+      0.97029573,
+      0.0,
+      -0.2419219,
+      -0.2419219,
+      -0.0,
+      -0.97029573,
+      -0.0,
+      1.0,
+      -0.0,
+      1.28532,
+      -12.5,
+      -4.11271
+     ]
+    }
+   ]
+  },
+  "TriggerRight": {
+   "file": "Components/TriggerRight.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 9.228876,
+   "volume_mm3": 3284.2977,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -1.47861,
+    16.08479,
+    -7.75054
+   ],
+   "box_mm": [
+    [
+     -17.7103,
+     -4.226,
+     -10.5
+    ],
+    [
+     21.6464,
+     49.0,
+     -5.25
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     6.2984,
+     1.8472,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.55,
+     -3.7672,
+     40.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.55,
+     -3.2203,
+     18.0402,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.2,
+     -7.1084,
+     -0.526,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.2,
+     -6.8985,
+     1.7936,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.9,
+     -3.7672,
+     40.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.9,
+     -3.2203,
+     18.0402,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.62,
+   "instances": [
+    {
+     "name": "A. Slider-1/TriggerRight-1",
+     "transform": [
+      0.99916998,
+      0.0,
+      0.04073518,
+      0.04073518,
+      -0.0,
+      -0.99916998,
+      -0.0,
+      1.0,
+      -0.0,
+      -215.88673,
+      5.25,
+      6.0
+     ]
+    }
+   ]
+  },
+  "Sear": {
+   "file": "Components/Sear.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 2.69527,
+   "volume_mm3": 959.1709,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    1.27258,
+    -0.48272,
+    5.26614
+   ],
+   "box_mm": [
+    [
+     -6.599,
+     -10.2699,
+     -0.18
+    ],
+    [
+     8.6122,
+     11.1442,
+     10.68
+    ]
+   ],
+   "cylinders": [
+    [
+     1.0,
+     6.4122,
+     8.9442,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -3.299,
+     -5.6006,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     3.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.93,
+   "instances": [
+    {
+     "name": "A. Slider-1/Sear-1",
+     "transform": [
+      -0.99881397,
+      -0.0,
+      0.04868939,
+      -0.04868939,
+      -0.0,
+      -0.99881397,
+      0.0,
+      -1.0,
+      0.0,
+      -195.43273,
+      5.25,
+      9.5901
+     ]
+    }
+   ]
+  },
+  "5x33 Dowel": {
+   "file": "Fasteners/5mm/5x33 Dowel.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 6.037606,
+   "volume_mm3": 784.1047,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.01585,
+    -18.46918
+   ],
+   "box_mm": [
+    [
+     -4.5,
+     -4.0384,
+     -37.2
+    ],
+    [
+     4.5,
+     4.5,
+     0.0
+    ]
+   ],
+   "cylinders": [
+    [
+     2.5,
+     0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     4.5,
+     0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.18,
+   "instances": [
+    {
+     "name": "A. Slider-1/5x33 Dowel-2",
+     "transform": [
+      -0.90814256,
+      0.0,
+      0.41866108,
+      0.41866108,
+      0.0,
+      0.90814256,
+      0.0,
+      1.0,
+      -0.0,
+      -19.17773,
+      15.5,
+      6.00003
+     ]
+    }
+   ]
+  },
+  "2x1 Oblong Slider Trimmed": {
+   "file": "Bearings/2x1 Oblong Slider Trimmed.SLDPRT",
+   "config": "Default",
+   "material": "iglidur W300",
+   "mass_g": 0.065293,
+   "volume_mm3": 52.6555,
+   "density_g_cm3": 1.24,
+   "com_mm": [
+    -0.0,
+    0.0,
+    1.36571
+   ],
+   "box_mm": [
+    [
+     -2.55,
+     -2.55,
+     -1.0
+    ],
+    [
+     2.55,
+     2.55,
+     4.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.05,
+     0.0,
+     -0.45,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.05,
+     0.0,
+     0.45,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.55,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.08,
+   "instances": [
+    {
+     "name": "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+     "transform": [
+      1.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -1.0,
+      0.0,
+      1.0,
+      0.0,
+      -7.11044,
+      3.5,
+      7.92637
+     ]
+    }
+   ]
+  },
+  "PlateSliderV3": {
+   "file": "Components/PlateSliderV3.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6, Plate (SS)",
+   "mass_g": 2.697503,
+   "volume_mm3": 959.9656,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -11.51997,
+    -0.89533,
+    1.93141
+   ],
+   "box_mm": [
+    [
+     -23.572,
+     -13.9351,
+     0.0
+    ],
+    [
+     10.81,
+     17.2121,
+     6.1
+    ]
+   ],
+   "cylinders": [
+    [
+     1.025,
+     -18.1072,
+     -5.0524,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -12.5029,
+     13.2121,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -6.11,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.8,
+     -16.0136,
+     1.1819,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.5,
+     6.11,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     4.0,
+     -12.5029,
+     13.2121,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     4.7,
+     6.11,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.48,
+   "instances": [
+    {
+     "name": "A. Slider-1/PlateSliderV3-4",
+     "transform": [
+      -0.98749638,
+      0.0,
+      -0.15764169,
+      0.15764169,
+      0.0,
+      -0.98749638,
+      -0.0,
+      -1.0,
+      -0.0,
+      -13.14405,
+      10.0,
+      6.96318
+     ]
+    }
+   ]
+  },
+  "TriggerLeft": {
+   "file": "Components/TriggerLeft.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 9.540047,
+   "volume_mm3": 3395.0346,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -1.61873,
+    16.69896,
+    -2.73507
+   ],
+   "box_mm": [
+    [
+     -17.7103,
+     -4.226,
+     -5.25
+    ],
+    [
+     21.6464,
+     49.0,
+     0.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.25,
+     -3.7672,
+     40.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.25,
+     -3.2203,
+     18.0402,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.15,
+     6.308,
+     1.8142,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.2,
+     -7.1084,
+     -0.526,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.2,
+     -6.8985,
+     1.7936,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.66,
+   "instances": [
+    {
+     "name": "A. Slider-1/TriggerLeft-1",
+     "transform": [
+      0.99916998,
+      0.0,
+      0.04073518,
+      0.04073518,
+      -0.0,
+      -0.99916998,
+      -0.0,
+      1.0,
+      -0.0,
+      -215.88673,
+      5.25,
+      6.0
+     ]
+    }
+   ]
+  },
+  "M3x4": {
+   "file": "Fasteners/M3/M3x4.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.683174,
+   "volume_mm3": 88.7239,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    -0.0,
+    -2.67638
+   ],
+   "box_mm": [
+    [
+     -2.75,
+     -2.75,
+     -7.0
+    ],
+    [
+     2.75,
+     2.75,
+     0.0
+    ]
+   ],
+   "read_s": 0.02,
+   "instances": [
+    {
+     "name": "A. Slider-1/M3x4-1",
+     "transform": [
+      1.0,
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      -1.0,
+      0.0,
+      -218.02144,
+      -3.75,
+      -34.12026
+     ]
+    }
+   ]
+  },
+  "M3x6": {
+   "file": "Fasteners/M3/M3x6.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.79203,
+   "volume_mm3": 102.8611,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    -0.0,
+    -3.40805
+   ],
+   "box_mm": [
+    [
+     -2.75,
+     -2.75,
+     -9.0
+    ],
+    [
+     2.75,
+     2.75,
+     0.0
+    ]
+   ],
+   "read_s": 0.01,
+   "instances": [
+    {
+     "name": "A. Slider-1/M3x6-1",
+     "transform": [
+      0.1228538,
+      -0.0,
+      -0.99242478,
+      0.99242478,
+      0.0,
+      0.1228538,
+      0.0,
+      -1.0,
+      0.0,
+      -218.36945,
+      -5.25,
+      -12.15645
+     ]
+    }
+   ]
+  },
+  "SliderSpacer": {
+   "file": "Components/SliderSpacer.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6, Plate (SS)",
+   "mass_g": 0.499207,
+   "volume_mm3": 177.6537,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -4.86842,
+    -32.17381,
+    -6.49169
+   ],
+   "box_mm": [
+    [
+     -7.6887,
+     -36.0979,
+     -10.3917
+    ],
+    [
+     -2.0432,
+     -28.2743,
+     -2.5917
+    ]
+   ],
+   "cylinders": [
+    [
+     1.35,
+     -4.8561,
+     -32.2349,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.08,
+   "instances": [
+    {
+     "name": "A. Slider-1/SliderSpacer-1",
+     "transform": [
+      -0.99658819,
+      0.0,
+      -0.08253473,
+      -0.08253473,
+      -0.0,
+      0.99658819,
+      0.0,
+      1.0,
+      0.0,
+      -3.55971,
+      6.49169,
+      46.53099
+     ]
+    }
+   ]
+  },
+  "IgliCoating": {
+   "file": "Components/IgliCoating.SLDPRT",
+   "config": "Default",
+   "material": "iglidur W300",
+   "mass_g": 1.481906,
+   "volume_mm3": 1195.0859,
+   "density_g_cm3": 1.24,
+   "com_mm": [
+    -11.61176,
+    147.94367,
+    0.25
+   ],
+   "box_mm": [
+    [
+     -23.0,
+     53.4,
+     0.0
+    ],
+    [
+     10.6467,
+     242.087,
+     0.5
+    ]
+   ],
+   "cylinders": [
+    [
+     2.1,
+     -17.0,
+     56.237,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.133,
+     5.5136,
+     236.7929,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.1433,
+     -6.6837,
+     229.536,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.1,
+     -6.0,
+     219.157,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.47,
+   "instances": [
+    {
+     "name": "A. Slider-1/IgliCoating-1",
+     "transform": [
+      0.0,
+      -0.0,
+      -1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      0.0,
+      -235.88673,
+      10.5,
+      -0.0
+     ]
+    },
+    {
+     "name": "A. Slider-1/IgliCoating-5",
+     "transform": [
+      -0.0,
+      0.0,
+      -1.0,
+      1.0,
+      0.0,
+      -0.0,
+      0.0,
+      -1.0,
+      -0.0,
+      -235.88673,
+      8.0,
+      0.0
+     ]
+    },
+    {
+     "name": "A. Slider-1/IgliCoating-6",
+     "transform": [
+      -0.0,
+      0.0,
+      -1.0,
+      1.0,
+      0.0,
+      -0.0,
+      0.0,
+      -1.0,
+      -0.0,
+      -235.88673,
+      -10.0,
+      0.0
+     ]
+    },
+    {
+     "name": "A. Slider-1/IgliCoating-7",
+     "transform": [
+      0.0,
+      0.0,
+      -1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      -0.0,
+      -235.88673,
+      -7.5,
+      -0.0
+     ]
+    }
+   ]
+  },
+  "NutV2": {
+   "file": "Components/NutV2.SLDPRT",
+   "config": "Default",
+   "material": "AISI Type A2 Tool Steel",
+   "mass_g": 5.85599,
+   "volume_mm3": 745.0369,
+   "density_g_cm3": 7.86,
+   "com_mm": [
+    0.65316,
+    0.78178,
+    -0.0
+   ],
+   "box_mm": [
+    [
+     -7.5528,
+     -6.9063,
+     -3.3125
+    ],
+    [
+     6.8446,
+     11.8002,
+     3.3125
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     0.0,
+     8.0004,
+     -0.0,
+     1.0,
+     -0.0,
+     -0.0
+    ]
+   ],
+   "read_s": 0.7,
+   "instances": [
+    {
+     "name": "A. Slider-1/NutV2-1",
+     "transform": [
+      0.99906392,
+      0.0,
+      0.04325845,
+      -0.04325845,
+      0.0,
+      0.99906392,
+      0.0,
+      -1.0,
+      0.0,
+      -185.98673,
+      -0.0,
+      16.0
+     ]
+    }
+   ]
+  },
+  "M2.5x16": {
+   "file": "Fasteners/M2.5/M2.5x16.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.880213,
+   "volume_mm3": 114.3134,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    -5.12676
+   ],
+   "box_mm": [
+    [
+     -2.25,
+     -2.25,
+     -16.0
+    ],
+    [
+     2.25,
+     2.25,
+     2.5
+    ]
+   ],
+   "cylinders": [
+    [
+     1.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.19,
+   "instances": [
+    {
+     "name": "A. Slider-1/M2.5x16-1",
+     "transform": [
+      -0.35250371,
+      -0.0,
+      -0.93581042,
+      0.93581042,
+      0.0,
+      -0.35250371,
+      0.0,
+      -1.0,
+      0.0,
+      3.94028,
+      -7.4,
+      14.80689
+     ]
+    }
+   ]
+  },
+  "3x7.5 Dowel": {
+   "file": "Fasteners/3mm/3x7.5 Dowel.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.408211,
+   "volume_mm3": 53.0144,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.0,
+    3.75
+   ],
+   "box_mm": [
+    [
+     -1.5,
+     -1.5,
+     0.0
+    ],
+    [
+     1.5,
+     1.5,
+     7.5
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.06,
+   "instances": [
+    {
+     "name": "A. Slider-1/3x7.5 Dowel-1",
+     "transform": [
+      0.8371691,
+      0.0,
+      0.54694414,
+      -0.54694414,
+      0.0,
+      0.8371691,
+      0.0,
+      -1.0,
+      0.0,
+      -7.11044,
+      10.0,
+      7.92637
+     ]
+    },
+    {
+     "name": "A. Slider-1/3x7.5 Dowel-2",
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0,
+      -1.0,
+      -0.0,
+      1.0,
+      -0.0,
+      -7.11044,
+      -10.0,
+      7.92637
+     ]
+    }
+   ]
+  },
+  "2x1 Oblong Slider": {
+   "file": "Bearings/2x1 Oblong Slider.SLDPRT",
+   "config": "Default",
+   "material": "iglidur W300",
+   "mass_g": 0.121737,
+   "volume_mm3": 98.1748,
+   "density_g_cm3": 1.24,
+   "com_mm": [
+    0.0,
+    0.0,
+    1.37767
+   ],
+   "box_mm": [
+    [
+     -3.0,
+     -3.55,
+     -1.0
+    ],
+    [
+     3.0,
+     3.55,
+     4.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.05,
+     0.0,
+     -1.5,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.05,
+     0.0,
+     1.5,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.2,
+   "instances": [
+    {
+     "name": "A. Slider-1/2x1 Oblong Slider-4",
+     "transform": [
+      -0.97029573,
+      0.0,
+      0.2419219,
+      0.2419219,
+      -0.0,
+      0.97029573,
+      0.0,
+      1.0,
+      0.0,
+      1.28532,
+      3.5,
+      -4.11271
+     ]
+    },
+    {
+     "name": "A. Slider-1/2x1 Oblong Slider-5",
+     "transform": [
+      0.97029573,
+      -0.0,
+      -0.2419219,
+      0.2419219,
+      -0.0,
+      0.97029573,
+      -0.0,
+      -1.0,
+      -0.0,
+      1.28532,
+      -3.5,
+      -4.11271
+     ]
+    }
+   ]
+  },
+  "PlateSliderV3_M": {
+   "file": "Components/PlateSliderV3_M.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6, Plate (SS)",
+   "mass_g": 2.572223,
+   "volume_mm3": 915.3819,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    8.31979,
+    -36.44113,
+    0.89872
+   ],
+   "box_mm": [
+    [
+     -4.0497,
+     -49.6888,
+     -3.265
+    ],
+    [
+     30.3323,
+     -18.5416,
+     2.835
+    ]
+   ],
+   "cylinders": [
+    [
+     1.35,
+     1.4151,
+     -40.8061,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     7.0194,
+     -22.5416,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     13.4123,
+     -35.7537,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.8,
+     3.5087,
+     -34.5718,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.4,
+     1.4151,
+     -40.8061,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.5,
+     25.6323,
+     -35.7537,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     4.0,
+     7.0194,
+     -22.5416,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     4.7,
+     25.6323,
+     -35.7537,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.88,
+   "instances": [
+    {
+     "name": "A. Slider-1/PlateSliderV3_M-2",
+     "transform": [
+      -0.98749638,
+      0.0,
+      -0.15764169,
+      0.15764169,
+      0.0,
+      -0.98749638,
+      -0.0,
+      -1.0,
+      -0.0,
+      11.77046,
+      -7.16498,
+      -25.26593
+     ]
+    }
+   ]
+  },
+  "M3 4mm Thick Spacer": {
+   "file": "Fasteners/M3/M3 4mm Thick Spacer.SLDPRT",
+   "config": "Default",
+   "material": "POM Acetal Copolymer",
+   "mass_g": 0.11524,
+   "volume_mm3": 82.9066,
+   "density_g_cm3": 1.39,
+   "com_mm": [
+    -0.0,
+    0.0,
+    2.0
+   ],
+   "box_mm": [
+    [
+     -3.0,
+     -3.0,
+     0.0
+    ],
+    [
+     3.0,
+     3.0,
+     4.0
+    ]
+   ],
+   "read_s": 0.02,
+   "instances": [
+    {
+     "name": "A. Slider-1/M3 4mm Thick Spacer-1",
+     "transform": [
+      1.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -1.0,
+      -0.0,
+      1.0,
+      -0.0,
+      1.28532,
+      -18.5,
+      -4.11271
+     ]
+    }
+   ]
+  },
+  "M5 4mm Thick Spacer": {
+   "file": "Fasteners/M5/M5 4mm Thick Spacer.SLDPRT",
+   "config": "Default",
+   "material": "POM Acetal Copolymer",
+   "mass_g": 0.165895,
+   "volume_mm3": 119.3491,
+   "density_g_cm3": 1.39,
+   "com_mm": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "box_mm": [
+    [
+     -4.0,
+     -4.0,
+     0.0
+    ],
+    [
+     4.0,
+     4.0,
+     4.0
+    ]
+   ],
+   "read_s": 0.02,
+   "instances": [
+    {
+     "name": "A. Slider-1/M5 4mm Thick Spacer-2",
+     "transform": [
+      -0.40065116,
+      0.0,
+      -0.91623068,
+      -0.91623068,
+      0.0,
+      0.40065116,
+      0.0,
+      1.0,
+      0.0,
+      -19.17773,
+      -18.5,
+      6.00003
+     ]
+    }
+   ]
+  },
+  "SearRoller": {
+   "file": "Components/SearRoller.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 1.191002,
+   "volume_mm3": 154.6756,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -3.5,
+     -3.5,
+     -3.0
+    ],
+    [
+     3.5,
+     3.5,
+     3.0
+    ]
+   ],
+   "cylinders": [
+    [
+     2.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     3.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.09,
+   "instances": [
+    {
+     "name": "A. Slider-1/SearRoller-1",
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      0.0,
+      1.0,
+      0.0,
+      -202.27282,
+      -0.0,
+      0.96871
+     ]
+    }
+   ]
+  },
+  "TriggerBlockDowel": {
+   "file": "Components/TriggerBlockDowel.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.055638,
+   "volume_mm3": 7.2257,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "box_mm": [
+    [
+     -0.5,
+     -0.5,
+     -4.6
+    ],
+    [
+     0.5,
+     0.5,
+     4.6
+    ]
+   ],
+   "cylinders": [],
+   "read_s": 0.08,
+   "instances": [
+    {
+     "name": "A. Slider-1/TriggerBlockDowel-1",
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      0.0,
+      1.0,
+      0.0,
+      -197.98184,
+      -0.0,
+      -0.60651
+     ]
+    }
+   ]
+  },
+  "StopDowel3x24": {
+   "file": "Components/StopDowel3x24.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 1.300178,
+   "volume_mm3": 168.8543,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -1.5,
+     -12.0,
+     -1.5
+    ],
+    [
+     1.5,
+     12.0,
+     1.5
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.09,
+   "instances": [
+    {
+     "name": "A. Slider-1/StopDowel3x24-2",
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -192.00003,
+      0.0,
+      22.4
+     ]
+    },
+    {
+     "name": "A. Slider-1/StopDowel3x24-4",
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -210.50003,
+      0.0,
+      12.25
+     ]
+    }
+   ]
+  },
+  "SearRollerAxle": {
+   "file": "Components/SearRollerAxle.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.24916,
+   "volume_mm3": 32.3584,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -1.0,
+     -1.0,
+     -5.15
+    ],
+    [
+     1.0,
+     1.0,
+     5.15
+    ]
+   ],
+   "cylinders": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.06,
+   "instances": [
+    {
+     "name": "A. Slider-1/SearRollerAxle-1",
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      0.0,
+      1.0,
+      0.0,
+      -202.27282,
+      -0.0,
+      0.96871
+     ]
+    }
+   ]
+  },
+  "TriggerPivotPin": {
+   "file": "Components/TriggerPivotPin.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 1.300178,
+   "volume_mm3": 168.8543,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -12.0,
+     -1.5,
+     -1.5
+    ],
+    [
+     12.0,
+     1.5,
+     1.5
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.08,
+   "instances": [
+    {
+     "name": "A. Slider-1/TriggerPivotPin-1",
+     "transform": [
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      -185.98673,
+      -0.0,
+      16.0
+     ]
+    },
+    {
+     "name": "A. Slider-1/TriggerPivotPin-2",
+     "transform": [
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      -195.43273,
+      -0.0,
+      9.5901
+     ]
+    },
+    {
+     "name": "A. Slider-1/TriggerPivotPin-3",
+     "transform": [
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      -215.88673,
+      0.0,
+      6.0
+     ]
+    }
+   ]
+  },
+  "SearSpring": {
+   "file": "Components/SearSpring.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 1.266782,
+   "volume_mm3": 164.5172,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.24063,
+    0.06005,
+    -0.22845
+   ],
+   "box_mm": [
+    [
+     -8.5311,
+     -2.8,
+     -4.2341
+    ],
+    [
+     10.5222,
+     2.8,
+     3.5
+    ]
+   ],
+   "cylinders": [
+    [
+     2.1,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     3.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.26,
+   "instances": [
+    {
+     "name": "A. Slider-1/SearSpring-1",
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -210.50003,
+      2.275,
+      12.25
+     ]
+    }
+   ]
+  },
+  "StopPin2x24": {
+   "file": "Components/StopPin2x24.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.60295,
+   "volume_mm3": 78.3052,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -1.0,
+     -12.5,
+     -1.0
+    ],
+    [
+     1.0,
+     12.5,
+     1.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.1,
+   "instances": [
+    {
+     "name": "A. Slider-1/StopPin2x24-3",
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -216.00003,
+      0.0,
+      13.2
+     ]
+    }
+   ]
+  },
+  "TriggerReleaseBlock": {
+   "file": "Components/TriggerReleaseBlock.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 0.107643,
+   "volume_mm3": 38.3071,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    17.88946,
+    6.53322,
+    0.0
+   ],
+   "box_mm": [
+    [
+     16.6506,
+     4.9243,
+     -3.5
+    ],
+    [
+     19.2651,
+     8.5071,
+     3.5
+    ]
+   ],
+   "cylinders": [],
+   "read_s": 0.16,
+   "instances": [
+    {
+     "name": "A. Slider-1/TriggerReleaseBlock-1",
+     "transform": [
+      0.99916998,
+      -0.0,
+      0.04073518,
+      0.04073518,
+      0.0,
+      -0.99916998,
+      0.0,
+      1.0,
+      0.0,
+      -215.88673,
+      -0.0,
+      6.0
+     ]
+    }
+   ]
+  },
+  "EccentricBush": {
+   "file": "Components/EccentricBush.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 0.287091,
+   "volume_mm3": 102.1678,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    3.2637,
+    0.13576,
+    0.03223
+   ],
+   "box_mm": [
+    [
+     0.0,
+     -3.0,
+     -3.0
+    ],
+    [
+     7.0,
+     3.0,
+     3.0
+    ]
+   ],
+   "cylinders": [
+    [
+     2.0,
+     0.0,
+     -0.2,
+     0.0,
+     1.0,
+     -0.0,
+     -0.0
+    ],
+    [
+     3.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.2,
+   "instances": [
+    {
+     "name": "A. Slider-1/EccentricBush-1",
+     "transform": [
+      0.0,
+      1.0,
+      -0.0,
+      0.92186315,
+      0.0,
+      0.38751559,
+      0.38751559,
+      -0.0,
+      -0.92186315,
+      -222.89673,
+      5.5,
+      6.5
+     ]
+    },
+    {
+     "name": "A. Slider-1/EccentricBush-2",
+     "transform": [
+      0.0,
+      -1.0,
+      0.0,
+      0.92186315,
+      0.0,
+      0.38751559,
+      -0.38751559,
+      0.0,
+      0.92186315,
+      -222.89673,
+      -5.5,
+      6.5
+     ]
+    }
+   ]
+  },
+  "SafetyStopBolt": {
+   "file": "Components/SafetyStopBolt.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 2.300091,
+   "volume_mm3": 298.7131,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    12.5,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -2.0,
+     0.5,
+     -2.0
+    ],
+    [
+     2.0,
+     24.5,
+     2.0
+    ]
+   ],
+   "cylinders": [
+    [
+     2.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.09,
+   "instances": [
+    {
+     "name": "A. Slider-1/SafetyStopBolt-1",
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      -223.08111,
+      12.5,
+      6.4225
+     ]
+    }
+   ]
+  },
+  "TriggerSpring": {
+   "file": "Components/TriggerSpring.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 1.377989,
+   "volume_mm3": 178.9596,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    12.33,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -2.0,
+     0.0,
+     -2.0
+    ],
+    [
+     2.0,
+     24.66,
+     2.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.3,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.08,
+   "instances": [
+    {
+     "name": "A. Slider-1/TriggerSpring-1",
+     "transform": [
+      -0.0,
+      1.0,
+      -0.0,
+      -0.05721219,
+      -0.0,
+      -0.99836204,
+      -0.99836204,
+      -0.0,
+      0.05721219,
+      -223.58888,
+      -0.0,
+      -2.07095
+     ]
+    }
+   ]
+  },
+  "TriggerPlunger": {
+   "file": "Components/TriggerPlunger.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.353073,
+   "volume_mm3": 45.8536,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    3.25,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -1.5,
+     0.0,
+     -1.5
+    ],
+    [
+     1.5,
+     6.5,
+     1.5
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.09,
+   "instances": [
+    {
+     "name": "A. Slider-1/TriggerPlunger-1",
+     "transform": [
+      -0.0,
+      1.0,
+      -0.0,
+      -0.05721219,
+      -0.0,
+      -0.99836204,
+      -0.99836204,
+      -0.0,
+      0.05721219,
+      -223.217,
+      -0.0,
+      4.4184
+     ]
+    }
+   ]
+  },
+  "SearSpringSpacerA": {
+   "file": "Components/SearSpringSpacerA.SLDPRT",
+   "config": "Default",
+   "material": "PET",
+   "mass_g": 0.085391,
+   "volume_mm3": 60.1342,
+   "density_g_cm3": 1.42,
+   "com_mm": [
+    2.4875,
+    0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     0.0,
+     -2.5,
+     -2.5
+    ],
+    [
+     4.975,
+     2.5,
+     2.5
+    ]
+   ],
+   "cylinders": [
+    [
+     1.55,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.5,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.07,
+   "instances": [
+    {
+     "name": "A. Slider-1/SearSpringSpacerA-1",
+     "transform": [
+      -0.0,
+      1.0,
+      0.0,
+      0.8371691,
+      0.0,
+      0.54694414,
+      0.54694414,
+      0.0,
+      -0.8371691,
+      -210.50003,
+      -5.5,
+      12.25
+     ]
+    }
+   ]
+  },
+  "SafetyBolt": {
+   "file": "Components/SafetyBolt.SLDPRT",
+   "config": "Default",
+   "material": "Plain Carbon Steel",
+   "mass_g": 2.422756,
+   "volume_mm3": 310.6098,
+   "density_g_cm3": 7.8,
+   "com_mm": [
+    0.0,
+    15.81543,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -2.0,
+     0.0,
+     -2.0
+    ],
+    [
+     2.0,
+     32.0,
+     2.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.22,
+   "instances": [
+    {
+     "name": "A. Slider-1/SafetyBolt-1",
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      -209.49673,
+      17.5,
+      4.5
+     ]
+    }
+   ]
+  },
+  "NutStopSleeve": {
+   "file": "Components/NutStopSleeve.SLDPRT",
+   "config": "Default",
+   "material": "Rubber",
+   "mass_g": 0.276814,
+   "volume_mm3": 276.8136,
+   "density_g_cm3": 1.0,
+   "com_mm": [
+    5.3,
+    0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     0.0,
+     -3.25,
+     -3.25
+    ],
+    [
+     10.6,
+     3.25,
+     3.25
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.25,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.07,
+   "instances": [
+    {
+     "name": "A. Slider-1/NutStopSleeve-1",
+     "transform": [
+      -0.0,
+      1.0,
+      0.0,
+      0.8371691,
+      0.0,
+      0.54694414,
+      0.54694414,
+      0.0,
+      -0.8371691,
+      -192.00003,
+      -5.3,
+      22.4
+     ]
+    }
+   ]
+  },
+  "M2 Washer": {
+   "file": "Fasteners/M2/M2 Washer.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.036576,
+   "volume_mm3": 4.7501,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    0.15
+   ],
+   "box_mm": [
+    [
+     -2.5,
+     -2.5,
+     0.0
+    ],
+    [
+     2.5,
+     2.5,
+     0.3
+    ]
+   ],
+   "read_s": 0.02,
+   "instances": [
+    {
+     "name": "A. Slider-1/M2 Washer-1",
+     "transform": [
+      1.0,
+      -0.0,
+      0.0,
+      -0.0,
+      0.0,
+      1.0,
+      -0.0,
+      -1.0,
+      0.0,
+      -202.27282,
+      -3.2,
+      0.96871
+     ]
+    },
+    {
+     "name": "A. Slider-1/M2 Washer-2",
+     "transform": [
+      1.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -1.0,
+      0.0,
+      1.0,
+      -0.0,
+      -202.27282,
+      3.2,
+      0.96871
+     ]
+    }
+   ]
+  },
+  "BackerFlatHSS2x4": {
+   "file": "Components/BackerFlatHSS2x4.SLDPRT",
+   "config": "Default",
+   "material": "AISI Type A2 Tool Steel",
+   "mass_g": 0.930624,
+   "volume_mm3": 118.4,
+   "density_g_cm3": 7.86,
+   "com_mm": [
+    7.4,
+    7.83816,
+    5.37711
+   ],
+   "box_mm": [
+    [
+     0.0,
+     5.6283,
+     3.4045
+    ],
+    [
+     14.8,
+     10.0481,
+     7.3497
+    ]
+   ],
+   "cylinders": [],
+   "read_s": 0.09,
+   "instances": [
+    {
+     "name": "A. Slider-1/BackerFlatHSS2x4-1",
+     "transform": [
+      -0.0,
+      -1.0,
+      0.0,
+      -0.64278761,
+      0.0,
+      0.76604444,
+      -0.76604444,
+      0.0,
+      -0.64278761,
+      -195.43273,
+      7.4,
+      9.5901
+     ]
+    }
+   ]
+  },
+  "SafetyDetentWire": {
+   "file": "Components/SafetyDetentWire.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.053293,
+   "volume_mm3": 6.9212,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -5.59829,
+    -0.07953,
+    0.45253
+   ],
+   "box_mm": [
+    [
+     -12.4309,
+     -1.5,
+     -0.4
+    ],
+    [
+     0.4,
+     0.4,
+     1.4009
+    ]
+   ],
+   "cylinders": [],
+   "read_s": 0.12,
+   "instances": [
+    {
+     "name": "A. Slider-1/SafetyDetentWire-1",
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -197.49673,
+      12.1,
+      5.6
+     ]
+    }
+   ]
+  },
+  "StopBlock98A": {
+   "file": "Components/StopBlock98A.SLDPRT",
+   "config": "Default",
+   "material": null,
+   "mass_g": 0.166927,
+   "volume_mm3": 166.9272,
+   "density_g_cm3": 1.0,
+   "com_mm": [
+    4.46378,
+    8.32185,
+    3.25555
+   ],
+   "box_mm": [
+    [
+     0.0,
+     6.0,
+     0.0
+    ],
+    [
+     8.1,
+     11.2481,
+     8.5498
+    ]
+   ],
+   "cylinders": [],
+   "read_s": 0.22,
+   "instances": [
+    {
+     "name": "A. Slider-1/StopBlock98A-1",
+     "transform": [
+      -0.0,
+      -1.0,
+      0.0,
+      -0.64278761,
+      0.0,
+      0.76604444,
+      -0.76604444,
+      0.0,
+      -0.64278761,
+      -195.43273,
+      2.6,
+      9.5901
+     ]
+    }
+   ]
+  },
+  "SearSpringSpacerB": {
+   "file": "Components/SearSpringSpacerB.SLDPRT",
+   "config": "Default",
+   "material": "PET",
+   "mass_g": 0.007295,
+   "volume_mm3": 5.1371,
+   "density_g_cm3": 1.42,
+   "com_mm": [
+    0.2125,
+    0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     0.0,
+     -2.5,
+     -2.5
+    ],
+    [
+     0.425,
+     2.5,
+     2.5
+    ]
+   ],
+   "cylinders": [
+    [
+     1.55,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.5,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.09,
+   "instances": [
+    {
+     "name": "A. Slider-1/SearSpringSpacerB-1",
+     "transform": [
+      0.0,
+      -1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -210.50003,
+      5.5,
+      12.25
+     ]
+    }
+   ]
+  },
+  "SliderBody_MidPlateV2": {
+   "file": "Components/SliderBody_MidPlateV2.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6, Plate (SS)",
+   "mass_g": 35.654099,
+   "volume_mm3": 12688.2913,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -10.71144,
+    127.96659,
+    1.82198
+   ],
+   "box_mm": [
+    [
+     -25.4,
+     -29.787,
+     0.0
+    ],
+    [
+     10.6467,
+     249.887,
+     4.0
+    ]
+   ],
+   "cylinders": [
+    [
+     0.9,
+     -21.0394,
+     69.7286,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.0,
+     -13.2,
+     19.8867,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -22.4,
+     43.8867,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -16.0,
+     49.9,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -12.25,
+     25.3867,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -9.5901,
+     40.454,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -6.0,
+     6.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -6.0,
+     20.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.6,
+     -18.0,
+     246.187,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.6,
+     -1.0,
+     245.387,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.0,
+     -4.5,
+     26.39,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.1,
+     -17.0,
+     56.237,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.133,
+     5.5136,
+     236.7929,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.1433,
+     -6.6837,
+     229.536,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.0,
+     -6.5,
+     12.99,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.1,
+     -6.0,
+     51.917,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.1,
+     -6.0,
+     219.157,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 1.52,
+   "instances": [
+    {
+     "name": "A. Slider-1/SliderBody_MidPlateV2-1",
+     "transform": [
+      0.0,
+      -0.0,
+      -1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      0.0,
+      -235.88673,
+      7.5,
+      -0.0
+     ]
+    }
+   ]
+  },
+  "BoltGuide": {
+   "file": "Components/BoltGuide.SLDPRT",
+   "config": "Default",
+   "material": "6061-T6 (SS)",
+   "mass_g": 8.477636,
+   "volume_mm3": 3139.8652,
+   "density_g_cm3": 2.7,
+   "com_mm": [
+    81.40339,
+    0.0,
+    -1.23311
+   ],
+   "box_mm": [
+    [
+     0.96,
+     -3.9,
+     -2.68
+    ],
+    [
+     161.4308,
+     3.9,
+     1.98
+    ]
+   ],
+   "cylinders": [],
+   "read_s": 0.65,
+   "instances": [
+    {
+     "name": "A. Slider-1/BoltGuide-1",
+     "transform": [
+      0.99999489,
+      0.0,
+      0.00319565,
+      -0.0,
+      1.0,
+      -0.0,
+      -0.00319565,
+      0.0,
+      0.99999489,
+      -173.10327,
+      0.0,
+      23.06081
+     ]
+    }
+   ]
+  },
+  "SliderBody_OutPlateV2": {
+   "file": "Components/SliderBody_OutPlateV2.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6, Plate (SS)",
+   "mass_g": 22.107631,
+   "volume_mm3": 7867.4841,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -10.68468,
+    118.32168,
+    1.00122
+   ],
+   "box_mm": [
+    [
+     -25.4,
+     -29.787,
+     0.0
+    ],
+    [
+     10.6467,
+     249.887,
+     2.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.0,
+     -13.2,
+     19.8867,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -22.4,
+     43.8867,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -16.0,
+     49.9,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -14.18,
+     33.3867,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -12.25,
+     25.3867,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -9.5901,
+     40.454,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -6.0,
+     6.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.5,
+     -6.0,
+     20.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.6,
+     -18.0,
+     246.187,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.6,
+     -1.0,
+     245.387,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.0,
+     -4.5,
+     26.39,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.1,
+     -17.0,
+     70.917,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.133,
+     5.5136,
+     236.7929,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.0,
+     -6.5,
+     12.99,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     3.1,
+     -6.0,
+     51.617,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     3.1,
+     -6.0,
+     219.157,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.7,
+   "instances": [
+    {
+     "name": "A. Slider-1/SliderBody_OutPlateV2-1",
+     "transform": [
+      0.0,
+      -0.0,
+      -1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      0.0,
+      -235.88673,
+      12.5,
+      -0.0
+     ]
+    }
+   ]
+  },
+  "FrontLock": {
+   "file": "Components/FrontLock.SLDPRT",
+   "config": "Default",
+   "material": "6061-T6 (SS)",
+   "mass_g": 3.516788,
+   "volume_mm3": 1302.514,
+   "density_g_cm3": 2.7,
+   "com_mm": [
+    -7.98327,
+    246.04693,
+    3.5
+   ],
+   "box_mm": [
+    [
+     -23.0,
+     242.287,
+     0.0
+    ],
+    [
+     8.0321,
+     249.887,
+     7.0
+    ]
+   ],
+   "read_s": 0.03,
+   "instances": [
+    {
+     "name": "A. Slider-1/FrontLock-1",
+     "transform": [
+      0.0,
+      -0.0,
+      -1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      0.0,
+      -235.88673,
+      3.5,
+      -0.0
+     ]
+    }
+   ]
+  },
+  "MirrorExtLimbClamp": {
+   "file": "Components/MirrorExtLimbClamp.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 1.971088,
+   "volume_mm3": 701.4547,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    0.0,
+    -0.17051,
+    -0.0
+   ],
+   "box_mm": [
+    [
+     -10.0,
+     -3.0,
+     -4.0
+    ],
+    [
+     10.0,
+     3.0,
+     4.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.55,
+     -6.5073,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.55,
+     6.5073,
+     0.0,
+     -0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.24,
+   "instances": [
+    {
+     "name": "MirrorA. Cam-3/MirrorExtLimbClamp-1",
+     "transform": [
+      -0.99493398,
+      -0.10053044,
+      -1.73e-06,
+      -0.10053044,
+      0.99493398,
+      -1.7e-07,
+      1.74e-06,
+      -0.0,
+      -1.0,
+      -65.02501,
+      -88.70386,
+      32.00028
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/MirrorExtLimbClamp-2",
+     "transform": [
+      -0.99493398,
+      -0.10053044,
+      -1.73e-06,
+      -0.10053044,
+      0.99493398,
+      -1.7e-07,
+      1.74e-06,
+      -0.0,
+      -1.0,
+      -65.02498,
+      -88.70386,
+      14.80028
+     ]
+    }
+   ]
+  },
+  "MirrorLeftCam": {
+   "file": "Components/MirrorLeftCam.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 19.387724,
+   "volume_mm3": 6899.5459,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -5.97885,
+    1.97774,
+    -0.84974
+   ],
+   "box_mm": [
+    [
+     -32.5606,
+     -32.5068,
+     -4.2
+    ],
+    [
+     16.5805,
+     29.332,
+     4.2
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     -0.2697,
+     -0.2295,
+     2.1,
+     -0.64812,
+     0.76154,
+     0.0
+    ],
+    [
+     1.5,
+     7.6966,
+     -5.3893,
+     -2.1,
+     0.57358,
+     0.81915,
+     0.0
+    ],
+    [
+     1.5,
+     11.2083,
+     19.4133,
+     -2.1,
+     0.86603,
+     -0.5,
+     -0.0
+    ],
+    [
+     3.5,
+     -8.1149,
+     21.332,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     4.0,
+     12.5805,
+     8.5594,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     8.0,
+     -8.1149,
+     21.332,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     11.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 1.8,
+   "instances": [
+    {
+     "name": "MirrorA. Cam-3/MirrorLeftCam-1",
+     "transform": [
+      -0.99604469,
+      -0.08885366,
+      -1.73e-06,
+      -0.08885366,
+      0.99604469,
+      -1.5e-07,
+      1.74e-06,
+      -0.0,
+      -1.0,
+      -65.30145,
+      -85.96779,
+      23.40028
+     ]
+    }
+   ]
+  },
+  "MirrorLimbClamp": {
+   "file": "Components/MirrorLimbClamp.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 12.863898,
+   "volume_mm3": 4577.8997,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    9.16486,
+    -1.32171,
+    -0.45974
+   ],
+   "box_mm": [
+    [
+     0.0,
+     -7.6,
+     -22.5831
+    ],
+    [
+     20.0,
+     4.55,
+     17.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.25,
+     3.4927,
+     0.0,
+     13.0,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.25,
+     16.5073,
+     0.0,
+     13.0,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.5,
+     10.0,
+     0.0,
+     -0.0,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     2.05,
+     4.0,
+     0.0,
+     -18.5831,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     2.05,
+     16.0,
+     0.0,
+     -18.5831,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     2.55,
+     0.0,
+     0.0,
+     12.45,
+     1.0,
+     0.0,
+     -0.0
+    ]
+   ],
+   "read_s": 0.75,
+   "instances": [
+    {
+     "name": "MirrorA. Cam-3/MirrorLimbClamp-1",
+     "transform": [
+      -0.99493398,
+      -0.10053044,
+      -1.73e-06,
+      -0.10053044,
+      0.99493398,
+      -1.7e-07,
+      1.74e-06,
+      -0.0,
+      -1.0,
+      -56.14131,
+      -77.15225,
+      45.0003
+     ]
+    }
+   ]
+  },
+  "Mirror6X25": {
+   "file": "Bearings/Mirror6X25.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 5.624636,
+   "volume_mm3": 730.4722,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -3.0,
+     -3.0,
+     -13.05
+    ],
+    [
+     3.0,
+     3.0,
+     13.05
+    ]
+   ],
+   "cylinders": [
+    [
+     3.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.09,
+   "instances": [
+    {
+     "name": "MirrorA. Cam-3/Mirror6X25-1",
+     "transform": [
+      -0.99493398,
+      -0.10053044,
+      -1.73e-06,
+      -0.10053044,
+      0.99493398,
+      -1.7e-07,
+      1.74e-06,
+      -0.0,
+      -1.0,
+      -65.30145,
+      -85.96779,
+      23.40028
+     ]
+    }
+   ]
+  },
+  "MirrorM3x8 Countersunk": {
+   "file": "Fasteners/M3/MirrorM3x8 Countersunk.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.471251,
+   "volume_mm3": 61.2014,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    3.53159
+   ],
+   "box_mm": [
+    [
+     -2.75,
+     -2.75,
+     0.0
+    ],
+    [
+     2.75,
+     2.75,
+     8.0
+    ]
+   ],
+   "read_s": 0.03,
+   "instances": [
+    {
+     "name": "MirrorA. Cam-3/MirrorM3x8 Countersunk-1",
+     "transform": [
+      -0.99492076,
+      -0.10052911,
+      -0.0051562,
+      -0.00513009,
+      -0.00051818,
+      0.99998671,
+      -0.10053044,
+      0.99493398,
+      -1.7e-07,
+      -58.25408,
+      -90.98473,
+      32.00029
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/MirrorM3x8 Countersunk-2",
+     "transform": [
+      -0.99492076,
+      -0.10052911,
+      -0.0051562,
+      -0.00513009,
+      -0.00051818,
+      0.99998671,
+      -0.10053044,
+      0.99493398,
+      -1.7e-07,
+      -71.18823,
+      -92.29162,
+      32.00027
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/MirrorM3x8 Countersunk-3",
+     "transform": [
+      0.99492077,
+      0.10052911,
+      -0.00515274,
+      -0.00512662,
+      -0.00051818,
+      -0.99998672,
+      -0.10053044,
+      0.99493398,
+      -1.7e-07,
+      -71.1882,
+      -92.29162,
+      14.80027
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/MirrorM3x8 Countersunk-4",
+     "transform": [
+      0.99492077,
+      0.10052911,
+      -0.00515274,
+      -0.00512662,
+      -0.00051818,
+      -0.99998672,
+      -0.10053044,
+      0.99493398,
+      -1.7e-07,
+      -58.25406,
+      -90.98473,
+      14.80029
+     ]
+    }
+   ]
+  },
+  "MirrorM4 Nut": {
+   "file": "Fasteners/M4/MirrorM4 Nut.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.708889,
+   "volume_mm3": 92.0635,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -3.9915,
+     -3.5,
+     -1.375
+    ],
+    [
+     3.9915,
+     3.5,
+     1.375
+    ]
+   ],
+   "read_s": 0.04,
+   "instances": [
+    {
+     "name": "MirrorA. Cam-3/MirrorM4 Nut-1",
+     "transform": [
+      -0.98638519,
+      -0.09966663,
+      0.13080831,
+      -0.13014561,
+      -0.01315039,
+      -0.99140768,
+      0.10053044,
+      -0.99493398,
+      1.7e-07,
+      -60.79212,
+      -70.91319,
+      63.58336
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/MirrorM4 Nut-2",
+     "transform": [
+      -0.98638519,
+      -0.09966663,
+      0.13080831,
+      -0.13014561,
+      -0.01315039,
+      -0.99140768,
+      0.10053044,
+      -0.99493398,
+      1.7e-07,
+      -72.73133,
+      -72.11955,
+      63.58334
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/MirrorM4 Nut-3",
+     "transform": [
+      -0.98638474,
+      -0.09966663,
+      -0.13081173,
+      -0.13014905,
+      -0.01315039,
+      0.99140723,
+      -0.10053044,
+      0.99493398,
+      -1.7e-07,
+      -72.73119,
+      -72.11955,
+      -16.78281
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/MirrorM4 Nut-4",
+     "transform": [
+      -0.98638474,
+      -0.09966663,
+      -0.13081173,
+      -0.13014905,
+      -0.01315039,
+      0.99140723,
+      -0.10053044,
+      0.99493398,
+      -1.7e-07,
+      -60.79198,
+      -70.91319,
+      -16.78279
+     ]
+    }
+   ]
+  },
+  "MirrorM4 Washer": {
+   "file": "Fasteners/M4/MirrorM4 Washer.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.172855,
+   "volume_mm3": 22.4486,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -3.5,
+     -3.5,
+     -0.375
+    ],
+    [
+     3.5,
+     3.5,
+     0.375
+    ]
+   ],
+   "read_s": 0.02,
+   "instances": [
+    {
+     "name": "MirrorA. Cam-3/MirrorM4 Washer-1",
+     "transform": [
+      -0.95029001,
+      -0.09601946,
+      0.29619109,
+      -0.29469057,
+      -0.02977639,
+      -0.9551287,
+      0.10053044,
+      -0.99493398,
+      1.7e-07,
+      -60.61619,
+      -72.65432,
+      63.58336
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/MirrorM4 Washer-2",
+     "transform": [
+      -0.95029001,
+      -0.09601946,
+      0.29619109,
+      -0.29469057,
+      -0.02977639,
+      -0.9551287,
+      0.10053044,
+      -0.99493398,
+      1.7e-07,
+      -72.5554,
+      -73.86069,
+      63.58334
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/MirrorM4 Washer-3",
+     "transform": [
+      -0.95028898,
+      -0.09601946,
+      -0.2961944,
+      -0.29469389,
+      -0.02977639,
+      0.95512768,
+      -0.10053044,
+      0.99493398,
+      -1.7e-07,
+      -60.61605,
+      -72.65432,
+      -16.78279
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/MirrorM4 Washer-4",
+     "transform": [
+      -0.95028898,
+      -0.09601946,
+      -0.2961944,
+      -0.29469389,
+      -0.02977639,
+      0.95512768,
+      -0.10053044,
+      0.99493398,
+      -1.7e-07,
+      -72.55526,
+      -73.86069,
+      -16.78281
+     ]
+    }
+   ]
+  },
+  "MirrorLimbClamp1@Lower": {
+   "file": "SDSliderTest/MirrorLimbClamp1.SLDPRT",
+   "config": "Lower",
+   "material": "7075-T6 (SN)",
+   "mass_g": 12.863912,
+   "volume_mm3": 4577.9045,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    10.83514,
+    -1.32171,
+    -0.45974
+   ],
+   "box_mm": [
+    [
+     0.0,
+     -7.6,
+     -22.5831
+    ],
+    [
+     20.0,
+     4.55,
+     17.0
+    ]
+   ],
+   "cylinders": [
+    [
+     1.25,
+     3.4927,
+     0.0,
+     13.0,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.25,
+     16.5073,
+     0.0,
+     13.0,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.5,
+     10.0,
+     0.0,
+     -0.0,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     2.05,
+     4.0,
+     0.0,
+     -18.5831,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     2.05,
+     16.0,
+     0.0,
+     -18.5831,
+     0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     2.55,
+     0.0,
+     0.0,
+     12.45,
+     1.0,
+     0.0,
+     -0.0
+    ]
+   ],
+   "read_s": 0.8,
+   "instances": [
+    {
+     "name": "MirrorA. Cam-3/MirrorLimbClamp1-3",
+     "transform": [
+      0.99493398,
+      0.10053044,
+      1.73e-06,
+      -0.10053044,
+      0.99493398,
+      -1.7e-07,
+      -1.74e-06,
+      0.0,
+      1.0,
+      -76.03992,
+      -79.16286,
+      1.80026
+     ]
+    }
+   ]
+  },
+  "MirrorLimbClampSpacer": {
+   "file": "Components/MirrorLimbClampSpacer.SLDPRT",
+   "config": "Default",
+   "material": "POM Acetal Copolymer",
+   "mass_g": 0.873247,
+   "volume_mm3": 628.2354,
+   "density_g_cm3": 1.39,
+   "com_mm": [
+    -0.93256,
+    -0.0,
+    -0.0
+   ],
+   "box_mm": [
+    [
+     -5.0,
+     -2.55,
+     -10.0
+    ],
+    [
+     3.2417,
+     2.55,
+     10.0
+    ]
+   ],
+   "cylinders": [
+    [
+     2.05,
+     -1.0,
+     0.0,
+     -6.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     2.05,
+     -1.0,
+     0.0,
+     6.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.21,
+   "instances": [
+    {
+     "name": "MirrorA. Cam-3/MirrorLimbClampSpacer-1",
+     "transform": [
+      1.74e-06,
+      -0.0,
+      -1.0,
+      -0.10053044,
+      0.99493398,
+      -1.7e-07,
+      0.99493398,
+      0.10053044,
+      1.73e-06,
+      -66.09068,
+      -78.15756,
+      62.58335
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/MirrorLimbClampSpacer-2",
+     "transform": [
+      -1.74e-06,
+      0.0,
+      1.0,
+      -0.10053044,
+      0.99493398,
+      -1.7e-07,
+      -0.99493398,
+      -0.10053044,
+      -1.73e-06,
+      -66.09055,
+      -78.15756,
+      -15.78279
+     ]
+    }
+   ]
+  },
+  "Bolt_B250@B250": {
+   "file": "Components/Bolt_B250.SLDPRT",
+   "config": "B250",
+   "material": "Ti-6Al-4VSolution treated and aged (SS)",
+   "mass_g": 15.447291,
+   "volume_mm3": 3487.9304,
+   "density_g_cm3": 4.428784,
+   "com_mm": [
+    -0.0,
+    97.60951,
+    6e-05
+   ],
+   "box_mm": [
+    [
+     -2.5,
+     0.0,
+     -2.5
+    ],
+    [
+     2.5,
+     193.3,
+     2.5
+    ]
+   ],
+   "cylinders": [
+    [
+     1.25,
+     0.0,
+     1.25,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     2.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.14,
+   "instances": [
+    {
+     "name": "Bolt_B250-1",
+     "transform": [
+      0.0,
+      -1.0,
+      0.0,
+      0.99999537,
+      0.0,
+      0.00304299,
+      -0.00304299,
+      0.0,
+      0.99999537,
+      -181.635,
+      0.0,
+      25.55458
+     ]
+    }
+   ]
+  },
+  "LoadCableP_ext": {
+   "file": "Components/Strings/LoadCableP_ext.SLDPRT",
+   "config": "Default",
+   "material": "Dyneema (UHMWPE fibre)",
+   "mass_g": 1.182364,
+   "volume_mm3": 1212.6813,
+   "density_g_cm3": 0.975,
+   "com_mm": [
+    -124.97458,
+    61.36355,
+    20.59723
+   ],
+   "box_mm": [
+    [
+     -199.4535,
+     29.5415,
+     18.5215
+    ],
+    [
+     -50.2606,
+     97.5108,
+     22.3987
+    ]
+   ],
+   "read_s": 0.05,
+   "instances": [
+    {
+     "name": "A. Strings-1/LoadCableP_ext-1",
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  "LoadPrimaryString_ext": {
+   "file": "Components/Strings/LoadPrimaryString_ext.SLDPRT",
+   "config": "Default",
+   "material": "Dyneema (UHMWPE fibre)",
+   "mass_g": 2.732186,
+   "volume_mm3": 2802.2424,
+   "density_g_cm3": 0.975,
+   "com_mm": [
+    -85.22405,
+    -3e-05,
+    25.4172
+   ],
+   "box_mm": [
+    [
+     -184.8466,
+     -119.3977,
+     24.0807
+    ],
+    [
+     -31.6206,
+     119.3977,
+     26.7537
+    ]
+   ],
+   "read_s": 0.08,
+   "instances": [
+    {
+     "name": "A. Strings-1/LoadPrimaryString_ext-1",
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  "LoadCableM_ext": {
+   "file": "Components/Strings/LoadCableM_ext.SLDPRT",
+   "config": "Default",
+   "material": "Dyneema (UHMWPE fibre)",
+   "mass_g": 1.1822,
+   "volume_mm3": 1212.5129,
+   "density_g_cm3": 0.975,
+   "com_mm": [
+    -124.97375,
+    -61.41121,
+    20.59721
+   ],
+   "box_mm": [
+    [
+     -199.4535,
+     -97.5108,
+     18.5215
+    ],
+    [
+     -50.2606,
+     -29.6415,
+     22.3987
+    ]
+   ],
+   "read_s": 0.06,
+   "instances": [
+    {
+     "name": "A. Strings-1/LoadCableM_ext-1",
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  "BoltFletch": {
+   "file": "Components/BoltFletch.SLDPRT",
+   "config": "Default",
+   "material": "PLA black (3D printed)",
+   "mass_g": 0.689564,
+   "volume_mm3": 556.0998,
+   "density_g_cm3": 1.24,
+   "com_mm": [
+    -0.0,
+    42.90311,
+    3.63339
+   ],
+   "box_mm": [
+    [
+     -9.2933,
+     29.0,
+     1.0
+    ],
+    [
+     9.2933,
+     65.0,
+     10.5
+    ]
+   ],
+   "cylinders": [],
+   "read_s": 0.23,
+   "instances": [
+    {
+     "name": "BoltFletch-1",
+     "transform": [
+      0.0,
+      -1.0,
+      0.0,
+      0.99999537,
+      0.0,
+      0.00304299,
+      -0.00304299,
+      0.0,
+      0.99999537,
+      -181.635,
+      0.0,
+      25.55458
+     ]
+    }
+   ]
+  }
+ },
+ "read_minutes": 0.6,
+ "part_steps": {}
+}
