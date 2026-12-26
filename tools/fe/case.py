@@ -178,10 +178,11 @@ def contact(slave, master, mu: float = 0.0, k: float | None = None) -> dict:
     return {"slave": slave, "master": master, "mu": float(mu), "k": k}
 
 
-def tie(a, b, dofs: str = "xyz") -> dict:
+def tie(a, b, dofs: str = "xyz", by_area: bool = False) -> dict:
     """Tie two face sets (on different bodies) by their mean displacement: mean u over a = mean u over b, per dof.
-    A screw through a spacer between two plates, a pin joint: it passes force, not moment, between the sets."""
-    return {"a": a, "b": b, "dofs": dofs}
+    A screw through a spacer between two plates, a pin joint: it passes force, not moment, between the sets.
+    by_area: the mean over the area. The default is the mean over the nodes, which puts more of the force where the mesh is finer: wrong next to a refined spot."""
+    return {"a": a, "b": b, "dofs": dofs} | ({"by_area": True} if by_area else {})
 
 
 DEFAULTS = dict(

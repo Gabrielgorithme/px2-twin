@@ -267,6 +267,16 @@ def submodel_displacements(X: np.ndarray, global_key: str, k_near: int = 24) -> 
     return np.einsum("qa,qak->qk", Nsh, U[T[tb]])
 
 
+def area_mean(mesh, faces) -> list[tuple[int, float]]:
+    """(node number, weight) of the mean over the faces' area, largest weight first: a straight 6-node face holds a third of its area on each mid node,
+    nothing on its corners. A node mean pulls harder where the mesh is finer."""
+    w = np.zeros(len(mesh.nodes))
+    np.add.at(w, mesh.bfaces[faces][:, 3:].ravel(), np.repeat(mesh.bf_area[faces] / 3.0, 3))
+    n = np.nonzero(w)[0]
+    n = n[np.argsort(-w[n], kind="stable")]
+    return [(int(i) + 1, float(w[i] / w.sum())) for i in n]
+
+
 def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
     """Write the .inp. Returns {"nonlinear": bool, "fix_sets": [...], "applied": [Fx, Fy, Fz] of the CLOADs}."""
     mats = materials_of(c, mesh.n_bodies)
@@ -339,12 +349,14 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
         b.write("*NSET, NSET=FIXALL\n" + "\n".join(",".join(map(str, all_nid[j:j + 12])) for j in range(0, len(all_nid), 12)) + "\n")
 
     for i, t in enumerate(c.get("ties", [])):
-        na = np.unique(mesh.bfaces[faces_or_fail(mesh, t["a"], f"tie {i} a")]) + 1
-        nb = np.unique(mesh.bfaces[faces_or_fail(mesh, t["b"], f"tie {i} b")]) + 1
+        fa, fb = faces_or_fail(mesh, t["a"], f"tie {i} a"), faces_or_fail(mesh, t["b"], f"tie {i} b")
+        na, nb = np.unique(mesh.bfaces[fa]) + 1, np.unique(mesh.bfaces[fb]) + 1
         if np.intersect1d(na, nb).size:
             raise FEError(f"tie {i}: the two face sets share nodes; select faces on different bodies (body=0, body=1)")
         for d in t["dofs"]:
             terms = [(n, 1.0 / len(na)) for n in na] + [(n, -1.0 / len(nb)) for n in nb]
+            if t.get("by_area"):
+                terms = area_mean(mesh, fa) + [(n, -w) for n, w in area_mean(mesh, fb)]
             b.write(f"*EQUATION\n{len(terms)}\n")
             for j in range(0, len(terms), 4):   # four terms (node, dof, coefficient) per line
                 b.write(",".join(f"{n},{DOF[d]},{w:.12g}" for n, w in terms[j:j + 4]) + "\n")

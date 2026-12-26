@@ -229,14 +229,17 @@ def edge(b):
 
 
 def bow(b, z):
+    spot, z = z, max(z, 0.88)                                       # second mesh: 0.72 at the peak, 0.88 elsewhere, or it passes Winder's memory
     c = F.bow_case(f"gripa_{b}", bow_key(b), 0.8 * z, True)
     lo, hi = edge(b)
     n3 = v3(L.M.N)
+    for t in c["ties"]:                                             # the heads press evenly on their seats: option 6's node mean piled the force up where the mesh is fine
+        t["by_area"] = True
     c["fix"][-1] = fe.fix({**fe.box([L.M.face_pt(lo)[0] - 0.8, -0.1, lo], [L.M.face_pt(hi)[0] + 0.8, 24, hi], centroid=True), "normal": [-q for q in n3], "body": 0}, "x", rect=[n3, [0.0, 1.0, 0.0]])
     c["refine"] += [{"at": v3(L.M.face_pt(zz, 9.0), 9.5), "r": 4.5, "h": 0.8 * z} for zz in (-19.0, -12.0, -5.0)]
-    floor = np.array(L.M.face_pt(A.I.M6_Z, A.O2.D_["base_t_screws"] - 4.0 + 0.2))      # the R0.5 at the floor of the outer M6 head's bore, where the plate peaks
+    floor = np.array(L.M.face_pt(A.I.M6_Z, A.O2.D_["base_t_screws"] - 4.0 + 0.2))      # the R0.5 at the floor of the outer M6 head's bore, and of the middle one's
     side = np.array([-FN[1], FN[0]]) * 5.35
-    c["refine"] += [{"at": v3(floor + side * math.sin(q) * k, 15 - 5.35 * math.cos(q)), "r": 1.0, "h": 0.17 * z} for q in (0.35, 0.7, 1.05) for k in (1, -1)]
+    c["refine"] += [{"at": v3(floor + side * math.sin(q) * k, 15 - 5.35 * math.cos(q)), "r": 0.9, "h": 0.30 * spot} for q in (0.55, 0.95) for k in (1, -1)] + [{"at": v3(floor + side * k, 0.0), "r": 0.9, "h": 0.30 * spot} for k in (1, -1)]
     return c
 
 

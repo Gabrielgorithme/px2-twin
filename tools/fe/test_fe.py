@@ -1018,3 +1018,50 @@ def test_a_changed_file_behind_a_py_geometry_changes_the_key(tmp_path):
         f.write_text("two")
         assert geometry_fingerprint(g) != a
         assert "|" not in geometry_fingerprint({"py": "tools.fe.adapt_cases:step_geo", "args": {"r": 1.0, "tag": "s1.5"}, **extra})
+
+
+# ------------------------------------------------------------------ optional case keys that need no solve
+def _patch(n):
+    """square 0..1 as 6-node triangles, the left half n times finer than the right one"""
+    from types import SimpleNamespace
+    xs = np.r_[np.linspace(0, 0.5, n + 1), np.linspace(0.5, 1, 3)[1:]]
+    P, F, ids = [], [], {}
+
+    def node(p):
+        return ids.setdefault(tuple(np.round(p, 9)), len(ids)) if tuple(np.round(p, 9)) in ids or not P.append(p) else 0
+
+    for a, b in zip(xs, xs[1:]):
+        for c, d in zip((0, .25, .5, .75), (.25, .5, .75, 1)):
+            q = [np.array(v, float) for v in ((a, c), (b, c), (b, d), (a, d))]
+            for t in ((0, 1, 2), (0, 2, 3)):
+                k = [q[i] for i in t]
+                F.append([node(p) for p in (*k, (k[0] + k[1]) / 2, (k[1] + k[2]) / 2, (k[2] + k[0]) / 2)])
+    P, F = np.array(P), np.array(F)
+    e = P[F[:, 1:3]] - P[F[:, :1]]
+    return SimpleNamespace(nodes=P, bfaces=F, bf_area=np.abs(e[:, 0, 0] * e[:, 1, 1] - e[:, 0, 1] * e[:, 1, 0]) / 2)
+
+
+def test_tie_by_area_does_not_follow_the_mesh():
+    m = _patch(16)
+    w = ccx.area_mean(m, np.arange(len(m.bfaces)))
+    assert abs(sum(v for _, v in w) - 1) < 1e-12
+    centre = sum(v * m.nodes[n - 1] for n, v in w)
+    assert np.allclose(centre, 0.5, atol=1e-9)
+    assert m.nodes[:, 0].mean() < 0.4                 # the plain node mean sits in the finer half
+    assert "by_area" not in fe.tie({}, {}) and fe.tie({}, {}, by_area=True)["by_area"]
+
+
+def test_straighten_bad_unfolds_only_the_folded_element():
+    from tools.fe.mesh import EDGES, min_jacobian, straighten_bad
+    c = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], [5, 0, 0], [6, 0, 0], [5, 1, 0], [5, 0, 1]], float)
+    n, t = list(c), []
+    for k in (0, 4):
+        t.append([*range(k, k + 4), *range(len(n), len(n) + 6)])
+        n += [(c[k + a] + c[k + b]) / 2 for a, b in EDGES]
+    n, t = np.array(n), np.array(t)
+    n[t[0, 4]] += [0, 0.8, 0]                          # folded
+    n[t[1, 4]] += [0, 0.05, 0]                         # only curved
+    assert min_jacobian(n[t])[0] < 0.1 < min_jacobian(n[t])[1]
+    q = straighten_bad(n, t)
+    assert min_jacobian(q[t]).min() > 0.1
+    assert np.allclose(q[t[0, 4]], [0.5, 0, 0]) and np.allclose(q[t[1]], n[t[1]])

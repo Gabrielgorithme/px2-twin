@@ -1,0 +1,100 @@
+# Grip A, raised 21 mm: strength, fold and the CAD list
+
+Gabriel's pick (metal band, walnut on top) on the option 6 hinge, the whole folding handle 21 mm higher and the bow body 21 mm shorter. **Nothing is in the CAD, nothing is built.** Look: `C:/PX2work/scratch/grip/mockup/final/`. To hold: `C:/PX2work/scratch/grip/mockup/` (two halves to print, `README.md`). Drawn by `up.py` and `final.py`; the hinge is `../option6/` with `LIFT=21`. Coordinates in the result files are the handle's own: the real place is 21 mm higher.
+
+## 1. Strength
+Knock 400 N at the toe (assumed, once), limit 460 MPa for 7075, target u 0.85. Sideways 150 N at mid-grip (assumed). Cocking 25 000 times, limit 338 MPa. **All without the wood: glue is not needed.** Source: `fe.json`, `sums.json`.
+
+@TABLE@
+
+**Stiffness** (simulated, pins held rigid): the grip end moves @STIFF@ mm under the knock. Half a millimetre at 400 N, in a load that comes once: the thinner bone doesn't matter. In cocking (120 N) it is about 0.15 mm.
+
+**Front corner of the bow body.** The halves were solved with the corner as first drawn; it was then rounded off (0.6 cm3 less). The metal taken away carried 1 to 8 MPa and the metal behind it at most 27 MPa (read from the same solves), against 107 at the worst spot: not solved again.
+
+**Balance warnings** in `fe.json` for bow piece and tongue: nodes on the mirror plane also report the force of the tie or load they belong to, as in option 6. Not proven again here.
+
+## 2. What this task changed on the raised handle
+All inside, none of it shows.
+
+| Part | Change | Why |
+|---|---|---|
+| Bones, outer woods, middle wood | the pocket's front corner is cut past the side plates' sharp corner (R1.5 cutter) | plate and bone touched at the end stop (0.0 mm); now 0.5 |
+| Right bone | hole of the lever pin moved to the pin's new place | it had stayed at the old one: 93 mm3 of pin in solid metal |
+| Bow piece | seat block 8.0 wide instead of 8.4 | it rubbed on both bones, and ended in a feather edge (u 0.64 there, now below 0.45) |
+| Bow piece | R0.5 at the floor of the three M6 head bores | sharp corner, highest stress of the part |
+
+New meshes of these parts: `mockup/final/` in `handle.json`'s format. Bow body halves: from `hinge_up/1/result_clean/`, unchanged.
+
+## 3. Fold and gaps
+47 positions, exact meshes, key in and out, plus the lever's stroke in five steps down and folded (simulated, `check.json`): only pins in their own holes and screws in their threads overlap.
+
+| Gap | mm |
+|---|---|
+| Bones, woods, key to the side plates, only at the down stop | 0.5 |
+| Long links to the side plates | 0.8 |
+| Folded grip to the cocking arm's sweep, side view | 20 (2 needed) |
+| Folded, large hand to the links / to the arm's sweep | 1.1 / 62 |
+
+**Does his milling eat the 0.5?** No. Two milled faces (0.05 each), four pin holes (0.02 each) and the seat filed to fit add up to about 0.25 in the worst case (hand calc., tolerances assumed). The handle was also moved 0.25 and 0.45 mm in every direction: nothing touched.
+
+**Hand** (`ergo/model/judge.py`, model hand, assumed): left 0 of 9 checks failed. **Right: 1 of 9 failed on the standard run, the finger pushes 30.2 degrees sideways against 30.** The same check started from the pose found for the unchanged shape gives 27.3 and 0 failed (`judge_check.json`), and the shape near the finger is the same, so this is the search, not the shape. It does mean there is no margin there: first thing to feel on the mock-up.
+
+## 4. The lever, now lifted to open
+Springs 17 N and skin friction 0.6 are assumed; hand calc., `sums.json`.
+
+| Push on the pad | Opens? |
+|---|---|
+| Down, however hard, even with friction | never |
+| Lifting, the way to open | 11 N; hinge_up's sum with its own friction says 13 to 15 |
+| Backwards on its front end | only with friction, from 22 N |
+| Forwards on its rear end | from 16 N, 10 with friction: needs a nail behind the pad |
+| Squeezed sideways while the skin slides up | from 13 N, and the skin must travel 9 to 10 mm with it |
+| 400 N knock, handle alone / whole bow | no: 12 / 2 N against 17 N of springs |
+
+The key itself carries nothing in cocking or when jammed down; the seat does. The wedge stays shut by itself above friction 0.07.
+**The weak direction:** a hand sliding up towards the hinge now pushes the pad open; on option 5 it pushed it shut. If the mock-up shows the thumb does that, take springs half as strong again (lifting then costs about 17 N).
+
+## 5. Making it
+| Part | Stock (7075-T6 unless said) | Finished, mm | Set-ups |
+|---|---|---|---|
+| Bones, left and right | 20 mm plate, 110 x 150 each | 18.1 / 18.5 thick, 103 x 143 | 3 each: inside face; outside on a plate located by the screw holes; again with the walnut glued in |
+| HandleMiddle | **7075-T6**, 20 mm plate, 75 x 45 | 14.9 x 66.5 x 38.2 | 2, and the riser threads on edge |
+| HandleLeft, HandleRight | 20 mm plate, 100 x 32 each | 13.0 x 92.6 x 26.0 | 2 each, and the riser threads on edge |
+| Bow piece | block 50 x 45 x 35 | 46.6 x 41.2 x 32.3 | 3 |
+| Key | 20 mm plate | 28.8 x 39.0 x 17.0 | 2 |
+| Links | 20 mm plate, sawn, or 6 and 10 mm | 5.0 (two, cut clamped as a pair) and 8.0 thick | 1 each |
+| Lever | the same | 32 x 17 x 4.8 | 2 |
+| Woods, cheeks | walnut | fields 7 and 1.5 deep | with the bones |
+
+**Cutters:** flat 10, 6, 3 mm; ball 10 or 8 for the outside; **ball 2 mm for the knurl** (passes at 45 degrees, 4.4 apart, 0.8 deep; border pass last); end mill with an R0.5 corner for the M6 bores. No T-cutter. Inside corners R1.1 or more in the outlines.
+
+**M6 heads:** the bores are 11 mm, the floor flat to 10. Take the sharp lower edge off the heads with a file (0.3 mm), so they sit flat and not on the round.
+
+| Mass (volumes, simulated) | Option 6 | Grip A before raising | Now |
+|---|---|---|---|
+| New parts without the bow body | 380 g | 396 g | 375 g |
+| All | 621 g | 651 g | **511 g** |
+
+## 6. For the CAD task: what goes, changes, stays
+Feature names from the sketch scan of 12-23 and the change logs, not from the open CAD: **read the trees back first.** Rule: old shapes are removed, never erased with a cut. HandleStock is hidden, but HandleLeft, HandleRight, HandleMiddle (and HandleSwivel) take its sketches in context: never suppress it before the three are free of it.
+
+| Part | Goes | Is edited | Stays |
+|---|---|---|---|
+| HandleStock | nothing at first; its grip sketches once nothing refers to them | Sketch1: the body now ends 21 mm higher, at z 0 (left and right halves at z -3) | Sketch2, the lever's pocket (D2 45 degrees, flips below 42) |
+| HandleLeft | the old grip's screw seats and rounds in Sketch2 to 5; **the holes of the three cross M4 that go** | outline ends at z -3; a loft for the sides, the front corner one ellipse 13 x 15, a pocket for the cheek | CrankRelief140 set, `Cut_TensionerCornerRelief`, his Cut-Extrude2, upright M4 |
+| HandleRight | the same in Sketch12, 13, 15 to 21, 24, **and the seats of the three M4** | the same, mirrored | CrankRelief140 set, `Cut_TensionerCornerRelief`, upright M4 |
+| HandleMiddle | the old grip's features in Sketch1 to 4, 6, 7; **the clear holes of the three M4** | outline ends at z 0 with the tongue in the same sketch; **material 6061-T6 to 7075-T6** | upright M4 holes, lever's room, cross M4 #2 at (-279.29, 12.95) and #4 at (-272.63, 4.45); #6 in front |
+| Whole parts | HandleSwivel, TopHandle with their M6x16; M4x30 #1, #3, #5 at (-304.9, -0.2), (-290.3, -13.3), (-304.7, -36.9) with their nuts | | |
+| New | | | bow piece, two bones, short link, two long links, key, lever, three woods, two cheeks, spacers |
+
+- **No leftover holes:** the three cross M4 go from all three body parts, hole, seat and nut room.
+- **Two cross M4 are enough:** u 0.11 with the side plates resting on the riser, 0.5 on the screws alone (hinge_up's hand calc.). The upright M4 were solved alone, without that help.
+- **Recommended:** rebuild the three body parts as clean new trees on copies, same outside references, and compare with the export. Most of each old tree describes the grip that goes away.
+- **The bow body halves and cheeks exist only as meshes** (`result_clean`): their loft has to be drawn in the CAD. Check it against the mesh within 0.05 mm at the joint and 0.2 elsewhere.
+- **Bones:** `up.py bone_left|bone_right` writes a clean solid (`scratch/handle_grip/solids/`), without knurl and thin line.
+- Orders after the go: M4x30 falls from 6 to 3; plate for the parts above (P44 in `docs/procurement/shopping_list.csv`).
+
+## Still open
+- 400 N and 150 N are assumed. Springs are not chosen. Wear, a bouncing swing and a drop on a hard floor (2 to 4 kN) are not covered: after a drop look at key and tongue.
+- The option 6 worries table still holds; only the lever's direction, the spacing of the screws and the walnut are new.
+- Bars' slots in the bones are open to dirt; thin edges at the lever pocket's lip and thumb hollow (0.4 to 0.7 mm) need breaking by hand.
