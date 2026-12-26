@@ -82,13 +82,16 @@ def motion(n=360):
 
 def sizes():
     """(name, value before, value new): measured on the solids that bodies.py wrote, the handle and its links without the bow body above it."""
-    was = {"Grip": "29.6 mm wide, 140 long", "Widest": "38.5 mm wide", "Down": "184 mm high, 115 long", "Folded": "142 mm high, 130 long", "Behind the bow": "38.7 mm"}
+    was = {"Grip": "29.6 mm wide, 140 long", "Widest": "38.5 mm, at its top", "Down": "184 mm high, 115 long", "Folded": "142 mm high, 130 long", "Behind the bow": "38.7 mm"}
     ours = [n for n, (_, g) in S.PARTS.items() if not n.startswith(("body", "cheek", "M6"))]
     m = {n: trimesh.load(S.W / f"{n}.stl") for n in ours}
     box = lambda s: np.array([f(np.vstack([q.copy().apply_transform(S.where(S.PARTS[n][1], s)).bounds for n, q in m.items()]), axis=0) for f in (np.min, np.max)])
     d, f = np.ptp(box(0), axis=0), np.ptp(box(1), axis=0)
-    wood = np.ptp(np.vstack([m["wood left"].bounds, m["wood right"].bounds])[:, 1])
-    new = {"Grip": f"{wood:.1f} mm wide, 140 long", "Widest": f"{d[1]:.1f} mm wide", "Down": f"{d[2]:.0f} mm high, {d[0]:.0f} long", "Folded": f"{f[2]:.0f} mm high, {f[0]:.0f} long", "Behind the bow": f"{L.seen()['behind_the_bow_face_mm']:.1f} mm"}
+    u = lambda v: (v[:, [0, 2]] - np.array(L.I.g(0, 0))) @ np.array((np.array(L.I.g(1, 0)) - L.I.g(0, 0)))                    # along the grip from its top
+    v = np.vstack([m[n].vertices for n in ("wood left", "wood right")])
+    grip = np.ptp(v[(u(v) > 12) & (u(v) < 105)][:, 1])                   # where the hand is, below the flare
+    wide = np.ptp(np.vstack([q.bounds for n, q in m.items() if S.PARTS[n][1] != "bow"])[:, 1])      # what swings, without the bow piece (46.6 in both)
+    new = {"Grip": f"{grip:.1f} mm wide, 140 long", "Widest": f"{wide:.1f} mm, at its top", "Down": f"{d[2]:.0f} mm high, {d[0]:.0f} long", "Folded": f"{f[2]:.0f} mm high, {f[0]:.0f} long", "Behind the bow": f"{L.seen()['behind_the_bow_face_mm']:.1f} mm"}
     return [(k, was[k], new[k]) for k in new]
 
 

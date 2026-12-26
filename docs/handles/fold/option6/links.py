@@ -49,7 +49,7 @@ DIM = {
     # windows in the bones, hidden by the wood: u from-to, v from-to down the grip
     "bone_windows_uv": ((66.0, 89.5, 6.0, 31.5), (108.5, 115.0, 5.0, 33.0)), "bone_window_r": 3.0,
     # rod and thumb lever (left side)
-    "rod_low": (-2.0, 1.8), "rod_at": 9.8, "rod_h": 3.6, "lever_pin_u": 47.0, "crank": 8.0, "lever_arm": 18.0, "lever_pin_d": 6.0, "crank_pin_d": 4.0, "rod_half": 4.05, "lever_y": (9.5, 12.5), "pad_y": 14.3, "scoop_r": 30.0, "scoop_y": 12.0,
+    "rod_low": (-2.0, 1.8), "rod_at": 9.8, "rod_h": 3.6, "lever_pin_u": 47.0, "crank": 8.0, "lever_arm": 18.0, "lever_pin_d": 6.0, "crank_pin_d": 4.0, "rod_half": 4.05, "lever_y": (9.5, 12.5), "pad_y": 14.3, "scoop_r": 16.0, "scoop_y": 12.0,
     "wood_from_B": 16.0, "wood_to_lever": 1.0, "wood_line_r": 5.0, "spring_1": (31.0, 41.0, 5.0), "spring_2": (50.0, 64.0, 10.6), "spring_d": 5.0,
     "screws_uv": ((30.0, 19.0), (56.0, 18.0), (99.0, 17.5)), "screw_d": 5.0, "screw_head_d": 8.5, "screw_head_h": 3.5, "spacer_d": 10.0, "front_corner_r": 4.0,
     # set screws M3 in the links' edges, each on a small flat of its pin: direction from the pin, deg; length
@@ -392,7 +392,7 @@ def rod():
     q = unary_union([rect(u0, u0 + D["key_len"], -D["key_h"] / 2, b), rect(u0, u1, a, b), rect(w - 2.0, u1, a, D["bar"][3] - 0.5), rect(u1 - 3, c, TR - h, TR + h), circ(PC, 3.9)])
     q = q.buffer(1.2, 32).buffer(-1.2, 32)
     keep = tongue_swept().buffer(-1.2, 32).buffer(1.2, 32)
-    return big(unary_union([q.difference(keep), bar_nose()]))
+    return big(unary_union([q.difference(keep), bar_nose()])).buffer(1.2, 32).buffer(-1.2, 32)      # the corner between rod and bar round for his cutter
 
 
 @lru_cache(1)
@@ -449,7 +449,7 @@ def core():
     k = D["spring_d"] / 2 + 0.2
     for u0, u1, m in (D["spring_1"], D["spring_2"]):
         q = q.difference(rect(u0, u1, m - k, m + k))
-    return big(q.difference(crank_window(0.6)).difference(box(-420, -200, -303, 60)).buffer(-2.5, 32).buffer(2.5, 32))
+    return big(q.difference(crank_window(0.6)).difference(box(-420, -60, -303, 60)).buffer(-2.5, 32).buffer(2.5, 32))
 
 
 def bone_windows():

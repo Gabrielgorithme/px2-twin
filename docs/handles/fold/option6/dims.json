@@ -142,7 +142,7 @@
    12.5
   ],
   "pad_y": 14.3,
-  "scoop_r": 30.0,
+  "scoop_r": 16.0,
   "scoop_y": 12.0,
   "wood_from_B": 16.0,
   "wood_to_lever": 1.0,
@@ -373,7 +373,7 @@
    "middle": 610,
    "long_link": 810,
    "short_link": 424,
-   "core": 3999,
+   "core": 4985,
    "lever": 334,
    "tongue": 160
   },

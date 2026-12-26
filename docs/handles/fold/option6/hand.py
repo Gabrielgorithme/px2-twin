@@ -88,6 +88,17 @@ def closing():
     """Least closing moment of the springs over the last bit, about the grip's own turn, N m."""
     o = {}
     turn = lambda s: abs(pose(s)[1])
+    end = lambda s: pt_on_bow(Q.END, s)
+    short = lambda s: float(np.linalg.norm(end(s) - end(round(s))))       # mm short of home at the grip end
+
+    def alone(r, k, need):
+        """from how many mm short the springs finish by themselves against the moment need"""
+        far = 0.0
+        for q in sorted(r, key=lambda q: q[1]):
+            if q[k] < need:
+                break
+            far = q[1]
+        return round(far, 1)
     def rows(S, out, h, dh_dturn):
         v, r = [out(s) for s in S], []
         for i in range(len(S) - 1):
@@ -96,14 +107,15 @@ def closing():
                 continue
             q = SPRING[0] + (SPRING[1] - SPRING[0]) * (v[i] + v[i + 1]) / 2 / D["travel"]
             b, arm = math.atan2(dh, dv), dh / abs(turn(S[i + 1]) - turn(S[i])) if dh_dturn is None else dh_dturn
-            r.append((v[i], *(q / (math.tan(b + math.atan(m)) + m) * arm / 1e3 if b + math.atan(m) < 1.5 else 0.0 for m in (0.08, 0.15, 0.3))))
+            r.append((v[i], short(S[i + 1]), *(q / (math.tan(b + math.atan(m)) + m) * arm / 1e3 if b + math.atan(m) < 1.5 else 0.0 for m in (0.08, 0.15, 0.3))))
         return r
     hook = lambda s: float((L.on_handle(L.Point(*Q.HOOK), s).coords[0] - B) @ V)
-    S0 = np.linspace(0.0005, 0.03, 24)
-    S1 = 1 - np.linspace(0.0005, 0.03, 24)
+    S0 = np.linspace(0.0005, 0.03, 60)
+    S1 = 1 - np.linspace(0.0005, 0.03, 60)
     rel = lambda s: (pose(s)[3] - pose(s)[1]) * Q.key_r()
     for n, r in (("down", rows(S0, out_down, hook, None)), ("folded", rows(S1, L.lift, rel, None))):
-        o[n] = {"least_Nm_friction_0.08_0.15_0.3": [round(min(q[k] for q in r), 2) for k in (1, 2, 3)], "key_out_from_to_mm": [round(min(q[0] for q in r), 2), round(max(q[0] for q in r), 2)], "steps": len(r)} if r else "no contact in the last 3 %"
+        o[n] = {"least_Nm_friction_0.08_0.15_0.3": [round(min(q[k] for q in r), 2) for k in (2, 3, 4)], "key_out_from_to_mm": [round(min(q[0] for q in r), 2), round(max(q[0] for q in r), 2)], "steps": len(r),
+                "finish_alone_from_mm_short_friction_0.15": {w: alone(r, 3, m) for w, m in WEIGHT.items()}, "looked_at_to_mm_short": round(max(q[1] for q in r), 1)} if r else "no contact in the last 3 %"
     o["bow_weight_against_it_Nm"] = WEIGHT
     return o
 
