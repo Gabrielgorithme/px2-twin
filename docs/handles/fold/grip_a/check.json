@@ -165,27 +165,27 @@
    "lever / lever pin": 0.06
   },
   "way 1, key out 0": {
-   "bow piece / pin A0": 0.15,
+   "bow piece / pin A0": 0.14,
    "bow piece / pin B0": 0.14,
    "lever / lever pin": 0.06
   },
   "way 1, key out 1.5": {
-   "bow piece / pin A0": 0.15,
+   "bow piece / pin A0": 0.14,
    "bow piece / pin B0": 0.14,
    "lever / lever pin": 0.07
   },
   "way 1, key out 2.7": {
-   "bow piece / pin A0": 0.15,
+   "bow piece / pin A0": 0.14,
    "bow piece / pin B0": 0.14,
    "lever / lever pin": 0.06
   },
   "way 1, key out 4.0": {
-   "bow piece / pin A0": 0.15,
+   "bow piece / pin A0": 0.14,
    "bow piece / pin B0": 0.14,
    "lever / lever pin": 0.06
   },
   "way 1, key out 5.4": {
-   "bow piece / pin A0": 0.15,
+   "bow piece / pin A0": 0.14,
    "bow piece / pin B0": 0.14,
    "lever / lever pin": 0.06
   }
@@ -194,8 +194,8 @@
  "overlaps_moving_worst_mm3_at_way_at_pull": {
   "bow piece / pin A0": [
    0.15,
-   1,
-   0
+   0.025,
+   5.4
   ],
   "bow piece / pin B0": [
    0.15,

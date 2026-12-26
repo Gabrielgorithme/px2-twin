@@ -170,6 +170,11 @@ def scaled(case, z):
     return tidy(case, 1.1 * z)
 
 
+def side(case, z):
+    """the raised bones have more small faces: coarser away from the refined places, to stay under Winder's 250 000 nodes"""
+    return scaled(case, z) | {"h": 3.2 * z, "curvature": 6}
+
+
 def arm_case(z):
     c = F.grip_case("gripa_arm_folded", DEG["arm"], 0.6 * z)
     c["fix"] = [q for q in c["fix"] if "-104" not in json.dumps(q)]      # that flat is gone with the whole bone; the free turn is stopped at one node of the butt
@@ -178,8 +183,8 @@ def arm_case(z):
 
 CASES = {"grip_today": lambda z: today_case(z), "grip_left": lambda z: on("left", grip_case, "left", z), "grip_right": lambda z: on("right", grip_case, "right", z),
          **{b: lambda z, b=b: bow(b, z) for b in BOWS}, "half_left": lambda z: m6_case("left", z), "half_right": lambda z: m6_case("right", z), "middle_m6": lambda z: m6_case("middle", z),
-         "side_down": lambda z: scaled(on("left", F.side_case, "gripa_side_down", False, z), z), "side_folded": lambda z: scaled(on("left", F.side_case, "gripa_side_folded", True, z), z),
-         "side_down_right": lambda z: scaled(on("right", F.side_case, "gripa_side_down_right", False, z), z),
+         "side_down": lambda z: side(on("left", F.side_case, "gripa_side_down", False, z), z), "side_folded": lambda z: side(on("left", F.side_case, "gripa_side_folded", True, z), z),
+         "side_down_right": lambda z: side(on("right", F.side_case, "gripa_side_down_right", False, z), z),
          "tongue_down": lambda z: scaled(F.down_case("gripa_tongue_down", DEG["tongue"], 0.6 * z), z), "lock_folded": lambda z: scaled(F.grip_case("gripa_lock_folded", DEG["lock"], 0.55 * z), z), "arm_folded": lambda z: scaled(arm_case(z), z),
          "body_down": lambda z: body_down(z)}
 PART = {"grip": ("bone",), "half": ("body half",), "middle": ("body middle",), "tongue": F.PART["tongue"], "lock": F.PART["lock"], "arm": F.PART["arm"], "side": F.PART["side"], "body": F.PART["body"], "bow": F.PART["bow"]}
@@ -229,6 +234,9 @@ def bow(b, z):
     n3 = v3(L.M.N)
     c["fix"][-1] = fe.fix({**fe.box([L.M.face_pt(lo)[0] - 0.8, -0.1, lo], [L.M.face_pt(hi)[0] + 0.8, 24, hi], centroid=True), "normal": [-q for q in n3], "body": 0}, "x", rect=[n3, [0.0, 1.0, 0.0]])
     c["refine"] += [{"at": v3(L.M.face_pt(zz, 9.0), 9.5), "r": 4.5, "h": 0.8 * z} for zz in (-19.0, -12.0, -5.0)]
+    floor = np.array(L.M.face_pt(A.I.M6_Z, A.O2.D_["base_t_screws"] - 4.0 + 0.2))      # the R0.5 at the floor of the outer M6 head's bore, where the plate peaks
+    side = np.array([-FN[1], FN[0]]) * 5.35
+    c["refine"] += [{"at": v3(floor + side * math.sin(q) * k, 15 - 5.35 * math.cos(q)), "r": 1.0, "h": 0.17 * z} for q in (0.35, 0.7, 1.05) for k in (1, -1)]
     return c
 
 

@@ -103,8 +103,19 @@ def bow_piece(rounds=True):
             b = fuse(b, foot_bead(sg))
     ts = d["base_t_screws"]
     for y in I.M6_Y:
-        b = cut(b, S2.along_face(M.face_pt(I.M6_Z, -2), y, 30, 3.3), S2.along_face(M.face_pt(I.M6_Z, ts - 4.0), y, 40, d["m6_head_d"] / 2))
+        b = cut(b, S2.along_face(M.face_pt(I.M6_Z, -2), y, 30, 3.3), head_bore(M.face_pt(I.M6_Z, ts - 4.0), y, d["m6_head_d"] / 2, D.get("bore_floor_r", 0)))
     return cut(b, cyl(A0, P8, -yo - 1, yo + 1), cyl(B0, P8, -yo - 1, yo + 1))
+
+
+def head_bore(o, y, r, k):
+    """The M6 head's bore, as a tool; k: round at its floor (an end mill with that corner)."""
+    c = S2.along_face(o, y, 40, r)
+    if not k:
+        return c
+    occ.synchronize()
+    far = lambda t: np.linalg.norm(np.array(gmsh.model.getValue(1, t, [1.0])) - [o[0], y, o[1]])
+    t = min((q[1] for q in gmsh.model.getBoundary(gmsh.model.getBoundary(c, oriented=False), combined=False, oriented=False)), key=far)
+    return [q for q in occ.fillet([c[0][1]], [t], [k]) if q[0] == 3]
 
 
 def foot_bead(sg):

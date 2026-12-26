@@ -61,6 +61,7 @@ DIM = {
 D = DIM
 if I.LIFT:
     D["fin_half"] = 4.0
+    D["bore_floor_r"] = 0.5                                         # floor corner of the three M6 heads' bores in the bow piece
 A0, B0, A, B = (np.array(D[k]) for k in ("A0", "B0", "A", "B"))
 PHI = D["fold_deg"]
 TOP_Z = D["neck"]["top"][2]                                       # bones against the bow body: the down stop
