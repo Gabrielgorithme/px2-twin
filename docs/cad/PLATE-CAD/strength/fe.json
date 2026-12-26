@@ -391,6 +391,114 @@
      "next_99_9": 256.9
     }
    }
+  },
+  "guide_down_rear": {
+   "mesh_scale": 1.0,
+   "fe_key": "61f977e47d49c9f9",
+   "nodes": 108839,
+   "equilibrium": true,
+   "warnings": [],
+   "spots": {
+    "rear": {
+     "MPa": 13.2,
+     "at": [
+      -166.31,
+      -3.4,
+      22.1
+     ],
+     "next_99_9": 11.4
+    }
+   }
+  },
+  "guide_up_rear": {
+   "mesh_scale": 1.0,
+   "fe_key": "3cba7861e2ddb0f4",
+   "nodes": 109402,
+   "equilibrium": true,
+   "warnings": [],
+   "spots": {
+    "rear": {
+     "MPa": 17.3,
+     "at": [
+      -165.02,
+      3.4,
+      22.01
+     ],
+     "next_99_9": 14.7
+    }
+   }
+  },
+  "guide_down_front": {
+   "mesh_scale": 1.0,
+   "fe_key": "af77ba1b828e3d94",
+   "nodes": 108648,
+   "equilibrium": true,
+   "warnings": [],
+   "spots": {
+    "front": {
+     "MPa": 13.4,
+     "at": [
+      -33.26,
+      -3.4,
+      22.14
+     ],
+     "next_99_9": 12.7
+    }
+   }
+  },
+  "guide_up_front": {
+   "mesh_scale": 1.0,
+   "fe_key": "4f0f44dd2de0f0c2",
+   "nodes": 108916,
+   "equilibrium": true,
+   "warnings": [],
+   "spots": {
+    "front": {
+     "MPa": 16.9,
+     "at": [
+      -31.81,
+      3.4,
+      22.01
+     ],
+     "next_99_9": 14.6
+    }
+   }
+  },
+  "guide_down_front, mesh 0.85": {
+   "mesh_scale": 0.85,
+   "fe_key": "1cee78853818118a",
+   "nodes": 140886,
+   "equilibrium": true,
+   "warnings": [],
+   "spots": {
+    "front": {
+     "MPa": 16.5,
+     "at": [
+      -32.1,
+      -3.4,
+      22.09
+     ],
+     "next_99_9": 13.3
+    }
+   }
+  },
+  "guide_up_front, mesh 0.85": {
+   "mesh_scale": 0.85,
+   "fe_key": "6d5cfe9961635c99",
+   "nodes": 140357,
+   "equilibrium": true,
+   "warnings": [],
+   "spots": {
+    "front": {
+     "MPa": 20.7,
+     "at": [
+      -31.22,
+      3.4,
+      22.09
+     ],
+     "next_99_9": 15.4
+    }
+   }
   }
  }
 }
