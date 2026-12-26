@@ -33,9 +33,13 @@ def mesh(R,s,outer):
     c0,c1=len(V),len(V)+1; V=np.vstack([V,S[0][[0,12,13,14,15]].mean(0),S[-1][[0,12,13,14,15]].mean(0)]); l=(len(S)-1)*n
     for j in range(n): F+=[[c0,(j+1)%n,j],[c1,l+j,l+(j+1)%n]]
     m=trimesh.Trimesh(V,F); m.fix_normals(); assert m.is_volume,'tool'; return m
-def occ_tool(occ,R,s,outer):
-    w=[]; S=sections(R,s,outer); m=len(S)-1
-    for k in sorted({0,3,6,*range(9,m-8,3),m-6,m-3,m}):
-        p=[occ.addPoint(*q) for q in S[k]]; w.append(occ.addWire([occ.addBSpline(p[:13]) if 0 else occ.addSpline([p[0],p[4],p[8],p[12]]),*[occ.addLine(p[i],p[(i+1)%16]) for i in range(12,16)]]))
-    return [e for e in occ.addThruSections(w,makeSolid=True,makeRuled=True) if e[0]==3]
+def occ_tool(occ,R,s,outer,off=0.05):
+    """the same round for the stress solids: `off` further out, so that it cuts the faces at a small angle instead of just touching them (touching left faces of zero area)"""
+    q,n=path(); S=sections(R,s,outer); m=len(S)-1; sg=1 if outer else -1; w=[]
+    for k in sorted({0,3,6,*range(11,m-8,6),m-6,m-3,m}):
+        c=S[k]+off*np.array([n[k][0],s*sg,n[k][1]])
+        p=[occ.addPoint(*v) for v in c]; w.append(occ.addWire([occ.addSpline([p[0],p[4],p[8],p[12]]),*[occ.addLine(p[i],p[(i+1)%16]) for i in range(12,16)]]))
+    return [e for e in occ.addThruSections(w,makeSolid=True,makeRuled=False) if e[0]==3]
+
+
 TOOLS=((2.5,True),(1.5,False))

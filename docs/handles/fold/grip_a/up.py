@@ -55,7 +55,11 @@ def bone(s):
     if s > 0:
         b = S.fuse(b, ex(shapely.from_wkt(OLD_LEVER["crank_window"]).buffer(0.3), YI, YO), S.cyl(OLD_LEVER["PV"], 6.6, YI, YO))
         b = S.cut(b, ex(L.crank_window(), 3, 10), S.cyl(L.PV, D["lever_pin_d"], 3, 10), ex(L.lever_pocket(), YO, 45))
+    else:                                                          # hinge_up/1 left the lever pin's hole of the right bone at the old place: 93 mm3 of pin in solid metal
+        b = S.fuse(b, S.cyl(OLD_LEVER["PV"], 6.6, YI, YO))
+        b = S.cut(b, S.cyl(L.PV, D["lever_pin_d"], 3, YO))
     b = S.cut(b, ex(relief(0), 7.0, 11.0), ex(relief(1), 3.0, 13.0))
+    b = [max(b, key=lambda e: occ.getMass(3, e[1]))]
     for r, o in W.TOOLS:
         b = S.cut(b, W.occ_tool(occ, r, 1, o))
     return b

@@ -59,6 +59,8 @@ DIM = {
     "cheek_floor": (17.2, 20.1), "cheek_step": ((-292.0, -24.0 - I.LIFT), (-272.0, -3.0 - I.LIFT)), "cheek_top": ((-330.0, -9.5), (-290.0, -4.5), (-235.0, -1.5)), "cheek_corner_r": 2.0,
 }
 D = DIM
+if I.LIFT:
+    D["fin_half"] = 4.0
 A0, B0, A, B = (np.array(D[k]) for k in ("A0", "B0", "A", "B"))
 PHI = D["fold_deg"]
 TOP_Z = D["neck"]["top"][2]                                       # bones against the bow body: the down stop

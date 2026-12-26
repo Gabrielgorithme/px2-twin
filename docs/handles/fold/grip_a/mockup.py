@@ -1,6 +1,7 @@
 """HANDLE-GRIP: the grip to hold, two printed halves split down the middle (y 0), each flat on its split face -> C:/PX2work/scratch/grip/mockup/*.stl
 
-Grip down, with the bow body, the links, the thumb lever at rest, the knurl. Nothing moves. What a printer can't hang in the air is filled: the pockets in the
+The raised handle, grip down, with the bow body, the links, the thumb lever at rest and the knurl, and of the bow in front: the side plates, the trigger at rest and the
+end of the cocking arm at rest, all in their real places, so the finger can be tried. Nothing moves. What a printer can't hang in the air is filled: the pockets in the
 bones, the slits between the layers, the room between the long links, and the slots where the bow's plates go. Outside as designed.
 Screws: his three M5x20 from the left; clear holes 5.3 in the left half, 4.5 in the right one, where the screw cuts its own thread.
 Run: C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/grip_a/mockup.py"""
@@ -16,10 +17,12 @@ from shapely.ops import unary_union
 
 import grip_a as A
 import grip_p as P
-from swing import load
+from swing import his_bow, load
 from grip_a import D, L, plate, tri
 
 OUT = Path("C:/PX2work/scratch/grip/mockup")
+FRONT = -186.0                                                    # the bow is cut off here, in front of the trigger
+HIS = ("SliderBody_", "MirrorSliderBody_", "Trigger" + "Left", "TriggerRight", "PlateArm")
 SKIP = ("clamp screw", "set screw", "crank pin")
 BED = 256.0
 
@@ -54,6 +57,15 @@ def half(N, s):
         k = k - (side(L.circ(c, 2.65), -1, 40) if s > 0 else side(L.circ(c, 2.25), -1, 11.2))
         if s > 0:
             k = k - side(L.circ(c, D["screw_head_d"] / 2 + 0.3), D["plate_out"], 40)
+    for m, q in his_bow()[0].items():                              # the bow in front: each part, solid down to the split
+        if not m.startswith(HIS):
+            continue
+        y0, y1 = sorted(abs(v) for v in (q.bounding_box()[1], q.bounding_box()[4]))
+        if (q.bounding_box()[1] + q.bounding_box()[4]) * s < 0:
+            continue
+        g = section(q, s * (y0 + y1) / 2).buffer(0.4).buffer(-0.4)
+        g = unary_union([shapely.geometry.Polygon(r.exterior) for r in P.geoms(g)]).intersection(box(-400, -200, FRONT, 60))
+        k = k + ((q + side(g, 0, (y0 + y1) / 2)) ^ side(box(-400, -200, FRONT, 60), 0, 60))
     # sealed bubbles inside are filled: only the outermost shell stays
     m = tri(A.big(k).simplify(0.01))
     shells = m.split(only_watertight=True)
@@ -76,7 +88,7 @@ def main():
         q = trimesh.load(f)
         q.merge_vertices(digits_vertex=5)
         nz, c, a = q.face_normals[:, 2], q.triangles_center[:, 2], q.area_faces
-        o[n] = {"file": f.as_posix(), "closed": bool(A.man(q).volume() > 0), "pieces": len(A.man(q).decompose()), "size_mm": np.ptp(q.bounds, axis=0).round(1).tolist(), "fits_the_bed": bool((np.ptp(q.bounds, axis=0) <= BED).all()),
+        o[n] = {"file": f.as_posix(), "closed": bool(A.man(q).volume() > 0), "pieces": sum(p.volume() > 0.01 for p in A.man(q).decompose()), "size_mm": np.ptp(q.bounds, axis=0).round(1).tolist(), "fits_the_bed": bool((np.ptp(q.bounds, axis=0) <= BED).all()),
                 "on_the_bed_mm2": round(float(a[(nz < -0.99) & (c < 0.01)].sum())), "hanging_steeper_than_45_deg_mm2": round(float(a[(nz < -0.75) & (c > 0.3)].sum())), "cm3": round(q.volume / 1e3, 1)}
         h = (nz < -0.75) & (c > 0.3)
         o[n]["hanging_at_height_mm2"] = {str(z): round(float(a[h & (c >= z) & (c < z + 2)].sum())) for z in range(0, 24, 2) if a[h & (c >= z) & (c < z + 2)].sum() > 5}
