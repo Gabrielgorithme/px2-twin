@@ -23,7 +23,7 @@ KINDS = {"dowels": dict(d=4.0, shift=0.0, ch=0.3, pocket=True), "d4s": dict(d=4.
          "m8": dict(d=8.0, at=-43.0, ch=0.1, pocket=False, clear=2.05), "m8c": dict(d=8.0, at=-43.0, ch=0.1, pocket=False, clear=2.05, rim=0.3)}
 # d: dowel diameter; shift: place along the limb from mid-way between screws; ch: chamfer of both mouths; pocket: the O5 pocket above;
 # clear: radius of the screws' holes; at: ONE dowel there INSTEAD of the middle screw, whose hole and counterbore are gone
-# rim: chamfer on the screw holes' edge under the heads (0.3 -> O4.7, which also clears the fillet a stock M4 head has there); meshed at 0.6 x hw
+# rim: chamfer on the screw holes' edge under the heads (0.3 -> O4.7, which also clears the fillet a stock M4 head has there); meshed at 0.6 x hw, or at case(rim=)
 R_D, R_DH, CH, POCKET, MID, RIM = 2.0, 2.01, 0.3, True, False, 0.0    # set by use()
 R_CLEAR = 2.15                                  # holder's screw holes beside dowels (O4.3, ISO 273 fine)
 SHAPE = dict(r_out=2.0, thick=1.0, front=1.0)
@@ -111,7 +111,7 @@ def order(mesh, holder_first=True):
 M.order = order                                  # M.solve looks it up by name
 
 
-def case(kind, gaps, mu, axial, rear, hw, name, light=False):
+def case(kind, gaps, mu, axial, rear, hw, name, light=False, rim=None, screw=None):
     """light: a mesh of about 23 k nodes for the first look; the slot corners and the edge behind the rear screw are then coarse too.
     kind "screws": gaps = play left at the front, middle, rear screw. Dowel kinds (KINDS): gaps = play left at the front, rear dowel (over 0.02 = that dowel absent)."""
     v = V.VARIANTS["t1r2e"]
@@ -120,7 +120,7 @@ def case(kind, gaps, mu, axial, rear, hw, name, light=False):
         M.R_HOLE = 2.05
         return v["apply"](M.case(gaps, mu, axial, rear, h=3.0, hw=hw, hb=0.9 if light else 0.26, only=True, name=name), gaps, mu), gaps
     use(kind)
-    centred = (R_CLEAR - M.R_SHANK,) * len(M.SCREWS)
+    centred = screw or (R_CLEAR - M.R_SHANK,) * len(M.SCREWS)     # screw: play left at each screw beside the dowel, instead of centred
     c = M.case(centred, mu, axial, rear, h=3.0, hw=1.8 if light else 0.9, hb=0.9 if light else 0.26, only=True, name=name)
     c["geometry"] = {"py": "docs.dryfire.holder_share.model:build", "args": {"gaps": list(centred), "dgaps": [g if g <= 0.02 else 0.01 for g in gaps], "kind": kind}}
     for i, (x, g) in enumerate(zip(DOWELS.values(), gaps)):
@@ -129,6 +129,6 @@ def case(kind, gaps, mu, axial, rear, hw, name, light=False):
         c["contacts"].append(fe.contact({"cyl": [[x, 0, 0], [0, 1, 0], R_DH], "tol": 0.004, "body": 0, "box": [[x - 5, 4.05, -0.1], [x + 5, 8.6, 5]]},
                                         {"cyl": [[x + R_DH - R_D - g, 0, 0], [0, 1, 0], R_D], "tol": 0.004, "body": 2 + 3 * len(M.SCREWS) + i, "box": [[x - 5, 3.9, -0.1], [x + 5, 8.6, 5]]}, mu, M.K))
         c["fields"].append(f"{hw}+{0.6 if light else 0.35}*Max(0,Max(Sqrt((x-({x}))^2+z^2)-{R_D + (0.1 if light else 0.5)},Max(3.4-y,y-{TOP + 0.3})))")
-    if RIM and not light:
-        c["fields"] += [f"{0.6 * hw}+0.4*Max(0,Sqrt((Sqrt((x-({x}))^2+z^2)-{R_CLEAR + RIM / 2})^2+(y-({M.SEATS[n] - RIM / 2}))^2)-0.35)" for n, x in M.SCREWS.items()]
+    if RIM and (rim or not light):
+        c["fields"] += [f"{rim or 0.6 * hw}+{0.6 if light else 0.4}*Max(0,Sqrt((Sqrt((x-({x}))^2+z^2)-{R_CLEAR + RIM / 2})^2+(y-({M.SEATS[n] - RIM / 2}))^2)-0.35)" for n, x in M.SCREWS.items()]
     return c, centred

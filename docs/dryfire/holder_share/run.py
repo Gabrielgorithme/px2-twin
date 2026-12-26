@@ -3,7 +3,7 @@
     python -m docs.dryfire.holder_share.run <load>:<kind>:<play>:<hw> ...        -> results.json
     python -m docs.dryfire.holder_share.run <case>@<folder in fe_cache>          reads a finished solve again
 load dry | shot; kind screws | dowels | d4s | d3 | d4t | m5 | m6 | m8 | m8c (model.KINDS; play of the m kinds: one number); play: hundredths of a mm left at each screw (front, middle, rear) or dowel (front, rear) when the first
-one touches, e.g. 0-2-2; hw: element size (hundredths of a mm) at the holes that carry, L after it = light mesh. Friction 0.1 (worst, assumed) everywhere.
+one touches, e.g. 0-2-2; hw: element size (hundredths of a mm) at the holes that carry, L after it = light mesh, R30 after that = 0.30 mm at the chamfers under the heads. play 0s0-5: dowel touching, then 0 left at the front screw and 0.05 at the rear one. Friction 0.1 (worst, assumed) everywhere.
 """
 from __future__ import annotations
 
@@ -65,14 +65,16 @@ def read(d, inp, mesh, kind, gaps, play):
 def main():
     for a in sys.argv[1:]:
         a, _, folder = a.partition("@")
-        load, kind, play, hw = a.split(":")
+        load, kind, play, size = a.split(":")
+        hw, _, rim = size.partition("R")
         lc = M.FT.holder_load(R.LOADS[load])
+        play, _, sp = play.partition("s")
         gaps = tuple(int(v) / 100 for v in play.split("-"))
-        c, sg = S.case(kind, gaps, 0.1, lc["axial_N"], lc["rear_N"], int(hw.rstrip("L")) / 100, "SH_" + a.replace(":", "_").replace("-", "_"), light=hw.endswith("L"))
+        c, sg = S.case(kind, gaps, 0.1, lc["axial_N"], lc["rear_N"], int(hw.rstrip("L")) / 100, "SH_" + a.replace(":", "_").replace("-", "_"), light=hw.endswith("L"), rim=int(rim) / 100 if rim else None, screw=tuple(int(v) / 100 for v in sp.split("-")) if sp else None)
         if folder:
             d, inp, mesh = M.saved(folder, c["name"])
         else:
-            d, inp, mesh = M.solve(c, 0.1, M.ALPHA, mats=[M.AL6061, M.AL7075] + [M.STEEL] * (3 * len(M.SCREWS) + (0 if kind == "screws" else len(S.DOWELS))), balls=[] if hw.endswith("L") else M.balls(1.0, 0.36), steps=(1.0,))
+            d, inp, mesh = M.solve(c, 0.1, M.ALPHA, mats=[M.AL6061, M.AL7075] + [M.STEEL] * (3 * len(M.SCREWS) + (0 if kind == "screws" else len(S.DOWELS))), balls=[dict(at=[M.SCREWS["rear"] - M.R_HOLE, M.SEATS["rear"], 0.1], r=0.2, h=int(rim) / 100)] if rim else [] if hw.endswith("L") else M.balls(1.0, 0.36), steps=(1.0,))
         r = read(d, inp, mesh, kind, sg, gaps)
         try:
             out = json.loads(open(OUT, encoding="utf-8").read())
