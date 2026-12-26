@@ -37,13 +37,13 @@
   "long_low_r": 12.5,
   "long_corner_r": 2.0,
   "key_deg": -4.0,
-  "cam_in": 11.6,
-  "cam_out": 20.5,
+  "cam_in": 12.6,
+  "cam_out": 22.0,
   "horn_back": 0.5,
   "key_h": 10.0,
-  "key_len": 7.5,
+  "key_len": 8.5,
   "wedge_deg": 4.0,
-  "key_tip": 15.0,
+  "key_tip": 16.0,
   "key_corner_r": 0.5,
   "key_step": 0.15,
   "slot_r": 3.0,
@@ -149,8 +149,8 @@
   "wood_to_lever": 1.0,
   "wood_line_r": 5.0,
   "spring_1": [
-   22.5,
-   37.5,
+   24.5,
+   39.5,
    -1.8
   ],
   "spring_2": [
@@ -204,36 +204,36 @@
    "B0": 17.94
   },
   "short_link_on_middle_to_go_mm": 0.24,
-  "key_and_pins_to_middle_least_mm": 1.63,
+  "key_and_pins_to_middle_least_mm": 1.67,
   "short_link_on_middle_mm2": 0.0,
-  "key_lift_max_mm": 6.0,
+  "key_lift_max_mm": 6.5,
   "key_lift_ends_mm": [
    0.0,
-   0.27,
-   0.61,
+   0.3,
+   0.66,
    0.0
   ],
   "to_arm_sweep_folded_mm": {
    "bone": 22.2,
    "bow_piece": 17.1,
-   "long_link": 20.5
+   "long_link": 19.0
   },
   "large_hand_folded_mm": {
-   "to_links_and_bow_piece": 1.2,
+   "to_links_and_bow_piece": 0.9,
    "to_bow": 29.4,
    "to_arm_sweep": 48.1
   },
   "large_hand_down_overlap_mm2": {
-   "long_link": 80.7
+   "long_link": 112.4
   },
   "rearmost_folded_x": -436.2,
   "areas_mm2": {
    "bone": 6521,
    "ear": 1180,
    "middle": 932,
-   "long_link": 1507,
+   "long_link": 1590,
    "short_link": 400,
-   "core": 5316,
+   "core": 5302,
    "lever": 347
   }
  }

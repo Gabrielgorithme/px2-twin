@@ -33,7 +33,7 @@ DIM = {
     # links
     "short_r": 7.0, "short_top_r": 6.7, "pocket_top_deg": 186.0, "long_top_r": 7.5, "long_low_r": 12.5, "long_corner_r": 2.0,
     # key and cam, seen from pin B: direction of the key, radii
-    "key_deg": -4.0, "cam_in": 11.6, "cam_out": 20.5, "horn_back": 0.5, "key_h": 10.0, "key_len": 7.5, "wedge_deg": 4.0, "key_tip": 15.0, "key_corner_r": 0.5, "key_step": 0.15, "slot_r": 3.0, "cam_edge_r": 0.8, "slot_edge_r": 1.0, "horn_foot_r": 3.0, "horn_tip_r": 0.8,
+    "key_deg": -4.0, "cam_in": 12.6, "cam_out": 22.0, "horn_back": 0.5, "key_h": 10.0, "key_len": 8.5, "wedge_deg": 4.0, "key_tip": 16.0, "key_corner_r": 0.5, "key_step": 0.15, "slot_r": 3.0, "cam_edge_r": 0.8, "slot_edge_r": 1.0, "horn_foot_r": 3.0, "horn_tip_r": 0.8,
     "travel": 7.0,
     # bones round the pins
     "bone_gap_bow": 0.4, "bone_corner_r": 3.5,
@@ -45,7 +45,7 @@ DIM = {
     "bone_windows_uv": ((66.0, 89.5, 6.0, 31.5), (108.5, 115.0, 5.0, 33.0)), "bone_window_r": 3.0,
     # rod and thumb lever (left side)
     "rod_at": 2.2, "rod_h": 3.0, "lever_pin_u": 52.0, "crank": 9.0, "lever_arm": 18.0, "lever_pin_d": 6.0, "crank_pin_d": 4.0, "rod_half": 3.0, "lever_y": (9.5, 13.0), "pad_y": 17.0,
-    "wood_from_B": 28.5, "wood_to_lever": 1.0, "wood_line_r": 5.0, "spring_1": (22.5, 37.5, -1.8), "spring_2": (52.6, 67.0, 2.2), "spring_d": 5.0,
+    "wood_from_B": 28.5, "wood_to_lever": 1.0, "wood_line_r": 5.0, "spring_1": (24.5, 39.5, -1.8), "spring_2": (52.6, 67.0, 2.2), "spring_d": 5.0,
     "screws_uv": ((30.0, 19.0), (56.0, 18.0), (99.0, 17.5)), "screw_d": 5.0, "screw_head_d": 8.5, "screw_head_h": 3.5,
 }
 D = DIM

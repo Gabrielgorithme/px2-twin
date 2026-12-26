@@ -124,7 +124,7 @@ def grip_case(name, s, deg, size=0.6, pin=False):
                 + [{"at": v3(c, ym), "r": 5.0, "h": 1.7} for c in (A, B)] + [{"at": v3(loc(D["key_tip"] - 1.4, hk - 1), ym), "r": 3.0, "h": size}], converge=False)
 
 
-CUT = [-324.0, -299.0, -50.0, -15.0]                               # x and z of the cut-out round the key; no load, pin or side hold of the bone and link lies in it
+CUT = [-324.0, -297.0, -50.0, -15.0]                               # x and z of the cut-out round the key; no load, pin or side hold of the bone and link lies in it
 
 
 def key_bodies():
