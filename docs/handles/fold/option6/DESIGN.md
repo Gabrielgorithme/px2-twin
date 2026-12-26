@@ -56,7 +56,7 @@ Knock 400 N at the grip end (assumed, once), limit 460 MPa for 7075, target u 0.
 
 Before, the largest was u 0.76 in the bones and 0.75 to 0.82 at the key.
 
-**Two notes on the solves.** In the two folded ones the parts turn 0.6 to 3.8 degrees as rigid bodies before the key holds them, because the model has the short link as a force and not as a part. That shifts the forces by a few percent at the lock. At 35 degrees the key carries nothing in reality, so its stress there is too high. The balance warnings in `fe.json` (bow piece, tongue) are double counting: nodes on the mirror plane also report the force of the tie they belong to. Without them, supports and loads agree within 2 N.
+**Notes on the solves.** The key was solved just before one of its inside corners got an R1.2 (0.33 mm2 of metal added, about 104 MPa there); not solved again. In the two folded ones the parts turn 0.6 to 3.8 degrees as rigid bodies before the key holds them, because the model has the short link as a force and not as a part. That shifts the forces by a few percent at the lock. At 35 degrees the key carries nothing in reality, so its stress there is too high. The balance warnings in `fe.json` (bow piece, tongue) are double counting: nodes on the mirror plane also report the force of the tie they belong to. Without them, supports and loads agree within 2 N.
 
 **Play at the grip end** (hand calc.): folded 0.2 to 0.3 mm up and down and 0.1 to 0.2 mm sideways for 0.01 to 0.02 mm of slack per pin; down, the key's wedge clamps the bones against the bow body, so none is left once it is seated.
 
@@ -70,7 +70,7 @@ Before, the largest was u 0.76 in the bones and 0.75 to 0.82 at the key.
 | Bought | dowels 8x18 (2), 8x28 (2), 6x22, 4x16; M4; M6x20 (3), M5x20 (3); 2 springs | 8x28 with an M5 thread; three aluminium spacers 10 mm; six M3 set screws more |
 | Mass of what is new, bow body left out | 406 g | 374 g |
 
-Inside corners are R1.1 or more in every metal outline that is new (`check.py`). What it still lists: the corner where the tongue meets the bow body, which only exists between the test's two outlines (the solid is full there); the ends of the short link's room, cut by the test box; and 0.3 mm2 or less in the ear and the key's rod, where the outline meets the plate or the next part.
+Inside corners are R1.1 or more in every metal outline that is new (`check.py`). What it still lists: the corner where the tongue meets the bow body, which only exists between the test's two outlines (the solid is full there); the ends of the short link's room, cut by the test box; 0.2 mm2 or less in the ear, where its outline meets the plate; and the square ends of the spring pockets in the wood.
 
 ## 6. For the CAD task: what goes, changes, stays
 From the sketch scan of 12-23 and the change logs, not from the open CAD: **read the trees back first.** Rule: old shapes are removed, never erased with a cut.

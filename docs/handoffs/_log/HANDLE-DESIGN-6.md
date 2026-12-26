@@ -26,3 +26,10 @@ Shape and support were changed separately: 1.205 to 0.485 is the shape, 0.485 to
 
 ## Worries, planned answers (1 to 11)
 1 threaded dowels and set screws; 2 same for all four pins; 3 aluminium spacers, drawn; 4 pad at 14.3 mm in a thumb hollow, drawn; 5 red paint; 6 cam 27 mm across, R2.0 on the hand's side, drawn; 7 grease rule; 8 seat filed at assembly; 9 one central tongue, long links cut as a pair; 10 glue on the crank pin, threadlocker; 11 flexible epoxy, cheeks too.
+
+# Session 4 (2026-12-26)
+- The solids of session 3 passed `check.py` with the back of the middle wood missing: the check looks for overlaps, not for missing material. The cut `box(-420, -200, -303, 60)` in `links.core()` was meant for the lock's room and now ends at z -60. Look at the page from behind after any change of `core()`.
+- Where the balance warnings come from: bow cases, the residual minus the overlap of FIX0 and FIX3 is always 5.35 % of FIX1 (the middle screw's tie). FIX1 + FIX2 + FIX3 equal the load within 2 N in all five. Tongue: FIX0 + FIX1 + FIX7 + FIX8 equal it.
+- Folded solves: rigid turn 0.6 to 3.8 degrees, elastic part 0.26 mm at most. The short link is a force there, so nothing stops the turn before the key does.
+- `check.corners`: the 2.03 mm2 "tongue" item is a hole between two test outlines; the solid is full at (-312, 0, -20). The key's rod had a real sharp corner at (-300, -32.5), now R1.2 with 0.33 mm2 of metal added.
+- Page test: `scratch/logs6/view.py` (Playwright on the installed Chrome): before / new, wood switch, sizes and fold all change; the only browser error is the missing tab icon (favicon.ico).
