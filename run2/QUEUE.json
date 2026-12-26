@@ -2663,6 +2663,48 @@
    "test_budget_min": 5
   },
   {
+   "id": "GUIDE-HOLD",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "DRYFIRE-HITS"
+   ],
+   "dep_reason": {
+    "DRYFIRE-HITS": "its loads and model"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The bolt guide stays in the bow in a dry fire",
+   "spec": "run2/specs/GUIDE-HOLD.md",
+   "acceptance": [
+    "One recommended hold-down with u at the 9-in-10 load, the guide kept in the bow at the worst load, one picture and the question for Gabriel."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 5
+  },
+  {
+   "id": "MID-WEB",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "DRYFIRE-HITS"
+   ],
+   "dep_reason": {
+    "DRYFIRE-HITS": "its loads"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The inner plate's thin web beside the carriage's notch holds a dry fire",
+   "spec": "run2/specs/MID-WEB.md",
+   "acceptance": [
+    "One shape with u <= 0.85 at the 9-in-10 dry-fire load, or the size of the mark said plainly; exact dimensions for the CAD task."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 5
+  },
+  {
    "id": "HOLDER-CAD",
    "tier": 2,
    "mode": "auto",
