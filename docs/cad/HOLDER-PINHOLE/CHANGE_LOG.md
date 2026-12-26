@@ -44,6 +44,10 @@ The corrected riser sketch and the assemblies after it were not rehearsed on cop
 - Clearances in PX2 (Preload), same on both sides: pin to limbs **1.60 mm** (was 2.60), pin to rear screw **1.58** (was 4.08), to front screw 4.53; limit to park 0.5.
   Holder to front holder 30.4345 and to top handle 10.93 / 11.02, as before.
 - Volume: holder 12957.9 -> 12874.4 mm3 (34.99 -> 34.76 g), riser master 34227.8 -> 34015.7 mm3.
-- **Not done:** `flat_mill_check` after the edit; `inventory_diff`; clearances in Load; the full `cad_sync` read.
+- Checked on 2026-12-26 evening, files unchanged (same hashes), nothing saved:
+  - `inventory_diff` against the backup: holder `Fillet3` R2 -> R1 (one R2 face fewer) and the R4 hole face gone (now R5); riser master the R4 hole face gone (now R5). All intended, nothing else.
+  - `flat_mill_check`: same number of FAILs before and after in the best set-up (holder 6, riser master 9), all there before; the only new entry read is the Ø10 hole in place of the Ø8.
+  - Clearances in **Load**: 0 rebuild errors, the same as in Preload on both sides (pin to limbs 1.60, to rear screw 1.58, to front screw 4.53, holder to front holder 30.4345, to top handle 10.93 / 11.02 mm).
+- **Not done:** the full `cad_sync` read. The holder's metal is an open question, and a new metal changes the mass the read records.
 
 `RearLimbHolder_new.step`: export of a copy with the same dimensions and the same volume as the saved part (12874.436 mm3), the shape solved. Old against new: `old_new.png`.
