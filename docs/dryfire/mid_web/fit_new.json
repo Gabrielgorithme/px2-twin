@@ -1,0 +1,20 @@
+{
+ "label": "simulated, one plate, still loads",
+ "turning_spring_Nm_per_rad": 234.47,
+ "web_over_strip_stiffness": 0.2511,
+ "miss": 0.0417,
+ "front_force_N_moment_Nm": {
+  "front": [
+   84.0195,
+   1.1256
+  ],
+  "middle": [
+   35.5181,
+   0.9853
+  ],
+  "rear": [
+   1.5223,
+   0.0553
+  ]
+ }
+}
