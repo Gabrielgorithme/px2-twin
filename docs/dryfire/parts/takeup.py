@@ -5,6 +5,7 @@ Two ways a dry fire can end at any knob place:
   slides: friction gives way, the shoulder runs to the slot's front end and stops there            -> front, front_fine
   holds:  the clamp keeps the knob where it was (friction 0.35 so that it does; clamp as torqued)  -> rear_holds, mid_holds
     python -m docs.dryfire.parts.takeup solve <case> ...      -> takeup.json
+    python -m docs.dryfire.parts.takeup readin <case> ...     -> takeup.json                  finished on Winder after its script had stopped
     python -m docs.dryfire.parts.takeup places                -> takeup.json "places"        the arm alone at the slot's ends and between
     python -m docs.dryfire.parts.takeup sub <case|place/+9> -> takeup.json "sub"         the three far spots, meshed finer"""
 from __future__ import annotations
@@ -203,6 +204,60 @@ def solve(names):
         print("   ", p["screw_sections"][-1], flush=True)
 
 
+
+def deck_mesh(inp):
+    """The mesh a deck was solved with, read from the deck (gmsh numbers its nodes differently from one process to the next)."""
+    from tools.fe.mesh import finish
+    nodes, tets, body, at = [], [], [], None
+    for ln in inp.read_text().splitlines():
+        if ln.startswith("*"):
+            at = "N" if ln.startswith("*NODE,") else int(ln.split("ELSET=B")[1]) if ln.startswith("*ELEMENT,") else None
+        elif at == "N":
+            nodes.append(ln.split(",")[1:])
+        elif at is not None:
+            v = [int(q) for q in ln.split(",")]
+            tets.append(v)
+            body.append(at)
+    tets, body = np.array(tets), np.array(body)
+    o = np.argsort(tets[:, 0])
+    return finish(np.array(nodes, float), (tets[o, 1:] - 1).astype(np.int32), body[o])
+
+
+def readin(names):
+    """A solve that Winder finished after its waiting script had stopped: post-process its files, never solve again.
+    The mesh is the solved deck's own; loads, contacts and supports are written again from this case and must equal the solved deck byte for byte."""
+    import re
+    import shutil
+
+    from tools import fe
+    from tools.fe import api, ccx
+    for n in names:
+        d = DS.CACHE / fe.case_key(case(n))
+        tag, kept = "MTU_" + n, G.REPO / "scratch/mt/readin" / n
+        if (d / "result.json").exists() or not (d / f"{tag}.frd").exists():
+            print(n, "nothing to read in: result there already, or Winder not done", d, flush=True)
+            continue
+        if not kept.exists():
+            shutil.copytree(d, kept)
+        log = (kept / f"{tag}.log").read_text(errors="replace")
+        if "Job finished" not in log or "*ERROR" in log or "too many cutbacks" in log:
+            raise ccx.FEError("the solve did not finish; log: " + str(kept / f"{tag}.log"))
+
+        def finished(inp, where="winder", timeout_s=0.0, hint=None):
+            if inp.read_bytes() != (kept / inp.name).read_bytes():
+                raise ccx.FEError("the deck written now is not the solved one")
+            for q in kept.glob(tag + ".*"):
+                shutil.copy(q, d / q.name)
+            m = re.search(r"Total CalculiX Time: *([0-9.]+)", log)
+            return dict(secs=float(m.group(1)) if m else 0.0, mem_GB=0.0, where="winder")
+        old = ccx.run_ccx, api.build_mesh
+        ccx.run_ccx, api.build_mesh = finished, lambda c, h, balls, *a, **k: (deck_mesh(kept / f"{tag}.inp"), h)
+        try:
+            solve([n])
+        finally:
+            ccx.run_ccx, api.build_mesh = old
+
+
 def tips(names):
     """What the arm's end solves say where it matters: faces under the knob's foot, slot's front round, the piece and the screw."""
     for n in names:
@@ -275,4 +330,4 @@ def sub(names):
 
 
 if __name__ == "__main__":
-    {"solve": lambda a: solve(a), "places": lambda a: places(), "sub": lambda a: sub(a), "tips": lambda a: tips(a)}[sys.argv[1]](sys.argv[2:])
+    {"solve": lambda a: solve(a), "readin": lambda a: readin(a), "places": lambda a: places(), "sub": lambda a: sub(a), "tips": lambda a: tips(a)}[sys.argv[1]](sys.argv[2:])
