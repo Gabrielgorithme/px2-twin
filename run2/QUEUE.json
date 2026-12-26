@@ -2727,6 +2727,28 @@
    "audit": "full"
   },
   {
+   "id": "PLATE-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "MID-WEB"
+   ],
+   "dep_reason": {
+    "MID-WEB": "the shape it draws"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The inner plates' rounded notch in his CAD, with the bolt guide's screws if he said yes",
+   "spec": "run2/specs/PLATE-CAD.md",
+   "acceptance": [
+    "Saved with a clean rebuild; at least 0.2 mm to the carriage over its whole travel; old against new picture."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-MOUNT",
    "tier": 2,
    "mode": "auto",
@@ -2736,10 +2758,10 @@
     "CAD-RESYNC-LAST",
     "EFFORT-EYE-AXLE",
     "FIELDS-TODAY",
-    "HOLDER-CAD", "MOUNT-TAKEUP"
+    "PLATE-CAD", "HOLDER-CAD", "MOUNT-TAKEUP"
    ],
    "dep_reason": {
-    "HOLDER-CAD": "one read-in for both edits", "MOUNT-TAKEUP": "it saves the mount again; one read-in after it",
+    "PLATE-CAD": "one read-in for all these edits", "HOLDER-CAD": "one read-in for both edits", "MOUNT-TAKEUP": "it saves the mount again; one read-in after it",
     "FIELDS-TODAY": "it edits the same marks in test_field_shape",
     "EFFORT-EYE-AXLE": "it edits the same Effort rows",
     "DRYFIRE-PARTS-CAD": "the parts it reads",
