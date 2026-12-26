@@ -3,7 +3,7 @@ t0=time.time()
 for t in ("IgliCoating", "MirrorSliderBody_MidPlateV2", "SliderBody_MidPlateV2", "SliderBody_SlotMaster", "BoltGuide"):
     if any(x.split(".")[0] == t for x in [y.GetTitle() for y in docs()]): swApp.CloseDoc(t)
 g = dict(globals())
-exec(compile(open("C:/PX2work/wt2/w3/docs/cad/PLATE-CAD/edit.py", encoding="utf-8").read(), "edit.py", "exec"), g)
+exec(compile(open("C:/PX2work/wt2/w1/docs/cad/PLATE-CAD/edit.py", encoding="utf-8").read(), "edit.py", "exec"), g)
 P="C:/PX2work/sw_jobs/PLATE-CAD/x1/Components/"
 with quiet():
     for n,f in (("BoltGuide","guide"),("SliderBody_MidPlateV2","pockets")):

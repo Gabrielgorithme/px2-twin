@@ -1,4 +1,4 @@
-SRC = "C:/PX2work/wt2/w3/docs/cad/PLATE-CAD/edit.py"
+SRC = "C:/PX2work/wt2/w1/docs/cad/PLATE-CAD/edit.py"
 PARTS = "C:/PX2work/sw_jobs/PLATE-CAD/x1"
 for t in ("PX2", "IgliCoating", "MirrorSliderBody_MidPlateV2", "SliderBody_MidPlateV2", "SliderBody_SlotMaster", "BoltGuide"):
     q = [x.GetTitle() for x in docs()]
