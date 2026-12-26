@@ -57,8 +57,9 @@ def px2_state(d):
                 st["dims"][m.FullName] = round(m.SystemValue * scale, 6)
             dd = f.GetNextDisplayDimension(dd)
     st["errors"] = sorted([str(e["fonction"]), int(e["code"]), bool(e["avertissement"])] for e in whats_wrong(d))
-    m = mass(d)
-    st.update({k: m[k] for k in ("volume_mm3", "mass_g", "com_mm", "material")}, box_mm=px2_box(d))
+    solid = d.GetType() == 2 or bool(bodies(d))
+    m = mass(d) if solid else {"volume_mm3": 0.0, "mass_g": 0.0, "com_mm": [0.0] * 3, "material": None}  # sketches only
+    st.update({k: m[k] for k in ("volume_mm3", "mass_g", "com_mm", "material")}, box_mm=px2_box(d) if solid else [0.0] * 6)
     if d.GetType() == 2:
         st["mates"] = sorted([x["name"], str(x["type"]), x["suppressed"], (x["error"] or {}).get("code", 0)] for x in mates(d))
         st["positions"] = {k: [round(v, 8) for v in p[:9]] + [round(v * 1e3, 6) for v in p[9:12]]
@@ -189,7 +190,12 @@ def px2_run(spec):
             opened_docs = None
             close_all()
             for r in out["saved"]:      # what is on the disk now, not what was in memory
-                back = px2_state(open_doc(path[r], readonly=True))
+                d = open_doc(path[r], readonly=True)
+                back = px2_state(d)
+                if d.GetType() != 2 and back["errors"] and back["errors"] == before[r]["errors"]:
+                    # a warning his file also shows on opening (12-26: equations "not evaluated yet"): it has to go with a rebuild
+                    d.EditRebuild3()
+                    back["errors"] = px2_state(d)["errors"]
                 why += [f"{r}: saved file differs from the edit: {x}" for x in px2_compare(after[r], back)]
     except Exception as e:  # noqa: BLE001 - reported, and everything is closed below
         why.append(f"{type(e).__name__}: {e}")
