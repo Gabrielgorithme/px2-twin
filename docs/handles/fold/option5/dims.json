@@ -45,9 +45,13 @@
   "wedge_deg": 4.0,
   "key_tip": 15.0,
   "key_corner_r": 0.5,
+  "key_crown": [
+   3.0,
+   60.0
+  ],
   "key_step": 0.15,
   "slot_r": 3.0,
-  "cam_edge_r": 0.8,
+  "cam_edge_r": 1.5,
   "slot_edge_r": 1.0,
   "horn_foot_r": 3.0,
   "horn_tip_r": 0.8,
@@ -209,7 +213,7 @@
   "key_lift_max_mm": 6.0,
   "key_lift_ends_mm": [
    0.0,
-   0.28,
+   0.27,
    0.61,
    0.0
   ],

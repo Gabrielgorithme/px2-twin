@@ -112,8 +112,9 @@ def grip_case(name, s, deg, size=0.6, pin=False):
     flat = lambda y, body, *cs: [fe.plane("y", y, **fe.box([c[0] - k, y - 0.1, c[1] - k], [c[0] + k, y + 0.1, c[1] + k]), body=body) for c, k in cs]
     ux = v3(L.U)
     away = lambda c, to, d: np.asarray(c) + L.unit(np.asarray(to) - c) * d
+    # the side holds stay clear of the bore: a node in both would be held round the bore as well
     fix = [fe.fix(hole(b0, P8, 1, (yl + yo) / 2), "x", cyl=[v3(b0), [0, 1, 0]]),
-           fe.fix(flat(yo, 1, (away(b0, B, -5.6), 2.2), (away(b0, B, 6.5), 2.2), (away(B, b0, 8.0), 2.6)), "y"),
+           fe.fix(flat(yo, 1, (away(b0, B, 8.5), 2.2), (away(b0, B, 15.0), 2.6), (away(B, b0, 8.0), 2.6)), "y"),
            fe.fix(fe.plane("y", 0.0, body=2), "y"),
            fe.fix(flat(yi, 0, (h1, 5.5), (h2, 5.5), (away(B, A, -7.5), 2.2)), "y"),
            fe.fix({**near(loc(D["key_tip"] + D["key_len"], 0), 4.6, -0.1, 3.0, 2), "normal": ux}, "x", rect=[ux, [0.0, 1.0, 0.0]]),
@@ -143,7 +144,7 @@ def key_case(name, whole, size):
     fix = [fe.fix_field([side(0, x0), side(0, x1), low(0)], whole), fe.fix_field([side(1, x0), low(1)], whole)]
     fix += [f for f in g["fix"] if isinstance(f["on"], dict) and f["on"].get("body") == 2]
     tip = [{"at": v3(loc(D["key_tip"] + 0.6, t), 10.6), "r": 1.6, "h": size} for t in (-D["key_h"] / 2,)]
-    return {**{k: v for k, v in g.items() if k not in ("ties",)}, "geometry": step("grip_key", key_bodies, 3), "ties": [], "loads": [], "fix": fix, "h": 2.2, "refine": tip + [{**q, "h": 0.8} for q in g["refine"][:4]]}
+    return {**{k: v for k, v in g.items() if k not in ("ties",)}, "geometry": step(name.replace("o5_key_part", "grip_key"), key_bodies, 3), "ties": [], "loads": [], "fix": fix, "h": 2.2, "refine": tip + [{**q, "h": 0.8} for q in g["refine"][:4]]}
 
 
 def bow_bodies():
@@ -204,7 +205,7 @@ def bow_case(name, key, top_tension, size=0.8, screws=False):
         o = M.face_pt(I.M6_Z, O2.D_["base_t_screws"] - 4.0)
         seat = {**fe.box([o[0] - 6, y - 5.6, o[1] - 6], [o[0] + 6, y + 5.6, o[1] + 6], centroid=True), "normal": n3, "body": 0}
         if screws:
-            ties.append(fe.tie(seat, fe.plane("z", 64.0, body=j + 1), "xyz"))
+            ties.append(fe.tie(seat, fe.plane("z", 64.0, body=j + 1), "xyz" if y else "xz"))      # y of the middle one is held by the mirror plane
             fix.append(fe.fix(fe.plane("z", 60.0, body=j + 1), "xyz"))
         else:
             fix.append(fe.fix(seat, "xyz"))

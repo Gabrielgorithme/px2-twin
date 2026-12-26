@@ -9,8 +9,8 @@
   "pin A": 7.1,
   "pin B": 11.0,
   "short link": 6.5,
-  "long link left": 19.7,
-  "long link right": 19.8,
+  "long link left": 19.6,
+  "long link right": 19.6,
   "bone left": 74.3,
   "bone right": 75.1,
   "core": 28.8,
@@ -157,7 +157,7 @@
    "pin A / short link": [
     0.88,
     0.996,
-    4.58
+    4.33
    ]
   },
   "cutter_r1_1_misses_mm2": {
@@ -271,25 +271,25 @@
  "band": {
   "folded": {
    "slips_mm_short_of_home": [
-    1.0,
-    2.25
+    1.25,
+    2.5
    ],
    "key_still_out_mm": [
-    4.6,
-    5.31
+    4.73,
+    5.35
    ],
-   "holds_the_full_pull_to_mm": 0.75
+   "holds_the_full_pull_to_mm": 1.0
   },
   "down": {
    "slips_mm_short_of_home": [
-    2.75,
-    6.0
+    3.25,
+    6.5
    ],
    "key_still_out_mm": [
-    4.06,
-    5.06
+    4.11,
+    5.07
    ],
-   "holds_the_full_pull_to_mm": 2.5
+   "holds_the_full_pull_to_mm": 3.0
   }
  }
 }
