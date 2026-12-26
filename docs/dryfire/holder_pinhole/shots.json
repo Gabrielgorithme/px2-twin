@@ -1,0 +1,82 @@
+{
+ "dry:2600:p10:100LR30:mu50": {
+  "metal between pin hole and rear thread, worst MPa": 105.23563462860713
+ },
+ "dry:2600:p8x14:100LR30:mu50": {
+  "metal between pin hole and rear thread, worst MPa": 104.48140641672613
+ },
+ "dry:4300:p10:100LR30:mu50": {
+  "metal between pin hole and rear thread, worst MPa": 153.38310153729972
+ },
+ "dry:2600:p10:60LR20:mu50": {
+  "metal between pin hole and rear thread, worst MPa": 105.03245883815107
+ },
+ "dry:4300:p8:100LR30:mu50": {
+  "metal between pin hole and rear thread, worst MPa": 171.13830082922
+ },
+ "dry:4300:p10:60LR20:mu50": {
+  "metal between pin hole and rear thread, worst MPa": 153.56736882337307
+ },
+ "shot:4300:p10:100LR30:mu50": {
+  "metal between pin hole and rear thread, worst MPa": 148.40025387895435,
+  "holder": {
+   "u": 0.8175427855266943,
+   "at": [
+    -33.65,
+    4.5,
+    0.0
+   ],
+   "amplitude": 36.21098646092992,
+   "mean": 204.60829692202125,
+   "max_over_0_to_max": 0.8734537688761049
+  },
+  "riser": {
+   "u": 0.3297630962278255,
+   "at": [
+    -56.79,
+    4.0,
+    1.35
+   ],
+   "amplitude": 26.928326976223257,
+   "mean": 117.08256126877785,
+   "max_over_0_to_max": 0.4390540055590365
+  }
+ },
+ "dry:4300:p10s15:100LR30:mu50": {
+  "metal between pin hole and rear thread, worst MPa": 158.91073124409158
+ },
+ "dry:4300:p10s10:100LR30:mu50": {
+  "metal between pin hole and rear thread, worst MPa": 169.7093339886086
+ },
+ "shot:2600:p10:100LR30:mu50": {
+  "metal between pin hole and rear thread, worst MPa": 103.4926380089439,
+  "holder": {
+   "u": 0.8289310662606048,
+   "at": [
+    -58.25,
+    8.5,
+    0.0
+   ],
+   "amplitude": 100.44496261070678,
+   "mean": 121.52012035362226,
+   "max_over_0_to_max": 0.8407641818645489
+  },
+  "riser": {
+   "u": 0.3676486946021732,
+   "at": [
+    -37.98,
+    3.94,
+    0.49
+   ],
+   "amplitude": 34.10558499944217,
+   "mean": 121.83520914987989,
+   "max_over_0_to_max": 0.4602319023062007
+  }
+ },
+ "dry:2600:p10s15:100LR30:mu50": {
+  "metal between pin hole and rear thread, worst MPa": 110.50627588266016
+ },
+ "dry:4300:p10s15:60LR20:mu50": {
+  "metal between pin hole and rear thread, worst MPa": 133.84690494516786
+ }
+}
