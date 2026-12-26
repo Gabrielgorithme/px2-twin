@@ -70,7 +70,7 @@ Supports: the knob gives 0.055 / 0.160 mm at 1349 / 3245 N in the contact FE (`d
 | Older damping law 0.025 / 0.05 / 0.10 | 4902 / 4670 / 4456 |
 | Low corner: EA 272, loss 0.1 / high corner: EA 340, loss 0.02 | 4623 / 5348 |
 
-Peaks, cam t5: string 2490 N at the nock (6.59 ms) and 2630 N at the cam (7.10 ms), cable 5048 N (6.83 ms), axle 4746 N (6.86 ms), limb end 3923 N (6.93 ms). When the cable peaks: string 0-350 N, axle about 4200 N, limb end about 3620 N, nock 13 mm in front of its rest line.
+Peaks of the first swing (these runs stop at 8 ms; the string's later swings pull up to 3100 N, `docs/dryfire/swing/README.md`), cam t5: string 2490 N at the nock (6.59 ms) and 2630 N at the cam (7.10 ms), cable 5048 N (6.83 ms), axle 4746 N (6.86 ms), limb end 3923 N (6.93 ms). When the cable peaks: string 0-350 N, axle about 4200 N, limb end about 3620 N, nock 13 mm in front of its rest line.
 
 ## 5. Published forces
 No measured dry fire and no measured compound cable force found. Normal shots of simple bows only, in Kooi's thesis, section 4.8: Taylor's tests, highest string force "usually about twice the maximum static force"; Kooi's computed H bow 2.2x the braced force and 3.7x the bow weight. Ours: cable 2.1-2.4x and string 2.8-2.9x their highest static force in a normal shot, so the shot is of the published order. The dry fire is about 8x for the cable (5050 / 606 N) and 12x for the string (2490 / 211 N): nothing published backs or contradicts it.

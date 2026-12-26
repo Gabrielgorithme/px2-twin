@@ -1,0 +1,146 @@
+{
+ "label": "assumed strengths, sourced curves, simulated loads",
+ "cable": {
+  "low 4740 N, EA 272": {
+   "highest pull N": 4779,
+   "dry fires to a break, by real strength N": {
+    "4777": 0.0,
+    "5050": 1.58,
+    "5500": 4.87,
+    "5940": 12.3,
+    "6500": 32.5,
+    "7200": 86.3,
+    "8000": 206.0
+   }
+  },
+  "likely 5050 N": {
+   "highest pull N": 5042,
+   "dry fires to a break, by real strength N": {
+    "4777": 0.0,
+    "5050": 0.792,
+    "5500": 2.69,
+    "5940": 7.36,
+    "6500": 21.4,
+    "7200": 62.8,
+    "8000": 164.0
+   }
+  },
+  "high 5350 N": {
+   "highest pull N": 5367,
+   "dry fires to a break, by real strength N": {
+    "4777": 0.0,
+    "5050": 0.0,
+    "5500": 0.936,
+    "5940": 2.67,
+    "6500": 8.1,
+    "7200": 24.9,
+    "8000": 68.9
+   }
+  },
+  "normal shot": {
+   "highest pull N": 1442,
+   "shots to a break, by real strength N, line": {
+    "4777": 2740.0,
+    "7200": 7090.0
+   },
+   "shots to a break, by real strength N, power": {
+    "4777": 3970.0,
+    "7200": 24200.0
+   },
+   "share of the line's damage from pulls nobody measured": {
+    "4777": 0.91,
+    "7200": 1.0
+   }
+  }
+ },
+ "string": {
+  "low 4740 N, EA 272": {
+   "highest pull N": 3204,
+   "dry fires to a break, by real strength N": {
+    "3091": 0.0,
+    "3500": 1.19,
+    "4000": 5.74,
+    "4660": 25.5
+   }
+  },
+  "likely 5050 N": {
+   "highest pull N": 3127,
+   "dry fires to a break, by real strength N": {
+    "3091": 0.0,
+    "3500": 1.34,
+    "4000": 5.87,
+    "4660": 24.1
+   }
+  },
+  "high 5350 N": {
+   "highest pull N": 3982,
+   "dry fires to a break, by real strength N": {
+    "3091": 0.0,
+    "3500": 0.0,
+    "4000": 0.333,
+    "4660": 2.31
+   }
+  },
+  "likely 5050 N, first swing only": {
+   "highest pull N": 2627,
+   "dry fires to a break, by real strength N": {
+    "3091": 3.07,
+    "3500": 12.4,
+    "4000": 45.3,
+    "4660": 160.0
+   }
+  },
+  "normal shot": {
+   "highest pull N": 806,
+   "shots to a break, by real strength N, line": {
+    "3091": 2500.0,
+    "4660": 5250.0
+   },
+   "shots to a break, by real strength N, power": {
+    "3091": 5140.0,
+    "4660": 31400.0
+   },
+   "share of the line's damage from pulls nobody measured": {
+    "3091": 1.0,
+    "4660": 1.0
+   }
+  }
+ },
+ "axle": {
+  "low": {
+   "stress_MPa": 1860.0,
+   "slope": 5.86,
+   "dry_fires": 167.0
+  },
+  "likely": {
+   "stress_MPa": 1780.0,
+   "slope": 7.16,
+   "dry_fires": 1050.0
+  },
+  "high": {
+   "stress_MPa": 1700.0,
+   "slope": 7.16,
+   "dry_fires": 1460.0
+  },
+  "limb gives no help": {
+   "stress_MPa": 2250.0,
+   "slope": 7.16,
+   "dry_fires": 197.0
+  }
+ },
+ "screws": {
+  "shoulder screw M8, thread core 396 MPa": {
+   "amplitude_at_2e6": 54.2,
+   "dry_fires": 7680.0
+  },
+  "mount screws M4, 0.68 of yield 1080 in shear with twist, taken as tension": {
+   "amplitude_at_2e6": 70.1,
+   "dry_fires": 2610.0
+  }
+ },
+ "bearing": {
+  "load_over_static_rating": 2.44,
+  "dent_um_one_fire": 2.17,
+  "note": "dent rule assumed; cracking of the needles or cup: no data"
+ }
+}

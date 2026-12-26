@@ -1,0 +1,178 @@
+{
+ "both springs 17/25 N": {
+  "folded": {
+   "closing_Nm": [
+    0.95,
+    0.81,
+    0.6
+   ],
+   "band_mm": [
+    1.0,
+    2.25
+   ]
+  },
+  "down": {
+   "closing_Nm": [
+    0.4,
+    0.34,
+    0.26
+   ],
+   "band_mm": [
+    3.0,
+    6.0
+   ]
+  }
+ },
+ "one spring gone": {
+  "folded": {
+   "closing_Nm": [
+    0.64,
+    0.55,
+    0.41
+   ],
+   "band_mm": [
+    1.0,
+    1.75
+   ]
+  },
+  "down": {
+   "closing_Nm": [
+    0.23,
+    0.2,
+    0.15
+   ],
+   "band_mm": [
+    3.0,
+    5.25
+   ]
+  }
+ },
+ "springs half as strong again": {
+  "folded": {
+   "closing_Nm": [
+    0.99,
+    0.84,
+    0.58
+   ],
+   "band_mm": [
+    1.0,
+    2.75
+   ]
+  },
+  "down": {
+   "closing_Nm": [
+    0.54,
+    0.46,
+    0.35
+   ],
+   "band_mm": [
+    3.0,
+    6.5
+   ]
+  }
+ },
+ "pin_covered_by_long_links": {
+  "way": [
+   0.0,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   1.0
+  ],
+  "A0": [
+   1.0,
+   0.84,
+   0.37,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "A": [
+   0.41,
+   0.77,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.63,
+   0.21,
+   0.02,
+   0.02
+  ]
+ },
+ "folded_flank_mm_per_0.03_mm": {
+  "A0-A": 0.035,
+  "B0-B": -0.036,
+  "A-B": -0.014,
+  "A0 x": 0.015,
+  "A0 z": -0.035,
+  "B0 x": -0.015,
+  "B0 z": 0.035,
+  "seat": 0.051,
+  "root_of_squares": 0.091
+ },
+ "flank_error_mm_to_key_sink_mm": {
+  "0.0": 0.0,
+  "0.033": 0.45,
+  "0.066": 0.85,
+  "0.099": 1.2,
+  "0.133": 1.4,
+  "0.166": 1.55,
+  "0.199": 1.65,
+  "0.232": 1.7,
+  "0.265": 1.8,
+  "0.298": 1.85
+ },
+ "pad": {
+  "mm_from_home_at_key_mm_out": {
+   "4.68": 9.0,
+   "5.03": 9.7,
+   "5.52": 10.7,
+   "5.77": 11.1,
+   "7.0": 13.4
+  },
+  "proud_of_the_grip_mm": 2.2,
+  "proud_of_the_long_link_mm": 2.6
+ },
+ "clamp_screw_centre_to_moving_parts_mm": [
+  25.3,
+  50.3,
+  89.2
+ ],
+ "gap_between_bones_mm": 8.4,
+ "core_mm": 8.3,
+ "cam_in_large_hand": {
+  "area_mm2": 112.4,
+  "deepest_mm": 8.4
+ },
+ "core_swelling_mm": {
+  "across the rings": 0.09,
+  "along the rings": 0.18
+ },
+ "key_wear": {
+  "slides_m": 547,
+  "mm_off_the_tip": {
+   "greased, k 1e-5": 0.004,
+   "dry, k 1e-3": 0.391
+  }
+ },
+ "drop_1_m_kN": [
+  2.3,
+  4.4
+ ],
+ "shot_on_key_N": 8.6,
+ "kick_on_handle_N": 248,
+ "pin_hole_pressure_cocking_MPa": 15.0
+}

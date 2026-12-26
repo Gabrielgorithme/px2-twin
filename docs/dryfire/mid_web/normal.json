@@ -1,0 +1,45 @@
+{
+ "label": "simulated, one density, still loads, elastic; MPa in the web",
+ "cases": {
+  "today_cock": {
+   "fe_key": "c1624b36bef413fe",
+   "nodes": 195068,
+   "web_MPa": 100.9,
+   "at": [
+    2.17,
+    6.2,
+    10.75
+   ]
+  },
+  "today_fold": {
+   "fe_key": "0cf5cab4a4577284",
+   "nodes": 195068,
+   "web_MPa": 391.9,
+   "at": [
+    2.29,
+    6.2,
+    10.79
+   ]
+  },
+  "new_cock": {
+   "fe_key": "0f7bd51d4d80433a",
+   "nodes": 196538,
+   "web_MPa": 72.4,
+   "at": [
+    -11.1,
+    6.15,
+    18.72
+   ]
+  },
+  "new_fold": {
+   "fe_key": "c5b627d35bb0c82a",
+   "nodes": 196538,
+   "web_MPa": 289.9,
+   "at": [
+    -3.79,
+    6.7,
+    19.02
+   ]
+  }
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "label": "swing: simulated, two densities; residual stress: one density",
+ "string post neck": {
+  "fine": {
+   "at_part": [
+    12.6,
+    11.06,
+    2.02
+   ],
+   "elastic_vm_MPa": 755.7,
+   "signed": {
+    "worst_curve": 345.0,
+    "middle": 472.0,
+    "best_curve": 1560.0,
+    "worst_curve_safe": 59.2
+   },
+   "plane": {
+    "worst_curve": 2810.0,
+    "middle": 9800.0,
+    "best_curve": 50800.0,
+    "worst_curve_safe": 481.0
+   }
+  },
+  "mid": {
+   "at_part": [
+    13.22,
+    10.98,
+    2.1
+   ],
+   "elastic_vm_MPa": 756.8,
+   "signed": {
+    "worst_curve": 393.0,
+    "middle": 573.0,
+    "best_curve": 1720.0,
+    "worst_curve_safe": 67.4
+   },
+   "plane": {
+    "worst_curve": 2170.0,
+    "middle": 8100.0,
+    "best_curve": 28500.0,
+    "worst_curve_safe": 372.0
+   }
+  }
+ },
+ "highest tension, string peak": {
+  "fine": {
+   "at_part": [
+    12.67,
+    11.06,
+    1.96
+   ],
+   "elastic_vm_MPa": 754.3,
+   "signed": {
+    "worst_curve": 352.0,
+    "middle": 489.0,
+    "best_curve": 1600.0,
+    "worst_curve_safe": 60.3
+   },
+   "plane": {
+    "worst_curve": 2910.0,
+    "middle": 10300.0,
+    "best_curve": 55800.0,
+    "worst_curve_safe": 499.0
+   }
+  },
+  "mid": {
+   "at_part": [
+    13.22,
+    10.98,
+    2.1
+   ],
+   "elastic_vm_MPa": 756.8,
+   "signed": {
+    "worst_curve": 393.0,
+    "middle": 573.0,
+    "best_curve": 1720.0,
+    "worst_curve_safe": 67.4
+   },
+   "plane": {
+    "worst_curve": 2170.0,
+    "middle": 8100.0,
+    "best_curve": 28500.0,
+    "worst_curve_safe": 372.0
+   }
+  }
+ },
+ "hub foot, by the cable groove": {
+  "fine": {
+   "at_part": [
+    -1.42,
+    11.83,
+    -0.72
+   ],
+   "elastic_vm_MPa": 597.7,
+   "signed": {
+    "worst_curve": 2460.0,
+    "middle": 5390.0,
+    "best_curve": 11300.0,
+    "worst_curve_safe": 422.0
+   },
+   "plane": {
+    "worst_curve": 33600.0,
+    "middle": 322000.0,
+    "best_curve": 37100000.0,
+    "worst_curve_safe": 5760.0
+   }
+  },
+  "mid": {
+   "at_part": [
+    -1.38,
+    11.9,
+    -0.69
+   ],
+   "elastic_vm_MPa": 599.0,
+   "signed": {
+    "worst_curve": 2430.0,
+    "middle": 5300.0,
+    "best_curve": 11100.0,
+    "worst_curve_safe": 416.0
+   },
+   "plane": {
+    "worst_curve": 33200.0,
+    "middle": 311000.0,
+    "best_curve": 34400000.0,
+    "worst_curve_safe": 5690.0
+   }
+  }
+ },
+ "cable post foot": {
+  "fine": {
+   "at_part": [
+    -7.77,
+    12.46,
+    -0.74
+   ],
+   "elastic_vm_MPa": 591.2,
+   "signed": {
+    "worst_curve": 2520.0,
+    "middle": 5710.0,
+    "best_curve": 11700.0,
+    "worst_curve_safe": 431.0
+   },
+   "plane": {
+    "worst_curve": 35800.0,
+    "middle": 352000.0,
+    "best_curve": 45300000.0,
+    "worst_curve_safe": 6130.0
+   }
+  },
+  "mid": {
+   "at_part": [
+    -7.79,
+    12.45,
+    -0.73
+   ],
+   "elastic_vm_MPa": 595.6,
+   "signed": {
+    "worst_curve": 2410.0,
+    "middle": 5270.0,
+    "best_curve": 11100.0,
+    "worst_curve_safe": 412.0
+   },
+   "plane": {
+    "worst_curve": 35000.0,
+    "middle": 339000.0,
+    "best_curve": 42200000.0,
+    "worst_curve_safe": 5990.0
+   }
+  }
+ }
+}

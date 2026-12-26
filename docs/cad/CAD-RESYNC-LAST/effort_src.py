@@ -57,17 +57,18 @@ def main():
             "stiff_gent_600": round(w600 * s["stiff_gent_600"] / s["stiff_secant_600"], 1), "spot": max(r, key=lambda k: r[k]["new"]["408_C"])}
     clamp = {"axle_N": 4750.0, "slot_face_MPa": round(cord.yielded(0.0022, 4750.0) * 4750.0, 1), "cap_mouth_MPa": round(cord.yielded(0.00289, 4750.0) * 4750.0, 1),
              "strain_pct": {"slot_face": 0.22, "cap_mouth": 0.289}, "from": "docs/dryfire/settle/parts_fe.json clamp_t, clamp_s; Neuber as docs/ballistics/cord/parts.py"}
-    S, D = J("docs/ballistics/cord/loads.json")["set"], dict(Ts=5050.0, Tp=2630.0, pin=4750.0, clamp=3920.0)
+    S, D = J("docs/ballistics/cord/loads.json")["set"], dict(Ts=5050.0, Tp=J("docs/dryfire/swing/load.json")["design_N"], pin=4750.0, clamp=3920.0)  # string: its later swings pull harder than the first (STRING-SWING; 2630 before)
+    first = D | dict(Tp=2630.0)  # settle's tables stop after the first swing
     # the two studies' own formulas, unrounded, at the design loads; checked against their written tables
     shot = {(p, s): f(S) / lim for p, s, f, lim, *_ in cord.rows()}
-    settle = {(p, s): (f(D) if callable(f) else f * D[k] / OLD[k]) / lim for p, s, f, k, lim, _ in ROWS if not p.startswith(("Cam, ", "Knob screw"))}
+    settle, at_first = ({(p, s): (f(d) if callable(f) else f * d[k] / OLD[k]) / lim for p, s, f, k, lim, _ in ROWS if not p.startswith(("Cam, ", "Knob screw"))} for d in (D, first))
     for q, want in ((shot, {(x["part"], x["spot"]): x["u_set"] for x in J("docs/ballistics/cord/parts.json")["rows"]}),
-                    (settle, {(x["part"], x["spot"]): x["u"]["**settled 5050**"] for x in J("docs/dryfire/settle/parts.json")["rows"]})):
+                    (at_first, {(x["part"], x["spot"]): x["u"]["**settled 5050**"] for x in J("docs/dryfire/settle/parts.json")["rows"]})):
         assert all(abs(v - want[k]) < 0.011 for k, v in q.items())
     big = lambda d, p: max(v for (a, _), v in d.items() if a.startswith(p))  # noqa: E731
     table = {
         "cams": {"shot": round(max(c["neck"]["MPa"]["post_neck"] / 2630 * S["Tp"], c["shot"]["MPa"]["cable_foot"] / 1415.75 * S["Ts"]) / 338, 3),
-                 "dry_fire": round(max(c["neck"]["MPa"]["post_neck"], c["cable"]["MPa"]["cable_foot"]) / 460, 3), "from": "this file, cam (the saved cam's own solves)"},
+                 "dry_fire": round(max(c["neck"]["MPa"]["post_neck"] / 2630 * D["Tp"], c["cable"]["MPa"]["cable_foot"]) / 460, 3), "from": "this file, cam (the saved cam's own solves, linear in the load)"},
         "tensioner": {"shot": big(shot, "Tensioner"), "dry_fire": max(settle["Tensioner", "knob slot edge"], settle["Tensioner", "rear corner"]), "from": "cord/parts.json, settle/parts.json"},
         "cable_anchor": {"shot": shot["Cable knob", "lip, highest clamp"], "dry_fire": big(settle, "Cable knob"), "from": "cord/parts.json, settle/parts.json (cos law, upper band)"},
         "knob_screw": {"shot": max(shot["Knob screw M6x20 12.9", "same, screw finger loose, no friction"], shot["Knob screw M6x20 12.9", "one shot, on yield"]), "dry_fire": round(screw(D["Ts"], 6250.0) / 1100, 3),
@@ -79,7 +80,7 @@ def main():
                    "dry_fire": max(settle["Cable", "at the knob eye, on 4777 N"], settle["String", "at the cam post, on 3091 N"]), "from": "cord/parts.json, settle/parts.json (STR-SIZE's strengths, assumed)"}}
     axle = {"axle_N": 1814.5, "bending_MPa": round(shot["Cam axle, ASP23", "bending"] * 951.6 / S["pin"] * 1814.5, 1), "from": "docs/ballistics/cord/parts.py; docs/axle_bend/results.json chosen, 190 gr shot"}
     assert abs(axle["bending_MPa"] - J("docs/axle_bend/results.json")["chosen"]["190 gr shot"]["sigma_peak_MPa"]) < 0.51
-    assert abs(table["cams"]["dry_fire"] - J("docs/dryfire/settle/parts.json")["rows"][0]["u"]["**settled 5050**"]) < 0.03      # t5 -> the saved cf1: CAM-FLOW-CAD
+    assert abs(c["neck"]["MPa"]["post_neck"] / 460 - J("docs/dryfire/settle/parts.json")["rows"][0]["u"]["**settled 5050**"]) < 0.03      # t5 -> the saved cf1: CAM-FLOW-CAD
     table = {p: {k: v if isinstance(v, str) else round(v, 4) for k, v in t.items()} for p, t in table.items()}
     out = {"note": __doc__, "cam": c, "sear": sear, "clamp": clamp, "axle": axle, "loads_N": {"shot": S, "dry_fire": D}, "table": table,
            "lip_rope_wrap_u": round(knob("eye", 5050.0) / 460, 3)}

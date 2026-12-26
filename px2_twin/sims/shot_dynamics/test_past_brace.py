@@ -99,7 +99,11 @@ def test_poses_on_the_builds_limb_root():
     assert math.hypot(p.axle_xy[0] - b["axle_xy"][0], p.axle_xy[1] - b["axle_xy"][1]) < 1e-6
     assert math.isclose(p.Tp_N, b["Tp_N"], rel_tol=1e-6)
     np.testing.assert_allclose(np.array(p.limb_xy), np.array(b["limb_xy"]), atol=0.0051)  # the family rounds to 0.01
-    assert math.isclose(p.U_J, s.family.U_brace, rel_tol=1e-4)
+    # STRETCH-ON: the family's U_brace is limbs + strings, a pose's U_J the limbs alone; the difference is the strings' own
+    assert math.isclose(p.U_J, b["U_J"], rel_tol=1e-4)
+    st = s.family.stretch
+    cords = (st.Lp0_mm * p.Tp_N ** 2 / st.ea_primary_N + st.Ls0_mm * p.Ts_N ** 2 / st.ea_cable_N) * 1e-3  # two of each
+    assert math.isclose(s.family.U_brace - p.U_J, cords, rel_tol=0.01)
     for a, c in zip(poses, poses[1:]):
         work = (a.Tp_N + c.Tp_N) * (a.beta_mm - c.beta_mm)
         assert math.isclose((a.U_J - c.U_J) * 1e3, work, rel_tol=0.03), (a.dL_mm, work)

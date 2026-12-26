@@ -1,0 +1,1364 @@
+{
+ "label": "simulated stresses on assumed loads; sourced curves, no test on his part",
+ "safe_factor": 5.83,
+ "surface_factor_at_1e6": 0.837,
+ "cam": {
+  "string post neck": {
+   "at_part": [
+    12.743,
+    11.054,
+    2.1
+   ],
+   "dry fire, high corner | plane": {
+    "by_curve": {
+     "SWT, MC": 1170.0,
+     "Morrow, MC": 1480.0,
+     "SWT, median": 1640.0,
+     "Morrow, median": 2380.0,
+     "Walker, NASA": 719.0
+    },
+    "worst_curve": 719.0,
+    "middle": 1480.0,
+    "best_curve": 2380.0,
+    "worst_curve_safe": 123.0
+   },
+   "dry fire, high corner | signed": {
+    "by_curve": {
+     "SWT, MC": 69.3,
+     "Morrow, MC": 58.8,
+     "SWT, median": 212.0,
+     "Morrow, median": 472.0,
+     "Walker, NASA": 111.0
+    },
+    "worst_curve": 58.8,
+    "middle": 111.0,
+    "best_curve": 472.0,
+    "worst_curve_safe": 10.1
+   },
+   "dry fire, likely | plane": {
+    "by_curve": {
+     "SWT, MC": 75400.0,
+     "Morrow, MC": 68700.0,
+     "SWT, median": 12300.0,
+     "Morrow, median": 11200.0,
+     "Walker, NASA": 3370.0
+    },
+    "worst_curve": 3370.0,
+    "middle": 12300.0,
+    "best_curve": 75400.0,
+    "worst_curve_safe": 578.0
+   },
+   "dry fire, likely | signed": {
+    "by_curve": {
+     "SWT, MC": 690.0,
+     "Morrow, MC": 602.0,
+     "SWT, median": 945.0,
+     "Morrow, median": 1920.0,
+     "Walker, NASA": 424.0
+    },
+    "worst_curve": 424.0,
+    "middle": 690.0,
+    "best_curve": 1920.0,
+    "worst_curve_safe": 72.7
+   },
+   "dry fire, likely, polished | plane": {
+    "by_curve": {
+     "SWT, MC": 1040000.0,
+     "Morrow, MC": 929000.0,
+     "SWT, median": 38000.0,
+     "Morrow, median": 32200.0,
+     "Walker, NASA": 6760.0
+    },
+    "worst_curve": 6760.0,
+    "middle": 38000.0,
+    "best_curve": 1040000.0,
+    "worst_curve_safe": 1160.0
+   },
+   "dry fire, likely, first swing only | plane": {
+    "by_curve": {
+     "SWT, MC": 2210000.0,
+     "Morrow, MC": 1190000.0,
+     "SWT, median": 74500.0,
+     "Morrow, median": 47400.0,
+     "Walker, NASA": 14800.0
+    },
+    "worst_curve": 14800.0,
+    "middle": 74500.0,
+    "best_curve": 2210000.0,
+    "worst_curve_safe": 2550.0
+   },
+   "dry fire, softer cord EA 272 | plane": {
+    "by_curve": {
+     "SWT, MC": 40800.0,
+     "Morrow, MC": 39700.0,
+     "SWT, median": 8300.0,
+     "Morrow, median": 8120.0,
+     "Walker, NASA": 2820.0
+    },
+    "worst_curve": 2820.0,
+    "middle": 8300.0,
+    "best_curve": 40800.0,
+    "worst_curve_safe": 483.0
+   },
+   "dry fire, softer cord EA 272 | signed": {
+    "by_curve": {
+     "SWT, MC": 423.0,
+     "Morrow, MC": 346.0,
+     "SWT, median": 705.0,
+     "Morrow, median": 1410.0,
+     "Walker, NASA": 366.0
+    },
+    "worst_curve": 346.0,
+    "middle": 423.0,
+    "best_curve": 1410.0,
+    "worst_curve_safe": 59.3
+   },
+   "dry fire, likely, finer cords | plane": {
+    "by_curve": {
+     "SWT, MC": 64900.0,
+     "Morrow, MC": 60200.0,
+     "SWT, median": 12400.0,
+     "Morrow, median": 11300.0,
+     "Walker, NASA": 3960.0
+    },
+    "worst_curve": 3960.0,
+    "middle": 12400.0,
+    "best_curve": 64900.0,
+    "worst_curve_safe": 679.0
+   },
+   "dry fire, likely, finer cords | signed": {
+    "by_curve": {
+     "SWT, MC": 639.0,
+     "Morrow, MC": 565.0,
+     "SWT, median": 1020.0,
+     "Morrow, median": 2010.0,
+     "Walker, NASA": 501.0
+    },
+    "worst_curve": 501.0,
+    "middle": 639.0,
+    "best_curve": 2010.0,
+    "worst_curve_safe": 85.9
+   },
+   "dry fire, likely, half step | plane": {
+    "by_curve": {
+     "SWT, MC": 76400.0,
+     "Morrow, MC": 68700.0,
+     "SWT, median": 12300.0,
+     "Morrow, median": 10400.0,
+     "Walker, NASA": 3360.0
+    },
+    "worst_curve": 3360.0,
+    "middle": 12300.0,
+    "best_curve": 76400.0,
+    "worst_curve_safe": 576.0
+   },
+   "dry fire, likely, half step | signed": {
+    "by_curve": {
+     "SWT, MC": 685.0,
+     "Morrow, MC": 601.0,
+     "SWT, median": 927.0,
+     "Morrow, median": 1820.0,
+     "Walker, NASA": 409.0
+    },
+    "worst_curve": 409.0,
+    "middle": 685.0,
+    "best_curve": 1820.0,
+    "worst_curve_safe": 70.1
+   },
+   "shot 190 gr | plane": {
+    "by_curve": {
+     "SWT, MC": null,
+     "Morrow, MC": null,
+     "SWT, median": null,
+     "Morrow, median": null,
+     "Walker, NASA": null
+    },
+    "worst_curve": null,
+    "middle": null,
+    "best_curve": null,
+    "worst_curve_safe": null
+   },
+   "shot 190 gr | signed": {
+    "by_curve": {
+     "SWT, MC": 4110000000.0,
+     "Morrow, MC": 147000000000.0,
+     "SWT, median": 2440000.0,
+     "Morrow, median": 44300000.0,
+     "Walker, NASA": 46500.0
+    },
+    "worst_curve": 46500.0,
+    "middle": 44300000.0,
+    "best_curve": 147000000000.0,
+    "worst_curve_safe": 7970.0
+   }
+  },
+  "hub foot, by the cable groove": {
+   "at_part": [
+    -1.376,
+    11.902,
+    -0.693
+   ],
+   "dry fire, high corner | plane": {
+    "by_curve": {
+     "SWT, MC": 18100000.0,
+     "Morrow, MC": 1210000.0,
+     "SWT, median": 200000.0,
+     "Morrow, median": 34200.0,
+     "Walker, NASA": 26400.0
+    },
+    "worst_curve": 26400.0,
+    "middle": 200000.0,
+    "best_curve": 18100000.0,
+    "worst_curve_safe": 4520.0
+   },
+   "dry fire, high corner | signed": {
+    "by_curve": {
+     "SWT, MC": 2690.0,
+     "Morrow, MC": 1790.0,
+     "SWT, median": 2790.0,
+     "Morrow, median": 5840.0,
+     "Walker, NASA": 1400.0
+    },
+    "worst_curve": 1400.0,
+    "middle": 2690.0,
+    "best_curve": 5840.0,
+    "worst_curve_safe": 240.0
+   },
+   "dry fire, likely | plane": {
+    "by_curve": {
+     "SWT, MC": 34400000.0,
+     "Morrow, MC": 2500000.0,
+     "SWT, median": 311000.0,
+     "Morrow, median": 60200.0,
+     "Walker, NASA": 33200.0
+    },
+    "worst_curve": 33200.0,
+    "middle": 311000.0,
+    "best_curve": 34400000.0,
+    "worst_curve_safe": 5690.0
+   },
+   "dry fire, likely | signed": {
+    "by_curve": {
+     "SWT, MC": 7240.0,
+     "Morrow, MC": 5120.0,
+     "SWT, median": 5300.0,
+     "Morrow, median": 11100.0,
+     "Walker, NASA": 2430.0
+    },
+    "worst_curve": 2430.0,
+    "middle": 5300.0,
+    "best_curve": 11100.0,
+    "worst_curve_safe": 416.0
+   },
+   "dry fire, likely, polished | plane": {
+    "by_curve": {
+     "SWT, MC": 1890000000.0,
+     "Morrow, MC": 74500000.0,
+     "SWT, median": 1510000.0,
+     "Morrow, median": 206000.0,
+     "Walker, NASA": 76400.0
+    },
+    "worst_curve": 76400.0,
+    "middle": 1510000.0,
+    "best_curve": 1890000000.0,
+    "worst_curve_safe": 13100.0
+   },
+   "dry fire, likely, first swing only | plane": {
+    "by_curve": {
+     "SWT, MC": 36900000.0,
+     "Morrow, MC": 2550000.0,
+     "SWT, median": 451000.0,
+     "Morrow, median": 68600.0,
+     "Walker, NASA": 80700.0
+    },
+    "worst_curve": 68600.0,
+    "middle": 451000.0,
+    "best_curve": 36900000.0,
+    "worst_curve_safe": 11800.0
+   },
+   "dry fire, softer cord EA 272 | plane": {
+    "by_curve": {
+     "SWT, MC": 45200000.0,
+     "Morrow, MC": 3820000.0,
+     "SWT, median": 363000.0,
+     "Morrow, median": 72600.0,
+     "Walker, NASA": 40900.0
+    },
+    "worst_curve": 40900.0,
+    "middle": 363000.0,
+    "best_curve": 45200000.0,
+    "worst_curve_safe": 7020.0
+   },
+   "dry fire, softer cord EA 272 | signed": {
+    "by_curve": {
+     "SWT, MC": 16200.0,
+     "Morrow, MC": 13200.0,
+     "SWT, median": 7190.0,
+     "Morrow, median": 15100.0,
+     "Walker, NASA": 2900.0
+    },
+    "worst_curve": 2900.0,
+    "middle": 13200.0,
+    "best_curve": 16200.0,
+    "worst_curve_safe": 498.0
+   },
+   "dry fire, likely, finer cords | plane": {
+    "by_curve": {
+     "SWT, MC": 32100000.0,
+     "Morrow, MC": 2380000.0,
+     "SWT, median": 295000.0,
+     "Morrow, median": 55600.0,
+     "Walker, NASA": 34500.0
+    },
+    "worst_curve": 34500.0,
+    "middle": 295000.0,
+    "best_curve": 32100000.0,
+    "worst_curve_safe": 5910.0
+   },
+   "dry fire, likely, finer cords | signed": {
+    "by_curve": {
+     "SWT, MC": 6980.0,
+     "Morrow, MC": 4940.0,
+     "SWT, median": 4950.0,
+     "Morrow, median": 10400.0,
+     "Walker, NASA": 2090.0
+    },
+    "worst_curve": 2090.0,
+    "middle": 4950.0,
+    "best_curve": 10400.0,
+    "worst_curve_safe": 358.0
+   },
+   "dry fire, likely, half step | plane": {
+    "by_curve": {
+     "SWT, MC": 34800000.0,
+     "Morrow, MC": 2530000.0,
+     "SWT, median": 328000.0,
+     "Morrow, median": 61300.0,
+     "Walker, NASA": 37200.0
+    },
+    "worst_curve": 37200.0,
+    "middle": 328000.0,
+    "best_curve": 34800000.0,
+    "worst_curve_safe": 6380.0
+   },
+   "dry fire, likely, half step | signed": {
+    "by_curve": {
+     "SWT, MC": 7350.0,
+     "Morrow, MC": 5210.0,
+     "SWT, median": 5330.0,
+     "Morrow, median": 11200.0,
+     "Walker, NASA": 2460.0
+    },
+    "worst_curve": 2460.0,
+    "middle": 5330.0,
+    "best_curve": 11200.0,
+    "worst_curve_safe": 422.0
+   },
+   "shot 190 gr | plane": {
+    "by_curve": {
+     "SWT, MC": 199000000000.0,
+     "Morrow, MC": 2600000000000.0,
+     "SWT, median": 27900000.0,
+     "Morrow, median": 187000000.0,
+     "Walker, NASA": 1190000.0
+    },
+    "worst_curve": 1190000.0,
+    "middle": 187000000.0,
+    "best_curve": 2600000000000.0,
+    "worst_curve_safe": 203000.0
+   },
+   "shot 190 gr | signed": {
+    "by_curve": {
+     "SWT, MC": 216000000000.0,
+     "Morrow, MC": 3160000000000.0,
+     "SWT, median": 29200000.0,
+     "Morrow, median": 211000000.0,
+     "Walker, NASA": 1240000.0
+    },
+    "worst_curve": 1240000.0,
+    "middle": 211000000.0,
+    "best_curve": 3160000000000.0,
+    "worst_curve_safe": 212000.0
+   }
+  },
+  "cable post foot": {
+   "at_part": [
+    -8.112,
+    12.348,
+    -0.693
+   ],
+   "dry fire, high corner | plane": {
+    "by_curve": {
+     "SWT, MC": 22600000.0,
+     "Morrow, MC": 1400000.0,
+     "SWT, median": 227000.0,
+     "Morrow, median": 36800.0,
+     "Walker, NASA": 29100.0
+    },
+    "worst_curve": 29100.0,
+    "middle": 227000.0,
+    "best_curve": 22600000.0,
+    "worst_curve_safe": 4990.0
+   },
+   "dry fire, high corner | signed": {
+    "by_curve": {
+     "SWT, MC": 2700.0,
+     "Morrow, MC": 1760.0,
+     "SWT, median": 2770.0,
+     "Morrow, median": 5870.0,
+     "Walker, NASA": 1370.0
+    },
+    "worst_curve": 1370.0,
+    "middle": 2700.0,
+    "best_curve": 5870.0,
+    "worst_curve_safe": 236.0
+   },
+   "dry fire, likely | plane": {
+    "by_curve": {
+     "SWT, MC": 42300000.0,
+     "Morrow, MC": 2890000.0,
+     "SWT, median": 339000.0,
+     "Morrow, median": 64200.0,
+     "Walker, NASA": 34900.0
+    },
+    "worst_curve": 34900.0,
+    "middle": 339000.0,
+    "best_curve": 42300000.0,
+    "worst_curve_safe": 5980.0
+   },
+   "dry fire, likely | signed": {
+    "by_curve": {
+     "SWT, MC": 7070.0,
+     "Morrow, MC": 4850.0,
+     "SWT, median": 5230.0,
+     "Morrow, median": 11000.0,
+     "Walker, NASA": 2380.0
+    },
+    "worst_curve": 2380.0,
+    "middle": 5230.0,
+    "best_curve": 11000.0,
+    "worst_curve_safe": 408.0
+   },
+   "dry fire, likely, polished | plane": {
+    "by_curve": {
+     "SWT, MC": 2460000000.0,
+     "Morrow, MC": 88700000.0,
+     "SWT, median": 1670000.0,
+     "Morrow, median": 223000.0,
+     "Walker, NASA": 80400.0
+    },
+    "worst_curve": 80400.0,
+    "middle": 1670000.0,
+    "best_curve": 2460000000.0,
+    "worst_curve_safe": 13800.0
+   },
+   "dry fire, likely, first swing only | plane": {
+    "by_curve": {
+     "SWT, MC": 59000000.0,
+     "Morrow, MC": 3260000.0,
+     "SWT, median": 583000.0,
+     "Morrow, median": 77100.0,
+     "Walker, NASA": 95700.0
+    },
+    "worst_curve": 77100.0,
+    "middle": 583000.0,
+    "best_curve": 59000000.0,
+    "worst_curve_safe": 13200.0
+   },
+   "dry fire, softer cord EA 272 | plane": {
+    "by_curve": {
+     "SWT, MC": 53900000.0,
+     "Morrow, MC": 4390000.0,
+     "SWT, median": 398000.0,
+     "Morrow, median": 77500.0,
+     "Walker, NASA": 44500.0
+    },
+    "worst_curve": 44500.0,
+    "middle": 398000.0,
+    "best_curve": 53900000.0,
+    "worst_curve_safe": 7620.0
+   },
+   "dry fire, softer cord EA 272 | signed": {
+    "by_curve": {
+     "SWT, MC": 16000.0,
+     "Morrow, MC": 12800.0,
+     "SWT, median": 7100.0,
+     "Morrow, median": 15100.0,
+     "Walker, NASA": 2840.0
+    },
+    "worst_curve": 2840.0,
+    "middle": 12800.0,
+    "best_curve": 16000.0,
+    "worst_curve_safe": 488.0
+   },
+   "dry fire, likely, finer cords | plane": {
+    "by_curve": {
+     "SWT, MC": 40000000.0,
+     "Morrow, MC": 2750000.0,
+     "SWT, median": 332000.0,
+     "Morrow, median": 59600.0,
+     "Walker, NASA": 37600.0
+    },
+    "worst_curve": 37600.0,
+    "middle": 332000.0,
+    "best_curve": 40000000.0,
+    "worst_curve_safe": 6440.0
+   },
+   "dry fire, likely, finer cords | signed": {
+    "by_curve": {
+     "SWT, MC": 6850.0,
+     "Morrow, MC": 4700.0,
+     "SWT, median": 4900.0,
+     "Morrow, median": 10400.0,
+     "Walker, NASA": 2050.0
+    },
+    "worst_curve": 2050.0,
+    "middle": 4900.0,
+    "best_curve": 10400.0,
+    "worst_curve_safe": 352.0
+   },
+   "dry fire, likely, half step | plane": {
+    "by_curve": {
+     "SWT, MC": 42900000.0,
+     "Morrow, MC": 2880000.0,
+     "SWT, median": 364000.0,
+     "Morrow, median": 65200.0,
+     "Walker, NASA": 39500.0
+    },
+    "worst_curve": 39500.0,
+    "middle": 364000.0,
+    "best_curve": 42900000.0,
+    "worst_curve_safe": 6770.0
+   },
+   "dry fire, likely, half step | signed": {
+    "by_curve": {
+     "SWT, MC": 7080.0,
+     "Morrow, MC": 4860.0,
+     "SWT, median": 5230.0,
+     "Morrow, median": 11100.0,
+     "Walker, NASA": 2410.0
+    },
+    "worst_curve": 2410.0,
+    "middle": 5230.0,
+    "best_curve": 11100.0,
+    "worst_curve_safe": 413.0
+   },
+   "shot 190 gr | plane": {
+    "by_curve": {
+     "SWT, MC": 345000000000.0,
+     "Morrow, MC": 4200000000000.0,
+     "SWT, median": 37900000.0,
+     "Morrow, median": 240000000.0,
+     "Walker, NASA": 2000000.0
+    },
+    "worst_curve": 2000000.0,
+    "middle": 240000000.0,
+    "best_curve": 4200000000000.0,
+    "worst_curve_safe": 343000.0
+   },
+   "shot 190 gr | signed": {
+    "by_curve": {
+     "SWT, MC": 410000000000.0,
+     "Morrow, MC": 5130000000000.0,
+     "SWT, median": 41600000.0,
+     "Morrow, median": 268000000.0,
+     "Walker, NASA": 2320000.0
+    },
+    "worst_curve": 2320000.0,
+    "middle": 268000000.0,
+    "best_curve": 5130000000000.0,
+    "worst_curve_safe": 398000.0
+   }
+  },
+  "highest tension, cable peak": {
+   "at_part": [
+    2.231,
+    13.962,
+    4.2
+   ],
+   "dry fire, high corner | plane": {
+    "by_curve": {
+     "SWT, MC": 41800000.0,
+     "Morrow, MC": 193000000.0,
+     "SWT, median": 405000.0,
+     "Morrow, median": 1790000.0,
+     "Walker, NASA": 29100.0
+    },
+    "worst_curve": 29100.0,
+    "middle": 1790000.0,
+    "best_curve": 193000000.0,
+    "worst_curve_safe": 4990.0
+   },
+   "dry fire, high corner | signed": {
+    "by_curve": {
+     "SWT, MC": 44700000.0,
+     "Morrow, MC": 206000000.0,
+     "SWT, median": 420000.0,
+     "Morrow, median": 1840000.0,
+     "Walker, NASA": 29900.0
+    },
+    "worst_curve": 29900.0,
+    "middle": 1840000.0,
+    "best_curve": 206000000.0,
+    "worst_curve_safe": 5130.0
+   },
+   "dry fire, likely | plane": {
+    "by_curve": {
+     "SWT, MC": 106000000.0,
+     "Morrow, MC": 553000000.0,
+     "SWT, median": 770000.0,
+     "Morrow, median": 3430000.0,
+     "Walker, NASA": 50400.0
+    },
+    "worst_curve": 50400.0,
+    "middle": 3430000.0,
+    "best_curve": 553000000.0,
+    "worst_curve_safe": 8640.0
+   },
+   "dry fire, likely | signed": {
+    "by_curve": {
+     "SWT, MC": 113000000.0,
+     "Morrow, MC": 586000000.0,
+     "SWT, median": 799000.0,
+     "Morrow, median": 3510000.0,
+     "Walker, NASA": 51900.0
+    },
+    "worst_curve": 51900.0,
+    "middle": 3510000.0,
+    "best_curve": 586000000.0,
+    "worst_curve_safe": 8890.0
+   },
+   "dry fire, likely, polished | plane": {
+    "by_curve": {
+     "SWT, MC": 6840000000.0,
+     "Morrow, MC": 49700000000.0,
+     "SWT, median": 3790000.0,
+     "Morrow, median": 19700000.0,
+     "Walker, NASA": 111000.0
+    },
+    "worst_curve": 111000.0,
+    "middle": 19700000.0,
+    "best_curve": 49700000000.0,
+    "worst_curve_safe": 19000.0
+   },
+   "dry fire, likely, first swing only | plane": {
+    "by_curve": {
+     "SWT, MC": 210000000.0,
+     "Morrow, MC": 1730000000.0,
+     "SWT, median": 1170000.0,
+     "Morrow, median": 6970000.0,
+     "Walker, NASA": 70400.0
+    },
+    "worst_curve": 70400.0,
+    "middle": 6970000.0,
+    "best_curve": 1730000000.0,
+    "worst_curve_safe": 12100.0
+   },
+   "dry fire, softer cord EA 272 | plane": {
+    "by_curve": {
+     "SWT, MC": 206000000.0,
+     "Morrow, MC": 1140000000.0,
+     "SWT, median": 1000000.0,
+     "Morrow, median": 4300000.0,
+     "Walker, NASA": 55200.0
+    },
+    "worst_curve": 55200.0,
+    "middle": 4300000.0,
+    "best_curve": 1140000000.0,
+    "worst_curve_safe": 9470.0
+   },
+   "dry fire, softer cord EA 272 | signed": {
+    "by_curve": {
+     "SWT, MC": 220000000.0,
+     "Morrow, MC": 1200000000.0,
+     "SWT, median": 1040000.0,
+     "Morrow, median": 4390000.0,
+     "Walker, NASA": 56700.0
+    },
+    "worst_curve": 56700.0,
+    "middle": 4390000.0,
+    "best_curve": 1200000000.0,
+    "worst_curve_safe": 9720.0
+   },
+   "dry fire, likely, finer cords | plane": {
+    "by_curve": {
+     "SWT, MC": 111000000.0,
+     "Morrow, MC": 612000000.0,
+     "SWT, median": 751000.0,
+     "Morrow, median": 3480000.0,
+     "Walker, NASA": 45800.0
+    },
+    "worst_curve": 45800.0,
+    "middle": 3480000.0,
+    "best_curve": 612000000.0,
+    "worst_curve_safe": 7850.0
+   },
+   "dry fire, likely, finer cords | signed": {
+    "by_curve": {
+     "SWT, MC": 119000000.0,
+     "Morrow, MC": 653000000.0,
+     "SWT, median": 780000.0,
+     "Morrow, median": 3570000.0,
+     "Walker, NASA": 47100.0
+    },
+    "worst_curve": 47100.0,
+    "middle": 3570000.0,
+    "best_curve": 653000000.0,
+    "worst_curve_safe": 8080.0
+   },
+   "dry fire, likely, half step | plane": {
+    "by_curve": {
+     "SWT, MC": 105000000.0,
+     "Morrow, MC": 559000000.0,
+     "SWT, median": 774000.0,
+     "Morrow, median": 3530000.0,
+     "Walker, NASA": 51600.0
+    },
+    "worst_curve": 51600.0,
+    "middle": 3530000.0,
+    "best_curve": 559000000.0,
+    "worst_curve_safe": 8840.0
+   },
+   "dry fire, likely, half step | signed": {
+    "by_curve": {
+     "SWT, MC": 112000000.0,
+     "Morrow, MC": 596000000.0,
+     "SWT, median": 804000.0,
+     "Morrow, median": 3620000.0,
+     "Walker, NASA": 53100.0
+    },
+    "worst_curve": 53100.0,
+    "middle": 3620000.0,
+    "best_curve": 596000000.0,
+    "worst_curve_safe": 9090.0
+   },
+   "shot 190 gr | plane": {
+    "by_curve": {
+     "SWT, MC": null,
+     "Morrow, MC": null,
+     "SWT, median": null,
+     "Morrow, median": null,
+     "Walker, NASA": null
+    },
+    "worst_curve": null,
+    "middle": null,
+    "best_curve": null,
+    "worst_curve_safe": null
+   },
+   "shot 190 gr | signed": {
+    "by_curve": {
+     "SWT, MC": null,
+     "Morrow, MC": null,
+     "SWT, median": null,
+     "Morrow, median": null,
+     "Walker, NASA": null
+    },
+    "worst_curve": null,
+    "middle": null,
+    "best_curve": null,
+    "worst_curve_safe": null
+   }
+  },
+  "highest tension, string peak": {
+   "at_part": [
+    13.221,
+    10.976,
+    2.1
+   ],
+   "dry fire, high corner | plane": {
+    "by_curve": {
+     "SWT, MC": 625.0,
+     "Morrow, MC": 792.0,
+     "SWT, median": 1100.0,
+     "Morrow, median": 1800.0,
+     "Walker, NASA": 500.0
+    },
+    "worst_curve": 500.0,
+    "middle": 792.0,
+    "best_curve": 1800.0,
+    "worst_curve_safe": 85.6
+   },
+   "dry fire, high corner | signed": {
+    "by_curve": {
+     "SWT, MC": 61.6,
+     "Morrow, MC": 51.9,
+     "SWT, median": 193.0,
+     "Morrow, median": 429.0,
+     "Walker, NASA": 103.0
+    },
+    "worst_curve": 51.9,
+    "middle": 103.0,
+    "best_curve": 429.0,
+    "worst_curve_safe": 8.9
+   },
+   "dry fire, likely | plane": {
+    "by_curve": {
+     "SWT, MC": 27600.0,
+     "Morrow, MC": 28500.0,
+     "SWT, median": 7080.0,
+     "Morrow, median": 8100.0,
+     "Walker, NASA": 2170.0
+    },
+    "worst_curve": 2170.0,
+    "middle": 8100.0,
+    "best_curve": 28500.0,
+    "worst_curve_safe": 372.0
+   },
+   "dry fire, likely | signed": {
+    "by_curve": {
+     "SWT, MC": 573.0,
+     "Morrow, MC": 513.0,
+     "SWT, median": 849.0,
+     "Morrow, median": 1720.0,
+     "Walker, NASA": 393.0
+    },
+    "worst_curve": 393.0,
+    "middle": 573.0,
+    "best_curve": 1720.0,
+    "worst_curve_safe": 67.4
+   },
+   "dry fire, likely, polished | plane": {
+    "by_curve": {
+     "SWT, MC": 303000.0,
+     "Morrow, MC": 304000.0,
+     "SWT, median": 20400.0,
+     "Morrow, median": 22000.0,
+     "Walker, NASA": 4250.0
+    },
+    "worst_curve": 4250.0,
+    "middle": 22000.0,
+    "best_curve": 304000.0,
+    "worst_curve_safe": 729.0
+   },
+   "dry fire, likely, first swing only | plane": {
+    "by_curve": {
+     "SWT, MC": 660000.0,
+     "Morrow, MC": 514000.0,
+     "SWT, median": 39000.0,
+     "Morrow, median": 34000.0,
+     "Walker, NASA": 9260.0
+    },
+    "worst_curve": 9260.0,
+    "middle": 39000.0,
+    "best_curve": 660000.0,
+    "worst_curve_safe": 1590.0
+   },
+   "dry fire, softer cord EA 272 | plane": {
+    "by_curve": {
+     "SWT, MC": 15300.0,
+     "Morrow, MC": 16300.0,
+     "SWT, median": 4910.0,
+     "Morrow, median": 5900.0,
+     "Walker, NASA": 1850.0
+    },
+    "worst_curve": 1850.0,
+    "middle": 5900.0,
+    "best_curve": 16300.0,
+    "worst_curve_safe": 317.0
+   },
+   "dry fire, softer cord EA 272 | signed": {
+    "by_curve": {
+     "SWT, MC": 353.0,
+     "Morrow, MC": 297.0,
+     "SWT, median": 635.0,
+     "Morrow, median": 1260.0,
+     "Walker, NASA": 339.0
+    },
+    "worst_curve": 297.0,
+    "middle": 353.0,
+    "best_curve": 1260.0,
+    "worst_curve_safe": 50.8
+   },
+   "dry fire, likely, finer cords | plane": {
+    "by_curve": {
+     "SWT, MC": 24100.0,
+     "Morrow, MC": 25000.0,
+     "SWT, median": 7270.0,
+     "Morrow, median": 8260.0,
+     "Walker, NASA": 2570.0
+    },
+    "worst_curve": 2570.0,
+    "middle": 8260.0,
+    "best_curve": 25000.0,
+    "worst_curve_safe": 440.0
+   },
+   "dry fire, likely, finer cords | signed": {
+    "by_curve": {
+     "SWT, MC": 533.0,
+     "Morrow, MC": 485.0,
+     "SWT, median": 919.0,
+     "Morrow, median": 1810.0,
+     "Walker, NASA": 464.0
+    },
+    "worst_curve": 464.0,
+    "middle": 533.0,
+    "best_curve": 1810.0,
+    "worst_curve_safe": 79.6
+   },
+   "dry fire, likely, half step | plane": {
+    "by_curve": {
+     "SWT, MC": 27900.0,
+     "Morrow, MC": 28500.0,
+     "SWT, median": 7040.0,
+     "Morrow, median": 7580.0,
+     "Walker, NASA": 2140.0
+    },
+    "worst_curve": 2140.0,
+    "middle": 7580.0,
+    "best_curve": 28500.0,
+    "worst_curve_safe": 368.0
+   },
+   "dry fire, likely, half step | signed": {
+    "by_curve": {
+     "SWT, MC": 569.0,
+     "Morrow, MC": 512.0,
+     "SWT, median": 834.0,
+     "Morrow, median": 1630.0,
+     "Walker, NASA": 378.0
+    },
+    "worst_curve": 378.0,
+    "middle": 569.0,
+    "best_curve": 1630.0,
+    "worst_curve_safe": 64.7
+   },
+   "shot 190 gr | plane": {
+    "by_curve": {
+     "SWT, MC": null,
+     "Morrow, MC": null,
+     "SWT, median": 448000000000.0,
+     "Morrow, median": 14800000000.0,
+     "Walker, NASA": 347000000000000.0
+    },
+    "worst_curve": 14800000000.0,
+    "middle": 347000000000000.0,
+    "best_curve": null,
+    "worst_curve_safe": 2540000000.0
+   },
+   "shot 190 gr | signed": {
+    "by_curve": {
+     "SWT, MC": 2780000000.0,
+     "Morrow, MC": 97400000000.0,
+     "SWT, median": 1930000.0,
+     "Morrow, median": 36300000.0,
+     "Walker, NASA": 36900.0
+    },
+    "worst_curve": 36900.0,
+    "middle": 36300000.0,
+    "best_curve": 97400000000.0,
+    "worst_curve_safe": 6320.0
+   }
+  },
+  "highest tension, second swing": {
+   "at_part": [
+    13.221,
+    10.976,
+    2.1
+   ],
+   "dry fire, high corner | plane": {
+    "by_curve": {
+     "SWT, MC": 625.0,
+     "Morrow, MC": 792.0,
+     "SWT, median": 1100.0,
+     "Morrow, median": 1800.0,
+     "Walker, NASA": 500.0
+    },
+    "worst_curve": 500.0,
+    "middle": 792.0,
+    "best_curve": 1800.0,
+    "worst_curve_safe": 85.6
+   },
+   "dry fire, high corner | signed": {
+    "by_curve": {
+     "SWT, MC": 61.6,
+     "Morrow, MC": 51.9,
+     "SWT, median": 193.0,
+     "Morrow, median": 429.0,
+     "Walker, NASA": 103.0
+    },
+    "worst_curve": 51.9,
+    "middle": 103.0,
+    "best_curve": 429.0,
+    "worst_curve_safe": 8.9
+   },
+   "dry fire, likely | plane": {
+    "by_curve": {
+     "SWT, MC": 27600.0,
+     "Morrow, MC": 28500.0,
+     "SWT, median": 7080.0,
+     "Morrow, median": 8100.0,
+     "Walker, NASA": 2170.0
+    },
+    "worst_curve": 2170.0,
+    "middle": 8100.0,
+    "best_curve": 28500.0,
+    "worst_curve_safe": 372.0
+   },
+   "dry fire, likely | signed": {
+    "by_curve": {
+     "SWT, MC": 573.0,
+     "Morrow, MC": 513.0,
+     "SWT, median": 849.0,
+     "Morrow, median": 1720.0,
+     "Walker, NASA": 393.0
+    },
+    "worst_curve": 393.0,
+    "middle": 573.0,
+    "best_curve": 1720.0,
+    "worst_curve_safe": 67.4
+   },
+   "dry fire, likely, polished | plane": {
+    "by_curve": {
+     "SWT, MC": 303000.0,
+     "Morrow, MC": 304000.0,
+     "SWT, median": 20400.0,
+     "Morrow, median": 22000.0,
+     "Walker, NASA": 4250.0
+    },
+    "worst_curve": 4250.0,
+    "middle": 22000.0,
+    "best_curve": 304000.0,
+    "worst_curve_safe": 729.0
+   },
+   "dry fire, likely, first swing only | plane": {
+    "by_curve": {
+     "SWT, MC": 660000.0,
+     "Morrow, MC": 514000.0,
+     "SWT, median": 39000.0,
+     "Morrow, median": 34000.0,
+     "Walker, NASA": 9260.0
+    },
+    "worst_curve": 9260.0,
+    "middle": 39000.0,
+    "best_curve": 660000.0,
+    "worst_curve_safe": 1590.0
+   },
+   "dry fire, softer cord EA 272 | plane": {
+    "by_curve": {
+     "SWT, MC": 15300.0,
+     "Morrow, MC": 16300.0,
+     "SWT, median": 4910.0,
+     "Morrow, median": 5900.0,
+     "Walker, NASA": 1850.0
+    },
+    "worst_curve": 1850.0,
+    "middle": 5900.0,
+    "best_curve": 16300.0,
+    "worst_curve_safe": 317.0
+   },
+   "dry fire, softer cord EA 272 | signed": {
+    "by_curve": {
+     "SWT, MC": 353.0,
+     "Morrow, MC": 297.0,
+     "SWT, median": 635.0,
+     "Morrow, median": 1260.0,
+     "Walker, NASA": 339.0
+    },
+    "worst_curve": 297.0,
+    "middle": 353.0,
+    "best_curve": 1260.0,
+    "worst_curve_safe": 50.8
+   },
+   "dry fire, likely, finer cords | plane": {
+    "by_curve": {
+     "SWT, MC": 24100.0,
+     "Morrow, MC": 25000.0,
+     "SWT, median": 7270.0,
+     "Morrow, median": 8260.0,
+     "Walker, NASA": 2570.0
+    },
+    "worst_curve": 2570.0,
+    "middle": 8260.0,
+    "best_curve": 25000.0,
+    "worst_curve_safe": 440.0
+   },
+   "dry fire, likely, finer cords | signed": {
+    "by_curve": {
+     "SWT, MC": 533.0,
+     "Morrow, MC": 485.0,
+     "SWT, median": 919.0,
+     "Morrow, median": 1810.0,
+     "Walker, NASA": 464.0
+    },
+    "worst_curve": 464.0,
+    "middle": 533.0,
+    "best_curve": 1810.0,
+    "worst_curve_safe": 79.6
+   },
+   "dry fire, likely, half step | plane": {
+    "by_curve": {
+     "SWT, MC": 27900.0,
+     "Morrow, MC": 28500.0,
+     "SWT, median": 7040.0,
+     "Morrow, median": 7580.0,
+     "Walker, NASA": 2140.0
+    },
+    "worst_curve": 2140.0,
+    "middle": 7580.0,
+    "best_curve": 28500.0,
+    "worst_curve_safe": 368.0
+   },
+   "dry fire, likely, half step | signed": {
+    "by_curve": {
+     "SWT, MC": 569.0,
+     "Morrow, MC": 512.0,
+     "SWT, median": 834.0,
+     "Morrow, median": 1630.0,
+     "Walker, NASA": 378.0
+    },
+    "worst_curve": 378.0,
+    "middle": 569.0,
+    "best_curve": 1630.0,
+    "worst_curve_safe": 64.7
+   },
+   "shot 190 gr | plane": {
+    "by_curve": {
+     "SWT, MC": null,
+     "Morrow, MC": null,
+     "SWT, median": 448000000000.0,
+     "Morrow, median": 14800000000.0,
+     "Walker, NASA": 347000000000000.0
+    },
+    "worst_curve": 14800000000.0,
+    "middle": 347000000000000.0,
+    "best_curve": null,
+    "worst_curve_safe": 2540000000.0
+   },
+   "shot 190 gr | signed": {
+    "by_curve": {
+     "SWT, MC": 2780000000.0,
+     "Morrow, MC": 97400000000.0,
+     "SWT, median": 1930000.0,
+     "Morrow, median": 36300000.0,
+     "Walker, NASA": 36900.0
+    },
+    "worst_curve": 36900.0,
+    "middle": 36300000.0,
+    "best_curve": 97400000000.0,
+    "worst_curve_safe": 6320.0
+   }
+  }
+ },
+ "parts": {
+  "Cable mount w13, slot edge": {
+   "smax": 362.0,
+   "smin": 0.0,
+   "follows": "cable",
+   "source": "docs/dryfire/parts/tens.json w13",
+   "dry fire, likely": {
+    "by_curve": {
+     "SWT, MC": 1550000.0,
+     "Morrow, MC": 3350000.0,
+     "SWT, median": 77700.0,
+     "Morrow, median": 315000.0,
+     "Walker, NASA": 11300.0
+    },
+    "worst_curve": 11300.0,
+    "middle": 315000.0,
+    "best_curve": 3350000.0,
+    "worst_curve_safe": 1930.0
+   },
+   "dry fire, high corner": {
+    "by_curve": {
+     "SWT, MC": 590000.0,
+     "Morrow, MC": 953000.0,
+     "SWT, median": 40800.0,
+     "Morrow, median": 156000.0,
+     "Walker, NASA": 6870.0
+    },
+    "worst_curve": 6870.0,
+    "middle": 156000.0,
+    "best_curve": 953000.0,
+    "worst_curve_safe": 1180.0
+   }
+  },
+  "Cable mount w13, rear corner": {
+   "smax": 347.0,
+   "smin": 0.0,
+   "follows": "cable",
+   "source": "same",
+   "dry fire, likely": {
+    "by_curve": {
+     "SWT, MC": 2870000.0,
+     "Morrow, MC": 7630000.0,
+     "SWT, median": 108000.0,
+     "Morrow, median": 464000.0,
+     "Walker, NASA": 13900.0
+    },
+    "worst_curve": 13900.0,
+    "middle": 464000.0,
+    "best_curve": 7630000.0,
+    "worst_curve_safe": 2380.0
+   },
+   "dry fire, high corner": {
+    "by_curve": {
+     "SWT, MC": 1090000.0,
+     "Morrow, MC": 2200000.0,
+     "SWT, median": 56400.0,
+     "Morrow, median": 229000.0,
+     "Walker, NASA": 8420.0
+    },
+    "worst_curve": 8420.0,
+    "middle": 229000.0,
+    "best_curve": 2200000.0,
+    "worst_curve_safe": 1440.0
+   }
+  },
+  "Cable knob w13, foot's edge": {
+   "smax": 363.0,
+   "smin": 0.0,
+   "follows": "cable",
+   "source": "same, w13_fine, one node still climbing",
+   "dry fire, likely": {
+    "by_curve": {
+     "SWT, MC": 1490000.0,
+     "Morrow, MC": 3170000.0,
+     "SWT, median": 76100.0,
+     "Morrow, median": 308000.0,
+     "Walker, NASA": 11100.0
+    },
+    "worst_curve": 11100.0,
+    "middle": 308000.0,
+    "best_curve": 3170000.0,
+    "worst_curve_safe": 1910.0
+   },
+   "dry fire, high corner": {
+    "by_curve": {
+     "SWT, MC": 567000.0,
+     "Morrow, MC": 902000.0,
+     "SWT, median": 39900.0,
+     "Morrow, median": 152000.0,
+     "Walker, NASA": 6780.0
+    },
+    "worst_curve": 6780.0,
+    "middle": 152000.0,
+    "best_curve": 902000.0,
+    "worst_curve_safe": 1160.0
+   }
+  },
+  "Limb clamp, slot face over the bore": {
+   "smax": 484.0,
+   "smin": -45.0,
+   "follows": "axle",
+   "source": "settle/parts_fe.json clamp_s; swing u 1.15 x 460",
+   "dry fire, likely": {
+    "by_curve": {
+     "SWT, MC": 14800.0,
+     "Morrow, MC": 7890.0,
+     "SWT, median": 6790.0,
+     "Morrow, median": 17300.0,
+     "Walker, NASA": 2190.0
+    },
+    "worst_curve": 2190.0,
+    "middle": 7890.0,
+    "best_curve": 17300.0,
+    "worst_curve_safe": 375.0
+   },
+   "dry fire, high corner": {
+    "by_curve": {
+     "SWT, MC": 6800.0,
+     "Morrow, MC": 3350.0,
+     "SWT, median": 3800.0,
+     "Morrow, median": 9420.0,
+     "Walker, NASA": 1470.0
+    },
+    "worst_curve": 1470.0,
+    "middle": 3800.0,
+    "best_curve": 9420.0,
+    "worst_curve_safe": 252.0
+   }
+  },
+  "Limb clamp, cap's bore mouth": {
+   "smax": 507.0,
+   "smin": -49.0,
+   "follows": "axle",
+   "source": "settle/parts_fe.json clamp_s; swing: SHOT-CORD 0.70 x 338 at 2020 N, x 4750 / 2020",
+   "dry fire, likely": {
+    "by_curve": {
+     "SWT, MC": 7660.0,
+     "Morrow, MC": 3670.0,
+     "SWT, median": 4890.0,
+     "Morrow, median": 12000.0,
+     "Walker, NASA": 1750.0
+    },
+    "worst_curve": 1750.0,
+    "middle": 4890.0,
+    "best_curve": 12000.0,
+    "worst_curve_safe": 300.0
+   },
+   "dry fire, high corner": {
+    "by_curve": {
+     "SWT, MC": 3570.0,
+     "Morrow, MC": 1670.0,
+     "SWT, median": 2750.0,
+     "Morrow, median": 6570.0,
+     "Walker, NASA": 1170.0
+    },
+    "worst_curve": 1170.0,
+    "middle": 2750.0,
+    "best_curve": 6570.0,
+    "worst_curve_safe": 201.0
+   }
+  },
+  "Riser, window end": {
+   "smax": 359.0,
+   "smin": 0.0,
+   "follows": "axle",
+   "source": "settle/parts.md u 0.78 x 460",
+   "dry fire, likely": {
+    "by_curve": {
+     "SWT, MC": 2070000.0,
+     "Morrow, MC": 5010000.0,
+     "SWT, median": 84100.0,
+     "Morrow, median": 362000.0,
+     "Walker, NASA": 10400.0
+    },
+    "worst_curve": 10400.0,
+    "middle": 362000.0,
+    "best_curve": 5010000.0,
+    "worst_curve_safe": 1780.0
+   },
+   "dry fire, high corner": {
+    "by_curve": {
+     "SWT, MC": 941000.0,
+     "Morrow, MC": 1930000.0,
+     "SWT, median": 46600.0,
+     "Morrow, median": 192000.0,
+     "Walker, NASA": 7100.0
+    },
+    "worst_curve": 7100.0,
+    "middle": 192000.0,
+    "best_curve": 1930000.0,
+    "worst_curve_safe": 1220.0
+   }
+  },
+  "Rear limb holder (6061), inner corner": {
+   "smax": 229.0,
+   "smin": 0.0,
+   "follows": "axle",
+   "su": 310.0,
+   "e": 68900.0,
+   "only_median": true,
+   "source": "settle/parts.md u 0.83 x 276; Su 310 assumed",
+   "dry fire, likely": {
+    "by_curve": {
+     "SWT, median": 26000.0,
+     "Morrow, median": 91800.0
+    },
+    "worst_curve": 26000.0,
+    "middle": 26000.0,
+    "best_curve": 91800.0,
+    "worst_curve_safe": 4450.0
+   },
+   "dry fire, high corner": {
+    "by_curve": {
+     "SWT, median": 14700.0,
+     "Morrow, median": 49900.0
+    },
+    "worst_curve": 14700.0,
+    "middle": 14700.0,
+    "best_curve": 49900.0,
+    "worst_curve_safe": 2520.0
+   }
+  }
+ }
+}

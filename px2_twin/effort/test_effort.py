@@ -500,7 +500,9 @@ def test_strings_and_pass_through():
         r = BY_ID[rid]
         assert (r["allowable"], r["source_allowable"], r["tag"]) == (settle[key]["limit"], old, "assumed"), rid
         assert f"{old:.0f} N" in r["allowable_basis"], rid  # the other estimate is named
-        assert round(row_value(r, dry)["u"], 2) == settle[key]["u"]["**settled 5050**"], rid
+        # STRING-SWING: the string is judged on its peak over 60 ms (3100 N, u 0.85 -> 1.00), settle's table stops after the first swing
+        want = settle[key]["u"]["**settled 5050**"] if rid == "cable_eye" else round(_json("docs/dryfire/swing/load.json")["design_N"] / settle[key]["limit"], 2)
+        assert round(row_value(r, dry)["u"], 2) == want >= settle[key]["u"]["**settled 5050**"], rid
     preset = _json("data/presets/str03_pick_camD_30x5.json")["limits"]
     assert BY_ID["carriage_flank"]["allowable"] == preset["w300_static_limit_MPa"]
     assert BY_ID["carriage_pin_bending"]["allowable"] == preset["pin_bending_limit_MPa"]
@@ -649,8 +651,8 @@ def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     for p in fat:
         assert s[p]["row"] in {r["id"] for r in fat[p]}, p  # fatigue is the worse one for each of them
     d = dc["dry_fire"]["parts"]
-    # old -> new: 1.94 -> 1.40, 1.03 -> 1.33 (the upper band; 1.07 with the rope's wrap pressure), 1.44 -> 1.93
-    assert round(d["cams"]["u"], 2) == 1.40 and round(d["cable_anchor"]["u"], 2) == 1.33 and round(d["knob_screw"]["u"], 2) == 1.93
+    # cams 1.40 -> 1.65: the string's peak over 60 ms, 2630 -> 3100 N (STRING-SWING); the others, old -> new: 1.03 -> 1.33 (the upper band; 1.07 with the rope's wrap pressure), 1.44 -> 1.93
+    assert round(d["cams"]["u"], 2) == 1.65 and round(d["cable_anchor"]["u"], 2) == 1.33 and round(d["knob_screw"]["u"], 2) == 1.93
     assert not any(BY_ID[v["row"]].get("bolt_only") for v in d.values() if v["row"] in BY_ID)
 
 
@@ -708,10 +710,13 @@ def test_the_cam_turns_on_its_needle_bearing_and_the_knob_on_its_m6x20():
 
 def test_design_case_loads_are_the_design_tables():
     """CAD-RESYNC-LAST: SHOT-CORD's set (was shot_load.json: 626.7 / 1376.1 / 1763.5 / 1488.3 N) and DRYFIRE-SETTLE's design run,
-    rounded as its handoff does (was rejudge's 313 kN: 1767.7 / 3584.8 / 4675.9 / 3870.8 N)."""
+    rounded as its handoff does (was rejudge's 313 kN: 1767.7 / 3584.8 / 4675.9 / 3870.8 N); the string from STRING-SWING's 60 ms runs,
+    2630 -> 3100 N, never under the first swing's peak."""
     dc = load_table()["design_case"]
     peak = _json("docs/dryfire/settle/runs.json")["real, cam t5, flat loss 0.05"]["peak"]
-    settled = {"Tp": max(peak["Tp_cam"]), "Ts": max(peak["Ts_knob"]), "pin": max(peak["axle"]), "clamp": max(peak["limb_end"])}
+    string = _json("docs/dryfire/swing/load.json")["design_N"]
+    assert string >= max(peak["Tp_cam"])
+    settled = {"Tp": string, "Ts": max(peak["Ts_knob"]), "pin": max(peak["axle"]), "clamp": max(peak["limb_end"])}
     for case, src, tol in (("shot", _json("docs/ballistics/cord/loads.json")["set"], 0.051), ("dry_fire", settled, 5.0)):
         for load, k in (("Tp_N", "Tp"), ("Ts_N", "Ts"), ("axle_N", "pin"), ("clamp_N", "clamp")):
             assert dc[case]["loads"][load] == pytest.approx(src[k], abs=tol), (case, load)

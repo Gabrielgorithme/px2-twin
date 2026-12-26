@@ -30,6 +30,9 @@ Rule 28; `run2/lock/2_build.md` "Tensioner in 15 mm stock" (approved `w13`: 14.0
    - The screw marks the slot's wall in a dry fire at the drawn knob place: 1.2 % plastic over about 1 mm3 with 9.6 kN of clamping; at 5.3 kN the screw slides about 0.5 mm and the wall still peaks at 539 MPa (elastic). Rule 28's accepted marks don't include it. Fix it by geometry or knob place first; if a small mark stays, park with that question for Gabriel.
    - Set the M8 shoulder screw's tightening torque (the sheet's 5.4 to 6.0 N m is for the old M6): sourced friction, and which clamp force is wanted. Write it in the string sheet.
 
+8. String sheet: replace the string and both cables every 500 shots or once a year, and after every dry fire (`assumed`; STRING-SWING 12-25: 5000 shots on one set is not shown).
+9. **The slot is out (12-25 evening):** it marks the arm under the knob's foot, the knob can slide, and a loose stop piece misses u 0.85 even with a perfect fit. Way forward: a plain round hole with the knob milled to the measured cable. The coordinator asks Gabriel; nothing is saved before his answer and the coordinator's go on the numbers (whole part, two densities).
+
 ## Done when
 The slot's whole travel in the CAD meets rule 28, and the sheet matches the CAD's cable path within 0.1 mm.
 

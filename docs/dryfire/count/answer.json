@@ -1,0 +1,289 @@
+[
+ {
+  "part": "Cam, string post neck",
+  "first_mark": "1st",
+  "replace": [
+   8.9,
+   67,
+   370
+  ],
+  "crack": [
+   8.9,
+   570,
+   8100
+  ],
+  "label": "simulated, sourced curves",
+  "plain": "Cams"
+ },
+ {
+  "part": "Cam, feet by the cable groove",
+  "first_mark": "1st",
+  "replace": [
+   240,
+   410,
+   5700
+  ],
+  "crack": [
+   240,
+   5200,
+   100000
+  ],
+  "label": "simulated, sourced curves",
+  "plain": null
+ },
+ {
+  "part": "Limb clamps (slot face, cap's bore mouth; dent by the axle)",
+  "first_mark": "1st",
+  "replace": [
+   200,
+   300,
+   1800
+  ],
+  "crack": [
+   200,
+   4900,
+   12000
+  ],
+  "label": "estimate from existing solves, sourced curves",
+  "plain": "Limb clamps"
+ },
+ {
+  "part": "Cable mount and knob, new shape w13",
+  "first_mark": "none expected",
+  "replace": [
+   1200,
+   1900,
+   11000
+  ],
+  "crack": [
+   1200,
+   100000,
+   100000
+  ],
+  "label": "estimate from existing solves, sourced curves",
+  "plain": "Cable mount, new shape"
+ },
+ {
+  "part": "Riser",
+  "first_mark": "none expected",
+  "replace": [
+   1200,
+   1800,
+   10000
+  ],
+  "crack": [
+   1200,
+   100000,
+   100000
+  ],
+  "label": "estimate from existing solves, sourced curves",
+  "plain": "Riser"
+ },
+ {
+  "part": "Rear limb holders",
+  "first_mark": "unknown (joint slips)",
+  "replace": [
+   2500,
+   4400,
+   26000
+  ],
+  "crack": [
+   2500,
+   26000,
+   92000
+  ],
+  "label": "UNCERTAIN: glued model (u 0.83); the real joint slips, about 2100 N of friction (assumed) against 3920 N. HOLDER-SLIP settles it",
+  "plain": "Rear limb holders (joint unsure)"
+ },
+ {
+  "part": "Rear limb holders' three M4",
+  "first_mark": "unknown (joint slips)",
+  "replace": [
+   null,
+   null,
+   null
+  ],
+  "crack": [
+   null,
+   null,
+   null
+  ],
+  "label": "UNCERTAIN: the glued model puts no load on their shanks, so no count can be read from it. HOLDER-SLIP settles it",
+  "plain": null
+ },
+ {
+  "part": "Cam axles, ASP23",
+  "first_mark": "none expected",
+  "replace": [
+   33,
+   210,
+   290
+  ],
+  "crack": [
+   170,
+   1000,
+   7300
+  ],
+  "label": "estimate, a sister steel's curve",
+  "plain": "Cam axles"
+ },
+ {
+  "part": "Shoulder screw M8 12.9 (w13)",
+  "first_mark": "none expected",
+  "replace": [
+   310,
+   1500,
+   7700
+  ],
+  "crack": [
+   1500,
+   7700,
+   38000
+  ],
+  "label": "estimate, VDI 2230",
+  "plain": null
+ },
+ {
+  "part": "Cable mount screws M4",
+  "first_mark": "none expected",
+  "replace": [
+   100,
+   520,
+   2600
+  ],
+  "crack": [
+   520,
+   2600,
+   13000
+  ],
+  "label": "estimate, VDI 2230, stress assumed",
+  "plain": "Cable mount screws"
+ },
+ {
+  "part": "Limbs",
+  "first_mark": "none expected",
+  "replace": [
+   1000,
+   10000,
+   100000
+  ],
+  "crack": [
+   10000,
+   100000,
+   100000
+  ],
+  "label": "assumed: 0.147 % reversed strain (BAL-04, older load) of 0.78 %, 10 % less strength per tenfold cycles; not solved here",
+  "plain": "Limbs (a guess)"
+ },
+ {
+  "part": "Cable",
+  "first_mark": "unknown",
+  "replace": [
+   1,
+   1,
+   1
+  ],
+  "crack": [
+   0,
+   7.4,
+   86
+  ],
+  "by_strength_N": {
+   "4777": {
+    "low 4740 N, EA 272": 0,
+    "likely 5050 N": 0,
+    "high 5350 N": 0
+   },
+   "5050": {
+    "low 4740 N, EA 272": 1.6,
+    "likely 5050 N": 0,
+    "high 5350 N": 0
+   },
+   "5500": {
+    "low 4740 N, EA 272": 4.9,
+    "likely 5050 N": 2.7,
+    "high 5350 N": 0
+   },
+   "5940": {
+    "low 4740 N, EA 272": 12,
+    "likely 5050 N": 7.4,
+    "high 5350 N": 2.7
+   },
+   "6500": {
+    "low 4740 N, EA 272": 32,
+    "likely 5050 N": 21,
+    "high 5350 N": 8.1
+   },
+   "7200": {
+    "low 4740 N, EA 272": 86,
+    "likely 5050 N": 63,
+    "high 5350 N": 25
+   },
+   "8000": {
+    "low 4740 N, EA 272": 210,
+    "likely 5050 N": 160,
+    "high 5350 N": 69
+   }
+  },
+  "label": "strength assumed; rope curve measured on another rope. Not one number: read by_strength_N",
+  "plain": "Cable (strength unknown)"
+ },
+ {
+  "part": "String",
+  "first_mark": "unknown",
+  "replace": [
+   1,
+   1,
+   1
+  ],
+  "crack": [
+   0,
+   5.9,
+   160
+  ],
+  "by_strength_N": {
+   "3091": {
+    "low 4740 N, EA 272": 0,
+    "likely 5050 N": 0,
+    "high 5350 N": 0,
+    "likely 5050 N, first swing only": 3.1
+   },
+   "3500": {
+    "low 4740 N, EA 272": 1.2,
+    "likely 5050 N": 1.3,
+    "high 5350 N": 0,
+    "likely 5050 N, first swing only": 12
+   },
+   "4000": {
+    "low 4740 N, EA 272": 5.7,
+    "likely 5050 N": 5.9,
+    "high 5350 N": 0,
+    "likely 5050 N, first swing only": 45
+   },
+   "4660": {
+    "low 4740 N, EA 272": 26,
+    "likely 5050 N": 24,
+    "high 5350 N": 2.3,
+    "likely 5050 N, first swing only": 160
+   }
+  },
+  "label": "as the cable; highest pull 3130 N, nine in ten dry fires stay under 3100 N (docs/dryfire/swing)",
+  "plain": "String (strength unknown)"
+ },
+ {
+  "part": "Cam needle bearings",
+  "first_mark": "1st",
+  "replace": [
+   1,
+   5,
+   20
+  ],
+  "crack": [
+   null,
+   null,
+   null
+  ],
+  "label": "assumed; 2.44 x its static rating, dent about 2.17 um; no data on cracking",
+  "plain": "Cam bearings, rough running (a guess)"
+ }
+]

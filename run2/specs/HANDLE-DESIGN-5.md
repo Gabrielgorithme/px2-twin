@@ -22,6 +22,7 @@ DESIGN_LOCK rule 2; "no custom steel parts" (12-24): milled parts 7075, bought d
 3. Whole motion in 3D: no contact, 2 mm or more to the arm's sweep, finger room at the links (no pinching), release not opened by a hand pressing or sliding (105 N along the grip).
 4. Solve in both positions, knock and cocking, with real contact at the pins: ears on the bow (0.84 by hand), the cam's horn (0.80 in 2D), stubs, short links, bones, base. Two meshes where u is 0.6 or more. Big solves on Winder.
 5. If it can't hold 0.85, or is clearly worse in the hand than option 2: draw the same handle with Thumb ledge, his backup, and show both. Compare the two in a short table either way: width, parts, set-ups, mass, play, how it feels to use.
+   **Grip finish (Gabriel 12-25, required):** the knurl of his first prototype (crossed ball-end-mill passes, zones with flowing borders, a smooth band between) "or something better". Photo: `C:/PX2work/run2_state/cards/handle_ref/first_prototype_ball_mill_knurl.jpg` (local only).
 6. For him: one picture, down and folded side by side, bow's real materials, almost no text. No film, no picture series (Gabriel 12-25: "Let's stop with the images and animations"). Park with it: is this the handle to put in the CAD?
 
 ## Done when
