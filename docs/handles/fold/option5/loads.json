@@ -1,0 +1,136 @@
+{
+ "knock down": {
+  "key_N": [
+   -3918.7,
+   "knock down 195"
+  ],
+  "stop_or_seat_N": [
+   1826.9,
+   "knock down 15"
+  ],
+  "A0_N": [
+   2055.9,
+   "knock down 195"
+  ],
+  "B0_N": [
+   1739.6,
+   "knock down 0"
+  ],
+  "A_N": [
+   2055.9,
+   "knock down 195"
+  ],
+  "foot_moment_most_Nm": [
+   38.8,
+   "knock down 0"
+  ],
+  "foot_moment_least_Nm": [
+   -62.1,
+   "knock down 185"
+  ],
+  "carried_by": [
+   "key",
+   "stop"
+  ]
+ },
+ "knock folded": {
+  "key_N": [
+   999.0,
+   "knock folded 185"
+  ],
+  "stop_or_seat_N": [
+   1696.5,
+   "knock folded 5"
+  ],
+  "A0_N": [
+   3209.0,
+   "knock folded 30"
+  ],
+  "B0_N": [
+   3226.5,
+   "knock folded 40"
+  ],
+  "A_N": [
+   3024.0,
+   "knock folded 35"
+  ],
+  "foot_moment_most_Nm": [
+   44.8,
+   "knock folded 240"
+  ],
+  "foot_moment_least_Nm": [
+   -44.8,
+   "knock folded 55"
+  ],
+  "carried_by": [
+   "key",
+   "seat"
+  ]
+ },
+ "cocking": {
+  "key_N": [
+   0.0,
+   "cocking 0"
+  ],
+  "stop_or_seat_N": [
+   401.1,
+   "cocking 33"
+  ],
+  "A0_N": [
+   1202.1,
+   "cocking 30"
+  ],
+  "B0_N": [
+   1180.2,
+   "cocking 31"
+  ],
+  "A_N": [
+   1171.0,
+   "cocking 30"
+  ],
+  "foot_moment_most_Nm": [
+   23.9,
+   "cocking 31"
+  ],
+  "foot_moment_least_Nm": [
+   2.2,
+   "cocking 0"
+  ],
+  "carried_by": [
+   "seat"
+  ]
+ },
+ "jammed": {
+  "key_N": [
+   0.0,
+   "jammed 0"
+  ],
+  "stop_or_seat_N": [
+   407.7,
+   "jammed 29"
+  ],
+  "A0_N": [
+   2003.5,
+   "jammed 0"
+  ],
+  "B0_N": [
+   1914.0,
+   "jammed 0"
+  ],
+  "A_N": [
+   1995.5,
+   "jammed 0"
+  ],
+  "foot_moment_most_Nm": [
+   33.5,
+   "jammed 0"
+  ],
+  "foot_moment_least_Nm": [
+   17.3,
+   "jammed 44"
+  ],
+  "carried_by": [
+   "seat"
+  ]
+ }
+}

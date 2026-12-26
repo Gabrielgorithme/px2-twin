@@ -1,0 +1,36 @@
+{
+ "label": "simulated on CAD geometry, mm",
+ "carriage_under_the_guide": {
+  "today": {
+   "gap": 1.9,
+   "part": "3x7.5 Dowel#1",
+   "at_x_z": [
+    -172.2,
+    18.49
+   ]
+  },
+  "new": {
+   "gap": 1.4,
+   "part": "3x7.5 Dowel#1",
+   "at_x_z": [
+    -170.7,
+    18.49
+   ]
+  }
+ },
+ "top_of_the_plates_slot_to_the_new_underside": {
+  "rear": 0.79,
+  "front": 1.27
+ },
+ "nut_when_it_turns": {
+  "today": 1.09,
+  "new_corner": 2.05
+ },
+ "top_side": "nothing above today's underside changes: bolt, vanes, string and the carriage's swing over the guide keep today's gaps",
+ "walls_in_the_strip": {
+  "over the pockets (roof)": 0.95,
+  "over them, at a corner relief": 0.78,
+  "under the rear pocket": 0.79,
+  "under it, at a corner relief": 0.62
+ }
+}

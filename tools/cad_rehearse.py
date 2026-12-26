@@ -151,6 +151,11 @@ def outcome(text: str) -> dict:
         data = env.get("data")
     except (ValueError, AttributeError):
         env, data = {}, None
+    if isinstance(data, dict) and data.get("truncated"):      # over the server's output cap: the whole of it is in this file
+        try:
+            data = json.loads(Path(data["file"]).read_text(encoding="utf-8"))
+        except (OSError, ValueError, KeyError):
+            pass
     if isinstance(data, dict) and "ok" in data and "why" in data:
         return data
     err = env.get("error") or {}

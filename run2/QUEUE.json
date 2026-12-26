@@ -2705,6 +2705,67 @@
    "test_budget_min": 5
   },
   {
+   "id": "GUIDE-GLUE",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "DRYFIRE-HITS"
+   ],
+   "dep_reason": {
+    "DRYFIRE-HITS": "its loads and model"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Does the bolt guide stay in with the features it already has",
+   "spec": "run2/specs/GUIDE-GLUE.md",
+   "acceptance": [
+    "One recommendation against GUIDE-HOLD's four screws, with the bond's or lug's numbers at the worst dry-fire load, one picture and one question."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 5
+  },
+  {
+   "id": "HANDLE-WORRIES",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Everything that will really go wrong with the folding handle",
+   "spec": "run2/specs/HANDLE-WORRIES.md",
+   "acceptance": [
+    "One plain page: worries sorted into fix, mock-up, paranoid, each fix concrete."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 5
+  },
+  {
+   "id": "HANDLE-DESIGN-6",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [
+    "HANDLE-DESIGN-5"
+   ],
+   "dep_reason": {
+    "HANDLE-DESIGN-5": "the design it changes"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The handle with a smaller linkage, a harmonious upper part, and the real worries fixed",
+   "spec": "run2/specs/HANDLE-DESIGN-6.md",
+   "acceptance": [
+    "One design with solids, size behind the grip old against new, u <= 0.85, worries answered, a 3D page with before and new; parked for his go."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
    "id": "HOLDER-CAD",
    "tier": 2,
    "mode": "auto",
@@ -2727,6 +2788,28 @@
    "audit": "full"
   },
   {
+   "id": "PLATE-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "MID-WEB"
+   ],
+   "dep_reason": {
+    "MID-WEB": "the shape it draws"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The inner plates' rounded notch and the bolt guide's closed pockets in his CAD",
+   "spec": "run2/specs/PLATE-CAD.md",
+   "acceptance": [
+    "Saved with a clean rebuild; at least 0.2 mm to the carriage over its whole travel; old against new picture."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-MOUNT",
    "tier": 2,
    "mode": "auto",
@@ -2736,10 +2819,12 @@
     "CAD-RESYNC-LAST",
     "EFFORT-EYE-AXLE",
     "FIELDS-TODAY",
-    "HOLDER-CAD", "MOUNT-TAKEUP"
+    "PLATE-CAD",
+    "GUIDE-LUG", "HOLDER-CAD", "MOUNT-TAKEUP"
    ],
    "dep_reason": {
-    "HOLDER-CAD": "one read-in for both edits", "MOUNT-TAKEUP": "it saves the mount again; one read-in after it",
+    "PLATE-CAD": "one read-in for all these edits",
+    "GUIDE-LUG": "the same guide, one read-in after it", "HOLDER-CAD": "one read-in for both edits", "MOUNT-TAKEUP": "it saves the mount again; one read-in after it",
     "FIELDS-TODAY": "it edits the same marks in test_field_shape",
     "EFFORT-EYE-AXLE": "it edits the same Effort rows",
     "DRYFIRE-PARTS-CAD": "the parts it reads",
@@ -2885,6 +2970,49 @@
    "est_h": 1.5,
    "mem_class": "light",
    "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "HOLDER-THREAD",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "HOLDER-CAD"
+   ],
+   "dep_reason": {
+    "HOLDER-CAD": "the saved shape and its model"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The riser's first thread at the rear limb holder, judged for a dry fire and 25 000 shots",
+   "spec": "run2/specs/HOLDER-THREAD.md",
+   "acceptance": [
+    "The first thread's u in a dry fire and in fatigue on a real thread mouth, or a fix with exact dimensions; one tightening torque in the order list."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 5
+  },
+  {
+   "id": "GUIDE-LUG",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "PLATE-CAD"
+   ],
+   "dep_reason": {
+    "PLATE-CAD": "the saved shape it corrects"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_drift.py",
+   "title": "A larger round at the bolt guide's front lug, and its play in the assembly notes",
+   "spec": "run2/specs/GUIDE-LUG.md",
+   "acceptance": [
+    "Front lug at u 0.85 or less at 9 in 10, or a written reason why it stays; play of 0.05 mm (0.1 at most) in the drawing and assembly notes."
+   ],
+   "est_h": 1,
+   "mem_class": "medium",
+   "test_budget_min": 15,
    "audit": "full"
   }
  ]

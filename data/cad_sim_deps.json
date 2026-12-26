@@ -196,6 +196,7 @@
    "group": "limb root (RearLimbHolder, TopCylLimbRetainer, BottomCylLimbRetainer, LimbCushion: same function)",
    "also": [
     "RearLimbHolder",
+    "8x12 Dowel",
     "TopCylLimbRetainer",
     "BottomCylLimbRetainer",
     "LimbCushion"
