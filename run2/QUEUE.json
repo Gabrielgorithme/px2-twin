@@ -2820,11 +2820,13 @@
     "EFFORT-EYE-AXLE",
     "FIELDS-TODAY",
     "PLATE-CAD",
-    "GUIDE-LUG", "HOLDER-CAD", "MOUNT-TAKEUP"
+    "GUIDE-LUG",
+    "HOLDER-PINHOLE", "HOLDER-CAD", "MOUNT-TAKEUP"
    ],
    "dep_reason": {
     "PLATE-CAD": "one read-in for all these edits",
-    "GUIDE-LUG": "the same guide, one read-in after it", "HOLDER-CAD": "one read-in for both edits", "MOUNT-TAKEUP": "it saves the mount again; one read-in after it",
+    "GUIDE-LUG": "the same guide, one read-in after it",
+    "HOLDER-PINHOLE": "the holders again, one read-in after it", "HOLDER-CAD": "one read-in for both edits", "MOUNT-TAKEUP": "it saves the mount again; one read-in after it",
     "FIELDS-TODAY": "it edits the same marks in test_field_shape",
     "EFFORT-EYE-AXLE": "it edits the same Effort rows",
     "DRYFIRE-PARTS-CAD": "the parts it reads",
@@ -3011,6 +3013,28 @@
     "Front lug at u 0.85 or less at 9 in 10, or a written reason why it stays; play of 0.05 mm (0.1 at most) in the drawing and assembly notes."
    ],
    "est_h": 1,
+   "mem_class": "medium",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "HOLDER-PINHOLE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "HOLDER-THREAD"
+   ],
+   "dep_reason": {
+    "HOLDER-THREAD": "its finding and its model"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_drift.py",
+   "title": "The rear limb holder's pin hole back under the target in a dry fire",
+   "spec": "run2/specs/HOLDER-PINHOLE.md",
+   "acceptance": [
+    "Holder and riser pin holes at u 0.85 or less in a dry fire at both ends of the tightening, saved in his CAD; or a parked question with the best shape."
+   ],
+   "est_h": 2,
    "mem_class": "medium",
    "test_budget_min": 15,
    "audit": "full"

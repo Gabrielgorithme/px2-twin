@@ -42,6 +42,7 @@ DRYFIRE-PARTS-CAD draws the slimmer, dry-fire-proof mount (Tensioner, cable knob
 - EFFORT-EYE-AXLE, FIELDS-TODAY: same rows and marks
 - MOUNT-TAKEUP: the mount's last edit
 - HOLDER-CAD: the holders' last edit
+- HOLDER-PINHOLE: the holders' and riser pin hole's last edit
 - PLATE-CAD: the plates' last edit
 - GUIDE-LUG: the bolt guide's last edit
 
