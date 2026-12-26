@@ -3,6 +3,15 @@
 ## Why
 Gabriel, 12-26, after comparing four grips on the 3D page: "My pick : A with wood on top". Grip A: his first prototype's swept line, a polished metal band from the bow to the toe between two knurled walnut fields, walnut cheeks on the upper part. It is a drawing with hand sums only. This task gives it the same proof HANDLE-DESIGN-6 gave the old grip, on the same hinge. He gives the CAD go himself, later: nothing here touches his CAD.
 
+## Changed on 12-26, 23:45: the hand goes up (read this first, it wins over the lines below)
+Gabriel: "Last thing I'm worrying about is ergonomics with the trigger", then "pick the simpler option (I'm guessing changing the handle or folding mechanism since those are fresh and the trigger took weeks of studies to be validated)", for his own large hand only, "using creative ways if necessary". Two independent checks (`C:/PX2work/scratch/ergo/measure/REPORT.md`, `ergo/model/REPORT.md`) found the hand about 20 mm too low under the folding arm. The coordinator chose the simpler of two designs: **the whole folding handle 21 mm higher, the bow body 21 mm shorter** (`C:/PX2work/scratch/hinge_up/1/result/`: `NOTES.md` first, `solids/`, `handle.json`, `motion.json`). Everything below applies to THAT shape; `result_pick/` is superseded.
+- Solve first: the bones beside the side plates (2.8 mm left over the new pocket, hand sum u 0.5), then the bow piece's ears and foot (new), the three M6 and the two cross M4 that are left in the shorter bow body, the key with its straight rod, the tongue, sideways.
+- The lever now LIFTS to open. Check by hand sum that no push, squeeze or friction of a thumb opens it, down and folded, and that the 400 N knock doesn't.
+- Least gaps there are 0.3 to 0.9 mm at the end stop: say what his milling tolerance (about 0.05 mm) and pin slack make of them, and open them up inside if they can touch.
+- After any change of shape run `judge.py <folder>` in `C:/PX2work/scratch/ergo/model/` (read its checks and score, not its verdict word): 0 checks failed, both hands.
+- HandleMiddle carries the tongue and needs 7075; the 12-07 BOM says 6061-T6: put it in the CAD list and the order list source.
+- Mock-up files: the new shape, with the trigger as a fixed piece at its place, so he can feel the finger. The old ones in `scratch/grip/mockup/` move to a subfolder `old/`.
+
 ## Inputs to use, not re-derive
 - `C:/PX2work/scratch/grip/A/result_pick/`: `for_fe.md` first (solids, frame, thin places, what to check first), `NOTES.md`, `handle.json`, `solids/` (STEP of bones, woods, core; the bow body halves and cheeks as STL). READ ONLY: copy what you use
 - The hinge, loads and solves: branch `run2/HANDLE-DESIGN-6`, `docs/handles/fold/option6/` (`fe.py`, `loads.py`, `check.py`, `DESIGN.md`) and `docs/handoffs/HANDLE-DESIGN-6.md`; today's other solids `C:/PX2work/scratch/handle_6_solids/`
