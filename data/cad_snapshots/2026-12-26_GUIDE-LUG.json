@@ -1,0 +1,46 @@
+{
+ "task": "GUIDE-LUG",
+ "date": "2026-12-26",
+ "label": "measured in CAD (read back from disk after the save, local SolidWorks 2025)",
+ "approval": "margin by geometry without asking (Gabriel 12-21); lugs and pockets: Gabriel 12-26 (run2/lock/2_build.md, Bolt guide, settled)",
+ "backup": {
+  "zip": "PX2/_backups/PX2_backup_2026-12-26_GUIDE-LUG_run2.zip",
+  "note": "235 files compared after the save and after PX2 was closed: only BoltGuide differs"
+ },
+ "changed_files": {
+  "Components/BoltGuide.SLDPRT": {
+   "before": "fa8402548bbbffcb0c94719f585fb865a10182946ebe88d2fbc5d6e7ab4b0e09",
+   "after": "7721153ef90c11cdcacc74f79a9ed285ccc30a4db6de070f17bfdf84c893ed13"
+  }
+ },
+ "changed_dimensions_mm": {
+  "LugRound_R@Sketch_LugFront": [
+   2.0,
+   4.0
+  ],
+  "LugFront_L@Sketch_LugFront": [
+   8.0,
+   6.7
+  ],
+  "LugFront_X@Sketch_LugFront": [
+   135.9,
+   136.55
+  ]
+ },
+ "read_back_after": {
+  "Components/BoltGuide.SLDPRT": {
+   "volume_mm3": 3743.118,
+   "mass_g": 10.1064,
+   "material": "6061-T6 (SS)",
+   "errors": [],
+   "volume_before_mm3": 3745.302
+  }
+ },
+ "PX2_read_only": {
+  "Preload": {
+   "errors_after_rebuild": [],
+   "guide_overlaps": []
+  },
+  "Load": "not read; the slider is the same in both"
+ }
+}

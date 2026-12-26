@@ -38,7 +38,7 @@ EVEN = 1400.0  # N mm
 W_BAR = 12.27  # mm3, the bar beside the lug (hold.guide_section at x -42 to -27.5; its own columns at the old lug's reliefs, now filled, are lower)
 PLAYS = (0.05, 0.10, 0.15)
 # name: (round R, lug length L); "cad": the saved CAD part, solid named in solids.json with its R and L
-SHAPES = {"today": (2.0, 8.0), "R3": (3.0, 8.0), "R3_L75": (3.0, 7.5), "R4_L7": (4.0, 7.0), "R4": (4.0, 8.0), "R6": (6.0, 8.0), "R6_L65": (6.0, 6.5)}
+SHAPES = {"today": (2.0, 8.0), "R3": (3.0, 8.0), "R4_L7": (4.0, 7.0), "R6": (6.0, 8.0), "R6_L65": (6.0, 6.5)}
 
 
 def reach(r: float) -> float:

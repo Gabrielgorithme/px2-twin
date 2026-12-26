@@ -78,3 +78,21 @@ the CAD radius, lock 6 "Machinable internal corners").
 
 Drawn R0.75 in the CAD (SEAR-EDGE, 12-21). Cut them with the r 0.75 corner-radius end mill or a ball end mill of R0.75 or less,
 stepped over the round. Never sharp: the sharp steps had no finite stress. Highest step u 0.498 (600 N latched, simulated, converged).
+
+## SliderBody_MidPlateV2, its mirror and BoltGuide: lugs in closed pockets (these parts have no drawing sheet; this is their note)
+
+Source: PLATE-CAD and GUIDE-LUG, 2026-12-26 (CAD read back; stresses simulated on assumed dry-fire inputs, 9 in 10).
+
+**Play of the guide's lugs in the plates' pockets, up and down: 0.05 mm as drawn, 0.1 mm at most. Check it with feeler gauges.**
+
+| Pocket height against lug height | CAD |
+|---|---|
+| Rear pocket / rear lug | 2.15 / 2.1 |
+| Front pocket / front lug | 1.75 / 1.7 |
+
+- Why: with more play the plate's rear pocket is hit harder, u 0.62 at 0.05 mm, 0.75 at 0.10, 0.85 at 0.15 (limit 460 MPa).
+- **Cut the pockets first, then the guide's lug tops to fit them:** take the lug tops down in small steps until the lug slides in by hand with a
+  0.05 feeler beside it and a 0.10 one does not go. If a 0.10 goes in, make the guide again, not the plates.
+- Plates, from the inner face: 1.2 mm end mill for the pockets (corners R0.6, 1.1 deep). Break the pockets' edges by 0.2.
+- Guide, from the top: **the front lug runs into the bar's side with R4.0 at all four ends** (R2.0 before 12-26). An end mill of D8 or less, following
+  the outline. Never smaller or square there: the bar bends most at that spot. The rear lug keeps its R1.0 at the front and its R0.6 reliefs at the rear.

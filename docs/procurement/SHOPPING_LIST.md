@@ -473,6 +473,10 @@ Total: **26.26 €** + shipping (not read).
 - **Limb-clamp M4 x 14 (8, two per clamp, through the black POM spacers):** 1.0 N·m, then re-tighten to 1.0 N·m once
   after the first shooting session (POM settles). Not more: at a full M4 hand torque the spacer sees up to 76 MPa.
   Without a torque driver, 1.0 N·m is about 1.5 kg pulled at the end of the long arm (70 mm) of the 3 mm hex key.
+- **Bolt guide between the two inner plates (PLATE-CAD, GUIDE-LUG 12-26; no screws, no glue):** 1. Lay the guide's lugs in the pockets of one inner plate.
+  2. Push the guide down on the pocket floors and check the gap between lug top and pocket roof, front and rear: **a 0.05 mm feeler goes in, a 0.10 mm
+  one does not.** Do the same in the other plate. 3. Close the second inner plate over the pins. The guide must then still move a hair up and down and
+  not rattle along the bow. To take it out, one inner plate has to come off. **After any dry fire** look at the round ends of the guide's front lugs: a bend or a crack means a new guide.
 - **Cam axle length (P17), before the final grind of each axle:** measure the bore depth of its two clamps and the cam-to-clamp room, and grind
   the axle to the measured floor-to-floor distance less 0.1 (26.2 nominal, so 26.1). Never under 26.0: the clamps would touch the cam. The 17 mm
   by the punch's head are not used.
