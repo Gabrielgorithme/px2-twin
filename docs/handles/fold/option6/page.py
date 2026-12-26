@@ -48,7 +48,7 @@ def bow():
     old = {re.sub(r"\W", "_", n): n for n in ("HandleLeft#1", "HandleMiddle#1", "HandleRight#1")}
     halves = [np.load(R + f"build/bow_{k}.npz") for k in old]
     o = np.cumsum([0] + [len(h["v"]) for h in halves])
-    out = [B.record("bow body", "al", "bow", np.vstack([h["v"] for h in halves]), np.vstack([h["f"] + k for h, k in zip(halves, o)]), id="", apart=0, around=1, set="before", body=1)]
+    out = [B.record("bow body", "al", "bow", np.vstack([h["v"] for h in halves]), np.vstack([h["f"] + k for h, k in zip(halves, o)]), id="", apart=0, set="before", body=1)]
     out += [r for r in json.load(open(R + "build/bow.json")) if r["name"] != "bow body"]
     json.dump(out, open(W / "bow.json", "w"))
 

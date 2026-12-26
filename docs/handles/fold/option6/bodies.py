@@ -14,7 +14,7 @@ import sys
 import gmsh
 import numpy as np
 import trimesh
-from shapely.geometry import Point, Polygon, box
+from shapely.geometry import LineString, Point
 
 import links as L
 from links import A0, B0, A, B, D, HERE, I, M, O2, loc, near  # noqa: F401
@@ -106,18 +106,30 @@ def bow_piece(rounds=True):
 
 
 def foot_bead(sg):
-    """Round between an ear's outside and the plate, drawn as a solid: along the plate's thin part, up to the ramp."""
-    r, yo, t = D["ear_foot_r"], D["plate_out"], O2.D_["base_t"] - O2.D_["stop_screw_proud"]
-    a, c = M.face_pt(D["root_z"][0] + 0.9), M.face_pt(5.5)                 # from the plate's lower edge to its thicker top
-    n, e = M.N, 0.4
-    q = lambda p, o: tuple(np.asarray(p) + n * o)
-    y0, y1 = sorted((sg * (yo - e), sg * (yo + r)))
-    k = plate(Polygon([q(a, t - e), q(c, t - e), q(c, t + r), q(a, t + r)]), y0, y1)
-    v = M.S * (float(np.linalg.norm(np.asarray(c) - a)) + 6)
-    v = v if (np.asarray(c) - a) @ v > 0 else -v
-    p = np.asarray(a) + n * (t + r - 0.03) - v / np.linalg.norm(v) * 3
-    k = cut(k, [(3, occ.addCylinder(p[0], sg * (yo + r - 0.03), p[1], v[0], 0, v[1], r))])
-    return k
+    """Round between an ear's outside and the plate, drawn as a solid: it follows the plate's rear side up to the end of the ear's top round."""
+    r, yo = D["ear_foot_r"], D["plate_out"]
+    g = O2.base_side(True)
+    e = LineString(g.exterior.coords)
+    p0, p1 = M.face_pt(D["root_z"][0] + 0.9, 9), M.face_pt(10.2, 9.0)
+    s0, s1 = sorted(e.project(Point(*p)) for p in (p0, p1))
+    if e.interpolate((s0 + s1) / 2).x > -320:                     # the other way round the outline
+        s0, s1 = s1, s0 + e.length
+    q = np.array([e.interpolate(t % e.length).coords[0] for t in np.linspace(s0, s1, 20)])
+    q[1:-1] = (q[:-2] + 2 * q[1:-1] + q[2:]) / 4
+    t = np.gradient(q, axis=0)
+    n = np.c_[t[:, 1], -t[:, 0]] / np.linalg.norm(t, axis=1)[:, None]
+    n = n if n[:, 0].mean() < 0 else -n
+    w, w0 = [], None
+    for i, a in enumerate(np.radians(np.linspace(0, 90, 10))):     # from the ear's face (r out from the plate) to the plate (r out from the ear)
+        off, y = r * (1 - math.sin(a)) - 0.06, yo - 0.06 + r * (1 - math.cos(a))
+        o = q + n * off
+        pts = [occ.addPoint(x, sg * y, z) for x, z in [*o, *(q[[-1, 0]] - n[[-1, 0]] * 1.5)]]
+        c = occ.addWire([occ.addSpline(pts[:20]), *[occ.addLine(pts[j], pts[(j + 1) % 22]) for j in (19, 20, 21)]])
+        w.append(c)
+        w0 = occ.addCurveLoop([occ.addSpline(pts[:20]), *[occ.addLine(pts[j], pts[(j + 1) % 22]) for j in (19, 20, 21)]]) if i == 0 else w0
+    k = [v for v in occ.addThruSections(w, makeSolid=True, makeRuled=False) if v[0] == 3]
+    k = fuse(k, S2.occ.extrude([(2, occ.addPlaneSurface([w0]))], 0, -sg * 2.0, 0)[1:2])      # 2 mm into the ear, and its top 0.4 mm below the ear.s, so that no thin strip is left there
+    return both(k, plate(L.unary_union([L.ear_full(), g]).buffer(-0.4), *sorted((sg * (yo - 3), sg * (yo + r + 1)))))
 
 
 def grub(c, deg, y, wall, long=0.0):
@@ -148,7 +160,6 @@ def pin(c, h, name):
             b = [(3, occ.addBox(P8 / 2 - D["grub_in"], -1.8, -10, 5, 3.6, 20))]
             occ.rotate(b, 0, 0, 0, 0, 1, 0, -math.radians(deg))
             occ.translate(b, c[0], y, c[1])
-            del d
             a = cut(a, b)
     return a
 
@@ -190,7 +201,7 @@ def bone(s, plain=False, slot=0.01):
         a = cut(a, cut(far, grip_loft()), cyl(A0, 2 * (D["ear_low_r"] + D["ear_gap"]), yi - 1, yo + 1))
     a = cut(a, *hollow, *[cyl(c, d, yi - 1, yo + 1) for c, d in holes])
     z, i = L.key_slot(slot).exterior, L.bar_slot(slot).exterior    # the slots' edges round where the key bends onto them: the first bar's outside, the second bar's inside
-    a = soften(a, lambda k, m: k[4] - k[1] < 0.01 and abs(m[1] - yo) < 0.01 and z.distance(Point(m[0], m[2])) < 0.03, D["slot_edge_r"], "key slot's outer edge")
+    a = soften(a, lambda k, m: k[4] - k[1] < 0.01 and min(abs(m[1] - yo), abs(m[1] - yi)) < 0.01 and z.distance(Point(m[0], m[2])) < 0.03, D["slot_edge_r"], "key slot's edges")
     a = soften(a, lambda k, m: k[4] - k[1] < 0.01 and abs(m[1] - yi) < 0.01 and i.distance(Point(m[0], m[2])) < 0.03, D["slot_edge_r"], "bar slot's inner edge")
     return mirror(a, s)
 

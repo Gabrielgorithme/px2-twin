@@ -73,7 +73,7 @@
   "lip_t": 2.3,
   "lip_root_r": 1.2,
   "lip_tip_r": 0.4,
-  "tongue_top_r": 4.0,
+  "tongue_top_r": 2.5,
   "bone_corner_r": 3.5,
   "lobe_A_r": 8.9,
   "lobe_B_r": 10.6,
@@ -107,9 +107,9 @@
   "pocket_edge_r": 1.5,
   "root_z": [
    -7.0,
-   3.4
+   6.2
   ],
-  "root_top_r": 3.0,
+  "root_top_r": 4.0,
   "bone_windows_uv": [
    [
     66.0,
@@ -136,7 +136,7 @@
   "lever_arm": 18.0,
   "lever_pin_d": 6.0,
   "crank_pin_d": 4.0,
-  "rod_half": 3.9,
+  "rod_half": 4.05,
   "lever_y": [
    9.5,
    12.5
@@ -224,42 +224,42 @@
   [
    -26,
    -50.0,
-   50.0,
+   30.0,
    26.5,
    6.0
   ],
   [
    -16,
    -44.0,
-   46.0,
+   34.0,
    24.4,
    5.0
   ],
   [
    -11,
    -36.0,
-   43.0,
+   36.4,
    22.8,
    4.0
   ],
   [
    -6,
    -17.0,
-   41.2,
+   38.2,
    20.9,
    3.0
   ],
   [
    -2,
    -7.5,
-   40.7,
+   39.2,
    19.0,
    2.6
   ],
   [
    3,
    -3.0,
-   40.3,
+   39.7,
    17.0,
    2.6
   ],
@@ -365,26 +365,26 @@
   "large_hand_down_overlap_mm2": {
    "long_link": 24.0
   },
-  "wood_to_long_link_least_mm": 20.62,
+  "wood_to_long_link_least_mm": 20.59,
   "rearmost_folded_x": -437.3,
   "areas_mm2": {
-   "bone": 6570,
-   "ear": 755,
-   "middle": 553,
+   "bone": 6507,
+   "ear": 814,
+   "middle": 610,
    "long_link": 810,
    "short_link": 424,
-   "core": 5116,
+   "core": 3999,
    "lever": 334,
-   "tongue": 170
+   "tongue": 160
   },
   "seen_down": {
-   "everything_behind_mm2": 2396,
+   "everything_behind_mm2": 2430,
    "long_link_mm2": 810,
    "behind_the_bow_face_mm": 33.7,
-   "links_height_mm": 54.5,
-   "links_length_mm": 38.7,
+   "links_height_mm": 60.1,
+   "links_length_mm": 40.1,
    "cam_across_mm": 27.4,
-   "links_highest_z": 7.1,
+   "links_highest_z": 12.7,
    "below_the_neck_mm": 3.1
   }
  }

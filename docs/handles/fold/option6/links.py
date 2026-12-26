@@ -26,7 +26,7 @@ import shape as O2  # noqa: E402  the grip, the wood and the base plate of optio
 
 I, M, big = O2.I, O2.M, O2.big
 O2.DIM["grip"] = (                                                  # the grip's ovals, from the bow's body down: above u 12 redrawn, so that body and grip are one shape
-    (-26, -50.0, 50.0, 26.5, 6.0), (-16, -44.0, 46.0, 24.4, 5.0), (-11, -36.0, 43.0, 22.8, 4.0), (-6, -17.0, 41.2, 20.9, 3.0), (-2, -7.5, 40.7, 19.0, 2.6), (3, -3.0, 40.3, 17.0, 2.6),
+    (-26, -50.0, 30.0, 26.5, 6.0), (-16, -44.0, 34.0, 24.4, 5.0), (-11, -36.0, 36.4, 22.8, 4.0), (-6, -17.0, 38.2, 20.9, 3.0), (-2, -7.5, 39.2, 19.0, 2.6), (3, -3.0, 39.7, 17.0, 2.6),
     *[r for r in O2.DIM["grip"] if r[0] >= 12])
 O2._grip.cache_clear()
 DIM = {
@@ -45,7 +45,7 @@ DIM = {
     # bones round the pins
     "bone_corner_r": 3.5, "lobe_A_r": 8.9, "lobe_B_r": 10.6, "neck": {"top": (-326.0, -292.0, -21.0), "top_front": (-284.0, -24.0), "low_front": (-311.0, -44.4), "web_r": 11.0}, "neck_edge_r": 1.5,
     # bow piece
-    "ear_r": 7.5, "ear_low_r": 6.9, "ear_gap": 0.35, "slot_gap": 0.5, "seat": (2.1, 8.0), "seat_front_x": -318.5, "ear_foot_r": 3.0, "pocket_edge_r": 1.5, "root_z": (-7.0, 3.4), "root_top_r": 3.0,
+    "ear_r": 7.5, "ear_low_r": 6.9, "ear_gap": 0.35, "slot_gap": 0.5, "seat": (2.1, 8.0), "seat_front_x": -318.5, "ear_foot_r": 3.0, "pocket_edge_r": 1.5, "root_z": (-7.0, 6.2), "root_top_r": 4.0,
     # windows in the bones, hidden by the wood: u from-to, v from-to down the grip
     "bone_windows_uv": ((66.0, 89.5, 6.0, 31.5), (108.5, 115.0, 5.0, 33.0)), "bone_window_r": 3.0,
     # rod and thumb lever (left side)
@@ -499,7 +499,8 @@ def ear_full():
         q = q.difference(on_bow(bone(), s).buffer(D["ear_gap"], 16))
     q = big(q.buffer(-1.5, 32).buffer(1.5, 32))
     r = 3.0
-    return big(q.buffer(r, 64).buffer(-r, 64).difference(O2.bow_line()).buffer(0.01).buffer(-0.01))
+    q = unary_union([q.buffer(r, 64).buffer(-r, 64), ear().intersection(box(-340, 2, -300, 30))])      # the round at the ears' top is thin: the opening above takes it off
+    return big(q.difference(O2.bow_line()).buffer(0.01).buffer(-0.01))
 
 
 @lru_cache(1)

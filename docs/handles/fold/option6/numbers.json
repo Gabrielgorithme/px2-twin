@@ -29,22 +29,16 @@
    "pin A0 / short link": 0.55,
    "pin A / short link": 0.53,
    "short link / set screw A0": 1.08,
-   "short link / set screw A": 1.07,
-   "wood right / lever pin": 8.43
+   "short link / set screw A": 1.07
   },
   "overlaps_worst_mm3_at_way_at_pull": {
-   "body middle / key": [
-    14.84,
-    0,
-    0
-   ],
    "bow piece / pin A0": [
     0.98,
     0.9,
     4.54
    ],
    "bow piece / pin B0": [
-    0.78,
+    0.79,
     0.075,
     5.4
    ]
@@ -338,24 +332,24 @@
      "dry": 0.52
     },
     "knock down, A0": {
-     "pin_N": 1271,
-     "greased": 0.23,
-     "dry": 0.39
+     "pin_N": 879,
+     "greased": 0.16,
+     "dry": 0.27
     },
     "knock down, A": {
-     "pin_N": 1271,
-     "greased": 0.23,
-     "dry": 0.39
+     "pin_N": 879,
+     "greased": 0.16,
+     "dry": 0.27
     },
     "knock down, B0": {
-     "pin_N": 1945,
-     "greased": 0.29,
-     "dry": 0.48
+     "pin_N": 1506,
+     "greased": 0.22,
+     "dry": 0.37
     },
     "knock down, B": {
-     "pin_N": 1945,
-     "greased": 0.29,
-     "dry": 0.48
+     "pin_N": 1506,
+     "greased": 0.22,
+     "dry": 0.37
     },
     "knock folded, A0": {
      "pin_N": 3118,
@@ -413,7 +407,7 @@
    "key": 28.8,
    "lever": 4.8,
    "crank pin": 16.0,
-   "lever pin": 22.0,
+   "lever pin": 20.0,
    "lever screw": 2.2,
    "clamp screw 1": 23.5,
    "clamp screw 2": 23.5,
@@ -421,12 +415,12 @@
   }
  },
  "mass_g": {
-  "body left": 74.4,
-  "body right": 69.7,
+  "body left": 74.3,
+  "body right": 69.6,
   "body middle": 97.2,
-  "cheek left": 3.2,
-  "cheek right": 3.1,
-  "bow piece": 60.0,
+  "cheek left": 3.1,
+  "cheek right": 3.0,
+  "bow piece": 61.7,
   "M6 left": 3.1,
   "M6 middle": 3.1,
   "M6 right": 3.1,
@@ -444,10 +438,10 @@
   "set screw B left": 0.3,
   "set screw B right": 0.3,
   "bone left": 75.0,
-  "bone right": 75.7,
-  "core": 22.0,
+  "bone right": 74.7,
+  "core": 21.6,
   "wood left": 11.8,
-  "wood right": 16.5,
+  "wood right": 15.6,
   "spacer 1": 1.4,
   "spacer 2": 1.4,
   "spacer 3": 1.4,
@@ -459,9 +453,118 @@
   "clamp screw 1": 4.5,
   "clamp screw 2": 4.5,
   "clamp screw 3": 4.5,
-  "total": 618,
-  "without_wood": 561,
+  "total": 617,
+  "without_wood": 562,
   "goes_away_today": 343,
   "option_2": 336
+ },
+ "knurl": {
+  "sizes": {
+   "ball_d": 3.0,
+   "pitch": 3.0,
+   "depth": 0.6,
+   "angle_deg": 45.0,
+   "fade": 3.0,
+   "wood_left": 1.4,
+   "from_holes": 1.5,
+   "from_lever": 3.0,
+   "border_r": 2.0,
+   "front_border": [
+    [
+     10,
+     27.0
+    ],
+    [
+     28,
+     24.5
+    ],
+    [
+     50,
+     23.0
+    ],
+    [
+     72,
+     23.5
+    ],
+    [
+     95,
+     27.0
+    ],
+    [
+     115,
+     34.0
+    ]
+   ],
+   "back_border": [
+    [
+     32,
+     3.0
+    ],
+    [
+     44,
+     10.0
+    ],
+    [
+     62,
+     14.0
+    ],
+    [
+     84,
+     15.0
+    ],
+    [
+     102,
+     13.0
+    ],
+    [
+     116,
+     7.0
+    ]
+   ],
+   "feed_mm_min": 800.0,
+   "lift_s": 2.0
+  },
+  "left": {
+   "areas_mm2": [
+    853,
+    827
+   ],
+   "u_from_to": [
+    [
+     18.5,
+     112.1
+    ],
+    [
+     35.2,
+     116.0
+    ]
+   ],
+   "passes": 95,
+   "cut_mm": 1120,
+   "minutes_assumed": 4.6,
+   "smooth_band_least_mm": 8.8
+  },
+  "right": {
+   "areas_mm2": [
+    953,
+    827
+   ],
+   "u_from_to": [
+    [
+     10.0,
+     112.1
+    ],
+    [
+     35.2,
+     116.0
+    ]
+   ],
+   "passes": 99,
+   "cut_mm": 1187,
+   "minutes_assumed": 4.8,
+   "smooth_band_least_mm": 8.8
+  },
+  "groove_width_mm": 2.4,
+  "flat_top_mm": 0.6
  }
 }
