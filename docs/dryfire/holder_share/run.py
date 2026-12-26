@@ -2,8 +2,8 @@
 
     python -m docs.dryfire.holder_share.run <load>:<kind>:<play>:<hw> ...        -> results.json
     python -m docs.dryfire.holder_share.run <case>@<folder in fe_cache>          reads a finished solve again
-load dry | shot; kind screws | dowels; play: hundredths of a mm left at each screw (front, middle, rear) or dowel (front, rear) when the first
-one touches, e.g. 0-2-2; hw: element size (hundredths of a mm) at the holes that carry. Friction 0.1 (worst, assumed) everywhere.
+load dry | shot; kind screws | dowels | d4s | d3 (model.KINDS); play: hundredths of a mm left at each screw (front, middle, rear) or dowel (front, rear) when the first
+one touches, e.g. 0-2-2; hw: element size (hundredths of a mm) at the holes that carry, L after it = light mesh. Friction 0.1 (worst, assumed) everywhere.
 """
 from __future__ import annotations
 
@@ -33,7 +33,8 @@ def scan(X, vm, pe, ids, sy, touch, floor=0.6):
     return rows
 
 
-def read(d, inp, mesh, kind, gaps):
+def read(d, inp, mesh, kind, gaps, play):
+    on = [n for n, g in zip(S.DOWELS, play) if g <= 0.02]                    # the dowels that have a contact pair, in order
     row = R.read(d, inp, mesh, gaps)
     cf = R.contact_forces(inp.with_suffix(".dat").read_text(errors="replace"))
     fr = frd_steps(inp.with_suffix(".frd"), len(mesh.nodes))
@@ -42,20 +43,20 @@ def read(d, inp, mesh, kind, gaps):
     touch = (np.abs(X[:, 1] - M.JOINT) < 0.02) | (np.abs(X[:, 1] - M.SEATS["front"]) < 0.02)
     for x in M.SCREWS.values():
         touch |= np.abs(np.hypot(X[:, 0] - x, X[:, 2]) - M.R_HOLE) < 0.02
-    for x in S.DOWELS.values() if kind == "dowels" else ():
+    for x in S.DOWELS.values() if kind != "screws" else ():
         touch |= np.abs(np.hypot(X[:, 0] - x, X[:, 2]) - S.R_DH) < 0.005
     for k, s in enumerate(fr):
         q = row["steps"][R.NAMES[k]]
         vm, pe = ccx.von_mises(s["STRESS"]), s["PE" if "PE" in s else "PEEQ"][:, 0]
         q["holder_scan"] = scan(X, vm, pe, hold, 276.0, touch)
         q["riser_scan"] = scan(X, vm, pe, ris, 460.0, touch)
-        if kind == "dowels":
+        if kind != "screws":
             q["dowels"] = {}
             for i, (n, x) in enumerate(S.DOWELS.items()):
-                w = 2 * cf.get((k + 1, 8 + i), np.zeros(6))
+                w = 2 * cf.get((k + 1, 8 + on.index(n)), np.zeros(6)) if n in on else np.zeros(6)
                 pin = np.unique(T[B == 11 + i])
                 r = np.hypot(X[:, 0] - x, X[:, 2])
-                hh, rr = hold[(r[hold] < 2.6)], ris[(r[ris] < 2.9)]
+                hh, rr = hold[(r[hold] < S.R_DH + 0.6)], ris[(r[ris] < S.R_DH + 0.9)]
                 q["dowels"][n] = dict(carries_N=float(w[0]), pin_vm=float(vm[pin].max()), hole_vm=float(vm[hh].max()), hole_strain_pct=100 * float(pe[hh].max()),
                                       hole_at=X[hh[np.argmax(vm[hh])]].round(2).tolist(), riser_vm=float(vm[rr].max()), riser_strain_pct=100 * float(pe[rr].max()))
     return row
@@ -67,12 +68,12 @@ def main():
         load, kind, play, hw = a.split(":")
         lc = M.FT.holder_load(R.LOADS[load])
         gaps = tuple(int(v) / 100 for v in play.split("-"))
-        c, sg = S.case(kind, gaps, 0.1, lc["axial_N"], lc["rear_N"], int(hw) / 100, "SH_" + a.replace(":", "_").replace("-", "_"))
+        c, sg = S.case(kind, gaps, 0.1, lc["axial_N"], lc["rear_N"], int(hw.rstrip("L")) / 100, "SH_" + a.replace(":", "_").replace("-", "_"), light=hw.endswith("L"))
         if folder:
             d, inp, mesh = M.saved(folder, c["name"])
         else:
-            d, inp, mesh = M.solve(c, 0.1, M.ALPHA, mats=[M.AL6061, M.AL7075] + [M.STEEL] * (11 if kind == "dowels" else 9), balls=M.balls(1.0, 0.36), steps=(1.0,))
-        r = read(d, inp, mesh, kind, sg)
+            d, inp, mesh = M.solve(c, 0.1, M.ALPHA, mats=[M.AL6061, M.AL7075] + [M.STEEL] * (11 if kind != "screws" else 9), balls=[] if hw.endswith("L") else M.balls(1.0, 0.36), steps=(1.0,))
+        r = read(d, inp, mesh, kind, sg, gaps)
         try:
             out = json.loads(open(OUT, encoding="utf-8").read())
         except FileNotFoundError:
@@ -83,7 +84,7 @@ def main():
         f = r["steps"]["fire"]
         print("DONE", a, d.name, r["nodes"], r["solve"], "friction", round(f["joint_friction_N"]), "move", f["move_mm"], flush=True)
         for n, v in {**f["screws"], **f.get("dowels", {})}.items():
-            print("  ", n, {k: round(x, 2) if isinstance(x, float) else x for k, x in v.items()}, flush=True)
+            print("  ", n, {k: round(float(x), 2) if isinstance(x, float) else x for k, x in v.items()}, flush=True)
         for w in ("holder_scan", "riser_scan"):
             for v in f[w]:
                 print("  ", w, v["at"], round(v["MPa"]), round(v["u"], 2), round(v["strain_pct"], 3), v["face"], flush=True)

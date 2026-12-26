@@ -15,13 +15,24 @@ from docs.dryfire.holder import variants as V
 from tools import fe
 
 DOWELS = {"dowel front": -37.25, "dowel rear": -48.75}
-R_D, R_DH, TOP, END, CH, FLOOR = 2.0, 2.01, 7.3, -2.7, 0.3, 7.4   # FLOOR: bottom of the pocket, 0.1 below the seats (no 1 um step in the mesh)
+TOP, END, FLOOR = 7.3, -2.7, 7.4                # dowel's ends; FLOOR: bottom of the pocket, 0.1 below the seats (no 1 um step in the mesh)
+KINDS = {"dowels": dict(d=4.0, shift=0.0, ch=0.3, pocket=True), "d4s": dict(d=4.0, shift=-0.5, ch=0.1, pocket=False),
+         "d3": dict(d=3.0, shift=0.0, ch=0.1, pocket=False)}    # dowel diameter, place along the limb from mid-way, chamfer of both mouths, pocket above
+R_D, R_DH, CH, POCKET = 2.0, 2.01, 0.3, True    # set by use()
 R_CLEAR = 2.15                                  # holder's screw holes beside dowels (O4.3, ISO 273 fine)
 SHAPE = dict(r_out=2.0, thick=1.0, front=1.0)
 
 
-def build(gmsh, gaps, dgaps):
-    """dgaps: play left at each dowel when the load starts (0 = touching)."""
+def use(kind):
+    global R_D, R_DH, CH, POCKET
+    k = KINDS[kind]
+    R_D, R_DH, CH, POCKET = k["d"] / 2, k["d"] / 2 + 0.01, k["ch"], k["pocket"]
+    DOWELS.update({"dowel front": -37.25 + k["shift"], "dowel rear": -48.75 + k["shift"]})
+
+
+def build(gmsh, gaps, dgaps, kind="dowels"):
+    """dgaps: play left at each dowel when the load starts (0 = touching, 0.01 centred, 0.02 touching on the far side)."""
+    use(kind)
     occ = gmsh.model.occ
     M.R_HOLE = R_CLEAR
     V.build_round(gmsh, gaps, **SHAPE)
@@ -35,7 +46,7 @@ def build(gmsh, gaps, dgaps):
     tools = [cyl(x, 3.0, 4.55, R_CLEAR) for n, x in M.SCREWS.items() if n != "rear"]        # the rear one is drawn at R_CLEAR already
     tools.append((3, occ.addBox(-75, 8.49, -2, 70, 6, 45)))      # skims 0.01 mm: one flat outer face, no 1e-5 step where V.build_round joins its two parts
     for x in DOWELS.values():
-        tools += [cyl(x, 3.0, 7.0, R_DH), cyl(x, FLOOR, 3.0, 2.5), (3, occ.addCone(x, J - 0.2, 0, 0, CH + 0.2, 0, R_DH + CH + 0.2, R_DH))]
+        tools += [cyl(x, 3.0, 7.0, R_DH)] + ([cyl(x, FLOOR, 3.0, 2.5)] if POCKET else []) + [(3, occ.addCone(x, J - 0.2, 0, 0, CH + 0.2, 0, R_DH + CH + 0.2, R_DH))]
     hold, _ = occ.cut(hold, tools)
     pins = []
     for x, g in zip(DOWELS.values(), dgaps):
@@ -82,19 +93,23 @@ def order(mesh, holder_first=True):
 M.order = order                                  # M.solve looks it up by name
 
 
-def case(kind, gaps, mu, axial, rear, hw, name):
-    """kind "screws": gaps = play left at the front, middle, rear screw. kind "dowels": gaps = play left at the front, rear dowel."""
+def case(kind, gaps, mu, axial, rear, hw, name, light=False):
+    """light: a mesh of about 23 k nodes for the first look; the slot corners and the edge behind the rear screw are then coarse too.
+    kind "screws": gaps = play left at the front, middle, rear screw. Dowel kinds (KINDS): gaps = play left at the front, rear dowel (over 0.02 = that dowel absent)."""
     v = V.VARIANTS["t1r2e"]
     v["prepare"]()
     if kind == "screws":
         M.R_HOLE = 2.05
-        return v["apply"](M.case(gaps, mu, axial, rear, h=3.0, hw=hw, hb=0.26, only=True, name=name), gaps, mu), gaps
+        return v["apply"](M.case(gaps, mu, axial, rear, h=3.0, hw=hw, hb=0.9 if light else 0.26, only=True, name=name), gaps, mu), gaps
+    use(kind)
     M.R_HOLE = R_CLEAR
     centred = (R_CLEAR - M.R_SHANK,) * 3
-    c = M.case(centred, mu, axial, rear, h=3.0, hw=0.9, hb=0.26, only=True, name=name)
-    c["geometry"] = {"py": "docs.dryfire.holder_share.model:build", "args": {"gaps": list(centred), "dgaps": list(gaps)}}
+    c = M.case(centred, mu, axial, rear, h=3.0, hw=1.8 if light else 0.9, hb=0.9 if light else 0.26, only=True, name=name)
+    c["geometry"] = {"py": "docs.dryfire.holder_share.model:build", "args": {"gaps": list(centred), "dgaps": [g if g <= 0.02 else 0.01 for g in gaps], "kind": kind}}
     for i, (x, g) in enumerate(zip(DOWELS.values(), gaps)):
+        if g > 2 * (R_DH - R_D) + 1e-6:                 # more play than the fit has: this dowel is left out (not touching), the other one carries alone
+            continue
         c["contacts"].append(fe.contact({"cyl": [[x, 0, 0], [0, 1, 0], R_DH], "tol": 0.004, "body": 0, "box": [[x - 3, 4.2, -0.1], [x + 3, 7.6, 4]]},
                                         {"cyl": [[x + R_DH - R_D - g, 0, 0], [0, 1, 0], R_D], "tol": 0.004, "body": 11 + i, "box": [[x - 3, 3.9, -0.1], [x + 3, 7.6, 4]]}, mu, M.K))
-        c["fields"].append(f"{hw}+0.35*Max(0,Max(Sqrt((x-({x}))^2+z^2)-2.5,Max(3.4-y,y-7.6)))")
+        c["fields"].append(f"{hw}+{0.6 if light else 0.35}*Max(0,Max(Sqrt((x-({x}))^2+z^2)-{R_D + (0.1 if light else 0.5)},Max(3.4-y,y-7.6)))")
     return c, centred

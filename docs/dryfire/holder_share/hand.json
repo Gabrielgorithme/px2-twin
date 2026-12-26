@@ -1,0 +1,73 @@
+{
+ "play_mm": {
+  "each part drilled alone": {
+   "typical": 0.0721110255092798,
+   "worst": 0.24
+  },
+  "drilled together, then tapped": {
+   "typical": 0.025495097567963924,
+   "worst": 0.05
+  },
+  "reamed together, dowels (O difference only)": {
+   "typical": 0.004,
+   "worst": 0.01
+  }
+ },
+ "walls_N_front_middle_rear": {
+  "front first by 0": [
+   697.0,
+   1056.0,
+   705.0
+  ],
+  "front first by 0.02": [
+   1030.0,
+   856.0,
+   572.0
+  ],
+  "front first by 0.03": [
+   1196.0,
+   757.0,
+   505.0
+  ],
+  "front first by 0.05": [
+   1529.0,
+   557.0,
+   372.0
+  ],
+  "front first by 0.07": [
+   1862.0,
+   357.0,
+   239.0
+  ],
+  "front first by 0.1": [
+   2362.0,
+   58.0,
+   39.0
+  ],
+  "front O4.3, middle first by 0": [
+   0.0,
+   1474.0,
+   984.0
+  ],
+  "front O4.3, middle first by 0.02": [
+   0.0,
+   1756.0,
+   702.0
+  ],
+  "front O4.3, middle first by 0.05": [
+   0.0,
+   2179.0,
+   279.0
+  ]
+ },
+ "dowels": {
+  "two share, N each": 1000.0,
+  "one alone, N": 2000,
+  "bearing two, MPa": 80.64516129032258,
+  "bearing one, MPa": 161.29032258064515,
+  "bearing limit 1.4 x 276 (assumed)": 386,
+  "dowel shear one alone, MPa": 159.15494309189535,
+  "tear-out to the next hole, one alone, MPa": 124.06947890818857,
+  "shear limit 0.577 x 276": 159
+ }
+}
