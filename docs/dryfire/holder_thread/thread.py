@@ -348,7 +348,7 @@ for _n, _q in list(CASES.items()):
     for _p in ("3500", "4300", "2800", "1500"):
         CASES[_n + _p] = {**_q, "preload": _p}                        # full-model solves at that screw preload (holder_ends.json)
 CASES.update({k + "_L": {**v, "near": 2, "far": 0.10, "flank": 0.12, "sectors": 6} for k, v in list(CASES.items())}     # light mesh: 18 k nodes instead of 46 k
-             | {k + "_F": {**v, "near": 1, "fine": 0.018, "far": 0.10, "flank": 0.12, "sectors": 8, "inc": "0.5,1.0,1e-5,0.5"} for k, v in list(CASES.items()) if "fine" not in k})   # first groove finer
+             | {k + "_F": {**v, "near": 1, "fine": 0.018, "far": 0.10, "flank": 0.12, "sectors": 8, "inc": "0.15,1.0,1e-5,0.4"} for k, v in list(CASES.items()) if "fine" not in k})   # first groove finer
 CASES.update({k + "_A": {**v, "let_off": True} for k, v in list(CASES.items())})        # shots only: load off as the full model lets it off
 CASES.update({k.replace("dry", "shot"): {**v, "load": "shot"} for k, v in list(CASES.items())})
 
