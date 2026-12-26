@@ -20,10 +20,11 @@ KINDS = {"dowels": dict(d=4.0, shift=0.0, ch=0.3, pocket=True), "d4s": dict(d=4.
          "d3": dict(d=3.0, shift=0.0, ch=0.1, pocket=False),
          "d4t": dict(d=4.0, shift=-0.5, ch=0.1, pocket=False, clear=2.05),
          "m5": dict(d=5.0, at=-43.0, ch=0.1, pocket=False, clear=2.05), "m6": dict(d=6.0, at=-43.0, ch=0.1, pocket=False, clear=2.05),
-         "m8": dict(d=8.0, at=-43.0, ch=0.1, pocket=False, clear=2.05), "m8c": dict(d=8.0, at=-43.0, ch=0.1, pocket=False, clear=2.05, rim=0.3)}
+         "m8": dict(d=8.0, at=-43.0, ch=0.1, pocket=False, clear=2.05), "m8c": dict(d=8.0, at=-43.0, ch=0.1, pocket=False, clear=2.05, rim=0.3),
+         "m8l": dict(d=8.0, at=-43.0, ch=0.1, pocket=False, clear=2.15, rim=0.2)}
 # d: dowel diameter; shift: place along the limb from mid-way between screws; ch: chamfer of both mouths; pocket: the O5 pocket above;
 # clear: radius of the screws' holes; at: ONE dowel there INSTEAD of the middle screw, whose hole and counterbore are gone
-# rim: chamfer on the screw holes' edge under the heads (0.3 -> O4.7, which also clears the fillet a stock M4 head has there); meshed at 0.6 x hw, or at case(rim=)
+# rim: chamfer on the screw holes' edge under the heads (0.3 on O4.1, 0.2 on O4.3 -> O4.7, which also clears the fillet a stock M4 head has there); meshed at 0.6 x hw, or at case(rim=)
 R_D, R_DH, CH, POCKET, MID, RIM = 2.0, 2.01, 0.3, True, False, 0.0    # set by use()
 R_CLEAR = 2.15                                  # holder's screw holes beside dowels (O4.3, ISO 273 fine)
 SHAPE = dict(r_out=2.0, thick=1.0, front=1.0)

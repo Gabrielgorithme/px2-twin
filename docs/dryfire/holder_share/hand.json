@@ -13,6 +13,18 @@
    "worst": 0.01
   }
  },
+ "left_ahead_of_a_screw_mm": {
+  "O4.1": {
+   "typical": -0.000990195135928025,
+   "worst": -0.07000000000000017,
+   "holder_moves": 0.042
+  },
+  "O4.3": {
+   "typical": 0.09900980486407207,
+   "worst": 0.029999999999999916,
+   "holder_moves": 0.042
+  }
+ },
  "walls_N_front_middle_rear": {
   "front first by 0": [
    697.0,

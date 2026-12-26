@@ -48,6 +48,9 @@ dowels = {"two O4 between the screws": dowel(4, 3.2, 6.6, 2, 3, 0.2), "two O4, o
 # O8 dowel, and a screw's hole so far off that its shank already touches: springs side by side, dowel 2650 N at 0.042 - 0.004 mm (simulated, results.json)
 KD, WD = 2650 / 0.038, 2650
 early = {n: WD * k / (KD + k) for n, k in (("front screw touching too, N", K[0]), ("rear screw touching too, N", K[2]), ("front one at the 35 kN/mm of a screw alone, N", 35000.0))}
-out = dict(play_mm=play, walls_N_front_middle_rear=cases, dowels=dowels, O8_with_a_screw_touching_early=early)
+# O4.3 screw holes, holder pushed forward on its lip while the dowel's hole is drilled: what is left ahead of each shank on the loaded side,
+# against the 0.042 mm the holder moves in a dry fire (simulated). One hole against its thread: position errors of `sep` once, not twice.
+left = {f"O{2 * r:.1f}": dict(typical=float(r - 2.0 - np.linalg.norm(sep)), worst=float(r - 2.0 - sum(sep)), holder_moves=0.042) for r in (2.05, 2.15)}
+out = dict(play_mm=play, left_ahead_of_a_screw_mm=left, walls_N_front_middle_rear=cases, dowels=dowels, O8_with_a_screw_touching_early=early)
 (HERE / "hand.json").write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
 print(json.dumps(out, indent=1, default=float))
