@@ -1,8 +1,8 @@
 {
  "task": "PLATE-CAD",
- "made": "2026-12-26T15:35:21",
+ "made": "2026-12-26T15:49:03",
  "script": "edit.py",
- "script_sha256": "7603b95b18e153542ca0c53dfe1e3234cf5d0b0a50d0948ddbbeba94b523a28c",
+ "script_sha256": "f033583509e4ffb4e567163211a18448a7c166b611d90a6359a6b2e9088b3828",
  "sw_half_sha256": "8e417fc52637a66f3745c7721a4e8fca767ffe28c07b7b6be8a9f557b503ad9d",
  "edits": [
   "Components/SliderBody_SlotMaster.SLDPRT",
@@ -19,7 +19,7 @@
   "Components/BoltGuide.SLDPRT": "8b99ae99e0e39c9c4bffc6b49e50fd826254cb16110383da497f350e2d9b679a"
  },
  "where": "this PC (12-26: CAD edits run here, Winder calculates only)",
- "job_dir": "C:/PX2work/sw_jobs/PLATE-CAD/r_20261226_152601",
+ "job_dir": "C:/PX2work/sw_jobs/PLATE-CAD/r_20261226_154340",
  "ok": true,
  "why": [],
  "saved": [
@@ -2989,10 +2989,10 @@
   "BoltGuide": 3745.302
  },
  "end": {
-  "Components/SliderBody_SlotMaster.SLDPRT": "cf2625a44631fb6830b0dd097a62ab01d22ba68901d6fc812abfd9e36dbf7dbb",
-  "Components/SliderBody_MidPlateV2.SLDPRT": "840159d7a3de555365ba5ee07eee9e3fcaf89c7cc342a55201aa2ed8cc3d027b",
-  "Components/MirrorSliderBody_MidPlateV2.SLDPRT": "450d7adf9b98dc171c5792bcca71c5e7ea671d7141a8d2f2981db11c2c13e2e4",
-  "Components/IgliCoating.SLDPRT": "da03ff3b08ba1a76d0a3763c5b0a18804181c19a8d98f6a973e581bb5b26422a",
-  "Components/BoltGuide.SLDPRT": "17c51111da7b6bc1b23de40a38b3f1133429a3ff2da470eb9f01e8a2ef95b96c"
+  "Components/SliderBody_SlotMaster.SLDPRT": "30a226a30effd1fffa19214c2ba288cc7f677b4e9e477764b21019d6894cfda4",
+  "Components/SliderBody_MidPlateV2.SLDPRT": "6c0b299443fdfd9d8aac4741aa176bb43a226dd1b18b8d91d116e7f1394d71f5",
+  "Components/MirrorSliderBody_MidPlateV2.SLDPRT": "79c67a626280a56b4f64a77776df122e7514c266ada75ef08d25a8fbd8fac45b",
+  "Components/IgliCoating.SLDPRT": "37fe91926c1db64974b7255e166f6201cf447a3b324ce75d8b632aaa7f72f31d",
+  "Components/BoltGuide.SLDPRT": "bee4e1a7a50cacd5ffd26ef6ffbc87d1f055bb85eff000decda0fc67f6e5a263"
  }
 }

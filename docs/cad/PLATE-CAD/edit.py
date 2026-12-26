@@ -4,7 +4,7 @@ docs/dryfire/guide_glue/README.md 3), in the sketches that make them.
 SlotMaster MidPocket: rear wall 55 deg, lower front corner 1 mm lower. MidPlateV2: StowGroove, StowStep1, StowStep2 redrawn in place with one
 straight front wall (35 deg, square to the notch's wall), 0.05 mm shallower, then two rounds at the floor (R2.0 front, R0.4 rear).
 Part frame of the plate: x = -z of frame B, y = x of frame B + 235.88673, inner face at z 4. The mirror plate and the liner follow.
-Pockets (Sketch18): the open slots become closed ones; the rear floor and rear wall lines stay, his mates Coincident_BG_Floor and Distance_BG_X sit on them.
+Pockets (Sketch18, now Sketch_LugPockets): the open slots become closed ones; the rear floor and rear wall lines stay, his mates Coincident_BG_Floor and Distance_BG_X sit on them.
 Guide frame: x along the bow (B x = x - 173.10), z up. Bar 0.5 deeper, lugs 8 long and 8.8 wide: the front one drawn from above with R2.0 ends,
 the rear one square at the rear (it places the guide) and R1.0 at its front root."""
 EDITS = ["Components/SliderBody_SlotMaster.SLDPRT", "Components/SliderBody_MidPlateV2.SLDPRT",
@@ -86,7 +86,9 @@ def drop_points(d, n, at):
 
 
 def pockets(d):
-    n = "Sketch18"
+    n = "Sketch_LugPockets"
+    rename(d, feature(d, "Sketch18"), n)      # first: a reason given to a dimension is kept under its sketch's name
+    rename(d, feature(d, "Cut-Extrude12"), "Cut-LugPockets")
     assert feature(d, "Fillet8").Select2(False, 0)       # broke the edges of the pockets' open tops: no such edges any more
     d.EditDelete()
     assert feature(d, "Fillet8") is None
@@ -127,11 +129,11 @@ def pockets(d):
                             "FrontPocket_H": ("dist", "FrontRoof", "FrontFloor", 1.75), "FrontPocket_L": ("dist", "FrontEnd", "FrontStart", 11.5),
                             "FrontPocket_R": ("rad", "Round1", 0.6), "FrontPocket_Y": ("dist", "FrontStart", "Line30", 129.75)},
                       why={"FrontFloor_X": "keeps the bolt guide's slope: 0.42 up over 131.4"})
-    set_dim(d, "D1@Cut-Extrude12", value_mm=1.1)
-    dim_rename(d, "D1@Cut-Extrude12", "Pocket_Depth")
+    set_dim(d, "D1@Cut-LugPockets", value_mm=1.1)
+    dim_rename(d, "D1@Cut-LugPockets", "Pocket_Depth")
     # the rear pocket's mouth, 0.55 deep: the round at the lug's root never touches the plate, its outer end stops the guide forward
     fm = cast(d.FeatureManager, "IFeatureManager")
-    assert fm.EditRollback(C.swMoveRollbackBarToAfterFeature, "Cut-Extrude12")
+    assert fm.EditRollback(C.swMoveRollbackBarToAfterFeature, "Cut-LugPockets")
     inner = [f for f, i in find_faces(d, type="plane", normal=(0, 0, 1)) if abs(cast(f, "IFace2").GetBox()[2] * 1e3 - 4) < 1e-4]
     face = max(inner, key=lambda f: cast(f, "IFace2").GetArea())
     sk = sketch_from_intent(d, "Sketch_PocketMouth", face,
@@ -146,8 +148,6 @@ def pockets(d):
     print(extrude_named(d, sk, "Cut_PocketMouth", 0.55, "Mouth_Depth", cut=True, toward="-z"))
     fm.EditRollback(C.swMoveRollbackBarToEnd, "")
     assert not rebuild(d), whats_wrong(d)
-    rename(d, feature(d, n), "Sketch_LugPockets")
-    rename(d, feature(d, "Cut-Extrude12"), "Cut-LugPockets")
 
 
 def guide(d):

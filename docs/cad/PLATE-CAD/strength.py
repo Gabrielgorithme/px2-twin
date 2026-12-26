@@ -3,9 +3,10 @@
     python -m docs.cad.PLATE-CAD.strength take <plate.step> <guide.step>      frame B solids, scratch/pc/<name>_<hash>.brep
     python -m docs.cad.PLATE-CAD.strength lugs [mesh scale] [case ...]         guide_glue/fe_lugs.py's cases, 100 N at a time -> strength/fe_lugs.json
     python -m docs.cad.PLATE-CAD.strength web [mesh scale ...]                 mid_web/web.py's cases and its fit -> strength/fe.json, fit_cad.json
-    python -m docs.cad.PLATE-CAD.strength loads [workers]                      GUIDE-GLUE's 30 runs replayed at 0.05, 0.10, 0.15 mm play -> strength/loads.json
+    python -m docs.cad.PLATE-CAD.strength loads [workers] [cad | mw]           GUIDE-GLUE's 30 runs replayed at 0.05, 0.10, 0.15 mm play -> strength/loads_<fit>.json
 
-Only the solids differ from those studies: they come out of the CAD's STEP. The strips' front spring is the edited plate's own (fit_cad.json).
+Only the solids differ from those studies: they come out of the CAD's STEP. The strips' front spring is fitted twice, equally well: free (cad: 51.6 N m/rad, web 0.64,
+miss 4.1 %) and at MID-WEB's own values (mw: 234 N m/rad, web 0.25, miss 4.7 %): the three still loads do not tell the two apart, so both are replayed.
 Typical / 9 in 10 / worst of 30 sets of inputs. Simulated on assumed inputs, elastic."""
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ import hashlib
 import importlib
 import json
 import math
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -28,7 +30,7 @@ from docs.dryfire.mid_web import verdict as V  # noqa: E402
 from docs.dryfire.mid_web import web as W  # noqa: E402
 
 REPO = src.REPO
-OUT = Path(__file__).resolve().parent / "strength"
+OUT = Path(os.environ.get("PLATE_CAD_OUT", Path(__file__).resolve().parent / "strength"))  # another folder for a trial
 KEEP = REPO / "scratch/pc"
 X0 = 235.88673  # plate: part y of frame B's x = 0
 PLAYS = (0.05, 0.10, 0.15)
@@ -106,12 +108,27 @@ def one(a: tuple) -> tuple:
     return i, play, {k: float(f"{v:.3g}") for k, v in r.items()}, h.W.hull.round(4).tolist()
 
 
-def loads(workers: int) -> None:
+def verdict(fit: str, k: str) -> dict:
+    """verdict.py reads <HERE>/fe.json, fit_<shape>.json and loads_<shape>.json by one shape name: given a folder with them."""
+    d = KEEP / f"verdict_{fit}"
+    d.mkdir(exist_ok=True)
+    for a, b in ((f"fit_{fit}.json", "fit_cad.json"), (f"hulls_{fit}.json", "loads_cad.json"), ("fe.json", "fe.json")):
+        (d / b).write_bytes((OUT / a).read_bytes())
+    V.HERE = d
+    return V.web("cad", k)
+
+
+def loads(workers: int, fit: str) -> None:
     # L.field reads <HERE>/fe.json: the lugs' cases go in beside the web's, which have other names
     db = json.loads((OUT / "fe.json").read_text(encoding="utf-8"))
     db["cases"].update(json.loads((OUT / "fe_lugs.json").read_text(encoding="utf-8"))["cases"])
     (OUT / "fe.json").write_text(json.dumps(db, indent=1) + "\n", encoding="utf-8", newline="\n")
-    q = json.loads((OUT / "fit_cad.json").read_text(encoding="utf-8"))
+    if fit == "mw":
+        q = json.loads((REPO / "docs/dryfire/mid_web/fit_new.json").read_text(encoding="utf-8"))
+        kt, web = q["turning_spring_Nm_per_rad"], q["web_over_strip_stiffness"]
+        q = q | dict(miss=None, front_force_N_moment_Nm={n: W.still(x, kt, web)[2].round(4).tolist() for n, x in AT.items()})
+        (OUT / "fit_mw.json").write_text(json.dumps(q, indent=1) + "\n", encoding="utf-8", newline="\n")
+    q = json.loads((OUT / f"fit_{fit}.json").read_text(encoding="utf-8"))
     front = (2e8, 2 * q["turning_spring_Nm_per_rad"], q["web_over_strip_stiffness"])
     runs: dict = {p: {} for p in PLAYS}
     hulls: dict = {p: {} for p in PLAYS}
@@ -121,16 +138,17 @@ def loads(workers: int) -> None:
             print(p, i, r["lug rear, MPa"], r["pocket rear, MPa"], flush=True)
     s = {f"play {p}": {k: [float(f"{np.quantile([r[k] for r in runs[p].values()], a):.3g}") for a in (0.5, 0.9, 1.0)] for k in runs[p][0]} for p in PLAYS}
     case = dict(zip(PLAYS, ("held", "held_play", "today")))  # verdict.py's own three names
-    (OUT / "loads_cad.json").write_text(json.dumps({"label": "force N and moment N m at one strip's front end; held 0.05, held_play 0.10, today 0.15 mm play",
+    (OUT / f"hulls_{fit}.json").write_text(json.dumps({"label": "force N and moment N m at one strip's front end; held 0.05, held_play 0.10, today 0.15 mm play",
                                                     "runs": {str(i): {case[p]: {"hull_N_Nm": hulls[p][i]} for p in PLAYS} for i in range(30)}}) + "\n", encoding="utf-8", newline="\n")
-    V.HERE = OUT
-    v = V.web("cad", "1", "cad")
+    v = verdict(fit, "1")
+    v07 = verdict(fit, "0.7")
     for p in PLAYS:
         s[f"play {p}"]["web, u"] = {z: r["u"] for z, r in v[case[p]].items()}
+        s[f"play {p}"]["web, u, mesh 0.7"] = {z: r["u"] for z, r in v07[case[p]].items()}
         s[f"play {p}"]["web, MPa"] = {z: r["MPa"] for z, r in v[case[p]].items()}
     out = dict(label="simulated on assumed inputs, elastic beams with FE factors on the edited CAD; typical, 9 in 10, worst of 30", front=front, limits_MPa={"6061-T6": 276, "7075-T6": 460},
                web_mesh=v["mesh"], summary=s, runs={str(p): runs[p] for p in PLAYS})
-    (OUT / "loads.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    (OUT / f"loads_{fit}.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(s, indent=0))
 
 
@@ -159,7 +177,7 @@ def main() -> None:
     elif a[0] == "fit":
         W.fit("cad")
     elif a[0] == "loads":
-        loads(int(a[1]) if a[1:] else 3)
+        loads(int(a[1]) if a[1:] else 3, a[2] if a[2:] else "cad")
 
 
 if __name__ == "__main__":
