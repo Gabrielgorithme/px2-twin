@@ -33,7 +33,7 @@
   },
   "overlaps_worst_mm3_at_way_at_pull": {
    "bow piece / pin A0": [
-    0.98,
+    0.94,
     0.9,
     4.54
    ],
@@ -46,7 +46,7 @@
   "cutter_r1_1_misses_mm2": {
    "outlines": {
     "bone": 0.0,
-    "ear": 0.04,
+    "ear": 0.17,
     "long_link": 0.0,
     "short_link": 0.0,
     "tongue": 2.03,
@@ -399,8 +399,8 @@
    "bone left": 5.0,
    "bone right": 5.0,
    "core": 8.3,
-   "wood left": 14.09,
-   "wood right": 14.46,
+   "wood left": 12.39,
+   "wood right": 13.51,
    "spacer 1": 8.4,
    "spacer 2": 8.4,
    "spacer 3": 8.4,
@@ -415,11 +415,11 @@
   }
  },
  "mass_g": {
-  "body left": 74.3,
-  "body right": 69.6,
+  "body left": 74.4,
+  "body right": 69.7,
   "body middle": 97.2,
-  "cheek left": 3.1,
-  "cheek right": 3.0,
+  "cheek left": 3.2,
+  "cheek right": 3.1,
   "bow piece": 61.7,
   "M6 left": 3.1,
   "M6 middle": 3.1,
@@ -437,10 +437,10 @@
   "set screw B0 right": 0.2,
   "set screw B left": 0.3,
   "set screw B right": 0.3,
-  "bone left": 75.0,
+  "bone left": 74.0,
   "bone right": 74.7,
   "core": 21.6,
-  "wood left": 11.8,
+  "wood left": 11.1,
   "wood right": 15.6,
   "spacer 1": 1.4,
   "spacer 2": 1.4,
@@ -453,8 +453,8 @@
   "clamp screw 1": 4.5,
   "clamp screw 2": 4.5,
   "clamp screw 3": 4.5,
-  "total": 617,
-  "without_wood": 562,
+  "total": 616,
+  "without_wood": 561,
   "goes_away_today": 343,
   "option_2": 336
  },
