@@ -5,7 +5,7 @@ Load: the 400 N knock at the grip end (assumed, once, no yield), in the worst of
   arm_folded                 the same bodies, folded, short link on its seat: largest pull on pin A
   bow_down / bow_folded ...  half the bow piece, linear: pin forces on the holes, held under the M6 heads and on the bow's face
   contact_bow_down           the same with pins A0, B0 and a block of the bow in real contact
-Run: C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/option5/fe.py [case ...] [--fine]
+Run: C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/option5/fe.py [case ...] [--fine | --coarse]
 """
 import hashlib
 import inspect
@@ -26,6 +26,7 @@ from tools import fe
 
 W = S.W
 KC = 2.0e5
+COARSE = 1.45                                                     # for the lock: its finer mesh takes 50 min on Winder's short lane
 FINE = 0.72                                                       # every size of the second mesh, against the first
 v3 = lambda p, y=0.0: [float(p[0]), float(y), float(p[1])]
 STEEL = {"name": "hardened dowel", "E": 210000.0, "nu": 0.3, "Sy": 1100.0}
@@ -214,15 +215,15 @@ def short_lane(secs, gb):
 
 def main():
     short_lane(280.0, 4.0)
-    f, fine = HERE / "fe.json", "--fine" in sys.argv
+    f, fine, coarse = HERE / "fe.json", "--fine" in sys.argv, "--coarse" in sys.argv
     for n in [a for a in sys.argv[1:] if not a.startswith("--")] or CASES:
         try:
-            r = fe.solve(CASES[n](FINE if fine else 1.0), timeout_s=3000.0)
+            r = fe.solve(CASES[n](FINE if fine else COARSE if coarse else 1.0), timeout_s=3000.0)
         except fe.FEError as err:
             print(n, "FAILED", str(err)[:1500], flush=True)
             continue
         out = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-        k = n + ("_fine" if fine else "")
+        k = n + ("_fine" if fine else "_coarse" if coarse else "")
         out[k] = {"key": r["key"], "nodes": r["n_nodes"], "max_disp_mm": round(float(r["max_disp"]), 3), "warnings": [str(w)[:260] for w in (r.warnings or [])], "parts": peaks(r, PART[n.split("_")[0]])}
         f.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(k, json.dumps(out[k]), flush=True)

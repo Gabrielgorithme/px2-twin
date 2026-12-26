@@ -16,11 +16,11 @@ Picture: `docs/cards/HANDLE-DESIGN-5_handle.png`. Solids: `bodies.py` writes `op
 | Weak point | Card | Here | Cost or gain |
 |---|---|---|---|
 | Width at the links | 28.8 mm, 33 over screw heads | **28.8 mm everywhere** (grip 28.4 to 29.5) | No screw heads: pins B, B0 are bonded in the long links |
-| Metal parts / set-ups | 11 / about 20 | **8 / about 16** (option 2: 6 / 12) | Key and rod are one part, lever and crank too; one long link more |
+| Metal parts / set-ups | 11 / about 20 | **8 / about 18** (option 2: 6 / 12) | Key and rod are one part, lever and crank too; one long link more |
 | Stubs 0.2 mm beside the long link | four stubs | **none** | Two 8x18 dowels held on both sides; the long links stop them from coming out |
 | Play at the grip end, 0.01 / 0.02 mm slack per pin | 0.2 / 0.4 up-down, 0.13 / 0.26 sideways | 0.2 to 0.23 / 0.4 to 0.5, sideways 0.16 / 0.32 | Same up-down (four pins stay four pins); sideways a little worse, the pins' supports are 18.4 mm apart instead of 22.4 (hand calc.) |
 | Short-of-home band, grip down | 3 to 5.6 mm | **2.75 to 6.0** | Not better: the horn's tip is rounder (R0.8) so that its edges can be rounded, which the strength needs. Folded 1.0 to 2.25 (`band.py`, the catalogue's engine) |
-| Mass | 390 g without wood | **MASSNW g without wood, MASSW g with it** | What goes away weighs 343 g, option 2 336 g with wood: this one is about 60 g heavier |
+| Mass | 390 g without wood | **350 g without wood, 403 g with it** | What goes away weighs 343 g, option 2 336 g with wood: this one is about 65 g heavier |
 
 In the band the lock can hold at first and then let go. Rule: swing until it clicks, tug, then cock. Cocking itself presses the folded handle onto its seat, the key carries nothing then.
 
@@ -28,8 +28,8 @@ In the band the lock can hold at first and then let go. Rule: swing until it cli
 | | Swing links (this) | Thumb ledge (backup, not drawn here) |
 |---|---|---|
 | Width | 28.8 mm | 27.5 mm |
-| Metal parts / set-ups | 8 / about 16 | 7 / 12 |
-| Mass with wood | MASSW g | about option 2's 336 g (assumed) |
+| Metal parts / set-ups | 8 / about 18 | 7 / 12 |
+| Mass with wood | 403 g | about option 2's 336 g (assumed) |
 | Highest stress in the knock | u LOCKU (key and bones at the lock) | u 0.75 (bar, neck), card |
 | Play up-down | 0.2 to 0.5 mm | none: a 6 degree wedge takes it up |
 | Play sideways | 0.16 to 0.32 mm | 0.25 to 0.5 mm |
@@ -44,8 +44,8 @@ The Swing links hold the target, so the Thumb ledge version is not drawn. Its va
 |---|---|
 | Passes | two crossed sets, 45 degrees to the grip, 3 mm apart, ball end mill 3 mm, 0.6 mm deep |
 | What is left | small square pyramids, tops 0.6 mm wide |
-| Zones, each side | finger side and back, curved borders, a smooth band of 9 mm or more between them |
-| Time | about 95 passes, 5 min a side, in the same clamping as the wood's outside (assumed: 800 mm/min, 2 s per lift) |
+| Zones, each side | finger side and back, curved borders, a smooth band of 8.8 mm or more between them |
+| Time | about 93 passes, 5 min a side, in the same clamping as the wood's outside (assumed: 800 mm/min, 2 s per lift) |
 
 Tried against yours, by judgement and geometry (no grip test):
 1. **Same passes, fading out over the last 3 mm: chosen.** No step at the border under the fingers and no cut-off wood pyramids that chip there. Same grip in the middle. The cutter only has to rise at each end. Yours stops sharp, which is right in aluminium and splinters in maple.
@@ -57,31 +57,35 @@ Tried against yours, by judgement and geometry (no grip test):
 - Where the grooves start the wood is at least 1.4 mm thick, and it lies on the bone. No groove is over a moving part.
 
 ## Strength
-Knock 400 N at the grip end (assumed, once) = 55.4 N m; limit 460 MPa for 7075, target u 0.85. Cocking 23.6 N m, 25 000 times; limit 338 MPa. Worst of 72 directions for each part.
+Knock 400 N at the grip end (assumed, once) = 55.4 N m; limit 460 MPa for 7075, target u 0.85. Cocking 23.6 N m, 25 000 times; limit 338 MPa. Each part at its worst of 72 directions. All held in the target.
 
-| Part | Knock | Label |
+| Part | Knock, first / finer mesh | Label |
 |---|---|---|
-| Bow piece, grip down | 97 MPa, u 0.21 (was 349 before the foot was lowered and rounded) | simulated, one density, linear, shape before the last 2.6 mm lowering of the ears' top |
-| Bow piece, folded, pushed back at the grip end (240 degrees) | 361 MPa, u 0.78, at the foot under the middle screw | simulated, one density, linear; second mesh open |
-| Bow piece, folded, largest pull on the pins (35 degrees) | 304 MPa, u 0.66, one spot beside the pocket; 131 elsewhere | simulated, one density, linear; second mesh open |
-| Bones beside the key slot, grip down | 358 MPa, u 0.78 (was 609 with a thinner strip and R1.5 corners) | simulated, one density, real contact |
-| Bones, outer edge of the slot under the key | **551 MPa, u 1.20**, edge contact | simulated, one density, real contact |
-| Cam of the long links, inner edge at the key's tip | **635 MPa, u 1.38**, edge contact | simulated, one density, real contact |
-| Key, same place | **422 MPa, u 0.92** | simulated, one density, real contact |
-| Pins | 220 MPa, u 0.20 of 1100 | simulated, one density |
+| Key, where the cam's inner edge bears, grip down | 346 / @KF MPa, **u @KU** | simulated, contact at the key |
+| Bones, slot under the key, grip down | 332 / @BF MPa, **u @BU** | simulated, contact at the key |
+| Cam of the long links, grip down | 280 / @LF MPa, u @LU | simulated, contact at the key |
+| Bow piece, folded, pushed back (240 degrees) | 247 / 316 MPa, **u 0.69**, at the rim of the middle screw's seat | simulated, linear, **not converged**: the seat is held rigid in the solve, which overstates its rim |
+| Bow piece, folded, largest pull on the pins (35 degrees) | 306 / 291 MPa, u 0.67, one spot beside the pocket; 133 elsewhere | simulated, linear, converged |
+| Bow piece, grip down | 100 MPa, u 0.22 | simulated, one density, linear, foot 1.6 mm higher than now |
+| Bones and link at the pins, folded, largest pull on pin A | @AF | @AL |
+| Lock folded: bones / cam / key | @FF | @FL |
+| Pins | 220 MPa, u 0.20 of 1100 | simulated, one density, on the shape of session 1 (10 % more load) |
 | Short link beside its hole | 167 MPa, u 0.36 | hand calc., factor 2.5 |
-| Lock folded: bones / cam / key | 130 / 166 / 116 MPa, u 0.28 / 0.36 / 0.25 | simulated, one density, real contact |
-| Folded, largest pull on pin A (35 degrees) | open | |
-| Cocking (the folded grip sits on its seat, the key carries nothing) | A0 1.2 kN, against 3.2 kN in the knock | hand calc.; stresses open |
+| Cocking, folded: bow piece's foot / beside the pocket | 169 / 115 MPa of 338, u 0.50 / 0.34 | hand calc.: the knock's solves scaled by the foot moment (23.9 / 44.8 N m) and pin force (1.20 / 3.21 kN) |
+| Lever jammed, 120 N, once | 236 / 191 MPa, u 0.51 / 0.42 | same, 33.5 N m and 2.00 kN |
 
-**Why the edges are over:** the cam pushes the key 5 mm outside the bones, 2.3 kN a side. The key bends a little, so it presses the bones at their outer edge and the cam at its inner edge. The rest of these parts is at or under 0.78. The card's flat 2D solves could not show this.
+In cocking the folded grip sits on its seat: the key carries nothing.
+
+**What brought the lock down from u 1.38 to @TOP** (the key bent and pressed on sharp edges): cam and key 2 mm further from the pin (4.19 kN instead of 4.65), the key 9 mm high instead of 8, the bones' slot rounded R1 on its outer edge, the long links R0.8 on their inner edge. On the bow piece the top of the ears is 1.6 mm lower: a 0.4 mm lip beside the middle screw's seat is gone (it stood at 451 MPa).
+
+In these lock solves pin B is not a body: the two holes are tied in the mean, as a round pin does. One finer-mesh spot of 280 MPa on the flat bow side of the bow piece is a seam of about 0.01 mm between two solids drawn flush; around it the stress is under 80 MPa.
 
 ## Room and motion (the finished 3D bodies, 45 poses)
 - No overlap above 0.5 mm3 anywhere from down to folded, with the key held out by the cam, half pulled and fully pulled. Only the pins in their own holes show (same size, facets, up to 2 mm3).
-- Least gap: bone to ear 0.27 mm, short link to bow piece 0.24 mm, bone to bow 2.2 mm once it has left its stop.
+- Least gap: bone to ear 0.34 mm, short link to bow piece 0.24 mm, bone to bow 2.2 mm once it has left its stop.
 - Arm's sweep: 17.1 mm to everything folded (rule: 2).
 - **Pinching:** from 22 degrees on there are 11.8 mm or more between bones and bow, 25 mm halfway: a finger comes out. In the last 20 degrees down, the top of the grip closes on the bow like any folding handle. Between the links the gap is 0.2 mm all the way: skin can't go in. Edges near the hand are rounded 0.8 mm.
-- Large hand folded: 1.8 mm to the links, 29 mm to the bow, 48 mm to the arm. Down, the cam's back reaches 59 mm2 into a large hand's zone behind the web of the thumb. **Try it on a wooden mock-up.**
+- Large hand folded: 1.2 mm to the links, 29 mm to the bow, 48 mm to the arm. Down, the cam's back reaches 85 mm2 into a large hand's zone behind the web of the thumb. **Try it on a wooden mock-up.**
 - **It is not opened by the hand:** the pad opens towards the butt. A hand sliding to the hinge (105 N) pushes it shut. A thumb dragged the other way gives about 5 N against 17 N of spring at the pad (hand calc., 10 N on the pad, friction 0.5).
 - Key wedge 4 degrees: friction holds it up to 9 degrees even greasy (0.08).
 
@@ -90,7 +94,7 @@ Knock 400 N at the grip end (assumed, once) = 55.4 N m; limit 460 MPa for 7075, 
 |---|---|---|
 | Bow piece | from the solid | 4: two sides, bow face, screw side |
 | Two bones | 5 mm plate | 2 each |
-| Two long links | 5 mm plate | 1 each |
+| Two long links | 5 mm plate | 2 each: both sides are rounded |
 | Short link | 8 mm plate | 1 |
 | Key with its rod | 8 mm plate | 3 |
 | Thumb lever | 7.5 mm | 2 |
