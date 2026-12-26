@@ -1,0 +1,140 @@
+{
+ "label": "simulated, 100 N still, elastic; von Mises MPa",
+ "cases": {
+  "middle": {
+   "mesh_scale": 1.0,
+   "fe_key": "25d681d35e24dece",
+   "nodes": 99709,
+   "equilibrium": true,
+   "warnings": [],
+   "spots": {
+    "rear": {
+     "MPa": 294.6,
+     "at": [
+      -168.23,
+      3.69,
+      19.72
+     ],
+     "next_99_9": 234.0
+    },
+    "front": {
+     "MPa": 51.4,
+     "at": [
+      -26.53,
+      7.5,
+      19.1
+     ],
+     "next_99_9": 41.8
+    },
+    "slot's rear end": {
+     "MPa": 361.9,
+     "at": [
+      -180.3,
+      3.97,
+      19.0
+     ],
+     "next_99_9": 358.1
+    },
+    "web": {
+     "MPa": 732.4,
+     "at": [
+      2.21,
+      6.2,
+      10.71
+     ],
+     "next_99_9": 634.3
+    }
+   }
+  },
+  "down_front": {
+   "mesh_scale": 1.0,
+   "fe_key": "4453bfb24d69802c",
+   "nodes": 99673,
+   "equilibrium": true,
+   "warnings": [],
+   "spots": {
+    "rear": {
+     "MPa": 149.8,
+     "at": [
+      -160.93,
+      3.59,
+      19.75
+     ],
+     "next_99_9": 114.4
+    },
+    "front": {
+     "MPa": 164.5,
+     "at": [
+      -36.87,
+      3.65,
+      22.22
+     ],
+     "next_99_9": 148.3
+    },
+    "slot's rear end": {
+     "MPa": 136.1,
+     "at": [
+      -180.3,
+      3.97,
+      19.0
+     ],
+     "next_99_9": 132.5
+    },
+    "web": {
+     "MPa": 866.5,
+     "at": [
+      2.21,
+      6.2,
+      10.71
+     ],
+     "next_99_9": 732.0
+    }
+   }
+  },
+  "up_front": {
+   "mesh_scale": 1.0,
+   "fe_key": "b22ce8176dbc769e",
+   "nodes": 99859,
+   "equilibrium": true,
+   "warnings": [],
+   "spots": {
+    "rear": {
+     "MPa": 150.1,
+     "at": [
+      -160.93,
+      3.59,
+      19.75
+     ],
+     "next_99_9": 114.5
+    },
+    "front": {
+     "MPa": 175.7,
+     "at": [
+      -36.87,
+      3.65,
+      22.22
+     ],
+     "next_99_9": 152.5
+    },
+    "slot's rear end": {
+     "MPa": 136.4,
+     "at": [
+      -180.3,
+      3.97,
+      19.0
+     ],
+     "next_99_9": 132.8
+    },
+    "web": {
+     "MPa": 867.4,
+     "at": [
+      2.21,
+      6.2,
+      10.71
+     ],
+     "next_99_9": 732.4
+    }
+   }
+  }
+ }
+}
