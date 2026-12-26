@@ -77,3 +77,7 @@ History behind `run2/DESIGN_LOCK.md` (the standing rules, which come first). Mov
   plate at 6061 (FE-COCK, FE-HANDLE, FE-MOVE3 and others) are re-judged at 7075; CAD-TOUCH's "plates left at 6061" is
   superseded.
 - **Cam: 7075-T6** (Gabriel, 12-03; the CAD's 6061-T6 was never confirmed). **Machining fixtures (Gabriel):** a 10 mm expanding pin in the bearing bore (bore stays ≥ Ø10) and one in a string post hole of at least Ø6: the H1 cable eye post keeps its Ø6.97 through hole; the R4.0 primary post stays solid.
+- **Cable mount (Gabriel 12-26, px2-asker; the coordinator's recommendation he accepted):** "Yes, round hole, put it in the CAD". The take-up slot becomes a plain round hole; the cable's length is set by a pair of knobs milled to size (MOUNT-TAKEUP). Replaces the loose stop piece (12-25).
+- **Rear limb holders (Gabriel 12-26, px2-asker; recommendation accepted):** "Yes, the pin": one 8 mm steel dowel instead of the middle screw, holder 1 mm thicker and 1 mm longer in front (HOLDER-SHARE, HOLDER-CAD).
+- **Bolt guide (Gabriel 12-26, px2-asker, his words on the four-screw proposal):** "We already had milled in locating features for it". Not a yes to the screws: GUIDE-GLUE first checks what the existing features can hold.
+- **CAD edits run in MSI's SolidWorks; Winder does calculations only (12-26, coordinator; Gabriel is away for a few days).**

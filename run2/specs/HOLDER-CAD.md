@@ -6,6 +6,8 @@ His rear limb holder yields a little at two thin places in a dry fire and just r
 ## Inputs to use, not re-derive
 - `docs/handoffs/HOLDER-SLIP.md` (shape `t1r2e`), `docs/handoffs/HOLDER-SHARE.md` (holes)
 
+- **Gabriel 12-26, through px2-asker: yes to the pin** ("Yes, the pin", the coordinator's recommendation). Draw HOLDER-SHARE's `m8l`: the middle M4 becomes one 8 mm m6 hardened dowel, holes and chamfers as its "For HOLDER-CAD" lists. First check whether a stock 8x10 or 8x12 dowel fits and holds as well as half of an 8x24: a stock length needs no cutting of hardened steel. The riser's middle hole changes with it.
+
 ## Lock lines
 `run2/lock/6_solidworks.md`; DESIGN_LOCK "Do it without asking"; correct the original sketch or feature, never stack one on top; editable named round dimensions; internal corners at least R1.1.
 
