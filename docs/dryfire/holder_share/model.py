@@ -20,19 +20,20 @@ KINDS = {"dowels": dict(d=4.0, shift=0.0, ch=0.3, pocket=True), "d4s": dict(d=4.
          "d3": dict(d=3.0, shift=0.0, ch=0.1, pocket=False),
          "d4t": dict(d=4.0, shift=-0.5, ch=0.1, pocket=False, clear=2.05),
          "m5": dict(d=5.0, at=-43.0, ch=0.1, pocket=False, clear=2.05), "m6": dict(d=6.0, at=-43.0, ch=0.1, pocket=False, clear=2.05),
-         "m8": dict(d=8.0, at=-43.0, ch=0.1, pocket=False, clear=2.05)}
+         "m8": dict(d=8.0, at=-43.0, ch=0.1, pocket=False, clear=2.05), "m8c": dict(d=8.0, at=-43.0, ch=0.1, pocket=False, clear=2.05, rim=0.3)}
 # d: dowel diameter; shift: place along the limb from mid-way between screws; ch: chamfer of both mouths; pocket: the O5 pocket above;
 # clear: radius of the screws' holes; at: ONE dowel there INSTEAD of the middle screw, whose hole and counterbore are gone
-R_D, R_DH, CH, POCKET, MID = 2.0, 2.01, 0.3, True, False    # set by use()
+# rim: chamfer on the screw holes' edge under the heads (0.3 -> O4.7, which also clears the fillet a stock M4 head has there); meshed at 0.6 x hw
+R_D, R_DH, CH, POCKET, MID, RIM = 2.0, 2.01, 0.3, True, False, 0.0    # set by use()
 R_CLEAR = 2.15                                  # holder's screw holes beside dowels (O4.3, ISO 273 fine)
 SHAPE = dict(r_out=2.0, thick=1.0, front=1.0)
 
 
 def use(kind):
-    global R_D, R_DH, CH, POCKET, MID, R_CLEAR, TOP, END
+    global R_D, R_DH, CH, POCKET, MID, R_CLEAR, TOP, END, RIM
     k = KINDS[kind]
     R_CLEAR, MID = k.get("clear", 2.15), "at" in k
-    M.R_HOLE = R_CLEAR
+    M.R_HOLE, RIM = R_CLEAR, k.get("rim", 0.0)
     R_D, R_DH, CH, POCKET = k["d"] / 2, k["d"] / 2 + 0.01, k["ch"], k["pocket"]
     DOWELS.clear()
     if MID:
@@ -58,6 +59,8 @@ def build(gmsh, gaps, dgaps, kind="dowels"):
     J = M.JOINT
     tools = [cyl(x, 3.0, 4.55, R_CLEAR) for n, x in M.SCREWS.items() if n != "rear" and R_CLEAR > 2.051]        # the rear one is drawn at R_CLEAR already
     tools.append((3, occ.addBox(-75, 8.49, -2, 70, 6, 45)))      # skims 0.01 mm: one flat outer face, no 1e-5 step where V.build_round joins its two parts
+    if RIM:
+        tools += [(3, occ.addCone(x, M.SEATS[n] - RIM - 0.2, 0, 0, RIM + 0.4, 0, R_CLEAR - 0.2, R_CLEAR + RIM + 0.2)) for n, x in M.SCREWS.items()]
     if MID:
         hold, _ = occ.fuse(hold, occ.intersect([cyl(DOWELS["dowel middle"], 7.45, 1.2, 3.8)], [(3, occ.addBox(-50, 7, 0, 14, 3, 9))])[0])
     for x in DOWELS.values():
@@ -126,4 +129,6 @@ def case(kind, gaps, mu, axial, rear, hw, name, light=False):
         c["contacts"].append(fe.contact({"cyl": [[x, 0, 0], [0, 1, 0], R_DH], "tol": 0.004, "body": 0, "box": [[x - 5, 4.05, -0.1], [x + 5, 8.6, 5]]},
                                         {"cyl": [[x + R_DH - R_D - g, 0, 0], [0, 1, 0], R_D], "tol": 0.004, "body": 2 + 3 * len(M.SCREWS) + i, "box": [[x - 5, 3.9, -0.1], [x + 5, 8.6, 5]]}, mu, M.K))
         c["fields"].append(f"{hw}+{0.6 if light else 0.35}*Max(0,Max(Sqrt((x-({x}))^2+z^2)-{R_D + (0.1 if light else 0.5)},Max(3.4-y,y-{TOP + 0.3})))")
+    if RIM and not light:
+        c["fields"] += [f"{0.6 * hw}+0.4*Max(0,Sqrt((Sqrt((x-({x}))^2+z^2)-{R_CLEAR + RIM / 2})^2+(y-({M.SEATS[n] - RIM / 2}))^2)-0.35)" for n, x in M.SCREWS.items()]
     return c, centred

@@ -2,7 +2,7 @@
 
     python -m docs.dryfire.holder_share.run <load>:<kind>:<play>:<hw> ...        -> results.json
     python -m docs.dryfire.holder_share.run <case>@<folder in fe_cache>          reads a finished solve again
-load dry | shot; kind screws | dowels | d4s | d3 | d4t | m5 | m6 | m8 (model.KINDS; play of the m kinds: one number); play: hundredths of a mm left at each screw (front, middle, rear) or dowel (front, rear) when the first
+load dry | shot; kind screws | dowels | d4s | d3 | d4t | m5 | m6 | m8 | m8c (model.KINDS; play of the m kinds: one number); play: hundredths of a mm left at each screw (front, middle, rear) or dowel (front, rear) when the first
 one touches, e.g. 0-2-2; hw: element size (hundredths of a mm) at the holes that carry, L after it = light mesh. Friction 0.1 (worst, assumed) everywhere.
 """
 from __future__ import annotations
