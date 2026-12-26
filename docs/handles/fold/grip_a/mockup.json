@@ -1,0 +1,52 @@
+{
+ "left": {
+  "file": "C:/PX2work/scratch/grip/mockup/grip_left_half.stl",
+  "closed": true,
+  "pieces": 1,
+  "size_mm": [
+   132.5,
+   191.3,
+   23.5
+  ],
+  "fits_the_bed": true,
+  "on_the_bed_mm2": 10709,
+  "hanging_steeper_than_45_deg_mm2": 508,
+  "cm3": 166.5,
+  "hanging_at_height_mm2": {
+   "0": 68,
+   "2": 76,
+   "4": 193,
+   "8": 19,
+   "10": 44,
+   "12": 21,
+   "16": 29,
+   "18": 43,
+   "20": 16
+  }
+ },
+ "right": {
+  "file": "C:/PX2work/scratch/grip/mockup/grip_right_half.stl",
+  "closed": true,
+  "pieces": 1,
+  "size_mm": [
+   132.5,
+   191.3,
+   23.6
+  ],
+  "fits_the_bed": true,
+  "on_the_bed_mm2": 10729,
+  "hanging_steeper_than_45_deg_mm2": 579,
+  "cm3": 170.8,
+  "hanging_at_height_mm2": {
+   "0": 68,
+   "2": 80,
+   "4": 192,
+   "8": 24,
+   "10": 103,
+   "12": 21,
+   "16": 32,
+   "18": 40,
+   "20": 16
+  }
+ }
+}

@@ -37,7 +37,7 @@ W.mkdir(parents=True, exist_ok=True)
 FINE, v3 = F.FINE, F.v3
 b0, b1 = np.array(A.BUTT)
 BN = A._bn[0] * A.I.AX + A._bn[1] * A.I.NRM                        # out of the butt, side view
-Q.END = np.array(A.I.g(*(b0 + (b1 - b0) * 0.92)))                  # the toe, 4 mm short of its point
+Q.END = np.array([-284.2, -162.7])                                # where the toe load lands (middle of the loaded faces, read from the mesh): u 125, v 45
 SIDE = {"left": "left"}
 
 
@@ -112,6 +112,15 @@ def grip_case(n, z=1.0):
     return tidy(c, 1.0 * z)
 
 
+def today_case(z=1.0):
+    """option 6's own left bone, held and loaded the same way at the end of its grip: only to compare how far the end moves"""
+    c = grip_case("left", z)
+    g = np.array([A.I.g(121.0, v) for v in (4.0, 36.0)])
+    lo, hi = g.min(0) - 5, g.max(0) + 5
+    c.update(name="gripa_today", geometry={"brep": A.OLD + "bone left.brep"}, loads=[fe.force({**fe.box([lo[0], 0, lo[1]], [hi[0], 40, hi[1]], centroid=True), "normal": v3(A.I.AX), "body": 0}, c["loads"][0]["F"] if "F" in c["loads"][0] else c["loads"][0]["force"])])
+    return c
+
+
 M4 = ((-279.29, 12.95), (-272.63, 4.45), (-304.94, -0.15), (-290.31, -13.25))
 
 
@@ -127,7 +136,7 @@ def half_case(n, z=1.0):
     lo, hi = sorted((s * 10.4, s * 23.6))
     rear = {**fe.box([-330, lo, 17.5], [-280, hi, 23.1], centroid=True), "normal": v3(fn)}
     f = SOL / f"fe_body_{n}.brep"
-    return dict(name=f"gripa_half_{n}", geometry={"brep": str(f)}, material="7075-T6", fix=[fe.fix(fe.cyl(v3(q), [0, 1, 0], 1.65, tol=0.06), "xyz") for q in M4],
+    return dict(name=f"gripa_half_{n}", geometry={"brep": str(f)}, material="7075-T6", fix=[fe.fix(fe.cyl(v3(q), [0, 1, 0], 1.65 if n == "left" else 3.75, tol=0.08), "xyz") for q in M4]      # left the threads, right the heads' seats,
                 loads=[fe.force(fe.cyl(v3(c0, s * 15.0), v3(fn), 2.6, tol=0.08), pull.tolist()), fe.force(rear, press.tolist())], h=2.4 * z, curvature=10, high_order_optimize=0, straighten_bad=True, converge=False,
                 refine=[{"at": [-291.0, s * 15.0, 8.0], "r": 5.0, "h": 0.9 * z}, {"at": [-279.3, s * 13.0, 13.0], "r": 4.0, "h": 0.9 * z}, {"at": [-304.9, s * 13.0, 0.0], "r": 4.0, "h": 0.9 * z}])
 
@@ -152,7 +161,7 @@ def arm_case(z):
     return c | {"fix": c["fix"] + [fe.stabilize(v3(Q.END, 7.0), "x", body=0)]}
 
 
-CASES = {"grip_left": lambda z: on("left", grip_case, "left", z), "grip_right": lambda z: on("right", grip_case, "right", z),
+CASES = {"grip_today": lambda z: today_case(z), "grip_left": lambda z: on("left", grip_case, "left", z), "grip_right": lambda z: on("right", grip_case, "right", z),
          "half_left": lambda z: half_case("left", z), "half_right": lambda z: half_case("right", z),
          "side_down": lambda z: scaled(on("left", F.side_case, "gripa_side_down", False, z), z), "side_folded": lambda z: scaled(on("left", F.side_case, "gripa_side_folded", True, z), z),
          "side_down_right": lambda z: scaled(on("right", F.side_case, "gripa_side_down_right", False, z), z),
@@ -188,9 +197,10 @@ def bow(z):
 def main():
     f, fine = HERE / "fe.json", "--fine" in sys.argv
     print("toe", Q.END.round(1), "foot moment", round(FOOT, 1), "worst directions", DEG, flush=True)
-    for n in [a for a in sys.argv[1:] if not a.startswith("--")] or CASES:
+    for n in sorted([a for a in sys.argv[1:] if not a.startswith("--")] or CASES, key=lambda k: k.startswith(("lock", "arm", "tongue"))):
         heavy = n.startswith(("lock", "arm", "tongue"))
-        F.declare(3300.0 if heavy and fine else 1200.0 if heavy else 400.0, 7.0 if fine else 5.0)
+        if heavy:                                                  # the linear ones: the queue's own guess from the size of the job is good
+            F.declare(3300.0 if fine else 1500.0, 9.0 if fine else 6.5)
         try:
             c = CASES[n](FINE if fine else 1.0)
             if "--mesh" in sys.argv:
