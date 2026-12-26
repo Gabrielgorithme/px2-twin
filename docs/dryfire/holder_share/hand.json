@@ -61,13 +61,64 @@
   ]
  },
  "dowels": {
-  "two share, N each": 1000.0,
-  "one alone, N": 2000,
-  "bearing two, MPa": 80.64516129032258,
-  "bearing one, MPa": 161.29032258064515,
-  "bearing limit 1.4 x 276 (assumed)": 386,
-  "dowel shear one alone, MPa": 159.15494309189535,
-  "tear-out to the next hole, one alone, MPa": 124.06947890818857,
-  "shear limit 0.577 x 276": 159
+  "two O4 between the screws": {
+   "N": 1000.0,
+   "bearing in the holder MPa": 78.125,
+   "u of 386 (1.4 x 276, assumed)": 0.20239637305699482,
+   "riser hole edge MPa": 158.40220385674934,
+   "u of 690 (assumed)": 0.22956841138659326,
+   "pin shear MPa": 79.57747154594767,
+   "pin bending MPa": 190.9859317102744
+  },
+  "two O4, one alone": {
+   "N": 2000.0,
+   "bearing in the holder MPa": 156.25,
+   "u of 386 (1.4 x 276, assumed)": 0.40479274611398963,
+   "riser hole edge MPa": 316.8044077134987,
+   "u of 690 (assumed)": 0.4591368227731865,
+   "pin shear MPa": 159.15494309189535,
+   "pin bending MPa": 381.9718634205488
+  },
+  "two O3": {
+   "N": 1000.0,
+   "bearing in the holder MPa": 104.16666666666666,
+   "u of 386 (1.4 x 276, assumed)": 0.26986183074265974,
+   "riser hole edge MPa": 211.20293847566577,
+   "u of 690 (assumed)": 0.3060912151821243,
+   "pin shear MPa": 141.47106052612918,
+   "pin bending MPa": 452.7073936836134
+  },
+  "one O5 instead of the middle screw": {
+   "N": 2600.0,
+   "bearing in the holder MPa": 133.33333333333334,
+   "u of 386 (1.4 x 276, assumed)": 0.34542314335060453,
+   "riser hole edge MPa": 314.55576559546313,
+   "u of 690 (assumed)": 0.4558779211528451,
+   "pin shear MPa": 132.41691265245692,
+   "pin bending MPa": 254.2404722927173
+  },
+  "one O6 instead of the middle screw": {
+   "N": 2600.0,
+   "bearing in the holder MPa": 111.11111111111111,
+   "u of 386 (1.4 x 276, assumed)": 0.2878526194588371,
+   "riser hole edge MPa": 262.12980466288593,
+   "u of 690 (assumed)": 0.3798982676273709,
+   "pin shear MPa": 91.95618934198397,
+   "pin bending MPa": 147.12990294717437
+  },
+  "one O8 instead of the middle screw": {
+   "N": 2600.0,
+   "bearing in the holder MPa": 83.33333333333333,
+   "u of 386 (1.4 x 276, assumed)": 0.2158894645941278,
+   "riser hole edge MPa": 196.59735349716445,
+   "u of 690 (assumed)": 0.2849237007205282,
+   "pin shear MPa": 51.725356504865985,
+   "pin bending MPa": 62.07042780583918
+  }
+ },
+ "O8_with_a_screw_touching_early": {
+  "front screw touching too, N": 662.2374653256092,
+  "rear screw touching too, N": 667.9226644086932,
+  "front one at the 35 kN/mm of a screw alone, N": 885.5527638190955
  }
 }

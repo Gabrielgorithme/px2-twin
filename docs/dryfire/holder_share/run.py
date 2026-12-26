@@ -2,7 +2,7 @@
 
     python -m docs.dryfire.holder_share.run <load>:<kind>:<play>:<hw> ...        -> results.json
     python -m docs.dryfire.holder_share.run <case>@<folder in fe_cache>          reads a finished solve again
-load dry | shot; kind screws | dowels | d4s | d3 (model.KINDS); play: hundredths of a mm left at each screw (front, middle, rear) or dowel (front, rear) when the first
+load dry | shot; kind screws | dowels | d4s | d3 | d4t | m5 | m6 | m8 (model.KINDS; play of the m kinds: one number); play: hundredths of a mm left at each screw (front, middle, rear) or dowel (front, rear) when the first
 one touches, e.g. 0-2-2; hw: element size (hundredths of a mm) at the holes that carry, L after it = light mesh. Friction 0.1 (worst, assumed) everywhere.
 """
 from __future__ import annotations
@@ -53,8 +53,8 @@ def read(d, inp, mesh, kind, gaps, play):
         if kind != "screws":
             q["dowels"] = {}
             for i, (n, x) in enumerate(S.DOWELS.items()):
-                w = 2 * cf.get((k + 1, 8 + on.index(n)), np.zeros(6)) if n in on else np.zeros(6)
-                pin = np.unique(T[B == 11 + i])
+                w = 2 * cf.get((k + 1, 2 + 2 * len(M.SCREWS) + on.index(n)), np.zeros(6)) if n in on else np.zeros(6)
+                pin = np.unique(T[B == 2 + 3 * len(M.SCREWS) + i])
                 r = np.hypot(X[:, 0] - x, X[:, 2])
                 hh, rr = hold[(r[hold] < S.R_DH + 0.6)], ris[(r[ris] < S.R_DH + 0.9)]
                 q["dowels"][n] = dict(carries_N=float(w[0]), pin_vm=float(vm[pin].max()), hole_vm=float(vm[hh].max()), hole_strain_pct=100 * float(pe[hh].max()),
@@ -72,7 +72,7 @@ def main():
         if folder:
             d, inp, mesh = M.saved(folder, c["name"])
         else:
-            d, inp, mesh = M.solve(c, 0.1, M.ALPHA, mats=[M.AL6061, M.AL7075] + [M.STEEL] * (11 if kind != "screws" else 9), balls=[] if hw.endswith("L") else M.balls(1.0, 0.36), steps=(1.0,))
+            d, inp, mesh = M.solve(c, 0.1, M.ALPHA, mats=[M.AL6061, M.AL7075] + [M.STEEL] * (3 * len(M.SCREWS) + (0 if kind == "screws" else len(S.DOWELS))), balls=[] if hw.endswith("L") else M.balls(1.0, 0.36), steps=(1.0,))
         r = read(d, inp, mesh, kind, sg, gaps)
         try:
             out = json.loads(open(OUT, encoding="utf-8").read())
