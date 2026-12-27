@@ -65,6 +65,8 @@ def main():
         k = G.man(trimesh.load(f)).translate([0, 0, -I.LIFT])
         cut = G.plate(r1, 3, 13, s) if s else G.plate(r1, 0, 5) + G.plate(r1, 0, 5, -1)
         q = k - cut
+        if n.startswith("bone"):                                   # the smaller rear corners of the second bar's slot
+            q = q - G.plate(U.rear_corners(), 3, 10, s)
         if n.startswith("bone"):                                   # the round at the floor of the side plates' pocket
             q = q + bead(s)
         if n == "bone right":                                      # the lever pin's hole follows the pin

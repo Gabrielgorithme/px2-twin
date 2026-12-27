@@ -47,6 +47,12 @@ def relief(k):
     return q.simplify(0.004)
 
 
+def rear_corners():
+    """the rear end of the second bar's slot with its smaller corners: what is cut out of a bone that still has the R2 there"""
+    u0, _, t0, t1 = D["bar"]
+    return L.bar_slot().intersection(L.rect(u0 - 3, u0 + 3, t0 - 3, t1 + 3))
+
+
 FLOOR_R = 0.75                                                      # corner of the cutter that mills the side plates' pocket: without it the bone reached 448 MPa where the pocket's lower wall meets the end of the second bar's slot
 
 
@@ -84,6 +90,7 @@ def bone(s):
         b = S.fuse(b, S.cyl(OLD_LEVER["PV"], 6.6, YI, YO))
         b = S.cut(b, S.cyl(L.PV, D["lever_pin_d"], 3, YO))
     b = S.cut(b, ex(relief(0), 7.0, 11.0), ex(relief(1), 3.0, 13.0))
+    b = S.cut(b, S.plate(rear_corners(), 3, 10))
     b = S.fuse(b, floor_bead())
     b = [max(b, key=lambda e: occ.getMass(3, e[1]))]
     for r, o in W.TOOLS:

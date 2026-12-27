@@ -42,7 +42,7 @@ DIM = {
     "key_deg": -12.0, "cam_in": 6.8, "cam_out": 13.2, "horn_back": 0.5, "key_h": 7.0, "key_len": 6.0, "wedge_deg": 4.0, "key_tip": 9.2, "key_corner_r": 0.5, "key_foot_r": 0.75 if I.LIFT else 0.0, "key_step": 0.15, "slot_r": 2.0, "slot_gap_tip": 0.5,
     "cam_edge_r": 0.8, "hand_edge_r": 2.0, "slot_edge_r": 1.0, "horn_foot_r": 2.0, "horn_tip_r": 0.8, "free_down": 0.5, "travel": 5.4,
     # tongue on the bow and the key's second bar (down lock): u along the key, t square to it, from pin B
-    "bar": (20.0, 31.0, 7.6, 13.2), "bar_corner_r": 2.2, "bar_out": 9.0, "bar_nose_r": 1.3, "tongue_half": 4.0, "tongue_u": (11.5, 19.5), "lip_to_u": 24.5, "lip_t": 2.3, "lip_root_r": 1.2, "lip_tip_r": 0.4, "tongue_top_r": 2.5,
+    "bar": (20.0, 31.0, 7.6, 13.2), "bar_corner_r": 2.2, "bar2_corner_r": 1.5 if I.LIFT else 2.2, "bar_slot_rear_r": 1.5 if I.LIFT else 2.0, "bar_out": 9.0, "bar_nose_r": 1.3, "tongue_half": 4.0, "tongue_u": (11.5, 19.5), "lip_to_u": 24.5, "lip_t": 2.3, "lip_root_r": 1.2, "lip_tip_r": 0.4, "tongue_top_r": 2.5,
     # bones round the pins
     "bone_corner_r": 3.5, "lobe_A_r": 8.9, "lobe_B_r": 10.6, "neck": {"top": (-326.0, -292.0, -21.0), "top_front": (-284.0, -24.0), "low_front": (-311.0, -44.4), "web_r": 11.0}, "neck_edge_r": 1.5,
     # bow piece
@@ -331,7 +331,11 @@ def key_slot(gap=0.01):
 def bar_slot(gap=0.01):
     """Slot in the bones for the second bar (down lock)."""
     u0, u1, t0, t1 = D["bar"]
-    return _slot(rect(u0 - D["slot_gap_tip"], u1 + D["travel"] + 0.7, t0 - gap, t1 + gap), D["slot_r"], gap)
+    q = rect(u0 - D["slot_gap_tip"], u1 + D["travel"] + 0.7, t0 - gap, t1 + gap)
+    a = _slot(q, D["slot_r"], gap)
+    if D["bar_slot_rear_r"] == D["slot_r"]:
+        return a
+    return a.union(_slot(q, D["bar_slot_rear_r"], gap).intersection(rect(u0 - 5, u0 + 4, t0 - 5, t1 + 5)))      # rear corners smaller, so that the bar's flat can start farther back
 
 
 def key_mid():
@@ -342,7 +346,7 @@ def key_mid():
 
 def bar_mid():
     """The second bar inside the bones."""
-    k = D["bar_corner_r"]
+    k = D["bar2_corner_r"]                                          # HANDLE-GRIP: 2.2 left the flat only 1 mm behind the middle of the push: 437 MPa at its end
     return rect(*D["bar"]).buffer(-k, 32).buffer(k, 32)
 
 
