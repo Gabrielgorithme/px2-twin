@@ -1,0 +1,37 @@
+{
+ "forces_N_per_side": {
+  "second bar on the tongue": 863,
+  "first bar in the folded lock": 545,
+  "one ear at a pin": 2016
+ },
+ "foot_moment_Nm": 56.8,
+ "grip_end_mm_per_mm_of_slip_between_the_pins": 9.2,
+ "key_dowels": {
+  "second bar 5 mm dowel on the slot's flat, p MPa and u": [
+   1280,
+   1.56
+  ],
+  "first bar 6 mm dowel": [
+   929,
+   1.13
+  ]
+ },
+ "key_two_halves": {
+  "bending_at_the_joint_Nmm": 3367,
+  "pull_in_a_screw_over_the_bar's_height_N": 1202,
+  "note": "bar 5.6 high; a screw in its middle has 2.8 to the edge",
+  "M3_8.8_proof_N": 2920
+ },
+ "ears_as_plates": {
+  "pull_per_screw_N": 2678,
+  "M4_8.8_preload_about_N": 4000,
+  "wall_beside_an_M4_thread_mm": 0.5,
+  "M3_proof_N": 2920,
+  "grip_end_moves_for_0.02_fit_mm": 0.18,
+  "grip_end_moves_if_it_slips_0.1_mm": 0.9
+ },
+ "seat_as_a_round_nose_R8 (slot square to the bow)": [
+  549,
+  0.67
+ ]
+}
