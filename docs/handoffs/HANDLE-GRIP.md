@@ -3,14 +3,14 @@
 ## Result (session 3, 2026-12-27)
 Status: ready.
 - **Every part passes on its final solid without wood or glue. Worst: tongue, 333 MPa, u 0.72 (two meshes); target 0.85.** 400 N knock at the toe, 150 N sideways (both assumed), 25 000 cockings. Table: `docs/handles/fold/grip_a/DESIGN.md` part 1.
-- **Folded lock settled: u 0.44 or less (key 204 MPa, two meshes).** The earlier 338 to 527 MPa came from the support: the handle could turn 2 to 3 degrees and the held key stopped it. Shape not to blame.
+- **Folded lock settled: u 0.52 (key 204 MPa solved, two meshes; x 1.17 by hand for the lock's full force).** The earlier 338 to 527 MPa came from the support: the handle could turn 2 to 3 degrees and the held key stopped it. Shape not to blame.
 - **One spot failed first and was fixed inside, unseen:** bones where the side plates' pocket meets the second bar's slot, 448 MPa (u 0.97). R0.75 at the pocket's floor: 237 MPa (u 0.52), same solve.
 - **Fold re-checked on the final solids:** 47 positions against his own bow, only pins in their own holes touch. Least gap to the side plates 0.4 mm, at the end stop; tolerances take about 0.25 (hand calc.).
 - **The lever lifts to open:** pressing down never opens it, nor the knock. A hand sliding up towards the hinge now pushes it the opening way: first thing to feel on the mock-up, with stiffer springs as the way out.
 - **`judge.py`: left 0 failed. Right 1 of 9 failed on the standard run (30.2 degrees sideways against 30);** a longer search on the same shape gives 0 failed (27.3). No margin there.
 - Mock-up: `C:/PX2work/scratch/grip/mockup/` (two halves, README, `final/` for the page). CAD list: DESIGN.md part 6. HandleMiddle 7075 is in the order list (P44).
 - Nothing in his CAD was touched. `tools/fe` has two optional keys, tested without a solve: `tie(by_area=True)` and `straighten_bad`.
-- **Check first:** the new support of `lock_folded` in `fe.py` (one node of the butt, 10 to 12 N; one node of the key, 47 to 51 N, the wedge's push without friction). Then the by-area tie of the bow piece's screw heads (by node mean 226 to 425 MPa for the same part).
+- **Check first:** the new support of `lock_folded` in `fe.py` (one node of the butt, 10 to 12 N, takes 15 % off the lock, hence x 1.17; one node of the key, 47 to 51 N, the wedge's push without friction). Then the by-area tie of the bow piece's screw heads (by node mean 226 to 425 MPa for the same part).
 
 ## Numbers
 All simulated values are with the knock and the sideways push `assumed`; files in `docs/handles/fold/grip_a/`.
@@ -20,7 +20,7 @@ All simulated values are with the knock and the sideways push `assumed`; files i
 | Tongue, knock down | 333 / 330 MPa | 460 | 0.72 | simulated, two meshes, 1 % | fe.json body_down |
 | Bones, knock down, real contact | 237 MPa | 460 | 0.52 | simulated, one density | fe.json tongue_down |
 | Bones, knock square to the grip, left / right | 202 / 260 MPa | 460 | 0.44 / 0.57 | simulated, one density | fe.json grip_left, grip_right |
-| Folded lock, key / bones / long link | 204, 175 / 146, 172 / 162, 156 MPa | 460 | 0.44 / 0.37 / 0.35 | simulated, two meshes | fe.json lock_folded, lock_folded_fine |
+| Folded lock, key / bones / long link | 204, 175 / 146, 172 / 162, 156 MPa | 460 | 0.44 / 0.37 / 0.35 solved, 0.52 / 0.44 / 0.41 at full force | simulated, two meshes; scaled by hand x 1.17 | fe.json lock_folded, lock_folded_fine |
 | Folded, largest pull on the pins, bones | 180 MPa | 460 | 0.39 | simulated, one density | fe.json arm_folded |
 | Cocking 25 000 times, worst (bow piece) | 100 MPa | 338 | 0.30 | hand calc., scaled | sums.json |
 | Bow piece, worst of four | 226 MPa | 460 | 0.49 | simulated, one density | fe.json bow_folded_back |
