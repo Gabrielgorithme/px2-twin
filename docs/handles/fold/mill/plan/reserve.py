@@ -1,0 +1,68 @@
+"""HANDLE-MILL-PLAN: how far the key can still go in when it locks (wear, dirt, a fit that is a little off) -> reserve.json, and the sizes that give it 1 mm.
+As planned until now the first bar's front corner (R1.5) met the key slot's corner (R2.0) after 0.12 mm in both locks; the drawing's 0.5 counted the flat walls only.
+Final: both slots in the halves longer towards pin B, the tongue's neck 0.5 farther forward (same 8.0 thick). Key and long links unchanged.
+`apply()` puts the final sizes into the outlines (links.py) that every other script here uses. Run: python reserve.py"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parents[1] / "easy_mill")]
+import easy as E  # noqa: E402
+
+L, D = E.L, E.D
+OLD = (L.key_slot, L.bar_slot)
+KEY_FRONT, BAR_FRONT, NECK = 7.8, 19.0, (11.0, 19.0)                # u from pin B: front walls of the two slots (8.7, 19.5), the tongue's neck (11.5 to 19.5)
+
+
+def longer(f, front, was):
+    def slot(gap=0.01):
+        keep = D["slot_gap_tip"]
+        D["slot_gap_tip"] = keep + was - front
+        try:
+            return f(gap)
+        finally:
+            D["slot_gap_tip"] = keep
+    return slot
+
+
+def apply():
+    D["lip_root_r"], D["tongue_u"] = 2.1, NECK
+    L.key_slot, L.bar_slot = longer(OLD[0], KEY_FRONT, 8.7), longer(OLD[1], BAR_FRONT, 19.5)
+    fresh()
+
+
+def fresh():
+    for f in (L._tongue, L.bow_mid):
+        f.cache_clear()
+
+
+def reserve():
+    import shapely
+    from shapely import affinity
+    loc = lambda g: shapely.transform(g, lambda p: np.c_[(p - L.B) @ L.U, (p - L.B) @ L.V])
+    T, S1, S2 = loc(L.tongue()), loc(L.key_slot()).buffer(0.005), loc(L.bar_slot()).buffer(0.005)
+    b1, b2, wd, mid = E.bar1(), E.bar2(), E.wedge(), E.middle()
+    mv = lambda g, d, v=0.0: affinity.translate(g, -d, v)
+    far = lambda ok: round(float(max([d for d in np.arange(0, 1.6, 0.02) if ok(d)] or [-1])), 2)
+    o = {"first bar in its slot": far(lambda d: mv(b1, d).difference(S1).area < 1e-3), "its wedge ends in the slot": far(lambda d: mv(wd, d).difference(S1).area < 1e-3), "second bar in its slot": far(lambda d: mv(b2, d).difference(S2).area < 1e-3),
+         "second bar to the tongue's neck": far(lambda d: min(mv(mid, d, v).intersection(T).area for v in np.arange(0, .15, .005)) < 1e-3)}
+    g = loc(L.on_handle(L.long_at(L.long_link().buffer(2.2, 64).buffer(-2.2, 64), 1), 1))
+    o["wedge in the long links' notch, folded (R2.2)"] = far(lambda d: min(affinity.rotate(g, a, origin=(0, 0)).intersection(mv(wd, d)).area for a in np.arange(-1.2, 1.21, .05)) < 2e-3)
+    from shapely.geometry import Point
+    o["metal from the first slot to pin B's bore"] = round(S1.distance(Point(0, 0).buffer(4.0)), 2)
+    o["metal between the two slots"] = round(S1.distance(S2), 2)
+    o["overlap of hook and lip along the key"] = round(D["lip_to_u"] - E.KEY["bar2"][0], 2)
+    return o
+
+
+if __name__ == "__main__":
+    D["lip_root_r"] = 2.1
+    fresh()
+    o = {"label": "computed from the outlines, mm the key can still go in from its drawn locked place", "before": reserve()}
+    apply()
+    o["final"] = reserve()
+    (HERE / "reserve.json").write_text(json.dumps(o, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps(o, indent=1))

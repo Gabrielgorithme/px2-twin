@@ -1,0 +1,57 @@
+{
+ "link long smooth": {
+  "key": "49cfb99049d71043",
+  "nodes": 169980,
+  "pull_N": 1950.0,
+  "peaks": {
+   "link": {
+    "u_knock": 0.783,
+    "MPa_at_x_y_z": [
+     [
+      360,
+      -349.8,
+      13.4,
+      -4.8,
+      "along the hole 32.1, beside 16.2"
+     ],
+     [
+      331,
+      -352.0,
+      13.4,
+      -3.2,
+      "along the hole 34.8, beside 16.7"
+     ],
+     [
+      322,
+      -349.8,
+      10.4,
+      -4.8,
+      "along the hole 32.1, beside 16.2"
+     ],
+     [
+      282,
+      -352.0,
+      10.4,
+      -3.5,
+      "along the hole 34.7, beside 16.4"
+     ],
+     [
+      212,
+      -350.1,
+      14.4,
+      -7.2,
+      "along the hole 31.3, beside 14.1"
+     ],
+     [
+      202,
+      -350.1,
+      9.4,
+      -7.2,
+      "along the hole 31.3, beside 14.1"
+     ]
+    ]
+   }
+  },
+  "warnings": []
+ }
+}

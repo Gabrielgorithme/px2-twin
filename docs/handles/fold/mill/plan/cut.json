@@ -1,0 +1,597 @@
+{
+ "job left": {
+  "says": "Set-up 1, inside up: takes 249.8 cm3; finishes 8764 mm2 of faces; 28.7 mm2 not cut: corner too tight for the cutter; 59.4 mm2 not cut: left by the plan (depth, area or tab)\nSet-up 2, outside up, head seats: takes 3.1 cm3; finishes 482 mm2 of faces; 5.6 mm2 not cut: corner too tight for the cutter; 8393.6 mm2 not cut: left by the plan (depth, area or tab); 4 mm flat: walls stand 6.0 mm higher than its 12 mm of flutes; without a relieved neck the shank rubs; 4 mm flat: to get everywhere it should stick out 24 mm, it has 20\nSet-up 3, outside up: takes 289.8 cm3; finishes 8394 mm2 of faces; 4.7 mm2 not cut: corner too tight for the cutter; 0.2 mm2 not cut: clamp in the way; 0.4 mm2 not cut: holder or shank hits first; 4 mm flat: walls stand 5.9 mm higher than its 12 mm of flutes; without a relieved neck the shank rubs\nAll together: 3 set-ups, very roughly 7.83 h, assumed. Still uncut: 5.1 mm2 (no cutter from these sides sees it (undercut, or a side not cut yet)), 4.7 mm2 (corner too tight for the cutter), 0.2 mm2 (clamp in the way), 0.4 mm2 (holder or shank hits first). Metal still on the part: 1.05 cm3.",
+  "steel_heads_in_place": 3,
+  "inside up": {
+   "uncut_mm2": {
+    "hidden": 8798.4,
+    "tight": 28.7,
+    "on purpose": 59.4
+   },
+   "left": [
+    {
+     "mm3": 292589.76,
+     "part_box": [
+      [
+       -68.0,
+       -131.6,
+       4.2
+      ],
+      [
+       57.2,
+       22.0,
+       28.2
+      ]
+     ]
+    },
+    {
+     "mm3": 0.19,
+     "part_box": [
+      [
+       -3.2,
+       0.8,
+       5.8
+      ],
+      [
+       -2.8,
+       1.2,
+       7.0
+      ]
+     ]
+    }
+   ],
+   "gouges": [],
+   "collisions": [],
+   "warnings": []
+  },
+  "outside up, head seats": {
+   "uncut_mm2": {
+    "hidden": 5.1,
+    "tight": 5.6,
+    "on purpose": 8393.6
+   },
+   "left": [
+    {
+     "mm3": 290792.9,
+     "part_box": [
+      [
+       -68.0,
+       -131.6,
+       4.2
+      ],
+      [
+       57.2,
+       22.0,
+       28.2
+      ]
+     ]
+    },
+    {
+     "mm3": 1.92,
+     "part_box": [
+      [
+       23.2,
+       -114.4,
+       9.0
+      ],
+      [
+       28.0,
+       -112.0,
+       9.4
+      ]
+     ]
+    },
+    {
+     "mm3": 1.6,
+     "part_box": [
+      [
+       16.0,
+       -62.4,
+       7.8
+      ],
+      [
+       19.2,
+       -62.0,
+       9.4
+      ]
+     ]
+    },
+    {
+     "mm3": 0.64,
+     "part_box": [
+      [
+       25.6,
+       -98.8,
+       9.0
+      ],
+      [
+       27.6,
+       -97.6,
+       9.4
+      ]
+     ]
+    },
+    {
+     "mm3": 0.58,
+     "part_box": [
+      [
+       13.2,
+       -66.0,
+       9.0
+      ],
+      [
+       15.2,
+       -64.8,
+       9.4
+      ]
+     ]
+    },
+    {
+     "mm3": 0.51,
+     "part_box": [
+      [
+       26.8,
+       -112.0,
+       9.0
+      ],
+      [
+       28.4,
+       -110.8,
+       9.4
+      ]
+     ]
+    },
+    {
+     "mm3": 0.38,
+     "part_box": [
+      [
+       10.4,
+       -102.0,
+       9.0
+      ],
+      [
+       11.6,
+       -100.8,
+       9.4
+      ]
+     ]
+    },
+    {
+     "mm3": 0.38,
+     "part_box": [
+      [
+       12.4,
+       -112.0,
+       9.0
+      ],
+      [
+       13.2,
+       -110.4,
+       9.4
+      ]
+     ]
+    },
+    {
+     "mm3": 0.38,
+     "part_box": [
+      [
+       26.8,
+       -116.0,
+       9.0
+      ],
+      [
+       28.4,
+       -114.8,
+       9.4
+      ]
+     ]
+    },
+    {
+     "mm3": 0.38,
+     "part_box": [
+      [
+       19.2,
+       -65.6,
+       9.0
+      ],
+      [
+       20.8,
+       -64.4,
+       9.4
+      ]
+     ]
+    }
+   ],
+   "gouges": [],
+   "collisions": [],
+   "warnings": [
+    "4 mm flat: walls stand 6.0 mm higher than its 12 mm of flutes; without a relieved neck the shank rubs",
+    "4 mm flat: to get everywhere it should stick out 24 mm, it has 20"
+   ]
+  },
+  "outside up": {
+   "uncut_mm2": {
+    "hidden": 5.1,
+    "tight": 4.7,
+    "clamp": 0.2,
+    "holder": 0.4
+   },
+   "left": [
+    {
+     "mm3": 674.5,
+     "part_box": [
+      [
+       -9.2,
+       -108.8,
+       5.8
+      ],
+      [
+       37.2,
+       16.0,
+       11.0
+      ]
+     ]
+    },
+    {
+     "mm3": 223.68,
+     "part_box": [
+      [
+       23.6,
+       -115.6,
+       9.0
+      ],
+      [
+       44.4,
+       -20.4,
+       9.4
+      ]
+     ]
+    },
+    {
+     "mm3": 104.64,
+     "part_box": [
+      [
+       -62.0,
+       -24.0,
+       9.0
+      ],
+      [
+       -30.4,
+       -1.2,
+       9.4
+      ]
+     ]
+    },
+    {
+     "mm3": 6.66,
+     "part_box": [
+      [
+       -25.2,
+       -9.6,
+       9.0
+      ],
+      [
+       -11.6,
+       -5.6,
+       9.4
+      ]
+     ]
+    },
+    {
+     "mm3": 1.92,
+     "part_box": [
+      [
+       23.2,
+       -114.4,
+       9.0
+      ],
+      [
+       28.0,
+       -112.0,
+       9.4
+      ]
+     ]
+    },
+    {
+     "mm3": 1.6,
+     "part_box": [
+      [
+       16.0,
+       -62.4,
+       7.8
+      ],
+      [
+       19.2,
+       -62.0,
+       9.4
+      ]
+     ]
+    },
+    {
+     "mm3": 0.64,
+     "part_box": [
+      [
+       25.6,
+       -98.8,
+       9.0
+      ],
+      [
+       27.6,
+       -97.6,
+       9.4
+      ]
+     ]
+    },
+    {
+     "mm3": 0.58,
+     "part_box": [
+      [
+       13.2,
+       -66.0,
+       9.0
+      ],
+      [
+       15.2,
+       -64.8,
+       9.4
+      ]
+     ]
+    },
+    {
+     "mm3": 0.51,
+     "part_box": [
+      [
+       26.8,
+       -112.0,
+       9.0
+      ],
+      [
+       28.4,
+       -110.8,
+       9.4
+      ]
+     ]
+    },
+    {
+     "mm3": 0.38,
+     "part_box": [
+      [
+       10.4,
+       -102.0,
+       9.0
+      ],
+      [
+       11.6,
+       -100.8,
+       9.4
+      ]
+     ]
+    }
+   ],
+   "gouges": [],
+   "collisions": [],
+   "warnings": [
+    "4 mm flat: walls stand 5.9 mm higher than its 12 mm of flutes; without a relieved neck the shank rubs"
+   ]
+  }
+ },
+ "reach": {
+  "plate_mm": [
+   240.0,
+   120.0,
+   20.0
+  ],
+  "bones_apart_mm": 6.04,
+  "covered_from_both_sides_mm3": {
+   "right": [
+    1.9
+   ],
+   "left": [
+    1.9
+   ]
+  },
+  "1, inside faces up": {
+   "cutters": {
+    "flat 4": {
+     "length_out_of_the_nut_mm": 8.8,
+     "the_same_above_the_plate_face_mm": 8.8
+    },
+    "flat 3": {
+     "length_out_of_the_nut_mm": 8.8,
+     "the_same_above_the_plate_face_mm": 8.8,
+     "thin_part_below_a_4_mm_shank_mm": 8.8
+    },
+    "ball 2": {
+     "length_out_of_the_nut_mm": 1.7,
+     "the_same_above_the_plate_face_mm": 1.7,
+     "thin_part_below_a_4_mm_shank_mm": 1.6
+    }
+   },
+   "not_reached_mm2": 0.0,
+   "not_reached": []
+  },
+  "2a, without the 3 mm cutter": {
+   "not_reached_mm2": 1.48,
+   "not_reached": [
+    {
+     "bone": "left",
+     "x": 6.1,
+     "z": 5.8,
+     "mm2": 0.84,
+     "left_mm": 2.3
+    },
+    {
+     "bone": "right",
+     "x": 6.2,
+     "z": 5.9,
+     "mm2": 0.64,
+     "left_mm": 2.3
+    }
+   ]
+  },
+  "2a, outside up, metal": {
+   "cutters": {
+    "flat 4": {
+     "length_out_of_the_nut_mm": 19.6,
+     "the_same_above_the_plate_face_mm": 14.6
+    },
+    "ball 4": {
+     "length_out_of_the_nut_mm": 17.5,
+     "the_same_above_the_plate_face_mm": 14.6,
+     "thin_part_below_a_4_mm_shank_mm": 14.7
+    },
+    "ball 2": {
+     "length_out_of_the_nut_mm": 0.0,
+     "the_same_above_the_plate_face_mm": 0.0,
+     "thin_part_below_a_4_mm_shank_mm": 0.0
+    },
+    "flat 3": {
+     "length_out_of_the_nut_mm": 19.0,
+     "the_same_above_the_plate_face_mm": 14.6,
+     "thin_part_below_a_4_mm_shank_mm": 9.0
+    }
+   },
+   "not_reached_mm2": 1.4,
+   "not_reached": [
+    {
+     "bone": "left",
+     "x": 6.2,
+     "z": 5.8,
+     "mm2": 0.76,
+     "left_mm": 2.3
+    },
+    {
+     "bone": "right",
+     "x": 6.2,
+     "z": 5.9,
+     "mm2": 0.64,
+     "left_mm": 2.3
+    }
+   ]
+  },
+  "2b, walnut glued in": {
+   "cutters": {
+    "flat 4": {
+     "length_out_of_the_nut_mm": 14.6,
+     "the_same_above_the_plate_face_mm": 14.6
+    },
+    "ball 4": {
+     "length_out_of_the_nut_mm": 13.6,
+     "the_same_above_the_plate_face_mm": 13.6,
+     "thin_part_below_a_4_mm_shank_mm": 2.4
+    },
+    "ball 2": {
+     "length_out_of_the_nut_mm": 0.0,
+     "the_same_above_the_plate_face_mm": 0.0,
+     "thin_part_below_a_4_mm_shank_mm": 0.0
+    }
+   },
+   "not_reached_mm2": 22.28,
+   "not_reached": [
+    {
+     "bone": "left",
+     "x": 9.4,
+     "z": -21.7,
+     "mm2": 3.64,
+     "left_mm": 0.64
+    },
+    {
+     "bone": "left",
+     "x": 10.0,
+     "z": -34.3,
+     "mm2": 2.6,
+     "left_mm": 0.6
+    },
+    {
+     "bone": "right",
+     "x": 10.0,
+     "z": -34.2,
+     "mm2": 2.36,
+     "left_mm": 0.61
+    },
+    {
+     "bone": "right",
+     "x": 9.8,
+     "z": -27.8,
+     "mm2": 2.0,
+     "left_mm": 0.64
+    },
+    {
+     "bone": "right",
+     "x": 9.9,
+     "z": -40.5,
+     "mm2": 1.96,
+     "left_mm": 0.64
+    },
+    {
+     "bone": "left",
+     "x": 9.9,
+     "z": -27.8,
+     "mm2": 1.92,
+     "left_mm": 0.58
+    },
+    {
+     "bone": "left",
+     "x": 10.0,
+     "z": -40.5,
+     "mm2": 1.28,
+     "left_mm": 0.58
+    },
+    {
+     "bone": "right",
+     "x": 8.8,
+     "z": -97.8,
+     "mm2": 0.64,
+     "left_mm": 0.51
+    },
+    {
+     "bone": "right",
+     "x": 3.3,
+     "z": -90.1,
+     "mm2": 0.6,
+     "left_mm": 0.53
+    },
+    {
+     "bone": "left",
+     "x": 3.6,
+     "z": -71.4,
+     "mm2": 0.4,
+     "left_mm": 0.5
+    },
+    {
+     "bone": "left",
+     "x": 8.6,
+     "z": -97.6,
+     "mm2": 0.36,
+     "left_mm": 0.49
+    },
+    {
+     "bone": "right",
+     "x": 3.9,
+     "z": -15.6,
+     "mm2": 0.24,
+     "left_mm": 0.44
+    },
+    {
+     "bone": "right",
+     "x": 5.9,
+     "z": -12.7,
+     "mm2": 0.2,
+     "left_mm": 0.47
+    },
+    {
+     "bone": "right",
+     "x": 3.5,
+     "z": -64.8,
+     "mm2": 0.16,
+     "left_mm": 0.5
+    }
+   ]
+  },
+  "tape_under_each_bone_cm2": {
+   "right": 54.1,
+   "left": 53.4
+  },
+  "note": "in the cutter lists 'ball 4' and 'ball 2' are his 3 mm ball"
+ }
+}
