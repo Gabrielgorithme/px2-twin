@@ -1,11 +1,11 @@
 # How deep his small cutters can go in aluminium
 
-**Final, 12-27, 18:18.** It replaces the provisional table of 16:56; what changed is just below. Everything is `simulated` from sourced inputs, except what is marked `assumed`. Nothing here is measured on his mill. The least known input is how stiff it is.
+**Final, 12-27, 18:18; long flutes corrected at 20:30.** It replaces the provisional table of 16:56; what changed is below. Everything is `simulated` from sourced inputs, except what is marked `assumed`. Nothing here is measured on his mill. The least known input is how stiff it is.
 
 "Out" = how far the cutter stands out of the collet: the depth plus about 2 mm. 24 000 rpm, 3 flutes, climb cuts, 7075 unless said.
 
 ## The table to use: 4 mm cutter
-Side cuts 0.2 mm wide at 2000 mm/min, with a neck slimmer than the flutes. "Limit" = the deepest cut the model still allows with normal inputs (cutter under 800 MPa, wall within 0.15 mm). "Unlucky" = every unknown on its bad side at once.
+**For short flutes, 8 to 12 mm** (calculated with 11 and a slim neck). Longer flutes: next table. Side cuts 0.2 mm wide at 2000 mm/min. "Limit" = the deepest cut the model still allows with normal inputs (cutter under 800 MPa, wall within 0.15 mm). "Unlucky" = every unknown on its bad side at once.
 
 | Out | Verdict | Plan with | Metal | Wall after that cut | Limit | Unlucky | Full width |
 |---|---|---|---|---|---|---|---|
@@ -17,8 +17,30 @@ Side cuts 0.2 mm wide at 2000 mm/min, with a neck slimmer than the flutes. "Limi
 | 40 to 45 mm | finishing and small bits only | 0.5 deep | 0.2 | 0.08 | 0.5 to 0.7 | 0 to 0.1 | no |
 
 - **6061** goes a little deeper: at 30 mm out 11 deep is quiet, at 35 mm out 8 deep; from 40 on it is the same.
-- **Plain 4 mm shank and short flutes** (8 to 12): same depths, but the shank rubs a little on the wall above the flutes. **Long flutes** (over 15): count 5 mm less reach, they bend more.
+- **Plain 4 mm shank and short flutes** (8 to 12): same depths, but the shank rubs a little on the wall above the flutes.
 - **Don't slow the feed on a long cutter. Take less width.** Under about 0.02 mm per tooth (1500 mm/min) the edge rubs more than it cuts, and it starts to sing. At 30 mm out a 0.1 mm finishing cut sings at 1000 mm/min and is quiet at 2000.
+
+### Long flutes (over 12 mm): shallower, because the cutter itself is overstressed
+Flutes are only about half as thick at the core, so a long fluted part bends hard at its root. Measure the flutes first. 7075, plain 4 mm shank, normal inputs. In brackets the stress; 800 MPa is allowed.
+
+| Out | Flutes 13 to 16 | 17 to 20 | 21 to 26 |
+|---|---|---|---|
+| **Side cut 0.2 wide, plan with** | | | |
+| 10 to 15 mm | flute length, to 11 (759) | same | same |
+| 20 mm | 4 deep (573) | 4 (651) | 4 (651) |
+| 25 mm | 4 (523) | 4 (662) | **1** (738) |
+| 30 mm | 4 (594) | 4 (742) | **0.5** (660) |
+| 35 mm | 0.7 (444) | 0.7 (458) | 0.5 (514) |
+| 40 to 45 mm | 0.5 (505) | 0.5 (645) | 0.1 (533) |
+| **Finishing 0.1 wide, highest band** | | | |
+| 20 mm | 11 (under 713) | 8 (684) | 8 (684) |
+| 25 mm | 11 (under 742) | 8 (766) | 4 (706) |
+| 30 mm | 11 (746) | 8 (788) | 1.5 (602) |
+
+- **There is little room above these depths, and no howl warns of it:** at 20 out with 20 to 26 mm flutes, 6 deep is quiet and already 964 MPa; at 30 out with 26, 0.7 deep is 807.
+- Full width: 0.7 to 15 mm out, 0.1 at 20, not beyond. Flutes over 26 mm: not calculated, don't use them past 15 out.
+- 6061 with the same depths is always lower.
+- The earlier advice "count 5 mm less reach" was wrong: it gave up to 964 MPa.
 
 ### What changed against the provisional table
 | | Provisional | Final |
@@ -35,7 +57,7 @@ Side cuts 0.2 mm wide at 2000 mm/min, with a neck slimmer than the flutes. "Limi
 
 **Run a plan again only if** it cuts full width at 20 mm out deeper than 0.1, or finishes walls slowly at 25 mm out or more. Everything else only gets faster.
 
-## Holding a wall within 0.05 or 0.02 mm in one cut (4 mm, normal inputs)
+## Holding a wall within 0.05 or 0.02 mm in one cut (4 mm, short flutes, normal inputs)
 Deepest x widest cut with the most metal per minute.
 
 | Out | 7075, 0.05 | 7075, 0.02 | 6061, 0.05 | 6061, 0.02 |
@@ -49,7 +71,7 @@ Deepest x widest cut with the most metal per minute.
 | 40 | 0.1 x 0.4 | 0.3 x 0.05 | 2 x 0.05 | 0.2 x 0.1 |
 | 45 | 0.5 x 0.2 | 0.1 x 0.4 | 0.7 x 0.2 | 0.1 x 0.4 |
 
-**Finishing pass: leave 0.1, cut it at 2000 mm/min.** What it leaves standing on the wall, 7075, after one pass / after a second at the same setting:
+**Finishing pass: leave 0.1, cut it at 2000 mm/min.** What it leaves standing on the wall, 7075, short flutes, after one pass / after a second at the same setting:
 
 | Out | 4 high | 11 high | Sings? |
 |---|---|---|---|
@@ -64,6 +86,8 @@ So 0.02 is realistic to 25 mm out and 0.05 to 30. A pass's third repeat is not w
 **4 mm ball, last pass over a slope** (steps 0.15, 0.1 left; hand sum, chatter not checked). Ridges 0.0014. Off by, normal / unlucky: 10 out 0.006 / 0.025; 20 out 0.010 / 0.034; 25 out 0.013 / 0.042; 30 out 0.018 / 0.052; 35 out 0.026 / 0.067; 45 out 0.047 / 0.11 mm.
 
 ## 3 mm and 2 mm cutters (7075, normal inputs; unlucky in brackets)
+Short flutes only: 8 mm on the 3, 5.5 on the 2, slim neck. Longer flutes not calculated.
+
 | Out | 3 mm: side cut 0.15 wide, 1500 mm/min | 3 mm full width | 2 mm: side cut 0.1 wide, 1000 mm/min | 2 mm full width |
 |---|---|---|---|---|
 | 10 | 8 deep (3) | 1 | 2 deep (0.3) | 0.3 |
@@ -81,7 +105,7 @@ Rule of thumb: 4 mm to 30 out, 3 mm to 25, 2 mm to 20. Finishing 0.1 with the 3 
 - The "unlucky" set already forbids those cuts at 15 mm out. So all unknowns bad at once is unlikely: it is a floor, not a forecast.
 - An independent second program found the same stiffness and pitch within 3 % and the same quiet depths. That checks the sums, not the inputs.
 - Noise is hard to place: a tall cut can be quieter than a low one. Depth limits carry a factor of 2 either way.
-- The cutter doesn't come near its breaking point in a quiet cut (highest 780 of about 2500 MPa). **Long cutters break when they sing, recut chips or hit a corner at full width.**
+- With normal inputs and the depths of the two tables, the cutter stays far from breaking (highest 788 of about 2500 MPa). With every input unlucky it can pass 800 even in a planned cut: 1520 for a short cutter, 20 out, finishing 11 high in 6061. **Long cutters break when they sing, recut chips or hit a corner at full width.**
 
 ## How to go deep
 1. **Slim-neck cutter** with short flutes. Shorter flutes are stiffer, and nothing rubs above them.
@@ -94,7 +118,7 @@ Rule of thumb: 4 mm to 30 out, 3 mm to 25, 2 mm to 20. Finishing 0.1 with the 3 
 8. Clean collet, shank in at least 12 mm. Check the run-out: under 0.015 mm at the tip.
 
 ## The bow piece's slot
-**Yes, a 4 mm cutter can make it as drawn, with a slim neck. It is the hardest cut of the part.** The walls only need to miss the short link (0.2 mm free on each side), so 0.05 to 0.1 of error does no harm.
+**Yes, a 4 mm cutter with short flutes can make it as drawn, with a slim neck. It is the hardest cut of the part.** The walls only need to miss the short link (0.2 mm free on each side), so 0.05 to 0.1 of error does no harm.
 
 8.4 wide. Times are cutting only, both walls included; 60 % of the programmed speed is `assumed`.
 
@@ -105,12 +129,23 @@ Rule of thumb: 4 mm to 30 out, 3 mm to 25, 2 mm to 20. Finishing 0.1 with the 3 
 | **From below, square** | 13.9 | 16 | 3 min | 8 min | 0.02 to 0.03 | 0.002 |
 
 - **How, from the rear:** 4 mm short to 13 deep; then the long one, from the open lower side, loops with 0.2 between them, layers of 4 (start with 1). 0.2 left on the walls, then 0.1 passes 8 high.
-- **The cutter must have at least 30.5 mm of slim neck**, or a plain 4 mm shank, and an R1 corner for the round along the slot's floor. The Gühring one stops at 30: too short by a hair, its 6 mm shank would touch the wall. A slot 1 to 2 mm shallower brings it inside.
+- **The cutter must have at least 30.5 mm of slim neck**, or a plain 4 mm shank, **flutes of 8 to 12**, and an R1 corner for the round along the slot's floor. The Gühring one stops at 30: too short by a hair, its 6 mm shank would touch the wall. A slot 1 to 2 mm shallower brings it inside.
+- **Plain 4 mm shank, 32 out, roughing only:** flutes 11: layers of 4, 4 min (550 MPa). Flutes 16: the same, but at 787 MPa, no room left. Flutes 20 or 26: loops with half the step or less (0.05), layers of 4 or 3, 16 to 22 min (732 and 655 MPa). So a long-flute cutter is the wrong one here.
 - **From below is the calm way:** half the depth and nothing to fear even if unlucky. It costs one more set-up, and the seat's slope then has to come from somewhere else. **Keep the drawing. Go to the way from below if the test cut sings at 30 out with layers of 1.**
 - The arms are 5 mm thick. They are backed by the metal over the slot, so the real bend is less than in the table.
 
 ## A test cut that settles it (an hour, one piece of scrap)
-Any 7075 or 6061 offcut, about 60 x 40 x 25. The numbers below are for 6061. 4 mm cutter, first 20 mm out, then 30. **Stop at the first howl.**
+Any 7075 or 6061 offcut, about 60 x 40 x 25. The numbers below are for 6061 and **a 4 mm cutter with short flutes (8 to 12 mm)**, first 20 mm out, then 30. **Stop at the first howl.**
+
+**Measure the flutes first. If they are longer than 12, stop at these depths, howl or not:** deeper is over 800 MPa in the cutter.
+
+| Flutes | Side steps, 20 out | Side steps, 30 out | Finish 0.1, at most | If the scrap is 7075 |
+|---|---|---|---|---|
+| 13 to 16 | 11 (751 MPa) | 8 (676) | 11 high | 4 at both |
+| 17 to 20 | 8 (728) | 4 (542) | 11 high | 4 at both; finish 8 high |
+| 21 to 26 | 8 (728) | **1** (655) | 11 high at 20 out, 8 at 30 | 4 at 20 out, **0.5** at 30; finish 8 and 1.5 high |
+
+With flutes over 12, skip the full-width step. Over 26: use another cutter.
 
 1. **Push test, 2 minutes, no cutting.** Spindle off. Pull the cutter's tip sideways with a luggage scale at 10 N (1 kg), read the move on a dial gauge.
 
@@ -132,7 +167,9 @@ Any 7075 or 6061 offcut, about 60 x 40 x 25. The numbers below are for 6061. 4 m
 
 **Measure:** each wall with the 3D probe (or calipers from the back face) at 1 mm under the top, in the middle and 1 mm over the floor; a photo of the wall; a phone recording.
 
-**Read it:** 4 deep quiet at 30 out: use the table as it is. All quiet including 0.7 full width at 20 out: use twice the depths. Sings at 1 deep at 30 out: a tenth of the depths from 25 out on, and make the slot from below.
+**Read it:** 4 deep quiet at 30 out: use the table as it is. All quiet including 0.7 full width at 20 out, with short flutes: use twice the depths, up to the flutes' length. Sings at 1 deep at 30 out: a tenth of the depths from 25 out on, and make the slot from below.
+
+**Long flutes read differently.** The push test at 10 N gives, with 26 mm flutes, 0.017 at 20 out and 0.037 at 30 (normal). Walls (normal): 4 deep at 20 out 0.023, 1 deep at 30 out 0.040. Quiet only means that the long-flute table holds. It never allows more, because the limit there is the cutter's strength, not the noise.
 
 ## Sources
 Opened and read, except those marked (s) = only seen in a search result, and (h) = read by a helper, not checked again.
@@ -166,4 +203,4 @@ Gühring also has 3 mm (neck to 15 or 27) and 2 mm (to 10).
 **Hobby machines:** no report found of a 3 or 4 mm cutter clearly past 20 mm out, and nobody published a wall error (h). That is why the test cut matters.
 
 ## Files
-`reach.json`: every width and depth, three input sets, 4, 3 and 2 mm, 10 to 45 out. `guide.json`: the first table. `slot.json`: slot and test cut. Made by `reach.py`, `guide_table.py`, `slot_and_test.py`, with `chatter_sim.py`; `measure_slot.py` reads the slot from the solid. Tools worth buying: `TOOLS.md`.
+`reach.json`: every width and depth, three input sets, 4, 3 and 2 mm, 10 to 45 out. `guide.json`: the first two tables (long flutes: keys ending in "flutes 11", 16, 20, 26). `reach.json` has the 26 mm flutes too, as "long". `slot.json`: slot and test cut. Made by `reach.py`, `guide_table.py`, `slot_and_test.py`, with `chatter_sim.py`; `measure_slot.py` reads the slot from the solid. Tools worth buying: `TOOLS.md`.

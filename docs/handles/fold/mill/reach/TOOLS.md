@@ -49,7 +49,8 @@ If he doesn't take the set: AliExpress hand reamers from 4 to 9 EUR (H7 not conf
 1. **Look:** all edges whole under a phone's zoom. Gold, grey or rainbow (DLC) is fine for aluminium; black or violet usually is for steel.
 2. **Measure with calipers:** flutes 3.95 to 4.00, neck clearly under the flutes (3.8 or less), neck length from the tip to where it gets thick, shank. **A "long neck" that measures 4.0 is a plain shank.**
 3. **Run-out:** put it in the clean collet at the stick-out you will use. Gauge on the plain shank close to the tip end, turn by hand. Under 0.015 good, to 0.03 usable for roughing, over 0.03 turn it in the collet and try again, then send it back. Over 0.03 one tooth does all the work.
-4. **First cut in scrap** 0.2 wide, 1 deep, 2000 mm/min, and listen.
+4. **First cut in scrap,** 20 mm out: 0.2 wide, 1 deep, 2000 mm/min, and listen.
+5. **Flutes longer than 12?** Then the shallower long-flute table in `REACH.md` counts.
 
 ## How sure
 The Till Tools article, its net price and the Atwork price were read twice. The Hoffmann sizes were read once, by a helper. **AliExpress pages would not open:** titles and "from" prices only, and delivery times are unknown.

@@ -21,9 +21,9 @@ def arm(w):
     return 3 * 71700 * w["arm_l"] * 5.0 ** 3 / 12 / w["arm_h"] ** 3
 
 
-def rough(w, s):
+def rough(w, s, kind="tip"):
     """loops of 2 mm radius, 0.2 left on each wall; on the inside of such a loop the cutter wraps twice as much as its step says"""
-    p, t = R.SETS[s], tool(w["L"], s)
+    p, t = R.SETS[s], tool(w["L"], s, kind)
     r = (W - 0.4 - D) / 2
     best = None
     for wrap in (0.1, 0.2, 0.4):
@@ -56,25 +56,27 @@ def walls(w, s, left_by_rough):
     return {"band": band, **{q: f.get(q) for q in ("left_after_pass", "scatter", "over", "sings")}, "bands": n, "passes": passes, "min": round(2 * n * passes * (w["wall_len"] + 10) / 2000 / REAL, 1), "push_N": c["push"] and R.r3(c["push"]), "arm_N_per_mm_at_least": R.r3(k), "arm_gives_at_most": R.r3(PUSH_QUIET / k)}
 
 
-def test_cuts():
+def test_cuts(kind="tip"):
+    """stress_MPa beside every cut; over_800: don't make this one"""
     o = {}
     for L in (20, 30):
         for s in R.SETS:
-            p, t = R.SETS[s], tool(L, s)
+            p, t = R.SETS[s], tool(L, s, kind)
             q = {"push_10N_at_tip_mm": R.r3(10 / t.k + 10 / p["k_machine"])}
             for nm, ae, aps, fz in (("side 0.2, 2000 mm/min", 0.2, (0.5, 1, 2, 4, 8, 11), 0.028), ("full width, 1000 mm/min", 4, (0.2, 0.4, 0.7, 1.0), 0.014)):
                 q[nm] = {}
                 for ap in aps:
                     c = R.cut(t, p, "6061", ap, ae, fz)
-                    q[nm][str(ap)] = "sings, stop" if c["stress"] > 1.5 * R.S_WORK else {"wall_err": R.r3(c["err"]), "scatter": R.r3(c["scatter"]), "sings": bool(c["scatter"] >= R.SCATTER)}
+                    q[nm][str(ap)] = "sings, stop" if c["stress"] > 1.5 * R.S_WORK and c["scatter"] >= R.SCATTER else {"wall_err": R.r3(c["err"]), "scatter": R.r3(c["scatter"]), "sings": bool(c["scatter"] >= R.SCATTER), "stress_MPa": R.r3(c["stress"]), "over_800": bool(c["stress"] > R.S_WORK)}
             q["finish 0.1, 11 high"] = R.finish(t, p, "6061", 11)
+            q["finish stress_MPa"] = R.r3(R.cut(t, p, "6061", 11, 0.1, 0.028)["stress"])
             o[f"{L} out, {s}"] = q
     return o
 
 
 if __name__ == "__main__":
-    out = {"ways": {}, "test": test_cuts()}
+    out = {"ways": {}, "test": test_cuts(), "test, plain shank, flutes 26": test_cuts("long26"), "test, plain shank, flutes 16": test_cuts("long16")}
     for n, w in WAYS.items():
-        out["ways"][n] = {"geometry": w, **{s: {"rough": (r := rough(w, s)), "walls": walls(w, s, r["wall_err"])} for s in R.SETS}}
+        out["ways"][n] = {"geometry": w, **{s: {"rough": (r := rough(w, s)), "walls": walls(w, s, r["wall_err"])} for s in R.SETS}, "rough, plain 4 mm shank": {f"flutes {n}": {s: rough(w, s, f"long{n}") for s in R.SETS} for n in (8, 11, 16, 20, 26)}}
     (R.HERE / "slot.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(out, indent=1))

@@ -30,11 +30,11 @@ KIND, HARD = ({k: v[i] for k, v in IN.items()} for i in (1, 2))
 
 
 class Tool:
-    """kind 'tip': flutes 2.75 D long, neck 0.95 D up to the collet (the 4 mm ones as sold); 'long': flutes as long as the reach up to 6.5 D, then a plain shank of D"""
+    """kind 'tip': flutes 2.75 D long, neck 0.95 D up to the collet (the 4 mm ones as sold); 'long': flutes as long as the reach up to 6.5 D, then a plain shank of D; 'long16': the same with 16 mm of flutes"""
 
     def __init__(self, D, L, kind, p):
         self.D, self.L, self.kind = D, L, kind
-        self.flute = min(L - 2, 2.75 * D if kind == "tip" else 6.5 * D)
+        self.flute = min(L - 2, 2.75 * D if kind == "tip" else float(kind[4:] or 6.5 * D))
         s = self.s = np.linspace(0, L, 241)
         self.d = np.where(s <= self.flute, p["d_stiff"] * D, 0.95 * D if kind == "tip" else D)
         self.ei = E * math.pi * self.d ** 4 / 64
