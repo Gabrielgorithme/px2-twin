@@ -7,7 +7,8 @@ Today's dry-fire solves are read back from the cache (parts_fe.json's keys).
 
     python -m docs.limbclamp_one.joint new:dry:t new:dry:s new:shot:t old:shot:t      -> joint.json
 dry: 4750 N on the axle, elastic-plastic, yield 460. shot: 1815 N (AXLE-BEND's 190 gr load), elastic. Meshes t / s: 0.40 / 0.28 mm at the
-axle's end, 0.6 / 0.4 mm round the new end. Simulated."""
+axle's end, 0.6 / 0.4 mm round the new end. bore.HOLD, one node on the far wall's outer corner, balances the model (117 N in the new dry fire): the metal
+within 2 mm of it is left out, its stress (561 MPa) belongs to that support and not to the clamp. Simulated."""
 from __future__ import annotations
 
 import json
@@ -79,8 +80,10 @@ def post(r):
            "axle-side wall, z -7..12.5": (z > -7) & (z <= 12.5) & (y < -2.5) & (x > 4), "axle-side wall by the bore, z -9..-7": (z > -9) & (z <= -7) & (y < -2.5) & (x > 4) & (A > 3.4),
            "pocket face over the bore": (abs(y + 2.55) < 0.02) & (x > 4) & (x < 17.4) & (z < -6) & (z > -12.4),
            "far wall": (y > 2.5) & (z > -12) & (z <= 12.5) & (x > 4)}
+    away = np.linalg.norm(S - np.array(B.HOLD) + np.array([0, 0.1, 0]), axis=1) > 2.0
     out = {}
     for k, m in reg.items():
+        m = m & away
         i, j = np.argmax(np.where(m, v, -1)), np.argmax(np.where(m, s1, -1e9))
         out[k] = dict(vm_MPa=round(float(v[i]), 1), at=S[i].round(1).tolist(), tension_MPa=round(float(s1[j]), 1), tension_at=S[j].round(1).tolist(), peeq_pct=round(100 * float(q[m].max()), 3))
     if "peeq" in f:

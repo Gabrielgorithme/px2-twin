@@ -113,10 +113,6 @@
     -63
    ]
   },
-  "dry_272_loss_0.1_new | 100.0 | full draw": "no solution: root: contact iteration did not converge",
-  "dry_272_loss_0.1_new | 100.0 | release 1.61 ms": "no solution: root: contact iteration did not converge",
-  "dry_272_loss_0.1_new | 100.0 | stop 11.00 ms": "no solution: root: contact iteration did not converge",
-  "dry_272_loss_0.1_new | 100.0 | later 11.86 ms": "no solution: root: contact iteration did not converge",
   "dry_272_loss_0.1_old | None | full draw": {
    "post": 556,
    "cushion": 0,
@@ -249,10 +245,6 @@
     -48
    ]
   },
-  "dry_272_loss_0.1_old | 100.0 | full draw": "no solution: root: contact iteration did not converge",
-  "dry_272_loss_0.1_old | 100.0 | release 1.64 ms": "no solution: root: contact iteration did not converge",
-  "dry_272_loss_0.1_old | 100.0 | stop 9.48 ms": "no solution: root: contact iteration did not converge",
-  "dry_272_loss_0.1_old | 100.0 | later 12.32 ms": "no solution: root: contact iteration did not converge",
   "dry_313_new | None | full draw": {
    "post": 556,
    "cushion": 0,
@@ -385,10 +377,6 @@
     -481
    ]
   },
-  "dry_313_new | 100.0 | full draw": "no solution: root: contact iteration did not converge",
-  "dry_313_new | 100.0 | release 1.59 ms": "no solution: root: contact iteration did not converge",
-  "dry_313_new | 100.0 | stop 11.00 ms": "no solution: root: contact iteration did not converge",
-  "dry_313_new | 100.0 | later 11.63 ms": "no solution: root: contact iteration did not converge",
   "dry_313_old | None | full draw": {
    "post": 556,
    "cushion": 0,
@@ -521,10 +509,6 @@
     -45
    ]
   },
-  "dry_313_old | 100.0 | full draw": "no solution: root: contact iteration did not converge",
-  "dry_313_old | 100.0 | release 1.64 ms": "no solution: root: contact iteration did not converge",
-  "dry_313_old | 100.0 | stop 9.46 ms": "no solution: root: contact iteration did not converge",
-  "dry_313_old | 100.0 | later 12.29 ms": "no solution: root: contact iteration did not converge",
   "dry_340_loss_0.02_new | None | full draw": {
    "post": 556,
    "cushion": 0,
@@ -657,10 +641,6 @@
     -79
    ]
   },
-  "dry_340_loss_0.02_new | 100.0 | full draw": "no solution: root: contact iteration did not converge",
-  "dry_340_loss_0.02_new | 100.0 | release 1.58 ms": "no solution: root: contact iteration did not converge",
-  "dry_340_loss_0.02_new | 100.0 | stop 11.00 ms": "no solution: root: contact iteration did not converge",
-  "dry_340_loss_0.02_new | 100.0 | later 11.67 ms": "no solution: root: contact iteration did not converge",
   "dry_340_loss_0.02_old | None | full draw": {
    "post": 556,
    "cushion": 0,
@@ -793,10 +773,6 @@
     -55
    ]
   },
-  "dry_340_loss_0.02_old | 100.0 | full draw": "no solution: root: contact iteration did not converge",
-  "dry_340_loss_0.02_old | 100.0 | release 1.63 ms": "no solution: root: contact iteration did not converge",
-  "dry_340_loss_0.02_old | 100.0 | stop 9.48 ms": "no solution: root: contact iteration did not converge",
-  "dry_340_loss_0.02_old | 100.0 | later 12.26 ms": "no solution: root: contact iteration did not converge",
   "shot_154_gr_new | None | full draw": {
    "post": 556,
    "cushion": 0,
@@ -929,10 +905,6 @@
     -45
    ]
   },
-  "shot_154_gr_new | 100.0 | full draw": "no solution: root: contact iteration did not converge",
-  "shot_154_gr_new | 100.0 | release 1.38 ms": "no solution: root: contact iteration did not converge",
-  "shot_154_gr_new | 100.0 | stop 3.49 ms": "no solution: root: contact iteration did not converge",
-  "shot_154_gr_new | 100.0 | later 12.29 ms": "no solution: root: contact iteration did not converge",
   "shot_154_gr_old | None | full draw": {
    "post": 556,
    "cushion": 0,
@@ -1065,10 +1037,6 @@
     26
    ]
   },
-  "shot_154_gr_old | 100.0 | full draw": "no solution: root: contact iteration did not converge",
-  "shot_154_gr_old | 100.0 | release 1.43 ms": "no solution: root: contact iteration did not converge",
-  "shot_154_gr_old | 100.0 | stop 3.76 ms": "no solution: root: contact iteration did not converge",
-  "shot_154_gr_old | 100.0 | later 12.61 ms": "no solution: root: contact iteration did not converge",
   "shot_190_gr_new | None | full draw": {
    "post": 556,
    "cushion": 0,
@@ -1201,10 +1169,6 @@
     44
    ]
   },
-  "shot_190_gr_new | 100.0 | full draw": "no solution: root: contact iteration did not converge",
-  "shot_190_gr_new | 100.0 | release 1.65 ms": "no solution: root: contact iteration did not converge",
-  "shot_190_gr_new | 100.0 | stop 3.66 ms": "no solution: root: contact iteration did not converge",
-  "shot_190_gr_new | 100.0 | later 17.99 ms": "no solution: root: contact iteration did not converge",
   "shot_190_gr_old | None | full draw": {
    "post": 556,
    "cushion": 0,
@@ -1337,10 +1301,6 @@
     6
    ]
   },
-  "shot_190_gr_old | 100.0 | full draw": "no solution: root: contact iteration did not converge",
-  "shot_190_gr_old | 100.0 | release 0.76 ms": "no solution: root: contact iteration did not converge",
-  "shot_190_gr_old | 100.0 | stop 3.69 ms": "no solution: root: contact iteration did not converge",
-  "shot_190_gr_old | 100.0 | later 12.72 ms": "no solution: root: contact iteration did not converge",
   "shot_250_gr_new | None | full draw": {
    "post": 556,
    "cushion": 0,
@@ -1473,10 +1433,6 @@
     18
    ]
   },
-  "shot_250_gr_new | 100.0 | full draw": "no solution: root: contact iteration did not converge",
-  "shot_250_gr_new | 100.0 | release 1.66 ms": "no solution: root: contact iteration did not converge",
-  "shot_250_gr_new | 100.0 | stop 3.63 ms": "no solution: root: contact iteration did not converge",
-  "shot_250_gr_new | 100.0 | later 18.07 ms": "no solution: root: contact iteration did not converge",
   "shot_250_gr_old | None | full draw": {
    "post": 556,
    "cushion": 0,
@@ -1609,10 +1565,6 @@
     19
    ]
   },
-  "shot_250_gr_old | 100.0 | full draw": "no solution: root: contact iteration did not converge",
-  "shot_250_gr_old | 100.0 | release 0.76 ms": "no solution: root: contact iteration did not converge",
-  "shot_250_gr_old | 100.0 | stop 3.00 ms": "no solution: root: contact iteration did not converge",
-  "shot_250_gr_old | 100.0 | later 19.27 ms": "no solution: root: contact iteration did not converge",
   "shot_400_gr_new | None | full draw": {
    "post": 556,
    "cushion": 0,
@@ -1745,10 +1697,6 @@
     72
    ]
   },
-  "shot_400_gr_new | 100.0 | full draw": "no solution: root: contact iteration did not converge",
-  "shot_400_gr_new | 100.0 | release 1.68 ms": "no solution: root: contact iteration did not converge",
-  "shot_400_gr_new | 100.0 | stop 3.13 ms": "no solution: root: contact iteration did not converge",
-  "shot_400_gr_new | 100.0 | later 13.31 ms": "no solution: root: contact iteration did not converge",
   "shot_400_gr_old | None | full draw": {
    "post": 556,
    "cushion": 0,
@@ -1880,10 +1828,7 @@
     -198,
     11
    ]
-  },
-  "shot_400_gr_old | 100.0 | full draw": "no solution: root: contact iteration did not converge",
-  "shot_400_gr_old | 100.0 | release 1.72 ms": "no solution: root: contact iteration did not converge",
-  "shot_400_gr_old | 100.0 | stop 3.63 ms": "no solution: root: contact iteration did not converge",
-  "shot_400_gr_old | 100.0 | later 13.77 ms": "no solution: root: contact iteration did not converge"
- }
+  }
+ },
+ "note": "A 100 MPa cushion does not converge in the root model."
 }

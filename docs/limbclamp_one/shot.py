@@ -6,6 +6,7 @@ no / medium / hard front cushion (draw_force's two-support root on the crown of 
 Needs what docs/dryfire/settle/study.py says (numba in scratch/settle/nb, scratch/settle/case_t5.pkl).
 
     python -m docs.limbclamp_one.shot [part of a case name ...]      -> shot.json      (3 processes)
+    python -m docs.limbclamp_one.shot near                       the 190 gr shot with the bolt 2 and 4 grains lighter and heavier, 1 process
     python -m docs.limbclamp_one.shot post                           -> post_push.json (from the histories in scratch/lc1)
 Per side, N, mm, ms. Simulated on assumed inputs."""
 from __future__ import annotations
@@ -29,6 +30,7 @@ CLAMP_NEW_G = 12.13       # clamp.py, 7075 at 2.81
 G = S.GRAIN
 CASES = {f"shot {g} gr": (dict(ea=S.EA_SHOT, bolt_kg=g * G), 20.0) for g in (154, 190, 250, 400)}
 CASES |= {"dry 313": ({}, 16.0), "dry 272, loss 0.1": (S.HI | dict(ea=272e3), 16.0), "dry 340, loss 0.02": (dict(eta=0.02, ea=340e3), 16.0)}
+NEAR = {f"near: shot {g} gr": (dict(ea=S.EA_SHOT, bolt_kg=g * G), 25.0) for g in (186, 188, 190, 192, 194)}      # how far a peak scatters by itself
 NAMES = ("cable_knob", "cable_cam", "string_nock", "string_cam", "axle", "limb_end")
 
 
@@ -112,7 +114,7 @@ def root_loads(b, rec):
 
 def run(name: str, new: bool) -> tuple[str, dict]:
     t0 = time.time()
-    kw, tms = CASES[name]
+    kw, tms = (CASES | NEAR)[name]
     c = S.case("t5")
     su, a, z = c["ft"]["setup"], tip(new), tip(False)
     b = su.family.bodies
@@ -141,7 +143,7 @@ def run(name: str, new: bool) -> tuple[str, dict]:
     M, V, P = root_loads(w, rec)
     tag = f"{name} {'new' if new else 'old'}"
     SCR.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(SCR / f"h_{tag.replace(' ', '_').replace(',', '')}.npz", rec=rec.astype(np.float32), M=M, V=V, P=P,
+    np.savez_compressed(SCR / f"{'n' if name in NEAR else 'h'}_{tag.replace(' ', '_').replace(',', '').replace(':', '')}.npz", rec=rec.astype(np.float32), M=M, V=V, P=P,
                         static=np.array([x[0] for x in root_loads(w, st)]), ei=c["ft"]["limb"]["ei"])
     v, e = float(rec[:, 16].max()), rec[:, 17]
     return tag, dict(tip_g=round(a["g"], 2), tip_com_from_axle_mm=a["com"].round(2).tolist(), static_residual_N=w.res, energy_drift_pct=float(100 * np.abs(e / e[0] - 1).max()),
@@ -152,7 +154,7 @@ def run(name: str, new: bool) -> tuple[str, dict]:
 
 
 def post() -> None:
-    """Push of ONE limb on its post, at its worst instants, per cushion modulus (None: no cushion)."""
+    """Push of ONE limb on its post, at its worst instants, per cushion modulus (None: no cushion; 100 MPa does not converge)."""
     from px2_twin.sims.draw_force.crown import CrownR300e
     from px2_twin.sims.draw_force.root import RootModel, RootOption
 
@@ -166,12 +168,11 @@ def post() -> None:
             k = np.flatnonzero((t >= a) & (t < b))
             i = k[g[k].argmax()]
             w[f"{n} {t[i]:.2f} ms"] = (M[i], V[i], P[i])
-        for E in (None, 26.0, 50.0, 100.0):
+        for E in (None, 26.0, 50.0):
             for n, q in w.items():
                 rm = RootModel(RootOption(geometry=CrownR300e(), tpu_E_MPa=E), float(z["ei"]), 5.0)
                 try:
-                    for s in ([0.25, 0.5, 0.75, 1.0] if E and E > 50 else [1.0]):
-                        r = rm.solve(*(st * s))
+                    rm.solve(*st)
                     r = rm.solve(*q)
                 except Exception as e:  # noqa: BLE001
                     out["rows"][f"{f.stem[2:]} | {E} | {n}"] = f"no solution: {str(e)[:80]}"
@@ -188,8 +189,9 @@ def main(a: list[str]) -> None:
         return post()
     f = HERE / "shot.json"
     db = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"label": "simulated on assumed inputs; per side; [N, ms]; first swing up to 11 ms"}
-    jobs = [(n, x) for n in CASES for x in (False, True) if f"{n} {'new' if x else 'old'}" not in db and (not a or any(s in n for s in a))]
-    with ProcessPoolExecutor(3) as ex:
+    near = a == ["near"]
+    jobs = [(n, x) for n in (NEAR if near else CASES) for x in (False, True) if f"{n} {'new' if x else 'old'}" not in db and (not a or near or any(s in n for s in a))]
+    with ProcessPoolExecutor(1 if near else 3) as ex:
         for r in as_completed([ex.submit(run, *j) for j in jobs]):
             k, v = r.result()
             db[k] = v

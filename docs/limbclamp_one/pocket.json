@@ -1,0 +1,13 @@
+{
+ "label": "simulated",
+ "twist_on_limb_end_Nmm": {
+  "shot": [
+   -356,
+   10361
+  ],
+  "dry": [
+   140,
+   22370
+  ]
+ }
+}
