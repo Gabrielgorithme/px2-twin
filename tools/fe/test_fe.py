@@ -1018,3 +1018,68 @@ def test_a_changed_file_behind_a_py_geometry_changes_the_key(tmp_path):
         f.write_text("two")
         assert geometry_fingerprint(g) != a
         assert "|" not in geometry_fingerprint({"py": "tools.fe.adapt_cases:step_geo", "args": {"r": 1.0, "tag": "s1.5"}, **extra})
+
+
+# ------------------------------------------------------------------ optional case keys that need no solve
+def _patch(n):
+    """square 0..1 as 6-node triangles, the left half n times finer than the right one"""
+    from types import SimpleNamespace
+    xs = np.r_[np.linspace(0, 0.5, n + 1), np.linspace(0.5, 1, 3)[1:]]
+    P, F, ids = [], [], {}
+
+    def node(p):
+        return ids.setdefault(tuple(np.round(p, 9)), len(ids)) if tuple(np.round(p, 9)) in ids or not P.append(p) else 0
+
+    for a, b in zip(xs, xs[1:]):
+        for c, d in zip((0, .25, .5, .75), (.25, .5, .75, 1)):
+            q = [np.array(v, float) for v in ((a, c), (b, c), (b, d), (a, d))]
+            for t in ((0, 1, 2), (0, 2, 3)):
+                k = [q[i] for i in t]
+                F.append([node(p) for p in (*k, (k[0] + k[1]) / 2, (k[1] + k[2]) / 2, (k[2] + k[0]) / 2)])
+    P, F = np.array(P), np.array(F)
+    e = P[F[:, 1:3]] - P[F[:, :1]]
+    return SimpleNamespace(nodes=P, bfaces=F, bf_area=np.abs(e[:, 0, 0] * e[:, 1, 1] - e[:, 0, 1] * e[:, 1, 0]) / 2)
+
+
+def test_tie_by_area_does_not_follow_the_mesh():
+    m = _patch(16)
+    w = ccx.area_mean(m, np.arange(len(m.bfaces)))
+    assert abs(sum(v for _, v in w) - 1) < 1e-12
+    centre = sum(v * m.nodes[n - 1] for n, v in w)
+    assert np.allclose(centre, 0.5, atol=1e-9)
+    assert m.nodes[:, 0].mean() < 0.4                 # the plain node mean sits in the finer half
+    assert "by_area" not in fe.tie({}, {}) and fe.tie({}, {}, by_area=True)["by_area"]
+
+
+def test_straighten_bad_unfolds_only_the_folded_element():
+    from tools.fe.mesh import EDGES, min_jacobian, straighten_bad
+    c = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], [5, 0, 0], [6, 0, 0], [5, 1, 0], [5, 0, 1]], float)
+    n, t = list(c), []
+    for k in (0, 4):
+        t.append([*range(k, k + 4), *range(len(n), len(n) + 6)])
+        n += [(c[k + a] + c[k + b]) / 2 for a, b in EDGES]
+    n, t = np.array(n), np.array(t)
+    n[t[0, 4]] += [0, 0.8, 0]                          # folded
+    n[t[1, 4]] += [0, 0.05, 0]                         # only curved
+    assert min_jacobian(n[t])[0] < 0.1 < min_jacobian(n[t])[1]
+    q = straighten_bad(n, t)
+    assert min_jacobian(q[t]).min() > 0.1
+    assert np.allclose(q[t[0, 4]], [0.5, 0, 0]) and np.allclose(q[t[1]], n[t[1]])
+
+
+def test_fix_nodes_keeps_a_mirror_plane_off_the_edge_of_a_bore(tmp_path):
+    """A node held by a bore's cylindrical axes must not also be held by the plane's "y": that is the bore's tangent and clamps the turn (HANDLE-GRIP 12-27)."""
+    from tools.fe import case as fe_case, mesh as fe_mesh
+
+    bore, flat, ax = fe.cyl([0, 0, 0], [0, 0, 1], 5.0, tol=0.02), fe.plane("z", 0), [[0, 0, 0], [0, 0, 1]]
+    c = fe_case.normalise(dict(name="edge", geometry={"py": "tools.fe.cases:lame_geo"}, material="steel", h=1.5, converge=False,
+                               fix=[fe.fix(bore, "x", cyl=ax), fe.fix(fe.nodes(flat, out=[bore]), "z"), fe.fix(fe.nodes(flat, bore), "z", cyl=ax)], loads=[fe.pressure(fe.cyl([0, 0, 0], [0, 0, 1], 10.0, tol=0.02), 1.0)]))
+    m, _ = fe_mesh.build_mesh(c, c["h"], [])
+    b, rest, edge = (set(fe_mesh.fix_nodes_or_fail(m, q["on"], "fix").tolist()) for q in c["fix"])
+    assert edge and edge < b and not (rest & b)
+    assert rest | edge == set(fe_mesh.fix_nodes_or_fail(m, flat, "fix").tolist())
+    r = np.hypot(*m.nodes[sorted(edge)][:, :2].T)
+    assert np.allclose(r, 5.0, atol=0.02) and np.allclose(m.nodes[sorted(edge)][:, 2], 0)
+    ccx.write_inp(tmp_path / "edge.inp", m, c)
+    with pytest.raises(fe.FEError, match="no node is in all"):
+        fe_mesh.fix_nodes_or_fail(m, fe.nodes(flat, fe.plane("z", 1.0)), "fix")

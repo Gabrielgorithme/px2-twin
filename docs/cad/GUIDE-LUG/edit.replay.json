@@ -1,0 +1,267 @@
+{
+ "task": "GUIDE-LUG",
+ "made": "2026-12-26T19:36:48",
+ "script": "edit.py",
+ "script_sha256": "e329d7f032a73dfc8404dcf11cacd5e672d760586afacab93daad4ee657cd35d",
+ "backup": "PX2_backup_2026-12-26_GUIDE-LUG_run2.zip",
+ "state": "saved",
+ "ok": true,
+ "why": [],
+ "saved": [
+  "Components/BoltGuide.SLDPRT"
+ ],
+ "revision": "33.5.0",
+ "files": {
+  "Components/BoltGuide.SLDPRT": {
+   "changes": {
+    "dims": {
+     "LugFront_L@Sketch_LugFront@BoltGuide.Part": [
+      8.0,
+      6.7
+     ],
+     "LugFront_X@Sketch_LugFront@BoltGuide.Part": [
+      135.9,
+      136.55
+     ],
+     "LugRound_R@Sketch_LugFront@BoltGuide.Part": [
+      2.0,
+      4.0
+     ]
+    },
+    "volume_mm3": [
+     3745.302,
+     3743.118
+    ],
+    "mass_g": [
+     10.1123,
+     10.1064
+    ]
+   },
+   "state": {
+    "config": "Default",
+    "features": {
+     "Comments": [
+      "CommentsFolder",
+      false
+     ],
+     "Favorites": [
+      "FavoriteFolder",
+      false
+     ],
+     "History": [
+      "HistoryFolder",
+      false
+     ],
+     "Selection Sets": [
+      "SelectionSetFolder",
+      false
+     ],
+     "Sensors": [
+      "SensorFolder",
+      false
+     ],
+     "Design Binder": [
+      "DocsFolder",
+      false
+     ],
+     "Annotations": [
+      "DetailCabinet",
+      false
+     ],
+     "Notes": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Notes1___EndTag___": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Surface Bodies": [
+      "SurfaceBodyFolder",
+      false
+     ],
+     "Solid Bodies": [
+      "SolidBodyFolder",
+      false
+     ],
+     "Lights and Cameras": [
+      "EnvFolder",
+      false
+     ],
+     "Ambient": [
+      "AmbientLight",
+      false
+     ],
+     "Directional1": [
+      "DirectionLight",
+      false
+     ],
+     "Directional2": [
+      "DirectionLight",
+      false
+     ],
+     "Directional3": [
+      "DirectionLight",
+      false
+     ],
+     "Markups": [
+      "InkMarkupFolder",
+      false
+     ],
+     "Equations": [
+      "EqnFolder",
+      false
+     ],
+     "6061-T6 (SS)": [
+      "MaterialFolder",
+      false
+     ],
+     "Front Plane": [
+      "RefPlane",
+      false
+     ],
+     "Top Plane": [
+      "RefPlane",
+      false
+     ],
+     "Right Plane": [
+      "RefPlane",
+      false
+     ],
+     "Origin": [
+      "OriginProfileFeature",
+      false
+     ],
+     "Sketch1": [
+      "ProfileFeature",
+      false
+     ],
+     "Boss-Extrude1": [
+      "Extrusion",
+      false
+     ],
+     "Sketch_Lugs": [
+      "ProfileFeature",
+      false
+     ],
+     "Boss-Lugs": [
+      "ICE",
+      false
+     ],
+     "Sketch_LugFront": [
+      "ProfileFeature",
+      false
+     ],
+     "Boss-LugFront": [
+      "ICE",
+      false
+     ],
+     "Fillet_RearLug": [
+      "Fillet",
+      false
+     ],
+     "Sketch_ZoneA": [
+      "ProfileFeature",
+      false
+     ],
+     "Cut-ZoneA": [
+      "ICE",
+      false
+     ],
+     "Sketch_LugReliefs": [
+      "ProfileFeature",
+      false
+     ],
+     "Cut-LugReliefs": [
+      "ICE",
+      false
+     ],
+     "Sketch_RearArc": [
+      "ProfileFeature",
+      false
+     ],
+     "Fillet1": [
+      "Fillet",
+      false
+     ],
+     "Fillet2": [
+      "Fillet",
+      false
+     ],
+     "Fillet3": [
+      "Fillet",
+      false
+     ]
+    },
+    "dims": {
+     "D1@Sketch1@BoltGuide.Part": 3.0,
+     "D2@Sketch1@BoltGuide.Part": 6.8,
+     "Underside_Z@Sketch1@BoltGuide.Part": 3.18,
+     "D4@Sketch1@BoltGuide.Part": 1.98,
+     "D1@Boss-Extrude1@BoltGuide.Part": 160.5,
+     "D19@Boss-Extrude1@BoltGuide.Part": 0.96,
+     "RearLug_L@Sketch_Lugs@BoltGuide.Part": 8.0,
+     "RearLug_H@Sketch_Lugs@BoltGuide.Part": 2.1,
+     "Underside_Z@Sketch_Lugs@BoltGuide.Part": 3.18,
+     "RearLug_X@Sketch_Lugs@BoltGuide.Part": 8.45,
+     "Lug_W@Boss-Lugs@BoltGuide.Part": 8.8,
+     "LugFront_L@Sketch_LugFront@BoltGuide.Part": 6.7,
+     "LugFront_X@Sketch_LugFront@BoltGuide.Part": 136.55,
+     "Lug_W@Sketch_LugFront@BoltGuide.Part": 8.8,
+     "Bar_W@Sketch_LugFront@BoltGuide.Part": 6.8,
+     "LugRound_R@Sketch_LugFront@BoltGuide.Part": 4.0,
+     "LugFront_H@Boss-LugFront@BoltGuide.Part": 1.7,
+     "LugRoot_R@Fillet_RearLug@BoltGuide.Part": 1.0,
+     "D1@Sketch_ZoneA@BoltGuide.Part": 0.96,
+     "D3@Sketch_ZoneA@BoltGuide.Part": 2.2,
+     "D4@Sketch_ZoneA@BoltGuide.Part": 0.3,
+     "D5@Sketch_ZoneA@BoltGuide.Part": 0.15,
+     "D2@Sketch_ZoneA@BoltGuide.Part": 147.6,
+     "D6@Sketch_ZoneA@BoltGuide.Part": 20.0,
+     "D7@Sketch_ZoneA@BoltGuide.Part": 160.0,
+     "D8@Sketch_ZoneA@BoltGuide.Part": 5.0,
+     "D9@Sketch_ZoneA@BoltGuide.Part": 156.46,
+     "D10@Sketch_ZoneA@BoltGuide.Part": 3.22,
+     "D11@Sketch_ZoneA@BoltGuide.Part": 0.2,
+     "D12@Sketch_ZoneA@BoltGuide.Part": 162.46,
+     "Relief_D@Sketch_LugReliefs@BoltGuide.Part": 1.2,
+     "Relief_X@Sketch_LugReliefs@BoltGuide.Part": 3.85,
+     "Left_Y@Sketch_LugReliefs@BoltGuide.Part": 3.4,
+     "Right_Y@Sketch_LugReliefs@BoltGuide.Part": 3.4,
+     "D1@Sketch_RearArc@BoltGuide.Part": 4.68,
+     "D2@Sketch_RearArc@BoltGuide.Part": 2.25596,
+     "D3@Sketch_RearArc@BoltGuide.Part": 0.96,
+     "D4@Sketch_RearArc@BoltGuide.Part": 4.2,
+     "D5@Sketch_RearArc@BoltGuide.Part": 4.2,
+     "D6@Sketch_RearArc@BoltGuide.Part": 1.0,
+     "D1@Fillet1@BoltGuide.Part": 5.0,
+     "D1@Fillet2@BoltGuide.Part": 2.0,
+     "D1@Fillet3@BoltGuide.Part": 1.0
+    },
+    "mates": [],
+    "positions": {},
+    "errors": [],
+    "volume_mm3": 3743.118,
+    "mass_g": 10.1064,
+    "com_mm": [
+     81.2498,
+     0.0,
+     -1.4959
+    ],
+    "material": "6061-T6 (SS)",
+    "box_mm": [
+     0.96,
+     -4.4,
+     -3.18,
+     161.45984,
+     4.4,
+     1.98
+    ]
+   }
+  }
+ },
+ "edit_returned": 3743.118,
+ "end": {
+  "Components/BoltGuide.SLDPRT": "7721153ef90c11cdcacc74f79a9ed285ccc30a4db6de070f17bfdf84c893ed13"
+ }
+}

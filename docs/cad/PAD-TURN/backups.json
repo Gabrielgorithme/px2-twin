@@ -1,0 +1,82 @@
+{
+ "label": "measured in CAD: read from each backup's own files, opened read-only, not rebuilt; all four rear-pin pads agree in every row",
+ "columns": [
+  "PX2 saved",
+  "by",
+  "Preload",
+  "Load",
+  "PX2.SLDASM SHA-256 (start)"
+ ],
+ "rows": [
+  [
+   "12-05 00:20",
+   "CAD-GAB2's fix",
+   "right",
+   "right",
+   "c3dc1d2a"
+  ],
+  [
+   "12-10 17:06",
+   "",
+   "right",
+   "right",
+   "1f42ea5c"
+  ],
+  [
+   "12-11 09:42",
+   "CAD-GAB3 session 1: new mate ClampRollPreload",
+   "turned",
+   "right",
+   "a3af33a6"
+  ],
+  [
+   "12-11 16:30",
+   "",
+   "turned",
+   "right",
+   "4d90fcf3"
+  ],
+  [
+   "12-12 19:02",
+   "",
+   "turned",
+   "right",
+   "4966d038"
+  ],
+  [
+   "12-14 08:07",
+   "",
+   "turned",
+   "right",
+   "6bc1d0f7"
+  ],
+  [
+   "12-16 22:31",
+   "",
+   "turned",
+   "right",
+   "a0292942"
+  ],
+  [
+   "12-17 23:02",
+   "",
+   "turned",
+   "right",
+   "ff615221"
+  ],
+  [
+   "12-23 00:37",
+   "",
+   "turned",
+   "right",
+   "236b357a"
+  ],
+  [
+   "12-26 22:26",
+   "as found by this task",
+   "turned",
+   "right",
+   "6d15969a"
+  ]
+ ]
+}

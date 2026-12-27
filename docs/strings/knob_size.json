@@ -1,0 +1,160 @@
+{
+ "label": "computed, cord radii assumed (STR-SIZE); costs simulated",
+ "sizes": [
+  {
+   "groove_floor_D": 15.0,
+   "outside_D": 18.0,
+   "foot_D": 16.0,
+   "takes_up_mm": 0.0,
+   "throat_mm": 22.0,
+   "leg_share": 0.548,
+   "bend_floor_over_served_leg": 5.07,
+   "slack_to_slip_over_the_rim_mm": 10.1,
+   "cable_on_D15_pin": 178.61,
+   "range_if_leg_10pct_off": [
+    0.0,
+    0.0
+   ],
+   "range_if_throat_1_off": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "groove_floor_D": 15.4,
+   "outside_D": 18.4,
+   "foot_D": 16.4,
+   "takes_up_mm": 0.44,
+   "throat_mm": 21.6,
+   "leg_share": 0.553,
+   "bend_floor_over_served_leg": 5.21,
+   "slack_to_slip_over_the_rim_mm": 8.8,
+   "cable_on_D15_pin": 179.05,
+   "range_if_leg_10pct_off": [
+    0.44,
+    0.44
+   ],
+   "range_if_throat_1_off": [
+    0.45,
+    0.43
+   ]
+  },
+  {
+   "groove_floor_D": 15.8,
+   "outside_D": 18.8,
+   "foot_D": 16.8,
+   "takes_up_mm": 0.89,
+   "throat_mm": 21.1,
+   "leg_share": 0.558,
+   "bend_floor_over_served_leg": 5.34,
+   "slack_to_slip_over_the_rim_mm": 7.6,
+   "cable_on_D15_pin": 179.5,
+   "range_if_leg_10pct_off": [
+    0.88,
+    0.9
+   ],
+   "range_if_throat_1_off": [
+    0.91,
+    0.87
+   ]
+  },
+  {
+   "groove_floor_D": 16.2,
+   "outside_D": 19.2,
+   "foot_D": 17.2,
+   "takes_up_mm": 1.35,
+   "throat_mm": 20.7,
+   "leg_share": 0.564,
+   "bend_floor_over_served_leg": 5.48,
+   "slack_to_slip_over_the_rim_mm": 6.3,
+   "cable_on_D15_pin": 179.96,
+   "range_if_leg_10pct_off": [
+    1.34,
+    1.36
+   ],
+   "range_if_throat_1_off": [
+    1.38,
+    1.32
+   ]
+  },
+  {
+   "groove_floor_D": 16.6,
+   "outside_D": 19.6,
+   "foot_D": 17.6,
+   "takes_up_mm": 1.82,
+   "throat_mm": 20.2,
+   "leg_share": 0.572,
+   "bend_floor_over_served_leg": 5.61,
+   "slack_to_slip_over_the_rim_mm": 5.1,
+   "cable_on_D15_pin": 180.43,
+   "range_if_leg_10pct_off": [
+    1.8,
+    1.83
+   ],
+   "range_if_throat_1_off": [
+    1.86,
+    1.78
+   ]
+  },
+  {
+   "groove_floor_D": 17.0,
+   "outside_D": 20.0,
+   "foot_D": 18.0,
+   "takes_up_mm": 2.3,
+   "throat_mm": 19.7,
+   "leg_share": 0.58,
+   "bend_floor_over_served_leg": 5.75,
+   "slack_to_slip_over_the_rim_mm": 3.8,
+   "cable_on_D15_pin": 180.91,
+   "range_if_leg_10pct_off": [
+    2.28,
+    2.32
+   ],
+   "range_if_throat_1_off": [
+    2.36,
+    2.24
+   ]
+  },
+  {
+   "groove_floor_D": 17.4,
+   "outside_D": 20.4,
+   "foot_D": 18.4,
+   "takes_up_mm": 2.79,
+   "throat_mm": 19.2,
+   "leg_share": 0.59,
+   "bend_floor_over_served_leg": 5.88,
+   "slack_to_slip_over_the_rim_mm": 2.5,
+   "cable_on_D15_pin": 181.4,
+   "range_if_leg_10pct_off": [
+    2.77,
+    2.82
+   ],
+   "range_if_throat_1_off": [
+    2.88,
+    2.72
+   ]
+  }
+ ],
+ "leg share before": {
+  "D12 floor, throat 14 (what the 4777 N was made for)": 0.591,
+  "D17.4 floor, throat left at 17": 0.763
+ },
+ "per 0.1 mm of diameter, mm of cable": [
+  0.109,
+  0.115,
+  0.125
+ ],
+ "cable up to 0.5 long": {
+  "nut_N": -8.0,
+  "energy_J": -0.5,
+  "strain_pct": -0.011
+ },
+ "cable up to 1.0 long": {
+  "nut_N": -16.0,
+  "energy_J": -1.0,
+  "strain_pct": -0.023
+ },
+ "cable 0.1 short": {
+  "strain_pct": 0.0023
+ }
+}

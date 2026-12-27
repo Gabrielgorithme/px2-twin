@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 from test_twin_motion_check import _cock_payload
 
+from tools import pad_room
 from tools import twin_cushions as tc
 from tools import twin_motion_check as tmc
 from tools import twin_partmap as tp
@@ -84,3 +85,27 @@ def test_renamed_sliders_stop_the_map_instead_of_going_back_to_the_carriage(monk
     monkeypatch.setattr(tc, "NODE_NAME", "No Such Part")
     with pytest.raises(ValueError, match="drawn crooked"):
         tc.patch(MAPS[mesh_id], mesh_id, "p2_sized")
+
+
+@pytest.mark.parametrize("mesh_id", DRAWN)
+def test_sliders_clear_the_bolt_guide_over_the_whole_travel(mesh_id):
+    """GUIDE-PAD: the room checks left the plastic sliders out, and a deeper guide ran 0.1 mm into the front pair unseen."""
+    parts = {n: t for n, t in pad_room.mesh_parts(mesh_id).items() if "Oblong Slider" in n or "BoltGuide" in n}
+    ps = pad_room.poses(4.0)
+    rows = pad_room.room(parts, ps)
+    assert len({r["pad"] for r in rows}) >= 4, rows  # the front and the closer pair pass under the guide
+    assert rows[0]["gap"] >= pad_room.GUIDE_ROOM, rows[0]
+    # a guide low enough to touch is seen, with the depth it was lowered by
+    low = {n: t - [0.0, 0.0, rows[0]["gap"] + 0.1] if "BoltGuide" in n else t for n, t in parts.items()}
+    assert pad_room.room(low, ps[:6])[0]["gap"] == pytest.approx(-0.1, abs=0.03)
+
+
+@pytest.mark.parametrize("mesh_id", DRAWN)
+def test_rear_pads_stand_the_right_way_round(mesh_id):
+    """PAD-TURN: turned end for end, their long end meets the slot's end 2 mm before the rear stop."""
+    parts = {n: t for n, t in pad_room.mesh_parts(mesh_id).items() if "Oblong Slider" in n}
+    assert pad_room.turned(parts) == []
+    name = next(n for n in parts if "4.3x0" in n)
+    x, z = pad_room.pad(parts[name])["pin"]
+    parts[name] = parts[name] * [-1.0, 1.0, -1.0] + [2 * x, 0.0, 2 * z]      # half a turn about its pin
+    assert [m.split(":")[0] for m in pad_room.turned(parts)] == [name]

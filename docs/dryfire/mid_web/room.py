@@ -3,7 +3,8 @@
     python -m docs.dryfire.mid_web.room <shape> ...
 
 The carriage (his CAD's mesh, as one piece: front pin along z 17, then down the R17 arc; rear pin along z 6; as GUIDE-HOLD's room.py) passes points on the
-plate's own surface every 0.12 mm (gmsh on the shape FE uses), x -14 to 6, z 8.4 to 23. The front pin's plastic slider touches the curved slot and is left out.
+plate's own surface every 0.12 mm (gmsh on the shape FE uses), x -14 to 6, z 8.4 to 23. The front pin's plastic slider touches the curved slot and is left out:
+tools/pad_room.py checks the plastic sliders (GUIDE-PAD).
 Steps of 0.17 mm at the pin; nearest of 1.1 million points on the carriage, so a gap reads at most 0.01 mm too large. Simulated on CAD geometry, nominal."""
 from __future__ import annotations
 

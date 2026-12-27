@@ -1,0 +1,85 @@
+{
+ "label": "read from the CAD's STEP, frame B, mm",
+ "R": 4.0,
+ "L": 6.7,
+ "guide": {
+  "brep": "guide_69cd1ed34c86.brep",
+  "step_sha256_12": "69cd1ed34c86",
+  "volume_mm3": 3743.122,
+  "box": [
+   -172.138,
+   -4.4,
+   19.884,
+   -11.631,
+   4.4,
+   25.529
+  ]
+ },
+ "feet": {
+  "foot2": {
+   "brep": "guide_cd096b9fb8fa.brep",
+   "step_sha256_12": "cd096b9fb8fa",
+   "volume_mm3": 3743.122,
+   "box": [
+    -172.138,
+    -4.4,
+    19.884,
+    -11.631,
+    4.4,
+    25.529
+   ]
+  },
+  "foot8": {
+   "brep": "guide_bb3c82f819fb.brep",
+   "step_sha256_12": "bb3c82f819fb",
+   "volume_mm3": 3743.597,
+   "box": [
+    -172.138,
+    -4.4,
+    19.884,
+    -11.631,
+    4.4,
+    25.529
+   ]
+  },
+  "foot12": {
+   "brep": "guide_ef3c43f8ddd1.brep",
+   "step_sha256_12": "ef3c43f8ddd1",
+   "volume_mm3": 3744.187,
+   "box": [
+    -172.138,
+    -4.4,
+    19.884,
+    -11.631,
+    4.4,
+    25.529
+   ]
+  },
+  "foot20": {
+   "brep": "guide_bf0c53253d22.brep",
+   "step_sha256_12": "bf0c53253d22",
+   "volume_mm3": 3745.925,
+   "box": [
+    -172.138,
+    -4.4,
+    19.884,
+    -11.631,
+    4.4,
+    25.529
+   ]
+  },
+  "saved": {
+   "brep": "guide_bf1698c760ef.brep",
+   "step_sha256_12": "bf1698c760ef",
+   "volume_mm3": 3745.925,
+   "box": [
+    -172.138,
+    -4.4,
+    19.884,
+    -11.631,
+    4.4,
+    25.529
+   ]
+  }
+ }
+}

@@ -356,6 +356,8 @@ def sw_export_and_read(date: str, tag: str, reg: dict, export_assembly: bool = T
                 rec["part_steps"][prod] = dict(path=rel(out), sha256=sha256(out))
                 classify(out.parent.name, "exports", "not read by drift: CAD-SYNC STEP copies of single parts for their "
                          "re-validation (tools/cad_sync.py sim; docs/tens_root/sync_fe.py); holds no mass_properties.json")
+            pads = [i["name"] for k in REAR_PADS for i in (rec["parts"].get(k) or {}).get("instances", [])]
+            rec["preload_pads"] = S.preload_places(asm, pads)       # last: it leaves PX2 in Preload
         finally:
             if asm is not None:
                 S.close_doc(sw, asm)  # PX2 and what it loaded, without saving (the rebuild flags them modified)
@@ -366,6 +368,27 @@ def sw_export_and_read(date: str, tag: str, reg: dict, export_assembly: bool = T
         raise SystemExit(f"STOP: CAD files changed during the read-only pass: {changed[:10]}")
     print(f"CAD read-only: {len(before)} SolidWorks files, size and time identical before and after.")
     return rec
+
+
+REAR_PADS = ("2x2 Oblong Slider@RearPin_D5", "4.3x0 Oblong Slider")
+
+
+def turned_pads(rec: dict) -> list[str]:
+    """The carriage's four rear-pin pads that stand end for end (PAD-TURN), in Load and, if the record has it, in Preload. The long end is the far
+    end of the part's own box from the pin (its origin); it has to point to the front (+x), or it meets the slot's end 2 mm before the rear stop."""
+    out, n = [], 0
+    for key in REAR_PADS:
+        p = rec["parts"].get(key) or {}
+        for i in p.get("instances", []):
+            n += 1
+            lo, hi = p["box_mm"][0][1], p["box_mm"][1][1]
+            for cfg, T in (("Load", i["transform"]), ("Preload", rec.get("preload_pads", {}).get(i["name"]))):
+                if T is None:
+                    if cfg == "Load" or "preload_pads" in rec:
+                        out.append(f"{i['name']}: no placement read in {cfg}")
+                elif (hi + lo) * T[3] < 1.0:        # hi + lo: how much longer the +y end is (2.0 as drawn); T[3]: x part of the part's y axis
+                    out.append(f"{i['name']} in {cfg}: long end to the rear")
+    return out + ([] if n == 4 else [f"{n} pads read on the rear pin, 4 expected"])
 
 
 def new_issues(ww: list[dict], known: list[dict]) -> list[dict]:
@@ -692,6 +715,10 @@ def run_sync(args, mode: str) -> int:
     bad = new_issues(rec.get("whats_wrong", []), ref.get("whats_wrong_known", KNOWN_ISSUES_TWIN13))
     if bad:
         print(f"STOP: new rebuild error(s) since the reference: {bad}. The CAD is broken: fix it in SolidWorks first.")
+        return 2
+    turned = turned_pads(rec)
+    if turned:
+        print(f"STOP: rear-pin pads turned end for end: {turned}. Turn them back in the CAD first (docs/cad/PAD-TURN/CHANGE_LOG.md).")
         return 2
     cov = coverage(reg, rec["parts"])
     g = guard(rec["parts"], ref, reg, tuple(args.accept or ()))

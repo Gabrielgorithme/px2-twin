@@ -82,6 +82,13 @@ def point(pt, **kw) -> dict:
 # tol=<mm> (default 1e-3), centroid=True (a face is in when its centre is: for a patch smaller than the elements).
 
 
+def nodes(*inside, out=()) -> dict:
+    """For fe.fix only: the nodes that lie in every one of the face sets `inside` and in none of `out`. A bore held with cyl= meets a mirror
+    plane on an edge, and a node there has one set of axes only: "y" of the plane would act along the bore's tangent and clamp the turn. Hold
+    the plane with out=[bore], and nodes(plane, bore) along the bore's own axis: fix(nodes(plane, bore), "z", cyl=...)."""
+    return {"nodes_in": list(inside)} | ({"nodes_out": list(out)} if out else {})
+
+
 def fix(on, dofs: str = "xyz", value: float = 0.0, cyl=None, stabilizer: bool | None = None,
         label: str | None = None, rect=None) -> dict:
     """Hold the faces (or single fe.point node): dofs "xyz" (clamp), or one or two letters (a symmetry plane, a sliding
@@ -178,10 +185,11 @@ def contact(slave, master, mu: float = 0.0, k: float | None = None) -> dict:
     return {"slave": slave, "master": master, "mu": float(mu), "k": k}
 
 
-def tie(a, b, dofs: str = "xyz") -> dict:
+def tie(a, b, dofs: str = "xyz", by_area: bool = False) -> dict:
     """Tie two face sets (on different bodies) by their mean displacement: mean u over a = mean u over b, per dof.
-    A screw through a spacer between two plates, a pin joint: it passes force, not moment, between the sets."""
-    return {"a": a, "b": b, "dofs": dofs}
+    A screw through a spacer between two plates, a pin joint: it passes force, not moment, between the sets.
+    by_area: the mean over the area. The default is the mean over the nodes, which puts more of the force where the mesh is finer: wrong next to a refined spot."""
+    return {"a": a, "b": b, "dofs": dofs} | ({"by_area": True} if by_area else {})
 
 
 DEFAULTS = dict(
@@ -203,7 +211,7 @@ def fix_field(on, global_key: str, label: str | None = None) -> dict:
 
 def normalise(case: dict) -> dict:
     # Optional additive keys ("ties", "not_converged", "size_field": adaptive rounds) stay omitted when not passed so existing cache keys remain valid.
-    unknown = set(case) - set(DEFAULTS) - {"geometry", "ties", "not_converged", "second_order_linear", "high_order_optimize", "mesh_threads", "solver",
+    unknown = set(case) - set(DEFAULTS) - {"geometry", "ties", "not_converged", "second_order_linear", "high_order_optimize", "straighten_bad", "mesh_threads", "solver",
                                                          "size_field"}
     if unknown:
         raise FEError(f"unknown case key(s) {sorted(unknown)}; allowed: geometry, {', '.join(sorted(DEFAULTS))}")

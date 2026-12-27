@@ -1,0 +1,43 @@
+{
+ "task": "GUIDE-LUG",
+ "date": "2026-12-27",
+ "label": "measured in CAD (read back from disk after the save, local SolidWorks 2025)",
+ "approval": "margin by geometry without asking (Gabriel 12-21); the coordinator's scope addition of 2026-12-27",
+ "backup": {
+  "zip": "PX2/_backups/PX2_backup_2026-12-26_HOLDER-PINHOLE_run2_round2.zip",
+  "note": "holds BoltGuide in its state before this edit (SHA-256 checked); the replay found no other CAD file changed"
+ },
+ "changed_files": {
+  "Components/BoltGuide.SLDPRT": {
+   "before": "7721153ef90c11cdcacc74f79a9ed285ccc30a4db6de070f17bfdf84c893ed13",
+   "after": "b03a073b6cbe0dcf9467c26a995981b014b7b1f4e4a3ba2bd84d22e82530e1f3"
+  }
+ },
+ "changed_dimensions_mm": {
+  "SlopeFoot_R@Fillet2 (was D1@Fillet2)": [
+   2.0,
+   20.0
+  ]
+ },
+ "read_back_after": {
+  "Components/BoltGuide.SLDPRT": {
+   "volume_mm3": 3745.936,
+   "mass_g": 10.114,
+   "material": "6061-T6 (SS)",
+   "errors": [],
+   "volume_before_mm3": 3743.118
+  }
+ },
+ "A_Slider_read_only": {
+  "guide_mates": [
+   "Coincident19",
+   "Coincident_BG_Floor",
+   "Distance_BG_X"
+  ],
+  "guide_overlaps_mm3": {
+   "2x1 Oblong Slider-4": 0.0607,
+   "2x1 Oblong Slider-5": 0.0607
+  },
+  "note": "at the guide's underside, there before this edit (docs/cad/GUIDE-LUG/pads.json); task GUIDE-PAD"
+ }
+}

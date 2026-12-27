@@ -209,7 +209,8 @@ def shield():
     z0, z1 = D_["base_z"]
     f = lambda z: float((M.face_pt(z) - M.face_pt(0.0)) @ M.S)
     b, bl, r = D_["base_out"], D_["base_low_half"], D_["base_corner_r"]
-    q = Polygon([(-b, f(z1) + 9), (b, f(z1) + 9), (b, f(6.0)), (bl, f(z0) - 0.001), (-bl, f(z0) - 0.001), (-b, f(6.0))]).buffer(-r, 64).buffer(r, 64)
+    zc = z0 + 6.0 if I.LIFT else 6.0
+    q = Polygon([(-b, f(z1) + 9), (b, f(z1) + 9), (b, f(zc)), (bl, f(z0) - 0.001), (-bl, f(z0) - 0.001), (-b, f(zc))]).buffer(-r, 64).buffer(r, 64)
     p, segs = M.as_arcs(q.exterior, 0.004, 0.002)
     o = M.face_pt(0.0, -3.0)
     X = lambda k: (o[0] + M.S[0] * k[1], k[0], o[1] + M.S[1] * k[1])

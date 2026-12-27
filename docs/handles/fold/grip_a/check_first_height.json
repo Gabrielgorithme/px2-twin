@@ -1,0 +1,157 @@
+{
+ "positions": 47,
+ "overlaps_moving_worst_mm3_at_way_at_pull": {
+  "bow piece / pin A0": [
+   0.94,
+   0.9,
+   4.54
+  ],
+  "bow piece / pin B0": [
+   0.79,
+   0.075,
+   5.4
+  ],
+  "lever / lever pin": [
+   0.15,
+   0,
+   0.6
+  ],
+  "pin A / bone left": [
+   0.08,
+   0.996,
+   3.0
+  ],
+  "pin A / bone right": [
+   0.08,
+   0.996,
+   3.0
+  ],
+  "pin B / bone left": [
+   0.06,
+   0.996,
+   3.0
+  ]
+ },
+ "overlaps_of_parts_that_stay_together_mm3": {
+  "pin A0 / short link": 0.55,
+  "pin A / short link": 0.53,
+  "short link / set screw A0": 1.08,
+  "short link / set screw A": 1.07
+ },
+ "side_view_mm": {
+  "everything_folded_to_arm_sweep": 5.8,
+  "folded_grip_below_u40_to_bow": 53.5,
+  "large_hand_folded_to_links_and_bow_piece": 1.1,
+  "large_hand_folded_to_bow": 29.9,
+  "large_hand_folded_to_arm_sweep": 48.0,
+  "large_hand_down_overlap_with_the_cam_mm2": 24.0
+ },
+ "grip_mm": {
+  "25": {
+   "girth": 114.7,
+   "width": 28.4
+  },
+  "45": {
+   "girth": 111.6,
+   "width": 29.0
+  },
+  "65": {
+   "girth": 113.9,
+   "width": 29.6
+  },
+  "85": {
+   "girth": 114.3,
+   "width": 28.6
+  },
+  "105": {
+   "girth": 119.2,
+   "width": 27.8
+  }
+ },
+ "mass_g": {
+  "body left": 80.9,
+  "body right": 76.5,
+  "body middle": 97.2,
+  "cheek left": 1.5,
+  "cheek right": 1.3,
+  "bow piece": 61.8,
+  "M6 left": 3.1,
+  "M6 middle": 3.1,
+  "M6 right": 3.1,
+  "pin A0": 7.0,
+  "pin B0": 10.9,
+  "pin A": 7.0,
+  "pin B": 10.9,
+  "short link": 6.9,
+  "long link left": 9.4,
+  "long link right": 9.4,
+  "set screw A0": 0.2,
+  "set screw A": 0.2,
+  "set screw B0 left": 0.2,
+  "set screw B0 right": 0.2,
+  "set screw B left": 0.3,
+  "set screw B right": 0.3,
+  "bone left": 85.4,
+  "bone right": 100.2,
+  "core": 23.0,
+  "wood left": 6.9,
+  "wood right": 7.4,
+  "spacer 1": 1.3,
+  "spacer 2": 1.3,
+  "spacer 3": 1.3,
+  "key": 9.1,
+  "lever": 3.0,
+  "crank pin": 1.6,
+  "lever pin": 4.4,
+  "lever screw": 1.0,
+  "clamp screw 1": 4.5,
+  "clamp screw 2": 4.5,
+  "clamp screw 3": 4.5
+ },
+ "mass_today_g": {
+  "body left": 74.3,
+  "body right": 69.7,
+  "body middle": 97.2,
+  "cheek left": 3.2,
+  "cheek right": 3.1,
+  "bow piece": 61.8,
+  "M6 left": 3.1,
+  "M6 middle": 3.1,
+  "M6 right": 3.1,
+  "pin A0": 7.0,
+  "pin B0": 10.9,
+  "pin A": 7.0,
+  "pin B": 10.9,
+  "short link": 6.9,
+  "long link left": 9.4,
+  "long link right": 9.4,
+  "set screw A0": 0.2,
+  "set screw A": 0.2,
+  "set screw B0 left": 0.2,
+  "set screw B0 right": 0.2,
+  "set screw B left": 0.3,
+  "set screw B right": 0.3,
+  "bone left": 73.9,
+  "bone right": 74.6,
+  "core": 27.2,
+  "wood left": 11.5,
+  "wood right": 15.6,
+  "spacer 1": 1.3,
+  "spacer 2": 1.3,
+  "spacer 3": 1.3,
+  "key": 9.1,
+  "lever": 3.0,
+  "crank pin": 1.6,
+  "lever pin": 4.4,
+  "lever screw": 1.0,
+  "clamp screw 1": 4.5,
+  "clamp screw 2": 4.5,
+  "clamp screw 3": 4.5
+ },
+ "mass_sum_g": {
+  "new, bow body left out": 396,
+  "option 6, bow body left out": 380,
+  "new, all": 651,
+  "option 6, all": 621
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "task": "GUIDE-PAD",
+ "date": "2026-12-27",
+ "label": "measured in CAD (read back from disk after the save, local SolidWorks 2025)",
+ "approval": "spec GUIDE-PAD; margin by geometry without asking (Gabriel 12-21)",
+ "backup": {
+  "zip": "PX2/_backups/PX2_backup_2026-12-27_GUIDE-LUG_run2.zip",
+  "note": "holds the pad in its state before this edit (SHA-256 checked by the replay); no other CAD file changed"
+ },
+ "changed_files": {
+  "Bearings/2x1 Oblong Slider.SLDPRT": {
+   "before": "30c8dd0a27421bbaf6d760a0496ba99d62cb6ece8c2ee683d270c846540f52e1",
+   "after": "c52a51eea91dc4c114a5ac6be41131f8fe0329bad98f552d00423ec4cf82f265"
+  }
+ },
+ "changed_dimensions_mm": {
+  "D4@Sketch1 (flange circle, diameter)": [
+   6.0,
+   null
+  ],
+  "Flange_R@Sketch_Outline (flange end rounds, about the body's own centres)": [
+   null,
+   2.4
+  ]
+ },
+ "flange_size_mm": {
+  "height": [
+   6.0,
+   4.8
+  ],
+  "length": [
+   7.1,
+   7.8
+  ],
+  "thickness": [
+   1.0,
+   1.0
+  ]
+ },
+ "read_back_after": {
+  "Bearings/2x1 Oblong Slider.SLDPRT": {
+   "volume_mm3": 99.163,
+   "mass_g": 0.123,
+   "material": "iglidur W300",
+   "errors": [],
+   "volume_before_mm3": 98.175
+  }
+ },
+ "A_Slider_read_only": {
+  "pad_to_BoltGuide_mm": {
+   "2x1 Oblong Slider-4": 0.52,
+   "2x1 Oblong Slider-5": 0.52
+  },
+  "mate_errors": []
+ },
+ "PX2_read_only": {
+  "configuration": "Preload",
+  "errors_after_rebuild": []
+ }
+}

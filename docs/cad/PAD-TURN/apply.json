@@ -1,0 +1,41 @@
+{
+ "edit": {
+  "limits_mm": [
+   52.367,
+   216.807
+  ],
+  "now_mm": 96.53600000000002,
+  "alignment": 1,
+  "flip": false,
+  "entities": [
+   "{'composant': 'SliderBody_OutPlateV2-1', 'type': 'swSelDATUMPLANES'}",
+   "{'composant': '2x2 Oblong Slider-2', 'type': 'swSelDATUMPLANES'}"
+  ],
+  "type": "MateLimitDistanceDim"
+ },
+ "save_slider": {
+  "ok": true,
+  "errors": 0,
+  "warnings": 0,
+  "mtime_changed": true,
+  "dirty": false
+ },
+ "save_px2": {
+  "ok": true,
+  "errors": 0,
+  "warnings": 0,
+  "mtime_changed": true,
+  "dirty": false
+ },
+ "changed": {
+  "Assemblies/A. Slider.SLDASM": [
+   "29f59964b909e3fb55a07ca49b9e961e09ada54a184bccd6a2de827a410c5fa7",
+   "965d1271d773c9b9c523a4a4f768563d702843c6febc62a549a0f193422e4aa5"
+  ],
+  "Assemblies/PX2.SLDASM": [
+   "6d15969a70cbc7ccac1fc3e812438da208f51848196f11bfcd369988edfd9c0b",
+   "4a9054c4a8b99a5030213d4d965034381ead7194f69d349aec04c5ddb9116bf4"
+  ]
+ },
+ "files": 211
+}

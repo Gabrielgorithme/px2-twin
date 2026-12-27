@@ -1,0 +1,45 @@
+{
+ "task": "PAD-TURN",
+ "date": "2026-12-27",
+ "label": "measured in CAD (read back from disk after the save, local SolidWorks 2025)",
+ "approval": "spec PAD-TURN (coordinator 12-27)",
+ "backup": {
+  "zip": "PX2/_backups/PX2_backup_2026-12-27_PAD-TURN_run2.zip",
+  "note": "holds both files in their state before this edit (SHA-256 checked before the edit)"
+ },
+ "changed_files": {
+  "Assemblies/A. Slider.SLDASM": {
+   "before": "29f59964b909e3fb55a07ca49b9e961e09ada54a184bccd6a2de827a410c5fa7",
+   "after": "965d1271d773c9b9c523a4a4f768563d702843c6febc62a549a0f193422e4aa5"
+  },
+  "Assemblies/PX2.SLDASM": {
+   "before": "6d15969a70cbc7ccac1fc3e812438da208f51848196f11bfcd369988edfd9c0b",
+   "after": "4a9054c4a8b99a5030213d4d965034381ead7194f69d349aec04c5ddb9116bf4"
+  }
+ },
+ "changed_mates": {
+  "RearPin_TravelLimit (A. Slider)": {
+   "before": "limit distance, front end of OutPlateV2's path line to the pad's Point1 (point to point), 0.900 to 165.340 mm",
+   "after": "limit distance, OutPlateV2 Right Plane (xs 0) to 2x2 Oblong Slider-2 Right Plane, anti-aligned, 52.367 to 216.807 mm",
+   "same_travel_B_mm": [
+    -183.52,
+    -19.08
+   ]
+  }
+ },
+ "rear_pads_long_end": {
+  "Preload": [
+   "rear",
+   "front"
+  ],
+  "Load": [
+   "front",
+   "front"
+  ]
+ },
+ "errors_after_rebuild": {
+  "Preload": [],
+  "Load": []
+ },
+ "parts_changed": []
+}
