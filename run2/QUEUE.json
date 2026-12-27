@@ -3472,6 +3472,42 @@
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
+  },
+  {
+   "id": "LIMBCLAMP-ONE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py",
+   "title": "The limb clamp in one piece, slot closed in the metal",
+   "spec": "run2/specs/LIMBCLAMP-ONE.md",
+   "acceptance": [
+    "A yes or no with strength, shot and fit old against new, and the solid ready to draw if yes."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "RETAINER-FLAT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py",
+   "title": "Limb retainers without the step under the flange",
+   "spec": "run2/specs/RETAINER-FLAT.md",
+   "acceptance": [
+    "A yes or no with strength and slip old against new, and exact dimensions to draw if yes."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
   }
  ]
 }

@@ -1,0 +1,30 @@
+# RETAINER-FLAT: limb retainers without the step under the flange
+
+## Why
+Gabriel, 12-27: "What matters to me is very clever part that do their jobs excellently and are as easy to machine as they could be, even though the mechanism is intricate." Idea from the milling review (`C:/PX2work/scratch/mill_all/cams_limbs/DESIGN.md` part 2, `retainer_old_new.png`): the 1.25 mm step under the flange repeats the centring the flange already does. Without it the whole retainer is cut from one side, and the riser's hole can be 6 mm instead of 10, leaving more metal in its most loaded web.
+
+## Inputs to use, not re-derive
+- That folder (read only); the riser and retainer studies (`git grep -n -i "retainer" -- docs/established`); loads rule 28 and `px2_twin/effort/rows.json`
+- `C:/PX2work/scratch/mill_all/frame/` (the riser's designer uses the 10 mm hole to line up the riser's two sides: a 6 mm reamed hole must do it too)
+
+## Files
+- New: `docs/retainer_flat/`, `docs/handoffs/RETAINER-FLAT.md`
+- Must not change: the CAD, limits, checks, the limb's contact surface
+
+## Steps
+1. What really centres and holds the retainer today, with real play; does anything else use the step or the 10 mm hole (screws, mates, assembly order)?
+2. Strength old against new for retainer, riser web, M5 thread (about 16 mm left in the lower one): shot, 25 000 cycles, dry fire. Reuse the riser's model and cache.
+3. Slip of the flange under the limb's push: screw clamp against the force, old against new.
+4. One picture old against new, no codes.
+
+## Done when
+A yes or no with numbers old against new, and exact dimensions to draw if yes.
+
+## Size and budget
+- Size: 2 agent-hours. Test budget: 10 min. Memory class: medium. needs_sw: none. Audit tier hint: full
+
+## Swarm
+Yes, until 1 January (`run2/lock/2_build.md`). One heavy calculation on this PC at a time, the rest on Winder.
+
+## Out of scope; stop and park if
+Nothing goes into the CAD here.
