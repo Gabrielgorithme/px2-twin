@@ -1,0 +1,52 @@
+{
+ "label": "simulated, one density, clamp 9.2 kN and friction 0.35 assumed",
+ "dry": {
+  "key": "18813fd2e50ce555",
+  "Ts_N": 5050.0,
+  "reactions": {
+   "FIX0": [
+    9.781797e-13,
+    -4705.47,
+    -2.777574e-12
+   ],
+   "FIX1": [
+    -3813.451,
+    1375.239,
+    29.94466
+   ]
+  },
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 357.3 MPa at (-202.49, 3.25, 18.90) mm (dist clamp 28.05 mm, contact 27.13 mm) EXCEEDS peak_in 279.5 MPa \u2014 check peak_in selector bounds"
+  ],
+  "solve_s": 1680.94074,
+  "max_vm_MPa": {
+   "rear corner": 356.2,
+   "pocket corner": 357.3,
+   "knob hole": 232.3,
+   "arm": [
+    357.3,
+    [
+     -202.49,
+     3.25,
+     18.9
+    ]
+   ],
+   "knob": [
+    279.9,
+    [
+     -194.65,
+     44.74,
+     21.11
+    ]
+   ],
+   "screw": [
+    767.3,
+    [
+     -192.84,
+     36.39,
+     7.63
+    ]
+   ]
+  }
+ }
+}

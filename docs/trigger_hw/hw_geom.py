@@ -48,7 +48,8 @@ TRIGGER_FACES = "docs/cad/CAD-STALE/trigL_faces_2026-12-25.json"
 # docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-21.json (kept).
 # CAD-RESYNC-LAST 12-25: the safety pocket (trigL_faces), DRYFIRE-GAINS' Tensioner (envelope) and SEAR-ROUNDS-CAD's sear supersede the
 # 12-22 and 12-21 files (kept).
-ENVELOPE = "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-25.json"
+# CAD-RESYNC-MOUNT 12-27: the new cable mount (envelope, +122.6 mm2 of Tensioner) supersedes the 12-25 envelope (kept); its handle is still the one of 12-25.
+ENVELOPE = "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-27.json"
 SEAR_REST = "docs/cad/CAD-STALE/sear_rest_2026-12-25.json"
 SEAR_VS_NUT = "docs/cad/CAD-RESYNC-LAST/sear_vs_nut_2026-12-25.json"
 OLD = {"trigger": "docs/cad/CAD-D3/trigL_faces_after.json",
