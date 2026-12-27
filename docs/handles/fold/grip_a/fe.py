@@ -220,11 +220,18 @@ def tongue_case(z):
     return c
 
 
+def tongue_spot(z):
+    """third mesh of the pressed spot alone, 0.125 mm where the 0.18 mm mesh has its peaks (key and bones), the rest as the first mesh"""
+    c = tongue_case(1.0)
+    c["refine"].append({"at": v3(L.loc(23.1, 13.2), 5.3), "r": 0.8, "h": 0.125 * z})
+    return c | {"name": "gripa_tongue_down_spot"}
+
+
 CASES = {"grip_today": lambda z: today_case(z), "grip_left": lambda z: on("left", grip_case, "left", z), "grip_right": lambda z: on("right", grip_case, "right", z),
          **{b: lambda z, b=b: bow(b, z) for b in BOWS}, "half_left": lambda z: m6_case("left", z), "half_right": lambda z: m6_case("right", z), "middle_m6": lambda z: m6_case("middle", z),
          "side_down": lambda z: side(on("left", F.side_case, "gripa_side_down", False, z), z), "side_folded": lambda z: side(on("left", F.side_case, "gripa_side_folded", True, z), z),
          "side_down_right": lambda z: side(on("right", F.side_case, "gripa_side_down_right", False, z), z),
-         "tongue_down": tongue_case, "lock_folded": lock_case, "arm_folded": lambda z: light(arm_case(z), z),
+         "tongue_down": tongue_case, "tongue_down_spot": tongue_spot, "lock_folded": lock_case, "arm_folded": lambda z: light(arm_case(z), z),
          "body_down": lambda z: body_down(z)}
 PART = {"grip": ("bone",), "half": ("body half",), "middle": ("body middle",), "tongue": F.PART["tongue"], "lock": F.PART["lock"], "arm": F.PART["arm"], "side": F.PART["side"], "body": F.PART["body"], "bow": F.PART["bow"]}
 
