@@ -7,22 +7,22 @@ Covers the bow body (two halves and the middle), the long links, the short link,
 
 **In short**
 - **Three faults in the drawn parts, all repaired here.** The bow piece's M6 holes break into the riser's M4 holes in both halves. The set screw of the short link's upper pin can't be reached at any fold angle (found by the assembly's reviewer, confirmed). And the links' set-screw holes had never been in a stress solve.
-- **The most loaded corner of the whole handle gets @TONGUE@**, and it is now cut with a normal 4 mm cutter.
-- **@SETUPS@ clampings instead of 28.** The old plan wrote 13; it left out every tilted hole and the wood after gluing.
+- **The most loaded corner of the handle gets about 20 % less stress** (354 to 281 MPa in the knock, one mesh) and is cut with a normal 4 mm cutter. One thing is still open: the matching key, see change 1b.
+- **15 clampings instead of 28.** The old plan wrote 13; it left out every tilted hole and the wood after gluing.
 - Pieces that go: none. Each one was asked for; the reasons are below.
 
 ## 1. Changes to the shapes
 
 | # | Part, dimension | Now | New | Why | Checked |
 |---|---|---|---|---|---|
-| 1 | Middle: round inside the tongue's hook (`In_R`) | R1.2 | **R2.1** | highest stress of the handle sits exactly there; and no 2 mm cutter any more | solved: @LIP@ |
-| 1b | Key: lower front edge of its hook (HANDLE-EASY-MILL, `bar2_low_r`) | R1.0 | **R2.4** | must clear the bigger round; an outside round, no extra work | same solve; touches the lip from 21.9 to 24.3 (was 20.7) |
+| 1 | Middle: round inside the tongue's hook (`In_R`) | R1.2 | **R2.1** | highest stress of the handle sits exactly there; and no 2 mm cutter any more | solved, one mesh: tongue 354 -> 281 MPa (u 0.61) |
+| 1b | Key: lower front edge of its hook (HANDLE-EASY-MILL, `bar2_low_r`) | R1.0 | **R2.4** | must clear the bigger round; an outside round, no extra work | **still open.** Same solve: the lip is touched from 21.9 to 24.3 (was 20.7), the key tips its front up and its own peak rises 261 -> 327 MPa (u 0.71), with the contact pressure on its top doubled at one spot (423 -> 912). HANDLE-EASY-MILL is testing a rounder top. Fallback if that fails: R1.6 here, 1.9 on the key, 3 mm cutter |
 | 2 | Halves and middle: M6 hole depth | 20 / 23 | **13 drilled, 11 of thread** (tap with a flat end) | in the halves the M6 hole cuts into the riser's M4 hole: 0.8 mm overlap, 1.5 with threads | 1.4 mm left between the threads, 1.75 between the drilled holes (`m6.py`); a hand drill half a millimetre too deep still leaves about 1. The M6x20 goes 10 in |
 | 3 | Right half: M4 nut pocket (`Nut_W`, `Nut_R`) | 7.0, R0.5 | **7.2, R1.1** | R0.5 asks for a 1 mm cutter, 12 to 15 mm deep | the pocket's corners reach 3.99 from its middle, a bought nut's 3.83 to 3.87 (3.83 = 7.66 / 2, the standard's least; the largest possible, 4.04, would need a file stroke). It still can't turn (hand calc.) |
 | 4 | Halves: step in the cheek's pocket (`Step_R`) and the cheek's edge there | R1.5 / sharp | **R2.1 / R2.2** | as drawn the cheek's sharp edge meets the pocket's round; and 4 mm cutter | geometry |
 | 5 | Cheeks: rear edge | flush with the rear face | **0.1 short** | the bow piece must sit on metal, never on wood | geometry |
-| 6 | Long links: the two set-screw holes (`Set0_A`, `Set1_A`) | at the crown (bow end) and square to the arm (handle end) | **both parallel, 45 degrees off the arm: at the bow end beside the crown, at the handle end into the arm**, leaving on the rear edge, away from both notches | @LONG@ | solved; key reach |
-| 7 | Short link: same | at both crowns | **both parallel, 45 degrees off: at the bow end into the link, both leaving on the side away from the seat** | the bow-end screw becomes reachable (free way for the key 70 mm with the handle down, 0.4 before); @SHORT@ | solved; key reach (`access.py`) |
+| 6 | Long links: the two set-screw holes (`Set0_A`, `Set1_A`) | at the crown (bow end) and square to the arm (handle end) | **both parallel, 45 degrees off the arm: at the bow end beside the crown, at the handle end into the arm**, leaving on the rear edge, away from both notches | **as drawn 432 MPa in the knock, u 0.94, over the 0.85 target; new 365, u 0.79**, and one clamping instead of two | solved, two meshes: 365 and 365; key reach |
+| 7 | Short link: same | at both crowns | **both parallel, 45 degrees off: at the bow end into the link, both leaving on the side away from the seat** | the bow-end screw becomes reachable (free way for the key 70 mm with the handle down, 0.4 before), one clamping instead of two. The price: 329 -> 357 MPa in the knock (u 0.72 -> 0.78), still under 0.85 | solved, two meshes: 357 and 357; key reach (`access.py`) |
 | 8 | Short link: flat that rests on the bow piece | in line with the round end | **0.2 of stock, whole length of that side** | it sets how far the folded lock's key goes home; fitted at assembly, see 3 | hand calc. |
 | 9 | Long links: hollow corners of the two notches (`Root_R`) | R2.0 | **R2.2** | the 4 mm cutter does the whole outline without stopping in the corner. The flank ends at 8.85, the key touches from 9.2 | geometry; a bigger hollow round only lowers the stress there |
 | 10 | Lever: hollow corner at the neck (`Neck_R`) | R2.0 | **R2.2** | same cutter reason | geometry |
@@ -139,4 +139,6 @@ The bench adds the drill guide (one clamping to make) and the fitting of the sho
 ## 5. Checks
 - **Reach** (`reach.py`, `reach.json`): every face of every part as drawn, with these directions and cutters, 0.08 mm grid. Left over: 9.4 mm2 at most out of 6525 (grid noise at curved edges). The new corners are all larger than their cutter. The changed set-screw direction is a straight drill hole; the arm's upper end stays 15 mm (long) beside the drill, on the short link the 20 mm of drill keeps the collet above it (hand calc.).
 - **Depth:** at most 15.5 mm below the raw face. HANDLE-MILL-REACH's final table (12-27, 18:18) calls up to 20 mm out of the collet comfortable for 4 mm.
-- **Tongue and links** (`lip.py`, `cross.py`, `fe.json`): @FE@
+- **Links** (`cross.py`): each link pulled along its line by the largest knock (1700 N long, 3111 N short, once). Pins press as a cosine on their half of the bore; no help from screw or glue; the thread's own notch is not in it. Tried and dropped, one mesh each: long link's holes the other way round, 308 MPa, but one leaves 3 degrees beside the folded notch where the key presses; short link's at the crown side of the upper pin, 400 MPa and barely reachable (1.6 mm). In cocking the long links carry 653 N, 0.38 of the knock, against a limit of 338 MPa: far below.
+- **Tongue** (`lip.py`): one mesh so far, with HANDLE-EASY-MILL's key of 12-27 (commit 43e0a686). At u 0.6 and above two meshes are asked: missing.
+All results are `simulated` and lie in `fe.json`.
