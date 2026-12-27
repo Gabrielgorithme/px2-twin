@@ -1,6 +1,6 @@
 """HandleCheekRight and HandleCheekLeft: the walnut let into the bow body's sides, above the side woods. state["bone_side"]: -1 right (-y), 1 left (+y).
 Part origin: frame B (-300, 0, -3), on the joint plane between bow body and grip; x to the front, z up, y = frame B's y (0 = the bow's mid-plane), nothing turned.
-The lower outside is the bow body's own flow into the grip: a cut lofted through level sections of two tangent arcs. FLOW rows, solved shape held within 0.22 mm:
+The lower outside is the bow body's own flow into the grip: a cut lofted through level sections of two tangent arcs. FLOW rows, 97 to 98 % of it within 0.2 mm of the solved shape, worst 0.5 at a feather edge:
 level above the joint, front radius, corner radius, |y| of the front arc at x 24, x where the corner reaches |y| 17, x of the corner's middle. HANDLE-CAD-BODY needs the same surface on HandleLeft and HandleRight."""
 exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-CAD-PARTS/common.py").read())
 FLOW = [(0, 23, 11.5, 21.6, 7.05, 16.15), (1, 31, 12, 22.05, 5.55, 15.1), (2, 60, 12.5, 22.85, 3.85, 13.85), (3, 101, 12.5, 23.35, 1.9, 12.1), (4, 55, 12, 23.1, -0.45, 9.5), (5, 43.5, 12, 22.8, -1.9, 7.8), (6, 36, 12, 22, -4.6, 4.6),
