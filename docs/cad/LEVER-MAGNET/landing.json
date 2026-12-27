@@ -117,6 +117,201 @@
      ]
     ]
    }
+  },
+  "today, front, mesh 1": {
+   "key": "52a713d217ec3a14",
+   "nodes": 76742,
+   "balance_pct": 2.3772577945041236e-11,
+   "zones": {
+    "pocket": [
+     161.0,
+     [
+      -7.66,
+      3.84,
+      4.46
+     ]
+    ],
+    "curved slot, edge above the pocket": [
+     330.3,
+     [
+      -7.04,
+      6.48,
+      4.65
+     ]
+    ],
+    "curved slot, bottom end": [
+     789.9,
+     [
+      2.65,
+      6.93,
+      -6.75
+     ]
+    ],
+    "rear slot, front end": [
+     170.2,
+     [
+      -13.75,
+      6.81,
+      6.81
+     ]
+    ]
+   }
+  },
+  "new, rear, mesh 0.65": {
+   "key": "a8823195086327fe",
+   "nodes": 113252,
+   "balance_pct": 3.4456725655817495e-11,
+   "zones": {
+    "pocket": [
+     165.7,
+     [
+      -8.23,
+      4.0,
+      3.98
+     ]
+    ],
+    "curved slot, edge above the pocket": [
+     220.3,
+     [
+      -8.05,
+      7.05,
+      5.38
+     ]
+    ],
+    "curved slot, bottom end": [
+     52.6,
+     [
+      -1.15,
+      6.32,
+      -6.09
+     ]
+    ],
+    "rear slot, front end": [
+     271.2,
+     [
+      -14.9,
+      7.17,
+      8.5
+     ]
+    ]
+   }
+  },
+  "today, rear, mesh 0.65": {
+   "key": "e1bdd2086af1be0b",
+   "nodes": 110991,
+   "balance_pct": 4.5495543263361367e-11,
+   "zones": {
+    "pocket": [
+     95.1,
+     [
+      -7.98,
+      4.86,
+      4.52
+     ]
+    ],
+    "curved slot, edge above the pocket": [
+     234.7,
+     [
+      -8.05,
+      7.05,
+      5.38
+     ]
+    ],
+    "curved slot, bottom end": [
+     54.5,
+     [
+      -1.05,
+      6.58,
+      -6.32
+     ]
+    ],
+    "rear slot, front end": [
+     267.3,
+     [
+      -14.98,
+      6.81,
+      8.55
+     ]
+    ]
+   }
+  },
+  "new, front, mesh 0.65": {
+   "key": "39ebcc14a137c806",
+   "nodes": 113152,
+   "balance_pct": 5.745824126302398e-11,
+   "zones": {
+    "pocket": [
+     176.8,
+     [
+      -10.13,
+      4.59,
+      2.46
+     ]
+    ],
+    "curved slot, edge above the pocket": [
+     344.6,
+     [
+      -7.04,
+      6.68,
+      4.65
+     ]
+    ],
+    "curved slot, bottom end": [
+     794.6,
+     [
+      2.65,
+      6.93,
+      -6.75
+     ]
+    ],
+    "rear slot, front end": [
+     177.5,
+     [
+      -13.64,
+      6.67,
+      6.28
+     ]
+    ]
+   }
+  },
+  "today, front, mesh 0.65": {
+   "key": "90e16f78dde5ed6b",
+   "nodes": 111105,
+   "balance_pct": 1.3093731355453408e-10,
+   "zones": {
+    "pocket": [
+     173.3,
+     [
+      -7.67,
+      4.74,
+      4.49
+     ]
+    ],
+    "curved slot, edge above the pocket": [
+     328.2,
+     [
+      -7.04,
+      6.48,
+      4.65
+     ]
+    ],
+    "curved slot, bottom end": [
+     775.7,
+     [
+      2.72,
+      7.05,
+      -6.63
+     ]
+    ],
+    "rear slot, front end": [
+     171.3,
+     [
+      -13.65,
+      6.6,
+      6.27
+     ]
+    ]
+   }
   }
  }
 }
