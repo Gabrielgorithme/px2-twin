@@ -42,3 +42,6 @@ On the saved parts, solve again the 150 N sideways cases and the left half alone
 
 ## From HANDLE-MILL-REST's audit (12-27, passed)
 Long link, set-screw hole at the handle end: the peak (359 MPa, u 0.78; 387, u 0.84 at the allowed set-up error) sits where the screw hole opens into the pin bore, and no solve has the M3 thread's notch. Break that edge with a small chamfer, or keep the thread short of the bore if the screw still reaches the pin's notch, and solve the link again as drawn.
+
+## From HANDLE-EASY-MILL's audit (12-27, passed)
+Once the key, the bow piece and HANDLE-MILL-REST's new links are saved in the CAD, run the fold (all 47 positions) and the folded-lock solve again on the CAD exports. The branch's numbers (long link u 0.48) used grip_a's links, without the 30 degree set-screw holes and the R2 hand edge, and the fold ran on the key before its groove end moved 1.2 mm.
