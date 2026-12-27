@@ -9,7 +9,8 @@ Knock 400 N at the toe (assumed, once), limit 460 MPa for 7075, target u 0.85. S
 |---|---|---|---|
 | **Tongue (HandleMiddle), knock down** | 333 / 330 MPa | **0.72** | simulated, two meshes, 1 % apart |
 | Same with real contact: tongue / key / bones / short link | 312 / 243 / 237 / 232 MPa | 0.68 / 0.53 / 0.52 / 0.51 | simulated, one density |
-@LOCK@
+| Folded, lock at its worst (130 degrees), real contact: key / long link / bones | 338 and 445 / 295 and 157 / 291 and 306 MPa | 0.73 to 0.97 / 0.64 to 0.34 / 0.63 to 0.67 | simulated, two meshes that **do not agree** (first number the finer one): not settled |
+| Folded, largest pull on the pins (55 degrees), real contact: bones / long link | 180 / 94 MPa | 0.39 / 0.20 | simulated, one density |
 | Bones bent by the knock, left / right | 202 / 260 MPa | 0.44 / 0.57 | simulated, one density; the peak is where the model holds the bone's top edge |
 | Bow piece, worst of four directions (folded) | 226 MPa | 0.49 | simulated, one density |
 | Bow body under the M6 pull: left / right / middle | 69 / 68 / 45 MPa | 0.15 / 0.15 / 0.10 | simulated, one density, held by its M4 alone |

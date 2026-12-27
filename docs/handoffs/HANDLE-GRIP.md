@@ -1,8 +1,8 @@
 # HANDLE-GRIP: the picked grip, raised 21 mm: strength, fold, mock-up and CAD list
 
 ## Result (session 2, 2026-12-27)
-Status: @STATUS@
-- **Every part passes on its final solid without wood or glue; worst u @WORST@** (target 0.85). 400 N knock at the toe, 150 N sideways, 25 000 cockings. Table: `docs/handles/fold/grip_a/DESIGN.md` part 1.
+Status: continue: the folded lock is not settled (Next steps).
+- **Every part passes on its final solid without wood or glue (worst: tongue, u 0.72, two meshes) except the folded lock, which is not settled:** key 338 MPa (u 0.73) on the finer mesh, 445 (u 0.97, a 0.6 mm spot at a contact edge, 244 outside it) on the coarser. Target 0.85. 400 N knock at the toe, 150 N sideways, 25 000 cockings. Table: `docs/handles/fold/grip_a/DESIGN.md` part 1.
 - **One spot failed first and was fixed inside, unseen:** bones where the side plates' pocket meets the second bar's slot, 448 MPa (u 0.97). R0.75 at the pocket's floor: 237 MPa (u 0.52), same solve.
 - **Fold re-checked on the final solids:** 47 positions against his own bow, only pins in their own holes touch. Least gap to the side plates 0.4 mm, at the end stop; tolerances take about 0.25 (hand calc.).
 - **The lever lifts to open:** pressing down never opens it, nor the knock. A hand sliding up towards the hinge now pushes it the opening way: first thing to feel on the mock-up, with stiffer springs as the way out.
@@ -19,7 +19,9 @@ All simulated values are with the knock and the sideways push `assumed`; files i
 | Tongue, knock down | 333 / 330 MPa | 460 | 0.72 | simulated, two meshes, 1 % | fe.json body_down |
 | Bones, knock down, real contact | 237 MPa | 460 | 0.52 | simulated, one density | fe.json tongue_down |
 | Bones, knock square to the grip, left / right | 202 / 260 MPa | 460 | 0.44 / 0.57 | simulated, one density | fe.json grip_left, grip_right |
-@LOCK@
+| Folded lock, key / long link / bones | 338 and 445 / 295 and 157 / 291 and 306 MPa | 460 | 0.73 to 0.97 / 0.64 to 0.34 / 0.63 to 0.67 | simulated, two meshes that do not agree (first number the finer one): not settled | fe.json lock_folded* |
+| Folded, largest pull on the pins, bones | 180 MPa | 460 | 0.39 | simulated, one density | fe.json arm_folded |
+| Cocking 25 000 times, worst (bow piece) | 100 MPa | 338 | 0.30 | hand calc., scaled | sums.json |
 | Bow piece, worst of four | 226 MPa | 460 | 0.49 | simulated, one density | fe.json bow_folded_back |
 | Bow body halves / middle under the M6 | 69 / 45 MPa | 460 | 0.15 / 0.10 | simulated, one density | fe.json half_*, middle_m6 |
 | Sideways 150 N, worst (bones) | 214 MPa | 460 | 0.47 | simulated, one density, before the R0.75 | fe.json side_folded |
@@ -39,4 +41,8 @@ All simulated values are with the knock and the sideways push `assumed`; files i
 - 12-27 Decided: `tie(by_area=True)` is an option, not the new default; why: old cache keys and results stay valid.
 
 ## Next steps
-@NEXT@
+1. **Settle the folded lock** (knock folded, 130 degrees). Finer mesh (182 000 nodes, key e80136d397bed1dd): key 338 MPa. Coarser (118 000, 1b279bf5484e9d66): 445 MPa in a 0.6 mm spot (244 outside it), x -316.6, y 4.9, z -39.8, where key and bone touch. Peaks at contact edges that move with the mesh; both are solves with real contact of 10 to 30 min in Winder's long lane.
+   - One mesh finer only at the lock: in `fe.py`, `lock_folded`, 0.77 to 0.40 and 1.4 back to 1.0; the grip below the joint can be coarser still (`light`).
+   - Real if the peak stays over 390 MPa: then a larger round on the key's and slot's touching edges (`cam_edge_r`, `slot_edge_r`, `key_corner_r` in `../option6/links.py`), inside and unseen, and solve again.
+2. Put the result in DESIGN.md part 1 and in the table above. Everything else in the acceptance is done.
+3. Optional: `side_folded`, `side_down_right` on the bones with the R0.75 (side_down gave the same u with and without it).
