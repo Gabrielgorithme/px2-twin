@@ -75,13 +75,13 @@ Knock 400 N at the toe and 150 N sideways, both assumed. Limit 460 MPa, target u
 | Bow piece, knocked backwards, down | 94 / 0.20 | 137 / 0.30, at the middle head's seat | one density |
 | Bow piece, sideways, down / folded | 135 / 0.29, 97 / 0.21 | 134 / 0.29, 96 / 0.21 | one density, held by the outer screw alone |
 | **Nose, the knock that presses it hardest, all on the nose** (643 N) | not solved | 108 / 0.23 (136 on the held line) | one density |
-| Tongue (corner R2.1), knock down, real contact | 362 / 0.79 | 284 / **0.62** | one density; second mesh open |
-| Key's hook, same solve | 265 / 0.58 | 326 / **0.71** | the same |
-| Bones, same solve | 261 / 0.57 | 312 / 0.68 | the same |
-| Contact pressure on the hook, same solve | 373 | 466 | the same |
+| Tongue (corner R2.1), knock down, real contact | 362 / 0.79 | 286 / **0.62** | two densities, 284 and 286 |
+| Key's hook, same solve | 265 / 0.58 | 319 / **0.69** | two densities, 326 and 319 (2 %) |
+| Bones, same solve | 261 / 0.57 | 307 / 0.67 | two densities, 312 and 307 (2 %) |
+| Contact pressure on the hook, same solve | 373 | 467 | two densities, 466 and 467 |
 | Folded lock: key / bones / long link, x 1.17 by hand | 0.52 / 0.44 / 0.41 | 0.46 / 0.49 / 0.48 **on an earlier key** (corner behind the first bar R1.3, now R2.2) | one density; final key not solved |
 
-The hook chain's highest u falls from 0.79 (tongue) to 0.71 (key): the larger tongue corner and the rounder crown shift some of it to key and bone, whose highest spots now sit under the crown. All below 0.85. The solve is from before the groove's end moved 1.2 mm, away from the hook. It needs its second mesh, being over u 0.6.
+The hook chain's highest u falls from 0.79 (tongue) to 0.69 (key): the larger tongue corner and the rounder crown shift some of it to key and bone, whose highest spots now sit under the crown. All below 0.85. The finer mesh (0.24 mm at the peak, 0.33 before) was solved on the final key by HANDLE-MILL-REST; the coarser one is from before the groove's end moved 1.2 mm, away from the hook. They agree within 2 %.
 
 - **Held edges.** The model holds the plate's edge against the bow along a line. The highest number of several bow piece cases sits on that line and says little; old and new are compared 1.5 to 2.5 mm away from it. Both are in `peaks.json`.
 - **"Out of balance" warnings (3 to 8 %, 43 % for the tongue)** are not errors: the mirror plane is held in y only, yet its report also lists x and z. Without it the bow piece's reactions add up to the 200 N half load within 1 N (`peaks.json`).
