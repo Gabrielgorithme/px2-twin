@@ -27,6 +27,10 @@
   "overlap_mm3": 0.0,
   "gap_mm": 0.2
  },
+ "right bone, HandleWoodRight": {
+  "overlap_mm3": 0.16,
+  "gap_mm": 0.0
+ },
  "left bone, HandleKey": {
   "overlap_mm3": 0.0,
   "gap_mm": 0.045
@@ -58,5 +62,17 @@
  "left bone, HandleLever": {
   "overlap_mm3": 0.0,
   "gap_mm": 0.3
+ },
+ "left bone, HandleWoodLeft": {
+  "overlap_mm3": 0.18,
+  "gap_mm": 0.0
+ },
+ "HandleBoneLeft, HandleLever turned 0 to 36 degrees": {
+  "overlap_mm3": 0.0,
+  "gap_mm": 0.3
+ },
+ "HandleWoodLeft, HandleLever turned 0 to 36 degrees": {
+  "overlap_mm3": 0.0,
+  "gap_mm": 0.938
  }
 }

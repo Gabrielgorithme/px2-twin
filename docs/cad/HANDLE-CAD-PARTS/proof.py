@@ -7,6 +7,8 @@ TESTS = {
     "HandleKey": [("Crown_X@Plane_Crown", 24.2), ("NoseStock_Z@Sketch_Rod", 13.4), ("Foot_R@Fillet_FirstBarFoot", 0.9, "+"), ("Slot_X@Sketch_CrankSlot", 44)],
     "HandleBoneRight": [("Slot2_L@Sketch_KeySlots", 18, "-"), ("PlateEdge_D@Sketch_PlatePocket", 2.4), ("Deep_T@Cut_BackDeep", 3.2, "-"), ("Screw_D@Sketch_Screws", 5, "-"), ("Plate_T@Boss_Neck", 5.2, "+")],
     "HandleBoneLeft": [("Corner_X@Sketch_LeverPocket", 32.2), ("PlateEdge_D@Sketch_PlatePocket", 2.4), ("Seat_D@Sketch_HeadSeats", 9.3, "-"), ("End_R@Sketch_CrankWindow", 2.5, "-"), ("Slot2_L@Sketch_KeySlots", 18, "-")],
+    "HandleWoodRight": [("Pitch@Sketch_PassesDown", 4.5), ("Depth@Move_KnurlFloor", 0.7, "+"), ("Width@Cut_PassesUp", 1.6, "-"), ("Back2_R@Sketch_Band", 153.5)],
+    "HandleWoodLeft": [("PinRound_R@Sketch_LeverRoom", 13.4, "-"), ("Pitch@Sketch_PassesUp", 4.3), ("Deep_T@Cut_BackLedge", 3.2)],
     "HandleLever": [("Pad_H@Sketch_Arm", 11, "+"), ("Crank_L@Sketch_Arm", 8.6), ("Ball_R", 4.8)],
 }
 import glob

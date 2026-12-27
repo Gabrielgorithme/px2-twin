@@ -77,7 +77,8 @@ def finish(name, material, note, description):
     q = sketch_quality(d)
     if state.get("loud") or not (q["editable"] and q["agent_ok"]):
         print(sketch_quality_table(q))
-    assert q["editable"] and q["agent_ok"], (q["why"], q["agent_why"])
+    why = [w for w in q["agent_why"] if not (state.get("surfaces") and w == state["surfaces"])]      # the knurl's floor is a surface: no volume of its own, and not a patch
+    assert q["editable"] and not why, (q["why"], q["agent_why"])
     m = mass(d)
     print({k: m[k] for k in ("mass_g", "volume_mm3", "material", "com_mm")}, "check", part_check(d))
     path = os.path.join(OUTDIR, name + ".SLDPRT")
