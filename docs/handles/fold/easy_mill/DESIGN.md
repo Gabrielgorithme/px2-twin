@@ -30,7 +30,7 @@ Set-ups and cutters are a judgement from the shapes. The new plans were replayed
 | Groove between its ends | room for the tongue | one straight pass from above, 8.4 wide, floor corner R0.5. **It costs the third set-up and stays:** his 6 mm T-cutter (shank 2.9, Gabriel 12-23) would rub on the bar's top, which stands 1.7 above the groove's floor and leaves 1.55; a lower bar or a higher tongue takes lock flank or lip |
 | Rod | joins the bars; in the folded lock nothing crosses it | the same, 3.8 x 8.1 |
 | Second bar (hook) | holds the handle down on the tongue | the wedge runs from side to side: part of the side outline. The step no mill gets into is gone. Low front edge R2.4, to follow the tongue's corner R2.1 (HANDLE-MILL-REST) |
-| Its crown | keeps the push off the bar's edge (flat it was u 0.95) | R60 along instead of R120, part of the side outline; R30 across by the same cutter in steps of 0.15, ridges about 0.01. Why R60: with the larger tongue corner the key tips and R120 pressed on its front edge (912 MPa contact, HANDLE-MILL-REST's solve). **Status in section 4** |
+| Its crown | keeps the push off the bar's edge (flat it was u 0.95) | R60 along instead of R120, part of the side outline; R30 across by the same cutter in steps of 0.15, ridges about 0.01. Why R60: with the larger tongue corner the key tips and R120 pressed on its front edge (912 MPa contact, HANDLE-MILL-REST's solve). With R60 it is 466 |
 | Inside corners | stress | R2.2 to 2.5 for a 4 mm cutter; R1.0 at the bars' feet, the cutter's own corner |
 | Slot for the lever's crank | moves the key | the same, 4.1 wide |
 
@@ -67,7 +67,21 @@ Set-ups and cutters are a judgement from the shapes. The new plans were replayed
 ## 4. Strength
 Knock 400 N at the toe and 150 N sideways, both assumed. Limit 460 MPa, target u 0.85. CalculiX, simulated, one density unless said.
 
-@@FE@@
+| Case | Today, MPa / u | New, MPa / u | How sure |
+|---|---|---|---|
+| Bow piece, knocked backwards, folded | 189 / 0.41 | 194 / **0.42** (217 on the held line, today 226) | one density |
+| Bow piece, twisted, folded | 208 / 0.45 | 192 / 0.42 (218 on the held line) | one density |
+| Bow piece, knocked, down | 187 / 0.41 | 119 / 0.26 (160 on the held line) | one density |
+| Bow piece, knocked backwards, down | 94 / 0.20 | 137 / 0.30, at the middle head's seat | one density |
+| Bow piece, sideways, down / folded | 135 / 0.29, 97 / 0.21 | 134 / 0.29, 96 / 0.21 | one density, held by the outer screw alone |
+| **Nose, the knock that presses it hardest, all on the nose** (643 N) | not solved | 108 / 0.23 (136 on the held line) | one density |
+| Tongue (corner R2.1), knock down, real contact | 362 / 0.79 | 284 / **0.62** | one density; second mesh open |
+| Key's hook, same solve | 265 / 0.58 | 326 / **0.71** | the same |
+| Bones, same solve | 261 / 0.57 | 312 / 0.68 | the same |
+| Contact pressure on the hook, same solve | 373 | 466 | the same |
+| Folded lock: key / bones / long link, x 1.17 by hand | 0.52 / 0.44 / 0.41 | 0.46 / 0.49 / 0.48 **on an earlier key** (corner behind the first bar R1.3, now R2.2) | one density; final key not solved |
+
+The hook chain's highest u falls from 0.79 (tongue) to 0.71 (key): the larger tongue corner and the rounder crown shift some of it to key and bone, whose highest spots now sit under the crown. All below 0.85. The solve is from before the groove's end moved 1.2 mm, away from the hook. It needs its second mesh, being over u 0.6.
 
 - **Held edges.** The model holds the plate's edge against the bow along a line. The highest number of several bow piece cases sits on that line and says little; old and new are compared 1.5 to 2.5 mm away from it. Both are in `peaks.json`.
 - **"Out of balance" warnings (3 to 8 %, 43 % for the tongue)** are not errors: the mirror plane is held in y only, yet its report also lists x and z. Without it the bow piece's reactions add up to the 200 N half load within 1 N (`peaks.json`).

@@ -149,7 +149,7 @@ def key():
         a = S.fuse(a, S.mirror(kp(wedge(), K["bar1_out"] - 0.5, K["wedge_out"]), s), *feet(s))
     say("bars", a)
     # one straight pass from above between the ends of the first bar, open to the front, floor corner as the cutter's
-    t = kp(box(6, K["rod"][1], K["bar1"][1] + 0.6, 6), -g, g)
+    t = kp(box(6, K["rod"][1], K["bar1"][1] + 1.8, 6), -g, g)       # past the round at the bar's foot, or a tiny step stays there
     occ.synchronize()
     edges = [q for _, q in gmsh.model.getBoundary(gmsh.model.getBoundary(t, oriented=False), combined=False, oriented=False)]
     low = []
