@@ -12,15 +12,16 @@ def mark(d, m):
 
 
 HALF = 18.2                                                          # the R6.1 holds to here, half-way along the taper, as in the old fillet's points
-NEAR = [(13, 28, 0), (12.45, 0.1, 0), (8.7, -12.3, 0), (4.5, -24.2, 0), (1.3, -33.5, -1.4), (0.75, -35, -5.33), (1.4, -33, -9.0), (5.1, -22.4, -9.8)]
+NEAR = [(13, 28, 0), (12.45, 0.1, 0), (8.7, -12.3, 0), (6.8, -17.7, 0), (4.5, -24.2, 0), (1.3, -33.5, -1.4), (0.75, -35, -5.33), (1.4, -33, -9.0), (5.1, -22.4, -9.8)]
 with quiet():
     if any(n == "Fillet_TopRound" for n, t, e in names(d)):
-        drop(d, ["Fillet_TopRound"])
+        drop(d, ["Fillet_TopRound", "Split_RoundMark", "Sketch_RoundMark"])
     fm = cast(d.FeatureManager, "IFeatureManager")
     assert fm.EditRollback(C.swMoveRollbackBarToAfterFeature, "Fillet_RoomFloor")
-    # one mark across the top face: the fillet needs a corner point there to hold its radius
-    s = sketch_from_intent(d, "Sketch_RoundMark", plane_facing(d, "z"), points={"a": (0, -HALF, 0), "b": (12, -HALF, 0)}, entities={"Mark": ("line", "a", "b")}, relations=[("along_x", "Mark"), ("same_x", "O", "a")],
-        dims={"Hold_Y": ("y", "O", "a", HALF), "Mark_L": ("len", "Mark", 12)})
+    # a small mark on the top face's outer edge: the fillet needs a corner point there to hold its radius, and takes the whole mark away
+    s = sketch_from_intent(d, "Sketch_RoundMark", plane_facing(d, "z"), points={"a": (5, -HALF, 0), "b": (8, -HALF, 0), "c": (8, 1 - HALF, 0), "e": (5, 1 - HALF, 0)},
+        entities={"Mark": ("line", "a", "b"), "Out": ("line", "b", "c"), "Back": ("line", "c", "e"), "In": ("line", "e", "a")}, relations=[("along_x", "Mark"), ("along_x", "Back"), ("along_y", "In"), ("along_y", "Out")],
+        dims={"Hold_Y": ("y", "O", "a", HALF), "Mark_W": ("y", "a", "e", 1), "In_X": ("x", "O", "a", 5), "Out_X": ("x", "O", "b", 8)})
     d.ClearSelection2(True)
     top = [cast(x, "IFace2") for b in as_specific(d).GetBodies2(0, True) for x in cast(b, "IBody2").GetFaces()]
     top = [x for x in top if cast(x.GetSurface(), "ISurface").IsPlane() and max(abs(v) for v in (x.GetBox()[2], x.GetBox()[5])) < 1e-6]
@@ -28,8 +29,7 @@ with quiet():
     assert cast(top[0], "IEntity").Select4(False, mark(d, 1))
     assert d.Extension.SelectByID2("Sketch_RoundMark", "SKETCH", 0, 0, 0, True, 4, None, 0)
     d.InsertSplitLineProject(False, False)
-    f = cast(d.FeatureByPositionReverse(0), "IFeature")
-    print("split", f.Name, f.GetTypeName2())
+    f = next(x for x in features(d) if x.Name.startswith("Split Line"))
     f.Name = "Split_RoundMark"
     d.ClearSelection2(True)
     for p in NEAR:
@@ -48,7 +48,7 @@ with quiet():
         v = cast(f.GetDefinition(), "IVariableFilletFeatureData2")
         assert v.AccessSelections(d, None)
         try:
-            v.DefaultRadius = 0.0061
+            v.DefaultRadius = 0.001                              # what the tangent edges beyond the picked ones get
             v.TransitionType = 0
             seen = {}
             for i in range(v.FilletEdgeCount):

@@ -25,5 +25,5 @@ with quiet():
     finally:
         print("bar at end", fm.EditRollback(C.swMoveRollbackBarToEnd, ""))
     print([(w["fonction"], w["nom"]) for w in rebuild(d)], mass(d)["volume_mm3"], len(bodies(d)))
-    print(fillet_named(d, "Fillet_NoseIn", 2, near=[(8.2, 1.1, -25)], radius_name="Nose_In_R"))
+    print(fillet_named(d, "Fillet_NoseIn", 2, near=[(8.2, 1.1, -25), (8.2, 0.927, -21.6)], radius_name="Nose_In_R", tangent=False))
 print(names(d))

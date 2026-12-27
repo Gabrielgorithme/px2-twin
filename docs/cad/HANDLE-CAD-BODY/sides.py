@@ -62,3 +62,26 @@ if "nut" in state.get("sides_do", ("left", "right", "nut")):
         print(fillet_named(d, "Fillet_NutPocket", 0.5, near=[(x, y0 + r * math.sin(math.radians(60 * i)), z0 + r * math.cos(math.radians(60 * i))) for i in range(6)], radius_name="Nut_R", tangent=False))
         report_state(d, "HandleRight")
         print(whats_wrong(d))
+if "relief" in state.get("sides_do", ("left", "right", "nut", "relief")):
+    # the Tensioner's corner relief lies on the blank's top face and hung on its inside edge: both are new ones now
+    for d, p in ((L, (13.221, -30, 3.147)), (R, (26.86, -72, 15.317))):
+        activate(d)
+        with quiet():
+            feature(d, "Sk_TensionerCornerRelief").Select2(False, 0)
+            d.EditSketch()
+            sm = cast(d.SketchManager, "ISketchManager")
+            rm = cast(cast(sm.ActiveSketch, "ISketch").RelationManager, "ISketchRelationManager")
+            for r in rm.GetRelations(0) or ():
+                r = cast(r, "ISketchRelation")
+                if r.GetRelationType() == C.swConstraintType_COLINEAR:
+                    rm.DeleteRelation(r)
+            sm.InsertSketch(False)
+            print(d.GetTitle(), sketch_edit(d, "Sk_TensionerCornerRelief", relations=[("collinear", "Line1", "TopEdge")], refs={"TopEdge": p})["status"])
+            tops = [cast(x, "IFace2") for b in as_specific(d).GetBodies2(0, True) for x in cast(b, "IBody2").GetFaces()]
+            tops = [x for x in tops if cast(x.GetSurface(), "ISurface").IsPlane() and abs(abs(cast(x.GetSurface(), "ISurface").PlaneParams[2]) - 1) < 1e-6 and abs(cast(x.GetSurface(), "ISurface").PlaneParams[5] * 1e3 - p[2]) < 0.01]
+            assert len(tops) == 1
+            d.ClearSelection2(True)
+            feature(d, "Sk_TensionerCornerRelief").Select2(False, 0)
+            cast(tops[0], "IEntity").Select4(True, cast(cast(d.SelectionManager, "ISelectionMgr").CreateSelectData(), "ISelectData"))
+            print("sketch plane", d.Extension.ChangeSketchPlane(C.swThisConfiguration, None))
+            report_state(d, d.GetTitle())
