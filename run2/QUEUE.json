@@ -2852,7 +2852,7 @@
    "mem_class": "heavy",
    "test_budget_min": 20,
    "audit": "full",
-   "priority": 1
+   "priority": 37
   },
   {
    "id": "DRYFIRE-PARTS-CAD",
@@ -3254,7 +3254,7 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 2,
+   "priority": 38,
    "deps": [
     "HANDLE-CAD-PARTS"
    ],
@@ -3277,7 +3277,7 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 2,
+   "priority": 38,
    "deps": [
     "HANDLE-CAD-BODY"
    ],
@@ -3300,7 +3300,7 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 2,
+   "priority": 38,
    "deps": [
     "HANDLE-CAD-BODY"
    ],
@@ -3323,7 +3323,7 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 2,
+   "priority": 39,
    "deps": [
     "HANDLE-CAD-BODY"
    ],
@@ -3346,7 +3346,7 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 2,
+   "priority": 36,
    "deps": [
     "HANDLE-MILL-BONES-1",
     "HANDLE-MILL-BONES-2",
@@ -3379,7 +3379,7 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "edit",
-   "priority": 2,
+   "priority": 35,
    "deps": [
     "HANDLE-MILL-PLAN",
     "HANDLE-CAD-ASM"
@@ -3404,7 +3404,7 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 1,
+   "priority": 40,
    "deps": [],
    "dep_reason": {},
    "tests": "tests/test_line_endings.py",
@@ -3603,7 +3603,7 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 2,
+   "priority": 20,
    "deps": [],
    "tests": "tests/test_line_endings.py tests/test_drift.py",
    "title": "The body's cross pins can't walk out, wear parts can be changed",

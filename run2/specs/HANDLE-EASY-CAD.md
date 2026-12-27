@@ -31,3 +31,6 @@ Gabriel, 12-27: "For every agent on the handle mechanism, have a Fable 5.2 agent
 
 ## Out of scope; stop and park if
 A change on the list doesn't fit in the assembly: say which and what is in the way.
+
+## From the audit of the grip halves (12-27)
+On the saved parts, solve again the 150 N sideways cases and the left half alone: on the final shape only the knock and the right half alone were solved, the sideways u 0.51 is scaled by hand, and the opened room raised the same round from 245 to 262 MPa.

@@ -54,3 +54,6 @@ The look he chose would have to change to save a lot of time: park with one pict
 
 ## It must come apart again (12-27, `C:/PX2work/scratch/ahead/ASSEMBLY-WALK/AHEAD.md`)
 The final designs together pass its walk: built, opened, a spring changed, closed again, on the real solids, with standard keys. The left grip half comes off sideways without unstringing the bow; every pin is held by shape, not by glue; both locks keep 1 mm or more of key travel in reserve. PLAN.md for Gabriel says in a few lines how he opens it.
+
+## From the audit of the grip halves (12-27)
+Repeat the grip halves' reach check with plain 4 mm shanks (0.1 step-off per flute length), not the 3.8 neck the second checker used, and mark the 19 mm collet nut as something Gabriel measures before cutting.
