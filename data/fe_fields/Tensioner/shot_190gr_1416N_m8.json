@@ -1544,6 +1544,40 @@
     3703,
     3704
    ]
+  },
+  {
+   "where": "edge of the held face, +y side",
+   "at_B": [
+    -229.6,
+    10.5,
+    23.0
+   ],
+   "radius_mm": 2.0,
+   "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part",
+   "vertices": [
+    251,
+    255,
+    2895,
+    2918,
+    2919
+   ]
+  },
+  {
+   "where": "edge of the held face, -y side",
+   "at_B": [
+    -229.6,
+    -10.6,
+    23.0
+   ],
+   "radius_mm": 2.0,
+   "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part",
+   "vertices": [
+    247,
+    248,
+    2843,
+    2847,
+    2880
+   ]
   }
  ],
  "tensor_order": [
@@ -1556,14 +1590,14 @@
  ],
  "tensor_units": "MPa",
  "governing_peak": {
-  "fe_vm_MPa": 96.67,
+  "fe_vm_MPa": 97.43,
   "fe_at_B": [
    -202.487,
    3.248,
    18.898
   ],
-  "twin_vm_MPa": 96.8,
-  "twin_u": 0.2864,
+  "twin_vm_MPa": 97.58,
+  "twin_u": 0.2887,
   "twin_at_B": [
    -202.487,
    -3.343,
@@ -1573,7 +1607,7 @@
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 103.91,
+  "vm_MPa": 102.84,
   "at_B": [
    -229.577,
    10.5,
@@ -1583,7 +1617,7 @@
  },
  "source_study": "the arm alone, linear, on his part of 12-26, docs/cad/CAD-RESYNC-MOUNT/mount_solve.py shot; one density",
  "fe_case": "CRM_arm_shot",
- "fe_key": "698f5ea02a9ee153",
+ "fe_key": "b12c8f388bf247e6",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
@@ -1592,15 +1626,15 @@
   "peak_surface_dist_mm": 0.0002,
   "element_size_at_peak_mm": 0.342,
   "peak_within_one_element": true,
-  "peak_value_diff_pct": 0.14,
+  "peak_value_diff_pct": 0.16,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
-  "n_matching_points": 324,
-  "n_surface_points": 3351,
+  "n_matching_points": 360,
+  "n_surface_points": 3554,
   "max_rel_diff_pct": 0.28,
   "p95_rel_diff_pct": 0.01,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.505,
+  "max_vertex_to_fe_mm": 0.591,
   "peak_projection_mode": "fe_node"
  },
  "bc_regions": [
@@ -1668,12 +1702,12 @@
   }
  ],
  "unmasked_part_max": {
-  "vm_MPa": 103.91,
+  "vm_MPa": 97.58,
   "at_B": [
-   -229.577,
-   10.5,
-   23.0
+   -202.487,
+   -3.343,
+   18.899
   ],
-  "n_masked_vertices": 480
+  "n_masked_vertices": 490
  }
 }

@@ -13,10 +13,12 @@ from tools.fe.case import REPO, FEError
 
 # fields still of an older shape -> the task that ends each; the page marks them "older shape"
 OLDER: dict[str, str] = {
-    "SliderBody_MidPlateV2#1": "next plate solve", "MirrorSliderBody_MidPlateV2#1": "next plate solve", "RiserLeft#1": "RISER-FLAT", "RiserRight#1": "RISER-FLAT",
+    "RiserLeft#1": "RISER-FLAT", "RiserRight#1": "RISER-FLAT",      # the rear holder's pin holes, 12-27
 }
 SOLVED_1225 = {"LeftCam#1", "MirrorLeftCam#1", "LimbClamp#1", "MirrorLimbClamp#1", "LimbClamp_Lower#1", "MirrorLimbClamp1_Lower#1",
                "RearLimbHolder#1", "RearLimbHolder#2", "Sear#1", "TriggerLeft#1"}      # the last four: FIELDS-TODAY
+# CAD-RESYNC-MOUNT: the new cable mount and the inner plates of 12-26 (the rear holders too, already above)
+SOLVED_1227 = {"Tensioner#1", "CableKnob#1", "CableKnob#2", "SliderBody_MidPlateV2#1", "MirrorSliderBody_MidPlateV2#1"}
 
 
 def test_every_field_is_a_solve_of_the_part_shown():
@@ -32,15 +34,13 @@ def test_the_exceptions_are_todays_and_marked_on_the_page():
 
 
 @pytest.mark.parametrize("mesh_set, changed, marks_due", [
-    ("px2_2026-12-22", SOLVED_1225, set(OLDER)),
-    ("px2_2026-12-21", SOLVED_1225 | {"TriggerRight#1", "TriggerReleaseBlock#1", "PlateSliderV3_M#1"},
-     set(OLDER) - {"Tensioner#1"}),
+    ("px2_2026-12-22", SOLVED_1225 | SOLVED_1227, set(OLDER)),
+    ("px2_2026-12-21", SOLVED_1225 | SOLVED_1227 | {"TriggerRight#1", "TriggerReleaseBlock#1", "PlateSliderV3_M#1"}, set(OLDER)),
 ])
 def test_a_resync_that_changes_a_part_is_caught(mesh_set, changed, marks_due):
     """An earlier mesh set stands in for a changed CAD: exactly the parts edited since are named, and no part the CAD left
-    alone. 12-22: the parts re-solved on the 12-25 shapes; 12-21: also those edited 12-22, the right trigger half among
-    them (0.13 mm off one slot end). A field marked older is back on its own shape there, so its mark is refused, except
-    the Tensioner, which also changed on 12-22: it differs from its solve in both sets and its mark covers it."""
+    alone. 12-22: the parts re-solved on the shapes of 12-25 and 12-27; 12-21: also those edited 12-22, the right trigger half
+    among them (0.13 mm off one slot end). A field marked older is back on its own shape there, so its mark is refused."""
     bad = F.check(mesh_set)
     named = {b.split(" / ")[0] for b in bad if "is of an older shape" in b}
     refused = {b.split(" / ")[0] for b in bad if "drop the mark" in b}

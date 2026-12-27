@@ -2,7 +2,7 @@
 Every moving part is posed as the page poses it (partmap, T = pose(u) o cad_pose^-1); surfaces as points about 0.35 mm apart, so a gap reads up to 0.05 mm high above 1 mm.
 Cords: string_clearance.py's own drawn tubes. The safety button also slides: its travel is swept from its CAD place (parts moving in Play never move it).
 
-    python docs/cad/CAD-RESYNC-MOUNT/cycle_clear.py      -> cycle_clear.json      (needs scratch/mount_payload.json and _dry.json: payload.py)
+    python docs/cad/CAD-RESYNC-MOUNT/cycle_clear.py      -> cycle_clear.json      (needs scratch/mount_payload.json and _dry.json: payload.py; then `cable`)
 Label: simulated poses on CAD meshes."""
 import json
 import re
@@ -113,5 +113,39 @@ def main():
     print(json.dumps(out, indent=0)[:6000])
 
 
+def cable():
+    """The cable's straight part (from the end of the knob's eye, 22 mm out, to the cam; radius of data/string_spec.json's cable) over the whole cycle, to every part that
+    stands still, both sets. Parts that move with the cable's own cam and limb tips are left out."""
+    spec = json.loads((REPO / "data/string_spec.json").read_text(encoding="utf-8"))
+    r = float(spec["cable"]["d_mm"]) / 2 if "d_mm" in spec.get("cable", {}) else 1.121
+    f = HERE / "cycle_clear.json"
+    out = json.loads(f.read_text(encoding="utf-8"))
+    out["cable_to_still_parts_mm"] = {"cable_radius_mm": r}
+    lines = {}
+    for k in ("", "_dry"):
+        for s in json.loads((REPO / f"scratch/mount_payload{k}.json").read_text(encoding="utf-8"))["samples"]:
+            for side in ("left", "right"):
+                a, b = np.array(s["shapes"][f"cable_secondary_{side}"]["points_B"])[[0, -1]]
+                u = (b - a) / np.linalg.norm(b - a)
+                lines[side, *np.round(b, 0)] = (a + 22 * u, b, k or "shot", s["phase"])
+    P = np.vstack([a + np.linspace(0, 1, 260)[:, None] * (b - a) for a, b, *_ in lines.values()])
+    tree = cKDTree(P)
+    for tag, ms in SETS.items():
+        pm = json.loads((REPO / f"px2_twin/web/3d/twin/partmap_{ms}.json").read_text(encoding="utf-8"))["parts"]
+        moving = {n for x in pm.values() if isinstance(x, dict) and x.get("animated") for n in x["nodes"]}
+        res = {}
+        for x in json.loads((REPO / f"data/meshes/{ms}/parts.json").read_text(encoding="utf-8"))["parts"]:
+            n = x["node"]
+            if n in moving or re.search(r"(?i)cable|string|limb", n):
+                continue
+            q = pts(n, ms)
+            d, j = tree.query(q, distance_upper_bound=20.0)
+            if d.min() < 20:
+                res[n] = round(float(d.min()) - r, 2)
+        out["cable_to_still_parts_mm"][tag] = dict(sorted(res.items(), key=lambda kv: kv[1])[:14])
+    f.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(len(lines), "cable places", json.dumps(out["cable_to_still_parts_mm"], indent=0))
+
+
 if __name__ == "__main__":
-    main()
+    globals()[sys.argv[1] if len(sys.argv) > 1 else "main"]()

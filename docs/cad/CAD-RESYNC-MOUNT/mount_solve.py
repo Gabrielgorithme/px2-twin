@@ -26,7 +26,7 @@ from tools import fe  # noqa: E402
 OUT = HERE / "mount_solve.json"
 PULL = {"dry": (0.75328863, 0.65769008), "shot": (0.75328863, 0.65769008), "latched": (0.904, 0.427)}      # direction of the cable at the knob
 TS = {"dry": 5050.0, "shot": 1415.75, "latched": 579.64}
-ROUND = dict(at=[-202.1, 18.4, 9.3], r=5.0, h=0.7)                       # the round where a 2 mm mesh cuts the corner by 0.5 mm: finer, so the picture sits on the part
+FINE = [dict(at=[-202.1, 18.4, 9.3], r=5.0, h=0.7), dict(at=[-216.8, 16.0, 9.3], r=3.0, h=0.7), dict(at=[-190.49, 38.5, 19.0], r=6.5, h=0.3)]    # rounds a 1.2 to 2 mm mesh cuts by 0.5 mm: finer, so the picture sits on the part
 SPOTS = {"rear corner": ((-219.5, 12.4, 23.0), 4.0), "pocket corner": ((-202.6, 3.35, 18.9), 3.0)}
 
 
@@ -42,7 +42,7 @@ def arm(n):
     sha = hashlib.sha256(U.HOLE.read_bytes()).hexdigest()[:16]
     def scaled(q):                                                                   # arm_alone pushes 5050 N: the same loads at this event's cable pull
         return {**q, "force": [v * TS[n] / 5050.0 for v in q["force"]]}
-    fe.solve = lambda c, **k: old(dict(c, loads=[scaled(q) for q in c["loads"]], refine=[*c["refine"], ROUND], name="CRM_arm_" + n, geometry={"py": "docs.cad.CAD-RESYNC-MOUNT.mount_solve:arm_build", "cache_tag": "m1", "args": {"sha": sha}}), **k)
+    fe.solve = lambda c, **k: old(dict(c, loads=[scaled(q) for q in c["loads"]], refine=[*c["refine"], *FINE], name="CRM_arm_" + n, geometry={"py": "docs.cad.CAD-RESYNC-MOUNT.mount_solve:arm_build", "cache_tag": "m1", "args": {"sha": sha}}), **k)
     G.L, G.C, G.F, T.D = S, S - [1e-3, 0], S, d
     try:
         return DS.arm_alone(n, S, np.random.default_rng(0), 9.0)

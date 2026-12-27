@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO))
 from tools.fe import field_shape as F  # noqa: E402
+from tools.fe.case import settings  # noqa: E402
 from tools.fe.twin import manifest_entries  # noqa: E402
 
 TASK, SET = "CAD-RESYNC-MOUNT", "px2_2026-12-27"
@@ -18,9 +19,7 @@ MAN = REPO / f"data/fe_fields/manifest.d/{TASK}.json"
 J = lambda n: json.loads((HERE / n).read_text(encoding="utf-8"))  # noqa: E731
 SY, FAT = (460.0, "7075-T6 Sy 460 MPa (rows.json)"), (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)")
 WHY = "solved on the part before the edits of 12-26 and 12-27; replaced by the entry below (CAD-RESYNC-MOUNT)"
-OLDER = {"SliderBody_MidPlateV2": ("rounded notch at the web and closed guide pockets since 12-26 (PLATE-CAD): 0.45 % of the metal; renewed strengths in docs/cad/PLATE-CAD/strength", "next plate solve"),
-         "MirrorSliderBody_MidPlateV2": ("rounded notch at the web and closed guide pockets since 12-26 (PLATE-CAD): 0.45 % of the metal; renewed strengths in docs/cad/PLATE-CAD/strength", "next plate solve"),
-         "RiserLeft": ("holes for the 10 mm pin of the rear limb holder since 12-27 (1.5 % of the metal); u 0.48 at them in a dry fire (docs/dryfire/holder_pinhole)", "RISER-FLAT"),
+OLDER = {"RiserLeft": ("holes for the 10 mm pin of the rear limb holder since 12-27 (1.5 % of the metal); u 0.48 at them in a dry fire (docs/dryfire/holder_pinhole)", "RISER-FLAT"),
          "RiserRight": ("holes for the 10 mm pin of the rear limb holder since 12-27 (1.5 % of the metal); u 0.48 at them in a dry fire (docs/dryfire/holder_pinhole)", "RISER-FLAT")}
 
 
@@ -76,10 +75,35 @@ def entries():
     print(len(out), "entries,", len(sup), "superseded;", len(manifest_entries()), "in all")
 
 
+def plate():
+    """The inner plates' moving-load field, in place in FE-MOVE.json as before (a part and load case is registered once): plate_solve.py and plate_stations.py."""
+    s = json.loads((HERE / "plate_solve.json").read_text(encoding="utf-8"))["cases"]["midplateV2_station"]
+    old, cache = "f0ecc4a2415d80c9", "moving_midplate_v8"
+    meta = json.loads((settings()["cache"] / cache / "meta.json").read_text(encoding="utf-8"))
+    assert meta["mesh_fe_key"] == s["key"], meta["mesh_fe_key"]
+    diff = (meta.get("reference_vs_ccx") or {}).get("diff_pct", float("nan"))
+    path = MAN.parent / "FE-MOVE.json"
+    d = json.loads(path.read_text(encoding="utf-8"))
+    (e,) = [e for e in d["entries"] if e["part"] == "SliderBody_MidPlateV2#1"]
+    if e["fe_key"] != s["key"]:
+        assert e["fe_key"] == old
+        e["fe_key"], e["scaling"]["station_cache"] = s["key"], cache
+        e["load"] = e["load"].replace("on the px2_2026-12-21 plates (T-bone slot)", "on the px2_2026-12-27 plates (PLATE-CAD's web round and closed guide pockets)")
+        e["scaling"]["note"] = e["scaling"]["note"].rstrip(".") + f"; plate of 12-26: station study {s['key']} ({cache}, {TASK})."
+        e["source"] = (f"{TASK} re-solve on his plate of 12-26 (PLATE-CAD): docs/cad/{TASK}/plate_solve.py, study {s['key']} ({s['n_nodes']:,} nodes; {s['peak_vm_MPa']:.1f} MPa, "
+                       f"one density), stations plate_stations.py ({cache}; in-house vs CalculiX {diff:+.3f} %). Before: {old} on the 12-21 plates. " + e["source"])
+        e["accuracy"]["note"] += f" [plate of 12-26 ({TASK}): stations re-built on {s['key']}; the slow-slide frames were not re-run; in-house reference against CalculiX {diff:+.3f} %]"
+        path.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    print(e["fe_key"], cache, s)
+
+
 def shapes():
     got, new, shown = F.rows(), [], {}
     for e, part in F.targets():
         name = part.split("#")[0]
+        if name.endswith("SliderBody_MidPlateV2"):
+            new.append(F.make_row(e, part, mesh_set=SET, note="solved on the plate of this set (PLATE-CAD, saved 12-26)"))
+            continue
         if name in ("Tensioner", "CableKnob", "RearLimbHolder"):
             new.append(F.make_row(e, part, mesh_set=SET, note={"Tensioner": "solved on docs/cad/MOUNT-TAKEUP/Tensioner_hole.step, the saved part's shape (29050.1 mm3)",
                                                                "CableKnob": "the knob of the same solve, D15.0 groove floor, on the saved part to 0.3 mm at the hand-broken rims",

@@ -81,7 +81,7 @@
    "part": "Tensioner#1",
    "sym_y": -0.05,
    "body": 0,
-   "fe_key": "698f5ea02a9ee153",
+   "fe_key": "b12c8f388bf247e6",
    "load_case": "shot_190gr_1416N_m8",
    "case_group": "shot_peak",
    "allowable_MPa": 338.0,
@@ -157,6 +157,26 @@
      ],
      "radius_mm": 12.0,
      "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "edge of the held face, +y side",
+     "at_B": [
+      -229.6,
+      10.5,
+      23.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
+    },
+    {
+     "where": "edge of the held face, -y side",
+     "at_B": [
+      -229.6,
+      -10.6,
+      23.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
     }
    ],
    "display_mesh": false,
@@ -213,7 +233,7 @@
    "part": "Tensioner#1",
    "sym_y": -0.05,
    "body": 0,
-   "fe_key": "cc52ced4b15a9562",
+   "fe_key": "60f96f9ff097398c",
    "load_case": "latched_580N_m8",
    "case_group": "latched",
    "allowable_MPa": 338.0,
@@ -289,6 +309,26 @@
      ],
      "radius_mm": 12.0,
      "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "edge of the held face, +y side",
+     "at_B": [
+      -229.6,
+      10.5,
+      23.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
+    },
+    {
+     "where": "edge of the held face, -y side",
+     "at_B": [
+      -229.6,
+      -10.6,
+      23.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
     }
    ],
    "display_mesh": false,
@@ -345,13 +385,13 @@
    "part": "Tensioner#1",
    "sym_y": -0.05,
    "body": 0,
-   "fe_key": "6cc4f69ae297d143",
+   "fe_key": "881b26b0b4bd6455",
    "load_case": "dry_fire_5050N_m8",
    "case_group": "dry_fire",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
    "load": "cable 5050 N, direction [0.753, 0.658], one dry fire (rule 28); solved on the arm alone",
-   "source": "the arm alone, linear, on his part of 12-26, docs/cad/CAD-RESYNC-MOUNT/mount_solve.py dry; one density. Pocket corner 345 MPa here, 357 in the contact solve and 390 on a finer mesh, which is the one judged (u 0.85)",
+   "source": "the arm alone, linear, on his part of 12-26, docs/cad/CAD-RESYNC-MOUNT/mount_solve.py dry; one density. Pocket corner 347 MPa here, 357 in the contact solve and 390 on a finer mesh, which is the one judged (u 0.85)",
    "scaling": {
     "mode": "linear",
     "channel": "Ts_N",
@@ -421,6 +461,26 @@
      ],
      "radius_mm": 12.0,
      "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "edge of the held face, +y side",
+     "at_B": [
+      -229.6,
+      10.5,
+      23.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
+    },
+    {
+     "where": "edge of the held face, -y side",
+     "at_B": [
+      -229.6,
+      -10.6,
+      23.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
     }
    ],
    "display_mesh": false,

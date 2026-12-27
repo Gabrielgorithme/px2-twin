@@ -176,8 +176,8 @@ def test_stress_pictures_say_what_they_leave_out():
         else:
             assert "judged" not in f, f["id"]
     assert {f["id"] for f in fs if "judged" in f and f["allowable_MPa"] == 338.0} == {"Tensioner/shot_190gr_1416N_m8", "Tensioner/latched_580N_m8"}
-    lip = next(f for f in fs if f["part"].startswith("CableKnob"))["judged"]["note"]
-    assert "u 0.78" in lip and "u 1.33" in lip  # CAD-RESYNC-LAST: today's lip at cable 1520 / 5050 N; 0.78 / 1.03 before (old lip, 1376 / 3585 N)
+    knob = next(f for f in fs if f["part"].startswith("CableKnob"))["judged"]["note"]
+    assert "u 0.56" in knob and "u 0.65" in knob  # CAD-RESYNC-MOUNT: the new knob at cable 1520 / 5050 N; 0.78 / 1.33 with the old knob's lip
 
 
 # ---------------------------------------------------------------------------------------------- the page
