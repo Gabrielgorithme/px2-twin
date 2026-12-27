@@ -2815,7 +2815,7 @@
    "mode": "auto",
    "needs_sw": "read",
    "deps": [
-    "GUIDE-PAD",
+    "PAD-TURN", "GUIDE-PAD",
     "DRYFIRE-PARTS-CAD",
     "CAD-RESYNC-LAST",
     "EFFORT-EYE-AXLE",
@@ -2826,6 +2826,7 @@
    ],
    "dep_reason": {
     "GUIDE-PAD": "it saves the carriage again; one read-in after it",
+    "PAD-TURN": "a read-in with the pads turned would move the twin's rear stop 2 mm",
     "PLATE-CAD": "one read-in for all these edits",
     "GUIDE-LUG": "the same guide, one read-in after it",
     "HOLDER-PINHOLE": "the holders again, one read-in after it", "HOLDER-CAD": "one read-in for both edits", "MOUNT-TAKEUP": "it saves the mount again; one read-in after it",
@@ -3074,6 +3075,28 @@
    "spec": "run2/specs/GUIDE-PAD.md",
    "acceptance": [
     "No overlap of the plastic pads with the bolt guide in the whole travel, at least 0.30 mm of room, saved in his CAD, and the run's room check covers the pads."
+   ],
+   "est_h": 1,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "PAD-TURN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "GUIDE-PAD"
+   ],
+   "dep_reason": {
+    "GUIDE-PAD": "its finding and its pad check"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_drift.py",
+   "title": "The four rear-pin pads the right way round, and staying so",
+   "spec": "run2/specs/PAD-TURN.md",
+   "acceptance": [
+    "All four pads the right way round after a rebuild, reopening and a full carriage travel, and a check that reports a new flip."
    ],
    "est_h": 1,
    "mem_class": "medium",
