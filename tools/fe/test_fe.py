@@ -1065,3 +1065,21 @@ def test_straighten_bad_unfolds_only_the_folded_element():
     q = straighten_bad(n, t)
     assert min_jacobian(q[t]).min() > 0.1
     assert np.allclose(q[t[0, 4]], [0.5, 0, 0]) and np.allclose(q[t[1]], n[t[1]])
+
+
+def test_fix_nodes_keeps_a_mirror_plane_off_the_edge_of_a_bore(tmp_path):
+    """A node held by a bore's cylindrical axes must not also be held by the plane's "y": that is the bore's tangent and clamps the turn (HANDLE-GRIP 12-27)."""
+    from tools.fe import case as fe_case, mesh as fe_mesh
+
+    bore, flat, ax = fe.cyl([0, 0, 0], [0, 0, 1], 5.0, tol=0.02), fe.plane("z", 0), [[0, 0, 0], [0, 0, 1]]
+    c = fe_case.normalise(dict(name="edge", geometry={"py": "tools.fe.cases:lame_geo"}, material="steel", h=1.5, converge=False,
+                               fix=[fe.fix(bore, "x", cyl=ax), fe.fix(fe.nodes(flat, out=[bore]), "z"), fe.fix(fe.nodes(flat, bore), "z", cyl=ax)], loads=[fe.pressure(fe.cyl([0, 0, 0], [0, 0, 1], 10.0, tol=0.02), 1.0)]))
+    m, _ = fe_mesh.build_mesh(c, c["h"], [])
+    b, rest, edge = (set(fe_mesh.fix_nodes_or_fail(m, q["on"], "fix").tolist()) for q in c["fix"])
+    assert edge and edge < b and not (rest & b)
+    assert rest | edge == set(fe_mesh.fix_nodes_or_fail(m, flat, "fix").tolist())
+    r = np.hypot(*m.nodes[sorted(edge)][:, :2].T)
+    assert np.allclose(r, 5.0, atol=0.02) and np.allclose(m.nodes[sorted(edge)][:, 2], 0)
+    ccx.write_inp(tmp_path / "edge.inp", m, c)
+    with pytest.raises(fe.FEError, match="no node is in all"):
+        fe_mesh.fix_nodes_or_fail(m, fe.nodes(flat, fe.plane("z", 1.0)), "fix")

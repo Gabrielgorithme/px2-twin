@@ -203,11 +203,26 @@ def arm_case(z):
     return c | {"fix": c["fix"] + [fe.stabilize(v3(Q.END, 7.0), "x", body=0)]}
 
 
+def tongue_case(z):
+    """down, real contact. The short link turns free on pin A0: option 6 held its mirror plane in y up to the bore's edge, where y is the bore's tangent, and that
+    clamped the link (5230 N mm, 754 N on the lip instead of 863). --fine: the lip and the bar's four corners finer, the rest as it was"""
+    c = scaled(F.down_case("gripa_tongue_down", DEG["tongue"], 0.6), 1.0)
+    pin, mid = c["fix"][1], c["fix"][3]
+    assert pin["on"]["body"] == mid["on"]["body"] == 2 and "cyl" in pin and "plane" in mid["on"]
+    bore, flat = pin["on"], mid["on"]
+    mid["on"] = fe.nodes(flat, out=[bore])
+    c["fix"].append(fe.fix(fe.nodes(flat, bore), "z", cyl=pin["cyl"]))
+    if z < 1:
+        c["refine"] = [r | {"h": z * r["h"]} if i < 6 else r | {"h": 1.6 * r["h"]} if r["at"][2] < -60 else r for i, r in enumerate(c["refine"])]
+        c["h"] *= 1.15
+    return c
+
+
 CASES = {"grip_today": lambda z: today_case(z), "grip_left": lambda z: on("left", grip_case, "left", z), "grip_right": lambda z: on("right", grip_case, "right", z),
          **{b: lambda z, b=b: bow(b, z) for b in BOWS}, "half_left": lambda z: m6_case("left", z), "half_right": lambda z: m6_case("right", z), "middle_m6": lambda z: m6_case("middle", z),
          "side_down": lambda z: side(on("left", F.side_case, "gripa_side_down", False, z), z), "side_folded": lambda z: side(on("left", F.side_case, "gripa_side_folded", True, z), z),
          "side_down_right": lambda z: side(on("right", F.side_case, "gripa_side_down_right", False, z), z),
-         "tongue_down": lambda z: scaled(F.down_case("gripa_tongue_down", DEG["tongue"], 0.6 * z), z), "lock_folded": lock_case, "arm_folded": lambda z: light(arm_case(z), z),
+         "tongue_down": tongue_case, "lock_folded": lock_case, "arm_folded": lambda z: light(arm_case(z), z),
          "body_down": lambda z: body_down(z)}
 PART = {"grip": ("bone",), "half": ("body half",), "middle": ("body middle",), "tongue": F.PART["tongue"], "lock": F.PART["lock"], "arm": F.PART["arm"], "side": F.PART["side"], "body": F.PART["body"], "bow": F.PART["bow"]}
 

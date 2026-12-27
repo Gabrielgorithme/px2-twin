@@ -1,0 +1,239 @@
+{
+ "tongue_down": {
+  "statics": {
+   "case": "knock down 200",
+   "hook_N_per_half": 863.2,
+   "A0_N_x_z": [
+    265.9,
+    431.5
+   ],
+   "B0_N_x_z": [
+    -215.9,
+    329.9
+   ]
+  },
+  "hook_N_per_half": 753.7,
+  "press_middle_x_z": [
+   -304.2,
+   -30.94
+  ],
+  "statics_put_it_at_x_z": [
+   -304.03,
+   -31.11
+  ],
+  "short_link_at_A0": {
+   "N_x_z": [
+    -40.5,
+    -558.6
+   ],
+   "moment_about_it_Nmm": 5230.5
+  },
+  "short_link_at_A": {
+   "N_x_z": [
+    40.5,
+    558.6
+   ],
+   "moment_about_it_Nmm": -5.4
+  },
+  "long_link_at_B0": {
+   "N_x_z": [
+    72.1,
+    -108.5
+   ],
+   "moment_about_it_Nmm": -0.0
+  },
+  "springs_on_the_key": {
+   "N_x_z": [
+    -0.0,
+    0.1
+   ],
+   "moment_about_it_Nmm": -0.1
+  },
+  "largest_leftover_on_free_nodes_N": 0.0343
+ },
+ "supports_that_share_nodes_with_other_axes": {
+  "bow_folded_turn": {
+   "FIX0 / FIX3": {
+    "nodes": 5,
+    "axes": [
+     "global",
+     "global"
+    ],
+    "dofs": [
+     [
+      2
+     ],
+     [
+      1
+     ]
+    ]
+   }
+  },
+  "bow_folded_back": {
+   "FIX0 / FIX3": {
+    "nodes": 5,
+    "axes": [
+     "global",
+     "global"
+    ],
+    "dofs": [
+     [
+      2
+     ],
+     [
+      1
+     ]
+    ]
+   }
+  },
+  "bow_down": {
+   "FIX0 / FIX3": {
+    "nodes": 5,
+    "axes": [
+     "global",
+     "global"
+    ],
+    "dofs": [
+     [
+      2
+     ],
+     [
+      1
+     ]
+    ]
+   }
+  },
+  "bow_down_back": {
+   "FIX0 / FIX3": {
+    "nodes": 5,
+    "axes": [
+     "global",
+     "global"
+    ],
+    "dofs": [
+     [
+      2
+     ],
+     [
+      1
+     ]
+    ]
+   }
+  },
+  "body_down": {},
+  "half_left": {},
+  "half_right": {},
+  "middle_m6": {},
+  "grip_left": {},
+  "body_down_fine": {},
+  "grip_right": {},
+  "side_down": {},
+  "side_folded": {},
+  "side_down_right": {},
+  "tongue_down": {
+   "FIX1 / FIX3": {
+    "nodes": 20,
+    "axes": [
+     [
+      ", TYPE=C",
+      "-334.2,0,-14.3,-334.2,1,-14.3"
+     ],
+     "global"
+    ],
+    "dofs": [
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ]
+   },
+   "FIX6 / FIX7": {
+    "nodes": 18,
+    "axes": [
+     "global",
+     "global"
+    ],
+    "dofs": [
+     [
+      2
+     ],
+     [
+      1
+     ]
+    ]
+   }
+  },
+  "arm_folded": {
+   "FIX3 / FIX4": {
+    "nodes": 16,
+    "axes": [
+     "global",
+     "global"
+    ],
+    "dofs": [
+     [
+      2
+     ],
+     [
+      1
+     ]
+    ]
+   }
+  },
+  "lock_folded_free_to_turn": {
+   "FIX3 / FIX4": {
+    "nodes": 14,
+    "axes": [
+     "global",
+     "global"
+    ],
+    "dofs": [
+     [
+      2
+     ],
+     [
+      1
+     ]
+    ]
+   }
+  },
+  "lock_folded_free_to_turn_sharp_key_foot": {
+   "FIX3 / FIX4": {
+    "nodes": 14,
+    "axes": [
+     "global",
+     "global"
+    ],
+    "dofs": [
+     [
+      2
+     ],
+     [
+      1
+     ]
+    ]
+   }
+  },
+  "lock_folded": {},
+  "lock_folded_fine": {},
+  "lock_folded_free_to_turn_before_the_R0.75": {
+   "FIX3 / FIX4": {
+    "nodes": 18,
+    "axes": [
+     "global",
+     "global"
+    ],
+    "dofs": [
+     [
+      2
+     ],
+     [
+      1
+     ]
+    ]
+   }
+  }
+ }
+}

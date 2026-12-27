@@ -372,6 +372,15 @@ def fix_nodes_or_fail(mesh: Mesh, sel, what: str) -> np.ndarray:
         if not sel:
             raise FEError(f"{what}: empty selector list")
         return np.unique(np.concatenate([fix_nodes_or_fail(mesh, s, what) for s in sel])).astype(np.int64)
+    if isinstance(sel, dict) and "nodes_in" in sel:
+        ids = fix_nodes_or_fail(mesh, sel["nodes_in"][0], what)
+        for s in sel["nodes_in"][1:]:
+            ids = np.intersect1d(ids, fix_nodes_or_fail(mesh, s, what))
+        for s in sel.get("nodes_out", []):
+            ids = np.setdiff1d(ids, fix_nodes_or_fail(mesh, s, what))
+        if len(ids) == 0:
+            raise FEError(f"{what}: no node is in all of nodes_in and in none of nodes_out")
+        return ids.astype(np.int64)
     if isinstance(sel, dict) and "point" in sel:
         bf_ok = np.ones(len(mesh.bfaces), bool)
         if "body" in sel:

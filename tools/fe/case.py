@@ -82,6 +82,13 @@ def point(pt, **kw) -> dict:
 # tol=<mm> (default 1e-3), centroid=True (a face is in when its centre is: for a patch smaller than the elements).
 
 
+def nodes(*inside, out=()) -> dict:
+    """For fe.fix only: the nodes that lie in every one of the face sets `inside` and in none of `out`. A bore held with cyl= meets a mirror
+    plane on an edge, and a node there has one set of axes only: "y" of the plane would act along the bore's tangent and clamp the turn. Hold
+    the plane with out=[bore], and nodes(plane, bore) along the bore's own axis: fix(nodes(plane, bore), "z", cyl=...)."""
+    return {"nodes_in": list(inside)} | ({"nodes_out": list(out)} if out else {})
+
+
 def fix(on, dofs: str = "xyz", value: float = 0.0, cyl=None, stabilizer: bool | None = None,
         label: str | None = None, rect=None) -> dict:
     """Hold the faces (or single fe.point node): dofs "xyz" (clamp), or one or two letters (a symmetry plane, a sliding
