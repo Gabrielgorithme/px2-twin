@@ -22,7 +22,7 @@ The key and the bow piece are HANDLE-EASY-MILL's, the two grip halves with their
 3. The operation plan, set-up by set-up, as in HANDLE-EASY-MILL step 5 (how held, zero, order, cutter and reach, what is true to what, risky moments, how he measures before unclamping). Check each set-up on the solid by computation: every face reached by its cutter, no holder or spindle in the part or the vice.
 4. Time at the machine: volume removed and finishing area at his rates, plus clamping and zeroing for each set-up; label `assumed` or `simulated`. Old plan (DESIGN.md part 5) against new.
 5. Shape changes the plan asks for: hidden ones freely; solve again where they touch a loaded spot (u 0.85, two densities from 0.6), fold and gaps again. Never worse in strength, play, fit or look. Give each change as a CAD dimension or a short sketch.
-6. Group them: which parts share a plate thickness, a clamping, a fixture.
+6. Which parts share a fixture or a stock thickness, in a line or two (no plate nesting, Gabriel 12-27).
 7. One picture: each set-up as a small sketch, no codes.
 
 ## Done when

@@ -17,7 +17,7 @@ Gabriel, 12-27: "Making those parts in a clever way that requires less setups wi
 ## Steps
 1. Attack the plans first, as a machinist who has to stand there: for each set-up, what goes wrong (it slips, it sings, the zero is lost, the cutter doesn't reach, the part moves when the last web goes)? Fix or drop.
 2. The two plans for the grip halves: take the better one, or the best of both. Say why in three lines.
-3. Everything together: blanks cut from the fewest plates, fixtures shared, order of work, parts that can be fitted to each other as he goes, a cheap test cut before the risky ones.
+3. Everything together: a blank size per part (no plate nesting, Gabriel 12-27), fixtures shared, order of work, parts that can be fitted to each other as he goes, a cheap test cut before the risky ones.
 4. A cutting simulation of every set-up of the final plan on the solid (height map or voxels, 0.2 mm or finer, cutter with its real reach and holder): what is left standing, what is gouged. Nothing gouged; what is left standing is named.
 5. Old against new for the whole handle: set-ups, clampings, cutters, hours (`assumed` or `simulated`), strength.
 6. The final list of shape changes, part by part, ready for HANDLE-EASY-CAD to draw, with their solids and the solves that cover them. The fold run once with all of them.
