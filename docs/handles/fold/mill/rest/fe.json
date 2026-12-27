@@ -284,7 +284,8 @@
     ]
    }
   },
-  "warnings": []
+  "warnings": [],
+  "not_to_be_used": "solved without the R2 hand edge; stresses about 12 % too low"
  },
  "long link, holes drawn": {
   "key": "cde3060fbb1ce62a",
@@ -333,7 +334,8 @@
     ]
    }
   },
-  "warnings": []
+  "warnings": [],
+  "not_to_be_used": "solved without the R2 hand edge; stresses about 12 % too low"
  },
  "long link, holes side135": {
   "key": "f21e5822066d247b",
@@ -382,7 +384,8 @@
     ]
    }
   },
-  "warnings": []
+  "warnings": [],
+  "not_to_be_used": "solved without the R2 hand edge; stresses about 12 % too low"
  },
  "long link, holes side45": {
   "key": "600207fb94622af3",
@@ -431,7 +434,8 @@
     ]
    }
   },
-  "warnings": []
+  "warnings": [],
+  "not_to_be_used": "solved without the R2 hand edge; stresses about 12 % too low"
  },
  "short link, holes side135": {
   "key": "ca563514200b4a61",
@@ -859,7 +863,8 @@
     ]
    }
   },
-  "warnings": []
+  "warnings": [],
+  "not_to_be_used": "solved without the R2 hand edge; stresses about 12 % too low"
  },
  "short link, holes side45": {
   "key": "2c374cca8d0a028b",
@@ -1055,7 +1060,8 @@
     ]
    }
   },
-  "warnings": []
+  "warnings": [],
+  "not_to_be_used": "solved without the R2 hand edge; stresses about 12 % too low"
  },
  "short link, holes side160, raised toe": {
   "key": "fdc9e0bb4065df3a",
@@ -1153,7 +1159,8 @@
     ]
    }
   },
-  "warnings": []
+  "warnings": [],
+  "not_to_be_used": "solved without the R2 hand edge; stresses about 12 % too low"
  },
  "short link, holes side148, raised toe": {
   "key": "9151840926630464",
@@ -1251,7 +1258,8 @@
     ]
    }
   },
-  "warnings": []
+  "warnings": [],
+  "not_to_be_used": "solved without the R2 hand edge; stresses about 12 % too low"
  },
  "short link, holes side155 push, raised toe": {
   "key": "0095d070fdc60b58",
@@ -1349,7 +1357,8 @@
     ]
    }
   },
-  "warnings": []
+  "warnings": [],
+  "not_to_be_used": "solved without the R2 hand edge; stresses about 12 % too low"
  },
  "short link, holes side150, raised toe": {
   "key": "16fd95808360b4ca",
@@ -1447,7 +1456,8 @@
     ]
    }
   },
-  "warnings": []
+  "warnings": [],
+  "not_to_be_used": "solved without the R2 hand edge; stresses about 12 % too low"
  },
  "short link, holes side150 push, raised toe": {
   "key": "20dbbb321b3309b1",
@@ -1545,7 +1555,8 @@
     ]
    }
   },
-  "warnings": []
+  "warnings": [],
+  "not_to_be_used": "solved without the R2 hand edge; stresses about 12 % too low"
  },
  "short link, holes side150, raised toe fine": {
   "key": "e0eb246b30553605",
@@ -1860,6 +1871,487 @@
       -352.1,
       13.4,
       -3.5
+     ]
+    ]
+   }
+  },
+  "warnings": [],
+  "not_to_be_used": "solved without the R2 hand edge; stresses about 12 % too low"
+ },
+ "long link, holes side30, raised toe, both edges": {
+  "key": "07bf966e49d770bb",
+  "nodes": 105309,
+  "pull_N": 1950.0,
+  "peaks": {
+   "link": {
+    "u_knock": 0.776,
+    "MPa_at_x_y_z": [
+     [
+      357,
+      -352.3,
+      13.4,
+      -3.3
+     ],
+     [
+      354,
+      -349.9,
+      13.4,
+      -5.0
+     ],
+     [
+      323,
+      -349.9,
+      10.4,
+      -5.0
+     ],
+     [
+      295,
+      -352.5,
+      10.4,
+      -3.2
+     ],
+     [
+      202,
+      -350.1,
+      14.4,
+      -7.4
+     ],
+     [
+      199,
+      -343.2,
+      13.7,
+      -3.8
+     ]
+    ]
+   }
+  },
+  "warnings": []
+ },
+ "long link, holes side30in30, raised toe, both edges": {
+  "key": "79c970bd5c7703b6",
+  "nodes": 104087,
+  "pull_N": 1950.0,
+  "peaks": {
+   "link": {
+    "u_knock": 0.818,
+    "MPa_at_x_y_z": [
+     [
+      376,
+      -349.8,
+      10.1,
+      -4.8
+     ],
+     [
+      332,
+      -352.4,
+      10.1,
+      -3.3
+     ],
+     [
+      321,
+      -349.9,
+      13.1,
+      -5.0
+     ],
+     [
+      314,
+      -352.2,
+      13.1,
+      -3.2
+     ],
+     [
+      212,
+      -350.1,
+      14.4,
+      -7.3
+     ],
+     [
+      199,
+      -343.2,
+      13.2,
+      -3.9
+     ]
+    ]
+   }
+  },
+  "warnings": []
+ },
+ "long link, holes side33, raised toe, both edges": {
+  "key": "20eacd091094b636",
+  "nodes": 105243,
+  "pull_N": 1950.0,
+  "peaks": {
+   "link": {
+    "u_knock": 0.824,
+    "MPa_at_x_y_z": [
+     [
+      379,
+      -350.0,
+      13.4,
+      -5.2
+     ],
+     [
+      345,
+      -352.4,
+      13.4,
+      -3.5
+     ],
+     [
+      339,
+      -349.9,
+      10.4,
+      -5.0
+     ],
+     [
+      281,
+      -352.3,
+      10.4,
+      -3.6
+     ],
+     [
+      206,
+      -350.1,
+      9.4,
+      -7.4
+     ],
+     [
+      206,
+      -350.1,
+      14.2,
+      -7.5
+     ]
+    ]
+   }
+  },
+  "warnings": []
+ },
+ "long link, holes side27, raised toe, both edges": {
+  "key": "00ecc4531f92cc1e",
+  "nodes": 105727,
+  "pull_N": 1950.0,
+  "peaks": {
+   "link": {
+    "u_knock": 0.808,
+    "MPa_at_x_y_z": [
+     [
+      372,
+      -352.2,
+      13.4,
+      -3.0
+     ],
+     [
+      337,
+      -349.8,
+      13.4,
+      -4.8
+     ],
+     [
+      301,
+      -352.0,
+      10.4,
+      -3.1
+     ],
+     [
+      299,
+      -349.8,
+      10.4,
+      -4.8
+     ],
+     [
+      202,
+      -350.1,
+      14.4,
+      -7.2
+     ],
+     [
+      197,
+      -343.1,
+      13.5,
+      -4.0
+     ]
+    ]
+   }
+  },
+  "warnings": []
+ },
+ "long link, holes drawn, raised toe, both edges": {
+  "key": "ada5ee3d8a269256",
+  "nodes": 103719,
+  "pull_N": 1950.0,
+  "peaks": {
+   "link": {
+    "u_knock": 1.13,
+    "MPa_at_x_y_z": [
+     [
+      520,
+      -325.0,
+      13.4,
+      -31.6
+     ],
+     [
+      498,
+      -325.0,
+      10.4,
+      -31.5
+     ],
+     [
+      416,
+      -350.0,
+      13.4,
+      -0.8
+     ],
+     [
+      341,
+      -350.0,
+      10.4,
+      -0.6
+     ],
+     [
+      238,
+      -348.5,
+      13.4,
+      -2.8
+     ],
+     [
+      214,
+      -348.7,
+      10.4,
+      -2.7
+     ]
+    ]
+   }
+  },
+  "warnings": []
+ },
+ "long link, holes side30, raised toe, both edges fine": {
+  "key": "da35099799e5a384",
+  "nodes": 171467,
+  "pull_N": 1950.0,
+  "peaks": {
+   "link": {
+    "u_knock": 0.781,
+    "MPa_at_x_y_z": [
+     [
+      359,
+      -352.2,
+      13.4,
+      -3.3
+     ],
+     [
+      357,
+      -349.9,
+      13.4,
+      -4.9
+     ],
+     [
+      321,
+      -349.9,
+      10.4,
+      -4.9
+     ],
+     [
+      294,
+      -352.2,
+      10.4,
+      -3.3
+     ]
+    ]
+   }
+  },
+  "warnings": []
+ },
+ "long link, holes side30 push, raised toe, both edges": {
+  "key": "4ee5edf4eca5b914",
+  "nodes": 105610,
+  "push_N": 2016.0,
+  "peaks": {
+   "link": {
+    "u_knock": 0.457,
+    "MPa_at_x_y_z": [
+     [
+      210,
+      -331.9,
+      13.4,
+      -31.8
+     ],
+     [
+      208,
+      -331.9,
+      10.4,
+      -31.8
+     ],
+     [
+      124,
+      -330.2,
+      14.4,
+      -30.1
+     ],
+     [
+      124,
+      -330.2,
+      9.4,
+      -30.1
+     ],
+     [
+      111,
+      -343.0,
+      13.3,
+      -26.8
+     ],
+     [
+      103,
+      -344.0,
+      12.7,
+      -9.8
+     ]
+    ]
+   }
+  },
+  "warnings": []
+ },
+ "long link, holes side30in60, raised toe, both edges": {
+  "key": "3b9f7e8974d968cf",
+  "nodes": 104015,
+  "pull_N": 1950.0,
+  "peaks": {
+   "link": {
+    "u_knock": 1.123,
+    "MPa_at_x_y_z": [
+     [
+      517,
+      -349.8,
+      9.8,
+      -4.8
+     ],
+     [
+      464,
+      -352.5,
+      9.8,
+      -3.2
+     ],
+     [
+      315,
+      -349.9,
+      12.8,
+      -5.0
+     ],
+     [
+      301,
+      -352.1,
+      12.8,
+      -3.4
+     ],
+     [
+      217,
+      -350.2,
+      14.4,
+      -7.0
+     ],
+     [
+      199,
+      -343.3,
+      12.9,
+      -3.7
+     ]
+    ]
+   }
+  },
+  "warnings": [
+   "stabilizer reaction leakage on FIX0 (321_p1) (1 nodes): carries 112.66 N (2.9% > 2% of 3900.0 N load, vector (-0.01015, -112.7, -0.006642) N) \u2014 primary load path is shorted to ground"
+  ]
+ },
+ "long link, holes side36, raised toe, both edges": {
+  "key": "b28534c79734afd9",
+  "nodes": 105675,
+  "pull_N": 1950.0,
+  "peaks": {
+   "link": {
+    "u_knock": 0.864,
+    "MPa_at_x_y_z": [
+     [
+      397,
+      -350.0,
+      13.4,
+      -5.4
+     ],
+     [
+      363,
+      -350.0,
+      10.4,
+      -5.4
+     ],
+     [
+      332,
+      -352.6,
+      13.4,
+      -3.8
+     ],
+     [
+      275,
+      -352.2,
+      10.4,
+      -4.1
+     ],
+     [
+      215,
+      -350.0,
+      14.4,
+      -7.7
+     ],
+     [
+      204,
+      -350.0,
+      9.4,
+      -7.7
+     ]
+    ]
+   }
+  },
+  "warnings": []
+ },
+ "long link, holes side32in-10, raised toe, both edges": {
+  "key": "2ea1a055100b2580",
+  "nodes": 105671,
+  "pull_N": 1950.0,
+  "peaks": {
+   "link": {
+    "u_knock": 0.842,
+    "MPa_at_x_y_z": [
+     [
+      387,
+      -349.9,
+      13.5,
+      -5.1
+     ],
+     [
+      371,
+      -352.3,
+      13.5,
+      -3.6
+     ],
+     [
+      321,
+      -349.9,
+      10.5,
+      -5.1
+     ],
+     [
+      276,
+      -352.3,
+      10.5,
+      -3.5
+     ],
+     [
+      202,
+      -350.1,
+      14.4,
+      -7.6
+     ],
+     [
+      199,
+      -350.1,
+      9.4,
+      -7.5
      ]
     ]
    }

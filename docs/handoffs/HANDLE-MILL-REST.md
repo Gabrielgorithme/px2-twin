@@ -1,22 +1,26 @@
-# HANDLE-MILL-REST: 15 clampings instead of 28, four drawing faults repaired, links and tongue at u 0.70 or less
+# HANDLE-MILL-REST: 15 clampings instead of 28, five drawing faults repaired, links and tongue at u 0.78 or less
 
-## Result (session 2, 2026-12-27)
+## Result (session 3, 2026-12-27, after the audit)
 Status: ready.
 Design: `docs/handles/fold/mill/rest/DESIGN.md` (features and reasons, changes as CAD dimensions, set-ups, old against new), picture `setups.png`. The CAD is untouched.
-- **Faults in the drawn parts, repaired by shape:** the bow piece's M6 holes cut into the riser's M4 holes; the short link's upper set screw can't be reached; the long link with its set-screw holes is over the limit in the knock (495 MPa, u 1.08); the long links have almost no stop on their pins.
-- **A mistake of session 1, corrected:** its link solves used the forces of the lower handle (option 6), 13 to 18 % too small. With the right ones its 45 degree screw holes were at u 0.91 and 0.92. At **30 degrees**: long link 319 MPa (u 0.69), short link 289 (u 0.63), still one clamping each.
+- **Faults in the drawn parts, repaired by shape:** the bow piece's M6 holes cut into the riser's M4 holes; the short link's upper set screw can't be reached; the long link with its set-screw holes is over the limit in the knock (520 MPa, u 1.13); the long links have almost no stop on their pins; two of the middle's riser holes cut into a cross M4 hole.
+- **Corrected after the audit:** the long link was solved without its R2 hand edge. With it, at **30 degrees**: long link 359 MPa (u 0.78, was given as 0.69), short link 289 (u 0.63, unchanged). 30 is still the best angle, now for a reason that holds.
+- **Corrected after the audit:** the middle's four riser holes go from right through to 12 deep, a listed change (2b).
 - **Tongue's hollow corner R2.1 stays**, with the key's R2.4 and its rounder top: tongue 354 -> 286 MPa (u 0.62), key 319 (0.69), grip half 307 (0.67).
 - **Clampings 28 -> 15, tilted 10 -> 3**; hands at the machine about 12 -> 7 h (assumed).
 - **From the bench walk:** the handle can be opened again (middle wood on one half, pin B without compound, pins 8 x 30 with a pulling thread), second set screws, two pin fits, a 1.5 mm key gets at every set screw with the handle down.
-The auditor should check first: `pull.py` against `cross.py`'s forces, the opening steps in DESIGN.md section 2, `m6.py`.
+The auditor should check first: `cross.py --volume`, the rows "both edges" in `fe.json`, change 2b.
 
 ## Numbers
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
-| Long link, knock folded, pull 1950 N: as drawn / new | 495 / 319 MPa | 460; u 0.85 | **1.08** / 0.69 | simulated; drawn one density, scaled from 1700 N; new two (317, 319) | `fe.json` |
+| Long link, knock folded, pull 1950 N: as drawn / new | 520 / 359 MPa | 460; u 0.85 | **1.13** / 0.78 | simulated; drawn one density, new two (357, 359) | `fe.json`, rows "both edges" |
+| Same at 25 / 27 / 33 / 36 degrees; hole 0.3 / 0.6 inward | 372 / 372 / 379 / 397; 376 / 517 MPa | same | 0.81 / 0.81 / 0.82 / 0.86; 0.82 / 1.12 | simulated, one density | `fe.json`; 25: the auditor's f13d4beca8f0cd5a |
+| Worst allowed set-up error: 32 degrees and 0.1 mm outward | 387 MPa | same | 0.84 | simulated, one density | `fe.json` |
+| Long link's volume with the drawn holes, solve / CAD | 3372 / 3372 mm3 | equal | | simulated | `cross.py --volume` |
 | Short link, pull 3670 N: as drawn / new | 388 / 289 MPa | same | 0.84 / 0.63 | same; new two (289, 289) | `fe.json` |
-| Both pushed the other way, 2016 / 3568 N, new | 205 / 209 MPa | same | 0.45 | simulated, one density | `fe.json` |
-| Links in cocking, 25 000 times, 735 / 1473 N | 119 / 86 MPa | 338 | 0.35 / 0.26 | scaled from the above | DESIGN.md section 5 |
+| Both pushed the other way, 2016 / 3568 N, new | 210 / 209 MPa | same | 0.46 / 0.45 | simulated, one density | `fe.json` |
+| Links in cocking, 25 000 times, 735 / 1473 N | 135 / 86 MPa | 338 | 0.40 / 0.26 | scaled from the above | DESIGN.md section 5 |
 | Tongue, knock down: drawn / new | 354 / 284, 286 MPa | 460; u 0.85 | 0.77 / 0.62 | simulated, new two densities | `fe.json`, HANDLE-EASY-MILL's |
 | Key / grip half, same solve | 326, 319 / 312, 307 MPa | same | 0.69 / 0.67 | same | same |
 | M6 hole to the riser's M4 hole, drawn / 13 deep | -0.8 / 1.75 mm | > 0 | | simulated on CAD triangles / hand calc. | `m6.py` |
@@ -27,7 +31,8 @@ The auditor should check first: `pull.py` against `cross.py`'s forces, the openi
 All knock values rest on the assumed 400 N at the toe. The set screw's thread notch is in no solve.
 
 ## Decisions
-- 12-27 Decided: screw holes 30 degrees off the link's line; alternatives 45 (u 0.91), 20 to 25 (285 to 293 MPa, but too deep for a normal tap); why: strength in one clamping.
+- 12-27 Decided: screw holes 30 degrees off the link's line; in the middle of the thickness; alternatives for the long link 20 to 27, 33 and 36 (all worse), 0.3 and 0.6 inward (worse); why: lowest stress, one clamping. Set within 2 degrees and 0.1 mm.
+- 12-27 Decided: middle's riser M4 12 deep instead of through (change 2b); why: same drill height as the halves, clear of the cross M4, the M4x18 still has its 9 mm of thread.
 - 12-27 Decided: tongue R2.1 with key R2.4 / R60; fallback R1.6 / 1.9 not solved, not needed.
 - 12-27 Decided: long pins 8 x 30 with M5 thread, 8 x 32 if the bought chamfer is longer than 1.6; ends stand 0.6 proud (seen from the side).
 - 12-27 Decided: links reamed H7, bow piece and grip halves 8.02 to 8.03; why: there the pin turns.
