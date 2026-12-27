@@ -5,7 +5,7 @@ Status: done, closed by the coordinator on 2026-12-27. CAD untouched.
 - **Front holder: no.** Not for strength: two drilled M4 are easier than four pockets 2.3 wide and 10 deep, and beside the front-most pocket only 0.7 to 0.8 mm of wall is left.
 - **Clamp and flat top: no.** With one ridge instead of two, a dry fire turns the joint 16 % more (8.2 against 7.1 mrad) and the ridge left carries 5.3 kN instead of 3.1 (hand calculation). All it buys is one flip of the clamp, which stands at u 0.15 today. The thicker clamp that keeps its ridge was not needed.
 - **Rear holder: stays as in the CAD, by decision, not by a result** (see Decisions). Today's part is solved again in the new model; **no case with the shoulder settled**, so there is no number for or against it. Whoever says yes also voids HOLDER-CAD, HOLDER-THREAD and HOLDER-PINHOLE. With the front holes staying, the riser goes to the drill press anyway: what is left to gain is two reamed holes, two glued pins and four threads in aluminium.
-- **RISER-FRONT-HOLE: the fix is needed.** Each front screw carries 203, 399 or 777 N (soft, middle, hardest cushion). With the front-most one not clamping, its neighbour carries 768, 1510 or 2940 N: over the 2690 N of low-end tightening with the hardest cushion.
+- **RISER-FRONT-HOLE: the fix is needed.** Each front screw carries 203, 399 or 777 N at full draw (soft, middle, hardest cushion; shot and dry fire not worked out). With the front-most one not clamping, its neighbour carries 768, 1510 or 2940 N: over the 2690 N of low-end tightening with the hardest cushion.
 Auditor first: `docs/riser_flat/twist.py` (its three stiffnesses are assumed) and `front.py`.
 
 ## Numbers
