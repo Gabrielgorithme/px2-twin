@@ -3176,9 +3176,11 @@
    "mode": "auto",
    "needs_sw": "edit",
    "deps": [
-    "HANDLE-CAD-BODY"
+    "HANDLE-CAD-BODY",
+    "HANDLE-EASY-CAD"
    ],
    "dep_reason": {
+    "HANDLE-EASY-CAD": "the key and the bow piece may change shape first",
     "HANDLE-CAD-BODY": "the parts it puts together"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_drift.py",
@@ -3234,6 +3236,54 @@
     "One converged u for the hole's edge with the CAD's chamfer and the torque's highest clamp, and either 'stays as drawn' or one CAD dimension to change."
    ],
    "est_h": 1,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-EASY-MILL",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [
+    "HANDLE-CAD-PARTS"
+   ],
+   "dep_reason": {
+    "HANDLE-CAD-PARTS": "the parts it simplifies"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The folding handle's key and bow piece made easy to mill",
+   "spec": "run2/specs/HANDLE-EASY-MILL.md",
+   "acceptance": [
+    "Old against new per part: set-ups, cutters, pieces, u; the new shapes solved, folded, and a making plan of half a page each."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-EASY-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 2,
+   "deps": [
+    "HANDLE-EASY-MILL",
+    "HANDLE-CAD-BODY"
+   ],
+   "dep_reason": {
+    "HANDLE-EASY-MILL": "the shapes it draws",
+    "HANDLE-CAD-BODY": "the joint face the bow piece sits on"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "The easier key and bow piece drawn in the CAD",
+   "spec": "run2/specs/HANDLE-EASY-CAD.md",
+   "acceptance": [
+    "Both parts saved with 0 errors, within 0.05 mm of the solved shapes where they fit, and easier to mill than before by flat_mill_check or with the reason."
+   ],
+   "est_h": 2,
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
