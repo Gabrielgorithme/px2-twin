@@ -73,7 +73,7 @@ def make(side):
     inv = np.linalg.inv(np.vstack([IN_FE, [0, 0, 0, 1]]))[:3]
     n = rest(pocket(b.transform(IN_FE), s).transform(inv), s)
     n = max(n.decompose(), key=lambda q: q.volume())
-    m = n.simplify(0.004).to_mesh()                                 # no slivers: the checkers need a clean mesh
+    m = n.simplify(0.01).to_mesh()                                 # no slivers: the checkers need a clean mesh
     q = trimesh.Trimesh(np.round(m.vert_properties[:, :3], 3), m.tri_verts, process=False)      # rounded first, or the STL's own rounding opens it
     q.merge_vertices(digits_vertex=3)
     assert abs(abs(q.volume) - n.volume()) < 5
