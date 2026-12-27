@@ -59,14 +59,14 @@
  },
  "his_bow_least_gaps_mm_at_way": {
   "bone left / SliderBody_MidPlate2#1": [
-   0.5,
-   0
-  ],
-  "bone right / MirrorSliderBody_OutPlateV2#1": [
-   0.5,
+   0.4,
    0
   ],
   "bone right / SliderBody_MidPlate2#2": [
+   0.4,
+   0
+  ],
+  "bone right / MirrorSliderBody_OutPlateV2#1": [
    0.5,
    0
   ],

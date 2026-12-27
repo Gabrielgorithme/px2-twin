@@ -19,6 +19,7 @@ All inside, none of it shows.
 | Part | Change | Why |
 |---|---|---|
 | Bones, outer woods, middle wood | the pocket's front corner is cut past the side plates' sharp corner (R1.5 cutter) | plate and bone touched at the end stop (0.0 mm); now 0.5 |
+| Bones | R0.75 along the floor of the side plates' pocket | sharp, it reached 448 MPa (u 0.97) in the knock at one point: where the pocket's lower wall meets the front end of the second bar's slot |
 | Right bone | hole of the lever pin moved to the pin's new place | it had stayed at the old one: 93 mm3 of pin in solid metal |
 | Bow piece | seat block 8.0 wide instead of 8.4 | it rubbed on both bones, and ended in a feather edge (u 0.64 there, now below 0.45) |
 | Bow piece | R0.5 at the floor of the three M6 head bores | sharp corner, highest stress of the part |
@@ -30,12 +31,13 @@ New meshes of these parts: `mockup/final/` in `handle.json`'s format. Bow body h
 
 | Gap | mm |
 |---|---|
-| Bones, woods, key to the side plates, only at the down stop | 0.5 |
+| Bones to the side plates, only at the down stop | 0.4 (at the round of the pocket's floor), 0.5 elsewhere |
+| Woods, key to the side plates, same place | 0.5 |
 | Long links to the side plates | 0.8 |
 | Folded grip to the cocking arm's sweep, side view | 20 (2 needed) |
 | Folded, large hand to the links / to the arm's sweep | 1.1 / 62 |
 
-**Does his milling eat the 0.5?** No. Two milled faces (0.05 each), four pin holes (0.02 each) and the seat filed to fit add up to about 0.25 in the worst case (hand calc., tolerances assumed). The handle was also moved 0.25 and 0.45 mm in every direction: nothing touched.
+**Does his milling eat the 0.4?** No. Two milled faces (0.05 each), four pin holes (0.02 each) and the seat filed to fit add up to about 0.25 in the worst case (hand calc., tolerances assumed). The handle was also moved 0.25 and 0.45 mm in every direction: nothing touched.
 
 **Hand** (`ergo/model/judge.py`, model hand, assumed): left 0 of 9 checks failed. **Right: 1 of 9 failed on the standard run, the finger pushes 30.2 degrees sideways against 30.** The same check started from the pose found for the unchanged shape gives 27.3 and 0 failed (`judge_check.json`), and the shape near the finger is the same, so this is the search, not the shape. It does mean there is no margin there: first thing to feel on the mock-up.
 
@@ -66,7 +68,7 @@ The key itself carries nothing in cocking or when jammed down; the seat does. Th
 | Lever | the same | 32 x 17 x 4.8 | 2 |
 | Woods, cheeks | walnut | fields 7 and 1.5 deep | with the bones |
 
-**Cutters:** flat 10, 6, 3 mm; ball 10 or 8 for the outside; **ball 2 mm for the knurl** (passes at 45 degrees, 4.4 apart, 0.8 deep; border pass last); end mill with an R0.5 corner for the M6 bores. No T-cutter. Inside corners R1.1 or more in the outlines.
+**Cutters:** flat 10, 6, 3 mm; ball 10 or 8 for the outside; **ball 2 mm for the knurl** (passes at 45 degrees, 4.4 apart, 0.8 deep; border pass last); end mill with an R0.5 corner for the M6 bores, **one with R0.75 for the side plates' pocket in the bones**. If the slot is cut first, the pocket's round runs out cleanly into it. No T-cutter. Inside corners R1.1 or more in the outlines.
 
 **M6 heads:** the bores are 11 mm, the floor flat to 10. Take the sharp lower edge off the heads with a file (0.3 mm), so they sit flat and not on the round.
 

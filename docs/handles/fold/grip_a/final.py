@@ -6,6 +6,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import numpy as np
 import trimesh
 
 import grip_a as G
@@ -40,6 +41,17 @@ def page():
         shutil.copy(SRC.parent / n, PAGE / n)
 
 
+def bead(s):
+    """up.floor_bead as a mesh, on the bone's own side"""
+    import manifold3d as mf
+    (a, b), sec = U.floor_round()
+    t = (b - a) / np.linalg.norm(b - a)
+    m = np.array([[-t[1], 0, t[0], a[0]], [0, 1, 0, 7.0], [t[0], 0, t[1], a[1]]])      # section (up from the wall, out from the floor), then along the wall
+    k = mf.CrossSection([np.array(sec)], mf.FillRule.NonZero).extrude(float(np.linalg.norm(b - a))).transform(m)
+    k = k if s > 0 else k.mirror([0, 1, 0])
+    return k - G.plate(G.L.bar_slot(), 3, 12, s)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     r1, o = U.relief(1), {}
@@ -52,6 +64,8 @@ def main():
         k = G.man(trimesh.load(f)).translate([0, 0, -I.LIFT])
         cut = G.plate(r1, 3, 13, s) if s else G.plate(r1, 0, 5) + G.plate(r1, 0, 5, -1)
         q = k - cut
+        if n.startswith("bone"):                                   # the round at the floor of the side plates' pocket
+            q = q + bead(s)
         if n == "bone right":                                      # the lever pin's hole follows the pin
             q = q + G.plate(G.L.circ(U.OLD_LEVER["PV"], 3.3), G.YI, G.YO, s) - G.plate(G.L.circ(G.L.PV, G.D["lever_pin_d"] / 2), 3, G.YO, s)
         G.tri(q.translate([0, 0, I.LIFT])).export(OUT / f.name)

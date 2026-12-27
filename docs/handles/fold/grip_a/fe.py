@@ -103,7 +103,7 @@ F.side_bodies = side_bodies
 def tidy(c, h):
     """the grip's own places: neck step, hollow corners, screw 2, the lever pocket; and the mesher's settings for the new solid"""
     uvs = [(32, 12), (38, 12), (38, 27), (56, 12), (56, 25), (70, 12), (70, 23)]
-    c["refine"] = c.get("refine", []) + [{"at": v3(A.I.g(*q), 7.0), "r": 6.0, "h": h} for q in uvs]
+    c["refine"] = c.get("refine", []) + [{"at": v3(A.I.g(*q), 7.0), "r": 6.0, "h": h} for q in uvs] + [{"at": [-291.3, 7.4, -28.1], "r": 2.0, "h": 0.35 * h}]      # last: where the plates' pocket meets the end of the second bar's slot
     c.update(high_order_optimize=0, straighten_bad=True)
     return c
 

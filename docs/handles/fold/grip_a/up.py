@@ -47,6 +47,31 @@ def relief(k):
     return q.simplify(0.004)
 
 
+FLOOR_R = 0.75                                                      # corner of the cutter that mills the side plates' pocket: without it the bone reached 448 MPa where the pocket's lower wall meets the end of the second bar's slot
+
+
+def floor_round():
+    """the round along the pocket's lower wall: ((two ends of the wall on the floor, side view), its section [(up from the wall, out from the floor)]), 0.1 deep in the metal"""
+    c = np.array(relief(0).exterior.coords)
+    k = max(range(len(c) - 1), key=lambda i: np.linalg.norm(c[i + 1] - c[i]) if min(c[i][1], c[i + 1][1]) < -24 else 0)
+    (x0, z0), (x1, z1) = sorted(c[k:k + 2].tolist())
+    a, b = (np.array([x, np.interp(x, [x0, x1], [z0, z1])]) for x in (x0 + 0.3, -267.0))
+    r, t = FLOOR_R, np.radians(np.linspace(0, 90, 13))
+    return (a, b), [(-0.1, -0.1), (r, -0.1), *zip(r - r * np.sin(t), r - r * np.cos(t)), (-0.1, r)]
+
+
+def floor_bead(s=1):
+    (a, b), sec = floor_round()
+    t = (b - a) / np.linalg.norm(b - a)
+    n = np.array([-t[1], t[0]])
+    p = [occ.addPoint(a[0] + n[0] * u, s * (7.0 + y), a[1] + n[1] * u) for u, y in sec]
+    c = occ.addCircleArc(p[2], occ.addPoint(a[0] + n[0] * FLOOR_R, s * (7.0 + FLOOR_R), a[1] + n[1] * FLOOR_R), p[-2])
+    k = [occ.addLine(p[0], p[1]), occ.addLine(p[1], p[2]), c, occ.addLine(p[-2], p[-1]), occ.addLine(p[-1], p[0])]
+    v = b - a
+    q = [e for e in occ.extrude([(2, occ.addPlaneSurface([occ.addCurveLoop(k)]))], v[0], 0, v[1]) if e[0] == 3]
+    return S.cut(q, S.plate(L.bar_slot(), 3, 12))
+
+
 def bone(s):
     """on its own side; s -1: the right one"""
     n = "left" if s > 0 else "right"
@@ -59,6 +84,7 @@ def bone(s):
         b = S.fuse(b, S.cyl(OLD_LEVER["PV"], 6.6, YI, YO))
         b = S.cut(b, S.cyl(L.PV, D["lever_pin_d"], 3, YO))
     b = S.cut(b, ex(relief(0), 7.0, 11.0), ex(relief(1), 3.0, 13.0))
+    b = S.fuse(b, floor_bead())
     b = [max(b, key=lambda e: occ.getMass(3, e[1]))]
     for r, o in W.TOOLS:
         b = S.cut(b, W.occ_tool(occ, r, 1, o))
