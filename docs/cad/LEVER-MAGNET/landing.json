@@ -1,0 +1,122 @@
+{
+ "label": "simulated, MPa per 1000 N on one plate",
+ "runs": {
+  "new, rear, mesh 1": {
+   "key": "260e9cd5248df86c",
+   "nodes": 81830,
+   "balance_pct": 3.1072945839599285e-11,
+   "zones": {
+    "pocket": [
+     171.3,
+     [
+      -9.22,
+      4.59,
+      4.44
+     ]
+    ],
+    "curved slot, edge above the pocket": [
+     221.9,
+     [
+      -7.97,
+      6.9,
+      5.29
+     ]
+    ],
+    "curved slot, bottom end": [
+     53.4,
+     [
+      -0.86,
+      6.08,
+      -6.7
+     ]
+    ],
+    "rear slot, front end": [
+     272.9,
+     [
+      -14.69,
+      7.06,
+      8.33
+     ]
+    ]
+   }
+  },
+  "today, rear, mesh 1": {
+   "key": "568101746bb90b0f",
+   "nodes": 76603,
+   "balance_pct": 1.4650417802352122e-11,
+   "zones": {
+    "pocket": [
+     95.0,
+     [
+      -7.91,
+      4.87,
+      4.48
+     ]
+    ],
+    "curved slot, edge above the pocket": [
+     228.7,
+     [
+      -8.05,
+      7.05,
+      5.38
+     ]
+    ],
+    "curved slot, bottom end": [
+     54.3,
+     [
+      -1.16,
+      6.53,
+      -6.06
+     ]
+    ],
+    "rear slot, front end": [
+     275.2,
+     [
+      -14.85,
+      7.03,
+      8.47
+     ]
+    ]
+   }
+  },
+  "new, front, mesh 1": {
+   "key": "455ab9809b6a5734",
+   "nodes": 82125,
+   "balance_pct": 7.326410899998354e-11,
+   "zones": {
+    "pocket": [
+     179.2,
+     [
+      -7.72,
+      4.7,
+      4.51
+     ]
+    ],
+    "curved slot, edge above the pocket": [
+     339.1,
+     [
+      -7.04,
+      6.48,
+      4.65
+     ]
+    ],
+    "curved slot, bottom end": [
+     790.1,
+     [
+      2.72,
+      7.05,
+      -6.63
+     ]
+    ],
+    "rear slot, front end": [
+     178.0,
+     [
+      -13.65,
+      6.54,
+      6.3
+     ]
+    ]
+   }
+  }
+ }
+}
