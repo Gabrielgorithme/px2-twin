@@ -3179,6 +3179,7 @@
   },
   {
    "id": "HANDLE-CAD-ASM",
+   "priority": 41,
    "tier": 2,
    "mode": "auto",
    "needs_sw": "edit",
@@ -3482,6 +3483,7 @@
   },
   {
    "id": "RETAINER-FLAT",
+   "priority": 28,
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
@@ -3500,6 +3502,7 @@
   },
   {
    "id": "LEVER-RING",
+   "priority": 30,
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
@@ -3536,6 +3539,7 @@
   },
   {
    "id": "RISER-FLAT",
+   "priority": 29,
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
@@ -3554,6 +3558,7 @@
   },
   {
    "id": "LEVER-MAGNET",
+   "priority": 30,
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
@@ -3572,6 +3577,7 @@
   },
   {
    "id": "SMALL-EDITS-CAD",
+   "priority": 34,
    "tier": 2,
    "mode": "auto",
    "needs_sw": "edit",
@@ -3627,7 +3633,7 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 21,
+   "priority": 27,
    "deps": [],
    "tests": "tests/test_line_endings.py tests/test_drift.py",
    "title": "No screw reaches a limb, no cam on the wrong side, cap screws checked",
