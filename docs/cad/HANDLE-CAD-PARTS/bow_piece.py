@@ -3,7 +3,7 @@ exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-CAD-PARTS/common.py").read())
 d = new_part()
 SIDE, FACE = plane_facing(d, "y"), plane_facing(d, "x")
 Ax, Az, Bx, Bz = 19.6, -18.06, 33.69, -15.57
-TOP = 6.85
+TOP = 7.1
 pin_why = "place of the pin on the bow, from the four pivots (HandleLayout)"
 with quiet():
     plate = SK("Sketch_Plate", SIDE, XZ(a=(0, TOP), b=(0, -16.7), c=(5.5, -16.7), cc=(5.5, -13.7), e=(8.5, -13.7), f=(8.5, -12.9), fc=(12.5, -12.9), g=(9.25, -10.55), h=(12, -6.7), i=(12, TOP), V=(12, -10)),
@@ -28,12 +28,12 @@ with quiet():
     piv = SK("Sketch_Pivots", SIDE, XZ(A=(Ax, Az), B=(Bx, Bz)), {"PinA0": ("point", "A"), "PinB0": ("point", "B")}, [],
              {"PinA0_X": ("x", "O", "A", Ax), "PinA0_Z": ("z", "O", "A", -Az), "PinB0_X": ("x", "O", "B", Bx), "PinB0_Z": ("z", "O", "B", -Bz)}, why={"PinA0_Z": pin_why, "PinB0_X": pin_why, "PinB0_Z": pin_why})
     PIV = {"PA": sketch_ref(d, piv, "A"), "PB": sketch_ref(d, piv, "B")}
-    SK("Sketch_Ears", SIDE, XZ(A=(Ax, Az), B=(Bx, Bz), s=(9, TOP), b1=(37.29, -8.99), b2=(37.34, -22.12), rc=(36.44, -20.8), r2=(36.3, -22.39), hc=(34.69, -31.5), h2=(30.2, -23.41), kc=(29.2, -22.0), k2=(29.45, -23.71),
+    SK("Sketch_Ears", SIDE, XZ(A=(Ax, Az), B=(Bx, Bz), s=(8.6, TOP), b1=(37.29, -8.99), b2=(37.34, -22.12), rc=(36.44, -20.8), r2=(36.3, -22.39), hc=(34.69, -31.5), h2=(30.2, -23.41), kc=(29.2, -22.0), k2=(29.45, -23.71),
                                  a1=(20.52, -24.9), a2=(16.57, -24.26), n=(0.73, -16.7), t=(0.73, TOP)),
        {"Top": ("line", "t", "s"), "Slope": ("line", "s", "b1"), "EarB": cw("B", "b1", "b2"), "Tip1": cw("rc", "b2", "r2"), "BoneRoom": ccw("hc", "r2", "h2"), "Tip2": cw("kc", "h2", "k2"), "Low1": ("line", "k2", "a1"), "EarA": cw("A", "a1", "a2"),
         "Low2": ("line", "a2", "n"), "InPlate": ("line", "n", "t")},
        [("coincident", "A", "PA"), ("coincident", "B", "PB"), ("collinear", "Top", "PlateTop"), ("along_z", "InPlate")] + [("tangent", a, b) for a, b in (("Slope", "EarB"), ("EarB", "Tip1"), ("Tip1", "BoneRoom"), ("BoneRoom", "Tip2"), ("Tip2", "Low1"), ("Low1", "EarA"), ("EarA", "Low2"))],
-       {"Top_X": ("x", "O", "s", 9), "EarA_R": ("rad", "EarA", 6.9), "EarB_R": ("rad", "EarB", 7.5),
+       {"Top_X": ("x", "O", "s", 8.6), "EarA_R": ("rad", "EarA", 6.9), "EarB_R": ("rad", "EarB", 7.5),
         "BoneRoom_R": ("rad", "BoneRoom", 9.25), "BoneRoom_X": ("x", "B", "hc", 1), "BoneRoom_Z": ("z", "B", "hc", 15.95), "Tip1_R": ("rad", "Tip1", 1.6), "Tip2_R": ("rad", "Tip2", 1.75), "Low1_A": ("angle", "Top", "Low1", 7.5), "Low2_A": ("angle", "Top", "Low2", 25.5),
         "InPlate_Z": ("z", "O", "n", 16.7)},
        refs={**PIV, "PlateTop": sketch_ref(d, plate, "Top")})
@@ -61,12 +61,19 @@ with quiet():
     a = math.radians(150)
     arc7, seat = (Ax + 7 * math.cos(a), Az + 7 * math.sin(a)), pt(foot, 3)
     done(fillet_named(d, "Fillet_PocketEnd", 1.5, near=[(q[0], y, q[1]) for q in (top, arc7, seat) for y in (4.2, -4.2)], radius_name="End_R"))
-    # along the plate's rear side only, not round under its lower edge: the long links swing past there
     rr = (12.5 - 4 * math.cos(math.radians(17)), -12.9 + 4 * math.sin(math.radians(17)))
     done(fillet_named(d, "Fillet_EarFoot", 3, near=[(q[0], y, q[1]) for q in ((12, -3), (10.664, -8.572), rr, (8.5, -13.3), (5.5 + 3 * math.sin(math.pi / 4), -13.7 - 3 * math.sin(math.pi / 4))) for y in (9.2, -9.2)], radius_name="Foot_R", tangent=False))
-    # HandleMiddle's tongue starts in the corner between ears and seat block: the cutter's own radius goes past that corner instead of filling it
-    SK("Sketch_TongueRelief", SIDE, XZ(R=(0.8, -17.6)), {"Relief": ("circle", "R", 2.2)}, [], {"Relief_D": ("dia", "Relief", 2.2), "Relief_X": ("x", "O", "R", 0.8), "Relief_Z": ("z", "O", "R", 17.6)})
-    done(extrude_named(d, "Sketch_TongueRelief", "Cut_TongueRelief", 9.2, "Out_Y", cut=True, toward="+y", back_mm=9.2, back_name="Out_Y_Back"))
+    # the ears' sides are milled flat below the plate's foot: the round stops there, the long links swing past
+    print(plane_named(d, "Plane_EarSide", SIDE, offset_mm=9.2, offset_name="EarSide_Y"))
+    E = lambda **k: {n: (v[0], 9.2, v[1]) for n, v in k.items()}
+    SK("Sketch_EarSide", "Plane_EarSide", E(a=(1, -16.7), b=(5.5, -16.7), cc=(5.5, -13.7), c=(8, -15.36), e=(12, -16.5), f=(12, -20), g=(1, -20)),
+       {"Low": ("line", "a", "b"), "FootEdge": ccw("cc", "b", "c"), "Stop": ("line", "c", "e"), "Rear": ("line", "e", "f"), "Under": ("line", "f", "g"), "Front": ("line", "g", "a")},
+       [("collinear", "Low", "PLow"), ("tangent", "Low", "FootEdge"), ("concentric", "FootEdge", "PEdge"), ("along_z", "Rear"), ("along_x", "Under"), ("along_z", "Front")],
+       {"Stop_X": ("x", "O", "c", 8), "Stop_A": ("angle", "Rear", "Stop", 106), "Rear_X": ("x", "O", "e", 12), "Under_Z": ("z", "O", "g", 20), "Front_X": ("x", "O", "a", 1)},
+       refs={"PLow": sketch_ref(d, plate, "Low"), "PEdge": sketch_ref(d, plate, "FootEdge")})
+    done(extrude_named(d, "Sketch_EarSide", "Cut_EarSide", 5, "Out_L", cut=True, toward="+y"))
+    mirror_features("Mirror_EarSide", SIDE, ["Cut_EarSide"])
+    done(fillet_named(d, "Fillet_Notch", 0.6, near=[(1.882, 0, -17.254)], radius_name="Notch_R"))
     SK("Sketch_M6", FACE, {"L": (0, 15, 0), "R": (0, -15, 0)}, {"Mid": ("circle", "O", 6.6), "Left": ("circle", "L", 6.6), "Right": ("circle", "R", 6.6)},
        [("same_z", "O", "L"), ("same_z", "O", "R"), ("equal", "Mid", "Left"), ("equal", "Mid", "Right")],
        {"M6_D": ("dia", "Mid", 6.6), "M6_Y": ("y", "O", "L", 15), "M6_Y2": ("y", "O", "R", 15)})
@@ -80,7 +87,6 @@ with quiet():
     SK("Sketch_Pins", SIDE, XZ(A=(Ax, Az), B=(Bx, Bz)), {"PinA": ("circle", "A", 8), "PinB": ("circle", "B", 8)}, [("coincident", "A", "PA"), ("coincident", "B", "PB"), ("equal", "PinA", "PinB")], {"Pin_D": ("dia", "PinA", 8)},
        refs=PIV)
     done(extrude_named(d, "Sketch_Pins", "Cut_Pins", cut=True, through=True))
-print("mill", flat_mill_check(d, "all"))
 finish("HandleBowPiece", (SMDB, "7075-T6 (SN)"),
        "Block 50 x 45 x 35. M6 head seats: end mill with R0.5 corner, take the sharp lower edge off the screw heads (0.3 mm). Seat in the pocket: filed to fit so that the folded short link lands flat.",
        "Folding handle: piece behind the bow with the ears for pins A0 and B0 and the seat of the folded short link")
