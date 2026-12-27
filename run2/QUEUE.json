@@ -2813,7 +2813,7 @@
    "id": "CAD-RESYNC-MOUNT",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "read",
+   "needs_sw": "none",
    "deps": [
     "PAD-TURN",
     "GUIDE-PAD",
@@ -2849,7 +2849,7 @@
     "cad_stale lists none of the mount's parts; draw force, latched force, bolt energy and clearances old against new in the handoff."
    ],
    "est_h": 1,
-   "mem_class": "heavy",
+   "mem_class": "light",
    "test_budget_min": 20,
    "audit": "full",
    "priority": 37
