@@ -27,6 +27,10 @@ OLDER = {"RiserLeft": ("holes for the 10 mm pin of the rear limb holder since 12
 JOINT = [{"where": f"knob joint ({i} of 3), {'+' if s > 0 else '-'}y side", "at_B": [-189.5, (38.55 if s > 0 else -38.65), z], "radius_mm": 12.0} for i, z in enumerate((9.0, 14.0, 19.0), 1) for s in (1, -1)]
 
 
+# In the contact solve the knob starts pushed along the cable's pull against its screw (0.076 mm on its nodes); in his CAD it sits centred. Same shape: the picture is moved back.
+KNOB = [round(-0.075 * c, 4) for c in (0.75328863, 0.65769008)]
+
+
 def entries():
     m, h, t = J("mount_solve.json"), J("holder_import.json")["states"], json.loads((REPO / "docs/dryfire/parts/takeup.json").read_text(encoding="utf-8"))["sub"]["hole_small"]
     out, sup = [], [{"part": e["part"] if p == e["part"] else p, "load_case": e["load_case"], "why": WHY} for e, p in F.targets()
@@ -52,13 +56,13 @@ def entries():
                  not_converged=[{**q, "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"} for q in JOINT]
                  + [{"where": f"edge of the held face, {s}y side", "at_B": [-229.6, y, 23.0], "radius_mm": 2.0, "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"}
                     for s, y in (("+", 10.5), ("-", -10.6))])
-        e.update(display_mesh=False, display_mesh_note="Half model (cut at y -0.05): no display mesh; the twin-vertex field is drawn on both halves, as for the fields it replaces.", peak_to_nearest_vertex="fe_node")
+        e.update(display_mesh=False, display_mesh_note="Half model (cut at y -0.05): no display mesh; the twin-vertex field is drawn on both halves, as for the fields it replaces.", peak_to_nearest_vertex="bore_wall")      # the peak is on the corner's wall, 0.22 mm from the page's nearest point: that point shows it
         out.append(e)
         k = {"fe_key": m["contact"]["key"], "body": 1, "load_case": lc, "case_group": group, "allowable_MPa": SY[0], "allowable_name": SY[1],
              "load": f"{cases['dry'][2]}; {joint}" + ("" if n == "dry" else f". Shown here for {load.split(',')[0]}: scaled down from it, approximate"),
              "source": dry_src + " Knob with the smallest groove floor, D15.0; the larger ones read lower.", "scaling": {"mode": "none", "channel": "Ts_N", "ref_load_N": 5050.0, "ref_source": "docs/dryfire/settle", "valid_u_max": 1.0, "note": note},
              "display_mesh": False, "display_mesh_note": "twin-vertex field, as before", "peak_to_nearest_vertex": "fe_node"}
-        out += [{"part": "CableKnob#1", **k}, {"part": "CableKnob#2", "mirror_y": True, "mirror_y0": -0.05, **k}]
+        out += [{"part": "CableKnob#1", "translate_B": [*KNOB, 0.0], **k}, {"part": "CableKnob#2", "mirror_y": True, "mirror_y0": -0.05, "translate_B": [KNOB[0], -KNOB[1], 0.0], **k}]
     txt = {"latched": ("latched_E40_slip", "latched", "full draw on the nut: rear reaction 551.4 N per limb on each flat. Drawn with the release snap's solve, the same pull with a butt push of 804 instead of 379 N per limb: an upper estimate", "two densities"),
            "shot": ("shot_154gr_E40_slip", "shot_peak", "release snap: rear reaction 551.4 N per limb on each flat and butt push 804.0 N per limb", "two densities"),
            "dry": ("dry_fire_5050N_slip", "dry_fire", "one dry fire (cable 5050 N, limb end 3920 N per cam): rear reaction 156.7 N per limb on each flat and butt push 1960.0 N per limb", "two densities")}

@@ -2,10 +2,10 @@
  "label": "simulated (contact solve, friction and screw pull assumed)",
  "states": {
   "dry": {
-   "fe_key": "hp4731efc2d8efa7",
+   "fe_key": "hp60eb495a81a7e9",
    "case": "dry:2600:p10fin:60LR20B30:mu50:snug:7075",
    "folder": "HS_ff41e7ce0abdd72e",
-   "nodes": 63172,
+   "nodes": 62069,
    "peak_MPa": 266.6,
    "peak_at_B": [
     -326.23,
@@ -48,10 +48,10 @@
    ]
   },
   "shot": {
-   "fe_key": "hp88e9101ee60822",
+   "fe_key": "hpe7767e48ded225",
    "case": "shot:2600:p10fin:60LR20:mu50:snug:7075",
    "folder": "HS_177a6ce3b4051a43",
-   "nodes": 58686,
+   "nodes": 57559,
    "peak_MPa": 215.4,
    "peak_at_B": [
     -343.05,

@@ -56,16 +56,20 @@ def main():
             X.append((P @ m) @ R + T0)
             Q.append(U @ B.T)
             TS.append(six(B @ tens(S) @ B.T))
-            t = inv.reshape(tets.shape) + k * len(used)
+            on = np.abs(P[:, 2]) < 1e-6                                                 # nodes on the middle plane: one node for both halves, so the plane is no outside face
+            t = np.where(on & (k == 1), np.arange(len(used)), np.arange(len(used)) + k * len(used))[inv.reshape(tets.shape)]
             N.append(t if k == 0 else t[:, [0, 2, 1, 3, 6, 5, 4, 7, 9, 8]])
+        assert on.sum() > 100 and abs(X[0][on] - X[1][on]).max() < 1e-6
         X, Q, TS, N = np.vstack(X), np.vstack(Q), np.vstack(TS), np.vstack(N)
+        keep, N = np.unique(N, return_inverse=True)                                     # drop the second copy of those nodes
+        N, X, Q, TS = N.reshape(-1, 10), X[keep], Q[keep], TS[keep]
         vm = ccx.von_mises(TS)
-        assert abs(vm[: len(used)] - ccx.von_mises(S)).max() < 1e-3
+        assert (keep[: len(used)] == np.arange(len(used))).all() and abs(vm[: len(used)] - ccx.von_mises(S)).max() < 1e-3
         k = int(np.argmax(vm))
         el = np.nonzero((N == k).any(1))[0]
         c = X[N[el][:, :4]]
         h = float(np.mean([np.linalg.norm(c[:, i] - c[:, j], axis=1).mean() for i in range(4) for j in range(i)]))
-        key = "hp" + hashlib.sha256((row["folder"] + "|fire|1").encode()).hexdigest()[:14]
+        key = "hp" + hashlib.sha256((row["folder"] + "|fire|2").encode()).hexdigest()[:14]
         o = settings()["cache"] / key
         o.mkdir(exist_ok=True)
         np.savez_compressed(o / "fields.npz", nodes=X, tets=N.astype(np.int32), body=np.zeros(len(N), int), disp=Q, stress=TS, vm=vm)

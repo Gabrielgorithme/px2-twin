@@ -67,7 +67,7 @@
  },
  "source_study": "HOLDER-PINHOLE's joint that can slip, on his part of 12-27 (7075-T6, 10 x 12 pin, screws at 2.69 kN, friction 0.05 under the heads and 0.1 elsewhere, assumed): shot:2600:p10fin:60LR20:mu50:snug:7075, two densities; brought in by docs/cad/CAD-RESYNC-MOUNT/holder_import.py. Peak 215 MPa",
  "fe_case": "holder_pinhole_shot",
- "fe_key": "hp88e9101ee60822",
+ "fe_key": "hpe7767e48ded225",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
