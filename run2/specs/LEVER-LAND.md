@@ -27,3 +27,7 @@ Yes, until 1 January (`run2/lock/2_build.md`). One heavy calculation on this PC 
 
 ## Out of scope; stop and park if
 No simple shape brings it under yield.
+
+## From LEVER-MAGNET's audit (12-27)
+- Solve the landing on MidPlateV2 **with the strip pockets of LEVER-MAGNET in the plate** (its latest version on `run2/LEVER-MAGNET`). In the front-held bound the slot's edge above the pocket reads 345 MPa per 1000 N (328 today), the slot's bottom end about 795; at the estimated 1.7 to 2.2 kN per plate both pass 460 if all the force goes there. No landing passes yet, today's plates included.
+- If you add a pad or move where the lever touches, run `docs/cad/LEVER-MAGNET/room.py` again: worst case the bar's metal is 0.15 mm from the body's magnet, and the squash at the kick takes 0.05 to 0.11 of it.
