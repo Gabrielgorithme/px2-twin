@@ -1,7 +1,8 @@
 """KNOB-EDGE: does the peak at the washer's edge settle on finer meshes? A 4 deg slice of nut, washer and arm (washer.py's joint, clamp only), checked against the full model of knob_edge.py.
 
     python -m docs.dryfire.parts.knob_edge_slice      -> knob_edge_slice.json
-Pull 7980 N, the screw's in knob_edge.json "dry". Edge: his 0.5 x 45 deg; the same with its corner broken by a round 0.1 or 0.2 (what a deburred corner may have, assumed); a round R1 in place of the 45 deg edge."""
+Pull 7980 N, the screw's in knob_edge.json "dry". Edge: his 0.5 x 45 deg; the same with its corner broken by a round 0.1 or 0.2 (what a deburred corner may have, assumed).
+kind "r", a round R in place of the 45 deg edge, was not run. None of the edges settles: a contact edge, judged by the zone over 391 and 460 MPa."""
 import json
 from pathlib import Path
 
@@ -49,8 +50,8 @@ def case(kind, R, h):
 
 def main():
     out = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    for kind, R, h in [("c", 0.0, h) for h in (0.3, 0.15, 0.07, 0.035, 0.018)] + [("c", 0.1, h) for h in (0.035, 0.018)] + [("c", 0.2, h) for h in (0.05, 0.025)] + [("r", 1.0, h) for h in (0.1, 0.05)]:
-        r = fe.solve(case(kind, R, h), quiet=True)
+    for kind, R, h, where in [("c", 0.0, h, "winder") for h in (0.3, 0.15, 0.07, 0.035)] + [("c", 0.2, 0.05, "local"), ("c", 0.2, 0.025, "winder"), ("c", 0.1, 0.03, "winder")]:
+        r = fe.solve(case(kind, R, h), where=where, quiet=True)
         f = r.fields()
         X, tt, b, vm = f["nodes"], f["tets"], f["body"], f["vm"]
         rr = np.hypot(X[:, 0], X[:, 1])
