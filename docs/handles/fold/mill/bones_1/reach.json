@@ -158,13 +158,13 @@
    "not_reached": []
   },
   "2a, without the 3 mm cutter": {
-   "not_reached_mm2": 0.96,
+   "not_reached_mm2": 1.04,
    "not_reached": [
     {
      "bone": "right",
-     "x": -29.8,
-     "z": -10.5,
-     "mm2": 0.44,
+     "x": -29.7,
+     "z": -10.6,
+     "mm2": 0.52,
      "left_mm": 0.47
     },
     {
@@ -172,13 +172,6 @@
      "x": -30.1,
      "z": -10.3,
      "mm2": 0.24,
-     "left_mm": 0.43
-    },
-    {
-     "bone": "left",
-     "x": -29.1,
-     "z": -11.0,
-     "mm2": 0.16,
      "left_mm": 0.43
     }
    ]

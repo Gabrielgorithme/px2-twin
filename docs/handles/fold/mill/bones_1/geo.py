@@ -6,7 +6,6 @@ from pathlib import Path
 import manifold3d as mf
 import numpy as np
 import shapely
-import shapely.affinity
 import trimesh
 from shapely.geometry import Point, Polygon
 
@@ -24,9 +23,7 @@ ROOM_Y = 11.0                                                      # its depth, 
 SCREWS = ((19, -30), (18, -56), (18, -90))                         # clamp screws M5x20, low head
 SEAT_Y, TAP_Y, SCREW_D = 10.2, 12.0, 5.3                            # floor of the head seats (9.2 in the CAD), bottom of the tap holes (11.2), screw holes left (5.0): 5.6 of the 6.6 past the spacer stay in the thread and the end is 2.2 off the bottom
 HOLLOW_Y = 9.2                                                     # floor of the hollows (10.0 in the CAD); the upper one goes
-SLOT1_R = 2.7                                                      # rear upper corner of the first bar's slot (2.0 in the CAD): thicker wall to the side plates' room, the key as drawn still clears
 STUB_R = 0.5                                                       # round where the stub behind the lever pocket stands on the plate face: what the floor cutter leaves
-PB, KEY_A = (-36.73, -15.83), 6.0                                  # pin B, the key's line
 FIELD_Y = 6.2                                                      # floor of the walnut fields' deeper middles in the CAD: they go, the fields are flat at FACE
 
 
@@ -72,14 +69,6 @@ def hollows(M):
     return sorted(r, key=lambda p: -p.centroid.y)
 
 
-def slot_corner(r=SLOT1_R):
-    """what a larger radius leaves standing in the slot's rear upper corner"""
-    u, v = 8.7, 3.55
-    p = shapely.box(u - .3, v - r, u + r, v + .3).difference(Point(u + r, v - r).buffer(r, 64)).difference(shapely.box(u + r - .01, v - 9, u + 9, v + 9))
-    c, q = np.cos(np.radians(KEY_A)), np.sin(np.radians(KEY_A))
-    return shapely.affinity.affine_transform(p, [c, -q, q, c, *PB])
-
-
 def stub_root(M, r=STUB_R, n=10):
     """round at the foot of the stub behind the lever pocket (left)"""
     q = max((Polygon(p) for p in M.slice(9.8).to_polygons() if Polygon(p).intersects(shapely.box(7, 5, 12, 8)) and Polygon(p).area < 400), key=lambda p: p.area)
@@ -102,7 +91,6 @@ def bone(side, new=True):
         M = M + prism(p.buffer(.1), HOLLOW_Y, 10.1)
     for p in deeper(side):
         M = M + prism(p.buffer(0.3), FIELD_Y - 0.2, FACE)
-    M = M + prism(slot_corner(), IN, FACE)
     if side == "left":
         M = M + stub_root(M)
         for p in SCREWS:
