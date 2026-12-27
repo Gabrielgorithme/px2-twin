@@ -1,0 +1,108 @@
+{
+ "label": "simulated on CAD geometry, nominal, mm; negative = overlap, its depth",
+ "source": "after.npz",
+ "poses": 129,
+ "rear_pads_turned": [],
+ "rear_pin_x": [
+  -183.52,
+  -19.178
+ ],
+ "rows": [
+  {
+   "pad": "A. Slider-1/4.3x0 Oblong Slider-2",
+   "pin": "rear",
+   "part": "A. Slider-1/SliderBody_MidPlateV2-1",
+   "moves_with": "static",
+   "gap": -0.029,
+   "at_point_in_pad_frame": {
+    "rear_pin_x": -19.18,
+    "tilt": -55.1,
+    "point": [
+     5.5,
+     6.5,
+     -0.4
+    ]
+   }
+  },
+  {
+   "pad": "A. Slider-1/4.3x0 Oblong Slider-3",
+   "pin": "rear",
+   "part": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "moves_with": "static",
+   "gap": -0.029,
+   "at_point_in_pad_frame": {
+    "rear_pin_x": -19.18,
+    "tilt": -55.1,
+    "point": [
+     5.5,
+     -3.5,
+     -0.4
+    ]
+   }
+  },
+  {
+   "pad": "A. Slider-1/2x1 Oblong Slider-5",
+   "pin": "front",
+   "part": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "moves_with": "static",
+   "gap": -0.009,
+   "at_point_in_pad_frame": {
+    "rear_pin_x": -20.91,
+    "tilt": -38.0,
+    "point": [
+     -1.8,
+     -4.12,
+     2.02
+    ]
+   }
+  },
+  {
+   "pad": "A. Slider-1/2x1 Oblong Slider-4",
+   "pin": "front",
+   "part": "A. Slider-1/SliderBody_MidPlateV2-1",
+   "moves_with": "static",
+   "gap": -0.009,
+   "at_point_in_pad_frame": {
+    "rear_pin_x": -20.91,
+    "tilt": -38.0,
+    "point": [
+     -1.8,
+     4.12,
+     2.02
+    ]
+   }
+  },
+  {
+   "pad": "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+   "pin": "closer",
+   "part": "A. Slider-1/SliderBody_MidPlateV2-1",
+   "moves_with": "static",
+   "gap": -0.0,
+   "at_point_in_pad_frame": {
+    "rear_pin_x": -183.52,
+    "tilt": 0.0,
+    "point": [
+     -0.99,
+     3.5,
+     -2.28
+    ]
+   }
+  },
+  {
+   "pad": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+   "pin": "closer",
+   "part": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "moves_with": "static",
+   "gap": -0.0,
+   "at_point_in_pad_frame": {
+    "rear_pin_x": -183.52,
+    "tilt": 0.0,
+    "point": [
+     -1.26,
+     -3.5,
+     -2.1
+    ]
+   }
+  }
+ ]
+}

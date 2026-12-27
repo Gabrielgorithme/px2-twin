@@ -197,6 +197,19 @@ def test_registry_covers_every_part_of_the_newest_cad_read():
     assert C.coverage(REG, rec["parts"])["missing"] == []
 
 
+def test_rear_pads_turned_end_for_end_stop_the_sync():
+    """PAD-TURN: PX2 keeps one carriage pose per configuration; the pads stood turned in Preload for two weeks while the read looked at Load."""
+    rec = json.loads(sorted(C.RECORDS.glob("*.json"))[-1].read_text(encoding="utf-8"))
+    assert [m for m in C.turned_pads(rec) if "in Preload" not in m] == []
+    places = {i["name"]: list(i["transform"]) for k in C.REAR_PADS for i in rec["parts"][k]["instances"]}
+    assert C.turned_pads({**rec, "preload_pads": places}) == []
+    for name, T in places.items():
+        half_turn = [-T[0], T[1], -T[2], -T[3], T[4], -T[5], -T[6], T[7], -T[8], *T[9:]]      # about the pin, B's y
+        assert C.turned_pads({**rec, "preload_pads": {**places, name: half_turn}}) == [f"{name} in Preload: long end to the rear"]
+    assert C.turned_pads({**rec, "preload_pads": {}})                                          # not read is not a pass
+    assert C.turned_pads({**rec, "parts": {}})
+
+
 def test_reference_holds_every_part_of_the_newest_read():
     if not C.REFERENCE.exists():
         pytest.skip("no reference yet")

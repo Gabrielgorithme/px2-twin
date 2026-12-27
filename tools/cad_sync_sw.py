@@ -463,6 +463,18 @@ def read_parts(asm_doc, deep: dict[str, dict] | None = None, log=print) -> dict:
     return parts
 
 
+def preload_places(asm_doc, names) -> dict:
+    """{component: placement} in Preload, the pose read_parts does not see (PAD-TURN: PX2 keeps one carriage pose per configuration, and the pads
+    stood turned in Preload alone for two weeks). Leaves the assembly in Preload: call it last."""
+    names = set(names)
+    asm_doc.ShowConfiguration2("Preload")
+    now = cast(cast(asm_doc.ConfigurationManager, "IConfigurationManager").ActiveConfiguration, "IConfiguration").Name
+    if now != "Preload":
+        raise RuntimeError(f"PX2 did not switch to Preload (it is in {now})")
+    comps = [cast(c, "IComponent2") for c in cast(asm_doc, "IAssemblyDoc").GetComponents(False) or ()]
+    return {c.Name2: _transform(c) for c in comps if c.Name2 in names}
+
+
 def axle_reference(asm_doc) -> dict | None:
     """The cam axle dowel's axis in the Load pose (TWIN-13 step 3): A. Cam-1/6X25-1, its r 3.0 cylinder, in mm."""
     for c in cast(asm_doc, "IAssemblyDoc").GetComponents(False) or ():

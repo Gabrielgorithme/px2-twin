@@ -1,0 +1,104 @@
+{
+ "old mate": [
+  [
+   "start",
+   {
+    "2x2 Oblong Slider-2": 1.0,
+    "2x2 Oblong Slider-4": 1.0,
+    "4.3x0 Oblong Slider-2": 1.0,
+    "4.3x0 Oblong Slider-3": 1.0
+   }
+  ],
+  [
+   "turned by hand: 4",
+   {
+    "2x2 Oblong Slider-2": -1.0,
+    "2x2 Oblong Slider-4": -1.0,
+    "4.3x0 Oblong Slider-2": -1.0,
+    "4.3x0 Oblong Slider-3": -1.0
+   }
+  ],
+  [
+   "rebuilt (7.0 s)",
+   {
+    "2x2 Oblong Slider-2": -1.0,
+    "2x2 Oblong Slider-4": -1.0,
+    "4.3x0 Oblong Slider-2": -1.0,
+    "4.3x0 Oblong Slider-3": -1.0
+   },
+   -271.791,
+   []
+  ],
+  [
+   "turned by hand: 1",
+   {
+    "2x2 Oblong Slider-2": 1.0,
+    "2x2 Oblong Slider-4": -1.0,
+    "4.3x0 Oblong Slider-2": -1.0,
+    "4.3x0 Oblong Slider-3": -1.0
+   }
+  ],
+  [
+   "rebuilt (0.8 s)",
+   {
+    "2x2 Oblong Slider-2": -1.0,
+    "2x2 Oblong Slider-4": -1.0,
+    "4.3x0 Oblong Slider-2": -1.0,
+    "4.3x0 Oblong Slider-3": -1.0
+   },
+   -271.597,
+   []
+  ]
+ ],
+ "new mate": [
+  [
+   "start",
+   {
+    "2x2 Oblong Slider-2": 1.0,
+    "2x2 Oblong Slider-4": 1.0,
+    "4.3x0 Oblong Slider-2": 1.0,
+    "4.3x0 Oblong Slider-3": 1.0
+   }
+  ],
+  [
+   "turned by hand: 4",
+   {
+    "2x2 Oblong Slider-2": -1.0,
+    "2x2 Oblong Slider-4": -1.0,
+    "4.3x0 Oblong Slider-2": -1.0,
+    "4.3x0 Oblong Slider-3": -1.0
+   }
+  ],
+  [
+   "rebuilt (4.6 s)",
+   {
+    "2x2 Oblong Slider-2": 1.0,
+    "2x2 Oblong Slider-4": 1.0,
+    "4.3x0 Oblong Slider-2": 1.0,
+    "4.3x0 Oblong Slider-3": 1.0
+   },
+   -272.05,
+   []
+  ],
+  [
+   "turned by hand: 1",
+   {
+    "2x2 Oblong Slider-2": -1.0,
+    "2x2 Oblong Slider-4": 1.0,
+    "4.3x0 Oblong Slider-2": 1.0,
+    "4.3x0 Oblong Slider-3": 1.0
+   }
+  ],
+  [
+   "rebuilt (2.2 s)",
+   {
+    "2x2 Oblong Slider-2": 1.0,
+    "2x2 Oblong Slider-4": 1.0,
+    "4.3x0 Oblong Slider-2": 1.0,
+    "4.3x0 Oblong Slider-3": 1.0
+   },
+   -272.308,
+   []
+  ]
+ ]
+}

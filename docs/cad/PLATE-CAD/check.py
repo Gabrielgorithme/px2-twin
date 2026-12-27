@@ -141,6 +141,8 @@ def main() -> None:
         from tools import pad_room
 
         rows = pad_room.room(dict(np.load(cad_npz)), only=lambda n: "BoltGuide" in n)
+        o["rear_pads_turned"] = pad_room.turned(dict(np.load(cad_npz)))      # PAD-TURN
+        print("rear-pin pads:", o["rear_pads_turned"] or "the right way round", flush=True)
         o["pads_to_guide"] = dict(limit=pad_room.GUIDE_ROOM, least=rows[0]["gap"], ok=rows[0]["gap"] >= pad_room.GUIDE_ROOM, rows=rows)
         print("pads to guide", o["pads_to_guide"]["least"], flush=True)
     else:
