@@ -42,6 +42,7 @@ All simulated values are with the knock and the sideways push `assumed`; files i
 - 12-27 Decided: `tie(by_area=True)` is an option, not the new default; why: old cache keys and results stay valid.
 - 12-27 Decided: the folded lock's free turn is stopped at one node of the butt, as in `arm_folded`, and the key is held by one node; why: the old support bent the key with a turn that isn't there on the bow.
 - 12-27 Decided: R0.75 at the foot of the key's first bar; alternative leave the corner sharp; why: unseen, same cutter as the bones' pocket, no new touch in the fold.
+- 12-27 Decided: fold not run again after merging main (bolt guide, front pads, cable mount and knobs changed in his CAD); why: over the whole fold the moving handle stays 10.4 mm from the Tensioner's box (outline unchanged by MOUNT-TAKEUP), 56 mm from the knobs, 80 mm or more from guide and pads (geometry, bounding boxes, on the CAD export from before those edits). Shopping list: both sections kept (P44; K17, K23).
 
 ## Next steps
 None. Optional: `side_folded`, `side_down_right` on the bones with the R0.75 (side_down gave the same u with and without it).
