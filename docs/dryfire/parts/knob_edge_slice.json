@@ -1,0 +1,92 @@
+{
+ "c 0.0 h0.3": {
+  "label": "simulated",
+  "key": "fb6916718779b3b6",
+  "nodes": 7520,
+  "edge_peak_MPa": 232.1954803466797,
+  "at_r_z": [
+   5.62477164966778,
+   -0.11732179331496972
+  ],
+  "reactions": {
+   "FIX0": [
+    9.663639e-12,
+    9.681145e-13,
+    7.386964033817805
+   ],
+   "FIX1": [
+    2.706724e-13,
+    6.079581e-13,
+    7.388933672553723
+   ],
+   "FIX2": [
+    -0.4614471,
+    -0.01832617,
+    88.66667
+   ]
+  },
+  "warnings": [
+   "10 node(s) of a rect= hold also carry a load, which CalculiX reads in the hold's axes: that share pulls in a wrong direction; keep the loaded faces off the hold"
+  ],
+  "highest_deeper_than_MPa": {
+   "0.05": 232.1954803466797,
+   "0.1": 232.1954803466797,
+   "0.2": 213.84754943847656,
+   "0.3": 163.7299041748047,
+   "0.5": 147.81796264648438
+  },
+  "whole_ring_mm3_over": {
+   "391": 0.0,
+   "460": 0.0
+  },
+  "zone_depth_mm_over": {
+   "391": 0.0,
+   "460": 0.0
+  }
+ },
+ "c 0.0 h0.15": {
+  "label": "simulated",
+  "key": "142a09af4c94cbf4",
+  "nodes": 8760,
+  "edge_peak_MPa": 250.72142028808594,
+  "at_r_z": [
+   5.549624309420881,
+   0.0
+  ],
+  "reactions": {
+   "FIX0": [
+    2.545687e-13,
+    1.154632e-13,
+    7.384827661327292
+   ],
+   "FIX1": [
+    -1.657008e-13,
+    5.639933e-14,
+    7.389585668580533
+   ],
+   "FIX2": [
+    -0.4734048,
+    -0.03893557,
+    88.66667
+   ]
+  },
+  "warnings": [
+   "10 node(s) of a rect= hold also carry a load, which CalculiX reads in the hold's axes: that share pulls in a wrong direction; keep the loaded faces off the hold"
+  ],
+  "highest_deeper_than_MPa": {
+   "0.05": 248.6751708984375,
+   "0.1": 232.91738891601562,
+   "0.2": 189.84912109375,
+   "0.3": 175.958251953125,
+   "0.5": 148.9004364013672
+  },
+  "whole_ring_mm3_over": {
+   "391": 0.0,
+   "460": 0.0
+  },
+  "zone_depth_mm_over": {
+   "391": 0.0,
+   "460": 0.0
+  }
+ }
+}

@@ -1,12 +1,13 @@
 """KNOB-EDGE: the lower edge of the cable knob's hole under the washer, with his CAD's edge and the highest clamp 10 N.m gives (7.8 kN).
 
     python -m docs.dryfire.parts.knob_edge solve <case> ...   -> knob_edge.json
+    python -m docs.dryfire.parts.knob_edge shots              -> knob_edge.json "shots": 25 000 shots
     python -m docs.dryfire.parts.knob_edge cad                -> knob_edge.json "cad": the hole read off the solved STEP, his file's hash
 
 takeup.py's arm end (Tensioner_hole.step, held at y 24), knob and shoulder screw in contact; new here: nut, washer and arm are separate parts.
 Nut as washer.py (ISO 4032, seat 8.75 to 11.63 mm across, the smallest), one piece with the thread; washer 24 x 1.8, bore 8.4, 200 HV, elastic here.
 The clamp is an overlap `delta`; the clamp it gives is read with 1 N of cable (`clamp*`). Loads and overlap ramp together.
-h_ring: size all round the edge. spot: [angle in deg about the hole, size], finer within 0.7 mm there. edge: ["r", R] a round, ["c", c] a larger 45 deg edge."""
+h_ring: size all round the edge. spot: [angle in deg about the hole, size], finer within 0.7 mm there (or the third number). edge: ["r", R] a round, ["c", c] a larger 45 deg edge."""
 from __future__ import annotations
 
 import hashlib
@@ -24,9 +25,10 @@ OUT = DR.HERE / "knob_edge.json"
 ZB, RH, CH, TW = 9.0, 5.05, 0.5, 1.8                     # arm's underside, hole's radius, his 0.5 x 45 deg edge, washer's thinnest
 C0 = DR.ENDS["hole"]
 CAD = "C:/Users/gabri/OneDrive/PX2/Components/Tensioner.SLDPRT"
-DELTA = 0.0495                                           # 7.8 kN of clamp, from the clamp cases
+DELTA = 0.0415                                           # 7.8 kN of clamp, from the clamp cases
 B = dict(TU.HT, **TU.BIG, delta=DELTA, mu=0.2, h=0.6, hk=1.4, h_ring=0.3)
-CASES = {"clamp06": dict(B, delta=0.06, Ts=1.0), "clamp04": dict(B, delta=0.04, Ts=1.0), "dry_06": dict(B, delta=0.06)}
+CASES = {"clamp06": dict(B, delta=0.06, Ts=1.0), "dry_06": dict(B, delta=0.06), "clamp": dict(B, Ts=1.0), "dry": B,
+         "dry_s15": dict(B, spot=[41.0, 0.15]), "dry_s07": dict(B, spot=[41.0, 0.07])}
 
 
 def build(gmsh, delta=0.0, edge=(), sha="", **p):
@@ -83,7 +85,7 @@ def case(name, h_ring=0.3, spot=None, edge=(), ep=False, **kw):
     c["refine"] = [b for b in c["refine"] if b["at"][1] > 24.0]
     if spot:
         t = np.radians(spot[0])
-        c["refine"].append(dict(at=[C0[0] + r0 * np.cos(t), C0[1] + r0 * np.sin(t), ZB], r=0.7, h=spot[1]))
+        c["refine"].append(dict(at=[C0[0] + r0 * np.cos(t), C0[1] + r0 * np.sin(t), ZB], r=spot[2] if len(spot) > 2 else 0.7, h=spot[1]))
     mu = kw["mu"]
     c["contacts"][2] = fe.contact(c["contacts"][2]["slave"], fe.plane("z", ZB + kw["delta"], body=3), mu=mu, k=T.sc.KC)
     c["contacts"].append(fe.contact(fe.plane("z", ZB + kw["delta"] - TW, body=2), fe.plane("z", ZB + kw["delta"] - TW, body=3), mu=mu, k=T.sc.KC))
@@ -155,6 +157,35 @@ def solve(names):
         print("DONE", n, r["key"], round(r["solve_s"]), "s", json.dumps(p, default=float), r["warnings"], flush=True)
 
 
+def shots():
+    """25 000 shots at the edge, no solve of its own: the swing from the clamp alone (0 N) to the whole dry-fire pull (5050 N) stands for every shot, which swings to 1520 N (SHOT-CORD):
+    safe side, the edge moves less at less pull. Also given with the swing scaled by 1520 / 5050. Two meshes of one shape: the clamp's stresses are interpolated.
+    Goodman as holder_pinhole/shots.py: amplitude = half the von Mises of the tensors' difference, mean = von Mises of their half sum, 338 MPa 0 -> max (rule 24), 529 MPa tensile."""
+    from scipy.interpolate import LinearNDInterpolator
+
+    from docs.dryfire.parts.drawn_sub import CACHE
+    from tools.fe import ccx
+    f, X = {}, {}
+    for n in ("clamp", "dry"):
+        z = np.load(CACHE / load()[n]["key"] / "fields.npz")
+        i = np.unique(z["tets"][z["body"] == 0])
+        q = z["nodes"][i]
+        m = (np.hypot(*(q[:, :2] - C0).T) < RH + CH + 1.5) & (q[:, 2] < ZB + 2.5)
+        X[n], f[n] = q[m], z["stress"][i[m]].astype(float)
+    a = LinearNDInterpolator(X["clamp"], f["clamp"])(X["dry"])
+    ok = np.isfinite(a).all(1)
+    a, b, x = a[ok], f["dry"][ok], X["dry"][ok]
+    s0, su, o = 338.0, 529.0, {"label": "simulated, one density", "nodes": int(ok.sum()), "nodes_left_out": int((~ok).sum())}
+    for k, w in (("whole 5050 N each shot (bound)", 1.0), ("scaled to 1520 N", 1520.0 / 5050.0)):
+        e = a + w * (b - a)
+        amp, mean = ccx.von_mises(e - a) / 2, ccx.von_mises((a + e) / 2)
+        u = amp / ((s0 / 2) / (1 - s0 / 2 / su)) + mean / su
+        i = int(np.argmax(u))
+        o[k] = dict(u=float(u[i]), at=x[i].round(2).tolist(), amplitude_MPa=float(amp[i]), mean_MPa=float(mean[i]), largest_amplitude_MPa=float(amp.max()), highest_vm_MPa=float(ccx.von_mises(e).max()))
+    save("shots", o)
+    print(json.dumps(load()["shots"], indent=1))
+
+
 def cad():
     import gmsh
     gmsh.initialize()
@@ -176,4 +207,4 @@ def cad():
 
 
 if __name__ == "__main__":
-    cad() if sys.argv[1] == "cad" else solve(sys.argv[2:])
+    {"cad": cad, "shots": shots, "solve": lambda: solve(sys.argv[2:])}[sys.argv[1]]()
