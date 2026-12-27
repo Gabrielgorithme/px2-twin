@@ -10,6 +10,7 @@ So the result is the **design of the part**: first does it do its job excellentl
 ## Inputs to use, not re-derive
 - Handoffs and folders of HANDLE-MILL-BONES-1, HANDLE-MILL-BONES-2, HANDLE-MILL-REST, HANDLE-EASY-MILL; HANDLE-CAD-ASM's handoff (what the assembly showed)
 - `docs/handles/fold/grip_a/DESIGN.md`
+- The bow piece's slot from the rear (30 mm deep): with every unknown on its bad side about 80 min, and 0.06 to 0.08 mm of waves on the wall. Keep that direction only with the 30 mm test cut as its first step and the other direction (from below, one set-up more) drawn up as the way out.
 - New tools: he is open to buying some on AliExpress if needed (`run2/lock/6_solidworks.md`). One short list for the whole handle, each with size, what it saves, price and link, "needed" apart from "nice to have"; `TOOLS.md` of MILL-REACH if it exists.
 - The cut checker `C:/PX2work/scratch/mill_all/sim/` (README.md; 13 known-answer tests pass): `hard_spots` shows where a shape is hard to cut and why, `Job` replays a set-up plan and reports what stays uncut, gouges and holder hits. Run both on every final milled part. A face counts as cut with up to 0.2 mm left; no T-cutters; its depth limits follow the provisional REACH.md, so update `RATES`, `OUTS` and the 20/30 mm limits to MILL-REACH's final table first.
 - The Fable reviews `C:/PX2work/scratch/handle_review/*/REVIEW.md`. Faults of the drawn parts that the final designs must have solved, each named in the handoff with how: the grip's three M5x20 bottom out (6.6 mm into a 7.0 tap hole); a 0.44 to 0.84 mm web in the lock area of both grip halves; the links' set-screw holes were in no strength solve; nothing locates the three body parts and the bow piece to each other; pin fits (8 m6 dowels) not stated; the middle wood glued to both halves would lock the key and springs in; the bow piece's face square to its pins instead of tilted 0.24 degrees (handle 0.225 degrees off, key into the tongue handle down); pin A0's set screw can't be reached at any fold angle; at the folded end link and key stop together (one must keep 0.2 to 0.3 mm); the four hinge pins can slide out sideways, held by set screw and glue alone.
@@ -44,3 +45,16 @@ Gabriel, 12-27: "For every agent on the handle mechanism, have a Fable 5.2 agent
 
 ## Out of scope; stop and park if
 The look he chose would have to change to save a lot of time: park with one picture and the hours it saves.
+
+## With the other changes (12-27, `C:/PX2work/scratch/ahead/TOGETHER/AHEAD.md`)
+- **Pin fits, one rule for the whole handle:** an H7 bore grips an m6 dowel. Bores that hold a pin H7 (or tighter), bores that turn on it 8.02 to 8.03; the plans contradict each other today.
+- BONES-1's slot corner clears "the key as drawn" by 0.05 mm and the key has changed: check with the final key. BONES-1 and -2 give different numbers for the same four features: one set.
+- The folded stop is fitted in one place only: the short link's flat (easy to stone, easy to replace); the bow piece's seat is cut to size with the pin holes.
+- The body's threads and groove also carry the riser halves' twist in a dry fire: keep RISER-FLAT's result in view.
+
+## It must come apart again (12-27, `C:/PX2work/scratch/ahead/ASSEMBLY-WALK/AHEAD.md`)
+The final designs together pass its walk: built, opened, a spring changed, closed again, on the real solids, with standard keys. The left grip half comes off sideways without unstringing the bow; every pin is held by shape, not by glue; both locks keep 1 mm or more of key travel in reserve. PLAN.md for Gabriel says in a few lines how he opens it.
+
+## From the audit of the grip halves (12-27)
+Repeat the grip halves' reach check with plain 4 mm shanks (0.1 step-off per flute length), not the 3.8 neck the second checker used, and mark the 19 mm collet nut as something Gabriel measures before cutting.
+- Second plan: its order of work was never replayed move by move and the right half never went through the cut checker (`scratch/mill_all/sim/millsim.py`; it didn't finish). Replay both clampings for both halves of the shape you pick, with the left half's steel screw heads under the skin while the skin is milled. HANDLE-EASY-CAD repeats it on the saved parts.

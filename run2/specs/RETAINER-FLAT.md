@@ -29,3 +29,22 @@ Yes, until 1 January (`run2/lock/2_build.md`). One heavy calculation on this PC 
 
 ## Out of scope; stop and park if
 Nothing goes into the CAD here.
+
+## Work done ahead
+A subagent works ahead on this task since 12-27 18:45: `C:/PX2work/scratch/ahead/RETAINER-FLAT/` (`AHEAD.md`, read only for you). If the page is there, start from it: check its shape against the live CAD and its loads and solves against their sources, then apply; don't solve again what holds. If it isn't there yet, begin with the CAD read-back and look again. Its numbers count only once you have checked them.
+
+## With the other changes (12-27, `C:/PX2work/scratch/ahead/TOGETHER/AHEAD.md`)
+- Its pocket shares about 6 mm of metal with the riser's front screws (RISER-FLAT, RISER-FRONT-HOLE): use the front seat as RISER-FLAT leaves it, or give the result for both.
+- The one-pin option is short exactly in the shot with the hardest cushion. If LIMBCLAMP-ONE's lighter tips lower that push, judge it with both loads, and say which it needs.
+
+## Bench walk of the bow half (12-27, `C:/PX2work/scratch/ahead/BENCH-FRONT/AHEAD.md`; check it)
+- Four of the six M3 nuts under the limb posts can't be held by an ordinary tool (round R3.5 flute, lower limb 1.5 to 2.2 mm away). If the one-pin option is a no: some shape that keeps the nut from turning, or a bought part. Gabriel 12-27: "I can't machine square holes there so careful": no sharp inside corner, R2 or more for his 4 mm cutter, and reachable at that depth. The round R3.55 grooves at two of the holes aren't in the 5 December record; they are there now (the crown was widened on 12-12).
+- Lighter limb tips don't lower the limb's push on its post: judge the pin on today's push.
+- Gabriel 12-27, on the one pin: "Good about the steel pins I'm open to it too, this crossbow has so many screws". If the pin passes at today's push, it is the preferred option.
+
+## The work ahead is complete (12-27, `C:/PX2work/scratch/ahead/RETAINER-FLAT/AHEAD.md`; check it, newer than the lines above)
+- **One pin: no.** The limb pushes 7 to 10 mm beside the post's axis, so the post turns round a single pin and only friction holds it (u 1.42 to 1.55 in a shot, over 2 in a dry fire, hand calculation at friction 0.10). Lighter tips don't help.
+- **Two 3 mm pins per side plus the M5, flat underside: its pick.** No friction needed, worst u 0.53 (hand calculation), no nut, washer, notch or square corner; a 4 mm cutter reaches all of it. Two pins still fit "Good about the steel pins I'm open to it too": he sees the shape first.
+- **Not solved yet:** the contact solve of the new joint (`two_c`, in Winder's queue since 19:12; read the M5's clamp force first, its preload setting was guessed) and today's joint beside it (`today_c`). Re-run them yourself if they aren't there. How do the pins stay in, and how do they come out again?
+- **Post root:** u 0.90 in a dry fire if the cushion is as hard as 100 MPa, today's part too (scaled, not solved). FE-RISER used 200 N per limb there; the dynamic run gives 891 to 1200 N. Solve it at that load; over 0.85, geometry first.
+- Flat edge on the flange with a matching flat in the riser's pocket (inside corners R2.1 to R3): 4.5 mm of metal under the front limb holder's screw becomes 7.3. RISER-FLAT and FEWER-SCREWS both want it: say yes or no.

@@ -31,3 +31,12 @@ Yes, until 1 January (`run2/lock/2_build.md`, "Swarm until 1 January 2027"). Goo
 
 ## Out of scope; stop and park if
 Which exact cutters he owns: give the result per flute length and total length, list as one short question in the handoff what would sharpen it.
+
+## Added 12-27 18:30, for the rework
+Gabriel on his own 4 mm cutters: flutes 10 mm, 12 mm, "maybe 15", **no slimmer neck** (plain 4 mm shank; total length unknown, he is away); he buys what is needed if it is affordable on AliExpress; he has a dial indicator.
+- Make the main table for **these** cutters: 10 to 12 mm flutes, plain shank, and one row or column for 15 mm flutes. The shank rubbing on walls deeper than the flutes: what it does, and how to avoid it (steps, 0.1 to 0.2 left for the last pass). The slim-neck cutter is the comparison.
+- How far out each can stand safely with a usual 50 mm long cutter (how much must stay in the collet), against a 75 mm one.
+- `TOOLS.md`: dial gauge off the list. Is the long 4 mm still the only one to buy? Try again for a real AliExpress link with flute, neck and total length readable (a subagent with the built-in browser may look; no login, no order).
+
+## Work done ahead
+A subagent works ahead on this task since 12-27 18:45: `C:/PX2work/scratch/ahead/MY-CUTTERS/` and `C:/PX2work/scratch/ahead/CUTTER-SHOP/` (`AHEAD.md`, read only for you). If the page is there, start from it: check its shape against the live CAD and its loads and solves against their sources, then apply; don't solve again what holds. If it isn't there yet, begin with the CAD read-back and look again. Its numbers count only once you have checked them.

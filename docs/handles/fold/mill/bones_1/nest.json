@@ -1,0 +1,44 @@
+{
+ "least area": {
+  "box_mm": [
+   104.5,
+   228.4
+  ],
+  "least_gap_mm": 5.36,
+  "right": {
+   "turn_deg": 35,
+   "shift": [
+    41.369,
+    204.516
+   ]
+  },
+  "left": {
+   "turn_deg": 175,
+   "shift": [
+    40.4,
+    13.073
+   ]
+  }
+ },
+ "strip": {
+  "box_mm": [
+   224.4,
+   107.5
+  ],
+  "least_gap_mm": 6.04,
+  "right": {
+   "turn_deg": 95,
+   "shift": [
+    13.075,
+    40.385
+   ]
+  },
+  "left": {
+   "turn_deg": 235,
+   "shift": [
+    200.538,
+    44.369
+   ]
+  }
+ }
+}

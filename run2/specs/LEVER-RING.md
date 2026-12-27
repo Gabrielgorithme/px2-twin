@@ -33,3 +33,24 @@ Yes, until 1 January (`run2/lock/2_build.md`). One heavy calculation on this PC 
 
 ## Out of scope; stop and park if
 A visible outline would change beyond one screw head's place.
+
+## Work done ahead
+A subagent works ahead on this task since 12-27 18:45: `C:/PX2work/scratch/ahead/LEVER-RING/` (`AHEAD.md`, read only for you). If the page is there, start from it: check its shape against the live CAD and its loads and solves against their sources, then apply; don't solve again what holds. If it isn't there yet, begin with the CAD read-back and look again. Its numbers count only once you have checked them.
+
+## Split, 12-27 19:00 (wins over the lines above)
+SolidWorks was reserved 70 % of its time by tasks that were calculating. So this task doesn't open SolidWorks: it ends with the exact shape, margins old against new, clearances, and one edit script per change in `docs/cad/LEVER-RING/` (reads the live geometry back first and stops if it isn't what the design assumed; corrects the feature that makes the shape, named round dimensions; reads the result back). `SMALL-EDITS-CAD` runs the scripts. The CAD read-back steps above become checks inside the script; geometry here comes from the newest export and records.
+
+## With the other changes (12-27, `C:/PX2work/scratch/ahead/TOGETHER/AHEAD.md`)
+- With 0.1 mm of side gap instead of 1.05 a side push on the grip can reach the carriage. Give that side force; GUIDE-PAD halved the front pad's rim on 12-27 and checked it at an assumed 50 N. If the force is higher, solve the rim.
+- PlateArm: LEVER-MAGNET may move the hand bar's screw in it. One shape, one swing check for both.
+
+## Bench walk of the body (12-27, `C:/PX2work/scratch/ahead/BENCH-BODY/AHEAD.md`; check it)
+- The closed holes are the only thing that keeps the crank pin in: give each closed end a small punch hole (about 1.5 mm), or the pin can never be driven out. The lever's pivot pin has no keeper either: the same closed holes in the two arms, if it works (BODY-PINS looks at all four pins; agree with it).
+- The lever's hubs cover the trigger stop bolt and the bushes at every angle: a scallop of about R2.35 in each hub would uncover the bolt with the lever fully open only. Include it if hub strength allows.
+
+## The work ahead is complete (12-27, `C:/PX2work/scratch/ahead/LEVER-RING/AHEAD.md`; check it, newer than the lines above)
+- Its shape: ring R3.5 up to 6.55 from the middle with one flat at 2.84 for the stow step's wall, hole closed outside with a 1.5 punch hole, pin 24 long, mid arm's screw moved 5.7 to part (-16.5, 17.5).
+- **Snapping back, the crank hole's edge is still over yield: 511 MPa of 460 (926 today), one mesh.** Do the finer mesh there through the shared Winder queue. If it stays over 0.85, geometry first (edge round or relief at the hole's mouth, longer ring), before calling it an accepted dent.
+- **Side push:** with the ring a push on the grip reaches the carriage more (100 N: 60 N, 31 today); GUIDE-PAD's 50 N covers about 50 N on the grip. At 150 N the mid arm's rear eye reaches about 540 MPa (hand calculation). Say which side push cocking really gives (hand force limit 120 N along the pull), and give the rear eye more metal if it falls short.
+- The ring gives the pin almost nothing (4 %); the gain is the arm's hole. Don't sell it as a stronger pin.
+- Hub scallop and closed pivot holes: not here (BODY-PINS).

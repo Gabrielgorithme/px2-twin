@@ -28,3 +28,6 @@ The folding handle Gabriel chose is in his CAD after HANDLE-CAD-ASM; the twin st
 
 ## Out of scope; stop and park if
 The look of another part would have to change.
+
+## One read-in for everything (12-27)
+Runs after HANDLE-EASY-CAD (the handle's final parts, `docs/handoffs/HANDLE-EASY-CAD.md`) and SMALL-EDITS-CAD (`docs/handoffs/SMALL-EDITS-CAD.md`; the ring, magnets, bolt arm and sear), so the handle parts as first drawn are never read in. It replaces CAD-RESYNC-HANDLE-2: do that page's steps too (`run2/specs/CAD-RESYNC-HANDLE-2.md`). RISER-FRONT-HOLE only if it was applied. SolidWorks only for the read: all reads first, commit, tell COORDINATOR "SolidWorks free", then work from the record.

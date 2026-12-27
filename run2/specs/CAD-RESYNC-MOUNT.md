@@ -48,3 +48,6 @@ DRYFIRE-PARTS-CAD draws the slimmer, dry-fire-proof mount (Tensioner, cable knob
 
 ## Out of scope; stop and park if
 A changed computed value that these parts don't explain.
+
+## SolidWorks only for the read (12-27)
+The last resync held SolidWorks 109 min for 10 min of use. So: all reads first in one go (record, STEP, clearances of steps 5 and 7), commit them, then tell COORDINATOR "SolidWorks free" and work from the record. The new folding handle is already in his assembly: record it, but its take-up is CAD-RESYNC-HANDLE's.
