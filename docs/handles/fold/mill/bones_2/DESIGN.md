@@ -15,7 +15,7 @@ Two sides is the least possible: the right half has blind threads and a blind pi
 |---|---|---|
 | Times clamped | 3 | **2** |
 | Tilts | 0 | 0 |
-| Faces no cutter reaches | **20 mm2 right, 12 mm2 left** | **0** |
+| Faces no cutter reaches from the two sides | **20 mm2 right, 12 mm2 left** | **0** |
 | Thinnest cutter, longest thin part | 1.5 mm ball, **15 mm long** (left; 14.7 right) | 3 mm, **5 mm deep**, only in the key slots, from inside |
 | Special cutter | R0.75 corner | none: 4 mm with R1.0 corners |
 | Least gap to the side plates | 0.40 | 0.44 |
@@ -89,7 +89,7 @@ One mesh each, "simulated, one density": all under 0.6. The bow piece and links 
 - **Left half, worse:** 202 to 243 MPa, at the edge where the model itself holds the piece. The next spot, away from the support, goes 151 to 157. Still far under target.
 - **2 to 4 % softer** everywhere: the price of the longer cut.
 - The knock-down solve prints a force balance off by 87 N of 200. It is the sideways hold of the short link's middle plane, which can't carry force in its own plane: without that entry applied and held agree within 0.1 N. grip_a's own solve prints the same 87 N, so old and new compare like for like.
-- **Not solved again:** the thumb pulling the lever, folded (u 0.39 as drawn), and the folded lock (0.375). The metal the longer cut removes carried 67 and 16 MPa in them, and the web beside the key slot only gets thicker. `fe.py arm_folded` was still waiting on the solver PC when this closed; run it before the shape goes into the CAD.
+- **Not solved again:** sideways with the handle down (0.470 left, 0.473 right as drawn), the thumb pulling the lever, folded (u 0.39 as drawn), and the folded lock (0.375). The metal the longer cut removes carried 48, 47, 67 and 16 MPa in them, and the web beside the key slot only gets thicker. `fe.py arm_folded` was still waiting on the solver PC when this closed; run it before the shape goes into the CAD.
 
 Changes 5 to 11 are not in the solves: 5, 6 and 9 leave metal where there was none, 7 and 8 touch the screws' own places. The metal that change 1 takes away carried 67 MPa at most in grip_a's eight solves, and what stays within 1.5 mm of it 100 (`notch.json`).
 

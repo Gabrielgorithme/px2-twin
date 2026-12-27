@@ -4,11 +4,11 @@
 Status: ready.
 - The design is `docs/handles/fold/mill/bones_2/DESIGN.md`, the picture `bones_2.png` beside it. Goal as Gabriel put it on 12-27: a better part, not a shop plan. So hours are given as clampings, tilts and awkward cuts, not minutes.
 - **Two clampings instead of three:** inside up (mechanism), then outside up on that flat face, held by the halves' own three screws; the walnut is glued in while the piece stays there.
-- **Found in his current CAD:** the band overhangs the side plates' pocket, 20.5 mm2 (right) and 12.1 mm2 (left) that no cutter reaches. Lengthening one cut that exists already (`Cut_PlateCorner`) removes it. The pocket's end also needed a 1.5 mm ball 15 mm long; now a 4 mm cutter.
+- **Found in his current CAD:** the band overhangs the side plates' pocket, 20.5 mm2 (right) and 12.1 mm2 (left) that no cutter reaches from the two sides (on the left the run's checker gets in from the top edge, with a 1 mm cutter). Lengthening one cut that exists already (`Cut_PlateCorner`) removes it. The pocket's end also needed a 1.5 mm ball 15 mm long; now a 4 mm cutter.
 - 11 small CAD changes, all hidden. Solved again with 1 to 4: worst bone u 0.564, 0.568 as drawn (target 0.85). Fold: nothing new touches.
 - **Not better everywhere:** the left half alone under the knock goes from u 0.439 to 0.528 and is 4 % softer; still far under target.
 - It can be opened again: folded, the left half slides off sideways, 30 mm checked; not with the handle down.
-- **Not solved again:** `arm_folded` (u 0.39 as drawn; was queued on Winder, not back; run stopped) and the folded lock (0.375). The run's cut checker did the left half only: on the right it never finished; there only my own `reach.py` stands.
+- **Not solved again:** `arm_folded` (u 0.39 as drawn; was queued on Winder, not back; run stopped), the folded lock (0.375) and sideways with the handle down (0.470 / 0.473). The run's cut checker did the left half only: on the right it never finished; there only my own `reach.py` stands.
 - **Nothing is in the CAD, nothing was built.** Not done: a move-by-move replay of the order in the run's checker (`Job`); it was checked for shape only (`hard_spots`).
 - Audit first: `fe.py` (its solids come from `solids.py`), then `newshape.py`, which cuts the same functions into the CAD exports for the cutter checks.
 
@@ -16,7 +16,7 @@ Status: ready.
 | Quantity | Value (drawn -> new) | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
 | Clampings per half | 3 -> 2 | fewer | - | plan on paper | DESIGN.md 1, 7 |
-| Area no cutter reaches, right / left | 20.5 / 12.1 -> 0.2 / 0.1 mm2 (mesh noise) | 0 | - | simulated, 0.2 mm grid | reach.json |
+| Area no cutter reaches from the two sides, right / left | 20.5 / 12.1 -> 0.2 / 0.1 mm2 (mesh noise) | 0 | - | simulated, 0.2 mm grid | reach.json |
 | Area a 4 mm cutter can't make, left half (the run's checker) | 62 -> 6.9 mm2 | small | - | simulated, 0.2 mm grid | hard.json |
 | Directions needed, left half (same) | 3 -> 2 | 2 | - | simulated | hard.json |
 | Stick-out, most | 21.7 mm | 25 fine | 3 | simulated, nut radius assumed | reach.json |
