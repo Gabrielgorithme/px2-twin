@@ -21,7 +21,7 @@ Gabriel's goal: very clever parts that do their jobs excellently and are as easy
 3. **Sear stop block (printed, a wear and safety part) can't be changed without breaking bonded pins:** a slot through the right middle and outer plate as proposed, or something cleverer. Plate strength at the slot (dry fire governs, u already 0.84 to 0.85).
 4. **Safety bolt has nothing to turn it by:** the slots proposed, or simpler.
 5. `BUILD_ORDER.md` checked and merged into the bench sheet, with the mistakes that show late and their guards (uncocked push-back of the trigger spring, latch test upside down).
-6. One picture old against new per change, no codes: Gabriel sees each before it goes in his CAD.
+6. One picture old against new per change, no codes, and an edit script for each: BOW-EDITS-CAD draws what passes, he sees it after ("Don't wait for me for CAD", 12-27).
 
 ## Done when
 Every cross pin has a keeper that is shape or a stock part, the block can be changed, the bench sheet has the full order, and each change comes with its picture, strength and what it costs.

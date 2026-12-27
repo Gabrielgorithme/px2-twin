@@ -1,0 +1,62 @@
+{
+ "label": "simulated, grip_a's solves read back",
+ "limit_MPa": 460,
+ "cases": {
+  "tongue_down_spot": {
+   "gone_MPa": 53,
+   "nodes": 1125,
+   "kept_MPa": 68,
+   "nodes_kept": 981,
+   "bone_max_MPa": 261
+  },
+  "grip_right": {
+   "gone_MPa": 38,
+   "nodes": 1485,
+   "kept_MPa": 57,
+   "nodes_kept": 1212,
+   "bone_max_MPa": 260
+  },
+  "grip_left": {
+   "gone_MPa": 44,
+   "nodes": 1446,
+   "kept_MPa": 63,
+   "nodes_kept": 1178,
+   "bone_max_MPa": 202
+  },
+  "side_down_right": {
+   "gone_MPa": 47,
+   "nodes": 1079,
+   "kept_MPa": 73,
+   "nodes_kept": 905,
+   "bone_max_MPa": 218
+  },
+  "side_down": {
+   "gone_MPa": 48,
+   "nodes": 993,
+   "kept_MPa": 69,
+   "nodes_kept": 916,
+   "bone_max_MPa": 216
+  },
+  "side_folded": {
+   "gone_MPa": 50,
+   "nodes": 993,
+   "kept_MPa": 72,
+   "nodes_kept": 916,
+   "bone_max_MPa": 221
+  },
+  "arm_folded": {
+   "gone_MPa": 67,
+   "nodes": 770,
+   "kept_MPa": 100,
+   "nodes_kept": 810,
+   "bone_max_MPa": 180
+  },
+  "lock_folded_fine": {
+   "gone_MPa": 16,
+   "nodes": 704,
+   "kept_MPa": 24,
+   "nodes_kept": 678,
+   "bone_max_MPa": 172
+  }
+ }
+}

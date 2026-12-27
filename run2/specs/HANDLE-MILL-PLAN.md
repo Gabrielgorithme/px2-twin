@@ -57,3 +57,18 @@ The final designs together pass its walk: built, opened, a spring changed, close
 
 ## From the audit of the grip halves (12-27)
 Repeat the grip halves' reach check with plain 4 mm shanks (0.1 step-off per flute length), not the 3.8 neck the second checker used, and mark the 19 mm collet nut as something Gabriel measures before cutting.
+- Second plan: its order of work was never replayed move by move and the right half never went through the cut checker (`scratch/mill_all/sim/millsim.py`; it didn't finish). Replay both clampings for both halves of the shape you pick, with the left half's steel screw heads under the skin while the skin is milled. HANDLE-EASY-CAD repeats it on the saved parts.
+
+## His real cutters (12-27, `run2/lock/6_solidworks.md` "His cutters")
+Plan with what he owns: 4 mm flat, R0.2 or R0.5 with 12 mm flutes and three teeth, smaller flats, a 3 mm ball. Where a plan says 4 mm ball, his 3 mm ball does it (Gabriel 12-27: "can be replaced systematically with a 3mm"): check its reach there. He has no 4 mm with R1.0: his 3 mm ball or a round for his R0.5 does it, or a line "buy this" with what it saves. ER11: nut 19 mm across, check with 16 where it is tight.
+
+## From HANDLE-MILL-REST's audit (12-27)
+The links' set-screw holes: the long link reads u 0.78 on a smooth 3.0 hole (400 N knock, assumed) and no solve has the M3 thread's notch. Keep the first turns of thread out of the peak at the pin bore (a plain 3.2 start there, thread further out), or add metal beside the hole; give the number with the thread's notch counted before the links are redrawn.
+
+Cutter choice is free (Gabriel 12-27: "If needed I'll buy a 4mm ball end mill or use a large corner radius 4mm end mill it's whatever"): take the one that gives the best part with the fewest set-ups, his own first when it does the job as well. Don't bend a shape or add a set-up to avoid a cheap cutter; list any to buy in one line each, with what it saves.
+
+## Depths for his own cutters (12-27, second version, simulated)
+`C:/PX2work/scratch/ahead/MY-CUTTERS/AHEAD.md`: 4 mm with 12 mm flutes takes 12 deep per layer to 15 out, 4 deep to 30, 0.3 to 38, nothing beyond; deeper than the flutes, stay 0.1 further off the wall per flute length. MILL-REACH's audited tables win where they differ. The bow piece's slot needs about 32 out: 0.3 per layer, or stay at 31. Update the rates in `C:/PX2work/scratch/mill_all/sim/millsim.py` before timing or checking anything with it.
+
+## Keep it to set-ups (Gabriel 12-27, wins over everything above on cutting)
+"let's not hyper optimize for specific cuts, just minimizing setups is enough". Decide each part's shape by its number of set-ups, whether one of his cutters reaches every face (a yes/no from REACH.md), its strength and its look. No minutes, feeds, layer plans or test cuts. Whoever draws doesn't wait for them.
