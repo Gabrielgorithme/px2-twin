@@ -1,0 +1,26 @@
+{
+ "shape result_clean, search from the pose of result_clean": {
+  "score": 5.53,
+  "failed": [],
+  "push sideways, deg": 26.3,
+  "room between finger and bow, mm": 0.5
+ },
+ "shape result_clean, search from the pose of final": {
+  "score": 5.66,
+  "failed": [],
+  "push sideways, deg": 27.3,
+  "room between finger and bow, mm": 0.5
+ },
+ "shape final, search from the pose of result_clean": {
+  "score": 5.65,
+  "failed": [],
+  "push sideways, deg": 27.3,
+  "room between finger and bow, mm": 0.5
+ },
+ "shape final, search from the pose of final": {
+  "score": 5.58,
+  "failed": [],
+  "push sideways, deg": 29.6,
+  "room between finger and bow, mm": 0.5
+ }
+}

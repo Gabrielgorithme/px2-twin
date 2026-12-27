@@ -15,6 +15,12 @@ plate: line P35 under "Already on hand"), release block (7075, milled), eccentri
 strings, TPU cushions, the limb-clamp spacers (now black POM from your scrap, P31). Parts you already have are listed
 under "Already on hand" (no cost).
 
+## What the new folding handle needs (HANDLE-GRIP, 12-27)
+
+Nothing ordered; the handle is not in the CAD yet.
+- **New P44: HandleMiddle must be 7075-T6, not 6061-T6.** Its new tongue is the hook the handle locks on: 362 MPa in a knock (simulated, u 0.79 in 7075), 6061 yields at 276.
+  20 mm plate, a piece about 75 x 45. Price not read, so not in the totals.
+
 ## What changed for the cable knobs (MOUNT-TAKEUP, 12-26)
 
 The stronger cable mount in the CAD takes a thicker screw, and since Gabriel's "Yes, round hole" (12-26) the knob sits in a plain hole. Nothing ordered.
