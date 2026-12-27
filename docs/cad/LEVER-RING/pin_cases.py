@@ -32,7 +32,7 @@ def case(kind, load, qa=0., qm=0., hm=.25, hg=8., hb=1., plastic=False, scale=1.
     armb = {"body": 0, "box": [[-1.55 - qa, -1.55 - qa, -8.1], [1.55 + qa, 1.55 + qa, yp - .001 if qa else yp + .01]]}
     midb = {"body": 2, "box": [[-1.6 - qm + sh, -1.6 - qm, .051 if qm else .04], [1.6 + qm + sh, 1.6 + qm, 6.49]]}
     mat = PLASTIC if plastic else "7075-T6"
-    return dict(name=f"leverring_{kind}_{load}_{'fine' if hm < .2 else 'mid'}{'_plastic' if plastic else ''}", geometry={"py": "lever_geo:build", "cache_tag": "geo_v1", "args": dict(kind=kind, angle=a, sign=s, qa=qa, qm=qm)},
+    return dict(name=f"leverring_{kind}_{load}_{'fine' if hm < .25 else 'mid'}{'_plastic' if plastic else ''}{f'_round{qa:g}'.replace('.', 'p') if qa or qm else ''}", geometry={"py": "lever_geo:build", "cache_tag": "geo_v1", "args": dict(kind=kind, angle=a, sign=s, qa=qa, qm=qm)},
                 material=[mat, PIN, mat], allowable=460., h=hg, curvature=cu, converge=False, second_order_linear=False, high_order_optimize=0,
                 straighten_bad=True, first_inc=.2,
                 refine=[dict(at=[0, 0, z0], r=2.0, h=hb) for z0 in (-4., -1.5, 1., 4.)]
