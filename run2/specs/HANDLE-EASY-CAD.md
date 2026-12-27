@@ -35,3 +35,7 @@ A change on the list doesn't fit in the assembly: say which and what is in the w
 ## From the audit of the grip halves (12-27)
 On the saved parts, solve again the 150 N sideways cases and the left half alone: on the final shape only the knock and the right half alone were solved, the sideways u 0.51 is scaled by hand, and the opened room raised the same round from 245 to 262 MPa.
 - If the second plan's shapes are used: also solve side_down and side_down_right again on the final shape (bone u 0.470 and 0.473 as drawn; low risk), beside the arm_folded and folded-lock cases its handoff lists.
+
+## From HANDLE-CAD-ASM's audit (12-27, passed)
+- **HandleBowPiece:** its bow face and M6 seats sit on the bow body's rear face at 23.224 degrees, the hinge was solved on 23.0. Turn the bow face and seats by that 0.22 against the pin bores, then `Key_Gap` back from 1.25 to 0.5 and the key against HandleMiddle's tongue again: 0 overlap. The key's strength and the lock's feel were never solved at the 0.75 mm shorter engagement.
+- **Folded end:** the hard stop and the key's notch fall at the same angle (118.75; the short link is 0.097 mm3 into the bow piece). Give the stop or the notch 0.2 to 0.3 mm so the key drops in with milling tolerance.

@@ -31,3 +31,6 @@ The look of another part would have to change.
 
 ## One read-in for everything (12-27)
 Runs after HANDLE-EASY-CAD (the handle's final parts, `docs/handoffs/HANDLE-EASY-CAD.md`) and SMALL-EDITS-CAD (`docs/handoffs/SMALL-EDITS-CAD.md`; the ring, magnets, bolt arm and sear), so the handle parts as first drawn are never read in. It replaces CAD-RESYNC-HANDLE-2: do that page's steps too (`run2/specs/CAD-RESYNC-HANDLE-2.md`). RISER-FRONT-HOLE only if it was applied. SolidWorks only for the read: all reads first, commit, tell COORDINATOR "SolidWorks free", then work from the record.
+
+## From HANDLE-CAD-ASM's audit (12-27)
+Handle down, the cocking arm hits the grip about 96 degrees into its 132.7. The twin shows cocking with the handle folded (or says so); check no view shows the arm passing through a lowered handle.

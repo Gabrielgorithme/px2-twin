@@ -30,3 +30,6 @@ Yes, until 1 January (`run2/lock/2_build.md`). One heavy calculation on this PC 
 
 ## Out of scope; stop and park if
 A cap screw is over its limit and no simple shape solves it.
+
+## From HANDLE-CAD-ASM's audit (12-27)
+With step 6's sentence for his sheets, add one more: "Fold the handle before cocking": handle down, the arm hits the grip about 96 degrees into its 132.7.
