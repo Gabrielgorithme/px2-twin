@@ -1590,14 +1590,14 @@
  ],
  "tensor_units": "MPa",
  "governing_peak": {
-  "fe_vm_MPa": 85.56,
+  "fe_vm_MPa": 85.86,
   "fe_at_B": [
    -202.487,
    3.248,
    18.898
   ],
-  "twin_vm_MPa": 85.68,
-  "twin_u": 0.2535,
+  "twin_vm_MPa": 85.97,
+  "twin_u": 0.2544,
   "twin_at_B": [
    -202.487,
    -3.343,
@@ -1607,7 +1607,7 @@
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 85.68,
+  "vm_MPa": 85.97,
   "at_B": [
    -202.487,
    -3.343,
@@ -1617,7 +1617,7 @@
  },
  "source_study": "the arm alone, linear, on his part of 12-26, docs/cad/CAD-RESYNC-MOUNT/mount_solve.py latched; one density",
  "fe_case": "CRM_arm_latched",
- "fe_key": "60f96f9ff097398c",
+ "fe_key": "a3fdf7fe0bfe5d0c",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
@@ -1630,11 +1630,11 @@
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
   "n_matching_points": 284,
-  "n_surface_points": 3541,
+  "n_surface_points": 3554,
   "max_rel_diff_pct": 0.29,
   "p95_rel_diff_pct": 0.01,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.589,
+  "max_vertex_to_fe_mm": 0.426,
   "peak_projection_mode": "fe_node"
  },
  "bc_regions": [
@@ -1702,7 +1702,7 @@
   }
  ],
  "unmasked_part_max": {
-  "vm_MPa": 85.68,
+  "vm_MPa": 85.97,
   "at_B": [
    -202.487,
    -3.343,

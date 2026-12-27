@@ -1590,14 +1590,14 @@
  ],
  "tensor_units": "MPa",
  "governing_peak": {
-  "fe_vm_MPa": 347.25,
+  "fe_vm_MPa": 346.31,
   "fe_at_B": [
    -202.487,
    3.248,
    18.898
   ],
-  "twin_vm_MPa": 347.72,
-  "twin_u": 0.7559,
+  "twin_vm_MPa": 346.78,
+  "twin_u": 0.7539,
   "twin_at_B": [
    -202.487,
    -3.343,
@@ -1607,7 +1607,7 @@
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 368.57,
+  "vm_MPa": 370.14,
   "at_B": [
    -229.577,
    10.5,
@@ -1615,9 +1615,9 @@
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
- "source_study": "the arm alone, linear, on his part of 12-26, docs/cad/CAD-RESYNC-MOUNT/mount_solve.py dry; one density. Pocket corner 347 MPa here, 357 in the contact solve and 390 on a finer mesh, which is the one judged (u 0.85)",
+ "source_study": "the arm alone, linear, on his part of 12-26, docs/cad/CAD-RESYNC-MOUNT/mount_solve.py dry; one density. Pocket corner 346 MPa here, 357 in the contact solve and 390 on a finer mesh, which is the one judged (u 0.85)",
  "fe_case": "CRM_arm_dry",
- "fe_key": "881b26b0b4bd6455",
+ "fe_key": "3c64e3085073187c",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
@@ -1629,12 +1629,12 @@
   "peak_value_diff_pct": 0.14,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
-  "n_matching_points": 366,
-  "n_surface_points": 3541,
+  "n_matching_points": 358,
+  "n_surface_points": 3554,
   "max_rel_diff_pct": 0.28,
   "p95_rel_diff_pct": 0.01,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.589,
+  "max_vertex_to_fe_mm": 0.426,
   "peak_projection_mode": "fe_node"
  },
  "bc_regions": [
@@ -1702,7 +1702,7 @@
   }
  ],
  "unmasked_part_max": {
-  "vm_MPa": 347.72,
+  "vm_MPa": 346.78,
   "at_B": [
    -202.487,
    -3.343,
