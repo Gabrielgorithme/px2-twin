@@ -1,0 +1,1169 @@
+{
+ "HandleLeft": {
+  "area_mm2": 6209,
+  "setups": [
+   {
+    "setup": "metal plate, first side",
+    "cutter": "4 mm flat",
+    "reaches_mm2": 2981,
+    "new_mm2": 2981,
+    "deepest_new_below_raw_top_mm": 13.5
+   },
+   {
+    "setup": "metal plate, first side",
+    "cutter": "4 mm ball",
+    "reaches_mm2": 2932,
+    "new_mm2": 4,
+    "deepest_new_below_raw_top_mm": 0.7
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "4 mm flat",
+    "reaches_mm2": 3408,
+    "new_mm2": 2345,
+    "deepest_new_below_raw_top_mm": 15.5
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "3 mm flat",
+    "reaches_mm2": 3683,
+    "new_mm2": 270,
+    "deepest_new_below_raw_top_mm": 15.3
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "4 mm ball",
+    "reaches_mm2": 3227,
+    "new_mm2": 0,
+    "deepest_new_below_raw_top_mm": null
+   },
+   {
+    "setup": "three together, top up",
+    "cutter": "3.0 mm flat",
+    "reaches_mm2": 3722,
+    "new_mm2": 260,
+    "deepest_new_below_raw_top_mm": 12.2
+   },
+   {
+    "setup": "drill guide",
+    "cutter": "4.8 mm flat",
+    "reaches_mm2": 3593,
+    "new_mm2": 345,
+    "deepest_new_below_raw_top_mm": 20.0
+   }
+  ],
+  "not_reached_mm2": 4.1,
+  "where": [
+   [
+    0.8,
+    [
+     -299.8,
+     13.1,
+     8.1
+    ],
+    [
+     -297.8,
+     15.6,
+     9.7
+    ]
+   ],
+   [
+    0.3,
+    [
+     -291.8,
+     12.7,
+     5.5
+    ],
+    [
+     -291.3,
+     14.1,
+     7.0
+    ]
+   ],
+   [
+    0.2,
+    [
+     -282.3,
+     19.9,
+     5.3
+    ],
+    [
+     -282.1,
+     20.0,
+     6.5
+    ]
+   ],
+   [
+    0.2,
+    [
+     -250.2,
+     17.2,
+     12.7
+    ],
+    [
+     -249.5,
+     17.3,
+     13.2
+    ]
+   ],
+   [
+    0.1,
+    [
+     -229.4,
+     13.4,
+     19.6
+    ],
+    [
+     -229.4,
+     13.4,
+     19.6
+    ]
+   ],
+   [
+    0.1,
+    [
+     -226.7,
+     13.2,
+     14.1
+    ],
+    [
+     -226.7,
+     13.2,
+     14.1
+    ]
+   ],
+   [
+    0.1,
+    [
+     -291.6,
+     17.0,
+     6.4
+    ],
+    [
+     -291.6,
+     17.0,
+     6.4
+    ]
+   ],
+   [
+    0.1,
+    [
+     -290.4,
+     17.5,
+     8.4
+    ],
+    [
+     -290.4,
+     17.5,
+     8.4
+    ]
+   ],
+   [
+    0.1,
+    [
+     -291.1,
+     13.5,
+     11.0
+    ],
+    [
+     -291.1,
+     13.5,
+     11.0
+    ]
+   ],
+   [
+    0.1,
+    [
+     -301.2,
+     14.9,
+     15.1
+    ],
+    [
+     -301.2,
+     14.9,
+     15.1
+    ]
+   ],
+   [
+    0.1,
+    [
+     -299.0,
+     13.8,
+     13.8
+    ],
+    [
+     -299.0,
+     13.8,
+     13.8
+    ]
+   ],
+   [
+    0.1,
+    [
+     -301.3,
+     20.0,
+     15.3
+    ],
+    [
+     -301.3,
+     20.0,
+     15.3
+    ]
+   ]
+  ]
+ },
+ "HandleRight": {
+  "area_mm2": 6525,
+  "setups": [
+   {
+    "setup": "metal plate, first side",
+    "cutter": "4 mm flat",
+    "reaches_mm2": 2972,
+    "new_mm2": 2972,
+    "deepest_new_below_raw_top_mm": 13.5
+   },
+   {
+    "setup": "metal plate, first side",
+    "cutter": "4 mm ball",
+    "reaches_mm2": 2924,
+    "new_mm2": 3,
+    "deepest_new_below_raw_top_mm": 0.7
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "4 mm flat",
+    "reaches_mm2": 4000,
+    "new_mm2": 2927,
+    "deepest_new_below_raw_top_mm": 15.5
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "3 mm flat",
+    "reaches_mm2": 4013,
+    "new_mm2": 11,
+    "deepest_new_below_raw_top_mm": 15.5
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "2 mm flat",
+    "reaches_mm2": 4018,
+    "new_mm2": 4,
+    "deepest_new_below_raw_top_mm": 14.5
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "4 mm ball",
+    "reaches_mm2": 3709,
+    "new_mm2": 0,
+    "deepest_new_below_raw_top_mm": null
+   },
+   {
+    "setup": "three together, top up",
+    "cutter": "3.0 mm flat",
+    "reaches_mm2": 3617,
+    "new_mm2": 258,
+    "deepest_new_below_raw_top_mm": 12.2
+   },
+   {
+    "setup": "drill guide",
+    "cutter": "4.8 mm flat",
+    "reaches_mm2": 3515,
+    "new_mm2": 341,
+    "deepest_new_below_raw_top_mm": 20.0
+   }
+  ],
+  "not_reached_mm2": 9.4,
+  "where": [
+   [
+    0.8,
+    [
+     -275.9,
+     -23.2,
+     11.3
+    ],
+    [
+     -275.6,
+     -22.9,
+     13.8
+    ]
+   ],
+   [
+    0.5,
+    [
+     -278.3,
+     -23.2,
+     15.3
+    ],
+    [
+     -276.3,
+     -22.9,
+     16.6
+    ]
+   ],
+   [
+    0.5,
+    [
+     -276.3,
+     -23.0,
+     2.6
+    ],
+    [
+     -275.9,
+     -22.8,
+     3.9
+    ]
+   ],
+   [
+    0.4,
+    [
+     -299.1,
+     -14.5,
+     8.5
+    ],
+    [
+     -298.1,
+     -13.5,
+     9.1
+    ]
+   ],
+   [
+    0.4,
+    [
+     -275.1,
+     -23.2,
+     7.2
+    ],
+    [
+     -273.5,
+     -22.8,
+     8.0
+    ]
+   ],
+   [
+    0.3,
+    [
+     -223.1,
+     -11.6,
+     15.6
+    ],
+    [
+     -222.9,
+     -11.6,
+     16.4
+    ]
+   ],
+   [
+    0.3,
+    [
+     -249.6,
+     -17.3,
+     13.1
+    ],
+    [
+     -248.3,
+     -17.2,
+     13.8
+    ]
+   ],
+   [
+    0.3,
+    [
+     -246.8,
+     -17.2,
+     14.4
+    ],
+    [
+     -245.6,
+     -17.2,
+     14.6
+    ]
+   ],
+   [
+    0.3,
+    [
+     -290.8,
+     -12.8,
+     7.5
+    ],
+    [
+     -290.2,
+     -12.5,
+     8.8
+    ]
+   ],
+   [
+    0.3,
+    [
+     -292.1,
+     -15.2,
+     5.4
+    ],
+    [
+     -291.4,
+     -13.4,
+     6.0
+    ]
+   ],
+   [
+    0.3,
+    [
+     -281.8,
+     -23.2,
+     15.8
+    ],
+    [
+     -280.8,
+     -23.2,
+     16.4
+    ]
+   ],
+   [
+    0.3,
+    [
+     -269.3,
+     -22.9,
+     5.9
+    ],
+    [
+     -269.2,
+     -22.5,
+     6.2
+    ]
+   ]
+  ]
+ },
+ "HandleMiddle": {
+  "area_mm2": 7236,
+  "setups": [
+   {
+    "setup": "metal plate, first side",
+    "cutter": "4 mm flat",
+    "reaches_mm2": 3726,
+    "new_mm2": 3726,
+    "deepest_new_below_raw_top_mm": 15.4
+   },
+   {
+    "setup": "metal plate, first side",
+    "cutter": "2 mm flat",
+    "reaches_mm2": 3740,
+    "new_mm2": 14,
+    "deepest_new_below_raw_top_mm": 11.9
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "4 mm flat",
+    "reaches_mm2": 3719,
+    "new_mm2": 1535,
+    "deepest_new_below_raw_top_mm": 15.4
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "2 mm flat",
+    "reaches_mm2": 3735,
+    "new_mm2": 0,
+    "deepest_new_below_raw_top_mm": null
+   },
+   {
+    "setup": "three together, top up",
+    "cutter": "3.0 mm flat",
+    "reaches_mm2": 4724,
+    "new_mm2": 1385,
+    "deepest_new_below_raw_top_mm": 23.2
+   },
+   {
+    "setup": "three together, top up",
+    "cutter": "4 mm ball",
+    "reaches_mm2": 3983,
+    "new_mm2": 181,
+    "deepest_new_below_raw_top_mm": 10.1
+   },
+   {
+    "setup": "drill guide",
+    "cutter": "4.8 mm flat",
+    "reaches_mm2": 4394,
+    "new_mm2": 392,
+    "deepest_new_below_raw_top_mm": 23.0
+   }
+  ],
+  "not_reached_mm2": 3.5,
+  "where": [
+   [
+    0.4,
+    [
+     -287.1,
+     0.3,
+     8.4
+    ],
+    [
+     -286.9,
+     1.6,
+     8.9
+    ]
+   ],
+   [
+    0.4,
+    [
+     -311.8,
+     -4.0,
+     -0.0
+    ],
+    [
+     -309.0,
+     -4.0,
+     -0.0
+    ]
+   ],
+   [
+    0.1,
+    [
+     -284.7,
+     6.1,
+     13.4
+    ],
+    [
+     -284.7,
+     6.1,
+     13.4
+    ]
+   ],
+   [
+    0.1,
+    [
+     -284.5,
+     6.1,
+     15.3
+    ],
+    [
+     -284.5,
+     6.1,
+     15.3
+    ]
+   ],
+   [
+    0.1,
+    [
+     -284.1,
+     6.1,
+     17.1
+    ],
+    [
+     -284.1,
+     6.1,
+     17.1
+    ]
+   ],
+   [
+    0.1,
+    [
+     -284.5,
+     6.1,
+     4.1
+    ],
+    [
+     -284.5,
+     6.1,
+     4.1
+    ]
+   ],
+   [
+    0.1,
+    [
+     -284.3,
+     6.1,
+     0.8
+    ],
+    [
+     -284.3,
+     6.1,
+     0.8
+    ]
+   ],
+   [
+    0.1,
+    [
+     -288.9,
+     -0.0,
+     4.2
+    ],
+    [
+     -288.9,
+     -0.0,
+     4.2
+    ]
+   ],
+   [
+    0.1,
+    [
+     -288.6,
+     2.0,
+     5.1
+    ],
+    [
+     -288.6,
+     2.0,
+     5.1
+    ]
+   ],
+   [
+    0.1,
+    [
+     -284.7,
+     -6.2,
+     6.5
+    ],
+    [
+     -284.7,
+     -6.2,
+     6.5
+    ]
+   ],
+   [
+    0.1,
+    [
+     -270.6,
+     3.2,
+     0.0
+    ],
+    [
+     -270.6,
+     3.2,
+     0.0
+    ]
+   ],
+   [
+    0.1,
+    [
+     -270.8,
+     5.4,
+     0.1
+    ],
+    [
+     -270.8,
+     5.4,
+     0.1
+    ]
+   ]
+  ]
+ },
+ "HandleLinkLong_Left": {
+  "area_mm2": 2227,
+  "setups": [
+   {
+    "setup": "metal plate, first side",
+    "cutter": "3 mm flat",
+    "reaches_mm2": 1300,
+    "new_mm2": 1300,
+    "deepest_new_below_raw_top_mm": 5.5
+   },
+   {
+    "setup": "metal plate, first side",
+    "cutter": "4 mm ball",
+    "reaches_mm2": 1300,
+    "new_mm2": 0,
+    "deepest_new_below_raw_top_mm": null
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "3 mm flat",
+    "reaches_mm2": 1391,
+    "new_mm2": 861,
+    "deepest_new_below_raw_top_mm": 14.2
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "4 mm ball",
+    "reaches_mm2": 1391,
+    "new_mm2": 0,
+    "deepest_new_below_raw_top_mm": null
+   },
+   {
+    "setup": "pins on the vice",
+    "cutter": "2.2 mm flat",
+    "reaches_mm2": 1656,
+    "new_mm2": 27,
+    "deepest_new_below_raw_top_mm": 3.6
+   },
+   {
+    "setup": "pins on the vice, turned",
+    "cutter": "2.2 mm flat",
+    "reaches_mm2": 1528,
+    "new_mm2": 40,
+    "deepest_new_below_raw_top_mm": 5.6
+   }
+  ],
+  "not_reached_mm2": 0.0
+ },
+ "HandleLinkLong_Right": {
+  "area_mm2": 2227,
+  "setups": [
+   {
+    "setup": "metal plate, first side",
+    "cutter": "3 mm flat",
+    "reaches_mm2": 1389,
+    "new_mm2": 1389,
+    "deepest_new_below_raw_top_mm": 5.5
+   },
+   {
+    "setup": "metal plate, first side",
+    "cutter": "4 mm ball",
+    "reaches_mm2": 1388,
+    "new_mm2": 0,
+    "deepest_new_below_raw_top_mm": null
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "3 mm flat",
+    "reaches_mm2": 1304,
+    "new_mm2": 771,
+    "deepest_new_below_raw_top_mm": 14.2
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "4 mm ball",
+    "reaches_mm2": 1303,
+    "new_mm2": 0,
+    "deepest_new_below_raw_top_mm": null
+   },
+   {
+    "setup": "pins on the vice",
+    "cutter": "2.2 mm flat",
+    "reaches_mm2": 1652,
+    "new_mm2": 27,
+    "deepest_new_below_raw_top_mm": 3.6
+   },
+   {
+    "setup": "pins on the vice, turned",
+    "cutter": "2.2 mm flat",
+    "reaches_mm2": 1528,
+    "new_mm2": 40,
+    "deepest_new_below_raw_top_mm": 5.6
+   }
+  ],
+  "not_reached_mm2": 0.0
+ },
+ "HandleLinkShort": {
+  "area_mm2": 1633,
+  "setups": [
+   {
+    "setup": "metal plate, first side",
+    "cutter": "3 mm flat",
+    "reaches_mm2": 1195,
+    "new_mm2": 1195,
+    "deepest_new_below_raw_top_mm": 8.5
+   },
+   {
+    "setup": "metal plate, first side",
+    "cutter": "4 mm ball",
+    "reaches_mm2": 1195,
+    "new_mm2": 0,
+    "deepest_new_below_raw_top_mm": null
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "3 mm flat",
+    "reaches_mm2": 1190,
+    "new_mm2": 394,
+    "deepest_new_below_raw_top_mm": 12.6
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "4 mm ball",
+    "reaches_mm2": 1190,
+    "new_mm2": 0,
+    "deepest_new_below_raw_top_mm": null
+   },
+   {
+    "setup": "pins on the vice",
+    "cutter": "2.2 mm flat",
+    "reaches_mm2": 1031,
+    "new_mm2": 21,
+    "deepest_new_below_raw_top_mm": 2.8
+   },
+   {
+    "setup": "pins on the vice, turned",
+    "cutter": "2.2 mm flat",
+    "reaches_mm2": 890,
+    "new_mm2": 23,
+    "deepest_new_below_raw_top_mm": 3.2
+   }
+  ],
+  "not_reached_mm2": 0.0
+ },
+ "HandleLever": {
+  "area_mm2": 1083,
+  "setups": [
+   {
+    "setup": "metal plate, first side",
+    "cutter": "3 mm flat",
+    "reaches_mm2": 682,
+    "new_mm2": 682,
+    "deepest_new_below_raw_top_mm": 5.5
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "3 mm flat",
+    "reaches_mm2": 710,
+    "new_mm2": 353,
+    "deepest_new_below_raw_top_mm": 14.2
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "4 mm ball",
+    "reaches_mm2": 676,
+    "new_mm2": 8,
+    "deepest_new_below_raw_top_mm": 14.4
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "2 mm ball",
+    "reaches_mm2": 746,
+    "new_mm2": 35,
+    "deepest_new_below_raw_top_mm": 14.6
+   }
+  ],
+  "not_reached_mm2": 3.6,
+  "where": [
+   [
+    3.5,
+    [
+     14.2,
+     3.4,
+     -3.6
+    ],
+    [
+     23.7,
+     3.7,
+     -3.4
+    ]
+   ],
+   [
+    0.1,
+    [
+     10.2,
+     3.0,
+     -3.8
+    ],
+    [
+     10.4,
+     3.0,
+     -3.2
+    ]
+   ],
+   [
+    0.0,
+    [
+     11.7,
+     3.0,
+     -1.3
+    ],
+    [
+     11.8,
+     3.0,
+     -1.2
+    ]
+   ]
+  ]
+ },
+ "HandleSpacer": {
+  "area_mm2": 515,
+  "setups": [
+   {
+    "setup": "metal plate, first side",
+    "cutter": "3 mm flat",
+    "reaches_mm2": 458,
+    "new_mm2": 458,
+    "deepest_new_below_raw_top_mm": 8.9
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "3 mm flat",
+    "reaches_mm2": 458,
+    "new_mm2": 58,
+    "deepest_new_below_raw_top_mm": 7.1
+   }
+  ],
+  "not_reached_mm2": 0.0
+ },
+ "HandleWoodMiddle": {
+  "area_mm2": 13508,
+  "setups": [
+   {
+    "setup": "the board's planed underside",
+    "cutter": "4 mm flat",
+    "reaches_mm2": 9532,
+    "new_mm2": 9532,
+    "deepest_new_below_raw_top_mm": 8.3
+   },
+   {
+    "setup": "walnut board",
+    "cutter": "4 mm flat",
+    "reaches_mm2": 9525,
+    "new_mm2": 3924,
+    "deepest_new_below_raw_top_mm": 9.9
+   },
+   {
+    "setup": "walnut board",
+    "cutter": "2 mm flat",
+    "reaches_mm2": 9571,
+    "new_mm2": 44,
+    "deepest_new_below_raw_top_mm": 10.0
+   }
+  ],
+  "not_reached_mm2": 8.3,
+  "where": [
+   [
+    8.3,
+    [
+     2.3,
+     -4.0,
+     -0.2
+    ],
+    [
+     2.9,
+     4.1,
+     0.5
+    ]
+   ]
+  ]
+ },
+ "HandleCheekLeft": {
+  "area_mm2": 1355,
+  "setups": [
+   {
+    "setup": "walnut board",
+    "cutter": "4 mm flat",
+    "reaches_mm2": 799,
+    "new_mm2": 799,
+    "deepest_new_below_raw_top_mm": 6.5
+   },
+   {
+    "setup": "walnut board",
+    "cutter": "2 mm flat",
+    "reaches_mm2": 799,
+    "new_mm2": 0,
+    "deepest_new_below_raw_top_mm": null
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "4 mm ball",
+    "reaches_mm2": 810,
+    "new_mm2": 554,
+    "deepest_new_below_raw_top_mm": 6.8
+   }
+  ],
+  "not_reached_mm2": 1.4,
+  "where": [
+   [
+    0.7,
+    [
+     17.0,
+     23.0,
+     6.0
+    ],
+    [
+     18.5,
+     23.3,
+     6.5
+    ]
+   ],
+   [
+    0.2,
+    [
+     -2.4,
+     20.1,
+     8.7
+    ],
+    [
+     5.0,
+     20.1,
+     8.7
+    ]
+   ],
+   [
+    0.2,
+    [
+     -11.3,
+     20.1,
+     8.7
+    ],
+    [
+     -5.8,
+     20.1,
+     8.7
+    ]
+   ],
+   [
+    0.1,
+    [
+     15.2,
+     20.1,
+     8.7
+    ],
+    [
+     17.2,
+     20.1,
+     8.7
+    ]
+   ],
+   [
+    0.0,
+    [
+     -13.2,
+     20.1,
+     8.7
+    ],
+    [
+     -12.8,
+     20.1,
+     8.7
+    ]
+   ],
+   [
+    0.0,
+    [
+     -4.2,
+     20.1,
+     8.7
+    ],
+    [
+     -4.2,
+     20.1,
+     8.7
+    ]
+   ],
+   [
+    0.0,
+    [
+     9.1,
+     20.1,
+     8.7
+    ],
+    [
+     9.1,
+     20.1,
+     8.7
+    ]
+   ]
+  ]
+ },
+ "HandleCheekRight": {
+  "area_mm2": 1360,
+  "setups": [
+   {
+    "setup": "walnut board",
+    "cutter": "4 mm flat",
+    "reaches_mm2": 804,
+    "new_mm2": 804,
+    "deepest_new_below_raw_top_mm": 6.6
+   },
+   {
+    "setup": "walnut board",
+    "cutter": "2 mm flat",
+    "reaches_mm2": 804,
+    "new_mm2": 0,
+    "deepest_new_below_raw_top_mm": null
+   },
+   {
+    "setup": "metal plate, turned over",
+    "cutter": "4 mm ball",
+    "reaches_mm2": 815,
+    "new_mm2": 555,
+    "deepest_new_below_raw_top_mm": 6.9
+   }
+  ],
+  "not_reached_mm2": 2.0,
+  "where": [
+   [
+    1.3,
+    [
+     16.2,
+     -23.3,
+     6.0
+    ],
+    [
+     18.5,
+     -23.0,
+     6.6
+    ]
+   ],
+   [
+    0.5,
+    [
+     1.8,
+     -20.1,
+     8.7
+    ],
+    [
+     13.3,
+     -20.1,
+     8.7
+    ]
+   ],
+   [
+    0.1,
+    [
+     -11.4,
+     -20.1,
+     8.7
+    ],
+    [
+     -8.9,
+     -20.1,
+     8.7
+    ]
+   ],
+   [
+    0.0,
+    [
+     -1.3,
+     -20.1,
+     8.7
+    ],
+    [
+     -0.7,
+     -20.1,
+     8.7
+    ]
+   ],
+   [
+    0.0,
+    [
+     17.7,
+     -20.1,
+     8.7
+    ],
+    [
+     18.0,
+     -20.1,
+     8.7
+    ]
+   ],
+   [
+    0.0,
+    [
+     14.9,
+     -20.1,
+     8.7
+    ],
+    [
+     15.2,
+     -20.1,
+     8.7
+    ]
+   ],
+   [
+    0.0,
+    [
+     -6.2,
+     -20.1,
+     8.7
+    ],
+    [
+     -4.9,
+     -20.1,
+     8.7
+    ]
+   ]
+  ]
+ }
+}
