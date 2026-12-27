@@ -1,0 +1,10809 @@
+{
+ "inputs": {
+  "ktc_6061": [
+   820,
+   660,
+   870
+  ],
+  "krc_6061": [
+   375,
+   100,
+   420
+  ],
+  "kte_6061": [
+   9,
+   6,
+   21
+  ],
+  "kre_6061": [
+   9,
+   6,
+   23
+  ],
+  "ktc_7075": [
+   900,
+   796,
+   970
+  ],
+  "krc_7075": [
+   250,
+   169,
+   420
+  ],
+  "kte_7075": [
+   14,
+   7,
+   28
+  ],
+  "kre_7075": [
+   16,
+   8,
+   31
+  ],
+  "k_machine": [
+   1500,
+   4000,
+   600
+  ],
+  "k_tilt": [
+   4000000.0,
+   10000000.0,
+   2000000.0
+  ],
+  "d_stiff": [
+   0.76,
+   0.8,
+   0.7
+  ],
+  "zeta": [
+   0.02,
+   0.03,
+   0.01
+  ],
+  "c_pd": [
+   140.0,
+   170.0,
+   50.0
+  ]
+ },
+ "fixed": {
+  "rpm": 24000,
+  "E_carbide": 585000.0,
+  "core_x_D": 0.55,
+  "breaking_MPa": 2500.0,
+  "work_MPa": 800.0,
+  "power_W": 300.0,
+  "runout": 0.015,
+  "flutes": 3
+ },
+ "his_cuts": {
+  "15_nominal": {
+   "side": {
+    "ap": 12,
+    "ae": 0.2,
+    "feed": 2000.0,
+    "cm3_min": 4.8,
+    "wall_err": 0.0397,
+    "peak_N": 85.5,
+    "stress_MPa": 591.0,
+    "power_W": 183.0
+   },
+   "side_chatter_ap": 13.0,
+   "slot": {
+    "ap": 0.7,
+    "ae": 4,
+    "feed": 1000.0,
+    "cm3_min": 2.8,
+    "wall_err": 0.0144,
+    "peak_N": 27.8,
+    "stress_MPa": 340.0,
+    "power_W": 85.8
+   },
+   "slot_chatter_ap": 13.0
+  },
+  "15_hard": {
+   "side": {
+    "ap": 12,
+    "ae": 0.2,
+    "feed": 2000.0,
+    "cm3_min": 4.8,
+    "wall_err": 0.175,
+    "peak_N": 156.0,
+    "stress_MPa": 1090.0,
+    "power_W": 342.0
+   },
+   "side_chatter_ap": 1.5,
+   "slot": {
+    "ap": 0.7,
+    "ae": 4,
+    "feed": 1000.0,
+    "cm3_min": 2.8,
+    "wall_err": 0.0502,
+    "peak_N": 42.8,
+    "stress_MPa": 523.0,
+    "power_W": 151.0
+   },
+   "slot_chatter_ap": 0.0
+  },
+  "15_kind": {
+   "side": {
+    "ap": 12,
+    "ae": 0.2,
+    "feed": 2000.0,
+    "cm3_min": 4.8,
+    "wall_err": 0.0131,
+    "peak_N": 58.5,
+    "stress_MPa": 403.0,
+    "power_W": 131.0
+   },
+   "side_chatter_ap": 13.0,
+   "slot": {
+    "ap": 0.7,
+    "ae": 4,
+    "feed": 1000.0,
+    "cm3_min": 2.8,
+    "wall_err": 0.00568,
+    "peak_N": 19.5,
+    "stress_MPa": 238.0,
+    "power_W": 62.5
+   },
+   "slot_chatter_ap": 13.0
+  },
+  "20_nominal": {
+   "side": {
+    "ap": 12,
+    "ae": 0.2,
+    "feed": 2000.0,
+    "cm3_min": 4.8,
+    "wall_err": 0.0573,
+    "peak_N": 85.5,
+    "stress_MPa": 1020.0,
+    "power_W": 183.0
+   },
+   "side_chatter_ap": 3.0,
+   "slot": {
+    "ap": 0.7,
+    "ae": 4,
+    "feed": 1000.0,
+    "cm3_min": 2.8,
+    "wall_err": 0.0239,
+    "peak_N": 27.8,
+    "stress_MPa": 483.0,
+    "power_W": 85.8
+   },
+   "slot_chatter_ap": 0.1
+  },
+  "20_hard": {
+   "side": {
+    "ap": 12,
+    "ae": 0.2,
+    "feed": 2000.0,
+    "cm3_min": 4.8,
+    "wall_err": 0.233,
+    "peak_N": 156.0,
+    "stress_MPa": 1890.0,
+    "power_W": 342.0
+   },
+   "side_chatter_ap": 0.5,
+   "slot": {
+    "ap": 0.7,
+    "ae": 4,
+    "feed": 1000.0,
+    "cm3_min": 2.8,
+    "wall_err": 0.0729,
+    "peak_N": 42.8,
+    "stress_MPa": 747.0,
+    "power_W": 151.0
+   },
+   "slot_chatter_ap": 0.0
+  },
+  "20_kind": {
+   "side": {
+    "ap": 12,
+    "ae": 0.2,
+    "feed": 2000.0,
+    "cm3_min": 4.8,
+    "wall_err": 0.0216,
+    "peak_N": 58.5,
+    "stress_MPa": 693.0,
+    "power_W": 131.0
+   },
+   "side_chatter_ap": 18.0,
+   "slot": {
+    "ap": 0.7,
+    "ae": 4,
+    "feed": 1000.0,
+    "cm3_min": 2.8,
+    "wall_err": 0.0109,
+    "peak_N": 19.5,
+    "stress_MPa": 337.0,
+    "power_W": 62.5
+   },
+   "slot_chatter_ap": 2.5
+  },
+  "25_nominal": {
+   "side": {
+    "ap": 12,
+    "ae": 0.2,
+    "feed": 2000.0,
+    "cm3_min": 4.8,
+    "wall_err": 0.0883,
+    "peak_N": 85.5,
+    "stress_MPa": 1490.0,
+    "power_W": 183.0
+   },
+   "side_chatter_ap": 0.9000000000000001,
+   "slot": {
+    "ap": 0.7,
+    "ae": 4,
+    "feed": 1000.0,
+    "cm3_min": 2.8,
+    "wall_err": 0.0452,
+    "peak_N": 27.8,
+    "stress_MPa": 647.0,
+    "power_W": 85.8
+   },
+   "slot_chatter_ap": 0.0
+  },
+  "25_hard": {
+   "side": {
+    "ap": 12,
+    "ae": 0.2,
+    "feed": 2000.0,
+    "cm3_min": 4.8,
+    "wall_err": 0.329,
+    "peak_N": 156.0,
+    "stress_MPa": 2790.0,
+    "power_W": 342.0
+   },
+   "side_chatter_ap": 0.25,
+   "slot": {
+    "ap": 0.7,
+    "ae": 4,
+    "feed": 1000.0,
+    "cm3_min": 2.8,
+    "wall_err": 0.123,
+    "peak_N": 42.8,
+    "stress_MPa": 1010.0,
+    "power_W": 151.0
+   },
+   "slot_chatter_ap": 0.0
+  },
+  "25_kind": {
+   "side": {
+    "ap": 12,
+    "ae": 0.2,
+    "feed": 2000.0,
+    "cm3_min": 4.8,
+    "wall_err": 0.0354,
+    "peak_N": 58.5,
+    "stress_MPa": 1010.0,
+    "power_W": 131.0
+   },
+   "side_chatter_ap": 3.0,
+   "slot": {
+    "ap": 0.7,
+    "ae": 4,
+    "feed": 1000.0,
+    "cm3_min": 2.8,
+    "wall_err": 0.0227,
+    "peak_N": 19.5,
+    "stress_MPa": 449.0,
+    "power_W": 62.5
+   },
+   "slot_chatter_ap": 0.15000000000000002
+  }
+ },
+ "table": {
+  "D4_tip_10": {
+   "k_tip_N_mm": 8190.0,
+   "f1_Hz": 29000.0,
+   "flute": 8,
+   "7075": {
+    "side_0.05": {
+     "ap": 4,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 3.23,
+     "wall_err": 0.0255,
+     "peak_N": 66.9,
+     "stress_MPa": 446.0,
+     "power_W": 135.0
+    },
+    "side_0.02": {
+     "ap": 4,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 2.42,
+     "wall_err": 0.0196,
+     "peak_N": 52.4,
+     "stress_MPa": 362.0,
+     "power_W": 111.0
+    },
+    "side_0.05_hard": {
+     "ap": 1.5,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 1.21,
+     "wall_err": 0.0446,
+     "peak_N": 92.5,
+     "stress_MPa": 639.0,
+     "power_W": 84.3
+    },
+    "side_0.05_kind": {
+     "ap": 4,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 3.23,
+     "wall_err": 0.00696,
+     "peak_N": 42.3,
+     "stress_MPa": 279.0,
+     "power_W": 86.3
+    },
+    "slot_0.05": {
+     "ap": 1.5,
+     "ae": 4,
+     "feed": 1440.0,
+     "cm3_min": 8.64,
+     "wall_err": 0.0326,
+     "peak_N": 81.0,
+     "stress_MPa": 563.0,
+     "power_W": 288.0
+    },
+    "slot_0.02": {
+     "ap": 0.7,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 5.64,
+     "wall_err": 0.0185,
+     "peak_N": 42.7,
+     "stress_MPa": 313.0,
+     "power_W": 159.0
+    },
+    "slot_0.05_hard": {
+     "ap": 0.2,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 1.61,
+     "wall_err": 0.018,
+     "peak_N": 17.6,
+     "stress_MPa": 134.0,
+     "power_W": 68.3
+    },
+    "slot_0.05_kind": {
+     "ap": 1.5,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 12.1,
+     "wall_err": 0.0125,
+     "peak_N": 66.7,
+     "stress_MPa": 463.0,
+     "power_W": 240.0
+    },
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0059,
+       0.0015
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.009,
+       0.0021
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0165,
+       0.006
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0215,
+       0.0086
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0325,
+       0.0161
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.054,
+       0.0336
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 4,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 3.23,
+     "wall_err": 0.0178,
+     "peak_N": 49.6,
+     "stress_MPa": 328.0,
+     "power_W": 100.0
+    },
+    "side_0.02": {
+     "ap": 4,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 3.23,
+     "wall_err": 0.0178,
+     "peak_N": 49.6,
+     "stress_MPa": 328.0,
+     "power_W": 100.0
+    },
+    "side_0.05_hard": {
+     "ap": 3,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 1.81,
+     "wall_err": 0.0495,
+     "peak_N": 70.3,
+     "stress_MPa": 485.0,
+     "power_W": 111.0
+    },
+    "side_0.05_kind": {
+     "ap": 4,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 3.23,
+     "wall_err": 0.00536,
+     "peak_N": 34.1,
+     "stress_MPa": 225.0,
+     "power_W": 72.8
+    },
+    "slot_0.05": {
+     "ap": 1.5,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 12.1,
+     "wall_err": 0.0314,
+     "peak_N": 76.9,
+     "stress_MPa": 535.0,
+     "power_W": 267.0
+    },
+    "slot_0.02": {
+     "ap": 1,
+     "ae": 4,
+     "feed": 1440.0,
+     "cm3_min": 5.76,
+     "wall_err": 0.0171,
+     "peak_N": 44.8,
+     "stress_MPa": 322.0,
+     "power_W": 147.0
+    },
+    "slot_0.05_hard": {
+     "ap": 0.5,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 4.03,
+     "wall_err": 0.0365,
+     "peak_N": 36.8,
+     "stress_MPa": 273.0,
+     "power_W": 138.0
+    },
+    "slot_0.05_kind": {
+     "ap": 2,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 16.1,
+     "wall_err": 0.0136,
+     "peak_N": 71.6,
+     "stress_MPa": 480.0,
+     "power_W": 268.0
+    },
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0036,
+       0.001
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0056,
+       0.0013
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.01,
+       0.0025
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0161,
+       0.0055
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0262,
+       0.0113
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0433,
+       0.0248
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "ball": {
+    "7075": {
+     "nominal": {
+      "peak_N": 7.3,
+      "err": 0.0058,
+      "ridge": 0.0014
+     },
+     "hard": {
+      "peak_N": 13.8,
+      "err": 0.0254,
+      "ridge": 0.0014
+     }
+    },
+    "6061": {
+     "nominal": {
+      "peak_N": 5.8,
+      "err": 0.0046,
+      "ridge": 0.0014
+     },
+     "hard": {
+      "peak_N": 11.0,
+      "err": 0.0202,
+      "ridge": 0.0014
+     }
+    }
+   }
+  },
+  "D4_tip_15": {
+   "k_tip_N_mm": 2840.0,
+   "f1_Hz": 14200.0,
+   "flute": 11.0,
+   "7075": {
+    "side_0.05": {
+     "ap": 6,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 4.84,
+     "wall_err": 0.0405,
+     "peak_N": 102.0,
+     "stress_MPa": 783.0,
+     "power_W": 204.0
+    },
+    "side_0.02": {
+     "ap": 6,
+     "ae": 0.1,
+     "feed": 2020.0,
+     "cm3_min": 1.21,
+     "wall_err": 0.0173,
+     "peak_N": 46.2,
+     "stress_MPa": 366.0,
+     "power_W": 81.3
+    },
+    "side_0.05_hard": {
+     "ap": 0.7,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.423,
+     "wall_err": 0.0246,
+     "peak_N": 43.9,
+     "stress_MPa": 451.0,
+     "power_W": 33.0
+    },
+    "side_0.05_kind": {
+     "ap": 6,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 4.84,
+     "wall_err": 0.0124,
+     "peak_N": 65.9,
+     "stress_MPa": 498.0,
+     "power_W": 130.0
+    },
+    "slot_0.05": {
+     "ap": 1,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 8.06,
+     "wall_err": 0.0359,
+     "peak_N": 60.9,
+     "stress_MPa": 616.0,
+     "power_W": 227.0
+    },
+    "slot_0.02": {
+     "ap": 0.5,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 4.03,
+     "wall_err": 0.0182,
+     "peak_N": 30.5,
+     "stress_MPa": 316.0,
+     "power_W": 113.0
+    },
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 1.5,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 12.1,
+     "wall_err": 0.0205,
+     "peak_N": 66.7,
+     "stress_MPa": 658.0,
+     "power_W": 240.0
+    },
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0078,
+       0.0041
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0136,
+       0.0085
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.027,
+       0.0155
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 11,
+      "left_after_pass": [
+       0.0298,
+       0.0141
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0314,
+       0.0154
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0466,
+       0.0242
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0601,
+       0.0483
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 6,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 4.84,
+     "wall_err": 0.0283,
+     "peak_N": 77.4,
+     "stress_MPa": 585.0,
+     "power_W": 151.0
+    },
+    "side_0.02": {
+     "ap": 6,
+     "ae": 0.2,
+     "feed": 2020.0,
+     "cm3_min": 2.42,
+     "wall_err": 0.019,
+     "peak_N": 54.8,
+     "stress_MPa": 424.0,
+     "power_W": 92.6
+    },
+    "side_0.05_hard": {
+     "ap": 3,
+     "ae": 0.1,
+     "feed": 2020.0,
+     "cm3_min": 0.605,
+     "wall_err": 0.0333,
+     "peak_N": 31.6,
+     "stress_MPa": 323.0,
+     "power_W": 56.1
+    },
+    "side_0.05_kind": {
+     "ap": 6,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 4.84,
+     "wall_err": 0.00954,
+     "peak_N": 53.2,
+     "stress_MPa": 402.0,
+     "power_W": 110.0
+    },
+    "slot_0.05": {
+     "ap": 1.5,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 12.1,
+     "wall_err": 0.0424,
+     "peak_N": 76.9,
+     "stress_MPa": 760.0,
+     "power_W": 267.0
+    },
+    "slot_0.02": {
+     "ap": 0.5,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 4.03,
+     "wall_err": 0.0146,
+     "peak_N": 25.9,
+     "stress_MPa": 268.0,
+     "power_W": 89.0
+    },
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 2,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 16.1,
+     "wall_err": 0.0223,
+     "peak_N": 71.6,
+     "stress_MPa": 689.0,
+     "power_W": 268.0
+    },
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0046,
+       0.0018
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0077,
+       0.0043
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0149,
+       0.0096
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 11,
+      "left_after_pass": [
+       0.0179,
+       0.009
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0238,
+       0.0126
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0389,
+       0.018
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0541,
+       0.0331
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "ball": {
+    "7075": {
+     "nominal": {
+      "peak_N": 7.3,
+      "err": 0.0075,
+      "ridge": 0.0014
+     },
+     "hard": {
+      "peak_N": 13.8,
+      "err": 0.0296,
+      "ridge": 0.0014
+     }
+    },
+    "6061": {
+     "nominal": {
+      "peak_N": 5.8,
+      "err": 0.0059,
+      "ridge": 0.0014
+     },
+     "hard": {
+      "peak_N": 11.0,
+      "err": 0.0236,
+      "ridge": 0.0014
+     }
+    }
+   }
+  },
+  "D4_tip_20": {
+   "k_tip_N_mm": 1530.0,
+   "f1_Hz": 9000.0,
+   "flute": 11.0,
+   "7075": {
+    "side_0.05": {
+     "ap": 4,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 3.23,
+     "wall_err": 0.0466,
+     "peak_N": 66.9,
+     "stress_MPa": 648.0,
+     "power_W": 135.0
+    },
+    "side_0.02": {
+     "ap": 4,
+     "ae": 0.1,
+     "feed": 2020.0,
+     "cm3_min": 0.806,
+     "wall_err": 0.0188,
+     "peak_N": 32.4,
+     "stress_MPa": 328.0,
+     "power_W": 55.0
+    },
+    "side_0.05_hard": {
+     "ap": 2,
+     "ae": 0.05,
+     "feed": 2020.0,
+     "cm3_min": 0.202,
+     "wall_err": 0.0327,
+     "peak_N": 33.3,
+     "stress_MPa": 346.0,
+     "power_W": 33.6
+    },
+    "side_0.05_kind": {
+     "ap": 6,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 4.84,
+     "wall_err": 0.0216,
+     "peak_N": 65.9,
+     "stress_MPa": 504.0,
+     "power_W": 130.0
+    },
+    "slot_0.05": {
+     "ap": 0.2,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 1.61,
+     "wall_err": 0.0104,
+     "peak_N": 12.2,
+     "stress_MPa": 130.0,
+     "power_W": 45.3
+    },
+    "slot_0.02": {
+     "ap": 0.2,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 1.61,
+     "wall_err": 0.0104,
+     "peak_N": 12.2,
+     "stress_MPa": 130.0,
+     "power_W": 45.3
+    },
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 1.5,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 12.1,
+     "wall_err": 0.0328,
+     "peak_N": 66.7,
+     "stress_MPa": 665.0,
+     "power_W": 240.0
+    },
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0122,
+       0.0057
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.017,
+       0.0085
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0266,
+       0.015
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 11,
+      "left_after_pass": [
+       0.0309,
+       0.0171
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0341,
+       0.0226
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0448,
+       0.0324
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0639,
+       0.0504
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 6,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 4.84,
+     "wall_err": 0.0433,
+     "peak_N": 77.4,
+     "stress_MPa": 591.0,
+     "power_W": 151.0
+    },
+    "side_0.02": {
+     "ap": 4,
+     "ae": 0.2,
+     "feed": 2020.0,
+     "cm3_min": 1.61,
+     "wall_err": 0.02,
+     "peak_N": 27.7,
+     "stress_MPa": 275.0,
+     "power_W": 61.1
+    },
+    "side_0.05_hard": {
+     "ap": 0.4,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.242,
+     "wall_err": 0.0162,
+     "peak_N": 20.5,
+     "stress_MPa": 216.0,
+     "power_W": 14.6
+    },
+    "side_0.05_kind": {
+     "ap": 6,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 4.84,
+     "wall_err": 0.0166,
+     "peak_N": 53.2,
+     "stress_MPa": 406.0,
+     "power_W": 110.0
+    },
+    "slot_0.05": {
+     "ap": 0.7,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 5.64,
+     "wall_err": 0.0276,
+     "peak_N": 36.2,
+     "stress_MPa": 376.0,
+     "power_W": 125.0
+    },
+    "slot_0.02": {
+     "ap": 0.5,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 4.03,
+     "wall_err": 0.0198,
+     "peak_N": 25.9,
+     "stress_MPa": 271.0,
+     "power_W": 89.0
+    },
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 2,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 16.1,
+     "wall_err": 0.0346,
+     "peak_N": 71.6,
+     "stress_MPa": 697.0,
+     "power_W": 268.0
+    },
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0077,
+       0.0027
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0103,
+       0.0043
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0172,
+       0.0078
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 11,
+      "left_after_pass": [
+       0.0208,
+       0.0088
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0262,
+       0.0154
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0358,
+       0.0236
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0536,
+       0.0386
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "ball": {
+    "7075": {
+     "nominal": {
+      "peak_N": 7.3,
+      "err": 0.0097,
+      "ridge": 0.0014
+     },
+     "hard": {
+      "peak_N": 13.8,
+      "err": 0.0344,
+      "ridge": 0.0014
+     }
+    },
+    "6061": {
+     "nominal": {
+      "peak_N": 5.8,
+      "err": 0.0076,
+      "ridge": 0.0014
+     },
+     "hard": {
+      "peak_N": 11.0,
+      "err": 0.0274,
+      "ridge": 0.0014
+     }
+    }
+   }
+  },
+  "D4_tip_25": {
+   "k_tip_N_mm": 883.0,
+   "f1_Hz": 5970.0,
+   "flute": 11.0,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.7,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.564,
+     "wall_err": 0.0231,
+     "peak_N": 29.3,
+     "stress_MPa": 311.0,
+     "power_W": 23.7
+    },
+    "side_0.02": {
+     "ap": 0.7,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.423,
+     "wall_err": 0.0162,
+     "peak_N": 27.2,
+     "stress_MPa": 289.0,
+     "power_W": 19.4
+    },
+    "side_0.05_hard": {
+     "ap": 0.3,
+     "ae": 0.2,
+     "feed": 2020.0,
+     "cm3_min": 0.121,
+     "wall_err": 0.0133,
+     "peak_N": 18.2,
+     "stress_MPa": 197.0,
+     "power_W": 11.1
+    },
+    "side_0.05_kind": {
+     "ap": 2,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 1.61,
+     "wall_err": 0.0245,
+     "peak_N": 39.3,
+     "stress_MPa": 394.0,
+     "power_W": 42.7
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.15,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 1.21,
+     "wall_err": 0.0052,
+     "peak_N": 6.74,
+     "stress_MPa": 73.3,
+     "power_W": 24.0
+    },
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0219,
+       0.0095
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0226,
+       0.0096
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0384,
+       0.0209
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 11,
+      "left_after_pass": [
+       0.046,
+       0.0263
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0491,
+       0.0298
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0551,
+       0.0354
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.075,
+       0.0597
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 1,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.806,
+     "wall_err": 0.0173,
+     "peak_N": 30.9,
+     "stress_MPa": 323.0,
+     "power_W": 24.8
+    },
+    "side_0.02": {
+     "ap": 1,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.806,
+     "wall_err": 0.0173,
+     "peak_N": 30.9,
+     "stress_MPa": 323.0,
+     "power_W": 24.8
+    },
+    "side_0.05_hard": {
+     "ap": 0.7,
+     "ae": 0.1,
+     "feed": 2020.0,
+     "cm3_min": 0.141,
+     "wall_err": 0.043,
+     "peak_N": 28.6,
+     "stress_MPa": 303.0,
+     "power_W": 13.2
+    },
+    "side_0.05_kind": {
+     "ap": 6,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 4.84,
+     "wall_err": 0.0253,
+     "peak_N": 53.2,
+     "stress_MPa": 416.0,
+     "power_W": 110.0
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.7,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 5.64,
+     "wall_err": 0.0205,
+     "peak_N": 25.5,
+     "stress_MPa": 270.0,
+     "power_W": 93.8
+    },
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0133,
+       0.005
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0145,
+       0.0049
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0248,
+       0.0109
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 11,
+      "left_after_pass": [
+       0.0302,
+       0.0141
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0399,
+       0.0207
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0448,
+       0.0247
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0661,
+       0.0481
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "ball": {
+    "7075": {
+     "nominal": {
+      "peak_N": 7.3,
+      "err": 0.0132,
+      "ridge": 0.0014
+     },
+     "hard": {
+      "peak_N": 13.8,
+      "err": 0.0417,
+      "ridge": 0.0014
+     }
+    },
+    "6061": {
+     "nominal": {
+      "peak_N": 5.8,
+      "err": 0.0104,
+      "ridge": 0.0014
+     },
+     "hard": {
+      "peak_N": 11.0,
+      "err": 0.0333,
+      "ridge": 0.0014
+     }
+    }
+   }
+  },
+  "D4_tip_30": {
+   "k_tip_N_mm": 544.0,
+   "f1_Hz": 4180.0,
+   "flute": 11.0,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.3,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.242,
+     "wall_err": 0.0106,
+     "peak_N": 13.1,
+     "stress_MPa": 149.0,
+     "power_W": 10.2
+    },
+    "side_0.02": {
+     "ap": 0.3,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.242,
+     "wall_err": 0.0106,
+     "peak_N": 13.1,
+     "stress_MPa": 149.0,
+     "power_W": 10.2
+    },
+    "side_0.05_hard": {
+     "ap": 0.3,
+     "ae": 0.1,
+     "feed": 2020.0,
+     "cm3_min": 0.0605,
+     "wall_err": 0.0453,
+     "peak_N": 16.4,
+     "stress_MPa": 186.0,
+     "power_W": 7.36
+    },
+    "side_0.05_kind": {
+     "ap": 0.7,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.564,
+     "wall_err": 0.0124,
+     "peak_N": 19.6,
+     "stress_MPa": 216.0,
+     "power_W": 15.1
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0402,
+       0.0223
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0394,
+       0.0221
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0538,
+       0.0371
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 11,
+      "left_after_pass": [
+       0.057,
+       0.038
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0691,
+       0.0488
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0686,
+       0.0525
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0866,
+       0.0767
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.4,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.242,
+     "wall_err": 0.00463,
+     "peak_N": 12.4,
+     "stress_MPa": 139.0,
+     "power_W": 8.05
+    },
+    "side_0.02": {
+     "ap": 0.4,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.242,
+     "wall_err": 0.00463,
+     "peak_N": 12.4,
+     "stress_MPa": 139.0,
+     "power_W": 8.05
+    },
+    "side_0.05_hard": {
+     "ap": 0.4,
+     "ae": 0.1,
+     "feed": 2020.0,
+     "cm3_min": 0.0806,
+     "wall_err": 0.0439,
+     "peak_N": 17.0,
+     "stress_MPa": 192.0,
+     "power_W": 7.55
+    },
+    "side_0.05_kind": {
+     "ap": 1,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.806,
+     "wall_err": 0.0134,
+     "peak_N": 21.3,
+     "stress_MPa": 232.0,
+     "power_W": 18.0
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0254,
+       0.011
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0276,
+       0.0113
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.035,
+       0.021
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 11,
+      "left_after_pass": [
+       0.0399,
+       0.0224
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.057,
+       0.037
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0594,
+       0.042
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0798,
+       0.0644
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "ball": {
+    "7075": {
+     "nominal": {
+      "peak_N": 7.3,
+      "err": 0.0184,
+      "ridge": 0.0014
+     },
+     "hard": {
+      "peak_N": 13.8,
+      "err": 0.0524,
+      "ridge": 0.0014
+     }
+    },
+    "6061": {
+     "nominal": {
+      "peak_N": 5.8,
+      "err": 0.0145,
+      "ridge": 0.0014
+     },
+     "hard": {
+      "peak_N": 11.0,
+      "err": 0.0418,
+      "ridge": 0.0014
+     }
+    }
+   }
+  },
+  "D4_tip_35": {
+   "k_tip_N_mm": 357.0,
+   "f1_Hz": 3070.0,
+   "flute": 11.0,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.3,
+     "ae": 0.2,
+     "feed": 2020.0,
+     "cm3_min": 0.121,
+     "wall_err": 0.0365,
+     "peak_N": 11.2,
+     "stress_MPa": 137.0,
+     "power_W": 6.4
+    },
+    "side_0.02": {
+     "ap": 0.15,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.121,
+     "wall_err": 0.00643,
+     "peak_N": 6.66,
+     "stress_MPa": 82.0,
+     "power_W": 5.05
+    },
+    "side_0.05_hard": {
+     "ap": 0.2,
+     "ae": 0.1,
+     "feed": 2020.0,
+     "cm3_min": 0.0403,
+     "wall_err": 0.0428,
+     "peak_N": 11.0,
+     "stress_MPa": 136.0,
+     "power_W": 4.9
+    },
+    "side_0.05_kind": {
+     "ap": 0.4,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.242,
+     "wall_err": 0.0223,
+     "peak_N": 10.6,
+     "stress_MPa": 129.0,
+     "power_W": 6.89
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0552,
+       0.0352
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0578,
+       0.0404
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0613,
+       0.0435
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 11,
+      "left_after_pass": [
+       0.0701,
+       0.0535
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0805,
+       0.069
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0883,
+       0.0765
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0907,
+       0.0748
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.2,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.161,
+     "wall_err": 0.00575,
+     "peak_N": 7.03,
+     "stress_MPa": 86.5,
+     "power_W": 5.0
+    },
+    "side_0.02": {
+     "ap": 0.2,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.161,
+     "wall_err": 0.00575,
+     "peak_N": 7.03,
+     "stress_MPa": 86.5,
+     "power_W": 5.0
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.0605,
+     "wall_err": 0.0152,
+     "peak_N": 5.3,
+     "stress_MPa": 65.8,
+     "power_W": 3.67
+    },
+    "side_0.05_kind": {
+     "ap": 0.5,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.403,
+     "wall_err": 0.0131,
+     "peak_N": 11.6,
+     "stress_MPa": 140.0,
+     "power_W": 9.0
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0394,
+       0.0199
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0425,
+       0.0242
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0427,
+       0.0244
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 11,
+      "left_after_pass": [
+       0.0539,
+       0.0339
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0704,
+       0.0537
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0757,
+       0.0609
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0802,
+       0.0656
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "ball": {
+    "7075": {
+     "nominal": {
+      "peak_N": 7.3,
+      "err": 0.0255,
+      "ridge": 0.0014
+     },
+     "hard": {
+      "peak_N": 13.8,
+      "err": 0.0668,
+      "ridge": 0.0014
+     }
+    },
+    "6061": {
+     "nominal": {
+      "peak_N": 5.8,
+      "err": 0.02,
+      "ridge": 0.0014
+     },
+     "hard": {
+      "peak_N": 11.0,
+      "err": 0.0532,
+      "ridge": 0.0014
+     }
+    }
+   }
+  },
+  "D4_tip_40": {
+   "k_tip_N_mm": 246.0,
+   "f1_Hz": 2340.0,
+   "flute": 11.0,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.1,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.0806,
+     "wall_err": 0.0348,
+     "peak_N": 4.46,
+     "stress_MPa": 63.1,
+     "power_W": 3.38
+    },
+    "side_0.02": {
+     "ap": 0.1,
+     "ae": 0.05,
+     "feed": 2020.0,
+     "cm3_min": 0.0101,
+     "wall_err": 0.0159,
+     "peak_N": 2.96,
+     "stress_MPa": 41.9,
+     "power_W": 0.914
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.05,
+     "feed": 2020.0,
+     "cm3_min": 0.0101,
+     "wall_err": 0.0342,
+     "peak_N": 5.15,
+     "stress_MPa": 73.5,
+     "power_W": 1.69
+    },
+    "side_0.05_kind": {
+     "ap": 0.2,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.161,
+     "wall_err": 0.0381,
+     "peak_N": 6.03,
+     "stress_MPa": 84.6,
+     "power_W": 4.31
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0728,
+       0.0566
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0818,
+       0.0651
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0741,
+       0.0526
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 11,
+      "left_after_pass": [
+       0.0849,
+       0.0764
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0944,
+       0.0777
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.094,
+       0.0882
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0923,
+       0.084
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.15,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.0907,
+     "wall_err": 0.0357,
+     "peak_N": 4.88,
+     "stress_MPa": 68.9,
+     "power_W": 3.04
+    },
+    "side_0.02": {
+     "ap": 0.1,
+     "ae": 0.3,
+     "feed": 1010.0,
+     "cm3_min": 0.0302,
+     "wall_err": 0.0198,
+     "peak_N": 2.69,
+     "stress_MPa": 38.1,
+     "power_W": 1.61
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.05,
+     "feed": 2020.0,
+     "cm3_min": 0.0101,
+     "wall_err": 0.0259,
+     "peak_N": 4.0,
+     "stress_MPa": 57.1,
+     "power_W": 1.29
+    },
+    "side_0.05_kind": {
+     "ap": 0.3,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.181,
+     "wall_err": 0.0418,
+     "peak_N": 6.61,
+     "stress_MPa": 92.3,
+     "power_W": 4.39
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0557,
+       0.0369
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0668,
+       0.0475
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0669,
+       0.0475
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 11,
+      "left_after_pass": [
+       0.0732,
+       0.0561
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0838,
+       0.0757
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0928,
+       0.0888
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0911,
+       0.0821
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "ball": {
+    "7075": {
+     "nominal": {
+      "peak_N": 7.3,
+      "err": 0.0348,
+      "ridge": 0.0014
+     },
+     "hard": {
+      "peak_N": 13.8,
+      "err": 0.0856,
+      "ridge": 0.0014
+     }
+    },
+    "6061": {
+     "nominal": {
+      "peak_N": 5.8,
+      "err": 0.0274,
+      "ridge": 0.0014
+     },
+     "hard": {
+      "peak_N": 11.0,
+      "err": 0.0683,
+      "ridge": 0.0014
+     }
+    }
+   }
+  },
+  "D4_tip_45": {
+   "k_tip_N_mm": 176.0,
+   "f1_Hz": 1840.0,
+   "flute": 11.0,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.5,
+     "ae": 0.05,
+     "feed": 2020.0,
+     "cm3_min": 0.0504,
+     "wall_err": 0.0221,
+     "peak_N": 13.8,
+     "stress_MPa": 246.0,
+     "power_W": 4.53
+    },
+    "side_0.02": {
+     "ap": 0.4,
+     "ae": 0.05,
+     "feed": 2020.0,
+     "cm3_min": 0.0403,
+     "wall_err": 0.0178,
+     "peak_N": 11.4,
+     "stress_MPa": 203.0,
+     "power_W": 3.67
+    },
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.15,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.0907,
+     "wall_err": 0.0143,
+     "peak_N": 4.17,
+     "stress_MPa": 74.7,
+     "power_W": 2.6
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0619,
+       0.0436
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0729,
+       0.0567
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0757,
+       0.0611
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 11,
+      "left_after_pass": [
+       0.0811,
+       0.0658
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.083,
+       0.0712
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0906,
+       0.0847
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.096,
+       0.0896
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.3,
+     "ae": 0.1,
+     "feed": 2020.0,
+     "cm3_min": 0.0605,
+     "wall_err": 0.0151,
+     "peak_N": 6.99,
+     "stress_MPa": 125.0,
+     "power_W": 2.87
+    },
+    "side_0.02": {
+     "ap": 0.3,
+     "ae": 0.1,
+     "feed": 2020.0,
+     "cm3_min": 0.0605,
+     "wall_err": 0.0151,
+     "peak_N": 6.99,
+     "stress_MPa": 125.0,
+     "power_W": 2.87
+    },
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.3,
+     "ae": 0.2,
+     "feed": 2020.0,
+     "cm3_min": 0.121,
+     "wall_err": 0.0171,
+     "peak_N": 5.84,
+     "stress_MPa": 104.0,
+     "power_W": 3.3
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.044,
+       0.0242
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0566,
+       0.0369
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0656,
+       0.0486
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 11,
+      "left_after_pass": [
+       0.0692,
+       0.0517
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0766,
+       0.0615
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.081,
+       0.0665
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0938,
+       0.0877
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "ball": {
+    "7075": {
+     "nominal": {
+      "peak_N": 7.3,
+      "err": 0.0467,
+      "ridge": 0.0014
+     },
+     "hard": {
+      "peak_N": 13.8,
+      "err": 0.1093,
+      "ridge": 0.0014
+     }
+    },
+    "6061": {
+     "nominal": {
+      "peak_N": 5.8,
+      "err": 0.0367,
+      "ridge": 0.0014
+     },
+     "hard": {
+      "peak_N": 11.0,
+      "err": 0.0871,
+      "ridge": 0.0014
+     }
+    }
+   }
+  },
+  "D4_long_10": {
+   "k_tip_N_mm": 8540.0,
+   "f1_Hz": 29800.0,
+   "flute": 8,
+   "7075": {
+    "side_0.05": {
+     "ap": 4,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 3.23,
+     "wall_err": 0.0258,
+     "peak_N": 66.9,
+     "stress_MPa": 446.0,
+     "power_W": 135.0
+    },
+    "side_0.02": {
+     "ap": 4,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 2.42,
+     "wall_err": 0.0196,
+     "peak_N": 52.4,
+     "stress_MPa": 361.0,
+     "power_W": 111.0
+    },
+    "side_0.05_hard": {
+     "ap": 1.5,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 1.21,
+     "wall_err": 0.0445,
+     "peak_N": 92.5,
+     "stress_MPa": 639.0,
+     "power_W": 84.3
+    },
+    "side_0.05_kind": {
+     "ap": 4,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 3.23,
+     "wall_err": 0.00673,
+     "peak_N": 42.3,
+     "stress_MPa": 279.0,
+     "power_W": 86.3
+    },
+    "slot_0.05": {
+     "ap": 1.5,
+     "ae": 4,
+     "feed": 1440.0,
+     "cm3_min": 8.64,
+     "wall_err": 0.0324,
+     "peak_N": 81.0,
+     "stress_MPa": 563.0,
+     "power_W": 288.0
+    },
+    "slot_0.02": {
+     "ap": 0.7,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 5.64,
+     "wall_err": 0.0184,
+     "peak_N": 42.7,
+     "stress_MPa": 313.0,
+     "power_W": 159.0
+    },
+    "slot_0.05_hard": {
+     "ap": 0.3,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 2.42,
+     "wall_err": 0.0268,
+     "peak_N": 26.5,
+     "stress_MPa": 199.0,
+     "power_W": 102.0
+    },
+    "slot_0.05_kind": {
+     "ap": 1.5,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 12.1,
+     "wall_err": 0.0123,
+     "peak_N": 66.7,
+     "stress_MPa": 463.0,
+     "power_W": 240.0
+    },
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0057,
+       0.0014
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0089,
+       0.0022
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0165,
+       0.006
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0213,
+       0.0087
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0324,
+       0.0161
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0538,
+       0.0336
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 4,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 3.23,
+     "wall_err": 0.0181,
+     "peak_N": 49.6,
+     "stress_MPa": 328.0,
+     "power_W": 100.0
+    },
+    "side_0.02": {
+     "ap": 4,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 3.23,
+     "wall_err": 0.0181,
+     "peak_N": 49.6,
+     "stress_MPa": 328.0,
+     "power_W": 100.0
+    },
+    "side_0.05_hard": {
+     "ap": 3,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 1.81,
+     "wall_err": 0.0493,
+     "peak_N": 70.3,
+     "stress_MPa": 485.0,
+     "power_W": 111.0
+    },
+    "side_0.05_kind": {
+     "ap": 4,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 3.23,
+     "wall_err": 0.00518,
+     "peak_N": 34.1,
+     "stress_MPa": 225.0,
+     "power_W": 72.8
+    },
+    "slot_0.05": {
+     "ap": 1.5,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 12.1,
+     "wall_err": 0.0311,
+     "peak_N": 76.9,
+     "stress_MPa": 534.0,
+     "power_W": 267.0
+    },
+    "slot_0.02": {
+     "ap": 1,
+     "ae": 4,
+     "feed": 1440.0,
+     "cm3_min": 5.76,
+     "wall_err": 0.017,
+     "peak_N": 44.8,
+     "stress_MPa": 322.0,
+     "power_W": 147.0
+    },
+    "slot_0.05_hard": {
+     "ap": 0.5,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 4.03,
+     "wall_err": 0.0364,
+     "peak_N": 36.8,
+     "stress_MPa": 273.0,
+     "power_W": 138.0
+    },
+    "slot_0.05_kind": {
+     "ap": 2,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 16.1,
+     "wall_err": 0.0134,
+     "peak_N": 71.6,
+     "stress_MPa": 480.0,
+     "power_W": 268.0
+    },
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0034,
+       0.001
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0055,
+       0.0013
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0099,
+       0.0025
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.016,
+       0.0056
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0263,
+       0.0114
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.043,
+       0.0248
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D4_long_15": {
+   "k_tip_N_mm": 2440.0,
+   "f1_Hz": 13100.0,
+   "flute": 13,
+   "7075": {
+    "side_0.05": {
+     "ap": 8,
+     "ae": 0.2,
+     "feed": 2020.0,
+     "cm3_min": 3.23,
+     "wall_err": 0.0444,
+     "peak_N": 77.9,
+     "stress_MPa": 738.0,
+     "power_W": 170.0
+    },
+    "side_0.02": {
+     "ap": 6,
+     "ae": 0.1,
+     "feed": 2020.0,
+     "cm3_min": 1.21,
+     "wall_err": 0.0193,
+     "peak_N": 46.2,
+     "stress_MPa": 456.0,
+     "power_W": 81.3
+    },
+    "side_0.05_hard": {
+     "ap": 4,
+     "ae": 0.05,
+     "feed": 2020.0,
+     "cm3_min": 0.403,
+     "wall_err": 0.0379,
+     "peak_N": 36.4,
+     "stress_MPa": 442.0,
+     "power_W": 67.1
+    },
+    "side_0.05_kind": {
+     "ap": 8,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 6.45,
+     "wall_err": 0.0156,
+     "peak_N": 80.8,
+     "stress_MPa": 696.0,
+     "power_W": 172.0
+    },
+    "slot_0.05": {
+     "ap": 1,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 8.06,
+     "wall_err": 0.0383,
+     "peak_N": 60.9,
+     "stress_MPa": 734.0,
+     "power_W": 227.0
+    },
+    "slot_0.02": {
+     "ap": 0.5,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 4.03,
+     "wall_err": 0.0194,
+     "peak_N": 30.5,
+     "stress_MPa": 375.0,
+     "power_W": 113.0
+    },
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 1.5,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 12.1,
+     "wall_err": 0.0221,
+     "peak_N": 66.7,
+     "stress_MPa": 787.0,
+     "power_W": 240.0
+    },
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0095,
+       0.0048
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0157,
+       0.009
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0281,
+       0.0158
+      ],
+      "chatter_ok": true
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0349,
+       0.017
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0433,
+       0.0269
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0585,
+       0.0463
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 6,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 4.84,
+     "wall_err": 0.0314,
+     "peak_N": 77.4,
+     "stress_MPa": 735.0,
+     "power_W": 151.0
+    },
+    "side_0.02": {
+     "ap": 3,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 2.42,
+     "wall_err": 0.0199,
+     "peak_N": 50.4,
+     "stress_MPa": 580.0,
+     "power_W": 75.2
+    },
+    "side_0.05_hard": {
+     "ap": 6,
+     "ae": 0.05,
+     "feed": 2020.0,
+     "cm3_min": 0.605,
+     "wall_err": 0.0499,
+     "peak_N": 56.7,
+     "stress_MPa": 560.0,
+     "power_W": 77.8
+    },
+    "side_0.05_kind": {
+     "ap": 8,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 6.45,
+     "wall_err": 0.0119,
+     "peak_N": 65.1,
+     "stress_MPa": 561.0,
+     "power_W": 145.0
+    },
+    "slot_0.05": {
+     "ap": 1.5,
+     "ae": 4,
+     "feed": 1440.0,
+     "cm3_min": 8.64,
+     "wall_err": 0.0366,
+     "peak_N": 66.8,
+     "stress_MPa": 789.0,
+     "power_W": 220.0
+    },
+    "slot_0.02": {
+     "ap": 0.5,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 4.03,
+     "wall_err": 0.0156,
+     "peak_N": 25.9,
+     "stress_MPa": 318.0,
+     "power_W": 89.0
+    },
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 1.5,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 12.1,
+     "wall_err": 0.0182,
+     "peak_N": 54.2,
+     "stress_MPa": 640.0,
+     "power_W": 201.0
+    },
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0057,
+       0.0024
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0086,
+       0.0039
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0164,
+       0.0088
+      ],
+      "chatter_ok": true
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0266,
+       0.0131
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0374,
+       0.0204
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0512,
+       0.0353
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D4_long_20": {
+   "k_tip_N_mm": 1010.0,
+   "f1_Hz": 7250.0,
+   "flute": 18,
+   "7075": {
+    "side_0.05": {
+     "ap": 11,
+     "ae": 0.05,
+     "feed": 2020.0,
+     "cm3_min": 1.11,
+     "wall_err": 0.0374,
+     "peak_N": 54.1,
+     "stress_MPa": 692.0,
+     "power_W": 99.9
+    },
+    "side_0.02": {
+     "ap": 0.7,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.564,
+     "wall_err": 0.0197,
+     "peak_N": 29.3,
+     "stress_MPa": 508.0,
+     "power_W": 23.7
+    },
+    "side_0.05_hard": {
+     "ap": 0.2,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.121,
+     "wall_err": 0.0241,
+     "peak_N": 13.1,
+     "stress_MPa": 231.0,
+     "power_W": 9.42
+    },
+    "side_0.05_kind": {
+     "ap": 8,
+     "ae": 0.2,
+     "feed": 2020.0,
+     "cm3_min": 3.23,
+     "wall_err": 0.0229,
+     "peak_N": 48.3,
+     "stress_MPa": 694.0,
+     "power_W": 104.0
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 1,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 8.06,
+     "wall_err": 0.0286,
+     "peak_N": 44.7,
+     "stress_MPa": 767.0,
+     "power_W": 160.0
+    },
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0177,
+       0.009
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0221,
+       0.01
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0331,
+       0.0199
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0543,
+       0.0384
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.058,
+       0.0386
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0776,
+       0.0623
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 1.5,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 1.21,
+     "wall_err": 0.0303,
+     "peak_N": 42.4,
+     "stress_MPa": 715.0,
+     "power_W": 37.2
+    },
+    "side_0.02": {
+     "ap": 1,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.806,
+     "wall_err": 0.014,
+     "peak_N": 30.9,
+     "stress_MPa": 531.0,
+     "power_W": 24.8
+    },
+    "side_0.05_hard": {
+     "ap": 0.3,
+     "ae": 0.2,
+     "feed": 2020.0,
+     "cm3_min": 0.121,
+     "wall_err": 0.0182,
+     "peak_N": 14.5,
+     "stress_MPa": 256.0,
+     "power_W": 8.63
+    },
+    "side_0.05_kind": {
+     "ap": 6,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 4.84,
+     "wall_err": 0.0206,
+     "peak_N": 53.2,
+     "stress_MPa": 774.0,
+     "power_W": 110.0
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 1.5,
+     "ae": 4,
+     "feed": 1440.0,
+     "cm3_min": 8.64,
+     "wall_err": 0.0277,
+     "peak_N": 46.8,
+     "stress_MPa": 791.0,
+     "power_W": 163.0
+    },
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0103,
+       0.004
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0134,
+       0.0048
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0213,
+       0.0103
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0429,
+       0.0276
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0474,
+       0.0295
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0666,
+       0.0512
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D4_long_25": {
+   "k_tip_N_mm": 510.0,
+   "f1_Hz": 4610.0,
+   "flute": 23,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.3,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.242,
+     "wall_err": 0.0198,
+     "peak_N": 13.1,
+     "stress_MPa": 308.0,
+     "power_W": 10.2
+    },
+    "side_0.02": {
+     "ap": 0.3,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.242,
+     "wall_err": 0.0198,
+     "peak_N": 13.1,
+     "stress_MPa": 308.0,
+     "power_W": 10.2
+    },
+    "side_0.05_hard": {
+     "ap": 0.2,
+     "ae": 0.1,
+     "feed": 2020.0,
+     "cm3_min": 0.0403,
+     "wall_err": 0.0472,
+     "peak_N": 11.0,
+     "stress_MPa": 263.0,
+     "power_W": 4.9
+    },
+    "side_0.05_kind": {
+     "ap": 1,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.806,
+     "wall_err": 0.0156,
+     "peak_N": 26.4,
+     "stress_MPa": 603.0,
+     "power_W": 21.3
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0404,
+       0.0261
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.041,
+       0.0234
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0581,
+       0.0381
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0796,
+       0.0643
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0755,
+       0.0615
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0937,
+       0.0881
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.4,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.242,
+     "wall_err": 0.00651,
+     "peak_N": 12.4,
+     "stress_MPa": 290.0,
+     "power_W": 8.05
+    },
+    "side_0.02": {
+     "ap": 0.4,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.242,
+     "wall_err": 0.00651,
+     "peak_N": 12.4,
+     "stress_MPa": 290.0,
+     "power_W": 8.05
+    },
+    "side_0.05_hard": {
+     "ap": 0.15,
+     "ae": 0.2,
+     "feed": 2020.0,
+     "cm3_min": 0.0605,
+     "wall_err": 0.0133,
+     "peak_N": 7.34,
+     "stress_MPa": 175.0,
+     "power_W": 4.28
+    },
+    "side_0.05_kind": {
+     "ap": 14,
+     "ae": 0.05,
+     "feed": 2020.0,
+     "cm3_min": 1.41,
+     "wall_err": 0.0184,
+     "peak_N": 29.3,
+     "stress_MPa": 501.0,
+     "power_W": 60.8
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.1,
+     "ae": 4,
+     "feed": 2020.0,
+     "cm3_min": 0.806,
+     "wall_err": 0.00506,
+     "peak_N": 3.65,
+     "stress_MPa": 85.2,
+     "power_W": 13.4
+    },
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0279,
+       0.0151
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0286,
+       0.0125
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0424,
+       0.0223
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0686,
+       0.053
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0674,
+       0.0505
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0867,
+       0.079
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D4_long_30": {
+   "k_tip_N_mm": 328.0,
+   "f1_Hz": 3430.0,
+   "flute": 26.0,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.2,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.121,
+     "wall_err": 0.0223,
+     "peak_N": 8.26,
+     "stress_MPa": 233.0,
+     "power_W": 5.54
+    },
+    "side_0.02": {
+     "ap": 0.15,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.0907,
+     "wall_err": 0.0159,
+     "peak_N": 6.22,
+     "stress_MPa": 176.0,
+     "power_W": 4.16
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.2,
+     "feed": 2020.0,
+     "cm3_min": 0.0403,
+     "wall_err": 0.0444,
+     "peak_N": 6.15,
+     "stress_MPa": 178.0,
+     "power_W": 3.7
+    },
+    "side_0.05_kind": {
+     "ap": 0.4,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.323,
+     "wall_err": 0.0131,
+     "peak_N": 11.8,
+     "stress_MPa": 326.0,
+     "power_W": 8.64
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0608,
+       0.0425
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0723,
+       0.0562
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0682,
+       0.0507
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 24,
+      "left_after_pass": [
+       0.0831,
+       0.0695
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0841,
+       0.0722
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0893,
+       0.0813
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0912,
+       0.0858
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.2,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.161,
+     "wall_err": 0.0103,
+     "peak_N": 7.03,
+     "stress_MPa": 198.0,
+     "power_W": 5.0
+    },
+    "side_0.02": {
+     "ap": 0.2,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.161,
+     "wall_err": 0.0103,
+     "peak_N": 7.03,
+     "stress_MPa": 198.0,
+     "power_W": 5.0
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.2,
+     "feed": 2020.0,
+     "cm3_min": 0.0403,
+     "wall_err": 0.034,
+     "peak_N": 4.91,
+     "stress_MPa": 142.0,
+     "power_W": 2.87
+    },
+    "side_0.05_kind": {
+     "ap": 0.7,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.423,
+     "wall_err": 0.0325,
+     "peak_N": 14.3,
+     "stress_MPa": 395.0,
+     "power_W": 10.2
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0407,
+       0.0239
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0527,
+       0.0332
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0514,
+       0.0316
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 24,
+      "left_after_pass": [
+       0.0667,
+       0.0486
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0805,
+       0.0644
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0886,
+       0.0783
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0875,
+       0.0813
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D4_long_35": {
+   "k_tip_N_mm": 260.0,
+   "f1_Hz": 2900.0,
+   "flute": 26.0,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.4,
+     "ae": 0.1,
+     "feed": 2020.0,
+     "cm3_min": 0.0806,
+     "wall_err": 0.0392,
+     "peak_N": 12.7,
+     "stress_MPa": 379.0,
+     "power_W": 5.46
+    },
+    "side_0.02": {
+     "ap": 0.1,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.0806,
+     "wall_err": 0.00492,
+     "peak_N": 4.46,
+     "stress_MPa": 133.0,
+     "power_W": 3.38
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.1,
+     "feed": 2020.0,
+     "cm3_min": 0.0202,
+     "wall_err": 0.0272,
+     "peak_N": 5.56,
+     "stress_MPa": 170.0,
+     "power_W": 2.45
+    },
+    "side_0.05_kind": {
+     "ap": 0.3,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.181,
+     "wall_err": 0.0167,
+     "peak_N": 8.19,
+     "stress_MPa": 241.0,
+     "power_W": 5.2
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0622,
+       0.0428
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0639,
+       0.0466
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0644,
+       0.0482
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 24,
+      "left_after_pass": [
+       0.0832,
+       0.0684
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.093,
+       0.0836
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0938,
+       0.0875
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0889,
+       0.085
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.15,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.0907,
+     "wall_err": 0.0104,
+     "peak_N": 4.88,
+     "stress_MPa": 146.0,
+     "power_W": 3.04
+    },
+    "side_0.02": {
+     "ap": 0.15,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.0907,
+     "wall_err": 0.0104,
+     "peak_N": 4.88,
+     "stress_MPa": 146.0,
+     "power_W": 3.04
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.2,
+     "feed": 2020.0,
+     "cm3_min": 0.0403,
+     "wall_err": 0.0241,
+     "peak_N": 4.91,
+     "stress_MPa": 150.0,
+     "power_W": 2.87
+    },
+    "side_0.05_kind": {
+     "ap": 0.4,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.323,
+     "wall_err": 0.00998,
+     "peak_N": 9.53,
+     "stress_MPa": 280.0,
+     "power_W": 7.29
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0426,
+       0.0247
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0458,
+       0.0273
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0492,
+       0.0298
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 24,
+      "left_after_pass": [
+       0.0683,
+       0.0506
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0828,
+       0.0751
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0838,
+       0.0763
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0853,
+       0.0783
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D4_long_40": {
+   "k_tip_N_mm": 204.0,
+   "f1_Hz": 2420.0,
+   "flute": 26.0,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.1,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.0605,
+     "wall_err": 0.0439,
+     "peak_N": 4.17,
+     "stress_MPa": 137.0,
+     "power_W": 2.77
+    },
+    "side_0.02": {
+     "ap": 0.1,
+     "ae": 0.05,
+     "feed": 2020.0,
+     "cm3_min": 0.0101,
+     "wall_err": 0.0179,
+     "peak_N": 2.96,
+     "stress_MPa": 97.3,
+     "power_W": 0.914
+    },
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.2,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.121,
+     "wall_err": 0.0345,
+     "peak_N": 5.53,
+     "stress_MPa": 179.0,
+     "power_W": 3.47
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0763,
+       0.0619
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0824,
+       0.0752
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0742,
+       0.0673
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 24,
+      "left_after_pass": [
+       0.0938,
+       0.0883
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0926,
+       0.0889
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0926,
+       0.0893
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0973,
+       0.0925
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.1,
+     "ae": 0.4,
+     "feed": 2020.0,
+     "cm3_min": 0.0806,
+     "wall_err": 0.0251,
+     "peak_N": 3.56,
+     "stress_MPa": 117.0,
+     "power_W": 2.5
+    },
+    "side_0.02": {
+     "ap": 0.1,
+     "ae": 0.1,
+     "feed": 2020.0,
+     "cm3_min": 0.0202,
+     "wall_err": 0.0189,
+     "peak_N": 2.41,
+     "stress_MPa": 79.3,
+     "power_W": 0.956
+    },
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.3,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.181,
+     "wall_err": 0.0393,
+     "peak_N": 6.61,
+     "stress_MPa": 214.0,
+     "power_W": 4.39
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0624,
+       0.0428
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0719,
+       0.0558
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0661,
+       0.053
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 24,
+      "left_after_pass": [
+       0.0833,
+       0.0714
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0946,
+       0.0783
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0961,
+       0.0896
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0903,
+       0.0824
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D4_long_45": {
+   "k_tip_N_mm": 161.0,
+   "f1_Hz": 2020.0,
+   "flute": 26.0,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.4,
+     "ae": 0.05,
+     "feed": 2020.0,
+     "cm3_min": 0.0403,
+     "wall_err": 0.0305,
+     "peak_N": 11.4,
+     "stress_MPa": 434.0,
+     "power_W": 3.67
+    },
+    "side_0.02": {
+     "ap": 0.3,
+     "ae": 0.05,
+     "feed": 2020.0,
+     "cm3_min": 0.0302,
+     "wall_err": 0.0198,
+     "peak_N": 8.66,
+     "stress_MPa": 330.0,
+     "power_W": 2.75
+    },
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.15,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.0907,
+     "wall_err": 0.0267,
+     "peak_N": 4.17,
+     "stress_MPa": 158.0,
+     "power_W": 2.6
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.071,
+       0.0553
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0837,
+       0.072
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0898,
+       0.0748
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 24,
+      "left_after_pass": [
+       0.0937,
+       0.0826
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0927,
+       0.0829
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0961,
+       0.0908
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0955,
+       0.0904
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.1,
+     "ae": 0.3,
+     "feed": 2020.0,
+     "cm3_min": 0.0605,
+     "wall_err": 0.0234,
+     "peak_N": 3.27,
+     "stress_MPa": 125.0,
+     "power_W": 2.02
+    },
+    "side_0.02": {
+     "ap": 0.4,
+     "ae": 0.05,
+     "feed": 2020.0,
+     "cm3_min": 0.0403,
+     "wall_err": 0.0194,
+     "peak_N": 7.83,
+     "stress_MPa": 298.0,
+     "power_W": 2.52
+    },
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.3,
+     "ae": 0.2,
+     "feed": 2020.0,
+     "cm3_min": 0.121,
+     "wall_err": 0.033,
+     "peak_N": 5.84,
+     "stress_MPa": 221.0,
+     "power_W": 3.3
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0554,
+       0.0363
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0687,
+       0.0511
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.076,
+       0.0618
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 24,
+      "left_after_pass": [
+       0.0836,
+       0.0673
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 2.0,
+      "left_after_pass": [
+       0.0901,
+       0.0782
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.092,
+       0.086
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 8,
+      "left_after_pass": [
+       0.0898,
+       0.0862
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D3_tip_10": {
+   "k_tip_N_mm": 3010.0,
+   "f1_Hz": 24200.0,
+   "flute": 8,
+   "7075": {
+    "side_0.05": {
+     "ap": 4,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 1.36,
+     "wall_err": 0.0248,
+     "peak_N": 50.8,
+     "stress_MPa": 744.0,
+     "power_W": 76.4
+    },
+    "side_0.02": {
+     "ap": 2,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.907,
+     "wall_err": 0.0189,
+     "peak_N": 47.9,
+     "stress_MPa": 791.0,
+     "power_W": 46.2
+    },
+    "side_0.05_hard": {
+     "ap": 3,
+     "ae": 0.075,
+     "feed": 1510.0,
+     "cm3_min": 0.34,
+     "wall_err": 0.0391,
+     "peak_N": 39.1,
+     "stress_MPa": 677.0,
+     "power_W": 55.9
+    },
+    "side_0.05_kind": {
+     "ap": 4,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 1.81,
+     "wall_err": 0.0102,
+     "peak_N": 35.2,
+     "stress_MPa": 522.0,
+     "power_W": 56.7
+    },
+    "slot_0.05": {
+     "ap": 0.7,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 3.18,
+     "wall_err": 0.0208,
+     "peak_N": 38.6,
+     "stress_MPa": 670.0,
+     "power_W": 103.0
+    },
+    "slot_0.02": {
+     "ap": 0.5,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 2.27,
+     "wall_err": 0.0151,
+     "peak_N": 27.6,
+     "stress_MPa": 486.0,
+     "power_W": 73.6
+    },
+    "slot_0.05_hard": {
+     "ap": 0.5,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 2.27,
+     "wall_err": 0.0474,
+     "peak_N": 40.7,
+     "stress_MPa": 717.0,
+     "power_W": 116.0
+    },
+    "slot_0.05_kind": {
+     "ap": 1,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 4.54,
+     "wall_err": 0.0111,
+     "peak_N": 39.3,
+     "stress_MPa": 671.0,
+     "power_W": 99.8
+    },
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0074,
+       0.0012
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0124,
+       0.0034
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0182,
+       0.0074
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0265,
+       0.0111
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0394,
+       0.0242
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0604,
+       0.0426
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 4,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 1.81,
+     "wall_err": 0.022,
+     "peak_N": 41.1,
+     "stress_MPa": 611.0,
+     "power_W": 66.8
+    },
+    "side_0.02": {
+     "ap": 4,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 1.36,
+     "wall_err": 0.0165,
+     "peak_N": 37.0,
+     "stress_MPa": 533.0,
+     "power_W": 54.6
+    },
+    "side_0.05_hard": {
+     "ap": 2,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.68,
+     "wall_err": 0.041,
+     "peak_N": 46.5,
+     "stress_MPa": 790.0,
+     "power_W": 52.1
+    },
+    "side_0.05_kind": {
+     "ap": 4,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 1.81,
+     "wall_err": 0.00787,
+     "peak_N": 28.3,
+     "stress_MPa": 419.0,
+     "power_W": 48.0
+    },
+    "slot_0.05": {
+     "ap": 1,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 4.54,
+     "wall_err": 0.023,
+     "peak_N": 45.5,
+     "stress_MPa": 775.0,
+     "power_W": 113.0
+    },
+    "slot_0.02": {
+     "ap": 1,
+     "ae": 3,
+     "feed": 1080.0,
+     "cm3_min": 3.24,
+     "wall_err": 0.019,
+     "peak_N": 40.5,
+     "stress_MPa": 690.0,
+     "power_W": 95.2
+    },
+    "slot_0.05_hard": {
+     "ap": 0.5,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 2.27,
+     "wall_err": 0.0381,
+     "peak_N": 33.6,
+     "stress_MPa": 593.0,
+     "power_W": 92.3
+    },
+    "slot_0.05_kind": {
+     "ap": 1.5,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 6.8,
+     "wall_err": 0.0132,
+     "peak_N": 47.3,
+     "stress_MPa": 780.0,
+     "power_W": 126.0
+    },
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0044,
+       0.0016
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0082,
+       0.0015
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0128,
+       0.004
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0208,
+       0.0075
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0258,
+       0.0145
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0537,
+       0.034
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D3_tip_15": {
+   "k_tip_N_mm": 1260.0,
+   "f1_Hz": 12800.0,
+   "flute": 8.2,
+   "7075": {
+    "side_0.05": {
+     "ap": 4,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 1.36,
+     "wall_err": 0.0366,
+     "peak_N": 50.8,
+     "stress_MPa": 776.0,
+     "power_W": 76.4
+    },
+    "side_0.02": {
+     "ap": 2,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.68,
+     "wall_err": 0.0186,
+     "peak_N": 35.5,
+     "stress_MPa": 627.0,
+     "power_W": 38.4
+    },
+    "side_0.05_hard": {
+     "ap": 0.4,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.181,
+     "wall_err": 0.0225,
+     "peak_N": 25.6,
+     "stress_MPa": 470.0,
+     "power_W": 16.0
+    },
+    "side_0.05_kind": {
+     "ap": 4,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 1.81,
+     "wall_err": 0.0171,
+     "peak_N": 35.2,
+     "stress_MPa": 544.0,
+     "power_W": 56.7
+    },
+    "slot_0.05": {
+     "ap": 0.7,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 3.18,
+     "wall_err": 0.0325,
+     "peak_N": 38.6,
+     "stress_MPa": 697.0,
+     "power_W": 103.0
+    },
+    "slot_0.02": {
+     "ap": 0.4,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 1.81,
+     "wall_err": 0.0189,
+     "peak_N": 22.1,
+     "stress_MPa": 406.0,
+     "power_W": 58.9
+    },
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 1,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 4.54,
+     "wall_err": 0.0215,
+     "peak_N": 39.3,
+     "stress_MPa": 698.0,
+     "power_W": 99.8
+    },
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0123,
+       0.0066
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0229,
+       0.007
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.042,
+       0.0131
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0334,
+       0.0154
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0526,
+       0.0245
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0654,
+       0.0397
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 4,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 1.81,
+     "wall_err": 0.0307,
+     "peak_N": 41.1,
+     "stress_MPa": 636.0,
+     "power_W": 66.8
+    },
+    "side_0.02": {
+     "ap": 3,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 1.02,
+     "wall_err": 0.0189,
+     "peak_N": 28.4,
+     "stress_MPa": 496.0,
+     "power_W": 40.9
+    },
+    "side_0.05_hard": {
+     "ap": 0.5,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.227,
+     "wall_err": 0.0226,
+     "peak_N": 25.3,
+     "stress_MPa": 463.0,
+     "power_W": 15.5
+    },
+    "side_0.05_kind": {
+     "ap": 4,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 1.81,
+     "wall_err": 0.0132,
+     "peak_N": 28.3,
+     "stress_MPa": 437.0,
+     "power_W": 48.0
+    },
+    "slot_0.05": {
+     "ap": 1,
+     "ae": 3,
+     "feed": 1080.0,
+     "cm3_min": 3.24,
+     "wall_err": 0.0295,
+     "peak_N": 40.5,
+     "stress_MPa": 718.0,
+     "power_W": 95.2
+    },
+    "slot_0.02": {
+     "ap": 0.5,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 2.27,
+     "wall_err": 0.0184,
+     "peak_N": 22.9,
+     "stress_MPa": 418.0,
+     "power_W": 56.4
+    },
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 1.5,
+     "ae": 3,
+     "feed": 1080.0,
+     "cm3_min": 4.86,
+     "wall_err": 0.0208,
+     "peak_N": 42.1,
+     "stress_MPa": 723.0,
+     "power_W": 104.0
+    },
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0086,
+       0.0038
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0081,
+       0.0064
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0235,
+       0.0065
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0253,
+       0.0128
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0468,
+       0.0205
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0598,
+       0.0335
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D3_tip_20": {
+   "k_tip_N_mm": 605.0,
+   "f1_Hz": 7450.0,
+   "flute": 8.2,
+   "7075": {
+    "side_0.05": {
+     "ap": 1.5,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.68,
+     "wall_err": 0.0485,
+     "peak_N": 44.6,
+     "stress_MPa": 788.0,
+     "power_W": 34.4
+    },
+    "side_0.02": {
+     "ap": 0.4,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.181,
+     "wall_err": 0.0183,
+     "peak_N": 16.0,
+     "stress_MPa": 300.0,
+     "power_W": 9.24
+    },
+    "side_0.05_hard": {
+     "ap": 0.15,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.051,
+     "wall_err": 0.0183,
+     "peak_N": 9.32,
+     "stress_MPa": 177.0,
+     "power_W": 5.02
+    },
+    "side_0.05_kind": {
+     "ap": 4,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 1.81,
+     "wall_err": 0.0285,
+     "peak_N": 35.2,
+     "stress_MPa": 554.0,
+     "power_W": 56.7
+    },
+    "slot_0.05": {
+     "ap": 0.2,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 0.907,
+     "wall_err": 0.0181,
+     "peak_N": 11.0,
+     "stress_MPa": 210.0,
+     "power_W": 29.4
+    },
+    "slot_0.02": {
+     "ap": 0.2,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 0.907,
+     "wall_err": 0.0181,
+     "peak_N": 11.0,
+     "stress_MPa": 210.0,
+     "power_W": 29.4
+    },
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.7,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 3.18,
+     "wall_err": 0.0298,
+     "peak_N": 27.7,
+     "stress_MPa": 509.0,
+     "power_W": 69.8
+    },
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0199,
+       0.0115
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.026,
+       0.0192
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0344,
+       0.0254
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0458,
+       0.0329
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0528,
+       0.0485
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0815,
+       0.0675
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 3,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 1.36,
+     "wall_err": 0.0356,
+     "peak_N": 37.8,
+     "stress_MPa": 651.0,
+     "power_W": 49.7
+    },
+    "side_0.02": {
+     "ap": 0.7,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.318,
+     "wall_err": 0.0151,
+     "peak_N": 20.3,
+     "stress_MPa": 373.0,
+     "power_W": 11.7
+    },
+    "side_0.05_hard": {
+     "ap": 0.2,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.068,
+     "wall_err": 0.017,
+     "peak_N": 9.84,
+     "stress_MPa": 186.0,
+     "power_W": 5.17
+    },
+    "side_0.05_kind": {
+     "ap": 4,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 1.81,
+     "wall_err": 0.022,
+     "peak_N": 28.3,
+     "stress_MPa": 445.0,
+     "power_W": 48.0
+    },
+    "slot_0.05": {
+     "ap": 0.7,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 3.18,
+     "wall_err": 0.0425,
+     "peak_N": 31.9,
+     "stress_MPa": 587.0,
+     "power_W": 79.0
+    },
+    "slot_0.02": {
+     "ap": 0.3,
+     "ae": 3,
+     "feed": 1080.0,
+     "cm3_min": 0.972,
+     "wall_err": 0.0169,
+     "peak_N": 12.2,
+     "stress_MPa": 230.0,
+     "power_W": 28.6
+    },
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 1.5,
+     "ae": 3,
+     "feed": 1080.0,
+     "cm3_min": 4.86,
+     "wall_err": 0.0416,
+     "peak_N": 42.1,
+     "stress_MPa": 736.0,
+     "power_W": 104.0
+    },
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0128,
+       0.0062
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0178,
+       0.0111
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0251,
+       0.0147
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0344,
+       0.0235
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0395,
+       0.0324
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0607,
+       0.0494
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D3_tip_25": {
+   "k_tip_N_mm": 328.0,
+   "f1_Hz": 4740.0,
+   "flute": 8.2,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.3,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.102,
+     "wall_err": 0.0109,
+     "peak_N": 11.3,
+     "stress_MPa": 222.0,
+     "power_W": 5.7
+    },
+    "side_0.02": {
+     "ap": 0.3,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.102,
+     "wall_err": 0.0109,
+     "peak_N": 11.3,
+     "stress_MPa": 222.0,
+     "power_W": 5.7
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.15,
+     "feed": 1510.0,
+     "cm3_min": 0.0227,
+     "wall_err": 0.00732,
+     "peak_N": 5.86,
+     "stress_MPa": 116.0,
+     "power_W": 2.62
+    },
+    "side_0.05_kind": {
+     "ap": 0.7,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.318,
+     "wall_err": 0.016,
+     "peak_N": 17.4,
+     "stress_MPa": 333.0,
+     "power_W": 9.95
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0516,
+       0.0359
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.054,
+       0.0381
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0671,
+       0.0509
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.081,
+       0.0679
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0793,
+       0.0657
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0935,
+       0.0774
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.4,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.136,
+     "wall_err": 0.00919,
+     "peak_N": 11.3,
+     "stress_MPa": 220.0,
+     "power_W": 5.49
+    },
+    "side_0.02": {
+     "ap": 0.4,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.136,
+     "wall_err": 0.00919,
+     "peak_N": 11.3,
+     "stress_MPa": 220.0,
+     "power_W": 5.49
+    },
+    "side_0.05_hard": {
+     "ap": 0.2,
+     "ae": 0.075,
+     "feed": 1510.0,
+     "cm3_min": 0.0227,
+     "wall_err": 0.0438,
+     "peak_N": 8.33,
+     "stress_MPa": 164.0,
+     "power_W": 2.7
+    },
+    "side_0.05_kind": {
+     "ap": 1,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.454,
+     "wall_err": 0.0278,
+     "peak_N": 18.8,
+     "stress_MPa": 351.0,
+     "power_W": 12.0
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.2,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 0.907,
+     "wall_err": 0.0158,
+     "peak_N": 6.43,
+     "stress_MPa": 127.0,
+     "power_W": 16.8
+    },
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0337,
+       0.0191
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0344,
+       0.0203
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.049,
+       0.0304
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0695,
+       0.0552
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0742,
+       0.0598
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0825,
+       0.068
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D3_tip_30": {
+   "k_tip_N_mm": 195.0,
+   "f1_Hz": 3260.0,
+   "flute": 8.2,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.1,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.0454,
+     "wall_err": 0.00713,
+     "peak_N": 4.11,
+     "stress_MPa": 88.4,
+     "power_W": 2.3
+    },
+    "side_0.02": {
+     "ap": 0.1,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.0454,
+     "wall_err": 0.00713,
+     "peak_N": 4.11,
+     "stress_MPa": 88.4,
+     "power_W": 2.3
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.00575,
+     "wall_err": 0.0436,
+     "peak_N": 5.01,
+     "stress_MPa": 107.0,
+     "power_W": 1.22
+    },
+    "side_0.05_kind": {
+     "ap": 0.2,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.0907,
+     "wall_err": 0.00927,
+     "peak_N": 5.39,
+     "stress_MPa": 116.0,
+     "power_W": 2.83
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0736,
+       0.0571
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0778,
+       0.0662
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0824,
+       0.0677
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0919,
+       0.086
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.094,
+       0.088
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0949,
+       0.0888
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.15,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.051,
+     "wall_err": 0.0175,
+     "peak_N": 4.42,
+     "stress_MPa": 94.7,
+     "power_W": 2.05
+    },
+    "side_0.02": {
+     "ap": 0.15,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.051,
+     "wall_err": 0.0175,
+     "peak_N": 4.42,
+     "stress_MPa": 94.7,
+     "power_W": 2.05
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.075,
+     "feed": 1510.0,
+     "cm3_min": 0.0113,
+     "wall_err": 0.0408,
+     "peak_N": 4.22,
+     "stress_MPa": 90.0,
+     "power_W": 1.35
+    },
+    "side_0.05_kind": {
+     "ap": 0.4,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.136,
+     "wall_err": 0.0346,
+     "peak_N": 7.79,
+     "stress_MPa": 165.0,
+     "power_W": 3.92
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0529,
+       0.0342
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0595,
+       0.0419
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0658,
+       0.0478
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0865,
+       0.0714
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0941,
+       0.0866
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0899,
+       0.0851
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D3_tip_35": {
+   "k_tip_N_mm": 125.0,
+   "f1_Hz": 2360.0,
+   "flute": 8.2,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.1,
+     "ae": 0.075,
+     "feed": 1510.0,
+     "cm3_min": 0.0113,
+     "wall_err": 0.0422,
+     "peak_N": 3.17,
+     "stress_MPa": 79.2,
+     "power_W": 0.96
+    },
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.1,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.0454,
+     "wall_err": 0.0328,
+     "peak_N": 2.74,
+     "stress_MPa": 69.3,
+     "power_W": 1.41
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0882,
+       0.0772
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0933,
+       0.0885
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0913,
+       0.0844
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0931,
+       0.0896
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0958,
+       0.0921
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0943,
+       0.0929
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.1,
+     "ae": 0.15,
+     "feed": 1510.0,
+     "cm3_min": 0.0227,
+     "wall_err": 0.0391,
+     "peak_N": 2.65,
+     "stress_MPa": 66.3,
+     "power_W": 1.03
+    },
+    "side_0.02": {
+     "ap": 0.1,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.00575,
+     "wall_err": 0.0182,
+     "peak_N": 1.95,
+     "stress_MPa": 48.7,
+     "power_W": 0.442
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.00575,
+     "wall_err": 0.0453,
+     "peak_N": 3.87,
+     "stress_MPa": 95.3,
+     "power_W": 0.93
+    },
+    "side_0.05_kind": {
+     "ap": 0.2,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.068,
+     "wall_err": 0.0486,
+     "peak_N": 4.0,
+     "stress_MPa": 100.0,
+     "power_W": 1.95
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0733,
+       0.0571
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0846,
+       0.0694
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0797,
+       0.0678
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0944,
+       0.091
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0935,
+       0.0887
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0946,
+       0.0919
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D3_tip_40": {
+   "k_tip_N_mm": 84.7,
+   "f1_Hz": 1790.0,
+   "flute": 8.2,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.2,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.0115,
+     "wall_err": 0.0176,
+     "peak_N": 5.65,
+     "stress_MPa": 188.0,
+     "power_W": 1.32
+    },
+    "side_0.02": {
+     "ap": 0.2,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.0115,
+     "wall_err": 0.0176,
+     "peak_N": 5.65,
+     "stress_MPa": 188.0,
+     "power_W": 1.32
+    },
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.4,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.023,
+     "wall_err": 0.0197,
+     "peak_N": 6.23,
+     "stress_MPa": 210.0,
+     "power_W": 1.45
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0812,
+       0.0691
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0899,
+       0.0787
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0937,
+       0.0843
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0933,
+       0.0885
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0959,
+       0.0932
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0979,
+       0.0935
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.2,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.0115,
+     "wall_err": 0.0108,
+     "peak_N": 3.86,
+     "stress_MPa": 129.0,
+     "power_W": 0.899
+    },
+    "side_0.02": {
+     "ap": 0.2,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.0115,
+     "wall_err": 0.0108,
+     "peak_N": 3.86,
+     "stress_MPa": 129.0,
+     "power_W": 0.899
+    },
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.1,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.034,
+     "wall_err": 0.0126,
+     "peak_N": 2.04,
+     "stress_MPa": 70.0,
+     "power_W": 0.964
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.064,
+       0.0444
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0743,
+       0.0591
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0814,
+       0.0654
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0916,
+       0.0848
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0961,
+       0.0887
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0853,
+       0.078
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D3_tip_45": {
+   "k_tip_N_mm": 59.9,
+   "f1_Hz": 1400.0,
+   "flute": 8.2,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.15,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.00862,
+     "wall_err": 0.0368,
+     "peak_N": 4.25,
+     "stress_MPa": 252.0,
+     "power_W": 0.987
+    },
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.2,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.0115,
+     "wall_err": 0.0268,
+     "peak_N": 3.29,
+     "stress_MPa": 195.0,
+     "power_W": 0.731
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0948,
+       0.0926
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0956,
+       0.092
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0917,
+       0.0897
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0968,
+       0.0941
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0957,
+       0.0918
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0943,
+       0.094
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.2,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.0115,
+     "wall_err": 0.0305,
+     "peak_N": 3.86,
+     "stress_MPa": 229.0,
+     "power_W": 0.899
+    },
+    "side_0.02": {
+     "ap": 0.1,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.00575,
+     "wall_err": 0.0148,
+     "peak_N": 1.95,
+     "stress_MPa": 116.0,
+     "power_W": 0.442
+    },
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.1,
+     "ae": 0.15,
+     "feed": 1510.0,
+     "cm3_min": 0.0227,
+     "wall_err": 0.0227,
+     "peak_N": 1.82,
+     "stress_MPa": 108.0,
+     "power_W": 0.732
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0925,
+       0.0855
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0905,
+       0.0763
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0917,
+       0.088
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0979,
+       0.0906
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0932,
+       0.0882
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0977,
+       0.0957
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D3_long_10": {
+   "k_tip_N_mm": 3160.0,
+   "f1_Hz": 24900.0,
+   "flute": 8,
+   "7075": {
+    "side_0.05": {
+     "ap": 4,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 1.36,
+     "wall_err": 0.024,
+     "peak_N": 50.8,
+     "stress_MPa": 744.0,
+     "power_W": 76.4
+    },
+    "side_0.02": {
+     "ap": 2,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.907,
+     "wall_err": 0.0186,
+     "peak_N": 47.9,
+     "stress_MPa": 791.0,
+     "power_W": 46.2
+    },
+    "side_0.05_hard": {
+     "ap": 3,
+     "ae": 0.075,
+     "feed": 1510.0,
+     "cm3_min": 0.34,
+     "wall_err": 0.0403,
+     "peak_N": 39.1,
+     "stress_MPa": 676.0,
+     "power_W": 55.9
+    },
+    "side_0.05_kind": {
+     "ap": 4,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 1.81,
+     "wall_err": 0.00994,
+     "peak_N": 35.2,
+     "stress_MPa": 522.0,
+     "power_W": 56.7
+    },
+    "slot_0.05": {
+     "ap": 0.7,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 3.18,
+     "wall_err": 0.0204,
+     "peak_N": 38.6,
+     "stress_MPa": 670.0,
+     "power_W": 103.0
+    },
+    "slot_0.02": {
+     "ap": 0.5,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 2.27,
+     "wall_err": 0.0148,
+     "peak_N": 27.6,
+     "stress_MPa": 486.0,
+     "power_W": 73.6
+    },
+    "slot_0.05_hard": {
+     "ap": 0.5,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 2.27,
+     "wall_err": 0.047,
+     "peak_N": 40.7,
+     "stress_MPa": 717.0,
+     "power_W": 116.0
+    },
+    "slot_0.05_kind": {
+     "ap": 1,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 4.54,
+     "wall_err": 0.0108,
+     "peak_N": 39.3,
+     "stress_MPa": 671.0,
+     "power_W": 99.8
+    },
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0072,
+       0.0012
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0121,
+       0.0033
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0179,
+       0.0071
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0256,
+       0.0108
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0329,
+       0.0206
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.06,
+       0.0427
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 4,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 1.81,
+     "wall_err": 0.0217,
+     "peak_N": 41.1,
+     "stress_MPa": 611.0,
+     "power_W": 66.8
+    },
+    "side_0.02": {
+     "ap": 4,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 1.36,
+     "wall_err": 0.0158,
+     "peak_N": 37.0,
+     "stress_MPa": 533.0,
+     "power_W": 54.6
+    },
+    "side_0.05_hard": {
+     "ap": 2,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.68,
+     "wall_err": 0.0408,
+     "peak_N": 46.5,
+     "stress_MPa": 790.0,
+     "power_W": 52.1
+    },
+    "side_0.05_kind": {
+     "ap": 4,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 1.81,
+     "wall_err": 0.00769,
+     "peak_N": 28.3,
+     "stress_MPa": 419.0,
+     "power_W": 48.0
+    },
+    "slot_0.05": {
+     "ap": 1,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 4.54,
+     "wall_err": 0.0227,
+     "peak_N": 45.5,
+     "stress_MPa": 775.0,
+     "power_W": 113.0
+    },
+    "slot_0.02": {
+     "ap": 1,
+     "ae": 3,
+     "feed": 1080.0,
+     "cm3_min": 3.24,
+     "wall_err": 0.0188,
+     "peak_N": 40.5,
+     "stress_MPa": 690.0,
+     "power_W": 95.2
+    },
+    "slot_0.05_hard": {
+     "ap": 0.5,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 2.27,
+     "wall_err": 0.0378,
+     "peak_N": 33.6,
+     "stress_MPa": 593.0,
+     "power_W": 92.3
+    },
+    "slot_0.05_kind": {
+     "ap": 1.5,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 6.8,
+     "wall_err": 0.0128,
+     "peak_N": 47.3,
+     "stress_MPa": 780.0,
+     "power_W": 126.0
+    },
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0043,
+       0.0015
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0079,
+       0.0015
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0124,
+       0.0037
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0201,
+       0.0075
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.026,
+       0.0148
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0535,
+       0.0321
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D3_long_15": {
+   "k_tip_N_mm": 852.0,
+   "f1_Hz": 10500.0,
+   "flute": 13,
+   "7075": {
+    "side_0.05": {
+     "ap": 3,
+     "ae": 0.075,
+     "feed": 1510.0,
+     "cm3_min": 0.34,
+     "wall_err": 0.0439,
+     "peak_N": 22.5,
+     "stress_MPa": 652.0,
+     "power_W": 30.4
+    },
+    "side_0.02": {
+     "ap": 0.7,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.238,
+     "wall_err": 0.0182,
+     "peak_N": 25.2,
+     "stress_MPa": 731.0,
+     "power_W": 13.3
+    },
+    "side_0.05_hard": {
+     "ap": 0.2,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.068,
+     "wall_err": 0.0158,
+     "peak_N": 12.3,
+     "stress_MPa": 366.0,
+     "power_W": 6.68
+    },
+    "side_0.05_kind": {
+     "ap": 3,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 1.02,
+     "wall_err": 0.0247,
+     "peak_N": 24.3,
+     "stress_MPa": 690.0,
+     "power_W": 34.5
+    },
+    "slot_0.05": {
+     "ap": 0.4,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 1.81,
+     "wall_err": 0.0245,
+     "peak_N": 22.1,
+     "stress_MPa": 649.0,
+     "power_W": 58.9
+    },
+    "slot_0.02": {
+     "ap": 0.3,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 1.36,
+     "wall_err": 0.0187,
+     "peak_N": 16.6,
+     "stress_MPa": 489.0,
+     "power_W": 44.2
+    },
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.5,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 2.27,
+     "wall_err": 0.0143,
+     "peak_N": 19.8,
+     "stress_MPa": 579.0,
+     "power_W": 49.9
+    },
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0188,
+       0.0106
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0346,
+       0.0268
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.045,
+       0.0401
+      ],
+      "chatter_ok": true
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0441,
+       0.0282
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0478,
+       0.0434
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0578,
+       0.0498
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 4,
+     "ae": 0.15,
+     "feed": 1510.0,
+     "cm3_min": 0.907,
+     "wall_err": 0.0189,
+     "peak_N": 27.2,
+     "stress_MPa": 696.0,
+     "power_W": 41.9
+    },
+    "side_0.02": {
+     "ap": 4,
+     "ae": 0.15,
+     "feed": 1510.0,
+     "cm3_min": 0.907,
+     "wall_err": 0.0189,
+     "peak_N": 27.2,
+     "stress_MPa": 696.0,
+     "power_W": 41.9
+    },
+    "side_0.05_hard": {
+     "ap": 0.2,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.0907,
+     "wall_err": 0.0151,
+     "peak_N": 10.4,
+     "stress_MPa": 308.0,
+     "power_W": 6.19
+    },
+    "side_0.05_kind": {
+     "ap": 4,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 1.81,
+     "wall_err": 0.0128,
+     "peak_N": 28.3,
+     "stress_MPa": 718.0,
+     "power_W": 48.0
+    },
+    "slot_0.05": {
+     "ap": 0.5,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 2.27,
+     "wall_err": 0.0237,
+     "peak_N": 22.9,
+     "stress_MPa": 670.0,
+     "power_W": 56.4
+    },
+    "slot_0.02": {
+     "ap": 0.4,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 1.81,
+     "wall_err": 0.0192,
+     "peak_N": 18.3,
+     "stress_MPa": 538.0,
+     "power_W": 45.2
+    },
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.7,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 3.18,
+     "wall_err": 0.016,
+     "peak_N": 22.4,
+     "stress_MPa": 651.0,
+     "power_W": 58.7
+    },
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0121,
+       0.0058
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0253,
+       0.0163
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0326,
+       0.0242
+      ],
+      "chatter_ok": true
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0351,
+       0.0229
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0448,
+       0.0385
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.05,
+       0.0443
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D3_long_20": {
+   "k_tip_N_mm": 342.0,
+   "f1_Hz": 5710.0,
+   "flute": 18,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.4,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.181,
+     "wall_err": 0.0399,
+     "peak_N": 16.0,
+     "stress_MPa": 675.0,
+     "power_W": 9.24
+    },
+    "side_0.02": {
+     "ap": 0.4,
+     "ae": 0.15,
+     "feed": 1510.0,
+     "cm3_min": 0.0907,
+     "wall_err": 0.0168,
+     "peak_N": 13.8,
+     "stress_MPa": 581.0,
+     "power_W": 5.94
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.15,
+     "feed": 1510.0,
+     "cm3_min": 0.0227,
+     "wall_err": 0.00289,
+     "peak_N": 5.86,
+     "stress_MPa": 251.0,
+     "power_W": 2.62
+    },
+    "side_0.05_kind": {
+     "ap": 0.7,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.318,
+     "wall_err": 0.0157,
+     "peak_N": 17.4,
+     "stress_MPa": 724.0,
+     "power_W": 9.95
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.3,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 1.36,
+     "wall_err": 0.0183,
+     "peak_N": 11.9,
+     "stress_MPa": 501.0,
+     "power_W": 29.9
+    },
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0391,
+       0.0214
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0368,
+       0.0243
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0556,
+       0.039
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 18,
+      "left_after_pass": [
+       0.0765,
+       0.0594
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0737,
+       0.0594
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0804,
+       0.0621
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0871,
+       0.0823
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.5,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.227,
+     "wall_err": 0.025,
+     "peak_N": 15.1,
+     "stress_MPa": 635.0,
+     "power_W": 8.33
+    },
+    "side_0.02": {
+     "ap": 0.5,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.17,
+     "wall_err": 0.0173,
+     "peak_N": 13.9,
+     "stress_MPa": 583.0,
+     "power_W": 6.86
+    },
+    "side_0.05_hard": {
+     "ap": 0.2,
+     "ae": 0.075,
+     "feed": 1510.0,
+     "cm3_min": 0.0227,
+     "wall_err": 0.038,
+     "peak_N": 8.33,
+     "stress_MPa": 356.0,
+     "power_W": 2.7
+    },
+    "side_0.05_kind": {
+     "ap": 3,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 1.02,
+     "wall_err": 0.0257,
+     "peak_N": 19.5,
+     "stress_MPa": 800.0,
+     "power_W": 29.2
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.5,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 2.27,
+     "wall_err": 0.0263,
+     "peak_N": 16.0,
+     "stress_MPa": 672.0,
+     "power_W": 41.9
+    },
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0245,
+       0.0106
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0243,
+       0.0124
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0379,
+       0.0239
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 18,
+      "left_after_pass": [
+       0.0574,
+       0.0386
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0684,
+       0.05
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0676,
+       0.0533
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0818,
+       0.0672
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D3_long_25": {
+   "k_tip_N_mm": 221.0,
+   "f1_Hz": 4230.0,
+   "flute": 19.5,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.15,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.051,
+     "wall_err": 0.00354,
+     "peak_N": 5.79,
+     "stress_MPa": 277.0,
+     "power_W": 2.86
+    },
+    "side_0.02": {
+     "ap": 0.15,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.051,
+     "wall_err": 0.00354,
+     "peak_N": 5.79,
+     "stress_MPa": 277.0,
+     "power_W": 2.86
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.075,
+     "feed": 1510.0,
+     "cm3_min": 0.0113,
+     "wall_err": 0.0376,
+     "peak_N": 5.39,
+     "stress_MPa": 261.0,
+     "power_W": 1.76
+    },
+    "side_0.05_kind": {
+     "ap": 0.5,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.227,
+     "wall_err": 0.0212,
+     "peak_N": 12.9,
+     "stress_MPa": 610.0,
+     "power_W": 7.07
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0675,
+       0.0495
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0688,
+       0.0516
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0755,
+       0.0583
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 18,
+      "left_after_pass": [
+       0.0765,
+       0.0644
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0834,
+       0.0723
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0889,
+       0.0794
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0939,
+       0.087
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.2,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.0907,
+     "wall_err": 0.0109,
+     "peak_N": 6.28,
+     "stress_MPa": 300.0,
+     "power_W": 3.33
+    },
+    "side_0.02": {
+     "ap": 0.2,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.0907,
+     "wall_err": 0.0109,
+     "peak_N": 6.28,
+     "stress_MPa": 300.0,
+     "power_W": 3.33
+    },
+    "side_0.05_hard": {
+     "ap": 0.2,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.0115,
+     "wall_err": 0.0492,
+     "peak_N": 7.7,
+     "stress_MPa": 371.0,
+     "power_W": 1.89
+    },
+    "side_0.05_kind": {
+     "ap": 0.7,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.318,
+     "wall_err": 0.0171,
+     "peak_N": 14.0,
+     "stress_MPa": 658.0,
+     "power_W": 8.41
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.1,
+     "ae": 3,
+     "feed": 1510.0,
+     "cm3_min": 0.454,
+     "wall_err": 0.0106,
+     "peak_N": 3.21,
+     "stress_MPa": 153.0,
+     "power_W": 8.38
+    },
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0449,
+       0.0283
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.048,
+       0.0288
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0603,
+       0.0404
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 18,
+      "left_after_pass": [
+       0.0701,
+       0.0522
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0773,
+       0.0622
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0795,
+       0.0643
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0936,
+       0.0884
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D3_long_30": {
+   "k_tip_N_mm": 160.0,
+   "f1_Hz": 3340.0,
+   "flute": 19.5,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.1,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.034,
+     "wall_err": 0.0217,
+     "peak_N": 3.87,
+     "stress_MPa": 196.0,
+     "power_W": 1.89
+    },
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.2,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.0907,
+     "wall_err": 0.00988,
+     "peak_N": 5.39,
+     "stress_MPa": 272.0,
+     "power_W": 2.83
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0776,
+       0.0586
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0853,
+       0.0743
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0883,
+       0.0713
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 18,
+      "left_after_pass": [
+       0.0938,
+       0.0899
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0965,
+       0.0895
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0836,
+       0.0753
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0923,
+       0.0867
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.1,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.0454,
+     "wall_err": 0.00789,
+     "peak_N": 3.19,
+     "stress_MPa": 162.0,
+     "power_W": 1.66
+    },
+    "side_0.02": {
+     "ap": 0.1,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.0454,
+     "wall_err": 0.00789,
+     "peak_N": 3.19,
+     "stress_MPa": 162.0,
+     "power_W": 1.66
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.00575,
+     "wall_err": 0.0486,
+     "peak_N": 3.87,
+     "stress_MPa": 196.0,
+     "power_W": 0.93
+    },
+    "side_0.05_kind": {
+     "ap": 0.3,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.136,
+     "wall_err": 0.0124,
+     "peak_N": 6.48,
+     "stress_MPa": 326.0,
+     "power_W": 3.6
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0623,
+       0.0439
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.068,
+       0.052
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0692,
+       0.054
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 18,
+      "left_after_pass": [
+       0.083,
+       0.0686
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.093,
+       0.0867
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0967,
+       0.0892
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0937,
+       0.088
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D3_long_35": {
+   "k_tip_N_mm": 117.0,
+   "f1_Hz": 2620.0,
+   "flute": 19.5,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.1,
+     "ae": 0.15,
+     "feed": 1510.0,
+     "cm3_min": 0.0227,
+     "wall_err": 0.0346,
+     "peak_N": 3.56,
+     "stress_MPa": 198.0,
+     "power_W": 1.47
+    },
+    "side_0.02": null,
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.00575,
+     "wall_err": 0.0438,
+     "peak_N": 5.01,
+     "stress_MPa": 276.0,
+     "power_W": 1.22
+    },
+    "side_0.05_kind": {
+     "ap": 0.2,
+     "ae": 0.15,
+     "feed": 1510.0,
+     "cm3_min": 0.0454,
+     "wall_err": 0.0377,
+     "peak_N": 4.44,
+     "stress_MPa": 249.0,
+     "power_W": 1.75
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0818,
+       0.0648
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0908,
+       0.0808
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.09,
+       0.0796
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 18,
+      "left_after_pass": [
+       0.0821,
+       0.0761
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0944,
+       0.0863
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0953,
+       0.0929
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0852,
+       0.0778
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.2,
+     "ae": 0.075,
+     "feed": 1510.0,
+     "cm3_min": 0.0227,
+     "wall_err": 0.0367,
+     "peak_N": 4.43,
+     "stress_MPa": 246.0,
+     "power_W": 1.33
+    },
+    "side_0.02": {
+     "ap": 0.1,
+     "ae": 0.075,
+     "feed": 1510.0,
+     "cm3_min": 0.0113,
+     "wall_err": 0.0185,
+     "peak_N": 2.27,
+     "stress_MPa": 126.0,
+     "power_W": 0.662
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.00575,
+     "wall_err": 0.0329,
+     "peak_N": 3.87,
+     "stress_MPa": 213.0,
+     "power_W": 0.93
+    },
+    "side_0.05_kind": {
+     "ap": 0.2,
+     "ae": 0.225,
+     "feed": 1510.0,
+     "cm3_min": 0.068,
+     "wall_err": 0.0236,
+     "peak_N": 4.0,
+     "stress_MPa": 224.0,
+     "power_W": 1.95
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0703,
+       0.0513
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0757,
+       0.0578
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0727,
+       0.0579
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 18,
+      "left_after_pass": [
+       0.0902,
+       0.083
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0938,
+       0.0881
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0927,
+       0.0859
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0882,
+       0.0837
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D3_long_40": {
+   "k_tip_N_mm": 85.3,
+   "f1_Hz": 2070.0,
+   "flute": 19.5,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.2,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.0115,
+     "wall_err": 0.0364,
+     "peak_N": 5.65,
+     "stress_MPa": 374.0,
+     "power_W": 1.32
+    },
+    "side_0.02": {
+     "ap": 0.15,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.00862,
+     "wall_err": 0.0193,
+     "peak_N": 4.25,
+     "stress_MPa": 281.0,
+     "power_W": 0.987
+    },
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.4,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.023,
+     "wall_err": 0.0323,
+     "peak_N": 6.23,
+     "stress_MPa": 420.0,
+     "power_W": 1.45
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0902,
+       0.0796
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0959,
+       0.0814
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.094,
+       0.0901
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 18,
+      "left_after_pass": [
+       0.0912,
+       0.0845
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0956,
+       0.0917
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0994,
+       0.0989
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0946,
+       0.0939
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.2,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.0115,
+     "wall_err": 0.0227,
+     "peak_N": 3.86,
+     "stress_MPa": 256.0,
+     "power_W": 0.899
+    },
+    "side_0.02": {
+     "ap": 0.1,
+     "ae": 0.075,
+     "feed": 1510.0,
+     "cm3_min": 0.0113,
+     "wall_err": 0.0199,
+     "peak_N": 2.27,
+     "stress_MPa": 150.0,
+     "power_W": 0.662
+    },
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.1,
+     "ae": 0.3,
+     "feed": 1510.0,
+     "cm3_min": 0.0454,
+     "wall_err": 0.0256,
+     "peak_N": 2.21,
+     "stress_MPa": 150.0,
+     "power_W": 1.19
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0765,
+       0.0608
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0795,
+       0.0692
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.09,
+       0.0831
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 18,
+      "left_after_pass": [
+       0.0923,
+       0.075
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0931,
+       0.088
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0963,
+       0.0931
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0958,
+       0.0888
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D3_long_45": {
+   "k_tip_N_mm": 63.6,
+   "f1_Hz": 1650.0,
+   "flute": 19.5,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.15,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.00862,
+     "wall_err": 0.0194,
+     "peak_N": 4.25,
+     "stress_MPa": 393.0,
+     "power_W": 0.987
+    },
+    "side_0.02": {
+     "ap": 0.15,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.00862,
+     "wall_err": 0.0194,
+     "peak_N": 4.25,
+     "stress_MPa": 393.0,
+     "power_W": 0.987
+    },
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.3,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.0172,
+     "wall_err": 0.0217,
+     "peak_N": 4.8,
+     "stress_MPa": 471.0,
+     "power_W": 1.09
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0926,
+       0.0861
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0864,
+       0.0812
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0936,
+       0.0871
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 18,
+      "left_after_pass": [
+       0.095,
+       0.09
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0968,
+       0.0901
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0933,
+       0.0916
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.093,
+       0.0921
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.2,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.0115,
+     "wall_err": 0.017,
+     "peak_N": 3.86,
+     "stress_MPa": 357.0,
+     "power_W": 0.899
+    },
+    "side_0.02": {
+     "ap": 0.2,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.0115,
+     "wall_err": 0.017,
+     "peak_N": 3.86,
+     "stress_MPa": 357.0,
+     "power_W": 0.899
+    },
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.4,
+     "ae": 0.038,
+     "feed": 1510.0,
+     "cm3_min": 0.023,
+     "wall_err": 0.0221,
+     "peak_N": 4.98,
+     "stress_MPa": 487.0,
+     "power_W": 1.23
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0759,
+       0.0596
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0778,
+       0.0617
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0889,
+       0.0785
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 18,
+      "left_after_pass": [
+       0.0924,
+       0.087
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.5,
+      "left_after_pass": [
+       0.0967,
+       0.0896
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 3,
+      "left_after_pass": [
+       0.0928,
+       0.0892
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 6,
+      "left_after_pass": [
+       0.0978,
+       0.0911
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D2_tip_10": {
+   "k_tip_N_mm": 884.0,
+   "f1_Hz": 20000.0,
+   "flute": 5.5,
+   "7075": {
+    "side_0.05": {
+     "ap": 2,
+     "ae": 0.05,
+     "feed": 1010.0,
+     "cm3_min": 0.101,
+     "wall_err": 0.0234,
+     "peak_N": 19.1,
+     "stress_MPa": 756.0,
+     "power_W": 12.7
+    },
+    "side_0.02": {
+     "ap": 0.5,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.101,
+     "wall_err": 0.0133,
+     "peak_N": 18.0,
+     "stress_MPa": 726.0,
+     "power_W": 6.91
+    },
+    "side_0.05_hard": {
+     "ap": 0.3,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0605,
+     "wall_err": 0.0204,
+     "peak_N": 18.1,
+     "stress_MPa": 744.0,
+     "power_W": 7.49
+    },
+    "side_0.05_kind": {
+     "ap": 3,
+     "ae": 0.1,
+     "feed": 1010.0,
+     "cm3_min": 0.302,
+     "wall_err": 0.00853,
+     "peak_N": 21.8,
+     "stress_MPa": 704.0,
+     "power_W": 15.4
+    },
+    "slot_0.05": {
+     "ap": 0.3,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.605,
+     "wall_err": 0.0148,
+     "peak_N": 14.9,
+     "stress_MPa": 612.0,
+     "power_W": 24.9
+    },
+    "slot_0.02": {
+     "ap": 0.3,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.605,
+     "wall_err": 0.0148,
+     "peak_N": 14.9,
+     "stress_MPa": 612.0,
+     "power_W": 24.9
+    },
+    "slot_0.05_hard": {
+     "ap": 0.2,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.403,
+     "wall_err": 0.0256,
+     "peak_N": 15.0,
+     "stress_MPa": 622.0,
+     "power_W": 27.6
+    },
+    "slot_0.05_kind": {
+     "ap": 0.5,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 1.01,
+     "wall_err": 0.0118,
+     "peak_N": 17.3,
+     "stress_MPa": 696.0,
+     "power_W": 26.6
+    },
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.014,
+       0.0045
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0167,
+       0.0081
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0321,
+       0.0169
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0294,
+       0.0185
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0548,
+       0.0245
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0584,
+       0.0441
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 2,
+     "ae": 0.15,
+     "feed": 1010.0,
+     "cm3_min": 0.302,
+     "wall_err": 0.0141,
+     "peak_N": 16.6,
+     "stress_MPa": 657.0,
+     "power_W": 16.1
+    },
+    "side_0.02": {
+     "ap": 2,
+     "ae": 0.15,
+     "feed": 1010.0,
+     "cm3_min": 0.302,
+     "wall_err": 0.0141,
+     "peak_N": 16.6,
+     "stress_MPa": 657.0,
+     "power_W": 16.1
+    },
+    "side_0.05_hard": {
+     "ap": 0.4,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0806,
+     "wall_err": 0.02,
+     "peak_N": 19.0,
+     "stress_MPa": 773.0,
+     "power_W": 7.68
+    },
+    "side_0.05_kind": {
+     "ap": 3,
+     "ae": 0.15,
+     "feed": 1010.0,
+     "cm3_min": 0.454,
+     "wall_err": 0.00762,
+     "peak_N": 23.7,
+     "stress_MPa": 740.0,
+     "power_W": 17.0
+    },
+    "slot_0.05": {
+     "ap": 0.4,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.806,
+     "wall_err": 0.0147,
+     "peak_N": 15.9,
+     "stress_MPa": 649.0,
+     "power_W": 24.6
+    },
+    "slot_0.02": {
+     "ap": 0.4,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.806,
+     "wall_err": 0.0147,
+     "peak_N": 15.9,
+     "stress_MPa": 649.0,
+     "power_W": 24.6
+    },
+    "slot_0.05_hard": {
+     "ap": 0.3,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.605,
+     "wall_err": 0.0302,
+     "peak_N": 18.4,
+     "stress_MPa": 755.0,
+     "power_W": 32.5
+    },
+    "slot_0.05_kind": {
+     "ap": 0.7,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 1.41,
+     "wall_err": 0.0131,
+     "peak_N": 19.4,
+     "stress_MPa": 768.0,
+     "power_W": 31.4
+    },
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0097,
+       0.0021
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.012,
+       0.0028
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0186,
+       0.0071
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0234,
+       0.0135
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.039,
+       0.017
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0496,
+       0.035
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D2_tip_15": {
+   "k_tip_N_mm": 305.0,
+   "f1_Hz": 9080.0,
+   "flute": 5.5,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.5,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.101,
+     "wall_err": 0.0351,
+     "peak_N": 18.0,
+     "stress_MPa": 736.0,
+     "power_W": 6.91
+    },
+    "side_0.02": {
+     "ap": 0.3,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0605,
+     "wall_err": 0.0181,
+     "peak_N": 11.1,
+     "stress_MPa": 464.0,
+     "power_W": 4.16
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0202,
+     "wall_err": 0.0199,
+     "peak_N": 6.15,
+     "stress_MPa": 260.0,
+     "power_W": 2.5
+    },
+    "side_0.05_kind": {
+     "ap": 1.5,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.302,
+     "wall_err": 0.032,
+     "peak_N": 20.7,
+     "stress_MPa": 800.0,
+     "power_W": 12.1
+    },
+    "slot_0.05": {
+     "ap": 0.3,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.605,
+     "wall_err": 0.0344,
+     "peak_N": 14.9,
+     "stress_MPa": 621.0,
+     "power_W": 24.9
+    },
+    "slot_0.02": {
+     "ap": 0.15,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.302,
+     "wall_err": 0.0189,
+     "peak_N": 7.46,
+     "stress_MPa": 315.0,
+     "power_W": 12.5
+    },
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.5,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 1.01,
+     "wall_err": 0.033,
+     "peak_N": 17.3,
+     "stress_MPa": 707.0,
+     "power_W": 26.6
+    },
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0353,
+       0.0191
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0493,
+       0.048
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0527,
+       0.0445
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0568,
+       0.0382
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0529,
+       0.0503
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0618,
+       0.0611
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 2,
+     "ae": 0.15,
+     "feed": 1010.0,
+     "cm3_min": 0.302,
+     "wall_err": 0.0283,
+     "peak_N": 16.6,
+     "stress_MPa": 666.0,
+     "power_W": 16.1
+    },
+    "side_0.02": {
+     "ap": 0.4,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0806,
+     "wall_err": 0.0192,
+     "peak_N": 10.8,
+     "stress_MPa": 447.0,
+     "power_W": 3.9
+    },
+    "side_0.05_hard": {
+     "ap": 0.15,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0302,
+     "wall_err": 0.0201,
+     "peak_N": 7.31,
+     "stress_MPa": 308.0,
+     "power_W": 2.88
+    },
+    "side_0.05_kind": {
+     "ap": 3,
+     "ae": 0.15,
+     "feed": 1010.0,
+     "cm3_min": 0.454,
+     "wall_err": 0.0215,
+     "peak_N": 23.7,
+     "stress_MPa": 751.0,
+     "power_W": 17.0
+    },
+    "slot_0.05": {
+     "ap": 0.4,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.806,
+     "wall_err": 0.0357,
+     "peak_N": 15.9,
+     "stress_MPa": 658.0,
+     "power_W": 24.6
+    },
+    "slot_0.02": {
+     "ap": 0.2,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.403,
+     "wall_err": 0.0181,
+     "peak_N": 7.98,
+     "stress_MPa": 336.0,
+     "power_W": 12.3
+    },
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.7,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 1.41,
+     "wall_err": 0.0372,
+     "peak_N": 19.4,
+     "stress_MPa": 780.0,
+     "power_W": 31.4
+    },
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0236,
+       0.0108
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0449,
+       0.0104
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0423,
+       0.0095
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0505,
+       0.0287
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0598,
+       0.0293
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0557,
+       0.0534
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D2_tip_20": {
+   "k_tip_N_mm": 134.0,
+   "f1_Hz": 5000.0,
+   "flute": 5.5,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.3,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0605,
+     "wall_err": 0.0456,
+     "peak_N": 11.1,
+     "stress_MPa": 484.0,
+     "power_W": 4.16
+    },
+    "side_0.02": {
+     "ap": 0.15,
+     "ae": 0.15,
+     "feed": 1010.0,
+     "cm3_min": 0.0227,
+     "wall_err": 0.0171,
+     "peak_N": 5.39,
+     "stress_MPa": 237.0,
+     "power_W": 1.74
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.05,
+     "feed": 1010.0,
+     "cm3_min": 0.00504,
+     "wall_err": 0.0469,
+     "peak_N": 5.18,
+     "stress_MPa": 228.0,
+     "power_W": 1.15
+    },
+    "side_0.05_kind": {
+     "ap": 0.7,
+     "ae": 0.15,
+     "feed": 1010.0,
+     "cm3_min": 0.106,
+     "wall_err": 0.0485,
+     "peak_N": 14.0,
+     "stress_MPa": 584.0,
+     "power_W": 4.64
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.1,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.202,
+     "wall_err": 0.0211,
+     "peak_N": 3.46,
+     "stress_MPa": 154.0,
+     "power_W": 5.31
+    },
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0728,
+       0.0563
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0552,
+       0.045
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0923,
+       0.0826
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0862,
+       0.0762
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0935,
+       0.0869
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0925,
+       0.0869
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.5,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.101,
+     "wall_err": 0.0412,
+     "peak_N": 13.2,
+     "stress_MPa": 560.0,
+     "power_W": 4.84
+    },
+    "side_0.02": {
+     "ap": 0.3,
+     "ae": 0.15,
+     "feed": 1010.0,
+     "cm3_min": 0.0454,
+     "wall_err": 0.0143,
+     "peak_N": 7.66,
+     "stress_MPa": 333.0,
+     "power_W": 2.42
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.05,
+     "feed": 1010.0,
+     "cm3_min": 0.00504,
+     "wall_err": 0.0352,
+     "peak_N": 4.02,
+     "stress_MPa": 177.0,
+     "power_W": 0.871
+    },
+    "side_0.05_kind": {
+     "ap": 1,
+     "ae": 0.15,
+     "feed": 1010.0,
+     "cm3_min": 0.151,
+     "wall_err": 0.0447,
+     "peak_N": 10.9,
+     "stress_MPa": 458.0,
+     "power_W": 5.66
+    },
+    "slot_0.05": {
+     "ap": 0.1,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.202,
+     "wall_err": 0.0239,
+     "peak_N": 3.99,
+     "stress_MPa": 177.0,
+     "power_W": 6.15
+    },
+    "slot_0.02": {
+     "ap": 0.1,
+     "ae": 2,
+     "feed": 500.0,
+     "cm3_min": 0.101,
+     "wall_err": 0.0194,
+     "peak_N": 3.44,
+     "stress_MPa": 152.0,
+     "power_W": 4.77
+    },
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.3,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.605,
+     "wall_err": 0.0444,
+     "peak_N": 8.37,
+     "stress_MPa": 365.0,
+     "power_W": 13.4
+    },
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0521,
+       0.0332
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0387,
+       0.0285
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0721,
+       0.0575
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0816,
+       0.0704
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0817,
+       0.074
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0927,
+       0.0862
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D2_tip_25": {
+   "k_tip_N_mm": 70.0,
+   "f1_Hz": 3120.0,
+   "flute": 5.5,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.1,
+     "ae": 0.025,
+     "feed": 1010.0,
+     "cm3_min": 0.00252,
+     "wall_err": 0.0411,
+     "peak_N": 2.74,
+     "stress_MPa": 134.0,
+     "power_W": 0.419
+    },
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.1,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0202,
+     "wall_err": 0.0106,
+     "peak_N": 2.47,
+     "stress_MPa": 122.0,
+     "power_W": 0.81
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0922,
+       0.0846
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.095,
+       0.0873
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0935,
+       0.0838
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0935,
+       0.0919
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.097,
+       0.086
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0912,
+       0.0901
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.1,
+     "ae": 0.05,
+     "feed": 1010.0,
+     "cm3_min": 0.00504,
+     "wall_err": 0.038,
+     "peak_N": 2.08,
+     "stress_MPa": 101.0,
+     "power_W": 0.41
+    },
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.2,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0403,
+     "wall_err": 0.0206,
+     "peak_N": 3.91,
+     "stress_MPa": 191.0,
+     "power_W": 1.38
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0782,
+       0.063
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.081,
+       0.0657
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0798,
+       0.0621
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0977,
+       0.0956
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0942,
+       0.0853
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.096,
+       0.0833
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D2_tip_30": {
+   "k_tip_N_mm": 40.8,
+   "f1_Hz": 2140.0,
+   "flute": 5.5,
+   "7075": {
+    "side_0.05": null,
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.1,
+     "ae": 0.05,
+     "feed": 1010.0,
+     "cm3_min": 0.00504,
+     "wall_err": 0.0404,
+     "peak_N": 1.79,
+     "stress_MPa": 118.0,
+     "power_W": 0.332
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0913,
+       0.0869
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0912,
+       0.0901
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0993,
+       0.0964
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0957,
+       0.0926
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0945,
+       0.0944
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0988,
+       0.0983
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.1,
+     "ae": 0.025,
+     "feed": 1010.0,
+     "cm3_min": 0.00252,
+     "wall_err": 0.0408,
+     "peak_N": 1.84,
+     "stress_MPa": 119.0,
+     "power_W": 0.28
+    },
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.2,
+     "ae": 0.025,
+     "feed": 1010.0,
+     "cm3_min": 0.00504,
+     "wall_err": 0.0421,
+     "peak_N": 2.46,
+     "stress_MPa": 163.0,
+     "power_W": 0.383
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0946,
+       0.0899
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0933,
+       0.0893
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.097,
+       0.09
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0971,
+       0.096
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0966,
+       0.0941
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0973,
+       0.0931
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D2_tip_35": {
+   "k_tip_N_mm": 25.8,
+   "f1_Hz": 1550.0,
+   "flute": 5.5,
+   "7075": {
+    "side_0.05": null,
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.1,
+     "ae": 0.025,
+     "feed": 1010.0,
+     "cm3_min": 0.00252,
+     "wall_err": 0.0204,
+     "peak_N": 1.58,
+     "stress_MPa": 215.0,
+     "power_W": 0.224
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0836,
+       0.0796
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.093,
+       0.0913
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0937,
+       0.0917
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0956,
+       0.0924
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0951,
+       0.0914
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0836,
+       0.0816
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": null,
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.1,
+     "ae": 0.025,
+     "feed": 1010.0,
+     "cm3_min": 0.00252,
+     "wall_err": 0.0155,
+     "peak_N": 1.26,
+     "stress_MPa": 171.0,
+     "power_W": 0.191
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0939,
+       0.0892
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0936,
+       0.0885
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0942,
+       0.0913
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0991,
+       0.0983
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0989,
+       0.098
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.099,
+       0.093
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D2_tip_40": {
+   "k_tip_N_mm": 17.4,
+   "f1_Hz": 1170.0,
+   "flute": 5.5,
+   "7075": {
+    "side_0.05": null,
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": null,
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0995,
+       0.0991
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": null,
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": null,
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0995,
+       0.0989
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0997,
+       0.0984
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0824,
+       0.0802
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D2_tip_45": {
+   "k_tip_N_mm": 12.2,
+   "f1_Hz": 917.0,
+   "flute": 5.5,
+   "7075": {
+    "side_0.05": null,
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": null,
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0986,
+       0.0975
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0933,
+       0.0882
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0984,
+       0.098
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0995,
+       0.0991
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0996,
+       0.0993
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": null,
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": null,
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0979,
+       0.09
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0929,
+       0.0911
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0989,
+       0.0907
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0941,
+       0.0837
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0894,
+       0.0889
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D2_long_10": {
+   "k_tip_N_mm": 667.0,
+   "f1_Hz": 17400.0,
+   "flute": 8,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.3,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0605,
+     "wall_err": 0.00944,
+     "peak_N": 11.1,
+     "stress_MPa": 672.0,
+     "power_W": 4.16
+    },
+    "side_0.02": {
+     "ap": 0.3,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0605,
+     "wall_err": 0.00944,
+     "peak_N": 11.1,
+     "stress_MPa": 672.0,
+     "power_W": 4.16
+    },
+    "side_0.05_hard": {
+     "ap": 0.2,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0403,
+     "wall_err": 0.0179,
+     "peak_N": 12.2,
+     "stress_MPa": 742.0,
+     "power_W": 4.99
+    },
+    "side_0.05_kind": {
+     "ap": 2,
+     "ae": 0.1,
+     "feed": 1010.0,
+     "cm3_min": 0.202,
+     "wall_err": 0.0117,
+     "peak_N": 12.9,
+     "stress_MPa": 758.0,
+     "power_W": 10.2
+    },
+    "slot_0.05": {
+     "ap": 0.2,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.403,
+     "wall_err": 0.0122,
+     "peak_N": 9.94,
+     "stress_MPa": 604.0,
+     "power_W": 16.6
+    },
+    "slot_0.02": {
+     "ap": 0.2,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.403,
+     "wall_err": 0.0122,
+     "peak_N": 9.94,
+     "stress_MPa": 604.0,
+     "power_W": 16.6
+    },
+    "slot_0.05_hard": {
+     "ap": 0.15,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.302,
+     "wall_err": 0.0244,
+     "peak_N": 11.3,
+     "stress_MPa": 686.0,
+     "power_W": 20.7
+    },
+    "slot_0.05_kind": {
+     "ap": 0.3,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.605,
+     "wall_err": 0.00849,
+     "peak_N": 10.4,
+     "stress_MPa": 626.0,
+     "power_W": 15.9
+    },
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0137,
+       0.0133
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0149,
+       0.0126
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0429,
+       0.0243
+      ],
+      "chatter_ok": true
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0575,
+       0.0446
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0465,
+       0.0371
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0789,
+       0.0525
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 4,
+     "ae": 0.025,
+     "feed": 1010.0,
+     "cm3_min": 0.101,
+     "wall_err": 0.019,
+     "peak_N": 13.6,
+     "stress_MPa": 677.0,
+     "power_W": 11.2
+    },
+    "side_0.02": {
+     "ap": 4,
+     "ae": 0.025,
+     "feed": 1010.0,
+     "cm3_min": 0.101,
+     "wall_err": 0.019,
+     "peak_N": 13.6,
+     "stress_MPa": 677.0,
+     "power_W": 11.2
+    },
+    "side_0.05_hard": {
+     "ap": 0.2,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0403,
+     "wall_err": 0.0135,
+     "peak_N": 9.71,
+     "stress_MPa": 590.0,
+     "power_W": 3.84
+    },
+    "side_0.05_kind": {
+     "ap": 2,
+     "ae": 0.15,
+     "feed": 1010.0,
+     "cm3_min": 0.302,
+     "wall_err": 0.00647,
+     "peak_N": 11.5,
+     "stress_MPa": 674.0,
+     "power_W": 11.3
+    },
+    "slot_0.05": {
+     "ap": 0.3,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.605,
+     "wall_err": 0.0137,
+     "peak_N": 12.0,
+     "stress_MPa": 722.0,
+     "power_W": 18.4
+    },
+    "slot_0.02": {
+     "ap": 0.3,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.605,
+     "wall_err": 0.0137,
+     "peak_N": 12.0,
+     "stress_MPa": 722.0,
+     "power_W": 18.4
+    },
+    "slot_0.05_hard": {
+     "ap": 0.2,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.403,
+     "wall_err": 0.0256,
+     "peak_N": 12.3,
+     "stress_MPa": 745.0,
+     "power_W": 21.7
+    },
+    "slot_0.05_kind": {
+     "ap": 0.4,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.806,
+     "wall_err": 0.00918,
+     "peak_N": 11.2,
+     "stress_MPa": 669.0,
+     "power_W": 17.9
+    },
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0108,
+       0.0019
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0122,
+       0.0025
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0325,
+       0.0139
+      ],
+      "chatter_ok": true
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0513,
+       0.0319
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0433,
+       0.0236
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0684,
+       0.0489
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D2_long_15": {
+   "k_tip_N_mm": 175.0,
+   "f1_Hz": 7180.0,
+   "flute": 13,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.2,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0403,
+     "wall_err": 0.0305,
+     "peak_N": 7.55,
+     "stress_MPa": 767.0,
+     "power_W": 2.78
+    },
+    "side_0.02": {
+     "ap": 0.1,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0202,
+     "wall_err": 0.0135,
+     "peak_N": 3.82,
+     "stress_MPa": 389.0,
+     "power_W": 1.39
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.05,
+     "feed": 1010.0,
+     "cm3_min": 0.00504,
+     "wall_err": 0.0266,
+     "peak_N": 5.18,
+     "stress_MPa": 530.0,
+     "power_W": 1.15
+    },
+    "side_0.05_kind": {
+     "ap": 0.3,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0605,
+     "wall_err": 0.0179,
+     "peak_N": 7.13,
+     "stress_MPa": 719.0,
+     "power_W": 2.43
+    },
+    "slot_0.05": {
+     "ap": 0.15,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.302,
+     "wall_err": 0.0343,
+     "peak_N": 7.46,
+     "stress_MPa": 759.0,
+     "power_W": 12.5
+    },
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.2,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.403,
+     "wall_err": 0.022,
+     "peak_N": 6.93,
+     "stress_MPa": 702.0,
+     "power_W": 10.6
+    },
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0442,
+       0.0336
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0384,
+       0.0357
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0804,
+       0.0788
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 12,
+      "left_after_pass": [
+       0.0931,
+       0.0862
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0934,
+       0.086
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0936,
+       0.0903
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0987,
+       0.0963
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.3,
+     "ae": 0.15,
+     "feed": 1010.0,
+     "cm3_min": 0.0454,
+     "wall_err": 0.0226,
+     "peak_N": 7.66,
+     "stress_MPa": 775.0,
+     "power_W": 2.42
+    },
+    "side_0.02": {
+     "ap": 0.2,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0403,
+     "wall_err": 0.019,
+     "peak_N": 5.65,
+     "stress_MPa": 573.0,
+     "power_W": 1.95
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.05,
+     "feed": 1010.0,
+     "cm3_min": 0.00504,
+     "wall_err": 0.0198,
+     "peak_N": 4.02,
+     "stress_MPa": 411.0,
+     "power_W": 0.871
+    },
+    "side_0.05_kind": {
+     "ap": 0.4,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0806,
+     "wall_err": 0.0142,
+     "peak_N": 7.49,
+     "stress_MPa": 753.0,
+     "power_W": 2.75
+    },
+    "slot_0.05": {
+     "ap": 0.15,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.302,
+     "wall_err": 0.0246,
+     "peak_N": 5.99,
+     "stress_MPa": 609.0,
+     "power_W": 9.22
+    },
+    "slot_0.02": {
+     "ap": 0.1,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.202,
+     "wall_err": 0.0172,
+     "peak_N": 3.99,
+     "stress_MPa": 407.0,
+     "power_W": 6.15
+    },
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.3,
+     "ae": 2,
+     "feed": 720.0,
+     "cm3_min": 0.432,
+     "wall_err": 0.0212,
+     "peak_N": 7.71,
+     "stress_MPa": 779.0,
+     "power_W": 11.5
+    },
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0312,
+       0.0208
+      ],
+      "chatter_ok": true
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0297,
+       0.028
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0398,
+       0.0378
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 12,
+      "left_after_pass": [
+       0.0794,
+       0.0698
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0843,
+       0.0716
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0941,
+       0.0866
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0969,
+       0.0946
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D2_long_20": {
+   "k_tip_N_mm": 110.0,
+   "f1_Hz": 5100.0,
+   "flute": 13.0,
+   "7075": {
+    "side_0.05": {
+     "ap": 0.2,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0403,
+     "wall_err": 0.0451,
+     "peak_N": 7.55,
+     "stress_MPa": 789.0,
+     "power_W": 2.78
+    },
+    "side_0.02": {
+     "ap": 0.15,
+     "ae": 0.1,
+     "feed": 1010.0,
+     "cm3_min": 0.0151,
+     "wall_err": 0.0102,
+     "peak_N": 5.0,
+     "stress_MPa": 523.0,
+     "power_W": 1.37
+    },
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.3,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0605,
+     "wall_err": 0.0252,
+     "peak_N": 7.13,
+     "stress_MPa": 742.0,
+     "power_W": 2.43
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.1,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.202,
+     "wall_err": 0.0206,
+     "peak_N": 3.46,
+     "stress_MPa": 364.0,
+     "power_W": 5.31
+    },
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0775,
+       0.0617
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0723,
+       0.0576
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0935,
+       0.0873
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 12,
+      "left_after_pass": [
+       0.0913,
+       0.0765
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0939,
+       0.0893
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0942,
+       0.0902
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0944,
+       0.0915
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.3,
+     "ae": 0.15,
+     "feed": 1010.0,
+     "cm3_min": 0.0454,
+     "wall_err": 0.0203,
+     "peak_N": 7.66,
+     "stress_MPa": 797.0,
+     "power_W": 2.42
+    },
+    "side_0.02": {
+     "ap": 0.3,
+     "ae": 0.15,
+     "feed": 720.0,
+     "cm3_min": 0.0324,
+     "wall_err": 0.0194,
+     "peak_N": 7.3,
+     "stress_MPa": 760.0,
+     "power_W": 2.24
+    },
+    "side_0.05_hard": {
+     "ap": 0.1,
+     "ae": 0.025,
+     "feed": 720.0,
+     "cm3_min": 0.0018,
+     "wall_err": 0.0499,
+     "peak_N": 3.69,
+     "stress_MPa": 387.0,
+     "power_W": 0.598
+    },
+    "side_0.05_kind": {
+     "ap": 0.4,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0806,
+     "wall_err": 0.0185,
+     "peak_N": 7.49,
+     "stress_MPa": 777.0,
+     "power_W": 2.75
+    },
+    "slot_0.05": {
+     "ap": 0.1,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.202,
+     "wall_err": 0.0266,
+     "peak_N": 3.99,
+     "stress_MPa": 419.0,
+     "power_W": 6.15
+    },
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": {
+     "ap": 0.2,
+     "ae": 2,
+     "feed": 1010.0,
+     "cm3_min": 0.403,
+     "wall_err": 0.0331,
+     "peak_N": 5.59,
+     "stress_MPa": 584.0,
+     "power_W": 8.96
+    },
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0571,
+       0.0394
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0425,
+       0.0337
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0761,
+       0.0612
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 12,
+      "left_after_pass": [
+       0.0918,
+       0.0829
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0872,
+       0.0814
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0949,
+       0.0884
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0956,
+       0.0897
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D2_long_25": {
+   "k_tip_N_mm": 68.2,
+   "f1_Hz": 3560.0,
+   "flute": 13.0,
+   "7075": {
+    "side_0.05": null,
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.2,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0403,
+     "wall_err": 0.0256,
+     "peak_N": 4.87,
+     "stress_MPa": 547.0,
+     "power_W": 1.62
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0944,
+       0.087
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0937,
+       0.0891
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0937,
+       0.0905
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 12,
+      "left_after_pass": [
+       0.0981,
+       0.084
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0933,
+       0.0916
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0984,
+       0.0889
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0893,
+       0.0888
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.1,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0202,
+     "wall_err": 0.012,
+     "peak_N": 2.87,
+     "stress_MPa": 320.0,
+     "power_W": 0.973
+    },
+    "side_0.02": {
+     "ap": 0.1,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0202,
+     "wall_err": 0.012,
+     "peak_N": 2.87,
+     "stress_MPa": 320.0,
+     "power_W": 0.973
+    },
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.3,
+     "ae": 0.2,
+     "feed": 1010.0,
+     "cm3_min": 0.0605,
+     "wall_err": 0.0418,
+     "peak_N": 5.71,
+     "stress_MPa": 639.0,
+     "power_W": 2.06
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0803,
+       0.0684
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0891,
+       0.0792
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0904,
+       0.0795
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 12,
+      "left_after_pass": [
+       0.0926,
+       0.0877
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0977,
+       0.0956
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0922,
+       0.0716
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0976,
+       0.0875
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D2_long_30": {
+   "k_tip_N_mm": 43.4,
+   "f1_Hz": 2520.0,
+   "flute": 13.0,
+   "7075": {
+    "side_0.05": null,
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.1,
+     "ae": 0.025,
+     "feed": 1010.0,
+     "cm3_min": 0.00252,
+     "wall_err": 0.0424,
+     "peak_N": 1.58,
+     "stress_MPa": 207.0,
+     "power_W": 0.224
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0894,
+       0.087
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0944,
+       0.0922
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0942,
+       0.0764
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 12,
+      "left_after_pass": [
+       0.0986,
+       0.0977
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0916,
+       0.0853
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0946,
+       0.0906
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0972,
+       0.0946
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": {
+     "ap": 0.1,
+     "ae": 0.025,
+     "feed": 1010.0,
+     "cm3_min": 0.00252,
+     "wall_err": 0.0464,
+     "peak_N": 1.84,
+     "stress_MPa": 236.0,
+     "power_W": 0.28
+    },
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.1,
+     "ae": 0.05,
+     "feed": 1010.0,
+     "cm3_min": 0.00504,
+     "wall_err": 0.0497,
+     "peak_N": 1.43,
+     "stress_MPa": 187.0,
+     "power_W": 0.283
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0933,
+       0.0874
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0934,
+       0.0912
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0942,
+       0.0846
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 12,
+      "left_after_pass": [
+       0.0931,
+       0.0916
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0968,
+       0.0957
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0986,
+       0.0973
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0964,
+       0.0911
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D2_long_35": {
+   "k_tip_N_mm": 28.9,
+   "f1_Hz": 1840.0,
+   "flute": 13.0,
+   "7075": {
+    "side_0.05": null,
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.1,
+     "ae": 0.025,
+     "feed": 1010.0,
+     "cm3_min": 0.00252,
+     "wall_err": 0.0112,
+     "peak_N": 1.58,
+     "stress_MPa": 286.0,
+     "power_W": 0.224
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0942,
+       0.0882
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0931,
+       0.0896
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0988,
+       0.0928
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 12,
+      "left_after_pass": [
+       0.0934,
+       0.087
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0986,
+       0.0965
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0999,
+       0.0997
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0974,
+       0.0969
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": null,
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.1,
+     "ae": 0.05,
+     "feed": 1010.0,
+     "cm3_min": 0.00504,
+     "wall_err": 0.0148,
+     "peak_N": 1.43,
+     "stress_MPa": 258.0,
+     "power_W": 0.283
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0865,
+       0.0696
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.094,
+       0.089
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0934,
+       0.0873
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 12,
+      "left_after_pass": [
+       0.0985,
+       0.0924
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0959,
+       0.093
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0949,
+       0.091
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0988,
+       0.0983
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D2_long_40": {
+   "k_tip_N_mm": 20.0,
+   "f1_Hz": 1400.0,
+   "flute": 13.0,
+   "7075": {
+    "side_0.05": null,
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.1,
+     "ae": 0.025,
+     "feed": 1010.0,
+     "cm3_min": 0.00252,
+     "wall_err": 0.0449,
+     "peak_N": 1.58,
+     "stress_MPa": 470.0,
+     "power_W": 0.224
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0953,
+       0.0919
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0918,
+       0.0857
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0992,
+       0.0864
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 12,
+      "left_after_pass": [
+       0.0909,
+       0.0908
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0995,
+       0.099
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0995,
+       0.099
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": null,
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": {
+     "ap": 0.1,
+     "ae": 0.025,
+     "feed": 1010.0,
+     "cm3_min": 0.00252,
+     "wall_err": 0.034,
+     "peak_N": 1.26,
+     "stress_MPa": 375.0,
+     "power_W": 0.191
+    },
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0984,
+       0.0947
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0939,
+       0.0849
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0976,
+       0.0961
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 12,
+      "left_after_pass": [
+       0.0986,
+       0.0828
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0937,
+       0.0935
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0969,
+       0.0963
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0996,
+       0.0991
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  },
+  "D2_long_45": {
+   "k_tip_N_mm": 14.3,
+   "f1_Hz": 1090.0,
+   "flute": 13.0,
+   "7075": {
+    "side_0.05": null,
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": null,
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0999,
+       0.0997
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 12,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     }
+    ]
+   },
+   "6061": {
+    "side_0.05": null,
+    "side_0.02": null,
+    "side_0.05_hard": null,
+    "side_0.05_kind": null,
+    "slot_0.05": null,
+    "slot_0.02": null,
+    "slot_0.05_hard": null,
+    "slot_0.05_kind": null,
+    "finish": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.0996,
+       0.0992
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.0942,
+       0.0936
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.0998,
+       0.0997
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 12,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     }
+    ],
+    "finish_hard": [
+     {
+      "band": 1.0,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 2,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     },
+     {
+      "band": 4,
+      "left_after_pass": [
+       0.1,
+       0.1
+      ],
+      "chatter_ok": false
+     }
+    ]
+   }
+  }
+ }
+}
