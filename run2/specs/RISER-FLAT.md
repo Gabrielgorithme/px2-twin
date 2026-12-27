@@ -13,10 +13,11 @@ It reopens HOLDER-PIN (he said yes to the pin on 12-26) on a new fact, so the ba
 - Must not change: the CAD (he sees it first), limits, checks, the riser's outside look beyond what the pictures show
 
 ## Steps
-1. Claims checked on today's CAD read-back (holders and pin moved on 26 December): hole depths, room for nuts and a spanner, new folding handle in the way or not.
+1. Claims checked on today's CAD read-back (holders and pin moved on 26 December): hole depths, room for nuts and a spanner, new folding handle in the way or not (the shop review found the nuts clear of it, and the mount's cross hole still in the handle's side plate).
 2. Improve the proposal before solving: shoulder and notch (38 mm2 left against 91 today) with generous rounds, screw spacing, nut pockets. Other ideas that avoid the edge are welcome, also one that keeps a pin.
 3. Strength old against new: riser notch, slots, front pockets (1.5 mm under the nuts), rear holder in 7075, screws, slip of the joint in every shot; shot, 25 000 cycles, dry fire; two densities from u 0.6. Stiffness: how far the limb root moves, old against new.
-4. The riser clamp and the middle joint without ridge and groove, dry fire included. Judge this part on its own: it can go in even if the rest fails.
+4. **The ridge has a job the proposal missed** (`C:/PX2work/scratch/mill_all/shop/DESIGN.md` idea 4, `3_centre_joint.png`; the 22 December review found it first): it stops the two riser halves from twisting against each other. In a dry fire friction holds about a fifth of that twist, ridges and screws the rest; a flat top puts it all on the lower ridge and loads the cable mount's two countersunk screws more. So solve the joint with contact, old against new, before saying yes; never flat on both sides. A thicker clamp that keeps a ridge is also a good answer.
+   The riser clamp and the middle joint without ridge and groove, dry fire included. Judge this part on its own: it can go in even if the rest fails.
 5. How he would do today's edge holes if the proposal fails: a drill guide on the bench, accuracy, risk. Half a page.
 6. One picture old against new, no codes.
 

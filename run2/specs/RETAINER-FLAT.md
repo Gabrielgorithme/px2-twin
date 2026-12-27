@@ -15,7 +15,8 @@ Gabriel, 12-27: "What matters to me is very clever part that do their jobs excel
 1. What really centres and holds the retainer today, with real play; does anything else use the step or the 10 mm hole (screws, mates, assembly order)?
 2. Strength old against new for retainer, riser web, M5 thread (about 16 mm left in the lower one): shot, 25 000 cycles, dry fire. Reuse the riser's model and cache.
 3. Slip of the flange under the limb's push: screw clamp against the force, old against new.
-4. One picture old against new, no codes.
+4. A second option on the same joint (`C:/PX2work/scratch/mill_all/shop/DESIGN.md` idea 1, `1_limb_root.png`): one 3 mm steel pin instead of three M3 per side, the M5 in 12.9 at about 9 kN. Six screws and nuts less per bow, 18 holes become 6. The catch is slip: by hand 1.0 times the limb's sideways push with the hardest front cushion, 1.5 with a medium one. Say yes only if it holds with margin in the worst case, every shot.
+5. One picture old against new, no codes.
 
 ## Done when
 A yes or no with numbers old against new, and exact dimensions to draw if yes.
