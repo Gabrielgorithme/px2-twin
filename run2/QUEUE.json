@@ -3025,7 +3025,7 @@
    "id": "HOLDER-PINHOLE",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "edit",
+   "needs_sw": "none",
    "deps": [
     "HOLDER-THREAD"
    ],
