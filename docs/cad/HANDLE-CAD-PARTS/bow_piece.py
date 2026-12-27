@@ -63,16 +63,7 @@ with quiet():
     done(fillet_named(d, "Fillet_PocketEnd", 1.5, near=[(q[0], y, q[1]) for q in (top, arc7, seat) for y in (4.2, -4.2)], radius_name="End_R"))
     rr = (12.5 - 4 * math.cos(math.radians(17)), -12.9 + 4 * math.sin(math.radians(17)))
     done(fillet_named(d, "Fillet_EarFoot", 3, near=[(q[0], y, q[1]) for q in ((12, -3), (10.664, -8.572), rr, (8.5, -13.3), (5.5 + 3 * math.sin(math.pi / 4), -13.7 - 3 * math.sin(math.pi / 4))) for y in (9.2, -9.2)], radius_name="Foot_R", tangent=False))
-    # the ears' sides are milled flat below the plate's foot: the round stops there, the long links swing past
-    print(plane_named(d, "Plane_EarSide", SIDE, offset_mm=9.2, offset_name="EarSide_Y"))
-    E = lambda **k: {n: (v[0], 9.2, v[1]) for n, v in k.items()}
-    SK("Sketch_EarSide", "Plane_EarSide", E(a=(1, -16.7), b=(5.5, -16.7), cc=(5.5, -13.7), c=(8, -15.36), e=(12, -16.5), f=(12, -20), g=(1, -20)),
-       {"Low": ("line", "a", "b"), "FootEdge": ccw("cc", "b", "c"), "Stop": ("line", "c", "e"), "Rear": ("line", "e", "f"), "Under": ("line", "f", "g"), "Front": ("line", "g", "a")},
-       [("collinear", "Low", "PLow"), ("tangent", "Low", "FootEdge"), ("concentric", "FootEdge", "PEdge"), ("along_z", "Rear"), ("along_x", "Under"), ("along_z", "Front")],
-       {"Stop_X": ("x", "O", "c", 8), "Stop_A": ("angle", "Rear", "Stop", 106), "Rear_X": ("x", "O", "e", 12), "Under_Z": ("z", "O", "g", 20), "Front_X": ("x", "O", "a", 1)},
-       refs={"PLow": sketch_ref(d, plate, "Low"), "PEdge": sketch_ref(d, plate, "FootEdge")})
-    done(extrude_named(d, "Sketch_EarSide", "Cut_EarSide", 5, "Out_L", cut=True, toward="+y"))
-    mirror_features("Mirror_EarSide", SIDE, ["Cut_EarSide"])
+    # the round runs on under the plate's foot (the solved bead stops there, 11 mm3 less each side): 0.85 mm or more to the bones, 2.1 to the long links, all through the fold
     done(fillet_named(d, "Fillet_Notch", 0.6, near=[(1.882, 0, -17.254)], radius_name="Notch_R"))
     SK("Sketch_M6", FACE, {"L": (0, 15, 0), "R": (0, -15, 0)}, {"Mid": ("circle", "O", 6.6), "Left": ("circle", "L", 6.6), "Right": ("circle", "R", 6.6)},
        [("same_z", "O", "L"), ("same_z", "O", "R"), ("equal", "Mid", "Left"), ("equal", "Mid", "Right")],

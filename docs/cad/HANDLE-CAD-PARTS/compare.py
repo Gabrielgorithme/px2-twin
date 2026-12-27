@@ -44,6 +44,24 @@ PARTS = {
 }
 
 
+on_pin = lambda q, x, z, r: np.abs(np.hypot(q[:, 0] - x, q[:, 2] - z) - r) < 0.01
+_f = np.radians(15.25)
+_seat = lambda q: np.abs((q[:, 0] - 19.6) * -math.cos(_f) + (q[:, 2] + 18.06) * math.sin(_f) - 6.7) < 0.01
+_far = lambda q, a: np.hypot(q[:, 1], q[:, 0] * -math.sin(a) + q[:, 2] * math.cos(a)) > 1.7                 # off the bore of a set screw through the part's origin
+_long = lambda q: (np.abs(q[:, 1]) < 1.6) & ~on_pin(q, 0, 0, 4) & ~on_pin(q, -23.06, 22.9, 4) & _far(q, math.radians(45)) & _far(q, math.radians(135.2))
+# where a part touches or carries: spots of the CAD surface picked in the part's own frame
+CARRY = {
+    "HandleLinkShort": {"pin bores": lambda q: (on_pin(q, 0, 0, 4) | on_pin(q, 20.2, 0, 4)) & (np.abs(q[:, 1]) > 1.7), "outline": lambda q: (np.abs(q[:, 1]) < 3.9) & (np.abs(q[:, 1]) > 1.7) & ~on_pin(q, 0, 0, 4) & ~on_pin(q, 20.2, 0, 4), "sides": lambda q: np.abs(np.abs(q[:, 1]) - 4) < .005},
+    "HandleKey": {"wedges": lambda q: (np.abs(q[:, 1]) > 9.45) & (q[:, 0] < 13.8), "crown": lambda q: (q[:, 2] > 13.12) & (np.abs(q[:, 1]) > 4.2) & (np.abs(q[:, 0] - 24) < 3), "rod sides": lambda q: np.abs(np.abs(q[:, 1]) - 4.05) < .005,
+                  "first bar": lambda q: (np.abs(q[:, 1]) > 4.9) & (np.abs(q[:, 1]) < 9.3) & (q[:, 0] < 15.3), "crank slot": lambda q: np.abs(np.abs(q[:, 0] - 44.3) - 2.05) < .005},
+    "HandleLever": {"pin bores": lambda q: on_pin(q, 0, 0, 3)},
+    "HandleBowPiece": {"bow face": lambda q: np.abs(q[:, 0]) < .005, "pin bores": lambda q: on_pin(q, 19.6, -18.06, 4) | on_pin(q, 33.69, -15.57, 4), "seat": lambda q: _seat(q) & (np.abs(q[:, 1]) < 2.6) & (q[:, 2] < -16),
+                       "room's walls": lambda q: np.abs(np.abs(q[:, 1]) - 4.2) < .005, "ears' sides": lambda q: (np.abs(np.abs(q[:, 1]) - 9.2) < .005) & (q[:, 0] > 14), "head seats": lambda q: np.abs(q[:, 0] - 8) < .005},
+}
+for _n in ("left", "right"):
+    CARRY[f"HandleLinkLong {_n}"] = {"pin bores": lambda q: (on_pin(q, 0, 0, 4) | on_pin(q, -23.06, 22.9, 4)) & (np.abs(q[:, 1]) > 1.7), "outline with both notches": _long, "sides": lambda q: np.abs(np.abs(q[:, 1]) - 2.5) < .005}
+
+
 def sample(m, n=60000):
     p, f = trimesh.sample.sample_surface_even(m, n, seed=1)
     return np.vstack([p, m.vertices]), None
@@ -60,6 +78,9 @@ def compare(name, show=9):
         p, _ = sample(a)
         _, d, _ = trimesh.proximity.closest_point(b, p)
         out[tag] = {"max": round(float(d.max()), 3), "p99": round(float(np.percentile(d, 99)), 3), "over_0.05_percent": round(100 * float((d > 0.05).mean()), 2)}
+        if tag == "cad_to_solved" and name in CARRY:
+            q = trimesh.transform_points(p, Ti)
+            out["carries"] = {k: [int(w.sum()), round(float(np.percentile(d[w], 99.5)), 3), round(float(d[w].max()), 3)] for k, w in ((k, f(q)) for k, f in CARRY[name].items()) if w.any()}      # spots, 99.5 %, largest
         far = np.argsort(-d)
         seen = []
         for i in far:                                             # the worst places, 3 mm apart, in the part's frame
@@ -75,7 +96,7 @@ def compare(name, show=9):
 if __name__ == "__main__":
     f = HERE / "compare.json"
     res = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-    for n in sys.argv[1:] or PARTS:
+    for n in [a for a in sys.argv[1:] if a != "-c"] or PARTS:
         res[n] = compare(n)
-        print(n, json.dumps(res[n], indent=None))
+        print(n, json.dumps(res[n].get("carries") if "-c" in sys.argv else res[n], indent=None))
     f.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
