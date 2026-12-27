@@ -4,7 +4,7 @@
 - The twin shows his CAD of 12-27: new Tensioner, M8 cable knobs and screws, 7075 rear holders, MidPlateV2, BoltGuide. The new folding handle is recorded, not taken up (CAD-RESYNC-HANDLE).
 - The bow itself does not change: draw 364 N, latched 364 N, 12.5 J with a 190 gr bolt, old and new (simulated).
 - Design case, shot / dry fire (simulated): Tensioner u 0.44 / 0.85, knob 0.56 / 0.65, knob screw 0.51 / 0.71, rear holder 0.65 / 0.58. Before, dry fire was over 1 on the first three (1.28, 1.33, 1.93).
-- Inner plates: u 0.43 at most, as before (simulated, one density); their picture is now the 12-26 plate's.
+- Inner plates, cocking only (140.7 N of string): u 0.43, as before (simulated, one density). **Their governing case is the dry fire, solved by PLATE-CAD on the same saved plate: u 0.85 at 9 in 10, worst of 30 replays 1.13.** Their picture is now the 12-26 plate's.
 - Nothing touches over the whole cycle. Safety button to Tensioner 3.9 -> 2.50 mm; nut to guide 1.61 -> 1.47 mm.
 - `cad_stale`: 0 stale Effort rows. `reference.json` still lists the mount's parts **until the coordinator runs the accepts below**; after them only the handle's files stay (replayed 12-27 23:45).
 - **Not run as a test:** the last re-export (Tensioner, rear holders, lower right clamp) came after the 20 min test cap. `test_view_mesh.py` and `test_fe_bow.py` failed just before it; the numbers they check
@@ -49,7 +49,7 @@
 | Guide to slider plate, string, fletching | 5.70 / 4.22 / 3.25 mm | > 0 | - | measured (SolidWorks, Load) | same |
 | Cable's straight part to the nearest still part | Tensioner 11.2 -> 6.76 mm; screw heads 14.8 -> 13.1 mm | > 0 | - | simulated poses, shot and dry fire | `cycle_clear.json` |
 | Drawn cable inside the knob | 1.64 -> 2.36 mm | drawing only | - | the drawn cable runs to the knob's centre, not round its groove | `checks/string_clearance.py` |
-| Inner plates (MidPlateV2), at the rear hole (-180.2, 6.7, 15.0) | 197 -> 197 MPa, u 0.43 (outside the picture's judged zone) | 0.85 | 1.96 | simulated, one density | `plate_solve.json`, key c0202d8cbd85769c |
+| Inner plates (MidPlateV2), cocking at 140.7 N of string, rear hole (-180.2, 6.7, 15.0) | 197 -> 197 MPa, u 0.43 (outside the picture's judged zone). Not the governing case: dry fire u 0.85 at 9 in 10, worst 1.13 (`docs/handoffs/PLATE-CAD.md`) | 0.85 | 1.96 in cocking; about 1.18 governing | simulated, one density | `plate_solve.json`, key c0202d8cbd85769c |
 | Inner plates, highest in the judged zone | 135 -> 71 MPa (u 0.30 -> 0.16). **Not a gain to quote:** the old peak sat on one point at (2.3, 6.2, 10.7) whose mesh was 16 times denser and still rising 14 %; there the new solve reads 49 MPa | 0.85 | - | simulated, one density, front corner unresolved | same |
 | Mesh set `px2_2026-12-27` | 237 parts, frame check 0.0003 mm | - | pass | measured | `mesh_check.json` |
 | Twin mesh of the inner plates, off his CAD at worst | 0.108 -> 0.036 mm (3 328 -> 7 432 triangles; the other 235 nodes unchanged) | 0.1 mm | 2.8 | measured | `mesh_set.py finer` |
@@ -87,7 +87,7 @@ The fields they replace are in `data/fe_fields/_archive/CAD-RESYNC-MOUNT_superse
 - 2026-12-27 Pins renewed because the plate changed (Gabriel 12-13 "Yes, if shown"): `test_fe_move` peak 134.77 -> 71.49 MPa, u 0.293 -> 0.1554 (why it is no gain: Numbers); `test_fe_dmesh` 59 442 / 118 936 -> 55 826 / 111 704
   points / triangles, light 14 841 / 29 734 -> 13 937 / 27 926; `test_fe_tex` held nodes 1131 -> 1584; `test_fe_export` key f0ecc4a2 -> c0202d8c, v7 -> v8. Live check values 0.0039 / 0.0828 / 0.3684 / 0.4776 / 0.41 -> 0.0039 / 0.0598 / 0.3697 / 0.4789 / 0.413.
 - 2026-12-27 Gabriel, 22:42 on the dashboard: "take a screenshot of the Solidworks assembly and send it to the coordinator". Done (handle down and folded, nothing saved). The pictures showed two limbs of one side
-  not drawn in `A. Riser`; the coordinator has a repair under way, so **the CAD hashes of this read may move once it is saved**.
+  not drawn in `A. Riser`; repaired by the coordinator 12-27 23:43 (`docs/cad/RISER-MIRROR-FIX/CHANGE_LOG.md`).
 - 2026-12-27 Withdrew three of my own queued Winder requests when their case changed; no other task's request was touched.
 
 ## For the coordinator: accepts, in this order (replayed by `accept_order_check.py`)
@@ -96,11 +96,15 @@ python -m tools.cad_sync accept "3x10 Dowel" ArmSpacer CableKnob M4x14 "M6x20 Co
 python -m tools.cad_sync pending --close data/cad_sync/pending/2026-12-26_holdercad.pending.json --by CAD-RESYNC-MOUNT
 python -m tools.cad_sync accept "2x1 Oblong Slider" ArmSpacer BoltGuide M4x14 MirrorSliderBody_MidPlateV2 PlateArm "PlateArm_ M" PlateMidarmV2 PlateMidarmV2_M PlateSliderV3 PlateSliderV3_M RearLimbHolder RiserLeft RiserRight SearNeedle SliderBody_MidPlateV2 Tensioner --by CAD-RESYNC-MOUNT --record data/cad_sync/pending/2026-12-27_resyncmount.json
 python docs/cad/CAD-RESYNC-MOUNT/reference_row_after_accept.py
+python -m tools.cad_sync accept "10x12 Dowel" "M8 Nut" "M8 Washer" "M8x12 Shoulder" "M6 Nut" "M6 Washer" --by CAD-RESYNC-MOUNT --record data/cad_sync/pending/2026-12-27_resyncmount.json
 ```
-After them `cad_stale` lists only the handle's files. The 12-27 record stays open for CAD-RESYNC-HANDLE.
+(The last one, added 12-28: the mount's new bought parts and the two M6 ones they replace. The read is filed in `records/` without the handle's 28 parts.)
+Run by the coordinator 12-28. `cad_stale` now lists only the handle's files. The 12-27 record stays open for CAD-RESYNC-HANDLE.
+
+**Temporary exemption (coordinator 12-28, under Gabriel's 12-16 rule):** the merge check would refuse this branch because the new handle is in the CAD and not in the twin. Three rows of `derived.json` and the open record name CAD-RESYNC-HANDLE in `waits_for`, for the handle's files only and at today's exact hash; any later save blocks again, and `cad_stale` still reports them. CAD-RESYNC-HANDLE removes it.
 
 ## Next steps
-1. Coordinator: the accepts above. If the limb repair saves `A. Riser`, check it changed no part geometry before accepting.
+1. Coordinator, done 12-28: the accepts above. The limb repair saved `A. Riser` 12-27 23:43 (4a0a2341 -> 2c5d76e7, no part file saved); read back in Load, all 269 parts of this read are within 0.00002 mm of their recorded places (`riser_repair_check.json`), so its row carries the new hash.
 2. First run after the last re-export, in the merge suite: `px2_twin/web/3d/test_view_mesh.py`, `tests/test_fe_bow.py`, `tests/test_field_shape.py`. Read from the files: all 51 edge meshes pass, largest median 0.0081 mm
    (limit 0.01); Tensioner shown against solved 365.0 / 364.9, 102.3 / 102.3, 90.75 / 90.74 MPa (limit 0.1 %); a second `export-all` writes nothing.
    Passed this session on the new plate: `test_fe_dmesh` 14, `test_fe_move` 11, `test_fe_export` 97, `test_fe_pick` 2, `test_field_shape` 7, `test_fe_knob` 10, `test_fe_tex` 16, `test_twin_honest` 7.

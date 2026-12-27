@@ -309,3 +309,24 @@ def test_the_real_effort_rows_all_name_a_part_file():
     for f in ("rows.json", "rows_hand.json"):
         for r in json.loads((S.EFFORT / f).read_text(encoding="utf-8"))["rows"]:
             assert not r.get("active", True) or r["derive"]["kind"] == "identity" or r["id"] in geom, r["id"]
+
+
+def test_merge_problems_waits_for_a_queued_task_at_one_exact_hash(tmp_path):
+    """Temporary exemption (coordinator 12-28; CAD-RESYNC-HANDLE removes its rows): named task, listed files, exact hash."""
+    cad = _cad(tmp_path)
+    m, pend, sear = _manifest(tmp_path, cad), tmp_path / "pending", cad / "Components" / "Sear.SLDPRT"
+    sear.write_bytes(b"sear v2")
+
+    def exempt(**w):
+        man = json.loads(m.read_text(encoding="utf-8"))
+        next(r for r in man["rows"] if r["derived"] == "docs/x/sear.json")["waits_for"] = w
+        m.write_text(json.dumps(man), encoding="utf-8")
+        return S.merge_problems(["docs/x/sear.json"], cad, m, pend)
+
+    now = {"Components/Sear.SLDPRT": S.sha256(sear)}
+    assert exempt(task="T", cad=now) == []
+    assert "docs/x/sear.json" in [r["derived"] for r in S.stale_report(cad, m, pend)["stale"]]     # still reported
+    assert len(exempt(cad=now)) == 1 and len(exempt(task="T", cad={})) == 1
+    assert exempt(task="T", cad=now) == []
+    sear.write_bytes(b"sear v3")                                        # any later save blocks again
+    assert len(S.merge_problems(["docs/x/sear.json"], cad, m, pend)) == 1

@@ -301,6 +301,9 @@ def merge_problems(changed: list[str], cad: str | Path | None = None, manifest: 
     * a governing reader it changes (``governing`` prefixes of any row) while that row is not current: the check would
       decide on geometry with no recorded or an outdated CAD source;
     * an open committed cad_sync refusal for a part whose rows it changes.
+    Temporary exemption (coordinator, 12-28, under Gabriel's 12-16 rule): a row or refusal may name, in ``waits_for``, the
+    queued task that takes up the rest. A row's exemption covers only the CAD files it lists, only at the exact hash it
+    lists (any later save blocks again), never a governing reader; ``cad_stale`` still reports the row as stale.
     With no CAD folder on this machine it cannot check, and says so in one line (the merge runs where the CAD is)."""
     man = load_manifest(manifest)
     ch = [c.replace("\\", "/").strip("/") for c in changed if c]
@@ -323,14 +326,19 @@ def merge_problems(changed: list[str], cad: str | Path | None = None, manifest: 
         if st["state"] == "current":
             continue
         behind = "; ".join(f"{b['cad']} {b['state']}" for b in st["behind"]) or "no CAD source recorded"
-        if hit_file and not row.get("pinned"):
+        waits = (row.get("waits_for") or {}).get("cad", {}) if (row.get("waits_for") or {}).get("task") else {}
+        waiting = bool(st["behind"]) and all(
+            b["state"] == "changed" and waits.get(b["cad"]) == h.now(b["cad"])["sha256"] for b in st["behind"])
+        if hit_file and not row.get("pinned") and not waiting:
             out.append(f"{row['derived']} changed on this branch but its CAD source is not current ({behind}): "
                        "re-extract it from the current CAD and record the hash in data/cad_sync/derived.json")
         if hit_gov:
             out.append(f"{', '.join(sorted(set(hit_gov)))} is a governing check on {row['derived']}, whose CAD source "
                        f"is not current ({behind}): build that geometry from a current CAD export first")
     for d in open_pending(pending_dir):
-        hit = [x for x in d.get("refused", []) if x.lower() in parts_touched]
+        w = d.get("waits_for") or {}
+        later = set(w.get("parts", [])) if w.get("task") else set()
+        hit = [x for x in d.get("refused", []) if x.lower() in parts_touched and x not in later]
         if hit:
             out.append(f"open cad_sync refusal {d['file']} for {', '.join(hit)}: accept or resync it before merging")
     return out
