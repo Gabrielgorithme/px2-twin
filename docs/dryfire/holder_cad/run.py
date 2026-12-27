@@ -55,7 +55,12 @@ def build(gmsh, gaps, pin, sha):
     assert max(abs(b0[0] - b1[0]), abs(b0[1] - b1[1])) < 0.01, (b0, b1)
     x, J, p = S.DOWELS["dowel middle"], M.JOINT, PINS[pin.removesuffix("_h7")]
     ch = p.get("ch", S.CH)                                                            # chamfer of the holder's mouth at the joint
-    hold, _ = occ.cut(hold, [(3, occ.addCylinder(x, 3, 0, 0, 7, 0, S.R_DH)), (3, occ.addCone(x, J - 0.2, 0, 0, ch + 0.2, 0, S.R_DH + ch + 0.2, S.R_DH))])
+    if "round" not in p:
+        mouth = [(3, occ.addCone(x, J - 0.2, 0, 0, ch + 0.2, 0, S.R_DH + ch + 0.2, S.R_DH))]
+    else:                                                                # a rounded mouth instead (HOLDER-PINHOLE)
+        q = p["round"]
+        mouth, _ = occ.cut([(3, occ.addCylinder(x, J, 0, 0, q, 0, S.R_DH + q))], [(3, occ.addTorus(x, J + q, 0, S.R_DH + q, q, zAxis=[0, 1, 0]))])
+    hold, _ = occ.cut(hold, [(3, occ.addCylinder(x, 3, 0, 0, 7, 0, S.R_DH))] + mouth)
     cx = x + S.R_DH - S.R_D                                                           # play 0: the pin touches when the load starts
     ris, _ = occ.cut(ris, [(3, occ.addCylinder(cx, -5, 0, 0, 10, 0, S.R_D)), (3, occ.addCone(cx, J - S.CH, 0, 0, S.CH + 0.2, 0, S.R_D, S.R_D + S.CH + 0.2))])
     body = [(3, occ.addCylinder(cx, p["lo"], 0, 0, p["hi"] - p["lo"], 0, S.R_D))]
