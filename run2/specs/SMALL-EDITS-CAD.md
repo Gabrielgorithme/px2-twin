@@ -30,4 +30,4 @@ Every change that passed is in the CAD, saved one by one, 0 rebuild errors, one 
 Two of the changes can't both go in.
 
 ## Also (12-27)
-FRONT-SAFE's script for the printed cushion (hole closed) runs in this session; a mark on the cams only if Gabriel said yes.
+FRONT-SAFE's script for the printed cushion (hole closed) runs in this session; so does its small dot on the string side of each cam, if it found no shape that makes the swap impossible (Gabriel's yes, 12-27).
