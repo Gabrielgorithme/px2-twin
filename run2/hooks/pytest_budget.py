@@ -1,8 +1,14 @@
-"""Worker hook (run2 passes it with --settings): a pytest time budget per session, and no full targeted list.
+"""Worker hook (run2 passes it with --settings): a pytest time budget per session, no full targeted list, and
+Gabriel's messages from the dashboard.
 
     pytest_budget.py pre    PreToolUse on Bash / PowerShell: refuse a pytest command past the session's budget,
                             and refuse a builder's run of its whole targeted list (run2 runs it after "ready").
-    pytest_budget.py post   PostToolUse / PostToolUseFailure: add the pytest command's duration to the session tally.
+    pytest_budget.py post   PostToolUse / PostToolUseFailure: add the pytest command's duration to the session tally,
+                            and hand over what Gabriel typed on the dashboard for this session (12-27).
+    pytest_budget.py stop   Stop: a message still waiting when the session wants to end keeps it going to answer.
+
+A message is one file, <run2_state>/agent_msgs/<session id>/<stamp>.json ({"task", "t", "text"}), written by the
+dashboard's POST /api/message; handing it over renames it to <stamp>.seen.json (its mtime = when).
 
 Reads the hook's JSON on stdin. The session's context comes from the environment run2 gives the claude process:
 PX2_HOOK_DIR (tally folder), PX2_HOOK_ROLE (builder / auditor), PX2_TEST_BUDGET_S (0 = no budget),
@@ -114,12 +120,64 @@ def post(ev: dict) -> int:
     return 0
 
 
+def gabriel_messages(ev: dict) -> str:
+    """What Gabriel typed for this session and it has not read yet, as one text; '' = nothing. Each message once."""
+    base, sid = os.environ.get("PX2_HOOK_DIR") or "", str(ev.get("session_id") or "")
+    if not base or not sid or ev.get("agent_id"):          # a subagent's tool call: the message is for the worker itself
+        return ""
+    d = os.path.join(os.path.dirname(os.path.abspath(base)), "agent_msgs", re.sub(r"[^A-Za-z0-9_.-]", "_", sid))
+    try:
+        names = sorted(n for n in os.listdir(d) if n.endswith(".json") and not n.endswith(".seen.json"))
+    except OSError:
+        return ""
+    said = []
+    for n in names:
+        src, dst = os.path.join(d, n), os.path.join(d, n[:-5] + ".seen.json")
+        try:
+            with open(src, encoding="utf-8") as f:
+                m = json.load(f)
+            os.replace(src, dst)                           # whoever renames it says it: parallel tool calls run this at once
+            os.utime(dst)
+        except (OSError, ValueError):
+            continue
+        text = str(m.get("text") or "").strip() if isinstance(m, dict) else ""
+        if text:
+            said.append(f"[{str(m.get('t') or '')[11:16]}] {text}")
+    if not said:
+        return ""
+    own = ("You are the auditor: use it as information or as a request, but the verdict stays yours, on the evidence. "
+           if os.environ.get("PX2_HOOK_ROLE") == "auditor" else
+           "If it changes what the task asks for, write his words and the date under `## Decisions` in your handoff. ")
+    return ("MESSAGE FROM GABRIEL, typed by him on the run's dashboard for you (the coordinator has a copy):\n"
+            + "\n".join(said) + "\n\nAnswer him first, in one to three plain sentences of ordinary text before your next "
+            "tool call: he reads it on the dashboard. Then do what he asks, within run2/DESIGN_LOCK.md; if it goes against "
+            "a rule there, tell him so in the answer instead. " + own + "Then go on with your task and end with your "
+            "closing block as usual.")
+
+
+def hand_over(ev: dict, mode: str) -> int:
+    text = gabriel_messages(ev)
+    if text and mode == "stop":
+        print(json.dumps({"decision": "block", "reason": text}))
+    elif text:
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": str(ev.get("hook_event_name") or "PostToolUse"),
+                                                 "additionalContext": text}}))
+    return 0
+
+
 def main(argv: list[str]) -> int:
     try:
         ev = json.loads(sys.stdin.read() or "{}")
         if not isinstance(ev, dict):
             return 0
-        return pre(ev) if argv[:1] == ["pre"] else post(ev)
+        if argv[:1] == ["pre"]:
+            return pre(ev)
+        if argv[:1] != ["stop"]:
+            try:
+                post(ev)
+            except Exception as exc:    # the tally never costs him a message
+                print(f"pytest_budget tally error (ignored): {exc!r}", file=sys.stderr)
+        return hand_over(ev, "stop" if argv[:1] == ["stop"] else "post")
     except Exception as exc:        # fail open: a broken hook must never stop the agent's work
         print(f"pytest_budget hook error (ignored): {exc!r}", file=sys.stderr)
         return 0

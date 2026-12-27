@@ -57,6 +57,8 @@ When in doubt between the two, ask whether the crossbow could end up worse if no
 ### Previous round (empty on round 1)
 {PRIOR_AUDIT}
 
+**A message from Gabriel** can reach you as hook context after a command, starting "MESSAGE FROM GABRIEL" (typed on the run's dashboard, 12-27). Answer it in one to three plain sentences; the verdict stays yours, on the evidence.
+
 ## Closing block
 End with exactly this block.
 ```run2_audit
