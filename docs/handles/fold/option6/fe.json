@@ -218,6 +218,7 @@
   }
  },
  "lock_folded": {
+  "not_valid": "HANDLE-GRIP 2026-12-27: the support bent the key with a turn that is not there on the bow. Use docs/handles/fold/grip_a/fe.json lock_folded",
   "key": "61cbd11ba64cb238",
   "nodes": 85427,
   "max_disp_mm": 4.059,
@@ -377,6 +378,7 @@
   }
  },
  "tongue_down": {
+  "not_valid": "FE-CYL-PLANE 2026-12-27: the short link was clamped on its pin (20 nodes held in wrong axes). Use docs/handles/fold/grip_a/fe.json tongue_down",
   "key": "8d4301681c818c14",
   "nodes": 89911,
   "max_disp_mm": 0.365,
