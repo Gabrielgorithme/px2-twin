@@ -28,3 +28,6 @@ Both screws of each front holder clamp with 0.5 mm or more of free depth, u 0.85
 
 ## Out of scope; stop and park if
 The outside look would have to change.
+
+## With the other changes (12-27, `C:/PX2work/scratch/ahead/TOGETHER/AHEAD.md`)
+- One arm of the cable mount has the chamfer at both ends of its knob hole, the other only below: make the unsolved arm equal to the one KNOB-EDGE solved, not the reverse.

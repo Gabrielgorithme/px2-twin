@@ -32,3 +32,9 @@ Yes, until 1 January (`run2/lock/2_build.md`). One heavy calculation on this PC 
 
 ## Out of scope; stop and park if
 Nothing goes into the CAD here.
+
+## With the other changes (12-27, `C:/PX2work/scratch/ahead/TOGETHER/AHEAD.md`)
+- **Front:** the front-most nut pocket leaves only 0.7 to 0.8 mm of wall to the retainer's 25 mm pocket, on both faces (computed on the proposal's own solid). One decision for the whole front seat: deeper hole, M4 nuts or M3 nuts (about 1.2 mm of wall), with the retainer's pocket in the same solve.
+- **Middle joint:** without the top ridge the lower ridge and the eight M4 carry the dry fire's twist (about 6 kN at the ridge's front, hand calculation), and both sit in the folding handle's body, which is being redesigned (HANDLE-MILL-REST: 1 mm walls round those threads). Solve the joint with that body, not with the old one.
+- **Rear:** compare with today's holder, not with the numbers in the proposal: thread 0.74, pin holes 0.58 and 0.48 with 7075 holders and the 10 mm pin. A yes makes HOLDER-CAD, HOLDER-THREAD and HOLDER-PINHOLE void: count that.
+- The riser has two 10 mm holes: the retainer's bore (RETAINER-FLAT) and the holder's pin. Name which.

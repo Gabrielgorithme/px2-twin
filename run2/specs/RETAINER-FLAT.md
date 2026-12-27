@@ -32,3 +32,7 @@ Nothing goes into the CAD here.
 
 ## Work done ahead
 A subagent works ahead on this task since 12-27 18:45: `C:/PX2work/scratch/ahead/RETAINER-FLAT/` (`AHEAD.md`, read only for you). If the page is there, start from it: check its shape against the live CAD and its loads and solves against their sources, then apply; don't solve again what holds. If it isn't there yet, begin with the CAD read-back and look again. Its numbers count only once you have checked them.
+
+## With the other changes (12-27, `C:/PX2work/scratch/ahead/TOGETHER/AHEAD.md`)
+- Its pocket shares about 6 mm of metal with the riser's front screws (RISER-FLAT, RISER-FRONT-HOLE): use the front seat as RISER-FLAT leaves it, or give the result for both.
+- The one-pin option is short exactly in the shot with the hardest cushion. If LIMBCLAMP-ONE's lighter tips lower that push, judge it with both loads, and say which it needs.

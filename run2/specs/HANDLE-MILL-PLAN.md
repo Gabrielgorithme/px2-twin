@@ -45,3 +45,9 @@ Gabriel, 12-27: "For every agent on the handle mechanism, have a Fable 5.2 agent
 
 ## Out of scope; stop and park if
 The look he chose would have to change to save a lot of time: park with one picture and the hours it saves.
+
+## With the other changes (12-27, `C:/PX2work/scratch/ahead/TOGETHER/AHEAD.md`)
+- **Pin fits, one rule for the whole handle:** an H7 bore grips an m6 dowel. Bores that hold a pin H7 (or tighter), bores that turn on it 8.02 to 8.03; the plans contradict each other today.
+- BONES-1's slot corner clears "the key as drawn" by 0.05 mm and the key has changed: check with the final key. BONES-1 and -2 give different numbers for the same four features: one set.
+- The folded stop is fitted in one place only: the short link's flat (easy to stone, easy to replace); the bow piece's seat is cut to size with the pin holes.
+- The body's threads and groove also carry the riser halves' twist in a dry fire: keep RISER-FLAT's result in view.
