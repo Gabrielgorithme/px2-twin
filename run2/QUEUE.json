@@ -3443,7 +3443,9 @@
    "needs_sw": "edit",
    "deps": [
     "CAD-RESYNC-MOUNT",
-    "RISER-FLAT"
+    "RISER-FLAT",
+    "RETAINER-FLAT",
+    "FEWER-SCREWS"
    ],
    "dep_reason": {
     "CAD-RESYNC-MOUNT": "it reads the CAD in; the riser changes after it",
