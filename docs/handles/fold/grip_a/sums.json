@@ -197,10 +197,10 @@
   "today (option 6) left": 0.309
  },
  "sideways_150_N_moves_at_screw_2_mm": {
-  "side_down": 1.14,
+  "side_down": 1.17,
   "side_down, option 6": 0.97,
-  "side_folded": 1.63,
+  "side_folded": 1.62,
   "side_folded, option 6": 1.44,
-  "side_down_right": 1.09
+  "side_down_right": 1.07
  }
 }
