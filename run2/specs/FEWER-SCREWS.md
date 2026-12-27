@@ -16,7 +16,7 @@ Gabriel 12-27: "Good about the steel pins I'm open to it too, this crossbow has 
 3. Bolt hold bracket: two M3 in line instead of three (fits SMALL-PARTS' new tongue).
 4. Front of the body: one M3 and its nut become a 3x24 dowel, reamed with the others (fits BODY-PINS' keeper; it must come out again).
 5. Lever's middle arm: the front tie screw goes, only with LEVER-RING's shape; solve the side push on the grip. Its screw is drawn 2.1 mm beside its hole in the 25 December export: read it back.
-6. One picture per joint, today against proposed, no codes. He sees them before anything goes into his CAD.
+6. One picture per joint, today against proposed, no codes. BOW-EDITS-CAD draws the yeses, he sees them after ("Don't wait for me for CAD", 12-27).
 
 ## Done when
 Today's front holder has a trusted margin, each of the four joints has a yes or no with numbers, and the edit scripts of the yeses are ready.
@@ -29,3 +29,6 @@ Yes, until 1 January (`run2/lock/2_build.md`). One heavy calculation on this PC 
 
 ## Out of scope; stop and park if
 Riser clamp, cable mount, knobs, carriage, trigger halves, axle caps: they stay. Stop if today's front holder is over yield: that is told first.
+
+## From RISER-FLAT's audit (12-27)
+Work out the front limb holder's two M4 in the shot and in a dry fire: load per screw from the cushion's force there, clamping, thread engagement and the hole depth they need. Only full-draw loads exist so far (FE-RISER; RISER-FLAT's 203/399/777 N per screw). BOW-EDITS-CAD drills by your numbers.

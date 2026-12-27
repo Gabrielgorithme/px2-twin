@@ -1,0 +1,204 @@
+{
+ "keys": [
+  "7de2fadd75723366",
+  "b94475a531101238",
+  "791f6c66df015061"
+ ],
+ "crank per 50 N at the grip, mm": 0.905,
+ "grip per 50 N at the grip, mm": 2.141,
+ "crank per 50 N at the crank, mm": 0.537,
+ "mid arm at the crank per 10 N, mm": 0.23,
+ "mid arm stress per 10 N by distance from the rear hole's edge (MPa)": [
+  51.0,
+  38.0,
+  32.7,
+  29.6,
+  26.3,
+  24.4,
+  26.0,
+  38.8
+ ],
+ "hinge peak per 50 N": 85,
+ "rows": [
+  {
+   "push": 20,
+   "pull": 435,
+   "shape": "today",
+   "to_carriage_N": 9.4,
+   "mid_arm_moves_mm": 0.22,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 20,
+   "pull": 435,
+   "shape": "ring",
+   "to_carriage_N": 12.6,
+   "mid_arm_moves_mm": 1.13,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 20,
+   "pull": 644,
+   "shape": "today",
+   "to_carriage_N": 13.7,
+   "mid_arm_moves_mm": 0.17,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 20,
+   "pull": 644,
+   "shape": "ring",
+   "to_carriage_N": 18.3,
+   "mid_arm_moves_mm": 1.07,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 30,
+   "pull": 435,
+   "shape": "today",
+   "to_carriage_N": 10.0,
+   "mid_arm_moves_mm": 0.39,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 30,
+   "pull": 435,
+   "shape": "ring",
+   "to_carriage_N": 13.2,
+   "mid_arm_moves_mm": 1.31,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 30,
+   "pull": 644,
+   "shape": "today",
+   "to_carriage_N": 14.6,
+   "mid_arm_moves_mm": 0.34,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 30,
+   "pull": 644,
+   "shape": "ring",
+   "to_carriage_N": 19.2,
+   "mid_arm_moves_mm": 1.24,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 50,
+   "pull": 435,
+   "shape": "today",
+   "to_carriage_N": 11.2,
+   "mid_arm_moves_mm": 0.74,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 50,
+   "pull": 435,
+   "shape": "ring",
+   "to_carriage_N": 14.4,
+   "mid_arm_moves_mm": 1.66,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 50,
+   "pull": 644,
+   "shape": "today",
+   "to_carriage_N": 16.4,
+   "mid_arm_moves_mm": 0.68,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 50,
+   "pull": 644,
+   "shape": "ring",
+   "to_carriage_N": 21.0,
+   "mid_arm_moves_mm": 1.58,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 80,
+   "pull": 435,
+   "shape": "today",
+   "to_carriage_N": 13.1,
+   "mid_arm_moves_mm": 1.26,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 80,
+   "pull": 435,
+   "shape": "ring",
+   "to_carriage_N": 16.2,
+   "mid_arm_moves_mm": 2.18,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 80,
+   "pull": 644,
+   "shape": "today",
+   "to_carriage_N": 19.0,
+   "mid_arm_moves_mm": 1.2,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 80,
+   "pull": 644,
+   "shape": "ring",
+   "to_carriage_N": 23.6,
+   "mid_arm_moves_mm": 2.1,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 120,
+   "pull": 435,
+   "shape": "today",
+   "to_carriage_N": 15.5,
+   "mid_arm_moves_mm": 1.96,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 120,
+   "pull": 435,
+   "shape": "ring",
+   "to_carriage_N": 29.3,
+   "mid_arm_moves_mm": 2.76,
+   "bends_eye_with_N": 11.1,
+   "eye_MPa": 42
+  },
+  {
+   "push": 120,
+   "pull": 644,
+   "shape": "today",
+   "to_carriage_N": 22.5,
+   "mid_arm_moves_mm": 1.89,
+   "bends_eye_with_N": 0.0,
+   "eye_MPa": 0
+  },
+  {
+   "push": 120,
+   "pull": 644,
+   "shape": "ring",
+   "to_carriage_N": 35.1,
+   "mid_arm_moves_mm": 2.7,
+   "bends_eye_with_N": 8.4,
+   "eye_MPa": 32
+  }
+ ]
+}
