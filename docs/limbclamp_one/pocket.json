@@ -9,5 +9,158 @@
    140,
    22370
   ]
+ },
+ "new:dry": {
+  "key": "1144d2944a12cbb4",
+  "n_nodes": 25119,
+  "solve_s": 2382.649,
+  "equilibrium_error_pct": 1.6275965837989392e-05,
+  "warnings": [
+   "stabilizer reaction leakage on FIX1 (1 nodes): carries 178.69 N (7.5% > 2% of 2375.0 N load, vector (4.42e-06, 178.7, 2.913e-13) N) \u2014 primary load path is shorted to ground"
+  ],
+  "spots": {
+   "clamp: free end z>12.5": {
+    "vm_MPa": 122.7,
+    "at": [
+     18.5,
+     -2.4,
+     13.5
+    ],
+    "tension_MPa": 119.5,
+    "tension_at": [
+     18.8,
+     2.3,
+     13.7
+    ],
+    "compression_MPa": -177.5
+   },
+   "clamp: cam-side end": {
+    "vm_MPa": 136.7,
+    "at": [
+     4.5,
+     -2.5,
+     -12.9
+    ],
+    "tension_MPa": 134.2,
+    "tension_at": [
+     8.7,
+     -2.4,
+     -17.0
+    ],
+    "compression_MPa": -162.4
+   },
+   "clamp: far wall": {
+    "vm_MPa": 90.8,
+    "at": [
+     8.8,
+     4.6,
+     0.9
+    ],
+    "tension_MPa": 92.1,
+    "tension_at": [
+     8.5,
+     4.6,
+     0.3
+    ],
+    "compression_MPa": -65.9
+   },
+   "clamp: axle-side wall z>-7": {
+    "vm_MPa": 236.0,
+    "at": [
+     13.8,
+     -6.3,
+     -7.0
+    ],
+    "tension_MPa": 176.0,
+    "tension_at": [
+     10.3,
+     -2.6,
+     -7.0
+    ],
+    "compression_MPa": -257.7
+   },
+   "limb: edge at the free end": {
+    "vm_MPa": 92.9,
+    "at": [
+     18.5,
+     -2.6,
+     12.6
+    ],
+    "tension_MPa": 81.6,
+    "tension_at": [
+     20.3,
+     -2.6,
+     12.6
+    ],
+    "compression_MPa": -88.0
+   },
+   "limb: edge at the cam side": {
+    "vm_MPa": 243.0,
+    "at": [
+     3.0,
+     -2.0,
+     -13.0
+    ],
+    "tension_MPa": 37.0,
+    "tension_at": [
+     3.0,
+     1.0,
+     -12.3
+    ],
+    "compression_MPa": -360.7
+   },
+   "pressure on the limb: edge at the free end": {
+    "MPa": 112.9,
+    "at": [
+     18.3,
+     -2.5,
+     13.0
+    ]
+   },
+   "pressure on the limb: edge at the cam side": {
+    "MPa": 0.0,
+    "at": [
+     33.0,
+     -1.4,
+     -14.6
+    ]
+   },
+   "pressure on the limb: mouth, axle side": {
+    "MPa": 233.5,
+    "at": [
+     19.0,
+     -2.6,
+     -5.5
+    ]
+   },
+   "pressure on the limb: by the floor, far wall": {
+    "MPa": 0.0,
+    "at": [
+     3.4,
+     2.6,
+     -12.4
+    ]
+   },
+   "pressure on the limb: end face": {
+    "MPa": 483.1,
+    "at": [
+     3.0,
+     -1.5,
+     -13.8
+    ]
+   },
+   "limb against clamp": {
+    "shift_xyz_mm": [
+     0.008,
+     -0.031,
+     0.005
+    ],
+    "turn_xyz_deg": [
+     0.119,
+     0.208,
+     0.29
+    ]
+   }
+  }
  }
 }
