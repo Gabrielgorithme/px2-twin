@@ -23,6 +23,9 @@ Gabriel chose grip A with the wood on top (12-26), decided the handle and not th
 4. Clearances down, folded and at 12 places between, against everything, limbs and strings latched and at rest and the cocking arm's sweep included: against DESIGN.md part 3 within 0.1 mm. Each whole-assembly check in its own call (SolidWorks crashed on one on 12-26).
 5. Mass and centre of gravity old against new.
 6. One picture: down and folded, no codes, for Gabriel.
+7. **From HANDLE-CAD-BODY's audit (12-27), both allowed as edits beside the files above (backup first):**
+   - Before mating the cheeks: the body pocket's step has the cutter's R1.5 corner, the cheeks (`HandleCheekRight`, `HandleCheekLeft`) are still sharp there and would bear on it and stand proud. Round the cheek at that step in the sketch that makes it, then check cheek against pocket: no overlap, seated on its floor.
+   - Once HandleSwivel is out of A. Handles: delete Sketch16 from HandleStock, the old grip's last sketch, kept only for the swivel. Check the three derived parts (0 errors, same volumes).
 
 ## Done when
 0 rebuild errors, 0 dangling mates, the handle folds in the CAD by one angle, clearances as solved, old handle out, order list source updated.
