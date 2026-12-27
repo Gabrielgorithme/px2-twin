@@ -3578,13 +3578,15 @@
     "CAD-RESYNC-MOUNT",
     "LEVER-RING",
     "LEVER-MAGNET",
-    "SMALL-PARTS"
+    "SMALL-PARTS",
+    "FRONT-SAFE"
    ],
    "dep_reason": {
     "HANDLE-CAD-ASM": "it saves the same assemblies",
     "CAD-RESYNC-MOUNT": "it reads the CAD in; these parts change after it",
     "LEVER-RING": "its shape and script",
     "LEVER-MAGNET": "its shape and script",
+    "FRONT-SAFE": "its script for the cushion",
     "SMALL-PARTS": "its shapes and scripts"
    },
    "tests": "tests/test_line_endings.py tests/test_drift.py",
@@ -3612,6 +3614,24 @@
     "Every cross pin has a keeper by shape or stock part, the sear stop block can be changed, the bench sheet has the full build order, one picture old against new per change. No CAD change."
    ],
    "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "FRONT-SAFE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 21,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "No screw reaches a limb, no cam on the wrong side, cap screws checked",
+   "spec": "run2/specs/FRONT-SAFE.md",
+   "acceptance": [
+    "No screw can reach a limb, a swapped cam is impossible or obvious, the cap screws have a load and a margin, the bench and string sheets are written, edit scripts ready. No CAD change."
+   ],
+   "est_h": 3,
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"

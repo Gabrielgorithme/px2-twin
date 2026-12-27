@@ -28,3 +28,6 @@ Every change that passed is in the CAD, saved one by one, 0 rebuild errors, one 
 
 ## Out of scope; stop and park if
 Two of the changes can't both go in.
+
+## Also (12-27)
+FRONT-SAFE's script for the printed cushion (hole closed) runs in this session; a mark on the cams only if Gabriel said yes.
