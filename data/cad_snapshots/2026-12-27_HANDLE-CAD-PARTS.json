@@ -27,7 +27,7 @@
    "after": "f0a08c175e4c94ed2f1195c481ae8bc7c7132fd7d20f04fcb850e8a9be669b2d"
   },
   "Components/HandleLinkLong.SLDPRT": {
-   "after": "a105b6cb20669302f84b3708789f6aa239998bc31252ea26ed376fffdd814224"
+   "after": "f837a7d703fb320c3fabf2ead02cba3d10f2b334b72a6e2f38dcb2d10f449b15"
   },
   "Components/HandleLinkShort.SLDPRT": {
    "after": "9e277bf573d9dfcbf3c213926641333b8d2278f56d11f7fb8bccf9127d78fa02"
@@ -81,6 +81,7 @@
    "after": "ac6dcf8d710a7964701627dc9568ee09c618e51407cb02d49382e9e495c4cfe7"
   }
  },
+ "updated":"2026-12-27 HANDLE-CAD-BODY: HandleLinkLong's configuration Right got its material (7075-T6 (SN)); SHA-256 before: a105b6cb20669302f84b3708789f6aa239998bc31252ea26ed376fffdd814224",
  "errors_after_rebuild": [],
  "still_to_draw": []
 }

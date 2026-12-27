@@ -1,0 +1,149 @@
+{
+ "task": "HANDLE-CAD-BODY",
+ "date": "2026-12-27",
+ "label": "measured in CAD (files read back from disk after the save, local SolidWorks 2025)",
+ "approval": "spec HANDLE-CAD-BODY (coordinator 12-27); Gabriel asked for the handle in the CAD 12-27",
+ "backup": {
+  "zip": "PX2/_backups/PX2_backup_2026-12-27_HANDLE-CAD-BODY_run2.zip",
+  "note": "tested; all 207 part and assembly files had the backup's SHA-256 right before the edit"
+ },
+ "changed_files": {
+  "Assemblies/A. Handles.SLDASM": {
+   "before": "e37d362c98e911eef6cc75b1f6298612d4aa15664a0d982ce40b27bf36fcb2ca",
+   "after": "2d09ec0610cf0de2e06d032057b85f9c5d959e8885f267781997135ad8458402"
+  },
+  "Assemblies/PX2.SLDASM": {
+   "before": "4a9054c4a8b99a5030213d4d965034381ead7194f69d349aec04c5ddb9116bf4",
+   "after": "889902286391aecfe289f46c5417433dcb8ba41a72849f94288867b8332e77e6"
+  },
+  "Components/HandleLeft.SLDPRT": {
+   "before": "7f49be328a89ac6e9c0142548fc8e33bfd61768512d8ba04ca09de2a45d50bb9",
+   "after": "bbc3aae1abfa8de3297b9b64319e7057c40b6530f6119bc59a2efa76971e55ca"
+  },
+  "Components/HandleLinkLong.SLDPRT": {
+   "before": "a105b6cb20669302f84b3708789f6aa239998bc31252ea26ed376fffdd814224",
+   "after": "f837a7d703fb320c3fabf2ead02cba3d10f2b334b72a6e2f38dcb2d10f449b15"
+  },
+  "Components/HandleMiddle.SLDPRT": {
+   "before": "c6807d788546e6cdf30039ceacd0bf72ec8036acd3fe2dc0d2cc392a3183e0e8",
+   "after": "6919df62a596524bc70758d32fba5e844f2a91b5d62eda004ae20ac223004f21"
+  },
+  "Components/HandleRight.SLDPRT": {
+   "before": "d9c9ab02bbbf579520166e13836ff8f55c80b22a2e7e58f5e324681ced4796cb",
+   "after": "a08be3c6484c48e38e967bcb601ce03555d775fc8853b68b852096dc71911762"
+  },
+  "Components/HandleStock.SLDPRT": {
+   "before": "84a39de009da60a981d9129f4f18cdeba50dd9d4404a0ce90c6eaf25559ed609",
+   "after": "91bd6de38448e351fc2b101c35e807957be227df8a56bd5e869e6856a2bd618c"
+  }
+ },
+ "existing_files_checked_unchanged": 200,
+ "volume_mm3": {
+  "HandleStock": [
+   63440.465,
+   15999.008
+  ],
+  "HandleLeft": [
+   62599.521,
+   15521.091
+  ],
+  "HandleRight": [
+   60570.769,
+   14623.472
+  ],
+  "HandleMiddle": [
+   34877.71,
+   18234.024
+  ]
+ },
+ "mass_g": {
+  "HandleStock": [
+   171.2893,
+   43.1973
+  ],
+  "HandleLeft": [
+   169.0187,
+   41.9069
+  ],
+  "HandleRight": [
+   163.5411,
+   39.4834
+  ],
+  "HandleMiddle": [
+   94.1698,
+   51.2376
+  ]
+ },
+ "material": {
+  "HandleStock": [
+   "6061-T6 (SS)",
+   "6061-T6 (SS)"
+  ],
+  "HandleLeft": [
+   "6061-T6 (SS)",
+   "6061-T6 (SS)"
+  ],
+  "HandleRight": [
+   "6061-T6 (SS)",
+   "6061-T6 (SS)"
+  ],
+  "HandleMiddle": [
+   "6061-T6 (SS)",
+   "7075-T6 (SN)"
+  ]
+ },
+ "HandleLinkLong": "configuration Right: no material -> 7075-T6 (SN), 3.37 -> 9.48 g; shape unchanged",
+ "mates": {
+  "A. Handles": {
+   "deleted": [
+    "Coincident5",
+    "Coincident156"
+   ],
+   "new": [
+    "Dist_MiddleRight 3.1 mm",
+    "Dist_MiddleLeft 3.1 mm",
+    "Conc_MiddleRight_Low",
+    "Conc_MiddleRight_High"
+   ],
+   "re_pointed": [
+    "Coincident154",
+    "Coincident155",
+    "Coincident158",
+    "Parallel1",
+    "Concentric8",
+    "Coincident8",
+    "Concentric24",
+    "DerivedLPattern1 (seed)",
+    "LocalLPattern1 (edge)"
+   ]
+  },
+  "PX2": {
+   "deleted": [
+    "Concentric8"
+   ],
+   "new": [
+    "Conc_MidPlateLeft_Low"
+   ]
+  }
+ },
+ "components_gone": [
+  "A. Handles-1/M4x30-4",
+  "A. Handles-1/M4x30-5"
+ ],
+ "moved_mm": {
+  "Preload": {
+   "A. Handles-1/M4x30-1": 32.317
+  },
+  "Load": {
+   "A. Handles-1/M4x30-1": 32.317,
+   "A. Arm-1 and its plates (solver)": 0.0028
+  }
+ },
+ "errors_left_for_HANDLE-CAD-ASM": [
+  "A. Handles: HandleSwivel-1 (its Sketch4 lost a reference)",
+  "A. Handles: Coincident152",
+  "A. Handles: Coincident159",
+  "A. Handles: Coincident160",
+  "A. Handles: Concentric30"
+ ]
+}
