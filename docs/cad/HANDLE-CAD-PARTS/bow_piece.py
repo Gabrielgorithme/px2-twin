@@ -11,7 +11,7 @@ with quiet():
        [("same_x", "O", "a"), ("along_z", "BowFace"), ("along_x", "Low"), ("along_z", "Foot"), ("along_z", "Rear"), ("along_x", "Top"), ("tangent", "Low", "FootEdge"), ("tangent", "FootEdge", "Foot"), ("tangent", "Foot", "RampRound"), ("tangent", "RampRound", "Ramp")],
        {"PlateTop_Z": ("z", "O", "a", TOP), "PlateLow_Z": ("z", "O", "b", 16.7), "Foot_T": ("x", "O", "f", 8.5), "Plate_T": ("x", "O", "h", 12), "FootEdge_R": ("rad", "FootEdge", 3), "Ramp_R": ("rad", "RampRound", 4), "Ramp_A": ("angle", "Rear", "Ramp", 144.5), "RampEnd_Z": ("z", "O", "h", 6.7)})
     done(extrude_named(d, "Sketch_Plate", "Boss_Plate", 23.3, "Half_W", toward="+y", back_mm=23.3, back_name="Half_W_Back"))
-    # one side, then mirrored: the lower corner taken off, and room for the wider part of the bow under the upper corner
+    # one side, then mirrored: the lower corner taken off, and beside |y| 20.5 the face 0.1 back from the bow, with room for its wider part under the upper corner
     SK("Sketch_PlateCorner", FACE, {"a": (0, 23.3, -9.0), "b": (0, 23.3, -17.5), "c": (0, 16.95, -17.5), "e": (0, 16.95, -16.7), "ec": (0, 16.95, -11.7), "f": (0, 21.4, -13.95), "g": (0, 22.76, -11.25), "gc": (0, 18.3, -9.0)},
        {"Side": ("line", "a", "b"), "Out": ("line", "b", "c"), "In": ("line", "c", "e"), "LowRound": ("arc", "ec", "e", "f", "ccw"), "Taper": ("line", "f", "g"), "SideRound": ("arc", "gc", "g", "a", "ccw")},
        [("along_z", "Side"), ("along_y", "Out"), ("same_y", "e", "ec"), ("same_z", "a", "gc"), ("tangent", "LowRound", "Taper"), ("tangent", "Taper", "SideRound"), ("equal", "LowRound", "SideRound"), ("along_z", "In")],
@@ -19,10 +19,10 @@ with quiet():
     done(extrude_named(d, "Sketch_PlateCorner", "Cut_PlateCorner", cut=True, through=True))
     print(plane_named(d, "Plane_BowStep", SIDE, offset_mm=20.5, offset_name="BowStep_Y"))
     Y = lambda **k: {n: (v[0], 20.5, v[1]) for n, v in k.items()}
-    SK("Sketch_BowStep", "Plane_BowStep", Y(a=(-1, 2.3), b=(2.2, 1.43), bc=(2.36, 2.6), c=(3.05, 1.65), rc=(-1.69, 8.95), e=(6.8, 7.05), f=(6.8, 8), g=(-1, 8)),
-       {"Low": ("line", "a", "b"), "Inside": ccw("bc", "b", "c"), "Free": ccw("rc", "c", "e"), "Up": ("line", "e", "f"), "Lid": ("line", "f", "g"), "Front": ("line", "g", "a")},
-       [("tangent", "Low", "Inside"), ("tangent", "Inside", "Free"), ("along_z", "Up"), ("along_x", "Lid"), ("along_z", "Front")],
-       {"Inside_R": ("rad", "Inside", 1.2), "Free_R": ("rad", "Free", 8.7), "Free_Z": ("z", "O", "rc", 8.95), "Low_A": ("angle", "Front", "Low", 105), "Low_Z": ("z", "O", "a", 2.3), "Front_X": ("x", "O", "a", 1), "Open_X": ("x", "O", "e", 6.8), "Lid_Z": ("z", "O", "f", 8), "FreeEnd_Z": ("z", "O", "e", 7.05)})
+    SK("Sketch_BowStep", "Plane_BowStep", Y(u=(-1, -18), v=(0.1, -18), a=(0.1, 2.0), b=(2.2, 1.43), bc=(2.36, 2.6), c=(3.05, 1.65), rc=(-1.69, 8.95), e=(6.8, 7.05), f=(6.8, 8), g=(-1, 8)),
+       {"Under": ("line", "u", "v"), "Relief": ("line", "v", "a"), "Low": ("line", "a", "b"), "Inside": ccw("bc", "b", "c"), "Free": ccw("rc", "c", "e"), "Up": ("line", "e", "f"), "Lid": ("line", "f", "g"), "Front": ("line", "g", "u")},
+       [("along_x", "Under"), ("along_z", "Relief"), ("tangent", "Low", "Inside"), ("tangent", "Inside", "Free"), ("along_z", "Up"), ("along_x", "Lid"), ("along_z", "Front")],
+       {"Inside_R": ("rad", "Inside", 1.2), "Free_R": ("rad", "Free", 8.7), "Free_Z": ("z", "O", "rc", 8.95), "Low_A": ("angle", "Relief", "Low", 75), "Low_Z": ("z", "O", "a", 2), "Relief_X": ("x", "O", "v", 0.1), "Under_Z": ("z", "O", "v", 18), "Front_X": ("x", "O", "u", 1), "Open_X": ("x", "O", "e", 6.8), "Lid_Z": ("z", "O", "f", 8), "FreeEnd_Z": ("z", "O", "e", 7.05)})
     done(extrude_named(d, "Sketch_BowStep", "Cut_BowStep", 4, "Out_L", cut=True, toward="+y"))
     mirror_features("Mirror_OtherSide", SIDE, ["Cut_PlateCorner", "Cut_BowStep"])
     piv = SK("Sketch_Pivots", SIDE, XZ(A=(Ax, Az), B=(Bx, Bz)), {"PinA0": ("point", "A"), "PinB0": ("point", "B")}, [],
