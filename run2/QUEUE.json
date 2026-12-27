@@ -3181,7 +3181,7 @@
    "id": "HANDLE-CAD-ASM",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "none",
+   "needs_sw": "edit",
    "deps": [
     "HANDLE-CAD-BODY"
    ],

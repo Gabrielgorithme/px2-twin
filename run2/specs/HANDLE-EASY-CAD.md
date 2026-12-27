@@ -34,3 +34,4 @@ A change on the list doesn't fit in the assembly: say which and what is in the w
 
 ## From the audit of the grip halves (12-27)
 On the saved parts, solve again the 150 N sideways cases and the left half alone: on the final shape only the knock and the right half alone were solved, the sideways u 0.51 is scaled by hand, and the opened room raised the same round from 245 to 262 MPa.
+- If the second plan's shapes are used: also solve side_down and side_down_right again on the final shape (bone u 0.470 and 0.473 as drawn; low risk), beside the arm_folded and folded-lock cases its handoff lists.
