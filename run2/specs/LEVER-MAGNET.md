@@ -1,0 +1,33 @@
+# LEVER-MAGNET: two small magnets keep the cocking lever folded
+
+## Why
+Gabriel, 12-27: the hand bar's round pocket is for a "Magnet so it locks". In the CAD it faces an empty 7 mm gap between the two middle body plates, so it grabs nothing. Shown the picture and asked about a second magnet and its steel strip in the CAD and the bar's pocket at 3.1 mm, "if the body plates pass their strength check": "Nope that's great" (nothing else in mind, go ahead). Source: `C:/PX2work/scratch/mill_all/magnet/DESIGN.md`, `magnet.png` (read only).
+
+## Inputs to use, not re-derive
+- That folder; the middle plates' studies (`git grep -n "MidPlateV2" -- docs/established`), their models and cache; TOY-STOP (the lever's real stop and landing energy); `docs/mfg/MACHINING_NOTES.md`
+
+## Lock lines
+`run2/lock/6_solidworks.md`: the feature that makes the shape is corrected, named round dimensions, copies first, backup, inside corners R1.1 where stressed. u 0.85.
+
+## Files
+- Change in his CAD: `ArmSpacer` (pocket 2.8 to 3.1 deep), `SliderBody_MidPlateV2` and its mirror (the strip's two shallow pockets in the inner face); new parts: steel strip 9 x 5 x 2, magnets 6 x 3 and 6 x 2, placed in the assembly; shopping list (both magnets, epoxy, strip from scrap); change record with its line in `classification.json`
+- Must not change: every other file (hashes); the plates' outside; anything in the carriage's or the lever's way
+
+## Steps
+1. CAD read-back of the place, the gap, the plates' slot beside it (1.05 mm stays) and what moves there, with today's plates (their pockets changed on 26-27 December).
+2. Strength of the plates with the two pockets: cocking, shot, the lever landing on the body (12 J case and the 1.0 to 1.5 J hand-over), two densities from u 0.6. If it fails: smaller or moved pockets, else no pockets and a 7 mm strip glued between the plates.
+3. Metal over the bar's front screw hole with 3.1 mm (0.36 said): enough, or screw or pocket moved a little.
+4. Magnets never touch when the lever hits its real stop; clear through the whole swing.
+5. Apply, fits, 0 errors, one picture. In the notes for assembly: which way round the magnets go, glue, fit them after all filing.
+
+## Done when
+Magnets, strip and pockets are in the CAD, the plates pass, the magnets keep their gap at the lever's hard stop, both magnets are on the list, 0 rebuild errors.
+
+## Size and budget
+- Size: 3 agent-hours. Test budget: 10 min. Memory class: medium. needs_sw: edit. Audit tier hint: full
+
+## Swarm
+Yes, until 1 January (`run2/lock/2_build.md`). One heavy calculation on this PC at a time, the rest on Winder.
+
+## Out of scope; stop and park if
+Neither the pockets nor a glued strip works.

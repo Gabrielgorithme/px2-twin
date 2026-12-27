@@ -3202,12 +3202,14 @@
     "CAD-RESYNC-MOUNT",
     "RISER-FRONT-HOLE",
     "LEVER-RING",
+    "LEVER-MAGNET",
     "SMALL-PARTS"
    ],
    "dep_reason": {
     "HANDLE-CAD-ASM": "the handle it reads in",
     "SMALL-PARTS": "the small parts are read in with it",
     "RISER-FRONT-HOLE": "the riser change is read in with it",
+    "LEVER-MAGNET": "the magnets and plates are read in with it",
     "LEVER-RING": "the lever change is read in with it",
     "CAD-RESYNC-MOUNT": "the same data files and scripts"
    },
@@ -3571,6 +3573,28 @@
     "A yes or no for the holders and for the clamp, separately, with numbers old against new, and the solids ready to draw if yes."
    ],
    "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "LEVER-MAGNET",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "CAD-RESYNC-MOUNT"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-MOUNT": "it reads the CAD in; these parts change after it"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Two small magnets keep the cocking lever folded",
+   "spec": "run2/specs/LEVER-MAGNET.md",
+   "acceptance": [
+    "Magnets, strip and pockets in the CAD, the plates pass, the magnets keep their gap at the lever's hard stop, both on the shopping list, 0 rebuild errors."
+   ],
+   "est_h": 3,
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
