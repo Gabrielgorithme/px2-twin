@@ -1,0 +1,192 @@
+{
+ "bow_folded_turn": {
+  "today": {
+   "key": "e95dc9ffe9fb3729",
+   "MPa_all": 208,
+   "MPa_away_from_held_edges": 208,
+   "u": 0.45,
+   "at_x_y_z_bow_axes": [
+    1.6,
+    4.0,
+    -17.4
+   ],
+   "sum_without_mirror_hold_N": [
+    100.0,
+    -25.0,
+    173.0
+   ]
+  },
+  "new": {
+   "key": "d450992c740ab175",
+   "MPa_all": 220,
+   "MPa_away_from_held_edges": 192,
+   "u": 0.42,
+   "at_x_y_z_bow_axes": [
+    30.7,
+    7.5,
+    -18.2
+   ],
+   "sum_without_mirror_hold_N": [
+    100.0,
+    -85.0,
+    173.0
+   ]
+  }
+ },
+ "bow_folded_back": {
+  "today": {
+   "key": "0ded1a1bba307983",
+   "MPa_all": 226,
+   "MPa_away_from_held_edges": 189,
+   "u": 0.41,
+   "at_x_y_z_bow_axes": [
+    36.3,
+    4.2,
+    -18.6
+   ],
+   "sum_without_mirror_hold_N": [
+    -100.0,
+    -262.0,
+    -174.0
+   ]
+  },
+  "new": {
+   "key": "38e240255bf371c1",
+   "MPa_all": 217,
+   "MPa_away_from_held_edges": 191,
+   "u": 0.42,
+   "at_x_y_z_bow_axes": [
+    32.4,
+    8.2,
+    -11.8
+   ],
+   "sum_without_mirror_hold_N": [
+    -99.0,
+    -203.0,
+    -173.0
+   ]
+  }
+ },
+ "bow_down": {
+  "today": {
+   "key": "9116da9167757829",
+   "MPa_all": 187,
+   "MPa_away_from_held_edges": 187,
+   "u": 0.41,
+   "at_x_y_z_bow_axes": [
+    12.3,
+    4.0,
+    -22.2
+   ],
+   "sum_without_mirror_hold_N": [
+    -197.0,
+    19.0,
+    1075.0
+   ]
+  },
+  "new": {
+   "key": "80d97692a200bde1",
+   "MPa_all": 123,
+   "MPa_away_from_held_edges": 123,
+   "u": 0.27,
+   "at_x_y_z_bow_axes": [
+    10.0,
+    0.1,
+    -5.1
+   ],
+   "sum_without_mirror_hold_N": [
+    -198.0,
+    -25.0,
+    1075.0
+   ]
+  }
+ },
+ "bow_down_back": {
+  "today": {
+   "key": "8b199a4aecad390b",
+   "MPa_all": 123,
+   "MPa_away_from_held_edges": 94,
+   "u": 0.2,
+   "at_x_y_z_bow_axes": [
+    12.3,
+    9.2,
+    5.0
+   ],
+   "sum_without_mirror_hold_N": [
+    -30.0,
+    -182.0,
+    -782.0
+   ]
+  },
+  "new": {
+   "key": "aee0eb253e37d39d",
+   "MPa_all": 135,
+   "MPa_away_from_held_edges": 135,
+   "u": 0.29,
+   "at_x_y_z_bow_axes": [
+    10.0,
+    2.7,
+    4.4
+   ],
+   "sum_without_mirror_hold_N": [
+    -30.0,
+    -146.0,
+    -782.0
+   ]
+  }
+ },
+ "bow_side_folded": {
+  "new": {
+   "key": "0bcd7d60d6c12d88",
+   "MPa_all": 87,
+   "MPa_away_from_held_edges": 87,
+   "u": 0.19,
+   "at_x_y_z_bow_axes": [
+    12.4,
+    4.2,
+    -21.8
+   ],
+   "sum_without_mirror_hold_N": [
+    176.0,
+    -75.0,
+    -89.0
+   ]
+  }
+ },
+ "bow_side_down": {
+  "new": {
+   "key": "84b86db974100ff0",
+   "MPa_all": 125,
+   "MPa_away_from_held_edges": 125,
+   "u": 0.27,
+   "at_x_y_z_bow_axes": [
+    12.4,
+    4.2,
+    -21.8
+   ],
+   "sum_without_mirror_hold_N": [
+    75.0,
+    -75.0,
+    -254.0
+   ]
+  }
+ },
+ "bow_seat": {
+  "new": {
+   "key": "d9086cdb683924fe",
+   "MPa_all": 137,
+   "MPa_away_from_held_edges": 107,
+   "u": 0.23,
+   "at_x_y_z_bow_axes": [
+    11.0,
+    3.6,
+    -21.6
+   ],
+   "sum_without_mirror_hold_N": [
+    -129.0,
+    -18.0,
+    153.0
+   ]
+  }
+ }
+}

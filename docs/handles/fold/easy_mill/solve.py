@@ -24,6 +24,7 @@ _s.loader.exec_module(G)
 
 HERE = Path(__file__).resolve().parent
 F, S = G.F, G.S
+D["lip_root_r"] = 2.1                                              # HANDLE-MILL-REST grows the tongue's hollow corner from R1.2; the hook's low edge follows (bar2_low_r 2.4)
 TODAY = S.bow_piece
 tag = hashlib.sha256((E.OUT / "key.brep").read_bytes() + (E.OUT / "bow.brep").read_bytes()).hexdigest()[:8]
 G.W = F.W = E.OUT / f"fe_{tag}"                                      # grip_a names its solids by its own sizes only: another folder per shape

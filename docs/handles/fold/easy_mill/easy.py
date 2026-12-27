@@ -23,16 +23,16 @@ KEY = {
     "mid_half": 4.05,                                              # |y| of the middle layer
     "bar1": (9.2, 15.2, -3.5, 3.5), "bar1_corner_r": 2.2, "bar1_front_r": 1.5, "wedge_tip_r": 1.0, "bar1_out": 9.4, "wedge_out": 14.4,
     "rod": (-2.0, 1.8), "rod_foot_r": 2.2,                         # hollow corner between first bar and rod, under the rod: a 4 mm cutter's (only 1.5 high, so it ends at the bar's low edge)
-    "bar2": (20.0, 31.0, 13.2), "bar2_out": 7.0, "bar2_top_r": 1.5, "bar2_low_r": 1.0, "web": 27.6, "pocket_r": 2.5,
+    "bar2": (20.0, 31.0, 13.2), "bar2_out": 7.0, "bar2_top_r": 1.5, "bar2_low_r": 2.4, "crown": (60.0, 24.0), "web": 27.6, "pocket_r": 2.5,
     "groove_half": 4.2, "groove_floor_r": 0.5,                     # room for the tongue between the two ends of the first bar: one straight pass from above
     "eye": (44.3, -0.1, 3.9), "eye_foot_r": 2.2,
     "floor_r": 1.0,                                                # the cutter's corner, all round the foot of both bars
 }
 BOW = {
     "half_w": 20.3, "z": (-16.7, 7.1), "t": 10.0, "foot_r": 3.0,
-    "A0": (19.6, -18.06), "B0": (33.69, -15.57), "pin_d": 8.0, "ear_half": 9.2, "ear_A_r": 6.9, "ear_low": (0.73, -16.55), "ear_B_r": 7.5,
+    "A0": (19.59, -18.14), "B0": (33.70, -15.71), "pin_d": 8.0, "ear_half": 9.2, "ear_A_r": 6.9, "ear_low": (0.73, -16.55), "ear_B_r": 7.5,
     "block_half": 2.9, "block_foot_r": 1.0, "block_front": (0.3, -21.3), "block_tip_r": 0.5,
-    "seat": 6.7, "seat_s": (-8.1, -13.3), "slot_half": 4.2, "slot_floor": 11.0, "slot_top": -10.3, "slot_wall_r": 1.0, "slot_top_r": 2.1, "seat_deg": 15.25,
+    "seat": 6.7, "seat_s": (-8.1, -13.3), "slot_half": 4.2, "slot_floor": 11.0, "slot_top": -10.3, "slot_wall_r": 1.0, "slot_top_r": 2.1, "seat_deg": 15.49,
     # seat: a wall on the nose below the ears, part of the side outline, so cut in the clamping of the two pin holes; seat_s from pin A0 along it. Above -7.6 a 4 mm cutter would touch the ear's round.
     # slot: square to the plate, flat floor, only clearance, cut from the rear beside the screw holes
     "m6_y": 15.0, "m6_d": 6.6, "bore_d": 11.0, "bore_floor_r": 0.5,      # the middle head sits between the ears; at the outer ones the same cutter only trims the ears' foot round
@@ -61,8 +61,8 @@ def bar2():
 
 
 def dome(q):
-    """the round along the key, R120, highest 24.0 from pin B: part of the same outline"""
-    r, u = D["bar2_crown"]
+    """the round along the key, R60, highest 24.0 from pin B: part of the same outline"""
+    r, u = K["crown"]
     return q.intersection(Point(u, K["bar2"][2] - 0.003 - r).buffer(r, 2048))
 
 
@@ -160,9 +160,9 @@ def key():
             low.append(q)
     t = [n for n in occ.fillet([t[0][1]], low, [K["groove_floor_r"]], removeVolume=True) if n[0] == 3]
     a = say("groove", S.cut(a, t))
-    # the rounds of the second bar's top: R120 along, R30 sideways, as solved (grip_a)
+    # the rounds of the second bar's top: R60 along (grip_a: R120), R30 sideways
     u0, u1, t1 = K["bar2"]
-    (r, u), y = D["bar2_crown"], K["bar2_out"] + 1
+    (r, u), y = K["crown"], K["bar2_out"] + 1
     c = L.loc(u, t1 - 0.003 - r)
     a = S.cut(a, S.cut(S.plate(L.rect(u0 - 1, u1 + 1, t1 - 2.0, t1 + 1.0), -y, y), S.barrel(c, r, y + 1)))
     a = say("crown", a)
@@ -170,7 +170,20 @@ def key():
 
 
 # ---- bow piece, outlines in (x, z)
-C0, FN, FS = np.array(O2.M.face_pt(I.M6_Z)), np.array(O2.M.N), np.array(O2.M.S)
+# The bow's rear face as it is in his CAD: 23.23 degrees off upright, M6 axis at (-309.041, 15.646) on the bow (read from the assembled handle, HANDLE-CAD-ASM's review, 12-27).
+# The handle was solved with that face at 23.00; pins, seat and ears stay where they were solved, face, plate, screws and slot follow the real face. Rounding this angle to 23 turns the whole handle by 0.23 degrees.
+FACE_DEG = 23.227
+_c, _s = math.cos(math.radians(FACE_DEG)), math.sin(math.radians(FACE_DEG))
+C0, FN, FS = np.array([-309.0411, 15.6463 - I.LIFT]), np.array([-_c, _s]), np.array([_s, _c])
+_o = np.array(O2.M.face_pt(I.M6_Z)), np.array(O2.M.N), np.array(O2.M.S)
+
+
+def was(x, z):
+    """a point of the first drawing's axes (face at 23.00 degrees) in the real face's"""
+    p = _o[0] + _o[1] * x + _o[2] * z - C0
+    return float(p @ FN), float(p @ FS)
+
+
 to_bow = lambda q: shapely.transform(q, lambda p: C0 + p[:, :1] * FN + p[:, 1:] * FS)
 bp = lambda q, y0, y1, tidy=0.004: S.plate(to_bow(q), y0, y1, tidy)
 pB = lambda x, z: tuple(C0 + FN * x + FS * z)
@@ -199,11 +212,11 @@ def arc(c, p, q, n=40, cw=True):
 
 def ear():
     """today's outline (bow_piece.py, Sketch_Ears) ; only the top line starts at the thinner plate's edge"""
-    top = (B["t"], B["z"][1])
+    top = (B["t"], B["z"][1])                                        # the rest from the drawing: was()
     b1 = tuple(tangent(np.array(top), B["B0"], B["ear_B_r"], 1))
-    b2, r2, h2, k2, a1, a2 = (37.34, -22.12), (36.3, -22.39), (30.2, -23.41), (29.45, -23.71), (20.52, -24.9), tuple(tangent(np.array(B["ear_low"]), B["A0"], B["ear_A_r"], -1))      # 0.1 higher than drawn at the bow: 0.35 to the bones again
+    b2, r2, h2, k2, a1, a2 = was(37.34, -22.12), was(36.3, -22.39), was(30.2, -23.41), was(29.45, -23.71), was(20.52, -24.9), tuple(tangent(np.array(B["ear_low"]), B["A0"], B["ear_A_r"], -1))      # 0.1 higher than drawn at the bow: 0.35 to the bones again
     low = [B["ear_low"], (B["ear_low"][0], B["z"][0] + 1)]
-    pts = [(0.73, B["z"][1]), top, *arc(B["B0"], b1, b2), *arc((36.44, -20.8), b2, r2, 12)[1:], *arc((34.69, -31.5), r2, h2, 24, False)[1:], *arc((29.2, -22.0), h2, k2, 12)[1:], *arc(B["A0"], a1, a2, 24), *[tuple(k) for k in low]]
+    pts = [(0.73, B["z"][1]), top, *arc(B["B0"], b1, b2), *arc(was(36.44, -20.8), b2, r2, 12)[1:], *arc(was(34.69, -31.5), r2, h2, 24, False)[1:], *arc(was(29.2, -22.0), h2, k2, 12)[1:], *arc(B["A0"], a1, a2, 24), *[tuple(k) for k in low]]
     return Polygon(pts).buffer(0)
 
 
@@ -280,7 +293,7 @@ def under(s):
             pick.append(t)
     assert pick
     g = [n for n in occ.fillet([g[0][1]], sorted(set(pick)), [r], removeVolume=True) if n[0] == 3]
-    return S.mirror(S.both(g, bp(box(x0, -40, B["slot_floor"], -16), h - 0.5, h + r + 0.1)), s)
+    return S.mirror(S.both(g, bp(block().intersection(box(x0, -40, B["slot_floor"], -16)), h - 0.5, h + r + 0.1)), s)
 
 
 def bow():
@@ -290,8 +303,16 @@ def bow():
         a = S.fuse(a, bead(s))
     a = say("plate and ears", S.fuse(a, bp(block(), -h, h), under(1), under(-1)))
     a = say("slot", S.cut(a, slot()))
+    def along(y, x0, x1, r):
+        p, q = pB(x0, 0), pB(x1, 0)
+        return (3, occ.addCylinder(p[0], y, p[1], q[0] - p[0], 0, q[1] - p[1], r))
     for y in (0.0, B["m6_y"], -B["m6_y"]):
-        a = S.cut(a, S.S2.along_face(pB(-2, 0), y, 30, B["m6_d"] / 2), S.head_bore(np.array(pB(B["t"], 0)), y, B["bore_d"] / 2, 0 if y else B["bore_floor_r"]))
+        head, r = along(y, B["t"], 60, B["bore_d"] / 2), 0 if y else B["bore_floor_r"]
+        if r:                                                        # the cutter's corner at the floor
+            occ.synchronize()
+            rim = [t for _, t in gmsh.model.getBoundary(gmsh.model.getBoundary([head], oriented=False), combined=False, oriented=False) if (np.array(gmsh.model.occ.getCenterOfMass(1, t))[[0, 2]] - C0) @ FN < B["t"] + 1 and gmsh.model.getType(1, t) != "Line"]
+            head = [e for e in occ.fillet([head[1]], sorted(set(rim)), [r], removeVolume=True) if e[0] == 3][0]
+        a = S.cut(a, [along(y, -2, 30, B["m6_d"] / 2)], [head])
     return S.cut(a, *[S.cyl(pB(*B[n]), B["pin_d"], -e - 1, e + 1) for n in ("A0", "B0")])
 
 

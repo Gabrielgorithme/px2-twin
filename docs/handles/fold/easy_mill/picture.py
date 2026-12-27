@@ -19,7 +19,7 @@ Y = np.array([0, 1.0, 0])
 KEYAX = (np.array([L.U[0], 0, L.U[1]]), np.array([L.V[0], 0, L.V[1]]))                       # along the slide, up
 BOWAX = (np.array([E.FN[0], 0, E.FN[1]]), np.array([E.FS[0], 0, E.FS[1]]))                   # out of the bow, up
 SHOW = [("Key", (OLD / "key.stl", E.OUT / "key.stl"), KEYAX, (-0.55, -0.75, 0.55), ("tiny inside corners, and a hook\nno mill can reach under", "straight passes with flat mills,\nfrom the top and the two sides")),
-        ("Piece behind the bow", (OLD / "bow piece.stl", E.OUT / "bow.stl"), BOWAX, (0.85, -0.6, -0.3), ("curved pocket, sloping roof,\nthree deep screw seats", "one straight slot, flat back,\none screw seat"))]
+        ("Piece behind the bow", (OLD / "bow piece.stl", E.OUT / "bow.stl"), BOWAX, (0.85, -0.6, -0.3), ("curved pocket, sloping roof,\nthree deep screw seats", "one straight slot, flat back, and a nose\nthat stops the fold, cut with the pin holes"))]
 
 
 def draw(ax, f, axes, look):
