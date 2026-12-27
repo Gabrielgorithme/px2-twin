@@ -35,9 +35,9 @@ def show(ax, r, title):
 
 
 if __name__ == "__main__":
-    fig, a = plt.subplots(1, 2, figsize=(12, 5.6), dpi=100)
+    fig, a = plt.subplots(1, 2, figsize=(12, 6.4), dpi=100)
     show(a[0], poses[0], "Down, in your hand")
-    show(a[1], poses[13], "Folded under the bow's rear")
-    fig.suptitle("The new handle is in your crossbow's CAD", fontsize=25)
-    fig.tight_layout()
+    show(a[1], poses[13], "Folded up behind the bow")
+    fig.suptitle("The new handle is in your crossbow's CAD", fontsize=25, y=.985)
+    fig.tight_layout(rect=(0, 0, 1, .93))
     fig.savefig(ROOT / "docs/cards/HANDLE-CAD-ASM_down_folded.png", facecolor="white")

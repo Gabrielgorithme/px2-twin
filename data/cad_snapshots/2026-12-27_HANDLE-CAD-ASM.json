@@ -1,0 +1,182 @@
+{
+ "task": "HANDLE-CAD-ASM",
+ "date": "2026-12-27",
+ "label": "simulated (read from the CAD: files opened again from disk after the save, SolidWorks 2025)",
+ "approval": "spec HANDLE-CAD-ASM; Gabriel asked for the handle in the CAD 12-27",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2026-12-27_HANDLE-CAD-BODY_run2_round2.zip",
+  "after": "PX2/_backups/PX2_backup_2026-12-27_HANDLE-CAD-ASM_run2.zip",
+  "note": "both tested. The first holds every part and assembly file as it was right before this edit (same SHA-256). The one with this task's name was made at 19:22, after the save: it holds the FINISHED state, do not use it to go back"
+ },
+ "changed_files": {
+  "Assemblies/A. Handles.SLDASM": {
+   "before": "2d09ec0610cf0de2e06d032057b85f9c5d959e8885f267781997135ad8458402",
+   "after": "e21170535250cfd359d6e03f6e8ee4b75781897760e25bd599d93dad5c3f8c8e"
+  },
+  "Assemblies/PX2.SLDASM": {
+   "before": "889902286391aecfe289f46c5417433dcb8ba41a72849f94288867b8332e77e6",
+   "after": "cfdfa246a895334263080d44ab6773174a584b40f950eae4724caa90e4bfa9d0"
+  },
+  "Components/HandleCheekLeft.SLDPRT": {
+   "before": "cf1a77417fa8b181962ee5dba75924712ef4c5ffa67e635e07448fc09670b234",
+   "after": "b7e3b4d0e8e9b0bb8714eead58a911c81b76b57162eab7f459415f994c908693"
+  },
+  "Components/HandleCheekRight.SLDPRT": {
+   "before": "6550d8382745a5d52c421592ce0d4091758fddec3fab0c3ff39ef3a87d675482",
+   "after": "08966663c4059818e9c1fc110613352316f905b3b43466f80db9978b6dca6cc8"
+  },
+  "Components/HandleStock.SLDPRT": {
+   "before": "91bd6de38448e351fc2b101c35e807957be227df8a56bd5e869e6856a2bd618c",
+   "after": "f5bafe70f2890924a8f6a898987ec185e0984c24701bcdf4d53a1a7212583b04"
+  }
+ },
+ "existing_files_checked_unchanged": 204,
+ "configurations": {
+  "A. Handles": {
+   "Down": "was Default",
+   "Folded": "new"
+  },
+  "PX2": "Load and Preload both use Down"
+ },
+ "fold": {
+  "angle_deg": "Fold_A@Handle_Fold",
+  "down": 6.0,
+  "folded": 118.75,
+  "limits_mate": "Handle_Limits",
+  "key_gap_mm": {
+   "down": 1.25,
+   "between": 5.9,
+   "folded": 0.5
+  }
+ },
+ "rebuild_errors": {
+  "A. Handles Down": [],
+  "A. Handles Folded": [],
+  "PX2 Load Folded": [],
+  "PX2 Load Down": [],
+  "PX2 Preload Folded": [],
+  "PX2 Preload Down": []
+ },
+ "warning_on_opening": "PX2 Preload shows A. Slider-1 on opening, gone at the first rebuild, nothing moves: older than this task (DRYFIRE-PARTS-CAD, HOLDER-CAD, HOLDER-PINHOLE change logs)",
+ "mates_A_Handles": {
+  "count": 145,
+  "in_error": [],
+  "suppressed": [
+   "Coincident13 (BoltSpring, older)"
+  ]
+ },
+ "components_in": [
+  "4x16 Dowel-1",
+  "6x20 Dowel M4 Tapped-1",
+  "HandleBoneLeft-1",
+  "HandleBoneRight-1",
+  "HandleBowPiece-1",
+  "HandleCheekLeft-1",
+  "HandleCheekRight-1",
+  "HandleKey-1",
+  "HandleLever-1",
+  "HandleLinkLong-1",
+  "HandleLinkLong-2",
+  "HandleLinkShort-1",
+  "HandlePinLong-1",
+  "HandlePinLong-2",
+  "HandlePinShort-1",
+  "HandlePinShort-2",
+  "HandleSpacer-1",
+  "HandleSpacer-2",
+  "HandleSpacer-3",
+  "HandleSpring-1",
+  "HandleSpring-2",
+  "HandleWoodLeft-1",
+  "HandleWoodMiddle-1",
+  "HandleWoodRight-1",
+  "M3x3 SetScrew-1",
+  "M3x3 SetScrew-2",
+  "M3x3 SetScrew-3",
+  "M3x3 SetScrew-4",
+  "M3x5 SetScrew-1",
+  "M3x5 SetScrew-2",
+  "M4x6 FlangeButton-1",
+  "M5x20 LowHead-1",
+  "M5x20 LowHead-2",
+  "M5x20 LowHead-3",
+  "M6x16-4",
+  "M6x16-5",
+  "M6x16-6"
+ ],
+ "components_out": [
+  "HandleSwivel-1",
+  "TopHandle-1",
+  "M6x16-1 with its pattern",
+  "M4x30-6"
+ ],
+ "mate_out_PX2": "Concentric21 (suppressed, to an M4x30 already gone)",
+ "mass": {
+  "A. Handles before": {
+   "mass_g": 551.6592,
+   "com_mm": [
+    19.6656,
+    -1.36,
+    -28.1961
+   ]
+  },
+  "A. Handles Down": {
+   "mass_g": 733.5212,
+   "com_mm": [
+    22.7306,
+    -0.7736,
+    -33.2419
+   ]
+  },
+  "A. Handles Folded": {
+   "mass_g": 733.5212,
+   "com_mm": [
+    62.2772,
+    -0.7736,
+    -13.2679
+   ]
+  },
+  "PX2 Preload before": {
+   "mass_g": 1875.128,
+   "com_mm": [
+    -217.5277,
+    0.4014,
+    10.9691
+   ]
+  },
+  "PX2 Load Folded": {
+   "mass_g": 2073.125,
+   "com_mm": [
+    -235.6091,
+    0.2712,
+    14.9525
+   ]
+  },
+  "PX2 Load Down": {
+   "mass_g": 2073.125,
+   "com_mm": [
+    -221.6165,
+    0.2712,
+    7.8852
+   ]
+  },
+  "PX2 Preload Folded": {
+   "mass_g": 2056.9901,
+   "com_mm": [
+    -237.4082,
+    0.2726,
+    14.8624
+   ]
+  },
+  "PX2 Preload Down": {
+   "mass_g": 2056.9901,
+   "com_mm": [
+    -223.3058,
+    0.2726,
+    7.7398
+   ]
+  },
+  "note": "the hidden master HandleStock (43.2 g) is counted in all of them"
+ },
+ "known_fault": "at its solved place the key overlaps HandleMiddle's tongue by 1.20 mm3: the bow body's rear face is at 23.22 degrees, the hinge was solved on 23.0. The CAD shows the key 0.75 mm less far in"
+}

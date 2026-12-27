@@ -1,9 +1,5 @@
 {
  "overlap": {
-  "6x20 Dowel M4 Tapped-1 / HandleLever-1": [
-   0.04,
-   "6.0, key gap 0.5"
-  ],
   "HandleBoneRight-1 / M5x20 LowHead-1": [
    38.042,
    "118.8, key gap 0.5"
@@ -40,85 +36,77 @@
    39.458,
    "23.3, key gap 5.9"
   ],
+  "6x20 Dowel M4 Tapped-1 / HandleLever-1": [
+   0.036,
+   "6.0, key gap 1.2"
+  ],
   "6x20 Dowel M4 Tapped-1 / M4x6 FlangeButton-1": [
    24.05,
-   "6.0, key gap 0.5"
+   "6.0, key gap 1.2"
   ],
   "HandleBoneLeft-1 / HandleWoodLeft-1": [
    0.176,
-   "6.0, key gap 0.5"
+   "6.0, key gap 1.2"
   ],
   "HandleBoneLeft-1 / A. Handles-1/HandleMiddle-1": [
    0.041,
-   "6.0, key gap 0.5"
+   "6.0, key gap 1.2"
   ],
   "HandleBoneRight-1 / HandleWoodRight-1": [
    0.157,
-   "6.0, key gap 0.5"
+   "6.0, key gap 1.2"
   ],
   "HandleBoneRight-1 / A. Handles-1/HandleMiddle-1": [
    0.041,
-   "6.0, key gap 0.5"
+   "6.0, key gap 1.2"
   ],
   "HandleCheekLeft-1 / A. Handles-1/HandleLeft-1": [
-   0.876,
-   "6.0, key gap 0.5"
-  ],
-  "HandleCheekLeft-1 / A. Handles-1/HandleStock-1": [
-   0.876,
-   "6.0, key gap 0.5"
+   0.877,
+   "6.0, key gap 1.2"
   ],
   "HandleCheekRight-1 / A. Handles-1/HandleRight-1": [
-   0.868,
-   "6.0, key gap 0.5"
-  ],
-  "HandleKey-1 / A. Handles-1/HandleMiddle-1": [
-   1.197,
-   "6.0, key gap 0.5"
+   0.869,
+   "6.0, key gap 1.2"
   ],
   "HandleLinkLong-1 / M3x3 SetScrew-3": [
    5.648,
-   "6.0, key gap 0.5"
+   "6.0, key gap 1.2"
   ],
   "HandleLinkLong-1 / M3x5 SetScrew-1": [
-   9.878,
-   "6.0, key gap 0.5"
+   9.877,
+   "6.0, key gap 1.2"
   ],
   "HandleLinkLong-2 / M3x3 SetScrew-4": [
    5.648,
-   "6.0, key gap 0.5"
+   "6.0, key gap 1.2"
   ],
   "HandleLinkLong-2 / M3x5 SetScrew-2": [
-   9.878,
-   "6.0, key gap 0.5"
+   9.877,
+   "6.0, key gap 1.2"
   ],
   "HandleLinkShort-1 / M3x3 SetScrew-1": [
    5.648,
-   "6.0, key gap 0.5"
+   "6.0, key gap 1.2"
   ],
   "HandleLinkShort-1 / M3x3 SetScrew-2": [
    5.648,
-   "6.0, key gap 0.5"
+   "6.0, key gap 1.2"
   ],
   "HandleSpring-2 / HandleWoodMiddle-1": [
    0.46,
-   "6.0, key gap 0.5"
+   "6.0, key gap 1.2"
   ],
   "M6x16-4 / A. Handles-1/HandleLeft-1": [
    56.873,
-   "6.0, key gap 0.5"
-  ],
-  "M6x16-4 / A. Handles-1/HandleStock-1": [
-   56.873,
-   "6.0, key gap 0.5"
+   "6.0, key gap 1.2"
   ],
   "M6x16-5 / A. Handles-1/HandleMiddle-1": [
    56.946,
-   "6.0, key gap 0.5"
+   "6.0, key gap 1.2"
   ],
   "M6x16-6 / A. Handles-1/HandleRight-1": [
    56.886,
-   "6.0, key gap 0.5"
+   "6.0, key gap 1.2"
   ]
  },
  "gap": {
@@ -132,8 +120,8 @@
     "58.0, key gap 5.9"
    ],
    "down": [
-    0.399,
-    "6.0, key gap 0.5"
+    0.397,
+    "6.0, key gap 1.2"
    ]
   },
   "4x16 Dowel-1 / HandleBoneRight-1": {
@@ -147,7 +135,7 @@
    ],
    "down": [
     0.7,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "4x16 Dowel-1 / HandleKey-1": {
@@ -161,7 +149,7 @@
    ],
    "down": [
     0.05,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "4x16 Dowel-1 / HandleLever-1": {
@@ -175,7 +163,7 @@
    ],
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "4x16 Dowel-1 / HandleWoodLeft-1": {
@@ -184,8 +172,8 @@
     "118.8, key gap 0.5"
    ],
    "down": [
-    2.748,
-    "6.0, key gap 0.5"
+    2.746,
+    "6.0, key gap 1.2"
    ]
   },
   "4x16 Dowel-1 / HandleWoodMiddle-1": {
@@ -198,8 +186,8 @@
     "23.3, key gap 5.9"
    ],
    "down": [
-    2.174,
-    "6.0, key gap 0.5"
+    1.958,
+    "6.0, key gap 1.2"
    ]
   },
   "4x16 Dowel-1 / M4x6 FlangeButton-1": {
@@ -212,8 +200,8 @@
     "40.7, key gap 5.9"
    ],
    "down": [
-    1.754,
-    "6.0, key gap 0.5"
+    1.753,
+    "6.0, key gap 1.2"
    ]
   },
   "6x20 Dowel M4 Tapped-1 / HandleBoneLeft-1": {
@@ -227,7 +215,7 @@
    ],
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "6x20 Dowel M4 Tapped-1 / HandleBoneRight-1": {
@@ -241,7 +229,7 @@
    ],
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "6x20 Dowel M4 Tapped-1 / HandleKey-1": {
@@ -254,8 +242,8 @@
     "118.7, key gap 5.9"
    ],
    "down": [
-    1.561,
-    "6.0, key gap 0.5"
+    1.351,
+    "6.0, key gap 1.2"
    ]
   },
   "6x20 Dowel M4 Tapped-1 / HandleSpring-1": {
@@ -269,7 +257,7 @@
    ],
    "down": [
     2.986,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "6x20 Dowel M4 Tapped-1 / HandleSpring-2": {
@@ -282,8 +270,8 @@
     "23.3, key gap 5.9"
    ],
    "down": [
-    2.888,
-    "6.0, key gap 0.5"
+    2.889,
+    "6.0, key gap 1.2"
    ]
   },
   "6x20 Dowel M4 Tapped-1 / HandleWoodMiddle-1": {
@@ -297,7 +285,7 @@
    ],
    "down": [
     0.198,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "6x20 Dowel M4 Tapped-1 / HandleWoodRight-1": {
@@ -311,7 +299,7 @@
    ],
    "down": [
     1.7,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / HandleLinkLong-1": {
@@ -325,7 +313,7 @@
    ],
    "down": [
     0.2,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / HandleLinkShort-1": {
@@ -339,7 +327,7 @@
    ],
    "down": [
     0.2,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / HandlePinLong-2": {
@@ -353,7 +341,7 @@
    ],
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / HandlePinShort-2": {
@@ -367,7 +355,7 @@
    ],
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / HandleSpacer-1": {
@@ -381,7 +369,7 @@
    ],
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / HandleSpacer-2": {
@@ -395,7 +383,7 @@
    ],
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / HandleSpacer-3": {
@@ -409,7 +397,7 @@
    ],
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / M3x3 SetScrew-2": {
@@ -423,7 +411,7 @@
    ],
    "down": [
     2.7,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / M3x5 SetScrew-1": {
@@ -437,7 +425,7 @@
    ],
    "down": [
     1.2,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / M4x6 FlangeButton-1": {
@@ -451,7 +439,7 @@
    ],
    "down": [
     0.998,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / M5x20 LowHead-1": {
@@ -465,7 +453,7 @@
    ],
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / M5x20 LowHead-2": {
@@ -479,7 +467,7 @@
    ],
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / M5x20 LowHead-3": {
@@ -493,7 +481,7 @@
    ],
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / HandleLinkLong-2": {
@@ -507,7 +495,7 @@
    ],
    "down": [
     0.2,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / HandleLinkShort-1": {
@@ -521,7 +509,7 @@
    ],
    "down": [
     0.2,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / HandlePinLong-2": {
@@ -535,7 +523,7 @@
    ],
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / HandlePinShort-2": {
@@ -549,7 +537,7 @@
    ],
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / HandleSpacer-1": {
@@ -563,7 +551,7 @@
    ],
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / HandleSpacer-2": {
@@ -577,7 +565,7 @@
    ],
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / HandleSpacer-3": {
@@ -591,7 +579,7 @@
    ],
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / M3x3 SetScrew-2": {
@@ -605,7 +593,7 @@
    ],
    "down": [
     2.7,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / M3x5 SetScrew-2": {
@@ -619,7 +607,7 @@
    ],
    "down": [
     1.2,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / HandleLinkLong-1": {
@@ -633,7 +621,7 @@
    ],
    "down": [
     0.2,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / HandleLinkLong-2": {
@@ -647,7 +635,7 @@
    ],
    "down": [
     0.2,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / M3x3 SetScrew-1": {
@@ -661,7 +649,7 @@
    ],
    "down": [
     0.329,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / M3x3 SetScrew-3": {
@@ -675,7 +663,7 @@
    ],
    "down": [
     1.2,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / M3x3 SetScrew-4": {
@@ -689,7 +677,7 @@
    ],
    "down": [
     1.2,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleKey-1 / HandleLinkLong-1": {
@@ -702,8 +690,8 @@
     "32.0, key gap 5.9"
    ],
    "down": [
-    0.463,
-    "6.0, key gap 0.5"
+    0.504,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleKey-1 / HandleLinkLong-2": {
@@ -716,8 +704,8 @@
     "32.0, key gap 5.9"
    ],
    "down": [
-    0.463,
-    "6.0, key gap 0.5"
+    0.504,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleLever-1 / M4x6 FlangeButton-1": {
@@ -731,7 +719,7 @@
    ],
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleLinkLong-1 / HandlePinShort-1": {
@@ -745,7 +733,7 @@
    ],
    "down": [
     0.4,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleLinkLong-1 / HandlePinShort-2": {
@@ -759,7 +747,7 @@
    ],
    "down": [
     0.485,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleLinkLong-2 / HandlePinShort-1": {
@@ -773,7 +761,7 @@
    ],
    "down": [
     0.4,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleLinkLong-2 / HandlePinShort-2": {
@@ -787,7 +775,7 @@
    ],
    "down": [
     0.485,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleSpacer-1 / HandleWoodLeft-1": {
@@ -801,7 +789,7 @@
    ],
    "down": [
     2.528,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleSpacer-1 / HandleWoodMiddle-1": {
@@ -815,7 +803,7 @@
    ],
    "down": [
     0.146,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleSpacer-1 / HandleWoodRight-1": {
@@ -829,7 +817,7 @@
    ],
    "down": [
     2.528,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleSpacer-2 / HandleWoodLeft-1": {
@@ -843,7 +831,7 @@
    ],
    "down": [
     2.185,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleSpacer-2 / HandleWoodMiddle-1": {
@@ -857,7 +845,7 @@
    ],
    "down": [
     0.146,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleSpacer-2 / HandleWoodRight-1": {
@@ -871,7 +859,7 @@
    ],
    "down": [
     2.185,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleSpacer-3 / HandleWoodLeft-1": {
@@ -885,7 +873,7 @@
    ],
    "down": [
     2.74,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleSpacer-3 / HandleWoodMiddle-1": {
@@ -899,7 +887,7 @@
    ],
    "down": [
     0.146,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleSpacer-3 / HandleWoodRight-1": {
@@ -913,7 +901,7 @@
    ],
    "down": [
     2.74,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleWoodLeft-1 / M4x6 FlangeButton-1": {
@@ -927,7 +915,7 @@
    ],
    "down": [
     2.45,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleWoodLeft-1 / M5x20 LowHead-1": {
@@ -940,8 +928,8 @@
     "23.3, key gap 5.9"
    ],
    "down": [
-    2.3,
-    "6.0, key gap 0.5"
+    2.299,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleWoodLeft-1 / M5x20 LowHead-2": {
@@ -955,7 +943,7 @@
    ],
    "down": [
     1.626,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleWoodLeft-1 / M5x20 LowHead-3": {
@@ -969,7 +957,7 @@
    ],
    "down": [
     2.627,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleWoodMiddle-1 / M4x6 FlangeButton-1": {
@@ -982,8 +970,8 @@
     "23.3, key gap 5.9"
    ],
    "down": [
-    2.637,
-    "6.0, key gap 0.5"
+    2.638,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleWoodMiddle-1 / M5x20 LowHead-1": {
@@ -997,7 +985,7 @@
    ],
    "down": [
     2.646,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleWoodMiddle-1 / M5x20 LowHead-2": {
@@ -1011,7 +999,7 @@
    ],
    "down": [
     2.646,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleWoodMiddle-1 / M5x20 LowHead-3": {
@@ -1025,7 +1013,7 @@
    ],
    "down": [
     2.646,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / HandleBowPiece-1": {
@@ -1035,7 +1023,7 @@
    ],
    "down": [
     0.2,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / HandleKey-1": {
@@ -1045,7 +1033,7 @@
    ],
    "down": [
     0.05,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / HandleLever-1": {
@@ -1055,7 +1043,7 @@
    ],
    "down": [
     0.3,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / HandleBowPiece-1": {
@@ -1065,7 +1053,7 @@
    ],
    "down": [
     0.2,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / HandleKey-1": {
@@ -1075,7 +1063,7 @@
    ],
    "down": [
     0.05,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / HandleLinkShort-1": {
@@ -1085,7 +1073,7 @@
    ],
    "down": [
     0.2,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / HandlePinShort-1": {
@@ -1106,8 +1094,8 @@
     "23.3, key gap 5.9"
    ],
    "down": [
-    0.266,
-    "6.0, key gap 0.5"
+    0.269,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleKey-1 / HandleWoodRight-1": {
@@ -1123,7 +1111,7 @@
    ],
    "down": [
     0.948,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleLinkShort-1 / HandlePinLong-1": {
@@ -1139,7 +1127,7 @@
    ],
    "down": [
     0.45,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / A. Handles-1/HandleMiddle-1": {
@@ -1155,7 +1143,7 @@
    ],
    "down": [
     0.415,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / A. Handles-1/HandleMiddle-1": {
@@ -1168,528 +1156,501 @@
    "between": [
     0.0,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    0.0,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / HandleCheekLeft-1": {
-   "down": [
-    0.633,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     0.756,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    0.633,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / HandleSpring-1": {
    "down": [
     1.7,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / HandleSpring-2": {
    "down": [
     1.7,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / HandleWoodMiddle-1": {
    "down": [
     0.05,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / A. Slider-1/SliderBody_OutPlateV2-1": {
-   "down": [
-    1.524,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     1.603,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    1.524,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / A. Slider-1/SliderBody_MidPlateV2-1": {
-   "down": [
-    0.708,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     0.843,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    0.708,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneLeft-1 / A. Handles-1/HandleLeft-1": {
-   "down": [
-    0.633,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     0.756,
     "6.1, key gap 5.9"
-   ]
-  },
-  "HandleBoneLeft-1 / A. Handles-1/HandleStock-1": {
+   ],
    "down": [
     0.633,
-    "6.0, key gap 0.5"
-   ],
-   "between": [
-    0.756,
-    "6.1, key gap 5.9"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / HandleCheekRight-1": {
-   "down": [
-    0.633,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     0.756,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    0.633,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / HandleSpring-1": {
    "down": [
     1.7,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / HandleSpring-2": {
    "down": [
     1.7,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / HandleWoodMiddle-1": {
    "down": [
     0.05,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / A. Slider-1/MirrorSliderBody_MidPlateV2-2": {
-   "down": [
-    0.708,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     0.843,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    0.708,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / A. Slider-1/MirrorSliderBody_OutPlateV2-2": {
-   "down": [
-    0.571,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     0.631,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    0.571,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBoneRight-1 / A. Handles-1/HandleRight-1": {
-   "down": [
-    0.633,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     0.756,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    0.633,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / HandleCheekLeft-1": {
    "down": [
     0.024,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / HandleCheekRight-1": {
    "down": [
     0.024,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / M6x16-4": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / M6x16-5": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / M6x16-6": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / A. Slider-1/SliderBody_MidPlate2-2": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / A. Slider-1/SliderBody_MidPlate2-1": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / A. Riser-1/RiserRight-1": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / A. Riser-1/RiserLeft-1": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / A. Handles-1/HandleRight-1": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / A. Handles-1/HandleMiddle-1": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleBowPiece-1 / A. Handles-1/HandleLeft-1": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
-   ]
-  },
-  "HandleBowPiece-1 / A. Handles-1/HandleStock-1": {
-   "down": [
-    0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleCheekLeft-1 / HandleWoodLeft-1": {
-   "down": [
-    0.587,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     0.686,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    0.587,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleCheekLeft-1 / M6x16-4": {
    "down": [
     2.05,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleCheekLeft-1 / A. Riser-1/RiserLeft-1": {
    "down": [
     2.165,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleCheekRight-1 / HandleWoodRight-1": {
-   "down": [
-    0.587,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     0.686,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    0.587,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleCheekRight-1 / M6x16-6": {
    "down": [
     2.05,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleCheekRight-1 / A. Riser-1/RiserRight-1": {
    "down": [
     2.128,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
-  "HandleKey-1 / HandleSpring-1": {
-   "down": [
-    0.028,
-    "6.0, key gap 0.5"
-   ]
-  },
+  "HandleKey-1 / HandleSpring-1": {},
   "HandleKey-1 / HandleSpring-2": {
    "down": [
-    1.878,
-    "6.0, key gap 0.5"
+    1.128,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleKey-1 / A. Slider-1/SliderBody_MidPlate2-2": {
-   "down": [
-    0.45,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     0.45,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    0.45,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleKey-1 / A. Slider-1/SliderBody_MidPlate2-1": {
-   "down": [
-    0.55,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     0.55,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    0.55,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleLinkLong-1 / HandlePinLong-1": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleLinkLong-1 / HandlePinLong-2": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleLinkLong-1 / A. Slider-1/SliderBody_MidPlate2-1": {
-   "down": [
-    0.858,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     0.879,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    0.858,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleLinkLong-2 / HandlePinLong-1": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleLinkLong-2 / HandlePinLong-2": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleLinkLong-2 / A. Slider-1/SliderBody_MidPlate2-2": {
-   "down": [
-    0.858,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     0.879,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    0.858,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleLinkShort-1 / HandlePinShort-1": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleLinkShort-1 / HandlePinShort-2": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandlePinLong-1 / M3x3 SetScrew-3": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandlePinLong-1 / M3x3 SetScrew-4": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandlePinLong-2 / M3x5 SetScrew-1": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandlePinLong-2 / M3x5 SetScrew-2": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandlePinShort-1 / M3x3 SetScrew-1": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandlePinShort-2 / M3x3 SetScrew-2": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleSpacer-1 / M5x20 LowHead-1": {
    "down": [
     0.1,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleSpacer-2 / M5x20 LowHead-2": {
    "down": [
     0.1,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleSpacer-3 / M5x20 LowHead-3": {
    "down": [
     0.1,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleSpring-1 / HandleWoodMiddle-1": {
    "down": [
     0.0,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleWoodLeft-1 / HandleWoodMiddle-1": {
    "down": [
     2.05,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleWoodLeft-1 / A. Slider-1/SliderBody_MidPlate2-1": {
-   "down": [
-    0.45,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     0.45,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    0.45,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleWoodLeft-1 / A. Handles-1/HandleLeft-1": {
-   "down": [
-    0.574,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     0.665,
     "6.1, key gap 5.9"
-   ]
-  },
-  "HandleWoodLeft-1 / A. Handles-1/HandleStock-1": {
+   ],
    "down": [
     0.574,
-    "6.0, key gap 0.5"
-   ],
-   "between": [
-    0.665,
-    "6.1, key gap 5.9"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleWoodMiddle-1 / HandleWoodRight-1": {
    "down": [
     2.05,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "HandleWoodMiddle-1 / A. Slider-1/MirrorSliderBody_MidPlateV2-2": {
-   "down": [
-    1.536,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     1.591,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    1.536,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleWoodMiddle-1 / A. Slider-1/SliderBody_MidPlateV2-1": {
-   "down": [
-    1.621,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     1.674,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    1.621,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleWoodRight-1 / A. Slider-1/SliderBody_MidPlate2-2": {
-   "down": [
-    0.55,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     0.55,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    0.55,
+    "6.0, key gap 1.2"
    ]
   },
   "HandleWoodRight-1 / A. Handles-1/HandleRight-1": {
-   "down": [
-    0.573,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     0.665,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    0.573,
+    "6.0, key gap 1.2"
    ]
   },
   "M3x5 SetScrew-1 / A. Slider-1/SliderBody_MidPlate2-1": {
-   "down": [
-    1.036,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     1.048,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    1.036,
+    "6.0, key gap 1.2"
    ]
   },
   "M3x5 SetScrew-2 / A. Slider-1/SliderBody_MidPlate2-2": {
-   "down": [
-    1.087,
-    "6.0, key gap 0.5"
-   ],
    "between": [
     1.098,
     "6.1, key gap 5.9"
+   ],
+   "down": [
+    1.087,
+    "6.0, key gap 1.2"
    ]
   },
   "M6x16-4 / A. Slider-1/SliderBody_MidPlate2-1": {
    "down": [
     1.45,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "M6x16-5 / A. Riser-1/RiserRight-1": {
    "down": [
     2.3,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "M6x16-5 / A. Riser-1/RiserLeft-1": {
    "down": [
     2.3,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "M6x16-6 / A. Slider-1/SliderBody_MidPlate2-2": {
    "down": [
     1.55,
-    "6.0, key gap 0.5"
+    "6.0, key gap 1.2"
    ]
   },
   "6x20 Dowel M4 Tapped-1 / HandleLever-1": {
@@ -1699,5 +1660,60 @@
    ]
   }
  },
- "taken_as_hull": []
+ "taken_as_hull": [],
+ "known_fault_key_at_its_solved_place_overlaps_the_tongue_mm3": 1.197,
+ "arm_way_deg": [
+  0,
+  132.7
+ ],
+ "arm_to_folded_handle_mm": [
+  36.47,
+  "HandleBoneRight-1",
+  "A. Arm-1/PlateArm_ M-1",
+  132.7
+ ],
+ "arm_to_bow_body_cheeks_mm": [
+  10.94,
+  "HandleCheekLeft-1",
+  "A. Arm-1/PlateArm-1",
+  132.7
+ ],
+ "exact_solids_in_SolidWorks_mm3": {
+  "note": "pairs whose triangles show a sliver, checked on the real solids of his saved A. Handles, Down (2026-12-27)",
+  "HandleBowPiece / HandlePinShort-1": 0,
+  "HandleBowPiece / HandlePinLong-1": 0,
+  "HandleBoneLeft / HandleWoodLeft": 0,
+  "HandleBoneRight / HandleWoodRight": 0,
+  "6x20 Dowel M4 Tapped / HandleLever": 0,
+  "HandleCheekLeft / HandleLeft": 0,
+  "HandleCheekRight / HandleRight": 0,
+  "HandleSpring-2 / HandleWoodMiddle": 0.459
+ },
+ "middle_arm_to_folded_handle_or_bow_piece_or_cheeks_mm": [
+  33.36,
+  "HandleCheekLeft-1",
+  "A. Arm-1/PlateMidarmV2-2",
+  132.7
+ ],
+ "whole_arm_with_its_pins_to_the_same_mm": [
+  10.94,
+  "HandleCheekLeft-1",
+  "A. Arm-1/PlateArm-1",
+  132.7
+ ],
+ "handle_DOWN_arm_reaches_it": {
+  "note": "cocking is done with the handle folded; down, the arm must stay near its rest",
+  "arm_first_touch": [
+   0.0,
+   "HandleBoneLeft-1",
+   "A. Arm-1/PlateArm-1",
+   96.0
+  ],
+  "middle_arm_first_touch": [
+   0.0,
+   "HandleBoneRight-1",
+   "A. Arm-1/PlateMidarmV2_M-1",
+   111.0
+  ]
+ }
 }
