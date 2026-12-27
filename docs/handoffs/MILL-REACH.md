@@ -1,33 +1,36 @@
-# MILL-REACH: a 4 mm cutter with short flutes is fine to 30 mm out of the collet with light side cuts, slow at 35, and can make the bow piece's slot
+# MILL-REACH: his own 4 mm cutters are fine to 31 mm out of the collet with light side cuts, and nearly useless beyond
 
-## Result (session 2, 2026-12-27, rework of long flutes)
+## Result (session 3, 2026-12-27, every depth over its whole row)
 Status: ready.
-- **Depth table** in `docs/handles/fold/mill/reach/REACH.md` (data `reach.json`, `guide.json`). 4 mm with **short flutes (about 11 mm)**, 7075, 0.2 wide, 2000 mm/min: plan 6 deep at 20 to 25 mm out, 4 deep at 30, 0.7 at 35, finishing only from 40. Full width only to 15 mm out (0.7), 0.1 at 20 to 25. All `simulated`.
-- **Long flutes (over 12) have their own table now**, each depth under 800 MPa. With 26 mm flutes: 4 deep at 20 out, 1 at 25, 0.5 at 30. The old rule "5 mm less reach" gave up to 964 MPa and is gone. Finishing height is limited too (1.5 high at 30 out).
-- **Not measured: his mill's stiffness (1500 N/mm, 600 to 4000 `assumed`).** With every unknown bad at once the depths fall to 0.1 to 1 mm from 20 mm out on. So the table is a plan, and the test cut decides.
-- **Bow piece's slot (as drawn 12-27 17:54: from the rear, 8.4 wide, 30.2 deep): yes with a 4 mm**, 32 out, about 5 min of cutting (80 if unlucky), walls within about 0.05; the link has 0.2 free each side. Needs flutes of 8 to 12, 31 mm of slim neck or a plain 4 mm shank, and an R1 corner. From below (13.9 deep) is calmer: 3 min, 8 if unlucky, 0.02 to 0.03, one more set-up. Keep the drawing; from below is the way back if the test cut sings.
-- **Test cut:** push test with 10 N, side steps 0.5 to 11 deep, full width, one finishing pass, at 20 and 30 out. Predictions are for short flutes; a table gives the greatest depth for longer ones.
-- `TOOLS.md` (asked by the coordinator during the task): what to buy, what not. Nothing ordered.
-- Nothing in the CAD, limits or checks was touched. **Auditor, look first at:** "Long flutes" and the test cut in `REACH.md`.
+- **`docs/handles/fold/mill/reach/REACH.md` (data `range.json`): each depth now holds over the whole range of stick-outs in its row**, under 800 MPa, 0.5 mm apart, with the cutter's frequency 10 % lower to 10 % higher. All `simulated`, normal inputs.
+- **His 4 mm (12 mm flutes, plain shank), 7075, 0.2 wide, 2000 mm/min:** 6 deep from 15 to 25 out, 4 deep to 31, 0.3 to 36, then don't use. The short-flute depths to 31 were right; 35, 40 and full width at 25 were not.
+- **Long flutes:** 17 to 20 mm: 4 deep to 20 out, 1 to 25, then don't use. 21 to 26 mm: 4 deep to 20 out, then don't use. The auditor's peak is confirmed (1598 MPa at 28.5 out in his run).
+- **Test cut:** no 30 out test for flutes over 16. For his cutters at most 11 deep at 20 out and 8 at 30.
+- **Bow piece's slot, from the rear (30.2 deep):** still yes in about 5 min, but set to 31 out (30.7 to 31.5), flutes 8 to 12. Unlucky: hours. From below (13.9 deep): 3 min, 18 if unlucky.
+- **Not measured: his mill's stiffness (1500 N/mm, 600 to 4000 `assumed`).** With every unknown bad at once, 0.1 to 0.5 deep holds beyond 15 out, and a howling planned cut can reach the breaking stress (2560 MPa). So the test cut decides.
+- **Auditor, look first at:** `range_table.py` (`worst`, `PLAN`) and the two depth tables in `REACH.md`.
 
 ## Numbers
-| Quantity | Value | Limit / target | Margin or u | Label | Source file |
-|---|---|---|---|---|---|
-| Side cut 0.2 wide, 20 out, 7075, short flutes | plan 6 deep, limit 11; unlucky 0.3 quiet, 1 noisy | wall 0.15, 800 MPa | 561 MPa at 6, u 0.70 | simulated | guide.json |
-| Same, 30 out | plan 4, limit 8 quiet, 11 noisy; unlucky 0.1 to 0.3 | same | 415 MPa at 4, u 0.52 | simulated | guide.json |
-| Same, 35 / 40 out | 0.7 / 0.5 | same | 249 / 642 MPa, u 0.31 / 0.80 | simulated | guide.json |
-| Flutes 26, side 0.2 wide, 20 / 25 / 30 out, 7075 | plan 4 / 1 / 0.5 | 800 MPa | 651 / 738 / 660 MPa, u 0.81 / 0.92 / 0.83 | simulated | guide.json |
-| Flutes 16 and 20, same, 20 to 30 out | plan 4 | 800 MPa | at most 594 and 742 MPa, u 0.74 and 0.93 | simulated | guide.json |
-| Flutes 26, 0.1 wide, 20 / 25 / 30 out, 7075 | 8 / 4 / 1.5 high | 800 MPa | 684 / 706 / 602 MPa, u 0.86 / 0.88 / 0.75 | simulated | guide.json |
-| Test cut, flutes 26, 6061, 20 / 30 out | at most 8 / 1 deep | 800 MPa | 728 / 655 MPa, u 0.91 / 0.82 | simulated | slot.json |
-| Full width, 15 / 20 / 30 out | 1.5 / 0.1 / none quiet | same | - | simulated | guide.json |
-| Finishing 0.1, 11 high, first pass leaves | 0.032 at 20 out, 0.052 at 30 | 0.05 | - | simulated | reach.json |
-| 4 mm ball, last pass on a slope, 20 / 30 out | 0.010 / 0.018; unlucky 0.034 / 0.052 | 0.05 | - | simulated, hand sum, no chatter | reach.json |
-| 10 N at the tip moves it, 20 / 30 out | 0.013 / 0.025 mm | - | - | simulated | slot.json |
-| Slot from the rear, 30.2 deep | 4.0 + 0.8 min; unlucky 75 + 6 | - | 634 MPa, u 0.79 | simulated; 60 % of the feed assumed | slot.json |
-| Slot from below, 13.9 deep | 2.6 + 0.6 min; unlucky 7.1 + 0.6 | - | 741 MPa, u 0.93 of 800 at 0.4 wide | simulated; same | slot.json |
-| Slot's 5 mm arms bend, rear / below | under 0.03 / 0.002 mm | 0.2 free per side | - | simulated, cantilever, too soft on purpose | slot.json |
-| Carbide working stress | 800 MPa | breaks at about 2500 | 3 | assumed | reach.py |
+Limit 800 MPa (`assumed` working stress; breaks at about 2500). All 7075 unless said, highest over the row.
+| Quantity | Value | Highest stress, u | Label | Source file |
+|---|---|---|---|---|
+| Flutes 8 to 12, side 0.2 wide, out 10-15 / 15-20 / 20-25 / 25-31 / 31-36 | 11 / 6 / 6 / 4 / 0.3 deep | 662 / 649 / 659 / 557 / 499; u 0.83 at most | simulated | range.json |
+| Slim neck, same rows | 11 / 6 / 6 / 4 / 0.5 | 566 / 595 / 603 / 754 / 679; u 0.94 | simulated | range.json |
+| Flutes 13 to 16, to 31 out | 4 deep from 15 out | 732; u 0.92 | simulated | range.json |
+| Flutes 17 to 20, 15-20 / 20-25 out | 4 / 1 | 706 / 748; u 0.94 | simulated | range.json |
+| Flutes 21 to 26, 15-20 out | 4 | 706; u 0.88 | simulated | range.json |
+| Finishing 0.1 wide, flutes 8 to 12, to 31 out | flute length | 661; u 0.83 | simulated | range.json |
+| Finishing 0.1, 11 high, first pass leaves, 15-20 / 25-31 out | 0.031 / 0.052 mm (goal 0.05) | - | simulated | range.json |
+| Full width, 10-15 / 15-20 / beyond 20 out | 0.7 / 0.1 / no | 398 / 75 | simulated | range.json |
+| Test cut 6061, flutes 12, 20 / 30 out within 1 mm | 11 / 8 deep | 536 / 562 | simulated | slot.json |
+| Test cut 6061, flutes 17 to 26, 20 out within 1 mm | 8 deep | 776; u 0.97 | simulated | slot.json |
+| Slot from the rear, slim neck, 30.7 to 31.5 out | 4.0 + 0.6 min; unlucky 302 | 705; u 0.88 | simulated; 60 % of the feed assumed | slot.json |
+| Same, plain shank, flutes 12 | 4.0 + 0.5 min; unlucky 151 | 744; u 0.93 | same | slot.json |
+| Slot from below, 15 to 17 out | 2.6 + 0.5 min; unlucky 18 | 742; u 0.93 | same | slot.json |
+| Slot's 5 mm arms bend, rear / below | under 0.03 / 0.002 mm (0.2 free) | - | simulated, cantilever, too soft on purpose | slot.json |
+| 10 N at the tip moves it, flutes 12, 20 / 30 out | 0.013 / 0.023 mm | - | simulated | slot.json |
+
+What the frequency check cannot show: the stiffness and damping themselves being off; that is the "unlucky" column.
 
 ## Decisions
 - 12-27 Decided: three input sets (normal, kind, unlucky) instead of one number; alternative one set with a margin; the machine's stiffness is unknown by a factor of 6, so one number would be false precision.
@@ -38,13 +41,14 @@ Status: ready.
 - 12-27 Decided: the core of small cutters (0.55 D) and the collet's tilt stay `assumed`; no source found.
 - 12-27 Decided: finishing feed 2000 mm/min instead of 1000; at 1000 a long cutter sings.
 - 12-27 Decided: two helpers more than the rule's one, because the coordinator allowed it: one web search, one independent check of the sums, one shop search. Every force and stiffness input was checked again here; what wasn't is marked (s) or (h) in `REACH.md`.
-
-- 12-27 (rework) Decided: long flutes get a table by flute length (16, 20, 26 calculated), read from the model, instead of a rule of thumb. The earlier short-flute rows came out identical (0 of 240 changed in `guide.json`).
-- 12-27 (rework) Decided: 0.5 deep at 35 out with 26 mm flutes although the model allows 0.7; it allows only 0.5 at 30, and a longer cutter shouldn't be planned deeper.
+- 12-27 (round 3, coordinator 20:30) Decided: every depth holds over its row: stick-outs 0.5 mm apart, frequency 0.90 to 1.10 in five steps, all smaller depths too. The two trial depths that failed this (804 and 856 MPa) were lowered, not excused.
+- 12-27 (round 3) Decided: rows end at 31, not 30 or 35; why: the cliff is between 31 and 33 mm out, and the bow piece's slot needs 31.
+- 12-27 (round 3) Decided: "don't use" where less than 1 mm holds with long flutes, and beyond 36 out for all; why: useless depths invite going deeper.
+- 12-27 (round 3) Decided: his own cutters (12 mm flutes, plain shank, coordinator's message) are the main table; the others are "only if he buys". His row holds for 8 to 12 mm flutes.
+- 12-27 (round 3) Decided: the slot is recomputed the same way, though only the tables were named; its time and set-out are fact 3.
 
 ## Next steps
-None for this task. The test cut is Gabriel's.
+None for this task. The test cut is Gabriel's. The coordinator's card for his cutters (`scratch/ahead/MY-CUTTERS`, 0.5 deep at 35 out) should follow the new row: 0.3.
 
 ## Open for Gabriel
-Not blocking. One number sharpens the whole table: **when the 4 mm cutter went well at 0.7 deep, full width, how far did it stick out of the collet?** And how long are its flutes and the whole cutter?
-If it was 20 mm or more, the depths in the table can go up. Picture: `docs/cards/MILL-REACH_stickout.png`.
+Not blocking. One number sharpens the whole table: **when the 4 mm cutter went well at 0.7 deep, full width, how far did it stick out of the collet?** If it was over 20 mm, his mill is better than the normal case. Picture: `docs/cards/MILL-REACH_stickout.png`.

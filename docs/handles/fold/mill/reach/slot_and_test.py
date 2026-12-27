@@ -48,7 +48,7 @@ def walls(w, s, kind="tip"):
         f = [R.finish(T.rung(D, L, kind, s, ff), R.SETS[s], "7075", band, passes=2) for L in w["out"] for ff in (0.9, 1.0, 1.1)]
         if not any(q["sings"] for q in f):
             n, k = math.ceil(w["deep"] / band), arm(w)
-            return {"band": band, "left_after_pass": [max(q["left_after_pass"][i] for q in f) for i in (0, 1)], "second_sings": any(q["scatter"][1] >= R.SCATTER for q in f), "stress_MPa": R.r3(c["stress"]), "bands": n, "min": round(2 * n * 4 * (w["wall_len"] + 10) / 2000 / REAL, 1), "arm_N_per_mm_at_least": R.r3(k), "arm_gives_at_most": R.r3(PUSH_QUIET / k)}
+            return {"band": band, "left_after_pass": [max(q["left_after_pass"][i] for q in f) for i in (0, 1)], "second_sings": bool(any(q["scatter"][1] >= R.SCATTER for q in f)), "stress_MPa": R.r3(c["stress"]), "bands": n, "min": round(2 * n * 4 * (w["wall_len"] + 10) / 2000 / REAL, 1), "arm_N_per_mm_at_least": R.r3(k), "arm_gives_at_most": R.r3(PUSH_QUIET / k)}
     return None
 
 

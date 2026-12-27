@@ -1,115 +1,120 @@
 # How deep his small cutters can go in aluminium
 
-**Final, 12-27, 18:18; long flutes corrected at 20:20.** It replaces the provisional table of 16:56; what changed is below. Everything is `simulated` from sourced inputs, except what is marked `assumed`. Nothing here is measured on his mill. The least known input is how stiff it is.
+**Final, 12-27, 22:00: every depth now holds over its whole row, not only at one length.** Everything is `simulated` from sourced inputs, except what is marked `assumed`. Nothing here is measured on his mill. The least known input is how stiff it is.
 
-"Out" = how far the cutter stands out of the collet: the depth plus about 2 mm. 24 000 rpm, 3 flutes, climb cuts, 7075 unless said.
+"Out" = how far the cutter stands out of the collet: the depth plus about 1 to 2 mm. 24 000 rpm, 3 teeth, climb cuts, 7075 unless said.
 
-## The table to use: 4 mm cutter
-**For short flutes, 8 to 12 mm** (calculated with 11 and a slim neck). Longer flutes: next table. Side cuts 0.2 mm wide at 2000 mm/min. "Limit" = the deepest cut the model still allows with normal inputs (cutter under 800 MPa, wall within 0.15 mm). "Unlucky" = every unknown on its bad side at once.
+**Set the stick-out to the row, and measure it with calipers.** At some lengths the cutter rings in step with its teeth, and then it breaks without howling first. The worst place starts just past 31 mm.
 
-| Out | Verdict | Plan with | Metal | Wall after that cut | Limit | Unlucky | Full width |
-|---|---|---|---|---|---|---|---|
-| 10 to 15 mm | comfortable | flute length, 8 to 11 deep | 3 to 4 cm3/min | 0.05 off | 11 | 4 | 0.7 |
-| 20 mm | comfortable | 6 deep | 2.4 | 0.04 | 11 | 0.3 to 1 | 0.1 |
-| 25 mm | fine | 6 deep | 2.4 | 0.06 | 11 | 0.3 to 0.5 | 0.1 |
-| 30 mm | fine, listen to it | 4 deep | 1.6 | 0.06 | 8 quiet, 11 noisy | 0.1 to 0.3 | no |
-| 35 mm | slow | 0.7 deep | 0.3 | 0.05 | 1 | 0.3 | no |
-| 40 to 45 mm | finishing and small bits only | 0.5 deep | 0.2 | 0.08 | 0.5 to 0.7 | 0 to 0.1 | no |
+## The table to use: his own 4 mm cutters
+**12 mm flutes, plain 4 mm shank** (his T40, T42, T45). The planned depths hold for flutes of 8 to 12, but never cut deeper than the flutes. Side cuts 0.2 mm wide at 2000 mm/min.
 
-- **6061** goes a little deeper: at 30 mm out 11 deep is quiet, at 35 mm out 8 deep; from 40 on it is the same.
-- **Plain 4 mm shank and short flutes** (8 to 12): same depths, but the shank rubs a little on the wall above the flutes.
-- **Don't slow the feed on a long cutter. Take less width.** Under about 0.02 mm per tooth (1500 mm/min) the edge rubs more than it cuts, and it starts to sing. At 30 mm out a 0.1 mm finishing cut sings at 1000 mm/min and is quiet at 2000.
+| Out | Verdict | Plan with | Metal | Wall off, at most | Stress, at most | Limit | Unlucky | Full width, 1000 mm/min |
+|---|---|---|---|---|---|---|---|---|
+| 10 to 15 mm | comfortable | flute length, 8 to 11 deep | 3 to 4 cm3/min | 0.05 | 662 MPa | 11 | 4 | 0.7 |
+| 15 to 20 mm | comfortable | 6 deep | 2.4 | 0.04 | 649 | 11 | 0.3 | 0.1 |
+| 20 to 25 mm | fine | 6 deep | 2.4 | 0.06 | 659 | 11 | 0.3 | no |
+| 25 to 31 mm | fine, listen to it | 4 deep | 1.6 | 0.07 | 557 | 8 | 0.1 | no |
+| **31 to 36 mm** | very slow | **0.3 deep** | 0.1 | 0.04 | 499 | 0.5 | 0.1 | no |
+| over 36 mm | **don't use** | - | - | - | - | 0.3 | 0 | no |
 
-### Long flutes (over 12 mm): shallower, because the cutter itself is overstressed
-Flutes are only about half as thick at the core, so a long fluted part bends hard at its root. Measure the flutes first. 7075, plain 4 mm shank, normal inputs. In brackets the stress; 800 MPa is allowed.
+- **How a depth got in:** it and every smaller depth stay under 800 MPa and within 0.15 mm of wall, at every 0.5 mm of stick-out in the row, with the cutter's own frequency 10 % lower to 10 % higher than calculated (the collet's stiffness is `assumed`). "Limit" is the same for 12 mm flutes, tried every 1 mm: not a depth to plan with.
+- **Unlucky** = every unknown on its bad side at once.
+- **Finishing, 0.1 wide:** the full flute length (8 to 11 high) to 31 out, at most 661 MPa. From 31 to 36, 0.5 high (663). Over 36, don't.
+- 6061 with the same depths: always less stress.
+- **On a line, take the shorter row's length:** 31.0 is fine, 32 is not.
+- The plain shank rubs on walls deeper than the flutes.
+- **Don't slow the feed on a long cutter. Take less width.** Under about 0.02 mm per tooth (1500 mm/min) the edge rubs more than it cuts, and it starts to sing. At exactly 30 mm out a 0.1 mm finishing cut sings at 1000 mm/min and is quiet at 2000.
 
-| Out | Flutes 13 to 16 | 17 to 20 | 21 to 26 |
-|---|---|---|---|
-| **Side cut 0.2 wide, plan with** | | | |
-| 10 to 15 mm | flute length, to 11 (759) | same | same |
-| 20 mm | 4 deep (573) | 4 (651) | 4 (651) |
-| 25 mm | 4 (523) | 4 (662) | **1** (738) |
-| 30 mm | 4 (594) | 4 (742) | **0.5** (660) |
-| 35 mm | 0.7 (444) | 0.7 (458) | 0.5 (514) |
-| 40 to 45 mm | 0.5 (505) | 0.5 (645) | 0.1 (533) |
-| **Finishing 0.1 wide, highest band** | | | |
-| 20 mm | 11 (under 713) | 8 (684) | 8 (684) |
-| 25 mm | 11 (under 742) | 8 (766) | 4 (706) |
-| 30 mm | 11 (746) | 8 (788) | 1.5 (602) |
+### Other 4 mm cutters: only if he buys them
+Same cuts, same rule. In brackets the highest stress in the row, MPa.
 
-- **There is little room above these depths, and no howl warns of it:** at 20 out with 20 to 26 mm flutes, 6 deep is quiet and already 964 MPa; at 30 out with 26, 0.7 deep is 807.
-- Full width: 0.7 to 15 mm out, 0.1 at 20, not beyond. Flutes over 26 mm: not calculated, don't use them past 15 out.
-- 6061 with the same depths is always lower.
-- The earlier advice "count 5 mm less reach" was wrong: it gave up to 964 MPa.
+| Out | Slim neck, flutes 11 | Plain shank, flutes 13 to 16 | 17 to 20 | 21 to 26 |
+|---|---|---|---|---|
+| **Side cut 0.2 wide, plan with** | | | | |
+| 10 to 15 mm | flute length, to 11 (566) | flute length, to 11 (759) | same (759) | same (759) |
+| 15 to 20 mm | 6 deep (595) | 4 deep (631) | 4 (706) | 4 (706) |
+| 20 to 25 mm | 6 (603) | 4 (631) | 1 (748) | **don't use** |
+| 25 to 31 mm | 4 (754) | 4 (732) | **don't use** | **don't use** |
+| 31 to 36 mm | 0.5 (679) | **don't use** | **don't use** | **don't use** |
+| over 36 mm | **don't use** | **don't use** | **don't use** | **don't use** |
+| **Finishing 0.1 wide, highest band** | | | | |
+| 10 to 15 mm | 11 (386) | 11 (514) | 11 (514) | 11 (514) |
+| 15 to 20 mm | 11 (447) | 11 (715) | 8 (684) | 8 (684) |
+| 20 to 25 mm | 11 (524) | 11 (739) | **don't use** | **don't use** |
+| 25 to 31 mm | 11 (762) | 6 (746) | **don't use** | **don't use** |
+| 31 to 36 mm | 0.5 (610) | **don't use** | **don't use** | **don't use** |
 
-### What changed against the provisional table
-| | Provisional | Final |
+- **Longer flutes are weaker:** they are only about half as thick at the core.
+- Full width: 0.7 to 15 mm out for all; 0.1 from 15 to 20 with the slim neck only; else no.
+- "Don't use" means that less than 1 mm (side) or 2 mm (finishing) holds somewhere in the row. Flutes over 26: not calculated.
+- 6061, slim neck: 11 deep still holds to 36 out.
+
+### What changed against the table of 20:20
+| | Before | Now |
 |---|---|---|
-| 20 mm out, side | 4 to 6 deep | 6 (limit 11) |
-| 25 mm out, side | 2 | 6 |
-| 30 mm out, side | 2 | 4 (limit 8) |
-| 35 mm out, side | under 1 | 0.7 |
-| 40 mm and more, side | finishing only | the same, 0.5 at most |
-| **20 mm out, full width** | 0.1 to 0.3 | **0.1; 0.2 already sings** |
-| 25 mm out, full width | avoid | 0.1, better avoided |
-| up to 15 mm, full width | 0.7 to 1 | 0.7 (limit 1.5; his own proven value) |
-| **Finishing feed** | not said | **2000 mm/min, not 1000** |
+| Rows | exact lengths, 5 mm apart | whole ranges |
+| To 31 out, short flutes | 6 / 6 / 4 deep | the same |
+| 35 out, short flutes | 0.7 | **0.3** (his), 0.5 (slim neck) |
+| 40 to 45 out | 0.5 | **don't use** |
+| Full width at 25 out | 0.1 | **no** |
+| Flutes 17 to 20 | 4 deep to 30 out | 4 to 20 out, 1 to 25, then don't |
+| Flutes 21 to 26 | 4 / 1 / 0.5 deep at 20 / 25 / 30 | 4 to 20 out, then don't |
 
-**Run a plan again only if** it cuts full width at 20 mm out deeper than 0.1, or finishes walls slowly at 25 mm out or more. Everything else only gets faster.
+Why: between the old lengths the stress jumped. With 26 mm flutes, 0.5 deep, it was 660 MPa at 30 out and 1598 at 28.5.
+
+**Run a plan again only if** it stands out more than 31, cuts full width beyond 15 out deeper than 0.1 (beyond 20 at all), or uses flutes over 12.
 
 ## Holding a wall within 0.05 or 0.02 mm in one cut (4 mm, short flutes, normal inputs)
-Deepest x widest cut with the most metal per minute.
+Slim neck, flutes 11. Deepest x widest cut with the most metal per minute that is quiet and holds the wall over the whole row, tried every 1 mm. "-": none.
 
 | Out | 7075, 0.05 | 7075, 0.02 | 6061, 0.05 | 6061, 0.02 |
 |---|---|---|---|---|
-| 10 | 8 x 0.4 | 3 x 0.4 | 8 x 0.4 | 4 x 0.4 |
-| 15 | 6 x 0.4 | 3 x 0.2 | 8 x 0.4 | 3 x 0.4 |
-| 20 | 4 x 0.4 | 4 x 0.1 | 6 x 0.4 | 4 x 0.2 |
-| 25 | 4 x 0.2 | 0.7 x 0.4 | 4 x 0.4 | 4 x 0.1 |
-| 30 | 4 x 0.1 | 0.5 x 0.4 | 4 x 0.2 | 0.7 x 0.4 |
-| 35 | 0.5 x 0.4 | 0.3 x 0.4 | 3 x 0.2 | 3 x 0.05 |
-| 40 | 0.1 x 0.4 | 0.3 x 0.05 | 2 x 0.05 | 0.2 x 0.1 |
-| 45 | 0.5 x 0.2 | 0.1 x 0.4 | 0.7 x 0.2 | 0.1 x 0.4 |
+| 10 to 15 | 6 x 0.4 | 6 x 0.1 | 8 x 0.4 | 6 x 0.2 |
+| 15 to 20 | 8 x 0.2 | 4 x 0.1 | 6 x 0.4 | 8 x 0.1 |
+| 20 to 25 | 8 x 0.1 | 4 x 0.05 | 8 x 0.2 | 8 x 0.05 |
+| 25 to 31 | 6 x 0.05 | 0.3 x 0.4 | 8 x 0.1 | 0.5 x 0.4 |
+| 31 to 36 | 0.3 x 0.4 | 0.2 x 0.4 | 3 x 0.1 | 0.3 x 0.4 |
+| 36 to 45 | - | - | 0.2 x 0.2 | - |
 
-**Finishing pass: leave 0.1, cut it at 2000 mm/min.** What it leaves standing on the wall, 7075, short flutes, after one pass / after a second at the same setting:
+**Finishing pass: leave 0.1, cut it at 2000 mm/min.** What it leaves standing on the wall at most, 7075, **his 12 mm flutes**, after one pass / after a second at the same setting:
 
 | Out | 4 high | 11 high | Sings? |
 |---|---|---|---|
-| 15 | 0.013 / 0.004 | 0.026 / 0.011 | no |
-| 20 | 0.016 / 0.007 | 0.032 / 0.016 | no |
-| 25 | 0.023 / 0.009 | 0.042 / 0.023 | no |
-| 30 | 0.034 / - | 0.052 / - | first pass no, second yes |
-| 35 and more | - | - | yes, 0.04 to 0.17 of waves |
+| 10 to 15 | 0.013 / 0.004 | 0.026 / 0.011 | no |
+| 15 to 20 | 0.016 / 0.007 | 0.031 / 0.015 | no |
+| 20 to 25 | 0.021 / 0.009 | 0.040 / 0.021 | no |
+| 25 to 31 | 0.033 / 0.012 | 0.052 / 0.030 | first pass no, second yes |
 
-So 0.02 is realistic to 25 mm out and 0.05 to 30. A pass's third repeat is not worth quoting under 0.005 to 0.015. **At 30 mm out don't repeat the same pass: measure the wall, then move the path by what is missing.** The wall is off most where the push is highest and leans, because the tip gives more than the neck.
+The slim neck is within 0.004 of this, but at 31 out its first pass can sing too. So 0.02 is realistic to 25 mm out and 0.05 to 31. **From 25 mm out don't repeat the same pass: measure the wall, then move the path by what is missing.** The wall is off most where the push is highest and leans, because the tip gives more than the neck.
 
 **4 mm ball, last pass over a slope** (steps 0.15, 0.1 left; hand sum, chatter not checked). Ridges 0.0014. Off by, normal / unlucky: 10 out 0.006 / 0.025; 20 out 0.010 / 0.034; 25 out 0.013 / 0.042; 30 out 0.018 / 0.052; 35 out 0.026 / 0.067; 45 out 0.047 / 0.11 mm.
 
 ## 3 mm and 2 mm cutters (7075, normal inputs; unlucky in brackets)
-Short flutes only: 8 mm on the 3, 5.5 on the 2, slim neck. Longer flutes not calculated.
+Short flutes only: 8 mm on the 3, 5.5 on the 2, slim neck. Longer flutes not calculated. Same rule as above; in brackets the highest stress.
 
-| Out | 3 mm: side cut 0.15 wide, 1500 mm/min | 3 mm full width | 2 mm: side cut 0.1 wide, 1000 mm/min | 2 mm full width |
-|---|---|---|---|---|
-| 10 | 8 deep (3) | 1 | 2 deep (0.3) | 0.3 |
-| 15 | 8 (0.3) | 0.7 | 2 (0.1) | 0.1 |
-| 20 | 6 (0.1 to 0.5) | no | 2 (0 to 0.2) | no |
-| 25 | 4 (0.1 to 0.3) | no | 0.3 (0) | no |
-| 30 | 0.7 (0) | no | 0.1 (0) | no |
-| 35 and more | not reasonable | no | not reasonable | no |
+| Out | 3 mm: side cut 0.15 wide, 1500 mm/min | Unlucky | 3 mm full width | 2 mm: side cut 0.1 wide, 1000 mm/min | Unlucky | 2 mm full width |
+|---|---|---|---|---|---|---|
+| 10 to 15 | 6 deep (737) | 0.5 | 0.7 (618) | 1.5 deep (740) | 0.1 | no |
+| 15 to 20 | 4 (591) | 0.2 | no | 0.5 (725), may sing at 20 | 0 | no |
+| 20 to 25 | 3 (553) | 0.1 | no | **don't use** | 0 | no |
+| over 25 | **don't use** | 0 | no | **don't use** | 0 | no |
 
-Rule of thumb: 4 mm to 30 out, 3 mm to 25, 2 mm to 20. Finishing 0.1 with the 3 mm: 0.02 off at 20 out, 0.04 at 25. With the 2 mm: 0.03 at 15 out, 0.05 at 20.
+Rule of thumb: 4 mm to 31 out, 3 mm to 25, 2 mm to 20. Finishing with the 3 mm, 0.075 wide: 8 high to 20 out (619), 6 to 25 (719), wall within 0.05 and 0.07. With the 2 mm, 0.05 wide: 3 high to 15 out (751), 0.5 to 20 (766, may sing), wall within 0.04.
 
 ## How sure
-- **The machine and the edge decide, not the carbide.** One input at a time on its bad side, 30 mm out: metal per minute falls from 4.4 to 1.1 (less rubbing damping), 2.2 or 2.4 (blunter edge) and 3.2 (softer machine). The others change less.
+- **The machine and the edge decide, not the carbide.** One input at a time on its bad side, slim neck, at exactly 30 mm out: metal per minute falls from 4.4 to 1.1 (less rubbing damping), 2.2 or 2.4 (blunter edge) and 3.2 (softer machine). The others change less.
 - **His own two proven cuts** (0.2 wide x flute length at 2000; 0.7 full width at 1000) come out fine in the model at 15 mm out. At 20 mm out it says the full-width one sings. If he made it at 20 or more, his mill is better than the normal case and the limits go up.
 - The "unlucky" set already forbids those cuts at 15 mm out. So all unknowns bad at once is unlikely: it is a floor, not a forecast.
 - An independent second program found the same stiffness and pitch within 3 % and the same quiet depths. That checks the sums, not the inputs.
 - Noise is hard to place: a tall cut can be quieter than a low one. Depth limits carry a factor of 2 either way.
-- With normal inputs and the depths of the two tables, the cutter stays far from breaking (highest 788 of about 2500 MPa). With every input unlucky it can pass 800 even in a planned cut: 1520 for a short cutter, 20 out, finishing 11 high in 6061. **Long cutters break when they sing, recut chips or hit a corner at full width.**
+- With normal inputs and the planned depths, the cutter stays far from breaking: at most 780 of about 2500 MPa over all rows, the slot and the test cut, with its frequency 10 % off either way.
+- **With every input unlucky even a planned cut can break it:** his 12 mm flutes, finishing 4 high in 6061, reach 1920 MPa at 20 out and 2560 at 30. That case also howls. So make the test cut first, wear eye protection, and stop at the first howl.
+- **Cutters also break when they recut chips or hit a corner at full width.**
 
 ## How to go deep
-1. **Slim-neck cutter** with short flutes. Shorter flutes are stiffer, and nothing rubs above them.
-2. **Rough in steps down, with light side cuts** (0.1 to 0.2 wide), never full width under 20 mm out.
+1. **Short flutes.** They are stiffer. With a slim neck nothing rubs above them.
+2. **Rough in steps down, with light side cuts** (0.1 to 0.2 wide), never full width beyond 20 mm out.
 3. **Lengthen in stages:** short cutter to 13 deep, then the long one. Every place that a short one reaches is cut with it.
 4. **Open the metal first:** a drill in a closed pocket, or enter from an open side. A closed deep slot traps chips.
 5. **Slot a bit wider than the cutter:** small loops, 0.1 to 0.2 forward per loop. Seco asks for a slot at least 1.6 cutters wide; 8.4 with a 4 mm is 2.1.
@@ -118,32 +123,35 @@ Rule of thumb: 4 mm to 30 out, 3 mm to 25, 2 mm to 20. Finishing 0.1 with the 3 
 8. Clean collet, shank in at least 12 mm. Check the run-out: under 0.015 mm at the tip.
 
 ## The bow piece's slot
-**Yes, a 4 mm cutter with short flutes can make it as drawn, with a slim neck. It is the hardest cut of the part.** The walls only need to miss the short link (0.2 mm free on each side), so 0.05 to 0.1 of error does no harm.
+**Yes, a 4 mm cutter with short flutes can make it as drawn, set to 31 out. It is the hardest cut of the part.** The walls only need to miss the short link (0.2 mm free on each side), so 0.05 to 0.1 of error does no harm.
 
-8.4 wide. Times are cutting only, both walls included; 60 % of the programmed speed is `assumed`.
+8.4 wide. Times are cutting only, both walls included; 60 % of the programmed speed is `assumed`. Slim neck, flutes 11; the worst over the lengths given.
 
 | Way | Depth | Out | Time, normal | Time, unlucky | Wall | Arms bend at most |
 |---|---|---|---|---|---|---|
-| **As drawn now: from the rear, square** (12-27, 17:54) | 30.2 | 32 | 5 min, layers of 4 | 80 min, layers of 0.2 | 0.05 | 0.03 |
-| Older drawing: from behind, tilted 15 degrees | 27.4 | 30 | 4 min | 70 min | 0.05 | 0.02 |
-| **From below, square** | 13.9 | 16 | 3 min | 8 min | 0.02 to 0.03 | 0.002 |
+| **As drawn now: from the rear, square** (12-27, 17:54) | 30.2 | **30.7 to 31.5** | 5 min, layers of 4 (705 MPa) | 5 h, layers of 0.1 | 0.05 | 0.03 |
+| Older drawing: from behind, tilted 15 degrees | 27.4 | 28 to 30 | 4 min, layers of 4 (590) | 2 h, layers of 0.1 | 0.05 | 0.02 |
+| **From below, square** | 13.9 | 15 to 17 | 3 min, layers of 6 (742) | 18 min, layers of 0.7 | 0.03 | 0.002 |
 
+- **Unlucky, the walls sing in every way,** so no wall figure is given for that case.
 - **How, from the rear:** 4 mm short to 13 deep; then the long one, from the open lower side, loops with 0.2 between them, layers of 4 (start with 1). 0.2 left on the walls, then 0.1 passes 8 high.
-- **The cutter must have at least 30.5 mm of slim neck**, or a plain 4 mm shank, **flutes of 8 to 12**, and an R1 corner for the round along the slot's floor. The Gühring one stops at 30: too short by a hair, its 6 mm shank would touch the wall. A slot 1 to 2 mm shallower brings it inside.
-- **Plain 4 mm shank, 32 out, roughing only:** flutes 11: layers of 4, 4 min (550 MPa). Flutes 16: the same, but at 787 MPa, no room left. Flutes 20 or 26: loops with half the step or less (0.05), layers of 4 or 3, 16 to 22 min (732 and 655 MPa). So a long-flute cutter is the wrong one here.
-- **From below is the calm way:** half the depth and nothing to fear even if unlucky. It costs one more set-up, and the seat's slope then has to come from somewhere else. **Keep the drawing. Go to the way from below if the test cut sings at 30 out with layers of 1.**
+- **The cutter must have at least 30.5 mm of slim neck**, or a plain 4 mm shank, **flutes of 8 to 12**, and an R1 corner for the round along the slot's floor (his have at most R0.5). The Gühring one stops at 30: too short by a hair, its 6 mm shank would touch the wall. A slot 1 to 2 mm shallower brings it inside.
+- **Don't set the slim neck to 32:** the same layers are then over 800 MPa; it needs loops of 0.05.
+- **Plain 4 mm shank, 30.7 to 31.5 out, roughing only:** flutes 10 or 12: layers of 4, 4 min (614 and 681 MPa; at 31.5 to 32.5 still 645 and 759). Flutes 16: loops of 0.05, 16 min (750). Flutes 20: layers of 0.5, 31 min (780), and no finishing pass holds. So a long-flute cutter is the wrong one here.
+- **From below is the calm way:** half the depth. His own 12 mm flutes do it too: 4 min (614 MPa), 25 if unlucky. It costs one more set-up, and the seat's slope then has to come from somewhere else. **Keep the drawing. Go to the way from below if the test cut sings at 30 out with layers of 1.**
 - The arms are 5 mm thick. They are backed by the metal over the slot, so the real bend is less than in the table.
 
 ## A test cut that settles it (an hour, one piece of scrap)
-Any 7075 or 6061 offcut, about 60 x 40 x 25. The numbers below are for 6061 and **a 4 mm cutter with short flutes (8 to 12 mm)**, first 20 mm out, then 30. **Stop at the first howl.**
+Any 7075 or 6061 offcut, about 60 x 40 x 25. The numbers are for 6061 and **his 4 mm with 12 mm flutes**, first 20 mm out, then 30. **Set the stick-out within 1 mm, measured. Eye protection on. Stop at the first howl.** All depths hold from 1 mm shorter to 1 mm longer, with the frequency 10 % off either way.
 
-**Measure the flutes first. If they are longer than 12, stop at these depths, howl or not:** deeper is over 800 MPa in the cutter.
+**Never deeper than this, howl or not:**
 
 | Flutes | Side steps, 20 out | Side steps, 30 out | Finish 0.1, at most | If the scrap is 7075 |
 |---|---|---|---|---|
-| 13 to 16 | 11 (751 MPa) | 8 (676) | 11 high | 4 at both |
-| 17 to 20 | 8 (728) | 4 (542) | 11 high | 4 at both; finish 8 high |
-| 21 to 26 | 8 (728) | **1** (655) | 11 high at 20 out, 8 at 30 | 4 at 20 out, **0.5** at 30; finish 8 and 1.5 high |
+| **8 to 12 (his)** | flute length, to 11 (536 MPa) | 8 (562) | flute length, 8 to 11 high (472) | 6 at 20 out, 4 at 30; finish the same |
+| 13 to 16 | 11 (752) | 8 (746) | 11 high (617) | 4 at both; finish 11 high at 20 out, 6 at 30 |
+| 17 to 20 | 8 (776) | **don't** | 8 high at 20 out (505) | 4 at 20 out; finish 8 high |
+| 21 to 26 | 8 (776) | **don't** | 8 high at 20 out (505) | 4 at 20 out; finish 8 high |
 
 With flutes over 12, skip the full-width step. Over 26: use another cutter.
 
@@ -152,24 +160,24 @@ With flutes over 12, skip the full-width step. Over 26: use another cutter.
 | Out | Kind | Normal | Unlucky |
 |---|---|---|---|
 | 20 mm | 0.008 | 0.013 | 0.025 |
-| 30 mm | 0.019 | 0.025 | 0.038 |
+| 30 mm | 0.017 | 0.023 | 0.036 |
 
-2. **Side steps.** 0.2 wide, 2000 mm/min, one pass each 0.5, 1, 2, 4, 8 and 11 deep, 20 mm long. How far off the wall should be:
+2. **Side steps.** 0.2 wide, 2000 mm/min, one pass each 0.5, 1, 2, 4, 8 and (20 out only) 11 deep, 20 mm long. How far off the wall should be, exact length / worst within 1 mm:
 
 | Deep | 20 out normal | 20 out unlucky | 30 out normal | 30 out unlucky |
 |---|---|---|---|---|
-| 1 | 0.011 | sings a little | 0.031 | sings |
-| 4 | 0.018 | sings | 0.038 | sings |
-| 11 | 0.041 | 0.17 | 0.079 | sings |
+| 0.5 | 0.004 / 0.005 | sings | 0.013 / 0.020 | sings |
+| 1 | 0.011 / 0.012 | sings, over 800 MPa | 0.026 / 0.033 | stop before |
+| 4 | 0.018 / 0.019 | stop before | 0.034 / 0.039 | stop before |
+| 8 | 0.031 / 0.033 | stop before | 0.057 / 0.061 | stop before |
+| 11 | 0.040 / 0.042 | stop before | don't | don't |
 
-3. **Full width**, 1000 mm/min: 0.2, 0.4, 0.7 deep. Normal at 20 out: 0.2 quiet, 0.4 sings. Kind: all quiet. At 30 out even the kind case sings at 0.2: skip it.
-4. **Finish** 0.1, 11 high, once, 2000 mm/min. Should leave 0.022 at 20 out, 0.038 at 30.
+3. **Full width**, 1000 mm/min, 20 out only: 0.1, then 0.2 deep, not more (0.3 can reach 1020 MPa). Normal: 0.1 quiet, 0.2 may sing (at most 649 MPa).
+4. **Finish** 0.1, 11 high, once, 2000 mm/min, only if the side steps were quiet. Wall off by 0.025 at 20 out, 0.046 at 30.
 
 **Measure:** each wall with the 3D probe (or calipers from the back face) at 1 mm under the top, in the middle and 1 mm over the floor; a photo of the wall; a phone recording.
 
-**Read it:** 4 deep quiet at 30 out: use the table as it is. All quiet including 0.7 full width at 20 out, with short flutes: use twice the depths, up to the flutes' length. Sings at 1 deep at 30 out: a tenth of the depths from 25 out on, and make the slot from below.
-
-**Long flutes read differently.** The push test at 10 N gives, with 26 mm flutes, 0.017 at 20 out and 0.037 at 30 (normal). Walls (normal): 4 deep at 20 out 0.023, 1 deep at 30 out 0.040. Quiet only means that the long-flute table holds. It never allows more, because the limit there is the cutter's strength, not the noise.
+**Read it:** 4 deep quiet at 30 out: use the table as it is. Sings at 1 deep or less at 30 out: a tenth of the depths from 25 out on, and make the slot from below. **Quiet never allows more than the table,** because at some lengths the limit is the cutter's strength, not the noise.
 
 ## Sources
 Opened and read, except those marked (s) = only seen in a search result, and (h) = read by a helper, not checked again.
@@ -203,4 +211,4 @@ Gühring also has 3 mm (neck to 15 or 27) and 2 mm (to 10).
 **Hobby machines:** no report found of a 3 or 4 mm cutter clearly past 20 mm out, and nobody published a wall error (h). That is why the test cut matters.
 
 ## Files
-`reach.json`: every width and depth, three input sets, 4, 3 and 2 mm, 10 to 45 out. `guide.json`: the first two tables (long flutes: keys ending in "flutes 11", 16, 20, 26). `reach.json` has the 26 mm flutes too, as "long". `slot.json`: slot and test cut. Made by `reach.py`, `guide_table.py`, `slot_and_test.py`, with `chatter_sim.py`; `measure_slot.py` reads the slot from the solid. Tools worth buying: `TOOLS.md`.
+**`range.json`: use this one.** All tables above: `rows` (planned depth, limit, highest stress), finishing, and the ladder of depths at each stick-out. Made by `range_table.py`. `slot.json`: slot and test cut, by `slot_and_test.py` with the same method. `reach.json` (every width and depth, three input sets, 4, 3 and 2 mm) and `guide.json` are exact lengths 5 mm apart: **don't plan from them, the stress can jump in between.** Made by `reach.py` and `guide_table.py`. All use `chatter_sim.py`; `measure_slot.py` reads the slot from the solid. Tools worth buying: `TOOLS.md`.

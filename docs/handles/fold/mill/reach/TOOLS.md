@@ -10,7 +10,7 @@
 ## Needed
 | Tool | Exact size | What it gives | Without it | Sure? | Price |
 |---|---|---|---|---|---|
-| **Long 4 mm for aluminium** | 4 mm, corner R1, 2 or 3 flutes, flutes 8 to 12, **neck about 3.7 to 3.8 for 31 mm or more; or a plain 4 mm shank, 75 total**. Bare or DLC, not the dark coatings for steel (TiAlN) | the bow piece's slot from the rear, 30.2 deep, with no extra set-up | the slot from below: 14 deep, one set-up more | 32 mm out is the edge of what is fine. About 5 min of cutting, 80 if everything is unlucky. **Do the test cut first** | not confirmed; long 3-flute ones look like 3 to 10 EUR on AliExpress |
+| **Long 4 mm for aluminium** | 4 mm, corner R1, 2 or 3 flutes, flutes 8 to 12, **neck about 3.7 to 3.8 for 31 mm or more; or a plain 4 mm shank, 75 total**. Bare or DLC, not the dark coatings for steel (TiAlN) | the bow piece's slot from the rear, 30.2 deep, with no extra set-up | the slot from below: 14 deep, one set-up more | 31 mm out is the edge of what is fine, so set it to 31 and measure. About 5 min of cutting, hours if everything is unlucky. **Do the test cut first** | not confirmed; long 3-flute ones look like 3 to 10 EUR on AliExpress |
 | **8 mm reamer H7** | 8.000 to 8.015 | true pin holes for bought 8 mm pins | mill round in 0.01 steps with the pin as gauge: slower, looser | sure, by hand | in T01 |
 | **Dial gauge, lever type, 0.01, magnetic foot** | 0 to 0.8 mm | run-out of every cheap cutter; the push test | no way to see 0.02 of run-out | sure | about 11 to 17 EUR |
 
@@ -50,7 +50,7 @@ If he doesn't take the set: AliExpress hand reamers from 4 to 9 EUR (H7 not conf
 2. **Measure with calipers:** flutes 3.95 to 4.00, neck clearly under the flutes (3.8 or less), neck length from the tip to where it gets thick, shank. **A "long neck" that measures 4.0 is a plain shank.**
 3. **Run-out:** put it in the clean collet at the stick-out you will use. Gauge on the plain shank close to the tip end, turn by hand. Under 0.015 good, to 0.03 usable for roughing, over 0.03 turn it in the collet and try again, then send it back. Over 0.03 one tooth does all the work.
 4. **First cut in scrap,** 20 mm out: 0.2 wide, 1 deep, 2000 mm/min, and listen.
-5. **Flutes longer than 12?** Then the shallower long-flute table in `REACH.md` counts.
+5. **Flutes longer than 12?** Then the shallower columns in `REACH.md` count ("Other 4 mm cutters"), and some lengths are "don't use".
 
 ## How sure
 The Till Tools article, its net price and the Atwork price were read twice. The Hoffmann sizes were read once, by a helper. **AliExpress pages would not open:** titles and "from" prices only, and delivery times are unknown.

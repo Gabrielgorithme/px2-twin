@@ -1,6 +1,7 @@
 """MILL-REACH: how deep one simple recipe goes at each stick-out (side cut 0.05 D wide at 0.007 D per tooth, full width at 0.0035 D per tooth), read upward until it fails -> guide.json. `simulated`, inputs in reach.py.
 quiet: every depth up to this one is stable and within 0.10 mm; holds: noise allowed, cutter under 800 MPa and wall within 0.15 mm.
 Keys without a flute length: short flutes (2.75 D) and a slim neck. "flutes 11 / 16 / 20 / 26": 4 mm on a plain 4 mm shank with flutes that long (or as long as the reach less 2); there stops_at is the first depth refused, with its error, scatter and stress.
+Exact lengths 5 mm apart: don't plan from them, the stress can jump in between. Use range_table.py.
 Run: PYTHONPATH=scratch/pylib python docs/handles/fold/mill/reach/guide_table.py"""
 import json
 from concurrent.futures import ProcessPoolExecutor

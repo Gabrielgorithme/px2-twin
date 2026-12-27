@@ -15,11 +15,11 @@ FLUTES = {"8 to 12": (8, 10, 12), "13 to 16": (13, 15, 16), "17 to 20": (17, 19,
 KINDS = {"slim neck, flutes 11": ("tip",), **{f"plain shank, flutes {c}": tuple(f"long{n}" for n in v) for c, v in FLUTES.items()}}
 # mm deep in each row of ROWS; 0 = don't use. 10 to 15: the flutes' length, tried at the depths below it
 PLAN = {
-    0.2: {"slim neck, flutes 11": (11, 6, 6, 4, 0.7, 0.3), "8 to 12": (11, 6, 6, 4, 0.3, 0.3), "13 to 16": (11, 4, 4, 4, 0, 0), "17 to 20": (11, 4, 1, 0, 0, 0), "21 to 26": (11, 4, 0, 0, 0, 0)},
-    0.1: {"slim neck, flutes 11": (11, 11, 11, 11, 0.7, 0.5), "8 to 12": (11, 11, 11, 11, 0.5, 0.5), "13 to 16": (11, 11, 11, 6, 0, 0), "17 to 20": (11, 8, 1.5, 0, 0, 0), "21 to 26": (11, 8, 0, 0, 0, 0)},
-    4: {"slim neck, flutes 11": (0.7, 0.1, 0.1, 0, 0, 0), "8 to 12": (0.7, 0.1, 0.1, 0, 0, 0), "13 to 16": (0.7, 0.1, 0, 0, 0, 0), "17 to 20": (0.7, 0, 0, 0, 0, 0), "21 to 26": (0.7, 0, 0, 0, 0, 0)},
+    0.2: {"slim neck, flutes 11": (11, 6, 6, 4, 0.5, 0), "8 to 12": (11, 6, 6, 4, 0.3, 0), "13 to 16": (11, 4, 4, 4, 0, 0), "17 to 20": (11, 4, 1, 0, 0, 0), "21 to 26": (11, 4, 0, 0, 0, 0)},
+    0.1: {"slim neck, flutes 11": (11, 11, 11, 11, 0.5, 0), "8 to 12": (11, 11, 11, 11, 0.5, 0), "13 to 16": (11, 11, 11, 6, 0, 0), "17 to 20": (11, 8, 0, 0, 0, 0), "21 to 26": (11, 8, 0, 0, 0, 0)},
+    4: {"slim neck, flutes 11": (0.7, 0.1, 0, 0, 0, 0), "8 to 12": (0.7, 0.1, 0, 0, 0, 0), "13 to 16": (0.7, 0, 0, 0, 0, 0), "17 to 20": (0.7, 0, 0, 0, 0, 0), "21 to 26": (0.7, 0, 0, 0, 0, 0)},
 }
-SMALL = {(3, 0.15): (8, 6, 4), (3, 0.075): (8, 8, 8), (3, 3): (0.7, 0.1, 0), (2, 0.1): (2, 0.7, 0), (2, 0.05): (4, 1, 0), (2, 2): (0.1, 0, 0)}   # rows 10 to 15, 15 to 20, 20 to 25
+SMALL = {(3, 0.15): (6, 4, 3), (3, 0.075): (8, 8, 6), (3, 3): (0.7, 0, 0), (2, 0.1): (1.5, 0.5, 0), (2, 0.05): (3, 0.5, 0), (2, 2): (0, 0, 0)}   # rows 10 to 15, 15 to 20, 20 to 25
 CACHE = R.HERE.parents[4] / "scratch/reach/range"
 SRC = hashlib.sha256((R.HERE / "reach.py").read_bytes() + (R.HERE / "chatter_sim.py").read_bytes()).hexdigest()[:8]
 
@@ -44,7 +44,7 @@ def worst(D, Ls, kind, s, mat, ap, ae, fz, ffs=FF, stop=True):
                 o["at"] = [L, ff]
             for q in ("err", "scatter", "stress", "power", "peak"):
                 o[q] = max(o[q], c[q])
-            o["holds"] = o["holds"] and c["stress"] <= R.S_WORK and c["power"] <= R.P_MAX and c["err"] + 3 * c["scatter"] <= 0.15
+            o["holds"] = bool(o["holds"] and c["stress"] <= R.S_WORK and c["power"] <= R.P_MAX and c["err"] + 3 * c["scatter"] <= 0.15)
             if stop and not o["holds"]:
                 return o
     return o
@@ -166,7 +166,10 @@ if __name__ == "__main__":
     rows, bad = {}, []
     for key, D, kinds, ae, row, ap in cells():
         a, b = ROWS[row]
-        lim = lambda s, m="7075": min((full[(D, canon(k, L), s, m, ae, L, 99)]["holds"] for k in kinds for L in range(a, b + 1)), default=None) if (D, canon(kinds[0], a), s, m, ae, a, 99) in full else None
+
+        def lim(s, m="7075"):
+            q = [full.get((D, canon(k, L), s, m, ae, L, 99)) for k in kinds for L in range(a, b + 1)]
+            return None if None in q else min(x["holds"] for x in q)
         o = {"plan": ap, "limit": lim("nominal"), "limit_unlucky": lim("hard"), "limit_6061": lim("nominal", "6061") if kinds == ("tip",) else None}
         if ap:
             for m in ("7075", "6061") if D == 4 else ("7075",):
@@ -178,6 +181,9 @@ if __name__ == "__main__":
                             continue
                         if q["stops_at"]:
                             bad.append((key, m, k, L, q["stops_at"]))
+                            o["limit"] = min(o["limit"], q["holds"])
+                        if any(v[1] >= R.SCATTER for v in q["by_depth_err_scatter_stress"].values()):
+                            o.setdefault("sings_at", []).append([m, k, L, [d for d, v in q["by_depth_err_scatter_stress"].items() if v[1] >= R.SCATTER]])
                         e = [max(e[i], *(v[i] for v in q["by_depth_err_scatter_stress"].values()), 0) for i in range(3)]
                 o[f"{m}_worst_err_scatter_stress"] = e
         rows[key] = o
