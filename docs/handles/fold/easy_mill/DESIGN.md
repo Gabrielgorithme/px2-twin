@@ -79,12 +79,13 @@ Knock 400 N at the toe and 150 N sideways, both assumed. Limit 460 MPa, target u
 | Key's hook, same solve | 265 / 0.58 | 319 / **0.69** | two densities, 326 and 319 (2 %) |
 | Bones, same solve | 261 / 0.57 | 307 / 0.67 | two densities, 312 and 307 (2 %) |
 | Contact pressure on the hook, same solve | 373 | 467 | two densities, 466 and 467 |
-| Folded lock: key / bones / long link, x 1.17 by hand | 0.52 / 0.44 / 0.41 | 0.46 / 0.49 / 0.48 **on an earlier key** (corner behind the first bar R1.3, now R2.2) | one density; final key meshes, its solve is in Winder's queue |
+| Folded lock: key / bones / long link, x 1.17 by hand | 0.52 / 0.44 / 0.41 | 211 / 188 / 220 MPa, **0.46 / 0.41 / 0.48**, final key; contact 460 as solved | one density |
 
 The hook chain's highest u falls from 0.79 (tongue) to 0.69 (key): the larger tongue corner and the rounder crown shift some of it to key and bone, whose highest spots now sit under the crown. All below 0.85. The finer mesh (0.24 mm at the peak, 0.33 before) was solved on the final key by HANDLE-MILL-REST; the coarser one is from before the groove's end moved 1.2 mm, away from the hook. They agree within 2 %.
 
 - **Held edges.** The model holds the plate's edge against the bow along a line. The highest number of several bow piece cases sits on that line and says little; old and new are compared 1.5 to 2.5 mm away from it. Both are in `peaks.json`.
 - **"Out of balance" warnings (3 to 8 %, 43 % for the tongue)** are not errors: the mirror plane is held in y only, yet its report also lists x and z. Without it the bow piece's reactions add up to the 200 N half load within 1 N (`peaks.json`).
+- **Folded lock.** The model has no friction, so the wedge pushes the key out and one node on the key, standing in for springs and friction, holds it: 54 N of the 562 N half load (today's solves 47 and 51), hence the solver's leakage warning. The node that stops the handle's free turn carries 10 N. The factor 1.17 is grip_a's (545 N per side by statics over 464 passed in its model); it was not read again on the new key, which has the same flank angle and the same support, but 14 % less flank length.
 
 ## 5. Fold and gaps
 47 positions, exact meshes (simulated, `check.json`), same test for both.
@@ -107,7 +108,7 @@ A 5 mm hex key reaches all M6 with the handle on, down, half-way and folded: 250
 - **Pin holes 8.02 to 8.03, not H7:** the pins turn in the bow piece. Milled round in steps of 0.01 with the real dowel as gauge (as HANDLE-MILL-REST).
 - One clamping: pins A0, B0 and the seat. Dimension the seat from pin A0, not from the bow face.
 - **Seen from outside:** the plate is 3 mm narrower each side and the nose reaches 3.4 mm lower than today between the bones. Under the bow, behind the links: at arm's length the handle should look the same (judgement).
-- Tools: nothing he must buy. Worth having: a slim-neck 4 mm (short flutes, 31 of neck) makes the slot quicker.
+- Tools: nothing he must buy.
 
 ## 7. Operation plan that shaped the parts
 Set-up by set-up, for the shapes above. Depths and stick-outs from the cut replay (simulated, 0.2 grid, no gouge, no holder hit; cutters with a 3.8 neck); holding and order are a judgement. The key was replayed before its groove's end moved 1.2 mm. The final shop plan for the whole handle is another task's.
@@ -119,7 +120,7 @@ Set-up by set-up, for the shapes above. Depths and stick-outs from the cut repla
 | 2. One side | its own three M6 on a square block, block in the vice | pin holes drilled 7.9, then milled round to 8.02 to 8.03; outline past the middle; **seat wall on the nose, same clamping** | 31 holes, 21.5 outline, 24 seat | seat became a wall of the outline; it sits below 7.6 from pin A0 so the cutter passes the ear's round; ear foot upright R3 |
 | 3. Other side | block turned over, part never unbolted | outline, mirrored | 21.5 | plate 3 narrower each side, recess and notch gone |
 
-Tight: pin hole to pin hole and pin A0 to seat, both inside set-up 2. Check with the two dowels: 22.31 over the outsides. Slowest cut: the slot, about half an hour (simulated); try it on scrap first.
+Tight: pin hole to pin hole and pin A0 to seat, both inside set-up 2. Check with the two dowels: 22.31 over the outsides.
 
 **Key**, blank about 60 x 30 x 20, with 10 mm of end piece left at each end.
 | Set-up | Held | Cuts | Stick-out | What the shape got from it |
@@ -130,14 +131,4 @@ Tight: pin hole to pin hole and pin A0 to seat, both inside set-up 2. Check with
 
 Then saw off the end pieces and file. Tight: hook, wedge flanks and crank slot to each other, all in set-up 2; left wedge to right wedge across 2 and 3, 0.02 to 0.05 (judgement): 0.05 over 28.8 twists the key 0.1 degree, less than its play in the slot. Blue on both ends shows it. The rod is only 3.8 high once both sides are open: never squeeze it lengthwise.
 
-**With the cutters he really has** (`run2/lock/6_solidworks.md`, "His cutters", 12-27: 4 mm flat, R0.2 and R0.5 corner, 12 mm flutes, plain shank; 3 mm ball; no 4 mm with R1, no 4 mm ball). The tables above and section 1 say "R1 corner" where that cutter would be handiest; no shape has to change for want of it. Judgement, not replayed with these; HANDLE-MILL-PLAN decides.
-| Round | Asks for | His cutter | Change to the part |
-|---|---|---|---|
-| Key, R1.0 at the feet of both bars | 4 mm R1 corner | 4 mm R0.5 corner, in small steps down the round | none. A plain R0.5 there would be a new shape and needs a solve |
-| Bow piece, R3 at the ears' foot | 4 mm ball, or R1 corner in steps | 3 mm ball from the side (about 11 deep, 21 of reach), or 4 mm R0.5 in steps | none |
-| Bow piece, R1.0 at the nose's foot | 4 mm R1 corner | 4 mm R0.5 corner in steps | none |
-| Bow piece, slot's floor corners | anything up to R1.5 | 4 mm R0.5 corner | none |
-| Key's groove, head seats | R0.5 corner | the same one | none |
-| Every inside corner of the outlines | R2.1 or more | 4 mm flat | none |
-
-Walls deeper than 12 rub on a plain shank: the bow piece's slot (section 2) and outline (21 deep), the key's middle layer (14.4 to 18.5) and groove (0.5 over). Each needs its lower part 0.05 to 0.1 off the wall, or the last flute length cut from the other side. On the ears that would take up to 0.1 of the 0.30 beside the bones, back to today's 0.20.
+**Reach with the cutters he has** (`run2/lock/6_solidworks.md`, "His cutters", 12-27): yes for every surface and round, no shape changes for a missing cutter (judgement, not replayed with these). His 4 mm with R0.5 corner in steps, or the 3 mm ball, stands in where the tables say "R1 corner". Walls deeper than his 12 mm flutes need a small step off the wall; on the ears that takes up to 0.1 of the 0.30 beside the bones, back to today's 0.20. How each cut is run is left for when he machines it (Gabriel 12-27: "just minimizing setups is enough").
