@@ -135,9 +135,7 @@
   "bones_apart_mm": 6.04,
   "covered_from_both_sides_mm3": {
    "right": [],
-   "left": [
-    0.6
-   ]
+   "left": []
   },
   "1, inside faces up": {
    "cutters": {

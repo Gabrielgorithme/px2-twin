@@ -1,5 +1,5 @@
 """HANDLE-MILL-BONES-1: HANDLE-GRIP's own solves again on the changed bones -> fe.json
-Only the bones' solids change: grip_a's (up.py) with the walnut fields flat (their deeper middles filled) and the side plates' room opened to the inside (geo.lip_cut). Left out, because they only add metal here: slot corner R2.7, stub root R1, higher head seats, shallower hollows. Cases, contacts, supports, meshes: grip_a/fe.py, untouched.
+Only the bones' solids change: grip_a's (up.py) with the walnut fields flat (their deeper middles filled) and the side plates' room opened to the inside (geo.lip_cut). Left out, because they only add metal here: slot corner R2.7, stub root R0.5, higher head seats, shallower hollows. Cases, contacts, supports, meshes: grip_a/fe.py, untouched.
 fe_first_shape.json: the same with the rear wall at x 4.0 and up to |y| 13, replaced (it raised the round of the plates' pocket from 245 to 278 MPa).
 python fe.py make            the two solids -> scratch/mb1/work/solids
 python fe.py CASE ... [--fine] [--mesh]"""

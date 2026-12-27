@@ -25,7 +25,7 @@ SCREWS = ((19, -30), (18, -56), (18, -90))                         # clamp screw
 SEAT_Y, TAP_Y, SCREW_D = 10.2, 12.0, 5.3                            # floor of the head seats (9.2 in the CAD), bottom of the tap holes (11.2), screw holes left (5.0): 5.6 of the 6.6 past the spacer stay in the thread and the end is 2.2 off the bottom
 HOLLOW_Y = 9.2                                                     # floor of the hollows (10.0 in the CAD); the upper one goes
 SLOT1_R = 2.7                                                      # rear upper corner of the first bar's slot (2.0 in the CAD): thicker wall to the side plates' room, the key as drawn still clears
-STUB_R = 1.0                                                       # new round where the stub behind the lever pocket stands on the plate face
+STUB_R = 0.5                                                       # round where the stub behind the lever pocket stands on the plate face: what the floor cutter leaves
 PB, KEY_A = (-36.73, -15.83), 6.0                                  # pin B, the key's line
 FIELD_Y = 6.2                                                      # floor of the walnut fields' deeper middles in the CAD: they go, the fields are flat at FACE
 

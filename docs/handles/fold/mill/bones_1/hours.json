@@ -2,22 +2,22 @@
  "volumes_cm3": {
   "skim": 11.5,
   "inside: channel": 44.2,
-  "inside: pockets": 14.3,
+  "inside: pockets": 12.0,
   "outside: channel": 47.8,
   "outside: over the parts, upper 10 mm": 127.7,
-  "outside: over the parts, deeper": 51.5,
+  "outside: over the parts, deeper": 43.3,
   "walnut over the finished shape": 35.5
  },
- "outside_to_finish_cm2": 98.9,
+ "outside_to_finish_cm2": 100.0,
  "outline_length_mm": 908,
  "cutting_min": {
   "skim of the inside, two passes": 21.3,
   "channel round the parts": 54.7,
-  "roughing": 102.1,
+  "roughing": 94.3,
   "walls and floors, inside": 10.5,
   "walls, floors, pockets, outside": 21.6,
   "walnut roughing": 4.9,
-  "ball 4 over metal and walnut": 33.0,
+  "ball 4 over metal and walnut": 33.3,
   "edges down to the bed, 0.2 steps": 23.2,
   "border line and knurl, ball 2": 6.8,
   "wood blanks": 14.0
@@ -55,32 +55,32 @@
    "wood boards": 2
   }
  },
- "cut_min_both_plans": 292,
+ "cut_min_both_plans": 285,
  "new": {
   "clamping and handwork": 158,
   "cutter changes": 45,
   "set-ups": 2,
-  "hours at the machine": 8.3,
+  "hours at the machine": 8.1,
   "hours of hands": 3.4
  },
  "old": {
   "clamping and handwork": 408,
   "cutter changes": 87,
   "set-ups": 9,
-  "hours at the machine": 13.1,
+  "hours at the machine": 13.0,
   "hours of hands": 8.2
  },
  "old, both halves side by side in every set-up": {
   "clamping and handwork": 284,
   "cutter changes": 51,
   "set-ups": 6,
-  "hours at the machine": 10.5,
+  "hours at the machine": 10.3,
   "hours of hands": 5.6
  },
  "old with the slot it can't reach": {
   "slot under the lip, not in that plan": 80,
   "set-ups": 11,
-  "hours at the machine": 14.5,
+  "hours at the machine": 14.3,
   "hours of hands": 9.6
  }
 }

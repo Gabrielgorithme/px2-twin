@@ -27,7 +27,7 @@ HandleBoneRight, HandleBoneLeft, their four walnut pieces and the middle wood. P
 | Screw holes, left | let the screws through | **5.3 instead of 5.0** | pins and lever pin place the halves; three hand-cut threads would bind in 5.0 |
 | Hollows, inside | weight only | **upper one goes, the other two 5.0 deep instead of 5.8** | the upper saved 1.9 g. At 5.0 their floor is the plate face's level, the 0.75 mm walls beside the field and the lowest screw go, and the toe keeps 2.6 of skin where a knock lands instead of 1.8 |
 | Rear upper corner of the first bar's slot | clears the key's bar | **R2.7 instead of R2** | the wall between this slot and the side plates' room was 0.8 thick, now 1.1 (thinner at the slot's rounded outer edge, before and after). The key as drawn still clears by 0.05 |
-| Foot of the stub behind the lever pocket, left | holds the band's end | **new round R1** | it stood on a sharp corner. The lever keeps its 0.30 through its whole swing |
+| Foot of the stub behind the lever pocket, left | holds the band's end | **round R0.5** | drawn as a sharp corner, though the floor cutter leaves this round anyway; R1 would take a 2 mm ball 11 deep. The lever keeps its 0.30 through its whole swing |
 | Heel of the butt | the outline | **R10 on both** (the right one was 11) | the halves meet there; 11 was only a SolidWorks failure |
 | Middle wood | fills the gap | **glued to the right half only** | glued to both, key and springs could never come out |
 | Side woods | - | undersides flat; `Cut_BackLedge`, `Cut_FrontLedge` and their corner rounds go, `Cut_PlateRoom` stays | follow the fields |
@@ -36,10 +36,10 @@ HandleBoneRight, HandleBoneLeft, their four walnut pieces and the middle wood. P
 
 | Feature | Why it stays |
 |---|---|
-| Pins, lever pin, key slots, stop step, crank window | the lock and its play. All cut in one clamping from the inside, so they are true to each other |
+| Pins (milled to 7.9, then the 8 mm hand reamer already on his tool list), lever pin, key slots, stop step, crank window | the lock and its play. All cut in one clamping from the inside, so they are true to each other |
 | R1 on the slots' edges (ball 2) | the bars press there; the contact solves are tuned to it |
 | R0.75 at the floor of the side plates' room (small corner radius, in steps) | the most loaded spot in the halves. R1.0 would leave 0.29 to the plates instead of 0.4 |
-| R1.5 corners at the neck's top (3 mm cutter, 1 mm2 in all) | the plates' sharp corners swing through there; the walls round them carry the key |
+| R1.5 corners at the neck's top | the plates' sharp corners swing through there; the walls round them carry the key. The 4 mm cutter leaves 1 mm2 in all, at most 0.5 high: a needle file, no long 3 mm cutter needed |
 | Wavy rear end of that room | follows the plates' path with the solved gap. One line instead would save seconds |
 | Screw spacers as loose parts | as part of a half they would cost 8.4 mm more plate over the whole face |
 | Curved outside, one surface over metal and walnut | the look and the feel in the hand. Half an hour of ball cutter |
@@ -50,7 +50,7 @@ Nine small edits per half, each a dimension, a deletion or one short sketch:
 - Delete `Cut_BackDeep`, `Cut_FrontDeep`, `Fillet_DeepCorners` with their sketches; in the woods `Cut_BackLedge`, `Cut_FrontLedge`, `Fillet_BackCorners`, `Fillet_FrontCorners`.
 - `Hollow_T` 5.0; the upper hollow's four lines out of `Sketch_Hollows`.
 - Right: `Tap_L` 7.8; `Heel_R` 10. Left: `Screw_D` 5.3; the head seats start on a plane at 10.2.
-- `Fillet_KeySlots`: that one edge in its own fillet, R2.7. Left: new fillet R1 at the stub's foot.
+- `Fillet_KeySlots`: that one edge in its own fillet, R2.7. Left: new fillet R0.5 at the stub's foot.
 
 Fold: the only metal added where something moves is the slot corner (key, checked) and the stub's foot (lever, checked). The rest lies under the walnut, inside the hollows and head seats, or is taken away; the outer skin moves nowhere else (height maps old against new, simulated), so the fold's gaps stay as solved.
 
@@ -69,10 +69,12 @@ The solved halves have the opened room and the flat fields. Left out: higher sea
 | Cutters run over the solids, scrap and bed (`reach.py`, `reach.json`; simulated, 0.2 grid, 0.1 left counts) | Not reached | Out of the collet's nut, 2 to spare |
 |---|---|---|
 | 1, insides | nothing over 0.15 mm2 | 11 |
-| 2, outsides, metal | 0 (1.0 mm2 without the 3 mm cutter) | 17; the edges 22 |
+| 2, outsides, metal | 1.0 mm2, the corners for the needle file (0 with a long 3 mm cutter) | 17; the edges 22 |
 | 2, walnut in | nothing over 0.15 mm2 | 17 |
 
-By MILL-REACH's table (provisional) 17 is comfortable and 22 is fine with 0.2 wide, 2 deep cuts, which is all the edges need. Cutters: flat 4, flat 4 with corner 0.5, ball 4, flat 3, ball 2; the 4 mm ones on a 4 mm shank, the 3 mm one with a thin part of 15.
+By MILL-REACH's table (final, 12-27) 17 and 22 are cut 0.2 wide and 6 deep at 2000 mm/min; no full-width cut is needed beyond 15. Cutters: flat 4, flat 4 with corner 0.5, ball 4, ball 2, a short flat 3 for the insides; the 4 mm ones on a 4 mm shank. **No tool to buy.**
+
+The coordinator's cut checker, a second program with its own method, replayed both clampings on each half alone with a 19 mm nut (simulated): 0.00 cm3 left on either part, no gouge, no hit; 1.3 mm2 of corner on the right half, 1.7 on the left.
 
 **Where an error of turning over goes:** outer shape, lever pocket (0.3 free), plate thickness at the neck (0.2 free), the wall in the slot corner. Nothing that carries the lock's fit. Walnut against metal: 0.
 
