@@ -346,3 +346,51 @@ The washer reads 453 MPa where the nut's edge starts (`w13`; the model's nut is 
 - Over the cycle: sear 1.27 mm (`s9` 1.21), 5x33 dowel 3.9 (2.33), moving cables 0.79 with the cable drawn at today's height; it is 1 mm higher at the knob, so the real gap is larger. Under the cable at the knob 0.5 mm, as today.
 - At rest: OutPlateV2 0.27, MidPlate2 0.3, handle 0.02 (its seat). Screw head to cable 2.5 (today 1.55), washer to SafetyBolt 9.4 at the slot's far end. The washer overhangs the nose by up to 2.5 mm if the slot is ever used to its far end.
 - `inside_corners`: along the cutter's axis the same list as `s9`, nothing sharp, nothing small. Bolt energy unchanged, 14.4 J.
+
+## 9. One straight slot along the cable's pull (MOUNT-TAKEUP, 12-25)
+Question: the old slot let the knob go 12 mm back, and from about 2.4 mm the pocket yielded in a dry fire. Tools: `takeup.py` (`takeup.json`), geometry `docs/cad/MOUNT-TAKEUP/Tensioner_drawn.step`.
+
+**Why it works.** The cable pulls at 41 to 42 deg at the dry-fire peak (40.5 to 42 in a shot, 25 cocked; simulated). A slot along 42 deg keeps the knob on one pull line, so its lever on the arm's root is the same at every place. No slot wall stands across the load either:
+the old one was 38 deg off, took about 3100 N on a line, and kept a mark. If friction gives way the knob runs into the slot's round front end, which fits the shoulder.
+
+**How much slot (one number, 2.7 mm of cable).** Cable window 2.0 (string sheet) + bedding left 0.1 (string sheet's own stop rule) + growth in use 0.4 (creep 0.02 % a day at 300 MPa, 165 mm, about 10 days cocked, `assumed`) + limbs and parts 0.2 (`assumed`). 1.0 of slot is 1.0 of cable uncocked, 0.96 cocked, so 2.8 mm of slot: **3.0 back and 0.5 forward** for a short cable.
+
+**Results at 5050 N, simulated (target 391 MPa, yield 460).**
+
+| Spot | Front end | CAD place, 0.5 back | Middle, 1.75 | Rear end, 3.5 |
+|---|---|---|---|---|
+| Pocket corner, arm alone, real pull (9 N up) | 346 | 343 | 349 | 337 |
+| Same, 30 N down | 366 | 364 | 368 | 355 |
+| Rear corner, arm alone, real pull | 328 | 330 | 333 | 325 (finer cut-out 325) |
+
+Whole contact at the front end (30 N down): pocket 359, finer cut-outs 382 then 391; rear corner 358, 358, 358; arm's front edge 272; slot edge under the shoulder **225 (old slot 362)**; faces under the knob 226; screw core 387 of 1080.
+The finer cut-outs read the pocket 1.07 times the arm-alone value for the same pull. With that factor the real pull gives 370 at the front, 367 at the CAD place, 373 in the middle, 360 at the rear: **u 0.78 to 0.81** (scaled).
+**Knob held at the rear end (`rear_holds`, 9.2 kN of clamp, friction 0.35, one density): it fails.** Pocket 344, rear corner 340, slot edge 234, but the arm's top face under the knob's foot reads **1031 MPa** (elastic), 1.5 mm3 over yield: the knob tips forward and the open slot leaves its foot without metal in front, so its rim digs in at two spots 45 deg either side of the pull.
+
+**Friction does not hold a normal shot either.** Both faces grip 2 x friction x clamp: 1040 N at 5.2 kN and 0.10, against 1350 N in a shot (2025 with a margin of 1.5). So the straight slot alone is dropped.
+
+**A loose piece ahead of the screw (tried, dropped):** 3.5 long, 0.05 lower than the arm, 5.2 kN, friction 0.10: it stops the sliding, the slot walls read 207, but the face under the foot still 620 MPa (`tip_spacer_lo_c`, arm's end alone, coarse). A piece exactly as high as the arm (`tip_flush_lo`, 73 000 nodes, 6.3 kN, friction 0.10) also carries the foot, and still reads 436 MPa there, u 0.95: over the target even with a perfect fit.
+
+## 10. A plain hole, and a knob sized to the cable (in his CAD since 12-26, Gabriel's yes)
+Hole D10.1 at today's knob place (`Tensioner_hole.step`, the part saved in his CAD equals it, 0.000 mm; 0 rebuild errors, 81.6 g, same outline and height). The screw always bears in a full round and the foot has metal all round, which the slot does not give: at its front end the faces read 226 MPa at 5.8 kN of clamp, but 649 at 10.9 kN (`tip_front_hi`, friction 0.35, arm's end alone), where the foot's rim crosses the open slot behind it. Nothing can slide.
+- **Take-up:** a groove floor of D15.0 to D17.4 takes up 0 to 2.8 mm of cable, 2.7 needed (`docs/strings/knob_size.py`, computed, cord radii assumed).
+- **Eye:** closed at 22 from the pin in place of 17. Left at 17, the legs of the eye open so far on the largest knob that each carries 0.76 of the pull (0.59 on the old D12 knob, which the assumed 4777 N was made for), and the eye would not slip over the rim. At 22: 0.55 to 0.59, 2.5 mm of slack over the largest rim, and every bend is wider than on today's knob or equal.
+- **Cam timing and limb strain:** the way from the knob's axis to the cam is the same for every size, so only the misfit of the size counts: at most 0.5 mm long, -8 N at the nut, -0.5 J, strain 0.01 % lower. Never short.
+- **Pull line:** the eye wraps the knob evenly, so the cable pulls through the knob's axis at the same height for every size: lever arm on the arm and bending of the screw should not change (by reasoning; `hole_big` is to confirm it).
+- **Room:** the largest knob and its eye keep 13.1 mm to the nearest part over the cycle (5x33 dowel; today 13.9; cams, cords and the arm left out) (`docs/cad/MOUNT-TAKEUP/room_knob.json`).
+- **Arm's end alone, knob floor D17.4, 5050 N (coarse, one density):** at 6.8 kN of clamp and friction 0.10 the arm reads 240 MPa, the knob's bore 358 (coarse mesh; 241 on a finer one, `edge_big`), the screw's core 504; at 13.8 kN and 0.35: 261, 319 and 720 (of 1080). The solve's clamp is higher than the 5.2 to 9.2 kN aimed at probably because the short model is stiffer (not checked).
+- **Same with today's knob, floor D15.0:** 6.5 kN and 0.10: arm 276, screw core 504, knob's bore 488 at one node of a coarse mesh. At 13.1 kN and 0.35: 250, 700, 349.
+- **Both edges on one mesh (`edge_small`, arm's end alone, 6.6 kN, friction 0.10, today's knob):** knob's bore 225, whole knob 242. The 488 was the coarse mesh.
+  Hole's top edge: 230 to 235 all along the loaded side on every mesh. The higher readings (276, 361, 414 on three meshes) are each one mid-side node that lies just off the round; the node 0.15 mm beside the 361 reads 235. Element means there: 225, 224, 217 MPa. A fourth, finest mesh (`edge_small_fine`, 92 000 nodes) gives 225, single nodes 281, 261, 238. So about **235, u 0.51**, simulated, element means on four meshes within 4 %.
+  Largest knob, same case (`edge_big`, 6.9 kN): bore 241, u 0.52, one density.
+- **Whole arm with the hole, 5050 N, friction 0.2, 12.7 to 13.7 kN of clamp (the top of what the nut can give; `hole_big`, `hole_small`), then finer cut-outs (`sub`):**
+
+  | Spot | Largest knob, D17.4 floor | Today's knob, D15.0 floor |
+  |---|---|---|
+  | Pocket corner, whole / cut-out 0.25 / 0.12 | 341 / 362 / **371**, u 0.81 | 357 / 380 / **390**, u 0.85 |
+  | Rear corner, same | 336 / 336 / **336**, u 0.73 | 356 / 357 / **357**, u 0.78 |
+  | Hole's wall and edges | 216 | 212 |
+  | Knob, anywhere / its bore | 175 / 175 | 280 / 217 |
+  | Screw core (of 1080) | 772, u 0.71 | 767, u 0.71 |
+
+  The larger knob does not load the arm more, as reasoned. The two differ by how the meshed groove load leans: 4 N down on the largest knob, 30 N down on today's (the real cable climbs, 9 N up; the arm alone reads 6 % less with that, section 9), so today's knob is on the safe side: about 368 MPa, u 0.80, at the real pull (`scaled`).
