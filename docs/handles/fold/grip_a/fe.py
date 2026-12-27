@@ -215,7 +215,7 @@ def tongue_case(z):
     if z < 1:
         c["refine"] = [r | {"h": z * r["h"]} if i < 6 else r | {"h": 1.6 * r["h"]} if r["at"][2] < -60 else r for i, r in enumerate(c["refine"])]
         c["h"] *= 1.15
-    c["refine"] += [{"at": v3(L.loc(22.2, 13.3), y), "r": 1.1, "h": 0.25 * z} for y in (4.8, 5.8, 6.6)]      # where bar and slot press on each other: the peak lies 0.3 to 0.4 mm under the surface; 0.66 and 0.48 mm there gave 271 and 338 MPa
+    c["refine"] += [{"at": v3(L.loc(23.4, 13.2), y), "r": 1.2, "h": 0.25 * z} for y in (4.8, 5.8, 6.6)]      # where bar and slot press on each other: the peak lies 0.3 to 0.4 mm under the surface; 0.66 and 0.48 mm there gave 271 and 338 MPa
     c["refine"] += [{"at": [-305.26, 4.05, -26.29], "r": 1.0, "h": 0.3 * z}]      # the bar's R1.5 beside its nose's R1.3: a thin crescent the mesher needs small elements for
     return c
 
@@ -223,7 +223,7 @@ def tongue_case(z):
 def tongue_spot(z):
     """third mesh of the pressed spot alone, 0.125 mm where the 0.18 mm mesh has its peaks (key and bones), the rest as the first mesh"""
     c = tongue_case(1.0)
-    c["refine"].append({"at": v3(L.loc(23.1, 13.2), 5.3), "r": 0.8, "h": 0.125 * z})
+    c["refine"].append({"at": v3(L.loc(23.5, 13.2), 5.2), "r": 0.8, "h": 0.125 * z})
     return c | {"name": "gripa_tongue_down_spot"}
 
 
