@@ -41,6 +41,7 @@ PARTS = {
     "HandleKey": ("HandleKey", "key", frame(B, KEY)),
     "HandleLever": ("HandleLever", "lever_sharp", frame(PV + Y(9.5), PAD)),
     "HandleWoodMiddle": ("HandleWoodMiddle", "core", frame(np.array([-288.5754, 0, LIFT - 30]), (0.95106, 0, -0.30902))),
+    "HandleBoneRight": ("HandleBoneRight", "bone right", frame(np.array([-288.5754, 0, LIFT - 30]), (0.95106, 0, -0.30902))),
     "HandleBowPiece": ("HandleBowPiece", "bow piece", frame(M6, FN, (0, -1, 0))),
 }
 
@@ -48,6 +49,9 @@ PARTS = {
 on_pin = lambda q, x, z, r: np.abs(np.hypot(q[:, 0] - x, q[:, 2] - z) - r) < 0.01
 _f = np.radians(15.25)
 _seat = lambda q: np.abs((q[:, 0] - 19.6) * -math.cos(_f) + (q[:, 2] + 18.06) * math.sin(_f) - 6.7) < 0.01
+_uv = lambda q: ((q[:, 0] + 36.73) * math.cos(math.radians(6)) + (q[:, 2] + 15.83) * math.sin(math.radians(6)), (q[:, 2] + 15.83) * math.cos(math.radians(6)) - (q[:, 0] + 36.73) * math.sin(math.radians(6)))      # along and across the key, from pin B
+_in = lambda q, a, b: (q[:, 1] < -a) & (q[:, 1] > -b)
+_line = lambda q, deg, off: np.abs(-q[:, 0] * math.sin(math.radians(deg)) + q[:, 2] * math.cos(math.radians(deg)) - off) < .006
 _far = lambda q, a: np.hypot(q[:, 1], q[:, 0] * -math.sin(a) + q[:, 2] * math.cos(a)) > 1.7                 # off the bore of a set screw through the part's origin
 _long = lambda q: (np.abs(q[:, 1]) < 1.6) & ~on_pin(q, 0, 0, 4) & ~on_pin(q, -23.06, 22.9, 4) & _far(q, math.radians(45)) & _far(q, math.radians(135.2))
 # where a part touches or carries: spots of the CAD surface picked in the part's own frame
@@ -58,6 +62,10 @@ CARRY = {
     "HandleLever": {"pin bores": lambda q: on_pin(q, 0, 0, 3)},
     "HandleWoodMiddle": {"front": lambda q: (np.abs(q[:, 1]) < 4.1) & (q[:, 0] > 30) & (np.hypot(q[:, 0] - 36, q[:, 2] + 113) > 9), "back": lambda q: (np.abs(q[:, 1]) < 4.1) & (q[:, 0] < 1) & (q[:, 2] < -15), "butt": lambda q: (np.abs(q[:, 1]) < 4.1) & (np.abs(q[:, 0] * .2546 + q[:, 2] * .967 + 109.3) < .02),
                          "key room": lambda q: (np.abs(q[:, 1]) < 4.1) & (q[:, 0] < 13) & (q[:, 2] > -15.5) & (q[:, 2] < -7), "spring room": lambda q: (np.abs(q[:, 1]) < 4.1) & (q[:, 0] > 17) & (q[:, 0] < 27.5) & (q[:, 2] > -12.5) & (q[:, 2] < -5), "holes": lambda q: on_pin(q, 19, -30, 5.15) | on_pin(q, 18, -56, 5.15) | on_pin(q, 18, -90, 5.15) | on_pin(q, 9.2, -3.05, 3.2)},
+    "HandleBoneRight": {"pin bores": lambda q: (on_pin(q, -53.01, -18.8, 4) | on_pin(q, -36.73, -15.83, 4)) & _in(q, 4.3, 9.1), "lever pin": lambda q: on_pin(q, 9.2, -3.05, 3) & _in(q, 4.3, 9.1),
+                        "slot, folded lock": lambda q: _in(q, 4.3, 9.1) & (np.abs(np.abs(_uv(q)[1]) - 3.5) < .006) & (_uv(q)[0] > 10.8) & (_uv(q)[0] < 19.2), "slot, down lock": lambda q: _in(q, 4.3, 9.1) & ((np.abs(_uv(q)[1] - 7.6) < .006) | (np.abs(_uv(q)[1] - 13.2) < .006)) & (_uv(q)[0] > 21.1) & (_uv(q)[0] < 35),
+                        "inside face": lambda q: np.abs(q[:, 1] + 4.2) < .003, "plate face": lambda q: np.abs(q[:, 1] + 9.2) < .003, "deeper fields' floor": lambda q: np.abs(q[:, 1] + 6.2) < .003, "stop under the bow body": lambda q: _in(q, 4.3, 6.9) & _line(q, 18, 9) & (q[:, 0] > -34) & (q[:, 0] < -8),
+                        "side plates' edge": lambda q: _in(q, 7.8, 9.1) & _line(q, 24.8, 2.2) & (q[:, 0] > -26), "outside, toe and butt": lambda q: (q[:, 1] < -9.4) & (np.abs(q[:, 0] - 18) > 7), "front and back edge": lambda q: _in(q, 4.3, 9.1) & (q[:, 2] < -31) & ((q[:, 0] < 0) | (q[:, 0] > 33)) & (q[:, 2] > -104)},
     "HandleBowPiece": {"bow face": lambda q: np.abs(q[:, 0]) < .005, "pin bores": lambda q: on_pin(q, 19.6, -18.06, 4) | on_pin(q, 33.69, -15.57, 4), "seat": lambda q: _seat(q) & (np.abs(q[:, 1]) < 2.6) & (q[:, 2] < -16),
                        "room's walls": lambda q: np.abs(np.abs(q[:, 1]) - 4.2) < .005, "ears' sides": lambda q: (np.abs(np.abs(q[:, 1]) - 9.2) < .005) & (q[:, 0] > 14), "head seats": lambda q: np.abs(q[:, 0] - 8) < .005},
 }

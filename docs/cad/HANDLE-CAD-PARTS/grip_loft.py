@@ -46,3 +46,28 @@ def half_grip(side=1, rows=GRIP):
     d.ClearSelection2(True)
     print("%5.1f s Boss_Grip" % (time.time() - T0), mass(d)["volume_mm3"], "bodies", len(bodies(d)), rebuild(d))
     return names
+
+
+def butt_round(toe=2.7, side=7.6, heel=11.0):
+    """The round where the loft meets the butt: its radius runs from the toe's tip over the side to the heel, one named radius at each of the three corners of the rim."""
+    fm, sm = cast(d.FeatureManager, "IFeatureManager"), cast(d.SelectionManager, "ISelectionMgr")
+    d.ClearSelection2(True)
+    n = 0
+    for e, x in find_edges(d):
+        if x["key"].startswith("Boss_Grip:bspline|Cut_Butt"):
+            sd = sm.CreateSelectData()
+            sd.Mark = 1
+            n += bool(cast(e, "IEntity").Select4(True, sd))
+    assert n == 2, n
+    arr = lambda *v: VARIANT(pythoncom.VT_ARRAY | pythoncom.VT_R8, list(v))
+    f = fm.FeatureFillet3(195, side / 1e3, side / 1e3, 0, C.swFeatureFilletType_VariableRadius, 0, 0, arr(toe / 1e3, side / 1e3, heel / 1e3), arr(0, 0, 0), arr(0, 0, 0), arr(0, 0, 0), arr(), arr(), arr())
+    assert f is not None, "variable round refused"
+    f = cast(f, "IFeature")
+    f.Name = "Fillet_Butt"
+    dd = f.GetFirstDisplayDimension()
+    for _ in range(3):
+        D = cast(cast(dd, "IDisplayDimension").GetDimension2(0), "IDimension")
+        D.Name = {toe: "Toe_R", side: "Side_R", heel: "Heel_R"}[round(D.Value, 3)]
+        dd = f.GetNextDisplayDimension(dd)
+    d.ClearSelection2(True)
+    return {"feature": "Fillet_Butt", "volume_mm3": mass(d)["volume_mm3"], "bodies": len(bodies(d)), "errors": rebuild(d)}

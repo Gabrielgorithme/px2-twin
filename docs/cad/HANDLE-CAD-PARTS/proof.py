@@ -5,6 +5,7 @@ TESTS = {
     "HandleLinkShort": [("Pins_L@Sketch_Link", 20.6, "+"), ("BowEnd_R@Sketch_Link", 6.6, "-")],
     "HandleLinkLong": [("Pins_L@Sketch_Link", 33, "+"), ("DownWedge_A@Sketch_Link", 5), ("Outer_R@Fillet_EdgeOuter", 1.5, "+")],
     "HandleKey": [("Crown_X@Plane_Crown", 24.2), ("NoseStock_Z@Sketch_Rod", 13.4), ("Foot_R@Fillet_FirstBarFoot", 0.9, "+"), ("Slot_X@Sketch_CrankSlot", 44)],
+    "HandleBoneRight": [("Slot2_L@Sketch_KeySlots", 18, "-"), ("PlateEdge_D@Sketch_PlatePocket", 2.4), ("Deep_T@Cut_BackDeep", 3.2, "-"), ("Screw_D@Sketch_Screws", 5, "-"), ("Plate_T@Boss_Neck", 5.2, "+")],
     "HandleLever": [("Pad_H@Sketch_Arm", 11, "+"), ("Crank_L@Sketch_Arm", 8.6), ("Ball_R", 4.8)],
 }
 import glob

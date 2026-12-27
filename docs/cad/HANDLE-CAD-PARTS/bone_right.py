@@ -29,9 +29,8 @@ with quiet():
     # butt
     butt = SK("Sketch_Butt", SIDE, XZ(a=(-15, -109.05), b=(75, -132.8), c=(75, -145), e=(-15, -145)), {"Butt": ("line", "a", "b"), "End1": ("line", "b", "c"), "Low": ("line", "c", "e"), "End2": ("line", "e", "a")},
               [("along_x", "Low"), ("along_z", "End1"), ("along_z", "End2")], {"Butt_A": ("angle", "Low", "Butt", 14.75), "Butt_Z": ("dist", "Butt", "O", 109.3), "Back_X": ("x", "O", "a", 15), "Front_X": ("x", "O", "b", 75), "Low_Z": ("z", "O", "c", 145)}, why={"Butt_A": "the butt's line of the solved grip"})
-    done(extrude_named(d, "Sketch_Butt", "Cut_Butt", cut=True, through=True))
-    rim = [[v * 1e3 for v in x["mid"]] for _, x in find_edges(d) if x["key"].startswith("Boss_Grip:bspline|Cut_Butt")]
-    step(fillet_named(d, "Fillet_Butt", 7, near=rim, radius_name="Butt_R"))
+    step(extrude_named(d, "Sketch_Butt", "Cut_Butt", cut=True, through=True))
+    step(butt_round())
     # inside face
     SK("Sketch_Inside", SIDE, XZ(a=(-60, 30), b=(75, 30), c=(75, -140), e=(-60, -140)), {"T": ("line", "a", "b"), "F": ("line", "b", "c"), "L": ("line", "c", "e"), "B": ("line", "e", "a")}, [("along_x", "T"), ("along_x", "L"), ("along_z", "F"), ("along_z", "B")],
        {"Top_Z": ("z", "O", "a", 30), "Low_Z": ("z", "O", "c", 140), "Back_X": ("x", "O", "a", 60), "Front_X": ("x", "O", "c", 75)})
@@ -51,11 +50,14 @@ with quiet():
             {"LobeA_R": ("rad", "LobeA", 8.9), "LobeB_R": ("rad", "LobeB", 10.6), "Flat_Z": ("z", "O", "a", 27), "Flat_X": ("x", "O", "b", 43.7), "Web_R": ("rad", "Web", 11), "Web_X": ("x", "O", "W", 11.35), "Web_Z": ("z", "O", "W", 30.4), "In_Z": ("z", "O", "g", 30), "In_X": ("x", "O", "h", 14), "Top_A": ("angle", "Flat", "Top1", 18), "Top_D": ("dist", "Top1", "O", 9),
              "NeckCorner_R": ("rad", "NeckCorner", 3.5), "NotchLow_R": ("rad", "NotchLow", 3.5), "NotchLow_X": ("x", "O", "N", 41.35)}, refs={"PA": sketch_ref(d, pl, "PA"), "PB": sketch_ref(d, pl, "PB")})
     step(extrude_named(d, "Sketch_Neck", "Boss_Neck", 5, "Plate_T", toward="-y"))
+    # hand edges round the web of the thumb
+    for n, r, y in (("Fillet_WebOutside", 2.5, -9.2), ("Fillet_WebInside", 1.5, -4.2)):
+        step(fillet_named(d, n, r, near=[(-24, y, -25.9 + (33.45 - 24) * math.tan(math.radians(17.67)))], radius_name="Web_R"))
     # top, under the bow body
-    SK("Sketch_Top", SIDE, XZ(a=(-60, -10.03), b=(-7.09, 7.16), S=(-5.22, 1.45), c=(-4.95, 7.45), e=(1.75, 7.15), R=(1.95, 11.15), f=(3.2, 7.35), g=(31.3, 16.5), Q=(32.5, 12.7), h=(35.3, 15.5), i=(46, 4.8), j=(46, 45), k=(-60, 45)),
+    SK("Sketch_Top", SIDE, XZ(a=(-60, -10.03), b=(-7.09, 7.16), S=(-5.22, 1.45), c=(-4.95, 7.45), e=(1.75, 7.15), R=(1.95, 11.15), f=(3.2, 7.35), g=(30, 16.05), Q=(31.55, 11.3), h=(35.1, 14.8), i=(46, 3.9), j=(46, 45), k=(-60, 45)),
        {"Top1": ("line", "a", "b"), "Step1": cw("S", "b", "c"), "Step": ("line", "c", "e"), "Step2": ccw("R", "e", "f"), "Top2": ("line", "f", "g"), "Corner": cw("Q", "g", "h"), "Exit": ("line", "h", "i"), "F": ("line", "i", "j"), "Over": ("line", "j", "k"), "Bk": ("line", "k", "a")},
        [("collinear", "Top1", "NTop"), ("parallel", "Top2", "Top1"), ("along_x", "Over"), ("along_z", "F"), ("along_z", "Bk")] + [("tangent", *x) for x in (("Top1", "Step1"), ("Step1", "Step"), ("Step", "Step2"), ("Step2", "Top2"), ("Top2", "Corner"), ("Corner", "Exit"))],
-       {"Step1_R": ("rad", "Step1", 6), "Step_A": ("angle", "Over", "Step", 2.5), "Step_X": ("x", "O", "c", 4.95), "Step2_R": ("rad", "Step2", 4), "Top2_D": ("dist", "Top2", "O", 6), "Corner_R": ("rad", "Corner", 4), "Exit_A": ("angle", "F", "Exit", 45), "Exit_X": ("x", "O", "i", 46), "Exit_Z": ("z", "O", "i", 4.8), "Over_Z": ("z", "O", "j", 45), "Back_X": ("x", "O", "a", 60)},
+       {"Step1_R": ("rad", "Step1", 6), "Step_A": ("angle", "Over", "Step", 2.5), "Step_X": ("x", "O", "c", 4.95), "Step2_R": ("rad", "Step2", 4), "Top2_D": ("dist", "Top2", "O", 5.5), "Corner_R": ("rad", "Corner", 5), "Exit_A": ("angle", "F", "Exit", 45), "Exit_X": ("x", "O", "i", 46), "Exit_Z": ("z", "O", "i", 3.9), "Over_Z": ("z", "O", "j", 45), "Back_X": ("x", "O", "a", 60)},
        refs={"NTop": sketch_ref(d, nk, "Top1")})
     step(extrude_named(d, "Sketch_Top", "Cut_Top", cut=True, through=True))
     # the walnut's two fields: plate face at 9.2, with a deeper middle that holds the wood
@@ -76,10 +78,12 @@ with quiet():
        [("parallel", n + k, "PKey") for n in ("Low", "Top") for k in "ab"] + [("perpendicular", n + k, "PKey") for n in ("Front", "Rear") for k in "ab"],
        {"Slot1Rear_U": ("dist", "PB", "Reara", 8.7), "Slot1_L": ("dist", "Reara", "Fronta", 12.6), "Slot1Low_V": ("dist", "PB", "Lowa", 3.5), "Slot1_H": ("dist", "Lowa", "Topa", 7), "Slot2Rear_U": ("dist", "PB", "Rearb", 19.5), "Slot2_L": ("dist", "Rearb", "Frontb", 17.6), "Slot2Low_V": ("dist", "PB", "Lowb", 7.6), "Slot2_H": ("dist", "Lowb", "Topb", 5.6)},
        refs={"PB": sketch_ref(d, pl, "PB"), "PKey": sketch_ref(d, pl, "KeyLine")})
-    step(extrude_named(d, "Sketch_KeySlots", "Cut_KeySlots", 5, "Plate_T", cut=True, toward="-y"))
+    step(extrude_named(d, "Sketch_KeySlots", "Cut_KeySlots", 8, "Clear_L", cut=True, toward="-y"))
     mid = lambda p: (p[0], -6.7, p[1])
     step(fillet_named(d, "Fillet_KeySlots", 2, near=[mid(p) for p in (*k1, k2[1], k2[2])], radius_name="Slot_R", tangent=False))
     step(fillet_named(d, "Fillet_Slot2Rear", 1.5, near=[mid(p) for p in (k2[0], k2[3])], radius_name="SlotRear_R", tangent=False))
+    low = [K(15, -3.5), K(28, 7.6)]
+    step(fillet_named(d, "Fillet_SlotEdges", 1, near=[(p[0], -4.2, p[1]) for p in low] + [(low[0][0], -9.2, low[0][1])], radius_name="Edge_R"))
     # pins
     SK("Sketch_Pins", "Plane_Inside", AT(-4.2, PA=PA, PB=PB, PV=(9.2, -3.05)), {"PinA": ("circle", "PA", 8), "PinB": ("circle", "PB", 8), "LeverPin": ("circle", "PV", 6)}, [("equal", "PinA", "PinB"), ("coincident", "PA", "QA"), ("coincident", "PB", "QB"), ("coincident", "PV", "QV")],
        {"Pin_D": ("dia", "PinA", 8), "LeverPin_D": ("dia", "LeverPin", 6)}, refs={"QA": sketch_ref(d, pl, "PA"), "QB": sketch_ref(d, pl, "PB"), "QV": sketch_ref(d, pl, "PV")})
@@ -100,6 +104,9 @@ with quiet():
        {"Rim1_R": ("rad", "Rim1", 66.7), "Rim1_Z": ("z", "O", "b", 38.8), "Rim2_R": ("rad", "Rim2", 212.3), "Rim2_X": ("x", "O", "c2", 243.6), "Rim2_Z": ("z", "O", "c2", 60.3), "Rim3_Z": ("z", "O", "c", 82.85), "Rim3_R": ("rad", "Rim3", 85.8), "Top_Z": ("z", "O", "a", 27.6), "Low_Z": ("z", "O", "e", 103)},
        refs={"P1": sketch_ref(d, ff, "c1"), "P3": sketch_ref(d, ff, "c3"), "Pg": sketch_ref(d, ff, "c"), "Ph": sketch_ref(d, ff, "b"), "B2": sketch_ref(d, ff, "Border2")})
     step(extrude_named(d, "Sketch_FrontDeep", "Cut_FrontDeep", 3, "Deep_T", cut=True, toward="+y"))
+    ed = [x for _, x in find_edges(d) if x["curve"] == "line" and abs(abs(x.get("dir", (0, 0, 0))[1]) - 1) < 1e-6 and abs(x["mid"][1] * 1e3 + 7.7) < .01 and (x["mid"][2] > -.0277 or x["mid"][2] < -.1029)]
+    print(len(ed), "corners of the deeper fields")
+    step(fillet_named(d, "Fillet_DeepCorners", 1.6, near=[[v * 1e3 for v in x["mid"]] for x in ed], radius_name="Corner_R", tangent=False))
     # room of the frame's side plates while the handle turns: their lower edge, and the hole-like ends where the cutter passes their sharp corners
     plane_named(d, "Plane_PlatePocket", SIDE, offset_mm=7, flip=True, offset_name="Pocket_Y")
     pp = SK("Sketch_PlatePocket", "Plane_PlatePocket", AT(-7, a=(-31.9, 35), b=(-31.9, -4.25), c1=(-30.4, -4.25), c=(-31.05, -5.6), H=(-31.6, -7), e=(-30.1, -7.05), f=(-30.6, -9.8), c2=(-29.1, -9.9), g=(-27.85, -10.7), M=(-26.7, -11.3), h=(-27.22, -10.13), i=(62, 31.05), j=(62, 35)),
@@ -115,16 +122,15 @@ with quiet():
        {"Rear_X": ("x", "O", "b", 19), "Corner_R": ("rad", "Corner", 1.5), "Corner_Z": ("z", "O", "c1", 13.05), "Lip_R": ("rad", "Lip", 1.3), "Front_X": ("x", "O", "g", 45), "Over_Z": ("z", "O", "g", 30)}, refs={"PEdge": sketch_ref(d, pp, "PlateEdge")})
     step(extrude_named(d, "Sketch_PlateCorner", "Cut_PlateCorner", 13, "Corner_Y", cut=True, toward="-y"))
     # hollows from the inside, hidden: weight only
-    w = {"a1": (14.2, -36.2), "a2": (24.1, -36.2), "a3": (22.4, -49.75), "a4": (14.1, -49.75), "b1": (13, -62.2), "b2": (21.6, -62.2), "b3": (23, -83.75), "b4": (13, -83.75), "t1": (13, -95.3), "t2": (27.2, -95.3), "t3": (40.4, -120.05), "t4": (7, -111.25)}
+    w = {"a1": (14.1, -36.2), "a2": (24.1, -36.2), "a3": (22.4, -49.75), "a4": (14.1, -49.75), "b1": (13, -62.2), "b2": (21.6, -62.2), "b3": (23, -83.75), "b4": (13, -83.75), "t1": (13, -95.3), "t2": (27.2, -95.3), "t3": (40.4, -120.05), "t4": (7, -111.25)}
     hs = SK("Sketch_Hollows", "Plane_Inside", AT(-4.2, **w), {n + k: ("line", k + str(i + 1), k + str((i + 1) % 4 + 1)) for k in "abt" for i, n in enumerate(("Top", "Front", "Low", "Rear"))},
-            [("along_x", n + k) for n, k in (("Top", "a"), ("Low", "a"), ("Top", "b"), ("Low", "b"), ("Top", "t"))] + [("along_z", "Rearb"), ("parallel", "Lowt", "PButt")],
-            {"Upper_X": ("x", "O", "a4", 14.1), "UpperTop_Z": ("z", "O", "a1", 36.2), "UpperLow_Z": ("z", "O", "a4", 49.75), "UpperTopRear_X": ("x", "O", "a1", 14.2), "UpperTopFront_X": ("x", "O", "a2", 24.1), "UpperLowFront_X": ("x", "O", "a3", 22.4),
-             "Middle_X": ("x", "O", "b1", 13), "MiddleTop_Z": ("z", "O", "b1", 62.2), "MiddleLow_Z": ("z", "O", "b4", 83.75), "MiddleTop_W": ("len", "Topb", 8.6), "MiddleLow_W": ("len", "Lowb", 10),
-             "Toe_X": ("x", "O", "t1", 13), "ToeTop_Z": ("z", "O", "t1", 95.3), "ToeTop_W": ("len", "Topt", 14.2), "ToeFront_A": ("angle", "Topt", "Frontt", 118), "ToeRear_A": ("angle", "Topt", "Reart", 110.5), "Toe_Wall": ("dist", "Lowt", "PButt", 3.4)}, refs={"PButt": sketch_ref(d, butt, "Butt")})
+            [("along_x", n + k) for n, k in (("Top", "a"), ("Low", "a"), ("Top", "b"), ("Low", "b"), ("Top", "t"))] + [("along_z", "Reara"), ("along_z", "Rearb"), ("parallel", "Lowt", "PButt")],
+            {"Upper_X": ("dist", "Reara", "O", 14.1), "UpperTop_Z": ("dist", "Topa", "O", 36.2), "UpperLow_Z": ("dist", "Lowa", "O", 49.75), "UpperTop_W": ("len", "Topa", 10), "UpperLow_W": ("len", "Lowa", 8.3),
+             "Middle_X": ("dist", "Rearb", "O", 13), "MiddleTop_Z": ("dist", "Topb", "O", 62.2), "MiddleLow_Z": ("dist", "Lowb", "O", 83.75), "MiddleTop_W": ("len", "Topb", 8.6), "MiddleLow_W": ("len", "Lowb", 10),
+             "Toe_X": ("x", "O", "t1", 13), "ToeTop_Z": ("dist", "Topt", "O", 95.3), "ToeTop_W": ("len", "Topt", 14.2), "ToeFront_A": ("angle", "Topt", "Frontt", 118), "ToeRear_A": ("angle", "Topt", "Reart", 110.5), "Toe_Wall": ("dist", "Lowt", "PButt", 3.4)}, refs={"PButt": sketch_ref(d, butt, "Butt")})
     step(extrude_named(d, "Sketch_Hollows", "Cut_Hollows", 5.8, "Hollow_T", cut=True, toward="-y"))
     ed = [x for _, x in find_edges(d) if x["curve"] == "line" and abs(abs(x.get("dir", (0, 0, 0))[1]) - 1) < 1e-6 and abs(x["mid"][1] * 1e3 + 7.1) < .01 and x["mid"][2] < -.034]
     print(len(ed), "corners of the hollows")
     step(fillet_named(d, "Fillet_Hollows", 3, near=[[v * 1e3 for v in x["mid"]] for x in ed], radius_name="Hollow_R", tangent=False))
-state["bone"] = {"mass": mass(d), "check": part_check(d)}
-print(state["bone"])
-stl("HandleBoneRight")
+finish("HandleBoneRight", (SMDB, "7075-T6 (SN)"), "7075-T6. The three screw holes and the pin holes on the inside face locate the outside set-up. Tap M5 through the three 4.2 holes. The butt, front and back are taken flush with the walnut glued in. Break sharp edges 0.3.",
+       "Folding handle: right metal side of the grip, with its two pins")
