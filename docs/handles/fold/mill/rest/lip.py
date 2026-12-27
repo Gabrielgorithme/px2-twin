@@ -12,7 +12,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 FOLD, ROOT = HERE.parents[1], HERE.parents[4]
-EASY = "43e0a686"
+EASY = "a36096c7"
+GROOVE = ('K["bar1"][1] + 0.6, 6)', 'K["bar1"][1] + 1.8, 6)')      # HANDLE-EASY-MILL's last change to the key (its groove runs past the round at the first bar's foot), made after that commit
 sys.path.insert(0, str(ROOT))
 
 
@@ -22,7 +23,11 @@ def module(name):
     m = types.ModuleType(name)
     m.__file__ = str(FOLD / "easy_mill" / (name + ".py"))
     sys.modules[name] = m
-    exec(compile(subprocess.run(["git", "show", f"{EASY}:{p}"], cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8"), p, "exec"), m.__dict__)
+    src = subprocess.run(["git", "show", f"{EASY}:{p}"], cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8")
+    if name == "easy":
+        assert src.count(GROOVE[0]) == 1
+        src = src.replace(*GROOVE)
+    exec(compile(src, p, "exec"), m.__dict__)
     return m
 
 
@@ -79,8 +84,8 @@ def main():
         r = fe.solve(c, timeout_s=5400.0)
         f = HERE / "fe.json"
         out = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-        k = f"tongue_down lip {lip} key {bar}" + " fine" * fine
-        out[k] = {"key": r["key"], "nodes": r["n_nodes"], "max_disp_mm": round(float(r["max_disp"]), 3), "contact_MPa": r.get("peak_cpress") and round(r["peak_cpress"]),
+        k = f"tongue_down lip {lip} key {bar} crown R60" + " fine" * fine
+        out[k] = {"easy_mill": EASY + " + groove", "key": r["key"], "nodes": r["n_nodes"], "max_disp_mm": round(float(r["max_disp"]), 3), "contact_MPa": r.get("peak_cpress") and round(r["peak_cpress"]),
                   "reactions_N": {a: np.round(v).tolist() for a, v in r["reactions"].items()}, "warnings": [str(w)[:260] for w in (r.warnings or [])], "parts": S.F.peaks(r, S.G.PART["tongue"])}
         f.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(k, json.dumps(out[k]), flush=True)
