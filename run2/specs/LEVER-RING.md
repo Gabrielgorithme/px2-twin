@@ -1,0 +1,35 @@
+# LEVER-RING: the mid arm's screw clear of the trigger pocket, the crank pin better held
+
+## Why
+Milling review of 12-27 (`C:/PX2work/scratch/mill_all/plates/DESIGN.md` parts 1 to 3, `lever.png`, `midarm.png`, `changes.json`), after Gabriel's "very clever part that do their jobs excellently and are as easy to machine as they could be".
+- **Fault:** on the right mid arm the rear M3 tie screw's head recess breaks into the trigger pocket: a slit of about 0.5 x 2 mm with a knife edge, the head 0.17 mm inside the pocket.
+- **Gain:** the crank pin bends across an empty 1.05 mm gap on each side of the mid arm (hand calculation 581 MPa at 645 N). A 7 mm ring, 0.95 high, round the hole on each cocking arm's inner face guides the mid arm sideways and brings the pin to about 465 MPa. Closing the hole on the outside keeps the pin from walking out; the recess for a pin head that no longer exists goes.
+
+## Inputs to use, not re-derive
+- That folder (read only); `git grep -n -i "PlateMidarm\|PlateArm\|crank pin" -- docs/established docs/handoffs`; the lever's loads in `px2_twin/effort/rows.json`
+
+## Lock lines
+`run2/lock/6_solidworks.md`: the feature that makes the shape is corrected, named round dimensions, copies first, backup. Geometry that buys margin and is not much harder to cut is done without asking, shown after.
+
+## Files
+- Change in his CAD: `PlateMidarmV2`, `PlateMidarmV2_M` (one screw's place), `PlateArm`, `PlateArm_ M` (ring, closed hole, old recess), the crank pin's length; `SliderBody_OutPlateV2` pair: the old sear stop's 3 mm hole, only if nothing uses it; shopping list and screw lists if a length changes; change record with its line in `classification.json`
+- Must not change: **the outer step at the hinge stays** (the review's flat outer face leaves a 1.9 mm hinge end with twice the pressure: refused by the coordinator); every other file (hashes); lever kinematics; the twin's numbers
+
+## Steps
+1. CAD read-back of each claim. If one is wrong, say so and drop it.
+2. Solve on Winder: arms, ring and pin, old against new, at the worst cocking load, side load on the grip, and the lever snapping back (`run2/lock/7_order_and_later.md`, 12-16). Pin material and limit from its row. u 0.85.
+3. Clearances through the whole lever swing, with the carriage moving, trigger, nut, inner plates, folded and open.
+4. Can the pin still be put in and taken out with the hole closed on the outside? Order of assembly in two lines.
+5. Apply, check fits, 0 errors. One picture old against new, no codes.
+
+## Done when
+The screw's recess has at least 1.5 mm of metal round it, the pin's stress is lower than today, nothing touches through the swing, 0 rebuild errors.
+
+## Size and budget
+- Size: 3 agent-hours. Test budget: 10 min. Memory class: medium. needs_sw: edit. Audit tier hint: full
+
+## Swarm
+Yes, until 1 January (`run2/lock/2_build.md`). One heavy calculation on this PC at a time, the rest on Winder.
+
+## Out of scope; stop and park if
+A visible outline would change beyond one screw head's place.

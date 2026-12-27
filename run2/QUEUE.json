@@ -3200,10 +3200,12 @@
    "deps": [
     "HANDLE-CAD-ASM",
     "CAD-RESYNC-MOUNT",
-    "RISER-FRONT-HOLE"
+    "RISER-FRONT-HOLE",
+    "LEVER-RING"
    ],
    "dep_reason": {
     "HANDLE-CAD-ASM": "the handle it reads in",
+    "LEVER-RING": "the lever change is read in with it",
     "RISER-FRONT-HOLE": "the riser change is read in with it",
     "CAD-RESYNC-MOUNT": "the same data files and scripts"
    },
@@ -3505,6 +3507,28 @@
     "A yes or no with strength and slip old against new, and exact dimensions to draw if yes."
    ],
    "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "LEVER-RING",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "CAD-RESYNC-MOUNT"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-MOUNT": "it reads the CAD in; the lever changes after it"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "The mid arm's screw clear of the trigger pocket, the crank pin better held",
+   "spec": "run2/specs/LEVER-RING.md",
+   "acceptance": [
+    "The screw's recess has metal all round, the crank pin's stress is lower than today, nothing touches through the swing, 0 rebuild errors."
+   ],
+   "est_h": 3,
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
