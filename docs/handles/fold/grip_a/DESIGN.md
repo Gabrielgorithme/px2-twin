@@ -17,13 +17,13 @@ Knock 400 N at the toe (assumed, once), limit 460 MPa for 7075, target u 0.85. S
 | 150 N sideways, folded: bones / short link / long link | 214 / 141 / 89 MPa | 0.47 / 0.31 / 0.19 | simulated, one density, on the bones before the R0.75 |
 | Steel pins, sideways | 97 MPa | 0.09 | simulated, limit 1100 MPa |
 | Largest pull on one M6 (knock folded) | 3120 N | 0.27 of an 8.8's proof load | from the solve |
-| Cocking 25 000 times, worst spot | @FAT@ | hand calc., scaled from the knock |
+| Cocking 25 000 times, worst spot (bow piece) | 100 MPa | 0.30 | hand calc., scaled from the knock |
 
 **Stiffness** (simulated, pins held rigid): the grip end moves 0.49 (left) and 0.47 (right); grip A before it was raised 0.39, option 6 0.31 mm under the knock. Half a millimetre at 400 N, in a load that comes once: the thinner bone doesn't matter. In cocking (120 N) it is about 0.15 mm.
 
 **Front corner of the bow body.** The halves were solved with the corner as first drawn; it was then rounded off (0.6 cm3 less). The metal taken away carried 1 to 8 MPa and the metal behind it at most 17 MPa (read from the same solves), against 69 at the worst spot: not solved again.
 
-**Sideways** the middle of the grip moves 1.2 mm down and 1.6 folded (option 6: 1.0 and 1.4; one side alone, touching faces left out, so high).
+**Sideways** the middle of the grip moves 1.1 mm down and 1.6 folded (option 6: 1.0 and 1.4; one side alone, touching faces left out, so high).
 
 **Screw heads.** Option 6 tied each head to its seat by the mean of the mesh nodes, which presses harder where the mesh is finer: the same bow piece gave 226 to 425 MPa. Here the mean is over the area (`tools/fe`, `tie(by_area=True)`).
 
@@ -38,7 +38,7 @@ All inside, none of it shows.
 | Bones | R0.75 along the floor of the side plates' pocket | sharp, it reached 448 MPa (u 0.97) in the knock at one point: where the pocket's lower wall meets the front end of the second bar's slot |
 | Right bone | hole of the lever pin moved to the pin's new place | it had stayed at the old one: 93 mm3 of pin in solid metal |
 | Bow piece | seat block 8.0 wide instead of 8.4 | it rubbed on both bones, and ended in a feather edge (u 0.64 there, now 0.45) |
-| Bow piece | R0.5 at the floor of the three M6 head bores | sharp corner, highest stress of the part |
+| Bow piece | R0.5 at the floor of the three M6 head bores | it was drawn sharp: a stressed inside corner gets a round |
 
 New meshes of these parts: `mockup/final/` in `handle.json`'s format. Bow body halves: from `hinge_up/1/result_clean/`, unchanged.
 

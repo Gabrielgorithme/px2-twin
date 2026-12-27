@@ -67,10 +67,10 @@ def main():
     o["largest_forces_N"] = {g: {k: top(g, k) for k in f} for g in ("knock down", "knock folded", "cocking", "jammed")}
     peak = lambda d, c, p: d[c]["parts"][p]["MPa_at_x_y_z"][0][0]
     c = {}                                                          # each part's worst knock, by the ratio of the force that loads it
-    for p, case, k in (("bone", "arm_folded", "A"), ("long link", "arm_folded", "B0"), ("bow piece", "bow_folded_turn", "foot_moment_Nm")):
+    for p, case, k in (("bone", "arm_folded", "A"), ("long link", "arm_folded", "B0"), ("bow piece", "bow_folded_back", "foot_moment_Nm")):
         s = peak(r, case, p) * top("cocking", k)[0] / top("knock folded", k)[0]
         c[p + ", hinge"] = {"MPa": round(s), "u": round(s / FAT, 2)}
-    s = peak(r, "grip_left", "bone") * 60.0 / 200.0                 # 120 N of hand force, all of it at the toe (it is spread over the grip: careful side), half a bone each
+    s = max(peak(r, g, "bone") for g in ("grip_left", "grip_right")) * 60.0 / 200.0                 # 120 N of hand force, all of it at the toe (it is spread over the grip: careful side), half a bone each
     c["bone, bent as a grip"] = {"MPa": round(s), "u": round(s / FAT, 2)}
     o["cocking_25000"] = c
     o["lever"], o["M6_pull_knock"] = lever(), screws(r)

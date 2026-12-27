@@ -1,6 +1,8 @@
 """HANDLE-GRIP: the folded lock was solved on the bones just before the R0.75 at the pocket's floor was added; the session that asked for it had moved on, so the
-finished CalculiX files are read here straight from the cache (key e80136d397bed1dd) -> fe.json "lock_folded_before_the_R0.75". Run: python lock_read.py"""
+finished CalculiX files are read here straight from the cache -> fe.json. Any contact case whose client was gone can be read this way.
+Run: python lock_read.py [key case name-in-fe.json]      (default: e80136d397bed1dd lock_folded lock_folded_before_the_R0.75)"""
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -8,7 +10,8 @@ import numpy as np
 import fe as G
 from tools.fe import ccx
 
-D, NAME = Path("C:/PX2work/fe_cache/e80136d397bed1dd"), "gripa_lock_folded"
+KEY, CASE, AS = sys.argv[1:4] if len(sys.argv) > 3 else ("e80136d397bed1dd", "lock_folded", "lock_folded_before_the_R0.75")
+D, NAME = Path("C:/PX2work/fe_cache") / KEY, f"gripa_{CASE}"
 
 
 class Got(dict):
@@ -31,9 +34,9 @@ def main():
     q = Got(nodes=X, tets=T, body=np.array(B), vm=ccx.von_mises(f["STRESS"]))
     j = G.HERE / "fe.json"
     o = json.loads(j.read_text(encoding="utf-8"))
-    o["lock_folded_before_the_R0.75"] = {"key": D.name, "nodes": len(X), "max_disp_mm": round(float(np.linalg.norm(f["DISP"], axis=1).max()), 3), "parts": G.F.peaks(q, G.PART["lock"])}
+    o[AS] = {"key": D.name, "nodes": len(X), "max_disp_mm": round(float(np.linalg.norm(f["DISP"], axis=1).max()), 3), "parts": G.F.peaks(q, G.PART[CASE.split("_")[0]])}
     j.write_text(json.dumps(o, indent=1) + "\n", encoding="utf-8", newline="\n")
-    print(json.dumps(o["lock_folded_before_the_R0.75"]))
+    print(json.dumps(o[AS]))
 
 
 if __name__ == "__main__":
