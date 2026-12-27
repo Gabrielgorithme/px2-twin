@@ -8,7 +8,7 @@ Gabriel, 12-27: "Making those parts in a clever way that requires less setups wi
 - `docs/handles/fold/grip_a/DESIGN.md`
 
 ## Lock lines
-`run2/lock/6_solidworks.md`: "His mill's facts", "Shapes for his mill", "Fewer set-ups"; internal corners R1.1 or more; "no custom steel parts"; u target 0.85; the look he chose (grip A with the wood on top, its outside shape and knurl).
+`run2/lock/6_solidworks.md`: "His mill's facts", "Shapes for his mill", "Fewer set-ups"; how deep a cutter may go comes from MILL-REACH (`docs/handles/fold/mill/reach/`; read its branch `run2/MILL-REACH` while it isn't merged), never from a guess; internal corners R1.1 or more; "no custom steel parts"; u target 0.85; the look he chose (grip A with the wood on top, its outside shape and knurl).
 
 ## Files
 - New: `docs/handles/fold/mill/PLAN.md` and scripts, `docs/handoffs/HANDLE-MILL-PLAN.md`

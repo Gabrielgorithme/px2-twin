@@ -3341,6 +3341,7 @@
     "HANDLE-MILL-BONES-2",
     "HANDLE-MILL-REST",
     "HANDLE-EASY-MILL",
+    "MILL-REACH",
     "HANDLE-CAD-ASM"
    ],
    "dep_reason": {
@@ -3348,6 +3349,7 @@
     "HANDLE-MILL-BONES-2": "the other plan",
     "HANDLE-MILL-REST": "the other parts' plans",
     "HANDLE-EASY-MILL": "the key and the bow piece",
+    "MILL-REACH": "how deep a cutter may go",
     "HANDLE-CAD-ASM": "what the assembly showed"
    },
    "tests": "tests/test_line_endings.py",
@@ -3408,6 +3410,25 @@
    "est_h": 1,
    "mem_class": "heavy",
    "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "MILL-REACH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 1,
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py",
+   "title": "How deep his 4 mm cutters can really go in aluminium",
+   "spec": "run2/specs/MILL-REACH.md",
+   "acceptance": [
+    "A table of reasonable depths with sources and uncertainty, an answer for the bow piece's slot, and a test cut that would confirm it."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 10,
    "audit": "full"
   }
  ]
