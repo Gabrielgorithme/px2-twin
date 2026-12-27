@@ -415,6 +415,110 @@
   },
   "largest_leftover_on_free_nodes_N": 0.0142
  },
+ "tongue_down": {
+  "statics": {
+   "case": "knock down 200",
+   "hook_N_per_half": 863.2,
+   "A0_N_x_z": [
+    265.9,
+    431.5
+   ],
+   "B0_N_x_z": [
+    -215.9,
+    329.9
+   ]
+  },
+  "hook_N_per_half": 860.5,
+  "press_middle_x_z": [
+   -304.34,
+   -30.9
+  ],
+  "statics_put_it_at_x_z": [
+   -304.03,
+   -31.11
+  ],
+  "short_link_at_A0": {
+   "N_x_z": [
+    -242.8,
+    -391.0
+   ],
+   "moment_about_it_Nmm": 0.1
+  },
+  "short_link_at_A": {
+   "N_x_z": [
+    242.7,
+    391.0
+   ],
+   "moment_about_it_Nmm": -30.7
+  },
+  "long_link_at_B0": {
+   "N_x_z": [
+    252.3,
+    -380.1
+   ],
+   "moment_about_it_Nmm": -0.0
+  },
+  "springs_on_the_key": {
+   "N_x_z": [
+    -58.4,
+    12.2
+   ],
+   "moment_about_it_Nmm": 618.3
+  },
+  "largest_leftover_on_free_nodes_N": 0.0328
+ },
+ "tongue_down_spot": {
+  "statics": {
+   "case": "knock down 200",
+   "hook_N_per_half": 863.2,
+   "A0_N_x_z": [
+    265.9,
+    431.5
+   ],
+   "B0_N_x_z": [
+    -215.9,
+    329.9
+   ]
+  },
+  "hook_N_per_half": 860.4,
+  "press_middle_x_z": [
+   -304.34,
+   -30.9
+  ],
+  "statics_put_it_at_x_z": [
+   -304.03,
+   -31.11
+  ],
+  "short_link_at_A0": {
+   "N_x_z": [
+    -242.8,
+    -391.0
+   ],
+   "moment_about_it_Nmm": 0.1
+  },
+  "short_link_at_A": {
+   "N_x_z": [
+    242.7,
+    391.1
+   ],
+   "moment_about_it_Nmm": -30.8
+  },
+  "long_link_at_B0": {
+   "N_x_z": [
+    252.3,
+    -380.2
+   ],
+   "moment_about_it_Nmm": -0.0
+  },
+  "springs_on_the_key": {
+   "N_x_z": [
+    -58.5,
+    13.2
+   ],
+   "moment_about_it_Nmm": 611.0
+  },
+  "largest_leftover_on_free_nodes_N": 0.0286
+ },
  "supports_that_share_nodes_with_other_axes": {
   "bow_folded_turn": {},
   "bow_folded_back": {},
@@ -459,6 +563,8 @@
   "tongue_down_bar_corner_R2.2_fine": {},
   "tongue_down_bar_flat_top": {},
   "tongue_down_bar_flat_top_fine": {},
-  "tongue_down_fine": {}
+  "tongue_down_fine": {},
+  "tongue_down": {},
+  "tongue_down_spot": {}
  }
 }
