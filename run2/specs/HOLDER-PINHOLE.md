@@ -3,6 +3,13 @@
 ## Why
 HOLDER-THREAD (12-26, simulated) found that with the screws at the low end of their tightening the 8 mm pin takes more of the push: the holder's pin hole reads u 0.91 (about 0.94 on a fine mesh, 6061) and the riser's u 0.90 (7075) in a dry fire. No yield, but over the 0.85 target. More torque does not cure it. Geometry comes first and needs no question (Gabriel 12-21); nothing of it is machined.
 
+## Gabriel's answer, 12-27 08:11 (read first)
+"Yes, 7075 for the two holders". So: his handoff's Next steps 1, 3 and 4 with 7075-T6. In the same task:
+- RearLimbHolder's material in the CAD, its note, BOM / order list source, and every sheet that says 6061 for it; the 25 000 shots and the 4.1 kN end re-read in 7075. Look up a stock price for the plate the holders need (French or European shop), "seen on" date.
+- **Pin:** 10 x 12 is only sold by 100. 10 x 16 m6 hardened is 0.62 EUR each at visseriefixations.fr (seen 12-27, private and France confirmed), cut to 12: choose which end goes where (cut end in the holder or outside; your `p10cut` case) and say in the note how he cuts and dresses it (garage work, about 0.1 mm).
+- **Cable knob washer K23:** the M8 24 x 2 in 300 HV isn't sold in small packs, and the 23 x 4 DIN 6340 leaves the screw's thread 0.5 mm short of the nut's end. Check by a hand sum or a small solve whether an ISO 7093-1 24 x 2 in 200 HV (easy to buy) holds the 453 MPa under the nut in a dry fire, or a flange nut (DIN 6923) does; then put the buyable one in the order list with an offer.
+- `tools/fe` had a wrong clamp when a `cyl` fix and a plane fix share nodes (HANDLE-GRIP audit, 12-27; FE-CYL-PLANE repairs it): check that none of your cases has it, and say so.
+
 ## Inputs to use, not re-derive
 - `docs/handoffs/HOLDER-THREAD.md` (numbers, `holder_ends.py dry:2600:100LR30:mu50`), `docs/dryfire/holder_thread/`
 - `docs/handoffs/HOLDER-CAD.md` (saved shape, room: pin to limbs 2.60 mm, pin to screws 4.08 mm; its steps and scripts), HOLDER-SHARE's shape study

@@ -47,6 +47,8 @@ The plates are two separate parts pushed together from the sides over the pins; 
 | Seat of one lug | 0.6 x 0.4 mm | 6.4 x 0.9 and 8.0 x 0.9 mm |
 | Mass | 8.5 g | 10.1 g |
 
+(GUIDE-LUG, 12-26: the front lug is now 6.7 long, R4.0 rounds; `docs/cad/GUIDE-LUG/CHANGE_LOG.md`.)
+
 Machining: the same set-ups as today, guide from the top, plates from the inner face. New tool: a 1.2 mm end mill for the pockets (1.7 and 2.2 mm high), corner radius about 0.2; break the plates' pocket edges 0.2. Bar stock 8.8 wide instead of 7.8. Play up and down 0.05 mm: keep it under 0.1.
 **The price: the guide only comes out with one inner plate off.** With screws it lifts out in place.
 

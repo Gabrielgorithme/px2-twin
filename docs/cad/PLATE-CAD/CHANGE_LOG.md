@@ -54,3 +54,5 @@ Saved 16:32 by `edit.py` through `tools/cad_rehearse.py replay`, after a full ru
 1. **The bolt guide goes in before the second inner plate**, and only comes out with one inner plate off.
 2. Pockets: 1.2 mm end mill (corners R0.6). Break their edges by 0.2.
 3. Up-and-down play of the guide: 0.05 mm as drawn, keep it under 0.1. Check with a feeler gauge between lug and roof before closing.
+
+Superseded later the same day: the guide's front lug (R4.0 rounds, 6.7 long) by `docs/cad/GUIDE-LUG/`. The fitting notes now live in `docs/mfg/MACHINING_NOTES.md` and the shopping list's "Assembly notes".

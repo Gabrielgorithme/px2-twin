@@ -1986,13 +1986,13 @@
     "SEAR-STOP-RESOLVE",
     "NUT-CATCH-REAL",
     "CAD-RESYNC-NEXT",
-    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT",
+    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "FE-CYL-PLANE",
     "BUILD-DOCS-FIX",
     "DRYFIRE-REJUDGE",
     "PLATE-CORNER-FILLET",
     "ALLOWABLE-7075"
    ],
-   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it",
+   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "FE-CYL-PLANE": "margins free of the wrong clamp",
     "STRING-PATH-REAL": "slider plates and cams are cut only if the string does not rub on them",
     "SEAR-STOP-RESOLVE": "the sear is only ready to cut with this number",
     "NUT-CATCH-REAL": "a possible hang at the shot is settled before he cuts",
@@ -2815,6 +2815,7 @@
    "mode": "auto",
    "needs_sw": "read",
    "deps": [
+    "PAD-TURN", "GUIDE-PAD",
     "DRYFIRE-PARTS-CAD",
     "CAD-RESYNC-LAST",
     "EFFORT-EYE-AXLE",
@@ -2824,6 +2825,8 @@
     "HOLDER-PINHOLE", "HOLDER-CAD", "MOUNT-TAKEUP"
    ],
    "dep_reason": {
+    "GUIDE-PAD": "it saves the carriage again; one read-in after it",
+    "PAD-TURN": "a read-in with the pads turned would move the twin's rear stop 2 mm",
     "PLATE-CAD": "one read-in for all these edits",
     "GUIDE-LUG": "the same guide, one read-in after it",
     "HOLDER-PINHOLE": "the holders again, one read-in after it", "HOLDER-CAD": "one read-in for both edits", "MOUNT-TAKEUP": "it saves the mount again; one read-in after it",
@@ -3033,6 +3036,89 @@
    "spec": "run2/specs/HOLDER-PINHOLE.md",
    "acceptance": [
     "Holder and riser pin holes at u 0.85 or less in a dry fire at both ends of the tightening, saved in his CAD; or a parked question with the best shape."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-GRIP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "The grip Gabriel picked: strength, fold and mock-up files",
+   "spec": "run2/specs/HANDLE-GRIP.md",
+   "acceptance": [
+    "Strength table of the picked grip on its final solids, u 0.85 or less, fold re-checked, mock-up STL files and the CAD list; nothing in his CAD."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "GUIDE-PAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "GUIDE-LUG"
+   ],
+   "dep_reason": {
+    "GUIDE-LUG": "it is changing the bolt guide, the part the pads run into"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_drift.py",
+   "title": "The carriage's two front plastic pads clear the bolt guide again",
+   "spec": "run2/specs/GUIDE-PAD.md",
+   "acceptance": [
+    "No overlap of the plastic pads with the bolt guide in the whole travel, at least 0.30 mm of room, saved in his CAD, and the run's room check covers the pads."
+   ],
+   "est_h": 1,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "PAD-TURN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "GUIDE-PAD"
+   ],
+   "dep_reason": {
+    "GUIDE-PAD": "its finding and its pad check"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_drift.py",
+   "title": "The four rear-pin pads the right way round, and staying so",
+   "spec": "run2/specs/PAD-TURN.md",
+   "acceptance": [
+    "All four pads the right way round after a rebuild, reopening and a full carriage travel, and a check that reports a new flip."
+   ],
+   "est_h": 1,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "FE-CYL-PLANE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "HANDLE-GRIP"
+   ],
+   "dep_reason": {
+    "HANDLE-GRIP": "it changes the same FE tool files and corrects its own case"
+   },
+   "tests": "tests/test_line_endings.py tools/fe/test_fe.py",
+   "title": "A wrong clamp in the FE tool made loud, and every study that could have it re-checked",
+   "spec": "run2/specs/FE-CYL-PLANE.md",
+   "acceptance": [
+    "The tool raises or converts correctly with a test that failed before; a table of every study with a cylindrical fix, and each current margin confirmed or corrected."
    ],
    "est_h": 2,
    "mem_class": "medium",

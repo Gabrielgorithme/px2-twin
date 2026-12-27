@@ -1,0 +1,76 @@
+{
+ "label": "simulated on CAD geometry, nominal, mm; negative = overlap, its depth",
+ "source": "after.npz",
+ "poses": 129,
+ "rear_pads_turned": [],
+ "rear_pin_x": [
+  -183.52,
+  -19.178
+ ],
+ "rows": [
+  {
+   "pad": "A. Slider-1/2x2 Oblong Slider-2",
+   "pin": "rear",
+   "part": "A. Slider-1/SliderBody_OutPlateV2-1",
+   "moves_with": "static",
+   "gap": -0.027,
+   "at_point_in_pad_frame": {
+    "rear_pin_x": -19.18,
+    "tilt": -55.1,
+    "point": [
+     5.5,
+     12.0,
+     -0.4
+    ]
+   }
+  },
+  {
+   "pad": "A. Slider-1/2x2 Oblong Slider-4",
+   "pin": "rear",
+   "part": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "moves_with": "static",
+   "gap": -0.027,
+   "at_point_in_pad_frame": {
+    "rear_pin_x": -19.18,
+    "tilt": -55.1,
+    "point": [
+     5.5,
+     -12.0,
+     0.4
+    ]
+   }
+  },
+  {
+   "pad": "A. Slider-1/2x2 Oblong Slider-1",
+   "pin": "front",
+   "part": "A. Slider-1/SliderBody_OutPlateV2-1",
+   "moves_with": "static",
+   "gap": -0.015,
+   "at_point_in_pad_frame": {
+    "rear_pin_x": -183.52,
+    "tilt": 0.0,
+    "point": [
+     -3.53,
+     11.88,
+     -0.17
+    ]
+   }
+  },
+  {
+   "pad": "A. Slider-1/2x2 Oblong Slider-3",
+   "pin": "front",
+   "part": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "moves_with": "static",
+   "gap": -0.015,
+   "at_point_in_pad_frame": {
+    "rear_pin_x": -183.52,
+    "tilt": 0.0,
+    "point": [
+     -3.53,
+     -11.88,
+     -0.17
+    ]
+   }
+  }
+ ]
+}
