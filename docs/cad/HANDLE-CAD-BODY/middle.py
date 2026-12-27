@@ -13,7 +13,8 @@ def B(x, z):
 
 with quiet():
     if "drop" in DO:
-        drop(d, ["Chamfer2", "Chamfer1", "Mirror1", "Cut-Extrude1", "Sketch2", "Plane1"])
+        # Plane1 (the plate's middle) stays: the assembly stands on it
+        drop(d, ["Chamfer2", "Chamfer1", "Mirror1", "Cut-Extrude1", "Sketch2"])
         loosen(d, "Sketch1", ["Line231", "Line29", "Line30", "Line26"])
     if "outline" in DO:
         r = sketch_edit(d, "Sketch1",
@@ -44,9 +45,14 @@ with quiet():
         report_state(d, "boss")
         b = [cast(x, "IBody2") for x in as_specific(d).GetBodies2(0, True)]
         print([[round(c * 1e3, 3) for c in x.GetBodyBox()] for x in b])
-    print(names(d)[-16:])
     PLACE = "the place it had: "
     if "holes" in DO:
+        for n in ("Cut-Extrude2", "Cut-Extrude3"):                   # they were tied to the old plate's body
+            f = feature(d, n)
+            v = cast(f.GetDefinition(), "IExtrudeFeatureData2")
+            assert v.AccessSelections(d, None)
+            v.AutoSelect = True
+            assert cast(f, "IFeature").ModifyDefinition(v, d, None), n
         loosen(d, "Sketch4", ["Arc1", "Arc2", "Arc3", "Arc4"])
         r = sketch_edit(d, "Sketch4", relations=[("equal", "Arc1", "Arc2"), ("equal", "Arc1", "Arc3"), ("equal", "Arc1", "Arc4"), ("same_x", "Arc2.center", "Arc3.center"), ("same_x", "Arc1.center", "Arc4.center"), ("same_y", "Arc1.center", "Arc2.center"), ("same_y", "Arc3.center", "Arc4.center")],
             dims={"Riser_D": ("dia", "Arc3", 3.3), "Riser_X": ("x", "O", "Arc3.center", 24.1024), "Riser_Y": ("y", "O", "Arc3.center", 32.6397), "Pitch_X": ("x", "Arc3.center", "Arc4.center", 9), "Pitch_Y": ("y", "Arc3.center", "Arc2.center", 15)}, why={"Riser_X": PLACE + "riser holes", "Riser_Y": PLACE + "riser holes"})
