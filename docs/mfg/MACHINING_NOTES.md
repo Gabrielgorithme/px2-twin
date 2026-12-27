@@ -96,3 +96,5 @@ Source: PLATE-CAD and GUIDE-LUG, 2026-12-26 (CAD read back; stresses simulated o
 - Plates, from the inner face: 1.2 mm end mill for the pockets (corners R0.6, 1.1 deep). Break the pockets' edges by 0.2.
 - Guide, from the top: **the front lug runs into the bar's side with R4.0 at all four ends** (R2.0 before 12-26). An end mill of D8 or less, following
   the outline. Never smaller or square there: the bar bends most at that spot. The rear lug keeps its R1.0 at the front and its R0.6 reliefs at the rear.
+- Guide's top, where the flat rear strip runs into the 20 degree slope: **one long R20 round** (R2.0 before 12-27), 7 mm long. Contour it with the slope, same ball end mill,
+  same set-up. No step or tight corner there: with R2.0 it was over the strength target in a dry fire (u 0.90).

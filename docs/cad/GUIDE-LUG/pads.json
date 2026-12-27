@@ -1,0 +1,125 @@
+{
+ "label": "simulated on CAD geometry, nominal, mm and mm3; one pad, frame B; depth = pad's top z 20.0 less the guide's lowest point over it",
+ "solidworks": {
+  "label": "measured in CAD, A. Slider opened read-only 2026-12-27, saved pose, interference(BoltGuide-1)",
+  "volume_mm3_each": 0.0607,
+  "pads": [
+   "2x1 Oblong Slider-4",
+   "2x1 Oblong Slider-5"
+  ],
+  "overlap_in_the_guides_part_frame": {
+   "x": [
+    13.065,
+    14.401
+   ],
+   "y": [
+    2.5,
+    3.533
+   ],
+   "z": [
+    -3.241,
+    -3.103
+   ]
+  },
+  "pad_box_in_the_guides_part_frame": {
+   "x": [
+    10.17,
+    17.29
+   ],
+   "y": [
+    2.5,
+    7.5
+   ],
+   "z": [
+    -9.12,
+    -3.09
+   ]
+  }
+ },
+ "at_x": {
+  "foot2": {
+   "-171.0": {
+    "depth": 0.115,
+    "volume": 0.1104
+   },
+   "-165.0": {
+    "depth": 0.097,
+    "volume": 0.0941
+   },
+   "-159.4": {
+    "depth": 0.079,
+    "volume": 0.0632
+   },
+   "-150.0": {
+    "depth": 0.05,
+    "volume": 0.0315
+   },
+   "-140.0": {
+    "depth": 0.019,
+    "volume": 0.0072
+   },
+   "-136.0": {
+    "depth": 0.007,
+    "volume": 0.0014
+   },
+   "-133.0": {
+    "depth": 0.0,
+    "volume": 0.0
+   },
+   "-130.0": {
+    "depth": 0.0,
+    "volume": 0.0
+   },
+   "-60.0": {
+    "depth": 0.0,
+    "volume": 0.0
+   },
+   "-16.0": {
+    "depth": 0.0,
+    "volume": 0.0
+   }
+  },
+  "saved": {
+   "-171.0": {
+    "depth": 0.115,
+    "volume": 0.1104
+   },
+   "-165.0": {
+    "depth": 0.097,
+    "volume": 0.0941
+   },
+   "-159.4": {
+    "depth": 0.079,
+    "volume": 0.0632
+   },
+   "-150.0": {
+    "depth": 0.05,
+    "volume": 0.0315
+   },
+   "-140.0": {
+    "depth": 0.019,
+    "volume": 0.0072
+   },
+   "-136.0": {
+    "depth": 0.007,
+    "volume": 0.0014
+   },
+   "-133.0": {
+    "depth": 0.0,
+    "volume": 0.0
+   },
+   "-130.0": {
+    "depth": 0.0,
+    "volume": 0.0
+   },
+   "-60.0": {
+    "depth": 0.0,
+    "volume": 0.0
+   },
+   "-16.0": {
+    "depth": 0.0,
+    "volume": 0.0
+   }
+  }
+ }
+}

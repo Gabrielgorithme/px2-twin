@@ -3,7 +3,8 @@
     python docs/cad/GUIDE-LUG/room.py <foot name> ...        names as in solids.json "feet"
 
 The carriage as MID-WEB's room.py has it (his CAD's mesh as one piece, every 0.17 mm at the pin), here its parts within |y| 3.6 of the middle. Points every
-0.1 mm on the guide's top, part x 143 to 152. The string in a normal shot stops at x -32.65 (190 gr, BOLTGUIDE-WALLS/height.json). Simulated on CAD geometry, nominal."""
+0.1 mm on the guide's top, part x 143 to 152. The string in a normal shot stops at x -32.65 (190 gr, BOLTGUIDE-WALLS/height.json). Simulated on CAD geometry, nominal.
+The plastic sliders are not in it, as in MID-WEB's: the front pads do meet the guide's underside, far from here (pads.py)."""
 import json
 import math
 import sys

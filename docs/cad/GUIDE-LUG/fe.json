@@ -255,6 +255,14 @@
    "nodes": 128231,
    "equilibrium": true,
    "warnings": []
+  },
+  "guide_even": {
+   "fe_key": "ff5c492514fffd05",
+   "nodes": 127989,
+   "equilibrium": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 157.3 MPa at (-25.59, -2.96, 23.68) mm (dist clamp 15.22 mm, contact n/a) EXCEEDS peak_in 139.3 MPa \u2014 check"
+   ]
   }
  },
  "foot20, mesh 1": {
@@ -271,6 +279,18 @@
    "nodes": 130481,
    "equilibrium": true,
    "warnings": []
+  },
+  "guide_up_front": {
+   "fe_key": "caa7f66b0d1c0e02",
+   "nodes": 130643,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "guide_even": {
+   "fe_key": "367aae7629b1873b",
+   "nodes": 130517,
+   "equilibrium": true,
+   "warnings": []
   }
  },
  "foot20, mesh 1.4": {
@@ -281,6 +301,24 @@
    "warnings": [
     "peak_in blind spot on body 0: unmasked interior peak 256.9 MPa at (-99.31, 1.89, 23.51) mm (dist clamp 72.62 mm, contact n/a) EXCEEDS peak_in 28.2 MPa \u2014 check p"
    ]
+  },
+  "guide_down_front": {
+   "fe_key": "a2723472ee9b182e",
+   "nodes": 74811,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "guide_up_front": {
+   "fe_key": "3f7552653f02817f",
+   "nodes": 74698,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "guide_even": {
+   "fe_key": "0d1d4b8916374576",
+   "nodes": 74819,
+   "equilibrium": true,
+   "warnings": []
   }
  },
  "foot2, mesh 1.4": {
@@ -291,6 +329,54 @@
    "warnings": [
     "peak_in blind spot on body 0: unmasked interior peak 256.4 MPa at (-99.12, 1.89, 23.51) mm (dist clamp 72.82 mm, contact n/a) EXCEEDS peak_in 27.6 MPa \u2014 check p"
    ]
+  },
+  "guide_down_front": {
+   "fe_key": "f7100d39ecb05f3f",
+   "nodes": 74162,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "guide_up_front": {
+   "fe_key": "10e442d5cee02e1b",
+   "nodes": 74000,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "guide_even": {
+   "fe_key": "47cb20863bb1c75a",
+   "nodes": 73806,
+   "equilibrium": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 161.3 MPa at (-25.57, -3.09, 23.68) mm (dist clamp 15.25 mm, contact n/a) EXCEEDS peak_in 144.2 MPa \u2014 check"
+   ]
+  }
+ },
+ "foot12, mesh 1": {
+  "guide_bend": {
+   "fe_key": "47b9dc436fdb58dc",
+   "nodes": 128871,
+   "equilibrium": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 257.2 MPa at (-99.24, -1.52, 23.51) mm (dist clamp 72.84 mm, contact n/a) EXCEEDS peak_in 27.9 MPa \u2014 check "
+   ]
+  },
+  "guide_down_front": {
+   "fe_key": "28725dead03737b1",
+   "nodes": 128898,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "guide_up_front": {
+   "fe_key": "d05b5727a8c165a2",
+   "nodes": 128887,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "guide_even": {
+   "fe_key": "11daafcb3f7257c0",
+   "nodes": 129181,
+   "equilibrium": true,
+   "warnings": []
   }
  }
 }
