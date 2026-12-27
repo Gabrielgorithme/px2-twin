@@ -55,3 +55,16 @@ Caches: grip_left 8b7a88759595f5d3, grip_right 94b013327387842e, grip_today bde8
 ## Session 3 (2026-12-27)
 Folded lock. Mesh fine only at the touching places: key 527 MPa at the sharp foot of its first bar (f970c69f517f5f98), 522 with an R0.75 there (84e3d1d9f96d85e0) and the contact peaks 30 % higher: not the shape. Bone, link and key turned 2.8, 2.3 and 1.0 degrees about B0: free turn stopped only by the key's held face. New support: 89f4f1c700d161d1 (155 000 nodes), 097cb95d40849863 (200 000). Two of my own solves with the old support were stopped on Winder by process number (bcf9cd39573fc366, 4cd6fd83bb0c3f56): no result in the cache.
 Solids and final meshes were copied from worktree w4's scratch (same hash, bb1649463c19); only the key was drawn again.
+
+## Session 5 (2026-12-27): the second bar's push
+Contact sum of bar and slot (two half-spaces, 856 N, 0.02 to 0.04 mm across the slot's edge, tilt fitted to the solve's middle of the push: 0.0033 sideways, 0.0035 along). Highest von Mises in the metal, MPa, at tilt x 1 / x 1.7 / x 0.45:
+
+| Top of the bar | MPa | where |
+|---|---|---|
+| R60 along (session 4) | 598 | 0.05 mm deep, at the start of the slot's R1 (y 5.2); FE read 348 / 371 / 397 |
+| R120 along | 511 / 566 / 467 | the same line; FE read 260 / 289 / 308 |
+| R120, R4 on the slot from y 5.7 | 352 / 385 / 321 | 0.1 mm deep |
+| R120, R12 on one side from y 5.8 | 327 / 282 / 431 | moves to the bone's outer edge, y 7.0 |
+| **R120 along, R30 sideways, highest at y 5.9** | **260 / 260 / 260** | 0.35 mm deep, middle of the push |
+
+So the meshes of sessions 4 and 5 would never have settled on the old shapes. A fourth mesh of the R120 shape (0.085 mm, 231 000 nodes) was stopped by hand after 26 min on Winder: shape already dropped, queue waiting. The final shape's `tongue_down --fine` was taken out of the queue for the same reason.
