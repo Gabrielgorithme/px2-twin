@@ -3,35 +3,35 @@
   "area_mm2": 6209,
   "setups": [
    {
-    "setup": "metal plate, first side",
+    "setup": "first side",
     "cutter": "4 mm flat",
     "reaches_mm2": 2981,
     "new_mm2": 2981,
     "deepest_new_below_raw_top_mm": 13.5
    },
    {
-    "setup": "metal plate, first side",
+    "setup": "first side",
     "cutter": "4 mm ball",
     "reaches_mm2": 2932,
     "new_mm2": 4,
     "deepest_new_below_raw_top_mm": 0.7
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "turned over",
     "cutter": "4 mm flat",
     "reaches_mm2": 3408,
     "new_mm2": 2345,
     "deepest_new_below_raw_top_mm": 15.5
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "turned over",
     "cutter": "3 mm flat",
     "reaches_mm2": 3683,
     "new_mm2": 270,
     "deepest_new_below_raw_top_mm": 15.3
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "turned over",
     "cutter": "4 mm ball",
     "reaches_mm2": 3227,
     "new_mm2": 0,
@@ -45,7 +45,7 @@
     "deepest_new_below_raw_top_mm": 12.2
    },
    {
-    "setup": "drill guide",
+    "setup": "rear, by hand through the guide",
     "cutter": "4.8 mm flat",
     "reaches_mm2": 3593,
     "new_mm2": 345,
@@ -216,42 +216,42 @@
   "area_mm2": 6525,
   "setups": [
    {
-    "setup": "metal plate, first side",
+    "setup": "first side",
     "cutter": "4 mm flat",
     "reaches_mm2": 2972,
     "new_mm2": 2972,
     "deepest_new_below_raw_top_mm": 13.5
    },
    {
-    "setup": "metal plate, first side",
+    "setup": "first side",
     "cutter": "4 mm ball",
     "reaches_mm2": 2924,
     "new_mm2": 3,
     "deepest_new_below_raw_top_mm": 0.7
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "turned over",
     "cutter": "4 mm flat",
     "reaches_mm2": 4000,
     "new_mm2": 2927,
     "deepest_new_below_raw_top_mm": 15.5
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "turned over",
     "cutter": "3 mm flat",
     "reaches_mm2": 4013,
     "new_mm2": 11,
     "deepest_new_below_raw_top_mm": 15.5
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "turned over",
     "cutter": "2 mm flat",
     "reaches_mm2": 4018,
     "new_mm2": 4,
     "deepest_new_below_raw_top_mm": 14.5
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "turned over",
     "cutter": "4 mm ball",
     "reaches_mm2": 3709,
     "new_mm2": 0,
@@ -265,7 +265,7 @@
     "deepest_new_below_raw_top_mm": 12.2
    },
    {
-    "setup": "drill guide",
+    "setup": "rear, by hand through the guide",
     "cutter": "4.8 mm flat",
     "reaches_mm2": 3515,
     "new_mm2": 341,
@@ -436,28 +436,28 @@
   "area_mm2": 7236,
   "setups": [
    {
-    "setup": "metal plate, first side",
+    "setup": "first side",
     "cutter": "4 mm flat",
     "reaches_mm2": 3726,
     "new_mm2": 3726,
     "deepest_new_below_raw_top_mm": 15.4
    },
    {
-    "setup": "metal plate, first side",
+    "setup": "first side",
     "cutter": "2 mm flat",
     "reaches_mm2": 3740,
     "new_mm2": 14,
     "deepest_new_below_raw_top_mm": 11.9
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "turned over",
     "cutter": "4 mm flat",
     "reaches_mm2": 3719,
     "new_mm2": 1535,
     "deepest_new_below_raw_top_mm": 15.4
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "turned over",
     "cutter": "2 mm flat",
     "reaches_mm2": 3735,
     "new_mm2": 0,
@@ -478,7 +478,7 @@
     "deepest_new_below_raw_top_mm": 10.1
    },
    {
-    "setup": "drill guide",
+    "setup": "rear, by hand through the guide",
     "cutter": "4.8 mm flat",
     "reaches_mm2": 4394,
     "new_mm2": 392,
@@ -649,42 +649,42 @@
   "area_mm2": 2227,
   "setups": [
    {
-    "setup": "metal plate, first side",
+    "setup": "first side",
     "cutter": "3 mm flat",
     "reaches_mm2": 1300,
     "new_mm2": 1300,
     "deepest_new_below_raw_top_mm": 5.5
    },
    {
-    "setup": "metal plate, first side",
+    "setup": "first side",
     "cutter": "4 mm ball",
     "reaches_mm2": 1300,
     "new_mm2": 0,
     "deepest_new_below_raw_top_mm": null
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "turned over",
     "cutter": "3 mm flat",
     "reaches_mm2": 1391,
     "new_mm2": 861,
-    "deepest_new_below_raw_top_mm": 14.2
+    "deepest_new_below_raw_top_mm": 4.2
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "turned over",
     "cutter": "4 mm ball",
     "reaches_mm2": 1391,
     "new_mm2": 0,
     "deepest_new_below_raw_top_mm": null
    },
    {
-    "setup": "pins on the vice",
+    "setup": "cross holes, on pins",
     "cutter": "2.2 mm flat",
     "reaches_mm2": 1656,
     "new_mm2": 27,
     "deepest_new_below_raw_top_mm": 3.6
    },
    {
-    "setup": "pins on the vice, turned",
+    "setup": "cross holes, on pins, turned",
     "cutter": "2.2 mm flat",
     "reaches_mm2": 1528,
     "new_mm2": 40,
@@ -697,42 +697,42 @@
   "area_mm2": 2227,
   "setups": [
    {
-    "setup": "metal plate, first side",
+    "setup": "first side",
     "cutter": "3 mm flat",
     "reaches_mm2": 1389,
     "new_mm2": 1389,
     "deepest_new_below_raw_top_mm": 5.5
    },
    {
-    "setup": "metal plate, first side",
+    "setup": "first side",
     "cutter": "4 mm ball",
     "reaches_mm2": 1388,
     "new_mm2": 0,
     "deepest_new_below_raw_top_mm": null
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "turned over",
     "cutter": "3 mm flat",
     "reaches_mm2": 1304,
     "new_mm2": 771,
-    "deepest_new_below_raw_top_mm": 14.2
+    "deepest_new_below_raw_top_mm": 4.2
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "turned over",
     "cutter": "4 mm ball",
     "reaches_mm2": 1303,
     "new_mm2": 0,
     "deepest_new_below_raw_top_mm": null
    },
    {
-    "setup": "pins on the vice",
+    "setup": "cross holes, on pins",
     "cutter": "2.2 mm flat",
     "reaches_mm2": 1652,
     "new_mm2": 27,
     "deepest_new_below_raw_top_mm": 3.6
    },
    {
-    "setup": "pins on the vice, turned",
+    "setup": "cross holes, on pins, turned",
     "cutter": "2.2 mm flat",
     "reaches_mm2": 1528,
     "new_mm2": 40,
@@ -745,42 +745,42 @@
   "area_mm2": 1633,
   "setups": [
    {
-    "setup": "metal plate, first side",
+    "setup": "first side",
     "cutter": "3 mm flat",
     "reaches_mm2": 1195,
     "new_mm2": 1195,
     "deepest_new_below_raw_top_mm": 8.5
    },
    {
-    "setup": "metal plate, first side",
+    "setup": "first side",
     "cutter": "4 mm ball",
     "reaches_mm2": 1195,
     "new_mm2": 0,
     "deepest_new_below_raw_top_mm": null
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "turned over",
     "cutter": "3 mm flat",
     "reaches_mm2": 1190,
     "new_mm2": 394,
-    "deepest_new_below_raw_top_mm": 12.6
+    "deepest_new_below_raw_top_mm": 6.6
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "turned over",
     "cutter": "4 mm ball",
     "reaches_mm2": 1190,
     "new_mm2": 0,
     "deepest_new_below_raw_top_mm": null
    },
    {
-    "setup": "pins on the vice",
+    "setup": "cross holes, on pins",
     "cutter": "2.2 mm flat",
     "reaches_mm2": 1031,
     "new_mm2": 21,
     "deepest_new_below_raw_top_mm": 2.8
    },
    {
-    "setup": "pins on the vice, turned",
+    "setup": "cross holes, on pins, turned",
     "cutter": "2.2 mm flat",
     "reaches_mm2": 890,
     "new_mm2": 23,
@@ -793,32 +793,32 @@
   "area_mm2": 1083,
   "setups": [
    {
-    "setup": "metal plate, first side",
-    "cutter": "3 mm flat",
-    "reaches_mm2": 682,
-    "new_mm2": 682,
-    "deepest_new_below_raw_top_mm": 5.5
+    "setup": "the plate's own underside",
+    "cutter": "4 mm flat",
+    "reaches_mm2": 643,
+    "new_mm2": 643,
+    "deepest_new_below_raw_top_mm": 5.0
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "the one side",
     "cutter": "3 mm flat",
     "reaches_mm2": 710,
-    "new_mm2": 353,
-    "deepest_new_below_raw_top_mm": 14.2
+    "new_mm2": 392,
+    "deepest_new_below_raw_top_mm": 6.0
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "the one side",
     "cutter": "4 mm ball",
     "reaches_mm2": 676,
     "new_mm2": 8,
-    "deepest_new_below_raw_top_mm": 14.4
+    "deepest_new_below_raw_top_mm": 4.9
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "the one side",
     "cutter": "2 mm ball",
     "reaches_mm2": 746,
     "new_mm2": 35,
-    "deepest_new_below_raw_top_mm": 14.6
+    "deepest_new_below_raw_top_mm": 5.1
    }
   ],
   "not_reached_mm2": 3.6,
@@ -868,18 +868,18 @@
   "area_mm2": 515,
   "setups": [
    {
-    "setup": "metal plate, first side",
-    "cutter": "3 mm flat",
+    "setup": "the plate's own underside",
+    "cutter": "4 mm flat",
     "reaches_mm2": 458,
     "new_mm2": 458,
-    "deepest_new_below_raw_top_mm": 8.9
+    "deepest_new_below_raw_top_mm": 8.4
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "the one side",
     "cutter": "3 mm flat",
     "reaches_mm2": 458,
     "new_mm2": 58,
-    "deepest_new_below_raw_top_mm": 7.1
+    "deepest_new_below_raw_top_mm": 1.6
    }
   ],
   "not_reached_mm2": 0.0
@@ -895,14 +895,14 @@
     "deepest_new_below_raw_top_mm": 8.3
    },
    {
-    "setup": "walnut board",
+    "setup": "the one side",
     "cutter": "4 mm flat",
     "reaches_mm2": 9525,
     "new_mm2": 3924,
     "deepest_new_below_raw_top_mm": 9.9
    },
    {
-    "setup": "walnut board",
+    "setup": "the one side",
     "cutter": "2 mm flat",
     "reaches_mm2": 9571,
     "new_mm2": 44,
@@ -930,21 +930,21 @@
   "area_mm2": 1355,
   "setups": [
    {
-    "setup": "walnut board",
+    "setup": "inner side",
     "cutter": "4 mm flat",
     "reaches_mm2": 799,
     "new_mm2": 799,
     "deepest_new_below_raw_top_mm": 6.5
    },
    {
-    "setup": "walnut board",
+    "setup": "inner side",
     "cutter": "2 mm flat",
     "reaches_mm2": 799,
     "new_mm2": 0,
     "deepest_new_below_raw_top_mm": null
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "glued in, with the half's outside",
     "cutter": "4 mm ball",
     "reaches_mm2": 810,
     "new_mm2": 554,
@@ -1050,21 +1050,21 @@
   "area_mm2": 1360,
   "setups": [
    {
-    "setup": "walnut board",
+    "setup": "inner side",
     "cutter": "4 mm flat",
     "reaches_mm2": 804,
     "new_mm2": 804,
     "deepest_new_below_raw_top_mm": 6.6
    },
    {
-    "setup": "walnut board",
+    "setup": "inner side",
     "cutter": "2 mm flat",
     "reaches_mm2": 804,
     "new_mm2": 0,
     "deepest_new_below_raw_top_mm": null
    },
    {
-    "setup": "metal plate, turned over",
+    "setup": "glued in, with the half's outside",
     "cutter": "4 mm ball",
     "reaches_mm2": 815,
     "new_mm2": 555,

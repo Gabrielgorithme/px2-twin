@@ -22,17 +22,17 @@ EXPECT = {"HandleLeft": 15521.1, "HandleRight": 14623.5, "HandleMiddle": 18234.0
 # part: [(set-up, direction the cutter comes from, top of the raw plate above the part, cutters (shape, diameter))]
 F4, F3, F2, B4, B2 = ("flat", 4), ("flat", 3), ("flat", 2), ("ball", 4), ("ball", 2)
 PLAN = {
-    "HandleLeft": [("metal plate, first side", neg(Y), 0.5, [F4, B4]), ("metal plate, turned over", Y, 2.5, [F4, F3, B4]), ("three together, top up", Z, 0.2, [("flat", 3.0)]), ("drill guide", REAR, 0, [("flat", 4.8)])],
-    "HandleRight": [("metal plate, first side", Y, 0.5, [F4, B4]), ("metal plate, turned over", neg(Y), 2.5, [F4, F3, F2, B4]), ("three together, top up", Z, 0.2, [("flat", 3.0)]), ("drill guide", REAR, 0, [("flat", 4.8)])],
-    "HandleMiddle": [("metal plate, first side", neg(Y), 0.5, [F4, F2]), ("metal plate, turned over", Y, 0.6, [F4, F2]), ("three together, top up", Z, 0.2, [("flat", 3.0), B4]), ("drill guide", REAR, 0, [("flat", 4.8)])],
-    "HandleLinkLong_Left": [("metal plate, first side", neg(Y), 0.5, [F3, B4]), ("metal plate, turned over", Y, 10.5, [F3, B4]), ("pins on the vice", (-math.sqrt(.5), 0, math.sqrt(.5)), 0, [("flat", 2.2)]), ("pins on the vice, turned", (math.sqrt(.5), 0, math.sqrt(.5)), 0, [("flat", 2.2)])],
-    "HandleLinkLong_Right": [("metal plate, first side", neg(Y), 0.5, [F3, B4]), ("metal plate, turned over", Y, 10.5, [F3, B4]), ("pins on the vice", (-math.sqrt(.5), 0, math.sqrt(.5)), 0, [("flat", 2.2)]), ("pins on the vice, turned", (math.sqrt(.5), 0, math.sqrt(.5)), 0, [("flat", 2.2)])],
-    "HandleLinkShort": [("metal plate, first side", neg(Y), 0.5, [F3, B4]), ("metal plate, turned over", Y, 7.5, [F3, B4]), ("pins on the vice", (-1, 0, 0), 0, [("flat", 2.2)]), ("pins on the vice, turned", (1, 0, 0), 0, [("flat", 2.2)])],
-    "HandleLever": [("metal plate, first side", neg(Y), 0.5, [F3]), ("metal plate, turned over", Y, 9.7, [F3, B4, B2])],
-    "HandleSpacer": [("metal plate, first side", neg(Y), 0.5, [F3]), ("metal plate, turned over", Y, 7.1, [F3])],
-    "HandleWoodMiddle": [("the board's planed underside", neg(Y), 0, [F4]), ("walnut board", Y, 1.7, [F4, F2])],
-    "HandleCheekLeft": [("walnut board", neg(Y), 0.2, [F4, F2]), ("metal plate, turned over", Y, 0.5, [B4])],
-    "HandleCheekRight": [("walnut board", Y, 0.2, [F4, F2]), ("metal plate, turned over", neg(Y), 0.5, [B4])],
+    "HandleLeft": [("first side", neg(Y), 0.5, [F4, B4]), ("turned over", Y, 2.5, [F4, F3, B4]), ("three together, top up", Z, 0.2, [("flat", 3.0)]), ("rear, by hand through the guide", REAR, 0, [("flat", 4.8)])],
+    "HandleRight": [("first side", Y, 0.5, [F4, B4]), ("turned over", neg(Y), 2.5, [F4, F3, F2, B4]), ("three together, top up", Z, 0.2, [("flat", 3.0)]), ("rear, by hand through the guide", REAR, 0, [("flat", 4.8)])],
+    "HandleMiddle": [("first side", neg(Y), 0.5, [F4, F2]), ("turned over", Y, 0.6, [F4, F2]), ("three together, top up", Z, 0.2, [("flat", 3.0), B4]), ("rear, by hand through the guide", REAR, 0, [("flat", 4.8)])],
+    "HandleLinkLong_Left": [("first side", neg(Y), 0.5, [F3, B4]), ("turned over", Y, 0.5, [F3, B4]), ("cross holes, on pins", (-math.sqrt(.5), 0, math.sqrt(.5)), 0, [("flat", 2.2)]), ("cross holes, on pins, turned", (math.sqrt(.5), 0, math.sqrt(.5)), 0, [("flat", 2.2)])],
+    "HandleLinkLong_Right": [("first side", neg(Y), 0.5, [F3, B4]), ("turned over", Y, 0.5, [F3, B4]), ("cross holes, on pins", (-math.sqrt(.5), 0, math.sqrt(.5)), 0, [("flat", 2.2)]), ("cross holes, on pins, turned", (math.sqrt(.5), 0, math.sqrt(.5)), 0, [("flat", 2.2)])],
+    "HandleLinkShort": [("first side", neg(Y), 0.5, [F3, B4]), ("turned over", Y, 1.5, [F3, B4]), ("cross holes, on pins", (-1, 0, 0), 0, [("flat", 2.2)]), ("cross holes, on pins, turned", (1, 0, 0), 0, [("flat", 2.2)])],
+    "HandleLever": [("the plate's own underside", neg(Y), 0, [F4]), ("the one side", Y, 0.2, [F3, B4, B2])],
+    "HandleSpacer": [("the plate's own underside", neg(Y), 0, [F4]), ("the one side", Y, 1.6, [F3])],
+    "HandleWoodMiddle": [("the board's planed underside", neg(Y), 0, [F4]), ("the one side", Y, 1.7, [F4, F2])],
+    "HandleCheekLeft": [("inner side", neg(Y), 0.2, [F4, F2]), ("glued in, with the half\'s outside", Y, 0.5, [B4])],
+    "HandleCheekRight": [("inner side", Y, 0.2, [F4, F2]), ("glued in, with the half\'s outside", neg(Y), 0.5, [B4])],
 }
 
 
