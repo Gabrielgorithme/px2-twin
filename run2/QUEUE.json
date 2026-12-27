@@ -1986,13 +1986,13 @@
     "SEAR-STOP-RESOLVE",
     "NUT-CATCH-REAL",
     "CAD-RESYNC-NEXT",
-    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT",
+    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "FE-CYL-PLANE",
     "BUILD-DOCS-FIX",
     "DRYFIRE-REJUDGE",
     "PLATE-CORNER-FILLET",
     "ALLOWABLE-7075"
    ],
-   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it",
+   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "FE-CYL-PLANE": "margins free of the wrong clamp",
     "STRING-PATH-REAL": "slider plates and cams are cut only if the string does not rub on them",
     "SEAR-STOP-RESOLVE": "the sear is only ready to cut with this number",
     "NUT-CATCH-REAL": "a possible hang at the shot is settled before he cuts",
@@ -3101,6 +3101,28 @@
    "est_h": 1,
    "mem_class": "medium",
    "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "FE-CYL-PLANE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "HANDLE-GRIP"
+   ],
+   "dep_reason": {
+    "HANDLE-GRIP": "it changes the same FE tool files and corrects its own case"
+   },
+   "tests": "tests/test_line_endings.py tools/fe/test_fe.py",
+   "title": "A wrong clamp in the FE tool made loud, and every study that could have it re-checked",
+   "spec": "run2/specs/FE-CYL-PLANE.md",
+   "acceptance": [
+    "The tool raises or converts correctly with a test that failed before; a table of every study with a cylindrical fix, and each current margin confirmed or corrected."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 15,
    "audit": "full"
   }
  ]
