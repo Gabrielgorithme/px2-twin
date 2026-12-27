@@ -1,12 +1,15 @@
 """MILL-REACH: how deep his small cutters can go in aluminium -> reach.json beside this file. Units: mm, N, MPa, s. Everything is `simulated` from the sourced or assumed inputs in IN (REACH.md lists the links).
-Cutting force: Ft = Ktc h + Kte, Fr = Krc h + Kre per mm of edge. Cutter: stepped carbide beam in a collet that can tilt, on a machine that gives way sideways. Chatter: zero-order stability limit at the worst speed, with process damping.
+Cutting force: Ft = Ktc h + Kte, Fr = Krc h + Kre per mm of edge. Cutter: stepped carbide beam in a collet that can tilt, on a machine that gives way sideways. Bending, wall and chatter come from a simulation in time (chatter_sim.py); the zero-order chatter limit stands beside it as a check. Needs numba (python -m pip install --no-deps --target scratch/pylib numba llvmlite, PYTHONPATH=scratch/pylib).
 Run: C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/mill/reach/reach.py"""
 import json
 import math
+from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+
+from chatter_sim import mill
 
 HERE = Path(__file__).resolve().parent
 RPM, E, RHO = 24000, 585000.0, 14.5e-9                             # his spindle; carbide MPa, t/mm3
@@ -55,55 +58,30 @@ tool = lru_cache(None)(lambda D, L, kind, key: Tool(D, L, kind, dict(key)))
 K = lambda p, m: [p[f"{n}_{m}"] for n in ("ktc", "krc", "kte", "kre")]
 
 
-def cut(t, p, mat, ap, ae, fz, helix=40, nt=120):
-    """one steady pass, climb: wall error (the wall is where the tooth leaves), forces, stress, power. ae = D is a slot"""
-    D, N = t.D, FLUTES
+def cut(t, p, mat, ap, ae, fz, rpms=(24000, 22500, 21000)):
+    """one steady pass, climb, in time (chatter_sim.py), the middle one of three speeds. ae = D is a slot. The machine only follows the mean push"""
+    D = t.D
     ktc, krc, kte, kre = K(p, mat)
-    slot = ae >= D
-    fe = math.pi if slot else math.acos(1 - 2 * ae / D)
-    nz = max(6, int(ap / 0.4) + 1)
-    z = (np.arange(nz) + 0.5) * ap / nz
+    nz = max(3, math.ceil(ap / 0.25))
     dz = ap / nz
-    lag = z * 2 * math.tan(math.radians(helix)) / D
-    th = np.arange(nt) / nt * 2 * math.pi / N
-    fx, fy, ft_, m = (np.zeros((nt, nz)) for _ in range(4))
-    for j in range(N):
-        ph = np.mod(th[:, None] + j * 2 * math.pi / N - lag[None], 2 * math.pi)
-        on = (ph >= math.pi - fe) & (ph <= math.pi)
-        h = fz * np.sin(ph)
-        Ft, Fr = (ktc * h + kte) * dz * on, (krc * h + kre) * dz * on
-        fx += -Ft * np.cos(ph) - Fr * np.sin(ph)
-        fy += Ft * np.sin(ph) - Fr * np.cos(ph)
-        ft_ += Ft
-        m += on
-    G = t.G(z, z)
-    u = fy @ G.T                                                   # cutter and collet, slow
-    U = np.fft.rfft(u, axis=0)
-    mean = fy.sum(1).mean()
-    r = np.arange(U.shape[0]) * N * RPM / 60 / t.f
-    worst = np.zeros(nz)
-    for q in (0.9, 0.95, 1.0):                                     # a speed a little lower must not be worse
-        uu = np.fft.irfft(U / (1 - (r[:, None] * q) ** 2 + 0.1j * r[:, None] * q), nt, axis=0)
-        # the tooth at height z leaves the wall when its angle is pi (a slot's other wall: 0)
-        for ang in ((math.pi, 0.0) if slot else (math.pi,)):
-            i = np.round(np.mod(ang + lag, 2 * math.pi / N) / (2 * math.pi / N) * nt).astype(int) % nt
-            e = uu[i, np.arange(nz)] + mean / p["k_machine"]
-            worst = np.where(np.abs(e) > np.abs(worst), e, worst)
-    # stress: one tooth takes the run-out on top
-    big = 1 + (0 if fz <= 0 else ktc * RUNOUT * math.sin(min(fe, math.pi / 2)) / (ktc * fz * math.sin(min(fe, math.pi / 2)) + kte))
-    F = np.hypot(fx, fy)
-    dyn = np.abs(1 / (1 - (r[1] ** 2) + 0.1j * r[1])) if r[1] < 1 else 3.0
-    dyn = min(3.0, max(1.0, dyn))
-    s_fl = max((F * np.clip(t.flute - z, 0, None)).sum(1)) * 32 / math.pi / (D_CORE * D) ** 3
-    d0 = t.d[-1] if t.flute < t.L - 0.5 else D_CORE * D
-    s_col = max((F * (t.L - z)).sum(1)) * 32 / math.pi / d0 ** 3
-    v = math.pi * D * RPM / 60
-    return {"err": float(np.max(np.abs(worst))), "slope": float(np.ptp(worst)), "mean": abs(mean), "peak": float(F.sum(1).max() * big), "stress": float(max(s_fl, s_col) * big * dyn),
-            "power": float(ft_.sum(1).mean() * v / 1000), "mrr": ap * ae * fz * N * RPM / 1000, "feed": fz * N * RPM}
+    w = np.interp((np.arange(nz) + 0.5) * dz, t.s, t.psi)
+    out = []
+    for n in rpms:
+        e, sc, big, push, tang = mill(t.k, t.f, p["zeta"], float(D), FLUTES, math.radians(40), ap, dz, w, float(ae), fz, float(n), ktc, krc, kte, kre, p["c_pd"])
+        out.append((abs(e) + abs(push) / p["k_machine"], sc, big, abs(push), tang, n))
+    e, sc, big, push, tang, n = sorted(out)[len(out) // 2]
+    # stress from the tip's largest bend, as a tip load (cautious at the collet); one tooth takes the run-out on top
+    s1 = min(1.0, 2 * math.sqrt(ae / D * (1 - ae / D))) if ae < D / 2 else 1.0
+    big_ = big * (1 + ktc * RUNOUT * s1 / (ktc * fz * s1 + max(kte, 1)))
+    F = big_ * t.k
+    neck = t.d[-1] if t.flute < t.L - 0.5 else D_CORE * D
+    stress = F * max(t.flute / (D_CORE * D) ** 3, t.L / neck ** 3) * 32 / math.pi
+    v = math.pi * D * RPM / 60 / 1000
+    return {"ap": float(ap), "ae": float(ae), "err": e, "scatter": sc, "peak": F, "stress": stress, "push": push, "power": tang * v, "mrr": ap * ae * fz * FLUTES * RPM / 1000, "feed": fz * FLUTES * RPM}
 
 
-def limit(kx, ky, f, zx, zy, ktc, kr, fe, D, speeds=None):
-    """zero-order limit (mm of tip depth): lowest over all speeds, or lowest inside a speed window"""
+def limit(kx, ky, f, zx, zy, ktc, kr, fe, D):
+    """zero-order limit (mm of tip depth), lowest over all speeds"""
     a0, a1 = math.pi - fe, math.pi
     I = lambda g: 0.5 * (g(a1) - g(a0))
     axx = I(lambda q: math.cos(2 * q) - 2 * kr * q + kr * math.sin(2 * q))
@@ -120,13 +98,6 @@ def limit(kx, ky, f, zx, zy, ktc, kr, fe, D, speeds=None):
         q = L.imag / L.real
         a = -2 * math.pi * L.real / (FLUTES * ktc) * (1 + q * q)
         ok = (a > 0) & np.isfinite(a)
-        if speeds:
-            eps = math.pi - 2 * np.arctan(q)
-            hit = np.zeros_like(ok)
-            for k in range(0, 40):
-                n = 60 / (FLUTES * (eps + 2 * k * math.pi) / (2 * math.pi * f * r))
-                hit |= (n > speeds[0]) & (n < speeds[1])
-            ok &= hit
         if ok.any():
             best = min(best, float(a[ok].min()))
     return best
@@ -154,42 +125,45 @@ def chatter(D, L, kind, key, mat, ae):
     return good
 
 
-APS = [0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.7, 1, 1.5, 2, 3, 4, 6, 8, 11, 14, 17, 20, 23, 26]
-FZ = (0.0035, 0.005, 0.007)                                        # x D: 1000, 1440, 2000 mm/min for 4 mm
+APS = [0.1, 0.2, 0.3, 0.5, 0.7, 1, 1.5, 2, 3, 4, 6, 8, 11, 15, 20, 26]
+FZ_SIDE, FZ_SLOT = 0.007, 0.0035                                   # x D: 2000 and 1000 mm/min for 4 mm, his own feeds
+SCATTER = 0.001                                                    # mm, over this it chatters
 
 
-def best(D, L, kind, p, mat, aes, emax, margin=0.7):
-    """most metal per minute with the wall inside emax, 0.7 of the chatter limit, a third of the breaking stress, 300 W"""
-    key = tuple(sorted(p.items()))
-    t, out = tool(D, L, kind, key), None
-    for ae in aes:
-        lim = chatter(D, L, kind, key, mat, ae) * margin
+def sweep(t, p, mat):
+    """every width and depth; what each goal allows, by metal per minute"""
+    D, got = t.D, []
+    for ae in (*(round(x * D, 3) for x in (0.0125, 0.025, 0.05, 0.1)), D):
         for ap in APS:
-            if ap > t.flute or ap > lim:
+            if ap > t.flute + 1e-6:
                 break
-            for f in FZ:
-                if out and ap * ae * f * D * FLUTES * RPM / 1000 <= out["mrr"]:
-                    continue
-                c = cut(t, p, mat, ap, ae, f * D)
-                if c["err"] <= emax and c["stress"] <= S_WORK and c["power"] <= P_MAX:
-                    out = dict(c, ap=ap, ae=ae)
+            c = cut(t, p, mat, ap, ae, (FZ_SLOT if ae == D else FZ_SIDE) * D)
+            got.append(c)
+            if c["stress"] > 2 * S_WORK or c["err"] > 0.4 or c["power"] > P_MAX:
+                break
+    safe = [c for c in got if c["stress"] <= S_WORK and c["power"] <= P_MAX]
+    out = {}
+    for nm, f in (("side", lambda c: c["ae"] < D), ("slot", lambda c: c["ae"] == D)):
+        for lab, e, quiet in (("rough", 0.15, False), ("0.05", 0.05, True), ("0.02", 0.02, True)):
+            q = [c for c in safe if f(c) and c["err"] + 3 * (c["scatter"] if not quiet else 0) <= e and (c["scatter"] < SCATTER or not quiet)]
+            out[f"{nm}_{lab}"] = row(max(q, key=lambda c: (round(c["mrr"], 4), -c["err"]))) if q else None
     return out
 
 
-def finish(D, L, kind, p, mat, band, stock=0.1, passes=2):
-    """finishing the wall in bands: first pass takes the stock, the next ones what the give left standing"""
-    key = tuple(sorted(p.items()))
-    t = tool(D, L, kind, key)
+def finish(t, p, mat, band, stock=0.1, passes=3):
+    """finishing the wall in a band this high: the first pass takes the stock, the next ones what the give left standing (root of: left = give at what is really cut)"""
     if band > t.flute:
         return None
-    e, res = 0.0, []
-    for i in range(passes):
-        have, new = (stock if i == 0 else e), 0.0
-        for _ in range(40):
-            new = 0.5 * new + 0.5 * min(have, cut(t, p, mat, band, max(have - new, 1e-4), 0.0035 * D)["err"])
-        e = new
-        res.append(round(e, 4))
-    return {"band": band, "left_after_pass": res, "chatter_ok": bool(chatter(D, L, kind, key, mat, stock) * 0.7 >= band)}
+    have, res, sc = stock, [], 0.0
+    for _ in range(passes):
+        a, b = 0.0, have
+        for _ in range(7):
+            m = (a + b) / 2
+            c = cut(t, p, mat, band, max(have - m, 5e-4), FZ_SLOT * t.D, rpms=(24000,))
+            a, b = (m, b) if c["err"] > m else (a, m)
+        have, sc = b, max(sc, c["scatter"])
+        res.append(round(have, 3))
+    return {"band": band, "left_after_pass": res, "sings": bool(sc >= SCATTER)}
 
 
 def ball(D, L, p, mat, step=0.15, stock=0.1):
@@ -201,52 +175,63 @@ def ball(D, L, p, mat, step=0.15, stock=0.1):
 
 
 r3 = lambda x: float(f"{x:.3g}")
-row = lambda c: c and {"ap": c["ap"], "ae": c["ae"], "feed": round(c["feed"], -1), "cm3_min": r3(c["mrr"]), "wall_err": r3(c["err"]), "peak_N": r3(c["peak"]), "stress_MPa": r3(c["stress"]), "power_W": r3(c["power"])}
-SIDE = lambda D: [round(x * D, 3) for x in (0.0125, 0.025, 0.05, 0.075, 0.1)]
+row = lambda c: {"ap": c["ap"], "ae": c["ae"], "feed": round(c["feed"], -1), "cm3_min": r3(c["mrr"]), "wall_err": r3(c["err"]), "scatter": r3(c["scatter"]), "peak_N": r3(c["peak"]), "stress_MPa": r3(c["stress"]), "power_W": r3(c["power"])}
+SETS = {"nominal": NOM, "hard": HARD, "kind": KIND}
 
 
-def table():
-    out = {}
-    for D in (4, 3, 2):
-        for kind in ("tip", "long"):
-            for L in range(10, 46, 5):
-                if L < 2.75 * D + 1 and kind == "tip" and D == 4 and L < 13:
-                    pass
-                t = tool(D, L, kind, tuple(sorted(NOM.items())))
-                o = {"k_tip_N_mm": r3(t.k), "f1_Hz": r3(t.f), "flute": round(t.flute, 1)}
-                for mat in ("7075", "6061"):
-                    q = {}
-                    for nm, aes in (("side", SIDE(D)), ("slot", [D])):
-                        for e in (0.05, 0.02):
-                            q[f"{nm}_{e}"] = row(best(D, L, kind, NOM, mat, aes, e))
-                        q[f"{nm}_0.05_hard"] = row(best(D, L, kind, HARD, mat, aes, 0.05))
-                        q[f"{nm}_0.05_kind"] = row(best(D, L, kind, KIND, mat, aes, 0.05))
-                    q["finish"] = [f for b in (D / 2, D, 2 * D, 11 if kind == "tip" else 6 * D) if (f := finish(D, L, kind, NOM, mat, b))]
-                    q["finish_hard"] = [f for b in (D / 2, D, 2 * D) if (f := finish(D, L, kind, HARD, mat, b))]
-                    o[mat] = q
-                if D == 4 and kind == "tip":
-                    o["ball"] = {m: {"nominal": ball(D, L, NOM, m), "hard": ball(D, L, HARD, m)} for m in ("7075", "6061")}
-                out[f"D{D}_{kind}_{L}"] = o
-                print(D, kind, L, o["k_tip_N_mm"], o["f1_Hz"], *[(q := o["7075"][n]) and (q["ap"], q["ae"], q["feed"], q["cm3_min"]) for n in ("side_0.05", "side_0.02", "side_0.05_hard", "slot_0.05", "slot_0.05_hard")], [f["left_after_pass"] for f in o["7075"]["finish"]], flush=True)
-    return out
+def one(a):
+    D, kind, L = a
+    o = {}
+    for nm, p in SETS.items():
+        t = tool(D, L, kind, tuple(sorted(p.items())))
+        o[nm] = {"k_tip_N_mm": r3(t.k), "f1_Hz": r3(t.f), "flute": round(t.flute, 1)}
+        for mat in ("7075", "6061"):
+            o[nm][mat] = sweep(t, p, mat)
+            o[nm][mat]["finish"] = [f for b in (D, 11 if kind == "tip" and D == 4 else 2.75 * D, 5 * D) if (f := finish(t, p, mat, b))]
+        if D == 4 and kind == "tip":
+            o[nm]["ball"] = {m: ball(D, L, p, m) for m in ("7075", "6061")}
+    return f"D{D}_{kind}_{L}", o
+
+
+def sensitivity(L=30):
+    """one input at a time to its bad and good end: 4 mm, relieved neck, 7075"""
+    o = {}
+    for n in ["none", *[k for k in IN if not k.endswith("6061")]]:
+        for i, lab in ((1, "kind"), (2, "hard")):
+            p = dict(NOM)
+            if n != "none":
+                p[n] = IN[n][i]
+            t = tool(4, L, "tip", tuple(sorted(p.items())))
+            q = sweep(t, p, "7075")
+            f = finish(t, p, "7075", 11)
+            o[f"{n}_{lab}"] = {"rough_cm3_min": (q["side_rough"] or {}).get("cm3_min"), "quiet_0.05_cm3_min": (q["side_0.05"] or {}).get("cm3_min"), "finish_left": f["left_after_pass"]}
+    return o
 
 
 def checks():
-    """his own two proven cuts, on a 4 mm cutter: 0.2 side at 2000 with the flutes' length, 0.7 deep full width at 1000"""
+    """his own two proven cuts, on a 4 mm cutter: 0.2 side at 2000 with the flutes' length, 0.7 deep full width at 1000; and the zero-order limit beside the simulation"""
     o = {}
-    for L in (15, 20, 25):
-        for nm, p in (("nominal", NOM), ("hard", HARD), ("kind", KIND)):
+    for L in (15, 20, 25, 30):
+        for nm, p in SETS.items():
             key = tuple(sorted(p.items()))
             t = tool(4, L, "long", key)
-            a = cut(t, p, "6061", min(12, t.flute), 0.2, 0.0278)
-            b = cut(t, p, "6061", 0.7, 4, 0.0139)
-            o[f"{L}_{nm}"] = {"side": row(dict(a, ap=min(12, t.flute), ae=0.2)), "side_chatter_ap": chatter(4, L, "long", key, "6061", 0.2), "slot": row(dict(b, ap=0.7, ae=4)), "slot_chatter_ap": chatter(4, L, "long", key, "6061", 4)}
+            ap = min(12, t.flute)
+            o[f"{L}_{nm}"] = {"side": row(cut(t, p, "6061", ap, 0.2, 0.028)), "slot": row(cut(t, p, "6061", 0.7, 4, 0.014)), "zero_order_side_ap": r3(chatter(4, L, "long", key, "6061", 0.2)), "zero_order_slot_ap": r3(chatter(4, L, "long", key, "6061", 4))}
     return o
 
 
 if __name__ == "__main__":
     c = checks()
     for k, v in c.items():
-        print(k, v["side"]["wall_err"], v["side"]["power_W"], v["side"]["stress_MPa"], "chatter ap", v["side_chatter_ap"], "| slot", v["slot"]["wall_err"], v["slot"]["stress_MPa"], v["slot_chatter_ap"])
-    data = {"inputs": IN, "fixed": {"rpm": RPM, "E_carbide": E, "core_x_D": D_CORE, "breaking_MPa": TRS, "work_MPa": S_WORK, "power_W": P_MAX, "runout": RUNOUT, "flutes": FLUTES}, "his_cuts": c, "table": table()}
+        print(k, *[(n, v[n]["wall_err"], v[n]["scatter"], v[n]["stress_MPa"], v[n]["power_W"]) for n in ("side", "slot")], v["zero_order_side_ap"], v["zero_order_slot_ap"], flush=True)
+    sens = sensitivity()
+    for k, v in sens.items():
+        print(k, v, flush=True)
+    jobs = [(D, k, L) for D in (4, 3, 2) for k in ("tip", "long") for L in range(10, 46, 5)]
+    tab = {}
+    with ProcessPoolExecutor(4) as ex:
+        for n, o in ex.map(one, jobs):
+            tab[n] = o
+            print(n, *[f"{s}:" + " ".join(str((q := o[s]["7075"][g]) and (q["ap"], q["ae"], q["cm3_min"])) for g in ("side_rough", "side_0.05", "side_0.02", "slot_rough", "slot_0.05")) for s in SETS], [(f["band"], f["left_after_pass"], f["sings"]) for s in ("nominal", "hard") for f in o[s]["7075"]["finish"]], flush=True)
+    data = {"inputs_nominal_kind_hard": IN, "fixed": {"rpm": RPM, "E_carbide": E, "core_x_D": D_CORE, "breaking_MPa": TRS, "work_MPa": S_WORK, "power_W": P_MAX, "runout": RUNOUT, "flutes": FLUTES}, "his_cuts": c, "one_at_a_time_30mm": sens, "table": {n: tab[n] for n in (f"D{D}_{k}_{L}" for D, k, L in jobs)}}
     (HERE / "reach.json").write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8", newline="\n")
