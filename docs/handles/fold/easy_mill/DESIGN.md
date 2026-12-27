@@ -129,3 +129,15 @@ Tight: pin hole to pin hole and pin A0 to seat, both inside set-up 2. Check with
 | 3. Other side | on the two end pieces, zero probed on the key's own first bar | the same, mirrored | 11 | same outline both sides |
 
 Then saw off the end pieces and file. Tight: hook, wedge flanks and crank slot to each other, all in set-up 2; left wedge to right wedge across 2 and 3, 0.02 to 0.05 (judgement): 0.05 over 28.8 twists the key 0.1 degree, less than its play in the slot. Blue on both ends shows it. The rod is only 3.8 high once both sides are open: never squeeze it lengthwise.
+
+**With the cutters he really has** (`run2/lock/6_solidworks.md`, "His cutters", 12-27: 4 mm flat, R0.2 and R0.5 corner, 12 mm flutes, plain shank; 3 mm ball; no 4 mm with R1, no 4 mm ball). The tables above and section 1 say "R1 corner" where that cutter would be handiest; no shape has to change for want of it. Judgement, not replayed with these; HANDLE-MILL-PLAN decides.
+| Round | Asks for | His cutter | Change to the part |
+|---|---|---|---|
+| Key, R1.0 at the feet of both bars | 4 mm R1 corner | 4 mm R0.5 corner, in small steps down the round | none. A plain R0.5 there would be a new shape and needs a solve |
+| Bow piece, R3 at the ears' foot | 4 mm ball, or R1 corner in steps | 3 mm ball from the side (about 11 deep, 21 of reach), or 4 mm R0.5 in steps | none |
+| Bow piece, R1.0 at the nose's foot | 4 mm R1 corner | 4 mm R0.5 corner in steps | none |
+| Bow piece, slot's floor corners | anything up to R1.5 | 4 mm R0.5 corner | none |
+| Key's groove, head seats | R0.5 corner | the same one | none |
+| Every inside corner of the outlines | R2.1 or more | 4 mm flat | none |
+
+Walls deeper than 12 rub on a plain shank: the bow piece's slot (section 2) and outline (21 deep), the key's middle layer (14.4 to 18.5) and groove (0.5 over). Each needs its lower part 0.05 to 0.1 off the wall, or the last flute length cut from the other side. On the ears that would take up to 0.1 of the 0.30 beside the bones, back to today's 0.20.
