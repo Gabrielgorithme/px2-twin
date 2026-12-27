@@ -2,8 +2,9 @@
 
     python -m docs.cad.GUIDE-LUG.strength push [workers]            PLATE-CAD's 30 runs x 3 plays x 2 spring fits replayed once: bar bending near the front lug
                                                                     and the lug's push, every moment -> scratch/gl/push_*.npz
-    python -m docs.cad.GUIDE-LUG.strength solve <shape> [scale ...] the three FE cases (CalculiX, 100 N) of a shape
-    python -m docs.cad.GUIDE-LUG.strength read                      u of every solved shape
+    python -m docs.cad.GUIDE-LUG.strength solve <shape> [scale ...] [case ...]   the four FE cases (CalculiX) of a shape, or those named
+    python -m docs.cad.GUIDE-LUG.strength take <foot...> <step>     a guide's STEP as solid <foot...>, frame B -> scratch/pc, solids.json
+    python -m docs.cad.GUIDE-LUG.strength read [shape ...]          u of every solved shape, or of those named
 
 Needs GUIDE-HOLD's code as GUIDE-GLUE used it: git archive fd99c1e7 docs/dryfire/guide_hold | tar -x -C scratch/gh_branch; and PLATE-CAD's guide_*.brep in scratch/pc.
 The replay does not depend on the lug's shape (its spring is rigid there), so only this spot can change.
@@ -11,9 +12,13 @@ Two readings, each 0.2 mm off the sharp edge between lug top and bar:
   sum     the rule behind PLATE-CAD's 0.86 to 0.87: highest bending stress plus highest lug stress, wherever each is (on the high side)
   nodes   added node by node and moment by moment, as the rear lug and the pockets are read: even bending through the lug (from the bar's moment beside
           and over the lug) and the lug's push
+And the step just ahead of the lug, where the bar's top flats end (part x 147.6, the foot of a 20 degree slope, round Fillet2), its own spot:
+  step    node by node and moment by moment too, over x -31.5 to -21.5 above z 23, with the bar's moment at each mm. The shapes foot<R> have the saved lug and the
+          round R there, with a mesh that is fine at the step (0.2 mm x scale). The other shapes' mesh is 1.1 mm there at any scale: their step is not read.
 Typical / 9 in 10 / worst of 30. Simulated on assumed inputs, elastic."""
 from __future__ import annotations
 
+import hashlib
 import importlib
 import json
 import math
@@ -65,6 +70,27 @@ def cad(gmsh, brep: str) -> None:
     gmsh.model.occ.importShapes(str(REPO / "scratch/pc" / brep))
 
 
+def take(name: str, step: str) -> None:
+    """PLATE-CAD's take() for the guide alone."""
+    import gmsh
+
+    c, s = math.cos(S.TILT), math.sin(S.TILT)
+    h = hashlib.sha256(Path(step).read_bytes()).hexdigest()[:12]
+    gmsh.initialize(interruptible=False)
+    gmsh.option.setNumber("General.Terminal", 0)
+    v = [q for q in gmsh.model.occ.importShapes(step, highestDimOnly=True) if q[0] == 3]
+    P.src.place(gmsh.model.occ, v, [c, 0, -s, -173.10, 0, 1, 0, 0, s, 0, c, S.z_under(-173.10) + 2.68 * c])
+    gmsh.model.occ.synchronize()
+    (one,) = gmsh.model.getEntities(3)
+    gmsh.write(str(REPO / f"scratch/pc/guide_{h}.brep"))
+    f = HERE / "solids.json"
+    d = json.loads(f.read_text(encoding="utf-8"))
+    d.setdefault("feet", {})[name] = dict(brep=f"guide_{h}.brep", step_sha256_12=h, volume_mm3=round(gmsh.model.occ.getMass(*one), 3), box=[round(q, 3) for q in gmsh.model.getBoundingBox(*one)])
+    gmsh.finalize()
+    f.write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(name, d["feet"][name])
+
+
 def dims(shape: str) -> tuple:
     if shape in SHAPES:
         return SHAPES[shape]
@@ -74,7 +100,9 @@ def dims(shape: str) -> tuple:
 
 def cases(shape: str, q: float) -> dict:
     r, l = dims(shape)
-    if shape == "cad":
+    if shape.startswith("foot"):
+        g = {"py": f"{ME}:cad", "args": {"brep": json.loads((HERE / "solids.json").read_text(encoding="utf-8"))["feet"][shape]["brep"]}, "cache_tag": "gl3"}
+    elif shape == "cad":
         g = {"py": f"{ME}:cad", "args": {"brep": json.loads((HERE / "solids.json").read_text(encoding="utf-8"))["guide"]["brep"]}, "cache_tag": "gl3"}
     else:
         g = {"py": f"{ME}:guide", "args": {"r": r, "l": l}, "cache_tag": "gl4"}
@@ -93,20 +121,29 @@ def cases(shape: str, q: float) -> dict:
     c["guide_even"] = dict(c["guide_bend"], loads=[under(-61, -59, 100.0), under(-47, -45, -100.0), under(-20, -18, -100.0 * EVEN / 600), under(-14, -12, 100.0 * EVEN / 600)])
     half = l / 2 + reach(r) - 0.3
     f = ["1.1", f"{0.35 * q}+0.5*Max(0, Sqrt(Max(0,Abs(x-({MID}))-{half})^2+Max(0, 2.6-Abs(y))^2)-0.3)"]
+    if shape.startswith("foot"):
+        f.append(f"{0.2 * q}+0.4*Max(0, Sqrt(Max(0,Abs(x+26.5)-4.5)^2+Max(0, 23.3-z)^2)-0.2)")
     return {n: dict(v, geometry=g, fields=f, converge=False, name=f"gl_{shape}_{n}") for n, v in c.items()}
 
 
-def solve(shape: str, scales: list) -> None:
+def solve(shape: str, scales: list, only: list) -> None:
     from tools import fe
 
     t = HERE / "fe.json"
     for q in scales:
         for n, c in cases(shape, q).items():
+            if only and n not in only:
+                continue
             r = fe.solve(c, quiet=True)
             db = json.loads(t.read_text(encoding="utf-8")) if t.is_file() else {}
             db.setdefault(f"{shape}, mesh {q:g}", {})[n] = dict(fe_key=r.key, nodes=len(r.fields()["nodes"]), equilibrium=bool(r.reaction_audit.get("equilibrium_ok", True)), warnings=[str(w)[:160] for w in r.warnings][:2])
             t.write_text(json.dumps(db, indent=1) + "\n", encoding="utf-8", newline="\n")
             print(shape, q, n, r.key, flush=True)
+
+
+def bending(x: np.ndarray, b: np.ndarray, at) -> np.ndarray:
+    """The bar's bending at the places `at`, one column each, linear between the replay's columns."""
+    return np.stack([b[:, j - 1] + (b[:, j] - b[:, j - 1]) * (e - x[j - 1]) / (x[j] - x[j - 1]) for e in at for j in [int(np.searchsorted(x, e))]], 1)
 
 
 class Tap:
@@ -163,7 +200,7 @@ def shape_fields(shape: str, q: float) -> dict:
         f = fe.load(db[n]["fe_key"]).fields()
         X, s = np.asarray(f["nodes"], float), np.asarray(f["stress"], float)
         k = (np.abs(X[:, 0] - MID) < out) & (np.hypot(np.abs(X[:, 1]) - S.BAR_Y, X[:, 2] - S.LUG_TOP) > 0.2)
-        k &= (X[:, 0] < -26.4) | (X[:, 2] < 23)  # not the step where the bar's top flats end, x -25.9: there with any lug (1.35 x the bar's bending, u about 0.73 at 9 in 10)
+        k &= (X[:, 0] < -26.4) | (X[:, 2] < 23)  # beyond it the step, a spot of its own: step_fields
         return X[k], s[k]
     f = {n: field(n) for n in db}
     vm, onto = L.vm, lambda n: f[n][1][cKDTree(f[n][0]).query(f["guide_even"][0])[1]]
@@ -176,7 +213,25 @@ def shape_fields(shape: str, q: float) -> dict:
                 ends=(MID - out, MID + l / 2 + reach(r)))
 
 
-def read() -> None:
+def step_fields(shape: str, q: float) -> list:
+    """The step's zone in slices of 1 mm along the bow: (x, fields as spot() wants them, x y z of its nodes)."""
+    from scipy.spatial import cKDTree
+
+    from tools import fe
+
+    db = json.loads((HERE / "fe.json").read_text(encoding="utf-8"))[f"{shape}, mesh {q:g}"]
+    f = {n: fe.load(db[n]["fe_key"]).fields() for n in ("guide_even", "guide_up_front", "guide_down_front")}
+    f = {n: (np.asarray(v["nodes"], float), np.asarray(v["stress"], float)) for n, v in f.items()}
+    X, s = f["guide_even"]
+    o = []
+    for x in np.arange(-31, -21):
+        k = (np.abs(X[:, 0] - x) <= 0.5) & (X[:, 2] >= 23)
+        up, down = (f[n][1][cKDTree(f[n][0]).query(X[k])[1]] for n in ("guide_up_front", "guide_down_front"))
+        o.append((float(x), dict(m=s[k], sm=EVEN / W_BAR, s1=0.0, up=up, down=down), X[k]))
+    return o
+
+
+def read(only: list) -> None:
     o = json.loads((HERE / "strength.json").read_text(encoding="utf-8")) if (HERE / "strength.json").is_file() else {}
     o["label"] = "simulated on assumed inputs, elastic; typical, 9 in 10, worst of 30 (worst of the two spring fits is the one to quote); limit 276 MPa (6061-T6)"
     from docs.dryfire.guide_glue.loads import spot
@@ -189,21 +244,29 @@ def read() -> None:
     print("section, mm3", own.round(2))
     fe_ = json.loads((HERE / "fe.json").read_text(encoding="utf-8"))
     for name in fe_:
-        if len(fe_[name]) < 4:
+        if len(fe_[name]) < 4 or (only and name.split(",")[0] not in only):
             continue
         shape, q = name.split(", mesh ")
         c = shape_fields(shape, float(q))
+        step = step_fields(shape, float(q)) if shape.startswith("foot") else []
         row = dict(R_mm=dims(shape)[0], L_mm=dims(shape)[1], factors={k: round(float(v), 4) for k, v in c["sum"].items()}, at=c["at"], u={})
         for fit in ("cad", "mw"):
             for p in PLAYS:
-                v = {"sum": [], "nodes": []}
+                v = {"sum": [], "nodes": []} | ({"step": []} if step else {})
                 for i in range(30):
                     d = np.load(TMP / f"push_{fit}_{p}_{i:02d}.npz")
                     x, f, b = d["x"], d["d"][:, 0].astype(float), d["d"][:, 1:] * (own / W_BAR)
-                    b = np.stack([b[:, j - 1] + (b[:, j] - b[:, j - 1]) * (e - x[j - 1]) / (x[j] - x[j - 1]) for e in (*c["ends"], MID) for j in [int(np.searchsorted(x, e))]], 1)
+                    if step:
+                        v["step"].append(max(spot(w[1], m, f / 100) for w, m in zip(step, bending(x, b, [w[0] for w in step]).T)))
+                    b = bending(x, b, (*c["ends"], MID))
                     v["sum"].append((c["sum"]["bend"] * np.abs(b[:, :2]).max(1) + np.maximum(-f * c["sum"]["up"], f * c["sum"]["down"])).max())
                     v["nodes"].append(max(spot(c[n], b[:, j], f / 100) for j, n in enumerate(("nodes", "nodes", "lug"))))
                 row["u"][f"{fit}, play {p}"] = {k: [round(float(np.quantile(w, a)) / 276, 3) for a in (0.5, 0.9, 1.0)] for k, w in v.items()}
+        if step:
+            e, c_, X = max(step, key=lambda w: L.vm(w[1]["m"]).max())
+            i = L.vm(c_["m"]).argmax()
+            row["step"] = dict(bend=round(float(L.vm(c_["m"])[i] / c_["sm"]), 3), at=X[i].round(2).tolist())
+            print(name, "step", row["step"])
         o.setdefault("shapes", {})[name] = row
         print(name, json.dumps(row["factors"]), row["at"])
         for k, w in row["u"].items():
@@ -219,9 +282,11 @@ def main() -> None:
             for n in ex.map(push_one, [(i, p, f) for p in PLAYS for f in ("cad", "mw") for i in range(30)]):
                 print(n, flush=True)
     elif a[0] == "solve":
-        solve(a[1], [float(q) for q in a[2:]] or [1.0])
+        solve(a[1], [float(q) for q in a[2:] if q[0] != "g"] or [1.0], [n for n in a[2:] if n[0] == "g"])
     elif a[0] == "read":
-        read()
+        read(a[1:])
+    elif a[0] == "take":
+        take(a[1], a[2])
 
 
 if __name__ == "__main__":
