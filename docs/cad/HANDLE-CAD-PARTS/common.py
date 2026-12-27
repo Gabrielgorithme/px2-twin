@@ -28,7 +28,8 @@ def new_part():
 
 
 def done(r):
-    print("%5.1f s" % (time.time() - T0), {k: v for k, v in r.items() if k not in ("ids", "axes", "depths", "dims")})
+    if state.get("loud") or r.get("errors") or r.get("relations_not_added") or "feature" in r:
+        print("%5.1f s" % (time.time() - T0), r.get("feature") or r.get("sketch"), r.get("volume_mm3"), r.get("bodies"), r.get("errors") or "")
     assert not r.get("errors"), r
     if "status" in r:
         assert r["status"] == 3 and not r.get("relations_not_added"), r
@@ -74,7 +75,8 @@ def finish(name, material, note, description):
     set_prop("Description", description)
     set_prop("Note", note)
     q = sketch_quality(d)
-    print(sketch_quality_table(q))
+    if state.get("loud") or not (q["editable"] and q["agent_ok"]):
+        print(sketch_quality_table(q))
     assert q["editable"] and q["agent_ok"], (q["why"], q["agent_why"])
     m = mass(d)
     print({k: m[k] for k in ("mass_g", "volume_mm3", "material", "com_mm")}, "check", part_check(d))

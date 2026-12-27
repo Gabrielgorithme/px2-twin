@@ -40,6 +40,7 @@ PARTS = {
     "HandleLinkLong right": ("HandleLinkLong_Right", "long link right", frame(B - Y(11.9), KEY)),
     "HandleKey": ("HandleKey", "key", frame(B, KEY)),
     "HandleLever": ("HandleLever", "lever_sharp", frame(PV + Y(9.5), PAD)),
+    "HandleWoodMiddle": ("HandleWoodMiddle", "core", frame(np.array([-288.5754, 0, LIFT - 30]), (0.95106, 0, -0.30902))),
     "HandleBowPiece": ("HandleBowPiece", "bow piece", frame(M6, FN, (0, -1, 0))),
 }
 
@@ -55,6 +56,8 @@ CARRY = {
     "HandleKey": {"wedges": lambda q: (np.abs(q[:, 1]) > 9.45) & (q[:, 0] < 13.8), "crown": lambda q: (q[:, 2] > 13.12) & (np.abs(q[:, 1]) > 4.2) & (np.abs(q[:, 0] - 24) < 3), "rod sides": lambda q: np.abs(np.abs(q[:, 1]) - 4.05) < .005,
                   "first bar": lambda q: (np.abs(q[:, 1]) > 4.9) & (np.abs(q[:, 1]) < 9.3) & (q[:, 0] < 15.3), "crank slot": lambda q: np.abs(np.abs(q[:, 0] - 44.3) - 2.05) < .005},
     "HandleLever": {"pin bores": lambda q: on_pin(q, 0, 0, 3)},
+    "HandleWoodMiddle": {"front": lambda q: (np.abs(q[:, 1]) < 4.1) & (q[:, 0] > 30) & (np.hypot(q[:, 0] - 36, q[:, 2] + 113) > 9), "back": lambda q: (np.abs(q[:, 1]) < 4.1) & (q[:, 0] < 1) & (q[:, 2] < -15), "butt": lambda q: (np.abs(q[:, 1]) < 4.1) & (np.abs(q[:, 0] * .2546 + q[:, 2] * .967 + 109.35) < .02),
+                         "key room": lambda q: (np.abs(q[:, 1]) < 4.1) & (q[:, 0] < 13) & (q[:, 2] > -15.5) & (q[:, 2] < -7), "spring room": lambda q: (np.abs(q[:, 1]) < 4.1) & (q[:, 0] > 17) & (q[:, 0] < 27.5) & (q[:, 2] > -12.5) & (q[:, 2] < -5), "holes": lambda q: on_pin(q, 19, -30, 5.15) | on_pin(q, 18, -56, 5.15) | on_pin(q, 18, -90, 5.15) | on_pin(q, 9.2, -3.05, 3.2)},
     "HandleBowPiece": {"bow face": lambda q: np.abs(q[:, 0]) < .005, "pin bores": lambda q: on_pin(q, 19.6, -18.06, 4) | on_pin(q, 33.69, -15.57, 4), "seat": lambda q: _seat(q) & (np.abs(q[:, 1]) < 2.6) & (q[:, 2] < -16),
                        "room's walls": lambda q: np.abs(np.abs(q[:, 1]) - 4.2) < .005, "ears' sides": lambda q: (np.abs(np.abs(q[:, 1]) - 9.2) < .005) & (q[:, 0] > 14), "head seats": lambda q: np.abs(q[:, 0] - 8) < .005},
 }
