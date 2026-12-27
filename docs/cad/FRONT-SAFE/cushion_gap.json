@@ -1,0 +1,198 @@
+{
+ "label": "simulated, assumed cushion stiffness; each instant solved as still",
+ "limb_face_n_at_screw_mm": {
+  "rest | cushion 26 MPa": {
+   "highest": 2.874,
+   "lowest": 2.874,
+   "solved": 1,
+   "failed": 0,
+   "cushion_push_N": 162
+  },
+  "full draw | cushion 26 MPa": {
+   "highest": 3.057,
+   "lowest": 3.057,
+   "solved": 1,
+   "failed": 0,
+   "cushion_push_N": 192
+  },
+  "shot 190 gr | cushion 26 MPa": {
+   "highest": 3.085,
+   "lowest": 2.846,
+   "solved": 67,
+   "failed": 0,
+   "cushion_push_N": 198
+  },
+  "dry fire | cushion 26 MPa": {
+   "highest": 3.103,
+   "lowest": 2.843,
+   "solved": 62,
+   "failed": 5,
+   "cushion_push_N": 201,
+   "unsolved_instants_bound": 3.368
+  },
+  "dry fire, stiffer cords | cushion 26 MPa": {
+   "highest": 3.125,
+   "lowest": 2.844,
+   "solved": 62,
+   "failed": 5,
+   "cushion_push_N": 206,
+   "unsolved_instants_bound": 3.135
+  },
+  "dry fire, one-piece clamps | cushion 26 MPa": {
+   "highest": 3.101,
+   "lowest": 2.839,
+   "solved": 61,
+   "failed": 6,
+   "cushion_push_N": 201,
+   "unsolved_instants_bound": 3.548
+  },
+  "shot, one-piece clamps | cushion 26 MPa": {
+   "highest": 3.086,
+   "lowest": 2.998,
+   "solved": 64,
+   "failed": 1,
+   "cushion_push_N": 198,
+   "unsolved_instants_bound": 3.807
+  },
+  "rest | cushion 50 MPa": {
+   "highest": 2.87,
+   "lowest": 2.87,
+   "solved": 1,
+   "failed": 0,
+   "cushion_push_N": 311
+  },
+  "full draw | cushion 50 MPa": {
+   "highest": 3.03,
+   "lowest": 3.03,
+   "solved": 1,
+   "failed": 0,
+   "cushion_push_N": 359
+  },
+  "shot 190 gr | cushion 50 MPa": {
+   "highest": 3.057,
+   "lowest": 2.845,
+   "solved": 65,
+   "failed": 2,
+   "cushion_push_N": 370,
+   "unsolved_instants_bound": 2.947
+  },
+  "dry fire | cushion 50 MPa": {
+   "highest": 3.075,
+   "lowest": 2.842,
+   "solved": 57,
+   "failed": 10,
+   "cushion_push_N": 377,
+   "unsolved_instants_bound": 2.966
+  },
+  "dry fire, stiffer cords | cushion 50 MPa": {
+   "highest": 3.096,
+   "lowest": 2.843,
+   "solved": 60,
+   "failed": 7,
+   "cushion_push_N": 385,
+   "unsolved_instants_bound": 2.968
+  },
+  "dry fire, one-piece clamps | cushion 50 MPa": {
+   "highest": 3.073,
+   "lowest": 2.794,
+   "solved": 59,
+   "failed": 8,
+   "cushion_push_N": 376,
+   "unsolved_instants_bound": 2.994
+  },
+  "shot, one-piece clamps | cushion 50 MPa": {
+   "highest": 3.058,
+   "lowest": 2.993,
+   "solved": 57,
+   "failed": 8,
+   "cushion_push_N": 370,
+   "unsolved_instants_bound": 3.229
+  }
+ },
+ "gap_mm": {
+  "rest | cushion 26 MPa": {
+   "M3x6": 3.63,
+   "M3x8": 1.63,
+   "M3x10": -0.37,
+   "M3x12": -2.37
+  },
+  "full draw | cushion 26 MPa": {
+   "M3x6": 3.44,
+   "M3x8": 1.44,
+   "M3x10": -0.56,
+   "M3x12": -2.56
+  },
+  "shot 190 gr | cushion 26 MPa": {
+   "M3x6": 3.42,
+   "M3x8": 1.42,
+   "M3x10": -0.58,
+   "M3x12": -2.58
+  },
+  "dry fire | cushion 26 MPa": {
+   "M3x6": 3.13,
+   "M3x8": 1.13,
+   "M3x10": -0.87,
+   "M3x12": -2.87
+  },
+  "dry fire, stiffer cords | cushion 26 MPa": {
+   "M3x6": 3.36,
+   "M3x8": 1.36,
+   "M3x10": -0.64,
+   "M3x12": -2.64
+  },
+  "dry fire, one-piece clamps | cushion 26 MPa": {
+   "M3x6": 2.95,
+   "M3x8": 0.95,
+   "M3x10": -1.05,
+   "M3x12": -3.05
+  },
+  "shot, one-piece clamps | cushion 26 MPa": {
+   "M3x6": 2.69,
+   "M3x8": 0.69,
+   "M3x10": -1.31,
+   "M3x12": -3.31
+  },
+  "rest | cushion 50 MPa": {
+   "M3x6": 3.63,
+   "M3x8": 1.63,
+   "M3x10": -0.37,
+   "M3x12": -2.37
+  },
+  "full draw | cushion 50 MPa": {
+   "M3x6": 3.47,
+   "M3x8": 1.47,
+   "M3x10": -0.53,
+   "M3x12": -2.53
+  },
+  "shot 190 gr | cushion 50 MPa": {
+   "M3x6": 3.44,
+   "M3x8": 1.44,
+   "M3x10": -0.56,
+   "M3x12": -2.56
+  },
+  "dry fire | cushion 50 MPa": {
+   "M3x6": 3.43,
+   "M3x8": 1.43,
+   "M3x10": -0.57,
+   "M3x12": -2.57
+  },
+  "dry fire, stiffer cords | cushion 50 MPa": {
+   "M3x6": 3.4,
+   "M3x8": 1.4,
+   "M3x10": -0.6,
+   "M3x12": -2.6
+  },
+  "dry fire, one-piece clamps | cushion 50 MPa": {
+   "M3x6": 3.43,
+   "M3x8": 1.43,
+   "M3x10": -0.57,
+   "M3x12": -2.57
+  },
+  "shot, one-piece clamps | cushion 50 MPa": {
+   "M3x6": 3.27,
+   "M3x8": 1.27,
+   "M3x10": -0.73,
+   "M3x12": -2.73
+  }
+ }
+}

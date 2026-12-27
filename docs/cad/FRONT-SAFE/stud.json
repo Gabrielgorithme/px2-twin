@@ -1,0 +1,53 @@
+{
+ "label": "CAD volumes and distances",
+ "old_mm3": 1486.861,
+ "closed_mm3": 1523.676,
+ "with_stud_mm3": 1580.005,
+ "stud_mm3": 56.329,
+ "nearest_parts_cocked": {
+  "cushion 1": [
+   [
+    9.62,
+    "A. Riser-1/25mm Limb-1"
+   ],
+   [
+    12.12,
+    "A. Riser-1/TopCylLimbRetainer-1"
+   ]
+  ],
+  "cushion 2": [
+   [
+    9.62,
+    "A. Riser-1/25mm Limb-2"
+   ],
+   [
+    12.12,
+    "A. Riser-1/BottomCylLimbRetainer-1"
+   ],
+   [
+    12.12,
+    "A. Riser-1/TopCylLimbRetainer-2"
+   ]
+  ],
+  "cushion 3": [
+   [
+    9.62,
+    "A. Riser-1/25mm Limb-3"
+   ],
+   [
+    12.12,
+    "A. Riser-1/TopCylLimbRetainer-3"
+   ]
+  ],
+  "cushion 4": [
+   [
+    9.62,
+    "A. Riser-1/25mm Limb-4"
+   ],
+   [
+    12.12,
+    "A. Riser-1/BottomCylLimbRetainer-2"
+   ]
+  ]
+ }
+}
