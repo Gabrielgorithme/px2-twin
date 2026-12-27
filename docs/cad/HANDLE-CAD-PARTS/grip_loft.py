@@ -1,0 +1,48 @@
+"""The outside of one half of the grip, lofted through sections in plain tangent arcs: the shape the bones and side woods share (used by exec after common.py).
+Frame of HandleWoodMiddle: origin at the top of the grip line, x to the front, z up along it, y sideways. half_grip(side) draws it on the +y (left) or -y (right) side.
+GRIP rows: down the grip, back, front, half width, radius of side / ends / corners; rounded fits of the solved squared ovals (grip_a.py), 0.28 mm off at the worst."""
+GRIP = [(-20, -47.45, 32.3, 25.4, 571.5, 400.0, 11.4), (-15, -42.95, 34.45, 24.1, 429.5, 400.0, 12.3), (-10, -33.05, 36.8, 22.45, 229.0, 264.5, 14.0), (-5, -14.15, 38.5, 20.45, 83.5, 82.0, 15.3),
+        (0, -5.15, 39.5, 18.15, 54.0, 53.5, 14.6), (5, -2.15, 39.7, 16.4, 56.5, 58.0, 12.9), (12, -0.5, 39.55, 14.9, 98.5, 94.0, 9.7), (25, -0.9, 37.3, 14.2, 94.0, 89.5, 9.2), (40, -1.95, 35.25, 14.35, 61.0, 60.0, 10.6),
+        (55, -3.7, 34.45, 14.75, 54.5, 56.5, 11.4), (70, -4.4, 34.8, 14.75, 52.5, 65.0, 11.8), (85, -3.85, 36.55, 14.3, 51.5, 400.0, 11.9), (100, -2.25, 40.4, 13.9, 54.5, 400.0, 11.7), (113, -0.35, 46.25, 14.05, 69.5, 400.0, 11.5),
+        (124, 1.5, 53.2, 14.45, 91.0, 400.0, 11.5), (132, 2.95, 59.1, 14.8, 105.5, 400.0, 11.7)]
+
+
+def corner_centre(a, b, Rs, Re, Rc):
+    dx, dy, r1, r2 = a - Re, -(b - Rs), Rs - Rc, Re - Rc
+    D = math.hypot(dx, dy)
+    x = (D * D + r1 * r1 - r2 * r2) / (2 * D)
+    h = math.sqrt(r1 * r1 - x * x)
+    t = (dx / D, dy / D)
+    return max(((t[0] * x - k * t[1] * h, b - Rs + t[1] * x + k * t[0] * h) for k in (1, -1)), key=sum)
+
+
+def half_grip(side=1, rows=GRIP):
+    """-> names of the section sketches, first to last; the loft feature is Boss_Grip"""
+    S, names, tips = side, [], []
+    top = plane_facing(d, "z")
+    for u, v0, v1, b, Rs, Re, Rc in rows:
+        n = ("Up%d" % -u) if u < 0 else ("Down%d" % u)
+        a, c = (v1 - v0) / 2, (v1 + v0) / 2
+        X, Y = corner_centre(a, b, Rs, Re, Rc)
+        k1, k2 = Rs / (Rs - Rc), Re / (Re - Rc)
+        j1, j2 = (X * k1, (b - Rs) + (Y - (b - Rs)) * k1), ((a - Re) + (X - (a - Re)) * k2, Y * k2)       # joints side/corner and corner/end
+        P = lambda x, y: (c + x, S * y, -u)
+        pl = top if u == 0 else plane_named(d, "Plane_" + n, top, abs(u), "Grip_" + n, toward="+z" if u < 0 else "-z")["plane"]
+        go = "cw" if S > 0 else "ccw"
+        r = SK("Sketch_" + n, pl, {"b0": P(-a, 0), "e0": P(Re - a, 0), "k0": P(-j2[0], j2[1]), "q0": P(-X, Y), "s0": P(-j1[0], j1[1]), "cs": P(0, b - Rs), "s1": P(*j1), "q1": P(X, Y), "k1": P(*j2), "e1": P(a - Re, 0), "b1": P(a, 0)},
+               {"Back": ("arc", "e0", "b0", "k0", go), "CornerBack": ("arc", "q0", "k0", "s0", go), "Side": ("arc", "cs", "s0", "s1", go), "CornerFront": ("arc", "q1", "s1", "k1", go), "Front": ("arc", "e1", "k1", "b1", go), "Middle": ("line", "b1", "b0")},
+               [("along_x", "Middle"), ("coincident", "O", "Middle"), ("coincident", "e0", "Middle"), ("coincident", "e1", "Middle"), ("equal", "Back", "Front"), ("equal", "CornerBack", "CornerFront"),
+                ("tangent", "Back", "CornerBack"), ("tangent", "CornerBack", "Side"), ("tangent", "Side", "CornerFront"), ("tangent", "CornerFront", "Front")],
+               {"Back_X": ("x", "O", "b0", abs(v0)), "Front_X": ("x", "O", "b1", v1), "End_R": ("rad", "Back", Re), "Corner_R": ("rad", "CornerBack", Rc), "Side_R": ("rad", "Side", Rs), "SideCentre_Y": ("y", "O", "cs", round(Rs - b, 3))})
+        names.append(r["sketch"])
+        tips.append(P(-j1[0], j1[1]))
+    d.ClearSelection2(True)
+    for n, t in zip(names, tips):
+        assert d.Extension.SelectByID2(n, "SKETCH", t[0] / 1e3, t[1] / 1e3, t[2] / 1e3, True, 1, None, 0), n
+    f = cast(d.FeatureManager, "IFeatureManager").InsertProtrusionBlend2(False, True, False, 1.0, 0, 0, 1.0, 1.0, True, True, False, 0, 0, 0, True, True, True, 0)
+    assert f is not None, "loft refused"
+    f = cast(f, "IFeature")
+    f.Name = "Boss_Grip"
+    d.ClearSelection2(True)
+    print("%5.1f s Boss_Grip" % (time.time() - T0), mass(d)["volume_mm3"], "bodies", len(bodies(d)), rebuild(d))
+    return names
