@@ -4,8 +4,8 @@
 Status: continue.
 - **Key:** 3 set-ups, as today, but every surface can now be reached (48 mm2 of today's can't: the hook's underside). No ball passes, no 2 mm or special cutter. Highest u 0.57 (0.58 today), tongue 0.77 (0.79).
 - **Bow piece:** 3 set-ups and no tilt (4 or 5 with one or two tilts today; 387 mm2 hidden without a tilt, now 0). The slot comes from the rear in the same clamping as the screw holes, seat = its sloping floor. Highest u 0.47 (0.49 today).
-- Fold: FOLDLINE
-- **Not done:** the folded lock on the final key (it doesn't mesh, one flat element), final choice between plans, a sketch per set-up, one more round on the key: two set-ups look possible with Gabriel's own T-cutter.
+- Fold: 47 positions, only pins in their own holes overlap; least gap of the bow piece to the bones 0.30 mm (0.20 today), to the long links 0.20 (same), key to the wood 0.21 (same). Simulated.
+- **Not done:** the folded lock on the final key (it doesn't mesh, one flat element), one more round on the key: two set-ups look possible with Gabriel's own T-cutter; then every feature once more against the goal below.
 - All stresses simulated, one density. No CAD touched.
 - To check first: `DESIGN.md` section 6, `easy.py`, `check.json`.
 
@@ -29,9 +29,10 @@ Status: continue.
 - 2026-12-27 Mistake, reported: while stopping an old solve of mine I killed another task's process (PID 6164, KNOB-EDGE's `knob_edge_slice`) because I took its number from a queue file. It was restarted at once; the coordinator says nothing was lost.
 
 ## Next steps
+**Goal as Gabriel put it last (12-27):** "very clever part that do their jobs excellently and are as easy to machine as they could be ... still be challenging as long as it's justified". So: the design of the parts, not a shop plan. For each feature its job, whether one feature can do two jobs or go, and one line where a hard cut is worth it. No blanks, order, feeds or hours; a rough count of set-ups, tilts and awkward cuts is enough.
 1. Ask (through the coordinator) the free length of Gabriel's rounded 6 mm T-cutter's shaft. From about 24 mm: groove floor 1.8 to 2.0 between the first bar's ends and R1.5 in its corners, hook's top cut by the T-cutter, key in two set-ups. Check the tongue's 0.5 gap against the new corners.
-2. Bow piece: compare the carrier-block plan with "front, side, rear" (`DESIGN.md` section 6, open 2) and pick one. Hands-on time counts first.
+2. Bow piece: it can be held either way in `DESIGN.md` section 6 (carrier block, or front, side, rear); both take three set-ups, so the shape doesn't depend on it. Ask of each feature again: does the seat block have to stand below the ears, can the middle screw's bore get easier.
 3. `easy.py`: `rod_foot_r` and `eye_foot_r` 2.0 to 2.2; then `lock_folded` should mesh (flat element at [-312.54, 3.69, -35.23], the corner behind the first bar). Solve `lock_folded` and `tongue_down`, both also with `--fine`.
 4. After any change of a shape: `check.py views new`, about 20 min, in the background. All six bow piece cases are solved on the present shape (keys in `fe.json`).
-5. One small sketch per set-up, holder check on the solid, one page per part, REACH.md read again; `picture.py` for the final picture.
+5. Shorten `DESIGN.md` section 6 to what shaped the parts; read `REACH.md` again when it is final.
 6. Commands: `python docs/handles/fold/easy_mill/{easy,solve,check,picture}.py`; the solids go to `scratch/easy_mill/`, copy the two `.step` to `docs/handles/fold/easy_mill/` after a change.

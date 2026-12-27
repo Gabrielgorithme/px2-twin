@@ -127,24 +127,19 @@
   "positions": 47,
   "overlaps_worst_mm3_at_way_at_pull": {
    "bow piece / pin A0": [
-    0.16,
-    1,
-    0
+    0.18,
+    0.225,
+    4.53
    ],
    "bow piece / pin B0": [
-    0.23,
-    0.025,
-    5.4
+    0.22,
+    0.275,
+    4.54
    ],
    "lever / lever pin": [
     0.07,
     0,
     0.6
-   ],
-   "bow piece / short link": [
-    0.05,
-    1,
-    0
    ],
    "pin A / bone left": [
     0.08,
@@ -219,10 +214,7 @@
     5.4
    ]
   },
-  "same_group_overlaps_mm3": {
-   "bow piece / M6 left": 2.61,
-   "bow piece / M6 right": 2.61
-  },
+  "same_group_overlaps_mm3": {},
   "his_bow_overlaps_mm3": {},
   "his_bow_gaps_mm": {
    "key / SliderBody_MidPlate2#2": [
@@ -236,7 +228,7 @@
   },
   "mass_g": {
    "key": 8.7,
-   "bow piece": 46.0
+   "bow piece": 45.4
   }
  }
 }

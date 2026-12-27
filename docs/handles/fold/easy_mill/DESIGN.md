@@ -4,6 +4,8 @@
 
 Both stay **one solid piece**. Same pins, links, angles, bones, screws. Nothing is in the CAD, nothing is built. Picture: `easy_mill.png`. Solids: `key.step`, `bow_piece.step` (the handle's own coordinates; the real place is 21 mm higher). Drawn by `easy.py`, solved by `solve.py` (`fe.json`), folded by `check.py` (`check.json`), hand sums in `options.py` (`options.json`). "Today" = grip_a's last solids and solves; the CAD files HandleKey and HandleBowPiece still have the hashes recorded when they were drawn (12-27).
 
+**Gabriel, end of session 1:** "What matters to me is very clever part that do their jobs excellently and are as easy to machine as they could be, even though the mechanism is intricate. They can still be challenging as long as it's justified." So section 6 serves only to find the shape; it needn't become a shop plan.
+
 ## 1. Old against new
 | | Key, today | Key, new | Bow piece, today | Bow piece, new |
 |---|---|---|---|---|
@@ -83,7 +85,16 @@ Solve notes: the `bow_folded_turn` balance is 3 % off, as in grip_a (nodes on th
 ## 5. Fold and gaps
 47 positions, exact meshes (simulated, `check.json`), same test for both.
 
-FOLDTABLE
+| Least gap over the whole fold, mm | Today | New |
+|---|---|---|
+| Overlaps other than pins in their own holes | none | none |
+| Bow piece to the bones | 0.20 (at the seat block) | 0.30 |
+| Bow piece to the long links | 0.20 | 0.20 |
+| Key to the middle wood | 0.21 | 0.21 |
+| Key to the side plates | 0.50 | 0.50 |
+| Screw heads, 2 mm farther out, to everything that moves | not looked at | over 3 |
+
+Where key, links, bones and seat are meant to touch, both have 0. With his bow around it: no overlap, old or new.
 
 ## 6. Operation plan, first draft
 His mill: Genmitsu 3030, cutters of 4 mm or less, 3D probe (`run2/lock/6_solidworks.md`, "His mill's facts"). Reach from MILL-REACH (`REACH.md`, provisional, simulated): 20 mm out of the collet comfortable, 25 to 30 fine with light side cuts 0.2 wide, 35 slow. The slot needs 31 to 34 out: slow. Gabriel, 12-27: "Works but slow" is fine.
