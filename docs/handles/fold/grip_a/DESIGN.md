@@ -9,7 +9,7 @@ Knock 400 N at the toe (assumed, once), limit 460 MPa for 7075, target u 0.85. S
 |---|---|---|---|
 | **Tongue (HandleMiddle), knock down** | 333 / 330 MPa | **0.72** | simulated, two meshes, 1 % apart |
 | Same with real contact: tongue / key / bones / short link | 312 / 243 / 237 / 232 MPa | 0.68 / 0.53 / 0.52 / 0.51 | simulated, one density |
-| Folded, lock at its worst (130 degrees), real contact: key / long link / bones | 338 and 445 / 295 and 157 / 291 and 306 MPa | 0.73 to 0.97 / 0.64 to 0.34 / 0.63 to 0.67 | simulated, two meshes that **do not agree** (first number the finer one): not settled |
+| Folded, lock at its worst (130 degrees), real contact: key / bones / long link | 204, 175 / 146, 172 / 162, 156 MPa | 0.44 / 0.37 / 0.35 | simulated, two meshes (0.25 and 0.18 mm where the parts touch); u from the higher one |
 | Folded, largest pull on the pins (55 degrees), real contact: bones / long link | 180 / 94 MPa | 0.39 / 0.20 | simulated, one density |
 | Bones bent by the knock, left / right | 202 / 260 MPa | 0.44 / 0.57 | simulated, one density; the peak is where the model holds the bone's top edge |
 | Bow piece, worst of four directions (folded) | 226 MPa | 0.49 | simulated, one density |
@@ -28,6 +28,8 @@ Knock 400 N at the toe (assumed, once), limit 460 MPa for 7075, target u 0.85. S
 
 **Screw heads.** Option 6 tied each head to its seat by the mean of the mesh nodes, which presses harder where the mesh is finer: the same bow piece gave 226 to 425 MPa. Here the mean is over the area (`tools/fe`, `tie(by_area=True)`).
 
+**The folded lock, solved again.** Earlier solves gave the key 338 to 527 MPa and moved with every mesh. The cause was the support, not the shape: the loads balance to a few N, the whole folded handle was free to turn about the bow's pin, and only the held front face of the key stopped it. It turned 2 to 3 degrees and bent the key's rod. Now the free turn is stopped at one node of the butt (10 to 12 N there) and the springs hold the key at one node: the handle turns under 0.1 degree and both meshes agree on how far it moves (0.35 and 0.34 mm). Old runs are kept in `fe.json` as `..._free_to_turn`, marked not valid. Option 6's own `lock_folded` (u 0.47) had the same support, so that number is not valid either. Without friction the wedge pushes the key out with about 100 N, more than the 17 N of springs: friction holds it (part 4).
+
 **Balance warnings** in `fe.json` for bow piece and tongue: nodes on the mirror plane also report the force of the tie or load they belong to, as in option 6. Not proven again here.
 
 ## 2. What this task changed on the raised handle
@@ -37,6 +39,7 @@ All inside, none of it shows.
 |---|---|---|
 | Bones, outer woods, middle wood | the pocket's front corner is cut past the side plates' sharp corner (R1.5 cutter) | plate and bone touched at the end stop (0.0 mm); now 0.5 |
 | Bones | R0.75 along the floor of the side plates' pocket | sharp, it reached 448 MPa (u 0.97) in the knock at one point: where the pocket's lower wall meets the front end of the second bar's slot |
+| Key | R0.75 where the rear face of its first bar stands on the rod, both sides | a sharp inside corner; 161 MPa there now. Same cutter as the bones' pocket |
 | Right bone | hole of the lever pin moved to the pin's new place | it had stayed at the old one: 93 mm3 of pin in solid metal |
 | Bow piece | seat block 8.0 wide instead of 8.4 | it rubbed on both bones, and ended in a feather edge (u 0.64 there, now 0.45) |
 | Bow piece | R0.5 at the floor of the three M6 head bores | it was drawn sharp: a stressed inside corner gets a round |
@@ -85,7 +88,7 @@ The key itself carries nothing in cocking or when jammed down; the seat does. Th
 | Lever | the same | 32 x 17 x 4.8 | 2 |
 | Woods, cheeks | walnut | fields 7 and 1.5 deep | with the bones |
 
-**Cutters:** flat 10, 6, 3 mm; ball 10 or 8 for the outside; **ball 2 mm for the knurl** (passes at 45 degrees, 4.4 apart, 0.8 deep; border pass last); end mill with an R0.5 corner for the M6 bores, **one with R0.75 for the side plates' pocket in the bones**. If the slot is cut first, the pocket's round runs out cleanly into it. No T-cutter. Inside corners R1.1 or more in the outlines.
+**Cutters:** flat 10, 6, 3 mm; ball 10 or 8 for the outside; **ball 2 mm for the knurl** (passes at 45 degrees, 4.4 apart, 0.8 deep; border pass last); end mill with an R0.5 corner for the M6 bores, **one with R0.75 for the side plates' pocket in the bones and the foot of the key's first bar**. If the slot is cut first, the pocket's round runs out cleanly into it. No T-cutter. Inside corners R1.1 or more in the outlines.
 
 **M6 heads:** the bores are 11 mm, the floor flat to 10. Take the sharp lower edge off the heads with a file (0.3 mm), so they sit flat and not on the round.
 

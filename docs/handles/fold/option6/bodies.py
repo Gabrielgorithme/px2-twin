@@ -226,7 +226,7 @@ def key():
     for s in (1, -1):
         a = fuse(a, plate(L.key_mid(), *sorted((s * h, s * D["long_in"]))), plate(L.bar_mid(), *sorted((s * h, s * D["bar_out"]))))
         a = fuse(a, plate(L.key_end(), *sorted((s * D["long_in"], s * yo))))
-    if D["key_foot_r"]:                                            # HANDLE-GRIP: the inside corner where the first bar's rear face stands on the rod: sharp, it reached 527 MPa in the folded knock
+    if D["key_foot_r"]:                                            # HANDLE-GRIP: the inside corner where the first bar's rear face stands on the rod was sharp; 161 MPa at the round in the folded knock
         z, u1 = L.key_mid().exterior, D["key_tip"] + D["key_len"]
         rear = lambda k, m: k[4] - k[1] < 0.01 and abs(abs(m[1]) - h) < 0.01 and z.distance(Point(m[0], m[2])) < 0.02 and u1 - 1.5 < (np.array([m[0], m[2]]) - B) @ L.U and L.rod().buffer(-0.05).contains(Point(m[0], m[2]))
         a = soften(a, rear, D["key_foot_r"], "key, foot of the first bar")

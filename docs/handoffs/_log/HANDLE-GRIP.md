@@ -51,3 +51,7 @@ Held until the coordinator releases it with an updated spec. All in `docs/handle
 7. **CAD list:** start from part 6 of `../option6/DESIGN.md`. HandleMiddle carries the tongue and was solved as 7075, but the CAD's BOM (12-07) says 6061-T6: at 276 MPa option 6's 290 MPa tongue would yield. The list must ask for 7075.
 
 Caches: grip_left 8b7a88759595f5d3, grip_right 94b013327387842e, grip_today bde8e377baaf6bb3, half_left f71f0ab10b27a92e.
+
+## Session 3 (2026-12-27)
+Folded lock. Mesh fine only at the touching places: key 527 MPa at the sharp foot of its first bar (f970c69f517f5f98), 522 with an R0.75 there (84e3d1d9f96d85e0) and the contact peaks 30 % higher: not the shape. Bone, link and key turned 2.8, 2.3 and 1.0 degrees about B0: free turn stopped only by the key's held face. New support: 89f4f1c700d161d1 (155 000 nodes), 097cb95d40849863 (200 000). Two of my own solves with the old support were stopped on Winder by process number (bcf9cd39573fc366, 4cd6fd83bb0c3f56): no result in the cache.
+Solids and final meshes were copied from worktree w4's scratch (same hash, bb1649463c19); only the key was drawn again.
