@@ -53,5 +53,5 @@ The 6061 results that led to the question, and session 1's trials: `docs/handoff
 None for this task. For the coordinator:
 1. CAD-RESYNC-MOUNT reads the parts (its step 6 names the holders: metal now 7075-T6, pin 10 x 12). After its read:
    `python -m tools.cad_sync accept RearLimbHolder "10x12 Dowel" --by HOLDER-PINHOLE --record <its record>`. HOLDER-CAD's record is out of date for these parts.
-2. Rebuild his Excel order list (`docs/procurement/make_xlsx.py`); a test build to scratch passes (total 209.79 EUR unchanged). P43, K23 changed, P44 (the plate) is new.
+2. Rebuild his Excel order list (`docs/procurement/make_xlsx.py`); a test build to scratch passes (total 209.79 EUR unchanged). P43, K23 changed, P45 (the plate) is new.
 3. The plate's price and temper, and the pin's 0.62 EUR (your reading of 12-27, page not reopened here), are to be read in the basket.

@@ -149,6 +149,11 @@ the GG-SolidWorks-MCP venv's Python; how to write the edit script: skill `solidw
 ## Winder FE and other notes
 - Winder (Gabriel's second PC) runs the CalculiX solves through `winder_runner.py`; Abaqus Student is capped at 1000
   nodes, so CalculiX is the project's solver (`C:\PX2work\tools_ext\README.md`, `docs/fe/CALCULIX.md`).
+- Gabriel writes to a running worker from the dashboard's full output view (12-27): the text goes to
+  `run2_state/agent_msgs/<session id>/`, `hooks/pytest_budget.py` hands it over after the session's next command
+  (`.seen.json` = handed over), and `FOLLOW_UPS.md` gets a line "Gabriel to <worker>". On that line: check it was seen
+  (a session that ended first never read it: `submit`/`unblock --note` with his words), and update the spec if he
+  changed what the task asks, so the auditor judges against the new words.
 - The dashboard is `C:\PX2work\dashboard\server.py` on port 8765 (not in git: back up to `_archive\` before editing).
   The venv python spawns the base python, so one dashboard is two processes: check the port before starting another.
 - The viewer's browser self-tests (`msedge --dump-dom`) must run from PowerShell: under Git Bash, Edge hands over to a

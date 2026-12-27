@@ -15,6 +15,12 @@ plate: line P35 under "Already on hand"), release block (7075, milled), eccentri
 strings, TPU cushions, the limb-clamp spacers (now black POM from your scrap, P31). Parts you already have are listed
 under "Already on hand" (no cost).
 
+## What the new folding handle needs (HANDLE-GRIP, 12-27)
+
+Nothing ordered; the handle is not in the CAD yet.
+- **New P44: HandleMiddle must be 7075-T6, not 6061-T6.** Its new tongue is the hook the handle locks on: 362 MPa in a knock (simulated, u 0.79 in 7075), 6061 yields at 276.
+  20 mm plate, a piece about 75 x 45. Price not read, so not in the totals.
+
 ## What changed for the cable knobs (MOUNT-TAKEUP, 12-26)
 
 The stronger cable mount in the CAD takes a thicker screw, and since Gabriel's "Yes, round hole" (12-26) the knob sits in a plain hole. Nothing ordered.
@@ -30,7 +36,7 @@ Gabriel 12-26: "Yes, the pin". Nothing ordered.
 - **P43: hardened dowel Ø10 m6 x 16, cut to 12, 2 needed** (HOLDER-PINHOLE), one per rear limb holder instead of its middle M4 x 8. The 10 x 12 is only sold by 100;
   the 10 x 16 is 0.62 € each at [visseriefixations.fr](https://www.visseriefixations.fr/goupilles/goupille-cylindrique-rectifiee-m6.html) (seen 12-27, shipping not read). Buy 4. Cut wet, square the cut end, break its edge 0.3 mm:
   **maker's end in the riser, cut end outside, 0.5 mm out of the holder.** Length ±0.1 is enough.
-- **P44: 7075-T6 plate, 12 mm, 100 x 100, one piece for both rear limb holders** (Gabriel 12-27: "Yes, 7075 for the two holders"; they were 6061). Price not read: a
+- **P45: 7075-T6 plate, 12 mm, 100 x 100, one piece for both rear limb holders** (Gabriel 12-27: "Yes, 7075 for the two holders"; they were 6061). Price not read: a
   [B&T Metall listing](https://www.amazon.fr/dp/B00S9NP0PA) shows a 12 mm option in search results, its page refused to open. Skip if you have 7075-T6 of 12 mm or more.
 - **M4 x 8: 8 instead of 10.** The 4 of the rear holders (K22) must be **12.9, with threadlocker**.
 - Holes: Ø9.8 milled through holder and riser together, then the Ø10 H7 reamer of the T01 set.

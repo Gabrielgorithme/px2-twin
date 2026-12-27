@@ -30,10 +30,12 @@ Loads: `fe.force`, `fe.pressure`, `fe.bearing` (compressive Winkler cosine law; 
 asymmetric partial arcs so nodal resultant matches `F` within `< 1 %` / `< 1°`, or fails loudly with `FEError` if `F`
 lies outside the selected faces' compressive normal cone). Contact: `contacts=[fe.contact(slave, master, mu=0.2)]`.
 Two parts: `geometry={"part": A, "also": [{"part": B}]}` (bodies 0, 1; select with `body=`); a screw between them:
-`ties=[fe.tie(fe.cyl(c, ax, r, body=0), fe.cyl(c, ax, r, body=1))]` (mean displacement equal: force, no moment).
+`ties=[fe.tie(fe.cyl(c, ax, r, body=0), fe.cyl(c, ax, r, body=1))]` (mean displacement equal: force, no moment). Add `by_area=True` when the mesh is finer on one side of a tied face: the default node mean loads the finer side more.
 Plasticity: material `{"E":..., "nu":..., "Sy":..., "plastic": [[stress, plastic strain], ...]}`. Supports a displacement:
 `fe.fix(sel, "y", value=-0.01)`. Holds in cylindrical axes: `fe.fix(bore, "x", cyl=[point, axis])` ("x" radial, "y"
-tangential, "z" axial): a rigid frictionless **two-way** pin. One-way contact with a real pin is the honest model, but
+tangential, "z" axial): a rigid frictionless **two-way** pin. Where such a bore meets a mirror plane, just hold both: the
+shared nodes get axes of their own (since 12-27; before, they clamped the turn: `docs/fe/CYL_PLANE.md`). A tie may not
+touch a hold whose axes turn its directions: the tool refuses it. One-way contact with a real pin is the honest model, but
 then check `max |disp|` and `r.reaction_audit`: use single-node kinematic stabilizers `fe.stabilize([x, y, z], "z", body=0)`
 or `fe.stabilize_321(p1, p2, p3, body=0)` (1 boundary node per restraint, marked `stabilizer=True`) — never a multi-mm
 `fe.ball` clamp that shorts 20–50 % of the load to ground (`fe.solve` warns loudly if total reaction deviates from

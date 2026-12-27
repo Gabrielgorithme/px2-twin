@@ -1,0 +1,206 @@
+{
+ "largest_forces_N": {
+  "knock down": {
+   "tongue": [
+    1726.5,
+    "knock down 200"
+   ],
+   "stop_or_seat": [
+    2257.0,
+    "knock down 20"
+   ],
+   "key": [
+    0.0,
+    "knock down 0"
+   ],
+   "A": [
+    1017.6,
+    "knock down 195"
+   ],
+   "A0": [
+    1017.6,
+    "knock down 195"
+   ],
+   "B0": [
+    1616.7,
+    "knock down 10"
+   ],
+   "foot_moment_Nm": [
+    44.3,
+    "knock down 10"
+   ]
+  },
+  "knock folded": {
+   "tongue": [
+    0.0,
+    "knock folded 0"
+   ],
+   "stop_or_seat": [
+    1318.4,
+    "knock folded 310"
+   ],
+   "key": [
+    1089.8,
+    "knock folded 130"
+   ],
+   "A": [
+    3669.7,
+    "knock folded 55"
+   ],
+   "A0": [
+    3669.7,
+    "knock folded 55"
+   ],
+   "B0": [
+    4031.9,
+    "knock folded 55"
+   ],
+   "foot_moment_Nm": [
+    56.8,
+    "knock folded 60"
+   ]
+  },
+  "cocking": {
+   "tongue": [
+    0.0,
+    "cocking 0"
+   ],
+   "stop_or_seat": [
+    881.9,
+    "cocking 32"
+   ],
+   "key": [
+    0.0,
+    "cocking 0"
+   ],
+   "A": [
+    1488.5,
+    "cocking 30"
+   ],
+   "A0": [
+    1599.7,
+    "cocking 31"
+   ],
+   "B0": [
+    1469.4,
+    "cocking 31"
+   ],
+   "foot_moment_Nm": [
+    25.2,
+    "cocking 31"
+   ]
+  },
+  "jammed": {
+   "tongue": [
+    0.0,
+    "jammed 0"
+   ],
+   "stop_or_seat": [
+    954.1,
+    "jammed 15"
+   ],
+   "key": [
+    0.0,
+    "jammed 0"
+   ],
+   "A": [
+    2357.0,
+    "jammed 0"
+   ],
+   "A0": [
+    2431.6,
+    "jammed 0"
+   ],
+   "B0": [
+    2255.2,
+    "jammed 0"
+   ],
+   "foot_moment_Nm": [
+    34.3,
+    "jammed 0"
+   ]
+  }
+ },
+ "cocking_25000": {
+  "bone, hinge": {
+   "MPa": 73,
+   "u": 0.22
+  },
+  "long link, hinge": {
+   "MPa": 34,
+   "u": 0.1
+  },
+  "bow piece, hinge": {
+   "MPa": 100,
+   "u": 0.3
+  },
+  "bone, bent as a grip": {
+   "MPa": 78,
+   "u": 0.23
+  }
+ },
+ "lever": {
+  "N_that_starts_to_open_without_friction_with_friction_0.6": {
+   "down on the pad's top": [
+    null,
+    null
+   ],
+   "backwards on its front end": [
+    null,
+    22
+   ],
+   "forwards on its rear end": [
+    16,
+    10
+   ],
+   "up from below (the way to open)": [
+    11,
+    7
+   ]
+  },
+  "squeeze_sideways_N_whose_friction_could_lift_it": 13,
+  "pad_must_then_travel_mm": 11.7,
+  "knock_400_N": {
+   "handle_alone_m_s2": 1067,
+   "key_and_lever_push_on_the_springs_N": 12.4,
+   "springs_N": 17.0,
+   "with_the_whole_bow_of_2_kg_N": 2.3
+  },
+  "wedge_holds_itself_above_friction": 0.07
+ },
+ "M6_pull_knock": {
+  "bow_folded_turn": {
+   "middle_M6_N": 1903,
+   "each_outer_M6_N": 799,
+   "u_of_8.8_proof_11600_N": 0.16
+  },
+  "bow_folded_back": {
+   "middle_M6_N": 3124,
+   "each_outer_M6_N": 2254,
+   "u_of_8.8_proof_11600_N": 0.27
+  },
+  "bow_down": {
+   "middle_M6_N": 1116,
+   "each_outer_M6_N": 438,
+   "u_of_8.8_proof_11600_N": 0.1
+  },
+  "bow_down_back": {
+   "middle_M6_N": 1977,
+   "each_outer_M6_N": 1373,
+   "u_of_8.8_proof_11600_N": 0.17
+  }
+ },
+ "grip_end_moves_mm_at_400_N": {
+  "new left": 0.491,
+  "grip A before it was raised, left": 0.389,
+  "new right": 0.47,
+  "today (option 6) left": 0.309
+ },
+ "sideways_150_N_moves_at_screw_2_mm": {
+  "side_down": 1.17,
+  "side_down, option 6": 0.97,
+  "side_folded": 1.62,
+  "side_folded, option 6": 1.44,
+  "side_down_right": 1.07
+ }
+}

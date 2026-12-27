@@ -21,6 +21,7 @@ from .case import (
     fix_field,
     force,
     is_cached,
+    nodes,
     plane,
     point,
     pressure,
@@ -35,7 +36,7 @@ from .twin import describe, export_all, fe_surface, manifest_entries, map_to_twi
 __all__ = [
     "solve", "load", "Result", "FEError", "MATERIALS",
     "plane", "box", "cyl", "ball", "point",
-    "fix", "fix_field", "stabilize", "stabilize_321",
+    "fix", "nodes", "fix_field", "stabilize", "stabilize_321",
     "force", "pressure", "bearing", "rot_inertia", "contact", "tie",
     "case_key", "is_cached", "check_convergence", "checkpoint_solve", "build_reaction_audit",
     "map_to_twin", "export_all", "fe_surface", "describe", "mask_not_converged", "manifest_entries", "winder_ok",

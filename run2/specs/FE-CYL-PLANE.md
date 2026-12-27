@@ -16,6 +16,7 @@ HANDLE-GRIP's audit (12-27) found that `tools/fe/ccx.py` `write_inp`, when a `fi
 1. Reproduce with a small case (a quarter ring on a pin with a symmetry plane) against a hand sum. Then either convert the direction correctly or raise a clear error; the test fails on the old code.
 2. Triage without solving: for each study rebuild the case or its node sets and count shared nodes between a cyl fix and a plane fix. Where the plane's normal happens to be the same direction in both axes at those nodes (say which), the result stands. Table: study, shared nodes, affected yes/no, does a current part or margin rest on it (superseded studies: only marked).
 3. For each affected case that a CURRENT part or margin rests on: re-solve on the fixed tool, old against new. Two densities where u is 0.6 or more. Batch the solves on Winder.
+   Option 6's own `tongue_down` and `lock_folded` (docs/handles/fold/option6/fe.json, DESIGN.md) had wrong supports, as HANDLE-GRIP's handoff says: mark them not valid in option 6's files, no re-solve.
 4. A margin that gets worse and passes 0.85 (cam 1.3): say it at the top of the handoff, and who has to act. Fix no part here.
 
 ## Done when

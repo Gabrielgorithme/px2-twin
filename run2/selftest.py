@@ -2653,6 +2653,36 @@ def hook_run(script: str, ev: dict, env: dict, *args: str) -> dict:
 
 
 @test
+def C1201_gabriels_dashboard_messages_reach_the_session_once():
+    d = os.path.join(BASE, "c1201")
+    box = os.path.join(d, "agent_msgs", "s1")
+    os.makedirs(box, exist_ok=True)
+    env = {"PX2_HOOK_DIR": os.path.join(d, "hooks"), "PX2_HOOK_ROLE": "builder", "PX2_TEST_BUDGET_S": "60"}
+    ev = {"session_id": "s1", "tool_use_id": "u1", "tool_name": "Bash", "hook_event_name": "PostToolUse", "tool_input": {"command": "ls"}}
+
+    def put(name, text):
+        with open(os.path.join(box, name + ".json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump({"task": "A", "t": "2026-12-27T10:31:00+01:00", "text": text}, f, ensure_ascii=False)
+    assert hook_run("pytest_budget.py", ev, env, "post") == {} == hook_run("pytest_budget.py", ev, env, "stop"), "nothing waits"
+    put("1", "Garde le congé à 2 mm")
+    put("2", "and tell me why")
+    assert hook_run("pytest_budget.py", ev, env, "pre") == {}, "only after a command"
+    assert hook_run("pytest_budget.py", dict(ev, agent_id="sub"), env, "post") == {}, "a subagent took the worker's message"
+    assert hook_run("pytest_budget.py", dict(ev, session_id="s2"), env, "post") == {}, "another session got it"
+    out = hook_run("pytest_budget.py", ev, env, "post")["hookSpecificOutput"]
+    assert out["hookEventName"] == "PostToolUse" and out["additionalContext"].startswith("MESSAGE FROM GABRIEL"), out
+    assert "[10:31] Garde le congé à 2 mm\n[10:31] and tell me why" in out["additionalContext"], out
+    assert sorted(os.listdir(box)) == ["1.seen.json", "2.seen.json"]
+    assert hook_run("pytest_budget.py", ev, env, "post") == {} == hook_run("pytest_budget.py", ev, env, "stop"), "said twice"
+    put("3", "one more thing")
+    out = hook_run("pytest_budget.py", dict(ev, hook_event_name="Stop"), dict(env, PX2_HOOK_ROLE="auditor"), "stop")
+    assert out["decision"] == "block" and "one more thing" in out["reason"] and "verdict stays yours" in out["reason"], out
+    with open(os.path.join(box, "4.json"), "w") as f:
+        f.write("{broken")
+    assert hook_run("pytest_budget.py", ev, env, "post") == {}, "a broken file must not stop the agent"
+
+
+@test
 def C01_worker_hooks_refuse_past_the_test_budget_the_full_targeted_list_and_protected_edits():
     d = os.path.join(BASE, "c01")
     os.makedirs(d, exist_ok=True)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gc
+import hashlib
 import json
 import os
 import subprocess
@@ -397,6 +398,33 @@ def check_convergence(r_coarse: Result, r_fine: Result, *, at=None, radius_mm: f
     )
 
 
+def _wrong_axes(d: Path, r: dict, c: dict | None = None) -> int:
+    """Nodes a finished result held in a wrong direction because fixes in different axes met there (ccx.mixed_axes): solved before
+    FE-CYL-PLANE (12-27), read back from its deck. 0 for every result written since, and for every case with no cyl= or rect= hold."""
+    if "mixed_axes_nodes" in r:
+        return 0
+    if c is None:
+        try:
+            c = json.loads((d / "log.txt").read_text(encoding="utf-8", errors="replace").splitlines()[1])
+        except (OSError, ValueError, IndexError):
+            c = {"fix": [{"cyl": True}] * 2}
+    if len(c["fix"]) < 2 or not any(fx.get("cyl") or fx.get("rect") for fx in c["fix"]):
+        return 0
+    inp = d / f"{r.get('name')}.inp"
+    return ccx.deck_mixed_axes(inp) if inp.is_file() else 0
+
+
+def result_key(c: dict, where: str = "winder") -> str:
+    """The cache key a normalised case is solved or replayed under: cache_key(), unless what lies there was solved with holds in wrong
+    axes. That result stays where it is as a record, and the case gets a second key of its own."""
+    key = cache_key(c, where)
+    d = settings()["cache"] / key
+    if any(fx.get("cyl") or fx.get("rect") for fx in c["fix"]) and (d / "result.json").is_file():
+        if _wrong_axes(d, json.loads((d / "result.json").read_text(encoding="utf-8")), c):
+            return hashlib.sha256(f"{key}|mixed axes".encode()).hexdigest()[:16]
+    return key
+
+
 def load(key: str) -> Result:
     """A finished solve from the cache by its key (printed in the summary), without re-solving: for a case whose
     inputs changed only in ways that do not matter (a py geometry's module edited elsewhere)."""
@@ -404,7 +432,13 @@ def load(key: str) -> Result:
     rj = d / "result.json"
     if not rj.exists():
         raise FEError(f"no finished result in the cache under key {key} ({d})")
-    return Result(_ensure_audit_fields(json.loads(rj.read_text(encoding="utf-8"))), cached=True, dir=str(d))
+    r = Result(_ensure_audit_fields(json.loads(rj.read_text(encoding="utf-8"))), cached=True, dir=str(d))
+    if n := _wrong_axes(d, r):
+        w = (f"{n} node(s) where fixes in different axes meet were held in a wrong direction (solved before 2026-12-27, docs/fe/CYL_PLANE.md): "
+             "the supports are not the ones asked for; solve the case again")
+        r["warnings"] = [*(r.get("warnings") or []), w]
+        print(f"FE {r['name']} [{key}] WARNING: {w}", file=sys.stderr)
+    return r
 
 
 def solve(case: dict, where: str = "winder", cache: bool = True, quiet: bool = False, background: bool = False,
@@ -425,7 +459,7 @@ def solve(case: dict, where: str = "winder", cache: bool = True, quiet: bool = F
         return solve_adaptive(case, adapt, where=where, cache=cache, quiet=quiet, timeout_s=timeout_s)
     t0 = time.time()
     c = normalise(case)
-    key = cache_key(c, where)
+    key = result_key(c, where)
     d = settings()["cache"] / key
     rj = d / "result.json"
     if cache and rj.exists():
@@ -530,6 +564,9 @@ def solve(case: dict, where: str = "winder", cache: bool = True, quiet: bool = F
             has_contacts=bool(c["contacts"]),
         )
         warnings.extend(reac_warns)
+        if P["info"].get("rect_loaded"):
+            warnings.append(f"{len(P['info']['rect_loaded'])} node(s) of a rect= hold also carry a load, which CalculiX reads in the hold's axes: "
+                            "that share pulls in a wrong direction; keep the loaded faces off the hold")
 
         nc_out = None
         if c.get("not_converged"):
@@ -562,7 +599,7 @@ def solve(case: dict, where: str = "winder", cache: bool = True, quiet: bool = F
                  reactions=P["reac"], reaction_audit=reac_audit, warnings=warnings,
                  linear=not P["info"]["nonlinear"], n_solves=len(passes),
                  solve_s=sum(p_["run"]["secs"] for p_, _ in passes), mem_GB=max(p_["run"]["mem_GB"] for p_, _ in passes),
-                 peak_cpress=None, max_penetration=None)
+                 peak_cpress=None, max_penetration=None, mixed_axes_nodes=P["info"]["mixed_axes_nodes"])
         if nc_out is not None:
             r["not_converged"] = nc_out
         if "CONTACT" in frd and frd["CONTACT"].shape[1] >= 4:
@@ -604,7 +641,7 @@ def checkpoint_solve(checkpoint_path: str | Path, slot: str, case: dict, *, wher
                 ckpt = loaded
         except (ValueError, OSError):
             pass
-    key = cache_key(normalise(case), where=where)
+    key = result_key(normalise(case), where=where)
     saved = ckpt["slots"].get(slot)
     if not force and isinstance(saved, dict) and saved.get("key") == key and (settings()["cache"] / key / "result.json").is_file():
         r = load(key)

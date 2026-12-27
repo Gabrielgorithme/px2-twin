@@ -38,8 +38,8 @@ DIM = {
     "hub_r": 19.0, "root_r": 4.0, "root_top_z": 10.0,
     "root_side_r": 2.5, "root_low_r": 0.8,      # where the hub runs into the plate: 2.5, shrinking to 0.8 where the tail of the bones swings past 0.5 mm off the plate
     # base plate
-    "base_t": 9.0, "base_t_screws": 12.0, "base_z": (-7.0, 22.2), "base_half": 20.5, "base_out": 23.3, "base_low_half": 14.5, "base_corner_r": 5.0,
-    "m6_head_d": 11.0, "stop_screw_y": 8.7, "stop_screw_s": 19.6, "stop_screw_proud": 0.5, "base_edge_r": 4.5, "base_ramp_r": 8.0, "bow_corner_free_r": 1.1,
+    "base_t": 9.0, "base_t_screws": 12.0, "base_z": (0.3 - I.LIFT, 22.2 - I.LIFT) if I.LIFT else (-7.0, 22.2), "base_half": 20.5, "base_out": 23.3, "base_low_half": 20.0 if I.LIFT else 14.5, "base_corner_r": 5.0,
+    "m6_head_d": 11.0, "stop_screw_y": 8.7, "stop_screw_s": 19.6, "stop_screw_proud": 0.5, "base_edge_r": 3.0 if I.LIFT else 4.5, "base_ramp_r": 4.0 if I.LIFT else 8.0, "bow_corner_free_r": 1.1,
     # bolt (pins_thumb-bolt)
     "bolt_deg_under_neck": 7.0, "nose_tip_r": 13.5, "nose_half": 3.4, "wedge_deg": 4.0, "slope_end_r": 22.08, "bolt_half": 4.0,
     "bolt_wide_from_r": 39.5, "bolt_wide_half": 5.5, "bolt_end_r": 76.0, "bolt_corner_r": 3.0, "rib_wide_from_r": 41.0, "rib_step_r": 2.0, "rib_out": 8.1, "travel": 6.0, "deeper": 2.0, "notch_pocket": 0.8,
@@ -282,13 +282,13 @@ def bow_line(wide=False):
     if not wide:
         return q
     k = D_["bow_corner_free_r"]                               # outside |y| 20.5 the bow stands out more above z 17.7: cut 0.1 mm free of it, corners round
-    return big(q.union(near_bow(24).intersection(box(-360, 17, -230, 40)).buffer(0.02))).buffer(-k, 64).buffer(k + 0.1, 64)
+    return big(q.union(near_bow(24).intersection(box(-360, 17 - I.LIFT, -230, 40)).buffer(0.02))).buffer(-k, 64).buffer(k + 0.1, 64)
 
 
 def base_side(wide=False):
     z0, z1 = D_["base_z"]
     t, ts, k = D_["base_t"] - D_["stop_screw_proud"], D_["base_t_screws"], D_["base_edge_r"]
-    q = as_polygon(round_corners([(*M.face_pt(*c), r) for c, r in (((z0, -2.0), 0), ((z1, -2.0), 0), ((z1, ts), 0), ((9.0, ts), 0), ((4.0, t), D_["base_ramp_r"]), ((z0, t), k))]))
+    q = as_polygon(round_corners([(*M.face_pt(*c), r) for c, r in (((z0, -2.0), 0), ((z1, -2.0), 0), ((z1, ts), 0), ((9.5 - I.LIFT if I.LIFT else 9.0, ts), 0), ((5.0 - I.LIFT if I.LIFT else 4.0, t), D_["base_ramp_r"]), ((z0, t), k))]))
     return big(q.difference(bow_line(wide)))
 
 

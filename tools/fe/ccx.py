@@ -73,7 +73,8 @@ def _is_aux_selector(sel) -> bool:
     return isinstance(sel, dict) and ("point" in sel or "ball" in sel)
 
 
-def _constraint_dirs_for_fix(fx: dict, pt_xyz: np.ndarray) -> list[np.ndarray]:
+def _fix_frame(fx: dict, pt_xyz: np.ndarray) -> dict[str, np.ndarray]:
+    """The unit vectors that "x", "y", "z" of a fix mean at a point (cyl: radial, tangential, axial)."""
     if fx.get("cyl"):
         c0 = np.asarray(fx["cyl"][0], float)
         ax = np.asarray(fx["cyl"][1], float)
@@ -99,7 +100,92 @@ def _constraint_dirs_for_fix(fx: dict, pt_xyz: np.ndarray) -> list[np.ndarray]:
         frame = {"x": e1, "y": e2, "z": e3}
     else:
         frame = {"x": np.array([1.0, 0.0, 0.0]), "y": np.array([0.0, 1.0, 0.0]), "z": np.array([0.0, 0.0, 1.0])}
+    return frame
+
+
+def _constraint_dirs_for_fix(fx: dict, pt_xyz: np.ndarray) -> list[np.ndarray]:
+    frame = _fix_frame(fx, pt_xyz)
     return [frame[d] for d in fx["dofs"]]
+
+
+AXES_TOL = 1e-3   # directions closer than this (rad) are one direction
+
+
+def mixed_axes(nodes: np.ndarray, fixes: list[dict], fix_nodes: list[np.ndarray]) -> dict[int, list[int]]:
+    """{node: [fix indices]} for the nodes that CalculiX would hold in a wrong direction. It keeps one *TRANSFORM per node, the last
+    one read, and reads the dofs of EVERY fix there in it: a mirror plane's "y" on the edge of a bore held with cyl= about y becomes the
+    bore's tangent and clamps the turn (HANDLE-GRIP 12-27). A shared node whose directions come out the same either way is not listed."""
+    if len(fixes) < 2 or not any(fx.get("cyl") or fx.get("rect") for fx in fixes):
+        return {}
+    at: dict[int, list[int]] = {}
+    ids, n_in = np.unique(np.concatenate(fix_nodes), return_counts=True)
+    shared = ids[n_in > 1]
+    for i, nid in enumerate(fix_nodes):
+        for n in np.intersect1d(nid, shared):
+            at.setdefault(int(n), []).append(i)
+    out = {}
+    for n, who in at.items():
+        last = [i for i in who if fixes[i].get("cyl") or fixes[i].get("rect")]
+        if not last:
+            continue
+        read_in = _fix_frame(fixes[last[-1]], nodes[n])
+        want = np.array([v for i in who for v in _constraint_dirs_for_fix(fixes[i], nodes[n])])
+        got = np.array([read_in[d] for i in who for d in fixes[i]["dofs"]])
+        if any(fixes[i].get("value") or fixes[i].get("field_key") for i in who):      # a moved support: each letter must be the same vector
+            off = np.abs(want - got).max()
+        else:                                                                         # held at zero: the same line, plane or space is enough
+            off = np.abs(_span(want) - _span(got)).max()
+        if off > AXES_TOL:
+            out[n] = who
+    return out
+
+
+def _span(D: np.ndarray) -> np.ndarray:
+    """Projector on the directions in the rows of D."""
+    _, sv, vt = np.linalg.svd(D, full_matrices=False)
+    q = vt[sv > AXES_TOL]
+    return q.T @ q
+
+
+def _joint_hold(n: int, dirs: list[np.ndarray], vals: list[float]) -> tuple[np.ndarray, list[float]]:
+    """Every hold on one node as (3x3 orthonormal axes, value along each of the first r): the first r axes span the held directions."""
+    D, v = np.vstack(dirs), np.asarray(vals, float)
+    _, sv, vt = np.linalg.svd(D, full_matrices=True)
+    r = int((sv > AXES_TOL).sum())
+    if np.linalg.det(vt) < 0:
+        vt[2 if r < 3 else 0] *= -1.0
+    u = np.linalg.lstsq(D, v, rcond=AXES_TOL)[0]
+    if np.abs(D @ u - v).max() > 1e-6 + 2 * AXES_TOL * np.abs(v).max():
+        raise FEError(f"node {n + 1}: the fixes that share it move it to different places ({np.round(v, 6).tolist()} mm along {np.round(D, 3).tolist()})")
+    return vt, [float(q) for q in vt[:r] @ u]
+
+
+def deck_mixed_axes(inp: Path) -> int:
+    """How many nodes a deck written before FE-CYL-PLANE (12-27) holds in wrong directions (mixed_axes, read back from the .inp)."""
+    X, sets, tr, dofs, mode, cur = [], {}, {}, {}, None, None
+    with open(inp, encoding="ascii", errors="replace") as fh:
+        for ln in fh:
+            if ln.startswith("*"):
+                u = ln.upper().replace(" ", "").strip()
+                m = re.match(r"\*(NSET,NSET|TRANSFORM,NSET)=(FIX\d+)(?:,TYPE=([CR]))?$", u)
+                mode, cur = (m[1][0], (m[2], m[3])) if m else ("X" if u.startswith("*NODE,NSET") else "B" if u == "*BOUNDARY" else None, None)
+                if mode == "N":
+                    sets[cur[0]] = []
+            elif mode == "X":
+                X.append([float(q) for q in ln.split(",")[1:4]])
+            elif mode == "N":
+                sets[cur[0]] += [int(q) - 1 for q in ln.split(",") if q.strip()]
+            elif mode == "T":
+                q = np.array([float(w) for w in ln.split(",")])
+                tr[cur[0]] = {"cyl": [q[:3], q[3:] - q[:3]]} if cur[1] == "C" else {"rect": [q[:3], q[3:]]}
+            elif mode == "B":
+                q = ln.split(",")
+                if q[0] in sets:
+                    k = dofs.setdefault(q[0], {})
+                    k["xyz"[int(q[1]) - 1]] = float(q[3]) if len(q) > 3 else 0.0
+    names = [s for s in sets if s in dofs]          # a fix_field writes node by node: it has no line of its own here
+    fixes = [{"dofs": "".join(dofs[s]), "value": max(map(abs, dofs[s].values())), **tr.get(s, {})} for s in names]
+    return len(mixed_axes(np.array(X), fixes, [np.unique(sets[s]) for s in names]))
 
 
 def _free_load_sum(nodes_xyz: np.ndarray, nids: np.ndarray, dirs_by_node: dict[int, list[np.ndarray]],
@@ -267,6 +353,33 @@ def submodel_displacements(X: np.ndarray, global_key: str, k_near: int = 24) -> 
     return np.einsum("qa,qak->qk", Nsh, U[T[tb]])
 
 
+def area_mean(mesh, faces) -> list[tuple[int, float]]:
+    """(node number, weight) of the mean over the faces' area, largest weight first: a straight 6-node face holds a third of its area on each mid node,
+    nothing on its corners. A node mean pulls harder where the mesh is finer."""
+    w = np.zeros(len(mesh.nodes))
+    np.add.at(w, mesh.bfaces[faces][:, 3:].ravel(), np.repeat(mesh.bf_area[faces] / 3.0, 3))
+    n = np.nonzero(w)[0]
+    n = n[np.argsort(-w[n], kind="stable")]
+    return [(int(i) + 1, float(w[i] / w.sum())) for i in n]
+
+
+def _turned(nodes, fixes, fix_nodes, node_axes, ids, dofs) -> list[int]:
+    """Those of the nodes `ids` whose axes are not the global ones in the directions `dofs`: an *EQUATION there would pull another way."""
+    out, ids = [], np.unique(ids)
+    last: dict[int, dict] = {}
+    for fx, nid0 in zip(fixes, fix_nodes):
+        if fx.get("cyl") or fx.get("rect"):
+            last.update((int(n), fx) for n in np.intersect1d(nid0, ids))
+    for n in ids:
+        n = int(n)
+        if n not in last and n not in node_axes:
+            continue
+        f = _fix_frame(last[n], nodes[n]) if n not in node_axes else dict(zip("xyz", node_axes[n]))
+        if any(np.linalg.norm(f[d] - np.eye(3)["xyz".index(d)]) > AXES_TOL for d in dofs):
+            out.append(n)
+    return out
+
+
 def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
     """Write the .inp. Returns {"nonlinear": bool, "fix_sets": [...], "applied": [Fx, Fy, Fz] of the CLOADs}."""
     mats = materials_of(c, mesh.n_bodies)
@@ -303,8 +416,12 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
     fix_sets, moving = [], []
     fix_node_ids: list[np.ndarray] = []
     fix_meta: list[dict] = []
+    fix_nids = [fix_nodes_or_fail(mesh, fx["on"], f"fix {i}") for i, fx in enumerate(c["fix"])]
+    mixed = mixed_axes(mesh.nodes, c["fix"], fix_nids)      # these get axes and holds of their own, below
+    mixed_ids = np.array(sorted(mixed), dtype=np.int64)
+    mixed_dirs: dict[int, tuple[list, list]] = {n: ([], []) for n in mixed}
     for i, fx in enumerate(c["fix"]):
-        nid0 = fix_nodes_or_fail(mesh, fx["on"], f"fix {i}")
+        nid0 = fix_nids[i]
         nid = nid0 + 1
         b.write(f"*NSET, NSET=FIX{i}\n" + "\n".join(",".join(map(str, nid[j:j + 12])) for j in range(0, len(nid), 12)) + "\n")
         fix_sets.append(f"FIX{i}")
@@ -325,13 +442,40 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
         if fx.get("field_key"):   # submodel cut faces: per-node displacement from the global solve (fe.fix_field)
             u_n = submodel_displacements(mesh.nodes[nid0], fx["field_key"])
             fix_meta[-1]["field_key"] = fx["field_key"]
-            moving.extend(f"{n},{k + 1},{k + 1},{u_n[j, k]:.9g}\n" for j, n in enumerate(nid) for k in range(3))
+            moving.extend(f"{n},{k + 1},{k + 1},{u_n[j, k]:.9g}\n" for j, n in enumerate(nid) if n - 1 not in mixed for k in range(3))
+            for j, n0 in enumerate(nid0):
+                if int(n0) in mixed:
+                    mixed_dirs[int(n0)][0].extend(np.eye(3))
+                    mixed_dirs[int(n0)][1].extend(u_n[j])
             continue
+        held = f"FIX{i}"
+        own = np.intersect1d(nid0, mixed_ids)
+        if len(own):
+            for n0 in own:
+                mixed_dirs[int(n0)][0].extend(_constraint_dirs_for_fix(fx, mesh.nodes[n0]))
+                mixed_dirs[int(n0)][1].extend([float(fx.get("value", 0.0))] * len(fx["dofs"]))
+            rest = np.setdiff1d(nid0, own) + 1
+            if len(rest) == 0:
+                continue
+            held = f"HELD{i}"
+            b.write(f"*NSET, NSET={held}\n" + "\n".join(",".join(map(str, rest[j:j + 12])) for j in range(0, len(rest), 12)) + "\n")
         for d in fx["dofs"]:
             if fx.get("value", 0.0) == 0.0:
-                b.write(f"*BOUNDARY\nFIX{i},{DOF[d]},{DOF[d]}\n")
+                b.write(f"*BOUNDARY\n{held},{DOF[d]},{DOF[d]}\n")
             else:
-                moving.append(f"FIX{i},{DOF[d]},{DOF[d]},{fx['value']:.9g}\n")
+                moving.append(f"{held},{DOF[d]},{DOF[d]},{fx['value']:.9g}\n")
+
+    # A node has one set of axes. Where fixes in different axes meet, it gets its own, along the directions really held (the last *TRANSFORM wins)
+    node_axes: dict[int, np.ndarray] = {}
+    for n0, (dirs, vals) in mixed_dirs.items():
+        ax, u = _joint_hold(n0, dirs, vals)
+        node_axes[n0] = ax
+        b.write(f"*NSET, NSET=AXES{n0 + 1}\n{n0 + 1}\n*TRANSFORM, NSET=AXES{n0 + 1}, TYPE=R\n" + ",".join(f"{v:.12g}" for v in (*ax[0], *ax[1])) + "\n")
+        for k, v in enumerate(u):
+            if any(vals):
+                moving.append(f"{n0 + 1},{k + 1},{k + 1},{v:.9g}\n")
+            else:
+                b.write(f"*BOUNDARY\n{n0 + 1},{k + 1},{k + 1}\n")
 
     all_fix_nid0 = np.unique(np.concatenate(fix_node_ids)) if fix_node_ids else np.zeros(0, dtype=np.int64)
     if len(all_fix_nid0):
@@ -339,12 +483,17 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
         b.write("*NSET, NSET=FIXALL\n" + "\n".join(",".join(map(str, all_nid[j:j + 12])) for j in range(0, len(all_nid), 12)) + "\n")
 
     for i, t in enumerate(c.get("ties", [])):
-        na = np.unique(mesh.bfaces[faces_or_fail(mesh, t["a"], f"tie {i} a")]) + 1
-        nb = np.unique(mesh.bfaces[faces_or_fail(mesh, t["b"], f"tie {i} b")]) + 1
+        fa, fb = faces_or_fail(mesh, t["a"], f"tie {i} a"), faces_or_fail(mesh, t["b"], f"tie {i} b")
+        na, nb = np.unique(mesh.bfaces[fa]) + 1, np.unique(mesh.bfaces[fb]) + 1
         if np.intersect1d(na, nb).size:
             raise FEError(f"tie {i}: the two face sets share nodes; select faces on different bodies (body=0, body=1)")
+        if len(turned := _turned(mesh.nodes, c["fix"], fix_node_ids, node_axes, np.concatenate([na, nb]) - 1, t["dofs"])):
+            raise FEError(f"tie {i}: {len(turned)} of its nodes are held in other axes (cyl= or rect=), where the tie's {t['dofs']!r} would mean another "
+                          "direction: keep the tie's faces off that fix")
         for d in t["dofs"]:
             terms = [(n, 1.0 / len(na)) for n in na] + [(n, -1.0 / len(nb)) for n in nb]
+            if t.get("by_area"):
+                terms = area_mean(mesh, fa) + [(n, -w) for n, w in area_mean(mesh, fb)]
             b.write(f"*EQUATION\n{len(terms)}\n")
             for j in range(0, len(terms), 4):   # four terms (node, dof, coefficient) per line
                 b.write(",".join(f"{n},{DOF[d]},{w:.12g}" for n, w in terms[j:j + 4]) + "\n")
@@ -414,7 +563,9 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
                 node_cyl[int(n0)] = (a0, ez)
     for n0 in np.nonzero(np.any(cload_g != 0.0, axis=1))[0]:
         fg = cload_g[n0]
-        if int(n0) in node_cyl:
+        if int(n0) in node_axes:
+            fg = node_axes[int(n0)] @ fg
+        elif int(n0) in node_cyl:
             a0, ez = node_cyl[int(n0)]
             dpt = mesh.nodes[n0] - a0
             rv = dpt - (dpt @ ez) * ez
@@ -458,7 +609,9 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
     return dict(
         nonlinear=nonlinear, fix_sets=fix_sets, applied=[float(v) for v in applied],
         applied_effort=float(applied_effort), fix_meta=fix_meta, loads_applied=loads_applied,
-        free_ext_per_fix=free_ext_per_fix, free_ext_fixall=free_ext_fixall,
+        free_ext_per_fix=free_ext_per_fix, free_ext_fixall=free_ext_fixall, mixed_axes_nodes=len(mixed),
+        rect_loaded=[int(n) + 1 for fx, nid0 in zip(c["fix"], fix_node_ids) if fx.get("rect") for n in nid0
+                     if int(n) not in node_axes and np.any(cload_g[n] != 0.0)],
     )
 
 

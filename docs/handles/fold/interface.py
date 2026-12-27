@@ -294,6 +294,51 @@ def checks(moving=None, deg=FOLD):
             "hand_to_limb_holder_sideways_mm": round(55.6 - (WIDTH / 2 + FINGER), 1)}
 
 
+# ---- the raised handle (grip_a/, environment LIFT=21; 0: options 1 to 6 as they were): handle and hinge go up LIFT mm on the bow. Everything here stays in the HANDLE's old frame, so the bow comes DOWN by LIFT.
+#      Real place in frame B = this frame + (0, 0, LIFT).
+import os  # noqa: E402
+LIFT = float(os.environ.get("LIFT", 0.0))
+ARM_PIVOT = (ARM_PIVOT[0], ARM_PIVOT[1] - LIFT)
+FACE_D = FACE_D - FACE_N[1] * LIFT
+M6_Z = M6_Z - LIFT
+PLATE_TOP_Z = PLATE_TOP_Z - LIFT
+TRIGGER_GROOVE = (-217.6, -22.8 - LIFT)
+_down = lambda g: affinity.translate(g, 0, -LIFT)
+_body0, _arm0, _sweep0 = body, arm_outline, sweep
+
+
+def body(ymax):
+    return _down(_body0(ymax)).intersection(box(-400, CHEEK_CUT_Z, -150, 60)) if LIFT else _body0(ymax)
+
+
+def arm_outline():
+    return _down(_arm0())
+
+
+def sweep():
+    return _down(_sweep0())
+
+
+def bow_part(name, y):
+    """True section of one CAD part at height y, in this frame."""
+    m = bow()[name]
+    s = m.section(plane_origin=[0, y, 0], plane_normal=[0, 1, 0])
+    if s is None:
+        return Polygon()
+    p, T = s.to_2D()
+    xz = lambda c: [(T @ np.array([a, b, 0, 1]))[[0, 2]] for a, b in c]
+    return _down(unary_union([Polygon(xz(q.exterior.coords), [xz(h.coords) for h in q.interiors]).buffer(0) for q in p.polygons_full]))
+
+
+@lru_cache(1)
+def side_plates():
+    """[(outline, |y| from, |y| to)] of the frame's side plates near the handle: his, unchanged."""
+    f = lambda n, y: Polygon(bow_part(n, y).exterior)
+    k = box(-340, -80, -236, 40)
+    return [(f("SliderBody_MidPlate2#1", 9.0).intersection(k), 7.5, 10.5), (f("SliderBody_MidPlateV2#1", 5.5).union(f("MirrorSliderBody_MidPlateV2#1", -5.5)).intersection(k), 3.5, 7.5),
+            (f("SliderBody_OutPlateV2#1", 11.5).union(f("MirrorSliderBody_OutPlateV2#1", -11.5)).intersection(k), 10.5, 12.5)]
+
+
 if __name__ == "__main__":
     st = stroke()
     c = checks()
