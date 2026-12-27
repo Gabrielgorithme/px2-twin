@@ -279,5 +279,36 @@
    "mean": 117.66656933230321,
    "max_over_0_to_max": 0.44217735366755184
   }
+ },
+ "dry:4300:p10fin:60LR20B30:mu50:snug:7075": {
+  "metal between pin hole and rear thread, worst MPa": 151.2608107962902
+ },
+ "shot:2600:p10fin:60LR20:mu50:snug:7075": {
+  "metal between pin hole and rear thread, worst MPa": 87.12081430876665,
+  "holder 7075": {
+   "u": 0.610984495650611,
+   "at": [
+    -58.25,
+    8.5,
+    0.0
+   ],
+   "amplitude": 96.43358860167272,
+   "mean": 117.79013608910111,
+   "max_over_0_to_max": 0.6372280738454674
+  },
+  "riser": {
+   "u": 0.22238632236610545,
+   "at": [
+    -52.69,
+    3.83,
+    1.89
+   ],
+   "amplitude": 17.025686160967933,
+   "mean": 81.37463069765523,
+   "max_over_0_to_max": 0.2786165462656516
+  }
+ },
+ "dry:2600:p10fin:100LR30B30:mu50:snug:7075": {
+  "metal between pin hole and rear thread, worst MPa": 155.6135218854631
  }
 }

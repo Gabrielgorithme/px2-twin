@@ -21,7 +21,7 @@ The stronger cable mount in the CAD takes a thicker screw, and since Gabriel's "
 - **K17 is now a stock shoulder screw, Ø10 x 12 with M8 thread, 12.9**, 2 needed, instead of the M6 x 20 countersunk. Seen at
   [RS France](https://fr.rs-online.com/web/p/vis-epaulees/1247267), 38.11 € for 10 (search result read 12-26, page not opened, shipping not read), so not in the totals.
 - **New K23: M8 nut and large washer Ø24 x 2, ISO 7093-1, 200 HV**, 2 of each. The ordinary 200 HV holds in a dry fire, so the 300 HV first asked for is not needed
-  (0.1 % local strain, no dent; simulated, HOLDER-PINHOLE 12-27). [TDI](https://www.tdi.fr/product/rondelle-plate-serie-large-l-iso-7093-8mm-acier-200-hv-zingue-ecotri-1): 0.334 € each by 10, VAT included, in stock (read 12-27, repacking and shipping not read).
+  (at most 0.2 % strain at one edge, no dent; simulated, HOLDER-PINHOLE 12-27). [TDI](https://www.tdi.fr/product/rondelle-plate-serie-large-l-iso-7093-8mm-acier-200-hv-zingue-ecotri-1): 0.334 € each by 10, VAT included, in stock (read 12-27, repacking and shipping not read).
 - The M6 x 20 countersunk screws and their two nuts and washers are no longer needed.
 
 ## What changed for the rear limb holders (HOLDER-CAD, 12-26)
