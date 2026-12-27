@@ -64,3 +64,5 @@ Plan with what he owns: 4 mm flat, R0.2 or R0.5 with 12 mm flutes and three teet
 
 ## From HANDLE-MILL-REST's audit (12-27)
 The links' set-screw holes: the long link reads u 0.78 on a smooth 3.0 hole (400 N knock, assumed) and no solve has the M3 thread's notch. Keep the first turns of thread out of the peak at the pin bore (a plain 3.2 start there, thread further out), or add metal beside the hole; give the number with the thread's notch counted before the links are redrawn.
+
+Cutter choice is free (Gabriel 12-27: "If needed I'll buy a 4mm ball end mill or use a large corner radius 4mm end mill it's whatever"): take the one that gives the best part with the fewest set-ups, his own first when it does the job as well. Don't bend a shape or add a set-up to avoid a cheap cutter; list any to buy in one line each, with what it saves.
