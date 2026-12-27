@@ -1986,13 +1986,13 @@
     "SEAR-STOP-RESOLVE",
     "NUT-CATCH-REAL",
     "CAD-RESYNC-NEXT",
-    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "FE-CYL-PLANE",
+    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "CAD-RESYNC-HANDLE", "FE-CYL-PLANE",
     "BUILD-DOCS-FIX",
     "DRYFIRE-REJUDGE",
     "PLATE-CORNER-FILLET",
     "ALLOWABLE-7075"
    ],
-   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "FE-CYL-PLANE": "margins free of the wrong clamp",
+   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "CAD-RESYNC-HANDLE": "the handle as he will cut it", "FE-CYL-PLANE": "margins free of the wrong clamp",
     "STRING-PATH-REAL": "slider plates and cams are cut only if the string does not rub on them",
     "SEAR-STOP-RESOLVE": "the sear is only ready to cut with this number",
     "NUT-CATCH-REAL": "a possible hang at the shot is settled before he cuts",
@@ -3123,6 +3123,96 @@
    "est_h": 2,
    "mem_class": "medium",
    "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-CAD-PARTS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "HANDLE-GRIP"
+   ],
+   "dep_reason": {
+    "HANDLE-GRIP": "the solved shapes"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_drift.py",
+   "title": "The folding handle's new parts as clean, editable CAD",
+   "spec": "run2/specs/HANDLE-CAD-PARTS.md",
+   "acceptance": [
+    "Every new handle part saved with 0 errors and named dimensions, within 0.05 mm of the solved shape where it carries; nothing existing touched."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-CAD-BODY",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "HANDLE-CAD-PARTS"
+   ],
+   "dep_reason": {
+    "HANDLE-CAD-PARTS": "the tongue and cheeks they meet"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_drift.py",
+   "title": "The bow body's three parts rebuilt for the folding handle",
+   "spec": "run2/specs/HANDLE-CAD-BODY.md",
+   "acceptance": [
+    "Three clean trees without a leftover of the old grip, compared with the solved shape and the backup."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-CAD-ASM",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "HANDLE-CAD-BODY"
+   ],
+   "dep_reason": {
+    "HANDLE-CAD-BODY": "the parts it puts together"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_drift.py",
+   "title": "The folding handle in his assembly, down and folded",
+   "spec": "run2/specs/HANDLE-CAD-ASM.md",
+   "acceptance": [
+    "0 rebuild errors, no dangling mate, the handle folds by one angle, clearances as solved, old handle out, order list source updated."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-RESYNC-HANDLE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "read",
+   "deps": [
+    "HANDLE-CAD-ASM",
+    "CAD-RESYNC-MOUNT"
+   ],
+   "dep_reason": {
+    "HANDLE-CAD-ASM": "the handle it reads in",
+    "CAD-RESYNC-MOUNT": "the same data files and scripts"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
+   "title": "The folding handle reaches the twin",
+   "spec": "run2/specs/CAD-RESYNC-HANDLE.md",
+   "acceptance": [
+    "cad_stale lists none of the handle's parts, the twin shows the new handle, and draw force, latched force and bolt energy are unchanged."
+   ],
+   "est_h": 2,
+   "mem_class": "heavy",
+   "test_budget_min": 20,
    "audit": "full"
   }
  ]
