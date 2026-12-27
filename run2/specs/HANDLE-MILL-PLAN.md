@@ -26,6 +26,9 @@ Gabriel, 12-27: "Making those parts in a clever way that requires less setups wi
 ## Done when
 One plan for the whole handle, cut in simulation without a gouge, fewer set-ups and hours than today with the numbers, and the list of changes for the CAD.
 
+## Swarm
+Yes, until 1 January (`run2/lock/2_build.md`, "Swarm until 1 January 2027"). Good uses here: several agents each finding a different way to hold and cut the same part without seeing each other's; one who only attacks the plan as the machinist standing there; one who checks each set-up on the solid. You compare, check the numbers and decide. At most one heavy calculation on this PC at a time, the rest on Winder.
+
 ## Size and budget
 - Size: 5 agent-hours. Test budget: 10 min. Memory class: medium (solves on Winder). needs_sw: none. Audit tier hint: full
 

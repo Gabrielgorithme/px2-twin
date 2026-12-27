@@ -35,6 +35,9 @@ Gabriel, 12-27, on the picture of the drawn parts: "Key and bow piece look like 
 ## Done when
 A table old against new per part, the new shapes solved and folded, the operation plan of each (one page at most, one small sketch per set-up), and solids plus dimensions ready for HANDLE-EASY-CAD to draw.
 
+## Swarm
+Yes, until 1 January (`run2/lock/2_build.md`, "Swarm until 1 January 2027"). Good uses here: several agents each finding a different way to hold and cut the same part without seeing each other's; one who only attacks the plan as the machinist standing there; one who checks each set-up on the solid. You compare, check the numbers and decide. At most one heavy calculation on this PC at a time, the rest on Winder.
+
 ## Size and budget
 - Size: 5 agent-hours. Test budget: 10 min. Memory class: medium (solves on Winder). needs_sw: none. Audit tier hint: full
 

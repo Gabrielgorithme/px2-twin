@@ -23,6 +23,9 @@ Gabriel, 12-27: "Of course a 4mm end mill can mill an 8mm slot. As far as depth 
 ## Done when
 A table of reasonable depths with sources and uncertainty, an answer for the slot, and a test cut that would confirm it.
 
+## Swarm
+Yes, until 1 January (`run2/lock/2_build.md`, "Swarm until 1 January 2027"). Good uses here: several agents each finding a different way to hold and cut the same part without seeing each other's; one who only attacks the plan as the machinist standing there; one who checks each set-up on the solid. You compare, check the numbers and decide. At most one heavy calculation on this PC at a time, the rest on Winder.
+
 ## Size and budget
 - Size: 3 agent-hours. Test budget: 10 min. Memory class: light. needs_sw: none. Audit tier hint: full
 
