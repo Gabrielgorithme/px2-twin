@@ -1699,15 +1699,5 @@
    ]
   }
  },
- "arm_way_deg": [
-  0,
-  132.7
- ],
- "arm_to_folded_handle_mm": [
-  40.0,
-  null,
-  null,
-  0.0
- ],
  "taken_as_hull": []
 }
