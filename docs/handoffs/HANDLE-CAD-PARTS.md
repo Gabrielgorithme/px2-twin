@@ -46,7 +46,7 @@ Volume, CAD against solved: right bone 35526 / 34954 mm3 (its hidden hollows are
 - 12-27 Decided: springs are drawn as their room only; why: not chosen yet (about 20 N home, 30 N pulled, assumed).
 
 ## Next steps
-1. **Triangles of the saved right bone**: `stl()` in `common.py` (deviation 0.004 mm, 5 degrees) crashed SolidWorks twice on this file. Try a coarser setting (0.01 mm, 10 degrees) on a copy, alone in its own call after a save, or a STEP to scratch meshed with gmsh. Then `compare.py HandleBoneRight -c` and `fit.py`. Two crash leftovers `~$HandleBoneRight.SLDPRT` may lie in Components.
+1. **Triangles of the saved right bone**: `stl()` in `common.py` (deviation 0.004 mm, 5 degrees) crashed SolidWorks twice on this file. Try a coarser setting (0.01 mm, 10 degrees) on a copy, alone in its own call after a save, or a STEP to scratch meshed with gmsh. Then `compare.py HandleBoneRight -c` and `fit.py`. A lock file `~$HandleBoneRight.SLDPRT` from the crash lies in Components.
 2. **Left bone** (about 1 h): copy `bone_right.py` with `half_grip(1)` and the signs turned. Extra on this side: crank window, thumb lever's pocket, scoop R16, three screw-head seats 9.1, metal round the lever (its own walnut border, `leaves(1)` in `grip_a.py`); screws 5.0 through instead of 4.2.
 3. **Left and right wood, two cheeks** (own session): `half_grip` cut by the same field borders; knurl as its last named group, off in a "Light" configuration. Cheeks need the bow body's outside: best with HANDLE-CAD-BODY.
 4. Bring the right bone's toe and border under 0.2, then the final picture (`picture.py`).
