@@ -83,9 +83,8 @@ def point(pt, **kw) -> dict:
 
 
 def nodes(*inside, out=()) -> dict:
-    """For fe.fix only: the nodes that lie in every one of the face sets `inside` and in none of `out`. A bore held with cyl= meets a mirror
-    plane on an edge, and a node there has one set of axes only: "y" of the plane would act along the bore's tangent and clamp the turn. Hold
-    the plane with out=[bore], and nodes(plane, bore) along the bore's own axis: fix(nodes(plane, bore), "z", cyl=...)."""
+    """For fe.fix only: the nodes that lie in every one of the face sets `inside` and in none of `out`. No longer needed where a bore held with
+    cyl= meets a mirror plane: since FE-CYL-PLANE the deck gives those nodes axes of their own (ccx.mixed_axes)."""
     return {"nodes_in": list(inside)} | ({"nodes_out": list(out)} if out else {})
 
 
@@ -311,7 +310,8 @@ def cache_key(c: dict, where: str = "winder") -> str:
 
 def case_key(case: dict, where: str = "winder") -> str:
     """Public helper: normalise a raw case dict and return its 16-char fe_cache key without meshing or solving."""
-    return cache_key(normalise(case), where=where)
+    from .api import result_key
+    return result_key(normalise(case), where=where)
 
 
 def is_cached(case_or_key: dict | str, where: str = "winder") -> bool:
