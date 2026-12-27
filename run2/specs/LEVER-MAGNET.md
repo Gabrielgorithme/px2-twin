@@ -31,3 +31,6 @@ Yes, until 1 January (`run2/lock/2_build.md`). One heavy calculation on this PC 
 
 ## Out of scope; stop and park if
 Neither the pockets nor a glued strip works.
+
+## Work done ahead
+A subagent works ahead on this task since 12-27 18:45: `C:/PX2work/scratch/ahead/LEVER-MAGNET/` (`AHEAD.md`, read only for you). If the page is there, start from it: check its shape against the live CAD and its loads and solves against their sources, then apply; don't solve again what holds. If it isn't there yet, begin with the CAD read-back and look again. Its numbers count only once you have checked them.
