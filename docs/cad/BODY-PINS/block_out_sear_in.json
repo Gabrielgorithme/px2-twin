@@ -1,0 +1,88 @@
+{
+ "label": "simulated on CAD geometry of 27 December, rigid, nominal, mm",
+ "left_out": [
+  "Tensioner",
+  "BoltHold",
+  "M2x10",
+  "M2x4",
+  "2x10",
+  "M3x8 Countersunk",
+  "3x10 Dowel#5",
+  "StopDowel3x24#2",
+  "Bolt_",
+  "BoltFletch",
+  "LoadPrimary",
+  "RiserClamp",
+  "M4x30#6",
+  "M4 Nut#5",
+  "LoadCable",
+  "M4x12",
+  "SearSpring#",
+  "SearSpringSpacer"
+ ],
+ "still_in": [
+  "3x33 Dowel#2",
+  "BackerFlatHSS2x4#1",
+  "BoltGuide#1",
+  "M2 Washer#1",
+  "M3x6#1",
+  "MirrorSliderBody_MidPlateV2#1",
+  "NutStopSleeve#1",
+  "NutV2#1",
+  "RiserLeft#1",
+  "RiserRight#1",
+  "SafetyBolt#1",
+  "SafetyStopBolt#1",
+  "Sear#1",
+  "SearNeedle#1",
+  "SearNeedle#2",
+  "SearNeedle#3",
+  "SearNeedle#4",
+  "SearNeedle#5",
+  "SearNeedle#6",
+  "SearNeedle#7",
+  "SearNeedle#8",
+  "SearNeedle#9",
+  "SearRoller#1",
+  "SearRollerAxle#1",
+  "StopDowel3x24#1",
+  "StopPin2x24#1",
+  "TriggerBlockDowel#1",
+  "TriggerLeft#1",
+  "TriggerPivotPin#1",
+  "TriggerPivotPin#2",
+  "TriggerPivotPin#3",
+  "TriggerPlunger#1",
+  "TriggerReleaseBlock#1",
+  "TriggerRight#1",
+  "TriggerSpring#1"
+ ],
+ "touching_allowed": 0.03,
+ "comes_out": true,
+ "way_out_shift_x_z": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   -7.1,
+   1.8
+  ],
+  [
+   -7.1,
+   2.2
+  ],
+  [
+   -7.3,
+   2.4
+  ],
+  [
+   -7.3,
+   2.6
+  ],
+  [
+   -26.7,
+   22.0
+  ]
+ ]
+}
