@@ -22,7 +22,7 @@ Check first: `geo.bone` (the new shape), `reach.json` "new", `fe.json` against `
 | Right half alone, knock | 252 MPa, 0.45 mm (260, 0.47) | same | u 0.55 | same | same, grip_right |
 | Sideways 150 N (assumed), not solved again | about 236 MPa (221 before) | same | u about 0.51 | hand calc., scaled like the knock | `../grip_a/fe.json` |
 | Thread in the right half, spare below | 5.6, 2.2 mm (6.6 and 0.4 as drawn) | - | - | hand calc. from the CAD | `geo.py` |
-| Key to halves, home and half pulled | 0.05 mm, as drawn | 0.05 | - | simulated | `geo.py` |
+| HANDLE-EASY-MILL key (18:37) to halves, home and pulled | 0.045 mm, as drawn | 0.05 | - | simulated | `geo.py` |
 | Lever to left half through its 36 degrees | 0.30 mm, as drawn | - | - | simulated | `geo.py` |
 | Mass, both halves and walnut | +24 g | 511 g before | - | simulated | `geo.py` |
 
