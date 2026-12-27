@@ -22,6 +22,8 @@ Gabriel chose grip A with the wood on top (12-26), decided the handle and not th
 4. Compare with the solved solids: 0.05 mm at the joint, tongue, screw seats and side plates' faces; 0.2 elsewhere. Everything that should stay within 0.001 mm of the backup.
 5. Replay on his files, save, read back. PX2 may show errors at the old swivel handle until HANDLE-CAD-ASM: list them; no other new error.
 6. The export and the solve must agree on volume within 0.5 %.
+7. **From HANDLE-CAD-PARTS' audit (12-27):** `Components/HandleLinkLong.SLDPRT`, configuration `Right`, has no material (density 1000, 3.37 g; `Left` is 7075-T6, 9.48 g). Set 7075-T6 (SN) on it and save. Read the material of every configuration of the other two-configuration parts (`hardware.py`) and fix the same slip there. Make `finish()` in `docs/cad/HANDLE-CAD-PARTS/common.py` go over all configurations, and update the files' SHA-256 in the change record.
+8. The bow body's lower surface is the cheeks' `FLOW` (`docs/cad/HANDLE-CAD-PARTS/cheek.py`), its pocket the cheek's outline.
 
 ## Done when
 Three clean trees without a leftover of the old grip, saved, compared, table of features before and after.
