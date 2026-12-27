@@ -1,6 +1,6 @@
 # How deep his small cutters can go in aluminium
 
-**Final, 12-27, 18:18; long flutes corrected at 20:30.** It replaces the provisional table of 16:56; what changed is below. Everything is `simulated` from sourced inputs, except what is marked `assumed`. Nothing here is measured on his mill. The least known input is how stiff it is.
+**Final, 12-27, 18:18; long flutes corrected at 20:20.** It replaces the provisional table of 16:56; what changed is below. Everything is `simulated` from sourced inputs, except what is marked `assumed`. Nothing here is measured on his mill. The least known input is how stiff it is.
 
 "Out" = how far the cutter stands out of the collet: the depth plus about 2 mm. 24 000 rpm, 3 flutes, climb cuts, 7075 unless said.
 
