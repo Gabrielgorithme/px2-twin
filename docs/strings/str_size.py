@@ -105,6 +105,9 @@ SF_SHOT, SF_DRY, CREEP_MAX = 2.5, 1.5, 0.10  # targets (decision 2)
 CAM_DRYFIRE_EA = 266.0  # kN, cam roots R0.2 at (b), E35 (TENS-OPT section 9); 320 in AS-SIZE
 
 # seats: groove bottom radius (contact surface) and wrap; twin pitch radius = bottom + 1.5 (Ø3 cord)
+# the cable knob in his CAD since 12-26 (MOUNT-TAKEUP): smallest groove floor (tightest bend, so the seat judged), the floors
+# milled to take up cable, the eye's throat from the knob's centre, the groove's mid-plane in frame B
+KNOB_R, KNOB_FLOORS_D, KNOB_THROAT, KNOB_Z = 7.5, (15.0, 15.4, 15.8, 16.2, 16.6, 17.0, 17.4), 22.0, 21.0
 SEATS = {
     "primary": [
         # name, zone, contact radius (D/2) or None, carried by the whole bundle (body) or one loop leg, groove width
@@ -122,7 +125,7 @@ SEATS = {
         dict(seat="cam R11 cable disc, groove 3.0 x 1.5", zone="body", R=9.5, part="body", width=3.0, cases=("shot154", "dry", "static")),
         dict(seat="cam H1 boss R8 pitch (bottom R6.5), groove 3.0; Ø6.97 hole inside", zone="loop_cam", R=6.5,
              part="leg", width=3.0, cases=("shot154", "dry", "static")),
-        dict(seat="CableKnob groove, floor R6, z 18-22 (4.0 wide)", zone="loop_knob", R=6.0, part="leg", width=4.0,
+        dict(seat="CableKnob groove, floor D15.0 (smallest of 15.0 to 17.4), z 19-23 (4.0 wide)", zone="loop_knob", R=KNOB_R, part="leg", width=4.0,
              cases=("shot154", "dry", "static")),
     ],
 }
@@ -167,12 +170,14 @@ def build_cable(n: int) -> dict:
         R11_correction_brace_mm=round(dL_brace, 2), R11_correction_full_draw_mm=round(dL_full, 2),
         R11_effective_radius_mm=round(9.5 + d_body / 2, 3),
         cam_eye_loop_mm=round(loop_len(12.0, 6.5 + d_h1 / 2), 2), cam_eye_loop_twin_mm=54.70,
-        knob_eye_loop_mm=round(loop_len(14.0, 6.0 + d_kn / 2), 2), knob_eye_loop_twin_mm=55.69,
+        knob_eye_loop_mm=round(loop_len(KNOB_THROAT, KNOB_R + d_kn / 2), 2),
+        knob_eye=dict(throat_from_knob_centre_mm=KNOB_THROAT, centreline_radius_mm=round(KNOB_R + d_kn / 2, 3), z_B_mm=KNOB_Z,
+                      groove_floor_D_mm=list(KNOB_FLOORS_D), source="MOUNT-TAKEUP (docs/strings/knob_size.json, cable_length.json); the CAD's CableKnob"),
         turns_on_jig=n // 2,
-        tolerance="build 0 to +2 mm long, take up at the Tensioner dial (TENS-OPT (b): 0.77 mm of cable per mm of slot)",
+        tolerance="build 0 to +2 mm long, never short; a larger knob takes up 0 to 2.8 mm (the knob sits in a plain hole and cannot slide)",
         servings=[dict(what="cam eye loop (H1)", thread="Halo .017", length_mm=round(loop_len(12.0, 6.5 + d_h1 / 2)),
                        where="the whole loop round the H1 boss"),
-                  dict(what="knob eye loop", thread="Halo .030", length_mm=round(loop_len(14.0, 6.0 + d_kn / 2)),
+                  dict(what="knob eye loop", thread="Halo .030", length_mm=round(loop_len(KNOB_THROAT, KNOB_R + d_kn / 2)),
                        where="the whole loop round the CableKnob"),
                   dict(what="throat bindings", thread="Halo .017", length_mm=5,
                        where="5 mm over each throat where the two legs join (not in a groove)")],
@@ -248,7 +253,7 @@ def main() -> dict:
             build=BUILD[run](n),
             seats=r["rows"]))
     spec = dict(
-        task="STR-SIZE", date="2026-12-04",
+        task="STR-SIZE", date="2026-12-04", updated="2026-12-27 CAD-RESYNC-MOUNT: the cable's knob end on the mount of 12-26 (was floor R6, throat 14, slot)",
         label="measured (maker datasheet values, DESIGN_LOCK 2) / assumed (retailer and typical material data) / loads "
               "simulated (BAL-04); per field in materials.string.provenance and materials.servings.*.provenance",
         source="docs/strings/str_size.py; docs/handoffs/STR-SIZE.md",
