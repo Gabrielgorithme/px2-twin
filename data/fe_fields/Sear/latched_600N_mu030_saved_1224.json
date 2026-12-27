@@ -54,7 +54,7 @@
    14.915
   ],
   "twin_vm_MPa": 270.55,
-  "twin_u": 0.5881,
+  "twin_u": 0.5882,
   "twin_at_B": [
    -190.367,
    5.25,
@@ -74,7 +74,7 @@
  },
  "source_study": "FIELDS-TODAY (docs/fe/fields_today/solve.py): SEAR-EDGE's model on the sear saved 12-23/12-24 (nose corner R1.5, axle lugs R2.2), h 0.1; peak 270.5 MPa; every spot over 200 MPa within 3.0 % from h 0.2 to 0.1",
  "fe_case": "today_sear_B",
- "fe_key": "74f5455de9f03d36",
+ "fe_key": "5abc9cd6506c7ddc",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {

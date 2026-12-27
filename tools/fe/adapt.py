@@ -285,7 +285,7 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
                    timeout_s: float = 3600.0):
     """The adaptive loop (see the module doc). Returns the last round's Result with r["adapt"] (the rounds, the
     verdict, the not_converged spots) and r["converged"], r["convergence"], r["change_pct"] set from the loop."""
-    from .api import Result, _summary, load, solve
+    from .api import Result, _summary, _wrong_axes, load, solve
 
     t0 = time.time()
     a = dict(DEFAULT_ADAPT, **(adapt if isinstance(adapt, dict) else {}))
@@ -303,7 +303,8 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
     aj = adir / "adapt.json"
     if cache and aj.is_file():
         rec = json.loads(aj.read_text(encoding="utf-8"))
-        if (settings()["cache"] / rec["final_key"] / "result.json").is_file():
+        fr = settings()["cache"] / rec["final_key"] / "result.json"
+        if fr.is_file() and not _wrong_axes(fr.parent, json.loads(fr.read_text(encoding="utf-8"))):
             r = load(rec["final_key"])
             _apply(r, rec)
             if not quiet:

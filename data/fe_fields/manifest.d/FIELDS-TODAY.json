@@ -359,7 +359,7 @@
    "display_mesh": false,
    "display_mesh_note": "the twin's Sear#1 GLB keeps each half's own split face (two touching shells, 1241.8 mm2) while the FE body is the fused sear (1090.9 mm2): -12.2 % in area, over the 0.5 % display-mesh limit, so the twin uses the v1.1 twin-vertex field (FE-SEAR-1219)",
    "mirror_parts": [],
-   "fe_key": "74f5455de9f03d36",
+   "fe_key": "5abc9cd6506c7ddc",
    "body": 0,
    "load_case": "latched_600N_mu030_saved_1224",
    "case_group": "latched",
