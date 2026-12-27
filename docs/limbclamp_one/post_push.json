@@ -1,0 +1,1889 @@
+{
+ "label": "simulated on assumed inputs; N per limb; the root is solved statically at each instant",
+ "rows": {
+  "dry_272_loss_0.1_new | None | full draw": {
+   "post": 556,
+   "cushion": 0,
+   "rear_holder": 487,
+   "slope_deg": 3.51,
+   "MVP": [
+    -62367,
+    -138,
+    803
+   ]
+  },
+  "dry_272_loss_0.1_new | None | release 1.61 ms": {
+   "post": 783,
+   "cushion": 0,
+   "rear_holder": 531,
+   "slope_deg": 3.74,
+   "MVP": [
+    -67510,
+    -503,
+    -11
+   ]
+  },
+  "dry_272_loss_0.1_new | None | stop 11.00 ms": {
+   "post": 746,
+   "cushion": 0,
+   "rear_holder": 456,
+   "slope_deg": 3.22,
+   "MVP": [
+    -58053,
+    -580,
+    -123
+   ]
+  },
+  "dry_272_loss_0.1_new | None | later 11.86 ms": {
+   "post": 836,
+   "cushion": 0,
+   "rear_holder": 511,
+   "slope_deg": 3.6,
+   "MVP": [
+    -65004,
+    -650,
+    -63
+   ]
+  },
+  "dry_272_loss_0.1_new | 26.0 | full draw": {
+   "post": 715,
+   "cushion": 192,
+   "rear_holder": 454,
+   "slope_deg": 3.34,
+   "MVP": [
+    -62367,
+    -138,
+    803
+   ]
+  },
+  "dry_272_loss_0.1_new | 26.0 | release 1.61 ms": {
+   "post": 947,
+   "cushion": 199,
+   "rear_holder": 497,
+   "slope_deg": 3.57,
+   "MVP": [
+    -67510,
+    -503,
+    -11
+   ]
+  },
+  "dry_272_loss_0.1_new | 26.0 | stop 11.00 ms": "no solution: root: contact iteration did not converge",
+  "dry_272_loss_0.1_new | 26.0 | later 11.86 ms": {
+   "post": 997,
+   "cushion": 195,
+   "rear_holder": 478,
+   "slope_deg": 3.43,
+   "MVP": [
+    -65004,
+    -650,
+    -63
+   ]
+  },
+  "dry_272_loss_0.1_new | 50.0 | full draw": {
+   "post": 854,
+   "cushion": 359,
+   "rear_holder": 426,
+   "slope_deg": 3.19,
+   "MVP": [
+    -62367,
+    -138,
+    803
+   ]
+  },
+  "dry_272_loss_0.1_new | 50.0 | release 1.61 ms": {
+   "post": 1090,
+   "cushion": 372,
+   "rear_holder": 467,
+   "slope_deg": 3.42,
+   "MVP": [
+    -67510,
+    -503,
+    -11
+   ]
+  },
+  "dry_272_loss_0.1_new | 50.0 | stop 11.00 ms": "no solution: root: contact iteration did not converge",
+  "dry_272_loss_0.1_new | 50.0 | later 11.86 ms": {
+   "post": 1137,
+   "cushion": 364,
+   "rear_holder": 449,
+   "slope_deg": 3.28,
+   "MVP": [
+    -65004,
+    -650,
+    -63
+   ]
+  },
+  "dry_272_loss_0.1_new | 100.0 | full draw": "no solution: root: contact iteration did not converge",
+  "dry_272_loss_0.1_new | 100.0 | release 1.61 ms": "no solution: root: contact iteration did not converge",
+  "dry_272_loss_0.1_new | 100.0 | stop 11.00 ms": "no solution: root: contact iteration did not converge",
+  "dry_272_loss_0.1_new | 100.0 | later 11.86 ms": "no solution: root: contact iteration did not converge",
+  "dry_272_loss_0.1_old | None | full draw": {
+   "post": 556,
+   "cushion": 0,
+   "rear_holder": 487,
+   "slope_deg": 3.51,
+   "MVP": [
+    -62367,
+    -138,
+    803
+   ]
+  },
+  "dry_272_loss_0.1_old | None | release 1.64 ms": {
+   "post": 775,
+   "cushion": 0,
+   "rear_holder": 530,
+   "slope_deg": 3.73,
+   "MVP": [
+    -67345,
+    -490,
+    -10
+   ]
+  },
+  "dry_272_loss_0.1_old | None | stop 9.48 ms": {
+   "post": 690,
+   "cushion": 0,
+   "rear_holder": 415,
+   "slope_deg": 2.89,
+   "MVP": [
+    -46290,
+    -551,
+    -72
+   ]
+  },
+  "dry_272_loss_0.1_old | None | later 12.32 ms": {
+   "post": 838,
+   "cushion": 0,
+   "rear_holder": 518,
+   "slope_deg": 3.65,
+   "MVP": [
+    -65894,
+    -640,
+    -48
+   ]
+  },
+  "dry_272_loss_0.1_old | 26.0 | full draw": {
+   "post": 715,
+   "cushion": 192,
+   "rear_holder": 454,
+   "slope_deg": 3.34,
+   "MVP": [
+    -62367,
+    -138,
+    803
+   ]
+  },
+  "dry_272_loss_0.1_old | 26.0 | release 1.64 ms": {
+   "post": 939,
+   "cushion": 199,
+   "rear_holder": 496,
+   "slope_deg": 3.56,
+   "MVP": [
+    -67345,
+    -490,
+    -10
+   ]
+  },
+  "dry_272_loss_0.1_old | 26.0 | stop 9.48 ms": {
+   "post": 862,
+   "cushion": 182,
+   "rear_holder": 405,
+   "slope_deg": 2.85,
+   "MVP": [
+    -46290,
+    -551,
+    -72
+   ]
+  },
+  "dry_272_loss_0.1_old | 26.0 | later 12.32 ms": {
+   "post": 1000,
+   "cushion": 196,
+   "rear_holder": 484,
+   "slope_deg": 3.48,
+   "MVP": [
+    -65894,
+    -640,
+    -48
+   ]
+  },
+  "dry_272_loss_0.1_old | 50.0 | full draw": {
+   "post": 854,
+   "cushion": 359,
+   "rear_holder": 426,
+   "slope_deg": 3.19,
+   "MVP": [
+    -62367,
+    -138,
+    803
+   ]
+  },
+  "dry_272_loss_0.1_old | 50.0 | release 1.64 ms": {
+   "post": 1082,
+   "cushion": 371,
+   "rear_holder": 466,
+   "slope_deg": 3.41,
+   "MVP": [
+    -67345,
+    -490,
+    -10
+   ]
+  },
+  "dry_272_loss_0.1_old | 50.0 | stop 9.48 ms": {
+   "post": 1022,
+   "cushion": 349,
+   "rear_holder": 398,
+   "slope_deg": 2.82,
+   "MVP": [
+    -46290,
+    -551,
+    -72
+   ]
+  },
+  "dry_272_loss_0.1_old | 50.0 | later 12.32 ms": {
+   "post": 1142,
+   "cushion": 367,
+   "rear_holder": 455,
+   "slope_deg": 3.33,
+   "MVP": [
+    -65894,
+    -640,
+    -48
+   ]
+  },
+  "dry_272_loss_0.1_old | 100.0 | full draw": "no solution: root: contact iteration did not converge",
+  "dry_272_loss_0.1_old | 100.0 | release 1.64 ms": "no solution: root: contact iteration did not converge",
+  "dry_272_loss_0.1_old | 100.0 | stop 9.48 ms": "no solution: root: contact iteration did not converge",
+  "dry_272_loss_0.1_old | 100.0 | later 12.32 ms": "no solution: root: contact iteration did not converge",
+  "dry_313_new | None | full draw": {
+   "post": 556,
+   "cushion": 0,
+   "rear_holder": 487,
+   "slope_deg": 3.51,
+   "MVP": [
+    -62358,
+    -138,
+    802
+   ]
+  },
+  "dry_313_new | None | release 1.59 ms": {
+   "post": 784,
+   "cushion": 0,
+   "rear_holder": 532,
+   "slope_deg": 3.75,
+   "MVP": [
+    -67601,
+    -505,
+    -14
+   ]
+  },
+  "dry_313_new | None | stop 11.00 ms": {
+   "post": 810,
+   "cushion": 0,
+   "rear_holder": 503,
+   "slope_deg": 3.56,
+   "MVP": [
+    -64059,
+    -614,
+    82
+   ]
+  },
+  "dry_313_new | None | later 11.63 ms": {
+   "post": 938,
+   "cushion": 0,
+   "rear_holder": 543,
+   "slope_deg": 3.78,
+   "MVP": [
+    -68789,
+    -790,
+    -481
+   ]
+  },
+  "dry_313_new | 26.0 | full draw": {
+   "post": 715,
+   "cushion": 192,
+   "rear_holder": 454,
+   "slope_deg": 3.34,
+   "MVP": [
+    -62358,
+    -138,
+    802
+   ]
+  },
+  "dry_313_new | 26.0 | release 1.59 ms": {
+   "post": 949,
+   "cushion": 199,
+   "rear_holder": 498,
+   "slope_deg": 3.57,
+   "MVP": [
+    -67601,
+    -505,
+    -14
+   ]
+  },
+  "dry_313_new | 26.0 | stop 11.00 ms": {
+   "post": 970,
+   "cushion": 193,
+   "rear_holder": 470,
+   "slope_deg": 3.39,
+   "MVP": [
+    -64059,
+    -614,
+    82
+   ]
+  },
+  "dry_313_new | 26.0 | later 11.63 ms": {
+   "post": 1103,
+   "cushion": 200,
+   "rear_holder": 508,
+   "slope_deg": 3.61,
+   "MVP": [
+    -68789,
+    -790,
+    -481
+   ]
+  },
+  "dry_313_new | 50.0 | full draw": {
+   "post": 854,
+   "cushion": 359,
+   "rear_holder": 426,
+   "slope_deg": 3.19,
+   "MVP": [
+    -62358,
+    -138,
+    802
+   ]
+  },
+  "dry_313_new | 50.0 | release 1.59 ms": {
+   "post": 1092,
+   "cushion": 372,
+   "rear_holder": 468,
+   "slope_deg": 3.42,
+   "MVP": [
+    -67601,
+    -505,
+    -14
+   ]
+  },
+  "dry_313_new | 50.0 | stop 11.00 ms": {
+   "post": 1109,
+   "cushion": 362,
+   "rear_holder": 441,
+   "slope_deg": 3.24,
+   "MVP": [
+    -64059,
+    -614,
+    82
+   ]
+  },
+  "dry_313_new | 50.0 | later 11.63 ms": {
+   "post": 1247,
+   "cushion": 374,
+   "rear_holder": 478,
+   "slope_deg": 3.46,
+   "MVP": [
+    -68789,
+    -790,
+    -481
+   ]
+  },
+  "dry_313_new | 100.0 | full draw": "no solution: root: contact iteration did not converge",
+  "dry_313_new | 100.0 | release 1.59 ms": "no solution: root: contact iteration did not converge",
+  "dry_313_new | 100.0 | stop 11.00 ms": "no solution: root: contact iteration did not converge",
+  "dry_313_new | 100.0 | later 11.63 ms": "no solution: root: contact iteration did not converge",
+  "dry_313_old | None | full draw": {
+   "post": 556,
+   "cushion": 0,
+   "rear_holder": 487,
+   "slope_deg": 3.51,
+   "MVP": [
+    -62358,
+    -138,
+    802
+   ]
+  },
+  "dry_313_old | None | release 1.64 ms": {
+   "post": 777,
+   "cushion": 0,
+   "rear_holder": 530,
+   "slope_deg": 3.73,
+   "MVP": [
+    -67331,
+    -493,
+    -22
+   ]
+  },
+  "dry_313_old | None | stop 9.46 ms": {
+   "post": 728,
+   "cushion": 0,
+   "rear_holder": 427,
+   "slope_deg": 3.0,
+   "MVP": [
+    -49471,
+    -601,
+    -56
+   ]
+  },
+  "dry_313_old | None | later 12.29 ms": {
+   "post": 892,
+   "cushion": 0,
+   "rear_holder": 546,
+   "slope_deg": 3.84,
+   "MVP": [
+    -69303,
+    -692,
+    -45
+   ]
+  },
+  "dry_313_old | 26.0 | full draw": {
+   "post": 715,
+   "cushion": 192,
+   "rear_holder": 454,
+   "slope_deg": 3.34,
+   "MVP": [
+    -62358,
+    -138,
+    802
+   ]
+  },
+  "dry_313_old | 26.0 | release 1.64 ms": {
+   "post": 941,
+   "cushion": 198,
+   "rear_holder": 496,
+   "slope_deg": 3.56,
+   "MVP": [
+    -67331,
+    -493,
+    -22
+   ]
+  },
+  "dry_313_old | 26.0 | stop 9.46 ms": {
+   "post": 900,
+   "cushion": 183,
+   "rear_holder": 416,
+   "slope_deg": 2.96,
+   "MVP": [
+    -49471,
+    -601,
+    -56
+   ]
+  },
+  "dry_313_old | 26.0 | later 12.29 ms": {
+   "post": 1058,
+   "cushion": 202,
+   "rear_holder": 511,
+   "slope_deg": 3.66,
+   "MVP": [
+    -69303,
+    -692,
+    -45
+   ]
+  },
+  "dry_313_old | 50.0 | full draw": {
+   "post": 854,
+   "cushion": 359,
+   "rear_holder": 426,
+   "slope_deg": 3.19,
+   "MVP": [
+    -62358,
+    -138,
+    802
+   ]
+  },
+  "dry_313_old | 50.0 | release 1.64 ms": {
+   "post": 1084,
+   "cushion": 371,
+   "rear_holder": 466,
+   "slope_deg": 3.41,
+   "MVP": [
+    -67331,
+    -493,
+    -22
+   ]
+  },
+  "dry_313_old | 50.0 | stop 9.46 ms": {
+   "post": 1059,
+   "cushion": 351,
+   "rear_holder": 408,
+   "slope_deg": 2.93,
+   "MVP": [
+    -49471,
+    -601,
+    -56
+   ]
+  },
+  "dry_313_old | 50.0 | later 12.29 ms": {
+   "post": 1204,
+   "cushion": 377,
+   "rear_holder": 480,
+   "slope_deg": 3.51,
+   "MVP": [
+    -69303,
+    -692,
+    -45
+   ]
+  },
+  "dry_313_old | 100.0 | full draw": "no solution: root: contact iteration did not converge",
+  "dry_313_old | 100.0 | release 1.64 ms": "no solution: root: contact iteration did not converge",
+  "dry_313_old | 100.0 | stop 9.46 ms": "no solution: root: contact iteration did not converge",
+  "dry_313_old | 100.0 | later 12.29 ms": "no solution: root: contact iteration did not converge",
+  "dry_340_loss_0.02_new | None | full draw": {
+   "post": 556,
+   "cushion": 0,
+   "rear_holder": 487,
+   "slope_deg": 3.51,
+   "MVP": [
+    -62375,
+    -138,
+    803
+   ]
+  },
+  "dry_340_loss_0.02_new | None | release 1.58 ms": {
+   "post": 785,
+   "cushion": 0,
+   "rear_holder": 533,
+   "slope_deg": 3.75,
+   "MVP": [
+    -67658,
+    -506,
+    -11
+   ]
+  },
+  "dry_340_loss_0.02_new | None | stop 11.00 ms": {
+   "post": 840,
+   "cushion": 0,
+   "rear_holder": 524,
+   "slope_deg": 3.72,
+   "MVP": [
+    -66742,
+    -632,
+    281
+   ]
+  },
+  "dry_340_loss_0.02_new | None | later 11.67 ms": {
+   "post": 957,
+   "cushion": 0,
+   "rear_holder": 566,
+   "slope_deg": 3.97,
+   "MVP": [
+    -71829,
+    -782,
+    -79
+   ]
+  },
+  "dry_340_loss_0.02_new | 26.0 | full draw": {
+   "post": 715,
+   "cushion": 192,
+   "rear_holder": 454,
+   "slope_deg": 3.34,
+   "MVP": [
+    -62375,
+    -138,
+    803
+   ]
+  },
+  "dry_340_loss_0.02_new | 26.0 | release 1.58 ms": {
+   "post": 950,
+   "cushion": 199,
+   "rear_holder": 498,
+   "slope_deg": 3.58,
+   "MVP": [
+    -67658,
+    -506,
+    -11
+   ]
+  },
+  "dry_340_loss_0.02_new | 26.0 | stop 11.00 ms": {
+   "post": 1004,
+   "cushion": 198,
+   "rear_holder": 490,
+   "slope_deg": 3.54,
+   "MVP": [
+    -66742,
+    -632,
+    281
+   ]
+  },
+  "dry_340_loss_0.02_new | 26.0 | later 11.67 ms": {
+   "post": 1127,
+   "cushion": 206,
+   "rear_holder": 530,
+   "slope_deg": 3.79,
+   "MVP": [
+    -71829,
+    -782,
+    -79
+   ]
+  },
+  "dry_340_loss_0.02_new | 50.0 | full draw": {
+   "post": 854,
+   "cushion": 359,
+   "rear_holder": 426,
+   "slope_deg": 3.19,
+   "MVP": [
+    -62375,
+    -138,
+    803
+   ]
+  },
+  "dry_340_loss_0.02_new | 50.0 | release 1.58 ms": {
+   "post": 1093,
+   "cushion": 372,
+   "rear_holder": 468,
+   "slope_deg": 3.42,
+   "MVP": [
+    -67658,
+    -506,
+    -11
+   ]
+  },
+  "dry_340_loss_0.02_new | 50.0 | stop 11.00 ms": {
+   "post": 1146,
+   "cushion": 370,
+   "rear_holder": 460,
+   "slope_deg": 3.39,
+   "MVP": [
+    -66742,
+    -632,
+    281
+   ]
+  },
+  "dry_340_loss_0.02_new | 50.0 | later 11.67 ms": {
+   "post": 1275,
+   "cushion": 384,
+   "rear_holder": 499,
+   "slope_deg": 3.64,
+   "MVP": [
+    -71829,
+    -782,
+    -79
+   ]
+  },
+  "dry_340_loss_0.02_new | 100.0 | full draw": "no solution: root: contact iteration did not converge",
+  "dry_340_loss_0.02_new | 100.0 | release 1.58 ms": "no solution: root: contact iteration did not converge",
+  "dry_340_loss_0.02_new | 100.0 | stop 11.00 ms": "no solution: root: contact iteration did not converge",
+  "dry_340_loss_0.02_new | 100.0 | later 11.67 ms": "no solution: root: contact iteration did not converge",
+  "dry_340_loss_0.02_old | None | full draw": {
+   "post": 556,
+   "cushion": 0,
+   "rear_holder": 487,
+   "slope_deg": 3.51,
+   "MVP": [
+    -62375,
+    -138,
+    803
+   ]
+  },
+  "dry_340_loss_0.02_old | None | release 1.63 ms": {
+   "post": 778,
+   "cushion": 0,
+   "rear_holder": 531,
+   "slope_deg": 3.74,
+   "MVP": [
+    -67394,
+    -496,
+    -31
+   ]
+  },
+  "dry_340_loss_0.02_old | None | stop 9.48 ms": {
+   "post": 758,
+   "cushion": 0,
+   "rear_holder": 436,
+   "slope_deg": 3.07,
+   "MVP": [
+    -51971,
+    -644,
+    -109
+   ]
+  },
+  "dry_340_loss_0.02_old | None | later 12.26 ms": {
+   "post": 930,
+   "cushion": 0,
+   "rear_holder": 567,
+   "slope_deg": 3.98,
+   "MVP": [
+    -71948,
+    -726,
+    -55
+   ]
+  },
+  "dry_340_loss_0.02_old | 26.0 | full draw": {
+   "post": 715,
+   "cushion": 192,
+   "rear_holder": 454,
+   "slope_deg": 3.34,
+   "MVP": [
+    -62375,
+    -138,
+    803
+   ]
+  },
+  "dry_340_loss_0.02_old | 26.0 | release 1.63 ms": {
+   "post": 942,
+   "cushion": 199,
+   "rear_holder": 496,
+   "slope_deg": 3.56,
+   "MVP": [
+    -67394,
+    -496,
+    -31
+   ]
+  },
+  "dry_340_loss_0.02_old | 26.0 | stop 9.48 ms": {
+   "post": 930,
+   "cushion": 184,
+   "rear_holder": 424,
+   "slope_deg": 3.03,
+   "MVP": [
+    -51971,
+    -644,
+    -109
+   ]
+  },
+  "dry_340_loss_0.02_old | 26.0 | later 12.26 ms": {
+   "post": 1100,
+   "cushion": 206,
+   "rear_holder": 531,
+   "slope_deg": 3.8,
+   "MVP": [
+    -71948,
+    -726,
+    -55
+   ]
+  },
+  "dry_340_loss_0.02_old | 50.0 | full draw": {
+   "post": 854,
+   "cushion": 359,
+   "rear_holder": 426,
+   "slope_deg": 3.19,
+   "MVP": [
+    -62375,
+    -138,
+    803
+   ]
+  },
+  "dry_340_loss_0.02_old | 50.0 | release 1.63 ms": {
+   "post": 1086,
+   "cushion": 371,
+   "rear_holder": 466,
+   "slope_deg": 3.41,
+   "MVP": [
+    -67394,
+    -496,
+    -31
+   ]
+  },
+  "dry_340_loss_0.02_old | 50.0 | stop 9.48 ms": {
+   "post": 1089,
+   "cushion": 352,
+   "rear_holder": 415,
+   "slope_deg": 3.0,
+   "MVP": [
+    -51971,
+    -644,
+    -109
+   ]
+  },
+  "dry_340_loss_0.02_old | 50.0 | later 12.26 ms": {
+   "post": 1248,
+   "cushion": 385,
+   "rear_holder": 500,
+   "slope_deg": 3.64,
+   "MVP": [
+    -71948,
+    -726,
+    -55
+   ]
+  },
+  "dry_340_loss_0.02_old | 100.0 | full draw": "no solution: root: contact iteration did not converge",
+  "dry_340_loss_0.02_old | 100.0 | release 1.63 ms": "no solution: root: contact iteration did not converge",
+  "dry_340_loss_0.02_old | 100.0 | stop 9.48 ms": "no solution: root: contact iteration did not converge",
+  "dry_340_loss_0.02_old | 100.0 | later 12.26 ms": "no solution: root: contact iteration did not converge",
+  "shot_154_gr_new | None | full draw": {
+   "post": 556,
+   "cushion": 0,
+   "rear_holder": 487,
+   "slope_deg": 3.51,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_154_gr_new | None | release 1.38 ms": {
+   "post": 715,
+   "cushion": 0,
+   "rear_holder": 523,
+   "slope_deg": 3.72,
+   "MVP": [
+    -66687,
+    -382,
+    346
+   ]
+  },
+  "shot_154_gr_new | None | stop 3.49 ms": {
+   "post": 524,
+   "cushion": 0,
+   "rear_holder": 408,
+   "slope_deg": 2.87,
+   "MVP": [
+    -46850,
+    -231,
+    232
+   ]
+  },
+  "shot_154_gr_new | None | later 12.29 ms": {
+   "post": 461,
+   "cushion": 0,
+   "rear_holder": 299,
+   "slope_deg": 1.99,
+   "MVP": [
+    -32348,
+    -325,
+    -45
+   ]
+  },
+  "shot_154_gr_new | 26.0 | full draw": {
+   "post": 715,
+   "cushion": 192,
+   "rear_holder": 454,
+   "slope_deg": 3.34,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_154_gr_new | 26.0 | release 1.38 ms": {
+   "post": 878,
+   "cushion": 198,
+   "rear_holder": 489,
+   "slope_deg": 3.55,
+   "MVP": [
+    -66687,
+    -382,
+    346
+   ]
+  },
+  "shot_154_gr_new | 26.0 | stop 3.49 ms": {
+   "post": 695,
+   "cushion": 182,
+   "rear_holder": 398,
+   "slope_deg": 2.83,
+   "MVP": [
+    -46850,
+    -231,
+    232
+   ]
+  },
+  "shot_154_gr_new | 26.0 | later 12.29 ms": {
+   "post": 622,
+   "cushion": 173,
+   "rear_holder": 287,
+   "slope_deg": 1.93,
+   "MVP": [
+    -32348,
+    -325,
+    -45
+   ]
+  },
+  "shot_154_gr_new | 50.0 | full draw": {
+   "post": 854,
+   "cushion": 359,
+   "rear_holder": 426,
+   "slope_deg": 3.19,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_154_gr_new | 50.0 | release 1.38 ms": {
+   "post": 1021,
+   "cushion": 371,
+   "rear_holder": 460,
+   "slope_deg": 3.39,
+   "MVP": [
+    -66687,
+    -382,
+    346
+   ]
+  },
+  "shot_154_gr_new | 50.0 | stop 3.49 ms": {
+   "post": 855,
+   "cushion": 348,
+   "rear_holder": 391,
+   "slope_deg": 2.8,
+   "MVP": [
+    -46850,
+    -231,
+    232
+   ]
+  },
+  "shot_154_gr_new | 50.0 | later 12.29 ms": {
+   "post": 770,
+   "cushion": 332,
+   "rear_holder": 276,
+   "slope_deg": 1.88,
+   "MVP": [
+    -32348,
+    -325,
+    -45
+   ]
+  },
+  "shot_154_gr_new | 100.0 | full draw": "no solution: root: contact iteration did not converge",
+  "shot_154_gr_new | 100.0 | release 1.38 ms": "no solution: root: contact iteration did not converge",
+  "shot_154_gr_new | 100.0 | stop 3.49 ms": "no solution: root: contact iteration did not converge",
+  "shot_154_gr_new | 100.0 | later 12.29 ms": "no solution: root: contact iteration did not converge",
+  "shot_154_gr_old | None | full draw": {
+   "post": 556,
+   "cushion": 0,
+   "rear_holder": 487,
+   "slope_deg": 3.51,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_154_gr_old | None | release 1.43 ms": {
+   "post": 722,
+   "cushion": 0,
+   "rear_holder": 524,
+   "slope_deg": 3.72,
+   "MVP": [
+    -66706,
+    -397,
+    260
+   ]
+  },
+  "shot_154_gr_old | None | stop 3.76 ms": {
+   "post": 548,
+   "cushion": 0,
+   "rear_holder": 413,
+   "slope_deg": 2.9,
+   "MVP": [
+    -47644,
+    -269,
+    95
+   ]
+  },
+  "shot_154_gr_old | None | later 12.61 ms": {
+   "post": 492,
+   "cushion": 0,
+   "rear_holder": 319,
+   "slope_deg": 2.14,
+   "MVP": [
+    -34521,
+    -348,
+    26
+   ]
+  },
+  "shot_154_gr_old | 26.0 | full draw": {
+   "post": 715,
+   "cushion": 192,
+   "rear_holder": 454,
+   "slope_deg": 3.34,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_154_gr_old | 26.0 | release 1.43 ms": {
+   "post": 886,
+   "cushion": 198,
+   "rear_holder": 490,
+   "slope_deg": 3.54,
+   "MVP": [
+    -66706,
+    -397,
+    260
+   ]
+  },
+  "shot_154_gr_old | 26.0 | stop 3.76 ms": {
+   "post": 720,
+   "cushion": 182,
+   "rear_holder": 403,
+   "slope_deg": 2.86,
+   "MVP": [
+    -47644,
+    -269,
+    95
+   ]
+  },
+  "shot_154_gr_old | 26.0 | later 12.61 ms": {
+   "post": 655,
+   "cushion": 175,
+   "rear_holder": 306,
+   "slope_deg": 2.08,
+   "MVP": [
+    -34521,
+    -348,
+    26
+   ]
+  },
+  "shot_154_gr_old | 50.0 | full draw": {
+   "post": 854,
+   "cushion": 359,
+   "rear_holder": 426,
+   "slope_deg": 3.19,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_154_gr_old | 50.0 | release 1.43 ms": {
+   "post": 1029,
+   "cushion": 370,
+   "rear_holder": 460,
+   "slope_deg": 3.39,
+   "MVP": [
+    -66706,
+    -397,
+    260
+   ]
+  },
+  "shot_154_gr_old | 50.0 | stop 3.76 ms": {
+   "post": 879,
+   "cushion": 349,
+   "rear_holder": 396,
+   "slope_deg": 2.83,
+   "MVP": [
+    -47644,
+    -269,
+    95
+   ]
+  },
+  "shot_154_gr_old | 50.0 | later 12.61 ms": {
+   "post": 804,
+   "cushion": 335,
+   "rear_holder": 295,
+   "slope_deg": 2.03,
+   "MVP": [
+    -34521,
+    -348,
+    26
+   ]
+  },
+  "shot_154_gr_old | 100.0 | full draw": "no solution: root: contact iteration did not converge",
+  "shot_154_gr_old | 100.0 | release 1.43 ms": "no solution: root: contact iteration did not converge",
+  "shot_154_gr_old | 100.0 | stop 3.76 ms": "no solution: root: contact iteration did not converge",
+  "shot_154_gr_old | 100.0 | later 12.61 ms": "no solution: root: contact iteration did not converge",
+  "shot_190_gr_new | None | full draw": {
+   "post": 556,
+   "cushion": 0,
+   "rear_holder": 487,
+   "slope_deg": 3.51,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_190_gr_new | None | release 1.65 ms": {
+   "post": 712,
+   "cushion": 0,
+   "rear_holder": 513,
+   "slope_deg": 3.63,
+   "MVP": [
+    -65304,
+    -398,
+    103
+   ]
+  },
+  "shot_190_gr_new | None | stop 3.66 ms": {
+   "post": 532,
+   "cushion": 0,
+   "rear_holder": 407,
+   "slope_deg": 2.85,
+   "MVP": [
+    -46350,
+    -251,
+    157
+   ]
+  },
+  "shot_190_gr_new | None | later 17.99 ms": {
+   "post": 410,
+   "cushion": 0,
+   "rear_holder": 242,
+   "slope_deg": 1.55,
+   "MVP": [
+    -25761,
+    -336,
+    44
+   ]
+  },
+  "shot_190_gr_new | 26.0 | full draw": {
+   "post": 715,
+   "cushion": 192,
+   "rear_holder": 454,
+   "slope_deg": 3.34,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_190_gr_new | 26.0 | release 1.65 ms": {
+   "post": 874,
+   "cushion": 195,
+   "rear_holder": 479,
+   "slope_deg": 3.46,
+   "MVP": [
+    -65304,
+    -398,
+    103
+   ]
+  },
+  "shot_190_gr_new | 26.0 | stop 3.66 ms": {
+   "post": 704,
+   "cushion": 181,
+   "rear_holder": 397,
+   "slope_deg": 2.81,
+   "MVP": [
+    -46350,
+    -251,
+    157
+   ]
+  },
+  "shot_190_gr_new | 26.0 | later 17.99 ms": {
+   "post": 568,
+   "cushion": 170,
+   "rear_holder": 230,
+   "slope_deg": 1.5,
+   "MVP": [
+    -25761,
+    -336,
+    44
+   ]
+  },
+  "shot_190_gr_new | 50.0 | full draw": {
+   "post": 854,
+   "cushion": 359,
+   "rear_holder": 426,
+   "slope_deg": 3.19,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_190_gr_new | 50.0 | release 1.65 ms": {
+   "post": 1015,
+   "cushion": 365,
+   "rear_holder": 450,
+   "slope_deg": 3.31,
+   "MVP": [
+    -65304,
+    -398,
+    103
+   ]
+  },
+  "shot_190_gr_new | 50.0 | stop 3.66 ms": {
+   "post": 863,
+   "cushion": 348,
+   "rear_holder": 390,
+   "slope_deg": 2.78,
+   "MVP": [
+    -46350,
+    -251,
+    157
+   ]
+  },
+  "shot_190_gr_new | 50.0 | later 17.99 ms": {
+   "post": 713,
+   "cushion": 325,
+   "rear_holder": 220,
+   "slope_deg": 1.44,
+   "MVP": [
+    -25761,
+    -336,
+    44
+   ]
+  },
+  "shot_190_gr_new | 100.0 | full draw": "no solution: root: contact iteration did not converge",
+  "shot_190_gr_new | 100.0 | release 1.65 ms": "no solution: root: contact iteration did not converge",
+  "shot_190_gr_new | 100.0 | stop 3.66 ms": "no solution: root: contact iteration did not converge",
+  "shot_190_gr_new | 100.0 | later 17.99 ms": "no solution: root: contact iteration did not converge",
+  "shot_190_gr_old | None | full draw": {
+   "post": 556,
+   "cushion": 0,
+   "rear_holder": 487,
+   "slope_deg": 3.51,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_190_gr_old | None | release 0.76 ms": {
+   "post": 709,
+   "cushion": 0,
+   "rear_holder": 516,
+   "slope_deg": 3.64,
+   "MVP": [
+    -65579,
+    -386,
+    -73
+   ]
+  },
+  "shot_190_gr_old | None | stop 3.69 ms": {
+   "post": 546,
+   "cushion": 0,
+   "rear_holder": 415,
+   "slope_deg": 2.91,
+   "MVP": [
+    -47982,
+    -262,
+    41
+   ]
+  },
+  "shot_190_gr_old | None | later 12.72 ms": {
+   "post": 422,
+   "cushion": 0,
+   "rear_holder": 271,
+   "slope_deg": 1.77,
+   "MVP": [
+    -29288,
+    -302,
+    6
+   ]
+  },
+  "shot_190_gr_old | 26.0 | full draw": {
+   "post": 715,
+   "cushion": 192,
+   "rear_holder": 454,
+   "slope_deg": 3.34,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_190_gr_old | 26.0 | release 0.76 ms": {
+   "post": 871,
+   "cushion": 196,
+   "rear_holder": 482,
+   "slope_deg": 3.46,
+   "MVP": [
+    -65579,
+    -386,
+    -73
+   ]
+  },
+  "shot_190_gr_old | 26.0 | stop 3.69 ms": {
+   "post": 718,
+   "cushion": 182,
+   "rear_holder": 405,
+   "slope_deg": 2.87,
+   "MVP": [
+    -47982,
+    -262,
+    41
+   ]
+  },
+  "shot_190_gr_old | 26.0 | later 12.72 ms": {
+   "post": 581,
+   "cushion": 171,
+   "rear_holder": 259,
+   "slope_deg": 1.72,
+   "MVP": [
+    -29288,
+    -302,
+    6
+   ]
+  },
+  "shot_190_gr_old | 50.0 | full draw": {
+   "post": 854,
+   "cushion": 359,
+   "rear_holder": 426,
+   "slope_deg": 3.19,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_190_gr_old | 50.0 | release 0.76 ms": {
+   "post": 1012,
+   "cushion": 366,
+   "rear_holder": 453,
+   "slope_deg": 3.31,
+   "MVP": [
+    -65579,
+    -386,
+    -73
+   ]
+  },
+  "shot_190_gr_old | 50.0 | stop 3.69 ms": {
+   "post": 877,
+   "cushion": 349,
+   "rear_holder": 397,
+   "slope_deg": 2.84,
+   "MVP": [
+    -47982,
+    -262,
+    41
+   ]
+  },
+  "shot_190_gr_old | 50.0 | later 12.72 ms": {
+   "post": 728,
+   "cushion": 328,
+   "rear_holder": 248,
+   "slope_deg": 1.67,
+   "MVP": [
+    -29288,
+    -302,
+    6
+   ]
+  },
+  "shot_190_gr_old | 100.0 | full draw": "no solution: root: contact iteration did not converge",
+  "shot_190_gr_old | 100.0 | release 0.76 ms": "no solution: root: contact iteration did not converge",
+  "shot_190_gr_old | 100.0 | stop 3.69 ms": "no solution: root: contact iteration did not converge",
+  "shot_190_gr_old | 100.0 | later 12.72 ms": "no solution: root: contact iteration did not converge",
+  "shot_250_gr_new | None | full draw": {
+   "post": 556,
+   "cushion": 0,
+   "rear_holder": 487,
+   "slope_deg": 3.51,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_250_gr_new | None | release 1.66 ms": {
+   "post": 709,
+   "cushion": 0,
+   "rear_holder": 512,
+   "slope_deg": 3.63,
+   "MVP": [
+    -65212,
+    -394,
+    126
+   ]
+  },
+  "shot_250_gr_new | None | stop 3.63 ms": {
+   "post": 537,
+   "cushion": 0,
+   "rear_holder": 411,
+   "slope_deg": 2.89,
+   "MVP": [
+    -47368,
+    -252,
+    239
+   ]
+  },
+  "shot_250_gr_new | None | later 18.07 ms": {
+   "post": 375,
+   "cushion": 0,
+   "rear_holder": 232,
+   "slope_deg": 1.48,
+   "MVP": [
+    -24986,
+    -285,
+    18
+   ]
+  },
+  "shot_250_gr_new | 26.0 | full draw": {
+   "post": 715,
+   "cushion": 192,
+   "rear_holder": 454,
+   "slope_deg": 3.34,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_250_gr_new | 26.0 | release 1.66 ms": {
+   "post": 871,
+   "cushion": 195,
+   "rear_holder": 479,
+   "slope_deg": 3.45,
+   "MVP": [
+    -65212,
+    -394,
+    126
+   ]
+  },
+  "shot_250_gr_new | 26.0 | stop 3.63 ms": {
+   "post": 709,
+   "cushion": 182,
+   "rear_holder": 401,
+   "slope_deg": 2.85,
+   "MVP": [
+    -47368,
+    -252,
+    239
+   ]
+  },
+  "shot_250_gr_new | 26.0 | later 18.07 ms": {
+   "post": 533,
+   "cushion": 169,
+   "rear_holder": 221,
+   "slope_deg": 1.42,
+   "MVP": [
+    -24986,
+    -285,
+    18
+   ]
+  },
+  "shot_250_gr_new | 50.0 | full draw": {
+   "post": 854,
+   "cushion": 359,
+   "rear_holder": 426,
+   "slope_deg": 3.19,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_250_gr_new | 50.0 | release 1.66 ms": {
+   "post": 1012,
+   "cushion": 365,
+   "rear_holder": 450,
+   "slope_deg": 3.3,
+   "MVP": [
+    -65212,
+    -394,
+    126
+   ]
+  },
+  "shot_250_gr_new | 50.0 | stop 3.63 ms": {
+   "post": 868,
+   "cushion": 349,
+   "rear_holder": 393,
+   "slope_deg": 2.82,
+   "MVP": [
+    -47368,
+    -252,
+    239
+   ]
+  },
+  "shot_250_gr_new | 50.0 | later 18.07 ms": {
+   "post": 677,
+   "cushion": 323,
+   "rear_holder": 211,
+   "slope_deg": 1.37,
+   "MVP": [
+    -24986,
+    -285,
+    18
+   ]
+  },
+  "shot_250_gr_new | 100.0 | full draw": "no solution: root: contact iteration did not converge",
+  "shot_250_gr_new | 100.0 | release 1.66 ms": "no solution: root: contact iteration did not converge",
+  "shot_250_gr_new | 100.0 | stop 3.63 ms": "no solution: root: contact iteration did not converge",
+  "shot_250_gr_new | 100.0 | later 18.07 ms": "no solution: root: contact iteration did not converge",
+  "shot_250_gr_old | None | full draw": {
+   "post": 556,
+   "cushion": 0,
+   "rear_holder": 487,
+   "slope_deg": 3.51,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_250_gr_old | None | release 0.76 ms": {
+   "post": 707,
+   "cushion": 0,
+   "rear_holder": 516,
+   "slope_deg": 3.63,
+   "MVP": [
+    -65536,
+    -382,
+    -68
+   ]
+  },
+  "shot_250_gr_old | None | stop 3.00 ms": {
+   "post": 543,
+   "cushion": 0,
+   "rear_holder": 430,
+   "slope_deg": 3.05,
+   "MVP": [
+    -52049,
+    -226,
+    231
+   ]
+  },
+  "shot_250_gr_old | None | later 19.27 ms": {
+   "post": 374,
+   "cushion": 0,
+   "rear_holder": 230,
+   "slope_deg": 1.46,
+   "MVP": [
+    -24762,
+    -287,
+    19
+   ]
+  },
+  "shot_250_gr_old | 26.0 | full draw": {
+   "post": 715,
+   "cushion": 192,
+   "rear_holder": 454,
+   "slope_deg": 3.34,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_250_gr_old | 26.0 | release 0.76 ms": {
+   "post": 869,
+   "cushion": 195,
+   "rear_holder": 482,
+   "slope_deg": 3.46,
+   "MVP": [
+    -65536,
+    -382,
+    -68
+   ]
+  },
+  "shot_250_gr_old | 26.0 | stop 3.00 ms": {
+   "post": 714,
+   "cushion": 184,
+   "rear_holder": 417,
+   "slope_deg": 3.0,
+   "MVP": [
+    -52049,
+    -226,
+    231
+   ]
+  },
+  "shot_250_gr_old | 26.0 | later 19.27 ms": {
+   "post": 531,
+   "cushion": 169,
+   "rear_holder": 219,
+   "slope_deg": 1.41,
+   "MVP": [
+    -24762,
+    -287,
+    19
+   ]
+  },
+  "shot_250_gr_old | 50.0 | full draw": {
+   "post": 854,
+   "cushion": 359,
+   "rear_holder": 426,
+   "slope_deg": 3.19,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_250_gr_old | 50.0 | release 0.76 ms": {
+   "post": 1010,
+   "cushion": 366,
+   "rear_holder": 453,
+   "slope_deg": 3.31,
+   "MVP": [
+    -65536,
+    -382,
+    -68
+   ]
+  },
+  "shot_250_gr_old | 50.0 | stop 3.00 ms": {
+   "post": 872,
+   "cushion": 351,
+   "rear_holder": 408,
+   "slope_deg": 2.97,
+   "MVP": [
+    -52049,
+    -226,
+    231
+   ]
+  },
+  "shot_250_gr_old | 50.0 | later 19.27 ms": {
+   "post": 676,
+   "cushion": 323,
+   "rear_holder": 209,
+   "slope_deg": 1.36,
+   "MVP": [
+    -24762,
+    -287,
+    19
+   ]
+  },
+  "shot_250_gr_old | 100.0 | full draw": "no solution: root: contact iteration did not converge",
+  "shot_250_gr_old | 100.0 | release 0.76 ms": "no solution: root: contact iteration did not converge",
+  "shot_250_gr_old | 100.0 | stop 3.00 ms": "no solution: root: contact iteration did not converge",
+  "shot_250_gr_old | 100.0 | later 19.27 ms": "no solution: root: contact iteration did not converge",
+  "shot_400_gr_new | None | full draw": {
+   "post": 556,
+   "cushion": 0,
+   "rear_holder": 487,
+   "slope_deg": 3.51,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_400_gr_new | None | release 1.68 ms": {
+   "post": 711,
+   "cushion": 0,
+   "rear_holder": 510,
+   "slope_deg": 3.6,
+   "MVP": [
+    -64828,
+    -402,
+    36
+   ]
+  },
+  "shot_400_gr_new | None | stop 3.13 ms": {
+   "post": 531,
+   "cushion": 0,
+   "rear_holder": 425,
+   "slope_deg": 2.99,
+   "MVP": [
+    -50404,
+    -212,
+    63
+   ]
+  },
+  "shot_400_gr_new | None | later 13.31 ms": {
+   "post": 272,
+   "cushion": 0,
+   "rear_holder": 184,
+   "slope_deg": 1.11,
+   "MVP": [
+    -20113,
+    -177,
+    72
+   ]
+  },
+  "shot_400_gr_new | 26.0 | full draw": {
+   "post": 715,
+   "cushion": 192,
+   "rear_holder": 454,
+   "slope_deg": 3.34,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_400_gr_new | 26.0 | release 1.68 ms": {
+   "post": 872,
+   "cushion": 195,
+   "rear_holder": 476,
+   "slope_deg": 3.43,
+   "MVP": [
+    -64828,
+    -402,
+    36
+   ]
+  },
+  "shot_400_gr_new | 26.0 | stop 3.13 ms": {
+   "post": 702,
+   "cushion": 183,
+   "rear_holder": 413,
+   "slope_deg": 2.95,
+   "MVP": [
+    -50404,
+    -212,
+    63
+   ]
+  },
+  "shot_400_gr_new | 26.0 | later 13.31 ms": {
+   "post": 427,
+   "cushion": 166,
+   "rear_holder": 173,
+   "slope_deg": 1.06,
+   "MVP": [
+    -20113,
+    -177,
+    72
+   ]
+  },
+  "shot_400_gr_new | 50.0 | full draw": {
+   "post": 854,
+   "cushion": 359,
+   "rear_holder": 426,
+   "slope_deg": 3.19,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_400_gr_new | 50.0 | release 1.68 ms": {
+   "post": 1012,
+   "cushion": 364,
+   "rear_holder": 447,
+   "slope_deg": 3.28,
+   "MVP": [
+    -64828,
+    -402,
+    36
+   ]
+  },
+  "shot_400_gr_new | 50.0 | stop 3.13 ms": {
+   "post": 860,
+   "cushion": 350,
+   "rear_holder": 404,
+   "slope_deg": 2.91,
+   "MVP": [
+    -50404,
+    -212,
+    63
+   ]
+  },
+  "shot_400_gr_new | 50.0 | later 13.31 ms": {
+   "post": 569,
+   "cushion": 317,
+   "rear_holder": 163,
+   "slope_deg": 1.01,
+   "MVP": [
+    -20113,
+    -177,
+    72
+   ]
+  },
+  "shot_400_gr_new | 100.0 | full draw": "no solution: root: contact iteration did not converge",
+  "shot_400_gr_new | 100.0 | release 1.68 ms": "no solution: root: contact iteration did not converge",
+  "shot_400_gr_new | 100.0 | stop 3.13 ms": "no solution: root: contact iteration did not converge",
+  "shot_400_gr_new | 100.0 | later 13.31 ms": "no solution: root: contact iteration did not converge",
+  "shot_400_gr_old | None | full draw": {
+   "post": 556,
+   "cushion": 0,
+   "rear_holder": 487,
+   "slope_deg": 3.51,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_400_gr_old | None | release 1.72 ms": {
+   "post": 711,
+   "cushion": 0,
+   "rear_holder": 511,
+   "slope_deg": 3.6,
+   "MVP": [
+    -64930,
+    -401,
+    -8
+   ]
+  },
+  "shot_400_gr_old | None | stop 3.63 ms": {
+   "post": 549,
+   "cushion": 0,
+   "rear_holder": 422,
+   "slope_deg": 2.96,
+   "MVP": [
+    -49469,
+    -255,
+    -1
+   ]
+  },
+  "shot_400_gr_old | None | later 13.77 ms": {
+   "post": 307,
+   "cushion": 0,
+   "rear_holder": 208,
+   "slope_deg": 1.29,
+   "MVP": [
+    -22743,
+    -198,
+    11
+   ]
+  },
+  "shot_400_gr_old | 26.0 | full draw": {
+   "post": 715,
+   "cushion": 192,
+   "rear_holder": 454,
+   "slope_deg": 3.34,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_400_gr_old | 26.0 | release 1.72 ms": {
+   "post": 872,
+   "cushion": 195,
+   "rear_holder": 477,
+   "slope_deg": 3.43,
+   "MVP": [
+    -64930,
+    -401,
+    -8
+   ]
+  },
+  "shot_400_gr_old | 26.0 | stop 3.63 ms": {
+   "post": 721,
+   "cushion": 182,
+   "rear_holder": 411,
+   "slope_deg": 2.92,
+   "MVP": [
+    -49469,
+    -255,
+    -1
+   ]
+  },
+  "shot_400_gr_old | 26.0 | later 13.77 ms": {
+   "post": 463,
+   "cushion": 167,
+   "rear_holder": 197,
+   "slope_deg": 1.24,
+   "MVP": [
+    -22743,
+    -198,
+    11
+   ]
+  },
+  "shot_400_gr_old | 50.0 | full draw": {
+   "post": 854,
+   "cushion": 359,
+   "rear_holder": 426,
+   "slope_deg": 3.19,
+   "MVP": [
+    -62356,
+    -138,
+    802
+   ]
+  },
+  "shot_400_gr_old | 50.0 | release 1.72 ms": {
+   "post": 1012,
+   "cushion": 364,
+   "rear_holder": 448,
+   "slope_deg": 3.28,
+   "MVP": [
+    -64930,
+    -401,
+    -8
+   ]
+  },
+  "shot_400_gr_old | 50.0 | stop 3.63 ms": {
+   "post": 879,
+   "cushion": 350,
+   "rear_holder": 402,
+   "slope_deg": 2.89,
+   "MVP": [
+    -49469,
+    -255,
+    -1
+   ]
+  },
+  "shot_400_gr_old | 50.0 | later 13.77 ms": {
+   "post": 607,
+   "cushion": 320,
+   "rear_holder": 187,
+   "slope_deg": 1.19,
+   "MVP": [
+    -22743,
+    -198,
+    11
+   ]
+  },
+  "shot_400_gr_old | 100.0 | full draw": "no solution: root: contact iteration did not converge",
+  "shot_400_gr_old | 100.0 | release 1.72 ms": "no solution: root: contact iteration did not converge",
+  "shot_400_gr_old | 100.0 | stop 3.63 ms": "no solution: root: contact iteration did not converge",
+  "shot_400_gr_old | 100.0 | later 13.77 ms": "no solution: root: contact iteration did not converge"
+ }
+}

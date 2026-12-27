@@ -146,7 +146,7 @@ def run(name: str, new: bool) -> tuple[str, dict]:
     v, e = float(rec[:, 16].max()), rec[:, 17]
     return tag, dict(tip_g=round(a["g"], 2), tip_com_from_axle_mm=a["com"].round(2).tolist(), static_residual_N=w.res, energy_drift_pct=float(100 * np.abs(e / e[0] - 1).max()),
                      bolt_mps=round(v, 2), bolt_J=round(0.5 * kw.get("bolt_kg", 0) * v * v, 2), cam_deg_max=round(float(np.degrees(rec[:, 18].max())), 2),
-                     string_past_start_mm=round(float(rec[:, 15].max() * 1e3), 2),
+                     nock_furthest_x_mm=round(float(rec[:, 15].max() * 1e3), 2),
                      first_swing={k: [round(pk[0, i]), round(pkt[0, i] * 1e3, 2)] for i, k in enumerate(NAMES)},
                      later={k: [round(pk[1, i]), round(pkt[1, i] * 1e3, 2)] for i, k in enumerate(NAMES)}, seconds=round(time.time() - t0))
 

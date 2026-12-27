@@ -11,7 +11,7 @@
   "bolt_mps": 0.0,
   "bolt_J": 0.0,
   "cam_deg_max": 273.97,
-  "string_past_start_mm": -28.37,
+  "nock_furthest_x_mm": -28.37,
   "first_swing": {
    "cable_knob": [
     5046,
@@ -77,7 +77,7 @@
   "bolt_mps": 0.0,
   "bolt_J": 0.0,
   "cam_deg_max": 274.13,
-  "string_past_start_mm": -26.07,
+  "nock_furthest_x_mm": -26.07,
   "first_swing": {
    "cable_knob": [
     5054,
@@ -143,7 +143,7 @@
   "bolt_mps": 51.51,
   "bolt_J": 13.24,
   "cam_deg_max": 281.36,
-  "string_past_start_mm": -23.11,
+  "nock_furthest_x_mm": -23.11,
   "first_swing": {
    "cable_knob": [
     1537,
@@ -209,7 +209,7 @@
   "bolt_mps": 52.28,
   "bolt_J": 13.64,
   "cam_deg_max": 293.27,
-  "string_past_start_mm": -23.03,
+  "nock_furthest_x_mm": -23.03,
   "first_swing": {
    "cable_knob": [
     1291,
@@ -275,7 +275,7 @@
   "bolt_mps": 48.23,
   "bolt_J": 14.32,
   "cam_deg_max": 280.29,
-  "string_past_start_mm": -26.96,
+  "nock_furthest_x_mm": -26.96,
   "first_swing": {
    "cable_knob": [
     1266,
@@ -341,7 +341,7 @@
   "bolt_mps": 48.72,
   "bolt_J": 14.61,
   "cam_deg_max": 282.55,
-  "string_past_start_mm": -32.63,
+  "nock_furthest_x_mm": -32.63,
   "first_swing": {
    "cable_knob": [
     1161,
@@ -407,7 +407,7 @@
   "bolt_mps": 42.82,
   "bolt_J": 14.85,
   "cam_deg_max": 276.28,
-  "string_past_start_mm": -26.06,
+  "nock_furthest_x_mm": -26.06,
   "first_swing": {
    "cable_knob": [
     946,
@@ -473,7 +473,7 @@
   "bolt_mps": 42.45,
   "bolt_J": 14.6,
   "cam_deg_max": 277.34,
-  "string_past_start_mm": -28.02,
+  "nock_furthest_x_mm": -28.02,
   "first_swing": {
    "cable_knob": [
     1020,
@@ -527,5 +527,401 @@
    ]
   },
   "seconds": 135
+ },
+ "shot 400 gr new": {
+  "tip_g": 39.9,
+  "tip_com_from_axle_mm": [
+   0.55,
+   -3.89
+  ],
+  "static_residual_N": 0.07390305677085962,
+  "energy_drift_pct": 0.004522468430900872,
+  "bolt_mps": 34.53,
+  "bolt_J": 15.45,
+  "cam_deg_max": 274.74,
+  "nock_furthest_x_mm": -11.12,
+  "first_swing": {
+   "cable_knob": [
+    756,
+    8.29
+   ],
+   "cable_cam": [
+    761,
+    8.3
+   ],
+   "string_nock": [
+    562,
+    6.46
+   ],
+   "string_cam": [
+    564,
+    6.44
+   ],
+   "axle": [
+    913,
+    8.54
+   ],
+   "limb_end": [
+    814,
+    0.01
+   ]
+  },
+  "later": {
+   "cable_knob": [
+    685,
+    15.72
+   ],
+   "cable_cam": [
+    678,
+    15.69
+   ],
+   "string_nock": [
+    477,
+    15.37
+   ],
+   "string_cam": [
+    555,
+    15.34
+   ],
+   "axle": [
+    676,
+    15.72
+   ],
+   "limb_end": [
+    574,
+    15.62
+   ]
+  },
+  "seconds": 92
+ },
+ "shot 400 gr old": {
+  "tip_g": 56.32,
+  "tip_com_from_axle_mm": [
+   0.43,
+   -5.02
+  ],
+  "static_residual_N": 0.0013930567679381056,
+  "energy_drift_pct": 0.006315064078066257,
+  "bolt_mps": 34.18,
+  "bolt_J": 15.14,
+  "cam_deg_max": 275.99,
+  "nock_furthest_x_mm": -24.13,
+  "first_swing": {
+   "cable_knob": [
+    888,
+    9.05
+   ],
+   "cable_cam": [
+    892,
+    9.07
+   ],
+   "string_nock": [
+    524,
+    8.78
+   ],
+   "string_cam": [
+    518,
+    8.82
+   ],
+   "axle": [
+    1107,
+    8.81
+   ],
+   "limb_end": [
+    889,
+    8.9
+   ]
+  },
+  "later": {
+   "cable_knob": [
+    801,
+    17.13
+   ],
+   "cable_cam": [
+    811,
+    17.19
+   ],
+   "string_nock": [
+    469,
+    16.7
+   ],
+   "string_cam": [
+    461,
+    16.74
+   ],
+   "axle": [
+    808,
+    17.22
+   ],
+   "limb_end": [
+    671,
+    17.32
+   ]
+  },
+  "seconds": 118
+ },
+ "dry 272, loss 0.1 old": {
+  "tip_g": 56.32,
+  "tip_com_from_axle_mm": [
+   0.43,
+   -5.02
+  ],
+  "static_residual_N": 0.0019801192161139625,
+  "energy_drift_pct": 0.022935551378822083,
+  "bolt_mps": 0.0,
+  "bolt_J": 0.0,
+  "cam_deg_max": 274.22,
+  "nock_furthest_x_mm": -27.69,
+  "first_swing": {
+   "cable_knob": [
+    4602,
+    6.85
+   ],
+   "cable_cam": [
+    4631,
+    6.86
+   ],
+   "string_nock": [
+    2341,
+    7.18
+   ],
+   "string_cam": [
+    2401,
+    7.15
+   ],
+   "axle": [
+    4240,
+    6.89
+   ],
+   "limb_end": [
+    3687,
+    6.94
+   ]
+  },
+  "later": {
+   "cable_knob": [
+    1336,
+    15.94
+   ],
+   "cable_cam": [
+    1359,
+    15.92
+   ],
+   "string_nock": [
+    14,
+    15.97
+   ],
+   "string_cam": [
+    143,
+    15.87
+   ],
+   "axle": [
+    1334,
+    15.88
+   ],
+   "limb_end": [
+    1230,
+    15.88
+   ]
+  },
+  "seconds": 128
+ },
+ "dry 272, loss 0.1 new": {
+  "tip_g": 39.9,
+  "tip_com_from_axle_mm": [
+   0.55,
+   -3.89
+  ],
+  "static_residual_N": 0.009565596613811067,
+  "energy_drift_pct": 0.01356836334882594,
+  "bolt_mps": 0.0,
+  "bolt_J": 0.0,
+  "cam_deg_max": 274.32,
+  "nock_furthest_x_mm": -26.88,
+  "first_swing": {
+   "cable_knob": [
+    4639,
+    6.45
+   ],
+   "cable_cam": [
+    4654,
+    6.47
+   ],
+   "string_nock": [
+    2255,
+    6.21
+   ],
+   "string_cam": [
+    2188,
+    6.25
+   ],
+   "axle": [
+    4057,
+    6.48
+   ],
+   "limb_end": [
+    3588,
+    6.52
+   ]
+  },
+  "later": {
+   "cable_knob": [
+    751,
+    13.9
+   ],
+   "cable_cam": [
+    760,
+    13.9
+   ],
+   "string_nock": [
+    42,
+    11.09
+   ],
+   "string_cam": [
+    176,
+    11.13
+   ],
+   "axle": [
+    756,
+    13.91
+   ],
+   "limb_end": [
+    827,
+    13.96
+   ]
+  },
+  "seconds": 63
+ },
+ "dry 340, loss 0.02 old": {
+  "tip_g": 56.32,
+  "tip_com_from_axle_mm": [
+   0.43,
+   -5.02
+  ],
+  "static_residual_N": 0.0553355417732746,
+  "energy_drift_pct": 0.03643699491164831,
+  "bolt_mps": 0.0,
+  "bolt_J": 0.0,
+  "cam_deg_max": 273.84,
+  "nock_furthest_x_mm": -28.77,
+  "first_swing": {
+   "cable_knob": [
+    5353,
+    6.87
+   ],
+   "cable_cam": [
+    5393,
+    6.85
+   ],
+   "string_nock": [
+    2693,
+    7.1
+   ],
+   "string_cam": [
+    2712,
+    7.1
+   ],
+   "axle": [
+    5005,
+    6.88
+   ],
+   "limb_end": [
+    4178,
+    6.95
+   ]
+  },
+  "later": {
+   "cable_knob": [
+    1475,
+    13.99
+   ],
+   "cable_cam": [
+    1522,
+    13.99
+   ],
+   "string_nock": [
+    44,
+    14.27
+   ],
+   "string_cam": [
+    229,
+    13.89
+   ],
+   "axle": [
+    1895,
+    13.93
+   ],
+   "limb_end": [
+    1514,
+    14.04
+   ]
+  },
+  "seconds": 85
+ },
+ "dry 340, loss 0.02 new": {
+  "tip_g": 39.9,
+  "tip_com_from_axle_mm": [
+   0.55,
+   -3.89
+  ],
+  "static_residual_N": 0.006209241675207977,
+  "energy_drift_pct": 0.03164673170101828,
+  "bolt_mps": 0.0,
+  "bolt_J": 0.0,
+  "cam_deg_max": 274.05,
+  "nock_furthest_x_mm": -26.19,
+  "first_swing": {
+   "cable_knob": [
+    5362,
+    6.46
+   ],
+   "cable_cam": [
+    5377,
+    6.44
+   ],
+   "string_nock": [
+    2553,
+    6.2
+   ],
+   "string_cam": [
+    2569,
+    6.25
+   ],
+   "axle": [
+    4764,
+    6.46
+   ],
+   "limb_end": [
+    4012,
+    6.47
+   ]
+  },
+  "later": {
+   "cable_knob": [
+    827,
+    11.13
+   ],
+   "cable_cam": [
+    838,
+    11.13
+   ],
+   "string_nock": [
+    27,
+    11.62
+   ],
+   "string_cam": [
+    230,
+    11.43
+   ],
+   "axle": [
+    876,
+    11.12
+   ],
+   "limb_end": [
+    859,
+    11.18
+   ]
+  },
+  "seconds": 77
  }
 }
