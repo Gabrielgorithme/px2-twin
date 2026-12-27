@@ -17,7 +17,7 @@ with quiet():
         "Back1": ccw("c5", "k3", "k4"), "WebRound": cw("c6", "k4", "k5"), "Back0": ("line", "k5", "k6"), "InRoom": ("line", "k6", "s")},
        [("along_x", "Top2"), ("coincident", "s", "PN"), ("coincident", "rc", "PP"), ("coincident", "c1", "PF"), ("coincident", "k6", "PT"), ("coincident", "c3", "PG"), ("coincident", "c4", "PB")] + [("tangent", a, b) for a, b in (("NoseLow", "Nose"), ("Nose", "Top1"), ("Top2", "TopCorner"), ("TopCorner", "Front1"), ("Front1", "Front2"), ("Front2", "Front3"), ("Front3", "Toe"), ("Toe", "Butt"), ("Butt", "Heel"), ("Heel", "Back3"), ("Back3", "Back2"), ("Back2", "Back1"), ("Back1", "WebRound"), ("WebRound", "Back0"))],
        {"NoseLow_A": ("angle", "Top2", "NoseLow", 6), "Nose_R": ("rad", "Nose", 2.6), "Nose_X": ("x", "O", "nc", .1), "Top1_A": ("angle", "Top2", "Top1", 162), "PlateCorner_R": ("rad", "PlateCorner", 1.6), "Slope_A": ("angle", "Top2", "Slope", 156), "Slope_X": ("x", "O", "t3", 25.5), "Top2_Z": ("z", "O", "t4", 14), "Corner_R": ("rad", "TopCorner", 3), "Front1_R": ("rad", "Front1", 62.1), 
-        "Front2_R": ("rad", "Front2", 177.7), "Front3_R": ("rad", "Front3", 80.1), "Toe_R": ("rad", "Toe", 2.7), "Butt_A": ("angle", "Top2", "Butt", 14.75), "Butt_Z": ("dist", "Butt", "O", 109.35), "Heel_R": ("rad", "Heel", 7),
+        "Front2_R": ("rad", "Front2", 177.7), "Front3_R": ("rad", "Front3", 80.1), "Toe_R": ("rad", "Toe", 2.7), "Butt_A": ("angle", "Top2", "Butt", 14.75), "Butt_Z": ("dist", "Butt", "O", 109.3), "Heel_R": ("rad", "Heel", 9),
         "WebRound_R": ("rad", "WebRound", 20), "Back1_R": ("rad", "Back1", 47.5), "Back1_Z": ("z", "O", "k4", 27.3), "Back2_R": ("rad", "Back2", 187.2), "Back2End_Z": ("z", "O", "k3", 39.5), "Back3_Z": ("z", "O", "k2", 93.8)},
        refs={"PN": sketch_ref(d, pl, "N"), "PP": sketch_ref(d, pl, "P"), "PF": sketch_ref(d, pl, "F"), "PT": sketch_ref(d, pl, "T"), "PG": sketch_ref(d, pl, "G"), "PB": sketch_ref(d, pl, "B")}, why={"Butt_A": "the butt's line of the solved grip"})
     done(extrude_named(d, "Sketch_Outline", "Boss_Wood", 4.15, "Half_T", toward="+y", back_mm=4.15, back_name="Half_T_Back"))
@@ -52,8 +52,8 @@ with quiet():
     tb = dict(a=(14.1, -97), b=(27.3, -97), c=(40.45, -119.7), e=(7.6, -111))
     toe = SK("Sketch_ToeWindow", SIDE, XZ(**tb), {"Top": ("line", "a", "b"), "Front": ("line", "b", "c"), "Low": ("line", "c", "e"), "Back": ("line", "e", "a")},
        [("along_x", "Top"), ("parallel", "Low", "Butt")],
-       {"Toe_X": ("x", "O", "a", 14.1), "Toe_Z": ("z", "O", "a", 97), "Toe_W": ("len", "Top", 13.2), "Front_A": ("angle", "Top", "Front", 120), "Back_A": ("angle", "Top", "Back", 115), "Wall": ("dist", "Low", "Butt", 3.3)}, refs={"Butt": sketch_ref(d, out, "Butt")})
+       {"Toe_X": ("x", "O", "a", 14.1), "Toe_Z": ("z", "O", "a", 97), "Toe_W": ("len", "Top", 13.2), "Front_A": ("angle", "Top", "Front", 120), "Back_A": ("angle", "Top", "Back", 115), "Wall": ("dist", "Low", "Butt", 3.25)}, refs={"Butt": sketch_ref(d, out, "Butt")})
     done(extrude_named(d, "Sketch_ToeWindow", "Cut_ToeWindow", cut=True, through=True))
     done(fillet_named(d, "Fillet_ToeWindow", 3, near=[(x, 0, z) for x, z in ((14.1, -97), (27.3, -97), (40.82, -120.41), (7.3, -111.59))], radius_name="Window_R"))
-finish("HandleWoodMiddle", None, "Walnut, grain along the grip, 8.3 thick. Leave 0.5 on front, back and butt, glue between the bones and take it down flush with them.",
+finish("HandleWoodMiddle", (SMDB, "Teak"), "Walnut (drawn with Teak, 630 kg/m3: no walnut in the material lists), grain along the grip, 8.3 thick. Leave 0.5 on front, back and butt, glue between the bones and take it down flush with them.",
        "Folding handle: walnut between the two bones, with the rooms of key and springs")
