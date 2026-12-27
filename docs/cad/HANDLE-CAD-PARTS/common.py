@@ -71,7 +71,8 @@ def finish(name, material, note, description):
     """material, note, checks, save; fine STL for the comparison, except for the lofted parts (state["loft"]): those go through step_out.py and step_stl.py"""
     pd = cast(d, "IPartDoc")
     if material:
-        pd.SetMaterialPropertyName2("", *material)
+        for c in d.GetConfigurationNames():                          # "" is the open configuration only: the long link's second one had none (audit 12-27)
+            pd.SetMaterialPropertyName2(c, *material)
     set_prop("Description", description)
     set_prop("Note", note)
     q = sketch_quality(d)
