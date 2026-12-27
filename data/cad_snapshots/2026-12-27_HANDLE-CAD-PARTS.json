@@ -10,6 +10,9 @@
  "changed_files": {},
  "existing_files_checked_unchanged": 177,
  "new_files": {
+  "Components/HandleBoneRight.SLDPRT": {
+   "after": "ac627eea0ef35f10359e166384f6ceab3e13f5292511aed456aadaa20604ebd2"
+  },
   "Components/HandleBowPiece.SLDPRT": {
    "after": "728dedc40926525a759d94c597d9ecb378e2cc678da04b75da5658d36ae6e31e"
   },
@@ -65,7 +68,6 @@
  "errors_after_rebuild": [],
  "still_to_draw": [
   "bone left",
-  "bone right",
   "wood left",
   "wood right",
   "cheek left",

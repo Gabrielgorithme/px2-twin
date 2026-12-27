@@ -71,18 +71,18 @@ with quiet():
             [("coincident", "c1", "P1"), ("coincident", "c3", "P3"), ("along_x", "Low"), ("along_x", "Over"), ("along_z", "Fr"), ("tangent", "Border1", "Border2"), ("tangent", "Border2", "Border3")],
             {"Border1_R": ("rad", "Border1", 35.8), "Border2_R": ("rad", "Border2", 114.6), "Border3_R": ("rad", "Border3", 57.1), "Over_Z": ("z", "O", "a", 15.9), "Low_Z": ("z", "O", "e", 119.3), "Front_X": ("x", "O", "f", 75)}, refs=REF("1", "f1", "3", "f3"))
     step(extrude_named(d, "Sketch_FrontField", "Cut_FrontField", 25, "Out_L", cut=True, toward="-y"))
-    # key: slots of its two bars, through the plate
-    k1, k2 = [K(*p) for p in ((8.7, -3.5), (21.3, -3.5), (21.3, 3.5), (8.7, 3.5))], [K(*p) for p in ((19.5, 7.6), (37.1, 7.6), (37.1, 13.2), (19.5, 13.2))]
+    # key: slots of its two bars, through the plate, 0.05 wider than the bars on each side so that the key slides
+    k1, k2 = [K(*p) for p in ((8.7, -3.55), (21.3, -3.55), (21.3, 3.55), (8.7, 3.55))], [K(*p) for p in ((19.5, 7.55), (37.1, 7.55), (37.1, 13.25), (19.5, 13.25))]
     SK("Sketch_KeySlots", "Plane_Inside", AT(-4.2, **{"a%d" % i: p for i, p in enumerate(k1)}, **{"b%d" % i: p for i, p in enumerate(k2)}),
        {**{n + str(k): ("line", "%s%d" % (k, i), "%s%d" % (k, (i + 1) % 4)) for k in "ab" for i, n in enumerate(("Low", "Front", "Top", "Rear"))}},
        [("parallel", n + k, "PKey") for n in ("Low", "Top") for k in "ab"] + [("perpendicular", n + k, "PKey") for n in ("Front", "Rear") for k in "ab"],
-       {"Slot1Rear_U": ("dist", "PB", "Reara", 8.7), "Slot1_L": ("dist", "Reara", "Fronta", 12.6), "Slot1Low_V": ("dist", "PB", "Lowa", 3.5), "Slot1_H": ("dist", "Lowa", "Topa", 7), "Slot2Rear_U": ("dist", "PB", "Rearb", 19.5), "Slot2_L": ("dist", "Rearb", "Frontb", 17.6), "Slot2Low_V": ("dist", "PB", "Lowb", 7.6), "Slot2_H": ("dist", "Lowb", "Topb", 5.6)},
+       {"Slot1Rear_U": ("dist", "PB", "Reara", 8.7), "Slot1_L": ("dist", "Reara", "Fronta", 12.6), "Slot1Low_V": ("dist", "PB", "Lowa", 3.55), "Slot1_H": ("dist", "Lowa", "Topa", 7.1), "Slot2Rear_U": ("dist", "PB", "Rearb", 19.5), "Slot2_L": ("dist", "Rearb", "Frontb", 17.6), "Slot2Low_V": ("dist", "PB", "Lowb", 7.55), "Slot2_H": ("dist", "Lowb", "Topb", 5.7)},
        refs={"PB": sketch_ref(d, pl, "PB"), "PKey": sketch_ref(d, pl, "KeyLine")})
     step(extrude_named(d, "Sketch_KeySlots", "Cut_KeySlots", 8, "Clear_L", cut=True, toward="-y"))
     mid = lambda p: (p[0], -6.7, p[1])
     step(fillet_named(d, "Fillet_KeySlots", 2, near=[mid(p) for p in (*k1, k2[1], k2[2])], radius_name="Slot_R", tangent=False))
     step(fillet_named(d, "Fillet_Slot2Rear", 1.5, near=[mid(p) for p in (k2[0], k2[3])], radius_name="SlotRear_R", tangent=False))
-    low = [K(15, -3.5), K(28, 7.6)]
+    low = [K(15, -3.55), K(28, 7.55)]
     step(fillet_named(d, "Fillet_SlotEdges", 1, near=[(p[0], -4.2, p[1]) for p in low] + [(low[0][0], -9.2, low[0][1])], radius_name="Edge_R"))
     # pins
     SK("Sketch_Pins", "Plane_Inside", AT(-4.2, PA=PA, PB=PB, PV=(9.2, -3.05)), {"PinA": ("circle", "PA", 8), "PinB": ("circle", "PB", 8), "LeverPin": ("circle", "PV", 6)}, [("equal", "PinA", "PinB"), ("coincident", "PA", "QA"), ("coincident", "PB", "QB"), ("coincident", "PV", "QV")],

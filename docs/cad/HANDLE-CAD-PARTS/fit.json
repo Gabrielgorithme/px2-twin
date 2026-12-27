@@ -1,0 +1,30 @@
+{
+ "HandleKey": {
+  "overlap_mm3": 0.03,
+  "gap_mm": 0.0
+ },
+ "HandleKey pulled 2.7": {
+  "overlap_mm3": 0.03,
+  "gap_mm": 0.0
+ },
+ "HandleKey pulled 5.4": {
+  "overlap_mm3": 0.03,
+  "gap_mm": 0.0
+ },
+ "HandleWoodMiddle": {
+  "overlap_mm3": 0.0,
+  "gap_mm": 0.05
+ },
+ "HandleLinkShort": {
+  "overlap_mm3": 0.0,
+  "gap_mm": 0.2
+ },
+ "HandleLinkLong right": {
+  "overlap_mm3": 0.0,
+  "gap_mm": 0.2
+ },
+ "HandleBowPiece": {
+  "overlap_mm3": 0.0,
+  "gap_mm": 0.2
+ }
+}
