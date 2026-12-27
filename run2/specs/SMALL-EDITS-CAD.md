@@ -31,3 +31,7 @@ Two of the changes can't both go in.
 
 ## Also (12-27)
 FRONT-SAFE's script for the printed cushion (hole closed) runs in this session; so does its small dot on the string side of each cam, if it found no shape that makes the swap impossible (Gabriel's yes, 12-27).
+
+## From SMALL-PARTS' audit (12-27)
+- None of its six edit scripts has ever run in SolidWorks: run each on a copy first. In `sear_edit.py`, confirm that both R0.75 rounds took the new R4.05 foot edge (pocket flats 17.71 mm2, torus major radius 3.30) before saving: a sharp foot gives 294 MPa, u 0.87 at 408 N.
+- `asm_edit.py` slider() only checks that no part moved once the two washers are gone, not that the sear's roller is still held sideways. Compare the roller's constrained status before and after; if its axial mate went with a washer, mate it to the new pad face (|y| 3.2).
