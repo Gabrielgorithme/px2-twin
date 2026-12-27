@@ -45,3 +45,9 @@ SolidWorks was reserved 70 % of its time by tasks that were calculating. So this
 ## Bench walk of the body (12-27, `C:/PX2work/scratch/ahead/BENCH-BODY/AHEAD.md`; check it)
 - The strip goes in before the inner plates close, never after: say so in the assembly notes.
 - The hand bar's hole stays blind with about 0.8 mm: an uncut screw would push through 0.36 mm and pop the magnet out.
+
+## The work ahead is complete (12-27, `C:/PX2work/scratch/ahead/LEVER-MAGNET/AHEAD.md`; check it, newer than the lines above)
+- Its picks: strip's pockets 1.1 deep in `Sketch_LugPockets` / `Cut-LugPockets` (one sketch, one cut); two equal 6 x 2 N52 magnets and a 2.2 deep bar pocket, so 1.26 mm stays over the screw hole instead of 0.36. This replaces the 6 x 3 magnet and the 3.1 pocket Gabriel said go to: same thing for him, stronger bar, slightly less pull (about 2.3 to 2.85 N, hand calculation).
+- The bar's screw hole runs straight through: it can't be made blind.
+- Not checked there: the strip against the carriage's bush and GUIDE-PAD's new pad.
+- The lever's landing on the plates is LEVER-LAND's: if it moves the touch or adds a pad, the magnets' 0.5 mm gap at the stop changes.

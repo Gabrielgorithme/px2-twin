@@ -3579,6 +3579,7 @@
     "LEVER-RING",
     "LEVER-MAGNET",
     "SMALL-PARTS",
+    "LEVER-LAND",
     "FRONT-SAFE"
    ],
    "dep_reason": {
@@ -3587,6 +3588,7 @@
     "LEVER-RING": "its shape and script",
     "LEVER-MAGNET": "its shape and script",
     "FRONT-SAFE": "its script for the cushion",
+    "LEVER-LAND": "its script for the plates, if a shape is needed",
     "SMALL-PARTS": "its shapes and scripts"
    },
    "tests": "tests/test_line_endings.py tests/test_drift.py",
@@ -3632,6 +3634,47 @@
     "No screw can reach a limb, a swapped cam is impossible or obvious, the cap screws have a load and a margin, the bench and string sheets are written, edit scripts ready. No CAD change."
    ],
    "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "LEVER-LAND",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 25,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Does the body stand the cocking lever landing on it",
+   "spec": "run2/specs/LEVER-LAND.md",
+   "acceptance": [
+    "The middle plates' margin when the lever lands after cocking is known (two densities, or below u 0.6), yield and 25 000 cycles; if short, a shape at 0.85 or less that is easy to mill, old against new, with its edit script. No CAD change."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "FEWER-SCREWS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 24,
+   "deps": [
+    "RETAINER-FLAT",
+    "RISER-FLAT",
+    "SMALL-PARTS",
+    "LEVER-RING"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Fewer screws, and today's front limb holder checked in contact",
+   "spec": "run2/specs/FEWER-SCREWS.md",
+   "acceptance": [
+    "Today's front limb holder has a margin solved in contact at two densities; front holder, bolt hold bracket, body front and lever's middle arm each have a yes or no for fewer screws, with numbers, a picture and, for a yes, an edit script. No CAD change."
+   ],
+   "est_h": 5,
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
