@@ -38,5 +38,5 @@ A subagent works ahead on this task since 12-27 18:45: `C:/PX2work/scratch/ahead
 - The one-pin option is short exactly in the shot with the hardest cushion. If LIMBCLAMP-ONE's lighter tips lower that push, judge it with both loads, and say which it needs.
 
 ## Bench walk of the bow half (12-27, `C:/PX2work/scratch/ahead/BENCH-FRONT/AHEAD.md`; check it)
-- Four of the six M3 nuts under the limb posts can't be held by an ordinary tool (round R3.5 flute, lower limb 1.5 to 2.2 mm away). If the one-pin option is a no: flat-sided flutes 5.7 wide on the bottom post, so the nut can't turn.
+- Four of the six M3 nuts under the limb posts can't be held by an ordinary tool (round R3.5 flute, lower limb 1.5 to 2.2 mm away). If the one-pin option is a no: some shape that keeps the nut from turning, or a bought part. Gabriel 12-27: "I can't machine square holes there so careful": no sharp inside corner, R2 or more for his 4 mm cutter, and reachable at that depth. The round R3.55 grooves at two of the holes aren't in the 5 December record; they are there now (the crown was widened on 12-12).
 - Lighter limb tips don't lower the limb's push on its post: judge the pin on today's push.
