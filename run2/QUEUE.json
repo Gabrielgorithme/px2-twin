@@ -2813,7 +2813,7 @@
    "id": "CAD-RESYNC-MOUNT",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "none",
+   "needs_sw": "read",
    "deps": [
     "PAD-TURN",
     "GUIDE-PAD",
