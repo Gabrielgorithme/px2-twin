@@ -1,0 +1,182 @@
+{
+ "label": "simulated on the CAD's exported solid, 0.2 mm grid",
+ "assumed": {
+  "nut_radius_mm": 9.5,
+  "air_under_the_nut_mm": 2.0,
+  "plate_mm": 20
+ },
+ "as drawn": {
+  "right": {
+   "covered_mm2": 20.4,
+   "inside": {
+    "4 flat": {
+     "mm2_that_need_it": 6275.0,
+     "stands_out_mm": 10.8,
+     "left_uncut_mm2": 31.8
+    },
+    "3 flat": {
+     "mm2_that_need_it": 46.4,
+     "stands_out_mm": 10.8,
+     "thin_part_mm": 8.8,
+     "left_uncut_mm2": 0.1
+    },
+    "2 ball": {
+     "mm2_that_need_it": 0.0,
+     "left_uncut_mm2": 0.1
+    }
+   },
+   "outside": {
+    "4 flat": {
+     "mm2_that_need_it": 6275.0,
+     "stands_out_mm": 21.7,
+     "left_uncut_mm2": 6.0
+    },
+    "3 flat": {
+     "mm2_that_need_it": 16.6,
+     "stands_out_mm": 21.7,
+     "thin_part_mm": 14.6,
+     "left_uncut_mm2": 0.2
+    },
+    "1.5 ball": {
+     "mm2_that_need_it": 0.7,
+     "stands_out_mm": 18.9,
+     "thin_part_mm": 14.7,
+     "left_uncut_mm2": 0.1
+    },
+    "2 ball": {
+     "mm2_that_need_it": 0.0,
+     "left_uncut_mm2": 0.1
+    }
+   }
+  },
+  "left": {
+   "covered_mm2": 12.0,
+   "inside": {
+    "4 flat": {
+     "mm2_that_need_it": 6155.1,
+     "stands_out_mm": 7.8,
+     "left_uncut_mm2": 1.0
+    },
+    "3 flat": {
+     "mm2_that_need_it": 6.1,
+     "stands_out_mm": 3.2,
+     "thin_part_mm": 1.2,
+     "left_uncut_mm2": 0.0
+    },
+    "2 ball": {
+     "mm2_that_need_it": 0.0,
+     "left_uncut_mm2": 0.0
+    }
+   },
+   "outside": {
+    "4 flat": {
+     "mm2_that_need_it": 6155.1,
+     "stands_out_mm": 21.7,
+     "left_uncut_mm2": 6.9
+    },
+    "3 flat": {
+     "mm2_that_need_it": 17.2,
+     "stands_out_mm": 21.7,
+     "thin_part_mm": 15.1,
+     "left_uncut_mm2": 0.8
+    },
+    "1.5 ball": {
+     "mm2_that_need_it": 1.8,
+     "stands_out_mm": 18.9,
+     "thin_part_mm": 15.1,
+     "left_uncut_mm2": 0.3
+    },
+    "2 ball": {
+     "mm2_that_need_it": 0.0,
+     "left_uncut_mm2": 0.3
+    }
+   }
+  }
+ },
+ "new shape": {
+  "right": {
+   "covered_mm2": 0.0,
+   "inside": {
+    "4 flat": {
+     "mm2_that_need_it": 6268.2,
+     "stands_out_mm": 10.8,
+     "left_uncut_mm2": 31.8
+    },
+    "3 flat": {
+     "mm2_that_need_it": 46.4,
+     "stands_out_mm": 10.8,
+     "thin_part_mm": 8.8,
+     "left_uncut_mm2": 0.1
+    },
+    "2 ball": {
+     "mm2_that_need_it": 0.0,
+     "left_uncut_mm2": 0.1
+    }
+   },
+   "outside": {
+    "4 flat": {
+     "mm2_that_need_it": 6268.2,
+     "stands_out_mm": 21.7,
+     "left_uncut_mm2": 3.1
+    },
+    "4, R1 corners": {
+     "mm2_that_need_it": 6.6,
+     "stands_out_mm": 21.7,
+     "left_uncut_mm2": 2.7
+    },
+    "3 flat": {
+     "mm2_that_need_it": 6.3,
+     "stands_out_mm": 21.7,
+     "thin_part_mm": 2.8,
+     "left_uncut_mm2": 0.0
+    },
+    "2 ball": {
+     "mm2_that_need_it": 0.0,
+     "left_uncut_mm2": 0.0
+    }
+   }
+  },
+  "left": {
+   "covered_mm2": 0.0,
+   "inside": {
+    "4 flat": {
+     "mm2_that_need_it": 6138.2,
+     "stands_out_mm": 8.8,
+     "left_uncut_mm2": 1.0
+    },
+    "3 flat": {
+     "mm2_that_need_it": 6.1,
+     "stands_out_mm": 3.2,
+     "thin_part_mm": 1.2,
+     "left_uncut_mm2": 0.0
+    },
+    "2 ball": {
+     "mm2_that_need_it": 0.0,
+     "left_uncut_mm2": 0.0
+    }
+   },
+   "outside": {
+    "4 flat": {
+     "mm2_that_need_it": 6138.2,
+     "stands_out_mm": 21.7,
+     "left_uncut_mm2": 3.1
+    },
+    "4, R1 corners": {
+     "mm2_that_need_it": 6.4,
+     "stands_out_mm": 21.7,
+     "left_uncut_mm2": 2.7
+    },
+    "3 flat": {
+     "mm2_that_need_it": 6.1,
+     "stands_out_mm": 21.7,
+     "thin_part_mm": 2.5,
+     "left_uncut_mm2": 0.0
+    },
+    "2 ball": {
+     "mm2_that_need_it": 0.0,
+     "left_uncut_mm2": 0.0
+    }
+   }
+  }
+ }
+}
