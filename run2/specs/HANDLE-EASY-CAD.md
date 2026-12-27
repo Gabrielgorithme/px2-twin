@@ -23,6 +23,9 @@ HANDLE-MILL-PLAN's list of shape changes. Gabriel, 12-27: "Making those parts in
 ## Done when
 All listed parts saved with 0 errors, compared and fitted in the assembly, no dangling mate.
 
+## Second pair of eyes
+Gabriel, 12-27: "For every agent on the handle mechanism, have a Fable 5.2 agent check their work and suggest improvements if possible". Before you finish, start one subagent on model `fable` (Fable 5.2) with this spec, your result and your files, read only. It checks the work and suggests improvements. Take what is right, answer the rest in one line each under "## Fable review" in your handoff. You still check every number yourself. The coordinator also has one looking at the work in progress: answer its points there too.
+
 ## Size and budget
 - Size: 4 agent-hours. Test budget: 10 min. Memory class: medium. needs_sw: edit. Audit tier hint: full
 

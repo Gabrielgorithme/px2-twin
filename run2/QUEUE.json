@@ -3201,10 +3201,12 @@
     "HANDLE-CAD-ASM",
     "CAD-RESYNC-MOUNT",
     "RISER-FRONT-HOLE",
-    "LEVER-RING"
+    "LEVER-RING",
+    "SMALL-PARTS"
    ],
    "dep_reason": {
     "HANDLE-CAD-ASM": "the handle it reads in",
+    "SMALL-PARTS": "the small parts are read in with it",
     "LEVER-RING": "the lever change is read in with it",
     "RISER-FRONT-HOLE": "the riser change is read in with it",
     "CAD-RESYNC-MOUNT": "the same data files and scripts"
@@ -3529,6 +3531,28 @@
     "The screw's recess has metal all round, the crank pin's stress is lower than today, nothing touches through the swing, 0 rebuild errors."
    ],
    "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "SMALL-PARTS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "CAD-RESYNC-MOUNT"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-MOUNT": "it reads the CAD in; these parts change after it"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Bolt hold arm, sear cheeks and eccentric bush, better and simpler",
+   "spec": "run2/specs/SMALL-PARTS.md",
+   "acceptance": [
+    "Each of the three changes is in the CAD with its checks passed, or left out with the reason; 0 rebuild errors."
+   ],
+   "est_h": 4,
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"

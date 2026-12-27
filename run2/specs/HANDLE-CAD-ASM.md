@@ -31,6 +31,9 @@ Gabriel chose grip A with the wood on top (12-26), decided the handle and not th
 ## Done when
 0 rebuild errors, 0 dangling mates, the handle folds in the CAD by one angle, clearances as solved, old handle out, order list source updated.
 
+## Second pair of eyes
+Gabriel, 12-27: "For every agent on the handle mechanism, have a Fable 5.2 agent check their work and suggest improvements if possible". Before you finish, start one subagent on model `fable` (Fable 5.2) with this spec, your result and your files, read only. It checks the work and suggests improvements. Take what is right, answer the rest in one line each under "## Fable review" in your handoff. You still check every number yourself. The coordinator also has one looking at the work in progress: answer its points there too.
+
 ## Size and budget
 - Size: 3 agent-hours. Test budget: 15 min. Memory class: medium. needs_sw: edit. Audit tier hint: full
 
