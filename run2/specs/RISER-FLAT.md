@@ -1,0 +1,33 @@
+# RISER-FLAT: risers cut from their two flat sides only, no holes in the edge
+
+## Why
+Gabriel, 12-27: "What matters to me is very clever part that do their jobs excellently and are as easy to machine as they could be, even though the mechanism is intricate." Proposal from the milling review: `C:/PX2work/scratch/mill_all/frame/DESIGN.md`, `holders_old_new.png`, `riser_old_new.png`, `clamp_old_new.png`, `changes.json` (read only). Today four threads and a reamed 10 mm pin hole per riser go into an edge 93 mm tall; the seller's sheet gives about 78 mm of height travel, so his mill probably can't drill them. The proposal: rear holder on two through screws with nuts in the window, a shoulder that takes the limbs' backward push instead of the pin; front holder on thin square nuts in pockets from below; flat top without the ridge, so the riser clamp loses its groove (1.3 mm thick there today).
+It reopens HOLDER-PIN (he said yes to the pin on 12-26) on a new fact, so the bar is high: at least as strong and stiff as today.
+
+## Inputs to use, not re-derive
+- That folder; `docs/handoffs/HOLDER-*.md`, the riser studies (`git grep -n -i "riser" -- docs/established`), their models and cache; loads rule 28 and `px2_twin/effort/rows.json`
+- RETAINER-FLAT (branch or main): a 6 mm instead of a 10 mm hole in the same riser. The last solve has both.
+
+## Files
+- New: `docs/riser_flat/`, `docs/handoffs/RISER-FLAT.md`
+- Must not change: the CAD (he sees it first), limits, checks, the riser's outside look beyond what the pictures show
+
+## Steps
+1. Claims checked on today's CAD read-back (holders and pin moved on 26 December): hole depths, room for nuts and a spanner, new folding handle in the way or not.
+2. Improve the proposal before solving: shoulder and notch (38 mm2 left against 91 today) with generous rounds, screw spacing, nut pockets. Other ideas that avoid the edge are welcome, also one that keeps a pin.
+3. Strength old against new: riser notch, slots, front pockets (1.5 mm under the nuts), rear holder in 7075, screws, slip of the joint in every shot; shot, 25 000 cycles, dry fire; two densities from u 0.6. Stiffness: how far the limb root moves, old against new.
+4. The riser clamp and the middle joint without ridge and groove, dry fire included. Judge this part on its own: it can go in even if the rest fails.
+5. How he would do today's edge holes if the proposal fails: a drill guide on the bench, accuracy, risk. Half a page.
+6. One picture old against new, no codes.
+
+## Done when
+A yes or no for the holders and for the clamp, separately, with numbers old against new, and the solids ready to draw if yes.
+
+## Size and budget
+- Size: 5 agent-hours. Test budget: 10 min. Memory class: medium. needs_sw: none. Audit tier hint: full
+
+## Swarm
+Yes, until 1 January (`run2/lock/2_build.md`). One heavy calculation on this PC at a time, the rest on Winder.
+
+## Out of scope; stop and park if
+Nothing goes into the CAD here.

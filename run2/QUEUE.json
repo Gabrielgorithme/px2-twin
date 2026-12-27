@@ -3200,7 +3200,6 @@
    "deps": [
     "HANDLE-CAD-ASM",
     "CAD-RESYNC-MOUNT",
-    "RISER-FRONT-HOLE",
     "LEVER-RING",
     "SMALL-PARTS"
    ],
@@ -3208,7 +3207,6 @@
     "HANDLE-CAD-ASM": "the handle it reads in",
     "SMALL-PARTS": "the small parts are read in with it",
     "LEVER-RING": "the lever change is read in with it",
-    "RISER-FRONT-HOLE": "the riser change is read in with it",
     "CAD-RESYNC-MOUNT": "the same data files and scripts"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
@@ -3553,6 +3551,25 @@
     "Each of the three changes is in the CAD with its checks passed, or left out with the reason; 0 rebuild errors."
    ],
    "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "RISER-FLAT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py",
+   "title": "Risers cut from their two flat sides only, no holes in the edge",
+   "spec": "run2/specs/RISER-FLAT.md",
+   "acceptance": [
+    "A yes or no for the holders and for the clamp, separately, with numbers old against new, and the solids ready to draw if yes."
+   ],
+   "est_h": 5,
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
