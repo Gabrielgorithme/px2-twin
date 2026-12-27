@@ -28,3 +28,6 @@ Every change that passed is in the CAD, saved one by one, 0 rebuild errors, one 
 
 ## Out of scope; stop and park if
 Two changes can't both go in, or one makes a part clearly harder to machine.
+
+## From RISER-FLAT's audit (12-27, passed)
+Before the front limb holder's two M4 holes get their depth: the load per screw must be known for the shot and for a dry fire. RISER-FLAT's 203/399/777 N per screw, the 3.5 margin and the thread's u 0.43 come from full-draw cushion loads only. FEWER-SCREWS works it out; read its numbers first.

@@ -29,3 +29,6 @@ Yes, until 1 January (`run2/lock/2_build.md`). One heavy calculation on this PC 
 
 ## Out of scope; stop and park if
 Riser clamp, cable mount, knobs, carriage, trigger halves, axle caps: they stay. Stop if today's front holder is over yield: that is told first.
+
+## From RISER-FLAT's audit (12-27)
+Work out the front limb holder's two M4 in the shot and in a dry fire: load per screw from the cushion's force there, clamping, thread engagement and the hole depth they need. Only full-draw loads exist so far (FE-RISER; RISER-FLAT's 203/399/777 N per screw). BOW-EDITS-CAD drills by your numbers.
