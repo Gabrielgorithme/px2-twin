@@ -3,16 +3,14 @@
 Per cutter: the lowest places its tip may go without cutting into the part (exact shape of flat, rounded or ball end, 0.2 mm grid), then the surface that leaves. What the last cutter leaves is what nobody reaches.
 "covered": metal, air, metal on one straight line: a face no cutter sees from outside, and none from inside while the metal under it stands.
 Cutters thinner than 4 mm have a 4 mm shank: "thin_part" is how long the thin end must be before the shank touches the part.
-Run after dexel.py: C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/mill/bones_2/reach.py"""
+Run after newshape.py and dexel.py: C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/mill/bones_2/reach.py"""
 import json
 from pathlib import Path
 
 import numpy as np
 from scipy import ndimage as nd
-import shapely
 
 import dexel as X
-import solids as M
 
 HERE = Path(__file__).resolve().parent
 S = 0.2
@@ -72,33 +70,12 @@ def highest(a, r):
 
 
 def shape(side, new):
-    """-> first metal seen from inside (low), last metal (high), covered places: today's CAD, or with the changes of DESIGN.md"""
-    c = dict(np.load(X.ROOT / "scratch" / f"dex_bone_{side}.npz"))
-    low, high = c["low"].copy(), c["high"].copy()
+    """-> first metal seen from inside (low), last metal (high), places where a cover hides a face"""
+    c = dict(np.load(X.ROOT / "scratch" / f"dex_{'new_' if new else ''}bone_{side}.npz"))
     g = c["gaps"]
-    w = (g[:, 1] > 2.5) & (g[:, 1] < 3.6) & (g[:, 2] > 6.7) & (g[:, 2] < 6.9)
-    lid = np.zeros(high.size, bool)
-    lid[g[w, 0].astype(int)] = True
-    lid = lid.reshape(high.shape)
-    x, z = np.meshgrid(c["X"], c["Z"], indexing="ij")
-    if not new:
-        return low, high, lid
-    pts = shapely.points(*(M.O[:, None, None] + M.X[:, None, None] * x + M.Zv[:, None, None] * z))
-    room, cutn, front = M.relief(0), M.notch(), np.isfinite(high)
-    shapely.prepare([room, cutn])
-    inside, n, floor = shapely.contains(room, pts) & front, shapely.contains(cutn, pts) & front, M.FLOOR - X.Y0
-    v = np.clip(M.R - shapely.distance(room.exterior, pts), 0, M.R)
-    high[(high < 3.6) & (high > 2.5) & front & (x < 20) & ~inside & (z > x * 0.46 - 2) & (z > -14) & (x > -34)] = 5.0      # the old run-out, not cut any more
-    pocket = inside & (high < 5.02)
-    high[pocket] = np.minimum(high[pocket], floor + M.R - np.sqrt(M.R ** 2 - v[pocket] ** 2))
-    under = n & (high > 5.05)
-    low[under] = np.maximum(low[under], 13.0 - X.Y0)
-    low[n & ~under] = high[n & ~under] = np.nan
-    deep = np.abs(high - 2.0) < 0.03                                # the wood's deeper fields: only where a 4 mm cutter fits, corners R2.1 instead of R1.6
-    lab, _ = nd.label(deep)
-    deep = np.isin(lab, np.nonzero(np.bincount(lab.ravel())[1:] * S * S > 100)[0] + 1)
-    high[deep & ~nd.binary_opening(deep, disc(2.1))] = 5.0
-    return low, high, lid & ~n
+    lid = np.zeros(c["high"].size, bool)
+    lid[g[(g[:, 2] - g[:, 1] > 1) & (g[:, 1] > 2) & (g[:, 1] < 4), 0].astype(int)] = True
+    return c["low"], c["high"], lid.reshape(c["high"].shape)
 
 
 def study(side, new):

@@ -14,6 +14,8 @@ Y0 = 4.2
 
 
 def mesh(name):
+    if name.startswith("new"):                                      # newshape.py's
+        return trimesh.load(ROOT / "scratch/mill_bones_2" / f"{name.split()[-1]}.stl")
     m = trimesh.load(CAD / FILES[name])
     assert m.is_watertight and abs(abs(m.volume) / CAD_MM3[name] - 1) < 0.002, (name, m.volume)
     return m
@@ -81,7 +83,7 @@ def columns(name, step=0.2, tiny=0.02):
 
 
 if __name__ == "__main__":
-    for f in FILES:
+    for f in (*FILES, "new bone right", "new bone left"):
         c = columns(f)
         d = 0.04
         print(f, "volume %.0f" % c["volume"], "odd", c["odd_columns"], "side view mm2 %.0f" % (np.isfinite(c["high"]).sum() * d), "columns with a covered gap mm2 %.1f" % ((c["n"] > 1).sum() * d), "h max %.2f" % np.nanmax(c["high"]))

@@ -7,7 +7,7 @@
  },
  "as drawn": {
   "right": {
-   "covered_mm2": 20.4,
+   "covered_mm2": 20.5,
    "inside": {
     "4 flat": {
      "mm2_that_need_it": 6275.0,
@@ -50,7 +50,7 @@
    }
   },
   "left": {
-   "covered_mm2": 12.0,
+   "covered_mm2": 12.1,
    "inside": {
     "4 flat": {
      "mm2_that_need_it": 6155.1,
@@ -95,17 +95,17 @@
  },
  "new shape": {
   "right": {
-   "covered_mm2": 0.0,
+   "covered_mm2": 0.2,
    "inside": {
     "4 flat": {
-     "mm2_that_need_it": 6268.6,
+     "mm2_that_need_it": 6268.8,
      "stands_out_mm": 10.8,
      "left_uncut_mm2": 31.8
     },
     "3 flat": {
      "mm2_that_need_it": 46.0,
-     "stands_out_mm": 9.0,
-     "thin_part_mm": 7.0,
+     "stands_out_mm": 10.0,
+     "thin_part_mm": 8.0,
      "left_uncut_mm2": 0.1
     },
     "2 ball": {
@@ -115,34 +115,32 @@
    },
    "outside": {
     "4 flat": {
-     "mm2_that_need_it": 6268.6,
+     "mm2_that_need_it": 6268.8,
      "stands_out_mm": 21.7,
-     "left_uncut_mm2": 2.6
+     "left_uncut_mm2": 0.8
     },
     "4, R1 corners": {
-     "mm2_that_need_it": 7.8,
+     "mm2_that_need_it": 5.2,
      "stands_out_mm": 21.7,
-     "left_uncut_mm2": 1.8
+     "left_uncut_mm2": 0.4
     },
     "3 flat": {
-     "mm2_that_need_it": 5.1,
+     "mm2_that_need_it": 4.8,
      "stands_out_mm": 21.7,
-     "thin_part_mm": 2.8,
+     "thin_part_mm": 7.9,
      "left_uncut_mm2": 0.0
     },
     "2 ball": {
-     "mm2_that_need_it": 0.3,
-     "stands_out_mm": 4.3,
-     "thin_part_mm": 2.3,
+     "mm2_that_need_it": 0.0,
      "left_uncut_mm2": 0.0
     }
    }
   },
   "left": {
-   "covered_mm2": 0.0,
+   "covered_mm2": 0.1,
    "inside": {
     "4 flat": {
-     "mm2_that_need_it": 6139.4,
+     "mm2_that_need_it": 6131.8,
      "stands_out_mm": 10.8,
      "left_uncut_mm2": 1.0
     },
@@ -159,25 +157,23 @@
    },
    "outside": {
     "4 flat": {
-     "mm2_that_need_it": 6139.4,
+     "mm2_that_need_it": 6131.8,
      "stands_out_mm": 21.7,
-     "left_uncut_mm2": 2.6
+     "left_uncut_mm2": 0.8
     },
     "4, R1 corners": {
-     "mm2_that_need_it": 7.6,
+     "mm2_that_need_it": 5.0,
      "stands_out_mm": 21.7,
-     "left_uncut_mm2": 1.8
+     "left_uncut_mm2": 0.4
     },
     "3 flat": {
-     "mm2_that_need_it": 4.9,
+     "mm2_that_need_it": 4.6,
      "stands_out_mm": 21.7,
-     "thin_part_mm": 2.5,
+     "thin_part_mm": 7.9,
      "left_uncut_mm2": 0.0
     },
     "2 ball": {
-     "mm2_that_need_it": 0.3,
-     "stands_out_mm": 4.3,
-     "thin_part_mm": 2.3,
+     "mm2_that_need_it": 0.0,
      "left_uncut_mm2": 0.0
     }
    }

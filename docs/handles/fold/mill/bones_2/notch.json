@@ -3,123 +3,59 @@
  "limit_MPa": 460,
  "cases": {
   "tongue_down_spot": {
-   "right": {
-    "gone_MPa": 38,
-    "nodes": 323,
-    "kept_MPa": 43,
-    "nodes_kept": 1243
-   },
-   "left": {
-    "gone_MPa": 38,
-    "nodes": 164,
-    "kept_MPa": 43,
-    "nodes_kept": 704
-   },
+   "gone_MPa": 53,
+   "nodes": 1125,
+   "kept_MPa": 68,
+   "nodes_kept": 981,
    "bone_max_MPa": 261
   },
   "grip_right": {
-   "right": {
-    "gone_MPa": 28,
-    "nodes": 413,
-    "kept_MPa": 31,
-    "nodes_kept": 1501
-   },
-   "left": {
-    "gone_MPa": 28,
-    "nodes": 209,
-    "kept_MPa": 31,
-    "nodes_kept": 740
-   },
+   "gone_MPa": 38,
+   "nodes": 1485,
+   "kept_MPa": 57,
+   "nodes_kept": 1212,
    "bone_max_MPa": 260
   },
   "grip_left": {
-   "right": {
-    "gone_MPa": 30,
-    "nodes": 452,
-    "kept_MPa": 34,
-    "nodes_kept": 1497
-   },
-   "left": {
-    "gone_MPa": 30,
-    "nodes": 216,
-    "kept_MPa": 34,
-    "nodes_kept": 883
-   },
+   "gone_MPa": 44,
+   "nodes": 1446,
+   "kept_MPa": 63,
+   "nodes_kept": 1178,
    "bone_max_MPa": 202
   },
   "side_down_right": {
-   "right": {
-    "gone_MPa": 26,
-    "nodes": 271,
-    "kept_MPa": 47,
-    "nodes_kept": 1071
-   },
-   "left": {
-    "gone_MPa": 26,
-    "nodes": 152,
-    "kept_MPa": 47,
-    "nodes_kept": 526
-   },
+   "gone_MPa": 47,
+   "nodes": 1079,
+   "kept_MPa": 73,
+   "nodes_kept": 905,
    "bone_max_MPa": 218
   },
   "side_down": {
-   "right": {
-    "gone_MPa": 30,
-    "nodes": 280,
-    "kept_MPa": 44,
-    "nodes_kept": 1077
-   },
-   "left": {
-    "gone_MPa": 30,
-    "nodes": 153,
-    "kept_MPa": 44,
-    "nodes_kept": 614
-   },
+   "gone_MPa": 48,
+   "nodes": 993,
+   "kept_MPa": 69,
+   "nodes_kept": 916,
    "bone_max_MPa": 216
   },
   "side_folded": {
-   "right": {
-    "gone_MPa": 31,
-    "nodes": 280,
-    "kept_MPa": 44,
-    "nodes_kept": 1076
-   },
-   "left": {
-    "gone_MPa": 31,
-    "nodes": 153,
-    "kept_MPa": 44,
-    "nodes_kept": 613
-   },
+   "gone_MPa": 50,
+   "nodes": 993,
+   "kept_MPa": 72,
+   "nodes_kept": 916,
    "bone_max_MPa": 221
   },
   "arm_folded": {
-   "right": {
-    "gone_MPa": 39,
-    "nodes": 214,
-    "kept_MPa": 52,
-    "nodes_kept": 877
-   },
-   "left": {
-    "gone_MPa": 39,
-    "nodes": 116,
-    "kept_MPa": 52,
-    "nodes_kept": 493
-   },
+   "gone_MPa": 67,
+   "nodes": 770,
+   "kept_MPa": 100,
+   "nodes_kept": 810,
    "bone_max_MPa": 180
   },
   "lock_folded_fine": {
-   "right": {
-    "gone_MPa": 9,
-    "nodes": 183,
-    "kept_MPa": 11,
-    "nodes_kept": 797
-   },
-   "left": {
-    "gone_MPa": 9,
-    "nodes": 94,
-    "kept_MPa": 11,
-    "nodes_kept": 443
-   },
+   "gone_MPa": 16,
+   "nodes": 704,
+   "kept_MPa": 24,
+   "nodes_kept": 678,
    "bone_max_MPa": 172
   }
  }
