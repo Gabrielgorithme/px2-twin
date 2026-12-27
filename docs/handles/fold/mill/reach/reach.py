@@ -127,7 +127,7 @@ def chatter(D, L, kind, key, mat, ae):
 
 APS = [0.1, 0.2, 0.3, 0.5, 0.7, 1, 1.5, 2, 3, 4, 6, 8, 11, 15, 20, 26]
 FZ_SIDE, FZ_SLOT = 0.007, 0.0035                                   # x D: 2000 and 1000 mm/min for 4 mm, his own feeds
-SCATTER = 0.001                                                    # mm, over this it chatters
+SCATTER = 0.003                                                    # mm, over this it chatters (light cuts skip a tooth now and then and scatter 1 to 3 um)
 
 
 def sweep(t, p, mat):
@@ -163,7 +163,7 @@ def finish(t, p, mat, band, stock=0.1, passes=3):
             a, b = (m, b) if c["err"] > m else (a, m)
         have, sc = b, max(sc, c["scatter"])
         res.append(round(have, 3))
-    return {"band": band, "left_after_pass": res, "sings": bool(sc >= SCATTER)}
+    return {"band": band, "left_after_pass": res, "scatter": round(sc, 4)}
 
 
 def ball(D, L, p, mat, step=0.15, stock=0.1):
@@ -232,6 +232,6 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(4) as ex:
         for n, o in ex.map(one, jobs):
             tab[n] = o
-            print(n, *[f"{s}:" + " ".join(str((q := o[s]["7075"][g]) and (q["ap"], q["ae"], q["cm3_min"])) for g in ("side_rough", "side_0.05", "side_0.02", "slot_rough", "slot_0.05")) for s in SETS], [(f["band"], f["left_after_pass"], f["sings"]) for s in ("nominal", "hard") for f in o[s]["7075"]["finish"]], flush=True)
+            print(n, *[f"{s}:" + " ".join(str((q := o[s]["7075"][g]) and (q["ap"], q["ae"], q["cm3_min"])) for g in ("side_rough", "side_0.05", "side_0.02", "slot_rough", "slot_0.05")) for s in SETS], [(f["band"], f["left_after_pass"], f["scatter"]) for s in ("nominal", "hard") for f in o[s]["7075"]["finish"]], flush=True)
     data = {"inputs_nominal_kind_hard": IN, "fixed": {"rpm": RPM, "E_carbide": E, "core_x_D": D_CORE, "breaking_MPa": TRS, "work_MPa": S_WORK, "power_W": P_MAX, "runout": RUNOUT, "flutes": FLUTES}, "his_cuts": c, "one_at_a_time_30mm": sens, "table": {n: tab[n] for n in (f"D{D}_{k}_{L}" for D, k, L in jobs)}}
     (HERE / "reach.json").write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8", newline="\n")

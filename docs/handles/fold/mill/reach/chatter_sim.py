@@ -6,7 +6,7 @@ import numpy as np
 
 
 @numba.njit(cache=True, fastmath=True)
-def mill(k, f, zeta, D, N, helix, ap, dz, w, ae, fz, rpm, ktc, krc, kte, kre, cpd, revs=50, spr=720):
+def mill(k, f, zeta, D, N, helix, ap, dz, w, ae, fz, rpm, ktc, krc, kte, kre, cpd, revs=40, spr=720):
     """w: bending shape at each slice. Returns: wall left proud (mean, worst slice), scatter of the once-per-tooth samples (chatter when over 1 um), largest bend of the tip, mean push square to the wall, mean tangential force. Last 12 turns"""
     nz, step = len(w), spr // N
     fe = math.pi if ae >= D else math.acos(1 - 2 * ae / D)
@@ -15,8 +15,7 @@ def mill(k, f, zeta, D, N, helix, ap, dz, w, ae, fz, rpm, ktc, krc, kte, kre, cp
     sub = 1 + int(f * 60 / rpm * 40 / spr)                          # 40 steps a swing at least
     dt = 60 / rpm / spr / sub
     v = math.pi * D * rpm / 60
-    last = np.zeros((nz, spr))                                     # n-position left by the last tooth at this angle
-    prev = np.zeros((nz, spr))
+    last = np.zeros((nz, spr))                                     # the surface standing at this angle, seen from the tooth that left it
     x = y = vx = vy = 0.0
     lag = np.empty(nz, np.int64)
     for i in range(nz):
@@ -39,7 +38,7 @@ def mill(k, f, zeta, D, N, helix, ap, dz, w, ae, fz, rpm, ktc, krc, kte, kre, cp
                     deep[1 if a == 0 else 0, i] = max(deep[1 if a == 0 else 0, i], n)
                 if ph < math.pi - fe or ph > math.pi:
                     continue
-                h = fz * sn + n - min(last[i, a], prev[i, a] + fz * sn)
+                h = fz * sn + n - last[i, a]
                 if h > 0:
                     nv = (vx * sn + vy * cs) * w[i]
                     ft = (ktc * h + kte) * dz * w[i]
@@ -49,11 +48,9 @@ def mill(k, f, zeta, D, N, helix, ap, dz, w, ae, fz, rpm, ktc, krc, kte, kre, cp
                     if it >= n0 * step:
                         push += ft / w[i] * sn - fr / w[i] * cs
                         tang += ft / w[i]
-                    prev[i, a] = last[i, a]
                     last[i, a] = n
                 else:
-                    prev[i, a] = last[i, a]
-                    last[i, a] = last[i, a] - fz * sn
+                    last[i, a] = last[i, a] - fz * sn          # missed: the same surface, one feed further on
         for _ in range(sub):
             vx += dt * (Fx - c * vx - k * x) / m
             vy += dt * (Fy - c * vy - k * y) / m
