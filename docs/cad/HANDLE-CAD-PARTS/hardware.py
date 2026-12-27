@@ -1,5 +1,5 @@
 """Small parts of the folding handle: the clamp spacer and the bought pins, screws and springs as simple solids. Every part: axis = y, origin on the axis."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-CAD-PARTS/common.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-CAD-PARTS/common.py").read())
 COMP = OUTDIR
 FAST = (lambda s: os.path.join(os.path.dirname(OUTDIR.replace("\\", "/")), "Fasteners", s)) if state.get("handle_out") else (lambda s: OUTDIR)
 STEEL = (SMDB, "Alloy Steel")

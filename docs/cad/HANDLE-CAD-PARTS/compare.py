@@ -42,6 +42,7 @@ PARTS = {
     "HandleLever": ("HandleLever", "lever_sharp", frame(PV + Y(9.5), PAD)),
     "HandleWoodMiddle": ("HandleWoodMiddle", "core", frame(np.array([-288.5754, 0, LIFT - 30]), (0.95106, 0, -0.30902))),
     "HandleBoneRight": ("HandleBoneRight", "bone right", frame(np.array([-288.5754, 0, LIFT - 30]), (0.95106, 0, -0.30902))),
+    "HandleBoneLeft": ("HandleBoneLeft", "bone left", frame(np.array([-288.5754, 0, LIFT - 30]), (0.95106, 0, -0.30902))),
     "HandleBowPiece": ("HandleBowPiece", "bow piece", frame(M6, FN, (0, -1, 0))),
 }
 
@@ -71,6 +72,13 @@ CARRY = {
 }
 for _n in ("left", "right"):
     CARRY[f"HandleLinkLong {_n}"] = {"pin bores": lambda q: (on_pin(q, 0, 0, 4) | on_pin(q, -23.06, 22.9, 4)) & (np.abs(q[:, 1]) > 1.7), "outline with both notches": _long, "sides": lambda q: np.abs(np.abs(q[:, 1]) - 2.5) < .005}
+
+
+_m = lambda f: (lambda q: f(q * (1, -1, 1)))                          # the same spots on the other side
+CARRY["HandleBoneLeft"] = {k: _m(f) for k, f in CARRY["HandleBoneRight"].items()} | {
+    "crank window": lambda q: (q[:, 1] > 4.3) & (q[:, 1] < 9.1) & (np.abs(np.hypot(q[:, 0] - 9.2, q[:, 2] + 3.05) - 8.45) < 2.42) & (q[:, 2] < -7.9) & (q[:, 0] > 4) & (q[:, 0] < 16),
+    "lever pocket's wall": lambda q: (q[:, 1] > 9.3) & (q[:, 2] > -16.9) & (((q[:, 0] > 11.6) & (q[:, 0] < 31) & (q[:, 2] < -14.8)) | on_pin(q, 9.2, -3.05, 27.05)),
+    "screw seats and holes": lambda q: np.any([(np.abs(np.hypot(q[:, 0] - x, q[:, 2] - z) - r) < .01) for x, z in ((19, -30), (18, -56), (18, -90)) for r in (4.55, 2.5)], axis=0)}
 
 
 def sample(m, n=60000):

@@ -1,4 +1,4 @@
-"""The CAD parts put together, handle down, key home and pulled: overlap and smallest gap of the right bone with its neighbours (from the parts' fine STL). Runs outside SolidWorks."""
+"""The CAD parts put together, handle down, key home and pulled: overlap and smallest gap of each bone with its neighbours (from the parts' fine STL). Runs outside SolidWorks."""
 import json
 import manifold3d as mf
 import numpy as np
@@ -15,10 +15,12 @@ def solid(n, move=(0, 0, 0)):
     return k
 
 
-bone, out = solid("HandleBoneRight"), {}
-for n, mv in (("HandleKey", 0), ("HandleKey", 2.7), ("HandleKey", 5.4), ("HandleWoodMiddle", 0), ("HandleLinkShort", 0), ("HandleLinkLong right", 0), ("HandleBowPiece", 0)):
-    k = solid(n, KEY * mv)
-    out[f"{n}{' pulled %.1f' % mv if mv else ''}"] = {"overlap_mm3": round((bone ^ k).volume(), 2), "gap_mm": round(bone.min_gap(k, 3.0), 3)}
+out = {}
+for side, link in (("Right", "right"), ("Left", "left")):
+    bone = solid(f"HandleBone{side}")
+    for n, mv in (("HandleKey", 0), ("HandleKey", 2.7), ("HandleKey", 5.4), ("HandleWoodMiddle", 0), ("HandleLinkShort", 0), (f"HandleLinkLong {link}", 0), ("HandleBowPiece", 0)) + ((("HandleLever", 0),) if side == "Left" else ()):
+        k = solid(n, KEY * mv)
+        out[f"{side.lower()} bone, {n}{' pulled %.1f' % mv if mv else ''}"] = {"overlap_mm3": round((bone ^ k).volume(), 2), "gap_mm": round(bone.min_gap(k, 3.0), 3)}
 for a, b in out.items():
     print(a, b)
 (HERE / "fit.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")

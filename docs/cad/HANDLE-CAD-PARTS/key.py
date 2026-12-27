@@ -1,5 +1,5 @@
 """HandleKey: two cross bars and the rod in one piece. Part origin = pin B, x = the way the key slides, y = 0 the bow's mid-plane, z = square to the slide."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-CAD-PARTS/common.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-CAD-PARTS/common.py").read())
 d = new_part()
 SIDE, CROSS = plane_facing(d, "y"), plane_facing(d, "x")
 

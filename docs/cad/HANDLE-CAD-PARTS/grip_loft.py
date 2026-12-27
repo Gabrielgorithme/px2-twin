@@ -48,21 +48,35 @@ def half_grip(side=1, rows=GRIP):
     return names
 
 
-def butt_round(toe=2.7, side=7.6, heel=11.0):
-    """The round where the loft meets the butt: its radius runs from the toe's tip over the side to the heel, one named radius at each of the three corners of the rim."""
+def butt_round(toe=2.7, side=7.6, heel=10.0):
+    """The round where the loft meets the butt: its radius runs from the toe's tip over the side to the heel, one named radius at each of the three corners of the rim.
+    Heel 11 on the right bone; 10 on the left, where SolidWorks refuses 10.9 and 11.0 (12-27). SolidWorks numbers the corners its own way on each side, so the tip of the toe is checked."""
     fm, sm = cast(d.FeatureManager, "IFeatureManager"), cast(d.SelectionManager, "ISelectionMgr")
-    d.ClearSelection2(True)
-    n = 0
-    for e, x in find_edges(d):
-        if x["key"].startswith("Boss_Grip:bspline|Cut_Butt"):
-            sd = sm.CreateSelectData()
-            sd.Mark = 1
-            n += bool(cast(e, "IEntity").Select4(True, sd))
-    assert n == 2, n
     arr = lambda *v: VARIANT(pythoncom.VT_ARRAY | pythoncom.VT_R8, list(v))
-    f = fm.FeatureFillet3(195, side / 1e3, side / 1e3, 0, C.swFeatureFilletType_VariableRadius, 0, 0, arr(toe / 1e3, side / 1e3, heel / 1e3), arr(0, 0, 0), arr(0, 0, 0), arr(0, 0, 0), arr(), arr(), arr())
+    for order in ((toe, side, heel), (heel, side, toe)):
+        for turn in (1, -1):
+            d.ClearSelection2(True)
+            ed = sorted(((x["mid"][0], e) for e, x in find_edges(d) if x["key"].startswith("Boss_Grip:bspline|Cut_Butt")), key=lambda q: turn * q[0])
+            assert len(ed) == 2, len(ed)
+            for _, e in ed:
+                sd = sm.CreateSelectData()
+                sd.Mark = 1
+                assert cast(e, "IEntity").Select4(True, sd)
+            f = fm.FeatureFillet3(195, side / 1e3, side / 1e3, 0, C.swFeatureFilletType_VariableRadius, 0, 0, arr(*[r / 1e3 for r in order]), arr(0, 0, 0), arr(0, 0, 0), arr(0, 0, 0), arr(), arr(), arr())
+            if f is None:
+                continue
+            f = cast(f, "IFeature")
+            b = cast(cast(d, "IPartDoc").GetBodies2(0, False)[0], "IBody2")
+            tip, low = b.GetExtremePoint(1, 0, 0)[1] * 1e3, b.GetExtremePoint(-.7, 0, -.7)[1] * 1e3
+            print("round", order, turn, "toe x %.2f heel x %.2f" % (tip, low), mass(d)["volume_mm3"])
+            if abs(tip - 52.09) < .05 and low > 1.4:
+                break
+            f.Select2(False, 0)
+            d.Extension.DeleteSelection2(0)
+            f = None
+        if f is not None:
+            break
     assert f is not None, "variable round refused"
-    f = cast(f, "IFeature")
     f.Name = "Fillet_Butt"
     dd = f.GetFirstDisplayDimension()
     for _ in range(3):

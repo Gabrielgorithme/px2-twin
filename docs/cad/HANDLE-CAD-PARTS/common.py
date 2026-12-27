@@ -1,7 +1,7 @@
 """HANDLE-CAD-PARTS: what every part script here shares. Runs inside SolidWorks (sw_run_script), executed at the top of each script.
 OUTDIR: where the part is written (rehearsal folder by default; state["handle_out"] = the Components folder for the real run). Never overwrites a file."""
 OUTDIR = state.get("handle_out") or r"C:/PX2work/sw_jobs/HANDLE-CAD-PARTS"
-STLDIR = r"C:/PX2work/wt2/w1/scratch/cad"
+STLDIR = r"C:/PX2work/wt2/w3/scratch/cad"
 T0 = time.time()
 SMDB = "SOLIDWORKS Materials"
 
@@ -68,7 +68,7 @@ def docs_open():
 
 
 def finish(name, material, note, description):
-    """material, note, checks, save, fine STL for the comparison"""
+    """material, note, checks, save; fine STL for the comparison, except for the lofted parts (state["loft"]): those go through step_out.py and step_stl.py"""
     pd = cast(d, "IPartDoc")
     if material:
         pd.SetMaterialPropertyName2("", *material)
@@ -86,7 +86,8 @@ def finish(name, material, note, description):
         path = path.replace(".SLDPRT", time.strftime("_%H%M%S.SLDPRT"))
     e = d.SaveAs3(path.replace("/", "\\"), 0, 0)
     assert e == 0 and os.path.exists(path), e
-    stl(name)
+    if not state.get("loft"):
+        stl(name)
     print("saved", path)
     closeup()
     return path
@@ -109,6 +110,7 @@ def two_configs(names, dims):
 
 
 def stl(name):
+    """not for the parts that share the lofted grip: SolidWorks' STL translator (sldstlu.dll) crashed twice on HandleBoneRight, 12-27"""
     keep = [(C.swSTLDeviation, swApp.GetUserPreferenceDoubleValue(C.swSTLDeviation)), (C.swSTLAngleTolerance, swApp.GetUserPreferenceDoubleValue(C.swSTLAngleTolerance))]
     ints = [(k, swApp.GetUserPreferenceIntegerValue(k)) for k in (C.swSTLQuality, C.swExportStlUnits)]
     tog = [(k, swApp.GetUserPreferenceToggle(k)) for k in (C.swSTLDontTranslateToPositive, C.swSTLBinaryFormat, C.swSTLShowInfoOnSave)]

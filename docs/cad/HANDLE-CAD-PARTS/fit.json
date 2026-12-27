@@ -1,30 +1,62 @@
 {
- "HandleKey": {
-  "overlap_mm3": 0.03,
-  "gap_mm": 0.0
+ "right bone, HandleKey": {
+  "overlap_mm3": 0.0,
+  "gap_mm": 0.045
  },
- "HandleKey pulled 2.7": {
-  "overlap_mm3": 0.03,
-  "gap_mm": 0.0
+ "right bone, HandleKey pulled 2.7": {
+  "overlap_mm3": 0.0,
+  "gap_mm": 0.045
  },
- "HandleKey pulled 5.4": {
-  "overlap_mm3": 0.03,
-  "gap_mm": 0.0
+ "right bone, HandleKey pulled 5.4": {
+  "overlap_mm3": 0.0,
+  "gap_mm": 0.045
  },
- "HandleWoodMiddle": {
+ "right bone, HandleWoodMiddle": {
   "overlap_mm3": 0.0,
   "gap_mm": 0.05
  },
- "HandleLinkShort": {
+ "right bone, HandleLinkShort": {
   "overlap_mm3": 0.0,
   "gap_mm": 0.2
  },
- "HandleLinkLong right": {
+ "right bone, HandleLinkLong right": {
   "overlap_mm3": 0.0,
   "gap_mm": 0.2
  },
- "HandleBowPiece": {
+ "right bone, HandleBowPiece": {
   "overlap_mm3": 0.0,
   "gap_mm": 0.2
+ },
+ "left bone, HandleKey": {
+  "overlap_mm3": 0.0,
+  "gap_mm": 0.045
+ },
+ "left bone, HandleKey pulled 2.7": {
+  "overlap_mm3": 0.0,
+  "gap_mm": 0.045
+ },
+ "left bone, HandleKey pulled 5.4": {
+  "overlap_mm3": 0.0,
+  "gap_mm": 0.045
+ },
+ "left bone, HandleWoodMiddle": {
+  "overlap_mm3": 0.0,
+  "gap_mm": 0.05
+ },
+ "left bone, HandleLinkShort": {
+  "overlap_mm3": 0.0,
+  "gap_mm": 0.2
+ },
+ "left bone, HandleLinkLong left": {
+  "overlap_mm3": 0.0,
+  "gap_mm": 0.2
+ },
+ "left bone, HandleBowPiece": {
+  "overlap_mm3": 0.0,
+  "gap_mm": 0.2
+ },
+ "left bone, HandleLever": {
+  "overlap_mm3": 0.0,
+  "gap_mm": 0.3
  }
 }

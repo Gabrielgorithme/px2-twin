@@ -1,6 +1,6 @@
 """HandleLinkLong: arm between pin B (handle, origin) and pin B0 (bow), with the two notches the key's wedge drops into. One file, used on both sides:
 the outline is the same, only the rounded edges change sides (configurations Left and Right). Part x = the key's line, y = 0 the link's middle layer."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-CAD-PARTS/common.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-CAD-PARTS/common.py").read())
 d = new_part()
 SIDE = plane_facing(d, "y")
 f = math.radians(-112.75)

@@ -1,6 +1,6 @@
 """HandleLayout: the numbers every handle part shares, in one sketch-only part. Origin and axes = frame B of the bow (x to the front, z up, y left), handle down.
 The parts carry the same named values and do not refer to this file: a change here is typed into the parts named in the note (no in-context chain)."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-CAD-PARTS/common.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-CAD-PARTS/common.py").read())
 d = new_part()
 SIDE = plane_facing(d, "y")
 k, l = math.radians(-12), math.radians(-108)

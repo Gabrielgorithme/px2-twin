@@ -1,5 +1,5 @@
 """HandleWoodMiddle: the walnut between the two bones. Part origin = top of the grip line (HandleLayout: Grip_X, HandHeight_Z), z up along the grip line, x square to it to the front, y = 0 the bow's mid-plane."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-CAD-PARTS/common.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-CAD-PARTS/common.py").read())
 d = new_part()
 SIDE = plane_facing(d, "y")
 c6, s6 = math.cos(math.radians(6)), math.sin(math.radians(6))

@@ -1,5 +1,5 @@
 """HandleBowPiece: carries pins A0 and B0 behind the bow. x = 0 is the face on the bow, x grows to the rear; z = 0 the row of the three M6, z up along the face; y = 0 the bow's mid-plane."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-CAD-PARTS/common.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-CAD-PARTS/common.py").read())
 d = new_part()
 SIDE, FACE = plane_facing(d, "y"), plane_facing(d, "x")
 Ax, Az, Bx, Bz = 19.6, -18.06, 33.69, -15.57

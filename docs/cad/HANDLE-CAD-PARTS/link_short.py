@@ -1,5 +1,5 @@
 """HandleLinkShort: flat bar between pin A0 (bow, origin) and pin A (handle, along +x). Part y = 0 is the bow's mid-plane."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-CAD-PARTS/common.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-CAD-PARTS/common.py").read())
 d = new_part()
 SIDE = plane_facing(d, "y")
 with quiet():

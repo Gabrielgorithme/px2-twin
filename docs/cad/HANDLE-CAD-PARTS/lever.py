@@ -1,5 +1,5 @@
 """HandleLever: the thumb lever. Part origin = the lever's pin, on the face against the bone (y = 0); y grows towards the thumb, x runs along the pad."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-CAD-PARTS/common.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-CAD-PARTS/common.py").read())
 d = new_part()
 SIDE, ACROSS = plane_facing(d, "y"), plane_facing(d, "x")
 T, LIP, FLOOR = 3.0, 5.8, 1.4                                      # arm, top of the lip, floor of the gutter

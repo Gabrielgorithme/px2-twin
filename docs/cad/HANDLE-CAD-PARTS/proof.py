@@ -6,6 +6,7 @@ TESTS = {
     "HandleLinkLong": [("Pins_L@Sketch_Link", 33, "+"), ("DownWedge_A@Sketch_Link", 5), ("Outer_R@Fillet_EdgeOuter", 1.5, "+")],
     "HandleKey": [("Crown_X@Plane_Crown", 24.2), ("NoseStock_Z@Sketch_Rod", 13.4), ("Foot_R@Fillet_FirstBarFoot", 0.9, "+"), ("Slot_X@Sketch_CrankSlot", 44)],
     "HandleBoneRight": [("Slot2_L@Sketch_KeySlots", 18, "-"), ("PlateEdge_D@Sketch_PlatePocket", 2.4), ("Deep_T@Cut_BackDeep", 3.2, "-"), ("Screw_D@Sketch_Screws", 5, "-"), ("Plate_T@Boss_Neck", 5.2, "+")],
+    "HandleBoneLeft": [("Corner_X@Sketch_LeverPocket", 32.2), ("PlateEdge_D@Sketch_PlatePocket", 2.4), ("Seat_D@Sketch_HeadSeats", 9.3, "-"), ("End_R@Sketch_CrankWindow", 2.5, "-"), ("Slot2_L@Sketch_KeySlots", 18, "-")],
     "HandleLever": [("Pad_H@Sketch_Arm", 11, "+"), ("Crank_L@Sketch_Arm", 8.6), ("Ball_R", 4.8)],
 }
 import glob
@@ -21,6 +22,12 @@ for n in state.get("proof") or TESTS:
         a = patch_audit(x)
         out["patch"] = a
         print(n, patch_audit_table(a))
+        q = sketch_quality(x)
+        open("C:/PX2work/wt2/w3/scratch/cad/quality_%s.md" % n, "w", encoding="utf-8").write(sketch_quality_table(q))
+        if state.get("wood"):
+            json.dump(out, open("C:/PX2work/wt2/w3/scratch/cad/proof_%s.json" % n, "w"), indent=1, default=str)
+            print(out.get("edit", {}).get("rows"))
+            continue
         m = flat_mill_check(x, "all")
         out["mill"] = {"best": m["best_axis"], "fails": m["fails_per_axis"], "items": m["per_axis"][m["best_axis"]]["items"]}
         print(n, "mill best", m["best_axis"], m["fails_per_axis"], sorted({(i["level"], i["feature"], i["radius_mm"]) for i in out["mill"]["items"] if i["level"] != "INFO"}))
@@ -28,4 +35,4 @@ for n in state.get("proof") or TESTS:
             print(r)
     finally:
         close_doc(x)
-    json.dump(out, open("C:/PX2work/wt2/w1/scratch/cad/proof_%s.json" % n, "w"), indent=1, default=str)
+    json.dump(out, open("C:/PX2work/wt2/w3/scratch/cad/proof_%s.json" % n, "w"), indent=1, default=str)
