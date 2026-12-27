@@ -104,6 +104,7 @@ A 5 mm hex key reaches all M6 with the handle on, down, half-way and folded: 250
 
 ## 6. For the drawing
 - All sizes with names: `KEY` and `BOW` at the top of `easy.py`. Edit the sketches, don't stack cuts. The outer M6 heads stand on the plate, 2 mm farther out; M6x20 stay.
+- **Pin holes 8.02 to 8.03, not H7:** the pins turn in the bow piece. Milled round in steps of 0.01 with the real dowel as gauge (as HANDLE-MILL-REST).
 - One clamping: pins A0, B0 and the seat. Dimension the seat from pin A0, not from the bow face.
 - **Seen from outside:** the plate is 3 mm narrower each side and the nose reaches 3.4 mm lower than today between the bones. Under the bow, behind the links: at arm's length the handle should look the same (judgement).
-- Tools: nothing he must buy. Worth having: an 8 mm H7 reamer for the pin holes; a slim-neck 4 mm (short flutes, 31 of neck) makes the slot quicker.
+- Tools: nothing he must buy. Worth having: a slim-neck 4 mm (short flutes, 31 of neck) makes the slot quicker.
