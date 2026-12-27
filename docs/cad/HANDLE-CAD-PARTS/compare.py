@@ -30,6 +30,8 @@ KEY = np.array([math.cos(K), 0, math.sin(K)])
 ZK = np.array([-KEY[2], 0, KEY[0]])
 PV = B + 47.0 * KEY + 7.9 * ZK                                       # the lever's pin
 PAD = np.array([math.cos(np.radians(-14)), 0, math.sin(np.radians(-14))])
+FN, FS = np.array([-0.92051531, 0, 0.3907065]), np.array([0.3907065, 0, 0.92051531])      # out of the bow's rear face, up along it (docs/handles/fold/mechanisms.py)
+M6 = np.array([-306.83900054, 0, LIFT]) - 5.790235 * FS               # on the bow's rear face, at the row of the three M6
 Y = lambda v: np.array([0, v, 0.0])
 # part: (cad stl, solved stl, place)
 PARTS = {
@@ -37,7 +39,8 @@ PARTS = {
     "HandleLinkLong left": ("HandleLinkLong_Left", "long link left", frame(B + Y(11.9), KEY)),
     "HandleLinkLong right": ("HandleLinkLong_Right", "long link right", frame(B - Y(11.9), KEY)),
     "HandleKey": ("HandleKey", "key", frame(B, KEY)),
-    "HandleLever": ("HandleLever", "lever", frame(PV + Y(9.5), PAD)),
+    "HandleLever": ("HandleLever", "lever_sharp", frame(PV + Y(9.5), PAD)),
+    "HandleBowPiece": ("HandleBowPiece", "bow piece", frame(M6, FN, (0, -1, 0))),
 }
 
 
@@ -46,7 +49,7 @@ def sample(m, n=60000):
     return np.vstack([p, m.vertices]), None
 
 
-def compare(name, show=6):
+def compare(name, show=9):
     c, r, T = PARTS[name]
     c, r = (trimesh.load(p) for p in (CAD / f"{c}.stl", REF / f"{r}.stl"))
     c.merge_vertices(), r.merge_vertices()
