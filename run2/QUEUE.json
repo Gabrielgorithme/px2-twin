@@ -3597,6 +3597,24 @@
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
+  },
+  {
+   "id": "BODY-PINS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "The body's cross pins can't walk out, wear parts can be changed",
+   "spec": "run2/specs/BODY-PINS.md",
+   "acceptance": [
+    "Every cross pin has a keeper by shape or stock part, the sear stop block can be changed, the bench sheet has the full build order, one picture old against new per change. No CAD change."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
   }
  ]
 }

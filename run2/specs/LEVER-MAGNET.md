@@ -41,3 +41,7 @@ SolidWorks was reserved 70 % of its time by tasks that were calculating. So this
 ## With the other changes (12-27, `C:/PX2work/scratch/ahead/TOGETHER/AHEAD.md`)
 - **The dry fire governs the middle plates** (u 0.84 to 0.85, worst of 30 over yield): it is a load case of step 2, first in line.
 - PlateArm is also LEVER-RING's: agree on one shape if the hand bar's screw moves.
+
+## Bench walk of the body (12-27, `C:/PX2work/scratch/ahead/BENCH-BODY/AHEAD.md`; check it)
+- The strip goes in before the inner plates close, never after: say so in the assembly notes.
+- The hand bar's hole stays blind with about 0.8 mm: an uncut screw would push through 0.36 mm and pop the magnet out.
