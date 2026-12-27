@@ -8087,16 +8087,17 @@
     },
     {
      "cad": "Assemblies/PX2.SLDASM",
-     "sha256": "fbc61d35db29b6f549d6358e0f2dbc267a2fbd52bbc46ce084a1d0f614f21cba",
-     "mtime": "2026-12-25 15:36",
+     "sha256": "cfdfa246a895334263080d44ab6773174a584b40f950eae4724caa90e4bfa9d0",
+     "mtime": "2026-12-27 19:20",
      "why": "read by build_latch_export.py; positions",
-     "basis": "re-stamped by CLOSER-IN-SIM after DRYFIRE-PARTS-CAD's save: the other 22 source files are byte-identical and the 17 latch parts of the export moved at most 7.6e-05 mm (docs/cad/CLOSER-IN-SIM/latch_places.json)"
+     "basis": "re-stamped by CAD-RESYNC-MOUNT: every part file of the export is byte-identical and its latch parts moved at most 7.6e-05 mm between the reads of 12-25 and 12-27 (docs/cad/CAD-RESYNC-MOUNT/latch_places.json)"
     },
     {
      "cad": "Assemblies/A. Slider.SLDASM",
-     "sha256": "29f59964b909e3fb55a07ca49b9e961e09ada54a184bccd6a2de827a410c5fa7",
-     "mtime": "2026-12-23 03:58",
-     "why": "read by build_latch_export.py; positions"
+     "sha256": "965d1271d773c9b9c523a4a4f768563d702843c6febc62a549a0f193422e4aa5",
+     "mtime": "2026-12-27 04:40",
+     "why": "read by build_latch_export.py; positions",
+     "basis": "re-stamped by CAD-RESYNC-MOUNT: every part file of the export is byte-identical and its latch parts moved at most 7.6e-05 mm between the reads of 12-25 and 12-27 (docs/cad/CAD-RESYNC-MOUNT/latch_places.json)"
     },
     {
      "cad": "Assemblies/A. Arm.SLDASM",

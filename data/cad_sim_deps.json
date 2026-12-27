@@ -72,6 +72,27 @@
     "todo": "re-run AS-SIZE-FE's M6 hand check with the new screw"
    }
   },
+  "M8x12 Shoulder": {
+   "group": "handle: cable knob screw, its nut and washer (shoulder screw 10 x 12, M8, 12.9; replaces the M6x20 countersunk, DRYFIRE-PARTS-CAD 12-25)",
+   "also": [
+    "M8 Nut",
+    "M8 Washer"
+   ],
+   "used_by": [
+    "MOUNT-TAKEUP's contact solve of the cable mount (docs/dryfire/parts/takeup.json: screw core, knob bore)",
+    "KNOB-EDGE and HOLDER-PINHOLE washer solves (docs/dryfire/parts/knob_edge.json, washer.json)",
+    "effort rows (px2_twin/effort/rows.json): knob screw"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "cylinders",
+    "position"
+   ],
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run MOUNT-TAKEUP's contact solve (docs/dryfire/parts/takeup.py hole_small, hole_big) with the new screw"
+   }
+  },
   "LeftCam": {
    "group": "cam (left; MirrorLeftCam is its mirror)",
    "also": [
