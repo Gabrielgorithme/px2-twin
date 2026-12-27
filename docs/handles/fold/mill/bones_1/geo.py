@@ -6,8 +6,9 @@ from pathlib import Path
 import manifold3d as mf
 import numpy as np
 import shapely
+import shapely.affinity
 import trimesh
-from shapely.geometry import Polygon
+from shapely.geometry import Point, Polygon
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -18,8 +19,15 @@ SKIM, PLATE = 0.4, 20.0                                            # taken off t
 RAW = IN + PLATE - SKIM                                            # |y| of the plate's other face, never faced as a whole
 SIZE = (240.0, 120.0)                                              # plate
 EDGE_A, EDGE_D = 24.8, 2.2                                         # PlateEdge_A (from the vertical 114.8) and PlateEdge_D of bone.py: lower edge of the side plates
-NEW_REAR_X = 4.0                                                   # rear end of the room opened to the inside, x of the part; its front end runs into Cut_PlateCorner at 19
-LIP_Y = 11.0                                                       # it stops where Cut_PlatePocket stops, so the lip outside keeps its thickness (the solves took 13: more metal gone)
+REAR_X, CORNER_R, CORNER_Z = 5.8, 1.5, 6.9                          # a new small sketch on the inside face: opens the side plates' room under the top lip to the inside, runs into Cut_PlateCorner at x 19
+ROOM_Y = 11.0                                                      # its depth, the room's own outer face; Cut_PlateCorner goes to 13, which would thin the neck of the stub behind the lever pocket (left)
+SCREWS = ((19, -30), (18, -56), (18, -90))                         # clamp screws M5x20, low head
+SEAT_Y, TAP_Y, SCREW_D = 10.2, 12.0, 5.3                            # floor of the head seats (9.2 in the CAD), bottom of the tap holes (11.2), screw holes left (5.0): 5.6 of the 6.6 past the spacer stay in the thread and the end is 2.2 off the bottom
+HOLLOW_Y = 9.2                                                     # floor of the hollows (10.0 in the CAD); the upper one goes
+SLOT1_R = 2.7                                                      # rear upper corner of the first bar's slot (2.0 in the CAD): thicker wall to the side plates' room, the key as drawn still clears
+STUB_R = 1.0                                                       # new round where the stub behind the lever pocket stands on the plate face
+PB, KEY_A = (-36.73, -15.83), 6.0                                  # pin B, the key's line
+FIELD_Y = 6.2                                                      # floor of the walnut fields' deeper middles in the CAD: they go, the fields are flat at FACE
 
 
 def solid(name):
@@ -37,20 +45,78 @@ def edge_z(x):
     return EDGE_D / np.cos(np.radians(EDGE_A)) + x * np.tan(np.radians(EDGE_A))
 
 
-def lip_cut(rear=NEW_REAR_X, r=1.5):
-    """side view of the room opened to the inside: from `rear` to Cut_PlateCorner, down to the side plates' edge, rear corner R1.5"""
-    p = Polygon([(rear, edge_z(rear)), (21.0, edge_z(21.0)), (21.0, 32.0), (rear, 32.0)])
-    p = p.buffer(-r, 32).buffer(r, 32).union(Polygon([(rear + 4, edge_z(rear + 4)), (21, edge_z(21)), (21, 32), (rear + 4, 32)]))
-    return p
+def lip_cut(rear=REAR_X, r=CORNER_R, zc=CORNER_Z):
+    """side view of the room opened to the inside: from the rear wall to Cut_PlateCorner, down to the side plates' edge"""
+    c = Point(rear + r, zc)
+    p = Polygon([(rear, zc), (rear + r, zc), (rear + r, edge_z(rear + r)), (21.0, edge_z(21.0)), (21.0, 32.0), (rear, 32.0)]).union(c.buffer(r, 64))
+    return p.buffer(1.3, 32).buffer(-1.3, 32)                      # Lip_R 1.3 where the dip runs out into the edge
 
 
 def prism(p, y0, y1):
     return mf.CrossSection([np.array(shapely.geometry.polygon.orient(p).exterior.coords)[:-1]]).extrude(y1 - y0).translate([0, 0, y0])
 
 
+def deeper(side):
+    """side view of the two deeper middles, read from the walnut that fills them"""
+    return [Polygon(p) for p in solid("HandleWood" + side.capitalize()).slice(7.7).to_polygons() if Polygon(p).area > 50]
+
+
+def disc(p, d, y0, y1):
+    return prism(Point(p).buffer(d / 2, 64), y0, y1)
+
+
+def hollows(M):
+    """side views of the three hollows, top to bottom"""
+    r = [Polygon(p) for p in M.slice(9.6).to_polygons()]
+    r = [p for p in r if 60 < p.area < 700 and any(p.contains(Point(q)) for q in ((18.5, -43), (18, -73), (22, -107)))]
+    return sorted(r, key=lambda p: -p.centroid.y)
+
+
+def slot_corner(r=SLOT1_R):
+    """what a larger radius leaves standing in the slot's rear upper corner"""
+    u, v = 8.7, 3.55
+    p = shapely.box(u - .3, v - r, u + r, v + .3).difference(Point(u + r, v - r).buffer(r, 64)).difference(shapely.box(u + r - .01, v - 9, u + 9, v + 9))
+    c, q = np.cos(np.radians(KEY_A)), np.sin(np.radians(KEY_A))
+    return shapely.affinity.affine_transform(p, [c, -q, q, c, *PB])
+
+
+def stub_root(M, r=STUB_R, n=10):
+    """round at the foot of the stub behind the lever pocket (left)"""
+    q = max((Polygon(p) for p in M.slice(9.8).to_polygons() if Polygon(p).intersects(shapely.box(7, 5, 12, 8)) and Polygon(p).area < 400), key=lambda p: p.area)
+    below = Polygon([(7.6, -5), (30, -5), (30, edge_z(30)), (7.6, edge_z(7.6))])      # on the lever's side only: walnut behind it, the side plates' room above
+    out = mf.Manifold()
+    for i in range(n):
+        h = r * i / n
+        out = out + prism(q.buffer(r - np.sqrt(r * r - (r - h) ** 2) + 1e-3, 16).intersection(below), FACE + h - .02, FACE + r * (i + 1) / n)
+    return out
+
+
 def bone(side, new=True):
     M = solid("HandleBone" + side.capitalize())
-    return M - prism(lip_cut(), 0.0, LIP_Y) if new else M
+    if not new:
+        return M
+    H = hollows(M)
+    assert len(H) == 3, [p.area for p in H]
+    M = M + prism(H[0].buffer(.1), IN, 10.1)
+    for p in H[1:]:
+        M = M + prism(p.buffer(.1), HOLLOW_Y, 10.1)
+    for p in deeper(side):
+        M = M + prism(p.buffer(0.3), FIELD_Y - 0.2, FACE)
+    M = M + prism(slot_corner(), IN, FACE)
+    if side == "left":
+        M = M + stub_root(M)
+        for p in SCREWS:
+            M = (M + disc(p, 9.2, FACE - .1, SEAT_Y)) - disc(p, SCREW_D, 0, SEAT_Y + 1)
+    else:
+        for p in SCREWS:
+            M = M - disc(p, 4.2, IN - 1, TAP_Y)
+    return M - prism(lip_cut(), 0.0, ROOM_Y)
+
+
+def wood(side, new=True):
+    """the two walnut pieces of a side, their underside flat at the plate face"""
+    M = solid("HandleWood" + side.capitalize())
+    return M.trim_by_plane([0, 0, 1], FACE) if new else M
 
 
 def heights(M, x0, y0, nx, ny, g=G):

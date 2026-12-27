@@ -22,179 +22,20 @@
     },
     "flat 3": {
      "length_out_of_the_nut_mm": 8.8,
-     "the_same_above_the_plate_face_mm": 8.8
+     "the_same_above_the_plate_face_mm": 8.8,
+     "thin_part_below_a_4_mm_shank_mm": 8.8
     },
     "ball 2": {
      "length_out_of_the_nut_mm": 8.8,
-     "the_same_above_the_plate_face_mm": 8.8
+     "the_same_above_the_plate_face_mm": 8.8,
+     "thin_part_below_a_4_mm_shank_mm": 8.8
     }
    },
    "not_reached_mm2": 0.0,
    "not_reached": []
   },
   "2a, without the 3 mm cutter": {
-   "not_reached_mm2": 5.0,
-   "not_reached": [
-    {
-     "bone": "left",
-     "x": 35.1,
-     "z": -102.3,
-     "mm2": 1.03,
-     "left_mm": 0.52
-    },
-    {
-     "bone": "right",
-     "x": 35.2,
-     "z": -102.4,
-     "mm2": 1.0,
-     "left_mm": 0.53
-    },
-    {
-     "bone": "left",
-     "x": -29.5,
-     "z": -10.6,
-     "mm2": 1.0,
-     "left_mm": 0.52
-    },
-    {
-     "bone": "right",
-     "x": -29.6,
-     "z": -10.6,
-     "mm2": 0.97,
-     "left_mm": 0.52
-    },
-    {
-     "bone": "left",
-     "x": 12.9,
-     "z": 8.9,
-     "mm2": 0.47,
-     "left_mm": 2.19
-    },
-    {
-     "bone": "left",
-     "x": 6.5,
-     "z": 6.1,
-     "mm2": 0.25,
-     "left_mm": 1.95
-    },
-    {
-     "bone": "right",
-     "x": 6.5,
-     "z": 6.2,
-     "mm2": 0.23,
-     "left_mm": 2.04
-    }
-   ]
-  },
-  "2a, outside up, metal": {
-   "cutters": {
-    "flat 4": {
-     "length_out_of_the_nut_mm": 19.6,
-     "the_same_above_the_plate_face_mm": 14.6
-    },
-    "ball 4": {
-     "length_out_of_the_nut_mm": 18.4,
-     "the_same_above_the_plate_face_mm": 14.6
-    },
-    "ball 2": {
-     "length_out_of_the_nut_mm": 18.2,
-     "the_same_above_the_plate_face_mm": 14.6
-    },
-    "flat 3": {
-     "length_out_of_the_nut_mm": 17.6,
-     "the_same_above_the_plate_face_mm": 14.6
-    }
-   },
-   "not_reached_mm2": 0.66,
-   "not_reached": [
-    {
-     "bone": "left",
-     "x": 12.9,
-     "z": 8.9,
-     "mm2": 0.39,
-     "left_mm": 2.19
-    }
-   ]
-  },
-  "2b, walnut glued in": {
-   "cutters": {
-    "flat 4": {
-     "length_out_of_the_nut_mm": 19.6,
-     "the_same_above_the_plate_face_mm": 14.6
-    },
-    "ball 4": {
-     "length_out_of_the_nut_mm": 18.4,
-     "the_same_above_the_plate_face_mm": 14.6
-    },
-    "ball 2": {
-     "length_out_of_the_nut_mm": 18.2,
-     "the_same_above_the_plate_face_mm": 14.6
-    }
-   },
-   "not_reached_mm2": 2.56,
-   "not_reached": [
-    {
-     "bone": "left",
-     "x": -29.5,
-     "z": -10.6,
-     "mm2": 1.0,
-     "left_mm": 0.52
-    },
-    {
-     "bone": "right",
-     "x": -29.6,
-     "z": -10.6,
-     "mm2": 0.97,
-     "left_mm": 0.52
-    },
-    {
-     "bone": "right",
-     "x": 9.6,
-     "z": -29.0,
-     "mm2": 0.19,
-     "left_mm": 0.41
-    },
-    {
-     "bone": "right",
-     "x": 9.5,
-     "z": -26.9,
-     "mm2": 0.17,
-     "left_mm": 0.5
-    }
-   ]
-  }
- },
- "new": {
-  "plate_mm": [
-   240.0,
-   120.0,
-   20.0
-  ],
-  "bones_apart_mm": 6.04,
-  "covered_from_both_sides_mm3": {
-   "right": [],
-   "left": []
-  },
-  "1, inside faces up": {
-   "cutters": {
-    "flat 4": {
-     "length_out_of_the_nut_mm": 8.8,
-     "the_same_above_the_plate_face_mm": 8.8
-    },
-    "flat 3": {
-     "length_out_of_the_nut_mm": 8.8,
-     "the_same_above_the_plate_face_mm": 8.8
-    },
-    "ball 2": {
-     "length_out_of_the_nut_mm": 9.5,
-     "the_same_above_the_plate_face_mm": 9.5
-    }
-   },
-   "not_reached_mm2": 0.0,
-   "not_reached": []
-  },
-  "2a, without the 3 mm cutter": {
-   "not_reached_mm2": 1.88,
+   "not_reached_mm2": 2.2,
    "not_reached": [
     {
      "bone": "right",
@@ -218,6 +59,13 @@
      "left_mm": 0.43
     },
     {
+     "bone": "left",
+     "x": 12.9,
+     "z": 8.9,
+     "mm2": 0.2,
+     "left_mm": 2.2
+    },
+    {
      "bone": "right",
      "x": 35.9,
      "z": -102.2,
@@ -238,11 +86,124 @@
     },
     "ball 2": {
      "length_out_of_the_nut_mm": 18.6,
-     "the_same_above_the_plate_face_mm": 14.6
+     "the_same_above_the_plate_face_mm": 14.6,
+     "thin_part_below_a_4_mm_shank_mm": 15.1
     },
     "flat 3": {
      "length_out_of_the_nut_mm": 19.0,
+     "the_same_above_the_plate_face_mm": 14.6,
+     "thin_part_below_a_4_mm_shank_mm": 15.0
+    }
+   },
+   "not_reached_mm2": 0.2,
+   "not_reached": [
+    {
+     "bone": "left",
+     "x": 12.9,
+     "z": 8.9,
+     "mm2": 0.2,
+     "left_mm": 2.2
+    }
+   ]
+  },
+  "2b, walnut glued in": {
+   "cutters": {
+    "flat 4": {
+     "length_out_of_the_nut_mm": 14.6,
      "the_same_above_the_plate_face_mm": 14.6
+    },
+    "ball 4": {
+     "length_out_of_the_nut_mm": 14.0,
+     "the_same_above_the_plate_face_mm": 14.0
+    },
+    "ball 2": {
+     "length_out_of_the_nut_mm": 13.5,
+     "the_same_above_the_plate_face_mm": 13.5,
+     "thin_part_below_a_4_mm_shank_mm": 2.4
+    }
+   },
+   "not_reached_mm2": 0.32,
+   "not_reached": []
+  }
+ },
+ "new": {
+  "plate_mm": [
+   240.0,
+   120.0,
+   20.0
+  ],
+  "bones_apart_mm": 6.04,
+  "covered_from_both_sides_mm3": {
+   "right": [],
+   "left": [
+    0.6
+   ]
+  },
+  "1, inside faces up": {
+   "cutters": {
+    "flat 4": {
+     "length_out_of_the_nut_mm": 8.8,
+     "the_same_above_the_plate_face_mm": 8.8
+    },
+    "flat 3": {
+     "length_out_of_the_nut_mm": 8.8,
+     "the_same_above_the_plate_face_mm": 8.8,
+     "thin_part_below_a_4_mm_shank_mm": 8.8
+    },
+    "ball 2": {
+     "length_out_of_the_nut_mm": 8.8,
+     "the_same_above_the_plate_face_mm": 8.8,
+     "thin_part_below_a_4_mm_shank_mm": 8.8
+    }
+   },
+   "not_reached_mm2": 0.16,
+   "not_reached": []
+  },
+  "2a, without the 3 mm cutter": {
+   "not_reached_mm2": 0.96,
+   "not_reached": [
+    {
+     "bone": "right",
+     "x": -29.8,
+     "z": -10.5,
+     "mm2": 0.44,
+     "left_mm": 0.47
+    },
+    {
+     "bone": "left",
+     "x": -30.1,
+     "z": -10.3,
+     "mm2": 0.24,
+     "left_mm": 0.43
+    },
+    {
+     "bone": "left",
+     "x": -29.1,
+     "z": -11.0,
+     "mm2": 0.16,
+     "left_mm": 0.43
+    }
+   ]
+  },
+  "2a, outside up, metal": {
+   "cutters": {
+    "flat 4": {
+     "length_out_of_the_nut_mm": 19.6,
+     "the_same_above_the_plate_face_mm": 14.6
+    },
+    "ball 4": {
+     "length_out_of_the_nut_mm": 18.3,
+     "the_same_above_the_plate_face_mm": 14.6
+    },
+    "ball 2": {
+     "length_out_of_the_nut_mm": 18.6,
+     "the_same_above_the_plate_face_mm": 14.6,
+     "thin_part_below_a_4_mm_shank_mm": 14.7
+    },
+    "flat 3": {
+     "length_out_of_the_nut_mm": 19.0,
+     "the_same_above_the_plate_face_mm": 14.6,
+     "thin_part_below_a_4_mm_shank_mm": 14.7
     }
    },
    "not_reached_mm2": 0.0,
@@ -260,15 +221,16 @@
     },
     "ball 2": {
      "length_out_of_the_nut_mm": 13.5,
-     "the_same_above_the_plate_face_mm": 13.5
+     "the_same_above_the_plate_face_mm": 13.5,
+     "thin_part_below_a_4_mm_shank_mm": 2.4
     }
    },
    "not_reached_mm2": 0.32,
    "not_reached": []
   },
   "tape_under_each_bone_cm2": {
-   "right": 52.9,
-   "left": 52.3
+   "right": 54.1,
+   "left": 53.4
   }
  }
 }

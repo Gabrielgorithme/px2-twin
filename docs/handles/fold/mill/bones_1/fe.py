@@ -1,5 +1,6 @@
-"""HANDLE-MILL-BONES-1: HANDLE-GRIP's own solves again on the bones with the room of the side plates opened to the inside from x 19 back to 4.0 -> fe.json
-Only the bones' solids change: grip_a's (up.py) with geo.lip_cut taken off up to |y| 13, 2 mm more than the plan asks for. Cases, contacts, supports, meshes: grip_a/fe.py, untouched.
+"""HANDLE-MILL-BONES-1: HANDLE-GRIP's own solves again on the changed bones -> fe.json
+Only the bones' solids change: grip_a's (up.py) with the walnut fields flat (their deeper middles filled) and the side plates' room opened to the inside (geo.lip_cut). Left out, because they only add metal here: slot corner R2.7, stub root R1, higher head seats, shallower hollows. Cases, contacts, supports, meshes: grip_a/fe.py, untouched.
+fe_first_shape.json: the same with the rear wall at x 4.0 and up to |y| 13, replaced (it raised the round of the plates' pocket from 245 to 278 MPa).
 python fe.py make            the two solids -> scratch/mb1/work/solids
 python fe.py CASE ... [--fine] [--mesh]"""
 import json
@@ -23,8 +24,7 @@ def make():
     (WORK / "solids").mkdir(parents=True, exist_ok=True)
     for f in SRC.glob("*.brep"):
         shutil.copy(f, WORK / "solids" / f.name)
-    p = np.array(K.lip_cut().simplify(0.004).exterior.coords)[:-1]
-    q = O + p[:, :1] * AX + p[:, 1:] * AZ
+    fr = lambda p, e=0.004: O + (c := np.array(p.simplify(e).exterior.coords)[:-1])[:, :1] * AX + c[:, 1:] * AZ
     for n in ("left", "right"):
         gmsh.initialize(["gmsh", "-nopopup"])
         try:
@@ -32,10 +32,15 @@ def make():
             occ = gmsh.model.occ
             b = [e for e in occ.importShapes(str(SRC / f"up_bone_{n}.brep")) if e[0] == 3]
             v0 = occ.getMass(*b[0])
-            t = [occ.addPoint(x, 1.0, z) for x, z in q]
-            f = occ.addPlaneSurface([occ.addCurveLoop([occ.addLine(t[i], t[(i + 1) % len(t)]) for i in range(len(t))])])
-            tool = [e for e in occ.extrude([(2, f)], 0, 12.0, 0) if e[0] == 3]
-            r, _ = occ.cut(b, tool)
+
+            def plate(p, y0, y1, e=0.004):
+                q = fr(p, e)
+                t = [occ.addPoint(x, y0, z) for x, z in q]
+                f = occ.addPlaneSurface([occ.addCurveLoop([occ.addLine(t[i], t[(i + 1) % len(t)]) for i in range(len(t))])])
+                return [e for e in occ.extrude([(2, f)], 0, y1 - y0, 0) if e[0] == 3]
+            b, _ = occ.fuse(b, sum((plate(p.buffer(0.3), K.FIELD_Y - 0.2, K.FACE, 0.05) for p in K.deeper(n)), []))
+            print(n, "fields filled", np.round([occ.getMass(*e) for e in b], 1))
+            r, _ = occ.cut(b, plate(K.lip_cut(), 1.0, K.ROOM_Y))
             occ.synchronize()
             v = [occ.getMass(*e) for e in r]
             k = r[int(np.argmax(v))]

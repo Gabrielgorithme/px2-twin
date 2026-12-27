@@ -41,17 +41,17 @@ def main():
     wood = both & (m["H3"] > m["H2"] + 0.3)
     T = ("1  Insides up", "2  Turned over on two pins: outsides, bare metal", "3  Walnut glued in, nothing taken off the machine", "4  Metal and walnut finished together, then cut free")
     S = ("Flat inside, holes, key slots, hollows, half the groove round\neach part. Walnut blanks cut on the same bed.", "Fields for the walnut, lever pocket, neck.\nThe opened pin holes are probed first: they show how well it turned over.",
-         "Weights on the blanks, glue dries overnight.\nThe zero stays where it is.", "One ball cutter runs over both, so there is no step to feel.\nKnurl, then the thin skin round the neck is cut last.")
+         "Weights on the blanks, glue dries overnight.\nThe zero stays where it is.", "One ball cutter runs over both, so there is no step to feel.\nKnurl, then the thin skin that still holds the neck is cut.")
     for i, a in enumerate(ax.flat):
         a.set_facecolor(BED)
         if i == 0:
             shade(m["H1"], paint(part, (chan, BED), (fill, METAL)), a, False, ext)
-            for x, w, n in ((4, 142, "walnut, 18 mm: four blanks"), (152, 66, "walnut, 10 mm: middle")):
-                a.add_patch(FancyBboxPatch((x, -84), w, 74, boxstyle="round,pad=0,rounding_size=2", fc=(0.76, 0.60, 0.44), ec="none", zorder=2))
-                a.text(x + w / 2, -90, n, ha="center", va="top", fontsize=8, color="0.25")
-            for x, w, h in ((12, 22, 66), (42, 22, 66), (76, 18, 60), (104, 18, 60)):
-                a.add_patch(Rectangle((x, -80), w, h, fc=WALNUT, ec="none", zorder=3))
-            a.add_patch(Rectangle((166, -80), 36, 66, fc=WALNUT, ec="none", zorder=3))
+            for x, w, h, n in ((-19, 124, 102, "walnut, 18 mm: four blanks"), (109, 150, 66, "walnut, 10 mm: middle")):
+                a.add_patch(FancyBboxPatch((x, -6 - h), w, h, boxstyle="round,pad=0,rounding_size=2", fc=(0.76, 0.60, 0.44), ec="none", zorder=2))
+                a.text(x + w / 2, -9 - h, n, ha="center", va="top", fontsize=9, color="0.25")
+            for y, w, h in ((-31, 116, 18), (-55, 116, 18), (-78, 97, 17), (-101, 97, 17)):
+                a.add_patch(Rectangle((-15, y), w, h, fc=WALNUT, ec="none", zorder=3))
+            a.add_patch(Rectangle((114, -66), 140, 54, fc=WALNUT, ec="none", zorder=3))
         else:
             H = {1: m["H2"], 2: np.where(wood, 17.0, m["H2"]), 3: m["H3"]}[i]
             q = [(chan, BED), (fill, METAL), (~both & fill, BED)] + ([(wood, WALNUT)] if i > 1 else [])
@@ -59,13 +59,13 @@ def main():
         for u, v in pins:
             a.add_patch(Circle((u if i == 0 else W - u, v), 3, fc="white" if i == 0 else "0.35", ec="0.2", lw=1, zorder=5))
         a.set_title(T[i], loc="left", fontsize=13, fontweight="bold", color="0.1")
-        a.set_xlim(-4, W + 4)
-        a.set_ylim(-100 if i == 0 else -4, D + 4)
+        a.set_xlim(*((-22, W + 22) if i == 0 else (-4, W + 4)))
+        a.set_ylim(-122 if i == 0 else -4, D + 4)
         a.set_aspect("equal")
         a.axis("off")
         a.text(0, -0.02, S[i], transform=a.transAxes, ha="left", va="top", fontsize=10.5, color="0.25", linespacing=1.4)
     fig.suptitle("Both grip halves from one plate: on the bed once, turned over once", fontsize=16, fontweight="bold", x=0.03, ha="left", color="0.1")
-    fig.subplots_adjust(left=0.03, right=0.98, top=0.90, bottom=0.08, hspace=0.32, wspace=0.05)
+    fig.subplots_adjust(left=0.03, right=0.98, top=0.90, bottom=0.08, hspace=0.30, wspace=0.05)
     fig.savefig(HERE / "setups.png", dpi=110)
 
 

@@ -1,5 +1,5 @@
 """HANDLE-MILL-BONES-1: can each cutter reach every surface in the set-up the plan gives it? Both bones as they lie in the plate, plate edges and scrap included -> reach.json
-Method: height maps on a 0.2 mm grid (0.125 for the first run: same answer). A cutter's tip goes as low as part, scrap and bed let it (widening of the map by the cutter's shape); what it leaves is the lowest its shape gets to from there.
+Method: height maps on a 0.2 mm grid (a first shape at 0.125: same answer). A cutter's tip goes as low as part, scrap and bed let it (widening of the map by the cutter's shape); what it leaves is the lowest its shape gets to from there.
 A cell counts as not reached when more than TOL is left after one cell of play in the side view (walls). Heights are over the bed. python reach.py [new] [old]"""
 import json
 import sys
@@ -14,7 +14,7 @@ MARGIN = (7.8, 6.25)                                                # nest box t
 NX, NY = round(K.SIZE[0] / G), round(K.SIZE[1] / G)
 TOP = RAW - IN                                                     # plate thickness after the skim
 CH = 5.0                                                           # width of the channel round each part: the 4 mm cutter and 0.5 for each wall
-CH_GRIP, CH_NECK, THROUGH = 14.2, 8.7, 9.5                         # |y| the inside set-up goes down to: channel round grip and neck, holes that the outside set-up opens
+CH_GRIP, CH_NECK, THROUGH = 14.2, 8.7, 10.7                        # |y| the inside set-up goes down to: channel round the part, the same round the rear pin only (leaves the holding skin), holes that the outside set-up opens
 SKIM_FEED = 1500.0                                                 # mm/min, his last pass on faces
 TOL = 0.10
 HOLDER_R = 9.5                                                     # ER11 nut 19 mm across (assumed)
@@ -121,6 +121,8 @@ class Step:
         low = use & (T < K.FACE - IN - 0.05)                         # under the plate face: edges of the part down to the bed, light cuts only
         deep = lambda u: round(stick(T, self.S, u, HOLDER_R), 1) if u.any() else 0.0
         self.out[tool] = {"length_out_of_the_nut_mm": deep(use), "the_same_above_the_plate_face_mm": deep(use & ~low)}
+        if r < 2:                                                  # sold on a 4 mm shank: how long the thin part must be
+            self.out[tool]["thin_part_below_a_4_mm_shank_mm"] = round(stick(T, self.S, use, 1.95, 0.2), 1)
         self.best = np.where(w, np.minimum(self.best, R), self.best)
         return self
 
@@ -141,7 +143,7 @@ def scene(new=True):
         up[s] = K.heights(M, 0, 0, NX, NY)                          # highest |y|, from outside
         down[s] = -K.heights(M.mirror([0, 0, 1]), 0, 0, NX, NY)     # lowest |y|, from inside
         own[s] = np.isfinite(up[s])
-        wood[s] = K.heights(place(K.solid("HandleWood" + s.capitalize()), s, lay), 0, 0, NX, NY)
+        wood[s] = K.heights(place(K.wood(s, new), s, lay), 0, 0, NX, NY)
     return lay, up, down, own, wood
 
 
@@ -156,7 +158,7 @@ def main(tag):
     dist, near = nd.distance_transform_edt(~fill, return_indices=True)
     for s in own:
         x, z = back(s, lay, (xx + .5) * G, (yy + .5) * G)
-        neck |= full[s][near[0], near[1]] & ((x < -9) & (z > -40))
+        neck |= full[s][near[0], near[1]] & (x < -46)
     chan = ~fill & (dist * G <= CH)
     scrap = nd.binary_opening(np.pad(~fill & ~chan, 40, constant_values=True), np.hypot(*np.mgrid[-10:11, -10:11]) <= 10)[40:-40, 40:-40]      # walls thinner than 4 mm between two channels go too
     chan = ~fill & ~scrap
@@ -164,7 +166,7 @@ def main(tag):
     o = {"plate_mm": [NX * G, NY * G, K.PLATE], "bones_apart_mm": lay["least_gap_mm"]}
     o["covered_from_both_sides_mm3"] = {s: covered(s, tag == "new") for s in own}
     # 1. from the inside: height over the bed = RAW - |y|
-    H1 = np.where(part, RAW - np.where(part, D, 0), np.where(fill, RAW - K.FACE - 0.3, np.where(chan, np.where(neck, RAW - CH_NECK, RAW - CH_GRIP), TOP)))
+    H1 = np.where(part, RAW - np.where(part, D, 0), np.where(fill, RAW - THROUGH, np.where(chan, np.where(neck, RAW - CH_NECK, RAW - CH_GRIP), TOP)))
     a = Step("inside", H1, np.maximum(H1, TOP * ~chan * ~fill), part, lay, own).cut("flat 4").cut("flat 3").cut("ball 2")
     o["1, inside faces up"] = a.rest()
     # 2. from the outside, bare metal: height = |y| - IN; bed under everything that is open
@@ -200,7 +202,7 @@ def pins(m):
     ok = d >= 3.0 + 2.5
     best = max(((np.ptp(i), j, i.min(), i.max()) for j in range(NY) if len(i := np.nonzero(ok[j])[0])), key=lambda q: q[0])
     lab, n = nd.label(ok)
-    o = {"pins_uv_mm": [[round((q + .5) * G, 1), round((best[1] + .5) * G, 1)] for q in best[2:]], "apart_mm": round(best[0] * G, 1),
+    o = {"pins_uv_mm": [[round(float(q + .5) * G, 1), round((best[1] + .5) * G, 1)] for q in best[2:]], "apart_mm": round(float(best[0]) * G, 1),
          "room_for_hole_centres_uv_mm": [[round(float(v) * G, 1) for v in (s[1].start, s[1].stop, s[0].start, s[0].stop)] for k, s in enumerate(nd.find_objects(lab), 1) if (lab[s] == k).sum() * G * G > 15]}
     (HERE / "pins.json").write_text(json.dumps(o, indent=1) + "\n", encoding="utf-8", newline="\n")
     return o
@@ -225,7 +227,7 @@ def covered(side, new):
     u = nd.binary_opening(u, np.ones((1, 3, 3)))                     # thin slivers are the grid's
     lab, n = nd.label(u)
     s = nd.sum(u, lab, range(1, n + 1)) * g ** 3 if n else []
-    return [round(float(q), 1) for q in s if q > 0.5]
+    return [round(float(q), 1) for q in s if q > 0.2]
 
 
 if __name__ == "__main__":

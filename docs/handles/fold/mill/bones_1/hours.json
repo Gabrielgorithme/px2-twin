@@ -1,57 +1,86 @@
 {
  "volumes_cm3": {
   "skim": 11.5,
-  "inside: channel": 40.0,
-  "inside: pockets": 13.4,
-  "outside: channel": 52.2,
-  "outside: over the parts, upper 10 mm": 127.6,
-  "outside: over the parts, deeper": 52.3,
+  "inside: channel": 44.2,
+  "inside: pockets": 14.3,
+  "outside: channel": 47.8,
+  "outside: over the parts, upper 10 mm": 127.7,
+  "outside: over the parts, deeper": 51.5,
   "walnut over the finished shape": 35.5
  },
  "outside_to_finish_cm2": 98.9,
- "outline_length_mm": 915,
+ "outline_length_mm": 908,
  "cutting_min": {
   "skim of the inside, two passes": 21.3,
-  "channel round the parts": 54.8,
-  "roughing": 102.4,
-  "walls and floors, inside": 10.6,
+  "channel round the parts": 54.7,
+  "roughing": 102.1,
+  "walls and floors, inside": 10.5,
   "walls, floors, pockets, outside": 21.6,
   "walnut roughing": 4.9,
   "ball 4 over metal and walnut": 33.0,
-  "edges down to the bed, 0.3 steps": 15.3,
+  "edges down to the bed, 0.2 steps": 23.2,
   "border line and knurl, ball 2": 6.8,
   "wood blanks": 14.0
  },
  "assumed_min": {
   "clamp and zero, first side (tape, glue, probe)": 25,
   "turn over on two pins, probe": 25,
+  "probe the opened pin holes, correct": 10,
   "wood boards beside the plate: tape, glue, second zero": 12,
   "a set-up on a fixture plate or in the vice, probe": 20,
+  "a wood board: tape, glue, zero": 15,
   "cutter change": 3,
   "glue walnut in, clamp, mask": 20,
+  "come back after the glue, take the weights off": 5,
   "take off, clean": 10,
+  "try pins and key, measure, before taking off": 8,
+  "tap three M5 by hand": 10,
   "fixture plate: saw, face, drill, tap, dowels": 60,
+  "test cut on tape": 15,
   "bone on edge for the slot under the lip, zero, T-cutter": 25
  },
- "cut_min_both_plans": 285,
+ "cutter_loads": {
+  "new": {
+   "insides up: flat, corner 0.5, flat, 3 mm, ball 2": 5,
+   "outsides: flat, probe, corner 0.5, 3 mm, ball 4": 5,
+   "after the glue: flat, ball 4, flat, ball 2, flat": 5
+  },
+  "old, each half": {
+   "inside: flat, corner 0.5, 3 mm, ball 2": 4,
+   "outside: flat, corner 0.5, 3 mm, ball 4": 4,
+   "after the glue: flat, ball 4, ball 2, flat": 4
+  },
+  "old, once": {
+   "fixture plate: flat, drill, tap drill": 3,
+   "wood boards": 2
+  }
+ },
+ "cut_min_both_plans": 292,
  "new": {
-  "clamping and handwork": 102,
-  "cutter changes": 36,
+  "clamping and handwork": 158,
+  "cutter changes": 45,
   "set-ups": 2,
-  "hours at the machine": 7.0,
-  "hours of hands": 2.3
+  "hours at the machine": 8.3,
+  "hours of hands": 3.4
  },
  "old": {
-  "clamping and handwork": 350,
-  "cutter changes": 84,
+  "clamping and handwork": 408,
+  "cutter changes": 87,
   "set-ups": 9,
-  "hours at the machine": 12.0,
-  "hours of hands": 7.2
+  "hours at the machine": 13.1,
+  "hours of hands": 8.2
+ },
+ "old, both halves side by side in every set-up": {
+  "clamping and handwork": 284,
+  "cutter changes": 51,
+  "set-ups": 6,
+  "hours at the machine": 10.5,
+  "hours of hands": 5.6
  },
  "old with the slot it can't reach": {
   "slot under the lip, not in that plan": 80,
   "set-ups": 11,
-  "hours at the machine": 13.3,
-  "hours of hands": 8.6
+  "hours at the machine": 14.5,
+  "hours of hands": 9.6
  }
 }
