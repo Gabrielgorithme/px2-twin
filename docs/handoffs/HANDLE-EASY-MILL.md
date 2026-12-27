@@ -1,38 +1,47 @@
-# HANDLE-EASY-MILL: both parts stay one solid piece, no tilts, no hidden surfaces; the operation plan still has open choices
+# HANDLE-EASY-MILL: both parts stay one solid piece, three set-ups, no tilts; the folded stop is now cut with the pin holes
 
-## Result (session 1, 2026-12-27)
-Status: continue.
-- **Key:** 3 set-ups, as today, but every surface can now be reached (48 mm2 of today's can't: the hook's underside). No ball passes, no 2 mm or special cutter. Highest u 0.57 (0.58 today), tongue 0.77 (0.79).
-- **Bow piece:** 3 set-ups and no tilt (4 or 5 with one or two tilts today; 387 mm2 hidden without a tilt, now 0). The slot comes from the rear in the same clamping as the screw holes, seat = its sloping floor. Highest u 0.47 (0.49 today).
-- Fold: 47 positions, only pins in their own holes overlap; least gap of the bow piece to the bones 0.30 mm (0.20 today), to the long links 0.20 (same), key to the wood 0.21 (same). Simulated.
-- **Not done:** the folded lock on the final key (it doesn't mesh, one flat element), one more round on the key: two set-ups look possible with Gabriel's own T-cutter; then every feature once more against the goal below.
-- All stresses simulated, one density. No CAD touched.
-- To check first: `DESIGN.md` section 6, `easy.py`, `check.json`.
+## Result (session 2, 2026-12-27)
+@@STATUS@@
+- **Bow piece, finished and solved.** 3 set-ups, no tilt (4 or 5 with 1 or 2 tilts today). The seat that stops the fold is now a plain wall on a longer nose, milled in the clamping of the two pin holes; the slot is only clearance. Push on the seat in cocking 882 -> 430 N; 0.05 mm of seat error moves the key 0.42 mm instead of 0.86 (hand calc.). Highest u 0.42 at a real feature, 0.47 on the model's held edge (today 0.45 / 0.49). Simulated, one density.
+- **Its bow face was drawn at the wrong angle:** 23.00 instead of the bow's 23.23 degrees. Corrected; pins back at their solved places.
+- **Key:** 3 set-ups, every surface reachable (48 mm2 of today's isn't).
+@@KEYLINE@@
+- Fold: 47 positions, only pins in their own holes overlap; bow piece to bones 0.30 mm (0.20 today), to long links 0.20, to pin B 1.55. Cut replay: no gouge, no holder hit. Both simulated.
+- No CAD touched. To check first: `DESIGN.md` sections 1, 2 and 4, `seat.json`, `peaks.json`, `check.json`.
 
 ## Numbers
 | Quantity | Value | Limit / target | u | Label | Source |
 |---|---|---|---|---|---|
-| Bow piece, worst (knock back, folded) | 217 MPa | 460, u 0.85 | 0.47 (0.49 today) | simulated, one density | `fe.json` bow_folded_back |
-| Key's hook, knock down | 261 MPa | same | 0.57 (0.58) | simulated, one density, contact | tongue_down |
-| Tongue, same solve | 354 MPa | same | 0.77 (0.79) | same | tongue_down |
-| Folded lock at full force, key / bones / link | 212 / 226 / 221 MPa | same | 0.46 / 0.49 / 0.48 (0.52 / 0.44 / 0.41) | simulated, one density, x 1.17 by hand; key one corner before the last | lock_folded |
-| Surface out of reach, key / bow piece without tilt | 0.2 / 0 mm2 | 0 | | simulated (today 48 / 387) | `check.json` |
+| Bow piece, worst (knocked back, folded) | 194 MPa (217 on the held edge) | 460, u 0.85 | 0.42 (0.47) | simulated, one density | `peaks.json` bow_folded_back |
+| Nose alone, hardest push 643 N | 108 MPa (136) | same | 0.23 (0.30) | simulated, one density | bow_seat |
+| Mean pressure on the seat, cocking / knock | 19 / 29 MPa (today 30 / 45) | | | hand calc. | `seat.json` |
+| Force along the bow's face, cocking / knock down | 0.05 / 1.8 kN | about 4 kN, three M6 (assumed) | | hand calc. | `seat.json` |
+@@KEYROWS@@
+| Surface out of reach, key / bow piece without tilt | 0.2 / 0 mm2 (today 48 / 387) | 0 | | simulated | `check.json` |
+| 5 mm key on the M6, handle on | 250 degrees of swing or more | | | simulated | `hexkey.json` |
 
 ## Decisions
-- 2026-12-27 The coordinator changed the brief twice while I worked (Gabriel's words): solid parts and machinist's shortcuts instead of many easy pieces; then plan every operation and let the plan correct the shape, for his real mill. Later: a slow deep cut beats another set-up; save hands-on time first.
-- 2026-12-27 Decided: one solid piece each; alternatives dowels as bars, key in two halves, ears as plates; why: line contact u 1.56 and 1.13, a joint where the hook bends most, 0.9 mm at the grip's end for 0.1 mm of slip (hand calc., `options.json`).
+- 2026-12-27 The coordinator changed the brief (Gabriel's words): solid parts, then the best design of the part, not a shop plan.
+- 2026-12-27 Decided: one solid piece each; alternatives dowels as bars, key in two halves, ears as plates; why: u 1.56 and 1.13, a joint where the hook bends most, 0.9 mm at the grip's end for 0.1 of slip (hand calc., `options.json`).
 - 2026-12-27 Decided: the hook's wedge runs from side to side; why: today's step under it can't be milled from any side.
-- 2026-12-27 Decided: slot square to the plate, seat as its sloping floor, cut from the rear; alternatives slot tilted 15.25 degrees (solved, a set-up more), slot from below (15 deep, a set-up more); why: no tilt and no set-up of its own.
-- 2026-12-27 Decided: ears keep their height; lower ears without any screw bore gave u 0.84, worse than today.
-- 2026-12-27 Decided: seat block 5.8 wide with R1.0 against the ears; why: with the sharp corner u was 0.69.
-- 2026-12-27 Decided: plate flat, 10 thick, 40.6 wide; M6 heads sit 2 mm farther out. Seen from behind the outer heads now stand on the plate.
-- 2026-12-27 Mistake, reported: while stopping an old solve of mine I killed another task's process (PID 6164, KNOB-EDGE's `knob_edge_slice`) because I took its number from a queue file. It was restarted at once; the coordinator says nothing was lost.
+- 2026-12-27 Decided (replaces "seat = the slot's sloping floor"): seat as a wall on a nose 8.1 to 12.6 mm below pin A0; alternatives stepped floor, no block; why: same clamping as the pins, half the push, half the error. The reviewer's place (5.7 to 8.0) can't be cut: a 4 mm cutter touches the ear's round above 7.6.
+- 2026-12-27 Tried and dropped: no block at all (u 0.42, but cocking push 1143 N and 1.11 mm of key for 0.05 mm).
+- 2026-12-27 Decided: key's groove stays cut from above; why: his T-cutter's shank (2.9, Gabriel 12-23) rubs on the bar by 0.15. His answer on its free length is no longer needed.
+- 2026-12-27 Decided: crown R60 instead of R120, hook's low edge R2.4 with HANDLE-MILL-REST's tongue corner R2.1; why: R120 pressed on its front edge (912 MPa contact, their solve).
+- 2026-12-27 Decided: slot may be up to 0.15 wider per side at its mouth; why: his plain-shank cutters step away from a deep wall; ears 3 % thinner (hand calc.).
+- 2026-12-27 Mistake, reported (session 1): I killed another task's process (PID 6164) because I took its number from a queue file. Restarted at once, nothing lost says the coordinator.
+- 2026-12-27 Mistake, corrected (session 2): solids of 17:51 to 18:35 had two thin spurs beside the seat; the fold check found them, all bow piece cases were solved again.
+
+## Fable review
+1. Seat sets the lock with a high gain: right; exact four-bar gives 0.86 mm of key for 0.05 (not 1.0 to 1.5), now 0.42; fitted at assembly on the short link's flat, 1 mm of travel left.
+2. No block is worse: right, dropped.
+3. Balance warnings and held edge: right; `peaks.json` compares away from it and shows the balance.
+4. Seat as a wall with the pins: taken, lower down (see Decisions).
+5. Fitting stock on the short link's flat: taken, HANDLE-MILL-REST has it.
+6. Finer last steps of the floor: not needed, the floor is clearance now.
+7. Nice to have: tip R1.0's cost and contact pressure are in `DESIGN.md`; `lock_folded`'s own flank force not read, the 1.17 stays grip_a's.
+
+Later points (assembly review and walk-through): pin A0's screw can't be reached through the slot, the link would have to stand in the plate: solved in the short link instead. A 3 mm dowel only if a scribe line doesn't repeat. Not taken, other parts: spring seats, the key's way into the right grip half, crank pin carried by the key (it swaps pin and slot with the lever).
 
 ## Next steps
-**Goal as Gabriel put it last (12-27):** "very clever part that do their jobs excellently and are as easy to machine as they could be ... still be challenging as long as it's justified". So: the design of the parts, not a shop plan. For each feature its job, whether one feature can do two jobs or go, and one line where a hard cut is worth it. No blanks, order, feeds or hours; a rough count of set-ups, tilts and awkward cuts is enough.
-1. Ask (through the coordinator) the free length of Gabriel's rounded 6 mm T-cutter's shaft. From about 24 mm: groove floor 1.8 to 2.0 between the first bar's ends and R1.5 in its corners, hook's top cut by the T-cutter, key in two set-ups. Check the tongue's 0.5 gap against the new corners.
-2. Bow piece: it can be held either way in `DESIGN.md` section 6 (carrier block, or front, side, rear); both take three set-ups, so the shape doesn't depend on it. Ask of each feature again: does the seat block have to stand below the ears, can the middle screw's bore get easier.
-3. `easy.py`: `rod_foot_r` and `eye_foot_r` 2.0 to 2.2; then `lock_folded` should mesh (flat element at [-312.54, 3.69, -35.23], the corner behind the first bar). Solve `lock_folded` and `tongue_down`, both also with `--fine`.
-4. After any change of a shape: `check.py views new`, about 20 min, in the background. All six bow piece cases are solved on the present shape (keys in `fe.json`).
-5. Shorten `DESIGN.md` section 6 to what shaped the parts; read `REACH.md` again when it is final.
-6. Commands: `python docs/handles/fold/easy_mill/{easy,solve,check,picture}.py`; the solids go to `scratch/easy_mill/`, copy the two `.step` to `docs/handles/fold/easy_mill/` after a change.
+@@NEXT@@

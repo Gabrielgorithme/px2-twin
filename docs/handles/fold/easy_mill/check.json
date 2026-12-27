@@ -141,11 +141,6 @@
     0,
     0.6
    ],
-   "bow piece / short link": [
-    4.38,
-    1,
-    0
-   ],
    "pin A / bone left": [
     0.08,
     0.996,
@@ -163,11 +158,6 @@
    ]
   },
   "least_gap_mm_at_way_at_pull": {
-   "bow piece / short link": [
-    0.0,
-    1,
-    0
-   ],
    "key / body middle": [
     0.0,
     0,
@@ -182,6 +172,11 @@
     0.0,
     1,
     0
+   ],
+   "bow piece / short link": [
+    0.002,
+    1,
+    5.4
    ],
    "key / bone left": [
     0.009,
@@ -219,9 +214,9 @@
     0
    ],
    "bow piece / pin B": [
-    1.38,
+    1.55,
     0,
-    5.4
+    0
    ]
   },
   "same_group_overlaps_mm3": {
@@ -251,7 +246,7 @@
   },
   "mass_g": {
    "key": 8.6,
-   "bow piece": 45.5
+   "bow piece": 45.4
   }
  }
 }
