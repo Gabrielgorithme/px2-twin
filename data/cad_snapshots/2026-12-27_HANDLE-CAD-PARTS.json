@@ -5,7 +5,8 @@
  "approval": "spec HANDLE-CAD-PARTS (coordinator 12-27): new files only",
  "backup": {
   "zip": "PX2/_backups/PX2_backup_2026-12-27_HANDLE-CAD-PARTS_run2.zip",
-  "note": "the CAD before this task; no existing file was edited"
+  "note": "the CAD before this task; no existing file was edited",
+  "second_zip": "PX2/_backups/PX2_backup_2026-12-27_HANDLE-CAD-PARTS_run2_round2.zip"
  },
  "changed_files": {},
  "existing_files_checked_unchanged": 177,
@@ -63,14 +64,23 @@
   },
   "Fasteners/M5/M5x20 LowHead.SLDPRT": {
    "after": "15fe636a8fe10e24048f0f71d9fb9c03619133e8e64b1756e76e1a965ca211dc"
+  },
+  "Components/HandleBoneLeft.SLDPRT": {
+   "after": "3fa6b8cf323aa99e843d818304ba4605432be7cf53b39a6f9729c4a0b1de0dd1"
+  },
+  "Components/HandleCheekLeft.SLDPRT": {
+   "after": "cf1a77417fa8b181962ee5dba75924712ef4c5ffa67e635e07448fc09670b234"
+  },
+  "Components/HandleCheekRight.SLDPRT": {
+   "after": "6550d8382745a5d52c421592ce0d4091758fddec3fab0c3ff39ef3a87d675482"
+  },
+  "Components/HandleWoodLeft.SLDPRT": {
+   "after": "ca31a919cc489b6aa522a96830d82e0add01eeb7902b6b1a4eaed835801b6d41"
+  },
+  "Components/HandleWoodRight.SLDPRT": {
+   "after": "ac6dcf8d710a7964701627dc9568ee09c618e51407cb02d49382e9e495c4cfe7"
   }
  },
  "errors_after_rebuild": [],
- "still_to_draw": [
-  "bone left",
-  "wood left",
-  "wood right",
-  "cheek left",
-  "cheek right"
- ]
+ "still_to_draw": []
 }

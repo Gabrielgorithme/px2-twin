@@ -3,9 +3,9 @@ Part origin: frame B (-300, 0, -3), on the joint plane between bow body and grip
 The lower outside is the bow body's own flow into the grip: a cut lofted through level sections of two tangent arcs. FLOW rows, solved shape held within 0.22 mm:
 level above the joint, front radius, corner radius, |y| of the front arc at x 24, x where the corner reaches |y| 17, x of the corner's middle. HANDLE-CAD-BODY needs the same surface on HandleLeft and HandleRight."""
 exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-CAD-PARTS/common.py").read())
-FLOW = [(0, 23, 11.5, 21.6, 7.05, 16.15), (1, 31, 12, 22.05, 5.55, 15.1), (2, 60, 12.5, 22.85, 3.85, 13.85), (3, 101, 12.5, 23.35, 1.9, 12.1), (4, 155, 13.5, 23.8, -0.45, 10.4), (5, 244, 18, 23.9, -2.1, 11.1), (6, 341, 26, 24, -5.1, 11.55),
-        (6.6, 47.5, 2.5, 22.35, -8.25, -5.85), (7.2, 114, 3.5, 24.1, -13.45, -10.0), (7.8, 1000, 5, 25.35, -18.1, -13.2), (8.4, 1000, 6, 26.75, -18.9, -13.0), (9, 1000, 8, 28.5, -21.9, -14.0)]
-LOW, FRONT, REAR, OVER = 17.0, 24.0, 30.0, 32.0                    # the cut's own box, outside the wood
+FLOW = [(0, 23, 11.5, 21.6, 7.05, 16.15), (1, 31, 12, 22.05, 5.55, 15.1), (2, 60, 12.5, 22.85, 3.85, 13.85), (3, 101, 12.5, 23.35, 1.9, 12.1), (4, 55, 12, 23.1, -0.45, 9.5), (5, 43.5, 12, 22.8, -1.9, 7.8), (6, 36, 12, 22, -4.6, 4.6),
+        (6.6, 51, 8, 22.55, -8.55, -2.2), (7.2, 132, 5, 24.55, -11.7, -6.9), (7.8, 600, 8, 25.25, -17.55, -10.2), (9, 450, 20, 24.9, -41.7, -28.5)]
+LOW, FRONT, REAR, OVER = 17.0, 24.0, 45.0, 32.0                    # the cut's own box, outside the wood
 SD = state.get("bone_side", -1)
 OUT_, IN_ = ("+y", "-y") if SD > 0 else ("-y", "+y")
 state["loft"] = True

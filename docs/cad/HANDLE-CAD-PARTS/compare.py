@@ -45,6 +45,8 @@ PARTS = {
     "HandleBoneLeft": ("HandleBoneLeft", "bone left", frame(np.array([-288.5754, 0, LIFT - 30]), (0.95106, 0, -0.30902))),
     "HandleWoodLeft": ("HandleWoodLeft", "wood left", frame(np.array([-288.5754, 0, LIFT - 30]), (0.95106, 0, -0.30902))),
     "HandleWoodRight": ("HandleWoodRight", "wood right", frame(np.array([-288.5754, 0, LIFT - 30]), (0.95106, 0, -0.30902))),
+    "HandleCheekLeft": ("HandleCheekLeft", "clean cheek left", frame(np.array([-300.0, 0, -3]), (1, 0, 0))),
+    "HandleCheekRight": ("HandleCheekRight", "clean cheek right", frame(np.array([-300.0, 0, -3]), (1, 0, 0))),
     "HandleBowPiece": ("HandleBowPiece", "bow piece", frame(M6, FN, (0, -1, 0))),
 }
 
@@ -86,6 +88,9 @@ CARRY["HandleBoneLeft"] = {k: _m(f) for k, f in CARRY["HandleBoneRight"].items()
 CARRY["HandleWoodRight"] = {"floor": lambda q: np.abs(q[:, 1] + 6.2) < .003, "ledge on the plate": lambda q: np.abs(q[:, 1] + 9.2) < .003, "sides of the deeper middles": lambda q: (q[:, 1] < -6.4) & (q[:, 1] > -9.0),
                             "border along the metal": lambda q: (q[:, 1] < -9.4) & (np.abs(np.hypot(q[:, 0] + 141.2, q[:, 2] + 33.85) - 153.7) < .01) & (q[:, 2] < -2) & (q[:, 2] > -43), "smooth outside and knurl": lambda q: q[:, 1] < -11.5}
 CARRY["HandleWoodLeft"] = {k: _m(f) for k, f in CARRY["HandleWoodRight"].items()}
+CARRY["HandleCheekLeft"] = {"floor": lambda q: (np.abs(q[:, 1] - 17.2) < .003) | (np.abs(q[:, 1] - 20.1) < .003), "outline": lambda q: (q[:, 1] > 17.3) & (q[:, 1] < 23.4) & ((np.abs(np.hypot(q[:, 0] + 31.05, q[:, 2] + 6.05) - 51.2) < .01) | (np.abs(q[:, 2] - 17.55 - (q[:, 0] + 9.5) * math.tan(math.radians(66.8))) < .01) | _line(q, 5.5, 18.379)),
+                            "outside flat": lambda q: np.abs(q[:, 1]) > 23.45, "flow into the grip": lambda q: (np.abs(q[:, 2]) > .05) & (q[:, 2] < 9) & (q[:, 1] > 17.3) & (np.hypot(q[:, 0] + 31.05, q[:, 2] + 6.05) < 51.1) & (q[:, 2] - 17.55 < (q[:, 0] + 9.4) * math.tan(math.radians(66.8))) & (q[:, 1] < 23.45)}
+CARRY["HandleCheekRight"] = {k: _m(f) for k, f in CARRY["HandleCheekLeft"].items()}
 
 
 def sample(m, n=60000):

@@ -9,6 +9,8 @@ TESTS = {
     "HandleBoneLeft": [("Corner_X@Sketch_LeverPocket", 32.2), ("PlateEdge_D@Sketch_PlatePocket", 2.4), ("Seat_D@Sketch_HeadSeats", 9.3, "-"), ("End_R@Sketch_CrankWindow", 2.5, "-"), ("Slot2_L@Sketch_KeySlots", 18, "-")],
     "HandleWoodRight": [("Pitch@Sketch_PassesDown", 4.5), ("Depth@Move_KnurlFloor", 0.7, "+"), ("Width@Cut_PassesUp", 1.6, "-"), ("Back2_R@Sketch_Band", 153.5)],
     "HandleWoodLeft": [("PinRound_R@Sketch_LeverRoom", 13.4, "-"), ("Pitch@Sketch_PassesUp", 4.3), ("Deep_T@Cut_BackLedge", 3.2)],
+    "HandleCheekRight": [("Cheek_T@Boss_Cheek", 6.2, "-"), ("FrontEnd_Y@Sketch_Level3", 23.2, "-"), ("Step_Z@Sketch_Step", 9), ("Front_R@Sketch_Outline", 50.8, "-")],
+    "HandleCheekLeft": [("Cheek_T@Boss_Cheek", 6.1, "-"), ("Corner_R@Sketch_Level4", 12.5), ("Step_T@Cut_Step", 2.7, "+")],
     "HandleLever": [("Pad_H@Sketch_Arm", 11, "+"), ("Crank_L@Sketch_Arm", 8.6), ("Ball_R", 4.8)],
 }
 import glob
