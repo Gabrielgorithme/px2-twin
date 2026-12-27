@@ -2822,13 +2822,14 @@
     "FIELDS-TODAY",
     "PLATE-CAD",
     "GUIDE-LUG",
-    "HOLDER-PINHOLE", "HOLDER-CAD", "MOUNT-TAKEUP"
+    "HOLDER-PINHOLE", "HOLDER-CAD", "MOUNT-TAKEUP", "KNOB-EDGE"
    ],
    "dep_reason": {
     "GUIDE-PAD": "it saves the carriage again; one read-in after it",
     "PAD-TURN": "a read-in with the pads turned would move the twin's rear stop 2 mm",
     "PLATE-CAD": "one read-in for all these edits",
     "GUIDE-LUG": "the same guide, one read-in after it",
+    "KNOB-EDGE": "it may change the mount once more; one read-in after it",
     "HOLDER-PINHOLE": "the holders again, one read-in after it", "HOLDER-CAD": "one read-in for both edits", "MOUNT-TAKEUP": "it saves the mount again; one read-in after it",
     "FIELDS-TODAY": "it edits the same marks in test_field_shape",
     "EFFORT-EYE-AXLE": "it edits the same Effort rows",
@@ -3213,6 +3214,28 @@
    "est_h": 2,
    "mem_class": "heavy",
    "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "KNOB-EDGE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "HOLDER-PINHOLE"
+   ],
+   "dep_reason": {
+    "HOLDER-PINHOLE": "its washer study is the starting point"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The cable mount's knob hole in a dry fire, solved with its real edge and clamp",
+   "spec": "run2/specs/KNOB-EDGE.md",
+   "acceptance": [
+    "One converged u for the hole's edge with the CAD's chamfer and the torque's highest clamp, and either 'stays as drawn' or one CAD dimension to change."
+   ],
+   "est_h": 1,
+   "mem_class": "medium",
+   "test_budget_min": 10,
    "audit": "full"
   }
  ]
