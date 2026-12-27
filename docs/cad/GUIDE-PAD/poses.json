@@ -1,0 +1,71 @@
+{
+ "label": "simulated on CAD geometry, mm, negative = overlap",
+ "poses_rear_pin_x": {
+  "rear stop": -183.52,
+  "latched": -180.5,
+  "front pads as A. Slider is saved": -179.4,
+  "closer pads under the guide's end": -176.8,
+  "mid-travel": -100.0,
+  "stowed": -19.18
+ },
+ "before": {
+  "rear stop": {
+   "front": -0.092
+  },
+  "latched": {
+   "front": -0.083,
+   "closer": 1.645
+  },
+  "front pads as A. Slider is saved": {
+   "front": -0.079,
+   "closer": 0.93
+  },
+  "closer pads under the guide's end": {
+   "front": -0.071,
+   "closer": 0.327
+  },
+  "mid-travel": {
+   "front": 0.175,
+   "closer": 0.572
+  },
+  "stowed": null,
+  "whole travel, pads 0.05 up": {
+   "front": -0.142,
+   "closer": 0.279
+  },
+  "whole travel, pads 0.1 up": {
+   "front": -0.192,
+   "closer": 0.229
+  }
+ },
+ "after": {
+  "rear stop": {
+   "front": 0.498
+  },
+  "latched": {
+   "front": 0.507,
+   "closer": 1.645
+  },
+  "front pads as A. Slider is saved": {
+   "front": 0.511,
+   "closer": 0.93
+  },
+  "closer pads under the guide's end": {
+   "closer": 0.327,
+   "front": 0.519
+  },
+  "mid-travel": {
+   "closer": 0.572,
+   "front": 0.765
+  },
+  "stowed": null,
+  "whole travel, pads 0.05 up": {
+   "closer": 0.279,
+   "front": 0.448
+  },
+  "whole travel, pads 0.1 up": {
+   "closer": 0.229,
+   "front": 0.398
+  }
+ }
+}
