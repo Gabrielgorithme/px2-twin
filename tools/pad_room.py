@@ -125,6 +125,23 @@ def pad(tri) -> dict:
                 prisms=[(shapely.Polygon(g.exterior), a, b) for g, a, b in zip(ends, lev, lev[1:])])
 
 
+def turned(parts: dict) -> list[str]:
+    """The rear-pin pads drawn end for end (PAD-TURN): their long end (5.53 from the pin, the other 3.53) has to point to the front, or it meets the
+    slot's end 2 mm before the rear stop. A set without the four of them is a fault too. parts: as room()."""
+    rear, out, n = frames(*_PATH[-1])["rear"][:2], [], 0
+    for name, tri in parts.items():
+        if "Oblong Slider" not in name:
+            continue
+        d = pad(tri)
+        if math.dist(rear, d["pin"]) > 0.1:
+            continue
+        n += 1
+        x0, _, x1, _ = shapely.union_all([g for g, *_ in d["prisms"]]).bounds
+        if (x1 - d["pin"][0]) - (d["pin"][0] - x0) < 1.0:
+            out.append(f"{name}: turned end for end, long end to the rear")
+    return out + ([] if n == 4 else [f"{n} pads on the rear pin, 4 expected"])
+
+
 def gaps(prisms, q, y):
     """signed gap of points (x, z) = q, |y| = y to the pad"""
     best = np.full(len(q), 99.0)
@@ -205,9 +222,13 @@ def main() -> None:
     rows = room(parts, ps, (lambda n: a.part in n) if a.part else None)
     for r in rows:
         print(json.dumps(r))
+    bad = turned(parts)
+    print("rear-pin pads:", bad or "the right way round")
     if a.out:
-        Path(a.out).write_text(json.dumps(dict(label="simulated on CAD geometry, nominal, mm; negative = overlap, its depth", source=a.mesh or Path(a.npz).name, poses=len(ps),
+        Path(a.out).write_text(json.dumps(dict(label="simulated on CAD geometry, nominal, mm; negative = overlap, its depth", source=a.mesh or Path(a.npz).name, poses=len(ps), rear_pads_turned=bad,
                                                rear_pin_x=[STOP, round(_PATH[-1][0], 3)], rows=rows), indent=1) + "\n", encoding="utf-8", newline="\n")
+    if bad:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
