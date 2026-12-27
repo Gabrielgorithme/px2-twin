@@ -21,14 +21,21 @@ Gabriel, 12-27, on the picture of the drawn parts: "Key and bow piece look like 
    Then at least two real alternatives per part. A second piece is allowed only where it makes a better part, not just an easier one, with a joint as stiff and tight as solid metal and invisible or clean to look at. No stack of plates.
 3. Pick per part the one that a good machinist would be proud of: least trouble for the same finished quality. Never worse than today in strength (u 0.85 or less), play at the lock and at the grip's end, fit, or look. The fold gaps of DESIGN.md part 3 stay within 0.1 mm of today or at least 0.3 free. If a feature stays hard because the part needs it, keep it and say why in one line he can read: he makes challenging parts when they are worth it.
 4. Solve the picked shapes in the cases that governed (knock down, folded back, sideways, folded lock), real contact at the joint faces, two densities where u is 0.6 or more; run the fold again on the solids.
-5. How to make each one: stock, how it is held, order of set-ups, cutters, what is tight and how he checks it. Old against new: set-ups, cutters, ball-mill passes, pieces, u.
+5. **Plan the operations, then let the plan correct the shape** (Gabriel, 12-27, on the picture of the new bow piece: "Yes that looks better. I think going as far as to plan the operations will give good insight"). For each part, from sawn stock to finished, set-up by set-up:
+   - how it lies in the vice or on a plate, what it rests on, what the jaws hold and how much, what the stop or probe touches (the zero), what stock is left for the next set-up to hold;
+   - the operations in order: cutter (diameter, corner radius, how far it must stick out against its diameter), what it cuts, rough or finish, smallest inside corner, depth; drilling, reaming or boring of the pin holes and in which set-up, so that both pins and the seat are true to each other;
+   - what each set-up makes true to what, where an error of 0.02 to 0.05 mm between two set-ups lands, and whether it matters for the lock, the pins or the fold;
+   - the risky moments: thin walls, chatter, a last cut that frees the part, a cutter or spindle nose that hits the part or the vice (check it on the solid, with a normal cutter length and holder; say what was assumed);
+   - how he measures that it is right before he unclamps.
+   Then go back over the shape: whatever costs a set-up, a tilt, a long thin cutter or a fiddly grip and does nothing for strength, play, fold or look gets changed, and is solved and folded again if it touched a loaded spot. Say what the plan changed. Old against new: set-ups, tilts, cutters, ball-mill passes, pieces, u.
+   Feeds, speeds and G-code are not part of it.
 6. One picture: old and new of both parts, no codes.
 
 ## Done when
-A table old against new per part, the new shapes solved and folded, a making plan of half a page each, and solids plus dimensions ready for HANDLE-EASY-CAD to draw.
+A table old against new per part, the new shapes solved and folded, the operation plan of each (one page at most, one small sketch per set-up), and solids plus dimensions ready for HANDLE-EASY-CAD to draw.
 
 ## Size and budget
-- Size: 3 agent-hours. Test budget: 10 min. Memory class: medium (solves on Winder). needs_sw: none. Audit tier hint: full
+- Size: 5 agent-hours. Test budget: 10 min. Memory class: medium (solves on Winder). needs_sw: none. Audit tier hint: full
 
 ## Out of scope; stop and park if
 A better shape would need another place for a pin, or changes how the closed or folded handle looks from outside at arm's length: say so in the handoff, take the best one that doesn't.

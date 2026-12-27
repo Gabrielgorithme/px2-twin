@@ -3256,9 +3256,9 @@
    "title": "The folding handle's key and bow piece made easy to mill",
    "spec": "run2/specs/HANDLE-EASY-MILL.md",
    "acceptance": [
-    "Old against new per part: set-ups, cutters, pieces, u; the new shapes solved, folded, and a making plan of half a page each."
+    "Old against new per part: set-ups, cutters, pieces, u; the new shapes solved, folded, and an operation plan per part, set-up by set-up, that the shape was corrected by."
    ],
-   "est_h": 3,
+   "est_h": 5,
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
