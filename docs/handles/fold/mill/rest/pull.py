@@ -1,23 +1,33 @@
-import sys; sys.path[:0]=['docs/handles/fold/grip_a']
-import grip_a, importlib
+"""HANDLE-MILL-REST: largest pull and push along the links, all of option 6's load cases, with option 6's toe and with grip_a's raised toe (the handle as it is now). Statics, hand calc.; the 400 N knock is assumed.
+Run: C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/mill/rest/pull.py"""
+import sys
+from pathlib import Path
+
 import numpy as np
-import links as LK, loads as Q
-print(Q.__file__,'END option6/raised', Q.END, 'seat', Q.SEAT)
-def run(tag):
-    rows={}
-    for k,v in Q.cases().items():
-        r=Q.solve(*v); s=v[0]
-        a,b=Q.pt_on_bow(Q.A,s),Q.pt_on_bow(Q.B,s); ua,ub=Q.unit(Q.A0-a),Q.unit(Q.B0-b)
-        g=k.split()[0]+(' '+k.split()[1] if k[0]=='k' else '')
-        q=rows.setdefault(g,{})
-        # force of each pin on the short link: at A = -r[A]; at A0 = -(force on bow)= -r[A0]
-        def mx(n,v_):
-            if abs(v_)>abs(q.get(n,(0,))[0]) : q[n]=(round(float(v_)),k,r['mode'])
-        fa=float(r['A']@ua); fb=float(r['FB0']@ub)
-        mx('short pull' if fa>0 else 'short push',fa); mx('long pull (both)' if fb>0 else 'long push (both)',fb)
-        mx('A total',np.linalg.norm(r['A'])); mx('A cross',np.sqrt(max(r['A']@r['A']-fa*fa,0))); mx('A0 total',np.linalg.norm(r['A0'])); mx('B0 total',np.linalg.norm(r['FB0']))
-        mx('A0 pull at bow pin', float(-r['A0']@ua))
-        mx('B0 cross (both)',np.sqrt(max(r['FB0']@r['FB0']-fb*fb,0)))
-    print(tag)
-    for g,q in rows.items(): print('  ',g,q)
-run('as set'); Q.END=np.array([-284.2,-162.7]); run('raised toe')
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "grip_a"))
+import grip_a  # noqa: E402,F401  first: the raised handle's sizes
+import loads as Q  # noqa: E402
+
+RAISED = np.array([-284.2, -162.7])                                # grip_a/fe.py's Q.END
+
+
+def largest(toe):
+    """{load group: {what: (N, case)}}; long: both links together"""
+    Q.END, rows = toe, {}
+    for k, (s, p, F) in Q.cases().items():
+        r = Q.solve(s, p, F)
+        ua, ub = Q.unit(Q.A0 - Q.pt_on_bow(Q.A, s)), Q.unit(Q.B0 - Q.pt_on_bow(Q.B, s))
+        q = rows.setdefault(k.rsplit(" ", 1)[0], {})
+        for n, v in (("short", float(r["A"] @ ua)), ("long, both", float(r["FB0"] @ ub))):
+            n += " pull" if v > 0 else " push"
+            if abs(v) > q.get(n, (0, ""))[0]:
+                q[n] = (round(abs(v)), k)
+    return rows
+
+
+if __name__ == "__main__":
+    for name, toe in (("option 6's toe", Q.END), ("raised toe", RAISED)):
+        print(name)
+        for g, q in largest(toe).items():
+            print("  ", g, q)

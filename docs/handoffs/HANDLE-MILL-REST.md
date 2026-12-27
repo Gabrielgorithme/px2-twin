@@ -1,52 +1,50 @@
-# HANDLE-MILL-REST: 15 clampings instead of 28, three drawing faults repaired, the most loaded corners stronger
+# HANDLE-MILL-REST: 15 clampings instead of 28, four drawing faults repaired, links and tongue at u 0.70 or less
 
-## Result (session 1, 2026-12-27)
-Status: continue (all settled but the tongue's corner with its key).
-Design: `docs/handles/fold/mill/rest/DESIGN.md` (features and their reasons, changes as CAD dimensions, set-ups, old against new), picture `setups.png`. The CAD is untouched.
-- **Faults found in the drawn parts:** in both halves the bow piece's M6 hole cuts into the riser's M4 hole (0.8 mm of overlap); the set screw of the short link's upper pin can't be reached (assembly review, confirmed: 0.4 mm of free way); the long link with its set-screw holes, never solved before, reaches u 0.94 in the knock, over the 0.85 target.
-- **Repaired by shape:** M6 holes 13 deep; both screws of every link parallel, 45 degrees off its line: u 0.79 (long, 0.94 before), 0.78 (short, 0.72 before: the price of reach), reachable, one clamping instead of two.
-- **Tongue's hollow corner** R1.2 -> R2.1: 354 -> 281 MPa (u 0.77 -> 0.61), 4 mm cutter. **Open:** the key's peak rises 261 -> 327 MPa and its top presses 912 MPa at one spot; HANDLE-EASY-MILL tests a rounder top. One mesh only.
-- **Clampings 28 -> 15, tilted ones 10 -> 3.** Top edge and riser holes of all three body parts in one clamping; rear M6 at the bench with a drill guide (standing up they don't fit under his spindle); cheeks milled with the metal.
-- Every face of the drawn parts is reached with cutters of 2 to 4 mm, at most 15.5 deep (simulated).
-The auditor should check first: `m6.py`, `cross.py` (pins pressed as a cosine, thread's notch not in it), and the direction of the new holes against the notches.
+## Result (session 2, 2026-12-27)
+Status: ready.
+Design: `docs/handles/fold/mill/rest/DESIGN.md` (features and reasons, changes as CAD dimensions, set-ups, old against new), picture `setups.png`. The CAD is untouched.
+- **Faults in the drawn parts, repaired by shape:** the bow piece's M6 holes cut into the riser's M4 holes; the short link's upper set screw can't be reached; the long link with its set-screw holes is over the limit in the knock (495 MPa, u 1.08); the long links have almost no stop on their pins.
+- **A mistake of session 1, corrected:** its link solves used the forces of the lower handle (option 6), 13 to 18 % too small. With the right ones its 45 degree screw holes were at u 0.91 and 0.92. At **30 degrees**: long link 319 MPa (u 0.69), short link 289 (u 0.63), still one clamping each.
+- **Tongue's hollow corner R2.1 stays**, with the key's R2.4 and its rounder top: tongue 354 -> 286 MPa (u 0.62), key 319 (0.69), grip half 307 (0.67).
+- **Clampings 28 -> 15, tilted 10 -> 3**; hands at the machine about 12 -> 7 h (assumed).
+- **From the bench walk:** the handle can be opened again (middle wood on one half, pin B without compound, pins 8 x 30 with a pulling thread), second set screws, two pin fits, a 1.5 mm key gets at every set screw with the handle down.
+The auditor should check first: `pull.py` against `cross.py`'s forces, the opening steps in DESIGN.md section 2, `m6.py`.
 
 ## Numbers
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
-| M6 hole into the riser's M4 hole, halves, drawn | -0.8 mm (drills), -1.5 (threads) | > 0 | fault | simulated, CAD triangles | `m6.py` |
-| same, 13 deep | 1.75 / 1.4 mm | > 0 | | hand calc. | `m6.py` |
-| Long link in the knock, 1700 N: without holes / as drawn / new | 149 / 432 / 365 MPa | 460 | 0.33 / **0.94** / 0.79 | simulated, new: two meshes, 365 and 365; others one | `fe.json` |
-| Short link in the knock, 3111 N: without / as drawn / new | 231 / 329 / 357 MPa | 460 | 0.50 / 0.72 / 0.78 | simulated, new: two meshes, 357 and 357; others one | `fe.json` |
-| Tongue in the knock: drawn / new | 354 / 281 MPa | 460 | 0.77 / 0.61 | simulated, one density | `fe.json`, HANDLE-EASY-MILL `fe.json` |
-| Key's hook, same solves | 261 / 327 MPa | 460 | 0.57 / **0.71** | simulated, one density | same |
-| Free way for the key to the short link's upper screw | 0.4 -> 70 mm | about 15 | | simulated, side view | `access.py` |
-| Push along the bow piece's face, cocking / jammed / knock | 45 / 111 / 1639 N | about 3 kN of friction | 1.9 in the knock | hand calc., friction 0.15 and 7 kN per M6 assumed | `loads.py` cases, DESIGN.md section 2 |
-| Surface not reached, worst part | 9.4 of 6525 mm2 | grid noise | | simulated, 0.08 mm grid | `reach.json` |
-| Hands at the machine, old / new | about 12 / 7 h | | | assumed, 25 min a clamping | DESIGN.md section 4 |
+| Long link, knock folded, pull 1950 N: as drawn / new | 495 / 319 MPa | 460; u 0.85 | **1.08** / 0.69 | simulated; drawn one density, scaled from 1700 N; new two (317, 319) | `fe.json` |
+| Short link, pull 3670 N: as drawn / new | 388 / 289 MPa | same | 0.84 / 0.63 | same; new two (289, 289) | `fe.json` |
+| Both pushed the other way, 2016 / 3568 N, new | 205 / 209 MPa | same | 0.45 | simulated, one density | `fe.json` |
+| Links in cocking, 25 000 times, 735 / 1473 N | 119 / 86 MPa | 338 | 0.35 / 0.26 | scaled from the above | DESIGN.md section 5 |
+| Tongue, knock down: drawn / new | 354 / 284, 286 MPa | 460; u 0.85 | 0.77 / 0.62 | simulated, new two densities | `fe.json`, HANDLE-EASY-MILL's |
+| Key / grip half, same solve | 326, 319 / 312, 307 MPa | same | 0.69 / 0.67 | same | same |
+| M6 hole to the riser's M4 hole, drawn / 13 deep | -0.8 / 1.75 mm | > 0 | | simulated on CAD triangles / hand calc. | `m6.py` |
+| Notch wall that stops a long link, pin 28 / 30 long | 0.15 / 0.42 of 0.5 mm | | | hand calc., chamfer 1.6 assumed | DESIGN.md change 13 |
+| Key 1.5 mm at the six set screws, handle down | full turn, long arm in | 60 degrees | | simulated, 4 fold angles | `keyreach.json` |
+| Surface not reached, worst part | 9.4 of 6525 mm2 | grid noise | | simulated, 0.08 mm grid, parts as drawn | `reach.json` |
 
-In cocking (25 000 times, limit 338 MPa) the long links carry 653 N: 0.38 of the knock's stress, so the knock governs.
+All knock values rest on the assumed 400 N at the toe. The set screw's thread notch is in no solve.
 
 ## Decisions
-- 12-27 Decided: all three body parts bolted for the top edge; alternative each on its own; why: one plane for the riser, three clampings become one.
-- 12-27 Decided: rear M6 with a drill guide at the bench; alternative standing in the vice; why: 81 mm tall plus drill does not go under 93 mm.
-- 12-27 Decided: M6 holes 13 deep; alternative shorter riser holes; why: the screw goes in only 10.
-- 12-27 Decided: link screws 45 degrees off, long link's leaving on the rear edge; alternatives as drawn (u 0.94), the other direction (308 MPa, but it leaves 3 degrees beside the folded notch the key presses in); why: strength, key reach, one clamping.
-- 12-27 Decided: no ledge for the bow piece, the M6 holes' room is the lock's adjustment; why: 0.2 mm of height left for it, and the lock needs 0.035 mm.
-- 12-27 Decided: short link's lower pin not closed in by the bones; why: no glue means more slack where it counts 7.6 times, and the pin never comes out again.
-- 12-27 Decided: the short link's resting side gets 0.2 of stock and is fitted last; agreed with HANDLE-EASY-MILL.
-- 12-27 Decided: middle wood's windows go, lever from one side, cheeks 0.1 short of the rear face; why: DESIGN.md section 1.
+- 12-27 Decided: screw holes 30 degrees off the link's line; alternatives 45 (u 0.91), 20 to 25 (285 to 293 MPa, but too deep for a normal tap); why: strength in one clamping.
+- 12-27 Decided: tongue R2.1 with key R2.4 / R60; fallback R1.6 / 1.9 not solved, not needed.
+- 12-27 Decided: long pins 8 x 30 with M5 thread, 8 x 32 if the bought chamfer is longer than 1.6; ends stand 0.6 proud (seen from the side).
+- 12-27 Decided: links reamed H7, bow piece and grip halves 8.02 to 8.03; why: there the pin turns.
+- 12-27 Decided: pin A keeps its screw, no blind bores; crank pin stays in the lever; why: play and unsolved bearings; three parts to change for 17 to 30 N of spring.
+- 12-27 Decided: middle wood 8.2, on the right half only, rear spring's room closed to the left.
+- 12-27 Decided (session 1): three body parts bolted for the top edge; rear M6 with a drill guide, now on his drill press; M6 13 deep; no ledge, the M6 holes' room is the lock's adjustment; short link's side with 0.2 of stock, fitted last; windows of the middle wood go; cheeks 0.1 short.
 
 ## Fable review
-Its own review (this session) and the coordinator's (`handle_review/rest`):
-- Set-screw holes never solved: right, solved. Nothing locates the parts: answered by section 2 of DESIGN.md. Pin fits: added.
-- Picture against text, M6 depth margin, height of the stack, cheek under the vice's jaws, 45 degree setting: right, all changed.
-- Tap the riser holes bolted: taken. Sliding force 1.4 / 3.4 kN: that is pin A0 alone; the sum is 0.05 / 1.6 kN, HANDLE-EASY-MILL agrees.
-- Ledge, blind crank-pin hole, washers under the springs, closed lower pin: not taken, reasons in DESIGN.md.
-- Nut pocket as a round-ended slot: not taken, the hexagon stops the nut turning; largest nuts get a file stroke.
-- "Equilibrium deviation 43 %" in the tongue solve: a hold in y only that also reports x and z (HANDLE-EASY-MILL's review proved it, the residual is exactly that hold, FIX3).
+Session 2 (Fable 5.2, on today's additions), all sums checked again here:
+1. Second screw stood out of the short link: right. At 30 degrees the hole is deep enough (7.6 at its shortest side, screws take 7).
+2. Long links can't just swing away: right, the left one slides off pin B0, no compound there.
+3. Pin's chamfer may be longer: right, rule for the bought pin added. 4. Fits and trials: taken. 5. Crank pin's sum was the wrong one: right, replaced, decision stays.
+6. Nut pocket needs only the 4 mm cutter: taken. 7. Upper pin tightened from behind: can't work, said so. 8. Small mismatches: corrected; following up "3.7 kN" led to the force mistake above.
+9. Short link's hole nearer the crown: taken for both links, without the second clamping.
+
+Session 1 and the coordinator's review: set-screw holes solved, locating faces and pin fits named, riser holes tapped bolted. Not taken: ledge for the bow piece, blind crank-pin hole, washers under the springs, nut pocket as a slot; reasons in DESIGN.md.
+The "equilibrium deviation 43 %" of the tongue solve is a hold that also reports x and z (HANDLE-EASY-MILL proved it).
 
 ## Next steps
-1. Ask HANDLE-EASY-MILL (`docs/handles/fold/easy_mill/fe.json` on its branch) for `tongue_down` with its R60 crown, `lip_root_r` 2.1 and `bar2_low_r` 2.4, both meshes. Keep R2.1 if tongue, key and bone stay at u 0.85 or less on both and the contact pressure is back near the 423 MPa of before.
-2. If not: `C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/mill/rest/lip.py 1.6,1.9`, then the same with `--fine`, one pair per call. Not solved yet: Winder's long queue had five tongue solves ahead at 18:40. Set `EASY` in `lip.py` to the key's last commit first.
-3. Write the numbers into changes 1 and 1b of DESIGN.md, its section 5 and the table above; then the task is done.
-Cached solves: tongue 2.1/1.6 c6916ec777ce7f70, 2.1/2.4 e99fd6c85bd10e83; links in `fe.json`.
+None for this task. For the redraw (HANDLE-EASY-CAD): DESIGN.md section 1 is the list; afterwards the fold, `keyreach.py` and the left half's way off once more on the saved parts.
