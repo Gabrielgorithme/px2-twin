@@ -6,7 +6,7 @@ Covers the bow body (two halves and the middle), the long links, the short link,
 ![every set-up](setups.png)
 
 **In short**
-- **Three faults in the drawn parts, all repaired here.** The bow piece's M6 holes break into the riser's M4 holes in both halves. The set screw of the short link's upper pin can't be reached at any fold angle (found by the assembly's reviewer, confirmed). And the links' set-screw holes had never been in a stress solve: as drawn the long link is over the limit in the knock (520 MPa, u 1.13).
+- **Five faults in the drawn parts, all repaired here.** The long links have almost no stop on their pins (change 13), and two riser holes of the middle cut into a cross M4 hole (2b). The bow piece's M6 holes break into the riser's M4 holes in both halves. The set screw of the short link's upper pin can't be reached at any fold angle (found by the assembly's reviewer, confirmed). And the links' set-screw holes had never been in a stress solve: as drawn the long link is over the limit in the knock (520 MPa, u 1.13).
 - **The most loaded corner of the handle gets about 20 % less stress** (354 to 286 MPa in the knock) and is cut with a normal 4 mm cutter. The matching key and grip half stay under u 0.70 with HANDLE-EASY-MILL's rounder key top.
 - **The loaded parts here are now under the target of u 0.85** in the assumed 400 N knock: long link 0.78, short link 0.63, tongue 0.62.
 - **15 clampings instead of 28.** The old plan wrote 13; it left out every tilted hole and the wood after gluing.
