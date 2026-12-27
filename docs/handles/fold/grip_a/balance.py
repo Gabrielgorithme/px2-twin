@@ -49,8 +49,9 @@ def tongue(key):
         f = F[m][:, [0, 2]].sum(0)
         return {"N_x_z": f.round(1).tolist(), "moment_about_it_Nmm": round(float(np.sum((X[m, 0] - c[0]) * F[m, 2] - (X[m, 2] - c[1]) * F[m, 0])), 1)}
     hook = on(4) & (np.hypot(X[:, 0] - Q.HOOK[0], X[:, 2] - Q.HOOK[1]) < 4.0) & (X[:, 2] < -24.0)
-    c = np.array(G.L.loc(G.L.UP - G.D["travel"] / 2, G.L.TR))          # the key's front end, where its springs push
-    front = on(3) & (np.hypot(X[:, 0] - c[0], X[:, 2] - c[1]) < 6.0) & (abs((X[:, [0, 2]] - c) @ G.L.U) < 0.06) & (np.linalg.norm(F, axis=1) > 0.05)
+    held = deck_sets(key)[0]
+    front = np.zeros(len(X), bool)
+    front[np.array(sorted(held["FIX7"])) - 1] = True               # the key's front end, where its springs push
     k = max((q for q in Q.table() if q.startswith("knock down")), key=lambda q: Q.table()[q]["tongue"])
     s = Q.table()[k]
     h = F[hook][:, [0, 2]]
@@ -64,11 +65,9 @@ def tongue(key):
             "largest_leftover_on_free_nodes_N": round(float(np.sort(np.linalg.norm(F, axis=1))[len(F) // 2]), 4)}
 
 
-def clashes(key):
-    """nodes in a support with its own axes and in another support with other axes"""
-    f = next((CACHE / key).glob("*.inp"), None)
-    if f is None:
-        return None
+def deck_sets(key):
+    """supports of a deck: nodes, axes, held directions"""
+    f = next((CACHE / key).glob("*.inp"))
     sets, axes, dofs, on = {}, {}, {}, None
     for ln in f.read_text().split("\n"):
         if ln.startswith("*"):
@@ -81,14 +80,20 @@ def clashes(key):
             sets.setdefault(on[1], set()).update(int(q) for q in ln.split(",") if q.strip())
         elif on and on[0] == "T":
             v = [float(q) for q in ln.split(",")]
-            axes[on[1]] = (on[2], ln) if "TYPE=C" in on[2] or [abs(q) for q in v[3:]] != [0, 1, 0] else "global"      # turned about y: its second axis is still y, no clash with the mirror plane
+            axes[on[1]] = "TYPE=C " + ln if "TYPE=C" in on[2] or [abs(q) for q in v[3:]] != [0, 1, 0] else "global"      # turned about y: its second axis is still y, no clash with the mirror plane
         elif on and on[0] == "B" and ln.startswith("FIX"):
             n, a, _ = ln.split(",")[:3]
             dofs.setdefault(n, set()).add(int(a))
+    return sets, axes, dofs
+
+
+def clashes(key):
+    """nodes in a support with its own axes and in another support with other axes"""
+    sets, axes, dofs = deck_sets(key)
     out, names = {}, list(sets)
     for i, a in enumerate(names):
         for b in names[i + 1:]:
-            if axes.get(a) != axes.get(b) and (c := len(sets[a] & sets[b])):
+            if axes.get(a, "global") != axes.get(b, "global") and (c := len(sets[a] & sets[b])):
                 out[f"{a} / {b}"] = {"nodes": c, "axes": [axes.get(q, "global") for q in (a, b)], "dofs": [sorted(dofs.get(q, [])) for q in (a, b)]}
     return out
 

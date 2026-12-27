@@ -205,7 +205,7 @@ def arm_case(z):
 
 def tongue_case(z):
     """down, real contact. The short link turns free on pin A0: option 6 held its mirror plane in y up to the bore's edge, where y is the bore's tangent, and that
-    clamped the link (5230 N mm, 754 N on the lip instead of 863). --fine: the lip and the bar's four corners finer, the rest as it was"""
+    clamped the link (5230 N mm, 754 N on the lip instead of 863). --fine: the lip, the bar's four corners and the pressed spot (0.25, 0.18 mm) finer, the rest as it was"""
     c = scaled(F.down_case("gripa_tongue_down", DEG["tongue"], 0.6), 1.0)
     pin, mid = c["fix"][1], c["fix"][3]
     assert pin["on"]["body"] == mid["on"]["body"] == 2 and "cyl" in pin and "plane" in mid["on"]
@@ -215,6 +215,7 @@ def tongue_case(z):
     if z < 1:
         c["refine"] = [r | {"h": z * r["h"]} if i < 6 else r | {"h": 1.6 * r["h"]} if r["at"][2] < -60 else r for i, r in enumerate(c["refine"])]
         c["h"] *= 1.15
+    c["refine"] += [{"at": v3(L.loc(22.2, 13.3), y), "r": 1.1, "h": 0.25 * z} for y in (4.8, 5.8, 6.6)]      # where bar and slot press on each other: the peak lies 0.3 to 0.4 mm under the surface; 0.66 and 0.48 mm there gave 271 and 338 MPa
     return c
 
 
