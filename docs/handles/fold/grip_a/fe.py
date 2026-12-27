@@ -188,8 +188,10 @@ LOCK_SPOTS = ((12.8, -3.5, 4.9, 1.4), (12.8, -3.5, 8.3, 1.0), (9.7, 3.1, 10.3, 1
 
 def lock_case(z):
     """the grip coarse, the touching places fine: 0.25 mm there (0.18 with --fine), or the key's round corner is a polygon that touches at one node"""
-    c = light(F.grip_case("gripa_lock_folded", DEG["lock"], 0.6 * z), 1.5)
-    c["refine"] += [{"at": v3(L.loc(u, t), y), "r": r, "h": 0.25 * z} for u, t, y, r in LOCK_SPOTS] + [{"at": [-313.1, 4.0, -35.2], "r": 0.8, "h": 0.35 * z}]
+    c = light(F.grip_case("gripa_lock_folded", DEG["lock"], 0.6 * z ** 0.5), 1.5)
+    c["refine"] += [{"at": v3(L.loc(u, t), y), "r": r, "h": 0.25 * z} for u, t, y, r in LOCK_SPOTS] + [{"at": v3(L.loc(15.5, t), 4.3), "r": 0.9, "h": 0.18 * z} for t in (1.5, 0.3)]      # last: the R0.75 at the foot of the key's first bar
+    if z < 1:                                                      # the finer mesh happened to leave no whole face on a small pad of the link that is held sideways
+        c["refine"] += [{"at": [-338.8, 14.4, -49.0], "r": 2.5, "h": 1.4}]
     return c
 
 

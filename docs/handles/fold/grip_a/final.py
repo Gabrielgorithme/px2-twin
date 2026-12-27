@@ -79,6 +79,15 @@ def main():
     m.apply_translation([0, 0, I.LIFT])
     m.export(OUT / "bow piece.stl")
     o["bow piece"] = {"mm3 before": round(trimesh.load(SRC / "bow piece.stl").volume, 1), "after": round(m.volume, 1)}
+    S.begin("key")                                                 # the R0.75 at the foot of its first bar
+    b = [e for e in S.occ.importShapes(str(U.OUT / "up_key.brep")) if e[0] == 3]
+    S.occ.synchronize()
+    m = S.mesh_of(b, 1.0, 40, 0)
+    S.gmsh.finalize()
+    assert m.is_volume
+    m.apply_translation([0, 0, I.LIFT])
+    m.export(OUT / "key.stl")
+    o["key"] = {"mm3 before": round(trimesh.load(SRC / "key.stl").volume, 1), "after": round(m.volume, 1)}
     for n in ("M6 left", "M6 middle", "M6 right"):                 # not moved
         shutil.copy(Path(G.OLD) / f"{n}.stl", OUT / f"{n}.stl")
     page()

@@ -39,7 +39,7 @@ DIM = {
     # links
     "short_r": 7.0, "short_top_r": 6.7, "pocket_top_deg": 180.0, "long_top_r": 7.5, "long_low_r": 9.5, "long_corner_r": 1.5,
     # key and cam (folded lock), seen from pin B: direction of the key, radii
-    "key_deg": -12.0, "cam_in": 6.8, "cam_out": 13.2, "horn_back": 0.5, "key_h": 7.0, "key_len": 6.0, "wedge_deg": 4.0, "key_tip": 9.2, "key_corner_r": 0.5, "key_step": 0.15, "slot_r": 2.0, "slot_gap_tip": 0.5,
+    "key_deg": -12.0, "cam_in": 6.8, "cam_out": 13.2, "horn_back": 0.5, "key_h": 7.0, "key_len": 6.0, "wedge_deg": 4.0, "key_tip": 9.2, "key_corner_r": 0.5, "key_foot_r": 0.75 if I.LIFT else 0.0, "key_step": 0.15, "slot_r": 2.0, "slot_gap_tip": 0.5,
     "cam_edge_r": 0.8, "hand_edge_r": 2.0, "slot_edge_r": 1.0, "horn_foot_r": 2.0, "horn_tip_r": 0.8, "free_down": 0.5, "travel": 5.4,
     # tongue on the bow and the key's second bar (down lock): u along the key, t square to it, from pin B
     "bar": (20.0, 31.0, 7.6, 13.2), "bar_corner_r": 2.2, "bar_out": 9.0, "bar_nose_r": 1.3, "tongue_half": 4.0, "tongue_u": (11.5, 19.5), "lip_to_u": 24.5, "lip_t": 2.3, "lip_root_r": 1.2, "lip_tip_r": 0.4, "tongue_top_r": 2.5,
