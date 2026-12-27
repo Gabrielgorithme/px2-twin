@@ -108,3 +108,24 @@ A 5 mm hex key reaches all M6 with the handle on, down, half-way and folded: 250
 - One clamping: pins A0, B0 and the seat. Dimension the seat from pin A0, not from the bow face.
 - **Seen from outside:** the plate is 3 mm narrower each side and the nose reaches 3.4 mm lower than today between the bones. Under the bow, behind the links: at arm's length the handle should look the same (judgement).
 - Tools: nothing he must buy. Worth having: a slim-neck 4 mm (short flutes, 31 of neck) makes the slot quicker.
+
+## 7. Operation plan that shaped the parts
+Set-up by set-up, for the shapes above. Depths and stick-outs from the cut replay (simulated, 0.2 grid, no gouge, no holder hit; cutters with a 3.8 neck); holding and order are a judgement. The key was replayed before its groove's end moved 1.2 mm. The final shop plan for the whole handle is another task's.
+
+**Bow piece**, blank 42 x 41.5 x 34, the bow face milled or rubbed flat first: it stays the zero to the end.
+| Set-up | Held | Cuts | Stick-out | What the shape got from it |
+|---|---|---|---|---|
+| 1. Rear | bow face down on parallels, jaws on the sides | three 6.6 holes through; head seats drilled 10.8 to height 11, floors with the R0.5 corner cutter; slot 8.4 with the R1 corner cutter, entered from its open low side, stepped off the wall | 45 drill, 32.5 seats, 32 slot | slot square to the plate instead of sloping; flat floor; only the middle head keeps a bore |
+| 2. One side | its own three M6 on a square block, block in the vice | pin holes drilled 7.9, then milled round to 8.02 to 8.03; outline past the middle; **seat wall on the nose, same clamping** | 31 holes, 21.5 outline, 24 seat | seat became a wall of the outline; it sits below 7.6 from pin A0 so the cutter passes the ear's round; ear foot upright R3 |
+| 3. Other side | block turned over, part never unbolted | outline, mirrored | 21.5 | plate 3 narrower each side, recess and notch gone |
+
+Tight: pin hole to pin hole and pin A0 to seat, both inside set-up 2. Check with the two dowels: 22.31 over the outsides. Slowest cut: the slot, about half an hour (simulated); try it on scrap first.
+
+**Key**, blank about 60 x 30 x 20, with 10 mm of end piece left at each end.
+| Set-up | Held | Cuts | Stick-out | What the shape got from it |
+|---|---|---|---|---|
+| 1. Above | 30 mm width in the vice | face; one straight groove 8.4 wide, floor 1.8 over the slide line, R0.5 corner cutter | 13 (walls 0.5 over its flutes: relieved neck or two depths) | groove open to the front, past the round behind the bar |
+| 2. One side | other side face down, jaws top and bottom | bars down to the rod's side, then the middle right through; wedge end, under the hook, crank slot; crown across in steps of 0.15; R1 corner cutter | 19 | hook's wedge from side to side; inside corners R2.2 to 2.5; crown as part of the outline |
+| 3. Other side | on the two end pieces, zero probed on the key's own first bar | the same, mirrored | 11 | same outline both sides |
+
+Then saw off the end pieces and file. Tight: hook, wedge flanks and crank slot to each other, all in set-up 2; left wedge to right wedge across 2 and 3, 0.02 to 0.05 (judgement): 0.05 over 28.8 twists the key 0.1 degree, less than its play in the slot. Blue on both ends shows it. The rod is only 3.8 high once both sides are open: never squeeze it lengthwise.
