@@ -69,3 +69,6 @@ Cutter choice is free (Gabriel 12-27: "If needed I'll buy a 4mm ball end mill or
 
 ## Depths for his own cutters (12-27, second version, simulated)
 `C:/PX2work/scratch/ahead/MY-CUTTERS/AHEAD.md`: 4 mm with 12 mm flutes takes 12 deep per layer to 15 out, 4 deep to 30, 0.3 to 38, nothing beyond; deeper than the flutes, stay 0.1 further off the wall per flute length. MILL-REACH's audited tables win where they differ. The bow piece's slot needs about 32 out: 0.3 per layer, or stay at 31. Update the rates in `C:/PX2work/scratch/mill_all/sim/millsim.py` before timing or checking anything with it.
+
+## Keep it to set-ups (Gabriel 12-27, wins over everything above on cutting)
+"let's not hyper optimize for specific cuts, just minimizing setups is enough". Decide each part's shape by its number of set-ups, whether one of his cutters reaches every face (a yes/no from REACH.md), its strength and its look. No minutes, feeds, layer plans or test cuts. Whoever draws doesn't wait for them.
