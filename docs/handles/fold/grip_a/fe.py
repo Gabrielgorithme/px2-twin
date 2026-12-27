@@ -215,7 +215,7 @@ def tongue_case(z):
     if z < 1:
         c["refine"] = [r | {"h": z * r["h"]} if i < 6 else r | {"h": 1.6 * r["h"]} if r["at"][2] < -60 else r for i, r in enumerate(c["refine"])]
         c["h"] *= 1.15
-    c["refine"] += [{"at": v3(L.loc(23.4, 13.2), y), "r": 1.2, "h": 0.25 * z} for y in (4.8, 5.8, 6.6)]      # where bar and slot press on each other: the peak lies 0.3 to 0.4 mm under the surface; 0.66 and 0.48 mm there gave 271 and 338 MPa
+    c["refine"] += [{"at": v3(L.loc(23.6, 13.2), y), "r": 1.2, "h": 0.25 * z} for y in (4.8, 5.8, 6.6)]      # where bar and slot press on each other: the peak lies 0.3 to 0.4 mm under the surface; 0.66 and 0.48 mm there gave 271 and 338 MPa
     c["refine"] += [{"at": [-305.26, 4.05, -26.29], "r": 1.0, "h": 0.3 * z}]      # the bar's R1.5 beside its nose's R1.3: a thin crescent the mesher needs small elements for
     return c
 
@@ -223,15 +223,22 @@ def tongue_case(z):
 def tongue_spot(z):
     """third mesh of the pressed spot alone, 0.125 mm where the 0.18 mm mesh has its peaks (key and bones), the rest as the first mesh"""
     c = tongue_case(1.0)
-    c["refine"].append({"at": v3(L.loc(23.5, 13.2), 5.2), "r": 0.8, "h": 0.125 * z})
+    c["refine"].append({"at": v3(L.loc(23.6, 13.1), 5.8), "r": 0.8, "h": 0.125 * z})
     return c | {"name": "gripa_tongue_down_spot"}
+
+
+def tongue_spot4(z):
+    """fourth mesh of the same spot, 0.085 mm: on the third the key was 7 % and the bones 12 % above the second"""
+    c = tongue_case(1.0)
+    c["refine"].append({"at": v3(L.loc(23.5, 13.2), 5.2), "r": 0.8, "h": 0.085 * z})
+    return c | {"name": "gripa_tongue_down_spot4"}
 
 
 CASES = {"grip_today": lambda z: today_case(z), "grip_left": lambda z: on("left", grip_case, "left", z), "grip_right": lambda z: on("right", grip_case, "right", z),
          **{b: lambda z, b=b: bow(b, z) for b in BOWS}, "half_left": lambda z: m6_case("left", z), "half_right": lambda z: m6_case("right", z), "middle_m6": lambda z: m6_case("middle", z),
          "side_down": lambda z: side(on("left", F.side_case, "gripa_side_down", False, z), z), "side_folded": lambda z: side(on("left", F.side_case, "gripa_side_folded", True, z), z),
          "side_down_right": lambda z: side(on("right", F.side_case, "gripa_side_down_right", False, z), z),
-         "tongue_down": tongue_case, "tongue_down_spot": tongue_spot, "lock_folded": lock_case, "arm_folded": lambda z: light(arm_case(z), z),
+         "tongue_down": tongue_case, "tongue_down_spot": tongue_spot, "tongue_down_spot4": tongue_spot4, "lock_folded": lock_case, "arm_folded": lambda z: light(arm_case(z), z),
          "body_down": lambda z: body_down(z)}
 PART = {"grip": ("bone",), "half": ("body half",), "middle": ("body middle",), "tongue": F.PART["tongue"], "lock": F.PART["lock"], "arm": F.PART["arm"], "side": F.PART["side"], "body": F.PART["body"], "bow": F.PART["bow"]}
 

@@ -219,6 +219,19 @@ def bone(s, plain=False, slot=0.01):
     return mirror(a, s)
 
 
+def barrel(c, r, h):
+    """the wheel that leaves the second bar's top round both ways: radius r at |y| = m, falling away sideways with radius q; level between the bones"""
+    q, m = D["bar2_barrel"]
+    yi = D["plate_in"]
+    at = lambda k, y: occ.addPoint(c[0] - L.V[0] * k, y, c[1] - L.V[1] * k)      # drawn on the far side, so the seam is nowhere near the bar
+    k = lambda y: r - q + math.sqrt(q * q - (abs(y) - m) ** 2)
+    arc = lambda s, y0, y1: occ.addCircleArc(p[y0 * s], at(r - q, s * m), p[y1 * s])
+    p = {y: at(k(y), y) for y in (-h, -yi, yi, h)}
+    a0, a1 = at(0, -h), at(0, h)
+    w = [occ.addLine(a0, p[-h]), arc(-1, h, yi), occ.addLine(p[-yi], p[yi]), arc(1, yi, h), occ.addLine(p[h], a1), occ.addLine(a1, a0)]
+    return [e for e in occ.revolve([(2, occ.addPlaneSurface([occ.addCurveLoop(w)]))], c[0], 0, c[1], 0, 1, 0, 2 * math.pi) if e[0] == 3]
+
+
 def key():
     """Two cross bars and the rod in one piece."""
     yi, yo, h = D["plate_in"], D["long_out"], D["rod_half"]
@@ -230,10 +243,10 @@ def key():
         z, u1 = L.key_mid().exterior, D["key_tip"] + D["key_len"]
         rear = lambda k, m: k[4] - k[1] < 0.01 and abs(abs(m[1]) - h) < 0.01 and z.distance(Point(m[0], m[2])) < 0.02 and u1 - 1.5 < (np.array([m[0], m[2]]) - B) @ L.U and L.rod().buffer(-0.05).contains(Point(m[0], m[2]))
         a = soften(a, rear, D["key_foot_r"], "key, foot of the first bar")
-    if D["bar2_crown"]:                                            # HANDLE-GRIP: the second bar's top slightly domed, one cut over bars and nose: a flat top pressed on its end (409 MPa in the bone)
+    if D["bar2_crown"]:                                            # HANDLE-GRIP: the second bar's top slightly domed, over bars and nose: a flat top pressed on its end (409 MPa in the bone), and one level sideways on the start of the slot's round
         (r, u), (u0, u1, _, t1), y = D["bar2_crown"], D["bar"], D["long_in"]
         c = L.loc(u, t1 - 0.003 - r)                               # 0.003: under the tops of both plates, whose fitted outlines differ by 0.001
-        a = cut(a, cut(plate(L.rect(u0 - 1, u1 + 1, t1 - 2.0, t1 + 1.0), -y, y), cyl(c, 2 * r, -y - 1, y + 1)))
+        a = cut(a, cut(plate(L.rect(u0 - 1, u1 + 1, t1 - 2.0, t1 + 1.0), -y, y), barrel(c, r, y + 1) if D["bar2_barrel"] else cyl(c, 2 * r, -y - 1, y + 1)))
     return cut(a, plate(L.crank_slot(), -h - 1, h + 1))
 
 
