@@ -73,7 +73,7 @@ def tongue(z):
 
 def lock(z):
     c = G.lock_case(z)
-    s = [{"at": L_, "r": 1.2, "h": 0.3 * z} for L_ in (G.v3(L.loc(12.2, 1.8), 4.0), G.v3(L.loc(15.6, 0.0), 4.5), G.v3(L.loc(15.5, -1.6), 3.9))]
+    s = [{"at": L_, "r": 1.2, "h": 0.3 * z} for L_ in (G.v3(L.loc(12.2, 1.8), 4.0), G.v3(L.loc(15.6, 0.0), 4.5), G.v3(L.loc(15.7, -2.5), 3.9))]
     return c | {"name": "easy_lock_folded", "refine": c["refine"] + s}
 
 

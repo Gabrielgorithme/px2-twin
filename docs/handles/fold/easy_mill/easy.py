@@ -22,7 +22,7 @@ OUT = HERE.parents[3] / "scratch/easy_mill"
 KEY = {
     "mid_half": 4.05,                                              # |y| of the middle layer
     "bar1": (9.2, 15.2, -3.5, 3.5), "bar1_corner_r": 2.2, "bar1_front_r": 1.5, "wedge_tip_r": 1.0, "bar1_out": 9.4, "wedge_out": 14.4,
-    "rod": (-2.0, 1.8), "rod_foot_r": 1.3,                         # hollow corner between first bar and rod, under the rod (1.5 high, so it can't be larger)
+    "rod": (-2.0, 1.8), "rod_foot_r": 2.0,                         # hollow corner between first bar and rod, under the rod: a 4 mm cutter's (only 1.5 high, so it ends at the bar's low edge)
     "bar2": (20.0, 31.0, 13.2), "bar2_out": 7.0, "bar2_top_r": 1.5, "bar2_low_r": 1.0, "web": 27.6, "pocket_r": 2.5,
     "groove_half": 4.2, "groove_floor_r": 0.5,                     # room for the tongue between the two ends of the first bar: one straight pass from above
     "eye": (44.3, -0.1, 3.9), "eye_foot_r": 2.0,
@@ -71,7 +71,7 @@ def rest():
     hollow = lambda u, t, r, su, st: box(min(u, u + su * r), min(t, t + st * r), max(u, u + su * r), max(t, t + st * r)).difference(Point(u + su * r, t + st * r).buffer(r, 96))
     rod = box(u1 - 3, a, c[0], b)
     eye = fill(unary_union([rod, Point(c[0], c[1]).buffer(c[2], 96)]), e).intersection(box(36, -9, 60, 9))
-    low = hollow(u1, a, k, 1, -1).union(box(u1 - 2, a - k, u1, a))
+    low = box(u1 - 2, K["bar1"][2], u1 + k, a).difference(Point(u1 + k, a - k).buffer(k, 96))
     top = hollow(w, 7.6, r, -1, -1).union(box(w - r, 7.6, u3, 10))
     return unary_union([rod, eye, low, box(w, b, u3, 10), hollow(w, b, r, -1, 1), hollow(u3, b, e, 1, 1), top])
 
@@ -119,7 +119,18 @@ def feet(s):
     u1, t0 = K["bar1"][1], 7.6
     m = middle()
     one = S.cut(kp(box(u1 - 0.6, K["rod"][0] - 1, u1 + r, K["rod"][1]), h - 0.5, h + r), rod_cyl((u1 + r, -9), (u1 + r, 9), h + r, r))
-    two = S.cut(kp(box(K["web"] - 2.5, t0 - r, K["bar2"][1] - 0.0, t0 + 0.6), h - 0.5, h + r), rod_cyl((20, t0 - r), (40, t0 - r), h + r, r))
+    bar = bar2()                                                   # the second bar's low edge, round its rear corner too
+    g = S.fuse(kp(box(15, 2, 40, 16), h - 2, h), kp(bar, h - 1, h + 3))
+    occ.synchronize()
+    low, pick = to_key(bar).exterior, []
+    for _, t in gmsh.model.getBoundary(gmsh.model.getBoundary(g, oriented=False), combined=False, oriented=False):
+        bb = gmsh.model.getBoundingBox(1, t)
+        lo, hi = gmsh.model.getParametrizationBounds(1, t)
+        p = gmsh.model.getValue(1, t, [(lo[0] + hi[0]) / 2])
+        if bb[4] - bb[1] < 1e-3 and abs(p[1] - h) < 1e-3 and low.distance(Point(p[0], p[2])) < 0.02:
+            pick.append(t)
+    g = [n for n in occ.fillet([g[0][1]], sorted(set(pick)), [r], removeVolume=True) if n[0] == 3]
+    two = S.both(g, kp(box(K["web"] - 2.5, t0 - r - 0.1, 32, 10), h - 0.5, h + r))
     return [S.mirror(S.both(q, kp(m, h - 1, h + r + 1)), s) for q in (one, two)]
 
 

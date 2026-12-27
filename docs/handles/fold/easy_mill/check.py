@@ -18,11 +18,18 @@ MOVES = {"bow piece": ("short link", "long link left", "long link right", "bone 
          "key": ("bow piece", "body left", "body middle", "body right", "short link", "long link left", "long link right", "bone left", "bone right", "core", "spacer 1", "pin A", "pin B", "lever")}
 
 
+SCREWS = ("M6 left", "M6 middle", "M6 right")
+MOVES |= {n: ("short link", "long link left", "long link right", "bone left", "bone right", "core", "wood left", "wood right") for n in SCREWS}
+
+
 def parts(new):
     N = W.load()
     if new:
         for n, f in (("key", "key"), ("bow piece", "bow")):
             N[n] = W.A.man(trimesh.load(E.OUT / f"{f}.stl"))
+        out = (E.BOW["t"] - 8.0) * E.FN                            # the three M6 sit on the thicker plate's flat rear face: that much farther out
+        for n in SCREWS:
+            N[n] = N[n].translate((float(out[0]), 0.0, float(out[1])))
     return N
 
 
