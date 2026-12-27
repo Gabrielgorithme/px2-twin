@@ -1,0 +1,73 @@
+{
+ "today": {
+  "arm_mm": 5.05,
+  "area_mm2": 29.5,
+  "push_N": {
+   "cocking": 882,
+   "knock folded": 1319
+  },
+  "mean_MPa": {
+   "cocking": 30,
+   "knock folded": 45
+  },
+  "for_0.05_mm_at_the_seat": {
+   "handle_deg": 0.06,
+   "key_travel_mm": 0.86
+  }
+ },
+ "no block": {
+  "arm_mm": 3.9,
+  "area_mm2": 18.0,
+  "push_N": {
+   "cocking": 1142,
+   "knock folded": 1708
+  },
+  "mean_MPa": {
+   "cocking": 63,
+   "knock folded": 95
+  },
+  "for_0.05_mm_at_the_seat": {
+   "handle_deg": 0.07,
+   "key_travel_mm": 1.11
+  }
+ },
+ "nose": {
+  "arm_mm": 10.35,
+  "area_mm2": 22.5,
+  "push_N": {
+   "cocking": 430,
+   "knock folded": 643
+  },
+  "mean_MPa": {
+   "cocking": 19,
+   "knock folded": 29
+  },
+  "for_0.05_mm_at_the_seat": {
+   "handle_deg": 0.03,
+   "key_travel_mm": 0.42
+  }
+ },
+ "whole force along the bow's rear face on the bow piece, N, + up": {
+  "cocking": [
+   -34,
+   45
+  ],
+  "jammed": [
+   -54,
+   111
+  ],
+  "knock folded": [
+   -400,
+   400
+  ],
+  "knock down": [
+   -1825,
+   1467
+  ]
+ },
+ "pin A0 alone, N": {
+  "cocking": 1481,
+  "knock folded": 3670,
+  "knock down": 1018
+ }
+}

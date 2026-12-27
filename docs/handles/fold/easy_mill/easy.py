@@ -22,17 +22,19 @@ OUT = HERE.parents[3] / "scratch/easy_mill"
 KEY = {
     "mid_half": 4.05,                                              # |y| of the middle layer
     "bar1": (9.2, 15.2, -3.5, 3.5), "bar1_corner_r": 2.2, "bar1_front_r": 1.5, "wedge_tip_r": 1.0, "bar1_out": 9.4, "wedge_out": 14.4,
-    "rod": (-2.0, 1.8), "rod_foot_r": 2.0,                         # hollow corner between first bar and rod, under the rod: a 4 mm cutter's (only 1.5 high, so it ends at the bar's low edge)
+    "rod": (-2.0, 1.8), "rod_foot_r": 2.2,                         # hollow corner between first bar and rod, under the rod: a 4 mm cutter's (only 1.5 high, so it ends at the bar's low edge)
     "bar2": (20.0, 31.0, 13.2), "bar2_out": 7.0, "bar2_top_r": 1.5, "bar2_low_r": 1.0, "web": 27.6, "pocket_r": 2.5,
     "groove_half": 4.2, "groove_floor_r": 0.5,                     # room for the tongue between the two ends of the first bar: one straight pass from above
-    "eye": (44.3, -0.1, 3.9), "eye_foot_r": 2.0,
+    "eye": (44.3, -0.1, 3.9), "eye_foot_r": 2.2,
     "floor_r": 1.0,                                                # the cutter's corner, all round the foot of both bars
 }
 BOW = {
     "half_w": 20.3, "z": (-16.7, 7.1), "t": 10.0, "foot_r": 3.0,
     "A0": (19.6, -18.06), "B0": (33.69, -15.57), "pin_d": 8.0, "ear_half": 9.2, "ear_A_r": 6.9, "ear_low": (0.73, -16.55), "ear_B_r": 7.5,
-    "block_half": 2.9, "block_foot_r": 1.0, "block_front_x": 0.3, "block_low": ((0.0, -21.15), (14.0, -26.1)),
-    "slot_half": 4.2, "slot_deg": 15.25, "seat": 6.7, "seat_to": -2.05, "slot_top": -10.3, "slot_wall_r": 1.0, "slot_top_r": 2.1,      # slot square to the plate, cut from the rear beside the screw holes; the seat is its floor, a slope of 15.25 degrees. wall_r: the cutter's corner; top_r: its side
+    "block_half": 2.9, "block_foot_r": 1.0, "block_front": (0.3, -21.3), "block_tip_r": 0.5,
+    "seat": 6.7, "seat_s": (-8.1, -13.3), "slot_half": 4.2, "slot_floor": 11.0, "slot_top": -10.3, "slot_wall_r": 1.0, "slot_top_r": 2.1, "seat_deg": 15.25,
+    # seat: a wall on the nose below the ears, part of the side outline, so cut in the clamping of the two pin holes; seat_s from pin A0 along it. Above -7.6 a 4 mm cutter would touch the ear's round.
+    # slot: square to the plate, flat floor, only clearance, cut from the rear beside the screw holes
     "m6_y": 15.0, "m6_d": 6.6, "bore_d": 11.0, "bore_floor_r": 0.5,      # the middle head sits between the ears; at the outer ones the same cutter only trims the ears' foot round
 }
 K, B = KEY, BOW
@@ -172,9 +174,9 @@ C0, FN, FS = np.array(O2.M.face_pt(I.M6_Z)), np.array(O2.M.N), np.array(O2.M.S)
 to_bow = lambda q: shapely.transform(q, lambda p: C0 + p[:, :1] * FN + p[:, 1:] * FS)
 bp = lambda q, y0, y1, tidy=0.004: S.plate(to_bow(q), y0, y1, tidy)
 pB = lambda x, z: tuple(C0 + FN * x + FS * z)
-_f = math.radians(B["slot_deg"])
-AX, UP = np.array([math.cos(_f), -math.sin(_f)]), np.array([math.sin(_f), math.cos(_f)])      # the slot's cutter: its axis, and up along the seat
-sl = lambda s, d: tuple(np.array(B["A0"]) + UP * s + AX * d)       # s up along the seat from pin A0, d out along the cutter
+_f = math.radians(B["seat_deg"])
+AX, UP = np.array([math.cos(_f), -math.sin(_f)]), np.array([math.sin(_f), math.cos(_f)])      # square to the seat, and up along it
+sl = lambda s, d: tuple(np.array(B["A0"]) + UP * s + AX * d)       # s up along the seat from pin A0, d square to the seat
 
 
 def tangent(p, c, r, side):
@@ -210,19 +212,19 @@ def plate_side():
 
 
 def block():
-    (x0, z0), (x1, z1) = B["block_low"]
-    f = B["block_front_x"]
-    return Polygon([(f, -16), (f, z0 + (z1 - z0) * f / (x1 - x0)), (x1, z1), (x1, -16)])
+    """the nose that carries the seat: its rear side is the seat, its lower side runs back up to the bow"""
+    f, z0 = B["block_front"]
+    return rnd(Polygon([(f, -12), (f, z0), sl(B["seat_s"][1], -B["seat"]), sl(-3, -B["seat"])]), B["block_tip_r"]).union(box(f, -20, 8, -12))
 
 
 def slot_side():
-    """side view of the room for the short link: open below and behind; the seat is its floor, then straight up"""
-    a, b = sl(-22, -B["seat"]), sl(B["seat_to"], -B["seat"])
-    return Polygon([a, b, (b[0], B["slot_top"]), (60, B["slot_top"]), (60, a[1])])
+    """side view of the room for the short link: open below and behind"""
+    x, z = B["slot_floor"], B["slot_top"]
+    return box(x, -45, 60, z)
 
 
 def slot():
-    """cut from the rear with a 4 mm cutter: its corner along the floor, its side in the two upper corners"""
+    """cut from the rear with a 4 mm cutter: its corner along the flat floor, its side in the two upper corners"""
     w = B["slot_half"]
     v = bp(slot_side(), -w, w)
 
@@ -236,21 +238,18 @@ def slot():
             if (ends or bb[4] - bb[1] < 1e-3) and line.distance(Point(m[0], m[2])) < 0.02 and (ends or abs(abs(m[1]) - w) < 1e-3):
                 low.append(t)
         return sorted(set(low))
-    a, b = sl(-22, -B["seat"]), sl(B["seat_to"], -B["seat"])
+    a, b = (B["slot_floor"], -45), (B["slot_floor"], B["slot_top"])
     q = edges(LineString([(b[0] + 0.5, B["slot_top"]), (59, B["slot_top"])]), False)
     assert len(q) == 2, q
     v = [e for e in occ.fillet([v[0][1]], q, [B["slot_top_r"]], removeVolume=True) if e[0] == 3]
-    q = edges(LineString([a, b, (b[0], B["slot_top"])]), True)      # all round the floor
-    floor = [t for t in q if not _across(t, b)]
+    floor = [t for t in edges(LineString([a, b]), True) if not _low_end(t)]      # all round the floor
     return [e for e in occ.fillet([v[0][1]], floor, [B["slot_wall_r"]], removeVolume=True) if e[0] == 3]
 
 
-def _across(t, b):
-    """the line across the floor where the seat turns into the straight wall, and the far lower end"""
+def _low_end(t):
+    """the slot's open lower end"""
     bb = gmsh.model.getBoundingBox(1, t)
-    z = (np.array([(bb[0] + bb[3]) / 2, (bb[2] + bb[5]) / 2]) - C0) @ FS
-    flat = bb[3] - bb[0] < 1e-3 and bb[5] - bb[2] < 1e-3
-    return flat and z < B["slot_top"] - 0.1
+    return max((np.array([bb[i], bb[j]]) - C0) @ FS for i in (0, 3) for j in (2, 5)) < -40
 
 
 def bead(s):
@@ -263,11 +262,12 @@ def bead(s):
 
 
 def under(s):
-    """R1.0 where the low edge of ear and plate stands on the seat block's side: the corner of the cutter that mills round the ear. The block is 6 wide, so the round ends inside the ear's inner face and never meets a bone"""
+    """R1.0 where the low edge of ear and plate stands on the seat block's side: the corner of the cutter that mills round the ear. The block is 5.8 wide, so the round ends inside the ear's inner face and never meets a bone"""
     h, r = B["block_half"], B["block_foot_r"]
     e = unary_union([ear(), box(-6, B["z"][0], 2.0, 0)])
-    (x0, z0), (x1, z1) = B["block_low"]
+    (x0, z0), (x1, z1) = B["block_front"], sl(B["seat_s"][1], -B["seat"])
     k = (z1 - z0) / (x1 - x0)
+    z0 -= x0 * k                                                     # its lower side, taken to x 0
     g = S.fuse(bp(unary_union([Polygon([(-6, 0), (-6, z0 - 6 * k), (20, z0 + 20 * k), (20, 0)]), e]).buffer(0), 0, h), bp(e, h - 1, h + 3))
     occ.synchronize()
     low, pick = to_bow(e).exterior, []
@@ -280,7 +280,7 @@ def under(s):
             pick.append(t)
     assert pick
     g = [n for n in occ.fillet([g[0][1]], sorted(set(pick)), [r], removeVolume=True) if n[0] == 3]
-    return S.mirror(S.both(g, bp(box(B["block_front_x"], -40, 14, -16), h - 0.5, h + r + 0.1)), s)
+    return S.mirror(S.both(g, bp(box(x0, -40, B["slot_floor"], -16), h - 0.5, h + r + 0.1)), s)
 
 
 def bow():

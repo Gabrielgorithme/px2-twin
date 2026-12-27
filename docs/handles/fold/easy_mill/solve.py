@@ -3,6 +3,7 @@ its bones, links and tongue too. Changed: the two solids (easy.py) and what foll
   bow_*    the M6 heads press on rings of 10 mm at x 10 (three flat seats); the plate's pressed edge ends at its lower edge; mesh fine at the slot's floor, ear foot, middle bore
   bow_side_down, bow_side_folded   new: 150 N sideways at mid-grip, the bow piece itself. Half, the other side moves the opposite way; pin forces from grip_a's side solves;
            held under the outer M6's head alone, no help of the bow's face: careful side. "old_" in front: the same on today's piece
+  bow_seat the knock that presses the short link hardest on its seat (all of it on the nose)
   tongue_down, lock_folded   real contact, the whole key; second mesh with --fine
 Run: C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/easy_mill/solve.py [case ...] [--fine] [--mesh]"""
 import hashlib
@@ -32,18 +33,27 @@ S.key, S.bow_piece = (lambda: read("key")), (lambda *a: read("bow"))
 P = lambda x, z, y=0.0: [float(q) for q in (E.pB(x, z)[0], y, E.pB(x, z)[1])]
 N3 = [float(E.FN[0]), 0.0, float(E.FN[1])]
 Y = E.BOW["ear_half"]
+Q = G.Q
+L.SEAT = Q.SEAT = [np.array(E.pB(*E.sl(q, -E.BOW["seat"]))) for q in (E.BOW["seat_s"][0], E.BOW["seat_s"][1] + 0.7)]      # statics again with the new seat: farther from pin A0, so the push is smaller
+SEAT_CASE = max(Q.table().items(), key=lambda t: np.linalg.norm(t[1]["seat"]))      # the knock that presses the seat hardest: a case of its own
 
 
 def spots(z):
     """where the new bow piece can be high: slot floor's corners, the slot's round end, ear foot, middle bore's floor, plate under the outer head"""
     s = lambda a, d, y: P(*E.sl(a, d), y)
-    return ([{"at": s(a, -6.3, 3.4), "r": 2.4, "h": 0.4 * z} for a in (0.0, -2.0, -5.0, -8.0)] + [{"at": P(13.0, -11.5, q), "r": 2.0, "h": 0.4 * z} for q in (0.5, 3.6)] + [{"at": P(33.7, -9.5, 1.0), "r": 3.0, "h": 0.6 * z}]
+    return ([{"at": s(a, -6.3, 3.4), "r": 2.4, "h": 0.4 * z} for a in (-7.0, -10.0)] + [{"at": P(E.BOW["slot_floor"] + 0.3, k, 3.6), "r": 2.0, "h": 0.4 * z} for k in (-13.0, -16.5, -20.0)] + [{"at": P(E.BOW["slot_floor"] + 0.4, -11.5, q), "r": 2.0, "h": 0.4 * z} for q in (0.5, 3.6)] + [{"at": P(33.7, -9.5, 1.0), "r": 3.0, "h": 0.6 * z}]
             + [{"at": P(E.BOW["t"] + 0.8, q, Y + 0.8), "r": 3.0, "h": 0.6 * z} for q in (6.0, 1.0, -4.0, -9.0, -15.5)]
             + [{"at": P(E.BOW["t"] - 0.2, q, y), "r": 1.6, "h": 0.5 * z} for q, y in ((-3.5, 0.5), (3.5, 0.5), (-5.3, 0.5), (5.3, 0.5), (0.0, 5.3), (3.8, 3.8), (-3.8, 3.8), (0.0, 11.6))])
 
 
 def bow(b, z):
-    c = G.bow(b, z)
+    keep = G.bow_key
+    if b == "bow_seat":
+        G.bow_key = lambda _: SEAT_CASE[0]
+        c = G.bow("bow_folded_turn" if Q.foot(SEAT_CASE[1]) > 0 else "bow_folded_back", z)
+        G.bow_key = keep
+    else:
+        c = G.bow(b, z)
     c["name"] = f"easy_{b}"
     for t, y in zip(c["ties"], (0.0, 15.0)):
         t["a"] = {**fe.ball(P(E.BOW["t"], 0, y), 5.0), "centroid": True, "normal": N3, "body": 0}
@@ -77,7 +87,7 @@ def lock(z):
     return c | {"name": "easy_lock_folded", "refine": c["refine"] + s}
 
 
-CASES = {**{b: lambda z, b=b: bow(b, z) for b in G.BOWS}, "bow_side_down": lambda z: bow_side(False, z), "bow_side_folded": lambda z: bow_side(True, z),
+CASES = {**{b: lambda z, b=b: bow(b, z) for b in (*G.BOWS, "bow_seat")}, "bow_side_down": lambda z: bow_side(False, z), "bow_side_folded": lambda z: bow_side(True, z),
          "tongue_down": tongue, "lock_folded": lock}
 OLD = {"old_bow_side_down": False, "old_bow_side_folded": True}
 
