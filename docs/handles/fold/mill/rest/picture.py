@@ -50,7 +50,6 @@ def draw(ax, items, d, up):
 H3 = [("HandleLeft", METAL, (0, 0, 0)), ("HandleMiddle", METAL * .88, (0, 0, 0)), ("HandleRight", METAL, (0, 0, 0))]
 CH = [("HandleCheekLeft", WOOD, None)]
 iso = (-1, -1.25, .9)
-S45 = math.sqrt(.5)
 # row: title, [(caption, items, seen from, up, holds)]
 ROWS = [
     ("Bow body, two halves together", [("1  Inside faces.\nBlank held by its rim", [("HandleLeft", METAL, (0, 0, 0)), ("HandleRight", METAL, "mirror")], (0, -1, 0), (0, 0, 1), "rim"),
@@ -58,8 +57,8 @@ ROWS = [
     ("Bow body, middle", [("1  One side, down to\njust past the middle", [("HandleMiddle", METAL, (0, 0, 0))], (0, -1, 0), (0, 0, 1), "rim"), ("2  Turned over on its\nown four holes", [("HandleMiddle", METAL, (0, 0, 0))], (0, 1, 0), (0, 0, 1), "rim")]),
     ("All three, bolted", [("3  Top edge of all three at once:\nskim, groove, eight riser holes", H3, iso, (0, 0, 1), "vice"), ("On the drill press: rear holes\nwith the drill guide", H3, (-1.6, -.9, .9), (0, 0, 1), "guide")]),
     ("Two long links together", [("1  One side", [("HandleLinkLong", METAL, (0, 0, 0))], (0, -1, 0), (0, 0, 1), "rim"), ("2  Turned over\non two pins", [("HandleLinkLong", METAL, (0, 0, 0))], (0, 1, 0), (0, 0, 1), "rim"),
-                                 ("3  Small cross holes, both links\nin one go, arm at 45 degrees", [("HandleLinkLong", METAL, (0, 0, 0))], (0, -1, 0), (-1, 0, 0), "jaws")]),
-    ("Short link", [("1  One side", [("HandleLinkShort", METAL, (0, 0, 0))], (0, -1, 0), (0, 0, 1), "rim"), ("2  Turned over\non two pins", [("HandleLinkShort", METAL, (0, 0, 0))], (0, 1, 0), (0, 0, 1), "rim"), ("3  Small cross holes,\nboth from the same side", [("HandleLinkShort", METAL, (0, 0, 0))], (0, -1, 0), (S45, 0, -S45), "jaws")]),
+                                 ("3  Small cross holes, both links\nin one go, arm 30 degrees off upright", [("HandleLinkLong", METAL, (0, 0, 0))], (0, -1, 0), (-.966, 0, .259), "jaws")]),
+    ("Short link", [("1  One side", [("HandleLinkShort", METAL, (0, 0, 0))], (0, -1, 0), (0, 0, 1), "rim"), ("2  Turned over\non two pins", [("HandleLinkShort", METAL, (0, 0, 0))], (0, 1, 0), (0, 0, 1), "rim"), ("3  Small cross holes,\nboth from the same side", [("HandleLinkShort", METAL, (0, 0, 0))], (0, -1, 0), (.866, 0, -.5), "jaws")]),
     ("One set-up each", [("Thumb lever", [("HandleLever", METAL, (0, 0, 0))], (.2, 1, .5), (0, 0, 1), "flat"), ("Middle wood\n(its windows go)", [("HandleWoodMiddle", WOOD, (0, 0, 0))], (0, 1, 0), (0, 0, 1), "flat"), ("Two cheeks", [("HandleCheekLeft", WOOD, (0, 0, 0)), ("HandleCheekRight", WOOD, "mirror")], (0, -1, 0), (0, 0, 1), "flat"),
                          ("Three spacers", [("HandleSpacer", METAL, (q, 0, 0)) for q in (-15, 0, 15)], (.3, 1, .5), (0, 0, 1), "flat")]),
 ]
