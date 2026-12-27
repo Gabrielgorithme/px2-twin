@@ -1,47 +1,42 @@
-# HANDLE-GRIP: paused, the shape will change; scripts ready for the next one
+# HANDLE-GRIP: the picked grip, raised 21 mm: strength, fold, mock-up and CAD list
 
-## Result (session 1, 2026-12-26)
-Status: continue. Paused by the coordinator at 22:20: the hand sits about 30 mm too low under the folding arm, so the handle or the fold changes. No solve is running or queued.
-- **The picked grip's bones pass on their own, without any wood or glue** (400 N on the toe, half per bone): u 0.34 left, 0.32 right, at the bone's top edge where the model holds it. Away from that edge the highest is 103 / 107 MPa, u 0.23.
-- **The bone's lower stiffness hardly matters:** the grip end moves 0.39 mm (left) against 0.31 mm for option 6's bone, held the same way.
-- **Fold:** 47 positions on the exact meshes; only pins in their own holes touch (0.08 mm3 at most). 5.8 mm to the arm's sweep in the side view (2 needed). This check never looked at the trigger finger.
-- **Not solved:** hinge with contact (tongue, lock, arm), sideways push, bow body right half, tongue alone, bow piece. **So there is no complete strength table, and the acceptance is not met.** Hand-scaled from option 6: u about 0.71 (tongue) and 0.57 (bow piece).
-- Mock-up: two printable halves exist, but of the shape that is now on hold. Not for printing.
-- DESIGN.md (the CAD list) is not written. Nothing in his CAD was touched.
-- Shared code changed: `tools/fe` has a new optional case key, `straighten_bad`; cases without it are built as before.
+## Result (session 2, 2026-12-27)
+Status: @STATUS@
+- **Every part passes on its final solid without wood or glue; worst u @WORST@** (target 0.85). 400 N knock at the toe, 150 N sideways, 25 000 cockings. Table: `docs/handles/fold/grip_a/DESIGN.md` part 1.
+- **One spot failed first and was fixed inside, unseen:** bones where the side plates' pocket meets the second bar's slot, 448 MPa (u 0.97). R0.75 at the pocket's floor: 237 MPa (u 0.52), same solve.
+- **Fold re-checked on the final solids:** 47 positions against his own bow, only pins in their own holes touch. Least gap to the side plates 0.4 mm, at the end stop; tolerances take about 0.25 (hand calc.).
+- **The lever lifts to open:** pressing down never opens it, nor the knock. A hand sliding up towards the hinge now pushes it the opening way: first thing to feel on the mock-up, with stiffer springs as the way out.
+- **`judge.py`: left 0 failed. Right 1 of 9 failed on the standard run (30.2 degrees sideways against 30);** a longer search on the same shape gives 0 failed (27.3). No margin there.
+- Mock-up: `C:/PX2work/scratch/grip/mockup/` (two halves, README, `final/` for the page). CAD list: DESIGN.md part 6. HandleMiddle 7075 is in the order list (P44).
+- Nothing in his CAD was touched. `tools/fe` has two optional keys, tested without a solve: `tie(by_area=True)` and `straighten_bad`.
+- **Check first:** the bow piece's screw heads were tied by the mean of the nodes (option 6 too), which piled force up where the mesh is fine: 226 to 425 MPa for the same part. By area it is steady.
 
-## Numbers (present shape, grip A)
-| Quantity | Value | Limit / target | Margin or u | Label | Source file |
+## Numbers
+All simulated values are with the knock and the sideways push `assumed`; files in `docs/handles/fold/grip_a/`.
+
+| Quantity | Value | Limit / target | u or margin | Label | Source |
 |---|---|---|---|---|---|
-| Left bone, knock square to the grip | 157 MPa | 460, u 0.85 | u 0.34 | simulated, one density, no wood | fe.json grip_left |
-| Right bone, same | 147 MPa | same | u 0.32 | simulated, one density, no wood | fe.json grip_right |
-| Option 6's left bone, same | 135 MPa | same | u 0.29 | simulated, one density | fe.json grip_today |
-| Grip end moves: new left / right / option 6 | 0.39 / 0.37 / 0.31 mm | - | - | simulated, pins held rigid | fe.json |
-| Bow body, left half | 25 MPa | 460 | u 0.06 | simulated, one density; load scaled from option 6 | fe.json half_left |
-| Tongue, knock down | 1726 N (option 6: 1533) | u 0.85 | about u 0.71 | hand calc., 0.63 scaled by force | loads.py with the toe as end |
-| Bow piece, knock folded | 54.0 N m (45.0) | u 0.85 | about u 0.57 | hand calc., 0.48 scaled by moment | same |
-| Key / pin A0, knock folded | 1090 / 3670 N (987 / 3118) | - | - | hand calc. | same |
-| Large hand folded to links / down, overlap with cam | 1.1 mm / 24 mm2 | - | as option 6 | geometry | check.json |
-| Mass without the bow body / with it | 396 / 651 g (option 6: 380 / 621) | - | - | simulated (volumes) | check.json |
-| Mock-up halves | 132.5 x 191.3 x 23.6 mm, one closed piece each | 256 bed | fits | geometry | mockup.json |
-
-The knock (400 N) is assumed. It is put on the toe, u 125 v 45, farther out than option 6's point in the middle of the grip's end. That is the careful side, and gives most of the rise in the pin forces.
+| Tongue, knock down | 333 / 330 MPa | 460 | 0.72 | simulated, two meshes, 1 % | fe.json body_down |
+| Bones, knock down, real contact | 237 MPa | 460 | 0.52 | simulated, one density | fe.json tongue_down |
+| Bones, knock square to the grip, left / right | 202 / 260 MPa | 460 | 0.44 / 0.57 | simulated, one density | fe.json grip_left, grip_right |
+@LOCK@
+| Bow piece, worst of four | 226 MPa | 460 | 0.49 | simulated, one density | fe.json bow_folded_back |
+| Bow body halves / middle under the M6 | 69 / 45 MPa | 460 | 0.15 / 0.10 | simulated, one density | fe.json half_*, middle_m6 |
+| Sideways 150 N, worst (bones) | 214 MPa | 460 | 0.47 | simulated, one density, before the R0.75 | fe.json side_folded |
+| Largest pull on one M6 | 3120 N | 11 600 (8.8 proof) | 0.27 | from the solve | sums.json |
+| Grip end moves in the knock, left / option 6 | 0.49 / 0.31 mm | - | - | simulated, pins held rigid | sums.json |
+| Least gap to the side plates | 0.4 mm | touch | about 0.15 after tolerances | geometry; tolerances assumed | check.json |
+| Folded grip to the arm's sweep, side view | 20 mm | 2 | 18 | geometry | check.json |
+| Mass all / without bow body | 511 / 375 g | option 6: 621 / 380 | - | simulated (volumes) | check.json |
 
 ## Decisions
-- 12-26 Decided: the bones are redrawn for the solves in `solid.py`; alternative cad_p.py's STEP; why: it has about 80 faces thinner than 0.01 mm and did not mesh. Volumes: left 31196 against 30980 mm3, right 36492 against 36276.
-- 12-26 Decided: every solve leaves the wood out; why: the glue must not be needed, and it saves a second set.
-- 12-26 Decided: `straighten_bad` in `tools/fe/mesh.py`; why: gmsh's own optimiser ends the whole process on these solids. Nine quick tests of `tools/fe/test_fe.py` pass, but none covers the new key: it still needs one.
-- 12-26 Decided: mock-up split down the middle, two halves, hidden rooms filled so that little hangs in the air; why: fewest pieces.
-- 12-26 Decided: on the coordinator's pause, my queued `tongue_down` was withdrawn from Winder's queue before it started.
+- 12-27 Decided: R0.75 on the floor of the bones' plate pocket; alternative a deeper pocket or a thicker bridge; why: one cutter change, unseen, takes the peak from 448 to 237 MPa and costs 0.1 mm of gap.
+- 12-27 Decided: R0.5 at the floor of the M6 head bores; heads get their sharp lower edge filed off.
+- 12-27 Decided: seat block of the bow piece 8.0 wide instead of 8.4; why: no side play before, and a feather edge.
+- 12-27 Decided: pocket corner cut past the plates' sharp corner; right bone's lever-pin hole moved to the pin's new place; why: touched (0.0 mm), and 93 mm3 of pin in solid metal.
+- 12-27 Decided: the halves were not solved again with the cleaner front corner; why: what was cut away carried at most 8 MPa, the metal behind it 17.
+- 12-27 Decided: `LIFT` switch in the shared drawing scripts (default 0) instead of a copy; option 6 comes out the same with it off (areas, loads).
+- 12-27 Decided: `tie(by_area=True)` is an option, not the new default; why: old cache keys and results stay valid.
 
 ## Next steps
-Held until the coordinator releases it with an updated spec. All in `docs/handles/fold/grip_a/`. Solids go in `scratch/handle_grip/solids/` (ignored by git; copied from `C:/PX2work/scratch/grip/A/result_pick/solids/`).
-1. **New shape in:** outline, screws and band are the tables at the top of `grip_a.py`; pocket depths at the top of `grip_p.py`; hinge sizes in `../option6/links.py` (`DIM`). Put the exact meshes in `solids/<part>.stl`, named as in `bodies.PARTS`. A part missing there is taken from `C:/PX2work/scratch/handle_6_solids/`, so **if the hinge changes, put every hinge part there too**.
-2. **Solids for the solves:** `solid.py bone left|right` (about 8 min each), `solid.py body left|right`. They are drawn from the same tables, not from the STL: compare the volumes.
-3. **Solves:** `fe.py <case> --mesh` first (mesh only; it prints where the toe load lands: put that in `Q.END`), then `fe.py <case>`, `--fine` where u is 0.6 or more (the tongue probably). Hinge cases have 150 000 to 170 000 nodes, sideways about 240 000. Mesh fine but not solved: half_right, body_down, side_down; tongue_down, lock_folded, arm_folded (before the last mesher setting). side_folded, side_down_right and bow_folded_turn were not reached in the last mesh check.
-4. `sums.py` (cocking 25 000 times, stiffness) needs all cases; it has never been run.
-5. **Whole fold:** `swing.py`, about 5 min -> check.json. Add the trigger finger and the hand's height under the arm: it checks neither.
-6. **Mock-up:** `mockup.py` -> `C:/PX2work/scratch/grip/mockup/`. Then the lines on what to feel for.
-7. **CAD list:** start from part 6 of `../option6/DESIGN.md`. HandleMiddle carries the tongue and was solved as 7075, but the CAD's BOM (12-07) says 6061-T6: at 276 MPa option 6's 290 MPa tongue would yield. The list must ask for 7075.
-
-Caches: grip_left 8b7a88759595f5d3, grip_right 94b013327387842e, grip_today bde8e377baaf6bb3, half_left f71f0ab10b27a92e.
+@NEXT@

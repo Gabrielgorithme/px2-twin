@@ -175,6 +175,14 @@ def side(case, z):
     return scaled(case, z) | {"h": 3.2 * z, "curvature": 6}
 
 
+def light(case, z):
+    """contact cases of the folded handle: the grip below the joint coarser (its bending is grip_left/right's), the pins, lock and pocket as fine as before"""
+    c = scaled(case, z)
+    own = len(case.get("refine", []))
+    c["refine"] = c["refine"][:own] + [r | {"h": 2.2 * r["h"]} if r["at"][2] < -60 else r for r in c["refine"][own:]]
+    return c | {"h": 3.6 * z, "curvature": 5}
+
+
 def arm_case(z):
     c = F.grip_case("gripa_arm_folded", DEG["arm"], 0.6 * z)
     c["fix"] = [q for q in c["fix"] if "-104" not in json.dumps(q)]      # that flat is gone with the whole bone; the free turn is stopped at one node of the butt
@@ -185,7 +193,7 @@ CASES = {"grip_today": lambda z: today_case(z), "grip_left": lambda z: on("left"
          **{b: lambda z, b=b: bow(b, z) for b in BOWS}, "half_left": lambda z: m6_case("left", z), "half_right": lambda z: m6_case("right", z), "middle_m6": lambda z: m6_case("middle", z),
          "side_down": lambda z: side(on("left", F.side_case, "gripa_side_down", False, z), z), "side_folded": lambda z: side(on("left", F.side_case, "gripa_side_folded", True, z), z),
          "side_down_right": lambda z: side(on("right", F.side_case, "gripa_side_down_right", False, z), z),
-         "tongue_down": lambda z: scaled(F.down_case("gripa_tongue_down", DEG["tongue"], 0.6 * z), z), "lock_folded": lambda z: scaled(F.grip_case("gripa_lock_folded", DEG["lock"], 0.55 * z), z), "arm_folded": lambda z: scaled(arm_case(z), z),
+         "tongue_down": lambda z: scaled(F.down_case("gripa_tongue_down", DEG["tongue"], 0.6 * z), z), "lock_folded": lambda z: light(F.grip_case("gripa_lock_folded", DEG["lock"], 0.77 * z), 1.4 * z), "arm_folded": lambda z: light(arm_case(z), z),
          "body_down": lambda z: body_down(z)}
 PART = {"grip": ("bone",), "half": ("body half",), "middle": ("body middle",), "tongue": F.PART["tongue"], "lock": F.PART["lock"], "arm": F.PART["arm"], "side": F.PART["side"], "body": F.PART["body"], "bow": F.PART["bow"]}
 
