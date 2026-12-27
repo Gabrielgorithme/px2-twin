@@ -477,6 +477,10 @@ Total: **26.26 €** + shipping (not read).
 - **Limb-clamp M4 x 14 (8, two per clamp, through the black POM spacers):** 1.0 N·m, then re-tighten to 1.0 N·m once
   after the first shooting session (POM settles). Not more: at a full M4 hand torque the spacer sees up to 76 MPa.
   Without a torque driver, 1.0 N·m is about 1.5 kg pulled at the end of the long arm (70 mm) of the 3 mm hex key.
+- **Bolt guide between the two inner plates (PLATE-CAD, GUIDE-LUG 12-26; no screws, no glue):** 1. Lay the guide's lugs in the pockets of one inner plate.
+  2. Push the guide down on the pocket floors and check the gap between lug top and pocket roof, front and rear: **a 0.05 mm feeler goes in, a 0.10 mm
+  one does not.** Do the same in the other plate. 3. Close the second inner plate over the pins. The guide must then still move a hair up and down and
+  not rattle along the bow. To take it out, one inner plate has to come off. **After any dry fire** look at the round ends of the guide's front lugs: a bend or a crack means a new guide.
 - **Rear limb-holder M4 x 8 12.9 (K22, 4 screws, two per holder): 2.4 N·m**, with the 3 mm hex key. Without a torque driver: about 3.5 kg pulled at the end of
   the long arm (70 mm). **Tighten twice:** the first time dry, before you mill and ream the pin hole, to settle the faces; at final assembly with medium
   threadlocker (C02) wet on the thread, 2.4, loosen and tighten again to 2.4 one screw at a time before it sets. It gives about 3.3 kN per screw, 2.7 to 4.1 kN
