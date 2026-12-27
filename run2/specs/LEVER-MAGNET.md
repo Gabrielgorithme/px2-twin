@@ -34,3 +34,6 @@ Neither the pockets nor a glued strip works.
 
 ## Work done ahead
 A subagent works ahead on this task since 12-27 18:45: `C:/PX2work/scratch/ahead/LEVER-MAGNET/` (`AHEAD.md`, read only for you). If the page is there, start from it: check its shape against the live CAD and its loads and solves against their sources, then apply; don't solve again what holds. If it isn't there yet, begin with the CAD read-back and look again. Its numbers count only once you have checked them.
+
+## Split, 12-27 19:00 (wins over the lines above)
+SolidWorks was reserved 70 % of its time by tasks that were calculating. So this task doesn't open SolidWorks: it ends with the exact shape, margins old against new, clearances, and one edit script per change in `docs/cad/LEVER-MAGNET/` (reads the live geometry back first and stops if it isn't what the design assumed; corrects the feature that makes the shape, named round dimensions; reads the result back). `SMALL-EDITS-CAD` runs the scripts. The CAD read-back steps above become checks inside the script; geometry here comes from the newest export and records.

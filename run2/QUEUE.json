@@ -2815,14 +2815,18 @@
    "mode": "auto",
    "needs_sw": "read",
    "deps": [
-    "PAD-TURN", "GUIDE-PAD",
+    "PAD-TURN",
+    "GUIDE-PAD",
     "DRYFIRE-PARTS-CAD",
     "CAD-RESYNC-LAST",
     "EFFORT-EYE-AXLE",
     "FIELDS-TODAY",
     "PLATE-CAD",
     "GUIDE-LUG",
-    "HOLDER-PINHOLE", "HOLDER-CAD", "MOUNT-TAKEUP", "KNOB-EDGE"
+    "HOLDER-PINHOLE",
+    "HOLDER-CAD",
+    "MOUNT-TAKEUP",
+    "KNOB-EDGE"
    ],
    "dep_reason": {
     "GUIDE-PAD": "it saves the carriage again; one read-in after it",
@@ -2830,7 +2834,9 @@
     "PLATE-CAD": "one read-in for all these edits",
     "GUIDE-LUG": "the same guide, one read-in after it",
     "KNOB-EDGE": "it may change the mount once more; one read-in after it",
-    "HOLDER-PINHOLE": "the holders again, one read-in after it", "HOLDER-CAD": "one read-in for both edits", "MOUNT-TAKEUP": "it saves the mount again; one read-in after it",
+    "HOLDER-PINHOLE": "the holders again, one read-in after it",
+    "HOLDER-CAD": "one read-in for both edits",
+    "MOUNT-TAKEUP": "it saves the mount again; one read-in after it",
     "FIELDS-TODAY": "it edits the same marks in test_field_shape",
     "EFFORT-EYE-AXLE": "it edits the same Effort rows",
     "DRYFIRE-PARTS-CAD": "the parts it reads",
@@ -2845,7 +2851,8 @@
    "est_h": 1,
    "mem_class": "heavy",
    "test_budget_min": 20,
-   "audit": "full"
+   "audit": "full",
+   "priority": 1
   },
   {
    "id": "DRYFIRE-PARTS-CAD",
@@ -3200,18 +3207,14 @@
    "deps": [
     "HANDLE-CAD-ASM",
     "CAD-RESYNC-MOUNT",
-    "RISER-FRONT-HOLE",
-    "LEVER-RING",
-    "LEVER-MAGNET",
-    "SMALL-PARTS"
+    "SMALL-EDITS-CAD",
+    "HANDLE-EASY-CAD"
    ],
    "dep_reason": {
     "HANDLE-CAD-ASM": "the handle it reads in",
-    "SMALL-PARTS": "the small parts are read in with it",
-    "RISER-FRONT-HOLE": "the riser change is read in with it",
-    "LEVER-MAGNET": "the magnets and plates are read in with it",
-    "LEVER-RING": "the lever change is read in with it",
-    "CAD-RESYNC-MOUNT": "the same data files and scripts"
+    "CAD-RESYNC-MOUNT": "the same data files and scripts",
+    "SMALL-EDITS-CAD": "the small changes are read in with it",
+    "HANDLE-EASY-CAD": "the final handle parts, so one read-in instead of two"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
    "title": "The folding handle reaches the twin",
@@ -3379,13 +3382,11 @@
    "priority": 2,
    "deps": [
     "HANDLE-MILL-PLAN",
-    "HANDLE-CAD-ASM",
-    "CAD-RESYNC-HANDLE"
+    "HANDLE-CAD-ASM"
    ],
    "dep_reason": {
     "HANDLE-MILL-PLAN": "the list of changes it draws",
-    "HANDLE-CAD-ASM": "the assembly it must still fit",
-    "CAD-RESYNC-HANDLE": "one read-in at a time"
+    "HANDLE-CAD-ASM": "the assembly it must still fit"
    },
    "tests": "tests/test_line_endings.py tests/test_drift.py",
    "title": "The handle's parts redrawn for easy milling",
@@ -3396,28 +3397,6 @@
    "est_h": 4,
    "mem_class": "medium",
    "test_budget_min": 10,
-   "audit": "full"
-  },
-  {
-   "id": "CAD-RESYNC-HANDLE-2",
-   "tier": 2,
-   "mode": "auto",
-   "needs_sw": "read",
-   "deps": [
-    "HANDLE-EASY-CAD"
-   ],
-   "dep_reason": {
-    "HANDLE-EASY-CAD": "the parts it reads in"
-   },
-   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
-   "title": "The easier-to-mill handle parts reach the twin",
-   "spec": "run2/specs/CAD-RESYNC-HANDLE-2.md",
-   "acceptance": [
-    "cad_stale lists none of the handle's parts; draw, latched force and bolt energy unchanged."
-   ],
-   "est_h": 1,
-   "mem_class": "heavy",
-   "test_budget_min": 20,
    "audit": "full"
   },
   {
@@ -3463,10 +3442,12 @@
    "mode": "auto",
    "needs_sw": "edit",
    "deps": [
-    "CAD-RESYNC-MOUNT"
+    "CAD-RESYNC-MOUNT",
+    "RISER-FLAT"
    ],
    "dep_reason": {
-    "CAD-RESYNC-MOUNT": "it reads the CAD in; the riser changes after it"
+    "CAD-RESYNC-MOUNT": "it reads the CAD in; the riser changes after it",
+    "RISER-FLAT": "it may remove this hole; his answer first"
    },
    "tests": "tests/test_line_endings.py tests/test_drift.py",
    "title": "The riser's front-most screw hole is too shallow",
@@ -3519,18 +3500,14 @@
    "id": "LEVER-RING",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "edit",
-   "deps": [
-    "CAD-RESYNC-MOUNT"
-   ],
-   "dep_reason": {
-    "CAD-RESYNC-MOUNT": "it reads the CAD in; the lever changes after it"
-   },
+   "needs_sw": "none",
+   "deps": [],
+   "dep_reason": {},
    "tests": "tests/test_line_endings.py tests/test_drift.py",
    "title": "The mid arm's screw clear of the trigger pocket, the crank pin better held",
    "spec": "run2/specs/LEVER-RING.md",
    "acceptance": [
-    "The screw's recess has metal all round, the crank pin's stress is lower than today, nothing touches through the swing, 0 rebuild errors."
+    "Exact shapes, margins old against new, clearances and a ready edit script with its own checks; anything that fails stays out with the reason. SMALL-EDITS-CAD applies it."
    ],
    "est_h": 3,
    "mem_class": "medium",
@@ -3541,18 +3518,14 @@
    "id": "SMALL-PARTS",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "edit",
-   "deps": [
-    "CAD-RESYNC-MOUNT"
-   ],
-   "dep_reason": {
-    "CAD-RESYNC-MOUNT": "it reads the CAD in; these parts change after it"
-   },
+   "needs_sw": "none",
+   "deps": [],
+   "dep_reason": {},
    "tests": "tests/test_line_endings.py tests/test_drift.py",
    "title": "Bolt hold arm, sear cheeks and eccentric bush, better and simpler",
    "spec": "run2/specs/SMALL-PARTS.md",
    "acceptance": [
-    "Each of the three changes is in the CAD with its checks passed, or left out with the reason; 0 rebuild errors."
+    "Exact shapes, margins old against new, clearances and a ready edit script with its own checks; anything that fails stays out with the reason. SMALL-EDITS-CAD applies it."
    ],
    "est_h": 4,
    "mem_class": "medium",
@@ -3581,18 +3554,44 @@
    "id": "LEVER-MAGNET",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "edit",
-   "deps": [
-    "CAD-RESYNC-MOUNT"
-   ],
-   "dep_reason": {
-    "CAD-RESYNC-MOUNT": "it reads the CAD in; these parts change after it"
-   },
+   "needs_sw": "none",
+   "deps": [],
+   "dep_reason": {},
    "tests": "tests/test_line_endings.py tests/test_drift.py",
    "title": "Two small magnets keep the cocking lever folded",
    "spec": "run2/specs/LEVER-MAGNET.md",
    "acceptance": [
-    "Magnets, strip and pockets in the CAD, the plates pass, the magnets keep their gap at the lever's hard stop, both on the shopping list, 0 rebuild errors."
+    "Exact shapes, margins old against new, clearances and a ready edit script with its own checks; anything that fails stays out with the reason. SMALL-EDITS-CAD applies it."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "SMALL-EDITS-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "HANDLE-CAD-ASM",
+    "CAD-RESYNC-MOUNT",
+    "LEVER-RING",
+    "LEVER-MAGNET",
+    "SMALL-PARTS"
+   ],
+   "dep_reason": {
+    "HANDLE-CAD-ASM": "it saves the same assemblies",
+    "CAD-RESYNC-MOUNT": "it reads the CAD in; these parts change after it",
+    "LEVER-RING": "its shape and script",
+    "LEVER-MAGNET": "its shape and script",
+    "SMALL-PARTS": "its shapes and scripts"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Lever ring, magnets, bolt arm and sear go into the CAD together",
+   "spec": "run2/specs/SMALL-EDITS-CAD.md",
+   "acceptance": [
+    "Every change that passed its checks is in the CAD, saved one by one, 0 rebuild errors, one check of the whole bow, one picture old against new per change."
    ],
    "est_h": 3,
    "mem_class": "medium",
