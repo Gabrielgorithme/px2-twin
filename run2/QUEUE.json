@@ -3200,12 +3200,14 @@
    "deps": [
     "HANDLE-CAD-ASM",
     "CAD-RESYNC-MOUNT",
+    "RISER-FRONT-HOLE",
     "LEVER-RING",
     "SMALL-PARTS"
    ],
    "dep_reason": {
     "HANDLE-CAD-ASM": "the handle it reads in",
     "SMALL-PARTS": "the small parts are read in with it",
+    "RISER-FRONT-HOLE": "the riser change is read in with it",
     "LEVER-RING": "the lever change is read in with it",
     "CAD-RESYNC-MOUNT": "the same data files and scripts"
    },
@@ -3560,7 +3562,6 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 2,
    "deps": [],
    "dep_reason": {},
    "tests": "tests/test_line_endings.py",
