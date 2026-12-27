@@ -61,3 +61,6 @@ Repeat the grip halves' reach check with plain 4 mm shanks (0.1 step-off per flu
 
 ## His real cutters (12-27, `run2/lock/6_solidworks.md` "His cutters")
 Plan with what he owns: 4 mm flat, R0.2 or R0.5 with 12 mm flutes and three teeth, smaller flats, a 3 mm ball. He has no 4 mm ball and no 4 mm with R1.0: each place that needs one gets a round he can cut with his own, or a line "buy this" with what it saves. ER11: nut 19 mm across, check with 16 where it is tight.
+
+## From HANDLE-MILL-REST's audit (12-27)
+The links' set-screw holes: the long link reads u 0.78 on a smooth 3.0 hole (400 N knock, assumed) and no solve has the M3 thread's notch. Keep the first turns of thread out of the peak at the pin bore (a plain 3.2 start there, thread further out), or add metal beside the hole; give the number with the thread's notch counted before the links are redrawn.
