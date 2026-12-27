@@ -10,6 +10,7 @@ So the result is the **design of the part**: first does it do its job excellentl
 ## Inputs to use, not re-derive
 - Handoffs and folders of HANDLE-MILL-BONES-1, HANDLE-MILL-BONES-2, HANDLE-MILL-REST, HANDLE-EASY-MILL; HANDLE-CAD-ASM's handoff (what the assembly showed)
 - `docs/handles/fold/grip_a/DESIGN.md`
+- The Fable reviews `C:/PX2work/scratch/handle_review/*/REVIEW.md`. Faults of the drawn parts that the final designs must have solved, each named in the handoff with how: the grip's three M5x20 bottom out (6.6 mm into a 7.0 tap hole); a 0.44 to 0.84 mm web in the lock area of both grip halves; the links' set-screw holes were in no strength solve; nothing locates the three body parts and the bow piece to each other; pin fits (8 m6 dowels) not stated; the middle wood glued to both halves would lock the key and springs in.
 
 ## Lock lines
 `run2/lock/6_solidworks.md`: "His mill's facts", "Shapes for his mill", "Fewer set-ups"; how deep a cutter may go comes from MILL-REACH (`docs/handles/fold/mill/reach/`; read its branch `run2/MILL-REACH` while it isn't merged), never from a guess; internal corners R1.1 or more; "no custom steel parts"; u target 0.85; the look he chose (grip A with the wood on top, its outside shape and knurl).
