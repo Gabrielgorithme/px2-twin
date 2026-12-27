@@ -6,9 +6,8 @@
 - Design case, shot / dry fire (simulated): Tensioner u 0.44 / 0.85, knob 0.56 / 0.65, knob screw 0.51 / 0.71, rear holder 0.65 / 0.58. Before, dry fire was over 1 on the first three (1.28, 1.33, 1.93).
 - Inner plates, cocking only (140.7 N of string): u 0.43, as before (simulated, one density). **Their governing case is the dry fire, solved by PLATE-CAD on the same saved plate: u 0.85 at 9 in 10, worst of 30 replays 1.13.** Their picture is now the 12-26 plate's.
 - Nothing touches over the whole cycle. Safety button to Tensioner 3.9 -> 2.50 mm; nut to guide 1.61 -> 1.47 mm.
-- `cad_stale`: 0 stale Effort rows. `reference.json` still lists the mount's parts **until the coordinator runs the accepts below**; after them only the handle's files stay (replayed 12-27 23:45).
-- **Not run as a test:** the last re-export (Tensioner, rear holders, lower right clamp) came after the 20 min test cap. `test_view_mesh.py` and `test_fe_bow.py` failed just before it; the numbers they check
-  now pass in the export tools' own output (Next steps). They are outside the targeted list, so the merge suite is their first run.
+- `cad_stale` lists none of the mount's parts since the coordinator ran the accepts (12-28); only the new handle's files stay, for CAD-RESYNC-HANDLE.
+- The tests that failed before the last re-export now pass: `test_view_mesh.py` 5, `test_fe_bow.py` 3, `test_field_shape.py` 7 (12-28, 2.3 min).
 
 ## What changed in his CAD since the 12-25 read
 **Nobody listed these, so first:**
@@ -78,7 +77,7 @@ The fields they replace are in `data/fe_fields/_archive/CAD-RESYNC-MOUNT_superse
   field names and peaks in `test_fe_bow`, `test_fe_knob`, `test_fe_riser`, `test_fe_tex`, `test_twin_honest`; `test_field_shape` marks; the knob's 0.35 mm exemption in `test_view_mesh` ended.
   `test_effort` now lists 1080 MPa, the shoulder screw's yield in MOUNT-TAKEUP; it is stricter than the 1100 already there. No limit or tolerance was loosened.
 - 2026-12-27 Decided: the inner plate is meshed from the CAD's STEP, not the twin's facets; why: a 0.002 mm sliver at (-38.34, 3.5 to 4.6, 20.30) in his saved plate makes gmsh hang on the facets. It is nothing to a cutter.
-- 2026-12-27 Decided: one density for the plate (u 0.43, under the 0.6 of the lock's "Precision"); alternative, two densities, about 1 h of Winder's queue.
+- 2026-12-27 Decided: one density for the plate's cocking case (u 0.43, under the 0.6 of the lock's "Precision"; the governing dry fire, u 0.85, is PLATE-CAD's, on two densities at the web); alternative, two densities, about 1 h of Winder's queue.
 - 2026-12-27 Decided: only the two inner plates are drawn finer (0.2 rad between facets, 0.5 elsewhere); the 0.1 mm display check is unchanged. An earlier try to loosen it for one field was refused by the permission guard, rightly.
 - 2026-12-27 Fixed, found by `test_view_mesh`: (1) the knob's picture sat 0.076 mm off, where the solve pushes the knob against its screw; moved back. (2) The rear holder's solve was two halves with the middle plane
   between them drawn as an outside face, up to 2.1 mm inside the part; joined, peaks unchanged (267 / 215 MPa). (3) The lower right clamp's picture follows the 0.1 mm his clamp moved.
@@ -105,8 +104,7 @@ Run by the coordinator 12-28. `cad_stale` now lists only the handle's files. The
 
 ## Next steps
 1. Coordinator, done 12-28: the accepts above. The limb repair saved `A. Riser` 12-27 23:43 (4a0a2341 -> 2c5d76e7, no part file saved); read back in Load, all 269 parts of this read are within 0.00002 mm of their recorded places (`riser_repair_check.json`), so its row carries the new hash.
-2. First run after the last re-export, in the merge suite: `px2_twin/web/3d/test_view_mesh.py`, `tests/test_fe_bow.py`, `tests/test_field_shape.py`. Read from the files: all 51 edge meshes pass, largest median 0.0081 mm
-   (limit 0.01); Tensioner shown against solved 365.0 / 364.9, 102.3 / 102.3, 90.75 / 90.74 MPa (limit 0.1 %); a second `export-all` writes nothing.
-   Passed this session on the new plate: `test_fe_dmesh` 14, `test_fe_move` 11, `test_fe_export` 97, `test_fe_pick` 2, `test_field_shape` 7, `test_fe_knob` 10, `test_fe_tex` 16, `test_twin_honest` 7.
+2. Done 12-28: the three test files not run after the last re-export pass (Result block). Tensioner shown against solved 365.0 / 364.9, 102.3 / 102.3, 90.75 / 90.74 MPa (limit 0.1 %).
+   Passed 12-27 on the new plate: `test_fe_dmesh` 14, `test_fe_move` 11, `test_fe_export` 97, `test_fe_pick` 2, `test_field_shape` 7, `test_fe_knob` 10, `test_fe_tex` 16, `test_twin_honest` 7.
 3. Idea, a CAD follow-on: the missing 0.5 mm chamfer on the right knob hole's top edge.
 4. Idea: about 700 MB of moving-load textures from older plates (`data/fe_fields/mv_*`) are used by no field; only the 12-21 plate's went to `_archive/` here.
