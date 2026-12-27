@@ -1,13 +1,15 @@
 """PLATE-CAD: the saved parts against the solved shape, and the room to the carriage. -> check.json
 
     python -m docs.cad.PLATE-CAD.check cannot be imported by name (dash): run
-    python docs/cad/PLATE-CAD/check.py <plate.step> <mirror.step> <liner.step> [out.json]
+    python docs/cad/PLATE-CAD/check.py <plate.step> <mirror.step> <liner.step> [out.json] [--cad <his CAD.npz>]
 
 1. Shape: distance between the CAD plate's surface and MID-WEB's solved shape `new` (web.py, needs scratch/mw/mid.brep: `web take`), both ways, in
    the changed zone x -14 to 7, z 8 to 23.
 2. Room: MID-WEB's room.py (same carriage, same path, same 0.12 mm points) on the CAD plates and on the liner's pocket walls. The liner's rubbing face
    (|y| 8.0) runs at its designed 0.1 mm beside the slider plate and is left out: its walls are measured to what of the carriage stands inside the
-   notch, |y| < 8.05 (to the slider plate they read 0.1 + 0.05 mm, today's liner too). So is the curved slot, where the carriage's plastic slider touches."""
+   notch, |y| < 8.05 (to the slider plate they read 0.1 + 0.05 mm, today's liner too). So is the curved slot, where the carriage's plastic slider touches.
+3. With --cad (triangles taken by docs/cad/GUIDE-PAD/tess.py): the ten plastic sliders against the bolt guide over the whole travel, tools/pad_room.py.
+   Left out until GUIDE-PAD (12-27), and the deeper guide ran into the front pair."""
 from __future__ import annotations
 
 import json
@@ -101,6 +103,9 @@ def room(X: np.ndarray, tree) -> np.ndarray:
 def main() -> None:
     import trimesh
 
+    cad_npz = sys.argv.pop(sys.argv.index("--cad") + 1) if "--cad" in sys.argv else None
+    if cad_npz:
+        sys.argv.remove("--cad")
     plate, mirror, liner = sys.argv[1:4]
     out = Path(sys.argv[4]) if len(sys.argv) > 4 else Path(__file__).with_name("check.json")
     o = dict(label="simulated on CAD geometry, nominal, mm", shape={}, room={})
@@ -132,6 +137,14 @@ def main() -> None:
         i = int(D.argmin())
         o["room"][n] = dict(least=round(float(D[i]), 3), at=X[i].round(2).tolist(), points=len(X))
         print(n, o["room"][n], flush=True)
+    if cad_npz:
+        from tools import pad_room
+
+        rows = pad_room.room(dict(np.load(cad_npz)), only=lambda n: "BoltGuide" in n)
+        o["pads_to_guide"] = dict(limit=pad_room.GUIDE_ROOM, least=rows[0]["gap"], ok=rows[0]["gap"] >= pad_room.GUIDE_ROOM, rows=rows)
+        print("pads to guide", o["pads_to_guide"]["least"], flush=True)
+    else:
+        print("the plastic sliders were NOT checked against the guide: give --cad <npz>", flush=True)
     out.write_text(json.dumps(o, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
