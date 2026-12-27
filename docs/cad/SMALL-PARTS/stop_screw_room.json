@@ -1,0 +1,94 @@
+{
+ "nut, 10 closed to 55 open": {
+  "tongue": [
+   5.0,
+   -54.3
+  ],
+  "shank": [
+   5.52,
+   -49.3
+  ],
+  "head": [
+   10.55,
+   -56.3
+  ]
+ },
+ "nut, any angle (its stops prevent it)": {
+  "tongue": [
+   0.14,
+   80.0
+  ],
+  "shank": [
+   0.72,
+   84.0
+  ],
+  "head": [
+   5.0,
+   58.0
+  ]
+ },
+ "sear, whole swing": {
+  "tongue": [
+   3.23,
+   10.5
+  ],
+  "shank": [
+   2.7,
+   15.5
+  ],
+  "head": [
+   10.49,
+   7.5
+  ]
+ },
+ "StopBlock98A#1": {
+  "tongue": 5.94,
+  "shank": 5.29,
+  "head": 13.24
+ },
+ "NutStopSleeve#1": {
+  "tongue": 1.8,
+  "shank": 2.75,
+  "head": 5.97
+ },
+ "StopDowel3x24#1": {
+  "tongue": 3.53,
+  "shank": 4.51,
+  "head": 7.72
+ },
+ "MirrorSliderBody_MidPlateV2#1": {
+  "tongue": 3.57,
+  "shank": 5.27,
+  "head": 8.06
+ },
+ "SliderBody_MidPlate2#2": {
+  "tongue": 5.7,
+  "shank": 7.52,
+  "head": 9.26
+ },
+ "SliderBody_MidPlateV2#1": {
+  "tongue": 1.79,
+  "shank": 3.51,
+  "head": 7.15
+ },
+ "SliderBody_MidPlate2#1": {
+  "tongue": 3.92,
+  "shank": 5.78,
+  "head": 8.1
+ },
+ "M2x10#1": {
+  "tongue": 8.44,
+  "shank": 5.25,
+  "head": 2.41
+ },
+ "BoltHoldSpring#1": {
+  "tongue": 6.48,
+  "shank": 5.52,
+  "head": 3.01
+ },
+ "Tensioner#1": {
+  "tongue": 0.33,
+  "shank": 1.53,
+  "head": 7.41
+ }
+}
