@@ -37,7 +37,7 @@ def main(B=None):
         j = np.hypot(*(X - c).T).argmin()
         ax.add_patch(plt.Circle(X[j] + u[j], 4, fill=False, color="#d62728", lw=3, zorder=4))
     ax.text(-90, 47, "Let go of the lever after cocking: the front of the body\njumps up 6 to 7 mm and may stay bent", ha="center", va="center", fontsize=19, weight="bold")
-    ax.text(-90, -21, "grey: at rest     blue: at the top of the jump     red: about 1.4 times what the plates can take", ha="center", fontsize=13)
+    ax.text(-90, -21, "grey: at rest     blue: at the top of the jump     red: about 1.3 times what the plates can take", ha="center", fontsize=13)
     ax.annotate("lever hits here", (-7, 0), (-45, -13), fontsize=13, va="center", arrowprops=dict(arrowstyle="->", lw=2))
     ax.set_xlim(-275, 25)
     ax.set_ylim(-26, 58)

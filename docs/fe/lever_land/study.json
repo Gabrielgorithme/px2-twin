@@ -2260,6 +2260,1049 @@
      2.358
     ]
    }
+  },
+  {
+   "body": "today",
+   "landing": {
+    "energy": 1.484
+   },
+   "worst": [
+    "out: bowl, outer edge",
+    721.5,
+    [
+     -5.09,
+     -0.0
+    ],
+    3.268
+   ],
+   "u_yield": 1.57,
+   "u_fatigue": 2.13,
+   "force_N": {
+    "chain": 836.0,
+    "mid plate": 2993.0,
+    "outer plate": 2137.0
+   },
+   "front_rises_mm": 7.04,
+   "energy_mJ": {
+    "start": 766,
+    "end_body": 572,
+    "end_lever": 194
+   },
+   "static_mm_per_100N": 6.15,
+   "f_Hz": [
+    105.0,
+    128.0,
+    492.0,
+    498.0
+   ],
+   "zones": {
+    "mid: front slot, bottom end": [
+     368.2,
+     [
+      2.51,
+      -6.92
+     ],
+     0.225
+    ],
+    "mid: bowl, outer edge": [
+     531.6,
+     [
+      -5.09,
+      -0.0
+     ],
+     2.203
+    ],
+    "mid: closer slot, lower end": [
+     306.5,
+     [
+      -6.83,
+      4.59
+     ],
+     3.117
+    ],
+    "mid: rear slot, front end": [
+     711.2,
+     [
+      -15.2,
+      8.7
+     ],
+     2.736
+    ],
+    "mid: touch": [
+     277.1,
+     [
+      -5.35,
+      0.15
+     ],
+     2.203
+    ],
+    "mid: long chords": [
+     415.5,
+     [
+      -20.33,
+      2.9
+     ],
+     2.824
+    ],
+    "mid: slots, rear ends": [
+     502.6,
+     [
+      -180.41,
+      15.04
+     ],
+     3.202
+    ],
+    "out: front slot, bottom end": [
+     431.3,
+     [
+      -1.17,
+      -5.99
+     ],
+     1.502
+    ],
+    "out: bowl, outer edge": [
+     721.5,
+     [
+      -5.09,
+      -0.0
+     ],
+     3.268
+    ],
+    "out: closer slot, lower end": [
+     103.1,
+     [
+      -6.85,
+      4.38
+     ],
+     0.203
+    ],
+    "out: rear slot, front end": [
+     577.1,
+     [
+      -16.18,
+      9.05
+     ],
+     2.884
+    ],
+    "out: touch": [
+     367.0,
+     [
+      -5.35,
+      0.16
+     ],
+     3.268
+    ],
+    "out: long chords": [
+     653.9,
+     [
+      -165.77,
+      15.06
+     ],
+     2.533
+    ],
+    "out: slots, rear ends": [
+     358.7,
+     [
+      -175.92,
+      -0.0
+     ],
+     2.442
+    ]
+   }
+  },
+  {
+   "body": "no guide",
+   "landing": {
+    "energy": 1.25
+   },
+   "worst": [
+    "out: long chords",
+    651.8,
+    [
+     -165.77,
+     15.06
+    ],
+    2.588
+   ],
+   "u_yield": 1.42,
+   "u_fatigue": 1.93,
+   "force_N": {
+    "chain": 779.0,
+    "mid plate": 2855.0,
+    "outer plate": 2455.0
+   },
+   "front_rises_mm": 6.34,
+   "energy_mJ": {
+    "start": 645,
+    "end_body": 457,
+    "end_lever": 185
+   },
+   "static_mm_per_100N": 6.15,
+   "f_Hz": [
+    105.0,
+    113.0,
+    492.0,
+    498.0
+   ],
+   "zones": {
+    "mid: front slot, bottom end": [
+     347.0,
+     [
+      2.51,
+      -6.92
+     ],
+     0.242
+    ],
+    "mid: bowl, outer edge": [
+     420.8,
+     [
+      -5.09,
+      -0.0
+     ],
+     3.221
+    ],
+    "mid: closer slot, lower end": [
+     306.4,
+     [
+      -6.83,
+      4.59
+     ],
+     1.84
+    ],
+    "mid: rear slot, front end": [
+     634.0,
+     [
+      -15.2,
+      8.7
+     ],
+     2.842
+    ],
+    "mid: touch": [
+     249.6,
+     [
+      -5.44,
+      -0.0
+     ],
+     3.138
+    ],
+    "mid: long chords": [
+     343.2,
+     [
+      -23.02,
+      2.9
+     ],
+     1.727
+    ],
+    "mid: slots, rear ends": [
+     480.8,
+     [
+      -180.41,
+      15.04
+     ],
+     3.678
+    ],
+    "out: front slot, bottom end": [
+     405.6,
+     [
+      2.71,
+      -6.65
+     ],
+     2.997
+    ],
+    "out: bowl, outer edge": [
+     521.8,
+     [
+      -5.09,
+      -0.0
+     ],
+     1.9
+    ],
+    "out: closer slot, lower end": [
+     93.5,
+     [
+      -6.85,
+      4.38
+     ],
+     0.22
+    ],
+    "out: rear slot, front end": [
+     560.4,
+     [
+      -15.84,
+      8.97
+     ],
+     2.906
+    ],
+    "out: touch": [
+     309.7,
+     [
+      -15.92,
+      -0.0
+     ],
+     3.942
+    ],
+    "out: long chords": [
+     651.8,
+     [
+      -165.77,
+      15.06
+     ],
+     2.588
+    ],
+    "out: slots, rear ends": [
+     305.0,
+     [
+      -170.03,
+      -0.0
+     ],
+     3.214
+    ]
+   }
+  },
+  {
+   "body": "carriage and mid arm half as heavy",
+   "landing": {
+    "energy": 1.25
+   },
+   "worst": [
+    "mid: rear slot, front end",
+    648.0,
+    [
+     -15.51,
+     8.85
+    ],
+    1.988
+   ],
+   "u_yield": 1.41,
+   "u_fatigue": 1.92,
+   "force_N": {
+    "chain": 750.0,
+    "mid plate": 1989.0,
+    "outer plate": 1434.0
+   },
+   "front_rises_mm": 6.69,
+   "energy_mJ": {
+    "start": 645,
+    "end_body": 445,
+    "end_lever": 160
+   },
+   "static_mm_per_100N": 6.15,
+   "f_Hz": [
+    119.0,
+    128.0,
+    492.0,
+    501.0
+   ],
+   "zones": {
+    "mid: front slot, bottom end": [
+     325.4,
+     [
+      2.51,
+      -6.92
+     ],
+     0.243
+    ],
+    "mid: bowl, outer edge": [
+     348.6,
+     [
+      -5.09,
+      -0.0
+     ],
+     1.047
+    ],
+    "mid: closer slot, lower end": [
+     338.7,
+     [
+      -4.29,
+      7.27
+     ],
+     1.46
+    ],
+    "mid: rear slot, front end": [
+     648.0,
+     [
+      -15.51,
+      8.85
+     ],
+     1.988
+    ],
+    "mid: touch": [
+     245.5,
+     [
+      -15.9,
+      -0.0
+     ],
+     1.398
+    ],
+    "mid: long chords": [
+     335.1,
+     [
+      -18.13,
+      9.1
+     ],
+     2.008
+    ],
+    "mid: slots, rear ends": [
+     529.8,
+     [
+      -180.41,
+      15.04
+     ],
+     2.279
+    ],
+    "out: front slot, bottom end": [
+     364.4,
+     [
+      2.51,
+      -6.92
+     ],
+     0.243
+    ],
+    "out: bowl, outer edge": [
+     451.0,
+     [
+      -3.44,
+      -1.24
+     ],
+     3.433
+    ],
+    "out: closer slot, lower end": [
+     89.8,
+     [
+      -6.85,
+      4.38
+     ],
+     0.219
+    ],
+    "out: rear slot, front end": [
+     521.9,
+     [
+      -16.18,
+      9.05
+     ],
+     2.584
+    ],
+    "out: touch": [
+     306.1,
+     [
+      -15.92,
+      -0.0
+     ],
+     3.996
+    ],
+    "out: long chords": [
+     603.3,
+     [
+      -165.77,
+      15.06
+     ],
+     2.973
+    ],
+    "out: slots, rear ends": [
+     337.3,
+     [
+      -180.73,
+      -0.0
+     ],
+     2.387
+    ]
+   }
+  },
+  {
+   "body": "carriage and mid arm 1.5 x as heavy",
+   "landing": {
+    "energy": 1.25
+   },
+   "worst": [
+    "out: long chords",
+    629.2,
+    [
+     -165.77,
+     15.06
+    ],
+    3.392
+   ],
+   "u_yield": 1.37,
+   "u_fatigue": 1.86,
+   "force_N": {
+    "chain": 814.0,
+    "mid plate": 3873.0,
+    "outer plate": 2345.0
+   },
+   "front_rises_mm": 6.3,
+   "energy_mJ": {
+    "start": 645,
+    "end_body": 447,
+    "end_lever": 198
+   },
+   "static_mm_per_100N": 6.15,
+   "f_Hz": [
+    94.0,
+    128.0,
+    492.0,
+    497.0
+   ],
+   "zones": {
+    "mid: front slot, bottom end": [
+     351.6,
+     [
+      2.51,
+      -6.92
+     ],
+     0.245
+    ],
+    "mid: bowl, outer edge": [
+     337.0,
+     [
+      -3.44,
+      -1.24
+     ],
+     0.241
+    ],
+    "mid: closer slot, lower end": [
+     264.5,
+     [
+      -6.83,
+      4.59
+     ],
+     0.227
+    ],
+    "mid: rear slot, front end": [
+     600.8,
+     [
+      -15.2,
+      8.7
+     ],
+     3.719
+    ],
+    "mid: touch": [
+     206.4,
+     [
+      -5.44,
+      -0.0
+     ],
+     3.163
+    ],
+    "mid: long chords": [
+     343.2,
+     [
+      -18.13,
+      2.9
+     ],
+     3.352
+    ],
+    "mid: slots, rear ends": [
+     449.8,
+     [
+      -180.41,
+      15.04
+     ],
+     2.649
+    ],
+    "out: front slot, bottom end": [
+     390.2,
+     [
+      2.51,
+      -6.92
+     ],
+     0.247
+    ],
+    "out: bowl, outer edge": [
+     570.9,
+     [
+      -5.09,
+      -0.0
+     ],
+     1.573
+    ],
+    "out: closer slot, lower end": [
+     94.0,
+     [
+      -6.85,
+      4.38
+     ],
+     0.219
+    ],
+    "out: rear slot, front end": [
+     509.9,
+     [
+      -16.18,
+      9.05
+     ],
+     2.986
+    ],
+    "out: touch": [
+     321.4,
+     [
+      -15.57,
+      -0.0
+     ],
+     1.801
+    ],
+    "out: long chords": [
+     629.2,
+     [
+      -165.77,
+      15.06
+     ],
+     3.392
+    ],
+    "out: slots, rear ends": [
+     333.9,
+     [
+      -183.42,
+      -0.0
+     ],
+     3.171
+    ]
+   }
+  },
+  {
+   "body": "rear held at the two front holes only",
+   "landing": {
+    "energy": 1.25
+   },
+   "worst": [
+    "mid: rear slot, front end",
+    683.6,
+    [
+     -15.51,
+     8.85
+    ],
+    2.862
+   ],
+   "u_yield": 1.49,
+   "u_fatigue": 2.02,
+   "force_N": {
+    "chain": 789.0,
+    "mid plate": 1936.0,
+    "outer plate": 2063.0
+   },
+   "front_rises_mm": 6.73,
+   "energy_mJ": {
+    "start": 645,
+    "end_body": 515,
+    "end_lever": 130
+   },
+   "static_mm_per_100N": 6.17,
+   "f_Hz": [
+    105.0,
+    128.0,
+    492.0,
+    498.0
+   ],
+   "zones": {
+    "mid: front slot, bottom end": [
+     368.6,
+     [
+      2.28,
+      -7.15
+     ],
+     3.076
+    ],
+    "mid: bowl, outer edge": [
+     359.1,
+     [
+      -3.53,
+      -0.93
+     ],
+     1.998
+    ],
+    "mid: closer slot, lower end": [
+     341.1,
+     [
+      -4.29,
+      7.27
+     ],
+     3.33
+    ],
+    "mid: rear slot, front end": [
+     683.6,
+     [
+      -15.51,
+      8.85
+     ],
+     2.862
+    ],
+    "mid: touch": [
+     240.1,
+     [
+      -15.2,
+      -0.0
+     ],
+     3.372
+    ],
+    "mid: long chords": [
+     358.4,
+     [
+      -36.74,
+      2.9
+     ],
+     2.335
+    ],
+    "mid: slots, rear ends": [
+     522.7,
+     [
+      -180.41,
+      15.04
+     ],
+     2.747
+    ],
+    "out: front slot, bottom end": [
+     377.1,
+     [
+      2.51,
+      -6.92
+     ],
+     0.248
+    ],
+    "out: bowl, outer edge": [
+     547.3,
+     [
+      -5.09,
+      -0.0
+     ],
+     1.013
+    ],
+    "out: closer slot, lower end": [
+     97.6,
+     [
+      -6.85,
+      4.38
+     ],
+     0.22
+    ],
+    "out: rear slot, front end": [
+     518.7,
+     [
+      -16.18,
+      9.05
+     ],
+     3.439
+    ],
+    "out: touch": [
+     300.0,
+     [
+      -5.44,
+      -0.0
+     ],
+     1.013
+    ],
+    "out: long chords": [
+     627.4,
+     [
+      -165.77,
+      15.06
+     ],
+     3.18
+    ],
+    "out: slots, rear ends": [
+     359.4,
+     [
+      -184.12,
+      -0.0
+     ],
+     3.267
+    ]
+   }
+  },
+  {
+   "body": "cure: outer plates 3 mm instead of 2",
+   "landing": {
+    "energy": 1.25
+   },
+   "worst": [
+    "mid: rear slot, front end",
+    567.8,
+    [
+     -15.51,
+     8.85
+    ],
+    2.798
+   ],
+   "u_yield": 1.23,
+   "u_fatigue": 1.68,
+   "force_N": {
+    "chain": 797.0,
+    "mid plate": 2094.0,
+    "outer plate": 1952.0
+   },
+   "front_rises_mm": 5.73,
+   "energy_mJ": {
+    "start": 645,
+    "end_body": 466,
+    "end_lever": 180
+   },
+   "static_mm_per_100N": 4.99,
+   "f_Hz": [
+    111.0,
+    128.0,
+    492.0,
+    499.0
+   ],
+   "zones": {
+    "mid: front slot, bottom end": [
+     302.1,
+     [
+      2.51,
+      -6.92
+     ],
+     0.244
+    ],
+    "mid: bowl, outer edge": [
+     414.5,
+     [
+      -5.09,
+      -0.0
+     ],
+     3.889
+    ],
+    "mid: closer slot, lower end": [
+     367.0,
+     [
+      -4.41,
+      7.6
+     ],
+     3.698
+    ],
+    "mid: rear slot, front end": [
+     567.8,
+     [
+      -15.51,
+      8.85
+     ],
+     2.798
+    ],
+    "mid: touch": [
+     236.7,
+     [
+      -5.44,
+      -0.0
+     ],
+     3.93
+    ],
+    "mid: long chords": [
+     351.3,
+     [
+      -20.89,
+      2.9
+     ],
+     3.258
+    ],
+    "mid: slots, rear ends": [
+     478.1,
+     [
+      -180.41,
+      15.04
+     ],
+     2.451
+    ],
+    "out: front slot, bottom end": [
+     315.4,
+     [
+      2.28,
+      -7.15
+     ],
+     2.403
+    ],
+    "out: bowl, outer edge": [
+     470.4,
+     [
+      -5.09,
+      -0.0
+     ],
+     0.668
+    ],
+    "out: closer slot, lower end": [
+     87.8,
+     [
+      -7.0,
+      4.46
+     ],
+     0.22
+    ],
+    "out: rear slot, front end": [
+     442.6,
+     [
+      -15.84,
+      8.97
+     ],
+     2.786
+    ],
+    "out: touch": [
+     249.6,
+     [
+      -15.57,
+      -0.0
+     ],
+     1.061
+    ],
+    "out: long chords": [
+     524.9,
+     [
+      -165.77,
+      15.06
+     ],
+     2.982
+    ],
+    "out: slots, rear ends": [
+     303.2,
+     [
+      -170.03,
+      -0.0
+     ],
+     2.447
+    ]
+   }
+  },
+  {
+   "body": "cure: rounder slot end in the outer plate",
+   "landing": {
+    "energy": 1.25
+   },
+   "worst": [
+    "out: long chords",
+    682.6,
+    [
+     -165.03,
+     14.13
+    ],
+    2.565
+   ],
+   "u_yield": 1.48,
+   "u_fatigue": 2.02,
+   "force_N": {
+    "chain": 789.0,
+    "mid plate": 3519.0,
+    "outer plate": 1712.0
+   },
+   "front_rises_mm": 6.63,
+   "energy_mJ": {
+    "start": 645,
+    "end_body": 476,
+    "end_lever": 169
+   },
+   "static_mm_per_100N": 6.3,
+   "f_Hz": [
+    103.0,
+    128.0,
+    492.0,
+    498.0
+   ],
+   "zones": {
+    "mid: front slot, bottom end": [
+     337.3,
+     [
+      2.51,
+      -6.92
+     ],
+     0.243
+    ],
+    "mid: bowl, outer edge": [
+     342.2,
+     [
+      -3.53,
+      -0.93
+     ],
+     1.906
+    ],
+    "mid: closer slot, lower end": [
+     296.7,
+     [
+      -6.83,
+      4.59
+     ],
+     3.153
+    ],
+    "mid: rear slot, front end": [
+     675.3,
+     [
+      -15.51,
+      8.85
+     ],
+     2.87
+    ],
+    "mid: touch": [
+     228.8,
+     [
+      -15.9,
+      -0.0
+     ],
+     3.314
+    ],
+    "mid: long chords": [
+     372.9,
+     [
+      -36.74,
+      2.9
+     ],
+     2.639
+    ],
+    "mid: slots, rear ends": [
+     507.3,
+     [
+      -180.41,
+      15.04
+     ],
+     2.517
+    ],
+    "out: front slot, bottom end": [
+     382.0,
+     [
+      -1.22,
+      -5.66
+     ],
+     1.526
+    ],
+    "out: bowl, outer edge": [
+     472.7,
+     [
+      -3.44,
+      -1.24
+     ],
+     0.237
+    ],
+    "out: closer slot, lower end": [
+     92.9,
+     [
+      -6.85,
+      4.38
+     ],
+     0.221
+    ],
+    "out: rear slot, front end": [
+     500.8,
+     [
+      -15.84,
+      8.97
+     ],
+     2.989
+    ],
+    "out: touch": [
+     265.2,
+     [
+      -14.17,
+      -0.0
+     ],
+     0.613
+    ],
+    "out: long chords": [
+     682.6,
+     [
+      -165.03,
+      14.13
+     ],
+     2.565
+    ],
+    "out: slots, rear ends": [
+     345.6,
+     [
+      -180.07,
+      -0.0
+     ],
+     3.304
+    ]
+   }
   }
  ]
 }
