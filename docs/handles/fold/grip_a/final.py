@@ -1,5 +1,5 @@
-"""HANDLE-GRIP: the final exact meshes of the raised handle -> scratch/handle_grip/final/*.stl, real place (frame B). hinge_up/1's own files (read only), with three changes
-of HANDLE-GRIP: the bow piece redrawn with a seat block 0.2 mm off the bones each side (up.py bow); the lever pin's hole in the right bone moved to the pin's new place; the pocket for the frame's front plates cut past the plates' sharp corner in bones, woods and core. Also handle.json, motion.json and bow_black_screws.json in the page's format -> PAGE, with the four changed parts replaced.
+"""HANDLE-GRIP: the final exact meshes of the raised handle -> scratch/handle_grip/final/*.stl, real place (frame B). hinge_up/1's own files (read only), with four changes
+of HANDLE-GRIP: the bow piece redrawn with a seat block 0.2 mm off the bones each side (up.py bow); the lever pin's hole in the right bone moved to the pin's new place; the R0.75 at the foot of the first bar of the key; the pocket for the frame's front plates cut past the plates' sharp corner in bones, woods and core. Also handle.json, motion.json and bow_black_screws.json in the page's format -> PAGE, with the five changed parts replaced.
 Run: python final.py"""
 import json
 import shutil
@@ -30,8 +30,9 @@ def page():
     new = {r["id"]: r for r in P.records({n: low(n) for n in ("bone left", "bone right", "core")}) if r["id"] in ("bone left", "bone right", "core")}
     bake = sys.modules["bake"]
     old = {r["id"]: r for r in src}
-    v, f = bake.arrays(P.small(low("bow piece"), 0.005, 6))
-    new["bow piece"] = bake.record("bow piece", "al", "bow", v, f, id="bow piece", set="A", apart=0)
+    for n in ("bow piece", "key"):
+        v, f = bake.arrays(P.small(low(n), 0.005, 6))
+        new[n] = bake.record(n, "al", old[n]["group"], v, f, id=n, set="A", apart=0)
     for n, r in new.items():
         r.update({k: q for k, q in old[n].items() if k not in r or k in ("name", "mat", "group", "apart", "set")})
         r["lo"] = [r["lo"][0], r["lo"][1], round(r["lo"][2] + I.LIFT, 5)]
