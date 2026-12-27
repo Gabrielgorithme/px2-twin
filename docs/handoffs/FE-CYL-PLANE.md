@@ -1,6 +1,6 @@
 # FE-CYL-PLANE: the wrong clamp is fixed in the FE tool, and no current margin moves
 
-## Result (session 1, 2026-12-27)
+## Result (session 1 and a test rework, 2026-12-27)
 Status: ready.
 - **No margin got worse. Nobody has to act.** One current number came from a model with the fault: today's sear, latched at 600 N. Solved again on two meshes: 271 MPa, u 0.59, as before (simulated).
 - **The fault:** where a bore held with `cyl=` meets a plane held with a plain fix, CalculiX read the plane's direction in the bore's axes and clamped the turn. On a lever with a free pin the stop took 79 N instead of the 150 N of the hand sum; now 150.0 N.
@@ -8,6 +8,7 @@ Status: ready.
 - **Old wrong results can't come back unseen:** such a case gets a second key and is solved again; loading the old key prints a warning.
 - **Every kept solve was checked, not only the listed files:** 832 decks with turned axes, 86 with the fault, 58 of those solved. Table: `docs/fe/CYL_PLANE.md`.
 - Two neighbours of the fault: a tie on turned nodes is now refused; a load on a `rect=` hold only warns (still read in the hold's axes; 1.9 N of 333 N in the guide case looked at).
+- **Rework:** the twin's sear colours now come from the new solve (key `74f5455de9f03d36` -> `5abc9cd6506c7ddc`): peak 270.5 MPa both, largest change at a twin vertex 0.94 MPa.
 - **Check first:** `mixed_axes` and `_joint_hold` in `tools/fe/ccx.py`, `result_key` in `tools/fe/api.py`, the lever test.
 
 ## Numbers
@@ -28,7 +29,7 @@ Status: ready.
 - 12-27 Decided: a tie on turned nodes is an error; only two unsolved runs of handle option 6 ever had it.
 - 12-27 Decided: loads on `rect=` holds warn and are not converted; why: the spec keeps results of cases without shared nodes unchanged.
 - 12-27 Decided: only the sear was solved again; why: every other affected solve belongs to a shape that was replaced or not picked.
-- 12-27 Decided: the twin's sear picture keeps its old key; why: same nodes, same stresses, nothing to see.
+- 12-27 Decided: the twin's sear colours are exported again from the new solve (replaces "keeps its old key"); why: `test_fe_fields_manifest_and_exported_v11` rightly wants the picture and `results.json` to name the same solve. Test unchanged.
 - 12-27 Decided: option 6's `tongue_down` and `lock_folded` marked not valid in its own files (HANDLE-GRIP's audit note).
 
 ## Next steps

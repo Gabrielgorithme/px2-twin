@@ -47,4 +47,4 @@ Today's sear (saved 12-24), latched, 600 N, friction 0.30, limit 460 MPa. Two si
 | Mesh A, 168 000 nodes | `3e7c8072b4d783a3` | `12718dd9970c47be` | 270.8 MPa | 270.8 MPa | 0.589 |
 | Mesh B, 192 000 nodes, 0.1 mm at the spots | `74f5455de9f03d36` | `5abc9cd6506c7ddc` | 270.5 MPa | 270.5 MPa | 0.588 |
 
-Simulated, two meshes. Largest change anywhere in mesh B: 1.1 MPa, at a support node (37 to 38 MPa). The 22 spots read by the study moved by 0.1 MPa at most. The twin's sear picture still names the old key; its stresses are the same.
+Simulated, two meshes. Largest change anywhere in mesh B: 1.1 MPa, at a support node (37 to 38 MPa). The 22 spots read by the study moved by 0.1 MPa at most. The twin's sear colours are exported from the new mesh B solve: same peak vertex and 270.5 MPa, no vertex moved by more than 0.94 MPa.
