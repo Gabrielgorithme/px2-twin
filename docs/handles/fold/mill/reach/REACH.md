@@ -1,6 +1,6 @@
 # How deep his small cutters can go in aluminium
 
-**Final, 12-27, 18:25.** It replaces the provisional table of 16:56; what changed is just below. Everything is `simulated` from sourced inputs, except what is marked `assumed`. Nothing here is measured on his mill. The least known input is how stiff it is.
+**Final, 12-27, 18:18.** It replaces the provisional table of 16:56; what changed is just below. Everything is `simulated` from sourced inputs, except what is marked `assumed`. Nothing here is measured on his mill. The least known input is how stiff it is.
 
 "Out" = how far the cutter stands out of the collet: the depth plus about 2 mm. 24 000 rpm, 3 flutes, climb cuts, 7075 unless said.
 
@@ -17,7 +17,7 @@ Side cuts 0.2 mm wide at 2000 mm/min, with a neck slimmer than the flutes. "Limi
 | 40 to 45 mm | finishing and small bits only | 0.5 deep | 0.2 | 0.08 | 0.5 to 0.7 | 0 to 0.1 | no |
 
 - **6061** goes a little deeper: at 30 mm out 11 deep is quiet, at 35 mm out 8 deep; from 40 on it is the same.
-- **Without a slim neck** (straight 4 mm shank): count 5 mm less reach, and the shank rubs a finished wall above the flutes.
+- **Plain 4 mm shank and short flutes** (8 to 12): same depths, but the shank rubs a little on the wall above the flutes. **Long flutes** (over 15): count 5 mm less reach, they bend more.
 - **Don't slow the feed on a long cutter. Take less width.** Under about 0.02 mm per tooth (1500 mm/min) the edge rubs more than it cuts, and it starts to sing. At 30 mm out a 0.1 mm finishing cut sings at 1000 mm/min and is quiet at 2000.
 
 ### What changed against the provisional table
@@ -105,7 +105,7 @@ Rule of thumb: 4 mm to 30 out, 3 mm to 25, 2 mm to 20. Finishing 0.1 with the 3 
 | **From below, square** | 13.9 | 16 | 3 min | 8 min | 0.02 to 0.03 | 0.002 |
 
 - **How, from the rear:** 4 mm short to 13 deep; then the long one, from the open lower side, loops with 0.2 between them, layers of 4 (start with 1). 0.2 left on the walls, then 0.1 passes 8 high.
-- **The cutter must have at least 30.5 mm of slim neck**, or a plain 4 mm shank. The Gühring one stops at 30: too short by a hair, its 6 mm shank would touch the wall. A slot 1 to 2 mm shallower brings it inside.
+- **The cutter must have at least 30.5 mm of slim neck**, or a plain 4 mm shank, and an R1 corner for the round along the slot's floor. The Gühring one stops at 30: too short by a hair, its 6 mm shank would touch the wall. A slot 1 to 2 mm shallower brings it inside.
 - **From below is the calm way:** half the depth and nothing to fear even if unlucky. It costs one more set-up, and the seat's slope then has to come from somewhere else. **Keep the drawing. Go to the way from below if the test cut sings at 30 out with layers of 1.**
 - The arms are 5 mm thick. They are backed by the metal over the slot, so the real bend is less than in the table.
 
