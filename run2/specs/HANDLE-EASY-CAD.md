@@ -39,3 +39,6 @@ On the saved parts, solve again the 150 N sideways cases and the left half alone
 ## From HANDLE-CAD-ASM's audit (12-27, passed)
 - **HandleBowPiece:** its bow face and M6 seats sit on the bow body's rear face at 23.224 degrees, the hinge was solved on 23.0. Turn the bow face and seats by that 0.22 against the pin bores, then `Key_Gap` back from 1.25 to 0.5 and the key against HandleMiddle's tongue again: 0 overlap. The key's strength and the lock's feel were never solved at the 0.75 mm shorter engagement.
 - **Folded end:** the hard stop and the key's notch fall at the same angle (118.75; the short link is 0.097 mm3 into the bow piece). Give the stop or the notch 0.2 to 0.3 mm so the key drops in with milling tolerance.
+
+## From HANDLE-MILL-REST's audit (12-27, passed)
+Long link, set-screw hole at the handle end: the peak (359 MPa, u 0.78; 387, u 0.84 at the allowed set-up error) sits where the screw hole opens into the pin bore, and no solve has the M3 thread's notch. Break that edge with a small chamfer, or keep the thread short of the bore if the screw still reaches the pin's notch, and solve the link again as drawn.
