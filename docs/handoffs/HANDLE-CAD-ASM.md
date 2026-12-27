@@ -1,7 +1,7 @@
 # HANDLE-CAD-ASM: the folding handle is in his assembly; one overlap comes from a part
 
 ## Result (session 1, 2026-12-27)
-Status: continue. The last save (PX2.SLDASM) and the read-back from disk are open: Next steps 1 and 2.
+Status: continue. All CAD edits are saved in his files; the read-back from disk, the picture and the records are left (Next steps).
 - **In his CAD (A. Handles):** old swivel handle out with its mates (files stay on disk), 37 new parts in, 0 errors, no mate in error. One angle, `Fold_A@Handle_Fold`, folds it: 6 = down, 118.75 = folded; `Handle_Limits` refuses 125. Configurations `Down` (was `Default`) and `Folded`. The key follows the angle through one equation, lever and crank follow the key. 18 screws, pins and spacers have their rotation locked.
 - **Known fault, not a pass:** at its solved place the key overlaps HandleMiddle's tongue by 1.20 mm3, about 0.04 mm deep on average. The bow body's rear face stands at 23.22 degrees, the hinge was solved on 23.0, and HandleBowPiece's face is square to its pins: the whole handle sits 0.23 degrees round. No part changed for it; the CAD shows the key 0.75 mm less far in, where the tongue would stop it (`Key_Gap` 1.25 instead of 0.5, `SEATED` in `asm_conf.py`; back to 0.5 when the bow piece is corrected).
 - **Clearances:** 16 positions, limbs and strings latched and at rest: no other real overlap but threads and spring rooms. Triangles also show slivers of up to 0.3 mm3 on pins, woods and cheeks; SolidWorks' exact solids give 0 on the four such pairs tried. HandlePinShort in the bow piece (0.22) was not tried. Nearest bow part 0.42 mm (side plate, solved 0.40).
@@ -13,7 +13,8 @@ Check first: `docs/cad/HANDLE-CAD-ASM/clearances.json`, then the bow piece's ang
 ## Numbers
 | Quantity | Value | Limit / target | Margin | Label | Source |
 |---|---|---|---|---|---|
-| Rebuild errors, A. Handles, Down / Folded | 0 / 0 | 0 | - | simulated (CAD) | `asm_conf.py` output |
+| Rebuild errors, A. Handles Down / Folded; PX2 Load / Preload (both had errors before) | 0 / 0; 0 / 0 | 0 | - | simulated (CAD) | `asm_conf.py`, `px2_edit.py` |
+| Cocking arm to folded handle / to left cheek | 36 / 10.9 mm | 2 | 34 / 8.9 | simulated (7 arm angles) | `arm_turn` in `clear.py` |
 | Fold angle down / folded; pins A, B folded | 6 / 118.75 deg; (-337.26, -13.18), (-353.35, -17.07) | solved (-337.22, -13.28), (-353.28, -17.22) | 0.1-0.2 mm off (the 0.23 deg) | simulated (CAD) | `asm_fold.py` |
 | Bones to side plates, down | 0.42 / 0.45 mm | 0.40 | +0.02 | simulated (triangles) | `clearances.json` |
 | Woods, key to side plates | 0.45 / 0.55 mm | 0.50 | within 0.1 | simulated | same |
@@ -24,7 +25,7 @@ Check first: `docs/cad/HANDLE-CAD-ASM/clearances.json`, then the bow piece's ang
 | A. Handles mass (hidden master HandleStock, 43 g, counted in both) | 552 -> 734 g | - | +182 g | simulated (CAD), Teak for walnut | SolidWorks |
 | Its centre of gravity, A. Handles frame | (19.7, -1.4, -28.2) -> (22.7, -0.8, -33.2) mm | - | 3 rearward, 5 lower | simulated (CAD) | SolidWorks |
 | PX2 before | 1875 g, CoG (-217.5, 0.4, 11.0) | - | after: not read yet | simulated (CAD) | `readback.py` |
-| Moved, Load / Preload (rehearsal on copies) | 0 / up to 0.010 mm (arm, slider) | 0.001 mm | Preload over: free play; his own file moves 0.06 by switching configuration | simulated (CAD), turn counted at 150 mm | `px2_edit.py` |
+| Moved in PX2, Load / Preload | 0 / up to 0.010 mm (arm, slider) | 0.001 mm | Preload over: free play; his own file moves 0.06 by switching configuration | simulated (CAD), turn counted at 150 mm | `px2_edit.py` |
 
 **Cheeks, `sketch_quality`:** both parts editable yes, agent standard yes; Sketch_Step fully defined, 6 segments, 5 named dimensions. **`patch_audit`:** 0 patches in both.
 | `edit_test` (copies) | Change | Right / left, mm3 | Errors | Came back |
@@ -49,7 +50,7 @@ Check first: `docs/cad/HANDLE-CAD-ASM/clearances.json`, then the bow piece's ang
 3. Yes: 0.095 mm3 at 118.75, clear at 118.69.
 4. Yes, both.
 5. Right about `clr_mesh.py`; fixed (component's own bodies, HandleStock out), not run again yet. The result was not touched by it: `clear.py` uses the per-configuration meshes `HandleLinkLong_Right` and `HandleSpring_Rear`.
-6. Added (`arm_turn` in `clear.py`); first figure 10.9 mm to the left cheek at the rear stop; the run over the whole way, handle apart from the cheeks (solved 20), is Next step 3.
+6. Added (`arm_turn` in `clear.py`); folded handle to the arm at least 36 mm in 3D (solved 20 in the side view), the left cheek on the bow body 10.9 mm, both at the rear stop (seven arm angles, 80 to 132.7 degrees from rest; the whole way is Next step 3).
 7. Kept both: the spec asks for limits. Quiet after save, close and reopen in PX2, both configurations (copies r1 and r2, 0 errors).
 8. `Concentric21` was already suppressed and tied SliderBody_MidPlate2-1 to `M4x30-5`, a screw that no longer exists: it held nothing. In Load nothing moved without it.
 Worth doing: rotation locked on all 18. Cheeks: floor on floor, 0 overlap; `Cheek*_Front`, side woods and springs stay as they are, since those parts get redrawn. The mate scripts replay start to finish (`run_asm.py`).
@@ -62,7 +63,7 @@ Worth doing: rotation locked on all 18. Cheeks: floor on floor, 0 overlap; `Chee
 - 12-27 Decided: the three M6x16 are new insertions of the same screw for the bow piece.
 
 ## Next steps
-1. **PX2.SLDASM first.** `px2_edit.py` was still running on his file when this was written (SolidWorks slow, PC at 100 %). It sets the handle to `Down` in Load and Preload, drops `Concentric21` and saves by itself. Compare PX2.SLDASM with `scratch/hash_before.json`: changed = saved. Unchanged = run it again: `state["asm_root"]` as below, `state["asm_save"] = True`, `state["px2_try"] = False`, `state["px2_before"]` / `["px2_out"]` = `scratch/px2_before.json` / `scratch/px2_his.json`. Until then PX2 names a configuration (`Default`) that A. Handles no longer has. Everything else (cheeks, A. Handles, HandleStock) is saved: don't replay those.
+1. Done 19:20: PX2.SLDASM saved, handle `Down` in Load and Preload, 0 errors in both. No CAD edit is left: don't replay the scripts.
 2. In SolidWorks, saves nothing: `state["asm_root"] = r"C:\Users\gabri\OneDrive\PX2"`, then `readback.py` (errors, mates, masses, hashes against `scratch/hash_before.json` -> `scratch/readback.json`). Then tell the coordinator "SolidWorks free".
 3. Outside: `clear_his.py` (down position from his saved file `scratch/px2_his.json`, arm's whole way, merged into `clearances.json`); `picture.py` (the card for Gabriel).
 4. Records: `data/cad_snapshots/2026-12-27_HANDLE-CAD-ASM.json` with its line in `classification.json`; `docs/cad/HANDLE-CAD-ASM/CHANGE_LOG.md`, naming the backup `PX2_backup_2026-12-27_HANDLE-CAD-BODY_run2_round2.zip` (tested, matches all files before the edit).
