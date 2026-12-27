@@ -41,5 +41,5 @@ Check first: `docs/cad/PAD-TURN/flip_test.json`, `travel.json`, `tools/cad_sync.
 For the coordinator, after the next CAD read (no part file changed; these only moved or turned in place, within noise or freely):
 `python -m tools.cad_sync accept SearNeedle M4x14 PlateSliderV3 PlateSliderV3_M --by PAD-TURN`
 Not run here. The other refusals that read will show belong to PLATE-CAD, GUIDE-LUG, GUIDE-PAD, HOLDER-CAD and MOUNT-TAKEUP.
-Copies left for clean-up: `C:/PX2work/cad_scratch/pad_turn` (about 3 GB).
+Copies left for clean-up: `C:/PX2work/cad_scratch/pad_turn` (1.1 GB).
 Not done: the full `pad_room` run over all parts (stopped at 10 min); the two slot plates were run instead.
