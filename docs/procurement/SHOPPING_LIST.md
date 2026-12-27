@@ -20,14 +20,18 @@ under "Already on hand" (no cost).
 The stronger cable mount in the CAD takes a thicker screw, and since Gabriel's "Yes, round hole" (12-26) the knob sits in a plain hole. Nothing ordered.
 - **K17 is now a stock shoulder screw, Ø10 x 12 with M8 thread, 12.9**, 2 needed, instead of the M6 x 20 countersunk. Seen at
   [RS France](https://fr.rs-online.com/web/p/vis-epaulees/1247267), 38.11 € for 10 (search result read 12-26, page not opened, shipping not read), so not in the totals.
-- **New K23: M8 nut and large hard washer Ø24 x 2 (300 HV)**, 2 of each. No French offer that states 300 HV was found; no price.
+- **New K23: M8 nut and large washer Ø24 x 2, ISO 7093-1, 200 HV**, 2 of each. The ordinary 200 HV holds in a dry fire, so the 300 HV first asked for is not needed
+  (0.1 % local strain, no dent; simulated, HOLDER-PINHOLE 12-27). [TDI](https://www.tdi.fr/product/rondelle-plate-serie-large-l-iso-7093-8mm-acier-200-hv-zingue-ecotri-1): 0.334 € each by 10, VAT included, in stock (read 12-27, repacking and shipping not read).
 - The M6 x 20 countersunk screws and their two nuts and washers are no longer needed.
 
 ## What changed for the rear limb holders (HOLDER-CAD, 12-26)
 
 Gabriel 12-26: "Yes, the pin". Nothing ordered.
-- **P43: dowel Ø10 x 12, hardened, 2 needed** (HOLDER-PINHOLE 12-26; was Ø8 x 12), one per rear limb holder instead of its middle M4 x 8. No cutting. A German shop lists
-  diameter 10 and length 12; that this pair is in stock was not checked, and no price was read, so it is not in the totals. Fallback: 10 x 16 cut to 12, cut end inside the riser.
+- **P43: hardened dowel Ø10 m6 x 16, cut to 12, 2 needed** (HOLDER-PINHOLE), one per rear limb holder instead of its middle M4 x 8. The 10 x 12 is only sold by 100;
+  the 10 x 16 is 0.62 € each at [visseriefixations.fr](https://www.visseriefixations.fr/goupilles/goupille-cylindrique-rectifiee-m6.html) (seen 12-27, shipping not read). Buy 4. Cut wet, square the cut end, break its edge 0.3 mm:
+  **maker's end in the riser, cut end outside, 0.5 mm out of the holder.** Length ±0.1 is enough.
+- **P44: 7075-T6 plate, 12 mm, 100 x 100, one piece for both rear limb holders** (Gabriel 12-27: "Yes, 7075 for the two holders"; they were 6061). Price not read: a
+  [B&T Metall listing](https://www.amazon.fr/dp/B00S9NP0PA) shows a 12 mm option in search results, its page refused to open. Skip if you have 7075-T6 of 12 mm or more.
 - **M4 x 8: 8 instead of 10.** The 4 of the rear holders (K22) must be **12.9, with threadlocker**.
 - Holes: Ø9.8 milled through holder and riser together, then the Ø10 H7 reamer of the T01 set.
 
@@ -230,7 +234,7 @@ cheapest basket that states hardness and m6 is 91.05 €, against 77.25 € (see
 | G | Scholz Mechanik (Germany) | cam axles: one ASP23 punch Ø6.00 x 100, No. 63814 (P17, AXLE-BEND) | **22.55 €** + shipping not shown |
 | E | norelem.fr (France) | sear roller: DIN 179 A 4 x 7 x 8 drill bush (P36, 2) | **needed, not counted**: price not read (the DIN 179 page shows from 3.49 €) |
 | not read | safety bolt stock | tube Ø4 x 1 E235+C (P28, shop to pick) and M2.5 threaded rod, 8.8 only (P29, eBay lead) | prices not read, not counted |
-| out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 83.89 € if your kits lack them |
+| out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 87.23 € if your kits lack them |
 
 All orders: 94.22 + 66.76 + 26.26 + 22.55 = **209.79 €** (shipping on C assumed, on F and G not read; was 187.24 € before AXLE-BEND, 185.98 € before HW-LIST6, 130.80 € before HW-LIST5), plus order D (the Koyo cam bearings on quote), order E (the sear roller bush P36, not read) and the safety bolt stock P28, P29 (not read).
 
@@ -536,7 +540,7 @@ drawn" means the CAD's alloy steel (12.9 was bought in the first pass); only two
 | K15 | M4 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 9 + 8 | With the M4 screws |
 | K16 | M5 x 50 | socket head ISO 4762 | as drawn | 2 | Bottom limb retainer bolts |
 | K17 | Ø10 x 12 shoulder, M8 x 13 thread | shoulder screw ISO 7379, head Ø16 x 7 | **12.9 only** (dry fire: u 0.71 of 1080 MPa in the thread's core, simulated) | 2, plus 2 for each dry fire | Cable knobs on the Tensioner (DRYFIRE-PARTS-CAD, MOUNT-TAKEUP; replaces the M6 x 20 countersunk). **10 N·m on the nut**, see "Assembly notes" |
-| K23 | M8 nut / large washer 8.4 x 24 x 2 | ISO 4032 / ISO 7093-1 | nut 8 or better / **washer 300 HV** (a soft one dents: 453 MPa under the nut's edge, simulated) | 2 + 2 | With the K17 screws |
+| K23 | M8 nut / large washer 8.4 x 24 x 2 | ISO 4032 / ISO 7093-1 | nut 8 or better / washer 200 HV (holds in a dry fire, simulated, HOLDER-PINHOLE) | 2 + 2 | With the K17 screws |
 | K18 | M6 x 16 | socket head ISO 4762 | as drawn | 3 | Other M6 fixings in the BOM |
 
 ### Maybe: special screws your kits may not have (check your kits first)
@@ -550,6 +554,6 @@ Priced, not in the totals. Buy only what your kits lack.
 | K01 | M2.5 x 16 12.9 | M2.5 is often missing from M3-M8 kits | [B0GSXC241N](https://www.amazon.fr/dp/B0GSXC241N) (kit, 20 x M2.5x16) | 300 | 9.09 |
 | K16 | M5 x 50 socket head | kits often stop at 30-40 mm | [B0G58MJRLF](https://www.amazon.fr/dp/B0G58MJRLF) (grade not stated: check the head marking) | 50 | 11.98 |
 | K17 | Shoulder screw ISO 7379 Ø10 x 12, M8, 12.9 | shoulder screws are in no usual kit | [RS France 1247267](https://fr.rs-online.com/web/p/vis-epaulees/1247267) | 10 | 38.11 (search result read 12-26, shipping not read) |
-| K23 | M8 large washer 24 x 2, 300 HV | kit washers are smaller and softer | not found with a stated 300 HV | - | not read |
+| K23 | M8 large washer 24 x 2, ISO 7093-1, 200 HV | kit washers are often smaller | [TDI](https://www.tdi.fr/product/rondelle-plate-serie-large-l-iso-7093-8mm-acier-200-hv-zingue-ecotri-1) | 10 | 3.34 (read 12-27, repacking and shipping not read) |
 
-The priced ones: 83.89 € (K17 at RS France, shipping not read; the others Amazon.fr, free delivery, they join basket B).
+The priced ones: 87.23 € (K17 at RS France and K23 at TDI, shipping not read; the others Amazon.fr, free delivery, they join basket B).

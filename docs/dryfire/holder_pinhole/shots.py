@@ -3,7 +3,7 @@
     python -m docs.dryfire.holder_pinhole.shots      -> shots.json
 Each shot swings between "after" (2 % of the load left) and "fire"; the screws' pull is the steady part. Per node: amplitude = half the von Mises stress of the difference of the two tensors,
 mean = von Mises of their half sum (counted as pulling everywhere: safe side). Goodman line through the tensile strength and the 0 -> max allowable at 25 000 cycles:
-holder 264 MPa (HOLDER-SHARE, assumed), riser 338 MPa (rule 24). Loads simulated; friction, preload, allowables assumed."""
+holder 264 MPa in 6061 (HOLDER-SHARE, assumed), holder in 7075 and riser 338 MPa (rule 24). Loads simulated; friction, preload, allowables assumed."""
 import json
 from pathlib import Path
 
@@ -16,7 +16,7 @@ from tools.fe import ccx
 from tools.fe.case import settings
 
 HERE = Path(__file__).resolve().parent
-LIM = {"holder": (0, 264.0, 310.0), "riser": (1, 338.0, 529.0)}         # body, 0 -> max allowable, tensile strength (the end of the model's yield curves)
+LIM = {"holder": (0, 264.0, 310.0), "holder 7075": (0, 338.0, 529.0), "riser": (1, 338.0, 529.0)}         # body, 0 -> max allowable, tensile strength (the end of the model's yield curves)
 
 
 def main():
@@ -34,6 +34,8 @@ def main():
         if a.startswith("shot"):
             amp, mean = ccx.von_mises(fr[1] - fr[2]) / 2, ccx.von_mises(0.5 * (fr[1] + fr[2]))
             for n, (b, s0, su) in LIM.items():
+                if b == 0 and (n == "holder 7075") != a.endswith(":7075"):
+                    continue
                 sar = (s0 / 2) / (1 - s0 / 2 / su)                     # fully reversed strength that gives s0 at 0 -> max
                 i = np.unique(T[B == b])
                 if n == "riser":                                        # the glued thread edge is HOLDER-THREAD's, with real threads

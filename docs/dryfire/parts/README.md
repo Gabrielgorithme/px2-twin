@@ -331,7 +331,7 @@ What is not listed is as in section 3 (slot 5.05 half width, 0.5 x 45 deg at bot
 | Groove's middle above the knob's foot | 2 | 3 | **2** |
 | Knob's bore, its foot round, its top edge | - | 10.05, R1, 0.5 x 45 deg | same |
 | Screw | M6x20 countersunk | ISO 7379 Ø10 x 16, M8 | **ISO 7379 Ø10 x 12, M8, 12.9** |
-| Washer / nut | M6 | M8 Ø16 | **M8 Ø24 x 2, 300 HV (ISO 7093-1)** / M8 |
+| Washer / nut | M6 | M8 Ø16 | **M8 Ø24 x 2 (ISO 7093-1), 200 HV is enough (HOLDER-PINHOLE 12-27)** / M8 |
 | Screw head's top above the arm | 4.5 | 14 | **12** |
 | Mass, mount / knob | 59.9 / 0.9 g | 87.4 / 4.0 | **74.7 / 1.8** |
 | Each cable longer than today by (hand, pi/2 x radius) | 0 | 3.9 mm | **2.4 mm** |
@@ -339,7 +339,7 @@ What is not listed is as in section 3 (slot 5.05 half width, 0.5 x 45 deg at bot
 `Tensioner_slim.step`, `CableKnob_slim.step`, `export_slim.json`. Tools as in section 3; the arm's top and underside are flat faces, nothing new to cut. 15 mm stock leaves 1.0 mm for facing both sides.
 Stack: knob 5 + arm 10 = 15 > 12, so the nut clamps before the shoulder bottoms. The thread's end stands 1.5 mm below the nut.
 Parts: the Ø10 x 12, M8, 12.9 screw is a catalogue size ([RS](https://int.rsdelivers.com/product/rs-pro/rs-pro-m8x-12-mm-shoulder-bolt/1247267), 32 mm overall = 12 + 13 + head 7; stock not shown); some ranges start at 16. The 300 HV washer: [Würth](https://eshop.wuerth.de/Flat-washer-with-large-external-diameter-ISO-7093-1-steel-300-HV-zinc-flake-silver-ZFSH-WSH-ISO7093-1-300HV-ZFSH-8/515006048.sku/en/US/EUR/). Seen in search results, nothing bought, price not read.
-The washer reads 453 MPa where the nut's edge starts (`w13`; the model's nut is a Ø11.7 cylinder, narrower than a real one), hence 300 HV and not a soft one.
+The washer reads 453 MPa where the nut's edge starts (`w13`; the model's nut is a Ø11.7 cylinder, narrower than a real one), hence 300 HV and not a soft one. **Replaced 12-27 (HOLDER-PINHOLE, `washer.py`, `washer.json`):** that 453 MPa sat at the sharp corner where the model's nut and washer are one piece. With nut, washer and arm as separate parts in contact, an ordinary 200 HV washer holds.
 
 ### Room (`clear_slim.json`, `clear_nose_slim.json`, `overlap.py`)
 - **Safety button to the arm 2.5 mm** (today 3.9, `s9` 0.5); from the button's middle up to the arm 4.5 mm (5.9, 1.9). The underside is one flat face, so it is the same at Safe, Fire and over-push.
