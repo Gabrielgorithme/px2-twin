@@ -19,6 +19,7 @@ Gabriel chose grip A with the wood on top (12-26), decided the handle and not th
 1. One layout sketch or part that holds the four pivots, the grip's lean and the hand height as named dimensions; the parts refer to it or carry the same named values. Say which and why; no fragile chain of in-context references.
 2. Each part as a short tree: stock outline, pockets, holes, then rounds. Grip's swept outline as real curves with few points; mirrored parts by mirror where they are the same.
 3. Knurl: its own named feature group at the end of each wood's tree, off in a "Light" configuration if it makes the rebuild slow (over about 10 s). The lever's four grooves are real cuts.
+   The key's second bar has a crowned top (R120 along, R30 sideways, highest at |y| 5.9, about 0.05 mm lower beside the bones' inner face): its own named feature with those dimensions and a note "check with marking blue in the slot before first use; a flat top still doesn't yield (u 0.95) but bears on its edge". 0.05 mm is his mill's own error, so also say how he gets it for sure (a few strokes of fine paper on the two edges, for example).
 4. Compare each part with its solved solid: 0.05 mm on faces that touch or carry (pins, tongue, seats, wedge, key, link), 0.2 mm on free grip surfaces. A difference is fixed in the CAD, not in the solid.
 5. Materials: bones, bow piece, links, key, lever 7075-T6 as DESIGN.md says; woods walnut. Assembly notes: lock faces dry, no grease; edges broken 0.45 on the lever.
 6. flat_mill_check on every metal part; one picture of all parts laid out.
