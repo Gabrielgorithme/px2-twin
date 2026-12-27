@@ -2,6 +2,7 @@
 (2) which surface a cutter can't see from the set-ups' directions, old and new -> check.json
 Run after easy.py: C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/easy_mill/check.py"""
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -68,15 +69,18 @@ def views():
     return o
 
 
-if __name__ == "__main__":
-    o = {"hidden_from_the_cutter_mm2": views()}
-    print(json.dumps(o, indent=1), flush=True)
-    for tag, new in (("old", 0), ("new", 1)):
-        N = parts(new)
-        o[tag] = fold(N)
-        E_, _h = W.his_bow()
-        poses = [(0, 0.0), (0.0025, D["travel"]), (0, D["travel"]), (0.05, D["travel"]), (0.1, D["travel"]), (0.5, 1.0), (1, 0.0)]
-        bad, gap = W.against_bow({n: N[n] for n in ("key", "bow piece")}, E_, poses)
-        o[tag] |= {"his_bow_overlaps_mm3": bad, "his_bow_gaps_mm": gap, "mass_g": {n: round(N[n].volume() * 2.81e-3, 1) for n in ("key", "bow piece")}}
-        print(tag, json.dumps(o[tag], indent=1), flush=True)
-    (HERE / "check.json").write_text(json.dumps(o, indent=1) + "\n", encoding="utf-8", newline="\n")
+if __name__ == "__main__":                                         # check.py [views] [old] [new]
+    f = HERE / "check.json"
+    o = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    for tag in sys.argv[1:] or ("views", "old", "new"):
+        if tag == "views":
+            o["hidden_from_the_cutter_mm2"] = views()
+        else:
+            N = parts(tag == "new")
+            o[tag] = fold(N)
+            E_, _h = W.his_bow()
+            poses = [(0, 0.0), (0.0025, D["travel"]), (0, D["travel"]), (0.05, D["travel"]), (0.1, D["travel"]), (0.5, 1.0), (1, 0.0)]
+            bad, gap = W.against_bow({n: N[n] for n in ("key", "bow piece")}, E_, poses)
+            o[tag] |= {"his_bow_overlaps_mm3": bad, "his_bow_gaps_mm": gap, "mass_g": {n: round(N[n].volume() * 2.81e-3, 1) for n in ("key", "bow piece")}}
+        print(tag, json.dumps(o.get(tag, o.get("hidden_from_the_cutter_mm2")), indent=1), flush=True)
+        f.write_text(json.dumps(o, indent=1) + "\n", encoding="utf-8", newline="\n")

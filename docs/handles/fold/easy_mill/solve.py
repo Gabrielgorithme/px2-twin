@@ -37,7 +37,7 @@ Y = E.BOW["ear_half"]
 def spots(z):
     """where the new bow piece can be high: slot floor's corners, the slot's round end, ear foot, middle bore's floor, plate under the outer head"""
     s = lambda a, d, y: P(*E.sl(a, d), y)
-    return ([{"at": s(a, -6.3, 3.7), "r": 2.2, "h": 0.4 * z} for a in (5.0, 1.5, -2.0, -5.0, -8.0)] + [{"at": s(8.0, -6.0, 0.0), "r": 2.5, "h": 0.5 * z}, {"at": s(8.0, 0.0, 0.0), "r": 3.0, "h": 0.7 * z}, {"at": s(7.0, -3.0, 3.6), "r": 3.0, "h": 0.6 * z}]
+    return ([{"at": s(a, -6.3, 3.4), "r": 2.4, "h": 0.4 * z} for a in (5.0, 1.5, -2.0, -5.0, -8.0)] + [{"at": s(8.0, -6.0, 0.0), "r": 2.5, "h": 0.5 * z}, {"at": s(8.0, 0.0, 0.0), "r": 3.0, "h": 0.7 * z}, {"at": s(7.0, -3.0, 3.6), "r": 3.0, "h": 0.6 * z}]
             + [{"at": P(E.BOW["t"] + 0.8, q, Y + 0.8), "r": 3.0, "h": 0.6 * z} for q in (6.0, 2.0, -3.0, -8.0, -13.0)] + [{"at": P(7.0, E.BOW["z"][0] - 0.8, Y + 0.8), "r": 2.5, "h": 0.6 * z}]
             + [{"at": P(E.BOW["t"] + 0.2, a, b), "r": 1.0, "h": 0.3 * z} for a, b in ((5.3, 0.0), (-5.3, 0.0), (3.8, 3.8), (-3.8, 3.8), (0.0, 5.3))])
 

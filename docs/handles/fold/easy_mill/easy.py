@@ -31,7 +31,7 @@ KEY = {
 BOW = {
     "half_w": 20.3, "z": (-16.7, 7.1), "t": 10.0, "low_edge_r": 3.0, "corner": 4.0, "foot_r": 3.0,
     "A0": (19.6, -18.06), "B0": (33.69, -15.57), "pin_d": 8.0, "ear_half": 9.2, "ear_A_r": 6.9, "ear_low": (0.73, -16.55), "ear_B_r": 7.5,
-    "block_half": 4.0, "block_front_x": 0.3, "block_low": ((0.0, -21.15), (14.0, -26.1)),
+    "block_half": 3.0, "block_foot_r": 1.0, "block_front_x": 0.3, "block_low": ((0.0, -21.15), (14.0, -26.1)),
     "slot_half": 4.2, "slot_deg": 15.25, "cutter_r": 4.0, "seat": 6.7, "relief": 0.3, "relief_from": -2.1, "slot_end": 8.4, "slot_floor_r": 1.5,
     "m6_y": 15.0, "m6_d": 6.6, "bore_d": 11.0, "bore_floor_r": 0.5,
 }
@@ -248,12 +248,33 @@ def bead(s):
     return S.mirror(S.both(g, bp(unary_union([ear(), q]).buffer(0.0), e - 0.5, e + r + 0.1)), s)
 
 
+def under(s):
+    """R1.0 where the low edge of ear and plate stands on the seat block's side: the corner of the cutter that mills round the ear. The block is 6 wide, so the round ends inside the ear's inner face and never meets a bone"""
+    h, r = B["block_half"], B["block_foot_r"]
+    e = unary_union([ear(), box(-6, B["z"][0], 2.0, 0)])
+    (x0, z0), (x1, z1) = B["block_low"]
+    k = (z1 - z0) / (x1 - x0)
+    g = S.fuse(bp(unary_union([Polygon([(-6, 0), (-6, z0 - 6 * k), (20, z0 + 20 * k), (20, 0)]), e]).buffer(0), 0, h), bp(e, h - 1, h + 3))
+    occ.synchronize()
+    low, pick = to_bow(e).exterior, []
+    for _, t in gmsh.model.getBoundary(gmsh.model.getBoundary(g, oriented=False), combined=False, oriented=False):
+        bb = gmsh.model.getBoundingBox(1, t)
+        lo, hi = gmsh.model.getParametrizationBounds(1, t)
+        m = gmsh.model.getValue(1, t, [(lo[0] + hi[0]) / 2])
+        x, z = (np.array([m[0], m[2]]) - C0) @ FN, (np.array([m[0], m[2]]) - C0) @ FS
+        if bb[4] - bb[1] < 1e-3 and abs(m[1] - h) < 1e-3 and x < 19.9 and z < -16 and z > z0 + x * k + 0.05 and low.distance(Point(m[0], m[2])) < 0.02:
+            pick.append(t)
+    assert pick
+    g = [n for n in occ.fillet([g[0][1]], sorted(set(pick)), [r], removeVolume=True) if n[0] == 3]
+    return S.mirror(S.both(g, bp(box(B["block_front_x"], -40, 14, -16), h - 0.5, h + r + 0.1)), s)
+
+
 def bow():
     w, e, h = B["half_w"], B["ear_half"], B["block_half"]
     a = S.fuse(bp(plate_side(), -w, w), bp(ear(), -e, e))
     for s in (1, -1):
         a = S.fuse(a, bead(s))
-    a = say("plate and ears", S.fuse(a, bp(block(), -h, h)))
+    a = say("plate and ears", S.fuse(a, bp(block(), -h, h), under(1), under(-1)))
     a = S.cut(a, slot_tool(-B["seat"], -40, B["slot_end"]), slot_tool(-B["seat"] - B["relief"], B["relief_from"], B["slot_end"]))
     say("slot", a)
     c = B["corner"]
