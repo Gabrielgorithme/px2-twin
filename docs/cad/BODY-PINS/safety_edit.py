@@ -15,7 +15,7 @@ def edit(root):
     rod = [i for _, i in find_faces(d, type="cylinder", radius_mm=2.0)]
     ax = max(range(3), key=lambda k: abs(rod[0]["axis"][k]))
     assert all(abs(abs(i["axis"][ax]) - 1) < 1e-6 for i in rod) and all(abs(i["origin"][k]) < 1e-6 for i in rod for k in range(3) if k != ax), "the bolt is not on a part axis"
-    caps = sorted(i["origin"][ax] * 1e3 for _, i in find_faces(d, type="plane") if abs(abs(i["normal"][ax]) - 1) < 1e-6)
+    caps = sorted(cast(cast(f, "IFace2").GetSurface(), "ISurface").PlaneParams[3 + ax] * 1e3 for f, i in find_faces(d, type="plane") if abs(abs(i["normal"][ax]) - 1) < 1e-6)
     lo, hi = caps[0], caps[-1]
     assert abs(hi - lo - LENGTH) < 1e-3, (lo, hi)
     u, w = [k for k in range(3) if k != ax]                                                  # the slot is WIDE along u and runs through along w
