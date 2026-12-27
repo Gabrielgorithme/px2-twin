@@ -21,7 +21,7 @@ All in `docs/cad/SMALL-PARTS/`. Fatigue limit 338 MPa at 408 N, 460 MPa at 600 N
 | Sear, nose-dowel bore / nose-arm corner / face foot | u 0.77 / 0.76 / 0.71 | 0.77 / 0.76 / 0.71 | +10 % | simulated, two densities (note 1) | same |
 | Sear, foot of the pocket (layer step) | 184 MPa, u 0.54 | 185, u 0.55 | +35 % | simulated, one density | same |
 | Sear, axle bore, 600 N stop / latched | u 0.76 / 0.60 | 0.65 / 0.51 | +23 % | scaled from today's solves | `hand_calcs.json` |
-| Sear pad to release block, drawn / whole swing | - | 0.44 / **0.40 mm** (0.30 with the trigger's rest 0.6 deg further back) | 0.10 | simulated, rigid | `sear_swing.json` |
+| Sear pad to release block, drawn / whole swing | - | 0.44 / **0.40 mm** (0.30 with the trigger's rest 0.6 deg further back) | 0.10 | simulated, rigid | `sear_swing.json` holds 0.44 and 0.30; the 0.40 is `sear_swing.py`'s scan started at the drawn trigger rest (0 instead of -0.6 deg), rerun by the auditor |
 | Sear pad to trigger halves / block's pin | - | 1.1 / 1.4 mm | | simulated, rigid | same |
 | Roller's side play, total | 0.4 mm | 0.4 mm | same | from the CAD | |
 | Pull, from the roller rubbing on 7075 | - | about +0.01 N, at most +0.7 N at 408 N | not a change of feel | hand, friction 0.15 assumed | (note 2) |
