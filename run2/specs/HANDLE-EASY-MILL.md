@@ -3,6 +3,10 @@
 ## Why
 Gabriel, 12-27, on the picture of the drawn parts: "Key and bow piece look like hell to machine, but I'll do it if it's needed". What the two parts do is needed; their shapes came from the strength solves and the fold, nobody looked for the easiest way to make them. Both have strength left (bow piece u 0.49, key 0.58) and neither is made. He has a 3-axis mill and makes one of each.
 
+## The goal, in his words (12-27, wins over anything below)
+"What matters to me is very clever part that do their jobs excellently and are as easy to machine as they could be, even though the mechanism is intricate. They can still be challenging as long as it's justified. Thinking about milling will help design the parts, don't worry about nesting or stuff like that which doesn't affect design"
+So the result is the **design of the part**: first does it do its job excellently (strength, stiffness, play, wear, feel, fit, look), then is it as easy to machine as it could be. Think through the milling only to find what the shape should be. For every feature: what job it does, could one feature do two jobs, could it go, and if it is hard to cut, why it is worth it (one line). Leave out what doesn't change the design: nesting, order of work, blanks' purchase, feeds, detailed hours. A rough count of set-ups, tilts and awkward cuts, old against new, is enough.
+
 ## Inputs to use, not re-derive
 - `docs/handles/fold/grip_a/DESIGN.md` (parts 2 to 5), `fe.py`, `fe.json`, `check.json`, `balance.json`, `swing.py`; `docs/handoffs/HANDLE-GRIP.md`
 - The parts as drawn: `docs/cad/HANDLE-CAD-PARTS/key.py`, `bow_piece.py`, `CHANGE_LOG.md` (`flat_mill_check`: bow piece 12 fails, key 4), `docs/handoffs/HANDLE-CAD-PARTS.md`

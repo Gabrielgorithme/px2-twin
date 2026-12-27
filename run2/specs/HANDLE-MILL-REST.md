@@ -4,6 +4,10 @@
 Gabriel, 12-27: "Making those parts in a clever way that requires less setups will save me hours and hours in front of the machine later, so give it all the effort needed. I'm okay if it takes days", and before it: "just approach it from a machinist who only has a 3 axis. I'm okay with making challenging parts but not before trying to find clever shortcuts first. Not ready to compromise on the final product quality".
 The key and the bow piece are HANDLE-EASY-MILL's, the two grip halves with their woods HANDLE-MILL-BONES'. Yours: the bow body's three parts (HandleLeft, HandleRight, HandleMiddle, riser threads on edge), the links, the thumb lever, the middle wood, the cheeks, the spacers.
 
+## The goal, in his words (12-27, wins over anything below)
+"What matters to me is very clever part that do their jobs excellently and are as easy to machine as they could be, even though the mechanism is intricate. They can still be challenging as long as it's justified. Thinking about milling will help design the parts, don't worry about nesting or stuff like that which doesn't affect design"
+So the result is the **design of the part**: first does it do its job excellently (strength, stiffness, play, wear, feel, fit, look), then is it as easy to machine as it could be. Think through the milling only to find what the shape should be. For every feature: what job it does, could one feature do two jobs, could it go, and if it is hard to cut, why it is worth it (one line). Leave out what doesn't change the design: nesting, order of work, blanks' purchase, feeds, detailed hours. A rough count of set-ups, tilts and awkward cuts, old against new, is enough.
+
 ## Inputs to use, not re-derive
 - `docs/handles/fold/grip_a/DESIGN.md` (parts 2, 3 and 5), its `fe.py`, `check.json`, `swing.py`; `docs/handoffs/HANDLE-GRIP.md`; `docs/fe/CYL_PLANE.md`
 - `docs/cad/HANDLE-CAD-PARTS/`, `docs/cad/HANDLE-CAD-BODY/` (scripts and change logs: every size of the parts as drawn), their handoffs
@@ -20,13 +24,13 @@ The key and the bow piece are HANDLE-EASY-MILL's, the two grip halves with their
 1. Every feature: what it is for, which direction reaches it, cutter and reach. What really costs time: set-ups, turning over, clamping, volume removed, ball-mill surfacing, long thin cutters.
 2. Look for the clever way before the plan: the blank's size and direction; several parts from one plate or as mirrored pairs in one clamping; everything that must be true to each other cut in one set-up; stock left as a frame or tabs and cut off last; one fixture plate reused by several parts, located on the parts' own pin and screw holes; a hidden shape changed so that a set-up, a tilt or a long cutter goes away; wood and metal finished together only where it is seen.
 3. The operation plan, set-up by set-up, as in HANDLE-EASY-MILL step 5 (how held, zero, order, cutter and reach, what is true to what, risky moments, how he measures before unclamping). Check each set-up on the solid by computation: every face reached by its cutter, no holder or spindle in the part or the vice.
-4. Time at the machine: volume removed and finishing area at his rates, plus clamping and zeroing for each set-up; label `assumed` or `simulated`. Old plan (DESIGN.md part 5) against new.
+4. Old against new per part: set-ups, tilts, awkward cuts, and what got better in the job itself (strength, stiffness, play, fewer pieces). No detailed hours.
 5. Shape changes the plan asks for: hidden ones freely; solve again where they touch a loaded spot (u 0.85, two densities from 0.6), fold and gaps again. Never worse in strength, play, fit or look. Give each change as a CAD dimension or a short sketch.
 6. Which parts share a fixture or a stock thickness, in a line or two (no plate nesting, Gabriel 12-27).
 7. One picture: each set-up as a small sketch, no codes.
 
 ## Done when
-A plan per part, reachable by computation, hours old against new, and the list of shape changes.
+A plan per part, reachable by computation, the redesigned shapes, every changed feature with its reason.
 
 ## Swarm
 Yes, until 1 January (`run2/lock/2_build.md`, "Swarm until 1 January 2027"). Good uses here: several agents each finding a different way to hold and cut the same part without seeing each other's; one who only attacks the plan as the machinist standing there; one who checks each set-up on the solid. You compare, check the numbers and decide. At most one heavy calculation on this PC at a time, the rest on Winder.

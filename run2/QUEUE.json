@@ -3355,10 +3355,10 @@
     "HANDLE-CAD-ASM": "what the assembly showed"
    },
    "tests": "tests/test_line_endings.py",
-   "title": "One machining plan for the whole folding handle",
+   "title": "The final design of the handle's parts, thought through to the cutter",
    "spec": "run2/specs/HANDLE-MILL-PLAN.md",
    "acceptance": [
-    "One plan, cut in simulation without a gouge, set-ups and hours old against new, and the list of changes for the CAD."
+    "Final part designs that fold, hold and can be cut, no worse in their job than today, and the list of changes for the CAD."
    ],
    "est_h": 5,
    "mem_class": "medium",
