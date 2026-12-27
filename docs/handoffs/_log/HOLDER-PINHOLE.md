@@ -58,3 +58,41 @@ Riser metal between pin hole and rear thread, 4.1 kN dry fire: 134-159 MPa again
 4. CAD checks not done: list in the change log. The `cad_sync` read is missing, so there is no record to accept from. After a full read (`python -m tools.cad_sync cosmetic`), the coordinator runs:
    `python -m tools.cad_sync accept RearLimbHolder "10x12 Dowel" --by HOLDER-PINHOLE --record <the new record>`. HOLDER-CAD's record `2026-12-26_holdercad.json` is out of date for these parts.
 5. Confirm a shop for hardened 10 m6 x 12, or use 10 x 16 cut to 12. The Excel list is not rebuilt.
+
+# Session 2 (2026-12-27, night): Result and tables as handed over
+
+### Result (session 2, 2026-12-27)
+Status: needs_human (the holder's metal). CAD as saved in session 1, unchanged since: stock pin Ø10 x 12, 1.5 mm further back, 0.5 mm out of the holder; outer rear round R1; 0 rebuild errors.
+- **Riser's pin hole: under the target.** u 0.48 in a dry fire at the low end of the tightening (2.69 kN), 0.43 at the top (4.1 kN; solved with the 7075 holder), 460 MPa.
+- **Holder's pin hole, 6061: not under the target, and session 1's figure was too low.** Finest mesh so far: **271 MPa, u 0.98**, 0.015 % permanent strain at one spot of the edge (low end).
+  208 / 233 / 248 / 271 MPa on four meshes: it is still rising, because the pin's push peaks at the edge of the hole, so 0.98 is not a converged number.
+- **Four other shapes tried, none enough** (low end): pin 1.0 mm out, 230 where the saved one reads 248; pin cut from longer stock with the cut end outside, 234 there and **250, u 0.90** on the
+  finest mesh (best shape found; 224, u 0.81 at the top end); hole mouth rounded R1, 296, yields. A wider chamfer was already worse (HOLDER-CAD).
+- **Holder in 7075-T6, the riser's metal, saved shape, solved:** 272 MPa, **u 0.59**, no yield (low end); 246 MPa, u 0.53 (top end).
+- CAD checks left over from session 1: done and clean, except the `cad_sync` read (below).
+- Not confirmed: that a hardened 10 x 12 is in stock anywhere.
+
+Auditor first: `docs/dryfire/holder_pinhole/results.json` (keys ending `:snug`), then `docs/cad/HOLDER-PINHOLE/CHANGE_LOG.md`.
+
+### Numbers
+All simulated; loads simulated; friction 0.1 (0.05 under the heads), preload, yield curves, pin end shape assumed. Limits: 276 MPa (6061-T6), 460 MPa (7075-T6, rule 24); target u 0.85 (rule 23).
+Pin in glue that pushes but does not pull. Meshes at the pin hole, mm: A 1.0, B 0.6, C = A with 0.3 at the worst spot, D = B with 0.3 there.
+
+| Dry fire, 2.69 kN | Mesh | Holder's pin hole, MPa | u | Riser's, MPa | Worst elsewhere in the holder |
+|---|---|---|---|---|---|
+| Ø8 (before this task) | A | 303, 0.1 % strain | 1.10 | 203 | 230 |
+| **Saved: Ø10, 0.5 out** | A / B / C / D | 208 / 233 / 248 / **271** | 0.75 / 0.84 / 0.90 / **0.98** | 214 / 214 / 211 / 221 | 231 |
+| Ø10, 1.0 out | C | 230 | 0.83 | 212 | 229 |
+| Ø10 cut from longer stock, cut end outside, flush | C / D | 234 / **250** | 0.85 / **0.90** | 208 / 214 | 230 |
+| the same, hole mouth R1 | B with 0.2 | 296, 0.04 % strain | 1.07 | 228 | 232 |
+| **Saved shape, holder 7075** | D | **272** | **0.59** | 220 | 232 (0.50) |
+
+| Dry fire, 4.1 kN | Mesh | Holder's pin hole | Front screw's hole | Riser's pin hole |
+|---|---|---|---|---|
+| Ø10 cut, flush, holder 6061 | D | 224 (0.81) | 233 (0.845) | 193 |
+| Saved shape, holder 7075 | D | **246 (0.53)** | 240 (0.52) | 198 (0.43) |
+
+The saved shape in 6061 was not solved at 4.1 kN with this glue; 7075's 246 MPa would be about 0.89 on 6061's limit; bonded it reads 197 at the pin hole and 236 (0.855) at the front screw's hole (238 before this task).
+25 000 shots, pin bonded, one density (`shots.json`): worst u 0.80 in the holder (6061), 0.37 in the riser away from the threads. In 7075 not solved; same stresses against 338 instead of 264 MPa.
+Riser metal between the pin hole and the rear thread: at most 167 MPa in the saved shape (dry fire, both ends) against 171 before this task, so HOLDER-THREAD's thread verdict is kept (argued, not re-solved).
+Session 1's bonded and trial cases: `docs/handoffs/_log/HOLDER-PINHOLE.md`.

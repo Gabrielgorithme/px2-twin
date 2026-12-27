@@ -48,6 +48,28 @@ The corrected riser sketch and the assemblies after it were not rehearsed on cop
   - `inventory_diff` against the backup: holder `Fillet3` R2 -> R1 (one R2 face fewer) and the R4 hole face gone (now R5); riser master the R4 hole face gone (now R5). All intended, nothing else.
   - `flat_mill_check`: same number of FAILs before and after in the best set-up (holder 6, riser master 9), all there before; the only new entry read is the Ø10 hole in place of the Ø8.
   - Clearances in **Load**: 0 rebuild errors, the same as in Preload on both sides (pin to limbs 1.60, to rear screw 1.58, to front screw 4.53, holder to front holder 30.4345, to top handle 10.93 / 11.02 mm).
-- **Not done:** the full `cad_sync` read. The holder's metal is an open question, and a new metal changes the mass the read records.
+- The full `cad_sync` read is left to CAD-RESYNC-MOUNT, which waits for this task and reads these parts.
 
 `RearLimbHolder_new.step`: export of a copy with the same dimensions and the same volume as the saved part (12874.436 mm3), the shape solved. Old against new: `old_new.png`.
+
+## Second edit, 2026-12-27: 7075 holders, and the pin as he cuts it
+Gabriel 12-27: "Yes, 7075 for the two holders". Scripts: `metal.py` (holder, dowel), `pin_mate.py` (A. Riser). **Backup:** `C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-27_HOLDER-PINHOLE_run2.zip`,
+compared by hash before each edit. To undo: copy these three files out of it. PX2.SLDASM was opened, rebuilt and closed without saving (same hash).
+
+| File | SHA-256 before | after |
+|---|---|---|
+| `Components/RearLimbHolder.SLDPRT` | e7fba27feaf3 | 814651827332 |
+| `Fasteners/10mm/10x12 Dowel.SLDPRT` | 999a557c7c68 | c0c156074b27 |
+| `Assemblies/A. Riser.SLDASM` | 9f4b445a9646 | 4a0a234190f0 |
+
+| Where | Before | After |
+|---|---|---|
+| Holder: material | 6061-T6 (SS) | **7075-T6 (SN)**, the riser halves' card; 34.76 -> 36.18 g, volume the same, `inventory_diff` clean |
+| Holder `AssemblyNote` | 10 m6 x 12 | 7075-T6; 10 m6 x 16 cut to 12, how to cut it, maker's end in the riser, cut end outside |
+| Dowel `Chamfer_Outer` | 2.0 mm x 15 deg | **0.3 mm x 45 deg** (the cut end); `inventory_diff`: only this line; `Chamfer_Inner` stays |
+| A. Riser `HolderDowel1/2_OutOfFace` | on in Load, off in Preload | **on in both** |
+
+The mates: found on read-back. In Preload nothing held the pins along their axis; they sat in the right place by luck. No part of the 62 moves (0.0 mm) in either configuration.
+No sketch and no feature was added or changed on the holder or the riser, so the `sketch_quality`, `edit_test` and `patch_audit` rows above still stand.
+Read back from disk: 0 rebuild errors in A. Riser and PX2, Load and Preload (PX2 shows the known `A. Slider-1` warning on opening); both holders read 7075-T6 (SN).
+Pin to limbs 1.60 mm in both poses, to the rear screw 1.50 (was 1.58), to the front screw 4.50; limit to park 0.5.

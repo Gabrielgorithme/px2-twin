@@ -28,10 +28,10 @@ def build(gmsh, t=T):
     occ.synchronize()
 
 
-def case(hv, h):
+def case(hv, h, edge=0.0):
     steel = {"E": 206000.0, "nu": 0.3, "Sy": CURVE[hv][0][0], "plastic": CURVE[hv]}
-    return dict(name=f"HP_washer_{hv}_{int(h * 100)}", geometry={"py": "docs.dryfire.parts.washer:build", "args": {"t": T}},
-                material=["7075-T6", steel, {"E": 206000.0, "nu": 0.3, "Sy": 640.0}], h=1.2, refine=[dict(at=[0, 0, T / 2], r=6.6, h=h)], converge=False, first_inc=0.1,
+    return dict(name=f"HP_washer_{hv}_{int(h * 100)}" + (f"_e{int(edge * 100)}" if edge else ""), geometry={"py": "docs.dryfire.parts.washer:build", "args": {"t": T}},
+                material=["7075-T6", steel, {"E": 206000.0, "nu": 0.3, "Sy": 640.0}], h=1.2, refine=[dict(at=[0, 0, T / 2], r=6.6, h=h)] + ([dict(at=[5.35 * 0.7071, 5.35 * 0.7071, 0.0], r=0.8, h=edge)] if edge else []), converge=False, first_inc=0.1,
                 fix=[fe.fix(fe.plane("x", 0.0), "x"), fe.fix(fe.plane("y", 0.0), "y"), fe.fix(fe.plane("z", -10.0), "z")],
                 loads=[fe.force(fe.cyl([0, 0, 0], [0, 0, 1], 3.4, body=2, tol=0.02), [0, 0, -N / 4])],
                 contacts=[fe.contact(fe.plane("z", 0.0, body=1), fe.plane("z", 0.0, body=0), mu=0.15, k=2e5), fe.contact(fe.plane("z", T, body=2), fe.plane("z", T, body=1), mu=0.15, k=2e5)])
@@ -39,14 +39,15 @@ def case(hv, h):
 
 def main():
     out = {}
-    for hv, h in (("200HV", 0.45), ("200HV", 0.32)):
-        r = fe.solve(case(hv, h), where="local", quiet=True)
+    for hv, h, edge in (("200HV", 0.45, 0.0), ("200HV", 0.32, 0.0), ("200HV", 0.45, 0.2), ("200HV", 0.45, 0.13)):      # edge: finer at one place of the arm's edge under the washer
+        r = fe.solve(case(hv, h, edge), where="local", quiet=True)
         f = r.fields()
         X, tt, b, vm, u = f["nodes"], f["tets"], f["body"], f["vm"], f["disp"]
         on = [np.isin(np.arange(len(X)), np.unique(tt[b == i])) for i in range(3)]
         rr = np.hypot(X[:, 0], X[:, 1])
+        near = np.linalg.norm(X - [5.35 * 0.7071, 5.35 * 0.7071, 0.0], axis=1) < 0.7
         top = lambda m: dict(MPa=float(vm[m].max()), at_r_z=[float(rr[m][vm[m].argmax()]), float(X[m][vm[m].argmax(), 2])])  # noqa: E731
-        row = dict(label="simulated", key=r["key"], nodes=len(X), reactions=r["reactions"], warnings=r["warnings"], washer=top(on[1]), arm=top(on[0]), nut_seat=top(on[2] & (X[:, 2] < T + 1.5)),
+        row = dict(label="simulated", key=r["key"], nodes=len(X), reactions=r["reactions"], warnings=r["warnings"], washer=top(on[1]), arm=top(on[0]), arm_edge_at_45_deg=top(on[0] & near), nut_seat=top(on[2] & (X[:, 2] < T + 1.5)),
                    washer_under_nut_down_mm=float(-u[on[1] & (np.abs(X[:, 2] - T) < 1e-3) & (rr < 5.8), 2].mean()), washer_rim_up_mm=float(u[on[1] & (rr > 11.9), 2].mean()),
                    fields=sorted(f.files if hasattr(f, "files") else f))
         for k in f:
@@ -56,7 +57,7 @@ def main():
                 P = X[tt[:, :4]]
                 vol = np.abs(np.linalg.det(P[:, 1:] - P[:, :1])) / 6
                 row["washer_share_over_0.2pct"] = float(vol[(b == 1) & (p[tt].mean(1) > 0.002)].sum() / vol[b == 1].sum())
-        out[f"{hv} h{h}"] = row
+        out[f"{hv} h{h}" + (f" edge {edge}" if edge else "")] = row
         print(hv, h, json.dumps(row, default=str), flush=True)
         OUT.write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
 
