@@ -1,29 +1,30 @@
-# HANDLE-EASY-CAD: the easier key and bow piece drawn in his CAD
+# HANDLE-EASY-CAD: the handle's parts redrawn for easy milling, in his CAD
 
 ## Why
-HANDLE-EASY-MILL's result, before the parts go into the assembly. Gabriel, 12-27: "Key and bow piece look like hell to machine, but I'll do it if it's needed".
+HANDLE-MILL-PLAN's list of shape changes. Gabriel, 12-27: "Making those parts in a clever way that requires less setups will save me hours and hours in front of the machine later, so give it all the effort needed".
 
 ## Inputs to use, not re-derive
-- `docs/handoffs/HANDLE-EASY-MILL.md`, `docs/handles/fold/easy_mill/`; `docs/cad/HANDLE-CAD-PARTS/` (`common.py`, `key.py`, `bow_piece.py`, `compare.py`, `fit.py`); HANDLE-CAD-BODY's handoff for the joint face
+- `docs/handoffs/HANDLE-MILL-PLAN.md`, `docs/handles/fold/mill/PLAN.md`; `docs/handles/fold/easy_mill/` (key, bow piece); `docs/cad/HANDLE-CAD-PARTS/`, `HANDLE-CAD-BODY/`, `HANDLE-CAD-ASM/` (scripts, `compare.py`, `fit.py`, mates)
 
 ## Lock lines
 `run2/lock/6_solidworks.md`, all of it: named round editable dimensions, the original corrected and nothing stacked, copies first, backup.
 
 ## Files
-- Change: `HandleKey`, `HandleBowPiece` in his `Components` (backup first); new files only for new pieces; `docs/procurement/shopping_list.csv` if stock or screws change
+- Change: only the handle's parts named in the list, in his `Components` (backup first); A. Handles for a mate that lost its face; `docs/procurement/shopping_list.csv` if stock or screws change
 - New: `docs/cad/HANDLE-EASY-CAD/`, a change record in `data/cad_snapshots/` with its line in `classification.json`
-- Must not change: every other file of his (hashes before and after)
+- Must not change: every other file of his (hashes before and after); the place of every component that isn't on the list (0.001 mm)
 
 ## Steps
-1. Draw them as short clean trees. If a part changes a lot, a fresh tree in the same file name after a backup, not cuts over the old one.
-2. Compare with the solved solids: 0.05 mm at pins, joint, seat and lock faces, 0.2 elsewhere. Fit against the bones, links and body, down and folded.
+1. Draw the changes in the features that make those shapes. If a part changes a lot, a fresh tree in the same file after a backup, not cuts over the old one.
+2. Compare with the planned solids: 0.05 mm at pins, joints, seats and lock faces, 0.2 elsewhere. Mates, fit and gaps in the assembly, down, folded and between.
 3. `sketch_quality`, `edit_test`, `patch_audit`, `flat_mill_check` old against new in the change log.
+4. One picture for Gabriel if anything looks different from outside.
 
 ## Done when
-Both saved with 0 errors, compared, fitted; `flat_mill_check` fails fewer than before (12 and 4) or each one left has its reason.
+All listed parts saved with 0 errors, compared and fitted in the assembly, no dangling mate.
 
 ## Size and budget
-- Size: 2 agent-hours. Test budget: 10 min. Memory class: medium. needs_sw: edit. Audit tier hint: full
+- Size: 4 agent-hours. Test budget: 10 min. Memory class: medium. needs_sw: edit. Audit tier hint: full
 
 ## Out of scope; stop and park if
-HANDLE-EASY-MILL kept both parts as they are: then close with that and change nothing.
+A change on the list doesn't fit in the assembly: say which and what is in the way.

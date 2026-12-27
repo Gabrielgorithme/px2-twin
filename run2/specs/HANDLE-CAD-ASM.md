@@ -26,6 +26,7 @@ Gabriel chose grip A with the wood on top (12-26), decided the handle and not th
 7. **From HANDLE-CAD-BODY's audit (12-27), both allowed as edits beside the files above (backup first):**
    - Before mating the cheeks: the body pocket's step has the cutter's R1.5 corner, the cheeks (`HandleCheekRight`, `HandleCheekLeft`) are still sharp there and would bear on it and stand proud. Round the cheek at that step in the sketch that makes it, then check cheek against pocket: no overlap, seated on its floor.
    - Once HandleSwivel is out of A. Handles: delete Sketch16 from HandleStock, the old grip's last sketch, kept only for the swivel. Check the three derived parts (0 errors, same volumes).
+8. **Assemble the parts as they are drawn now** (Gabriel 12-27: "Assembling the handle will maybe help reveal some issues too so it shouldn't be pushed off until we check everything"). Some will be redrawn for easier milling later (HANDLE-EASY-CAD): mate to pins, bores and seats that will stay, not to outlines or rounds. Write down everything the assembly shows that is awkward, tight, impossible to put together in order, or out of a tool's or a hand's reach: a short list in the handoff under "What the assembly showed", for HANDLE-MILL-PLAN.
 
 ## Done when
 0 rebuild errors, 0 dangling mates, the handle folds in the CAD by one angle, clearances as solved, old handle out, order list source updated.

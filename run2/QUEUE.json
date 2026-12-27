@@ -3176,11 +3176,9 @@
    "mode": "auto",
    "needs_sw": "edit",
    "deps": [
-    "HANDLE-CAD-BODY",
-    "HANDLE-EASY-CAD"
+    "HANDLE-CAD-BODY"
    ],
    "dep_reason": {
-    "HANDLE-EASY-CAD": "the key and the bow piece may change shape first",
     "HANDLE-CAD-BODY": "the parts it puts together"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_drift.py",
@@ -3264,28 +3262,152 @@
    "audit": "full"
   },
   {
+   "id": "HANDLE-MILL-BONES-1",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [
+    "HANDLE-CAD-BODY"
+   ],
+   "dep_reason": {
+    "HANDLE-CAD-BODY": "the drawn parts it plans"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The two grip halves with the fewest set-ups, plan 1",
+   "spec": "run2/specs/HANDLE-MILL-BONES-1.md",
+   "acceptance": [
+    "A plan for both halves and their woods, reachable set-up by set-up by computation, hours old against new, shape changes solved."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-MILL-BONES-2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [
+    "HANDLE-CAD-BODY"
+   ],
+   "dep_reason": {
+    "HANDLE-CAD-BODY": "the drawn parts it plans"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The two grip halves with the fewest set-ups, plan 2",
+   "spec": "run2/specs/HANDLE-MILL-BONES-2.md",
+   "acceptance": [
+    "A plan for both halves and their woods, reachable set-up by set-up by computation, hours old against new, shape changes solved."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-MILL-REST",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [
+    "HANDLE-CAD-BODY"
+   ],
+   "dep_reason": {
+    "HANDLE-CAD-BODY": "the drawn parts it plans"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The handle's other parts with the fewest set-ups",
+   "spec": "run2/specs/HANDLE-MILL-REST.md",
+   "acceptance": [
+    "A plan per part, reachable by computation, hours old against new, and the list of shape changes."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-MILL-PLAN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [
+    "HANDLE-MILL-BONES-1",
+    "HANDLE-MILL-BONES-2",
+    "HANDLE-MILL-REST",
+    "HANDLE-EASY-MILL",
+    "HANDLE-CAD-ASM"
+   ],
+   "dep_reason": {
+    "HANDLE-MILL-BONES-1": "one of the two plans it picks from",
+    "HANDLE-MILL-BONES-2": "the other plan",
+    "HANDLE-MILL-REST": "the other parts' plans",
+    "HANDLE-EASY-MILL": "the key and the bow piece",
+    "HANDLE-CAD-ASM": "what the assembly showed"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "One machining plan for the whole folding handle",
+   "spec": "run2/specs/HANDLE-MILL-PLAN.md",
+   "acceptance": [
+    "One plan, cut in simulation without a gouge, set-ups and hours old against new, and the list of changes for the CAD."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "HANDLE-EASY-CAD",
    "tier": 2,
    "mode": "auto",
    "needs_sw": "edit",
    "priority": 2,
    "deps": [
-    "HANDLE-EASY-MILL",
-    "HANDLE-CAD-BODY"
+    "HANDLE-MILL-PLAN",
+    "HANDLE-CAD-ASM",
+    "CAD-RESYNC-HANDLE"
    ],
    "dep_reason": {
-    "HANDLE-EASY-MILL": "the shapes it draws",
-    "HANDLE-CAD-BODY": "the joint face the bow piece sits on"
+    "HANDLE-MILL-PLAN": "the list of changes it draws",
+    "HANDLE-CAD-ASM": "the assembly it must still fit",
+    "CAD-RESYNC-HANDLE": "one read-in at a time"
    },
    "tests": "tests/test_line_endings.py tests/test_drift.py",
-   "title": "The easier key and bow piece drawn in the CAD",
+   "title": "The handle's parts redrawn for easy milling",
    "spec": "run2/specs/HANDLE-EASY-CAD.md",
    "acceptance": [
-    "Both parts saved with 0 errors, within 0.05 mm of the solved shapes where they fit, and easier to mill than before by flat_mill_check or with the reason."
+    "All listed parts saved with 0 errors, compared with the planned solids and fitted in the assembly."
    ],
-   "est_h": 2,
+   "est_h": 4,
    "mem_class": "medium",
    "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-RESYNC-HANDLE-2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "read",
+   "deps": [
+    "HANDLE-EASY-CAD"
+   ],
+   "dep_reason": {
+    "HANDLE-EASY-CAD": "the parts it reads in"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
+   "title": "The easier-to-mill handle parts reach the twin",
+   "spec": "run2/specs/CAD-RESYNC-HANDLE-2.md",
+   "acceptance": [
+    "cad_stale lists none of the handle's parts; draw, latched force and bolt energy unchanged."
+   ],
+   "est_h": 1,
+   "mem_class": "heavy",
+   "test_budget_min": 20,
    "audit": "full"
   }
  ]

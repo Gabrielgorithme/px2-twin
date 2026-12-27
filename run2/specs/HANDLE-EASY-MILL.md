@@ -29,6 +29,7 @@ Gabriel, 12-27, on the picture of the drawn parts: "Key and bow piece look like 
    - how he measures that it is right before he unclamps.
    Then go back over the shape: whatever costs a set-up, a tilt, a long thin cutter or a fiddly grip and does nothing for strength, play, fold or look gets changed, and is solved and folded again if it touched a loaded spot. Say what the plan changed. Old against new: set-ups, tilts, cutters, ball-mill passes, pieces, u.
    Feeds, speeds and G-code are not part of it.
+   **Plan for his real mill** (`run2/lock/6_solidworks.md`, "His mill's facts"): cutters of 4 mm or smaller, reach stated for each. A slot about 28 mm deep and 8.4 wide with an 8 mm cutter is not possible as planned: find the shape or the direction that is. Compare old and new by hours too: set-ups and clamping, and volume removed at his rates.
 6. One picture: old and new of both parts, no codes.
 
 ## Done when
