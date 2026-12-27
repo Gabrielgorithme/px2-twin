@@ -29,11 +29,11 @@ KEY = {
     "floor_r": 1.0,                                                # the cutter's corner, all round the foot of both bars
 }
 BOW = {
-    "half_w": 20.3, "z": (-16.7, 7.1), "t": 10.0, "low_edge_r": 3.0, "corner": 4.0, "foot_r": 3.0,
+    "half_w": 20.3, "z": (-16.7, 7.1), "t": 10.0, "foot_r": 3.0,
     "A0": (19.6, -18.06), "B0": (33.69, -15.57), "pin_d": 8.0, "ear_half": 9.2, "ear_A_r": 6.9, "ear_low": (0.73, -16.55), "ear_B_r": 7.5,
-    "block_half": 3.0, "block_foot_r": 1.0, "block_front_x": 0.3, "block_low": ((0.0, -21.15), (14.0, -26.1)),
-    "slot_half": 4.2, "slot_deg": 15.25, "cutter_r": 4.0, "seat": 6.7, "relief": 0.3, "relief_from": -2.1, "slot_end": 8.4, "slot_floor_r": 1.5,
-    "m6_y": 15.0, "m6_d": 6.6, "bore_d": 11.0, "bore_floor_r": 0.5,
+    "block_half": 2.9, "block_foot_r": 1.0, "block_front_x": 0.3, "block_low": ((0.0, -21.15), (14.0, -26.1)),
+    "slot_half": 4.2, "slot_deg": 15.25, "seat": 6.7, "seat_to": -2.05, "slot_top": -10.3, "slot_wall_r": 1.0, "slot_top_r": 2.1,      # slot square to the plate, cut from the rear beside the screw holes; the seat is its floor, a slope of 15.25 degrees. wall_r: the cutter's corner; top_r: its side
+    "m6_y": 15.0, "m6_d": 6.6, "bore_d": 11.0, "bore_floor_r": 0.5,      # the middle head sits between the ears; at the outer ones the same cutter only trims the ears' foot round
 }
 K, B = KEY, BOW
 rnd = lambda q, r: q.buffer(-r, 48).buffer(r, 48)                  # outside corners
@@ -196,7 +196,7 @@ def arc(c, p, q, n=40, cw=True):
 
 
 def ear():
-    """today's outline (bow_piece.py, Sketch_Ears); only the top line starts at the thinner plate's edge"""
+    """today's outline (bow_piece.py, Sketch_Ears) ; only the top line starts at the thinner plate's edge"""
     top = (B["t"], B["z"][1])
     b1 = tuple(tangent(np.array(top), B["B0"], B["ear_B_r"], 1))
     b2, r2, h2, k2, a1, a2 = (37.34, -22.12), (36.3, -22.39), (30.2, -23.41), (29.45, -23.71), (20.52, -24.9), tuple(tangent(np.array(B["ear_low"]), B["A0"], B["ear_A_r"], -1))      # 0.1 higher than drawn at the bow: 0.35 to the bones again
@@ -206,10 +206,7 @@ def ear():
 
 
 def plate_side():
-    q = box(0, B["z"][0], B["t"], B["z"][1])
-    r = B["low_edge_r"]
-    c = box(B["t"] - r, B["z"][0], B["t"], B["z"][0] + r).difference(Point(B["t"] - r, B["z"][0] + r).buffer(r, 96))
-    return q.difference(c)
+    return box(0, B["z"][0], B["t"], B["z"][1])
 
 
 def block():
@@ -218,45 +215,51 @@ def block():
     return Polygon([(f, -16), (f, z0 + (z1 - z0) * f / (x1 - x0)), (x1, z1), (x1, -16)])
 
 
-def slot_tool(d0, s0, s1):
-    """what the D8 cutter clears: from depth d0 outwards, s0 to s1 along the seat, both walls taken; its corner radius at the floor"""
-    r, w = B["cutter_r"], B["slot_half"]
-    o = np.array(B["A0"]) + AX * d0
-    p0 = C0 + FN * o[0] + FS * o[1]
-    e_s, e_d = FN * UP[0] + FS * UP[1], FN * AX[0] + FS * AX[1]
-    X = lambda y, s: occ.addPoint(p0[0] + e_s[0] * s, y, p0[1] + e_s[1] * s)
-    c = w - r
-    P = [X(-w, s0 + r), X(-w, s1 - r), X(-c, s1), X(c, s1), X(w, s1 - r), X(w, s0 + r), X(c, s0), X(-c, s0)]
-    Q = [X(-c, s1 - r), X(c, s1 - r), X(c, s0 + r), X(-c, s0 + r)]
-    ln = [occ.addLine(P[0], P[1]), occ.addCircleArc(P[1], Q[0], P[2]), occ.addLine(P[2], P[3]), occ.addCircleArc(P[3], Q[1], P[4]), occ.addLine(P[4], P[5]), occ.addCircleArc(P[5], Q[2], P[6]), occ.addLine(P[6], P[7]), occ.addCircleArc(P[7], Q[3], P[0])]
-    f = occ.addPlaneSurface([occ.addCurveLoop(ln)])
-    v = [e for e in occ.extrude([(2, f)], e_d[0] * 45, 0, e_d[1] * 45) if e[0] == 3]
-    occ.synchronize()
-    n = np.array([e_d[0], e_d[1]])
-    low = []
-    for _, t in gmsh.model.getBoundary(gmsh.model.getBoundary(v, oriented=False), combined=False, oriented=False):
-        lo, hi = gmsh.model.getParametrizationBounds(1, t)
-        q = [gmsh.model.getValue(1, t, [k]) for k in (lo[0], (lo[0] + hi[0]) / 2, hi[0])]
-        if all(abs((np.array([m[0], m[2]]) - p0) @ n) < 1e-4 for m in q):
-            low.append(t)
-    return [e for e in occ.fillet([v[0][1]], sorted(set(low)), [B["slot_floor_r"]], removeVolume=True) if e[0] == 3]
+def slot_side():
+    """side view of the room for the short link: open below and behind; the seat is its floor, then straight up"""
+    a, b = sl(-22, -B["seat"]), sl(B["seat_to"], -B["seat"])
+    return Polygon([a, b, (b[0], B["slot_top"]), (60, B["slot_top"]), (60, a[1])])
+
+
+def slot():
+    """cut from the rear with a 4 mm cutter: its corner along the floor, its side in the two upper corners"""
+    w = B["slot_half"]
+    v = bp(slot_side(), -w, w)
+
+    def edges(line, ends):
+        occ.synchronize()
+        line, low = to_bow(line), []
+        for _, t in gmsh.model.getBoundary(gmsh.model.getBoundary(v, oriented=False), combined=False, oriented=False):
+            bb = gmsh.model.getBoundingBox(1, t)
+            lo, hi = gmsh.model.getParametrizationBounds(1, t)
+            m = gmsh.model.getValue(1, t, [(lo[0] + hi[0]) / 2])
+            if (ends or bb[4] - bb[1] < 1e-3) and line.distance(Point(m[0], m[2])) < 0.02 and (ends or abs(abs(m[1]) - w) < 1e-3):
+                low.append(t)
+        return sorted(set(low))
+    a, b = sl(-22, -B["seat"]), sl(B["seat_to"], -B["seat"])
+    q = edges(LineString([(b[0] + 0.5, B["slot_top"]), (59, B["slot_top"])]), False)
+    assert len(q) == 2, q
+    v = [e for e in occ.fillet([v[0][1]], q, [B["slot_top_r"]], removeVolume=True) if e[0] == 3]
+    q = edges(LineString([a, b, (b[0], B["slot_top"])]), True)      # all round the floor
+    floor = [t for t in q if not _across(t, b)]
+    return [e for e in occ.fillet([v[0][1]], floor, [B["slot_wall_r"]], removeVolume=True) if e[0] == 3]
+
+
+def _across(t, b):
+    """the line across the floor where the seat turns into the straight wall, and the far lower end"""
+    bb = gmsh.model.getBoundingBox(1, t)
+    z = (np.array([(bb[0] + bb[3]) / 2, (bb[2] + bb[5]) / 2]) - C0) @ FS
+    flat = bb[3] - bb[0] < 1e-3 and bb[5] - bb[2] < 1e-3
+    return flat and z < B["slot_top"] - 0.1
 
 
 def bead(s):
-    """round at the foot of an ear, R3: one line of a ball or round-cornered cutter round the plate's edge"""
-    e, r, w = B["ear_half"], B["foot_r"], B["half_w"]
-    q = plate_side()
-    g = S.fuse(bp(box(0, -45, 50, B["z"][1]), e - 3, e), bp(q, e - 1, w))
-    occ.synchronize()
-    line, pick = to_bow(LineString([(B["t"], B["z"][1]), *[c for c in arc((B["t"] - 3, B["z"][0] + 3), (B["t"], B["z"][0] + 3), (B["t"] - 3, B["z"][0]), 30)], (0, B["z"][0])])), []
-    for _, t in gmsh.model.getBoundary(gmsh.model.getBoundary(g, oriented=False), combined=False, oriented=False):
-        bb = gmsh.model.getBoundingBox(1, t)
-        lo, hi = gmsh.model.getParametrizationBounds(1, t)
-        m = gmsh.model.getValue(1, t, [(lo[0] + hi[0]) / 2])
-        if bb[4] - bb[1] < 1e-3 and abs(m[1] - e) < 1e-3 and line.distance(Point(m[0], m[2])) < 0.02:
-            pick.append(t)
-    g = [n for n in occ.fillet([g[0][1]], sorted(set(pick)), [r], removeVolume=True) if n[0] == 3]
-    return S.mirror(S.both(g, bp(unary_union([ear(), q]).buffer(0.0), e - 0.5, e + r + 0.1)), s)
+    """round at the foot of an ear, R3, upright: the cutter's own way round the ear, from below"""
+    e, r, t = B["ear_half"], B["foot_r"], B["t"]
+    q = bp(ear().intersection(box(t - 0.5, B["z"][0], t + r, B["z"][1])), e - 0.5, e + r)
+    a, b = pB(t + r, -40), pB(t + r, 20)
+    c = [(3, occ.addCylinder(a[0], e + r, a[1], b[0] - a[0], 0, b[1] - a[1], r))]
+    return S.mirror(S.cut(q, c), s)
 
 
 def under(s):
@@ -286,17 +289,9 @@ def bow():
     for s in (1, -1):
         a = S.fuse(a, bead(s))
     a = say("plate and ears", S.fuse(a, bp(block(), -h, h), under(1), under(-1)))
-    a = S.cut(a, slot_tool(-B["seat"], -40, B["slot_end"]), slot_tool(-B["seat"] - B["relief"], B["relief_from"], B["slot_end"]))
-    say("slot", a)
-    c = B["corner"]
-    for s in (1, -1):                                              # the plate's two lower corners broken
-        y1, z0 = w, B["z"][0]
-        p = [occ.addPoint(pB(-1, z)[0], s * y, pB(-1, z)[1]) for y, z in ((y1 - c, z0), (y1, z0 + c), (y1 + 5, z0 + c), (y1 + 5, z0 - 5), (y1 - c, z0 - 5))]
-        f = occ.addPlaneSurface([occ.addCurveLoop([occ.addLine(p[i], p[(i + 1) % 5]) for i in range(5)])])
-        a = S.cut(a, [q for q in occ.extrude([(2, f)], FN[0] * 14, 0, FN[1] * 14) if q[0] == 3])
+    a = say("slot", S.cut(a, slot()))
     for y in (0.0, B["m6_y"], -B["m6_y"]):
-        a = S.cut(a, S.S2.along_face(pB(-2, 0), y, 30, B["m6_d"] / 2))
-    a = S.cut(a, S.head_bore(np.array(pB(B["t"], 0)), 0.0, B["bore_d"] / 2, B["bore_floor_r"]))
+        a = S.cut(a, S.S2.along_face(pB(-2, 0), y, 30, B["m6_d"] / 2), S.head_bore(np.array(pB(B["t"], 0)), y, B["bore_d"] / 2, 0 if y else B["bore_floor_r"]))
     return S.cut(a, *[S.cyl(pB(*B[n]), B["pin_d"], -e - 1, e + 1) for n in ("A0", "B0")])
 
 
