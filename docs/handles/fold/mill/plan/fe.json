@@ -53,5 +53,60 @@
    }
   },
   "warnings": []
+ },
+ "link long thread": {
+  "key": "0aa37e4bb536339f",
+  "nodes": 179470,
+  "pull_N": 1950.0,
+  "peaks": {
+   "link": {
+    "u_knock": 3.126,
+    "MPa_at_x_y_z": [
+     [
+      1438,
+      -332.0,
+      13.4,
+      -32.0,
+      "along the hole -24.2, beside 16.4"
+     ],
+     [
+      1345,
+      -332.0,
+      10.5,
+      -32.0,
+      "along the hole -24.2, beside 16.4"
+     ],
+     [
+      400,
+      -350.3,
+      13.3,
+      -5.0,
+      "along the hole 4.3, beside 1.5"
+     ],
+     [
+      396,
+      -350.2,
+      10.5,
+      -5.0,
+      "along the hole 4.2, beside 1.5"
+     ],
+     [
+      335,
+      -352.4,
+      13.4,
+      -3.1,
+      "along the hole 7.1, beside 1.5"
+     ],
+     [
+      276,
+      -352.5,
+      10.4,
+      -3.2,
+      "along the hole 7.1, beside 1.5"
+     ]
+    ]
+   }
+  },
+  "warnings": []
  }
 }

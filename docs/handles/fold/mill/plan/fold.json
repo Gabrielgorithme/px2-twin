@@ -1,0 +1,37 @@
+{
+ "label": "simulated, exact meshes",
+ "parts": {
+  "bone left, CAD against the solved handle, mm3 apart": [
+   921.3,
+   440.9
+  ],
+  "bone right, CAD against the solved handle, mm3 apart": [
+   1056.8,
+   494.7
+  ],
+  "tongue: corner and neck add / take mm2": [
+   6.26,
+   4.04
+  ],
+  "long link corners add mm2": 0.31,
+  "lever neck adds mm2": 0.1
+ },
+ "reserve": {
+  "way 0, in -0.0: lever / lever pin": 0.06,
+  "way 0, in 0.5: key / body middle": 0.75,
+  "way 0, in 0.5: key / core": 0.7,
+  "way 0, in 0.5: lever / lever pin": 0.07,
+  "way 0, in 0.9: key / body middle": 1.63,
+  "way 0, in 0.9: key / core": 5.32,
+  "way 0, in 0.9: lever / lever pin": 0.07,
+  "way 1, in -0.0: lever / lever pin": 0.06,
+  "way 1, in 0.5: key / long link left": 0.26,
+  "way 1, in 0.5: key / long link right": 0.26,
+  "way 1, in 0.5: key / core": 0.7,
+  "way 1, in 0.5: lever / lever pin": 0.07,
+  "way 1, in 0.9: key / long link left": 0.55,
+  "way 1, in 0.9: key / long link right": 0.55,
+  "way 1, in 0.9: key / core": 5.32,
+  "way 1, in 0.9: lever / lever pin": 0.07
+ }
+}

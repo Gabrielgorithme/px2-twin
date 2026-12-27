@@ -1,0 +1,71 @@
+# The folding handle: final parts
+
+28 December. These are the shapes I would draw in your CAD. Nothing is drawn or cut yet. The numbers come from simulation or from counting set-ups; the knock they must survive (400 N at the tip of the grip) is assumed.
+
+**In short**
+- Same handle in the hand. From outside you'd only notice a 3 mm narrower plate behind the bow, a small nose under it, and two pin ends standing 0.6 mm proud.
+- **26 times on the machine instead of about 45**, and 3 tilted ones instead of 11 or more.
+- Two places in the old drawing could not be cut at all, and one part (the long link) would have broken in a hard knock. All three are gone.
+- The key can now go 1 mm deeper than its normal place when it locks. Before, it was stopped after 0.12 mm, so a little wear or dirt could have left the handle loose.
+- @WORST
+
+Orange in the pictures = changed.
+
+## 1. The two grip halves
+![right half](plan/pic_half_right.png)
+![left half](plan/pic_half_left.png)
+- **Better:** the two slots for the key are a little longer, that's the extra 1 mm. The screws no longer hit the bottom of their holes before they clamp. The thin wall beside the slot goes from about 0.5 to 1.1 mm.
+- **Easier:** two sides each, nothing tilted. The room for the bow's side plates was hidden behind metal, now it's open from the inside and a straight cutter gets in. The seat under the walnut is one flat face. The small upper hollow is gone, it only saved 2 g.
+- **Still hard:** the round outside, and the small round on the slots' edges. The first is the look, the second is where the key presses.
+
+## 2. The walnut
+- **Better:** the middle piece is glued to the right half only. Glued to both, you could never have opened the handle again.
+- **Easier:** flat undersides. Glue the side pieces in while the half is still clamped, then cut wood and metal together, so the joint is flush by itself.
+- **Still hard:** nothing.
+
+## 3. The key
+![key](plan/pic_key.png)
+- **Better:** rounder where it bends, and a rounder top so it presses in the middle, not on an edge. It carries a bit more than before so that the hook it grabs can carry less.
+- **Easier:** still three sides, but every face can be reached now. The step under its hook that no cutter gets to is gone.
+- **Still hard:** the groove across the top needs its own set-up. Your T-cutter's shank would rub.
+
+## 4. The piece behind the bow
+![piece behind the bow](plan/pic_bow_piece.png)
+- **Better:** its face now sits at your bow's real angle. It was 0.23 degrees off, which put the key into the metal. The stop for the folded handle is a flat wall cut together with the two pin holes: half the push on it, half the error.
+- **Easier:** three sides, no tilt. It was four or five, one or two of them tilted.
+- **Still hard:** the slot for the short link, 8.4 wide and 30 deep. It needs one long 4 mm cutter. The slot is only clearance, so it doesn't have to be pretty.
+
+## 5. The bow body, three parts
+![middle part](plan/pic_body.png)
+- **Better:** the hook's inner corner is much rounder. It is the most loaded spot of the handle and got 20 % calmer. The hook sits 0.5 mm more to the front, for the key's extra travel. Some screw holes ran into each other; they are shorter now.
+- **Easier:** two sides each, then the top edge of all three bolted together. No part stands on its end any more.
+- **Still hard:** that last cut on the bolted stack. It's worth it, the rail needs one flat seat.
+
+## 6. The links and the thumb lever
+![links](plan/pic_links.png)
+- **Better:** the little screw holes moved to where the metal has the least to do. As drawn, the long link was over its limit in a hard knock. @LINKS Every one of the small screws can be reached with the handle down; one of them couldn't at any angle.
+- **Easier:** both holes of a link point the same way, so one tilted set-up instead of two.
+- **Still hard:** those holes start on a slope. Mill a small flat spot first.
+- The lever only gets a slightly rounder corner.
+
+## What you need
+**Must have**
+- 8 mm and 4 mm reamers (the 2 to 10 mm set already on the list has both).
+- One long 4 mm cutter with a 1 mm corner round, 75 mm long, plain shank: about 8 EUR.
+- Two pins 8 x 30 with an M5 thread in the end, and nine tiny M3 screws.
+
+**Nice to have:** a cheap dial gauge, to see how true a cutter runs.
+
+Everything else is done with the cutters you have: 4 and 3 mm flat, 3 and 1 mm ball.
+
+**Please measure one thing:** the width of the nut that holds the cutter. I took 19 mm. The closest it gets to a wall depends on it.
+
+## How you open it again
+The bow stays strung.
+1. Fold the handle up and hold the grip.
+2. Take out the small screws of the lower long pin, and the left link's screw at the bow end.
+3. Lift the thumb lever, pull that pin out to the left with an M5 screw.
+4. Slide the left link off outwards. No glue in that hole.
+5. Lever off, three M5 out, slide the left half off sideways. Keep a finger on the front spring, it can jump.
+
+Back together in the reverse order. The last thing you ever fit by hand is one flat on the short link: rub it until the folded key stops 1 mm before the end of its travel.

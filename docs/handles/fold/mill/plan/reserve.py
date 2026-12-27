@@ -1,9 +1,10 @@
 """HANDLE-MILL-PLAN: how far the key can still go in when it locks (wear, dirt, a fit that is a little off) -> reserve.json, and the sizes that give it 1 mm.
 As planned until now the first bar's front corner (R1.5) met the key slot's corner (R2.0) after 0.12 mm in both locks; the drawing's 0.5 counted the flat walls only.
-Final: both slots in the halves longer towards pin B, the tongue's neck 0.5 farther forward (same 8.0 thick). Key and long links unchanged.
+Final: both slots in the halves longer towards pin B, the tongue's neck 0.5 farther forward (8.0 thick; its back still flush with the bow's back face, so 7.5 to 8 in its top 4 mm). Key and long links unchanged.
 `apply()` puts the final sizes into the outlines (links.py) that every other script here uses. Run: python reserve.py"""
 import json
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -28,14 +29,25 @@ def longer(f, front, was):
     return slot
 
 
+def trimmed():
+    """the neck's back cut flush with the bow's sloping back face, as the drawn part is (option6/bodies.body_middle): the piece behind the bow lies there down to z -24.5. Moved 0.5 forward without this it stood 8.7 mm3 inside it"""
+    f = L.O2.M.face_pt
+    front = L.Polygon([f(-60, -0.02), f(40, -0.02), f(40, -90), f(-60, -90)])
+    return tuple(L.big(q.intersection(front)) for q in RAW())
+
+
+RAW = L._tongue
+
+
 def apply():
     D["lip_root_r"], D["tongue_u"] = 2.1, NECK
+    L._tongue = lru_cache(1)(trimmed)
     L.key_slot, L.bar_slot = longer(OLD[0], KEY_FRONT, 8.7), longer(OLD[1], BAR_FRONT, 19.5)
     fresh()
 
 
 def fresh():
-    for f in (L._tongue, L.bow_mid):
+    for f in (RAW, L._tongue, L.bow_mid):
         f.cache_clear()
 
 

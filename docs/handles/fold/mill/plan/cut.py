@@ -2,7 +2,7 @@
 reach   bones_1/reach.py's height maps, both halves, walnut in, with his cutters: 4 mm flat and corner R0.5 (12 mm flutes, plain 4 mm shank: above the flutes nothing nearer than 0.1 to a wall),
         3 mm flat (9 mm flutes) and 3 mm ball (21 mm reach) on a 4 mm shank. 1 mm ball (10 reach) for the knurl. No 2 mm or 4 mm ball. ER11 nut 19 mm across (assumed).
 job     the shared cut checker replays both clampings of one half move by move: stock, holder, and on the left half its three steel screw heads standing under the skin
-Run: python cut.py reach | job left | job right | hard left | hard right"""
+Run: python cut.py reach | job left | job right | hard left | hard right | hard "key", "bow piece", "body middle", "short link", "long link left", lever"""
 import json
 import sys
 from pathlib import Path
@@ -102,8 +102,33 @@ def job(side):
     save(f"job {side}", {"says": j.say(), "steel_heads_in_place": len(heads), **{r["name"]: {k: r.get(k) for k in keep} for r in (*runs, b)}})
 
 
+def part(name):
+    """key, bow piece, body middle, lever from the fold's final solids, each in its own upright axes; the set-screw holes of the links are drilled by picture.links' places and not in here"""
+    import fold as F
+    E = F.V.E
+    N = F.parts()[0]
+    U, V = (np.array([1.0, 0]), np.array([0.0, 1.0]))
+    if name == "key":
+        U, V = E.L.U, E.L.V
+    if name == "bow piece":
+        U, V = E.FN, E.FS
+    if name.endswith("link") or name.startswith("long link"):
+        a, b = (E.L.B0, E.L.B) if name.startswith("long") else (E.L.A0, E.L.A)
+        U = (np.asarray(b) - a) / np.linalg.norm(np.asarray(b) - a)
+        V = np.array([-U[1], U[0]])
+    R = np.array([[U[0], 0, U[1], 0], [0, 1.0, 0, 0], [V[0], 0, V[1], 0]])
+    if np.linalg.det(R[:, :3]) < 0:
+        R[1] *= -1
+    return Q.tri(N[name].transform(R), 0.02)
+
+
 def hard(side):
     import millsim as S
+    if side not in ("left", "right"):
+        f = Q.OUT / f"part_{side.replace(' ', '_')}.stl"
+        part(side).export(f)
+        r = S.hard_spots(S.load(str(f)), out=str(Q.OUT / f"hard_{side.replace(' ', '_')}.png"), name=side)
+        return save(f"hard {side}", {"directions_needed": r["directions_needed"], "tilts": r["tilts"], "spots": [{k: v for k, v in q.items() if not k.startswith("_")} for q in r["spots"][:15]]})
     f = Q.OUT / f"coarse_{side}.stl"
     coarse(side, 0.03).export(f)
     r = S.hard_spots(S.load(str(f)), out=str(Q.OUT / f"hard_{side}.png"), name=side)

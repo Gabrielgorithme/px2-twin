@@ -45,6 +45,8 @@ def parts():
     add, less = L.tongue().difference(was).buffer(-1e-3).buffer(1e-3), was.difference(L.tongue()).buffer(-1e-3).buffer(1e-3)
     o["tongue: corner and neck add / take mm2"] = [round(add.area, 2), round(less.area, 2)]
     N["body middle"] = N["body middle"] + prism(add, -4.0, 4.0) - prism(less, -4.2, 4.2)
+    for d in np.arange(0.25, 1.51, 0.25):                          # middle wood: 1.5 of air in front of the key's eye
+        N["core"] = N["core"] - N["key"].translate((-d * L.U[0], 0.0, -d * L.U[1]))
     ll, lv = closing(L.long_link(), 2.2), closing(L.lever(), 2.2)
     o["long link corners add mm2"], o["lever neck adds mm2"] = round(ll.area, 2), round(lv.area, 2)
     for n, s in (("long link left", 1), ("long link right", -1)):

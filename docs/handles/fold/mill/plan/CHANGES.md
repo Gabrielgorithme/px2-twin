@@ -1,0 +1,79 @@
+# The handle's final parts: the list for the CAD
+
+For HANDLE-EASY-CAD. One set of numbers: where the earlier designs differ, this list wins. "Solid" is what to compare the drawn part with. Names in `code` are the CAD's own. Nothing here is drawn yet. u is along the key's slide from pin B, |y| the distance from the bow's middle (inside face 4.2, plate face 9.2), x and z the half's own axes.
+
+## The rules for all parts
+- **One pin rule. Holds: H7. Turns: 8.02 to 8.03.** 8 mm dowels (m6) are held in the **links** (8H7, reamed) and turn in the **bow piece and the grip halves** (8.02 to 8.03, milled round with the real dowel as gauge). Lever pin 6 and crank pin 4 are held too: 6H7 and 4H7 in the lever's or half's part that holds them, 0.02 to 0.03 more where they turn. Every pin is kept in by a shape (a screw in a notch, a blind hole, a neighbour), never by glue.
+- **The key can go 1 mm farther than its drawn locked place, handle down and folded.** Drawn, it is 0.12 mm (its front corner meets the slot's corner). See the halves, the middle part and the middle wood.
+- **The folded end is fitted in one place only: the short link's flat.** The bow piece's seat and the long links' notch are cut to size.
+
+## 1. Grip halves (both, unless said). Solid: `scratch/mill_plan/up_bone_<side>.brep` from `plan/bones.py`; exact mesh `plan/halves.py`
+| Feature | Drawn | Final | Why |
+|---|---|---|---|
+| Side plates' room, opened to the inside face: `Cut_PlateCorner`, `Rear_X` | 19 | **4.8**, rear corner R2.1, from the inside face to **|y| 11**; between 4.8 and 19 its lower line is `PlateEdge` | drawn, 82 and 50 mm3 lie under metal from both sides: can't be cut |
+| Room's floor, `Pocket_Y` / `PlateEdge_D` / `Floor_R` | 7.0 / 2.2 / 0.75 | **6.9 / 2.1 / 1.0** (the woods keep 2.2) | an ordinary corner round, 0.6 of air to the side plates |
+| Room's run-out for the plates' corner (`Corner`, `Hump`, `Lip`) | R1.5 towards the key slot | **R2.0, centre (-29.6, -9.3)** | the web between it and the first key slot: 0.44 to 0.84 drawn, now 1.1 (0.6 where the slot's R1 edge eats in) |
+| First key slot, `Slot1Rear_U` / `Slot1_L` | 8.7 / 12.6 | **7.8 / 13.5** | the key's 1 mm. 3.8 of metal left to pin B's bore |
+| Second key slot, `Slot2Rear_U` / `Slot2_L` | 19.5 / 17.6 | **19.0 / 18.1** | the same. Slot rounds and R1 edges unchanged |
+| `Cut_BackDeep`, `Cut_FrontDeep`, `Fillet_DeepCorners` | 3 mm deeper middles | **gone**: both fields flat at |y| 9.2 | one level, 5 mm under the wood instead of 2 |
+| Hollows, `Hollow_T`, `Sketch_Hollows` | 5.8, three | **5.0, the upper one gone** | no thin walls to the field and the screw seat |
+| Heel, `Heel_R` | 11 right, 10 left | **10 both** | they meet there |
+| Pin bores A, B | 8 | **8.02 to 8.03** | the pins turn here |
+| Right: tap holes, `Tap_L` | 7.0 | **7.8**, flat floor | the M5x20 bottomed before it clamped. Now 5.6 in the thread, 2.2 to spare |
+| Left: head seats | |y| 9.2 | **10.2** | same |
+| Left: `Screw_D` | 5.0 | **5.3** | the pins place the halves, not three screws |
+| Left: foot of the stub behind the lever pocket | sharp | **R0.5** | what the floor cutter leaves |
+
+Falls away from the earlier plans: opening to x 5.8 or 3.5, the deeper beds with R2.1 corners and the beds' new ends, the toe hollow's moved wall.
+
+## 2. Woods
+| Part | Final |
+|---|---|
+| Four side woods | undersides flat (`Cut_BackLedge`, `Cut_FrontLedge`, `Fillet_BackCorners`, `Fillet_FrontCorners` go), `Cut_PlateRoom` stays. Glued in while the half is still clamped, then skinned with it |
+| Middle wood | **8.2 thick, glued to the right half only**, windows gone, rear spring's room 6.9 deep from the glued side, holes for the spacers 10.05; **1.5 of air in front of the key's eye** (u 40 to 43, t -4 to -2.3), 0.5 round the rest of it: drawn, the key's reserve ends in the wood after 0.3 |
+| Cheeks | 0.1 short of the rear face; inner edge at the step R2.2 |
+
+## 3. Key. Solid: `easy_mill/key.step`, sizes `KEY` in `easy.py`
+As HANDLE-EASY-MILL: one outline from side to side, straight groove 8.4 wide from above, crown R60, low front edge R2.4, inside corners R2.2 to 2.5, wedge tip R1.0. A fresh tree is easier than edits.
+
+## 4. Piece behind the bow. Solid: `easy_mill/bow_piece.step`, sizes `BOW`
+As HANDLE-EASY-MILL: **bow face at 23.227 degrees** (drawn 23.00: the whole handle sat 0.23 degrees off), square slot, seat as a wall on the nose, 8.1 to 12.6 below pin A0, plate 3 narrower each side, pin holes 8.02 to 8.03, seat to size with no stock.
+
+## 5. Bow body
+| Part | Feature | Drawn | Final | Why |
+|---|---|---|---|---|
+| Middle | `In_R`, hollow corner under the hook | 1.2 | **2.1** | the handle's highest stress |
+| Middle | the tongue's neck | u 11.5 to 19.5 | **u 11.0 to 19.0**: both faces 0.5 towards pin B, tip and top of the lip stay, so `Hook_T` 5.0 -> **5.5** | the key's 1 mm: its hook meets the neck after 0.5 as drawn |
+| Middle | four riser holes | through | **12 deep, 10 of thread** | two cut into a cross hole |
+| Halves, middle | M6 | 20 / 23 | **13 deep, 11 of thread** | in the halves it broke into the riser's hole |
+| Halves | cheek pocket, `Step_R` | 1.5 | **2.1** | ordinary cutter, the cheek really fits |
+| Right half | nut pocket, `Nut_W` / `Nut_R` | 7.0 / 0.5 | **7.2 / 1.1** | same |
+
+Ridges, groove and the riser's clamping stay as they are: RISER-FLAT found them needed, and the threads carry the riser's twist too.
+
+## 6. Links and lever
+| Part | Feature | Drawn | Final |
+|---|---|---|---|
+| Long links | set-screw holes | at the crown and square to the arm | **both parallel, 30 degrees off the arm**, bow end beside the crown, handle end slanting into the arm |
+| Long links | `Root_R` of the notches | 2.0 | **2.2** |
+| Short link | set-screw holes | at both crowns | **both parallel, 30 degrees off the link's line**, leaving away from the seat |
+| Short link | flat that stops the fold | to size | **0.2 of stock**, fitted at assembly until the key has 1 mm of travel left |
+| Both | set-screw holes at the pin's bore | M3 to the bore | @HOLE |
+| Both | bores | 8 | **8H7** |
+| Lever | `Neck_R` | 2.0 | **2.2** |
+
+## 7. Bought
+Pins B and B0: **8 x 30 with M5 thread at one end** instead of 8 x 28 (8 x 32 if their chamfer is longer than 1.6). Set screws, two on top of each other in the slanting holes: four M3x5, one M3x4, four M3x3. The rest as listed today.
+
+## Hard features that stay
+| Where | What | Why it stays |
+|---|---|---|
+| Halves | R1 round on the slots' edges, 1 mm ball in fine steps | the key leans there; a chamfer puts the edge back |
+| Halves | curved outside, metal and walnut in one skin | the look |
+| Left half | thin stub of band behind the lever: 13 tall on 12 mm2 | the look. Walnut in first, then the lever's pocket: the wood backs it |
+| Bow piece | slot 8.4 wide, 30 deep | the short link runs in it. A long 4 mm cutter |
+| Key | groove as a third set-up | his T-cutter's shank rubs on the bar |
+| Body | three parts, top edge cut with all three bolted | the riser needs one plane |
+
+## Set-ups and cutters
+See `PLAN.md` for the count per part and `cut.json` for the replay of both halves.
