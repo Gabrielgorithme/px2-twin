@@ -9,8 +9,10 @@ from pathlib import Path
 
 import numpy as np
 from scipy import ndimage as nd
+import shapely
 
 import dexel as X
+import solids as M
 
 HERE = Path(__file__).resolve().parent
 S = 0.2
@@ -20,9 +22,6 @@ NUT, AIR = 9.5, 2.0                                                 # ER11 nut r
 TODAY = {"inside": (("4 flat", 2.0, 0.0), ("3 flat", 1.5, 0.0), ("2 ball", 1.0, 1.0)),
          "outside": (("4 flat", 2.0, 0.0), ("3 flat", 1.5, 0.0), ("1.5 ball", 0.75, 0.75), ("2 ball", 1.0, 1.0))}
 NEW = {"inside": (("4 flat", 2.0, 0.0), ("3 flat", 1.5, 0.0), ("2 ball", 1.0, 1.0)), "outside": (("4 flat", 2.0, 0.0), ("4, R1 corners", 2.0, 1.0), ("3 flat", 1.5, 0.0), ("2 ball", 1.0, 1.0))}
-A_ = np.radians(24.8)                                               # the side plates' lower edge in the bone's view (PlateEdge_A, 114.8 - 90)
-D_OLD, D_NEW, R_NEW, NOTCH_X = 2.2, 2.0, 1.0, 3.5                   # PlateEdge_D old / new, Floor_R new, rear end of the notch
-
 
 def cutter(r, c):
     """offsets of the grid under the cutter and the height of its end there over the tip"""
@@ -84,15 +83,16 @@ def shape(side, new):
     x, z = np.meshgrid(c["X"], c["Z"], indexing="ij")
     if not new:
         return low, high, lid
-    u = z * np.cos(A_) - x * np.sin(A_) - D_NEW                     # above the pocket's new lower wall
-    front = (u > 0) & (x > -26.5)
-    old_floor = high < 3.6
-    pocket = front & (high < 5.02) & (old_floor | (u < D_OLD - D_NEW + 0.05)) & np.isfinite(high) & (x < 30)
-    v = np.clip(R_NEW - u, 0, R_NEW)
-    high[pocket] = np.maximum(high[pocket].clip(None, 2.8), 2.8 + R_NEW - np.sqrt(R_NEW ** 2 - v[pocket] ** 2))
-    n = nd.binary_opening((u > 0) & (x > NOTCH_X), disc(2.05)) & (x < 22.5) & np.isfinite(high)
+    pts = shapely.points(*(M.O[:, None, None] + M.X[:, None, None] * x + M.Zv[:, None, None] * z))
+    room, cutn, front = M.relief(0), M.notch(), np.isfinite(high)
+    shapely.prepare([room, cutn])
+    inside, n, floor = shapely.contains(room, pts) & front, shapely.contains(cutn, pts) & front, M.FLOOR - X.Y0
+    v = np.clip(M.R - shapely.distance(room.exterior, pts), 0, M.R)
+    high[(high < 3.6) & (high > 2.5) & front & (x < 20) & ~inside & (z > x * 0.46 - 2) & (z > -14) & (x > -34)] = 5.0      # the old run-out, not cut any more
+    pocket = inside & (high < 5.02)
+    high[pocket] = np.minimum(high[pocket], floor + M.R - np.sqrt(M.R ** 2 - v[pocket] ** 2))
     under = n & (high > 5.05)
-    low[under] = np.maximum(low[under], 6.8)
+    low[under] = np.maximum(low[under], 13.0 - X.Y0)
     low[n & ~under] = high[n & ~under] = np.nan
     deep = np.abs(high - 2.0) < 0.03                                # the wood's deeper fields: only where a 4 mm cutter fits, corners R2.1 instead of R1.6
     lab, _ = nd.label(deep)

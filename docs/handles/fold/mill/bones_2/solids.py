@@ -1,14 +1,17 @@
 """The two bones for the solver with this task's shape: grip_a/up.py's own bones, with
-  1. the side plates' pocket: floor corner R1.0 instead of R0.75 (a stock 4 mm cutter with R1 corners does floor, wall and round), its lower wall 0.2 lower so that the plates keep their air
-  2. the notch: from x 3.5 to the front the thin floor of that pocket goes, so the pocket there is open to the inside
-Run: python solids.py bone_left bone_right   -> scratch/mill_bones_2/up_bone_<side>.brep"""
+  1. the side plates' pocket made for one stock cutter, 4 mm with R1.0 corners: 0.6 of air round the plates instead of 0.5 (lower wall and floor 0.1 farther), floor corner R1.0 instead of R0.75,
+     and the run-out for the plates' sharp corner is R2 and goes straight up the grip, away from the first key slot: it left a 0.85 mm web there (0.44 with the slot's R1 edge)
+  2. the cut for the side plates' front corner (Cut_PlateCorner, all layers up to |y| 13) starts at x 3.5 instead of 19: the pocket's thin floor under the band goes, and the pocket there is open to the inside
+Run: python solids.py bone_left bone_right   -> scratch/mill_bones_2/up_bone_<side>.brep (8 minutes each)"""
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import gmsh
 import numpy as np
 from shapely import affinity
-from shapely.geometry import Polygon
+from shapely.geometry import LineString, Point, Polygon, box
+from shapely.ops import unary_union
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "grip_a"))
@@ -16,25 +19,57 @@ import up as U  # noqa: E402
 
 S, occ, Z = U.S, U.occ, U.Z
 OUT = HERE.parents[4] / "scratch/mill_bones_2"
-R, LOWER = 1.0, 0.2
+AIRP, R, FLOOR, CUT_R, OUT_BY = 0.6, 1.0, 6.9, 2.0, 1.35                # air round the plates; floor corner; floor |y|; cutter; from the plates' sharp corner to the middle of the run-out
 NOTCH_X, END_R = 3.5, 2.05
 O, X, Zv = np.array([-288.5754, -30.0]), np.array([0.95106, -0.30902]), np.array([0.30902, 0.95106])     # the bone's own frame in the solver's (HANDLE-CAD-PARTS/compare.py)
-
-
-def relief(k):
-    q = RELIEF(k)
-    if k:
-        return q
-    c = np.array(q.exterior.coords)                                 # its long lower wall
-    i = max(range(len(c) - 1), key=lambda i: np.linalg.norm(c[i + 1] - c[i]) if min(c[i][1], c[i + 1][1]) < -24 else 0)
-    t = c[i + 1] - c[i]
-    n = np.array([-t[1], t[0]]) / np.linalg.norm(t)
-    n = -n if n[1] > 0 else n                                       # down, into the metal
-    return q.union(affinity.translate(q, *(n * LOWER))).buffer(0.01).simplify(0.004)
-
-
 RELIEF = U.relief
-U.relief, U.FLOOR_R = relief, R
+
+
+@lru_cache(2)
+def relief(k):
+    """up.relief(0) again with this task's sizes"""
+    if k:
+        return RELIEF(k)
+    L, I = U.L, U.I
+    p, steps = I.side_plates()[0][0], np.linspace(0, .12, 49)
+    q = unary_union([L.on_handle(p, s).buffer(AIRP, 16) for s in steps]).buffer(0.01)
+    q = q.union(affinity.translate(q, 0, 6)).buffer(2.0, 32).buffer(-2.0, 32).intersection(box(-345, -40, -230, -15))
+    q = q.buffer(-CUT_R, 32).buffer(CUT_R, 32)
+    c = Point(min(p.exterior.coords, key=lambda v: v[1]))
+    way = np.array([L.on_handle(c, t).coords[0] for t in steps]) + OUT_BY * Zv
+    q = q.union(LineString(way).buffer(CUT_R, 32).intersection(box(-345, -40, -300, -21))).buffer(1.2, 32).buffer(-1.2, 32)
+    return q.simplify(0.004)
+
+
+def wall():
+    """the pocket's long lower wall, rear to front: two points, direction, the way out of the metal"""
+    c = np.array(relief(0).exterior.coords)
+    i = max(range(len(c) - 1), key=lambda i: np.linalg.norm(c[i + 1] - c[i]) if min(c[i][1], c[i + 1][1]) < -24 else 0)
+    a, b = sorted(c[i:i + 2].tolist())
+    a, b = np.array(a), np.array(b)
+    t = (b - a) / np.linalg.norm(b - a)
+    return a + 0.3 * t, b, t, np.array([-t[1], t[0]])
+
+
+def bead_section():
+    t = np.radians(np.linspace(0, 90, 13))
+    return [(-0.1, -0.1), (R, -0.1), *zip(R - R * np.sin(t), R - R * np.cos(t)), (-0.1, R)]
+
+
+def floor_bead(s=1):
+    """called by up.bone after its cuts (floor at 7.0): takes the floor to FLOOR, then lays the round"""
+    a, b, t, n = wall()
+    b = a + t * np.dot(O + X * (NOTCH_X + 2) - a, t)
+    sec = bead_section()
+    p = [occ.addPoint(a[0] + n[0] * u, s * (FLOOR + y), a[1] + n[1] * u) for u, y in sec]
+    arc = occ.addCircleArc(p[2], occ.addPoint(a[0] + n[0] * R, s * (FLOOR + R), a[1] + n[1] * R), p[-2])
+    k = [occ.addLine(p[0], p[1]), occ.addLine(p[1], p[2]), arc, occ.addLine(p[-2], p[-1]), occ.addLine(p[-1], p[0])]
+    v = b - a
+    q = [e for e in occ.extrude([(2, occ.addPlaneSurface([occ.addCurveLoop(k)]))], v[0], 0, v[1]) if e[0] == 3]
+    return S.cut(q, S.plate(U.L.bar_slot(), 3, 12))
+
+
+U.relief, U.floor_bead = relief, floor_bead
 
 
 def notch():
@@ -48,7 +83,12 @@ def notch():
 
 
 def bone(s):
-    return S.cut(U.bone(s), Z.exact(notch(), 3.0, 8.0))
+    old = Z.exact
+    Z.exact = lambda g, y0, y1: old(g, FLOOR if (y0, y1) == (7.0, 11.0) else y0, y1)      # the pocket's cut in up.bone, to the new floor
+    try:
+        return S.cut(U.bone(s), Z.exact(notch(), 3.0, 13.0))
+    finally:
+        Z.exact = old
 
 
 if __name__ == "__main__":

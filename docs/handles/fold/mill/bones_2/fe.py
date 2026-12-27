@@ -33,7 +33,7 @@ if __name__ == "__main__":
         try:
             c = G.CASES[n](G.FINE if fine else 1.0) | {"high_order_optimize": 0, "straighten_bad": True}
             c["name"] = c["name"].replace("gripa_", "bones2_")
-            c["refine"] = c.get("refine", []) + [{"at": [-291.3 + 8 * k * 0.907, 7.1, -28.1 + 8 * k * 0.42], "r": 1.6, "h": 0.5} for k in (1, 2)]      # along the pocket's round, up to the notch
+            c["refine"] = c.get("refine", []) + [{"at": [-291.3 + 8 * k * 0.993, 6.0, -28.1 + 8 * k * 0.118], "r": 2.5, "h": 0.5} for k in (0.5, 1, 1.5)]      # along the pocket's round, over the notch's rear end
             r = G.fe.solve(c, timeout_s=5400.0)
         except G.fe.FEError as err:
             print(n, "FAILED", str(err)[:1500], flush=True)

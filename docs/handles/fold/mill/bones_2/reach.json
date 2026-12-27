@@ -98,14 +98,14 @@
    "covered_mm2": 0.0,
    "inside": {
     "4 flat": {
-     "mm2_that_need_it": 6268.2,
+     "mm2_that_need_it": 6268.6,
      "stands_out_mm": 10.8,
      "left_uncut_mm2": 31.8
     },
     "3 flat": {
-     "mm2_that_need_it": 46.4,
-     "stands_out_mm": 10.8,
-     "thin_part_mm": 8.8,
+     "mm2_that_need_it": 46.0,
+     "stands_out_mm": 9.0,
+     "thin_part_mm": 7.0,
      "left_uncut_mm2": 0.1
     },
     "2 ball": {
@@ -115,23 +115,25 @@
    },
    "outside": {
     "4 flat": {
-     "mm2_that_need_it": 6268.2,
+     "mm2_that_need_it": 6268.6,
      "stands_out_mm": 21.7,
-     "left_uncut_mm2": 3.1
+     "left_uncut_mm2": 2.6
     },
     "4, R1 corners": {
-     "mm2_that_need_it": 6.6,
+     "mm2_that_need_it": 7.8,
      "stands_out_mm": 21.7,
-     "left_uncut_mm2": 2.7
+     "left_uncut_mm2": 1.8
     },
     "3 flat": {
-     "mm2_that_need_it": 6.3,
+     "mm2_that_need_it": 5.1,
      "stands_out_mm": 21.7,
      "thin_part_mm": 2.8,
      "left_uncut_mm2": 0.0
     },
     "2 ball": {
-     "mm2_that_need_it": 0.0,
+     "mm2_that_need_it": 0.3,
+     "stands_out_mm": 4.3,
+     "thin_part_mm": 2.3,
      "left_uncut_mm2": 0.0
     }
    }
@@ -140,8 +142,8 @@
    "covered_mm2": 0.0,
    "inside": {
     "4 flat": {
-     "mm2_that_need_it": 6138.2,
-     "stands_out_mm": 8.8,
+     "mm2_that_need_it": 6139.4,
+     "stands_out_mm": 10.8,
      "left_uncut_mm2": 1.0
     },
     "3 flat": {
@@ -157,23 +159,25 @@
    },
    "outside": {
     "4 flat": {
-     "mm2_that_need_it": 6138.2,
+     "mm2_that_need_it": 6139.4,
      "stands_out_mm": 21.7,
-     "left_uncut_mm2": 3.1
+     "left_uncut_mm2": 2.6
     },
     "4, R1 corners": {
-     "mm2_that_need_it": 6.4,
+     "mm2_that_need_it": 7.6,
      "stands_out_mm": 21.7,
-     "left_uncut_mm2": 2.7
+     "left_uncut_mm2": 1.8
     },
     "3 flat": {
-     "mm2_that_need_it": 6.1,
+     "mm2_that_need_it": 4.9,
      "stands_out_mm": 21.7,
      "thin_part_mm": 2.5,
      "left_uncut_mm2": 0.0
     },
     "2 ball": {
-     "mm2_that_need_it": 0.0,
+     "mm2_that_need_it": 0.3,
+     "stands_out_mm": 4.3,
+     "thin_part_mm": 2.3,
      "left_uncut_mm2": 0.0
     }
    }
