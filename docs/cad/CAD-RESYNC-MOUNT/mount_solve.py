@@ -26,7 +26,7 @@ from tools import fe  # noqa: E402
 OUT = HERE / "mount_solve.json"
 PULL = {"dry": (0.75328863, 0.65769008), "shot": (0.75328863, 0.65769008), "latched": (0.904, 0.427)}      # direction of the cable at the knob
 TS = {"dry": 5050.0, "shot": 1415.75, "latched": 579.64}
-FINE = [dict(at=[-202.1, 18.4, 9.3], r=5.0, h=0.7), dict(at=[-216.8, 16.0, 9.3], r=3.0, h=0.7), dict(at=[-190.49, 38.5, 19.0], r=6.5, h=0.3)]    # rounds a 1.2 to 2 mm mesh cuts by 0.5 mm: finer, so the picture sits on the part
+FINE = [dict(at=[-202.1, 18.4, 9.3], r=5.0, h=0.7), dict(at=[-216.8, 16.0, 9.3], r=3.0, h=0.7), dict(at=[-190.49, 38.5, 19.0], r=6.5, h=0.3), dict(at=[-202.5, 3.25, 18.9], r=1.0, h=0.2)]    # rounds a 1.2 to 2 mm mesh cuts by 0.5 mm: finer, so the picture sits on the part; the last one is the pocket corner, the highest spot judged (0.4 mm before)
 SPOTS = {"rear corner": ((-219.5, 12.4, 23.0), 4.0), "pocket corner": ((-202.6, 3.35, 18.9), 3.0)}
 
 

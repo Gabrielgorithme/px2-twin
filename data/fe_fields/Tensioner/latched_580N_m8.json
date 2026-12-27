@@ -3,7 +3,7 @@
  "version": "1.1",
  "part": "Tensioner#1",
  "mesh_set": "px2_2026-12-27",
- "glb_sha256": "96fac389f0c6bacdebf59971207e2b1c96a19a80dfe65df137f74069ca9e5de5",
+ "glb_sha256": "661e812d3ac7ca6e3ea0bac08359ed807891189f6e486d527531cb7625244176",
  "n_vertices": 3705,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
  "vertices_sha256": "3c70ec160ca9d3e402e91e16867050fa142c5a42b800de598734dde098a27f00",
@@ -1637,6 +1637,15 @@
   "max_vertex_to_fe_mm": 0.426,
   "peak_projection_mode": "fe_node"
  },
+ "unmasked_part_max": {
+  "vm_MPa": 85.97,
+  "at_B": [
+   -202.487,
+   -3.343,
+   18.899
+  ],
+  "n_masked_vertices": 490
+ },
  "bc_regions": [
   {
    "kind": "held",
@@ -1661,25 +1670,31 @@
     452,
     453,
     512,
+    513,
     514,
     515,
     516,
     517,
+    518,
     519,
     520,
     521,
+    522,
     523,
     524,
     525,
     526,
+    527,
     2839,
     2843,
     2870,
     2871,
+    2872,
     2873,
     2874,
     2875,
     2876,
+    2877,
     2878,
     2879,
     2880,
@@ -1689,10 +1704,12 @@
     2884,
     2885,
     2886,
+    2887,
     2888,
     2889,
     2890,
     2891,
+    2892,
     2893,
     2894,
     2895,
@@ -1700,14 +1717,5 @@
     2920
    ]
   }
- ],
- "unmasked_part_max": {
-  "vm_MPa": 85.97,
-  "at_B": [
-   -202.487,
-   -3.343,
-   18.899
-  ],
-  "n_masked_vertices": 490
- }
+ ]
 }

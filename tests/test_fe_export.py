@@ -93,9 +93,9 @@ def test_export_all_writes_nothing_and_never_solves(monkeypatch):
 def test_midplate_on_the_post_groove_study():
     for part in ("SliderBody_MidPlateV2", "MirrorSliderBody_MidPlateV2"):
         meta = json.loads((twin.FIELDS / part / "L1_cocking_MID_BR_pick_7075.json").read_text(encoding="utf-8"))
-        assert meta["fe_key"] == "f0ecc4a2415d80c9"  # CAD-RESYNC-1220 12-21: the station study on the px2_2026-12-21 plates (37470a4b on 12-17; b7aa265e on 12-07_final)
+        assert meta["fe_key"] == "c0202d8cbd85769c"  # CAD-RESYNC-MOUNT 12-27: the station study on the px2_2026-12-27 plates (f0ecc4a2 on 12-21; 37470a4b on 12-17)
         assert meta["display_mesh"] and meta["scaling"]["mode"] == "moving"
-        assert meta["scaling"]["station_cache"] == "moving_midplate_v7"  # CAD-RESYNC-1220 (v6: 37470a4b)
+        assert meta["scaling"]["station_cache"] == "moving_midplate_v8"  # CAD-RESYNC-MOUNT (v7: f0ecc4a2)
 
 
 def test_tensioner_and_limbclamp_sit_on_the_final_cad():

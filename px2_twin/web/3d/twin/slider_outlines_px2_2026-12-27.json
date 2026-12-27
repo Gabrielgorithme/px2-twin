@@ -498,8 +498,8 @@
    "node": "SliderBody_MidPlateV2#1",
    "width_mm": 6.2,
    "z_B": 6.0,
-   "rear_extremity_x_B": -187.047,
-   "front_extremity_x_B": -13.652
+   "rear_extremity_x_B": -187.07,
+   "front_extremity_x_B": -13.63
   },
   "rear_out": {
    "node": "SliderBody_OutPlateV2#1",

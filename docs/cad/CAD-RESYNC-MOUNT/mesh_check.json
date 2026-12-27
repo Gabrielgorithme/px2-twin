@@ -839,8 +839,8 @@
  "SliderBody_MidPlateV2#1": {
   "instance": "A. Slider-1/SliderBody_MidPlateV2-1",
   "sw_mm3": 12641.6544,
-  "mesh_mm3": 12644.147,
-  "com_dist_mm": 0.0154
+  "mesh_mm3": 12641.569,
+  "com_dist_mm": 0.0025
  },
  "SliderBody_OutPlateV2#1": {
   "instance": "A. Slider-1/SliderBody_OutPlateV2-1",
@@ -942,8 +942,8 @@
  "MirrorSliderBody_MidPlateV2#1": {
   "instance": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
   "sw_mm3": 12641.6495,
-  "mesh_mm3": 12644.154,
-  "com_dist_mm": 0.0153
+  "mesh_mm3": 12641.569,
+  "com_dist_mm": 0.0025
  },
  "M3x25#1": {
   "instance": "A. Slider-1/M3x25-1",

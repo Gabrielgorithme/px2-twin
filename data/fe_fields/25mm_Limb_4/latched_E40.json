@@ -3,7 +3,7 @@
  "version": "1.1",
  "part": "25mm Limb#4",
  "mesh_set": "px2_2026-12-27",
- "glb_sha256": "96fac389f0c6bacdebf59971207e2b1c96a19a80dfe65df137f74069ca9e5de5",
+ "glb_sha256": "661e812d3ac7ca6e3ea0bac08359ed807891189f6e486d527531cb7625244176",
  "n_vertices": 1970,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
  "vertices_sha256": "c942be30b9bdc09e5114e666dc0dc393dabbcb673fbc16253d05a60adfb18503",

@@ -9,8 +9,8 @@
   "id": "px2_2026-12-27",
   "source_file": "PX2_2026-12-27.STEP",
   "step_header_time": "2026-12-27T19:12:30",
-  "parts_json_sha256": "3554060f8472aaf087c2a0643183706a0f0a010c5825989d2e7986064a354008",
-  "glb_sha256": "96fac389f0c6bacdebf59971207e2b1c96a19a80dfe65df137f74069ca9e5de5",
+  "parts_json_sha256": "65ba311e70fa9aa527faaf39c7ea328bbaeb082a56e896b0ae4ff4b9b2ef9ca6",
+  "glb_sha256": "661e812d3ac7ca6e3ea0bac08359ed807891189f6e486d527531cb7625244176",
   "n_nodes": 237
  },
  "preset": "build:p2_sized",

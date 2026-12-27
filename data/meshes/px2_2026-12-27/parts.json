@@ -16,7 +16,15 @@
  "tessellation": {
   "tol_linear_mm": 0.05,
   "tol_angular_rad": 0.5,
-  "library": "cascadio (OpenCASCADE) + trimesh"
+  "library": "cascadio (OpenCASCADE) + trimesh",
+  "finer": {
+   "nodes": [
+    "SliderBody_MidPlateV2#1",
+    "MirrorSliderBody_MidPlateV2#1"
+   ],
+   "tol_linear_mm": 0.05,
+   "tol_angular_rad": 0.2
+  }
  },
  "frame_check": {
   "what": "cam axle dowel 6X25 (+Y) bbox centre XY vs snapshot load_pose.axle_B",
@@ -47,7 +55,7 @@
   "PX2"
  ],
  "n_parts": 237,
- "n_faces": 280658,
+ "n_faces": 288854,
  "parts": [
   {
    "node": "Bolt_B250_B250#1",
@@ -3195,7 +3203,7 @@
      25.4
     ]
    ],
-   "faces": 3328,
+   "faces": 7432,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3609,7 +3617,7 @@
      25.4
     ]
    ],
-   "faces": 3342,
+   "faces": 7434,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"

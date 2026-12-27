@@ -944,22 +944,19 @@
   {
    "part": "MirrorSliderBody_MidPlateV2#1",
    "load_case": "L1_cocking_MID_BR_pick_7075",
-   "fe_key": "f0ecc4a2415d80c9",
+   "fe_key": "c0202d8cbd85769c",
    "source": {
-    "mesh_set": "px2_2026-12-21"
+    "mesh_set": "px2_2026-12-27",
+    "note": "solved on the plate of this set (PLATE-CAD, saved 12-26)"
    },
    "shape": {
-    "volume_mm3": 12690.6037,
-    "area_mm2": 13080.227,
+    "volume_mm3": 12641.5695,
+    "area_mm2": 13125.3355,
     "inertia_mm5": [
-     755888.92,
-     71889044.292,
-     72613324.017
+     752687.993,
+     71545616.795,
+     72266881.184
     ]
-   },
-   "older": {
-    "note": "rounded notch at the web and closed guide pockets since 12-26 (PLATE-CAD): 0.45 % of the metal; renewed strengths in docs/cad/PLATE-CAD/strength",
-    "until": "next plate solve"
    }
   },
   {
@@ -1438,22 +1435,19 @@
   {
    "part": "SliderBody_MidPlateV2#1",
    "load_case": "L1_cocking_MID_BR_pick_7075",
-   "fe_key": "f0ecc4a2415d80c9",
+   "fe_key": "c0202d8cbd85769c",
    "source": {
-    "mesh_set": "px2_2026-12-21"
+    "mesh_set": "px2_2026-12-27",
+    "note": "solved on the plate of this set (PLATE-CAD, saved 12-26)"
    },
    "shape": {
-    "volume_mm3": 12690.6031,
-    "area_mm2": 13080.2267,
+    "volume_mm3": 12641.5688,
+    "area_mm2": 13125.3343,
     "inertia_mm5": [
-     755888.879,
-     71889041.722,
-     72613321.412
+     752687.936,
+     71545613.386,
+     72266877.725
     ]
-   },
-   "older": {
-    "note": "rounded notch at the web and closed guide pockets since 12-26 (PLATE-CAD): 0.45 % of the metal; renewed strengths in docs/cad/PLATE-CAD/strength",
-    "until": "next plate solve"
    }
   },
   {
@@ -1496,7 +1490,7 @@
   {
    "part": "Tensioner#1",
    "load_case": "dry_fire_5050N_m8",
-   "fe_key": "6cc4f69ae297d143",
+   "fe_key": "3c64e3085073187c",
    "source": {
     "mesh_set": "px2_2026-12-27",
     "note": "solved on docs/cad/MOUNT-TAKEUP/Tensioner_hole.step, the saved part's shape (29050.1 mm3)"
@@ -1514,7 +1508,7 @@
   {
    "part": "Tensioner#1",
    "load_case": "latched_580N_m8",
-   "fe_key": "cc52ced4b15a9562",
+   "fe_key": "a3fdf7fe0bfe5d0c",
    "source": {
     "mesh_set": "px2_2026-12-27",
     "note": "solved on docs/cad/MOUNT-TAKEUP/Tensioner_hole.step, the saved part's shape (29050.1 mm3)"
@@ -1532,7 +1526,7 @@
   {
    "part": "Tensioner#1",
    "load_case": "shot_190gr_1416N_m8",
-   "fe_key": "698f5ea02a9ee153",
+   "fe_key": "1581d10639c8a6ba",
    "source": {
     "mesh_set": "px2_2026-12-27",
     "note": "solved on docs/cad/MOUNT-TAKEUP/Tensioner_hole.step, the saved part's shape (29050.1 mm3)"
