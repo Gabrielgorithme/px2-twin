@@ -4,7 +4,7 @@ Frame: x = s (along the limb, forward), y = n (towards the limb), z = B z - 23.4
 The upper and the lower post push the same way at the same time, so z = 0 is a plane of symmetry.
 - today: his part, cut from the 25 December export (the live CAD files still have the same hash); no step contact, the three M3 are forces
   on their seats and their holes hold the flange sideways; 10 mm hole in the web.
-- new: drawn from the same crown, flat underside, two 3 mm steel pins, 6 mm hole; options: flat edge, thicker back, root fillet.
+- new: drawn from the same crown, flat underside, two steel pins, 6 mm hole; options: flat edge, thicker back, root fillet.
 Friction is left out on purpose: the pins take the whole push (worst case for them; the clamp still squeezes the flange on the web).
 The M5's clamp force is a constant force on its head's seat (the real screw is far softer than the post).
 Labels: geometry measured (CAD export); push simulated on assumed inputs; clamp force assumed; results simulated.
@@ -18,11 +18,10 @@ from tools import fe
 STEP = "C:/PX2work/scratch/mill_all/frame/solids/TopCylLimbRetainer.step"      # cut from PX2_2026-12-25.STEP (frame/extract.py)
 AX = (7.6398, -20.1509)                     # post axis in the part's own axes; part x -> n, part y -> s
 WEB, TOP, SEAT, END = 2.5, 6.5, 31.6, 36.6  # z: web face, flange top, M5 head's seat, post's end
-PINS = [(7.0, -5.7), (-7.0, -5.7)]
 M3 = [(-8.5, 0.0), (8.5, 0.0), (0.0, -8.5)]
 FLAT = 9.5
 PIN_END = 6.0                               # 3 x 12 pin, middle of its length on z = 0
-R_HOLE = 1.4995                             # flange hole drawn 0.5 um tight on the 1.5 pin: contact from the first iteration
+TIGHT = 0.0005                              # flange hole drawn 0.5 um tight on the pin (radius): contact from the first iteration
 PRESS = 0.0005                              # drawn overlap of touching faces, so contact holds from the first iteration
 K = 3.0e5
 AL6061 = {"name": "6061-T6", "E": 68900.0, "nu": 0.33, "Sy": 276.0}
@@ -58,9 +57,11 @@ def outline(occ, z, db, rb):
     return occ.addPlaneSurface([occ.addCurveLoop(r + m + l + [arc(P["a", -1], n10, P["a", 1])])])
 
 
-def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, pin_depth=None):
-    """pin_depth: pin holes drilled from below this deep into the flange; None = right through."""
+def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, cham=0.0, px=7.0, py=-5.7, pr=1.5, dep=None):
+    """db: the back's round moved this far away from the limb. cham: 45 degree break on the flange's pin holes, at the web.
+    px, py, pr: the pins' places (s +-px, n py) and radius; dep: depth of the flange's holes from below (None: right through)."""
     occ = gmsh.model.occ
+    pins_at, r_hole = [(px, py), (-px, py)], pr - TIGHT
 
     def cyl(x, y, z0, z1, r):
         return (3, occ.addCylinder(x, y, z0, 0, 0, z1 - z0, r))
@@ -79,8 +80,9 @@ def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, pin_d
         fus = occ.fillet([v[1] for v in fus], root, [rf])
         post, _ = occ.intersect(fus, [cyl(0, 0, TOP - 1, END, 12.35)])
         post, _ = occ.fuse(post, [cyl(0, 0, WEB, TOP, 12.35)])
-        top = 20 if pin_depth is None else WEB + pin_depth
-        cut = [cyl(0, 0, 0, END + 1, 2.55), cyl(0, 0, SEAT, END + 1, 4.425)] + [cyl(x, y, 0, top, R_HOLE) for x, y in PINS]
+        cut = [cyl(0, 0, 0, END + 1, 2.55), cyl(0, 0, SEAT, END + 1, 4.425)] + [cyl(x, y, 0, WEB + dep if dep else 20, r_hole) for x, y in pins_at]
+        if cham:
+            cut += [(3, occ.addCone(x, y, WEB - 0.1, 0, 0, cham + 0.1, r_hole + cham + 0.1, r_hole)) for x, y in pins_at]
         if flat:                            # his flange cut flat towards the limb, its two corners R3
             slab = occ.addBox(-14, -14, WEB, 28, 14 + FLAT, END - WEB + 1)
             occ.synchronize()
@@ -90,22 +92,27 @@ def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, pin_d
     web = [cyl(0, 0, 0, WEB, 16)]
     web, _ = occ.cut(web, [cyl(0, 0, -1, 4, 5.0 if kind == "today" else dhole / 2)] + ([cyl(x, y, -1, 4, 1.55) for x, y in M3] if kind == "today" else []))
     if kind != "today":
-        pins = [cyl(x, y, 0, PIN_END, 1.5) for x, y in PINS]
+        pins = [cyl(x, y, 0, PIN_END, pr) for x, y in pins_at]
         web, _ = occ.cut(web, pins, removeTool=False)
         occ.fragment(web, pins)              # glued in the web: one mesh across the joint
     occ.synchronize()
 
 
-def sizes(kind, h, root):
-    out = [f"{1.2 * h}+0.3*Max(0,Max(z-3.2,Sqrt(x^2+y^2)-12.4))",
-           f"{root}+0.3*Max(0,Max(Abs(z-{TOP + 1.3})-1.4,Abs(x)-8))"]
+def sizes(kind, h, root, mouth, pins, pr):
+    out = [f"{2.2 * h}+0.4*Max(0,Max(z-3.2,Sqrt(x^2+y^2)-12.4))",           # the flange's seat stays coarse: every face pair there costs time
+           f"{root}+0.5*Max(0,Max(Abs(z-{TOP + 1.3})-1.4,Abs(x)-8))"]
     if kind != "today":
-        out += [f"{0.45 * h}+0.35*Max(0,Max(z-{TOP - 0.8},Sqrt((x-({x}))^2+(y-({y}))^2)-1.7))" for x, y in PINS]
+        out += [f"{0.6 * h}+0.8*Max(0,Max(z-{TOP - 0.8},Sqrt((x-({x}))^2+(y-({y}))^2)-{pr + 0.1}))" for x, y in pins]
+    if mouth:                               # the loaded hole's mouth, on the side that presses the pin
+        x, y = pins[0]
+        out.append(f"{mouth}+0.5*Max(0,Sqrt((x-{x})^2+(y-({y + pr}))^2+(z-{WEB + 0.3})^2)-1.0)")
     return out
 
 
-def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, peak=None, name=None, **geo):
+def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, plastic=False, peak=None, name=None, **geo):
     """F: push of one limb (N) at s = sc; clamp: the M5's force (N, whole screw)."""
+    pr = geo.get("pr", 1.5)
+    pins = [(geo.get("px", 7.0), geo.get("py", -5.7)), (-geo.get("px", 7.0), geo.get("py", -5.7))]
     near = [[-13, -13, 0], [13, 13, 3]]
     con = [fe.contact({"plane": ["z", WEB], "tol": 0.01, "body": 0, "normal": [0, 0, -1], "box": near}, {"plane": ["z", WEB], "tol": 0.01, "body": 1, "normal": [0, 0, 1], "box": [[-16, -16, 0], [16, 16, 3]]}, 0.0, K)]
     load = {"box": [[sc - 1.3, 3.5, 9.4], [sc + 1.3, 5.2, 36.3]], "normal": [0, 1, 0], "body": 0, "tol": 0.01, "centroid": True}
@@ -116,10 +123,11 @@ def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, peak=None, name=None, *
             loads.append(fe.force({"plane": ["z", TOP], "tol": 0.01, "body": 0, "normal": [0, 0, 1], "box": [[x - 3.0, y - 3.0, 6], [x + 3.0, y + 3.0, 7]], "centroid": True}, [0, 0, -m3]))
         fix.append(fe.fix([{"cyl": [[x, y, 0], [0, 0, 1], 1.55], "tol": 0.005, "body": 0, "box": [[x - 2, y - 2, 2], [x + 2, y + 2, 4.5]]} for x, y in M3], "xy"))
     else:
-        for i, (x, y) in enumerate(PINS):
-            b = [[x - 2, y - 2, WEB - 0.01], [x + 2, y + 2, PIN_END + 0.02]]
-            con.append(fe.contact({"cyl": [[x, y, 0], [0, 0, 1], R_HOLE], "tol": 0.003, "body": 0, "box": b}, {"cyl": [[x, y, 0], [0, 0, 1], 1.5], "tol": 0.003, "body": 2 + i, "box": b}, 0.0, K))
-    mats = [AL6061, AL7075] + ([] if kind == "today" else [STEEL, STEEL])
+        for i, (x, y) in enumerate(pins):
+            b = [[x - pr - 0.5, y - pr - 0.5, WEB - 0.01], [x + pr + 0.5, y + pr + 0.5, PIN_END + 0.02]]
+            con.append(fe.contact({"cyl": [[x, y, 0], [0, 0, 1], pr - TIGHT], "tol": 0.003, "body": 0, "box": b}, {"cyl": [[x, y, 0], [0, 0, 1], pr], "tol": 0.003, "body": 2 + i, "box": b}, 0.0, K))
+    soft = {**AL6061, "name": "6061-T6 ep", "plastic": [[276.0, 0.0], [310.0, 0.08]]} if plastic else AL6061      # curve assumed
+    mats = [soft, AL7075] + ([] if kind == "today" else [STEEL, STEEL])
     return dict(name=name or f"retflat_{kind}", geometry={"py": "docs.retainer_flat.post:build", "args": {"kind": kind, **geo}, "cache_tag": "g1"}, material=mats,
-                h=3.0 * h, fields=sizes(kind, h, root), curvature=10, high_order_optimize=0, fix=fix, contacts=con, loads=loads, first_inc=0.5, converge=False, straighten_bad=True,
+                h=3.0 * h, fields=sizes(kind, h, root, mouth, pins, pr), curvature=8, high_order_optimize=0, fix=fix, contacts=con, loads=loads, first_inc=0.5, converge=False, straighten_bad=True,
                 peak_in=peak or {"box": [[-12, -12, TOP + 0.05], [12, 9, 14]]})
