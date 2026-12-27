@@ -1,5 +1,5 @@
 """BODY-PINS: his bow as triangles (mesh set of 27 December, read from his CAD by CAD-RESYNC-MOUNT) plus the new folding handle, and the lever's motion.
-Frame B, mm. Simulated on CAD geometry, nominal. MESH may be moved to data/meshes/px2_2026-12-27 once that set is on main."""
+Frame B, mm. Simulated on CAD geometry, nominal. """
 import glob
 import json
 import math
@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE.parents[2]))
 from tools import pad_room as pr  # noqa: E402
 
 REPO = HERE.parents[2]
-MESH = next(p for p in (REPO / "data/meshes/px2_2026-12-27/px2.glb", Path("C:/PX2work/wt2/w4/data/meshes/px2_2026-12-27/px2.glb")) if p.exists())
+MESH = next(p for p in (REPO / "data/meshes/px2_2026-12-27/px2.glb", REPO / "scratch/mesh1227/px2.glb") if p.exists())      # not on main yet: git show run2/CAD-RESYNC-MOUNT:data/meshes/px2_2026-12-27/px2.glb > scratch/mesh1227/px2.glb
 NEW_HANDLE = Path("C:/PX2work/scratch/handle_6_solids")          # the folding handle as solved, folded; the mesh set still has the old one
 OLD_HANDLE = ("HandleLeft", "HandleRight", "HandleSwivel")
 

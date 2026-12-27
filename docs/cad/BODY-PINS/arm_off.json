@@ -1,0 +1,53 @@
+{
+ "label": "simulated on CAD geometry of 27 December, rigid, 0.5 mm points; under 0.4 means touching",
+ "rows": [
+  {
+   "arm": "PlateArm#1",
+   "lever_open_deg": 0,
+   "least_room_mm": 1.79,
+   "nearest": "new handle: body left at 0 mm out"
+  },
+  {
+   "arm": "PlateArm#1",
+   "lever_open_deg": 45,
+   "least_room_mm": 1.79,
+   "nearest": "new handle: body left at 0 mm out"
+  },
+  {
+   "arm": "PlateArm#1",
+   "lever_open_deg": 90,
+   "least_room_mm": 0.01,
+   "nearest": "new handle: body left at 3.75 mm out"
+  },
+  {
+   "arm": "PlateArm#1",
+   "lever_open_deg": 130,
+   "least_room_mm": 0.01,
+   "nearest": "new handle: body left at 4.75 mm out"
+  },
+  {
+   "arm": "PlateArm_ M#1",
+   "lever_open_deg": 0,
+   "least_room_mm": 1.77,
+   "nearest": "new handle: body right at 0 mm out"
+  },
+  {
+   "arm": "PlateArm_ M#1",
+   "lever_open_deg": 45,
+   "least_room_mm": 1.78,
+   "nearest": "new handle: body right at 0 mm out"
+  },
+  {
+   "arm": "PlateArm_ M#1",
+   "lever_open_deg": 90,
+   "least_room_mm": 0.01,
+   "nearest": "new handle: cheek right at 5.5 mm out"
+  },
+  {
+   "arm": "PlateArm_ M#1",
+   "lever_open_deg": 130,
+   "least_room_mm": 0.01,
+   "nearest": "new handle: cheek right at 3.75 mm out"
+  }
+ ]
+}
