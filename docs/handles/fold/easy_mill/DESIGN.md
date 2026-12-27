@@ -79,7 +79,7 @@ Knock 400 N at the toe and 150 N sideways, both assumed. Limit 460 MPa, target u
 | Key's hook, same solve | 265 / 0.58 | 319 / **0.69** | two densities, 326 and 319 (2 %) |
 | Bones, same solve | 261 / 0.57 | 307 / 0.67 | two densities, 312 and 307 (2 %) |
 | Contact pressure on the hook, same solve | 373 | 467 | two densities, 466 and 467 |
-| Folded lock: key / bones / long link, x 1.17 by hand | 0.52 / 0.44 / 0.41 | 0.46 / 0.49 / 0.48 **on an earlier key** (corner behind the first bar R1.3, now R2.2) | one density; final key not solved |
+| Folded lock: key / bones / long link, x 1.17 by hand | 0.52 / 0.44 / 0.41 | 0.46 / 0.49 / 0.48 **on an earlier key** (corner behind the first bar R1.3, now R2.2) | one density; final key meshes, its solve is in Winder's queue |
 
 The hook chain's highest u falls from 0.79 (tongue) to 0.69 (key): the larger tongue corner and the rounder crown shift some of it to key and bone, whose highest spots now sit under the crown. All below 0.85. The finer mesh (0.24 mm at the peak, 0.33 before) was solved on the final key by HANDLE-MILL-REST; the coarser one is from before the groove's end moved 1.2 mm, away from the hook. They agree within 2 %.
 
