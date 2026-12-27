@@ -1,30 +1,37 @@
-# HANDLE-MILL-PLAN: one machining plan for the whole folding handle
+# HANDLE-MILL-PLAN: the final design of the handle's parts, thought through to the cutter
 
 ## Why
 Gabriel, 12-27: "Making those parts in a clever way that requires less setups will save me hours and hours in front of the machine later, so give it all the effort needed. I'm okay if it takes days", and before it: "just approach it from a machinist who only has a 3 axis. I'm okay with making challenging parts but not before trying to find clever shortcuts first. Not ready to compromise on the final product quality".
+
+## The goal, in his words (12-27, wins over anything below)
+"What matters to me is very clever part that do their jobs excellently and are as easy to machine as they could be, even though the mechanism is intricate. They can still be challenging as long as it's justified. Thinking about milling will help design the parts, don't worry about nesting or stuff like that which doesn't affect design"
+So the result is the **design of the part**: first does it do its job excellently (strength, stiffness, play, wear, feel, fit, look), then is it as easy to machine as it could be. Think through the milling only to find what the shape should be. For every feature: what job it does, could one feature do two jobs, could it go, and if it is hard to cut, why it is worth it (one line). Leave out what doesn't change the design: nesting, order of work, blanks' purchase, feeds, detailed hours. A rough count of set-ups, tilts and awkward cuts, old against new, is enough.
 
 ## Inputs to use, not re-derive
 - Handoffs and folders of HANDLE-MILL-BONES-1, HANDLE-MILL-BONES-2, HANDLE-MILL-REST, HANDLE-EASY-MILL; HANDLE-CAD-ASM's handoff (what the assembly showed)
 - `docs/handles/fold/grip_a/DESIGN.md`
 
 ## Lock lines
-`run2/lock/6_solidworks.md`: "His mill's facts", "Shapes for his mill", "Fewer set-ups"; internal corners R1.1 or more; "no custom steel parts"; u target 0.85; the look he chose (grip A with the wood on top, its outside shape and knurl).
+`run2/lock/6_solidworks.md`: "His mill's facts", "Shapes for his mill", "Fewer set-ups"; how deep a cutter may go comes from MILL-REACH (`docs/handles/fold/mill/reach/`; read its branch `run2/MILL-REACH` while it isn't merged), never from a guess; internal corners R1.1 or more; "no custom steel parts"; u target 0.85; the look he chose (grip A with the wood on top, its outside shape and knurl).
 
 ## Files
 - New: `docs/handles/fold/mill/PLAN.md` and scripts, `docs/handoffs/HANDLE-MILL-PLAN.md`
 - Must not change: the CAD, limits, checks
 
 ## Steps
-1. Attack the plans first, as a machinist who has to stand there: for each set-up, what goes wrong (it slips, it sings, the zero is lost, the cutter doesn't reach, the part moves when the last web goes)? Fix or drop.
-2. The two plans for the grip halves: take the better one, or the best of both. Say why in three lines.
-3. Everything together: blanks cut from the fewest plates, fixtures shared, order of work, parts that can be fitted to each other as he goes, a cheap test cut before the risky ones.
-4. A cutting simulation of every set-up of the final plan on the solid (height map or voxels, 0.2 mm or finer, cutter with its real reach and holder): what is left standing, what is gouged. Nothing gouged; what is left standing is named.
-5. Old against new for the whole handle: set-ups, clampings, cutters, hours (`assumed` or `simulated`), strength.
-6. The final list of shape changes, part by part, ready for HANDLE-EASY-CAD to draw, with their solids and the solves that cover them. The fold run once with all of them.
-7. For Gabriel: PLAN.md readable on a phone, one short section per part with a sketch per set-up, no codes; at the top the three things that save him the most time.
+1. Attack the proposed parts first, twice: as the user of the handle (play, wear, dirt, a knock, thousands of folds) and as the machinist standing there (it slips, it sings, the cutter doesn't reach). Fix or drop.
+2. The two designs for the grip halves: the better one, or the best of both. Say why in three lines.
+3. The handle as one mechanism: features that do two jobs, pieces that can go or merge, faces that no longer need to be precise because another one takes the job, one direction of cutting per part where possible.
+4. Check every final part on the solid: every face reached by a cutter with its real reach, set-up by set-up; nothing gouged; what is left standing is named. The tool in `C:/PX2work/scratch/mill_all/sim/` may help.
+5. Strength of every changed part (u 0.85, two densities from 0.6), the fold run once with all of them, play old against new.
+6. The final list, part by part, ready for HANDLE-EASY-CAD to draw: the solid, each changed feature with its reason, the hard features that stay and why.
+7. For Gabriel: PLAN.md readable on a phone, one short section per part: a picture old against new, what it does better, what got easier to cut, what stays hard and why. No codes.
 
 ## Done when
-One plan for the whole handle, cut in simulation without a gouge, fewer set-ups and hours than today with the numbers, and the list of changes for the CAD.
+One set of final part designs that fold, hold and can be cut, each no worse in its job than today and easier to machine or with the reason why not, and the list of changes for the CAD.
+
+## Swarm
+Yes, until 1 January (`run2/lock/2_build.md`, "Swarm until 1 January 2027"). Good uses here: several agents each finding a different way to hold and cut the same part without seeing each other's; one who only attacks the plan as the machinist standing there; one who checks each set-up on the solid. You compare, check the numbers and decide. At most one heavy calculation on this PC at a time, the rest on Winder.
 
 ## Size and budget
 - Size: 5 agent-hours. Test budget: 10 min. Memory class: medium (solves on Winder). needs_sw: none. Audit tier hint: full

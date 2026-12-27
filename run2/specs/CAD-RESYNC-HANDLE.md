@@ -5,6 +5,7 @@ The folding handle Gabriel chose is in his CAD after HANDLE-CAD-ASM; the twin st
 
 ## Inputs to use, not re-derive
 - `docs/handoffs/CAD-RESYNC-MOUNT.md` (the last read-in: its scripts, order of steps and re-stamping of `data/cad_sync/derived.json`), `docs/handoffs/HANDLE-CAD-ASM.md`
+- `docs/handoffs/RISER-FRONT-HOLE.md`: the risers (and maybe the cable mount) changed too, read them in with the handle
 
 ## Files
 - Change: the CAD read and mesh set the twin serves, `data/cad_sync/`, the pages that name the old handle's parts

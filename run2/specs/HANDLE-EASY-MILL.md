@@ -3,6 +3,10 @@
 ## Why
 Gabriel, 12-27, on the picture of the drawn parts: "Key and bow piece look like hell to machine, but I'll do it if it's needed". What the two parts do is needed; their shapes came from the strength solves and the fold, nobody looked for the easiest way to make them. Both have strength left (bow piece u 0.49, key 0.58) and neither is made. He has a 3-axis mill and makes one of each.
 
+## The goal, in his words (12-27, wins over anything below)
+"What matters to me is very clever part that do their jobs excellently and are as easy to machine as they could be, even though the mechanism is intricate. They can still be challenging as long as it's justified. Thinking about milling will help design the parts, don't worry about nesting or stuff like that which doesn't affect design"
+So the result is the **design of the part**: first does it do its job excellently (strength, stiffness, play, wear, feel, fit, look), then is it as easy to machine as it could be. Think through the milling only to find what the shape should be. For every feature: what job it does, could one feature do two jobs, could it go, and if it is hard to cut, why it is worth it (one line). Leave out what doesn't change the design: nesting, order of work, blanks' purchase, feeds, detailed hours. A rough count of set-ups, tilts and awkward cuts, old against new, is enough.
+
 ## Inputs to use, not re-derive
 - `docs/handles/fold/grip_a/DESIGN.md` (parts 2 to 5), `fe.py`, `fe.json`, `check.json`, `balance.json`, `swing.py`; `docs/handoffs/HANDLE-GRIP.md`
 - The parts as drawn: `docs/cad/HANDLE-CAD-PARTS/key.py`, `bow_piece.py`, `CHANGE_LOG.md` (`flat_mill_check`: bow piece 12 fails, key 4), `docs/handoffs/HANDLE-CAD-PARTS.md`
@@ -29,11 +33,14 @@ Gabriel, 12-27, on the picture of the drawn parts: "Key and bow piece look like 
    - how he measures that it is right before he unclamps.
    Then go back over the shape: whatever costs a set-up, a tilt, a long thin cutter or a fiddly grip and does nothing for strength, play, fold or look gets changed, and is solved and folded again if it touched a loaded spot. Say what the plan changed. Old against new: set-ups, tilts, cutters, ball-mill passes, pieces, u.
    Feeds, speeds and G-code are not part of it.
-   **Plan for his real mill** (`run2/lock/6_solidworks.md`, "His mill's facts"): cutters of 4 mm or smaller, reach stated for each. A slot about 28 mm deep and 8.4 wide with an 8 mm cutter is not possible as planned: find the shape or the direction that is. Compare old and new by hours too: set-ups and clamping, and volume removed at his rates.
+   **Plan for his real mill** (`run2/lock/6_solidworks.md`, "His mill's facts"): cutters of 4 mm or smaller, reach stated for each. The 8.4 mm wide slot is milled with a 4 mm cutter in several passes; its depth (about 28 mm) is judged with MILL-REACH's limits (`docs/handles/fold/mill/reach/`, on its branch or main), not with a guess. Change the shape only if those say it is slow or poor, or if it saves a set-up. Compare old and new by hours too: set-ups and clamping, and volume removed at his rates.
 6. One picture: old and new of both parts, no codes.
 
 ## Done when
 A table old against new per part, the new shapes solved and folded, the operation plan of each (one page at most, one small sketch per set-up), and solids plus dimensions ready for HANDLE-EASY-CAD to draw.
+
+## Swarm
+Yes, until 1 January (`run2/lock/2_build.md`, "Swarm until 1 January 2027"). Good uses here: several agents each finding a different way to hold and cut the same part without seeing each other's; one who only attacks the plan as the machinist standing there; one who checks each set-up on the solid. You compare, check the numbers and decide. At most one heavy calculation on this PC at a time, the rest on Winder.
 
 ## Size and budget
 - Size: 5 agent-hours. Test budget: 10 min. Memory class: medium (solves on Winder). needs_sw: none. Audit tier hint: full

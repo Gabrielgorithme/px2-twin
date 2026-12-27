@@ -3199,10 +3199,12 @@
    "needs_sw": "read",
    "deps": [
     "HANDLE-CAD-ASM",
-    "CAD-RESYNC-MOUNT"
+    "CAD-RESYNC-MOUNT",
+    "RISER-FRONT-HOLE"
    ],
    "dep_reason": {
     "HANDLE-CAD-ASM": "the handle it reads in",
+    "RISER-FRONT-HOLE": "the riser change is read in with it",
     "CAD-RESYNC-MOUNT": "the same data files and scripts"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
@@ -3341,6 +3343,7 @@
     "HANDLE-MILL-BONES-2",
     "HANDLE-MILL-REST",
     "HANDLE-EASY-MILL",
+    "MILL-REACH",
     "HANDLE-CAD-ASM"
    ],
    "dep_reason": {
@@ -3348,13 +3351,14 @@
     "HANDLE-MILL-BONES-2": "the other plan",
     "HANDLE-MILL-REST": "the other parts' plans",
     "HANDLE-EASY-MILL": "the key and the bow piece",
+    "MILL-REACH": "how deep a cutter may go",
     "HANDLE-CAD-ASM": "what the assembly showed"
    },
    "tests": "tests/test_line_endings.py",
-   "title": "One machining plan for the whole folding handle",
+   "title": "The final design of the handle's parts, thought through to the cutter",
    "spec": "run2/specs/HANDLE-MILL-PLAN.md",
    "acceptance": [
-    "One plan, cut in simulation without a gouge, set-ups and hours old against new, and the list of changes for the CAD."
+    "Final part designs that fold, hold and can be cut, no worse in their job than today, and the list of changes for the CAD."
    ],
    "est_h": 5,
    "mem_class": "medium",
@@ -3408,6 +3412,65 @@
    "est_h": 1,
    "mem_class": "heavy",
    "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "MILL-REACH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 1,
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py",
+   "title": "How deep his 4 mm cutters can really go in aluminium",
+   "spec": "run2/specs/MILL-REACH.md",
+   "acceptance": [
+    "A table of reasonable depths with sources and uncertainty, an answer for the bow piece's slot, and a test cut that would confirm it."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "TWIN-LABELS-2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Two shot notes and one energy label say what is true",
+   "spec": "run2/specs/TWIN-LABELS-2.md",
+   "acceptance": [
+    "No live text says 'limb E assumed' for a build whose modulus is measured; the energy row and its note agree; no number changes."
+   ],
+   "est_h": 1,
+   "mem_class": "light",
+   "test_budget_min": 15,
+   "audit": "light"
+  },
+  {
+   "id": "RISER-FRONT-HOLE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "CAD-RESYNC-MOUNT"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-MOUNT": "it reads the CAD in; the riser changes after it"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "The riser's front-most screw hole is too shallow",
+   "spec": "run2/specs/RISER-FRONT-HOLE.md",
+   "acceptance": [
+    "Both screws of each front limb holder clamp with free depth left, u 0.85 or less, 0 rebuild errors."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
    "audit": "full"
   }
  ]
