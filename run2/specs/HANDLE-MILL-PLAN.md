@@ -58,3 +58,6 @@ The final designs together pass its walk: built, opened, a spring changed, close
 ## From the audit of the grip halves (12-27)
 Repeat the grip halves' reach check with plain 4 mm shanks (0.1 step-off per flute length), not the 3.8 neck the second checker used, and mark the 19 mm collet nut as something Gabriel measures before cutting.
 - Second plan: its order of work was never replayed move by move and the right half never went through the cut checker (`scratch/mill_all/sim/millsim.py`; it didn't finish). Replay both clampings for both halves of the shape you pick, with the left half's steel screw heads under the skin while the skin is milled. HANDLE-EASY-CAD repeats it on the saved parts.
+
+## His real cutters (12-27, `run2/lock/6_solidworks.md` "His cutters")
+Plan with what he owns: 4 mm flat, R0.2 or R0.5 with 12 mm flutes and three teeth, smaller flats, a 3 mm ball. He has no 4 mm ball and no 4 mm with R1.0: each place that needs one gets a round he can cut with his own, or a line "buy this" with what it saves. ER11: nut 19 mm across, check with 16 where it is tight.
