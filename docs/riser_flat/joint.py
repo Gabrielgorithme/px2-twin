@@ -1,5 +1,7 @@
 """RISER-FLAT step 4: the middle joint in contact, with and without the ridge on top of the risers.
 
+**No result yet: no case of this model has settled (12-27). Missing: the shanks touching their holes after 0.05 mm. The answer given rests on twist.py.**
+
     python -m docs.riser_flat.joint <kind>:<load>:<friction>:<preload kN>:<mesh>[:<play>] ...      -> joint.json
 kind  ridge   today: ridge above in the clamp's groove, ridge below in the body
       flat    riser top flat and clamp solid; ridge below stays
@@ -33,7 +35,7 @@ M4 = [(-292.44, 13.45), (-262.44, 13.45), (-284.44, 4.45), (-269.44, 4.45)]
 HEAD, THREAD = 32.0, 22.5
 YEND, XMID = 30.0, -274.0                       # his windows start at y 22.6; here the plate runs on straight to y 30 and is loaded there, on each side of x -274
 ENDS = (-288.8, -257.6)
-MESH = {"q": dict(ridge=3.4, seat=8.0, h=10.0, g=0.9, bolt=3.0, curv=4), "s": dict(ridge=1.1, seat=2.8, h=7.0), "c": dict(ridge=1.0, seat=2.4, h=5.0), "d": dict(ridge=0.8, seat=2.0, h=5.0)}
+MESH = {"q": dict(ridge=2.8, seat=7.0, h=10.0, g=0.9, bolt=2.4, curv=5), "s": dict(ridge=1.1, seat=2.8, h=7.0), "c": dict(ridge=1.0, seat=2.4, h=5.0), "d": dict(ridge=0.8, seat=2.0, h=5.0)}
 CABLE = {"dry": 5050.0, "shot": 1416.0}
 PULL = (0.7703, 0.6377)                         # the cable's direction at the knob, bow at rest (docs/tens_root/root2.py DC)
 T, N = np.array(at_B(1, 0)) - np.array(at_B(0, 0)), np.array(at_B(0, 1)) - np.array(at_B(0, 0))
@@ -231,7 +233,7 @@ def main():
         c = case(kind, load, float(mu), mesh, **g)
         c["name"] = "RJ_" + a.replace(":", "_").replace(".", "")
         al = {3 + 3 * j: ("0", "0", f"{0.00064 * float(kN):.9g}") for j in range(4)}
-        d, inp, m = Q.solve(c, [M.AL7075, M.AL6061, M.AL7075] + [M.STEEL] * 12 + [M.AL7075], al, (1.0,) if load == "dry" else (1.0, 0.02), order, prefix="RJ", inc=(1.0, 0.25))
+        d, inp, m = Q.solve(c, [M.AL7075, M.AL6061, M.AL7075] + [M.STEEL] * 12 + [M.AL7075], al, (1.0,) if load == "dry" else (1.0, 0.02), order, prefix="RJ", inc=(1.0, 0.25), stick=[2000.0, 2000.0] + [10000.0] * 4 + [2000.0])
         r = read(d, inp, m)
         Q.save(OUT, a, r)
         for n, q in r["steps"].items():

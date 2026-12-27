@@ -1,5 +1,7 @@
 """RISER-FLAT: the rear limb holder on the riser, three ways, in one model, so old and new compare like for like.
 
+**Only `pin` has a result (rear.json). No shoulder case has settled (12-27).**
+
     python -m docs.riser_flat.rear <kind>:<load>:<preload kN>:<mesh> ...      -> rear.json
 kind  pin     today's CAD (HOLDER-PINHOLE): 10 mm pin glued in the riser, two M4 in the riser's thread
       tooth   a block on the holder against a shoulder in the riser instead of the pin; two M4 in the riser's thread stay, the front one 5.5 mm further back
@@ -7,7 +9,7 @@ kind  pin     today's CAD (HOLDER-PINHOLE): 10 mm pin glued in the riser, two M4
       prop    the milling review's own notch (scratch/mill_all/frame/design/build2.py) with those slots: for comparison
 load  dry (3920 N on the two limb ends) | shot (1608 N, 154 gr, E 40), then let off to 2 %
 mesh  s | t | c | d  (0.7, 0.45, 0.6, 0.4 mm at the judged rounds; s and t are coarse elsewhere, for the short queue)
-Half model cut on the riser's mid plane z 0. "slots" is solved with the half that is slotted, so as if the slots went right through: the worse half, twice.
+Half model cut on the riser's mid plane z 0. "holes": the slots as plain 4.3 holes, so more metal than a slot leaves: the best case for the shoulder. "slots" cuts the bar right through in this half model and never settled: not a result; a true slot needs the whole width.
 Frame: limb root axes, x = s (forward along the edge), y = n (out of the edge), z = B z - 23.4 (docs/dryfire/holder/model.py). Riser kept from n -40 out and held there.
 Forces printed are for the whole holder and whole screws. Loads simulated; friction 0.1 (0.05 under the heads), preload, yield curves assumed; results simulated."""
 from __future__ import annotations
@@ -38,6 +40,7 @@ KIND = {
     "pin": dict(screws=(-31.5, -54.5), nut=False, wall=None),
     "tooth": dict(screws=(-37.0, -54.5), nut=False, wall=dict(s=-28.0, floor=-1.0, r=2.0, w=5.4, thick=4.8, end=-0.4)),
     "slots": dict(screws=(-36.2, -45.0), nut=True, wall=dict(s=-28.0, floor=-1.0, r=2.0, w=5.4, thick=4.8, end=-0.4)),
+    "holes": dict(screws=(-36.2, -45.0), nut=True, wall=dict(s=-28.0, floor=-1.0, r=2.0, w=5.4, thick=4.8, end=-0.4)),
     "prop": dict(screws=(-36.0, -44.8), nut=True, wall=dict(s=-30.1, floor=-0.7, r=2.1, w=5.2, thick=5.0, end=1.1)),
 }
 MESH = {"q": dict(fine=0.75, near=3.7, h=9.0, curv=3, g=0.6), "s": dict(fine=0.7, near=2.8, h=6.0, curv=3), "t": dict(fine=0.45, near=2.8, h=6.0, curv=3), "c": dict(fine=0.6, near=1.9, h=4.0), "d": dict(fine=0.4, near=1.3, h=3.5)}
@@ -81,7 +84,7 @@ def riser(o, kind):
         cut += edge
     if k["nut"]:
         for x in k["screws"]:
-            cut += [box(o, x - 2.15, x + 2.15, WIN - 1, JOINT + 1, -1, 9)]
+            cut += [ycyl(o, x, WIN - 1, JOINT + 1, 2.15)] if kind == "holes" else [box(o, x - 2.15, x + 2.15, WIN - 1, JOINT + 1, -1, 9)]
     if kind == "pin":
         cut += [ycyl(o, PIN_S + PLAY, WIN - 1, JOINT + 1, PIN_R)]
     if cut:
@@ -120,7 +123,7 @@ def holder(o, kind):
         h = sorted(h, key=lambda v: -o.getMass(*v))
         o.remove(h[1:], recursive=True)
         h = h[:1]
-    o.translate(h, 0, -P, 0)
+    o.translate(h, -TOUCH if k["wall"] else 0, -P, 0)
     return h
 
 
@@ -131,7 +134,7 @@ def build(gmsh, kind, sha):
     glued, free = [], []
     for x in k["screws"]:
         if k["nut"]:
-            a = half(o, [ycyl(o, x, WIN + P, SEAT - 2 * P, 2.0)]) + half(o, [ycyl(o, x, SEAT - 2 * P, SEAT + 4, 3.5)]) + half(o, [ycyl(o, x, WIN + P - 4.0, WIN + P, 4.0)])
+            a = half(o, [ycyl(o, x, WIN, SEAT - 2 * P, 2.0)]) + half(o, [ycyl(o, x, SEAT - 2 * P, SEAT + 4, 3.5)]) + half(o, [ycyl(o, x, WIN - 4.0, WIN, 4.0)])
             free.append(a)
         else:
             r, _ = o.cut(r, [ycyl(o, x, M.THREAD0, 5, 2.2)])
@@ -144,8 +147,8 @@ def build(gmsh, kind, sha):
         glued += pin
     if glued:
         o.fragment(r, glued)
-    for a in free:
-        o.fragment(a[:1], a[1:])
+    if free:
+        o.fragment(r, [v for a in free for v in a])                              # nut and washer held to the window roof: they carry 2 kN and more, so they stick
     o.synchronize()
     want = 2 + 3 * len(k["screws"]) + (kind == "pin")
     got = gmsh.model.getEntities(3)
@@ -187,14 +190,11 @@ def case(kind, load, mesh):
         near = [[x - 4.1, 3.9, -0.1], [x + 4.1, SEAT + 0.1, 4.2]]
         con.append(fe.contact(pl(SEAT, 3 + 3 * i, -1, box=near), pl(SEAT, 0, 1, box=near), 0.05, M.K if k["wall"] is None else KS))
         fields.append(f"{min(m['near'], 1.9)}+{sl}*Max(0,Max(Sqrt((x-({x}))^2+z^2)-3.5,Max({WIN if k['nut'] else 1.0}-y,y-7.7)))")
-        if k["nut"]:
-            low = [[x - 5.0, WIN - 0.1, -0.1], [x + 5.0, WIN + 0.1, 5.5]]
-            con.append(fe.contact(pl(WIN, 4 + 3 * i, 1, box=low), pl(WIN, 1, -1, box=low), 0.15, M.K if k["wall"] is None else KS))
     w = k["wall"]
     if w:
         y0, y1, s = w["floor"] + w["r"], JOINT - 1.0, w["s"]
         z = [[s - 0.1, y0 - 0.9, -0.1], [s + 0.6, y1 + 0.6, 7]]
-        con.append(fe.contact({"plane": ["x", s], "tol": 0.03, "body": 0, "box": z}, {"plane": ["x", s], "tol": 0.03, "body": 1, "box": z}, 0.1, M.K if k["wall"] is None else KS))
+        con.append(fe.contact({"plane": ["x", s], "tol": 0.03, "body": 0, "box": z}, {"plane": ["x", s], "tol": 0.03, "body": 1, "box": z}, 0.1, 2e4))                # softer: 4 um at a full dry fire
         fields += [ball(s + w["r"] - 1.2, w["floor"] + w["r"] - 1.2, 1.2, m["fine"]), ball(s + w["w"] - w["r"] + 1.2, w["floor"] + w["r"] - 1.2, 1.0, 1.3 * m["fine"]), ball(s, JOINT - 0.2, 0.9, 0.75 * m["fine"]), ball(s, 2.0, 1.2, m["fine"])]
     if kind == "pin":
         nb = lambda b, r, x: {"cyl": [[x, 0, 0], [0, 1, 0], r], "tol": 0.004, "body": b, "box": [[PIN_S - 6, 4.0, -0.1], [PIN_S + 6, 8.45, 6]]}  # noqa: E731
@@ -231,7 +231,7 @@ def deck(text, alphas, n_contacts, steps, seat=0.0):
     return out
 
 
-def solve(c, mats, alphas, steps, relabel, prefix="RF", timeout=6600, inc=(0.5, 0.5), seat=0.0):
+def solve(c, mats, alphas, steps, relabel, prefix="RF", timeout=6600, inc=(0.5, 0.5), seat=0.0, stick=None):
     """Mesh, deck, Winder, cache under a hash of the deck (gmsh is not repeatable: a re-run solves again)."""
     c = normalise({**c, "material": mats, "first_inc": 0.5})
     for k in (0, 1, 2, 3):                                               # gmsh sometimes fails on coarse rounds: a little finer then
@@ -251,6 +251,9 @@ def solve(c, mats, alphas, steps, relabel, prefix="RF", timeout=6600, inc=(0.5, 
     if inc != (0.5, 0.5):                                                # first increment of the preload step and of the load steps
         a, *b = text.split("SOLVER=PARDISO\n0.5,1.0")
         text = a + f"SOLVER=PARDISO\n{inc[0]},1.0" + f"SOLVER=PARDISO\n{inc[1]},1.0".join(b)
+    for i, v in enumerate(stick or ()):                                  # softer sticking friction (MPa/mm) where the default (k/10) never settles
+        a, b = text.split(f"NAME=SI{i}\n", 1)
+        text = a + f"NAME=SI{i}\n" + re.sub(r"(\*FRICTION\n[\d.]+),[\d.e+]+", rf"\g<1>,{v:g}", b, count=1)
     key = hashlib.sha256(text.encode()).hexdigest()[:16]
     d = settings()["cache"] / f"{prefix}_{key}"
     d.mkdir(exist_ok=True)
@@ -286,6 +289,7 @@ def fatigue(fire, after, ids, X, n=6, gap=2.0):
 
 
 SEC_PER_MB = 155.0                                            # measured on Winder with 2 threads: pin:dry:2.69:q, 1.59 MB, 244 s, 0.94 GB (12-27)
+TOUCH = 0.001                                               # mm: the block starts just touching its shoulder (he pulls the holder back, then tightens)
 KS = 1e5                                                    # softer contact where M.K (3e5) chatters: under 1 um at these pressures
 NAMES = ("preload", "fire", "after")
 
@@ -299,7 +303,7 @@ def read(kind, d, inp, mesh):
     lip = hold[(np.abs(X[hold, 0] + 58) < 0.02) & (X[hold, 2] > 6.6) & (X[hold, 2] < 33.3)]
     flat = hold[(np.abs(X[hold, 1] - 2.5) < 0.02) & (X[hold, 2] > 9) & (X[hold, 0] < -42)]
     row = dict(nodes=len(X), folder=d.name, solve=json.loads((d / "done.json").read_text()) if (d / "done.json").exists() else None, steps={})
-    stride = 2 if k["nut"] else 1
+    stride = 1
     glue = np.zeros(len(X), bool)
     if not k["nut"]:
         for x in k["screws"]:
@@ -331,7 +335,7 @@ def main():
         k = KIND[kind]
         c = case(kind, load, mesh)
         alphas = {2 + 3 * i: ("0", f"{ALPHA[k['nut']] * float(kN):.9g}", "0") for i in range(2)}
-        d, inp, m = solve({**c, "name": c["name"] + "_" + kN.replace(".", "")}, [M.AL7075, M.AL7075] + [M.STEEL] * (6 + (kind == "pin")), alphas, (1.0,) if load == "dry" else (1.0, 0.02), lambda q: order(q, kind), inc=(0.5, 0.5) if kind == "pin" else (1.0, 0.25), seat=0.1 if k["wall"] else 0.0)
+        d, inp, m = solve({**c, "name": c["name"] + "_" + kN.replace(".", "")}, [M.AL7075, M.AL7075] + [M.STEEL] * (6 + (kind == "pin")), alphas, (1.0,) if load == "dry" else (1.0, 0.02), lambda q: order(q, kind), inc=(0.5, 0.5) if kind == "pin" else (1.0, 0.25), stick=None if kind == "pin" else [2000.0] + [5000.0] * (len(c["contacts"]) - 1))
         r = read(kind, d, inp, m)
         save(OUT, a, r)
         for n, q in r["steps"].items():
