@@ -10,7 +10,7 @@ The diff, the acceptance lines, the facts the builder wants recorded, the `## De
 - **Tier 2:** the acceptance lines, the diff, units (frame B: mm, N, MPa, deg), and one sanity check of your own on the main result: a hand estimate, a conservation check, a limit case.
 - **Tier 3, round 1:** Tier 2, and: are the inputs the real ones (geometry from the current CAD, the preset, the limits in the lock); is the result converged where it needs to be; was any test, threshold or check weakened; do the governing numbers make physical sense.
 - **Round 2 and later:** only the previous round's blockers and the diff since. Open no new front.
-- **SolidWorks task:** {NEEDS_SW}
+- **SolidWorks task:** {NEEDS_SW} Before your first SolidWorks call, load the skill `solidworks-2025-mcp`.
 
 ## Judgment calls
 **Geometry.** A margin computed on geometry that doesn't match his current CAD is a wrong number, however clean the analysis. Check that the geometry inputs come from a read-back or a CAD export with a matching hash; a sim outline of a CAD part that is drawn by hand instead of generated with `px2_twin/cad_outline.py` and tested within 0.05 mm is a blocker when a governing check uses it.
