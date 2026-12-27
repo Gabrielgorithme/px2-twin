@@ -26,7 +26,7 @@ rot = lambda ax, a: trimesh.transformations.rotation_matrix(np.radians(a), ax)  
 
 def pts(node, ms, keep=None):
     m = twin.part_mesh(node, ms, merged=False)
-    q = np.vstack([m.vertices, trimesh.sample.sample_surface(m, int(min(120000, max(3000, m.area / 0.06))), seed=1)[0]])
+    q = np.vstack([m.vertices, trimesh.sample.sample_surface(m, int(min(60000, max(3000, m.area / 0.06))), seed=1)[0]])
     return q
 
 
@@ -44,6 +44,9 @@ def main():
         names = [x["node"] for x in json.loads((REPO / f"data/meshes/{ms}/parts.json").read_text(encoding="utf-8"))["parts"]]
         mount = {n: pts(n, ms) for n in names if re.search(MOUNT, n)}
         tree = {n: cKDTree(q) for n, q in mount.items()}
+        names_m, stack = list(mount), np.vstack(list(mount.values()))
+        whose, every = np.repeat(np.arange(len(mount)), [len(q) for q in mount.values()]), cKDTree(stack)
+        coarse = cKDTree(stack[::15])
         near = lambda q, d=14.0: ((q > NEAR[0] - d) & (q < NEAR[1] + d)).all(1)  # noqa: E731
         res = {}
         for g, r in pm.items():
@@ -60,16 +63,22 @@ def main():
                 if n not in names:
                     continue
                 q = pts(n, ms)
-                best = (9e9,)
+                best, few = (9e9,), q[np.random.default_rng(0).permutation(len(q))[:1500]]
+                rank = []                                          # poses in order of a coarse gap: once it is 8 mm above the best, the rest cannot win
                 for where in seen.values():
+                    v = few @ where[3][:3, :3].T + where[3][:3, 3]
+                    rank.append((float(coarse.query(v, distance_upper_bound=40.0)[0].min()), where))
+                for c, where in sorted(rank, key=lambda x: x[0]):
+                    if c > min(best[0], 8.0) + 8.0:
+                        break
                     v = q @ where[3][:3, :3].T + where[3][:3, 3]
                     v = v[near(v)]
                     if len(v):
-                        for m, t in tree.items():
-                            d, _ = t.query(v, distance_upper_bound=12.0)
-                            j = int(d.argmin())
-                            if d[j] < best[0]:
-                                best = (float(d[j]), m, v[j].round(1).tolist(), where[0], where[2])
+                        d, k = every.query(v, distance_upper_bound=min(12.0, best[0]))
+                        j = int(d.argmin())
+                        if d[j] < best[0]:
+                            best = (float(d[j]), names_m[whose[k[j]]], v[j].round(1).tolist(), where[0], where[2])
+                print(tag, n, best[:2], flush=True)
                 if best[0] < 8:
                     res[n] = {"gap": round(best[0], 2), "to": best[1], "at_B": best[2], "run": best[3], "phase": best[4]}
         for n in names:                                            # parts at rest beside the mount

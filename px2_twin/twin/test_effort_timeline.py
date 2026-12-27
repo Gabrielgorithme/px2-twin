@@ -70,7 +70,7 @@ def test_point_results_carry_the_shot_maxima():
 
 def test_fatigue_rows_answer_for_a_bolt_and_not_for_a_dry_fire():
     """TWIN-HONEST: the same loads as a bolt shot and as a dry fire: the 338 MPa rows answer only in the first, the
-    yield rows (the lip's and the cam's among them) in both."""
+    yield rows (the knob's and the cam's among them) in both."""
     # each load under the design shot's (Tp 880, Ts 1520, axle 2020, tip 1720 N since CAD-RESYNC-LAST; 626.7 / 1376.1 / 1763.5 /
     # 1488.3 before, 1 to 2 % over this sample), as the last line needs a
     # shot inside the design case. Until DRYFIRE-SIGN (12-24) that was Ts 1415.7 N and the sample 640 / 1400 / 1800 / 1500 N:
@@ -79,7 +79,7 @@ def test_fatigue_rows_answer_for_a_bolt_and_not_for_a_dry_fire():
     fat = {r["id"] for r in all_rows() if r.get("bolt_only")}
     bolt, dry = (effort_block({"samples": [s], "point_results": [], "shot": {"mode": m}}) for m in ("bolt", "dry_fire"))
     assert fat <= set(bolt["sample_rows"][0]) and not fat & set(dry["sample_rows"][0])
-    assert {"cam_cable_foot", "cam_post_neck", "cableknob_lip_dg", "knob_screw_bending_t6"} <= set(dry["sample_rows"][0])
+    assert {"cam_cable_foot", "cam_post_neck", "cableknob_m8", "knob_screw_m8_core"} <= set(dry["sample_rows"][0])
     assert bolt["samples"][0]["cams"]["row"] == "cam_cable_foot_fatigue"
     assert dry["samples"][0]["cams"]["row"] == "cam_cable_foot"
     assert bolt["design_case"]["shot"]["parts"]["cams"]["u"] > bolt["samples"][0]["cams"]["u"]

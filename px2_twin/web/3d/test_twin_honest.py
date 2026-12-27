@@ -147,11 +147,11 @@ def test_dry_fire_peak_is_not_under_the_timeline(answers):
 
 def test_page_effort_shows_the_worse_of_yield_and_fatigue(answers):
     pk = answers["190"]["effort"]["peaks"]
-    want = {"cams": "cam_cable_foot_fatigue", "cable_anchor": "cableknob_lip_dg_fatigue", "limb_tips": "limbclamp_cap_mouth_fatigue",
-            "tensioner": "tensioner_slot_edge_fatigue", "riser": "riser_window_end_fatigue"}
+    want = {"cams": "cam_cable_foot_fatigue", "cable_anchor": "cableknob_m8_fatigue", "limb_tips": "limbclamp_cap_mouth_fatigue",
+            "tensioner": "tensioner_hole_edge_fatigue", "riser": "riser_window_end_fatigue"}
     assert {p: pk[p]["row"] for p in want} == want
     d = answers["dry"]["effort"]
-    assert d["peaks"]["cable_anchor"]["row"] == "cableknob_lip_dg" and d["peaks"]["cams"]["row"] == "cam_post_neck"
+    assert d["peaks"]["cable_anchor"]["row"] == "cableknob_m8" and d["peaks"]["cams"]["row"] == "cam_post_neck"
     for case, parts in ((answers["190"]["effort"], "shot"), (d, "dry_fire")):
         for p in want:  # this bow's own loads are under the design case's, which the page names
             assert case["design_case"][parts]["parts"][p]["u"] > case["peaks"][p]["u"], (parts, p)
@@ -167,15 +167,15 @@ def test_stress_pictures_say_what_they_leave_out():
         name = f["part"].split("#")[0]
         if name in products:
             fatigue = f["allowable_MPa"] == 338.0
-            assert f["judged"]["level"] == ("lip left out" if name == "CableKnob" else "judged at the design loads" if fatigue else "judged on yield"), f["id"]
+            assert f["judged"]["level"] == ("judged at the design loads" if fatigue else "judged on yield"), f["id"]
             assert "338 MPa" in f["judged"]["note"]
-            if name != "CableKnob":  # the note names the limit this picture's own colours use
-                assert ("own loads with fatigue, 338 MPa." if fatigue else "own loads with yield, 460 MPa.") in f["judged"]["note"], f["id"]
+            # the note names the limit this picture's own colours use; CAD-RESYNC-MOUNT: the knob's too (its thin lip, left out before, is gone)
+            assert ("own loads with fatigue, 338 MPa." if fatigue else "own loads with yield, 460 MPa.") in f["judged"]["note"], f["id"]
         elif name == "25mm Limb" and "_E35" in f["load_case"]:
             assert "E 37" in f["judged"]["note"]
         else:
             assert "judged" not in f, f["id"]
-    assert {f["id"] for f in fs if "judged" in f and f["allowable_MPa"] == 338.0} == {"Tensioner/shot_190gr_1349N_b", "Tensioner/latched_578N_b"}
+    assert {f["id"] for f in fs if "judged" in f and f["allowable_MPa"] == 338.0} == {"Tensioner/shot_190gr_1416N_m8", "Tensioner/latched_580N_m8"}
     lip = next(f for f in fs if f["part"].startswith("CableKnob"))["judged"]["note"]
     assert "u 0.78" in lip and "u 1.33" in lip  # CAD-RESYNC-LAST: today's lip at cable 1520 / 5050 N; 0.78 / 1.03 before (old lip, 1376 / 3585 N)
 

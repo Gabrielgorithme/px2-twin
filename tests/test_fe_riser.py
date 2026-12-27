@@ -200,8 +200,17 @@ def test_manifest_and_exported_fields_v11():
     gone = {(q["part"], q["load_case"]) for q in today["supersedes"]} & mine
     assert gone == {(f"RearLimbHolder#{i}", s) for i in (1, 2) for s in ("latched_E40", "shot_154gr_E40", "dry_fire_EA300_E40")}
     new = [e for e in today["entries"] if e["part"].startswith("RearLimbHolder")]
-    ents = [e for e in ents if (e["part"], e["load_case"]) not in gone] + new
-    assert len(new) == 6 and all(e in manifest_entries() for e in ents)
+    ents = [e for e in ents if (e["part"], e["load_case"]) not in gone]
+    # CAD-RESYNC-MOUNT 12-27: replaced again by the slipping-joint solves of the 7075 holder with its pin; the 12-25 results are still checked below
+    mount, slip = _j(FIELDS / "manifest.d" / "CAD-RESYNC-MOUNT.json"), _j(REPO / "docs/cad/CAD-RESYNC-MOUNT/holder_import.json")["states"]
+    assert {(e["part"], e["load_case"]) for e in new} <= {(q["part"], q["load_case"]) for q in mount["supersedes"]}
+    now = [e for e in mount["entries"] if e["part"].startswith("RearLimbHolder")]
+    assert len(now) == 6 and {e["fe_key"] for e in now} == {s["fe_key"] for s in slip.values()}
+    for e in now:
+        meta = _j(FIELDS / _safe(e["part"]) / f"{e['load_case']}.json")
+        assert meta["fe_key"] == e["fe_key"] and meta["glb_sha256"] == ms["glb_sha256"] and meta["check"]["peak_value_within_5pct"]
+        assert 0.0 < meta["governing_peak"]["twin_u"] < 0.85
+    assert len(new) == 6 and all(e in manifest_entries() for e in ents + now)
     held = {c["key"]: c for c in _j(REPO / "docs" / "fe" / "fields_today" / "results.json")["holder"].values() if "key" in c}
     for e in new:
         c = held[e["fe_key"]]

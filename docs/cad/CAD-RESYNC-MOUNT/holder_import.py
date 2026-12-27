@@ -21,8 +21,7 @@ from docs.dryfire.holder.model import settings  # noqa: E402
 
 J = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))  # noqa: E731
 STUDY = REPO / "docs/dryfire/holder_pinhole/results.json"
-SRC = {"dry": (STUDY, "dry:2600:p10fin:60LR20B30:mu50:snug:7075"), "shot": (STUDY, "shot:2600:p10fin:60LR20:mu50:snug:7075"),
-       "latched": (HERE / "holder_latched.json", "latched:2600:p10fin:100LR30:mu50:snug:7075")}
+SRC = {"dry": (STUDY, "dry:2600:p10fin:60LR20B30:mu50:snug:7075"), "shot": (STUDY, "shot:2600:p10fin:60LR20:mu50:snug:7075")}
 YIELD = 460.0
 
 

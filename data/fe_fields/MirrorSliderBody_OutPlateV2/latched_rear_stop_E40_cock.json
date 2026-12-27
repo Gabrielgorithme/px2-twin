@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "MirrorSliderBody_OutPlateV2#1",
- "mesh_set": "px2_2026-12-25",
- "glb_sha256": "09cc22dace49c99666a6691bc1e2c4c407fefeccc57cc2dc39481a81479b122e",
+ "mesh_set": "px2_2026-12-27",
+ "glb_sha256": "96fac389f0c6bacdebf59971207e2b1c96a19a80dfe65df137f74069ca9e5de5",
  "n_vertices": 2312,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "acbbbe66f36e63be570b4b1e5f8424bb055453c7ff01aaaa6967d07df0944c9e",
+ "vertices_sha256": "fd1f69fc2c04aee04addb4d4e63ad64881620234a196050d202ad5583deb4181",
  "load_case": "latched_rear_stop_E40_cock",
  "case_group": "latched",
  "load_applied": "lever pivot reaction 313.9 N per plate, slot pins N1 478.3 / N2 -191.1 N at share 0.5 per plate with mu 0.2; E40 rear stop",
@@ -150,6 +150,15 @@
   "max_vertex_to_fe_mm": 0.538,
   "peak_projection_mode": "fe_node"
  },
+ "unmasked_part_max": {
+  "vm_MPa": 130.84,
+  "at_B": [
+   -188.518,
+   -10.5,
+   23.029
+  ],
+  "n_masked_vertices": 14
+ },
  "bc_regions": [
   {
    "kind": "held",
@@ -269,6 +278,7 @@
     189,
     190,
     191,
+    200,
     201,
     202,
     203,
@@ -408,6 +418,7 @@
     725,
     726,
     727,
+    728,
     744,
     745,
     746,
@@ -530,6 +541,7 @@
     1312,
     1313,
     1314,
+    1324,
     1325,
     1326,
     1327,
@@ -599,6 +611,7 @@
     1752,
     1753,
     1754,
+    1755,
     1764,
     1765,
     1766,
@@ -718,14 +731,5 @@
     2164
    ]
   }
- ],
- "unmasked_part_max": {
-  "vm_MPa": 130.84,
-  "at_B": [
-   -188.518,
-   -10.5,
-   23.029
-  ],
-  "n_masked_vertices": 14
- }
+ ]
 }

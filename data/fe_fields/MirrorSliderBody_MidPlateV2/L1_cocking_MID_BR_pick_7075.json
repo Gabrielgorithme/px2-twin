@@ -173,6 +173,13 @@
  },
  "display_mesh": "dmesh_2f80b7525145.json",
  "dmesh_not_converged": [],
+ "light_level": {
+  "governing_vm_MPa": 134.77,
+  "light_vm_MPa": 103.75,
+  "reads_low_pct": 23.02,
+  "moving_reads_low_pct_max": 23.05,
+  "n_positions": 387
+ },
  "bc_regions": [
   {
    "kind": "held",
@@ -207,6 +214,7 @@
     184,
     185,
     186,
+    188,
     189,
     396,
     398,
@@ -244,6 +252,7 @@
     775,
     776,
     777,
+    779,
     780,
     781,
     782,
@@ -1456,12 +1465,5 @@
     36668
    ]
   }
- ],
- "light_level": {
-  "governing_vm_MPa": 134.77,
-  "light_vm_MPa": 103.75,
-  "reads_low_pct": 23.02,
-  "moving_reads_low_pct_max": 23.05,
-  "n_positions": 387
- }
+ ]
 }

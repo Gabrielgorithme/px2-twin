@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "MirrorLimbClamp#1",
- "mesh_set": "px2_2026-12-25",
- "glb_sha256": "09cc22dace49c99666a6691bc1e2c4c407fefeccc57cc2dc39481a81479b122e",
+ "mesh_set": "px2_2026-12-27",
+ "glb_sha256": "96fac389f0c6bacdebf59971207e2b1c96a19a80dfe65df137f74069ca9e5de5",
  "n_vertices": 1797,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "36a9f1ad3e65abc839740d7b36a868a30fd3133896ca6a14ea8e569206cc4838",
+ "vertices_sha256": "ec5bd169362b86d49bd9d90948f917e6d563f50ee817dc46cefae4afe08c3379",
  "load_case": "shot_190gr_E37_axle2020",
  "case_group": "shot_peak",
  "load_applied": "axle 2020 N (1010 N per clamp), the design shot's (SHOT-CORD), the 6.00 axle in contact in the 6.05 bore; limb loads in balance",
@@ -189,11 +189,11 @@
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
   "n_matching_points": 82,
-  "n_surface_points": 1728,
+  "n_surface_points": 1724,
   "max_rel_diff_pct": 0.0,
   "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.211
+  "max_vertex_to_fe_mm": 0.213
  },
  "translate_B": [
   -0.287259,

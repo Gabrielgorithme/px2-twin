@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "MirrorLimbClamp1_Lower#1",
- "mesh_set": "px2_2026-12-25",
- "glb_sha256": "09cc22dace49c99666a6691bc1e2c4c407fefeccc57cc2dc39481a81479b122e",
+ "mesh_set": "px2_2026-12-27",
+ "glb_sha256": "96fac389f0c6bacdebf59971207e2b1c96a19a80dfe65df137f74069ca9e5de5",
  "n_vertices": 1803,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "67b905d0572fac764b566f9d15e69344e507dc904a2d4f017146c2481832bbdc",
+ "vertices_sha256": "c2795d934309b8c2b4914f45ee62d6e7c388fd67583fde90299775d24a21888e",
  "load_case": "shot_190gr_E37_axle2020",
  "case_group": "shot_peak",
  "load_applied": "axle 2020 N (1010 N per clamp), the design shot's (SHOT-CORD), the 6.00 axle in contact in the 6.05 bore; limb loads in balance",
@@ -61,8 +61,6 @@
     16,
     24,
     25,
-    31,
-    32,
     33,
     34,
     35,
@@ -154,21 +152,21 @@
    -83.985,
    2.865
   ],
-  "twin_vm_MPa": 145.55,
-  "twin_u": 0.3164,
+  "twin_vm_MPa": 138.96,
+  "twin_u": 0.3021,
   "twin_at_B": [
-   -66.502,
-   -83.978,
+   -66.512,
+   -83.879,
    2.923
   ],
   "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 213.66,
+  "vm_MPa": 256.19,
   "at_B": [
-   -75.266,
-   -86.824,
+   -75.276,
+   -86.724,
    18.3
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
@@ -179,20 +177,20 @@
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 0.085,
+  "nearest_vertex_to_fe_peak_mm": 0.131,
   "peak_gap_mm": 0.0,
-  "peak_surface_dist_mm": 0.0,
+  "peak_surface_dist_mm": 0.1,
   "element_size_at_peak_mm": 1.144,
   "peak_within_one_element": true,
-  "peak_value_diff_pct": 0.9,
+  "peak_value_diff_pct": -3.67,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
-  "n_matching_points": 82,
-  "n_surface_points": 1740,
-  "max_rel_diff_pct": 0.0,
-  "p95_rel_diff_pct": 0.0,
+  "n_matching_points": 0,
+  "n_surface_points": 1292,
+  "max_rel_diff_pct": null,
+  "p95_rel_diff_pct": null,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.213
+  "max_vertex_to_fe_mm": 0.28
  },
  "translate_B": [
   -0.277139,
@@ -226,12 +224,12 @@
   "fit": "the solve's part frame to the part's place in the CAD read data/cad_sync/pending/2026-12-25_resynclast.json (exact, not fitted)"
  },
  "unmasked_part_max": {
-  "vm_MPa": 179.56,
+  "vm_MPa": 161.25,
   "at_B": [
-   -63.764,
-   -83.585,
-   10.487
+   -63.822,
+   -83.564,
+   10.398
   ],
-  "n_masked_vertices": 77
+  "n_masked_vertices": 75
  }
 }

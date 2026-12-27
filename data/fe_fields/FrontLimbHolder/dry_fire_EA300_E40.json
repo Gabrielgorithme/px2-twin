@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "FrontLimbHolder#1",
- "mesh_set": "px2_2026-12-25",
- "glb_sha256": "09cc22dace49c99666a6691bc1e2c4c407fefeccc57cc2dc39481a81479b122e",
+ "mesh_set": "px2_2026-12-27",
+ "glb_sha256": "96fac389f0c6bacdebf59971207e2b1c96a19a80dfe65df137f74069ca9e5de5",
  "n_vertices": 656,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "1d206d57da8274e86cf3cd6951c7e6e7e8c4783dca3ce6469b65f4f1dd5e4008",
+ "vertices_sha256": "08e7d36d185121d2a79780bec282f67f69ed0fbc9ae1f3ff9e7050b0abf1dde5",
  "load_case": "dry_fire_EA300_E40",
  "case_group": "dry_fire",
  "load_applied": "dry fire past brace: the latched field scaled by the limb strain (brace cushion 313.6 N, TPU 50, E35)",
@@ -131,13 +131,13 @@
   ],
   "sampling": "surface_point",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
-  "nearest_vertex_vm_MPa": 36.41,
+  "nearest_vertex_vm_MPa": 37.07,
   "nearest_vertex_dist_mm": 5.238
  },
  "part_max": {
-  "vm_MPa": 186.48,
+  "vm_MPa": 186.55,
   "at_B": [
-   -269.285,
+   -269.284,
    87.689,
    30.05
   ],
@@ -159,8 +159,8 @@
   "peak_projected_to_vertex": false,
   "n_matching_points": 36,
   "n_surface_points": 656,
-  "max_rel_diff_pct": 0.01,
-  "p95_rel_diff_pct": 0.01,
+  "max_rel_diff_pct": 0.06,
+  "p95_rel_diff_pct": 0.06,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.034
  },
@@ -443,9 +443,9 @@
   }
  ],
  "unmasked_part_max": {
-  "vm_MPa": 186.48,
+  "vm_MPa": 186.55,
   "at_B": [
-   -269.285,
+   -269.284,
    87.689,
    30.05
   ],

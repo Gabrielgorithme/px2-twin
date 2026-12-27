@@ -13,7 +13,7 @@ from tools.fe.case import REPO, FEError
 
 # fields still of an older shape -> the task that ends each; the page marks them "older shape"
 OLDER: dict[str, str] = {
-    "CableKnob#1": "CAD-RESYNC-MOUNT", "CableKnob#2": "CAD-RESYNC-MOUNT", "Tensioner#1": "CAD-RESYNC-MOUNT",
+    "SliderBody_MidPlateV2#1": "next plate solve", "MirrorSliderBody_MidPlateV2#1": "next plate solve", "RiserLeft#1": "RISER-FLAT", "RiserRight#1": "RISER-FLAT",
 }
 SOLVED_1225 = {"LeftCam#1", "MirrorLeftCam#1", "LimbClamp#1", "MirrorLimbClamp#1", "LimbClamp_Lower#1", "MirrorLimbClamp1_Lower#1",
                "RearLimbHolder#1", "RearLimbHolder#2", "Sear#1", "TriggerLeft#1"}      # the last four: FIELDS-TODAY
