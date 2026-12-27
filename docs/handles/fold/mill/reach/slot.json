@@ -1,5 +1,114 @@
 {
  "ways": {
+  "square, from the rear (30.2 deep, drawing of 12-27 17:54)": {
+   "geometry": {
+    "L": 32,
+    "deep": 30.2,
+    "area": 386.0,
+    "wall_len": 14.0,
+    "arm_h": 30.2,
+    "arm_l": 14.0
+   },
+   "nominal": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 4,
+     "layers": 8,
+     "min": 4.0,
+     "wall_err": 0.0977,
+     "stress_MPa": 634.0,
+     "peak_N": 60.3
+    },
+    "walls": {
+     "band": 8,
+     "left_after_pass": [
+      0.05,
+      0.007,
+      0.001
+     ],
+     "scatter": [
+      0.0008,
+      0.0366,
+      0.012
+     ],
+     "over": 0.01,
+     "sings": false,
+     "bands": 4,
+     "passes": 5,
+     "min": 0.8,
+     "push_N": 23.2,
+     "arm_N_per_mm_at_least": 1140.0,
+     "arm_gives_at_most": 0.0281
+    }
+   },
+   "hard": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 0.2,
+     "layers": 151,
+     "min": 75.4,
+     "wall_err": 0.0293,
+     "stress_MPa": 527.0,
+     "peak_N": 50.1
+    },
+    "walls": {
+     "band": 1,
+     "left_after_pass": [
+      0.082,
+      0.07,
+      0.061
+     ],
+     "scatter": [
+      0.0082,
+      0.0078,
+      0.0075
+     ],
+     "over": 0.028,
+     "sings": true,
+     "bands": 31,
+     "passes": 5,
+     "min": 6.2,
+     "push_N": 2.49,
+     "arm_N_per_mm_at_least": 1140.0,
+     "arm_gives_at_most": 0.0281
+    }
+   },
+   "kind": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 11,
+     "layers": 3,
+     "min": 1.5,
+     "wall_err": 0.0923,
+     "stress_MPa": 779.0,
+     "peak_N": 74.1
+    },
+    "walls": {
+     "band": 11,
+     "left_after_pass": [
+      0.031,
+      0.015,
+      0.009
+     ],
+     "scatter": [
+      0.0002,
+      0.0001,
+      0.0001
+     ],
+     "over": 0.0,
+     "sings": false,
+     "bands": 3,
+     "passes": 5,
+     "min": 0.6,
+     "push_N": 17.1,
+     "arm_N_per_mm_at_least": 1140.0,
+     "arm_gives_at_most": 0.0281
+    }
+   }
+  },
   "tilted, from behind (27.4 deep)": {
    "geometry": {
     "L": 30,
@@ -17,22 +126,29 @@
      "layers": 3,
      "min": 2.8,
      "wall_err": 0.117,
-     "stress_MPa": 785.0,
-     "peak_N": 74.6
+     "stress_MPa": 783.0,
+     "peak_N": 74.4
     },
     "walls": {
      "band": 11,
      "left_after_pass": [
-      0.013,
-      0.006,
-      0.003
+      0.052,
+      0.023,
+      0.002
      ],
+     "scatter": [
+      0.0003,
+      0.0523,
+      0.0445
+     ],
+     "over": 0.009,
+     "sings": false,
      "bands": 3,
-     "min": 1.1,
-     "push_N": 9.63,
-     "peak_N": 40.0,
+     "passes": 6,
+     "min": 0.8,
+     "push_N": 32.1,
      "arm_N_per_mm_at_least": 1790.0,
-     "arm_gives_at_most": 0.00539
+     "arm_gives_at_most": 0.0179
     }
    },
    "hard": {
@@ -42,23 +158,30 @@
      "ap": 0.2,
      "layers": 137,
      "min": 64.8,
-     "wall_err": 0.0293,
-     "stress_MPa": 326.0,
-     "peak_N": 31.0
+     "wall_err": 0.0272,
+     "stress_MPa": 329.0,
+     "peak_N": 31.2
     },
     "walls": {
-     "band": 11,
+     "band": 1,
      "left_after_pass": [
-      0.041,
-      0.026,
-      0.015
+      0.014,
+      0.004,
+      0.001
      ],
-     "bands": 3,
-     "min": 1.1,
-     "push_N": 0.0,
-     "peak_N": 4810.0,
+     "scatter": [
+      0.0403,
+      0.0145,
+      0.0061
+     ],
+     "over": 0.032,
+     "sings": true,
+     "bands": 28,
+     "passes": 5,
+     "min": 6.2,
+     "push_N": 2.07,
      "arm_N_per_mm_at_least": 1790.0,
-     "arm_gives_at_most": 0.0
+     "arm_gives_at_most": 0.0179
     }
    },
    "kind": {
@@ -68,23 +191,30 @@
      "ap": 11,
      "layers": 3,
      "min": 1.4,
-     "wall_err": 0.0751,
-     "stress_MPa": 714.0,
-     "peak_N": 67.8
+     "wall_err": 0.0763,
+     "stress_MPa": 745.0,
+     "peak_N": 70.8
     },
     "walls": {
      "band": 11,
      "left_after_pass": [
-      0.025,
-      0.003,
-      0.002
+      0.027,
+      0.011,
+      0.007
      ],
+     "scatter": [
+      0.0001,
+      0.0001,
+      0.0
+     ],
+     "over": 0.0,
+     "sings": false,
      "bands": 3,
-     "min": 1.1,
-     "push_N": 15.7,
-     "peak_N": 27.9,
+     "passes": 5,
+     "min": 0.7,
+     "push_N": 17.2,
      "arm_N_per_mm_at_least": 1790.0,
-     "arm_gives_at_most": 0.00881
+     "arm_gives_at_most": 0.0179
     }
    }
   },
@@ -104,49 +234,63 @@
      "ap": 6,
      "layers": 3,
      "min": 2.6,
-     "wall_err": 0.0471,
-     "stress_MPa": 720.0,
-     "peak_N": 68.4
+     "wall_err": 0.0478,
+     "stress_MPa": 741.0,
+     "peak_N": 67.8
     },
     "walls": {
      "band": 11,
      "left_after_pass": [
       0.027,
-      0.01,
-      0.004
+      0.012,
+      0.007
      ],
+     "scatter": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "over": 0.0,
+     "sings": false,
      "bands": 2,
-     "min": 1.0,
-     "push_N": 31.2,
-     "peak_N": 37.4,
+     "passes": 5,
+     "min": 0.6,
+     "push_N": 33.2,
      "arm_N_per_mm_at_least": 23400.0,
-     "arm_gives_at_most": 0.00134
+     "arm_gives_at_most": 0.00137
     }
    },
    "hard": {
     "rough": {
      "side": 0.2,
      "step": 0.1,
-     "ap": 1.5,
-     "layers": 10,
-     "min": 17.6,
-     "wall_err": 0.043,
-     "stress_MPa": 723.0,
-     "peak_N": 68.7
+     "ap": 4,
+     "layers": 4,
+     "min": 7.1,
+     "wall_err": 0.0795,
+     "stress_MPa": 610.0,
+     "peak_N": 56.5
     },
     "walls": {
      "band": 11,
      "left_after_pass": [
-      0.04,
-      0.02,
-      0.013
+      0.044,
+      0.031,
+      0.018
      ],
+     "scatter": [
+      0.0001,
+      0.0006,
+      0.0006
+     ],
+     "over": 0.0,
+     "sings": false,
      "bands": 2,
-     "min": 1.0,
-     "push_N": 38.9,
-     "peak_N": 63.7,
+     "passes": 5,
+     "min": 0.6,
+     "push_N": 62.6,
      "arm_N_per_mm_at_least": 23400.0,
-     "arm_gives_at_most": 0.00166
+     "arm_gives_at_most": 0.00137
     }
    },
    "kind": {
@@ -156,23 +300,30 @@
      "ap": 11,
      "layers": 2,
      "min": 1.8,
-     "wall_err": 0.021,
-     "stress_MPa": 546.0,
-     "peak_N": 51.9
+     "wall_err": 0.0216,
+     "stress_MPa": 541.0,
+     "peak_N": 50.9
     },
     "walls": {
      "band": 11,
      "left_after_pass": [
-      0.008,
+      0.009,
       0.002,
       0.001
      ],
+     "scatter": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "over": 0.0,
+     "sings": false,
      "bands": 2,
-     "min": 1.0,
-     "push_N": 16.0,
-     "peak_N": 21.1,
+     "passes": 5,
+     "min": 0.6,
+     "push_N": 17.5,
      "arm_N_per_mm_at_least": 23400.0,
-     "arm_gives_at_most": 0.000687
+     "arm_gives_at_most": 0.00137
     }
    }
   }
@@ -182,81 +333,95 @@
    "push_10N_at_tip_mm": 0.0132,
    "side 0.2, 2000 mm/min": {
     "0.5": {
-     "wall_err": 0.00469,
+     "wall_err": 0.0047,
      "scatter": 0.0,
      "sings": false
     },
     "1": {
-     "wall_err": 0.0112,
-     "scatter": 0.0,
+     "wall_err": 0.0114,
+     "scatter": 1.09e-05,
      "sings": false
     },
     "2": {
-     "wall_err": 0.0139,
-     "scatter": 4.9e-11,
+     "wall_err": 0.0141,
+     "scatter": 1.09e-05,
      "sings": false
     },
     "4": {
-     "wall_err": 0.0182,
-     "scatter": 4.19e-10,
+     "wall_err": 0.0183,
+     "scatter": 2.57e-05,
      "sings": false
     },
     "8": {
-     "wall_err": 0.0315,
-     "scatter": 3.8e-10,
+     "wall_err": 0.0318,
+     "scatter": 2.22e-05,
      "sings": false
     },
     "11": {
-     "wall_err": 0.0401,
-     "scatter": 5.91e-09,
+     "wall_err": 0.0406,
+     "scatter": 3.79e-05,
      "sings": false
     }
    },
    "full width, 1000 mm/min": {
     "0.2": {
-     "wall_err": 0.00549,
-     "scatter": 0.0,
+     "wall_err": 0.00464,
+     "scatter": 5.34e-06,
      "sings": false
     },
     "0.4": {
-     "wall_err": 0.0216,
-     "scatter": 0.0123,
+     "wall_err": 0.0274,
+     "scatter": 0.0222,
      "sings": true
     },
     "0.7": "sings, stop",
     "1.0": "sings, stop"
    },
-   "finish 0.1, 11 high": [
-    0.02,
-    0.004,
-    0.002
-   ]
+   "finish 0.1, 11 high": {
+    "band": 11,
+    "left_after_pass": [
+     0.022,
+     0.008,
+     0.004
+    ],
+    "scatter": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "over": 0.0,
+    "sings": false
+   }
   },
   "20 out, hard": {
    "push_10N_at_tip_mm": 0.0249,
    "side 0.2, 2000 mm/min": {
     "0.5": {
-     "wall_err": 0.0116,
-     "scatter": 0.00528,
-     "sings": true
+     "wall_err": 0.0177,
+     "scatter": 0.000765,
+     "sings": false
     },
     "1": {
-     "wall_err": 0.0257,
-     "scatter": 0.025,
+     "wall_err": 0.0165,
+     "scatter": 0.0235,
      "sings": true
     },
     "2": {
-     "wall_err": 0.0332,
-     "scatter": 0.0535,
-     "sings": true
+     "wall_err": 0.0504,
+     "scatter": 8.18e-05,
+     "sings": false
     },
-    "4": {
-     "wall_err": 0.0431,
-     "scatter": 0.0519,
-     "sings": true
+    "4": "sings, stop",
+    "8": {
+     "wall_err": 0.13,
+     "scatter": 0.000135,
+     "sings": false
     },
-    "8": "sings, stop",
-    "11": "sings, stop"
+    "11": {
+     "wall_err": 0.17,
+     "scatter": 0.000127,
+     "sings": false
+    }
    },
    "full width, 1000 mm/min": {
     "0.2": "sings, stop",
@@ -264,148 +429,178 @@
     "0.7": "sings, stop",
     "1.0": "sings, stop"
    },
-   "finish 0.1, 11 high": [
-    0.032,
-    0.015,
-    0.009
-   ]
+   "finish 0.1, 11 high": {
+    "band": 11,
+    "left_after_pass": [
+     0.062,
+     0.043,
+     0.032
+    ],
+    "scatter": [
+     0.0004,
+     0.0003,
+     0.0004
+    ],
+    "over": 0.0,
+    "sings": false
+   }
   },
   "20 out, kind": {
    "push_10N_at_tip_mm": 0.00809,
    "side 0.2, 2000 mm/min": {
     "0.5": {
-     "wall_err": 0.00221,
-     "scatter": 0.0,
+     "wall_err": 0.0022,
+     "scatter": 3.25e-11,
      "sings": false
     },
     "1": {
-     "wall_err": 0.00525,
-     "scatter": 2.9e-11,
+     "wall_err": 0.00544,
+     "scatter": 6.46e-06,
      "sings": false
     },
     "2": {
-     "wall_err": 0.00599,
-     "scatter": 5.56e-12,
+     "wall_err": 0.00623,
+     "scatter": 9.32e-06,
      "sings": false
     },
     "4": {
-     "wall_err": 0.00699,
-     "scatter": 0.0,
+     "wall_err": 0.00724,
+     "scatter": 9.6e-06,
      "sings": false
     },
     "8": {
-     "wall_err": 0.0118,
-     "scatter": 0.0,
+     "wall_err": 0.012,
+     "scatter": 1.07e-05,
      "sings": false
     },
     "11": {
-     "wall_err": 0.0145,
-     "scatter": 2.76e-10,
+     "wall_err": 0.0147,
+     "scatter": 1.62e-05,
      "sings": false
     }
    },
    "full width, 1000 mm/min": {
     "0.2": {
-     "wall_err": 0.0025,
+     "wall_err": 0.00219,
      "scatter": 0.0,
      "sings": false
     },
     "0.4": {
-     "wall_err": 0.00487,
-     "scatter": 1.08e-10,
+     "wall_err": 0.00428,
+     "scatter": 3.53e-06,
      "sings": false
     },
     "0.7": {
-     "wall_err": 0.00832,
-     "scatter": 0.0,
+     "wall_err": 0.00715,
+     "scatter": 1.29e-06,
      "sings": false
     },
     "1.0": {
-     "wall_err": 0.012,
-     "scatter": 1.29e-10,
+     "wall_err": 0.00984,
+     "scatter": 3.33e-06,
      "sings": false
     }
    },
-   "finish 0.1, 11 high": [
-    0.009,
-    0.002,
-    0.001
-   ]
+   "finish 0.1, 11 high": {
+    "band": 11,
+    "left_after_pass": [
+     0.009,
+     0.002,
+     0.001
+    ],
+    "scatter": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "over": 0.0,
+    "sings": false
+   }
   },
   "30 out, nominal": {
    "push_10N_at_tip_mm": 0.025,
    "side 0.2, 2000 mm/min": {
     "0.5": {
-     "wall_err": 0.0145,
-     "scatter": 1.16e-09,
+     "wall_err": 0.0155,
+     "scatter": 3.29e-05,
      "sings": false
     },
     "1": {
-     "wall_err": 0.0295,
-     "scatter": 0.000605,
+     "wall_err": 0.0309,
+     "scatter": 3.05e-05,
      "sings": false
     },
     "2": {
-     "wall_err": 0.0314,
-     "scatter": 0.000227,
+     "wall_err": 0.0312,
+     "scatter": 4.69e-05,
      "sings": false
     },
     "4": {
-     "wall_err": 0.0369,
-     "scatter": 0.000332,
+     "wall_err": 0.0377,
+     "scatter": 7.71e-05,
      "sings": false
     },
     "8": {
-     "wall_err": 0.0609,
-     "scatter": 0.000706,
+     "wall_err": 0.0616,
+     "scatter": 0.000995,
      "sings": false
     },
     "11": {
-     "wall_err": 0.0787,
-     "scatter": 0.0012,
+     "wall_err": 0.0789,
+     "scatter": 0.00131,
      "sings": false
     }
    },
    "full width, 1000 mm/min": {
     "0.2": {
-     "wall_err": 0.0595,
-     "scatter": 0.0416,
+     "wall_err": 0.0591,
+     "scatter": 0.0425,
      "sings": true
     },
     "0.4": "sings, stop",
     "0.7": "sings, stop",
     "1.0": "sings, stop"
    },
-   "finish 0.1, 11 high": [
-    0.032,
-    0.007,
-    0.003
-   ]
+   "finish 0.1, 11 high": {
+    "band": 11,
+    "left_after_pass": [
+     0.038,
+     0.02,
+     0.012
+    ],
+    "scatter": [
+     0.0001,
+     0.0001,
+     0.0001
+    ],
+    "over": 0.0,
+    "sings": false
+   }
   },
   "30 out, hard": {
    "push_10N_at_tip_mm": 0.038,
    "side 0.2, 2000 mm/min": {
     "0.5": {
-     "wall_err": 0.0349,
-     "scatter": 0.0298,
+     "wall_err": 0.0344,
+     "scatter": 0.0293,
      "sings": true
     },
     "1": {
-     "wall_err": 0.0501,
-     "scatter": 0.0953,
+     "wall_err": 0.048,
+     "scatter": 0.0528,
      "sings": true
     },
     "2": {
-     "wall_err": 0.0553,
-     "scatter": 0.089,
+     "wall_err": 0.045,
+     "scatter": 0.0881,
      "sings": true
     },
-    "4": {
-     "wall_err": 0.0562,
-     "scatter": 0.0802,
+    "4": "sings, stop",
+    "8": {
+     "wall_err": 0.113,
+     "scatter": 0.028,
      "sings": true
     },
-    "8": "sings, stop",
     "11": "sings, stop"
    },
    "full width, 1000 mm/min": {
@@ -414,65 +609,89 @@
     "0.7": "sings, stop",
     "1.0": "sings, stop"
    },
-   "finish 0.1, 11 high": [
-    0.041,
-    0.023,
-    0.012
-   ]
+   "finish 0.1, 11 high": {
+    "band": 11,
+    "left_after_pass": [
+     0.016,
+     0.004,
+     0.002
+    ],
+    "scatter": [
+     0.1738,
+     0.0555,
+     0.0214
+    ],
+    "over": 0.057,
+    "sings": true
+   }
   },
   "30 out, kind": {
    "push_10N_at_tip_mm": 0.0192,
    "side 0.2, 2000 mm/min": {
     "0.5": {
-     "wall_err": 0.00789,
-     "scatter": 0.0,
+     "wall_err": 0.00841,
+     "scatter": 8.31e-06,
      "sings": false
     },
     "1": {
-     "wall_err": 0.0156,
-     "scatter": 0.0,
+     "wall_err": 0.0162,
+     "scatter": 1.69e-05,
      "sings": false
     },
     "2": {
-     "wall_err": 0.0164,
-     "scatter": 3.77e-12,
+     "wall_err": 0.0162,
+     "scatter": 3.09e-05,
      "sings": false
     },
     "4": {
-     "wall_err": 0.0178,
-     "scatter": 3.93e-10,
+     "wall_err": 0.0181,
+     "scatter": 5.45e-05,
      "sings": false
     },
     "8": {
-     "wall_err": 0.0289,
-     "scatter": 9.87e-05,
+     "wall_err": 0.0293,
+     "scatter": 5.56e-05,
      "sings": false
     },
     "11": {
-     "wall_err": 0.037,
-     "scatter": 0.000177,
+     "wall_err": 0.0372,
+     "scatter": 7.46e-05,
      "sings": false
     }
    },
    "full width, 1000 mm/min": {
     "0.2": {
-     "wall_err": 0.0263,
-     "scatter": 0.0203,
+     "wall_err": 0.0266,
+     "scatter": 0.0188,
      "sings": true
     },
     "0.4": {
-     "wall_err": 0.0444,
-     "scatter": 0.0335,
+     "wall_err": 0.0532,
+     "scatter": 0.0344,
      "sings": true
     },
-    "0.7": "sings, stop",
+    "0.7": {
+     "wall_err": 0.0713,
+     "scatter": 0.0511,
+     "sings": true
+    },
     "1.0": "sings, stop"
    },
-   "finish 0.1, 11 high": [
-    0.02,
-    0.007,
-    0.002
-   ]
+   "finish 0.1, 11 high": {
+    "band": 11,
+    "left_after_pass": [
+     0.021,
+     0.008,
+     0.004
+    ],
+    "scatter": [
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "over": 0.0,
+    "sings": false
+   }
   }
  }
 }
