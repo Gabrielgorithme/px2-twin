@@ -9,6 +9,7 @@ Covers the bow body (two halves and the middle), the long links, the short link,
 - **Three faults in the drawn parts, all repaired here.** The bow piece's M6 holes break into the riser's M4 holes in both halves. The set screw of the short link's upper pin can't be reached at any fold angle (found by the assembly's reviewer, confirmed). And the links' set-screw holes had never been in a stress solve.
 - **The most loaded corner of the handle gets about 20 % less stress** (354 to 281 MPa in the knock, one mesh) and is cut with a normal 4 mm cutter. One thing is still open: the matching key, see change 1b.
 - **15 clampings instead of 28.** The old plan wrote 13; it left out every tilted hole and the wood after gluing.
+- **It can be opened again and nothing walks out:** the middle wood is glued to one side only, the long pins get a real stop and a thread to pull them by (changes 11 to 14, from the bench walk of 27 December).
 - Pieces that go: none. Each one was asked for; the reasons are below.
 
 ## 1. Changes to the shapes
@@ -18,7 +19,7 @@ Covers the bow body (two halves and the middle), the long links, the short link,
 | 1 | Middle: round inside the tongue's hook (`In_R`) | R1.2 | **R2.1** | highest stress of the handle sits exactly there; and no 2 mm cutter any more | solved, one mesh: tongue 354 -> 281 MPa (u 0.61) |
 | 1b | Key: lower front edge of its hook (HANDLE-EASY-MILL, `bar2_low_r`) | R1.0 | **R2.4** | must clear the bigger round; an outside round, no extra work | **still open.** Same solve: the lip is touched from 21.9 to 24.3 (was 20.7), the key tips its front up and its own peak rises 261 -> 327 MPa (u 0.71), with the contact pressure on its top doubled at one spot (423 -> 912). HANDLE-EASY-MILL is testing a rounder top. Fallback if that fails: R1.6 here, 1.9 on the key, 3 mm cutter |
 | 2 | Halves and middle: M6 hole depth | 20 / 23 | **13 drilled, 11 of thread** (tap with a flat end) | in the halves the M6 hole cuts into the riser's M4 hole: 0.8 mm overlap, 1.5 with threads | 1.4 mm left between the threads, 1.75 between the drilled holes (`m6.py`); a hand drill half a millimetre too deep still leaves about 1. The M6x20 goes 10 in |
-| 3 | Right half: M4 nut pocket (`Nut_W`, `Nut_R`) | 7.0, R0.5 | **7.2, R1.1** | R0.5 asks for a 1 mm cutter, 12 to 15 mm deep | the pocket's corners reach 3.99 from its middle, a bought nut's 3.83 to 3.87 (3.83 = 7.66 / 2, the standard's least; the largest possible, 4.04, would need a file stroke). It still can't turn (hand calc.) |
+| 3 | Right half: M4 nut pocket (`Nut_W`, `Nut_R`) | 7.0, R0.5 | **7.2, R1.1** | R0.5 asks for a 1 mm cutter, 12 to 15 mm deep. At R1.1 no thin cutter is needed at all: **drill the six corners 2.2 first**, then a 3 mm cutter; it leaves 0.02 beside each drill hole (hand calc.) | the pocket's corners reach 3.99 from its middle, a bought nut's 3.83 to 3.87 (3.83 = 7.66 / 2, the standard's least; the largest possible, 4.04, would need a file stroke). It still can't turn (hand calc.) |
 | 4 | Halves: step in the cheek's pocket (`Step_R`) and the cheek's edge there | R1.5 / sharp | **R2.1 / R2.2** | as drawn the cheek's sharp edge meets the pocket's round; and 4 mm cutter | geometry |
 | 5 | Cheeks: rear edge | flush with the rear face | **0.1 short** | the bow piece must sit on metal, never on wood | geometry |
 | 6 | Long links: the two set-screw holes (`Set0_A`, `Set1_A`) | at the crown (bow end) and square to the arm (handle end) | **both parallel, 45 degrees off the arm: at the bow end beside the crown, at the handle end into the arm**, leaving on the rear edge, away from both notches | **as drawn 432 MPa in the knock, u 0.94, over the 0.85 target; new 365, u 0.79**, and one clamping instead of two | solved, two meshes: 365 and 365; key reach |
@@ -27,28 +28,35 @@ Covers the bow body (two halves and the middle), the long links, the short link,
 | 9 | Long links: hollow corners of the two notches (`Root_R`) | R2.0 | **R2.2** | the 4 mm cutter does the whole outline without stopping in the corner. The flank ends at 8.85, the key touches from 9.2 | geometry; a bigger hollow round only lowers the stress there |
 | 10 | Lever: hollow corner at the neck (`Neck_R`) | R2.0 | **R2.2** | same cutter reason | geometry |
 | 11 | Middle wood: the three windows | open | **gone** | their only effect is 3.4 g; without them more glue surface and two pockets less | nothing passes through them |
+| 12 | Middle wood: thickness, glue, rear spring's room | 8.3, glued to both halves, room open to both sides | **8.2, glued to the right half only, room 6.9 deep from the glued side** (1.3 of wood left towards the left half), 0.5 round the key | glued to both, key and springs could never come out again; the closed room holds the rear spring while the left half goes on. Same single side to cut | room for the 5 mm spring: 0.2 (hand calc.). The left half slides off sideways when folded: HANDLE-MILL-BONES-2, 30 mm checked |
+| 13 | Long pins B and B0 | dowel 8 x 28, plain | **8 x 30 with an M5 thread in one end** (ISO 8735, a stock part), same notches | what stops a long link from walking off is the notch's outer wall, and with 28 it lies in the dowel's end chamfer: 0.15 of its 0.5 mm is left. With 30: 0.42 | hand calc.; chamfer 1.6 long at 15 degrees assumed, measure the bought pin. Nothing stands within 6 mm of these ends at any fold angle (simulated, `pins_cover.json` of the bench walk). Seen from the side: the ends stand 0.6 proud, today they are 0.4 sunk |
+| 14 | Set screws | one per hole | **a second M3x3 on top of the first** where there is room: both handle-end holes of the long links, the bow-end hole of the short link | the second one locks the first; costs cents | metal over the notch 9.2 (M3x5 + M3x3) and 6.1 (two M3x3); the other holes are 4.0 and 3.5 deep, one screw each |
 
-None of them is seen on the closed handle. The look he chose does not change.
+Only the pin ends of change 13 can be seen. The look he chose does not change.
 **Play, fit, fold:** changes 2 to 7 and 9 to 11 take metal or wood away inside a part, or close a hidden window: no new gap to check. Change 1 adds metal in the hook's corner, 1b takes it back from the key; least room between the two stays 0.10 mm (0.13 before). When the key is pulled the hook moves away from that corner.
 
 ## 2. What locates what
 
 The screws don't: they sit in holes 0.1 to 0.6 mm larger. So:
 
-- **Halves and middle to each other: by two flat faces.** Top edges against the riser, rear faces against the bow piece's plate. The top edges are cut in one plane, with the rear faces pushed on one flat bar (set-up 3). At assembly: riser screws and M6 snug, **cross M4 last**. The middle's groove on the riser's ridge gives the sideways place.
-- **Bow piece along its face: by the lock itself.** The hook must meet the tongue within 0.035 mm: more than any chain of milled parts can promise. The M6 holes' 0.3 mm of room is the adjustment: handle down, key pushed home by its springs, then tighten. So the tongue's lip no longer has to be milled proud and filed. Same steps after every time it is taken apart.
+- **Halves and middle to each other: by two flat faces.** Top edges against the riser, rear faces against the bow piece's plate. The top edges are cut in one plane, with the rear faces pushed on one flat bar (set-up 3). At assembly: **riser screws, then the M6, then the cross M4**; the first two only snug until the rear faces lie flat under the bow piece's plate. The middle's groove on the riser's ridge gives the sideways place.
+- **Bow piece along its face: by the lock itself.** The hook must meet the tongue within 0.035 mm: more than any chain of milled parts can promise. The M6 holes' 0.3 mm of room is the adjustment: handle down, key pushed home by its springs, then tighten. So the tongue's lip no longer has to be milled proud and filed. Tighten the **middle M6 first**, then the outer two in two rounds, or tightening drags it. When it is right, scribe a line across plate and body: it finds its place again after a strip-down. If it doesn't repeat, one 3 mm dowel drilled through both once it is right.
 - **Does friction then hold it?** All pins and the seat together push the bow piece along the face with 0.05 kN in cocking, 0.11 jammed, 1.6 kN at most in the knock (handle down, once): the sum of all of option 6's `loads.py` cases, and HANDLE-EASY-MILL found the same. The review's 1.4 and 3.4 kN are pin A0 alone. Three M6 at 7 kN hold about 3 kN (hand calc., friction 0.15 and 7 kN assumed). If the knock ever moves it, it is set again in a minute.
 - **No ledge.** Its only good place is above the plate's top edge. There the middle part has 0.9 mm of rear face left under the riser, and a ledge 1.5 mm deep would have 0.2 mm of height. And a fixed ledge would bring back the 0.035 problem.
 
-**Pin fits (8 mm dowels, 8.006 to 8.015).** Every bore gets the same **8H7 hand reamer**: mill to 7.85 to 7.9, ream by hand, the two long links in one go, one on the other. (On HANDLE-MILL-REACH's tool list, set T01. Without it: mill round in steps of 0.01 with the real dowel as gauge.) In the links glue fills the last hundredths and the pin turns only in the bones and the bow piece. This matters: folded, the grip's end moves 7.6 times the short link's slack; 0.02 mm in each of the four joints is 0.65 mm there (reviewer's hand calc.; option 6 wrote 0.2 to 0.3).
+**Pin fits (8 mm dowels, 8.006 to 8.015).** Two sizes, because the pin must hold in one part and turn in the other:
+- **Links: 8H7 reamed by hand** (8.000 to 8.015), the two long links in one go, one on the other. This hole grips the pin.
+- **Bow piece and grip halves: 8.02 to 8.03**, milled round in steps of 0.01 with the real dowel as gauge. Here the pin turns. The same reamer would grip it there (HANDLE-MILL-BONES 1 and 2 found this too).
 
-**What keeps the pins if the glue lets go.** Nothing beside them does, so the screw has to, and it does it by shape: its end sits in a 0.5 deep notch ground 3.6 long in the pin, so the pin can shift 0.3 mm and no more. Threadlocker on every screw.
+This matters: folded, the grip's end moves 7.6 times the short link's slack; 0.02 mm in each of the four joints is 0.65 mm there (reviewer's hand calc.; option 6 wrote 0.2 to 0.3).
 
-| Pin | Kept by | Comes out |
-|---|---|---|
-| Upper, short link (A0) | its screw | handle down, key from below between the bones, warm the link, push the pin out sideways |
-| Lower, short link (A) | its screw | folded, same way |
-| Both long ones (B, B0) | two screws each, one per link | screws out, pull with an M5 screw and a tube |
+**What keeps the pins if the glue lets go.** Nothing beside them does, so the screw has to, and it does it by shape: its end sits in a 0.5 deep notch ground 3.6 long in the pin, so the pin can shift 0.3 mm and no more. Threadlocker on every screw. As drawn, the short link's upper screw could not back out (0.4 mm to the bow piece), but nobody could tighten it either; now it can be reached, so it gets the second screw on top (change 14). No glue on pin B: it is the one that comes out to open the handle.
+
+@@KEYS@@
+
+**Opening it for a spring or the key** (bow stays strung, bow piece stays on): fold, the screws of pin B out, pull the pin with an M5 screw and a tube, swing the long links away, lever off, three M5 out, slide the left half off sideways. A short pin comes out by **pressing** (a clamp and a 7 mm drift; 1.3 to 2.4 kN if glued, hand calc. of the bench walk). **Never heat it:** walnut and epoxy lie 15 mm away.
+
+**Pin A in two blind holes of the grip halves, without screw: not taken.** The pin could then never leave. But the link would turn on 8 mm instead of 13.4 (about 0.1 mm more at the toe, hand calc.), the joint without glue sits where slack counts 7.6 times, only 1.2 mm of metal would close the holes, and they carry 3.7 kN in the knock, unsolved. Its set screw and notch do the job.
 
 ## 3. Part by part
 
@@ -64,7 +72,7 @@ The screws don't: they sit in holes 0.1 to 0.6 mm larger. So:
 | Nut pocket, screw seats | cross M4 | kept, rounder (3) |
 
 1. **Inside up.** Blank 16 thick, held by its rim. Zero: blank's corner. Face, crank relief, all holes, outline 7 deep. 4 mm cutter, ball for the reliefs. Deepest 13.5. These holes are the reference for everything after.
-2. **Turned over, two pins standing in the table in its own M4 holes.** Outline through, except bridges behind the arm; cheek pocket, lever room, seats, nut pocket. Deepest 15.5: about 17.5 out of the collet, comfortable for 4 mm (HANDLE-MILL-REACH: 6 deep by 0.2 wide). Below 12 deep widen the outline slot to 5, full width doesn't go there. With 15 mm plate it is a millimetre less. **Then glue the cheeks in (5-minute epoxy, half an hour), part still clamped, and cut wood and metal together with the 4 mm ball.** That saves the clamping after gluing and makes the joint line flush by itself. *Risk:* thin wood edge; the metal behind it holds it.
+2. **Turned over, two pins standing in the table in its own M4 holes.** Outline through, except bridges behind the arm; cheek pocket, lever room, seats, nut pocket. Deepest 15.5: about 17.5 out of the collet, comfortable for 4 mm (HANDLE-MILL-REACH: 6 deep by 0.2 wide). His own cutters have 10 to 12 mm of flute and a plain shank (Gabriel, 27 December): keep the slot round the part 5 wide, and below the flute length step 0.1 off the wall per flute length, or the shank rubs. That only touches the outer edge, which is rounded and rubbed smooth anyway (depth card for his cutters: 5 deep by 0.2 wide at 20 out, simulated). With 15 mm plate it is a millimetre less. **Then glue the cheeks in (5-minute epoxy, half an hour), part still clamped, and cut wood and metal together with the 4 mm ball.** That saves the clamping after gluing and makes the joint line flush by itself. *Risk:* thin wood edge; the metal behind it holds it.
 
 ### Bow body, middle
 | Feature | Job | |
@@ -80,8 +88,8 @@ The screws don't: they sit in holes 0.1 to 0.6 mm larger. So:
 ### 3. Top edge of all three, in one clamping
 Left half, 3.1 plate, middle, 3.1 plate, right half, on their two cross M4, **rear faces pushed on a flat bar** before tightening. Tap the left half's cross M4 first. In the vice: soft pads on the bare metal patch in front of the cheek (x -283 to -262, lower 17 mm), never on the walnut, on the line of the 3.1 plates. Halves on 13 mm parallels, middle on 16: the tongue then hangs 0.85 clear of the vice's floor. **Height:** top edge 39 above that floor, drill 17 out, so the floor may stand at most about 35 mm above the table (93 under the spindle, from the maker's manual). Measure it first. Skim 0.2, groove with the 4 mm ball or a V cutter, eight 3.3 holes 12 deep. **Tap them still bolted, plates in:** their walls to the inner faces are only 1 mm. Truth: riser seat of all three is one plane.
 
-### Rear M6 holes, at the bench
-Standing on end a half is 80.7 mm tall; with drill and collet that does not go under his spindle (78 mm of travel). So: a small **drill guide**, a 47 mm wide bar with three 5.0 holes 15 apart, one long edge milled 8.0 from the hole row. Edge flush with the top edge, sides flush with the stack, clamped, hand drill with a stop at 13. Make the bar 10 thick, so the drill can't lean. The bow piece's 6.6 holes accept 0.3 of error. Worth it: it replaces three tilted clampings.
+### Rear M6 holes, on the drill press
+Standing on end a half is 80.7 mm tall; with drill and collet that does not go under his spindle (78 mm of travel). So: a small **drill guide**, a 47 mm wide bar with three 5.0 holes 15 apart, one long edge milled 8.0 from the hole row. Edge flush with the top edge, sides flush with the stack, clamped, drill press with its stop at 13 (he drills the riser's edge there too). Make the bar 10 thick, so the drill can't lean. The bow piece's 6.6 holes accept 0.3 of error. Worth it: it replaces three tilted clampings.
 
 ### Long links (both from one blank)
 | Feature | Job | |
@@ -99,9 +107,7 @@ Standing on end a half is 80.7 mm tall; with drill and collet that does not go u
 ### Short link
 Flat bar, two bores, R1.5 edges (they clear the bow piece's slot), two set screws, one resting flat.
 1. and 2. as the long links; blank 10, 8 thick. 3. one clamping for both cross holes, as above.
-**The resting flat.** 5 mm wide, straight for 20 mm along one side, so it covers the seat's new place (8.1 to 12.6 mm from pin A0) as well as today's. 0.05 mm there moves the key by about 0.4 mm with the bow piece's new seat, 1.0 to 1.5 with today's (hand calc., HANDLE-EASY-MILL and its review). So it is drawn with 0.2 of stock and **fitted last**: two 8 mm dowels in the bores, lying on the vice's jaws, a 0.3 feeler under the bow-end dowel (that end is 0.3 narrower): the flat is then level and square to the bores. One light pass, 0.02 to 0.05 at a time, or a rub on a stone. Stop when the key stops 0.5 to 1 mm before home. Measure over the bow-end dowel: 10.7 when finished, 10.9 before.
-
-**Closing the short link's lower pin inside the bones (the cross-part review's idea 5): not taken.** It works for strength (about 29 instead of 23 MPa in the bore at 0.9 kN, hand calc.). But without glue the pin gains a loose joint exactly where slack counts 7.6 times; the two blind bores can't be reamed in line; and once the wood is glued between the bones the pin never comes out, except by drilling the skin away. It saves one hole, no longer a clamping (7).
+**The resting flat.** 5 mm wide, straight for 20 mm along one side, so it covers the seat's new place (8.1 to 12.6 mm from pin A0) as well as today's. 0.05 mm there moves the key by about 0.4 mm with the bow piece's new seat, 1.0 to 1.5 with today's (hand calc., HANDLE-EASY-MILL and its review). So it is drawn with 0.2 of stock and **fitted last, dry, with the set screws tight each time** (the screw pushes the pin to one side of its hole, and the fit is only good for that side; glue comes after). Cutting it: two 8 mm dowels in the bores, lying on the vice's jaws, a 0.3 feeler under the bow-end dowel (that end is 0.3 narrower): the flat is then level and square to the bores. One light pass, 0.02 to 0.05 at a time, or a rub on a stone. Stop when the key stops 1 mm before home. Wipe the seat before every try: a grain there counts like a wrong fit. Measure over the bow-end dowel: 10.7 when finished, 10.9 before.
 
 ### Thumb lever: one side only
 | Feature | Job | |
@@ -110,14 +116,15 @@ Flat bar, two bores, R1.5 edges (they clear the bow piece's slot), two set screw
 | Lip, R5 gutter, four grooves | the thumb hooks in; grooves so a wet thumb doesn't slip | kept: he feels them at every use. 4 mm ball for the gutter, 2 mm ball for the grooves |
 | Neck | clears the bone | R2.2 (10) |
 
-6 mm plate, its own face is the back. All from the front, 6 deep, held by tape and glue. *Risk:* the grooves come last, light. A blind bore for the crank pin was looked at: it needs a second side to save a glued joint that a drop of retaining compound already holds. Not taken.
+6 mm plate, its own face is the back. All from the front, 6 deep, held by tape and glue. *Risk:* the grooves come last, light. A blind bore for the crank pin was looked at: it needs a second side to save a glued joint that a drop of retaining compound already holds. Not taken. **Crank pin in the key and a slot in the lever (bench walk): not taken either.** Only the springs push there, 17 N (assumed): about 20 MPa in the 3 mm bore, and the compound holds some 70 times what could push the pin out (hand calc.). It would change three parts, the window in the left half too. Ream the bore 4H7, it grips the pin by itself.
+The M4 button is tightened **onto the pivot's end**, which stands 0.1 above the lever: the lever turns free and does not unscrew it.
 
 ### Middle wood, cheeks, spacers: one side only
-- **Middle wood:** board planed to 8.3, outline, key's room, spring's room, four holes. The 2 mm cutter only for the spring room's R1.1, where the spring's flat end sits. Springs press on it with less than 2 MPa: no washers (hand calc.).
+- **Middle wood:** board planed to 8.2, cut from the side that is glued: outline, key's room, rear spring's room (a pocket, 6.9 deep), four holes. The three spacers stand in its holes and place it for gluing. The 2 mm cutter only for the spring room's R1.1, where the spring's flat end sits. Springs press on it with less than 2 MPa: no washers (hand calc.).
 - **Cheeks:** only their inner side and outline. The outside is cut in the halves (above).
-- **Spacers:** three loose rings, bored and skimmed to 8.4 in one go. They stay loose: grown on the bones they would need 22 mm plate.
+- **Spacers:** three loose rings, bored and skimmed to 8.4 in one go. They stay loose: grown on the bones they would need 22 mm plate. Skimmed with the short link's thickness as gauge they come out 0.4 longer than the link, which is its running gap.
 
-**Shared fixtures:** the two 3.1 gap plates, the drill guide, four 8 mm dowels. That is all.
+**Shared fixtures:** the two 3.1 gap plates, the drill guide, four 8 mm dowels. That is all. To buy: two dowels 8 x 30 with M5 thread, an 8H7 and a 4H7 hand reamer, three more M3x3.
 
 ## 4. Old against new
 A clamping = the part is put on the machine and zeroed. Old = as those shapes really need it with one blank per part.
@@ -134,7 +141,7 @@ A clamping = the part is put on the machine and zeroed. Old = as those shapes re
 | Middle wood, spacers | 2, 0 | 2, 0 | three windows |
 | **All** | **28, 10** | **15, 3** | |
 
-The bench adds the drill guide (one clamping to make) and the fitting of the short link's flat (one light pass). In hours, very roughly and assumed at 25 minutes of hands per clamping: **about 12 h before, 7 h after** in front of the machine; cutting time stays about 3 h.
+The bench adds the drill guide (one clamping to make) and the fitting of the short link's flat (one light pass). What got better in the job itself: the long link's worst spot 432 -> 365 MPa, the tongue's 354 -> 281, a real stop for the long links, a lock that is set instead of filed, and a handle that can be opened. In hours, very roughly and assumed at 25 minutes of hands per clamping: **about 12 h before, 7 h after** in front of the machine; cutting time stays about 3 h.
 
 ## 5. Checks
 - **Reach** (`reach.py`, `reach.json`): every face of every part as drawn, with these directions and cutters, 0.08 mm grid. Left over: 9.4 mm2 at most out of 6525 (grid noise at curved edges). The new corners are all larger than their cutter. The changed set-screw direction is a straight drill hole; the arm's upper end stays 15 mm (long) beside the drill, on the short link the 20 mm of drill keeps the collet above it (hand calc.).
