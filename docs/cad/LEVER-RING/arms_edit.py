@@ -155,7 +155,7 @@ def edit(root):
             assert abs(out[k] - bar) < 0.01, (bar, out[k])
             continue
         assert len(body_list(d)) == 1 and abs(out[k] - VOLUME[k][1]) < 0.3, (k, out[k])
-        assert abs(bore(d, 1.5) - math.pi * 3 * 5.85) < 0.05 and abs(bore(d, 0.75) - math.pi * 1.5 * (1.5 - tip + 0.1)) < 0.05, (k, bore(d, 1.5), bore(d, 0.75))
+        assert abs(bore(d, 1.5) - math.pi * 3 * 5.85) < 0.05 and abs(bore(d, 0.75) - math.pi * 1.5 * (8 - 5.9 - tip)) < 0.05, (k, bore(d, 1.5), bore(d, 0.75))
     now = {r["feature"]: len(r["edges"]) for r in fillet_record(left)}
     assert {n: v for n, v in now.items() if n in old} == old, (old, now)
     print(sketch_quality_table(sketch_quality(left, sketches=["Sketch_CrankRing", "Sketch_CrankBore"])))

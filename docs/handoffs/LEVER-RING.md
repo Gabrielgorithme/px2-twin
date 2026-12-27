@@ -56,6 +56,7 @@ Stresses: simulated, one density except the new shape's snap back (two); 7075-T6
 
 ## For SMALL-EDITS-CAD
 Copies first (`tools/cad_rehearse.py`), then the real files, before LEVER-MAGNET. Order: `midarm_edit.py`, `arms_edit.py`, `pin_edit.py`, `asm_edit.py`, `outplate_edit.py`. Each reads the live geometry first and stops if it isn't what was assumed, then checks volumes, bores, errors and movement.
+- Corrected after the audit (2026-12-27): `arms_edit.py` expected 5.42 mm² for the punch hole's wall, the shape has 7.77; `asm_edit.py` now accepts the rear M3x8 (`M3x8-1`) moving on opening or on a rebuild and checks its final place against the new hole's axis. Bore areas checked on the `lever_geo.py` solid, the screw logic on the recorded transforms (reference.json) for both opening states.
 - Riskiest: which later bosses of PlateArm repeat the crank circle (`arms_edit.py` finds them by place and prints them), and the three concentric mates that lose their face (`asm_edit.py`).
 - Read back that the inner plates' underside is still at z 0 (they changed on 26 December; the 1.05 folded clearance rests on it), and run one swing check after LEVER-MAGNET.
 - The `sketch_quality`, `edit_test` and `patch_audit` tables need SolidWorks: produce them on the copy.

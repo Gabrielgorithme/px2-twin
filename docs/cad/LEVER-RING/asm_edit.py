@@ -10,6 +10,9 @@ PIN = "3x27 Dowel-1"
 RIGHT = "PlateArm_ M-1"
 CONCENTRIC = {"Concentric7": ("PlateArm_ M-1", "PlateMidarmV2_M-1"), "Concentric11": ("PlateArm_ M-1", "3x27 Dowel-1"), "Concentric21": ("PlateArm-1", "3x27 Dowel-1")}
 CRANK = (86.4, 0.0)                                                    # crank axis in A. Arm, x and z
+MID_R = "PlateMidarmV2_M-1"
+SCREW = "M3x8-1"                                                       # the rear tie screw
+SCREW_HOLES = ((12.6364, -36.1676), (9.0864, -40.6676))                # its hole in the right mid arm's own x, y: old, new (midarm_edit.py)
 PIN_Y = (-14.5, -13.0)                                                 # the pin file's origin, old and new; its body runs 1 to 25 below it
 
 
@@ -52,6 +55,12 @@ def places(d):
     return {c.Name2: [v * (1e3 if 9 <= i < 12 else 1) for i, v in enumerate(cast(c.Transform2, "IMathTransform").ArrayData[:12])] for c in components(d, top_only=True)}
 
 
+def off_axis(top, now, hole):
+    """How far the rear screw stands from a hole of the right mid arm, across their common y axis, mm."""
+    h = in_asm(top[MID_R], (hole[0], hole[1], 0.0))
+    return math.dist((h[0], h[2]), (now[SCREW][9], now[SCREW][11]))
+
+
 def bad(d):
     return [m["name"] for m in mates(d) if (m["error"] or {}).get("code", 0)]
 
@@ -62,6 +71,8 @@ def edit(root):
     top = {c.Name2: c for c in components(d, top_only=True)}
     was = places(d)                                                    # as saved: the lost mates let nothing move by themselves
     assert math.dist(was[PIN][9:12], (CRANK[0], PIN_Y[0], CRANK[1])) < 0.01, was[PIN]
+    # the rear screw may still be over its old hole or have followed already when the file opens: both are right here
+    assert min(off_axis(top, was, h) for h in SCREW_HOLES) < 0.01, (SCREW, was[SCREW], "is not the rear screw")
     byname = {m["name"]: m for m in mates(d)}
     print("in error on opening:", bad(d))
     assert set(bad(d)) <= set(CONCENTRIC) | {"Coincident18"}, bad(d)
@@ -84,7 +95,7 @@ def edit(root):
             x = cast(f.GetDefinition(), "IConcentricMateFeatureData")
         assert n not in bad(d), (n, "still in error")
         moved = turned(was, places(d))
-        assert not [k for k in moved if k != PIN], (n, moved)
+        assert not [k for k in moved if k not in (PIN, SCREW)], (n, moved)
 
     # pin end 2.5 inside the right arm's outer face: the side is read back, not trusted
     old = {m["name"] for m in mates(d)}
@@ -111,7 +122,9 @@ def edit(root):
     d.ForceRebuild3(False)
     now = places(d)
     moved = turned(was, now)
-    assert set(moved) <= {PIN, "M3x8-1", "M3x8-2"} and sum(k.startswith("M3x8") for k in moved) == 1, moved
+    assert set(moved) <= {PIN, SCREW}, moved
+    assert off_axis(top, now, SCREW_HOLES[1]) < 0.01, ("the rear screw is not in its new hole", now[SCREW])
+    assert abs(now[SCREW][10] - was[SCREW][10]) < 1e-3 and abs(abs(now[SCREW][7]) - 1) < 1e-6, ("the rear screw's height or direction", now[SCREW])
     assert not bad(d) and not whats_wrong(d), (bad(d), whats_wrong(d))
     gaps = {"%s / %s" % (a, b): clearance(d, a, b) for a, b in
             ((LEFT_ARM, "PlateMidarmV2-2"), (RIGHT, "PlateMidarmV2_M-1"), (PIN, LEFT_ARM), (PIN, RIGHT))}
@@ -122,11 +135,11 @@ LEFT_ARM = "PlateArm-1"
 
 
 def turned(a, b):
-    """Components whose place or direction changed: name -> mm. The pin's own spin about its axis does not count."""
+    """Components whose place or direction changed: name -> mm. The pin's and the rear screw's own spin do not count."""
     out = {}
     for k in a:
         go = math.dist(a[k][9:12], b[k][9:12])
-        spin = 0 if k == PIN else max(abs(p - q) for p, q in zip(a[k][:9], b[k][:9]))
+        spin = 0 if k in (PIN, SCREW) else max(abs(p - q) for p, q in zip(a[k][:9], b[k][:9]))
         if go > 1e-3 or spin > 1e-5:
             out[k] = round(go, 4)
     return out
