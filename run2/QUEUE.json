@@ -3438,32 +3438,6 @@
    "audit": "light"
   },
   {
-   "id": "RISER-FRONT-HOLE",
-   "tier": 2,
-   "mode": "auto",
-   "needs_sw": "edit",
-   "deps": [
-    "CAD-RESYNC-MOUNT",
-    "RISER-FLAT",
-    "RETAINER-FLAT",
-    "FEWER-SCREWS"
-   ],
-   "dep_reason": {
-    "CAD-RESYNC-MOUNT": "it reads the CAD in; the riser changes after it",
-    "RISER-FLAT": "it may remove this hole; his answer first"
-   },
-   "tests": "tests/test_line_endings.py tests/test_drift.py",
-   "title": "The riser's front-most screw hole is too shallow",
-   "spec": "run2/specs/RISER-FRONT-HOLE.md",
-   "acceptance": [
-    "Both screws of each front limb holder clamp with free depth left, u 0.85 or less, 0 rebuild errors."
-   ],
-   "est_h": 2,
-   "mem_class": "medium",
-   "test_budget_min": 10,
-   "audit": "full"
-  },
-  {
    "id": "LIMBCLAMP-ONE",
    "tier": 2,
    "mode": "auto",
@@ -3666,6 +3640,12 @@
   },
   {
    "id": "FEWER-SCREWS",
+   "dep_reason": {
+    "RETAINER-FLAT": "the flat edge under the front holder",
+    "RISER-FLAT": "drilled holes or nuts",
+    "SMALL-PARTS": "the bracket's new tongue",
+    "LEVER-RING": "the middle arm's new shape"
+   },
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
@@ -3685,6 +3665,66 @@
    "est_h": 5,
    "mem_class": "medium",
    "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "BOW-EDITS-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 23,
+   "deps": [
+    "CAD-RESYNC-MOUNT",
+    "SMALL-EDITS-CAD",
+    "RISER-FLAT",
+    "LIMBCLAMP-ONE",
+    "RETAINER-FLAT",
+    "BODY-PINS",
+    "FEWER-SCREWS"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-MOUNT": "it reads the CAD in; these parts change after it",
+    "SMALL-EDITS-CAD": "it saves the same assemblies and body plates",
+    "RISER-FLAT": "depth of the front hole",
+    "LIMBCLAMP-ONE": "its shape",
+    "RETAINER-FLAT": "its shape",
+    "BODY-PINS": "its shapes",
+    "FEWER-SCREWS": "its shapes"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Limb clamps, limb posts, body pins and fewer screws go into the CAD",
+   "spec": "run2/specs/BOW-EDITS-CAD.md",
+   "acceptance": [
+    "Every change that passed its study is in the CAD, saved one by one, 0 rebuild errors, one check of the whole bow, one picture old against new per change."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-RESYNC-BOW",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "read",
+   "priority": 10,
+   "deps": [
+    "BOW-EDITS-CAD",
+    "CAD-RESYNC-HANDLE"
+   ],
+   "dep_reason": {
+    "BOW-EDITS-CAD": "the parts it reads in",
+    "CAD-RESYNC-HANDLE": "the same data files and scripts"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
+   "title": "The changed bow reaches the twin",
+   "spec": "run2/specs/CAD-RESYNC-BOW.md",
+   "acceptance": [
+    "cad_stale lists none of the changed parts, one shot and one dry fire compared with the loads the parts were judged at, the twin shows the new parts."
+   ],
+   "est_h": 3,
+   "mem_class": "heavy",
+   "test_budget_min": 20,
    "audit": "full"
   }
  ]

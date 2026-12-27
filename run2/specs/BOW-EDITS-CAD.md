@@ -1,0 +1,30 @@
+# BOW-EDITS-CAD: limb clamps, limb posts, body pins and fewer screws go into the CAD in one session
+
+## Why
+Four studies on the bow's front and body end about together. Gabriel 12-27: "Don't wait for me for CAD". One SolidWorks session instead of four; he is shown old against new after.
+
+## Inputs to use, not re-derive
+- Handoffs and edit scripts of LIMBCLAMP-ONE, RETAINER-FLAT, BODY-PINS and FEWER-SCREWS; `run2/specs/RISER-FRONT-HOLE.md` and `docs/handoffs/RISER-FLAT.md` (the riser's front-most screw hole; this task replaces RISER-FRONT-HOLE). Only what its study and its audit passed goes in. A "no" or an open solve stays out.
+
+## Lock lines
+`run2/lock/6_solidworks.md`: "Don't wait for me for CAD", backup, copies first, correct the original sketch or feature, named dimensions, saves, crash list.
+
+## Files
+- Change in his CAD: only the parts those studies name and the assemblies that hold them; `docs/cad/BOW-EDITS-CAD/`, change records with their lines in `classification.json`, the shopping list and hardware lines
+- Must not change: every other file (hashes before and after), `NutV2`, cam tracks
+
+## Steps
+1. Before SolidWorks: read all inputs, find where they touch the same part (riser: post flat, front hole, one or two holder screws), settle the order, write what a study left out as a script. Prices of new stock parts go to the coordinator: nothing is bought.
+2. In SolidWorks: each change back-read, tried on a copy, then the real file, rebuild, read back, saved, noted, next. A change that fails stays out and doesn't hold up the others.
+3. Front holder: either one screw in the middle (FEWER-SCREWS' yes) or both holes deep enough, never both.
+4. One check of the whole bow at the end: 0 errors, clashes at rest, full draw and folded, every screw reachable, limbs and cams free.
+5. After the last save and check tell COORDINATOR "SolidWorks free", then pictures, records and handoff.
+
+## Done when
+Every change that passed is in the CAD, saved one by one, 0 rebuild errors, one picture old against new per change, no codes.
+
+## Size and budget
+- Size: 5 agent-hours. Test budget: 10 min. Memory class: medium. needs_sw: edit. Audit tier hint: full
+
+## Out of scope; stop and park if
+Two changes can't both go in, or one makes a part clearly harder to machine.

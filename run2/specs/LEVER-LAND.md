@@ -17,7 +17,7 @@ After cocking, the lever's normal kick (1.0 to 1.7 J, simulated) lands it on the
 4. Old against new, one picture, no codes. Edit script for the pick.
 
 ## Done when
-The plates' margin at the landing is known at two densities or below u 0.6, and if it is short a shape that brings it to 0.85 or less is ready to show Gabriel.
+The plates' margin at the landing is known at two densities or below u 0.6, and if it is short a shape that brings it to 0.85 or less is ready with its script: SMALL-EDITS-CAD draws it.
 
 ## Size and budget
 - Size: 4 agent-hours. Test budget: 10 min. Memory class: medium. needs_sw: none. Audit tier hint: full
