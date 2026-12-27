@@ -43,3 +43,13 @@ Gabriel, 12-27: "For every agent on the handle mechanism, have a Fable 5.2 agent
 
 ## Out of scope; stop and park if
 The outside look he chose would have to change: describe it with one picture in the handoff, plan without it.
+
+## Bench walk, 12-27 19:15 (`C:/PX2work/scratch/ahead/ASSEMBLY-WALK/AHEAD.md`, `pins_old_new.png`; check each yourself)
+- **The long links have almost no stop on their pins:** about 0.15 of the 0.5 mm notch wall is left beside the dowel's chamfer. Pins 8 x 30 instead of 8 x 28 with the same notches give 0.42. Stock dowels with an M5 pulling thread, held by screws and no compound on B, so the handle can be opened; a second M3 where the hole is 7 mm deep or more.
+- **Pin A** may go into two blind bores of the grip halves (the BONES tasks judge it): then the short link needs no screw there.
+- **Pin A0's screw:** keep it shut in, tightened from behind through the bow piece's rear slot before that goes on; agree with HANDLE-EASY-MILL.
+- One stated fold angle per set screw at which a 1.5 mm key gets in, checked on the solids (`keys.py` there shows how).
+- Short link's flat fitted dry with the set screws tight. "Warm the link" goes out: walnut and epoxy are 15 mm away; press instead.
+- Order riser, M6, cross M4, and how the bow piece's place is found again after taking it off (ledge, scribe line or one dowel).
+- The lever gets a slot instead of the crank pin's bore; its button bottoms on the pivot's end.
+- The cutter table for his own cutters: `C:/PX2work/scratch/ahead/MY-CUTTERS/AHEAD.md`.

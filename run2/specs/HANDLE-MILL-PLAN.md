@@ -51,3 +51,6 @@ The look he chose would have to change to save a lot of time: park with one pict
 - BONES-1's slot corner clears "the key as drawn" by 0.05 mm and the key has changed: check with the final key. BONES-1 and -2 give different numbers for the same four features: one set.
 - The folded stop is fitted in one place only: the short link's flat (easy to stone, easy to replace); the bow piece's seat is cut to size with the pin holes.
 - The body's threads and groove also carry the riser halves' twist in a dry fire: keep RISER-FLAT's result in view.
+
+## It must come apart again (12-27, `C:/PX2work/scratch/ahead/ASSEMBLY-WALK/AHEAD.md`)
+The final designs together pass its walk: built, opened, a spring changed, closed again, on the real solids, with standard keys. The left grip half comes off sideways without unstringing the bow; every pin is held by shape, not by glue; both locks keep 1 mm or more of key travel in reserve. PLAN.md for Gabriel says in a few lines how he opens it.
