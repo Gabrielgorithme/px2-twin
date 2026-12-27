@@ -12,7 +12,7 @@ from matplotlib.patches import Circle, Rectangle
 
 from docs.retainer_flat.post import corners
 
-DB = float(sys.argv[1]) if len(sys.argv) > 1 else 2.0
+DB = float(sys.argv[1]) if len(sys.argv) > 1 else 3.0
 AL, POST, RED, EDGE = "#dfe5ea", "#a9b8c5", "#c0392b", "#222222"
 
 
@@ -38,9 +38,9 @@ def top(ax, new):
     ax.fill(*post_outline(DB if new else 0).T, fc=POST, ec=EDGE, lw=1.4)
     ax.add_patch(Circle((0, 0), 2.55, fc="white", ec=EDGE))
     if new:
-        for s in (-7, 7):
-            ax.add_patch(Circle((s, -5.7), 1.5, fc=RED, ec=EDGE, zorder=6))
-        ax.annotate("two steel pins", xy=(-7.4, -6.6), xytext=(-15.5, -15.0), fontsize=13, color=RED, arrowprops=dict(arrowstyle="->", color=RED))
+        for s in (-7.5, 7.5):
+            ax.add_patch(Circle((s, 1.2), 2.5, fc=RED, ec=EDGE, zorder=6, alpha=.85))
+        ax.annotate("two steel pins,\nhidden under the post", xy=(-7.9, -1.0), xytext=(-16.8, -16.2), fontsize=13, color=RED, arrowprops=dict(arrowstyle="->", color=RED))
         ax.annotate(f"back {DB:g} mm thicker", xy=(0.8, -4.85 - DB + 0.4), xytext=(1.5, -15.0), fontsize=13, arrowprops=dict(arrowstyle="->"))
         ax.annotate("flat edge", xy=(-5.5, 9.5), xytext=(-15, 12.4), fontsize=13, arrowprops=dict(arrowstyle="->"))
     else:
@@ -48,7 +48,7 @@ def top(ax, new):
             ax.add_patch(Circle(q, 3.5, fc=AL, ec=EDGE, lw=1, zorder=6))
             ax.add_patch(Circle(q, 2.75, fc="#5b6670", ec=EDGE, zorder=7))
         ax.annotate("three small screws,\npost notched for them", xy=(-1.8, -9.6), xytext=(-15.5, -16.2), fontsize=13, arrowprops=dict(arrowstyle="->"))
-    ax.annotate("", xy=(7.3, 5.0), xytext=(7.3, 13), arrowprops=dict(arrowstyle="-|>", color="#1f5fa8", lw=3), zorder=9)
+    ax.annotate("", xy=(7.3, 4.7), xytext=(7.3, 13), arrowprops=dict(arrowstyle="-|>", color="#1f5fa8", lw=3), zorder=9)
     ax.text(8.2, 11.8, "limb pushes", fontsize=13, color="#1f5fa8")
     ax.set_xlim(-17, 17)
     ax.set_ylim(-17, 14.5)
@@ -68,7 +68,8 @@ def side(ax, new):
         ax.fill([p[0] for p in P], [s * p[1] for p in P], fc=POST, ec=EDGE, lw=1.2)
     ax.add_patch(Rectangle((-2.5, -24), 5, 48, fc="#5b6670", ec=EDGE, lw=.8))
     if new:
-        ax.add_patch(Rectangle((-7.2, -6), 3, 12, fc=RED, **k))
+        ax.add_patch(Rectangle((-1.3, -6), 5, 12, fc=RED, ls="--", **k))
+        ax.text(7.2, 13, "pin sits beside\nthe main screw", fontsize=13, color=RED)
     else:
         ax.add_patch(Rectangle((-10, -9.5), 3, 19, fc="#5b6670", **k))
         ax.annotate("step", xy=(4.6, 1.9), xytext=(9, -11), fontsize=13, arrowprops=dict(arrowstyle="->"))
@@ -85,6 +86,6 @@ for i, new in enumerate((False, True)):
 for a in ax.ravel():
     a.set_aspect("equal")
     a.axis("off")
-fig.suptitle("Limb posts: two pins instead of three screws, nothing under the foot", fontsize=16)
+fig.suptitle("Limb posts: two pins instead of three screws, and a thicker back", fontsize=16)
 fig.tight_layout()
 fig.savefig(Path(__file__).with_name("old_new.png"))

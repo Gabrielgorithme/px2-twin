@@ -57,9 +57,11 @@ def outline(occ, z, db, rb):
     return occ.addPlaneSurface([occ.addCurveLoop(r + m + l + [arc(P["a", -1], n10, P["a", 1])])])
 
 
-def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, cham=0.0, px=7.0, py=-5.7, pr=1.5, dep=None):
+def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, cham=0.0, px=7.0, py=-5.7, pr=1.5, dep=None, swap=False, slack=0.0):
     """db: the back's round moved this far away from the limb. cham: 45 degree break on the flange's pin holes, at the web.
-    px, py, pr: the pins' places (s +-px, n py) and radius; dep: depth of the flange's holes from below (None: right through)."""
+    px, py, pr: the pins' places (s +-px, n py) and radius; dep: depth of the flange's holes from below (None: right through).
+    slack: the post's holes this much bigger than the pins (radius), pushed up against them on the side that loads them.
+    swap: the pins glued in the post and loose in the riser, to read the riser's hole in contact."""
     occ = gmsh.model.occ
     pins_at, r_hole = [(px, py), (-px, py)], pr - TIGHT
 
@@ -80,9 +82,10 @@ def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, cham=
         fus = occ.fillet([v[1] for v in fus], root, [rf])
         post, _ = occ.intersect(fus, [cyl(0, 0, TOP - 1, END, 12.35)])
         post, _ = occ.fuse(post, [cyl(0, 0, WEB, TOP, 12.35)])
-        cut = [cyl(0, 0, 0, END + 1, 2.55), cyl(0, 0, SEAT, END + 1, 4.425)] + [cyl(x, y, 0, WEB + dep if dep else 20, r_hole) for x, y in pins_at]
+        rs = r_hole + slack
+        cut = [cyl(0, 0, 0, END + 1, 2.55), cyl(0, 0, SEAT, END + 1, 4.425)] + [cyl(x, y - slack, 0, WEB + dep if dep else 20, rs) for x, y in pins_at]
         if cham:
-            cut += [(3, occ.addCone(x, y, WEB - 0.1, 0, 0, cham + 0.1, r_hole + cham + 0.1, r_hole)) for x, y in pins_at]
+            cut += [(3, occ.addCone(x, y - slack, WEB - 0.1, 0, 0, cham + 0.1, rs + cham + 0.1, rs)) for x, y in pins_at]
         if flat:                            # his flange cut flat towards the limb, its two corners R3
             slab = occ.addBox(-14, -14, WEB, 28, 14 + FLAT, END - WEB + 1)
             occ.synchronize()
@@ -93,8 +96,16 @@ def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, cham=
     web, _ = occ.cut(web, [cyl(0, 0, -1, 4, 5.0 if kind == "today" else dhole / 2)] + ([cyl(x, y, -1, 4, 1.55) for x, y in M3] if kind == "today" else []))
     if kind != "today":
         pins = [cyl(x, y, 0, PIN_END, pr) for x, y in pins_at]
-        web, _ = occ.cut(web, pins, removeTool=False)
-        occ.fragment(web, pins)              # glued in the web: one mesh across the joint
+        if swap:
+            hole = [cyl(x, y, -1, WEB, r_hole) for x, y in pins_at] + [(3, occ.addCone(x, y, WEB + 0.1, 0, 0, -cham - 0.1, r_hole + cham + 0.1, r_hole)) for x, y in pins_at if cham]
+            occ.cut(web, hole)
+            occ.synchronize()
+            post = [v for v in gmsh.model.getEntities(3) if gmsh.model.getBoundingBox(*v)[5] > 20]
+            post, _ = occ.cut(post, pins, removeTool=False)
+            occ.fragment(post, pins)
+        else:
+            web, _ = occ.cut(web, pins, removeTool=False)
+            occ.fragment(web, pins)              # glued in the web: one mesh across the joint
     occ.synchronize()
 
 
@@ -125,7 +136,12 @@ def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, plastic=Fals
     else:
         for i, (x, y) in enumerate(pins):
             b = [[x - pr - 0.5, y - pr - 0.5, WEB - 0.01], [x + pr + 0.5, y + pr + 0.5, PIN_END + 0.02]]
-            con.append(fe.contact({"cyl": [[x, y, 0], [0, 0, 1], pr - TIGHT], "tol": 0.003, "body": 0, "box": b}, {"cyl": [[x, y, 0], [0, 0, 1], pr], "tol": 0.003, "body": 2 + i, "box": b}, 0.0, K))
+            if geo.get("swap"):
+                b = [[x - pr - 0.5, y - pr - 0.5, -0.1], [x + pr + 0.5, y + pr + 0.5, WEB + 0.01]]
+                con.append(fe.contact({"cyl": [[x, y, 0], [0, 0, 1], pr - TIGHT], "tol": 0.003, "body": 1, "box": b}, {"cyl": [[x, y, 0], [0, 0, 1], pr], "tol": 0.003, "body": 2 + i, "box": b}, 0.0, K))
+                continue
+            sl = geo.get("slack", 0.0)
+            con.append(fe.contact({"cyl": [[x, y - sl, 0], [0, 0, 1], pr - TIGHT + sl], "tol": 0.003, "body": 0, "box": b}, {"cyl": [[x, y, 0], [0, 0, 1], pr], "tol": 0.003, "body": 2 + i, "box": b}, 0.0, K))
     soft = {**AL6061, "name": "6061-T6 ep", "plastic": [[276.0, 0.0], [310.0, 0.08]]} if plastic else AL6061      # curve assumed
     mats = [soft, AL7075] + ([] if kind == "today" else [STEEL, STEEL])
     return dict(name=name or f"retflat_{kind}", geometry={"py": "docs.retainer_flat.post:build", "args": {"kind": kind, **geo}, "cache_tag": "g1"}, material=mats,

@@ -73,7 +73,7 @@ def one(spec):
             if k in ("mouth", "plastic", "h"):
                 opt[k] = v == "1" if k == "plastic" else float(v)
             else:
-                geo[k] = v == "1" if k == "flat" else float(v)
+                geo[k] = v == "1" if k in ("flat", "swap") else float(v)
     pins = [(geo.get("px", 7.0), geo.get("py", -5.7)), (-geo.get("px", 7.0), geo.get("py", -5.7))]
     c = post.case(kind, F, sc, clamp, root=root, **opt, **geo)
     r = fe.solve(c, quiet=True, timeout_s=2400)
