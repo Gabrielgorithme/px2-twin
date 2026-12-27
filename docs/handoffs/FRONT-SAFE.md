@@ -55,3 +55,4 @@ None for this task. For SMALL-EDITS-CAD (1 to 4, 6) and the coordinator (5):
 4. Then lower the M3x8 count by 4 in the order lists and read the stud's clearance at rest.
 5. Cap screws: to bring the dry fire under 0.85 with bending, look at M4 in place of M3, or a contact face that keeps the cap from leaning. Neither was worked out here.
 6. Before printing four: print one stud, on its side, and try the snap. Its fit and strength are only estimated.
+7. Merge: `docs/procurement/shopping_list.csv` conflicts with main (seen 12-27 23:33), only because row F04 (changed here) touches row F05 (changed on main). Keep F04 from this branch and every other row from main.
