@@ -4,9 +4,9 @@ The files keep their names (3x33 Dowel, 5x33 Dowel): the twin and the lists find
 EDITS = ["Fasteners/3mm/3x33 Dowel.SLDPRT", "Fasteners/5mm/5x33 Dowel.SLDPRT", "Assemblies/A. Slider.SLDASM"]
 NEEDS = ["Components/*.SLDPRT", "Fasteners/**/*.SLDPRT"]
 # his Sketch1: D1 head radius, D3 head height, D7 head to clip, D5 clip radius, D6 clip thickness, D2 tail past the clip            old, new, name
-CLIP_IN = "groove 14.6 from the middle: 0.1 play on the 29.0 stack of the pads"
-PINS = {EDITS[0]: {"D1": (2.5, 3.0, "Head_R"), "D3": (1.0, 3.0, "Head_H"), "D7": (33.0, 29.1, "Head_To_Clip"), "D5": (3.0, 3.15, "Clip_R"), "D6": (0.5, 0.6, "Clip_T"), "D2": (2.5, 1.5, "Tail")},
-        EDITS[1]: {"D1": (4.0, 5.0, "Head_R"), "D3": (1.0, 3.0, "Head_H"), "D7": (33.0, 29.1, "Head_To_Clip"), "D5": (4.5, 4.65, "Clip_R"), "D6": (0.7, 0.7, "Clip_T"), "D2": (2.5, 1.5, "Tail")}}
+CLIP_IN = "0.2 play on the 29.0 stack of the pads"
+PINS = {EDITS[0]: {"D1": (2.5, 3.0, "Head_R"), "D3": (1.0, 3.0, "Head_H"), "D7": (33.0, 29.2, "Head_To_Clip"), "D5": (3.0, 3.15, "Clip_R"), "D6": (0.5, 0.6, "Clip_T"), "D2": (2.5, 1.5, "Tail")},
+        EDITS[1]: {"D1": (4.0, 5.0, "Head_R"), "D3": (1.0, 3.0, "Head_H"), "D7": (33.0, 29.2, "Head_To_Clip"), "D5": (4.5, 4.65, "Clip_R"), "D6": (0.7, 0.7, "Clip_T"), "D2": (2.5, 1.5, "Tail")}}
 SHANK = {EDITS[0]: 1.5, EDITS[1]: 2.5}
 SPACERS = ["M3 4mm Thick Spacer-1", "M5 4mm Thick Spacer-2"]
 

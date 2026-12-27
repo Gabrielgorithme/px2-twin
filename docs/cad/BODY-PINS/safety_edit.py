@@ -39,7 +39,7 @@ def edit(root):
     r = extrude_named(d, s, "TurnSlots", cut=True, through=True)
     assert r["bodies"] == 1 and not r["errors"], r
     v1 = mass(d)["volume_mm3"]
-    full = 2 * DEEP * (WIDE * math.sqrt(4 - (WIDE / 2) ** 2) + 4 * math.asin(WIDE / 4))      # both slots without the end chamfers: 2 x 0.8 x the strip of a 4 mm circle
+    full = 2 * DEEP * (WIDE * math.sqrt(4 - (WIDE / 2) ** 2) + 8 * math.asin(WIDE / 4))      # both slots without the end chamfers: 2 x 0.8 x the strip of a 4 mm circle
     assert 0.85 * full < v0 - v1 < full, (v0, v1, full)
     assert not whats_wrong(d), whats_wrong(d)
     print(sketch_quality_table(sketch_quality(d, sketches=["Sketch_TurnSlots"])))

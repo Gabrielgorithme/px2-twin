@@ -61,8 +61,13 @@ def edit(root):
     activate(a)
     top = {c.Name2: c for c in components(a, top_only=True)}
     was = places(a)
-    bore = lambda s: s.IsCylinder() and abs(s.CylinderParams[6] * 1e3 - 1.525) < 0.001
     hinge = in_asm(top[RIGHT], (-111.5, 0, 0))
+
+    def bore(s):                                                                              # the hinge's own hole: by size and by place
+        if not s.IsCylinder() or abs(s.CylinderParams[6] * 1e3 - 1.525) > 0.001:
+            return False
+        p = in_asm(top[RIGHT], [v * 1e3 for v in s.CylinderParams[:3]])
+        return math.dist((p[0], p[2]), (hinge[0], hinge[2])) < 0.1
     bad = {m["name"] for m in mates(a) if (m["error"] or {}).get("code", 0)}
     print("in error on opening:", bad)
     assert bad <= {"Concentric10", "Coincident17"}, bad                                       # the old pivot's own two mates, whose faces changed
@@ -82,6 +87,8 @@ def edit(root):
             break
         unmate(a, "LeverPivot_Middle")
     assert max(abs(y[0] + END_Y), abs(y[1] - END_Y)) < 1e-3, ("the pin is not in the middle", y)
+    at = in_asm(c, (0, 0, -1.0))
+    assert math.dist((at[0], at[2]), (hinge[0], hinge[2])) < 0.01, ("the pin is not on the hinge", at, hinge)
     a.ForceRebuild3(False)
     assert not whats_wrong(a), whats_wrong(a)
     now = places(a)

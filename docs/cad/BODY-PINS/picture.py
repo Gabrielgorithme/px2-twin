@@ -56,7 +56,7 @@ def carriage():
             box(a, -17.0, 14.5, -2.5, 2.5, PIN, both=False)
             box(a, 14.5, 17.5, -5, 5, NEW, both=False)
             for z0, z1 in ((2.0, 4.65), (-4.65, -2.0)):
-                a.add_patch(Rectangle((-15.3, z0), .7, z1 - z0, fc=NEW, ec=EDGE, zorder=5))
+                a.add_patch(Rectangle((-15.4, z0), .7, z1 - z0, fc=NEW, ec=EDGE, zorder=5))
             tell(a, "stock pin with a head", (17.6, 4.2), (21, 8.5), NEW)
             tell(a, "clip", (-15.4, 4.4), (-20, 8), NEW)
     save()
@@ -153,5 +153,29 @@ def block():
     f.savefig(HERE / "stop_block_out.png", facecolor="white")
 
 
+def hub():
+    from block_out import cut
+    from geo import parts
+    from shapely.geometry import Point
+    g = cut(parts(handle=False)["PlateArm#1"], 15.0)
+    f, ax = plt.subplots(1, 2, figsize=(12, 6.4), dpi=100)
+    f.suptitle("A bigger lever hub keeps the trigger's stop bolt in", fontsize=23, fontweight="bold", x=.03, ha="left")
+    for i, a in enumerate(ax):
+        h = g.union(Point(-229.887, 6).buffer(5.7, 64)) if i else g
+        a.add_patch(plt.Circle((-223.08, 6.42), 2, fc=NEW, ec=EDGE, zorder=2))
+        for q in getattr(h, "geoms", [h]):
+            a.add_patch(Poly(list(q.exterior.coords), fc="#9fb4cf", ec=EDGE, lw=1.5, alpha=.85, zorder=3))
+        a.add_patch(plt.Circle((-229.887, 6), 1.5, fc=PIN, ec=EDGE, zorder=4))
+        a.set_aspect("equal")
+        a.set_xlim(-238, -214)
+        a.set_ylim(-5, 17)
+        a.axis("off")
+        a.text(.02, .97, ("Before", "After")[i], transform=a.transAxes, fontsize=19, fontweight="bold", va="top")
+        a.annotate("covers 0.85 mm" if i else "covers 0.15 mm", (-224.7, 7.0), (-222, 14), color=NEW, fontsize=16, ha="center", arrowprops=dict(arrowstyle="-|>", color=NEW, lw=2), zorder=9)
+        a.text(-217.5, 7.2, "stop bolt", color=NEW, fontsize=14, ha="center", va="center")
+    f.subplots_adjust(left=.02, right=.98, top=.9, bottom=.02)
+    f.savefig(HERE / "hub_cover.png", facecolor="white")
+
+
 if __name__ == "__main__":
-    carriage(), pivot(), safety(), staked(), block()
+    carriage(), pivot(), safety(), staked(), block(), hub()

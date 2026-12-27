@@ -4,50 +4,98 @@
   {
    "arm": "PlateArm#1",
    "lever_open_deg": 0,
-   "least_room_mm": 1.79,
-   "nearest": "new handle: body left at 0 mm out"
+   "least_room_mm": 0.42,
+   "nearest": "SliderBody_MidPlateV2#1",
+   "at_mm_out": 3.0,
+   "at": [
+    -4.5,
+    7.5,
+    -4.2
+   ]
+  },
+  {
+   "arm": "PlateArm#1",
+   "lever_open_deg": 20,
+   "least_room_mm": 0.6,
+   "nearest": "SliderBody_OutPlateV2#1",
+   "at_mm_out": 0.5,
+   "at": [
+    -225.8,
+    13.1,
+    5.8
+   ]
   },
   {
    "arm": "PlateArm#1",
    "lever_open_deg": 45,
-   "least_room_mm": 1.79,
-   "nearest": "new handle: body left at 0 mm out"
+   "least_room_mm": 0.6,
+   "nearest": "SliderBody_OutPlateV2#1",
+   "at_mm_out": 0.5,
+   "at": [
+    -228.1,
+    13.1,
+    5.7
+   ]
   },
   {
    "arm": "PlateArm#1",
    "lever_open_deg": 90,
    "least_room_mm": 0.01,
-   "nearest": "new handle: body left at 3.75 mm out"
-  },
-  {
-   "arm": "PlateArm#1",
-   "lever_open_deg": 130,
-   "least_room_mm": 0.01,
-   "nearest": "new handle: body left at 4.75 mm out"
+   "nearest": "new handle: body left",
+   "at_mm_out": 3.5,
+   "at": [
+    -244.1,
+    19.2,
+    3.5
+   ]
   },
   {
    "arm": "PlateArm_ M#1",
    "lever_open_deg": 0,
-   "least_room_mm": 1.77,
-   "nearest": "new handle: body right at 0 mm out"
+   "least_room_mm": 0.42,
+   "nearest": "MirrorSliderBody_MidPlateV2#1",
+   "at_mm_out": 2.5,
+   "at": [
+    -4.5,
+    -7.3,
+    -4.2
+   ]
+  },
+  {
+   "arm": "PlateArm_ M#1",
+   "lever_open_deg": 20,
+   "least_room_mm": 0.6,
+   "nearest": "MirrorSliderBody_OutPlateV2#1",
+   "at_mm_out": 0.5,
+   "at": [
+    -225.8,
+    -13.1,
+    5.8
+   ]
   },
   {
    "arm": "PlateArm_ M#1",
    "lever_open_deg": 45,
-   "least_room_mm": 1.78,
-   "nearest": "new handle: body right at 0 mm out"
+   "least_room_mm": 0.6,
+   "nearest": "MirrorSliderBody_OutPlateV2#1",
+   "at_mm_out": 0.5,
+   "at": [
+    -228.1,
+    -13.1,
+    5.7
+   ]
   },
   {
    "arm": "PlateArm_ M#1",
    "lever_open_deg": 90,
    "least_room_mm": 0.01,
-   "nearest": "new handle: cheek right at 5.5 mm out"
-  },
-  {
-   "arm": "PlateArm_ M#1",
-   "lever_open_deg": 130,
-   "least_room_mm": 0.01,
-   "nearest": "new handle: cheek right at 3.75 mm out"
+   "nearest": "new handle: cheek right",
+   "at_mm_out": 5.5,
+   "at": [
+    -250.3,
+    -20.1,
+    -11.6
+   ]
   }
  ]
 }

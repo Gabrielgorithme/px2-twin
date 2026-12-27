@@ -18,8 +18,8 @@ for n, d, g, t, od in (("front clip", 3.0, 2.3, .6, 6.3), ("rear clip", 5.0, 4.0
 T = 100.0                                                             # N mm, a firm twist on a small driver; M2.5 into threadlocker breaks away at about this
 face = T / 3.25 / (0.75 * 0.8)                                        # two flanks at r 1.625 mean, each 0.75 wide (wall outside the M2.5 thread) and 0.8 deep
 out["safety slot"] = {"torque_Nmm": T, "flank_pressure_MPa": round(face), "u against 384 (E235+C yield)": round(face / 384, 2), "left of S0 between slot and chamfer mm": round(2.40 - .8 - .5, 2)}
-# staked edge: three lips, 1.0 wide, 0.3 thick
-lip = 3 * 1.0 * .3 * 460 / math.sqrt(3)
-out["staked end"] = {"push_out_N_per_side": round(lip), "asked on a scrap piece N": 100, "u at 100 N": round(100 / lip, 2)}
+# staked edge: three small lips, 0.8 wide, 0.15 thick (a rough guess: the scrap test decides)
+lip = 3 * .8 * .15 * 460 / math.sqrt(3)
+out["staked end"] = {"push_out_N_per_side": round(lip), "asked on a scrap piece N": 50, "u at 50 N": round(50 / lip, 2)}
 dump("hand.json", out)
 print(out)

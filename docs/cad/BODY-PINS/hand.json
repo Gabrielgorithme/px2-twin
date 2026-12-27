@@ -31,8 +31,8 @@
   "left of S0 between slot and chamfer mm": 1.1
  },
  "staked end": {
-  "push_out_N_per_side": 239,
-  "asked on a scrap piece N": 100,
-  "u at 100 N": 0.42
+  "push_out_N_per_side": 96,
+  "asked on a scrap piece N": 50,
+  "u at 50 N": 0.52
  }
 }

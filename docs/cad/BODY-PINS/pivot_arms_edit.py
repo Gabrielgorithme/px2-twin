@@ -1,94 +1,96 @@
-"""BODY-PINS 2 of 5, cocking arms: the hinge hole stops 1.0 short of the outer face, so the pivot pin can't leave. Left arm drawn, right arm (PlateArm_ M) derived.
-Run after LEVER-RING's arms_edit.py. The circle he drew for the hole becomes construction (it still places everything); one bore from the inside replaces it,
-flat at the bottom (his 2.5 end mill, same set-up as LEVER-RING's crank bore). Part frame: part z = 6.5 - |y|, hinge at (-111.5, 0), hub from z -6.1 to -10.4.
-NOT RUN YET: copy first. Riskiest step: which sketches repeat the hinge circle; they are found by place and printed."""
+"""BODY-PINS 2 of 5, cocking arms: (a) the hinge hole stops 1.0 short of the outer face, so the pivot pin can't leave; (b) the hub grows from R5.0 to R5.7, so that it stands
+0.85 over the end of the trigger's stop bolt at every lever angle (0.15 today). Left arm drawn, right arm (PlateArm_ M) derived. Run after LEVER-RING's arms_edit.py.
+(a) is one number: his hole feature on Sketch6 (3.05, 12.4 deep from part z 2.0) becomes 11.4 deep, flat bottom (his 2.5 end mill, same set-up as LEVER-RING's crank bore).
+(b) is one number too, in Sketch1; the scan of 23 December gives the values, not which is the hub: the candidates are tried and the hub's face is measured.
+Look at the result: if the arm's two straight edges follow the bigger round (they are tangent to it) all is well, run the swing check once; if they stay, the round leaves
+two shallow inside corners, which get R2. NOT RUN YET: copy first. If the hole feature refuses a blind depth, or leaves a drill tip, the script stops: close without saving."""
 import math
 
 EDITS = ["Components/PlateArm.SLDPRT", "Components/PlateArm_ M.SLDPRT"]
 NEEDS = ["Components/ArmSpacer.SLDPRT"]
-C_X, R, INNER, OUTER, FLOOR = -111.5, 1.525, -6.1, -10.4, 1.0
+C_X, R, INNER, OUTER, FLOOR, HUB = -111.5, 1.525, -6.1, -10.4, 1.0, (5.0, 5.7)
+DEPTH = "Thru Hole Depth@Sketch6"
+
+
+def on_hinge(d, r):
+    return [i for _, i in find_faces(d, type="cylinder", radius_mm=r) if abs(abs(i["axis"][2]) - 1) < 1e-6
+            and math.dist((i["origin"][0] * 1e3, i["origin"][1] * 1e3), (C_X, 0)) < 0.01]
 
 
 def bore(d):
-    return round(sum(i["area_mm2"] for _, i in find_faces(d, type="cylinder", radius_mm=R) if i["concave"] and abs(abs(i["axis"][2]) - 1) < 1e-6
-                     and math.dist((i["origin"][0] * 1e3, i["origin"][1] * 1e3), (C_X, 0)) < 0.01), 2)
+    return round(sum(i["area_mm2"] for i in on_hinge(d, R) if i["concave"]), 2)
 
 
-def on_axis(sk):
-    t = cast(cast(sk.ModelToSketchTransform, "IMathTransform").Inverse(), "IMathTransform").ArrayData
-    out = []
-    for s in sk.GetSketchSegments() or ():
-        s = cast(s, "ISketchSegment")
-        if s.GetType() == 1 and not s.ConstructionGeometry:
-            a = cast(s, "ISketchArc")
-            p = cast(a.GetCenterPoint2(), "ISketchPoint")
-            at = [1e3 * (p.X * t[i] + p.Y * t[3 + i] + t[9 + i]) for i in range(2)]
-            if a.IsCircle() and abs(a.GetRadius() * 1e3 - R) < 0.005 and math.dist(at, (C_X, 0)) < 0.01:
-                out.append(s)
+def blind(d):
+    """12.4 to 11.4: by the profile's own dimension, else by the hole feature's end condition"""
+    try:
+        set_dim(d, DEPTH, value_mm=12.4 - FLOOR)
+    except Exception as e:
+        print("the depth is driven:", e)
+    if abs(bore(d) - 2 * math.pi * R * (INNER - OUTER - FLOOR)) < 0.05:
+        return "dimension"
+    hole = [f for f in features(d) if f.GetTypeName2() == "HoleWzd" and "Sketch6" in [cast(s, "IFeature").Name for s in (f.GetParents() or ())] + subs(f)]
+    assert len(hole) == 1, ("Sketch6's hole feature", [f.Name for f in hole])
+    x = cast(hole[0].GetDefinition(), "IWizardHoleFeatureData2")
+    assert x.AccessSelections(d, None)
+    x.EndCondition = 0                                                   # blind
+    x.ThruHoleDepth = (12.4 - FLOOR) / 1e3
+    assert hole[0].ModifyDefinition(x, d, None), "the hole feature refuses a blind depth"
+    return "end condition"
+
+
+def subs(f):
+    out, s = [], f.GetFirstSubFeature()
+    while s is not None:
+        s = cast(s, "IFeature")
+        out.append(s.Name)
+        s = s.GetNextSubFeature()
     return out
 
 
-def circles(d):
-    out = []
-    for f in features(d, sub=True):
-        if f.GetTypeName2() == "ProfileFeature" and f.Name not in out and on_axis(cast(f.GetSpecificFeature2(), "ISketch")):
-            out.append(f.Name)
-    return out
-
-
-def to_construction(d, sketch):
-    d.ClearSelection2(True)
-    f = feature(d, sketch)
-    was = cast(f.GetSpecificFeature2(), "ISketch").GetConstrainedStatus()
-    assert f.Select2(False, 0)
-    d.EditSketch()
-    sm = cast(d.SketchManager, "ISketchManager")
-    sk = cast(sm.ActiveSketch, "ISketch")
-    for s in on_axis(sk):
-        s.ConstructionGeometry = True
-    now = sk.GetConstrainedStatus()
-    d.ClearSelection2(True)
-    sm.InsertSketch(True)
-    assert now == was, (sketch, was, now)
+def grow(d):
+    for n, k in (("D7", 1), ("D5", 2), ("D13", 2)):
+        full = n + "@Sketch1"
+        old = dim(d, full)["value_mm"]
+        if abs(old - HUB[0] * k) > 1e-4:
+            continue
+        try:
+            set_dim(d, full, value_mm=HUB[1] * k)
+        except RuntimeError as e:
+            print(full, "is not it:", e)
+            continue
+        if on_hinge(d, HUB[1]) and not on_hinge(d, HUB[0]):
+            return full
+        set_dim(d, full, value_mm=old)
+    raise AssertionError("no dimension of Sketch1 moves the hub alone")
 
 
 def edit(root):
     left, right = [open_doc(root + "/" + e) for e in EDITS]
     spacer = open_doc(root + "/" + NEEDS[0])
+    docs = (("left", left), ("right", right), ("bar", spacer))
     through = math.pi * 2 * R * (INNER - OUTER)
-    v0 = {}
-    for k, d in (("left", left), ("right", right), ("bar", spacer)):
+    v = {}
+    for k, d in docs:
         activate(d)
         assert not whats_wrong(d), (k, whats_wrong(d))
-        v0[k] = mass(d)["volume_mm3"]
-        assert k == "bar" or abs(bore(d) - through) < 0.05, (k, "hinge hole", bore(d), through)
+        v[k] = [mass(d)["volume_mm3"]]
+        assert k == "bar" or (abs(bore(d) - through) < 0.05 and on_hinge(d, HUB[0])), (k, "hinge hole or hub", bore(d), through)
     activate(left)
-    where = circles(left)
-    print("hinge circles in:", where)
-    assert where, "the hinge hole is not a plain circle in a sketch"
-    first = where[0]
-    t = cast(cast(feature(left, first).GetSpecificFeature2(), "ISketch").ModelToSketchTransform, "IMathTransform").ArrayData
-    p = [C_X / 1e3, 0.0, 0.0]
-    centre = tuple(1e3 * (sum(p[i] * t[3 * i + k] for i in range(3)) + t[9 + k]) for k in (0, 1))
-    for n in reversed(where):
-        to_construction(left, n)
-    assert not rebuild(left) and bore(left) == 0 and not circles(left), whats_wrong(left)
-    assert abs(mass(left)["volume_mm3"] - v0["left"] - math.pi * R ** 2 * (INNER - OUTER)) < 0.05, "the hole filled more or less than itself"
-
-    face = find_faces(left, type="plane", normal=(0, 0, 1), near=((C_X + 3) / 1e3, 0, INNER / 1e3))[0]
-    assert abs(cast(face[0].GetSurface(), "ISurface").PlaneParams[5] * 1e3 - INNER) < 1e-4, face[1]
-    s = sketch_from_intent(left, "Sketch_HingeBore", face[0], points={"C": (C_X, 0, INNER)}, entities={"Bore": ("circle", "C", 3)},
-                           relations=[("coincident", "C", "P")], dims={"Hinge_D": ("dia", "Bore", 2 * R)}, refs={"P": sketch_ref(left, first, near=centre)})
-    r = extrude_named(left, s, "HingeBore", INNER - OUTER - FLOOR, "Hinge_Depth", cut=True, toward="-z")
-    assert r["bodies"] == 1 and not r["errors"], r
-
-    out = {}
-    for k, d in (("left", left), ("right", right), ("bar", spacer)):
-        activate(d)
-        assert not rebuild(d), (k, whats_wrong(d))
-        out[k] = mass(d)["volume_mm3"]
-        gain = 0 if k == "bar" else math.pi * R ** 2 * FLOOR
-        assert len(body_list(d)) == 1 and abs(out[k] - v0[k] - gain) < 0.05, (k, v0[k], out[k], gain)
-        assert k == "bar" or abs(bore(d) - through * (1 - FLOOR / (INNER - OUTER))) < 0.05, (k, bore(d))
-    print(sketch_quality_table(sketch_quality(left, sketches=["Sketch_HingeBore"])))
-    return {"volume_mm3": out, "hinge_circles": where}
+    assert abs(dim(left, DEPTH)["value_mm"] - 12.4) < 1e-4, dim(left, DEPTH)
+    how = blind(left)
+    for step in ("hole", "hub"):
+        if step == "hub":
+            activate(left)
+            name = grow(left)
+        for k, d in docs:
+            activate(d)
+            assert not rebuild(d), (step, k, whats_wrong(d))
+            v[k].append(mass(d)["volume_mm3"])
+            gain = v[k][-1] - v[k][-2]
+            want = (0, 0) if k == "bar" else (math.pi * R ** 2 * FLOOR,) * 2 if step == "hole" else (15, 250)      # a drill tip would leave 2.2 less: refused
+            assert len(body_list(d)) == 1 and want[0] - 0.05 < gain < want[1] + 0.05, (step, k, gain, want)
+            assert k == "bar" or abs(bore(d) - through * (1 - FLOOR / (INNER - OUTER))) < 0.05, (step, k, bore(d))
+    activate(left)
+    dim_rename(left, name, "Hub_R" if name.startswith("D7") else "Hub_D")
+    return {"volume_mm3": v, "hole closed by": how, "hub's dimension": name}
