@@ -1,10 +1,10 @@
-# RISER-FLAT: front stays drilled, clamp keeps its ridge; the rear shoulder is not solved yet
+# RISER-FLAT: front stays drilled, clamp keeps its ridge, rear holder stays as it is
 
 ## Result (session 1, 2026-12-27)
-Status: continue. CAD untouched.
+Status: done, closed by the coordinator on 2026-12-27. CAD untouched.
 - **Front holder: no.** Not for strength: two drilled M4 are easier than four pockets 2.3 wide and 10 deep, and beside the front-most pocket only 0.7 to 0.8 mm of wall is left.
 - **Clamp and flat top: no.** With one ridge instead of two, a dry fire turns the joint 16 % more (8.2 against 7.1 mrad) and the ridge left carries 5.3 kN instead of 3.1 (hand calculation). All it buys is one flip of the clamp, which stands at u 0.15 today. The thicker clamp that keeps its ridge was not needed.
-- **Rear holder: open.** Today's part is solved again in the new model; **no case with the shoulder settled**, so there is no number for or against it. Whoever says yes also voids HOLDER-CAD, HOLDER-THREAD and HOLDER-PINHOLE. With the front holes staying, the riser goes to the drill press anyway: what is left to gain is two reamed holes, two glued pins and four threads in aluminium.
+- **Rear holder: stays as in the CAD, by decision, not by a result** (see Decisions). Today's part is solved again in the new model; **no case with the shoulder settled**, so there is no number for or against it. Whoever says yes also voids HOLDER-CAD, HOLDER-THREAD and HOLDER-PINHOLE. With the front holes staying, the riser goes to the drill press anyway: what is left to gain is two reamed holes, two glued pins and four threads in aluminium.
 - **RISER-FRONT-HOLE: the fix is needed.** Each front screw carries 203, 399 or 777 N (soft, middle, hardest cushion). With the front-most one not clamping, its neighbour carries 768, 1510 or 2940 N: over the 2690 N of low-end tightening with the hardest cushion.
 Auditor first: `docs/riser_flat/twist.py` (its three stiffnesses are assumed) and `front.py`.
 
@@ -36,8 +36,10 @@ Read-back: RiserLeft, RiserRight and RearLimbHolder files have the hashes HOLDER
 - 2026-12-27 Decided: clamp and top ridge stay; alternatives flat top, thicker clamp; why: the flat top is less stiff and loads the last ridge 1.7 times more, for one flip saved. Rests on a hand calculation: the spec asks for the contact solve before a yes, not before a no.
 - 2026-12-27 Decided: improved shoulder to judge: wall at s -28, floor 1 mm below the joint line, R2 at the root, block 4.8 thick; why: about 53 mm² left instead of 38.
 - 2026-12-27 Decided: hand over without a verdict on the rear; why: a no without a solve would be a guess.
+- 2026-12-27 Decided (coordinator): the rear holder stays as in the CAD; alternative: another session to solve the shoulder; why: the front holes send the riser to the drill press anyway, so little is left to gain, and the shoulder would undo the pinned holder Gabriel settled on 26 December and three finished CAD tasks. **The shoulder was never solved: nothing here says it is weaker.**
 
 ## Next steps
+None for this task. If someone ever reopens the rear shoulder, start here:
 1. Solve the shoulder, dry fire at 2.69 kN: `python -m docs.riser_flat.rear tooth:dry:2.69:q` (M4s stay in the thread; about 35 000 nodes, 400 s expected, so Winder's long lane) against `pin:dry:2.69:q`, which is in `rear.json` (cache `RF_8315e3fba3cc15b6`).
 2. For nuts, `slots` in this half model cuts the bar right through, which is wrong: build the full width with the slot open to one side only. `holes` (plain 4.3 holes) would bound it from above but its mesh failed three times.
 3. What helped the preload settle: one increment, softer sticking, the block just touching. The first load increment (25 %) of `slots` still diverged; `tooth` never got its turn.
