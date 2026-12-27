@@ -1,43 +1,43 @@
 {
  "least area": {
   "box_mm": [
-   154.9,
-   160.0
+   104.5,
+   228.4
   ],
-  "least_gap_mm": 9.9,
+  "least_gap_mm": 5.36,
   "right": {
-   "turn_deg": 125,
+   "turn_deg": 35,
    "shift": [
-    23.895,
-    96.869
+    41.369,
+    204.516
    ]
   },
   "left": {
-   "turn_deg": 265,
+   "turn_deg": 175,
    "shift": [
-    141.212,
-    40.4
+    40.4,
+    13.073
    ]
   }
  },
  "strip": {
   "box_mm": [
-   232.3,
-   108.0
+   224.4,
+   107.5
   ],
-  "least_gap_mm": 10.33,
+  "least_gap_mm": 6.04,
   "right": {
-   "turn_deg": 125,
+   "turn_deg": 95,
    "shift": [
-    23.895,
-    44.869
+    13.075,
+    40.385
    ]
   },
   "left": {
-   "turn_deg": 265,
+   "turn_deg": 235,
    "shift": [
-    219.212,
-    40.4
+    200.538,
+    44.369
    ]
   }
  }

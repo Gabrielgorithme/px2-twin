@@ -1,5 +1,5 @@
-"""HANDLE-MILL-BONES-1: HANDLE-GRIP's own solves again on the bones with the room of the side plates opened to the inside (Rear_X@Sketch_PlateCorner 19 -> 4.0) -> fe.json
-Only the bones' solids change: grip_a's (up.py) with geo.lip_cut taken off, |y| up to 13. Cases, contacts, supports, meshes: grip_a/fe.py, untouched.
+"""HANDLE-MILL-BONES-1: HANDLE-GRIP's own solves again on the bones with the room of the side plates opened to the inside from x 19 back to 4.0 -> fe.json
+Only the bones' solids change: grip_a's (up.py) with geo.lip_cut taken off up to |y| 13, 2 mm more than the plan asks for. Cases, contacts, supports, meshes: grip_a/fe.py, untouched.
 python fe.py make            the two solids -> scratch/mb1/work/solids
 python fe.py CASE ... [--fine] [--mesh]"""
 import json

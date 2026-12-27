@@ -7,7 +7,7 @@ from shapely import affinity
 
 from geo import HERE, bone, outline
 
-GAP, N, WIDE = 10.0, 384, 120.0
+GAP, N, WIDE = 5.5, 384, 120.0
 
 
 def ras(p):

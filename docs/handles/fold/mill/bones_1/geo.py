@@ -12,15 +12,14 @@ from shapely.geometry import Polygon
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 WORK = ROOT / "scratch/mb1"
-G = 0.125                                                          # mm, cell of the height maps
+G = 0.2                                                            # mm, cell of the height maps
 IN, FACE = 4.2, 9.2                                                # |y| of inside face and plate face
 SKIM, PLATE = 0.4, 20.0                                            # taken off the inside of the bought plate
 RAW = IN + PLATE - SKIM                                            # |y| of the plate's other face, never faced as a whole
-SIZE = (250.0, 120.0)                                              # plate
-# place of each bone in the plate: turn (degrees) of its side view seen from the inside, then shift; found by nest.py
-LAY = {"right": (130.0, None), "left": (265.0, None)}
+SIZE = (240.0, 120.0)                                              # plate
 EDGE_A, EDGE_D = 24.8, 2.2                                         # PlateEdge_A (from the vertical 114.8) and PlateEdge_D of bone.py: lower edge of the side plates
-NEW_REAR_X = 4.0                                                   # Rear_X@Sketch_PlateCorner, 19 in the CAD
+NEW_REAR_X = 4.0                                                   # rear end of the room opened to the inside, x of the part; its front end runs into Cut_PlateCorner at 19
+LIP_Y = 11.0                                                       # it stops where Cut_PlatePocket stops, so the lip outside keeps its thickness (the solves took 13: more metal gone)
 
 
 def solid(name):
@@ -39,7 +38,7 @@ def edge_z(x):
 
 
 def lip_cut(rear=NEW_REAR_X, r=1.5):
-    """what Sketch_PlateCorner takes away when its Rear_X goes from 19 to `rear`: down to the side plates' edge, rear corner R1.5, |y| 0 to Corner_Y 13"""
+    """side view of the room opened to the inside: from `rear` to Cut_PlateCorner, down to the side plates' edge, rear corner R1.5"""
     p = Polygon([(rear, edge_z(rear)), (21.0, edge_z(21.0)), (21.0, 32.0), (rear, 32.0)])
     p = p.buffer(-r, 32).buffer(r, 32).union(Polygon([(rear + 4, edge_z(rear + 4)), (21, edge_z(21)), (21, 32), (rear + 4, 32)]))
     return p
@@ -51,7 +50,7 @@ def prism(p, y0, y1):
 
 def bone(side, new=True):
     M = solid("HandleBone" + side.capitalize())
-    return M - prism(lip_cut(), 0.0, 13.0) if new else M
+    return M - prism(lip_cut(), 0.0, LIP_Y) if new else M
 
 
 def heights(M, x0, y0, nx, ny, g=G):
