@@ -230,6 +230,10 @@ def key():
         z, u1 = L.key_mid().exterior, D["key_tip"] + D["key_len"]
         rear = lambda k, m: k[4] - k[1] < 0.01 and abs(abs(m[1]) - h) < 0.01 and z.distance(Point(m[0], m[2])) < 0.02 and u1 - 1.5 < (np.array([m[0], m[2]]) - B) @ L.U and L.rod().buffer(-0.05).contains(Point(m[0], m[2]))
         a = soften(a, rear, D["key_foot_r"], "key, foot of the first bar")
+    if D["bar2_crown"]:                                            # HANDLE-GRIP: the second bar's top slightly domed, one cut over bars and nose: a flat top pressed on its end (409 MPa in the bone)
+        (r, u), (u0, u1, _, t1), y = D["bar2_crown"], D["bar"], D["long_in"]
+        c = L.loc(u, t1 - 0.003 - r)                               # 0.003: under the tops of both plates, whose fitted outlines differ by 0.001
+        a = cut(a, cut(plate(L.rect(u0 - 1, u1 + 1, t1 - 2.0, t1 + 1.0), -y, y), cyl(c, 2 * r, -y - 1, y + 1)))
     return cut(a, plate(L.crank_slot(), -h - 1, h + 1))
 
 
