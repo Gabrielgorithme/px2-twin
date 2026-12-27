@@ -190,6 +190,8 @@ def lock_case(z):
     """the grip coarse, the touching places fine: 0.25 mm there (0.18 with --fine), or the key's round corner is a polygon that touches at one node"""
     c = light(F.grip_case("gripa_lock_folded", DEG["lock"], 0.6 * z ** 0.5), 1.5)
     c["refine"] += [{"at": v3(L.loc(u, t), y), "r": r, "h": 0.25 * z} for u, t, y, r in LOCK_SPOTS] + [{"at": v3(L.loc(15.5, t), 4.3), "r": 0.9, "h": 0.18 * z} for t in (1.5, 0.3)]      # last: the R0.75 at the foot of the key's first bar
+    c["fix"][-1] = fe.fix(fe.point(v3(L.loc(L.UP - D["travel"] / 2, 0.0), 2.0), body=2), "x")      # the springs: one node. option 6 held the key's whole front face, and that face alone stopped the handle from turning about B0
+    c["fix"].append(fe.stabilize(v3(Q.END, 7.0), "x", body=0))     # in balance to a few N, but free to turn: 2 to 3 degrees, which bent the key's rod and moved every peak with the mesh. Stopped at one node of the butt, as in arm_case
     pads = [np.mean(q["box"], 0).tolist() for q in c["fix"][1]["on"]]      # the link's three small flats held sideways: the coarse mesh left no whole face on one
     c["refine"] += [{"at": q, "r": 2.5, "h": 1.5} for q in pads]
     return c
