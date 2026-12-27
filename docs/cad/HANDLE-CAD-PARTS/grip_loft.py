@@ -27,11 +27,11 @@ def half_grip(side=1, rows=GRIP):
         k1, k2 = Rs / (Rs - Rc), Re / (Re - Rc)
         j1, j2 = (X * k1, (b - Rs) + (Y - (b - Rs)) * k1), ((a - Re) + (X - (a - Re)) * k2, Y * k2)       # joints side/corner and corner/end
         P = lambda x, y: (c + x, S * y, -u)
-        pl = top if u == 0 else plane_named(d, "Plane_" + n, top, abs(u), "Grip_" + n, toward="+z" if u < 0 else "-z")["plane"]
+        pl = top if u == 0 else ("Plane_" + n if plane_named(d, "Plane_" + n, top, abs(u), flip=u > 0, offset_name="Grip_" + n) else None)
         go = "cw" if S > 0 else "ccw"
-        r = SK("Sketch_" + n, pl, {"b0": P(-a, 0), "e0": P(Re - a, 0), "k0": P(-j2[0], j2[1]), "q0": P(-X, Y), "s0": P(-j1[0], j1[1]), "cs": P(0, b - Rs), "s1": P(*j1), "q1": P(X, Y), "k1": P(*j2), "e1": P(a - Re, 0), "b1": P(a, 0)},
-               {"Back": ("arc", "e0", "b0", "k0", go), "CornerBack": ("arc", "q0", "k0", "s0", go), "Side": ("arc", "cs", "s0", "s1", go), "CornerFront": ("arc", "q1", "s1", "k1", go), "Front": ("arc", "e1", "k1", "b1", go), "Middle": ("line", "b1", "b0")},
-               [("along_x", "Middle"), ("coincident", "O", "Middle"), ("coincident", "e0", "Middle"), ("coincident", "e1", "Middle"), ("equal", "Back", "Front"), ("equal", "CornerBack", "CornerFront"),
+        r = SK("Sketch_" + n, pl, {"b0": P(-a, 0), "e0": P(Re - a, 0), "k0": P(-j2[0], j2[1]), "q0": P(-X, Y), "s0": P(-j1[0], j1[1]), "cs": P(0, b - Rs), "s1": P(*j1), "q1": P(X, Y), "k1": P(*j2), "e1": P(a - Re, 0), "b1": P(a, 0), "m": P(0, 0)},
+               {"Back": ("arc", "e0", "b0", "k0", go), "CornerBack": ("arc", "q0", "k0", "s0", go), "Side": ("arc", "cs", "s0", "s1", go), "CornerFront": ("arc", "q1", "s1", "k1", go), "Front": ("arc", "e1", "k1", "b1", go), "Middle": ("line", "b1", "b0"), "Mid": ("point", "m")},
+               [("along_x", "Middle"), ("midpoint", "m", "Middle"), ("same_x", "m", "cs"), ("coincident", "O", "Middle"), ("coincident", "e0", "Middle"), ("coincident", "e1", "Middle"), ("equal", "Back", "Front"), ("equal", "CornerBack", "CornerFront"),
                 ("tangent", "Back", "CornerBack"), ("tangent", "CornerBack", "Side"), ("tangent", "Side", "CornerFront"), ("tangent", "CornerFront", "Front")],
                {"Back_X": ("x", "O", "b0", abs(v0)), "Front_X": ("x", "O", "b1", v1), "End_R": ("rad", "Back", Re), "Corner_R": ("rad", "CornerBack", Rc), "Side_R": ("rad", "Side", Rs), "SideCentre_Y": ("y", "O", "cs", round(Rs - b, 3))})
         names.append(r["sketch"])
