@@ -170,7 +170,7 @@ def body(meshes=None, front="screwed", nmodes=140, thick=None, fine=0.35, rear_h
     touch = {}
     for k in ("mid", "out"):
         X = M_[k][0]
-        i = np.flatnonzero((np.abs(X[:, 1]) < 0.02) & (X[:, 0] > -15) & (X[:, 0] < -5.0))
+        i = np.flatnonzero((np.abs(X[:, 1]) < 0.02) & (X[:, 0] > -40) & (X[:, 0] < -5.0))
         i = i[np.argsort(X[i, 0])]
         x = X[i, 0]
         wt = np.gradient(x)
@@ -252,7 +252,7 @@ def hermite(xs, s):
     return r
 
 
-def land(B, energy=1.25, kc=200e3, zeta=0.0, T=2.0e-3, every=2e-6, shares=None, over=OVER, pad=None):
+def land(B, energy=1.25, kc=200e3, zeta=0.0, T=4.0e-3, every=2e-6, shares=None, over=OVER, pad=None):
     """energy (J) in the whole lever at the touch. kc: stiffness of the lever's edge itself, N/mm for one side over 1.4 mm of length."""
     lv = lever()
     xs = lv["x"]
@@ -281,8 +281,11 @@ def land(B, energy=1.25, kc=200e3, zeta=0.0, T=2.0e-3, every=2e-6, shares=None, 
     # folded, the lever's edge is parallel to the plates' lower edges: one gap for all points, and the swing closes it at the front end first
     zg = (XT - PIV) * math.radians(over)
     gap = np.full(len(kn), zg)
-    if pad:
+    cp = 0.0
+    if pad:                                                                  # pad on the touch: thickness t, stiffness k (one side, N/mm), loss factor at 1 kHz as a dashpot
         gap = gap - pad["t"]
+        kn = 1 / (1 / kn + len(kn) / pad["k"])
+        cp = kn * pad["loss"] / (2 * np.pi * 1e3)
     crank = Vl[lv["ic"]]
     hc = B["chain"] / lv["cb"]                                               # the chain shortens by cb x (crank's move) - (body's move along the mid arm)
     q, vq = np.zeros(len(B["w2"])), np.zeros(len(B["w2"]))
@@ -295,27 +298,26 @@ def land(B, energy=1.25, kc=200e3, zeta=0.0, T=2.0e-3, every=2e-6, shares=None, 
     rigid = wl <= 50.0
     dec = np.exp(-zeta * wb * dt)
     e0 = float(0.5 * vl @ vl)
-    # start at the touch
-    t0 = zg / (w0 * (XT - PIV)) * 0.98
-    ql = ql + vl * t0
-    n = int((T + t0) / dt) - int(t0 / dt)
+    n = int(T / dt)                                                          # from the folded place on: the chain starts to push back before the lever touches the body
     step = max(1, int(every / dt))
     out = dict(t=[], q=[], F=[], w=[])
 
-    def force(q, ql):
+    def force(q, ql, vq, vl):
         p = G @ ql - Hb @ q - gap
         f = np.where(p > 0, kn * p, 0.0)
+        if pad:
+            f = np.where(p > 0, np.maximum(f + cp * (G @ vl - Hb @ vq), 0.0), 0.0)
         wc = crank @ ql - hc @ q
         return f, (-lv["kt"] * wc if wc > 0 else 0.0)
 
-    f, fc = force(q, ql)
+    f, fc = force(q, ql, vq, vl)
     imp = 0.0
     for i in range(n):
         vq += 0.5 * dt * (Hb.T @ f - hc * fc)
         vl += 0.5 * dt * (-G.T @ f + crank * fc)
         q, vq = cb * q + sb * vq / wb, (-wb * sb * q + cb * vq) * dec
         ql, vl = np.where(rigid, ql + dt * vl, cl * ql + sL * vl / wlx), np.where(rigid, vl, -wl * sL * ql + cl * vl)
-        f, fc = force(q, ql)
+        f, fc = force(q, ql, vq, vl)
         vq += 0.5 * dt * (Hb.T @ f - hc * fc)
         vl += 0.5 * dt * (-G.T @ f + crank * fc)
         imp += f.sum() * dt
