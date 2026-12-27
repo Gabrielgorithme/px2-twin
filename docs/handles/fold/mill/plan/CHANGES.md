@@ -4,7 +4,7 @@ For HANDLE-EASY-CAD. One set of numbers: where the earlier designs differ, this 
 
 ## The rules for all parts
 - **One pin rule. Holds: H7. Turns: 8.02 to 8.03.** 8 mm dowels (m6) are held in the **links** (8H7, reamed) and turn in the **bow piece and the grip halves** (8.02 to 8.03, milled round with the real dowel as gauge). Lever pin 6 and crank pin 4 are held too: 6H7 and 4H7 in the lever's or half's part that holds them, 0.02 to 0.03 more where they turn. Every pin is kept in by a shape (a screw in a notch, a blind hole, a neighbour), never by glue.
-- **The key can go 1 mm farther than its drawn locked place, handle down and folded.** Drawn, it is 0.12 mm (its front corner meets the slot's corner). See the halves, the middle part and the middle wood.
+- **The key can go 1 mm farther than its drawn locked place, handle down and folded.** Drawn, it is 0.12 mm (its front corner meets the slot's corner), then the crank pin hits at 0.4. It takes five small changes, all or none: both key slots, the crank window (left half), the tongue's neck, the crank slot in the key, the middle wood. Numbers after each: `reserve.json`.
 - **The folded end is fitted in one place only: the short link's flat.** The bow piece's seat and the long links' notch are cut to size.
 
 ## 1. Grip halves (both, unless said). Solid: `scratch/mill_plan/up_bone_<side>.brep` from `plan/bones.py`; exact mesh `plan/halves.py`
@@ -12,14 +12,16 @@ For HANDLE-EASY-CAD. One set of numbers: where the earlier designs differ, this 
 |---|---|---|---|
 | Side plates' room, opened to the inside face: `Cut_PlateCorner`, `Rear_X` | 19 | **4.8**, rear corner R2.1, from the inside face to **|y| 11**; between 4.8 and 19 its lower line is `PlateEdge` | drawn, 82 and 50 mm3 lie under metal from both sides: can't be cut |
 | Room's floor, `Pocket_Y` / `PlateEdge_D` / `Floor_R` | 7.0 / 2.2 / 0.75 | **6.9 / 2.1 / 1.0** (the woods keep 2.2) | an ordinary corner round, 0.6 of air to the side plates |
-| Room's run-out for the plates' corner (`Corner`, `Hump`, `Lip`) | R1.5 towards the key slot | **R2.0, centre (-29.6, -9.3)** | the web between it and the first key slot: 0.44 to 0.84 drawn, now 1.1 (0.6 where the slot's R1 edge eats in) |
+| Room's run-out for the plates' corner (`Corner`, `Hump`, `Lip`) | R1.5 towards the key slot | **R2.0, centre 1.55 straight up the grip from the plates' corner, (-29.6, -9.1)** | the web between it and the first key slot: 0.44 to 0.84 drawn, now 0.82. With the plates 0.45 away on the other side there is no more to give. Nothing presses on it |
 | First key slot, `Slot1Rear_U` / `Slot1_L` | 8.7 / 12.6 | **7.8 / 13.5** | the key's 1 mm. 3.8 of metal left to pin B's bore |
-| Second key slot, `Slot2Rear_U` / `Slot2_L` | 19.5 / 17.6 | **19.0 / 18.1** | the same. Slot rounds and R1 edges unchanged |
+| Second key slot, `Slot2Rear_U` / `Slot2_L` | 19.5 / 17.6 | **19.0 / 18.1** | the same. Slot rounds unchanged |
+| First slot's outer R1 edge (`Fillet_SlotEdges`) | all round | **not along the upper front corner beside the web**: low flank, its corners and the rear only | the key presses on the low flank only; all round, the edge would thin the web |
+| Left: crank window | pin's way from 0.6 past home | **from 1.5 past home** (`reserve.window()`): its front end about 0.7 longer | the key's 1 mm: the pin met it after 0.9 |
 | `Cut_BackDeep`, `Cut_FrontDeep`, `Fillet_DeepCorners` | 3 mm deeper middles | **gone**: both fields flat at |y| 9.2 | one level, 5 mm under the wood instead of 2 |
 | Hollows, `Hollow_T`, `Sketch_Hollows` | 5.8, three | **5.0, the upper one gone** | no thin walls to the field and the screw seat |
 | Heel, `Heel_R` | 11 right, 10 left | **10 both** | they meet there |
 | Pin bores A, B | 8 | **8.02 to 8.03** | the pins turn here |
-| Right: tap holes, `Tap_L` | 7.0 | **7.8**, flat floor | the M5x20 bottomed before it clamped. Now 5.6 in the thread, 2.2 to spare |
+| Right: tap holes, `Tap_L` | 7.0 | **7.8**, flat floor, **bottoming tap** | the M5x20 bottomed before it clamped. Now 5.6 in the thread, 2.2 to spare |
 | Left: head seats | |y| 9.2 | **10.2** | same |
 | Left: `Screw_D` | 5.0 | **5.3** | the pins place the halves, not three screws |
 | Left: foot of the stub behind the lever pocket | sharp | **R0.5** | what the floor cutter leaves |
@@ -34,7 +36,7 @@ Falls away from the earlier plans: opening to x 5.8 or 3.5, the deeper beds with
 | Cheeks | 0.1 short of the rear face; inner edge at the step R2.2 |
 
 ## 3. Key. Solid: `easy_mill/key.step`, sizes `KEY` in `easy.py`
-As HANDLE-EASY-MILL: one outline from side to side, straight groove 8.4 wide from above, crown R60, low front edge R2.4, inside corners R2.2 to 2.5, wedge tip R1.0. A fresh tree is easier than edits.
+As HANDLE-EASY-MILL: one outline from side to side, straight groove 8.4 wide from above, crown R60, low front edge R2.4, inside corners R2.2 to 2.5, wedge tip R1.0. A fresh tree is easier than edits. **One change to it:** the crank pin's slot 0.4 longer upwards (top centre at 0.4 over the slide line instead of 0.0, `reserve.eye()`); 1.35 of metal stays over it, only the springs push there.
 
 ## 4. Piece behind the bow. Solid: `easy_mill/bow_piece.step`, sizes `BOW`
 As HANDLE-EASY-MILL: **bow face at 23.227 degrees** (drawn 23.00: the whole handle sat 0.23 degrees off), square slot, seat as a wall on the nose, 8.1 to 12.6 below pin A0, plate 3 narrower each side, pin holes 8.02 to 8.03, seat to size with no stock.
@@ -43,7 +45,7 @@ As HANDLE-EASY-MILL: **bow face at 23.227 degrees** (drawn 23.00: the whole hand
 | Part | Feature | Drawn | Final | Why |
 |---|---|---|---|---|
 | Middle | `In_R`, hollow corner under the hook | 1.2 | **2.1** | the handle's highest stress |
-| Middle | the tongue's neck | u 11.5 to 19.5 | **u 11.0 to 19.0**: both faces 0.5 towards pin B, tip and top of the lip stay, so `Hook_T` 5.0 -> **5.5** | the key's 1 mm: its hook meets the neck after 0.5 as drawn |
+| Middle | the tongue's neck | u 11.5 to 19.5 | **u 11.0 to 19.0**: both faces 0.5 towards pin B, tip and top of the lip stay. **The back never stands behind the body's sloping rear face** (as today, `reserve.trimmed()`): so 7.5 to 8 thick in its top 4 mm; untrimmed it stands 8.7 mm3 inside the bow piece, so `Hook_T` 5.0 -> **5.5** | the key's 1 mm: its hook meets the neck after 0.5 as drawn |
 | Middle | four riser holes | through | **12 deep, 10 of thread** | two cut into a cross hole |
 | Halves, middle | M6 | 20 / 23 | **13 deep, 11 of thread** | in the halves it broke into the riser's hole |
 | Halves | cheek pocket, `Step_R` | 1.5 | **2.1** | ordinary cutter, the cheek really fits |

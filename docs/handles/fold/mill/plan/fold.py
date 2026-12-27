@@ -45,6 +45,7 @@ def parts():
     add, less = L.tongue().difference(was).buffer(-1e-3).buffer(1e-3), was.difference(L.tongue()).buffer(-1e-3).buffer(1e-3)
     o["tongue: corner and neck add / take mm2"] = [round(add.area, 2), round(less.area, 2)]
     N["body middle"] = N["body middle"] + prism(add, -4.0, 4.0) - prism(less, -4.2, 4.2)
+    N["key"] = N["key"] - prism(V.eye(), -5, 5)
     for d in np.arange(0.25, 1.51, 0.25):                          # middle wood: 1.5 of air in front of the key's eye
         N["core"] = N["core"] - N["key"].translate((-d * L.U[0], 0.0, -d * L.U[1]))
     ll, lv = closing(L.long_link(), 2.2), closing(L.lever(), 2.2)
@@ -60,14 +61,14 @@ def parts():
 
 
 def reserve(N):
-    """key pushed 0.9 in beyond its drawn place, handle down and folded: what does it meet?"""
+    """key pushed 0.95 in beyond its drawn place, handle down and folded: what does it meet?"""
     out = {}
     for s in (0, 1):
-        for d in (0.0, -0.5, -0.9):
+        for d in (0.0, -0.5, -0.95):
             at = {n: m.transform(np.asarray(W.S.where(W.KIND[n], s, d))[:3, :4]) for n, m in N.items()}
             for a in ("key", "lever", "crank pin"):
                 for b in at:
-                    if b not in ("key", "lever", "crank pin") and W.near(at[a], at[b], 0) and (v := (at[a] ^ at[b]).volume()) > 0.05:
+                    if a != b and {a, b} != {"lever", "crank pin"} and W.near(at[a], at[b], 0) and (v := (at[a] ^ at[b]).volume()) > 0.05:
                         out[f"way {s}, in {-d}: {a} / {b}"] = round(v, 2)
     return out
 

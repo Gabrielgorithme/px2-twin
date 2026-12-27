@@ -104,7 +104,10 @@ def job(side):
 
 def part(name):
     """key, bow piece, body middle, lever from the fold's final solids, each in its own upright axes; the set-screw holes of the links are drilled by picture.links' places and not in here"""
-    import fold as F
+    import importlib.util
+    s = importlib.util.spec_from_file_location("fold_plan", HERE / "fold.py")      # bones_2 has a fold.py too
+    F = importlib.util.module_from_spec(s)
+    s.loader.exec_module(F)
     E = F.V.E
     N = F.parts()[0]
     U, V = (np.array([1.0, 0]), np.array([0.0, 1.0]))

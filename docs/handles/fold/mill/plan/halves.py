@@ -15,6 +15,8 @@ sys.path[:0] = [str(HERE)]
 import bones as Q  # noqa: E402  first: this task's opening in bones_2's outlines
 
 M, OUT = Q.M, Q.OUT
+M.OUT_BY = 1.55                                                    # the pocket's run-out 0.2 farther from the longer key slot: web 0.82 instead of 0.65. The solved solids (bones.py) still have 1.35, less metal
+M.relief.cache_clear()
 _s = importlib.util.spec_from_file_location("geo1", HERE.parent / "bones_1/geo.py")
 K = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(K)
@@ -56,6 +58,8 @@ def bone(side):
     keep = V.L.key_slot, V.L.bar_slot, dict(V.D)
     V.apply()
     b -= many(flat(V.L.key_slot()), 3, 9.3) + many(flat(V.L.bar_slot()), 3, 9.3)
+    if side == "left":
+        b -= many(flat(V.window()), 3, 9.3)
     V.L.key_slot, V.L.bar_slot = keep[:2]
     V.D.clear()
     V.D.update(keep[2])

@@ -6,7 +6,7 @@
 - Same handle in the hand. From outside you'd only notice a 3 mm narrower plate behind the bow, a small nose under it, and two pin ends standing 0.6 mm proud.
 - **26 times on the machine instead of about 45**, and 3 tilted ones instead of 11 or more.
 - Two places in the old drawing could not be cut at all, and one part (the long link) would have broken in a hard knock. All three are gone.
-- The key can now go 1 mm deeper than its normal place when it locks. Before, it was stopped after 0.12 mm, so a little wear or dirt could have left the handle loose.
+- The key can now go 1 mm deeper than its normal place when it locks. Before, it was stopped after 0.1 mm, so a little wear or dirt could have left the handle loose.
 - @WORST
 
 Orange in the pictures = changed.
@@ -14,7 +14,7 @@ Orange in the pictures = changed.
 ## 1. The two grip halves
 ![right half](plan/pic_half_right.png)
 ![left half](plan/pic_half_left.png)
-- **Better:** the two slots for the key are a little longer, that's the extra 1 mm. The screws no longer hit the bottom of their holes before they clamp. The thin wall beside the slot goes from about 0.5 to 1.1 mm.
+- **Better:** the two slots for the key are a little longer, that's the extra 1 mm. The screws no longer hit the bottom of their holes before they clamp. The thin wall beside the slot was down to 0.4 mm in places, now it's 0.8.
 - **Easier:** two sides each, nothing tilted. The room for the bow's side plates was hidden behind metal, now it's open from the inside and a straight cutter gets in. The seat under the walnut is one flat face. The small upper hollow is gone, it only saved 2 g.
 - **Still hard:** the round outside, and the small round on the slots' edges. The first is the look, the second is where the key presses.
 
@@ -25,7 +25,7 @@ Orange in the pictures = changed.
 
 ## 3. The key
 ![key](plan/pic_key.png)
-- **Better:** rounder where it bends, and a rounder top so it presses in the middle, not on an edge. It carries a bit more than before so that the hook it grabs can carry less.
+- **Better:** the slot for the lever's small pin is a bit longer, for the key's extra 1 mm. Rounder where it bends, and a rounder top so it presses in the middle, not on an edge. It carries a bit more than before so that the hook it grabs can carry less.
 - **Easier:** still three sides, but every face can be reached now. The step under its hook that no cutter gets to is gone.
 - **Still hard:** the groove across the top needs its own set-up. Your T-cutter's shank would rub.
 
@@ -63,9 +63,9 @@ Everything else is done with the cutters you have: 4 and 3 mm flat, 3 and 1 mm b
 ## How you open it again
 The bow stays strung.
 1. Fold the handle up and hold the grip.
-2. Take out the small screws of the lower long pin, and the left link's screw at the bow end.
-3. Lift the thumb lever, pull that pin out to the left with an M5 screw.
+2. Take out the small screws that hold the long pin in the handle, and the left link's screw at the bow end.
+3. Lift the thumb lever, screw an M5 into that pin and pull it out to the left with pliers. It sits firmly.
 4. Slide the left link off outwards. No glue in that hole.
 5. Lever off, three M5 out, slide the left half off sideways. Keep a finger on the front spring, it can jump.
 
-Back together in the reverse order. The last thing you ever fit by hand is one flat on the short link: rub it until the folded key stops 1 mm before the end of its travel.
+Back together in the reverse order. The last thing you ever fit by hand is one flat on the short link: rub it until the folded key stops 1 mm before the end of its travel. You can see that at the thumb lever: pushed by hand it still has about 2 mm to go at its tip.
