@@ -1,0 +1,252 @@
+{
+ "hidden_from_the_cutter_mm2": {
+  "old": {
+   "key, both sides": 128.1,
+   "key, both sides and from above": 48.0,
+   "bow piece, both sides, front and rear": 389.6,
+   "the same and the rear tilted 15.25 deg": 225.3,
+   "both sides, rear, front and a second tilt 23 deg": 0.0
+  },
+  "new": {
+   "key, both sides": 64.8,
+   "key, both sides and from above": 0.2,
+   "bow piece, both sides, front and rear": 0.0,
+   "the same and the rear tilted 15.25 deg": 0.0,
+   "both sides, rear, front and a second tilt 23 deg": 0.0
+  }
+ },
+ "old": {
+  "positions": 47,
+  "overlaps_worst_mm3_at_way_at_pull": {
+   "bow piece / pin A0": [
+    0.15,
+    0.025,
+    5.4
+   ],
+   "bow piece / pin B0": [
+    0.15,
+    0.075,
+    5.4
+   ],
+   "lever / lever pin": [
+    0.07,
+    0,
+    0.6
+   ],
+   "pin A / bone left": [
+    0.08,
+    0.996,
+    3.0
+   ],
+   "pin A / bone right": [
+    0.08,
+    0.996,
+    3.0
+   ],
+   "pin B / bone left": [
+    0.06,
+    0.996,
+    3.0
+   ]
+  },
+  "least_gap_mm_at_way_at_pull": {
+   "bow piece / short link": [
+    0.0,
+    1,
+    0
+   ],
+   "key / body middle": [
+    0.0,
+    0,
+    0
+   ],
+   "key / long link left": [
+    0.0,
+    1,
+    0
+   ],
+   "key / long link right": [
+    0.0,
+    1,
+    0
+   ],
+   "key / bone left": [
+    0.01,
+    0.996,
+    3.0
+   ],
+   "key / bone right": [
+    0.01,
+    0.996,
+    3.0
+   ],
+   "bow piece / long link left": [
+    0.2,
+    0.996,
+    3.0
+   ],
+   "bow piece / long link right": [
+    0.2,
+    0.996,
+    3.0
+   ],
+   "bow piece / bone left": [
+    0.2,
+    0.075,
+    5.4
+   ],
+   "bow piece / bone right": [
+    0.2,
+    0.075,
+    5.4
+   ],
+   "key / core": [
+    0.212,
+    0.996,
+    3.0
+   ]
+  },
+  "same_group_overlaps_mm3": {},
+  "his_bow_overlaps_mm3": {},
+  "his_bow_gaps_mm": {
+   "key / SliderBody_MidPlate2#2": [
+    0.5,
+    0
+   ],
+   "key / SliderBody_MidPlate2#1": [
+    0.5,
+    0
+   ]
+  },
+  "mass_g": {
+   "key": 8.6,
+   "bow piece": 49.6
+  }
+ },
+ "new": {
+  "positions": 47,
+  "overlaps_worst_mm3_at_way_at_pull": {
+   "bow piece / pin A0": [
+    0.18,
+    1,
+    0
+   ],
+   "bow piece / pin B0": [
+    0.22,
+    0.65,
+    4.54
+   ],
+   "lever / lever pin": [
+    0.07,
+    0,
+    0.6
+   ],
+   "pin A / bone left": [
+    0.08,
+    0.996,
+    3.0
+   ],
+   "pin A / bone right": [
+    0.08,
+    0.996,
+    3.0
+   ],
+   "pin B / bone left": [
+    0.06,
+    0.996,
+    3.0
+   ]
+  },
+  "least_gap_mm_at_way_at_pull": {
+   "key / body middle": [
+    0.0,
+    0,
+    0
+   ],
+   "key / long link left": [
+    0.0,
+    1,
+    0
+   ],
+   "key / long link right": [
+    0.0,
+    1,
+    0
+   ],
+   "bow piece / short link": [
+    0.002,
+    1,
+    5.4
+   ],
+   "key / bone left": [
+    0.009,
+    1,
+    0
+   ],
+   "key / bone right": [
+    0.009,
+    1,
+    0
+   ],
+   "bow piece / long link left": [
+    0.2,
+    0.996,
+    3.0
+   ],
+   "bow piece / long link right": [
+    0.2,
+    0.996,
+    3.0
+   ],
+   "key / core": [
+    0.211,
+    1,
+    2.7
+   ],
+   "bow piece / bone left": [
+    0.301,
+    0,
+    0
+   ],
+   "bow piece / bone right": [
+    0.301,
+    0,
+    0
+   ],
+   "bow piece / pin B": [
+    1.55,
+    0,
+    0
+   ]
+  },
+  "same_group_overlaps_mm3": {
+   "body left / bow piece": 0.12,
+   "body right / bow piece": 0.12,
+   "body middle / bow piece": 0.32
+  },
+  "his_bow_overlaps_mm3": {
+   "bow piece / SliderBody_MidPlate2#2": [
+    0.05,
+    0
+   ],
+   "bow piece / SliderBody_MidPlate2#1": [
+    0.05,
+    0
+   ]
+  },
+  "his_bow_gaps_mm": {
+   "key / SliderBody_MidPlate2#2": [
+    0.5,
+    0
+   ],
+   "key / SliderBody_MidPlate2#1": [
+    0.5,
+    0
+   ]
+  },
+  "mass_g": {
+   "key": 8.6,
+   "bow piece": 45.4
+  }
+ }
+}

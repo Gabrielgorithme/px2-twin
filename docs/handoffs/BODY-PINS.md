@@ -1,8 +1,8 @@
 # BODY-PINS: every body pin has a keeper, the stop block can be changed, the bench sheet has the whole order
 
-## Result (session 2, 2026-12-28)
-Status: ready. No CAD file opened. Five edit scripts in `docs/cad/BODY-PINS/` for BOW-EDITS-CAD, **never run** (syntax only).
-- **One row over yield, today and after:** if the lever snaps back (2708 N, upper bound), the pivot leans on the inner edge of the arm's hole: 1055 MPa today, 934 with the hole closed and its mouth rounded 0.3 (7075 yields at 460: **u 2.29 / 2.03**, a local dent; elastic, one density). 1 mm off the edge u 0.95 today, 0.76 after; pin 0.48. At the lever's rear stop: 0.63 today, 0.56 after. Closing the hole costs nothing. The rule to lower the lever by hand stays.
+## Result (session 3, 2026-12-28: main merged, second mesh read)
+Status: ready. The build order is now bench sheet **§9**; main's §8 (bow half) keeps its number. No CAD file opened. Five edit scripts in `docs/cad/BODY-PINS/` for BOW-EDITS-CAD, **never run** (syntax only).
+- **One row over yield, today and after:** if the lever snaps back (2708 N, upper bound), the pivot leans on the inner edge of the arm's hole: 1055 MPa today (one density), 956 with the hole closed and its mouth rounded 0.3 (two densities, 2.4 % apart; 7075 yields at 460: **u 2.29 / 2.08**, a local dent, elastic). 1 mm off the edge u 0.95 today, 0.80 after; pin 0.48. LEVER-LAND has since found about 1670 N for a body free to jump: scaled by force (hand), about 590 MPa, u 1.28, still over. At the lever's rear stop: 0.63 today, 0.56 after. Closing the hole costs nothing. Hand on the lever (§6).
 - **Carriage pins:** stock ejector pin (DIN 1530 A) cut to length, head on the left, one ground groove and an E-clip on the right; the two loose 4 mm spacers go. Rear pin u 0.36 at 600 N, 0.55 at worst.
 - **Lever pivot:** plain 3 x 31.4 pin, shut in by the two arms' holes (1.0 floor). Crank pin: LEVER-RING's closed holes.
 - **Trigger's stop bolt:** the lever's hub reached only 0.15 mm over it. Hub R5.0 to R5.7 gives 0.85. Price: the bushes turn only with the lever off (SMALL-PARTS had kept room for a blade).
@@ -11,7 +11,7 @@ Status: ready. No CAD file opened. Five edit scripts in `docs/cad/BODY-PINS/` fo
 - **Stop block:** comes out without a slot in the plates and without breaking a glued pin.
 - **Safety bolt:** 0.8 x 0.8 screwdriver slot in each end.
 - A Fable 5.2 agent reviewed it; its findings are fixed (`_log/BODY-PINS.md`).
-Auditor first: `pivot_results.json`, `pivot_arms_edit.py`, bench sheet §8 steps 8 and 12.
+Auditor first: `pivot_fine.py`, `pivot_results.json`, `pivot_arms_edit.py`, bench sheet §9 steps 8 and 12.
 
 ## Numbers
 All in `docs/cad/BODY-PINS/`; geometry: CAD of 27 December (`px2_2026-12-27`, branch CAD-RESYNC-MOUNT) with the new handle's solids.
@@ -28,10 +28,10 @@ All in `docs/cad/BODY-PINS/`; geometry: CAD of 27 December (`px2_2026-12-27`, br
 | Hub R5.7 to the folded handle | 1.04 mm (was 1.74) | > 0.5 | - | simulated | session log |
 | Arm sliding off, lever 20 to 45 deg open | touches nothing in 19 mm | > 0 | - | simulated, rigid | `arm_off.json` |
 | Stop block's way out | 7.3 back, then up and back | comes out | - | simulated, rigid | `block_out_sear_in.json` |
-| Lever snaps back, 1354 N per arm: arm at the hole's edge, today / closed / closed with 0.3 round | 1055 / 1046 / 934 MPa | 460 (yield 7075) | **2.29 / 2.27 / 2.03** | simulated, elastic, one density (0.3) | `pivot_results.json` |
-| Same, 1 mm off the edge | 436 / 435 / 349 MPa | 460 | 0.95 / 0.95 / 0.76 | same | same |
-| Same, pivot pin bending | 590 / 598 / 619 MPa | 1300 | 0.45 / 0.46 / 0.48 | same | same |
-| Same, middle plate's hole edge (this task changes nothing there) | 943 / 938 / 933 MPa | 460 | 2.05 / 2.04 / 2.03 | same | same |
+| Lever snaps back, 1354 N per arm: arm at the hole's edge, today / closed / closed with 0.3 round | 1055 / 1046 / 956 MPa | 460 (yield 7075) | **2.29 / 2.27 / 2.08** | simulated, elastic; first two one density (0.3), last two densities (934 at 0.3, 956 at 0.2) | `pivot_results.json`, `pivot_fine.json` |
+| Same, 1 mm off the edge | 436 / 435 / 366 MPa (349 coarser) | 460 | 0.95 / 0.95 / 0.80 | same | same |
+| Same, pivot pin bending | 590 / 598 / 627 MPa (619 coarser) | 1300 | 0.45 / 0.46 / 0.48 | same | same |
+| Same, middle plate's hole edge (this task changes nothing there) | 943 / 938 / 981 MPa (933 coarser, 5.1 % apart: just not converged) | 460 | 2.05 / 2.04 / 2.13 | same | same |
 | Rear stop, 644 N per lever: arm at the edge, today / closed with round | 290 / 258 MPa | 460 | 0.63 / 0.56 | same | same |
 | Rear carriage pin 5 mm longer with a 10 mm brake spring under the clip, to right outer plate / arm / Tensioner | 2.0 / 3.15 / 3.67 mm | > 0.5 | - | simulated | session log |
 
@@ -46,8 +46,8 @@ All in `docs/cad/BODY-PINS/`; geometry: CAD of 27 December (`px2_2026-12-27`, br
 - 2026-12-28 Decided: the hinge hole's inner edge gets a 0.3 round, the cheap part of the cure for the snap-back dent.
 
 ## Next steps
-- **Not run: the second mesh density.** The runner set the finer snap-back solve aside (`aside_req_1798414833367_16520`, key 299384e5889eb6ff, 26 500 nodes) and the session ended first. Run `pivot_cases.py closed:kick:0.3:0.2` once Winder's queue is short. Until then every u of 0.6 and more in the pivot rows rests on one density.
-- The solver's highest values for the rounded hole (1038 snap-back, 432 MPa rear stop) are single nodes off the loaded side with neighbours far lower (`pivot_read.py`); the table gives the loaded side, 934 and 258.
+- Second density: read by `pivot_fine.py` from the solver's finished output (`pivot_fine.json`); the session that sent it had ended before it came back, so the cache holds no `result.json` for it. Nothing was solved again. The rear stop and today's shape stay on one density.
+- The coarse snap-back solve's highest value (1038 MPa, one node off the loaded side) is gone on the finer mesh. The rear stop's 432 is the same kind of single node (`pivot_read.py`); the table gives the loaded side, 258.
 - Brake spring on the rear carriage pin (coordinator's question): yes, a pin 34 instead of 29.2 head to clip fits, the clip is on the right, nothing of the new folding handle is within 12 mm.
 
 ## For BOW-EDITS-CAD

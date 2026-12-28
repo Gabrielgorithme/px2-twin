@@ -1,0 +1,10 @@
+{
+ "what": "PX2 read in SolidWorks (read-only, Load) after the limb repair, against data/cad_sync/pending/2026-12-27_resyncmount.json",
+ "date": "2026-12-28",
+ "a_riser_sha256": "2c5d76e7eddb3c540d7d4c09c6ad4e06fd0e40eb9971c64ae45e205b9471cfc1",
+ "compared": 269,
+ "moved_over_0.001_mm": 0,
+ "max_mm": 1.5e-05,
+ "riser_max_mm": 5e-06,
+ "label": "measured from CAD"
+}

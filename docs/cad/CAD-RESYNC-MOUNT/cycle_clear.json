@@ -1,0 +1,404 @@
+{
+ "label": "simulated poses on CAD meshes.",
+ "gaps_mm": {
+  "old": {
+   "BoltHoldBracket#1 (at rest)": {
+    "gap": 0.0,
+    "to": "Tensioner#1"
+   },
+   "M3x8 Countersunk#5 (at rest)": {
+    "gap": 0.01,
+    "to": "Tensioner#1"
+   },
+   "M4x12 Countersunk#1 (at rest)": {
+    "gap": 0.03,
+    "to": "Tensioner#1"
+   },
+   "M4x12 Countersunk#2 (at rest)": {
+    "gap": 0.03,
+    "to": "Tensioner#1"
+   },
+   "M3x8 Countersunk#7 (at rest)": {
+    "gap": 0.04,
+    "to": "Tensioner#1"
+   },
+   "M4x30#6 (at rest)": {
+    "gap": 0.05,
+    "to": "Tensioner#1"
+   },
+   "M3x8 Countersunk#6 (at rest)": {
+    "gap": 0.05,
+    "to": "Tensioner#1"
+   },
+   "Sear#1": {
+    "gap": 0.58,
+    "to": "Tensioner#1",
+    "at_B": [
+     -202.0,
+     5.1,
+     17.5
+    ],
+    "run": "shot",
+    "phase": "launch"
+   },
+   "M4 Nut#5 (at rest)": {
+    "gap": 0.98,
+    "to": "Tensioner#1"
+   },
+   "StopBlock98A#1 (at rest)": {
+    "gap": 1.06,
+    "to": "Tensioner#1"
+   },
+   "StopPin2x24#1 (at rest)": {
+    "gap": 1.4,
+    "to": "Tensioner#1"
+   },
+   "StopDowel3x24#2 (at rest)": {
+    "gap": 1.91,
+    "to": "Tensioner#1"
+   },
+   "PlateArm_ M#1": {
+    "gap": 2.0,
+    "to": "Tensioner#1",
+    "at_B": [
+     -247.2,
+     -12.6,
+     13.7
+    ],
+    "run": "shot",
+    "phase": "latch"
+   },
+   "PlateArm#1": {
+    "gap": 2.1,
+    "to": "Tensioner#1",
+    "at_B": [
+     -246.4,
+     12.6,
+     13.5
+    ],
+    "run": "shot",
+    "phase": "latch"
+   },
+   "SearSpring#1 (at rest)": {
+    "gap": 2.15,
+    "to": "Tensioner#1"
+   },
+   "TriggerLeft#1": {
+    "gap": 2.22,
+    "to": "Tensioner#1",
+    "at_B": [
+     -224.5,
+     1.1,
+     11.8
+    ],
+    "run": "shot",
+    "phase": "latch"
+   },
+   "TriggerRight#1": {
+    "gap": 2.23,
+    "to": "Tensioner#1",
+    "at_B": [
+     -224.5,
+     -5.2,
+     11.8
+    ],
+    "run": "shot",
+    "phase": "latch"
+   },
+   "SearSpringSpacerB#1 (at rest)": {
+    "gap": 3.15,
+    "to": "Tensioner#1"
+   },
+   "SearSpringSpacerA#1 (at rest)": {
+    "gap": 3.16,
+    "to": "Tensioner#1"
+   },
+   "SafetyBolt#1 (at rest)": {
+    "gap": 3.9,
+    "to": "Tensioner#1"
+   },
+   "3x10 Dowel#5": {
+    "gap": 4.29,
+    "to": "Tensioner#1",
+    "at_B": [
+     -198.3,
+     5.0,
+     16.6
+    ],
+    "run": "shot",
+    "phase": "launch"
+   },
+   "5x33 Dowel#1": {
+    "gap": 5.66,
+    "to": "Tensioner#1",
+    "at_B": [
+     -187.2,
+     -19.2,
+     8.7
+    ],
+    "run": "shot",
+    "phase": "latch"
+   },
+   "TriggerPlunger#1": {
+    "gap": 6.21,
+    "to": "Tensioner#1",
+    "at_B": [
+     -224.6,
+     -0.0,
+     7.5
+    ],
+    "run": "shot",
+    "phase": "latch"
+   },
+   "M5 4mm Thick Spacer#1": {
+    "gap": 6.46,
+    "to": "Tensioner#1",
+    "at_B": [
+     -186.8,
+     -18.5,
+     8.3
+    ],
+    "run": "shot",
+    "phase": "latch"
+   },
+   "SafetyBolt#1 slid along y": {
+    "-3.0": 3.9,
+    "-2.0": 3.98,
+    "-1.0": 3.95,
+    "+0.0": 3.9,
+    "+1.0": 3.91,
+    "+2.0": 3.9,
+    "+3.0": 3.9
+   }
+  },
+  "new": {
+   "BoltHoldBracket#1 (at rest)": {
+    "gap": 0.0,
+    "to": "Tensioner#1"
+   },
+   "M3x8 Countersunk#5 (at rest)": {
+    "gap": 0.03,
+    "to": "Tensioner#1"
+   },
+   "M3x8 Countersunk#6 (at rest)": {
+    "gap": 0.03,
+    "to": "Tensioner#1"
+   },
+   "M4x12 Countersunk#1 (at rest)": {
+    "gap": 0.04,
+    "to": "Tensioner#1"
+   },
+   "M3x8 Countersunk#7 (at rest)": {
+    "gap": 0.05,
+    "to": "Tensioner#1"
+   },
+   "M4x30#6 (at rest)": {
+    "gap": 0.05,
+    "to": "Tensioner#1"
+   },
+   "M4x12 Countersunk#2 (at rest)": {
+    "gap": 0.06,
+    "to": "Tensioner#1"
+   },
+   "Sear#1": {
+    "gap": 0.58,
+    "to": "Tensioner#1",
+    "at_B": [
+     -202.1,
+     -5.2,
+     17.4
+    ],
+    "run": "shot",
+    "phase": "launch"
+   },
+   "M4 Nut#5 (at rest)": {
+    "gap": 0.99,
+    "to": "Tensioner#1"
+   },
+   "StopBlock98A#1 (at rest)": {
+    "gap": 1.06,
+    "to": "Tensioner#1"
+   },
+   "StopPin2x24#1 (at rest)": {
+    "gap": 1.4,
+    "to": "Tensioner#1"
+   },
+   "StopDowel3x24#2 (at rest)": {
+    "gap": 1.9,
+    "to": "Tensioner#1"
+   },
+   "PlateArm_ M#1": {
+    "gap": 2.0,
+    "to": "Tensioner#1",
+    "at_B": [
+     -248.7,
+     -12.6,
+     13.8
+    ],
+    "run": "shot",
+    "phase": "latch"
+   },
+   "PlateArm#1": {
+    "gap": 2.1,
+    "to": "Tensioner#1",
+    "at_B": [
+     -248.0,
+     12.6,
+     13.8
+    ],
+    "run": "shot",
+    "phase": "latch"
+   },
+   "SearSpring#1 (at rest)": {
+    "gap": 2.16,
+    "to": "Tensioner#1"
+   },
+   "TriggerLeft#1": {
+    "gap": 2.22,
+    "to": "Tensioner#1",
+    "at_B": [
+     -224.2,
+     1.9,
+     11.9
+    ],
+    "run": "shot",
+    "phase": "latch"
+   },
+   "TriggerRight#1": {
+    "gap": 2.22,
+    "to": "Tensioner#1",
+    "at_B": [
+     -224.3,
+     -0.6,
+     11.9
+    ],
+    "run": "shot",
+    "phase": "latch"
+   },
+   "SafetyBolt#1 (at rest)": {
+    "gap": 2.51,
+    "to": "Tensioner#1"
+   },
+   "SearSpringSpacerB#1 (at rest)": {
+    "gap": 3.15,
+    "to": "Tensioner#1"
+   },
+   "SearSpringSpacerA#1 (at rest)": {
+    "gap": 3.16,
+    "to": "Tensioner#1"
+   },
+   "EccentricBush#2 (at rest)": {
+    "gap": 3.58,
+    "to": "Tensioner#1"
+   },
+   "SafetyDetentWire#1 (at rest)": {
+    "gap": 3.85,
+    "to": "Tensioner#1"
+   },
+   "TriggerPivotPin#3 (at rest)": {
+    "gap": 3.89,
+    "to": "Tensioner#1"
+   },
+   "5x33 Dowel#1": {
+    "gap": 3.94,
+    "to": "Tensioner#1",
+    "at_B": [
+     -184.8,
+     -21.7,
+     8.2
+    ],
+    "run": "shot",
+    "phase": "latch"
+   },
+   "3x10 Dowel#5": {
+    "gap": 4.29,
+    "to": "Tensioner#1",
+    "at_B": [
+     -198.3,
+     5.0,
+     16.6
+    ],
+    "run": "shot",
+    "phase": "launch"
+   },
+   "M5 4mm Thick Spacer#1": {
+    "gap": 5.77,
+    "to": "Tensioner#1",
+    "at_B": [
+     -186.8,
+     -18.5,
+     8.3
+    ],
+    "run": "shot",
+    "phase": "latch"
+   },
+   "TriggerPlunger#1": {
+    "gap": 6.21,
+    "to": "Tensioner#1",
+    "at_B": [
+     -224.6,
+     -0.0,
+     7.5
+    ],
+    "run": "shot",
+    "phase": "latch"
+   },
+   "SafetyBolt#1 slid along y": {
+    "-3.0": 2.54,
+    "-2.0": 2.57,
+    "-1.0": 2.57,
+    "+0.0": 2.51,
+    "+1.0": 2.51,
+    "+2.0": 2.5,
+    "+3.0": 2.5
+   }
+  }
+ },
+ "nut": {
+  "old": {
+   "gap_over_a_full_turn_mm": 1.62,
+   "guide_point_B": [
+    -172.13,
+    1.41,
+    20.39
+   ],
+   "gap_over_the_turns_in_Play_mm": 1.63,
+   "at_nut_angle_deg": -46.9,
+   "nut_angles_deg": [
+    -48.9,
+    8.1
+   ]
+  },
+  "new": {
+   "gap_over_a_full_turn_mm": 1.48,
+   "guide_point_B": [
+    -172.13,
+    1.4,
+    19.88
+   ],
+   "gap_over_the_turns_in_Play_mm": 1.49,
+   "at_nut_angle_deg": -48.9,
+   "nut_angles_deg": [
+    -48.9,
+    8.1
+   ]
+  }
+ },
+ "cable_to_still_parts_mm": {
+  "cable_radius_mm": 1.121,
+  "old": {
+   "Tensioner#1": 11.21,
+   "M6x20 Countersunk#2": 14.76,
+   "M6x20 Countersunk#1": 14.82,
+   "M6 Washer#2": 18.18,
+   "M6 Washer#1": 18.23
+  },
+  "new": {
+   "Tensioner#1": 6.76,
+   "M8x12 Shoulder#2": 13.07,
+   "M8x12 Shoulder#1": 13.13,
+   "M8 Washer#2": 14.68,
+   "M8 Washer#1": 14.72
+  }
+ }
+}

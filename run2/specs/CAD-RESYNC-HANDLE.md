@@ -34,3 +34,6 @@ Runs after HANDLE-EASY-CAD (the handle's final parts, `docs/handoffs/HANDLE-EASY
 
 ## From HANDLE-CAD-ASM's audit (12-27)
 Handle down, the cocking arm hits the grip about 96 degrees into its 132.7. The twin shows cocking with the handle folded (or says so); check no view shows the arm passing through a lowered handle.
+
+## Remove the temporary exemption (coordinator, 12-28)
+CAD-RESYNC-MOUNT merged with the new handle still missing from the twin. For that, three rows of `data/cad_sync/derived.json` and `data/cad_sync/pending/2026-12-27_resyncmount.pending.json` carry `waits_for: CAD-RESYNC-HANDLE`. Take up the handle, then delete every `waits_for`, close that pending file with the accepts, and accept the removal of `TopHandle` and `HandleSwivel`. Done when `git grep waits_for -- data` is empty and `merge_problems` is empty for your branch.

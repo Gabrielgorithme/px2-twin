@@ -1,0 +1,69 @@
+{
+ "label": "hand calculation on simulated rest force; not tried",
+ "rest_force_per_side_N": 107,
+ "tips_inside_free_place_mm": 13.0,
+ "rows": [
+  {
+   "axle_to_axle_mm": 256.0,
+   "strap_from_root_mm": 140.0,
+   "per_side_N": 173,
+   "each_run_N": 87,
+   "energy_both_sides_J": 1.28,
+   "limb_strain_pct": 0.28,
+   "strap_loop_shorter_than_free_mm": 29
+  },
+  {
+   "axle_to_axle_mm": 256.0,
+   "strap_from_root_mm": 160.0,
+   "per_side_N": 138,
+   "each_run_N": 69,
+   "energy_both_sides_J": 1.21,
+   "limb_strain_pct": 0.26,
+   "strap_loop_shorter_than_free_mm": 35
+  },
+  {
+   "axle_to_axle_mm": 250.0,
+   "strap_from_root_mm": 140.0,
+   "per_side_N": 213,
+   "each_run_N": 107,
+   "energy_both_sides_J": 1.93,
+   "limb_strain_pct": 0.35,
+   "strap_loop_shorter_than_free_mm": 36
+  },
+  {
+   "axle_to_axle_mm": 250.0,
+   "strap_from_root_mm": 160.0,
+   "per_side_N": 170,
+   "each_run_N": 85,
+   "energy_both_sides_J": 1.83,
+   "limb_strain_pct": 0.32,
+   "strap_loop_shorter_than_free_mm": 43
+  },
+  {
+   "axle_to_axle_mm": 240.0,
+   "strap_from_root_mm": 140.0,
+   "per_side_N": 280,
+   "each_run_N": 140,
+   "energy_both_sides_J": 3.32,
+   "limb_strain_pct": 0.45,
+   "strap_loop_shorter_than_free_mm": 48
+  },
+  {
+   "axle_to_axle_mm": 240.0,
+   "strap_from_root_mm": 160.0,
+   "per_side_N": 223,
+   "each_run_N": 112,
+   "energy_both_sides_J": 3.16,
+   "limb_strain_pct": 0.41,
+   "strap_loop_shorter_than_free_mm": 57
+  }
+ ],
+ "limb_slope_at_strap_deg": [
+  10.2,
+  15.0
+ ],
+ "friction_needed_to_stay": [
+  0.18,
+  0.27
+ ]
+}

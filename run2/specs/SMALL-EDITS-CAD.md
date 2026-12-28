@@ -36,3 +36,6 @@ FRONT-SAFE's script for the printed cushion (hole closed) runs in this session; 
 - None of its six edit scripts has ever run in SolidWorks: run each on a copy first. In `sear_edit.py`, confirm that both R0.75 rounds took the new R4.05 foot edge (pocket flats 17.71 mm2, torus major radius 3.30) before saving: a sharp foot gives 294 MPa, u 0.87 at 408 N.
 - `asm_edit.py` slider() only checks that no part moved once the two washers are gone, not that the sear's roller is still held sideways. Compare the roller's constrained status before and after; if its axial mate went with a washer, mate it to the new pad face (|y| 3.2).
 - The finer solve of the final sear shape waits in Winder's queue (fe_cache key 8d7227aea9104b85, `smallparts_sear_stop_408_B`; the subagent's `C:/PX2work/scratch/ahead/SMALL-PARTS/fe_stop.json`). Read it before the sear's edit; if it isn't there, run it once. Over 0.85 anywhere: the sear stays out. Expected: 227 MPa at the roller axle's hole, 0.67.
+
+## From LEVER-RING's audit (12-27)
+The 1.05 mm between the ring and the inner plates (lever folded) was computed on the plates of 25 December; they changed on the 26th. Read the inner plates' underside back and run the swing check on today's CAD before the ring is saved.

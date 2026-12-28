@@ -27,3 +27,10 @@ Yes, until 1 January (`run2/lock/2_build.md`). One heavy calculation on this PC 
 
 ## Out of scope; stop and park if
 No simple shape brings it under yield.
+
+## From LEVER-MAGNET's audit (12-27)
+- Solve the landing on MidPlateV2 **with the strip pockets of LEVER-MAGNET in the plate** (its latest version on `run2/LEVER-MAGNET`). In the front-held bound the slot's edge above the pocket reads 345 MPa per 1000 N (328 today), the slot's bottom end about 795; at the estimated 1.7 to 2.2 kN per plate both pass 460 if all the force goes there. No landing passes yet, today's plates included.
+- If you add a pad or move where the lever touches, run `docs/cad/LEVER-MAGNET/room.py` again: worst case the bar's metal is 0.15 mm from the body's magnet, and the squash at the kick takes 0.05 to 0.11 of it.
+
+## From LEVER-RING's audit (12-27)
+The same kick is over yield at the lever's own crank pin holes, today's shape and the new one (elastic 782 MPa in the arm, 877 in the mid arm, of 460, at 2708 N, an upper bound; a local dent, 0.8 to 1.6 % plastic strain, 331 MPa one mm away). The ring and edge rounds don't cure it. So judge a softer touch (pad, or a contact spot that gives) for both: the peak force it leaves, at the plates and at the crank pin. First check that LEVER-RING's 2708 N and your 1.7 to 2.2 kN per plate are the same event and say which is right.

@@ -152,7 +152,9 @@ function latchNote(marks, lt, L, dc) {
 }
 const NOTE_STOP = `The stop itself is not modelled: the lever arrives at the stow stop and is clamped there (angle at the
   stop, speed set to zero). The energy it arrives with is shown; where it goes (the stop's give, a rebound, the load on
-  the parts) is not computed here. TOY-STOP studies that load separately.`;
+  the parts) is not computed here. TOY-STOP studies that load separately.
+  <b>After the click keep your hand on the lever until it stops pushing (about 6 cm, hand calculation), then swing it
+  home gently:</b> letting go right after the click can bend the body (simulated, LEVER-LAND).`;
 
 // TOY-TRIG: what plays after the break (the strip's marker)
 const NOTE_SHOT = (f, R) => f && f.record.blocked ? `The trigger reached its break with the lever not fully home (<b>${f.record.blocked}</b>):

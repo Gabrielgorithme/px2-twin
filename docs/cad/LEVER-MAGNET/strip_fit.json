@@ -1,0 +1,76 @@
+{
+ "label": "computed on the CAD's solids",
+ "strip": {
+  "w": 4.8,
+  "t": 2.0,
+  "length": 9.0,
+  "break_x": 1.2,
+  "break_y": 0.8,
+  "volume_mm3": 69.12
+ },
+ "rows": {
+  "designed, centred (what asm_edit.py draws)": {
+   "to_plates_mm": [
+    0.05,
+    0.05
+   ],
+   "cuts_into_them_mm3": 0
+  },
+  "designed, 0.05 lower, on the pockets' lower wall": {
+   "to_plates_mm": [
+    0.0,
+    0.0
+   ],
+   "cuts_into_them_mm3": 0
+  },
+  "designed, on the lower wall and 0.05 to one end": {
+   "to_plates_mm": [
+    0.0,
+    0.0
+   ],
+   "cuts_into_them_mm3": 0
+  },
+  "breaks 1.1 x 0.7, centred": {
+   "to_plates_mm": [
+    0.05,
+    0.05
+   ],
+   "cuts_into_them_mm3": 0
+  },
+  "breaks 1.1 x 0.7, on the lower wall": {
+   "to_plates_mm": [
+    0.0,
+    0.0
+   ],
+   "cuts_into_them_mm3": 0
+  },
+  "breaks 1.0 x 0.7, centred": {
+   "to_plates_mm": [
+    0.05,
+    0.05
+   ],
+   "cuts_into_them_mm3": 0
+  },
+  "breaks 1.0 x 0.7, on the lower wall": {
+   "to_plates_mm": [
+    0.0,
+    0.0
+   ],
+   "cuts_into_them_mm3": 0
+  },
+  "breaks 0.7 x 0.7, centred": {
+   "to_plates_mm": [
+    0.019,
+    0.019
+   ],
+   "cuts_into_them_mm3": 0
+  },
+  "breaks 0.7 x 0.7, on the lower wall": {
+   "to_plates_mm": [
+    0.0,
+    0.0
+   ],
+   "cuts_into_them_mm3": 0.0125
+  }
+ }
+}

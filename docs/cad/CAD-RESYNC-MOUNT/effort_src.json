@@ -1,0 +1,142 @@
+{
+ "label": "simulated on assumed inputs",
+ "loads_N": {
+  "shot": {
+   "Ts": 1520.0,
+   "Tp": 880.0,
+   "pin": 2020.0,
+   "clamp": 1720.0
+  },
+  "dry_fire": {
+   "Ts": 5050.0,
+   "Tp": 3100.0,
+   "pin": 4750.0,
+   "clamp": 3920.0
+  }
+ },
+ "mount": {
+  "pocket": {
+   "Ts_N": 5050.0,
+   "MPa": 389.8,
+   "coarser_MPa": 380.4
+  },
+  "rear_corner": {
+   "Ts_N": 5050.0,
+   "MPa": 356.7
+  },
+  "hole_edge_fatigue": {
+   "at_N_MPa": [
+    [
+     1520.0,
+     148.4
+    ],
+    [
+     5050.0,
+     173.3
+    ]
+   ],
+   "note": "u of docs/dryfire/parts/knob_edge.json shots (steady squeeze and swing, Goodman) times 338 MPa"
+  },
+  "knob": {
+   "at_N_MPa": [
+    [
+     0.0,
+     208.5
+    ],
+    [
+     5050.0,
+     296.8
+    ]
+   ],
+   "note": "screw's squeeze alone, and the higher of the two dry-fire solves (groove floors D17.4 and D15.0)"
+  },
+  "knob_fatigue": {
+   "at_N_MPa": [
+    [
+     1520.0,
+     188.5
+    ],
+    [
+     5050.0,
+     345.4
+    ]
+   ],
+   "small_groove_over_big": 1.672,
+   "note": "as KNOB-EDGE's edge: Goodman on the squeeze-alone and dry-fire solves, the swing raised by the small groove's factor and scaled to the shot, times 338 MPa"
+  },
+  "screw_core": {
+   "at_N_MPa": [
+    [
+     0.0,
+     454.2
+    ],
+    [
+     5050.0,
+     771.5
+    ]
+   ],
+   "note": "squeeze alone raised to the tightest screw, 9.2 kN; dry fire as solved at 9.2 kN (nut and washer in one piece, which reads high: KNOB-EDGE)"
+  },
+  "screw_swing": {
+   "Ts_N": 5050.0,
+   "half_swing_MPa": 68.8,
+   "note": "largest half difference of the two KNOB-EDGE solves in the thread core, 0 to 5050 N"
+  }
+ },
+ "holder": {
+  "dry_clamp_N": 3920.0,
+  "dry_MPa": 266.6,
+  "shot_clamp_N": 1608.0,
+  "shot_MPa": 215.4,
+  "shot_fatigue_u": 0.611,
+  "shot_fatigue_eq_MPa": 206.5,
+  "note": "slipping joint, screws at 2.69 kN (docs/dryfire/holder_pinhole)"
+ },
+ "table": {
+  "cams": {
+   "shot": 0.636,
+   "dry_fire": 1.645,
+   "from": "this file, cam (the saved cam's own solves, linear in the load)"
+  },
+  "tensioner": {
+   "shot": 0.439,
+   "dry_fire": 0.847,
+   "from": "this file"
+  },
+  "cable_anchor": {
+   "shot": 0.558,
+   "dry_fire": 0.645,
+   "from": "this file"
+  },
+  "knob_screw": {
+   "shot": 0.509,
+   "dry_fire": 0.714,
+   "from": "this file"
+  },
+  "limb_tips": {
+   "shot": 0.697,
+   "dry_fire": 1.204,
+   "from": "cord/parts.json; this file, clamp"
+  },
+  "riser": {
+   "shot": 0.4664,
+   "dry_fire": 0.7811,
+   "from": "cord/parts.json, settle/parts.json"
+  },
+  "axle_pin": {
+   "shot": 0.6154,
+   "dry_fire": 0.5641,
+   "from": "cord/parts.json (fatigue, 951.6 MPa), settle/parts.json (yield)"
+  },
+  "string": {
+   "shot": 0.3182,
+   "dry_fire": 1.0571,
+   "from": "cord/parts.json, settle/parts.json (STR-SIZE's strengths, assumed)"
+  },
+  "rear_holder": {
+   "shot": 0.654,
+   "dry_fire": 0.58,
+   "from": "this file"
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "label": "simulated, linear, one density; E 26 MPa assumed",
+ "N_per_0p1mm": {
+  "today_screw": 38.66,
+  "today_hole": 33.12,
+  "new": 35.68
+ }
+}

@@ -1,0 +1,520 @@
+{
+ "label": "load simulated; joint by hand on a stiff cap (upper value), friction 0.10 to 0.20 assumed",
+ "torque_Nm": 1.2,
+ "clamp_N": {
+  "friction 0.1": 2225,
+  "friction 0.14": 1660,
+  "friction 0.2": 1202
+ },
+ "thread": {
+  "engaged_mm": 2.9,
+  "yields_at_N": 5255,
+  "breaks_at_N": 6553
+ },
+ "rows": [
+  {
+   "case": "today, dry fire 4750 N",
+   "friction": 0.1,
+   "clamp_N": 2225,
+   "pull_on_cap_N": 3295,
+   "sideways_N": 1490,
+   "screw_N": 3635,
+   "open_share": 0.53,
+   "grip_mu02_N": 574,
+   "screw_vm_MPa": 856,
+   "bend_skin_MPa": 179,
+   "u_fatigue_25000": 0.97,
+   "u_thread": 0.69,
+   "u": {
+    "8.8": [
+     1.34,
+     1.13
+    ],
+    "10.9": [
+     0.91,
+     0.87
+    ],
+    "12.9": [
+     0.78,
+     0.74
+    ]
+   }
+  },
+  {
+   "case": "today, dry fire 4750 N",
+   "friction": 0.14,
+   "clamp_N": 1660,
+   "pull_on_cap_N": 3295,
+   "sideways_N": 1490,
+   "screw_N": 3390,
+   "open_share": 0.6,
+   "grip_mu02_N": 533,
+   "screw_vm_MPa": 810,
+   "bend_skin_MPa": 247,
+   "u_fatigue_25000": 1.22,
+   "u_thread": 0.65,
+   "u": {
+    "8.8": [
+     1.27,
+     1.05
+    ],
+    "10.9": [
+     0.86,
+     0.81
+    ],
+    "12.9": [
+     0.74,
+     0.69
+    ]
+   }
+  },
+  {
+   "case": "today, dry fire 4750 N",
+   "friction": 0.2,
+   "clamp_N": 1202,
+   "pull_on_cap_N": 3295,
+   "sideways_N": 1490,
+   "screw_N": 3290,
+   "open_share": 0.64,
+   "grip_mu02_N": 513,
+   "screw_vm_MPa": 789,
+   "bend_skin_MPa": 307,
+   "u_fatigue_25000": 1.48,
+   "u_thread": 0.63,
+   "u": {
+    "8.8": [
+     1.23,
+     1.02
+    ],
+    "10.9": [
+     0.84,
+     0.79
+    ],
+    "12.9": [
+     0.72,
+     0.67
+    ]
+   }
+  },
+  {
+   "case": "today, dry fire 4750 N, finer",
+   "friction": 0.1,
+   "clamp_N": 2225,
+   "pull_on_cap_N": 3199,
+   "sideways_N": 1572,
+   "screw_N": 3551,
+   "open_share": 0.52,
+   "grip_mu02_N": 572,
+   "screw_vm_MPa": 850,
+   "bend_skin_MPa": 172,
+   "u_fatigue_25000": 0.94,
+   "u_thread": 0.68,
+   "u": {
+    "8.8": [
+     1.33,
+     1.1
+    ],
+    "10.9": [
+     0.9,
+     0.85
+    ],
+    "12.9": [
+     0.77,
+     0.72
+    ]
+   }
+  },
+  {
+   "case": "today, dry fire 4750 N, finer",
+   "friction": 0.14,
+   "clamp_N": 1660,
+   "pull_on_cap_N": 3199,
+   "sideways_N": 1572,
+   "screw_N": 3293,
+   "open_share": 0.6,
+   "grip_mu02_N": 529,
+   "screw_vm_MPa": 803,
+   "bend_skin_MPa": 240,
+   "u_fatigue_25000": 1.17,
+   "u_thread": 0.63,
+   "u": {
+    "8.8": [
+     1.25,
+     1.02
+    ],
+    "10.9": [
+     0.85,
+     0.79
+    ],
+    "12.9": [
+     0.73,
+     0.67
+    ]
+   }
+  },
+  {
+   "case": "today, dry fire 4750 N, finer",
+   "friction": 0.2,
+   "clamp_N": 1202,
+   "pull_on_cap_N": 3199,
+   "sideways_N": 1572,
+   "screw_N": 3190,
+   "open_share": 0.64,
+   "grip_mu02_N": 508,
+   "screw_vm_MPa": 781,
+   "bend_skin_MPa": 299,
+   "u_fatigue_25000": 1.43,
+   "u_thread": 0.61,
+   "u": {
+    "8.8": [
+     1.22,
+     0.99
+    ],
+    "10.9": [
+     0.83,
+     0.76
+    ],
+    "12.9": [
+     0.71,
+     0.65
+    ]
+   }
+  },
+  {
+   "case": "one-piece, dry fire 4750 N",
+   "friction": 0.1,
+   "clamp_N": 2225,
+   "pull_on_cap_N": 2839,
+   "sideways_N": 1728,
+   "screw_N": 3344,
+   "open_share": 0.47,
+   "grip_mu02_N": 549,
+   "screw_vm_MPa": 835,
+   "bend_skin_MPa": 136,
+   "u_fatigue_25000": 0.79,
+   "u_thread": 0.64,
+   "u": {
+    "8.8": [
+     1.3,
+     1.04
+    ],
+    "10.9": [
+     0.89,
+     0.8
+    ],
+    "12.9": [
+     0.76,
+     0.68
+    ]
+   }
+  },
+  {
+   "case": "one-piece, dry fire 4750 N",
+   "friction": 0.14,
+   "clamp_N": 1660,
+   "pull_on_cap_N": 2839,
+   "sideways_N": 1728,
+   "screw_N": 3007,
+   "open_share": 0.57,
+   "grip_mu02_N": 491,
+   "screw_vm_MPa": 776,
+   "bend_skin_MPa": 196,
+   "u_fatigue_25000": 0.98,
+   "u_thread": 0.57,
+   "u": {
+    "8.8": [
+     1.21,
+     0.93
+    ],
+    "10.9": [
+     0.83,
+     0.72
+    ],
+    "12.9": [
+     0.71,
+     0.61
+    ]
+   }
+  },
+  {
+   "case": "one-piece, dry fire 4750 N",
+   "friction": 0.2,
+   "clamp_N": 1202,
+   "pull_on_cap_N": 2839,
+   "sideways_N": 1728,
+   "screw_N": 2882,
+   "open_share": 0.62,
+   "grip_mu02_N": 467,
+   "screw_vm_MPa": 752,
+   "bend_skin_MPa": 255,
+   "u_fatigue_25000": 1.22,
+   "u_thread": 0.55,
+   "u": {
+    "8.8": [
+     1.17,
+     0.89
+    ],
+    "10.9": [
+     0.8,
+     0.69
+    ],
+    "12.9": [
+     0.68,
+     0.59
+    ]
+   }
+  },
+  {
+   "case": "one-piece, dry fire 4750 N, finer",
+   "friction": 0.1,
+   "clamp_N": 2225,
+   "pull_on_cap_N": 2910,
+   "sideways_N": 1761,
+   "screw_N": 3395,
+   "open_share": 0.48,
+   "grip_mu02_N": 551,
+   "screw_vm_MPa": 847,
+   "bend_skin_MPa": 142,
+   "u_fatigue_25000": 0.82,
+   "u_thread": 0.65,
+   "u": {
+    "8.8": [
+     1.32,
+     1.05
+    ],
+    "10.9": [
+     0.9,
+     0.81
+    ],
+    "12.9": [
+     0.77,
+     0.69
+    ]
+   }
+  },
+  {
+   "case": "one-piece, dry fire 4750 N, finer",
+   "friction": 0.14,
+   "clamp_N": 1660,
+   "pull_on_cap_N": 2910,
+   "sideways_N": 1761,
+   "screw_N": 3073,
+   "open_share": 0.58,
+   "grip_mu02_N": 496,
+   "screw_vm_MPa": 790,
+   "bend_skin_MPa": 203,
+   "u_fatigue_25000": 1.01,
+   "u_thread": 0.58,
+   "u": {
+    "8.8": [
+     1.23,
+     0.95
+    ],
+    "10.9": [
+     0.84,
+     0.74
+    ],
+    "12.9": [
+     0.72,
+     0.63
+    ]
+   }
+  },
+  {
+   "case": "one-piece, dry fire 4750 N, finer",
+   "friction": 0.2,
+   "clamp_N": 1202,
+   "pull_on_cap_N": 2910,
+   "sideways_N": 1761,
+   "screw_N": 2953,
+   "open_share": 0.63,
+   "grip_mu02_N": 473,
+   "screw_vm_MPa": 767,
+   "bend_skin_MPa": 262,
+   "u_fatigue_25000": 1.26,
+   "u_thread": 0.56,
+   "u": {
+    "8.8": [
+     1.2,
+     0.92
+    ],
+    "10.9": [
+     0.82,
+     0.71
+    ],
+    "12.9": [
+     0.7,
+     0.6
+    ]
+   }
+  },
+  {
+   "case": "today, shot 1815 N",
+   "friction": 0.1,
+   "clamp_N": 2225,
+   "pull_on_cap_N": 1019,
+   "sideways_N": 634,
+   "screw_N": 2631,
+   "open_share": 0.0,
+   "grip_mu02_N": 734,
+   "screw_vm_MPa": 599,
+   "bend_skin_MPa": 44,
+   "u_fatigue_25000": 0.29,
+   "u_thread": 0.5,
+   "u": {
+    "8.8": [
+     0.94,
+     0.82
+    ],
+    "10.9": [
+     0.64,
+     0.63
+    ],
+    "12.9": [
+     0.54,
+     0.54
+    ]
+   }
+  },
+  {
+   "case": "today, shot 1815 N",
+   "friction": 0.14,
+   "clamp_N": 1660,
+   "pull_on_cap_N": 1019,
+   "sideways_N": 634,
+   "screw_N": 2066,
+   "open_share": 0.0,
+   "grip_mu02_N": 508,
+   "screw_vm_MPa": 499,
+   "bend_skin_MPa": 44,
+   "u_fatigue_25000": 0.29,
+   "u_thread": 0.39,
+   "u": {
+    "8.8": [
+     0.78,
+     0.64
+    ],
+    "10.9": [
+     0.53,
+     0.49
+    ],
+    "12.9": [
+     0.45,
+     0.42
+    ]
+   }
+  },
+  {
+   "case": "today, shot 1815 N",
+   "friction": 0.2,
+   "clamp_N": 1202,
+   "pull_on_cap_N": 1019,
+   "sideways_N": 634,
+   "screw_N": 1608,
+   "open_share": 0.1,
+   "grip_mu02_N": 326,
+   "screw_vm_MPa": 422,
+   "bend_skin_MPa": 44,
+   "u_fatigue_25000": 0.29,
+   "u_thread": 0.31,
+   "u": {
+    "8.8": [
+     0.66,
+     0.5
+    ],
+    "10.9": [
+     0.45,
+     0.38
+    ],
+    "12.9": [
+     0.38,
+     0.33
+    ]
+   }
+  },
+  {
+   "case": "one-piece, shot 1815 N",
+   "friction": 0.1,
+   "clamp_N": 2225,
+   "pull_on_cap_N": 886,
+   "sideways_N": 656,
+   "screw_N": 2543,
+   "open_share": 0.0,
+   "grip_mu02_N": 755,
+   "screw_vm_MPa": 586,
+   "bend_skin_MPa": 39,
+   "u_fatigue_25000": 0.25,
+   "u_thread": 0.48,
+   "u": {
+    "8.8": [
+     0.92,
+     0.79
+    ],
+    "10.9": [
+     0.62,
+     0.61
+    ],
+    "12.9": [
+     0.53,
+     0.52
+    ]
+   }
+  },
+  {
+   "case": "one-piece, shot 1815 N",
+   "friction": 0.14,
+   "clamp_N": 1660,
+   "pull_on_cap_N": 886,
+   "sideways_N": 656,
+   "screw_N": 1977,
+   "open_share": 0.0,
+   "grip_mu02_N": 529,
+   "screw_vm_MPa": 487,
+   "bend_skin_MPa": 39,
+   "u_fatigue_25000": 0.25,
+   "u_thread": 0.38,
+   "u": {
+    "8.8": [
+     0.76,
+     0.61
+    ],
+    "10.9": [
+     0.52,
+     0.47
+    ],
+    "12.9": [
+     0.44,
+     0.4
+    ]
+   }
+  },
+  {
+   "case": "one-piece, shot 1815 N",
+   "friction": 0.2,
+   "clamp_N": 1202,
+   "pull_on_cap_N": 886,
+   "sideways_N": 656,
+   "screw_N": 1519,
+   "open_share": 0.0,
+   "grip_mu02_N": 345,
+   "screw_vm_MPa": 411,
+   "bend_skin_MPa": 39,
+   "u_fatigue_25000": 0.25,
+   "u_thread": 0.29,
+   "u": {
+    "8.8": [
+     0.64,
+     0.47
+    ],
+    "10.9": [
+     0.44,
+     0.36
+    ],
+    "12.9": [
+     0.37,
+     0.31
+    ]
+   }
+  }
+ ]
+}
