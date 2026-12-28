@@ -353,11 +353,13 @@ def _rel(a, b) -> float:
 
 # PLAY-EDGES (TOY-FE-SHOT's auditor, 12-22): READ_JS leaves out a part still loading, so a part that stays grey through the
 # shot was not seen. After settle() the four parts the shot loads through several cases are there, drawn from all of them
-SHOT_PARTS = ("RiserLeft#1", "RiserRight#1", "RearLimbHolder#1", "RearLimbHolder#2")
+# (the risers: mode 2, two solves added up). The rear holders' joint can slip since 12-27, so their shot is one solve of the
+# whole event: mode 1 (HOLDER-PINHOLE, CAD-RESYNC-MOUNT)
+SHOT_PARTS = {"RiserLeft#1": 2, "RiserRight#1": 2, "RearLimbHolder#1": 1, "RearLimbHolder#2": 1}
 
 
 def _shot_parts_missing(parts: dict) -> dict:
-    return {n: parts[n]["mode"] if n in parts else "not painted" for n in SHOT_PARTS if n not in parts or parts[n]["mode"] != 2}
+    return {n: parts[n]["mode"] if n in parts else "not painted" for n, mode in SHOT_PARTS.items() if n not in parts or parts[n]["mode"] != mode}
 
 
 def _play_check(name: str, rd: dict) -> list[str]:
