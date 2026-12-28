@@ -1,7 +1,7 @@
 # AXLE-PLAY: with the limb's real play the axle is strong enough, but the clamp gets too near the cam in a dry fire; axle 26.3 instead of 26.1, pocket opening stays 0.10
 
-## Result (session 1, 2026-12-28)
-Status: continue. Only the CalculiX cross-check is missing: it never left Winder's queue in this session. The answer below doesn't wait for it (see "How sure").
+## Result (sessions 1 and 2, 2026-12-28)
+Status: continue. Only the CalculiX cross-check is missing: it was sent twice and never left Winder's queue. The answer below doesn't wait for it (see "How sure").
 - **For BOW-EDITS-CAD: pocket ends opened 0.10 mm (0.05-0.15), as LIMB-PRESS. Axle drawn 26.2, cut 26.3 +-0.1** (= both bores' measured depths + 9.2 + 0 to 0.2), ends R1 as before.
 - **Why longer:** at 26.1 the lighter clamp with the opened pocket comes 0.37 of the 0.40 mm towards the cam in a dry fire; at 26.0 it touches (0.41). At 26.3: 0.25; over 26.2-26.4: 0.31-0.20. On heavier loads (rule 28's 4750 N, AXLE-BEND's traces) 0.34 at worst, 0.06 left.
 - **At 26.3-26.4 the axle is up to 0.2 longer than the room between the bore floors.** It holds the clamps up to 0.1 mm further out each; that costs 31-34 N on its ends at full draw.
@@ -48,6 +48,7 @@ Not modelled: any play of the limb about its own length (4 mrad of it, tried, ch
 - 2026-12-28 Decided: `dyn.py` keeps its old path when `play` is not given (525.5 and 1696.2 MPa come back exactly); the lighter clamp's inertia is worked out from its solid.
 
 ## Next steps
-Only the cross-check is left. No solve was started: both requests waited on Winder from about 09:25 and 09:54 to 11:27 behind longer jobs, then I withdrew them, because a request dies with the session that sent it.
-1. Send both at once, each in its own background process: `python -m docs.axle_play.crosscheck_one shot` and `... dry` (44 000 nodes; LIMB-PRESS's same mesh took 46 min and 3.8 GB, too big for this PC). A background command here ends after 2 hours, queue included: start them when Winder's long lane is nearly free.
-2. Each writes `docs/axle_play/crosscheck_<shot|dry>.json` with `mean_1mm_MPa`: `press.json`'s value (63.9 shot, 96.8 dry), CalculiX's, and CalculiX's scaled to the same force on the axle-side wall. Within about 10 %, or say why not. Add the two numbers to the table and set the status to ready.
+Only the cross-check is left (spec step 4); no solve has started yet. Session 1: both requests waited about 2 h. Session 2: sent 11:28, set aside at some point from 11:38 to 11:51 by the coordinator's `front_pids.py`, which lets other tasks' solves go first; still aside at 12:31 with more solves ahead, so withdrawn (both are `cancelled_req_*` in the queue, their processes stopped).
+1. Another session that just waits will fail the same way. A solve takes 46 to 70 min on this mesh, one at a time in the long lane, and a background command here ends after 2 hours. Start it only when the coordinator puts these two in front with `front_pids.py`, or at night with the long lane empty.
+2. `python -m docs.axle_play.crosscheck_one shot` and `... dry`, each in its own background process (44 000 nodes, 3.8 GB or more: too big for this PC). The meshes are cached, so each is in the queue within seconds. The coarser mesh is no substitute: LIMB-PRESS found it 8 to 31 % off. Nor is the short lane: it is for 5-minute solves.
+3. Each writes `docs/axle_play/crosscheck_<shot|dry>.json` with `mean_1mm_MPa`: `press.json`'s value (63.9 shot, 96.8 dry), CalculiX's, and CalculiX's scaled to the same force on the axle-side wall. Within about 10 %, or say why not. Add the two numbers to the table and set the status to ready.
