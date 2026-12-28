@@ -7,6 +7,10 @@ LIMBCLAMP-ONE says yes to the one-piece clamp, but leaves the limb itself open: 
 - `docs/handoffs/LIMBCLAMP-ONE.md`, `docs/limbclamp_one/pocket.py` (contact model, cases `new:shot`, `old:shot`, `old:dry:0.7`) and `pocket.json`; today's clamp on the finer mesh may be finished in the Winder cache.
 - `docs/handoffs/LIMB-ROOT.md`: strength across the fibres 100 MPa (70 to 140, assumed). Loads: `shot.json` there; dry fire limb end 3920 N, axle 4750 N.
 
+## Work done ahead (coordinator's side study, unaudited): `C:/PX2work/scratch/ahead/LIMB-PRESS/AHEAD.md`
+Check its sources before using a number. It proposes 130 MPa static (91 to 185) and 80 MPa at 25 000 cycles (50 to 120, inferred, weak), a 1 x 1 mm mean as the measure (assumed: no source gives a length), and as shape a flat load wall with a very shallow crown (R400, 0.07 mm deep at the mouth), wall relieved 0.03 mm before z 12.55. Three warnings from it: the resin is unknown (epoxy or polyester), so don't take the epoxy values as the middle; the elements at the edge were 0.7 to 1.1 mm wide while the peak is 0.1 to 0.3 mm wide by hand, so 185 / 182 MPa is not proof of convergence; the crown needs a depth his hobby mill just about holds, and it lets the limb tilt more unless the play drops.
+Solve the crown at 0.03, 0.07 and 0.12 mm depth, so the answer doesn't hang on a perfect cut.
+
 ## Steps
 1. **The limit, sourced.** Strength of a unidirectional glass/epoxy limb pressed across its fibres: static, and repeated (25 000 cycles), from papers or data sheets with the page. Say what kind of value it is (whole coupon or local peak) and compare like with like: a node's peak at a tight edge is not a coupon's mean. State the averaging length or area used and where it comes from.
 2. **The load, solved.** Shot and dry fire, today's clamp and the new one, two densities where u is 0.6 or more, both judged by the measure of step 1.
