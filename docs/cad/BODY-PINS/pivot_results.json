@@ -162,5 +162,46 @@
    ]
   ],
   "contact peak": 2597
+ },
+ "old:stop:0:0.3": {
+  "key": "27b37e36377ecc1d",
+  "nodes": 19500,
+  "arm at the hole": [
+   290,
+   [
+    1.45,
+    -0.37,
+    -6.1
+   ]
+  ],
+  "arm 1 mm off the hole": [
+   121,
+   [
+    2.46,
+    -0.84,
+    -6.1
+   ]
+  ],
+  "arm floor": [
+   14,
+   [
+    0.36,
+    -5.72,
+    -10.4
+   ]
+  ],
+  "pin bending, at |y|": [
+   135,
+   11.75
+  ],
+  "plate at its hole": [
+   267,
+   [
+    -1.48,
+    0.26,
+    -6.0
+   ]
+  ],
+  "contact peak": 411
  }
 }
