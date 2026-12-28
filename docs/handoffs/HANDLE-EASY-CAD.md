@@ -3,7 +3,7 @@
 ## Result (session 1, 2026-12-28)
 Status: continue. The drawing, comparison and fit are done; the owed solves on the drawn halves are not.
 - **Saved on his files, 0 rebuild errors:** 17 handle parts, 4 new screw files, `A. Handles` (6, 30, 60, 90, 118.75 deg) and `PX2` (reopened from disk, Load and Preload). Only 19 of the 211 files compared changed. Nothing outside the handle moved more than 0.0027 mm.
-- **Against the plan:** pin holes, key slots and key within 0.06 mm. Not everything meets 0.2 elsewhere: rounds the planned solid does not have, up to 0.48, and one spot of 0.92 at the right half's top front (list below).
+- **Against the plan:** pin holes, key slots and the key's carrying faces within 0.06 mm. Not everything meets 0.2 elsewhere: a key spot of 0.58, rounds the planned solid does not have, up to 0.48, and one spot of 0.92 at the right half's top front (list below).
 - **Fold, 47 positions, drawn parts:** no overlap over 0.07 mm3. It ran with the halves' R1.0 stop round and before the last 0.1 mm of the room's rear wall; saved is R0.5.
 - **Stop edge, 200 N across the grip (assumed hand load):** the peak node at the flat's front corner is NOT converged, so the plan's gate (two meshes within 5 %) is not met: highest read 387 MPa, u 0.84 of yield 460 but 1.14 of fatigue 338. 0.3 mm away the readings are 205 to 216 MPa, u 0.47 of yield, 0.64 of fatigue. Drawn with it on the coordinator's go.
 - **PX2 repaired on the way:** the mate of the handle's second screw was off in Load, before this task; on now.
