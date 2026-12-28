@@ -3979,7 +3979,7 @@
    "id": "TRIGGER-TOUCH",
    "tier": 1,
    "mode": "auto",
-   "needs_sw": "read",
+   "needs_sw": "none",
    "priority": 40,
    "deps": [
     "SMALL-EDITS-CAD"
