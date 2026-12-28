@@ -32,10 +32,11 @@ def web_metal(r=B.WEB_R):
     return air.difference(air.buffer(-r, quad_segs=100).buffer(r, quad_segs=100)).intersection(shapely.box(0, 14, 9, 24)).buffer(-1e-3).buffer(1e-3)
 
 
-def least(metal, y0, y1, parts, skip, poses, mover=None):
-    """least gap of the added prism to the other parts: {part: (gap, pose)}. poses: [(tag, {group: (from, to)})]; mover turns the metal itself"""
+def least(metal, y0, y1, parts, skip, poses, mover=None, way=None):
+    """least gap of the added prism to the other parts: {part: (gap, pose)}. poses: [(tag, {group: (from, to)})]; mover turns the metal itself;
+    way: the metal's outline where the parts are stowed, when their path only brings them near it later"""
     out = {}
-    pts = {n: R.sample(t, 0.0, y1 + 3, shapely.get_coordinates(metal), 40.0) for n, t in parts.items() if not any(s in n for s in skip)}
+    pts = {n: R.sample(t, 0.0, y1 + 3, shapely.get_coordinates(metal) if way is None else way, 40.0) for n, t in parts.items() if not any(s in n for s in skip)}
     for k, (tag, F) in enumerate(poses):
         m = metal if mover is None else shapely.transform(metal, lambda p, a=tag: mover(p, a))
         tree = cKDTree(shapely.get_coordinates(shapely.segmentize(m, 0.05)))   # its edge every 0.05
@@ -74,10 +75,12 @@ def main():
         return np.c_[q[:, 0] * c - q[:, 1] * s, q[:, 0] * s + q[:, 1] * c] + TPIV
     # pulled: the blade below the pivot goes to the rear, x down: a negative angle in (x, z)
     still = {n: t for n, t in parts.items() if R.group(n) != "midarm"}
-    res["added_web_metal_to_others_mm_through_the_pull"] = least(web, 0.0, 5.25, still, ("Trigger",), [(float(a), None) for a in np.arange(0, -STOP_DEG - 0.5, -1.0)], turn)
+    res["added_web_metal_to_others_mm_through_the_pull"] = least(web, 0.0, 5.25, still, ("Trigger", "M3x6"), [(float(a), None) for a in np.arange(0, -STOP_DEG - 0.5, -1.0)], turn)
     print(res["added_web_metal_to_others_mm_through_the_pull"], flush=True)
+    # M3x6 is the screw that holds the two trigger halves together: it turns with them
     arms = {n: t for n, t in parts.items() if R.group(n) == "midarm"}
-    res["added_web_metal_to_todays_mid_arm_last_5mm"] = least(web, 0.0, 5.25, arms, ("Trigger",), [((R.STOP + b, 0.0), {g: (F0[g], R.frames(R.STOP + b, 0.0)[g]) for g in ("midarm",)}) for b in (0, .2, .45, 1, 2, 3, 5)])
+    res["added_web_metal_to_todays_mid_arm_last_5mm"] = least(web, 0.0, 5.25, arms, ("Trigger",), [((R.STOP + b, 0.0), {g: (F0[g], R.frames(R.STOP + b, 0.0)[g]) for g in ("midarm",)}) for b in (0, .2, .45, 1, 2, 3, 5)],
+        way=R.xf(shapely.get_coordinates(web), R.frames(R.STOP, 0.0)["midarm"], F0["midarm"]))
     print(res["added_web_metal_to_todays_mid_arm_last_5mm"], flush=True)
     finger = shapely.Point(trig_to_b([[-2.9 + 9.0 + 1.016, 29.13]])[0]).buffer(9.0)
     tl = T(E.outline("TriggerLeft", -1.0), trig_to_b)
