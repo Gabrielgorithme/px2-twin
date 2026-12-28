@@ -1,11 +1,13 @@
 """STRING-FRONT: shots with a bolt, the bolt guide and the deck in the string's way. One record per run in runs.json (a record there is not run again).
 
     python -m docs.string_front.study check             no contact, no air, level string: must repeat docs/limbclamp_one/shot.json
-    python -m docs.string_front.study shots | draws | inputs [workers]
+    python -m docs.string_front.study shots | e35 | draws | inputs [workers]
+    python -m docs.string_front.study table
 
 shots   154, 190, 250, 400 gr and 186 to 194 gr, today's limb clamp (old) and LIMBCLAMP-ONE's (new), contact on, 80 ms.
 draws   190 gr, 18 sets of inputs over STRING-SWING's ranges and the shot's cord stiffness, the two clamps by turns: the later swings are chaotic, one run is chance.
 inputs  one input at a time.
+e35     `shots` with the limb at 35 GPa on the same strings; everything else here is the design case, 37.
 Model: docs/dryfire/swing/model.py (his string free to climb) with the bolt; tip weights as docs/limbclamp_one/shot.py. The guide and the plates are cut from the CAD export
 of 12-27 (R20 at the slope's foot), read from data/meshes, or from scratch/px2_2026-12-27.glb while that set is not on main.
 Needs scratch/settle as docs/dryfire/settle/study.py says. Forces on the whole guide (both sides), N, mm, ms. Simulated on assumed inputs."""
@@ -48,6 +50,7 @@ def draws(n: int = 18) -> dict:
 GROUPS = {
     "check": {f"check {g} gr {t}": SHOT | FLAT | dict(bolt_kg=g * G) for g in (190, 400) for t in ("old", "new")},
     "shots": {f"{g} gr {t}": SHOT | dict(bolt_kg=g * G) for g in (154, 190, 250, 400, 186, 188, 192, 194) for t in ("old", "new")},
+    "e35": {f"{g} gr E35 {t}": SHOT | dict(bolt_kg=g * G) for g in (154, 190, 250, 400, 186, 188, 192, 194) for t in ("old", "new")},
     "draws": draws(),
     "inputs": {f"190 gr, {n} new": SHOT | dict(bolt_kg=190 * G) | k for n, k in {
         "no contact": W.OFF, "wall 1e5": dict(k_wall=1e5), "wall 1e7": dict(k_wall=1e7), "string at the CAD sketch's height": dict(z_nut=25.389e-3, z_cam=25.389e-3)}.items()},
@@ -93,12 +96,13 @@ def outlines() -> dict:
     return dict(d=k["d"], x0=float(k["x0"]), z0=float(k["z0"]))
 
 
-def case(new: bool):
+def case(new: bool, e_gpa: float = 37.0):
     """The bow with its limb tips as they are, or with LIMBCLAMP-ONE's clamp (docs/limbclamp_one/shot.py `run`)."""
     from docs.limbclamp_one.shot import tip
 
     c = S.case("t5")
     su, a, z = c["ft"]["setup"], tip(new), tip(False)
+    c["ft"]["limb"]["ei"] *= e_gpa / 37.0  # case t5 is at 37: 2 limbs x 291.1 mm4
     b = su.family.bodies
     b["tip_rest_com_m"] = np.array(b["tip_rest_com_m"]) + (a["com"] - z["com"]) * 1e-3
     b["tip_rest_kg"] = a["g"] * 1e-3
@@ -143,7 +147,7 @@ def one(name: str, kw: dict, t_ms: float = T_MS) -> tuple[str, dict]:
 
     t0 = time.time()
     M._SD.update(outlines())
-    c = case(name.endswith("new"))
+    c = case(name.endswith("new"), 35.0 if "E35" in name else 37.0)
     b = M.SwingBow(c["ft"], M.Swing(**kw))
     r = b.run3(b.solve(b.guess(), b.held_nut()), t_ms)
     bad = np.flatnonzero(~(r["err"] < 0.01 * r["E0"]))
@@ -160,7 +164,24 @@ def one(name: str, kw: dict, t_ms: float = T_MS) -> tuple[str, dict]:
     return name, json.loads(json.dumps(rec, default=float))
 
 
+def table() -> None:
+    """The handoff's table, from runs.json. Slope: touches ahead of x -29."""
+    db = {n: r for n, r in json.loads(OUT.read_text(encoding="utf-8")).items() if isinstance(r, dict) and not n.startswith("check")}
+    near = ("186", "188", "190", "192", "194")
+    rows = [(f"{g} gr, E {e}, {t}", [r for n, r in db.items() if n.endswith(t) and "," not in n and ("E35" in n) == (e == 35) and (n[:3] in near if g == "186-194" else n.startswith(g))])
+            for g in ("154", "186-194", "250", "400") for e in (37, 35) for t in ("old", "new")] + [("draws, 190 gr, E 37", [r for n, r in db.items() if n.startswith("draw")])]
+    span = lambda v: f"{min(v):.4g} to {max(v):.4g}" if len(set(v)) > 1 else f"{v[0]:.4g}"  # noqa: E731
+    print("case | runs | first swing, x | furthest, x | touches | hardest N | on the slope: runs, touches, hardest N")
+    for n, rs in rows:
+        first = [max([s["x_mm"] for s in r["swings"] if s["t_ms"] < 11], default=-34.0) for r in rs]
+        on = [[q["push_N"] for q in r["guide"] if q["x_mm"] > -29] for r in rs]
+        print(" | ".join((n, str(len(rs)), span(first), span([r["furthest_x_mm"] for r in rs]), span([len(r["guide"]) for r in rs]), span([max(q["push_N"] for q in r["guide"]) for r in rs]),
+                          f"{sum(bool(o) for o in on)}, {span([len(o) for o in on])}, {max(max(o, default=0) for o in on):.0f}")))
+
+
 def main(a: list[str]) -> None:
+    if a == ["table"]:
+        return table()
     db = json.loads(OUT.read_text(encoding="utf-8")) if OUT.is_file() else {"label": "simulated on assumed inputs; mm, ms, N on the whole guide, both sides"}
     outlines()
     nw = int(a.pop()) if a[-1].isdigit() else 3
