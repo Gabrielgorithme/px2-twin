@@ -1,0 +1,445 @@
+{
+ "label": "simulated on CAD triangles, nominal",
+ "mesh": "px2_2026-12-27",
+ "poses": 507,
+ "near": [
+  {
+   "part": "MirrorSliderBody_MidPlateV2#1",
+   "moves_with": "static",
+   "strip": 0.0,
+   "strip_at": {
+    "rear_pin_x": null,
+    "at": [
+     -12.94,
+     -3.5,
+     2.6
+    ]
+   },
+   "magnet": 0.5,
+   "magnet_at": {
+    "rear_pin_x": null,
+    "at": [
+     -9.89,
+     -3.5,
+     0.43
+    ]
+   }
+  },
+  {
+   "part": "SliderBody_MidPlateV2#1",
+   "moves_with": "static",
+   "strip": 0.0,
+   "strip_at": {
+    "rear_pin_x": null,
+    "at": [
+     -12.94,
+     3.5,
+     2.6
+    ]
+   },
+   "magnet": 0.5,
+   "magnet_at": {
+    "rear_pin_x": null,
+    "at": [
+     -9.89,
+     3.5,
+     0.43
+    ]
+   }
+  },
+  {
+   "part": "4.3x0 Oblong Slider#2",
+   "moves_with": "rear",
+   "strip": 0.98,
+   "strip_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -13.86,
+     -4.41,
+     4.86
+    ]
+   },
+   "magnet": 2.99,
+   "magnet_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -14.29,
+     -3.2,
+     4.13
+    ]
+   }
+  },
+  {
+   "part": "4.3x0 Oblong Slider#1",
+   "moves_with": "rear",
+   "strip": 0.98,
+   "strip_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -13.86,
+     3.33,
+     4.86
+    ]
+   },
+   "magnet": 2.99,
+   "magnet_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -14.29,
+     3.2,
+     4.13
+    ]
+   }
+  },
+  {
+   "part": "Mirror2x1 Oblong Slider Trimmed#1",
+   "moves_with": "closer",
+   "strip": 1.15,
+   "strip_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -7.94,
+     -3.38,
+     5.52
+    ]
+   },
+   "magnet": 3.04,
+   "magnet_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -7.42,
+     -2.5,
+     5.39
+    ]
+   }
+  },
+  {
+   "part": "2x1 Oblong Slider Trimmed#1",
+   "moves_with": "closer",
+   "strip": 1.15,
+   "strip_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -7.94,
+     2.62,
+     5.52
+    ]
+   },
+   "magnet": 3.04,
+   "magnet_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -7.42,
+     2.5,
+     5.39
+    ]
+   }
+  },
+  {
+   "part": "PlateMidarmV2_M#1",
+   "moves_with": "midarm",
+   "strip": 1.65,
+   "strip_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -14.61,
+     -2.34,
+     4.72
+    ]
+   },
+   "magnet": 2.51,
+   "magnet_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -14.98,
+     0.0,
+     3.79
+    ]
+   }
+  },
+  {
+   "part": "PlateMidarmV2#1",
+   "moves_with": "midarm",
+   "strip": 1.65,
+   "strip_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -14.61,
+     0.16,
+     4.72
+    ]
+   },
+   "magnet": 2.51,
+   "magnet_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -14.98,
+     0.0,
+     3.79
+    ]
+   }
+  },
+  {
+   "part": "ArmSpacer#1",
+   "moves_with": "lever",
+   "strip": 4.14,
+   "strip_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -12.99,
+     -0.19,
+     -1.74
+    ]
+   },
+   "magnet": 2.15,
+   "magnet_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -7.87,
+     -2.3,
+     -1.74
+    ]
+   }
+  },
+  {
+   "part": "3x7.5 Dowel#2",
+   "moves_with": "carriage",
+   "strip": 2.19,
+   "strip_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -7.64,
+     -4.38,
+     6.52
+    ]
+   },
+   "magnet": 4.08,
+   "magnet_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -7.29,
+     -2.5,
+     6.44
+    ]
+   }
+  },
+  {
+   "part": "3x7.5 Dowel#1",
+   "moves_with": "carriage",
+   "strip": 2.19,
+   "strip_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -7.51,
+     2.5,
+     6.48
+    ]
+   },
+   "magnet": 4.09,
+   "magnet_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -7.15,
+     2.5,
+     6.43
+    ]
+   }
+  },
+  {
+   "part": "PlateArm_ M#1",
+   "moves_with": "lever",
+   "strip": 4.14,
+   "strip_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -12.97,
+     -4.5,
+     -1.74
+    ]
+   },
+   "magnet": 2.62,
+   "magnet_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -9.89,
+     -4.5,
+     -1.74
+    ]
+   }
+  },
+  {
+   "part": "PlateArm#1",
+   "moves_with": "lever",
+   "strip": 4.14,
+   "strip_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -12.97,
+     4.5,
+     -1.74
+    ]
+   },
+   "magnet": 2.62,
+   "magnet_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -9.89,
+     4.5,
+     -1.74
+    ]
+   }
+  },
+  {
+   "part": "IgliCoating#2",
+   "moves_with": "static",
+   "strip": 3.0,
+   "strip_at": {
+    "rear_pin_x": null,
+    "at": [
+     -12.98,
+     -7.5,
+     3.01
+    ]
+   },
+   "magnet": 4.5,
+   "magnet_at": {
+    "rear_pin_x": null,
+    "at": [
+     -9.89,
+     -7.5,
+     1.95
+    ]
+   }
+  },
+  {
+   "part": "PlateSliderV3_M#1",
+   "moves_with": "carriage",
+   "strip": 3.6,
+   "strip_at": {
+    "rear_pin_x": -19.84,
+    "at": [
+     -12.97,
+     -8.1,
+     4.35
+    ]
+   },
+   "magnet": 5.32,
+   "magnet_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -10.29,
+     -8.1,
+     3.87
+    ]
+   }
+  },
+  {
+   "part": "PlateSliderV3#1",
+   "moves_with": "carriage",
+   "strip": 3.6,
+   "strip_at": {
+    "rear_pin_x": -19.84,
+    "at": [
+     -12.97,
+     8.1,
+     4.35
+    ]
+   },
+   "magnet": 5.32,
+   "magnet_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -10.29,
+     8.1,
+     3.87
+    ]
+   }
+  },
+  {
+   "part": "5x33 Dowel#1",
+   "moves_with": "carriage",
+   "strip": 3.9,
+   "strip_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -16.77,
+     -4.06,
+     5.32
+    ]
+   },
+   "magnet": 4.75,
+   "magnet_at": {
+    "rear_pin_x": -19.18,
+    "at": [
+     -17.02,
+     -0.07,
+     4.75
+    ]
+   }
+  },
+  {
+   "part": "IgliCoating#1",
+   "moves_with": "static",
+   "strip": 5.5,
+   "strip_at": {
+    "rear_pin_x": null,
+    "at": [
+     -12.98,
+     10.0,
+     2.67
+    ]
+   },
+   "magnet": 6.0,
+   "magnet_at": null
+  },
+  {
+   "part": "M3x25#3",
+   "moves_with": "static",
+   "strip": 6.0,
+   "strip_at": null,
+   "magnet": 5.66,
+   "magnet_at": {
+    "rear_pin_x": null,
+    "at": [
+     -8.74,
+     -1.62,
+     -5.26
+    ]
+   }
+  },
+  {
+   "part": "M3x25#4",
+   "moves_with": "static",
+   "strip": 6.0,
+   "strip_at": null,
+   "magnet": 5.98,
+   "magnet_at": {
+    "rear_pin_x": null,
+    "at": [
+     -14.39,
+     -0.06,
+     -5.39
+    ]
+   }
+  }
+ ],
+ "lever_stop": {
+  "turns_deg": 0.447,
+  "touches_at": [
+   -6.38,
+   -0.0
+  ]
+ },
+ "magnet_gap": {
+  "2.2": {
+   "folded": 2.34,
+   "at_stop_least": 0.6,
+   "at_stop_all_errors": 0.2
+  },
+  "bar's own metal to the body's magnet, at the stop": {
+   "nominal": 0.4,
+   "all_errors": 0.15
+  }
+ },
+ "errors_0p40": "both magnets 0.1 thick, glue 0.05 under each, pocket 0.05 low, bar 0.05 high in its screw holes; for the bar's own metal only the body's magnet counts (0.25)"
+}

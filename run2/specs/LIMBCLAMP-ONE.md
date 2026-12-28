@@ -11,7 +11,7 @@ u target 0.85; 12-23 decisions on the clamp's accepted marks in a dry fire; `run
 
 ## Files
 - New: `docs/limbclamp_one/`, `docs/handoffs/LIMBCLAMP-ONE.md`
-- Must not change: the CAD (he sees the shape first), limits, checks
+- Must not change: the CAD (BOW-EDITS-CAD draws it if it passes; Gabriel 12-27: "Don't wait for me for CAD"), limits, checks
 
 ## Steps
 1. What the spacer and its two screws really do: do they squeeze the limb, or only hold the slot's width? If they squeeze it, what does the squeeze do for the limb (rocking, wear, sound, the pin's load), and does the closed pocket with 0.05 to 0.10 mm of play lose it? How would play be taken up (thin shim, tape, a fitted pocket)? Judge honestly: this can sink the idea.

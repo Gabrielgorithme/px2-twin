@@ -15,11 +15,16 @@ plate: line P35 under "Already on hand"), release block (7075, milled), eccentri
 strings, TPU cushions, the limb-clamp spacers (now black POM from your scrap, P31). Parts you already have are listed
 under "Already on hand" (no cost).
 
-## What the new folding handle needs (HANDLE-GRIP, 12-27)
+## What the new folding handle needs (HANDLE-GRIP and HANDLE-CAD-ASM, 12-27)
 
-Nothing ordered; the handle is not in the CAD yet.
+Nothing ordered. The handle is in the CAD since 12-27, but its grip halves are being redrawn for easier milling: **hold the plate, the walnut and the M5 screws until then.**
 - **New P44: HandleMiddle must be 7075-T6, not 6061-T6.** Its new tongue is the hook the handle locks on: 362 MPa in a knock (simulated, u 0.79 in 7075), 6061 yields at 276.
   20 mm plate, a piece about 75 x 45. Price not read, so not in the totals.
+- **New P46 and P47: 7075-T6 plate 20 mm for the other handle parts, and solid walnut.** No French price found in a search; not sourced.
+- **New P48, P49, P50: hardened dowels** 8 x 18 (2), 8 x 28 (2), 4 x 16 (1) at [visseriefixations.fr](https://www.visseriefixations.fr/goupilles/goupille-cylindrique-rectifiee-m6/acier-din-6325.html):
+  0.59, 0.52 and 0.15 € each, VAT included (seen 12-27; check stock and shipping, the page contradicts itself on the 8 x 18).
+- **New P51: dowel 6 x 20 with an M4 thread inside** (DIN 7979 D). **New P52: two small springs.** No offer found for the pin; the springs are not chosen yet.
+- **M4 x 30: 3 instead of 6** (F05, K13). The three M6 x 16 of the old handle now hold the bow piece (F07, K18). Small screws: F08, K24 to K27.
 
 ## What changed for the cable knobs (MOUNT-TAKEUP, 12-26)
 

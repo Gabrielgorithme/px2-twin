@@ -1,0 +1,328 @@
+{
+ "dry": {
+  "twist_Nm": 246.7,
+  "two ridges, today, friction 0.15, 3.5 kN": {
+   "turn_mrad": 7.12,
+   "limb_seat_moves_mm": [
+    0.222,
+    0.157
+   ],
+   "each_ridge_N": 3056,
+   "worst_shank_N": 2881,
+   "halves_meet_N": 548
+  },
+  "two ridges, today, friction 0.15, 3.5 kN, ridge half as stiff": {
+   "turn_mrad": 8.24,
+   "limb_seat_moves_mm": [
+    0.239,
+    0.198
+   ],
+   "each_ridge_N": 2661,
+   "worst_shank_N": 2932,
+   "halves_meet_N": 962
+  },
+  "two ridges, today, friction 0.15, 3.5 kN, ridge twice as stiff": {
+   "turn_mrad": 6.25,
+   "limb_seat_moves_mm": [
+    0.208,
+    0.129
+   ],
+   "each_ridge_N": 3361,
+   "worst_shank_N": 2799,
+   "halves_meet_N": 235
+  },
+  "two ridges, today, friction 0.15, 3.5 kN, shank half as stiff": {
+   "turn_mrad": 7.77,
+   "limb_seat_moves_mm": [
+    0.246,
+    0.167
+   ],
+   "each_ridge_N": 2903,
+   "worst_shank_N": 1693,
+   "halves_meet_N": 1815
+  },
+  "one ridge, flat top, friction 0.15, 3.5 kN": {
+   "turn_mrad": 8.24,
+   "limb_seat_moves_mm": [
+    0.239,
+    0.198
+   ],
+   "each_ridge_N": 5322,
+   "worst_shank_N": 2932,
+   "halves_meet_N": 962
+  },
+  "one ridge, flat top, friction 0.15, 3.5 kN, ridge half as stiff": {
+   "turn_mrad": 9.53,
+   "limb_seat_moves_mm": [
+    0.254,
+    0.243
+   ],
+   "each_ridge_N": 4201,
+   "worst_shank_N": 2940,
+   "halves_meet_N": 1449
+  },
+  "one ridge, flat top, friction 0.15, 3.5 kN, ridge twice as stiff": {
+   "turn_mrad": 7.12,
+   "limb_seat_moves_mm": [
+    0.222,
+    0.157
+   ],
+   "each_ridge_N": 6112,
+   "worst_shank_N": 2881,
+   "halves_meet_N": 548
+  },
+  "one ridge, flat top, friction 0.15, 3.5 kN, shank half as stiff": {
+   "turn_mrad": 8.86,
+   "limb_seat_moves_mm": [
+    0.263,
+    0.211
+   ],
+   "each_ridge_N": 5179,
+   "worst_shank_N": 1699,
+   "halves_meet_N": 2228
+  },
+  "two ridges, today, friction 0.1, 2.5 kN": {
+   "turn_mrad": 7.48,
+   "limb_seat_moves_mm": [
+    0.234,
+    0.163
+   ],
+   "each_ridge_N": 3034,
+   "worst_shank_N": 3130,
+   "halves_meet_N": 1114
+  },
+  "two ridges, today, friction 0.1, 2.5 kN, ridge half as stiff": {
+   "turn_mrad": 8.65,
+   "limb_seat_moves_mm": [
+    0.247,
+    0.203
+   ],
+   "each_ridge_N": 2775,
+   "worst_shank_N": 3121,
+   "halves_meet_N": 1535
+  },
+  "two ridges, today, friction 0.1, 2.5 kN, ridge twice as stiff": {
+   "turn_mrad": 6.63,
+   "limb_seat_moves_mm": [
+    0.225,
+    0.138
+   ],
+   "each_ridge_N": 3226,
+   "worst_shank_N": 3108,
+   "halves_meet_N": 767
+  },
+  "two ridges, today, friction 0.1, 2.5 kN, shank half as stiff": {
+   "turn_mrad": 8.07,
+   "limb_seat_moves_mm": [
+    0.258,
+    0.172
+   ],
+   "each_ridge_N": 2842,
+   "worst_shank_N": 1812,
+   "halves_meet_N": 2590
+  },
+  "one ridge, flat top, friction 0.1, 2.5 kN": {
+   "turn_mrad": 8.65,
+   "limb_seat_moves_mm": [
+    0.247,
+    0.203
+   ],
+   "each_ridge_N": 5550,
+   "worst_shank_N": 3121,
+   "halves_meet_N": 1535
+  },
+  "one ridge, flat top, friction 0.1, 2.5 kN, ridge half as stiff": {
+   "turn_mrad": 10.04,
+   "limb_seat_moves_mm": [
+    0.263,
+    0.254
+   ],
+   "each_ridge_N": 4512,
+   "worst_shank_N": 3092,
+   "halves_meet_N": 2009
+  },
+  "one ridge, flat top, friction 0.1, 2.5 kN, ridge twice as stiff": {
+   "turn_mrad": 7.48,
+   "limb_seat_moves_mm": [
+    0.234,
+    0.163
+   ],
+   "each_ridge_N": 6069,
+   "worst_shank_N": 3130,
+   "halves_meet_N": 1114
+  },
+  "one ridge, flat top, friction 0.1, 2.5 kN, shank half as stiff": {
+   "turn_mrad": 9.23,
+   "limb_seat_moves_mm": [
+    0.272,
+    0.214
+   ],
+   "each_ridge_N": 5296,
+   "worst_shank_N": 1796,
+   "halves_meet_N": 2966
+  }
+ },
+ "shot": {
+  "twist_Nm": 27.3,
+  "two ridges, today, friction 0.15, 3.5 kN": {
+   "turn_mrad": 0.29,
+   "limb_seat_moves_mm": [
+    0.009,
+    0.008
+   ],
+   "each_ridge_N": 185,
+   "worst_shank_N": 0,
+   "halves_meet_N": 0
+  },
+  "two ridges, today, friction 0.15, 3.5 kN, ridge half as stiff": {
+   "turn_mrad": 0.33,
+   "limb_seat_moves_mm": [
+    0.01,
+    0.009
+   ],
+   "each_ridge_N": 127,
+   "worst_shank_N": 0,
+   "halves_meet_N": 0
+  },
+  "two ridges, today, friction 0.15, 3.5 kN, ridge twice as stiff": {
+   "turn_mrad": 0.25,
+   "limb_seat_moves_mm": [
+    0.008,
+    0.007
+   ],
+   "each_ridge_N": 242,
+   "worst_shank_N": 0,
+   "halves_meet_N": 0
+  },
+  "two ridges, today, friction 0.15, 3.5 kN, shank half as stiff": {
+   "turn_mrad": 0.29,
+   "limb_seat_moves_mm": [
+    0.009,
+    0.008
+   ],
+   "each_ridge_N": 185,
+   "worst_shank_N": 0,
+   "halves_meet_N": 0
+  },
+  "one ridge, flat top, friction 0.15, 3.5 kN": {
+   "turn_mrad": 0.33,
+   "limb_seat_moves_mm": [
+    0.01,
+    0.009
+   ],
+   "each_ridge_N": 254,
+   "worst_shank_N": 0,
+   "halves_meet_N": 0
+  },
+  "one ridge, flat top, friction 0.15, 3.5 kN, ridge half as stiff": {
+   "turn_mrad": 0.36,
+   "limb_seat_moves_mm": [
+    0.01,
+    0.01
+   ],
+   "each_ridge_N": 156,
+   "worst_shank_N": 0,
+   "halves_meet_N": 0
+  },
+  "one ridge, flat top, friction 0.15, 3.5 kN, ridge twice as stiff": {
+   "turn_mrad": 0.29,
+   "limb_seat_moves_mm": [
+    0.009,
+    0.008
+   ],
+   "each_ridge_N": 371,
+   "worst_shank_N": 0,
+   "halves_meet_N": 0
+  },
+  "one ridge, flat top, friction 0.15, 3.5 kN, shank half as stiff": {
+   "turn_mrad": 0.33,
+   "limb_seat_moves_mm": [
+    0.01,
+    0.009
+   ],
+   "each_ridge_N": 254,
+   "worst_shank_N": 0,
+   "halves_meet_N": 0
+  },
+  "two ridges, today, friction 0.1, 2.5 kN": {
+   "turn_mrad": 0.7,
+   "limb_seat_moves_mm": [
+    0.024,
+    0.018
+   ],
+   "each_ridge_N": 279,
+   "worst_shank_N": 0,
+   "halves_meet_N": 0
+  },
+  "two ridges, today, friction 0.1, 2.5 kN, ridge half as stiff": {
+   "turn_mrad": 1.2,
+   "limb_seat_moves_mm": [
+    0.04,
+    0.031
+   ],
+   "each_ridge_N": 266,
+   "worst_shank_N": 0,
+   "halves_meet_N": 0
+  },
+  "two ridges, today, friction 0.1, 2.5 kN, ridge twice as stiff": {
+   "turn_mrad": 0.48,
+   "limb_seat_moves_mm": [
+    0.017,
+    0.012
+   ],
+   "each_ridge_N": 313,
+   "worst_shank_N": 0,
+   "halves_meet_N": 0
+  },
+  "two ridges, today, friction 0.1, 2.5 kN, shank half as stiff": {
+   "turn_mrad": 0.7,
+   "limb_seat_moves_mm": [
+    0.024,
+    0.018
+   ],
+   "each_ridge_N": 279,
+   "worst_shank_N": 0,
+   "halves_meet_N": 0
+  },
+  "one ridge, flat top, friction 0.1, 2.5 kN": {
+   "turn_mrad": 1.2,
+   "limb_seat_moves_mm": [
+    0.04,
+    0.031
+   ],
+   "each_ridge_N": 533,
+   "worst_shank_N": 0,
+   "halves_meet_N": 0
+  },
+  "one ridge, flat top, friction 0.1, 2.5 kN, ridge half as stiff": {
+   "turn_mrad": 1.91,
+   "limb_seat_moves_mm": [
+    0.063,
+    0.05
+   ],
+   "each_ridge_N": 475,
+   "worst_shank_N": 27,
+   "halves_meet_N": 0
+  },
+  "one ridge, flat top, friction 0.1, 2.5 kN, ridge twice as stiff": {
+   "turn_mrad": 0.7,
+   "limb_seat_moves_mm": [
+    0.024,
+    0.018
+   ],
+   "each_ridge_N": 559,
+   "worst_shank_N": 0,
+   "halves_meet_N": 0
+  },
+  "one ridge, flat top, friction 0.1, 2.5 kN, shank half as stiff": {
+   "turn_mrad": 1.2,
+   "limb_seat_moves_mm": [
+    0.04,
+    0.031
+   ],
+   "each_ridge_N": 533,
+   "worst_shank_N": 0,
+   "halves_meet_N": 0
+  }
+ }
+}

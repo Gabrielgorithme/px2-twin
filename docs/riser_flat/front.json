@@ -1,0 +1,25 @@
+{
+ "per_screw": {
+  "soft rubber (25 MPa)": {
+   "both_clamp_N": 203.0,
+   "rear_one_alone_N": 768,
+   "margin_both": 13.3,
+   "margin_alone": 3.5
+  },
+  "middle (50 MPa)": {
+   "both_clamp_N": 399.0,
+   "rear_one_alone_N": 1509,
+   "margin_both": 6.7,
+   "margin_alone": 1.78
+  },
+  "hardest (100 MPa)": {
+   "both_clamp_N": 777.0,
+   "rear_one_alone_N": 2938,
+   "margin_both": 3.5,
+   "margin_alone": 0.92
+  }
+ },
+ "thread_shear_MPa": 113,
+ "thread_u": 0.43,
+ "label": "hand calculation"
+}

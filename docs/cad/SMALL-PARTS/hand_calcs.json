@@ -1,0 +1,45 @@
+{
+ "spring_on_stop_N": {
+  "today": 22.0,
+  "new": 10.2
+ },
+ "tongue_spring_MPa": 5.69,
+ "dry_fire_on_arm": {
+  "screw_N": 128.0,
+  "tongue_MPa": 71.7,
+  "u_tongue": 0.372,
+  "screw_MPa": 25.5
+ },
+ "foot_push_that_bends_the_tongue_N": 51.7,
+ "string_under_the_arm_188N_assumed": {
+  "M3x8_core_MPa": 479.0,
+  "u_M3_of_640": 0.748,
+  "tongue_MPa": 140.0,
+  "u_tongue": 0.725,
+  "an_M2x10_there_MPa": 1890.0,
+  "note": "cantilever; in the 60 simulated dry fires the string stops about 8 mm ahead of the screw"
+ },
+ "foot_per_turn_mm": {
+  "today_M2": 5.78,
+  "new_M3": 3.34,
+  "deg_for_0.1mm": 10.8
+ },
+ "M3x6_thread_mm": 3.5,
+ "M3x6_thread_strips_at_N": 3650.0,
+ "bush_slot_blade_5_MPa": 193.0,
+ "bush_slot_blade_6_MPa": 86.8,
+ "pin_hole_wall_mm": {
+  "today": 0.4,
+  "new": 0.35,
+  "u_scaled": [
+   0.41,
+   0.469
+  ]
+ },
+ "sear_600N_scaled": {
+  "axle_bore_MPa": 300.0,
+  "u": 0.652,
+  "layer_step_MPa": 243.0,
+  "latched_axle_bore_u": 0.511
+ }
+}

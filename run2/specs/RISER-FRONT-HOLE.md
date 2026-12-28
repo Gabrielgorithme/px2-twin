@@ -31,3 +31,9 @@ The outside look would have to change.
 
 ## With the other changes (12-27, `C:/PX2work/scratch/ahead/TOGETHER/AHEAD.md`)
 - One arm of the cable mount has the chamfer at both ends of its knob hole, the other only below: make the unsolved arm equal to the one KNOB-EDGE solved, not the reverse.
+
+## From RISER-FLAT (12-27, `docs/handoffs/RISER-FLAT.md`; check it)
+- Needed: with the front-most screw not clamping, its neighbour carries up to 2940 N at the hardest cushion, over the 2690 N of low-end tightening (hand calculation on simulated loads). Drilled M4, not nut pockets.
+- Depth: 6.0 like its neighbour if RETAINER-FLAT's flat edge on the limb post is in (1.3 mm of metal under it); without it 4.5 of thread and the 3.3 core on to 6.0 (0.85 mm skins beside the core).
+- If FEWER-SCREWS says yes to one screw in the middle, that replaces this hole: do only one of the two.
+- He drills these on his drill press: its guide block and stop notes go to his bench sheet.

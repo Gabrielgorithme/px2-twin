@@ -47,3 +47,10 @@ SolidWorks was reserved 70 % of its time by tasks that were calculating. So this
 ## Bench walk of the body (12-27, `C:/PX2work/scratch/ahead/BENCH-BODY/AHEAD.md`; check it)
 - The closed holes are the only thing that keeps the crank pin in: give each closed end a small punch hole (about 1.5 mm), or the pin can never be driven out. The lever's pivot pin has no keeper either: the same closed holes in the two arms, if it works (BODY-PINS looks at all four pins; agree with it).
 - The lever's hubs cover the trigger stop bolt and the bushes at every angle: a scallop of about R2.35 in each hub would uncover the bolt with the lever fully open only. Include it if hub strength allows.
+
+## The work ahead is complete (12-27, `C:/PX2work/scratch/ahead/LEVER-RING/AHEAD.md`; check it, newer than the lines above)
+- Its shape: ring R3.5 up to 6.55 from the middle with one flat at 2.84 for the stow step's wall, hole closed outside with a 1.5 punch hole, pin 24 long, mid arm's screw moved 5.7 to part (-16.5, 17.5).
+- **Snapping back, the crank hole's edge is still over yield: 511 MPa of 460 (926 today), one mesh.** Do the finer mesh there through the shared Winder queue. If it stays over 0.85, geometry first (edge round or relief at the hole's mouth, longer ring), before calling it an accepted dent.
+- **Side push:** with the ring a push on the grip reaches the carriage more (100 N: 60 N, 31 today); GUIDE-PAD's 50 N covers about 50 N on the grip. At 150 N the mid arm's rear eye reaches about 540 MPa (hand calculation). Say which side push cocking really gives (hand force limit 120 N along the pull), and give the rear eye more metal if it falls short.
+- The ring gives the pin almost nothing (4 %); the gain is the arm's hole. Don't sell it as a stronger pin.
+- Hub scallop and closed pivot holes: not here (BODY-PINS).

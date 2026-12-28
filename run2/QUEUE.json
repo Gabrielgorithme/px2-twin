@@ -2813,7 +2813,7 @@
    "id": "CAD-RESYNC-MOUNT",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "read",
+   "needs_sw": "none",
    "deps": [
     "PAD-TURN",
     "GUIDE-PAD",
@@ -2849,7 +2849,7 @@
     "cad_stale lists none of the mount's parts; draw force, latched force, bolt energy and clearances old against new in the handoff."
    ],
    "est_h": 1,
-   "mem_class": "heavy",
+   "mem_class": "light",
    "test_budget_min": 20,
    "audit": "full",
    "priority": 37
@@ -3179,9 +3179,10 @@
   },
   {
    "id": "HANDLE-CAD-ASM",
+   "priority": 41,
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "none",
+   "needs_sw": "edit",
    "deps": [
     "HANDLE-CAD-BODY"
    ],
@@ -3437,30 +3438,6 @@
    "audit": "light"
   },
   {
-   "id": "RISER-FRONT-HOLE",
-   "tier": 2,
-   "mode": "auto",
-   "needs_sw": "edit",
-   "deps": [
-    "CAD-RESYNC-MOUNT",
-    "RISER-FLAT"
-   ],
-   "dep_reason": {
-    "CAD-RESYNC-MOUNT": "it reads the CAD in; the riser changes after it",
-    "RISER-FLAT": "it may remove this hole; his answer first"
-   },
-   "tests": "tests/test_line_endings.py tests/test_drift.py",
-   "title": "The riser's front-most screw hole is too shallow",
-   "spec": "run2/specs/RISER-FRONT-HOLE.md",
-   "acceptance": [
-    "Both screws of each front limb holder clamp with free depth left, u 0.85 or less, 0 rebuild errors."
-   ],
-   "est_h": 2,
-   "mem_class": "medium",
-   "test_budget_min": 10,
-   "audit": "full"
-  },
-  {
    "id": "LIMBCLAMP-ONE",
    "tier": 2,
    "mode": "auto",
@@ -3480,6 +3457,7 @@
   },
   {
    "id": "RETAINER-FLAT",
+   "priority": 28,
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
@@ -3498,6 +3476,7 @@
   },
   {
    "id": "LEVER-RING",
+   "priority": 30,
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
@@ -3534,6 +3513,7 @@
   },
   {
    "id": "RISER-FLAT",
+   "priority": 29,
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
@@ -3552,6 +3532,7 @@
   },
   {
    "id": "LEVER-MAGNET",
+   "priority": 30,
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
@@ -3570,6 +3551,7 @@
   },
   {
    "id": "SMALL-EDITS-CAD",
+   "priority": 34,
    "tier": 2,
    "mode": "auto",
    "needs_sw": "edit",
@@ -3579,6 +3561,7 @@
     "LEVER-RING",
     "LEVER-MAGNET",
     "SMALL-PARTS",
+    "LEVER-LAND",
     "FRONT-SAFE"
    ],
    "dep_reason": {
@@ -3587,6 +3570,7 @@
     "LEVER-RING": "its shape and script",
     "LEVER-MAGNET": "its shape and script",
     "FRONT-SAFE": "its script for the cushion",
+    "LEVER-LAND": "its script for the plates, if a shape is needed",
     "SMALL-PARTS": "its shapes and scripts"
    },
    "tests": "tests/test_line_endings.py tests/test_drift.py",
@@ -3623,7 +3607,7 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 21,
+   "priority": 27,
    "deps": [],
    "tests": "tests/test_line_endings.py tests/test_drift.py",
    "title": "No screw reaches a limb, no cam on the wrong side, cap screws checked",
@@ -3634,6 +3618,113 @@
    "est_h": 3,
    "mem_class": "medium",
    "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "LEVER-LAND",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 25,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Does the body stand the cocking lever landing on it",
+   "spec": "run2/specs/LEVER-LAND.md",
+   "acceptance": [
+    "The middle plates' margin when the lever lands after cocking is known (two densities, or below u 0.6), yield and 25 000 cycles; if short, a shape at 0.85 or less that is easy to mill, old against new, with its edit script. No CAD change."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "FEWER-SCREWS",
+   "dep_reason": {
+    "RETAINER-FLAT": "the flat edge under the front holder",
+    "RISER-FLAT": "drilled holes or nuts",
+    "SMALL-PARTS": "the bracket's new tongue",
+    "LEVER-RING": "the middle arm's new shape"
+   },
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 24,
+   "deps": [
+    "RETAINER-FLAT",
+    "RISER-FLAT",
+    "SMALL-PARTS",
+    "LEVER-RING"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Fewer screws, and today's front limb holder checked in contact",
+   "spec": "run2/specs/FEWER-SCREWS.md",
+   "acceptance": [
+    "Today's front limb holder has a margin solved in contact at two densities; front holder, bolt hold bracket, body front and lever's middle arm each have a yes or no for fewer screws, with numbers, a picture and, for a yes, an edit script. No CAD change."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "BOW-EDITS-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 23,
+   "deps": [
+    "CAD-RESYNC-MOUNT",
+    "SMALL-EDITS-CAD",
+    "RISER-FLAT",
+    "LIMBCLAMP-ONE",
+    "RETAINER-FLAT",
+    "BODY-PINS",
+    "FEWER-SCREWS"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-MOUNT": "it reads the CAD in; these parts change after it",
+    "SMALL-EDITS-CAD": "it saves the same assemblies and body plates",
+    "RISER-FLAT": "depth of the front hole",
+    "LIMBCLAMP-ONE": "its shape",
+    "RETAINER-FLAT": "its shape",
+    "BODY-PINS": "its shapes",
+    "FEWER-SCREWS": "its shapes"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Limb clamps, limb posts, body pins and fewer screws go into the CAD",
+   "spec": "run2/specs/BOW-EDITS-CAD.md",
+   "acceptance": [
+    "Every change that passed its study is in the CAD, saved one by one, 0 rebuild errors, one check of the whole bow, one picture old against new per change."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-RESYNC-BOW",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "read",
+   "priority": 10,
+   "deps": [
+    "BOW-EDITS-CAD",
+    "CAD-RESYNC-HANDLE"
+   ],
+   "dep_reason": {
+    "BOW-EDITS-CAD": "the parts it reads in",
+    "CAD-RESYNC-HANDLE": "the same data files and scripts"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
+   "title": "The changed bow reaches the twin",
+   "spec": "run2/specs/CAD-RESYNC-BOW.md",
+   "acceptance": [
+    "cad_stale lists none of the changed parts, one shot and one dry fire compared with the loads the parts were judged at, the twin shows the new parts."
+   ],
+   "est_h": 3,
+   "mem_class": "heavy",
+   "test_budget_min": 20,
    "audit": "full"
   }
  ]
