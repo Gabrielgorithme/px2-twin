@@ -429,11 +429,11 @@
        44.917223
       ],
       "deg": 180.0,
-      "fit": "the solve's part frame to the part's place in the CAD read data/cad_sync/pending/2026-12-25_resynclast.json (exact, not fitted)"
+      "fit": "the solve's part frame to the part's place in the CAD read data/cad_sync/pending/2026-12-27_resyncmount.json: the clamp moved 0.1 mm back onto its limb (exact, not fitted)"
      },
      "translate_B": [
-      -0.277139,
-      -153.674946,
+      -0.287189,
+      -153.575456,
       -43.11694
      ]
     }

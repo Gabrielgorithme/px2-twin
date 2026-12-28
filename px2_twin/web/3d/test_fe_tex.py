@@ -55,7 +55,7 @@ def test_fe_tex_files_lf_and_no_external_urls():
 
 # The 7075 fields judged on fatigue, 338 MPa at 25 000 cycles (ledger #24: yield for one-off loads, fatigue for loads
 # repeated every shot), as task TENSIONER-FIELD was specified (12-23). Every other 7075 field is judged on yield, 460 MPa.
-FATIGUE_7075_FIELDS = {"Tensioner/shot_190gr_1349N_b", "Tensioner/latched_578N_b",
+FATIGUE_7075_FIELDS = {"Tensioner/shot_190gr_1416N_m8", "Tensioner/latched_580N_m8",
                        "PlateSliderV3_M/latched_rear_stop_E40_rounds_1222"}
 NOT_MERGED_YET: set[str] = set()  # ids a waiting task brings (TRIGGER-FIELD merged 12-23)
 
@@ -295,13 +295,13 @@ def test_held_node_sets_read_from_the_solve_deck(tmp_path):
 
 
 def test_demo_field_bc_regions_are_its_held_node_set():
-    # GPU-3: MID-BR pick (fe_key f0ecc4a2415d80c9 on the 12-21 T-bone plates since CAD-RESYNC-1220; 37470a4b: 840, b7aa265e: 948 nodes) holds FIX0 (xyz, 1131 FE nodes on the plate); the display mesh's held
+    # GPU-3: MID-BR pick (fe_key c0202d8cbd85769c on the 12-27 plates since CAD-RESYNC-MOUNT; f0ecc4a2: 1131, 37470a4b: 840 nodes) holds FIX0 (xyz, 1584 FE nodes on the plate); the display mesh's held
     # vertices are exactly those nodes, the twin's lie on those faces (numbers in docs/handoffs/GPU-3.md)
     for part in ("SliderBody_MidPlateV2", "MirrorSliderBody_MidPlateV2"):
         meta = json.loads((REPO / "data" / "fe_fields" / part / "L1_cocking_MID_BR_pick_7075.json").read_text(encoding="utf-8"))
         bt, bd = meta["bc_regions"], meta["dmesh_bc_regions"]
-        assert [(b["kind"], b["fix"], b["dofs"], b["n_fe_nodes"]) for b in bt] == [("held", "FIX0", "xyz", 1131)]
-        assert len(bd) == 1 and len(bd[0]["vertices"]) == 1131 == bd[0]["n_fe_nodes"]
+        assert [(b["kind"], b["fix"], b["dofs"], b["n_fe_nodes"]) for b in bt] == [("held", "FIX0", "xyz", 1584)]
+        assert len(bd) == 1 and len(bd[0]["vertices"]) == 1584 == bd[0]["n_fe_nodes"]
         assert 0 < len(bt[0]["vertices"]) < meta["n_vertices"] and max(bt[0]["vertices"]) < meta["n_vertices"]
         gp = meta["governing_peak"]
         assert gp["twin_u"] > 0  # the legend peak stays governing_peak (unchanged by bc_regions)

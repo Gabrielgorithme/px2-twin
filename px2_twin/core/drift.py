@@ -1317,8 +1317,8 @@ EXPLAINED: list[Explained] = [
               "CAD-Z (12-07) drew and exported (D2@Sketch3 25 + 2 x 2.5 = 30 x 5).",
               "CAD lane (limb parts updated by CAD-A2 12-03; not yet in the snapshots this tool reads)"),
     Explained("limbs_strings.E_GPa", 35.0, 40.0,
-              "Both assumed. Gabriel's decision (HANDOFF sec. 3.1): assume 35 GPa for the AliExpress pultrusion; the CAD material card says 40. "
-              "Fix #33 hang test will measure it.", "CORE-03 (calibration) after fix #33"),
+              "Both assumed when set. Gabriel's decision (HANDOFF sec. 3.1): assume 35 GPa for the AliExpress pultrusion; the CAD material card says 40. "
+              "History: his bench test of 12-09 measured 35.5 GPa on a 25 x 5 blank (docs/tests/limb_bending_2026-12-09.md); 35 kept.", "CORE-03 (calibration) after fix #33"),
     Explained("limbs_strings.delta_Lp_mm", 20.0, 0.0,
               "Gabriel's decision (HANDOFF sec. 3.1): primary string +20 mm per half, counted from the twin's zero (the 2026-11-29 sketch, "
               "166.50). The CAD has no +20 string. The CAD sketch itself has moved since (164.81 per half, CAD-02): that is not explained "

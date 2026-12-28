@@ -89,7 +89,7 @@ class BoltRow(BaseModel):
     cg_from_tip_mm: float | None = None
     cp_from_tip_mm: float | None = None
     static_margin_provenance: str = ""
-    # launch, energy balance (shot_energy.launch); simulated on assumed masses, EA, zeta and limb E
+    # launch, energy balance (shot_energy.launch); simulated on assumed masses, EA and zeta, and the build's limb E
     E_shot_J: float
     v_mps: float
     v_fps: float

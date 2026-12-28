@@ -48,12 +48,12 @@ from px2_twin.sims.shot_energy.elastic import ElasticFields
 from px2_twin.sims.shot_energy.energy import EA_NOMINAL_N, ZETA_NOMINAL, ShotPath, launch
 from px2_twin.sims.shot_energy.masses import latest_cad_export, load_mass_model, virtual_mass
 
-PROVENANCE = (
+PROVENANCE = (  # {limb_E}, {tested}: the build's own label
     "bolt and nock dimensions, materials and tolerance bands assumed (BAL-08 design, bolts_v1.json); fit against "
     "geometry read from the CAD (NutV2: snapshot 2026-12-01_asbuilt; BoltGuide and BoltSpring: CAD-01 export meshes); "
     "string position at the latch and cam tangent points simulated (latch_contact, draw_force); launch simulated by "
-    "the energy balance of shot_energy (BAL-02 as merged) on assumed masses, string EA, damping and limb E; shaft and "
-    "tang strength are hand formulas with assumed constants, given as numbers for BAL-05, not as checks. Nothing measured"
+    "the energy balance of shot_energy (BAL-02 as merged) on assumed masses, string EA and damping, {limb_E}; shaft and "
+    "tang strength are hand formulas with assumed constants, given as numbers for BAL-05, not as checks. {tested}"
 )
 FROZEN_PRESET = "frozen_2026_11_29"
 F_DESIGN_N = 600.0  # nut overload (NORTH_STAR section 4), assumed as the bolt's design load
@@ -404,7 +404,9 @@ class BoltSim(SimModule):
                             "the joules belong to this build; the 0.77 % build is STR-13 / STR-03's")
 
         out = BoltOutput(
-            provenance=PROVENANCE, design_file=Path(self.design_file).name,
+            provenance=PROVENANCE.format(
+                limb_E=design.limbs_strings.limb_E_label(),
+                tested=("No bolt or shot measured" if design.limbs_strings.E_provenance == "measured" else "Nothing measured")), design_file=Path(self.design_file).name,
             interfaces=interfaces, nock=nock, rows=rows, E_shot_basis=e_basis, F_design_N=F_DESIGN_N,
             string_clearance_stroke_min_mm=c_stroke, string_clearance_cad_pose_mm=c_cad, guide_over_string_mm=g_over,
             string_at_nock=at_nock, spring_hump_xz_B=(hx, hz), spring_lip_bottom_z_B=spring["lip_bottom_z"],

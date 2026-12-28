@@ -1391,8 +1391,8 @@
    "source_key": "rows[part='CableKnob', check='cable bearing on the groove, p = 2T/(D d), D 15 pitch, d 3']",
    "tag": "hand",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
-   "active": true,
-   "note": "CableKnob, its M6 screw and the Tensioner: AS-SIZE rows on today's anchor. TENS-OPT moved the anchor (loads come from the sim) and TENS-ROOT owns the Tensioner root: rows carry their source so they can be replaced when it lands.",
+   "active": false,
+   "note": "Reference only since CAD-RESYNC-MOUNT: the cable mount before 12-26; replaced by cableknob_m8. CableKnob, its M6 screw and the Tensioner: AS-SIZE rows on today's anchor. TENS-OPT moved the anchor (loads come from the sim) and TENS-ROOT owns the Tensioner root: rows carry their source so they can be replaced when it lands.",
    "derive": {
     "kind": "hand_rows",
     "part": "CableKnob",
@@ -1425,8 +1425,8 @@
    "source_key": "rows[part='CableKnob', check='countersink bearing on the M6 head (projected 35.2 mm2, 45 deg cone, cos peak)']",
    "tag": "hand",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
-   "active": true,
-   "note": "CableKnob, its M6 screw and the Tensioner: AS-SIZE rows on today's anchor. TENS-OPT moved the anchor (loads come from the sim) and TENS-ROOT owns the Tensioner root: rows carry their source so they can be replaced when it lands.",
+   "active": false,
+   "note": "Reference only since CAD-RESYNC-MOUNT: the cable mount before 12-26; replaced by cableknob_m8. CableKnob, its M6 screw and the Tensioner: AS-SIZE rows on today's anchor. TENS-OPT moved the anchor (loads come from the sim) and TENS-ROOT owns the Tensioner root: rows carry their source so they can be replaced when it lands.",
    "derive": {
     "kind": "hand_rows",
     "part": "CableKnob",
@@ -3107,9 +3107,9 @@
    "source_key": "r100:low_shot.slot_edge_MPa / Ts_N",
    "tag": "simulated (contact FE of the CAD part saved 12-22, one density)",
    "valid_for": "bolt shots, 25 000 cycles: linear in Ts from the 190 gr shot solve (1348.7 N)",
-   "active": true,
+   "active": false,
    "bolt_only": true,
-   "note": "TWIN-HONEST; u 0.56 at the design case of CAD-RESYNC-LAST (0.51 before).",
+   "note": "Reference only since CAD-RESYNC-MOUNT: the cable mount before 12-26; replaced by tensioner_hole_edge_fatigue. TWIN-HONEST; u 0.56 at the design case of CAD-RESYNC-LAST (0.51 before).",
    "derive": {
     "kind": "json_point",
     "stress": [
@@ -3399,7 +3399,7 @@
    "source_key": "knob('eye_cos', Ts): DRYFIRE-GAINS' solves of today's lip at two clamps (docs/dryfire/gains/knob.json)",
    "tag": "simulated (3D FE of today's knob; upper band: rope pressed as a cosine, not converged; screw clamp 5833 N assumed)",
    "valid_for": "the shot and the dry fire only: a constant (the screw's clamp) plus k Ts; not valid once the screw head lifts",
-   "active": true,
+   "active": false,
    "note": "CAD-RESYNC-LAST: u 1.33 at 5050 N on this upper band; with the rope's own wrap pressure, converged, u 1.07. The lip bends a little for good in either. CAD-RESYNC-MOUNT renews it with the new mount",
    "derive": {
     "kind": "py_line",
@@ -3436,9 +3436,9 @@
    "source_key": "knob_lip(Ts): the cos law at the new torque's highest clamp, 6250 N (docs/dryfire/gains/knob.json)",
    "tag": "simulated (3D FE of today's knob; screw clamp 6250 N assumed, the highest of the band)",
    "valid_for": "bolt shots, 25 000 cycles: a constant (the screw's clamp) plus k Ts",
-   "active": true,
+   "active": false,
    "bolt_only": true,
-   "note": "CAD-RESYNC-LAST: upper bound, the steady clamp part is counted as if it cycled too. u 0.78 at the design case",
+   "note": "Reference only since CAD-RESYNC-MOUNT: the cable mount before 12-26; replaced by cableknob_m8_fatigue. CAD-RESYNC-LAST: upper bound, the steady clamp part is counted as if it cycled too. u 0.78 at the design case",
    "derive": {
     "kind": "py_line",
     "module": "docs.ballistics.cord.parts",
@@ -3472,7 +3472,7 @@
    "source_key": "screw(Ts, 6250 N): BOW-PAPER's hand model at the highest clamp of 5.4-6.0 N m",
    "tag": "assumed (hand, upper bound: no help from friction)",
    "valid_for": "the shot and the dry fire only: a constant (the screw's clamp) plus k Ts, chord of the hand formula from 1300 to 5350 N (up to 0.1 % high inside)",
-   "active": true,
+   "active": false,
    "note": "CAD-RESYNC-LAST: elastic stress at the skin, u 1.93 at 5050 N; the screw bends right through at u 1.10 (docs/dryfire/settle/parts.md). It is replaced after a dry fire. CAD-RESYNC-MOUNT renews it",
    "derive": {
     "kind": "py_line",
@@ -3508,9 +3508,9 @@
    "source_key": "cases.loose_h40.swing_MPa / Ts_N",
    "tag": "simulated (read from the Tensioner's contact solves, one density; screw only finger tight, no friction)",
    "valid_for": "bolt shots, 25 000 cycles: linear in the cable load",
-   "active": true,
+   "active": false,
    "bolt_only": true,
-   "note": "CAD-RESYNC-LAST: u 0.65 at the design case with the screw loose, 0.34 tightened. The hand upper bound it replaces (all the pull on the screw) reads 0.97 there: row knob_screw_fatigue, kept as a reference",
+   "note": "Reference only since CAD-RESYNC-MOUNT: the cable mount before 12-26; replaced by knob_screw_m8_fatigue. CAD-RESYNC-LAST: u 0.65 at the design case with the screw loose, 0.34 tightened. The hand upper bound it replaces (all the pull on the screw) reads 0.97 there: row knob_screw_fatigue, kept as a reference",
    "derive": {
     "kind": "json_point",
     "stress": [
@@ -3551,8 +3551,8 @@
    "source_key": "slot:old.spots_MPa['slot wall'] at 3481.1 N",
    "tag": "simulated (contact FE of the CAD part, one density above 3245 N)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire, linear from the 3481 N solve; contact makes it read up to 3 % low at 3005 N and 7 % at 1349 N, where the fatigue row governs",
-   "active": true,
-   "note": "CAD-RESYNC-LAST: u 1.28 at 5050 N, over yield: 0.29 % permanent strain at the slot (docs/dryfire/settle/parts_fe.json). Replaces the 3005 N solve's line, which read 3.5 % over the design table there",
+   "active": false,
+   "note": "Reference only since CAD-RESYNC-MOUNT: the cable mount before 12-26; replaced by tensioner_pocket_corner. CAD-RESYNC-LAST: u 1.28 at 5050 N, over yield: 0.29 % permanent strain at the slot (docs/dryfire/settle/parts_fe.json). Replaces the 3005 N solve's line, which read 3.5 % over the design table there",
    "derive": {
     "kind": "json_point",
     "stress": [
@@ -3753,6 +3753,407 @@
      ]
     ]
    }
+  },
+  {
+   "id": "tensioner_pocket_corner",
+   "part": "tensioner",
+   "contract_parts": [],
+   "cad_products": [
+    "^Tensioner$"
+   ],
+   "check": "corner of the pocket under the plate's middle, yield",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.07718812,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+   "source_key": "mount.pocket.MPa / mount.pocket.Ts_N",
+   "tag": "simulated (the arm's corner meshed twice: 380 / 390 MPa; screw clamp 9.2 kN and friction 0.35 assumed)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the cable load",
+   "active": true,
+   "note": "CAD-RESYNC-MOUNT: u 0.85 at 5050 N, the new mount's worst spot (docs/dryfire/parts/takeup.json); the old mount's slot edge read 1.28",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     [
+      "mount",
+      "pocket",
+      "MPa"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     [
+      "mount",
+      "pocket",
+      "Ts_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tensioner_rear_corner",
+   "part": "tensioner",
+   "contract_parts": [],
+   "cad_products": [
+    "^Tensioner$"
+   ],
+   "check": "rear corner of the arm, yield",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.07063366,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+   "source_key": "mount.rear_corner.MPa / mount.rear_corner.Ts_N",
+   "tag": "simulated (two meshes, 357 / 357 MPa)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the cable load",
+   "active": true,
+   "note": "CAD-RESYNC-MOUNT: u 0.78 at 5050 N",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     [
+      "mount",
+      "rear_corner",
+      "MPa"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     [
+      "mount",
+      "rear_corner",
+      "Ts_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tensioner_pocket_corner_fatigue",
+   "part": "tensioner",
+   "contract_parts": [],
+   "cad_products": [
+    "^Tensioner$"
+   ],
+   "check": "corner of the pocket under the plate's middle, fatigue over 25 000 shots",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.07718812,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 338.0,
+   "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+   "source_key": "mount.pocket.MPa / mount.pocket.Ts_N",
+   "tag": "simulated (the arm's corner meshed twice: 380 / 390 MPa; screw clamp 9.2 kN and friction 0.35 assumed)",
+   "valid_for": "bolt shots, 25 000 cycles: linear in the cable load",
+   "active": true,
+   "bolt_only": true,
+   "note": "CAD-RESYNC-MOUNT: below the hole's edge",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     [
+      "mount",
+      "pocket",
+      "MPa"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     [
+      "mount",
+      "pocket",
+      "Ts_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tensioner_hole_edge_fatigue",
+   "part": "tensioner",
+   "contract_parts": [],
+   "cad_products": [
+    "^Tensioner$"
+   ],
+   "check": "edge of the knob hole under the washer, the screw's steady squeeze and the cable's swing, fatigue over 25 000 shots",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.007053824363,
+   "offset": 137.6782,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 338.0,
+   "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+   "source_key": "mount.hole_edge_fatigue.at_N_MPa",
+   "tag": "simulated, one density (docs/dryfire/parts/knob_edge.json shots)",
+   "valid_for": "bolt shots, 25 000 cycles: line through 1520 N and 5050 N per shot; mostly the squeeze, so nearly flat",
+   "active": true,
+   "bolt_only": true,
+   "note": "CAD-RESYNC-MOUNT: u 0.44 at the design case, 0.51 if every shot pulled 5050 N; stress shown = KNOB-EDGE's u times 338 MPa",
+   "derive": {
+    "kind": "py_line",
+    "module": "docs.cad.CAD-RESYNC-MOUNT.effort_src",
+    "fn": "line",
+    "pre": [
+     "hole_edge_fatigue"
+    ],
+    "post": [],
+    "at": [
+     1520.0,
+     5050.0
+    ]
+   }
+  },
+  {
+   "id": "cableknob_m8",
+   "part": "cable_anchor",
+   "contract_parts": [],
+   "cad_products": [
+    "^CableKnob$"
+   ],
+   "check": "worst spot of the knob (groove or bore), screw clamped, yield",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.01748514851,
+   "offset": 208.5,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+   "source_key": "mount.knob.at_N_MPa",
+   "tag": "simulated (contact solves, one density, groove floors D15.0 and D17.4; screw clamp 7.84 to 9.2 kN and friction 0.2 to 0.35 assumed)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: straight line from the screw's squeeze alone to the solve at 5050 N of cable",
+   "active": true,
+   "note": "CAD-RESYNC-MOUNT: u 0.65 at 5050 N, the higher of two solves; the old knob's lip read 1.33",
+   "derive": {
+    "kind": "py_line",
+    "module": "docs.cad.CAD-RESYNC-MOUNT.effort_src",
+    "fn": "line",
+    "pre": [
+     "knob"
+    ],
+    "post": [],
+    "at": [
+     0.0,
+     5050.0
+    ]
+   }
+  },
+  {
+   "id": "cableknob_m8_fatigue",
+   "part": "cable_anchor",
+   "contract_parts": [],
+   "cad_products": [
+    "^CableKnob$"
+   ],
+   "check": "worst spot of the knob (groove or bore), the screw's steady squeeze and the cable's swing, fatigue over 25 000 shots",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.04444759207,
+   "offset": 120.9397,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 338.0,
+   "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+   "source_key": "mount.knob_fatigue.at_N_MPa",
+   "tag": "simulated (KNOB-EDGE's two solves, one density, the swing raised by 1.67 for the smallest groove; screw clamp 7.84 kN and friction 0.2 assumed)",
+   "valid_for": "bolt shots, 25 000 cycles: line through 1520 N and 5050 N per shot",
+   "active": true,
+   "bolt_only": true,
+   "note": "CAD-RESYNC-MOUNT: u 0.56 at the design case (Goodman, shown as u times 338 MPa)",
+   "derive": {
+    "kind": "py_line",
+    "module": "docs.cad.CAD-RESYNC-MOUNT.effort_src",
+    "fn": "line",
+    "pre": [
+     "knob_fatigue"
+    ],
+    "post": [],
+    "at": [
+     1520.0,
+     5050.0
+    ]
+   }
+  },
+  {
+   "id": "knob_screw_m8_core",
+   "part": "knob_screw",
+   "contract_parts": [],
+   "cad_products": [
+    "^M8x12 Shoulder$"
+   ],
+   "check": "shoulder screw D10 x 12, M8 12.9: thread core, clamp and bending",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.06283168317,
+   "offset": 454.2,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 1080.0,
+   "allowable_basis": "12.9 yield 1080 MPa (docs/handoffs/MOUNT-TAKEUP.md; assumed)",
+   "material": "12.9 steel",
+   "source_file": "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+   "source_key": "mount.screw_core.at_N_MPa",
+   "tag": "simulated (contact solve, one density; screw clamp 9.2 kN and friction 0.35 assumed)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: straight line from the screw's squeeze alone to the solve at 5050 N of cable",
+   "active": true,
+   "note": "CAD-RESYNC-MOUNT: u 0.71 at 5050 N, mostly its own tightening; the old M6 read 1.93",
+   "derive": {
+    "kind": "py_line",
+    "module": "docs.cad.CAD-RESYNC-MOUNT.effort_src",
+    "fn": "line",
+    "pre": [
+     "screw_core"
+    ],
+    "post": [],
+    "at": [
+     0.0,
+     5050.0
+    ]
+   }
+  },
+  {
+   "id": "knob_screw_m8_fatigue",
+   "part": "knob_screw",
+   "contract_parts": [],
+   "cad_products": [
+    "^M8x12 Shoulder$"
+   ],
+   "check": "shoulder screw M8 12.9: thread core, half its swing from 0 to full, fatigue over 25 000 shots",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.01362376,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 256.0,
+   "allowable_basis": "rolled 12.9 thread, +-256 MPa at 25 000 cycles (docs/ballistics/free_tip/parts.py FAT_THREAD, from docs/reviews/LOADPATH_2026-12-22.md item 4; assumed)",
+   "material": "12.9 steel",
+   "source_file": "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+   "source_key": "mount.screw_swing.half_swing_MPa / mount.screw_swing.Ts_N",
+   "tag": "simulated (half difference of KNOB-EDGE's two solves, squeeze alone and dry fire, one density; screw clamp 7.84 kN and friction 0.2 assumed)",
+   "valid_for": "bolt shots, 25 000 cycles: linear in the cable load",
+   "active": true,
+   "bolt_only": true,
+   "note": "CAD-RESYNC-MOUNT: no notch factor on top: the limit is the rolled thread's own",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     [
+      "mount",
+      "screw_swing",
+      "half_swing_MPa"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     [
+      "mount",
+      "screw_swing",
+      "Ts_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rear_holder_dry",
+   "part": "rear_holder",
+   "contract_parts": [],
+   "cad_products": [
+    "^RearLimbHolder$"
+   ],
+   "check": "mouth of the 10 mm pin's hole, yield",
+   "load": "clamp_N",
+   "mode": "scaled",
+   "k": 0.0680102,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+   "source_key": "holder.dry_MPa / holder.dry_clamp_N",
+   "tag": "simulated (joint that can slip, two densities 256 / 267 MPa; friction and screw pull assumed)",
+   "valid_for": "the shot and the dry fire only: solved at 3920 N of limb end; in a shot the fatigue row governs",
+   "active": true,
+   "note": "CAD-RESYNC-MOUNT: u 0.58 in a dry fire (HOLDER-PINHOLE); 0.83 on the 6061 holder glued and screwed",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     [
+      "holder",
+      "dry_MPa"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     [
+      "holder",
+      "dry_clamp_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rear_holder_fatigue",
+   "part": "rear_holder",
+   "contract_parts": [],
+   "cad_products": [
+    "^RearLimbHolder$"
+   ],
+   "check": "outer edge behind the rear screw, steady squeeze and swing, fatigue over 25 000 shots",
+   "load": "clamp_N",
+   "mode": "scaled",
+   "k": 0.1284204,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 338.0,
+   "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+   "source_key": "holder.shot_fatigue_eq_MPa / holder.shot_clamp_N",
+   "tag": "simulated (joint that can slip, two densities; friction and screw pull assumed)",
+   "valid_for": "bolt shots, 25 000 cycles, at or above 1608 N of limb end; below, the screws' steady part makes it read low",
+   "active": true,
+   "bolt_only": true,
+   "note": "CAD-RESYNC-MOUNT: u 0.61 at 1608 N (docs/dryfire/holder_pinhole/shots.json, Goodman), shown as u times 338 MPa",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     [
+      "holder",
+      "shot_fatigue_eq_MPa"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     [
+      "holder",
+      "shot_clamp_N"
+     ]
+    ]
+   }
   }
  ],
  "no_model": [
@@ -3792,9 +4193,9 @@
    "cad_products": [
     "^RiserClamp$",
     "^(Top|Bottom)CylLimbRetainer$",
-    "^(Front|Rear)LimbHolder$"
+    "^FrontLimbHolder$"
    ],
-   "reason": "the riser halves have rows since TWIN-HONEST; the crown pressure is shown (limb_root row, 43.5 MPa at the rear stop, E 35); the rear limb holder and the riser clamp (6061) are judged in docs/dryfire/rejudge/table.md only (0.86 and 0.15 in the design dry fire), the retainers and pocket screws by no handoff",
+   "reason": "the riser halves have rows since TWIN-HONEST; the crown pressure is shown (limb_root row, 43.5 MPa at the rear stop, E 35); the rear limb holder has rows since CAD-RESYNC-MOUNT; the riser clamp (6061) is judged in docs/dryfire/rejudge/table.md only (0.15 in the design dry fire), the retainers and pocket screws by no handoff",
    "follow_up": null
   },
   {

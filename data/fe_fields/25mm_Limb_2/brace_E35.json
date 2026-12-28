@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "25mm Limb#2",
- "mesh_set": "px2_2026-12-25",
- "glb_sha256": "09cc22dace49c99666a6691bc1e2c4c407fefeccc57cc2dc39481a81479b122e",
+ "mesh_set": "px2_2026-12-27",
+ "glb_sha256": "661e812d3ac7ca6e3ea0bac08359ed807891189f6e486d527531cb7625244176",
  "n_vertices": 1970,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "312680ebea0557a8175cedc8091412b595a763ffa9da480754c5c00ef502f80c",
+ "vertices_sha256": "12fb866c5d959398f2c365f8a9fb1e667f59bc5729169e07fe1b6fe4f8c31301",
  "load_case": "brace_E35",
  "case_group": null,
  "load_applied": "brace (at rest, strung): limb end force 54.0 N per limb (-64.0, -86.9) N per cam, clamp moment -6.86 N m per limb; draw_force brace, crown f_R300e + TPU root (STR-REPOSE Preload), p2_sized E37 t 0.715",
@@ -622,7 +622,7 @@
   "twin_vm_MPa": 60.73,
   "twin_u": 0.2132,
   "twin_at_B": [
-   -269.612,
+   -269.611,
    74.99,
    -10.7
   ],
@@ -633,7 +633,7 @@
  "part_max": {
   "vm_MPa": 60.73,
   "at_B": [
-   -269.612,
+   -269.611,
    74.99,
    -10.7
   ],

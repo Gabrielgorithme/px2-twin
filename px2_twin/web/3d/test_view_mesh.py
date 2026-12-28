@@ -33,9 +33,9 @@ KNOWN_GEOMETRY_DIFF = {
     "SliderBody_MidPlate2#1": "FE corners off the final CAD plate by up to 1.62 mm (FE-EXPORT)",
     "SliderBody_MidPlate2#2": "as SliderBody_MidPlate2#1",
 }
-# TEMPORARY until CAD-RESYNC-MOUNT: the knob was solved before its lip got thicker (12-23), 0.31 mm at most off the part. The
-# page marks these fields "older shape"; once that mark is gone the exemption fails the test below.
-OLDER_SHAPE = {"CableKnob#1": 0.35, "CableKnob#2": 0.35}
+# TEMPORARY exemptions go here, one per part whose field the page marks "older shape", with the largest distance in mm; once the
+# mark is gone the exemption fails the test below. The knob's two (0.35 mm) ended with CAD-RESYNC-MOUNT's solve of the new knob.
+OLDER_SHAPE: dict[str, float] = {}
 
 
 def _index() -> dict:

@@ -1,0 +1,38 @@
+{
+ "label": "hand calculation; strengths assumed unless a source is named",
+ "rear pin": {
+  "yield_assumed_MPa": 1105,
+  "600 N string, worst (TRIG-22)": 0.36,
+  "rear stop 120 N at the grip, drawn lever / frozen lever": [
+   0.39,
+   0.55
+  ]
+ },
+ "front clip": {
+  "sideways_N": 193,
+  "bending_MPa": 645,
+  "u against 1100 (spring steel, assumed)": 0.59,
+  "groove shoulder pressure MPa": 111,
+  "u of the shoulder": 0.1,
+  "at 50 N (GUIDE-PAD's assumed side force)": 0.15
+ },
+ "rear clip": {
+  "sideways_N": 193,
+  "bending_MPa": 370,
+  "u against 1100 (spring steel, assumed)": 0.34,
+  "groove shoulder pressure MPa": 46,
+  "u of the shoulder": 0.04,
+  "at 50 N (GUIDE-PAD's assumed side force)": 0.09
+ },
+ "safety slot": {
+  "torque_Nmm": 100.0,
+  "flank_pressure_MPa": 51,
+  "u against 384 (E235+C yield)": 0.13,
+  "left of S0 between slot and chamfer mm": 1.1
+ },
+ "staked end": {
+  "push_out_N_per_side": 96,
+  "asked on a scrap piece N": 50,
+  "u at 50 N": 0.52
+ }
+}

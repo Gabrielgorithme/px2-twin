@@ -501,134 +501,110 @@
   },
   {
    "part": "CableKnob#1",
-   "load_case": "dry_fire_brace_knob",
-   "fe_key": "d7a9a4bce2706b61",
+   "load_case": "dry_fire_5050N_m8",
+   "fe_key": "18813fd2e50ce555",
    "source": {
-    "mesh_set": "px2_2026-12-04",
-    "note": "solved on a simplified revolved model measured on this set, 1 % more metal than the CAD, groove lip up to 0.19 mm off"
+    "mesh_set": "px2_2026-12-27",
+    "note": "the knob of the same solve, D15.0 groove floor, on the saved part to 0.3 mm at the hand-broken rims"
    },
    "shape": {
-    "volume_mm3": 296.6875,
-    "area_mm2": 571.3055,
+    "volume_mm3": 640.832,
+    "area_mm2": 720.8167,
     "inertia_mm5": [
-     5074.849,
-     5090.859,
-     9326.416
+     16539.25,
+     16539.916,
+     30325.187
     ]
-   },
-   "older": {
-    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
-    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {
    "part": "CableKnob#1",
-   "load_case": "latched_rear_knob",
-   "fe_key": "d7695d63feaf01a9",
+   "load_case": "latched_580N_m8",
+   "fe_key": "18813fd2e50ce555",
    "source": {
-    "mesh_set": "px2_2026-12-04",
-    "note": "solved on a simplified revolved model measured on this set, 1 % more metal than the CAD, groove lip up to 0.19 mm off"
+    "mesh_set": "px2_2026-12-27",
+    "note": "the knob of the same solve, D15.0 groove floor, on the saved part to 0.3 mm at the hand-broken rims"
    },
    "shape": {
-    "volume_mm3": 296.6875,
-    "area_mm2": 571.3055,
+    "volume_mm3": 640.832,
+    "area_mm2": 720.8167,
     "inertia_mm5": [
-     5074.849,
-     5090.859,
-     9326.416
+     16539.25,
+     16539.916,
+     30325.187
     ]
-   },
-   "older": {
-    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
-    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {
    "part": "CableKnob#1",
-   "load_case": "shot_peak_brace_knob",
-   "fe_key": "d7a9a4bce2706b61",
+   "load_case": "shot_190gr_1416N_m8",
+   "fe_key": "18813fd2e50ce555",
    "source": {
-    "mesh_set": "px2_2026-12-04",
-    "note": "solved on a simplified revolved model measured on this set, 1 % more metal than the CAD, groove lip up to 0.19 mm off"
+    "mesh_set": "px2_2026-12-27",
+    "note": "the knob of the same solve, D15.0 groove floor, on the saved part to 0.3 mm at the hand-broken rims"
    },
    "shape": {
-    "volume_mm3": 296.6875,
-    "area_mm2": 571.3055,
+    "volume_mm3": 640.832,
+    "area_mm2": 720.8167,
     "inertia_mm5": [
-     5074.849,
-     5090.859,
-     9326.416
+     16539.25,
+     16539.916,
+     30325.187
     ]
-   },
-   "older": {
-    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
-    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {
    "part": "CableKnob#2",
-   "load_case": "dry_fire_brace_knob",
-   "fe_key": "bbf9eb973a720f21",
+   "load_case": "dry_fire_5050N_m8",
+   "fe_key": "18813fd2e50ce555",
    "source": {
-    "mesh_set": "px2_2026-12-04",
-    "note": "solved on a simplified revolved model measured on this set, 1 % more metal than the CAD, groove lip up to 0.19 mm off"
+    "mesh_set": "px2_2026-12-27",
+    "note": "the knob of the same solve, D15.0 groove floor, on the saved part to 0.3 mm at the hand-broken rims"
    },
    "shape": {
-    "volume_mm3": 296.6876,
-    "area_mm2": 571.3055,
+    "volume_mm3": 640.832,
+    "area_mm2": 720.8167,
     "inertia_mm5": [
-     5074.849,
-     5090.858,
-     9326.416
+     16539.251,
+     16539.917,
+     30325.189
     ]
-   },
-   "older": {
-    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
-    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {
    "part": "CableKnob#2",
-   "load_case": "latched_rear_knob",
-   "fe_key": "24fd3697b08f0590",
+   "load_case": "latched_580N_m8",
+   "fe_key": "18813fd2e50ce555",
    "source": {
-    "mesh_set": "px2_2026-12-04",
-    "note": "solved on a simplified revolved model measured on this set, 1 % more metal than the CAD, groove lip up to 0.19 mm off"
+    "mesh_set": "px2_2026-12-27",
+    "note": "the knob of the same solve, D15.0 groove floor, on the saved part to 0.3 mm at the hand-broken rims"
    },
    "shape": {
-    "volume_mm3": 296.6876,
-    "area_mm2": 571.3055,
+    "volume_mm3": 640.832,
+    "area_mm2": 720.8167,
     "inertia_mm5": [
-     5074.849,
-     5090.858,
-     9326.416
+     16539.251,
+     16539.917,
+     30325.189
     ]
-   },
-   "older": {
-    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
-    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {
    "part": "CableKnob#2",
-   "load_case": "shot_peak_brace_knob",
-   "fe_key": "bbf9eb973a720f21",
+   "load_case": "shot_190gr_1416N_m8",
+   "fe_key": "18813fd2e50ce555",
    "source": {
-    "mesh_set": "px2_2026-12-04",
-    "note": "solved on a simplified revolved model measured on this set, 1 % more metal than the CAD, groove lip up to 0.19 mm off"
+    "mesh_set": "px2_2026-12-27",
+    "note": "the knob of the same solve, D15.0 groove floor, on the saved part to 0.3 mm at the hand-broken rims"
    },
    "shape": {
-    "volume_mm3": 296.6876,
-    "area_mm2": 571.3055,
+    "volume_mm3": 640.832,
+    "area_mm2": 720.8167,
     "inertia_mm5": [
-     5074.849,
-     5090.858,
-     9326.416
+     16539.251,
+     16539.917,
+     30325.189
     ]
-   },
-   "older": {
-    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
-    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {
@@ -968,17 +944,18 @@
   {
    "part": "MirrorSliderBody_MidPlateV2#1",
    "load_case": "L1_cocking_MID_BR_pick_7075",
-   "fe_key": "f0ecc4a2415d80c9",
+   "fe_key": "c0202d8cbd85769c",
    "source": {
-    "mesh_set": "px2_2026-12-21"
+    "mesh_set": "px2_2026-12-27",
+    "note": "solved on the plate of this set (PLATE-CAD, saved 12-26)"
    },
    "shape": {
-    "volume_mm3": 12690.6037,
-    "area_mm2": 13080.227,
+    "volume_mm3": 12641.5695,
+    "area_mm2": 13125.3355,
     "inertia_mm5": [
-     755888.92,
-     71889044.292,
-     72613324.017
+     752687.993,
+     71545616.795,
+     72266881.184
     ]
    }
   },
@@ -1162,121 +1139,109 @@
   },
   {
    "part": "RearLimbHolder#1",
-   "load_case": "dry_fire_5050N_r5",
-   "fe_key": "81457a82818568f5",
+   "load_case": "dry_fire_5050N_slip",
+   "fe_key": "hp60eb495a81a7e9",
    "source": {
-    "step": "docs/cad/DRYFIRE-GAINS/RearLimbHolder_o5.step",
-    "sha256": "e6960a328eb43a71",
-    "volume_mm3": 10246.187,
-    "cad_mm3": 10246.0134
+    "mesh_set": "px2_2026-12-27",
+    "note": "solved on docs/cad/HOLDER-PINHOLE/RearLimbHolder_new.step, the saved part's shape"
    },
    "shape": {
-    "volume_mm3": 10229.943,
-    "area_mm2": 5818.1597,
+    "volume_mm3": 12865.9821,
+    "area_mm2": 6276.3967,
     "inertia_mm5": [
-     931706.131,
-     4209043.548,
-     5083029.569
+     1324320.754,
+     5380993.941,
+     6606366.773
     ]
    }
   },
   {
    "part": "RearLimbHolder#1",
-   "load_case": "latched_E40_r5",
-   "fe_key": "95acf391671d593c",
+   "load_case": "latched_E40_slip",
+   "fe_key": "hpe7767e48ded225",
    "source": {
-    "step": "docs/cad/DRYFIRE-GAINS/RearLimbHolder_o5.step",
-    "sha256": "e6960a328eb43a71",
-    "volume_mm3": 10246.187,
-    "cad_mm3": 10246.0134
+    "mesh_set": "px2_2026-12-27",
+    "note": "solved on docs/cad/HOLDER-PINHOLE/RearLimbHolder_new.step, the saved part's shape"
    },
    "shape": {
-    "volume_mm3": 10229.943,
-    "area_mm2": 5818.1597,
+    "volume_mm3": 12865.9821,
+    "area_mm2": 6276.3967,
     "inertia_mm5": [
-     931706.131,
-     4209043.548,
-     5083029.569
+     1324320.754,
+     5380993.941,
+     6606366.773
     ]
    }
   },
   {
    "part": "RearLimbHolder#1",
-   "load_case": "shot_154gr_E40_r5",
-   "fe_key": "26eb7fe678955c73",
+   "load_case": "shot_154gr_E40_slip",
+   "fe_key": "hpe7767e48ded225",
    "source": {
-    "step": "docs/cad/DRYFIRE-GAINS/RearLimbHolder_o5.step",
-    "sha256": "e6960a328eb43a71",
-    "volume_mm3": 10246.187,
-    "cad_mm3": 10246.0134
+    "mesh_set": "px2_2026-12-27",
+    "note": "solved on docs/cad/HOLDER-PINHOLE/RearLimbHolder_new.step, the saved part's shape"
    },
    "shape": {
-    "volume_mm3": 10229.943,
-    "area_mm2": 5818.1597,
+    "volume_mm3": 12865.9821,
+    "area_mm2": 6276.3967,
     "inertia_mm5": [
-     931706.131,
-     4209043.548,
-     5083029.569
+     1324320.754,
+     5380993.941,
+     6606366.773
     ]
    }
   },
   {
    "part": "RearLimbHolder#2",
-   "load_case": "dry_fire_5050N_r5",
-   "fe_key": "03c73e102c7a39f9",
+   "load_case": "dry_fire_5050N_slip",
+   "fe_key": "hp60eb495a81a7e9",
    "source": {
-    "step": "docs/cad/DRYFIRE-GAINS/RearLimbHolder_o5.step",
-    "sha256": "e6960a328eb43a71",
-    "volume_mm3": 10246.187,
-    "cad_mm3": 10246.0134
+    "mesh_set": "px2_2026-12-27",
+    "note": "solved on docs/cad/HOLDER-PINHOLE/RearLimbHolder_new.step, the saved part's shape"
    },
    "shape": {
-    "volume_mm3": 10229.9416,
-    "area_mm2": 5818.1598,
+    "volume_mm3": 12865.9887,
+    "area_mm2": 6276.3968,
     "inertia_mm5": [
-     931705.94,
-     4209042.865,
-     5083028.708
+     1324321.861,
+     5380996.655,
+     6606370.506
     ]
    }
   },
   {
    "part": "RearLimbHolder#2",
-   "load_case": "latched_E40_r5",
-   "fe_key": "35d349aae7348d04",
+   "load_case": "latched_E40_slip",
+   "fe_key": "hpe7767e48ded225",
    "source": {
-    "step": "docs/cad/DRYFIRE-GAINS/RearLimbHolder_o5.step",
-    "sha256": "e6960a328eb43a71",
-    "volume_mm3": 10246.187,
-    "cad_mm3": 10246.0134
+    "mesh_set": "px2_2026-12-27",
+    "note": "solved on docs/cad/HOLDER-PINHOLE/RearLimbHolder_new.step, the saved part's shape"
    },
    "shape": {
-    "volume_mm3": 10229.9416,
-    "area_mm2": 5818.1598,
+    "volume_mm3": 12865.9887,
+    "area_mm2": 6276.3968,
     "inertia_mm5": [
-     931705.94,
-     4209042.865,
-     5083028.708
+     1324321.861,
+     5380996.655,
+     6606370.506
     ]
    }
   },
   {
    "part": "RearLimbHolder#2",
-   "load_case": "shot_154gr_E40_r5",
-   "fe_key": "5d76a861618cdd0f",
+   "load_case": "shot_154gr_E40_slip",
+   "fe_key": "hpe7767e48ded225",
    "source": {
-    "step": "docs/cad/DRYFIRE-GAINS/RearLimbHolder_o5.step",
-    "sha256": "e6960a328eb43a71",
-    "volume_mm3": 10246.187,
-    "cad_mm3": 10246.0134
+    "mesh_set": "px2_2026-12-27",
+    "note": "solved on docs/cad/HOLDER-PINHOLE/RearLimbHolder_new.step, the saved part's shape"
    },
    "shape": {
-    "volume_mm3": 10229.9416,
-    "area_mm2": 5818.1598,
+    "volume_mm3": 12865.9887,
+    "area_mm2": 6276.3968,
     "inertia_mm5": [
-     931705.94,
-     4209042.865,
-     5083028.708
+     1324321.861,
+     5380996.655,
+     6606370.506
     ]
    }
   },
@@ -1296,6 +1261,10 @@
      23254413.872,
      40212977.118
     ]
+   },
+   "older": {
+    "note": "holes for the 10 mm pin of the rear limb holder since 12-27 (1.5 % of the metal); u 0.48 at them in a dry fire (docs/dryfire/holder_pinhole)",
+    "until": "RISER-FLAT"
    }
   },
   {
@@ -1314,6 +1283,10 @@
      23254413.872,
      40212977.118
     ]
+   },
+   "older": {
+    "note": "holes for the 10 mm pin of the rear limb holder since 12-27 (1.5 % of the metal); u 0.48 at them in a dry fire (docs/dryfire/holder_pinhole)",
+    "until": "RISER-FLAT"
    }
   },
   {
@@ -1332,6 +1305,10 @@
      23254413.872,
      40212977.118
     ]
+   },
+   "older": {
+    "note": "holes for the 10 mm pin of the rear limb holder since 12-27 (1.5 % of the metal); u 0.48 at them in a dry fire (docs/dryfire/holder_pinhole)",
+    "until": "RISER-FLAT"
    }
   },
   {
@@ -1350,6 +1327,10 @@
      23254291.708,
      40212805.434
     ]
+   },
+   "older": {
+    "note": "holes for the 10 mm pin of the rear limb holder since 12-27 (1.5 % of the metal); u 0.48 at them in a dry fire (docs/dryfire/holder_pinhole)",
+    "until": "RISER-FLAT"
    }
   },
   {
@@ -1368,6 +1349,10 @@
      23254291.708,
      40212805.434
     ]
+   },
+   "older": {
+    "note": "holes for the 10 mm pin of the rear limb holder since 12-27 (1.5 % of the metal); u 0.48 at them in a dry fire (docs/dryfire/holder_pinhole)",
+    "until": "RISER-FLAT"
    }
   },
   {
@@ -1386,6 +1371,10 @@
      23254291.708,
      40212805.434
     ]
+   },
+   "older": {
+    "note": "holes for the 10 mm pin of the rear limb holder since 12-27 (1.5 % of the metal); u 0.48 at them in a dry fire (docs/dryfire/holder_pinhole)",
+    "until": "RISER-FLAT"
    }
   },
   {
@@ -1446,17 +1435,18 @@
   {
    "part": "SliderBody_MidPlateV2#1",
    "load_case": "L1_cocking_MID_BR_pick_7075",
-   "fe_key": "f0ecc4a2415d80c9",
+   "fe_key": "c0202d8cbd85769c",
    "source": {
-    "mesh_set": "px2_2026-12-21"
+    "mesh_set": "px2_2026-12-27",
+    "note": "solved on the plate of this set (PLATE-CAD, saved 12-26)"
    },
    "shape": {
-    "volume_mm3": 12690.6031,
-    "area_mm2": 13080.2267,
+    "volume_mm3": 12641.5688,
+    "area_mm2": 13125.3343,
     "inertia_mm5": [
-     755888.879,
-     71889041.722,
-     72613321.412
+     752687.936,
+     71545613.386,
+     72266877.725
     ]
    }
   },
@@ -1499,74 +1489,56 @@
   },
   {
    "part": "Tensioner#1",
-   "load_case": "dry_fire_3245N_b",
-   "fe_key": "852fec2692c7640f",
+   "load_case": "dry_fire_5050N_m8",
+   "fe_key": "dd03bed6cc6e5195",
    "source": {
-    "step": "docs/fe/inputs/Tensioner_2026-12-22_nose.step",
-    "sha256": "560faa9b935e4cf1",
-    "volume_mm3": 21310.248,
-    "cad_mm3": 21310.3713
+    "mesh_set": "px2_2026-12-27",
+    "note": "solved on docs/cad/MOUNT-TAKEUP/Tensioner_hole.step, the saved part's shape (29050.1 mm3)"
    },
    "shape": {
-    "volume_mm3": 21310.4248,
-    "area_mm2": 9490.0152,
+    "volume_mm3": 29052.8966,
+    "area_mm2": 10971.6974,
     "inertia_mm5": [
-     6779082.557,
-     14286721.306,
-     20675126.633
+     9476470.839,
+     25382913.749,
+     34221997.934
     ]
-   },
-   "older": {
-    "note": "0.009 % volume change on 12-23, away from the slot",
-    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {
    "part": "Tensioner#1",
-   "load_case": "latched_578N_b",
-   "fe_key": "6939fee2a2bbd973",
+   "load_case": "latched_580N_m8",
+   "fe_key": "86ac58718d40232b",
    "source": {
-    "step": "docs/fe/inputs/Tensioner_2026-12-22_nose.step",
-    "sha256": "560faa9b935e4cf1",
-    "volume_mm3": 21310.248,
-    "cad_mm3": 21310.3713
+    "mesh_set": "px2_2026-12-27",
+    "note": "solved on docs/cad/MOUNT-TAKEUP/Tensioner_hole.step, the saved part's shape (29050.1 mm3)"
    },
    "shape": {
-    "volume_mm3": 21310.4248,
-    "area_mm2": 9490.0152,
+    "volume_mm3": 29052.8966,
+    "area_mm2": 10971.6974,
     "inertia_mm5": [
-     6779082.557,
-     14286721.306,
-     20675126.633
+     9476470.839,
+     25382913.749,
+     34221997.934
     ]
-   },
-   "older": {
-    "note": "0.009 % volume change on 12-23, away from the slot",
-    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {
    "part": "Tensioner#1",
-   "load_case": "shot_190gr_1349N_b",
-   "fe_key": "2847deae36bfb8b2",
+   "load_case": "shot_190gr_1416N_m8",
+   "fe_key": "e74c95f4f0e3d1af",
    "source": {
-    "step": "docs/fe/inputs/Tensioner_2026-12-22_nose.step",
-    "sha256": "560faa9b935e4cf1",
-    "volume_mm3": 21310.248,
-    "cad_mm3": 21310.3713
+    "mesh_set": "px2_2026-12-27",
+    "note": "solved on docs/cad/MOUNT-TAKEUP/Tensioner_hole.step, the saved part's shape (29050.1 mm3)"
    },
    "shape": {
-    "volume_mm3": 21310.4248,
-    "area_mm2": 9490.0152,
+    "volume_mm3": 29052.8966,
+    "area_mm2": 10971.6974,
     "inertia_mm5": [
-     6779082.557,
-     14286721.306,
-     20675126.633
+     9476470.839,
+     25382913.749,
+     34221997.934
     ]
-   },
-   "older": {
-    "note": "0.009 % volume change on 12-23, away from the slot",
-    "until": "CAD-RESYNC-MOUNT"
    }
   },
   {

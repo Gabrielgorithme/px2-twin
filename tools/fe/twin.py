@@ -2051,7 +2051,7 @@ def export_bc(manifest_path: Path | None = None, out_root: Path | None = None, q
     for entry in manifest_entries(manifest_path):
         if entry.get("beam_field") or not entry.get("fe_key"):
             continue
-        targets = [(entry["part"], bool(entry.get("mirror_y", False)), entry.get("mirror_z"), float(entry.get("mirror_y0", 0.0)),
+        targets = [(entry.get("twin_part", entry["part"]), bool(entry.get("mirror_y", False)), entry.get("mirror_z"), float(entry.get("mirror_y0", 0.0)),
                     entry.get("translate_B"))]
         for mp_item in entry.get("mirror_parts", []):
             if isinstance(mp_item, str):
@@ -2060,8 +2060,8 @@ def export_bc(manifest_path: Path | None = None, out_root: Path | None = None, q
                 targets.append((mp_item["part"], bool(mp_item.get("mirror_y", False)), mp_item.get("mirror_z"),
                                 float(mp_item.get("mirror_y0", 0.0)), mp_item.get("translate_B")))
         name = re.sub(r"[^\w\-]+", "_", entry["load_case"]).strip("_")
-        for part, mirror_y, mirror_z, mirror_y0, t_target in targets:
-            jp = root / _safe(part) / f"{name}.json"
+        for k_t, (part, mirror_y, mirror_z, mirror_y0, t_target) in enumerate(targets):
+            jp = root / _safe(entry["part"] if k_t == 0 else part) / f"{name}.json"      # as export_all: the folder keeps the solve's name
             tag = f"{_safe(part)}/{name}"
             if not jp.is_file():
                 continue

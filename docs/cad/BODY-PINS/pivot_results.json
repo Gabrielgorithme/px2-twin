@@ -1,0 +1,207 @@
+{
+ "old:kick:0:0.3": {
+  "key": "6f15b321fbde16df",
+  "nodes": 19365,
+  "arm at the hole": [
+   1055,
+   [
+    1.45,
+    -0.38,
+    -6.1
+   ]
+  ],
+  "arm 1 mm off the hole": [
+   436,
+   [
+    2.48,
+    -0.73,
+    -6.1
+   ]
+  ],
+  "arm floor": [
+   67,
+   [
+    -0.05,
+    -5.97,
+    -10.4
+   ]
+  ],
+  "pin bending, at |y|": [
+   590,
+   11.25
+  ],
+  "plate at its hole": [
+   943,
+   [
+    -1.49,
+    0.18,
+    -6.0
+   ]
+  ],
+  "contact peak": 1054
+ },
+ "closed:kick:0:0.3": {
+  "key": "433e99339f26683a",
+  "nodes": 19476,
+  "arm at the hole": [
+   1046,
+   [
+    1.44,
+    -0.4,
+    -6.1
+   ]
+  ],
+  "arm 1 mm off the hole": [
+   435,
+   [
+    2.47,
+    -0.74,
+    -6.1
+   ]
+  ],
+  "arm floor": [
+   61,
+   [
+    -0.23,
+    -5.58,
+    -10.4
+   ]
+  ],
+  "pin bending, at |y|": [
+   598,
+   11.5
+  ],
+  "plate at its hole": [
+   938,
+   [
+    -1.49,
+    0.18,
+    -6.0
+   ]
+  ],
+  "contact peak": 1087
+ },
+ "closed:kick:0.3:0.3": {
+  "key": "9db3d75bbbedc9d7",
+  "nodes": 19319,
+  "arm at the hole": [
+   1038,
+   [
+    0.71,
+    -1.31,
+    -6.4
+   ]
+  ],
+  "arm 1 mm off the hole": [
+   349,
+   [
+    2.53,
+    -0.4,
+    -6.1
+   ]
+  ],
+  "arm floor": [
+   62,
+   [
+    -0.23,
+    -5.58,
+    -10.4
+   ]
+  ],
+  "pin bending, at |y|": [
+   619,
+   11.5
+  ],
+  "plate at its hole": [
+   933,
+   [
+    -1.49,
+    0.18,
+    -6.0
+   ]
+  ],
+  "contact peak": 3487
+ },
+ "closed:stop:0.3:0.3": {
+  "key": "847f9c6c23316ca3",
+  "nodes": 19332,
+  "arm at the hole": [
+   432,
+   [
+    0.12,
+    -1.49,
+    -6.4
+   ]
+  ],
+  "arm 1 mm off the hole": [
+   94,
+   [
+    2.42,
+    -0.83,
+    -6.1
+   ]
+  ],
+  "arm floor": [
+   14,
+   [
+    -0.18,
+    -5.67,
+    -10.4
+   ]
+  ],
+  "pin bending, at |y|": [
+   138,
+   11.5
+  ],
+  "plate at its hole": [
+   273,
+   [
+    -1.48,
+    0.25,
+    -6.0
+   ]
+  ],
+  "contact peak": 2597
+ },
+ "old:stop:0:0.3": {
+  "key": "27b37e36377ecc1d",
+  "nodes": 19500,
+  "arm at the hole": [
+   290,
+   [
+    1.45,
+    -0.37,
+    -6.1
+   ]
+  ],
+  "arm 1 mm off the hole": [
+   121,
+   [
+    2.46,
+    -0.84,
+    -6.1
+   ]
+  ],
+  "arm floor": [
+   14,
+   [
+    0.36,
+    -5.72,
+    -10.4
+   ]
+  ],
+  "pin bending, at |y|": [
+   135,
+   11.75
+  ],
+  "plate at its hole": [
+   267,
+   [
+    -1.48,
+    0.26,
+    -6.0
+   ]
+  ],
+  "contact peak": 411
+ }
+}

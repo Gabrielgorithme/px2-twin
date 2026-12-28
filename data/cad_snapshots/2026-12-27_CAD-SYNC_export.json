@@ -1,0 +1,18 @@
+{
+ "task": "CAD-SYNC",
+ "date": "2026-12-27",
+ "label": "measured from CAD (SolidWorks API, Load)",
+ "source": "tools/cad_sync.py, C:\\PX2work\\wt2\\w4\\data\\cad_exports\\2026-12-27_CAD-RESYNC-MOUNT_raw\\PX2_2026-12-27.STEP",
+ "load_pose": {
+  "axle_B": [
+   -65.3014,
+   85.8678
+  ],
+  "axle_component": "A. Cam-1/6X25-1",
+  "axle_origin_B_mm": [
+   -65.3014,
+   85.8678,
+   36.4504
+  ]
+ }
+}

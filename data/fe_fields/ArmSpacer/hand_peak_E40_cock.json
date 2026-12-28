@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "ArmSpacer#1",
- "mesh_set": "px2_2026-12-25",
- "glb_sha256": "09cc22dace49c99666a6691bc1e2c4c407fefeccc57cc2dc39481a81479b122e",
+ "mesh_set": "px2_2026-12-27",
+ "glb_sha256": "661e812d3ac7ca6e3ea0bac08359ed807891189f6e486d527531cb7625244176",
  "n_vertices": 552,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "8348894b28da1284d37f57424dc16264ea65a0e1aafb3e5f1536c646061e212c",
+ "vertices_sha256": "9c4419d662604a31dd26dc77f30e21cc99bb938acdf068a39a11468b195d3211",
  "load_case": "hand_peak_E40_cock",
  "case_group": "latched",
  "load_applied": "hand force 105.4 N on the top face (fingers pulling the lever), both end faces clamped to the lever plates; carriage_statics p2_pick hand peak, E35 x 40/35",
@@ -340,10 +340,19 @@
   "peak_projected_to_vertex": false,
   "n_matching_points": 56,
   "n_surface_points": 490,
-  "max_rel_diff_pct": 0.03,
-  "p95_rel_diff_pct": 0.02,
+  "max_rel_diff_pct": 0.0,
+  "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.125
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 6.19,
+  "at_B": [
+   -6.437,
+   4.5,
+   -1.745
+  ],
+  "n_masked_vertices": 49
  },
  "bc_regions": [
   {
@@ -424,13 +433,19 @@
     89,
     90,
     91,
+    92,
     93,
     94,
+    95,
+    96,
     97,
     98,
     99,
+    100,
     101,
     102,
+    103,
+    104,
     105,
     106,
     107,
@@ -450,8 +465,12 @@
     121,
     122,
     123,
+    124,
+    125,
     126,
     127,
+    128,
+    129,
     130,
     131,
     132,
@@ -545,8 +564,12 @@
     220,
     221,
     222,
+    223,
+    224,
     225,
     226,
+    227,
+    228,
     229,
     230,
     231,
@@ -662,14 +685,18 @@
     341,
     342,
     343,
+    344,
+    345,
     346,
     347,
     348,
     349,
+    350,
     351,
     352,
     353,
     354,
+    355,
     356,
     357,
     358,
@@ -788,14 +815,5 @@
     551
    ]
   }
- ],
- "unmasked_part_max": {
-  "vm_MPa": 6.19,
-  "at_B": [
-   -6.437,
-   4.5,
-   -1.745
-  ],
-  "n_masked_vertices": 49
- }
+ ]
 }

@@ -16,3 +16,8 @@ cad_stale lists none of the changed parts, the loads table is in the handoff, pi
 
 ## Size and budget
 - Size: 3 agent-hours. Test budget: 20 min. Memory class: heavy. needs_sw: read. Audit tier hint: full
+
+## Finer checks left by earlier audits (12-28)
+- Knob screw (dry fire u 0.71), cable knob (0.65), rear limb holder (0.65 in the shot): one finer mesh of each governing spot, to confirm they stay under 0.85 (CAD-RESYNC-MOUNT).
+- Lever let go at the click, crank and pivot holes (elastic u about 2 at 2708 N, an upper bound; about 1670 N with the body free, LEVER-LAND): the finer solve `pivot_cases.py closed:kick:0.3:0.2`, then its elastic-plastic case for arm and middle plate at both forces: how large is the lasting dent, does the hinge get loose after one slip? (BODY-PINS)
+  Repeated snap-backs belong to that check: the hole must not open up shot after shot. Both hinge holes, the arm's and the middle plate's.

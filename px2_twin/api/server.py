@@ -418,6 +418,24 @@ def knob_eye() -> dict:
     return _KNOB_EYE
 
 
+def knob_eye_for(build: str) -> dict:
+    """The eye for the knob the build's mesh set draws: CAD-STR's on the old knob; on the mount of 12-26 (its set holds the
+    M8 shoulder screw) string_spec.json's, closed 22 mm out on the larger groove (CAD-RESYNC-MOUNT)."""
+    old, repo = knob_eye(), Path(__file__).resolve().parents[2]
+    index = json.loads((repo / "px2_twin/web/3d/meshes/index.json").read_text(encoding="utf-8"))
+    mesh = index.get("builds", {}).get(build, index["default"])
+    parts = json.loads((repo / "px2_twin/web/3d/meshes" / mesh / "parts.json").read_text(encoding="utf-8"))["parts"]
+    if not any(p["product"] == "M8x12 Shoulder" for p in parts):
+        return old
+    run = next(r for r in json.loads((repo / "data/string_spec.json").read_text(encoding="utf-8"))["runs"] if r["id"] == "cable")
+    e = run["build"]["knob_eye"]
+    r, d, z = e["centreline_radius_mm"], e["throat_from_knob_centre_mm"], e["z_B_mm"]
+    return {"r_mm": r, "throat_mm": d, "loop_mm": run["build"]["knob_eye_loop_mm"], "dz_mm": old["dz_mm"] + z - old["z_mm"], "z_mm": z,
+            "wrap_deg": 360.0 - 2.0 * math.degrees(math.acos(r / d)),
+            "source": "data/string_spec.json runs[cable].build.knob_eye (MOUNT-TAKEUP: groove floor D15.0, throat 22 mm)",
+            "provenance": "assumed (cord radius from STR-SIZE; knob and groove from CAD)"}
+
+
 _CAM_ENDS: dict | None = None
 # CAD-STR's Load pose (docs/established/CAD-STR.md): full draw, axle B(-65.0747, 84.2725), cam angle 175.0747 deg.
 # The *_ext string paths are drawn in that pose, so p_cam = R(-phi) (p_B - axle) brings them into the cam frame.
@@ -504,7 +522,7 @@ def twin_mechanism_geometry(build: str = DEFAULT_BUILD):
         with _MECH_LOCK:  # a second request waits for the first one's answer instead of computing its own
             if key not in _MECH_GEO:
                 mg = SERVICE.mechanism_geometry(build)
-                _MECH_GEO[key] = {**mg, "knob_eye": knob_eye(), "cam_ends": cam_ends(),
+                _MECH_GEO[key] = {**mg, "knob_eye": knob_eye_for(build), "cam_ends": cam_ends(),
                                   "cushions": cushion_law(build, mg["carriage"])}
             return _MECH_GEO[key]
     except NotReady as exc:

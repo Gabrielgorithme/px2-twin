@@ -1,0 +1,73 @@
+{
+ "label": "simulated string path, no guide in its way; a gap below 0 is overlap",
+ "build": "p2_sized",
+ "ea_kN": 222.5,
+ "mesh": "px2_2026-12-27",
+ "slope_foot_round_x": [
+  -29.0,
+  -22.1
+ ],
+ "real_string_d_mm": 1.895,
+ "drawn_string": {
+  "d_mm": 3.0,
+  "centre_z": 25.389
+ },
+ "bolts": {
+  "154_gr": {
+   "farthest_x": -28.76,
+   "at_ms": 19.7,
+   "string_centre_z_there": 24.985,
+   "first_swing_x": -33.79,
+   "first_swing_ms": 8.1,
+   "swings_onto_the_round": 1,
+   "gap_simulated_height_real_string": 0.371,
+   "gap_simulated_height_real_string_at_farthest": 0.371,
+   "gap_drawn_string": 0.218,
+   "gap_drawn_string_at_farthest": 0.218,
+   "samples": 1095,
+   "until_ms": 188.0
+  },
+  "190_gr": {
+   "farthest_x": -29.5,
+   "at_ms": 19.4,
+   "string_centre_z_there": 24.985,
+   "first_swing_x": -33.7,
+   "first_swing_ms": 8.3,
+   "swings_onto_the_round": 0,
+   "gap_simulated_height_real_string": 0.377,
+   "gap_simulated_height_real_string_at_farthest": 0.377,
+   "gap_drawn_string": 0.224,
+   "gap_drawn_string_at_farthest": 0.224,
+   "samples": 1103,
+   "until_ms": 189.1
+  },
+  "250_gr": {
+   "farthest_x": -14.31,
+   "at_ms": 61.9,
+   "string_centre_z_there": 24.985,
+   "first_swing_x": -33.43,
+   "first_swing_ms": 8.7,
+   "swings_onto_the_round": 3,
+   "gap_simulated_height_real_string": -1.473,
+   "gap_simulated_height_real_string_at_farthest": -0.437,
+   "gap_drawn_string": -1.634,
+   "gap_drawn_string_at_farthest": -0.599,
+   "samples": 1039,
+   "until_ms": 175.1
+  },
+  "400_gr": {
+   "farthest_x": -25.63,
+   "at_ms": 51.0,
+   "string_centre_z_there": 24.985,
+   "first_swing_x": -32.41,
+   "first_swing_ms": 9.6,
+   "swings_onto_the_round": 1,
+   "gap_simulated_height_real_string": 0.099,
+   "gap_simulated_height_real_string_at_farthest": 0.099,
+   "gap_drawn_string": -0.055,
+   "gap_drawn_string_at_farthest": -0.055,
+   "samples": 1080,
+   "until_ms": 180.6
+  }
+ }
+}

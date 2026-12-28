@@ -28,8 +28,8 @@
    ]
   },
   "cable_secondary": {
-   "L_mm": 151.58,
-   "L_source": "data/string_spec.json runs[cable].build.twin_pitch_mm 165.58 (knob centre to cam eye throat) less the CAD-STR knob eye throat 14.0 from the knob centre",
+   "L_mm": 143.58,
+   "L_source": "data/string_spec.json runs[cable].build.twin_pitch_mm 165.58 (knob centre to cam eye throat) less the knob eye throat 22.0 from the knob centre (MOUNT-TAKEUP 12-26; 14.0 on the old knob)",
    "strands": 14,
    "zones": [
     {"name": "cam (H1) eye loop, two legs", "u_end_mm": 0.0, "kind": "served", "thread": "halo_017", "d_key": "loop_cam", "colour": "serving_cam_loop", "source": "STR-SIZE section 4: Halo .017 over the whole H1 loop"},

@@ -413,7 +413,9 @@ PREWARM_SCRIPT = ("import sys, time\n"
 CAD_STALE_SCRIPT = ("import json, sys\n"
                     "from px2_twin.cad_stale import merge_problems\n"
                     "kw = {'cad': sys.argv[2]} if len(sys.argv) > 2 and sys.argv[2] else {}\n"
-                    "print('CADSTALE ' + json.dumps(merge_problems(json.loads(sys.argv[1]), **kw)), flush=True)\n")
+                    "a = sys.argv[1]\n"      # @file: the list of a big branch is longer than a Windows command line (12-28)
+                    "a = open(a[1:], encoding='utf-8').read() if a.startswith('@') else a\n"
+                    "print('CADSTALE ' + json.dumps(merge_problems(json.loads(a), **kw)), flush=True)\n")
 
 
 def budget_chunk(files: list[str], times: dict[str, float], budget: float) -> list[str]:

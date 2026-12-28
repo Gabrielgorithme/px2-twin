@@ -531,7 +531,7 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
         "peak_full_nut_kink_N": float(df.peak_hook_N),
         "rear_stop_N": max((float(p.hook_N) for p in df.overtravel_points), default=None),
         "latched": latched,
-        "seat": _seat_summary(seats, df_seat, extra.get("latched_probe"), outputs) if seats else None,
+        "seat": _seat_summary(seats, df_seat, extra.get("latched_probe"), outputs, design) if seats else None,
         "shot_mass_overrides": cam_ov,
         "string_model": (None if string_model(defn) is None else
                          {**string_model(defn), "lengths": (string_lengths(defn, build_design({**defn, "string_model": None}))
@@ -554,7 +554,8 @@ def _probe_dict(x: float, p: Any, out: Any) -> dict[str, Any] | None:
         "dU_J": stored_J(out, p) - stored_J(out, out.brace), "strain_total_pct": p.strain_total_pct}
 
 
-def _seat_summary(seats: dict[str, Any], df: Any, latched: dict[str, Any] | None, outputs: dict[str, Any]) -> dict:
+def _seat_summary(seats: dict[str, Any], df: Any, latched: dict[str, Any] | None, outputs: dict[str, Any],
+                  design: DesignSpec) -> dict:
     """STR-SEAT: the build's numbers on px2_twin.core.string_seat's seats (all simulated on assumed inputs)."""
     hp = sorted(df.hook_points, key=lambda p: p.draw_mm)
     ov = sorted(df.overtravel_points, key=lambda p: -p.string_x_B)
@@ -581,8 +582,8 @@ def _seat_summary(seats: dict[str, Any], df: Any, latched: dict[str, Any] | None
             "peak_Ts_N": max((float(p.Ts_N) for p in sliders), default=None),
             "hand_peak_N": cs.get("hand_peak_whole_travel_N"),
         },
-        "provenance": "simulated (draw_force on the seats of px2_twin.core.string_seat; limb E and the served offset "
-                      "assumed)",
+        "provenance": ("simulated (draw_force on the seats of px2_twin.core.string_seat; "
+                       f"{design.limbs_strings.limb_E_label()}; served offset assumed)"),
     }
 
 
