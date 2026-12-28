@@ -23,7 +23,7 @@ Every line of `docs/handles/fold/mill/plan/CHANGES.md` was looked up on the expo
 - **Links:** both set-screw holes parallel, 36 degrees off the arm (long) and 30 degrees off the link's line (short).
 
 ## Where drawn and planned solid differ, explained
-- **0.92 mm, right half, top front (20.7, -11, 12.5), and 0.35 on both:** the planned solid has a shallow dip there; the drawn top edge runs straight over it. More metal, nothing passes there (fold clean).
+- **0.92 mm, right half, top front (20.7, -11, 12.5), and 0.35 on both:** the planned solid has a shallow dip there; the drawn top edge runs straight over it. More metal, nothing passes there in the fold (halves in the plan's places, lever and outer walnut as planned).
 - **0.58 mm, key, wedge's foot (15.2, 5.1, -3.0):** the R1.0 at the foot of the bar ends differently in the rod's R2.2 hollow, less than 1 mm wide. It never gets near a slot's end. Harmless.
 - **588 mm3 more in the bow body's middle:** riser holes blind instead of through, M6 shorter; the rest is a 0.05 sideways offset between the two frames.
 - **Sharp corners `flat_mill_check` flags:** the solids' own hollow edges are in `sharp.json`. All but one are floor edges at one depth, steps of 0.3 or less, or places where the cutter's round may stay (bow piece, ears to plate: R1 with 0.9 free). The one is on the bench list.

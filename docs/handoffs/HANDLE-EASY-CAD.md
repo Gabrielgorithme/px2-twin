@@ -3,10 +3,10 @@
 ## Result (session 2, 2026-12-28)
 Status: ready. Session 1 drew and saved everything; session 2 checked the saved parts from their STEP exports, without SolidWorks. No part has to change.
 - **Saved, 0 rebuild errors (session 1):** 17 handle parts, 4 new screw files, `A. Handles`, `PX2`. The files on disk still have the change log's hashes.
-- **Fold, 47 positions, the saved halves:** clean, no overlap over 0.07 mm3.
+- **Fold, 47 positions, halves in the plan's places, lever and outer walnut as planned:** no overlap over 0.07 mm3. In the saved assembly, handle down at the stop, each half overlaps the bow body's middle by 1.16 mm3, see "Handle down".
 - **Stop edge, 120 N across the grip at the toe, one half taking all of it, 25 000 cycles:** peak 146, 177, 195 MPa with elements of 0.20, 0.10, 0.05 mm. It still climbs, by less each time; carried on at that pace it ends near 220 MPa, u 0.65 of fatigue 338 (extrapolated by hand). Read at the finest mesh: u 0.58. Under 0.85, so no shape change. Left half on the first mesh: 144. 200 N once (misuse): 293 MPa, u 0.64 of yield 460; with the same climb about 364, u 0.79 (hand).
 - **Knock, handle down, saved halves:** halves 310, key 324, hook 295 MPa, u 0.67 / 0.70 / 0.64 of yield, within 4 % of the plan's.
-- **Handle down:** each half stands 0.019 to 0.025 mm inside the bow body at the stop. In metal that is the handle standing 0.05 deg farther out, 0.12 mm at the toe; the key goes about 0.08 mm deeper, out of its 1 mm of reserve.
+- **Handle down, saved assembly:** each half stands 0.019 to 0.025 mm inside the bow body at the stop. In metal that is the handle standing 0.05 deg farther out, 0.12 mm at the toe; the key goes about 0.08 mm deeper, out of its 1 mm of reserve.
 - **Folded:** the bow piece and the short link are meant to touch, that is the fold's stop. The CAD shows the short link's flat to size; a note in the part says to leave 0.2 on it, and it is filed at assembly.
 - Not done, needs SolidWorks: `edit_test` and `flat_mill_check` on the body's left and right halves and the cheeks, `patch_audit` on the side woods.
 - Auditor first: `saved_fe.json` (`edge_*`), then `stops.json`, then `CHANGE_LOG.md`, "line by line".
@@ -20,8 +20,8 @@ Status: ready. Session 1 drew and saved everything; session 2 checked the saved 
 | Knock 400 N at the toe (assumed), down: halves / key / hook | 310 / 324 / 295 MPa | 460 yield | 0.67 / 0.70 / 0.64 | simulated, one density here; the plan's two meshes of the same case agree within 3 % | same, `tongue_down` |
 | Sideways 150 N (assumed), down: left / right half | 199 / 197 MPa | 460 yield | 0.43 / 0.43 | simulated, one density | same |
 | Sideways 150 N, folded: left half | 201 MPa | 460 | 0.44 | simulated, one density | same |
-| Fold (parts in the plan's places, so the stop's sink is not in it), largest overlap; least gaps: key to halves / to body | 0.07 mm3; 0.031 / 0.04 mm | none wanted | - | simulated, geometry | `fold_cad.json` |
-| Stop, handle down: depth in the bow body | 0.019 to 0.025 mm | - | turns out 0.049 deg | simulated, geometry | `stops.json` |
+| Fold, halves in the plan's places, lever and outer walnut as planned: largest overlap; least gaps: key to halves / to body | 0.07 mm3; 0.031 / 0.04 mm | none wanted | - | simulated, geometry | `fold_cad.json` |
+| Stop, handle down, saved assembly: each half in the bow body's middle | 1.16 mm3, 0.019 to 0.025 mm deep | - | turns out 0.049 deg | simulated, geometry | `overlap.json`, `stops.json` |
 | Key's extra travel from it | 0.08 mm | 1.0 reserve | - | hand calc. | below |
 | Short link to bow piece, folded | 0.003 to 0.008 mm | contact | the fold's stop | simulated, geometry | `stops.json` |
 | Pin holes, slot end walls, slot flanks against the plan | 0.015, 0.004, 0.057 mm | 0.05 | flanks over at the rounded rims | simulated, geometry | `compare.json` |
