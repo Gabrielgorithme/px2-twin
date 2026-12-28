@@ -35,17 +35,12 @@ Before the front limb holder's two M4 holes get their depth: the load per screw 
 ## From BODY-PINS' audit (12-28)
 `pivot_arms_edit.py` grows the lever hub to R5.7 but neither adds nor checks the R2 rounds where the bigger hub meets the arm's straight edges. After the edit look whether those two inside corners stayed sharp; if so, add the R2 rounds before the arm is saved (no sharp inside corner on his mill, and the arm carries the cocking load there). No solve includes the R5.7 hub: one cocking solve of the arm as drawn.
 
-## Axle caps
-Gabriel 12-28 refused the M4 with raised heads ("It really looks bad with the screws sticking out", typed "back"). `cap_edit.py` of FRONT-SAFE is not used. What is drawn comes from AXLE-CAP-FLUSH, after his pick of the look. No pick yet when this task starts: do everything else, leave the caps as they are, and say so.
-
-The clamp's pocket is drawn from LIMB-PRESS (final shape and any liner), not from LIMBCLAMP-ONE alone.
-More from BODY-PINS' second audit (12-28):
-- The stop bolt is held by shape only once the hub is R5.7. `pivot_arms_edit.py` has never run and finds the hub dimension by trial. After the edit run `stop_cover.py` and a full lever swing on the edited arms: the 0.85 mm cover is a sum, not a read-back.
-- Round the middle plate's pivot hole edge as the arm's (0.3, same tool, same set-up) if BODY-PINS' record allows it: that edge is over yield too when the lever snaps back (u 2.13 at 2708 N, elastic).
-
-From TRIGGER-TOUCH (12-28): draw the edge that keeps the cocking lever off the trigger at the rear stop, sizes in its handoff; read the gap back at the stop and over the last 5 mm.
-
-From MAGNET-DISC (Gabriel 12-28: no machined steel at the lever magnet): draw its magnet and pockets in the middle plates, delete `MagnetStrip` from A. Slider and move its file to `_archive`, correct `Sketch_LugPockets` itself.
+## Axle caps: gone, one solid clamp (Gabriel's pick, 12-28 14:32)
+He picked "A, one solid piece, and the small dent is fine" (the coordinator's recommendation; picture `docs/cards/AXLE-CAP-FLUSH_options.png`), after refusing the M4 with raised heads the same morning ("It really looks back with the screws sticking out").
+- Draw `docs/axle_cap_flush/closed_clamp.step` in his `LimbClamp`, together with LIMBCLAMP-ONE's shape and the pocket opening of AXLE-PLAY / AXLE-PRESS-CHECK: nose as wide as the clamp, corners R7, R5 into the wall, blind bore for the axle. Correct the original features; the cap's seat, its screw holes and threads leave the tree.
+- `ExtLimbClamp` and its M3x8 screws leave the assembly (files to `_archive/`), the hardware list and the strength rows; the axle can no longer be lifted out sideways, so check that cam, washers and axle go together in the assembly order.
+- Rewrite section 8 of `docs/strings/BUILD_STRINGS.md` (steps 3 and 5): cables off first, bow strapped to 247 mm or less axle to axle (at 250 the string goes tight before the tips are off), the two cross pins out, both tips slid off with the string still on its posts. The removable-cap way out no longer exists. Mark it "checked on the CAD, not tried"; he tries it once on the real bow.
+- `cap_edit.py` of FRONT-SAFE is not used.
 
 ## From AXLE-PLAY's audit (passed, 12-28)
 - **Axle and its bore:** aim for a radial clearance of 0.025 mm (never 0.04), axle cut towards 26.3 to 26.4, not 26.2. With 0.04 loose and a bed half as stiff the clamp just touches in a dry fire (0.41 of 0.40 mm, 1631 MPa); a shot keeps a wide margin. Say it in the bench sheet and the dimension's note.
