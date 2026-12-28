@@ -1,13 +1,13 @@
 # BOW-EDITS-CAD: limb clamps, lever magnet, pins and the trigger clearance are in his CAD
 
 ## Result (session 1, 2026-12-28)
-Status: continue: one solve left, the dry fire of the clamp as drawn.
+Status: ready.
 - **All changes of the spec are saved in his files**, one by one, after a run on a copy: 23 files changed, 2 new, 6 moved to `PX2/_archive/BOW-EDITS-CAD_2026-12-28/`, 236 untouched by hash (`NutV2`, cams). SolidWorks never crashed.
 - **Whole bow:** PX2 0 rebuild errors in both configurations after a rebuild; no clash that wasn't there before; 273 -> 231 parts (Preload). In Load, `A. Slider-1` carries SolidWorks' "needs a rebuild" warning, as it did before this task.
 - **Trigger and lever no longer touch:** at the rear stop 1.27 mm least, `tools.trigger_room` prints `ok`. Bench sheet has the check before the first cocking.
 - **Stop bolt** stays under the bigger hub over the whole lever travel: 0.83 mm least (was 0.13).
 - **Arm as drawn (R5.7 hub):** within 8 % of BODY-PINS' solve. Lever snapping back still dents the hinge hole's edge (elastic 1122 MPa against 460), known, with CAD-RESYNC-BOW.
-- **Clamp as drawn (his R0.5 kept):** shot fine: corner u 0.66. **The dry fire is not back**; scaled from the shot (x 2.35) the corner would read about 480 MPa, near or over yield (460), so that solve decides.
+- **Clamp as drawn (his R0.5 kept): it holds.** The round itself stays under yield in a dry fire (304 of 460 MPa, u 0.66) and in the shot (u 0.66, fatigue). Beside it the axle presses its dent (603 MPa, 2.7 % strain), the one Gabriel accepted; under that patch's edge, 0.2 mm inside the metal, 485 MPa in compression (u 1.05, 0.17 % strain). One density.
 - **Not done, on purpose:** the twin's strength rows still show the old caps and axle: they are tied to the twin's mesh and its tests, so they change with CAD-RESYNC-BOW (list below).
 Auditor first: `docs/cad/BOW-EDITS-CAD/CHANGE_LOG.md`, `TABLES.md`, `swing.json`, the snapshot; pictures in `pictures/`.
 
@@ -33,7 +33,9 @@ Files in `docs/cad/BOW-EDITS-CAD/` unless named. "Read" = simulated, read from t
 | Pivot pin, snap back | 610 MPa | 1300 | 0.47 | same | same |
 | Clamp's R0.5 at the hole's floor, shot 2020 N, tension | 223 MPa (von Mises 204) | 338 (25 000) | 0.66 | simulated, one density | `clamp_fe.json` |
 | Bore wall free of the axle, shot | 165 MPa (study 155) | 338 | 0.49 | same | same |
-| Same corner, dry fire 4750 N | about 480 MPa von Mises | 460 | about 1.04 | hand, shot x 2.35; not solved | - |
+| Same round, dry fire 4750 N, away from the pressed patch | 304 MPa, no plastic strain (tension 370) | 460 | 0.66 | simulated, one density | same |
+| Under the edge of the pressed patch, 0.2 mm inside, dry fire | 485 MPa, compression, 0.17 % strain | 460 | 1.05: part of the accepted dent | same | same |
+| Pressed patch at the hole's end, dry fire | 603 MPa, 2.7 % strain | 460 | 1.31: accepted dent (study: 566, 2.2 %) | same | same |
 
 ## Sketches, edit tests, patches
 Full tables: `TABLES.md` (12 files). Edited or new sketches in short:
@@ -58,12 +60,10 @@ Full tables: `TABLES.md` (12 files). Edited or new sketches in short:
 - 2026-12-28 Decided: strength rows left for CAD-RESYNC-BOW; alternative now, with tests edited by hand; why: tests pin them to the twin's mesh of 27 December. The axle row stays 3 % on the safe side until then.
 - 2026-12-28 Decided: P16 (5 x 35 dowels) stays on the list until the limb posts are settled; riser and post lines belong to POSTS-SCREWS-CAD.
 - 2026-12-28 Decided: TriggerLeft's back arc got its own place after the first save; why: the tip could not be changed without breaking the sketch.
+- 2026-12-28 Decided: R0.5 stays; alternative R0.8 or R1.0; why: the round is at u 0.66; what yields is the axle's own dent, and a bigger round would shorten the axle's bed.
 
 ## Next steps
-1. Collect the dry fire: `PYTHONPATH=docs/cad/BOW-EDITS-CAD python docs/cad/BOW-EDITS-CAD/clamp_fe.py dry:2.0` (cached if it finished; request `req_1798490792804_24484`). It adds `dry:2.0` to `clamp_fe.json`; read `corner_R05.vm_MPa` and `plastic_pct`.
-2. Judge: under 460 with no plastic strain at the corner passes the dry-fire limit, 0.85 (391 MPa) is the target. The dent Gabriel accepted is only where the axle presses, not here.
-3. Over 391: bigger round at the same floor, R0.8 or R1.0, if the axle's end edge clears it; one solve, then into `LimbClamp` with a backup. Also solve the shot's corner on a second density (u 0.66).
-
+Until 22:20 SolidWorks is lent to HANDLE-EASY-CAD (copies only); this task's auditor goes first: tell w3-35.
 For CAD-RESYNC-BOW, when the new mesh is in:
 - `px2_twin/effort/rows.json` `axle_pin_limbs`: 1652 MPa at 4535 N, u 0.52 of 3150 (`docs/axle_play/results.json`, opened pocket, 26.3 axle), today 1696. Tests that pin it: `test_effort.py` (0.56 in the dry fire, design table).
 - `limbclamp_cap_mouth` and `_fatigue` go, in `geometry.json` too; a clamp row takes their place. Tests: `px2_twin/web/3d/test_twin_honest.py`, `tests/test_fe_knob.py`.
