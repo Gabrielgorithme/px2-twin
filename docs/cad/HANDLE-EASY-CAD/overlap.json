@@ -1,0 +1,48 @@
+{
+ "Folded": {
+  "HandleLeft-1 / HandleBowPiece-1": [
+   0.005,
+   [
+    60.02,
+    -15.44,
+    -11.15
+   ]
+  ],
+  "HandleLinkShort-1 / HandlePinShort-2": [
+   0.67,
+   [
+    84.72,
+    -0.0,
+    -33.64
+   ]
+  ],
+  "parts": 18
+ },
+ "Down": {
+  "HandleMiddle-1 / HandleBoneLeft-1": [
+   1.415,
+   [
+    53.02,
+    -5.6,
+    -22.99
+   ]
+  ],
+  "HandleMiddle-1 / HandleBoneRight-1": [
+   1.415,
+   [
+    53.02,
+    5.6,
+    -22.99
+   ]
+  ],
+  "HandleLeft-1 / HandleBowPiece-1": [
+   0.005,
+   [
+    60.02,
+    -15.44,
+    -11.15
+   ]
+  ],
+  "parts": 18
+ }
+}

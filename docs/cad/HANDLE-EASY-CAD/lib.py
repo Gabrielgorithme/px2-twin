@@ -128,14 +128,14 @@ def prop(name, text):
     d.Extension.CustomPropertyManager("").Add3(name, 30, text, 2)
 
 
-def save(d, note=None):
+def save(d, note=None, strict=True):
     """checks, then the same file saved again"""
     if note:
         prop("Note", note)
     q = sketch_quality(d)
     if not (q["editable"] and q["agent_ok"]):
         print(sketch_quality_table(q))
-    assert q["editable"] and q["agent_ok"], (q["why"], q["agent_why"])
+    assert q["editable"] and (q["agent_ok"] or not strict), (q["why"], q["agent_why"])
     assert not rebuild(d), rebuild(d)
     m = mass(d)
     print({k: m[k] for k in ("mass_g", "volume_mm3", "material", "com_mm")}, "bodies", len(bodies(d)), "check", part_check(d), "editable", q["editable"], "agent standard", q["agent_ok"])

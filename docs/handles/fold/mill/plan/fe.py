@@ -1,7 +1,8 @@
 """HANDLE-MILL-PLAN: the handle's solves with ALL final parts together -> fe.json (CalculiX, Winder).
 HANDLE-EASY-MILL's solve.py (final key, final bow piece, tongue corner R2.1; loads, contacts, holds of grip_a/fe.py), and in it the final grip halves (bones.py) and the tongue's neck and key slots that give the key 1 mm in reserve (reserve.py).
 grip_right_stop, grip_left_stop: the same 200 N with the down stop as it is, the half pressed on a block of the bow body's underside (one-way contact, no friction) instead of a face held in z both ways.
-grip_right_edge, grip_left_edge: the same with the stop face's outer edge broken by R0.5 (the final shape).
+grip_right_edge, grip_left_edge: the same with the stop face's outer edge broken by R0.5 (HANDLE-MILL-PLAN's shape; its two finest meshes differ by 22 %, HANDLE-EASY-CAD).
+grip_right_edge10, grip_left_edge10: the same edge with R1.0 (HANDLE-EASY-CAD's shape).
 Not in them: the links' set-screw holes (links.py), the walnut, the screws' own threads.
 Run: python fe.py [case ...] [--fine] [--mesh]; grip_<side>_stop and _edge also take --third (a third mesh)"""
 import json
@@ -47,25 +48,26 @@ def broken(b, r=0.5):
     return n
 
 
-def stop_case(side, z, edge=False):
+def stop_case(side, z, edge=0.0):
     """grip_case with the bow body's middle as a real block: its flat underside at the stop runs from x -315.76 forward and out to |y| 7.4 (up_middle.brep). The half's face ends in a round there, x -292.89 to -291.27"""
     def make():
         c = G.grip_case(side, 1.0)
         top = G.L.TOP_Z
-        c["geometry"] = G.step(f"{'edge' if edge else 'stop'}_{side}", lambda: (broken(G.bone_part()) if edge else G.bone_part()) + [(3, G.S.occ.addBox(-315.76, 0.0, top, 35.76, 7.4, 10.0))], 2)
+        c["geometry"] = G.step(f"{'stop' if not edge else 'edge' if edge == 0.5 else 'edge10'}_{side}", lambda: (broken(G.bone_part(), edge) if edge else G.bone_part()) + [(3, G.S.occ.addBox(-315.76, 0.0, top, 35.76, 7.4, 10.0))], 2)
         c["material"] = ["7075-T6"] * 2
         for q in c["fix"][:2]:
             q["on"]["body"] = 0
         c["fix"][2] = fe.fix({**fe.plane("z", top + 10.0), "body": 1}, "xyz")
-        c["contacts"] = [fe.contact({**fe.box([-316.5, 4.0, top - 0.27], [-291.3, 7.8, top + 0.02], centroid=True), "body": 0}, {**fe.plane("z", top), "body": 1}, mu=0.0, k=F.KC)]
-        c["refine"] = c["refine"] + [{"at": [-292.6, y, top - 0.1], "r": 1.6, "h": 0.35 * max(z, 0.6)} for y in (4.6, 5.8, 7.0)] + [{"at": [-292.9, 6.9, top], "r": 0.8, "h": 0.35 * z}] * (z < 0.6) + [{"at": [x, 5.8, top], "r": 2.5, "h": 0.9} for x in (-296.0, -300.0, -305.0, -310.0, -315.0)]
+        c["contacts"] = [fe.contact({**fe.box([-316.5, 4.0, top - max(0.27, 0.45 * edge)], [-291.3, 7.8, top + 0.02], centroid=True), "body": 0}, {**fe.plane("z", top), "body": 1}, mu=0.0, k=F.KC)]
+        c["refine"] = c["refine"] + [{"at": [-292.6, y, top - 0.1], "r": 1.6, "h": 0.35 * max(z, 0.6)} for y in (4.6, 5.8, 7.0)] + [{"at": [-292.9, 6.9 if edge < 1 else 6.2, top], "r": 0.8 if edge < 1 else 1.0, "h": 0.35 * z}] * (z < 0.6) + [{"at": [x, 5.8, top], "r": 2.5, "h": 0.9} for x in (-296.0, -300.0, -305.0, -310.0, -315.0)]
         return c
     return G.on(side, make)
 
 
 CASES = {n: E.CASES[n] if n in ("tongue_down", "lock_folded") else G.CASES[n] for n in ALL}
 CASES |= {f"grip_{q}_stop": lambda z, q=q: stop_case(q, z) for q in ("right", "left")}
-CASES |= {f"grip_{q}_edge": lambda z, q=q: stop_case(q, z, True) for q in ("right", "left")}
+CASES |= {f"grip_{q}_edge": lambda z, q=q: stop_case(q, z, 0.5) for q in ("right", "left")}
+CASES |= {f"grip_{q}_edge10": lambda z, q=q: stop_case(q, z, 1.0) for q in ("right", "left")}
 
 
 def main():
@@ -73,9 +75,9 @@ def main():
     fine = third or "--fine" in sys.argv
     for n in [a for a in sys.argv[1:] if not a.startswith("--")] or ALL:
         heavy = n.startswith(("lock", "arm", "tongue"))
-        F.declare(*(((3300.0, 9.0) if fine else (1500.0, 6.5)) if heavy else (1500.0, 6.4) if n.startswith("grip") and n.endswith(("_stop", "_edge")) else (280.0, 5.0)))
+        F.declare(*(((3300.0, 9.0) if fine else (1500.0, 6.5)) if heavy else (1500.0, 6.4) if n.startswith("grip") and n.endswith(("_stop", "_edge", "_edge10")) else (280.0, 5.0)))
         try:
-            c = CASES[n](0.36 if third else 0.6 if fine and n.endswith(("_stop", "_edge")) else G.FINE if fine and not n.startswith("grip") else 1.0) | {"high_order_optimize": 0, "straighten_bad": True}
+            c = CASES[n](0.36 if third else 0.6 if fine and n.endswith(("_stop", "_edge", "_edge10")) else G.FINE if fine and not n.startswith("grip") else 1.0) | {"high_order_optimize": 0, "straighten_bad": True}
             c["name"] = "plan_" + n
             if n != "lock_folded":
                 c["refine"] = c.get("refine", []) + POCKET
