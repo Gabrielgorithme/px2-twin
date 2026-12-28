@@ -3718,10 +3718,12 @@
    "priority": 10,
    "deps": [
     "BOW-EDITS-CAD",
+    "OTHER-EDGES-CAD",
     "TENSIONER-CHAMFER-CAD",
     "CAD-RESYNC-HANDLE"
    ],
    "dep_reason": {
+    "OTHER-EDGES-CAD": "changes parts the twin shows",
     "BOW-EDITS-CAD": "the parts it reads in",
     "TENSIONER-CHAMFER-CAD": "the changed tensioner",
     "CAD-RESYNC-HANDLE": "the same data files and scripts"
@@ -3920,6 +3922,56 @@
    "mem_class": "light",
    "test_budget_min": 10,
    "audit": "quick"
+  },
+  {
+   "id": "OTHER-EDGES",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 27,
+   "deps": [
+    "TENSIONER-CHAMFER",
+    "SMALL-EDITS-CAD"
+   ],
+   "dep_reason": {
+    "TENSIONER-CHAMFER": "the list of lost edges",
+    "SMALL-EDITS-CAD": "the parts as saved there"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "His soft edges on the other parts, where no operation is added",
+   "spec": "run2/specs/OTHER-EDGES.md",
+   "acceptance": [
+    "For each lost edge: comes back or not, counted in cutting operations; none adds one; strength and function as today."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "quick"
+  },
+  {
+   "id": "OTHER-EDGES-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 22,
+   "deps": [
+    "OTHER-EDGES",
+    "BOW-EDITS-CAD"
+   ],
+   "dep_reason": {
+    "OTHER-EDGES": "the edges that passed",
+    "BOW-EDITS-CAD": "edits some of the same parts"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "SW The soft edges that passed go into the CAD",
+   "spec": "run2/specs/OTHER-EDGES-CAD.md",
+   "acceptance": [
+    "Saved with 0 errors, 0.02 mm or less from the solved shapes, picture old against new."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
   }
  ]
 }
