@@ -1,0 +1,80 @@
+{
+ "label": "simulated (beam and rod model, dyn.py; the pocket's turn from press.py)",
+ "note": "face_to_cam_mm: how far the clamp gets towards the cam, 0.40 there; the cam is left out of its way unless said",
+ "cases": {
+  "AXLE-BEND again, stiff joint|dry fire": {
+   "sigma_peak_MPa": 1708.6,
+   "t_peak_ms": 6.81,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.31,
+   "lean_peak_mrad": 42.0,
+   "slide_mm": -0.06,
+   "end_push_N": 659,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1313,
+   "corners_mm": {
+    "-10,-5.8": 0.243,
+    "-10,5.2": 0.118,
+    "10,-5.8": 0.311,
+    "10,5.2": 0.05
+   },
+   "limb_turn_deg": 0.06,
+   "couple_on_limb_Nmm": 29601
+  },
+  "axle 26.1|today clamp, loads axle_bend|held|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1696.2,
+   "t_peak_ms": 6.81,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.3,
+   "lean_peak_mrad": 41.7,
+   "slide_mm": -0.06,
+   "end_push_N": 743,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1323,
+   "corners_mm": {
+    "-10,-5.8": 0.251,
+    "-10,5.2": 0.099,
+    "10,-5.8": 0.302,
+    "10,5.2": 0.05
+   }
+  },
+  "axle 26.1|today clamp, loads axle_bend|today|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1902.0,
+   "t_peak_ms": 6.739,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.44,
+   "lean_peak_mrad": 44.5,
+   "slide_mm": -0.06,
+   "end_push_N": 510,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1152,
+   "corners_mm": {
+    "-10,-5.8": 0.112,
+    "-10,5.2": 0.025,
+    "10,-5.8": 0.439,
+    "10,5.2": 0.094
+   },
+   "limb_turn_deg": 0.91,
+   "couple_on_limb_Nmm": 21571
+  },
+  "axle 26.1|today clamp, loads axle_bend|today|mu 0.15|dry fire": {
+   "sigma_peak_MPa": 1896.7,
+   "t_peak_ms": 6.756,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.42,
+   "lean_peak_mrad": 44.6,
+   "slide_mm": -0.06,
+   "end_push_N": 512,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1203,
+   "corners_mm": {
+    "-10,-5.8": 0.12,
+    "-10,5.2": 0.027,
+    "10,-5.8": 0.425,
+    "10,5.2": 0.077
+   },
+   "limb_turn_deg": 0.8,
+   "couple_on_limb_Nmm": 23048
+  }
+ }
+}
