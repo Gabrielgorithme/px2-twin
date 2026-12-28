@@ -40,3 +40,6 @@ On his yes: `cap_edit.py` and `cap_clamp_edit.py` of FRONT-SAFE (M4x10 socket he
 CAP-SCREWS is a question to Gabriel (`C:/PX2work/run2_state/questions/`, answered ones in `archive/`), not a task: this task carries the whole change. Two things first (FRONT-SAFE's audit): read the finer solve `CS_477ef26671a3ae3d` (m4:0.10:5295:4750:h1.7; the auditor expects u about 0.83, over 0.85 means torque or shape again), and write the M3x8 to M4x10 swap in `A. Cam` and `MirrorA. Cam`, which has no script yet.
 
 The clamp's pocket is drawn from LIMB-PRESS (final shape and any liner), not from LIMBCLAMP-ONE alone.
+More from BODY-PINS' second audit (12-28):
+- The stop bolt is held by shape only once the hub is R5.7. `pivot_arms_edit.py` has never run and finds the hub dimension by trial. After the edit run `stop_cover.py` and a full lever swing on the edited arms: the 0.85 mm cover is a sum, not a read-back.
+- Round the middle plate's pivot hole edge as the arm's (0.3, same tool, same set-up) if BODY-PINS' record allows it: that edge is over yield too when the lever snaps back (u 2.13 at 2708 N, elastic).
