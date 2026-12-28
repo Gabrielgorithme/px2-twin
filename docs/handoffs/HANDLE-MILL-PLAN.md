@@ -1,17 +1,7 @@
 # HANDLE-MILL-PLAN: one set of final handle parts, 26 set-ups instead of about 45
 
-## Result (session 2, 2026-12-28)
-Status: continue. The shapes and the CAD list are final unless a solve says otherwise. **The strength of the final set is still not proven**: 5 of 8 handle cases are solved, one of them not converged; the knock on tongue and key, the folded lock, the arm and the long link's dog-point hole are not. Requests waited 1.5 to 2.5 h behind other tasks on Winder; four ran out of waiting time.
-- **New: the whole fold passes:** all final parts, 47 positions, every pair that moves: nothing meets except pins in their own bores (0.22 mm3 at most, mesh facets). The test skips crank pin and key; `reserve.py` covers those at home and past it.
-- **New, open: right half, 200 N across the grip: 267 MPa on the first mesh, 395 (u 0.86, over the 0.85 target) on the finer one: not converged.** The spot is at the edge of the down-stop face, held rigid in the model, so it may be the hold's own effect; not shown. Left half (245) and today's parts (260 / 202): coarse mesh only.
-- **New: 150 N sideways, both halves:** 184 to 193 MPa, u 0.42 (today 216 to 221), one density.
-- **For the CAD:** `docs/handles/fold/mill/plan/CHANGES.md` (one set of numbers, feature by feature). **For Gabriel:** `docs/handles/fold/mill/PLAN.md`.
-- **Grip halves:** the best of both plans, two set-ups each, every face reached (Decisions).
-- **Both locks had almost no reserve:** the key could go 0.12 mm past its drawn place, now 1.0, down and folded (from outlines; solids agree at 0.95).
-- **Links:** M3 thread down to the pin's bore gives 400 MPa, u 0.87, over the target. So it ends 1.0 mm before the bore, with a dog-point screw; short link solved so: 331 MPa, u 0.72 (one density); long link not solved.
-- Last known for the knock, before the slots, the neck and the crank slot changed: tongue 0.62, key 0.69, halves 0.67.
-- The long link's highest spot is its set-screw hole at the **bow end** (HANDLE-MILL-REST's audit and HANDLE-EASY-CAD's spec say handle end).
-- The auditor should check first: `plan/reserve.py`, `plan/fe.json`, CHANGES.md sections 1 and 5.
+## Result (session 3, 2026-12-28)
+@RESULT@
 
 ## Numbers
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
@@ -23,11 +13,13 @@ Status: continue. The shapes and the CAD list are final unless a solve says othe
 | Halves, surface no cutter of his reaches | 0.5 mm2 in all | grid noise | | simulated | `cut.json` reach |
 | Cut replay, right / left half | 2 clampings, no gouge, no collision; uncut 0.7 / 4.3 mm2 | 0.2 mm left counts as cut | | simulated | `cut.json` job |
 | Longest cutter out of the nut (halves) | 19.6 mm with a 19 mm nut (assumed) | 25 to 30 | | simulated | same |
-| Long link, 1950 N: smooth hole / thread to the bore / final | 360 / 400 / not solved | 460; u 0.85 | 0.78 / 0.87 / open | simulated | `fe.json` |
-| Short link, 3670 N: smooth (REST) / final | 289 / 331 MPa | same | 0.63 / 0.72 | simulated, one density; the peak is about 10 mm off the threaded hole's axis, so not the thread | `fe.json` |
+| Long link, 1950 N: thread to the bore, 30 deg / 1.0 without thread, holes at 30 / 36 / **40** / 44 deg | 400 / 410 / 398 / **376** / 382 MPa; 40 deg finer: @L40@ | 460; u 0.85 | 0.87 / 0.89 / 0.87 / **0.82** / 0.83; @U40@ | simulated, one density but the 40; the 30 without the start spot's shape | `fe.json` link long * |
+| Short link, 3670 N: smooth (REST) / final | 289 / 332 MPa (coarser 331) | same | 0.63 / 0.72 | simulated, two densities within 0.3 %; the peak is 10 mm off the threaded hole's axis, so not the thread | `fe.json` |
 | Halves, 150 N sideways: left down / right down / folded | 184 / 193 / 193 MPa (drawn 216 / 218 / 221); toe moves 2.45 / 2.32 / 3.21 mm (2.43 / 2.26 / 3.25) | same | 0.40 / 0.42 / 0.42 | simulated, one density | `fe.json` side_* |
-| Tongue, key, halves in the knock on the final shapes | not solved | same | open | | |
-| 200 N across the grip at the toe: right, first / finer mesh | 267 / **395** MPa (drawn 260 on the first mesh); 0.6 mm under the stop face 182 / 191 | same | 0.58 / **0.86** | simulated, NOT converged, at the held face's edge (-292.4, 5.3, -21.0) | `fe.json` grip_right, grip_right_fine |
+| Knock, handle down: tongue / key / halves | 300 / 325 / 312 MPa (before the last changes 286 / 319 / 307) | same | 0.65 / 0.71 / 0.68 | simulated, contact; @TF@ | `fe.json` tongue_down |
+| Folded lock (562 N): key / halves / long link | 175 / 149 / 160 MPa | same | 0.38 / 0.33 / 0.35; x 1.17 as HANDLE-EASY-MILL: 0.45 / 0.38 / 0.41 | simulated, one density; one hold at the butt that should carry nothing takes 50 N (9 %) | `fe.json` lock_folded |
+| Arm folded: halves / long link / key | 178 / 93 / 48 MPa | same | 0.39 / 0.20 / 0.11 | simulated, one density | `fe.json` arm_folded |
+| 200 N across the grip at the toe, right half: stop as real contact, first / second mesh | 274 / 318 MPa | same | 0.60 / 0.69 | simulated, @S3@; at the stop face's front corner (-292.9, 6.9, -21.0). With that face held rigid: 267 / 395, the hold's own effect | `fe.json` grip_right_stop, _fine |
 | Same, left half | 245 MPa (drawn 202); toe moves 0.493 mm (0.491) | same | 0.53 | simulated, one density, same spot, so not reliable | `fe.json` grip_left |
 | Whole fold, every pair, 47 positions | largest overlap 0.22 mm3, pin B0 in its bore; least gap 0.2 mm, apart from the faces that lock, guide or stop (0 to 0.04) | nothing meets | | simulated, meshes thinned within 0.004 mm | `fold.json` fold |
 | Halves to the bow's side plates; handle pushed 0.45 out of place | 0.44 mm (0.40 drawn); nothing touches | > 0 | | simulated on solids | `fold.json` bow |
@@ -41,7 +33,7 @@ All knock values rest on the assumed 400 N at the toe.
 |---|---|
 | M5x20 bottom out | head seats 1.0 higher, tap holes 7.8: 5.6 in the thread, 2.2 spare |
 | 0.44 to 0.84 web in the lock area | **improved, not gone: 0.82 everywhere** (hand calc.): run-out moved to (-29.6, -9.1), slot's edge round left out there. The plates' corner sweeps past 1.6 mm from the longer slot, so web + air can't be more. Nothing presses on it: the key bears on the low flank |
-| Set-screw holes in no solve | solved with the thread's notch (400 MPa); thread now ends 1.0 before the bore, not solved yet |
+| Set-screw holes in no solve | solved with the thread's notch: thread ends 1.0 before the bore, long link's holes 40 degrees off the arm: numbers above |
 | Nothing locates body and bow piece | top edges and rear faces cut in one plane, riser's ridge sideways; the bow piece is set by the lock itself in its M6 holes' 0.3 of room, then scribed |
 | Pin fits not stated | one rule: holds H7, turns 8.02 to 8.03 |
 | Middle wood glued to both | right half only, 8.2 thick |
@@ -64,6 +56,11 @@ All knock values rest on the assumed 400 N at the toe.
 - 12-28 Decided: the fold runs on meshes thinned within 0.004 mm; why: the knurl's 1.1 million triangles kept it from finishing, and 0.004 is far under the 0.2 mm gaps.
 - 12-28 Mistake, corrected: my first neck stood 8.7 mm3 inside the bow piece; seen in the picture, trimmed flush, solves restarted.
 
+- 12-28 Decided: long links' set-screw holes 40 degrees off the arm (30 before), with a 3.2 start spot at the bow end; alternatives 36 (398 MPa), 44 (382), 1.5 without thread; why: lowest, still one tilted set-up, the hex key gets at all of them (`keyreach.json`). Handle end now 10.3 deep: M3x5 and M3x3.
+- 12-28 Decided: the stop face judged with real contact, not a rigid hold; why: a hold's edge gives a number that only grows with the mesh.
+- 12-28 Checked: tongue_down warns "equilibrium 43 %": bookkeeping. Nodes shared by two holds are counted twice; without FIX3's x and z the reactions equal the load (187.9, 68.4 N). HANDLE-EASY-MILL's accepted solves say the same.
+- 12-28 Solves 36 and 44 lost their clients; read from Winder's finished files, deck written again and equal within 1e-5 N.
+
 ## Fable review
 Fable 5.2, read only, on commit 89836f39; every sum redone here.
 1. Crank pin stops the key at 0.4: right, slot in the key longer. Its links.py lever formula is also wrong past home (6.2 instead of 7.3 degrees at 1 mm): corrected in `reserve.turn`.
@@ -75,10 +72,4 @@ Fable 5.2, read only, on commit 89836f39; every sum redone here.
 Worth doing: rounder key corner not taken (above); more than 1.0 not taken, the spec's 1 mm is met and every 0.1 costs web; bottoming tap, lever as gauge, "pull with pliers" taken.
 
 ## Next steps
-1. **Winder first.** About 1.5 h of solving is left, but requests that wait lose their place when the session ends. Ask the coordinator to put these ahead (`front_pids.py` with their process numbers), otherwise the next session only waits again.
-2. Solves, from the worktree, one process per case, in `docs/handles/fold/mill/plan/`: `links.py long:dog10`, `short:dog10 --fine` (u 0.72 needs its second mesh); `fe.py tongue_down`, `tongue_down --fine`, `lock_folded`, `arm_folded`. All mesh under the 250 000 cap; `arm_folded` first missed a held face and is refined there. They read `scratch/mill_plan/up_bone_<side>.brep` and `link_*_dog10.step`; if gone, `bones.py left right` first (20 min). `scratch/mill_plan/again.sh <log> <script> <args>` starts a case again when its request got lost while set aside; `fe.json` is written by several processes, so check every case is in it (a repeat comes from the cache). A client waits for the solve limit plus 62 min; the limit is now 7200 s, 3 h in all.
-   `lock_folded` (from about 04:40) and `long:dog10` (from about 05:00) were still solving on Winder when their clients ended: they finish with nobody reading them. Submit them again only once `C:/PX2work/fe_cache/32ae17f5a5b8fb04/` and `.../a9b9ad927b42ceae/` have their `.frd`, or two runs write the same folder.
-   **The right half's stop edge:** solve it against the bow body with real contact, or the drawn half with the same fine spot (`grip_right --fine`'s two refinements) and a third, finer mesh. If it stays over 0.85 with contact, round the stop face's front edge more; `tongue_down` has the handle on its stop too, look at the same spot there.
-3. In the solved halves the web is 0.65 (final 0.82, more metal) and the longer crank window and crank slot are missing (only spring force there).
-4. Then the numbers table, CHANGES.md ("not solved yet"), PLAN.md ("Not finished yet"). Second density for any u of 0.6 or more. If the tongue passes 0.85: neck back to its place and 0.5 off the key's hook front instead. If the link passes it: 1.5 mm without thread.
-5. Not replayed here: `hard_spots` stops with an error on the body's middle and on the key with its longer crank slot (it needs a clean solid; the key passed before that slot). Links: only their holes and patched notch corners show up. For those three, reach rests on `rest/reach.json` and HANDLE-EASY-MILL. HANDLE-EASY-CAD repeats both on the saved parts.
+@NEXT@

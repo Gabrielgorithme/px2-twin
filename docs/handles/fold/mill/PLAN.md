@@ -8,8 +8,8 @@
 - Two places in the old drawing could not be cut at all, and one part (the long link) was over its limit in a hard knock. All three are gone.
 - The key can now go 1 mm deeper than its normal place when it locks. Before, it was stopped after 0.1 mm, so a little wear or dirt could have left the handle loose. That took small changes in five parts.
 - Folded and unfolded in the computer with all the final parts, 47 positions: nothing hits anything.
-- The two grip halves are fine when pushed sideways (at most 42 % of what the metal can take). Pushed hard across the grip, one small spot at the edge of the face that stops the handle reads much higher the finer I calculate it. That can be real, or come from how the calculation holds the part. Still open.
-- **Not finished yet:** the hard knock on the final hook, key and links is still waiting for the solver. They passed it before the last small changes (the worst one, the long link, used 78 %). Don't cut before that is done.
+- The two grip halves are fine when pushed sideways (at most 42 % of what the metal can take). Pushed hard across the grip, one small spot at the edge of the face that stops the handle is the highest: about 70 % in my best calculation so far. @STOP@
+- **The hard knock is calculated on the final shapes:** hook 65 %, grip halves 68 %, key 71 %, short link 72 %, long link @LONG@ of what the metal can take. My target is 85 %. @OPEN@
 
 Orange in the pictures = changed.
 
@@ -45,8 +45,8 @@ Orange in the pictures = changed.
 
 ## 6. The links and the thumb lever
 ![links](plan/pic_links.png)
-- **Better:** the little screw holes moved to where the metal has the least to do. As drawn, the long link was over its limit in a hard knock; now it is under. The thread stops 1 mm before the pin, because its grooves would add stress right there, so the screws have a thin tip. Every one of the small screws can be reached with the handle down; one of them couldn't at any angle.
-- **Easier:** both holes of a link point the same way, so one tilted set-up instead of two.
+- **Better:** the little screw holes moved to where the metal has the least to do. As drawn, the long link was over its limit in a hard knock; now it is under. It is still the part with the least to spare. The thread stops 1 mm before the pin, because its grooves would add stress right there, so the screws have a thin tip. Every one of the small screws can be reached with the handle down; one of them couldn't at any angle.
+- **Easier:** both holes of a link point the same way, so one tilted set-up instead of two. 40 degrees on the long links, 30 on the short one.
 - **Still hard:** those holes start on a slope. Mill a small flat spot first.
 - The lever only gets a slightly rounder corner.
 

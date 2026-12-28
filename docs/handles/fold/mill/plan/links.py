@@ -3,10 +3,10 @@ HANDLE-MILL-REST's solve (cross.py: its loads, holds, both holes 30 degrees off 
   smooth     3.0 all through (REST's), here only to compare
   thread     M3 right down to the bore: 2.5 with V grooves, 60 degrees, 0.5 apart, 0.27 deep, root R0.05
   plainNN    the first N.N mm at the bore plain 3.2, thread beyond (can't be cut: the bore's side is only reached through the thread; never solved)
-  dogNN      the first N.N mm at the bore only 2.5 (no thread there: a set screw with a 2 mm dog point reaches through), thread beyond. The final one: dog10
+  dogNN      the first N.N mm at the bore only 2.5 (no thread there: a set screw with a 2 mm dog point reaches through), thread beyond. The short link's final one: dog10
 The V grooves are rings, four of them nearest the bore in the hole where the peak is (PEAK: long link at the bow end, short link at the handle end); farther out, and in the other hole, smooth 3.0.
   ...m       the thread's outer end as he will cut it: a spot 3.2 wide milled first, down to 2.8 from the bore, with a 45 degree edge. Without it the model ended in a 0.1 thin crest beside a 3.0 hole
-  ...aNN     both holes NN degrees off the link's line instead of 30
+  ...aNN     both holes NN degrees off the link's line instead of 30. The long link's final one: dog10ma40 (36: 398 MPa, 40: 376, 44: 382; the peak moves from the hole's outer end to the pin's bore)
   ...bR      the edge of hole and bore rounded by R (hundredths of a mm)
 Run: python links.py long:dog10 short:dog10 [--mesh] [--fine]"""
 import json

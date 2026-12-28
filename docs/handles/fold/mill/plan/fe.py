@@ -2,7 +2,7 @@
 HANDLE-EASY-MILL's solve.py (final key, final bow piece, tongue corner R2.1; loads, contacts, holds of grip_a/fe.py), and in it the final grip halves (bones.py) and the tongue's neck and key slots that give the key 1 mm in reserve (reserve.py).
 grip_right_stop, grip_left_stop: the same 200 N with the down stop as it is, the half pressed on a block of the bow body's underside (one-way contact, no friction) instead of a face held in z both ways.
 Not in them: the links' set-screw holes (links.py), the walnut, the screws' own threads.
-Run: python fe.py [case ...] [--fine] [--mesh]"""
+Run: python fe.py [case ...] [--fine] [--mesh]; grip_<side>_stop also takes --third (a third mesh)"""
 import json
 import sys
 from pathlib import Path
@@ -36,7 +36,7 @@ def stop_case(side, z):
             q["on"]["body"] = 0
         c["fix"][2] = fe.fix({**fe.plane("z", top + 10.0), "body": 1}, "xyz")
         c["contacts"] = [fe.contact({**fe.box([-316.5, 4.0, top - 0.27], [-291.3, 7.8, top + 0.02], centroid=True), "body": 0}, {**fe.plane("z", top), "body": 1}, mu=0.0, k=F.KC)]
-        c["refine"] = c["refine"] + [{"at": [-292.6, y, top - 0.1], "r": 1.6, "h": 0.35 * z} for y in (4.6, 5.8, 7.0)] + [{"at": [x, 5.8, top], "r": 2.5, "h": 0.9} for x in (-296.0, -300.0, -305.0, -310.0, -315.0)]
+        c["refine"] = c["refine"] + [{"at": [-292.6, y, top - 0.1], "r": 1.6, "h": 0.35 * max(z, 0.6)} for y in (4.6, 5.8, 7.0)] + [{"at": [-292.9, 6.9, top], "r": 0.8, "h": 0.35 * z}] * (z < 0.6) + [{"at": [x, 5.8, top], "r": 2.5, "h": 0.9} for x in (-296.0, -300.0, -305.0, -310.0, -315.0)]
         return c
     return G.on(side, make)
 
@@ -46,12 +46,13 @@ CASES |= {f"grip_{q}_stop": lambda z, q=q: stop_case(q, z) for q in ("right", "l
 
 
 def main():
-    f, fine = HERE / "fe.json", "--fine" in sys.argv
+    f, third = HERE / "fe.json", "--third" in sys.argv
+    fine = third or "--fine" in sys.argv
     for n in [a for a in sys.argv[1:] if not a.startswith("--")] or ALL:
         heavy = n.startswith(("lock", "arm", "tongue"))
         F.declare(*(((3300.0, 9.0) if fine else (1500.0, 6.5)) if heavy else (280.0, 5.0)))
         try:
-            c = CASES[n](0.6 if fine and n.endswith("_stop") else G.FINE if fine and not n.startswith("grip") else 1.0) | {"high_order_optimize": 0, "straighten_bad": True}
+            c = CASES[n](0.36 if third else 0.6 if fine and n.endswith("_stop") else G.FINE if fine and not n.startswith("grip") else 1.0) | {"high_order_optimize": 0, "straighten_bad": True}
             c["name"] = "plan_" + n
             if n != "lock_folded":
                 c["refine"] = c.get("refine", []) + POCKET
@@ -74,7 +75,7 @@ def main():
             print(n, "FAILED", str(err)[:1500], flush=True)
             continue
         out = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-        k = n + "_fine" * fine
+        k = n + ("_third" if third else "_fine" * fine)
         out[k] = {"key": r["key"], "nodes": r["n_nodes"], "max_disp_mm": round(float(r["max_disp"]), 3), "contact_MPa": r.get("peak_cpress") and round(r["peak_cpress"]), "reactions_N": {a: np.round(v).tolist() for a, v in r["reactions"].items()},
                   "warnings": [str(w)[:260] for w in (r.warnings or [])], "parts": F.peaks(r, G.PART[n.split("_")[0]])}
         f.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
