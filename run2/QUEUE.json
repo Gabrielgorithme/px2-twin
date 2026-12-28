@@ -3680,6 +3680,7 @@
     "LIMBCLAMP-ONE",
     "LIMB-PRESS",
     "AXLE-PLAY",
+    "AXLE-CAP-FLUSH",
     "STRING-FRONT",
     "RETAINER-FLAT",
     "BODY-PINS",
@@ -3692,6 +3693,7 @@
     "LIMBCLAMP-ONE": "its shape",
     "LIMB-PRESS": "the pocket final shape",
     "AXLE-PLAY": "the final opening and axle length",
+    "AXLE-CAP-FLUSH": "how the axle is held, one clamp drawing",
     "STRING-FRONT": "a guide change, if one is needed",
     "RETAINER-FLAT": "its shape",
     "BODY-PINS": "its shapes",
@@ -3798,6 +3800,31 @@
     "Axle bending, the clamp's distance to the cam and limb strain with the real play; final pocket opening and axle length."
    ],
    "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "AXLE-CAP-FLUSH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 32,
+   "deps": [
+    "LIMBCLAMP-ONE",
+    "LIMB-PRESS"
+   ],
+   "dep_reason": {
+    "LIMBCLAMP-ONE": "the one-piece clamp",
+    "LIMB-PRESS": "its pocket"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Hold the cam axles with nothing sticking out",
+   "spec": "run2/specs/AXLE-CAP-FLUSH.md",
+   "acceptance": [
+    "Two or three flush options that hold a dry fire, one table and one picture for Gabriel's choice."
+   ],
+   "est_h": 5,
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
