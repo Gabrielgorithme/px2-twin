@@ -60,6 +60,7 @@ Draw the sizes of its handoff's table in the arms and both trigger halves; then 
 
 ## From MAGNET-DISC (Gabriel 12-28: no machined steel at the lever magnet)
 Draw its magnet and pockets in the middle plates, delete `MagnetStrip` from A. Slider and move its file to `_archive`, correct `Sketch_LugPockets` itself.
+Sizes, places and read-back: the table in `docs/handoffs/MAGNET-DISC.md` (block magnet 10 x 3 x 2 across the gap, a slot in each middle plate). Its audit adds a line for `docs/mfg/MACHINING_NOTES.md`: try the bought block in both slots before the plate leaves the set-up (it has only about 0.04 mm of play in a nominal 2.2 slot) and open the slot about 0.05 mm if it is tight; never press it, it chips.
 
 ## From AXLE-PLAY's audit (passed, 12-28)
 - **Axle and its bore:** aim for a radial clearance of 0.025 mm (never 0.04), axle cut towards 26.3 to 26.4, not 26.2. With 0.04 loose and a bed half as stiff the clamp just touches in a dry fire (0.41 of 0.40 mm, 1631 MPa); a shot keeps a wide margin. Say it in the bench sheet and the dimension's note.
