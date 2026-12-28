@@ -22,7 +22,7 @@ REAR_A = math.radians(75.4)                                      # the rear edge
 Z_T, Z_B = 19.0, 9.0
 R3_Y = 16.50714691                                                # the root's upper round, R3 about this y and z 20 (Fillet23), read off the STEP
 SPLIT = -204.0                                                   # the part is cut here while its edge is made: OpenCASCADE refuses the whole run at once
-CHAIN, S_R, S_Y = 1.0, 20.0, 24.3                                # S_Y: where the S meets the chain's 1.0 line on the rear edge
+CHAIN, S_R, S_Y = 1.0, 40.0, 24.3                                # S_Y: where the S meets the chain's 1.0 line on the rear edge
 
 
 def to_b(occ, w, back=False):

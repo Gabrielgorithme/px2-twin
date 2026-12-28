@@ -13,7 +13,7 @@ import math
 
 EDITS = ["Components/Tensioner.SLDPRT"]
 V_START = 29050.202
-V_END = 28507.0                                                  # +- 4: gmsh's volume of the STEP is good to about 3 mm3
+V_END = 28519.0                                                  # +- 4: gmsh's volume of the STEP is good to about 3 mm3
 TOP_LEN = 325.6                                                  # his top edge, both sides, measured on the STEP
 SIDES = {"plane_flip": True, "top_dir": False, "low_dir": True, "inward": True, "start_flip": False}      # see NOT REHEARSED
 
@@ -134,7 +134,7 @@ def wide_sketch(d):
     """The inner line of the 2.0 mm edge on the arm's top face, closed well outside the arm. Its rounds share the centres of Sketch_Arm."""
     plane_named(d, "Plane_ArmTop", "Top Plane", 4, flip=SIDES["plane_flip"], offset_name="ArmTop_Y")
     P = {"QC": (62.0, -16.3), "NC": (57.5, -38.4), "BC": (50.5, -40.0), "LC": (46.1, -37.8), "FE": (56.3, -23.4), "PQ": (57.12, -23.90), "PF": (64.03, -28.38), "A1": (55.02, -50.19), "A2": (48.69, -48.86),
-         "B1": (45.56, -47.54), "B2": (41.42, -44.78), "RT": (37.93, -39.88), "P1": (36.00, -32.45), "S1C": (16.64, -37.49), "M": (34.39, -28.27), "S2C": (52.14, -19.06), "P0": (32.79, -24.10), "RE": (32.54, -23.13),
+         "B1": (45.56, -47.54), "B2": (41.42, -44.78), "RT": (37.93, -39.88), "P1": (36.94, -36.05), "S1C": (-1.77, -46.13), "M": (34.86, -30.07), "S2C": (71.50, -14.02), "P0": (32.79, -24.10), "RE": (32.54, -23.13),
          "R0": (29.5, -15.5), "R9": (36.0, -40.4), "O1": (59.0, -20.0), "O2": (80.0, -20.0), "O3": (80.0, -60.0), "O4": (24.0, -60.0), "O5": (24.0, -21.0)}
     near = lambda *p: sketch_ref(d, "Sketch_Arm", near=p)  # noqa: E731
     return sketch_from_intent(
@@ -148,7 +148,7 @@ def wide_sketch(d):
                    ("tangent", "Blend", "Front"), ("tangent", "Front", "Nose"), ("tangent", "Nose", "Tip"), ("tangent", "Tip", "Bend"), ("tangent", "Bend", "Back"), ("tangent", "Back", "RearEnd"), ("tangent", "RearEnd", "Rear"),
                    ("parallel", "Rear", "RearEdge"), ("tangent", "Rear", "Fade1"), ("tangent", "Fade1", "Fade2"), ("tangent", "Fade2", "RearIn"), ("parallel", "RearIn", "RearEdge"), ("equal", "Fade1", "Fade2"),
                    ("perpendicular", "Out5", "RearIn"), ("coincident", "O1", "Stop"), ("along_z", "Out4"), ("along_x", "Out3"), ("along_z", "Out2"), ("along_x", "Out1")],
-        dims={"Nose_Ri": ("rad", "Nose", 12), "Bend_Ri": ("rad", "Bend", 9), "RearEnd_Ri": ("rad", "RearEnd", 8.45), "Blend_Ri": ("rad", "Blend", 9), "Fade_R": ("rad", "Fade1", 20), "Rear_W": ("dist", "RearEdge", "RearIn", 1),
+        dims={"Nose_Ri": ("rad", "Nose", 12), "Bend_Ri": ("rad", "Bend", 9), "RearEnd_Ri": ("rad", "RearEnd", 8.45), "Blend_Ri": ("rad", "Blend", 9), "Fade_R": ("rad", "Fade1", 40), "Rear_W": ("dist", "RearEdge", "RearIn", 1),
               "Fade_Z": ("z", "O", "P0", 24.1), "FadeEnd_L": ("len", "RearIn", 1), "Front_L": ("dist", "Front", "FE", 0.05), "Out_X": ("x", "O", "O2", 80), "Out_Z": ("z", "O", "O3", 60), "In_X": ("x", "O", "O4", 24), "Out0_L": ("len", "Out0", 4)},
         why={"Front_L": "ends the sketch 1.0 along the root's round: past it the cut would undercut the root"})
 
