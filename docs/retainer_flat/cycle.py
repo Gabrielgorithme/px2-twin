@@ -1,6 +1,7 @@
 """Does the pressed-in strip at the pin's end stop growing? Load, unload (the M5's clamp stays), load again, with yielding.
 python -m docs.retainer_flat.cycle run KEY   takes the deck of a finished or queued `plastic=1` solve of run_post and adds the two steps (Winder)
 python -m docs.retainer_flat.cycle read KEY  permanent strain after each step: largest, how deep and how long the strip is, the wall's lasting dent
+python -m docs.retainer_flat.cycle read1 KEY  the same for the single load of a run_post `plastic=1` solve, straight from its cache folder (its waiting script may be gone)
 Labels: simulated; the yield curve is assumed (276 MPa, 310 at 8 %)."""
 from __future__ import annotations
 
@@ -75,10 +76,10 @@ def blocks(frd: Path, n: int) -> dict:
     return out
 
 
-def read(key: str) -> None:
-    d = folder(key)
-    X, T, B = nodes_tets(d / "retflat_cycle.inp")
-    R = blocks(d / "retflat_cycle.frd", len(X))
+def read(key: str, single: bool = False) -> None:
+    d, job = (Path(settings()["cache"]) / key, "retflat_new") if single else (folder(key), "retflat_cycle")
+    X, T, B = nodes_tets(d / f"{job}.inp")
+    R = blocks(d / f"{job}.frd", len(X))
     post = np.unique(T[B == 0])
     r = np.hypot(X[:, 0] - PIN[0], X[:, 1] - PIN[1]) - PR
     near = post[(r[post] < 1.0) & (X[post, 2] < FLOOR + 0.6)]
@@ -102,4 +103,4 @@ if __name__ == "__main__":
         inp, n = write(k)
         print(inp, n, flush=True)
         print(ccx.run_ccx(inp, "winder", 7200.0, {"n_nodes": n, "nonlinear": True, "expect_s": 3000.0 * (n / 7e4) ** 2, "peak_gb": 3.5 * n / 7e4}), flush=True)
-    read(k)
+    read(k, cmd == "read1")

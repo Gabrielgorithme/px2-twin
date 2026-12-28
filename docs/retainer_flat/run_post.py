@@ -100,6 +100,32 @@ def hole(f, pin, pr, cham, pe, swap, dep=0.0, fr=0.0):
     return out
 
 
+def fields(key):
+    """A solve's fields; straight from its folder when the script that waited for it is gone (no result.json, the solve itself is complete)."""
+    try:
+        return fe.load(key).fields()
+    except fe.FEError:
+        from docs.retainer_flat.cycle import nodes_tets
+        d = Path(ccx.settings()["cache"]) / key
+        X, T, B = nodes_tets(d / "retflat_new.inp")
+        return dict(nodes=X, tets=T, body=B, stress=np.nan_to_num(ccx.read_frd(d / "retflat_new.frd", len(X))["STRESS"]))
+
+
+def raw(spec, key):
+    """Record the hole's table of a finished solve whose waiting script was stopped."""
+    f, v = fields(key), {k: float(x) for k, x in (kv.split("=") for kv in spec.split(":")[5].split(","))}
+    D = json.loads(OUT.read_text(encoding="utf-8"))
+    D[spec] = dict(key=key, nodes=len(f["nodes"]), hole=table(f, v))
+    OUT.write_text(json.dumps(D, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps(D[spec], indent=1))
+
+
+def table(f, v):
+    """hole() with the shape read from a spec's key=value part."""
+    end = v.get("pe", post.PIN_END) - v.get("lead", 0.0) - v.get("brk", 0.0) - v.get("pround", 0.0)
+    return hole(f, (v["px"], v["py"]), v["pr"], v["cham"], end, v.get("swap") == 1, v["dep"], v.get("fr", 0.0))
+
+
 def one(spec, where="winder"):
     a = spec.split(":")
     kind, F, sc, clamp = a[0], float(a[1]), float(a[2]), float(a[3])
@@ -133,13 +159,15 @@ def reread():
         if "hole" in row:
             g = dict(kv.split("=") for kv in spec.split(":")[5].split(","))
             v = {k: float(x) for k, x in g.items()}
-            row["hole"] = hole(fe.load(row["key"]).fields(), (v["px"], v["py"]), v["pr"], v["cham"], v.get("pe", post.PIN_END) - v.get("lead", 0.0) - v.get("brk", 0.0) - v.get("pround", 0.0), v.get("swap") == 1, v["dep"], v.get("fr", 0.0))
+            row["hole"] = table(fields(row["key"]), v)
     OUT.write_text(json.dumps(D, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["reread"]:
         sys.exit(reread())
+    if sys.argv[1:2] == ["raw"]:                                          # raw SPEC KEY
+        sys.exit(raw(*sys.argv[2:4]))
     for s in [a for a in sys.argv[1:] if a != "--local"]:
         try:
             one(s, "local" if "--local" in sys.argv else "winder")
