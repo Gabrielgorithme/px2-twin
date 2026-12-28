@@ -58,12 +58,12 @@ def outline(occ, z, db, rb):
     return occ.addPlaneSurface([occ.addCurveLoop(r + m + l + [arc(P["a", -1], n10, P["a", 1])])])
 
 
-def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, cham=0.0, px=7.0, py=-5.7, pr=1.5, dep=None, swap=False, slack=0.0, pe=PIN_END, lead=0.0, fr=0.0, brk=0.0):
+def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, cham=0.0, px=7.0, py=-5.7, pr=1.5, dep=None, swap=False, slack=0.0, pe=PIN_END, lead=0.0, fr=0.0, brk=0.0, pround=0.0):
     """db: the back's round moved this far away from the limb. cham: 45 degree break on the flange's pin holes, at the web.
     px, py, pr: the pins' places (s +-px, n py) and radius; dep: depth of the flange's holes from below (None: right through).
     slack: the post's holes this much bigger than the pins (radius), pushed up against them on the side that loads them.
     pe: the pins' end (z). lead: length of the 15 degree taper on that end (0: sharp cut end); the taper itself is left out of the contact.
-    fr: radius of the blind hole's floor corner (0: sharp). brk: 45 degree break on the pin's end, out of the contact too. swap: the pins glued in the post and loose in the riser, to read the riser's hole in contact."""
+    fr: radius of the blind hole's floor corner (0: sharp). brk: 45 degree break on the pin's end, out of the contact too. pround: the pin's end edge rounded to this radius instead, tangent to its side, in the contact. swap: the pins glued in the post and loose in the riser, to read the riser's hole in contact."""
     occ = gmsh.model.occ
     pins_at, r_hole = [(px, py), (-px, py)], pr - TIGHT
 
@@ -106,6 +106,10 @@ def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, cham=
         pins = [cyl(x, y, 0, pe - lead - brk, pr) for x, y in pins_at]
         if brk:
             pins = [occ.fuse([c], [(3, occ.addCone(x, y, pe - brk, 0, 0, brk, pr, pr - brk))])[0][0] for c, (x, y) in zip(pins, pins_at)]
+        if pround:
+            occ.synchronize()
+            pins = [occ.fillet([c[1]], sorted({e for _, e in gmsh.model.getBoundary(gmsh.model.getBoundary([c], oriented=False), combined=False, oriented=False)
+                                               if gmsh.model.getBoundingBox(1, e)[2] > pe - 0.01}), [pround])[0] for c in pins]
         if lead:
             pins = [occ.fuse([c], [(3, occ.addCone(x, y, pe - lead, 0, 0, lead, pr, pr - lead * math.tan(math.radians(15))))])[0][0] for c, (x, y) in zip(pins, pins_at)]
         if swap:
@@ -138,13 +142,13 @@ def sizes(kind, h, root, mouth, pins, pr, ring=0.0, cham=0.0, pe=PIN_END, swap=F
     return out
 
 
-def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, ring=0.0, arc=False, wide=False, tip=0.0, spots=0.0, few=False, floor=0.0, span=30, plastic=False, peak=None, name=None, **geo):
+def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, ring=0.0, arc=False, wide=False, tip=0.0, spots=0.0, few=False, floor=0.0, span=30, end=0.0, plastic=False, peak=None, name=None, **geo):
     """F: push of one limb (N) at s = sc; clamp: the M5's force (N, whole screw). ring: element size at the loaded hole's contact edges (arc: only the quarter towards the M5 and a bit past it, where the peak sits; wide: fine balls all along the pressed side, for a loose hole; tip: element size of three balls at the pin's far end instead;
     spots: element size of balls at every place where the loose holes peak, mouth and far end; few: only the governing ones, 0 degrees at the mouth and the far end;
-    floor: element size of balls along the rounded floor corner on the pressed side, 90 degrees +- span; the far end needs none of its own then).
+    floor: element size of balls along the rounded floor corner on the pressed side, 90 degrees +- span; end: the same on the wall where the pin's straight side ends, 78 to 102 degrees; the far end needs none of its own then).
     The mesher refuses sizes under a tenth of its global size (0.3 mm here) unless a `refine` ball asks for them: `mouth` under 0.3 never took effect."""
     pr = geo.get("pr", 1.5)
-    grip = geo.get("pe", PIN_END) - geo.get("lead", 0.0) - geo.get("brk", 0.0)     # where the pin's straight side ends
+    grip = geo.get("pe", PIN_END) - geo.get("lead", 0.0) - geo.get("brk", 0.0) - geo.get("pround", 0.0)     # where the pin's straight side ends
     pins = [(geo.get("px", 7.0), geo.get("py", -5.7)), (-geo.get("px", 7.0), geo.get("py", -5.7))]
     near = [[-13, -13, 0], [13, 13, 3]]
     con = [fe.contact({"plane": ["z", WEB], "tol": 0.01, "body": 0, "normal": [0, 0, -1], "box": near}, {"plane": ["z", WEB], "tol": 0.01, "body": 1, "normal": [0, 0, 1], "box": [[-16, -16, 0], [16, 16, 3]]}, 0.0, K)]
@@ -163,6 +167,11 @@ def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, ring=0.0, ar
                 con.append(fe.contact({"cyl": [[x, y, 0], [0, 0, 1], pr - TIGHT], "tol": 0.003, "body": 1, "box": b}, {"cyl": [[x, y, 0], [0, 0, 1], pr], "tol": 0.003, "body": 2 + i, "box": b}, 0.0, K))
                 continue
             sl = geo.get("slack", 0.0)
+            if geo.get("pround"):               # the wall down to where the floor's round starts, against the pin's side and its rounded edge
+                top = WEB + geo["dep"] - geo.get("fr", 0.0) + 0.01
+                con.append(fe.contact({"cyl": [[x, y - sl, 0], [0, 0, 1], pr - TIGHT + sl], "tol": 0.003, "body": 0, "box": [b[0], [*b[1][:2], top]]},
+                                      {"body": 2 + i, "box": [b[0], [*b[1][:2], geo.get("pe", PIN_END) - 0.01]]}, 0.0, K))
+                continue
             con.append(fe.contact({"cyl": [[x, y - sl, 0], [0, 0, 1], pr - TIGHT + sl], "tol": 0.003, "body": 0, "box": b}, {"cyl": [[x, y, 0], [0, 0, 1], pr], "tol": 0.003, "body": 2 + i, "box": b}, 0.0, K))
     soft = {**AL6061, "name": "6061-T6 ep", "plastic": [[276.0, 0.0], [310.0, 0.08]]} if plastic else AL6061      # curve assumed
     mats = [soft, AL7075] + ([] if kind == "today" else [STEEL, STEEL])
@@ -180,6 +189,8 @@ def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, ring=0.0, ar
     if floor:
         a0, rs, m = geo["fr"] * (1 - math.sqrt(0.5)), pr - TIGHT + geo.get("slack", 0.0), extra.setdefault("refine", [])
         m += [{"at": [pins[0][0] + (rs - a0) * math.cos(math.radians(a)), pins[0][1] - geo.get("slack", 0.0) + (rs - a0) * math.sin(math.radians(a)), WEB + geo["dep"] - a0], "r": 0.25, "h": floor} for a in range(90 - int(span), 91 + int(span), 12 if span >= 12 else 6)]
+    if end:
+        extra.setdefault("refine", []).extend({"at": [pins[0][0] + pr * math.cos(math.radians(a)), pins[0][1] + pr * math.sin(math.radians(a)), grip], "r": 0.3, "h": end} for a in (78, 90, 102))
     return dict(name=name or f"retflat_{kind}", geometry={"py": "docs.retainer_flat.post:build", "args": {"kind": kind, **geo}, "cache_tag": "g1"}, material=mats,
                 h=3.0 * h, fields=sizes(kind, h, root, mouth, pins, pr, ring, cham, grip, swap, arc), curvature=8, high_order_optimize=0, fix=fix, contacts=con, loads=loads, first_inc=0.5, converge=False, straighten_bad=True,
                 peak_in=peak or {"box": [[-12, -12, TOP + 0.05], [12, 9, 14]]}, **extra)

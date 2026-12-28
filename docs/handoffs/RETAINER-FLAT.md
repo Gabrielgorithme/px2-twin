@@ -1,15 +1,23 @@
 # RETAINER-FLAT: yes to a flat foot, two 5 mm pins and a thicker back; one pin no
 
-## Result (session 3, 2026-12-28)
+## Result (session 4, 2026-12-28)
 Status: ready.
-- **Yes: flat underside, 6 mm riser hole, two 5 x 13 steel pins per side in blind holes, back of the post 3 mm thicker, flat edge.** Per bow: 6 M3, their nuts and washers go; 18 holes become 12.
-- **New this session: the snug pin hole goes on the side of the limb's tip, and that pin has no taper at its ends.** The tip-side pin takes nearly all the push (1489 N in the worst dry fire), the other at most about 440 N (hand calculation). A loose hole on the tip side goes over the 0.85 target: u 0.86 at 5.07, u 0.90 at 5.05 with the shop pin's 0.8 mm taper (simulated, one density).
-- **Snug hole (5.03 on the thinnest pin), plain pin end, worst dry fire (1540 N, cushion guessed at its hardest), no friction, simulated:** 214 MPa on the mouth's chamfer edge, u 0.78, **one density**. The same spot with a tapered pin reads 228 then 227 MPa on two meshes, so the mouth is trusted. The pin's far end reads 176 MPa on a coarse mesh; the tapered pin's rose 24 % there when refined, which would make it about 218, u 0.79 (estimate). The fine solve ran out of its hour, and its lighter version was still queued on Winder.
-- Post foot 205 MPa, u 0.74 (one density; 199 to 214 with the pins in their first place, u 0.78). Riser web at the pin 309 MPa on the chamfer's edge, u 0.67, not converged; 185 MPa 0.5 mm away, u 0.40, converged.
-- **Today's part is over yield at the foot in an ordinary shot:** 415 MPa of 276 (simulated, two densities). In compression, so it dents rather than snaps (reasoned).
-- **One pin: no** (u 1.58 in a shot, 2.47 in a dry fire, hand calculation). **Flat edge: yes** (4.5 to 7.35 mm of metal under the front holder's screw).
-- The failed merge test was main's: `data/validation.json` lacked a merge number, filled in on main by `5854526c`. Nothing here touches it.
-- Nothing is in the CAD. Picture: `docs/retainer_flat/old_new.png`.
+- **Yes: flat underside, 6 mm riser hole, two 5 x 12.8 steel pins per side in blind holes, back of the post 3 mm thicker, flat edge.** Per bow: 6 M3, their nuts and washers go; 18 holes become 12.
+- **New this session: the floor of the pin holes gets an R0.5 corner (his 4 mm R0.5 end mill, circled out), and the pin is 0.2 mm shorter so it never sits on that radius.** Worst dry fire (1540 N, cushion guessed at its hardest), snug hole at its largest, no friction, simulated:
+
+| Loaded pin hole | Sharp floor | R0.5 floor, three meshes | u |
+|---|---|---|---|
+| Floor corner, von Mises | 188 / 227 MPa, rising | 173 / 193 / @VM3@ | @UF@ |
+| Floor corner, largest tension | 228 / 321 MPa, rising | 210 / 221 / @S3@ | - |
+| Mouth's edge | 214 / 213 | 214 / 216 | 0.78 |
+| Wall at the pin's end | 191 (one density) | 204 / 215 / @PE3@ | @UP@ |
+
+- @SETTLE@
+- **Ordinary shot (1015 N): largest tension 157 MPa at the mouth, 146 at the floor corner, u 0.59 and 0.55 on 264** (simulated, one density).
+- The whole floor corner is now read all round; its peak is on the loaded side, not at the thin flank read before. The rounding also leaves 0.99 mm of metal at that flank instead of 0.78.
+- Snug hole on the limb-tip side, loose one on the other. Post foot 205 MPa, u 0.74 (one density). Riser web 309 MPa on the chamfer's edge, u 0.67, not converged; 185 MPa 0.5 mm away, u 0.40, converged.
+- **Today's part is over yield at the foot in an ordinary shot:** 415 MPa of 276 (simulated, two densities).
+- One pin: no (u 1.58 in a shot, hand calculation). Flat edge: yes. Nothing is in the CAD. Picture: `docs/retainer_flat/old_new.png`.
 
 ## What to draw (for BOW-EDITS-CAD)
 Post axis = origin, s along the limb, n towards the limb. Symmetric in s: one top and one bottom outline still serve both sides; only the two pin holes' sizes swap. +s is towards the limb's tip. mm.
@@ -20,11 +28,11 @@ Post axis = origin, s along the limb, n towards the limb. Symmetric in s: one to
 | Retainer stock, `Sketch3` (M3 holes, notches) | 3 x 3.1 with 7.1 notches | gone; the 2.6 foot round runs all round |
 | Post outline, `Sketch4`: back round | R4.85 on the axis, back at n -4.85 | **R4.85 centred at n -3.00, back at n -7.85**; straight sides stay tangent to the crown's R0.6 and this round: from (±11.71, 3.27) to (±3.69, -6.14), 80.83 degrees included (was 101.89) |
 | Crown (R10, R300, R15, R0.6), post height, flange 24.7 x 4, M5 hole, head seat, thread | - | unchanged |
-| Pin holes in the flange, from below | - | **s ±7.50, n +2.00, 4.3 deep, flat bottom (5 mm flat end mill, no drill point), 0.3 x 45 at the mouth.** **Limb-tip side: 5.02 to 5.03. Other side: 5.05 to 5.07.** So each post is a left or a right one by this hole only: mark it |
+| Pin holes in the flange, from below | - | **s ±7.50, n +2.00, 4.3 deep, flat bottom with an R0.5 corner (4 mm end mill with R0.5, circled out; no drill point), 0.3 x 45 at the mouth.** Same in all the pin holes. **Limb-tip side: 5.02 to 5.03. Other side: 5.05 to 5.07.** So each post is a left or a right one by this hole only: mark it |
 | Flange edge | round | flat at n +9.50, corners R3 |
 | Riser web | 10 mm hole, three 3.1 | **6H7** on the axis; **two 5H7** at s ±7.50, n +2.00, 0.3 x 45 both sides |
 | Riser pocket, both faces | round 25.0 | flat at n +9.65, corners R2.1 to R3, same depth |
-| Pins | - | 5 m6 x 13 hardened, 2 per side: 5 in the web, 4.0 in each post, 0.3 free at each end; cut from the 5 x 36 already on the list (pack of 100): **cut off both tapered ends**, two pins per piece, edges only just broken (0.2 at most) |
+| Pins | - | 5 m6 x **12.8** (±0.1) hardened, 2 per side: 5 in the web, 3.9 in each post, 0.4 free at each end; cut from the 5 x 36 already on the list (pack of 100): **cut off both tapered ends**, two pins per piece, edges broken 0.2 to 0.3. The straight part must stay under 12.6, so the pin never rides up on the R0.5 |
 | M5 x 50 12.9 | - | same screw, **4.5 N.m, dry or with threadlocker, never oiled**: 4.5 to 6 kN (assumed factor 0.15 to 0.20) |
 
 - **Order of cuts:** in the flat underside first: M5 hole and the two pin holes. Then turn over once onto those holes and mill everything else from above with the 4 mm cutters. The step's lathe-like round is gone; no notch, no square corner.
@@ -38,10 +46,10 @@ Post axis = origin, s along the limb, n towards the limb. Symmetric in s: one to
 | Centre hole (M5 hole 5.1; riser hole 6) | 2.71 | 2.26 |
 | Round rim (flange R12.35; pocket wall R12.5) | 2.09 | 2.24 |
 | Flat edge (flange n 9.5; pocket n 9.65) | 5.00 | 5.15 |
-| Post's flank, slanting, at the hole's closed end | **0.78** (0.82 with the first shape) | - |
-| Post's face towards the limb, slanting, same height | 0.87 | - |
+| Post's flank, slanting, at the hole's closed end | **0.99** (0.78 with a sharp floor corner) | - |
+| Post's face towards the limb, slanting, same height | 1.08 (0.87 sharp) | - |
 
-The 0.78 mm spot reads 65 and 77 MPa, u 0.28 (simulated, 1.0 to 1.2 mm elements: the fine mesh does not cover it). The pin stops 0.3 mm short of it. A drill point there would eat the wall: flat bottom only. A full 1 mm deeper leaves 0.06 mm, so 4.3 is the most.
+A drill point there would eat the wall: flat bottom only. 4.3 is the depth that was solved: not deeper.
 - The spare `TopCylLimbRetainer-2` (sits inside `BottomCylLimbRetainer-1`) can go in the same edit.
 
 ## Numbers
@@ -54,15 +62,19 @@ Push per limb: 1015 N shot, 1250 N dry fire (medium cushion, 50 MPa); 1308 and 1
 | Loaded pin hole in the flange, on its chamfer edge, worst dry fire | - | 212 / 223 MPa (0.29 / 0.17 mm elements at the peak) | 0.81 | simulated, two densities, **not converged** (+5.3 %) | 2e849622, 390a6218 |
 | Same, 0.15 mm / 0.5 mm from the pin's edges | - | about 205, 206 / 178, 178 MPa (the auditor's reading at equal distances; the first 198, 196 sat 0.19 and 0.25 mm away) | 0.75 / 0.65 | simulated, two densities, converged | same |
 | Same, largest tension | - | 190 / 186 MPa | 0.69 | simulated, two densities, converged | same |
-| Same, snug hole at its largest (5.03 on a 5.004 pin), plain end: mouth / pin's far end | - | 214 / 176 MPa (0.31 / about 0.4 mm elements) | 0.78 / 0.64 | simulated, one density | b8d9f21d |
+| Same, snug hole at its largest (5.03 on a 5.004 pin), **R0.5 floor**, pin broken 0.2: mouth's edge | - | 214 / 216 MPa (0.38 / 0.18 mm elements); tension 221 / 219 | 0.78 | simulated, two densities, converged | 284ae2f3, 2062300c |
+| Same: floor corner, all round, von Mises | - | 173 / 193 / @VM3@ MPa (0.23 / 0.13 / @EL3@ mm elements) | @UF@ | @LAB3@ | same, @K3@ |
+| Same: floor corner, largest tension | - | 210 / 221 / @S3@ MPa | @US@ on 264, if every shot were a dry fire | @LABS@ | same |
+| Same: wall at the end of the pin's grip | - | 204 / 215 / @PE3@ MPa (0.30 / 0.22 / @ELP@ mm elements) | @UP@ | @LABP@ | same |
+| Same joint, ordinary shot 1015 N: largest tension at the mouth / floor corner | - | 157 / 146 MPa | 0.59 / 0.55 on 264 | simulated, one density | 8fd01c50 |
+| Same hole with a **sharp** floor corner (refused): floor von Mises / tension | - | 188 / 227; 228 / 321 MPa (0.36 / 0.22 mm elements) | 0.82, rising | simulated, two densities, **not converged** | b8d9f21d, 90ec232e |
 | Same hole, pin with the shop's 0.8 mm taper: mouth | - | 228 / 227 MPa (0.28 / 0.15 mm elements) | 0.82 | simulated, two densities, converged | 510ba23e, dee1c576 |
 | Same, where the taper starts | - | 196 / 243 MPa (0.42 / 0.19 mm) | 0.88 | simulated, two densities, **not converged**: taper refused | same |
 | Loose hole on the tip side (wrong way round), 5.07 plain / 5.05 tapered | - | 238 / 248 MPa | 0.86 / 0.90 | simulated, one density | e97c2e78, 8e6428b2 |
 | Push on the pin away from the tip, any instant | - | 367 N (50 MPa cushion), about 440 N (100, straight line) | - | hand calculation on the work ahead's `crown.json` | - |
-| Closed end of the pin hole | - | 65 / 77 MPa | 0.28 | simulated, coarse (1.0 and 1.2 mm elements) | 2e849622, 390a6218 |
 | Riser web on the pin's chamfer edge | 247 MPa (10 mm hole, one mesh) | 287 / 309 MPa (0.37 / 0.20 mm elements there), pin loose in the riser | 0.67 | simulated, two densities, **not converged** (+7 %) | 2c6a0191, aa6bae5e |
 | Riser web, 0.5 mm from that edge | - | 184 / 185 MPa | 0.40 | simulated, two densities, converged | same |
-| Mean pressure on flange / web; shear in the pin | - | 81 / 135; 76 MPa | 0.29 / 0.29; 0.10 of 800 | hand calculation | - |
+| Mean pressure on flange / web; shear in the pin | - | 88 / 135; 76 MPa | 0.32 / 0.29; 0.10 of 800 | hand calculation | - |
 | Post's head seat (M5 head), 6 kN | 0.72 | 0.72 | 0.72 | hand calculation | - |
 | M5 thread, lower post, 15.9 mm | 17.15 mm | about 24 kN to strip | 0.25 at 6 kN | hand calculation | - |
 | Foot lifts at the limb's side, worst dry fire, 5 kN | - | 0.02 mm, 45 % still presses | tipping 0.55 | simulated; hand | `seat.py` |
@@ -79,6 +91,7 @@ at its M3 holes; elastic material, so above 276 it says "yields", not a real str
 It sits on the side away from the limb, where a screw notch cuts the foot's round.
 
 ## Decisions
+- 2026-12-28 Decided (session 4): R0.5 at the pin holes' floor, pin 12.8 long instead of 13; alternatives R0.2 to R0.3, a deeper hole; why: the largest radius his 4 mm end mills have, same set-up, and it leaves more metal at the flank. Free length per end goes from 0.3 to 0.4.
 - 2026-12-28 Decided: geometry first; back 3 mm thicker (room checked in the 25 December export: nothing within 8 mm behind the posts, cocked pose) instead of 7075.
 - 2026-12-28 Decided: 5 mm pins under the post in blind holes, not 3 mm behind it; stiffer, shut in, no glue, stock already bought.
 - 2026-12-28 Decided (session 2): pins at n 2.0 and 4.3 deep instead of 1.2 and 3.8, for more metal towards the M5 and a longer grip; 4.8 deep dropped (0.06 mm of flank left).
@@ -93,9 +106,9 @@ A deburred edge is not that sharp. In the models of the post's hole the pin is g
 
 ## Not covered
 - The loose hole on the side away from the tip is not solved: at most about 440 N against 1489, so well under the loaded one (reasoned).
-- **One solve left, for FEWER-SCREWS' first step** (its spec asks for the loose loaded hole: answered here, that hole is no longer loaded): the snug hole with a plain pin end on a finer mesh, 60 000 nodes, about 25 min on Winder, not started (90ec232e):
-  `python -m docs.retainer_flat.run_post "new:1540:7:5000:1.0:db=3,px=7.5,py=2.0,pr=2.5,cham=0.3,dep=4.3,pe=6.5,slack=0.0135,h=1.2,ring=0.3,spots=0.17,few=1"`. Over 235 MPa (u 0.85): round the pin's end edge or the hole's mouth, same tools.
+- FEWER-SCREWS' first step (the solve its spec takes over from here) is done: 90ec232e, and the rounded floor replaces it.
+- A pin slid to one end until it meets the R0.5 loses at most about 0.15 of its 3.4 mm of grip in one post: not solved, about 5 % more pressure (hand calculation).
 - The cushion's stiffness was never measured; it moves the push by half. A press test of the printed cushion settles it.
 - Limb clear of the thicker back was checked in the cocked pose only; it lies on the limb's far side, so the limb can't reach it.
-- The pin hole and the web at the pin are not solved at the ordinary shot; the worst dry fire bounds them (largest tension 190 MPa in the hole, u 0.72 on 264 MPa even if every shot were that hard).
+- The riser web at the pin is not solved at the ordinary shot with a loose pin; the worst dry fire bounds it.
 - Not modelled: rounded flat-edge corners (sharp in the model), the lower post (more metal: no head pocket), the riser beyond 16 mm.
