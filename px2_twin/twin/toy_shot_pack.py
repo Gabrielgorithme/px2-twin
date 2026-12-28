@@ -777,7 +777,7 @@ def build_pack(raw: dict[str, Any], k: int | None = None, use_load_rates: bool =
             "source": ("shot_dynamics.model.simulate (BAL-03), called as sim.rerun_shot calls it, release to BAL-03's "
                        "end; then shot_dynamics.ringdown.ringdown (TWIN-RING), unchanged, to its own stop rule"),
             "provenance": ("simulated (shot_dynamics BAL-03 + ringdown.py) on assumed inputs (masses, string EA, "
-                           "damping, rail friction, limb E); lumped, upper estimate"),
+                           "damping, rail friction; limb E as the build labels it); lumped, upper estimate"),
             "accuracy_card": "lumped, upper estimate. " + (NOT_MODELLED if not dry else NOT_MODELLED.split(" Past brace ")[0]
                                                            + " " + DRY_AFTER),
             "not_modelled_after_end": DRY_AFTER if dry else (

@@ -68,11 +68,20 @@ export function readingsFor(key, M, o, P) {
   return out;
 }
 
-export function noteHtml(key, data, P) {
+// TWIN-LABELS-2: the rows that show all the energy in the limbs, not the shot's share above rest (Play's own row does)
+const showsTotal = (host) => host.dataset.k === "E" || (host.dataset.hud === "stored_energy" && /\(limbs\)/.test(host.querySelector("th")?.textContent || ""));
+function totalLine(P) {
+  const rest = P?.samples?.find((s) => s.segment === "rest")?.scalars?.limb_energy_J?.value, shot = P?.shot?.E_shot_J;
+  const some = typeof rest === "number" ? `, ${rest.toFixed(2)} J of it` : ", some of it";
+  return `<div>This row counts all the energy in the limbs${some} already there at rest. The shot gets only what is above rest, in the limbs and the string${typeof shot === "number" ? `: ${shot.toFixed(2)} J` : ""}.</div>`;
+}
+
+export function noteHtml(key, data, P, total = false) {
   const { o, why } = rangeFor(key, data.ranges, P?.shot);
   const read = readingsFor(key, data.measured, o, P).map((r) => `<div class="rg-m">${esc(r.text)} ${provChip("measured")}</div>`).join("");
   const bad = (data.measured?.problems || []).map((t) => `<div class="rg-s">Measured points: ${esc(t)}</div>`).join("");
-  if (!o) return `<div class="rg-s">${esc(why)}</div>${read}${bad}`;
+  const all = total ? totalLine(P) : "";
+  if (!o) return `${all}<div class="rg-s">${esc(why)}</div>${read}${bad}`;
   const n = (v) => num(v, o.unit);
   const span = (a, b) => `${signed(Math.min(a, b), o.unit)} to ${signed(Math.max(a, b), o.unit)} ${o.unit}`;
   const rows = o.contributors.map((c) => {
@@ -80,9 +89,9 @@ export function noteHtml(key, data, P) {
     return `<tr><td>${esc(c.name)}</td><td>${span(Math.min(...s), Math.max(...s))}</td></tr>`;
   }).join("");
   const upper = key === "bolt_speed" || key === "bolt_energy" ? ", the shot model's upper estimate" : "";
-  return `<div class="rg-t">${esc(o.title)}</div>
+  return `<div class="rg-t">${esc(o.title)}</div>${all}
     <div>likely <b>${n(o.low)} to ${n(o.high)} ${esc(o.unit)}</b>, middle ${n(o.likely)} ${provChip(o.label)}</div>
-    <div>the page's value: ${n(o.value)} ${esc(o.unit)}${upper} ${provChip("simulated")}</div>
+    <div>the page's value${total ? " for the shot" : ""}: ${n(o.value)} ${esc(o.unit)}${upper} ${provChip("simulated")}</div>
     <div>moved most by: ${esc(o.largest_name)}, ${span(o.largest_low, o.largest_high)}</div>${read}
     <details><summary>every cause</summary><table>${rows}</table></details>
     <div class="rg-s">About 2 chances in 3, not a worst case and not a pass or fail.</div>${bad}`;
@@ -116,7 +125,7 @@ export function closeNote() {
 }
 
 function openNote(host, key, P) {
-  if (data) toggleNoteAt(host, key, () => noteHtml(key, data, P));
+  if (data) toggleNoteAt(host, key, () => noteHtml(key, data, P, showsTotal(host)));
   else closeNote();
 }
 // the note beside `host`, or none if it is the one showing

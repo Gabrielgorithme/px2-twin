@@ -68,7 +68,7 @@ def main(preset: str = "frozen_2026_11_29") -> str:
     T_cad = np.array(CAD_POSE_CAM_POINT)
 
     print(f"BAL-08 bolt study, preset {preset}. Frame B, mm, N, J, g. Provenance: dimensions assumed; CAD reads; launch "
-          "simulated (BAL-02 energy balance) on assumed masses, EA, zeta, limb E; hand formulas assumed.")
+          f"simulated (BAL-02 energy balance) on assumed masses, EA, zeta; {design.limbs_strings.limb_E_label()}; hand formulas assumed.")
     print(f"energy for the shot: {res.E_shot_basis}")
     print()
     print("## 1. Interfaces")
