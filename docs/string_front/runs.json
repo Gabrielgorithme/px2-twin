@@ -1,0 +1,163 @@
+{
+ "label": "simulated on assumed inputs; mm, ms, N on the whole guide, both sides",
+ "check 190 gr new": {
+  "inputs": {
+   "k_post": 20000000.0,
+   "k_pin": 50000000.0,
+   "damping": "prony",
+   "tau_w": 1e-07,
+   "eta": 0.05,
+   "ea": 222500.0,
+   "guide": false,
+   "deck": false,
+   "cd": 0.0,
+   "g": 0.0,
+   "z_nut": 0.02551,
+   "bolt_kg": 0.012311792899999998
+  },
+  "valid_to_ms": 20.0,
+  "err_J": 0.001129144440476182,
+  "static_residual_N": 0.07390305677085962,
+  "bolt_mps": 48.72,
+  "bolt_J": 14.61,
+  "furthest_x_mm": -32.63,
+  "furthest_x_first_20ms_mm": -32.63,
+  "swings": [
+   {
+    "t_ms": 7.7,
+    "x_mm": -32.63,
+    "z_mm": 25.51,
+    "pull_N": 389
+   }
+  ],
+  "guide": [],
+  "deck_push_N": 0.0,
+  "seconds": 75
+ },
+ "check 400 gr old": {
+  "inputs": {
+   "k_post": 20000000.0,
+   "k_pin": 50000000.0,
+   "damping": "prony",
+   "tau_w": 1e-07,
+   "eta": 0.05,
+   "ea": 222500.0,
+   "guide": false,
+   "deck": false,
+   "cd": 0.0,
+   "g": 0.0,
+   "z_nut": 0.02551,
+   "bolt_kg": 0.025919564
+  },
+  "valid_to_ms": 20.0,
+  "err_J": 0.001099807241114803,
+  "static_residual_N": 0.0013930567679381056,
+  "bolt_mps": 34.18,
+  "bolt_J": 15.14,
+  "furthest_x_mm": -24.13,
+  "furthest_x_first_20ms_mm": -24.13,
+  "swings": [
+   {
+    "t_ms": 10.04,
+    "x_mm": -31.12,
+    "z_mm": 25.51,
+    "pull_N": 1
+   },
+   {
+    "t_ms": 17.6,
+    "x_mm": -24.13,
+    "z_mm": 25.51,
+    "pull_N": 29
+   }
+  ],
+  "guide": [],
+  "deck_push_N": 0.0,
+  "seconds": 76
+ },
+ "check 190 gr old": {
+  "inputs": {
+   "k_post": 20000000.0,
+   "k_pin": 50000000.0,
+   "damping": "prony",
+   "tau_w": 1e-07,
+   "eta": 0.05,
+   "ea": 222500.0,
+   "guide": false,
+   "deck": false,
+   "cd": 0.0,
+   "g": 0.0,
+   "z_nut": 0.02551,
+   "bolt_kg": 0.012311792899999998
+  },
+  "valid_to_ms": 20.0,
+  "err_J": 0.0009170774909996737,
+  "static_residual_N": 0.0013930567679381056,
+  "bolt_mps": 48.23,
+  "bolt_J": 14.32,
+  "furthest_x_mm": -26.96,
+  "furthest_x_first_20ms_mm": -26.96,
+  "swings": [
+   {
+    "t_ms": 17.5,
+    "x_mm": -26.96,
+    "z_mm": 25.51,
+    "pull_N": 583
+   }
+  ],
+  "guide": [],
+  "deck_push_N": 0.0,
+  "seconds": 76
+ },
+ "check 400 gr new": {
+  "inputs": {
+   "k_post": 20000000.0,
+   "k_pin": 50000000.0,
+   "damping": "prony",
+   "tau_w": 1e-07,
+   "eta": 0.05,
+   "ea": 222500.0,
+   "guide": false,
+   "deck": false,
+   "cd": 0.0,
+   "g": 0.0,
+   "z_nut": 0.02551,
+   "bolt_kg": 0.025919564
+  },
+  "valid_to_ms": 20.0,
+  "err_J": 0.0007895250315037572,
+  "static_residual_N": 0.07390305677085962,
+  "bolt_mps": 34.53,
+  "bolt_J": 15.45,
+  "furthest_x_mm": -11.12,
+  "furthest_x_first_20ms_mm": -11.12,
+  "swings": [
+   {
+    "t_ms": 9.12,
+    "x_mm": -33.84,
+    "z_mm": 25.51,
+    "pull_N": 110
+   },
+   {
+    "t_ms": 12.52,
+    "x_mm": -27.17,
+    "z_mm": 25.51,
+    "pull_N": 1
+   },
+   {
+    "t_ms": 14.38,
+    "x_mm": -24.19,
+    "z_mm": 25.51,
+    "pull_N": 197
+   },
+   {
+    "t_ms": 19.37,
+    "x_mm": -11.12,
+    "z_mm": 25.51,
+    "pull_N": 33
+   }
+  ],
+  "guide": [],
+  "deck_push_N": 0.0,
+  "seconds": 28
+ }
+}
