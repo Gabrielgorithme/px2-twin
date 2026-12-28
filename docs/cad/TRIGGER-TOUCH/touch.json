@@ -1,0 +1,428 @@
+{
+ "label": "simulated on CAD shapes, linear arm; bands assumed; mm, trigger angles in deg from the frame's zero",
+ "bands": {
+  "past": {
+   "slot end": 0.05,
+   "pad length": 0.05,
+   "pad squeezed at the stop": 0.02,
+   "pad worn": 0.03,
+   "pin loose in its pad": 0.02,
+   "mid arm's 5.1 hole on the 5.0 pin": 0.05,
+   "hole's place": 0.03
+  },
+  "dL": {
+   "crank hole 3.1 on the 3.0 pin and the eye": 0.05,
+   "mid arm's length": 0.05
+  },
+  "out": {
+   "arm's edge, trigger's edge, trigger's pivot (three of 0.05, mean square)": 0.09
+  },
+  "lever_pivot_and_radius": 0.05
+ },
+ "worst": {
+  "past": 0.25,
+  "dL": 0.1,
+  "dR": -0.05,
+  "px": 0.05,
+  "pz": 0.05,
+  "out": 0.09
+ },
+ "usual": {
+  "past": 0.1,
+  "dL": 0.05
+ },
+ "release_deg": {
+  "nominal": 2.62,
+  "worst of 28 latch draws": 2.09,
+  "latch all worst": 1.57
+ },
+ "sizes": {
+  "Rb": 19.9,
+  "phi": 121.0,
+  "D9": 11.1,
+  "SCREW": [
+   -17.5,
+   17.85
+  ],
+  "TOE": -0.35,
+  "tip": {
+   "centre": [
+    -0.35,
+    45.547
+   ],
+   "front_tangent": [
+    -0.667,
+    37.976
+   ],
+   "tip_front": [
+    1.555,
+    44.939
+   ],
+   "tip_back": [
+    -1.518,
+    47.171
+   ]
+  }
+ },
+ "today": {
+  "bend_per_kN": {
+   "crank_out": 0.2974,
+   "toe": [
+    0.17293929882424885,
+    -0.3117421525575521
+   ],
+   "front": [
+    0.15487008777053274,
+    -0.31041799354846383
+   ],
+   "nose": [
+    0.05939898861452774,
+    -0.19760418154412507
+   ]
+  },
+  "as drawn, by mm before the stop": {
+   "5": {
+    "toe": 4.206,
+    "front": 5.552,
+    "nose": 5.679
+   },
+   "4": {
+    "toe": 3.888,
+    "front": 4.573,
+    "nose": 4.655
+   },
+   "3": {
+    "toe": 3.582,
+    "front": 3.809,
+    "nose": 3.628
+   },
+   "2": {
+    "toe": 3.288,
+    "front": 3.208,
+    "nose": 2.644
+   },
+   "1": {
+    "toe": 2.201,
+    "front": 2.063,
+    "nose": 1.727
+   },
+   "0.45": {
+    "toe": 1.006,
+    "front": 1.141,
+    "nose": 1.103
+   },
+   "0.2": {
+    "toe": 0.445,
+    "front": 0.713,
+    "nose": 0.796
+   },
+   "0": {
+    "toe": 0.0,
+    "front": 0.369,
+    "nose": 0.549
+   }
+  },
+  "as drawn, at the stop, by trigger angle": {
+   "-1.1": {
+    "toe": 0.0,
+    "front": 0.246,
+    "nose": 0.531
+   },
+   "-1.07": {
+    "toe": 0.0,
+    "front": 0.258,
+    "nose": 0.533
+   },
+   "-0.8": {
+    "toe": 0.0,
+    "front": 0.369,
+    "nose": 0.549
+   },
+   "0.49": {
+    "toe": 0.87,
+    "front": 0.824,
+    "nose": 0.624
+   },
+   "1.07": {
+    "toe": 1.221,
+    "front": 1.001,
+    "nose": 0.653
+   },
+   "2.62": {
+    "toe": 1.851,
+    "front": 1.462,
+    "nose": 0.725
+   },
+   "10": {
+    "toe": 9.0,
+    "front": 0.862,
+    "nose": 0.885
+   },
+   "18.6": {
+    "toe": 9.0,
+    "front": 0.569,
+    "nose": 0.694
+   }
+  },
+  "bench rest, at the stop": {
+   "usual, 0 N": {
+    "toe": 0.0,
+    "front": 0.036,
+    "nose": 0.393
+   },
+   "usual, 62 N": {
+    "toe": 0.0,
+    "front": 0.0,
+    "nose": 0.305
+   },
+   "usual, 120 N": {
+    "toe": 0.0,
+    "front": 0.0,
+    "nose": 0.223
+   }
+  },
+  "worst case": {
+   "62 N": {
+    "toe": -0.09,
+    "front": -0.09,
+    "nose": -0.032
+   },
+   "120 N": {
+    "toe": -0.09,
+    "front": -0.09,
+    "nose": -0.09
+   },
+   "150 N": {
+    "toe": -0.09,
+    "front": -0.09,
+    "nose": -0.09
+   },
+   "200 N": {
+    "toe": -0.09,
+    "front": -0.09,
+    "nose": -0.09
+   },
+   "250 N": {
+    "toe": -0.09,
+    "front": -0.09,
+    "nose": -0.09
+   }
+  },
+  "rear pads lost: carriage on the middle plates, 0.515 past the stop": {
+   "62 N": {
+    "toe": 0.0,
+    "front": 0.0,
+    "nose": 0.0
+   },
+   "120 N": {
+    "toe": 0.0,
+    "front": 0.0,
+    "nose": 0.0
+   }
+  },
+  "pushed to": {
+   "nominal, no hand": {
+    "angle": {
+     "toe": -0.77,
+     "front": -1.07,
+     "nose": -1.07
+    },
+    "first_touch_mm_before_stop": 0.08
+   },
+   "usual, 62 N": {
+    "angle": {
+     "toe": 0.13,
+     "front": -0.62,
+     "nose": -1.07
+    },
+    "first_touch_mm_before_stop": 0.34
+   },
+   "usual, 120 N": {
+    "angle": {
+     "toe": 0.53,
+     "front": -0.12,
+     "nose": -1.07
+    },
+    "first_touch_mm_before_stop": 0.46
+   },
+   "worst, 120 N": {
+    "angle": {
+     "toe": 1.75,
+     "front": 1.6,
+     "nose": 1.75
+    },
+    "first_touch_mm_before_stop": 0.8
+   },
+   "worst, 150 N": {
+    "angle": {
+     "toe": 2.0,
+     "front": 1.95,
+     "nose": 3.35
+    },
+    "first_touch_mm_before_stop": 0.86
+   }
+  }
+ },
+ "new": {
+  "bend_per_kN": {
+   "crank_out": 0.3079,
+   "toe": [
+    0.17918447666985807,
+    -0.3206268325461328
+   ],
+   "front": [
+    0.16611605856510098,
+    -0.31934761301240105
+   ],
+   "nose": [
+    0.07483742577743151,
+    -0.19995251290941704
+   ]
+  },
+  "as drawn, by mm before the stop": {
+   "5": {
+    "toe": 5.298,
+    "front": 5.552,
+    "nose": 6.111
+   },
+   "4": {
+    "toe": 4.94,
+    "front": 4.577,
+    "nose": 5.276
+   },
+   "3": {
+    "toe": 4.589,
+    "front": 3.822,
+    "nose": 4.452
+   },
+   "2": {
+    "toe": 4.249,
+    "front": 3.22,
+    "nose": 3.604
+   },
+   "1": {
+    "toe": 3.924,
+    "front": 2.55,
+    "nose": 2.458
+   },
+   "0.45": {
+    "toe": 3.36,
+    "front": 2.158,
+    "nose": 1.817
+   },
+   "0.2": {
+    "toe": 2.94,
+    "front": 2.022,
+    "nose": 1.525
+   },
+   "0": {
+    "toe": 2.51,
+    "front": 1.963,
+    "nose": 1.291
+   }
+  },
+  "as drawn, at the stop, by trigger angle": {
+   "-1.1": {
+    "toe": 2.274,
+    "front": 1.846,
+    "nose": 1.313
+   },
+   "-1.07": {
+    "toe": 2.297,
+    "front": 1.859,
+    "nose": 1.311
+   },
+   "-0.8": {
+    "toe": 2.51,
+    "front": 1.963,
+    "nose": 1.291
+   },
+   "0.49": {
+    "toe": 3.372,
+    "front": 1.766,
+    "nose": 1.201
+   },
+   "1.07": {
+    "toe": 3.269,
+    "front": 1.703,
+    "nose": 1.165
+   },
+   "2.62": {
+    "toe": 3.017,
+    "front": 1.585,
+    "nose": 1.08
+   },
+   "10": {
+    "toe": 9.0,
+    "front": 0.88,
+    "nose": 0.908
+   },
+   "18.6": {
+    "toe": 9.0,
+    "front": 0.576,
+    "nose": 0.716
+   }
+  },
+  "bench rest, at the stop": {
+   "usual, 0 N": {
+    "toe": 1.994,
+    "front": 1.636,
+    "nose": 1.174
+   },
+   "usual, 62 N": {
+    "toe": 1.722,
+    "front": 1.433,
+    "nose": 1.066
+   },
+   "usual, 120 N": {
+    "toe": 1.459,
+    "front": 1.243,
+    "nose": 0.966
+   }
+  },
+  "worst case": {
+   "62 N": {
+    "toe": 0.958,
+    "front": 0.894,
+    "nose": 0.731
+   },
+   "120 N": {
+    "toe": 0.686,
+    "front": 0.701,
+    "nose": 0.63
+   },
+   "150 N": {
+    "toe": 0.544,
+    "front": 0.6,
+    "nose": 0.577
+   },
+   "200 N": {
+    "toe": 0.306,
+    "front": 0.432,
+    "nose": 0.489
+   },
+   "250 N": {
+    "toe": 0.068,
+    "front": 0.264,
+    "nose": 0.401
+   }
+  },
+  "rear pads lost: carriage on the middle plates, 0.515 past the stop": {
+   "62 N": {
+    "toe": 0.628,
+    "front": 0.607,
+    "nose": 0.519
+   },
+   "120 N": {
+    "toe": 0.355,
+    "front": 0.414,
+    "nose": 0.417
+   }
+  }
+ },
+ "least nominal gap for 0.5 in the worst case": {
+  "toe": 2.47,
+  "front": 1.86,
+  "nose": 1.21
+ }
+}
