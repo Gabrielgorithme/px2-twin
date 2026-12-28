@@ -5,11 +5,11 @@ import gmsh
 
 from docs.retainer_flat import post
 
-px, py, dep = map(float, sys.argv[1:4]) if len(sys.argv) > 3 else (7.5, 2.0, 4.3)
+px, py, dep = map(float, sys.argv[1:4]) if len(sys.argv) > 3 else (7.5, 2.0, 4.6)
 gmsh.initialize(interruptible=False)
 gmsh.option.setNumber("General.Terminal", 0)
 try:
-    post.build(gmsh, db=3.0, px=px, py=py, pr=2.5, dep=dep, cham=0.3, pe=post.WEB + dep - 0.4, fr=0.5, brk=0.2)
+    post.build(gmsh, db=3.0, px=px, py=py, pr=2.5, dep=dep, cham=0.3, pe=post.WEB + dep - 0.3, fr=0.5, pround=0.3)
     occ = gmsh.model.occ
     vols = [v[1] for v in gmsh.model.getEntities(3)]
     body = max(vols, key=lambda v: gmsh.model.getBoundingBox(3, v)[5])
