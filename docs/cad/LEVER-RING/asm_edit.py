@@ -61,6 +61,15 @@ def off_axis(top, now, hole):
     return math.dist((h[0], h[2]), (now[SCREW][9], now[SCREW][11]))
 
 
+def way(d):
+    """Which way the pin points: turned end for end, its mates hold just as well, so it is looked at each time."""
+    return places(d)[PIN][6:9]
+
+
+def same_way(a, b):
+    return sum(u * v for u, v in zip(a, b)) > 0.999
+
+
 def bad(d):
     return [m["name"] for m in mates(d) if (m["error"] or {}).get("code", 0)]
 
@@ -90,10 +99,10 @@ def edit(root):
             x.MateAlignment = turn
             f.ModifyDefinition(x, d, None)
             d.EditRebuild3()
-            if n not in bad(d):
+            if n not in bad(d) and same_way(way(d), was[PIN][6:9]):
                 break
             x = cast(f.GetDefinition(), "IConcentricMateFeatureData")
-        assert n not in bad(d), (n, "still in error")
+        assert n not in bad(d) and same_way(way(d), was[PIN][6:9]), (n, "still in error, or the pin is turned", way(d))
         moved = turned(was, places(d))
         assert not [k for k in moved if k not in (PIN, SCREW)], (n, moved)
 
@@ -101,21 +110,23 @@ def edit(root):
     old = {m["name"] for m in mates(d)}
     end = in_asm(top[PIN], (0, 0, -1.0))[1]
     out_y = -14.5
-    for flip in (False, True):
+    for align, flip in ((0, False), (0, True), (1, False), (1, True)):
         d.ClearSelection2(True)
         assert cast(flat_at(top[PIN], end), "IEntity").Select4(False, None) and cast(flat_at(top[RIGHT], out_y), "IEntity").Select4(True, None)
-        m, err = cast(d, "IAssemblyDoc").AddMate5(5, 2, flip, 0.0025, 0.0025, 0.0025, 0.0, 0.0, 0.0, 0.0, 0.0, False, False, 0)
-        assert m is not None and err in (0, 1), ("CrankPin_Middle", err)
+        m, err = cast(d, "IAssemblyDoc").AddMate5(5, align, flip, 0.0025, 0.0025, 0.0025, 0.0, 0.0, 0.0, 0.0, 0.0, False, False, 0)
+        if m is None:
+            continue
         d.EditRebuild3()
         y = places(d)[PIN][10]
         new = [q for q in mates(d) if q["name"] not in old]
         assert len(new) == 1, new
-        if abs(y - PIN_Y[1]) < 1e-3:
+        print("pin end mate", align, flip, err, y, bad(d))
+        if abs(y - PIN_Y[1]) < 1e-3 and same_way(way(d), was[PIN][6:9]) and not bad(d):
             break
         d.ClearSelection2(True)
         assert new[0]["feature"].Select2(False, 0) and cast(d.Extension, "IModelDocExtension").DeleteSelection2(0)
         end = in_asm(top[PIN], (0, 0, -1.0))[1]
-    assert abs(y - PIN_Y[1]) < 1e-3, ("the pin is not in the middle", y)
+    assert abs(y - PIN_Y[1]) < 1e-3 and same_way(way(d), was[PIN][6:9]), ("the pin is not in the middle", y)
     new[0]["feature"].Name = "CrankPin_Middle"
 
     d.ClearSelection2(True)
