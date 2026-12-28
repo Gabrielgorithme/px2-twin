@@ -4051,6 +4051,7 @@
    "needs_sw": "edit",
    "priority": 21,
    "deps": [
+    "POST-WAY-ROUND",
     "BOW-EDITS-CAD",
     "RETAINER-FLAT",
     "FEWER-SCREWS",
@@ -4058,6 +4059,7 @@
     "OTHER-EDGES-CAD"
    ],
    "dep_reason": {
+    "POST-WAY-ROUND": "final places and depths of the pin holes",
     "BOW-EDITS-CAD": "saves the same assemblies first",
     "RETAINER-FLAT": "the posts' shape and Gabriel's answer",
     "FEWER-SCREWS": "the screws that go",
@@ -4074,6 +4076,29 @@
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
+  },
+  {
+   "id": "POST-WAY-ROUND",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 26,
+   "deps": [
+    "RETAINER-FLAT"
+   ],
+   "dep_reason": {
+    "RETAINER-FLAT": "the shape it changes"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "A limb post that only goes on the right way round",
+   "spec": "run2/specs/POST-WAY-ROUND.md",
+   "acceptance": [
+    "One solve shows the moved hole costs no strength, every wrong way to fit a post is listed and blocked or marked, and one table of final sizes is ready for the CAD."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "light"
   }
  ]
 }

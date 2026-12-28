@@ -38,3 +38,6 @@ Shopping list: BODY-PINS dropped the pack of 5 mm dowels, RETAINER-FLAT needs it
 ## From RETAINER-FLAT's audit (passed, 12-28 17:29), and Gabriel's answer
 - He said yes at 17:24: posts in 6061, the hidden mark at the pin's end is fine, that spot only (`run2/lock/2_build.md`).
 - **Pins, drawing and shop list:** ends rounded R0.3, straight side 12.9 to 13.1 mm. Not the handoff's lower bound of 12.6 with R0.5 ends: such a pin, dropped onto one floor, holds about 0.3 mm less than was solved, and the mark could be larger than the one he accepted.
+
+## Prepared, never run in SolidWorks (12-28)
+`C:/PX2work/scratch/ahead/POSTS-SCREWS-CAD/AHEAD.md`: order in nine steps, draft scripts, solids of posts and riser that agree with RETAINER-FLAT's solved shape, values to read first. Check them, don't trust them. Final hole places, depth and pin length come from `docs/handoffs/POST-WAY-ROUND.md` (the loose hole probably at s -7.0, so that a wrong post doesn't go on). FEWER-SCREWS' 0.6 edge breaks on the riser, if it keeps them, are not in those scripts. Bench sheet: each post must lie flat by hand, without a gap, before its M5 goes in; ream each pair of pin holes in one set-up. Not checked yet: room at rest and folded.
