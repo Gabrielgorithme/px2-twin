@@ -1,0 +1,170 @@
+{
+ "short link, bow end": {
+  "metal_over_notch_mm": 10.26,
+  "screws": "M3x4 and M3x3",
+  "6": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 210,
+   "long_arm_in": 360
+  },
+  "41": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 210,
+   "long_arm_in": 360
+  },
+  "75": {
+   "axis_free": 66.5,
+   "first_hit": "HandleWoodMiddle-1",
+   "short_arm_in": 110,
+   "long_arm_in": 360
+  },
+  "119": {
+   "axis_free": 16.1,
+   "first_hit": "HandlePinLong-2",
+   "short_arm_in": 70,
+   "long_arm_in": 0
+  }
+ },
+ "short link, handle end": {
+  "metal_over_notch_mm": 3.5,
+  "screws": "one M3x3",
+  "6": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 360,
+   "long_arm_in": 360
+  },
+  "41": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 360,
+   "long_arm_in": 360
+  },
+  "75": {
+   "axis_free": 49.8,
+   "first_hit": "HandleWoodMiddle-1",
+   "short_arm_in": 190,
+   "long_arm_in": 310
+  },
+  "119": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 190,
+   "long_arm_in": 360
+  }
+ },
+ "long link left, bow end": {
+  "metal_over_notch_mm": 4.0,
+  "screws": "one M3x3",
+  "6": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 360,
+   "long_arm_in": 360
+  },
+  "41": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 360,
+   "long_arm_in": 360
+  },
+  "75": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 250,
+   "long_arm_in": 360
+  },
+  "119": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 220,
+   "long_arm_in": 360
+  }
+ },
+ "long link right, bow end": {
+  "metal_over_notch_mm": 4.0,
+  "screws": "one M3x3",
+  "6": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 360,
+   "long_arm_in": 360
+  },
+  "41": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 360,
+   "long_arm_in": 360
+  },
+  "75": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 250,
+   "long_arm_in": 360
+  },
+  "119": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 220,
+   "long_arm_in": 360
+  }
+ },
+ "long link left, handle end": {
+  "metal_over_notch_mm": 10.29,
+  "screws": "M3x5 and M3x3",
+  "6": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 180,
+   "long_arm_in": 360
+  },
+  "41": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 270,
+   "long_arm_in": 360
+  },
+  "75": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 170,
+   "long_arm_in": 360
+  },
+  "119": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 160,
+   "long_arm_in": 330
+  }
+ },
+ "long link right, handle end": {
+  "metal_over_notch_mm": 10.29,
+  "screws": "M3x5 and M3x3",
+  "6": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 180,
+   "long_arm_in": 360
+  },
+  "41": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 270,
+   "long_arm_in": 360
+  },
+  "75": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 170,
+   "long_arm_in": 360
+  },
+  "119": {
+   "axis_free": null,
+   "first_hit": "-",
+   "short_arm_in": 160,
+   "long_arm_in": 330
+  }
+ }
+}

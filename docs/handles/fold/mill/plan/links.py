@@ -5,6 +5,8 @@ HANDLE-MILL-REST's solve (cross.py: its loads, holds, both holes 30 degrees off 
   plainNN    the first N.N mm at the bore plain 3.2, thread beyond (can't be cut: the bore's side is only reached through the thread; never solved)
   dogNN      the first N.N mm at the bore only 2.5 (no thread there: a set screw with a 2 mm dog point reaches through), thread beyond. The final one: dog10
 The V grooves are rings, four of them nearest the bore in the hole where the peak is (PEAK: long link at the bow end, short link at the handle end); farther out, and in the other hole, smooth 3.0.
+  ...m       the thread's outer end as he will cut it: a spot 3.2 wide milled first, down to 2.8 from the bore, with a 45 degree edge. Without it the model ended in a 0.1 thin crest beside a 3.0 hole
+  ...aNN     both holes NN degrees off the link's line instead of 30
   ...bR      the edge of hole and bore rounded by R (hundredths of a mm)
 Run: python links.py long:dog10 short:dog10 [--mesh] [--fine]"""
 import json
@@ -24,6 +26,13 @@ PITCH, DEEP, ROOT = 0.5, 0.27, 0.05
 HOW = "side30"
 FAR, PEAK = 24.0, {"long": 0, "short": 1}
 holes = lambda link: [(np.asarray(c), C.d2(a)) for c, a in C.holes(link, HOW)]      # pin, direction of its screw hole
+SPOT = 6.8                                                         # from the pin's middle: where the 3.2 wide start spot ends
+
+
+def split(how):
+    """how without its aNN and m; the angle; is the outer end modelled"""
+    how, _, a = how.partition("a")
+    return how.removesuffix("m"), a or "30", how.endswith("m")
 
 
 def parse(how):
@@ -57,7 +66,8 @@ def bar(p, w, y, r, a, b):
 
 def bodies(link, how):
     p, q, y, h = C.layout(link)
-    kind, n, brk = parse(how)
+    (base, _, mouth) = split(how)
+    kind, n, brk = parse(base)
     f = OUT / f"link_{link}_{how}.step"
     if f.exists():
         return str(f)
@@ -85,7 +95,12 @@ def bodies(link, how):
             a = S.cut(a, bar(c, w, y, 1.5, 4 + n, FAR))
             continue
         rows = [4 + n + 0.3 + PITCH * k for k in range(4)]
-        a = S.cut(a, bar(c, w, y, 1.25, 4 + n - 0.1, rows[-1] + 0.4), bar(c, w, y, 1.5, rows[-1] + 0.35, FAR))
+        if mouth:
+            rows = [r for r in rows if r < SPOT - 0.2]
+            cone = (3, occ.addCone(c[0] + w[0] * (SPOT - 0.35), y, c[1] + w[1] * (SPOT - 0.35), 0.35 * w[0], 0, 0.35 * w[1], 1.25, 1.6))
+            a = S.cut(a, bar(c, w, y, 1.25, 4 + n - 0.1, SPOT), [cone], bar(c, w, y, 1.6, SPOT, FAR))
+        else:
+            a = S.cut(a, bar(c, w, y, 1.25, 4 + n - 0.1, rows[-1] + 0.4), bar(c, w, y, 1.5, rows[-1] + 0.35, FAR))
         for s in rows:
             a = S.cut(a, ring(c, w, y, s))
     occ.synchronize()
@@ -103,7 +118,7 @@ def bodies(link, how):
 def case(link, how, z):
     k = C.case(link, "side30", z)                                    # REST's loads and holds; its solid is replaced
     p, q, y, h = C.layout(link)
-    kind, n, _ = parse(how)
+    kind, n, _ = parse(split(how)[0])
     k["geometry"], k["name"] = bodies(link, how), f"plan_link_{link}_{how}"
     (c, w), (c2, w2) = holes(link)[PEAK[link]], holes(link)[1 - PEAK[link]]
     k["refine"] = k["refine"][:4] + [{"at": C.v3(c2 + w2 * 4.0, y), "r": 2.0, "h": 0.35 * z},
@@ -116,6 +131,8 @@ def main():
     z = 0.72 if "--fine" in sys.argv else 1.0
     for a in [a for a in sys.argv[1:] if not a.startswith("--")]:
         link, how = a.split(":")
+        global HOW
+        HOW = "side" + split(how)[1]
         c = case(link, how, z)
         if "--mesh" in sys.argv:
             from tools.fe import mesh
