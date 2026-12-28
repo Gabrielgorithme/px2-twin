@@ -2,7 +2,7 @@
 
 ## Result (session 1 with rework, 2026-12-28)
 Status: ready.
-**Yes for the clamp: one piece, better than today's on every count judged. The limb itself is not shown to survive a dry fire in either clamp.**
+**Yes for the clamp: one piece, lighter, less stressed, and it presses the limb less at the worst spot. The limb itself is not shown to hold in a dry fire, in either clamp.**
 - **Squeeze:** none is lost. The spacer (5.10) is as thick as the slot, the limb is 5.00: tight screws press the spacer, not the limb.
 - **Weight:** 12.1 g against 20.3 g per clamp; 28 loose pieces go.
 - **Clamp, dry fire 4750 N:** new end 174 MPa (today's open end 222), axle-side wall u 0.74 (0.76), bore marks as today. Shot: highest 217 MPa, u 0.64 on 338.
@@ -25,7 +25,7 @@ All simulated on assumed inputs (limb E 37 GPa, string stiffness) unless said. O
 | Pocket face over the bore, plastic strain in an element | 0.06-0.10 -> 0.03-0.05 % | mark accepted 12-23 | as today | same | `joint.json` |
 | Highest stress in the shot, wall by the bore, 1815 N | 209 -> 208 MPa; new, fine mesh 217 | 338 at 25 000 cycles | u 0.64 | two densities, 4 % | `joint.json` |
 | New end in the shot, 1815 N | 122 -> 62 MPa | 338 | u 0.36 -> 0.18 | one density | `joint.json` |
-| New end, limb in contact, dry fire + twist 22 400 N mm (upper value) | 123 / 118 MPa | 460 | u 0.27 | two densities; a held limb node takes 179 N (6-9 % of the load in every pocket case) | `pocket.json` |
+| New end, limb in contact, dry fire + twist 22 400 N mm (upper value) | 123 / 118 MPa | 460 | u 0.27 | two densities; a held limb node takes 179 N (6-9 % of the load in the 37 GPa cases) | `pocket.json` |
 | Limb against the free end (z over 10), dry fire + twist: highest node | 164 -> 185 MPa; finer mesh not solved -> 182 | 100 across the fibres (70-140, assumed, LIMB-ROOT) | new u 1.8 (1.3-2.6): over | new end two densities, 2 % | `pocket.json` |
 | Limb against the mouth, same case: highest node | 421 -> 234 MPa; finer mesh not solved -> 167 | 100 | over in both | not converged (tight R1.5 edge) | `pocket.json` |
 | Mean over the worst 1 mm2 of the limb's side, coarse: free end / mouth | 75 / 216 -> 114 / 153 MPa | 100 | over in both | one density | cached fields |
@@ -64,6 +64,6 @@ Pocket 5.10 x 30.10, z -15.00 to 15.10, new end a full round R2.55 (4 mm cutter)
 - 2026-12-27 Decided: end wall 2.0; alternative 3.0 (about 13 g); why: u 0.38 leaves no reason for more weight at the tip. A thinner wall was not solved and would save about 0.3 g per 0.5 mm.
 - 2026-12-27 Decided: drawn again on his current clamp instead of the solid made ahead; why: that one lacked the mouth's round on the axle side and the outer chamfer.
 - 2026-12-27 Decided: the 100 MPa front cushion is left out of the post's push; why: the root model doesn't converge there.
-- 2026-12-28 Decided: the yes stands with the limb over its assumed strength; alternative a no; why: today's clamp presses it harder in the same model, so the change does not cost the limb anything.
+- 2026-12-28 Decided: the yes stands with the limb over its assumed strength; alternative a no; why: today's clamp presses it harder in the same model, so the change makes the limb's worst spot lighter, though the new end itself presses a little more than the plastic did.
 - 2026-12-28 Decided: the pocket keeps its R1.5 mouth; alternative an R20 lead-in over the last 5 mm, solved; why: mouth 234 -> 192 MPa but the free end 185 -> 364 (`pocket.json`, lead:dry).
 - 2026-12-28 Decided: the limb's strength across its fibres is LIMB-ROOT's 100 MPa (70-140), not the 120-150 this handoff first assumed; why: the project's own table.
