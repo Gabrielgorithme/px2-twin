@@ -40,5 +40,26 @@
   ],
   "u": 1.29,
   "warnings": []
+ },
+ "two:snap:2.8": {
+  "key": "45e300e9c6f38377",
+  "label": "simulated, one density",
+  "nodes": 50647,
+  "opens_mm": 0.1079,
+  "opens_at": [
+   14.6,
+   18.5
+  ],
+  "opens_at_front_place_mm": 0.0313,
+  "opens_at_crank_mm": 0.0002,
+  "crank_moves_sideways_mm": 0.0,
+  "stress_away_from_pins_MPa": 590.9,
+  "at": [
+   -38.8,
+   8.0,
+   11.0
+  ],
+  "u": 1.28,
+  "warnings": []
  }
 }

@@ -5,7 +5,7 @@ Status: ready.
 - **Told first: today's front limb holder is over yield, with both cushions.** 2.5 mm of 6061 at its middle: 299 MPa with a medium cushion (u 1.08 of 276), 440 with the hardest (u 1.59; 424 on the coarser mesh, 3.6 % apart), more at the screw hole's edge (450 / 599). With one cushion alone, hardest: 380 (u 1.38). With the hardest it is there at rest already. Cushion stiffness was never measured: it decides how far over.
 - **Front holder, one screw: no.** Two screws stay. One M4 in the middle passes less well (hole edge u 1.04, clamping falls to 1.25 kN), and if it breaks the cushions can throw the holder (about 12 g, at most 1.1 J); nothing holds it a second time.
 - **Fix, both screws kept:** middle 4.5 instead of 2.5 (6 mm plate, same one-sided milling), arms 2.7, 7075, cushion 2.3 taller. Hardest cushion: **u 0.82 (0.84 coarser)**, medium u 0.48. Script ready.
-- **Bolt hold bracket: yes**, two in line; its ear corner is over yield in the worst dry fire either way (u 1.16, today 1.23). **Body front: yes**, a 3 x 24 pin and one M3. **Lever's middle arm: @ARMV@**
+- **Bolt hold bracket: yes**, two in line; its ear corner is over yield in the worst dry fire either way (u 1.16, today 1.23). **Body front: yes**, a 3 x 24 pin and one M3. **Lever's middle arm: yes**, the rear screw alone, with LEVER-RING's shape; side push u 0.37. When the lever snaps back (upper bound) the neck by the rear pin is over yield with one screw or two alike: 592 / 591 MPa, u 1.29 / 1.28.
 - **For BOW-EDITS-CAD's riser:** both front M4 holes 6.0 deep, thread full to 5.5 at least; M4 x 10 **12.9**, 2.4 N·m, threadlocker; the riser's two long edges under the holder broken 0.6.
 - Four edit scripts in `docs/cad/FEWER-SCREWS/`, never run (this task has no SolidWorks). No CAD changed.
 - Auditor first: the contact model `front.py` (cushion pressed by the limb, not a force), and that 1.10 mm covers full draw, shot and dry fire.
@@ -34,7 +34,9 @@ FE in CalculiX, contact and friction 0.15, tightening 2.7 to 3.1 kN reached; ela
 | Same, pull on the screws | 456, 676, 426 / 410, 720 N | thread about 5600 N | 0.13 | simulated | same |
 | Front pin, 1720 N dry fire all on it: shear / pressure in lock / tear-out | 162 / 82 / 41 MPa | 800 / 276 / 159 | 0.20 / 0.30 / 0.26 | hand, load upper bound | `hand.json` |
 | Clamping left by the one M3 at 1 N·m | 1.7 kN | - | - | hand | `hand.json` |
-@ARMROWS@
+| Middle arm, one screw, 120 N sideways on the grip while cocking: stress / halves open at the crank | 168 MPa / 0.29 mm (screw not tightened; the lever's arms stop it at about 0.2) | 460 | 0.37 | simulated, one density | `midarm_results.json`, `one:side:2.8` |
+| Middle arm, lever snaps back 2708 N (upper bound), one / two screws: neck by the rear pin | 592 / 591 MPa | 460 | 1.29 / 1.28 | simulated, one density, elastic | same, `one:snap:2.8`, `two:snap:2.8` |
+| Same: halves open in mid-span, one / two screws | 0.26 / 0.11 mm | nearest part 1.05 mm (LEVER-RING) | - | simulated, same | same |
 | Front tie screw beside its hole, 25 December export | 2.15 mm | 0 | - | from the export; live read left to the script | `midarm_edit.py` prints it |
 
 **Holder in the shot and dry fire.** The limb presses the cushion by a set distance, so the push hardly changes: 0.87 mm at rest, 1.10 at the worst solved instant of full draw, shot and dry fire. 5 of 67 dry-fire instants didn't solve; their bound is 1.37 mm (medium), about a quarter more push: today's holder is then further over, the new one at about yield at the hole edge with the hardest cushion, u 0.6 with the medium.
@@ -62,7 +64,8 @@ Lists: M4 x 8 −4, M4 x 10 12.9 +4, M3 x 8 countersunk −1, M3 x 25 −1, M3 n
 - 2026-12-28 Decided: the limb presses a modelled cushion; alternatives a fixed force (as FE-RISER); why the holder bends away 0.4 to 0.9 mm at its ends, and a stiffer one takes more push (633 N today, 869 at 1 mm more everywhere).
 - 2026-12-28 Decided: two screws, middle 4.5, arms 2.7; alternatives +1 mm everywhere (hole edge u 1.32: stiffer arms take more push), arms 3.0 (u 0.88), one screw (u 1.04 and no second hold); why the only one under 0.85, still milled from one side. Geometry fix without asking (Gabriel 12-21); he is shown old against new.
 - 2026-12-28 Decided: two densities for the governing case, one for the rest (lock, "Precision"); the second is 1.35 times coarser, as Winder's queue never reached the finer one.
+- 2026-12-28 Decided: the front tie screw goes; alternatives keep it; why it doesn't change the neck's stress, only 0.15 mm of opening for an instant.
 - 2026-12-28 Decided: bracket's two screws in line; alternatives keep three; why slightly less stress, and no screw tip at the inner plates.
 
 ## Next steps
-None for this task. Not solved: the bracket's ear corner (over yield in the worst dry fire, today as well), a measured cushion stiffness.
+None for this task. Not solved, both there today and not made by fewer screws: the bracket's ear corner (dry fire) and the middle arm's neck beside the rear pin (snap back) are over yield under their upper-bound loads. The cushion's stiffness needs a measurement.
