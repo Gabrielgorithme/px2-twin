@@ -116,7 +116,7 @@ def new_parts():
             tool = [cyl(T.SCREW, 1.55 if k == "R" else 1.25, -1, 8)] + ([cyl(T.SCREW, 3.1, 3.45, 8)] if k == "R" else [])
             for i, path in enumerate(G.pocket(**T.ARM)):
                 path = [tuple(np.add(q, [*off, *off][:len(q)])) for q in path]
-                p, fill = G.rounded(o, path, T.FLOOR) if i else (G.prism(o, path), [])
+                p, fill = G.rounded(o, path, T.FLOOR, T.UPTO) if i else (G.prism(o, path), [])
                 if k == "R":                                         # its floor looks the other way
                     o.mirror(p + fill, 0, 0, 1, 0)
                     o.translate(p + fill, 0, 0, z0 + 5.5)

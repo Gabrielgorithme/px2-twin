@@ -25,7 +25,7 @@ NEED = {"toe": 2.5, "front": 1.9, "nose": 1.25}
 ZONE = {"toe": shapely.box(-219, -46, -200, -36), "front": shapely.box(-222, -36, -200, -10.5), "nose": shapely.box(-205, -10.5, -185, 12)}
 ARM = ("PlateMidarm",)
 TRIGGER = ("TriggerLeft", "TriggerRight", "TriggerReleaseBlock")
-LAYERS = [s * y for y in (0.6, 1.6, 2.6, 3.6, 4.6) for s in (1, -1)]
+LAYERS = [s * y for y in (0.6, 1.6, 2.6, 3.6, 4.6, 5.2) for s in (1, -1)]
 BACK = (0.0, 0.1, 0.2, 0.45, 1.0, 2.0, 3.0, 4.0, 5.0)                # mm before the rear stop
 
 

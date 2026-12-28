@@ -53,7 +53,7 @@ def pocket(Rb=21.5, phi=130., D9=12.1, r5=5.5, Rs=14.12, c21=(-31.864, 23.061), 
     return [[S, (*A, *c21), B, (-6., 27.), (-6., 3.), (S[0], 3.)], [(x9, 1.), (x9, cy), (*Q, cx, cy), P, (*T, *c14), (*E, *c14), (E[0], 1.)]]
 
 
-def rounded(o, path, r):
+def rounded(o, path, r, upto=60.):
     """The scallop's prism with its bottom edge rounded along the wall (every edge of the path but the three open ones), and a filler 0 to r high: filler
     fused to the arm, then this cut, leaves a round of radius r between the wall and the pocket's floor."""
     from itertools import pairwise
@@ -77,7 +77,9 @@ def rounded(o, path, r):
     edge = [min(own, key=lambda p, q=at(w): np.hypot(*(p - q))) for w in WEB]
     assert max(np.hypot(*(p - at(w))) for p, w in zip(edge, WEB)) < 1e-4, edge
     d = edge[0] - edge[1]
-    out = [tuple(q) for q in (edge[0] + 4 * d, *edge, at((60., 1.92)), at((60., 40.)), at((-20., 40.)))]
+    # the round ends at solve x = upto
+    end = [edge[-1], at((60., 1.92))] if upto == 60. else [at((upto, 4.))]
+    out = [tuple(q) for q in (edge[0] + 4 * d, *edge[:-1], *end, at((upto, 40.)), at((-20., 40.)))]
     web = prism(o, out)
     box = (3, o.addBox(-200, -200, r, 500, 500, 20))
     fill, _ = o.cut(fill, [box])

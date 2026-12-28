@@ -18,7 +18,8 @@ import shapes as S  # noqa: E402
 
 # the new sizes, in his own sketches
 ARM = dict(Rb=19.9, phi=121., D9=11.1)                              # TriggerPocketSketch: D1 (was 21.5), D9 (12.1), the scallop's new tangent line; D2 5.5, D3 14.1, D10 1.5 stay
-FLOOR = 0.5                                                         # new round between the scallop's wall and the pocket's floor, mm
+FLOOR = 1.0                                                         # new round between the scallop's wall and the pocket's floor, mm
+UPTO = 24.                                                          # that round ends here (mm from the eye toward the crank): the trigger's front edge needs the room beyond
 SCREW = (-17.5, 17.85)                                              # RearScrew_X, _Y (was -16.5, 17.5)
 TOE = -0.35                                                         # TriggerLeft Sketch1: x of the R2 tip's centre (was 1.8), part mm
 
