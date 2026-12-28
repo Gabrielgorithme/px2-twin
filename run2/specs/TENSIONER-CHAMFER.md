@@ -13,6 +13,8 @@ DRYFIRE-PARTS-CAD (12-25) took his `Chamfer1`, `Fillet_RearCornerEdge` and `Fill
 - Same outside sizes as approved: 14.0 mm tall (15 mm stock), knob seat, 2.5 mm to the safety button. No sharp inside corner; his cutters and chamfer mill; no added set-up, or say why it is worth one.
 - Do the shape in Python/STEP first, two or three variants of the edge, and solve on Winder before any CAD.
 
+- **Gabriel 12-28, his words:** "Keep as much of the chamfer as possible especially out wide where it stretches out from the body because it's most visible, where it can't be kept find a way to keep it pretty". So the outer ends of both arms carry the full, wide chamfer, top face first. Only near the root, where the stress is, may it get narrower or give way, and there the end is designed: a long smooth fade, or the edge flowing into a round. Never a stop, a step or a bare square edge.
+
 ## Strength
 Dry fire 5050 N at the knob's place in his CAD, cable's real pull (9 N up) and at the slot's front end; 5350 N once; shot for fatigue. Every spot u 0.85 or less: the pocket corner is at 0.82 and the slot edge 0.79 today, so chamfers there cost margin. If a spot goes over, buy it back with geometry (rounder pocket corner, chamfer narrower only at that spot with a smooth change, a little metal inside the 15 mm stock), not by dropping the chamfer. Two mesh densities on the governing spots, `drawn_sub.py`'s way.
 
