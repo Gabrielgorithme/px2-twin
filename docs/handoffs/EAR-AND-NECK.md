@@ -2,7 +2,7 @@
 
 ## Result (session 1, 2026-12-28)
 Status: ready.
-- **Bracket ear** (small sheet bracket that holds the bolt arm): bend it up along its whole side (18.15 + 5 mm) instead of the front 5.65 mm. No slot, no sharp corner beside the bend; the low part 9 high, an R3 step up to the tall part, inside radius 2.5 = the true bend radius. Same 2.5 sheet, 5052-H32. Worst dry fire, 280 N at the ear's middle: **u 0.62 / 0.59 at two densities** (120 / 114 MPa, 5 % apart, front screw head as a real body), was 1.16 off the corner and 2.9 in it.
+- **Bracket ear** (small sheet bracket that holds the bolt arm): bend it up along its whole side (18.15 + 5 mm) instead of the front 5.65 mm. No slot, no sharp corner beside the bend; the low part 9 high, an R3 step up to the tall part, inside radius 2.5 = the true bend radius. Same 2.5 sheet, 5052-H32. Worst dry fire, 280 N at the ear's middle: **u 0.62, 0.59, 0.53 at three densities** (120, 114, 102 MPa, falling as the mesh gets finer; front screw head as a real body), was 1.16 off the corner and 2.9 in it.
 - **Lever's middle arm, neck by the rear pin:** 0.5 mm more on its back (R25 → 25.5), R40 → R60 on to the elbow, both halves. Lever snapping back with the crossbow in hand (1670 N): **u 0.75 / 0.79 at two densities**, was 0.92 / 0.97.
 - **What is left: 2708 N is not under yield.** That is the crossbow clamped so it can't jump. 560 / 590 MPa in a point, about 500 beside it (u 1.09), against 460. It needs about 3 mm more metal (hand estimate); the folded arm has 1.2 mm of room there, 0.70 after this change.
 - **FEWER-SCREWS' neck figure (592 MPa, u 1.29) was too low:** eye clamped, coarse mesh. On its pin, today's neck reads 687 MPa, u 1.49, at the same 2708 N.
@@ -14,9 +14,9 @@ Status: ready.
 CalculiX, elastic. Yield: 5052-H32 193, 7075-T6 460 MPa. Loads: 280 N (string's push on the bolt arm), 1670 N (LEVER-LAND), 2708 N (TOY-STOP, upper bound).
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
-| Bracket new, front head pushes as a body: bend / plate / ear | 120, 114 / 82, 80 / 59, 61 MPa | 193; 0.85 | **0.62, 0.59** / 0.42 / 0.32 | simulated, two densities | `docs/fe/fewer_screws/ear_results.json`, `-5:0:mid-head:1.1`, `:0.8` |
+| Bracket new, front head pushes as a body: bend / plate / ear | 120, 114, 102 / 82, 80, 95 / 59, 61, 62 MPa | 193; 0.85 | **0.62, 0.59, 0.53** / 0.42, 0.41, 0.49 / 0.32 | simulated, three densities, 5 to 20 % apart; the peak sits where the 0.5 mm zone round the rear head starts | `docs/fe/fewer_screws/ear_results.json`, `-5:0:mid-head:1.1`, `:0.8`, `:0.65` |
 | Same, both heads held rigid as in FEWER-SCREWS: plate and bend | 127, 113 MPa | 193 | 0.66, 0.59 | simulated, two densities (12 % apart) | same, `-5:0:mid:0.8`, `:0.55` |
-| Metal 0.1 to 0.5 mm from a rigidly held head: today's two in line / new | 331 / 240 MPa | - | not a margin: the hold's edge | simulated | `bracket_results.json` solve; `-5:0:mid:0.55` |
+| Metal 0.1 to 0.5 mm from a rigidly held head: today's two in line / new | 331 / 240 MPa (u 1.24) | - | not a margin: the hold's edge | simulated | `bracket_results.json` solve; `-5:0:mid:0.55` |
 | Ear with a 3 mm slot, bent from x 5.6 / 7 / 10.25 | 265 / 300 / 359 MPa | 193 | 1.37 to 1.86: no | simulated, one density | `5.6:2.5:mid-free:0.7`; the other two early runs, not kept |
 | Whole 280 N at the arm's real place, 6.25 beside the ear: bend / spring hole's rim | 182 / 466 MPa | 193 | 0.94 / 2.42, not reachable (below) | simulated, one density | `-5:0:arm:0.8` |
 | Bracket volume | 1344.22 → 1460.34 mm³ | - | +0.3 g | model | `ear.py` |

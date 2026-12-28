@@ -718,5 +718,50 @@
    432,
    152
   ]
+ },
+ "-5:0:mid-head:0.65": {
+  "key": "2766b7ba040e6031",
+  "label": "simulated",
+  "nodes": 57694,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 94.9,
+   "u": 0.49,
+   "at": [
+    3.03,
+    -2.3,
+    2.5
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 102.1,
+   "u": 0.53,
+   "at": [
+    1.4,
+    -3.56,
+    2.74
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 209.5,
+   "u": 1.09,
+   "at": [
+    1.6,
+    -2.94,
+    2.53
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 62.0,
+   "u": 0.32,
+   "at": [
+    -0.5,
+    -5.0,
+    5.0
+   ]
+  },
+  "screw_pull_N": [
+   434,
+   154
+  ]
  }
 }
