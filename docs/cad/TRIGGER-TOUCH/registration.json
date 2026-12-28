@@ -1,0 +1,10 @@
+{
+ "label": "largest distance, mm, of today's CAD triangle corners (28 Dec, inner face) from the STEP outlines used, near the trigger; screw, pin and safety holes left out",
+ "source": "copy_tess.npz",
+ "max": {
+  "PlateMidarmV2-2": 0.01,
+  "PlateMidarmV2_M-1": 0.011,
+  "TriggerLeft-1": 0.027,
+  "TriggerRight-1": 0.004
+ }
+}
