@@ -60,7 +60,7 @@ Ridges, groove and the riser's clamping stay as they are: RISER-FLAT found them 
 | Long links | `Root_R` of the notches | 2.0 | **2.2** |
 | Short link | set-screw holes | at both crowns | **both parallel, 30 degrees off the link's line**, leaving away from the seat |
 | Short link | flat that stops the fold | to size | **0.2 of stock**, fitted at assembly until the key has 1 mm of travel left |
-| Both | set-screw holes at the pin's bore | M3 to the bore | **no thread in the last 1.0 mm before the bore** (2.5 drill hole stays plain there), and a set screw with a 2 mm dog point that reaches through. Tapping: a pin in the bore, tap until it touches; its lead leaves about that length unfinished. A plain 3.2 start can't be made: the bore's wall is only reached through the thread. *Its solve is still queued* |
+| Both | set-screw holes at the pin's bore | M3 to the bore | **no thread in the last 1.0 mm before the bore** (2.5 drill hole stays plain there), and a set screw with a 2 mm dog point that reaches through. Tapping: a pin in the bore, tap until it touches; its lead leaves about that length unfinished. A plain 3.2 start can't be made: the bore's wall is only reached through the thread. *Not solved yet* |
 | Both | bores | 8 | **8H7** |
 | Lever | `Neck_R` | 2.0 | **2.2** |
 
