@@ -68,7 +68,7 @@ Push per limb: 1015 N shot, 1250 N dry fire (medium cushion, 50 MPa); 1308 and 1
 | Slip, flat foot with today's three M3 | | 1.29 / 1.71 | over 1 | hand calculation | `slip.json` |
 
 - Pins in their first place (n 1.2, 3.8 deep), now meshed at the peak: 220 MPa (0b5d19c2, 0.33 mm elements). Holes 4.8 deep: 212 MPa (dcef59f2), no better and too thin at the flank.
-- 3 mm pins behind the post (the work ahead's pick) fail at the hole: 566 MPa on the coarse mesh, because a thin pin bends. 4 mm: 307. 5 mm: 231. Back 2 mm thicker instead of 3: foot 260 MPa, u 0.94.
+- 3 mm pins behind the post (the work ahead's pick) fail at the hole: 566 MPa on the coarse mesh, because a thin pin bends. 4 mm: 307. 5 mm: 231 (all three coarse at the peak, for comparison only). Back 2 mm thicker instead of 3: foot 260 MPa, u 0.94.
 - Mass: +5.7 g per post (computed); about +22 g on the bow with pins in and screws out (screws and nuts estimated).
 - Riser front seat: same answer with RISER-FLAT's seat or today's; the pin holes stay 5.15 mm from the pocket's flat.
 
