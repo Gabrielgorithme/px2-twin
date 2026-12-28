@@ -1,12 +1,13 @@
 # TRIGGER-TOUCH: today's lever arms press the trigger at the rear stop; new arm pocket and trigger tip leave 0.54 mm in the worst case
 
 ## Result (session 1, 2026-12-28)
-Status: continue: only the finer stress solve is open.
-- **Today's CAD: could it fire while cocking? Yes, in the worst build pulled hard; no in a nominal or usual build.** As drawn, the arms touch the trigger's lower tip at the stop (gap 0.00 mm). A usual build pulled at 120 N turns the trigger to +0.53 deg, short of the 2.62 deg release (1.60 of its 3.69 deg travel). The worst build turns it to 1.75 deg at 120 N and **3.35 deg at 150 N, past the release**. Simulated on CAD shapes; tolerance bands assumed.
+Status: ready.
+- **With the new shapes, the worst build at the rear stop keeps 0.63 mm between arm and trigger at 120 N and 0.54 mm at 150 N.** The arms never touch the trigger, so it stays at rest (-1.10 deg) and no build comes near the 1.57 deg release. The gap closes only above 250 N.
+- **Today's CAD: could it fire while cocking? Yes, in the worst build pulled hard; no in a nominal or usual build.** As drawn, the arms touch the trigger's lower tip at the stop (gap 0.00 mm). A usual build pulled at 120 N turns the trigger to +0.53 deg (release: 2.62). The worst build turns it to 1.75 deg at 120 N and **3.35 deg at 150 N, past the release**. Simulated on CAD shapes; tolerance bands assumed.
 - **Cause:** SEAR-BUSH (12-16) turned the trigger's rest 0.80 deg forward. Gap 0.538 mm on the mesh sets of 12-07 to 12-14, 0.00 from 12-17 on. The arm did not change.
 - **Worst overtravel:** 0.25 mm past the stop, plus 0.10 mm of length play, plus the arm's bend (0.30 mm per kN; 0.19 mm at 120 N of hand force).
-- **New shapes** (arm pocket, trigger tip): 2.51 / 1.96 / 1.29 mm at the three close places as drawn, and **0.54 mm or more in the worst case at 150 N** (0.63 at the 120 N limit).
-- **Arm stress is about today's** (512 against 501 MPa per kN; one density; the finer solve was still running at hand-over). At the 120 N hand limit: static u 0.69. Fatigue, if all 25 000 cycles are pulled at 120 N: **u 0.94, over the 0.85 target but under 1; today's arm has 0.92**. At the real latch force (62 N at the hand): fatigue u 0.49. The 1.0 round could not bring the first one to 0.85: the peak sits where the outer web's edge meets the scallop, and today's arm has it too.
+- **New shapes** (arm pocket, trigger tip): 2.51 / 1.96 / 1.29 mm at the three close places as drawn.
+- **Arm stress is about today's** (523 against 501 MPa per kN; two densities, 512 and 523, 2 % apart). Static at the 120 N hand limit: **u 0.71**. Fatigue at the force each shot needs (62 N at the hand): **u 0.50**. Remark: 120 N on all 25 000 cycles would be u 0.96 (today's arm 0.92); the peak sits where the outer web's edge meets the scallop, on both.
 - **Guard:** `tests/test_trigger_touch.py`. The next mesh set must have the new gaps; only the two sets already drawn may fall short.
 - **What stops it today:** only the trigger's free travel in a normal build. Safe blocks it, but only if it was set before the last pull.
 - **No SolidWorks here:** BOW-EDITS-CAD draws it from the sizes below. Auditor: check first `touch.py` (bands `EX`, `DL`, `OUT`) and the caveat on the STEPs.
@@ -45,7 +46,7 @@ Overtravel past the stop, worst (assumed): slot end 0.05, pad length 0.05, pad s
 | Today, h 0.8 | 501 | ab4c0e8fd445f4de |
 | New outline, sharp foot, h 0.8 / 0.55 | 683 / 643 (sharp corner, does not converge) | 540f2aef4f89c9f5 / 68c47ee45b8f1359 |
 | New, R0.5 round, h 0.8 | 545 | f23072b69ad1593e |
-| **New, R1.0 round**, h 0.8 / 0.55 | **512 / running** | be4ac182ad4b85a2 / 05aae2e75987a0de |
+| **New, R1.0 round**, h 0.8 / 0.55 | **512 / 523** | be4ac182ad4b85a2 / 05aae2e75987a0de |
 
 One arm carries hand force x 214.2 / 20.66 / 2: 120 N gives 0.622 kN, 62 N gives 0.32 kN. Allowables 460 MPa (yield) and 338 MPa (0 to max, 25 000 cycles), lock row 24. The solves carry the round along the whole scallop; the part's round stops 9 mm from the peak (one mesh was not repeated for that). They leave out LEVER-RING's crank-hole round, 110 mm away.
 
@@ -70,9 +71,9 @@ After the CAD edit, `python -m tools.trigger_room --npz <tess.npz>` must print `
 - 2026-12-28 Decided: scallop opened with a tangent line, not a larger radius; why: R14.9 thinned the neck and raised its stress (616 to 746 MPa per kN, not converged).
 - 2026-12-28 Decided: R1.0 round at the foot of the scallop wall; alternatives none (sharp, does not converge) and R0.5 (545 against 512 MPa per kN). It costs the trigger no needed room: with 0.2 mm of side play the front keeps 1.95 mm and the nose 1.86 at that height.
 - 2026-12-28 Decided: worst case taken at 150 N, 25 % over the lock's 120 N hand limit; why: he pulls hard at the stop.
+- 2026-12-28 Decided: fatigue judged at 62 N of hand force, what each shot needs; 120 N is the one-off limit, judged static (coordinator).
 - 2026-12-28 Decided: the guard lets the two mesh sets drawn before the change fall short and checks that they do; why: the CAD edit is another task. Any new set must pass.
 - 2026-12-28 Decided: supersedes CAD-GAB2C's "clears the trigger group by >= 0.525 mm" (true on 12-05, false since 12-16).
 
 ## Next steps
-1. Read `scratch/tt/w0.55.log`, or run `arm_fe.py new 0.55` (cache 05aae2e75987a0de, never relaunch by hand), add its row to `arm_fe.json` as `new:0.55`, and put the peak in the Result block and the table. Within 5 % of 512 MPa per kN: status ready.
-2. Nothing else is open.
+None here. BOW-EDITS-CAD draws the sizes above, then runs `tools.trigger_room` on the new CAD.
