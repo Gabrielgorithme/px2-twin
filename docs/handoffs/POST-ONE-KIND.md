@@ -7,6 +7,7 @@ Status: ready. **Yes: both pin holes alike, at s ±7.50, 5.02 to 5.035, drawn 5.
 - **What limits the size is the hidden mark at the pin's end.** Gabriel accepted "under 0.1 mm deep". Depth on the coarse / fine mesh: 5.03 0.081 / 0.075 (what he accepted), 5.04 0.107 / 0.083, 5.05 0.141 / 0.096. So 5.05 to 5.07 is out for a loaded hole.
   5.035 is between the solved sizes: about 0.09 / 0.08 (straight line, not solved). Its strain at the worst dry fire is about half again the accepted one.
 - **Fit (hand calculation):** at 5.035 the hole spacing of post and riser may differ by 0.023, the same as the left-and-right pair allowed; at 5.03 by 0.018; at 5.02 by only 0.008. So: mill 5.03, try the post, open both holes to 5.035 if it doesn't go on.
+- The mark does not grow: a second dry fire at 5.04 adds about 0.001 % and no depth (simulated, one density).
 - **Not measured:** how well his mill repeats a 15 mm spacing. One set-up per part and both hole rows along the same machine axis cancel most of it; I assume 0.01 to 0.015.
 - With the spacing 0.02 off in 5.035 holes, the dry fire reads 225 MPa, u 0.81 (one coarse density; about 0.84 if corrected to the fine meshes).
 - Nothing is in the CAD. Check first: `docs/retainer_flat/one_kind_cases.py`, and the `hole 5.04` / `hole 5.05` rows of `edge_results.json`.
@@ -56,7 +57,7 @@ Simulated: elastic unless noted, no friction, M5 at 5 kN, cushion's stiffness as
 | Mark, 1540 N: depth, mm | 0.081 / 0.075 | 0.107 / 0.083 | 0.141 / 0.096 | - | same | same |
 | Mark, 1540 N: largest permanent strain, % | 0.088 / 0.105 | 0.100 / 0.202 | 0.138 / 0.422 | - | same; **not converged** | same |
 | Mark, 1308 N: strain, % | 0.019 / 0.020 | 0.046 / 0.071 | 0.058 / 0.176 | - | same | same |
-| Mark at 5.04, dry fire three times | - | CYCLE | - | - | coarse | same |
+| Mark, second dry fire at 1540 N adds, % | under 0.001 | about 0.001, no deeper | - | - | one density, coarse | same |
 
 | Spacing 0.02 off (thickest pin) | Von Mises / tension, 1540 N | u on yield | Key |
 |---|---|---|---|
