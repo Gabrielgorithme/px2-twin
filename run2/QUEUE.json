@@ -3718,10 +3718,12 @@
    "priority": 10,
    "deps": [
     "BOW-EDITS-CAD",
+    "TENSIONER-CHAMFER-CAD",
     "CAD-RESYNC-HANDLE"
    ],
    "dep_reason": {
     "BOW-EDITS-CAD": "the parts it reads in",
+    "TENSIONER-CHAMFER-CAD": "the changed tensioner",
     "CAD-RESYNC-HANDLE": "the same data files and scripts"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
@@ -3825,6 +3827,54 @@
     "Two or three flush options that hold a dry fire, one table and one picture for Gabriel's choice."
    ],
    "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "TENSIONER-CHAMFER",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 38,
+   "deps": [
+    "CAD-RESYNC-MOUNT"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-MOUNT": "the mount as the twin has it"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "His chamfers back on the tensioner: shape and strength",
+   "spec": "run2/specs/TENSIONER-CHAMFER.md",
+   "acceptance": [
+    "Chamfers round both faces of both arms as in his design, every spot u 0.85 or less in a dry fire; a list of his other edges that went away."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "TENSIONER-CHAMFER-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 38,
+   "deps": [
+    "TENSIONER-CHAMFER",
+    "SMALL-EDITS-CAD"
+   ],
+   "dep_reason": {
+    "TENSIONER-CHAMFER": "the shape that passed",
+    "SMALL-EDITS-CAD": "the same assemblies"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "SW The tensioner's chamfers go into the CAD",
+   "spec": "run2/specs/TENSIONER-CHAMFER-CAD.md",
+   "acceptance": [
+    "Saved with 0 errors, 0.02 mm or less from the solved shape, pictures old against new."
+   ],
+   "est_h": 2,
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
