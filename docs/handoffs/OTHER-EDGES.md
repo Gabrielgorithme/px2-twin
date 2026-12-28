@@ -1,14 +1,15 @@
 # OTHER-EDGES: four of his soft edges come back with no added cutting, five stay as today
 
-## Result (session 2, 2026-12-28)
-Status: continue: one thing left, the solve of the plates with their final small rounds (queued on Winder).
+## Result (session 3, 2026-12-28)
+Status: ready. Nothing left to solve.
 **Back, 0 operations added:** the carriage plates' front corner (both plates), the front spacer's round notch, the trigger's smooth front corner, and the trigger's back edge as a 0.5 bevel.
 **Stay as today:** the trigger's finger groove, the mid arms' hollow, the rear holder's large round, the right plate's old countersink, the bolt guide's bevels.
-Plates, cocking to the rear stop, fatigue, simulated: right plate today u 0.846, target 0.85, so there is almost no room. A single R5 round was solved and refused (u about 0.855). The two R3.0 rounds take a fifth of that metal; **expected u about 0.848 (estimate, not solved)**. Left plate u 0.687 today, 0.678 with the R5 round (first pass).
+Plates with the two R3.0 rounds, cocking to the rear stop, fatigue, simulated: right plate u 0.845 (today 0.846, target 0.85); at the same points it carries 0.1 % more than today, so call it unchanged. Two meshes agree within 0.8 %. Left plate u 0.682 (today 0.687). One R5 round was solved first and refused (u about 0.855).
+The right plate's margin to 0.85 is thin, as it is today; this edit neither uses nor adds any.
 Clearance, plate to front spacer while stowing: 0.512 mm today, 0.395 after, limit 0.3 (simulated, nominal); the same with today's plates, so the parts can change one by one.
 Trigger: groove, pull, sear, safety and stop outlines are not touched. Both new spots carry u 0.022 or less.
 Nothing was changed in SolidWorks. Five STEPs `docs/cad/OTHER-EDGES/*_soft.step`, sizes below, picture `docs/cad/OTHER-EDGES/old_new.png`.
-Auditor, check first: the operation count of the trigger's bevel (it rests on the 0.5 chamfer pass the part already has), and the plate rows in `plate_fe.json`.
+Auditor, check first: the operation count of the trigger's bevel (it rests on the 0.5 chamfer pass the part already has), and the plate rows in `plate_same_points_r3.json`.
 
 ## Edge by edge (counted from the CAD features; no CAM program exists for these parts)
 | Edge | Operations today | With the edge | Verdict, why |
@@ -34,28 +35,27 @@ Auditor, check first: the operation count of the trigger's bevel (it rests on th
 |---|---|---|---|
 | Right plate, slot corner, today | 285.8 MPa, u 0.846 | 338 MPa; target u 0.85 | `plate_pass1.json` |
 | Same, R5 round (refused) | 288.2 MPa, u 0.853; +1.0 % at the same points on both meshes | same | `plate_pass1.json`, `plate_same_points_r5.json` |
-| Same, two R3.0 rounds (final shape) | **not solved yet**; estimate u 0.848 | same | Next steps |
-| Left plate, slot corner, today / R5 round | 232.1 / 229.2 MPa peak, u 0.687 / 0.678; +1 to 2 % at the same points | same | same |
-| Front rim of the right plate, today / R5 round | 95 / 96 MPa, u 0.28 (one density) | same | read from the solves |
+| Same, two R3.0 rounds (**final shape**) | 285.7 MPa, u 0.845; coarse mesh 283.3, u 0.838; +0.1 % at the same points on both | same | `plate_same_points_r3.json` |
+| Right plate, screw recess (second spot), today / final | 282.5 / 283.7 MPa, u 0.836 / 0.839; coarse 285.7 / 281.9 | same | same |
+| Left plate, slot corner, today / final | 232.1 / 230.6 MPa, u 0.687 / 0.682; +0.3 % or less at the same points (one density; today's shape converged to 0.4 %) | same | same |
+| The rounded corner itself, today / final | right 92.9 / 93.4, left 82.5 / 83.6 MPa, u 0.28 or less (right on two meshes, left on one) | same | same |
 | Plate to spacer while stowing | 0.512 mm today, 0.395 after | 0.3 mm | `docs/cad/OTHER-EDGES/room.json` |
 | Spacer's added metal to the next moving part | 3.5 mm or more, checked with a larger R6 notch (it touches the four body plates it is clamped between, as today) | - | same |
 | Trigger's added corner to everything else through the pull | 9.8 mm | - | same |
-| Trigger's added corner to the mid arm at the rear stop | 1.09 mm with today's arm; 2.06 mm with TRIGGER-TOUCH's new arm (branch, not merged) | 1.95 mm there | same; `edges.py` |
+| Trigger's added corner to the mid arm at the rear stop | 1.09 mm with today's arm; 2.06 mm with TRIGGER-TOUCH's new arm (merged 12-28, not in CAD here) | no limit of its own: today's arm already touches the trigger's tip (0.00, TRIGGER-TOUCH); with the new arm the front edge's nearest place is 1.96 | same; `edges.py` |
 | Fingertip R9 in the groove (assumed) to the added corner | 3.3 mm; 2.5 mm to the trigger metal of today | - | same |
 | Trigger stress at the bevels / the corner, latched at 600 N | 6.5 / 10.2 MPa, u 0.014 / 0.022 (read from TRIGGER-FIELD, today's shape) | worst in the part 227 MPa | `trig_stress.json` |
 
 ## Decisions
-- 12-28 Decided: the plate's two points get R3.0 each, not one arc R5.0. R5.0 was solved first and raised the right plate's slot corner by 1.0 % at the same points on both meshes, u 0.846 → about 0.855, over 0.85 (`plate_same_points_r5.json`, `plate_pass1.json`). R3.0 takes off a fifth of that metal.
+- 12-28 Decided: the plate's two points get R3.0 each, not one arc R5.0. R5.0 was solved first and raised the right plate's slot corner by 1.0 % at the same points on both meshes, u 0.846 → about 0.855, over 0.85 (`plate_same_points_r5.json`, `plate_pass1.json`). R3.0 takes off a fifth of that metal and leaves the stress as today (+0.1 %, `plate_same_points_r3.json`).
 - 12-28 Decided: spacer notch R2.5; R3.0 leaves 0.35 mm and R4.0 0.255 mm. R2.5 keeps 0.1 mm over the 0.3 limit for cutting error.
 - 12-28 Decided: trigger corner R3.0, not R4.0; R4.0 leaves 1.89 mm to TRIGGER-TOUCH's new arm, under its 1.95.
 - 12-28 Decided: the shoulder comes back as the 0.5 bevel the part already has, not as his wide facet, which needs its own pass.
 - 12-28 Decided: no new trigger solve; both spots are at u 0.022 or less, far from the loaded sear and pivot.
 - 12-28 Decided: the plates are solved, because the chin's edge carries 51-94 MPa today.
+- 12-28 Decided: no field registered in `manifest.d`: the twin shows the plates as they are in CAD, and these shapes are not in CAD yet.
 
 ## Next steps
-1. The three final solves were left in Winder's queue (sent about 15:14; cases `oe3_R`, `oe3_Rcoarse`, `oe3_L`). Their results land in `C:/PX2work/fe_cache/`: `9e27d7fd86f7c7d4` (right, fine), `60edd08628e937ee` (right, coarse), `df7fb407c0aeee3b` (left).
-   When `oe3_*.frd` is in all three: `python docs/cad/OTHER-EDGES/plate_same_points.py r3` gives the peaks and the change at the same points, nothing to solve again.
-   If a request is gone and its `.frd` missing: `python docs/cad/OTHER-EDGES/plate_fe.py R` (or `Rcoarse`, `L`), one process each.
-2. Judge the right plate by today's u 0.846 times the same-point ratio of the slot corner, and by the peaks. At 0.85 or less: put the numbers in the Result block and the table, status ready.
-3. Over 0.85: set `CHIN_R` in `build.py` to 2.0, run `build.py`, delete nothing but the two `docs/fe/inputs/other_edges/*_soft_B.step`, solve again. If that fails too, the plate's corner stays as today.
-4. The spacer, the trigger and the refusals are finished; the notch R2.5 does not depend on the plate's rounds.
+1. OTHER-EDGES-CAD applies the edits above in SolidWorks, on a backup, and compares volumes and outlines with the five STEPs.
+2. TriggerLeft's Sketch1 is also edited by TRIGGER-TOUCH (the tip, part y 38 to 47; these edits are at y 6 to 25, they do not meet). The trigger STEPs here have today's tip: with the new tip in, compare the volume change (+11.23 mm³ per half), not the total.
+3. The plate, spacer and trigger edits do not depend on each other. The trigger's corner is never the first place the arm would touch, with today's arm or the new one.

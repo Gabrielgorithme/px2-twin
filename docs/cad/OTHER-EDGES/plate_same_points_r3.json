@@ -1,0 +1,270 @@
+{
+ "label": "simulated",
+ "quantity": "von Mises soft / today at the same points",
+ "rows": {
+  "R, peaks": {
+   "today": {
+    "lane": {
+     "MPa": 285.8,
+     "u": 0.846,
+     "at_B": [
+      4.29,
+      -8.09,
+      9.61
+     ]
+    },
+    "recess": {
+     "MPa": 282.5,
+     "u": 0.836,
+     "at_B": [
+      2.54,
+      -7.52,
+      12.94
+     ]
+    },
+    "front_edge": {
+     "MPa": 284.6,
+     "u": 0.842,
+     "at_B": [
+      4.32,
+      -8.09,
+      9.61
+     ]
+    },
+    "elsewhere": {
+     "MPa": 230.4,
+     "u": 0.682,
+     "at_B": [
+      2.33,
+      -9.6,
+      12.23
+     ]
+    }
+   },
+   "soft": {
+    "lane": {
+     "MPa": 285.7,
+     "u": 0.845,
+     "at_B": [
+      4.3,
+      -8.09,
+      9.56
+     ]
+    },
+    "recess": {
+     "MPa": 283.7,
+     "u": 0.839,
+     "at_B": [
+      2.64,
+      -7.51,
+      12.88
+     ]
+    },
+    "front_edge": {
+     "MPa": 284.4,
+     "u": 0.842,
+     "at_B": [
+      4.33,
+      -8.09,
+      9.57
+     ]
+    },
+    "elsewhere": {
+     "MPa": 232.3,
+     "u": 0.687,
+     "at_B": [
+      2.33,
+      -9.6,
+      12.23
+     ]
+    }
+   }
+  },
+  "R, chin within 3.5 mm": {
+   "today_MPa": 92.9,
+   "soft_MPa": 93.4
+  },
+  "R, slot corner": {
+   "points": 14128,
+   "median": 1.0008,
+   "hottest_tenth_median": 1.001,
+   "scatter_1sd": 0.0022
+  },
+  "R, second spot": {
+   "points": 2341,
+   "median": 1.0001,
+   "hottest_tenth_median": 0.9913,
+   "scatter_1sd": 0.0204
+  },
+  "Rcoarse, peaks": {
+   "today": {
+    "lane": {
+     "MPa": 285.1,
+     "u": 0.843,
+     "at_B": [
+      4.3,
+      -8.08,
+      9.63
+     ]
+    },
+    "recess": {
+     "MPa": 285.7,
+     "u": 0.845,
+     "at_B": [
+      2.65,
+      -7.53,
+      12.85
+     ]
+    },
+    "front_edge": {
+     "MPa": 281.7,
+     "u": 0.833,
+     "at_B": [
+      4.35,
+      -8.09,
+      9.63
+     ]
+    },
+    "elsewhere": {
+     "MPa": 230.5,
+     "u": 0.682,
+     "at_B": [
+      2.34,
+      -9.6,
+      12.23
+     ]
+    }
+   },
+   "soft": {
+    "lane": {
+     "MPa": 283.3,
+     "u": 0.838,
+     "at_B": [
+      4.28,
+      -8.09,
+      9.58
+     ]
+    },
+    "recess": {
+     "MPa": 281.9,
+     "u": 0.834,
+     "at_B": [
+      2.61,
+      -7.53,
+      12.88
+     ]
+    },
+    "front_edge": {
+     "MPa": 281.9,
+     "u": 0.834,
+     "at_B": [
+      4.33,
+      -8.09,
+      9.58
+     ]
+    },
+    "elsewhere": {
+     "MPa": 230.1,
+     "u": 0.681,
+     "at_B": [
+      2.34,
+      -9.6,
+      12.23
+     ]
+    }
+   }
+  },
+  "Rcoarse, chin within 3.5 mm": {
+   "today_MPa": 93.9,
+   "soft_MPa": 93.3
+  },
+  "Rcoarse, slot corner": {
+   "points": 2356,
+   "median": 1.0003,
+   "hottest_tenth_median": 1.0006,
+   "scatter_1sd": 0.0065
+  },
+  "Rcoarse, second spot": {
+   "points": 2361,
+   "median": 0.9997,
+   "hottest_tenth_median": 1.0008,
+   "scatter_1sd": 0.0161
+  },
+  "L, peaks": {
+   "today": {
+    "lane": {
+     "MPa": 232.1,
+     "u": 0.687,
+     "at_B": [
+      4.1,
+      8.09,
+      9.95
+     ]
+    },
+    "front_edge": {
+     "MPa": 225.6,
+     "u": 0.668,
+     "at_B": [
+      4.6,
+      8.3,
+      8.78
+     ]
+    },
+    "elsewhere": {
+     "MPa": 171.6,
+     "u": 0.508,
+     "at_B": [
+      4.57,
+      8.2,
+      7.77
+     ]
+    }
+   },
+   "soft": {
+    "lane": {
+     "MPa": 230.6,
+     "u": 0.682,
+     "at_B": [
+      4.09,
+      8.08,
+      9.99
+     ]
+    },
+    "front_edge": {
+     "MPa": 224.8,
+     "u": 0.665,
+     "at_B": [
+      4.6,
+      8.42,
+      8.77
+     ]
+    },
+    "elsewhere": {
+     "MPa": 171.6,
+     "u": 0.508,
+     "at_B": [
+      4.56,
+      8.4,
+      7.74
+     ]
+    }
+   }
+  },
+  "L, chin within 3.5 mm": {
+   "today_MPa": 82.5,
+   "soft_MPa": 83.6
+  },
+  "L, slot corner": {
+   "points": 235,
+   "median": 0.9994,
+   "hottest_tenth_median": 1.0025,
+   "scatter_1sd": 0.0213
+  },
+  "L, second spot": {
+   "points": 491,
+   "median": 1.0022,
+   "hottest_tenth_median": 1.0054,
+   "scatter_1sd": 0.0102
+  }
+ }
+}

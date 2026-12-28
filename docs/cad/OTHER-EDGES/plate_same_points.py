@@ -32,6 +32,10 @@ for tag, soft, today in zip(("R", "Rcoarse", "L"), SOFT[sys.argv[1]], TODAY):
     (Xt, St), (Xs, Ss) = field(today, frd_name(today)), field(soft, frd_name(soft))
     out["rows"][f"{tag}, peaks"] = dict(today=F.spots(Xt, ccx.von_mises(St), tag[0]), soft=F.spots(Xs, ccx.von_mises(Ss), tag[0]))
     print(tag, "u", {w: {k: v["u"] for k, v in q.items()} for w, q in out["rows"][f"{tag}, peaks"].items()})
+    # the "front_edge" row of spots() reaches the slot corner (6 mm round the chin); this is the rounded chin alone
+    out["rows"][f"{tag}, chin within 3.5 mm"] = q = {w: round(float((ccx.von_mises(S) * F.P.K)[np.hypot(X[:, 0] - F.TIP[0], X[:, 2] - F.TIP[1]) < 3.5].max()), 1)
+                                                    for w, X, S in (("today_MPa", Xt, St), ("soft_MPa", Xs, Ss))}
+    print(tag, "chin", q)
     for n, c in zip(("slot corner", "second spot"), SPOT[tag[0]]):
         mt, ms = np.linalg.norm(Xt - c, axis=1) < 2.0, np.linalg.norm(Xs - c, axis=1) < 1.2
         a = ccx.von_mises(LinearNDInterpolator(Xt[mt], St[mt])(Xs[ms]))
