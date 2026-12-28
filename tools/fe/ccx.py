@@ -320,7 +320,7 @@ def _verify_load_resultant(load_idx: int, kind: str, F_req: np.ndarray, F_actual
 
 
 # ------------------------------------------------------------------------------------------------ input file
-def submodel_displacements(X: np.ndarray, global_key: str, k_near: int = 24) -> np.ndarray:
+def submodel_displacements(X: np.ndarray, global_key: str, k_near: int = 24, body: int | None = None) -> np.ndarray:
     """Displacement of a finished global solve (cache key) at the points X, from the C3D10 shape functions of the global
     tet that holds each point (largest smallest barycentric coordinate among the k nearest tets; a point just outside
     the global surface takes its nearest tet's value, barycentrics clipped). Raises if a point is > 0.5 mm outside."""
@@ -328,6 +328,8 @@ def submodel_displacements(X: np.ndarray, global_key: str, k_near: int = 24) -> 
     from .case import settings
     f = np.load(Path(settings()["cache"]) / global_key / "fields.npz")
     G, T, U = f["nodes"], f["tets"], f["disp"].astype(float)
+    if body is not None:
+        T = T[f["body"] == body]
     lo, hi = X.min(0) - 5.0, X.max(0) + 5.0
     cen = G[T[:, :4]].mean(1)
     keep = np.nonzero(np.all((cen > lo) & (cen < hi), axis=1))[0]
@@ -440,7 +442,7 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
             e2 = np.asarray(fx["rect"][1], float)
             b.write(f"*TRANSFORM, NSET=FIX{i}, TYPE=R\n" + ",".join(f"{v:.9g}" for v in (*e1, *e2)) + "\n")
         if fx.get("field_key"):   # submodel cut faces: per-node displacement from the global solve (fe.fix_field)
-            u_n = submodel_displacements(mesh.nodes[nid0], fx["field_key"])
+            u_n = submodel_displacements(mesh.nodes[nid0], fx["field_key"], body=fx.get("field_body"))
             fix_meta[-1]["field_key"] = fx["field_key"]
             moving.extend(f"{n},{k + 1},{k + 1},{u_n[j, k]:.9g}\n" for j, n in enumerate(nid) if n - 1 not in mixed for k in range(3))
             for j, n0 in enumerate(nid0):
