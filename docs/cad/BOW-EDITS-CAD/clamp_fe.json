@@ -1,0 +1,212 @@
+{
+ "label": "simulated",
+ "solid": "LimbClamp_cad.step, exported from the edited CAD, 5639.72 mm3",
+ "shot:2.0": {
+  "key": "6fd1c243d3f41226",
+  "n_nodes": 31528,
+  "axle_N": 2020.0,
+  "solve_s": 877.137,
+  "warnings": [
+   "stabilizer reaction leakage on FIX1 (16 nodes): carries 107.30 N (10.6% > 2% of 1010.0 N load, vector (-1.079e-13, -3.411e-12, -107.3) N) \u2014 primary load path is shorted to ground",
+   "stabilizer reaction leakage on FIX2 (1 nodes): carries 44.19 N (4.4% > 2% of 1010.0 N load, vector (32.09, -30.39, -6.925e-12) N) \u2014 primary load path is shorted to ground"
+  ],
+  "corner_R05": {
+   "vm_MPa": 204,
+   "at": [
+    11.24,
+    -4.75,
+    -9.0
+   ],
+   "tension_MPa": 223,
+   "tension_at": [
+    11.69,
+    -5.65,
+    -8.53
+   ],
+   "nodes": 635,
+   "plastic_pct": 0.0
+  },
+  "spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 303,
+    "at": [
+     8.6,
+     -11.1,
+     -15.9
+    ],
+    "tension_MPa": 89,
+    "tension_at": [
+     6.4,
+     -8.8,
+     -16.9
+    ],
+    "plastic_pct": 0.0
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 65,
+    "at": [
+     8.5,
+     -14.8,
+     -16.5
+    ],
+    "tension_MPa": 67,
+    "tension_at": [
+     8.5,
+     -14.8,
+     -16.5
+    ],
+    "plastic_pct": 0.0
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 541,
+    "at": [
+     12.5,
+     -6.0,
+     -9.4
+    ],
+    "tension_MPa": 160,
+    "tension_at": [
+     13.0,
+     -7.7,
+     -10.3
+    ],
+    "plastic_pct": 0.389
+   },
+   "floor of the bore": {
+    "vm_MPa": 171,
+    "at": [
+     11.5,
+     -5.5,
+     -8.5
+    ],
+    "tension_MPa": 223,
+    "tension_at": [
+     11.7,
+     -5.7,
+     -8.5
+    ],
+    "plastic_pct": 0.0
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 211,
+    "at": [
+     12.8,
+     -5.3,
+     -9.0
+    ],
+    "tension_MPa": 133,
+    "tension_at": [
+     11.2,
+     -2.4,
+     -8.8
+    ],
+    "plastic_pct": 0.0
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 145,
+    "at": [
+     11.1,
+     -2.4,
+     -9.9
+    ],
+    "tension_MPa": 164,
+    "tension_at": [
+     10.8,
+     -2.4,
+     -9.3
+    ],
+    "plastic_pct": 0.0
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 137,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 92,
+    "tension_at": [
+     11.1,
+     -2.4,
+     -1.1
+    ],
+    "plastic_pct": 0.0
+   },
+   "far wall": {
+    "vm_MPa": 47,
+    "at": [
+     18.5,
+     2.6,
+     12.1
+    ],
+    "tension_MPa": 45,
+    "tension_at": [
+     18.5,
+     2.6,
+     12.1
+    ],
+    "plastic_pct": 0.0
+   },
+   "side wall by the bore's edge, at the axle's height, 0.3 or more off the bore": {
+    "vm_MPa": 189,
+    "at": [
+     6.7,
+     -8.7,
+     -15.7
+    ],
+    "tension_MPa": 93,
+    "tension_at": [
+     6.6,
+     -8.4,
+     -16.8
+    ],
+    "plastic_pct": 0.0
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 165,
+    "at": [
+     13.0,
+     -7.2,
+     -10.4
+    ],
+    "tension_MPa": 160,
+    "tension_at": [
+     13.0,
+     -7.7,
+     -10.3
+    ],
+    "plastic_pct": 0.0
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 124,
+    "at": [
+     6.5,
+     -8.3,
+     -15.7
+    ],
+    "tension_MPa": 93,
+    "tension_at": [
+     6.6,
+     -8.4,
+     -16.8
+    ],
+    "plastic_pct": 0.0
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 200,
+    "at": [
+     13.0,
+     -7.9,
+     -9.6
+    ],
+    "tension_MPa": 160,
+    "tension_at": [
+     13.0,
+     -7.7,
+     -10.3
+    ],
+    "plastic_pct": 0.0
+   }
+  }
+ }
+}
