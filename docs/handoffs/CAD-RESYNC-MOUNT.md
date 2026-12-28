@@ -5,7 +5,7 @@
 - The bow itself does not change: draw 364 N, latched 364 N, 12.5 J with a 190 gr bolt, old and new (simulated).
 - Design case, shot / dry fire (simulated): Tensioner u 0.44 / 0.85, knob 0.56 / 0.65, knob screw 0.51 / 0.71, rear holder 0.65 / 0.58. Before, dry fire was over 1 on the first three (1.28, 1.33, 1.93).
 - Inner plates, cocking only (140.7 N of string): u 0.43, as before (simulated, one density). **Their governing case is the dry fire, solved by PLATE-CAD on the same saved plate: u 0.85 at 9 in 10, worst of 30 replays 1.13.** Their picture is now the 12-26 plate's.
-- No moving part or cable touches a mount part or the guide over the whole cycle; the string at the guide's front is the open point below. Safety button to Tensioner 3.9 -> 2.50 mm; nut to guide 1.61 -> 1.47 mm.
+- No moving part or cable touches a mount part over the whole cycle; the string at the guide's front is the open point below. Safety button to Tensioner 3.9 -> 2.50 mm; nut to guide 1.61 -> 1.47 mm.
 - `cad_stale` lists none of the mount's parts since the coordinator ran the accepts (12-28); only the new handle's files stay, for CAD-RESYNC-HANDLE.
 - **String over the guide: open, task STRING-FRONT.** On today's model an ordinary shot's string reaches the guide's front slope with a 250 gr bolt, and its foot with 400 and (just) 154 gr. The 190 gr design bolt stops 0.5 mm short, 0.22 mm clear. With 250 gr the free path runs 1.5 mm into the guide. Whether it touches, and how hard, is not known here. The earlier "stops at x -32.65" is withdrawn.
 - The merge's 8 failures: 7 were real and are fixed (see "Merge failures of 12-28"); the limb-root page passes alone.
