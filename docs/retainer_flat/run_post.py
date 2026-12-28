@@ -16,9 +16,9 @@ OUT = Path(__file__).with_name("post_results.json")
 _run = ccx.run_ccx
 
 
-def run_ccx(inp, where="winder", timeout_s=3600.0, hint=None):      # these contact solves are short: tell the queue
+def run_ccx(inp, where="winder", timeout_s=3600.0, hint=None):      # measured 12-28: 826 s at 50 000 nodes, 1820 s at 68 000
     n = (hint or {}).get("n_nodes") or 1e5
-    return _run(inp, where, timeout_s, {**(hint or {}), "expect_s": min(290.0, 200 * n / 6e4) if n < 9e4 else 700.0, "peak_gb": 3.5 * n / 1e5})
+    return _run(inp, where, timeout_s, {**(hint or {}), "expect_s": 1000.0 * (n / 5e4) ** 2, "peak_gb": 3.5 * n / 1e5})
 
 
 ccx.run_ccx = run_ccx
