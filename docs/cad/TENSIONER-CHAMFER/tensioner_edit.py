@@ -1,8 +1,7 @@
 """TENSIONER-CHAMFER-CAD: Gabriel's edges back on his Tensioner, from the part saved 2026-12-26 (docs/cad/MOUNT-TAKEUP/Tensioner_hole.step).
-Target: Tensioner_chamfer.step beside this file, within 0.02 mm. Part frame, mm: X forward, Y up (0 = the plate's top), Z sideways.
-
-NOT REHEARSED: Winder's SolidWorks did not answer on 2026-12-28. The four directions in SIDES are read from the API's description, not tried;
-the volume asserts stop a wrong one. Run `tools/cad_rehearse.py rehearse TENSIONER-CHAMFER-CAD` with this file first.
+Target: Tensioner_cad.step beside this file, within 0.02 mm. Part frame, mm: X forward, Y up (0 = the plate's top), Z sideways.
+Tensioner_chamfer.step, the first design, is the same but for the four short climbs at the root: there the wall and the round do not meet
+at 90 deg, and SolidWorks' chamfer opens to 1.9 mm where OpenCASCADE's stays near 1.0. Tensioner_cad.step is what was solved and drawn.
 
 1. `Cut-Extrude7` (his 1 mm deep pocket under the middle) and its `Fillet_Pocket` go: the metal stays, its corner was the most stressed spot.
 2. `Chamfer1`, his own 1.0 x 45 deg, is made again on his whole top edge too (middle, root, arm, rear corner, block), with the edges it has today.
@@ -13,9 +12,8 @@ import math
 
 EDITS = ["Components/Tensioner.SLDPRT"]
 V_START = 29050.202
-V_END = 28519.0                                                  # +- 4: gmsh's volume of the STEP is good to about 3 mm3
-TOP_LEN = 325.6                                                  # his top edge, both sides, measured on the STEP
-SIDES = {"plane_flip": True, "top_dir": False, "low_dir": True, "inward": True, "start_flip": False}      # see NOT REHEARSED
+V_END = 28507.853
+SIDES = {"plane_flip": True, "top_dir": False, "low_dir": True, "inward": False, "start_flip": True}
 
 
 def drop(d, name):
@@ -43,6 +41,23 @@ def length(e):
     c = cast(e.GetCurve(), "ICurve")
     p = cast(e.GetCurveParams3(), "ICurveParamData")
     return c.GetLength3(p.UMinValue, p.UMaxValue) * 1e3
+
+
+def along(es):
+    """These edges in their order along the outline, from the block's rear end on the -Z side: one unbroken run, or it stops here."""
+    left = []
+    for e in es:
+        p = cast(e.GetCurveParams3(), "ICurveParamData")
+        left.append((e, *(tuple(round(v * 1e3, 2) + 0.0 for v in q) for q in (p.StartPoint, p.EndPoint))))
+    at, out = (-3.2, 0.0, -10.55), []
+    while left:
+        q = [x for x in left if at in x[1:]]
+        assert len(q) == 1, (at, len(q), len(left))
+        left.remove(q[0])
+        out.append(q[0][0])
+        at = q[0][2] if q[0][1] == at else q[0][1]
+    assert at == (-3.2, 0.0, 10.55), at
+    return out
 
 
 def level(f, y):
@@ -134,11 +149,11 @@ def chain(d):
         a, b = (f, g) if upright(f) else (g, f)
         if upright(a) and top_face(b) and not upright(b):
             top.append(e)
-    n = sum(length(e) for e in top)
-    assert abs(n - TOP_LEN) < 0.3, (len(top), n)
+    assert len(top) == 43, len(top)
+    top = along(top)                                             # SolidWorks refuses the same edges in the body's own order
     low = [e for e in low if not any(swApp.IsSame(e, t) == 1 for t in top)]
-    chamfer(d, "Chamfer1", 1, low + top)                         # the underside first: SolidWorks refused the set in another order on 2026-12-25
-    return {"top": len(top), "others": len(low), "top_mm": round(n, 2)}
+    chamfer(d, "Chamfer1", 1, low + top)
+    return {"top": len(top), "others": len(low)}
 
 
 def wide_sketch(d):
@@ -153,13 +168,13 @@ def wide_sketch(d):
         d, "Sketch_WideEdge", "Plane_ArmTop", points={k: (x, -4.0, z) for k, (x, z) in P.items()},
         refs={"QR": near(62.02, -16.35), "NR": near(57.5, -38.45), "BR": near(50.55, -40.05), "LR": near(46.11, -37.75), "R0R": near(29.51, -15.53), "R9R": near(36.0, -40.38)},
         entities={"Blend": ("arc", "QC", "FE", "PQ", "cw"), "Front": ("line", "PQ", "PF"), "Nose": ("arc", "NC", "PF", "A1", "ccw"), "Tip": ("line", "A1", "A2"), "Bend": ("arc", "BC", "A2", "B1", "ccw"),
-                  "Back": ("line", "B1", "B2"), "RearEnd": ("arc", "LC", "B2", "RT", "ccw"), "Rear": ("line", "RT", "P1"), "Fade1": ("arc", "S1C", "P1", "M", "ccw"), "Fade2": ("arc", "S2C", "M", "P0", "cw"),
+                  "Back": ("line", "B1", "B2"), "RearEnd": ("arc", "LC", "B2", "RT", "ccw"), "Rear": ("line", "RT", "P1"), "Fade1": ("arc", "S1C", "P1", "M", "cw"), "Fade2": ("arc", "S2C", "M", "P0", "ccw"),
                   "RearIn": ("line", "P0", "RE"), "Out5": ("line", "RE", "O5"), "Out4": ("line", "O5", "O4"), "Out3": ("line", "O4", "O3"), "Out2": ("line", "O3", "O2"), "Out1": ("line", "O2", "O1"),
-                  "Out0": ("line", "O1", "FE"), "RearEdge": ("c-line", "R0", "R9"), "Stop": ("c-line", "QC", "FE")},
+                  "Out0": ("line", "O1", "FE"), "RearEdge": ("c-line", "R0", "R9")},
         relations=[("coincident", "QC", "QR"), ("coincident", "NC", "NR"), ("coincident", "BC", "BR"), ("coincident", "LC", "LR"), ("coincident", "R0", "R0R"), ("coincident", "R9", "R9R"),
                    ("tangent", "Blend", "Front"), ("tangent", "Front", "Nose"), ("tangent", "Nose", "Tip"), ("tangent", "Tip", "Bend"), ("tangent", "Bend", "Back"), ("tangent", "Back", "RearEnd"), ("tangent", "RearEnd", "Rear"),
                    ("parallel", "Rear", "RearEdge"), ("tangent", "Rear", "Fade1"), ("tangent", "Fade1", "Fade2"), ("tangent", "Fade2", "RearIn"), ("parallel", "RearIn", "RearEdge"), ("equal", "Fade1", "Fade2"),
-                   ("perpendicular", "Out5", "RearIn"), ("coincident", "O1", "Stop"), ("along_z", "Out4"), ("along_x", "Out3"), ("along_z", "Out2"), ("along_x", "Out1")],
+                   ("perpendicular", "Out5", "RearIn"), ("coincident", "QC", "Out0"), ("along_z", "Out4"), ("along_x", "Out3"), ("along_z", "Out2"), ("along_x", "Out1")],
         dims={"Nose_Ri": ("rad", "Nose", 12), "Bend_Ri": ("rad", "Bend", 9), "RearEnd_Ri": ("rad", "RearEnd", 8.45), "Blend_Ri": ("rad", "Blend", 9), "Fade_R": ("rad", "Fade1", 40), "Rear_W": ("dist", "RearEdge", "RearIn", 1),
               "Fade_Z": ("z", "O", "P0", 24.1), "FadeEnd_L": ("len", "RearIn", 1), "FrontEnd_Z": ("z", "O", "FE", 23.3), "Out_X": ("x", "O", "O2", 80), "Out_Z": ("z", "O", "O3", 60), "In_X": ("x", "O", "O4", 24), "Out0_L": ("len", "Out0", 4)},
         why={"RearEnd_Ri": "Sketch_Arm's RearEnd_R 10.45 less the 2.0 edge"})
@@ -175,6 +190,10 @@ def lean(d, name, low):
         3 if low else 0, 0.010 if low else 0, SIDES["start_flip"], False)
     assert f is not None, (name, whats_wrong(d))
     cast(f, "IFeature").Name = name
+    dim_rename(d, "D1@" + name, "Wide_Depth")
+    dim_rename(d, "D3@" + name, "Lean_A")
+    if low:
+        dim_rename(d, "D19@" + name, "Arm_T")
     dv = v - mass(d)["volume_mm3"]
     assert 90 < dv < 130, (name, dv, "one arm loses about 112 mm3 a face: a sign in SIDES is wrong")
     return round(dv, 2)
@@ -210,5 +229,5 @@ def edit(root):
     d.EditRebuild3()
     assert not whats_wrong(d), whats_wrong(d)
     v1 = mass(d)["volume_mm3"]
-    assert abs(v1 - V_END) < 4.0, v1
+    assert abs(v1 - V_END) < 0.01, v1
     return {"volume_mm3": [v0, v1], "chamfer1": picked, "wide_cuts_mm3": cuts}
