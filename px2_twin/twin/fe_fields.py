@@ -214,8 +214,7 @@ def registry_accuracy(base_dir: Path | None = None) -> dict[tuple[str, str], dic
 
 def judged_notes() -> dict[str, dict[str, str]]:
     """TWIN-HONEST: {CAD product: {"level", "note"}}: what a shot-loaded 7075 part's stress picture does not say. Its colours
-    compare with yield (``judged_note`` corrects the ones on fatigue); the part is judged on fatigue and at the design case's loads (the effort table's rows). The knob's
-    picture also leaves out its worst spot. Every number is ``effort_timeline.design_case``'s."""
+    compare with yield (``judged_note`` corrects the ones on fatigue); the part is judged on fatigue and at the design case's loads (the effort table's rows). Every number is ``effort_timeline.design_case``'s."""
     from px2_twin.twin.effort_timeline import design_case
 
     dc = design_case()
@@ -225,12 +224,8 @@ def judged_notes() -> dict[str, dict[str, str]]:
         s, d = shot["parts"][part], dry["parts"][part]
         there = (f"u {s['u']:.2f} in the shot ({shot['label']}, 338 MPa over 25 000 shots), u {d['u']:.2f} in a dry fire "
                  f"({dry['label'].removeprefix('dry fire, ')}, yield). Simulated; rows {s['row']} and {d['row']} of the Effort colours.")
-        if part == "cable_anchor":
-            a = {"level": "lip left out", "note": "this solve glues the screw head to the knob, so the thin lip beside it, the "
-                 f"knob's worst spot, never bends here. The lip's own numbers: {there}"}
-        else:
-            a = {"level": "judged on yield", "note": "the colours compare this bow's own loads with yield, 460 MPa. Judged at "
-                 f"the design loads, the part's worst spot is at {there}"}
+        a = {"level": "judged on yield", "note": "the colours compare this bow's own loads with yield, 460 MPa. Judged at "
+             f"the design loads, the part's worst spot is at {there}"}
         out.update({p: a for p in products})
     return out
 
@@ -241,6 +236,7 @@ JUDGED_PRODUCTS = {
     "limb_tips": ("LimbClamp", "LimbClamp_Lower", "MirrorLimbClamp", "MirrorLimbClamp1_Lower"),
     "riser": ("RiserLeft", "RiserRight"),
     "cable_anchor": ("CableKnob",),
+    "rear_holder": ("RearLimbHolder",),
 }
 
 

@@ -1,0 +1,693 @@
+{
+ "supersedes": [
+  {
+   "part": "CableKnob#1",
+   "load_case": "latched_rear_knob",
+   "why": "solved on the part before the edits of 12-26 and 12-27; replaced by the entry below (CAD-RESYNC-MOUNT)"
+  },
+  {
+   "part": "CableKnob#1",
+   "load_case": "shot_peak_brace_knob",
+   "why": "solved on the part before the edits of 12-26 and 12-27; replaced by the entry below (CAD-RESYNC-MOUNT)"
+  },
+  {
+   "part": "CableKnob#1",
+   "load_case": "dry_fire_brace_knob",
+   "why": "solved on the part before the edits of 12-26 and 12-27; replaced by the entry below (CAD-RESYNC-MOUNT)"
+  },
+  {
+   "part": "CableKnob#2",
+   "load_case": "latched_rear_knob",
+   "why": "solved on the part before the edits of 12-26 and 12-27; replaced by the entry below (CAD-RESYNC-MOUNT)"
+  },
+  {
+   "part": "CableKnob#2",
+   "load_case": "shot_peak_brace_knob",
+   "why": "solved on the part before the edits of 12-26 and 12-27; replaced by the entry below (CAD-RESYNC-MOUNT)"
+  },
+  {
+   "part": "CableKnob#2",
+   "load_case": "dry_fire_brace_knob",
+   "why": "solved on the part before the edits of 12-26 and 12-27; replaced by the entry below (CAD-RESYNC-MOUNT)"
+  },
+  {
+   "part": "RearLimbHolder#1",
+   "load_case": "latched_E40_r5",
+   "why": "solved on the part before the edits of 12-26 and 12-27; replaced by the entry below (CAD-RESYNC-MOUNT)"
+  },
+  {
+   "part": "RearLimbHolder#2",
+   "load_case": "latched_E40_r5",
+   "why": "solved on the part before the edits of 12-26 and 12-27; replaced by the entry below (CAD-RESYNC-MOUNT)"
+  },
+  {
+   "part": "RearLimbHolder#1",
+   "load_case": "shot_154gr_E40_r5",
+   "why": "solved on the part before the edits of 12-26 and 12-27; replaced by the entry below (CAD-RESYNC-MOUNT)"
+  },
+  {
+   "part": "RearLimbHolder#2",
+   "load_case": "shot_154gr_E40_r5",
+   "why": "solved on the part before the edits of 12-26 and 12-27; replaced by the entry below (CAD-RESYNC-MOUNT)"
+  },
+  {
+   "part": "RearLimbHolder#1",
+   "load_case": "dry_fire_5050N_r5",
+   "why": "solved on the part before the edits of 12-26 and 12-27; replaced by the entry below (CAD-RESYNC-MOUNT)"
+  },
+  {
+   "part": "RearLimbHolder#2",
+   "load_case": "dry_fire_5050N_r5",
+   "why": "solved on the part before the edits of 12-26 and 12-27; replaced by the entry below (CAD-RESYNC-MOUNT)"
+  },
+  {
+   "part": "Tensioner#1",
+   "load_case": "shot_190gr_1349N_b",
+   "why": "solved on the part before the edits of 12-26 and 12-27; replaced by the entry below (CAD-RESYNC-MOUNT)"
+  },
+  {
+   "part": "Tensioner#1",
+   "load_case": "dry_fire_3245N_b",
+   "why": "solved on the part before the edits of 12-26 and 12-27; replaced by the entry below (CAD-RESYNC-MOUNT)"
+  },
+  {
+   "part": "Tensioner#1",
+   "load_case": "latched_578N_b",
+   "why": "solved on the part before the edits of 12-26 and 12-27; replaced by the entry below (CAD-RESYNC-MOUNT)"
+  }
+ ],
+ "entries": [
+  {
+   "part": "Tensioner#1",
+   "sym_y": -0.05,
+   "body": 0,
+   "fe_key": "e74c95f4f0e3d1af",
+   "load_case": "shot_190gr_1416N_m8",
+   "case_group": "shot_peak",
+   "allowable_MPa": 338.0,
+   "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
+   "load": "cable 1416 N, direction [0.753, 0.658], the design shot (190 gr, limb E 37); solved on the arm alone",
+   "source": "the arm alone, linear, on his part of 12-26, docs/cad/CAD-RESYNC-MOUNT/mount_solve.py shot; one density",
+   "scaling": {
+    "mode": "linear",
+    "channel": "Ts_N",
+    "ref_load_N": 1415.75,
+    "ref_source": "docs/cad/CAD-RESYNC-MOUNT/mount_solve.json",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic, away from the knob joint"
+   },
+   "not_converged": [
+    {
+     "where": "knob joint (1 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      9.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (1 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      9.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (2 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      14.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (2 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      14.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (3 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      19.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (3 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      19.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "edge of the held face, +y side",
+     "at_B": [
+      -229.6,
+      10.5,
+      23.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
+    },
+    {
+     "where": "edge of the held face, -y side",
+     "at_B": [
+      -229.6,
+      -10.6,
+      23.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "Half model (cut at y -0.05): no display mesh; the twin-vertex field is drawn on both halves, as for the fields it replaces.",
+   "peak_to_nearest_vertex": "bore_wall"
+  },
+  {
+   "part": "CableKnob#1",
+   "translate_B": [
+    -0.0565,
+    -0.0493,
+    0.0
+   ],
+   "fe_key": "18813fd2e50ce555",
+   "body": 1,
+   "load_case": "shot_190gr_1416N_m8",
+   "case_group": "shot_peak",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "load": "cable 5050 N, direction [0.753, 0.658], one dry fire (rule 28); shoulder screw D10 x 12 M8 clamped at 9.2 kN, friction 0.35 (assumed). Shown here for cable 1416 N: scaled down from it, approximate",
+   "source": "MOUNT-TAKEUP's contact solve of arm, knob and screw on his part of 12-26 (plain hole; same solid as the saved CAD), docs/dryfire/parts/takeup.json hole_small; one density. Knob with the smallest groove floor, D15.0; the larger ones read lower.",
+   "scaling": {
+    "mode": "none",
+    "channel": "Ts_N",
+    "ref_load_N": 5050.0,
+    "ref_source": "docs/dryfire/settle",
+    "valid_u_max": 1.0,
+    "note": "Contact and a clamped screw: solved at 5050 N only. The screw's own steady squeeze does not fade with the cable, so low loads read low at the joint."
+   },
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field, as before",
+   "peak_to_nearest_vertex": "fe_node"
+  },
+  {
+   "part": "CableKnob#2",
+   "mirror_y": true,
+   "mirror_y0": -0.05,
+   "translate_B": [
+    -0.0565,
+    0.0493,
+    0.0
+   ],
+   "fe_key": "18813fd2e50ce555",
+   "body": 1,
+   "load_case": "shot_190gr_1416N_m8",
+   "case_group": "shot_peak",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "load": "cable 5050 N, direction [0.753, 0.658], one dry fire (rule 28); shoulder screw D10 x 12 M8 clamped at 9.2 kN, friction 0.35 (assumed). Shown here for cable 1416 N: scaled down from it, approximate",
+   "source": "MOUNT-TAKEUP's contact solve of arm, knob and screw on his part of 12-26 (plain hole; same solid as the saved CAD), docs/dryfire/parts/takeup.json hole_small; one density. Knob with the smallest groove floor, D15.0; the larger ones read lower.",
+   "scaling": {
+    "mode": "none",
+    "channel": "Ts_N",
+    "ref_load_N": 5050.0,
+    "ref_source": "docs/dryfire/settle",
+    "valid_u_max": 1.0,
+    "note": "Contact and a clamped screw: solved at 5050 N only. The screw's own steady squeeze does not fade with the cable, so low loads read low at the joint."
+   },
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field, as before",
+   "peak_to_nearest_vertex": "fe_node"
+  },
+  {
+   "part": "Tensioner#1",
+   "sym_y": -0.05,
+   "body": 0,
+   "fe_key": "86ac58718d40232b",
+   "load_case": "latched_580N_m8",
+   "case_group": "latched",
+   "allowable_MPa": 338.0,
+   "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
+   "load": "cable 580 N, direction [0.904, 0.427], bow latched; solved on the arm alone",
+   "source": "the arm alone, linear, on his part of 12-26, docs/cad/CAD-RESYNC-MOUNT/mount_solve.py latched; one density",
+   "scaling": {
+    "mode": "linear",
+    "channel": "Ts_N",
+    "ref_load_N": 579.64,
+    "ref_source": "docs/cad/CAD-RESYNC-MOUNT/mount_solve.json",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic, away from the knob joint"
+   },
+   "not_converged": [
+    {
+     "where": "knob joint (1 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      9.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (1 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      9.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (2 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      14.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (2 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      14.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (3 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      19.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (3 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      19.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "edge of the held face, +y side",
+     "at_B": [
+      -229.6,
+      10.5,
+      23.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
+    },
+    {
+     "where": "edge of the held face, -y side",
+     "at_B": [
+      -229.6,
+      -10.6,
+      23.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "Half model (cut at y -0.05): no display mesh; the twin-vertex field is drawn on both halves, as for the fields it replaces.",
+   "peak_to_nearest_vertex": "bore_wall"
+  },
+  {
+   "part": "CableKnob#1",
+   "translate_B": [
+    -0.0565,
+    -0.0493,
+    0.0
+   ],
+   "fe_key": "18813fd2e50ce555",
+   "body": 1,
+   "load_case": "latched_580N_m8",
+   "case_group": "latched",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "load": "cable 5050 N, direction [0.753, 0.658], one dry fire (rule 28); shoulder screw D10 x 12 M8 clamped at 9.2 kN, friction 0.35 (assumed). Shown here for cable 580 N: scaled down from it, approximate",
+   "source": "MOUNT-TAKEUP's contact solve of arm, knob and screw on his part of 12-26 (plain hole; same solid as the saved CAD), docs/dryfire/parts/takeup.json hole_small; one density. Knob with the smallest groove floor, D15.0; the larger ones read lower.",
+   "scaling": {
+    "mode": "none",
+    "channel": "Ts_N",
+    "ref_load_N": 5050.0,
+    "ref_source": "docs/dryfire/settle",
+    "valid_u_max": 1.0,
+    "note": "Contact and a clamped screw: solved at 5050 N only. The screw's own steady squeeze does not fade with the cable, so low loads read low at the joint."
+   },
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field, as before",
+   "peak_to_nearest_vertex": "fe_node"
+  },
+  {
+   "part": "CableKnob#2",
+   "mirror_y": true,
+   "mirror_y0": -0.05,
+   "translate_B": [
+    -0.0565,
+    0.0493,
+    0.0
+   ],
+   "fe_key": "18813fd2e50ce555",
+   "body": 1,
+   "load_case": "latched_580N_m8",
+   "case_group": "latched",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "load": "cable 5050 N, direction [0.753, 0.658], one dry fire (rule 28); shoulder screw D10 x 12 M8 clamped at 9.2 kN, friction 0.35 (assumed). Shown here for cable 580 N: scaled down from it, approximate",
+   "source": "MOUNT-TAKEUP's contact solve of arm, knob and screw on his part of 12-26 (plain hole; same solid as the saved CAD), docs/dryfire/parts/takeup.json hole_small; one density. Knob with the smallest groove floor, D15.0; the larger ones read lower.",
+   "scaling": {
+    "mode": "none",
+    "channel": "Ts_N",
+    "ref_load_N": 5050.0,
+    "ref_source": "docs/dryfire/settle",
+    "valid_u_max": 1.0,
+    "note": "Contact and a clamped screw: solved at 5050 N only. The screw's own steady squeeze does not fade with the cable, so low loads read low at the joint."
+   },
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field, as before",
+   "peak_to_nearest_vertex": "fe_node"
+  },
+  {
+   "part": "Tensioner#1",
+   "sym_y": -0.05,
+   "body": 0,
+   "fe_key": "dd03bed6cc6e5195",
+   "load_case": "dry_fire_5050N_m8",
+   "case_group": "dry_fire",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "load": "cable 5050 N, direction [0.753, 0.658], one dry fire (rule 28); solved on the arm alone",
+   "source": "the arm alone, linear, on his part of 12-26, docs/cad/CAD-RESYNC-MOUNT/mount_solve.py dry; one density. Pocket corner 365 MPa here, 357 in the contact solve and 390 on a finer mesh, which is the one judged (u 0.85)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "Ts_N",
+    "ref_load_N": 5050.0,
+    "ref_source": "docs/cad/CAD-RESYNC-MOUNT/mount_solve.json",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic, away from the knob joint"
+   },
+   "not_converged": [
+    {
+     "where": "knob joint (1 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      9.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (1 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      9.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (2 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      14.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (2 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      14.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (3 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      19.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (3 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      19.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "edge of the held face, +y side",
+     "at_B": [
+      -229.6,
+      10.5,
+      23.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
+    },
+    {
+     "where": "edge of the held face, -y side",
+     "at_B": [
+      -229.6,
+      -10.6,
+      23.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "Half model (cut at y -0.05): no display mesh; the twin-vertex field is drawn on both halves, as for the fields it replaces.",
+   "peak_to_nearest_vertex": "bore_wall"
+  },
+  {
+   "part": "CableKnob#1",
+   "translate_B": [
+    -0.0565,
+    -0.0493,
+    0.0
+   ],
+   "fe_key": "18813fd2e50ce555",
+   "body": 1,
+   "load_case": "dry_fire_5050N_m8",
+   "case_group": "dry_fire",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "load": "cable 5050 N, direction [0.753, 0.658], one dry fire (rule 28); shoulder screw D10 x 12 M8 clamped at 9.2 kN, friction 0.35 (assumed)",
+   "source": "MOUNT-TAKEUP's contact solve of arm, knob and screw on his part of 12-26 (plain hole; same solid as the saved CAD), docs/dryfire/parts/takeup.json hole_small; one density. Knob with the smallest groove floor, D15.0; the larger ones read lower.",
+   "scaling": {
+    "mode": "none",
+    "channel": "Ts_N",
+    "ref_load_N": 5050.0,
+    "ref_source": "docs/dryfire/settle",
+    "valid_u_max": 1.0,
+    "note": "Contact and a clamped screw: solved at 5050 N only. The screw's own steady squeeze does not fade with the cable, so low loads read low at the joint."
+   },
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field, as before",
+   "peak_to_nearest_vertex": "fe_node"
+  },
+  {
+   "part": "CableKnob#2",
+   "mirror_y": true,
+   "mirror_y0": -0.05,
+   "translate_B": [
+    -0.0565,
+    0.0493,
+    0.0
+   ],
+   "fe_key": "18813fd2e50ce555",
+   "body": 1,
+   "load_case": "dry_fire_5050N_m8",
+   "case_group": "dry_fire",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "load": "cable 5050 N, direction [0.753, 0.658], one dry fire (rule 28); shoulder screw D10 x 12 M8 clamped at 9.2 kN, friction 0.35 (assumed)",
+   "source": "MOUNT-TAKEUP's contact solve of arm, knob and screw on his part of 12-26 (plain hole; same solid as the saved CAD), docs/dryfire/parts/takeup.json hole_small; one density. Knob with the smallest groove floor, D15.0; the larger ones read lower.",
+   "scaling": {
+    "mode": "none",
+    "channel": "Ts_N",
+    "ref_load_N": 5050.0,
+    "ref_source": "docs/dryfire/settle",
+    "valid_u_max": 1.0,
+    "note": "Contact and a clamped screw: solved at 5050 N only. The screw's own steady squeeze does not fade with the cable, so low loads read low at the joint."
+   },
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field, as before",
+   "peak_to_nearest_vertex": "fe_node"
+  },
+  {
+   "part": "RearLimbHolder#1",
+   "fe_key": "hpe7767e48ded225",
+   "body": 0,
+   "load_case": "latched_E40_slip",
+   "case_group": "latched",
+   "load": "full draw on the nut: rear reaction 551.4 N per limb on each flat. Drawn with the release snap's solve, the same pull with a butt push of 804 instead of 379 N per limb: an upper estimate",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "source": "HOLDER-PINHOLE's joint that can slip, on his part of 12-27 (7075-T6, 10 x 12 pin, screws at 2.69 kN, friction 0.05 under the heads and 0.1 elsewhere, assumed): shot:2600:p10fin:60LR20:mu50:snug:7075, two densities; brought in by docs/cad/CAD-RESYNC-MOUNT/holder_import.py. Peak 215 MPa",
+   "scaling": {
+    "mode": "none",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732795,
+    "note": "a joint held by friction, a pin and two clamped screws: solved at this event's loads only, the screws' squeeze stays when the limbs let go"
+   },
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field, as before",
+   "peak_to_nearest_vertex": "fe_node"
+  },
+  {
+   "part": "RearLimbHolder#2",
+   "mirror_y": true,
+   "mirror_y0": -0.05,
+   "fe_key": "hpe7767e48ded225",
+   "body": 0,
+   "load_case": "latched_E40_slip",
+   "case_group": "latched",
+   "load": "full draw on the nut: rear reaction 551.4 N per limb on each flat. Drawn with the release snap's solve, the same pull with a butt push of 804 instead of 379 N per limb: an upper estimate",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "source": "HOLDER-PINHOLE's joint that can slip, on his part of 12-27 (7075-T6, 10 x 12 pin, screws at 2.69 kN, friction 0.05 under the heads and 0.1 elsewhere, assumed): shot:2600:p10fin:60LR20:mu50:snug:7075, two densities; brought in by docs/cad/CAD-RESYNC-MOUNT/holder_import.py. Peak 215 MPa",
+   "scaling": {
+    "mode": "none",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732795,
+    "note": "a joint held by friction, a pin and two clamped screws: solved at this event's loads only, the screws' squeeze stays when the limbs let go"
+   },
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field, as before",
+   "peak_to_nearest_vertex": "fe_node"
+  },
+  {
+   "part": "RearLimbHolder#1",
+   "fe_key": "hpe7767e48ded225",
+   "body": 0,
+   "load_case": "shot_154gr_E40_slip",
+   "case_group": "shot_peak",
+   "load": "release snap: rear reaction 551.4 N per limb on each flat and butt push 804.0 N per limb",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "source": "HOLDER-PINHOLE's joint that can slip, on his part of 12-27 (7075-T6, 10 x 12 pin, screws at 2.69 kN, friction 0.05 under the heads and 0.1 elsewhere, assumed): shot:2600:p10fin:60LR20:mu50:snug:7075, two densities; brought in by docs/cad/CAD-RESYNC-MOUNT/holder_import.py. Peak 215 MPa",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 1608.0,
+    "note": "a joint held by friction, a pin and two clamped screws: solved at this event's loads only, the screws' squeeze stays when the limbs let go"
+   },
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field, as before",
+   "peak_to_nearest_vertex": "fe_node"
+  },
+  {
+   "part": "RearLimbHolder#2",
+   "mirror_y": true,
+   "mirror_y0": -0.05,
+   "fe_key": "hpe7767e48ded225",
+   "body": 0,
+   "load_case": "shot_154gr_E40_slip",
+   "case_group": "shot_peak",
+   "load": "release snap: rear reaction 551.4 N per limb on each flat and butt push 804.0 N per limb",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "source": "HOLDER-PINHOLE's joint that can slip, on his part of 12-27 (7075-T6, 10 x 12 pin, screws at 2.69 kN, friction 0.05 under the heads and 0.1 elsewhere, assumed): shot:2600:p10fin:60LR20:mu50:snug:7075, two densities; brought in by docs/cad/CAD-RESYNC-MOUNT/holder_import.py. Peak 215 MPa",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 1608.0,
+    "note": "a joint held by friction, a pin and two clamped screws: solved at this event's loads only, the screws' squeeze stays when the limbs let go"
+   },
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field, as before",
+   "peak_to_nearest_vertex": "fe_node"
+  },
+  {
+   "part": "RearLimbHolder#1",
+   "fe_key": "hp60eb495a81a7e9",
+   "body": 0,
+   "load_case": "dry_fire_5050N_slip",
+   "case_group": "dry_fire",
+   "load": "one dry fire (cable 5050 N, limb end 3920 N per cam): rear reaction 156.7 N per limb on each flat and butt push 1960.0 N per limb",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "source": "HOLDER-PINHOLE's joint that can slip, on his part of 12-27 (7075-T6, 10 x 12 pin, screws at 2.69 kN, friction 0.05 under the heads and 0.1 elsewhere, assumed): dry:2600:p10fin:60LR20B30:mu50:snug:7075, two densities; brought in by docs/cad/CAD-RESYNC-MOUNT/holder_import.py. Peak 267 MPa",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 3920.0,
+    "note": "a joint held by friction, a pin and two clamped screws: solved at this event's loads only, the screws' squeeze stays when the limbs let go"
+   },
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field, as before",
+   "peak_to_nearest_vertex": "fe_node"
+  },
+  {
+   "part": "RearLimbHolder#2",
+   "mirror_y": true,
+   "mirror_y0": -0.05,
+   "fe_key": "hp60eb495a81a7e9",
+   "body": 0,
+   "load_case": "dry_fire_5050N_slip",
+   "case_group": "dry_fire",
+   "load": "one dry fire (cable 5050 N, limb end 3920 N per cam): rear reaction 156.7 N per limb on each flat and butt push 1960.0 N per limb",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "source": "HOLDER-PINHOLE's joint that can slip, on his part of 12-27 (7075-T6, 10 x 12 pin, screws at 2.69 kN, friction 0.05 under the heads and 0.1 elsewhere, assumed): dry:2600:p10fin:60LR20B30:mu50:snug:7075, two densities; brought in by docs/cad/CAD-RESYNC-MOUNT/holder_import.py. Peak 267 MPa",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 3920.0,
+    "note": "a joint held by friction, a pin and two clamped screws: solved at this event's loads only, the screws' squeeze stays when the limbs let go"
+   },
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field, as before",
+   "peak_to_nearest_vertex": "fe_node"
+  }
+ ]
+}

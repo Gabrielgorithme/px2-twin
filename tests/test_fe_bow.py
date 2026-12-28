@@ -96,14 +96,14 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
 
     # Tensioner checks: 3 load cases, valid Ts_N scaling / cad_glb_mismatch note
     tens_metas = {s["load_case"]: s for s in disc["parts"]["Tensioner#1"]}
-    # TENSIONER-FIELD 12-23: solves of his 12-22 part (nose R10), knob (b); the old shape's three fields are in _archive.
+    # CAD-RESYNC-MOUNT: solves of the new cable mount's Tensioner (saved 12-26); the fields of the 12-22 part (1349, 578, 3245 N) are in _archive.
     # Allowable per ledger #24: fatigue 338 MPa for the loads of every shot, yield 460 MPa for the one-off dry fire.
-    allow = {"shot_190gr_1349N_b": (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)"),
-             "latched_578N_b": (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)"),
-             "dry_fire_3245N_b": (460.0, "7075-T6 Sy 460 MPa (rows.json)")}
+    allow = {"shot_190gr_1416N_m8": (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)"),
+             "latched_580N_m8": (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)"),
+             "dry_fire_5050N_m8": (460.0, "7075-T6 Sy 460 MPa (rows.json)")}
     assert set(tens_metas) == set(allow)
-    solved = json.loads((REPO / "docs/tens_resolve/slot_nose/field.json").read_text(encoding="utf-8"))
-    of = {"shot_190gr_1349N_b": "shot", "latched_578N_b": "latched", "dry_fire_3245N_b": "dry_3245"}
+    solved = json.loads((REPO / "docs/cad/CAD-RESYNC-MOUNT/mount_solve.json").read_text(encoding="utf-8"))
+    of = {"shot_190gr_1416N_m8": "shot", "latched_580N_m8": "latched", "dry_fire_5050N_m8": "dry"}
     for lc, s in tens_metas.items():
         meta = json.loads((FIELDS_DIR / "Tensioner" / f"{lc}.json").read_bytes())
         assert meta["format"] == "px2.fe_field" and meta["version"] == "1.1"
@@ -122,8 +122,8 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
         # shown peak = solved peak within 0.1 %: the written colours, outside the regions marked not judged
         row, skip = solved[of[lc]], [v for n in meta["not_converged"] for v in n["vertices"]]
         assert meta["fe_key"] == row["key"] and meta["scaling"]["ref_load_N"] == row["Ts_N"]
-        # shot and dry fire peak at the slot's edge; latched, the joint is steady screw clamp and the cable's peak is the corner
-        peak = row["rear_corner_MPa"][0] if lc.startswith("latched") else row["slot_edge_MPa"]
+        # outside the knob joint the arm peaks at its pocket corner in all three
+        peak = row["max_vm_MPa"]["pocket corner"]
         assert meta["governing_peak"]["fe_vm_MPa"] == pytest.approx(peak, abs=0.06)
         assert np.delete(vm.astype(float), skip).max() == pytest.approx(meta["governing_peak"]["fe_vm_MPa"], rel=1e-3)
 

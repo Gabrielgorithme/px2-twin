@@ -98,6 +98,7 @@
   "2026-12-27_PAD-TURN.json": "not read yet: PAD-TURN change record (one mate of A. Slider re-pointed, the four rear-pin pads turned back in PX2's Preload): file hashes and limits before/after; no part changed, no drift row comes from it",
   "2026-12-27_HANDLE-CAD-PARTS.json": "not read yet: HANDLE-CAD-PARTS change record (new files only: the folding handle's metal parts, middle and side woods, cheeks, layout and bought parts): SHA-256 of each new file; no existing file changed, no drift row comes from it",
   "2026-12-27_HANDLE-CAD-BODY.json": "not read yet: HANDLE-CAD-BODY change record (HandleStock, HandleLeft, HandleRight, HandleMiddle rebuilt 21 mm shorter for the folding handle, HandleLinkLong's second configuration given its material, mates of A. Handles and PX2): SHA-256, volumes and masses before/after; no drift row comes from it",
+  "2026-12-27_CAD-SYNC_export.json": "not a CAD reading of twin parameters: CAD-SYNC frame-check reference for tools/mesh_pipeline.py --snapshot (Load-pose cam axle measured in SolidWorks for the export of the same date); drift reads nothing from it",
   "2026-12-27_HANDLE-CAD-ASM.json": "not read yet: HANDLE-CAD-ASM change record (the folding handle in A. Handles, configurations Down and Folded, the old swivel handle out, HandleStock without Sketch16, the two cheeks rounded R2): SHA-256 before/after, masses, errors; no drift row comes from it"
  },
  "exports": {
@@ -118,6 +119,7 @@
   "2026-12-07_p2": "not read yet: CAD-Z Prototype 2 read-only export pack (STEP AP214 PX2_2026-12-07.STEP, BOM with materials and DESIGN_LOCK notes, 115 STL meshes in pose, mass_properties_load.json & mass_properties_preload.json cross-checked against SolidWorks IMassProperty2 within -0.092% [holds no mass_properties.json, so shot_energy.masses cad_export='auto' and bolt still read 2026-11-30_v1], 5-pose interference check, live CAD vs p2_pick drift report, and TRIG-CHK1/TRIG-CHK2/BAL-04 result tables)",
   "2026-12-22_CAD-RESYNC-NEXT_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
   "2026-12-25_CAD-RESYNC-LAST_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
-  "2026-12-25_CAD-RESYNC-LAST_cam": "not read by drift: mass record of the smooth cam in his CAD since 12-24 (LeftCam and MirrorLeftCam: mass 19.388 g, CoM and inertia about the axle, part frame, TWIN-MESH's layout); read by px2_twin.twin.build (p2_sized cam_mass_properties) as shot_dynamics mass overrides; holds no mass_properties.json"
+  "2026-12-25_CAD-RESYNC-LAST_cam": "not read by drift: mass record of the smooth cam in his CAD since 12-24 (LeftCam and MirrorLeftCam: mass 19.388 g, CoM and inertia about the axle, part frame, TWIN-MESH's layout); read by px2_twin.twin.build (p2_sized cam_mass_properties) as shot_dynamics mass overrides; holds no mass_properties.json",
+  "2026-12-27_CAD-RESYNC-MOUNT_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json"
  }
 }

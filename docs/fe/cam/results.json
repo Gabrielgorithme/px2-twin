@@ -28,7 +28,7 @@
    24.07554
   ],
   "com_B_diff_vs_cad_mm": 0.00011,
-  "com_B_diff_vs_glb_mm": 0.81622,
+  "com_B_diff_vs_glb_mm": 0.8162,
   "step_bbox_part_mm": [
    -36.4175,
    -36.3637,
@@ -45,8 +45,8 @@
    121.2051,
    27.5176
   ],
-  "glb_mesh_set": "px2_2026-12-25",
-  "glb_sha256": "09cc22dace49c99666a6691bc1e2c4c407fefeccc57cc2dc39481a81479b122e",
+  "glb_mesh_set": "px2_2026-12-27",
+  "glb_sha256": "661e812d3ac7ca6e3ea0bac08359ed807891189f6e486d527531cb7625244176",
   "glb_group_shift_left_B_mm": [
    -0.214908,
    0.904797,
@@ -79,9 +79,9 @@
   ],
   "mirror_cad_volume_diff_mm3": 0.0078,
   "mirror_cad_com_y_sum_mm": -1e-05,
-  "mirror_glb_bbox_err_mm": 0.00342,
-  "mirror_glb_median_vertex_dist_mm": 6e-06,
-  "mirror_glb_p95_vertex_dist_mm": 0.25041,
+  "mirror_glb_bbox_err_mm": 0.00347,
+  "mirror_glb_median_vertex_dist_mm": 9.5e-05,
+  "mirror_glb_p95_vertex_dist_mm": 0.250407,
   "mirror_relation_verified": true
  },
  "load_cases": {

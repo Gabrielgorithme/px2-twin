@@ -365,13 +365,12 @@ def test_real_midplate_moving_export_shared_urls_and_check_file(tmp_path):
     assert orig["scaling"]["files"] == mir["scaling"]["files"]
 
     # Reference peak and self-checks unchanged
-    # CAD-RESYNC-1220 12-21 re-solve f0ecc4a2 on the 12-21 T-bone plate (37470a4b: 135.78 / 0.2984; b7aa265e: 121.27,
-    # 051d2348: 116.96, 0be9d: 115.26; the same unconverged groove-edge corner); twin peak on the display-mesh vertex at
-    # the FE peak node (MAINRED-1219). Re-recorded under Gabriel's 12-13 "Yes, if shown" (run2/lock/5_test_edits.md).
-    assert orig["governing_peak"]["fe_vm_MPa"] == 134.77
-    assert orig["governing_peak"]["twin_vm_MPa"] == 134.77
-    # u 0.2962 -> 0.293: same stress, divided by 460 MPa instead of 455 (ALLOWABLE-7075, one source for 7075-T6)
-    assert orig["governing_peak"]["twin_u"] == 0.293
+    # CAD-RESYNC-MOUNT 12-27 re-solve c0202d8c on the plate of 12-26 (PLATE-CAD). Before: f0ecc4a2 134.77 / 0.293 at the unconverged
+    # groove-edge corner (2.3, 6.2, 10.7), a mesh 16 times denser there; meshed from the CAD's STEP that corner reads 49 MPa and
+    # the highest judged spot is (-4.06, 6.40, 15.59). Re-recorded under Gabriel's 12-13 "Yes, if shown" (run2/lock/5_test_edits.md).
+    assert orig["governing_peak"]["fe_vm_MPa"] == 71.49
+    assert orig["governing_peak"]["twin_vm_MPa"] == 71.49
+    assert orig["governing_peak"]["twin_u"] == 0.1554
     chk = orig["scaling"]["check"]
     assert chk["max_dec_err_comp_MPa_per_N"] <= chk["limit_2eps_MPa_per_N"]
     assert chk["max_dec_err_vm_MPa_per_N"] <= chk["limit_2eps_MPa_per_N"]

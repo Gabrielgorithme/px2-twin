@@ -18,7 +18,15 @@ FIELDS = REPO / "data" / "fe_fields"
 # what a 7075 part may be judged at: yield, 25 000-cycle fatigue, shear yield, first yield and shakedown under a line
 # contact (all follow 460 / 338), and the pin-bearing guideline (0_rules_and_sources.md row 9)
 OK_7075 = {A.SY_7075_MPA, A.FATIGUE_7075_25K_MPA, A.SHEAR_7075_MPA, A.LINE_CONTACT_7075_MPA, A.SHAKEDOWN_7075_MPA, 250.0}
+# the two rear limb holders were 6061-T6 until Gabriel chose 7075 on 12-27 (HOLDER-METAL). A solve of the 6061 part keeps
+# its own metal's 276 MPa, as history only: superseded in the FE manifest, or in the dated folder of an older mesh set
+OLDER_6061 = {"part": "RearLimbHolder", "allowable": 276.0, "name": "6061-T6 Sy 276 MPa", "variant": "px2_2026-12-14"}
 STEEL_VARIANT = ("Sear", "px2_2026-12-14")  # the 12-14 sear was 4140 steel (655 MPa): a dated variant of another part
+
+
+def is_older_6061(part: str, m: dict) -> bool:
+    return (re.split(r"[#_]", part)[0] == OLDER_6061["part"] and m["allowable_MPa"] == OLDER_6061["allowable"]
+            and m["allowable_name"].startswith(OLDER_6061["name"]))
 
 
 def is_7075(product: str) -> bool:
@@ -53,10 +61,15 @@ def test_effort_rows():
 
 
 def test_field_studies_and_exported_fields():
+    from tools.fe import twin
+
+    live = {(e["part"], e["load_case"]) for e in twin.manifest_entries()}
     seen = 0
     for p in [FIELDS / "manifest.json", *sorted((FIELDS / "manifest.d").glob("*.json"))]:
         for e in json.loads(p.read_text(encoding="utf-8")).get("entries", []):
             if e.get("allowable_MPa") is not None and is_7075(e["part"]):
+                if (e["part"], e["load_case"]) not in live and is_older_6061(e["part"], e):
+                    continue
                 seen += 1
                 assert e["allowable_MPa"] in OK_7075, (p.name, e["part"], e["load_case"], e["allowable_MPa"])
     assert seen >= 20
@@ -67,6 +80,8 @@ def test_field_studies_and_exported_fields():
             continue
         m = json.loads(p.read_text(encoding="utf-8"))
         if isinstance(m, dict) and m.get("allowable_MPa") is not None and is_7075(m.get("part", rel[0])):
+            if rel[1] == OLDER_6061["variant"] and is_older_6061(rel[0], m):
+                continue
             fields += 1
             assert m["allowable_MPa"] in OK_7075, (rel, m["allowable_MPa"])
             assert not re.search(r"\b(503|455|276|369\.8|358\.9)\b", m["allowable_name"]), (rel, m["allowable_name"])

@@ -64,11 +64,17 @@ def test_manifest_entries_and_fields(man):
     assert {"CableKnob#1", "EccentricBush#1"} <= parts
     assert "ExtLimbClamp#1" in parts or ("ExtLimbClamp#1" in {e["part"] for e in held["entries"]}
                                          and "DESIGN_LOCK 3" in held["reason"])
+    # CAD-RESYNC-MOUNT: the new mount's knob replaced the three knob fields; their files are in _archive
+    new = json.loads((MAN.parent / "CAD-RESYNC-MOUNT.json").read_text(encoding="utf-8"))
+    gone = {(q["part"], q["load_case"]) for q in new["supersedes"]} & {(e["part"], e["load_case"]) for e in man}
+    assert {p for p, _ in gone} == {"CableKnob#1", "CableKnob#2"} <= {e["part"] for e in new["entries"]}
     seen = set()
     for e in man:
         assert (e["part"], e["load_case"]) not in seen
         seen.add((e["part"], e["load_case"]))
         assert e["case_group"] in ("latched", "shot_peak", "dry_fire")
+        if (e["part"], e["load_case"]) in gone:
+            continue
         names = [e["part"]] + [m if isinstance(m, str) else m["part"] for m in e.get("mirror_parts", [])]
         for p in names:
             d = REPO / "data" / "fe_fields" / p.replace(" ", "_").replace("#", "__")

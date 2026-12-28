@@ -35,9 +35,15 @@ def test_guide_is_the_cad_the_twin_draws():
 
 
 def test_guide_profile_within_0_05_of_the_cad(guide):
-    # floor: SolidWorks' own read of the part in the assembly (CAD-E: 23.614 + 0.003196 x), not the mesh
+    # floor: SolidWorks' own read of the part's place in the assembly (the trough's bottom is the part's z 0), not the
+    # mesh. CAD-E read 23.614 + 0.003196 x; since the read of 12-27 the guide sits 0.008 lower: 23.606 + 0.003196 x
+    rec = json.loads((co.REPO / "data/cad_sync/records/2026-12-27_resyncmount.json").read_text(encoding="utf-8"))
+    T = rec["parts"]["BoltGuide"]["instances"][0]["transform"]
+    slope = T[2] / T[0]
+    z0 = T[11] - slope * T[9]
+    assert (z0, slope) == pytest.approx((23.606, 0.003196), abs=5e-4)
     xs = np.linspace(guide.x_rear, guide.x_front, 200)
-    assert np.abs(guide.floor(xs) - (23.614 + 0.003196 * xs)).max() < 0.005
+    assert np.abs(guide.floor(xs) - (z0 + slope * xs)).max() < 0.005
     assert guide.floor_dev < 0.01 and guide.R == pytest.approx(3.0, abs=0.02)
     assert (guide.x_rear, guide.x_front) == pytest.approx((-171.14, -12.81), abs=0.06)
     # wall top: another cut of the same export (trimesh's plane section through the wall), both ways
@@ -64,8 +70,19 @@ def test_guide_profile_within_0_05_of_the_cad(guide):
 
 def test_string_clears_the_rear_part_of_todays_guide(guide):
     gc = gr.RealClearance(guide)
-    worst = min(25.389 - gc.z_needed(x, y) for x in np.arange(-171.0, -26.5, 4.0) for y in np.arange(-4.8, 4.81, 0.4))
-    assert 0.2 < worst < 0.4
+    ys = np.arange(-4.8, 4.81, 0.4)
+
+    def worst(xs):
+        return min(25.389 - gc.z_needed(x, y) for x in xs for y in ys)
+
+    # everywhere the design bolt's string goes (190 gr, simulated), and on to the start of the round at the slope's foot
+    assert gr.SHOT_STRING_X < gr.FOOT_X[0]
+    assert 0.2 < worst([*np.arange(-171.0, gr.FOOT_X[0], 4.0), gr.SHOT_STRING_X, gr.FOOT_X[0]]) < 0.4
+    # a pin of the guide's shape on the round, not a clearance limit: GUIDE-LUG's R20 (12-27, was R2) leaves 0.10 mm at
+    # x -27 where there was 0.21. On today's model an ordinary shot's string gets this far with a 250 or 400 gr bolt
+    # (string_front.json); whether it touches and how hard is task STRING-FRONT's
+    assert worst([-27.0]) == pytest.approx(0.103, abs=0.01)
+    assert min(25.389 - gr.RealClearance(gr.load(gr.FOOT_R2_SET)).z_needed(-27.0, y) for y in ys) == pytest.approx(0.21, abs=0.01)
 
 
 def test_need_and_hold_ratio():
@@ -110,10 +127,20 @@ def test_shaft_gap_is_the_rail_models_own_lift(guide):
 
 def test_raised_wall_keeps_the_cad_shape(guide):
     xs = np.arange(-25.4, -13.0, 0.01)
-    today, guide = guide, gr.load(gr.WALL_178_SET)  # the raise was sized on the 1.78 mm wall
-    for g in (today, guide):
+    # the raise was sized on the 1.78 mm wall and drawn 12-23 with the R2 foot, which `raised` keeps
+    today, r2, guide = guide, gr.load(gr.FOOT_R2_SET), gr.load(gr.WALL_178_SET)
+    for g in (r2, guide):
         assert np.abs(gr.raised(g, 0.0, xs) - g.wall(xs)).max() < 0.02
-    assert np.abs(gr.raised(guide, 0.2, xs) - today.wall(xs)).max() < 0.02  # and is what his CAD has now
+    assert np.abs(gr.raised(guide, 0.2, xs) - r2.wall(xs)).max() < 0.02  # and is what his CAD had until 12-27
+    # today: the same wall ahead of the foot's R20 round (GUIDE-LUG), and inside the round the R20 arc between the flat
+    # strip and the 20 deg slope
+    ahead = xs > gr.FOOT_X[1]
+    assert np.abs(gr.raised(guide, 0.2, xs) - today.wall(xs))[ahead].max() < 0.02
+    x = np.arange(gr.FOOT_X[0], gr.FOOT_X[1], 0.01)
+    flat = float(today.wall(-31.0)[0])
+    arc = flat + 20.0 - np.sqrt(20.0 ** 2 - (x - gr.FOOT_X[0]) ** 2)
+    assert np.abs(today.wall(x) - arc).max() < 0.05
+    assert (today.wall(x) - r2.wall(x)).min() > -0.02  # metal added only
     up = gr.raised(guide, 0.2, xs)
     assert up.max() == pytest.approx(guide.wall(xs).max() + 0.2)
     assert (up - guide.wall(xs)).min() > -0.02  # metal added only, slopes where they were
