@@ -1,0 +1,98 @@
+{
+ "label": "simulated, still 100 N, elastic; one plate",
+ "cad": "SliderBody_OutPlateV2.SLDPRT 68751e4c, records 2026-12-25 and 2026-12-27",
+ "cases": {
+  "mesh 1": {
+   "down_100": {
+    "fe_key": "58f5c015486fbe72",
+    "nodes": 83458,
+    "equilibrium": true,
+    "slot_end_MPa": 566.9,
+    "nose_MPa": 307.8,
+    "under_load_MPa": 380.4,
+    "moves_um": 2913.5,
+    "warnings": []
+   },
+   "down_155": {
+    "fe_key": "408466ddf5063ff1",
+    "nodes": 83576,
+    "equilibrium": true,
+    "slot_end_MPa": 239.5,
+    "nose_MPa": 23.8,
+    "under_load_MPa": 44.0,
+    "moves_um": 111.3,
+    "warnings": []
+   },
+   "down_140": {
+    "fe_key": "a77ef07be076a387",
+    "nodes": 83422,
+    "equilibrium": true,
+    "slot_end_MPa": 455.0,
+    "nose_MPa": 83.2,
+    "under_load_MPa": 139.9,
+    "moves_um": 640.3,
+    "warnings": []
+   },
+   "down_120": {
+    "fe_key": "de882a3dc4da4aa7",
+    "nodes": 83233,
+    "equilibrium": true,
+    "slot_end_MPa": 582.6,
+    "nose_MPa": 193.7,
+    "under_load_MPa": 284.0,
+    "moves_um": 1870.8,
+    "warnings": []
+   },
+   "down_80": {
+    "fe_key": "274bd98f825325df",
+    "nodes": 83551,
+    "equilibrium": true,
+    "slot_end_MPa": 458.7,
+    "nose_MPa": 390.2,
+    "under_load_MPa": 390.4,
+    "moves_um": 3033.6,
+    "warnings": []
+   },
+   "down_60": {
+    "fe_key": "4e2b1addc17b199a",
+    "nodes": 83686,
+    "equilibrium": true,
+    "slot_end_MPa": 304.8,
+    "nose_MPa": 405.2,
+    "under_load_MPa": 311.1,
+    "moves_um": 2149.5,
+    "warnings": []
+   },
+   "down_50": {
+    "fe_key": "f6f9980724331bc6",
+    "nodes": 83306,
+    "equilibrium": true,
+    "slot_end_MPa": 220.5,
+    "nose_MPa": 377.7,
+    "under_load_MPa": 245.9,
+    "moves_um": 1507.4,
+    "warnings": []
+   },
+   "down_43": {
+    "fe_key": "e51af186e2c21db6",
+    "nodes": 83700,
+    "equilibrium": true,
+    "slot_end_MPa": 167.6,
+    "nose_MPa": 341.7,
+    "under_load_MPa": 195.4,
+    "moves_um": 1063.9,
+    "warnings": []
+   },
+   "down_35": {
+    "fe_key": "e6cb824f83439e8f",
+    "nodes": 83710,
+    "equilibrium": true,
+    "slot_end_MPa": 110.2,
+    "nose_MPa": 282.8,
+    "under_load_MPa": 136.0,
+    "moves_um": 618.2,
+    "warnings": []
+   }
+  }
+ }
+}
