@@ -2,11 +2,11 @@
 HANDLE-MILL-REST's solve (cross.py: its loads, holds, both holes 30 degrees off the link's line) with another hole:
   smooth     3.0 all through (REST's), here only to compare
   thread     M3 right down to the bore: 2.5 with V grooves, 60 degrees, 0.5 apart, 0.27 deep, root R0.05
-  plainNN    the first N.N mm at the bore plain 3.2, thread beyond
-  dogNN      the first N.N mm at the bore only 2.5 (no thread there: a set screw with a 2 mm dog point reaches through), thread beyond
+  plainNN    the first N.N mm at the bore plain 3.2, thread beyond (can't be cut: the bore's side is only reached through the thread; never solved)
+  dogNN      the first N.N mm at the bore only 2.5 (no thread there: a set screw with a 2 mm dog point reaches through), thread beyond. The final one: dog10
 The V grooves are rings, four of them nearest the bore in the hole where the peak is (PEAK: long link at the bow end, short link at the handle end); farther out, and in the other hole, smooth 3.0.
   ...bR      the edge of hole and bore rounded by R (hundredths of a mm)
-Run: python links.py long:plain10b20 short:plain10b20 [--mesh] [--fine]"""
+Run: python links.py long:dog10 short:dog10 [--mesh] [--fine]"""
 import json
 import sys
 from pathlib import Path
@@ -63,7 +63,7 @@ def bodies(link, how):
         return str(f)
     S.begin("link")
     a = C.long_link() if link == "long" else S.short_link(True)
-    first = {"plain": 1.6, "dog": 1.25, "thread": 1.25, "smooth": 1.5}[kind]
+    first = {"plain": 1.6, "dog": 1.25, "thread": 1.25, "smooth": 1.5}[kind]      # "thread": leaves a 0.2 thin lip in the other hole, its 1438 MPa there means nothing
     n = n or 1e-3
     for c, w in holes(link):
         a = S.cut(a, bar(c, w, y, first, 0, 4 + n + 1e-3))

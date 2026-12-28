@@ -5,9 +5,9 @@
 **In short**
 - Same handle in the hand. From outside you'd only notice a 3 mm narrower plate behind the bow, a small nose under it, and two pin ends standing 0.6 mm proud.
 - **26 times on the machine instead of about 45**, and 3 tilted ones instead of 11 or more.
-- Two places in the old drawing could not be cut at all, and one part (the long link) would have broken in a hard knock. All three are gone.
-- The key can now go 1 mm deeper than its normal place when it locks. Before, it was stopped after 0.1 mm, so a little wear or dirt could have left the handle loose.
-- @WORST
+- Two places in the old drawing could not be cut at all, and one part (the long link) was over its limit in a hard knock. All three are gone.
+- The key can now go 1 mm deeper than its normal place when it locks. Before, it was stopped after 0.1 mm, so a little wear or dirt could have left the handle loose. That took small changes in five parts.
+- **Not finished yet:** the knock test of all the final parts together is still waiting for the solver. The parts passed it before the last small changes (the worst one used 78 % of what the metal can take). Don't cut before that is done.
 
 Orange in the pictures = changed.
 
@@ -37,13 +37,13 @@ Orange in the pictures = changed.
 
 ## 5. The bow body, three parts
 ![middle part](plan/pic_body.png)
-- **Better:** the hook's inner corner is much rounder. It is the most loaded spot of the handle and got 20 % calmer. The hook sits 0.5 mm more to the front, for the key's extra travel. Some screw holes ran into each other; they are shorter now.
+- **Better:** the hook's inner corner is much rounder. It was the most loaded spot of the handle; the bigger round took a fifth off it. The hook's neck sits 0.5 mm further back, for the key's extra travel. Some screw holes ran into each other; they are shorter now.
 - **Easier:** two sides each, then the top edge of all three bolted together. No part stands on its end any more.
 - **Still hard:** that last cut on the bolted stack. It's worth it, the rail needs one flat seat.
 
 ## 6. The links and the thumb lever
 ![links](plan/pic_links.png)
-- **Better:** the little screw holes moved to where the metal has the least to do. As drawn, the long link was over its limit in a hard knock. @LINKS Every one of the small screws can be reached with the handle down; one of them couldn't at any angle.
+- **Better:** the little screw holes moved to where the metal has the least to do. As drawn, the long link was over its limit in a hard knock; now it is under. The thread stops 1 mm before the pin, because its grooves would add stress right there, so the screws have a thin tip. Every one of the small screws can be reached with the handle down; one of them couldn't at any angle.
 - **Easier:** both holes of a link point the same way, so one tilted set-up instead of two.
 - **Still hard:** those holes start on a slope. Mill a small flat spot first.
 - The lever only gets a slightly rounder corner.
@@ -52,7 +52,7 @@ Orange in the pictures = changed.
 **Must have**
 - 8 mm and 4 mm reamers (the 2 to 10 mm set already on the list has both).
 - One long 4 mm cutter with a 1 mm corner round, 75 mm long, plain shank: about 8 EUR.
-- Two pins 8 x 30 with an M5 thread in the end, and nine tiny M3 screws.
+- Two pins 8 x 30 with an M5 thread in the end, and nine tiny M3 screws, six of them with a thin tip ("dog point").
 
 **Nice to have:** a cheap dial gauge, to see how true a cutter runs.
 

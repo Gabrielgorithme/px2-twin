@@ -60,12 +60,20 @@ Ridges, groove and the riser's clamping stay as they are: RISER-FLAT found them 
 | Long links | `Root_R` of the notches | 2.0 | **2.2** |
 | Short link | set-screw holes | at both crowns | **both parallel, 30 degrees off the link's line**, leaving away from the seat |
 | Short link | flat that stops the fold | to size | **0.2 of stock**, fitted at assembly until the key has 1 mm of travel left |
-| Both | set-screw holes at the pin's bore | M3 to the bore | @HOLE |
+| Both | set-screw holes at the pin's bore | M3 to the bore | **no thread in the last 1.0 mm before the bore** (2.5 drill hole stays plain there), and a set screw with a 2 mm dog point that reaches through. Tapping: a pin in the bore, tap until it touches; its lead leaves about that length unfinished. A plain 3.2 start can't be made: the bore's wall is only reached through the thread. *Its solve is still queued* |
 | Both | bores | 8 | **8H7** |
 | Lever | `Neck_R` | 2.0 | **2.2** |
 
 ## 7. Bought
-Pins B and B0: **8 x 30 with M5 thread at one end** instead of 8 x 28 (8 x 32 if their chamfer is longer than 1.6). Set screws, two on top of each other in the slanting holes: four M3x5, one M3x4, four M3x3. The rest as listed today.
+Pins B and B0: **8 x 30 with M5 thread at one end** instead of 8 x 28 (8 x 32 if their chamfer is longer than 1.6). **Notches for the 2 mm points: 2.6 long, 0.5 deep, same middle (11.9 from the bow's middle on the long pins)**, was 3.6 for a flat 3 mm end: the pin can still shift only 0.3, and the notch ends 0.2 before the pin's chamfer. Set screws, M3 with **dog point** (DIN 915, point 2.0 across, 1.5 long; stock) against the pins: two M3x5 and four M3x4; flat ones on top in the slanting holes: two M3x5, one M3x3.
+
+| Hole | Against the pin, dog point | On top, flat |
+|---|---|---|
+| Long links, handle end (11.4 deep), each | M3x5 | M3x5 |
+| Long links, bow end (4.0 deep), each | M3x4 | - |
+| Short link, bow end (7.6 deep) | M3x4 | M3x3 |
+| Short link, handle end (3.5 deep) | M3x4, ends flush | - |
+ The rest as listed today.
 
 ## Hard features that stay
 | Where | What | Why it stays |

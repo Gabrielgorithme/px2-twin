@@ -1,16 +1,16 @@
 {
  "job left": {
-  "says": "Set-up 1, inside up: takes 249.9 cm3; finishes 8780 mm2 of faces; 32.9 mm2 not cut: corner too tight for the cutter; 61.1 mm2 not cut: left by the plan (depth, area or tab)\nSet-up 2, outside up, head seats: takes 3.1 cm3; finishes 482 mm2 of faces; 0.8 mm2 not cut: corner too tight for the cutter; 8379 mm2 not cut: left by the plan (depth, area or tab); 4 mm flat: walls stand 6.0 mm higher than its 12 mm of flutes; without a relieved neck the shank rubs; 4 mm flat: to get everywhere it should stick out 24 mm, it has 20\nSet-up 3, outside up: takes 289.7 cm3; finishes 8379 mm2 of faces; 0.2 mm2 not cut: corner too tight for the cutter; 0.2 mm2 not cut: clamp in the way; 0.5 mm2 not cut: holder or shank hits first; 4 mm flat: walls stand 5.9 mm higher than its 12 mm of flutes; without a relieved neck the shank rubs\nAll together: 3 set-ups, very roughly 7.83 h, assumed. Still uncut: 3.4 mm2 (no cutter from these sides sees it (undercut, or a side not cut yet)), 0.2 mm2 (corner too tight for the cutter), 0.2 mm2 (clamp in the way), 0.5 mm2 (holder or shank hits first). Metal still on the part: 1.04 cm3.",
+  "says": "Set-up 1, inside up: takes 249.9 cm3; finishes 8786 mm2 of faces; 32.9 mm2 not cut: corner too tight for the cutter; 61.1 mm2 not cut: left by the plan (depth, area or tab)\nSet-up 2, outside up, head seats: takes 3.1 cm3; finishes 482 mm2 of faces; 0.8 mm2 not cut: corner too tight for the cutter; 8373.6 mm2 not cut: left by the plan (depth, area or tab); 4 mm flat: walls stand 6.0 mm higher than its 12 mm of flutes; without a relieved neck the shank rubs; 4 mm flat: to get everywhere it should stick out 24 mm, it has 20\nSet-up 3, outside up: takes 289.7 cm3; finishes 8374 mm2 of faces; 0.2 mm2 not cut: corner too tight for the cutter; 0.2 mm2 not cut: clamp in the way; 0.5 mm2 not cut: holder or shank hits first; 4 mm flat: walls stand 5.9 mm higher than its 12 mm of flutes; without a relieved neck the shank rubs\nAll together: 3 set-ups, very roughly 7.83 h, assumed. Still uncut: 3.4 mm2 (no cutter from these sides sees it (undercut, or a side not cut yet)), 0.2 mm2 (corner too tight for the cutter), 0.2 mm2 (clamp in the way), 0.5 mm2 (holder or shank hits first). Metal still on the part: 1.00 cm3.",
   "steel_heads_in_place": 3,
   "inside up": {
    "uncut_mm2": {
-    "hidden": 8771.4,
+    "hidden": 8766.0,
     "tight": 32.9,
     "on purpose": 61.1
    },
    "left": [
     {
-     "mm3": 292521.98,
+     "mm3": 292497.66,
      "part_box": [
       [
        -68.0,
@@ -48,11 +48,11 @@
    "uncut_mm2": {
     "hidden": 3.4,
     "tight": 0.8,
-    "on purpose": 8379.0
+    "on purpose": 8373.6
    },
    "left": [
     {
-     "mm3": 290724.35,
+     "mm3": 290691.71,
      "part_box": [
       [
        -68.0,
@@ -218,10 +218,10 @@
    },
    "left": [
     {
-     "mm3": 668.67,
+     "mm3": 624.64,
      "part_box": [
       [
-       -9.2,
+       -2.4,
        -108.8,
        7.0
       ],
@@ -248,7 +248,7 @@
      ]
     },
     {
-     "mm3": 104.83,
+     "mm3": 106.82,
      "part_box": [
       [
        -62.0,
@@ -256,7 +256,7 @@
        9.0
       ],
       [
-       -29.6,
+       -29.2,
        -1.2,
        9.4
       ]
@@ -338,6 +338,21 @@
      ]
     },
     {
+     "mm3": 0.58,
+     "part_box": [
+      [
+       19.2,
+       7.6,
+       9.0
+      ],
+      [
+       21.2,
+       9.2,
+       9.4
+      ]
+     ]
+    },
+    {
      "mm3": 0.51,
      "part_box": [
       [
@@ -348,21 +363,6 @@
       [
        28.4,
        -110.8,
-       9.4
-      ]
-     ]
-    },
-    {
-     "mm3": 0.38,
-     "part_box": [
-      [
-       10.4,
-       -102.0,
-       9.0
-      ],
-      [
-       11.6,
-       -100.8,
        9.4
       ]
      ]

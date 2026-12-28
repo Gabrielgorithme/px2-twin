@@ -103,5 +103,43 @@
    "0.25": {},
    "0.45": {}
   }
+ },
+ "slide": {
+  "folded, moves": [
+   "bone left",
+   "wood left",
+   "lever",
+   "crank pin"
+  ],
+  "off_first": [
+   "long link left",
+   "set screw A0",
+   "set screw A",
+   "set screw B0 left",
+   "set screw B0 right",
+   "set screw B left",
+   "set screw B right",
+   "lever screw",
+   "clamp screw 1",
+   "clamp screw 2",
+   "clamp screw 3",
+   "pin B"
+  ],
+  "stays, among others": [
+   "lever pin",
+   "spacers",
+   "core",
+   "key"
+  ],
+  "worst_overlap_mm3_at_mm_out": {
+   "bone left / lever pin": [
+    0.34,
+    0.0
+   ],
+   "lever / lever pin": [
+    0.06,
+    0.0
+   ]
+  }
  }
 }
