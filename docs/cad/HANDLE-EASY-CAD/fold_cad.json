@@ -84,5 +84,169 @@
   "way 1, in 0.95: key / long link left": 0.74,
   "way 1, in 0.95: key / long link right": 0.74,
   "way 1, in 0.95: lever / lever pin": 0.06
+ },
+ "fold": {
+  "meshes_thinned_within_mm": 0.004,
+  "positions": 47,
+  "overlaps_worst_mm3_at_way_at_pull": {
+   "lever / lever pin": [
+    0.07,
+    0,
+    0.6
+   ],
+   "long link left / key": [
+    0.05,
+    1,
+    0
+   ],
+   "long link right / key": [
+    0.06,
+    1,
+    0
+   ]
+  },
+  "least_gap_mm_at_way_at_pull": {
+   "key / long link left": [
+    0.0,
+    1,
+    0
+   ],
+   "key / long link right": [
+    0.0,
+    1,
+    0
+   ],
+   "bone left / body middle": [
+    0.0,
+    0,
+    0
+   ],
+   "bone right / body middle": [
+    0.0,
+    0,
+    0
+   ],
+   "long link left / key": [
+    0.0,
+    1,
+    0
+   ],
+   "long link right / key": [
+    0.0,
+    1,
+    0
+   ],
+   "bow piece / short link": [
+    0.008,
+    1,
+    5.4
+   ],
+   "key / bone left": [
+    0.031,
+    0,
+    0
+   ],
+   "key / bone right": [
+    0.031,
+    0,
+    0
+   ],
+   "key / body middle": [
+    0.04,
+    0,
+    0
+   ],
+   "bow piece / long link left": [
+    0.2,
+    0,
+    0
+   ],
+   "bow piece / long link right": [
+    0.2,
+    0,
+    0
+   ],
+   "bone left / short link": [
+    0.2,
+    0.996,
+    3.0
+   ],
+   "bone left / long link left": [
+    0.2,
+    0,
+    0
+   ],
+   "bone right / short link": [
+    0.2,
+    0,
+    0
+   ],
+   "bone right / long link right": [
+    0.2,
+    0.996,
+    3.0
+   ],
+   "lever / bone left": [
+    0.2,
+    0,
+    0
+   ],
+   "key / core": [
+    0.217,
+    1,
+    2.7
+   ],
+   "bow piece / bone left": [
+    0.301,
+    0,
+    0
+   ],
+   "bow piece / bone right": [
+    0.301,
+    0,
+    0
+   ],
+   "bone left / bow piece": [
+    0.301,
+    0,
+    0
+   ],
+   "bone right / bow piece": [
+    0.301,
+    0,
+    0
+   ],
+   "bone left / body left": [
+    0.5,
+    0,
+    5.4
+   ],
+   "bone left / cheek left": [
+    0.5,
+    0,
+    5.4
+   ],
+   "bone right / body right": [
+    0.5,
+    0,
+    5.4
+   ],
+   "bone right / cheek right": [
+    0.5,
+    0,
+    5.4
+   ],
+   "lever / wood left": [
+    0.945,
+    0,
+    0.6
+   ],
+   "bow piece / pin B": [
+    1.551,
+    0,
+    0
+   ]
+  },
+  "same_group_overlaps_mm3": {}
  }
 }

@@ -1,0 +1,1352 @@
+{
+ "HandleKey": {
+  "sketch_quality": "**HandleKey: editable yes, agent standard yes.** \n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Rod | yes | 16 | 14 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_FirstBar | yes | 8 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_SecondBar | yes | 10 | 8 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_Groove | yes | 6 | 4 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Wedge | yes | 10 | 7 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_CrankSlot | yes | 4 | 4 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_Crown | yes | 7 | 8 | 0 | 0 | 1 | 0 | yes | yes |\n\n9 features, 0 sketched ones under 0.5 mm3 (None = not measured); 51 sketch dimensions.",
+  "flat_mill": {
+   "best_axis": "y",
+   "fails_per_axis": {
+    "x": 12,
+    "y": 7,
+    "z": 15
+   },
+   "fails": [
+    {
+     "level": "FAIL",
+     "what": "concave R1.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_BarFeet",
+     "at_mm": [
+      27.3,
+      -4.343,
+      7.307
+     ],
+     "radius_mm": 1.0
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R1.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_BarFeet",
+     "at_mm": [
+      27.3,
+      4.343,
+      7.307
+     ],
+     "radius_mm": 1.0
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R1.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_BarFeet",
+     "at_mm": [
+      15.493,
+      -4.343,
+      0.0
+     ],
+     "radius_mm": 1.0
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R1.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_BarFeet",
+     "at_mm": [
+      15.493,
+      4.343,
+      0.0
+     ],
+     "radius_mm": 1.0
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R0.5 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Cut_Groove",
+     "at_mm": [
+      12.185,
+      -4.054,
+      1.946
+     ],
+     "radius_mm": 0.5
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R0.5 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Cut_Groove",
+     "at_mm": [
+      12.189,
+      4.054,
+      1.946
+     ],
+     "radius_mm": 0.5
+    },
+    {
+     "level": "FAIL",
+     "what": "sharp internal corner along the tool axis (walls at 90\u00b0), length 7.40 mm",
+     "feature": "Boss_FirstBar/Boss_Rod",
+     "at_mm": [
+      9.2,
+      5.7,
+      1.8
+     ],
+     "radius_mm": 0.0
+    }
+   ]
+  },
+  "edit_test": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 3058.002,
+   "rows": [
+    {
+     "dimension": "Tip_R@Sketch_Wedge",
+     "old": 1.0,
+     "new": 1.1,
+     "unit": "mm",
+     "volume_change_mm3": -0.76,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Foot_R@Fillet_BarFeet",
+     "old": 1.0,
+     "new": 1.1,
+     "unit": "mm",
+     "volume_change_mm3": 0.98,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Groove_W@Sketch_Groove",
+     "old": 8.4,
+     "new": 8.5,
+     "unit": "mm",
+     "volume_change_mm3": -0.87,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Slot_R@Sketch_CrankSlot",
+     "old": 2.05,
+     "new": 2.15,
+     "unit": "mm",
+     "volume_change_mm3": -12.39,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  },
+  "patch_audit": "**HandleKey: 9 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|\n\n1 body comparisons failed in SolidWorks: read the rows as a minimum."
+ },
+ "HandleBowPiece": {
+  "sketch_quality": "**HandleBowPiece: editable yes, agent standard yes.** \n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Plate | yes | 4 | 3 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Pivots | yes | 0 | 4 | 0 | 3 | 0 | 0 | yes | yes |\n| Sketch_Ears | yes | 10 | 11 | 0 | 2 | 2 | 0 | yes | yes |\n| Sketch_Nose | yes | 10 | 8 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_Slot | yes | 6 | 4 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_M6 | yes | 3 | 3 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_M6Head | yes | 3 | 3 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Pins | yes | 2 | 1 | 0 | 1 | 0 | 0 | yes | yes |\n\n11 features, 0 sketched ones under 0.5 mm3 (None = not measured); 37 sketch dimensions.",
+  "flat_mill": {
+   "best_axis": "x",
+   "fails_per_axis": {
+    "x": 11,
+    "y": 12,
+    "z": 12
+   },
+   "fails": [
+    {
+     "level": "FAIL",
+     "what": "concave R3.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_EarFoot",
+     "at_mm": [
+      10.772,
+      -10.191,
+      -4.8
+     ],
+     "radius_mm": 3.0
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R3.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_EarFoot",
+     "at_mm": [
+      10.733,
+      10.235,
+      -4.8
+     ],
+     "radius_mm": 3.0
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R9.25 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Boss_Ears",
+     "at_mm": [
+      33.028,
+      6.7,
+      -22.553
+     ],
+     "radius_mm": 9.25
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R9.25 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Boss_Ears",
+     "at_mm": [
+      33.028,
+      -6.7,
+      -22.553
+     ],
+     "radius_mm": 9.25
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R1.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_NoseFoot",
+     "at_mm": [
+      6.152,
+      -3.207,
+      -19.529
+     ],
+     "radius_mm": 1.0
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R1.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_NoseFoot",
+     "at_mm": [
+      6.152,
+      3.207,
+      -19.529
+     ],
+     "radius_mm": 1.0
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R1.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_SlotFloor",
+     "at_mm": [
+      11.293,
+      -3.907,
+      -17.248
+     ],
+     "radius_mm": 1.0
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R1.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_SlotFloor",
+     "at_mm": [
+      11.293,
+      3.907,
+      -17.248
+     ],
+     "radius_mm": 1.0
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R1.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_SlotFloor",
+     "at_mm": [
+      11.293,
+      0.0,
+      -10.593
+     ],
+     "radius_mm": 1.0
+    },
+    {
+     "level": "FAIL",
+     "what": "sharp internal corner along the tool axis (walls at 90\u00b0), length 11.96 mm",
+     "feature": "Boss_Ears/Boss_Plate",
+     "at_mm": [
+      8.053,
+      -9.2,
+      -16.7
+     ],
+     "radius_mm": 0.0
+    },
+    {
+     "level": "FAIL",
+     "what": "sharp internal corner along the tool axis (walls at 90\u00b0), length 11.96 mm",
+     "feature": "Boss_Ears/Boss_Plate",
+     "at_mm": [
+      8.053,
+      9.2,
+      -16.7
+     ],
+     "radius_mm": 0.0
+    }
+   ]
+  },
+  "edit_test": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 16159.318,
+   "rows": [
+    {
+     "dimension": "Pin_D@Sketch_Pins",
+     "old": 8.02,
+     "new": 8.12,
+     "unit": "mm",
+     "volume_change_mm3": -25.39,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "EarA_R@Sketch_Ears",
+     "old": 6.9,
+     "new": 7.1,
+     "unit": "mm",
+     "volume_change_mm3": 67.53,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "EarB_R@Sketch_Ears",
+     "old": 7.5,
+     "new": 7.7,
+     "unit": "mm",
+     "volume_change_mm3": 79.41,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  },
+  "patch_audit": "**HandleBowPiece: 11 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|"
+ },
+ "HandleLinkLong": {
+  "sketch_quality": "**HandleLinkLong: editable yes, agent standard yes.** \n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Link | yes | 24 | 20 | 0 | 2 | 0 | 0 | yes | yes |\n| Sketch_SetScrewBow | yes | 7 | 5 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_SetScrewHandle | yes | 7 | 5 | 0 | 1 | 0 | 0 | yes | yes |\n\n5 features, 0 sketched ones under 0.5 mm3 (None = not measured); 30 sketch dimensions.",
+  "flat_mill": {
+   "best_axis": "y",
+   "fails_per_axis": {
+    "x": 2,
+    "y": 0,
+    "z": 2
+   },
+   "fails": []
+  },
+  "edit_test": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 3349.876,
+   "rows": [
+    {
+     "dimension": "Corner_R@Sketch_Link",
+     "old": 1.5,
+     "new": 1.7,
+     "unit": "mm",
+     "volume_change_mm3": -0.09,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Tip_R@Sketch_Link",
+     "old": 0.8,
+     "new": 0.9,
+     "unit": "mm",
+     "volume_change_mm3": -0.56,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      -0.008,
+      -0.053,
+      -0.002,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Half_T@Boss_Link",
+     "old": 2.5,
+     "new": 2.6,
+     "unit": "mm",
+     "volume_change_mm3": 70.86,
+     "box_change_mm": [
+      0.004,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  },
+  "patch_audit": "**HandleLinkLong: 5 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|"
+ },
+ "HandleLinkShort": {
+  "sketch_quality": "**HandleLinkShort: editable yes, agent standard yes.** \n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Link | yes | 9 | 7 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_SetScrewBow | yes | 7 | 5 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_SetScrewHandle | yes | 5 | 2 | 0 | 0 | 0 | 0 | yes | yes |\n\n4 features, 0 sketched ones under 0.5 mm3 (None = not measured); 14 sketch dimensions.",
+  "flat_mill": {
+   "best_axis": "x",
+   "fails_per_axis": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "fails": []
+  },
+  "edit_test": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 2429.721,
+   "rows": [
+    {
+     "dimension": "Edge_A@Sketch_SetScrewBow",
+     "old": 135.0,
+     "new": 136,
+     "unit": "deg",
+     "volume_change_mm3": -0.05,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Half_T@Boss_Link",
+     "old": 4.0,
+     "new": 4.1,
+     "unit": "mm",
+     "volume_change_mm3": 32.37,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Edge_R@Fillet_Edges",
+     "old": 1.5,
+     "new": 1.4,
+     "unit": "mm",
+     "volume_change_mm3": 10.01,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  },
+  "patch_audit": "**HandleLinkShort: 4 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|"
+ },
+ "HandleLever": {
+  "sketch_quality": "**HandleLever: editable yes, agent standard yes.** \n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Arm | yes | 20 | 18 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Lip | yes | 6 | 3 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_GutterSide | yes | 5 | 5 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_GutterCorner | yes | 5 | 4 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_GutterDown | yes | 4 | 4 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Groove1 | yes | 5 | 4 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_Groove2 | yes | 5 | 4 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_Groove3 | yes | 5 | 4 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_Groove4 | yes | 5 | 4 | 0 | 0 | 1 | 0 | yes | yes |\n\n10 features, 0 sketched ones under 0.5 mm3 (None = not measured); 50 sketch dimensions.",
+  "flat_mill": {
+   "best_axis": "x",
+   "fails_per_axis": {
+    "x": 4,
+    "y": 6,
+    "z": 8
+   },
+   "fails": [
+    {
+     "level": "FAIL",
+     "what": "concave R2.2 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Boss_Arm",
+     "at_mm": [
+      16.794,
+      1.5,
+      -0.81
+     ],
+     "radius_mm": 2.2
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R2.2 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Boss_Arm",
+     "at_mm": [
+      9.523,
+      1.5,
+      -7.494
+     ],
+     "radius_mm": 2.2
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R2.2 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Boss_Arm",
+     "at_mm": [
+      3.236,
+      1.5,
+      -6.49
+     ],
+     "radius_mm": 2.2
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R5.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Cut_GutterDown",
+     "at_mm": [
+      12.359,
+      1.836,
+      -9.525
+     ],
+     "radius_mm": 5.0
+    }
+   ]
+  },
+  "edit_test": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 919.678,
+   "rows": [
+    {
+     "dimension": "Neck_R@Sketch_Arm",
+     "old": 2.2,
+     "new": 2.3,
+     "unit": "mm",
+     "volume_change_mm3": 0.26,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Tip_R@Sketch_Lip",
+     "old": 0.8,
+     "new": 0.9,
+     "unit": "mm",
+     "volume_change_mm3": -0.21,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Neck_R@Sketch_Arm",
+     "old": 2.2,
+     "new": 2.1,
+     "unit": "mm",
+     "volume_change_mm3": -0.25,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  },
+  "patch_audit": "**HandleLever: 10 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|"
+ },
+ "HandlePinLong": {
+  "sketch_quality": "**HandlePinLong: editable yes, agent standard yes.** \n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Pin | yes | 1 | 1 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Flat | yes | 4 | 4 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_PullThread | yes | 1 | 1 | 0 | 0 | 0 | 0 | yes | yes |\n\n4 features, 0 sketched ones under 0.5 mm3 (None = not measured); 6 sketch dimensions.",
+  "flat_mill": {
+   "best_axis": "x",
+   "fails_per_axis": {
+    "x": 0,
+    "y": 0,
+    "z": 4
+   },
+   "fails": []
+  },
+  "edit_test": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 1333.601,
+   "rows": [
+    {
+     "dimension": "Thread_L@Cut_PullThread_M5",
+     "old": 12.0,
+     "new": 12.5,
+     "unit": "mm",
+     "volume_change_mm3": -6.93,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "TapDrill_D@Sketch_PullThread",
+     "old": 4.2,
+     "new": 4.3,
+     "unit": "mm",
+     "volume_change_mm3": -8.01,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Pin_D@Sketch_Pin",
+     "old": 8.0,
+     "new": 7.9,
+     "unit": "mm",
+     "volume_change_mm3": -36.25,
+     "box_change_mm": [
+      0.05,
+      0.0,
+      0.05,
+      -0.05,
+      0.0,
+      -0.05
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  },
+  "patch_audit": "**HandlePinLong: 4 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|"
+ },
+ "HandleStock": {
+  "sketch_quality": "**HandleStock: editable yes, agent standard NO.** 10 feature dimension(s) with a default name: D09@Fillet_TopRound, D08@Fillet_TopRound, D07@Fillet_TopRound, D06@Fillet_TopRound\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Outline | yes | 12 | 13 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_Nose | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_RiserHoles | yes | 2 | 4 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_FrontHole | yes | 2 | 4 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_CrossHoles | yes | 2 | 5 | 0 | 3 | 0 | 0 | yes | yes |\n| Sketch_BowBore | yes | 1 | 3 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Taper | yes | 5 | 5 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_LeverRoom | yes | 5 | 5 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_RoundMark | yes | 4 | 4 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_Rear0 | yes | 4 | 6 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Rear1 | yes | 4 | 6 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Rear2 | yes | 4 | 6 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Rear3 | yes | 4 | 6 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Rear4 | yes | 4 | 6 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Rear5 | yes | 4 | 6 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Rear6 | yes | 4 | 6 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Rear6_6 | yes | 4 | 6 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Rear7_2 | yes | 4 | 6 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Rear7_8 | yes | 4 | 6 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Roll0 | yes | 5 | 6 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Roll1 | yes | 5 | 6 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Roll2 | yes | 5 | 6 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Roll3 | yes | 5 | 6 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Roll4 | yes | 5 | 6 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Roll5 | yes | 5 | 6 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Pocket | yes | 5 | 8 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_PocketLow | yes | 4 | 2 | 0 | 0 | 0 | 0 | yes | yes |\n\n14 features, 0 sketched ones under 0.5 mm3 (None = not measured); 155 sketch dimensions.",
+  "flat_mill": {
+   "best_axis": "x",
+   "fails_per_axis": {
+    "x": 2,
+    "y": 7,
+    "z": 7
+   },
+   "fails": [
+    {
+     "level": "FAIL",
+     "what": "concave R2.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_RoomFloor",
+     "at_mm": [
+      7.288,
+      5.523,
+      -21.979
+     ],
+     "radius_mm": 2.0
+    },
+    {
+     "level": "FAIL",
+     "what": "sharp internal corner along the tool axis (walls at 102\u00b0), length 0.03 mm",
+     "feature": "Cut_Pocket/Cut_Roll",
+     "at_mm": [
+      10.487,
+      25.157,
+      -21.0
+     ],
+     "radius_mm": 0.0
+    }
+   ]
+  },
+  "edit_test": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 16146.813,
+   "rows": [
+    {
+     "dimension": "Step_R@Fillet_PocketStep",
+     "old": 2.1,
+     "new": 2.2,
+     "unit": "mm",
+     "volume_change_mm3": 0.14,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Floor_R@Fillet_RoomFloor",
+     "old": 2.0,
+     "new": 2.1,
+     "unit": "mm",
+     "volume_change_mm3": 1.33,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Corner_R@Sketch_Pocket",
+     "old": 2.3,
+     "new": 2.4,
+     "unit": "mm",
+     "volume_change_mm3": 0.13,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  },
+  "patch_audit": "**HandleStock: 14 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|"
+ },
+ "HandleMiddle": {
+  "sketch_quality": "**HandleMiddle: editable yes, agent standard yes.** \n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Outline | yes | 15 | 17 | 0 | 2 | 0 | 0 | yes | yes |\n| Sketch_TongueSides | yes | 8 | 5 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Groove | yes | 5 | 3 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_RiserHoles | yes | 4 | 5 | 0 | 2 | 0 | 0 | yes | yes |\n| Sketch_CrossHoles | yes | 2 | 5 | 0 | 4 | 0 | 0 | yes | yes |\n| Sketch_BowBore | yes | 1 | 3 | 0 | 1 | 0 | 0 | yes | yes |\n\n9 features, 0 sketched ones under 0.5 mm3 (None = not measured); 38 sketch dimensions.",
+  "flat_mill": {
+   "best_axis": "x",
+   "fails_per_axis": {
+    "x": 1,
+    "y": 2,
+    "z": 3
+   },
+   "fails": [
+    {
+     "level": "FAIL",
+     "what": "concave R1.75 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Cut_Groove",
+     "at_mm": [
+      -28.602,
+      42.144,
+      5.819
+     ],
+     "radius_mm": 1.75
+    }
+   ]
+  },
+  "edit_test": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 18824.22,
+   "rows": [
+    {
+     "dimension": "Hook_T@Sketch_Outline",
+     "old": 5.5,
+     "new": 5.6,
+     "unit": "mm",
+     "volume_change_mm3": 1.85,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.001,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "In_R@Sketch_Outline",
+     "old": 2.1,
+     "new": 2.2,
+     "unit": "mm",
+     "volume_change_mm3": -2.54,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Edge_R@Fillet_Groove",
+     "old": 5.1,
+     "new": 5.0,
+     "unit": "mm",
+     "volume_change_mm3": 2.17,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  },
+  "patch_audit": "**HandleMiddle: 9 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|"
+ },
+ "HandleWoodMiddle": {
+  "sketch_quality": "**HandleWoodMiddle: editable yes, agent standard yes.** \n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Places | yes | 2 | 16 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Outline | yes | 25 | 26 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_Holes | yes | 4 | 9 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_SpringRoom | yes | 4 | 3 | 0 | 0 | 0 | 0 | yes | yes |\n\n4 features, 0 sketched ones under 0.5 mm3 (None = not measured); 54 sketch dimensions.",
+  "flat_mill": {
+   "best_axis": "y",
+   "fails_per_axis": {
+    "x": 8,
+    "y": 1,
+    "z": 8
+   },
+   "fails": [
+    {
+     "level": "FAIL",
+     "what": "sharp internal corner along the tool axis (walls at 90\u00b0), length 8.20 mm",
+     "feature": "Boss_Wood",
+     "at_mm": [
+      2.81,
+      -0.1,
+      0.475
+     ],
+     "radius_mm": 0.0
+    }
+   ]
+  },
+  "edit_test": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 37397.45,
+   "rows": [
+    {
+     "dimension": "SpacerHole_D@Sketch_Holes",
+     "old": 10.05,
+     "new": 10.15,
+     "unit": "mm",
+     "volume_change_mm3": -39.03,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Half_T@Boss_Wood",
+     "old": 4.0,
+     "new": 4.1,
+     "unit": "mm",
+     "volume_change_mm3": 460.69,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Corner_R@Fillet_SpringRoomEnd",
+     "old": 1.1,
+     "new": 1.2,
+     "unit": "mm",
+     "volume_change_mm3": 0.68,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  },
+  "patch_audit": "**HandleWoodMiddle: 4 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|"
+ },
+ "HandleBoneRight": {
+  "sketch_quality": "**HandleBoneRight: editable yes, agent standard yes.** \n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Up20 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up15 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up10 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down0 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down12 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down25 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down40 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down55 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down70 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down85 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down100 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down113 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down124 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down132 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Butt | yes | 4 | 5 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_Inside | yes | 4 | 4 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Places | yes | 2 | 17 | 0 | 3 | 0 | 0 | yes | yes |\n| Sketch_Neck | yes | 12 | 14 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_Top | yes | 10 | 11 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_BackField | yes | 7 | 7 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_FrontField | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_KeySlots | yes | 8 | 8 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Pins | yes | 3 | 2 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_Screws | yes | 3 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Hollows | yes | 8 | 11 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_PlatePocket | yes | 10 | 13 | 0 | 1 | 1 | 0 | yes | yes |\n| Sketch_PlateCorner | yes | 5 | 4 | 0 | 0 | 1 | 0 | yes | yes |\n\n23 features, 0 sketched ones under 0.5 mm3 (None = not measured); 204 sketch dimensions.",
+  "flat_mill": {
+   "best_axis": "y",
+   "fails_per_axis": {
+    "x": 34,
+    "y": 4,
+    "z": 33
+   },
+   "fails": [
+    {
+     "level": "FAIL",
+     "what": "concave R1.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_PocketFloor",
+     "at_mm": [
+      -22.679,
+      -7.221,
+      -7.873
+     ],
+     "radius_mm": 1.0
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R1.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_PocketFloor",
+     "at_mm": [
+      -31.059,
+      -7.193,
+      -7.755
+     ],
+     "radius_mm": 1.0
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R1.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_PocketFloor",
+     "at_mm": [
+      -31.607,
+      -7.193,
+      -2.576
+     ],
+     "radius_mm": 1.0
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R1.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_PocketFloor",
+     "at_mm": [
+      1.097,
+      -7.089,
+      3.278
+     ],
+     "radius_mm": 1.0
+    }
+   ]
+  },
+  "edit_test": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 40618.766,
+   "rows": [
+    {
+     "dimension": "Pin_D@Sketch_Pins",
+     "old": 8.02,
+     "new": 8.12,
+     "unit": "mm",
+     "volume_change_mm3": -12.68,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Slot1_L@Sketch_KeySlots",
+     "old": 13.5,
+     "new": 13.3,
+     "unit": "mm",
+     "volume_change_mm3": 7.24,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Slot2_L@Sketch_KeySlots",
+     "old": 18.1,
+     "new": 17.9,
+     "unit": "mm",
+     "volume_change_mm3": 5.76,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  }
+ },
+ "HandleBoneLeft": {
+  "sketch_quality": "**HandleBoneLeft: editable yes, agent standard yes.** \n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Up20 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up15 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up10 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down0 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down12 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down25 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down40 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down55 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down70 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down85 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down100 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down113 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down124 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down132 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Butt | yes | 4 | 5 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_Inside | yes | 4 | 4 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Places | yes | 2 | 17 | 0 | 3 | 0 | 0 | yes | yes |\n| Sketch_Neck | yes | 12 | 14 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_Top | yes | 10 | 11 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_BackField | yes | 7 | 7 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_FrontField | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_KeySlots | yes | 8 | 8 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Pins | yes | 3 | 2 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_Screws | yes | 3 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_LeverPocket | yes | 15 | 17 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_CrankWindow | yes | 7 | 4 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Hollows | yes | 8 | 11 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_PlatePocket | yes | 10 | 13 | 0 | 1 | 1 | 0 | yes | yes |\n| Sketch_PlateCorner | yes | 5 | 4 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_HeadSeats | yes | 3 | 1 | 0 | 0 | 0 | 0 | yes | yes |\n\n27 features, 0 sketched ones under 0.5 mm3 (None = not measured); 226 sketch dimensions.",
+  "flat_mill": {
+   "best_axis": "y",
+   "fails_per_axis": {
+    "x": 44,
+    "y": 5,
+    "z": 41
+   },
+   "fails": [
+    {
+     "level": "FAIL",
+     "what": "concave R1.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_PocketFloor",
+     "at_mm": [
+      1.097,
+      7.089,
+      3.278
+     ],
+     "radius_mm": 1.0
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R1.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_PocketFloor",
+     "at_mm": [
+      -22.674,
+      7.219,
+      -7.869
+     ],
+     "radius_mm": 1.0
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R1.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_PocketFloor",
+     "at_mm": [
+      -31.059,
+      7.193,
+      -7.755
+     ],
+     "radius_mm": 1.0
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R1.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_PocketFloor",
+     "at_mm": [
+      -31.607,
+      7.193,
+      -2.576
+     ],
+     "radius_mm": 1.0
+    },
+    {
+     "level": "FAIL",
+     "what": "concave R0.5 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Fillet_StubFoot",
+     "at_mm": [
+      7.966,
+      9.346,
+      3.954
+     ],
+     "radius_mm": 0.5
+    }
+   ]
+  },
+  "edit_test": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 33846.743,
+   "rows": [
+    {
+     "dimension": "Pin_D@Sketch_Pins",
+     "old": 8.02,
+     "new": 8.12,
+     "unit": "mm",
+     "volume_change_mm3": -12.68,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Slot1_L@Sketch_KeySlots",
+     "old": 13.5,
+     "new": 13.3,
+     "unit": "mm",
+     "volume_change_mm3": 7.24,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Slot2_L@Sketch_KeySlots",
+     "old": 18.1,
+     "new": 17.9,
+     "unit": "mm",
+     "volume_change_mm3": 5.77,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  }
+ },
+ "HandleWoodRight": {
+  "sketch_quality": "**HandleWoodRight: editable yes, agent standard NO.** patch feature(s): Surface_Skin 0.000 mm3, Move_KnurlFloor 0.000 mm3\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Up20 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up15 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up10 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down0 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down12 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down25 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down40 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down55 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down70 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down85 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down100 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down113 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down124 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down132 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Butt | yes | 4 | 5 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_Inside | yes | 4 | 4 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Top | yes | 4 | 5 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_PlateRoom | yes | 4 | 5 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_Places | yes | 0 | 8 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Band | yes | 15 | 14 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_PassBorder | yes | 18 | 28 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_PassesDown | yes | 46 | 2 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_PassesUp | yes | 41 | 2 | 0 | 0 | 0 | 0 | yes | yes |\n\n12 features, 2 sketched ones under 0.5 mm3 (None = not measured); 169 sketch dimensions.",
+  "flat_mill": {
+   "best_axis": "y",
+   "fails_per_axis": {
+    "x": 21,
+    "y": 0,
+    "z": 21
+   },
+   "fails": []
+  },
+  "edit_test": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 6335.037,
+   "rows": [
+    {
+     "dimension": "Floor_Y@Cut_Inside",
+     "old": 9.2,
+     "new": 9.3,
+     "unit": "mm",
+     "volume_change_mm3": -192.74,
+     "box_change_mm": [
+      0.084,
+      0.0,
+      0.164,
+      -0.211,
+      -0.146,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Heel_R@Fillet_Butt",
+     "old": 10.0,
+     "new": 10.2,
+     "unit": "mm",
+     "volume_change_mm3": -0.02,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.001,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  }
+ }
+}
