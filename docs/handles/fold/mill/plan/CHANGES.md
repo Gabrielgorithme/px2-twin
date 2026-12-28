@@ -20,6 +20,7 @@ For HANDLE-EASY-CAD. One set of numbers: where the earlier designs differ, this 
 | `Cut_BackDeep`, `Cut_FrontDeep`, `Fillet_DeepCorners` | 3 mm deeper middles | **gone**: both fields flat at |y| 9.2 | one level, 5 mm under the wood instead of 2 |
 | Hollows, `Hollow_T`, `Sketch_Hollows` | 5.8, three | **5.0, the upper one gone** | no thin walls to the field and the screw seat |
 | Heel, `Heel_R` | 11 right, 10 left | **10 both** | they meet there |
+| Face that stops the handle under the bow body (z -21): its outer edge, |y| 6.9, from x -318 forward and round the front end to -291.3 | sharp | **R0.5** (`fe.broken()`; not in the brep above) | a sharp edge pressed on a flat: its stress has no end, it grows with every finer mesh. @@ Cut with the pocket, same clamping, 3 mm ball |
 | Pin bores A, B | 8 | **8.02 to 8.03** | the pins turn here |
 | Right: tap holes, `Tap_L` | 7.0 | **7.8**, flat floor, **bottoming tap** | the M5x20 bottomed before it clamped. Now 5.6 in the thread, 2.2 to spare |
 | Left: head seats | |y| 9.2 | **10.2** | same |
