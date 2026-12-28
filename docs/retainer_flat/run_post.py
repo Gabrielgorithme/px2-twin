@@ -69,7 +69,7 @@ def hole(f, pin, pr, cham, pe, swap, dep=0.0):
     p = np.unique(P)
     vm = ccx.von_mises(S)
     r = np.hypot(X[p, 0] - pin[0], X[p, 1] - pin[1])
-    q = p[(r < pr + 0.6) & (X[p, 2] < pe + 0.6)]
+    q = p[(r < pr + 0.6) & (X[p, 2] < (pe + 0.6 if swap else max(pe + 0.6, post.WEB + dep + 0.3)))]      # up to the closed end, tapered pin or not
     M = S[q][:, [[0, 3, 5], [3, 1, 4], [5, 4, 2]]]
     s1 = np.linalg.eigvalsh(M)[:, 2]
     rq = np.hypot(X[q, 0] - pin[0], X[q, 1] - pin[1]) - pr
@@ -103,8 +103,8 @@ def one(spec):
     if len(a) > 5 and a[5]:
         for kv in a[5].split(","):
             k, v = kv.split("=")
-            if k in ("mouth", "ring", "arc", "wide", "tip", "spots", "plastic", "h"):
-                opt[k] = v == "1" if k in ("wide", "plastic") else float(v)
+            if k in ("mouth", "ring", "arc", "wide", "tip", "spots", "few", "plastic", "h"):
+                opt[k] = v == "1" if k in ("wide", "few", "plastic") else float(v)
             else:
                 geo[k] = v == "1" if k in ("flat", "swap") else float(v)
     pins = [(geo.get("px", 7.0), geo.get("py", -5.7)), (-geo.get("px", 7.0), geo.get("py", -5.7))]
