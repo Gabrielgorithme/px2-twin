@@ -35,6 +35,10 @@ def main():
             c["name"] = "plan_" + n
             if n != "lock_folded":
                 c["refine"] = c.get("refine", []) + POCKET
+            if n == "tongue_down" and not fine:                    # 2 275 nodes over Winder's cap: the grip far below the lock coarser, the judged spots as they were
+                c["refine"] = [q | {"h": 1.6 * q["h"]} if q["at"][2] < -60 else q for q in c["refine"]]
+            if n == "arm_folded":                                  # as grip_a's lock_case: the link's three small flats held sideways need whole faces
+                c["refine"] = c["refine"] + [{"at": np.mean(q["box"], 0).tolist(), "r": 2.5, "h": 1.5} for q in c["fix"][1]["on"]]
             if "--mesh" in sys.argv:
                 from tools.fe import mesh
                 from tools.fe.case import normalise

@@ -90,6 +90,23 @@ def neck(N):
     return {"overlap_mm3_at_way_at_pull": hit, "least_gap_mm_at_way_at_pull": gap}
 
 
+def every_pair(N):
+    """check.py's fold with meshes thinned within 0.004 mm (the knurl alone is 1.1 million triangles: untouched it did not finish in 80 min)"""
+    import time
+    t0, plain, k = time.time(), W.clashes, [0]
+
+    def told(*a, **b):
+        r = plain(*a, **b)
+        k[0] += 1
+        print("position", k[0], [round(float(q), 3) for q in a[1:3]], round(time.time() - t0), "s", r, flush=True)
+        return r
+    W.clashes = told
+    try:
+        return {"meshes_thinned_within_mm": 0.004} | C.fold({n: m.simplify(0.004) for n, m in N.items()})
+    finally:
+        W.clashes = plain
+
+
 def bow(N):
     E, _ = W.his_bow()
     T = D["travel"]
@@ -127,6 +144,6 @@ if __name__ == "__main__":
     C.MOVES |= {"lever": ("bone left", "wood left", "long link left", "key"), "long link left": ("body left", "cheek left", "key"), "long link right": ("body right", "cheek right", "key"), "pin B": ("cheek left", "cheek right", "body left", "body right"), "pin B0": ("bone left", "bone right", "wood left", "wood right")}
     C.MOVES = {a: tuple(b for b in bs if b in N) for a, bs in C.MOVES.items() if a in N}
     for w in sys.argv[1:] or ("reserve", "neck", "bow", "slide", "fold"):
-        o[w] = {"fold": C.fold, "bow": bow, "slide": slide, "reserve": reserve, "neck": neck}[w](N)
+        o[w] = {"fold": every_pair, "bow": bow, "slide": slide, "reserve": reserve, "neck": neck}[w](N)
         print(w, json.dumps(o[w], indent=1), flush=True)
         f.write_text(json.dumps(o, indent=1) + "\n", encoding="utf-8", newline="\n")
