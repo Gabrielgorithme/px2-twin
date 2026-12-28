@@ -7,6 +7,8 @@ For HANDLE-EASY-CAD. One set of numbers: where the earlier designs differ, this 
 - **The key can go 1 mm farther than its drawn locked place, handle down and folded.** Drawn, it is 0.12 mm (its front corner meets the slot's corner), then the crank pin hits at 0.4. It takes five small changes, all or none: both key slots, the crank window (left half), the tongue's neck, the crank slot in the key, the middle wood. Numbers after each: `reserve.json`.
 - **The folded end is fitted in one place only: the short link's flat.** The bow piece's seat and the long links' notch are cut to size.
 
+> **Before drawing the grip halves, HANDLE-EASY-CAD reads three solves** (handoff HANDLE-MILL-PLAN, Next steps): the stop edge with its R0.5 on the left half, and the second mesh of each half. Go on if all are at 391 MPa or less (u 0.85) and each half's two meshes agree within 5 %. If not, stop and bring it back. Every other part can be drawn now.
+
 ## 1. Grip halves (both, unless said). Solid: `scratch/mill_plan/up_bone_<side>.brep` from `plan/bones.py`; exact mesh `plan/halves.py`
 | Feature | Drawn | Final | Why |
 |---|---|---|---|
@@ -20,7 +22,7 @@ For HANDLE-EASY-CAD. One set of numbers: where the earlier designs differ, this 
 | `Cut_BackDeep`, `Cut_FrontDeep`, `Fillet_DeepCorners` | 3 mm deeper middles | **gone**: both fields flat at |y| 9.2 | one level, 5 mm under the wood instead of 2 |
 | Hollows, `Hollow_T`, `Sketch_Hollows` | 5.8, three | **5.0, the upper one gone** | no thin walls to the field and the screw seat |
 | Heel, `Heel_R` | 11 right, 10 left | **10 both** | they meet there |
-| Face that stops the handle under the bow body (z -21): its outer edge, |y| 6.9, from x -318 forward and round the front end to -291.3 | sharp | **R0.5** (`fe.broken()`; not in the brep above) | a sharp edge pressed on a flat: its stress has no end, it grows with every finer mesh. @@ Cut with the pocket, same clamping, 3 mm ball |
+| Face that stops the handle under the bow body (z -21): its outer edge, |y| 6.9, from x -318 forward and round the front end to -291.3 | sharp | **R0.5** (`fe.broken()`; not in the brep above) | a sharp edge pressed on a flat: its stress has no end, it grows with every finer mesh. Right half, 200 N across the grip: 350 MPa and still rising sharp, **317 MPa, u 0.69** with the round (simulated, one density). Cut with the pocket, same clamping, 3 mm ball |
 | Pin bores A, B | 8 | **8.02 to 8.03** | the pins turn here |
 | Right: tap holes, `Tap_L` | 7.0 | **7.8**, flat floor, **bottoming tap** | the M5x20 bottomed before it clamped. Now 5.6 in the thread, 2.2 to spare |
 | Left: head seats | |y| 9.2 | **10.2** | same |
