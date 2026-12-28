@@ -4,9 +4,9 @@
 Frame: the left half's part axes (z 5.5 = the plane between the halves). Shapes: docs/cad/TRIGGER-TOUCH/new_PlateMidarmV2.step, the next CAD
 shape; the right half is the left one mirrored, with the screws' clear holes and head recesses; rear screw at its final place (-17.5, 17.85).
 - halves: two bodies that touch (friction 0.1) and can part; a tie screw = the head's seat and the thread move together, no tightening counted
-  (the worst case for opening); rear eye held round its bore; no help from the two pins against opening;
-- cock: 644 N pull (rear stop, per lever); side: the same with 25 N sideways at the crank pin (LEVER-RING: at 120 N sideways on the grip the
-  eye is bent by 11 N per half); snap: 2708 N push when the lever snaps back (upper bound, TOY-STOP), large movements counted.
+  (the worst case for opening); rear eye held round its bore; no help from the two pins against opening (cock, side);
+- cock: 644 N pull (rear stop, per lever); side: the same with 25 N sideways on one half's crank end, inwards, as the lever's arm pushes it (LEVER-RING: at 120 N sideways on the grip the
+  eye is bent by 11 N per half); snap: 2708 N push when the lever snaps back (upper bound, TOY-STOP), the crank ends held sideways by the lever's arms.
 Linear metal, one mesh density. Loads simulated, friction assumed.
 """
 import json
@@ -46,15 +46,17 @@ def case(n, load, h=2.2):
     bore = lambda b: fe.cyl([*CRANK, 0], ax, 1.55, tol=0.14, body=b)  # noqa: E731
     loads = [fe.bearing(bore(b), F.tolist()) for b in (0, 1)]
     if load == "side":
-        loads += [fe.force(bore(b), [0, 0, 12.5]) for b in (0, 1)]
+        loads.append(fe.force(bore(0), [0, 0, 25.0]))                # the lever's arm pushes from outside, on one half only
     ties = []
     for p in (REAR, FRONT)[: 2 if n == "two" else 1]:
         ring = {"box": [[p[0] - 2.75, p[1] - 2.75, MID + 3.44], [p[0] + 2.75, p[1] + 2.75, MID + 3.46]], "body": 1, "centroid": True}
         ties.append(fe.tie(ring, fe.cyl([*p, 0], ax, 1.25, tol=0.12, body=0, centroid=True, box=[[p[0] - 2, p[1] - 2, -1], [p[0] + 2, p[1] + 2, 3.0]])))
     hold = [fe.fix(fe.cyl([*EYE, 0], ax, 2.55, tol=0.2, body=b), "xyz") for b in (0, 1)]
+    if load == "snap":                                          # the lever's two arms stand 0.1 beside the halves at the crank and keep them there
+        hold += [fe.fix(bore(b), "z") for b in (0, 1)]
     return dict(name=f"FS_midarm_{n}_{load}", geometry={"py": "docs.fe.fewer_screws.midarm:build", "args": {"front": n == "two"}, "cache_tag": "v1"},
                 material="7075-T6", allowable=460.0, h=h, curvature=8, converge=False, high_order_optimize=0, straighten_bad=True, second_order_linear=True,
-                nlgeom=load == "snap", fix=hold, loads=loads, ties=ties,
+                nlgeom=False, fix=hold, loads=loads, ties=ties,
                 contacts=[fe.contact(fe.plane("z", MID, tol=0.01, body=0), fe.plane("z", MID, tol=0.01, body=1), 0.1, 5e4)],
                 refine=[dict(at=[*REAR, 7.0], r=4.0, h=0.9), dict(at=[*CRANK, MID], r=4.0, h=1.0)])
 

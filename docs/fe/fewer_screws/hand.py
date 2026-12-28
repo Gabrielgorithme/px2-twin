@@ -30,9 +30,9 @@ def screw(key, holder_mm, length=8.0):
 
 def main():
     out = {"label": "hand calculation on simulated loads"}
-    for k, t in (("today:both:2690:el52:a", 2.5), ("flat1_two:both:2690:el52:a", 3.5), ("flat1_two:both:2690:el52:c", 3.5)):
+    for k, t, long in (("today:both:2690:el26:a", 2.5, 8.0), ("today:both:2690:el52:a", 2.5, 8.0), ("pock3_two:both:2690:el52:a", 4.5, 10.0)):
         if k in R:
-            out["M4 of the front holder, " + k] = screw(k, t)
+            out["M4 of the front holder, " + k] = screw(k, t, long)
     one = next((R[k] for k in R if k.startswith("mid2_one:both")), None)
     if one:
         s = one["steps"][-1]
