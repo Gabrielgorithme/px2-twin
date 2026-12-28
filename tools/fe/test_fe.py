@@ -171,7 +171,21 @@ def test_submodel_displacements_reproduce_the_global_c3d10_field(tmp_path, monke
     with pytest.raises(FEError):
         ccx.submodel_displacements(np.array([[5.0, 5.0, 5.0]]), "gkey")
     c = fe.fix_field(fe.plane("x", 0), "gkey")
-    assert c["field_key"] == "gkey" and c["dofs"] == "xyz"
+    assert c["field_key"] == "gkey" and c["dofs"] == "xyz" and "field_body" not in c      # old cache keys stay valid
+
+
+def test_submodel_displacements_read_one_body_only(tmp_path, monkeypatch):
+    """fix_field(body=): where two touching bodies overlap by a hair, the cut takes the side it belongs to."""
+    P = np.array([[0, 0, 0], [2, 0, 0], [0, 1.5, 0], [0.2, 0.1, 1.2]], float)
+    one = np.vstack([P] + [(P[a] + P[b]) / 2 for a, b in [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)]])
+    (tmp_path / "g2").mkdir()
+    np.savez(tmp_path / "g2" / "fields.npz", nodes=np.vstack([one, one]), tets=np.arange(20).reshape(2, 10).astype(np.int32),
+             body=np.array([0, 2]), disp=np.repeat([[1.0, 0, 0], [0, 3.0, 0]], 10, axis=0).astype(np.float32))
+    monkeypatch.setenv("PX2_FE_CACHE", str(tmp_path))
+    X = P.mean(0)[None]
+    assert np.allclose(ccx.submodel_displacements(X, "g2", body=0), [[1, 0, 0]])
+    assert np.allclose(ccx.submodel_displacements(X, "g2", body=2), [[0, 3, 0]])
+    assert fe.fix_field(fe.plane("x", 0), "g2", body=2)["field_body"] == 2
 
 
 def test_c3d10_interpolation_curved_tet():

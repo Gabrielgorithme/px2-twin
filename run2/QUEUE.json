@@ -3379,7 +3379,7 @@
    "id": "HANDLE-EASY-CAD",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "edit",
+   "needs_sw": "none",
    "priority": 35,
    "deps": [
     "HANDLE-MILL-PLAN",
@@ -3641,7 +3641,6 @@
   {
    "id": "FEWER-SCREWS",
    "dep_reason": {
-    "RETAINER-FLAT": "the flat edge under the front holder",
     "RISER-FLAT": "drilled holes or nuts",
     "SMALL-PARTS": "the bracket's new tongue",
     "LEVER-RING": "the middle arm's new shape"
@@ -3651,7 +3650,6 @@
    "needs_sw": "none",
    "priority": 24,
    "deps": [
-    "RETAINER-FLAT",
     "RISER-FLAT",
     "SMALL-PARTS",
     "LEVER-RING"
@@ -3676,18 +3674,15 @@
    "deps": [
     "CAD-RESYNC-MOUNT",
     "SMALL-EDITS-CAD",
-    "RISER-FLAT",
     "LIMBCLAMP-ONE",
     "LIMB-PRESS",
     "AXLE-PRESS-CHECK",
     "AXLE-PLAY",
     "AXLE-CAP-FLUSH",
     "STRING-FRONT",
-    "RETAINER-FLAT",
     "BODY-PINS",
     "MAGNET-DISC",
-    "TRIGGER-TOUCH",
-    "FEWER-SCREWS"
+    "TRIGGER-TOUCH"
    ],
    "dep_reason": {
     "AXLE-PRESS-CHECK": "confirms the pocket before it is drawn",
@@ -3695,18 +3690,15 @@
     "TRIGGER-TOUCH": "the arm's or trigger's new edge",
     "CAD-RESYNC-MOUNT": "it reads the CAD in; these parts change after it",
     "SMALL-EDITS-CAD": "it saves the same assemblies and body plates",
-    "RISER-FLAT": "depth of the front hole",
     "LIMBCLAMP-ONE": "its shape",
     "LIMB-PRESS": "the pocket final shape",
     "AXLE-PLAY": "the final opening and axle length",
     "AXLE-CAP-FLUSH": "how the axle is held, one clamp drawing",
     "STRING-FRONT": "a guide change, if one is needed",
-    "RETAINER-FLAT": "its shape",
-    "BODY-PINS": "its shapes",
-    "FEWER-SCREWS": "its shapes"
+    "BODY-PINS": "its shapes"
    },
    "tests": "tests/test_line_endings.py tests/test_drift.py",
-   "title": "Limb clamps, limb posts, body pins and fewer screws go into the CAD",
+   "title": "Limb tips, lever magnet, pins and the trigger fix go into the CAD",
    "spec": "run2/specs/BOW-EDITS-CAD.md",
    "acceptance": [
     "Every change that passed its study is in the CAD, saved one by one, 0 rebuild errors, one check of the whole bow, one picture old against new per change."
@@ -3723,12 +3715,16 @@
    "needs_sw": "read",
    "priority": 10,
    "deps": [
+    "HANDLE-LOOK-CAD",
+    "POSTS-SCREWS-CAD",
     "BOW-EDITS-CAD",
     "OTHER-EDGES-CAD",
     "TENSIONER-CHAMFER-CAD",
     "CAD-RESYNC-HANDLE"
    ],
    "dep_reason": {
+    "HANDLE-LOOK-CAD": "the handle's soft edges come in with the same read",
+    "POSTS-SCREWS-CAD": "the posts and screws it reads in",
     "OTHER-EDGES-CAD": "changes parts the twin shows",
     "BOW-EDITS-CAD": "the parts it reads in",
     "TENSIONER-CHAMFER-CAD": "the changed tensioner",
@@ -4049,6 +4045,185 @@
    "mem_class": "light",
    "test_budget_min": 5,
    "audit": "light"
+  },
+  {
+   "id": "POSTS-SCREWS-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 21,
+   "deps": [
+    "BOLT-HINGE",
+    "EAR-AND-NECK",
+    "POST-ONE-KIND",
+    "POST-WAY-ROUND",
+    "BOW-EDITS-CAD",
+    "RETAINER-FLAT",
+    "FEWER-SCREWS",
+    "RISER-FLAT",
+    "OTHER-EDGES-CAD"
+   ],
+   "dep_reason": {
+    "BOLT-HINGE": "the hinge hole in the bracket",
+    "EAR-AND-NECK": "final shape of the bracket and the middle arm",
+    "POST-ONE-KIND": "one or two kinds of post",
+    "POST-WAY-ROUND": "final places and depths of the pin holes",
+    "BOW-EDITS-CAD": "saves the same assemblies first",
+    "RETAINER-FLAT": "the posts' shape and Gabriel's answer",
+    "FEWER-SCREWS": "the screws that go",
+    "RISER-FLAT": "depth of the front hole",
+    "OTHER-EDGES-CAD": "saves the same assemblies"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Limb posts on pins, riser holes and fewer screws go into the CAD",
+   "spec": "run2/specs/POSTS-SCREWS-CAD.md",
+   "acceptance": [
+    "Every change that passed its study is in the CAD, saved one by one, 0 rebuild errors, one check of the whole bow, one picture old against new per change."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "POST-WAY-ROUND",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 26,
+   "deps": [
+    "RETAINER-FLAT"
+   ],
+   "dep_reason": {
+    "RETAINER-FLAT": "the shape it changes"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "A limb post that only goes on the right way round",
+   "spec": "run2/specs/POST-WAY-ROUND.md",
+   "acceptance": [
+    "One solve shows the moved hole costs no strength, every wrong way to fit a post is listed and blocked or marked, and one table of final sizes is ready for the CAD."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "POST-ONE-KIND",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 26,
+   "deps": [
+    "POST-WAY-ROUND"
+   ],
+   "dep_reason": {
+    "POST-WAY-ROUND": "the sizes it may replace"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Can left and right limb posts be the same part?",
+   "spec": "run2/specs/POST-ONE-KIND.md",
+   "acceptance": [
+    "Yes or no to equal pin holes on the final shape, with numbers, and one table of sizes for the CAD."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "EAR-AND-NECK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 26,
+   "deps": [
+    "FEWER-SCREWS"
+   ],
+   "dep_reason": {
+    "FEWER-SCREWS": "its models and scripts"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "More metal at two small weak spots, bracket ear and lever neck",
+   "spec": "run2/specs/EAR-AND-NECK.md",
+   "acceptance": [
+    "Bracket ear and middle arm neck each have a shape at 0.85 or less at two densities, or a reason why not, and the edit scripts carry it."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "BOLT-HINGE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 26,
+   "deps": [
+    "EAR-AND-NECK"
+   ],
+   "dep_reason": {
+    "EAR-AND-NECK": "the bracket's new ear and its script"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Does the bolt hold arm's hinge screw survive a dry fire?",
+   "spec": "run2/specs/BOLT-HINGE.md",
+   "acceptance": [
+    "The hinge's real load in a dry fire, and either a margin of 0.85 or the cheapest change that gives it."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "HANDLE-LOOK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 40,
+   "deps": [
+    "HANDLE-EASY-CAD"
+   ],
+   "dep_reason": {
+    "HANDLE-EASY-CAD": "the saved handle parts it reshapes"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Soft edges for the folding handle's block on the bow",
+   "spec": "run2/specs/HANDLE-LOOK.md",
+   "acceptance": [
+    "No visible square edge left on the bow piece, u 0.85 or less, three set-ups, fold free, one picture old against new."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "HANDLE-LOOK-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 24,
+   "deps": [
+    "HANDLE-LOOK",
+    "POSTS-SCREWS-CAD"
+   ],
+   "dep_reason": {
+    "HANDLE-LOOK": "the shapes that passed",
+    "POSTS-SCREWS-CAD": "saves A. Handles and PX2 first"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "SW The handle's soft edges go into the CAD",
+   "spec": "run2/specs/HANDLE-LOOK-CAD.md",
+   "acceptance": [
+    "Saved with 0 errors, 0.02 mm or less from the studied shapes, picture old against new."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
   }
  ]
 }

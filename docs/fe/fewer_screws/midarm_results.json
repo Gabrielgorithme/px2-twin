@@ -1,0 +1,65 @@
+{
+ "one:side:2.8": {
+  "key": "a1aa6ce850ff5463",
+  "label": "simulated, one density",
+  "nodes": 49184,
+  "opens_mm": 0.2861,
+  "opens_at": [
+   73.0,
+   2.2
+  ],
+  "opens_at_front_place_mm": 0.1217,
+  "opens_at_crank_mm": 0.2861,
+  "crank_moves_sideways_mm": 1.373,
+  "stress_away_from_pins_MPa": 168.3,
+  "at": [
+   -43.3,
+   6.5,
+   7.8
+  ],
+  "u": 0.37,
+  "warnings": []
+ },
+ "one:snap:2.8": {
+  "key": "5bd2a30bef0c39ff",
+  "label": "simulated, one density",
+  "nodes": 49216,
+  "opens_mm": 0.2634,
+  "opens_at": [
+   25.9,
+   7.0
+  ],
+  "opens_at_front_place_mm": 0.2332,
+  "opens_at_crank_mm": 0.0098,
+  "crank_moves_sideways_mm": 0.0,
+  "stress_away_from_pins_MPa": 592.1,
+  "at": [
+   -38.8,
+   8.0,
+   11.0
+  ],
+  "u": 1.29,
+  "warnings": []
+ },
+ "two:snap:2.8": {
+  "key": "45e300e9c6f38377",
+  "label": "simulated, one density",
+  "nodes": 50647,
+  "opens_mm": 0.1079,
+  "opens_at": [
+   14.6,
+   18.5
+  ],
+  "opens_at_front_place_mm": 0.0313,
+  "opens_at_crank_mm": 0.0002,
+  "crank_moves_sideways_mm": 0.0,
+  "stress_away_from_pins_MPa": 590.9,
+  "at": [
+   -38.8,
+   8.0,
+   11.0
+  ],
+  "u": 1.28,
+  "warnings": []
+ }
+}

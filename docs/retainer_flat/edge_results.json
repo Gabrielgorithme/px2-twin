@@ -1,0 +1,1125 @@
+{
+ "h 0.08, K 300000": {
+  "key": "b15c08e160eee45b",
+  "nodes": 11026,
+  "peak": 215.3,
+  "at": [
+   7.116,
+   4.571,
+   6.292
+  ],
+  "under_wall_mm": 0.1,
+  "element_mm": 0.115,
+  "over 0.05 mm away": 215.3,
+  "over 0.1 mm away": 215.3,
+  "over 0.2 mm away": 160.9,
+  "over 0.4 mm away": 137.9,
+  "pressure": 381.0,
+  "cut_faces_N": [],
+  "warnings": []
+ },
+ "h 0.08, K 1.5e+06, yielding": {
+  "key": "7d79ba85ac4a967c",
+  "nodes": 11026,
+  "peak": 296.8,
+  "at": [
+   7.544,
+   4.499,
+   6.319
+  ],
+  "under_wall_mm": 0.0,
+  "element_mm": 0.092,
+  "over 0.05 mm away": 295.0,
+  "over 0.1 mm away": 293.5,
+  "over 0.2 mm away": 198.1,
+  "over 0.4 mm away": 158.2,
+  "pressure": 714.0,
+  "cut_faces_N": [],
+  "warnings": [],
+  "strain": {
+   "largest": 0.00128,
+   "over 1e-05": {
+    "deep_mm": 0.113,
+    "z": [
+     6.25,
+     6.35
+    ],
+    "deg": [
+     82,
+     116
+    ]
+   },
+   "over 0.001": {
+    "deep_mm": 0.0,
+    "z": [
+     6.29,
+     6.34
+    ],
+    "deg": [
+     90,
+     96
+    ]
+   }
+  }
+ },
+ "h 0.04, K 1.5e+06, yielding": {
+  "key": "71a3e8695cb7e9b6",
+  "nodes": 25108,
+  "peak": 328.3,
+  "at": [
+   7.682,
+   4.519,
+   6.315
+  ],
+  "under_wall_mm": 0.026,
+  "element_mm": 0.047,
+  "over 0.05 mm away": 310.0,
+  "over 0.1 mm away": 254.4,
+  "over 0.2 mm away": 196.5,
+  "over 0.4 mm away": 155.8,
+  "pressure": 698.0,
+  "cut_faces_N": [],
+  "warnings": [],
+  "strain": {
+   "largest": 0.00253,
+   "over 1e-05": {
+    "deep_mm": 0.087,
+    "z": [
+     6.26,
+     6.34
+    ],
+    "deg": [
+     82,
+     116
+    ]
+   },
+   "over 0.001": {
+    "deep_mm": 0.055,
+    "z": [
+     6.29,
+     6.33
+    ],
+    "deg": [
+     82,
+     111
+    ]
+   }
+  }
+ },
+ "h 0.04, K 1.5e+06": {
+  "key": "858e5a451aadc456",
+  "nodes": 25107,
+  "peak": 370.3,
+  "at": [
+   7.091,
+   4.484,
+   6.311
+  ],
+  "under_wall_mm": 0.018,
+  "element_mm": 0.049,
+  "over 0.05 mm away": 342.5,
+  "over 0.1 mm away": 249.7,
+  "over 0.2 mm away": 196.2,
+  "over 0.4 mm away": 155.9,
+  "pressure": 719.0,
+  "cut_faces_N": [],
+  "warnings": []
+ },
+ "h 0.08, K 1.5e+06, repeated": {
+  "key": "7d79ba85ac4a967c_cycle",
+  "nodes": 11026,
+  "steps": [
+   {
+    "push_N": 1308,
+    "largest": 0.00068,
+    "over 1e-05": {
+     "deep_mm": 0.081,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      85,
+      98
+     ]
+    }
+   },
+   {
+    "push_N": 0,
+    "largest": 0.00068,
+    "over 1e-05": {
+     "deep_mm": 0.081,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      85,
+      98
+     ]
+    }
+   },
+   {
+    "push_N": 1308,
+    "largest": 0.000681,
+    "over 1e-05": {
+     "deep_mm": 0.081,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      85,
+      98
+     ]
+    }
+   },
+   {
+    "push_N": 0,
+    "largest": 0.000681,
+    "over 1e-05": {
+     "deep_mm": 0.081,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      85,
+      98
+     ]
+    }
+   },
+   {
+    "push_N": 1308,
+    "largest": 0.000681,
+    "over 1e-05": {
+     "deep_mm": 0.081,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      85,
+      98
+     ]
+    }
+   }
+  ]
+ },
+ "h 0.08, K 1.5e+06, yielding, pin back 0.4 um, pushes 1540": {
+  "key": "7d79ba85ac4a967c_1540_s0p4",
+  "nodes": 11026,
+  "last_push_N": 1540.0,
+  "peak": 287.0,
+  "at": [
+   7.257,
+   4.488,
+   6.315
+  ],
+  "under_wall_mm": -0.0,
+  "element_mm": 0.078,
+  "over 0.05 mm away": 276.4,
+  "over 0.1 mm away": 276.4,
+  "over 0.2 mm away": 183.2,
+  "over 0.4 mm away": 145.7,
+  "pressure": 661.0,
+  "wall_push_N": [
+   761.4,
+   341.7
+  ],
+  "steps": [
+   {
+    "push_N": 1540.0,
+    "largest": 0.000967,
+    "over 1e-05": {
+     "deep_mm": 0.1,
+     "z": [
+      6.27,
+      6.35
+     ],
+     "deg": [
+      82,
+      115
+     ]
+    }
+   }
+  ]
+ },
+ "h 0.08, K 1.5e+06, yielding, pin back 0.8 um, pushes 1540": {
+  "key": "7d79ba85ac4a967c_1540_s0p8",
+  "nodes": 11026,
+  "last_push_N": 1540.0,
+  "peak": 271.7,
+  "at": [
+   7.457,
+   4.499,
+   6.322
+  ],
+  "under_wall_mm": -0.0,
+  "element_mm": 0.072,
+  "over 0.05 mm away": 260.2,
+  "over 0.1 mm away": 254.1,
+  "over 0.2 mm away": 168.2,
+  "over 0.4 mm away": 133.2,
+  "pressure": 607.0,
+  "wall_push_N": [
+   611.7,
+   290.0
+  ],
+  "steps": [
+   {
+    "push_N": 1540.0,
+    "largest": 0.000559,
+    "over 1e-05": {
+     "deep_mm": 0.051,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      90,
+      98
+     ]
+    }
+   }
+  ]
+ },
+ "h 0.08, K 1.5e+06, yielding, pin back 0.5 um, pushes 1015 1308 0 1308": {
+  "key": "7d79ba85ac4a967c_1015_1308_0_1308_s0p5",
+  "nodes": 11026,
+  "last_push_N": 1308.0,
+  "peak": 259.5,
+  "at": [
+   7.257,
+   4.488,
+   6.315
+  ],
+  "under_wall_mm": -0.0,
+  "element_mm": 0.078,
+  "over 0.05 mm away": 240.4,
+  "over 0.1 mm away": 235.3,
+  "over 0.2 mm away": 156.3,
+  "over 0.4 mm away": 123.4,
+  "pressure": 566.0,
+  "wall_push_N": [
+   560.1,
+   252.0
+  ],
+  "steps": [
+   {
+    "push_N": 1015.0,
+    "largest": 0.0
+   },
+   {
+    "push_N": 1308.0,
+    "largest": 0.000194,
+    "over 1e-05": {
+     "deep_mm": 0.051,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      90,
+      97
+     ]
+    }
+   },
+   {
+    "push_N": 0.0,
+    "largest": 0.000194,
+    "over 1e-05": {
+     "deep_mm": 0.051,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      90,
+      97
+     ]
+    }
+   },
+   {
+    "push_N": 1308.0,
+    "largest": 0.0002,
+    "over 1e-05": {
+     "deep_mm": 0.051,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      90,
+      97
+     ]
+    }
+   }
+  ]
+ },
+ "h 0.04, K 1.5e+06, yielding, pin back 0.5 um, pushes 1540": {
+  "key": "71a3e8695cb7e9b6_1540_s0p5",
+  "nodes": 25108,
+  "last_push_N": 1540.0,
+  "peak": 313.8,
+  "at": [
+   7.091,
+   4.484,
+   6.311
+  ],
+  "under_wall_mm": 0.018,
+  "element_mm": 0.046,
+  "over 0.05 mm away": 301.5,
+  "over 0.1 mm away": 226.4,
+  "over 0.2 mm away": 177.3,
+  "over 0.4 mm away": 140.8,
+  "pressure": 655.0,
+  "wall_push_N": [
+   671.6,
+   280.1
+  ],
+  "steps": [
+   {
+    "push_N": 1540.0,
+    "largest": 0.00105,
+    "over 1e-05": {
+     "deep_mm": 0.075,
+     "z": [
+      6.27,
+      6.34
+     ],
+     "deg": [
+      82,
+      115
+     ]
+    },
+    "over 0.001": {
+     "deep_mm": 0.0,
+     "z": [
+      6.32,
+      6.32
+     ],
+     "deg": [
+      87,
+      87
+     ]
+    }
+   }
+  ]
+ },
+ "h 0.04, K 1.5e+06, yielding, pin back 0.5 um, pushes 1308": {
+  "key": "71a3e8695cb7e9b6_1308_s0p5",
+  "nodes": 25108,
+  "last_push_N": 1308.0,
+  "peak": 285.6,
+  "at": [
+   7.091,
+   4.484,
+   6.311
+  ],
+  "under_wall_mm": 0.018,
+  "element_mm": 0.046,
+  "over 0.05 mm away": 269.7,
+  "over 0.1 mm away": 197.4,
+  "over 0.2 mm away": 154.2,
+  "over 0.4 mm away": 122.5,
+  "pressure": 586.0,
+  "wall_push_N": [
+   523.5,
+   217.7
+  ],
+  "steps": [
+   {
+    "push_N": 1308.0,
+    "largest": 0.000198,
+    "over 1e-05": {
+     "deep_mm": 0.059,
+     "z": [
+      6.27,
+      6.33
+     ],
+     "deg": [
+      82,
+      109
+     ]
+    }
+   }
+  ]
+ },
+ "h 0.08, K 1.5e+06, yielding, pin back 0.5 um, pushes 1540 0 1540": {
+  "key": "7d79ba85ac4a967c_1540_0_1540_s0p5",
+  "nodes": 11026,
+  "last_push_N": 1540.0,
+  "peak": 284.6,
+  "at": [
+   7.457,
+   4.499,
+   6.322
+  ],
+  "under_wall_mm": -0.0,
+  "element_mm": 0.072,
+  "over 0.05 mm away": 271.4,
+  "over 0.1 mm away": 271.2,
+  "over 0.2 mm away": 179.4,
+  "over 0.4 mm away": 142.6,
+  "pressure": 647.0,
+  "wall_push_N": [
+   717.2,
+   327.4
+  ],
+  "steps": [
+   {
+    "push_N": 1540.0,
+    "largest": 0.000878,
+    "over 1e-05": {
+     "deep_mm": 0.081,
+     "z": [
+      6.28,
+      6.34
+     ],
+     "deg": [
+      82,
+      115
+     ]
+    }
+   },
+   {
+    "push_N": 0.0,
+    "largest": 0.000878,
+    "over 1e-05": {
+     "deep_mm": 0.081,
+     "z": [
+      6.28,
+      6.34
+     ],
+     "deg": [
+      82,
+      115
+     ]
+    }
+   },
+   {
+    "push_N": 1540.0,
+    "largest": 0.000879,
+    "over 1e-05": {
+     "deep_mm": 0.081,
+     "z": [
+      6.28,
+      6.34
+     ],
+     "deg": [
+      82,
+      115
+     ]
+    }
+   }
+  ]
+ },
+ "h 0.04, K 1.5e+06, yielding, pin back 0.5 um, pushes 1015": {
+  "key": "71a3e8695cb7e9b6_1015_s0p5",
+  "nodes": 25108,
+  "last_push_N": 1015.0,
+  "peak": 229.8,
+  "at": [
+   7.689,
+   4.492,
+   6.313
+  ],
+  "under_wall_mm": -0.0,
+  "element_mm": 0.04,
+  "over 0.05 mm away": 218.6,
+  "over 0.1 mm away": 160.5,
+  "over 0.2 mm away": 125.9,
+  "over 0.4 mm away": 99.2,
+  "pressure": 489.0,
+  "wall_push_N": [
+   380.3,
+   151.8
+  ],
+  "steps": [
+   {
+    "push_N": 1015.0,
+    "largest": 0.0
+   }
+  ]
+ },
+ "h 0.04, K 1.5e+06, pin back 0.5 um, pushes 1540": {
+  "key": "858e5a451aadc456_1540_s0p5",
+  "nodes": 25107,
+  "last_push_N": 1540.0,
+  "peak": 332.5,
+  "at": [
+   7.091,
+   4.484,
+   6.311
+  ],
+  "under_wall_mm": 0.018,
+  "element_mm": 0.049,
+  "over 0.05 mm away": 310.0,
+  "over 0.1 mm away": 226.4,
+  "over 0.2 mm away": 177.3,
+  "over 0.4 mm away": 140.8,
+  "pressure": 660.0,
+  "wall_push_N": [
+   671.9,
+   280.4
+  ]
+ },
+ "hole 5.05, h 0.08, K 1.5e+06, yielding": {
+  "key": "d3f3e2a23adb1a52",
+  "nodes": 10947,
+  "peak": 335.0,
+  "at": [
+   7.545,
+   4.499,
+   6.319
+  ],
+  "under_wall_mm": 0.0,
+  "element_mm": 0.079,
+  "over 0.05 mm away": 322.0,
+  "over 0.1 mm away": 293.3,
+  "over 0.2 mm away": 233.5,
+  "over 0.4 mm away": 180.7,
+  "pressure": 789.0,
+  "cut_faces_N": [],
+  "warnings": [],
+  "strain": {
+   "largest": 0.00273,
+   "over 1e-05": {
+    "deep_mm": 0.162,
+    "z": [
+     6.23,
+     6.37
+    ],
+    "deg": [
+     82,
+     116
+    ]
+   },
+   "over 0.001": {
+    "deep_mm": 0.071,
+    "z": [
+     6.27,
+     6.34
+    ],
+    "deg": [
+     82,
+     110
+    ]
+   }
+  }
+ },
+ "hole 5.05, h 0.08, K 1.5e+06, yielding, pin back 0.5 um, pushes 1015 1308 1540": {
+  "key": "d3f3e2a23adb1a52_1015_1308_1540_s0p5",
+  "nodes": 10947,
+  "last_push_N": 1540.0,
+  "peak": 309.5,
+  "at": [
+   7.219,
+   4.484,
+   6.323
+  ],
+  "under_wall_mm": 0.0,
+  "element_mm": 0.081,
+  "over 0.05 mm away": 298.1,
+  "over 0.1 mm away": 274.7,
+  "over 0.2 mm away": 215.1,
+  "over 0.4 mm away": 164.9,
+  "pressure": 751.0,
+  "wall_push_N": [
+   735.4,
+   308.5
+  ],
+  "steps": [
+   {
+    "push_N": 1015.0,
+    "largest": 2.35e-05,
+    "over 1e-05": {
+     "deep_mm": 0.0,
+     "z": [
+      6.3,
+      6.34
+     ],
+     "deg": [
+      97,
+      98
+     ]
+    }
+   },
+   {
+    "push_N": 1308.0,
+    "largest": 0.000576,
+    "over 1e-05": {
+     "deep_mm": 0.061,
+     "z": [
+      6.26,
+      6.34
+     ],
+     "deg": [
+      82,
+      99
+     ]
+    }
+   },
+   {
+    "push_N": 1540.0,
+    "largest": 0.00138,
+    "over 1e-05": {
+     "deep_mm": 0.141,
+     "z": [
+      6.25,
+      6.37
+     ],
+     "deg": [
+      82,
+      112
+     ]
+    },
+    "over 0.001": {
+     "deep_mm": 0.044,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      95,
+      99
+     ]
+    }
+   }
+  ]
+ },
+ "hole 5.05, h 0.04, K 1.5e+06, yielding": {
+  "key": "e93100d2040ce7d3",
+  "nodes": 25218,
+  "peak": 337.5,
+  "at": [
+   7.049,
+   4.459,
+   6.317
+  ],
+  "under_wall_mm": 0.0,
+  "element_mm": 0.046,
+  "over 0.05 mm away": 314.9,
+  "over 0.1 mm away": 289.2,
+  "over 0.2 mm away": 230.9,
+  "over 0.4 mm away": 181.1,
+  "pressure": 747.0,
+  "cut_faces_N": [],
+  "warnings": [],
+  "strain": {
+   "largest": 0.00682,
+   "over 1e-05": {
+    "deep_mm": 0.141,
+    "z": [
+     6.24,
+     6.35
+    ],
+    "deg": [
+     82,
+     116
+    ]
+   },
+   "over 0.001": {
+    "deep_mm": 0.091,
+    "z": [
+     6.27,
+     6.34
+    ],
+    "deg": [
+     82,
+     114
+    ]
+   }
+  }
+ },
+ "hole 5.05, h 0.04, K 1.5e+06, yielding, pin back 0.5 um, pushes 1308 1540": {
+  "key": "e93100d2040ce7d3_1308_1540_s0p5",
+  "nodes": 25218,
+  "last_push_N": 1540.0,
+  "peak": 341.5,
+  "at": [
+   7.289,
+   4.491,
+   6.317
+  ],
+  "under_wall_mm": 0.0,
+  "element_mm": 0.046,
+  "over 0.05 mm away": 314.5,
+  "over 0.1 mm away": 276.9,
+  "over 0.2 mm away": 211.3,
+  "over 0.4 mm away": 165.9,
+  "pressure": 720.0,
+  "wall_push_N": [
+   702.8,
+   275.3
+  ],
+  "steps": [
+   {
+    "push_N": 1308.0,
+    "largest": 0.00176,
+    "over 1e-05": {
+     "deep_mm": 0.077,
+     "z": [
+      6.27,
+      6.33
+     ],
+     "deg": [
+      82,
+      110
+     ]
+    },
+    "over 0.001": {
+     "deep_mm": 0.038,
+     "z": [
+      6.3,
+      6.32
+     ],
+     "deg": [
+      82,
+      95
+     ]
+    }
+   },
+   {
+    "push_N": 1540.0,
+    "largest": 0.00422,
+    "over 1e-05": {
+     "deep_mm": 0.096,
+     "z": [
+      6.25,
+      6.35
+     ],
+     "deg": [
+      82,
+      116
+     ]
+    },
+    "over 0.001": {
+     "deep_mm": 0.069,
+     "z": [
+      6.28,
+      6.33
+     ],
+     "deg": [
+      82,
+      109
+     ]
+    }
+   }
+  ]
+ },
+ "hole 5.04, h 0.04, K 1.5e+06, yielding": {
+  "key": "6164b486c4e6c404",
+  "nodes": 25156,
+  "peak": 342.9,
+  "at": [
+   7.675,
+   4.493,
+   6.317
+  ],
+  "under_wall_mm": 0.0,
+  "element_mm": 0.045,
+  "over 0.05 mm away": 311.0,
+  "over 0.1 mm away": 281.4,
+  "over 0.2 mm away": 215.7,
+  "over 0.4 mm away": 168.1,
+  "pressure": 730.0,
+  "cut_faces_N": [],
+  "warnings": [],
+  "strain": {
+   "largest": 0.00383,
+   "over 1e-05": {
+    "deep_mm": 0.118,
+    "z": [
+     6.24,
+     6.35
+    ],
+    "deg": [
+     82,
+     116
+    ]
+   },
+   "over 0.001": {
+    "deep_mm": 0.072,
+    "z": [
+     6.28,
+     6.33
+    ],
+    "deg": [
+     82,
+     114
+    ]
+   }
+  }
+ },
+ "hole 5.04, h 0.04, K 1.5e+06, yielding, pin back 0.5 um, pushes 1308 1540": {
+  "key": "6164b486c4e6c404_1308_1540_s0p5",
+  "nodes": 25156,
+  "last_push_N": 1540.0,
+  "peak": 334.0,
+  "at": [
+   7.119,
+   4.493,
+   6.314
+  ],
+  "under_wall_mm": 0.023,
+  "element_mm": 0.042,
+  "over 0.05 mm away": 315.4,
+  "over 0.1 mm away": 254.1,
+  "over 0.2 mm away": 195.6,
+  "over 0.4 mm away": 152.7,
+  "pressure": 699.0,
+  "wall_push_N": [
+   697.2,
+   279.0
+  ],
+  "steps": [
+   {
+    "push_N": 1308.0,
+    "largest": 0.00071,
+    "over 1e-05": {
+     "deep_mm": 0.069,
+     "z": [
+      6.27,
+      6.34
+     ],
+     "deg": [
+      82,
+      108
+     ]
+    }
+   },
+   {
+    "push_N": 1540.0,
+    "largest": 0.00202,
+    "over 1e-05": {
+     "deep_mm": 0.083,
+     "z": [
+      6.26,
+      6.34
+     ],
+     "deg": [
+      82,
+      116
+     ]
+    },
+    "over 0.001": {
+     "deep_mm": 0.048,
+     "z": [
+      6.29,
+      6.33
+     ],
+     "deg": [
+      82,
+      109
+     ]
+    }
+   }
+  ]
+ },
+ "hole 5.04, h 0.08, K 1.5e+06, yielding": {
+  "key": "630ae21917624e40",
+  "nodes": 11090,
+  "peak": 326.3,
+  "at": [
+   7.257,
+   4.488,
+   6.315
+  ],
+  "under_wall_mm": 0.0,
+  "element_mm": 0.076,
+  "over 0.05 mm away": 319.5,
+  "over 0.1 mm away": 289.0,
+  "over 0.2 mm away": 215.5,
+  "over 0.4 mm away": 169.4,
+  "pressure": 748.0,
+  "cut_faces_N": [],
+  "warnings": [],
+  "strain": {
+   "largest": 0.00192,
+   "over 1e-05": {
+    "deep_mm": 0.128,
+    "z": [
+     6.24,
+     6.36
+    ],
+    "deg": [
+     82,
+     116
+    ]
+   },
+   "over 0.001": {
+    "deep_mm": 0.053,
+    "z": [
+     6.29,
+     6.34
+    ],
+    "deg": [
+     83,
+     109
+    ]
+   }
+  }
+ },
+ "hole 5.04, h 0.08, K 1.5e+06, yielding, pin back 0.5 um, pushes 1015 1308 1540": {
+  "key": "630ae21917624e40_1015_1308_1540_s0p5",
+  "nodes": 11090,
+  "last_push_N": 1540.0,
+  "peak": 326.9,
+  "at": [
+   7.257,
+   4.488,
+   6.315
+  ],
+  "under_wall_mm": -0.0,
+  "element_mm": 0.076,
+  "over 0.05 mm away": 305.9,
+  "over 0.1 mm away": 272.7,
+  "over 0.2 mm away": 196.0,
+  "over 0.4 mm away": 153.7,
+  "pressure": 697.0,
+  "wall_push_N": [
+   742.9,
+   324.1
+  ],
+  "steps": [
+   {
+    "push_N": 1015.0,
+    "largest": 0.0
+   },
+   {
+    "push_N": 1308.0,
+    "largest": 0.000459,
+    "over 1e-05": {
+     "deep_mm": 0.079,
+     "z": [
+      6.27,
+      6.34
+     ],
+     "deg": [
+      82,
+      109
+     ]
+    }
+   },
+   {
+    "push_N": 1540.0,
+    "largest": 0.000997,
+    "over 1e-05": {
+     "deep_mm": 0.107,
+     "z": [
+      6.26,
+      6.36
+     ],
+     "deg": [
+      82,
+      115
+     ]
+    }
+   }
+  ]
+ },
+ "hole 5.04, h 0.08, K 1.5e+06, yielding, pin back 0.5 um, pushes 1540 0 1540": {
+  "key": "630ae21917624e40_1540_0_1540_s0p5",
+  "nodes": 11090,
+  "last_push_N": 1540.0,
+  "peak": 327.2,
+  "at": [
+   7.257,
+   4.488,
+   6.315
+  ],
+  "under_wall_mm": -0.0,
+  "element_mm": 0.076,
+  "over 0.05 mm away": 306.2,
+  "over 0.1 mm away": 272.9,
+  "over 0.2 mm away": 196.1,
+  "over 0.4 mm away": 153.8,
+  "pressure": 701.0,
+  "wall_push_N": [
+   745.1,
+   326.0
+  ],
+  "steps": [
+   {
+    "push_N": 1540.0,
+    "largest": 0.001,
+    "over 1e-05": {
+     "deep_mm": 0.107,
+     "z": [
+      6.26,
+      6.36
+     ],
+     "deg": [
+      82,
+      115
+     ]
+    },
+    "over 0.001": {
+     "deep_mm": 0.0,
+     "z": [
+      6.3,
+      6.3
+     ],
+     "deg": [
+      90,
+      90
+     ]
+    }
+   },
+   {
+    "push_N": 0.0,
+    "largest": 0.001,
+    "over 1e-05": {
+     "deep_mm": 0.107,
+     "z": [
+      6.26,
+      6.36
+     ],
+     "deg": [
+      82,
+      115
+     ]
+    },
+    "over 0.001": {
+     "deep_mm": 0.0,
+     "z": [
+      6.3,
+      6.3
+     ],
+     "deg": [
+      90,
+      90
+     ]
+    }
+   },
+   {
+    "push_N": 1540.0,
+    "largest": 0.00101,
+    "over 1e-05": {
+     "deep_mm": 0.107,
+     "z": [
+      6.26,
+      6.36
+     ],
+     "deg": [
+      82,
+      115
+     ]
+    },
+    "over 0.001": {
+     "deep_mm": 0.0,
+     "z": [
+      6.3,
+      6.3
+     ],
+     "deg": [
+      90,
+      90
+     ]
+    }
+   }
+  ]
+ }
+}

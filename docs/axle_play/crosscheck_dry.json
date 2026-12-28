@@ -1,0 +1,205 @@
+{
+ "label": "simulated",
+ "clamp": "solid",
+ "key": "e483ec5f8ef8498d",
+ "n_nodes": 44795,
+ "solve_s": 3540.487,
+ "warnings": [
+  "stabilizer reaction leakage on FIX1 (1 nodes): carries 56.59 N (2.4% > 2% of 2375.0 N load, vector (4.42e-06, 56.59, -3.072e-13) N) \u2014 primary load path is shorted to ground"
+ ],
+ "equilibrium_error_pct": 1.627596577254659e-05,
+ "spots": {
+  "clamp: free end z>12.5": {
+   "vm_MPa": 134.5,
+   "at": [
+    18.2,
+    -2.6,
+    12.6
+   ],
+   "tension_MPa": 100.1,
+   "tension_at": [
+    17.7,
+    2.2,
+    13.9
+   ],
+   "compression_MPa": -176.7
+  },
+  "clamp: cam-side end": {
+   "vm_MPa": 108.7,
+   "at": [
+    4.0,
+    -2.4,
+    -13.4
+   ],
+   "tension_MPa": 92.9,
+   "tension_at": [
+    8.6,
+    -2.3,
+    -17.0
+   ],
+   "compression_MPa": -122.1
+  },
+  "clamp: far wall": {
+   "vm_MPa": 76.3,
+   "at": [
+    8.8,
+    4.6,
+    0.9
+   ],
+   "tension_MPa": 77.4,
+   "tension_at": [
+    8.8,
+    4.6,
+    0.9
+   ],
+   "compression_MPa": -54.8
+  },
+  "clamp: axle-side wall z>-7": {
+   "vm_MPa": 209.3,
+   "at": [
+    19.5,
+    -6.9,
+    -4.8
+   ],
+   "tension_MPa": 150.7,
+   "tension_at": [
+    11.1,
+    -2.6,
+    -1.0
+   ],
+   "compression_MPa": -211.4
+  },
+  "limb: edge at the free end": {
+   "vm_MPa": 91.5,
+   "at": [
+    18.1,
+    -2.5,
+    12.6
+   ],
+   "tension_MPa": 73.5,
+   "tension_at": [
+    20.4,
+    -2.6,
+    12.6
+   ],
+   "compression_MPa": -107.1
+  },
+  "limb: edge at the cam side": {
+   "vm_MPa": 273.3,
+   "at": [
+    3.0,
+    -2.0,
+    -12.9
+   ],
+   "tension_MPa": 42.3,
+   "tension_at": [
+    3.4,
+    -2.0,
+    -13.9
+   ],
+   "compression_MPa": -418.1
+  },
+  "pressure on the limb: free end's patch, z over 10": {
+   "MPa": 214.4,
+   "at": [
+    18.1,
+    -2.5,
+    12.6
+   ]
+  },
+  "pressure on the limb: cam-side end, z under -10": {
+   "MPa": 0.0,
+   "at": [
+    33.0,
+    2.3,
+    -12.4
+   ]
+  },
+  "pressure on the limb: mouth between them": {
+   "MPa": 318.1,
+   "at": [
+    18.9,
+    -2.6,
+    -3.6
+   ]
+  },
+  "pressure on the limb: end face and its rim": {
+   "MPa": 502.7,
+   "at": [
+    3.0,
+    -2.0,
+    -12.9
+   ]
+  },
+  "limb against clamp": {
+   "shift_xyz_mm": [
+    0.007,
+    -0.03,
+    0.01
+   ],
+   "turn_xyz_deg": [
+    0.105,
+    0.202,
+    0.264
+   ]
+  }
+ },
+ "means": {
+  "mean_1mm": {
+   "MPa": 186.9,
+   "x": 18.7,
+   "s": -3.5,
+   "mouth": 186.9,
+   "free end": 134.9,
+   "cam side": 0.3,
+   "far wall": 0.0
+  },
+  "mean_0.5mm": {
+   "MPa": 252.9,
+   "x": 18.8,
+   "s": -3.6,
+   "mouth": 252.9,
+   "free end": 174.0,
+   "cam side": 0.1,
+   "far wall": 0.0
+  },
+  "mean_2mm": {
+   "MPa": 116.1,
+   "x": 18.2,
+   "s": -4.0,
+   "mouth": 116.1,
+   "free end": 83.3,
+   "cam side": 1.8,
+   "far wall": 0.0
+  },
+  "node_peak_MPa": 318.1,
+  "axle_wall_N": 2489
+ },
+ "mean_1mm_MPa": {
+  "MPa": {
+   "press_json": 96.8,
+   "calculix": 186.9,
+   "calculix_scaled": 129.5
+  },
+  "mouth": {
+   "press_json": 96.8,
+   "calculix": 186.9,
+   "calculix_scaled": 129.5
+  },
+  "free end": {
+   "press_json": 93.3,
+   "calculix": 134.9,
+   "calculix_scaled": 93.4
+  },
+  "cam side": {
+   "press_json": 4.3,
+   "calculix": 0.3,
+   "calculix_scaled": 0.2
+  },
+  "far wall": {
+   "press_json": 0.0,
+   "calculix": 0.0,
+   "calculix_scaled": 0.0
+  }
+ }
+}

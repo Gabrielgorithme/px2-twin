@@ -1,0 +1,12 @@
+{
+ "spacing error accepted, mm": {
+  "5.02 and 5.05": 0.023,
+  "5.02 and 5.02": 0.008,
+  "5.03 and 5.03": 0.018,
+  "5.035 and 5.035": 0.023,
+  "5.04 and 5.04": 0.028,
+  "5.05 and 5.05": 0.038
+ },
+ "post of the other hand or place": "overlap -0.009 mm: goes on",
+ "turned half a turn on its axis, easiest sizes": "overlap 1.298 mm: blocked"
+}

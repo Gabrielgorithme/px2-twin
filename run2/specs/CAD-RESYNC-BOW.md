@@ -1,7 +1,7 @@
 # CAD-RESYNC-BOW: the changed bow reaches the twin
 
 ## Why
-BOW-EDITS-CAD changes limb clamps, limb posts, body and screws: masses at the limb tips and the drawn parts.
+BOW-EDITS-CAD, OTHER-EDGES-CAD and POSTS-SCREWS-CAD change limb clamps, lever, trigger, limb posts, body and screws: masses at the limb tips and the drawn parts.
 
 ## Inputs to use, not re-derive
 - `docs/handoffs/BOW-EDITS-CAD.md`, `docs/handoffs/LIMBCLAMP-ONE.md` (shot with the lighter tips), `run2/specs/CAD-RESYNC-HANDLE.md` for the way of working
@@ -24,3 +24,7 @@ cad_stale lists none of the changed parts, the loads table is in the handoff, pi
 
 `Tensioner` also changes (TENSIONER-CHAMFER-CAD, Gabriel's chamfers): bring it in with the rest.
 From TENSIONER-CHAMFER's audit (12-28): `docs/cad/CAD-RESYNC-MOUNT/effort_rows.py` and `effort_src.py` judge the Tensioner at the pocket corner (`tensioner_pocket_corner` and its fatigue row), a spot that is gone once the chamfered part is in. Move those rows to the rear corner (359 MPa at 5050 N), or the twin shows the old governing spot.
+
+From BOW-EDITS-CAD's audit (passed, 12-28 22:13): `px2_twin/effort/rows.json`, `geometry.json` and `rows_hand.json` still describe the removed axle caps, the old axle figure (1696 MPa instead of 1652) and the lever's pivot as a 3x33 dowel. Replace the cap rows with a row for the solid clamp, or the twin judges parts that are gone and leaves out the clamp that carries the load. The figures are in `docs/handoffs/BOW-EDITS-CAD.md` and `docs/cad/BOW-EDITS-CAD/clamp_fe.json`.
+
+HANDLE-LOOK-CAD (soft edges on the handle's bow piece and perhaps other handle parts) is read in here, after CAD-RESYNC-HANDLE brought in the handle itself.

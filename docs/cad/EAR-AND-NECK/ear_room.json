@@ -1,0 +1,28 @@
+{
+ "label": "simulated, rigid, mm",
+ "gaps": {
+  "BoltHoldSpring#1": 1.95,
+  "HandleRight#1": 3.21,
+  "M4x30#6": 3.35,
+  "M2x10#1": 3.39,
+  "BoltHoldArm#1": 3.79,
+  "M2x4 SetScrew#1": 4.12,
+  "M4 Nut#5": 4.83,
+  "MirrorSliderBody_MidPlateV2#1": 5.4,
+  "SliderBody_MidPlate2#2": 5.42,
+  "MirrorSliderBody_OutPlateV2#1": 6.41,
+  "SearSpring#1": 7.53,
+  "SearSpringSpacerA#1": 8.26,
+  "StopBlock98A#1": 8.49,
+  "Sear#1": 8.55,
+  "StopPin2x24#1": 8.8,
+  "StopDowel3x24#2": 9.25,
+  "RiserRight#1": 9.5,
+  "BackerFlatHSS2x4#1": 9.68,
+  "SliderBody_MidPlateV2#1": 9.69,
+  "RiserLeft#1": 9.89,
+  "SearSpringSpacerB#1": 11.23,
+  "SliderBody_MidPlate2#1": 11.41,
+  "M4x12 Countersunk#2": 11.6
+ }
+}

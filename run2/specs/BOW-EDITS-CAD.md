@@ -1,4 +1,14 @@
-# BOW-EDITS-CAD: limb clamps, limb posts, body pins and fewer screws go into the CAD in one session
+# BOW-EDITS-CAD: limb tips, lever magnet, lever and body pins, and the trigger fix go into the CAD in one session
+
+## Split (coordinator, 12-28 17:20)
+Limb posts, riser holes, front limb holder and dropped screws moved to `run2/specs/POSTS-SCREWS-CAD.md`; they wait for Gabriel's answer and for FEWER-SCREWS. This task draws blocks A to D of the prepared session, nothing else. Where a line below still names those, it is not yours.
+
+## Prepared, never run in SolidWorks
+Start from `C:/PX2work/scratch/ahead/BOW-EDITS-CAD/AHEAD.md`: change table, order, read-backs, one merged clamp solid (`clamp/merged_clamp.step`, 5641.02 mm3, computed), ten draft scripts, drafts for the documents. Check them, don't trust them: `FN="look"` first, then a copy of the folder, then his files. Settled on its open points:
+- **The 0.3 round goes on the OUTER plate's outer face, at the pivot hole** (`SliderBody_OutPlateV2` and its mirror; `outplate_edge_edit`): BODY-PINS' peak (933 to 981 MPa, elastic, 2708 N) is on the plate face right beside the arm (checked in `pivot_fine.json`). The middle plate gets no round there.
+- **His R0.5 at the clamp's axle-hole floor stays.** The solved solid was sharp there, so solve the drawn clamp once (shot and dry fire, `docs/axle_play/` tools) before the bow is called done.
+- **TriggerLeft D31 = 16.928** must be read and held: without it the front edge drops 1.45 mm. The front round is deleted and made again.
+- Section 8 of BUILD_STRINGS: use the draft with the second safety loop, because with cables and tips off only the strap holds the limbs. It stays marked "checked on the CAD, not tried", with nobody's hands or face in the limbs' way.
 
 ## Why
 Four studies on the bow's front and body end about together. Gabriel 12-27: "Don't wait for me for CAD". One SolidWorks session instead of four; he is shown old against new after.
@@ -16,7 +26,7 @@ Four studies on the bow's front and body end about together. Gabriel 12-27: "Don
 ## Steps
 1. Before SolidWorks: read all inputs, find where they touch the same part (riser: post flat, front hole, one or two holder screws), settle the order, write what a study left out as a script. Prices of new stock parts go to the coordinator: nothing is bought.
 2. In SolidWorks: each change back-read, tried on a copy, then the real file, rebuild, read back, saved, noted, next. A change that fails stays out and doesn't hold up the others.
-3. Front holder: either one screw in the middle (FEWER-SCREWS' yes) or both holes deep enough, never both.
+3. (Moved to POSTS-SCREWS-CAD.)
 4. One check of the whole bow at the end: 0 errors, clashes at rest, full draw and folded, every screw reachable, limbs and cams free.
 5. After the last save and check tell COORDINATOR "SolidWorks free", then pictures, records and handoff.
 
@@ -28,9 +38,6 @@ Every change that passed is in the CAD, saved one by one, 0 rebuild errors, one 
 
 ## Out of scope; stop and park if
 Two changes can't both go in, or one makes a part clearly harder to machine.
-
-## From RISER-FLAT's audit (12-27, passed)
-Before the front limb holder's two M4 holes get their depth: the load per screw must be known for the shot and for a dry fire. RISER-FLAT's 203/399/777 N per screw, the 3.5 margin and the thread's u 0.43 come from full-draw cushion loads only. FEWER-SCREWS works it out; read its numbers first.
 
 ## From BODY-PINS' audit (12-28)
 `pivot_arms_edit.py` grows the lever hub to R5.7 but neither adds nor checks the R2 rounds where the bigger hub meets the arm's straight edges. After the edit look whether those two inside corners stayed sharp; if so, add the R2 rounds before the arm is saved (no sharp inside corner on his mill, and the arm carries the cocking load there). No solve includes the R5.7 hub: one cocking solve of the arm as drawn.
@@ -46,7 +53,7 @@ The clamp's pocket is drawn from LIMB-PRESS (final shape and any liner), not fro
 
 ## More from BODY-PINS' second audit (12-28)
 - The stop bolt is held by shape only once the hub is R5.7. `pivot_arms_edit.py` has never run and finds the hub dimension by trial. After the edit run `stop_cover.py` and a full lever swing on the edited arms: the 0.85 mm cover is a sum, not a read-back.
-- Round the middle plate's pivot hole edge as the arm's (0.3, same tool, same set-up) if BODY-PINS' record allows it: that edge is over yield too when the lever snaps back (u 2.13 at 2708 N, elastic).
+- (Corrected above: outer plate, not middle.) Round the middle plate's pivot hole edge as the arm's (0.3, same tool, same set-up) if BODY-PINS' record allows it: that edge is over yield too when the lever snaps back (u 2.13 at 2708 N, elastic).
 
 ## From TRIGGER-TOUCH (12-28, safety) and its independent audit (passed, 12-28 15:05; scripts `C:/PX2work/scratch/trig_audit/`)
 Draw the sizes of its handoff's table in the arms and both trigger halves; then `python -m tools.trigger_room --npz <tess.npz>` prints `ok`, and read the gap back at the stop and over the last 5 mm. The audit adds:
