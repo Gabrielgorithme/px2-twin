@@ -6,6 +6,7 @@
     python -m docs.dryfire.parts.chamfer whole <case> ...    whole joint in contact (takeup.py's hole_small / hole_big, the new part)
     python -m docs.dryfire.parts.chamfer grip <case> ...     beside the handle's grip, by distance from the held face
     python -m docs.dryfire.parts.chamfer sub <case> ...      the governing spots meshed finer, two densities, driven by the whole solve
+        cases named cad_*: the part as drawn in SolidWorks (Tensioner_cad.step), same joint and spots
     python -m docs.dryfire.parts.chamfer clear new           room round the filled pocket (slot_nose/clearance.py on the two STEPs)
 -> chamfer.json"""
 from __future__ import annotations
@@ -46,7 +47,16 @@ def save(kind, name, v):
 
 
 def sha(p):
-    return hashlib.sha256((json.dumps(p, sort_keys=True) + (DR.HERE / "chamfer_geom.py").read_text(encoding="utf-8")).encode() + H.HOLE.read_bytes()).hexdigest()[:16]
+    return hashlib.sha256((json.dumps(p, sort_keys=True) + (DR.HERE / "chamfer_geom.py").read_text(encoding="utf-8")).encode() + H.HOLE.read_bytes() + (_cad(p["step"]).read_bytes() if "step" in p else b"")).hexdigest()[:16]
+
+
+def _cad(rel):
+    return G.REPO / rel
+
+
+def half(gmsh, shape):
+    """The +y half: made by chamfer_geom.py, or (step) read from the part SolidWorks drew."""
+    return H.wing(gmsh, **(dict(shape, step=_cad(shape["step"])) if "step" in shape else shape))
 
 
 def wing_build(gmsh, shape=None, sha=""):
@@ -117,6 +127,8 @@ def arm(name, up=9.0, Ts=5050.0, h=0.4, back=0.0):
 FINAL = SHAPES["full_nopocket"]                                  # his edges, 2.0 out wide on both faces, no pocket under the middle
 WHOLE = {"new_5050": dict(TU.HOLES["hole_small"]), "new_5350": dict(TU.HOLES["hole_small"], Ts=5350.0)}
 LIGHT = dict(TU.HOLES["hole_small"], h=1.25, hk=2.0, hr=1.2, hm=0.0, hc=1.5)      # coarser at the knob, for this PC: it only has to carry the load to the submodels
+CAD = dict(NOW, step="docs/cad/TENSIONER-CHAMFER/Tensioner_cad.step")      # as SolidWorks draws it (TENSIONER-CHAMFER-CAD): the root's four climbs wider than in FINAL
+WHOLE |= {"cad_light": LIGHT, "cad_light_5350": dict(LIGHT, Ts=5350.0)}
 WHOLE |= {"now_light": LIGHT, "new_light": LIGHT, "new_light_5350": dict(LIGHT, Ts=5350.0)}
 SUB = {"rear": ([-219.2, 12.86, 22.0], [-224.3, 6.0, -213.0, 19.0]), "root_rear": ([-215.2, 21.16, 19.36], [-221.5, 15.5, -208.0, 27.0]),
        "front": ([-192.9, 21.49, 19.2], [-198.5, 15.5, -185.9, 25.5]), "old_pocket": ([-202.4, 4.5, 17.9], [-208.5, G.Y_SYM, -196.5, 9.0])}
@@ -127,7 +139,7 @@ SUB_NOW = {"rear": DS.SPOTS["rear"], "pocket": DS.SPOTS["pocket"]}      # takeup
 @contextlib.contextmanager
 def new_wing(shape):
     old = DR.wing
-    DR.wing = lambda gmsh, **_: H.wing(gmsh, **shape)
+    DR.wing = lambda gmsh, **_: half(gmsh, shape)
     try:
         yield
     finally:
@@ -140,7 +152,7 @@ def whole_build(gmsh, shape=None, sha_new="", **p):
 
 
 def shape_of(name):
-    return NOW if name.startswith("now") else FINAL
+    return NOW if name.startswith("now") else CAD if name.startswith("cad") else FINAL
 
 
 def whole_case(name):
@@ -190,7 +202,7 @@ def sub_build(gmsh, box, shape=None, sha=""):
 def sub(name):
     from tools import fe
     key, shape = load()["whole"][name]["key"], shape_of(name)
-    for s, (at, box) in (SUB if shape is FINAL else SUB_NOW).items():
+    for s, (at, box) in (SUB_NOW if shape is NOW else SUB).items():
         with new_wing(shape):
             planes = DS.cuts(box)
         fix = [fe.fix(fe.plane(a, v), "y") if abs(v - G.Y_SYM) < 1e-9 else fe.fix_field(fe.plane(a, v), key) for a, v in planes]
