@@ -8,7 +8,7 @@ Status: ready.
 - **Strength:** same model, same 4750 N dry fire: new end 174 MPa (today's open end 222), axle-side wall 340 (350), marks at the bore as today. Nothing below z 10 changes.
 - **Limb in the closed pocket** with its play, dry fire with the axle's twist: new end 123 MPa; it presses the limb's edge with 113 MPa, less than the mouth's flat edge does (234), which is there today. Against an assumed 120-150 MPa that is u 0.75-0.94, the weakest point of the yes: one density, one case, an upper value; the shot and today's clamp were not solved in this model.
 - **Shot, 190 gr:** 14.3 -> 14.6 J, axle 1509 -> 1339 N. **Dry fire:** cable +8 N in 5050, axle -270 N.
-- **One load rises every shot:** the string's second swing, 634 -> 804 N (mean of five bolts, 186-194 gr). It touches the string's loops and the cam's string post, u 0.57 at 872 N (estimate).
+- **One load rises every shot:** the string's second swing, 634 -> 804 N (mean of five bolts, 186-194 gr). It touches the string's loops and the cam's string post, u 0.62 at 872 N (estimate).
 - The model holds one node to keep the clamp from turning; 561 MPa there is that support, not the clamp, and is left out (2 mm ball, both shapes).
 Nothing changed in the CAD, limits or checks. Solids: `docs/limbclamp_one/clamp_new.step`, `clamp_new_lower.step`. Picture: `docs/cards/LIMBCLAMP-ONE_old_new.png`.
 Audit first: `clamp.py` against the CAD export, then `joint.json`.
@@ -24,8 +24,8 @@ All simulated on assumed inputs (limb E 37 GPa, string stiffness) unless said. O
 | Axle-side wall, dry fire | 350 -> 340 MPa (340 coarse) | 460 | u 0.76 -> 0.74 | two densities, <1 % | `joint.json` |
 | Wall by the bore, dry fire, plastic strain at a node | 0.45-0.64 -> 0.59-0.61 % | one dry fire, no fracture; mark accepted 12-23 | as today | two densities, local peak not converged | `joint.json` |
 | Pocket face over the bore, plastic strain in an element | 0.06-0.10 -> 0.03-0.05 % | mark accepted 12-23 | as today | same | `joint.json` |
-| Highest stress in the shot, wall by the bore, 1815 N | 209 -> 208 MPa | 370 at 25 000 cycles | u 0.56 | one density | `joint.json` |
-| New end in the shot, 1815 N | 122 -> 62 MPa | 370 | u 0.33 -> 0.17 | one density | `joint.json` |
+| Highest stress in the shot, wall by the bore, 1815 N | 209 -> 208 MPa | 338 at 25 000 cycles | u 0.62 | one density | `joint.json` |
+| New end in the shot, 1815 N | 122 -> 62 MPa | 338 | u 0.36 -> 0.18 | one density | `joint.json` |
 | New end, limb in contact, dry fire + twist 22 400 N mm (upper value) | 123 MPa | 460 | u 0.27 | one density; a held limb node takes 179 N, 7.5 % of the load | `pocket.json` |
 | Limb's edge against the new end, same case | 113 MPa pressure, 88 MPa compression in the limb | 120-150 across the fibres (assumed) | u 0.75-0.94 on the pressure | one density though over u 0.6; reads high: limb too stiff across its fibres, twist an upper value | `pocket.json` |
 | Mouth's flat edge on the limb, same case | 234 MPa pressure | in today's clamp too | - | one density | `pocket.json` |
@@ -40,7 +40,7 @@ All simulated on assumed inputs (limb E 37 GPa, string stiffness) unless said. O
 | Dry fire: cable / axle / limb end / string at the cam | 5046 / 4695 / 3948 / 2589 -> 5054 / 4422 / 3767 / 2321 N | 5050 / 4750 / 3920 / 3100 (rule 28) | cable level, rest falls | simulated | `shot.json` |
 | Dry fire, soft and stiff strings: cable | 4602 and 5353 -> 4639 and 5362 N | - | under +1 % | simulated | `shot.json` |
 | String's second swing, 186-194 gr | 543-699 -> 724-873 N, means 634 -> 804 | 3091 string (assumed) | u 0.28 | simulated, 5 bolts each | `shot.json` |
-| Cam's string post at 872 N | about 211 MPa | 370 at 25 000 cycles | u 0.57 | estimate, scaled from the dry fire | below |
+| Cam's string post at 872 N | about 211 MPa | 338 at 25 000 cycles | u 0.62 | estimate, scaled from the dry fire | below |
 | One limb's push on its post, 190 gr, 26 MPa cushion | 871 -> 874 N; dry fire 1058 -> 1103 | - | +4 % dry | simulated | `post_push.json` |
 
 ## The string's second swing (680 -> 872 N at 190 gr)

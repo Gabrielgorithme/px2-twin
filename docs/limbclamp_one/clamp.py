@@ -24,8 +24,9 @@ R, ZC, RHO = 2.55, 12.55, 2.81e-3      # pocket's half height, centre of its new
 Y0, Y1 = -5.65, 4.55                   # the clamp's outer faces
 
 
-def clamp(occ, W=2.0, lower=False):
-    """lower: his Lower configuration (lower limbs), the same part with x turned round; drawn, because mirrored solids cut badly here."""
+def clamp(occ, W=2.0, lower=False, lead=None):
+    """lower: his Lower configuration (lower limbs), the same part with x turned round; drawn, because mirrored solids cut badly here.
+    lead (x0, radius): the pocket opens from x0 to the mouth on a large radius, all round, in place of the mouth's R1.5."""
     now = [x for x in occ.importShapes(str(NOW_LOWER if lower else NOW)) if x[0] == 3]
     keep, _ = occ.intersect(now, [(3, occ.addBox(-1, -20, -30, 30, 40, 40))])
     X = (lambda x: 20.0 - x) if lower else (lambda x: x)
@@ -57,6 +58,28 @@ def clamp(occ, W=2.0, lower=False):
     for t in tools:                    # one at a time: together, one of the mouth's halves was lost
         end, _ = occ.cut(end, [t])
     out, _ = occ.fuse(keep, end)
+    if lead:
+        x0, rl = lead
+        zs = (-12.45, ZC)
+
+        def track(xa, xb, r):              # the pocket's own outline, grown to half height r
+            return [box(xa, xb, -r, r, *zs)] + [(3, occ.addCylinder(X(xa), 0, z, (xb - xa) * sx, 0, 0, r)) for z in zs]
+        grown = track(18, 20, R + 1.5)
+        ring, _ = occ.fuse(grown[:1], grown[1:])
+        for t in track(17, 21, R):         # the old round filled up again, the pocket kept open
+            ring, _ = occ.cut(ring, [t])
+        out, _ = occ.fuse(out, ring)
+        xe = 20.5
+        de = rl - math.sqrt(rl**2 - (xe - x0) ** 2)
+
+        def flare(z, s):
+            q = [p(X(x0), 0, z), p(X(x0), s * R, z), p(X(xe), s * (R + de), z), p(X(xe), 0, z)]
+            k = [line(q[0], q[1]), arc(q[1], p(X(x0), s * (R + rl), z), q[2]), line(q[2], q[3]), line(q[3], q[0])]
+            return occ.addPlaneSurface([occ.addCurveLoop(k)])
+        cuts = [x for s in (1, -1) for x in occ.extrude([(2, flare(zs[0], s))], 0, 0, zs[1] - zs[0]) if x[0] == 3]
+        cuts += [x for z, a in zip(zs, (-math.pi, math.pi)) for x in occ.revolve([(2, flare(z, 1))], 0, 0, z, 1, 0, 0, a) if x[0] == 3]
+        for t in cuts:
+            out, _ = occ.cut(out, [t])
     occ.synchronize()
     return out
 

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 
 import numpy as np
@@ -25,6 +26,8 @@ from tools.fe.memgate import wait_for_memory
 PX, PY, RB, GAP, XL, PLAY = B.PX, B.PY - 0.1, B.RB, 0.002, 33.0, 0.10
 STATES = {"shot": ("shot_peak_154gr", 1814.5, 229.7), "dry": ("dry_fire", 4750.0, 230.2)}
 OUT = HERE / "pocket.json"
+LEADS = {"lead": (15.0, 20.0)}        # the pocket opening on R20 over its last 5 mm, all round, in place of the R1.5
+WHERE = os.environ.get("LC_WHERE", "winder")
 
 
 def yaw(state):
@@ -51,7 +54,7 @@ def build(gmsh, shape="new"):
     if shape == "old":
         occ.importShapes(str(NOW))
     else:
-        clamp(occ)
+        clamp(occ, lead=LEADS.get(shape))
     h, w = (2 * R - PLAY) / 2, 15.0
     limb, _ = occ.fuse([(3, occ.addBox(0, -h, -(w - h), XL - 3, 2 * h, 2 * (w - h)))], [(3, occ.addCylinder(0, 0, s * (w - h), XL - 3, 0, 0, h)) for s in (-1, 1)])
     occ.synchronize()
@@ -60,7 +63,7 @@ def build(gmsh, shape="new"):
     faces = [t for _, t in gmsh.model.getEntitiesInBoundingBox(*bb, 2)]
     limb = occ.chamfer([limb[0][1]], e, faces * len(e), [0.4] * len(e), removeVolume=True)
     occ.translate(limb, 3.0, 0, 0.05)
-    occ.rotate(limb, 3.4, h, 0, 0, 0, 1, -math.atan2(PLAY + 2 * GAP, 15.1))
+    occ.rotate(limb, 3.4, h, 0, 0, 0, 1, -math.atan2(PLAY + 2 * GAP, 12.0 if shape in LEADS else 15.1))
     occ.synchronize()
     occ.translate(limb, 3.0 - GAP - occ.getBoundingBox(*limb[0])[0], R - h + GAP, 0)
     if shape == "old":
@@ -70,7 +73,7 @@ def build(gmsh, shape="new"):
     occ.synchronize()
 
 
-def case(shape, state, mesh=1.0, twist=None, mu=0.15):
+def case(shape, state, mesh=1.0, twist=None, mu=0.15, E=37000.0):
     F = STATES[state][1]
     V, N, L = TIP_DIRS["brace"]
     v, n = 0.5 * V / L * F, 0.5 * N / L * F
@@ -81,9 +84,9 @@ def case(shape, state, mesh=1.0, twist=None, mu=0.15):
     def sides(box, body):
         return [{"box": box, "normal": q, "body": body, "centroid": True} for q in ([0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1])]
     end = lambda bx, nx, bd: {"box": bx, "normal": [nx, 0, 0], "body": bd, "centroid": True}  # noqa: E731
-    con = [fe.contact(sides([[2.9, -3.2, -15.3], [20.0, 3.2, 15.3]], 1), sides([[3.02, -3.3, -15.2], [19.6, 3.3, 15.3 if shape == "new" else 13.0]], 0), mu=mu, k=5 * 37000.0),
-           fe.contact(end([[2.8, -2.7, -15.3], [3.3, 2.7, 15.3]], -1, 1), end([[2.98, -2.7, -15.3], [3.02, 2.7, 15.3]], 1, 0), mu=mu, k=5 * 37000.0)]
-    mats, allow, ties = ["7075-T6", dict(name="limb", E=37000.0, nu=0.3, Sy=None)], [460.0, 1000.0], []
+    con = [fe.contact(sides([[2.9, -3.2, -15.3], [20.0, 3.2, 15.3]], 1), sides([[3.02, -3.3, -15.2], [19.6, 3.3, 13.0 if shape == "old" else 15.3]], 0), mu=mu, k=5 * E),
+           fe.contact(end([[2.8, -2.7, -15.3], [3.3, 2.7, 15.3]], -1, 1), end([[2.98, -2.7, -15.3], [3.02, 2.7, 15.3]], 1, 0), mu=mu, k=5 * E)]
+    mats, allow, ties = ["7075-T6", dict(name="limb", E=E, nu=0.3, Sy=None)], [460.0, 1000.0], []
     if shape == "old":
         mats.append(dict(name="POM", E=2800.0, nu=0.35, Sy=65.0))
         allow.append(65.0)
@@ -96,7 +99,7 @@ def case(shape, state, mesh=1.0, twist=None, mu=0.15):
     loads = [fe.force(flat(x1), [0, -(v - b), 0]), fe.force(flat(x2), [0, -b, 0]), fe.force(half(-1), [-n / 2 - My / (2 * zc), 0, 0]), fe.force(half(1), [-n / 2 + My / (2 * zc), 0, 0])]
     refine = [dict(at=[10, -5, -11.0], r=3, h=1.4 * mesh)] + [dict(at=[x, 0, z], r=2.0, h=0.95 * mesh) for x in (4.5, 8, 11.5, 15, 18.5) for z in (-13.2, 13.4)]
     refine += [dict(at=[18.5, -2.5, z], r=1.6, h=1.1 * mesh) for z in (-10, -6, -2, 2, 6, 10)]
-    return dict(name=f"LCP_{shape}_{state}_m{int(100 * mesh)}" + ("" if twist is None else f"_y{twist:.0f}"), geometry=dict(py="docs.limbclamp_one.pocket:build", args=dict(shape=shape), cache_tag="lcp1"),
+    return dict(name=f"LCP_{shape}_{state}_m{int(100 * mesh)}" + ("" if twist is None else f"_y{twist:.0f}") + ("" if E == 37000.0 else f"_E{E / 1000:.0f}"), geometry=dict(py="docs.limbclamp_one.pocket:build", args=dict(shape=shape), cache_tag="lcp1"),
                 material=mats, h=3.0, curvature=0, algo3d=10, refine=refine, ties=ties, contacts=con, loads=loads, first_inc=0.05, allowable=allow, clamp_skip=0.0, converge=False,
                 fix=[fe.fix({**fe.cyl([PX, PY, 0], [0, 0, 1.0], RB, tol=0.05), "box": [[6.5, -7.7, -17.1], [13.5, -4.5, -8.9]]}, "xyz"), fe.stabilize([XL - 0.3, 2.4, 0.0], "y", body=1)])
 
@@ -120,8 +123,9 @@ def post(r):
     if "cpress" in f:
         i = np.unique(T[f["body"] == 1])
         x, p = X[i], np.nan_to_num(f["cpress"])[i]
-        for k, m in {"edge at the free end": (x[:, 2] > 12.6) & (x[:, 0] > 3.5), "edge at the cam side": (x[:, 2] < -12.6) & (x[:, 0] > 3.5), "mouth, axle side": (x[:, 1] < 0) & (abs(x[:, 2]) < 12.6) & (x[:, 0] > 12),
-                     "by the floor, far wall": (x[:, 1] > 0) & (abs(x[:, 2]) < 12.6) & (x[:, 0] > 3.3) & (x[:, 0] < 12), "end face": x[:, 0] < 3.1}.items():
+        side = x[:, 0] > 3.5
+        for k, m in {"free end's patch, z over 10": side & (x[:, 2] > 10), "cam-side end, z under -10": side & (x[:, 2] < -10),
+                     "mouth between them": side & (abs(x[:, 2]) <= 10), "end face and its rim": ~side}.items():      # no gap: the peak sits on the line z 12.55
             j = np.argmax(np.where(m, p, -1))
             o[f"pressure on the limb: {k}"] = dict(MPa=round(float(p[j]), 1), at=x[j].round(1).tolist())
 
@@ -145,10 +149,13 @@ def main():
             print(d["twist_on_limb_end_Nmm"], flush=True)
         else:
             q = a.split(":")
-            c = case(q[0], q[1], float(q[2]) if len(q) > 2 else 1.0)
-            if not fe.is_cached(c, where="local"):
+            Es = [float(x[1:]) * 1000 for x in q[2:] if x[0] == "E"]
+            c = case(q[0], q[1], next((float(x) for x in q[2:] if x[0] != "E"), 1.0), **({"E": Es[0]} if Es else {}))
+            where = next((w for w in ("local", "winder") if fe.is_cached(c, where=w)), WHERE)
+            if where == "local" and not fe.is_cached(c, where="local"):
                 print("gate", wait_for_memory(2.5, hold_s=20), flush=True)
-            r = fe.solve(c, where="local", timeout_s=5400, quiet=True)
+            r = fe.solve(c, where=where, timeout_s=5400, quiet=True)
+            d = json.loads(OUT.read_text(encoding="utf-8"))          # another case may have finished meanwhile
             d[a] = dict(key=r["key"], n_nodes=r["n_nodes"], solve_s=r["solve_s"], equilibrium_error_pct=r["reaction_audit"]["equilibrium_error_pct"], warnings=r["warnings"], spots=post(r))
             print("DONE", a, json.dumps(d[a], default=float), flush=True)
         OUT.write_text(json.dumps(d, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")

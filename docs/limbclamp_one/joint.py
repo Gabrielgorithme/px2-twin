@@ -12,6 +12,7 @@ within 2 mm of it is left out, its stress (561 MPa) belongs to that support and 
 from __future__ import annotations
 
 import json
+import os
 import sys
 
 import numpy as np
@@ -28,12 +29,14 @@ B.MESH.update(s=0.28, u=0.31)
 LOADS = {"dry": 4750.0, "shot": 1815.0}
 OLD = {"t": "d4b41547a7c5951e", "s": "e3d47bc4971118e8"}
 OUT = HERE / "joint.json"
+LEADS = {"lead": (15.0, 20.0)}
+WHERE = os.environ.get("LC_WHERE", "winder")
 
 
-def build(gmsh, W=2.0, r_end=0.5):
+def build(gmsh, W=2.0, r_end=0.5, lead=None):
     """bore.build with the new clamp in place of today's and its spacer."""
     occ = gmsh.model.occ
-    vols = clamp(occ, W)
+    vols = clamp(occ, W, lead=lead)
     occ.translate(vols, 0, 0.1, 0)
     D, PX, PY, RB = B.D, B.PX, B.PY, B.RB
     pin = occ.addCylinder(0, 0, B.Z_MID, 0, 0, B.Z_END - B.Z_MID, B.RP)
@@ -57,8 +60,8 @@ def case(shape, load, mesh):
     F = LOADS[load]
     c = B.case("s31", mesh, ep=load == "dry", F=F, part=True)
     c["name"] = f"LCO_{shape}_{load}_{mesh}"
-    if shape == "new":
-        c["geometry"] = {"py": "docs.limbclamp_one.joint:build", "args": {"W": 2.0}, "cache_tag": "lco3"}
+    if shape != "old":
+        c["geometry"] = {"py": "docs.limbclamp_one.joint:build", "args": {"W": 2.0} | ({"lead": list(LEADS[shape])} if shape in LEADS else {}), "cache_tag": "lco3"}
         c["loads"][0]["on"]["box"] = _box_loc([17.5, -3.2, -12.45], [20.0, -2.4, 12.5], 0.1)     # the pocket's flat ends at z 12.55
     h = {"t": 0.6, "s": 0.4}[mesh]
     for y in (-2.6, 2.6):
@@ -101,9 +104,11 @@ def main():
             r = fe.load(OLD[mesh])
         else:
             c = case(shape, load, mesh)
-            if not fe.is_cached(c, where="local"):
+            where = next((w for w in ("local", "winder") if fe.is_cached(c, where=w)), WHERE)
+            if where == "local" and not fe.is_cached(c, where="local"):
                 print("gate", wait_for_memory(2.0, hold_s=20), flush=True)
-            r = fe.solve(c, where="local", timeout_s=5400, quiet=True)
+            r = fe.solve(c, where=where, timeout_s=5400, quiet=True)
+            d = json.loads(OUT.read_text(encoding="utf-8"))
         d[a] = dict(key=r["key"], n_nodes=r["n_nodes"], axle_N=LOADS[load], equilibrium_error_pct=r["reaction_audit"]["equilibrium_error_pct"], solve_s=r["solve_s"], spots=post(r))
         OUT.write_text(json.dumps(d, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
         print("DONE", a, json.dumps(d[a], default=float), flush=True)

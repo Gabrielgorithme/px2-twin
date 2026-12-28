@@ -109,23 +109,23 @@
     ],
     "compression_MPa": -360.7
    },
-   "pressure on the limb: edge at the free end": {
-    "MPa": 112.9,
+   "pressure on the limb: free end's patch, z over 10": {
+    "MPa": 185.1,
     "at": [
-     18.3,
+     17.9,
      -2.5,
-     13.0
+     12.6
     ]
    },
-   "pressure on the limb: edge at the cam side": {
+   "pressure on the limb: cam-side end, z under -10": {
     "MPa": 0.0,
     "at": [
      33.0,
-     -1.4,
-     -14.6
+     2.3,
+     -12.4
     ]
    },
-   "pressure on the limb: mouth, axle side": {
+   "pressure on the limb: mouth between them": {
     "MPa": 233.5,
     "at": [
      19.0,
@@ -133,15 +133,7 @@
      -5.5
     ]
    },
-   "pressure on the limb: by the floor, far wall": {
-    "MPa": 0.0,
-    "at": [
-     3.4,
-     2.6,
-     -12.4
-    ]
-   },
-   "pressure on the limb: end face": {
+   "pressure on the limb: end face and its rim": {
     "MPa": 483.1,
     "at": [
      3.0,
@@ -159,6 +151,311 @@
      0.119,
      0.208,
      0.29
+    ]
+   }
+  }
+ },
+ "lead:dry": {
+  "key": "ff59e0d8f851bfb3",
+  "n_nodes": 24439,
+  "solve_s": 1199.148,
+  "equilibrium_error_pct": 5.591197591075164e-06,
+  "warnings": [
+   "stabilizer reaction leakage on FIX1 (1 nodes): carries 223.44 N (9.4% > 2% of 2375.0 N load, vector (1.751e-07, 223.4, -2.522e-13) N) \u2014 primary load path is shorted to ground"
+  ],
+  "spots": {
+   "clamp: free end z>12.5": {
+    "vm_MPa": 117.2,
+    "at": [
+     15.9,
+     -2.5,
+     13.3
+    ],
+    "tension_MPa": 116.3,
+    "tension_at": [
+     15.9,
+     2.3,
+     13.6
+    ],
+    "compression_MPa": -182.4
+   },
+   "clamp: cam-side end": {
+    "vm_MPa": 138.2,
+    "at": [
+     4.3,
+     -2.5,
+     -13.0
+    ],
+    "tension_MPa": 128.1,
+    "tension_at": [
+     8.7,
+     -2.4,
+     -17.0
+    ],
+    "compression_MPa": -143.9
+   },
+   "clamp: far wall": {
+    "vm_MPa": 88.6,
+    "at": [
+     8.8,
+     4.6,
+     0.9
+    ],
+    "tension_MPa": 89.5,
+    "tension_at": [
+     8.8,
+     4.6,
+     0.9
+    ],
+    "compression_MPa": -57.2
+   },
+   "clamp: axle-side wall z>-7": {
+    "vm_MPa": 249.6,
+    "at": [
+     13.8,
+     -6.3,
+     -7.0
+    ],
+    "tension_MPa": 174.9,
+    "tension_at": [
+     11.0,
+     -2.6,
+     -6.9
+    ],
+    "compression_MPa": -266.6
+   },
+   "limb: edge at the free end": {
+    "vm_MPa": 105.6,
+    "at": [
+     15.0,
+     -2.5,
+     12.6
+    ],
+    "tension_MPa": 78.7,
+    "tension_at": [
+     20.3,
+     -2.6,
+     12.6
+    ],
+    "compression_MPa": -155.3
+   },
+   "limb: edge at the cam side": {
+    "vm_MPa": 309.4,
+    "at": [
+     3.0,
+     -2.0,
+     -13.0
+    ],
+    "tension_MPa": 69.8,
+    "tension_at": [
+     3.0,
+     1.0,
+     -12.3
+    ],
+    "compression_MPa": -450.4
+   },
+   "pressure on the limb: free end's patch, z over 10": {
+    "MPa": 364.0,
+    "at": [
+     15.0,
+     -2.5,
+     12.6
+    ]
+   },
+   "pressure on the limb: cam-side end, z under -10": {
+    "MPa": 106.7,
+    "at": [
+     3.8,
+     2.5,
+     -12.8
+    ]
+   },
+   "pressure on the limb: mouth between them": {
+    "MPa": 191.7,
+    "at": [
+     15.9,
+     -2.6,
+     -6.1
+    ]
+   },
+   "pressure on the limb: end face and its rim": {
+    "MPa": 570.5,
+    "at": [
+     3.0,
+     -1.5,
+     -13.8
+    ]
+   },
+   "limb against clamp": {
+    "shift_xyz_mm": [
+     0.021,
+     -0.014,
+     -0.014
+    ],
+    "turn_xyz_deg": [
+     0.138,
+     0.283,
+     0.267
+    ]
+   }
+  }
+ },
+ "old:dry": {
+  "key": "c40d793e8247bf16",
+  "n_nodes": 27144,
+  "solve_s": 1732.203,
+  "equilibrium_error_pct": 1.6275965857085818e-05,
+  "warnings": [
+   "stabilizer reaction leakage on FIX1 (1 nodes): carries 214.15 N (9.0% > 2% of 2375.0 N load, vector (4.42e-06, 214.1, 2.278e-13) N) \u2014 primary load path is shorted to ground"
+  ],
+  "spots": {
+   "clamp: free end z>12.5": {
+    "vm_MPa": 63.4,
+    "at": [
+     4.0,
+     -2.6,
+     12.7
+    ],
+    "tension_MPa": 47.7,
+    "tension_at": [
+     4.0,
+     -2.6,
+     13.3
+    ],
+    "compression_MPa": -59.4
+   },
+   "clamp: cam-side end": {
+    "vm_MPa": 136.8,
+    "at": [
+     16.4,
+     -2.5,
+     -13.0
+    ],
+    "tension_MPa": 136.6,
+    "tension_at": [
+     16.4,
+     -2.5,
+     -13.0
+    ],
+    "compression_MPa": -139.6
+   },
+   "clamp: far wall": {
+    "vm_MPa": 75.0,
+    "at": [
+     8.7,
+     4.6,
+     0.7
+    ],
+    "tension_MPa": 79.1,
+    "tension_at": [
+     8.7,
+     4.6,
+     0.7
+    ],
+    "compression_MPa": -71.4
+   },
+   "clamp: axle-side wall z>-7": {
+    "vm_MPa": 246.7,
+    "at": [
+     13.9,
+     -6.3,
+     -7.0
+    ],
+    "tension_MPa": 184.3,
+    "tension_at": [
+     10.7,
+     -2.6,
+     -6.8
+    ],
+    "compression_MPa": -270.8
+   },
+   "limb: edge at the free end": {
+    "vm_MPa": 83.3,
+    "at": [
+     20.3,
+     -2.6,
+     12.6
+    ],
+    "tension_MPa": 85.8,
+    "tension_at": [
+     20.3,
+     -2.6,
+     12.6
+    ],
+    "compression_MPa": -55.8
+   },
+   "limb: edge at the cam side": {
+    "vm_MPa": 243.9,
+    "at": [
+     3.0,
+     -2.0,
+     -13.0
+    ],
+    "tension_MPa": 45.1,
+    "tension_at": [
+     3.0,
+     0.6,
+     -12.5
+    ],
+    "compression_MPa": -356.0
+   },
+   "spacer: all": {
+    "vm_MPa": 4.3,
+    "at": [
+     20.0,
+     2.6,
+     14.8
+    ],
+    "tension_MPa": 4.5,
+    "tension_at": [
+     20.0,
+     2.6,
+     14.8
+    ],
+    "compression_MPa": -2.7
+   },
+   "pressure on the limb: free end's patch, z over 10": {
+    "MPa": 163.7,
+    "at": [
+     18.1,
+     -1.1,
+     14.8
+    ]
+   },
+   "pressure on the limb: cam-side end, z under -10": {
+    "MPa": 0.0,
+    "at": [
+     33.0,
+     2.3,
+     -12.4
+    ]
+   },
+   "pressure on the limb: mouth between them": {
+    "MPa": 420.9,
+    "at": [
+     19.2,
+     -2.6,
+     -9.3
+    ]
+   },
+   "pressure on the limb: end face and its rim": {
+    "MPa": 468.5,
+    "at": [
+     3.0,
+     -1.5,
+     -13.8
+    ]
+   },
+   "limb against clamp": {
+    "shift_xyz_mm": [
+     0.009,
+     -0.036,
+     0.009
+    ],
+    "turn_xyz_deg": [
+     0.127,
+     0.222,
+     0.321
     ]
    }
   }
