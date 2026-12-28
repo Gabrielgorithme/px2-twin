@@ -33,6 +33,7 @@ All simulated on assumed inputs unless said; limb E 37 GPa along, 9 across, G 3.
 | Limb's turn in its plane, one-piece -> opened, shot | 0.51 -> 0.82 deg; friction 0.15: 0.34 -> 0.60 | - | lean the other way unchanged (under 0.1) | simulated | `press.json` |
 | Clamp's weight | 12.12 -> 12.11 g | within 1 g | - | geometry | `shape.json` |
 | Against CalculiX, one-piece, fine mesh, same inputs: mouth / free end | 97 / 95 here, 116 / 109 there; 103 / 97 once its pressures add up to the load | - | within 7 % | simulated | `press.json` |
+| Same against its four coarse runs, worst spot, here / scaled there | one-piece 97 / 117, today 104 / 150, R20 mouth 181 / 144, limb 12 GPa 81 / 88 | - | 8 to 31 % apart: those meshes can't settle it | simulated | `press.json` |
 
 **Limit, pages opened this session:** 129 MPa static, glass/polyester at 45 % fibre, E 37.0 (Haugen thesis, Montana State, PDF p. 54, table 5; low end 90.8, same table). High end 185, epoxy, pressed through its thickness (Montana State 3-D report, p. 9). Repeated: 238.6 x N^-0.0434 gives 0.64 at 25 000 (Wilson thesis, p. 65; its 45 deg plies help it); 7 to 11 % per decade gives 0.69 to 0.52 (Sandia, OSTI 12694, pp. 19-20). Ratio used 0.6: 77. The limb's own resin is unknown. No row in `0_rules_and_sources.md` covers this strength; LIMB-ROOT's 100 (70-140) was an assumed value.
 
