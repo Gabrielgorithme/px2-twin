@@ -1,4 +1,4 @@
-"""Solve named cases of post.py on Winder and write what the handoff quotes to post_results.json.
+"""Solve named cases of post.py on Winder and write what the handoff quotes to post_results.json (--local: on this PC, behind the memory gate, small cases only).
 python -m docs.retainer_flat.run_post kind:F:s:clamp[:root][:key=value,...] ..."""
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import numpy as np
 from docs.retainer_flat import post
 from tools import fe
 from tools.fe import ccx
+from tools.fe.memgate import wait_for_memory
 
 OUT = Path(__file__).with_name("post_results.json")
 _run = ccx.run_ccx
@@ -98,7 +99,7 @@ def hole(f, pin, pr, cham, pe, swap, dep=0.0, fr=0.0):
     return out
 
 
-def one(spec):
+def one(spec, where="winder"):
     a = spec.split(":")
     kind, F, sc, clamp = a[0], float(a[1]), float(a[2]), float(a[3])
     root = float(a[4]) if len(a) > 4 and a[4] else 0.6
@@ -112,7 +113,9 @@ def one(spec):
                 geo[k] = v == "1" if k in ("flat", "swap") else float(v)
     pins = [(geo.get("px", 7.0), geo.get("py", -5.7)), (-geo.get("px", 7.0), geo.get("py", -5.7))]
     c = post.case(kind, F, sc, clamp, root=root, **opt, **geo)
-    r = fe.solve(c, quiet=True, timeout_s=3600)
+    if where == "local":
+        wait_for_memory(2.6)                                              # 2.0 to 2.2 GB measured at 50 000 to 54 000 nodes
+    r = fe.solve(c, where=where, quiet=True, timeout_s=3600)
     row = dict(key=r.key, pins=pin_loads(r.fields(), kind, geo.get("pr", 1.5)), zones=read(r, kind, pins, geo.get("pr", 1.5)), nodes=int(r.fields()["nodes"].shape[0]), equilibrium=r.reaction_audit.get("equilibrium_ok"), warnings=r.warnings[:3])
     if opt.get("ring"):
         row["hole"] = hole(r.fields(), pins[0], geo.get("pr", 1.5), geo.get("cham", 0.0), geo.get("pe", post.PIN_END) - geo.get("lead", 0.0) - geo.get("brk", 0.0), geo.get("swap", False), geo.get("dep", 0.0), geo.get("fr", 0.0))
@@ -136,8 +139,8 @@ def reread():
 if __name__ == "__main__":
     if sys.argv[1:] == ["reread"]:
         sys.exit(reread())
-    for s in sys.argv[1:]:
+    for s in [a for a in sys.argv[1:] if a != "--local"]:
         try:
-            one(s)
+            one(s, "local" if "--local" in sys.argv else "winder")
         except Exception as e:  # noqa: BLE001
             print(s, "FAILED", type(e).__name__, str(e)[:400], flush=True)
