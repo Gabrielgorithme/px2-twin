@@ -103,7 +103,7 @@ def one(spec):
     if len(a) > 5 and a[5]:
         for kv in a[5].split(","):
             k, v = kv.split("=")
-            if k in ("mouth", "ring", "arc", "wide", "tip", "plastic", "h"):
+            if k in ("mouth", "ring", "arc", "wide", "tip", "spots", "plastic", "h"):
                 opt[k] = v == "1" if k in ("wide", "plastic") else float(v)
             else:
                 geo[k] = v == "1" if k in ("flat", "swap") else float(v)

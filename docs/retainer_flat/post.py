@@ -129,8 +129,9 @@ def sizes(kind, h, root, mouth, pins, pr, ring=0.0, cham=0.0, pe=PIN_END, swap=F
     return out
 
 
-def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, ring=0.0, arc=False, wide=False, tip=0.0, plastic=False, peak=None, name=None, **geo):
-    """F: push of one limb (N) at s = sc; clamp: the M5's force (N, whole screw). ring: element size at the loaded hole's contact edges (arc: only the quarter towards the M5 and a bit past it, where the peak sits; wide: fine balls all along the pressed side, for a loose hole; tip: element size of three balls at the pin's far end instead).
+def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, ring=0.0, arc=False, wide=False, tip=0.0, spots=0.0, plastic=False, peak=None, name=None, **geo):
+    """F: push of one limb (N) at s = sc; clamp: the M5's force (N, whole screw). ring: element size at the loaded hole's contact edges (arc: only the quarter towards the M5 and a bit past it, where the peak sits; wide: fine balls all along the pressed side, for a loose hole; tip: element size of three balls at the pin's far end instead;
+    spots: element size of balls at every place where the loose holes peak, mouth and far end).
     The mesher refuses sizes under a tenth of its global size (0.3 mm here) unless a `refine` ball asks for them: `mouth` under 0.3 never took effect."""
     pr = geo.get("pr", 1.5)
     pins = [(geo.get("px", 7.0), geo.get("py", -5.7)), (-geo.get("px", 7.0), geo.get("py", -5.7))]
@@ -161,6 +162,10 @@ def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, ring=0.0, ar
     if ring and tip:                        # where the loose hole peaks (e97c2e78): near the pin's far end on the pressed side
         at = [(a, geo.get("pe", PIN_END) - geo.get("lead", 0.0) - 0.2) for a in (75, 90, 105)]
         extra["refine"] = [{"at": [pins[0][0] + pr * math.cos(math.radians(a)), pins[0][1] + pr * math.sin(math.radians(a)), z], "r": 0.35, "h": tip} for a, z in at]
+    if ring and spots:                      # read off b8d9f21d, e97c2e78, 8e6428b2: the mouth at 0, 150 and 180 degrees, the far end at 90
+        far = geo.get("pe", PIN_END) - geo.get("lead", 0.0) - 0.1
+        extra["refine"] = [{"at": [pins[0][0] + pr * math.cos(math.radians(a)), pins[0][1] + pr * math.sin(math.radians(a)), z], "r": 0.4, "h": spots}
+                           for a, z in ((0, WEB + cham), (150, WEB + cham), (180, WEB + cham), (82, far), (98, far))]
     return dict(name=name or f"retflat_{kind}", geometry={"py": "docs.retainer_flat.post:build", "args": {"kind": kind, **geo}, "cache_tag": "g1"}, material=mats,
                 h=3.0 * h, fields=sizes(kind, h, root, mouth, pins, pr, ring, cham, geo.get("pe", PIN_END) - geo.get("lead", 0.0), swap, arc), curvature=8, high_order_optimize=0, fix=fix, contacts=con, loads=loads, first_inc=0.5, converge=False, straighten_bad=True,
                 peak_in=peak or {"box": [[-12, -12, TOP + 0.05], [12, 9, 14]]}, **extra)
