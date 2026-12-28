@@ -1,0 +1,161 @@
+{
+ "loose hole at s -7.5": {
+  "right post, sizes on target": {
+   "overlap_mm": -0.009,
+   "slid_mm": [
+    0.0,
+    0.0
+   ]
+  },
+  "right post, worst sizes": {
+   "overlap_mm": -0.004,
+   "slid_mm": [
+    0.0,
+    0.0
+   ]
+  },
+  "other hand (other limb, or top for bottom), on target": {
+   "overlap_mm": -0.009,
+   "slid_mm": [
+    0.0,
+    0.0
+   ]
+  },
+  "other hand, easiest sizes": {
+   "overlap_mm": -0.017,
+   "slid_mm": [
+    0.0,
+    0.0
+   ]
+  },
+  "spun half a turn, easiest sizes": {
+   "overlap_mm": 3.287,
+   "slid_mm": [
+    -0.001,
+    0.687
+   ]
+  },
+  "other hand, spun half a turn, easiest sizes": {
+   "overlap_mm": 3.286,
+   "slid_mm": [
+    -0.003,
+    0.686
+   ]
+  },
+  "other hand, if the pocket had no rim": {
+   "overlap_mm": -0.013,
+   "slid_mm": [
+    0.0,
+    0.0
+   ]
+  },
+  "spacing error it accepts, worst sizes, mm": 0.023,
+  "room round the foot at which the other hand would go on (drawn 0.15), mm": 0.15
+ },
+ "loose hole at s -7.2": {
+  "right post, sizes on target": {
+   "overlap_mm": -0.009,
+   "slid_mm": [
+    0.0,
+    0.0
+   ]
+  },
+  "right post, worst sizes": {
+   "overlap_mm": -0.004,
+   "slid_mm": [
+    0.0,
+    0.0
+   ]
+  },
+  "other hand (other limb, or top for bottom), on target": {
+   "overlap_mm": 0.067,
+   "slid_mm": [
+    0.216,
+    -0.021
+   ]
+  },
+  "other hand, easiest sizes": {
+   "overlap_mm": 0.014,
+   "slid_mm": [
+    0.263,
+    -0.018
+   ]
+  },
+  "spun half a turn, easiest sizes": {
+   "overlap_mm": 3.286,
+   "slid_mm": [
+    0.303,
+    0.686
+   ]
+  },
+  "other hand, spun half a turn, easiest sizes": {
+   "overlap_mm": 1.329,
+   "slid_mm": [
+    0.225,
+    -1.271
+   ]
+  },
+  "other hand, if the pocket had no rim": {
+   "overlap_mm": -0.013,
+   "slid_mm": [
+    0.303,
+    0.01
+   ]
+  },
+  "spacing error it accepts, worst sizes, mm": 0.023,
+  "room round the foot at which the other hand would go on (drawn 0.15), mm": 0.28
+ },
+ "loose hole at s -7.0": {
+  "right post, sizes on target": {
+   "overlap_mm": -0.009,
+   "slid_mm": [
+    0.0,
+    0.0
+   ]
+  },
+  "right post, worst sizes": {
+   "overlap_mm": -0.004,
+   "slid_mm": [
+    0.0,
+    0.0
+   ]
+  },
+  "other hand (other limb, or top for bottom), on target": {
+   "overlap_mm": 0.165,
+   "slid_mm": [
+    0.314,
+    -0.027
+   ]
+  },
+  "other hand, easiest sizes": {
+   "overlap_mm": 0.112,
+   "slid_mm": [
+    0.361,
+    -0.025
+   ]
+  },
+  "spun half a turn, easiest sizes": {
+   "overlap_mm": 3.286,
+   "slid_mm": [
+    0.503,
+    0.686
+   ]
+  },
+  "other hand, spun half a turn, easiest sizes": {
+   "overlap_mm": 3.286,
+   "slid_mm": [
+    -0.003,
+    0.686
+   ]
+  },
+  "other hand, if the pocket had no rim": {
+   "overlap_mm": -0.013,
+   "slid_mm": [
+    0.5,
+    0.0
+   ]
+  },
+  "spacing error it accepts, worst sizes, mm": 0.023,
+  "room round the foot at which the other hand would go on (drawn 0.15), mm": 0.48
+ }
+}

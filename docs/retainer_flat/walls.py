@@ -5,7 +5,7 @@ import gmsh
 
 from docs.retainer_flat import post
 
-px, py, dep = map(float, sys.argv[1:4]) if len(sys.argv) > 3 else (7.5, 2.0, 4.6)
+px, py, dep = map(float, sys.argv[1:4]) if len(sys.argv) > 3 else (7.5, 2.0, 4.6)      # px 7.0: the moved hole, read on the +s side (the post is symmetric)
 gmsh.initialize(interruptible=False)
 gmsh.option.setNumber("General.Terminal", 0)
 try:
