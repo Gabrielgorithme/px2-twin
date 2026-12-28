@@ -1,0 +1,248 @@
+{
+ "label": "computed on the CAD's solid",
+ "pocket": {
+  "x": [
+   -14.237,
+   -5.237
+  ],
+  "z": [
+   1.0,
+   3.2
+  ],
+  "depth": 1.7,
+  "r": 1.099
+ },
+ "disc": {
+  "x": -9.737,
+  "d": 10.0,
+  "t": 2.0
+ },
+ "top": {
+  "d": 6.0,
+  "t": 3.0
+ },
+ "plate": {
+  "volume_mm3": {
+   "no_pocket": 12641.65,
+   "strip_now": 12631.14,
+   "disc": 12609.75
+  },
+  "nearest_walls_mm": [
+   [
+    1.0,
+    [
+     -13.14,
+     5.2,
+     -0.0
+    ]
+   ],
+   [
+    1.1,
+    [
+     -14.63,
+     5.2,
+     3.72
+    ]
+   ],
+   [
+    1.34,
+    [
+     -6.35,
+     3.5,
+     4.54
+    ]
+   ],
+   [
+    1.34,
+    [
+     -6.35,
+     3.5,
+     4.54
+    ]
+   ],
+   [
+    1.43,
+    [
+     -4.92,
+     3.5,
+     -0.0
+    ]
+   ],
+   [
+    2.42,
+    [
+     -8.21,
+     3.5,
+     5.62
+    ]
+   ]
+  ],
+  "metal_left_behind_floor_mm": 2.3,
+  "disc_drawn_mid_height_cuts_mm3": 0,
+  "disc_to_plate_mm": 0.084
+ },
+ "fit": {
+  "disc 9.9 x 1.9, plates 7.0 apart, pocket depth 1.70": {
+   "slides_each_way": 0.25,
+   "least_in_one_plate": 1.2,
+   "end_play_at_floor": 0.25,
+   "stands_over_pocket_floor": 0.0
+  },
+  "disc 9.9 x 1.9, plates 6.9 apart, pocket depth 1.65": {
+   "slides_each_way": 0.15,
+   "least_in_one_plate": 1.35,
+   "end_play_at_floor": 0.15,
+   "stands_over_pocket_floor": 0.01
+  },
+  "disc 9.9 x 1.9, plates 7.1 apart, pocket depth 1.75": {
+   "slides_each_way": 0.35,
+   "least_in_one_plate": 1.06,
+   "end_play_at_floor": 0.35,
+   "stands_over_pocket_floor": 0.0
+  },
+  "disc 9.9 x 2.0, plates 7.0 apart, pocket depth 1.70": {
+   "slides_each_way": 0.25,
+   "least_in_one_plate": 1.2,
+   "end_play_at_floor": 0.25,
+   "stands_over_pocket_floor": 0.0
+  },
+  "disc 9.9 x 2.0, plates 6.9 apart, pocket depth 1.65": {
+   "slides_each_way": 0.15,
+   "least_in_one_plate": 1.35,
+   "end_play_at_floor": 0.15,
+   "stands_over_pocket_floor": 0.01
+  },
+  "disc 9.9 x 2.0, plates 7.1 apart, pocket depth 1.75": {
+   "slides_each_way": 0.35,
+   "least_in_one_plate": 1.06,
+   "end_play_at_floor": 0.35,
+   "stands_over_pocket_floor": 0.0
+  },
+  "disc 9.9 x 2.1, plates 7.0 apart, pocket depth 1.70": {
+   "slides_each_way": 0.24,
+   "least_in_one_plate": 1.21,
+   "end_play_at_floor": 0.25,
+   "stands_over_pocket_floor": 0.0
+  },
+  "disc 9.9 x 2.1, plates 6.9 apart, pocket depth 1.65": {
+   "slides_each_way": 0.15,
+   "least_in_one_plate": 1.35,
+   "end_play_at_floor": 0.15,
+   "stands_over_pocket_floor": 0.01
+  },
+  "disc 9.9 x 2.1, plates 7.1 apart, pocket depth 1.75": {
+   "slides_each_way": 0.29,
+   "least_in_one_plate": 1.11,
+   "end_play_at_floor": 0.35,
+   "stands_over_pocket_floor": 0.0
+  },
+  "disc 10.0 x 1.9, plates 7.0 apart, pocket depth 1.70": {
+   "slides_each_way": 0.2,
+   "least_in_one_plate": 1.3,
+   "end_play_at_floor": 0.2,
+   "stands_over_pocket_floor": 0.01
+  },
+  "disc 10.0 x 1.9, plates 6.9 apart, pocket depth 1.65": {
+   "slides_each_way": 0.1,
+   "least_in_one_plate": 1.45,
+   "end_play_at_floor": 0.1,
+   "stands_over_pocket_floor": 0.02
+  },
+  "disc 10.0 x 1.9, plates 7.1 apart, pocket depth 1.75": {
+   "slides_each_way": 0.3,
+   "least_in_one_plate": 1.16,
+   "end_play_at_floor": 0.3,
+   "stands_over_pocket_floor": 0.01
+  },
+  "disc 10.0 x 2.0, plates 7.0 apart, pocket depth 1.70": {
+   "slides_each_way": 0.2,
+   "least_in_one_plate": 1.3,
+   "end_play_at_floor": 0.2,
+   "stands_over_pocket_floor": 0.01
+  },
+  "disc 10.0 x 2.0, plates 6.9 apart, pocket depth 1.65": {
+   "slides_each_way": 0.1,
+   "least_in_one_plate": 1.45,
+   "end_play_at_floor": 0.1,
+   "stands_over_pocket_floor": 0.02
+  },
+  "disc 10.0 x 2.0, plates 7.1 apart, pocket depth 1.75": {
+   "slides_each_way": 0.3,
+   "least_in_one_plate": 1.16,
+   "end_play_at_floor": 0.3,
+   "stands_over_pocket_floor": 0.01
+  },
+  "disc 10.0 x 2.1, plates 7.0 apart, pocket depth 1.70": {
+   "slides_each_way": 0.17,
+   "least_in_one_plate": 1.33,
+   "end_play_at_floor": 0.2,
+   "stands_over_pocket_floor": 0.01
+  },
+  "disc 10.0 x 2.1, plates 6.9 apart, pocket depth 1.65": {
+   "slides_each_way": 0.1,
+   "least_in_one_plate": 1.45,
+   "end_play_at_floor": 0.1,
+   "stands_over_pocket_floor": 0.02
+  },
+  "disc 10.0 x 2.1, plates 7.1 apart, pocket depth 1.75": {
+   "slides_each_way": 0.22,
+   "least_in_one_plate": 1.24,
+   "end_play_at_floor": 0.3,
+   "stands_over_pocket_floor": 0.01
+  },
+  "disc 10.1 x 1.9, plates 7.0 apart, pocket depth 1.70": {
+   "slides_each_way": 0.15,
+   "least_in_one_plate": 1.4,
+   "end_play_at_floor": 0.15,
+   "stands_over_pocket_floor": 0.03
+  },
+  "disc 10.1 x 1.9, plates 6.9 apart, pocket depth 1.65": {
+   "slides_each_way": 0.05,
+   "least_in_one_plate": 1.55,
+   "end_play_at_floor": 0.05,
+   "stands_over_pocket_floor": 0.04
+  },
+  "disc 10.1 x 1.9, plates 7.1 apart, pocket depth 1.75": {
+   "slides_each_way": 0.25,
+   "least_in_one_plate": 1.25,
+   "end_play_at_floor": 0.25,
+   "stands_over_pocket_floor": 0.02
+  },
+  "disc 10.1 x 2.0, plates 7.0 apart, pocket depth 1.70": {
+   "slides_each_way": 0.15,
+   "least_in_one_plate": 1.4,
+   "end_play_at_floor": 0.15,
+   "stands_over_pocket_floor": 0.03
+  },
+  "disc 10.1 x 2.0, plates 6.9 apart, pocket depth 1.65": {
+   "slides_each_way": 0.05,
+   "least_in_one_plate": 1.55,
+   "end_play_at_floor": 0.05,
+   "stands_over_pocket_floor": 0.04
+  },
+  "disc 10.1 x 2.0, plates 7.1 apart, pocket depth 1.75": {
+   "slides_each_way": 0.25,
+   "least_in_one_plate": 1.25,
+   "end_play_at_floor": 0.25,
+   "stands_over_pocket_floor": 0.02
+  },
+  "disc 10.1 x 2.1, plates 7.0 apart, pocket depth 1.70": {
+   "slides_each_way": 0.09,
+   "least_in_one_plate": 1.46,
+   "end_play_at_floor": 0.15,
+   "stands_over_pocket_floor": 0.03
+  },
+  "disc 10.1 x 2.1, plates 6.9 apart, pocket depth 1.65": {
+   "slides_each_way": 0.04,
+   "least_in_one_plate": 1.56,
+   "end_play_at_floor": 0.05,
+   "stands_over_pocket_floor": 0.04
+  },
+  "disc 10.1 x 2.1, plates 7.1 apart, pocket depth 1.75": {
+   "slides_each_way": 0.14,
+   "least_in_one_plate": 1.36,
+   "end_play_at_floor": 0.25,
+   "stands_over_pocket_floor": 0.02
+  }
+ }
+}
