@@ -21,7 +21,8 @@ for x, tag in zip(ax, ("today", "new")):
     C = T.crank(E, T.ARM_L + w["dL"] + F * b["crank_out"], T.LEVER + w["dR"], T.PIVOT + [w["px"], w["pz"]])
     a = T.math.degrees(T.math.atan2(*(C - E)[::-1]) - T.math.atan2(*(S.CRANK - S.STOP)[::-1]))
     u = S.arm_to_b([[b["toe"][0] * F, b["toe"][1] * F]])[0] - S.arm_to_b([[0, 0]])[0]
-    arm = affinity.translate(affinity.rotate(p.A["L", 1.6], a, origin=tuple(S.STOP)), *(E - S.STOP + u))
+    hole = shapely.Point(S.arm_to_b([T.SCREW if tag == "new" else S.G.SCREW])[0]).buffer(1.25)
+    arm = affinity.translate(affinity.rotate(p.A["L", 1.6].difference(hole), a, origin=tuple(S.STOP)), *(E - S.STOP + u))
     trig = affinity.rotate(p.T["L", 0.6], 0.30, origin=tuple(S.TPIV))
     for g, c in ((arm, "#8fa9c4"), (trig, "#e2b35c")):
         for q in shapely.get_parts(g):
@@ -36,7 +37,7 @@ for x, tag in zip(ax, ("today", "new")):
     x.axis("off")
     x.set_title("Before: the lever presses the trigger" if tag == "today" else f"After: {min(j['new']['worst case']['150 N'].values()):.1f} mm left", fontsize=17, color="#b22" if tag == "today" else "#287a3c")
     x.text(-198, -33, "lever arm", fontsize=13)
-    x.text(-231, -8, "trigger", fontsize=13)
+    x.text(-217, -8.3, "trigger", fontsize=13)
 fig.suptitle("Lever pulled hard to the stop, everything at its worst", fontsize=15)
 fig.tight_layout()
 fig.savefig(S.HERE / "old_new.png", dpi=100)

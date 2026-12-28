@@ -24,20 +24,23 @@ def prism(o, path):
     return [x for x in o.extrude([(2, f)], 0, 0, 5.6) if x[0] == 3]
 
 
-def pocket(Rb=21.5, Rs=14.1, D9=12.1, r5=5.5, c21=(-31.864, 23.061), c5=(-5.419, 28.503), c14=(-31.556, -2.944)):
-    """What the wider TriggerPocket takes off, as closed paths for prism(): the bulge by the trigger's front edge (R21.5 today) with a tangent line to
-    the R5.5 arc, and the scallop under the eye (R14.1 and D9 12.1 today) with its R1.5 corner."""
-    a = math.atan2(c5[1] - c21[1], c5[0] - c21[0]) - math.acos((Rb + r5) / math.dist(c5, c21))
+def pocket(Rb=21.5, phi=130., D9=12.1, r5=5.5, Rs=14.12, c21=(-31.864, 23.061), c5=(-5.419, 28.503), c14=(-31.556, -2.944)):
+    """What the wider TriggerPocket takes off, as closed paths for prism(). The bulge by the trigger's front edge (Rb, 21.5 today) gets a tangent line to
+    the R5.5 arc. The scallop under the eye keeps its R14.1 (cut here at 14.12, so that
+    no sliver is left between the old wall and the new one); from phi (deg round its centre) on a tangent line runs to the R1.5 corner, which moves
+    toward the eye with D9 (12.1 today)."""
+    a = math.atan2(c5[1] - c21[1], c5[0] - c21[0]) - math.acos(min(1., (Rb + r5) / math.dist(c5, c21)))
     d = (math.cos(a), math.sin(a))
     A, B = (c21[0] + Rb * d[0], c21[1] + Rb * d[1]), (c5[0] - r5 * d[0], c5[1] - r5 * d[1])
     S = (c21[0] + Rb * 0.5, c21[1] - Rb * math.sqrt(0.75))
-    x9 = EYE[0] + D9
-    cx = x9 + 1.5
-    cy = c14[1] + math.sqrt((Rs - 1.5) ** 2 - (cx - c14[0]) ** 2)
-    k = Rs / (Rs - 1.5)
-    Q, E = (c14[0] + (cx - c14[0]) * k, c14[1] + (cy - c14[1]) * k), (c14[0] + math.sqrt(Rs ** 2 - (5 - c14[1]) ** 2), 5.)
-    T = (c14[0], c14[1] + Rs)
-    return [[S, (*A, *c21), B, (-6., 27.), (-6., 3.), (S[0], 3.)], [(x9, 1.), (x9, cy), (*Q, cx, cy), (*T, *c14), (*E, *c14), (E[0], 1.)]]
+    x9, f = EYE[0] + D9, math.radians(phi)
+    n = (math.cos(f), math.sin(f))
+    P = (c14[0] + Rs * n[0], c14[1] + Rs * n[1])
+    cx = x9 + 1.5                                                     # corner's centre: 1.5 inside the line x9 and inside the tangent line
+    cy = c14[1] + (Rs - 1.5 - (cx - c14[0]) * n[0]) / n[1]
+    T, E = (c14[0], c14[1] + Rs), (c14[0] + math.sqrt(Rs ** 2 - (5 - c14[1]) ** 2), 5.)
+    Q = (cx + 1.5 * n[0], cy + 1.5 * n[1])
+    return [[S, (*A, *c21), B, (-6., 27.), (-6., 3.), (S[0], 3.)], [(x9, 1.), (x9, cy), (*Q, cx, cy), P, (*T, *c14), (*E, *c14), (E[0], 1.)]]
 
 
 def build(gmsh, cuts=None, screw=SCREW):

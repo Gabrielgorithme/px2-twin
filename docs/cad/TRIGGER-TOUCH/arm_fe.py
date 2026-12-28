@@ -11,18 +11,19 @@ os.environ["PYTHONPATH"] = str(HERE)
 import numpy as np  # noqa: E402
 
 import arm_geo as G  # noqa: E402
+import touch as T  # noqa: E402
 from tools import fe  # noqa: E402
 
-CUTS = {"today": dict(cuts=[]), "new": dict(cuts=dict(Rb=19.9, Rs=14.9, D9=11.3), screw=[-17.5, 17.85])}
+CUTS = {"today": dict(cuts=[]), "new": dict(cuts=T.ARM, screw=list(T.SCREW))}
 SPOTS = {"toe": (-9.04, 32.68), "front": (-18.03, 6.53), "nose": (-42.06, 6.47)}     # where arm and trigger meet, part mm
 
 
 def case(name, h):
     ez = [0, 0, 1]
-    ref = [dict(at=[*G.to_solve(p), z], r=7., h=h) for p in ((-8.5, 33.5), (-4, 34.5), (-10.5, 28)) for z in (0.5, 4.5)] + [dict(at=[*G.to_solve((-39.5, 9.5)), z], r=5., h=h * .6) for z in (0.5, 4.)]
-    return dict(name=f"trigtouch_{name}_h{h:g}".replace(".", "p"), geometry={"py": "arm_geo:build", "cache_tag": f"v1_{name}", "args": CUTS[name]}, material="7075-T6",
+    ref = [dict(at=[*G.to_solve(p), z], r=7., h=h) for p in ((-8.5, 33.5), (-4, 34.5), (-10.5, 28)) for z in (0.5, 4.5)] + [dict(at=[*G.to_solve((-39.5, 9.5)), z], r=5., h=h * .6) for z in (0.5, 4.)] + [dict(at=[*G.to_solve((-41, 8.3)), z], r=2.5, h=h * .3) for z in (0., 3.)]
+    return dict(name=f"trigtouch_{name}_h{h:g}".replace(".", "p"), geometry={"py": "arm_geo:build", "cache_tag": f"v4_{name}", "args": CUTS[name]}, material="7075-T6",
                 allowable=460., h=2.2, refine=ref, converge=False,
-                **({"high_order_optimize": 0, "straighten_bad": True} if name == "new" else {}),
+                high_order_optimize=0, straighten_bad=True,
                 fix=[fe.fix(fe.cyl([0, 0, 0], ez, 2.55, tol=.02), "x", cyl=[[0, 0, 0], ez]), fe.fix(fe.cyl([125.4, 0, 0], ez, 1.55, tol=.02), "y"), fe.fix(fe.plane("z", 5.5, tol=.01), "z")],
                 loads=[fe.force(fe.cyl([125.4, 0, 0], ez, 1.55, tol=.02), [1000., 0, 0])],
                 peak_in={"box": [[8, -60, -2], [118, 60, 7]]})
@@ -36,6 +37,16 @@ def main():
         f = r.fields()
         X, u, vm = f["nodes"], f["disp"], f["vm"]
         row = {"key": r["key"], "nodes": len(X), "peak_MPa_per_kN": round(float(r.peak_vm), 1), "peak_at": np.round(r.peak_at, 2).tolist()}
+        far = (X[:, 0] > 8) & (X[:, 0] < 118)                         # clear of the two loaded holes
+        spots = []
+        for i in np.argsort(-vm * far):                              # highest places at least 1 mm apart
+            if all(np.linalg.norm(X[i] - X[j]) > 1 for j in spots):
+                spots.append(i)
+            if len(spots) == 6:
+                break
+        row["highest_MPa_per_kN"] = [[round(float(vm[i])), *np.round(X[i], 1).tolist()] for i in spots]
+        off = far & (np.linalg.norm(X - X[spots[0]], axis=1) > .5)
+        row["peak_0.5_mm_off_the_first"] = round(float(vm[off].max()), 1)
         row["crank_out_mm_per_kN"] = round(float(u[np.hypot(X[:, 0] - 125.4, X[:, 1]) < 1.6][:, 0].mean()), 4)
         for k, p in SPOTS.items():
             q = G.to_solve(p)

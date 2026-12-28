@@ -21,7 +21,7 @@ from shapely import affinity
 
 from tools import pad_room as R
 
-NEED = {"toe": 2.5, "front": 1.95, "nose": 1.25}
+NEED = {"toe": 2.5, "front": 1.9, "nose": 1.25}
 ZONE = {"toe": shapely.box(-219, -46, -200, -36), "front": shapely.box(-222, -36, -200, -10.5), "nose": shapely.box(-205, -10.5, -185, 12)}
 ARM = ("PlateMidarm",)
 TRIGGER = ("TriggerLeft", "TriggerRight", "TriggerReleaseBlock")

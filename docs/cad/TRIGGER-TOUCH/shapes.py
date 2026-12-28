@@ -72,6 +72,8 @@ def layers(k):
         if k == "R":
             g = shapely.transform(g, lambda p: p - M_OFF)
         assert abs(g.area - sum(o.getMass(*q) for q in f)) < 0.5, (k, y, g.area)
+        if k in "LR":                                                # the rear screw left this place on 28 December (LEVER-RING): its hole is filled
+            g = g.union(shapely.Point(G.OLD_SCREW).buffer(3.3).intersection(shapely.Point(-31.864, 23.061).buffer(21.5, 256)))
         out[y] = g                                                   # part frame; both mid arms in the left one's
         o.remove(f, True)
         o.synchronize()

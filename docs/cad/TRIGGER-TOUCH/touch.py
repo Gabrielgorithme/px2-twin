@@ -17,9 +17,9 @@ import arm_geo as G  # noqa: E402
 import shapes as S  # noqa: E402
 
 # the new sizes, in his own sketches
-ARM = dict(Rb=19.9, Rs=14.9, D9=11.3)                               # TriggerPocketSketch: D1 (was 21.5), D3 (14.1), D9 (12.1); D2 5.5 and D10 1.5 stay
+ARM = dict(Rb=19.9, phi=121., D9=11.1)                              # TriggerPocketSketch: D1 (was 21.5), D9 (12.1), the scallop's new tangent line; D2 5.5, D3 14.1, D10 1.5 stay
 SCREW = (-17.5, 17.85)                                              # RearScrew_X, _Y (was -16.5, 17.5)
-TOE = -0.4                                                          # TriggerLeft Sketch1: x of the R2 tip's centre (was 1.8), part mm
+TOE = -0.35                                                         # TriggerLeft Sketch1: x of the R2 tip's centre (was 1.8), part mm
 
 PIVOT, LEVER, ARM_L = np.array([-229.89, 6.0]), 86.4, 125.4
 GRIP, PERP = 214.2, 20.66                                           # ArmSpacer to the lever pivot; pivot to the line of the mid arm's pull, mm
@@ -129,6 +129,7 @@ def main():
         q["as drawn, at the stop, by trigger angle"] = {f"{t:g}": p.gaps(rest=t) for t in (-1.10, -1.07, -.8, .49, 1.07, 2.62, 10, 18.6)}
         q["bench rest, at the stop"] = {f"usual, {P} N": p.gaps(rest=-1.07, F=pull(P), bend=bend, **usual) for P in (0, 62, 120)}
         q["worst case"] = {f"{P} N": p.gaps(rest=-1.10, F=pull(P), bend=bend, **worst) for P in (62, 120, 150, 200, 250)}
+        q["rear pads lost: carriage on the middle plates, 0.515 past the stop"] = {f"{P} N": p.gaps(rest=-1.07, F=pull(P), bend=bend, past=.565, dL=.05) for P in (62, 120)}
         if not new:                                                # how far the trigger is pushed: least pull that frees it
             for name, r0, kw in (("nominal, no hand", -1.07, {}), ("usual, 62 N", -1.07, dict(usual, F=pull(62), bend=bend)), ("usual, 120 N", -1.07, dict(usual, F=pull(120), bend=bend)),
                                  ("worst, 120 N", -1.10, dict(worst, out=0, F=pull(120), bend=bend)), ("worst, 150 N", -1.10, dict(worst, out=0, F=pull(150), bend=bend))):
