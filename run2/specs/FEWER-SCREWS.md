@@ -32,3 +32,6 @@ Riser clamp, cable mount, knobs, carriage, trigger halves, axle caps: they stay.
 
 ## From RISER-FLAT's audit (12-27)
 Work out the front limb holder's two M4 in the shot and in a dry fire: load per screw from the cushion's force there, clamping, thread engagement and the hole depth they need. Only full-draw loads exist so far (FE-RISER; RISER-FLAT's 203/399/777 N per screw). BOW-EDITS-CAD drills by your numbers.
+
+## First, one solve left over from RETAINER-FLAT (its audit, 12-28)
+Start it before anything else, it runs on Winder while you work: the loaded 5 mm pin hole of the new retainer in its final place (s +-7.50, n +2.00, 4.3 deep) with the loose fit the drawing allows (hole 5.05 to 5.07 on the 5 m6 pin), meshed at its real peak as RETAINER-FLAT's last solve (`docs/retainer_flat/`), worst dry fire 1540 N per limb. The tight hole reads u 0.81 on its edge. Over 0.85: tighten the hole's tolerance if his reamer or drill can hold it, else a small geometry gain (rounded mouth, a little more wall), same tools and set-up; give BOW-EDITS-CAD the exact numbers. One line in your handoff's result, one row in its table.
