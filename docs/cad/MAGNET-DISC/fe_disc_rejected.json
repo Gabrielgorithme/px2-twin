@@ -1,0 +1,38 @@
+{
+ "label": "simulated, one density, MPa per 1000 N on one plate; LEVER-MAGNET's rear bound",
+ "pocket": "for a 10 x 2 disc: x -14.237 to -5.237, z 1.0 to 3.2, 1.7 deep",
+ "key": "e5a873060ad4ca7e",
+ "nodes": 85443,
+ "disc": {
+  "round the pocket": [
+   355.34,
+   [
+    -8.14,
+    5.2,
+    1.1
+   ]
+  ],
+  "rear slot, front end": [
+   275.6,
+   [
+    -14.84,
+    7.04,
+    8.45
+   ]
+  ],
+  "curved slot, edge above the pocket": [
+   241.8,
+   [
+    -8.12,
+    7.01,
+    5.49
+   ]
+  ]
+ },
+ "strip_now": {
+  "pocket": 171.3,
+  "rear slot, front end": 272.9,
+  "curved slot, edge above the pocket": 221.9
+ },
+ "strip_key": "260e9cd5248df86c"
+}

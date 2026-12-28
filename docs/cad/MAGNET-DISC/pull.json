@@ -1,0 +1,57 @@
+{
+ "label": "hand calculation",
+ "opening_N_per_g": 0.54,
+ "folded_gap_mm": {
+  "today": 2.34,
+  "new": 2.34
+ },
+ "rows": {
+  "N52": {
+   "today_N": 2.46,
+   "of_it_strip_N": 0.5,
+   "new_N": 2.53,
+   "of_it_block_N": 0.58,
+   "new_holds_g": 4.7,
+   "disc_clings_to_block_N": 3.9,
+   "bar_pulls_disc_at_stop_N": 5.8,
+   "folded_if_disc_came_off_onto_the_bar_N": 1.94
+  },
+  "N45": {
+   "today_N": 2.13,
+   "of_it_strip_N": 0.43,
+   "new_N": 2.19,
+   "of_it_block_N": 0.5,
+   "new_holds_g": 4.1,
+   "disc_clings_to_block_N": 3.4,
+   "bar_pulls_disc_at_stop_N": 5.0,
+   "folded_if_disc_came_off_onto_the_bar_N": 1.68
+  },
+  "sold as N52, really N35": {
+   "today_N": 1.71,
+   "of_it_strip_N": 0.35,
+   "new_N": 1.75,
+   "of_it_block_N": 0.4,
+   "new_holds_g": 3.2,
+   "disc_clings_to_block_N": 2.7,
+   "bar_pulls_disc_at_stop_N": 4.0,
+   "folded_if_disc_came_off_onto_the_bar_N": 1.34
+  },
+  "known grades of one shop: block 44H (1.33 T), both 6 x 2 N45": {
+   "new_N": 2.19
+  }
+ },
+ "steel_pins_N_upper_estimate": {
+  "5x33 dowel (rear pin of the carriage), folded": {
+   "today": 0.01,
+   "new": 0.03
+  },
+  "3x7.5 dowel (closer), folded": {
+   "today": 0.01,
+   "new": 0.02
+  },
+  "M3x25 screw under the lever": {
+   "today": 0.02,
+   "new": 0.02
+  }
+ }
+}

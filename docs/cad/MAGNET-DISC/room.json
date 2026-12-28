@@ -1,0 +1,594 @@
+{
+ "label": "simulated on CAD triangles, rigid",
+ "mesh": "px2_2026-12-27",
+ "poses": 507,
+ "lever_stop": {
+  "magnet to magnet, folded": 2.34,
+  "magnet to magnet, at the stop": 0.6,
+  "magnet to magnet, at the stop, every error": 0.2,
+  "bar's own metal to the disc, at the stop": 0.41,
+  "bar's own metal to the disc, at the stop, every error": 0.16,
+  "if the glue ever let go and the disc sat on the bar's magnet: its top to the block, at the stop": 0.6
+ },
+ "errors": "0.40 and 0.25 as LEVER-MAGNET: both discs 0.1 thick, glue 0.05 under each, pocket 0.05 low, bar 0.05 high; for the bar's metal only the upper disc's share counts. Squash at the kick, 0.05 to 0.11 (its reduced model), comes off these as it did off today's",
+ "within_15_mm": [
+  {
+   "part": "MirrorSliderBody_MidPlateV2#1",
+   "moves_with": "static",
+   "nominal": 0.0,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": null,
+    "at": [
+     -12.08,
+     -3.5,
+     2.53
+    ]
+   },
+   "every_error": 0.0,
+   "every_error_to": "block"
+  },
+  {
+   "part": "SliderBody_MidPlateV2#1",
+   "moves_with": "static",
+   "nominal": 0.0,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": null,
+    "at": [
+     -12.08,
+     3.5,
+     2.53
+    ]
+   },
+   "every_error": 0.0,
+   "every_error_to": "block"
+  },
+  {
+   "part": "Mirror2x1 Oblong Slider Trimmed#1",
+   "moves_with": "closer",
+   "nominal": 1.52,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -8.42,
+     -3.5,
+     5.76
+    ]
+   },
+   "every_error": 1.22,
+   "every_error_to": "block"
+  },
+  {
+   "part": "2x1 Oblong Slider Trimmed#1",
+   "moves_with": "closer",
+   "nominal": 1.52,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -8.42,
+     2.5,
+     5.76
+    ]
+   },
+   "every_error": 1.22,
+   "every_error_to": "block"
+  },
+  {
+   "part": "4.3x0 Oblong Slider#2",
+   "moves_with": "rear",
+   "nominal": 1.8,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -13.83,
+     -4.81,
+     4.92
+    ]
+   },
+   "every_error": 1.51,
+   "every_error_to": "block"
+  },
+  {
+   "part": "4.3x0 Oblong Slider#1",
+   "moves_with": "rear",
+   "nominal": 1.8,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -13.83,
+     3.2,
+     4.92
+    ]
+   },
+   "every_error": 1.51,
+   "every_error_to": "block"
+  },
+  {
+   "part": "ArmSpacer#1",
+   "moves_with": "lever",
+   "nominal": 2.14,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -13.06,
+     -0.14,
+     -1.74
+    ]
+   },
+   "every_error": 2.04,
+   "every_error_to": "disc"
+  },
+  {
+   "part": "PlateMidarmV2_M#1",
+   "moves_with": "midarm",
+   "nominal": 2.33,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -15.07,
+     -0.16,
+     3.64
+    ]
+   },
+   "every_error": 1.71,
+   "every_error_to": "disc"
+  },
+  {
+   "part": "PlateMidarmV2#1",
+   "moves_with": "midarm",
+   "nominal": 2.33,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -15.07,
+     0.16,
+     3.64
+    ]
+   },
+   "every_error": 1.71,
+   "every_error_to": "disc"
+  },
+  {
+   "part": "IgliCoating#2",
+   "moves_with": "static",
+   "nominal": 2.5,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": null,
+    "at": [
+     -12.09,
+     -7.5,
+     2.45
+    ]
+   },
+   "every_error": 2.25,
+   "every_error_to": "block"
+  },
+  {
+   "part": "3x7.5 Dowel#1",
+   "moves_with": "carriage",
+   "nominal": 2.55,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -7.84,
+     2.5,
+     6.62
+    ]
+   },
+   "every_error": 2.25,
+   "every_error_to": "block"
+  },
+  {
+   "part": "3x7.5 Dowel#2",
+   "moves_with": "carriage",
+   "nominal": 2.56,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -7.91,
+     -3.67,
+     6.67
+    ]
+   },
+   "every_error": 2.26,
+   "every_error_to": "block"
+  },
+  {
+   "part": "PlateArm_ M#1",
+   "moves_with": "lever",
+   "nominal": 2.62,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -10.15,
+     -4.5,
+     -1.74
+    ]
+   },
+   "every_error": 2.25,
+   "every_error_to": "disc"
+  },
+  {
+   "part": "PlateArm#1",
+   "moves_with": "lever",
+   "nominal": 2.62,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -10.15,
+     4.5,
+     -1.74
+    ]
+   },
+   "every_error": 2.25,
+   "every_error_to": "disc"
+  },
+  {
+   "part": "PlateSliderV3_M#1",
+   "moves_with": "carriage",
+   "nominal": 3.1,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -19.7,
+    "at": [
+     -12.07,
+     -8.1,
+     4.37
+    ]
+   },
+   "every_error": 2.85,
+   "every_error_to": "block"
+  },
+  {
+   "part": "PlateSliderV3#1",
+   "moves_with": "carriage",
+   "nominal": 3.1,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -19.7,
+    "at": [
+     -12.07,
+     8.1,
+     4.37
+    ]
+   },
+   "every_error": 2.85,
+   "every_error_to": "block"
+  },
+  {
+   "part": "5x33 Dowel#1",
+   "moves_with": "carriage",
+   "nominal": 4.57,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -17.02,
+     -0.07,
+     4.75
+    ]
+   },
+   "every_error": 3.94,
+   "every_error_to": "disc"
+  },
+  {
+   "part": "IgliCoating#1",
+   "moves_with": "static",
+   "nominal": 5.0,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": null,
+    "at": [
+     -12.09,
+     10.0,
+     2.45
+    ]
+   },
+   "every_error": 4.75,
+   "every_error_to": "block"
+  },
+  {
+   "part": "MirrorSliderBody_OutPlateV2#1",
+   "moves_with": "static",
+   "nominal": 5.5,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": null,
+    "at": [
+     -12.08,
+     -10.5,
+     2.7
+    ]
+   },
+   "every_error": 5.25,
+   "every_error_to": "block"
+  },
+  {
+   "part": "SliderBody_OutPlateV2#1",
+   "moves_with": "static",
+   "nominal": 5.5,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": null,
+    "at": [
+     -12.08,
+     10.5,
+     2.7
+    ]
+   },
+   "every_error": 5.25,
+   "every_error_to": "block"
+  },
+  {
+   "part": "M3x25#3",
+   "moves_with": "static",
+   "nominal": 5.66,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": null,
+    "at": [
+     -8.74,
+     -1.62,
+     -5.26
+    ]
+   },
+   "every_error": 5.56,
+   "every_error_to": "disc"
+  },
+  {
+   "part": "2x2 Oblong Slider_RearPin_D5#2",
+   "moves_with": "rear",
+   "nominal": 5.79,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -13.83,
+     -10.5,
+     4.92
+    ]
+   },
+   "every_error": 5.46,
+   "every_error_to": "block"
+  },
+  {
+   "part": "2x2 Oblong Slider_RearPin_D5#1",
+   "moves_with": "rear",
+   "nominal": 5.79,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -13.83,
+     10.5,
+     4.92
+    ]
+   },
+   "every_error": 5.46,
+   "every_error_to": "block"
+  },
+  {
+   "part": "M3x25#4",
+   "moves_with": "static",
+   "nominal": 5.93,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": null,
+    "at": [
+     -14.52,
+     -0.06,
+     -5.36
+    ]
+   },
+   "every_error": 5.71,
+   "every_error_to": "disc"
+  },
+  {
+   "part": "2x1 Oblong Slider#2",
+   "moves_with": "front",
+   "nominal": 6.47,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": -21.7,
+    "at": [
+     -1.21,
+     -2.5,
+     4.15
+    ]
+   },
+   "every_error": 5.86,
+   "every_error_to": "disc"
+  },
+  {
+   "part": "2x1 Oblong Slider#1",
+   "moves_with": "front",
+   "nominal": 6.47,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": -21.7,
+    "at": [
+     -1.21,
+     2.5,
+     4.15
+    ]
+   },
+   "every_error": 5.86,
+   "every_error_to": "disc"
+  },
+  {
+   "part": "3x33 Dowel#1",
+   "moves_with": "carriage",
+   "nominal": 7.05,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": -21.7,
+    "at": [
+     -0.34,
+     0.06,
+     4.4
+    ]
+   },
+   "every_error": 6.44,
+   "every_error_to": "disc"
+  },
+  {
+   "part": "2x2 Oblong Slider#2",
+   "moves_with": "front",
+   "nominal": 9.24,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -23.9,
+    "at": [
+     -3.11,
+     -10.5,
+     8.79
+    ]
+   },
+   "every_error": 8.83,
+   "every_error_to": "block"
+  },
+  {
+   "part": "2x2 Oblong Slider#1",
+   "moves_with": "front",
+   "nominal": 9.24,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -23.9,
+    "at": [
+     -3.11,
+     10.5,
+     8.79
+    ]
+   },
+   "every_error": 8.83,
+   "every_error_to": "block"
+  },
+  {
+   "part": "M5 4mm Thick Spacer#1",
+   "moves_with": "carriage",
+   "nominal": 10.05,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -15.32,
+     -14.5,
+     4.99
+    ]
+   },
+   "every_error": 9.72,
+   "every_error_to": "block"
+  },
+  {
+   "part": "M3 4mm Thick Spacer#1",
+   "moves_with": "carriage",
+   "nominal": 11.49,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -23.9,
+    "at": [
+     -3.87,
+     -14.5,
+     8.21
+    ]
+   },
+   "every_error": 11.11,
+   "every_error_to": "block"
+  },
+  {
+   "part": "FrontLock#1",
+   "moves_with": "static",
+   "nominal": 13.5,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": null,
+    "at": [
+     6.4,
+     0.0,
+     0.89
+    ]
+   },
+   "every_error": 12.95,
+   "every_error_to": "disc"
+  },
+  {
+   "part": "SliderSpacer#1",
+   "moves_with": "carriage",
+   "nominal": 13.92,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     2.23,
+     0.0,
+     12.73
+    ]
+   },
+   "every_error": 13.32,
+   "every_error_to": "disc"
+  },
+  {
+   "part": "M2.5x16#1",
+   "moves_with": "carriage",
+   "nominal": 14.66,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     2.09,
+     -7.56,
+     13.52
+    ]
+   },
+   "every_error": 14.31,
+   "every_error_to": "block"
+  }
+ ],
+ "trigger_group_nearest_mm": [
+  [
+   21.3,
+   "M3 Nut#5"
+  ],
+  [
+   26.4,
+   "M3 Nut#4"
+  ],
+  [
+   85.4,
+   "M4 Nut#4"
+  ],
+  [
+   85.5,
+   "MirrorM4 Nut#4"
+  ],
+  [
+   93.4,
+   "M4 Nut#3"
+  ],
+  [
+   93.4,
+   "MirrorM4 Nut#3"
+  ],
+  [
+   102.4,
+   "M4 Nut#1"
+  ],
+  [
+   102.6,
+   "MirrorM4 Nut#1"
+  ]
+ ]
+}
