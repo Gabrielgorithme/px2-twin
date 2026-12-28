@@ -14,14 +14,16 @@ import arm_geo as G  # noqa: E402
 import touch as T  # noqa: E402
 from tools import fe  # noqa: E402
 
-CUTS = {"today": dict(cuts=[]), "new": dict(cuts=T.ARM, screw=list(T.SCREW))}
+CUTS = {"today": dict(cuts=[]), "sharp": dict(cuts=T.ARM, screw=list(T.SCREW)), "new": dict(cuts=T.ARM, screw=list(T.SCREW), floor=T.FLOOR)}
 SPOTS = {"toe": (-9.04, 32.68), "front": (-18.03, 6.53), "nose": (-42.06, 6.47)}     # where arm and trigger meet, part mm
 
 
 def case(name, h):
     ez = [0, 0, 1]
     ref = [dict(at=[*G.to_solve(p), z], r=7., h=h) for p in ((-8.5, 33.5), (-4, 34.5), (-10.5, 28)) for z in (0.5, 4.5)] + [dict(at=[*G.to_solve((-39.5, 9.5)), z], r=5., h=h * .6) for z in (0.5, 4.)] + [dict(at=[*G.to_solve((-41, 8.3)), z], r=2.5, h=h * .3) for z in (0., 3.)]
-    return dict(name=f"trigtouch_{name}_h{h:g}".replace(".", "p"), geometry={"py": "arm_geo:build", "cache_tag": f"v4_{name}", "args": CUTS[name]}, material="7075-T6",
+    if name == "new":                                                # both densities share the arm's mesh; only the round along the scallop gets finer
+        ref = [dict(q, h=q["h"] * .8 / h) for q in ref] + [dict(at=[x, y, .2], r=1.3, h=h * .18) for x, y in ((14.9, 5.1), (16.4, 6.0), (18.5, 7.0))]
+    return dict(name=f"trigtouch_{name.replace('sharp', 'new')}_h{h:g}".replace(".", "p"), geometry={"py": "arm_geo:build", "cache_tag": f"v8_{name}" if name == "new" else f"v4_{name.replace('sharp', 'new')}", "args": CUTS[name]}, material="7075-T6",
                 allowable=460., h=2.2, refine=ref, converge=False,
                 high_order_optimize=0, straighten_bad=True,
                 fix=[fe.fix(fe.cyl([0, 0, 0], ez, 2.55, tol=.02), "x", cyl=[[0, 0, 0], ez]), fe.fix(fe.cyl([125.4, 0, 0], ez, 1.55, tol=.02), "y"), fe.fix(fe.plane("z", 5.5, tol=.01), "z")],

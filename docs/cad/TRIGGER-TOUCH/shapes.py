@@ -114,10 +114,14 @@ def new_parts():
             cyl = lambda c, r, a, b: (3, o.addCylinder(c[0] + off[0], c[1] + off[1], z0 + s * a, 0, 0, s * (b - a), r))   # noqa: E731
             v, _ = o.fuse(v, [cyl(G.OLD_SCREW, 3.15 if k == "R" else 1.3, 0, 6.45)])
             tool = [cyl(T.SCREW, 1.55 if k == "R" else 1.25, -1, 8)] + ([cyl(T.SCREW, 3.1, 3.45, 8)] if k == "R" else [])
-            for path in G.pocket(**T.ARM):
+            for i, path in enumerate(G.pocket(**T.ARM)):
                 path = [tuple(np.add(q, [*off, *off][:len(q)])) for q in path]
-                p = G.prism(o, path)
-                o.translate(p, 0, 0, z0 - 5.5 if k == "L" else z0 - 0.1)
+                p, fill = G.rounded(o, path, T.FLOOR) if i else (G.prism(o, path), [])
+                if k == "R":                                         # its floor looks the other way
+                    o.mirror(p + fill, 0, 0, 1, 0)
+                    o.translate(p + fill, 0, 0, z0 + 5.5)
+                if fill:
+                    v, _ = o.fuse(v, fill)
                 tool += p
         else:
             g = T.toe_cut(T.TOE)
