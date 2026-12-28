@@ -44,8 +44,8 @@ SEAT, RUN, P, K, MU = 2.5, 0.35, 0.0005, 2.0e5, 0.15
 AS, RS, RH, HK, RHOLE = 8.78, math.sqrt(8.78 / math.pi), 3.3, 4.0, 2.05
 REST, FULL = 0.87, 1.10                                       # mm the limb stands inside the cushion's drawn shape
 CUSHION = STEP.with_name("LimbCushion.step")
-# dm / da: metal added outside in the middle (|x| < 10) / everywhere; rc: round in the two inner corners; rs: round where the thick middle starts
-BASE = dict(dm=0.0, da=0.0, rc=0.0, rs=1.5, ys=(4.0,), mat="6061", L=8.0)
+# dm / da: metal added outside in the middle (|x| < 10) / everywhere; dc: arms taken back inside by this, the cushion that much taller; rc: round in the two inner corners; rs: round where the thick middle starts
+BASE = dict(dm=0.0, da=0.0, dc=0.0, rc=0.0, rs=1.5, ys=(4.0,), mat="6061", L=8.0)
 SHAPES = {
     "today": {},
     "today_r": dict(rc=0.5),
@@ -53,6 +53,8 @@ SHAPES = {
     "flat2_two": dict(da=2.0, rc=0.5, mat="7075", L=10.0),
     "mid2_two": dict(dm=2.0, rc=0.5, mat="7075", L=10.0),
     "mid2_one": dict(dm=2.0, rc=0.5, ys=(0.0,), mat="7075", L=10.0),
+    "pock2_two": dict(da=2.0, dc=2.0, rc=0.5, mat="7075", L=10.0),
+    "pock3_two": dict(da=2.0, dc=2.3, rc=0.5, mat="7075", L=10.0),
     "flat2_one": dict(da=2.0, rc=0.5, ys=(0.0,), mat="7075", L=10.0),
 }
 MATS = {"6061": M.AL6061, "7075": M.AL7075}
@@ -71,7 +73,7 @@ def top(s):
 def holder(o, gmsh, s, half=True, x0=-40):
     bx = lambda x0, x1, z0, z1: (3, o.addBox(x0, -8.5, z0, x1 - x0, 17.0, z1 - z0))  # noqa: E731
     o.synchronize()
-    body = [bx(-25, 25, -s["da"], 3.0), bx(-9.8, 9.8, -s["da"], 4.0)]
+    body = [bx(-25, 25, -s["da"], 3.0 - s["dc"]), bx(-9.8, 9.8, -s["da"], 4.0)]
     h, _ = o.fuse(body[:1], body[1:])
     if s["dm"]:
         r = s["rs"]
@@ -83,7 +85,7 @@ def holder(o, gmsh, s, half=True, x0=-40):
         r = s["rc"]
         add = []
         for sg in (1, -1):
-            for xw, d, zf in ((6.65, -1, SEAT), (9.8, 1, 3.0)):      # wall at xw, open side d, floor zf
+            for xw, d, zf in ((6.65, -1, SEAT), (9.8, 1, 3.0 - s["dc"])):      # wall at xw, open side d, floor zf
                 xc = sg * (xw + d * r)
                 b = o.addBox(min(sg * xw, xc), -8.5, zf - 0.2, r, 17.0, r + 0.2)
                 a, _ = o.cut([(3, b)], [(3, o.addCylinder(xc, -9, zf + r, 0, 18, 0, r))])
@@ -130,6 +132,10 @@ def build(gmsh, name, sides="one"):
     q = o.importShapes(str(CUSHION))
     q, _ = o.fuse(q, [(3, o.addCylinder(-0.5, 0, 0, 0, 0, 7.4, 1.25))])
     o.affineTransform(q, [-1, 0, 0, 17.5, 0, 1, 0, 0, 0, 0, 1, 3.0 + P])
+    if s["dc"]:                                                 # the taller cushion: the same one on a base 15 x 17 that much higher
+        low = o.copy(q)
+        o.translate(low, 0, 0, -s["dc"])
+        q, _ = o.fuse(q, low)
     q, _ = o.intersect(q, part())
     if s["rc"]:
         q, _ = o.cut(q, h, removeTool=False)                    # the cushion's edge makes room for the round
@@ -144,7 +150,7 @@ def relabel(mesh, s):
     for b in range(mesh.n_bodies):
         n = mesh.nodes[np.unique(mesh.tets[mesh.body == b])]
         lo, hi = n.min(0), n.max(0)
-        lab.append(6 if lo[2] > 10 else 5 if lo[0] > 9 else 0 if hi[0] > 20 else 1 if hi[2] > 14 else 2 if lo[2] < top(s) - 1 else 3 if hi[2] < SEAT + RUN + 0.01 else 4)
+        lab.append(6 if lo[2] > 10 else 5 if lo[0] > 8 else 0 if hi[0] > 20 else 1 if hi[2] > 14 else 2 if lo[2] < top(s) - 1 else 3 if hi[2] < SEAT + RUN + 0.01 else 4)
     assert sorted(lab) == list(range(7)), lab
     lab = np.array(lab)
     mesh.body = lab[mesh.body]
@@ -161,7 +167,7 @@ def case(name, sides, mesh):
     f = [f"{1.15 * m}+0.35*Max(0,Max(Abs(x)-10.5,z-3.1))",
          f"{0.8 * m}+0.35*Max(0,Max(Abs(Sqrt(x^2+(y-{y0})^2)-3.6)-0.7,z-1.2))"]
     rc = 0.32 if s["rc"] else 0.3
-    for x, z in ((6.65, SEAT), (9.8, 3.0)):
+    for x, z in ((6.65, SEAT), (9.8, 3.0 - s["dc"])):
         f.append(f"{rc * m * (1 if x < 9 else 1.2)}+0.4*Max(0,Sqrt((Abs(x)-{x})^2+(z-{z})^2)-0.7)")
     con.append(fe.contact({"box": [[9, -.1, 7.0], [26, 9, 10.6]], "body": 5, "normal": [0, 0, 1], "centroid": True}, {"plane": ["z", 10.5 + P / 2], "tol": 0.004, "body": 6}, 0.3, 2.0e3))
     f.append(f"{1.5 * m}+0.35*Max(0,3-z)")
@@ -232,11 +238,11 @@ def read(d, inp, mesh, s, steps, kind, sides):
     zt, y0 = top(s), s["ys"][0]
     rr = np.hypot(X[:, 0], X[:, 1] - y0)
     ax = np.abs(X[:, 0])
-    corner = np.minimum(np.hypot(ax - 6.65, X[:, 2] - SEAT), np.hypot(ax - 9.8, X[:, 2] - 3.0))
+    corner = np.minimum(np.hypot(ax - 6.65, X[:, 2] - SEAT), np.hypot(ax - 9.8, X[:, 2] - 3.0 + s["dc"]))
     zones = {"beside the head, outer face": (rr > RH + 0.3) & (X[:, 2] < zt + 0.05) & (ax < 9.5),
              "hole wall": (rr < RHOLE + 0.02),
              "seat corner": (np.hypot(ax - 6.65, X[:, 2] - SEAT) < 0.9),
-             "arm corner": (np.hypot(ax - 9.8, X[:, 2] - 3.0) < 0.9),
+             "arm corner": (np.hypot(ax - 9.8, X[:, 2] - 3.0 + s["dc"]) < 0.9),
              "0.5 mm or more from corners and contact": (corner > 0.5) & (rr > RH + 0.5) & ~((np.abs(X[:, 2] - SEAT) < 0.02) & (ax < 6.62))}
     out = dict(material=s["mat"], yield_MPa=sy, steps=[])
     mult = (2 if y0 == 0 else 1) * (2 if sides == "both" else 1)     # a screw on a cut plane is half a screw

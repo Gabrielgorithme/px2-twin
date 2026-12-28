@@ -71,16 +71,16 @@ def holder():
     o, u, n = np.array([-278.142, 87.903, 23.4]), np.array([.9659, .2588, 0]), np.array([-.2588, .9659, 0])
     g = {k: area("A. Riser-1/" + k, o + u * 4.0, u, Z, n) for k in ("FrontLimbHolder-1", "RiserLeft-1", "25mm Limb-1", "25mm Limb-2")}
     solid = unary_union([box(-25, -3, 25, 0), box(-9.8, -4, 9.8, 0)]).difference(box(-6.65, -5, 6.65, -2.5))
-    f, ax = page("Front limb holder: both screws stay, the plate gets 1 mm thicker", "TODAY", "PROPOSED")
+    f, ax = page("Front limb holder: both screws stay, the middle gets 2 mm thicker", "TODAY", "PROPOSED")
     for j, a in enumerate(ax):
-        t = 1.0 * j
+        t, up = 2.0 * j, 2.3 * j
         fill(a, g["RiserLeft-1"].union(box(-2, -9, 2, -2.5)), RIS, 1)
         for k in ("25mm Limb-1", "25mm Limb-2"):
             fill(a, g[k], LIMB)
-        fill(a, solid if not j else unary_union([solid, box(-25, -0.01, 25, t)]), HOL, 3)
+        fill(a, solid.union(box(-25, -0.01, 25, t)).difference(unary_union([box(9.8, -5, 26, up - 3), box(-26, -5, -9.8, up - 3)])), HOL, 3)
         for s in (1, -1):
-            fill(a, box(s * 17.5 - 7.5, -10.4, s * 17.5 + 7.5, -3), RUB, 2)
-        fill(a, unary_union([box(-2, t - 8, 2, t), box(-3.5, t, 3.5, t + 4)]), SCR, 5)
+            fill(a, box(s * 17.5 - 7.5, -10.4, s * 17.5 + 7.5, up - 3), RUB, 2)
+        fill(a, unary_union([box(-2, t - 8 - t, 2, t), box(-3.5, t, 3.5, t + 4)]), SCR, 5)
         a.text(0, -14, "riser", fontsize=14, ha="center", zorder=9)
         for s in (1, -1):
             a.text(s * 17.5, -7.2, "rubber", fontsize=13, ha="center", zorder=9)
@@ -88,7 +88,7 @@ def holder():
     for a in ax:
         a.text(5, 7.5, "2 screws, one\nbehind the other", fontsize=13, va="center")
     note(ax[0], "2.5 mm here:\nbends too much", (-5.2, -1.2), (-17, 8))
-    note(ax[1], "3.5 mm, stronger metal", (-5.2, -0.7), (-17, 8))
+    note(ax[1], "4.5 mm here,\nstronger metal", (-5.2, 0.6), (-17, 9))
     save(f, ax, "front_holder.png", (-29, 29), (-17, 12))
 
 

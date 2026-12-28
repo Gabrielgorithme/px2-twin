@@ -21,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 OUT = HERE / "midarm_results.json"
 SRC = ROOT / "docs/cad/TRIGGER-TOUCH"
+WHERE = "local"
 MID, EYE, CRANK, REAR, FRONT = 5.5, (-54.916, 3.4556), (70.4313, -0.1777), (-17.5, 17.85), (37.0705, 4.2221)
 
 
@@ -63,7 +64,7 @@ def main(args):
     for a in args:
         q = a.split(":")
         c = case(q[0], q[1], *(float(v) for v in q[2:]))
-        r = fe.solve(c, where="winder", quiet=True, timeout_s=3000)
+        r = fe.solve(c, where=WHERE, quiet=True, timeout_s=3000)
         f = r.fields()
         X, U, vm, T, b = f["nodes"], f["disp"], f["vm"], f["tets"], f["body"]
         na, nb = (np.unique(T[b == i]) for i in (0, 1))

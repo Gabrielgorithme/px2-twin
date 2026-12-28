@@ -1,6 +1,8 @@
-"""FEWER-SCREWS, front limb holder: 1 mm thicker everywhere on its outer side (5 mm plate instead of 4), 7075 instead of 6061, R0.5 in the four long inner
-corners (what his 4 mm end mill with R0.5 leaves). Both M4 stay. All its pockets are drawn on the inner face, so ONE number does it: D1@Boss-Extrude1 4 -> 5.
-LimbCushion: the printed stud's neck grows with the holder's arm, Neck_L 3.1 -> 4.1. A. Riser: read back only; holders and M4 heads stand 1.0 further out.
+"""FEWER-SCREWS, front limb holder: 2 mm thicker in the middle, on its outer side (6 mm plate instead of 4), the arms 2.7 thick instead of 3.0, 7075 instead of
+6061, R0.5 in the four long inner corners (what his 4 mm end mill with R0.5 leaves). Both M4 stay, 10 long instead of 8. Flat back, all from one side.
+Its pockets are drawn on the inner face, so TWO numbers do it: D1@Boss-Extrude1 4 -> 6 and D1@Cut-Extrude3 (arms' pocket) 1 -> 3.3.
+LimbCushion: 2.3 mm taller at its base so that it still meets the limb at the same place, D1@Boss-Extrude1 7.5 -> 9.8; its stud's neck follows the thinner arm, Neck_L 3.1 -> 2.8.
+A. Riser: holders and their M4 heads stand 2.0 further out, the cushions' bases 2.3; the limbs and the riser don't move. Its four M4x8 become M4x10.
 The riser's two long edges under this holder must be broken 0.6 (they stand 0.05 from the pocket's walls); that and the hole depth go in with the riser's
 own edit (docs/handoffs/FEWER-SCREWS.md). NOT RUN YET: first on a copy of the CAD folder (docs/cad/SMALL-EDITS-CAD/run_edit.py), then on his files."""
 import math
@@ -8,9 +10,9 @@ import math
 EDITS = ["Components/FrontLimbHolder.SLDPRT", "Components/LimbCushion.SLDPRT", "Assemblies/A. Riser.SLDASM"]
 NEEDS = ["Components/*.SLDPRT", "Fasteners/**/*.SLDPRT"]
 V0 = 2340.043
-FACE = 777.597                                                         # mm2 of the outer face: what 1 mm adds
+DV = 472.35                                                            # 2 mm more over the outer face (777.597 mm2), 2.3 mm less under the arms (470.80 mm2)
 ROUNDS = 3.65                                                          # mm3 of the four R0.5, 17 long
-OUT = 0.9659                                                           # 1.0 along the holder's outward normal, in y
+OUT = 1.9319                                                           # 2.0 along the holder's outward normal, in y
 
 
 def spot(c):
@@ -23,14 +25,16 @@ def edit(root):
     assert not whats_wrong(d) and abs(mass(d)["volume_mm3"] - V0) < 0.02, mass(d)
     for n, v in (("D1@Boss-Extrude1", 4.0), ("D1@Cut-Extrude1", 1.5), ("D1@Cut-Extrude3", 1.0), ("D1@Sketch2", 13.3), ("D1@Sketch3", 15.2)):
         assert abs(dim(d, n)["value_mm"] - v) < 1e-4, (n, dim(d, n))
-    set_dim(d, "D1@Boss-Extrude1", value_mm=5.0)
+    set_dim(d, "D1@Boss-Extrude1", value_mm=6.0)
+    set_dim(d, "D1@Cut-Extrude3", value_mm=3.3)
     assert not rebuild(d), whats_wrong(d)
     v1 = mass(d)["volume_mm3"]
-    assert abs(v1 - V0 - FACE) < 0.05, (v1, "expected", V0 + FACE, "do the pockets still start at the inner face?")
+    assert abs(v1 - V0 - DV) < 0.05, (v1, "expected", V0 + DV, "do the pockets still start at the inner face?")
     z = sorted({round(i["origin"][2] * 1e3, 3) for _, i in find_faces(d, type="plane") if abs(abs(i["normal"][2]) - 1) < 1e-6})
-    assert z == [0.0, 3.5, 4.0, 5.0], z                                # outer face, seat, arms, lips
+    assert z == [0.0, 2.7, 4.5, 6.0], z                                # outer face, seat, arms, lips
     dim_rename(d, "D1@Boss-Extrude1", "Plate_T")
-    r = fillet_named(d, "Fillet_InnerCorners", 0.5, near=[(6.65, 0, 3.5), (-6.65, 0, 3.5), (9.8, 0, 4.0), (-9.8, 0, 4.0)], radius_name="InnerCorner_R", tangent=False)
+    dim_rename(d, "D1@Cut-Extrude3", "ArmPocket_Depth")
+    r = fillet_named(d, "Fillet_InnerCorners", 0.5, near=[(6.65, 0, 4.5), (-6.65, 0, 4.5), (9.8, 0, 2.7), (-9.8, 0, 2.7)], radius_name="InnerCorner_R", tangent=False)
     assert not r["errors"], r
     v2 = mass(d)["volume_mm3"]
     assert abs(v2 - v1 - ROUNDS) < 0.2, (v1, v2)
@@ -42,12 +46,14 @@ def edit(root):
     q = open_doc(root + "/" + EDITS[1])
     activate(q)
     assert not whats_wrong(q), whats_wrong(q)
-    assert abs(dim(q, "Neck_L@Sketch_Stud")["value_mm"] - 3.1) < 1e-4, dim(q, "Neck_L@Sketch_Stud")
+    assert abs(dim(q, "D1@Boss-Extrude1")["value_mm"] - 7.5) < 1e-4, dim(q, "D1@Boss-Extrude1")
     c0 = mass(q)["volume_mm3"]
-    set_dim(q, "Neck_L@Sketch_Stud", value_mm=4.1)
+    assert abs(dim(q, "Neck_L@Sketch_Stud")["value_mm"] - 3.1) < 1e-4, dim(q, "Neck_L@Sketch_Stud")
+    set_dim(q, "D1@Boss-Extrude1", value_mm=9.8)
+    set_dim(q, "Neck_L@Sketch_Stud", value_mm=2.8)
     assert not rebuild(q), whats_wrong(q)
     c1 = mass(q)["volume_mm3"]
-    assert abs(c1 - c0 - math.pi * 1.5 ** 2) < 0.05, (c0, c1)
+    assert abs(c1 - c0 - 2.3 * 239.55 + 0.3 * math.pi * 1.5 ** 2) < 0.1, (c0, c1)
 
     a = open_doc(root + "/" + EDITS[2])
     activate(a)
@@ -59,9 +65,23 @@ def edit(root):
     print("moved", moved)
     holders = [k for k in now if k.startswith("FrontLimbHolder")]
     front = [k for k in now if k.startswith("M4x8") and min(math.dist(was[k], was[h]) for h in holders) < 7]
-    assert len(holders) == 2 and len(front) == 4, (holders, front)
-    assert set(moved) == set(holders + front) and all(abs(v - 1.0) < 0.005 for v in moved.values()), ("holders and their screws go out 1.0, nothing else moves", moved)
+    rubber = [k for k in now if k.startswith("LimbCushion")]
+    assert len(holders) == 2 and len(front) == 4 and len(rubber) == 4, (holders, front, rubber)
+    assert set(moved) == set(holders + front + rubber) and all(abs(v - (2.3 if k in rubber else 2.0)) < 0.005 for k, v in moved.items()), ("holders and screws go out 2.0, cushions 2.3, nothing else moves", moved)
     for k in moved:
         assert (now[k][1] - was[k][1]) * (1 if was[k][1] > 0 else -1) > OUT - 0.01, (k, "went the wrong way")
+    # the four screws: 10 long, same head, same place
+    new = root + "/Fasteners/M4/M4x10.SLDPRT"
+    open_doc(new)
+    activate(a)
+    for k in front:
+        a.ClearSelection2(True)
+        assert comp(a, k).Select4(False, None, False), k
+        assert cast(a, "IAssemblyDoc").ReplaceComponents2(new.replace("/", "\\"), "", False, 0, True), k
+    a.ForceRebuild3(False)
+    assert not whats_wrong(a), whats_wrong(a)
+    after = {c.Name2: spot(c) for c in components(a, top_only=True)}
+    longer = [k for k in after if k.startswith("M4x10")]
+    assert len(longer) >= 4 and all(min(math.dist(now[k], after[q]) for q in longer) < 0.002 for k in front), ("an M4x10 is not where the M4x8 stood", longer)
     gaps = {h: {k: clearance(a, h, k) for k in ("RiserLeft-1", "RiserRight-1") if (now[h][1] > 0) == (k == "RiserLeft-1")} for h in holders}
     return {"volume_mm3": {"holder": [V0, v1, v2], "cushion": [c0, c1]}, "moved": moved, "gaps": gaps}
