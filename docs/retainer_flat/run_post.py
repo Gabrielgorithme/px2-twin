@@ -62,7 +62,7 @@ def pin_loads(f, kind, pr):
     return out
 
 
-def hole(f, pin, pr, cham, pe, swap, dep=0.0):
+def hole(f, pin, pr, cham, pe, swap, dep=0.0, fr=0.0):
     """The loaded pin hole in the flange (swap: in the web): peak at each contact edge and away from them, the mean element edge measured at that node, and the largest tension."""
     X, T, B, S = f["nodes"], f["tets"], f["body"], f["stress"]
     P = T[B == (1 if swap else 0)]
@@ -88,9 +88,12 @@ def hole(f, pin, pr, cham, pe, swap, dep=0.0):
     if not swap:
         out["pin end"] = top(v, d2 < 0.15)
         end = post.WEB + dep                                              # the hole's flat bottom, past the pin's end
-        out["closed end, 0.8 mm wall"] = top(v, (X[q, 2] > end - 0.35) & (X[q, 0] > pin[0]) & (X[q, 1] < pin[1]))
+        floor = X[q, 2] > end - max(fr, 0.35)                             # the whole floor corner, all the way round
+        out["floor corner"], out["floor corner, largest tension"] = top(v, floor), top(s1, floor)
     for d in (0.15, 0.3, 0.5):
         out[f"over {d} mm from both edges"] = top(v, (d1 > d) & (d2 > d))
+    if not swap:
+        out["mouth edge, largest tension"] = top(s1, d1 < 0.15)
     out["largest tension"] = top(s1, s1 > -1e9)
     return out
 
@@ -103,7 +106,7 @@ def one(spec):
     if len(a) > 5 and a[5]:
         for kv in a[5].split(","):
             k, v = kv.split("=")
-            if k in ("mouth", "ring", "arc", "wide", "tip", "spots", "few", "plastic", "h"):
+            if k in ("mouth", "ring", "arc", "wide", "tip", "spots", "few", "floor", "plastic", "h"):
                 opt[k] = v == "1" if k in ("wide", "few", "plastic") else float(v)
             else:
                 geo[k] = v == "1" if k in ("flat", "swap") else float(v)
@@ -112,7 +115,7 @@ def one(spec):
     r = fe.solve(c, quiet=True, timeout_s=3600)
     row = dict(key=r.key, pins=pin_loads(r.fields(), kind, geo.get("pr", 1.5)), zones=read(r, kind, pins, geo.get("pr", 1.5)), nodes=int(r.fields()["nodes"].shape[0]), equilibrium=r.reaction_audit.get("equilibrium_ok"), warnings=r.warnings[:3])
     if opt.get("ring"):
-        row["hole"] = hole(r.fields(), pins[0], geo.get("pr", 1.5), geo.get("cham", 0.0), geo.get("pe", post.PIN_END) - geo.get("lead", 0.0), geo.get("swap", False), geo.get("dep", 0.0))
+        row["hole"] = hole(r.fields(), pins[0], geo.get("pr", 1.5), geo.get("cham", 0.0), geo.get("pe", post.PIN_END) - geo.get("lead", 0.0) - geo.get("brk", 0.0), geo.get("swap", False), geo.get("dep", 0.0), geo.get("fr", 0.0))
     D = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     D[spec] = row
     OUT.write_text(json.dumps(D, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -126,7 +129,7 @@ def reread():
         if "hole" in row:
             g = dict(kv.split("=") for kv in spec.split(":")[5].split(","))
             v = {k: float(x) for k, x in g.items()}
-            row["hole"] = hole(fe.load(row["key"]).fields(), (v["px"], v["py"]), v["pr"], v["cham"], v.get("pe", post.PIN_END) - v.get("lead", 0.0), v.get("swap") == 1, v["dep"])
+            row["hole"] = hole(fe.load(row["key"]).fields(), (v["px"], v["py"]), v["pr"], v["cham"], v.get("pe", post.PIN_END) - v.get("lead", 0.0) - v.get("brk", 0.0), v.get("swap") == 1, v["dep"], v.get("fr", 0.0))
     OUT.write_text(json.dumps(D, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
