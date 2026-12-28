@@ -48,8 +48,8 @@ Read only, 4 min; it did not open the CAD or rerun anything.
 3. Three volumes per half: the CAD's exact volume against meshes of its STEP, exported after the last save. `fold_cad.json` is the state before.
 4. Sharp corners: open, step 3.
 5. `PX2` is outside the list and moved 0.0027 mm, not 0.001: true, in Load only (0.0000 in Preload). The bow angle is a separate matter: after the change the grip line reads 17.984 deg in PX2 (18.0 designed, 18.233 before).
-6. Proofs missing: run since for the halves; what is still missing shows in `CHANGE_LOG.md`.
-7. List items without a trace: the log names the main ones only; step 2 checks the list line by line. M2.5x4: an x5 leaves too little room for the screw on top.
+6. Proofs missing: run since. `edit_test` and `flat_mill_check` are still not run on the body's left and right halves and the cheeks, `patch_audit` not on the side woods.
+7. List items without a trace: the log names the main ones only; step 2 checks the list line by line. M2.5x4 not x5: see the note in the part, written by `links.py`.
 8. Fold on the state before: step 1. Body middle 588 mm3 over the planned solid: probably the riser holes, blind now, still through in the planned one; not checked.
 
 ## Next steps

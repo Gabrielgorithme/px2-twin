@@ -66,7 +66,7 @@ The other 192 files compared are unchanged, NutV2 included.
 - First key slot's outer round: the low flank and two corners. SolidWorks refuses it with the rear wall too.
 - Room of the plates: rounded R1.0 all round its floor.
 - Middle wood: the key's eye room is 1.5 longer towards pin B, R4.45.
-- Side woods read "agent standard NO" for the knurl's two surface features, there before this task. The body's stock reads NO for default names in `Fillet_TopRound`.
+- Side woods read "agent standard NO" for the knurl's two surface features, there before this task. The body's stock reads NO for default names in `Fillet_TopRound`, and its left and right halves NO for `CrankRelief140_A` and one or two old sketches: all the same in the files before this edit.
 
 ## Bench
 - After the first days of use, look at the front corner of the face that stops the handle under the bow: a mark there says the edge is working too hard.
@@ -109,6 +109,10 @@ The other 192 files compared are unchanged, NutV2 included.
 | HandleBoneLeft | Pin_D@Sketch_Pins | 8.02 -> 8.12 | -12.68 | 0 | yes |
 | HandleBoneLeft | Slot1_L@Sketch_KeySlots | 13.5 -> 13.3 | 7.24 | 0 | yes |
 | HandleBoneLeft | Slot2_L@Sketch_KeySlots | 18.1 -> 17.9 | 5.77 | 0 | yes |
+| HandleWoodRight | Floor_Y@Cut_Inside | 9.2 -> 9.3 | -192.74 | 0 | yes |
+| HandleWoodRight | Heel_R@Fillet_Butt | 10.0 -> 10.2 | -0.02 | 0 | yes |
+| HandleWoodLeft | Floor_Y@Cut_Inside | 9.2 -> 9.3 | -176.36 | 0 | yes |
+| HandleWoodLeft | Heel_R@Fillet_Butt | 10.0 -> 10.2 | -0.03 | 0 | yes |
 
 ### flat_mill_check, best axis
 
@@ -125,6 +129,8 @@ The other 192 files compared are unchanged, NutV2 included.
 | HandleWoodMiddle | y | 1 | Boss_Wood R0.0 |
 | HandleBoneRight | y | 4 | Fillet_PocketFloor R1.0 |
 | HandleBoneLeft | y | 5 | Fillet_PocketFloor R1.0, Fillet_StubFoot R0.5 |
+| HandleWoodRight | y | 0 | - |
+| HandleWoodLeft | y | 0 | - |
 
 ### patch_audit, features made since 12-28
 
@@ -171,6 +177,40 @@ The other 192 files compared are unchanged, NutV2 included.
 |---|---|---|---|---|---|
 
 **HandleWoodMiddle: 4 features, 0 of them only correct an earlier one.**
+
+| Feature | mm3 | Corrects | Belongs in | Why | Sure |
+|---|---|---|---|---|---|
+
+**HandleBoneRight: 23 features, 0 of them only correct an earlier one.**
+
+| Feature | mm3 | Corrects | Belongs in | Why | Sure |
+|---|---|---|---|---|---|
+
+1 body comparisons failed in SolidWorks: read the rows as a minimum.
+
+**HandleBoneLeft: 27 features, 0 of them only correct an earlier one.**
+
+| Feature | mm3 | Corrects | Belongs in | Why | Sure |
+|---|---|---|---|---|---|
+
+2 body comparisons failed in SolidWorks: read the rows as a minimum.
+
+**HandleLeft: 6 features, 0 of them only correct an earlier one.**
+
+| Feature | mm3 | Corrects | Belongs in | Why | Sure |
+|---|---|---|---|---|---|
+
+**HandleRight: 10 features, 0 of them only correct an earlier one.**
+
+| Feature | mm3 | Corrects | Belongs in | Why | Sure |
+|---|---|---|---|---|---|
+
+**HandleCheekRight: 3 features, 0 of them only correct an earlier one.**
+
+| Feature | mm3 | Corrects | Belongs in | Why | Sure |
+|---|---|---|---|---|---|
+
+**HandleCheekLeft: 3 features, 0 of them only correct an earlier one.**
 
 | Feature | mm3 | Corrects | Belongs in | Why | Sure |
 |---|---|---|---|---|---|
@@ -384,3 +424,134 @@ The other 192 files compared are unchanged, NutV2 included.
 | Sketch_HeadSeats | yes | 3 | 1 | 0 | 0 | 0 | 0 | yes | yes |
 
 27 features, 0 sketched ones under 0.5 mm3 (None = not measured); 226 sketch dimensions.
+
+**HandleWoodRight: editable yes, agent standard NO.** patch feature(s): Surface_Skin 0.000 mm3, Move_KnurlFloor 0.000 mm3
+
+| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |
+|---|---|---|---|---|---|---|---|---|---|
+| Sketch_Up20 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Up15 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Up10 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Up5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down0 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down12 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down25 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down40 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down55 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down70 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down85 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down100 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down113 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down124 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down132 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Butt | yes | 4 | 5 | 0 | 1 | 0 | 0 | yes | yes |
+| Sketch_Inside | yes | 4 | 4 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Top | yes | 4 | 5 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_PlateRoom | yes | 4 | 5 | 0 | 1 | 0 | 0 | yes | yes |
+| Sketch_Places | yes | 0 | 8 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Band | yes | 15 | 14 | 0 | 0 | 1 | 0 | yes | yes |
+| Sketch_PassBorder | yes | 18 | 28 | 0 | 0 | 1 | 0 | yes | yes |
+| Sketch_PassesDown | yes | 46 | 2 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_PassesUp | yes | 41 | 2 | 0 | 0 | 0 | 0 | yes | yes |
+
+12 features, 2 sketched ones under 0.5 mm3 (None = not measured); 169 sketch dimensions.
+
+**HandleWoodLeft: editable yes, agent standard NO.** patch feature(s): Surface_Skin 0.000 mm3, Move_KnurlFloor 0.000 mm3
+
+| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |
+|---|---|---|---|---|---|---|---|---|---|
+| Sketch_Up20 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Up15 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Up10 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Up5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down0 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down12 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down25 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down40 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down55 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down70 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down85 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down100 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down113 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down124 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Down132 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Butt | yes | 4 | 5 | 0 | 1 | 0 | 0 | yes | yes |
+| Sketch_Inside | yes | 4 | 4 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Top | yes | 4 | 5 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_PlateRoom | yes | 4 | 5 | 0 | 1 | 0 | 0 | yes | yes |
+| Sketch_Places | yes | 0 | 8 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_Band | yes | 15 | 14 | 0 | 0 | 1 | 0 | yes | yes |
+| Sketch_LeverRoom | yes | 8 | 12 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_PassBorder | yes | 18 | 28 | 0 | 0 | 1 | 0 | yes | yes |
+| Sketch_PassesDown | yes | 46 | 2 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_PassesUp | yes | 41 | 2 | 0 | 0 | 0 | 0 | yes | yes |
+
+13 features, 2 sketched ones under 0.5 mm3 (None = not measured); 181 sketch dimensions.
+
+**HandleLeft: editable NO, agent standard NO.** 2 of 4 sketches not editable; 1 odd feature value(s): D19@CrankRelief140_A=12.7212; 2 feature dimension(s) with a default name: D1@CrankRelief140_A, D19@CrankRelief140_A
+
+| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |
+|---|---|---|---|---|---|---|---|---|---|
+| Sketch_CrossTaps | yes | 0 | 0 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch3 | yes | 5 | 2 | 1 | 0 | 0 | 0 | no | no |
+| CrankRelief140_A_Sketch | yes | 8 | 15 | 13 | 0 | 4 | 15 | no | no |
+| Sk_TensionerCornerRelief | yes | 3 | 2 | 0 | 1 | 0 | 0 | yes | yes |
+
+6 features, 0 sketched ones under 0.5 mm3 (None = not measured); 19 sketch dimensions.
+
+**HandleRight: editable NO, agent standard NO.** 2 of 8 sketches not editable; 1 odd feature value(s): D19@CrankRelief140_A=20.2603; 1 more sketch(es) short of the agent standard: Sketch18; 2 feature dimension(s) with a default name: D1@CrankRelief140_A, D19@CrankRelief140_A
+
+| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |
+|---|---|---|---|---|---|---|---|---|---|
+| Sketch_FrontHole | yes | 1 | 1 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch_CrossHoles | yes | 0 | 0 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch16 | yes | 5 | 2 | 1 | 0 | 0 | 0 | no | no |
+| Sketch_CrossHeads | yes | 0 | 0 | 0 | 0 | 0 | 0 | yes | yes |
+| Sketch18 | yes | 6 | 3 | 0 | 0 | 0 | 0 | yes | no |
+| CrankRelief140_A_Sketch | yes | 8 | 14 | 13 | 0 | 2 | 14 | no | no |
+| Sk_TensionerCornerRelief | yes | 3 | 2 | 0 | 1 | 0 | 0 | yes | yes |
+| Sketch_NutPocket | yes | 7 | 3 | 0 | 0 | 0 | 0 | yes | yes |
+
+10 features, 0 sketched ones under 0.5 mm3 (None = not measured); 25 sketch dimensions.
+
+**HandleCheekRight: editable yes, agent standard yes.** 
+
+| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |
+|---|---|---|---|---|---|---|---|---|---|
+| Sketch_Outline | yes | 5 | 8 | 0 | 1 | 2 | 0 | yes | yes |
+| Sketch_Step | yes | 6 | 5 | 0 | 0 | 1 | 0 | yes | yes |
+| Sketch_Level0 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level1 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level2 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level3 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level4 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level5 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level6 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level6_6 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level7_2 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level7_8 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level9 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+
+3 features, 0 sketched ones under 0.5 mm3 (None = not measured); 112 sketch dimensions.
+
+**HandleCheekLeft: editable yes, agent standard yes.** 
+
+| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |
+|---|---|---|---|---|---|---|---|---|---|
+| Sketch_Outline | yes | 5 | 8 | 0 | 1 | 2 | 0 | yes | yes |
+| Sketch_Step | yes | 6 | 5 | 0 | 0 | 1 | 0 | yes | yes |
+| Sketch_Level0 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level1 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level2 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level3 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level4 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level5 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level6 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level6_6 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level7_2 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level7_8 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+| Sketch_Level9 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |
+
+3 features, 0 sketched ones under 0.5 mm3 (None = not measured); 112 sketch dimensions.

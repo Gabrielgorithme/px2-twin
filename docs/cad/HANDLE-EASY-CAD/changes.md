@@ -13,7 +13,7 @@
 - First key slot's outer round: the low flank and two corners. SolidWorks refuses it with the rear wall too.
 - Room of the plates: rounded R1.0 all round its floor.
 - Middle wood: the key's eye room is 1.5 longer towards pin B, R4.45.
-- Side woods read "agent standard NO" for the knurl's two surface features, there before this task. The body's stock reads NO for default names in `Fillet_TopRound`.
+- Side woods read "agent standard NO" for the knurl's two surface features, there before this task. The body's stock reads NO for default names in `Fillet_TopRound`, and its left and right halves NO for `CrankRelief140_A` and one or two old sketches: all the same in the files before this edit.
 
 ## Bench
 - After the first days of use, look at the front corner of the face that stops the handle under the bow: a mark there says the edge is working too hard.
