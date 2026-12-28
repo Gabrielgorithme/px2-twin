@@ -37,3 +37,4 @@ Before the front limb holder's two M4 holes get their depth: the load per screw 
 
 ## Axle cap screws (FRONT-SAFE, waits for Gabriel's answer CAP-SCREWS)
 On his yes: `cap_edit.py` and `cap_clamp_edit.py` of FRONT-SAFE (M4x10 socket head 12.9, plain cap 6.5) go in here together with LIMBCLAMP-ONE's clamp, which needs the same two holes; check the cam's 0.4 mm and the string's 1.3 mm clearance in the CAD. On a no: nothing, and the bench sheet says to replace the M3 after a shot without a bolt. No answer yet when this task starts: ask COORDINATOR.
+CAP-SCREWS is a question to Gabriel (`C:/PX2work/run2_state/questions/`, answered ones in `archive/`), not a task: this task carries the whole change. Two things first (FRONT-SAFE's audit): read the finer solve `CS_477ef26671a3ae3d` (m4:0.10:5295:4750:h1.7; the auditor expects u about 0.83, over 0.85 means torque or shape again), and write the M3x8 to M4x10 swap in `A. Cam` and `MirrorA. Cam`, which has no script yet.
