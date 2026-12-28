@@ -88,7 +88,7 @@ def main():
     if "halves" not in sys.argv:
         px = 5
         fig = plt.figure(figsize=(12, 11.4), dpi=100, facecolor="white")
-        for i, (pose, word, y0, hh) in enumerate((("Down", "down", 0.42, 0.45), ("Folded", "folded", 0.02, 0.32))):
+        for i, (pose, word, y0, hh) in enumerate((("Down", "down", 0.40, 0.45), ("Folded", "folded", 0.02, 0.32))):
             P = np.vstack([trimesh.bounds.corners(new(name(k)).copy().apply_transform(at(PLACE[pose][k])).bounds) for k in SHOW])
             box = -P[:, 0].max() - 2, P[:, 2].min() - 2, -P[:, 0].min() + 2, P[:, 2].max() + 2
             for j, (get, w, c) in enumerate(((old, "old", RED), (new, "new", GREEN))):
@@ -102,7 +102,14 @@ def main():
                     tag(a, "piece behind the bow\n(holds the hinge)", (.27 * W, .06 * H), (.02 * W, .47 * H))
                     tag(a, "thumb lever\n(opens the lock)", (.68 * W, .30 * H), (.95 * W, .42 * H))
                     tag(a, "grip half (metal side)", (.50 * W, .62 * H), (.90 * W, .66 * H))
-                    tag(a, "side wood", (.33 * W, .72 * H), (.05 * W, .72 * H))
+                    tag(a, "side wood\n(glued on the metal)", (.33 * W, .72 * H), (.0 * W, .72 * H))
+                if j and i:
+                    H, W = q.shape[:2]
+                    tag(a, "long link\n(hinge arm)", (.46 * W, .60 * H), (.40 * W, .17 * H))
+                    tag(a, "key\n(locks the handle)", (.32 * W, .85 * H), (.45 * W, .97 * H))
+                    tag(a, "cheek\n(small wood)", (.65 * W, .53 * H), (.68 * W, .17 * H))
+                    tag(a, "bow body\n(fixed under the bow)", (.75 * W, .60 * H), (.84 * W, .84 * H))
+        fig.text(0.5, 0.905, "Changed outside: the piece behind the bow, one flat shape now", fontsize=17, ha="center")
         fig.suptitle("The handle looks almost the same, and is easier to mill", fontsize=25, y=0.98)
         fig.savefig(ROOT / "docs/cards/HANDLE-EASY-CAD_handle.png")
         plt.close(fig)
@@ -118,10 +125,10 @@ def main():
                 a.set_title(f"{w}, {t}", fontsize=18, color=c)
                 H, W = q.shape[:2]
                 if j and not i:
-                    tag(a, "this hollow is gone", (.70 * W, .41 * H), (.28 * W, .47 * H))
+                    tag(a, "no hollow\nhere any more", (.70 * W, .41 * H), (.20 * W, .54 * H))
                 if j and i:
                     tag(a, "flat bed\n(wood glued on)", (.40 * W, .60 * H), (.72 * W, .74 * H))
-        fig.suptitle("Grip half (metal side of the handle): fewer steps to mill\norange = changed", fontsize=22, y=0.97)
+        fig.suptitle("Left grip half (metal side of the handle): fewer steps to mill\norange = where old and new differ", fontsize=22, y=0.97)
         fig.savefig(ROOT / "docs/cards/HANDLE-EASY-CAD_halves.png")
 
 

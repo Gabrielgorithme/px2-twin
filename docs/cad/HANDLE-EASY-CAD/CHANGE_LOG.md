@@ -68,7 +68,22 @@ The other 192 files compared are unchanged, NutV2 included.
 - Middle wood: the key's eye room is 1.5 longer towards pin B, R4.45.
 - Side woods read "agent standard NO" for the knurl's two surface features, there before this task. The body's stock reads NO for default names in `Fillet_TopRound`, and its left and right halves NO for `CrankRelief140_A` and one or two old sketches: all the same in the files before this edit.
 
+## The list, line by line (second session, read on the STEPs of the saved files)
+Every line of `docs/handles/fold/mill/plan/CHANGES.md` was looked up on the exported solids, or in the size the script set where the solid does not show it (heel R10). All are in, except the points under "Different from the list". Not written above before:
+- **Halves:** run-out R2.0 centred at (-29.6, -9.1); rear corner of the room R2.1, room to 11.0 from the middle.
+- **Bow body, middle:** hook 5.5 thick, four riser holes 12 deep, M6 13 deep. Left and right: M6 13 deep, nut pocket corner R1.1; cheeks' step edge R2.2.
+- **Middle wood:** rear spring's room 6.9 deep.
+- **Links:** both set-screw holes parallel, 36 degrees off the arm (long) and 30 degrees off the link's line (short).
+
+## Where drawn and planned solid differ, explained
+- **0.92 mm, right half, top front (20.7, -11, 12.5), and 0.35 on both:** the planned solid has a shallow dip there; the drawn top edge runs straight over it. More metal, nothing passes there (fold clean).
+- **0.58 mm, key, wedge's foot (15.2, 5.1, -3.0):** the R1.0 at the foot of the bar ends differently in the rod's R2.2 hollow, less than 1 mm wide. It never gets near a slot's end. Harmless.
+- **588 mm3 more in the bow body's middle:** riser holes blind instead of through, M6 shorter; the rest is a 0.05 sideways offset between the two frames.
+- **Sharp corners `flat_mill_check` flags:** the solids' own hollow edges are in `sharp.json`. All but one are floor edges at one depth, steps of 0.3 or less, or places where the cutter's round may stay (bow piece, ears to plate: R1 with 0.9 free). The one is on the bench list.
+
 ## Bench
+- **Middle wood:** cut the upright corner of the front spring's room square with a chisel, 8 mm deep: a cutter's round there touches the end of the spring.
+- **Short link:** the CAD shows its flat to size, leave 0.2 on it. It stops the fold against the piece behind the bow, so they touch there on purpose. File the flat at assembly until the key has 1 mm of travel left; 0.05 mm off the flat moves the key 0.4 mm.
 - After the first days of use, look at the front corner of the face that stops the handle under the bow: a mark there says the edge is working too hard.
 
 ## Proofs (`proofs.py`, tried on copies)

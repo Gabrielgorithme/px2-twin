@@ -58,7 +58,9 @@ def edge(side, n, at):
     c = P.stop_case(side, 1.0)
     f = np.array(c["loads"][0]["force"])
     c["loads"][0]["force"] = (f * n / np.linalg.norm(f)).tolist()
-    c["refine"] = [q for q in c["refine"] if np.linalg.norm(np.array(q["at"]) - SPOT) > 1.5] + P.POCKET + [{"at": SPOT, "r": 2.0, "h": 0.4}, {"at": SPOT, "r": 1.1, "h": max(at, 0.2)}, {"at": SPOT, "r": 0.6, "h": at}]
+    c["refine"] = [q for q in c["refine"] if np.linalg.norm(np.array(q["at"]) - SPOT) > 1.5] + P.POCKET + [{"at": SPOT, "r": 2.0, "h": 0.4}, {"at": SPOT, "r": 1.1, "h": max(at, 0.2)}, {"at": SPOT, "r": 0.6, "h": max(at, 0.08)}]
+    if at < 0.08:                                                  # third mesh: only round the peak node of the second one, or it goes over Winder's cap
+        c["refine"] += [{"at": [-293.03, 6.42, -21.09], "r": 0.25, "h": at}]
     return c
 
 
