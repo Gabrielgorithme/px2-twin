@@ -75,11 +75,12 @@ def test_string_clears_the_rear_part_of_todays_guide(guide):
     def worst(xs):
         return min(25.389 - gc.z_needed(x, y) for x in xs for y in ys)
 
-    # everywhere a shot's string goes, and on to the start of the round at the slope's foot
+    # everywhere the design bolt's string goes (190 gr, simulated), and on to the start of the round at the slope's foot
     assert gr.SHOT_STRING_X < gr.FOOT_X[0]
     assert 0.2 < worst([*np.arange(-171.0, gr.FOOT_X[0], 4.0), gr.SHOT_STRING_X, gr.FOOT_X[0]]) < 0.4
-    # on the round only a dry fire's string arrives, and it climbs the 20 deg slope behind it anyway. GUIDE-LUG's R20
-    # (12-27, was R2) begins that climb earlier: 0.10 mm left at x -27 where there was 0.21
+    # a pin of the guide's shape on the round, not a clearance limit: GUIDE-LUG's R20 (12-27, was R2) leaves 0.10 mm at
+    # x -27 where there was 0.21. On today's model an ordinary shot's string gets this far with a 250 or 400 gr bolt
+    # (string_front.json); whether it touches and how hard is task STRING-FRONT's
     assert worst([-27.0]) == pytest.approx(0.103, abs=0.01)
     assert min(25.389 - gr.RealClearance(gr.load(gr.FOOT_R2_SET)).z_needed(-27.0, y) for y in ys) == pytest.approx(0.21, abs=0.01)
 

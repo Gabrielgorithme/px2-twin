@@ -29,7 +29,11 @@ MESH_SET = "px2_2026-12-27"
 WALL_178_SET = "px2_2026-12-22"  # the guide before the wall was raised from 1.78 to 1.98 mm: the study sized the raise on it
 FOOT_R2_SET = "px2_2026-12-25"  # the 1.98 mm wall with the R2 round at the slope's foot; GUIDE-LUG made it R20 on 12-27
 FOOT_X = (-29.0, -22.1)  # where that R20 round runs (docs/cad/GUIDE-LUG/CHANGE_LOG.md); metal only added
-SHOT_STRING_X = -32.65  # farthest forward the string comes in a shot, 190 gr (BOLTGUIDE-WALLS/height.json; 250 gr -33.56)
+# Farthest forward the string's centre comes in a shot with the 190 gr design bolt, whole ring-down: p2_sized, EA 222.5 kN,
+# simulated with no guide in its way (docs/cad/CAD-RESYNC-MOUNT/string_front.json; -32.65 before the strings stretched).
+# Other bolts go further, onto the round or the slope: 154 gr -28.76, 400 gr -25.63, 250 gr -14.31. Whether the string
+# touches there, and how hard, is task STRING-FRONT.
+SHOT_STRING_X = -29.50
 NODE = "BoltGuide#1"
 WALL_NEED = 1.35  # mm, BOLT-G's rule rounded up (guideline; need_wall gives 1.342)
 WALL_Y = 3.1  # |y| on the wall's flat top (trough edge 2.74, side face 3.40)
