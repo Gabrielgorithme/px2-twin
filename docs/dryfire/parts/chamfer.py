@@ -6,6 +6,7 @@
     python -m docs.dryfire.parts.chamfer whole <case> ...    whole joint in contact (takeup.py's hole_small / hole_big, the new part)
     python -m docs.dryfire.parts.chamfer grip <case> ...     beside the handle's grip, by distance from the held face
     python -m docs.dryfire.parts.chamfer sub <case> ...      the governing spots meshed finer, two densities, driven by the whole solve
+    python -m docs.dryfire.parts.chamfer clear new           room round the filled pocket (slot_nose/clearance.py on the two STEPs)
 -> chamfer.json"""
 from __future__ import annotations
 
@@ -29,6 +30,7 @@ S = np.array([57.0 - 247.4868, 38.5])                            # the hole
 NOW = dict(chain=0, wide_t=0, wide_b=0)
 SHAPES = {"now": NOW, "chain": dict(wide_t=0, wide_b=0), "full": {}, "full_p10": dict(pocket_r=1.0), "full_p15": dict(pocket_r=1.5), "full_nopocket": dict(filled=True), "now_nopocket": dict(NOW, filled=True)}
 SPOTS = {"rear": [-219.3, 12.7, 22.7], "pocket": [-202.5, 3.25, 18.9], "front": [-191.1, 21.95, 19.0]}
+MESH_SET = "px2_2026-12-27"
 WHERE = "local"                                                  # 1.3 GB, 50 000 nodes, linear (measured on takeup.py's places)
 MORE = {"rear edge, narrow end": [-214.8, 25.5, 18.6], "front edge, narrow end": [-189.3, 23.6, 18.6], "root, rear": [-216.0, 20.5, 20.3]}
 
@@ -202,6 +204,19 @@ def sub(name):
         d = load().get("sub", {}).get(name, {})
         save("sub", name, dict(d, **{s: row}))
         print(name, s, row, flush=True)
+
+
+def clear(name):
+    """Room round the metal the new part adds, at two point spacings; `today`: today's own surface within 3 mm of it, same parts and cycle."""
+    from docs.tens_resolve.slot_nose import clearance as C
+    old, new = H.HOLE, G.REPO / "docs/cad/TENSIONER-CHAMFER/Tensioner_chamfer.step"
+    row = {"steps": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (old, new)}, "mesh_set": MESH_SET}
+    for t, h in ((1.0, 0.6), (0.5, 0.3)):
+        row[f"added, {t} mm"] = C.main(old, new, MESH_SET, t, h, out={})
+        save("clear", name, row)
+    lo, hi = np.array(row["added, 0.5 mm"]["added_metal"]["box_B"])
+    row["today, 0.5 mm"] = C.main(old, new, MESH_SET, 0.5, near=(lo - 3, hi + 3), out={})
+    save("clear", name, row)
 
 
 if __name__ == "__main__":
