@@ -21,7 +21,7 @@ REF = json.loads((REPO / "data/cad_sync/reference.json").read_text(encoding="utf
 T = np.array(REF["LimbClamp"]["instances"][0]["transform"], float)
 R, O, ZM = T[:9].reshape(3, 3), T[9:12], 23.4
 N = 48 if full else 10
-TITLES = (("Today", "The screws bend if you\nshoot without a bolt"), ("A   No cap, no screws", "One solid piece:\nholds, and the lightest"),
+TITLES = (("Today", "The screws bend if you\nshoot without a bolt"), ("A   No cap, no screws", "One solid piece that takes\na shot without a bolt"),
           ("B   Cap keyed in from the side", "Two set screws in the seams,\nnothing sticks out"))
 
 

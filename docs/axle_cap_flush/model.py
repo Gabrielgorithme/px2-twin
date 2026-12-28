@@ -1,10 +1,11 @@
 """AXLE-CAP-FLUSH: three ways to hold the cam axle with nothing sticking out, solved in contact on the one-piece clamp with LIMB-PRESS's opened pocket.
 
-closed: no cap. The foot is one metal with the clamp, a blind 6.05 bore 8.5 deep from the cam's side, a rounded nose round it.
+closed: no cap. The foot is one metal with the clamp, a blind 6.05 bore 8.5 deep from the cam's side, a nose as wide as the clamp, corners rounded 7.
 sunk:   the cap stays, deeper, its two M3 x 10 socket heads (5.5 x 3) sunk level with its face; 6.5 mm of free screw, which bends half as
         much as the 4.5 of an M3 x 8 (tried first: u 0.84, and 0.93 on the finer mesh); 3.5 mm of thread instead of 2.05.
 keyed:  a square insert 12 wide in a channel of the foot, held by two M4 x 8 set screws lengthwise in the seams (half thread in each part), loaded in shear.
-All: the foot goes 2.5 further along the axle (z -6.5, today -9), so the bore has a full 2.0 floor (drift hole 2.0, off centre) and today's R8 moves with it.
+All: the foot goes 2.5 further along the axle (z -6.5, today -9), so the bore has a full 2.0 floor (drift hole 2.0, off centre).
+closed and keyed: a round R5 into the wall in place of today's R8 step, the clamp's 0.5 x 45 edges carried round, the bore's edge rounded R1.0.
 
 Frame, loads, supports, loose tilted axle, screw bars and how they are read: docs/dryfire/cap_screws/model.py (M) and docs/dryfire/clamp_bore/bore.py (B).
 
@@ -34,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "results.json"
 OPEN = HERE.parents[1] / "docs/limb_press/clamp_open.step"
 BACK, FLOOR, NOSE, RHO = -6.5, -8.5, 7.0, 2.81e-3
-BLEND, CORNER, WALL, EDGE = 5.0, 4.0, -5.55, 0.5                    # foot to wall; where the nose leaves the clamp's sides; the wall's outer face; his 0.5 x 45 edges
+BLEND, CORNER, WALL, EDGE = 5.0, 7.0, -5.55, 0.5                    # foot to wall; the nose's two corners; the wall's outer face; his 0.5 x 45 edges
 ZHOLD = [18.5, -5.5, -17.0]
 SP = M.SPLIT
 M.SHAPES["sunk"] = dict(rs=1.25, rh=2.75, k=3.0, rn=1.5, seat=0.05, L=13.0, dz=-0.3, cone=False, hole=1.6, thick=9.55)
@@ -80,32 +81,20 @@ def axle(occ, gmsh):
 
 
 def outline(occ, name, r):
-    """the foot seen along the axle, a prism. closed: r round the axle, straight flanks tangent to it from the clamp's sides, those two corners rounded CORNER.
-    keyed: square, its two free corners rounded 3"""
+    """the foot seen along the axle, a prism as wide as the clamp. closed: down to r under the axle's middle, its two free corners rounded CORNER.
+    keyed: down to the insert's face, corners rounded 3"""
     P = lambda q: occ.addPoint(float(q[0]), float(q[1]), -18.0)  # noqa: E731
-    p, up = np.array([B.PX, B.PY]), np.array([0, 1.0])
+    up = np.array([0, 1.0])
 
     def corner(c, u, v, k):
         """tangent points and centre of a round k between the directions u and v at c"""
         h = math.acos(u @ v) / 2
         w = (u + v) / np.hypot(*(u + v))
         return c + u * k / math.tan(h), c + v * k / math.tan(h), c + w * k / math.sin(h)
-    if name == "closed":
-        left, right = [], []
-        for x, g, L in ((0.0, 1, left), (20.0, -1, right)):
-            c = np.array([x, SP])
-            d = c - p
-            a = math.atan2(d[1], d[0]) + g * math.acos(r / float(np.hypot(*d)))
-            t = p + r * np.array([math.cos(a), math.sin(a)])
-            L += [*corner(c, up, (t - c) / np.hypot(*(t - c)), CORNER), t]
-        a0, b0, c0, t0, a1, b1, c1, t1 = map(P, left + right)
-        m, low = P(p), P(p - [0, r])
-        k = [occ.addCircleArc(a0, c0, b0), occ.addLine(b0, t0), occ.addCircleArc(t0, m, low), occ.addCircleArc(low, m, t1), occ.addLine(t1, b1), occ.addCircleArc(b1, c1, a1)]
-    else:
-        y = SP - KEY["thick"]
-        a0, b0, c0 = map(P, corner(np.array([0, y]), up, np.array([1.0, 0]), 3.0))
-        a1, b1, c1 = map(P, corner(np.array([20, y]), up, np.array([-1.0, 0]), 3.0))
-        k = [occ.addCircleArc(a0, c0, b0), occ.addLine(b0, b1), occ.addCircleArc(b1, c1, a1)]
+    y, k = (SP - KEY["thick"], 3.0) if name == "keyed" else (B.PY - r, CORNER)
+    a0, b0, c0 = map(P, corner(np.array([0, y]), up, np.array([1.0, 0]), k))
+    a1, b1, c1 = map(P, corner(np.array([20, y]), up, np.array([-1.0, 0]), k))
+    k = [occ.addCircleArc(a0, c0, b0), occ.addLine(b0, b1), occ.addCircleArc(b1, c1, a1)]
     tl, tr = P((0, -4)), P((20, -4))
     k = [occ.addLine(tl, a0), *k, occ.addLine(a1, tr), occ.addLine(tr, tl)]
     return [x for x in occ.extrude([(2, occ.addPlaneSurface([occ.addCurveLoop(k)]))], 0, 0, 23.0) if x[0] == 3]
@@ -202,8 +191,8 @@ def closed_case(load, h, ep, mouth=0.0, name="closed", end=False, rad=NOSE):
     pin = {"box": [[5, -12, -17.8], [15, -3, B.Z_END - 0.03]], "body": 1}
     r = f"Abs(Sqrt((x-10)^2+(y+7.743)^2)-3.0)"
     sizes = [f"{0.45 * h}+0.4*Max(0,Max({r}-0.3,z+8.4))", f"{0.8 * h}+0.4*Max(0,Max(y+1.5,z+1.5))"]
-    return dict(name=f"ACF_{name}_{load}_{'ep' if ep else 'el'}_h{int(100 * h)}{'_end' if end else ''}", geometry={"py": "docs.axle_cap_flush.model:build", "args": {"name": name} | ({"mouth": mouth} if mouth else {}) | ({"r": rad} if rad != NOSE else {}), "cache_tag": "acf8"},
-                h=2.4 * h, fields=sizes, curvature=8, contacts=[fe.contact(ax, pin, 0.0, M.K)], high_order_optimize=0, algo3d=1,
+    return dict(name=f"ACF_{name}_{load}_{'ep' if ep else 'el'}_h{int(100 * h)}{'_end' if end else ''}", geometry={"py": "docs.axle_cap_flush.model:build", "args": {"name": name} | ({"mouth": mouth} if mouth else {}) | ({"r": rad} if rad != NOSE else {}), "cache_tag": "acf9"},
+                h=2.4 * h, converge=False, fields=sizes, curvature=8, contacts=[fe.contact(ax, pin, 0.0, M.K)], high_order_optimize=0, algo3d=1,
                 fix=[fe.fix({"box": [[5, -12, B.Z_MID - 0.05], [15, -3, B.Z_MID + 0.05]], "body": 1}, "xyz"),
                      fe.fix({"ball": [*ZHOLD, 0.9], "body": 0, "centroid": True}, "z"), {**fe.stabilize(B.HOLD, "x", body=0), "rect": [[*B.E, 0], [0.0, 0.0, 1.0]]}],
                 loads=limb_loads(LOADS[load]) + ([fe.force(ON_FLOOR, [0, 0, END_N[load]]), fe.force(BY_LIMB, [0, 0, -END_N[load]])] if end else []), material=[EP460 if ep else "7075-T6", "steel"], allowable=[460.0, 1300.0], first_inc=0.1)
@@ -227,7 +216,7 @@ def spots(X, tets, body, S, q=None):
     # the wall round the bore, apart from where the axle presses on it (its smallest principal stress tells)
     wall = foot & (y < -6.2) & (z < -9.5) & (abs(x - B.PX) < 5.5) & (r < 5)
     s3 = np.linalg.eigvalsh(T)[:, 0]
-    reg |= {"wall of the bore, free of the axle (pressed under 50 MPa)": wall & (s3 > -50), "wall 0.3 or more off the bore, tension leading": wall & (r > B.RB + 0.3) & (s1 > -s3),
+    reg |= {"side wall by the bore's edge, at the axle's height, 0.3 or more off the bore": wall & (abs(y - B.PY) < 1.0) & (z < -13) & (r > B.RB + 0.3), "wall of the bore, free of the axle (pressed under 50 MPa)": wall & (s3 > -50), "wall 0.3 or more off the bore, tension leading": wall & (r > B.RB + 0.3) & (s1 > -s3),
             "rim of the patch the axle presses, tension leading": wall & (s1 > -s3)}
     out = {}
     for k, m in reg.items():
