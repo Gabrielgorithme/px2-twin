@@ -1,0 +1,139 @@
+{
+ "label": "geometry",
+ "flat_to_x_mm": 11.0,
+ "depth_at_x18.6_mm": 0.1,
+ "crown_radius_mm": 288.9,
+ "mouth_round_mm": 1.4,
+ "clamp_crown": {
+  "solids": 1,
+  "grams": 12.06,
+  "half_openings_mm": {
+   "x 5": {
+    "across": [
+     2.55,
+     2.55
+    ],
+    "along_width": [
+     15.05,
+     15.05
+    ]
+   },
+   "x 11": {
+    "across": [
+     3.4,
+     3.4
+    ],
+    "along_width": [
+     15.05,
+     15.05
+    ]
+   },
+   "x 13": {
+    "across": [
+     2.557,
+     2.557
+    ],
+    "along_width": [
+     15.057,
+     15.057
+    ]
+   },
+   "x 15": {
+    "across": [
+     2.578,
+     2.578
+    ],
+    "along_width": [
+     15.078,
+     15.078
+    ]
+   },
+   "x 17": {
+    "across": [
+     2.612,
+     2.612
+    ],
+    "along_width": [
+     15.112,
+     15.112
+    ]
+   },
+   "x 18.5": {
+    "across": [
+     2.647,
+     2.647
+    ],
+    "along_width": [
+     15.147,
+     15.147
+    ]
+   }
+  }
+ },
+ "clamp_crown_lower": {
+  "solids": 1,
+  "grams": 12.06,
+  "half_openings_mm": {
+   "x 5": {
+    "across": [
+     2.55,
+     2.55
+    ],
+    "along_width": [
+     15.05,
+     15.05
+    ]
+   },
+   "x 11": {
+    "across": [
+     3.4,
+     3.4
+    ],
+    "along_width": [
+     15.05,
+     15.05
+    ]
+   },
+   "x 13": {
+    "across": [
+     2.557,
+     2.557
+    ],
+    "along_width": [
+     15.057,
+     15.057
+    ]
+   },
+   "x 15": {
+    "across": [
+     2.578,
+     2.578
+    ],
+    "along_width": [
+     15.078,
+     15.078
+    ]
+   },
+   "x 17": {
+    "across": [
+     2.612,
+     2.612
+    ],
+    "along_width": [
+     15.112,
+     15.112
+    ]
+   },
+   "x 18.5": {
+    "across": [
+     2.647,
+     2.647
+    ],
+    "along_width": [
+     15.147,
+     15.147
+    ]
+   }
+  }
+ }
+}
