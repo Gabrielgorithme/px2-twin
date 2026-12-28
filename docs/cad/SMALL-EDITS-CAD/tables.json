@@ -1,0 +1,356 @@
+{
+ "LimbCushion": {
+  "quality": "**LimbCushion: editable NO, agent standard NO.** 1 of 2 sketches not editable; 1 more sketch(es) short of the agent standard: Sketch1\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch1 | yes | 6 | 2 | 0 | 0 | 0 | 2 | yes | no |\n| Sketch_Stud | yes | 7 | 6 | 0 | 0 | 3 | 0 | no | no |\n\n0 features, None sketched ones under 0.5 mm3 (None = not measured); 8 sketch dimensions.",
+  "patch": "**LimbCushion: 4 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|",
+  "edit": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 1580.074,
+   "rows": [
+    {
+     "dimension": "Head_R@Sketch_Stud",
+     "old": 2.2,
+     "new": 2.3,
+     "unit": "mm",
+     "volume_change_mm3": 2.13,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  },
+  "s": 5
+ },
+ "LeftCam": {
+  "quality": "**LeftCam: editable yes, agent standard yes.** \n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_StringDot | yes | 1 | 3 | 0 | 0 | 0 | 0 | yes | yes |\n\n0 features, None sketched ones under 0.5 mm3 (None = not measured); 3 sketch dimensions.",
+  "patch": "**LeftCam: 21 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|",
+  "edit": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 6892.57,
+   "rows": [
+    {
+     "dimension": "Dot_D@Sketch_StringDot",
+     "old": 4.0,
+     "new": 4.4,
+     "unit": "mm",
+     "volume_change_mm3": -1.52,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  },
+  "s": 48
+ },
+ "EccentricBush": {
+  "quality": "**EccentricBush: editable yes, agent standard NO.** 1 more sketch(es) short of the agent standard: Sketch3\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch3 | yes | 5 | 2 | 0 | 0 | 0 | 0 | yes | no |\n\n0 features, None sketched ones under 0.5 mm3 (None = not measured); 2 sketch dimensions.",
+  "patch": "**EccentricBush: 3 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|",
+  "edit": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 107.996,
+   "rows": [
+    {
+     "dimension": "Slot_W@Sketch3",
+     "old": 1.2,
+     "new": 1.4,
+     "unit": "mm",
+     "volume_change_mm3": -0.34,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  },
+  "s": 6
+ },
+ "BoltHoldBracket": {
+  "quality": "**BoltHoldBracket: editable NO, agent standard NO.** 1 of 3 sketches not editable; 1 more sketch(es) short of the agent standard: Sketch_Base\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Base | yes | 12 | 10 | 0 | 0 | 0 | 5 | yes | no |\n| Sketch_EarHoles | yes | 2 | 6 | 2 | 0 | 0 | 6 | no | no |\n| Sketch_StopTap | yes | 1 | 3 | 0 | 0 | 0 | 0 | yes | yes |\n\n0 features, None sketched ones under 0.5 mm3 (None = not measured); 19 sketch dimensions.",
+  "patch": "**BoltHoldBracket: 8 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|",
+  "edit": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 1307.391,
+   "rows": [
+    {
+     "dimension": "Tongue_L@Sketch_Base",
+     "old": 6.0,
+     "new": 6.5,
+     "unit": "mm",
+     "volume_change_mm3": 7.5,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.5,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  },
+  "s": 7
+ },
+ "BoltHoldArm": {
+  "quality": "**BoltHoldArm: editable NO, agent standard NO.** 1 of 1 sketches not editable\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Profile | yes | 15 | 12 | 2 | 0 | 1 | 11 | no | no |\n\n0 features, None sketched ones under 0.5 mm3 (None = not measured); 12 sketch dimensions.",
+  "patch": "**BoltHoldArm: 2 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|",
+  "edit": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 624.682,
+   "rows": [
+    {
+     "dimension": "Tail_L@Sketch_Profile",
+     "old": 3.0,
+     "new": 3.2,
+     "unit": "mm",
+     "volume_change_mm3": 1.8,
+     "box_change_mm": [
+      -0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  },
+  "s": 7
+ },
+ "ArmSpacer": {
+  "quality": "**ArmSpacer: editable NO, agent standard NO.** 1 of 1 sketches not editable\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch8 | yes | 1 | 3 | 2 | 0 | 0 | 2 | no | no |\n\n0 features, None sketched ones under 0.5 mm3 (None = not measured); 3 sketch dimensions.",
+  "patch": "**ArmSpacer: 5 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|",
+  "edit": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 1114.907,
+   "rows": [
+    {
+     "dimension": "MagnetPocket_Depth@Cut-Extrude1",
+     "old": 2.2,
+     "new": 2.4,
+     "unit": "mm",
+     "volume_change_mm3": -6.04,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  },
+  "s": 12
+ },
+ "SliderBody_OutPlateV2": {
+  "quality": "**SliderBody_OutPlateV2: editable NO, agent standard NO.** 1 of 1 sketches not editable\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch7 | yes | 5 | 15 | 3 | 0 | 0 | 15 | no | no |\n\n0 features, None sketched ones under 0.5 mm3 (None = not measured); 15 sketch dimensions.",
+  "patch": "**SliderBody_OutPlateV2: 16 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|",
+  "edit": null,
+  "s": 13
+ },
+ "PlateMidarmV2": {
+  "quality": "**PlateMidarmV2: editable yes, agent standard NO.** 1 more sketch(es) short of the agent standard: Sketch10\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch10 | yes | 4 | 4 | 0 | 0 | 0 | 2 | yes | no |\n\n0 features, None sketched ones under 0.5 mm3 (None = not measured); 4 sketch dimensions.",
+  "patch": "**PlateMidarmV2: 15 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|\n\n1 body comparisons failed in SolidWorks: read the rows as a minimum.",
+  "edit": {
+   "ok": false,
+   "errors_before": [],
+   "volume_mm3": 7774.444,
+   "rows": [
+    {
+     "dimension": "CrankHole_Mouth_R@CrankHole_Mouth",
+     "old": 0.5,
+     "new": 0.4,
+     "unit": "mm",
+     "volume_change_mm3": 0.21,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [
+      "Sketch3",
+      "Sketch11"
+     ],
+     "came_back": true,
+     "ok": false
+    }
+   ]
+  },
+  "s": 21
+ },
+ "Sear": {
+  "quality": "ERR no own 2D sketch named ['Sketch Roller pad -Y']",
+  "patch": "**Sear: 19 features, 2 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|\n| Roller pad +Y | 6.46 | Cheek-Extrude | CheekSketch | its sketch repeats 4 of its 5 segments from this feature's sketch | look |\n| Roller pad -Y | 6.46 | Roller pad +Y | CheekSketch | its sketch repeats 5 of its 5 segments from this feature's sketch | look |",
+  "edit": {
+   "ok": false,
+   "errors_before": [],
+   "volume_mm3": 963.151,
+   "rows": [
+    {
+     "dimension": "CheekPad_T@Roller pad +Y",
+     "old": 0.3,
+     "new": 0.25,
+     "unit": "mm",
+     "volume_change_mm3": -1.08,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [
+      "Sketch3"
+     ],
+     "came_back": true,
+     "ok": false
+    }
+   ]
+  },
+  "s": 31
+ },
+ "PlateArm": {
+  "quality": "**PlateArm: editable yes, agent standard yes.** \n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_CrankRing | yes | 2 | 1 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_CrankBore | yes | 7 | 5 | 0 | 0 | 0 | 0 | yes | yes |\n\n0 features, None sketched ones under 0.5 mm3 (None = not measured); 6 sketch dimensions.",
+  "patch": "**PlateArm: 27 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|\n\n2 body comparisons failed in SolidWorks: read the rows as a minimum.",
+  "edit": {
+   "ok": false,
+   "errors_before": [],
+   "volume_mm3": 15459.146,
+   "rows": [
+    {
+     "dimension": "Ring_R@Sketch_CrankRing",
+     "old": 3.5,
+     "new": 3.4,
+     "unit": "mm",
+     "volume_change_mm3": -1.67,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [
+      "Sketch3",
+      "Sketch7"
+     ],
+     "came_back": true,
+     "ok": false
+    }
+   ]
+  },
+  "s": 40
+ },
+ "SliderBody_MidPlateV2": {
+  "quality": "**SliderBody_MidPlateV2: editable yes, agent standard yes.** \n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_LugPockets | yes | 24 | 15 | 0 | 1 | 1 | 0 | yes | yes |\n\n0 features, None sketched ones under 0.5 mm3 (None = not measured); 15 sketch dimensions.",
+  "patch": "**SliderBody_MidPlateV2: 28 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|",
+  "edit": {
+   "ok": false,
+   "errors_before": [],
+   "volume_mm3": 12631.145,
+   "rows": [
+    {
+     "dimension": "StripPocket_H@Sketch_LugPockets",
+     "old": 2.1,
+     "new": 2.2,
+     "unit": "mm",
+     "volume_change_mm3": -0.69,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "StripPocket_X@Sketch_LugPockets",
+     "old": 3.45,
+     "new": 3.5,
+     "unit": "mm",
+     "volume_change_mm3": -0.0,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": false,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": false
+    }
+   ]
+  },
+  "s": 52
+ }
+}

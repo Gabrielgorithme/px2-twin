@@ -98,3 +98,15 @@ Source: PLATE-CAD and GUIDE-LUG, 2026-12-26 (CAD read back; stresses simulated o
   the outline. Never smaller or square there: the bar bends most at that spot. The rear lug keeps its R1.0 at the front and its R0.6 reliefs at the rear.
 - Guide's top, where the flat rear strip runs into the 20 degree slope: **one long R20 round** (R2.0 before 12-27), 7 mm long. Contour it with the slope, same ball end mill,
   same set-up. No step or tight corner there: with R2.0 it was over the strength target in a dry fire (u 0.90).
+
+## Lever magnets: strip pocket in SliderBody_MidPlateV2 and its mirror, magnet pocket in ArmSpacer (hand bar)
+
+Source: LEVER-MAGNET, in the CAD since 2026-12-28 (SMALL-EDITS-CAD).
+
+- Strip's pocket in each inner plate: 2 mm cutter, same set-up and depth as the guide's pockets.
+- Hand bar: drill the screw holes first, mill the magnet's pocket last.
+- **The strip goes in before the inner plates close, with the bolt guide. Afterwards it can't.** A dab of epoxy stops the rattle.
+- Strip: plain steel 2 mm, 9 x 4.8. File its four long edges 1.2 (on the wide face) by 0.8 until it drops into the pockets by hand.
+- Fit the magnets after all filing. Let them snap together, mark the two faces that touch, and glue them so those faces look at each other.
+  Epoxy, no pressing (they chip).
+- Check with calipers: upper magnet at least 0.3 inside the plates' lower edge, lower one at least 0.15 below the bar's top.

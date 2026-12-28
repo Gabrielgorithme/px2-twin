@@ -23,7 +23,12 @@ def edit(root):
     left = docs_[0]
     activate(left)
     assert abs(dim(left, "D1@DowelHoleSketch")["value_mm"] - 1.0) < 1e-5
-    set_dim(left, "D1@DowelHoleSketch", value_mm=1.1)
+    for c in ("RightBlank", "Default"):                 # each configuration keeps its own value; TriggerRight is made from RightBlank
+        assert left.ShowConfiguration2(c), c
+        if abs(dim(left, "D1@DowelHoleSketch")["value_mm"] - 1.1) > 1e-6:
+            set_dim(left, "D1@DowelHoleSketch", value_mm=1.1)
+        assert not rebuild(left), (c, whats_wrong(left))
+        assert abs(pin_hole(left, 0.55) - math.pi * 1.1 * 1.2) < 0.01, c
     for n, d in zip(names, docs_):
         activate(d)
         assert not rebuild(d), (n, whats_wrong(d))

@@ -1,7 +1,7 @@
 """FRONT-SAFE, limb cushion (printed, 4 off): the screw hole goes, a printed stud on the back takes its place in the holder's own 3.1 hole. The holder doesn't change.
 Stud on the old hole's axis (part x -0.5, y 0): neck 3.0 x 3.1 long, head 4.4 narrowing to 2.6 over 3.5. Shape and volumes: stud.py, LimbCushion_new.step.
 
-NOT RUN YET. Where it may stop: the hole's circle carries D3 and D4 of Sketch1; if D3 (8.0) hangs on something else too, the sketch is refused and nothing is saved."""
+In the CAD since 2026-12-28. The stud's sketch was redrawn the same day by docs/cad/SMALL-EDITS-CAD/stud_redraw.py with its sizes on lines, not on points: same shape."""
 import math
 
 EDITS = ["Components/LimbCushion.SLDPRT"]
@@ -36,8 +36,8 @@ def edit(root):
         entities={"Axis": ("c-line", "A", "F"), "Base": ("line", "A", "B"), "Neck": ("line", "B", "C"), "Step": ("line", "C", "D"),
                   "Head": ("line", "D", "E"), "Tip": ("line", "E", "F"), "Core": ("line", "F", "A")},
         relations=[("same_z", "O", "A"), ("along_x", "Base"), ("along_z", "Neck"), ("along_x", "Step"), ("along_x", "Tip"), ("along_z", "Core")],
-        dims={"Stud_X": ("x", "O", "A", 0.5), "Neck_R": ("x", "A", "B", 1.5), "Neck_L": ("z", "B", "C", 3.1), "Head_R": ("x", "A", "D", 2.2),
-              "Head_L": ("z", "D", "E", 3.5), "Tip_R": ("x", "F", "E", 1.3)})
+        dims={"Stud_X": ("x", "O", "A", 0.5), "Neck_R": ("dist", "Neck", "Core", 1.5), "Neck_L": ("len", "Neck", 3.1), "Head_R": ("dist", "D", "Core", 2.2),
+              "Head_L": ("dist", "Step", "Tip", 3.5), "Tip_R": ("len", "Tip", 1.3)})
     print(r)
     r = revolve_named(d, "Sketch_Stud", "Boss_Stud")
     assert not r["errors"], r
