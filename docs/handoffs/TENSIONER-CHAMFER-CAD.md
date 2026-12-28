@@ -8,6 +8,7 @@ Status: ready.
 - **Check first: the solved shape is not the first design's STEP.** SolidWorks' chamfer comes out wider than that STEP on the four short climbs at the arms' root (up to 0.78 mm apart; 0.005 mm everywhere else), and none of its chamfer settings matches it. So SolidWorks' own shape was solved, same joint and method, before his file was touched. It passes with the same margins: **359 MPa, u 0.78 at 5050 N; 380 MPa, u 0.83 at 5350 N** (limit 391).
 - Weak point, as before: the whole joint is solved on a light mesh (39 000 nodes), which reads 6-7 % high on the old part.
 - Pictures: `docs/cad/TENSIONER-CHAMFER/cad_old_new.png`, `cad_whole_bow.png` (the bow is the 27 December export with this part swapped in). Change log beside them.
+- Rework 1: the change record is now listed in `data/cad_snapshots/classification.json` (its absence failed `test_drift.py`); no CAD, number or test changed.
 - **For CAD-RESYNC-BOW: `Tensioner` changed.** The twin still shows the old one.
 
 ## Numbers
