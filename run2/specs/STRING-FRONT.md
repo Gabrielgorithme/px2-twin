@@ -21,3 +21,5 @@ One table of touches per bolt, a clear yes or no for the guide, the disagreement
 
 ## Size and budget
 - Size: 3 agent-hours. Test budget: 10 min. Memory class: medium. needs_sw: none. Audit tier hint: full
+
+Also from that audit: `docs/handoffs/GUIDE-LUG.md` ("string stops 3.6 mm short of the round"), `docs/cad/GUIDE-LUG/room.py` and `docs/handoffs/BOLT-GUIDE-REAL.md` ("never reaches the cradle") rest on the same old number. Add one dated line under each of the two handoffs' statements that points to your result; don't rewrite them.
