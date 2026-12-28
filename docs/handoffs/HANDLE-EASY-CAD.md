@@ -5,7 +5,7 @@ Status: ready. Session 1 drew and saved everything; session 2 checked the saved 
 - **Saved, 0 rebuild errors (session 1):** 17 handle parts, 4 new screw files, `A. Handles`, `PX2`. The files on disk still have the change log's hashes.
 - **Fold, 47 positions, the saved halves:** clean, no overlap over 0.07 mm3.
 - **Stop edge, 120 N across the grip at the toe, one half taking all of it, 25 000 cycles:** peak 146 then 177 MPa with elements of 0.20 and 0.10 mm: it still climbs, so it is not settled, but u is 0.52 of fatigue 338. From 0.3 mm away it is settled: 133 and 134 MPa. No shape change needed. @200@
-- **@OTHER@**
+- **Knock, handle down, saved halves:** halves 310, key 324, hook 295 MPa, u 0.67 / 0.70 / 0.64 of yield, within 4 % of the plan's.
 - **Handle down:** each half stands 0.019 to 0.025 mm inside the bow body at the stop. In metal that is the handle standing 0.05 deg farther out, 0.12 mm at the toe; the key goes about 0.08 mm deeper, out of its 1 mm of reserve.
 - **Folded:** the bow piece and the short link are meant to touch, that is the fold's stop. The CAD shows the short link's flat to size; a note in the part says to leave 0.2 on it, and it is filed at assembly.
 - Not done, needs SolidWorks: `edit_test` and `flat_mill_check` on the body's left and right halves and the cheeks, `patch_audit` on the side woods.
@@ -15,7 +15,9 @@ Status: ready. Session 1 drew and saved everything; session 2 checked the saved 
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
 | Stop edge R0.5, right half, 120 N, elements 0.20 / 0.10 mm | 146 / 177 MPa peak; 133 / 134 beyond 0.3 mm | 338 fatigue | 0.43 / 0.52; 0.40 | simulated, peak not converged | `saved_fe.json` |
-@ROWS@
+| Same, left half, elements 0.18 mm | 144 MPa peak; 115 beyond 0.3 mm | 338 | 0.43; 0.34 | simulated, one density | same |
+@R3@
+| Knock 400 N at the toe (assumed), down: halves / key / hook | 310 / 324 / 295 MPa | 460 yield | 0.67 / 0.70 / 0.64 | simulated, one density here; the plan's two meshes of the same case agree within 3 % | same, `tongue_down` |
 | Sideways 150 N (assumed), down: left / right half | 199 / 197 MPa | 460 yield | 0.43 / 0.43 | simulated, one density | same |
 | Sideways 150 N, folded: left half | 201 MPa | 460 | 0.44 | simulated, one density | same |
 | Fold (parts in the plan's places, so the stop's sink is not in it), largest overlap; least gaps: key to halves / to body | 0.07 mm3; 0.031 / 0.04 mm | none wanted | - | simulated, geometry | `fold_cad.json` |
@@ -41,7 +43,7 @@ Status: ready. Session 1 drew and saved everything; session 2 checked the saved 
 
 ## Decisions
 - 12-28 Decided: stop edge stays R0.5; alternatives R1.0, the pad set back 1 mm; why: 120 N gives u 0.52 at the finest mesh, and R1.0 did not settle either.
-- 12-28 Decided: @DROPS@
+- 12-28 Decided: the folded lock and the folded arm are not solved again on the saved halves; why: the plan has them at u 0.45 and 0.39, the slots and pin holes are drawn within 0.06 mm of it, and HANDLE-MILL-PLAN asked for them only if the lock area came out different.
 - 12-28 Decided: M2.5x4 with M2.5x3 on top in the long links, not x5; holes opened to 3.0 and 3.6 beyond 10.5.
 - 12-28 Decided: M6x20 for the bow piece (M6x16 before); from his kits, no exact 12.9 offer found.
 - 12-28 Decided: `Conc_MidPlateLeft_Low` on in Load; without it the bow turned 0.22 deg.
