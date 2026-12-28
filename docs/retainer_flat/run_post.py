@@ -138,7 +138,7 @@ def one(spec, where="winder"):
                 opt[k] = v == "1" if k in ("wide", "few", "plastic") else float(v)
             else:
                 geo[k] = v == "1" if k in ("flat", "swap") else float(v)
-    pins = [(geo.get("px", 7.0), geo.get("py", -5.7)), (-geo.get("px", 7.0), geo.get("py", -5.7))]
+    pins = post.places(geo.get("px", 7.0), geo.get("py", -5.7), geo.get("px2"))
     c = post.case(kind, F, sc, clamp, root=root, **opt, **geo)
     if where == "local":
         wait_for_memory(2.6)                                              # 2.0 to 2.2 GB measured at 50 000 to 54 000 nodes
