@@ -214,7 +214,7 @@ def run(arg, where="winder"):
     print(arg, d.name, len(msh.nodes), "nodes", flush=True)
     if not inp.with_suffix(".frd").exists():
         inp.write_text(text, encoding="ascii", newline="\n")
-        q = ccx.run_ccx(inp, where, 5400, hint=dict(n_nodes=len(msh.nodes), nonlinear=True, expect_s=round(len(msh.nodes) / 150), peak_gb=round(4e-5 * len(msh.nodes), 1)))
+        q = ccx.run_ccx(inp, where, 5400, hint=dict(n_nodes=len(msh.nodes), nonlinear=True, expect_s=round(1.6 * len(steps) * (len(msh.nodes) / 1000) ** 1.5), peak_gb=round(4e-5 * len(msh.nodes), 1)))
         print(arg, q, flush=True)
     row = dict(key=d.name, label="simulated", nodes=len(msh.nodes), **read(d, inp, msh, s, steps, kind, sides))
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
