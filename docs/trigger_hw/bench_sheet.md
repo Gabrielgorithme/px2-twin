@@ -189,6 +189,7 @@ Machining note (SEAR-CAD): the lug foot R1.5 (Ø3 end mill) and the six R1.0 lug
 centre/cheek layer steps a bull-nose cutter ≥ R0.25.
 
 ## 6. Handling (from SEAR-CAD Part D item 7, Gabriel 12-18, and NUT-CATCH-REAL)
+- **After the click keep your hand on the lever until it stops pushing (about 6 cm at the grip, hand calculation), then swing it home gently.** Letting go right after the click can bend the body (simulated, not tried; `docs/handoffs/LEVER-LAND.md`).
 - **Letting the string down:** only on the cocking lever: no bolt, hold the lever, Fire, pull the trigger, ease the lever forward. Never by knocking the nut or pushing it dry.
 - **Cocked with a bolt on, and you don't want to shoot** (coordinator 12-24, the safest order we know; **not tried yet**): shoot it into the backstop anyway. Don't take the
   bolt off by hand, and don't pull the lever: the carriage would hit the bolt (it meets it from about 10.4° of lever, `docs/bolt/carriage/HANG.md`).
