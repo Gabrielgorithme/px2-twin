@@ -243,6 +243,17 @@ at least 97 % of its peak within its own h of the new peak; a fillet-root peak w
   its own peak (free commit >= 1.2 x peak + 4 GB, available RAM >= 0.5 x peak + 1 GB), not an "8 GB free" window.
   Scripts must reach the cache through `settings()["cache"]`, never a hard-coded path.
 
+
+## Which PC solves (SOLVE-HOST, 12-28)
+`where="winder"` means "the solve PC". Which one that is stands in `C:/PX2work/run2_state/solve_host.json` (not in git):
+`{"host": "<alias in the ssh config>", "ssh_config": "<path>", "threads": 8, "ram_gb": 32}`, all four required.
+- Order per value: environment (`PX2_FE_SSH_HOST`, `PX2_FE_SSH_CONFIG`, `PX2_FE_THREADS_WINDER`, `PX2_WINDER_RAM_GB`), then the
+  file, then Winder (6 threads, 16 GB). No file = Winder. A file that is there but unusable stops every call with one line.
+- Read once per process: a change counts from the runner's next start.
+- `r["pc"]` (and the runner's log line, `pc=NAME`) is the computer that solved; results from before have no `pc`. The PC is
+  not in the cache key, so a stored result is found whichever PC solved it. To force a solve, set `PX2_FE_CACHE` to an
+  empty folder: the runner's queue is in the cache folder too, so such a solve goes straight over ssh, past the runner.
+
 ## Winder safety (incident 12-05)
 An unescaped `"\f"` in a hand-typed Python string (`"...C:\PX2work\fe_jobs\dbg1"`) became a form feed, which cmd
 reads as a space: `rmdir /s /q C:\PX2work<FF>e_jobs\dbg1` deleted **all of C:\PX2work on Winder** (the coordinator
