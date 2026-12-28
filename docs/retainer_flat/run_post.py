@@ -17,9 +17,12 @@ OUT = Path(__file__).with_name("post_results.json")
 _run = ccx.run_ccx
 
 
+SWAP = False                                                            # pins loose in the riser: quicker, 186 s at 40 570 nodes, 356 s at 54 856
+
+
 def run_ccx(inp, where="winder", timeout_s=3600.0, hint=None):      # measured 12-28: 826 s at 50 000 nodes, 1820 s at 68 000
     n = (hint or {}).get("n_nodes") or 1e5
-    return _run(inp, where, timeout_s, {**(hint or {}), "expect_s": 1000.0 * (n / 5e4) ** 2, "peak_gb": 3.5 * n / 1e5})
+    return _run(inp, where, timeout_s, {**(hint or {}), "expect_s": (285.0 if SWAP else 1000.0) * (n / 5e4) ** 2, "peak_gb": 3.5 * n / 1e5})
 
 
 ccx.run_ccx = run_ccx
@@ -142,6 +145,8 @@ def one(spec, where="winder"):
     c = post.case(kind, F, sc, clamp, root=root, **opt, **geo)
     if where == "local":
         wait_for_memory(2.6)                                              # 2.0 to 2.2 GB measured at 50 000 to 54 000 nodes
+    global SWAP
+    SWAP = bool(geo.get("swap"))
     r = fe.solve(c, where=where, quiet=True, timeout_s=3600)
     row = dict(key=r.key, pins=pin_loads(r.fields(), kind, geo.get("pr", 1.5)), zones=read(r, kind, pins, geo.get("pr", 1.5)), nodes=int(r.fields()["nodes"].shape[0]), equilibrium=r.reaction_audit.get("equilibrium_ok"), warnings=r.warnings[:3])
     if opt.get("ring"):
