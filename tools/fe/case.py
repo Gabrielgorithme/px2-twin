@@ -198,11 +198,14 @@ DEFAULTS = dict(
 )
 
 
-def fix_field(on, global_key: str, label: str | None = None) -> dict:
+def fix_field(on, global_key: str, label: str | None = None, body: int | None = None) -> dict:
     """Submodel boundary: the faces (cut faces of a submodel) take, node by node, the displacement of a finished global
     solve (its cache key) interpolated with the C3D10 shape functions of the global tet that holds each node. The
-    global's fields.npz must be in the cache; the key names it, so the submodel's own cache key follows the global."""
+    global's fields.npz must be in the cache; the key names it, so the submodel's own cache key follows the global.
+    body: read only this body of the global (needed where the cut crosses a contact: the two sides move differently)."""
     d = {"on": on, "dofs": "xyz", "value": 0.0, "field_key": str(global_key)}
+    if body is not None:
+        d["field_body"] = int(body)
     if label is not None:
         d["label"] = str(label)
     return d

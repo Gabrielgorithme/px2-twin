@@ -6223,5 +6223,151 @@
     ]
    }
   }
+ },
+ "new:1540:7:5000:1.0:db=3,px=7.5,py=2.0,pr=2.5,cham=0.3,dep=4.6,fr=0.5,slack=0.0135,h=1.4,ring=0.4,few=1,spots=0.4,pround=0.3,pe=6.6,end=0.2": {
+  "key": "9ed5a07dcfef4d7d",
+  "nodes": 66048,
+  "hole": {
+   "mouth edge": {
+    "MPa": 213.3,
+    "at": [
+     10.01,
+     2.18,
+     2.8
+    ],
+    "deg": 4,
+    "edge_mm": 0.349,
+    "to_edges_mm": [
+     0.01,
+     3.5
+    ]
+   },
+   "pin end": {
+    "MPa": 170.9,
+    "at": [
+     7.01,
+     4.57,
+     6.25
+    ],
+    "deg": 101,
+    "edge_mm": 0.239,
+    "to_edges_mm": [
+     3.45,
+     0.13
+    ]
+   },
+   "wall round the pin's end": {
+    "MPa": 176.2,
+    "at": [
+     6.96,
+     4.56,
+     6.2
+    ],
+    "deg": 102,
+    "edge_mm": 0.267,
+    "to_edges_mm": [
+     3.4,
+     0.15
+    ]
+   },
+   "floor corner": {
+    "MPa": 159.5,
+    "at": [
+     8.01,
+     4.12,
+     7.07
+    ],
+    "deg": 77,
+    "edge_mm": 0.476,
+    "to_edges_mm": [
+     4.28,
+     0.83
+    ]
+   },
+   "floor corner, largest tension": {
+    "MPa": 199.0,
+    "at": [
+     8.01,
+     4.12,
+     7.07
+    ],
+    "deg": 77,
+    "edge_mm": 0.476,
+    "to_edges_mm": [
+     4.28,
+     0.83
+    ]
+   },
+   "over 0.15 mm from both edges": {
+    "MPa": 203.2,
+    "at": [
+     10.01,
+     2.13,
+     3.11
+    ],
+    "deg": 3,
+    "edge_mm": 0.458,
+    "to_edges_mm": [
+     0.31,
+     3.19
+    ]
+   },
+   "over 0.3 mm from both edges": {
+    "MPa": 203.2,
+    "at": [
+     10.01,
+     2.13,
+     3.11
+    ],
+    "deg": 3,
+    "edge_mm": 0.458,
+    "to_edges_mm": [
+     0.31,
+     3.19
+    ]
+   },
+   "over 0.5 mm from both edges": {
+    "MPa": 189.5,
+    "at": [
+     9.99,
+     2.31,
+     3.35
+    ],
+    "deg": 7,
+    "edge_mm": 0.512,
+    "to_edges_mm": [
+     0.55,
+     2.95
+    ]
+   },
+   "mouth edge, largest tension": {
+    "MPa": 219.3,
+    "at": [
+     10.01,
+     2.13,
+     2.93
+    ],
+    "deg": 3,
+    "edge_mm": 0.428,
+    "to_edges_mm": [
+     0.13,
+     3.37
+    ]
+   },
+   "largest tension": {
+    "MPa": 219.3,
+    "at": [
+     10.01,
+     2.13,
+     2.93
+    ],
+    "deg": 3,
+    "edge_mm": 0.428,
+    "to_edges_mm": [
+     0.13,
+     3.37
+    ]
+   }
+  }
  }
 }
