@@ -3715,6 +3715,7 @@
    "needs_sw": "read",
    "priority": 10,
    "deps": [
+    "HANDLE-LOOK-CAD",
     "POSTS-SCREWS-CAD",
     "BOW-EDITS-CAD",
     "OTHER-EDGES-CAD",
@@ -3722,6 +3723,7 @@
     "CAD-RESYNC-HANDLE"
    ],
    "dep_reason": {
+    "HANDLE-LOOK-CAD": "the handle's soft edges come in with the same read",
     "POSTS-SCREWS-CAD": "the posts and screws it reads in",
     "OTHER-EDGES-CAD": "changes parts the twin shows",
     "BOW-EDITS-CAD": "the parts it reads in",
@@ -4174,6 +4176,54 @@
    "mem_class": "light",
    "test_budget_min": 5,
    "audit": "light"
+  },
+  {
+   "id": "HANDLE-LOOK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 40,
+   "deps": [
+    "HANDLE-EASY-CAD"
+   ],
+   "dep_reason": {
+    "HANDLE-EASY-CAD": "the saved handle parts it reshapes"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Soft edges for the folding handle's block on the bow",
+   "spec": "run2/specs/HANDLE-LOOK.md",
+   "acceptance": [
+    "No visible square edge left on the bow piece, u 0.85 or less, three set-ups, fold free, one picture old against new."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "HANDLE-LOOK-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 24,
+   "deps": [
+    "HANDLE-LOOK",
+    "POSTS-SCREWS-CAD"
+   ],
+   "dep_reason": {
+    "HANDLE-LOOK": "the shapes that passed",
+    "POSTS-SCREWS-CAD": "saves A. Handles and PX2 first"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "SW The handle's soft edges go into the CAD",
+   "spec": "run2/specs/HANDLE-LOOK-CAD.md",
+   "acceptance": [
+    "Saved with 0 errors, 0.02 mm or less from the studied shapes, picture old against new."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
   }
  ]
 }
