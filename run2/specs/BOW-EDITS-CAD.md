@@ -48,8 +48,15 @@ The clamp's pocket is drawn from LIMB-PRESS (final shape and any liner), not fro
 - The stop bolt is held by shape only once the hub is R5.7. `pivot_arms_edit.py` has never run and finds the hub dimension by trial. After the edit run `stop_cover.py` and a full lever swing on the edited arms: the 0.85 mm cover is a sum, not a read-back.
 - Round the middle plate's pivot hole edge as the arm's (0.3, same tool, same set-up) if BODY-PINS' record allows it: that edge is over yield too when the lever snaps back (u 2.13 at 2708 N, elastic).
 
-## From TRIGGER-TOUCH (12-28)
-draw the edge that keeps the cocking lever off the trigger at the rear stop, sizes in its handoff; read the gap back at the stop and over the last 5 mm.
+## From TRIGGER-TOUCH (12-28, safety) and its independent audit (passed, 12-28 15:05; scripts `C:/PX2work/scratch/trig_audit/`)
+Draw the sizes of its handoff's table in the arms and both trigger halves; then `python -m tools.trigger_room --npz <tess.npz>` prints `ok`, and read the gap back at the stop and over the last 5 mm. The audit adds:
+- Arc centres, part mm: R19.9 at (-31.864, 23.061), R5.5 at (-5.419, 28.503). Their tangency, which may place the R5.5 today, goes.
+- TriggerLeft D14 goes from 1.8 to -0.35, through zero: move the point across first, then set it. D13 45.547, or driven if over-defined.
+- The R1.0 front edge round and the 0.5 back chamfer follow the new line and tip on both halves (the STEPs are sharp there).
+- Move the lower M3x4 from part x -3.767 to -4.017 in both halves: no added machining, the wall to the front edge goes from 0.67 to 0.91 (1.00 at the back). The handoff's 0.62 was measured the wrong way.
+- R1.0 round in the arms: 2 mm ball, or a cutter of 3 mm or less with R1 corner; it runs out with the cutter.
+- `new_PlateMidarmV2_M.step` lacks the rear screw hole and recess: read both back in the CAD on both arms, recess wall 1.5.
+- **Bench sheet, before the first cocking with a string:** rear pads in place; pull the lever hard to the stop; the trigger is still loose, with room to see. With the auditor's harder tolerances 0.16 mm is left at 120 N and 0.02 at 150 N (simulated, bands assumed), and with the rear pads missing too the lever could still fire it. Never cock parts cut to the old shapes.
 
 ## From MAGNET-DISC (Gabriel 12-28: no machined steel at the lever magnet)
 Draw its magnet and pockets in the middle plates, delete `MagnetStrip` from A. Slider and move its file to `_archive`, correct `Sketch_LugPockets` itself.
