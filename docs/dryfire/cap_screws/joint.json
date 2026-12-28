@@ -1381,5 +1381,212 @@
     ]
    }
   }
+ },
+ "today:0.1:2225:1815:h2.3": {
+  "key": "CS_c848490e47757f29",
+  "label": "simulated",
+  "nodes": 24519,
+  "mesh_factor": 2.3,
+  "friction": 0.1,
+  "preload_asked_N": 2225.0,
+  "axle_N": 1815.0,
+  "clamp": "today",
+  "shape": {
+   "rs": 1.25,
+   "rh": 2.75,
+   "rim": 0.4,
+   "k": 1.65,
+   "rn": 1.5,
+   "seat": 0.05,
+   "L": 8.0,
+   "dz": 0.0,
+   "cone": true,
+   "hole": 1.55,
+   "x": 6.507,
+   "plain": false,
+   "thick": 6.0
+  },
+  "tightened": {
+   "inner": {
+    "y": -8.07,
+    "pull_N": 2140,
+    "side_N": 10,
+    "bend_Nmm": 28,
+    "pull_MPa": 425,
+    "bend_MPa": 18,
+    "vm_pull_MPa": 450,
+    "vm_MPa": 467,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.5,
+     "12.9": 0.42
+    }
+   },
+   "outer": {
+    "y": -10.68,
+    "pull_N": 2160,
+    "side_N": 4,
+    "bend_Nmm": 21,
+    "pull_MPa": 429,
+    "bend_MPa": 13,
+    "vm_pull_MPa": 453,
+    "vm_MPa": 465,
+    "cover": 0.93,
+    "u": {
+     "10.9": 0.49,
+     "12.9": 0.42
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 160,
+    "at": [
+     3.9,
+     -5.4,
+     -13.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 238,
+    "at": [
+     2.5,
+     -11.8,
+     -11.8
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 435,
+    "at": [
+     4.4,
+     -7.2,
+     -12.1
+    ]
+   },
+   "cap_slides_um": [
+    -0.0,
+    -0.0
+   ],
+   "cap_leans_mrad": [
+    -0.0,
+    0.0
+   ],
+   "contact_N": {
+    "axle on clamp": [
+     42,
+     53,
+     0
+    ],
+    "axle on cap": [
+     -24,
+     -33,
+     0
+    ],
+    "cap face": [
+     24,
+     -4216,
+     12
+    ],
+    "inner head": [
+     -1,
+     -2130,
+     6
+    ],
+    "outer head": [
+     2,
+     -2118,
+     6
+    ]
+   }
+  },
+  "load": {
+   "inner": {
+    "y": -8.07,
+    "pull_N": 2252,
+    "side_N": 104,
+    "bend_Nmm": 255,
+    "pull_MPa": 448,
+    "bend_MPa": 160,
+    "vm_pull_MPa": 482,
+    "vm_MPa": 634,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.67,
+     "12.9": 0.58
+    }
+   },
+   "outer": {
+    "y": -10.68,
+    "pull_N": 2248,
+    "side_N": 75,
+    "bend_Nmm": 130,
+    "pull_MPa": 447,
+    "bend_MPa": 82,
+    "vm_pull_MPa": 477,
+    "vm_MPa": 555,
+    "cover": 0.93,
+    "u": {
+     "10.9": 0.59,
+     "12.9": 0.5
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 194,
+    "at": [
+     3.9,
+     -5.4,
+     -13.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 699,
+    "at": [
+     8.7,
+     -10.5,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 851,
+    "at": [
+     17.9,
+     -7.5,
+     -17.0
+    ]
+   },
+   "cap_slides_um": [
+    -5.8,
+    -2.0
+   ],
+   "cap_leans_mrad": [
+    0.4,
+    0.06
+   ],
+   "contact_N": {
+    "axle on clamp": [
+     1023,
+     1693,
+     128
+    ],
+    "axle on cap": [
+     -427,
+     -1007,
+     5
+    ],
+    "cap face": [
+     290,
+     -3437,
+     3
+    ],
+    "inner head": [
+     -87,
+     -2243,
+     50
+    ],
+    "outer head": [
+     -49,
+     -2202,
+     -43
+    ]
+   }
+  }
  }
 }

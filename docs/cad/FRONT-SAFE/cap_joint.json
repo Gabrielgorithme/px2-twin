@@ -161,6 +161,27 @@
    },
    "thread_mm": 3.5,
    "u_thread": 0.63
+  },
+  {
+   "case": "today:0.1:2225:1815:h2.3",
+   "shape": "today",
+   "clamp": "today",
+   "axle_N": 1815.0,
+   "friction": 0.1,
+   "nodes": 24519,
+   "tightened_N": 2140,
+   "pull_N": 2252,
+   "bend_MPa": 160,
+   "without_bending_MPa": 482,
+   "with_bending_MPa": 634,
+   "u": {
+    "8.8": 0.99,
+    "10.9": 0.67,
+    "12.9": 0.58
+   },
+   "thread_mm": 2.05,
+   "u_thread": 0.66,
+   "u_fatigue_25000": 0.29
   }
  ]
 }
