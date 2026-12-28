@@ -1,0 +1,57 @@
+{
+ "task": "TENSIONER-CHAMFER-CAD",
+ "date": "2026-12-28",
+ "label": "simulated (read from the CAD, SolidWorks 2025, opened again after the save)",
+ "approval": "Gabriel 12-28: \"add the chamfers back in\"",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2026-12-28_TENSIONER-CHAMFER-CAD_run2.zip"
+ },
+ "changed_files": {
+  "Components/Tensioner.SLDPRT": {
+   "before": "d088c57d3f5932a2bf237d394385b5b65d7bfea4463a27d8515aa648ea1fc2f4",
+   "after": "d2e1e1913e133219f00965adf2e8913db36acbe8358eeac2236bfd117eec7469"
+  }
+ },
+ "files_same_sha256": 262,
+ "tensioner": {
+  "volume_mm3": 28507.853,
+  "mass_g": 80.1071,
+  "com_mm": [
+   41.1452,
+   -7.361,
+   0.0
+  ],
+  "box_mm": [
+   -3.2,
+   -14.0,
+   -52.45,
+   71.5,
+   0.0,
+   52.45
+  ],
+  "material": "7075-T6 (SN)"
+ },
+ "after_save": {
+  "errors": {
+   "Tensioner": [],
+   "A. Handles": [],
+   "PX2 Load": [],
+   "PX2 Preload": []
+  },
+  "places": {
+   "Load": {
+    "parts": 288,
+    "largest_move_mm": 0.0,
+    "over_0001": {},
+    "needles_largest_radius_change_mm": 0.0
+   },
+   "Preload": {
+    "parts": 288,
+    "largest_move_mm": 0.0,
+    "over_0001": {},
+    "needles_largest_radius_change_mm": 0.0
+   }
+  }
+ },
+ "solved_step": "docs/cad/TENSIONER-CHAMFER/Tensioner_cad.step"
+}

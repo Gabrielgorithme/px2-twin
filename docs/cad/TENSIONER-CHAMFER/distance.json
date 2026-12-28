@@ -44,5 +44,51 @@
     ]
    ]
   }
+ },
+ "saved_vs_solved": {
+  "files": {
+   "Tensioner_cad.step": "c7d3c70fe8acf9f9fba95c6683010104375af3bdcdea42481e50d23de676c233",
+   "Tensioner_saved.step": "89f55f503bf9cb70c52dcb5de780f2607d5c59c0b0b9b3b2f6758d75ec6e10bc"
+  },
+  "volumes_mm3": [
+   28507.25,
+   28507.25
+  ],
+  "first to second": {
+   "climbs": [
+    0.0,
+    [
+     34.73,
+     -4.0,
+     -23.16
+    ]
+   ],
+   "elsewhere": [
+    0.0032,
+    [
+     39.98,
+     -12.79,
+     45.22
+    ]
+   ]
+  },
+  "second to first": {
+   "climbs": [
+    0.0,
+    [
+     39.02,
+     -4.0,
+     -23.41
+    ]
+   ],
+   "elsewhere": [
+    0.0031,
+    [
+     37.01,
+     -6.75,
+     42.89
+    ]
+   ]
+  }
  }
 }
