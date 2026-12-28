@@ -4,7 +4,8 @@ os.makedirs(STEP, exist_ok=True)
 for n, c in state["step_parts"]:
     d = begin(n)
     if c:
-        assert d.ShowConfiguration2(c)
+        d.ShowConfiguration2(c)
+        assert cast(cast(d.ConfigurationManager, "IConfigurationManager").ActiveConfiguration, "IConfiguration").Name == c
     f = STEP + "/" + n + ("_" + c if c else "") + ".step"
     print(n, c, mass(d)["volume_mm3"], d.Extension.SaveAs3(f.replace("/", "\\"), 0, 1 | 2, None, None, 0, 0))
     swApp.CloseDoc(d.GetTitle())
