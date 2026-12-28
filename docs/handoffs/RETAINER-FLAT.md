@@ -1,15 +1,16 @@
 # RETAINER-FLAT: yes to a flat foot, two 5 mm pins and a thicker back; one pin no
 
-## Result (session 4, 2026-12-28)
-Status: continue. **Everything stands but one spot: the hole's wall at the end of the loaded pin. Don't draw the pin holes yet.**
-- **Unchanged yes:** flat underside, 6 mm riser hole, two 5 mm steel pins per side in blind holes, back 3 mm thicker, flat edge, snug hole on the limb-tip side. 6 M3, nuts and washers go; 18 holes become 12. One pin: no.
-- **The question asked is answered: an R0.5 floor corner settles** at 173 / 193 / 200 MPa, u 0.73 (sharp: 188 / 227, rising); tension 210 / 221 / 223 MPa (sharp: 228 / 321). 1540 N, the dry fire with the hardest cushion; simulated, three densities. Ordinary shot 1015 N: tension 157 MPa at most, u 0.59 on 264 (one density).
-- **The finer mesh showed a new spot:** the pin's end edge presses into the wall, 204 / 215 / 241 MPa, u 0.87 and rising. Rounding the pin's end R0.3 alone: 193 / 243, u 0.88, rising.
-- **Shape change: holes 4.6 deep, pins 13.6 long, ends rounded R0.3 to R0.5.** Worst pin (R0.3, straight side 0.2 short), 1540 N: pin's end 198 MPa, u 0.72; mouth 213, u 0.77; floor 166; tension 218 (simulated, **one density**). 0.79 mm of metal left at the flank.
-- **Why it isn't closed:** under a hard edge the elastic peak climbs with every finer mesh; a hand estimate puts it past yield in a strip of hundredths of a mm. Only a solve with yielding says if metal flows in a shot. It was queued on Winder and had not started.
-- Today's part is over yield at the foot in an ordinary shot: 415 MPa of 276 (simulated, two densities). Nothing is in the CAD. Picture: `docs/retainer_flat/old_new.png`.
+## Result (session 5, 2026-12-28)
+Status: needs_human. **The shape is final and every bulk check passes; one hair-thin mark at the pin's end needs Gabriel's yes.**
+- **Yes:** flat underside, 6 mm riser hole, two 5 mm steel pins per side in blind holes 4.6 deep, back 3 mm thicker, flat edge, snug hole on the limb-tip side. 6 M3, nuts and washers go; 18 holes become 12. One pin: no.
+- **The post, worst dry fire (1540 N, hardest cushion):** mouth of the hole 213 MPa, u 0.77; floor corner 166, u 0.60; tension 219, u 0.83 on 264 (simulated). Foot 205, u 0.74. Today's foot is over yield in an ordinary shot: 415 of 276.
+- **The pin's end does press a mark.** The last session's yielding solve (d94debd3) says "no yielding", but its mesh (0.14 mm) and its soft contact can't show it: don't quote it. A cut-out at 0.09 and 0.05 mm elements shows a strip under 0.1 mm deep with 0.09 to 0.11 % permanent strain at 1540 N, about 0.05 % at 1308 N, none to 0.02 % at 1015 N (simulated, yield curve assumed).
+- **It stops:** unloading and loading again adds under 0.001 %, at both pushes, and also with the push 1.5 times too high. 0.2 mm from the edge: 179 / 177 MPa, u 0.65, two meshes.
+- **No shape he can make removes it:** by hand calculation the elastic peak is over yield for any end radius from 0.3 to 1.0 mm. The "5 mm flange" of the last session would lower the pressure by about a quarter (estimate, not solved), not enough.
+- **Why it goes to him:** his limit is "one dry fire, no yield"; his yes to local bed-in (12-20) was for one slot edge "and only there".
+- Nothing is in the CAD. Check first: `edge.py` (`steps`: how the cut-out's push is matched).
 
-## What to draw (for BOW-EDITS-CAD; pin holes and pins wait for the last solves)
+## What to draw (for BOW-EDITS-CAD; pin holes and pins wait for his answer)
 Post axis = origin, s along the limb, n towards the limb. Symmetric in s: one top and one bottom outline still serve both sides; only the two pin holes' sizes swap. +s is towards the limb's tip. mm.
 
 | Part | Today | New |
@@ -55,9 +56,16 @@ Push per limb: 1015 N shot, 1250 N dry fire (medium cushion, 50 MPa); 1308 and 1
 | Loaded pin hole in the flange, on its chamfer edge, worst dry fire | - | 212 / 223 MPa (0.29 / 0.17 mm elements at the peak) | 0.81 | simulated, two densities, **not converged** (+5.3 %) | 2e849622, 390a6218 |
 | Same, 0.15 mm / 0.5 mm from the pin's edges | - | about 205, 206 / 178, 178 MPa (the auditor's reading at equal distances; the first 198, 196 sat 0.19 and 0.25 mm away) | 0.75 / 0.65 | simulated, two densities, converged | same |
 | Same, largest tension | - | 190 / 186 MPa | 0.69 | simulated, two densities, converged | same |
-| **Final shape** (snug hole 5.03 on a 5.004 pin, 4.6 deep, R0.5 floor, pin 13.6), worst pin: ends R0.3, straight side 0.2 short at each end. Wall where the pin's straight side ends | - | 198 MPa (0.14 mm elements); 162 / 136 MPa 0.2 / 0.4 mm from that edge | 0.72; 0.59 / 0.49 | simulated, one density, **second mesh and yielding open** | 310b142c |
-| Same: hole's mouth / floor corner, all round, von Mises | - | 213 (0.44 mm elements) / 166 MPa (0.34 mm) | 0.77 / 0.60 | simulated, one density, **second mesh and yielding open** | same |
-| Same: largest tension anywhere in the hole | - | 218 MPa | 0.83 on 264 even if every shot were a dry fire | simulated, one density, **second mesh and yielding open** | same |
+| **Final shape** (snug hole 5.03 on a 5.004 pin, 4.6 deep, R0.5 floor, pin 13.6), worst pin: ends R0.3, straight side 0.2 short at each end. Wall where the pin's straight side ends | - | 198 MPa (0.14 mm elements); 162 / 136 MPa 0.2 / 0.4 mm from that edge | see the cut-out | simulated; too coarse and contact too soft for this edge; second mesh 176 MPa (0.27 mm) | 310b142c, 9ed5a07d |
+| **Cut-out at that edge**, yielding, stiffer contact, 1540 N: largest permanent strain | - | 0.088 / 0.105 % (0.07 / 0.046 mm elements), strip 0.08 mm deep | mark | simulated, two densities; the block carries 717 / 672 N, the global 687 | `edge_results.json` |
+| Same, 0.2 mm / 0.4 mm from the edge | - | 179, 177 / 143, 141 MPa | 0.65 / 0.52 | simulated, two densities, converged | same |
+| Same, 1308 N: strain | - | 0.019 / 0.020 % at 560 / 524 N on the block; the right push is 584 N, so nearer 0.05 % (straight line to the 1540 N run, estimate) | mark | simulated, two densities | same |
+| Same, 1015 N: strain | - | 0 at 380 N on the block; the right push is 453 N: 0 to 0.02 % | at the edge of yielding | simulated, one density at this push | same |
+| Same, loaded again after unloading | - | adds 0.0001 % (1540 N), 0.0006 % (1308 N); 5 steps with the push 1.5 times too high: 0.068 %, adds 0.0001 % | stops | simulated, one density | same |
+| Same, elastic, 1540 N, for posts in 7075 | - | 333 MPa (0.05 mm elements); finer would read higher | 0.72 on 460 | simulated, one density | same |
+| Same edge, elastic, hand calculation, ends R0.3 / 0.5 / 1.0 | - | 643 / 576 / 487 MPa in the first 0.01 mm | over yield | hand calculation | `edge_hand.py` |
+| Same: hole's mouth / floor corner, all round, von Mises | - | 213 (0.44 mm elements) / 166 MPa (0.34 mm) | 0.77 / 0.60 | simulated; second solve 213 / 160 MPa, same elements at the mouth: its convergence rests on the first depth (214, 216) | 310b142c, 9ed5a07d |
+| Same: largest tension anywhere in the hole | - | 218 MPa | 0.83 on 264 even if every shot were a dry fire | simulated; second solve 219 MPa, same remark | same |
 | First depth, 4.3 with the R0.5 floor and a crisp 0.2 break on the pin: floor corner, von Mises / tension | - | 173, 193, 200 / 210, 221, 223 MPa (0.23, 0.13, 0.07 mm elements) | 0.73 / 0.84 on 264 | simulated, three densities, converged (+3.8 %, +0.9 %) | 284ae2f3, 2062300c, 5fefbbaf |
 | Same: hole's mouth | - | 214, 216 MPa (0.38, 0.18 mm elements) | 0.78 | simulated, two densities, converged | 284ae2f3, 2062300c |
 | Same: wall at the pin's crisp edge (**refused**) | - | 204, 215, 241 MPa | 0.87, rising | simulated, three densities, **not converged** | same three |
@@ -96,6 +104,8 @@ It sits on the side away from the limb, where a screw notch cuts the foot's roun
 - 2026-12-28 Decided: M5 at 4.5 N.m: enough against tipping with the pins carrying the push; 9 kN would crush the seat under its head (u 1.1).
 - 2026-12-28 Decided: pins judged without friction; the clamp's friction (0.10) would take about a third.
 - 2026-12-28 Geometry: both retainer files have the hash of the 12-25 read, RiserLeft and RiserRight that of HOLDER-PINHOLE (only the rear holes changed since the export used here).
+- 2026-12-28 Decided (session 5): the 5 mm flange is dropped; why: it lowers the pin's pressure a little, the edge's peak is over yield at any end radius he can make.
+- 2026-12-28 Decided (session 5): the limit stays "no yield" as written and the mark goes to Gabriel; alternative, judge 0.2 mm inside as KNOB-EDGE does; why: there nothing yielded, here a strip does.
 
 **How the two pin holes are judged.** The chamfer's edge presses on the pin, so the elastic stress there climbs slowly with finer elements while the metal beside it does not move. The judged number is the converged stress just inside
 (hole about 206 MPa at 0.15 mm, u 0.75; web 185 MPa at 0.5 mm, u 0.40, because 0.15 mm from the web's edge still moves, 241 to 263 MPa). The edge value at the finest mesh is given beside it and is also under 0.85; at the same rate the hole's edge would read 235 MPa (u 0.85) near 0.1 mm elements (extrapolated).
@@ -104,22 +114,17 @@ A deburred edge is not that sharp. In the models of the post's hole the pin is g
 ## Not covered
 - The loose hole on the side away from the tip is not solved: at most about 440 N against 1489, so well under the loaded one (reasoned).
 - FEWER-SCREWS' first step (the solve its spec takes over from here) is done: 90ec232e, and the rounded floor replaces it.
-- The wall at the pin's end in the final shape: second mesh, yielding, repeated shots (Next steps).
+- The cut-out: the cut faces move in proportion to 1540 N (assumed linear); the pin is drawn back 0.5 um so the block carries about the global's push, because the global's contact is five times softer. Below 1540 N the block carries 4 to 16 % too little, hence the ranges above. Fretting is not modelled.
+- The mouth's chamfer edge and the web's edge were solved with the soft contact too: a like mark may form there, at about half the pressure (reasoned).
 - The cushion's stiffness was never measured; it moves the push by half. A press test of the printed cushion settles it.
 - Limb clear of the thicker back was checked in the cocked pose only; it lies on the limb's far side, so the limb can't reach it.
 - The riser web at the pin is not solved at the ordinary shot with a loose pin; the worst dry fire bounds it.
 - Not modelled: rounded flat-edge corners (sharp in the model), the lower post (more metal: no head pocket), the riser beyond 16 mm.
 
 ## Next steps
-Four solves; the first three are on Winder and need no waiting script, they land in `C:/PX2work/fe_cache/<key>`. Check for a finished `.frd` before anything else; never relaunch them.
-| What (final shape, worst pin unless noted) | Key | How to read |
-|---|---|---|
-| Yielding allowed, one dry fire 1540 N | d94debd3a26d4b3d | `python -m docs.retainer_flat.cycle read1 KEY` |
-| Yielding, 1308 N (ordinary shot, hardest cushion): load, unload, load | 890a8b67dd8cbcf7 | `python -m docs.retainer_flat.cycle read KEY` |
-| Elastic, coarser mesh, 1540 N | 9ed5a07dcfef4d7d | `python -m docs.retainer_flat.run_post raw SPEC KEY`, SPEC = the 310b142c row's in `post_results.json` with `end=0.2` |
-| Pin as drawn, 1540 N, elastic (set aside in the queue, optional) | 48024bc9b5b63bc4 | same, SPEC with `pe=6.8` |
+- (a) Yes to the mark: status ready, BOW-EDITS-CAD draws the table above as it is; add his words to the lock (coordinator).
+- (b) Posts in 7075 (u 0.72 at that edge): same drawing, material changed on the four posts; no new solve needed.
+- Winder: nothing of this task is needed any more (890a8b67 and 48024bc9 are parked and obsolete).
 
-1. Judge: metal flowing in the 1308 N shot? Report the largest permanent strain, how deep and long the strip is, what the second cycle adds, how much looser the pin gets, and stress at 0.2 and 0.4 mm on both elastic meshes against u 0.85.
-2. The dry fire's second cycle: `cycle run d94debd3a26d4b3d`, only if metal flows there.
-3. No flow in a shot and two meshes agreeing from 0.2 mm on: write it in the rows above, status ready. Flow in a shot: more shape first, else it is Gabriel's to accept.
-4. Next shape lever (not solved): flange 5 mm thick instead of 4 lets the hole go about 1 mm deeper at the same 0.8 mm flank; cost: a taller stock, 1 mm less M5 thread in the lower post, the limb's height on the post to re-check. After that 7075 for the four posts (yield 460 instead of 276), which costs material.
+## Open for Gabriel
+Are you okay for a hair-thin mark (under 0.1 mm deep) where the steel pin presses inside the limb post, so the posts can stay in the aluminium you planned? Picture: `docs/cards/RETAINER-FLAT_mark.png`.

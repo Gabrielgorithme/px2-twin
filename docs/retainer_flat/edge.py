@@ -1,7 +1,7 @@
 """The hole's wall under the loaded pin's rounded end, on a block cut out of a finished solve of post.py and meshed far finer (submodel).
 The cut faces move as in the global solve, each body from its own side of the contact; everything else is the same shape and load.
 python -m docs.retainer_flat.edge solve H K [pround] [plastic]   one load, elastic unless plastic; H: element size at the edge, K: contact stiffness N/mm3
-python -m docs.retainer_flat.edge cycle H K                      yielding: 1308 N, unloaded, 1308 N, unloaded, 1308 N (the cut faces' movement scaled in proportion: assumed linear)
+python -m docs.retainer_flat.edge steps H K SHIFT PUSH,PUSH,...  a row of pushes (N; 0: unloaded), yielding, the block's push matched to the global's by SHIFT (um, see steps)
 Labels: simulated; the yield curve is assumed (276 MPa, 310 at 8 %)."""
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from docs.retainer_flat import post, run_post  # noqa: F401  (run_post declares 
 from docs.retainer_flat.cycle import blocks, nodes_tets
 from tools import fe
 from tools.fe import ccx
+from tools.fe.mesh import finish
 
 GLOBAL = "310b142c2d356bcd"                     # the final shape, worst pin, 1540 N
 GEO = dict(kind="new", db=3.0, px=7.5, py=2.0, pr=2.5, cham=0.3, dep=4.6, fr=0.5, slack=0.0135, pround=0.3, pe=6.6)
@@ -112,26 +113,54 @@ def strip(X, T, B, pe):
     return out
 
 
-def cycle(h, K, loads=(1308 / 1540, 0.0, 1308 / 1540, 0.0, 1308 / 1540)):
-    key = solve(h, K, True)
+def wall_push(X, T, B, cp):
+    """Contact force on the block's wall (N, against the limb's push): all of it, and the last 0.4 mm at the pin's end."""
+    m = finish(X, T, B)
+    sel = m.body[m.bf_elem] == 0
+    F, A, n = m.bfaces[sel], m.bf_area[sel], m.bf_normal[sel]
+    c = X[F[:, :3]].mean(1)
+    depth, _ = places(c)
+    ok = (np.abs(depth) < 0.03) & (c[:, 0] > LO[0]) & (c[:, 0] < HI[0]) & (c[:, 1] > LO[1]) & (c[:, 2] > LO[2]) & (c[:, 2] < 6.55)
+    f = np.nan_to_num(cp)[F].mean(1) * A * -n[:, 1]
+    return [round(float(f[ok].sum()), 1), round(float(f[ok & (c[:, 2] > 6.1)].sum()), 1)]
+
+
+def steps(h, K, pushes, shift, plastic=True, lane=None):
+    """The block under a row of pushes (N): the cut faces' movement in proportion to 1540 N (assumed linear), the pin's own cut faces drawn back
+    by `shift` um x push / 1540. The global solve's contact is softer (3e5) and its two sides overlap by push / stiffness; without the
+    shift the stiffer block turns that overlap into 40 % too much push. shift is chosen so that the block carries the global's push."""
+    c = case(h, K, plastic)
+    key = fe.case_key(c)
     src = Path(ccx.settings()["cache"]) / key
-    L = next(src.glob("*.inp")).read_text(encoding="ascii").split("\n")
+    if not any(src.glob("*.inp")):
+        raise SystemExit(f"run `solve {h} {K:g}{' plastic' if plastic else ''}` first ({key})")
+    inp0 = next(src.glob("*.inp"))
+    L = inp0.read_text(encoding="ascii").split("\n")
     a = next(i for i, l in enumerate(L) if l.startswith("*STEP"))
     b = next(i for i, l in enumerate(L) if i > a and l.startswith("*BOUNDARY"))
     e = next(i for i, l in enumerate(L) if i > b and l.startswith("*"))
     z = next(i for i, l in enumerate(L) if i > e and l.startswith("*END STEP"))
+    X, T, B = nodes_tets(inp0)
+    pin = set((np.unique(T[B == 1]) + 1).tolist())
+    mid = np.radians((ARC[0] + ARC[1]) / 2)
+    back = {1: -np.cos(mid) * shift / 1000, 2: -np.sin(mid) * shift / 1000, 3: 0.0}
+    held = [(int(w[0]), int(w[1]), float(w[3])) for w in (l.split(",") for l in L[b + 1:e])]
     out = L[:a]
-    for s in loads:
-        out += [*L[a:b + 1], *(",".join([*(w := l.split(","))[:3], f"{s * float(w[3]):.9g}"]) for l in L[b + 1:e]), *L[e:z + 1]]
-    d = src.with_name(key + "_cycle")
+    for q in pushes:
+        out += [*L[a:b + 1], *(f"{n},{d},{d},{q / 1540 * (v + (back[d] if n in pin else 0.0)):.9g}" for n, d, v in held), *L[e:z + 1]]
+    name = "_".join([key, *(f"{q:g}" for q in pushes), f"s{shift:g}"]).replace(".", "p")
+    d = src.with_name(name)
     d.mkdir(exist_ok=True)
-    inp = d / "retflat_edgecycle.inp"
+    inp = d / "retflat_edge.inp"
     inp.write_text("\n".join([*out, ""]), encoding="ascii", newline="\n")
-    X, T, B = nodes_tets(inp)
-    if not inp.with_suffix(".frd").exists():
-        print(ccx.run_ccx(inp, "winder", 7200.0, {"n_nodes": len(X), "nonlinear": True, "expect_s": len(loads) * 55.0 * (len(X) / 1.1e4) ** 1.5, "peak_gb": 1.0 * len(X) / 1.1e4}), flush=True)
-    R = blocks(inp.with_suffix(".frd"), len(X))
-    record(f"h {h:g}, K {K:g}, repeated", dict(key=d.name, nodes=len(X), steps=[dict(push_N=round(1540 * s), **strip(X, T, B, R[i + 1]["PEEQ"][:, 0])) for i, s in enumerate(loads)]))
+    if not inp.with_suffix(".frd").exists():      # run_post's own hint is for one step of the whole joint: declare this one's (measured 62 s a step at 11 000 nodes, 2 threads)
+        print(run_post._run(inp, "winder", 7200.0, {"n_nodes": len(X), "nonlinear": True, "expect_s": len(pushes) * 62.0 * (len(X) / 1.1e4) ** 1.5, "peak_gb": len(X) / 1.1e4}), flush=True)
+    last = ccx.read_frd(inp.with_suffix(".frd"), len(X))
+    row = dict(key=name, nodes=len(X), last_push_N=pushes[-1], **summary(X, T, B, last["STRESS"], last["CONTACT"][:, 3]), wall_push_N=wall_push(X, T, B, last["CONTACT"][:, 3]))
+    if plastic:
+        R = blocks(inp.with_suffix(".frd"), len(X))
+        row["steps"] = [dict(push_N=q, **strip(X, T, B, R[i + 1]["PEEQ"][:, 0])) for i, q in enumerate(pushes)]
+    record(f"h {h:g}, K {K:g}{', yielding' if plastic else ''}, pin back {shift:g} um, pushes {' '.join(f'{q:g}' for q in pushes)}", row)
 
 
 if __name__ == "__main__":
@@ -151,7 +180,7 @@ if __name__ == "__main__":
         near = np.nonzero((np.hypot(ed, n[:, 2] - GRIP) < 0.08) & (an > 85) & (an < 112))[0]
         t = m.tets[m.body == 0][near]
         print("elements in the band", len(near), "mean edge", np.linalg.norm(m.nodes[t[:, 0]] - m.nodes[t[:, 1]], axis=1).mean())
-    elif cmd == "cycle":
-        cycle(h, K)
+    elif cmd == "steps":                                            # steps H K SHIFT PUSH,PUSH,... [elastic]
+        steps(h, K, [float(v) for v in sys.argv[5].split(",")], float(sys.argv[4]), "elastic" not in sys.argv)
     else:
         solve(h, K, "plastic" in sys.argv)

@@ -61,5 +61,508 @@
     ]
    }
   }
+ },
+ "h 0.04, K 1.5e+06, yielding": {
+  "key": "71a3e8695cb7e9b6",
+  "nodes": 25108,
+  "peak": 328.3,
+  "at": [
+   7.682,
+   4.519,
+   6.315
+  ],
+  "under_wall_mm": 0.026,
+  "element_mm": 0.047,
+  "over 0.05 mm away": 310.0,
+  "over 0.1 mm away": 254.4,
+  "over 0.2 mm away": 196.5,
+  "over 0.4 mm away": 155.8,
+  "pressure": 698.0,
+  "cut_faces_N": [],
+  "warnings": [],
+  "strain": {
+   "largest": 0.00253,
+   "over 1e-05": {
+    "deep_mm": 0.087,
+    "z": [
+     6.26,
+     6.34
+    ],
+    "deg": [
+     82,
+     116
+    ]
+   },
+   "over 0.001": {
+    "deep_mm": 0.055,
+    "z": [
+     6.29,
+     6.33
+    ],
+    "deg": [
+     82,
+     111
+    ]
+   }
+  }
+ },
+ "h 0.04, K 1.5e+06": {
+  "key": "858e5a451aadc456",
+  "nodes": 25107,
+  "peak": 370.3,
+  "at": [
+   7.091,
+   4.484,
+   6.311
+  ],
+  "under_wall_mm": 0.018,
+  "element_mm": 0.049,
+  "over 0.05 mm away": 342.5,
+  "over 0.1 mm away": 249.7,
+  "over 0.2 mm away": 196.2,
+  "over 0.4 mm away": 155.9,
+  "pressure": 719.0,
+  "cut_faces_N": [],
+  "warnings": []
+ },
+ "h 0.08, K 1.5e+06, repeated": {
+  "key": "7d79ba85ac4a967c_cycle",
+  "nodes": 11026,
+  "steps": [
+   {
+    "push_N": 1308,
+    "largest": 0.00068,
+    "over 1e-05": {
+     "deep_mm": 0.081,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      85,
+      98
+     ]
+    }
+   },
+   {
+    "push_N": 0,
+    "largest": 0.00068,
+    "over 1e-05": {
+     "deep_mm": 0.081,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      85,
+      98
+     ]
+    }
+   },
+   {
+    "push_N": 1308,
+    "largest": 0.000681,
+    "over 1e-05": {
+     "deep_mm": 0.081,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      85,
+      98
+     ]
+    }
+   },
+   {
+    "push_N": 0,
+    "largest": 0.000681,
+    "over 1e-05": {
+     "deep_mm": 0.081,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      85,
+      98
+     ]
+    }
+   },
+   {
+    "push_N": 1308,
+    "largest": 0.000681,
+    "over 1e-05": {
+     "deep_mm": 0.081,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      85,
+      98
+     ]
+    }
+   }
+  ]
+ },
+ "h 0.08, K 1.5e+06, yielding, pin back 0.4 um, pushes 1540": {
+  "key": "7d79ba85ac4a967c_1540_s0p4",
+  "nodes": 11026,
+  "last_push_N": 1540.0,
+  "peak": 287.0,
+  "at": [
+   7.257,
+   4.488,
+   6.315
+  ],
+  "under_wall_mm": -0.0,
+  "element_mm": 0.078,
+  "over 0.05 mm away": 276.4,
+  "over 0.1 mm away": 276.4,
+  "over 0.2 mm away": 183.2,
+  "over 0.4 mm away": 145.7,
+  "pressure": 661.0,
+  "wall_push_N": [
+   761.4,
+   341.7
+  ],
+  "steps": [
+   {
+    "push_N": 1540.0,
+    "largest": 0.000967,
+    "over 1e-05": {
+     "deep_mm": 0.1,
+     "z": [
+      6.27,
+      6.35
+     ],
+     "deg": [
+      82,
+      115
+     ]
+    }
+   }
+  ]
+ },
+ "h 0.08, K 1.5e+06, yielding, pin back 0.8 um, pushes 1540": {
+  "key": "7d79ba85ac4a967c_1540_s0p8",
+  "nodes": 11026,
+  "last_push_N": 1540.0,
+  "peak": 271.7,
+  "at": [
+   7.457,
+   4.499,
+   6.322
+  ],
+  "under_wall_mm": -0.0,
+  "element_mm": 0.072,
+  "over 0.05 mm away": 260.2,
+  "over 0.1 mm away": 254.1,
+  "over 0.2 mm away": 168.2,
+  "over 0.4 mm away": 133.2,
+  "pressure": 607.0,
+  "wall_push_N": [
+   611.7,
+   290.0
+  ],
+  "steps": [
+   {
+    "push_N": 1540.0,
+    "largest": 0.000559,
+    "over 1e-05": {
+     "deep_mm": 0.051,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      90,
+      98
+     ]
+    }
+   }
+  ]
+ },
+ "h 0.08, K 1.5e+06, yielding, pin back 0.5 um, pushes 1015 1308 0 1308": {
+  "key": "7d79ba85ac4a967c_1015_1308_0_1308_s0p5",
+  "nodes": 11026,
+  "last_push_N": 1308.0,
+  "peak": 259.5,
+  "at": [
+   7.257,
+   4.488,
+   6.315
+  ],
+  "under_wall_mm": -0.0,
+  "element_mm": 0.078,
+  "over 0.05 mm away": 240.4,
+  "over 0.1 mm away": 235.3,
+  "over 0.2 mm away": 156.3,
+  "over 0.4 mm away": 123.4,
+  "pressure": 566.0,
+  "wall_push_N": [
+   560.1,
+   252.0
+  ],
+  "steps": [
+   {
+    "push_N": 1015.0,
+    "largest": 0.0
+   },
+   {
+    "push_N": 1308.0,
+    "largest": 0.000194,
+    "over 1e-05": {
+     "deep_mm": 0.051,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      90,
+      97
+     ]
+    }
+   },
+   {
+    "push_N": 0.0,
+    "largest": 0.000194,
+    "over 1e-05": {
+     "deep_mm": 0.051,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      90,
+      97
+     ]
+    }
+   },
+   {
+    "push_N": 1308.0,
+    "largest": 0.0002,
+    "over 1e-05": {
+     "deep_mm": 0.051,
+     "z": [
+      6.29,
+      6.34
+     ],
+     "deg": [
+      90,
+      97
+     ]
+    }
+   }
+  ]
+ },
+ "h 0.04, K 1.5e+06, yielding, pin back 0.5 um, pushes 1540": {
+  "key": "71a3e8695cb7e9b6_1540_s0p5",
+  "nodes": 25108,
+  "last_push_N": 1540.0,
+  "peak": 313.8,
+  "at": [
+   7.091,
+   4.484,
+   6.311
+  ],
+  "under_wall_mm": 0.018,
+  "element_mm": 0.046,
+  "over 0.05 mm away": 301.5,
+  "over 0.1 mm away": 226.4,
+  "over 0.2 mm away": 177.3,
+  "over 0.4 mm away": 140.8,
+  "pressure": 655.0,
+  "wall_push_N": [
+   671.6,
+   280.1
+  ],
+  "steps": [
+   {
+    "push_N": 1540.0,
+    "largest": 0.00105,
+    "over 1e-05": {
+     "deep_mm": 0.075,
+     "z": [
+      6.27,
+      6.34
+     ],
+     "deg": [
+      82,
+      115
+     ]
+    },
+    "over 0.001": {
+     "deep_mm": 0.0,
+     "z": [
+      6.32,
+      6.32
+     ],
+     "deg": [
+      87,
+      87
+     ]
+    }
+   }
+  ]
+ },
+ "h 0.04, K 1.5e+06, yielding, pin back 0.5 um, pushes 1308": {
+  "key": "71a3e8695cb7e9b6_1308_s0p5",
+  "nodes": 25108,
+  "last_push_N": 1308.0,
+  "peak": 285.6,
+  "at": [
+   7.091,
+   4.484,
+   6.311
+  ],
+  "under_wall_mm": 0.018,
+  "element_mm": 0.046,
+  "over 0.05 mm away": 269.7,
+  "over 0.1 mm away": 197.4,
+  "over 0.2 mm away": 154.2,
+  "over 0.4 mm away": 122.5,
+  "pressure": 586.0,
+  "wall_push_N": [
+   523.5,
+   217.7
+  ],
+  "steps": [
+   {
+    "push_N": 1308.0,
+    "largest": 0.000198,
+    "over 1e-05": {
+     "deep_mm": 0.059,
+     "z": [
+      6.27,
+      6.33
+     ],
+     "deg": [
+      82,
+      109
+     ]
+    }
+   }
+  ]
+ },
+ "h 0.08, K 1.5e+06, yielding, pin back 0.5 um, pushes 1540 0 1540": {
+  "key": "7d79ba85ac4a967c_1540_0_1540_s0p5",
+  "nodes": 11026,
+  "last_push_N": 1540.0,
+  "peak": 284.6,
+  "at": [
+   7.457,
+   4.499,
+   6.322
+  ],
+  "under_wall_mm": -0.0,
+  "element_mm": 0.072,
+  "over 0.05 mm away": 271.4,
+  "over 0.1 mm away": 271.2,
+  "over 0.2 mm away": 179.4,
+  "over 0.4 mm away": 142.6,
+  "pressure": 647.0,
+  "wall_push_N": [
+   717.2,
+   327.4
+  ],
+  "steps": [
+   {
+    "push_N": 1540.0,
+    "largest": 0.000878,
+    "over 1e-05": {
+     "deep_mm": 0.081,
+     "z": [
+      6.28,
+      6.34
+     ],
+     "deg": [
+      82,
+      115
+     ]
+    }
+   },
+   {
+    "push_N": 0.0,
+    "largest": 0.000878,
+    "over 1e-05": {
+     "deep_mm": 0.081,
+     "z": [
+      6.28,
+      6.34
+     ],
+     "deg": [
+      82,
+      115
+     ]
+    }
+   },
+   {
+    "push_N": 1540.0,
+    "largest": 0.000879,
+    "over 1e-05": {
+     "deep_mm": 0.081,
+     "z": [
+      6.28,
+      6.34
+     ],
+     "deg": [
+      82,
+      115
+     ]
+    }
+   }
+  ]
+ },
+ "h 0.04, K 1.5e+06, yielding, pin back 0.5 um, pushes 1015": {
+  "key": "71a3e8695cb7e9b6_1015_s0p5",
+  "nodes": 25108,
+  "last_push_N": 1015.0,
+  "peak": 229.8,
+  "at": [
+   7.689,
+   4.492,
+   6.313
+  ],
+  "under_wall_mm": -0.0,
+  "element_mm": 0.04,
+  "over 0.05 mm away": 218.6,
+  "over 0.1 mm away": 160.5,
+  "over 0.2 mm away": 125.9,
+  "over 0.4 mm away": 99.2,
+  "pressure": 489.0,
+  "wall_push_N": [
+   380.3,
+   151.8
+  ],
+  "steps": [
+   {
+    "push_N": 1015.0,
+    "largest": 0.0
+   }
+  ]
+ },
+ "h 0.04, K 1.5e+06, pin back 0.5 um, pushes 1540": {
+  "key": "858e5a451aadc456_1540_s0p5",
+  "nodes": 25107,
+  "last_push_N": 1540.0,
+  "peak": 332.5,
+  "at": [
+   7.091,
+   4.484,
+   6.311
+  ],
+  "under_wall_mm": 0.018,
+  "element_mm": 0.049,
+  "over 0.05 mm away": 310.0,
+  "over 0.1 mm away": 226.4,
+  "over 0.2 mm away": 177.3,
+  "over 0.4 mm away": 140.8,
+  "pressure": 660.0,
+  "wall_push_N": [
+   671.9,
+   280.4
+  ]
  }
 }
