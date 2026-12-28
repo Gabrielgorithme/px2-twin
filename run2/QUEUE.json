@@ -3679,6 +3679,7 @@
     "RISER-FLAT",
     "LIMBCLAMP-ONE",
     "LIMB-PRESS",
+    "AXLE-PRESS-CHECK",
     "AXLE-PLAY",
     "AXLE-CAP-FLUSH",
     "STRING-FRONT",
@@ -3689,6 +3690,7 @@
     "FEWER-SCREWS"
    ],
    "dep_reason": {
+    "AXLE-PRESS-CHECK": "confirms the pocket before it is drawn",
     "MAGNET-DISC": "the magnet that replaces the strip",
     "TRIGGER-TOUCH": "the arm's or trigger's new edge",
     "CAD-RESYNC-MOUNT": "it reads the CAD in; these parts change after it",
@@ -4022,6 +4024,31 @@
    "mem_class": "light",
    "test_budget_min": 5,
    "audit": "quick"
+  },
+  {
+   "id": "AXLE-PRESS-CHECK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 25,
+   "deps": [
+    "AXLE-PLAY",
+    "AXLE-CAP-FLUSH"
+   ],
+   "dep_reason": {
+    "AXLE-PLAY": "its scripts and numbers",
+    "AXLE-CAP-FLUSH": "the clamp shape to solve"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "A second solver's answer on the limb clamp's pocket",
+   "spec": "run2/specs/AXLE-PRESS-CHECK.md",
+   "acceptance": [
+    "CalculiX's pocket stress in the shot and the dry fire beside press.json's, within about 10 % or explained."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "light"
   }
  ]
 }
