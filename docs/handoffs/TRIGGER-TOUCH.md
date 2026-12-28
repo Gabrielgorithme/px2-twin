@@ -48,6 +48,7 @@ Overtravel past the stop, worst (assumed): slot end 0.05, pad length 0.05, pad s
 | same | bulge to the R5.5 arc (D2 stays) | arcs meet | new line, tangent to both |
 | same | scallop D3 R14.1 (stays), centre (-31.556, -2.944) | arc to the R1.5 corner | from 121 deg round its centre, new line tangent to the arc and to the R1.5 corner (D10 stays) |
 | same | D9 | 12.1 | **11.1** |
+| same, new fillet after the pocket | scallop wall to the outer web's inner face, from the new tangent line round the arc | sharp in the CAD | **R0.5** (the pocket's mill with a 0.5 corner radius leaves it) |
 | PlateMidarmV2, Sketch10 | `RearScrew_X` / `RearScrew_Y` | -16.5 / 17.5 | **-17.5 / 17.85** (head recess keeps 1.52 mm of wall) |
 | TriggerLeft, `Sketch1` (TriggerRight follows) | centre of the R2 tip, still tangent to the R46 back arc | (1.8, 47.0) | **(-0.35, 45.547)** |
 | same | front edge near the tip | R26 arc | new line, tangent, from the R26 arc at (-0.667, 37.976) to the tip at (1.555, 44.939) |
@@ -59,6 +60,7 @@ After the CAD edit, `python -m tools.trigger_room --npz <tess.npz>` must print `
 ## Decisions
 - 2026-12-28 Decided: change arm and trigger tip together; alternative arm alone; why: the elbow would need about 2.5 mm out of the arm's most bent place.
 - 2026-12-28 Decided: scallop opened with a tangent line, not a larger radius; why: R14.9 thinned the neck and raised its stress (616 to 746 MPa per kN, not converged).
+- 2026-12-28 Decided: R0.5 round added at the foot of the scallop wall; why: the first solve of the new shape peaked at that sharp corner. It takes no room: where the trigger is that wide (4.6 to 5.25 mm from the middle), its nose is 2.10 mm away, not 1.29.
 - 2026-12-28 Decided: worst case taken at 150 N, 25 % over the lock's 120 N hand limit; why: he pulls hard at the stop.
 - 2026-12-28 Decided: the guard lets the two mesh sets drawn before the change fall short and checks that they do; why: the CAD edit is another task. Any new set must pass.
 - 2026-12-28 Decided: supersedes CAD-GAB2C's "clears the trigger group by >= 0.525 mm" (true on 12-05, false since 12-16).
