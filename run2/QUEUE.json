@@ -3759,16 +3759,14 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 25,
+   "priority": 33,
    "deps": [
-    "LIMBCLAMP-ONE",
-    "CAD-RESYNC-MOUNT"
+    "LIMBCLAMP-ONE"
    ],
    "dep_reason": {
-    "LIMBCLAMP-ONE": "the new tips change the string's swings",
-    "CAD-RESYNC-MOUNT": "its guide tests and today's guide shape"
+    "LIMBCLAMP-ONE": "the new tips change the string's swings"
    },
-   "tests": "tests/test_line_endings.py px2_twin/sims/bolt/test_guide_real.py",
+   "tests": "tests/test_line_endings.py",
    "title": "Does the string hit the guide's front in ordinary shots",
    "spec": "run2/specs/STRING-FRONT.md",
    "acceptance": [

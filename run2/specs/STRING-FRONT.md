@@ -11,7 +11,10 @@ Two simulations disagree. BOLT-GUIDE-REAL and BOLTGUIDE-WALLS (the twin's simple
 2. Run the model with the guide in the way for 154, 190, 250 and 400 gr, today's clamp and the new one, five bolts near 190 gr. Per run: does it touch, where, with what force and how many times.
 3. If it touches: bending of the bar, slope foot and lugs against 6061's fatigue at 25 000 cycles (source it, or use the one the project has), and the pressure on the string's serving in plain words. A few newtons is a "no problem", say so and stop.
 4. If something is over u 0.85: a shape fix on the guide (lower front wall, longer slope, larger round) with the same tools and set-up, exact numbers for BOW-EDITS-CAD. The bolt must stay guided (BOLT-GUIDE-REAL's need of 1.35 mm).
-5. Correct the wording "only a dry fire's string gets there" in `px2_twin/sims/bolt/test_guide_real.py` and `guide_real.py` if it is wrong; keep the numbers.
+5. Leave `guide_real.py` and `test_guide_real.py` alone: CAD-RESYNC-MOUNT is correcting them at the same time. Write in the handoff what its comment may say once this task has the answer.
+
+## Already found (CAD-RESYNC-MOUNT's audit, 12-28)
+The old -32.65 is from before STRETCH-ON. The twin's own path on today's p2_sized, whole ring-down: 154 gr -28.76 (19.7 ms), 190 gr -29.50 (19.4 ms), 250 gr -14.31 (61.9 ms), 400 gr -25.63 (51 ms). So the two models mostly agree now that the string goes that far; what is open is whether it touches, how hard, how often. Today's guide mesh with the R20 foot is not on main yet: `git show run2/CAD-RESYNC-MOUNT:data/meshes/px2_2026-12-27/px2.glb > scratch/px2_2026-12-27.glb` (node `BoltGuide#1`), don't commit it.
 
 ## Done when
 One table of touches per bolt, a clear yes or no for the guide, the disagreement explained, labels honest.
