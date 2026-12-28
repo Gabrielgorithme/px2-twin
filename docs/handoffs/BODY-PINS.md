@@ -2,7 +2,7 @@
 
 ## Result (session 2, 2026-12-28)
 Status: ready. No CAD file opened. Five edit scripts in `docs/cad/BODY-PINS/` for BOW-EDITS-CAD, **never run** (syntax only).
-@@FE@@
+- **One row over yield, today and after:** if the lever snaps back (2708 N, upper bound), the pivot leans on the inner edge of the arm's hole: 1055 MPa today, 934 with the hole closed and its mouth rounded 0.3 (7075 yields at 460: **u 2.29 / 2.03**, a local dent; elastic, one density). 1 mm off the edge u 0.95 today, 0.76 after; pin 0.48. At the lever's rear stop: 0.56. Closing the hole costs nothing. The rule to lower the lever by hand stays.
 - **Carriage pins:** stock ejector pin (DIN 1530 A) cut to length, head on the left, one ground groove and an E-clip on the right; the two loose 4 mm spacers go. Rear pin u 0.36 at 600 N, 0.55 at worst.
 - **Lever pivot:** plain 3 x 31.4 pin, shut in by the two arms' holes (1.0 floor). Crank pin: LEVER-RING's closed holes.
 - **Trigger's stop bolt:** the lever's hub reached only 0.15 mm over it. Hub R5.0 to R5.7 gives 0.85. Price: the bushes turn only with the lever off (SMALL-PARTS had kept room for a blade).
@@ -28,7 +28,12 @@ All in `docs/cad/BODY-PINS/`; geometry: CAD of 27 December (`px2_2026-12-27`, br
 | Hub R5.7 to the folded handle | 1.04 mm (was 1.74) | > 0.5 | - | simulated | session log |
 | Arm sliding off, lever 20 to 45 deg open | touches nothing in 19 mm | > 0 | - | simulated, rigid | `arm_off.json` |
 | Stop block's way out | 7.3 back, then up and back | comes out | - | simulated, rigid | `block_out_sear_in.json` |
-@@ROWS@@
+| Lever snaps back, 1354 N per arm: arm at the hole's edge, today / closed / closed with 0.3 round | 1055 / 1046 / 934 MPa | 460 (yield 7075) | **2.29 / 2.27 / 2.03** | simulated, elastic, one density (0.3) | `pivot_results.json` |
+| Same, 1 mm off the edge | 436 / 435 / 349 MPa | 460 | 0.95 / 0.95 / 0.76 | same | same |
+| Same, pivot pin bending | 590 / 598 / 619 MPa | 1300 | 0.45 / 0.46 / 0.48 | same | same |
+| Same, middle plate's hole edge (this task changes nothing there) | 943 / 938 / 933 MPa | 460 | 2.05 / 2.04 / 2.03 | same | same |
+| Rear stop, 644 N per lever: arm at the edge, closed with round / 1 mm off / pin / plate | 258 / 94 / 138 / 273 MPa | 460, pin 1300 | 0.56 / 0.20 / 0.11 / 0.59 | same | same |
+| Rear carriage pin 5 mm longer with a 10 mm brake spring under the clip, to right outer plate / arm / Tensioner | 2.0 / 3.15 / 3.67 mm | > 0.5 | - | simulated | session log |
 
 ## Decisions
 - 2026-12-27 Decided: no slot for the stop block; alternative 4.05 x 2.05 through two plates; why: it comes out without, and the plates are at u 0.84 to 0.85.
@@ -37,6 +42,12 @@ All in `docs/cad/BODY-PINS/`; geometry: CAD of 27 December (`px2_2026-12-27`, br
 - 2026-12-28 Decided: hub R5.7 for the stop bolt; alternatives: dents in the bushes (0.8 wall, a blow turns them), closed bushes (rest lost at every cleaning).
 - 2026-12-28 Decided: dents for the four glued pins; alternative closed plate holes (the six plates are reamed together, and the pins must come out).
 - 2026-12-28 Decided: the pivot gets its own file; the front pin's file is shared with it today. The carriage pins keep their file names, the twin finds them by those.
+
+- 2026-12-28 Decided: the hinge hole's inner edge gets a 0.3 round, the cheap part of the cure for the snap-back dent.
+
+## Next steps
+- Two solves were still in Winder's queue at the end: snap-back at the finer density (`pivot_cases.py closed:kick:0.3:0.2`) and today's rear stop (`old:stop:0:0.3`). The same command reads them from the cache. **Until the first is read, the u 2.03 and 0.76 rest on one density.** The highest values the solver lists (1038 and 432 MPa) are single nodes off the loaded side with neighbours far lower; `pivot_read.py` shows it.
+- Brake spring on the rear carriage pin (coordinator's question): yes, a pin 34 instead of 29.2 head to clip fits, the clip is on the right, nothing of the new folding handle is within 12 mm.
 
 ## For BOW-EDITS-CAD
 After SMALL-EDITS-CAD (LEVER-RING's scripts). Order: `pivot_pin_edit.py`, `pivot_arms_edit.py`, `pivot_asm_edit.py`, `carriage_pins_edit.py`, `safety_edit.py`. Copies first; the assembly ones with `sw_run_script`.
