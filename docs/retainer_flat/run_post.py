@@ -62,6 +62,39 @@ def pin_loads(f, kind, pr):
     return out
 
 
+def hole(f, pin, pr, cham, pe, swap, dep=0.0):
+    """The loaded pin hole in the flange (swap: in the web): peak at each contact edge and away from them, the mean element edge measured at that node, and the largest tension."""
+    X, T, B, S = f["nodes"], f["tets"], f["body"], f["stress"]
+    P = T[B == (1 if swap else 0)]
+    p = np.unique(P)
+    vm = ccx.von_mises(S)
+    r = np.hypot(X[p, 0] - pin[0], X[p, 1] - pin[1])
+    q = p[(r < pr + 0.6) & (X[p, 2] < pe + 0.6)]
+    M = S[q][:, [[0, 3, 5], [3, 1, 4], [5, 4, 2]]]
+    s1 = np.linalg.eigvalsh(M)[:, 2]
+    rq = np.hypot(X[q, 0] - pin[0], X[q, 1] - pin[1]) - pr
+    d1, d2 = np.hypot(rq, X[q, 2] - post.WEB + (cham if swap else -cham)), np.hypot(rq, X[q, 2] - (99 if swap else pe))
+
+    def edge(n):
+        c = X[P[(P == n).any(1)][:, :4]]
+        return round(float(np.mean([np.linalg.norm(c[:, i] - c[:, j], axis=1).mean() for i in range(4) for j in range(i)])), 3)
+
+    def top(v, k):
+        i = np.nonzero(k)[0][v[k].argmax()]
+        return dict(MPa=round(float(v[i]), 1), at=X[q[i]].round(2).tolist(), deg=round(float(np.degrees(np.arctan2(X[q[i], 1] - pin[1], X[q[i], 0] - pin[0])))),
+                    edge_mm=edge(q[i]), to_edges_mm=[round(float(d1[i]), 2), round(float(d2[i]), 2)])
+    v, out = vm[q], {}
+    out["mouth edge"] = top(v, d1 < 0.15)
+    if not swap:
+        out["pin end"] = top(v, d2 < 0.15)
+        end = post.WEB + dep                                              # the hole's flat bottom, past the pin's end
+        out["closed end, 0.8 mm wall"] = top(v, (X[q, 2] > end - 0.35) & (X[q, 0] > pin[0]) & (X[q, 1] < pin[1]))
+    for d in (0.15, 0.3, 0.5):
+        out[f"over {d} mm from both edges"] = top(v, (d1 > d) & (d2 > d))
+    out["largest tension"] = top(s1, s1 > -1e9)
+    return out
+
+
 def one(spec):
     a = spec.split(":")
     kind, F, sc, clamp = a[0], float(a[1]), float(a[2]), float(a[3])
@@ -70,21 +103,36 @@ def one(spec):
     if len(a) > 5 and a[5]:
         for kv in a[5].split(","):
             k, v = kv.split("=")
-            if k in ("mouth", "plastic", "h"):
+            if k in ("mouth", "ring", "arc", "plastic", "h"):
                 opt[k] = v == "1" if k == "plastic" else float(v)
             else:
                 geo[k] = v == "1" if k in ("flat", "swap") else float(v)
     pins = [(geo.get("px", 7.0), geo.get("py", -5.7)), (-geo.get("px", 7.0), geo.get("py", -5.7))]
     c = post.case(kind, F, sc, clamp, root=root, **opt, **geo)
-    r = fe.solve(c, quiet=True, timeout_s=2400)
+    r = fe.solve(c, quiet=True, timeout_s=3600)
     row = dict(key=r.key, pins=pin_loads(r.fields(), kind, geo.get("pr", 1.5)), zones=read(r, kind, pins, geo.get("pr", 1.5)), nodes=int(r.fields()["nodes"].shape[0]), equilibrium=r.reaction_audit.get("equilibrium_ok"), warnings=r.warnings[:3])
+    if opt.get("ring"):
+        row["hole"] = hole(r.fields(), pins[0], geo.get("pr", 1.5), geo.get("cham", 0.0), geo.get("pe", post.PIN_END), geo.get("swap", False), geo.get("dep", 0.0))
     D = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     D[spec] = row
     OUT.write_text(json.dumps(D, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(spec, r.key, row["nodes"], json.dumps(row["zones"]), row["equilibrium"], row["warnings"], flush=True)
 
 
+def reread():
+    """The hole's table again from the finished solves (no new solve)."""
+    D = json.loads(OUT.read_text(encoding="utf-8"))
+    for spec, row in D.items():
+        if "hole" in row:
+            g = dict(kv.split("=") for kv in spec.split(":")[5].split(","))
+            v = {k: float(x) for k, x in g.items()}
+            row["hole"] = hole(fe.load(row["key"]).fields(), (v["px"], v["py"]), v["pr"], v["cham"], v.get("pe", post.PIN_END), v.get("swap") == 1, v["dep"])
+    OUT.write_text(json.dumps(D, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["reread"]:
+        sys.exit(reread())
     for s in sys.argv[1:]:
         try:
             one(s)

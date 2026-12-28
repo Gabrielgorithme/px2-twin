@@ -20,6 +20,7 @@ AX = (7.6398, -20.1509)                     # post axis in the part's own axes; 
 WEB, TOP, SEAT, END = 2.5, 6.5, 31.6, 36.6  # z: web face, flange top, M5 head's seat, post's end
 M3 = [(-8.5, 0.0), (8.5, 0.0), (0.0, -8.5)]
 FLAT = 9.5
+RING_R = 0.25                               # half width of the refined band round a contact edge
 PIN_END = 6.0                               # 3 x 12 pin, middle of its length on z = 0
 TIGHT = 0.0005                              # flange hole drawn 0.5 um tight on the pin (radius): contact from the first iteration
 PRESS = 0.0005                              # drawn overlap of touching faces, so contact holds from the first iteration
@@ -57,11 +58,11 @@ def outline(occ, z, db, rb):
     return occ.addPlaneSurface([occ.addCurveLoop(r + m + l + [arc(P["a", -1], n10, P["a", 1])])])
 
 
-def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, cham=0.0, px=7.0, py=-5.7, pr=1.5, dep=None, swap=False, slack=0.0):
+def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, cham=0.0, px=7.0, py=-5.7, pr=1.5, dep=None, swap=False, slack=0.0, pe=PIN_END):
     """db: the back's round moved this far away from the limb. cham: 45 degree break on the flange's pin holes, at the web.
     px, py, pr: the pins' places (s +-px, n py) and radius; dep: depth of the flange's holes from below (None: right through).
     slack: the post's holes this much bigger than the pins (radius), pushed up against them on the side that loads them.
-    swap: the pins glued in the post and loose in the riser, to read the riser's hole in contact."""
+    pe: the pins' end (z). swap: the pins glued in the post and loose in the riser, to read the riser's hole in contact."""
     occ = gmsh.model.occ
     pins_at, r_hole = [(px, py), (-px, py)], pr - TIGHT
 
@@ -95,7 +96,7 @@ def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, cham=
     web = [cyl(0, 0, 0, WEB, 16)]
     web, _ = occ.cut(web, [cyl(0, 0, -1, 4, 5.0 if kind == "today" else dhole / 2)] + ([cyl(x, y, -1, 4, 1.55) for x, y in M3] if kind == "today" else []))
     if kind != "today":
-        pins = [cyl(x, y, 0, PIN_END, pr) for x, y in pins_at]
+        pins = [cyl(x, y, 0, pe, pr) for x, y in pins_at]
         if swap:
             hole = [cyl(x, y, -1, WEB, r_hole) for x, y in pins_at] + [(3, occ.addCone(x, y, WEB + 0.1, 0, 0, -cham - 0.1, r_hole + cham + 0.1, r_hole)) for x, y in pins_at if cham]
             occ.cut(web, hole)
@@ -109,7 +110,7 @@ def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, cham=
     occ.synchronize()
 
 
-def sizes(kind, h, root, mouth, pins, pr):
+def sizes(kind, h, root, mouth, pins, pr, ring=0.0, cham=0.0, pe=PIN_END, swap=False, arc=False):
     out = [f"{2.2 * h}+0.4*Max(0,Max(z-3.2,Sqrt(x^2+y^2)-12.4))",           # the flange's seat stays coarse: every face pair there costs time
            f"{root}+0.5*Max(0,Max(Abs(z-{TOP + 1.3})-1.4,Abs(x)-8))"]
     if kind != "today":
@@ -117,11 +118,18 @@ def sizes(kind, h, root, mouth, pins, pr):
     if mouth:                               # the loaded hole's mouth, on the side that presses the pin
         x, y = pins[0]
         out.append(f"{mouth}+0.5*Max(0,Sqrt((x-{x})^2+(y-({y + pr}))^2+(z-{WEB + 0.3})^2)-1.0)")
+    if ring:                                # both edges of the pin's contact in the loaded hole (chamfer's top, pin's end), all the way round the side that presses
+        x, y = pins[0]
+        away = f"y-({y})-0.8" if swap else f"{y}-0.8-y"                    # the web is pressed on the other side of the pin
+        for z in ((WEB - cham,) if swap else (WEB + cham, pe)):
+            fine = ring if z != pe else max(ring, 0.3)          # the pin's end never governs
+            out.append(f"{fine}+0.7*Max(0,Sqrt((Sqrt((x-({x}))^2+(y-({y}))^2)-{pr})^2+(z-{z})^2)-{RING_R})+0.5*Max(0,{away})" + (f"+0.5*Max(0,x-({x})-0.5)" if arc else ""))
     return out
 
 
-def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, plastic=False, peak=None, name=None, **geo):
-    """F: push of one limb (N) at s = sc; clamp: the M5's force (N, whole screw)."""
+def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, ring=0.0, arc=False, plastic=False, peak=None, name=None, **geo):
+    """F: push of one limb (N) at s = sc; clamp: the M5's force (N, whole screw). ring: element size at the loaded hole's contact edges (arc: only the quarter towards the M5 and a bit past it, where the peak sits).
+    The mesher refuses sizes under a tenth of its global size (0.3 mm here) unless a `refine` ball asks for them: `mouth` under 0.3 never took effect."""
     pr = geo.get("pr", 1.5)
     pins = [(geo.get("px", 7.0), geo.get("py", -5.7)), (-geo.get("px", 7.0), geo.get("py", -5.7))]
     near = [[-13, -13, 0], [13, 13, 3]]
@@ -135,7 +143,7 @@ def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, plastic=Fals
         fix.append(fe.fix([{"cyl": [[x, y, 0], [0, 0, 1], 1.55], "tol": 0.005, "body": 0, "box": [[x - 2, y - 2, 2], [x + 2, y + 2, 4.5]]} for x, y in M3], "xy"))
     else:
         for i, (x, y) in enumerate(pins):
-            b = [[x - pr - 0.5, y - pr - 0.5, WEB - 0.01], [x + pr + 0.5, y + pr + 0.5, PIN_END + 0.02]]
+            b = [[x - pr - 0.5, y - pr - 0.5, WEB - 0.01], [x + pr + 0.5, y + pr + 0.5, geo.get("pe", PIN_END) + 0.02]]
             if geo.get("swap"):
                 b = [[x - pr - 0.5, y - pr - 0.5, -0.1], [x + pr + 0.5, y + pr + 0.5, WEB + 0.01]]
                 con.append(fe.contact({"cyl": [[x, y, 0], [0, 0, 1], pr - TIGHT], "tol": 0.003, "body": 1, "box": b}, {"cyl": [[x, y, 0], [0, 0, 1], pr], "tol": 0.003, "body": 2 + i, "box": b}, 0.0, K))
@@ -144,6 +152,8 @@ def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, plastic=Fals
             con.append(fe.contact({"cyl": [[x, y - sl, 0], [0, 0, 1], pr - TIGHT + sl], "tol": 0.003, "body": 0, "box": b}, {"cyl": [[x, y, 0], [0, 0, 1], pr], "tol": 0.003, "body": 2 + i, "box": b}, 0.0, K))
     soft = {**AL6061, "name": "6061-T6 ep", "plastic": [[276.0, 0.0], [310.0, 0.08]]} if plastic else AL6061      # curve assumed
     mats = [soft, AL7075] + ([] if kind == "today" else [STEEL, STEEL])
+    cham, swap = geo.get("cham", 0.0), geo.get("swap", False)
+    extra = {"refine": [{"at": [pins[0][0] - 0.86 * pr, pins[0][1] + (-0.5 if swap else 0.5) * pr, WEB + (-cham if swap else cham)], "r": 0.3, "h": ring}]} if ring else {}
     return dict(name=name or f"retflat_{kind}", geometry={"py": "docs.retainer_flat.post:build", "args": {"kind": kind, **geo}, "cache_tag": "g1"}, material=mats,
-                h=3.0 * h, fields=sizes(kind, h, root, mouth, pins, pr), curvature=8, high_order_optimize=0, fix=fix, contacts=con, loads=loads, first_inc=0.5, converge=False, straighten_bad=True,
-                peak_in=peak or {"box": [[-12, -12, TOP + 0.05], [12, 9, 14]]})
+                h=3.0 * h, fields=sizes(kind, h, root, mouth, pins, pr, ring, cham, geo.get("pe", PIN_END), swap, arc), curvature=8, high_order_optimize=0, fix=fix, contacts=con, loads=loads, first_inc=0.5, converge=False, straighten_bad=True,
+                peak_in=peak or {"box": [[-12, -12, TOP + 0.05], [12, 9, 14]]}, **extra)

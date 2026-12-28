@@ -39,8 +39,8 @@ def top(ax, new):
     ax.add_patch(Circle((0, 0), 2.55, fc="white", ec=EDGE))
     if new:
         for s in (-7.5, 7.5):
-            ax.add_patch(Circle((s, 1.2), 2.5, fc=RED, ec=EDGE, zorder=6, alpha=.85))
-        ax.annotate("two steel pins,\nhidden under the post", xy=(-7.9, -1.0), xytext=(-16.8, -16.2), fontsize=13, color=RED, arrowprops=dict(arrowstyle="->", color=RED))
+            ax.add_patch(Circle((s, 2.0), 2.5, fc=RED, ec=EDGE, zorder=6, alpha=.85))
+        ax.annotate("two steel pins,\nhidden under the post", xy=(-7.9, -0.2), xytext=(-16.8, -16.2), fontsize=13, color=RED, arrowprops=dict(arrowstyle="->", color=RED))
         ax.annotate(f"back {DB:g} mm thicker", xy=(0.8, -4.85 - DB + 0.4), xytext=(1.5, -15.0), fontsize=13, arrowprops=dict(arrowstyle="->"))
         ax.annotate("flat edge", xy=(-5.5, 9.5), xytext=(-15, 12.4), fontsize=13, arrowprops=dict(arrowstyle="->"))
     else:
@@ -68,7 +68,7 @@ def side(ax, new):
         ax.fill([p[0] for p in P], [s * p[1] for p in P], fc=POST, ec=EDGE, lw=1.2)
     ax.add_patch(Rectangle((-2.5, -24), 5, 48, fc="#5b6670", ec=EDGE, lw=.8))
     if new:
-        ax.add_patch(Rectangle((-1.3, -6), 5, 12, fc=RED, ls="--", **k))
+        ax.add_patch(Rectangle((-0.5, -6.5), 5, 13, fc=RED, ls="--", **k))
         ax.text(7.2, 13, "pin sits beside\nthe main screw", fontsize=13, color=RED)
     else:
         ax.add_patch(Rectangle((-10, -9.5), 3, 19, fc="#5b6670", **k))
