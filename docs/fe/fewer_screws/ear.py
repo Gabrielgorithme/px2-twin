@@ -84,14 +84,15 @@ def case(x0, y2, load, h, low=LOW, tall=TALL):
 def main(args):
     for a in args:
         x0, y2, load, h, *more = a.split(":")
-        r = fe.solve(case(float(x0), float(y2), load, float(h), *map(float, more)), where="local", quiet=True, timeout_s=1500)
+        r = fe.solve(case(float(x0), float(y2), load, float(h), *map(float, more)), where="local", quiet=True, timeout_s=2700)
         f = r.fields()
         X, vm = f["nodes"], f["vm"]
         n = np.unique(f["tets"][f["body"] == 0])
         d = np.min([np.hypot(X[n, 0] - x, X[n, 1] - y) for x, y in ((0, 0), (X2, float(y2)))], 0)
         hinge = np.hypot(X[n, 0] - HINGE[0], X[n, 2] - HINGE[1])
         ok = (d > 3.7) | (X[n, 2] > 2.6)
-        zones = {"plate, 0.5 off the screw heads": ok & (X[n, 2] < 2.51) & (X[n, 1] > -2.5), "bend and slot end": ok & (X[n, 1] <= -2.5) & (X[n, 2] < 5.0),
+        zones = {"plate, 0.5 off the screw heads": ok & (X[n, 2] < 2.51) & (X[n, 1] > -2.5), "bend and slot end": (d > 3.7) & (X[n, 1] <= -2.5) & (X[n, 2] < 5.0),
+                 "beside a screw head, 0.1 to 0.5 off its rim": (d > 3.3) & (d <= 3.7) & (X[n, 2] < 5.0),
                  "ear, 1 off the hinge thread": (X[n, 1] < -4.99) & (X[n, 2] >= 5.0) & (hinge > 1.8)}
         row = dict(key=r["key"], label="simulated", nodes=int(len(X)), volume_mm3=None)
         for w, m in zones.items():
