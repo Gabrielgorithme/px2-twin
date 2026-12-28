@@ -85,9 +85,16 @@ def solid(f, T=None, cut=None):
     return m, v
 
 
+def near(b, q):
+    try:
+        return trimesh.proximity.closest_point(b, q)[1]
+    except MemoryError:                                             # big triangles in a big mesh: fewer spots at a time
+        return np.concatenate([near(b, k) for k in np.array_split(q, 8)])
+
+
 def far(a, b, carry=None):
     p = np.vstack([trimesh.sample.sample_surface_even(a, 60000, seed=1)[0], a.vertices])
-    d = np.concatenate([trimesh.proximity.closest_point(b, q)[1] for q in np.array_split(p, 12)])
+    d = np.concatenate([near(b, q) for q in np.array_split(p, 12)])
     o = {"max": round(float(d.max()), 3), "p99": round(float(np.percentile(d, 99)), 3), "worst": []}
     seen = []
     for i in np.argsort(-d):
