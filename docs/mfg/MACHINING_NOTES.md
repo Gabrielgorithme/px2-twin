@@ -99,14 +99,45 @@ Source: PLATE-CAD and GUIDE-LUG, 2026-12-26 (CAD read back; stresses simulated o
 - Guide's top, where the flat rear strip runs into the 20 degree slope: **one long R20 round** (R2.0 before 12-27), 7 mm long. Contour it with the slope, same ball end mill,
   same set-up. No step or tight corner there: with R2.0 it was over the strength target in a dry fire (u 0.90).
 
-## Lever magnets: strip pocket in SliderBody_MidPlateV2 and its mirror, magnet pocket in ArmSpacer (hand bar)
+## Limb tip clamps (four: two left, two right), 7075-T6 (in the CAD since 2026-12-28)
 
-Source: LEVER-MAGNET, in the CAD since 2026-12-28 (SMALL-EDITS-CAD).
+**Measure the real limbs first, all four, thickness and width near the tip, then cut the pockets.** Pocket = thickness + 0.05 to 0.10, width + 0.10. Drawn 5.10 x 30.10 for a limb of 5.00 x 30.0. The old plastic spacer forgave a limb that was not 30.0 wide; the closed pocket doesn't. A limb that ends up loose: a 0.05 metal shim on the flat wall away from the axle.
 
-- Strip's pocket in each inner plate: 2 mm cutter, same set-up and depth as the guide's pockets.
+**Two set-ups on the mill, then the drill press.**
+1. *Pocket side:* pocket 17 deep, 4 mm end mill, ends full rounds R2.55; pocket mouth R1.5 all round; outline with its corners R4.55 and the 0.5 x 45 edges.
+   **Open the two ends of the pocket towards the mouth,** same cutter, same set-up, width stays 5.10. Steps of 0.5 mm in depth are fine.
+
+   | Depth below the mouth | 9 | 7 | 5 | 3 | 1.5 |
+   |---|---|---|---|---|---|
+   | Pocket length | 30.10 | 30.11 | 30.16 | 30.23 | 30.30 |
+
+   0.10 more at each end is the aim, 0.05 to 0.15 is good, 0.03 is too little. (If your pocket is not 30.10, add the same differences.)
+2. *Cam side:* the nose, the axle's hole and its edge in one go. Hole **6.05 x 8.5 deep, flat floor, milled round with a 4 mm end mill** in small steps to a hand fit on the finished axle. Not reamed: a reamer can't reach the floor. Never wider than 6.05: at 6.10 the axle leans twice as much. **Edge of the hole R1.0**: it carries the axle in a shot without a bolt. Not smaller: at R0.6 the wall already reaches its limit for 25 000 shots (simulated).
+   The small hole of 2.0 in the floor, off centre, is there to push a stuck axle out: drill it through.
+3. *Drill press:* the cross pin's hole through both walls in one pass, 2.9, then ream 3.0.
+- The edges on the back of the nose are broken by hand.
+- Write down the measured depth of each axle hole and mark the clamp: the axle is cut to it.
+
+**Limb's cross pin hole** (replaces the old way with the spacer and two tightened screws): push the limb to the bottom of the finished pocket and hold it there with a clamp. Drill 3.0 through the clamp's reamed holes, low feed, wood behind. Take the limb out, open its hole to 3.2, seal the edge with a thin coat of epoxy. The hole is 7.0 from the limb's end. Glass dust: mask, and wet or with a vacuum.
+- Corner at the bottom of the axle's hole: R0.5, a 4 mm cutter with a 0.5 corner. The axle's R1 end clears it.
+- **Look at the limb's edges too:** both ends of the pocket are full rounds now, drawn for limb edges of R2.5. A limb with square edges doesn't go in.
+
+## Lever arms, mid arms and trigger halves (BODY-PINS, TRIGGER-TOUCH; in the CAD since 2026-12-28)
+
+- **Hinge hole of each cocking arm: blind, from the inner face,** 3.3 deep, 1.0 mm of metal left outside. Its inner edge 0.3 round (countersink lightly, then a stone). The hub round the hole is R5.7.
+- Outer body plates: the lever pivot hole's outer edge 0.3 round, same tool.
+- Mid arms: the R1.0 round at the bottom of the scallop with a 2 mm ball, or a cutter of 3 mm or less with a R1 corner; it runs out with the cutter. No new set-up.
+- Trigger halves: the front edge's R1.0 and the 0.5 back chamfer follow the new line. The lower M3 x 4 sits 0.25 further back than before.
+- **Never mix old and new:** a trigger half or a mid arm cut to the old shape touches the other part at the rear stop.
+
+## Lever magnets: block magnet slot in SliderBody_MidPlateV2 and its mirror, magnet pocket in ArmSpacer (hand bar)
+
+Source: MAGNET-DISC, in the CAD since 2026-12-28 (BOW-EDITS-CAD). It replaces the steel strip.
+
+- Slot for the bought block (10 x 3 x 2) in each inner plate: 4.8 long x 2.2 high x 1.7 deep, 2 mm cutter, a separate cut in the same set-up as the guide's pockets.
+- **Try the bought block in both slots before the plate leaves the set-up.** It has only about 0.04 mm of play. Tight: open the slot about 0.05. Never press the block, it chips.
 - Hand bar: drill the screw holes first, mill the magnet's pocket last.
-- **The strip goes in before the inner plates close, with the bolt guide. Afterwards it can't.** A dab of epoxy stops the rattle.
-- Strip: plain steel 2 mm, 9 x 4.8. File its four long edges 1.2 (on the wide face) by 0.8 until it drops into the pockets by hand.
-- Fit the magnets after all filing. Let them snap together, mark the two faces that touch, and glue them so those faces look at each other.
-  Epoxy, no pressing (they chip).
+- **The block goes in before the inner plates close, with the bolt guide. Afterwards it can't, and it can't come out.** A spot of epoxy stops the rattle.
+- Fit the magnets after all filing. Stack all three as they snap together, pen dot on each upper face, fit every one with its dot up.
+- Glue the upper 6 x 2 under the block with epoxy: 1 mm past the block's rear edge, 2 mm past its front edge, middle of the gap. Glue the other in the hand bar. No pressing, they chip.
 - Check with calipers: upper magnet at least 0.3 inside the plates' lower edge, lower one at least 0.15 below the bar's top.

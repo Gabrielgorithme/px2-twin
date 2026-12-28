@@ -223,21 +223,23 @@ centre/cheek layer steps a bull-nose cutter ≥ R0.25.
 the trigger only, line 3 checks that the nut carries the string. The review's third line, pulling the trigger on Safe, stays on the bench (7b).]
 
 ## 8. Building the bow half: where a wrong part looks right (FRONT-SAFE, 12-27)
-Loads are `simulated`, screw sums are by hand; nothing has been tried yet. Bow at rest, never cocked. String and cables on and off: `docs/strings/BUILD_STRINGS.md` section 8.
+Loads are `simulated`, screw sums are by hand; nothing has been tried yet. Bow at rest, never cocked. String and cables on and off: `docs/strings/BUILD_STRINGS.md` section 8. The string comes off only together with both limb tips.
 
 **Never shoot without a bolt:** the string whips over and around the front and middle of the bow, up to 10 cm above it, the bolt guide can be thrown upward, and the string or a cable may break; keep face and fingers away
 from above the bow, from the stowed lever and from the cams. If it happens, replace string and cables, and check the guide, the hold-down arm's screw and the plate edges before the next shot. **A broken cord's ends are not covered by any
 simulation:** where they fly is not known, so eye protection at every shot. [DRYFIRE-HITS]
 
 1. **Cams: dot up on both sides, string level with the nut's groove.** A cam put on the other side turned over fits perfectly, but the string then runs about 4 mm too low. No dot in sight = wrong side.
-2. **Axle caps, eight screws: M4 x 10 socket head, grade 12.9, 2.8 N·m** (about 5.7 kg at the end of a 50 mm key). *New caps, 6.5 thick; waiting for Gabriel's yes.*
-   - Tap the clamp's holes (4.0 deep) to the bottom with a bottoming tap ground flat at its end. **Test without the cap: the screw must turn in 3.6 mm by hand** (6.4 left standing). It stops earlier: shorten its tip
-     by what is missing, but keep 3.1 mm of thread. A screw that bottoms feels tight and leaves the cap loose; an M4 x 12 always does, an M4 x 8 holds on 1.5 mm.
-   - Cap face to face on the clamp, no gap. Thread clean and dry, one drop of blue threadlocker, the two screws in turn, twice. Paint a line across head and cap.
-   - **Look at the eight paint lines after the first 10 shots, then at every session.** Lines straight: don't touch them, turning the screw again breaks the threadlocker. A line moved or a gap at the cap: bow at rest, limbs strapped,
-     clean, new drop, tighten again.
-   - After a dry fire: eight new screws, and look for a gap at each cap.
-   - *Old caps with M3 x 8 countersunk:* 12.9 only, 1.2 N·m. They are fine for shooting but **bend in a dry fire** and have only 2 mm of thread; an M3 x 10 bottoms, an M3 x 6 holds on nothing.
+2. **Limb tips: no caps, no screws. Two solid clamps, the cam and the axle go together on the table, before the limbs.**
+   - **Axle length.** Measure the depth of both clamps' closed holes. Length = the two depths + 9.2 + 0 to 0.2; aim for the upper half. **With holes of exactly 8.5 that is 26.3 to 26.4. Never under 26.2.** The axle's ends keep the clamps off the cam: there is 0.40 mm, a shot without a bolt uses 0.25 of it at 26.3 and all of it at 26.0 (simulated). Ends rounded R1.
+   - **Axle fit:** slides into both holes by hand, 0.025 all round (0.05 on the diameter), never 0.04 (0.08 on the diameter).
+   - **Order:** lower clamp, axle into it, cam with its bearing (dot up), string eye down on its post, upper clamp. No washers: the gap on each side of the cam stays empty. Turn the cam: it runs free and touches neither clamp.
+   - The axle is held only once both clamps are on the limbs. Until then it can fall out.
+   - Slide the tip onto both limbs, to the bottom of the pockets, limbs strapped (string sheet, section 8). Then **two cross pins, 3 x 10, tapped in lightly from the side the axle is on, flush. Four on the bow: count them.** Paint mark across each pin end.
+   - A pin that slides in by itself: clean and dry, one drop of retaining compound of medium strength.
+   - **After the first shots, take both tips off (string sheet, section 8) and look at the four limb ends in good light:** whitening or a dent about 15 mm from the end, on the face towards the axle; a fine line along the limb 2.5 mm in from either edge; marks on the edges over the last 2 mm. Take a photo and compare next time. **A line along the fibres: stop using that limb.** In a shot the pocket presses the limb to 0.63 of its strength (simulated, strength assumed for ordinary glass strip); poor glass has nothing left over.
+   - Paint marks on the four cross pins: look at them at every session. A broken mark means the pin moved: strap the limbs, push it back flush, one drop of retaining compound.
+   - **After a shot without a bolt:** both tips off, axles out by hand. A small dent where the axle presses is expected and accepted. A crack, or an axle that sticks: new clamp.
 3. **Limb cushions: no screw.** Pull the printed stud through the holder's hole from the inside until its head snaps out. If you still have a cushion with a hole: M3 x 8 only, an M3 x 10 presses its steel tip into the limb.
 4. **Rear limb holder: M4 x 8 only.** The rear screw's hole is blind, 8.5 deep: an M4 x 12 reaches exactly its floor (3.5 mm of holder under the head), so it can feel tight with the holder loose. Check that no paper goes under the holder.
 5. **Cable knob: foot (the smaller disc) down in its pocket, lip up, the same size on both sides.** Upside down it stands 1 mm out of its pocket and still tightens. Measure the lip with calipers before fitting: Ø18.0 is the smallest
@@ -256,7 +258,7 @@ Shapes of the 27 December CAD with the changes of LEVER-RING, LEVER-MAGNET, SMAL
 | 5 | Safety bolt: S0, S1, S2 on the rod with threadlocker, rod **1.0 below** the outer ends of S0 and S3; a 0.8 x 0.8 slot across the outer end of S0 and of S3 | cut-off wheel, calipers | S1, S2 3.98-4.00 outside |
 | 6 | Loose module for tests 0b, 0, 0c, 1 and 2: six plates on dry pins, nut, sear, trigger, both stops. Put the steel flat in **before** the second middle plate; the block can go on later, from above | pins by hand | §4's passes |
 | 7 | Take apart; plunger and trigger spring into the halves (step 2.8) | 2.5 key | the trigger pushes back |
-| 8 | **Now what can never go in later.** From inside, into the inner plates' slots: the thin rear sliders (4.3 x 0), the front 2 x 1 pair, the closer's trimmed pair, held by a spare 3 mm rod or tape until the pins come. **Rear ones: long end (5.53 from the pin) to the front.** Then between the plates: bolt guide, front lock, the magnet's steel strip and its magnet (LEVER-MAGNET) | none | guide does not rock (0.05-0.1 play, feeler) |
+| 8 | **Now what can never go in later.** From inside, into the inner plates' slots: the thin rear sliders (4.3 x 0), the front 2 x 1 pair, the closer's trimmed pair, held by a spare 3 mm rod or tape until the pins come. **Rear ones: long end (5.53 from the pin) to the front.** Then between the plates: bolt guide, front lock, **the small block magnet across the gap (10 x 3 x 2)** with the round 6 x 2 magnet glued under it (it can't go in or come out later). **Right way round:** let all three magnets snap together, a pen dot on each upper face, then fit every one with its dot up; the third goes in the hand bar | none | guide does not rock (0.05-0.1 play, feeler) |
 | 9 | Each carriage plate on the outside of its inner plate, head through the pocket, closer dowel and bush through the slot; spacer between the heads | M2.5 x 16 12.9, oiled, 0.57 N·m, 2 mm key: **only reachable now** | carriage runs the whole slot by hand |
 | 10 | **Steel flat across the two inner slots** | none | does not rock, 0.1 end play |
 | 11 | Middle plates, front spacers, outer plates | 2 x M3 x 25 and nuts | carriage still runs free |
@@ -264,7 +266,10 @@ Shapes of the 27 December CAD with the changes of LEVER-RING, LEVER-MAGNET, SMAL
 | 13 | Glue under 50 N, paint marks, stake (steps 2.9, 2.10, 2.10b) | Loctite 641, punch | 24 h |
 | 14 | Carriage pins from the **left**, head outside, through the outer pads, the carriage plates and, for the rear pin, the mid arm's eye. The outer edge of the left pads' bore broken 0.4 by hand (the head has a 0.3 round under it). The long end of the outer rear pads to the front. E-clip on the right | clips 2.3 and 4 | clip snaps in and turns; pin has 0.1-0.4 end play; latch catches before the rear stop |
 | 15 | Check the inner edge of both arms' hinge holes is rounded 0.3 (else countersink lightly and stone). Lever pivot (3 x 31.4) into the body, 3.2 out each side. Hold the lever **20 to 45° open**. Left arm onto the pivot with its crank pin through the mid arm's eye; right arm onto both pins from the right; hand bar last | 2 x M3 x 25, 2.5 key | lever folds and opens; neither pin can be seen |
-| 16 | Bracket, bolt hold arm, Tensioner, strings (bow half: §8) | 2 x M4 x 12 csk (2.5), M4 x 30 (3), M3 x 8 csk (2), M2 x 10 (1.5) | wings in front of the ends of pins C and D; foot 0.15 above the tang |
+| 15b | **Can the lever touch the trigger? Check it before any string is on**, and again after any work on the lever, the pads or the trigger. Both rear pads of the carriage in place. Pull the lever **hard** to its stop and hold it there | none | the trigger still moves loosely, with a gap you can see between lever and trigger. **No gap, or a trigger that feels held: stop, no string.** |
+| 16 | Bracket, bolt hold arm, Tensioner, strings together with the limb tips (bow half: §8 and the string sheet, section 8). **Not before 15b has passed** | 2 x M4 x 12 csk (2.5), M4 x 30 (3), M3 x 8 csk (2), M2 x 10 (1.5) | wings in front of the ends of pins C and D; foot 0.15 above the tang |
+
+Why 15b: a lever that pushes the trigger can let the full draw go. With a hard pull and everything on the bad side 0.16 mm is left at 120 N and 0.02 at 150 N (simulated, tolerances assumed); with the rear pads missing the lever could still fire the bow. **Never cock with arms or trigger halves cut to the old shapes.**
 
 **Taking apart.**
 - **Lever off** (bow uncocked, lever 20 to 45° open): hand bar's two screws out, right arm straight off sideways 5.5 mm (it touches nothing on the way, `simulated`; at 90° open it hits the handle's body, fully home it passes the middle plate with 0.4), a 1.4 punch in

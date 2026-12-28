@@ -1,6 +1,6 @@
 """BODY-PINS 2 of 5, cocking arms: (a) the hinge hole stops 1.0 short of the outer face, so the pivot pin can't leave; (b) the hub grows from R5.0 to R5.7, so that it stands
 0.85 over the end of the trigger's stop bolt at every lever angle (0.15 today). Left arm drawn, right arm (PlateArm_ M) derived. Run after LEVER-RING's arms_edit.py.
-(a) is one number: his hole feature on Sketch6 (3.05, 12.4 deep from part z 2.0) becomes 11.4 deep, flat bottom (his 2.5 end mill, same set-up as LEVER-RING's crank bore).
+(a) his hole feature on Sketch6 (3.05, through, placed on the outer face) is placed on the inner face, 3.3 deep, flat bottom (his 2.5 end mill, same set-up as LEVER-RING's crank bore).
 (c) the hole's inner edge gets a 0.3 round (corner-rounding cutter, or a countersink and a stone).
 (b) is one number too, in Sketch1; the scan of 23 December gives the values, not which is the hub: the candidates are tried and the hub's face is measured.
 Look at the result: if the arm's two straight edges follow the bigger round (they are tangent to it) all is well, run the swing check once; if they stay, the round leaves
@@ -23,30 +23,34 @@ def bore(d):
 
 
 def blind(d):
-    """12.4 to 11.4: by the profile's own dimension, else by the hole feature's end condition"""
-    try:
-        set_dim(d, DEPTH, value_mm=12.4 - FLOOR)
-    except Exception as e:
-        print("the depth is driven:", e)
-    if abs(bore(d) - 2 * math.pi * R * (INNER - OUTER - FLOOR)) < 0.05:
-        return "dimension"
-    hole = [f for f in features(d) if f.GetTypeName2() == "HoleWzd" and "Sketch6" in [cast(s, "IFeature").Name for s in (f.GetParents() or ())] + subs(f)]
-    assert len(hole) == 1, ("Sketch6's hole feature", [f.Name for f in hole])
+    """The hole's place moves from the outer face to the inner one, so it is drilled from the inside and stops FLOOR short of the outer face.
+    (Found on the copy, 12-28: his hole starts on the OUTER face, a shorter depth alone would have left it open there.)"""
+    hole = [f for f in features(d) if f.GetTypeName2() == "HoleWzd"]
+    assert len(hole) == 1, [f.Name for f in hole]
+    faces = [(i["area_mm2"], f) for f, i in find_faces(d, type="plane", normal=(0, 0, 1)) if abs(cast(f, "IFace2").GetClosestPointOn((C_X + 3) / 1e3, 0, INNER / 1e3)[2] * 1e3 - INNER) < 1e-4]
+    inner = max(faces, key=lambda q: q[0])[1]
+    sm = cast(d.SketchManager, "ISketchManager")
+    d.ClearSelection2(True)
+    assert feature(d, "3DSketch1").Select2(False, 0)
+    d.EditSketch()
+    sk = cast(sm.ActiveSketch, "ISketch")
+    rm = cast(sk.RelationManager, "ISketchRelationManager")
+    old = [r for r in (cast(q, "ISketchRelation") for q in rm.GetRelations(0) or ()) if r.GetRelationType() == C.swConstraintType_COINCIDENT]
+    assert sk.Is3D() and len(old) == 1 and rm.DeleteRelation(old[0])
+    p = [q for q in (cast(q, "ISketchPoint") for q in sk.GetSketchPoints2()) if abs(q.Z * 1e3 - OUTER) < 1e-3]
+    assert len(p) == 1 and p[0].SetCoords(C_X / 1e3, 0, INNER / 1e3)
+    d.ClearSelection2(True)
+    assert p[0].Select4(False, None) and cast(inner, "IEntity").Select4(True, None)
+    d.SketchAddConstraints("sgCOINCIDENT")
+    st = sk.GetConstrainedStatus()
+    sm.InsertSketch(False)
+    assert st == 3 and not rebuild(d), (st, whats_wrong(d))
     x = cast(hole[0].GetDefinition(), "IWizardHoleFeatureData2")
     assert x.AccessSelections(d, None)
     x.EndCondition = 0                                                   # blind
-    x.ThruHoleDepth = (12.4 - FLOOR) / 1e3
+    x.ThruHoleDepth = (INNER - OUTER - FLOOR) / 1e3
     assert hole[0].ModifyDefinition(x, d, None), "the hole feature refuses a blind depth"
-    return "end condition"
-
-
-def subs(f):
-    out, s = [], f.GetFirstSubFeature()
-    while s is not None:
-        s = cast(s, "IFeature")
-        out.append(s.Name)
-        s = s.GetNextSubFeature()
-    return out
+    return "drilled from the inside, %.1f deep" % (INNER - OUTER - FLOOR)
 
 
 def grow(d):

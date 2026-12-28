@@ -1,0 +1,14 @@
+{
+ "Boss-Extrude1": 5663.27,
+ "Fillet1 (R5)": 5770.57,
+ "NoseCorner (R7)": 5549.66,
+ "Cut-Extrude1 (bore)": 5305.3,
+ "Cut-Extrude2 (pin hole)": 5269.26,
+ "EndWall, no chamfer yet": 5713.04,
+ "each opening cut takes (before the mouth round)": 2.21,
+ "BlindBoreCornerR0.5 adds": 0.99,
+ "BoreMouth R1.0 takes": 4.38,
+ "DriftHole takes": 7.54,
+ "final": 5641.02,
+ "chamfers and mouth R1.5 together take": 56.67
+}
