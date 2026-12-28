@@ -1,6 +1,6 @@
 """LIMB-PRESS: CalculiX runs of the limb's end in the clamp (docs/limbclamp_one/pocket.py's model and loads), kept as keys in ccx.json.
 
-    python -m docs.limb_press.ccx new:shot old:shot ..."""
+    python -m docs.limb_press.ccx open:dry:0.7 open:shot:0.7 ..."""
 from __future__ import annotations
 
 import json
@@ -14,10 +14,10 @@ from tools import fe
 OUT = Path(__file__).resolve().parent / "ccx.json"
 
 
-def build(gmsh, shape="crown"):
-    """pocket.py's build with the crowned clamp in place of its new one."""
-    from docs.limb_press.shape import crowned
-    keep, P.clamp = P.clamp, lambda occ, lead=None: crowned(occ)
+def build(gmsh, shape="open"):
+    """pocket.py's build with the opened clamp in place of its new one."""
+    from docs.limb_press.shape import opened
+    keep, P.clamp = P.clamp, lambda occ, lead=None: opened(occ)
     try:
         P.build(gmsh, "new")
     finally:
@@ -25,11 +25,11 @@ def build(gmsh, shape="crown"):
 
 
 def case(shape, state, mesh=1.0):
-    if shape != "crown":
+    if shape != "open":
         return P.case(shape, state, mesh)
     c = P.case("new", state, mesh)
-    c["name"] = c["name"].replace("new", "crown")
-    c["geometry"] = dict(py="docs.limb_press.ccx:build", args=dict(shape="crown"), cache_tag="crown_11_010_14")
+    c["name"] = c["name"].replace("new", "open")
+    c["geometry"] = dict(py="docs.limb_press.ccx:build", args=dict(shape="open"), cache_tag="open_11_010_15")
     return c
 
 

@@ -405,7 +405,8 @@ def build_clamp(shape, h):
 
 def gap(L, old=False, play=0.10, crown=None, relief=None, steps=None, lead=None, mouth=1.5, wrap=True, zplay=None):
     """Free distance from each contact point of the centred limb to the pocket, along the limb's outward normal.
-    crown (x0, depth where the mouth's round begins): the wall falls away on a round from x0, all round the pocket's outline (wrap) or on the axle-side wall only. relief (z0, depth): it also falls away from z0 to the end round.
+    crown (x0, depth where the mouth's round begins): the wall falls away on a round from x0, all round the pocket's outline (wrap), only by its two
+    end rounds moving apart along the limb's width (wrap 'ends'), or on the axle-side wall only. relief (z0, depth): it also falls away from z0 to the end round.
     steps: the crown cut in flats of that length along x, as an end mill leaves it. lead (x0, R): LIMBCLAMP-ONE's failed R20 opening, all round."""
     x, n, xe = L["x"], L["n"], 20.0 - mouth
     side = abs(n[:, 0]) < 0.5
@@ -428,7 +429,10 @@ def gap(L, old=False, play=0.10, crown=None, relief=None, steps=None, lead=None,
         R = ((xe - x0) ** 2 + d**2) / (2 * d)
         s = xx if not steps else np.where(xx > x0, x0 + np.floor((xx - x0) / steps + 1e-6) * steps, xx)     # each flat at the depth of its inner end: metal left on
         c = np.maximum(s - x0, 0) ** 2 / (2 * R)
-        if wrap:
+        if wrap == "ends":
+            m = g[side] - play / 2                  # the mouth's own round stays where it is: whichever is deeper
+            g[side] = play / 2 + np.maximum(m, (c * abs(n[:, 2]))[side])
+        elif wrap:
             g[side] += c[side]
         else:
             g[low] += (c * abs(n[:, 1]))[low]
@@ -453,7 +457,7 @@ def contact(L, C, g, state, twist=None, mu=0.0, scale=1.0, push=1.0):
             p = out[0]
             Nf = p[fl].sum()
             xw = (p * L["x"][:, 0])[low].sum() / p[low].sum()
-            r = base + np.array([0, 0, 0, 0, -math.copysign(min(mu * min(Nf, p[low].sum()) * (xw - 3.0), abs(My)), My), 0])
+            r = base + np.array([0, 0, 0, 0, -math.copysign(min(mu * min(Nf, p[low].sum()) * (xw - 3.0), abs(My * scale)), My), 0])
             out = _solve(L, C, g, u0, r)
     return out
 
@@ -607,7 +611,8 @@ OUT = HERE / "press.json"
 # pocket.py's CalculiX runs that this model is held against: same limb (one stiffness in every direction), friction 0.15
 CCX = {"new:dry:0.7": ("one-piece", "iso", {}), "new:dry": ("one-piece", "iso", {}), "old:dry": ("today", "iso", {}), "lead:dry": ("one-piece", "iso", dict(lead=(15.0, 20.0))),
        "new:dry:E12": ("one-piece", "iso12", {})}
-SHAPES = {"today": ("old", {}), "one-piece": ("new", {}), "crowned": ("new", dict(crown=(11.0, 0.10), mouth=1.4))}
+# today: slot and plastic spacer; one-piece: LIMBCLAMP-ONE's pocket; crowned: that pocket opening all round towards the mouth; opened: only its two ends
+SHAPES = {"today": ("old", {}), "one-piece": ("new", {}), "crowned": ("new", dict(crown=(11.0, 0.10), mouth=1.4)), "opened": ("new", dict(crown=(11.0, 0.10), wrap="ends"))}
 BASE = dict(k=1.0, mat="nom", h=1.4)
 
 
@@ -624,12 +629,17 @@ def cases():
                 out.append((f"{n}|{st}|{w}", n, st, kw, {}, BASE))
             for pl in (0.05, 0.15):
                 out.append((f"{n}|{st}|mu 0.0|play {pl}", n, st, {}, dict(play=pl), BASE))
+    # the one-piece clamp is lighter and its first peak in the shot lower (docs/limbclamp_one/shot.json, 154 gr: axle 1766 -> 1460 N)
+    for n in ("one-piece", "opened"):
+        for mu in (0.0, 0.15):
+            out.append((f"{n}|shot|mu {mu}|at its own load, x 0.827|fine", n, "shot", dict(mu=mu, scale=1460 / 1766), {}, dict(BASE, k=0.75)))
     for st in ("dry", "shot"):
         out.append((f"one-piece|{st}|mu 0.0|clamp fine", "one-piece", st, {}, {}, dict(BASE, h=1.0)))
-        for d in (0.03, 0.05, 0.07, 0.12, 0.15):
-            for mu in (0.0, 0.15):
-                out.append((f"crowned|{st}|mu {mu}|depth {d}", "crowned", st, dict(mu=mu), dict(crown=(11.0, d)), BASE))
-        out.append((f"crowned|{st}|mu 0.0|cut in 0.5 mm steps", "crowned", st, {}, dict(steps=0.5), BASE))
+        for n in ("crowned", "opened"):
+            for d in (0.03, 0.05, 0.07, 0.12, 0.15):
+                for mu in (0.0, 0.15):
+                    out.append((f"{n}|{st}|mu {mu}|depth {d}", n, st, dict(mu=mu), dict(crown=(11.0, d)), BASE))
+            out.append((f"{n}|{st}|mu 0.0|cut in 0.5 mm steps", n, st, {}, dict(steps=0.5), BASE))
         out.append((f"crowned|{st}|mu 0.0|axle-side wall only", "crowned", st, {}, dict(wrap=False), BASE))
         out.append((f"crowned|{st}|mu 0.0|and falling away before z 12.55 by 0.03", "crowned", st, {}, dict(relief=(9.5, 0.03)), BASE))
     return out
