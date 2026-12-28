@@ -1,0 +1,93 @@
+{
+ "label": "simulated",
+ "limit_MPa": 338.0,
+ "case": "cocking to the rear stop, E37, fatigue",
+ "rows": {
+  "Rcoarse": {
+   "today": {
+    "fe_key": "a1e7a025f7f5677d",
+    "n_nodes": 126337,
+    "converged": null,
+    "change_pct": null,
+    "lane": {
+     "MPa": 285.1,
+     "u": 0.843,
+     "at_B": [
+      4.3,
+      -8.08,
+      9.63
+     ]
+    },
+    "recess": {
+     "MPa": 285.7,
+     "u": 0.845,
+     "at_B": [
+      2.65,
+      -7.53,
+      12.85
+     ]
+    },
+    "front_edge": {
+     "MPa": 281.7,
+     "u": 0.833,
+     "at_B": [
+      4.35,
+      -8.09,
+      9.63
+     ]
+    },
+    "elsewhere": {
+     "MPa": 230.5,
+     "u": 0.682,
+     "at_B": [
+      2.34,
+      -9.6,
+      12.23
+     ]
+    }
+   },
+   "soft": {
+    "fe_key": "5b5589075a55c19b",
+    "n_nodes": 126933,
+    "converged": null,
+    "change_pct": null,
+    "lane": {
+     "MPa": 285.5,
+     "u": 0.845,
+     "at_B": [
+      4.25,
+      -8.08,
+      9.63
+     ]
+    },
+    "recess": {
+     "MPa": 282.0,
+     "u": 0.834,
+     "at_B": [
+      2.61,
+      -7.53,
+      12.88
+     ]
+    },
+    "front_edge": {
+     "MPa": 283.6,
+     "u": 0.839,
+     "at_B": [
+      4.32,
+      -8.1,
+      9.5
+     ]
+    },
+    "elsewhere": {
+     "MPa": 230.5,
+     "u": 0.682,
+     "at_B": [
+      2.4,
+      -9.7,
+      12.2
+     ]
+    }
+   }
+  }
+ }
+}

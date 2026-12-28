@@ -1,0 +1,42 @@
+{
+ "label": "simulated",
+ "quantity": "von Mises soft / today at the same points",
+ "rows": {
+  "R, slot corner": {
+   "points": 14299,
+   "median": 1.0097,
+   "hottest_tenth_median": 1.0113,
+   "scatter_1sd": 0.0041
+  },
+  "R, second spot": {
+   "points": 2343,
+   "median": 1.0007,
+   "hottest_tenth_median": 0.9917,
+   "scatter_1sd": 0.0205
+  },
+  "Rcoarse, slot corner": {
+   "points": 2390,
+   "median": 1.0089,
+   "hottest_tenth_median": 1.0101,
+   "scatter_1sd": 0.0075
+  },
+  "Rcoarse, second spot": {
+   "points": 2366,
+   "median": 1.0002,
+   "hottest_tenth_median": 1.001,
+   "scatter_1sd": 0.0162
+  },
+  "L, slot corner": {
+   "points": 462,
+   "median": 1.0113,
+   "hottest_tenth_median": 1.0204,
+   "scatter_1sd": 0.0175
+  },
+  "L, second spot": {
+   "points": 1165,
+   "median": 1.0123,
+   "hottest_tenth_median": 1.023,
+   "scatter_1sd": 0.0096
+  }
+ }
+}

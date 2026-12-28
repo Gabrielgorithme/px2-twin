@@ -1,4 +1,4 @@
-"""OTHER-EDGES: both carriage plates with the soft chin (R5) in the cases that rated today's, same loads, supports and mesh.
+"""OTHER-EDGES: both carriage plates with the soft chin (two R3.0; plate_r5.json holds the R5 tried first) in the cases that rated today's, same loads, supports and mesh.
     python docs/cad/OTHER-EDGES/plate_fe.py R Rcoarse L      -> plate_fe.json     (Winder)
 Right: PLATE-ROUNDS-CAD's saved plate (rows saved, saved_coarse). Left: PLATE-CORNER-FILLET's L r 0.75. Cocking to the rear stop, E37. Simulated."""
 import importlib.util
@@ -73,7 +73,7 @@ def case_of(tag):
         case["refine"] += [dict(at=[4.3, -8.09, 9.55], r=0.8, h=h)]
         if h > 0.1:
             case.update(converge=False)
-    case.update(name="oe_" + tag, geometry={"step": soft_step(side).relative_to(REPO).as_posix()})
+    case.update(name="oe3_" + tag, converge=False, geometry={"step": soft_step(side).relative_to(REPO).as_posix()})
     return case
 
 

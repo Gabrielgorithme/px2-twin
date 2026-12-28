@@ -14,7 +14,7 @@ sys.path[:0] = [str(HERE)]
 import edges as E  # noqa: E402
 import pick  # noqa: E402
 
-CHIN_R, NOTCH_R, WEB_R, BEVEL = 5.0, 6.0, 3.0, 0.5
+CHIN_R, NOTCH_R, WEB_R, BEVEL = 3.0, 4.0, 3.0, 0.5
 # right plate's part frame -> frame B, stowed: docs/cad/PLATE-ROUNDS-CAD/recess_fe.py
 R_PB, T_PB = np.array([[-0.987496, 0, -0.157643], [0.157643, 0, -0.987496], [0, -1, 0]]), np.array([11.770, -7.165, -25.266])
 o = gmsh.model.occ
@@ -80,23 +80,23 @@ def circle(face_bb):
 
 
 def chin_tool(near, r, z0, dz, axis=2):
-    """What comes off the plate's front corner. near: E.CHIN laid on this plate, good to 0.05; the four corners are read from its own vertices, so
-    the cut leaves no hair along the two edges. axis 2: outline in x, y (part frames); axis 1: in x, z (frame B)."""
+    """What comes off the plate's front corner: its two points rounded r. near: E.CHIN laid on this plate, good to 0.05; the four corners are read from
+    its own vertices, so the cut leaves no hair along the edges. axis 2: outline in x, y (part frames); axis 1: in x, z (frame B).
+    Returns the tools and [(centre, tangent point, tangent point)] of both rounds."""
     ij = [0, 1] if axis == 2 else [0, 2]
     V = np.array([gmsh.model.getValue(0, t, []) for _, t in gmsh.model.getEntities(0)])[:, ij]
     a, b, c, d = (V[np.linalg.norm(V - q, axis=1).argmin()] for q in near)
     assert max(np.linalg.norm(x - q) for x, q in zip((a, b, c, d), near)) < 0.05
-    u, w = (b - a) / np.linalg.norm(b - a), (c - d) / np.linalg.norm(c - d)
-    X = E.corner(a, u, d, w)
-    half = math.acos(np.clip(-u @ -w, -1, 1)) / 2
-    t = r / math.tan(half)
-    m = -(u + w) / np.linalg.norm(u + w)
-    cc, t1, t2 = X + m * r / math.sin(half), X - u * t, X - w * t
-    n1, n2 = (t1 - cc) / r, (t2 - cc) / r                                 # out of the plate
-    loop = [t1, cc, t2, t2 + n2, X - 4 * m, t1 + n1]
-    p = [o.addPoint(q[0], q[1], z0) if axis == 2 else o.addPoint(q[0], z0, q[1]) for q in loop]
-    f = o.addPlaneSurface([o.addCurveLoop([o.addCircleArc(p[0], p[1], p[2])] + [o.addLine(p[i], p[(i + 1) % 6]) for i in (2, 3, 4, 5)])])
-    return [x for x in o.extrude([(2, f)], *((0, 0, dz) if axis == 2 else (0, dz, 0))) if x[0] == 3], cc, t1, t2
+    tools, arcs = [], []
+    for X, e, f in ((b, a, c), (c, b, d)):                                # corner, the far ends of its two edges
+        cc, t1, t2, m = E.round_of(X, e, f, r)
+        n1, n2 = (t1 - cc) / r, (t2 - cc) / r                             # out of the plate
+        loop = [t1, cc, t2, t2 + n2, X - 4 * m, t1 + n1]
+        p = [o.addPoint(q[0], q[1], z0) if axis == 2 else o.addPoint(q[0], z0, q[1]) for q in loop]
+        s = o.addPlaneSurface([o.addCurveLoop([o.addCircleArc(p[0], p[1], p[2])] + [o.addLine(p[i], p[(i + 1) % 6]) for i in (2, 3, 4, 5)])])
+        tools += [x for x in o.extrude([(2, s)], *((0, 0, dz) if axis == 2 else (0, dz, 0))) if x[0] == 3]
+        arcs.append((cc, t1, t2))
+    return tools, arcs
 
 
 def chin_on_right():
@@ -111,11 +111,11 @@ def plates():
         v, old = start(part)
         n0 = len(gmsh.model.getEntities(2))
         z = gmsh.model.getBoundingBox(*v[0])[2::3]
-        tool, cc, t1, t2 = chin_tool(near, CHIN_R, z[0] - 1, z[1] - z[0] + 2)
+        tool, arcs = chin_tool(near, CHIN_R, z[0] - 1, z[1] - z[0] + 2)
         v, _ = o.cut(v, tool)
         o.synchronize()
-        assert len(gmsh.model.getEntities(2)) == n0, "the short flat becomes the arc: same number of faces"
-        out[part] = end(part, v, old, dict(chin_R=CHIN_R, centre=cc.round(4).tolist(), tangent_points=[t1.round(4).tolist(), t2.round(4).tolist()]))
+        assert len(gmsh.model.getEntities(2)) == n0 + 2, "one new face per round"
+        out[part] = end(part, v, old, dict(chin_R=CHIN_R, rounds=[dict(centre=c.round(4).tolist(), tangent_points=[p.round(4).tolist(), q.round(4).tolist()]) for c, p, q in arcs]))
     return out
 
 

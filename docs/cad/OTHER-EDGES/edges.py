@@ -70,17 +70,23 @@ def arc(c, r, a0, a1, n=80):
 CHIN = np.array([[-17.10, 9.29], [-23.57, 1.19], [-23.34, -0.92], [-20.64, -6.49]])
 
 
+def round_of(X, e, f, r):
+    """round r in the corner X between the edges to e and f: centre, the two tangent points, direction into the metal"""
+    u, w = (e - X) / np.linalg.norm(e - X), (f - X) / np.linalg.norm(f - X)
+    half = math.acos(np.clip(u @ w, -1, 1)) / 2
+    m = (u + w) / np.linalg.norm(u + w)
+    return X + m * r / math.sin(half), X + u * r / math.tan(half), X + w * r / math.tan(half), m
+
+
 def chin(plate, r):
-    """plate outline with one arc r, tangent to both long edges, in place of the short flat"""
+    """plate outline with both ends of the short flat rounded r; (outline, [(centre, tangent, tangent)])"""
     a, b, c, d = CHIN
-    u, w = (b - a) / np.linalg.norm(b - a), (d - c) / np.linalg.norm(d - c)
-    X = corner(a, u, d, w)
-    half = math.acos(np.clip(u @ -w, -1, 1)) / 2                          # half the metal's angle at the tip
-    t = r / math.tan(half)
-    m = (-u + w) / np.linalg.norm(-u + w)
-    cc = X + m * r / math.sin(half)
-    tip = shapely.Polygon([X, X - u * t, cc, X + w * t]).difference(shapely.Point(cc).buffer(r, quad_segs=200))
-    return plate.difference(tip.buffer(1e-6)).buffer(-1e-3).buffer(1e-3), cc, X - u * t, X + w * t
+    arcs = []
+    for X, e, f in ((b, a, c), (c, b, d)):
+        cc, t1, t2, _ = round_of(X, e, f, r)
+        plate = plate.difference(shapely.Polygon([X, t1, cc, t2]).difference(shapely.Point(cc).buffer(r, quad_segs=200)).buffer(1e-6))
+        arcs.append((cc, t1, t2))
+    return plate.buffer(-1e-3).buffer(1e-3), arcs
 
 
 # --- front spacer: notch between the arc R29.94 (long upper edge) and the straight lower edge
@@ -126,8 +132,8 @@ if __name__ == "__main__":
     slot = shapely.box(-17.85, -0.2, -14.3, 3).intersection(plate.envelope.difference(shapely.Polygon(plate.exterior)))
     ring = shapely.Point(-16.05, 1.18)
     for r in (4, 5, 6, 7):
-        n, cc, t1, t2 = chin(plate, r)
-        print("chin", r, "centre", cc.round(3), t1.round(3), t2.round(3), "off", round(plate.area - n.area, 3), "mm2; arc to slot end", round(math.hypot(*(cc - [-16.05, 1.18])), 3))
+        n, arcs = chin(plate, r)
+        print("chin", r, [[p.round(3).tolist() for p in q] for q in arcs], "off", round(plate.area - n.area, 3), "mm2")
         for rn in (1.1, 4, 5, 6, 7, 8, 10):
             m, add = notch(spacer, rn)
             holes = min(shapely.Point(h).distance(shapely.difference(shapely.box(-25, 236, 0, 250), shapely.Polygon(m.exterior))) - 1.6 for h in ((-18, 246.19), (-1, 245.39)))
