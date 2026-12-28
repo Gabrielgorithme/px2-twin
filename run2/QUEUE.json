@@ -3901,6 +3901,25 @@
    "mem_class": "medium",
    "test_budget_min": 5,
    "audit": "quick"
+  },
+  {
+   "id": "SOLVE-HOST",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 30,
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py",
+   "title": "The solve PC in one settings file, ready for the new PC",
+   "spec": "run2/specs/SOLVE-HOST.md",
+   "acceptance": [
+    "No file: same as today, a stored case still hits the cache; a broken file stops loudly; new results name the PC that solved them."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "quick"
   }
  ]
 }
