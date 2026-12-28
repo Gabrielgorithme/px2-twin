@@ -4051,6 +4051,7 @@
    "needs_sw": "edit",
    "priority": 21,
    "deps": [
+    "BOLT-HINGE",
     "EAR-AND-NECK",
     "POST-ONE-KIND",
     "POST-WAY-ROUND",
@@ -4061,6 +4062,7 @@
     "OTHER-EDGES-CAD"
    ],
    "dep_reason": {
+    "BOLT-HINGE": "the hinge hole in the bracket",
     "EAR-AND-NECK": "final shape of the bracket and the middle arm",
     "POST-ONE-KIND": "one or two kinds of post",
     "POST-WAY-ROUND": "final places and depths of the pin holes",
@@ -4147,6 +4149,29 @@
    ],
    "est_h": 2,
    "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "BOLT-HINGE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 26,
+   "deps": [
+    "EAR-AND-NECK"
+   ],
+   "dep_reason": {
+    "EAR-AND-NECK": "the bracket's new ear and its script"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Does the bolt hold arm's hinge screw survive a dry fire?",
+   "spec": "run2/specs/BOLT-HINGE.md",
+   "acceptance": [
+    "The hinge's real load in a dry fire, and either a margin of 0.85 or the cheapest change that gives it."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
    "test_budget_min": 5,
    "audit": "light"
   }
