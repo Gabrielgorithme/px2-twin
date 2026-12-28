@@ -95,8 +95,12 @@ def arm(name, up=9.0, Ts=5050.0, h=0.4):
 
 FINAL = SHAPES["full_nopocket"]                                  # his edges, 2.0 out wide on both faces, no pocket under the middle
 WHOLE = {"new_5050": dict(TU.HOLES["hole_small"]), "new_5350": dict(TU.HOLES["hole_small"], Ts=5350.0)}
+LIGHT = dict(TU.HOLES["hole_small"], h=1.25, hk=2.0, hr=1.2, hm=0.0, hc=1.5)      # coarser at the knob, for this PC: it only has to carry the load to the submodels
+WHOLE |= {"now_light": LIGHT, "new_light": LIGHT, "new_light_5350": dict(LIGHT, Ts=5350.0)}
 SUB = {"rear": ([-219.2, 12.86, 22.0], [-224.3, 6.0, -213.0, 19.0]), "root_rear": ([-215.2, 21.16, 19.36], [-221.5, 15.5, -208.0, 27.0]),
        "front": ([-192.9, 21.49, 19.2], [-198.5, 15.5, -185.9, 25.5]), "old_pocket": ([-202.4, 4.5, 17.9], [-208.5, G.Y_SYM, -196.5, 9.0])}
+
+SUB_NOW = {"rear": DS.SPOTS["rear"], "pocket": DS.SPOTS["pocket"]}      # takeup.py's own two, to compare the light solve with its fine one
 
 
 @contextlib.contextmanager
@@ -114,16 +118,29 @@ def whole_build(gmsh, shape=None, sha_new="", **p):
         TU.hole_build(gmsh, **p)
 
 
-def whole(name):
-    """takeup.py's hole_small, the same joint, cable and clamp, with the new arm."""
-    from tools import fe
-    kw = WHOLE[name]
+def shape_of(name):
+    return NOW if name.startswith("now") else FINAL
+
+
+def whole_case(name):
+    """takeup.py's hole_small, the same joint, cable and clamp, with the new arm (now_: today's)."""
+    from tools import fe  # noqa: F401
+    kw, FINAL = WHOLE[name], shape_of(name)  # noqa: N806
     with TU.part(TU.HOLE):
         c = DR.case("TCH_" + name, **kw)
     a = dict(c["geometry"]["args"], shape=FINAL, sha_new=sha(FINAL))
     c["geometry"] = {"py": "docs.dryfire.parts.chamfer:whole_build", "cache_tag": "c1", "args": a}
     c["refine"] += [dict(at=at, r=2.0, h=0.4) for at, _ in SUB.values()] + [dict(at=at, r=2.0, h=0.6) for k, at in MORE.items() if "end" in k]
-    r = fe.solve(c, where="winder", timeout_s=7200, quiet=True)
+    if "light" in name:
+        c["refine"] = [dict(b, h=max(b["h"], 1.1)) for b in c["refine"]]
+        c["h"] = 3.0
+    return c
+
+
+def whole(name):
+    from tools import fe
+    kw = WHOLE[name]
+    r = fe.solve(whole_case(name), where="local" if "light" in name else "winder", timeout_s=7200, quiet=True)
     t, g = T.sc.increments(r)[-1]
     X, vm = g["nodes"], g["vm"]
     nb = np.isin(np.arange(len(X)), np.unique(g["tets"][g["body"] == 0]))
@@ -142,16 +159,16 @@ def sub_build(gmsh, box, shape=None, sha=""):
 
 def sub(name):
     from tools import fe
-    key = load()["whole"][name]["key"]
-    for s, (at, box) in SUB.items():
-        with new_wing(FINAL):
+    key, shape = load()["whole"][name]["key"], shape_of(name)
+    for s, (at, box) in (SUB if shape is FINAL else SUB_NOW).items():
+        with new_wing(shape):
             planes = DS.cuts(box)
         fix = [fe.fix(fe.plane(a, v), "y") if abs(v - G.Y_SYM) < 1e-9 else fe.fix_field(fe.plane(a, v), key) for a, v in planes]
         row = {}
         for h in (0.25, 0.12):
             r = fe.solve(dict(name=f"TCH_sub_{name}_{s}_{int(h * 100)}", material=T.case("x", **DR.BASE)["material"][0], fix=fix, loads=[], h=1.2, refine=[dict(at=at, r=1.5, h=h)], curvature=0,
                               peak_in={"ball": [*at, 2.5]}, converge=False, second_order_linear=1, high_order_optimize=0,
-                              geometry={"py": "docs.dryfire.parts.chamfer:sub_build", "cache_tag": "c1", "args": {"box": box, "shape": FINAL, "sha": sha(FINAL)}}), where=WHERE, timeout_s=1800, quiet=True)
+                              geometry={"py": "docs.dryfire.parts.chamfer:sub_build", "cache_tag": "c1", "args": {"box": box, "shape": shape, "sha": sha(shape)}}), where=WHERE, timeout_s=1800, quiet=True)
             f = np.load(DS.CACHE / r["key"] / "fields.npz")
             row[f"h {h}"] = [*T.top(f["nodes"], f["vm"], np.linalg.norm(f["nodes"] - at, axis=1) < 2.5, 1)[0], r["key"], r["n_nodes"]]
         d = load().get("sub", {}).get(name, {})
