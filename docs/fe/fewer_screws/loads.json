@@ -1,0 +1,189 @@
+{
+ "label": "simulated on an assumed cushion stiffness, each instant solved as still",
+ "push_N_per_limb": {
+  "rest | 26 MPa": {
+   "solved": 1,
+   "not_solved": 0,
+   "largest": 162,
+   "least": 162
+  },
+  "full draw | 26 MPa": {
+   "solved": 1,
+   "not_solved": 0,
+   "largest": 192,
+   "least": 192
+  },
+  "shot 190 gr | 26 MPa": {
+   "solved": 67,
+   "not_solved": 0,
+   "largest": 198,
+   "least": 157
+  },
+  "dry fire | 26 MPa": {
+   "solved": 62,
+   "not_solved": 5,
+   "largest": 201,
+   "least": 156,
+   "why": {
+    "ValueError: root: contact iteration did not converge": 5
+   },
+   "bound_off_post": 250
+  },
+  "dry fire, stiffer cords | 26 MPa": {
+   "solved": 62,
+   "not_solved": 5,
+   "largest": 206,
+   "least": 156,
+   "why": {
+    "ValueError: root: contact iteration did not converge": 5
+   },
+   "bound_off_post": 208
+  },
+  "dry fire, one-piece clamps | 26 MPa": {
+   "solved": 61,
+   "not_solved": 6,
+   "largest": 201,
+   "least": 155,
+   "why": {
+    "ValueError: root: contact iteration did not converge": 6
+   },
+   "bound_off_post": 283
+  },
+  "shot, one-piece clamps | 26 MPa": {
+   "solved": 64,
+   "not_solved": 1,
+   "largest": 198,
+   "least": 181,
+   "why": {
+    "ValueError: root: contact iteration did not converge": 1
+   },
+   "bound_off_post": 329
+  },
+  "rest | 50 MPa": {
+   "solved": 1,
+   "not_solved": 0,
+   "largest": 311,
+   "least": 311
+  },
+  "full draw | 50 MPa": {
+   "solved": 1,
+   "not_solved": 0,
+   "largest": 359,
+   "least": 359
+  },
+  "shot 190 gr | 50 MPa": {
+   "solved": 65,
+   "not_solved": 2,
+   "largest": 370,
+   "least": 301,
+   "why": {
+    "ValueError: root: contact iteration did not converge": 2
+   },
+   "bound_off_post": 331
+  },
+  "dry fire | 50 MPa": {
+   "solved": 57,
+   "not_solved": 10,
+   "largest": 377,
+   "least": 299,
+   "why": {
+    "ValueError: root: contact iteration did not converge": 10
+   },
+   "bound_off_post": 339
+  },
+  "dry fire, stiffer cords | 50 MPa": {
+   "solved": 60,
+   "not_solved": 7,
+   "largest": 385,
+   "least": 299,
+   "why": {
+    "ValueError: root: contact iteration did not converge": 7
+   },
+   "bound_off_post": 340
+  },
+  "dry fire, one-piece clamps | 50 MPa": {
+   "solved": 59,
+   "not_solved": 8,
+   "largest": 376,
+   "least": 264,
+   "why": {
+    "ValueError: root: contact iteration did not converge": 8
+   },
+   "bound_off_post": 348
+  },
+  "shot, one-piece clamps | 50 MPa": {
+   "solved": 57,
+   "not_solved": 8,
+   "largest": 370,
+   "least": 346,
+   "why": {
+    "ValueError: root: contact iteration did not converge": 8
+   },
+   "bound_off_post": 430
+  },
+  "rest | 100 MPa": {
+   "solved": 1,
+   "not_solved": 0,
+   "largest": 617,
+   "least": 617
+  },
+  "full draw | 100 MPa": {
+   "solved": 0,
+   "not_solved": 1,
+   "why": {
+    "ValueError: root: contact iteration did not converge": 1
+   },
+   "bound_off_post": 448
+  },
+  "shot 190 gr | 100 MPa": {
+   "solved": 56,
+   "not_solved": 11,
+   "largest": 697,
+   "least": 598,
+   "why": {
+    "ValueError: root: contact iteration did not converge": 11
+   },
+   "bound_off_post": 448
+  },
+  "dry fire | 100 MPa": {
+   "solved": 41,
+   "not_solved": 26,
+   "largest": 712,
+   "least": 597,
+   "why": {
+    "ValueError: root: contact iteration did not converge": 26
+   },
+   "bound_off_post": 448
+  },
+  "dry fire, stiffer cords | 100 MPa": {
+   "solved": 39,
+   "not_solved": 28,
+   "largest": 728,
+   "least": 600,
+   "why": {
+    "ValueError: root: contact iteration did not converge": 28
+   },
+   "bound_off_post": 449
+  },
+  "dry fire, one-piece clamps | 100 MPa": {
+   "solved": 38,
+   "not_solved": 29,
+   "largest": 710,
+   "least": 587,
+   "why": {
+    "ValueError: root: contact iteration did not converge": 29
+   },
+   "bound_off_post": 448
+  },
+  "shot, one-piece clamps | 100 MPa": {
+   "solved": 21,
+   "not_solved": 44,
+   "largest": 698,
+   "least": 686,
+   "why": {
+    "ValueError: root: contact iteration did not converge": 44
+   },
+   "bound_off_post": 448
+  }
+ }
+}

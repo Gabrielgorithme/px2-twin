@@ -1,0 +1,60 @@
+{
+ "label": "hand calculation on simulated loads",
+ "M4 of the front holder, today:both:2690:el26:a": {
+  "push_per_cushion_N": 416,
+  "added_pull_N": 103,
+  "pull_range_rest_to_worst_N": 91,
+  "clamp_left_at_3059N": 2745,
+  "stress_MPa": 594,
+  "u_12_9": 0.54,
+  "u_8_8": 0.93,
+  "fatigue_amplitude_MPa": 5.2,
+  "into_riser_mm": 5.5,
+  "thread_used_mm": 4.8,
+  "thread_u": 0.3
+ },
+ "M4 of the front holder, today:both:2690:el52:a": {
+  "push_per_cushion_N": 633,
+  "added_pull_N": 366,
+  "pull_range_rest_to_worst_N": 197,
+  "clamp_left_at_3059N": 2738,
+  "stress_MPa": 594,
+  "u_12_9": 0.54,
+  "u_8_8": 0.93,
+  "fatigue_amplitude_MPa": 11.2,
+  "into_riser_mm": 5.5,
+  "thread_used_mm": 4.8,
+  "thread_u": 0.32
+ },
+ "M4 of the front holder, pock3_two:both:2690:el52:a": {
+  "push_per_cushion_N": 765,
+  "added_pull_N": 90,
+  "pull_range_rest_to_worst_N": 65,
+  "clamp_left_at_3059N": 2114,
+  "stress_MPa": 594,
+  "u_12_9": 0.54,
+  "u_8_8": 0.93,
+  "fatigue_amplitude_MPa": 3.7,
+  "into_riser_mm": 5.5,
+  "thread_used_mm": 4.8,
+  "thread_u": 0.3
+ },
+ "one screw breaks": {
+  "energy_in_cushions_J": 1.09,
+  "thrown_g": 12.0,
+  "speed_m_s": 13.5,
+  "turns_until_the_cushions_let_go": 1.6,
+  "note": "holder 7075, head and half shank, two cushions: about 12 g; all the energy taken as speed: upper bound"
+ },
+ "front pin 3 x 24": {
+  "load_N": 1720.0,
+  "shear_MPa": 162,
+  "u_shear": 0.2,
+  "u_pressure_lock_6061": 0.3,
+  "u_pressure_plates_7075": 0.16,
+  "u_tear_out_lock": 0.26,
+  "same_on_one_M3_core_MPa": 171,
+  "clamp_of_the_M3_left_N": 1667,
+  "bond_each_end_N": 92
+ }
+}
