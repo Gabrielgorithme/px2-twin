@@ -1,6 +1,9 @@
 """FEWER-SCREWS, the lever's middle arm: the front M3x8 between its two halves goes, with its holes and head recess. The rear one stays.
 PlateMidarmV2: the front circle of Sketch10 (thread hole). PlateMidarmV2_M (derived): its circle in Sketch2 (clear hole) and the open recess in Sketch1.
-A. Arm: M3x8-2 out. Works before or after TRIGGER-TOUCH's midarm_touch_edit.py, which must then not ask for the front hole any more (its FRONT checks).
+Then (EAR-AND-NECK, 28 December) the neck beside the eye gets 0.5 mm more metal on its back, both halves: two sizes of his Sketch1, no new feature. NeckBack_R (his R25 round
+the scallop, D19) 25 -> 25.5 about the same centre; NeckFlow_R (his R40 on to the elbow, D5) 40 -> 60, still tangent. Pocket, trigger side, eye and holes stay. Same set-up, same cutter.
+A. Arm: M3x8-2 out.
+Runs AFTER TRIGGER-TOUCH's midarm_touch_edit.py (that one checks the volumes and the front hole of today; the neck was sized on its shape).
 NOT RUN YET: first on a copy of the CAD folder (docs/cad/SMALL-EDITS-CAD/run_edit.py), then on his files.
 Read first: 25 December's export draws this screw 2.15 mm beside its hole; print() below gives the live figure, which leaves with the screw."""
 import math
@@ -14,6 +17,12 @@ SCREW = "M3x8-2"
 # metal that comes back: the thread hole 2.5 x 6.45; on the right 3.1 x 3.45 and the recess 3.0 deep, open to the edge (7774.444 + 63.32 - 116.61 - 7572.313)
 DV_LEFT = 31.66
 DV_RIGHT = 148.84
+# the neck: size now, size after, new name. Volume by model with the same outer round both times (docs/fe/fewer_screws/midarm.py, thicker): +290 per half; the round at the
+# elbow follows the new edge in SolidWorks its own way, so 8 either side
+NECK = {"D19": (25.0, 25.5, "NeckBack_R"), "D5": (40.0, 60.0, "NeckFlow_R")}
+NECK_C = {25.5: (-37.7759, -8.6776), 60.0: (-56.6457, 74.7141)}         # centres after, left half's x, y
+DV_NECK = 290.0
+DV_NECK_TOL = 8.0
 
 
 def segs(d, sketch):
@@ -51,6 +60,33 @@ def has(places, p):
     return any(math.dist(p, q) < 0.005 for q in places)
 
 
+def neck(left, right):
+    """0.5 mm more metal on the neck's back. Room afterwards over the lever's whole swing: 0.70 to PlateArm, folded (docs/cad/EAR-AND-NECK/neck_room.json)."""
+    activate(left)
+    assert "ScallopFoot" in [f.Name for f in features(left)], "run TRIGGER-TOUCH's midarm_touch_edit.py first"
+    was = [mass(d)["volume_mm3"] for d in (left, right)]
+    kept = [holes(left, 1.25), holes(right, 1.55), holes(right, 3.1)]
+    for n, (old, _, _) in NECK.items():
+        assert abs(dim(left, n + "@Sketch1")["value_mm"] - old) < 1e-4, (n, dim(left, n + "@Sketch1"))
+    for n in ("D5", "D19"):                                             # the long arc first: the R25.5 then only slides along it
+        set_dim(left, n + "@Sketch1", value_mm=NECK[n][1])
+    assert not rebuild(left), (whats_wrong(left), "a round of his that no longer fits at the elbow? Read which, do not drop it")
+    assert cast(feature(left, "Sketch1").GetSpecificFeature2(), "ISketch").GetConstrainedStatus() == 3
+    for n, (_, _, new) in NECK.items():
+        dim_rename(left, n + "@Sketch1", new)
+    activate(right)
+    assert not rebuild(right), whats_wrong(right)
+    for d, t in ((left, (0.0, 0.0)), (right, TO_M)):
+        for r, c in NECK_C.items():
+            got = [i["origin"] for _, i in find_faces(d, type="cylinder", radius_mm=r)]
+            assert any(math.dist((o[0] * 1e3, o[1] * 1e3), (c[0] + t[0], c[1] + t[1])) < 0.01 for o in got), ("arc not where it was sized", r, c, got)
+    assert kept == [holes(left, 1.25), holes(right, 1.55), holes(right, 3.1)], "a hole moved"
+    v = [mass(d)["volume_mm3"] for d in (left, right)]
+    dv = [b - a for a, b in zip(was, v)]
+    assert all(abs(q - DV_NECK) < DV_NECK_TOL for q in dv) and abs(dv[0] - dv[1]) < 0.5, (was, v, "expected", DV_NECK)
+    return {"volume_mm3": [was, v]}
+
+
 def places(a):
     return {c.Name2: [round(v, 9) for v in cast(c.Transform2, "IMathTransform").ArrayData[:12]] for c in components(a, top_only=True)}
 
@@ -86,6 +122,8 @@ def edit(root):
     v = [mass(d)["volume_mm3"] for d in (left, right)]
     assert abs(v[0] - was[0] - DV_LEFT) < 0.1 and abs(v[1] - was[1] - DV_RIGHT) < 0.5, (was, v, "expected", DV_LEFT, DV_RIGHT)
 
+    more = neck(left, right)
+
     a = open_doc(root + "/" + EDITS[2])
     activate(a)
     a.ForceRebuild3(False)
@@ -107,4 +145,4 @@ def edit(root):
     now = places(a)
     moved = [k for k in now if max(abs(p - q) for p, q in zip(now[k], pos[k])) > 1e-6]
     assert not moved and set(pos) - set(now) == {SCREW}, (moved, "did the front screw's mates also place the halves?")
-    return {"volume_mm3": [was, v], "screw_was_off_mm": off, "halves": clearance(a, "PlateMidarmV2-2", "PlateMidarmV2_M-1")}
+    return {"volume_mm3": [was, v], "neck": more, "screw_was_off_mm": off, "halves": clearance(a, "PlateMidarmV2-2", "PlateMidarmV2_M-1")}

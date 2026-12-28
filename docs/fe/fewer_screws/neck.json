@@ -1,0 +1,259 @@
+{
+ "one:snap:2.8:0.6": {
+  "key": "13e1ab7f3d583b90",
+  "label": "simulated, one density",
+  "nodes": 78988,
+  "opens_mm": 0.2633,
+  "opens_at": [
+   25.9,
+   7.0
+  ],
+  "opens_at_front_place_mm": 0.2331,
+  "opens_at_crank_mm": 0.0098,
+  "crank_moves_sideways_mm": 0.0,
+  "stress_away_from_pins_MPa": 591.4,
+  "at": [
+   -38.8,
+   8.0,
+   11.0
+  ],
+  "u": 1.29,
+  "warnings": [],
+  "neck_MPa": 591.4,
+  "neck_at": [
+   -38.78,
+   8.01,
+   11.01
+  ],
+  "neck_beyond_half_mm_MPa": 518.3,
+  "neck_u": 1.286
+ },
+ "half:snap:2.6:0.2": {
+  "key": "3571de4433c6732a",
+  "label": "simulated",
+  "nodes": 78648,
+  "neck_MPa": 687.3,
+  "neck_at": [
+   -38.8,
+   7.94,
+   0.0
+  ],
+  "neck_u": 1.494,
+  "half_mm_off_it_MPa": 528.7,
+  "arm_MPa": 687.3,
+  "arm_at": [
+   -38.8,
+   7.94,
+   0.0
+  ]
+ },
+ "half+0.5+60:snap:2.6:0.2": {
+  "key": "00ae0dabaefc699e",
+  "label": "simulated",
+  "nodes": 79666,
+  "neck_MPa": 560.0,
+  "neck_at": [
+   -38.8,
+   7.94,
+   0.0
+  ],
+  "neck_u": 1.217,
+  "half_mm_off_it_MPa": 478.0,
+  "arm_MPa": 560.0,
+  "arm_at": [
+   -38.8,
+   7.94,
+   0.0
+  ]
+ },
+ "half+0.4+50:snap:2.6:0.2": {
+  "key": "b5d62dff9516f97f",
+  "label": "simulated",
+  "nodes": 80758,
+  "neck_MPa": 596.4,
+  "neck_at": [
+   -38.8,
+   7.94,
+   0.0
+  ],
+  "neck_u": 1.296,
+  "half_mm_off_it_MPa": 487.0,
+  "arm_MPa": 596.4,
+  "arm_at": [
+   -38.8,
+   7.94,
+   0.0
+  ]
+ },
+ "half+0.5+60:snap:2.6:0.15": {
+  "key": "9cb25e3258f762c0",
+  "label": "simulated",
+  "nodes": 130538,
+  "neck_MPa": 590.1,
+  "neck_at": [
+   -38.8,
+   7.94,
+   0.0
+  ],
+  "neck_u": 1.283,
+  "half_mm_off_it_MPa": 500.5,
+  "arm_MPa": 590.1,
+  "arm_at": [
+   -38.8,
+   7.94,
+   0.0
+  ]
+ },
+ "half:snap:2.6:0.2:0.06": {
+  "key": "0fa65879c959d2f6",
+  "label": "simulated",
+  "nodes": 84425,
+  "neck_MPa": 759.7,
+  "neck_at": [
+   -38.85,
+   7.95,
+   0.0
+  ],
+  "neck_u": 1.652,
+  "half_mm_off_it_MPa": 511.0,
+  "arm_MPa": 759.7,
+  "arm_at": [
+   -38.85,
+   7.95,
+   0.0
+  ]
+ },
+ "half+0.5+60:snap:2.6:0.2:0.06": {
+  "key": "55e84d52806700cc",
+  "label": "simulated",
+  "nodes": 87191,
+  "neck_MPa": 620.1,
+  "neck_at": [
+   -38.85,
+   7.95,
+   0.0
+  ],
+  "neck_u": 1.348,
+  "half_mm_off_it_MPa": 499.8,
+  "arm_MPa": 620.1,
+  "arm_at": [
+   -38.85,
+   7.95,
+   0.0
+  ]
+ },
+ "half+0.5+60:snap:2.6:0.2:0.04": {
+  "key": "cb7268ce3aaf2f1f",
+  "label": "simulated",
+  "nodes": 95963,
+  "neck_MPa": 675.7,
+  "neck_at": [
+   -38.86,
+   7.95,
+   0.0
+  ],
+  "neck_u": 1.469,
+  "half_mm_off_it_MPa": 480.7,
+  "arm_MPa": 675.7,
+  "arm_at": [
+   -38.86,
+   7.95,
+   0.0
+  ]
+ },
+ "half:snapfree:2.6:0.2": {
+  "key": "c5ce74527faf08a1",
+  "label": "simulated",
+  "nodes": 78728,
+  "neck_MPa": 423.9,
+  "neck_at": [
+   -38.8,
+   7.94,
+   0.0
+  ],
+  "neck_u": 0.921,
+  "half_mm_off_it_MPa": 311.9,
+  "arm_MPa": 423.9,
+  "arm_at": [
+   -38.8,
+   7.94,
+   0.0
+  ]
+ },
+ "half+0.5+60:snapfree:2.6:0.2": {
+  "key": "96d9667e709e909b",
+  "label": "simulated",
+  "nodes": 79660,
+  "neck_MPa": 345.4,
+  "neck_at": [
+   -38.8,
+   7.94,
+   0.0
+  ],
+  "neck_u": 0.751,
+  "half_mm_off_it_MPa": 294.8,
+  "arm_MPa": 345.4,
+  "arm_at": [
+   -38.8,
+   7.94,
+   0.0
+  ]
+ },
+ "half+0.5+60:snapfree:2.6:0.15": {
+  "key": "e4e8789646b120de",
+  "label": "simulated",
+  "nodes": 130519,
+  "neck_MPa": 363.9,
+  "neck_at": [
+   -38.8,
+   7.94,
+   0.0
+  ],
+  "neck_u": 0.791,
+  "half_mm_off_it_MPa": 308.6,
+  "arm_MPa": 363.9,
+  "arm_at": [
+   -38.8,
+   7.94,
+   0.0
+  ]
+ },
+ "half+0.4+50:snapfree:2.6:0.2": {
+  "key": "8684c71d2d708aa5",
+  "label": "simulated",
+  "nodes": 80776,
+  "neck_MPa": 367.8,
+  "neck_at": [
+   -38.8,
+   7.94,
+   0.0
+  ],
+  "neck_u": 0.8,
+  "half_mm_off_it_MPa": 300.3,
+  "arm_MPa": 367.8,
+  "arm_at": [
+   -38.8,
+   7.94,
+   0.0
+  ]
+ },
+ "half:snapfree:2.6:0.15": {
+  "key": "05923636ab5258ad",
+  "label": "simulated",
+  "nodes": 129783,
+  "neck_MPa": 446.5,
+  "neck_at": [
+   -38.8,
+   7.94,
+   0.0
+  ],
+  "neck_u": 0.971,
+  "half_mm_off_it_MPa": 338.4,
+  "arm_MPa": 446.5,
+  "arm_at": [
+   -38.8,
+   7.94,
+   0.0
+  ]
+ }
+}
