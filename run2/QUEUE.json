@@ -3684,10 +3684,12 @@
     "STRING-FRONT",
     "RETAINER-FLAT",
     "BODY-PINS",
+    "MAGNET-DISC",
     "TRIGGER-TOUCH",
     "FEWER-SCREWS"
    ],
    "dep_reason": {
+    "MAGNET-DISC": "the magnet that replaces the strip",
     "TRIGGER-TOUCH": "the arm's or trigger's new edge",
     "CAD-RESYNC-MOUNT": "it reads the CAD in; these parts change after it",
     "SMALL-EDITS-CAD": "it saves the same assemblies and body plates",
@@ -3997,6 +3999,29 @@
    "mem_class": "medium",
    "test_budget_min": 15,
    "audit": "full"
+  },
+  {
+   "id": "MAGNET-DISC",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 29,
+   "deps": [
+    "SMALL-EDITS-CAD"
+   ],
+   "dep_reason": {
+    "SMALL-EDITS-CAD": "the magnet and strip as saved"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The lever's folding magnet with nothing to make in steel",
+   "spec": "run2/specs/MAGNET-DISC.md",
+   "acceptance": [
+    "No custom steel part: a bought magnet held by the plates' shape (or a bought pin), pull and clearances at least as today, sizes for the CAD."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "quick"
   }
  ]
 }

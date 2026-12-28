@@ -44,3 +44,5 @@ More from BODY-PINS' second audit (12-28):
 - Round the middle plate's pivot hole edge as the arm's (0.3, same tool, same set-up) if BODY-PINS' record allows it: that edge is over yield too when the lever snaps back (u 2.13 at 2708 N, elastic).
 
 From TRIGGER-TOUCH (12-28): draw the edge that keeps the cocking lever off the trigger at the rear stop, sizes in its handoff; read the gap back at the stop and over the last 5 mm.
+
+From MAGNET-DISC (Gabriel 12-28: no machined steel at the lever magnet): draw its magnet and pockets in the middle plates, delete `MagnetStrip` from A. Slider and move its file to `_archive`, correct `Sketch_LugPockets` itself.
