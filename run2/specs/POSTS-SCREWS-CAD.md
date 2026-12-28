@@ -34,3 +34,7 @@ Two changes can't both go in, or one makes a part clearly harder to machine.
 Before the front limb holder's two M4 holes get their depth: the load per screw must be known for the shot and for a dry fire. RISER-FLAT's 203/399/777 N per screw, the 3.5 margin and the thread's u 0.43 come from full-draw cushion loads only. FEWER-SCREWS works it out; read its numbers first.
 
 Shopping list: BODY-PINS dropped the pack of 5 mm dowels, RETAINER-FLAT needs it (5 m6, pins cut to 13.6): it stays on the list.
+
+## From RETAINER-FLAT's audit (passed, 12-28 17:29), and Gabriel's answer
+- He said yes at 17:24: posts in 6061, the hidden mark at the pin's end is fine, that spot only (`run2/lock/2_build.md`).
+- **Pins, drawing and shop list:** ends rounded R0.3, straight side 12.9 to 13.1 mm. Not the handoff's lower bound of 12.6 with R0.5 ends: such a pin, dropped onto one floor, holds about 0.3 mm less than was solved, and the mark could be larger than the one he accepted.
