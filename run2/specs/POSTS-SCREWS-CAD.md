@@ -50,3 +50,4 @@ Its section "For BOW-EDITS-CAD (POSTS-SCREWS-CAD)" lists scripts and order; the 
 - **Lever's middle arm:** measure the gap to the outer arm plate, lever folded, on the copy before the real files change (0.70 mm computed, 1.20 today, pin play and flex left out). Under 0.4 read: stop and tell the coordinator. Put a 0.2 to 0.3 edge break at (-38.8, 7.9, 0) on the drawing of both halves; as a modelled round if SolidWorks takes it.
 - That neck's fact reads right only with this beside it: local corner, still rising with the mesh (u 0.75, 0.79, 0.83, 0.91), u 0.64 to 0.67 more than 0.5 mm away.
 - The bracket's hinge hole: from `docs/handoffs/BOLT-HINGE.md`.
+- **Bench sheet, told to Gabriel 12-28:** never cock the bow while it is clamped in a vise or to a bench: if the lever slips then, the middle arm's neck goes over yield (560 to 590 MPa at 2708 N, simulated). In the hand it doesn't (u 0.75 to 0.79 at 1670 N). Check that no existing bench step asks for it.
