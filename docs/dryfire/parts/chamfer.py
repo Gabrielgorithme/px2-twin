@@ -1,6 +1,8 @@
 """TENSIONER-CHAMFER: strength of the Tensioner with Gabriel's edges back (chamfer_geom.py), dry fire 5050 N of cable.
 
     python -m docs.dryfire.parts.chamfer arm <shape> ...     the arm alone, linear, quick: ranks shapes against `now`
+    python -m docs.dryfire.parts.chamfer held <shape> ...    the same, the handle's grip ending 2 mm earlier: the line where the grip begins
+    python -m docs.dryfire.parts.chamfer down <shape> ...    the same with the whole solves' own cable, 30 N down
     python -m docs.dryfire.parts.chamfer whole <case> ...    whole joint in contact (takeup.py's hole_small / hole_big, the new part)
     python -m docs.dryfire.parts.chamfer sub <case> ...      the governing spots meshed finer, two densities, driven by the whole solve
 -> chamfer.json"""
@@ -63,7 +65,18 @@ def flat(w):
     return Poly(np.array(p))
 
 
-def arm(name, up=9.0, Ts=5050.0, h=0.4):
+def held(name):
+    """Where the block's side leaves the handle's grip (x -229.58): `arm` holds the face rigidly up to that line, a corner no mesh converges on.
+    Held 2 mm short of it (x -231.6), the line itself can be read."""
+    arm(name, back=2.0)
+
+
+def down(name):
+    """The whole solves' cable is level, 30 N down at the arm's end; his CAD's climbs, 9 N up (`arm`). The ratio of the two is the real pull's."""
+    arm(name, up=-29.9)
+
+
+def arm(name, up=9.0, Ts=5050.0, h=0.4, back=0.0):
     """drawn_sub.arm_alone's load at the hole: the cable's pull in shear on the two clamped faces, its couple as two opposed pushes."""
     from tools import fe
     shape = SHAPES[name]
@@ -80,8 +93,11 @@ def arm(name, up=9.0, Ts=5050.0, h=0.4):
     push = (Ts * (21 - 14) + up * 8.5) / sum(at[z, 1] - at[z, -1] for z in (19.0, 9.0))
     ls = [fe.force(fe.plane("z", z, body=0, ball=[float(q[0]), float(q[1]), z, r], centroid=True), [*(Ts / 4 * D), -s * push + up / 4]) for z, s, q, r in loads]
     c = T.case("x", **DR.CASES["drawn"])
-    r = fe.solve(dict(name=f"TCH_arm_{name}", material=c["material"][0], fix=c["fix"], loads=ls, h=2.0,
-                      refine=[dict(at=a, r=2.5, h=h) for a in SPOTS.values()] + [dict(at=a, r=2.0, h=0.6) for a in MORE.values()] + [dict(at=[*map(float, S), 14.0], r=13.0, h=1.4)],
+    line = [-229.58, 10.5, 23.0 if shape is NOW else 22.0]
+    if back:
+        c["fix"][1] = fe.fix({"plane": ["y", 10.5], "box": [[-251, 10.4, 13.0], [line[0] - back, 10.6, 23.5]], "body": 0}, label="handle clamp")
+    r = fe.solve(dict(name=f"TCH_{'held' if back else 'arm' if up > 0 else 'down'}_{name}", material=c["material"][0], fix=c["fix"], loads=ls, h=2.0,
+                      refine=[dict(at=a, r=2.5, h=h) for a in SPOTS.values()] + [dict(at=a, r=2.0, h=0.6) for a in MORE.values()] + [dict(at=[*map(float, S), 14.0], r=13.0, h=1.4)] + ([dict(at=line, r=1.2, h=0.3)] if back else []),
                       curvature=0, converge=False, second_order_linear=1, high_order_optimize=0, peak_in={"box": [[-230, 0, 9], [-185, 25, 24]]},
                       geometry={"py": "docs.dryfire.parts.chamfer:wing_build", "cache_tag": "c1", "args": {"shape": shape, "sha": sha(shape)}}), where=WHERE, timeout_s=1800, quiet=True)
     f = np.load(DS.CACHE / r["key"] / "fields.npz")
@@ -89,7 +105,9 @@ def arm(name, up=9.0, Ts=5050.0, h=0.4):
     row = {"shape": shape, "key": r["key"], "n_nodes": r["n_nodes"], "label": "simulated, arm alone, one density",
            **{s: T.top(X, vm, np.linalg.norm(X - a, axis=1) < 2.5, 1)[0] for s, a in SPOTS.items()},
            "all": T.top(X, vm, (np.linalg.norm(X[:, :2] - S, axis=1) > 12.5) & ~((abs(X[:, 1] - 10.5) < 0.6) & (X[:, 0] < -224)), 10, 2.0)}
-    save("arm", name, row)
+    if back:
+        row["line"] = T.top(X, vm, np.linalg.norm(X - line, axis=1) < 1.2, 1)[0]
+    save("held" if back else "arm" if up > 0 else "down", name, row)
     print(name, json.dumps(row, default=float), flush=True)
 
 
