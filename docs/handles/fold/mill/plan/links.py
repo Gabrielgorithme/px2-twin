@@ -125,7 +125,7 @@ def main():
             continue
         F.declare(250.0, 3.5)
         try:
-            r = fe.solve(c, timeout_s=3000.0)
+            r = fe.solve(c, timeout_s=7200.0)
         except fe.FEError as err:
             print(a, "FAILED", str(err)[:1500], flush=True)
             continue

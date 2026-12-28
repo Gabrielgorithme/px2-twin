@@ -31,12 +31,16 @@ def main():
         heavy = n.startswith(("lock", "arm", "tongue"))
         F.declare(*(((3300.0, 9.0) if fine else (1500.0, 6.5)) if heavy else (280.0, 5.0)))
         try:
-            c = CASES[n](G.FINE if fine else 1.0) | {"high_order_optimize": 0, "straighten_bad": True}
+            c = CASES[n](G.FINE if fine and not n.startswith("grip") else 1.0) | {"high_order_optimize": 0, "straighten_bad": True}
             c["name"] = "plan_" + n
             if n != "lock_folded":
                 c["refine"] = c.get("refine", []) + POCKET
             if n == "tongue_down" and not fine:                    # 2 275 nodes over Winder's cap: the grip far below the lock coarser, the judged spots as they were
                 c["refine"] = [q | {"h": 1.6 * q["h"]} if q["at"][2] < -60 else q for q in c["refine"]]
+            if n == "tongue_down" and fine:                        # the same for the second mesh
+                c["h"] *= 1.1
+            if n.startswith("grip") and fine:                      # the first mesh's peak, on the R1.0 round of the pocket's floor beside the first key slot, had 1.1 mm elements
+                c["refine"] = c["refine"] + [{"at": [x, 6.9, z], "r": 2.0, "h": 0.35} for x, z in ((-292.6, -21.3), (-292.0, -24.0))]
             if n == "arm_folded":                                  # as grip_a's lock_case: the link's three small flats held sideways need whole faces
                 c["refine"] = c["refine"] + [{"at": np.mean(q["box"], 0).tolist(), "r": 2.5, "h": 1.5} for q in c["fix"][1]["on"]]
             if "--mesh" in sys.argv:
@@ -45,7 +49,7 @@ def main():
                 q = normalise(c)
                 print(n, "nodes", len(mesh.build_mesh(q, q["h"], q["refine"])[0].nodes), flush=True)
                 continue
-            r = fe.solve(c, timeout_s=5400.0)
+            r = fe.solve(c, timeout_s=7200.0)
         except fe.FEError as err:
             print(n, "FAILED", str(err)[:1500], flush=True)
             continue
