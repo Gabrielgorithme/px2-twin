@@ -1467,5 +1467,133 @@
   "warnings": [
    "peak_in blind spot on body 0: unmasked interior peak 263.9 MPa at (6.51, -1.10, 2.80) mm (dist clamp 9.41 mm, contact 0.42 mm) EXCEEDS peak_in 188.4 MPa \u2014 check peak_in selector bounds"
   ]
+ },
+ "new:1540:7:5000:0.8:db=3,px=7.5,py=1.2,pr=2.5,dep=3.8,cham=0.3,mouth=0.2": {
+  "key": "23fe3483ea1d2fa9",
+  "pins": [
+   [
+    62,
+    -1249
+   ],
+   [
+    -57,
+    -39
+   ]
+  ],
+  "zones": {
+   "root back": [
+    214.1,
+    [
+     -0.0,
+     -7.9,
+     8.4
+    ],
+    -219.0
+   ],
+   "root front": [
+    77.5,
+    [
+     10.1,
+     0.4,
+     7.4
+    ],
+    -47.0
+   ],
+   "post above": [
+    132.4,
+    [
+     2.1,
+     1.4,
+     30.2
+    ],
+    -136.0
+   ],
+   "seat": [
+    164.8,
+    [
+     -2.4,
+     -1.0,
+     31.6
+    ],
+    -197.0
+   ],
+   "flange below": [
+    227.0,
+    [
+     5.3,
+     2.4,
+     2.8
+    ],
+    -72.0
+   ],
+   "web": [
+    330.2,
+    [
+     7.4,
+     3.7,
+     2.5
+    ],
+    437.0
+   ],
+   "flange pin hole 0": [
+    227.0,
+    [
+     5.3,
+     2.4,
+     2.8
+    ],
+    -72.0
+   ],
+   "web pin hole 0": [
+    330.2,
+    [
+     7.4,
+     3.7,
+     2.5
+    ],
+    437.0
+   ],
+   "pin 0": [
+    419.0,
+    [
+     7.6,
+     3.7,
+     2.6
+    ],
+    441.0
+   ],
+   "flange pin hole 1": [
+    98.7,
+    [
+     -5.4,
+     -0.2,
+     2.8
+    ],
+    -11.0
+   ],
+   "web pin hole 1": [
+    21.9,
+    [
+     -5.3,
+     0.1,
+     2.5
+    ],
+    17.0
+   ],
+   "pin 1": [
+    32.7,
+    [
+     -5.5,
+     -0.3,
+     2.7
+    ],
+    7.0
+   ]
+  },
+  "nodes": 52623,
+  "equilibrium": true,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 227.0 MPa at (5.31, 2.40, 2.80) mm (dist clamp 10.18 mm, contact 0.00 mm) EXCEEDS peak_in 214.1 MPa \u2014 check peak_in selector bounds"
+  ]
  }
 }

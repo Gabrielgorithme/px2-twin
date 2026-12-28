@@ -3,9 +3,9 @@
 ## Result (session 1, 2026-12-28)
 Status: ready.
 - **Yes: flat underside, 6 mm riser hole, two 5 x 12 steel pins per side in blind holes, back of the post 3 mm thicker, flat edge.** Per bow: 6 M3, their nuts and washers go; 18 holes become 12.
-- **Today's part is over yield at the foot in every ordinary shot:** 415 MPa of 276 (u 1.50) with the medium cushion, 499 (u 1.81) in the worst dry fire
-  (simulated, elastic; second mesh +4.5 %). Earlier studies left out the M5's own clamp (it puts 173 MPa there alone). The yielding is small and in compression: no sign it breaks, but it isn't a margin.
-- **New part, worst dry fire (1540 N, cushion guessed at its hardest), no help from friction:** post foot 208 MPa, u 0.75 (second mesh +2.8 %); loaded pin hole 231 MPa, u 0.84; riser web at the pin 292 MPa, u 0.63. Ordinary shot: foot 149 MPa, u 0.57.
+- **Today's part is over yield at the foot in an ordinary shot:** 415 MPa of 276 (simulated, two meshes, +4.5 %), 499 in the worst dry fire (one mesh). Small and in compression, so it dents rather than snaps
+  (reasoned, not solved). Earlier studies left out the screws' clamp. What 415 assumes is under Numbers.
+- **New part, worst dry fire (1540 N, cushion guessed at its hardest), no help from friction:** post foot 214 MPa, u 0.78 (three meshes, 199 to 214); loaded pin hole 231 MPa, u 0.84 (second mesh 227); riser web at the pin 292 MPa, u 0.63. Ordinary shot: foot 149 MPa, u 0.57.
   The post's top moves 0.07 mm instead of 0.26.
 - **One pin: no.** The limb pushes 7 to 9 mm beside the post's axis; friction alone would have to stop the turning: u 1.58 in a shot, 2.47 in a dry fire (friction 0.10, 6.5 kN); still 1.02 and 1.53 at 9 kN.
 - **Flat edge: yes.** The metal under the front holder's screw grows from 4.5 to 7.35 mm and the solves above have it.
@@ -38,9 +38,9 @@ Push per limb: 1015 N shot, 1250 N dry fire (medium cushion, 50 MPa); 1308 and 1
 
 | Quantity | Today | New | u, new | Label | Case key |
 |---|---|---|---|---|---|
-| Foot of the post, worst dry fire | 499 MPa | 199 to 208 MPa | 0.75 | simulated, two densities (+2.8 %) | today 264e2265; new 2fd7b3e2 (4 mm pins), 29170c1f |
+| Foot of the post, worst dry fire | 499 MPa | 199 / 214 MPa; with 4 mm pins 202 / 208 | 0.78 | simulated; new two densities each, today one | today 264e2265; new 29170c1f, 23fe3483; a3f3cffd, 2fd7b3e2 |
 | Foot of the post, shot 1015 N | 397 / 415 MPa | 149 MPa | 0.57 on 264 | simulated; today two densities, new one | b4435270, 4eef9bdd; 1e4671d9 (4 mm pins) |
-| Loaded pin hole in the flange, worst dry fire | - | 231 MPa @MOUTH@ | 0.84 | simulated | 29170c1f |
+| Loaded pin hole in the flange, worst dry fire | - | 231 / 227 MPa (0.3 / 0.2 mm mesh) | 0.84 | simulated, two densities | 29170c1f, 23fe3483 |
 | Same, looser hole (0.06 on the diameter) | - | 210 MPa | 0.76 | simulated, one density | 81600709 |
 | Riser web, worst place (new: at the pin) | 247 MPa (10 mm hole) | 292 MPa, pin loose in the riser | 0.63 | simulated, one density; with the pin glued in the model its sharp edge reads 328 to 368 | c92a0d84 |
 | Mean pressure on flange / web; shear in the pin | - | 93 / 135; 76 MPa | 0.34 / 0.29; 0.10 of 800 | hand calculation | - |
@@ -53,6 +53,10 @@ Push per limb: 1015 N shot, 1250 N dry fire (medium cushion, 50 MPa); 1308 and 1
 - 3 mm pins behind the post (the work ahead's pick) fail at the hole: 566 MPa on the coarse mesh, because a thin pin bends. 4 mm: 307. 5 mm: 231. Back 2 mm thicker instead of 3: foot 260 MPa, u 0.94.
 - Mass: +5.7 g per post (computed); about +22 g on the bow with pins in and screws out (screws and nuts estimated).
 - Riser front seat: same answer with RISER-FLAT's seat or today's; the pin holes stay 6 mm from the pocket's flat.
+
+**What today's 415 MPa assumes:** M5 at 6.7 kN and each M3 at 2 kN (assumed, never measured); 1015 N per limb (simulated with a 50 MPa cushion, assumed), 7.2 mm beside the axis; no friction, the foot held sideways
+at its M3 holes; elastic material, so above 276 it says "yields", not a real stress. Without any cushion force (709 N) about 340 MPa (straight line through the two solved loads, estimate): still over.
+It sits on the side away from the limb, where a screw notch cuts the foot's round.
 
 ## Decisions
 - 2026-12-28 Decided: geometry first; back 3 mm thicker (room checked in the 25 December export: nothing within 8 mm behind the posts, cocked pose) instead of 7075.
