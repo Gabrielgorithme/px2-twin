@@ -1,0 +1,47 @@
+{
+ "label": "simulated, plane-stress transient model, 12 ms, MPa, flat (3D: x 0.94 middle, x 0.99 outer)",
+ "rows": [
+  {
+   "mesh_mm": 0.35,
+   "energy_J": 1.25,
+   "damping": 0.0,
+   "mid": {
+    "max": 441,
+    "min": -620,
+    "size_first_4ms": 620,
+    "equivalent_0_to_peak": 811,
+    "u_yield": 1.35,
+    "u_fatigue": 2.4
+   },
+   "out": {
+    "max": 442,
+    "min": -630,
+    "size_first_4ms": 630,
+    "equivalent_0_to_peak": 821,
+    "u_yield": 1.37,
+    "u_fatigue": 2.43
+   }
+  },
+  {
+   "mesh_mm": 0.35,
+   "energy_J": 1.25,
+   "damping": 0.02,
+   "mid": {
+    "max": 261,
+    "min": -536,
+    "size_first_4ms": 536,
+    "equivalent_0_to_peak": 654,
+    "u_yield": 1.17,
+    "u_fatigue": 1.93
+   },
+   "out": {
+    "max": 253,
+    "min": -499,
+    "size_first_4ms": 499,
+    "equivalent_0_to_peak": 613,
+    "u_yield": 1.09,
+    "u_fatigue": 1.81
+   }
+  }
+ ]
+}
