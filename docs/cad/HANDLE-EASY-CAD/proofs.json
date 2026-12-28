@@ -1153,7 +1153,8 @@
      "ok": true
     }
    ]
-  }
+  },
+  "patch_audit": "**HandleBoneRight: 23 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|\n\n1 body comparisons failed in SolidWorks: read the rows as a minimum."
  },
  "HandleBoneLeft": {
   "sketch_quality": "**HandleBoneLeft: editable yes, agent standard yes.** \n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Up20 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up15 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up10 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down0 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down12 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down25 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down40 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down55 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down70 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down85 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down100 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down113 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down124 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down132 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Butt | yes | 4 | 5 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_Inside | yes | 4 | 4 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Places | yes | 2 | 17 | 0 | 3 | 0 | 0 | yes | yes |\n| Sketch_Neck | yes | 12 | 14 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_Top | yes | 10 | 11 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_BackField | yes | 7 | 7 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_FrontField | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_KeySlots | yes | 8 | 8 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Pins | yes | 3 | 2 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_Screws | yes | 3 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_LeverPocket | yes | 15 | 17 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_CrankWindow | yes | 7 | 4 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Hollows | yes | 8 | 11 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_PlatePocket | yes | 10 | 13 | 0 | 1 | 1 | 0 | yes | yes |\n| Sketch_PlateCorner | yes | 5 | 4 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_HeadSeats | yes | 3 | 1 | 0 | 0 | 0 | 0 | yes | yes |\n\n27 features, 0 sketched ones under 0.5 mm3 (None = not measured); 226 sketch dimensions.",
@@ -1288,7 +1289,8 @@
      "ok": true
     }
    ]
-  }
+  },
+  "patch_audit": "**HandleBoneLeft: 27 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|\n\n2 body comparisons failed in SolidWorks: read the rows as a minimum."
  },
  "HandleWoodRight": {
   "sketch_quality": "**HandleWoodRight: editable yes, agent standard NO.** patch feature(s): Surface_Skin 0.000 mm3, Move_KnurlFloor 0.000 mm3\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Up20 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up15 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up10 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down0 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down12 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down25 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down40 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down55 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down70 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down85 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down100 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down113 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down124 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down132 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Butt | yes | 4 | 5 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_Inside | yes | 4 | 4 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Top | yes | 4 | 5 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_PlateRoom | yes | 4 | 5 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_Places | yes | 0 | 8 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Band | yes | 15 | 14 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_PassBorder | yes | 18 | 28 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_PassesDown | yes | 46 | 2 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_PassesUp | yes | 41 | 2 | 0 | 0 | 0 | 0 | yes | yes |\n\n12 features, 2 sketched ones under 0.5 mm3 (None = not measured); 169 sketch dimensions.",
@@ -1348,5 +1350,70 @@
     }
    ]
   }
+ },
+ "HandleWoodLeft": {
+  "sketch_quality": "**HandleWoodLeft: editable yes, agent standard NO.** patch feature(s): Surface_Skin 0.000 mm3, Move_KnurlFloor 0.000 mm3\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Up20 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up15 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up10 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down0 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down12 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down25 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down40 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down55 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down70 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down85 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down100 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down113 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down124 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down132 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Butt | yes | 4 | 5 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_Inside | yes | 4 | 4 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Top | yes | 4 | 5 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_PlateRoom | yes | 4 | 5 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_Places | yes | 0 | 8 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Band | yes | 15 | 14 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_LeverRoom | yes | 8 | 12 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_PassBorder | yes | 18 | 28 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_PassesDown | yes | 46 | 2 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_PassesUp | yes | 41 | 2 | 0 | 0 | 0 | 0 | yes | yes |\n\n13 features, 2 sketched ones under 0.5 mm3 (None = not measured); 181 sketch dimensions.",
+  "flat_mill": {
+   "best_axis": "y",
+   "fails_per_axis": {
+    "x": 24,
+    "y": 0,
+    "z": 24
+   },
+   "fails": []
+  },
+  "edit_test": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 5532.211,
+   "rows": [
+    {
+     "dimension": "Floor_Y@Cut_Inside",
+     "old": 9.2,
+     "new": 9.3,
+     "unit": "mm",
+     "volume_change_mm3": -176.36,
+     "box_change_mm": [
+      0.05,
+      0.097,
+      0.164,
+      -0.237,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Heel_R@Fillet_Butt",
+     "old": 10.0,
+     "new": 10.2,
+     "unit": "mm",
+     "volume_change_mm3": -0.03,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  }
+ },
+ "HandleLeft": {
+  "patch_audit": "**HandleLeft: 6 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|"
+ },
+ "HandleRight": {
+  "patch_audit": "**HandleRight: 10 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|"
  }
 }
