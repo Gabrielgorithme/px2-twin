@@ -1,0 +1,1802 @@
+{
+ "label": "simulated on assumed inputs, elastic; per spot [damage per shot, highest MPa, swings larger than it]; peak_MPa: median and highest run",
+ "first_mode_Hz": 798,
+ "press_MPa_per_N": 0.304,
+ "beam_against_fe": {
+  "down_100": {
+   "fe_um": 2913.5,
+   "beam_um": 2715.7
+  },
+  "down_155": {
+   "fe_um": 111.3,
+   "beam_um": 62.9
+  },
+  "down_140": {
+   "fe_um": 640.3,
+   "beam_um": 521.3
+  },
+  "down_120": {
+   "fe_um": 1870.8,
+   "beam_um": 1671.6
+  },
+  "down_80": {
+   "fe_um": 3033.6,
+   "beam_um": 2870.2
+  },
+  "down_60": {
+   "fe_um": 2149.5,
+   "beam_um": 1999.0
+  },
+  "down_50": {
+   "fe_um": 1507.4,
+   "beam_um": 1451.3
+  },
+  "down_43": {
+   "fe_um": 1063.9,
+   "beam_um": 1043.5
+  },
+  "down_35": {
+   "fe_um": 618.2,
+   "beam_um": 568.1
+  }
+ },
+ "slot_ends_fe_against_fit": {
+  "slot's rear end": {
+   "down_100": [
+    566.9,
+    575.9
+   ],
+   "down_140": [
+    455.0,
+    451.4
+   ],
+   "down_120": [
+    582.6,
+    584.2
+   ],
+   "down_80": [
+    458.7,
+    453.3
+   ],
+   "down_60": [
+    304.8,
+    292.3
+   ],
+   "down_50": [
+    219.7,
+    218.3
+   ],
+   "down_43": [
+    167.6,
+    165.9
+   ],
+   "down_35": [
+    110.2,
+    102.6
+   ]
+  },
+  "slot's front end": {
+   "down_100": [
+    307.8,
+    302.1
+   ],
+   "down_155": [
+    23.8,
+    14.9
+   ],
+   "down_140": [
+    83.2,
+    72.1
+   ],
+   "down_120": [
+    193.7,
+    184.1
+   ],
+   "down_80": [
+    390.2,
+    397.7
+   ],
+   "down_60": [
+    405.2,
+    407.3
+   ],
+   "down_50": [
+    377.7,
+    381.5
+   ],
+   "down_43": [
+    341.7,
+    344.5
+   ],
+   "down_35": [
+    282.8,
+    275.6
+   ]
+  }
+ },
+ "summary": {
+  "190 gr and 186 to 194": {
+   "top strip, lower edge": {
+    "runs": 10,
+    "peak_MPa": [
+     28.2,
+     48.6
+    ],
+    "u_yield_worst": 0.106,
+    "u_fatigue_mean_shot": 0.142,
+    "u_fatigue_worst_run_every_shot": 0.184,
+    "worst_run": "190 gr new"
+   },
+   "top strip, under the string": {
+    "runs": 10,
+    "peak_MPa": [
+     38.7,
+     63.3
+    ],
+    "u_yield_worst": 0.138,
+    "u_fatigue_mean_shot": 0.157,
+    "u_fatigue_worst_run_every_shot": 0.192,
+    "worst_run": "190 gr new"
+   },
+   "slot's rear end": {
+    "runs": 10,
+    "peak_MPa": [
+     44.7,
+     83.1
+    ],
+    "u_yield_worst": 0.181,
+    "u_fatigue_mean_shot": 0.27,
+    "u_fatigue_worst_run_every_shot": 0.33,
+    "worst_run": "190 gr new"
+   },
+   "slot's front end": {
+    "runs": 10,
+    "peak_MPa": [
+     29.1,
+     57.3
+    ],
+    "u_yield_worst": 0.125,
+    "u_fatigue_mean_shot": 0.159,
+    "u_fatigue_worst_run_every_shot": 0.207,
+    "worst_run": "190 gr new"
+   },
+   "push on one plate, N": [
+    102.8,
+    160.8
+   ]
+  },
+  "all bolts 154 to 400 gr, E 37 and 35": {
+   "top strip, lower edge": {
+    "runs": 32,
+    "peak_MPa": [
+     31.1,
+     82.8
+    ],
+    "u_yield_worst": 0.18,
+    "u_fatigue_mean_shot": 0.207,
+    "u_fatigue_worst_run_every_shot": 0.331,
+    "worst_run": "400 gr old"
+   },
+   "top strip, under the string": {
+    "runs": 32,
+    "peak_MPa": [
+     35.5,
+     91.8
+    ],
+    "u_yield_worst": 0.2,
+    "u_fatigue_mean_shot": 0.211,
+    "u_fatigue_worst_run_every_shot": 0.335,
+    "worst_run": "400 gr old"
+   },
+   "slot's rear end": {
+    "runs": 32,
+    "peak_MPa": [
+     51.9,
+     167.1
+    ],
+    "u_yield_worst": 0.363,
+    "u_fatigue_mean_shot": 0.383,
+    "u_fatigue_worst_run_every_shot": 0.612,
+    "worst_run": "400 gr old"
+   },
+   "slot's front end": {
+    "runs": 32,
+    "peak_MPa": [
+     33.9,
+     87.7
+    ],
+    "u_yield_worst": 0.191,
+    "u_fatigue_mean_shot": 0.226,
+    "u_fatigue_worst_run_every_shot": 0.361,
+    "worst_run": "400 gr old"
+   },
+   "push on one plate, N": [
+    84.1,
+    193.8
+   ]
+  },
+  "18 input sets, 190 gr": {
+   "top strip, lower edge": {
+    "runs": 18,
+    "peak_MPa": [
+     30.8,
+     75.1
+    ],
+    "u_yield_worst": 0.163,
+    "u_fatigue_mean_shot": 0.217,
+    "u_fatigue_worst_run_every_shot": 0.3,
+    "worst_run": "draw 11, 190 gr new"
+   },
+   "top strip, under the string": {
+    "runs": 18,
+    "peak_MPa": [
+     40.8,
+     118.3
+    ],
+    "u_yield_worst": 0.257,
+    "u_fatigue_mean_shot": 0.237,
+    "u_fatigue_worst_run_every_shot": 0.333,
+    "worst_run": "draw 11, 190 gr new"
+   },
+   "slot's rear end": {
+    "runs": 18,
+    "peak_MPa": [
+     55.6,
+     145.0
+    ],
+    "u_yield_worst": 0.315,
+    "u_fatigue_mean_shot": 0.397,
+    "u_fatigue_worst_run_every_shot": 0.526,
+    "worst_run": "draw 11, 190 gr new"
+   },
+   "slot's front end": {
+    "runs": 18,
+    "peak_MPa": [
+     29.9,
+     76.2
+    ],
+    "u_yield_worst": 0.166,
+    "u_fatigue_mean_shot": 0.241,
+    "u_fatigue_worst_run_every_shot": 0.331,
+    "worst_run": "draw 11, 190 gr new"
+   },
+   "push on one plate, N": [
+    112.8,
+    473.1
+   ]
+  },
+  "190 gr, wall 1e5": {
+   "top strip, lower edge": {
+    "runs": 1,
+    "peak_MPa": [
+     34.8,
+     34.8
+    ],
+    "u_yield_worst": 0.076,
+    "u_fatigue_mean_shot": 0.163,
+    "u_fatigue_worst_run_every_shot": 0.163,
+    "worst_run": "190 gr, wall 1e5 new"
+   },
+   "top strip, under the string": {
+    "runs": 1,
+    "peak_MPa": [
+     34.8,
+     34.8
+    ],
+    "u_yield_worst": 0.076,
+    "u_fatigue_mean_shot": 0.163,
+    "u_fatigue_worst_run_every_shot": 0.163,
+    "worst_run": "190 gr, wall 1e5 new"
+   },
+   "slot's rear end": {
+    "runs": 1,
+    "peak_MPa": [
+     66.4,
+     66.4
+    ],
+    "u_yield_worst": 0.144,
+    "u_fatigue_mean_shot": 0.311,
+    "u_fatigue_worst_run_every_shot": 0.311,
+    "worst_run": "190 gr, wall 1e5 new"
+   },
+   "slot's front end": {
+    "runs": 1,
+    "peak_MPa": [
+     38.5,
+     38.5
+    ],
+    "u_yield_worst": 0.084,
+    "u_fatigue_mean_shot": 0.178,
+    "u_fatigue_worst_run_every_shot": 0.178,
+    "worst_run": "190 gr, wall 1e5 new"
+   },
+   "push on one plate, N": [
+    39.0,
+    39.0
+   ]
+  },
+  "190 gr, wall 1e7": {
+   "top strip, lower edge": {
+    "runs": 1,
+    "peak_MPa": [
+     43.8,
+     43.8
+    ],
+    "u_yield_worst": 0.095,
+    "u_fatigue_mean_shot": 0.148,
+    "u_fatigue_worst_run_every_shot": 0.148,
+    "worst_run": "190 gr, wall 1e7 new"
+   },
+   "top strip, under the string": {
+    "runs": 1,
+    "peak_MPa": [
+     103.2,
+     103.2
+    ],
+    "u_yield_worst": 0.224,
+    "u_fatigue_mean_shot": 0.264,
+    "u_fatigue_worst_run_every_shot": 0.264,
+    "worst_run": "190 gr, wall 1e7 new"
+   },
+   "slot's rear end": {
+    "runs": 1,
+    "peak_MPa": [
+     62.5,
+     62.5
+    ],
+    "u_yield_worst": 0.136,
+    "u_fatigue_mean_shot": 0.265,
+    "u_fatigue_worst_run_every_shot": 0.265,
+    "worst_run": "190 gr, wall 1e7 new"
+   },
+   "slot's front end": {
+    "runs": 1,
+    "peak_MPa": [
+     47.7,
+     47.7
+    ],
+    "u_yield_worst": 0.104,
+    "u_fatigue_mean_shot": 0.172,
+    "u_fatigue_worst_run_every_shot": 0.172,
+    "worst_run": "190 gr, wall 1e7 new"
+   },
+   "push on one plate, N": [
+    313.0,
+    313.0
+   ]
+  }
+ },
+ "runs": {
+  "154 gr new": {
+   "hardest_push_one_plate_N": 86.9,
+   "at_x_mm": -39.7,
+   "impulse_mNs": 3.12,
+   "slot's rear end": [
+    7.924453897586917e-09,
+    84.72215935853565,
+    7
+   ],
+   "slot's front end": [
+    6.658789091118327e-11,
+    37.80892211613654,
+    12
+   ],
+   "top strip, lower edge": [
+    1.820118819404528e-11,
+    36.07339846908266,
+    7
+   ],
+   "strip_worst_x_mm": -130.5,
+   "top strip, under the string": [
+    2.6016647987113904e-11,
+    36.07339846908266,
+    10
+   ],
+   "strip_moves_mm": 0.13
+  },
+  "154 gr old": {
+   "hardest_push_one_plate_N": 112.9,
+   "at_x_mm": -49.5,
+   "impulse_mNs": 10.84,
+   "slot's rear end": [
+    3.3749875659144275e-08,
+    87.56092732025431,
+    16
+   ],
+   "slot's front end": [
+    9.345686087834202e-10,
+    54.19802627159916,
+    16
+   ],
+   "top strip, lower edge": [
+    4.751714538414441e-10,
+    60.62879453548449,
+    18
+   ],
+   "strip_worst_x_mm": -51.7,
+   "top strip, under the string": [
+    4.946328235108648e-10,
+    69.59291185379959,
+    22
+   ],
+   "strip_moves_mm": 0.233
+  },
+  "190 gr old": {
+   "hardest_push_one_plate_N": 23.0,
+   "at_x_mm": -70.8,
+   "impulse_mNs": 0.38,
+   "slot's rear end": [
+    1.557339239948428e-15,
+    7.4366965549323085,
+    16
+   ],
+   "slot's front end": [
+    4.973630804948304e-17,
+    4.732435250234514,
+    11
+   ],
+   "top strip, lower edge": [
+    1.0743913128831465e-17,
+    5.133501603944792,
+    5
+   ],
+   "strip_worst_x_mm": -69.2,
+   "top strip, under the string": [
+    1.0418848578504081e-16,
+    8.818808548406182,
+    4
+   ],
+   "strip_moves_mm": 0.024
+  },
+  "190 gr new": {
+   "hardest_push_one_plate_N": 160.8,
+   "at_x_mm": -39.9,
+   "impulse_mNs": 4.39,
+   "slot's rear end": [
+    1.7179594038317724e-08,
+    83.09423353965329,
+    12
+   ],
+   "slot's front end": [
+    6.612055379754438e-10,
+    57.28015348176162,
+    8
+   ],
+   "top strip, lower edge": [
+    2.909299770088206e-10,
+    48.61530954572688,
+    9
+   ],
+   "strip_worst_x_mm": -14.4,
+   "top strip, under the string": [
+    3.8404617056819743e-10,
+    63.25759888825323,
+    10
+   ],
+   "strip_moves_mm": 0.201
+  },
+  "250 gr old": {
+   "hardest_push_one_plate_N": 143.2,
+   "at_x_mm": -60.7,
+   "impulse_mNs": 6.73,
+   "slot's rear end": [
+    2.6538154155949812e-08,
+    88.19481396824558,
+    11
+   ],
+   "slot's front end": [
+    7.082784675176241e-10,
+    51.67145327051306,
+    13
+   ],
+   "top strip, lower edge": [
+    3.4302087014782464e-10,
+    50.647727720623706,
+    15
+   ],
+   "strip_worst_x_mm": -51.7,
+   "top strip, under the string": [
+    3.5855282927109533e-10,
+    56.42234302794553,
+    15
+   ],
+   "strip_moves_mm": 0.199
+  },
+  "250 gr new": {
+   "hardest_push_one_plate_N": 62.8,
+   "at_x_mm": -57.8,
+   "impulse_mNs": 2.66,
+   "slot's rear end": [
+    9.064015652219718e-12,
+    27.76373696561463,
+    14
+   ],
+   "slot's front end": [
+    2.3430918111368475e-13,
+    16.017538590380504,
+    14
+   ],
+   "top strip, lower edge": [
+    4.912853715931706e-14,
+    14.9531793592035,
+    8
+   ],
+   "strip_worst_x_mm": -58.2,
+   "top strip, under the string": [
+    2.514548148557746e-13,
+    24.428133299438993,
+    14
+   ],
+   "strip_moves_mm": 0.06
+  },
+  "400 gr old": {
+   "hardest_push_one_plate_N": 179.3,
+   "at_x_mm": -45.0,
+   "impulse_mNs": 7.8,
+   "slot's rear end": [
+    1.2874116022538436e-06,
+    167.1452967367998,
+    7
+   ],
+   "slot's front end": [
+    3.214476101847041e-08,
+    87.69086670642628,
+    11
+   ],
+   "top strip, lower edge": [
+    1.7683766961629573e-08,
+    82.82383557446391,
+    9
+   ],
+   "strip_worst_x_mm": -42.9,
+   "top strip, under the string": [
+    1.9135999848115167e-08,
+    91.81759437564293,
+    9
+   ],
+   "strip_moves_mm": 0.326
+  },
+  "400 gr new": {
+   "hardest_push_one_plate_N": 22.8,
+   "at_x_mm": -36.9,
+   "impulse_mNs": 0.22,
+   "slot's rear end": [
+    2.058142024893168e-15,
+    8.320977413628283,
+    12
+   ],
+   "slot's front end": [
+    6.375071696057782e-17,
+    6.062685901209205,
+    7
+   ],
+   "top strip, lower edge": [
+    2.8269778331083426e-17,
+    5.15062462649974,
+    7
+   ],
+   "strip_worst_x_mm": -38.5,
+   "top strip, under the string": [
+    3.5531085160244135e-16,
+    9.011115164874367,
+    7
+   ],
+   "strip_moves_mm": 0.014
+  },
+  "186 gr old": {
+   "hardest_push_one_plate_N": 59.4,
+   "at_x_mm": -50.8,
+   "impulse_mNs": 3.4,
+   "slot's rear end": [
+    1.7405706109041347e-11,
+    28.88724121185496,
+    12
+   ],
+   "slot's front end": [
+    4.740105690936876e-13,
+    19.617880365808514,
+    8
+   ],
+   "top strip, lower edge": [
+    2.0471864951046356e-13,
+    17.13468823341181,
+    9
+   ],
+   "strip_worst_x_mm": -45.1,
+   "top strip, under the string": [
+    2.0968802570478836e-13,
+    20.193031833414764,
+    15
+   ],
+   "strip_moves_mm": 0.059
+  },
+  "186 gr new": {
+   "hardest_push_one_plate_N": 133.8,
+   "at_x_mm": -42.0,
+   "impulse_mNs": 10.66,
+   "slot's rear end": [
+    1.300457165763235e-08,
+    73.23569896397741,
+    13
+   ],
+   "slot's front end": [
+    8.862056241738744e-11,
+    40.44647109326437,
+    14
+   ],
+   "top strip, lower edge": [
+    4.6727202438497855e-11,
+    39.837746718936835,
+    12
+   ],
+   "strip_worst_x_mm": -137.1,
+   "top strip, under the string": [
+    1.849128307327911e-10,
+    54.7288130759775,
+    12
+   ],
+   "strip_moves_mm": 0.141
+  },
+  "188 gr old": {
+   "hardest_push_one_plate_N": 53.7,
+   "at_x_mm": -43.7,
+   "impulse_mNs": 3.08,
+   "slot's rear end": [
+    7.714514924898749e-11,
+    34.85219898975184,
+    13
+   ],
+   "slot's front end": [
+    2.139443899932416e-12,
+    23.06560198741027,
+    11
+   ],
+   "top strip, lower edge": [
+    1.0915281377051057e-12,
+    20.969647022903935,
+    13
+   ],
+   "strip_worst_x_mm": -14.4,
+   "top strip, under the string": [
+    1.1182475206038848e-12,
+    21.64252614376132,
+    16
+   ],
+   "strip_moves_mm": 0.101
+  },
+  "188 gr new": {
+   "hardest_push_one_plate_N": 145.6,
+   "at_x_mm": -46.7,
+   "impulse_mNs": 8.21,
+   "slot's rear end": [
+    8.6870006814022e-09,
+    69.80438263080306,
+    14
+   ],
+   "slot's front end": [
+    2.2937278669787269e-10,
+    52.51881602394114,
+    5
+   ],
+   "top strip, lower edge": [
+    9.620532723019883e-11,
+    45.73053237481652,
+    7
+   ],
+   "strip_worst_x_mm": -14.4,
+   "top strip, under the string": [
+    1.6062749610737838e-10,
+    49.201343994785454,
+    10
+   ],
+   "strip_moves_mm": 0.138
+  },
+  "192 gr old": {
+   "hardest_push_one_plate_N": 79.8,
+   "at_x_mm": -35.1,
+   "impulse_mNs": 3.71,
+   "slot's rear end": [
+    8.966650352346976e-11,
+    41.823693416885476,
+    13
+   ],
+   "slot's front end": [
+    5.191372693742241e-12,
+    25.049919059348902,
+    14
+   ],
+   "top strip, lower edge": [
+    2.546566869511287e-12,
+    24.31230630546045,
+    14
+   ],
+   "strip_worst_x_mm": -159.0,
+   "top strip, under the string": [
+    2.582621777893395e-12,
+    30.57286033657225,
+    14
+   ],
+   "strip_moves_mm": 0.089
+  },
+  "192 gr new": {
+   "hardest_push_one_plate_N": 125.8,
+   "at_x_mm": -38.8,
+   "impulse_mNs": 4.04,
+   "slot's rear end": [
+    2.5840580094369534e-09,
+    56.501124674991765,
+    16
+   ],
+   "slot's front end": [
+    4.038678951788024e-11,
+    33.1338708835748,
+    17
+   ],
+   "top strip, lower edge": [
+    1.798365874777409e-11,
+    32.14658639854276,
+    8
+   ],
+   "strip_worst_x_mm": -139.3,
+   "top strip, under the string": [
+    6.911246297722463e-11,
+    46.778645436006116,
+    13
+   ],
+   "strip_moves_mm": 0.108
+  },
+  "194 gr old": {
+   "hardest_push_one_plate_N": 56.3,
+   "at_x_mm": -37.6,
+   "impulse_mNs": 2.98,
+   "slot's rear end": [
+    1.239416724843221e-11,
+    31.862763160275335,
+    6
+   ],
+   "slot's front end": [
+    3.576947631387446e-13,
+    17.803352955660873,
+    10
+   ],
+   "top strip, lower edge": [
+    1.7413055295210333e-13,
+    16.13089540167214,
+    10
+   ],
+   "strip_worst_x_mm": -159.0,
+   "top strip, under the string": [
+    2.691025239167679e-13,
+    23.285993988850315,
+    15
+   ],
+   "strip_moves_mm": 0.078
+  },
+  "194 gr new": {
+   "hardest_push_one_plate_N": 142.5,
+   "at_x_mm": -37.4,
+   "impulse_mNs": 4.21,
+   "slot's rear end": [
+    5.632361242241629e-10,
+    47.580742198733425,
+    13
+   ],
+   "slot's front end": [
+    1.6723795182933663e-11,
+    36.49008255236868,
+    7
+   ],
+   "top strip, lower edge": [
+    1.8965934034179425e-11,
+    34.052767611374115,
+    9
+   ],
+   "strip_worst_x_mm": -36.3,
+   "top strip, under the string": [
+    1.4108051108379273e-10,
+    57.82453876999025,
+    9
+   ],
+   "strip_moves_mm": 0.084
+  },
+  "190 gr, wall 1e5 new": {
+   "hardest_push_one_plate_N": 39.0,
+   "at_x_mm": -48.2,
+   "impulse_mNs": 7.55,
+   "slot's rear end": [
+    1.124963473902512e-08,
+    66.36536601579661,
+    25
+   ],
+   "slot's front end": [
+    2.2966452509730168e-10,
+    38.549045413379915,
+    22
+   ],
+   "top strip, lower edge": [
+    1.2160275936251242e-10,
+    34.83088521841629,
+    21
+   ],
+   "strip_worst_x_mm": -14.4,
+   "top strip, under the string": [
+    1.2374081293097785e-10,
+    34.83088521841629,
+    26
+   ],
+   "strip_moves_mm": 0.131
+  },
+  "190 gr, string at the CAD sketch's height new": {
+   "hardest_push_one_plate_N": 88.5,
+   "at_x_mm": -38.6,
+   "impulse_mNs": 1.85,
+   "slot's rear end": [
+    5.6834397422405006e-11,
+    35.16111739665336,
+    11
+   ],
+   "slot's front end": [
+    8.319441631280109e-13,
+    23.267626174009166,
+    8
+   ],
+   "top strip, lower edge": [
+    1.56795978190873e-12,
+    23.452145297515532,
+    6
+   ],
+   "strip_worst_x_mm": -38.5,
+   "top strip, under the string": [
+    8.189481323175714e-12,
+    35.27207349501979,
+    8
+   ],
+   "strip_moves_mm": 0.051
+  },
+  "190 gr, wall 1e7 new": {
+   "hardest_push_one_plate_N": 313.0,
+   "at_x_mm": -37.4,
+   "impulse_mNs": 6.23,
+   "slot's rear end": [
+    3.686742816435092e-09,
+    62.495236283198246,
+    12
+   ],
+   "slot's front end": [
+    1.8207186775284571e-10,
+    47.73719288210366,
+    8
+   ],
+   "top strip, lower edge": [
+    6.432239323762363e-11,
+    43.82189964090343,
+    8
+   ],
+   "strip_worst_x_mm": -36.3,
+   "top strip, under the string": [
+    3.6543037212081557e-09,
+    103.20259725694548,
+    17
+   ],
+   "strip_moves_mm": 0.128
+  },
+  "draw 00, 190 gr old": {
+   "hardest_push_one_plate_N": 192.5,
+   "at_x_mm": -38.1,
+   "impulse_mNs": 4.63,
+   "slot's rear end": [
+    1.0215466110988215e-08,
+    74.71734373384047,
+    11
+   ],
+   "slot's front end": [
+    1.9393927435725397e-10,
+    46.359130148074875,
+    9
+   ],
+   "top strip, lower edge": [
+    1.9969302824048806e-10,
+    49.403403947248954,
+    6
+   ],
+   "strip_worst_x_mm": -36.3,
+   "top strip, under the string": [
+    6.998792569455062e-10,
+    68.14813300796783,
+    14
+   ],
+   "strip_moves_mm": 0.101
+  },
+  "draw 02, 190 gr old": {
+   "hardest_push_one_plate_N": 27.8,
+   "at_x_mm": -31.1,
+   "impulse_mNs": 2.59,
+   "slot's rear end": [
+    1.9820819681577173e-11,
+    31.946018009407034,
+    9
+   ],
+   "slot's front end": [
+    2.929590529771955e-13,
+    16.010007494384155,
+    18
+   ],
+   "top strip, lower edge": [
+    8.947623390993792e-14,
+    15.798497840213999,
+    6
+   ],
+   "strip_worst_x_mm": -80.1,
+   "top strip, under the string": [
+    1.1101856524620027e-13,
+    18.773365972815547,
+    11
+   ],
+   "strip_moves_mm": 0.092
+  },
+  "draw 01, 190 gr new": {
+   "hardest_push_one_plate_N": 473.1,
+   "at_x_mm": -43.1,
+   "impulse_mNs": 6.55,
+   "slot's rear end": [
+    2.5924646322749233e-07,
+    144.96532169114283,
+    5
+   ],
+   "slot's front end": [
+    6.648439156550585e-09,
+    73.42968673747518,
+    10
+   ],
+   "top strip, lower edge": [
+    2.737098023546985e-09,
+    75.12882765864342,
+    9
+   ],
+   "strip_worst_x_mm": -42.9,
+   "top strip, under the string": [
+    5.136957629769481e-09,
+    94.91597376109321,
+    9
+   ],
+   "strip_moves_mm": 0.254
+  },
+  "draw 03, 190 gr new": {
+   "hardest_push_one_plate_N": 106.3,
+   "at_x_mm": -43.0,
+   "impulse_mNs": 9.75,
+   "slot's rear end": [
+    1.2156994693885273e-07,
+    108.996572470435,
+    11
+   ],
+   "slot's front end": [
+    1.6893577763303682e-09,
+    54.34453450875949,
+    16
+   ],
+   "top strip, lower edge": [
+    9.043173399183549e-10,
+    49.87686401248538,
+    14
+   ],
+   "strip_worst_x_mm": -159.0,
+   "top strip, under the string": [
+    9.383559560112057e-10,
+    55.467624695623,
+    14
+   ],
+   "strip_moves_mm": 0.215
+  },
+  "draw 04, 190 gr old": {
+   "hardest_push_one_plate_N": 167.7,
+   "at_x_mm": -35.1,
+   "impulse_mNs": 2.97,
+   "slot's rear end": [
+    1.4300515112822618e-10,
+    43.781712343322226,
+    6
+   ],
+   "slot's front end": [
+    4.693511456721168e-12,
+    30.78794976673144,
+    5
+   ],
+   "top strip, lower edge": [
+    3.4383963648128526e-12,
+    30.570450711527272,
+    7
+   ],
+   "strip_worst_x_mm": -36.3,
+   "top strip, under the string": [
+    5.874960348082272e-11,
+    56.426683281237885,
+    15
+   ],
+   "strip_moves_mm": 0.049
+  },
+  "draw 05, 190 gr new": {
+   "hardest_push_one_plate_N": 237.1,
+   "at_x_mm": -38.9,
+   "impulse_mNs": 1.95,
+   "slot's rear end": [
+    2.9662874162158234e-09,
+    64.5701194741761,
+    8
+   ],
+   "slot's front end": [
+    4.669720327211748e-11,
+    38.43338553233237,
+    7
+   ],
+   "top strip, lower edge": [
+    2.1402740663746335e-11,
+    35.501556907956754,
+    7
+   ],
+   "strip_worst_x_mm": -47.3,
+   "top strip, under the string": [
+    4.984388428094637e-10,
+    72.03217755729338,
+    7
+   ],
+   "strip_moves_mm": 0.102
+  },
+  "draw 06, 190 gr old": {
+   "hardest_push_one_plate_N": 145.3,
+   "at_x_mm": -41.4,
+   "impulse_mNs": 1.33,
+   "slot's rear end": [
+    2.120836963652645e-12,
+    21.34409786704189,
+    18
+   ],
+   "slot's front end": [
+    2.2398908299151532e-13,
+    18.54501677096657,
+    9
+   ],
+   "top strip, lower edge": [
+    5.554369461428383e-14,
+    14.668272316646146,
+    11
+   ],
+   "strip_worst_x_mm": -14.4,
+   "top strip, under the string": [
+    7.05983000302252e-12,
+    44.61901642165858,
+    11
+   ],
+   "strip_moves_mm": 0.035
+  },
+  "draw 07, 190 gr new": {
+   "hardest_push_one_plate_N": 346.0,
+   "at_x_mm": -44.4,
+   "impulse_mNs": 11.38,
+   "slot's rear end": [
+    2.7096769895087766e-07,
+    105.75727901734648,
+    23
+   ],
+   "slot's front end": [
+    7.403178555164348e-09,
+    69.26258972611036,
+    20
+   ],
+   "top strip, lower edge": [
+    3.421044230011611e-09,
+    64.09179381875141,
+    18
+   ],
+   "strip_worst_x_mm": -42.9,
+   "top strip, under the string": [
+    4.262248005133344e-09,
+    75.18347419957017,
+    19
+   ],
+   "strip_moves_mm": 0.218
+  },
+  "draw 08, 190 gr old": {
+   "hardest_push_one_plate_N": 103.9,
+   "at_x_mm": -28.3,
+   "impulse_mNs": 4.85,
+   "slot's rear end": [
+    7.917697166893886e-10,
+    54.53496409727057,
+    11
+   ],
+   "slot's front end": [
+    1.4388312064866356e-11,
+    29.037421089765523,
+    15
+   ],
+   "top strip, lower edge": [
+    5.610104507734726e-12,
+    31.078332415050728,
+    5
+   ],
+   "strip_worst_x_mm": -139.3,
+   "top strip, under the string": [
+    9.73791159197516e-12,
+    36.91964269146532,
+    12
+   ],
+   "strip_moves_mm": 0.101
+  },
+  "draw 09, 190 gr new": {
+   "hardest_push_one_plate_N": 37.4,
+   "at_x_mm": -8.2,
+   "impulse_mNs": 0.35,
+   "slot's rear end": [
+    1.4272832036052916e-15,
+    7.488050214004401,
+    10
+   ],
+   "slot's front end": [
+    3.220268244240506e-16,
+    8.68450303612654,
+    3
+   ],
+   "top strip, lower edge": [
+    5.286446772938732e-17,
+    6.78914184196899,
+    4
+   ],
+   "strip_worst_x_mm": -14.4,
+   "top strip, under the string": [
+    1.762742076552984e-16,
+    7.228230316233676,
+    4
+   ],
+   "strip_moves_mm": 0.013
+  },
+  "draw 10, 190 gr old": {
+   "hardest_push_one_plate_N": 38.4,
+   "at_x_mm": -41.9,
+   "impulse_mNs": 3.24,
+   "slot's rear end": [
+    1.1336817949148046e-11,
+    26.79324821072163,
+    19
+   ],
+   "slot's front end": [
+    2.314958316687523e-13,
+    17.955189844814846,
+    13
+   ],
+   "top strip, lower edge": [
+    1.1403378404557286e-13,
+    16.206138914643724,
+    12
+   ],
+   "strip_worst_x_mm": -86.7,
+   "top strip, under the string": [
+    3.278909660765273e-13,
+    21.931010743003373,
+    18
+   ],
+   "strip_moves_mm": 0.065
+  },
+  "draw 11, 190 gr new": {
+   "hardest_push_one_plate_N": 379.3,
+   "at_x_mm": -40.6,
+   "impulse_mNs": 8.27,
+   "slot's rear end": [
+    4.4602658073401754e-07,
+    140.07369630299064,
+    11
+   ],
+   "slot's front end": [
+    1.7521298011272054e-08,
+    76.17753124517873,
+    14
+   ],
+   "top strip, lower edge": [
+    8.896306861751975e-09,
+    66.4169821151881,
+    14
+   ],
+   "strip_worst_x_mm": -14.4,
+   "top strip, under the string": [
+    1.817086739659947e-08,
+    118.2551252934297,
+    14
+   ],
+   "strip_moves_mm": 0.276
+  },
+  "draw 12, 190 gr old": {
+   "hardest_push_one_plate_N": -0.0,
+   "at_x_mm": -100.0,
+   "impulse_mNs": -0.0,
+   "slot's rear end": [
+    0.0,
+    0.0,
+    0
+   ],
+   "slot's front end": [
+    0.0,
+    0.0,
+    0
+   ],
+   "top strip, lower edge": [
+    0.0,
+    0.0,
+    0
+   ],
+   "strip_worst_x_mm": -14.4,
+   "top strip, under the string": [
+    0.0,
+    0.0,
+    0
+   ],
+   "strip_moves_mm": 0.0
+  },
+  "draw 13, 190 gr new": {
+   "hardest_push_one_plate_N": 268.9,
+   "at_x_mm": -40.6,
+   "impulse_mNs": 4.04,
+   "slot's rear end": [
+    1.0696664984582755e-08,
+    75.42583982963711,
+    9
+   ],
+   "slot's front end": [
+    2.2913988288754186e-10,
+    47.41467686929357,
+    12
+   ],
+   "top strip, lower edge": [
+    6.920615872117374e-11,
+    44.337631421736106,
+    4
+   ],
+   "strip_worst_x_mm": -113.0,
+   "top strip, under the string": [
+    1.0798105064270678e-09,
+    82.98576640038316,
+    10
+   ],
+   "strip_moves_mm": 0.13
+  },
+  "draw 14, 190 gr old": {
+   "hardest_push_one_plate_N": 40.7,
+   "at_x_mm": -34.6,
+   "impulse_mNs": 0.88,
+   "slot's rear end": [
+    5.758243545148801e-13,
+    21.77149982550907,
+    5
+   ],
+   "slot's front end": [
+    7.443078190454728e-15,
+    13.642108925496693,
+    4
+   ],
+   "top strip, lower edge": [
+    6.2345033071625344e-15,
+    11.499653682931708,
+    6
+   ],
+   "strip_worst_x_mm": -14.4,
+   "top strip, under the string": [
+    4.555645411361011e-14,
+    19.403120059906847,
+    14
+   ],
+   "strip_moves_mm": 0.018
+  },
+  "draw 15, 190 gr new": {
+   "hardest_push_one_plate_N": 119.4,
+   "at_x_mm": -39.6,
+   "impulse_mNs": 6.63,
+   "slot's rear end": [
+    2.458569821561969e-09,
+    56.6334538678348,
+    19
+   ],
+   "slot's front end": [
+    8.554308473452883e-11,
+    33.418692678448814,
+    20
+   ],
+   "top strip, lower edge": [
+    4.470339578009637e-11,
+    31.231107101970363,
+    20
+   ],
+   "strip_worst_x_mm": -159.0,
+   "top strip, under the string": [
+    4.497701823175605e-11,
+    34.8428367314058,
+    20
+   ],
+   "strip_moves_mm": 0.215
+  },
+  "draw 16, 190 gr old": {
+   "hardest_push_one_plate_N": 22.3,
+   "at_x_mm": -68.8,
+   "impulse_mNs": 1.26,
+   "slot's rear end": [
+    1.095178975471491e-12,
+    23.81101285212468,
+    5
+   ],
+   "slot's front end": [
+    8.93780886084576e-15,
+    9.565384042482545,
+    10
+   ],
+   "top strip, lower edge": [
+    8.474593733012304e-15,
+    11.829450915114588,
+    8
+   ],
+   "strip_worst_x_mm": -95.5,
+   "top strip, under the string": [
+    1.2472856019069289e-14,
+    13.171071262206482,
+    21
+   ],
+   "strip_moves_mm": 0.046
+  },
+  "draw 17, 190 gr new": {
+   "hardest_push_one_plate_N": 90.1,
+   "at_x_mm": -33.8,
+   "impulse_mNs": 6.53,
+   "slot's rear end": [
+    1.186078240081003e-09,
+    59.049573998856495,
+    13
+   ],
+   "slot's front end": [
+    1.1049865632374261e-11,
+    26.950460608217668,
+    24
+   ],
+   "top strip, lower edge": [
+    5.986979931616304e-12,
+    27.856867552939104,
+    8
+   ],
+   "strip_worst_x_mm": -106.4,
+   "top strip, under the string": [
+    6.150449235899312e-12,
+    31.83746799434793,
+    14
+   ],
+   "strip_moves_mm": 0.113
+  },
+  "154 gr E35 new": {
+   "hardest_push_one_plate_N": 77.7,
+   "at_x_mm": -43.9,
+   "impulse_mNs": 5.29,
+   "slot's rear end": [
+    3.777086540011026e-10,
+    43.98745236669035,
+    12
+   ],
+   "slot's front end": [
+    4.250487323045181e-12,
+    26.973785838579953,
+    9
+   ],
+   "top strip, lower edge": [
+    3.4092937582983418e-12,
+    25.627007525917012,
+    9
+   ],
+   "strip_worst_x_mm": -45.1,
+   "top strip, under the string": [
+    1.7688966929123605e-11,
+    41.277156782948836,
+    11
+   ],
+   "strip_moves_mm": 0.071
+  },
+  "154 gr E35 old": {
+   "hardest_push_one_plate_N": 61.3,
+   "at_x_mm": -38.4,
+   "impulse_mNs": 1.16,
+   "slot's rear end": [
+    4.194911194279008e-12,
+    25.77324816374729,
+    10
+   ],
+   "slot's front end": [
+    2.5166386856497824e-13,
+    17.318469088146642,
+    7
+   ],
+   "top strip, lower edge": [
+    1.1397128518423828e-13,
+    16.42806434109113,
+    8
+   ],
+   "strip_worst_x_mm": -69.2,
+   "top strip, under the string": [
+    2.6323873480732574e-13,
+    23.286964898102813,
+    10
+   ],
+   "strip_moves_mm": 0.075
+  },
+  "190 gr E35 old": {
+   "hardest_push_one_plate_N": 75.0,
+   "at_x_mm": -43.6,
+   "impulse_mNs": 2.53,
+   "slot's rear end": [
+    2.4827442168397983e-10,
+    44.48363687137667,
+    9
+   ],
+   "slot's front end": [
+    4.386974422733917e-12,
+    24.891192964476517,
+    9
+   ],
+   "top strip, lower edge": [
+    1.954360337275102e-12,
+    23.580508263402027,
+    9
+   ],
+   "strip_worst_x_mm": -132.7,
+   "top strip, under the string": [
+    4.07632118348387e-12,
+    29.860024384808654,
+    10
+   ],
+   "strip_moves_mm": 0.076
+  },
+  "190 gr E35 new": {
+   "hardest_push_one_plate_N": 81.5,
+   "at_x_mm": -41.3,
+   "impulse_mNs": 3.32,
+   "slot's rear end": [
+    9.252442772753048e-10,
+    56.30885762332011,
+    14
+   ],
+   "slot's front end": [
+    4.164374392906457e-11,
+    38.07525153802571,
+    11
+   ],
+   "top strip, lower edge": [
+    1.7914563041495558e-11,
+    32.008692957311524,
+    11
+   ],
+   "strip_worst_x_mm": -14.4,
+   "top strip, under the string": [
+    1.8740663653818513e-11,
+    32.477618381028066,
+    11
+   ],
+   "strip_moves_mm": 0.105
+  },
+  "250 gr E35 new": {
+   "hardest_push_one_plate_N": 149.5,
+   "at_x_mm": -43.2,
+   "impulse_mNs": 6.03,
+   "slot's rear end": [
+    6.315207178428031e-08,
+    102.57048729347396,
+    10
+   ],
+   "slot's front end": [
+    1.5508841948171742e-09,
+    53.737310923693364,
+    12
+   ],
+   "top strip, lower edge": [
+    7.863266477113545e-10,
+    54.777322742643236,
+    14
+   ],
+   "strip_worst_x_mm": -45.1,
+   "top strip, under the string": [
+    7.94953630375094e-10,
+    64.3492279849943,
+    14
+   ],
+   "strip_moves_mm": 0.238
+  },
+  "250 gr E35 old": {
+   "hardest_push_one_plate_N": 65.3,
+   "at_x_mm": -44.0,
+   "impulse_mNs": 1.44,
+   "slot's rear end": [
+    1.6683416610227144e-11,
+    35.18427576299709,
+    7
+   ],
+   "slot's front end": [
+    2.9395519778559903e-13,
+    17.818072049832605,
+    9
+   ],
+   "top strip, lower edge": [
+    1.8308779289615427e-13,
+    17.314518985352365,
+    7
+   ],
+   "strip_worst_x_mm": -45.1,
+   "top strip, under the string": [
+    7.363634214722547e-13,
+    25.798170375981933,
+    9
+   ],
+   "strip_moves_mm": 0.059
+  },
+  "400 gr E35 old": {
+   "hardest_push_one_plate_N": 18.4,
+   "at_x_mm": -47.7,
+   "impulse_mNs": 2.24,
+   "slot's rear end": [
+    1.7826196470454116e-13,
+    13.003052145481982,
+    23
+   ],
+   "slot's front end": [
+    1.0620816479617899e-14,
+    9.689776482506229,
+    21
+   ],
+   "top strip, lower edge": [
+    5.354404773387979e-15,
+    8.841514081380735,
+    21
+   ],
+   "strip_worst_x_mm": -14.4,
+   "top strip, under the string": [
+    5.394067391082711e-15,
+    8.841514081380735,
+    21
+   ],
+   "strip_moves_mm": 0.049
+  },
+  "400 gr E35 new": {
+   "hardest_push_one_plate_N": 63.3,
+   "at_x_mm": -43.6,
+   "impulse_mNs": 1.19,
+   "slot's rear end": [
+    2.0494697872442894e-11,
+    33.44801410974872,
+    9
+   ],
+   "slot's front end": [
+    3.4832131569873916e-13,
+    19.261592311999127,
+    8
+   ],
+   "top strip, lower edge": [
+    2.49199159010754e-13,
+    18.088894013519656,
+    5
+   ],
+   "strip_worst_x_mm": -49.5,
+   "top strip, under the string": [
+    8.870298509698058e-13,
+    25.193949147537538,
+    7
+   ],
+   "strip_moves_mm": 0.054
+  },
+  "186 gr E35 old": {
+   "hardest_push_one_plate_N": 91.4,
+   "at_x_mm": -40.8,
+   "impulse_mNs": 3.35,
+   "slot's rear end": [
+    6.709378963590908e-10,
+    58.18261373727446,
+    7
+   ],
+   "slot's front end": [
+    2.1702999414781013e-11,
+    34.937446652845985,
+    6
+   ],
+   "top strip, lower edge": [
+    9.514352310861943e-12,
+    30.74743959192671,
+    10
+   ],
+   "strip_worst_x_mm": -14.4,
+   "top strip, under the string": [
+    1.2310716078564825e-11,
+    37.49593026606155,
+    10
+   ],
+   "strip_moves_mm": 0.11
+  },
+  "186 gr E35 new": {
+   "hardest_push_one_plate_N": 98.5,
+   "at_x_mm": -42.9,
+   "impulse_mNs": 7.84,
+   "slot's rear end": [
+    2.1181119903947756e-08,
+    91.47663612841592,
+    9
+   ],
+   "slot's front end": [
+    7.724205065349175e-10,
+    52.78400780169099,
+    10
+   ],
+   "top strip, lower edge": [
+    4.047069539950803e-10,
+    47.71510815230423,
+    12
+   ],
+   "strip_worst_x_mm": -14.4,
+   "top strip, under the string": [
+    4.1756834738835364e-10,
+    47.71510815230423,
+    12
+   ],
+   "strip_moves_mm": 0.22
+  },
+  "188 gr E35 old": {
+   "hardest_push_one_plate_N": 159.5,
+   "at_x_mm": -35.7,
+   "impulse_mNs": 3.7,
+   "slot's rear end": [
+    1.2972249453539406e-08,
+    76.38923045424202,
+    8
+   ],
+   "slot's front end": [
+    2.482345058074953e-10,
+    53.426676911027926,
+    9
+   ],
+   "top strip, lower edge": [
+    1.6300099401941426e-10,
+    44.75036260809563,
+    7
+   ],
+   "strip_worst_x_mm": -14.4,
+   "top strip, under the string": [
+    2.748296170773845e-10,
+    64.06092748332622,
+    9
+   ],
+   "strip_moves_mm": 0.136
+  },
+  "188 gr E35 new": {
+   "hardest_push_one_plate_N": 193.8,
+   "at_x_mm": -39.1,
+   "impulse_mNs": 7.66,
+   "slot's rear end": [
+    4.9837362137887244e-08,
+    87.45151405689997,
+    12
+   ],
+   "slot's front end": [
+    9.179965396159911e-10,
+    53.886311202546274,
+    11
+   ],
+   "top strip, lower edge": [
+    2.689061391055278e-10,
+    50.997464908787755,
+    7
+   ],
+   "strip_worst_x_mm": -45.1,
+   "top strip, under the string": [
+    9.961712004990065e-10,
+    72.57504375482111,
+    7
+   ],
+   "strip_moves_mm": 0.217
+  },
+  "192 gr E35 old": {
+   "hardest_push_one_plate_N": 86.7,
+   "at_x_mm": -71.0,
+   "impulse_mNs": 2.76,
+   "slot's rear end": [
+    8.975537449587951e-11,
+    35.33415796361723,
+    14
+   ],
+   "slot's front end": [
+    4.150234810818314e-12,
+    25.484027490987117,
+    8
+   ],
+   "top strip, lower edge": [
+    1.3587755465697715e-12,
+    22.574771540569564,
+    12
+   ],
+   "strip_worst_x_mm": -71.4,
+   "top strip, under the string": [
+    3.2106246967234538e-12,
+    34.93243691547058,
+    15
+   ],
+   "strip_moves_mm": 0.075
+  },
+  "192 gr E35 new": {
+   "hardest_push_one_plate_N": 140.9,
+   "at_x_mm": -38.9,
+   "impulse_mNs": 7.74,
+   "slot's rear end": [
+    7.091427569001071e-09,
+    67.85495253840783,
+    18
+   ],
+   "slot's front end": [
+    1.1017232871942821e-10,
+    37.54864875005116,
+    18
+   ],
+   "top strip, lower edge": [
+    5.5305457481520455e-11,
+    41.011397217359814,
+    10
+   ],
+   "strip_worst_x_mm": -38.5,
+   "top strip, under the string": [
+    1.7636712538946517e-10,
+    56.85877500123832,
+    14
+   ],
+   "strip_moves_mm": 0.14
+  },
+  "194 gr E35 old": {
+   "hardest_push_one_plate_N": 53.9,
+   "at_x_mm": -39.6,
+   "impulse_mNs": 3.77,
+   "slot's rear end": [
+    1.2180685652623706e-09,
+    59.943453418654656,
+    10
+   ],
+   "slot's front end": [
+    4.554522621395696e-11,
+    34.663872999216956,
+    12
+   ],
+   "top strip, lower edge": [
+    2.4886146822017715e-11,
+    31.365706648011795,
+    13
+   ],
+   "strip_worst_x_mm": -14.4,
+   "top strip, under the string": [
+    2.5167670424942085e-11,
+    31.365706648011795,
+    15
+   ],
+   "strip_moves_mm": 0.154
+  },
+  "194 gr E35 new": {
+   "hardest_push_one_plate_N": 46.9,
+   "at_x_mm": -27.2,
+   "impulse_mNs": 4.78,
+   "slot's rear end": [
+    1.617984026200257e-10,
+    35.788069447138525,
+    18
+   ],
+   "slot's front end": [
+    1.0140260053978556e-11,
+    27.32902122971979,
+    15
+   ],
+   "top strip, lower edge": [
+    5.3817698001555026e-12,
+    24.79091433643301,
+    19
+   ],
+   "strip_worst_x_mm": -14.4,
+   "top strip, under the string": [
+    5.462873412275536e-12,
+    24.79091433643301,
+    19
+   ],
+   "strip_moves_mm": 0.141
+  }
+ }
+}

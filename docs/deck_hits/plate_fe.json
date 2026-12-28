@@ -92,6 +92,16 @@
     "under_load_MPa": 136.0,
     "moves_um": 618.2,
     "warnings": []
+   },
+   "down_25": {
+    "fe_key": "e84c87193ee94e93",
+    "nodes": 83449,
+    "equilibrium": true,
+    "slot_end_MPa": 52.7,
+    "nose_MPa": 184.3,
+    "under_load_MPa": 68.5,
+    "moves_um": 225.1,
+    "warnings": []
    }
   }
  }

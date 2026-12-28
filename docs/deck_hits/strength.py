@@ -33,6 +33,19 @@ def beam():
     return parts.Beam(behind.part(behind.scene(), "SliderBody_OutPlateV2#1"), -182, 2, parts.AL7, hold=(-182, 2))
 
 
+@lru_cache(1)
+def side_beam():
+    """The same strip bending outward (y): 2 mm wide all along, so I = A w2 / 12."""
+    from docs.dryfire.hits import behind, parts
+
+    up, w = parts.section, 2e-3
+    try:
+        parts.section = lambda m, x: (lambda A: (A, A * w * w / 12, A * w / 6))(up(m, x)[0])
+        return parts.Beam(behind.part(behind.scene(), "SliderBody_OutPlateV2#1"), -182, 2, parts.AL7, hold=(-182, 2))
+    finally:
+        parts.section = up
+
+
 def moments(b) -> tuple[np.ndarray, np.ndarray]:
     """Per mode: bending moment at each piece's middle, N m (rows), and the pieces' middles, mm."""
     return b.B * b.sec[:, 2][:, None], (b.x[1:] + b.x[:-1]) / 2 * 1e3
@@ -46,14 +59,14 @@ def cut(b, x: float) -> np.ndarray:
     return np.stack([p[1], p[0]])
 
 
-def ring(b, at: np.ndarray, f: np.ndarray) -> np.ndarray:
+def ring(b, at: np.ndarray, f: np.ndarray, damp: float = 0.01) -> np.ndarray:
     """Modes' size at every step under the pushes f (up +) at x = at (m); each mode exact for a push constant over a step."""
     from scipy.signal import lfilter
 
     i = np.clip(np.round((at - b.x[0]) / (b.x[1] - b.x[0])).astype(int), 0, len(b.x) - 1)
     Q = np.empty((len(f), len(b.w2)))
     for m, w2 in enumerate(b.w2):
-        w, z = np.sqrt(w2), 0.01
+        w, z = np.sqrt(w2), damp
         wd, e = w * np.sqrt(1 - z * z), np.exp(-z * w * DT)
         c, s = np.cos(wd * DT), np.sin(wd * DT)
         r = z * w / wd
@@ -67,17 +80,17 @@ def still(b, x: float, f: float) -> np.ndarray:
 
 
 @lru_cache(4)
-def spots(mesh: str) -> dict:
+def spots(mesh: str, kind: str = "down") -> dict:
     """Per slot end: nodes' tensors per N m and per N of the strip's moment and shear, how well they repeat the FE, and the FE's own numbers."""
     from docs.deck_hits.plate_fe import NOSE, REAR
     from tools import fe
 
-    b = beam()
+    b, F0 = (beam(), -100.0) if kind == "down" else (side_beam(), 100.0)
     db = json.loads((HERE / "plate_fe.json").read_text(encoding="utf-8"))["cases"][mesh]
     out = {}
     for name, c, r, use in (("slot's rear end", REAR, 2.5, lambda x: x > -145), ("slot's front end", NOSE, 5.0, lambda x: x < -30)):
-        ns = [n for n in db if n.startswith("down") and use(-float(n.split("_")[1]))]
-        A, T, ref = [], [], None
+        ns = [n for n in db if n.startswith(kind) and use(-float(n.split("_")[1]))]
+        A, T, ref = [], [], None if kind == "down" else spots(mesh)[name]["X"]
         for n in ns:
             f = fe.load(db[n]["fe_key"]).fields()
             X, s = np.asarray(f["nodes"], float), np.asarray(f["stress"], float)
@@ -87,13 +100,17 @@ def spots(mesh: str) -> dict:
             from scipy.spatial import cKDTree
             d, i = cKDTree(X[k]).query(ref)
             T.append(s[k][i])
-            A.append(cut(b, CUT[name]) @ still(b, -float(n.split("_")[1]), -100.0))
+            A.append(cut(b, CUT[name]) @ still(b, -float(n.split("_")[1]), F0))
         A, T = np.array(A), np.array(T)
         F, *_ = np.linalg.lstsq(A, T.reshape(len(A), -1), rcond=None)
         F = F.reshape(2, -1, 6)
         fit = np.einsum("nk,kpc->npc", A, F)
         top = [(float(vm(t).max()), float(vm(q).max())) for t, q in zip(T, fit)]
-        lead = sorted({int(i) for t in T for i in np.argsort(vm(t))[-15:]})
+        lead = sorted({int(i) for t in T for i in np.argsort(vm(t))[-15:]}) if kind == "down" else list(range(len(ref)))
+        if kind == "down" and mesh == "mesh 1":  # both edges of the plate's thickness too: where a side push adds most
+            for y in (10.5, 12.5):
+                e = np.flatnonzero(np.abs(ref[:, 1] - y) < 0.05)
+                lead = sorted({*lead, *(int(i) for t in T[:, e] for i in e[np.argsort(vm(t))[-10:]])})
         out[name] = dict(F=F[:, lead], X=ref[lead], check={n: [round(v, 1) for v in t] for n, t in zip(ns, top)})
     return out
 
@@ -116,38 +133,71 @@ def press() -> float:
     return max(max(o), 0.0)
 
 
-def history(name: str) -> tuple:
-    z = np.load(SCR / (SW.slug(name) + ".npz"))
+def history(name: str, again: bool = False) -> tuple:
+    """again: lean.py's repeat of the run."""
+    z = np.load(SCR / (("lean_" if again else "") + SW.slug(name) + ".npz"))
     r, h = z["rows"], z["hits"][:, ST]
-    n = int(len(z["h"])) + TAIL
+    n = int(z["n"] if again else len(z["h"])) + TAIL
     at, f = np.full(n, -0.1), np.zeros(n)
     k = h[:, 2] > 0
     at[r[k]], f[r[k]] = h[k, 3], -h[k, 1] * HALF
     return at, f
 
 
-def one(name: str) -> tuple[str, dict]:
+def side_give() -> dict:
+    b = side_beam()
+    c = json.loads((HERE / "plate_fe.json").read_text(encoding="utf-8"))["cases"]["mesh 1"]
+    at = lambda x: 2 * int(np.abs(b.x * 1e3 - x).argmin())  # noqa: E731
+    return {n: [r["moves_um"], round(float(abs(b.V[at(-float(n.split("_")[1]))] @ still(b, -float(n.split("_")[1]), 100.0)) * 1e6), 1)] for n, r in c.items() if n.startswith("side")}
+
+
+def leaning(name: str, n: int) -> np.ndarray:
+    """Side push on one plate, N outward per step, from the string's slopes at |y| 11.5 (lean.py)."""
+    z = s = np.load(SCR / f"lean_{SW.slug(name)}.npz")
+    r, h = z["rows"], z["hits"][:, ST]
+    k = h[:, 2] > 0
+    q = s["slope"][np.minimum(np.round(r[k] / int(s["every"])).astype(int), len(s["slope"]) - 1)]
+    f = np.zeros(n)
+    f[r[k]] = (h[k, 1] * q[:, 0] + h[k, 0] * q[:, 1]) * HALF
+    return f
+
+
+def one(name: str, lean: bool = False, edge: float = 1.0, turn: float = 1.0, damp: float = 0.01, again: bool = False) -> tuple[str, dict]:
+    """lean: with the side push of a leaning string. edge: factor on the slot ends' stress for a string on the plate's outer edge. turn: factor on the side push."""
     b = beam()
-    at, f = history(name)
-    Q = ring(b, at, f)
+    at, f = history(name, again)
+    Q = ring(b, at, f, damp)
+    cock = json.loads((HERE / "cocking.json").read_text(encoding="utf-8"))["places"]
+    before = lambda k: np.array([0.0, cock[k]["pull"], cock[k]["push"], 0.0])  # noqa: E731  cocking, once per shot
+    if lean:
+        g = leaning(name, len(f)) * turn
+        bs = side_beam()
+        Qs = ring(bs, at, g, damp)
     rec = dict(hardest_push_one_plate_N=round(float(-f.min()), 1), at_x_mm=round(float(at[f.argmin()] * 1e3), 1), impulse_mNs=round(float(-f.sum() * 1e-3), 2))
     for n, s in spots("mesh 1").items():
         w = Q @ cut(b, CUT[n]).T
+        ws = Qs @ cut(bs, CUT[n]).T if lean else None
         best = (0.0, 0.0, 0)
         # a node's stress is linear in (moment, shear): signed by its largest principal direction along the strip
         for j in range(s["F"].shape[1]):
-            t = w @ s["F"][:, j]
+            t = w @ s["F"][:, j] * edge
+            if lean:
+                t = t + ws @ spots("mesh 1", "side")[n]["F"][:, j]
             v = vm(t) * np.sign(t[:, 0] + t[:, 1] + t[:, 2])
             if np.abs(v).max() > 0.9 * best[1]:
-                d = damage(v, life_7075)
+                d = damage(np.r_[before(n), v], life_7075)
                 best = (max(best[0], d[0]), max(best[1], d[1]), max(best[2], d[2]))
         rec[n] = best
     M, xm = moments(b)
     k = np.flatnonzero((xm > -160) & (xm < -14))
     S = (Q[::2] @ b.B[k].T) * 1e-6
+    if lean:  # the corner where both bendings pull together
+        rec["hardest_side_push_N"] = round(float(np.abs(g).max()), 1)
+        side = (Qs[::2] @ bs.B[k].T) * 1e-6
+        S = np.where(np.abs(S + side).max(0) > np.abs(S - side).max(0), S + side, S - side)
     p = press()
     lead = np.argsort(np.abs(S).max(0))[-6:]
-    d = [damage(S[:, i], life_7075) for i in lead]
+    d = [damage(np.r_[before("top strip"), S[:, i]], life_7075) for i in lead]
     rec["top strip, lower edge"] = tuple(max(q[i] for q in d) for i in range(3))
     rec["strip_worst_x_mm"] = round(float(xm[k[lead[-1]]]), 1)
     # the top edge is squeezed when the strip bends down, and by the string; every push is given to every piece within 3 mm of it
@@ -155,7 +205,7 @@ def one(name: str) -> tuple[str, dict]:
     for i in range(len(k)):
         on = np.abs(at[::2] * 1e3 - xm[k[i]]) < 3
         if on.any() and (f[::2][on] < -1).any() or i in lead:
-            d.append(damage(-S[:, i] + np.where(on, f[::2] * p, 0.0), life_7075))
+            d.append(damage(np.r_[before("top strip"), -S[:, i] + np.where(on, f[::2] * p, 0.0)], life_7075))
     rec["top strip, under the string"] = tuple(max(q[i] for q in d) for i in range(3))
     rec["strip_moves_mm"] = round(float(np.abs(Q[::4] @ b.V[::2].T).max() * 1e3), 3)
     return name, json.loads(json.dumps(rec, default=float))
@@ -169,6 +219,27 @@ GROUPS = {"190 gr and 186 to 194": lambda n: n[:3] in NEAR and "E35" not in n an
 
 def u(D: float) -> float:
     return float((D * SHOTS)**(1 / SLOPE))
+
+
+def edge_factor() -> float:
+    """Slot ends' stress with the string on the outer 0.4 mm of the plate, over the whole width (FE); the higher of both places and both ends, at least 1."""
+    c = json.loads((HERE / "plate_fe.json").read_text(encoding="utf-8"))["cases"]["mesh 1"]
+    return max(1.0, *(c[f"edge_{x}"][k] / c[f"down_{x}"][k] for x in (100, 43) for k in ("slot_end_MPa", "nose_MPa")))
+
+
+def leans() -> dict:
+    """lean.py's repeats of the hardest runs with the string leaning: as it leans, on the plate's edge as well, with twice the side push, and with less and more damping."""
+    from docs.deck_hits.lean import RUNS
+
+    e = edge_factor()
+    out = dict(edge_factor=round(e, 3))
+    for n in RUNS:
+        for v, kw in {"straight": {}, "leaning": dict(lean=True), "leaning, on the edge": dict(lean=True, edge=e), "leaning, side push x 2": dict(lean=True, edge=e, turn=2.0),
+                      "leaning, on the edge, damping 0.3 %": dict(lean=True, edge=e, damp=0.003), "leaning, on the edge, damping 3 %": dict(lean=True, edge=e, damp=0.03)}.items():
+            r = one(n, again=True, **kw)[1]
+            out.setdefault(n, {})[v] = {k: [round(r[k][1], 1), round(u(r[k][0]), 3)] for k in SPOTS} | ({"hardest_side_push_N": r["hardest_side_push_N"]} if "hardest_side_push_N" in r else {})
+            print(n, "|", v, out[n][v], flush=True)
+    return out
 
 
 def main() -> None:
@@ -188,7 +259,8 @@ def main() -> None:
     chk = {n: dict(fe_um=r["moves_um"], beam_um=round(float(abs(b.V[2 * int(np.abs(b.x * 1e3 + float(n.split("_")[1])).argmin())] @ still(b, -float(n.split("_")[1]), -100.0)) * 1e6), 1))
            for n, r in json.loads((HERE / "plate_fe.json").read_text(encoding="utf-8"))["cases"]["mesh 1"].items() if n.startswith("down")}
     out = dict(label="simulated on assumed inputs, elastic; per spot [damage per shot, highest MPa, swings larger than it]; peak_MPa: median and highest run", first_mode_Hz=round(float(np.sqrt(b.w2[0]) / 2 / np.pi)), press_MPa_per_N=round(press(), 3),
-               beam_against_fe=chk, slot_ends_fe_against_fit={n: v["check"] for n, v in spots("mesh 1").items()}, summary=s, runs=runs)
+               beam_against_fe=chk, slot_ends_fe_against_fit={n: v["check"] for n, v in spots("mesh 1").items()}, side_fe_against_fit={n: v["check"] for n, v in spots("mesh 1", "side").items()}, side_give_fe_against_beam_um=side_give(),
+               leaning_MPa_and_u_fatigue=leans(), summary=s, runs=runs)
     (HERE / "strength.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: out[k] for k in out if k != "runs"}, indent=1))
 
