@@ -57,6 +57,8 @@ def test_ranges_on_click_and_readings(twin_server):
         got["head"] = c.js("RG.click('#ws-headline .hl:nth-child(2)')")
         same = c.js("RG.base()") == clean
         hud = c.js("RG.click('#hud-body tr[data-hud=\"best_speed\"] td')")
+        stored = c.js("RG.click('#hud-body tr[data-hud=\"stored_energy\"] td')")
+        ends = c.js("({ rest: PX2V.S.payload.samples.find((s) => s.segment === 'rest').scalars.limb_energy_J.value, shot: PX2V.S.payload.shot.E_shot_J })")
         if SHOTS:
             _shots(c, Path(SHOTS))
         # Reading pixels moves the canvas from the GPU to software drawing, which smooths edges differently: read first,
@@ -98,6 +100,10 @@ def test_ranges_on_click_and_readings(twin_server):
         d = digits[r["unit"]]
         assert r["title"] in t and f"likely {r['low']:.{d}f} to {r['high']:.{d}f} {r['unit']}" in t and r["largest_name"] in t, (k, t)
         assert "assumed" in t and "simulated" in t and "not a worst case" in t and got[k]["after"] is None, k
+    # TWIN-LABELS-2: the row counts all the energy in the limbs, the range is the shot's share above rest; the note gives both
+    assert f"{ends['rest']:.2f} J of it already there at rest" in got["E"]["text"], got["E"]
+    assert f"in the limbs and the string: {ends['shot']:.2f} J" in got["E"]["text"] and "all the energy in the limbs" in stored["text"]
+    assert all("already there at rest" not in (got[k]["text"] or "") for k in got if k != "E")
     assert got["Tp"]["text"] is None  # not a main output: a click does nothing
     assert o["bolt_speed_190"]["title"] in hud["text"]
     assert over["hollow"] == [False, False, True] and max(over["px"][1]) < 80 and min(over["px"][2]) > 200, over

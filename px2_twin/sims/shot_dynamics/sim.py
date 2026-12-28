@@ -40,13 +40,22 @@ CROSSBOW_MASS_SOURCE = ("assumed: CAD volume x database density, export 2026-11-
                         "A. Riser-1/TopCylLimbRetainer-2 (8.535 g, duplicate confirmed by audit CAD-09.1); SUP 2026-12-01 05:00")
 AGREE_PCT = 5.0  # lane brief: a disagreement over 5 % on bolt speed is a finding to explain term by term
 CONSERVATION_TOL = 1e-3  # stated tolerance: |energy residual| <= 0.1 % of the shot energy at every instant
-PROVENANCE = (
+PROVENANCE = (  # {limb_E}, {tested}: the build's own label (provenance_of)
     "simulated: two degrees of freedom (nock with the bolt, bow on draw_force's static family solved with the "
     "string bent at the nock), exact plan-view string length from draw_force's wrap routine, elastic string and "
     "cable in series through the cam ratio, RK4 in physical time; masses BAL-01 (assumed, CAD volume x density), "
-    "string EA, damping and rail friction assumed, limb E assumed (preset). No limb modes, no hysteresis "
-    "(limb_loss 0), no cam-relative DOF, instant release. Nothing here is measured or validated"
+    "string EA, damping and rail friction assumed, {limb_E}. No limb modes, no hysteresis "
+    "(limb_loss 0), no cam-relative DOF, instant release. {tested}"
 )
+
+
+def provenance_of(design: DesignSpec) -> str:
+    ls = design.limbs_strings
+    return PROVENANCE.format(limb_E=ls.limb_E_label(), tested=(
+        "No shot has been measured or validated" if ls.E_provenance == "measured" else
+        "Nothing here is measured or validated"))
+
+
 # The nut-held start (audit BAL-03.1 F1, SUP 05:50 / 06:55 / 11:10): the shot starts from the string on the nut at
 # the latched x. The nut kink is the preset's nut half-width + the CAD's offset of the kink-arc centre from the nut's
 # side face (2026-12-01_asbuilt.json: arc centre y 3.5236 on a face at 3.4, offset 0.1236; STR-11 uses the same
@@ -311,7 +320,7 @@ class ShotDynamicsSim(SimModule):
                          + ("rigid string, i.e. the lengths read as loaded lengths (STR-11 section 9)" if st is None else
                             f"strings that stretch, EA {st.ea_primary_N / 1000.0:g} kN in the slow draw (assumed), lengths "
                             "true at brace")
-                         + "; simulated, limb E assumed")
+                         + f"; simulated, {design.limbs_strings.limb_E_label()}")
         if e_shot is None:
             e_shot = e_bal02 if e_bal02 is not None else f.energy_above_brace_at_x(x_l)
             basis = ("NOT nut-held: the nut probe at the latched x did not converge; "
@@ -325,7 +334,7 @@ class ShotDynamicsSim(SimModule):
         rows = [_row(results[gr], bal02, e_ratio) for gr in bolts_gr]
         tl_gr = TIMELINE_BOLT_GR if TIMELINE_BOLT_GR in results else bolts_gr[0]
         out = ShotDynamicsOutput(
-            provenance=PROVENANCE,
+            provenance=provenance_of(design),
             model="px2_twin/sims/shot_dynamics/model.py (docs/ballistics/shot_dynamics.md)",
             nock_kink_y_B=fam.kink_y, nock_kink_source=k_src, string_length_kink_y_B=length_kink_y,
             Lp_mm=fam.Lp, Ls_mm=fam.Ls, latched_string_x_B=x_l, latched_source=src, E_shot_J=e_shot, E_shot_basis=basis,

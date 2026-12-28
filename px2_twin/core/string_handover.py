@@ -34,7 +34,7 @@ Phases, as the carriage goes forward from the rear stop (``carriage_x``: the car
 Per pose: contact set, the 3D half path, tension Tp, the force on each support (vector, N), the nut's torque about its
 pivot (N.mm, positive = pushing the nut open, the sense latch_contact's string torque uses; the sear holds it), and the
 string share each support carries. Labels: geometry from CAD (mesh read) and STR-SEAT; forces simulated (draw_force on
-assumed limb E and served offset); the nut's return spring assumed 0.
+the build's limb E and an assumed served offset); the nut's return spring assumed 0.
 """
 
 from __future__ import annotations
@@ -563,7 +563,8 @@ class HandoverModel:
                 "step_mm": step_mm, "transitions": self.transitions(),
                 "poses": [p.as_dict(path=False) for p in poses],
                 "provenance": ("simulated (px2_twin.core.string_handover on draw_force; geometry from CAD mesh read and "
-                               "STR-SEAT; limb E, served offset and the nut's return spring (0 N) assumed)")}
+                               "STR-SEAT; limb E as the build labels it; served offset and the nut's return spring "
+                               "(0 N) assumed)")}
 
 
 NUM_KEYS = ("Tp_N", "F_carriage_N", "F_nut_N", "nut_share", "nut_torque_Nmm", "dL_mm", "wrap_nut_deg",

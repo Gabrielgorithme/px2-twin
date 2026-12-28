@@ -127,6 +127,16 @@ class LimbsStringsSpec(BaseModel):
     # same draw curve, its own EA (shot_dynamics ea_n) acting on what the string moves away from it.
     string_ea_draw_N: float | None = None
 
+    def limb_E_label(self) -> str:
+        """The limb modulus in a note, as this build labels it (TWIN-LABELS-2). Text only: no number depends on it."""
+        if self.E_provenance != "measured":
+            return f"limb E {self.E_provenance} (preset)"
+        if self.E_GPa != 35.0:  # another value comes from a calibration, not from the 12-09 bench test
+            return f"limb E {self.E_GPa:g} GPa, measured (source in the run's calibration items)"
+        w, t = self.limb_width_mm, self.limb_thickness_mm
+        own = "" if (w, t) == (25.0, 5.0) else f"; the {w:g} x {t:g} limb has no test of its own"
+        return f"limb E 35 GPa, measured on a 25 x 5 blank{own}"
+
 
 class CarriageSpec(BaseModel):
     zR: float = 6.0
