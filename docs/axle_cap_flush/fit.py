@@ -59,7 +59,7 @@ def main():
     names = {c["name"] for c in side}
     others = [c for c in CAD if c["name"] not in names]
     mine = {}
-    for n, fs in (("closed", ["closed.step"]), ("sunk", ["sunk_clamp.step", "sunk_cap.step"])):
+    for n, fs in (("closed", ["closed_clamp.step"]), ("keyed", ["keyed_clamp.step", "keyed_insert.step"]), ("sunk", ["sunk_clamp.step", "sunk_cap.step"])):
         up = np.vstack([tess(HERE / f)[0] @ R + O for f in fs])
         mine[n] = {"upper": up, "lower": up * [1, 1, -1] + [0, 0, 2 * ZM]}
     out = {"label": "from his CAD, pose as exported", "clamp_axis_x_in_B": R[0].round(4).tolist()}
@@ -77,6 +77,11 @@ def main():
                 rows[f"{k}: {c['name']}"] = round(g, 2)
         out[f"{n}: foot to"] = dict(sorted(rows.items(), key=lambda t: t[1])[:12])
         out[f"{n}: z of the feet"] = [round(float(d["upper"][:, 2].min()), 2), round(float(d["lower"][:, 2].max()), 2)]
+    out["today: caps to"] = {}
+    for c in [*others, cam]:
+        g = min(gap(c, trimesh.Trimesh(e["v"].astype(float), e["f"], process=False).sample(6000)) for e in side if e["product"].startswith("ExtLimbClamp"))
+        if g < 5:
+            out["today: caps to"][c["name"]] = round(g, 2)
     cords = [c for c in CAD if c["cls"] == "dyneema"]
     out["cords near the tip, z range"] = {c["name"]: [round(float(x), 2) for x in (lambda q: (q.min(), q.max()) if len(q) else (0, 0))(c["v"][np.hypot(*(c["v"][:, :2] - cam["v"][:, :2].mean(0)).T) < 60][:, 2])] for c in cords}
     # way off the limbs

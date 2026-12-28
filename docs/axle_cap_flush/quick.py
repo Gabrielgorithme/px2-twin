@@ -253,8 +253,25 @@ def solve(path, say=print):
     # a free body needs something to push on before contact closes: a faint spring in the tangent only (not in the balance, so it carries nothing at convergence)
     eps = 2e-2 * sp.eye(3 * n, format="csr")
     u, out = np.zeros(3 * n), []
-    if soft:                                                                    # yielding: in five rises of the load
-        d["loads"] = (d["loads"][:1] if len(d["loads"]) > 1 else []) + [[(a, k, v * q) for a, k, v in d["loads"][-1]] for q in (0.3, 0.5, 0.7, 0.85, 1.0)]
+
+    def off(v, f):
+        """what is out of balance at v, as one number: a full step that makes it worse is shortened"""
+        R = f - K @ v
+        for m in soft.values():
+            R -= m(v)[0]
+        for c in C:
+            p = c["k"] * np.maximum(-(c["g"] + c["N"] @ v), 0)
+            R += c["N"].T @ (c["w"] * p)
+            if c["mu"]:
+                tr = (np.column_stack([t @ v for t in c["T"]]) - c["slip"]) * c["kt"] * (p > 0)[:, None]
+                tr *= np.minimum(1, c["mu"] * p / np.maximum(np.linalg.norm(tr, axis=1), 1e-12))[:, None]
+                for j, t in enumerate(c["T"]):
+                    R -= t.T @ (c["w"] * tr[:, j])
+        R[held] = 0
+        return float(R @ R)
+
+    if soft and np.abs(f0).max():                                                                    # yielding on top of a preload: in two rises
+        d["loads"] = (d["loads"][:1] if len(d["loads"]) > 1 else []) + [[(a, k, v * q) for a, k, v in d["loads"][-1]] for q in (0.55, 1.0)]
     for step, L in enumerate(d["loads"]):
         f = f0.copy()
         for a, k, v in L:
@@ -291,7 +308,11 @@ def solve(path, say=print):
             S = Solver(Kt.tocsr(), np.array(held))
             du = S(R[:, None])[:, 0]
             S.close()
-            u = u + du * min(1.0, 0.3 / max(np.abs(du).max(), 1e-9))
+            q = min(1.0, 0.3 / max(np.abs(du).max(), 1e-9))
+            if it > 3:
+                e = {q * k: off(u + du * q * k, f) for k in (1.0, 0.5, 0.25, 0.1)} if off(u + du * q, f) > 0.8 * float(R @ R) else {q: 0.0}
+                q = min(e, key=e.get)
+            u = u + du * q
         for c in C:
             if c["mu"]:
                 tr = np.column_stack([t @ u for t in c["T"]])
@@ -329,14 +350,32 @@ def bore_marks(X, fr, b=0):
     c = X[t[:, :4]].mean(1)
     r = np.hypot(c[:, 0] - A.B.PX, c[:, 1] - A.B.PY) - A.B.RB
     w = np.linalg.eigvalsh(np.stack([sg[:, [0, 3, 5]], sg[:, [3, 1, 4]], sg[:, [5, 4, 2]]], 1))
-    near = (np.linalg.norm(c - np.array(A.B.HOLD), axis=1) < 2) | (np.linalg.norm(c - [19.5, -7.4, -17.0], axis=1) < 2) | (np.linalg.norm(c - A.ON_FLOOR["ball"][:3], axis=1) < 1.6)   # the model's held spots
+    near = (np.linalg.norm(c - np.array(A.B.HOLD), axis=1) < 2) | (np.linalg.norm(c - [19.5, -7.4, -17.0], axis=1) < 2)   # the model's held spots
     al = np.where(near, 0, al)
     out = {}
     for n, m in (("blind end", (c[:, 1] > -7.5) & (c[:, 2] > -13.5)), ("mouth", (c[:, 1] < -7.5) & (c[:, 2] < -13.5)), ("anywhere else", ((c[:, 1] > -7.5) == (c[:, 2] <= -13.5)))):
+        if not m.any():
+            continue
         ten = m & ((w.sum(1) > 0) | (w[:, 2] > -w[:, 0]))
         i, j = np.argmax(np.where(m, al, -1)), np.argmax(np.where(ten, al, -1))
         out[n] = dict(highest_at=c[i].round(1).tolist(), tension_at=c[j].round(1).tolist(), volume_over_0p1pct_mm3=round(float(vol[m & (al > 1e-3)].sum()), 3), volume_over_1pct_mm3=round(float(vol[m & (al > 1e-2)].sum()), 3), highest_pct=round(100 * float(al[m].max()), 2),
                       deepest_over_0p1pct_mm=round(float(r[m & (al > 1e-3)].max(initial=0)), 2), deepest_over_1pct_mm=round(float(r[m & (al > 1e-2)].max(initial=0)), 2), highest_in_tension_pct=round(100 * float(al[ten].max(initial=0)), 2))
+    return out
+
+
+def seam(X, tet, body, S):
+    """keyed: what each set screw's joint carries across the seam (N, x y z), in slices along the screw, from the stress of the elements cut by the seam plane"""
+    c = X[tet[:, :4]].mean(1)
+    sg = S[tet].mean(1)
+    out, k = {}, A.KEY
+    for n, a in (("x4", -1), ("x16", 1)):
+        x0, L = 10 + a * k["w"], []
+        near = (body == 0) & (abs(c[:, 0] - x0) < 0.35) & (abs(c[:, 1] - k["y"]) < 1.6)
+        for z in np.arange(k["z0"], k["z0"] + 7.9, 1.0):
+            m = near & (c[:, 2] > z) & (c[:, 2] < z + 1)
+            v = np.linalg.det(X[tet[m][:, 1:4]] - X[tet[m][:, :1]])[:, None]
+            L.append(((sg[m][:, [0, 3, 5]] * v).sum(0) / v.sum() * 2 * 1.77).round().tolist())
+        out[n] = dict(N_per_mm=L, sum_N=np.sum(L, 0).tolist(), worst_N_per_mm=round(float(np.linalg.norm(L, axis=1).max())))
     return out
 
 
@@ -348,7 +387,7 @@ def main():
         t = time.time()
         mesh, fr = solve(p, say=lambda *x: print(*x, flush=True))
         r = dict(deck=p.name, nodes=len(mesh.nodes), secs=round(time.time() - t), converged=[f["converged"] for f in fr], contact_on_slave_N=fr[-1]["contact_on_slave_N"])
-        if not name.startswith("closed"):
+        if not name.startswith(("closed", "keyed")):
             q = name.split(":")
             M.frd_steps, M.contact_forces, keep = (lambda *_: [fr[0], fr[-1]]), (lambda *_: {}), (M.frd_steps, M.contact_forces)
             fake = type("P", (), {"with_suffix": lambda s, x: s, "read_text": lambda s, **k: ""})()
@@ -359,6 +398,8 @@ def main():
             if 2 in fr[-1]["plastic"]:
                 r["bore_marks_cap"] = bore_marks(mesh.nodes, fr[-1], 2)
         r["clamp_spots"] = A.spots(mesh.nodes, mesh.tets, mesh.body, fr[-1]["STRESS"])
+        if name.startswith("keyed"):
+            r["seam"] = seam(mesh.nodes, mesh.tets, mesh.body, fr[-1]["STRESS"])
         o = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"label": "simulated, own solver on CalculiX's decks; elastic unless the name ends in ep"}
         o[name] = r
         OUT.write_text(json.dumps(o, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")

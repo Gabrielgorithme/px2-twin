@@ -12,7 +12,8 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 full = len(sys.argv) > 1
 sys.argv = sys.argv[:1]
-sys.path.insert(0, "C:/PX2work/scratch/handle_pics")
+sys.path[:0] = ["C:/PX2work/scratch/handle_pics", str(REPO)]
+from docs.axle_cap_flush.model import KEY  # noqa: E402
 from s12 import BOLT, CAD, LOOK, MOVES, SCREW, Image, Rend, cam, comp, ground, lock, look, ready, trimesh  # noqa: E402
 from trimesh.graph import smooth_shade  # noqa: E402
 
@@ -21,7 +22,7 @@ T = np.array(REF["LimbClamp"]["instances"][0]["transform"], float)
 R, O, ZM = T[:9].reshape(3, 3), T[9:12], 23.4
 N = 48 if full else 10
 TITLES = (("Today", "The screws bend if you\nshoot without a bolt"), ("A   No cap, no screws", "One solid piece:\nholds, and the lightest"),
-          ("B   Deeper cap", "Same screw size, held better,\nheads level with the face"))
+          ("B   Cap keyed in from the side", "Two set screws in the seams,\nnothing sticks out"))
 
 
 def tess(f):
@@ -42,15 +43,14 @@ def tess(f):
 
 
 def heads():
-    """two M3 socket heads 5.5 x 3 with their 2.5 hexagon, 0.05 under the cap's face (part frame)"""
+    """two M4 x 8 set screws in the seams, their 2 mm hexagon towards the outside (part frame)"""
     out = []
-    for x in (3.493, 16.507):
-        h = trimesh.creation.cylinder(2.75, 3.0, sections=72)
-        k = trimesh.creation.cylinder(2.5 / 3**.5, 3.0, sections=6)
-        k.apply_translation([0, 0, -1.6])
+    for a in (-1, 1):
+        h = trimesh.creation.cylinder(1.95, 8.0, sections=72)
+        k = trimesh.creation.cylinder(2.0 / 3**.5, 3.0, sections=6)
+        k.apply_translation([0, 0, 4.0])
         h = trimesh.boolean.difference([h, k], engine="manifold")
-        h.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0]))       # its open end to -y
-        h.apply_translation([x, -7.6 - 7.55 + 0.05 + 1.5, -13.3])
+        h.apply_translation([10 + a * KEY["w"], KEY["y"] - 0.1, KEY["z0"] + 4.0])
         out.append(h)
     return out
 
@@ -60,7 +60,7 @@ def main():
     gone = {c["name"] for c in CAD if near(c) and c["product"].startswith(("LimbClamp", "M4"))}
     cap = {c["name"] for c in CAD if near(c) and c["product"].startswith(("ExtLimbClamp", "M3x8"))}
     clamp = tess(REPO / "docs/limb_press/clamp_open.step")
-    sets = {"t": [(clamp, None)], "c": [(tess(HERE / "closed.step"), None)], "s": [(tess(HERE / "sunk_clamp.step"), None), (tess(HERE / "sunk_cap.step"), None)] + [(h, SCREW) for h in heads()]}
+    sets = {"t": [(clamp, None)], "c": [(tess(HERE / "closed_clamp.step"), None)], "s": [(tess(HERE / "keyed_clamp.step"), None), (tess(HERE / "keyed_insert.step"), None)] + [(h, SCREW) for h in heads()]}
     W = H = 900 if full else 450
     with lock(), Rend() as r:
         for c in CAD:
