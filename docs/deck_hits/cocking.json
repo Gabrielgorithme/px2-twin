@@ -1,0 +1,27 @@
+{
+ "label": "simulated, linear stations x the sample's loads; highest pull and push over the cocking cycle, MPa",
+ "station_cache": "moving_outplate_v4",
+ "whole_plate_peak_MPa": 262.2,
+ "places": {
+  "slot's rear end": {
+   "nodes": 462,
+   "pull": 26.5,
+   "push": -5.1
+  },
+  "slot's front end": {
+   "nodes": 219,
+   "pull": 0.3,
+   "push": -9.2
+  },
+  "top strip": {
+   "nodes": 5397,
+   "pull": 4.3,
+   "push": -11.6
+  },
+  "slot's rear end, lower side (cocking's worst)": {
+   "nodes": 156,
+   "pull": 262.2,
+   "push": -0.9
+  }
+ }
+}
