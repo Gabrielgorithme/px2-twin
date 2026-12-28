@@ -1,6 +1,6 @@
 # Chamfers and rounds of Gabriel's that went away since 1 December (list only, nothing edited)
 
-His oldest export (30 November) against the CAD export of 27 December, part by part: 32 parts compared by script (each part laid on its old self, old bevels and rounds
+His oldest export (30 November) against the CAD export of 27 December, part by part: 37 parts compared by script (each part laid on its old self, old bevels and rounds
 looked for on the new surface), then every flagged one looked at. Lengths are measured on the exports' meshes, about ±10 %. Picture: `other_edges.png`, one row per part, two views, his on the left of each pair.
 
 | Part | His edge that went away | What is there today |
@@ -15,4 +15,4 @@ looked for on the new surface), then every flagged one looked at. Lengths are me
 
 Replaced as a whole, so not an edge that was dropped: HandleLeft, HandleRight, HandleMiddle (folding handle), LeftCam (new tracks; its windows keep their rounds), Sear, the two limb retainers.
 SliderSpacer is only shorter. LimbClamp has more chamfer than before (186 -> 210 mm). Unchanged edges: RiserLeft, RiserRight, RiserClamp, PlateArm, FrontLock, LimbClampSpacer, ExtLimbClamp, the slider body plates.
-ArmSpacer gained rounds. Marks the script raised on RiserClamp, the risers and LimbCushion are where two bodies' meshes differ, not lost edges.
+ArmSpacer gained rounds. The four oblong sliders changed size only. Marks the script raised on RiserClamp, the risers and LimbCushion show the same edge in both pictures: read as mesh differences, not lost edges.

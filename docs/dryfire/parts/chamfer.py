@@ -4,6 +4,7 @@
     python -m docs.dryfire.parts.chamfer held <shape> ...    the same, the handle's grip ending 2 mm earlier: the line where the grip begins
     python -m docs.dryfire.parts.chamfer down <shape> ...    the same with the whole solves' own cable, 30 N down
     python -m docs.dryfire.parts.chamfer whole <case> ...    whole joint in contact (takeup.py's hole_small / hole_big, the new part)
+    python -m docs.dryfire.parts.chamfer grip <case> ...     beside the handle's grip, by distance from the held face
     python -m docs.dryfire.parts.chamfer sub <case> ...      the governing spots meshed finer, two densities, driven by the whole solve
 -> chamfer.json"""
 from __future__ import annotations
@@ -142,7 +143,6 @@ def shape_of(name):
 
 def whole_case(name):
     """takeup.py's hole_small, the same joint, cable and clamp, with the new arm (now_: today's)."""
-    from tools import fe  # noqa: F401
     kw, FINAL = WHOLE[name], shape_of(name)  # noqa: N806
     with TU.part(TU.HOLE):
         c = DR.case("TCH_" + name, **kw)
@@ -168,6 +168,16 @@ def whole(name):
                away_from_joint=T.top(X, vm, nb & (np.linalg.norm(X[:, :2] - S, axis=1) > 13), 10, 2.0), joint=T.top(X, vm, nb & (np.linalg.norm(X[:, :2] - S, axis=1) <= 13), 4, 2.0))
     save("whole", name, row)
     print(name, json.dumps(row, default=float), flush=True)
+
+
+def grip(name):
+    """The block's side beside the handle, read at growing distance from the rigidly held face y 10.5: a held edge has no finite stress."""
+    f = np.load(DS.CACHE / load()["whole"][name]["key"] / "fields.npz")
+    X, vm = f["nodes"], f["vm"]
+    m = np.isin(np.arange(len(X)), np.unique(f["tets"][f["body"] == 0])) & (X[:, 0] < -224) & (X[:, 2] > 18)
+    row = {f"{r} mm in": T.top(X, vm, m & (10.5 - X[:, 1] >= r - 1e-6), 1)[0] for r in (0, 0.3, 0.6, 1.0, 1.5)}
+    save("grip", name, row)
+    print(name, row, flush=True)
 
 
 def sub_build(gmsh, box, shape=None, sha=""):

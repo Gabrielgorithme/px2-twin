@@ -8,7 +8,7 @@ the volume asserts stop a wrong one. Run `tools/cad_rehearse.py rehearse TENSION
 2. `Chamfer1`, his own 1.0 x 45 deg, is made again on his whole top edge too (middle, root, arm, rear corner, block), with the edges it has today.
 3. The arm's edge widens to 2.0 out wide: one sketch, `Sketch_WideEdge`, its inner line; two cuts leaning 45 deg from it, top and underside; mirrored.
    Where the sketch is 1.0 from the outline the cut lies in Chamfer1's own plane, so nothing ends in a step.
-The hole's two edges (`Chamfer_Slot`, 0.5 x 45 deg, above and below) stay as they are."""
+4. `Chamfer_Slot` (0.5 x 45 deg) is made again on all four edges of the two knob holes: today the hole on the +Z side has none on top."""
 import math
 
 EDITS = ["Components/Tensioner.SLDPRT"]
@@ -50,12 +50,11 @@ def level(f, y):
 
 
 def upright(f):
-    """A wall of the outline: not a hole's (R under 6 with its axis up, the pocket's gone), not the block's rear end."""
+    """A wall of the outline: not a screw hole's (R under 2.56), not the block's rear end. The knob holes' own edges are cut before this is asked."""
     n, kind, v, b, r = f
     if kind == "plane":
         return abs(v[1]) < 1e-6 and not b[3] < -3.0
-    small = b[3] - b[0] < 2 * r + 0.01 and abs((b[3] - b[0]) - 2 * r) < 0.01      # a whole round hole
-    return kind == "cylinder" and abs(abs(v[1]) - 1) < 1e-6 and not small
+    return kind == "cylinder" and abs(abs(v[1]) - 1) < 1e-6 and r > 2.56
 
 
 def top_face(f):
@@ -108,6 +107,25 @@ def today(d, pairs):
     return [e for _, _, e in sorted(one, key=lambda q: q[:2])]
 
 
+def chamfer(d, name, width, picked):
+    d.ClearSelection2(True)
+    for e in picked:
+        assert cast(e, "IEntity").Select4(True, None)
+    f = cast(d.FeatureManager, "IFeatureManager").InsertFeatureChamfer(0, 1, width / 1e3, math.pi / 4, 0, 0, 0, 0)
+    assert f is not None, (name, len(picked), whats_wrong(d))
+    cast(f, "IFeature").Name = name
+    dim_rename(d, "D1@" + name, "Edge_W")
+    dim_rename(d, "D2@" + name, "Edge_A")
+
+
+def holes(d):
+    """The knob holes' four round edges, each perhaps in two halves."""
+    es = [e for e, (f, g) in edges(d) if slot_wall(f) != slot_wall(g) and any(level(q, y) for q in (f, g) for y in (-4, -14))]
+    n = sum(length(e) for e in es)
+    assert abs(n - 4 * math.pi * 10.1) < 0.1, (len(es), n)
+    chamfer(d, "Chamfer_Slot", 0.5, es)
+
+
 def chain(d):
     """Chamfer1 again, one feature: today's 41 edges and his whole top edge."""
     pairs = edges(d)
@@ -119,21 +137,15 @@ def chain(d):
     n = sum(length(e) for e in top)
     assert abs(n - TOP_LEN) < 0.3, (len(top), n)
     low = [e for e in low if not any(swApp.IsSame(e, t) == 1 for t in top)]
-    d.ClearSelection2(True)
-    for e in low + top:                                          # the underside first: SolidWorks refused the set in another order on 2026-12-25
-        assert cast(e, "IEntity").Select4(True, None)
-    f = cast(d.FeatureManager, "IFeatureManager").InsertFeatureChamfer(0, 1, 1e-3, math.pi / 4, 0, 0, 0, 0)
-    assert f is not None, (len(low), len(top), whats_wrong(d))
-    cast(f, "IFeature").Name = "Chamfer1"
-    dim_rename(d, "D1@Chamfer1", "Edge_W")
-    dim_rename(d, "D2@Chamfer1", "Edge_A")
+    chamfer(d, "Chamfer1", 1, low + top)                         # the underside first: SolidWorks refused the set in another order on 2026-12-25
     return {"top": len(top), "others": len(low), "top_mm": round(n, 2)}
 
 
 def wide_sketch(d):
-    """The inner line of the 2.0 mm edge on the arm's top face, closed well outside the arm. Its rounds share the centres of Sketch_Arm."""
+    """The inner line of the 2.0 mm edge on the arm's top face, closed well outside the arm. Its rounds share the centres of Sketch_Arm.
+    It ends (FrontEnd_Z, FadeEnd_L) at least 1.0 past where it meets Chamfer1's line and before the root starts to climb at Z 22.85: further would undercut the root."""
     plane_named(d, "Plane_ArmTop", "Top Plane", 4, flip=SIDES["plane_flip"], offset_name="ArmTop_Y")
-    P = {"QC": (62.0, -16.3), "NC": (57.5, -38.4), "BC": (50.5, -40.0), "LC": (46.1, -37.8), "FE": (56.3, -23.4), "PQ": (57.12, -23.90), "PF": (64.03, -28.38), "A1": (55.02, -50.19), "A2": (48.69, -48.86),
+    P = {"QC": (62.0, -16.3), "NC": (57.5, -38.4), "BC": (50.5, -40.0), "LC": (46.1, -37.8), "FE": (56.24, -23.3), "PQ": (57.12, -23.90), "PF": (64.03, -28.38), "A1": (55.02, -50.19), "A2": (48.69, -48.86),
          "B1": (45.56, -47.54), "B2": (41.42, -44.78), "RT": (37.93, -39.88), "P1": (36.94, -36.05), "S1C": (-1.77, -46.13), "M": (34.86, -30.07), "S2C": (71.50, -14.02), "P0": (32.79, -24.10), "RE": (32.54, -23.13),
          "R0": (29.5, -15.5), "R9": (36.0, -40.4), "O1": (59.0, -20.0), "O2": (80.0, -20.0), "O3": (80.0, -60.0), "O4": (24.0, -60.0), "O5": (24.0, -21.0)}
     near = lambda *p: sketch_ref(d, "Sketch_Arm", near=p)  # noqa: E731
@@ -149,8 +161,8 @@ def wide_sketch(d):
                    ("parallel", "Rear", "RearEdge"), ("tangent", "Rear", "Fade1"), ("tangent", "Fade1", "Fade2"), ("tangent", "Fade2", "RearIn"), ("parallel", "RearIn", "RearEdge"), ("equal", "Fade1", "Fade2"),
                    ("perpendicular", "Out5", "RearIn"), ("coincident", "O1", "Stop"), ("along_z", "Out4"), ("along_x", "Out3"), ("along_z", "Out2"), ("along_x", "Out1")],
         dims={"Nose_Ri": ("rad", "Nose", 12), "Bend_Ri": ("rad", "Bend", 9), "RearEnd_Ri": ("rad", "RearEnd", 8.45), "Blend_Ri": ("rad", "Blend", 9), "Fade_R": ("rad", "Fade1", 40), "Rear_W": ("dist", "RearEdge", "RearIn", 1),
-              "Fade_Z": ("z", "O", "P0", 24.1), "FadeEnd_L": ("len", "RearIn", 1), "Front_L": ("dist", "Front", "FE", 0.05), "Out_X": ("x", "O", "O2", 80), "Out_Z": ("z", "O", "O3", 60), "In_X": ("x", "O", "O4", 24), "Out0_L": ("len", "Out0", 4)},
-        why={"Front_L": "ends the sketch 1.0 along the root's round: past it the cut would undercut the root"})
+              "Fade_Z": ("z", "O", "P0", 24.1), "FadeEnd_L": ("len", "RearIn", 1), "FrontEnd_Z": ("z", "O", "FE", 23.3), "Out_X": ("x", "O", "O2", 80), "Out_Z": ("z", "O", "O3", 60), "In_X": ("x", "O", "O4", 24), "Out0_L": ("len", "Out0", 4)},
+        why={"RearEnd_Ri": "Sketch_Arm's RearEnd_R 10.45 less the 2.0 edge"})
 
 
 def lean(d, name, low):
@@ -186,10 +198,11 @@ def edit(root):
     v0 = mass(d)["volume_mm3"]
     assert abs(v0 - V_START) < 0.01, v0
     assert abs(dim(d, "Edge_W@Chamfer1")["value_mm"] - 1.0) < 1e-6
-    for n in ("Chamfer1", "Fillet_Pocket", "Cut-Extrude7"):
+    for n in ("Chamfer1", "Chamfer_Slot", "Fillet_Pocket", "Cut-Extrude7"):
         drop(d, n)
     d.EditRebuild3()
     assert not whats_wrong(d), whats_wrong(d)
+    holes(d)
     picked = chain(d)
     wide_sketch(d)
     cuts = [lean(d, "Cut_WideEdgeTop", False), lean(d, "Cut_WideEdgeUnder", True)]
