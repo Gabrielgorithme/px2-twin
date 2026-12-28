@@ -55,7 +55,7 @@ def main():
             c["name"] = "plan_" + n
             if n != "lock_folded":
                 c["refine"] = c.get("refine", []) + POCKET
-            if n == "tongue_down" and not fine:                    # 2 275 nodes over Winder's cap: the grip far below the lock coarser, the judged spots as they were
+            if n == "tongue_down":                                 # over Winder's cap: the grip far below the lock coarser, the judged spots as they were
                 c["refine"] = [q | {"h": 1.6 * q["h"]} if q["at"][2] < -60 else q for q in c["refine"]]
             if n == "tongue_down" and fine:                        # the same for the second mesh
                 c["h"] *= 1.1

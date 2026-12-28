@@ -116,12 +116,13 @@ def bodies(link, how):
 
 
 def case(link, how, z):
-    k = C.case(link, "side30", z)                                    # REST's loads and holds; its solid is replaced
+    far = 1.0 if link == "long" else z                               # long link's second mesh finer at the judged hole only: finer everywhere is over Winder's cap
+    k = C.case(link, "side30", far)                                  # REST's loads and holds; its solid is replaced
     p, q, y, h = C.layout(link)
     kind, n, _ = parse(split(how)[0])
     k["geometry"], k["name"] = bodies(link, how), f"plan_link_{link}_{how}"
     (c, w), (c2, w2) = holes(link)[PEAK[link]], holes(link)[1 - PEAK[link]]
-    k["refine"] = k["refine"][:4] + [{"at": C.v3(c2 + w2 * 4.0, y), "r": 2.0, "h": 0.35 * z},
+    k["refine"] = k["refine"][:4] + [{"at": C.v3(c2 + w2 * 4.0, y), "r": 2.0, "h": 0.35 * far},
                                      {"at": C.v3(c + w * 4.0, y), "r": 2.2, "h": 0.25 * z}, {"at": C.v3(c + w * 5.6, y), "r": 2.2, "h": 0.25 * z}]
     k["curvature"] = 14
     return k
