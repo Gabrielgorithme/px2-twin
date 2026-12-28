@@ -1,0 +1,680 @@
+{
+ "note": "Tensioner after tensioner_edit.py on a copy in this PC's SolidWorks, 2026-12-28; apply.py saves his file only if it gives the same",
+ "state": {
+  "config": "Default",
+  "features": {
+   "Comments": [
+    "CommentsFolder",
+    false
+   ],
+   "Favorites": [
+    "FavoriteFolder",
+    false
+   ],
+   "History": [
+    "HistoryFolder",
+    false
+   ],
+   "Selection Sets": [
+    "SelectionSetFolder",
+    false
+   ],
+   "Sensors": [
+    "SensorFolder",
+    false
+   ],
+   "Design Binder": [
+    "DocsFolder",
+    false
+   ],
+   "Annotations": [
+    "DetailCabinet",
+    false
+   ],
+   "Notes": [
+    "NotesAreaFtrFolder",
+    false
+   ],
+   "Notes1___EndTag___": [
+    "NotesAreaFtrFolder",
+    false
+   ],
+   "Surface Bodies": [
+    "SurfaceBodyFolder",
+    false
+   ],
+   "Solid Bodies": [
+    "SolidBodyFolder",
+    false
+   ],
+   "Lights and Cameras": [
+    "EnvFolder",
+    false
+   ],
+   "Ambient": [
+    "AmbientLight",
+    false
+   ],
+   "Directional1": [
+    "DirectionLight",
+    false
+   ],
+   "Directional2": [
+    "DirectionLight",
+    false
+   ],
+   "Directional3": [
+    "DirectionLight",
+    false
+   ],
+   "Markups": [
+    "InkMarkupFolder",
+    false
+   ],
+   "Equations": [
+    "EqnFolder",
+    false
+   ],
+   "7075-T6 (SN)": [
+    "MaterialFolder",
+    false
+   ],
+   "Front Plane": [
+    "RefPlane",
+    false
+   ],
+   "Top Plane": [
+    "RefPlane",
+    false
+   ],
+   "Right Plane": [
+    "RefPlane",
+    false
+   ],
+   "Origin": [
+    "OriginProfileFeature",
+    false
+   ],
+   "Sketch1": [
+    "ProfileFeature",
+    false
+   ],
+   "Boss-Extrude1": [
+    "Extrusion",
+    false
+   ],
+   "Sketch3": [
+    "ProfileFeature",
+    false
+   ],
+   "Boss-Extrude2": [
+    "ICE",
+    false
+   ],
+   "Sketch4": [
+    "ProfileFeature",
+    false
+   ],
+   "Boss-Extrude3": [
+    "ICE",
+    false
+   ],
+   "Sketch5": [
+    "ProfileFeature",
+    false
+   ],
+   "Sketch_Plate": [
+    "ProfileFeature",
+    false
+   ],
+   "Boss-Extrude4": [
+    "ICE",
+    false
+   ],
+   "Sketch_Arm": [
+    "ProfileFeature",
+    false
+   ],
+   "Boss-Extrude5": [
+    "ICE",
+    false
+   ],
+   "Sketch_KnobSlot": [
+    "ProfileFeature",
+    false
+   ],
+   "Cut-Extrude1": [
+    "Cut",
+    false
+   ],
+   "Fillet_RootIn": [
+    "Fillet",
+    false
+   ],
+   "Fillet_RootOut": [
+    "Fillet",
+    false
+   ],
+   "Plane_CornerRib": [
+    "RefPlane",
+    false
+   ],
+   "Sketch_CornerRib": [
+    "ProfileFeature",
+    false
+   ],
+   "Sketch_RibDirection": [
+    "ProfileFeature",
+    false
+   ],
+   "Boss_CornerRib": [
+    "ICE",
+    false
+   ],
+   "Sketch_CornerPass": [
+    "ProfileFeature",
+    false
+   ],
+   "Cut_CornerPass": [
+    "ICE",
+    false
+   ],
+   "Mirror1": [
+    "MirrorSolid",
+    false
+   ],
+   "Fillet12": [
+    "Fillet",
+    false
+   ],
+   "Fillet13": [
+    "Fillet",
+    false
+   ],
+   "Sketch8": [
+    "ProfileFeature",
+    false
+   ],
+   "Cut-Extrude2": [
+    "Cut",
+    false
+   ],
+   "Sketch9": [
+    "ProfileFeature",
+    false
+   ],
+   "Cut-Extrude3": [
+    "Cut",
+    false
+   ],
+   "Sketch12": [
+    "ProfileFeature",
+    false
+   ],
+   "Cut-Extrude6": [
+    "Cut",
+    false
+   ],
+   "Fillet24": [
+    "Fillet",
+    false
+   ],
+   "Fillet22": [
+    "Fillet",
+    false
+   ],
+   "Fillet23": [
+    "Fillet",
+    false
+   ],
+   "Chamfer_Slot": [
+    "Chamfer",
+    false
+   ],
+   "Chamfer1": [
+    "Chamfer",
+    false
+   ],
+   "Plane_ArmTop": [
+    "RefPlane",
+    false
+   ],
+   "Sketch_WideEdge": [
+    "ProfileFeature",
+    false
+   ],
+   "Cut_WideEdgeTop": [
+    "ICE",
+    false
+   ],
+   "Cut_WideEdgeUnder": [
+    "ICE",
+    false
+   ],
+   "Sketch_WideEdge<2>": [
+    "ProfileFeature",
+    false
+   ],
+   "Mirror_WideEdge": [
+    "MirrorPattern",
+    false
+   ]
+  },
+  "dims": {
+   "D1@Sketch1@Tensioner.Part": 5.1,
+   "D9@Sketch1@Tensioner.Part": 45.0,
+   "D11@Sketch1@Tensioner.Part": 9.5,
+   "D2@Sketch1@Tensioner.Part": 3.2,
+   "D3@Sketch1@Tensioner.Part": 13.5,
+   "D4@Sketch1@Tensioner.Part": 12.0,
+   "D1@Boss-Extrude1@Tensioner.Part": 13.2,
+   "D1@Sketch3@Tensioner.Part": 0.0,
+   "D2@Sketch3@Tensioner.Part": 13.13476,
+   "D3@Sketch3@Tensioner.Part": 4.2202,
+   "D1@Boss-Extrude2@Tensioner.Part": 3.95,
+   "D1@Boss-Extrude3@Tensioner.Part": 2.0,
+   "D1@Sketch5@Tensioner.Part": 7.0,
+   "D2@Sketch5@Tensioner.Part": 0.998244,
+   "D3@Sketch5@Tensioner.Part": 3.914359,
+   "Front_R@Sketch_Plate@Tensioner.Part": 16.5,
+   "Front_X@Sketch_Plate@Tensioner.Part": 61.5,
+   "FrontFlat_Z@Sketch_Plate@Tensioner.Part": 3.314,
+   "FrontRound_Z@Sketch_Plate@Tensioner.Part": 9.05,
+   "FrontCorner_X@Sketch_Plate@Tensioner.Part": 46.287,
+   "FrontCorner_Z@Sketch_Plate@Tensioner.Part": 13.05,
+   "FrontEdge_Z@Sketch_Plate@Tensioner.Part": 15.55,
+   "PlateSide_Z@Sketch_Plate@Tensioner.Part": 18.9,
+   "BlockSide_Z@Sketch_Plate@Tensioner.Part": 10.55,
+   "Inner_X@Sketch_Plate@Tensioner.Part": 25.487,
+   "FrontCorner_R@Sketch_Plate@Tensioner.Part": 3.0,
+   "D1@Boss-Extrude4@Tensioner.Part": 5.1,
+   "RootCorner_R@Sketch_Arm@Tensioner.Part": 3.0,
+   "RearEnd_R@Sketch_Arm@Tensioner.Part": 10.45,
+   "RootStep_X@Sketch_Arm@Tensioner.Part": 43.987,
+   "RootStep_Z@Sketch_Arm@Tensioner.Part": 17.08,
+   "Root_X@Sketch_Arm@Tensioner.Part": 51.987,
+   "FrontEdge_A@Sketch_Arm@Tensioner.Part": 131.5,
+   "Blend_Z@Sketch_Arm@Tensioner.Part": 21.65,
+   "Blend_R@Sketch_Arm@Tensioner.Part": 8.0,
+   "Nose_R@Sketch_Arm@Tensioner.Part": 14.0,
+   "Bend_R@Sketch_Arm@Tensioner.Part": 11.0,
+   "WingFace_Z@Sketch_Arm@Tensioner.Part": 13.95,
+   "RearEdge_A@Sketch_Arm@Tensioner.Part": 75.4,
+   "Corner_R@Sketch_Arm@Tensioner.Part": 8.0,
+   "Corner_Z@Sketch_Arm@Tensioner.Part": 17.55,
+   "Nose_X@Sketch_Arm@Tensioner.Part": 57.5,
+   "Nose_Z@Sketch_Arm@Tensioner.Part": 38.45,
+   "Bend_X@Sketch_Arm@Tensioner.Part": 50.55,
+   "Bend_Z@Sketch_Arm@Tensioner.Part": 40.05,
+   "RearEnd_Z@Sketch_Arm@Tensioner.Part": 37.75,
+   "RearLeg_L@Sketch_Arm@Tensioner.Part": 5.0,
+   "D1@Boss-Extrude5@Tensioner.Part": 8.9,
+   "D2@Boss-Extrude5@Tensioner.Part": 1.1,
+   "Hole_D@Sketch_KnobSlot@Tensioner.Part": 10.1,
+   "Hole_X@Sketch_KnobSlot@Tensioner.Part": 57.0,
+   "Hole_Z@Sketch_KnobSlot@Tensioner.Part": 38.55,
+   "D1@Fillet_RootIn@Tensioner.Part": 1.5,
+   "D1@Fillet_RootOut@Tensioner.Part": 3.95,
+   "Rib_X@Plane_CornerRib@Tensioner.Part": 25.0,
+   "Block_Z@Sketch_CornerRib@Tensioner.Part": 10.55,
+   "Wing_Z@Sketch_CornerRib@Tensioner.Part": 13.95,
+   "Top_Y@Sketch_CornerRib@Tensioner.Part": 5.0,
+   "Rib_Y@Sketch_CornerRib@Tensioner.Part": 6.65,
+   "Rib_R@Sketch_CornerRib@Tensioner.Part": 4.0,
+   "Slope_A@Sketch_CornerRib@Tensioner.Part": 116.5,
+   "Start_X@Sketch_RibDirection@Tensioner.Part": 25.0,
+   "Start_Y@Sketch_RibDirection@Tensioner.Part": 6.65,
+   "Climb_A@Sketch_RibDirection@Tensioner.Part": 19.5,
+   "Dir_L@Sketch_RibDirection@Tensioner.Part": 14.0,
+   "Rib_L@Boss_CornerRib@Tensioner.Part": 14.0,
+   "Corner_D@Sketch_CornerPass@Tensioner.Part": 16.0,
+   "D1@Fillet12@Tensioner.Part": 3.5,
+   "D1@Fillet13@Tensioner.Part": 3.5,
+   "D1@Sketch8@Tensioner.Part": 3.3,
+   "D2@Sketch8@Tensioner.Part": 5.6,
+   "D3@Sketch8@Tensioner.Part": 5.25,
+   "D1@Cut-Extrude2@Tensioner.Part": 13.0,
+   "D1@Sketch9@Tensioner.Part": 4.1,
+   "D2@Sketch9@Tensioner.Part": 21.1,
+   "D3@Sketch9@Tensioner.Part": 5.331948,
+   "D1@Sketch12@Tensioner.Part": 10.0,
+   "D2@Sketch12@Tensioner.Part": 35.0,
+   "D3@Sketch12@Tensioner.Part": 2.5,
+   "D1@Cut-Extrude6@Tensioner.Part": 10.0,
+   "D1@Fillet24@Tensioner.Part": 3.0,
+   "D1@Fillet22@Tensioner.Part": 3.0,
+   "D1@Fillet23@Tensioner.Part": 3.0,
+   "Edge_W@Chamfer_Slot@Tensioner.Part": 0.5,
+   "Edge_A@Chamfer_Slot@Tensioner.Part": 45.0,
+   "Edge_W@Chamfer1@Tensioner.Part": 1.0,
+   "Edge_A@Chamfer1@Tensioner.Part": 45.0,
+   "ArmTop_Y@Plane_ArmTop@Tensioner.Part": 4.0,
+   "Nose_Ri@Sketch_WideEdge@Tensioner.Part": 12.0,
+   "Bend_Ri@Sketch_WideEdge@Tensioner.Part": 9.0,
+   "RearEnd_Ri@Sketch_WideEdge@Tensioner.Part": 8.45,
+   "Blend_Ri@Sketch_WideEdge@Tensioner.Part": 9.0,
+   "Fade_R@Sketch_WideEdge@Tensioner.Part": 40.0,
+   "Rear_W@Sketch_WideEdge@Tensioner.Part": 1.0,
+   "Fade_Z@Sketch_WideEdge@Tensioner.Part": 24.1,
+   "FadeEnd_L@Sketch_WideEdge@Tensioner.Part": 1.0,
+   "FrontEnd_Z@Sketch_WideEdge@Tensioner.Part": 23.3,
+   "Out_X@Sketch_WideEdge@Tensioner.Part": 80.0,
+   "Out_Z@Sketch_WideEdge@Tensioner.Part": 60.0,
+   "In_X@Sketch_WideEdge@Tensioner.Part": 24.0,
+   "Out0_L@Sketch_WideEdge@Tensioner.Part": 4.0,
+   "Wide_Depth@Cut_WideEdgeTop@Tensioner.Part": 2.3,
+   "Lean_A@Cut_WideEdgeTop@Tensioner.Part": 45.0,
+   "Wide_Depth@Cut_WideEdgeUnder@Tensioner.Part": 2.3,
+   "Lean_A@Cut_WideEdgeUnder@Tensioner.Part": 45.0,
+   "Arm_T@Cut_WideEdgeUnder@Tensioner.Part": 10.0
+  },
+  "mates": [],
+  "positions": {},
+  "errors": [],
+  "volume_mm3": 28507.853,
+  "mass_g": 80.1071,
+  "com_mm": [
+   41.1452,
+   -7.361,
+   0.0
+  ],
+  "material": "7075-T6 (SN)",
+  "box_mm": [
+   -3.2,
+   -14.0,
+   -52.45,
+   71.5,
+   0.0,
+   52.45
+  ]
+ },
+ "changes": {
+  "features": {
+   "Cut-Extrude7": [
+    [
+     "ICE",
+     false
+    ],
+    null
+   ],
+   "Cut_WideEdgeTop": [
+    null,
+    [
+     "ICE",
+     false
+    ]
+   ],
+   "Cut_WideEdgeUnder": [
+    null,
+    [
+     "ICE",
+     false
+    ]
+   ],
+   "Fillet_Pocket": [
+    [
+     "Fillet",
+     false
+    ],
+    null
+   ],
+   "Mirror_WideEdge": [
+    null,
+    [
+     "MirrorPattern",
+     false
+    ]
+   ],
+   "Plane_ArmTop": [
+    null,
+    [
+     "RefPlane",
+     false
+    ]
+   ],
+   "Sketch13": [
+    [
+     "ProfileFeature",
+     false
+    ],
+    null
+   ],
+   "Sketch_WideEdge": [
+    null,
+    [
+     "ProfileFeature",
+     false
+    ]
+   ],
+   "Sketch_WideEdge<2>": [
+    null,
+    [
+     "ProfileFeature",
+     false
+    ]
+   ]
+  },
+  "dims": {
+   "ArmTop_Y@Plane_ArmTop@Tensioner.Part": [
+    null,
+    4.0
+   ],
+   "Arm_T@Cut_WideEdgeUnder@Tensioner.Part": [
+    null,
+    10.0
+   ],
+   "Bend_Ri@Sketch_WideEdge@Tensioner.Part": [
+    null,
+    9.0
+   ],
+   "Blend_Ri@Sketch_WideEdge@Tensioner.Part": [
+    null,
+    9.0
+   ],
+   "D1@Cut-Extrude7@Tensioner.Part": [
+    1.0,
+    null
+   ],
+   "D1@Sketch13@Tensioner.Part": [
+    4.0,
+    null
+   ],
+   "D2@Sketch13@Tensioner.Part": [
+    42.0,
+    null
+   ],
+   "D3@Sketch13@Tensioner.Part": [
+    8.0,
+    null
+   ],
+   "FadeEnd_L@Sketch_WideEdge@Tensioner.Part": [
+    null,
+    1.0
+   ],
+   "Fade_R@Sketch_WideEdge@Tensioner.Part": [
+    null,
+    40.0
+   ],
+   "Fade_Z@Sketch_WideEdge@Tensioner.Part": [
+    null,
+    24.1
+   ],
+   "FrontEnd_Z@Sketch_WideEdge@Tensioner.Part": [
+    null,
+    23.3
+   ],
+   "In_X@Sketch_WideEdge@Tensioner.Part": [
+    null,
+    24.0
+   ],
+   "Lean_A@Cut_WideEdgeTop@Tensioner.Part": [
+    null,
+    45.0
+   ],
+   "Lean_A@Cut_WideEdgeUnder@Tensioner.Part": [
+    null,
+    45.0
+   ],
+   "Nose_Ri@Sketch_WideEdge@Tensioner.Part": [
+    null,
+    12.0
+   ],
+   "Out0_L@Sketch_WideEdge@Tensioner.Part": [
+    null,
+    4.0
+   ],
+   "Out_X@Sketch_WideEdge@Tensioner.Part": [
+    null,
+    80.0
+   ],
+   "Out_Z@Sketch_WideEdge@Tensioner.Part": [
+    null,
+    60.0
+   ],
+   "Pocket_R@Fillet_Pocket@Tensioner.Part": [
+    0.75,
+    null
+   ],
+   "RearEnd_Ri@Sketch_WideEdge@Tensioner.Part": [
+    null,
+    8.45
+   ],
+   "Rear_W@Sketch_WideEdge@Tensioner.Part": [
+    null,
+    1.0
+   ],
+   "Wide_Depth@Cut_WideEdgeTop@Tensioner.Part": [
+    null,
+    2.3
+   ],
+   "Wide_Depth@Cut_WideEdgeUnder@Tensioner.Part": [
+    null,
+    2.3
+   ]
+  },
+  "volume_mm3": [
+   29050.202,
+   28507.853
+  ],
+  "mass_g": [
+   81.6311,
+   80.1071
+  ]
+ },
+ "tree_before": [
+  "Comments",
+  "Favorites",
+  "History",
+  "Selection Sets",
+  "Sensors",
+  "Design Binder",
+  "Annotations",
+  "Surface Bodies",
+  "Solid Bodies",
+  "Lights and Cameras",
+  "Markups",
+  "Equations",
+  "7075-T6 (SN)",
+  "Front Plane",
+  "Top Plane",
+  "Right Plane",
+  "Origin",
+  "Sketch1",
+  "Boss-Extrude1",
+  "Sketch3",
+  "Boss-Extrude2",
+  "Sketch4",
+  "Boss-Extrude3",
+  "Sketch5",
+  "Sketch_Plate",
+  "Boss-Extrude4",
+  "Sketch_Arm",
+  "Boss-Extrude5",
+  "Sketch_KnobSlot",
+  "Cut-Extrude1",
+  "Fillet_RootIn",
+  "Fillet_RootOut",
+  "Plane_CornerRib",
+  "Sketch_CornerRib",
+  "Sketch_RibDirection",
+  "Boss_CornerRib",
+  "Sketch_CornerPass",
+  "Cut_CornerPass",
+  "Mirror1",
+  "Fillet12",
+  "Fillet13",
+  "Sketch8",
+  "Cut-Extrude2",
+  "Sketch9",
+  "Cut-Extrude3",
+  "Sketch13",
+  "Cut-Extrude7",
+  "Sketch12",
+  "Cut-Extrude6",
+  "Fillet24",
+  "Fillet22",
+  "Fillet23",
+  "Fillet_Pocket",
+  "Chamfer_Slot",
+  "Chamfer1"
+ ],
+ "tree_after": [
+  "Comments",
+  "Favorites",
+  "History",
+  "Selection Sets",
+  "Sensors",
+  "Design Binder",
+  "Annotations",
+  "Surface Bodies",
+  "Solid Bodies",
+  "Lights and Cameras",
+  "Markups",
+  "Equations",
+  "7075-T6 (SN)",
+  "Front Plane",
+  "Top Plane",
+  "Right Plane",
+  "Origin",
+  "Sketch1",
+  "Boss-Extrude1",
+  "Sketch3",
+  "Boss-Extrude2",
+  "Sketch4",
+  "Boss-Extrude3",
+  "Sketch5",
+  "Sketch_Plate",
+  "Boss-Extrude4",
+  "Sketch_Arm",
+  "Boss-Extrude5",
+  "Sketch_KnobSlot",
+  "Cut-Extrude1",
+  "Fillet_RootIn",
+  "Fillet_RootOut",
+  "Plane_CornerRib",
+  "Sketch_CornerRib",
+  "Sketch_RibDirection",
+  "Boss_CornerRib",
+  "Sketch_CornerPass",
+  "Cut_CornerPass",
+  "Mirror1",
+  "Fillet12",
+  "Fillet13",
+  "Sketch8",
+  "Cut-Extrude2",
+  "Sketch9",
+  "Cut-Extrude3",
+  "Sketch12",
+  "Cut-Extrude6",
+  "Fillet24",
+  "Fillet22",
+  "Fillet23",
+  "Chamfer_Slot",
+  "Chamfer1",
+  "Plane_ArmTop",
+  "Sketch_WideEdge",
+  "Cut_WideEdgeTop",
+  "Cut_WideEdgeUnder",
+  "Mirror_WideEdge"
+ ]
+}

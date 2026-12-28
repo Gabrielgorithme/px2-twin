@@ -1,0 +1,48 @@
+{
+ "design_vs_cad": {
+  "files": {
+   "Tensioner_chamfer.step": "d7e7e3d06038cc8b2ec8d20f80c16788e5e697ce9e7eed020c2d024eabf1a450",
+   "Tensioner_cad.step": "c7d3c70fe8acf9f9fba95c6683010104375af3bdcdea42481e50d23de676c233"
+  },
+  "volumes_mm3": [
+   28514.55,
+   28507.25
+  ],
+  "first to second": {
+   "climbs": [
+    0.7799,
+    [
+     52.7,
+     -1.6,
+     19.21
+    ]
+   ],
+   "elsewhere": [
+    0.0037,
+    [
+     65.38,
+     -7.98,
+     26.88
+    ]
+   ]
+  },
+  "second to first": {
+   "climbs": [
+    0.7494,
+    [
+     52.31,
+     -2.25,
+     18.7
+    ]
+   ],
+   "elsewhere": [
+    0.0047,
+    [
+     31.08,
+     -5.11,
+     -2.93
+    ]
+   ]
+  }
+ }
+}
