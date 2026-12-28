@@ -1,7 +1,7 @@
 # HANDLE-EASY-CAD: the handle's parts are redrawn for easy milling, on his files
 
 ## Result (rework of session 2, 2026-12-29)
-Status: ready. 17 handle parts, 4 screw files, `A. Handles` and `PX2` saved with 0 rebuild errors (session 1); files unchanged since. All FE below is simulated.
+Status: ready. 17 handle parts, 4 screw files, `A. Handles` and `PX2` saved with 0 rebuild errors (session 1). Hashes read again after the merge with main, 12-29: all the same except `PX2`, saved since by BOW-EDITS-CAD, which started from this task's file. All FE below is simulated.
 - **No part has to change, if the folded key seats.** With the key where the CAD draws it, the folded lock reads u 0.76, 0.89 with the plan's x 1.17: over the 0.85 target. Slid in 0.67 mm until it touches both sides, as its springs should do: u 0.32, 0.37 with x 1.17. Not proven on metal: bench check in `CHANGE_LOG.md`.
 - **Editability, on copies:** `edit_test` passes on three dimensions each for the body's halves, cheeks, side woods and lever; `patch_audit` and `flat_mill_check` rows are in `CHANGE_LOG.md`.
 - **Fold, 47 positions, halves in the plan's places, lever and outer walnut as planned:** overlap 0.07 mm3 at most. In the saved assembly, handle down, each half overlaps `HandleMiddle` by 1.16 mm3, 0.019 to 0.025 mm deep: the handle stands 0.05 deg farther out, the key goes 0.08 mm deeper.
@@ -68,6 +68,10 @@ Fable 5.2, read only, 3 min, before the last solves were in.
 8. Shopping row F08: 13 screws, hole depth corrected; the second pin shop named as the surer one. M2.5x4 not x5, why: the thread ends 6.5 from the bore, an x5 leaves the upper screw about 2 of it.
 9. Fold run's frame and the parts in `sharp.json`: said above. Sideways 150 N is a knock, once, so against yield.
 10. Improvements: left half, third size and pictures done.
+
+## Next steps
+1. Bench, on the metal: the folded key slides in until it touches both sides (steps in `CHANGE_LOG.md`), and the mark at the front of the stop face.
+2. The twin's handle meshes follow at the next CAD resync.
 
 ## Pictures for Gabriel
 Old against new, every part named: `docs/cards/HANDLE-EASY-CAD_handle.png` (handle down and folded), `docs/cards/HANDLE-EASY-CAD_halves.png`.
