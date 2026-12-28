@@ -854,6 +854,13 @@
   "shot_energy": {
    "audits": [
     {
+     "task": "TWIN-LABELS-2",
+     "audit_report": "ops/audits/TWIN-LABELS-2.1.md",
+     "commit": "6f059ffc63ecbebd07080e9d1b524bd0aa01ab9f",
+     "merged_as": "f4afc5a915c8791c5e7ad96fee2eb41ab7c56d26",
+     "credited_by": "run2: its audited branch changed these files"
+    },
+    {
      "task": "STRETCH-ON",
      "audit_report": "ops/audits/STRETCH-ON.1.md",
      "commit": "b22d70cbb924f2087b31f0a0a979180a51f993d7",
@@ -1013,8 +1020,8 @@
      "task": "BAL-02"
     },
     "px2_twin/sims/shot_energy/sim.py": {
-     "sha256": "36286680c9e688c346e0677ad5e81794f8aeabcdf1ccffc2524b483fc9147aee",
-     "task": "STRETCH-ON"
+     "sha256": "90fd38354558c061f3e5a807a0460cfb4abd93bbddd01a849e0999f678ec83e4",
+     "task": "TWIN-LABELS-2"
     },
     "px2_twin/sims/shot_energy/study.py": {
      "sha256": "333471e6d248a870a4ec5a0f732fa8c74251f4315de1a46f587dc78198b40ab4",
