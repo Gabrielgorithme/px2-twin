@@ -1,7 +1,7 @@
 # AXLE-PLAY: with the limb's real play the axle is strong enough, but the clamp gets too near the cam in a dry fire; axle 26.3 instead of 26.1, pocket opening stays 0.10
 
 ## Result (session 1, 2026-12-28)
-Status: continue. Only the CalculiX cross-check is missing: it was still queued on Winder. The answer below doesn't wait for it (see "How sure").
+Status: continue. Only the CalculiX cross-check is missing: it never left Winder's queue in this session. The answer below doesn't wait for it (see "How sure").
 - **For BOW-EDITS-CAD: pocket ends opened 0.10 mm (0.05-0.15), as LIMB-PRESS. Axle drawn 26.2, cut 26.3 +-0.1** (= both bores' measured depths + 9.2 + 0 to 0.2), ends R1 as before.
 - **Why longer:** at 26.1 the lighter clamp with the opened pocket comes 0.37 of the 0.40 mm towards the cam in a dry fire; at 26.0 it touches (0.41). At 26.3: 0.25; over 26.2-26.4: 0.31-0.20. On heavier loads (rule 28's 4750 N, AXLE-BEND's traces) 0.34 at worst, 0.06 left.
 - **At 26.3-26.4 the axle is up to 0.2 longer than the room between the bore floors.** It holds the clamps up to 0.1 mm further out each; that costs 31-34 N on its ends at full draw.
@@ -48,5 +48,6 @@ Not modelled: any play of the limb about its own length (4 mrad of it, tried, ch
 - 2026-12-28 Decided: `dyn.py` keeps its old path when `play` is not given (525.5 and 1696.2 MPa come back exactly); the lighter clamp's inertia is worked out from its solid.
 
 ## Next steps
-1. `python -m docs.limb_press.ccx open:shot:0.7 open:dry:0.7` (Winder; 44 000 nodes, about 45 min each, 3.8 GB: too big for this PC). Send both at once, not one after the other: each waits behind the queue. It writes `docs/limb_press/ccx.json`.
-2. Scale each "1 mm mean" by this model's axle-wall force over CalculiX's (as `against_calculix` in `press.json`), compare with `opened|...|mu 0.15|isotropic 37 GPa, as pocket.py`, add the two numbers here. Within about 10 %, or say why not.
+Only the cross-check is left. No solve was started: both requests waited on Winder from about 09:25 and 09:54 to 11:27 behind longer jobs, then I withdrew them, because a request dies with the session that sent it.
+1. Send both at once, each in its own background process: `python -m docs.axle_play.crosscheck_one shot` and `... dry` (44 000 nodes; LIMB-PRESS's same mesh took 46 min and 3.8 GB, too big for this PC). A background command here ends after 2 hours, queue included: start them when Winder's long lane is nearly free.
+2. Each writes `docs/axle_play/crosscheck_<shot|dry>.json` with `mean_1mm_MPa`: `press.json`'s value (63.9 shot, 96.8 dry), CalculiX's, and CalculiX's scaled to the same force on the axle-side wall. Within about 10 %, or say why not. Add the two numbers to the table and set the status to ready.
