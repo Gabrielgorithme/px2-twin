@@ -43,7 +43,7 @@ Status: ready. Session 1 drew and saved everything; session 2 checked the saved 
 
 ## Decisions
 - 12-28 Decided: stop edge stays R0.5; alternatives R1.0, the pad set back 1 mm; why: 120 N gives u 0.58 at the finest mesh and about 0.65 carried on, and R1.0 did not settle either.
-- 12-28 Decided: the folded lock and the folded arm are not solved again on the saved halves; why: the plan has them at u 0.45 and 0.39, the slots and pin holes are drawn within 0.06 mm of it, and HANDLE-MILL-PLAN asked for them only if the lock area came out different.
+- 12-28 Decided: folded lock and folded arm solved again on the saved halves after all (auditor and coordinator); the plan's numbers did not hold for the lock, see the table.
 - 12-28 Decided: M2.5x4 with M2.5x3 on top in the long links, not x5; holes opened to 3.0 and 3.6 beyond 10.5.
 - 12-28 Decided: M6x20 for the bow piece (M6x16 before); from his kits, no exact 12.9 offer found.
 - 12-28 Decided: `Conc_MidPlateLeft_Low` on in Load; without it the bow turned 0.22 deg.

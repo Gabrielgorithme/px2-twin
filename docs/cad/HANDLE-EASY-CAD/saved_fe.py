@@ -74,6 +74,8 @@ def case(n, at, z):
             c["refine"] = c.get("refine", []) + P.POCKET
         if n == "tongue_down":
             c["refine"] = [q | {"h": 1.6 * q["h"]} if q["at"][2] < -60 else q for q in c["refine"]]
+        if n == "lock_folded" and "--at" in sys.argv:                # second mesh only round the halves' peak, the start of the second slot's R1 round: --fine leaves flat elements on that round
+            c["refine"] = c.get("refine", []) + [{"at": [-316.4, 8.2, -40.0], "r": 1.2, "h": max(at, 0.12)}] + [{"at": [-316.38, 8.22, -39.9], "r": 0.4, "h": at}] * (at < 0.12)
         if n == "arm_folded":
             c["refine"] = c["refine"] + [{"at": np.mean(q["box"], 0).tolist(), "r": 2.5, "h": 1.5} for q in c["fix"][1]["on"]]
     return c | {"high_order_optimize": 0, "straighten_bad": True, "name": "saved_" + n}
@@ -113,7 +115,7 @@ def main():
         except fe.FEError as err:
             print(n, "FAILED", str(err)[:1500], flush=True)
             continue
-        k = n + (f"_at{at}" if n.startswith("edge") else "_fine" * fine)
+        k = n + (f"_at{at}" if n.startswith("edge") else f"_at{at}" if "--at" in sys.argv else "_fine" * fine)
         row = {"key": r["key"], "nodes": r["n_nodes"], "max_disp_mm": round(float(r["max_disp"]), 3), "contact_MPa": r.get("peak_cpress") and round(r["peak_cpress"]), "reactions_N": {a: np.round(v).tolist() for a, v in r["reactions"].items()},
                "warnings": [str(w)[:260] for w in (r.warnings or [])], "parts": F.peaks(r, G.PART["grip" if n.startswith("edge") else n.split("_")[0]])}
         if n.startswith("edge"):
