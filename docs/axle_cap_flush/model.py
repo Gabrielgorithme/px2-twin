@@ -137,20 +137,24 @@ def footed(occ, name, r):
     return c
 
 
+def edge_round(occ, mouth):
+    """what a round `mouth` takes off the bore's edge on the cam's side"""
+    t, _ = occ.cut([(3, occ.addCylinder(B.PX, B.PY, -18, 0, 0, 1 + mouth, B.RB + mouth))], [(3, occ.addTorus(B.PX, B.PY, -17 + mouth, B.RB + mouth, mouth))])
+    return [x for x in t if x[0] == 3 and occ.getCenterOfMass(*x)[2] < -17 + mouth and occ.getMass(*x) > 1]
+
+
 def solids(occ, name, holes=True, mouth=0.0, r=NOSE):
     """[clamp] or [clamp, cap] in M's frame"""
     c = clamp(occ) if name == "sunk" else footed(occ, name, r)
     if name == "closed":
         c, _ = occ.cut(c, bore(occ))
         if mouth:                                              # the bore's edge on the cam's side rounded
-            t, _ = occ.cut([(3, occ.addCylinder(B.PX, B.PY, -18, 0, 0, 1 + mouth, B.RB + mouth))], [(3, occ.addTorus(B.PX, B.PY, -17 + mouth, B.RB + mouth, mouth))])
-            t = [x for x in t if x[0] == 3 and occ.getCenterOfMass(*x)[2] < -17 + mouth and occ.getMass(*x) > 1]
-            c, _ = occ.cut(c, t)
+            c, _ = occ.cut(c, edge_round(occ, mouth))
         return [c]
     if name == "keyed":                       # one body in the model: the seams are 0.04 wide slits everywhere but at the two screws
         slit = [(3, occ.addBox(10 + a * KEY["w"] - 0.02, SP - 9, -18, 0.04, 9.02, 17.5)) for a in (-1, 1)] + [(3, occ.addBox(10 - KEY["w"], SP - 0.02, -18, 2 * KEY["w"], 0.04, 17.5))]
         slit, _ = occ.cut(slit, [(3, occ.addCylinder(10 + a * KEY["w"], KEY["y"], KEY["z0"], 0, 0, 8.0, 1.77)) for a in (-1, 1)])
-        c, _ = occ.cut(c, bore(occ) + slit)
+        c, _ = occ.cut(c, bore(occ) + slit + (edge_round(occ, mouth) if mouth else []))
         return [c]
     s = M.shape("sunk")
     top, zs, xs = SP - s["thick"], -13.0 + s["dz"], (10 - s["x"], 10 + s["x"])
@@ -324,7 +328,7 @@ def run_sunk(a):
 
 
 def parts(occ, name):
-    """the pieces as they are made, {name: solid}, M's frame; closed with the bore's edge rounded MOUTH"""
+    """the pieces as they are made, {name: solid}, M's frame; closed and keyed with the bore's edge rounded MOUTH"""
     if name == "closed":
         return {"clamp": solids(occ, name, mouth=MOUTH)[0]}
     if name == "sunk":
@@ -332,8 +336,8 @@ def parts(occ, name):
     w, t, L = KEY["w"], KEY["thick"], BACK + BLEND + 17
     whole = footed(occ, name, NOSE)
     holes = lambda: [(3, occ.addCylinder(10 + a * w, KEY["y"], -18, 0, 0, 14, 2.0)) for a in (-1, 1)]  # noqa: E731
-    i, _ = occ.cut(occ.intersect(occ.copy(whole), [(3, occ.addBox(10 - w, SP - t - 1, -18, 2 * w, t + 1, L + 2))])[0], bore(occ) + holes())
-    c, _ = occ.cut(whole, bore(occ) + holes() + [(3, occ.addBox(10 - w, SP - t - 1, -18, 2 * w, t + 1, L + 2))])
+    i, _ = occ.cut(occ.intersect(occ.copy(whole), [(3, occ.addBox(10 - w, SP - t - 1, -18, 2 * w, t + 1, L + 2))])[0], bore(occ) + holes() + edge_round(occ, MOUTH))
+    c, _ = occ.cut(whole, bore(occ) + holes() + edge_round(occ, MOUTH) + [(3, occ.addBox(10 - w, SP - t - 1, -18, 2 * w, t + 1, L + 2))])
     return {"clamp": c, "insert": i}
 
 
