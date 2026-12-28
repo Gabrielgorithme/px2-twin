@@ -1,0 +1,25 @@
+{
+ "label": "simulated on CAD geometry of 27 December, nominal; 30 = nothing nearer",
+ "rows": {
+  "front": {
+   "best_rear_pin_x": -66.5,
+   "tilt": 0.0,
+   "room_round_the_head_mm": 22.4,
+   "room_from_the_axis_beside_the_clip_mm": 30.0,
+   "folded": {
+    "lane": 3.9,
+    "side": 6.9
+   }
+  },
+  "rear": {
+   "best_rear_pin_x": -150.5,
+   "tilt": 0.0,
+   "room_round_the_head_mm": 22.2,
+   "room_from_the_axis_beside_the_clip_mm": 30.0,
+   "folded": {
+    "lane": 30.0,
+    "side": 30.0
+   }
+  }
+ }
+}

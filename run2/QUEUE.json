@@ -3678,6 +3678,8 @@
     "SMALL-EDITS-CAD",
     "RISER-FLAT",
     "LIMBCLAMP-ONE",
+    "LIMB-PRESS",
+    "STRING-FRONT",
     "RETAINER-FLAT",
     "BODY-PINS",
     "FEWER-SCREWS"
@@ -3687,6 +3689,8 @@
     "SMALL-EDITS-CAD": "it saves the same assemblies and body plates",
     "RISER-FLAT": "depth of the front hole",
     "LIMBCLAMP-ONE": "its shape",
+    "LIMB-PRESS": "the pocket final shape",
+    "STRING-FRONT": "a guide change, if one is needed",
     "RETAINER-FLAT": "its shape",
     "BODY-PINS": "its shapes",
     "FEWER-SCREWS": "its shapes"
@@ -3725,6 +3729,52 @@
    "est_h": 3,
    "mem_class": "heavy",
    "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "LIMB-PRESS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 26,
+   "deps": [
+    "LIMBCLAMP-ONE"
+   ],
+   "dep_reason": {
+    "LIMBCLAMP-ONE": "its clamp and contact model"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The clamp presses the limb gently enough, every shot",
+   "spec": "run2/specs/LIMB-PRESS.md",
+   "acceptance": [
+    "Pressure on the limb in the shot and the dry fire, today against new, on a sourced limit; the pocket's final dimensions."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "STRING-FRONT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 33,
+   "deps": [
+    "LIMBCLAMP-ONE"
+   ],
+   "dep_reason": {
+    "LIMBCLAMP-ONE": "the new tips change the string's swings"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Does the string hit the guide's front in ordinary shots",
+   "spec": "run2/specs/STRING-FRONT.md",
+   "acceptance": [
+    "Touches per bolt, forces, the guide's fatigue margin, and why the two models disagreed."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
    "audit": "full"
   }
  ]

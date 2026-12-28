@@ -1,0 +1,147 @@
+{
+ "fine, element 0.2": {
+  "key": "299384e5889eb6ff",
+  "nodes": 26503,
+  "arm at the hole": [
+   956,
+   [
+    1.5,
+    -0.01,
+    -6.4
+   ]
+  ],
+  "arm 1 mm off the hole": [
+   366,
+   [
+    2.52,
+    -0.53,
+    -6.1
+   ]
+  ],
+  "arm floor": [
+   58,
+   [
+    -1.18,
+    -5.53,
+    -10.4
+   ]
+  ],
+  "pin bending, at |y|": [
+   627,
+   11.5
+  ],
+  "plate at its hole": [
+   981,
+   [
+    -1.48,
+    0.28,
+    -6.0
+   ]
+  ],
+  "loaded side, within 45 deg": [
+   956,
+   [
+    1.5,
+    -0.01,
+    -6.4
+   ],
+   "neighbours within 0.5",
+   [
+    950,
+    925,
+    925,
+    889,
+    889
+   ]
+  ],
+  "loaded side, 1 mm off": [
+   366,
+   [
+    2.52,
+    -0.53,
+    -6.1
+   ],
+   "neighbours within 0.5",
+   [
+    437,
+    432,
+    429,
+    423,
+    421
+   ]
+  ]
+ },
+ "coarse, element 0.3": {
+  "key": "9db3d75bbbedc9d7",
+  "nodes": 19319,
+  "arm at the hole": [
+   1038,
+   [
+    0.71,
+    -1.31,
+    -6.4
+   ]
+  ],
+  "arm 1 mm off the hole": [
+   349,
+   [
+    2.53,
+    -0.4,
+    -6.1
+   ]
+  ],
+  "arm floor": [
+   62,
+   [
+    -0.23,
+    -5.58,
+    -10.4
+   ]
+  ],
+  "pin bending, at |y|": [
+   619,
+   11.5
+  ],
+  "plate at its hole": [
+   933,
+   [
+    -1.49,
+    0.18,
+    -6.0
+   ]
+  ],
+  "contact peak": 3487,
+  "loaded side, within 45 deg": [
+   934,
+   [
+    1.45,
+    -0.38,
+    -6.4
+   ],
+   "neighbours within 0.5",
+   [
+    924,
+    890,
+    882,
+    881,
+    853
+   ]
+  ],
+  "loaded side, 1 mm off": [
+   349,
+   [
+    2.53,
+    -0.4,
+    -6.1
+   ],
+   "neighbours within 0.5",
+   [
+    420,
+    403,
+    395,
+    394,
+    392
+   ]
+  ]
+ }
+}

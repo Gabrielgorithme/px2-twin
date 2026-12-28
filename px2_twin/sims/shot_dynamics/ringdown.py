@@ -29,7 +29,7 @@ BAL-03's string damping only (zeta 0.05, assumed). Nothing the string could hit 
 
 No limb modes, no hysteresis, no axle friction, lumped
 string (BAL-03's model): every loss left out would damp the ringing, so the settle time is an upper estimate of this
-model. Everything is simulated on assumed inputs (masses, EA, damping, rail friction, limb E).
+model. Everything is simulated on assumed inputs (masses, EA, damping, rail friction) and the build's limb E.
 """
 
 from __future__ import annotations
@@ -97,7 +97,7 @@ DRY_MODEL = ("BAL-03's equations continued (losses.simulate_losses, every BAL-11
              "no hysteresis, no axle friction) on the solved past-brace poses (past_brace, DRYFIRE-EA-LOAD); the string "
              "can go slack (no tension) and catch again, to 190 mm forward of brace")
 DRY_ASSUMED = ("assumed: string damping zeta 0.05 (the only loss, so the time to rest is an upper estimate), string EA, "
-               "masses, limb E; a slack string is drawn straight (a drawing, not a result); the loads after the first "
+               "masses (limb E: as the shot's own note labels it); a slack string is drawn straight (a drawing, not a result); the loads after the first "
                "stop use the static bow's string direction (their peaks within about 10 %); hits on parts are not "
                "modelled (the string's path crosses the BoltGuide's front cradle, 1.3 mm deep)")
 DRY_REASONS = dict(REASONS, left_tables=(

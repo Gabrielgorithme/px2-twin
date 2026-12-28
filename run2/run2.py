@@ -3803,7 +3803,10 @@ def cad_stale_problems(settings: dict, cwd: str, paths: list[str]) -> list[str]:
             return []
     except OSError:
         return []
-    rc, out, err, flag = run_proc([settings["python"], "-c", CAD_STALE_SCRIPT, json.dumps(paths),
+    lst = os.path.join(STATE, "cad_stale_paths.json")      # not on the command line: 585 files broke Windows' limit (12-28)
+    with open(lst, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(paths, f)
+    rc, out, err, flag = run_proc([settings["python"], "-c", CAD_STALE_SCRIPT, "@" + lst,
                                    str(settings.get("cad_dir") or "")], cwd, 300, compute_env(settings))
     m = re.search(r"^CADSTALE (.+)$", out, re.M)
     try:

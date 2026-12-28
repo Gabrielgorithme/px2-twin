@@ -1,0 +1,85 @@
+{
+ "label": "simulated on CAD geometry of 27 December, nominal; the bolt's own broken edge (0.3) is not taken off",
+ "rows": {
+  "SafetyStopBolt#1 PlateArm#1 |y| 12.8": {
+   "least_mm": 0.0,
+   "most_mm": 0.09,
+   "share_covered": 0.05
+  },
+  "SafetyStopBolt#1 PlateArm#1 |y| 13.2": {
+   "least_mm": 0.0,
+   "most_mm": 0.49,
+   "share_covered": 0.26
+  },
+  "SafetyStopBolt#1 PlateArm#1 |y| 13.65": {
+   "least_mm": 0.15,
+   "most_mm": 0.89,
+   "share_covered": 1.0
+  },
+  "SafetyStopBolt#1 PlateArm#1 |y| 15.0": {
+   "least_mm": 0.15,
+   "most_mm": 0.89,
+   "share_covered": 1.0
+  },
+  "SafetyStopBolt#1 PlateArm_ M#1 |y| 12.8": {
+   "least_mm": 0.0,
+   "most_mm": 0.09,
+   "share_covered": 0.05
+  },
+  "SafetyStopBolt#1 PlateArm_ M#1 |y| 13.2": {
+   "least_mm": 0.0,
+   "most_mm": 0.49,
+   "share_covered": 0.26
+  },
+  "SafetyStopBolt#1 PlateArm_ M#1 |y| 13.65": {
+   "least_mm": 0.15,
+   "most_mm": 0.89,
+   "share_covered": 1.0
+  },
+  "SafetyStopBolt#1 PlateArm_ M#1 |y| 15.0": {
+   "least_mm": 0.15,
+   "most_mm": 0.89,
+   "share_covered": 1.0
+  },
+  "TriggerPivotPin#3 PlateArm#1 |y| 12.8": {
+   "least_mm": 0.0,
+   "most_mm": 0.0,
+   "share_covered": 0.0
+  },
+  "TriggerPivotPin#3 PlateArm#1 |y| 13.2": {
+   "least_mm": 0.0,
+   "most_mm": 0.0,
+   "share_covered": 0.0
+  },
+  "TriggerPivotPin#3 PlateArm#1 |y| 13.65": {
+   "least_mm": 0.0,
+   "most_mm": 0.0,
+   "share_covered": 0.0
+  },
+  "TriggerPivotPin#3 PlateArm#1 |y| 15.0": {
+   "least_mm": 0.0,
+   "most_mm": 0.0,
+   "share_covered": 0.0
+  },
+  "TriggerPivotPin#3 PlateArm_ M#1 |y| 12.8": {
+   "least_mm": 0.0,
+   "most_mm": 0.0,
+   "share_covered": 0.0
+  },
+  "TriggerPivotPin#3 PlateArm_ M#1 |y| 13.2": {
+   "least_mm": 0.0,
+   "most_mm": 0.0,
+   "share_covered": 0.0
+  },
+  "TriggerPivotPin#3 PlateArm_ M#1 |y| 13.65": {
+   "least_mm": 0.0,
+   "most_mm": 0.0,
+   "share_covered": 0.0
+  },
+  "TriggerPivotPin#3 PlateArm_ M#1 |y| 15.0": {
+   "least_mm": 0.0,
+   "most_mm": 0.0,
+   "share_covered": 0.0
+  }
+ }
+}

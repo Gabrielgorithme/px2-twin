@@ -1,0 +1,333 @@
+{
+ "label": "simulated on CAD geometry of 27 December, nominal, mm, points 0.3 apart",
+ "poses": 86,
+ "pin_end_assumed": "plain pin, centred",
+ "covered_today": {
+  "lever pivot": {
+   "left": {
+    "covered_share_of_travel": 0.0,
+    "covered_folded": false,
+    "covered_at_rear_stop": false,
+    "largest_walk_while_covered_mm": null,
+    "by": {}
+   },
+   "right": {
+    "covered_share_of_travel": 0.0,
+    "covered_folded": false,
+    "covered_at_rear_stop": false,
+    "largest_walk_while_covered_mm": null,
+    "by": {}
+   }
+  },
+  "front carriage pin": {
+   "left": {
+    "covered_share_of_travel": 0.0,
+    "covered_folded": false,
+    "covered_at_rear_stop": false,
+    "largest_walk_while_covered_mm": null,
+    "by": {}
+   },
+   "right": {
+    "covered_share_of_travel": 0.0,
+    "covered_folded": false,
+    "covered_at_rear_stop": false,
+    "largest_walk_while_covered_mm": null,
+    "by": {}
+   }
+  },
+  "rear carriage pin": {
+   "left": {
+    "covered_share_of_travel": 0.0,
+    "covered_folded": false,
+    "covered_at_rear_stop": false,
+    "largest_walk_while_covered_mm": null,
+    "by": {}
+   },
+   "right": {
+    "covered_share_of_travel": 0.0,
+    "covered_folded": false,
+    "covered_at_rear_stop": false,
+    "largest_walk_while_covered_mm": null,
+    "by": {}
+   }
+  },
+  "crank pin": {
+   "left": {
+    "covered_share_of_travel": 0.02,
+    "covered_folded": false,
+    "covered_at_rear_stop": false,
+    "largest_walk_while_covered_mm": -0.0,
+    "by": {
+     "new handle: wood left": 0.02
+    }
+   },
+   "right": {
+    "covered_share_of_travel": 0.05,
+    "covered_folded": false,
+    "covered_at_rear_stop": false,
+    "largest_walk_while_covered_mm": 0.7,
+    "by": {
+     "new handle: wood right": 0.05
+    }
+   }
+  },
+  "nut pin": {
+   "left": {
+    "covered_share_of_travel": 0.0,
+    "covered_folded": false,
+    "covered_at_rear_stop": false,
+    "largest_walk_while_covered_mm": null,
+    "by": {}
+   },
+   "right": {
+    "covered_share_of_travel": 0.0,
+    "covered_folded": false,
+    "covered_at_rear_stop": false,
+    "largest_walk_while_covered_mm": null,
+    "by": {}
+   }
+  },
+  "sear pin": {
+   "left": {
+    "covered_share_of_travel": 1.0,
+    "covered_folded": true,
+    "covered_at_rear_stop": true,
+    "largest_walk_while_covered_mm": 5.3,
+    "by": {
+     "Tensioner#1": 1.0
+    }
+   },
+   "right": {
+    "covered_share_of_travel": 1.0,
+    "covered_folded": true,
+    "covered_at_rear_stop": true,
+    "largest_walk_while_covered_mm": 5.5,
+    "by": {
+     "Tensioner#1": 1.0
+    }
+   }
+  },
+  "trigger pin": {
+   "left": {
+    "covered_share_of_travel": 0.0,
+    "covered_folded": false,
+    "covered_at_rear_stop": false,
+    "largest_walk_while_covered_mm": null,
+    "by": {}
+   },
+   "right": {
+    "covered_share_of_travel": 0.0,
+    "covered_folded": false,
+    "covered_at_rear_stop": false,
+    "largest_walk_while_covered_mm": null,
+    "by": {}
+   }
+  },
+  "nut stop": {
+   "left": {
+    "covered_share_of_travel": 0.0,
+    "covered_folded": false,
+    "covered_at_rear_stop": false,
+    "largest_walk_while_covered_mm": null,
+    "by": {}
+   },
+   "right": {
+    "covered_share_of_travel": 0.0,
+    "covered_folded": false,
+    "covered_at_rear_stop": false,
+    "largest_walk_while_covered_mm": null,
+    "by": {}
+   }
+  },
+  "pin D (sear spring)": {
+   "left": {
+    "covered_share_of_travel": 1.0,
+    "covered_folded": true,
+    "covered_at_rear_stop": true,
+    "largest_walk_while_covered_mm": 1.9,
+    "by": {
+     "Tensioner#1": 1.0
+    }
+   },
+   "right": {
+    "covered_share_of_travel": 1.0,
+    "covered_folded": true,
+    "covered_at_rear_stop": true,
+    "largest_walk_while_covered_mm": 2.0,
+    "by": {
+     "Tensioner#1": 1.0
+    }
+   }
+  },
+  "pin C (spring leg)": {
+   "left": {
+    "covered_share_of_travel": 1.0,
+    "covered_folded": true,
+    "covered_at_rear_stop": true,
+    "largest_walk_while_covered_mm": 1.4,
+    "by": {
+     "Tensioner#1": 1.0
+    }
+   },
+   "right": {
+    "covered_share_of_travel": 1.0,
+    "covered_folded": true,
+    "covered_at_rear_stop": true,
+    "largest_walk_while_covered_mm": 1.5,
+    "by": {
+     "Tensioner#1": 1.0
+    }
+   }
+  },
+  "trigger stop bolt": {
+   "left": {
+    "covered_share_of_travel": 0.0,
+    "covered_folded": false,
+    "covered_at_rear_stop": false,
+    "largest_walk_while_covered_mm": null,
+    "by": {}
+   },
+   "right": {
+    "covered_share_of_travel": 0.0,
+    "covered_folded": false,
+    "covered_at_rear_stop": false,
+    "largest_walk_while_covered_mm": null,
+    "by": {}
+   }
+  }
+ },
+ "new_pins_room": {
+  "head left": {
+   "front": {
+    "M3 Nut#5": {
+     "gap": 1.4,
+     "rear_pin_x": -20.5,
+     "tilt": -41.7,
+     "at": [
+      6.4,
+      -14.6,
+      1.1
+     ]
+    },
+    "M3x25#2": {
+     "gap": 1.93,
+     "rear_pin_x": -20.5,
+     "tilt": -41.7,
+     "at": [
+      6.8,
+      14.8,
+      0.8
+     ]
+    },
+    "SliderBody_OutPlateV2#1": {
+     "gap": 2.0,
+     "rear_pin_x": -183.5,
+     "tilt": 0.0,
+     "at": [
+      -165.7,
+      12.5,
+      15.1
+     ]
+    },
+    "MirrorSliderBody_OutPlateV2#1": {
+     "gap": 2.07,
+     "rear_pin_x": -81.5,
+     "tilt": 0.0,
+     "at": [
+      -61.5,
+      -12.5,
+      19.1
+     ]
+    }
+   },
+   "rear": {
+    "SliderBody_OutPlateV2#1": {
+     "gap": 2.0,
+     "rear_pin_x": -183.5,
+     "tilt": 0.0,
+     "at": [
+      -188.5,
+      12.5,
+      5.3
+     ]
+    },
+    "MirrorSliderBody_OutPlateV2#1": {
+     "gap": 2.09,
+     "rear_pin_x": -54.5,
+     "tilt": 0.0,
+     "at": [
+      -54.5,
+      -12.5,
+      2.9
+     ]
+    }
+   }
+  },
+  "head right": {
+   "front": {
+    "M3 Nut#5": {
+     "gap": 1.55,
+     "rear_pin_x": -20.5,
+     "tilt": -41.7,
+     "at": [
+      6.4,
+      -14.6,
+      1.1
+     ]
+    },
+    "M3x25#2": {
+     "gap": 1.78,
+     "rear_pin_x": -20.5,
+     "tilt": -41.7,
+     "at": [
+      6.8,
+      14.8,
+      0.8
+     ]
+    },
+    "MirrorSliderBody_OutPlateV2#1": {
+     "gap": 2.0,
+     "rear_pin_x": -183.5,
+     "tilt": 0.0,
+     "at": [
+      -165.7,
+      -12.5,
+      15.1
+     ]
+    },
+    "SliderBody_OutPlateV2#1": {
+     "gap": 2.07,
+     "rear_pin_x": -81.5,
+     "tilt": 0.0,
+     "at": [
+      -61.5,
+      12.5,
+      19.1
+     ]
+    }
+   },
+   "rear": {
+    "MirrorSliderBody_OutPlateV2#1": {
+     "gap": 2.0,
+     "rear_pin_x": -183.5,
+     "tilt": 0.0,
+     "at": [
+      -188.5,
+      -12.5,
+      5.3
+     ]
+    },
+    "SliderBody_OutPlateV2#1": {
+     "gap": 2.09,
+     "rear_pin_x": -54.5,
+     "tilt": 0.0,
+     "at": [
+      -54.5,
+      12.5,
+      2.9
+     ]
+    }
+   }
+  }
+ }
+}

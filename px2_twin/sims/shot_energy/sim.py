@@ -20,11 +20,11 @@ from px2_twin.sims.shot_energy.masses import GRAIN_G
 from px2_twin.sims.shot_energy.masses import load_mass_model, virtual_mass
 from px2_twin.sims.shot_energy.schema import EnergyCase, LaunchRow, ShotEnergyOutput
 
-PROVENANCE = (
+PROVENANCE = (  # {limb_E}: the build's own label
     "simulated: energy balance on the draw_force path and BAL-01 virtual masses, closed by the bow's response on an "
     "elastic string inside the closure's domain, by the direct solution of the same elastic system outside it and "
-    "at zero bolt mass (each row's method); masses, string EA and string damping are assumed; limb E assumed "
-    "(preset). The closure's band against the direct solution (-3.5 to -0.1 points) and the bolt mass where the "
+    "at zero bolt mass (each row's method); masses, string EA and string damping are assumed; "
+    "{limb_E}. The closure's band against the direct solution (-3.5 to -0.1 points) and the bolt mass where the "
     "method switches were scanned on the frozen build (cad_baseline: -3.8 to -0.1, switch at 247 gr, inside the bolt "
     "grid); docs/ballistics/shot_energy.md section 1 item 5. Upper estimate: no limb modes, hysteresis or friction"
 )
@@ -122,7 +122,7 @@ class ShotEnergySim(SimModule):
         rng = [min(c.E_shot_J for c in cases), max(c.E_shot_J for c in cases)] if cases else [e_shot, e_shot]
         needed = FLOOR_J / e_shot if e_shot > 0 else float("inf")
         out = ShotEnergyOutput(
-            provenance=PROVENANCE,
+            provenance=PROVENANCE.format(limb_E=design.limbs_strings.limb_E_label()),
             latched_string_x_B=x_l,
             latched_source=src,
             s_release_mm=s_l,
@@ -161,7 +161,7 @@ class ShotEnergySim(SimModule):
                 margin=round(at_assumed - FLOOR_J, 2),
                 status="PASS" if at_assumed > FLOOR_J else "WARN",
                 validation_level="assumed",
-                note=f"energy for the shot {e_shot:.2f} J (simulated, E assumed; {range_note}) x 0.65 (assumed, North Star section 3); "
+                note=f"energy for the shot {e_shot:.2f} J (simulated, {design.limbs_strings.limb_E_label()}; {range_note}) x 0.65 (assumed, North Star section 3); "
                 f"the floor needs {needed * 100:.0f} % efficiency. This model gives {r154['KE_bolt_J']:.1f} J at "
                 f"{r154['bolt_gr']:.0f} gr, an upper estimate (no limb modes, hysteresis or friction), not used for the status. "
                 "WARN, not FAIL: a target, not a rule.",

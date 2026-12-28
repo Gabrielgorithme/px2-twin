@@ -1,0 +1,187 @@
+{
+ "label": "screw stresses simulated, bending counted in full at the screw's skin; torque to clamp and thread by hand; friction assumed 0.10 to 0.20",
+ "sizes": {
+  "M3": {
+   "torque_Nm": 1.2,
+   "clamp_N": {
+    "0.1": 2225,
+    "0.2": 1202
+   },
+   "thread_mm": 2.05,
+   "thread_yields_at_N": 3394
+  },
+  "M4": {
+   "torque_Nm": 2.8,
+   "clamp_N": {
+    "0.1": 4666,
+    "0.2": 2573
+   },
+   "thread_mm": 3.5,
+   "thread_yields_at_N": 8174
+  }
+ },
+ "rows": [
+  {
+   "case": "c22:0.1:2225:4750:h2.3",
+   "shape": "c22",
+   "clamp": "today",
+   "axle_N": 4750.0,
+   "friction": 0.1,
+   "nodes": 24472,
+   "tightened_N": 2259,
+   "pull_N": 3431,
+   "bend_MPa": 567,
+   "without_bending_MPa": 713,
+   "with_bending_MPa": 1267,
+   "u": {
+    "8.8": 1.98,
+    "10.9": 1.35,
+    "12.9": 1.15
+   },
+   "thread_mm": 2.6,
+   "u_thread": 0.75
+  },
+  {
+   "case": "today:0.1:2225:4750:h2.3",
+   "shape": "today",
+   "clamp": "today",
+   "axle_N": 4750.0,
+   "friction": 0.1,
+   "nodes": 24462,
+   "tightened_N": 2164,
+   "pull_N": 3380,
+   "bend_MPa": 566,
+   "without_bending_MPa": 705,
+   "with_bending_MPa": 1256,
+   "u": {
+    "8.8": 1.96,
+    "10.9": 1.34,
+    "12.9": 1.14
+   },
+   "thread_mm": 2.05,
+   "u_thread": 1.0
+  },
+  {
+   "case": "m4:0.1:4667:4750:h2.3",
+   "shape": "m4",
+   "clamp": "today",
+   "axle_N": 4750.0,
+   "friction": 0.1,
+   "nodes": 26971,
+   "tightened_N": 5209,
+   "pull_N": 5710,
+   "bend_MPa": 198,
+   "without_bending_MPa": 681,
+   "with_bending_MPa": 872,
+   "u": {
+    "8.8": 1.36,
+    "10.9": 0.93,
+    "12.9": 0.79
+   },
+   "thread_mm": 3.5,
+   "u_thread": 0.7
+  },
+  {
+   "case": "m4:0.2:2573:4750:h2.3",
+   "shape": "m4",
+   "clamp": "today",
+   "axle_N": 4750.0,
+   "friction": 0.2,
+   "nodes": 26944,
+   "tightened_N": 2929,
+   "pull_N": 4029,
+   "bend_MPa": 309,
+   "without_bending_MPa": 499,
+   "with_bending_MPa": 792,
+   "u": {
+    "8.8": 1.24,
+    "10.9": 0.84,
+    "12.9": 0.72
+   },
+   "thread_mm": 3.5,
+   "u_thread": 0.49
+  },
+  {
+   "case": "m4:0.1:4667:4750:h1.7",
+   "shape": "m4",
+   "clamp": "today",
+   "axle_N": 4750.0,
+   "friction": 0.1,
+   "nodes": 45640,
+   "tightened_N": 4591,
+   "pull_N": 5104,
+   "bend_MPa": 244,
+   "without_bending_MPa": 623,
+   "with_bending_MPa": 856,
+   "u": {
+    "8.8": 1.34,
+    "10.9": 0.91,
+    "12.9": 0.78
+   },
+   "thread_mm": 3.5,
+   "u_thread": 0.62
+  },
+  {
+   "case": "m4:0.1:4667:1815:h2.3",
+   "shape": "m4",
+   "clamp": "today",
+   "axle_N": 1815.0,
+   "friction": 0.1,
+   "nodes": 26867,
+   "tightened_N": 4679,
+   "pull_N": 4822,
+   "bend_MPa": 70,
+   "without_bending_MPa": 580,
+   "with_bending_MPa": 646,
+   "u": {
+    "8.8": 1.01,
+    "10.9": 0.69,
+    "12.9": 0.59
+   },
+   "thread_mm": 3.5,
+   "u_thread": 0.59,
+   "u_fatigue_25000": 0.16
+  },
+  {
+   "case": "m4:0.1:4667:4750:one:h2.3",
+   "shape": "m4",
+   "clamp": "one-piece",
+   "axle_N": 4750.0,
+   "friction": 0.1,
+   "nodes": 25098,
+   "tightened_N": 4680,
+   "pull_N": 5146,
+   "bend_MPa": 213,
+   "without_bending_MPa": 624,
+   "with_bending_MPa": 827,
+   "u": {
+    "8.8": 1.29,
+    "10.9": 0.88,
+    "12.9": 0.75
+   },
+   "thread_mm": 3.5,
+   "u_thread": 0.63
+  },
+  {
+   "case": "today:0.1:2225:1815:h2.3",
+   "shape": "today",
+   "clamp": "today",
+   "axle_N": 1815.0,
+   "friction": 0.1,
+   "nodes": 24519,
+   "tightened_N": 2140,
+   "pull_N": 2252,
+   "bend_MPa": 160,
+   "without_bending_MPa": 482,
+   "with_bending_MPa": 634,
+   "u": {
+    "8.8": 0.99,
+    "10.9": 0.67,
+    "12.9": 0.58
+   },
+   "thread_mm": 2.05,
+   "u_thread": 0.66,
+   "u_fatigue_25000": 0.29
+  }
+ ]
+}

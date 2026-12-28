@@ -31,3 +31,15 @@ Two changes can't both go in, or one makes a part clearly harder to machine.
 
 ## From RISER-FLAT's audit (12-27, passed)
 Before the front limb holder's two M4 holes get their depth: the load per screw must be known for the shot and for a dry fire. RISER-FLAT's 203/399/777 N per screw, the 3.5 margin and the thread's u 0.43 come from full-draw cushion loads only. FEWER-SCREWS works it out; read its numbers first.
+
+## From BODY-PINS' audit (12-28)
+`pivot_arms_edit.py` grows the lever hub to R5.7 but neither adds nor checks the R2 rounds where the bigger hub meets the arm's straight edges. After the edit look whether those two inside corners stayed sharp; if so, add the R2 rounds before the arm is saved (no sharp inside corner on his mill, and the arm carries the cocking load there). No solve includes the R5.7 hub: one cocking solve of the arm as drawn.
+
+## Axle cap screws (FRONT-SAFE, waits for Gabriel's answer CAP-SCREWS)
+On his yes: `cap_edit.py` and `cap_clamp_edit.py` of FRONT-SAFE (M4x10 socket head 12.9, plain cap 6.5) go in here together with LIMBCLAMP-ONE's clamp, which needs the same two holes; check the cam's 0.4 mm and the string's 1.3 mm clearance in the CAD. On a no: nothing, and the bench sheet says to replace the M3 after a shot without a bolt. No answer yet when this task starts: ask COORDINATOR.
+CAP-SCREWS is a question to Gabriel (`C:/PX2work/run2_state/questions/`, answered ones in `archive/`), not a task: this task carries the whole change. Two things first (FRONT-SAFE's audit): read the finer solve `CS_477ef26671a3ae3d` (m4:0.10:5295:4750:h1.7; the auditor expects u about 0.83, over 0.85 means torque or shape again), and write the M3x8 to M4x10 swap in `A. Cam` and `MirrorA. Cam`, which has no script yet.
+
+The clamp's pocket is drawn from LIMB-PRESS (final shape and any liner), not from LIMBCLAMP-ONE alone.
+More from BODY-PINS' second audit (12-28):
+- The stop bolt is held by shape only once the hub is R5.7. `pivot_arms_edit.py` has never run and finds the hub dimension by trial. After the edit run `stop_cover.py` and a full lever swing on the edited arms: the 0.85 mm cover is a sum, not a read-back.
+- Round the middle plate's pivot hole edge as the arm's (0.3, same tool, same set-up) if BODY-PINS' record allows it: that edge is over yield too when the lever snaps back (u 2.13 at 2708 N, elastic).

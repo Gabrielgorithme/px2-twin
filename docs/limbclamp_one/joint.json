@@ -1,0 +1,721 @@
+{
+ "label": "simulated",
+ "yield_MPa": 460,
+ "old:dry:t": {
+  "key": "d4b41547a7c5951e",
+  "n_nodes": 32132,
+  "axle_N": 4750.0,
+  "equilibrium_error_pct": 1.607692876822477e-05,
+  "solve_s": 1158.089,
+  "spots": {
+   "new end: wall and rounds": {
+    "vm_MPa": 220.1,
+    "at": [
+     19.0,
+     -2.6,
+     15.2
+    ],
+    "tension_MPa": 166.3,
+    "tension_at": [
+     18.5,
+     2.5,
+     13.1
+    ],
+    "peeq_pct": 0.0
+   },
+   "same, by the pocket floor's sharp corner": {
+    "vm_MPa": 112.4,
+    "at": [
+     3.0,
+     -2.0,
+     12.6
+    ],
+    "tension_MPa": 98.4,
+    "tension_at": [
+     3.0,
+     -2.0,
+     12.6
+    ],
+    "peeq_pct": 0.0
+   },
+   "axle-side wall, z -7..12.5": {
+    "vm_MPa": 351.0,
+    "at": [
+     11.1,
+     -5.7,
+     -1.1
+    ],
+    "tension_MPa": 336.7,
+    "tension_at": [
+     18.5,
+     -2.6,
+     -6.8
+    ],
+    "peeq_pct": 0.0
+   },
+   "axle-side wall by the bore, z -9..-7": {
+    "vm_MPa": 503.5,
+    "at": [
+     13.1,
+     -5.8,
+     -8.9
+    ],
+    "tension_MPa": 480.4,
+    "tension_at": [
+     10.4,
+     -2.5,
+     -8.7
+    ],
+    "peeq_pct": 0.639
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 503.2,
+    "at": [
+     10.6,
+     -2.6,
+     -9.8
+    ],
+    "tension_MPa": 561.9,
+    "tension_at": [
+     10.4,
+     -2.5,
+     -9.4
+    ],
+    "peeq_pct": 0.144,
+    "peeq_element_pct": 0.0594
+   },
+   "far wall": {
+    "vm_MPa": 184.2,
+    "at": [
+     18.5,
+     2.5,
+     12.0
+    ],
+    "tension_MPa": 156.5,
+    "tension_at": [
+     18.5,
+     2.5,
+     11.0
+    ],
+    "peeq_pct": 0.0
+   },
+   "bore": {
+    "volume_over_0p1pct_mm3": 13.5,
+    "volume_over_1pct_mm3": 2.2,
+    "deepest_over_1pct_mm": 0.83
+   }
+  }
+ },
+ "old:dry:s": {
+  "key": "e3d47bc4971118e8",
+  "n_nodes": 36775,
+  "axle_N": 4750.0,
+  "equilibrium_error_pct": 1.6076928753892322e-05,
+  "solve_s": 444.449,
+  "spots": {
+   "new end: wall and rounds": {
+    "vm_MPa": 222.3,
+    "at": [
+     19.0,
+     -2.6,
+     15.2
+    ],
+    "tension_MPa": 164.0,
+    "tension_at": [
+     18.5,
+     2.5,
+     13.1
+    ],
+    "peeq_pct": 0.0
+   },
+   "same, by the pocket floor's sharp corner": {
+    "vm_MPa": 112.0,
+    "at": [
+     3.0,
+     -2.0,
+     12.6
+    ],
+    "tension_MPa": 100.4,
+    "tension_at": [
+     3.0,
+     -2.0,
+     12.6
+    ],
+    "peeq_pct": 0.0
+   },
+   "axle-side wall, z -7..12.5": {
+    "vm_MPa": 349.8,
+    "at": [
+     11.1,
+     -5.7,
+     -1.1
+    ],
+    "tension_MPa": 335.7,
+    "tension_at": [
+     18.5,
+     -2.6,
+     -6.8
+    ],
+    "peeq_pct": 0.0
+   },
+   "axle-side wall by the bore, z -9..-7": {
+    "vm_MPa": 521.8,
+    "at": [
+     12.2,
+     -5.0,
+     -8.9
+    ],
+    "tension_MPa": 506.5,
+    "tension_at": [
+     10.7,
+     -2.6,
+     -8.9
+    ],
+    "peeq_pct": 0.454
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 493.0,
+    "at": [
+     11.1,
+     -2.5,
+     -10.2
+    ],
+    "tension_MPa": 547.8,
+    "tension_at": [
+     10.1,
+     -2.6,
+     -9.6
+    ],
+    "peeq_pct": 0.22,
+    "peeq_element_pct": 0.097
+   },
+   "far wall": {
+    "vm_MPa": 182.1,
+    "at": [
+     18.5,
+     2.5,
+     12.0
+    ],
+    "tension_MPa": 153.8,
+    "tension_at": [
+     18.5,
+     2.5,
+     11.0
+    ],
+    "peeq_pct": 0.0
+   },
+   "bore": {
+    "volume_over_0p1pct_mm3": 13.2,
+    "volume_over_1pct_mm3": 2.47,
+    "deepest_over_1pct_mm": 0.78
+   }
+  }
+ },
+ "new:dry:t": {
+  "key": "dfc64baad08b17da",
+  "n_nodes": 48679,
+  "axle_N": 4750.0,
+  "equilibrium_error_pct": 1.6076928759382495e-05,
+  "solve_s": 806.266,
+  "spots": {
+   "new end: wall and rounds": {
+    "vm_MPa": 169.4,
+    "at": [
+     18.3,
+     2.5,
+     13.0
+    ],
+    "tension_MPa": 174.4,
+    "tension_at": [
+     18.0,
+     2.5,
+     13.2
+    ],
+    "peeq_pct": 0.0
+   },
+   "same, by the pocket floor's sharp corner": {
+    "vm_MPa": 76.0,
+    "at": [
+     3.0,
+     -2.3,
+     12.7
+    ],
+    "tension_MPa": 79.7,
+    "tension_at": [
+     3.0,
+     -2.5,
+     12.5
+    ],
+    "peeq_pct": 0.0
+   },
+   "axle-side wall, z -7..12.5": {
+    "vm_MPa": 339.9,
+    "at": [
+     18.5,
+     -2.6,
+     -6.8
+    ],
+    "tension_MPa": 327.5,
+    "tension_at": [
+     18.5,
+     -2.6,
+     -6.8
+    ],
+    "peeq_pct": 0.0
+   },
+   "axle-side wall by the bore, z -9..-7": {
+    "vm_MPa": 539.6,
+    "at": [
+     12.9,
+     -5.6,
+     -8.9
+    ],
+    "tension_MPa": 469.2,
+    "tension_at": [
+     10.8,
+     -2.5,
+     -8.7
+    ],
+    "peeq_pct": 0.592
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 494.0,
+    "at": [
+     11.4,
+     -2.6,
+     -9.9
+    ],
+    "tension_MPa": 558.5,
+    "tension_at": [
+     11.0,
+     -2.6,
+     -9.9
+    ],
+    "peeq_pct": 0.055,
+    "peeq_element_pct": 0.0262
+   },
+   "far wall": {
+    "vm_MPa": 161.1,
+    "at": [
+     18.9,
+     2.6,
+     12.4
+    ],
+    "tension_MPa": 154.5,
+    "tension_at": [
+     18.7,
+     2.6,
+     12.4
+    ],
+    "peeq_pct": 0.0
+   },
+   "bore": {
+    "volume_over_0p1pct_mm3": 13.6,
+    "volume_over_1pct_mm3": 2.2,
+    "deepest_over_1pct_mm": 0.72
+   }
+  }
+ },
+ "new:shot:t": {
+  "key": "b52649be83fae4da",
+  "n_nodes": 48388,
+  "axle_N": 1815.0,
+  "equilibrium_error_pct": 4.2999871998550266e-06,
+  "solve_s": 653.125,
+  "spots": {
+   "new end: wall and rounds": {
+    "vm_MPa": 61.5,
+    "at": [
+     17.3,
+     -2.5,
+     13.0
+    ],
+    "tension_MPa": 59.0,
+    "tension_at": [
+     18.0,
+     2.5,
+     13.2
+    ],
+    "peeq_pct": 0.0
+   },
+   "same, by the pocket floor's sharp corner": {
+    "vm_MPa": 26.7,
+    "at": [
+     3.0,
+     -2.5,
+     12.5
+    ],
+    "tension_MPa": 31.3,
+    "tension_at": [
+     3.0,
+     -2.5,
+     12.5
+    ],
+    "peeq_pct": 0.0
+   },
+   "axle-side wall, z -7..12.5": {
+    "vm_MPa": 125.9,
+    "at": [
+     18.5,
+     -2.6,
+     -6.8
+    ],
+    "tension_MPa": 122.3,
+    "tension_at": [
+     19.0,
+     -2.6,
+     -6.4
+    ],
+    "peeq_pct": 0.0
+   },
+   "axle-side wall by the bore, z -9..-7": {
+    "vm_MPa": 208.4,
+    "at": [
+     12.5,
+     -5.4,
+     -8.9
+    ],
+    "tension_MPa": 166.8,
+    "tension_at": [
+     10.8,
+     -2.5,
+     -8.7
+    ],
+    "peeq_pct": 0.0
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 178.7,
+    "at": [
+     11.0,
+     -2.6,
+     -9.9
+    ],
+    "tension_MPa": 199.1,
+    "tension_at": [
+     11.0,
+     -2.6,
+     -9.9
+    ],
+    "peeq_pct": 0.0
+   },
+   "far wall": {
+    "vm_MPa": 51.0,
+    "at": [
+     18.7,
+     2.6,
+     12.4
+    ],
+    "tension_MPa": 50.0,
+    "tension_at": [
+     18.7,
+     2.6,
+     12.4
+    ],
+    "peeq_pct": 0.0
+   }
+  }
+ },
+ "old:shot:t": {
+  "key": "3e51a45c66c3dbef",
+  "n_nodes": 51565,
+  "axle_N": 1815.0,
+  "equilibrium_error_pct": 4.299987319352531e-06,
+  "solve_s": 841.061,
+  "spots": {
+   "new end: wall and rounds": {
+    "vm_MPa": 121.5,
+    "at": [
+     18.9,
+     -2.5,
+     15.2
+    ],
+    "tension_MPa": 104.4,
+    "tension_at": [
+     19.0,
+     2.6,
+     15.2
+    ],
+    "peeq_pct": 0.0
+   },
+   "same, by the pocket floor's sharp corner": {
+    "vm_MPa": 46.7,
+    "at": [
+     3.0,
+     -2.4,
+     12.6
+    ],
+    "tension_MPa": 53.2,
+    "tension_at": [
+     3.0,
+     -2.4,
+     12.6
+    ],
+    "peeq_pct": 0.0
+   },
+   "axle-side wall, z -7..12.5": {
+    "vm_MPa": 133.1,
+    "at": [
+     11.1,
+     -5.7,
+     -1.1
+    ],
+    "tension_MPa": 125.3,
+    "tension_at": [
+     18.5,
+     -2.5,
+     -6.7
+    ],
+    "peeq_pct": 0.0
+   },
+   "axle-side wall by the bore, z -9..-7": {
+    "vm_MPa": 208.9,
+    "at": [
+     12.4,
+     -5.0,
+     -9.0
+    ],
+    "tension_MPa": 181.5,
+    "tension_at": [
+     10.9,
+     -2.5,
+     -8.9
+    ],
+    "peeq_pct": 0.0
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 189.8,
+    "at": [
+     11.7,
+     -2.5,
+     -9.6
+    ],
+    "tension_MPa": 215.5,
+    "tension_at": [
+     11.0,
+     -2.6,
+     -9.8
+    ],
+    "peeq_pct": 0.0
+   },
+   "far wall": {
+    "vm_MPa": 56.7,
+    "at": [
+     19.0,
+     2.6,
+     12.3
+    ],
+    "tension_MPa": 54.1,
+    "tension_at": [
+     18.7,
+     2.6,
+     12.4
+    ],
+    "peeq_pct": 0.0
+   }
+  }
+ },
+ "new:dry:s": {
+  "key": "12b3e73eab4f47de",
+  "n_nodes": 83410,
+  "axle_N": 4750.0,
+  "equilibrium_error_pct": 1.607692879453729e-05,
+  "solve_s": 2035.773,
+  "spots": {
+   "new end: wall and rounds": {
+    "vm_MPa": 174.1,
+    "at": [
+     18.6,
+     2.6,
+     12.7
+    ],
+    "tension_MPa": 172.4,
+    "tension_at": [
+     18.3,
+     2.5,
+     13.0
+    ],
+    "peeq_pct": 0.0
+   },
+   "same, by the pocket floor's sharp corner": {
+    "vm_MPa": 82.2,
+    "at": [
+     3.0,
+     -2.4,
+     12.6
+    ],
+    "tension_MPa": 96.6,
+    "tension_at": [
+     3.0,
+     -2.5,
+     12.9
+    ],
+    "peeq_pct": 0.0
+   },
+   "axle-side wall, z -7..12.5": {
+    "vm_MPa": 340.0,
+    "at": [
+     18.5,
+     -2.6,
+     -6.7
+    ],
+    "tension_MPa": 326.9,
+    "tension_at": [
+     18.5,
+     -2.6,
+     -6.7
+    ],
+    "peeq_pct": 0.0
+   },
+   "axle-side wall by the bore, z -9..-7": {
+    "vm_MPa": 513.1,
+    "at": [
+     12.7,
+     -5.6,
+     -8.9
+    ],
+    "tension_MPa": 481.1,
+    "tension_at": [
+     10.9,
+     -2.6,
+     -8.9
+    ],
+    "peeq_pct": 0.608
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 493.0,
+    "at": [
+     11.2,
+     -2.5,
+     -9.7
+    ],
+    "tension_MPa": 555.0,
+    "tension_at": [
+     11.1,
+     -2.5,
+     -9.9
+    ],
+    "peeq_pct": 0.125,
+    "peeq_element_pct": 0.0513
+   },
+   "far wall": {
+    "vm_MPa": 165.1,
+    "at": [
+     18.8,
+     2.6,
+     12.4
+    ],
+    "tension_MPa": 157.8,
+    "tension_at": [
+     18.8,
+     2.6,
+     12.4
+    ],
+    "peeq_pct": 0.0
+   },
+   "bore": {
+    "volume_over_0p1pct_mm3": 12.1,
+    "volume_over_1pct_mm3": 2.36,
+    "deepest_over_1pct_mm": 0.89
+   }
+  }
+ },
+ "new:shot:s": {
+  "key": "922e3280ebf289bf",
+  "n_nodes": 83486,
+  "axle_N": 1815.0,
+  "equilibrium_error_pct": 4.299987290853154e-06,
+  "solve_s": 785.958,
+  "spots": {
+   "new end: wall and rounds": {
+    "vm_MPa": 63.1,
+    "at": [
+     16.9,
+     -2.5,
+     13.0
+    ],
+    "tension_MPa": 58.5,
+    "tension_at": [
+     18.2,
+     2.4,
+     13.3
+    ],
+    "peeq_pct": 0.0
+   },
+   "same, by the pocket floor's sharp corner": {
+    "vm_MPa": 32.7,
+    "at": [
+     3.0,
+     -2.5,
+     12.7
+    ],
+    "tension_MPa": 41.3,
+    "tension_at": [
+     3.0,
+     -2.5,
+     12.7
+    ],
+    "peeq_pct": 0.0
+   },
+   "axle-side wall, z -7..12.5": {
+    "vm_MPa": 124.8,
+    "at": [
+     18.5,
+     -2.6,
+     -6.7
+    ],
+    "tension_MPa": 121.1,
+    "tension_at": [
+     18.5,
+     -2.6,
+     -6.7
+    ],
+    "peeq_pct": 0.0
+   },
+   "axle-side wall by the bore, z -9..-7": {
+    "vm_MPa": 217.2,
+    "at": [
+     12.9,
+     -5.5,
+     -9.0
+    ],
+    "tension_MPa": 176.6,
+    "tension_at": [
+     11.5,
+     -2.5,
+     -9.0
+    ],
+    "peeq_pct": 0.0
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 185.4,
+    "at": [
+     11.0,
+     -2.6,
+     -9.6
+    ],
+    "tension_MPa": 203.7,
+    "tension_at": [
+     11.0,
+     -2.6,
+     -9.6
+    ],
+    "peeq_pct": 0.0
+   },
+   "far wall": {
+    "vm_MPa": 52.2,
+    "at": [
+     18.6,
+     2.6,
+     12.4
+    ],
+    "tension_MPa": 51.1,
+    "tension_at": [
+     18.6,
+     2.6,
+     12.4
+    ],
+    "peeq_pct": 0.0
+   }
+  }
+ }
+}

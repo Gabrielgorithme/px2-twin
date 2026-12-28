@@ -114,6 +114,24 @@ All (5) [S]. Wider than when new: the cords have grown. Correct the cables first
 
 **First shots:** write down the 190 gr speed over a chronograph (bench sheet, test 12).
 
+## 8. On and off the bow, without a press (FRONT-SAFE, 12-27; not tried yet)
+**Only on a bow at rest: lever home, no bolt, string forward.** At rest each side pulls 107 N [S] and the limbs hold about 1.4 J; cocked it is about 15 J and 660 N a side. If the bow is cocked or hangs, stop: bench sheet section 6. Never use the strap to let a cocked bow down.
+
+**You need:** a strap or a cord doubled, rated 100 kg or more; a **second loop of cord** of the same strength; cloth tape; eye protection; a ruler. Bow on its side on a cloth, held so it can't roll.
+
+1. Wrap a few turns of cloth tape round each limb, 30 to 50 behind the tip clamp, and a thicker ring of tape just behind that, **on the grip side**. The limbs come closer together towards the grip, so a bare strap can slide that way and let go.
+2. Lay the strap round both limb pairs on the tape, over and under the body. Flat faces of the limbs only, never on a cam, a cap or a cable. Tie the second loop beside it, just slack: it catches the limbs if the strap slips or breaks.
+3. Tighten slowly until the string hangs loose: **about 250 from axle to axle, stop at 240** (256.0 at rest). Each run of the strap then carries about 85 to 110 N, 9 to 11 kg [C]. A ratchet strap: one click at a time, ruler after each. A cord twisted with a
+   stick: tie the stick to a limb before you let go of it, it spins back.
+4. **Face and body beside the bow, never in front of the limb tips or over the cords. Hands on the outside of the cam; no finger between cord and groove, in the strap's loop, or between limb and body.** If it all slips, each tip jumps out by 16 to 21 mm.
+5. **Off:** string eyes first, then cable eyes. **On:** cables first (cam, then knob), string last. Turn the cam by hand until the post is clear of the clamp. If it won't clear, take that side's two caps off and lift cam and axle out (new threadlocker when they go back).
+6. **Before letting go:** dot up on both cams, all six eyes down in their grooves, cords in the cam grooves all round, string level with the nut's groove, both cams at the same angle, caps closed.
+7. Let the strap out slowly, a little at a time, and look at the eyes again as each cord comes tight. Take the second loop off last. Axle to axle: 256.0.
+
+- To change a knob: cable eye off first, then its screw. Never undo a knob screw with the cable tight.
+- **Never shoot without a bolt:** the string or a cable may break, and where its ends fly is not known. The full sentence is in the bench sheet, section 8.
+- Strap sums: `docs/cad/FRONT-SAFE/relax.py` [C]. The method is judged safe on paper only. Do it once with the string still on before the first real change.
+
 ## Sources
 (1) `docs/handoffs/STR-SIZE.md` sections 1 to 4, `data/string_spec.json`. (2) The hook boss (round) and the string post have kept their size through the 12-23 cam change: `docs/handoffs/CAM-STRONGER.md`; knob setting (b): `docs/established/CAD-A3.md`.
 (3) `docs/strings/CORD_STIFFNESS_2026-12-22.md` section 3; [BCY FAQ](https://bcyfibers.com/FAQs.php). BCY publishes no bedding load.

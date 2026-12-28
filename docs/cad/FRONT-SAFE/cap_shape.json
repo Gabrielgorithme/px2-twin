@@ -1,0 +1,15 @@
+{
+ "label": "CAD volumes, mm3",
+ "cap_old": 701.455,
+ "cap_new": 719.036,
+ "clamp_old": 4577.968,
+ "clamp_new": 4548.814,
+ "walls_mm": {
+  "hole 4.3 to axle bore": 1.33,
+  "hole 4.3 to cap's end": 1.34,
+  "M4 thread to axle bore": 1.48,
+  "head 7.0 to cap's side": 0.5,
+  "hole floor to limb slot": 1.05
+ },
+ "grams_per_side_at_the_tips": 5.2
+}
