@@ -1,7 +1,7 @@
 # CAD-RESYNC-BOW: the changed bow reaches the twin
 
 ## Why
-BOW-EDITS-CAD changes limb clamps, limb posts, body and screws: masses at the limb tips and the drawn parts.
+BOW-EDITS-CAD, OTHER-EDGES-CAD and POSTS-SCREWS-CAD change limb clamps, lever, trigger, limb posts, body and screws: masses at the limb tips and the drawn parts.
 
 ## Inputs to use, not re-derive
 - `docs/handoffs/BOW-EDITS-CAD.md`, `docs/handoffs/LIMBCLAMP-ONE.md` (shot with the lighter tips), `run2/specs/CAD-RESYNC-HANDLE.md` for the way of working
