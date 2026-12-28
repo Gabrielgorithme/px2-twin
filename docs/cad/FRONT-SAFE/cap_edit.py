@@ -2,6 +2,8 @@
 D2@Sketch1 (thickness) 6.0 -> 6.5, D1@Sketch3 (both screw holes) 3.1 -> 4.3, Chamfer3 (the countersinks) goes. Why: docs/dryfire/cap_screws/joint.json.
 Run with cap_clamp_edit.py: one without the other doesn't fit. MirrorExtLimbClamp is derived from this part: open it, rebuild and save it after.
 
+WAITS FOR CAP-SCREWS (Gabriel's answer on the heads standing 4 mm out). On his yes it runs in BOW-EDITS-CAD, together with LIMBCLAMP-ONE's clamp. Not for SMALL-EDITS-CAD.
+
 NOT RUN YET. Where it may stop: Sketch1 may grow on both sides or on one; the check only wants the axle's bore to stay 0.243 from the split face."""
 
 EDITS = ["Components/ExtLimbClamp.SLDPRT"]

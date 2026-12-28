@@ -3,6 +3,8 @@ same places, same 4.0 depth (D1@Cut-Extrude3), in both configurations, Default (
 If LIMBCLAMP-ONE's one-piece clamp is drawn first, this still holds: it changes nothing at the cap; only the volumes below are then others.
 MirrorLimbClamp and SDSliderTest/MirrorLimbClamp1 are derived: open them, rebuild both configurations and save them after.
 
+WAITS FOR CAP-SCREWS (Gabriel's answer on the heads standing 4 mm out). On his yes it runs in BOW-EDITS-CAD, together with LIMBCLAMP-ONE's clamp. Not for SMALL-EDITS-CAD.
+
 NOT RUN YET."""
 
 EDITS = ["Components/LimbClamp.SLDPRT"]

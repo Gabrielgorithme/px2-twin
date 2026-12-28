@@ -1,15 +1,16 @@
-# FRONT-SAFE: no screw left near a limb, a dot that shows a swapped cam, M4 screws for the axle caps (M3 bends in a dry fire)
+# FRONT-SAFE: no screw left near a limb, a dot that shows a swapped cam, M4 screws sized for the axle caps (M3 bends in a dry fire)
 
-## Result (session 2, rework 1, 2026-12-28)
-Status: needs_human, one question: may the axle caps' screw heads stand 4 mm out? **No CAD file changed.** Five edit scripts wait; they pass the static check of `tools/cad_rehearse.py` and **have never run in SolidWorks**.
-- **Cap screws:** the joint is now solved in contact, pull and bending from the same solve. **Today's M3x8 goes over yield in a dry fire even in 12.9: u 1.14** (10.9: 1.34). It breaks rules row 28 ("no yield, no fracture"). A real M3x8 also has only 2.05 mm of thread, at its limit too (u 1.00).
-  **Fix: M4x10 socket head 12.9 on a plain cap 0.5 thicker: u 0.72 to 0.79.** Its heads stand 4 mm out: a visible change, so Gabriel decides.
-- **Cushion:** today's M3x8 stops 1.4 to 1.6 mm from the limb; an M3x10 from the kit overlaps it in every pose. A closed hole alone does not stop an M3x10, so the screw goes: hole closed, a printed stud snaps into the holder's present hole. Stiffness 8 % under today's (simulated).
-- **Cams:** each fits the other side turned over, with no overlap, and the string then runs about 4.1 mm low. No free shape guard found (reasoned). Gabriel's dot: 4 wide, 0.6 deep, margin 1.64 in a dry fire and 4.7 in a shot. It makes the swap obvious, not impossible.
-- **Not solved:** today's M3 at friction 0.20 (0.10 already fails), and a clean two-mesh check of the M4 (stopped by my own time limit).
-- **Post nuts:** handed to RETAINER-FLAT, unfinished when read (6e76268c).
-- **Relaxing without a press:** in the string sheet with conditions; judged on paper, not tried.
-- **Sheets:** bench sheet section 8, string sheet section 8, cap screw grade in the order lists.
+## Result (session 3, 2026-12-28)
+Status: ready, closed as a study with its scripts ready. **No CAD file changed; no script has ever run in SolidWorks** (they pass only the static check of `tools/cad_rehearse.py`).
+- **Goes to SMALL-EDITS-CAD now:** `cushion_edit.py`, `asm_edit.py`, `cam_dot_edit.py`.
+- **`cap_edit.py` and `cap_clamp_edit.py` wait for CAP-SCREWS** (the question on the screw heads, asked to Gabriel separately), **then BOW-EDITS-CAD, together with LIMBCLAMP-ONE's clamp.**
+- **Cap screws, solved in contact:** **today's M3x8 is over yield in a dry fire even in 12.9: u 1.14** (10.9: 1.34; one density). It breaks rules row 28 ("no yield, no fracture"); this stays open until CAP-SCREWS. Its real 2.05 mm of thread is at its limit too (u 1.00).
+  Sized fix: M4x10 socket head 12.9 on a plain cap 0.5 thicker, u 0.72 to 0.79. Heads stand 4 mm out.
+@@MESH@@
+- **Cushion:** today's M3x8 stops 1.4 to 1.6 mm from the limb; an M3x10 from the kit overlaps it in every pose. So the screw goes: hole closed, a printed stud snaps into the holder's present hole. Stiffness 8 % under today's (simulated).
+- **Cams:** each fits the other side turned over, and the string then runs about 4.1 mm low. No free shape guard found (reasoned). Gabriel's dot, margin 1.64 in a dry fire and 4.7 in a shot, makes the swap obvious, not impossible.
+- **Post nuts:** handed to RETAINER-FLAT. **Relaxing without a press:** in the string sheet with conditions; judged on paper, not tried.
+- **Sheets:** bench sheet section 8, string sheet section 8, cap screw grade in the order lists. Main merged; order rows F04 from here, all others from main.
 
 Auditor first: `docs/dryfire/cap_screws/model.py` (axle held endwise at one spot; metal elastic; one mesh density unless the table says two).
 
@@ -54,12 +55,12 @@ Files are in `docs/cad/FRONT-SAFE/` unless named.
 - 2026-12-27 Decided: the strap method goes in the sheet; why: 107 N a side at rest, 3.3 J at most at 240. Conditions are in the sheet; a cord and stick is written beside the ratchet strap.
 
 ## Next steps
-Gabriel answers `docs/cards/FRONT-SAFE_cap_screws.png`. For SMALL-EDITS-CAD (1 to 6) and the coordinator (7):
+**SMALL-EDITS-CAD** (1 to 4):
 1. Order: `cushion_edit.py`, `asm_edit.py` (takes out the four M3x8 at the cushions; M3x8-1 may be the seed of a pattern or mirror, look first), then `cam_dot_edit.py` after any other LeftCam change.
 2. Expected: cushion 1486.86 -> 1580.0 mm3 (`LimbCushion_new.step`), LeftCam 6899.473 -> 6892.570 mm3.
 3. `sketch_quality`, `edit_test` and `patch_audit` rows come from that session: nothing here ran in SolidWorks.
-4. Then lower the M3x8 count by 4 in the order lists and read the stud's clearance at rest.
-5. **On his yes:** `cap_edit.py` (701.455 -> 719.036 mm3) and `cap_clamp_edit.py` (Default 4577.968 -> 4548.814), together. Then rebuild `MirrorExtLimbClamp`, `MirrorLimbClamp`, `MirrorLimbClamp1` (as in DRYFIRE-GAINS' CHANGE_LOG), and swap the M3x8 for `Fasteners/M4/M4x10` in `A. Cam` and `MirrorA. Cam`: that swap has no script. Clearances to check there: cam 0.4, string 1.3 mm (from solids, cocked pose only). LIMBCLAMP-ONE keeps the same cap: its clamp needs the same two holes. **On a no:** the M3 stays over yield in a dry fire, his call.
-   Today's CAD screw is drawn 0.9 mm too deep: it overlaps cap and clamp.
-6. Before printing four: print one stud, on its side, and try the snap. Its fit and strength are only estimated.
-7. Merge: `docs/procurement/shopping_list.csv` conflicts with main (seen 12-27 23:33), only because row F04 (changed here) touches row F05 (changed on main). Keep F04 from this branch and every other row from main.
+4. Then lower the M3x8 count by 4 in the order lists and read the stud's clearance at rest. Before printing four studs, print one, on its side, and try the snap: its fit and strength are only estimated.
+
+**CAP-SCREWS, then BOW-EDITS-CAD together with LIMBCLAMP-ONE's clamp** (5 and 6; not before Gabriel's answer, picture `docs/cards/FRONT-SAFE_cap_screws.png`):
+5. On his yes: `cap_edit.py` (701.455 -> 719.036 mm3) and `cap_clamp_edit.py` (Default 4577.968 -> 4548.814 on today's clamp; other volumes on LIMBCLAMP-ONE's, which keeps the same cap and needs the same two holes), never one without the other. Then rebuild `MirrorExtLimbClamp`, `MirrorLimbClamp`, `MirrorLimbClamp1` (as in DRYFIRE-GAINS' CHANGE_LOG), and swap the M3x8 for `Fasteners/M4/M4x10` in `A. Cam` and `MirrorA. Cam`: that swap has no script. Clearances to check there: cam 0.4, string 1.3 mm (from solids, cocked pose only). Today's CAD screw is drawn 0.9 mm too deep: it overlaps cap and clamp.
+6. On a no: the M3 stays over yield in a dry fire, his call.
