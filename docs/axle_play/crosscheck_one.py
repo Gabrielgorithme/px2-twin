@@ -3,9 +3,10 @@
 The clamp is the one Gabriel picked on 2026-12-28: AXLE-CAP-FLUSH's solid one (closed_clamp.step, one metal round the axle, its pocket already opened 0.10).
 "capped" takes LIMB-PRESS's clamp with the separate cap instead (the shape of press.json). Loads, limb, holds and mesh sizes are pocket.py's.
 
-    python -m docs.axle_play.crosscheck_one shot [capped]     -> crosscheck_shot.json        (and dry; capped: crosscheck_shot_capped.json)
+    python -m docs.axle_play.crosscheck_one shot [solid|capped] [winder|local]     -> crosscheck_shot.json     (and dry; capped: crosscheck_shot_capped.json)
     python -m docs.axle_play.crosscheck_one mesh              mesh only: node count, held and loaded areas
-    python -m docs.axle_play.crosscheck_one own               LIMB-PRESS's own solver on the solid clamp -> crosscheck_own.json"""
+    python -m docs.axle_play.crosscheck_one own               LIMB-PRESS's own solver on the solid clamp -> crosscheck_own.json
+    python -m docs.axle_play.crosscheck_one judged            same, on the cases LIMB-PRESS judges -> crosscheck_judged.json"""
 from __future__ import annotations
 
 import hashlib
@@ -54,12 +55,12 @@ def write(name, out):
     (HERE / name).write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
 
 
-def solve(state, shape="solid"):
+def solve(state, shape="solid", where="winder"):
     from tools.fe import ccx as run
     plain = run.run_ccx
     run.run_ccx = lambda inp, where, t, hint=None: plain(inp, where, t, hint={**(hint or {}), **EXPECT})
     try:
-        r = fe.solve(case(state, shape), where="winder", timeout_s=7000, quiet=True)
+        r = fe.solve(case(state, shape), where=where, timeout_s=7000, quiet=True)
     finally:
         run.run_ccx = plain
     m, q = S.from_ccx(r["key"]), ref(state)
@@ -80,21 +81,33 @@ def mesh_only():
         print(shape, len(m.nodes), "nodes; held mm2", area(c["fix"][0]["on"]), "loads", [area(q["on"]) for q in c["loads"]], "contacts", [(area(q["slave"]), area(q["master"])) for q in c["contacts"]], flush=True)
 
 
+def on_own(rows, name):
+    """LIMB-PRESS's solver on the capped clamp (must give press.json back) and on the solid one; rows: (label, limb, k, friction)"""
+    out, keep = dict(label="simulated"), S.clamp
+    for label, mat, k, mu in rows:
+        L = S.build_limb(k, mat)
+        for shape, body in (("capped", "new"), ("solid", "solid")):
+            S.clamp = keep if shape == "capped" else solid
+            try:
+                C = S.on_limb(L, S.build_clamp(body, 1.4))
+            finally:
+                S.clamp = keep
+            for st in ("shot", "dry"):
+                p, q, _ = S.contact(L, C, S.gap(L, **S.SHAPES["opened"][1]), st, mu=mu)
+                key = f"{shape}|{st}{label}"
+                out[key] = S.report(L, p, q, C)
+                print(key, out[key]["mean_1mm"], flush=True)
+    write(name, out)
+
+
 def own():
-    """LIMB-PRESS's solver, same settings as its 'isotropic 37 GPa' cases: the capped clamp again (must give press.json back) and the solid one"""
-    L, out, keep = S.build_limb(1.0, "iso"), dict(label="simulated"), S.clamp
-    for shape, body in (("capped", "new"), ("solid", "solid")):
-        S.clamp = keep if shape == "capped" else solid
-        try:
-            C = S.on_limb(L, S.build_clamp(body, 1.4))
-        finally:
-            S.clamp = keep
-        for st in ("shot", "dry"):
-            p, q, _ = S.contact(L, C, S.gap(L, **S.SHAPES["opened"][1]), st, mu=0.15)
-            out[f"{shape}|{st}"] = S.report(L, p, q, C)
-            print(shape, st, out[f"{shape}|{st}"]["mean_1mm"], flush=True)
-    write("crosscheck_own.json", out)
+    on_own([("", "iso", 1.0, 0.15)], "crosscheck_own.json")
+
+
+def judged():
+    """the values LIMB-PRESS judges: limb with its real stiffness across the fibres, coarse and fine"""
+    on_own([(f"|mu {mu}{t}", "nom", k, mu) for t, k in (("", 1.0), ("|fine", 0.75)) for mu in (0.0, 0.15)], "crosscheck_judged.json")
 
 
 if __name__ == "__main__":
-    {"mesh": mesh_only, "own": own}.get(sys.argv[1], lambda: solve(*sys.argv[1:]))()
+    {"mesh": mesh_only, "own": own, "judged": judged}.get(sys.argv[1], lambda: solve(*sys.argv[1:]))()
