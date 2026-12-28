@@ -1,0 +1,194 @@
+{
+ "task": "HANDLE-EASY-CAD",
+ "date": "2026-12-28",
+ "label": "simulated (read from the CAD, SolidWorks 2025)",
+ "approval": "spec HANDLE-EASY-CAD, list docs/handles/fold/mill/plan/CHANGES.md",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2026-12-28_TENSIONER-CHAMFER-CAD_run2_round2.zip"
+ },
+ "changed_files": {
+  "Components/HandleBoneLeft.SLDPRT": {
+   "before": "3fa6b8cf323aa99e843d818304ba4605432be7cf53b39a6f9729c4a0b1de0dd1",
+   "after": "6cb7fbdddb37811db8252b4f9444373c509996736c31a308766053fd3723ae79"
+  },
+  "Components/HandleBoneRight.SLDPRT": {
+   "before": "ac627eea0ef35f10359e166384f6ceab3e13f5292511aed456aadaa20604ebd2",
+   "after": "01133d2f699a57a489ab68f73ee4395a43f6308f5b5cdc597d5d3544377e88cd"
+  },
+  "Components/HandleBowPiece.SLDPRT": {
+   "before": "728dedc40926525a759d94c597d9ecb378e2cc678da04b75da5658d36ae6e31e",
+   "after": "f9ce3cdfe9cde3ddb1419d63ed8ac0a32e90399ddff77950ef0d0ebf9aed70a5"
+  },
+  "Components/HandleCheekLeft.SLDPRT": {
+   "before": "b7e3b4d0e8e9b0bb8714eead58a911c81b76b57162eab7f459415f994c908693",
+   "after": "7887e3aff1988e5f54086c928c977ea1e94c7b354a42d9f10f17a3bf1cc80757"
+  },
+  "Components/HandleCheekRight.SLDPRT": {
+   "before": "08966663c4059818e9c1fc110613352316f905b3b43466f80db9978b6dca6cc8",
+   "after": "73741cdb94c8587a6dfe29be9f636aca0e3fb3f44f2d6ff697d8a025611929a9"
+  },
+  "Components/HandleKey.SLDPRT": {
+   "before": "cad180926abe08b9882deefbbe6cbedcce09dee63a8933829d9136c7ebc7a6a0",
+   "after": "c0adb34417de28d4d719dbb6accc5e8f0f2ebee00cead8b23c88ee17134d5ea9"
+  },
+  "Components/HandleLeft.SLDPRT": {
+   "before": "bbc3aae1abfa8de3297b9b64319e7057c40b6530f6119bc59a2efa76971e55ca",
+   "after": "19e507ddb79d0dae9c095991be4ca919641652437e0f99dac06f2da96996c1a2"
+  },
+  "Components/HandleLever.SLDPRT": {
+   "before": "f0a08c175e4c94ed2f1195c481ae8bc7c7132fd7d20f04fcb850e8a9be669b2d",
+   "after": "6cbe02e27f9888ab76146edb5e5013b06004897a2c21120ad346a02dd1a4c225"
+  },
+  "Components/HandleLinkLong.SLDPRT": {
+   "before": "f837a7d703fb320c3fabf2ead02cba3d10f2b334b72a6e2f38dcb2d10f449b15",
+   "after": "0de4e1c7d82db896d3a27ae8f9e5cbb1ce52d10f4db36f1ededd5aec02ca5b95"
+  },
+  "Components/HandleLinkShort.SLDPRT": {
+   "before": "9e277bf573d9dfcbf3c213926641333b8d2278f56d11f7fb8bccf9127d78fa02",
+   "after": "99fc6ea85922eed61d01d6f98f4d1aa877b39d668f7087e50790a0537bc2664c"
+  },
+  "Components/HandleMiddle.SLDPRT": {
+   "before": "6919df62a596524bc70758d32fba5e844f2a91b5d62eda004ae20ac223004f21",
+   "after": "c7955ed60e4398325dec948247e108f6d7073c283bb383bb1e18746bf7f42eb3"
+  },
+  "Components/HandlePinLong.SLDPRT": {
+   "before": "ec4ef25462f9f658125fbe82ac31c2d47919b98e102fd95725a5547998ea4a2f",
+   "after": "9a6dfad067b2b9a378a70ccdba82abf71b68fa83c67d77896397d8649fd689f9"
+  },
+  "Components/HandleRight.SLDPRT": {
+   "before": "a08be3c6484c48e38e967bcb601ce03555d775fc8853b68b852096dc71911762",
+   "after": "b5f4e0c140e873cb2a96e6b4b2362ae49e2977703b99f89de0203d1bac88bec9"
+  },
+  "Components/HandleStock.SLDPRT": {
+   "before": "f5bafe70f2890924a8f6a898987ec185e0984c24701bcdf4d53a1a7212583b04",
+   "after": "cc67383ea9752188dff6d5ede2d5c2f9f2eeb0ff8bada886220c900f9841face"
+  },
+  "Components/HandleWoodLeft.SLDPRT": {
+   "before": "ca31a919cc489b6aa522a96830d82e0add01eeb7902b6b1a4eaed835801b6d41",
+   "after": "a53cedf377402a77a38db26953df8a46a967381efcb117e18472aa04554dfd3a"
+  },
+  "Components/HandleWoodMiddle.SLDPRT": {
+   "before": "53f50308670abc7c1afd536688560d92442399b4c74a405a0f4cc4d6147c38eb",
+   "after": "37893404bcb043985fc72adb929b0665eb0bec620c7a7ac56bfdafed4f3be3b6"
+  },
+  "Components/HandleWoodRight.SLDPRT": {
+   "before": "ac6dcf8d710a7964701627dc9568ee09c618e51407cb02d49382e9e495c4cfe7",
+   "after": "bf1a9727a9e28a67cf5104cc245981f06164eea2ba21106742360f8220258e71"
+  },
+  "Assemblies/A. Handles.SLDASM": {
+   "before": "359db3c441dbb8df0d90c010c8a888450dcde65ca704fd5954c6ef84136e1bc9",
+   "after": "2f9f9930febbd11096934b5826f32f373d7e333a8e3c79969de422680babcaf3"
+  },
+  "Assemblies/PX2.SLDASM": {
+   "before": "cfdfa246a895334263080d44ab6773174a584b40f950eae4724caa90e4bfa9d0",
+   "after": "a8737ac2d464b1bbdaef95400bfb27de9835e3754058c0c26163f2d3f5530d34"
+  }
+ },
+ "new_files": {
+  "Fasteners/M2.5/M2.5x3 SetScrew.SLDPRT": {
+   "before": null,
+   "after": "0660ef9a3a871bd2cba8cc8d72c26bb1ffda960f1147087f93dc98158d3ec172"
+  },
+  "Fasteners/M2.5/M2.5x4 SetScrew.SLDPRT": {
+   "before": null,
+   "after": "de04bd93ec188e408a6ed6a146a3e8f31514af938e2c7ac13c24532562cb35b9"
+  },
+  "Fasteners/M3/M3x4 SetScrew.SLDPRT": {
+   "before": null,
+   "after": "21b4dad2b692e295564809ddbe268ca9f343a8c10ef55aaa4cf849826f3c893c"
+  },
+  "Fasteners/M6/M6x20.SLDPRT": {
+   "before": null,
+   "after": "36724a4e60281a12e6bc7dd4580c951f0ff40ce931cf2170d94b27b505200329"
+  }
+ },
+ "volumes_mm3": {
+  "HandleKey": {
+   "before": null,
+   "after": 3058.0,
+   "mass_g": 8.59
+  },
+  "HandleBowPiece": {
+   "before": null,
+   "after": 16159.3,
+   "mass_g": 45.4
+  },
+  "HandleLinkLong": {
+   "before": null,
+   "after": 3349.9,
+   "mass_g": 9.41
+  },
+  "HandleLinkShort": {
+   "before": null,
+   "after": 2429.7,
+   "mass_g": 6.83
+  },
+  "HandlePinLong": {
+   "before": null,
+   "after": 1333.6,
+   "mass_g": 10.3
+  },
+  "HandleLever": {
+   "before": null,
+   "after": 919.7,
+   "mass_g": 2.58
+  },
+  "HandleMiddle": {
+   "before": 18234,
+   "after": 18824.2,
+   "mass_g": 52.9
+  },
+  "HandleStock": {
+   "before": 15999,
+   "after": 16146.8,
+   "mass_g": null
+  },
+  "HandleLeft": {
+   "before": 15521.1,
+   "after": 15668.9,
+   "mass_g": null
+  },
+  "HandleRight": {
+   "before": 14623.5,
+   "after": 14767.6,
+   "mass_g": null
+  },
+  "HandleCheekRight": {
+   "before": 1837.6,
+   "after": 1832.9,
+   "mass_g": null
+  },
+  "HandleCheekLeft": {
+   "before": 1807.2,
+   "after": 1802.6,
+   "mass_g": null
+  },
+  "HandleBoneRight": {
+   "before": 35525.7,
+   "after": 40618.8,
+   "mass_g": 114.1
+  },
+  "HandleBoneLeft": {
+   "before": 28667.7,
+   "after": 33846.7,
+   "mass_g": 95.1
+  },
+  "HandleWoodMiddle": {
+   "before": 32464.0,
+   "after": 37397.5,
+   "mass_g": 23.6
+  },
+  "HandleWoodRight": {
+   "before": 10400.8,
+   "after": 6335.0,
+   "mass_g": 3.99
+  },
+  "HandleWoodLeft": {
+   "before": 9599.1,
+   "after": 5532.2,
+   "mass_g": 3.49
+  }
+ },
+ "rebuild_errors": 0,
+ "files_compared": 211
+}
