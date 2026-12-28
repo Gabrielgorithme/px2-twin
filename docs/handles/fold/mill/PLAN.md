@@ -9,7 +9,7 @@
 - The key can now go 1 mm deeper than its normal place when it locks. Before, it was stopped after 0.1 mm, so a little wear or dirt could have left the handle loose. That took small changes in five parts.
 - Folded and unfolded in the computer with all the final parts, 47 positions: nothing hits anything.
 - The two grip halves are fine when pushed sideways (at most 42 % of what the metal can take). Pushed hard across the grip, the highest spot is the edge of the face that stops the handle. That edge was sharp, now it gets a small 0.5 round: 69 % of what the metal can take on the right half, 77 % on the left. The two should be closer to each other, so a second check of both is still being calculated. Don't cut the two halves before that is done.
-- **The hard knock is calculated on the final shapes:** hook 66 %, grip halves 68 %, key 69 %, short link 72 %, long link 82 % of what the metal can take. The target is 85 %. Each was checked twice, on two grids, and both agree.
+- **The hard knock is calculated on the final shapes:** hook 66 %, grip halves 68 %, key 69 %, short link 71 %, long link 80 % of what the metal can take. The target is 85 %. Each was checked twice, on two grids, and both agree.
 
 Orange in the pictures = changed.
 
@@ -45,8 +45,8 @@ Orange in the pictures = changed.
 
 ## 6. The links and the thumb lever
 ![links](plan/pic_links.png)
-- **Better:** the little screw holes moved to where the metal has the least to do. As drawn, the long link was over its limit in a hard knock; now it is under. It is still the part with the least to spare. The thread stops 1 mm before the pin, because its grooves would add stress right there, so the screws have a thin tip. Every one of the small screws can be reached with the handle down; one of them couldn't at any angle.
-- **Easier:** both holes of a link point the same way, so one tilted set-up instead of two. 40 degrees on the long links, 30 on the short one.
+- **Better:** the little screw holes moved to where the metal has the least to do, and in the long links they are smaller now: M2.5 instead of M3. As drawn, the long link was over its limit in a hard knock; now it is under. It is still the part with the least to spare. Every one of the small screws can be reached with the handle down; one of them couldn't at any angle.
+- **Easier:** both holes of a link point the same way, so one tilted set-up instead of two. 36 degrees on the long links, 30 on the short one. The thread goes straight through into the pin's hole, so there is no depth to watch. Ream the pin's hole after tapping.
 - **Still hard:** those holes start on a slope. Mill a small flat spot first.
 - The lever only gets a slightly rounder corner.
 
@@ -54,7 +54,7 @@ Orange in the pictures = changed.
 **Must have**
 - 8 mm and 4 mm reamers (the 2 to 10 mm set already on the list has both).
 - One long 4 mm cutter with a 1 mm corner round, 75 mm long, plain shank: about 8 EUR.
-- Two pins 8 x 30 with an M5 thread in the end, and nine tiny M3 screws, six of them with a thin tip ("dog point").
+- Two pins 8 x 30 with an M5 thread in the end, and nine tiny screws with a flat end, in black steel, not stainless: M2.5 (four of 3 mm, two of 5 mm) and M3 (two of 3 mm, one of 4 mm). The M2.5 tap and its drill are already on your tool list.
 
 **Nice to have:** a cheap dial gauge, to see how true a cutter runs.
 

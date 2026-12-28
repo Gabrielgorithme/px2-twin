@@ -9,7 +9,9 @@ For HANDLE-EASY-CAD. One set of numbers: where the earlier designs differ, this 
 
 > **Before drawing the grip halves, HANDLE-EASY-CAD reads two solves** (handoff HANDLE-MILL-PLAN, Next steps): the second mesh of each half's stop edge with its R0.5. Go on if all are at 391 MPa or less (u 0.85) and each half's two meshes agree within 5 %. If not, stop and bring it back. Every other part can be drawn now.
 
-## 1. Grip halves (both, unless said). Solid: `scratch/mill_plan/up_bone_<side>.brep` from `plan/bones.py`; exact mesh `plan/halves.py`
+## 1. Grip halves (both, unless said). Compare the drawn halves with `C:/PX2work/scratch/handle_final/final_bone_<side>.ply`
+These two are the final shape: closed meshes cut from the CAD's own triangles by `plan/halves.py`, in the half's own axes, with every line of the table below. Only two things are missing in them: the R1 round on the slots' new front ends, and threads. **Don't compare with `up_bone_<side>.brep` or `edge_<side>_*.brep`:** those are the solver's halves. Their lock area is the same within 0.3, but their toe end is 2 to 4 longer and their hollows sit elsewhere.
+
 | Feature | Drawn | Final | Why |
 |---|---|---|---|
 | Side plates' room, opened to the inside face: `Cut_PlateCorner`, `Rear_X` | 19 | **4.8**, rear corner R2.1, from the inside face to **|y| 11**; between 4.8 and 19 its lower line is `PlateEdge` | drawn, 82 and 50 mm3 lie under metal from both sides: can't be cut |
@@ -22,7 +24,7 @@ For HANDLE-EASY-CAD. One set of numbers: where the earlier designs differ, this 
 | `Cut_BackDeep`, `Cut_FrontDeep`, `Fillet_DeepCorners` | 3 mm deeper middles | **gone**: both fields flat at |y| 9.2 | one level, 5 mm under the wood instead of 2 |
 | Hollows, `Hollow_T`, `Sketch_Hollows` | 5.8, three | **5.0, the upper one gone** | no thin walls to the field and the screw seat |
 | Heel, `Heel_R` | 11 right, 10 left | **10 both** | they meet there |
-| Face that stops the handle under the bow body (z -21): its outer edge, |y| 6.9, from x -318 forward and round the front end to -291.3 | sharp | **R0.5** (`fe.broken()`; not in the brep above) | a sharp edge pressed on a flat: its stress has no end, it grows with every finer mesh. Right half, 200 N across the grip: 350 MPa and still rising sharp, 317 (u 0.69) with the round; left half 352 (u 0.77) with it (simulated, one density each, not yet shown to be settled). Cut with the pocket, same clamping, 3 mm ball |
+| Face that stops the handle under the bow body (z -21): its outer edge, |y| 6.9, from x -318 forward and round the front end to -291.3 | sharp | **R0.5** (`halves.stop_edge()`) | a sharp edge pressed on a flat: its stress has no end, it grows with every finer mesh. Right half, 200 N across the grip: 350 MPa and still rising sharp, 317 (u 0.69) with the round; left half 352 (u 0.77) with it (simulated, one density each, not yet shown to be settled). Cut with the pocket, same clamping, 3 mm ball |
 | Pin bores A, B | 8 | **8.02 to 8.03** | the pins turn here |
 | Right: tap holes, `Tap_L` | 7.0 | **7.8**, flat floor, **bottoming tap** | the M5x20 bottomed before it clamped. Now 5.6 in the thread, 2.2 to spare |
 | Left: head seats | |y| 9.2 | **10.2** | same |
@@ -59,24 +61,30 @@ Ridges, groove and the riser's clamping stay as they are: RISER-FLAT found them 
 ## 6. Links and lever
 | Part | Feature | Drawn | Final |
 |---|---|---|---|
-| Long links | set-screw holes | at the crown and square to the arm | **both parallel, 40 degrees off the arm** (HANDLE-MILL-REST had 30), bow end beside the crown, handle end slanting into the arm. At the bow end a start spot 3.2 wide, down to 2.8 from the pin's bore, with a 45 degree edge |
+| Long links | set-screw holes | at the crown and square to the arm | **M2.5 instead of M3, both parallel, 36 degrees off the arm** (HANDLE-MILL-REST had 30), bow end beside the crown, handle end slanting into the arm. At the bow end a start spot 2.7 wide, down to 2.8 from the pin's bore, with a 45 degree edge |
 | Long links | `Root_R` of the notches | 2.0 | **2.2** |
 | Short link | set-screw holes | at both crowns | **both parallel, 30 degrees off the link's line**, leaving away from the seat |
 | Short link | flat that stops the fold | to size | **0.2 of stock**, fitted at assembly until the key has 1 mm of travel left |
-| Both | set-screw holes at the pin's bore | M3 to the bore | **no thread in the last 1.0 mm before the bore** (2.5 drill hole stays plain there), and a set screw with a 2 mm dog point that reaches through. Tapping: a pin in the bore, tap until it touches; its lead leaves about that length unfinished. A plain 3.2 start can't be made: the bore's wall is only reached through the thread. *Solved so: short link 332 MPa, u 0.72; long link 379 MPa, u 0.82 (simulated, two meshes each)* |
+| Both | set-screw holes at the pin's bore | M3 to the bore | **thread right through into the bore, no depth to hold.** Long links: drill 2.05, tap M2.5. Short link: drill 2.5, tap M3. Tap with the bore still at 7.85 to 7.9, let the tap run 2 to 3 mm into it, **ream the bore 8H7 last**: that takes the burr off the last turn. Thinnest metal beside the thread at the bore: 1.23 in the long links (M3: 0.98), 2.48 in the short one. The screw's end passes through the last turn like through any other; that turn carries almost nothing, and if reaming breaks it, nothing changes. *Solved with the thread's notch down to the bore: long link 368 and 362 MPa, u 0.80; short link 325 and 328 MPa, u 0.71 (simulated, two meshes each). An M3 like that in the long link: 433 to 461 MPa at 22 to 40 degrees, over the target* |
 | Both | bores | 8 | **8H7** |
 | Lever | `Neck_R` | 2.0 | **2.2** |
 
 ## 7. Bought
-Pins B and B0: **8 x 30 with M5 thread at one end** instead of 8 x 28 (8 x 32 if their chamfer is longer than 1.6). **Notches for the 2 mm points: 2.6 long, 0.5 deep, same middle (11.9 from the bow's middle on the long pins)**, was 3.6 for a flat 3 mm end: the pin can still shift only 0.3, and the notch ends 0.2 before the pin's chamfer. Set screws, M3 with **dog point** (DIN 915, point 2.0 across, 1.5 long; stock) against the pins: two M3x5 and four M3x4; flat ones on top in the slanting holes: three M3x3. The hex key gets at every one of them with the handle down (`keyreach.json`).
+Pins B and B0: **8 x 30 with M5 thread at one end** instead of 8 x 28 (8 x 32 if their chamfer is longer than 1.6). **Notches, 0.5 deep (0.4 to 0.6 is fine): long pins 3.1 long** (was 3.6), same middle, 11.9 from the bow's middle; short pin ends 3.6 as today. The pin can shift 0.3, as today.
 
-| Hole | Against the pin, dog point | On top, flat |
-|---|---|---|
-| Long links, handle end (about 10.3 from the pin's notch out), each | M3x5 | M3x3 |
-| Long links, bow end (4.0 deep), each | M3x4 | - |
-| Short link, bow end (7.6 deep) | M3x4 | M3x3 |
-| Short link, handle end (3.5 deep) | M3x4, ends flush | - |
- The rest as listed today.
+**Set screws: all flat ends, DIN 913, black steel 45H, not stainless.** No dog points: at these lengths a stock point is too short to pass a plain stretch of hole. The whole thread goes into the notch, so the screw always reaches its floor. At the worst tolerance (`screws.py`, `screws.json`, simulated, geometry):
+
+| Hole | From the bore out, on the axis / shortest side | Plain, no thread | Screw at the pin | Flat end across, min / max | In the notch, min / max | On top | Ends below the outside |
+|---|---|---|---|---|---|---|---|
+| Long links, bow end, each | 3.5 / 3.35 | 0 | **M2.5x3** | 1.25 / 1.5 | 0.4 / 0.6 | - | 0.7 to 1.3 |
+| Long links, handle end, each | 10.9 / 9.1 | 0 | **M2.5x5** | 1.25 / 1.5 | 0.4 / 0.6 | M2.5x3 | 2.9 to 4.0 |
+| Short link, bow end | 9.8 / 7.1 | 0 | **M3x4** | 1.75 / 2.0 | 0.4 / 0.6 | M3x3 | 2.7 to 3.8 |
+| Short link, handle end | 3.0 / 2.85 | 0 | **M3x3** | 1.75 / 2.0 | 0.4 / 0.6 | - | 0.2 to 0.8 |
+
+- **To buy: M2.5: four x3, two x5. M3: two x3, one x4** (K25, K26, K28, K29 of the shopping list; price to look up, nothing ordered). Nothing stands out. The key (1.3 for M2.5, 1.5 for M3) gets at every one with the handle down (`keyreach.json`).
+- **Tools:** tap M2.5 and drill 2.05 are already on his list (T04, T03 of `docs/procurement/TOOLS_LIST.md`).
+- **Does the smaller screw hold the pin?** In the hard knock greased friction can push a long pin with 234 N per link; the screw alone holds at least 362 N, u 0.65. Short pins 440 against 700 N, u 0.63 (hand calc., worst notch and pin, steel at 1000 MPa assumed). The pin's tight hole and the glue come on top.
+The rest as listed today.
 
 ## Hard features that stay
 | Where | What | Why it stays |

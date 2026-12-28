@@ -2,12 +2,13 @@
 HANDLE-MILL-REST's solve (cross.py: its loads, holds, both holes 30 degrees off the link's line) with another hole:
   smooth     3.0 all through (REST's), here only to compare
   thread     M3 right down to the bore: 2.5 with V grooves, 60 degrees, 0.5 apart, 0.27 deep, root R0.05
-  through    the same, final: M3 right down to the bore (tapped through, reamed after), so a stock screw's short point gets into the pin's notch. The other hole 3.0 all the way ("thread" left a 0.2 thin lip there)
+  through    the same, the short link's FINAL one: M3 right down to the bore (tapped through, reamed after), so a stock flat screw goes to the floor of the pin's notch. The other hole 3.0 all the way ("thread" left a 0.2 thin lip there)
+  tiny       "through" with an M2.5 (drill 2.05, pitch 0.45, start spot 2.7): the long links' FINAL one, tinyma36
   plainNN    the first N.N mm at the bore plain 3.2, thread beyond (can't be cut: the bore's side is only reached through the thread; never solved)
   dogNN      the first N.N mm at the bore only 2.5 (no thread there: a set screw with a 2 mm dog point reaches through), thread beyond. Until 12-28 the final one; a stock M3x4 or M3x5 dog is only 0.75 to 1.0 long (ISO 4028), so it could end before the notch
 The V grooves are rings, four of them nearest the bore in the hole where the peak is (PEAK: long link at the bow end, short link at the handle end); farther out, and in the other hole, smooth 3.0.
   ...m       the thread's outer end as he will cut it: a spot 3.2 wide milled first, down to 2.8 from the bore, with a 45 degree edge. Without it the model ended in a 0.1 thin crest beside a 3.0 hole
-  ...aNN     both holes NN degrees off the link's line instead of 30. The long link's final angle: 40 (dog10, 36: 398 MPa, 40: 376, 44: 382; the peak moves from the hole's outer end to the pin's bore)
+  ...aNN     both holes NN degrees off the link's line instead of 30. With M3 and dog10 the best angle was 40 (36: 398 MPa, 40: 376, 44: 382; the peak moves from the hole's outer end to the pin's bore)
   ...bR      the edge of hole and bore rounded by R (hundredths of a mm)
 Run: python links.py long:dog10 short:dog10 [--mesh] [--fine]"""
 import json
@@ -24,6 +25,14 @@ import cross as C  # noqa: E402
 S, occ, fe, F = C.S, C.S.occ, C.fe, C.F
 OUT = HERE.parents[4] / "scratch/mill_plan"
 PITCH, DEEP, ROOT = 0.5, 0.27, 0.05
+CORE, MAJOR, START = 1.25, 1.5, 1.6                                # radii: tap drill, thread, start spot
+
+
+def thread(kind):
+    global PITCH, DEEP, CORE, MAJOR, START
+    PITCH, DEEP, CORE, MAJOR, START = (0.45, 0.243, 1.025, 1.25, 1.35) if kind == "tiny" else (0.5, 0.27, 1.25, 1.5, 1.6)
+
+
 HOW = "side30"
 FAR, PEAK = 24.0, {"long": 0, "short": 1}
 holes = lambda link: [(np.asarray(c), C.d2(a)) for c, a in C.holes(link, HOW)]      # pin, direction of its screw hole
@@ -42,8 +51,9 @@ def parse(how):
     return kind.rstrip("0123456789"), n, float(b or 0) / 100
 
 
-def groove(s, r0=1.25):
+def groove(s):
     """half section of one V groove at distance s along the hole: (radius, along)"""
+    r0 = CORE
     t30, top = np.tan(np.radians(30)), r0 + DEEP
     c = top - ROOT                                                   # middle of the root's round
     a = np.radians(np.linspace(60, -60, 9))
@@ -69,12 +79,13 @@ def bodies(link, how):
     p, q, y, h = C.layout(link)
     (base, _, mouth) = split(how)
     kind, n, brk = parse(base)
+    thread(kind)
     f = OUT / f"link_{link}_{how}.step"
     if f.exists():
         return str(f)
     S.begin("link")
     a = C.long_link() if link == "long" else S.short_link(True)
-    first = {"plain": 1.6, "dog": 1.25, "thread": 1.25, "through": 1.25, "smooth": 1.5}[kind]      # "thread": leaves a 0.2 thin lip in the other hole, its 1438 MPa there means nothing
+    first = {"plain": 1.6, "dog": 1.25, "thread": 1.25, "through": 1.25, "tiny": 1.025, "smooth": 1.5}[kind]      # "thread": leaves a 0.2 thin lip in the other hole, its 1438 MPa there means nothing
     n = n or 1e-3
     for c, w in holes(link):
         a = S.cut(a, bar(c, w, y, first, 0, 4 + n + 1e-3))
@@ -93,15 +104,15 @@ def bodies(link, how):
         a = [e for e in occ.fillet([a[0][1]], sorted(set(pick)), [brk], removeVolume=True) if e[0] == 3]
     for i, (c, w) in enumerate(holes(link)):
         if kind == "smooth" or i != PEAK[link]:
-            a = S.cut(a, bar(c, w, y, 1.5, 0 if kind == "through" else 4 + n, FAR))
+            a = S.cut(a, bar(c, w, y, MAJOR, 0 if kind in ("through", "tiny") else 4 + n, FAR))
             continue
-        rows = [4 + n + 0.3 + PITCH * k for k in range(5 if kind == "through" else 4)]
+        rows = [4 + n + 0.3 + PITCH * k for k in range(5 if kind in ("through", "tiny") else 4)]
         if mouth:
             rows = [r for r in rows if r < SPOT - 0.2]
-            cone = (3, occ.addCone(c[0] + w[0] * (SPOT - 0.35), y, c[1] + w[1] * (SPOT - 0.35), 0.35 * w[0], 0, 0.35 * w[1], 1.25, 1.6))
-            a = S.cut(a, bar(c, w, y, 1.25, 4 + n - 0.1, SPOT), [cone], bar(c, w, y, 1.6, SPOT, FAR))
+            cone = (3, occ.addCone(c[0] + w[0] * (SPOT - 0.35), y, c[1] + w[1] * (SPOT - 0.35), 0.35 * w[0], 0, 0.35 * w[1], CORE, START))
+            a = S.cut(a, bar(c, w, y, CORE, 4 + n - 0.1, SPOT), [cone], bar(c, w, y, START, SPOT, FAR))
         else:
-            a = S.cut(a, bar(c, w, y, 1.25, 4 + n - 0.1, rows[-1] + 0.4), bar(c, w, y, 1.5, rows[-1] + 0.35, FAR))
+            a = S.cut(a, bar(c, w, y, CORE, 4 + n - 0.1, rows[-1] + 0.4), bar(c, w, y, MAJOR, rows[-1] + 0.35, FAR))
         for s in rows:
             a = S.cut(a, ring(c, w, y, s))
     occ.synchronize()
