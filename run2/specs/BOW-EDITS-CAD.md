@@ -46,3 +46,7 @@ More from BODY-PINS' second audit (12-28):
 From TRIGGER-TOUCH (12-28): draw the edge that keeps the cocking lever off the trigger at the rear stop, sizes in its handoff; read the gap back at the stop and over the last 5 mm.
 
 From MAGNET-DISC (Gabriel 12-28: no machined steel at the lever magnet): draw its magnet and pockets in the middle plates, delete `MagnetStrip` from A. Slider and move its file to `_archive`, correct `Sketch_LugPockets` itself.
+
+## From AXLE-PLAY's audit (passed, 12-28)
+- **Axle and its bore:** aim for a radial clearance of 0.025 mm (never 0.04), axle cut towards 26.3 to 26.4, not 26.2. With 0.04 loose and a bed half as stiff the clamp just touches in a dry fire (0.41 of 0.40 mm, 1631 MPa); a shot keeps a wide margin. Say it in the bench sheet and the dimension's note.
+- **Strength row** "Axle pin / bending between the limbs" in `px2_twin/effort/rows.json`: 1696.2 MPa was with the limb held without play. When the new clamp and axle are drawn, set it from `docs/axle_play/results.json` (today's bow 1902 MPa, u 0.60; opened pocket with the 26.3 axle 1652, u 0.52).
