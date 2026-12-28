@@ -3,7 +3,9 @@ No ssh, no solver: the last step before CalculiX is replaced."""
 
 from __future__ import annotations
 
+import importlib.util
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -139,3 +141,28 @@ def test_the_result_record_names_the_pc_and_keeps_its_key(host_file, tmp_path, m
     r2 = fe.solve(c, quiet=True)
     assert r2["cached"] and r2["key"] == r["key"] == key and r2["peak_vm"] == r["peak_vm"]
     assert ("(PC NEWPC)" in r2.summary) == (pc is not None)
+
+
+def load_runner(monkeypatch, log: Path):
+    monkeypatch.setenv("PX2_WINDER_RUNNER_LOG", str(log))
+    monkeypatch.setenv("PX2_WINDER_DIRECT", os.environ.get("PX2_WINDER_DIRECT", ""))    # the runner sets it: put back after
+    monkeypatch.setattr(ccx, "_ssh", ccx._ssh)                                          # the runner replaces it: same
+    spec = importlib.util.spec_from_file_location("winder_runner_sh", case.REPO / "run2" / "coord" / "winder_runner.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_the_runner_takes_its_memory_from_the_file(host_file, tmp_path, monkeypatch):
+    assert load_runner(monkeypatch, tmp_path / "r.log").RAM_BUDGET_GB == 12.5      # no file: Winder
+    good(host_file)
+    case._solve_host_file.cache_clear()
+    r = load_runner(monkeypatch, tmp_path / "r.log")
+    assert r.RAM_BUDGET_GB == 28.5 and r.SOLVE_HOST["host"] == "newpc"
+
+
+def test_the_runner_does_not_start_on_a_broken_file(host_file, tmp_path, monkeypatch):
+    host_file.write_text("{", encoding="utf-8")
+    with pytest.raises(FEError, match="solve_host.json"):
+        load_runner(monkeypatch, tmp_path / "r.log")
+    assert "not started" in (tmp_path / "r.log").read_text(encoding="utf-8")
