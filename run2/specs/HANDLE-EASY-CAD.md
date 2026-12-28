@@ -45,3 +45,6 @@ Long link, set-screw hole at the handle end: the peak (359 MPa, u 0.78; 387, u 0
 
 ## From HANDLE-EASY-MILL's audit (12-27, passed)
 Once the key, the bow piece and HANDLE-MILL-REST's new links are saved in the CAD, run the fold (all 47 positions) and the folded-lock solve again on the CAD exports. The branch's numbers (long link u 0.48) used grip_a's links, without the 30 degree set-screw holes and the R2 hand edge, and the fold ran on the key before its groove end moved 1.2 mm.
+
+## Condition before the two grip halves are drawn (HANDLE-MILL-PLAN, 12-28)
+Every other part can go ahead. Before drawing the halves, read the two solves still owed of the stop face's outer edge with its R0.5 (Winder clients 11348 right, 11724 left; keys and command in HANDLE-MILL-PLAN's handoff, Next steps, and at the top of `docs/handles/fold/mill/plan/CHANGES.md`). Pass: all at 391 MPa or less (u 0.85) and each half's two meshes within 5 % (finest: right 317, left 352). If not: R1.0 on that edge or a longer, flatter front round, solved again on two meshes, then draw. If a request never came back, send it again as the handoff says.
