@@ -23,3 +23,4 @@ cad_stale lists none of the changed parts, the loads table is in the handoff, pi
   Repeated snap-backs belong to that check: the hole must not open up shot after shot. Both hinge holes, the arm's and the middle plate's.
 
 `Tensioner` also changes (TENSIONER-CHAMFER-CAD, Gabriel's chamfers): bring it in with the rest.
+From TENSIONER-CHAMFER's audit (12-28): `docs/cad/CAD-RESYNC-MOUNT/effort_rows.py` and `effort_src.py` judge the Tensioner at the pocket corner (`tensioner_pocket_corner` and its fatigue row), a spot that is gone once the chamfered part is in. Move those rows to the rear corner (359 MPa at 5050 N), or the twin shows the old governing spot.
