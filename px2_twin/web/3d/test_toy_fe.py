@@ -774,8 +774,14 @@ def test_no_fe_program_is_first_built_during_a_shot(twin_server):
     finally:
         hb.close()
     print(json.dumps(got))
+    # the two-load fields are the ones the manifest has live: both risers. The rear holders' two were the other ones until
+    # 12-27; their joint can slip now, so each event is solved at its own loads and nothing is added up (HOLDER-PINHOLE)
+    from tools.fe import twin
+
+    two_load = sorted(e["part"] for e in twin.manifest_entries() if (e.get("scaling") or {}).get("mode") == "superposition")
+    assert two_load == ["RiserLeft#1", "RiserRight#1"]
     for gr, r in got.items():
-        assert r["two_load"] >= 4 and r["ahead"] and r["fired"], (gr, r)
+        assert r["two_load"] == len(two_load) and r["ahead"] and r["fired"], (gr, r)
         assert 2 not in r["modes_cocked"], (gr, r)  # the two-load field was not drawn before the shot
         assert r["cocked"] == ["px2-fe-1", "px2-fe-1m", "px2-fe-2"], (gr, r)  # built before the bolt is loaded
         assert r["built_after_break"] == [], (gr, r)
