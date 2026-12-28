@@ -3,6 +3,8 @@ Parts: BoltHoldBracket (one hole 3.1 with the same countersink at x 8.66, y 0) a
 Then (EAR-AND-NECK, 28 December) the ear: bent up along the bracket's whole side instead of its front 5.65 mm, so there is no slot and no sharp inside corner beside
 the bend. His own features only: the bend's height and length, the tall part's front edge, the base's side line; the notch and two rounded corners go. Bend inside radius 2.5 as before,
 hinge and spring holes, tall part, tongue and stop screw as they are. Made: cut flat, bend, THEN drill and countersink the two screw holes (their heads end 0.7 inside the bend).
+Then (BOLT-HINGE, 28 December) the hinge hole in the ear: tap drill 1.6 -> 2.5, for an M3 screw instead of an M2. docs/cad/BOLT-HINGE/hinge_edit.py comes right after
+this script (the arm's hole and the screw itself).
 A. Handles: M3x8 Countersunk-3 leaves, -2 moves to the new hole. The front one is bought as M3 x 6 (its tip then stays inside the 5.1 mm of the cable mount).
 NOT RUN YET: first on a copy of the CAD folder (docs/cad/SMALL-EDITS-CAD/run_edit.py), then on his files. Volumes are computed on his STEP solids.
 Not on record for the ear: which way the bend is extruded and which feature rounds the base's corners; both are read, printed and refused if unclear.
@@ -21,6 +23,7 @@ EAR_WAS = {"D1@Sketch_EarBend": 2.5, "D2@Sketch_EarBend": 2.5, "D3@Sketch_EarBen
            "D1@Sketch_EarUpper": 10.25, "D2@Sketch_EarUpper": 13.0, "D3@Sketch_EarUpper": 9.0, "D4@Sketch_EarUpper": 17.5,
            "D1@Sketch_Base": 5.0, "D3@Sketch_Base": 12.5, "D4@Sketch_Base": 10.0, "D5@Sketch_Base": 10.0, "D6@Sketch_Base": 2.5, "Front_X@Sketch_Base": 18.15}
 EAR_VOLUME = 1460.34                                                   # docs/fe/fewer_screws/ear.py, shape(-5, 0)
+HINGE_TAP = (1.6, 2.5)                                                 # BOLT-HINGE: M2 -> M3
 GONE = "M3x8 Countersunk-3"
 STAYS = "M3x8 Countersunk-2"
 
@@ -148,15 +151,23 @@ def ear(d):
     for old, new in (("D4@Sketch_EarBend", "LowEar_Z"), ("D1@Sketch_EarUpper", "TallEar_X0"), ("D2@Sketch_EarUpper", "TallEar_X1"), ("D1@Boss-EarBend", "Ear_L")):
         dim_rename(d, old, new)
 
+    # 5. the hinge hole, M3 instead of M2
+    assert abs(mass(d)["volume_mm3"] - EAR_VOLUME) < 0.1, (mass(d)["volume_mm3"], EAR_VOLUME)
+    assert abs(dim(d, "D3@Sketch_EarHoles")["value_mm"] - HINGE_TAP[0]) < 1e-5, dim(d, "D3@Sketch_EarHoles")
+    set_dim(d, "D3@Sketch_EarHoles", value_mm=HINGE_TAP[1])
+    dim_rename(d, "D3@Sketch_EarHoles", "HingeTap_D")
+    assert not rebuild(d), whats_wrong(d)
+
     # read back
     assert not whats_wrong(d), whats_wrong(d)
-    for n in ("Sketch_Base", "Sketch_EarBend", "Sketch_EarUpper"):
+    for n in ("Sketch_Base", "Sketch_EarBend", "Sketch_EarUpper", "Sketch_EarHoles"):
         assert cast(feature(d, n).GetSpecificFeature2(), "ISketch").GetConstrainedStatus() == 3, n
     v = mass(d)["volume_mm3"]
-    assert abs(v - EAR_VOLUME) < 0.1 and len(body_list(d)) == 1, (v, EAR_VOLUME)
+    want = EAR_VOLUME - math.pi / 4 * (HINGE_TAP[1] ** 2 - HINGE_TAP[0] ** 2) * 2.5        # 1453.09
+    assert abs(v - want) < 0.1 and len(body_list(d)) == 1, (v, want)
     inside = [i for _, i in find_faces(d, type="cylinder", radius_mm=2.5) if i["concave"] and abs(abs(i["axis"][0]) - 1) < 1e-6]
     assert inside, "the bend's inside radius 2.5 is gone"
-    for r, area in ((0.8, math.pi * 1.6 * 2.5), (0.6, math.pi * 1.2 * 2.5), (1.25, math.pi * 2.5 * 2.5)):
+    for r, area in ((0.8, 0.0), (0.6, math.pi * 1.2 * 2.5), (1.25, 2 * math.pi * 2.5 * 2.5)):      # 1.25: hinge and stop screw
         assert abs(sum(i["area_mm2"] for _, i in find_faces(d, type="cylinder", radius_mm=r) if i["concave"]) - area) < 0.05, ("hinge, spring or stop hole", r)
     return {"volume_mm3": [v0, v]}
 
