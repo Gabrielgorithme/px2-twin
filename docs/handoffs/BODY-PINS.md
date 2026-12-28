@@ -1,37 +1,47 @@
-# BODY-PINS: half done; the stop block needs no CAD change, keepers chosen for the pins but not yet checked
+# BODY-PINS: every body pin has a keeper, the stop block can be changed, the bench sheet has the whole order
 
-## Result (session 1, 2026-12-27)
-Status: continue. Stopped after about 20 min because the coordinator needed the slot, not because of a blocker. No CAD file opened, no solve started, nothing left running. `bench_sheet.md` is untouched.
-- **Sear stop block: it can already be changed; no slot in the plates.** With the steel flat left in place, the printed block slides 7.3 mm back along the flat and lifts out (simulated, rigid). Out first: strings, Tensioner, bolt hold, pin D with the sear spring and its two spacers. The sear can stay in. The work ahead's claim that every bonded pin must be broken is wrong.
-- **Push-on rings do not work on the hardened dowels** the work ahead proposed them for: they bite, and need a shaft softer than the ring (EFC, McMaster).
-- **Carriage pins, chosen, not checked:** stock ejector pin with a head (DIN 1530 A) cut to length, one ground groove and an E-clip on the other end; both loose 4 mm spacers go.
-- **Lever pivot, chosen, not checked:** holes in the two arms closed on the outside, pin 31.4 long, like LEVER-RING's crank pin.
-- **Crank pin:** LEVER-RING closes its holes (branch `run2/LEVER-RING`, not on main when read).
+## Result (session 2, 2026-12-28)
+Status: ready. No CAD file opened. Five edit scripts in `docs/cad/BODY-PINS/` for BOW-EDITS-CAD, **never run** (syntax only).
+@@FE@@
+- **Carriage pins:** stock ejector pin (DIN 1530 A) cut to length, head on the left, one ground groove and an E-clip on the right; the two loose 4 mm spacers go. Rear pin u 0.36 at 600 N, 0.55 at worst.
+- **Lever pivot:** plain 3 x 31.4 pin, shut in by the two arms' holes (1.0 floor). Crank pin: LEVER-RING's closed holes.
+- **Trigger's stop bolt:** the lever's hub reached only 0.15 mm over it. Hub R5.0 to R5.7 gives 0.85. Price: the bushes turn only with the lever off (SMALL-PARTS had kept room for a blade).
+- **Nut, sear, trigger pin, nut stop:** nothing but glue holds them; three punch dents close the hole's edge over each end. Strength is a rough guess (96 N): the sheet asks for a 5 kg test on scrap first.
+- **Pins C and D:** the new Tensioner's wings stop them after 1.5 and 2.0 mm; no glue any more.
+- **Stop block:** comes out without a slot in the plates and without breaking a glued pin.
+- **Safety bolt:** 0.8 x 0.8 screwdriver slot in each end.
+- A Fable 5.2 agent reviewed it; its findings are fixed (`_log/BODY-PINS.md`).
+Auditor first: `pivot_results.json`, `pivot_arms_edit.py`, bench sheet §8 steps 8 and 12.
 
 ## Numbers
+All in `docs/cad/BODY-PINS/`; geometry: CAD of 27 December (`px2_2026-12-27`, branch CAD-RESYNC-MOUNT) with the new handle's solids.
+
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
-| Block's way out, x / z shifts | 0/0, -7.1/1.8, -7.3/2.6, then up to -26.7/22 | comes out | 0.03 mm touch allowed on the flat | simulated, rigid, 27 Dec mesh set | `docs/cad/BODY-PINS/block_out.json` (sear out), `block_out_sear_in.json` (sear in) |
-| Rear pin bending, 600 N string, worst case | 397 MPa | 1300 (core of the ejector pin, Scholz) | 0.31 | simulated (TRIG-22) / supplier | `docs/handoffs/TRIG-22.md` |
-| Same, rear stop with 120 N at the grip | 428 MPa as-built lever, 603 frozen lever | 1300 | 0.33 / 0.46 | same | same |
-| Front pin, up-down bending | 126 MPa at most | 1300 | 0.10 | same; bending along x never modelled | same |
-| Ejector pin 3 / 5, 100 long: head | 6 x 3 / 10 x 3, R0.3 under the head, g6 | - | - | catalogue (Hale) | halestooling.com |
-| E-clip for shaft 3 / 5: groove, clip outside | 2.3 x 0.64 / 4.0 x 0.74; 6.3 / 9.3 | edge margin 1.0 / 1.2 | - | supplier table (Westfield); **no load rating found** | westfieldfasteners.co.uk |
-| Lever pivot at the plate face, snap back 2708 N, today / closed | 1047 / 843 MPa | 1300 | 0.81 / 0.65 | hand, load at mid length | formula in `scratch/ahead/LEVER-RING/hinge_close.py` |
-| Left arm sliding 6 mm off sideways, lever home, handle folded | 1.91 mm least room | > 0 | - | simulated; the one case that finished | `arm_off.py` (no result file yet) |
+| Rear carriage pin, 600 N string | 397 MPa | 1105 (0.85 x core strength 1300) | 0.36 | stress simulated (TRIG-22), yield assumed | `hand.json` |
+| Same, rear stop and 120 N at the grip, drawn / frozen lever | 428 / 603 MPa | 1105 | 0.39 / 0.55 | same | same |
+| E-clip, all 193 N of eye friction sideways, front / rear | 645 / 370 MPa | 1100 | 0.59 / 0.34 | hand, assumed; no maker's rating found | same |
+| Room round the new heads and clips, whole travel | 1.4 (front), 2.0 (rear) mm | > 0.5 | - | simulated | `cover.json` |
+| Travel for which something covers the plain carriage pins' or the pivot's ends today | 0 % | 100 % | - | simulated | same |
+| Tensioner wing to pin C / D / sear pin | 1.5 / 2.0 / 5.5 mm | - | - | simulated | same |
+| Hub over the stop bolt's end, least over the travel, R5.0 / R5.7 | 0.15 / 0.85 mm | > the 0.3 broken edge | - | simulated / + 0.7 | `stop_cover.json` |
+| Hub R5.7 to the folded handle | 1.04 mm (was 1.74) | > 0.5 | - | simulated | session log |
+| Arm sliding off, lever 20 to 45 deg open | touches nothing in 19 mm | > 0 | - | simulated, rigid | `arm_off.json` |
+| Stop block's way out | 7.3 back, then up and back | comes out | - | simulated, rigid | `block_out_sear_in.json` |
+@@ROWS@@
 
 ## Decisions
-- 2026-12-27 Decided: no slot for the stop block; alternative the proposed 4.05 x 2.05 slot through two plates; why: the block comes out without it and the plates are at u 0.84 to 0.85.
-- 2026-12-27 Decided (to check): headed ejector pins; alternatives: dowels with two ground grooves (twice the grinding), collars (stick out to about 20 mm, set screw on hard steel), shoulder screws (only soft stainless found in 5 mm), M5 x 55 12.9 (shank up to 0.18 thin), pads shut in behind the outer plate (carriage could never come out). HW-BUY says hobby tools can't groove a hardened dowel; one groove in the 45 HRC core with the cut-off wheel is my judgment, not tried.
-- 2026-12-27 Decided (to check): closed pivot holes instead of the hub scallop; why: two hand bar screws free an arm, which uncovers the stop bolt and bushes, and LEVER-RING found the scallop would uncover the bolt with the bow drawn. No punch hole: the pin stays in the body.
-- 2026-12-27 Decided (to check): safety bolt gets a screwdriver slot about 0.8 deep in the outer ends of S0 and S3, rod sunk 1.0 instead of 0.5; S0, S1, S2 bonded to the rod, S3 is the joint that opens.
+- 2026-12-27 Decided: no slot for the stop block; alternative 4.05 x 2.05 through two plates; why: it comes out without, and the plates are at u 0.84 to 0.85.
+- 2026-12-28 Decided: headed ejector pins with one clip; alternatives push-on rings (need a soft shaft), two ground grooves, collars; why: one groove, stock parts, his drawn pins already look like this. The surface is hard (950 HV) but only 0.1 deep: a cut-off wheel goes through. Not tried.
+- 2026-12-28 Decided: head on the left, as his CAD mates it; the other way round has the same room.
+- 2026-12-28 Decided: hub R5.7 for the stop bolt; alternatives: dents in the bushes (0.8 wall, a blow turns them), closed bushes (rest lost at every cleaning).
+- 2026-12-28 Decided: dents for the four glued pins; alternative closed plate holes (the six plates are reamed together, and the pins must come out).
+- 2026-12-28 Decided: the pivot gets its own file; the front pin's file is shared with it today. The carriage pins keep their file names, the twin finds them by those.
 
-## Next steps
-1. Geometry is `docs/cad/BODY-PINS/geo.py`: the 27 December mesh set, read from worktree w4 until CAD-RESYNC-MOUNT is on main, plus the new handle from `C:/PX2work/scratch/handle_6_solids`. If w4 is gone, use `data/meshes/px2_2026-12-27` on main.
-2. `cover.py` has never finished (over 10 min with the old sampling, now lighter, not rerun). It gives what covers each pin end over the travel and the room round the new heads and clips, both ways round. Run it in the background. `arm_off.py` finished one of 12 cases in 100 s: same.
-3. Carriage pins: pick the head's side from `cover.json`; stack is 29 between the pads' faces (|y| 14.5), clip groove from about 14.6. Sideways force: bound it by friction of the mid arm's eye (0.3 x 644 N = 193 N, hand) and give the clip a hand margin. Chamfer the pad's bore 0.3 for the head's round.
-4. Lever pivot: contact solve of the hub, today against closed (hole 3.05 to |y| 15.9, floor 1.0), 1354 N per arm, two densities if u is 0.6 or more; start from `docs/cad/LEVER-RING/pin_cases.py`. The script must run after LEVER-RING's `arms_edit.py`.
-5. The other body pins (nut, sear, trigger, C, D, nut stop) are held by Loctite 641 and a paint mark only. The acceptance says every cross pin: check what covers them with the new Tensioner. Pin D perhaps needs no bond if the wings cover it.
-6. `BUILD_ORDER.md` checked and merged into the bench sheet: the flat goes in before the middle plates, the block can go in later; add the late-showing mistakes and their guards.
-7. Edit scripts and one picture old against new for: carriage pins, lever pivot, safety bolt. A picture for the block's way out. Shopping lines to propose: ejector pins 3 x 100 and 5 x 100 (Scholz, the shop of P17; range starts at 8.12 EUR, the price of these sizes not read), E-clips 2.3 and 4.
-8. A Fable 5.2 agent reads the result before the end (spec).
+## For BOW-EDITS-CAD
+After SMALL-EDITS-CAD (LEVER-RING's scripts). Order: `pivot_pin_edit.py`, `pivot_arms_edit.py`, `pivot_asm_edit.py`, `carriage_pins_edit.py`, `safety_edit.py`. Copies first; the assembly ones with `sw_run_script`.
+- Riskiest: `pivot_arms_edit.py`. The hinge hole is a hole feature (Sketch6), and which number of Sketch1 is the hub is tried, not known. Then one swing check of the lever with the bigger hub.
+- `sketch_quality`, `edit_test`, `patch_audit` need SolidWorks: make them on the copy. The twin's "3x33 Dowel" lever row (`px2_twin/effort/rows_hand.json`) then needs the new pin's name.
+- Shopping lines to propose: **+** ejector pin DIN 1530 A 3.0 x 100 and 5.0 x 100, [Scholz SM 1010](https://shop.scholz-mechanik.de/en/Ejector-pin-DIN-1530-A-SM-1010/104643M), same shop as P17, from 8.12 EUR each (these two sizes' prices not read), one spare each advised; **+** E-clips DIN 6799 2.3 and 4 (price not read); **-** P16 (10.94 EUR); P14 cut plan: pivot 31.4 instead of two 33; the two POM spacers go. Nothing ordered.
+
+Pictures, old against new: `carriage_pins.png`, `lever_pivot.png`, `hub_cover.png`, `staked_pins.png`, `safety_slot.png`, `stop_block_out.png`.

@@ -6,10 +6,10 @@
    "lever_open_deg": 0,
    "least_room_mm": 0.42,
    "nearest": "SliderBody_MidPlateV2#1",
-   "at_mm_out": 3.0,
+   "at_mm_out": 2.0,
    "at": [
     -4.5,
-    7.5,
+    6.5,
     -4.2
    ]
   },
@@ -23,6 +23,18 @@
     -225.8,
     13.1,
     5.8
+   ]
+  },
+  {
+   "arm": "PlateArm#1",
+   "lever_open_deg": 30,
+   "least_room_mm": 0.6,
+   "nearest": "SliderBody_OutPlateV2#1",
+   "at_mm_out": 0.5,
+   "at": [
+    -227.8,
+    13.1,
+    2.2
    ]
   },
   {
@@ -42,11 +54,11 @@
    "lever_open_deg": 90,
    "least_room_mm": 0.01,
    "nearest": "new handle: body left",
-   "at_mm_out": 3.5,
+   "at_mm_out": 2.75,
    "at": [
-    -244.1,
-    19.2,
-    3.5
+    -245.3,
+    19.6,
+    -7.4
    ]
   },
   {
@@ -54,7 +66,7 @@
    "lever_open_deg": 0,
    "least_room_mm": 0.42,
    "nearest": "MirrorSliderBody_MidPlateV2#1",
-   "at_mm_out": 2.5,
+   "at_mm_out": 0.5,
    "at": [
     -4.5,
     -7.3,
@@ -75,6 +87,18 @@
   },
   {
    "arm": "PlateArm_ M#1",
+   "lever_open_deg": 30,
+   "least_room_mm": 0.6,
+   "nearest": "MirrorSliderBody_OutPlateV2#1",
+   "at_mm_out": 0.5,
+   "at": [
+    -227.8,
+    -13.1,
+    2.2
+   ]
+  },
+  {
+   "arm": "PlateArm_ M#1",
    "lever_open_deg": 45,
    "least_room_mm": 0.6,
    "nearest": "MirrorSliderBody_OutPlateV2#1",
@@ -90,11 +114,11 @@
    "lever_open_deg": 90,
    "least_room_mm": 0.01,
    "nearest": "new handle: cheek right",
-   "at_mm_out": 5.5,
+   "at_mm_out": 3.5,
    "at": [
-    -250.3,
-    -20.1,
-    -11.6
+    -247.4,
+    -20.4,
+    -14.3
    ]
   }
  ]

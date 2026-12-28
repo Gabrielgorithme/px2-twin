@@ -1,6 +1,7 @@
 """BODY-PINS 2 of 5, cocking arms: (a) the hinge hole stops 1.0 short of the outer face, so the pivot pin can't leave; (b) the hub grows from R5.0 to R5.7, so that it stands
 0.85 over the end of the trigger's stop bolt at every lever angle (0.15 today). Left arm drawn, right arm (PlateArm_ M) derived. Run after LEVER-RING's arms_edit.py.
 (a) is one number: his hole feature on Sketch6 (3.05, 12.4 deep from part z 2.0) becomes 11.4 deep, flat bottom (his 2.5 end mill, same set-up as LEVER-RING's crank bore).
+(c) the hole's inner edge gets a 0.3 round (corner-rounding cutter, or a countersink and a stone).
 (b) is one number too, in Sketch1; the scan of 23 December gives the values, not which is the hub: the candidates are tried and the hub's face is measured.
 Look at the result: if the arm's two straight edges follow the bigger round (they are tangent to it) all is well, run the swing check once; if they stay, the round leaves
 two shallow inside corners, which get R2. NOT RUN YET: copy first. If the hole feature refuses a blind depth, or leaves a drill tip, the script stops: close without saving."""
@@ -8,7 +9,7 @@ import math
 
 EDITS = ["Components/PlateArm.SLDPRT", "Components/PlateArm_ M.SLDPRT"]
 NEEDS = ["Components/ArmSpacer.SLDPRT"]
-C_X, R, INNER, OUTER, FLOOR, HUB = -111.5, 1.525, -6.1, -10.4, 1.0, (5.0, 5.7)
+C_X, R, INNER, OUTER, FLOOR, HUB, MOUTH = -111.5, 1.525, -6.1, -10.4, 1.0, (5.0, 5.7), 0.3
 DEPTH = "Thru Hole Depth@Sketch6"
 
 
@@ -79,7 +80,11 @@ def edit(root):
     activate(left)
     assert abs(dim(left, DEPTH)["value_mm"] - 12.4) < 1e-4, dim(left, DEPTH)
     how = blind(left)
-    for step in ("hole", "hub"):
+    for step in ("hole", "hub", "mouth"):
+        if step == "mouth":                                              # the hole's inner edge, where the pin leans hardest when the lever snaps back
+            activate(left)
+            r = fillet_named(left, "HingeBore_Mouth", MOUTH, near=[(C_X + R, 0, INNER)], radius_name="Mouth_R")
+            assert not r["errors"], r
         if step == "hub":
             activate(left)
             name = grow(left)
@@ -88,9 +93,9 @@ def edit(root):
             assert not rebuild(d), (step, k, whats_wrong(d))
             v[k].append(mass(d)["volume_mm3"])
             gain = v[k][-1] - v[k][-2]
-            want = (0, 0) if k == "bar" else (math.pi * R ** 2 * FLOOR,) * 2 if step == "hole" else (15, 250)      # a drill tip would leave 2.2 less: refused
+            want = (0, 0) if k == "bar" else (math.pi * R ** 2 * FLOOR,) * 2 if step == "hole" else (15, 250) if step == "hub" else (-0.4, -0.1)      # a drill tip would leave 2.2 less: refused
             assert len(body_list(d)) == 1 and want[0] - 0.05 < gain < want[1] + 0.05, (step, k, gain, want)
-            assert k == "bar" or abs(bore(d) - through * (1 - FLOOR / (INNER - OUTER))) < 0.05, (step, k, bore(d))
+            assert k == "bar" or abs(bore(d) - 2 * math.pi * R * (INNER - OUTER - FLOOR - (MOUTH if step == "mouth" else 0))) < 0.05, (step, k, bore(d))
     activate(left)
     dim_rename(left, name, "Hub_R" if name.startswith("D7") else "Hub_D")
     return {"volume_mm3": v, "hole closed by": how, "hub's dimension": name}
