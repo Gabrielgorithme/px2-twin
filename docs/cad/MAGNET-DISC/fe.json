@@ -15,47 +15,47 @@
  "landing": {
   "rear, mesh 1": {
    "MPa_per": "1000 N on one plate",
-   "key": "e5a873060ad4ca7e",
-   "nodes": 85443,
-   "disc": {
+   "key": "5c2e790521b5f734",
+   "nodes": 81837,
+   "block": {
     "curved slot, edge above the pocket": [
-     241.8,
+     214.17,
      [
-      -8.12,
-      7.01,
-      5.49
+      -8.05,
+      6.7,
+      5.38
      ]
     ],
     "curved slot, bottom end": [
-     53.0,
+     51.2,
      [
-      -0.84,
-      5.52,
-      -6.73
+      -0.86,
+      6.08,
+      -6.7
      ]
     ],
     "rear slot, front end": [
-     275.6,
+     277.45,
      [
-      -14.84,
-      7.04,
-      8.45
+      -14.82,
+      6.88,
+      8.43
      ]
     ],
-    "round the disc's pocket": [
-     355.34,
+    "round the block's pocket": [
+     214.38,
      [
-      -8.14,
-      5.2,
-      1.1
+      -8.29,
+      3.93,
+      3.93
      ]
     ],
-    "inside the disc's pocket": [
-     355.34,
+    "inside the block's pocket": [
+     214.38,
      [
-      -8.14,
-      5.2,
-      1.1
+      -8.29,
+      3.93,
+      3.93
      ]
     ]
    },
@@ -66,6 +66,114 @@
     "rear slot, front end": 272.9
    },
    "strip_key": "260e9cd5248df86c"
+  },
+  "front, mesh 1": {
+   "MPa_per": "1000 N on one plate",
+   "key": "70097633706fc8f9",
+   "nodes": 81949,
+   "block": {
+    "curved slot, edge above the pocket": [
+     351.14,
+     [
+      -7.2,
+      6.19,
+      4.72
+     ]
+    ],
+    "curved slot, bottom end": [
+     788.9,
+     [
+      2.65,
+      6.93,
+      -6.75
+     ]
+    ],
+    "rear slot, front end": [
+     183.05,
+     [
+      -13.67,
+      6.76,
+      6.45
+     ]
+    ],
+    "round the block's pocket": [
+     247.4,
+     [
+      -7.75,
+      4.38,
+      4.83
+     ]
+    ],
+    "inside the block's pocket": [
+     208.65,
+     [
+      -8.73,
+      3.65,
+      2.56
+     ]
+    ]
+   },
+   "strip": {
+    "pocket": 179.2,
+    "curved slot, edge above the pocket": 339.1,
+    "curved slot, bottom end": 790.1,
+    "rear slot, front end": 178.0
+   },
+   "strip_key": "455ab9809b6a5734"
+  },
+  "rear, mesh 0.65": {
+   "MPa_per": "1000 N on one plate",
+   "key": "3b9efe15f482a835",
+   "nodes": 112454,
+   "block": {
+    "curved slot, edge above the pocket": [
+     215.51,
+     [
+      -8.05,
+      7.08,
+      5.38
+     ]
+    ],
+    "curved slot, bottom end": [
+     51.19,
+     [
+      -1.15,
+      6.32,
+      -6.09
+     ]
+    ],
+    "rear slot, front end": [
+     270.24,
+     [
+      -14.97,
+      7.02,
+      8.55
+     ]
+    ],
+    "round the block's pocket": [
+     217.13,
+     [
+      -8.29,
+      3.93,
+      3.93
+     ]
+    ],
+    "inside the block's pocket": [
+     217.13,
+     [
+      -8.29,
+      3.93,
+      3.93
+     ]
+    ]
+   },
+   "strip": {
+    "pocket": 165.7,
+    "curved slot, edge above the pocket": 220.3,
+    "curved slot, bottom end": 52.6,
+    "rear slot, front end": 271.2
+   },
+   "strip_key": "a8823195086327fe"
   }
  },
  "body": {
@@ -217,7 +325,185 @@
     "mid: round the block's pocket": 103.88
    },
    "strip_key": "8450dd10eec6e20d"
+  },
+  "mesh 0.7": {
+   "MPa_per": "100 N on one side",
+   "key": "cb9ef646635ed15b",
+   "nodes": 247794,
+   "block": {
+    "mid: front slot, bottom end": [
+     101.0,
+     [
+      0.48,
+      6.79,
+      -7.6
+     ]
+    ],
+    "mid: bowl, outer edge": [
+     65.1,
+     [
+      -3.89,
+      7.15,
+      -0.42
+     ]
+    ],
+    "mid: closer slot, lower end": [
+     66.4,
+     [
+      -7.34,
+      3.62,
+      4.78
+     ]
+    ],
+    "mid: rear slot, front end": [
+     412.8,
+     [
+      -15.64,
+      4.18,
+      8.9
+     ]
+    ],
+    "mid: touch": [
+     40.2,
+     [
+      -15.95,
+      7.5,
+      -0.0
+     ]
+    ],
+    "mid: long chords": [
+     222.7,
+     [
+      -18.06,
+      3.82,
+      9.1
+     ]
+    ],
+    "mid: slots, rear ends": [
+     287.1,
+     [
+      -180.13,
+      5.94,
+      14.95
+     ]
+    ],
+    "mid: rise at the touch, mm": 5.679,
+    "out: front slot, bottom end": [
+     56.6,
+     [
+      -1.14,
+      11.73,
+      -5.97
+     ]
+    ],
+    "out: bowl, outer edge": [
+     53.8,
+     [
+      -3.43,
+      11.43,
+      -1.37
+     ]
+    ],
+    "out: closer slot, lower end": [
+     29.5,
+     [
+      -8.76,
+      10.5,
+      6.27
+     ]
+    ],
+    "out: rear slot, front end": [
+     293.3,
+     [
+      -16.06,
+      11.57,
+      9.02
+     ]
+    ],
+    "out: touch": [
+     27.4,
+     [
+      -15.88,
+      12.5,
+      -0.0
+     ]
+    ],
+    "out: long chords": [
+     373.6,
+     [
+      -165.46,
+      11.55,
+      14.96
+     ]
+    ],
+    "out: slots, rear ends": [
+     134.5,
+     [
+      -183.68,
+      12.0,
+      -0.0
+     ]
+    ],
+    "out: rise at the touch, mm": 5.662,
+    "mid: round the block's pocket": [
+     137.87,
+     [
+      -12.58,
+      3.83,
+      4.36
+     ]
+    ]
+   },
+   "strip": {
+    "mid: front slot, bottom end": 101.6,
+    "mid: bowl, outer edge": 65.0,
+    "mid: closer slot, lower end": 55.7,
+    "mid: rear slot, front end": 415.7,
+    "mid: touch": 39.3,
+    "mid: long chords": 221.1,
+    "mid: slots, rear ends": 287.1,
+    "mid: rise at the touch, mm": 5.677,
+    "out: front slot, bottom end": 56.7,
+    "out: bowl, outer edge": 53.3,
+    "out: closer slot, lower end": 29.5,
+    "out: rear slot, front end": 293.1,
+    "out: touch": 27.5,
+    "out: long chords": 373.4,
+    "out: slots, rear ends": 134.5,
+    "out: rise at the touch, mm": 5.661,
+    "mid: round the block's pocket": 106.63
+   },
+   "strip_key": "a75d038836d58767"
   }
  },
- "dry": {}
+ "dry": {
+  "front": {
+   "MPa_per": "100 N",
+   "key": "6697ea898a79d289",
+   "nodes": 116016,
+   "block": {
+    "web": [
+     489.26,
+     [
+      -3.13,
+      6.15,
+      14.87
+     ]
+    ],
+    "pocket": [
+     0.02,
+     [
+      -13.0,
+      3.5,
+      3.5
+     ]
+    ]
+   },
+   "strip": {
+    "web": 489.3,
+    "pocket": 0.02
+   },
+   "strip_key": "f26964e6a639ccca"
+  }
+ }
 }
