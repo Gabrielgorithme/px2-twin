@@ -4051,6 +4051,7 @@
    "needs_sw": "edit",
    "priority": 21,
    "deps": [
+    "EAR-AND-NECK",
     "POST-ONE-KIND",
     "POST-WAY-ROUND",
     "BOW-EDITS-CAD",
@@ -4060,6 +4061,7 @@
     "OTHER-EDGES-CAD"
    ],
    "dep_reason": {
+    "EAR-AND-NECK": "final shape of the bracket and the middle arm",
     "POST-ONE-KIND": "one or two kinds of post",
     "POST-WAY-ROUND": "final places and depths of the pin holes",
     "BOW-EDITS-CAD": "saves the same assemblies first",
@@ -4119,6 +4121,29 @@
    "spec": "run2/specs/POST-ONE-KIND.md",
    "acceptance": [
     "Yes or no to equal pin holes on the final shape, with numbers, and one table of sizes for the CAD."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "EAR-AND-NECK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 26,
+   "deps": [
+    "FEWER-SCREWS"
+   ],
+   "dep_reason": {
+    "FEWER-SCREWS": "its models and scripts"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "More metal at two small weak spots, bracket ear and lever neck",
+   "spec": "run2/specs/EAR-AND-NECK.md",
+   "acceptance": [
+    "Bracket ear and middle arm neck each have a shape at 0.85 or less at two densities, or a reason why not, and the edit scripts carry it."
    ],
    "est_h": 2,
    "mem_class": "medium",

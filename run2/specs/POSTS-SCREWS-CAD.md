@@ -43,3 +43,6 @@ Shopping list: BODY-PINS dropped the pack of 5 mm dowels, RETAINER-FLAT needs it
 `C:/PX2work/scratch/ahead/POSTS-SCREWS-CAD/AHEAD.md`: order in nine steps, draft scripts, solids of posts and riser that agree with RETAINER-FLAT's solved shape, values to read first. Check them, don't trust them. Final hole places, depth and pin length come from `docs/handoffs/POST-WAY-ROUND.md` (looser hole at s -7.0: a wrong post stays about 4 mm up). FEWER-SCREWS' 0.6 edge breaks on the riser, if it keeps them, are not in those scripts. Bench sheet: each post must lie flat by hand, without a gap, before its M5 goes in; ream each pair of pin holes in one set-up. Not checked yet: room at rest and folded.
 
 **If `docs/handoffs/POST-ONE-KIND.md` says yes, its table replaces POST-WAY-ROUND's:** both holes equal, one kind of upper and one of lower post (Gabriel 12-28: "Does it have to not be interchangeable?").
+
+## From FEWER-SCREWS (12-28)
+Its section "For BOW-EDITS-CAD (POSTS-SCREWS-CAD)" lists scripts and order; the bracket's ear and the middle arm's neck come from `docs/handoffs/EAR-AND-NECK.md`. Drawing note on the front holder: don't cut before one printed cushion has been pressed (its push at a known squeeze); the holder's 0.82 to 0.84 holds up to about 765 N per cushion.
