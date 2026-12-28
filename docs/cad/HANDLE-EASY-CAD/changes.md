@@ -28,6 +28,14 @@ Every line of `docs/handles/fold/mill/plan/CHANGES.md` was looked up on the expo
 - **588 mm3 more in the bow body's middle:** riser holes blind instead of through, M6 shorter; the rest is a 0.05 sideways offset between the two frames.
 - **Sharp corners `flat_mill_check` flags:** the solids' own hollow edges are in `sharp.json`. All but one are floor edges at one depth, steps of 0.3 or less, or places where the cutter's round may stay (bow piece, ears to plate: R1 with 0.9 free). The one is on the bench list.
 
+## Proofs added on 12-28, 22:22 to 22:28 (copies in scratch, nothing saved, originals' hashes unchanged)
+- `edit_test` on three different dimensions each: bow body left and right, both cheeks, both side woods, lever. All rows pass: 0 errors, every shape came back.
+- The body's left and right halves are cut from `HandleStock`: rebuilt alone on a copy, without that file open, they lose it and show errors (6 right, 2 left). With it open: 0 errors and the saved volumes. So open `HandleStock` first when editing them outside the assembly.
+- On the body's left half `Front_L`, `Relief_W` and `Relief_L` can be changed without moving any metal at the sizes tried: older dimensions, not touched here.
+- The lever's `PadCorner_R` cannot grow from 3.2 to 3.3: the lip's sketch then crosses itself. It can stay; not touched here.
+- `patch_audit` on the side woods: no feature only corrects an earlier one. SolidWorks failed 1 body comparison on the left and 2 on the right, so that is a minimum.
+- `flat_mill_check` on the body's halves, along x, two FAIL lines each: the R2.0 nose round of the blank, there before this task, cut with a ball; and a "sharp internal corner" (5.01 mm right, 0.03 left) that is an outside corner on the solid, 97 and about 104 degrees of metal, so no cutter has to reach it. Cheeks: no FAIL line.
+
 ## Bench
 - **Middle wood:** cut the upright corner of the front spring's room square with a chisel, 8 mm deep: a cutter's round there touches the end of the spring.
 - **Short link:** the CAD shows its flat to size, leave 0.2 on it. It stops the fold against the piece behind the bow, so they touch there on purpose. File the flat at assembly until the key has 1 mm of travel left; 0.05 mm off the flat moves the key 0.4 mm.

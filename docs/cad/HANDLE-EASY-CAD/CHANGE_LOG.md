@@ -76,10 +76,18 @@ Every line of `docs/handles/fold/mill/plan/CHANGES.md` was looked up on the expo
 - **Links:** both set-screw holes parallel, 36 degrees off the arm (long) and 30 degrees off the link's line (short).
 
 ## Where drawn and planned solid differ, explained
-- **0.92 mm, right half, top front (20.7, -11, 12.5), and 0.35 on both:** the planned solid has a shallow dip there; the drawn top edge runs straight over it. More metal, nothing passes there (fold clean).
+- **0.92 mm, right half, top front (20.7, -11, 12.5), and 0.35 on both:** the planned solid has a shallow dip there; the drawn top edge runs straight over it. More metal, nothing passes there in the fold (halves in the plan's places, lever and outer walnut as planned).
 - **0.58 mm, key, wedge's foot (15.2, 5.1, -3.0):** the R1.0 at the foot of the bar ends differently in the rod's R2.2 hollow, less than 1 mm wide. It never gets near a slot's end. Harmless.
 - **588 mm3 more in the bow body's middle:** riser holes blind instead of through, M6 shorter; the rest is a 0.05 sideways offset between the two frames.
 - **Sharp corners `flat_mill_check` flags:** the solids' own hollow edges are in `sharp.json`. All but one are floor edges at one depth, steps of 0.3 or less, or places where the cutter's round may stay (bow piece, ears to plate: R1 with 0.9 free). The one is on the bench list.
+
+## Proofs added on 12-28, 22:22 to 22:28 (copies in scratch, nothing saved, originals' hashes unchanged)
+- `edit_test` on three different dimensions each: bow body left and right, both cheeks, both side woods, lever. All rows pass: 0 errors, every shape came back.
+- The body's left and right halves are cut from `HandleStock`: rebuilt alone on a copy, without that file open, they lose it and show errors (6 right, 2 left). With it open: 0 errors and the saved volumes. So open `HandleStock` first when editing them outside the assembly.
+- On the body's left half `Front_L`, `Relief_W` and `Relief_L` can be changed without moving any metal at the sizes tried: older dimensions, not touched here.
+- The lever's `PadCorner_R` cannot grow from 3.2 to 3.3: the lip's sketch then crosses itself. It can stay; not touched here.
+- `patch_audit` on the side woods: no feature only corrects an earlier one. SolidWorks failed 1 body comparison on the left and 2 on the right, so that is a minimum.
+- `flat_mill_check` on the body's halves, along x, two FAIL lines each: the R2.0 nose round of the blank, there before this task, cut with a ball; and a "sharp internal corner" (5.01 mm right, 0.03 left) that is an outside corner on the solid, 97 and about 104 degrees of metal, so no cutter has to reach it. Cheeks: no FAIL line.
 
 ## Bench
 - **Middle wood:** cut the upright corner of the front spring's room square with a chisel, 8 mm deep: a cutter's round there touches the end of the spring.
@@ -105,7 +113,7 @@ Every line of `docs/handles/fold/mill/plan/CHANGES.md` was looked up on the expo
 | HandleLinkShort | Edge_R@Fillet_Edges | 1.5 -> 1.4 | 10.01 | 0 | yes |
 | HandleLever | Neck_R@Sketch_Arm | 2.2 -> 2.3 | 0.26 | 0 | yes |
 | HandleLever | Tip_R@Sketch_Lip | 0.8 -> 0.9 | -0.21 | 0 | yes |
-| HandleLever | Neck_R@Sketch_Arm | 2.2 -> 2.1 | -0.25 | 0 | yes |
+| HandleLever | CrankEnd_R@Sketch_Arm | 3.8 -> 3.9 | 5.42 | 0 | yes |
 | HandlePinLong | Thread_L@Cut_PullThread_M5 | 12.0 -> 12.5 | -6.93 | 0 | yes |
 | HandlePinLong | TapDrill_D@Sketch_PullThread | 4.2 -> 4.3 | -8.01 | 0 | yes |
 | HandlePinLong | Pin_D@Sketch_Pin | 8.0 -> 7.9 | -36.25 | 0 | yes |
@@ -126,8 +134,22 @@ Every line of `docs/handles/fold/mill/plan/CHANGES.md` was looked up on the expo
 | HandleBoneLeft | Slot2_L@Sketch_KeySlots | 18.1 -> 17.9 | 5.77 | 0 | yes |
 | HandleWoodRight | Floor_Y@Cut_Inside | 9.2 -> 9.3 | -192.74 | 0 | yes |
 | HandleWoodRight | Heel_R@Fillet_Butt | 10.0 -> 10.2 | -0.02 | 0 | yes |
+| HandleWoodRight | PlateEdge_D@Sketch_PlateRoom | 2.2 -> 2.3 | 2.15 | 0 | yes |
 | HandleWoodLeft | Floor_Y@Cut_Inside | 9.2 -> 9.3 | -176.36 | 0 | yes |
 | HandleWoodLeft | Heel_R@Fillet_Butt | 10.0 -> 10.2 | -0.03 | 0 | yes |
+| HandleWoodLeft | PlateEdge_D@Sketch_PlateRoom | 2.2 -> 2.3 | 2.15 | 0 | yes |
+| HandleLeft | Head_From@Cut_FrontHead | 2.5 -> 2.7 | 2.74 | 0 | yes |
+| HandleLeft | Thru Hole Dia.@Sketch3 | 3.3 -> 3.4 | -13.68 | 0 | yes |
+| HandleLeft | D1@CrankRelief140_A | 7.2 -> 7.0 | 6.3 | 0 | yes |
+| HandleRight | Nut_W@Sketch_NutPocket | 7.2 -> 7.4 | -4.28 | 0 | yes |
+| HandleRight | Nut_R@Fillet_NutPocket | 1.1 -> 1.2 | 0.13 | 0 | yes |
+| HandleRight | Front_D@Sketch_FrontHole | 3.3 -> 3.4 | -0.52 | 0 | yes |
+| HandleCheekRight | RearTop_X@Sketch_Outline | 9.4 -> 9.6 | 8.83 | 0 | yes |
+| HandleCheekRight | StepCorner_R@Sketch_Step | 2.2 -> 2.4 | -0.3 | 0 | yes |
+| HandleCheekRight | Step_T@Cut_Step | 2.9 -> 2.7 | 54.13 | 0 | yes |
+| HandleCheekLeft | RearTop_X@Sketch_Outline | 9.4 -> 9.6 | 8.64 | 0 | yes |
+| HandleCheekLeft | StepCorner_R@Sketch_Step | 2.2 -> 2.4 | -0.3 | 0 | yes |
+| HandleCheekLeft | Step_T@Cut_Step | 2.9 -> 2.7 | 54.13 | 0 | yes |
 
 ### flat_mill_check, best axis
 
@@ -146,6 +168,10 @@ Every line of `docs/handles/fold/mill/plan/CHANGES.md` was looked up on the expo
 | HandleBoneLeft | y | 5 | Fillet_PocketFloor R1.0, Fillet_StubFoot R0.5 |
 | HandleWoodRight | y | 0 | - |
 | HandleWoodLeft | y | 0 | - |
+| HandleLeft | x | 2 | HandleStock R0.0, HandleStock R2.0 |
+| HandleRight | x | 2 | Mirror_Half R0.0, Mirror_Half R2.0 |
+| HandleCheekRight | x | 0 | - |
+| HandleCheekLeft | x | 0 | - |
 
 ### patch_audit, features made since 12-28
 
@@ -209,6 +235,20 @@ Every line of `docs/handles/fold/mill/plan/CHANGES.md` was looked up on the expo
 |---|---|---|---|---|---|
 
 2 body comparisons failed in SolidWorks: read the rows as a minimum.
+
+**HandleWoodRight: 12 features, 0 of them only correct an earlier one.**
+
+| Feature | mm3 | Corrects | Belongs in | Why | Sure |
+|---|---|---|---|---|---|
+
+2 body comparisons failed in SolidWorks: read the rows as a minimum.
+
+**HandleWoodLeft: 13 features, 0 of them only correct an earlier one.**
+
+| Feature | mm3 | Corrects | Belongs in | Why | Sure |
+|---|---|---|---|---|---|
+
+1 body comparisons failed in SolidWorks: read the rows as a minimum.
 
 **HandleLeft: 6 features, 0 of them only correct an earlier one.**
 

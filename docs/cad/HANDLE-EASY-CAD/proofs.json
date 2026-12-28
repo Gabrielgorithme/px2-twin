@@ -641,15 +641,15 @@
      "ok": true
     },
     {
-     "dimension": "Neck_R@Sketch_Arm",
-     "old": 2.2,
-     "new": 2.1,
+     "dimension": "CrankEnd_R@Sketch_Arm",
+     "old": 3.8,
+     "new": 3.9,
      "unit": "mm",
-     "volume_change_mm3": -0.25,
+     "volume_change_mm3": 5.42,
      "box_change_mm": [
+      -0.1,
       0.0,
-      0.0,
-      0.0,
+      -0.1,
       0.0,
       0.0,
       0.0
@@ -1347,9 +1347,30 @@
      "not_defined": [],
      "came_back": true,
      "ok": true
+    },
+    {
+     "dimension": "PlateEdge_D@Sketch_PlateRoom",
+     "old": 2.2,
+     "new": 2.3,
+     "unit": "mm",
+     "volume_change_mm3": 2.15,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
     }
    ]
-  }
+  },
+  "patch_audit": "**HandleWoodRight: 12 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|\n\n2 body comparisons failed in SolidWorks: read the rows as a minimum."
  },
  "HandleWoodLeft": {
   "sketch_quality": "**HandleWoodLeft: editable yes, agent standard NO.** patch feature(s): Surface_Skin 0.000 mm3, Move_KnurlFloor 0.000 mm3\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Up20 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up15 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up10 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Up5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down0 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down5 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down12 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down25 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down40 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down55 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down70 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down85 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down100 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down113 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down124 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Down132 | yes | 6 | 6 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Butt | yes | 4 | 5 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_Inside | yes | 4 | 4 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Top | yes | 4 | 5 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_PlateRoom | yes | 4 | 5 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_Places | yes | 0 | 8 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_Band | yes | 15 | 14 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_LeverRoom | yes | 8 | 12 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_PassBorder | yes | 18 | 28 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_PassesDown | yes | 46 | 2 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_PassesUp | yes | 41 | 2 | 0 | 0 | 0 | 0 | yes | yes |\n\n13 features, 2 sketched ones under 0.5 mm3 (None = not measured); 181 sketch dimensions.",
@@ -1406,24 +1427,395 @@
      "not_defined": [],
      "came_back": true,
      "ok": true
+    },
+    {
+     "dimension": "PlateEdge_D@Sketch_PlateRoom",
+     "old": 2.2,
+     "new": 2.3,
+     "unit": "mm",
+     "volume_change_mm3": 2.15,
+     "box_change_mm": [
+      -0.011,
+      -0.004,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  },
+  "patch_audit": "**HandleWoodLeft: 13 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|\n\n1 body comparisons failed in SolidWorks: read the rows as a minimum."
+ },
+ "HandleLeft": {
+  "patch_audit": "**HandleLeft: 6 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|",
+  "sketch_quality": "**HandleLeft: editable NO, agent standard NO.** 2 of 4 sketches not editable; 1 odd feature value(s): D19@CrankRelief140_A=12.7212; 2 feature dimension(s) with a default name: D1@CrankRelief140_A, D19@CrankRelief140_A\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_CrossTaps | yes | 0 | 0 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch3 | yes | 5 | 2 | 1 | 0 | 0 | 0 | no | no |\n| CrankRelief140_A_Sketch | yes | 8 | 15 | 13 | 0 | 4 | 15 | no | no |\n| Sk_TensionerCornerRelief | yes | 3 | 2 | 0 | 1 | 0 | 0 | yes | yes |\n\n6 features, 0 sketched ones under 0.5 mm3 (None = not measured); 19 sketch dimensions.",
+  "flat_mill": {
+   "best_axis": "x",
+   "fails_per_axis": {
+    "x": 2,
+    "y": 11,
+    "z": 10
+   },
+   "fails": [
+    {
+     "level": "FAIL",
+     "what": "concave R2.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "HandleStock",
+     "at_mm": [
+      20.681,
+      -23.683,
+      -18.908
+     ],
+     "radius_mm": 2.0
+    },
+    {
+     "level": "FAIL",
+     "what": "sharp internal corner along the tool axis (walls at 102\u00b0), length 0.03 mm",
+     "feature": "HandleStock",
+     "at_mm": [
+      23.708,
+      -3.95,
+      -17.853
+     ],
+     "radius_mm": 0.0
+    }
+   ]
+  },
+  "edit_test": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 15668.896,
+   "rows": [
+    {
+     "dimension": "Head_From@Cut_FrontHead",
+     "old": 2.5,
+     "new": 2.7,
+     "unit": "mm",
+     "volume_change_mm3": 2.74,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Thru Hole Dia.@Sketch3",
+     "old": 3.3,
+     "new": 3.4,
+     "unit": "mm",
+     "volume_change_mm3": -13.68,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "D1@CrankRelief140_A",
+     "old": 7.2,
+     "new": 7.0,
+     "unit": "mm",
+     "volume_change_mm3": 6.3,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
     }
    ]
   }
  },
- "HandleLeft": {
-  "patch_audit": "**HandleLeft: 6 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|",
-  "sketch_quality": "**HandleLeft: editable NO, agent standard NO.** 2 of 4 sketches not editable; 1 odd feature value(s): D19@CrankRelief140_A=12.7212; 2 feature dimension(s) with a default name: D1@CrankRelief140_A, D19@CrankRelief140_A\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_CrossTaps | yes | 0 | 0 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch3 | yes | 5 | 2 | 1 | 0 | 0 | 0 | no | no |\n| CrankRelief140_A_Sketch | yes | 8 | 15 | 13 | 0 | 4 | 15 | no | no |\n| Sk_TensionerCornerRelief | yes | 3 | 2 | 0 | 1 | 0 | 0 | yes | yes |\n\n6 features, 0 sketched ones under 0.5 mm3 (None = not measured); 19 sketch dimensions."
- },
  "HandleRight": {
   "patch_audit": "**HandleRight: 10 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|",
-  "sketch_quality": "**HandleRight: editable NO, agent standard NO.** 2 of 8 sketches not editable; 1 odd feature value(s): D19@CrankRelief140_A=20.2603; 1 more sketch(es) short of the agent standard: Sketch18; 2 feature dimension(s) with a default name: D1@CrankRelief140_A, D19@CrankRelief140_A\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_FrontHole | yes | 1 | 1 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_CrossHoles | yes | 0 | 0 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch16 | yes | 5 | 2 | 1 | 0 | 0 | 0 | no | no |\n| Sketch_CrossHeads | yes | 0 | 0 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch18 | yes | 6 | 3 | 0 | 0 | 0 | 0 | yes | no |\n| CrankRelief140_A_Sketch | yes | 8 | 14 | 13 | 0 | 2 | 14 | no | no |\n| Sk_TensionerCornerRelief | yes | 3 | 2 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_NutPocket | yes | 7 | 3 | 0 | 0 | 0 | 0 | yes | yes |\n\n10 features, 0 sketched ones under 0.5 mm3 (None = not measured); 25 sketch dimensions."
+  "sketch_quality": "**HandleRight: editable NO, agent standard NO.** 2 of 8 sketches not editable; 1 odd feature value(s): D19@CrankRelief140_A=20.2603; 1 more sketch(es) short of the agent standard: Sketch18; 2 feature dimension(s) with a default name: D1@CrankRelief140_A, D19@CrankRelief140_A\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_FrontHole | yes | 1 | 1 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch_CrossHoles | yes | 0 | 0 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch16 | yes | 5 | 2 | 1 | 0 | 0 | 0 | no | no |\n| Sketch_CrossHeads | yes | 0 | 0 | 0 | 0 | 0 | 0 | yes | yes |\n| Sketch18 | yes | 6 | 3 | 0 | 0 | 0 | 0 | yes | no |\n| CrankRelief140_A_Sketch | yes | 8 | 14 | 13 | 0 | 2 | 14 | no | no |\n| Sk_TensionerCornerRelief | yes | 3 | 2 | 0 | 1 | 0 | 0 | yes | yes |\n| Sketch_NutPocket | yes | 7 | 3 | 0 | 0 | 0 | 0 | yes | yes |\n\n10 features, 0 sketched ones under 0.5 mm3 (None = not measured); 25 sketch dimensions.",
+  "flat_mill": {
+   "best_axis": "x",
+   "fails_per_axis": {
+    "x": 2,
+    "y": 15,
+    "z": 14
+   },
+   "fails": [
+    {
+     "level": "FAIL",
+     "what": "concave R2.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+     "feature": "Mirror_Half",
+     "at_mm": [
+      19.436,
+      -65.174,
+      -6.723
+     ],
+     "radius_mm": 2.0
+    },
+    {
+     "level": "FAIL",
+     "what": "sharp internal corner along the tool axis (walls at 97\u00b0), length 5.01 mm",
+     "feature": "Mirror_Half",
+     "at_mm": [
+      21.641,
+      -46.314,
+      -10.683
+     ],
+     "radius_mm": 0.0
+    }
+   ]
+  },
+  "edit_test": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 14767.643,
+   "rows": [
+    {
+     "dimension": "Nut_W@Sketch_NutPocket",
+     "old": 7.2,
+     "new": 7.4,
+     "unit": "mm",
+     "volume_change_mm3": -4.28,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Nut_R@Fillet_NutPocket",
+     "old": 1.1,
+     "new": 1.2,
+     "unit": "mm",
+     "volume_change_mm3": 0.13,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Front_D@Sketch_FrontHole",
+     "old": 3.3,
+     "new": 3.4,
+     "unit": "mm",
+     "volume_change_mm3": -0.52,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  }
  },
  "HandleCheekRight": {
   "sketch_quality": "**HandleCheekRight: editable yes, agent standard yes.** \n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Outline | yes | 5 | 8 | 0 | 1 | 2 | 0 | yes | yes |\n| Sketch_Step | yes | 6 | 5 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_Level0 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level1 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level2 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level3 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level4 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level5 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level6 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level6_6 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level7_2 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level7_8 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level9 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n\n3 features, 0 sketched ones under 0.5 mm3 (None = not measured); 112 sketch dimensions.",
-  "patch_audit": "**HandleCheekRight: 3 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|"
+  "patch_audit": "**HandleCheekRight: 3 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|",
+  "flat_mill": {
+   "best_axis": "x",
+   "fails_per_axis": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "fails": []
+  },
+  "edit_test": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 1832.942,
+   "rows": [
+    {
+     "dimension": "RearTop_X@Sketch_Outline",
+     "old": 9.4,
+     "new": 9.6,
+     "unit": "mm",
+     "volume_change_mm3": 8.83,
+     "box_change_mm": [
+      -0.001,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.018
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "StepCorner_R@Sketch_Step",
+     "old": 2.2,
+     "new": 2.4,
+     "unit": "mm",
+     "volume_change_mm3": -0.3,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Step_T@Cut_Step",
+     "old": 2.9,
+     "new": 2.7,
+     "unit": "mm",
+     "volume_change_mm3": 54.13,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  }
  },
  "HandleCheekLeft": {
   "sketch_quality": "**HandleCheekLeft: editable yes, agent standard yes.** \n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch_Outline | yes | 5 | 8 | 0 | 1 | 2 | 0 | yes | yes |\n| Sketch_Step | yes | 6 | 5 | 0 | 0 | 1 | 0 | yes | yes |\n| Sketch_Level0 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level1 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level2 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level3 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level4 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level5 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level6 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level6_6 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level7_2 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level7_8 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n| Sketch_Level9 | yes | 6 | 9 | 0 | 0 | 2 | 0 | yes | yes |\n\n3 features, 0 sketched ones under 0.5 mm3 (None = not measured); 112 sketch dimensions.",
-  "patch_audit": "**HandleCheekLeft: 3 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|"
+  "patch_audit": "**HandleCheekLeft: 3 features, 0 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|",
+  "flat_mill": {
+   "best_axis": "x",
+   "fails_per_axis": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "fails": []
+  },
+  "edit_test": {
+   "ok": true,
+   "errors_before": [],
+   "volume_mm3": 1802.64,
+   "rows": [
+    {
+     "dimension": "RearTop_X@Sketch_Outline",
+     "old": 9.4,
+     "new": 9.6,
+     "unit": "mm",
+     "volume_change_mm3": 8.64,
+     "box_change_mm": [
+      -0.392,
+      -0.001,
+      0.0,
+      0.0,
+      0.001,
+      0.018
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "StepCorner_R@Sketch_Step",
+     "old": 2.2,
+     "new": 2.4,
+     "unit": "mm",
+     "volume_change_mm3": -0.3,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    },
+    {
+     "dimension": "Step_T@Cut_Step",
+     "old": 2.9,
+     "new": 2.7,
+     "unit": "mm",
+     "volume_change_mm3": 54.13,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
+    }
+   ]
+  }
  }
 }
