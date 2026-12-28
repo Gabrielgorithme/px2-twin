@@ -8,7 +8,7 @@
 - Two places in the old drawing could not be cut at all, and one part (the long link) was over its limit in a hard knock. All three are gone.
 - The key can now go 1 mm deeper than its normal place when it locks. Before, it was stopped after 0.1 mm, so a little wear or dirt could have left the handle loose. That took small changes in five parts.
 - Folded and unfolded in the computer with all the final parts, 47 positions: nothing hits anything.
-- The two grip halves are fine when pushed sideways (at most 42 % of what the metal can take). Pushed hard across the grip, the highest spot is the edge of the face that stops the handle. That edge was sharp, now it gets a small 0.5 round: 69 % of what the metal can take on the right half. The left half, and a second check of both, are still being calculated. Don't cut the two halves before that is done.
+- The two grip halves are fine when pushed sideways (at most 42 % of what the metal can take). Pushed hard across the grip, the highest spot is the edge of the face that stops the handle. That edge was sharp, now it gets a small 0.5 round: 69 % of what the metal can take on the right half, 77 % on the left. The two should be closer to each other, so a second check of both is still being calculated. Don't cut the two halves before that is done.
 - **The hard knock is calculated on the final shapes:** hook 66 %, grip halves 68 %, key 69 %, short link 72 %, long link 82 % of what the metal can take. The target is 85 %. Each was checked twice, on two grids, and both agree.
 
 Orange in the pictures = changed.

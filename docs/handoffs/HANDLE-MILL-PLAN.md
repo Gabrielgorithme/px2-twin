@@ -1,10 +1,10 @@
 # HANDLE-MILL-PLAN: one set of final handle parts, 26 set-ups instead of about 45
 
 ## Result (session 4, 2026-12-28)
-Status: ready. One set of final shapes that fold, hold and can be cut. Knock (400 N at the toe, assumed) and every other load simulated on them; all under the 0.85 target, except that the left half's new stop edge is not solved yet (below).
+Status: ready. One set of final shapes that fold, hold and can be cut. Knock (400 N at the toe, assumed) and every other load simulated on them; all under the 0.85 target; one spot, the stop edge, is not shown to be converged (below).
 - **Knock, handle down, real contact, two meshes within 3 %:** hook 304 MPa u 0.66, key 318 u 0.69, halves 313 u 0.68.
 - **Long link, the tightest part:** 379 MPa, u 0.82, two meshes within 1 %; its set-screw holes now 40 degrees off the arm. **Short link** 332, u 0.72, within 0.3 %.
-- **Stop face, 200 N across the grip: a real fault found and fixed.** Its outer edge is a sharp corner pressed on a flat; the peak never settled (right half 274, 318, 350 MPa on three meshes; left 274, 315). It now gets a **0.5 round**, cut in the same clamping: right half **317 MPa, u 0.69** on the finest mesh (one density). **Open: the left half with the round, and the second mesh of both** (Next steps); the grip halves are not drawn before.
+- **Stop face, 200 N across the grip: the one open spot.** Its outer edge is a sharp corner pressed on a flat; the peak never settled (right half 274, 318, 350 MPa on three meshes; left 274, 315). It now gets a **0.5 round**, cut in the same clamping: right half **317 MPa, u 0.69**, left **352, u 0.77**, finest mesh, one density each. The halves are near mirrors here, so the 11 % between them is mesh scatter, and how much the round helps is not proven. **Open: the second mesh of both** (Next steps); the grip halves are not drawn before.
 - Folded lock u 0.45 at most (with the 1.17 by hand), arm 0.39, 150 N sideways 0.42 (one density).
 - Whole fold with all final parts, 47 positions: nothing meets; both locks have 1.0 mm of key travel left (0.12 drawn); 26 set-ups instead of about 45; every face of both halves reached. The 0.5 round came after these runs; it only takes 1.5 mm3 away.
 - For the CAD: `docs/handles/fold/mill/plan/CHANGES.md`. For Gabriel: `docs/handles/fold/mill/PLAN.md`.
@@ -27,7 +27,7 @@ Status: ready. One set of final shapes that fold, hold and can be cut. Knock (40
 | Folded lock (562 N): key / halves / long link | 175 / 149 / 160 MPa | same | 0.38 / 0.33 / 0.35; x 1.17 as HANDLE-EASY-MILL: 0.45 / 0.38 / 0.41 | simulated, one density; one hold at the butt that should carry nothing takes 50 N (9 %) | `fe.json` lock_folded |
 | Arm folded: halves / long link / key | 178 / 93 / 48 MPa | same | 0.39 / 0.20 / 0.11 | simulated, one density | `fe.json` arm_folded |
 | 200 N across the grip at the toe, stop as real contact, sharp edge: right / left | 274, 318, 350 / 274, 315 MPa | same | 0.76 on the third and rising | simulated, NOT converged: a sharp edge on a flat; at (-292.9, 6.9, -21.0) | `fe.json` grip_*_stop* |
-| Same, edge broken by R0.5: right / left | 317 MPa / not solved yet | same | 0.69 / - | simulated, one density (the finest, 0.13 mm at the edge); contact pressure 665 MPa at the edge | `fe.json` grip_right_edge_third |
+| Same, edge broken by R0.5: right / left | 317 / 352 MPa | same | 0.69 / 0.77 | simulated, one density (the finest, 0.13 mm at the edge); NOT shown converged; contact pressure 665 / 658 MPa | `fe.json` grip_*_edge_third |
 | Whole fold, every pair, 47 positions | largest overlap 0.22 mm3, pin B0 in its bore; least gap 0.2 mm, apart from the faces that lock, guide or stop (0 to 0.04) | nothing meets | | simulated, meshes thinned within 0.004 mm | `fold.json` fold |
 | Halves to the bow's side plates; handle pushed 0.45 out of place | 0.44 mm (0.40 drawn); nothing touches | > 0 | | simulated on solids | `fold.json` bow |
 | Left half off sideways, folded | free after pin B, left link, lever, 3 screws | | | simulated on solids | `fold.json` slide |
@@ -65,7 +65,7 @@ All knock values rest on the assumed 400 N at the toe.
 
 - 12-28 Decided: long links' set-screw holes 40 degrees off the arm (30 before), with a 3.2 start spot at the bow end; alternatives 36 (398 MPa), 44 (382), 1.5 without thread; why: lowest, still one tilted set-up, the hex key gets at all of them (`keyreach.json`). Handle end now 10.3 deep: M3x5 and M3x3.
 - 12-28 Decided: the stop face judged with real contact, not a rigid hold; why: a hold's edge gives a number that only grows with the mesh.
-- 12-28 Decided: R0.5 on the stop face's outer edge, both halves; alternatives leave it and call it a contact edge, a bigger front round; why: the sharp edge itself makes the peak endless, the round is cheap and in the same clamping. Its inner edge (|y| 4.2) stays: 200, 234, 226 MPa, settled.
+- 12-28 Decided: R0.5 on the stop face's outer edge, both halves; alternatives leave it and call it a contact edge, a bigger front round; why: a sharp edge makes the peak endless, the round is cheap and in the same clamping. Its inner edge (|y| 4.2) stays: 200, 234, 226 MPa, settled.
 - 12-28 Checked: tongue_down warns "equilibrium 43 %": bookkeeping. Nodes shared by two holds are counted twice; without FIX3's x and z the reactions equal the load (187.9, 68.4 N). HANDLE-EASY-MILL's accepted solves say the same.
 - 12-28 Solves 36 and 44 lost their clients; read from Winder's finished files, deck written again and equal within 1e-5 N.
 
@@ -80,14 +80,13 @@ Fable 5.2, read only, on commit 89836f39; every sum redone here.
 Worth doing: rounder key corner not taken (above); more than 1.0 not taken, the spec's 1 mm is met and every 0.1 costs web; bottoming tap, lever as gauge, "pull with pliers" taken.
 
 ## Next steps
-**Condition for HANDLE-EASY-CAD, before it draws the two grip halves (every other part can go ahead):** read three solves of the stop edge with its R0.5. Pass: all at 391 MPa or less (u 0.85) and each half's two meshes within 5 %. Otherwise stop and bring it back.
-| Case | Key in `C:/PX2work/fe_cache/` | Read it when its `.frd` is there |
+**Condition for HANDLE-EASY-CAD, before it draws the two grip halves (every other part can go ahead):** read the two solves still owed of the stop edge with its R0.5. Pass: all at 391 MPa or less (u 0.85) and each half's two meshes within 5 %. Otherwise stop and bring it back. The finest meshes to compare with: right 317, left 352. If they don't agree, next geometry: R1.0 on that edge, or a longer, flatter front round.
+| Case | Key in `C:/PX2work/fe_cache/` | Read it when its `.frd` is complete (about 85 MB; the right one's folder holds an 80 byte stub of a stopped run) |
 |---|---|---|
-| left, finest | dbbb8f43826b665e | `python docs/handles/fold/mill/plan/orphan.py fe grip_left_edge --third` |
-| right, second mesh | 1142ab8efa8720d7 | `... orphan.py fe grip_right_edge --fine` |
+| right, second mesh | 1142ab8efa8720d7 | `python docs/handles/fold/mill/plan/orphan.py fe grip_right_edge --fine` |
 | left, second mesh | 77e15765cef89263 | `... orphan.py fe grip_left_edge --fine` |
 
-They were sent from this session; if one never comes, send it again: `fe.py <case> <mesh>` with WORK set to `C:/PX2work/wt2/w1/scratch/mill_plan` (as orphan.py does). 30 min each in Winder's long lane. Then fill the row above and the sentence in PLAN.md.
+Both requests (clients 11724 and 11348, now closed) are set aside in Winder's queue by the coordinator; if one never comes, send it again: `fe.py <case> <mesh>` with WORK set to `C:/PX2work/wt2/w1/scratch/mill_plan` (as orphan.py does). 30 min each in Winder's long lane. Then fill the row above and the sentence in PLAN.md.
 - In the solved halves the web is 0.65 (final 0.82, more metal) and the longer crank window and crank slot are missing (only spring force there). `up_bone_<side>.brep` has no R0.5 on the stop edge; `edge_<side>_*.brep` in `scratch/mill_plan/fe` has it.
 - Not replayed here: `hard_spots` stops with an error on the body's middle and on the key with its longer crank slot (it needs a clean solid; the key passed before that slot). Links: only their holes and patched notch corners show up. For those three, reach rests on `rest/reach.json` and HANDLE-EASY-MILL. HANDLE-EASY-CAD repeats both on the saved parts.
 - The work folder is `C:/PX2work/wt2/w1/scratch/mill_plan` (its path is in the cache keys), copy in `C:/PX2work/scratch/backup_mill_plan/mill_plan`.
