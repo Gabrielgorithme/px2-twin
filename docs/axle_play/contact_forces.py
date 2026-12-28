@@ -1,6 +1,6 @@
 """AXLE-PRESS-CHECK: the limb's contact pressure in a CalculiX run, from forces that balance the load instead of CalculiX's printed node pressures.
 
-CalculiX's CPRESS is a node value carried out from the contact points; on pocket.py's 1 mm elements it adds up to 10-45 % more than the load.
+CalculiX's CPRESS is a node value carried out from the contact points; on pocket.py's 1 mm elements it adds up to 30-170 % more than the force on that wall.
 Here: nodal forces F = K u of the limb alone (its displacements, 10-node tets with their curved edges and 4 points, as CalculiX's own), which hold the applied loads exactly;
 then the pressure >= 0, straight-line between corner nodes, whose consistent nodal forces come nearest to F along the surface's normal.
 The means are then taken by LIMB-PRESS's from_ccx, unchanged.

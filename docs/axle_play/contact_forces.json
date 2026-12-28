@@ -623,5 +623,213 @@
     "found": 66.0
    }
   }
+ },
+ "solid_shot": {
+  "key": "ab206221b6ddb3f0",
+  "check": {
+   "sum_of_all_nodal_forces_N": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "biggest_inside_the_limb_N": 0.292,
+   "axle_wall_force_y_N": 620.0,
+   "axle_wall_pressures_add_up_to_N": 725.0,
+   "misfit_pct": 47.1
+  },
+  "printed_cpress": {
+   "mean_1mm": {
+    "MPa": 158.4,
+    "x": 18.3,
+    "s": 12.4,
+    "mouth": 121.4,
+    "free end": 158.4,
+    "cam side": 16.8,
+    "far wall": 0.0
+   },
+   "mean_0.5mm": {
+    "MPa": 219.7,
+    "x": 18.4,
+    "s": 12.5,
+    "mouth": 158.1,
+    "free end": 219.7,
+    "cam side": 24.4,
+    "far wall": 0.0
+   },
+   "mean_2mm": {
+    "MPa": 91.1,
+    "x": 18.1,
+    "s": 12.1,
+    "mouth": 73.5,
+    "free end": 91.1,
+    "cam side": 6.2,
+    "far wall": 0.0
+   },
+   "node_peak_MPa": 275.3,
+   "axle_wall_N": 1677
+  },
+  "from_forces": {
+   "mean_1mm": {
+    "MPa": 64.1,
+    "x": 18.3,
+    "s": -3.1,
+    "mouth": 64.1,
+    "free end": 56.4,
+    "cam side": 13.2,
+    "far wall": 4.8
+   },
+   "mean_0.5mm": {
+    "MPa": 90.7,
+    "x": 18.4,
+    "s": -3.0,
+    "mouth": 90.7,
+    "free end": 66.2,
+    "cam side": 20.3,
+    "far wall": 8.9
+   },
+   "mean_2mm": {
+    "MPa": 33.9,
+    "x": 18.5,
+    "s": -3.8,
+    "mouth": 33.9,
+    "free end": 31.8,
+    "cam side": 4.7,
+    "far wall": 2.5
+   },
+   "node_peak_MPa": 118.2,
+   "axle_wall_N": 673
+  },
+  "own_solver": {
+   "mean_1mm": {
+    "MPa": 55.1,
+    "x": 18.1,
+    "s": -4.5,
+    "mouth": 55.1,
+    "free end": 52.5,
+    "cam side": 36.9,
+    "far wall": 0.0
+   },
+   "mean_0.5mm": {
+    "MPa": 82.7,
+    "x": 18.3,
+    "s": -4.6,
+    "mouth": 82.7,
+    "free end": 81.4,
+    "cam side": 48.5,
+    "far wall": 0.0
+   },
+   "mean_2mm": {
+    "MPa": 29.7,
+    "x": 17.6,
+    "s": -3.8,
+    "mouth": 29.7,
+    "free end": 25.0,
+    "cam side": 18.4,
+    "far wall": 0.0
+   },
+   "node_peak_MPa": 129.0,
+   "node_at": [
+    18.31,
+    -2.5,
+    -4.6
+   ],
+   "axle_wall_N": 712.0,
+   "axle_wall_centre_x": 16.35,
+   "end_rounds_push_z_N": 0.0,
+   "limb_turn_in_clamp_deg": [
+    0.051,
+    0.591,
+    -0.04
+   ]
+  },
+  "wall_bands_z": [
+   -12.5,
+   -10.0,
+   -8.0,
+   -6.0,
+   -4.0,
+   -2.0,
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0,
+   10.0,
+   12.5
+  ],
+  "wall_own": {
+   "total_N": 570,
+   "centre_x": 18.06,
+   "N_per_mm": [
+    0.0,
+    3.0,
+    31.0,
+    57.0,
+    59.0,
+    43.0,
+    18.0,
+    11.0,
+    4.0,
+    0.0,
+    1.0,
+    46.0
+   ],
+   "centre_x_per_band": [
+    null,
+    18.3,
+    18.3,
+    18.1,
+    18.0,
+    18.1,
+    18.2,
+    18.3,
+    18.3,
+    null,
+    null,
+    17.8
+   ]
+  },
+  "wall_calculix": {
+   "total_N": 616,
+   "centre_x": 18.19,
+   "N_per_mm": [
+    0.0,
+    1.0,
+    26.0,
+    51.0,
+    60.0,
+    51.0,
+    22.0,
+    14.0,
+    5.0,
+    2.0,
+    5.0,
+    39.0
+   ],
+   "centre_x_per_band": [
+    null,
+    null,
+    18.4,
+    18.3,
+    18.3,
+    18.2,
+    18.3,
+    18.3,
+    18.3,
+    null,
+    18.3,
+    17.9
+   ]
+  },
+  "recovery_test_flat_wall_only": {
+   "mean_1mm": {
+    "put_on": 55.1,
+    "found": 52.6
+   },
+   "mean_2mm": {
+    "put_on": 29.7,
+    "found": 30.5
+   }
+  }
  }
 }
