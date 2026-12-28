@@ -4111,6 +4111,8 @@ def T129_the_queue_lint_finds_a_key_written_twice_and_a_folder_given_as_a_test()
     for folder in ("tests", "tests/"):
         rc, out = lint(one("tests/test_ok.py " + folder))
         assert rc == 1 and "tests_folder: A" in out, out
+    rc, out = lint(one("tests/test_ok.py").replace('"tier": 2', '"tier": 1, "audit": "full"'))
+    assert rc == 1 and "tier1_audit: A" in out, out
 
 
 @test
