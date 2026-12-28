@@ -3684,9 +3684,11 @@
     "STRING-FRONT",
     "RETAINER-FLAT",
     "BODY-PINS",
+    "TRIGGER-TOUCH",
     "FEWER-SCREWS"
    ],
    "dep_reason": {
+    "TRIGGER-TOUCH": "the arm's or trigger's new edge",
     "CAD-RESYNC-MOUNT": "it reads the CAD in; these parts change after it",
     "SMALL-EDITS-CAD": "it saves the same assemblies and body plates",
     "RISER-FLAT": "depth of the front hole",
@@ -3971,6 +3973,29 @@
    "est_h": 2,
    "mem_class": "medium",
    "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "TRIGGER-TOUCH",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": "read",
+   "priority": 40,
+   "deps": [
+    "SMALL-EDITS-CAD"
+   ],
+   "dep_reason": {
+    "SMALL-EDITS-CAD": "the arms as saved there"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The cocking lever must never press on the trigger",
+   "spec": "run2/specs/TRIGGER-TOUCH.md",
+   "acceptance": [
+    "Worst-case overtravel at the rear stop computed, whether today's shapes could fire while cocking said plainly, a shape with at least 0.5 mm beyond it, and a test that guards it."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 15,
    "audit": "full"
   }
  ]

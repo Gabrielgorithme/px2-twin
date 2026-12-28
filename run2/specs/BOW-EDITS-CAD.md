@@ -42,3 +42,5 @@ The clamp's pocket is drawn from LIMB-PRESS (final shape and any liner), not fro
 More from BODY-PINS' second audit (12-28):
 - The stop bolt is held by shape only once the hub is R5.7. `pivot_arms_edit.py` has never run and finds the hub dimension by trial. After the edit run `stop_cover.py` and a full lever swing on the edited arms: the 0.85 mm cover is a sum, not a read-back.
 - Round the middle plate's pivot hole edge as the arm's (0.3, same tool, same set-up) if BODY-PINS' record allows it: that edge is over yield too when the lever snaps back (u 2.13 at 2708 N, elastic).
+
+From TRIGGER-TOUCH (12-28): draw the edge that keeps the cocking lever off the trigger at the rear stop, sizes in its handoff; read the gap back at the stop and over the last 5 mm.
