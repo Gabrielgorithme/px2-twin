@@ -1,7 +1,7 @@
 # AXLE-PLAY: with the limb's real play the axle is strong enough, but the clamp gets too near the cam in a dry fire; axle 26.3 instead of 26.1, pocket opening stays 0.10
 
 ## Result (sessions 1 and 2, 2026-12-28)
-Status: continue. Only the CalculiX cross-check is missing: it was sent twice and never left Winder's queue. The answer below doesn't wait for it (see "How sure").
+Status: ready. The CalculiX cross-check of the clamp's pocket (spec step 4) is split off by the coordinator (2026-12-28): it was sent twice and never left Winder's queue. It runs before BOW-EDITS-CAD draws the pocket, as AXLE-PRESS-CHECK. Until then the pocket stresses 63.9 (shot) and 96.8 MPa (dry fire) rest on one solver. The answer below doesn't wait for it (see "How sure").
 - **For BOW-EDITS-CAD: pocket ends opened 0.10 mm (0.05-0.15), as LIMB-PRESS. Axle drawn 26.2, cut 26.3 +-0.1** (= both bores' measured depths + 9.2 + 0 to 0.2), ends R1 as before.
 - **Why longer:** at 26.1 the lighter clamp with the opened pocket comes 0.37 of the 0.40 mm towards the cam in a dry fire; at 26.0 it touches (0.41). At 26.3: 0.25; over 26.2-26.4: 0.31-0.20. On heavier loads (rule 28's 4750 N, AXLE-BEND's traces) 0.34 at worst, 0.06 left.
 - **At 26.3-26.4 the axle is up to 0.2 longer than the room between the bore floors.** It holds the clamps up to 0.1 mm further out each; that costs 31-34 N on its ends at full draw.
