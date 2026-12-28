@@ -3679,6 +3679,7 @@
     "RISER-FLAT",
     "LIMBCLAMP-ONE",
     "LIMB-PRESS",
+    "AXLE-PLAY",
     "STRING-FRONT",
     "RETAINER-FLAT",
     "BODY-PINS",
@@ -3690,6 +3691,7 @@
     "RISER-FLAT": "depth of the front hole",
     "LIMBCLAMP-ONE": "its shape",
     "LIMB-PRESS": "the pocket final shape",
+    "AXLE-PLAY": "the final opening and axle length",
     "STRING-FRONT": "a guide change, if one is needed",
     "RETAINER-FLAT": "its shape",
     "BODY-PINS": "its shapes",
@@ -3771,6 +3773,29 @@
    "spec": "run2/specs/STRING-FRONT.md",
    "acceptance": [
     "Touches per bolt, forces, the guide's fatigue margin, and why the two models disagreed."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "AXLE-PLAY",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 26,
+   "deps": [
+    "LIMB-PRESS"
+   ],
+   "dep_reason": {
+    "LIMB-PRESS": "the limb's free turn in the opened pocket"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The cam axle with the limb's real play in the clamp",
+   "spec": "run2/specs/AXLE-PLAY.md",
+   "acceptance": [
+    "Axle bending, the clamp's distance to the cam and limb strain with the real play; final pocket opening and axle length."
    ],
    "est_h": 3,
    "mem_class": "medium",
