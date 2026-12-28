@@ -1,0 +1,12577 @@
+{
+ "label": "simulated, elastic, own solver on CalculiX's decks",
+ "today:0.1:2225:4750:h2.3:oldclamp": {
+  "deck": "CT_today_now_10_4750_h229.inp",
+  "nodes": 24462,
+  "secs": 132,
+  "converged": [
+   true,
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1942.0,
+    4471.0,
+    874.0
+   ],
+   "CS1": [
+    -368.0,
+    -2691.0,
+    132.0
+   ],
+   "CS2": [
+    0.0,
+    -3545.0,
+    -0.0
+   ],
+   "CS3": [
+    -41.0,
+    -3068.0,
+    46.0
+   ],
+   "CS4": [
+    41.0,
+    -2869.0,
+    45.0
+   ]
+  },
+  "faint_spring_N": 180.3453199746152,
+  "tightened": {
+   "inner": {
+    "y": -8.07,
+    "pull_N": 2252,
+    "side_N": 6,
+    "bend_Nmm": 29,
+    "pull_MPa": 448,
+    "bend_MPa": 18,
+    "vm_pull_MPa": 470,
+    "vm_MPa": 488,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.52,
+     "12.9": 0.44
+    }
+   },
+   "outer": {
+    "y": -8.07,
+    "pull_N": 2269,
+    "side_N": 7,
+    "bend_Nmm": 26,
+    "pull_MPa": 451,
+    "bend_MPa": 16,
+    "vm_pull_MPa": 474,
+    "vm_MPa": 489,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.52,
+     "12.9": 0.44
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 163,
+    "at": [
+     3.2,
+     -5.4,
+     -12.9
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 239,
+    "at": [
+     2.5,
+     -11.8,
+     -11.8
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 467,
+    "at": [
+     2.6,
+     -7.2,
+     -13.9
+    ]
+   },
+   "cap_slides_um": [
+    -0.1,
+    -0.0
+   ],
+   "cap_leans_mrad": [
+    0.0,
+    0.0
+   ]
+  },
+  "load": {
+   "inner": {
+    "y": -8.07,
+    "pull_N": 3462,
+    "side_N": 169,
+    "bend_Nmm": 805,
+    "pull_MPa": 688,
+    "bend_MPa": 506,
+    "vm_pull_MPa": 717,
+    "vm_MPa": 1211,
+    "cover": 0.91,
+    "u": {
+     "10.9": 1.29,
+     "12.9": 1.1
+    }
+   },
+   "outer": {
+    "y": -10.68,
+    "pull_N": 3310,
+    "side_N": 65,
+    "bend_Nmm": 408,
+    "pull_MPa": 658,
+    "bend_MPa": 257,
+    "vm_pull_MPa": 678,
+    "vm_MPa": 929,
+    "cover": 0.93,
+    "u": {
+     "10.9": 0.99,
+     "12.9": 0.84
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 402,
+    "at": [
+     18.1,
+     -5.9,
+     -15.3
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 1182,
+    "at": [
+     8.7,
+     -10.5,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 2199,
+    "at": [
+     17.9,
+     -7.5,
+     -17.0
+    ]
+   },
+   "cap_slides_um": [
+    -7.2,
+    -7.2
+   ],
+   "cap_leans_mrad": [
+    4.1,
+    0.27
+   ]
+  },
+  "clamp_spots": {
+   "bore wall, within 0.5": {
+    "vm_MPa": 1642,
+    "at": [
+     12.6,
+     -6.2,
+     -9.4
+    ],
+    "tension_MPa": 285,
+    "tension_at": [
+     7.6,
+     -5.9,
+     -10.1
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 320,
+    "at": [
+     7.6,
+     -6.5,
+     -8.5
+    ],
+    "tension_MPa": 140,
+    "tension_at": [
+     10.0,
+     -5.2,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 474,
+    "at": [
+     13.2,
+     -6.1,
+     -8.8
+    ],
+    "tension_MPa": 415,
+    "tension_at": [
+     10.8,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 432,
+    "at": [
+     10.6,
+     -2.4,
+     -9.6
+    ],
+    "tension_MPa": 451,
+    "tension_at": [
+     10.1,
+     -2.4,
+     -9.2
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 312,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 256,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 131,
+    "at": [
+     18.5,
+     2.6,
+     12.3
+    ],
+    "tension_MPa": 135,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "first try, nose 0.5 thinner or corner held: closed:dry:2.0": {
+  "deck": "closed_dry_2.0.inp",
+  "nodes": 25391,
+  "secs": 49,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1566.0,
+    1788.0,
+    723.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 891,
+    "at": [
+     18.2,
+     -9.0,
+     -17.0
+    ],
+    "tension_MPa": 415,
+    "tension_at": [
+     17.6,
+     -8.8,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 226,
+    "at": [
+     8.6,
+     -13.8,
+     -17.0
+    ],
+    "tension_MPa": 232,
+    "tension_at": [
+     8.6,
+     -13.8,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 1713,
+    "at": [
+     13.0,
+     -7.2,
+     -9.5
+    ],
+    "tension_MPa": 586,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -16.3
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 300,
+    "at": [
+     11.3,
+     -5.0,
+     -8.5
+    ],
+    "tension_MPa": 318,
+    "tension_at": [
+     11.0,
+     -5.1,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 452,
+    "at": [
+     12.1,
+     -4.6,
+     -9.0
+    ],
+    "tension_MPa": 367,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 359,
+    "at": [
+     11.1,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 400,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 269,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 225,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 111,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 108,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "first try, nose 0.5 thinner or corner held: closed:dry:1.4": {
+  "deck": "closed_dry_1.4.inp",
+  "nodes": 47626,
+  "secs": 58,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1565.0,
+    1788.0,
+    726.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 931,
+    "at": [
+     7.1,
+     -9.8,
+     -17.0
+    ],
+    "tension_MPa": 553,
+    "tension_at": [
+     6.3,
+     -7.9,
+     -15.9
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 317,
+    "at": [
+     7.5,
+     -12.9,
+     -17.0
+    ],
+    "tension_MPa": 329,
+    "tension_at": [
+     8.0,
+     -13.1,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 2103,
+    "at": [
+     13.0,
+     -7.2,
+     -9.5
+    ],
+    "tension_MPa": 742,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -16.2
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 269,
+    "at": [
+     9.3,
+     -8.2,
+     -8.5
+    ],
+    "tension_MPa": 281,
+    "tension_at": [
+     10.8,
+     -5.1,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 445,
+    "at": [
+     12.6,
+     -5.0,
+     -8.9
+    ],
+    "tension_MPa": 375,
+    "tension_at": [
+     11.0,
+     -2.4,
+     -9.0
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 369,
+    "at": [
+     10.9,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 425,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -9.5
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 277,
+    "at": [
+     11.0,
+     -5.6,
+     -1.2
+    ],
+    "tension_MPa": 229,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 115,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 117,
+    "tension_at": [
+     17.5,
+     2.6,
+     12.3
+    ]
+   }
+  }
+ },
+ "first try, nose 0.5 thinner or corner held: closed:shot:2.0": {
+  "deck": "closed_shot_2.0.inp",
+  "nodes": 25332,
+  "secs": 39,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    667.0,
+    760.0,
+    160.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 445,
+    "at": [
+     7.9,
+     -10.7,
+     -17.0
+    ],
+    "tension_MPa": 209,
+    "tension_at": [
+     17.6,
+     -8.8,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 115,
+    "at": [
+     6.0,
+     -12.5,
+     -17.0
+    ],
+    "tension_MPa": 119,
+    "tension_at": [
+     6.6,
+     -13.0,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 736,
+    "at": [
+     7.9,
+     -9.9,
+     -17.0
+    ],
+    "tension_MPa": 279,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -16.3
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 131,
+    "at": [
+     10.4,
+     -8.0,
+     -7.5
+    ],
+    "tension_MPa": 162,
+    "tension_at": [
+     11.0,
+     -5.1,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 229,
+    "at": [
+     12.1,
+     -4.6,
+     -9.0
+    ],
+    "tension_MPa": 166,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 165,
+    "at": [
+     11.1,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 180,
+    "tension_at": [
+     11.1,
+     -2.4,
+     -10.1
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 117,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 97,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 47,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 47,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "first try, nose 0.5 thinner or corner held: closed:dry:2.0:ep": {
+  "deck": "closed_dry_2.0_ep.inp",
+  "nodes": 25407,
+  "secs": 147,
+  "converged": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1564.0,
+    1790.0,
+    745.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "volume_over_0p1pct_mm3": 7.167,
+    "volume_over_1pct_mm3": 1.378,
+    "highest_pct": 4.48,
+    "deepest_over_0p1pct_mm": 0.87,
+    "deepest_over_1pct_mm": 0.58,
+    "highest_in_tension_pct": 0.0
+   },
+   "mouth": {
+    "volume_over_0p1pct_mm3": 5.081,
+    "volume_over_1pct_mm3": 1.116,
+    "highest_pct": 1.97,
+    "deepest_over_0p1pct_mm": 5.03,
+    "deepest_over_1pct_mm": 0.34,
+    "highest_in_tension_pct": 0.52
+   },
+   "anywhere else": {
+    "volume_over_0p1pct_mm3": 4.223,
+    "volume_over_1pct_mm3": 0.878,
+    "highest_pct": 2.0,
+    "deepest_over_0p1pct_mm": 6.98,
+    "deepest_over_1pct_mm": 6.84,
+    "highest_in_tension_pct": 1.52
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 463,
+    "at": [
+     5.9,
+     -8.4,
+     -17.0
+    ],
+    "tension_MPa": 338,
+    "tension_at": [
+     6.3,
+     -7.7,
+     -16.8
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 259,
+    "at": [
+     8.6,
+     -13.8,
+     -17.0
+    ],
+    "tension_MPa": 265,
+    "tension_at": [
+     8.6,
+     -13.8,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 486,
+    "at": [
+     8.2,
+     -10.2,
+     -17.0
+    ],
+    "tension_MPa": 494,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -16.3
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 337,
+    "at": [
+     11.6,
+     -5.2,
+     -8.5
+    ],
+    "tension_MPa": 285,
+    "tension_at": [
+     11.0,
+     -5.1,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 428,
+    "at": [
+     13.1,
+     -6.1,
+     -8.9
+    ],
+    "tension_MPa": 381,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 393,
+    "at": [
+     10.5,
+     -2.4,
+     -9.9
+    ],
+    "tension_MPa": 450,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 266,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 224,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 113,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 110,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "first try, M3 x 8 in a 7.55 cap: sunk:0.1:3200:4750:h2.3": {
+  "deck": "ACF_CT_sunk_one_10_4750_h229.inp",
+  "nodes": 25038,
+  "secs": 99,
+  "converged": [
+   true,
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1916.0,
+    4214.0,
+    972.0
+   ],
+   "CS1": [
+    -350.0,
+    -2425.0,
+    84.0
+   ],
+   "CS2": [
+    0.0,
+    -5053.0,
+    -0.0
+   ],
+   "CS3": [
+    -0.0,
+    -3754.0,
+    -0.0
+   ],
+   "CS4": [
+    0.0,
+    -3725.0,
+    -0.0
+   ]
+  },
+  "faint_spring_N": 113.2972315676124,
+  "tightened": {
+   "inner": {
+    "y": -9.93,
+    "pull_N": 3702,
+    "side_N": 6,
+    "bend_Nmm": 46,
+    "pull_MPa": 736,
+    "bend_MPa": 29,
+    "vm_pull_MPa": 764,
+    "vm_MPa": 792,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.84,
+     "12.9": 0.72
+    }
+   },
+   "outer": {
+    "y": -10.84,
+    "pull_N": 3679,
+    "side_N": 16,
+    "bend_Nmm": 38,
+    "pull_MPa": 731,
+    "bend_MPa": 24,
+    "vm_pull_MPa": 761,
+    "vm_MPa": 784,
+    "cover": 0.93,
+    "u": {
+     "10.9": 0.83,
+     "12.9": 0.71
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 157,
+    "at": [
+     2.9,
+     -4.6,
+     -12.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 207,
+    "at": [
+     2.9,
+     -12.0,
+     -14.8
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 715,
+    "at": [
+     17.4,
+     -7.2,
+     -12.4
+    ]
+   },
+   "cap_slides_um": [
+    -0.0,
+    0.0
+   ],
+   "cap_leans_mrad": [
+    -0.11,
+    -0.0
+   ]
+  },
+  "load": {
+   "inner": {
+    "y": -8.11,
+    "pull_N": 4057,
+    "side_N": 130,
+    "bend_Nmm": 307,
+    "pull_MPa": 807,
+    "bend_MPa": 193,
+    "vm_pull_MPa": 844,
+    "vm_MPa": 1030,
+    "cover": 0.91,
+    "u": {
+     "10.9": 1.1,
+     "12.9": 0.94
+    }
+   },
+   "outer": {
+    "y": -10.84,
+    "pull_N": 4033,
+    "side_N": 79,
+    "bend_Nmm": 209,
+    "pull_MPa": 802,
+    "bend_MPa": 131,
+    "vm_pull_MPa": 834,
+    "vm_MPa": 961,
+    "cover": 0.93,
+    "u": {
+     "10.9": 1.02,
+     "12.9": 0.87
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 253,
+    "at": [
+     18.5,
+     -2.4,
+     -10.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 1130,
+    "at": [
+     8.7,
+     -10.5,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 2117,
+    "at": [
+     19.5,
+     -5.7,
+     -17.0
+    ]
+   },
+   "cap_slides_um": [
+    -5.0,
+    -1.2
+   ],
+   "cap_leans_mrad": [
+    0.35,
+    0.04
+   ]
+  },
+  "clamp_spots": {
+   "bore wall, within 0.5": {
+    "vm_MPa": 909,
+    "at": [
+     12.1,
+     -5.6,
+     -9.5
+    ],
+    "tension_MPa": 256,
+    "tension_at": [
+     7.7,
+     -5.7,
+     -10.3
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 296,
+    "at": [
+     13.0,
+     -7.5,
+     -8.5
+    ],
+    "tension_MPa": 181,
+    "tension_at": [
+     9.7,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 358,
+    "at": [
+     8.5,
+     -4.4,
+     -8.7
+    ],
+    "tension_MPa": 346,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -8.8
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 393,
+    "at": [
+     10.9,
+     -2.4,
+     -9.6
+    ],
+    "tension_MPa": 403,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -9.6
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 302,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 228,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 109,
+    "at": [
+     18.3,
+     2.6,
+     12.3
+    ],
+    "tension_MPa": 106,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "first try, M3 x 8 in a 7.55 cap: sunk:0.2:1750:4750:h2.3": {
+  "deck": "ACF_CT_sunk_one_20_4750_h229.inp",
+  "nodes": 25009,
+  "secs": 118,
+  "converged": [
+   true,
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1897.0,
+    4238.0,
+    954.0
+   ],
+   "CS1": [
+    -329.0,
+    -2452.0,
+    106.0
+   ],
+   "CS2": [
+    0.0,
+    -2835.0,
+    -0.0
+   ],
+   "CS3": [
+    -0.0,
+    -2676.0,
+    -0.0
+   ],
+   "CS4": [
+    0.0,
+    -2611.0,
+    -0.0
+   ]
+  },
+  "faint_spring_N": 116.42117339455793,
+  "tightened": {
+   "inner": {
+    "y": -9.93,
+    "pull_N": 2082,
+    "side_N": 3,
+    "bend_Nmm": 24,
+    "pull_MPa": 414,
+    "bend_MPa": 15,
+    "vm_pull_MPa": 454,
+    "vm_MPa": 468,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.5,
+     "12.9": 0.43
+    }
+   },
+   "outer": {
+    "y": -9.93,
+    "pull_N": 2066,
+    "side_N": 2,
+    "bend_Nmm": 23,
+    "pull_MPa": 411,
+    "bend_MPa": 14,
+    "vm_pull_MPa": 451,
+    "vm_MPa": 464,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.49,
+     "12.9": 0.42
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 88,
+    "at": [
+     2.9,
+     -4.6,
+     -12.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 149,
+    "at": [
+     7.7,
+     -9.7,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 405,
+    "at": [
+     4.4,
+     -7.2,
+     -12.4
+    ]
+   },
+   "cap_slides_um": [
+    -0.0,
+    0.0
+   ],
+   "cap_leans_mrad": [
+    -0.06,
+    0.0
+   ]
+  },
+  "load": {
+   "inner": {
+    "y": -8.11,
+    "pull_N": 2889,
+    "side_N": 124,
+    "bend_Nmm": 422,
+    "pull_MPa": 574,
+    "bend_MPa": 265,
+    "vm_pull_MPa": 618,
+    "vm_MPa": 870,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.93,
+     "12.9": 0.79
+    }
+   },
+   "outer": {
+    "y": -10.84,
+    "pull_N": 2829,
+    "side_N": 84,
+    "bend_Nmm": 303,
+    "pull_MPa": 562,
+    "bend_MPa": 190,
+    "vm_pull_MPa": 602,
+    "vm_MPa": 783,
+    "cover": 0.93,
+    "u": {
+     "10.9": 0.83,
+     "12.9": 0.71
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 257,
+    "at": [
+     18.5,
+     -2.4,
+     -10.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 1147,
+    "at": [
+     8.7,
+     -10.5,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 2145,
+    "at": [
+     19.5,
+     -5.7,
+     -17.0
+    ]
+   },
+   "cap_slides_um": [
+    -4.7,
+    -4.8
+   ],
+   "cap_leans_mrad": [
+    1.13,
+    0.08
+   ]
+  },
+  "clamp_spots": {
+   "bore wall, within 0.5": {
+    "vm_MPa": 974,
+    "at": [
+     13.0,
+     -7.5,
+     -9.5
+    ],
+    "tension_MPa": 261,
+    "tension_at": [
+     13.0,
+     -7.5,
+     -9.5
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 310,
+    "at": [
+     13.0,
+     -7.5,
+     -8.5
+    ],
+    "tension_MPa": 189,
+    "tension_at": [
+     9.7,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 364,
+    "at": [
+     8.5,
+     -4.4,
+     -8.7
+    ],
+    "tension_MPa": 354,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -8.8
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 405,
+    "at": [
+     10.9,
+     -2.4,
+     -9.6
+    ],
+    "tension_MPa": 413,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -9.6
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 313,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 238,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 112,
+    "at": [
+     18.3,
+     2.6,
+     12.3
+    ],
+    "tension_MPa": 110,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "first try, M3 x 8 in a 7.55 cap: sunk:0.1:2510:4750:h2.3": {
+  "deck": "sunk_0.1_2510_4750_h2.3.inp",
+  "nodes": 24974,
+  "secs": 85,
+  "converged": [
+   true,
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1872.0,
+    4234.0,
+    986.0
+   ],
+   "CS1": [
+    -303.0,
+    -2448.0,
+    89.0
+   ],
+   "CS2": [
+    0.0,
+    -3836.0,
+    -0.0
+   ],
+   "CS3": [
+    0.0,
+    -3163.0,
+    -0.0
+   ],
+   "CS4": [
+    0.0,
+    -3121.0,
+    -0.0
+   ]
+  },
+  "tightened": {
+   "inner": {
+    "y": -9.93,
+    "pull_N": 2928,
+    "side_N": 4,
+    "bend_Nmm": 37,
+    "pull_MPa": 582,
+    "bend_MPa": 23,
+    "vm_pull_MPa": 604,
+    "vm_MPa": 627,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.67,
+     "12.9": 0.57
+    }
+   },
+   "outer": {
+    "y": -10.84,
+    "pull_N": 2908,
+    "side_N": 13,
+    "bend_Nmm": 31,
+    "pull_MPa": 578,
+    "bend_MPa": 19,
+    "vm_pull_MPa": 601,
+    "vm_MPa": 620,
+    "cover": 0.93,
+    "u": {
+     "10.9": 0.66,
+     "12.9": 0.56
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 125,
+    "at": [
+     2.9,
+     -4.6,
+     -12.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 165,
+    "at": [
+     2.9,
+     -12.0,
+     -14.8
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 579,
+    "at": [
+     4.4,
+     -7.2,
+     -12.4
+    ]
+   },
+   "cap_slides_um": [
+    -0.0,
+    0.0
+   ],
+   "cap_leans_mrad": [
+    -0.09,
+    0.0
+   ]
+  },
+  "load": {
+   "inner": {
+    "y": -8.11,
+    "pull_N": 3420,
+    "side_N": 150,
+    "bend_Nmm": 379,
+    "pull_MPa": 680,
+    "bend_MPa": 238,
+    "vm_pull_MPa": 712,
+    "vm_MPa": 942,
+    "cover": 0.91,
+    "u": {
+     "10.9": 1.0,
+     "12.9": 0.86
+    }
+   },
+   "outer": {
+    "y": -10.84,
+    "pull_N": 3380,
+    "side_N": 89,
+    "bend_Nmm": 262,
+    "pull_MPa": 672,
+    "bend_MPa": 164,
+    "vm_pull_MPa": 699,
+    "vm_MPa": 858,
+    "cover": 0.93,
+    "u": {
+     "10.9": 0.91,
+     "12.9": 0.78
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 257,
+    "at": [
+     18.5,
+     -2.4,
+     -10.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 1136,
+    "at": [
+     8.7,
+     -10.5,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 2181,
+    "at": [
+     19.5,
+     -5.7,
+     -17.0
+    ]
+   },
+   "cap_slides_um": [
+    -6.6,
+    -1.3
+   ],
+   "cap_leans_mrad": [
+    0.6,
+    0.05
+   ]
+  },
+  "clamp_spots": {
+   "bore wall, within 0.5": {
+    "vm_MPa": 943,
+    "at": [
+     13.0,
+     -7.5,
+     -9.5
+    ],
+    "tension_MPa": 256,
+    "tension_at": [
+     13.0,
+     -7.5,
+     -9.5
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 308,
+    "at": [
+     8.8,
+     -5.0,
+     -8.5
+    ],
+    "tension_MPa": 182,
+    "tension_at": [
+     9.7,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 354,
+    "at": [
+     13.2,
+     -5.2,
+     -8.9
+    ],
+    "tension_MPa": 352,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -8.8
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 400,
+    "at": [
+     10.9,
+     -2.4,
+     -9.6
+    ],
+    "tension_MPa": 409,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -9.6
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 316,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 236,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 112,
+    "at": [
+     18.3,
+     2.6,
+     12.3
+    ],
+    "tension_MPa": 109,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "first try, M3 x 8 in a 7.55 cap: sunk:0.2:1340:4750:h2.3": {
+  "deck": "sunk_0.2_1340_4750_h2.3.inp",
+  "nodes": 24996,
+  "secs": 120,
+  "converged": [
+   true,
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1864.0,
+    4209.0,
+    963.0
+   ],
+   "CS1": [
+    -295.0,
+    -2424.0,
+    109.0
+   ],
+   "CS2": [
+    -0.0,
+    -2392.0,
+    -0.0
+   ],
+   "CS3": [
+    0.0,
+    -2445.0,
+    -0.0
+   ],
+   "CS4": [
+    0.0,
+    -2371.0,
+    -0.0
+   ]
+  },
+  "tightened": {
+   "inner": {
+    "y": -9.93,
+    "pull_N": 1614,
+    "side_N": 3,
+    "bend_Nmm": 19,
+    "pull_MPa": 321,
+    "bend_MPa": 12,
+    "vm_pull_MPa": 351,
+    "vm_MPa": 363,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.39,
+     "12.9": 0.33
+    }
+   },
+   "outer": {
+    "y": -10.84,
+    "pull_N": 1602,
+    "side_N": 8,
+    "bend_Nmm": 18,
+    "pull_MPa": 319,
+    "bend_MPa": 12,
+    "vm_pull_MPa": 350,
+    "vm_MPa": 360,
+    "cover": 0.93,
+    "u": {
+     "10.9": 0.38,
+     "12.9": 0.33
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 69,
+    "at": [
+     2.9,
+     -4.6,
+     -12.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 151,
+    "at": [
+     7.7,
+     -9.7,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 315,
+    "at": [
+     4.4,
+     -7.2,
+     -12.4
+    ]
+   },
+   "cap_slides_um": [
+    -0.0,
+    -0.0
+   ],
+   "cap_leans_mrad": [
+    -0.05,
+    0.0
+   ]
+  },
+  "load": {
+   "inner": {
+    "y": -8.11,
+    "pull_N": 2643,
+    "side_N": 149,
+    "bend_Nmm": 492,
+    "pull_MPa": 525,
+    "bend_MPa": 309,
+    "vm_pull_MPa": 560,
+    "vm_MPa": 857,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.91,
+     "12.9": 0.78
+    }
+   },
+   "outer": {
+    "y": -10.84,
+    "pull_N": 2569,
+    "side_N": 86,
+    "bend_Nmm": 353,
+    "pull_MPa": 511,
+    "bend_MPa": 222,
+    "vm_pull_MPa": 539,
+    "vm_MPa": 753,
+    "cover": 0.93,
+    "u": {
+     "10.9": 0.8,
+     "12.9": 0.68
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 256,
+    "at": [
+     18.5,
+     -2.4,
+     -10.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 1139,
+    "at": [
+     8.7,
+     -10.5,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 2161,
+    "at": [
+     19.5,
+     -5.7,
+     -17.0
+    ]
+   },
+   "cap_slides_um": [
+    -5.8,
+    -5.0
+   ],
+   "cap_leans_mrad": [
+    1.51,
+    0.09
+   ]
+  },
+  "clamp_spots": {
+   "bore wall, within 0.5": {
+    "vm_MPa": 1125,
+    "at": [
+     13.0,
+     -7.5,
+     -9.5
+    ],
+    "tension_MPa": 280,
+    "tension_at": [
+     13.0,
+     -7.5,
+     -9.5
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 312,
+    "at": [
+     13.0,
+     -7.5,
+     -8.5
+    ],
+    "tension_MPa": 184,
+    "tension_at": [
+     9.7,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 355,
+    "at": [
+     13.2,
+     -5.2,
+     -8.9
+    ],
+    "tension_MPa": 356,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -8.8
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 405,
+    "at": [
+     10.9,
+     -2.4,
+     -9.6
+    ],
+    "tension_MPa": 413,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -9.6
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 316,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 240,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 108,
+    "at": [
+     18.3,
+     2.6,
+     12.3
+    ],
+    "tension_MPa": 108,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "first try, M3 x 8 in a 7.55 cap: sunk:0.1:2276:4750:h2.3": {
+  "deck": "sunk_0.1_2276_4750_h2.3.inp",
+  "nodes": 24983,
+  "secs": 162,
+  "converged": [
+   true,
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1854.0,
+    4222.0,
+    987.0
+   ],
+   "CS1": [
+    -286.0,
+    -2436.0,
+    91.0
+   ],
+   "CS2": [
+    0.0,
+    -3488.0,
+    -0.0
+   ],
+   "CS3": [
+    0.0,
+    -2985.0,
+    -0.0
+   ],
+   "CS4": [
+    0.0,
+    -2939.0,
+    -0.0
+   ]
+  },
+  "tightened": {
+   "inner": {
+    "y": -9.93,
+    "pull_N": 2664,
+    "side_N": 4,
+    "bend_Nmm": 33,
+    "pull_MPa": 530,
+    "bend_MPa": 21,
+    "vm_pull_MPa": 550,
+    "vm_MPa": 570,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.61,
+     "12.9": 0.52
+    }
+   },
+   "outer": {
+    "y": -9.93,
+    "pull_N": 2652,
+    "side_N": 3,
+    "bend_Nmm": 29,
+    "pull_MPa": 527,
+    "bend_MPa": 18,
+    "vm_pull_MPa": 547,
+    "vm_MPa": 565,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.6,
+     "12.9": 0.51
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 114,
+    "at": [
+     2.9,
+     -4.6,
+     -12.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 150,
+    "at": [
+     2.9,
+     -12.0,
+     -14.8
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 516,
+    "at": [
+     4.4,
+     -7.2,
+     -12.4
+    ]
+   },
+   "cap_slides_um": [
+    -0.0,
+    0.0
+   ],
+   "cap_leans_mrad": [
+    -0.08,
+    0.0
+   ]
+  },
+  "load": {
+   "inner": {
+    "y": -8.11,
+    "pull_N": 3228,
+    "side_N": 157,
+    "bend_Nmm": 411,
+    "pull_MPa": 642,
+    "bend_MPa": 258,
+    "vm_pull_MPa": 672,
+    "vm_MPa": 922,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.98,
+     "12.9": 0.84
+    }
+   },
+   "outer": {
+    "y": -10.84,
+    "pull_N": 3180,
+    "side_N": 89,
+    "bend_Nmm": 276,
+    "pull_MPa": 632,
+    "bend_MPa": 173,
+    "vm_pull_MPa": 656,
+    "vm_MPa": 825,
+    "cover": 0.93,
+    "u": {
+     "10.9": 0.88,
+     "12.9": 0.75
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 258,
+    "at": [
+     18.5,
+     -2.4,
+     -10.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 1139,
+    "at": [
+     8.7,
+     -10.5,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 2191,
+    "at": [
+     19.5,
+     -5.7,
+     -17.0
+    ]
+   },
+   "cap_slides_um": [
+    -7.1,
+    -1.3
+   ],
+   "cap_leans_mrad": [
+    0.72,
+    0.06
+   ]
+  },
+  "clamp_spots": {
+   "bore wall, within 0.5": {
+    "vm_MPa": 954,
+    "at": [
+     13.0,
+     -7.5,
+     -9.5
+    ],
+    "tension_MPa": 258,
+    "tension_at": [
+     13.0,
+     -7.5,
+     -9.5
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 308,
+    "at": [
+     13.0,
+     -7.5,
+     -8.5
+    ],
+    "tension_MPa": 181,
+    "tension_at": [
+     9.7,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 353,
+    "at": [
+     13.2,
+     -5.2,
+     -8.9
+    ],
+    "tension_MPa": 352,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -8.8
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 401,
+    "at": [
+     10.9,
+     -2.4,
+     -9.6
+    ],
+    "tension_MPa": 409,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -9.6
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 317,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 238,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 112,
+    "at": [
+     18.3,
+     2.6,
+     12.3
+    ],
+    "tension_MPa": 108,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "first try, M3 x 8 in a 7.55 cap: sunk:0.2:1250:4750:h2.3": {
+  "deck": "sunk_0.2_1250_4750_h2.3.inp",
+  "nodes": 25033,
+  "secs": 194,
+  "converged": [
+   true,
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1860.0,
+    4249.0,
+    949.0
+   ],
+   "CS1": [
+    -293.0,
+    -2462.0,
+    108.0
+   ],
+   "CS2": [
+    0.0,
+    -2316.0,
+    0.0
+   ],
+   "CS3": [
+    -0.0,
+    -2437.0,
+    0.0
+   ],
+   "CS4": [
+    0.0,
+    -2341.0,
+    -0.0
+   ]
+  },
+  "tightened": {
+   "inner": {
+    "y": -9.93,
+    "pull_N": 1514,
+    "side_N": 4,
+    "bend_Nmm": 19,
+    "pull_MPa": 301,
+    "bend_MPa": 12,
+    "vm_pull_MPa": 329,
+    "vm_MPa": 340,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.36,
+     "12.9": 0.31
+    }
+   },
+   "outer": {
+    "y": -10.84,
+    "pull_N": 1502,
+    "side_N": 6,
+    "bend_Nmm": 16,
+    "pull_MPa": 299,
+    "bend_MPa": 10,
+    "vm_pull_MPa": 328,
+    "vm_MPa": 337,
+    "cover": 0.93,
+    "u": {
+     "10.9": 0.36,
+     "12.9": 0.31
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 64,
+    "at": [
+     2.9,
+     -4.6,
+     -12.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 150,
+    "at": [
+     7.7,
+     -9.7,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 292,
+    "at": [
+     4.4,
+     -7.2,
+     -12.4
+    ]
+   },
+   "cap_slides_um": [
+    -0.0,
+    -0.0
+   ],
+   "cap_leans_mrad": [
+    -0.04,
+    0.0
+   ]
+  },
+  "load": {
+   "inner": {
+    "y": -8.11,
+    "pull_N": 2635,
+    "side_N": 150,
+    "bend_Nmm": 515,
+    "pull_MPa": 524,
+    "bend_MPa": 324,
+    "vm_pull_MPa": 555,
+    "vm_MPa": 867,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.92,
+     "12.9": 0.79
+    }
+   },
+   "outer": {
+    "y": -10.84,
+    "pull_N": 2539,
+    "side_N": 90,
+    "bend_Nmm": 371,
+    "pull_MPa": 505,
+    "bend_MPa": 233,
+    "vm_pull_MPa": 531,
+    "vm_MPa": 756,
+    "cover": 0.93,
+    "u": {
+     "10.9": 0.8,
+     "12.9": 0.69
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 260,
+    "at": [
+     18.5,
+     -2.4,
+     -10.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 1152,
+    "at": [
+     8.7,
+     -10.5,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 2256,
+    "at": [
+     19.5,
+     -5.7,
+     -17.0
+    ]
+   },
+   "cap_slides_um": [
+    -6.0,
+    -5.3
+   ],
+   "cap_leans_mrad": [
+    1.67,
+    0.1
+   ]
+  },
+  "clamp_spots": {
+   "bore wall, within 0.5": {
+    "vm_MPa": 1096,
+    "at": [
+     13.0,
+     -7.5,
+     -9.5
+    ],
+    "tension_MPa": 277,
+    "tension_at": [
+     13.0,
+     -7.5,
+     -9.5
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 315,
+    "at": [
+     13.0,
+     -7.5,
+     -8.5
+    ],
+    "tension_MPa": 187,
+    "tension_at": [
+     9.7,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 358,
+    "at": [
+     13.2,
+     -5.2,
+     -8.9
+    ],
+    "tension_MPa": 360,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -8.8
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 412,
+    "at": [
+     10.9,
+     -2.4,
+     -9.6
+    ],
+    "tension_MPa": 418,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -9.6
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 321,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 244,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 113,
+    "at": [
+     18.3,
+     2.6,
+     12.3
+    ],
+    "tension_MPa": 112,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "first try, M3 x 8 in a 7.55 cap: sunk:0.1:2276:2020:h2.3": {
+  "deck": "sunk_0.1_2276_2020_h2.3.inp",
+  "nodes": 25062,
+  "secs": 188,
+  "converged": [
+   true,
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    987.0,
+    1758.0,
+    278.0
+   ],
+   "CS1": [
+    -320.0,
+    -999.0,
+    13.0
+   ],
+   "CS2": [
+    -0.0,
+    -4093.0,
+    -0.0
+   ],
+   "CS3": [
+    0.0,
+    -2558.0,
+    -0.0
+   ],
+   "CS4": [
+    0.0,
+    -2534.0,
+    -0.0
+   ]
+  },
+  "tightened": {
+   "inner": {
+    "y": -9.93,
+    "pull_N": 2659,
+    "side_N": 3,
+    "bend_Nmm": 33,
+    "pull_MPa": 529,
+    "bend_MPa": 21,
+    "vm_pull_MPa": 549,
+    "vm_MPa": 569,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.61,
+     "12.9": 0.52
+    }
+   },
+   "outer": {
+    "y": -10.84,
+    "pull_N": 2641,
+    "side_N": 10,
+    "bend_Nmm": 27,
+    "pull_MPa": 525,
+    "bend_MPa": 17,
+    "vm_pull_MPa": 546,
+    "vm_MPa": 562,
+    "cover": 0.93,
+    "u": {
+     "10.9": 0.6,
+     "12.9": 0.51
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 109,
+    "at": [
+     2.9,
+     -4.6,
+     -12.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 149,
+    "at": [
+     2.9,
+     -12.0,
+     -14.8
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 509,
+    "at": [
+     4.4,
+     -7.2,
+     -12.4
+    ]
+   },
+   "cap_slides_um": [
+    -0.0,
+    0.0
+   ],
+   "cap_leans_mrad": [
+    -0.08,
+    -0.0
+   ]
+  },
+  "load": {
+   "inner": {
+    "y": -8.11,
+    "pull_N": 2766,
+    "side_N": 63,
+    "bend_Nmm": 127,
+    "pull_MPa": 550,
+    "bend_MPa": 80,
+    "vm_pull_MPa": 575,
+    "vm_MPa": 652,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.69,
+     "12.9": 0.59
+    }
+   },
+   "outer": {
+    "y": -10.84,
+    "pull_N": 2741,
+    "side_N": 43,
+    "bend_Nmm": 93,
+    "pull_MPa": 545,
+    "bend_MPa": 58,
+    "vm_pull_MPa": 568,
+    "vm_MPa": 624,
+    "cover": 0.93,
+    "u": {
+     "10.9": 0.66,
+     "12.9": 0.57
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 146,
+    "at": [
+     15.9,
+     -4.6,
+     -12.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 689,
+    "at": [
+     8.7,
+     -10.5,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 878,
+    "at": [
+     19.5,
+     -5.7,
+     -17.0
+    ]
+   },
+   "cap_slides_um": [
+    -2.5,
+    -0.3
+   ],
+   "cap_leans_mrad": [
+    0.02,
+    0.03
+   ]
+  },
+  "clamp_spots": {
+   "bore wall, within 0.5": {
+    "vm_MPa": 460,
+    "at": [
+     12.1,
+     -5.6,
+     -9.5
+    ],
+    "tension_MPa": 106,
+    "tension_at": [
+     7.7,
+     -5.7,
+     -10.3
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 126,
+    "at": [
+     13.0,
+     -7.5,
+     -8.5
+    ],
+    "tension_MPa": 77,
+    "tension_at": [
+     10.3,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 175,
+    "at": [
+     13.2,
+     -5.2,
+     -8.9
+    ],
+    "tension_MPa": 148,
+    "tension_at": [
+     12.1,
+     -2.4,
+     -8.8
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 170,
+    "at": [
+     10.9,
+     -2.4,
+     -9.6
+    ],
+    "tension_MPa": 173,
+    "tension_at": [
+     11.5,
+     -2.4,
+     -9.7
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 133,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 96,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 47,
+    "at": [
+     18.3,
+     2.6,
+     12.3
+    ],
+    "tension_MPa": 46,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "first try, M3 x 8 in a 7.55 cap: sunk:0.1:2276:4750:h1.7": {
+  "deck": "sunk_0.1_2276_4750_h1.7.inp",
+  "nodes": 39102,
+  "secs": 283,
+  "converged": [
+   true,
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    2037.0,
+    4228.0,
+    840.0
+   ],
+   "CS1": [
+    -462.0,
+    -2449.0,
+    106.0
+   ],
+   "CS2": [
+    -0.0,
+    -3466.0,
+    -0.0
+   ],
+   "CS3": [
+    0.0,
+    -3017.0,
+    0.0
+   ],
+   "CS4": [
+    -0.0,
+    -2897.0,
+    -0.0
+   ]
+  },
+  "tightened": {
+   "inner": {
+    "y": -8.11,
+    "pull_N": 2633,
+    "side_N": 5,
+    "bend_Nmm": 13,
+    "pull_MPa": 523,
+    "bend_MPa": 8,
+    "vm_pull_MPa": 544,
+    "vm_MPa": 552,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.59,
+     "12.9": 0.5
+    }
+   },
+   "outer": {
+    "y": -8.11,
+    "pull_N": 2618,
+    "side_N": 3,
+    "bend_Nmm": 14,
+    "pull_MPa": 520,
+    "bend_MPa": 9,
+    "vm_pull_MPa": 541,
+    "vm_MPa": 549,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.58,
+     "12.9": 0.5
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 114,
+    "at": [
+     2.9,
+     -4.6,
+     -12.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 199,
+    "at": [
+     7.9,
+     -9.9,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 473,
+    "at": [
+     4.2,
+     -7.2,
+     -14.3
+    ]
+   },
+   "cap_slides_um": [
+    -0.0,
+    0.0
+   ],
+   "cap_leans_mrad": [
+    -0.07,
+    0.0
+   ]
+  },
+  "load": {
+   "inner": {
+    "y": -8.11,
+    "pull_N": 3195,
+    "side_N": 272,
+    "bend_Nmm": 577,
+    "pull_MPa": 635,
+    "bend_MPa": 363,
+    "vm_pull_MPa": 679,
+    "vm_MPa": 1026,
+    "cover": 0.95,
+    "u": {
+     "10.9": 1.09,
+     "12.9": 0.93
+    }
+   },
+   "outer": {
+    "y": -10.84,
+    "pull_N": 3037,
+    "side_N": 156,
+    "bend_Nmm": 343,
+    "pull_MPa": 604,
+    "bend_MPa": 216,
+    "vm_pull_MPa": 636,
+    "vm_MPa": 843,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.9,
+     "12.9": 0.77
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 276,
+    "at": [
+     13.5,
+     -4.4,
+     -10.9
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 1233,
+    "at": [
+     9.4,
+     -10.7,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 1973,
+    "at": [
+     13.0,
+     -7.5,
+     -9.5
+    ]
+   },
+   "cap_slides_um": [
+    -14.8,
+    2.2
+   ],
+   "cap_leans_mrad": [
+    0.52,
+    0.1
+   ]
+  },
+  "clamp_spots": {
+   "bore wall, within 0.5": {
+    "vm_MPa": 2024,
+    "at": [
+     13.0,
+     -7.2,
+     -9.5
+    ],
+    "tension_MPa": 227,
+    "tension_at": [
+     7.8,
+     -5.7,
+     -10.6
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 335,
+    "at": [
+     12.4,
+     -5.8,
+     -8.5
+    ],
+    "tension_MPa": 171,
+    "tension_at": [
+     9.2,
+     -5.3,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 462,
+    "at": [
+     11.6,
+     -4.4,
+     -8.9
+    ],
+    "tension_MPa": 385,
+    "tension_at": [
+     10.3,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 391,
+    "at": [
+     10.0,
+     -2.4,
+     -9.6
+    ],
+    "tension_MPa": 432,
+    "tension_at": [
+     10.0,
+     -2.4,
+     -9.6
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 245,
+    "at": [
+     10.6,
+     -5.6,
+     -1.4
+    ],
+    "tension_MPa": 241,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 104,
+    "at": [
+     8.6,
+     4.6,
+     0.6
+    ],
+    "tension_MPa": 109,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "second try, floor 1.0 thick: closed:dry:2.0:ep": {
+  "deck": "closed_dry_2.0_ep.inp",
+  "nodes": 25361,
+  "secs": 177,
+  "converged": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1568.0,
+    1786.0,
+    139.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     11.6,
+     -6.3,
+     -8.2
+    ],
+    "tension_at": [
+     11.6,
+     -6.3,
+     -8.2
+    ],
+    "volume_over_0p1pct_mm3": 9.419,
+    "volume_over_1pct_mm3": 1.35,
+    "highest_pct": 2.88,
+    "deepest_over_0p1pct_mm": 1.13,
+    "deepest_over_1pct_mm": 0.58,
+    "highest_in_tension_pct": 2.88
+   },
+   "mouth": {
+    "highest_at": [
+     7.5,
+     -9.7,
+     -16.8
+    ],
+    "tension_at": [
+     6.1,
+     -7.5,
+     -16.8
+    ],
+    "volume_over_0p1pct_mm3": 7.883,
+    "volume_over_1pct_mm3": 1.444,
+    "highest_pct": 2.5,
+    "deepest_over_0p1pct_mm": 1.56,
+    "deepest_over_1pct_mm": 0.6,
+    "highest_in_tension_pct": 0.3
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.1,
+     -7.6,
+     -9.7
+    ],
+    "tension_at": [
+     9.1,
+     -7.7,
+     -7.5
+    ],
+    "volume_over_0p1pct_mm3": 0.647,
+    "volume_over_1pct_mm3": 0.038,
+    "highest_pct": 2.54,
+    "deepest_over_0p1pct_mm": 0.64,
+    "deepest_over_1pct_mm": 0.2,
+    "highest_in_tension_pct": 0.26
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 474,
+    "at": [
+     6.5,
+     -8.6,
+     -17.0
+    ],
+    "tension_MPa": 309,
+    "tension_at": [
+     6.0,
+     -12.5,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 304,
+    "at": [
+     6.0,
+     -12.5,
+     -17.0
+    ],
+    "tension_MPa": 309,
+    "tension_at": [
+     6.0,
+     -12.5,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 493,
+    "at": [
+     7.6,
+     -9.6,
+     -17.0
+    ],
+    "tension_MPa": 773,
+    "tension_at": [
+     9.6,
+     -8.0,
+     -7.5
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 491,
+    "at": [
+     9.0,
+     -8.9,
+     -8.0
+    ],
+    "tension_MPa": 773,
+    "tension_at": [
+     9.6,
+     -8.0,
+     -7.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 396,
+    "at": [
+     12.8,
+     -5.6,
+     -8.9
+    ],
+    "tension_MPa": 384,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 405,
+    "at": [
+     11.1,
+     -2.4,
+     -10.1
+    ],
+    "tension_MPa": 468,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 271,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 215,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 112,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 111,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "second try, floor 1.0 thick: closed:dry:2.0": {
+  "deck": "closed_dry_2.0.inp",
+  "nodes": 25410,
+  "secs": 39,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1567.0,
+    1787.0,
+    136.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 843,
+    "at": [
+     6.4,
+     -7.8,
+     -17.0
+    ],
+    "tension_MPa": 437,
+    "tension_at": [
+     6.2,
+     -7.7,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 241,
+    "at": [
+     6.0,
+     -12.5,
+     -17.0
+    ],
+    "tension_MPa": 246,
+    "tension_at": [
+     6.0,
+     -12.5,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 1914,
+    "at": [
+     11.7,
+     -6.1,
+     -8.5
+    ],
+    "tension_MPa": 2082,
+    "tension_at": [
+     11.7,
+     -6.1,
+     -8.5
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 1914,
+    "at": [
+     11.7,
+     -6.1,
+     -8.5
+    ],
+    "tension_MPa": 2082,
+    "tension_at": [
+     11.7,
+     -6.1,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 381,
+    "at": [
+     13.4,
+     -5.4,
+     -8.9
+    ],
+    "tension_MPa": 331,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 345,
+    "at": [
+     11.1,
+     -2.4,
+     -10.1
+    ],
+    "tension_MPa": 398,
+    "tension_at": [
+     11.1,
+     -2.4,
+     -10.1
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 282,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 214,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 107,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 105,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "second try, floor 1.0 thick: closed:shot:2.0": {
+  "deck": "closed_shot_2.0.inp",
+  "nodes": 25396,
+  "secs": 30,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    667.0,
+    759.0,
+    37.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 439,
+    "at": [
+     7.9,
+     -10.7,
+     -17.0
+    ],
+    "tension_MPa": 179,
+    "tension_at": [
+     6.2,
+     -7.7,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 114,
+    "at": [
+     6.0,
+     -12.5,
+     -17.0
+    ],
+    "tension_MPa": 117,
+    "tension_at": [
+     6.0,
+     -12.5,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 838,
+    "at": [
+     11.7,
+     -6.1,
+     -8.5
+    ],
+    "tension_MPa": 909,
+    "tension_at": [
+     11.7,
+     -6.1,
+     -8.5
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 838,
+    "at": [
+     11.7,
+     -6.1,
+     -8.5
+    ],
+    "tension_MPa": 909,
+    "tension_at": [
+     11.7,
+     -6.1,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 188,
+    "at": [
+     13.4,
+     -5.4,
+     -8.9
+    ],
+    "tension_MPa": 147,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 154,
+    "at": [
+     11.1,
+     -2.4,
+     -10.1
+    ],
+    "tension_MPa": 176,
+    "tension_at": [
+     11.1,
+     -2.4,
+     -10.1
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 125,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 96,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 46,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 46,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "second try, floor 1.0 thick: closed:dry:1.4:ep": {
+  "deck": "closed_dry_1.4_ep.inp",
+  "nodes": 47674,
+  "secs": 811,
+  "converged": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1566.0,
+    1788.0,
+    100.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     12.3,
+     -5.6,
+     -9.6
+    ],
+    "tension_at": [
+     11.6,
+     -6.2,
+     -8.3
+    ],
+    "volume_over_0p1pct_mm3": 9.905,
+    "volume_over_1pct_mm3": 1.262,
+    "highest_pct": 2.97,
+    "deepest_over_0p1pct_mm": 1.25,
+    "deepest_over_1pct_mm": 0.57,
+    "highest_in_tension_pct": 2.76
+   },
+   "mouth": {
+    "highest_at": [
+     7.4,
+     -9.6,
+     -16.9
+    ],
+    "tension_at": [
+     6.2,
+     -7.6,
+     -16.8
+    ],
+    "volume_over_0p1pct_mm3": 7.217,
+    "volume_over_1pct_mm3": 1.404,
+    "highest_pct": 2.88,
+    "deepest_over_0p1pct_mm": 1.49,
+    "deepest_over_1pct_mm": 0.71,
+    "highest_in_tension_pct": 0.62
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.1,
+     -7.6,
+     -9.8
+    ],
+    "tension_at": [
+     6.5,
+     -7.3,
+     -16.7
+    ],
+    "volume_over_0p1pct_mm3": 0.637,
+    "volume_over_1pct_mm3": 0.042,
+    "highest_pct": 3.83,
+    "deepest_over_0p1pct_mm": 0.69,
+    "deepest_over_1pct_mm": 0.2,
+    "highest_in_tension_pct": 0.28
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 480,
+    "at": [
+     5.4,
+     -8.9,
+     -17.0
+    ],
+    "tension_MPa": 344,
+    "tension_at": [
+     6.3,
+     -7.8,
+     -14.8
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 300,
+    "at": [
+     6.0,
+     -12.5,
+     -17.0
+    ],
+    "tension_MPa": 307,
+    "tension_at": [
+     6.0,
+     -12.5,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 499,
+    "at": [
+     7.5,
+     -9.5,
+     -17.0
+    ],
+    "tension_MPa": 561,
+    "tension_at": [
+     11.5,
+     -6.2,
+     -8.0
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 460,
+    "at": [
+     9.0,
+     -8.9,
+     -8.0
+    ],
+    "tension_MPa": 561,
+    "tension_at": [
+     11.5,
+     -6.2,
+     -8.0
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 396,
+    "at": [
+     11.1,
+     -4.2,
+     -8.9
+    ],
+    "tension_MPa": 368,
+    "tension_at": [
+     11.0,
+     -2.4,
+     -9.0
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 410,
+    "at": [
+     11.3,
+     -2.4,
+     -9.8
+    ],
+    "tension_MPa": 468,
+    "tension_at": [
+     11.2,
+     -2.4,
+     -10.3
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 282,
+    "at": [
+     11.0,
+     -5.6,
+     -1.2
+    ],
+    "tension_MPa": 214,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 116,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 113,
+    "tension_at": [
+     18.3,
+     2.6,
+     12.3
+    ]
+   }
+  }
+ },
+ "second try, floor 1.0 thick: closed:shot:1.4": {
+  "deck": "closed_shot_1.4.inp",
+  "nodes": 47690,
+  "secs": 66,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    666.0,
+    760.0,
+    19.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 516,
+    "at": [
+     7.6,
+     -10.3,
+     -17.0
+    ],
+    "tension_MPa": 193,
+    "tension_at": [
+     6.3,
+     -7.7,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 112,
+    "at": [
+     6.0,
+     -12.5,
+     -17.0
+    ],
+    "tension_MPa": 115,
+    "tension_at": [
+     6.0,
+     -12.5,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 827,
+    "at": [
+     11.6,
+     -6.1,
+     -8.5
+    ],
+    "tension_MPa": 984,
+    "tension_at": [
+     11.5,
+     -6.2,
+     -8.0
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 827,
+    "at": [
+     11.6,
+     -6.1,
+     -8.5
+    ],
+    "tension_MPa": 984,
+    "tension_at": [
+     11.5,
+     -6.2,
+     -8.0
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 190,
+    "at": [
+     12.6,
+     -5.0,
+     -8.9
+    ],
+    "tension_MPa": 146,
+    "tension_at": [
+     11.0,
+     -2.4,
+     -9.0
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 162,
+    "at": [
+     11.3,
+     -2.4,
+     -9.8
+    ],
+    "tension_MPa": 178,
+    "tension_at": [
+     11.7,
+     -2.4,
+     -10.2
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 128,
+    "at": [
+     11.0,
+     -5.6,
+     -1.2
+    ],
+    "tension_MPa": 95,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 48,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 46,
+    "tension_at": [
+     18.3,
+     2.6,
+     12.3
+    ]
+   }
+  }
+ },
+ "second try, floor 1.0 thick: sunk:0.1:2276:4750:h1.7": {
+  "deck": "sunk_0.1_2276_4750_h1.7.inp",
+  "nodes": 41713,
+  "secs": 704,
+  "converged": [
+   true,
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1893.0,
+    4282.0,
+    866.0
+   ],
+   "CS1": [
+    -318.0,
+    -2503.0,
+    112.0
+   ],
+   "CS2": [
+    -0.0,
+    -3013.0,
+    0.0
+   ],
+   "CS3": [
+    -0.0,
+    -2776.0,
+    -0.0
+   ],
+   "CS4": [
+    0.0,
+    -2741.0,
+    0.0
+   ]
+  },
+  "tightened": {
+   "inner": {
+    "y": -8.51,
+    "pull_N": 2449,
+    "side_N": 5,
+    "bend_Nmm": 29,
+    "pull_MPa": 487,
+    "bend_MPa": 18,
+    "vm_pull_MPa": 509,
+    "vm_MPa": 526,
+    "cover": 0.94,
+    "u": {
+     "10.9": 0.56,
+     "12.9": 0.48
+    }
+   },
+   "outer": {
+    "y": -8.51,
+    "pull_N": 2439,
+    "side_N": 3,
+    "bend_Nmm": 26,
+    "pull_MPa": 485,
+    "bend_MPa": 17,
+    "vm_pull_MPa": 506,
+    "vm_MPa": 522,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.56,
+     "12.9": 0.47
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 112,
+    "at": [
+     2.9,
+     -4.6,
+     -12.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 195,
+    "at": [
+     8.6,
+     -10.4,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 458,
+    "at": [
+     4.2,
+     -7.2,
+     -12.3
+    ]
+   },
+   "cap_slides_um": [
+    -0.1,
+    -0.0
+   ],
+   "cap_leans_mrad": [
+    -0.07,
+    0.0
+   ]
+  },
+  "load": {
+   "inner": {
+    "y": -8.51,
+    "pull_N": 2913,
+    "side_N": 212,
+    "bend_Nmm": 562,
+    "pull_MPa": 579,
+    "bend_MPa": 353,
+    "vm_pull_MPa": 619,
+    "vm_MPa": 958,
+    "cover": 0.94,
+    "u": {
+     "10.9": 1.02,
+     "12.9": 0.87
+    }
+   },
+   "outer": {
+    "y": -12.44,
+    "pull_N": 2863,
+    "side_N": 83,
+    "bend_Nmm": 259,
+    "pull_MPa": 569,
+    "bend_MPa": 163,
+    "vm_pull_MPa": 595,
+    "vm_MPa": 752,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.8,
+     "12.9": 0.68
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 238,
+    "at": [
+     18.5,
+     -2.4,
+     -10.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 1314,
+    "at": [
+     9.4,
+     -10.7,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 1997,
+    "at": [
+     13.0,
+     -7.5,
+     -9.5
+    ]
+   },
+   "cap_slides_um": [
+    -17.8,
+    6.2
+   ],
+   "cap_leans_mrad": [
+    0.27,
+    0.05
+   ]
+  },
+  "clamp_spots": {
+   "bore wall, within 0.5": {
+    "vm_MPa": 2374,
+    "at": [
+     13.0,
+     -7.2,
+     -9.5
+    ],
+    "tension_MPa": 213,
+    "tension_at": [
+     7.8,
+     -5.7,
+     -10.6
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 329,
+    "at": [
+     13.0,
+     -7.5,
+     -8.5
+    ],
+    "tension_MPa": 180,
+    "tension_at": [
+     10.4,
+     -4.8,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 537,
+    "at": [
+     12.5,
+     -5.1,
+     -8.8
+    ],
+    "tension_MPa": 408,
+    "tension_at": [
+     10.3,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 434,
+    "at": [
+     10.7,
+     -2.4,
+     -9.3
+    ],
+    "tension_MPa": 449,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -9.3
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 246,
+    "at": [
+     10.6,
+     -5.6,
+     -1.4
+    ],
+    "tension_MPa": 243,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 103,
+    "at": [
+     8.6,
+     4.6,
+     0.6
+    ],
+    "tension_MPa": 108,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "second try, floor 1.0 thick: closed:dry:1.4": {
+  "deck": "closed_dry_1.4.inp",
+  "nodes": 47691,
+  "secs": 96,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1567.0,
+    1787.0,
+    94.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 939,
+    "at": [
+     7.1,
+     -9.8,
+     -17.0
+    ],
+    "tension_MPa": 465,
+    "tension_at": [
+     6.3,
+     -7.7,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 240,
+    "at": [
+     6.0,
+     -12.5,
+     -17.0
+    ],
+    "tension_MPa": 247,
+    "tension_at": [
+     6.0,
+     -12.5,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 1885,
+    "at": [
+     11.6,
+     -6.1,
+     -8.5
+    ],
+    "tension_MPa": 2255,
+    "tension_at": [
+     11.5,
+     -6.2,
+     -8.0
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 1885,
+    "at": [
+     11.6,
+     -6.1,
+     -8.5
+    ],
+    "tension_MPa": 2255,
+    "tension_at": [
+     11.5,
+     -6.2,
+     -8.0
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 372,
+    "at": [
+     12.6,
+     -5.0,
+     -8.9
+    ],
+    "tension_MPa": 323,
+    "tension_at": [
+     11.0,
+     -2.4,
+     -9.0
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 358,
+    "at": [
+     11.3,
+     -2.4,
+     -9.8
+    ],
+    "tension_MPa": 400,
+    "tension_at": [
+     11.2,
+     -2.4,
+     -10.3
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 297,
+    "at": [
+     11.0,
+     -5.6,
+     -1.2
+    ],
+    "tension_MPa": 217,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 113,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 110,
+    "tension_at": [
+     18.3,
+     2.6,
+     12.3
+    ]
+   }
+  }
+ },
+ "mouth sharp or r 0.6: closed:dry:2.0:ep:round0.6:end": {
+  "deck": "closed_dry_2.0_ep_round0.6.inp",
+  "nodes": 28882,
+  "secs": 125,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1567.0,
+    1787.0,
+    847.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     13.1,
+     -7.3,
+     -9.4
+    ],
+    "tension_at": [
+     8.9,
+     -4.7,
+     -13.4
+    ],
+    "volume_over_0p1pct_mm3": 4.442,
+    "volume_over_1pct_mm3": 1.316,
+    "highest_pct": 6.87,
+    "deepest_over_0p1pct_mm": 0.83,
+    "deepest_over_1pct_mm": 0.55,
+    "highest_in_tension_pct": 0.0
+   },
+   "mouth": {
+    "highest_at": [
+     7.4,
+     -9.6,
+     -16.5
+    ],
+    "tension_at": [
+     6.5,
+     -7.6,
+     -16.9
+    ],
+    "volume_over_0p1pct_mm3": 1.444,
+    "volume_over_1pct_mm3": 0.0,
+    "highest_pct": 0.77,
+    "deepest_over_0p1pct_mm": 5.09,
+    "deepest_over_1pct_mm": 0.0,
+    "highest_in_tension_pct": 0.04
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.2,
+     -7.6,
+     -9.6
+    ],
+    "tension_at": [
+     19.3,
+     -5.5,
+     -15.7
+    ],
+    "volume_over_0p1pct_mm3": 2.96,
+    "volume_over_1pct_mm3": 0.019,
+    "highest_pct": 2.99,
+    "deepest_over_0p1pct_mm": 6.99,
+    "deepest_over_1pct_mm": 0.2,
+    "highest_in_tension_pct": 0.99
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 426,
+    "at": [
+     7.2,
+     -10.0,
+     -16.3
+    ],
+    "tension_MPa": 385,
+    "tension_at": [
+     6.4,
+     -7.5,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 180,
+    "at": [
+     6.0,
+     -12.5,
+     -17.0
+    ],
+    "tension_MPa": 182,
+    "tension_at": [
+     6.0,
+     -12.5,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 507,
+    "at": [
+     13.0,
+     -7.2,
+     -9.5
+    ],
+    "tension_MPa": 466,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -16.3
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 418,
+    "at": [
+     12.1,
+     -5.6,
+     -8.7
+    ],
+    "tension_MPa": 339,
+    "tension_at": [
+     10.6,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 401,
+    "at": [
+     13.0,
+     -5.6,
+     -9.0
+    ],
+    "tension_MPa": 315,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 314,
+    "at": [
+     10.6,
+     -2.4,
+     -9.4
+    ],
+    "tension_MPa": 358,
+    "tension_at": [
+     11.1,
+     -2.4,
+     -10.1
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 299,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 222,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 111,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 106,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "foot not blended, nose 6.25: keyed:dry:2.0:ep:end": {
+  "deck": "keyed_dry_2.0_ep.inp",
+  "nodes": 30741,
+  "secs": 106,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1569.0,
+    1785.0,
+    868.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     13.1,
+     -7.3,
+     -9.4
+    ],
+    "tension_at": [
+     2.7,
+     -4.1,
+     -12.7
+    ],
+    "volume_over_0p1pct_mm3": 4.296,
+    "volume_over_1pct_mm3": 0.832,
+    "highest_pct": 9.2,
+    "deepest_over_0p1pct_mm": 0.89,
+    "deepest_over_1pct_mm": 0.55,
+    "highest_in_tension_pct": 0.0
+   },
+   "mouth": {
+    "highest_at": [
+     4.0,
+     -9.0,
+     -15.2
+    ],
+    "tension_at": [
+     16.0,
+     -9.0,
+     -15.2
+    ],
+    "volume_over_0p1pct_mm3": 1.98,
+    "volume_over_1pct_mm3": 0.35,
+    "highest_pct": 1.83,
+    "deepest_over_0p1pct_mm": 4.51,
+    "deepest_over_1pct_mm": 3.12,
+    "highest_in_tension_pct": 1.23
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.4,
+     -7.6,
+     -9.3
+    ],
+    "tension_at": [
+     19.7,
+     -5.5,
+     -16.0
+    ],
+    "volume_over_0p1pct_mm3": 1.099,
+    "volume_over_1pct_mm3": 0.514,
+    "highest_pct": 1.69,
+    "deepest_over_0p1pct_mm": 6.94,
+    "deepest_over_1pct_mm": 6.94,
+    "highest_in_tension_pct": 1.01
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 696,
+    "at": [
+     16.0,
+     -8.7,
+     -7.5
+    ],
+    "tension_MPa": 608,
+    "tension_at": [
+     16.0,
+     -8.7,
+     -15.5
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 543,
+    "at": [
+     16.0,
+     -12.3,
+     -7.5
+    ],
+    "tension_MPa": 271,
+    "tension_at": [
+     4.0,
+     -12.3,
+     -7.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 561,
+    "at": [
+     13.0,
+     -7.2,
+     -9.5
+    ],
+    "tension_MPa": 271,
+    "tension_at": [
+     11.2,
+     -10.5,
+     -16.2
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 368,
+    "at": [
+     12.9,
+     -6.8,
+     -8.7
+    ],
+    "tension_MPa": 283,
+    "tension_at": [
+     8.2,
+     -10.2,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 696,
+    "at": [
+     16.0,
+     -8.7,
+     -7.5
+    ],
+    "tension_MPa": 355,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 349,
+    "at": [
+     11.1,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 393,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -9.4
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 280,
+    "at": [
+     10.9,
+     -5.3,
+     -1.2
+    ],
+    "tension_MPa": 211,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 113,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 113,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "mouth sharp or r 0.6: closed:dry:2.0:ep:end": {
+  "deck": "closed_dry_2.0_ep.inp",
+  "nodes": 26136,
+  "secs": 78,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1567.0,
+    1787.0,
+    823.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     13.1,
+     -7.3,
+     -9.4
+    ],
+    "tension_at": [
+     11.0,
+     -6.4,
+     -7.5
+    ],
+    "volume_over_0p1pct_mm3": 3.763,
+    "volume_over_1pct_mm3": 1.206,
+    "highest_pct": 5.55,
+    "deepest_over_0p1pct_mm": 0.71,
+    "deepest_over_1pct_mm": 0.5,
+    "highest_in_tension_pct": 0.0
+   },
+   "mouth": {
+    "highest_at": [
+     7.5,
+     -9.7,
+     -16.8
+    ],
+    "tension_at": [
+     6.4,
+     -7.6,
+     -16.7
+    ],
+    "volume_over_0p1pct_mm3": 2.209,
+    "volume_over_1pct_mm3": 0.248,
+    "highest_pct": 1.21,
+    "deepest_over_0p1pct_mm": 5.09,
+    "deepest_over_1pct_mm": 0.17,
+    "highest_in_tension_pct": 0.71
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.2,
+     -7.6,
+     -9.6
+    ],
+    "tension_at": [
+     19.4,
+     -5.3,
+     -16.4
+    ],
+    "volume_over_0p1pct_mm3": 1.732,
+    "volume_over_1pct_mm3": 0.019,
+    "highest_pct": 2.78,
+    "deepest_over_0p1pct_mm": 7.21,
+    "deepest_over_1pct_mm": 0.2,
+    "highest_in_tension_pct": 0.81
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 490,
+    "at": [
+     7.9,
+     -10.7,
+     -17.0
+    ],
+    "tension_MPa": 241,
+    "tension_at": [
+     6.2,
+     -7.7,
+     -16.5
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 184,
+    "at": [
+     6.0,
+     -12.5,
+     -17.0
+    ],
+    "tension_MPa": 187,
+    "tension_at": [
+     6.0,
+     -12.5,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 475,
+    "at": [
+     7.6,
+     -9.6,
+     -17.0
+    ],
+    "tension_MPa": 414,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -16.8
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 409,
+    "at": [
+     12.4,
+     -5.9,
+     -8.7
+    ],
+    "tension_MPa": 302,
+    "tension_at": [
+     10.4,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 358,
+    "at": [
+     12.9,
+     -5.4,
+     -8.8
+    ],
+    "tension_MPa": 300,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 292,
+    "at": [
+     11.1,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 330,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 290,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 216,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 108,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 102,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "mouth sharp or r 0.6: closed:dry:2.0:ep:round0.6": {
+  "deck": "closed_dry_2.0_ep_round0.6.inp",
+  "nodes": 28759,
+  "secs": 83,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1566.0,
+    1788.0,
+    758.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     13.1,
+     -7.3,
+     -9.4
+    ],
+    "tension_at": [
+     10.7,
+     -4.3,
+     -8.7
+    ],
+    "volume_over_0p1pct_mm3": 7.635,
+    "volume_over_1pct_mm3": 1.233,
+    "highest_pct": 5.73,
+    "deepest_over_0p1pct_mm": 1.13,
+    "deepest_over_1pct_mm": 0.5,
+    "highest_in_tension_pct": 0.02
+   },
+   "mouth": {
+    "highest_at": [
+     7.4,
+     -9.6,
+     -16.5
+    ],
+    "tension_at": [
+     6.8,
+     -8.4,
+     -16.6
+    ],
+    "volume_over_0p1pct_mm3": 4.01,
+    "volume_over_1pct_mm3": 0.242,
+    "highest_pct": 1.38,
+    "deepest_over_0p1pct_mm": 5.56,
+    "deepest_over_1pct_mm": 0.28,
+    "highest_in_tension_pct": 0.11
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.2,
+     -7.6,
+     -9.6
+    ],
+    "tension_at": [
+     19.1,
+     -5.8,
+     -15.6
+    ],
+    "volume_over_0p1pct_mm3": 4.606,
+    "volume_over_1pct_mm3": 0.019,
+    "highest_pct": 2.49,
+    "deepest_over_0p1pct_mm": 7.07,
+    "deepest_over_1pct_mm": 0.2,
+    "highest_in_tension_pct": 0.95
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 444,
+    "at": [
+     7.3,
+     -10.1,
+     -15.7
+    ],
+    "tension_MPa": 477,
+    "tension_at": [
+     6.4,
+     -7.5,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 239,
+    "at": [
+     7.2,
+     -13.3,
+     -17.0
+    ],
+    "tension_MPa": 241,
+    "tension_at": [
+     7.2,
+     -13.3,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 494,
+    "at": [
+     13.0,
+     -7.2,
+     -9.5
+    ],
+    "tension_MPa": 492,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -17.0
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 428,
+    "at": [
+     12.4,
+     -5.9,
+     -8.7
+    ],
+    "tension_MPa": 335,
+    "tension_at": [
+     9.8,
+     -4.9,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 425,
+    "at": [
+     12.9,
+     -5.6,
+     -9.0
+    ],
+    "tension_MPa": 355,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 376,
+    "at": [
+     10.5,
+     -2.4,
+     -9.9
+    ],
+    "tension_MPa": 429,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 279,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 216,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 101,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 98,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "foot not blended, nose 6.25: keyed:dry:2.0:ep": {
+  "deck": "keyed_dry_2.0_ep.inp",
+  "nodes": 30755,
+  "secs": 54,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1566.0,
+    1788.0,
+    764.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     13.1,
+     -7.3,
+     -9.4
+    ],
+    "tension_at": [
+     2.7,
+     -4.1,
+     -12.7
+    ],
+    "volume_over_0p1pct_mm3": 7.241,
+    "volume_over_1pct_mm3": 0.938,
+    "highest_pct": 7.52,
+    "deepest_over_0p1pct_mm": 0.96,
+    "deepest_over_1pct_mm": 0.55,
+    "highest_in_tension_pct": 0.0
+   },
+   "mouth": {
+    "highest_at": [
+     4.0,
+     -9.0,
+     -15.2
+    ],
+    "tension_at": [
+     3.8,
+     -11.7,
+     -15.2
+    ],
+    "volume_over_0p1pct_mm3": 3.736,
+    "volume_over_1pct_mm3": 1.27,
+    "highest_pct": 5.61,
+    "deepest_over_0p1pct_mm": 6.92,
+    "deepest_over_1pct_mm": 4.49,
+    "highest_in_tension_pct": 2.26
+   },
+   "anywhere else": {
+    "highest_at": [
+     19.7,
+     -7.6,
+     -6.6
+    ],
+    "tension_at": [
+     4.0,
+     -7.3,
+     -16.6
+    ],
+    "volume_over_0p1pct_mm3": 1.137,
+    "volume_over_1pct_mm3": 0.753,
+    "highest_pct": 1.86,
+    "deepest_over_0p1pct_mm": 6.94,
+    "deepest_over_1pct_mm": 6.94,
+    "highest_in_tension_pct": 1.61
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 560,
+    "at": [
+     4.0,
+     -12.3,
+     -11.5
+    ],
+    "tension_MPa": 629,
+    "tension_at": [
+     16.0,
+     -9.3,
+     -15.5
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 560,
+    "at": [
+     4.0,
+     -12.3,
+     -11.5
+    ],
+    "tension_MPa": 332,
+    "tension_at": [
+     4.0,
+     -12.3,
+     -11.5
+    ]
+   },
+   "flank: the bore's side wall in tension": {
+    "vm_MPa": 555,
+    "at": [
+     4.0,
+     -7.5,
+     -14.7
+    ],
+    "tension_MPa": 594,
+    "tension_at": [
+     16.0,
+     -8.4,
+     -15.1
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 540,
+    "at": [
+     13.0,
+     -7.2,
+     -9.5
+    ],
+    "tension_MPa": 365,
+    "tension_at": [
+     12.0,
+     -10.0,
+     -15.9
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 365,
+    "at": [
+     13.0,
+     -7.5,
+     -8.8
+    ],
+    "tension_MPa": 230,
+    "tension_at": [
+     10.2,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 543,
+    "at": [
+     16.0,
+     -8.7,
+     -7.5
+    ],
+    "tension_MPa": 417,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 411,
+    "at": [
+     11.1,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 467,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -9.4
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 284,
+    "at": [
+     10.9,
+     -5.3,
+     -1.2
+    ],
+    "tension_MPa": 227,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 105,
+    "at": [
+     8.6,
+     4.6,
+     0.6
+    ],
+    "tension_MPa": 109,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  },
+  "seam": {
+   "x4": {
+    "N_per_mm": [
+     [
+      -267.0,
+      -365.0,
+      82.0
+     ],
+     [
+      -115.0,
+      -266.0,
+      -0.0
+     ],
+     [
+      1.0,
+      -105.0,
+      20.0
+     ],
+     [
+      16.0,
+      -54.0,
+      26.0
+     ],
+     [
+      18.0,
+      -18.0,
+      -19.0
+     ],
+     [
+      -2.0,
+      12.0,
+      -11.0
+     ],
+     [
+      -11.0,
+      35.0,
+      -6.0
+     ],
+     [
+      -16.0,
+      81.0,
+      8.0
+     ]
+    ],
+    "sum_N": [
+     -376.0,
+     -680.0,
+     100.0
+    ],
+    "worst_N_per_mm": 460
+   },
+   "x16": {
+    "N_per_mm": [
+     [
+      112.0,
+      260.0,
+      10.0
+     ],
+     [
+      108.0,
+      172.0,
+      34.0
+     ],
+     [
+      22.0,
+      75.0,
+      22.0
+     ],
+     [
+      37.0,
+      72.0,
+      31.0
+     ],
+     [
+      16.0,
+      65.0,
+      26.0
+     ],
+     [
+      -9.0,
+      40.0,
+      18.0
+     ],
+     [
+      -43.0,
+      11.0,
+      -29.0
+     ],
+     [
+      -96.0,
+      -69.0,
+      -11.0
+     ]
+    ],
+    "sum_N": [
+     147.0,
+     626.0,
+     101.0
+    ],
+    "worst_N_per_mm": 283
+   }
+  }
+ },
+ "mouth sharp or r 0.6: closed:shot:2.0:round0.6": {
+  "deck": "closed_shot_2.0_round0.6.inp",
+  "nodes": 28789,
+  "secs": 28,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    668.0,
+    759.0,
+    162.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 444,
+    "at": [
+     18.2,
+     -9.0,
+     -17.0
+    ],
+    "tension_MPa": 229,
+    "tension_at": [
+     17.6,
+     -8.8,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 106,
+    "at": [
+     6.0,
+     -12.5,
+     -17.0
+    ],
+    "tension_MPa": 107,
+    "tension_at": [
+     6.6,
+     -13.0,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 571,
+    "at": [
+     12.5,
+     -6.1,
+     -9.4
+    ],
+    "tension_MPa": 243,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -15.9
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 140,
+    "at": [
+     12.1,
+     -5.6,
+     -8.7
+    ],
+    "tension_MPa": 166,
+    "tension_at": [
+     11.0,
+     -5.1,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 160,
+    "at": [
+     12.9,
+     -5.6,
+     -9.0
+    ],
+    "tension_MPa": 152,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 153,
+    "at": [
+     11.1,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 166,
+    "tension_at": [
+     11.1,
+     -2.4,
+     -10.1
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 123,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 95,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 43,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 42,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "mouth sharp or r 0.6: closed:dry:2.0:ep": {
+  "deck": "closed_dry_2.0_ep.inp",
+  "nodes": 26113,
+  "secs": 39,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1568.0,
+    1786.0,
+    734.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     13.1,
+     -7.3,
+     -9.4
+    ],
+    "tension_at": [
+     11.0,
+     -6.4,
+     -7.5
+    ],
+    "volume_over_0p1pct_mm3": 6.934,
+    "volume_over_1pct_mm3": 1.392,
+    "highest_pct": 4.59,
+    "deepest_over_0p1pct_mm": 0.79,
+    "deepest_over_1pct_mm": 0.5,
+    "highest_in_tension_pct": 0.0
+   },
+   "mouth": {
+    "highest_at": [
+     8.2,
+     -10.3,
+     -16.8
+    ],
+    "tension_at": [
+     6.4,
+     -7.6,
+     -16.7
+    ],
+    "volume_over_0p1pct_mm3": 6.506,
+    "volume_over_1pct_mm3": 1.116,
+    "highest_pct": 2.03,
+    "deepest_over_0p1pct_mm": 5.59,
+    "deepest_over_1pct_mm": 0.34,
+    "highest_in_tension_pct": 0.57
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.2,
+     -7.6,
+     -9.6
+    ],
+    "tension_at": [
+     19.4,
+     -5.3,
+     -16.4
+    ],
+    "volume_over_0p1pct_mm3": 1.859,
+    "volume_over_1pct_mm3": 0.749,
+    "highest_pct": 2.31,
+    "deepest_over_0p1pct_mm": 7.21,
+    "deepest_over_1pct_mm": 7.21,
+    "highest_in_tension_pct": 1.04
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 477,
+    "at": [
+     5.9,
+     -8.4,
+     -17.0
+    ],
+    "tension_MPa": 319,
+    "tension_at": [
+     6.3,
+     -8.1,
+     -15.6
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 265,
+    "at": [
+     8.6,
+     -13.8,
+     -17.0
+    ],
+    "tension_MPa": 270,
+    "tension_at": [
+     8.6,
+     -13.8,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 487,
+    "at": [
+     8.2,
+     -10.2,
+     -17.0
+    ],
+    "tension_MPa": 489,
+    "tension_at": [
+     12.0,
+     -10.0,
+     -15.9
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 413,
+    "at": [
+     12.4,
+     -5.9,
+     -8.7
+    ],
+    "tension_MPa": 320,
+    "tension_at": [
+     10.4,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 392,
+    "at": [
+     10.0,
+     -4.2,
+     -8.9
+    ],
+    "tension_MPa": 360,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 362,
+    "at": [
+     11.1,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 425,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 291,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 223,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 104,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 102,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "foot not blended, nose 6.25: keyed:shot:2.0": {
+  "deck": "keyed_shot_2.0.inp",
+  "nodes": 30738,
+  "secs": 32,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    667.0,
+    759.0,
+    158.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 1001,
+    "at": [
+     16.0,
+     -8.7,
+     -15.5
+    ],
+    "tension_MPa": 1031,
+    "tension_at": [
+     16.0,
+     -8.7,
+     -15.5
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 697,
+    "at": [
+     4.0,
+     -12.3,
+     -15.5
+    ],
+    "tension_MPa": 297,
+    "tension_at": [
+     4.0,
+     -12.3,
+     -15.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 735,
+    "at": [
+     7.9,
+     -9.9,
+     -17.0
+    ],
+    "tension_MPa": 199,
+    "tension_at": [
+     7.4,
+     -9.3,
+     -16.0
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 156,
+    "at": [
+     13.0,
+     -7.5,
+     -8.8
+    ],
+    "tension_MPa": 110,
+    "tension_at": [
+     11.0,
+     -5.2,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 343,
+    "at": [
+     4.0,
+     -12.3,
+     -7.5
+    ],
+    "tension_MPa": 235,
+    "tension_at": [
+     4.0,
+     -12.3,
+     -7.5
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 167,
+    "at": [
+     11.1,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 179,
+    "tension_at": [
+     11.7,
+     -2.4,
+     -10.0
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 121,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 94,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 45,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 45,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  },
+  "seam": {
+   "x4": {
+    "N_per_mm": [
+     [
+      -135.0,
+      -131.0,
+      41.0
+     ],
+     [
+      -37.0,
+      -62.0,
+      15.0
+     ],
+     [
+      -5.0,
+      -24.0,
+      16.0
+     ],
+     [
+      2.0,
+      -12.0,
+      15.0
+     ],
+     [
+      -3.0,
+      3.0,
+      -3.0
+     ],
+     [
+      -11.0,
+      11.0,
+      -0.0
+     ],
+     [
+      -10.0,
+      18.0,
+      -1.0
+     ],
+     [
+      -16.0,
+      37.0,
+      6.0
+     ]
+    ],
+    "sum_N": [
+     -215.0,
+     -160.0,
+     89.0
+    ],
+    "worst_N_per_mm": 193
+   },
+   "x16": {
+    "N_per_mm": [
+     [
+      68.0,
+      55.0,
+      37.0
+     ],
+     [
+      58.0,
+      40.0,
+      38.0
+     ],
+     [
+      -4.0,
+      17.0,
+      12.0
+     ],
+     [
+      9.0,
+      29.0,
+      16.0
+     ],
+     [
+      14.0,
+      23.0,
+      17.0
+     ],
+     [
+      1.0,
+      15.0,
+      7.0
+     ],
+     [
+      -12.0,
+      10.0,
+      -5.0
+     ],
+     [
+      4.0,
+      -12.0,
+      0.0
+     ]
+    ],
+    "sum_N": [
+     138.0,
+     177.0,
+     122.0
+    ],
+    "worst_N_per_mm": 95
+   }
+  }
+ },
+ "mouth sharp or r 0.6: closed:dry:1.4:ep:round0.6": {
+  "deck": "closed_dry_1.4_ep_round0.6.inp",
+  "nodes": 50993,
+  "secs": 193,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1565.0,
+    1788.0,
+    739.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     13.0,
+     -7.2,
+     -9.4
+    ],
+    "tension_at": [
+     9.6,
+     -3.9,
+     -9.2
+    ],
+    "volume_over_0p1pct_mm3": 8.655,
+    "volume_over_1pct_mm3": 1.952,
+    "highest_pct": 9.2,
+    "deepest_over_0p1pct_mm": 1.24,
+    "deepest_over_1pct_mm": 0.59,
+    "highest_in_tension_pct": 0.03
+   },
+   "mouth": {
+    "highest_at": [
+     7.7,
+     -9.9,
+     -16.5
+    ],
+    "tension_at": [
+     7.0,
+     -9.1,
+     -16.6
+    ],
+    "volume_over_0p1pct_mm3": 4.184,
+    "volume_over_1pct_mm3": 0.596,
+    "highest_pct": 1.81,
+    "deepest_over_0p1pct_mm": 0.8,
+    "deepest_over_1pct_mm": 0.35,
+    "highest_in_tension_pct": 0.47
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.2,
+     -7.6,
+     -9.6
+    ],
+    "tension_at": [
+     6.5,
+     -7.3,
+     -16.8
+    ],
+    "volume_over_0p1pct_mm3": 0.202,
+    "volume_over_1pct_mm3": 0.027,
+    "highest_pct": 2.89,
+    "deepest_over_0p1pct_mm": 0.57,
+    "deepest_over_1pct_mm": 0.2,
+    "highest_in_tension_pct": 0.19
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 480,
+    "at": [
+     6.3,
+     -8.2,
+     -16.3
+    ],
+    "tension_MPa": 489,
+    "tension_at": [
+     6.4,
+     -7.5,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 269,
+    "at": [
+     7.9,
+     -13.6,
+     -17.0
+    ],
+    "tension_MPa": 271,
+    "tension_at": [
+     7.9,
+     -13.6,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 525,
+    "at": [
+     13.0,
+     -7.2,
+     -9.5
+    ],
+    "tension_MPa": 500,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -15.5
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 409,
+    "at": [
+     12.6,
+     -6.1,
+     -8.8
+    ],
+    "tension_MPa": 345,
+    "tension_at": [
+     10.5,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 425,
+    "at": [
+     11.4,
+     -4.2,
+     -8.8
+    ],
+    "tension_MPa": 370,
+    "tension_at": [
+     11.0,
+     -2.4,
+     -9.0
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 416,
+    "at": [
+     10.4,
+     -2.4,
+     -10.1
+    ],
+    "tension_MPa": 465,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.6
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 293,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 223,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 104,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 106,
+    "tension_at": [
+     17.9,
+     2.6,
+     12.3
+    ]
+   }
+  }
+ },
+ "foot not blended, nose 6.25: keyed:dry:1.4:ep": {
+  "deck": "keyed_dry_1.4_ep.inp",
+  "nodes": 57590,
+  "secs": 108,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1565.0,
+    1788.0,
+    679.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     13.0,
+     -7.2,
+     -9.4
+    ],
+    "tension_at": [
+     4.1,
+     -7.3,
+     -13.3
+    ],
+    "volume_over_0p1pct_mm3": 7.771,
+    "volume_over_1pct_mm3": 1.373,
+    "highest_pct": 11.64,
+    "deepest_over_0p1pct_mm": 1.08,
+    "deepest_over_1pct_mm": 0.49,
+    "highest_in_tension_pct": 0.09
+   },
+   "mouth": {
+    "highest_at": [
+     4.0,
+     -12.2,
+     -15.1
+    ],
+    "tension_at": [
+     4.0,
+     -12.0,
+     -15.4
+    ],
+    "volume_over_0p1pct_mm3": 5.312,
+    "volume_over_1pct_mm3": 1.077,
+    "highest_pct": 10.94,
+    "deepest_over_0p1pct_mm": 4.46,
+    "deepest_over_1pct_mm": 4.46,
+    "highest_in_tension_pct": 8.9
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.2,
+     -7.6,
+     -9.5
+    ],
+    "tension_at": [
+     4.0,
+     -7.4,
+     -16.7
+    ],
+    "volume_over_0p1pct_mm3": 0.408,
+    "volume_over_1pct_mm3": 0.082,
+    "highest_pct": 3.51,
+    "deepest_over_0p1pct_mm": 4.51,
+    "deepest_over_1pct_mm": 3.12,
+    "highest_in_tension_pct": 1.74
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 587,
+    "at": [
+     4.0,
+     -8.7,
+     -15.5
+    ],
+    "tension_MPa": 913,
+    "tension_at": [
+     16.0,
+     -8.7,
+     -15.5
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 586,
+    "at": [
+     4.0,
+     -12.3,
+     -15.5
+    ],
+    "tension_MPa": 320,
+    "tension_at": [
+     4.0,
+     -12.3,
+     -10.5
+    ]
+   },
+   "flank: the bore's side wall in tension": {
+    "vm_MPa": 539,
+    "at": [
+     16.0,
+     -8.7,
+     -15.5
+    ],
+    "tension_MPa": 913,
+    "tension_at": [
+     16.0,
+     -8.7,
+     -15.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 591,
+    "at": [
+     13.0,
+     -7.2,
+     -9.5
+    ],
+    "tension_MPa": 383,
+    "tension_at": [
+     12.0,
+     -10.0,
+     -16.2
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 437,
+    "at": [
+     12.4,
+     -5.9,
+     -8.7
+    ],
+    "tension_MPa": 217,
+    "tension_at": [
+     9.9,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 430,
+    "at": [
+     16.0,
+     -7.5,
+     -6.5
+    ],
+    "tension_MPa": 417,
+    "tension_at": [
+     11.0,
+     -2.4,
+     -9.0
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 436,
+    "at": [
+     10.9,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 484,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 283,
+    "at": [
+     10.8,
+     -5.6,
+     -1.3
+    ],
+    "tension_MPa": 226,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 111,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 108,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  },
+  "seam": {
+   "x4": {
+    "N_per_mm": [
+     [
+      -407.0,
+      -477.0,
+      46.0
+     ],
+     [
+      -81.0,
+      -265.0,
+      82.0
+     ],
+     [
+      2.0,
+      -136.0,
+      54.0
+     ],
+     [
+      22.0,
+      -69.0,
+      24.0
+     ],
+     [
+      15.0,
+      -11.0,
+      26.0
+     ],
+     [
+      21.0,
+      9.0,
+      -12.0
+     ],
+     [
+      4.0,
+      32.0,
+      -2.0
+     ],
+     [
+      -18.0,
+      93.0,
+      3.0
+     ]
+    ],
+    "sum_N": [
+     -442.0,
+     -824.0,
+     221.0
+    ],
+    "worst_N_per_mm": 629
+   },
+   "x16": {
+    "N_per_mm": [
+     [
+      123.0,
+      350.0,
+      64.0
+     ],
+     [
+      59.0,
+      185.0,
+      28.0
+     ],
+     [
+      70.0,
+      126.0,
+      24.0
+     ],
+     [
+      96.0,
+      137.0,
+      78.0
+     ],
+     [
+      35.0,
+      77.0,
+      45.0
+     ],
+     [
+      -20.0,
+      32.0,
+      8.0
+     ],
+     [
+      -43.0,
+      9.0,
+      -21.0
+     ],
+     [
+      -97.0,
+      -79.0,
+      -26.0
+     ]
+    ],
+    "sum_N": [
+     223.0,
+     837.0,
+     200.0
+    ],
+    "worst_N_per_mm": 376
+   }
+  }
+ },
+ "mouth sharp or r 0.6: closed:shot:1.4:round0.6": {
+  "deck": "closed_shot_1.4_round0.6.inp",
+  "nodes": 50974,
+  "secs": 84,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    667.0,
+    760.0,
+    174.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 389,
+    "at": [
+     7.5,
+     -10.2,
+     -16.4
+    ],
+    "tension_MPa": 359,
+    "tension_at": [
+     6.4,
+     -7.5,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 118,
+    "at": [
+     6.9,
+     -13.2,
+     -17.0
+    ],
+    "tension_MPa": 119,
+    "tension_at": [
+     7.4,
+     -13.4,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 811,
+    "at": [
+     12.7,
+     -6.3,
+     -9.4
+    ],
+    "tension_MPa": 263,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -16.3
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 147,
+    "at": [
+     10.3,
+     -4.7,
+     -8.8
+    ],
+    "tension_MPa": 188,
+    "tension_at": [
+     11.1,
+     -5.2,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 227,
+    "at": [
+     12.1,
+     -4.5,
+     -8.9
+    ],
+    "tension_MPa": 164,
+    "tension_at": [
+     11.0,
+     -2.4,
+     -9.0
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 159,
+    "at": [
+     11.3,
+     -2.4,
+     -9.8
+    ],
+    "tension_MPa": 185,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.6
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 120,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 92,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 42,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 43,
+    "tension_at": [
+     17.5,
+     2.6,
+     12.3
+    ]
+   }
+  }
+ },
+ "foot not blended, nose 6.25: keyed:dry:2.0": {
+  "deck": "keyed_dry_2.0.inp",
+  "nodes": 30818,
+  "secs": 59,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1567.0,
+    1787.0,
+    761.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 3093,
+    "at": [
+     4.0,
+     -12.3,
+     -15.5
+    ],
+    "tension_MPa": 2313,
+    "tension_at": [
+     16.0,
+     -8.7,
+     -15.5
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 3093,
+    "at": [
+     4.0,
+     -12.3,
+     -15.5
+    ],
+    "tension_MPa": 1326,
+    "tension_at": [
+     4.0,
+     -12.3,
+     -15.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 2382,
+    "at": [
+     13.0,
+     -7.2,
+     -9.5
+    ],
+    "tension_MPa": 320,
+    "tension_at": [
+     11.9,
+     -10.1,
+     -16.2
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 364,
+    "at": [
+     13.0,
+     -7.5,
+     -8.8
+    ],
+    "tension_MPa": 224,
+    "tension_at": [
+     10.2,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 820,
+    "at": [
+     4.0,
+     -12.3,
+     -7.5
+    ],
+    "tension_MPa": 487,
+    "tension_at": [
+     4.0,
+     -12.3,
+     -7.5
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 369,
+    "at": [
+     11.1,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 404,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -9.4
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 275,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 215,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 102,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 102,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  },
+  "seam": {
+   "x4": {
+    "N_per_mm": [
+     [
+      -241.0,
+      -354.0,
+      79.0
+     ],
+     [
+      -28.0,
+      -149.0,
+      -6.0
+     ],
+     [
+      -18.0,
+      -56.0,
+      54.0
+     ],
+     [
+      15.0,
+      -38.0,
+      10.0
+     ],
+     [
+      1.0,
+      1.0,
+      22.0
+     ],
+     [
+      -16.0,
+      24.0,
+      -10.0
+     ],
+     [
+      -15.0,
+      36.0,
+      -1.0
+     ],
+     [
+      -29.0,
+      68.0,
+      18.0
+     ]
+    ],
+    "sum_N": [
+     -331.0,
+     -468.0,
+     166.0
+    ],
+    "worst_N_per_mm": 435
+   },
+   "x16": {
+    "N_per_mm": [
+     [
+      72.0,
+      129.0,
+      57.0
+     ],
+     [
+      200.0,
+      156.0,
+      139.0
+     ],
+     [
+      -9.0,
+      38.0,
+      20.0
+     ],
+     [
+      -71.0,
+      23.0,
+      -33.0
+     ],
+     [
+      56.0,
+      60.0,
+      67.0
+     ],
+     [
+      -45.0,
+      13.0,
+      -29.0
+     ],
+     [
+      -22.0,
+      4.0,
+      -7.0
+     ],
+     [
+      -49.0,
+      -14.0,
+      -14.0
+     ]
+    ],
+    "sum_N": [
+     132.0,
+     409.0,
+     200.0
+    ],
+    "worst_N_per_mm": 289
+   }
+  }
+ },
+ "mouth sharp or r 0.6: closed:shot:1.0:round0.6": {
+  "deck": "closed_shot_1.0_round0.6.inp",
+  "nodes": 90291,
+  "secs": 256,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    668.0,
+    758.0,
+    166.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 333,
+    "at": [
+     18.4,
+     -8.8,
+     -15.9
+    ],
+    "tension_MPa": 337,
+    "tension_at": [
+     6.4,
+     -7.5,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 110,
+    "at": [
+     6.0,
+     -12.5,
+     -17.0
+    ],
+    "tension_MPa": 112,
+    "tension_at": [
+     6.2,
+     -12.7,
+     -16.7
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 757,
+    "at": [
+     13.0,
+     -7.1,
+     -9.5
+    ],
+    "tension_MPa": 360,
+    "tension_at": [
+     6.5,
+     -7.4,
+     -16.1
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 140,
+    "at": [
+     10.4,
+     -4.9,
+     -8.5
+    ],
+    "tension_MPa": 187,
+    "tension_at": [
+     10.4,
+     -4.9,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 270,
+    "at": [
+     11.7,
+     -4.6,
+     -9.0
+    ],
+    "tension_MPa": 154,
+    "tension_at": [
+     11.1,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 162,
+    "at": [
+     11.2,
+     -2.4,
+     -9.6
+    ],
+    "tension_MPa": 179,
+    "tension_at": [
+     11.2,
+     -2.4,
+     -9.6
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 109,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 88,
+    "tension_at": [
+     10.4,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 41,
+    "at": [
+     18.2,
+     2.6,
+     12.3
+    ],
+    "tension_MPa": 39,
+    "tension_at": [
+     18.1,
+     2.6,
+     12.4
+    ]
+   }
+  }
+ },
+ "foot not blended, nose 6.25: closed:shot:1.4:round1.0": {
+  "deck": "closed_shot_1.4_round1.0.inp",
+  "nodes": 48477,
+  "secs": 76,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    667.0,
+    760.0,
+    176.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 348,
+    "at": [
+     7.4,
+     -10.1,
+     -15.8
+    ],
+    "tension_MPa": 154,
+    "tension_at": [
+     6.2,
+     -7.8,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 112,
+    "at": [
+     6.9,
+     -13.2,
+     -17.0
+    ],
+    "tension_MPa": 112,
+    "tension_at": [
+     6.9,
+     -13.2,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 836,
+    "at": [
+     12.6,
+     -6.2,
+     -9.4
+    ],
+    "tension_MPa": 231,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -15.9
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 145,
+    "at": [
+     11.8,
+     -5.6,
+     -8.5
+    ],
+    "tension_MPa": 180,
+    "tension_at": [
+     11.8,
+     -5.6,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 253,
+    "at": [
+     12.2,
+     -4.6,
+     -8.9
+    ],
+    "tension_MPa": 165,
+    "tension_at": [
+     11.0,
+     -2.4,
+     -9.0
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 169,
+    "at": [
+     11.3,
+     -2.4,
+     -9.8
+    ],
+    "tension_MPa": 193,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -9.5
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 120,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 92,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 44,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 44,
+    "tension_at": [
+     17.5,
+     2.6,
+     12.3
+    ]
+   }
+  }
+ },
+ "foot not blended, nose 6.25: closed:dry:2.0:ep:round1.0": {
+  "deck": "closed_dry_2.0_ep_round1.0.inp",
+  "nodes": 26464,
+  "secs": 59,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1566.0,
+    1788.0,
+    790.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     13.1,
+     -7.3,
+     -9.4
+    ],
+    "tension_at": [
+     12.4,
+     -4.2,
+     -9.0
+    ],
+    "volume_over_0p1pct_mm3": 9.634,
+    "volume_over_1pct_mm3": 1.832,
+    "highest_pct": 6.32,
+    "deepest_over_0p1pct_mm": 1.11,
+    "deepest_over_1pct_mm": 0.6,
+    "highest_in_tension_pct": 0.0
+   },
+   "mouth": {
+    "highest_at": [
+     7.7,
+     -10.0,
+     -16.1
+    ],
+    "tension_at": [
+     7.5,
+     -9.7,
+     -16.5
+    ],
+    "volume_over_0p1pct_mm3": 5.04,
+    "volume_over_1pct_mm3": 0.0,
+    "highest_pct": 0.87,
+    "deepest_over_0p1pct_mm": 5.94,
+    "deepest_over_1pct_mm": 0.0,
+    "highest_in_tension_pct": 0.08
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.2,
+     -7.6,
+     -9.6
+    ],
+    "tension_at": [
+     19.7,
+     -5.4,
+     -16.0
+    ],
+    "volume_over_0p1pct_mm3": 2.052,
+    "volume_over_1pct_mm3": 0.492,
+    "highest_pct": 2.72,
+    "deepest_over_0p1pct_mm": 6.92,
+    "deepest_over_1pct_mm": 6.92,
+    "highest_in_tension_pct": 1.34
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 427,
+    "at": [
+     7.7,
+     -10.7,
+     -15.9
+    ],
+    "tension_MPa": 331,
+    "tension_at": [
+     6.2,
+     -7.8,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 240,
+    "at": [
+     8.6,
+     -13.8,
+     -17.0
+    ],
+    "tension_MPa": 240,
+    "tension_at": [
+     8.6,
+     -13.8,
+     -17.0
+    ]
+   },
+   "flank: the bore's side wall in tension": {
+    "vm_MPa": 402,
+    "at": [
+     6.6,
+     -7.4,
+     -16.3
+    ],
+    "tension_MPa": 429,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -16.3
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 501,
+    "at": [
+     13.0,
+     -7.2,
+     -9.5
+    ],
+    "tension_MPa": 429,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -16.3
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 377,
+    "at": [
+     12.1,
+     -5.6,
+     -8.7
+    ],
+    "tension_MPa": 392,
+    "tension_at": [
+     9.8,
+     -4.9,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 388,
+    "at": [
+     11.5,
+     -4.4,
+     -8.9
+    ],
+    "tension_MPa": 373,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 405,
+    "at": [
+     10.5,
+     -2.4,
+     -9.9
+    ],
+    "tension_MPa": 461,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 294,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 225,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 107,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 104,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "foot not blended, nose 6.25: closed:dry:1.4:ep:round1.0": {
+  "deck": "closed_dry_1.4_ep_round1.0.inp",
+  "nodes": 48514,
+  "secs": 158,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1565.0,
+    1789.0,
+    802.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     13.0,
+     -7.2,
+     -9.4
+    ],
+    "tension_at": [
+     8.0,
+     -5.3,
+     -9.7
+    ],
+    "volume_over_0p1pct_mm3": 10.082,
+    "volume_over_1pct_mm3": 2.392,
+    "highest_pct": 8.74,
+    "deepest_over_0p1pct_mm": 1.27,
+    "deepest_over_1pct_mm": 0.69,
+    "highest_in_tension_pct": 0.22
+   },
+   "mouth": {
+    "highest_at": [
+     8.9,
+     -10.8,
+     -16.1
+    ],
+    "tension_at": [
+     11.9,
+     -10.6,
+     -16.2
+    ],
+    "volume_over_0p1pct_mm3": 3.942,
+    "volume_over_1pct_mm3": 0.328,
+    "highest_pct": 1.5,
+    "deepest_over_0p1pct_mm": 0.64,
+    "deepest_over_1pct_mm": 0.27,
+    "highest_in_tension_pct": 0.04
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.2,
+     -7.6,
+     -9.6
+    ],
+    "tension_at": [
+     6.5,
+     -7.3,
+     -15.9
+    ],
+    "volume_over_0p1pct_mm3": 0.169,
+    "volume_over_1pct_mm3": 0.063,
+    "highest_pct": 2.78,
+    "deepest_over_0p1pct_mm": 0.34,
+    "deepest_over_1pct_mm": 0.28,
+    "highest_in_tension_pct": 0.09
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 452,
+    "at": [
+     6.8,
+     -9.8,
+     -15.7
+    ],
+    "tension_MPa": 370,
+    "tension_at": [
+     6.3,
+     -7.9,
+     -16.1
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 253,
+    "at": [
+     7.9,
+     -13.6,
+     -17.0
+    ],
+    "tension_MPa": 252,
+    "tension_at": [
+     7.9,
+     -13.6,
+     -17.0
+    ]
+   },
+   "flank: the bore's side wall in tension": {
+    "vm_MPa": 411,
+    "at": [
+     6.3,
+     -7.9,
+     -16.1
+    ],
+    "tension_MPa": 436,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -15.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 520,
+    "at": [
+     13.0,
+     -7.2,
+     -9.5
+    ],
+    "tension_MPa": 436,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -15.0
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 430,
+    "at": [
+     12.6,
+     -6.1,
+     -8.8
+    ],
+    "tension_MPa": 366,
+    "tension_at": [
+     9.9,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 447,
+    "at": [
+     12.2,
+     -4.6,
+     -8.9
+    ],
+    "tension_MPa": 383,
+    "tension_at": [
+     11.0,
+     -2.4,
+     -9.0
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 438,
+    "at": [
+     10.4,
+     -2.4,
+     -10.1
+    ],
+    "tension_MPa": 483,
+    "tension_at": [
+     10.0,
+     -2.4,
+     -9.8
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 286,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 221,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 110,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 106,
+    "tension_at": [
+     18.3,
+     2.6,
+     12.3
+    ]
+   }
+  }
+ },
+ "foot not blended, nose 6.25: closed:shot:1.0:round1.0": {
+  "deck": "closed_shot_1.0_round1.0.inp",
+  "nodes": 88582,
+  "secs": 199,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    668.0,
+    758.0,
+    175.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 368,
+    "at": [
+     7.3,
+     -10.1,
+     -15.9
+    ],
+    "tension_MPa": 178,
+    "tension_at": [
+     6.3,
+     -7.8,
+     -16.3
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 106,
+    "at": [
+     6.0,
+     -12.5,
+     -17.0
+    ],
+    "tension_MPa": 107,
+    "tension_at": [
+     6.2,
+     -12.7,
+     -16.7
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 901,
+    "at": [
+     12.9,
+     -6.8,
+     -9.4
+    ],
+    "tension_MPa": 229,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -16.4
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 166,
+    "at": [
+     10.6,
+     -4.9,
+     -8.5
+    ],
+    "tension_MPa": 207,
+    "tension_at": [
+     10.6,
+     -4.9,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 257,
+    "at": [
+     11.5,
+     -4.5,
+     -9.0
+    ],
+    "tension_MPa": 161,
+    "tension_at": [
+     11.1,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 164,
+    "at": [
+     11.5,
+     -2.4,
+     -9.9
+    ],
+    "tension_MPa": 192,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -9.7
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 111,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 89,
+    "tension_at": [
+     10.4,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 41,
+    "at": [
+     18.8,
+     2.7,
+     12.2
+    ],
+    "tension_MPa": 39,
+    "tension_at": [
+     18.2,
+     2.6,
+     12.3
+    ]
+   }
+  }
+ },
+ "sunk:0.1:2276:4750:h1.7": {
+  "deck": "sunk_0.1_2276_4750_h1.7.inp",
+  "nodes": 42511,
+  "secs": 312,
+  "converged": [
+   true,
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1879.0,
+    4285.0,
+    859.0
+   ],
+   "CS1": [
+    -304.0,
+    -2505.0,
+    110.0
+   ],
+   "CS2": [
+    0.0,
+    -2978.0,
+    0.0
+   ],
+   "CS3": [
+    0.0,
+    -2750.0,
+    -0.0
+   ],
+   "CS4": [
+    -0.0,
+    -2733.0,
+    -0.0
+   ]
+  },
+  "tightened": {
+   "inner": {
+    "y": -8.51,
+    "pull_N": 2452,
+    "side_N": 4,
+    "bend_Nmm": 29,
+    "pull_MPa": 487,
+    "bend_MPa": 18,
+    "vm_pull_MPa": 509,
+    "vm_MPa": 526,
+    "cover": 0.94,
+    "u": {
+     "10.9": 0.56,
+     "12.9": 0.48
+    }
+   },
+   "outer": {
+    "y": -8.51,
+    "pull_N": 2435,
+    "side_N": 4,
+    "bend_Nmm": 32,
+    "pull_MPa": 484,
+    "bend_MPa": 20,
+    "vm_pull_MPa": 506,
+    "vm_MPa": 525,
+    "cover": 0.94,
+    "u": {
+     "10.9": 0.56,
+     "12.9": 0.48
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 116,
+    "at": [
+     2.9,
+     -4.6,
+     -12.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 216,
+    "at": [
+     7.9,
+     -9.9,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 470,
+    "at": [
+     4.7,
+     -7.2,
+     -12.9
+    ]
+   },
+   "cap_slides_um": [
+    -0.1,
+    -0.1
+   ],
+   "cap_leans_mrad": [
+    -0.07,
+    -0.0
+   ]
+  },
+  "load": {
+   "inner": {
+    "y": -8.51,
+    "pull_N": 2882,
+    "side_N": 207,
+    "bend_Nmm": 537,
+    "pull_MPa": 573,
+    "bend_MPa": 337,
+    "vm_pull_MPa": 613,
+    "vm_MPa": 936,
+    "cover": 0.94,
+    "u": {
+     "10.9": 1.0,
+     "12.9": 0.85
+    }
+   },
+   "outer": {
+    "y": -12.44,
+    "pull_N": 2855,
+    "side_N": 90,
+    "bend_Nmm": 267,
+    "pull_MPa": 568,
+    "bend_MPa": 167,
+    "vm_pull_MPa": 594,
+    "vm_MPa": 756,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.8,
+     "12.9": 0.69
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 215,
+    "at": [
+     18.5,
+     -2.4,
+     -10.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 1293,
+    "at": [
+     8.6,
+     -10.4,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 1917,
+    "at": [
+     13.0,
+     -7.5,
+     -9.5
+    ]
+   },
+   "cap_slides_um": [
+    -18.0,
+    6.4
+   ],
+   "cap_leans_mrad": [
+    -0.04,
+    0.03
+   ]
+  },
+  "clamp_spots": {
+   "bore wall, within 0.5": {
+    "vm_MPa": 2323,
+    "at": [
+     13.0,
+     -7.2,
+     -9.5
+    ],
+    "tension_MPa": 229,
+    "tension_at": [
+     7.7,
+     -5.8,
+     -10.2
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 373,
+    "at": [
+     12.9,
+     -6.8,
+     -8.7
+    ],
+    "tension_MPa": 206,
+    "tension_at": [
+     10.2,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 501,
+    "at": [
+     12.0,
+     -4.7,
+     -8.9
+    ],
+    "tension_MPa": 396,
+    "tension_at": [
+     10.3,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 389,
+    "at": [
+     10.7,
+     -2.4,
+     -9.3
+    ],
+    "tension_MPa": 437,
+    "tension_at": [
+     11.2,
+     -2.4,
+     -9.7
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 288,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 235,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 97,
+    "at": [
+     8.6,
+     4.6,
+     0.6
+    ],
+    "tension_MPa": 102,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "foot not blended, nose 6.25: closed:dry:1.4:ep:round1.0:end": {
+  "deck": "closed_dry_1.4_ep_round1.0_end.inp",
+  "nodes": 48543,
+  "secs": 221,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1568.0,
+    1786.0,
+    908.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     13.0,
+     -7.2,
+     -9.4
+    ],
+    "tension_at": [
+     8.0,
+     -5.3,
+     -9.7
+    ],
+    "volume_over_0p1pct_mm3": 5.552,
+    "volume_over_1pct_mm3": 1.809,
+    "highest_pct": 9.77,
+    "deepest_over_0p1pct_mm": 1.08,
+    "deepest_over_1pct_mm": 0.65,
+    "highest_in_tension_pct": 0.02
+   },
+   "mouth": {
+    "highest_at": [
+     7.0,
+     -9.1,
+     -16.1
+    ],
+    "tension_at": [
+     15.2,
+     -8.7,
+     -15.1
+    ],
+    "volume_over_0p1pct_mm3": 1.434,
+    "volume_over_1pct_mm3": 0.0,
+    "highest_pct": 0.42,
+    "deepest_over_0p1pct_mm": 0.47,
+    "deepest_over_1pct_mm": 0.0,
+    "highest_in_tension_pct": 0.0
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.2,
+     -7.6,
+     -9.6
+    ],
+    "tension_at": [
+     3.5,
+     -5.2,
+     -14.7
+    ],
+    "volume_over_0p1pct_mm3": 0.346,
+    "volume_over_1pct_mm3": 0.097,
+    "highest_pct": 3.47,
+    "deepest_over_0p1pct_mm": 0.54,
+    "deepest_over_1pct_mm": 0.28,
+    "highest_in_tension_pct": 0.0
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 407,
+    "at": [
+     7.4,
+     -10.1,
+     -15.8
+    ],
+    "tension_MPa": 266,
+    "tension_at": [
+     6.2,
+     -7.8,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 171,
+    "at": [
+     6.9,
+     -13.2,
+     -17.0
+    ],
+    "tension_MPa": 170,
+    "tension_at": [
+     6.9,
+     -13.2,
+     -17.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 526,
+    "at": [
+     13.0,
+     -7.2,
+     -9.5
+    ],
+    "tension_MPa": 453,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -15.9
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 417,
+    "at": [
+     12.6,
+     -6.1,
+     -8.8
+    ],
+    "tension_MPa": 334,
+    "tension_at": [
+     10.5,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 413,
+    "at": [
+     12.2,
+     -4.6,
+     -8.9
+    ],
+    "tension_MPa": 313,
+    "tension_at": [
+     11.0,
+     -2.4,
+     -9.0
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 324,
+    "at": [
+     10.9,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 375,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -9.5
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 284,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 213,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 104,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 107,
+    "tension_at": [
+     17.9,
+     2.6,
+     12.3
+    ]
+   }
+  }
+ },
+ "sunk:0.1:2276:2020:h1.7": {
+  "deck": "sunk_0.1_2276_2020_h1.7.inp",
+  "nodes": 42420,
+  "secs": 197,
+  "converged": [
+   true,
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1093.0,
+    1770.0,
+    208.0
+   ],
+   "CS1": [
+    -423.0,
+    -1013.0,
+    19.0
+   ],
+   "CS2": [
+    0.0,
+    -3820.0,
+    0.0
+   ],
+   "CS3": [
+    -0.0,
+    -2427.0,
+    -0.0
+   ],
+   "CS4": [
+    -0.0,
+    -2406.0,
+    -0.0
+   ]
+  },
+  "tightened": {
+   "inner": {
+    "y": -8.51,
+    "pull_N": 2447,
+    "side_N": 6,
+    "bend_Nmm": 30,
+    "pull_MPa": 487,
+    "bend_MPa": 19,
+    "vm_pull_MPa": 508,
+    "vm_MPa": 526,
+    "cover": 0.94,
+    "u": {
+     "10.9": 0.56,
+     "12.9": 0.48
+    }
+   },
+   "outer": {
+    "y": -8.51,
+    "pull_N": 2437,
+    "side_N": 3,
+    "bend_Nmm": 27,
+    "pull_MPa": 484,
+    "bend_MPa": 17,
+    "vm_pull_MPa": 506,
+    "vm_MPa": 522,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.56,
+     "12.9": 0.47
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 115,
+    "at": [
+     2.9,
+     -4.6,
+     -12.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 180,
+    "at": [
+     15.1,
+     -14.0,
+     -14.1
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 468,
+    "at": [
+     4.7,
+     -7.2,
+     -12.9
+    ]
+   },
+   "cap_slides_um": [
+    -0.0,
+    -0.1
+   ],
+   "cap_leans_mrad": [
+    -0.07,
+    -0.0
+   ]
+  },
+  "load": {
+   "inner": {
+    "y": -8.51,
+    "pull_N": 2545,
+    "side_N": 97,
+    "bend_Nmm": 232,
+    "pull_MPa": 506,
+    "bend_MPa": 146,
+    "vm_pull_MPa": 537,
+    "vm_MPa": 676,
+    "cover": 0.94,
+    "u": {
+     "10.9": 0.72,
+     "12.9": 0.61
+    }
+   },
+   "outer": {
+    "y": -12.44,
+    "pull_N": 2512,
+    "side_N": 57,
+    "bend_Nmm": 124,
+    "pull_MPa": 499,
+    "bend_MPa": 78,
+    "vm_pull_MPa": 526,
+    "vm_MPa": 601,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.64,
+     "12.9": 0.55
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 137,
+    "at": [
+     15.9,
+     -4.6,
+     -12.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 783,
+    "at": [
+     8.6,
+     -10.4,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 806,
+    "at": [
+     20.0,
+     -6.3,
+     -16.5
+    ]
+   },
+   "cap_slides_um": [
+    -10.1,
+    1.6
+   ],
+   "cap_leans_mrad": [
+    -0.12,
+    0.02
+   ]
+  },
+  "clamp_spots": {
+   "bore wall, within 0.5": {
+    "vm_MPa": 475,
+    "at": [
+     12.2,
+     -5.6,
+     -9.5
+    ],
+    "tension_MPa": 100,
+    "tension_at": [
+     7.9,
+     -5.5,
+     -10.0
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 153,
+    "at": [
+     13.0,
+     -7.5,
+     -8.5
+    ],
+    "tension_MPa": 105,
+    "tension_at": [
+     10.2,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 224,
+    "at": [
+     11.6,
+     -4.4,
+     -8.9
+    ],
+    "tension_MPa": 170,
+    "tension_at": [
+     10.3,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 176,
+    "at": [
+     10.7,
+     -2.4,
+     -9.3
+    ],
+    "tension_MPa": 206,
+    "tension_at": [
+     11.2,
+     -2.4,
+     -9.7
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 122,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 98,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 41,
+    "at": [
+     8.6,
+     4.6,
+     0.6
+    ],
+    "tension_MPa": 43,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "sunk:0.2:1250:4750:h1.7": {
+  "deck": "sunk_0.2_1250_4750_h1.7.inp",
+  "nodes": 42456,
+  "secs": 164,
+  "converged": [
+   true,
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1858.0,
+    4249.0,
+    854.0
+   ],
+   "CS1": [
+    -284.0,
+    -2470.0,
+    120.0
+   ],
+   "CS2": [
+    -0.0,
+    -1752.0,
+    0.0
+   ],
+   "CS3": [
+    -0.0,
+    -2141.0,
+    -0.0
+   ],
+   "CS4": [
+    -0.0,
+    -2081.0,
+    0.0
+   ]
+  },
+  "tightened": {
+   "inner": {
+    "y": -8.51,
+    "pull_N": 1389,
+    "side_N": 2,
+    "bend_Nmm": 16,
+    "pull_MPa": 276,
+    "bend_MPa": 10,
+    "vm_pull_MPa": 307,
+    "vm_MPa": 316,
+    "cover": 0.94,
+    "u": {
+     "10.9": 0.34,
+     "12.9": 0.29
+    }
+   },
+   "outer": {
+    "y": -8.51,
+    "pull_N": 1380,
+    "side_N": 2,
+    "bend_Nmm": 19,
+    "pull_MPa": 274,
+    "bend_MPa": 12,
+    "vm_pull_MPa": 305,
+    "vm_MPa": 316,
+    "cover": 0.94,
+    "u": {
+     "10.9": 0.34,
+     "12.9": 0.29
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 65,
+    "at": [
+     2.9,
+     -4.6,
+     -12.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 218,
+    "at": [
+     7.9,
+     -9.9,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 269,
+    "at": [
+     4.7,
+     -7.2,
+     -12.9
+    ]
+   },
+   "cap_slides_um": [
+    -0.0,
+    -0.0
+   ],
+   "cap_leans_mrad": [
+    -0.04,
+    0.0
+   ]
+  },
+  "load": {
+   "inner": {
+    "y": -8.51,
+    "pull_N": 2245,
+    "side_N": 224,
+    "bend_Nmm": 641,
+    "pull_MPa": 446,
+    "bend_MPa": 403,
+    "vm_pull_MPa": 493,
+    "vm_MPa": 875,
+    "cover": 0.94,
+    "u": {
+     "10.9": 0.93,
+     "12.9": 0.8
+    }
+   },
+   "outer": {
+    "y": -12.44,
+    "pull_N": 2173,
+    "side_N": 78,
+    "bend_Nmm": 307,
+    "pull_MPa": 432,
+    "bend_MPa": 193,
+    "vm_pull_MPa": 461,
+    "vm_MPa": 645,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.69,
+     "12.9": 0.59
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 214,
+    "at": [
+     18.5,
+     -2.4,
+     -10.2
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 1295,
+    "at": [
+     8.6,
+     -10.4,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 1957,
+    "at": [
+     13.0,
+     -7.5,
+     -9.5
+    ]
+   },
+   "cap_slides_um": [
+    -18.8,
+    3.6
+   ],
+   "cap_leans_mrad": [
+    0.69,
+    0.07
+   ]
+  },
+  "clamp_spots": {
+   "bore wall, within 0.5": {
+    "vm_MPa": 2351,
+    "at": [
+     13.0,
+     -7.2,
+     -9.5
+    ],
+    "tension_MPa": 221,
+    "tension_at": [
+     7.7,
+     -5.8,
+     -10.2
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 378,
+    "at": [
+     12.9,
+     -6.8,
+     -8.7
+    ],
+    "tension_MPa": 207,
+    "tension_at": [
+     10.2,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 502,
+    "at": [
+     12.0,
+     -4.7,
+     -8.9
+    ],
+    "tension_MPa": 402,
+    "tension_at": [
+     10.3,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 394,
+    "at": [
+     10.7,
+     -2.4,
+     -9.3
+    ],
+    "tension_MPa": 441,
+    "tension_at": [
+     11.2,
+     -2.4,
+     -9.7
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 289,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 241,
+    "tension_at": [
+     10.0,
+     -2.4,
+     -1.5
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 99,
+    "at": [
+     8.6,
+     4.6,
+     0.6
+    ],
+    "tension_MPa": 103,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "foot not blended: closed:dry:2.0:ep:round1.0:nose7.5": {
+  "deck": "closed_dry_2.0_ep_round1.0_nose7.5.inp",
+  "nodes": 27826,
+  "secs": 63,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1566.0,
+    1788.0,
+    797.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     13.1,
+     -7.3,
+     -9.4
+    ],
+    "tension_at": [
+     12.9,
+     -4.2,
+     -9.9
+    ],
+    "volume_over_0p1pct_mm3": 8.674,
+    "volume_over_1pct_mm3": 1.655,
+    "highest_pct": 6.09,
+    "deepest_over_0p1pct_mm": 0.87,
+    "deepest_over_1pct_mm": 0.6,
+    "highest_in_tension_pct": 0.02
+   },
+   "mouth": {
+    "highest_at": [
+     9.1,
+     -10.9,
+     -16.1
+    ],
+    "tension_at": [
+     6.9,
+     -9.1,
+     -16.4
+    ],
+    "volume_over_0p1pct_mm3": 3.334,
+    "volume_over_1pct_mm3": 0.0,
+    "highest_pct": 0.8,
+    "deepest_over_0p1pct_mm": 0.64,
+    "deepest_over_1pct_mm": 0.0,
+    "highest_in_tension_pct": 0.06
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.2,
+     -7.6,
+     -9.6
+    ],
+    "tension_at": [
+     19.3,
+     -5.5,
+     -15.8
+    ],
+    "volume_over_0p1pct_mm3": 2.888,
+    "volume_over_1pct_mm3": 1.059,
+    "highest_pct": 2.57,
+    "deepest_over_0p1pct_mm": 7.02,
+    "deepest_over_1pct_mm": 7.02,
+    "highest_in_tension_pct": 1.22
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 443,
+    "at": [
+     7.3,
+     -10.1,
+     -15.5
+    ],
+    "tension_MPa": 271,
+    "tension_at": [
+     6.2,
+     -7.8,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 134,
+    "at": [
+     7.9,
+     -14.9,
+     -17.0
+    ],
+    "tension_MPa": 135,
+    "tension_at": [
+     7.9,
+     -14.9,
+     -17.0
+    ]
+   },
+   "flank: the bore's side wall in tension": {
+    "vm_MPa": 322,
+    "at": [
+     6.5,
+     -8.7,
+     -16.3
+    ],
+    "tension_MPa": 433,
+    "tension_at": [
+     6.4,
+     -7.5,
+     -15.6
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 490,
+    "at": [
+     13.0,
+     -7.2,
+     -9.5
+    ],
+    "tension_MPa": 404,
+    "tension_at": [
+     6.6,
+     -7.4,
+     -15.9
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 384,
+    "at": [
+     12.1,
+     -5.6,
+     -8.7
+    ],
+    "tension_MPa": 343,
+    "tension_at": [
+     9.8,
+     -4.9,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 400,
+    "at": [
+     11.5,
+     -4.4,
+     -8.9
+    ],
+    "tension_MPa": 370,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 408,
+    "at": [
+     10.5,
+     -2.4,
+     -9.9
+    ],
+    "tension_MPa": 462,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 281,
+    "at": [
+     11.2,
+     -5.6,
+     -0.9
+    ],
+    "tension_MPa": 216,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 104,
+    "at": [
+     18.8,
+     2.7,
+     12.2
+    ],
+    "tension_MPa": 101,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   }
+  }
+ },
+ "nose narrowing to a round: closed:dry:2.0:ep:round1.0": {
+  "deck": "closed_dry_2.0_ep_round1.0.inp",
+  "nodes": 26902,
+  "secs": 69,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1566.0,
+    1788.0,
+    1104.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     12.7,
+     -5.9,
+     -9.4
+    ],
+    "tension_at": [
+     6.7,
+     -3.9,
+     -8.8
+    ],
+    "volume_over_0p1pct_mm3": 8.577,
+    "volume_over_1pct_mm3": 1.834,
+    "highest_pct": 2.64,
+    "deepest_over_0p1pct_mm": 0.9,
+    "deepest_over_1pct_mm": 0.53,
+    "highest_in_tension_pct": 0.0
+   },
+   "mouth": {
+    "highest_at": [
+     8.8,
+     -10.8,
+     -16.2
+    ],
+    "tension_at": [
+     7.2,
+     -10.0,
+     -16.4
+    ],
+    "volume_over_0p1pct_mm3": 3.28,
+    "volume_over_1pct_mm3": 0.0,
+    "highest_pct": 0.64,
+    "deepest_over_0p1pct_mm": 0.72,
+    "deepest_over_1pct_mm": 0.0,
+    "highest_in_tension_pct": 0.04
+   },
+   "anywhere else": {
+    "highest_at": [
+     19.5,
+     -3.7,
+     -16.5
+    ],
+    "tension_at": [
+     19.5,
+     -3.7,
+     -16.5
+    ],
+    "volume_over_0p1pct_mm3": 1.826,
+    "volume_over_1pct_mm3": 0.245,
+    "highest_pct": 1.38,
+    "deepest_over_0p1pct_mm": 7.73,
+    "deepest_over_1pct_mm": 7.25,
+    "highest_in_tension_pct": 1.38
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 426,
+    "at": [
+     10.2,
+     -11.3,
+     -15.7
+    ],
+    "tension_MPa": 233,
+    "tension_at": [
+     6.6,
+     -9.3,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 146,
+    "at": [
+     7.6,
+     -14.3,
+     -16.5
+    ],
+    "tension_MPa": 146,
+    "tension_at": [
+     9.2,
+     -14.7,
+     -16.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 487,
+    "at": [
+     7.9,
+     -5.5,
+     -9.2
+    ],
+    "tension_MPa": 357,
+    "tension_at": [
+     7.0,
+     -7.7,
+     -16.0
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 331,
+    "at": [
+     12.8,
+     -6.5,
+     -8.5
+    ],
+    "tension_MPa": 296,
+    "tension_at": [
+     10.4,
+     -5.1,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 405,
+    "at": [
+     11.7,
+     -4.2,
+     -8.9
+    ],
+    "tension_MPa": 340,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 371,
+    "at": [
+     10.5,
+     -2.4,
+     -9.9
+    ],
+    "tension_MPa": 401,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 315,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 216,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 100,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 97,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 342,
+    "at": [
+     12.4,
+     -9.5,
+     -16.0
+    ],
+    "tension_MPa": 357,
+    "tension_at": [
+     7.0,
+     -7.7,
+     -16.0
+    ]
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 307,
+    "at": [
+     6.6,
+     -9.1,
+     -16.2
+    ],
+    "tension_MPa": 263,
+    "tension_at": [
+     6.7,
+     -8.4,
+     -16.7
+    ]
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 371,
+    "at": [
+     12.1,
+     -9.9,
+     -15.7
+    ],
+    "tension_MPa": 357,
+    "tension_at": [
+     7.0,
+     -7.7,
+     -16.0
+    ]
+   }
+  }
+ },
+ "nose narrowing to a round: closed:shot:2.0:round1.0": {
+  "deck": "closed_shot_2.0_round1.0.inp",
+  "nodes": 26928,
+  "secs": 37,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    667.0,
+    759.0,
+    218.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 312,
+    "at": [
+     8.5,
+     -10.9,
+     -16.0
+    ],
+    "tension_MPa": 101,
+    "tension_at": [
+     6.5,
+     -8.7,
+     -16.8
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 68,
+    "at": [
+     7.6,
+     -14.3,
+     -16.5
+    ],
+    "tension_MPa": 67,
+    "tension_at": [
+     7.6,
+     -14.3,
+     -16.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 575,
+    "at": [
+     12.2,
+     -5.7,
+     -9.2
+    ],
+    "tension_MPa": 167,
+    "tension_at": [
+     7.0,
+     -7.7,
+     -16.0
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 135,
+    "at": [
+     11.3,
+     -5.3,
+     -8.5
+    ],
+    "tension_MPa": 166,
+    "tension_at": [
+     11.3,
+     -5.3,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 238,
+    "at": [
+     11.4,
+     -4.4,
+     -9.0
+    ],
+    "tension_MPa": 152,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 161,
+    "at": [
+     11.1,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 166,
+    "tension_at": [
+     11.1,
+     -2.4,
+     -9.5
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 133,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 93,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 41,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 40,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 159,
+    "at": [
+     7.0,
+     -8.1,
+     -16.0
+    ],
+    "tension_MPa": 167,
+    "tension_at": [
+     7.0,
+     -7.7,
+     -16.0
+    ]
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 137,
+    "at": [
+     6.6,
+     -9.1,
+     -16.2
+    ],
+    "tension_MPa": 116,
+    "tension_at": [
+     6.7,
+     -8.4,
+     -16.7
+    ]
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 193,
+    "at": [
+     7.1,
+     -8.5,
+     -16.0
+    ],
+    "tension_MPa": 167,
+    "tension_at": [
+     7.0,
+     -7.7,
+     -16.0
+    ]
+   }
+  }
+ },
+ "nose narrowing to a round: closed:dry:1.4:ep:round1.0": {
+  "deck": "closed_dry_1.4_ep_round1.0.inp",
+  "nodes": 49794,
+  "secs": 159,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1567.0,
+    1787.0,
+    1064.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     10.0,
+     -4.6,
+     -9.4
+    ],
+    "tension_at": [
+     7.9,
+     -5.4,
+     -9.8
+    ],
+    "volume_over_0p1pct_mm3": 7.772,
+    "volume_over_1pct_mm3": 2.186,
+    "highest_pct": 4.25,
+    "deepest_over_0p1pct_mm": 1.0,
+    "deepest_over_1pct_mm": 0.62,
+    "highest_in_tension_pct": 0.15
+   },
+   "mouth": {
+    "highest_at": [
+     8.6,
+     -10.6,
+     -15.8
+    ],
+    "tension_at": [
+     7.6,
+     -9.8,
+     -16.5
+    ],
+    "volume_over_0p1pct_mm3": 2.057,
+    "volume_over_1pct_mm3": 0.0,
+    "highest_pct": 0.8,
+    "deepest_over_0p1pct_mm": 0.58,
+    "deepest_over_1pct_mm": 0.0,
+    "highest_in_tension_pct": 0.04
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.4,
+     -7.7,
+     -9.6
+    ],
+    "tension_at": [
+     15.9,
+     -5.9,
+     -14.2
+    ],
+    "volume_over_0p1pct_mm3": 0.184,
+    "volume_over_1pct_mm3": 0.116,
+    "highest_pct": 1.14,
+    "deepest_over_0p1pct_mm": 0.41,
+    "deepest_over_1pct_mm": 0.41,
+    "highest_in_tension_pct": 0.0
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 426,
+    "at": [
+     7.1,
+     -9.8,
+     -15.6
+    ],
+    "tension_MPa": 225,
+    "tension_at": [
+     6.4,
+     -8.8,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 140,
+    "at": [
+     7.8,
+     -14.4,
+     -16.5
+    ],
+    "tension_MPa": 139,
+    "tension_at": [
+     7.8,
+     -14.4,
+     -16.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 472,
+    "at": [
+     12.7,
+     -6.4,
+     -9.3
+    ],
+    "tension_MPa": 344,
+    "tension_at": [
+     13.0,
+     -7.5,
+     -10.2
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 410,
+    "at": [
+     12.2,
+     -5.7,
+     -8.8
+    ],
+    "tension_MPa": 315,
+    "tension_at": [
+     10.0,
+     -4.9,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 415,
+    "at": [
+     10.2,
+     -3.9,
+     -9.0
+    ],
+    "tension_MPa": 326,
+    "tension_at": [
+     11.0,
+     -2.4,
+     -9.0
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 348,
+    "at": [
+     10.9,
+     -2.4,
+     -9.9
+    ],
+    "tension_MPa": 412,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.6
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 305,
+    "at": [
+     11.0,
+     -5.6,
+     -1.2
+    ],
+    "tension_MPa": 206,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 101,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 97,
+    "tension_at": [
+     18.3,
+     2.6,
+     12.3
+    ]
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 334,
+    "at": [
+     7.0,
+     -7.9,
+     -15.7
+    ],
+    "tension_MPa": 344,
+    "tension_at": [
+     13.0,
+     -7.5,
+     -10.2
+    ]
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 321,
+    "at": [
+     6.7,
+     -8.8,
+     -16.2
+    ],
+    "tension_MPa": 250,
+    "tension_at": [
+     6.8,
+     -9.1,
+     -16.8
+    ]
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 372,
+    "at": [
+     12.0,
+     -10.0,
+     -15.8
+    ],
+    "tension_MPa": 344,
+    "tension_at": [
+     13.0,
+     -7.5,
+     -10.2
+    ]
+   }
+  }
+ },
+ "nose narrowing to a round: closed:shot:1.4:round1.0": {
+  "deck": "closed_shot_1.4_round1.0.inp",
+  "nodes": 49702,
+  "secs": 84,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    666.0,
+    760.0,
+    224.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 298,
+    "at": [
+     7.4,
+     -10.2,
+     -15.9
+    ],
+    "tension_MPa": 94,
+    "tension_at": [
+     6.4,
+     -8.8,
+     -17.0
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 65,
+    "at": [
+     6.8,
+     -14.0,
+     -16.5
+    ],
+    "tension_MPa": 65,
+    "tension_at": [
+     6.8,
+     -14.0,
+     -16.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 819,
+    "at": [
+     12.3,
+     -5.8,
+     -9.5
+    ],
+    "tension_MPa": 163,
+    "tension_at": [
+     7.0,
+     -8.2,
+     -15.7
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 137,
+    "at": [
+     10.8,
+     -5.1,
+     -8.5
+    ],
+    "tension_MPa": 171,
+    "tension_at": [
+     11.1,
+     -5.2,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 230,
+    "at": [
+     12.1,
+     -4.5,
+     -8.9
+    ],
+    "tension_MPa": 145,
+    "tension_at": [
+     11.0,
+     -2.4,
+     -9.0
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 147,
+    "at": [
+     10.9,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 165,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -9.5
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 128,
+    "at": [
+     11.0,
+     -5.6,
+     -1.2
+    ],
+    "tension_MPa": 91,
+    "tension_at": [
+     11.0,
+     -2.4,
+     -1.2
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 44,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 43,
+    "tension_at": [
+     17.5,
+     2.6,
+     12.3
+    ]
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 164,
+    "at": [
+     7.0,
+     -8.2,
+     -15.7
+    ],
+    "tension_MPa": 163,
+    "tension_at": [
+     7.0,
+     -8.2,
+     -15.7
+    ]
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 129,
+    "at": [
+     6.7,
+     -9.2,
+     -16.2
+    ],
+    "tension_MPa": 107,
+    "tension_at": [
+     6.6,
+     -8.4,
+     -16.8
+    ]
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 208,
+    "at": [
+     7.0,
+     -8.4,
+     -16.0
+    ],
+    "tension_MPa": 163,
+    "tension_at": [
+     7.0,
+     -8.2,
+     -15.7
+    ]
+   }
+  }
+ },
+ "bore edge sharp: keyed:dry:2.0:ep": {
+  "deck": "keyed_dry_2.0_ep.inp",
+  "nodes": 28011,
+  "secs": 89,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1568.0,
+    1786.0,
+    1044.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     13.1,
+     -7.1,
+     -9.5
+    ],
+    "tension_at": [
+     2.0,
+     -2.7,
+     -13.2
+    ],
+    "volume_over_0p1pct_mm3": 5.809,
+    "volume_over_1pct_mm3": 0.847,
+    "highest_pct": 2.52,
+    "deepest_over_0p1pct_mm": 0.84,
+    "deepest_over_1pct_mm": 0.48,
+    "highest_in_tension_pct": 0.0
+   },
+   "mouth": {
+    "highest_at": [
+     4.0,
+     -9.1,
+     -15.4
+    ],
+    "tension_at": [
+     16.0,
+     -9.0,
+     -15.2
+    ],
+    "volume_over_0p1pct_mm3": 2.057,
+    "volume_over_1pct_mm3": 0.595,
+    "highest_pct": 5.41,
+    "deepest_over_0p1pct_mm": 4.33,
+    "deepest_over_1pct_mm": 4.32,
+    "highest_in_tension_pct": 2.18
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.4,
+     -7.6,
+     -9.3
+    ],
+    "tension_at": [
+     18.5,
+     -4.0,
+     -15.6
+    ],
+    "volume_over_0p1pct_mm3": 5.368,
+    "volume_over_1pct_mm3": 0.065,
+    "highest_pct": 1.75,
+    "deepest_over_0p1pct_mm": 7.13,
+    "deepest_over_1pct_mm": 0.35,
+    "highest_in_tension_pct": 0.89
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 617,
+    "at": [
+     4.0,
+     -8.7,
+     -7.5
+    ],
+    "tension_MPa": 593,
+    "tension_at": [
+     16.0,
+     -8.7,
+     -12.8
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 533,
+    "at": [
+     4.0,
+     -12.3,
+     -14.2
+    ],
+    "tension_MPa": 281,
+    "tension_at": [
+     4.0,
+     -12.3,
+     -14.2
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 480,
+    "at": [
+     8.2,
+     -10.2,
+     -17.0
+    ],
+    "tension_MPa": 307,
+    "tension_at": [
+     11.9,
+     -10.1,
+     -16.2
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 274,
+    "at": [
+     13.0,
+     -7.5,
+     -8.5
+    ],
+    "tension_MPa": 180,
+    "tension_at": [
+     10.2,
+     -5.1,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 617,
+    "at": [
+     4.0,
+     -8.7,
+     -7.5
+    ],
+    "tension_MPa": 366,
+    "tension_at": [
+     10.2,
+     -2.4,
+     -8.8
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 367,
+    "at": [
+     11.1,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 400,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 300,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 209,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 97,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 98,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 290,
+    "at": [
+     11.9,
+     -10.1,
+     -16.2
+    ],
+    "tension_MPa": 307,
+    "tension_at": [
+     11.9,
+     -10.1,
+     -16.2
+    ]
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 186,
+    "at": [
+     11.2,
+     -11.1,
+     -16.0
+    ],
+    "tension_MPa": 159,
+    "tension_at": [
+     12.4,
+     -10.3,
+     -16.1
+    ]
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 331,
+    "at": [
+     12.1,
+     -9.9,
+     -16.6
+    ],
+    "tension_MPa": 307,
+    "tension_at": [
+     11.9,
+     -10.1,
+     -16.2
+    ]
+   }
+  },
+  "seam": {
+   "x4": {
+    "N_per_mm": [
+     [
+      -241.0,
+      -294.0,
+      13.0
+     ],
+     [
+      -64.0,
+      -191.0,
+      33.0
+     ],
+     [
+      1.0,
+      -80.0,
+      -16.0
+     ],
+     [
+      2.0,
+      -23.0,
+      34.0
+     ],
+     [
+      14.0,
+      -3.0,
+      18.0
+     ],
+     [
+      -4.0,
+      10.0,
+      18.0
+     ],
+     [
+      6.0,
+      12.0,
+      35.0
+     ],
+     [
+      -32.0,
+      76.0,
+      31.0
+     ]
+    ],
+    "sum_N": [
+     -318.0,
+     -493.0,
+     166.0
+    ],
+    "worst_N_per_mm": 380
+   },
+   "x16": {
+    "N_per_mm": [
+     [
+      253.0,
+      246.0,
+      138.0
+     ],
+     [
+      98.0,
+      195.0,
+      68.0
+     ],
+     [
+      233.0,
+      129.0,
+      161.0
+     ],
+     [
+      110.0,
+      82.0,
+      107.0
+     ],
+     [
+      88.0,
+      112.0,
+      115.0
+     ],
+     [
+      -18.0,
+      32.0,
+      8.0
+     ],
+     [
+      -20.0,
+      51.0,
+      20.0
+     ],
+     [
+      -88.0,
+      -37.0,
+      -28.0
+     ]
+    ],
+    "sum_N": [
+     656.0,
+     810.0,
+     589.0
+    ],
+    "worst_N_per_mm": 379
+   }
+  }
+ },
+ "bore edge sharp: keyed:shot:2.0": {
+  "deck": "keyed_shot_2.0.inp",
+  "nodes": 27870,
+  "secs": 29,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    667.0,
+    759.0,
+    219.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 1340,
+    "at": [
+     4.0,
+     -12.3,
+     -15.5
+    ],
+    "tension_MPa": 842,
+    "tension_at": [
+     16.0,
+     -8.7,
+     -15.5
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 1340,
+    "at": [
+     4.0,
+     -12.3,
+     -15.5
+    ],
+    "tension_MPa": 624,
+    "tension_at": [
+     4.0,
+     -12.3,
+     -15.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 697,
+    "at": [
+     7.9,
+     -9.9,
+     -17.0
+    ],
+    "tension_MPa": 178,
+    "tension_at": [
+     7.4,
+     -9.3,
+     -16.0
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 148,
+    "at": [
+     13.0,
+     -7.5,
+     -8.5
+    ],
+    "tension_MPa": 102,
+    "tension_at": [
+     11.3,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 299,
+    "at": [
+     4.0,
+     -12.3,
+     -7.5
+    ],
+    "tension_MPa": 191,
+    "tension_at": [
+     4.0,
+     -12.3,
+     -7.5
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 161,
+    "at": [
+     11.1,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 167,
+    "tension_at": [
+     11.7,
+     -2.4,
+     -10.0
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 127,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 90,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 43,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 42,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 175,
+    "at": [
+     7.6,
+     -9.6,
+     -16.1
+    ],
+    "tension_MPa": 178,
+    "tension_at": [
+     7.4,
+     -9.3,
+     -16.0
+    ]
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 120,
+    "at": [
+     11.1,
+     -11.0,
+     -17.0
+    ],
+    "tension_MPa": 84,
+    "tension_at": [
+     10.8,
+     -11.0,
+     -16.6
+    ]
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 229,
+    "at": [
+     10.8,
+     -10.7,
+     -17.0
+    ],
+    "tension_MPa": 178,
+    "tension_at": [
+     7.4,
+     -9.3,
+     -16.0
+    ]
+   }
+  },
+  "seam": {
+   "x4": {
+    "N_per_mm": [
+     [
+      -113.0,
+      -100.0,
+      27.0
+     ],
+     [
+      -30.0,
+      -41.0,
+      24.0
+     ],
+     [
+      -2.0,
+      -14.0,
+      -0.0
+     ],
+     [
+      4.0,
+      -12.0,
+      20.0
+     ],
+     [
+      -5.0,
+      8.0,
+      7.0
+     ],
+     [
+      7.0,
+      8.0,
+      40.0
+     ],
+     [
+      -9.0,
+      15.0,
+      9.0
+     ],
+     [
+      -35.0,
+      55.0,
+      10.0
+     ]
+    ],
+    "sum_N": [
+     -183.0,
+     -81.0,
+     137.0
+    ],
+    "worst_N_per_mm": 153
+   },
+   "x16": {
+    "N_per_mm": [
+     [
+      41.0,
+      54.0,
+      29.0
+     ],
+     [
+      13.0,
+      33.0,
+      16.0
+     ],
+     [
+      102.0,
+      44.0,
+      61.0
+     ],
+     [
+      18.0,
+      20.0,
+      16.0
+     ],
+     [
+      27.0,
+      33.0,
+      21.0
+     ],
+     [
+      2.0,
+      12.0,
+      6.0
+     ],
+     [
+      -6.0,
+      8.0,
+      -4.0
+     ],
+     [
+      -10.0,
+      -6.0,
+      -9.0
+     ]
+    ],
+    "sum_N": [
+     187.0,
+     198.0,
+     136.0
+    ],
+    "worst_N_per_mm": 127
+   }
+  }
+ },
+ "bore edge sharp: keyed:dry:1.4:ep": {
+  "deck": "keyed_dry_1.4_ep.inp",
+  "nodes": 53770,
+  "secs": 117,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1567.0,
+    1787.0,
+    1011.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     12.9,
+     -6.5,
+     -9.4
+    ],
+    "tension_at": [
+     13.5,
+     -3.8,
+     -4.3
+    ],
+    "volume_over_0p1pct_mm3": 5.752,
+    "volume_over_1pct_mm3": 1.692,
+    "highest_pct": 6.84,
+    "deepest_over_0p1pct_mm": 0.86,
+    "deepest_over_1pct_mm": 0.48,
+    "highest_in_tension_pct": 0.0
+   },
+   "mouth": {
+    "highest_at": [
+     4.0,
+     -12.0,
+     -15.4
+    ],
+    "tension_at": [
+     16.0,
+     -9.0,
+     -15.2
+    ],
+    "volume_over_0p1pct_mm3": 3.205,
+    "volume_over_1pct_mm3": 0.689,
+    "highest_pct": 8.39,
+    "deepest_over_0p1pct_mm": 4.47,
+    "deepest_over_1pct_mm": 4.47,
+    "highest_in_tension_pct": 4.95
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.2,
+     -7.6,
+     -9.5
+    ],
+    "tension_at": [
+     13.3,
+     -7.6,
+     -9.1
+    ],
+    "volume_over_0p1pct_mm3": 0.602,
+    "volume_over_1pct_mm3": 0.062,
+    "highest_pct": 4.68,
+    "deepest_over_0p1pct_mm": 7.64,
+    "deepest_over_1pct_mm": 0.27,
+    "highest_in_tension_pct": 1.54
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 563,
+    "at": [
+     4.0,
+     -12.3,
+     -15.5
+    ],
+    "tension_MPa": 732,
+    "tension_at": [
+     16.0,
+     -8.7,
+     -15.5
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 563,
+    "at": [
+     4.0,
+     -12.3,
+     -15.5
+    ],
+    "tension_MPa": 268,
+    "tension_at": [
+     4.0,
+     -12.3,
+     -11.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 503,
+    "at": [
+     12.1,
+     -9.9,
+     -17.0
+    ],
+    "tension_MPa": 337,
+    "tension_at": [
+     12.2,
+     -9.8,
+     -16.2
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 421,
+    "at": [
+     12.0,
+     -5.5,
+     -8.7
+    ],
+    "tension_MPa": 202,
+    "tension_at": [
+     10.1,
+     -4.9,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 447,
+    "at": [
+     16.0,
+     -8.7,
+     -7.5
+    ],
+    "tension_MPa": 385,
+    "tension_at": [
+     11.0,
+     -2.4,
+     -9.0
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 371,
+    "at": [
+     10.4,
+     -2.4,
+     -10.1
+    ],
+    "tension_MPa": 441,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.6
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 308,
+    "at": [
+     11.0,
+     -5.6,
+     -1.2
+    ],
+    "tension_MPa": 219,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 104,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 102,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 337,
+    "at": [
+     12.0,
+     -10.0,
+     -16.2
+    ],
+    "tension_MPa": 337,
+    "tension_at": [
+     12.2,
+     -9.8,
+     -16.2
+    ]
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 258,
+    "at": [
+     11.2,
+     -10.9,
+     -16.1
+    ],
+    "tension_MPa": 202,
+    "tension_at": [
+     12.3,
+     -10.2,
+     -15.7
+    ]
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 399,
+    "at": [
+     12.2,
+     -9.8,
+     -16.7
+    ],
+    "tension_MPa": 337,
+    "tension_at": [
+     12.2,
+     -9.8,
+     -16.2
+    ]
+   }
+  },
+  "seam": {
+   "x4": {
+    "N_per_mm": [
+     [
+      -304.0,
+      -404.0,
+      58.0
+     ],
+     [
+      -59.0,
+      -208.0,
+      64.0
+     ],
+     [
+      5.0,
+      -116.0,
+      25.0
+     ],
+     [
+      23.0,
+      -51.0,
+      5.0
+     ],
+     [
+      15.0,
+      -18.0,
+      11.0
+     ],
+     [
+      4.0,
+      7.0,
+      24.0
+     ],
+     [
+      3.0,
+      25.0,
+      -16.0
+     ],
+     [
+      -27.0,
+      88.0,
+      11.0
+     ]
+    ],
+    "sum_N": [
+     -340.0,
+     -677.0,
+     182.0
+    ],
+    "worst_N_per_mm": 509
+   },
+   "x16": {
+    "N_per_mm": [
+     [
+      50.0,
+      293.0,
+      48.0
+     ],
+     [
+      103.0,
+      162.0,
+      52.0
+     ],
+     [
+      98.0,
+      122.0,
+      56.0
+     ],
+     [
+      51.0,
+      80.0,
+      43.0
+     ],
+     [
+      38.0,
+      75.0,
+      44.0
+     ],
+     [
+      -17.0,
+      36.0,
+      -12.0
+     ],
+     [
+      -40.0,
+      24.0,
+      -3.0
+     ],
+     [
+      -101.0,
+      -59.0,
+      -45.0
+     ]
+    ],
+    "sum_N": [
+     182.0,
+     733.0,
+     183.0
+    ],
+    "worst_N_per_mm": 301
+   }
+  }
+ },
+ "bore edge sharp: keyed:shot:1.4": {
+  "deck": "keyed_shot_1.4.inp",
+  "nodes": 53803,
+  "secs": 49,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    667.0,
+    759.0,
+    191.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 1552,
+    "at": [
+     4.0,
+     -8.7,
+     -15.5
+    ],
+    "tension_MPa": 1247,
+    "tension_at": [
+     16.0,
+     -8.7,
+     -15.5
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 1538,
+    "at": [
+     4.0,
+     -12.3,
+     -15.5
+    ],
+    "tension_MPa": 672,
+    "tension_at": [
+     4.0,
+     -12.3,
+     -15.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 759,
+    "at": [
+     12.8,
+     -6.7,
+     -9.4
+    ],
+    "tension_MPa": 202,
+    "tension_at": [
+     8.7,
+     -10.5,
+     -16.0
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 156,
+    "at": [
+     13.0,
+     -7.5,
+     -8.5
+    ],
+    "tension_MPa": 112,
+    "tension_at": [
+     10.1,
+     -4.9,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 425,
+    "at": [
+     4.0,
+     -12.3,
+     -7.5
+    ],
+    "tension_MPa": 259,
+    "tension_at": [
+     4.0,
+     -12.3,
+     -7.5
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 159,
+    "at": [
+     11.3,
+     -2.4,
+     -9.8
+    ],
+    "tension_MPa": 181,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 127,
+    "at": [
+     11.0,
+     -5.6,
+     -1.2
+    ],
+    "tension_MPa": 89,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 41,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 42,
+    "tension_at": [
+     17.5,
+     2.6,
+     12.3
+    ]
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 200,
+    "at": [
+     7.7,
+     -9.7,
+     -16.2
+    ],
+    "tension_MPa": 202,
+    "tension_at": [
+     8.7,
+     -10.5,
+     -16.0
+    ]
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 130,
+    "at": [
+     10.0,
+     -11.1,
+     -16.4
+    ],
+    "tension_MPa": 89,
+    "tension_at": [
+     11.5,
+     -10.8,
+     -16.3
+    ]
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 230,
+    "at": [
+     7.4,
+     -9.3,
+     -16.4
+    ],
+    "tension_MPa": 202,
+    "tension_at": [
+     8.7,
+     -10.5,
+     -16.0
+    ]
+   }
+  },
+  "seam": {
+   "x4": {
+    "N_per_mm": [
+     [
+      -130.0,
+      -161.0,
+      41.0
+     ],
+     [
+      -22.0,
+      -58.0,
+      19.0
+     ],
+     [
+      -10.0,
+      -28.0,
+      20.0
+     ],
+     [
+      1.0,
+      -13.0,
+      11.0
+     ],
+     [
+      -2.0,
+      2.0,
+      14.0
+     ],
+     [
+      -6.0,
+      7.0,
+      5.0
+     ],
+     [
+      -13.0,
+      15.0,
+      -4.0
+     ],
+     [
+      -25.0,
+      37.0,
+      7.0
+     ]
+    ],
+    "sum_N": [
+     -207.0,
+     -199.0,
+     113.0
+    ],
+    "worst_N_per_mm": 211
+   },
+   "x16": {
+    "N_per_mm": [
+     [
+      38.0,
+      66.0,
+      29.0
+     ],
+     [
+      40.0,
+      46.0,
+      31.0
+     ],
+     [
+      40.0,
+      39.0,
+      28.0
+     ],
+     [
+      27.0,
+      28.0,
+      20.0
+     ],
+     [
+      23.0,
+      28.0,
+      14.0
+     ],
+     [
+      1.0,
+      14.0,
+      3.0
+     ],
+     [
+      -1.0,
+      8.0,
+      -3.0
+     ],
+     [
+      -27.0,
+      -23.0,
+      -15.0
+     ]
+    ],
+    "sum_N": [
+     141.0,
+     206.0,
+     107.0
+    ],
+    "worst_N_per_mm": 81
+   }
+  }
+ },
+ "keyed:dry:2.0:ep:round1.0": {
+  "deck": "keyed_dry_2.0_ep_round1.0.inp",
+  "nodes": 28631,
+  "secs": 69,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1566.0,
+    1788.0,
+    989.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     13.1,
+     -7.2,
+     -9.5
+    ],
+    "tension_at": [
+     15.1,
+     -4.1,
+     -12.3
+    ],
+    "volume_over_0p1pct_mm3": 7.382,
+    "volume_over_1pct_mm3": 1.069,
+    "highest_pct": 3.06,
+    "deepest_over_0p1pct_mm": 0.94,
+    "deepest_over_1pct_mm": 0.45,
+    "highest_in_tension_pct": 0.0
+   },
+   "mouth": {
+    "highest_at": [
+     4.0,
+     -9.0,
+     -15.2
+    ],
+    "tension_at": [
+     16.0,
+     -9.0,
+     -15.2
+    ],
+    "volume_over_0p1pct_mm3": 0.785,
+    "volume_over_1pct_mm3": 0.052,
+    "highest_pct": 3.79,
+    "deepest_over_0p1pct_mm": 4.33,
+    "deepest_over_1pct_mm": 4.32,
+    "highest_in_tension_pct": 2.82
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.4,
+     -7.6,
+     -9.3
+    ],
+    "tension_at": [
+     17.5,
+     -4.1,
+     -15.7
+    ],
+    "volume_over_0p1pct_mm3": 4.868,
+    "volume_over_1pct_mm3": 0.064,
+    "highest_pct": 1.91,
+    "deepest_over_0p1pct_mm": 6.89,
+    "deepest_over_1pct_mm": 0.35,
+    "highest_in_tension_pct": 0.96
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 661,
+    "at": [
+     16.0,
+     -12.3,
+     -7.5
+    ],
+    "tension_MPa": 541,
+    "tension_at": [
+     16.0,
+     -8.7,
+     -15.5
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 661,
+    "at": [
+     16.0,
+     -12.3,
+     -7.5
+    ],
+    "tension_MPa": 325,
+    "tension_at": [
+     16.0,
+     -12.3,
+     -7.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 463,
+    "at": [
+     12.5,
+     -6.0,
+     -10.1
+    ],
+    "tension_MPa": 233,
+    "tension_at": [
+     12.9,
+     -8.5,
+     -10.2
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 280,
+    "at": [
+     13.0,
+     -7.5,
+     -8.5
+    ],
+    "tension_MPa": 172,
+    "tension_at": [
+     9.8,
+     -5.1,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 661,
+    "at": [
+     16.0,
+     -12.3,
+     -7.5
+    ],
+    "tension_MPa": 378,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 376,
+    "at": [
+     11.1,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 426,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 298,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 216,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 103,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 102,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 210,
+    "at": [
+     12.2,
+     -9.8,
+     -15.4
+    ],
+    "tension_MPa": 233,
+    "tension_at": [
+     12.9,
+     -8.5,
+     -10.2
+    ]
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 209,
+    "at": [
+     11.6,
+     -12.2,
+     -17.0
+    ],
+    "tension_MPa": 150,
+    "tension_at": [
+     12.0,
+     -10.7,
+     -16.9
+    ]
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 243,
+    "at": [
+     12.1,
+     -9.9,
+     -15.7
+    ],
+    "tension_MPa": 233,
+    "tension_at": [
+     12.9,
+     -8.5,
+     -10.2
+    ]
+   }
+  },
+  "seam": {
+   "x4": {
+    "N_per_mm": [
+     [
+      -147.0,
+      -318.0,
+      -45.0
+     ],
+     [
+      -70.0,
+      -244.0,
+      -35.0
+     ],
+     [
+      112.0,
+      -183.0,
+      -104.0
+     ],
+     [
+      -12.0,
+      -44.0,
+      29.0
+     ],
+     [
+      -14.0,
+      -17.0,
+      99.0
+     ],
+     [
+      -10.0,
+      2.0,
+      49.0
+     ],
+     [
+      14.0,
+      -8.0,
+      -37.0
+     ],
+     [
+      -31.0,
+      63.0,
+      -0.0
+     ]
+    ],
+    "sum_N": [
+     -158.0,
+     -749.0,
+     -44.0
+    ],
+    "worst_N_per_mm": 353
+   },
+   "x16": {
+    "N_per_mm": [
+     [
+      87.0,
+      213.0,
+      79.0
+     ],
+     [
+      138.0,
+      149.0,
+      116.0
+     ],
+     [
+      20.0,
+      34.0,
+      19.0
+     ],
+     [
+      42.0,
+      58.0,
+      16.0
+     ],
+     [
+      24.0,
+      68.0,
+      18.0
+     ],
+     [
+      -8.0,
+      37.0,
+      9.0
+     ],
+     [
+      -42.0,
+      8.0,
+      -63.0
+     ],
+     [
+      -60.0,
+      -23.0,
+      -33.0
+     ]
+    ],
+    "sum_N": [
+     201.0,
+     544.0,
+     161.0
+    ],
+    "worst_N_per_mm": 243
+   }
+  }
+ },
+ "keyed:dry:1.4:ep:round1.0": {
+  "deck": "keyed_dry_1.4_ep_round1.0.inp",
+  "nodes": 53211,
+  "secs": 177,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1566.0,
+    1788.0,
+    1122.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     13.2,
+     -7.3,
+     -9.4
+    ],
+    "tension_at": [
+     9.6,
+     -3.8,
+     -9.0
+    ],
+    "volume_over_0p1pct_mm3": 7.343,
+    "volume_over_1pct_mm3": 2.202,
+    "highest_pct": 6.22,
+    "deepest_over_0p1pct_mm": 1.11,
+    "deepest_over_1pct_mm": 0.57,
+    "highest_in_tension_pct": 0.02
+   },
+   "mouth": {
+    "highest_at": [
+     4.0,
+     -12.0,
+     -15.5
+    ],
+    "tension_at": [
+     16.0,
+     -9.0,
+     -15.2
+    ],
+    "volume_over_0p1pct_mm3": 2.561,
+    "volume_over_1pct_mm3": 0.042,
+    "highest_pct": 6.49,
+    "deepest_over_0p1pct_mm": 4.5,
+    "deepest_over_1pct_mm": 4.44,
+    "highest_in_tension_pct": 5.13
+   },
+   "anywhere else": {
+    "highest_at": [
+     13.2,
+     -7.6,
+     -9.5
+    ],
+    "tension_at": [
+     13.4,
+     -7.6,
+     -9.1
+    ],
+    "volume_over_0p1pct_mm3": 0.285,
+    "volume_over_1pct_mm3": 0.099,
+    "highest_pct": 5.43,
+    "deepest_over_0p1pct_mm": 7.64,
+    "deepest_over_1pct_mm": 0.17,
+    "highest_in_tension_pct": 0.93
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 713,
+    "at": [
+     4.0,
+     -8.7,
+     -7.5
+    ],
+    "tension_MPa": 732,
+    "tension_at": [
+     16.0,
+     -8.7,
+     -15.5
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 536,
+    "at": [
+     4.0,
+     -12.3,
+     -15.5
+    ],
+    "tension_MPa": 252,
+    "tension_at": [
+     4.0,
+     -12.3,
+     -8.0
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 467,
+    "at": [
+     12.8,
+     -6.7,
+     -10.2
+    ],
+    "tension_MPa": 265,
+    "tension_at": [
+     12.9,
+     -8.6,
+     -10.0
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 453,
+    "at": [
+     12.4,
+     -5.9,
+     -8.7
+    ],
+    "tension_MPa": 195,
+    "tension_at": [
+     10.4,
+     -5.0,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 713,
+    "at": [
+     4.0,
+     -8.7,
+     -7.5
+    ],
+    "tension_MPa": 458,
+    "tension_at": [
+     4.0,
+     -8.7,
+     -7.5
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 428,
+    "at": [
+     10.9,
+     -2.4,
+     -9.9
+    ],
+    "tension_MPa": 474,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.6
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 304,
+    "at": [
+     11.0,
+     -5.6,
+     -1.2
+    ],
+    "tension_MPa": 224,
+    "tension_at": [
+     10.0,
+     -2.4,
+     -1.5
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 106,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 102,
+    "tension_at": [
+     18.3,
+     2.6,
+     12.3
+    ]
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 253,
+    "at": [
+     12.9,
+     -8.6,
+     -10.0
+    ],
+    "tension_MPa": 265,
+    "tension_at": [
+     12.9,
+     -8.6,
+     -10.0
+    ]
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 234,
+    "at": [
+     12.0,
+     -11.9,
+     -17.0
+    ],
+    "tension_MPa": 172,
+    "tension_at": [
+     12.1,
+     -10.5,
+     -16.8
+    ]
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 300,
+    "at": [
+     13.0,
+     -8.3,
+     -9.7
+    ],
+    "tension_MPa": 265,
+    "tension_at": [
+     12.9,
+     -8.6,
+     -10.0
+    ]
+   }
+  },
+  "seam": {
+   "x4": {
+    "N_per_mm": [
+     [
+      -225.0,
+      -349.0,
+      20.0
+     ],
+     [
+      -73.0,
+      -201.0,
+      61.0
+     ],
+     [
+      8.0,
+      -112.0,
+      17.0
+     ],
+     [
+      41.0,
+      -80.0,
+      -27.0
+     ],
+     [
+      1.0,
+      -31.0,
+      30.0
+     ],
+     [
+      3.0,
+      -6.0,
+      17.0
+     ],
+     [
+      -1.0,
+      15.0,
+      14.0
+     ],
+     [
+      -27.0,
+      61.0,
+      14.0
+     ]
+    ],
+    "sum_N": [
+     -273.0,
+     -703.0,
+     146.0
+    ],
+    "worst_N_per_mm": 416
+   },
+   "x16": {
+    "N_per_mm": [
+     [
+      32.0,
+      314.0,
+      48.0
+     ],
+     [
+      83.0,
+      182.0,
+      47.0
+     ],
+     [
+      86.0,
+      132.0,
+      58.0
+     ],
+     [
+      87.0,
+      115.0,
+      34.0
+     ],
+     [
+      23.0,
+      73.0,
+      25.0
+     ],
+     [
+      -16.0,
+      52.0,
+      0.0
+     ],
+     [
+      -38.0,
+      19.0,
+      -26.0
+     ],
+     [
+      -98.0,
+      -40.0,
+      -56.0
+     ]
+    ],
+    "sum_N": [
+     159.0,
+     847.0,
+     130.0
+    ],
+    "worst_N_per_mm": 319
+   }
+  }
+ },
+ "keyed:shot:2.0:round1.0": {
+  "deck": "keyed_shot_2.0_round1.0.inp",
+  "nodes": 28624,
+  "secs": 20,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    667.0,
+    759.0,
+    184.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 952,
+    "at": [
+     4.0,
+     -12.3,
+     -15.5
+    ],
+    "tension_MPa": 498,
+    "tension_at": [
+     16.0,
+     -8.7,
+     -15.5
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 952,
+    "at": [
+     4.0,
+     -12.3,
+     -15.5
+    ],
+    "tension_MPa": 446,
+    "tension_at": [
+     4.0,
+     -12.3,
+     -15.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 498,
+    "at": [
+     13.0,
+     -7.5,
+     -9.3
+    ],
+    "tension_MPa": 92,
+    "tension_at": [
+     13.0,
+     -7.5,
+     -9.3
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 150,
+    "at": [
+     13.0,
+     -7.5,
+     -8.5
+    ],
+    "tension_MPa": 89,
+    "tension_at": [
+     10.6,
+     -5.2,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 287,
+    "at": [
+     4.0,
+     -12.3,
+     -7.5
+    ],
+    "tension_MPa": 234,
+    "tension_at": [
+     16.0,
+     -8.7,
+     -7.5
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 153,
+    "at": [
+     11.1,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 160,
+    "tension_at": [
+     11.7,
+     -2.4,
+     -10.0
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 125,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 88,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 43,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 41,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 91,
+    "at": [
+     13.0,
+     -7.7,
+     -10.2
+    ],
+    "tension_MPa": 74,
+    "tension_at": [
+     13.0,
+     -7.7,
+     -10.2
+    ]
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 69,
+    "at": [
+     10.3,
+     -12.4,
+     -17.0
+    ],
+    "tension_MPa": 52,
+    "tension_at": [
+     11.7,
+     -10.6,
+     -16.7
+    ]
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 91,
+    "at": [
+     13.0,
+     -7.7,
+     -10.2
+    ],
+    "tension_MPa": 74,
+    "tension_at": [
+     13.0,
+     -7.7,
+     -10.2
+    ]
+   }
+  },
+  "seam": {
+   "x4": {
+    "N_per_mm": [
+     [
+      -86.0,
+      -105.0,
+      0.0
+     ],
+     [
+      -27.0,
+      -53.0,
+      16.0
+     ],
+     [
+      -13.0,
+      -9.0,
+      17.0
+     ],
+     [
+      -3.0,
+      -11.0,
+      23.0
+     ],
+     [
+      -8.0,
+      -2.0,
+      12.0
+     ],
+     [
+      -3.0,
+      6.0,
+      25.0
+     ],
+     [
+      -10.0,
+      10.0,
+      13.0
+     ],
+     [
+      -30.0,
+      28.0,
+      5.0
+     ]
+    ],
+    "sum_N": [
+     -180.0,
+     -136.0,
+     111.0
+    ],
+    "worst_N_per_mm": 136
+   },
+   "x16": {
+    "N_per_mm": [
+     [
+      9.0,
+      30.0,
+      42.0
+     ],
+     [
+      59.0,
+      39.0,
+      62.0
+     ],
+     [
+      16.0,
+      12.0,
+      16.0
+     ],
+     [
+      78.0,
+      43.0,
+      46.0
+     ],
+     [
+      15.0,
+      23.0,
+      10.0
+     ],
+     [
+      -3.0,
+      10.0,
+      -2.0
+     ],
+     [
+      14.0,
+      34.0,
+      -11.0
+     ],
+     [
+      -2.0,
+      -4.0,
+      -11.0
+     ]
+    ],
+    "sum_N": [
+     186.0,
+     187.0,
+     152.0
+    ],
+    "worst_N_per_mm": 100
+   }
+  }
+ },
+ "keyed:shot:1.4:round1.0": {
+  "deck": "keyed_shot_1.4_round1.0.inp",
+  "nodes": 53363,
+  "secs": 47,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    667.0,
+    759.0,
+    200.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 1655,
+    "at": [
+     4.0,
+     -8.7,
+     -15.5
+    ],
+    "tension_MPa": 1127,
+    "tension_at": [
+     16.0,
+     -8.7,
+     -15.5
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 1376,
+    "at": [
+     4.0,
+     -12.3,
+     -15.5
+    ],
+    "tension_MPa": 610,
+    "tension_at": [
+     4.0,
+     -12.3,
+     -15.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 628,
+    "at": [
+     12.5,
+     -6.0,
+     -9.5
+    ],
+    "tension_MPa": 109,
+    "tension_at": [
+     7.9,
+     -5.5,
+     -9.6
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 157,
+    "at": [
+     13.0,
+     -7.5,
+     -8.5
+    ],
+    "tension_MPa": 112,
+    "tension_at": [
+     10.1,
+     -4.9,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 372,
+    "at": [
+     4.0,
+     -12.3,
+     -7.5
+    ],
+    "tension_MPa": 240,
+    "tension_at": [
+     4.0,
+     -12.3,
+     -7.5
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 175,
+    "at": [
+     10.9,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 193,
+    "tension_at": [
+     10.9,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 126,
+    "at": [
+     11.0,
+     -5.6,
+     -1.2
+    ],
+    "tension_MPa": 92,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 43,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 42,
+    "tension_at": [
+     18.3,
+     2.6,
+     12.3
+    ]
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 114,
+    "at": [
+     11.1,
+     -10.6,
+     -15.5
+    ],
+    "tension_MPa": 107,
+    "tension_at": [
+     11.7,
+     -10.2,
+     -15.8
+    ]
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 105,
+    "at": [
+     10.7,
+     -12.3,
+     -17.0
+    ],
+    "tension_MPa": 75,
+    "tension_at": [
+     11.2,
+     -11.0,
+     -16.9
+    ]
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 166,
+    "at": [
+     13.0,
+     -7.6,
+     -10.1
+    ],
+    "tension_MPa": 107,
+    "tension_at": [
+     11.7,
+     -10.2,
+     -15.8
+    ]
+   }
+  },
+  "seam": {
+   "x4": {
+    "N_per_mm": [
+     [
+      -100.0,
+      -129.0,
+      20.0
+     ],
+     [
+      -30.0,
+      -58.0,
+      18.0
+     ],
+     [
+      -14.0,
+      -36.0,
+      17.0
+     ],
+     [
+      -6.0,
+      -18.0,
+      18.0
+     ],
+     [
+      -1.0,
+      -9.0,
+      10.0
+     ],
+     [
+      -7.0,
+      1.0,
+      7.0
+     ],
+     [
+      -12.0,
+      9.0,
+      3.0
+     ],
+     [
+      -32.0,
+      31.0,
+      5.0
+     ]
+    ],
+    "sum_N": [
+     -202.0,
+     -209.0,
+     98.0
+    ],
+    "worst_N_per_mm": 164
+   },
+   "x16": {
+    "N_per_mm": [
+     [
+      54.0,
+      73.0,
+      39.0
+     ],
+     [
+      19.0,
+      33.0,
+      17.0
+     ],
+     [
+      37.0,
+      32.0,
+      24.0
+     ],
+     [
+      27.0,
+      31.0,
+      19.0
+     ],
+     [
+      6.0,
+      25.0,
+      3.0
+     ],
+     [
+      9.0,
+      22.0,
+      6.0
+     ],
+     [
+      -3.0,
+      11.0,
+      -4.0
+     ],
+     [
+      -23.0,
+      -12.0,
+      -15.0
+     ]
+    ],
+    "sum_N": [
+     126.0,
+     215.0,
+     89.0
+    ],
+    "worst_N_per_mm": 99
+   }
+  }
+ },
+ "corners R5: closed:dry:2.0:ep:round1.0": {
+  "deck": "closed_dry_2.0_ep_round1.0_nose-5.inp",
+  "nodes": 28226,
+  "secs": 61,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1567.0,
+    1787.0,
+    1097.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     12.7,
+     -5.9,
+     -9.5
+    ],
+    "tension_at": [
+     8.7,
+     -4.4,
+     -8.7
+    ],
+    "volume_over_0p1pct_mm3": 7.104,
+    "volume_over_1pct_mm3": 1.439,
+    "highest_pct": 2.4,
+    "deepest_over_0p1pct_mm": 0.83,
+    "deepest_over_1pct_mm": 0.54,
+    "highest_in_tension_pct": 0.02
+   },
+   "mouth": {
+    "highest_at": [
+     8.9,
+     -10.9,
+     -16.1
+    ],
+    "tension_at": [
+     7.2,
+     -9.8,
+     -16.4
+    ],
+    "volume_over_0p1pct_mm3": 1.767,
+    "volume_over_1pct_mm3": 0.0,
+    "highest_pct": 0.43,
+    "deepest_over_0p1pct_mm": 0.7,
+    "deepest_over_1pct_mm": 0.0,
+    "highest_in_tension_pct": 0.05
+   },
+   "anywhere else": {
+    "highest_at": [
+     19.4,
+     -3.6,
+     -16.6
+    ],
+    "tension_at": [
+     19.4,
+     -3.6,
+     -16.6
+    ],
+    "volume_over_0p1pct_mm3": 3.78,
+    "volume_over_1pct_mm3": 0.215,
+    "highest_pct": 1.55,
+    "deepest_over_0p1pct_mm": 7.84,
+    "deepest_over_1pct_mm": 7.28,
+    "highest_in_tension_pct": 1.55
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 426,
+    "at": [
+     8.3,
+     -10.9,
+     -15.6
+    ],
+    "tension_MPa": 184,
+    "tension_at": [
+     7.2,
+     -10.1,
+     -16.9
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 125,
+    "at": [
+     9.3,
+     -14.7,
+     -16.5
+    ],
+    "tension_MPa": 128,
+    "tension_at": [
+     9.3,
+     -14.7,
+     -16.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 445,
+    "at": [
+     12.5,
+     -6.0,
+     -10.4
+    ],
+    "tension_MPa": 289,
+    "tension_at": [
+     12.8,
+     -6.7,
+     -10.4
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 318,
+    "at": [
+     10.9,
+     -4.8,
+     -8.5
+    ],
+    "tension_MPa": 306,
+    "tension_at": [
+     10.4,
+     -5.1,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 391,
+    "at": [
+     11.5,
+     -4.4,
+     -9.0
+    ],
+    "tension_MPa": 322,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 348,
+    "at": [
+     10.5,
+     -2.4,
+     -9.9
+    ],
+    "tension_MPa": 383,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 311,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 198,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 100,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 96,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 268,
+    "at": [
+     12.8,
+     -6.7,
+     -10.8
+    ],
+    "tension_MPa": 284,
+    "tension_at": [
+     12.8,
+     -6.7,
+     -10.8
+    ]
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 244,
+    "at": [
+     6.7,
+     -8.6,
+     -15.8
+    ],
+    "tension_MPa": 188,
+    "tension_at": [
+     7.0,
+     -9.2,
+     -16.7
+    ]
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 386,
+    "at": [
+     12.8,
+     -6.7,
+     -10.4
+    ],
+    "tension_MPa": 289,
+    "tension_at": [
+     12.8,
+     -6.7,
+     -10.4
+    ]
+   }
+  }
+ },
+ "nose narrowing to a round: closed:dry:2.0:ep:round1.0:nose8": {
+  "deck": "closed_dry_2.0_ep_round1.0_nose8.inp",
+  "nodes": 27625,
+  "secs": 80,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1566.0,
+    1788.0,
+    1103.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     11.6,
+     -4.9,
+     -9.6
+    ],
+    "tension_at": [
+     5.6,
+     -6.1,
+     -11.9
+    ],
+    "volume_over_0p1pct_mm3": 6.878,
+    "volume_over_1pct_mm3": 2.436,
+    "highest_pct": 2.38,
+    "deepest_over_0p1pct_mm": 0.86,
+    "deepest_over_1pct_mm": 0.63,
+    "highest_in_tension_pct": 0.0
+   },
+   "mouth": {
+    "highest_at": [
+     8.4,
+     -10.7,
+     -16.2
+    ],
+    "tension_at": [
+     14.4,
+     -9.4,
+     -14.8
+    ],
+    "volume_over_0p1pct_mm3": 2.314,
+    "volume_over_1pct_mm3": 0.0,
+    "highest_pct": 0.62,
+    "deepest_over_0p1pct_mm": 0.76,
+    "deepest_over_1pct_mm": 0.0,
+    "highest_in_tension_pct": 0.0
+   },
+   "anywhere else": {
+    "highest_at": [
+     19.6,
+     -3.9,
+     -16.2
+    ],
+    "tension_at": [
+     19.6,
+     -3.9,
+     -16.2
+    ],
+    "volume_over_0p1pct_mm3": 1.163,
+    "volume_over_1pct_mm3": 0.0,
+    "highest_pct": 0.62,
+    "deepest_over_0p1pct_mm": 7.31,
+    "deepest_over_1pct_mm": 0.0,
+    "highest_in_tension_pct": 0.62
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 409,
+    "at": [
+     7.7,
+     -10.5,
+     -15.6
+    ],
+    "tension_MPa": 188,
+    "tension_at": [
+     6.5,
+     -8.7,
+     -16.8
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 91,
+    "at": [
+     7.0,
+     -15.2,
+     -16.5
+    ],
+    "tension_MPa": 92,
+    "tension_at": [
+     7.0,
+     -15.2,
+     -16.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 449,
+    "at": [
+     8.9,
+     -10.6,
+     -15.6
+    ],
+    "tension_MPa": 354,
+    "tension_at": [
+     13.0,
+     -7.4,
+     -10.4
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 320,
+    "at": [
+     12.8,
+     -6.5,
+     -8.5
+    ],
+    "tension_MPa": 286,
+    "tension_at": [
+     11.3,
+     -5.3,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 407,
+    "at": [
+     11.5,
+     -4.5,
+     -9.0
+    ],
+    "tension_MPa": 330,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 337,
+    "at": [
+     11.1,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 394,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 308,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 201,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 100,
+    "at": [
+     18.8,
+     2.7,
+     12.2
+    ],
+    "tension_MPa": 94,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 306,
+    "at": [
+     7.0,
+     -7.9,
+     -15.7
+    ],
+    "tension_MPa": 354,
+    "tension_at": [
+     13.0,
+     -7.4,
+     -10.4
+    ]
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 258,
+    "at": [
+     6.6,
+     -9.1,
+     -16.2
+    ],
+    "tension_MPa": 211,
+    "tension_at": [
+     6.7,
+     -8.0,
+     -16.7
+    ]
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 366,
+    "at": [
+     12.8,
+     -6.7,
+     -10.4
+    ],
+    "tension_MPa": 354,
+    "tension_at": [
+     13.0,
+     -7.4,
+     -10.4
+    ]
+   }
+  }
+ },
+ "nose narrowing to a round: closed:dry:2.0:ep:round1.6": {
+  "deck": "closed_dry_2.0_ep_round1.6.inp",
+  "nodes": 25747,
+  "secs": 59,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1565.0,
+    1789.0,
+    1185.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     12.6,
+     -5.9,
+     -9.5
+    ],
+    "tension_at": [
+     10.3,
+     -4.2,
+     -8.7
+    ],
+    "volume_over_0p1pct_mm3": 9.171,
+    "volume_over_1pct_mm3": 2.096,
+    "highest_pct": 3.04,
+    "deepest_over_0p1pct_mm": 0.9,
+    "deepest_over_1pct_mm": 0.56,
+    "highest_in_tension_pct": 0.03
+   },
+   "mouth": {
+    "highest_at": [
+     8.2,
+     -10.6,
+     -15.6
+    ],
+    "tension_at": [
+     7.2,
+     -9.6,
+     -15.8
+    ],
+    "volume_over_0p1pct_mm3": 3.705,
+    "volume_over_1pct_mm3": 0.0,
+    "highest_pct": 0.58,
+    "deepest_over_0p1pct_mm": 0.76,
+    "deepest_over_1pct_mm": 0.0,
+    "highest_in_tension_pct": 0.05
+   },
+   "anywhere else": {
+    "highest_at": [
+     19.5,
+     -3.8,
+     -16.5
+    ],
+    "tension_at": [
+     19.5,
+     -3.8,
+     -16.5
+    ],
+    "volume_over_0p1pct_mm3": 4.226,
+    "volume_over_1pct_mm3": 0.242,
+    "highest_pct": 1.48,
+    "deepest_over_0p1pct_mm": 7.55,
+    "deepest_over_1pct_mm": 7.24,
+    "highest_in_tension_pct": 1.48
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 391,
+    "at": [
+     8.0,
+     -10.8,
+     -15.0
+    ],
+    "tension_MPa": 212,
+    "tension_at": [
+     6.5,
+     -9.0,
+     -16.7
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 133,
+    "at": [
+     9.2,
+     -14.7,
+     -16.5
+    ],
+    "tension_MPa": 135,
+    "tension_at": [
+     9.2,
+     -14.7,
+     -16.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 443,
+    "at": [
+     12.7,
+     -6.3,
+     -10.1
+    ],
+    "tension_MPa": 316,
+    "tension_at": [
+     13.0,
+     -7.3,
+     -10.0
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 368,
+    "at": [
+     10.9,
+     -4.8,
+     -8.5
+    ],
+    "tension_MPa": 299,
+    "tension_at": [
+     10.4,
+     -5.1,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 405,
+    "at": [
+     10.9,
+     -4.3,
+     -8.8
+    ],
+    "tension_MPa": 349,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 378,
+    "at": [
+     10.6,
+     -2.4,
+     -9.4
+    ],
+    "tension_MPa": 407,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 313,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 215,
+    "tension_at": [
+     10.6,
+     -2.4,
+     -1.4
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 99,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 95,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 292,
+    "at": [
+     12.4,
+     -9.6,
+     -15.1
+    ],
+    "tension_MPa": 316,
+    "tension_at": [
+     13.0,
+     -7.3,
+     -10.0
+    ]
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 265,
+    "at": [
+     6.9,
+     -9.5,
+     -15.9
+    ],
+    "tension_MPa": 237,
+    "tension_at": [
+     6.7,
+     -8.6,
+     -16.4
+    ]
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 362,
+    "at": [
+     7.0,
+     -8.2,
+     -15.4
+    ],
+    "tension_MPa": 316,
+    "tension_at": [
+     13.0,
+     -7.3,
+     -10.0
+    ]
+   }
+  }
+ },
+ "closed:dry:2.0:ep:round1.0": {
+  "deck": "closed_dry_2.0_ep_round1.0.inp",
+  "nodes": 27814,
+  "secs": 80,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    1565.0,
+    1789.0,
+    971.0
+   ]
+  },
+  "bore_marks": {
+   "blind end": {
+    "highest_at": [
+     12.6,
+     -5.8,
+     -9.5
+    ],
+    "tension_at": [
+     9.6,
+     -4.2,
+     -8.6
+    ],
+    "volume_over_0p1pct_mm3": 8.169,
+    "volume_over_1pct_mm3": 1.104,
+    "highest_pct": 2.6,
+    "deepest_over_0p1pct_mm": 0.95,
+    "deepest_over_1pct_mm": 0.52,
+    "highest_in_tension_pct": 0.05
+   },
+   "mouth": {
+    "highest_at": [
+     8.1,
+     -10.5,
+     -16.0
+    ],
+    "tension_at": [
+     7.3,
+     -9.6,
+     -16.5
+    ],
+    "volume_over_0p1pct_mm3": 2.832,
+    "volume_over_1pct_mm3": 0.0,
+    "highest_pct": 0.6,
+    "deepest_over_0p1pct_mm": 0.69,
+    "deepest_over_1pct_mm": 0.0,
+    "highest_in_tension_pct": 0.03
+   },
+   "anywhere else": {
+    "highest_at": [
+     19.7,
+     -4.6,
+     -15.5
+    ],
+    "tension_at": [
+     19.7,
+     -4.6,
+     -15.5
+    ],
+    "volume_over_0p1pct_mm3": 1.333,
+    "volume_over_1pct_mm3": 0.0,
+    "highest_pct": 0.35,
+    "deepest_over_0p1pct_mm": 7.17,
+    "deepest_over_1pct_mm": 0.0,
+    "highest_in_tension_pct": 0.35
+   }
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 440,
+    "at": [
+     8.3,
+     -10.9,
+     -15.6
+    ],
+    "tension_MPa": 219,
+    "tension_at": [
+     7.2,
+     -10.1,
+     -16.9
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 140,
+    "at": [
+     9.2,
+     -14.7,
+     -16.5
+    ],
+    "tension_MPa": 145,
+    "tension_at": [
+     9.2,
+     -14.7,
+     -16.5
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 461,
+    "at": [
+     12.5,
+     -6.0,
+     -10.4
+    ],
+    "tension_MPa": 308,
+    "tension_at": [
+     7.0,
+     -7.7,
+     -16.0
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 330,
+    "at": [
+     11.6,
+     -5.2,
+     -8.5
+    ],
+    "tension_MPa": 312,
+    "tension_at": [
+     10.4,
+     -5.1,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 386,
+    "at": [
+     10.5,
+     -4.2,
+     -8.8
+    ],
+    "tension_MPa": 344,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 371,
+    "at": [
+     10.5,
+     -2.4,
+     -9.9
+    ],
+    "tension_MPa": 414,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 307,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 197,
+    "tension_at": [
+     11.1,
+     -2.4,
+     -1.1
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 100,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 97,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 308,
+    "at": [
+     7.0,
+     -7.9,
+     -15.7
+    ],
+    "tension_MPa": 308,
+    "tension_at": [
+     7.0,
+     -7.7,
+     -16.0
+    ]
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 292,
+    "at": [
+     7.3,
+     -9.8,
+     -16.8
+    ],
+    "tension_MPa": 219,
+    "tension_at": [
+     7.2,
+     -10.1,
+     -16.9
+    ]
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 406,
+    "at": [
+     12.9,
+     -7.0,
+     -10.2
+    ],
+    "tension_MPa": 308,
+    "tension_at": [
+     7.0,
+     -7.7,
+     -16.0
+    ]
+   }
+  }
+ },
+ "closed:shot:2.0:round1.0": {
+  "deck": "closed_shot_2.0_round1.0.inp",
+  "nodes": 27853,
+  "secs": 39,
+  "converged": [
+   true
+  ],
+  "contact_on_slave_N": {
+   "CS0": [
+    667.0,
+    759.0,
+    171.0
+   ]
+  },
+  "clamp_spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 299,
+    "at": [
+     7.7,
+     -10.5,
+     -15.8
+    ],
+    "tension_MPa": 86,
+    "tension_at": [
+     7.2,
+     -10.1,
+     -16.9
+    ]
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 58,
+    "at": [
+     8.5,
+     -14.7,
+     -16.5
+    ],
+    "tension_MPa": 60,
+    "tension_at": [
+     8.8,
+     -14.7,
+     -15.9
+    ]
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 528,
+    "at": [
+     12.1,
+     -5.6,
+     -9.9
+    ],
+    "tension_MPa": 135,
+    "tension_at": [
+     13.0,
+     -7.4,
+     -10.4
+    ]
+   },
+   "floor of the bore": {
+    "vm_MPa": 123,
+    "at": [
+     10.8,
+     -5.2,
+     -8.5
+    ],
+    "tension_MPa": 155,
+    "tension_at": [
+     11.3,
+     -5.3,
+     -8.5
+    ]
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 221,
+    "at": [
+     12.8,
+     -5.5,
+     -9.0
+    ],
+    "tension_MPa": 149,
+    "tension_at": [
+     10.7,
+     -2.4,
+     -8.9
+    ]
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 152,
+    "at": [
+     11.1,
+     -2.4,
+     -9.5
+    ],
+    "tension_MPa": 163,
+    "tension_at": [
+     10.5,
+     -2.4,
+     -9.9
+    ]
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 130,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 87,
+    "tension_at": [
+     11.1,
+     -2.4,
+     -1.1
+    ]
+   },
+   "far wall": {
+    "vm_MPa": 42,
+    "at": [
+     18.5,
+     2.6,
+     12.0
+    ],
+    "tension_MPa": 40,
+    "tension_at": [
+     8.6,
+     4.6,
+     0.6
+    ]
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 132,
+    "at": [
+     13.0,
+     -7.4,
+     -10.4
+    ],
+    "tension_MPa": 135,
+    "tension_at": [
+     13.0,
+     -7.4,
+     -10.4
+    ]
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 111,
+    "at": [
+     6.8,
+     -9.2,
+     -15.6
+    ],
+    "tension_MPa": 90,
+    "tension_at": [
+     6.7,
+     -8.0,
+     -16.7
+    ]
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 172,
+    "at": [
+     12.8,
+     -6.7,
+     -10.4
+    ],
+    "tension_MPa": 135,
+    "tension_at": [
+     13.0,
+     -7.4,
+     -10.4
+    ]
+   }
+  }
+ }
+}
