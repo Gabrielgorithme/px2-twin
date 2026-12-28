@@ -1,6 +1,7 @@
-"""A. Handles: the key's travel (gap 0.5 in both locks now: state["key_gap"]) and its crank, the equation, then Down, Folded, half-way: errors, what moves."""
+"""A. Handles: the key's travel (gap to the first slot's end wall in both locks: 1.4 with the final halves, wall at u 7.8; state["key_gap"] = 0.5 with the old ones, wall at 8.7) and its crank, the equation, then Down, Folded, half-way: errors, what moves."""
 exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-EASY-CAD/asm_lib.py").read())
-GAP = state.get("key_gap", 0.5)
+GAP = state.get("key_gap", 1.4)
+WALL = (-28.45, 0, -11.39) if GAP < 1 else (-28.97, 0, -15.01)
 U_ = (.99452, 0, .10453)
 eq = cast(d.GetEquationMgr(), "IEquationMgr")
 with quiet():
@@ -9,9 +10,9 @@ with quiet():
     for i in range(eq.GetCount() - 1, -1, -1):
         assert "Key_Gap" in eq.Equation(i)
         eq.Delete(i)
-    mate("Key_Travel", DI, pl("key", (9.2, 0, 0), X), pl("boneR", (-28.45, 0, -11.39), U_), GAP, "Key_Gap", lim=2.5)
+    mate("Key_Travel", DI, pl("key", (9.2, 0, 0), X), pl("boneR", WALL, U_), GAP, "Key_Gap", lim=2.5)
     mate("Key_Crank", DI, ("crank", "origin"), pl("key", (42.25, 0, 0), X), 2.05, "Slot_Half", lim=20)
-    txt = '"Key_Gap@Key_Travel" = IIF ( "Fold_A@Handle_Fold" < 6.05 , %.2f , IIF ( "Fold_A@Handle_Fold" > 118.70 , %.2f , 5.9 ) )' % (GAP, GAP)
+    txt = '"Key_Gap@Key_Travel" = IIF ( "Fold_A@Handle_Fold" < 6.05 , %.2f , IIF ( "Fold_A@Handle_Fold" > 118.70 , %.2f , %.1f ) )' % (GAP, GAP, GAP + 5.4)
     print("equation", eq.Add2(-1, txt, True), eq.GetCount(), eq.Status)
     d.EditRebuild3()
     print("lock", log, wrong(d))

@@ -33,6 +33,7 @@ if __name__ == "__main__":
         n = "HandleBone" + s.capitalize()
         a, va = C.solid(C.CAD / f"{n}.step")
         b = trimesh.load(FINAL / f"final_bone_{s}.ply", process=False)
+        b = trimesh.Trimesh(b.vertices[:, [0, 2, 1]] * [1, -1 if s == "right" else 1, 1], b.faces, process=False)      # the file is in (x, z, |y|)
         res[n] = {"volume_cad_mm3": round(va, 1), "volume_planned_mm3": round(abs(b.volume), 1), "cad_to_planned": C.far(a, b, CARRY), "planned_to_cad": C.far(b, a)}
         print(n, json.dumps(res[n], indent=1), flush=True)
     f.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")

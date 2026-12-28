@@ -85,16 +85,24 @@ def solid(f, T=None, cut=None):
     return m, v
 
 
-def near(b, q):
-    try:
-        return trimesh.proximity.closest_point(b, q)[1]
-    except MemoryError:                                             # big triangles in a big mesh: fewer spots at a time
-        return np.concatenate([near(b, k) for k in np.array_split(q, 8)])
+def near(b, h=0.7, n=16):
+    """distance from spots to the surface b: exact to the n triangles whose middles are nearest, b cut to edges of h at most"""
+    from scipy.spatial import cKDTree
+    v, f = trimesh.remesh.subdivide_to_size(b.vertices, b.faces, h, max_iter=14)
+    t = v[f]
+    tree = cKDTree(t.mean(1))
+
+    def dist(q):
+        i = tree.query(q, n)[1]
+        c = trimesh.triangles.closest_point(t[i.ravel()], np.repeat(q, n, 0))
+        return np.linalg.norm(c - np.repeat(q, n, 0), axis=1).reshape(-1, n).min(1)
+    return dist
 
 
 def far(a, b, carry=None):
     p = np.vstack([trimesh.sample.sample_surface_even(a, 60000, seed=1)[0], a.vertices])
-    d = np.concatenate([near(b, q) for q in np.array_split(p, 12)])
+    g = near(b)
+    d = np.concatenate([g(q) for q in np.array_split(p, len(p) // 20000 + 1)])
     o = {"max": round(float(d.max()), 3), "p99": round(float(np.percentile(d, 99)), 3), "worst": []}
     seen = []
     for i in np.argsort(-d):

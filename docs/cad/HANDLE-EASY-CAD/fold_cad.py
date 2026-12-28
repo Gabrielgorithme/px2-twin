@@ -1,5 +1,5 @@
-"""HANDLE-EASY-CAD: the whole fold (HANDLE-MILL-PLAN's fold.py, 47 positions, exact meshes) with the SAVED key, bow piece, long links, short link and body middle in place of the planned solids -> fold_cad.json. simulated, geometry.
-The grip halves and their walnut are still the planned final ones (halves.py) until they are drawn; the lever is the planned one (its solid there carries the button). Run: python fold_cad.py [reserve] [neck] [fold]"""
+"""HANDLE-EASY-CAD: the whole fold (HANDLE-MILL-PLAN's fold.py, 47 positions, exact meshes) with the SAVED key, bow piece, long links, short link, body middle and both grip halves in place of the planned solids -> fold_cad.json. simulated, geometry.
+The outer walnut is the planned one (halves.py): the knurl alone is a million triangles; the lever is the planned one (its solid there carries the button). Run: python fold_cad.py [reserve] [neck] [fold]"""
 import importlib.util
 import json
 import sys
@@ -25,7 +25,9 @@ def place(comp):
     return T
 
 
-SWAP = {"key": ("HandleKey", "HandleKey-1"), "bow piece": ("HandleBowPiece", "HandleBowPiece-1"), "long link left": ("HandleLinkLong_Left", "HandleLinkLong-1"), "long link right": ("HandleLinkLong_Right", "HandleLinkLong-2"),
+HALF = np.array([[F.Q.M.X[0], 0, F.Q.M.Zv[0], F.Q.M.O[0]], [0, 1, 0, 0], [F.Q.M.X[1], 0, F.Q.M.Zv[1], F.Q.M.O[1]], [0, 0, 0, 1]], float)      # the halves' own frame, as halves.to_fold
+
+SWAP = {"bone left": ("HandleBoneLeft", "HandleBoneLeft-1"), "bone right": ("HandleBoneRight", "HandleBoneRight-1"), "key": ("HandleKey", "HandleKey-1"), "bow piece": ("HandleBowPiece", "HandleBowPiece-1"), "long link left": ("HandleLinkLong_Left", "HandleLinkLong-1"), "long link right": ("HandleLinkLong_Right", "HandleLinkLong-2"),
         "short link": ("HandleLinkShort", "HandleLinkShort-1"), "body middle": ("HandleMiddle", "HandleMiddle-1")}
 
 if __name__ == "__main__":
@@ -35,7 +37,7 @@ if __name__ == "__main__":
     for n, (step, comp) in SWAP.items():
         K.CAD = CAD
         m, v = K.solid(CAD / f"{step}.step")
-        m.apply_transform(place(comp))
+        m.apply_transform(HALF if n.startswith("bone") else place(comp))
         q = F.C.W.A.man(m)
         o["swapped"][n] = {"volume_cad": round(q.volume(), 1), "volume_planned": round(N[n].volume(), 1), "cad_outside_planned": round((q - N[n]).volume(), 2), "planned_outside_cad": round((N[n] - q).volume(), 2)}
         print(n, o["swapped"][n], flush=True)
