@@ -864,7 +864,7 @@
      "task": "STRETCH-ON",
      "audit_report": "ops/audits/STRETCH-ON.1.md",
      "commit": "b22d70cbb924f2087b31f0a0a979180a51f993d7",
-     "merged_as": null,
+     "merged_as": "108f613bfe318bb423cf80a03fa79f3c55a84959",
      "credited_by": "run2: its audited branch changed these files"
     },
     {
