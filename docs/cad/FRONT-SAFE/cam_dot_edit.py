@@ -1,7 +1,7 @@
 """FRONT-SAFE, cams: a round dot 4.0 wide, 0.6 deep, floor edge R0.5, on the string side (part z +4.2) of LeftCam at x -16.5, y 17.5 from the axle.
 MirrorLeftCam is derived from it and follows: its dot is on its own string side. Place, stress and view: cam_dot.py. His 4 mm end mill with the R0.5 corner plunges it.
 
-NOT RUN YET. Run it after any other change to LeftCam: VOLUME is the cam of 24 December."""
+Run on his files 2026-12-28 (docs/cad/SMALL-EDITS-CAD/CHANGE_LOG.md). Run it after any other change to LeftCam: VOLUME is the cam of 24 December."""
 import math
 
 EDITS = ["Components/LeftCam.SLDPRT", "Components/MirrorLeftCam.SLDPRT"]

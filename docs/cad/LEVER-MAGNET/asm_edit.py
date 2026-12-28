@@ -3,7 +3,7 @@ Strip and upper magnet are held by three plane-to-plane mates each to SliderBody
 The lower magnet sits on the hand bar's pocket floor: one concentric, one coincident.
 tools/cad_rehearse.py was only tried on parts: send this with sw_run_script on a copy of the folder first (result = edit(ROOT)), then on his files.
 
-NOT RUN YET. Riskiest step: the side a distance mate takes. Each mate is made with the part already in place; if the part jumps, the mate is made again flipped."""
+Run on his files 2026-12-28 (docs/cad/SMALL-EDITS-CAD/CHANGE_LOG.md). Riskiest step: the side a distance mate takes. Each mate is made with the part already in place; if the part jumps, the mate is made again flipped."""
 import math
 
 EDITS = ["Assemblies/A. Slider.SLDASM", "Assemblies/A. Arm.SLDASM"]

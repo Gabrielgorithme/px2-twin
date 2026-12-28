@@ -2,7 +2,7 @@
 The circle (Sketch8, D1 6.2, D3 14.893) stays as it is. The records name the sketch, not the cut: the script finds the cut that uses it.
 Run it after LEVER-RING's arms_edit.py: this part is built on PlateArm.
 
-NOT RUN YET. Riskiest step: the cut's depth may be held by something else than one 2.8 dimension; then the script stops before any change."""
+Run on his files 2026-12-28 (docs/cad/SMALL-EDITS-CAD/CHANGE_LOG.md). Riskiest step: the cut's depth may be held by something else than one 2.8 dimension; then the script stops before any change."""
 import math
 
 EDITS = ["Components/ArmSpacer.SLDPRT"]

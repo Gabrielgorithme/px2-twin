@@ -1,5 +1,5 @@
 """LEVER-RING, crank pin: 27 -> 24 long, cut from the same 3 x 40 stock. His trim sketch carries the length. The file keeps its name
-(3x27 Dowel): the assembly, the twin and the lists find it by it. NOT RUN YET: on a copy first."""
+(3x27 Dowel): the assembly, the twin and the lists find it by it. Run on his files 2026-12-28 (docs/cad/SMALL-EDITS-CAD/CHANGE_LOG.md): on a copy first."""
 import math
 
 EDITS = ["Fasteners/3mm/3x27 Dowel.SLDPRT"]

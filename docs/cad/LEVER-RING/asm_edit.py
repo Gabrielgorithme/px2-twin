@@ -1,7 +1,7 @@
 """LEVER-RING, A. Arm: run last, after arms_edit, midarm_edit and pin_edit. The crank hole's faces are new and the old pin head's recess is gone:
 Concentric7, Concentric11 and Concentric21 get the new bores, Coincident18 (pin end on the recess floor) becomes CrankPin_Middle: pin end 2.5 inside
 the right arm's outer face, so the 24 pin stands from 12 to 12 either side of the middle. Nothing else moves except the rear M3x8, which follows its hole.
-NOT RUN YET. Riskiest step: how each concentric reads its lost face; the script gives both faces again, so it does not depend on it."""
+Run on his files 2026-12-28 (docs/cad/SMALL-EDITS-CAD/CHANGE_LOG.md). Riskiest step: how each concentric reads its lost face; the script gives both faces again, so it does not depend on it."""
 import math
 
 EDITS = ["Assemblies/A. Arm.SLDASM"]

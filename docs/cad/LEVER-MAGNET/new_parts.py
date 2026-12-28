@@ -1,7 +1,7 @@
 """LEVER-MAGNET, the two new files: Components/MagnetStrip.SLDPRT (steel, 4.8 x 2.0 x 9.0, long edges broken 1.2 x 0.8) and
 Fasteners/Magnet 6x2 N52.SLDPRT (bought, used twice). Makes files, so tools/cad_rehearse.py can't run it: send this file with sw_run_script and add
     result = make(ROOT)          # ROOT: the copies' folder first, then his CAD folder
-It refuses to write over a file that exists. NOT RUN YET."""
+It refuses to write over a file that exists. Run on his files 2026-12-28 (docs/cad/SMALL-EDITS-CAD/CHANGE_LOG.md)."""
 import math
 import os
 

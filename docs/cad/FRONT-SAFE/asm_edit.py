@@ -1,7 +1,7 @@
 """FRONT-SAFE, A. Riser, after cushion_edit.py: the four M3x8 of the cushions go (M3x8-1 to -4), the printed studs stand in their holes.
 tools/cad_rehearse.py was only tried on parts: run this one with sw_run_script on a copy of the folder first (ROOT there), then on his files.
 
-NOT RUN YET. Riskiest step: M3x8-1 is the seed of a pattern or a mirror (CAD-13), perhaps the same one that copies the cushions. The script seats the cushion on its stud, deletes the screws, checks
+Run on his files 2026-12-28 (docs/cad/SMALL-EDITS-CAD/CHANGE_LOG.md). Riskiest step: M3x8-1 is the seed of a pattern or a mirror (CAD-13), perhaps the same one that copies the cushions. The script seats the cushion on its stud, deletes the screws, checks
 that nothing else went or moved, and stops otherwise. Then take the screw out of the pattern's own component list instead; don't suppress it."""
 EDITS = ["Assemblies/A. Riser.SLDASM"]
 NEEDS = ["Components/LimbCushion.SLDPRT", "Components/FrontLimbHolder.SLDPRT"]

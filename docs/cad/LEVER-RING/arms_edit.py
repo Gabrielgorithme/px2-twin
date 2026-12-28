@@ -2,7 +2,7 @@
 Left arm drawn, right arm (PlateArm_ M) derived. Part frame: part z = 6.5 - |y|; crank hole at (-25.1, 0); inner level z -1, outer face z -8.
 Tree: the crank circle he drew becomes construction (its centre still places everything); one boss, one round, one bore. The recess's cut is deleted.
 
-NOT RUN YET. Riskiest step: 2. The records don't say which of the later bosses repeat the crank circle; the script finds them by place and prints them.
+Run on his files 2026-12-28 (docs/cad/SMALL-EDITS-CAD/CHANGE_LOG.md). Riskiest step: 2. The records don't say which of the later bosses repeat the crank circle; the script finds them by place and prints them.
 If a later sketch copied its circle from the hole's edge, SolidWorks reports a lost reference: then close without saving, take that copy out first."""
 import math
 

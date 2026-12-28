@@ -3,7 +3,7 @@ The pocket's wall goes from R3.8 to R4.05 round the axle (RollerClear_R in Sketc
 (to 3.2) runs on the flat. Only inside the pocket: higher up the nut, 3.31 half wide, runs between the cheeks, so Cheek-Extrude can't carry it.
 Tree: the two pads go just before the first round; the two "layer steps" rounds then take the pocket's new foot edge instead of the one now buried.
 
-NOT RUN YET. Riskiest step: the rounds (step 4). If one refuses, close without saving: today's sear with its two washers stays valid.
+Run on his files 2026-12-28 (docs/cad/SMALL-EDITS-CAD/CHANGE_LOG.md). Riskiest step: the rounds (step 4). If one refuses, close without saving: today's sear with its two washers stays valid.
 Never leave the old round at the new depth, or a sharp foot: u 0.87 (simulated, fe_stop_notch)."""
 import math
 
