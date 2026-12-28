@@ -149,7 +149,7 @@ def _summary(r: dict) -> str:
         return f"FE {r['name']} [{r['key']}] running in the background: progress in {r['progress']}"
     _ensure_audit_fields(r)
     p = r["peak_at"]
-    L = [f"FE {r['name']} [{r['key']}] solved on {r['where']}" + (" (cached, nothing re-run)" if r.get("cached") else ""),
+    L = [f"FE {r['name']} [{r['key']}] solved on {r['where']}" + (f" (PC {r['pc']})" if r.get("pc") else "") + (" (cached, nothing re-run)" if r.get("cached") else ""),
          f" mesh       : {r['n_nodes']} nodes, {r['n_elements']} C3D10; h {r['h']:.3g} mm, {r['h_at_peak']:.3g} mm at the peak",
          f" peak vM    : {r['peak_vm']:.1f} MPa at ({p[0]:.2f}, {p[1]:.2f}, {p[2]:.2f}) mm, body {r['peak_body']} ({r['peak_material']})"]
     up = r.get("unmasked_peak")
@@ -600,6 +600,9 @@ def solve(case: dict, where: str = "winder", cache: bool = True, quiet: bool = F
                  linear=not P["info"]["nonlinear"], n_solves=len(passes),
                  solve_s=sum(p_["run"]["secs"] for p_, _ in passes), mem_GB=max(p_["run"]["mem_GB"] for p_, _ in passes),
                  peak_cpress=None, max_penetration=None, mixed_axes_nodes=P["info"]["mixed_axes_nodes"])
+        # the computer that solved it ("where" stays "winder" for whichever PC has that role); absent in older records
+        if pcs := list(dict.fromkeys(p_["run"]["pc"] for p_, _ in passes if p_["run"].get("pc"))):
+            r["pc"] = ", ".join(pcs)
         if nc_out is not None:
             r["not_converged"] = nc_out
         if "CONTACT" in frd and frd["CONTACT"].shape[1] >= 4:
