@@ -8,7 +8,8 @@
 - Two places in the old drawing could not be cut at all, and one part (the long link) was over its limit in a hard knock. All three are gone.
 - The key can now go 1 mm deeper than its normal place when it locks. Before, it was stopped after 0.1 mm, so a little wear or dirt could have left the handle loose. That took small changes in five parts.
 - Folded and unfolded in the computer with all the final parts, 47 positions: nothing hits anything.
-- **Not finished yet:** the knock test of all the final parts together is still waiting for the solver. The parts passed it before the last small changes (the worst one used 78 % of what the metal can take). Don't cut before that is done.
+- The two grip halves are checked: pushing hard sideways or across the grip uses at most 58 % of what the metal can take.
+- **Not finished yet:** the hard knock on the final hook, key and links is still waiting for the solver. They passed it before the last small changes (the worst one, the long link, used 78 %). Don't cut before that is done.
 
 Orange in the pictures = changed.
 
