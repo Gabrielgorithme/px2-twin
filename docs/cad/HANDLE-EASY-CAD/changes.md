@@ -40,3 +40,4 @@ Every line of `docs/handles/fold/mill/plan/CHANGES.md` was looked up on the expo
 - **Middle wood:** cut the upright corner of the front spring's room square with a chisel, 8 mm deep: a cutter's round there touches the end of the spring.
 - **Short link:** the CAD shows its flat to size, leave 0.2 on it. It stops the fold against the piece behind the bow, so they touch there on purpose. File the flat at assembly until the key has 1 mm of travel left; 0.05 mm off the flat moves the key 0.4 mm.
 - After the first days of use, look at the front corner of the face that stops the handle under the bow: a mark there says the edge is working too hard.
+- **Folded lock:** the key has to slide in until it is tight on both sides, about 0.7 mm farther than drawn. Fold the handle, let the lever go, and shake it: no rattle. If it rattles, the key presses on a narrow strip at the slot's edge (u 0.89 instead of 0.37, simulated): find what stops the key before using it.

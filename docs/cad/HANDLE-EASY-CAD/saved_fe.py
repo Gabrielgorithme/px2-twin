@@ -3,7 +3,7 @@ Bodies from the saved files: both grip halves; key, bow piece and the body's mid
   edge_<right|left>_<N>   the grip bent by N newton across it at the toe, one half takes all of it, stop face on a real block. 120: his hand limit, 25 000 times, against 338. 200: once, against 460 (coordinator, 12-28)
   the others: plan/fe.py's cases of the same name
 Meshes at the stop edge: element size at the peak is --at 0.2, 0.1 ... (mm), the rest of the mesh alike.
-Run: python docs/cad/HANDLE-EASY-CAD/saved_fe.py case ... [--at 0.1] [--fine] [--mesh]"""
+Run: python docs/cad/HANDLE-EASY-CAD/saved_fe.py case ... [--at 0.1] [--fine] [--mesh] [--seated]   (--seated: lock_folded with the key slid in until it touches both sides)"""
 import json
 import sys
 from pathlib import Path
@@ -64,6 +64,36 @@ def edge(side, n, at):
     return c
 
 
+def seated(c, gap=0.047):
+    """the key slid in along its wedge's face until the bar is as near the slot's low flank as in the plan's solve (0.011; drawn on the saved half: 0.058). The model holds the key at one node, so it cannot do that by itself"""
+    f = Path(G.W) / "lock_seated.brep"
+    gmsh.initialize(["gmsh", "-nopopup"])
+    gmsh.option.setNumber("General.Terminal", 0)
+    occ = gmsh.model.occ
+    b = [e for e in occ.importShapes(c["geometry"]["brep"]) if e[0] == 3]
+    occ.synchronize()
+
+    def normal(at):                                                # the key's flat face nearest a spot under load
+        q = [(np.linalg.norm(np.array(gmsh.model.getClosestPoint(2, t, at)[0]) - at), t) for _, t in gmsh.model.getBoundary([b[2]], oriented=False) if gmsh.model.getType(2, t) == "Plane" and abs(gmsh.model.getNormal(t, [0.0, 0.0])[2]) > 0.9]
+        d, t = min(q)
+        w = gmsh.model.getClosestPoint(2, t, at)
+        v = np.array(gmsh.model.getNormal(t, w[1]))
+        print("face", t, "off", round(float(d), 3), "normal", v.round(4))
+        return v[[0, 2]] / np.linalg.norm(v[[0, 2]])
+    low, wedge = normal([-316.48, 7.0, -39.83]), normal([-316.06, 11.55, -33.0])
+    low = -low if low[1] > 0 else low
+    v = np.linalg.solve(np.array([low, wedge]), [gap, 0.0])
+    print("key slides", v.round(3), "mm", round(float(np.linalg.norm(v)), 2), "angle between the faces", round(float(np.degrees(np.arccos(abs(low @ wedge)))), 2), flush=True)
+    occ.translate([b[2]], v[0], 0, v[1])
+    occ.synchronize()
+    gmsh.write(str(f))
+    gmsh.finalize()
+    for q in c["fix"]:                                             # what holds the key at a point goes with it
+        if isinstance(q["on"], dict) and q["on"].get("body") == 2 and "point" in q["on"]:
+            q["on"]["point"] = (np.array(q["on"]["point"]) + [v[0], 0, v[1]]).tolist()
+    return c | {"geometry": {"brep": str(f)}}
+
+
 def case(n, at, z):
     if n.startswith("edge_"):
         _, side, f = n.split("_")
@@ -76,6 +106,8 @@ def case(n, at, z):
             c["refine"] = [q | {"h": 1.6 * q["h"]} if q["at"][2] < -60 else q for q in c["refine"]]
         if n == "lock_folded" and "--at" in sys.argv:                # second mesh only round the halves' peak, the start of the second slot's R1 round: --fine leaves flat elements on that round
             c["refine"] = c.get("refine", []) + [{"at": [-316.4, 8.2, -40.0], "r": 1.2, "h": max(at, 0.12)}] + [{"at": [-316.38, 8.22, -39.9], "r": 0.4, "h": at}] * (at < 0.12)
+        if n == "lock_folded" and "--seated" in sys.argv:
+            c = seated(c)
         if n == "arm_folded":
             c["refine"] = c["refine"] + [{"at": np.mean(q["box"], 0).tolist(), "r": 2.5, "h": 1.5} for q in c["fix"][1]["on"]]
     return c | {"high_order_optimize": 0, "straighten_bad": True, "name": "saved_" + n}
@@ -100,7 +132,7 @@ def main():
     at = float(sys.argv[sys.argv.index("--at") + 1]) if "--at" in sys.argv else 0.2
     for n in [a for a in sys.argv[1:] if not a.startswith("--") and not a.replace(".", "").isdigit()]:
         heavy = n.startswith(("lock", "arm", "tongue"))
-        F.declare(*((3300.0, 9.0) if heavy and fine else (1500.0, 6.5) if heavy or n.startswith("edge") else (280.0, 5.0)))
+        F.declare(*((3300.0, 9.0) if heavy and (fine or "--at" in sys.argv) else (1500.0, 6.5) if heavy or n.startswith("edge") else (280.0, 5.0)))
         try:
             c = case(n, at, G.FINE if fine else 1.0)
             if "--mesh" in sys.argv:
@@ -115,7 +147,7 @@ def main():
         except fe.FEError as err:
             print(n, "FAILED", str(err)[:1500], flush=True)
             continue
-        k = n + (f"_at{at}" if n.startswith("edge") else f"_at{at}" if "--at" in sys.argv else "_fine" * fine)
+        k = n + (f"_at{at}" if n.startswith("edge") else f"_at{at}" if "--at" in sys.argv else "_fine" * fine) + "_seated" * ("--seated" in sys.argv)
         row = {"key": r["key"], "nodes": r["n_nodes"], "max_disp_mm": round(float(r["max_disp"]), 3), "contact_MPa": r.get("peak_cpress") and round(r["peak_cpress"]), "reactions_N": {a: np.round(v).tolist() for a, v in r["reactions"].items()},
                "warnings": [str(w)[:260] for w in (r.warnings or [])], "parts": F.peaks(r, G.PART["grip" if n.startswith("edge") else n.split("_")[0]])}
         if n.startswith("edge"):
