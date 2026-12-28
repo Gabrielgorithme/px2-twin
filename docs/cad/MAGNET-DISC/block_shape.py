@@ -1,6 +1,6 @@
 """MAGNET-DISC: the shape, one place for its numbers. Frame B, mm (plate's own frame: part x = -z, part y = x + 235.88673, inner face at part z 4).
 
-    python docs/cad/MAGNET-DISC/disc_shape.py  -> shape.json     (walls and volumes on the CAD's own solid; the disc's fit with sizes as sold)
+    python docs/cad/MAGNET-DISC/block_shape.py  -> shape.json     (walls and volumes on the CAD's own solid; the block's fit with sizes as sold)
 
 The plate is LEVER-MAGNET's solid of 12-26 (volume 12641.65); his file since then has only got the strip's pocket (12631.14, same hash as in the
 SMALL-EDITS-CAD record), which this shape replaces."""
@@ -17,9 +17,9 @@ _s = importlib.util.spec_from_file_location("lm_shape", HERE.parent / "LEVER-MAG
 OLD = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(OLD)
 PLATE, INNER_Y = OLD.PLATE, 3.5
-POCKET = dict(x=(-14.237, -5.237), z=(1.0, 3.2), depth=1.7, r=1.099)     # a slot with round ends (R1.1); part y 221.65 to 230.65, part x -3.2 to -1.0
-DISC = dict(x=-9.737, d=10.0, t=2.0)                                     # on the pocket's middle
-TOP = dict(d=6.0, t=3.0)                                                 # clings to the disc's upper face, between the plates
+POCKET = dict(x=(-13.0, -8.2), z=(2.4, 4.6), depth=1.7, r=1.099)         # a slot with round ends (R1.1); part y 222.887 to 227.687, part x -4.6 to -2.4
+BLOCK = dict(x=-10.6, w=3.0, t=2.0, length=10.0)                         # bought 10 x 3 x 2, long side across the bow, poles up and down
+UNDER = dict(x=-10.1, d=6.0, t=2.0)                                      # today's 6 x 2, clings to the block's lower face, between the plates; 0.5 to the front, nearer to the bar's magnet
 
 
 def pocket(gmsh, floor_round=0.0):
@@ -43,9 +43,9 @@ def pocket(gmsh, floor_round=0.0):
     return (3, v)
 
 
-def plate(gmsh, kind="disc", floor_round=0.1, patches=((-7.7, -6.3), (-13.0, -7.7)), y=(4.5, 7.5)):
-    """tools/fe geometry for the lever's landing: LEVER-MAGNET's, with the disc's pocket"""
-    if kind != "disc":
+def plate(gmsh, kind="block", floor_round=0.1, patches=((-7.7, -6.3), (-13.0, -7.7)), y=(4.5, 7.5)):
+    """tools/fe geometry for the lever's landing: LEVER-MAGNET's, with the block's pocket"""
+    if kind != "block":
         return OLD.plate(gmsh, kind == "strip", floor_round, patches, y)
     was, OLD.pocket = OLD.pocket, pocket
     try:
@@ -55,40 +55,28 @@ def plate(gmsh, kind="disc", floor_round=0.1, patches=((-7.7, -6.3), (-13.0, -7.
 
 
 def fit():
-    """The sharp-edged disc against the pocket's R1.1 corners: how far it can slide to one plate, and what then still sits in the other one."""
-    (x0, x1), (z0, z1), dep, r = POCKET["x"], POCKET["z"], POCKET["depth"], POCKET["r"]
-    cx, half = (x1 - x0) / 2 - r, (z1 - z0) / 2
-
-    def ok(D, t, gap, e, s):
-        """disc pushed s to one side, no tilt, middle of the pocket's height"""
-        for side in (s, -s):
-            y = gap / 2 - side                                      # mouth of that pocket from the disc's middle
-            if D / 2 > y + dep - e:
-                return False
-            c = math.sqrt(max(D * D / 4 - y * y, 0)) - cx
-            if t / 2 > (half if c <= 0 else half - r + math.sqrt(r * r - c * c) if c < r else 0):
-                return False
-        return True
+    """The sharp-edged block against the slot's round ends, sizes as sold (0.1 mm either way): does it fit, and how much always stays in each plate."""
+    (x0, x1), (z0, z1), dep = POCKET["x"], POCKET["z"], POCKET["depth"]
+    r = (z1 - z0) / 2
+    cx = (x1 - x0) / 2 - r
     rows = {}
-    for D in (9.9, 10.0, 10.1):
+    for w in (2.9, 3.0, 3.1):
         for t in (1.9, 2.0, 2.1):
-            for gap, e in ((7.0, 0.0), (6.9, 0.05), (7.1, -0.05)):
-                if not ok(D, t, gap, e, 0):
-                    rows[f"disc {D} x {t}, plates {gap} apart, pocket depth {dep - e:.2f}"] = "DOES NOT FIT"
-                    continue
-                s = 0
-                while ok(D, t, gap, e, s + 0.005):
-                    s += 0.005
-                c = max(0.0, math.sqrt(D * D / 4 - gap * gap / 4) - cx)
-                rows[f"disc {D} x {t}, plates {gap} apart, pocket depth {dep - e:.2f}"] = dict(
-                    slides_each_way=round(s, 2), least_in_one_plate=round(D / 2 - s - gap / 2, 2), end_play_at_floor=round(gap / 2 + dep - e - D / 2, 2),
-                    stands_over_pocket_floor=round(r - math.sqrt(r * r - c * c), 2))
+            c = max(0.0, w / 2 - cx)
+            up = math.sqrt(r * r - c * c)
+            rows[f"section {w} x {t}"] = dict(fits=t / 2 <= up, stands_over_lower_wall=round(r - up, 2), play_up_down=round(2 * up - t, 2),
+                                              play_along_bow=round(2 * (cx + math.sqrt(r * r - t * t / 4)) - w, 2))
+    for length in (9.9, 10.0, 10.1):
+        for gap, e in ((7.0, 0.0), (6.9, 0.05), (7.1, -0.05)):
+            room = gap + 2 * (dep - e)
+            rows[f"length {length}, plates {gap} apart, pockets {dep - e:.2f} deep"] = dict(fits=length <= room, play_across=round(room - length, 2), least_in_one_plate=round(length - gap - dep + e, 2))
+    assert all(q["fits"] for q in rows.values())
     return rows
 
 
 def main():
     import gmsh
-    out = dict(label="computed on the CAD's solid", pocket=POCKET, disc=DISC, top=TOP)
+    out = dict(label="computed on the CAD's solid", pocket=POCKET, block=BLOCK, under=UNDER)
     gmsh.initialize(interruptible=False)
     gmsh.option.setNumber("General.Terminal", 0)
     occ = gmsh.model.occ
@@ -106,14 +94,14 @@ def main():
     c, _ = occ.cut(v, [p])
     occ.synchronize()
     assert len(c) == 1
-    out["plate"] = dict(volume_mm3=dict(no_pocket=round(was, 2), strip_now=12631.14, disc=round(occ.getMass(*c[0]), 2)), nearest_walls_mm=sorted(walls)[:6],
+    out["plate"] = dict(volume_mm3=dict(no_pocket=round(was, 2), strip_now=12631.14, block=round(occ.getMass(*c[0]), 2)), nearest_walls_mm=sorted(walls)[:6],
                         metal_left_behind_floor_mm=round(4 - POCKET["depth"], 2))
-    disc = occ.addCylinder(DISC["x"], 0, (POCKET["z"][0] + POCKET["z"][1] - DISC["t"]) / 2, 0, 0, DISC["t"], DISC["d"] / 2)
+    block = occ.addBox(BLOCK["x"] - BLOCK["w"] / 2, -BLOCK["length"] / 2, (POCKET["z"][0] + POCKET["z"][1] - BLOCK["t"]) / 2, BLOCK["w"], BLOCK["length"], BLOCK["t"])
     occ.synchronize()
-    i, _ = occ.intersect(c, [(3, disc)], removeObject=False, removeTool=False)
+    i, _ = occ.intersect(c, [(3, block)], removeObject=False, removeTool=False)
     occ.synchronize()
-    out["plate"]["disc_drawn_mid_height_cuts_mm3"] = round(sum(occ.getMass(*q) for q in i if q[0] == 3), 4)
-    out["plate"]["disc_to_plate_mm"] = round(occ.getDistance(3, c[0][1], 3, disc)[0], 3)
+    out["plate"]["block_drawn_mid_height_cuts_mm3"] = round(sum(occ.getMass(*q) for q in i if q[0] == 3), 4)
+    out["plate"]["block_to_plate_mm"] = round(occ.getDistance(3, c[0][1], 3, block)[0], 3)
     gmsh.finalize()
     out["fit"] = fit()
     (HERE / "shape.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
