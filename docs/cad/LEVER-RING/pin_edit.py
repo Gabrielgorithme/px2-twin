@@ -17,6 +17,10 @@ def edit(root):
     assert abs(mass(d)["volume_mm3"] - math.pi * 2.25 * 27) < 0.01 and ends(d) == (-28.0, -1.0), (mass(d), ends(d))
     n = "D5@ISO8734_Trim_Sketch"
     assert abs(dim(d, n)["value_mm"] - 28.0) < 1e-4, dim(d, n)
+    # the trim's outline is 5 long, the stock runs past 25 + 5: longer first, or a sliver stays (seen on the copy, 2026-12-28)
+    assert abs(dim(d, "D8@ISO8734_Trim_Sketch")["value_mm"] - 5.0) < 1e-4
+    set_dim(d, "D8@ISO8734_Trim_Sketch", value_mm=8.0)
+    dim_rename(d, "D8@ISO8734_Trim_Sketch", "Trim_L")
     set_dim(d, n, value_mm=25.0)
     dim_rename(d, n, "Pin_End")
     assert not rebuild(d), whats_wrong(d)

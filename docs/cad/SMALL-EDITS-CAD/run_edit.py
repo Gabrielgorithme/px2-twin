@@ -1,7 +1,7 @@
 """Runs one edit script in SolidWorks: open, edit(root), read back, save only what the script names, close.
 Sent with sw_run_script as:  ROOT, SCRIPT, SAVE = ...; exec(open(this file).read())   (FN: another function than `edit`; PRE: patches)
 Every document loaded must lie under ROOT (a copy never touches his files, his files never read a copy)."""
-REPO = "C:/PX2work/wt2/w5/"
+REPO = "C:/PX2work/wt2/w2/"
 import traceback as _tb
 _half = open(REPO + "tools/cad_rehearse_sw.py", encoding="utf-8").read()
 exec(_half, globals())
@@ -29,6 +29,7 @@ def go():
     before = {}
     for r in names:
         d = open_doc(ROOT + "/" + r)
+        d.EditRebuild3()                     # a part with linked equations shows a stale warning until its first rebuild
         before[r] = px2_state(d)
     assert not _outside(), ("loaded from elsewhere", _outside())
     f = globals()[globals().get("FN", "edit")]
