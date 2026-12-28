@@ -4,7 +4,7 @@
 Status: ready. Session 1 drew and saved everything; session 2 checked the saved parts from their STEP exports, without SolidWorks. No part has to change.
 - **Saved, 0 rebuild errors (session 1):** 17 handle parts, 4 new screw files, `A. Handles`, `PX2`. The files on disk still have the change log's hashes.
 - **Fold, 47 positions, the saved halves:** clean, no overlap over 0.07 mm3.
-- **Stop edge, 120 N across the grip at the toe, one half taking all of it, 25 000 cycles:** peak 146, 177, 195 MPa with elements of 0.20, 0.10, 0.05 mm. It still climbs, by less each time; carried on at that pace it ends near 220 MPa, u 0.65 of fatigue 338 (extrapolated by hand). Read at the finest mesh: u 0.58. Under 0.85, so no shape change. Left half on the first mesh: 144. @200@
+- **Stop edge, 120 N across the grip at the toe, one half taking all of it, 25 000 cycles:** peak 146, 177, 195 MPa with elements of 0.20, 0.10, 0.05 mm. It still climbs, by less each time; carried on at that pace it ends near 220 MPa, u 0.65 of fatigue 338 (extrapolated by hand). Read at the finest mesh: u 0.58. Under 0.85, so no shape change. Left half on the first mesh: 144. 200 N once (misuse): 293 MPa, u 0.64 of yield 460; with the same climb about 364, u 0.79 (hand).
 - **Knock, handle down, saved halves:** halves 310, key 324, hook 295 MPa, u 0.67 / 0.70 / 0.64 of yield, within 4 % of the plan's.
 - **Handle down:** each half stands 0.019 to 0.025 mm inside the bow body at the stop. In metal that is the handle standing 0.05 deg farther out, 0.12 mm at the toe; the key goes about 0.08 mm deeper, out of its 1 mm of reserve.
 - **Folded:** the bow piece and the short link are meant to touch, that is the fold's stop. The CAD shows the short link's flat to size; a note in the part says to leave 0.2 on it, and it is filed at assembly.
@@ -16,7 +16,7 @@ Status: ready. Session 1 drew and saved everything; session 2 checked the saved 
 |---|---|---|---|---|---|
 | Stop edge R0.5, right half, 120 N, elements 0.20 / 0.10 / 0.05 mm | 146 / 177 / 195 MPa peak; 133 / 134 / 140 beyond 0.3 mm | 338 fatigue | 0.43 / 0.52 / 0.58; 0.41 | simulated, peak not converged: last step 10 % | `saved_fe.json` |
 | Same, left half, elements 0.18 mm | 144 MPa peak; 115 beyond 0.3 mm | 338 | 0.43; 0.34 | simulated, one density | same |
-@R3@
+| Same, right half, 200 N once, elements 0.10 mm | 293 MPa peak; 214 beyond 0.3 mm; contact pressure 512 at one spot | 460 yield | 0.64; 0.46 | simulated, one density, not converged | same |
 | Knock 400 N at the toe (assumed), down: halves / key / hook | 310 / 324 / 295 MPa | 460 yield | 0.67 / 0.70 / 0.64 | simulated, one density here; the plan's two meshes of the same case agree within 3 % | same, `tongue_down` |
 | Sideways 150 N (assumed), down: left / right half | 199 / 197 MPa | 460 yield | 0.43 / 0.43 | simulated, one density | same |
 | Sideways 150 N, folded: left half | 201 MPa | 460 | 0.44 | simulated, one density | same |
