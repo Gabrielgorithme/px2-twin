@@ -2,6 +2,7 @@
 The cut faces move as in the global solve, each body from its own side of the contact; everything else is the same shape and load.
 python -m docs.retainer_flat.edge solve H K [pround] [plastic]   one load, elastic unless plastic; H: element size at the edge, K: contact stiffness N/mm3
 python -m docs.retainer_flat.edge steps H K SHIFT PUSH,PUSH,...  a row of pushes (N; 0: unloaded), yielding, the block's push matched to the global's by SHIFT (um, see steps)
+python -m docs.retainer_flat.edge hole=5.05:KEY solve ...   another hole size, cut out of its own global solve KEY (POST-ONE-KIND)
 Labels: simulated; the yield curve is assumed (276 MPa, 310 at 8 %)."""
 from __future__ import annotations
 
@@ -22,6 +23,15 @@ GEO = dict(kind="new", db=3.0, px=7.5, py=2.0, pr=2.5, cham=0.3, dep=4.6, fr=0.5
 LO, HI = (5.4, 3.0, 4.9), (9.2, 6.4, 7.8)       # the block
 GRIP, ARC = 6.3, (80, 118)                      # where the pin's straight side ends; the fine band along it, degrees round the hole
 OUT = Path(__file__).with_name("edge_results.json")
+NAME = ""
+
+
+def use(hole):
+    """hole: SIZE:KEY, the hole's size in mm on the smallest pin (5.004) and its global solve."""
+    global GLOBAL, NAME
+    size, GLOBAL = hole.split(":")
+    GEO["slack"] = round((float(size) - 5.004) / 2 + 0.0005, 4)
+    NAME = f"hole {size}, "
 
 
 def build(gmsh, **geo):
@@ -85,6 +95,7 @@ def summary(X, T, B, S, cp=None):
 
 def record(name, row):
     D = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    name = NAME + name
     D[name] = row
     OUT.write_text(json.dumps(D, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(name, json.dumps(row), flush=True)
@@ -164,6 +175,8 @@ def steps(h, K, pushes, shift, plastic=True, lane=None):
 
 
 if __name__ == "__main__":
+    if sys.argv[1].startswith("hole="):
+        use(sys.argv.pop(1)[5:])
     cmd, h, K = sys.argv[1], float(sys.argv[2]), float(sys.argv[3])
     if cmd == "mesh":
         from tools.fe import mesh
@@ -180,6 +193,10 @@ if __name__ == "__main__":
         near = np.nonzero((np.hypot(ed, n[:, 2] - GRIP) < 0.08) & (an > 85) & (an < 112))[0]
         t = m.tets[m.body == 0][near]
         print("elements in the band", len(near), "mean edge", np.linalg.norm(m.nodes[t[:, 0]] - m.nodes[t[:, 1]], axis=1).mean())
+    elif cmd == "push":                                             # push 0 0: what the global solve puts on the block's part of the wall
+        f = run_post.fields(GLOBAL)
+        X, T, B = f["nodes"], f["tets"], f["body"]
+        print(wall_push(X, T, B, f["cpress"]))
     elif cmd == "steps":                                            # steps H K SHIFT PUSH,PUSH,... [elastic]
         steps(h, K, [float(v) for v in sys.argv[5].split(",")], float(sys.argv[4]), "elastic" not in sys.argv)
     else:
