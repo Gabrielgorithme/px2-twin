@@ -1,4 +1,4 @@
-"""DRAFT, NEVER RUN. The coordinator settled the plate on 12-28. 0.3 round on the lever pivot hole's outer edge.
+"""Run on a copy, then on his files, 28 December. The coordinator settled the plate on 12-28. 0.3 round on the lever pivot hole's outer edge.
 The spec says "middle plate". BODY-PINS' solve has the plates as one block and its worst place at 12.5 mm from the bow's middle: that is the OUTER plate's outer face
 (SliderBody_OutPlateV2, 10.5 to 12.5), the one the arm stands against. The middle plate's hole edge is at 7.5. This script rounds the outer plate."""
 import math

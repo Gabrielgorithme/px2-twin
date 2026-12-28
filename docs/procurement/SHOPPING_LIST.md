@@ -12,15 +12,22 @@ basket.
 
 Not on this list (machined by Gabriel or in the quote pack): the D2 nut (already ordered), sear (two 7075-T6
 halves, milled), release block (7075, milled), eccentric bushes, every aluminium part, the iglidur W300 sliders, limbs,
-strings, TPU cushions, the limb-clamp spacers (now black POM from your scrap, P31). Parts you already have are listed
+strings, TPU cushions. Parts you already have are listed
 under "Already on hand" (no cost).
+
+## What changed with the solid limb tips and the pins (BOW-EDITS-CAD, 12-28)
+
+Nothing ordered, nothing bought. New rows have no price until someone reads one in the shop.
+- **Out:** 4 axle caps, 8 cap screws, 4 plastic spacers, 8 M4 x 14 with their nuts and washers (40 pieces), the fallback axle (P17F), the magnet's steel strip (P54), one 3 mm pin of 33.
+- **Changed:** cam axles cut to 26.3 to 26.4 (P17); lever pivot 3 x 31.4 (P14); both carriage pins have a head and a clip, cut from ejector pins (P56, P57).
+- **In:** one block magnet 10 x 3 x 2 (P55), two ejector pins (P56, P57), two E-clips (P58).
 
 ## What changed with the small edits (SMALL-EDITS-CAD, 12-28)
 
 All in the CAD since 12-28. Nothing ordered.
-- **New P53: two magnets 6 x 2 mm, N52, nickel.** They hold the cocking lever folded: one in the hand bar, one on a strip between the inner plates.
+- **New P53: two magnets 6 x 2 mm, N52, nickel.** They hold the cocking lever folded: one in the hand bar, one under the block magnet between the inner plates (P55).
   [Known grade N45](https://www.supermagnete.fr/eng/disc-magnets-neodymium/disc-magnet-6mm-2mm_S-06-02-N) does it too, 15 % weaker. Price not read, so not in the totals. Two-part epoxy if none at home.
-- **The strip (P54) is from your scrap:** plain steel 2 mm, 9 x 4.8, not stainless.
+- The steel strip (P54) is gone: the block magnet P55 does its job (BOW-EDITS-CAD).
 - **P13, the lever's crank pin, is 24 long instead of 27**, cut from the same P14 stock.
 - **Out:** the hold arm's M2 x 4 set screw (F02, K02) and its 2 x 10 pin (P18), the sear roller's two M2 washers (K21; the sear itself now guides the roller), the old steel sear plates (P35; the sear is two milled 7075 halves).
 - **M3 x 8 socket heads: 3 instead of 6.** One new, the hold arm's stop, in the bracket's tongue. Four fewer: the limb cushions now have a printed stud and no screw.
@@ -64,10 +71,9 @@ Gabriel 12-23: "Ok if it can reasonably be bought". It can. Nothing ordered.
 - **P17 is now one hard punch, Ø6.00 h6 x 100 in ASP23, No. 63814, 22.55 €** at [Scholz Mechanik](https://shop.scholz-mechanik.de/en/Cutting-punch-DIN-9861-D-SM-1009/10285) (Germany, sells to
   private buyers, 5 days; price with VAT read 12-23, shipping not shown). One punch gives both axles and a spare.
 - **Why:** a dry fire bends the axle at 1700 MPa (simulated). The needle roller may stay bent (u 0.84 to 1.21); this steel uses 0.54.
-- **Length 26.1 ± 0.1, not 25.** The axle's ends are what keep the limb clamps off the cam, and the clamps' bores went from 8.0 to 8.5 deep on 12-23. With a 25 axle
-  the clamps rest on the cam at full draw and press on it at every shot (simulated). With 26.1 they stay 0.25 mm clear at the shot, 0.10 in a dry fire.
-- **How to cut it:** cut from the plain (tip) end: three pieces of about 26.7 with a 0.8-1 mm cut-off wheel, wet and in short touches so the steel doesn't heat, then square each to 26.1 +-0.1 on a diamond plate (aim long: a long one can be ground again) and round both ends R1, which leaves a flat about Ø4. About 83 of the 100 mm is used; the last 17 mm with the head is scrap (the head is only 45-55 HRC and flares over its last 2.2 mm). Don't touch the ground Ø6: the needles roll on it.
-- **Fallback, P17F:** a needle roller **6 x 25.8** (order D), no cutting. Not the 6 x 25: too short. Check it for a bend after a dry fire.
+- **Length: aim for 26.3 to 26.4, never under 26.2** (AXLE-PLAY 12-28; was 26.1). The axle's ends keep the limb clamps off the cam. At 26.3 they come 0.25 of the 0.40 mm towards it in a dry fire; at 26.0 they touch (simulated).
+- **How to cut it:** cut from the plain (tip) end: three pieces of about 26.7 with a 0.8-1 mm cut-off wheel, wet and in short touches so the steel doesn't heat, then square each to 26.3 to 26.4, after measuring your clamps' holes, on a diamond plate (aim long: a long one can be ground again) and round both ends R1, which leaves a flat about Ø4. About 83 of the 100 mm is used; the last 17 mm with the head is scrap (the head is only 45-55 HRC and flares over its last 2.2 mm). Don't touch the ground Ø6: the needles roll on it.
+- **No fallback any more:** the needle roller 6 x 25.8 (P17F) is 0.5 mm too short for the solid clamps.
 - New order G, 22.55 € + shipping. Counted total 187.24 → **209.79 €**. The bearing P30 doesn't change.
 
 ## What changed for the sear backer bar and the cam bearing (HW-LIST6, 12-20)
@@ -273,7 +279,7 @@ Tools (separate list, `TOOLS_LIST.md`): 132.55 € for all seven, 54.09 € for 
 | S4 | every dowel | one stock length per diameter, each dowel cut to size from its own stock piece (second pass): Ø2 from 2 x 25, Ø3 from 3 x 40 (P14 33 is 7 mm off), Ø5 from 5 x 36, Ø1.5 from 1.5 x 16 (Ø1 from the P06 wire, PINS-SIMPLE). Abrasive cut-off wheel, face squared on a diamond plate, edge broken | strength unchanged: same diameter and the same hardened ground surface; only the end is cut | none |
 | S5 | ~~P19 BoltHold pivot~~ | ~~soft Ø2 rod with a filed e-clip groove instead of a hardened dowel~~ **superseded by PINS-SIMPLE (12-15): an M2 x 10 socket screw (K20) tapped into the ear** | carries under 4 N; M2 thread in 2.5 mm 5052 strips at about 1070 N (assumed) | BoltHoldBracket ear hole Ø1.6 tapped M2, BoltHoldArm hole Ø2.0 H7 reamed, as before (done) |
 | S6 | ~~F02 / K02 BoltHold stop screw~~ **gone since SMALL-EDITS-CAD (12-28): a plain M3 x 8 (K05) in the bracket's tongue is the stop** | stainless cone-point M2x4 instead of 45H steel | it only sets the foot height against a dowel, under 4 N, locked with 243 | none |
-| S7 | F04 / K03-K08 M3 screws (from your kits) | M3x4 and M3x6 (one each) cut from kit M3x8; M3x25 cut from M3x30; M3x8 countersunk: 12.9 since 12-27, was 10.9 or any | the axle caps now have a load (FRONT-SAFE): in a dry fire an M3x8 bends even in 12.9 (1.14 times its yield; 10.9: 1.34; simulated joint) and its real 2.05 mm of thread is at its limit. **Replacement worked out: 8 x M4 x 10 socket head 12.9 (K28), 0.79**; waits for Gabriel's yes, their heads stand 4 mm out | none |
+| S7 | F04 / K03-K08 M3 screws (from your kits) | M3x4 and M3x6 (one each) cut from kit M3x8; M3x25 cut from M3x30 | the axle caps and their screws are gone (solid clamps, BOW-EDITS-CAD 12-28); only the M3 x 4, x 6 and x 25 are still cut | none |
 | S9 | P36 sear roller (SEAR-BUSH; replaces the old S9, the needle grinding) | A stock DIN 179 A 4 x 7 x 8 drill bush cut to 6.0 ± 0.1: hold it in a vice with a wet rag, cut it with a thin (0.8-1 mm) cut-off wheel about 6.1 from one end, square the cut face on a diamond plate until the calipers read 5.9-6.1 over the whole face, break both outer edges (about 0.3). The OD and the bore are not touched. The P23 needles (Ø1 x 5.8) are used as bought | Garage work as DESIGN_LOCK's hobby-hardware rule allows (cut-off wheel, diamond plate, ±0.1, one part). Uncut, the 8.0 bush is wider than the 7.0 release block: its contact would end on the block's edges and the trigger halves would need a relief (SEAR-BUSH layout L1). Cut to 6.0 it sits between the sear cheeks (7.0 apart) with an M2 washer each side, end play 0.15-0.65, and loads the block like today's roller | the sear's cheeks carry the axle, the centre plate's fork goes, lobe trim extended (SEAR-BUSH) |
 | S8 | P11, P18, P20, P21, P22 dowels | 1.4034 stainless, hardened and ground, ISO 8734 (type C, 460-560 HV) instead of steel type A | ISO 8734 type C is about Rm 1500-1800 MPa, above the 1300 MPa the lock and TWIN-12 use (3x27 crank pin 581 MPa = 0.45 of 1300). Second pass: P12 and P15 are now hardened steel DIN 6325, cut from the P14 stock | none |
 | S10 | C01 retaining compound | **Loctite 641** (10 ml, medium strength, removable) instead of 648 / 638 (TRIG-REVIEW-CHK) | the bond carries no load (metal does, DESIGN_LOCK 3); it stops pins turning and walking: 641 derated to 2.4 MPa gives about 0.27 N·m and 180 N per pin against 0.30 N·m of friction at 600 N (a pin that turns only wears its hole) and grams of axial load. 648/638 need about 250 °C to release, bad for 7075-T6, and would lock the release block in | none |
@@ -360,7 +366,7 @@ two showed 20 %. The shop does not publish a shipping rate for France (its table
 | P12 | Dowel 3 x 10 | Limb-tip cross pins, other 3x10s (the sear nose is now P27). | cut from the P14 stock (now hardened steel, 550-650 HV, instead of 1.4034 at 460-560 HV) | 4 / in P14 | with P14 | - | 0 |
 | P15 | Dowel 3 x 7.5 | Short Ø3 dowels. | cut from the P14 stock | 2 / in P14 | with P14 | - | 0 |
 | P37 | **Dowel Ø4 x 24** (stop bolt) | The trigger's rest and overtravel stop: both trigger halves' 4.4 slots end on it (TRIG-STOCK). Replaces the turned necked bolt nobody sells. | DIN 6325 / ISO 8734 4 m6 x 24 hardened, as bought; fallback: a Ø4 HSS drill shank cut to 24 ± 0.1 | 1 / smallest pack | search DIN 6325 4 x 24 on the shop | not read | not read (not in the total) |
-| P16 | Dowel 5 x 33 | Rear carriage pin: carries the string load into the slider plates. | DIN 6325 / ISO 8734 5 m6 x 36, cut to 33 (S4) | 1 / 100 | [art. 60800340090-100](https://www.schraubenluchs.de/index.php?a=442939) | 100 | 10.94 |
+| P16 | Dowel 5 x 33 | Rear carriage pin: carries the string load into the slider plates. | **Not for the carriage any more: P57 replaces it (12-28).** Don't order the pack until the limb posts are settled (POSTS-SCREWS-CAD), their pins may be cut from it. Was: 5 m6 x 36, cut to 33 | 0 / 100 | [art. 60800340090-100](https://www.schraubenluchs.de/index.php?a=442939) | 100 | 10.94 |
 
 Items 35.82 + 10.94 = 46.76 €, + 20.00 € shipping (assumed) = **66.76 €**. (The cam axle P17 moved to order D,
 HW-LIST4: it is an NRB 6 x 25 needle roller, not a dowel. The HW-BUY3 comparison below was made with the Ø6 pack in.)
@@ -403,9 +409,9 @@ is too short to cut from its stock (the longest Ø3, 33, leaves 6 mm after the 1
 | 1 | ~~1 x 16, 10 pcs (Amazon)~~ Ø1.0 music wire P06 (PINS-SIMPLE) | 9.2 (1) | from the P06 reel | 1 | 7.40 → **0** |
 | 1.5 | 1.5 x 16, 10 pcs (Amazon) | 10-10.5 (1) | 1 of 10 | 1 | 7.40 → 7.40 |
 | 2 | 2 x 25, 10 pcs (Amazon) | 25 as bought (1, pin C, PINS-SIMPLE), 10 (1), 10.3 (1, P22 sear roller axle, SEAR-BUSH) | 3 of 10 | 2 (no grinding) | 14.80 → **7.40** |
-| 3 | 3 x 40, 500 pcs (Schraubenluchs) | 33 (2), 27 (1), 24 (2: nut stop, pin D; the sear stop's left, HW-LIST5), 10 (4), 7.5 (2), 6.5 (1, plunger, TRIG-STOCK) | 12 of 500 | 12 | 56.93 (today 57.35) → **35.82** |
-| 5 | 5 x 36, 100 pcs (Schraubenluchs) | 33 (1) | 1 of 100 | 1 (or grind 3 mm) | 15.78 (Amazon.de) → **10.94** |
-| 6 | ASP23 punch 6.00 x 100 (P17, order G, AXLE-BEND) | 26.1 (2, + 1 spare) | 1 of 1 | 3 | 10.40 → 0 → **22.55** |
+| 3 | 3 x 40, 500 pcs (Schraubenluchs) | 31.4 (1, lever pivot), 24 (3: crank pin, nut stop, pin D), 10 (4 + 2 spare limb-tip pins), 7.5 (2), 6.5 (1, plunger, TRIG-STOCK) | 11 of 500, without the spares | 11 | 56.93 (today 57.35) → **35.82** |
+| 5 | 5 x 36, 100 pcs (Schraubenluchs); waits for the limb posts | was 33 (1), now P57 | 1 of 100 | 1 (or grind 3 mm) | 15.78 (Amazon.de) → **10.94** |
+| 6 | ASP23 punch 6.00 x 100 (P17, order G, AXLE-BEND) | 26.3 to 26.4 (2, + 1 spare) | 1 of 1 | 3 | 10.40 → 0 → **22.55** |
 | | | | | **20 cuts** | **112.71 → 79.45** (before AXLE-BEND's 22.55; 68.96 since HW-LIST4: no Ø6 pack; 61.56 since PINS-SIMPLE: the Ø1 pin comes from P06) |
 
 Cheaper than the first pass for Ø2 and Ø3; Ø1, Ø1.5, Ø5 and Ø6 already had one length each. The Ø3 one-length option
@@ -426,8 +432,7 @@ price: the Koyo is a quote, asked with this order.
 | ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
 |---|---|---|---|---|---|---|---|
 | P30 | **Cam bearing Koyo (JTEKT) HK0608** (HW-LIST6, Gabriel 12-20 "Re-shape + Koyo") | One pressed in each cam's Ø10 bore; the cam turns on its needles round the Ø6 needle-roller axle (P17). | Koyo (JTEKT) HK0608, 6 x 10 x 8, C0 1.95 kN, Cr 2.34 kN (read on the page 12-20): ask the quote, ref HK0608-JTEKT (genuine only; no unbranded HK lot). At the 190 gr design-case shot the axle peak is 1814 N (DRYFIRE-REJUDGE, simulated load / catalogue rating): **u 0.93**; dry fire C0/F 0.43 (axle 4534 N). Kept under the inspection rule below. Spares: ask for 2 more Koyo in the quote; the SKF HK 0608 already bought are over their rating (P30S) | 2 / 2 | [HK0608-JTEKT](https://www.123roulement.com/roulement-palier/roulement-aiguilles/douille/hk0608-jtekt) (quote only) | per piece | not read (quote only) |
-| P17 | **Cam axle 6 x 26.1, cut from one ASP23 punch** (order G, AXLE-BEND) | Held in the two LimbClamp blind bores; the cam bearing rolls on it (its inner raceway). | DIN 9861 form D, SM 1009, Ø6.00 h6 x 100, **ASP23** (not HSS), No. 63814, shank 64 ± 2 HRC. Cut to 26.1 ± 0.1 from the tip end, wet; keep the last 17 mm by the head out; ends rounded R1; never under 26.0 (the clamps would touch the cam) | 2 / 1 punch (3 axles) | [Scholz SM 1009](https://shop.scholz-mechanik.de/en/Cutting-punch-DIN-9861-D-SM-1009/10285) | 1 | **22.55** + shipping |
-| P17F | Fallback for P17: needle roller 6 x 25.8 | Same place, no cutting. Clamps clear the cam by 0.08 at a shot; a dry fire makes them touch and may leave the axle slightly bent (u 0.84 to 1.21, simulated). | ISO 3096 6 x 25.8, Ø6 0/−0.010, ≥ 58 HRC, used as bought; not the 6 x 25 (too short), at most 26.2 | 0 / 0 (4 if P17 can't be had) | same page as P10 (stock not confirmed) | per piece | not read |
+| P17 | **Cam axle 6 x 26.3 to 26.4, cut from one ASP23 punch** (order G, AXLE-BEND) | Held in the closed holes of the two limb-tip clamps; the cam bearing rolls on it (its inner raceway). | DIN 9861 form D, SM 1009, Ø6.00 h6 x 100, **ASP23** (not HSS), No. 63814, shank 64 ± 2 HRC. Cut to 26.3 to 26.4 on the measured clamps, from the tip end, wet; keep the last 17 mm by the head out; ends rounded R1; never under 26.2 (the clamps would come too near the cam) | 2 / 1 punch (3 axles) | [Scholz SM 1009](https://shop.scholz-mechanik.de/en/Cutting-punch-DIN-9861-D-SM-1009/10285) | 1 | **22.55** + shipping |
 | P10 | Needle roller 3 x 23.8 | Pivot pins of the nut, sear and trigger, bonded into the plates; the parts turn on them. | ISO 3096 / DIN 5402-3 NRB-3X23.80, Ø3 0/−0.010, ≥ 58 HRC, used as bought | 3 / 6 | [aiguilles](https://www.123roulement.com/accessoire/bille-aiguille/aiguille) (listed as AIGUILLE NRB-3X23.80-INA) | per piece | not read |
 | P27 | Needle roller 3 x 9.8 | Sear nose dowel: the latch contact the nut's catch pushes on. Pressed into an R7 nose hole (sear drawing, follow-up); until that drawing note exists, use an m6 dowel from P14 | ISO 3096 NRB-3X9.80, Ø3 0/−0.010, ≥ 58 HRC | 1 / 4 | same page | per piece | not read |
 | P32 | Plain bush CuSn8 6/10 x 8 (optional) | Fallback for the HK0608 (P30) if the cam pivots get notchy: pressed into each cam's Ø10 bore instead of the needle bearing; the cam turns on the Ø6 needle-roller axle. | solid CuSn8 (not sintered, not wrapped), d 6 x D 10 x L 8; bearing margin 3.29 at a 154 gr shot E40 (3.45 at L 8.4, AS-SIZE-FE) | 2 / 2 | [bagues bronze](https://www.123roulement.com/accessoire/bague/bronze) | per piece | not read, not in the total (no 6 x 10 x 8 price found 12-14) |
@@ -470,7 +475,6 @@ Total: **26.26 €** + shipping (not read).
 | ID | Part | Where | Status |
 |---|---|---|---|
 | P30S | **Cam bearings SKF HK 0608, 4** (bought 12-15 at 123roulement, 40.96 €, HW-LIST4) | None in this build: u 1.05 at the 190 gr shot (axle 1814 N on C0 1.73 kN, simulated load / catalogue rating), over the static rating | Bought; were the spares (Gabriel 12-20), dropped 12-23 when the shot load went up |
-| P31 | **Black POM plate**, ≥ 6 mm (your scrap) | The 4 LimbClampSpacers, milled to the CAD outline and faced to the measured slot width (5.10 nominal) | Replaces PLA (BOW-PAPER): PLA crushes at a normal hand torque and softens at 55-60 °C; POM passes at 1.0 N·m on the clamp screws |
 
 ## Assembly notes (BOW-PAPER, 12-14; PINS-SIMPLE, 12-15)
 
@@ -497,32 +501,28 @@ Total: **26.26 €** + shipping (not read).
   7.8 kN of clamp (K 0.16-0.24 assumed). The hole holds the knob, the clamp only keeps the joint quiet (MOUNT-TAKEUP).
 - **After any dry fire:** fit two new knob screws (Gabriel 12-22, said of the old M6 that bent; this one is simulated at u 0.71 in a dry fire). **Check the knob:**
   a raised burr, a crack or an oval bore means a new knob. Check the cams too.
-  **Check the four limb clamps:** the slot face over the axle bore and the wall of the bore where the axle's end presses. The axle must
-  still slide in and out; a crack or an axle that sticks means a new clamp (DRYFIRE-GAINS: 0.98 of yield at the slot face, a local mark in the bore, simulated).
-- **Limb-clamp M4 x 14 (8, two per clamp, through the black POM spacers):** 1.0 N·m, then re-tighten to 1.0 N·m once
-  after the first shooting session (POM settles). Not more: at a full M4 hand torque the spacer sees up to 76 MPa.
-  Without a torque driver, 1.0 N·m is about 1.5 kg pulled at the end of the long arm (70 mm) of the 3 mm hex key.
+  **Check the four limb clamps:** take both limb tips off (string sheet, section 8). The axle must slide out of both clamps by hand;
+  a small dent where it presses is expected; a crack, or an axle that sticks, means a new clamp.
 - **Bolt guide between the two inner plates (PLATE-CAD, GUIDE-LUG 12-26; no screws, no glue):** 1. Lay the guide's lugs in the pockets of one inner plate.
   2. Push the guide down on the pocket floors and check the gap between lug top and pocket roof, front and rear: **a 0.05 mm feeler goes in, a 0.10 mm
   one does not.** Do the same in the other plate. 3. Close the second inner plate over the pins. The guide must then still move a hair up and down and
   not rattle along the bow. To take it out, one inner plate has to come off. **After any dry fire** look at the round ends of the guide's front lugs: a bend or a crack means a new guide.
-- **Axle-cap screws (8, two per cap): M4 x 10 (K28) at 2.8 N·m** if Gabriel says yes to them, else M3 x 8 countersunk 12.9 (K08) at 1.2 N·m; blue threadlocker (C02), paint mark. Steps and checks: `docs/trigger_hw/bench_sheet.md` section 8.
 - **Rear limb-holder M4 x 8 12.9 (K22, 4 screws, two per holder): 2.4 N·m**, with the 3 mm hex key. Without a torque driver: about 3.5 kg pulled at the end of
   the long arm (70 mm). **Tighten twice:** the first time dry, before you mill and ream the pin hole, to settle the faces; at final assembly with medium
   threadlocker (C02) wet on the thread, 2.4, loosen and tighten again to 2.4 one screw at a time before it sets. It gives about 3.3 kN per screw, 2.7 to 4.1 kN
   (friction K 0.16-0.20 and a wrench within 10 % assumed). HOLDER-THREAD.
-- **Cam axle length (P17), before the final grind of each axle:** measure the bore depth of its two clamps and the cam-to-clamp room, and grind
-  the axle to the measured floor-to-floor distance less 0.1 (26.2 nominal, so 26.1). Never under 26.0: the clamps would touch the cam. The 17 mm
-  by the punch's head are not used.
+- **Cam axle length (P17), before the final grind of each axle:** measure the depth of both clamps' closed holes. Length = the two depths + 9.2 + 0 to 0.2; aim for
+  the upper half. With both holes exactly 8.5 that is 26.3 to 26.4. The 17 mm by the punch's head are not used.
 - **Cam bearings Koyo HK0608 (P30; don't fit the SKF HK 0608, P30S):** press one into each new cam's Ø10 bore, stamped end against a stepped press pin,
   flush with or just under the hub face (the cam has only 0.4 mm to the clamp each side). Then slide the
-  axle (P17, cut from the ASP23 punch, 26.0-26.2 long) through by hand: it should turn freely with no play you can feel; if it binds, try another
+  axle (P17, cut from the ASP23 punch, 26.3-26.4 long) through by hand: it should turn freely with no play you can feel; if it binds, try another
   axle. **After each shooting session and after any dry fire**, unload the bow and turn each cam by hand: it must turn
   smoothly. A notchy feel means dented needles and axle (every shot loads the bearing close to its static
   rating: the Koyo HK0608 is the build bearing, u 0.93 at the 190 gr shot (axle 1814 N, simulated
   load / catalogue rating); a dry fire goes past it (C0/F 0.43); Schaeffler asks C0/F 3; kept
   under this inspection rule, BOW-PAPER): turn the 6 mm axle a quarter turn (fresh raceway) or replace
-  it, and replace the cup with a spare Koyo. If it comes back notchy quickly, swap to the CuSn8 bush (P32, optional).
+  it, and replace the cup with a spare Koyo. The axle comes out only with both limb tips off (string sheet, section 8). To feel the cam, strap the limbs and take the cables off.
+  If it comes back notchy quickly, swap to the CuSn8 bush (P32, optional).
 
 ## Being redesigned for stock hardware (out of the totals)
 
@@ -552,13 +552,12 @@ drawn" means the CAD's alloy steel (12.9 was bought in the first pass); only two
 | K01 | M2.5 x 16 | socket head ISO 4762 | **12.9** | 1 | Clamps the carriage head, spacer and plate (oiled, 0.57 N·m) |
 | K20 | M2 x 10 | socket head ISO 4762 (low head ISO 7984 also fits) | as drawn | 1 | BoltHold arm pivot (PINS-SIMPLE): through the arm's Ø2.0 H7 hole and the spring into the tapped ear; head 0.2 off the arm (the arm must swing freely), threadlocker on the ear thread |
 | K03-K07 | M3 x 4 (1), x 6 (1), x 8 (3), x 16 (6), x 25 (4) | socket head ISO 4762 | as drawn | 15 | General M3 fixing: trigger halves, clamps, the lever. One M3 x 8 is the hold arm's stop, in the bracket's tongue. Cut M3 x 4 and x 6 from an M3 x 8, and x 25 from a x 30, if the kit lacks them (S7) |
-| K08 | M3 x 8 | countersunk ISO 10642 | 12.9 only at the axle caps, and even these bend in a dry fire (never 10.9, 8.8 or stainless there: FRONT-SAFE). 8 of the 13 are for the caps and drop out if the caps go to M4 x 10 (K28) | 13 | Countersunk M3 joints in the BOM |
-| K28 | M4 x 10 | socket head ISO 4762 | **12.9 only** | 8 | Axle caps, two each (FRONT-SAFE; replaces 8 of K08; only if Gabriel says yes to the heads standing 4 mm out) |
+| K08 | M3 x 8 | countersunk ISO 10642 | as drawn (any steel) | 3 | Bolt hold bracket (the 8 of the axle caps are gone since 12-28; 2 more were listed with no place in the CAD) |
 | K09 | M3 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 5 + 3 | With the M3 screws |
-| K10-K13 | M4 x 8 (4), x 14 (8), x 18 (8), x 30 (6) | socket head ISO 4762 | as drawn | 26 | Front limb holders, riser, handle and plate bolts (cut x 18 from a x 20 if needed). The 8 limb-clamp M4 x 14 (through the POM spacer): **1.0 N·m**, re-tighten once after the first session (BOW-PAPER) |
+| K10-K13 | M4 x 8 (4), x 18 (8), x 30 (3) | socket head ISO 4762 | as drawn | 15 | Front limb holders, riser, handle and plate bolts (cut x 18 from a x 20 if needed). The 8 M4 x 14 of the limb clamps are gone (solid clamps, 12-28) |
 | K22 | M4 x 8 | socket head ISO 4762 | **12.9 only** (dry fire: u 0.43 in 12.9, 0.74 in 8.8, simulated) | 4 | Rear limb holders, 2 per side, with medium threadlocker (C02): **2.4 N·m**, tighten twice ("Assembly notes", HOLDER-THREAD) |
 | K14 | M4 x 12 | countersunk ISO 10642 | **12.9** (HANDLES: margin 2.16 in 12.9, 1.26 in 8.8) | 2 | Hold the tensioner on the riser lip |
-| K15 | M4 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 9 + 8 | With the M4 screws |
+| K15 | M4 nut | ISO 4032 | 8 or better | 1 | With the M4 screws |
 | K16 | M5 x 50 | socket head ISO 4762 | as drawn | 2 | Bottom limb retainer bolts |
 | K17 | Ø10 x 12 shoulder, M8 x 13 thread | shoulder screw ISO 7379, head Ø16 x 7 | **12.9 only** (dry fire: u 0.71 of 1080 MPa in the thread's core, simulated) | 2, plus 2 for each dry fire | Cable knobs on the Tensioner (DRYFIRE-PARTS-CAD, MOUNT-TAKEUP; replaces the M6 x 20 countersunk). **10 N·m on the nut**, see "Assembly notes" |
 | K23 | M8 nut / large washer 8.4 x 24 x 2 | ISO 4032 / ISO 7093-1 | nut 8 or better / washer 200 HV (holds in a dry fire, simulated, HOLDER-PINHOLE) | 2 + 2 | With the K17 screws |

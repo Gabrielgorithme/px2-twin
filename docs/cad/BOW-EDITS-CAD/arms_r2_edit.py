@@ -1,4 +1,4 @@
-"""DRAFT, NEVER RUN. Cocking arms: BODY-PINS' pivot_arms_edit.py (closed hinge hole, hub R5.0 -> R5.7, 0.3 mouth), then R2.0 in every sharp inside corner the bigger hub leaves, in one run,
+"""Run on a copy, then on his files, 28 December. Cocking arms: BODY-PINS' pivot_arms_edit.py (closed hinge hole, hub R5.0 -> R5.7, 0.3 mouth), then R2.0 in every sharp inside corner the bigger hub leaves, in one run,
 so the arm is never saved with one. Run THIS file instead of pivot_arms_edit.py, after pivot_pin_edit.py and before pivot_asm_edit.py.
 Afterwards, not here: docs/cad/BODY-PINS/stop_cover.py on the edited arms (0.85 over the stop bolt is a sum), a full lever swing, one cocking solve of the arm as drawn."""
 exec(compile(open(REPO + "docs/cad/BODY-PINS/pivot_arms_edit.py", encoding="utf-8").read(), "pivot_arms_edit.py", "exec"), globals())

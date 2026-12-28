@@ -1,4 +1,4 @@
-"""DRAFT, NEVER RUN. MAGNET-DISC in the two middle plates: the steel strip's outline out of Sketch_LugPockets, the block magnet's slot in. The mirror plate is derived.
+"""Run on a copy, then on his files, 28 December. MAGNET-DISC in the two middle plates: the steel strip's outline out of Sketch_LugPockets, the block magnet's slot in. The mirror plate is derived.
 Part frame: x down, y to the front, inner face z 4. Sizes and volume: docs/handoffs/MAGNET-DISC.md.
 The strip's arcs and lines have SolidWorks names, no record of which: found by place."""
 import math

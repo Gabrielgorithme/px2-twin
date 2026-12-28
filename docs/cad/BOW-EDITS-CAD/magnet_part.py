@@ -1,4 +1,4 @@
-"""DRAFT, NEVER RUN. New file Fasteners/Magnet 10x3x2 N52.SLDPRT (bought block, 1 per bow): x across the bow 10, y along it 3, z up 2, origin in its middle.
+"""Run on a copy, then on his files, 28 December. New file Fasteners/Magnet 10x3x2 N52.SLDPRT (bought block, 1 per bow): x across the bow 10, y along it 3, z up 2, origin in its middle.
 Makes a file, so not for run_edit.py: send with sw_run_script and add  result = make(ROOT)  (the copy's folder first). Method of docs/cad/LEVER-MAGNET/new_parts.py, which ran."""
 import os
 

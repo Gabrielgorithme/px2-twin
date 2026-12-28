@@ -1,4 +1,4 @@
-"""DRAFT, NEVER RUN. A. Cam and MirrorA. Cam after limbclamp_edit.py and axle_edit.py: caps, spacers, all screws, nuts and washers leave the limb tips (40 pieces).
+"""Run on a copy, then on his files, 28 December. A. Cam and MirrorA. Cam after limbclamp_edit.py and axle_edit.py: caps, spacers, all screws, nuts and washers leave the limb tips (40 pieces).
 The clamp's place along the axle hangs on the cap today (cam - Distance1 - cap - screw hole - clamp), so the cam gets its 0.4 mm from the clamp's own face first.
 For run_edit.py, on a copy of the folder first. FN="look" prints mates, fixed parts and gaps, changes nothing.
 Mate names below are from 7 December and only printed: the script finds mates by the parts they join. In MirrorA. Cam several parts are Fixed, not mated: they are only deleted.

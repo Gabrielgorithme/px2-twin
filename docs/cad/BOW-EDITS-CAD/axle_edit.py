@@ -1,4 +1,4 @@
-"""DRAFT, NEVER RUN. Cam axles 26.1 -> 26.2 long, drawn so that the ends just touch the bores' floors (AXLE-PLAY). The real ones are cut to 26.3 to 26.4 on the measured clamps:
+"""Run on a copy, then on his files, 28 December. Cam axles 26.1 -> 26.2 long, drawn so that the ends just touch the bores' floors (AXLE-PLAY). The real ones are cut to 26.3 to 26.4 on the measured clamps:
 the note goes on the dimension. Mirror6X25 is derived. Same method as docs/cad/AXLE-LENGTH-CAD/edit.py, which ran. Mid-plane extrusion: stays centred on the cam."""
 import math
 

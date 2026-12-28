@@ -1,0 +1,102 @@
+{
+ "label": "simulated, one density",
+ "solid": "PlateArm_cad.step, exported from the edited CAD, 15589.46 mm3",
+ "stop:0.3": {
+  "key": "89b7d61dcec99c90",
+  "nodes": 20548,
+  "arm at the hole": [
+   402,
+   [
+    0.86,
+    1.22,
+    -6.4
+   ]
+  ],
+  "arm 1 mm off the hole": [
+   89,
+   [
+    2.49,
+    -0.66,
+    -6.26
+   ]
+  ],
+  "arm floor": [
+   11,
+   [
+    0.62,
+    -5.96,
+    -10.4
+   ]
+  ],
+  "pin bending, at |y|": [
+   135,
+   11.5
+  ],
+  "plate at its hole": [
+   273,
+   [
+    -1.48,
+    0.25,
+    -6.0
+   ]
+  ],
+  "contact peak": 2343,
+  "arm away from its holes": [
+   79,
+   [
+    12.07,
+    -7.02,
+    -7.1
+   ]
+  ]
+ },
+ "kick:0.3": {
+  "key": "30f0883b68cb97a1",
+  "nodes": 20532,
+  "arm at the hole": [
+   1122,
+   [
+    0.71,
+    -1.31,
+    -6.4
+   ]
+  ],
+  "arm 1 mm off the hole": [
+   341,
+   [
+    2.5,
+    -0.71,
+    -6.1
+   ]
+  ],
+  "arm floor": [
+   49,
+   [
+    -0.73,
+    -5.95,
+    -10.4
+   ]
+  ],
+  "pin bending, at |y|": [
+   610,
+   11.25
+  ],
+  "plate at its hole": [
+   918,
+   [
+    -1.49,
+    0.18,
+    -6.0
+   ]
+  ],
+  "contact peak": 2155,
+  "arm away from its holes": [
+   384,
+   [
+    13.41,
+    -7.56,
+    -7.1
+   ]
+  ]
+ }
+}

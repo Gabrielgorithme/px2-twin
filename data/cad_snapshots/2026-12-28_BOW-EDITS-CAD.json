@@ -1,0 +1,1014 @@
+{
+ "task": "BOW-EDITS-CAD",
+ "date": "2026-12-28",
+ "label": "simulated (read from the CAD, SolidWorks 2025, every file opened again after its save)",
+ "approval": "solid clamps: Gabriel 12-28 14:32; the rest: margin or safety by geometry, passed studies, 'Don't wait for me for CAD' (Gabriel 12-27)",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2026-12-28_BOW-EDITS-CAD_run2.zip"
+ },
+ "changed_files": {
+  "Assemblies/A. Arm.SLDASM": {
+   "before": "2d1538caab0cfffd0d39033eacc06badb2e9adcdb87120fa8bff7f490810a008",
+   "after": "84a44409c93c51b31179adc2f5cf4874bdb5c1eccc0f94ecc0f595536bd3f1ee"
+  },
+  "Assemblies/A. Cam.SLDASM": {
+   "before": "bd202978865bf92f15317b4c93b8a15fec73d0476081a87f44a941b5184d8e0f",
+   "after": "d0053bc63131fb85899e6d9d882f633137b952d10c6a69aebeb5d8c20a0b21a5"
+  },
+  "Assemblies/A. Slider.SLDASM": {
+   "before": "778195902ceb8fccebb5f46fea2e6969f9de48437f78437f92a34b2ec6880d4a",
+   "after": "5a954b0484546d56fc4d9f424eea30721a140e558e32688c6ce6471a1bbaa9ba"
+  },
+  "Assemblies/MirrorA. Cam.SLDASM": {
+   "before": "24d2af4814132a2fc2dbc0f2487b1089ff747242a3fde1ddf7d5eb8351c4c7b4",
+   "after": "a7cf7de4721f77175447cb7f8efcca64fdc95670681c3cd89ff7ca25cf40f8b2"
+  },
+  "Assemblies/PX2.SLDASM": {
+   "before": "a8737ac2d464b1bbdaef95400bfb27de9835e3754058c0c26163f2d3f5530d34",
+   "after": "7b1dd16bd0884a218ba696c433c35da4cd6e6a03290dccd09c63038bd797b9c5"
+  },
+  "Bearings/6X25.SLDPRT": {
+   "before": "215a80ed8f3bd4dbf6512bfc4cca96f8137f73c4a91711cb1e986be3ed5ca81c",
+   "after": "3b28b54172ae6f728a086a7fe7679a5dccccfdb959479283283a0235c1ea92a0"
+  },
+  "Bearings/Mirror6X25.SLDPRT": {
+   "before": "d1c10e610ae6053b9c2d715cd09ddd392a3b7131cb055143f8c6b17dff1af45c",
+   "after": "0ddf673ccb56f170528d49cdc24042bed8a3cc1d517ddb840eea7bdf962fd7a6"
+  },
+  "Components/LimbClamp.SLDPRT": {
+   "before": "d8b72cd8287239e49433c43a5a27e4ddff40de441137f08b856dba827ad63f67",
+   "after": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e"
+  },
+  "Components/MirrorLimbClamp.SLDPRT": {
+   "before": "a9ffa3297ba79c4a67097092f6d72bfd30b6d6bd550feac7170e847721e42b3a",
+   "after": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42"
+  },
+  "Components/MirrorSliderBody_MidPlateV2.SLDPRT": {
+   "before": "e3046efdb23447ebc735ed2049e80533c18ff7b576d41124f04ece206aa851c7",
+   "after": "f59d88e73edc5ea02876361a95c3c6eb2f4789e570b764f69bbb470fd673061f"
+  },
+  "Components/MirrorSliderBody_OutPlateV2.SLDPRT": {
+   "before": "9c0a5ff05cab38faea0b015f5816e196dce5b9eaaa6983aecc9d1af823455fa7",
+   "after": "6d95fed09f06aa64fc22923bf0f1ab62718403c083cf784174d5f9c960d56904"
+  },
+  "Components/PlateArm.SLDPRT": {
+   "before": "c55898eb9682c20d41fb0586e7f7fa8939e4242ef759f06a06311b07e8ea08db",
+   "after": "ecc1a78815a6348a44af20d67f87e3fe584afe4ab0bf80f1011a66e136c7460f"
+  },
+  "Components/PlateArm_ M.SLDPRT": {
+   "before": "92aa613bf3afcc7523e68a3c320ee2cb284690e9f98f2bc29df3a77a7a820f4d",
+   "after": "8b88cce480a046bc1ed4ea464e5b32ba90240e01a695cc4d7844404bb8ad30ba"
+  },
+  "Components/PlateMidarmV2.SLDPRT": {
+   "before": "7229ab4bac5391860b299a67d8030b861805c6d601dc7389512c4128b6ffbd47",
+   "after": "9364efc7437f7d88c08aaa75b6cb28424860fb3883852d97fca62a641a74c70e"
+  },
+  "Components/PlateMidarmV2_M.SLDPRT": {
+   "before": "4d5e684a6ee8a26c48be242a6ddff8b398378ba25d3ca52b2de9a6aacde9340e",
+   "after": "317010a2c71b17ad4c02ce6f4ea75fad7ec25d9226dc437ca12fbc4d54f89bca"
+  },
+  "Components/SafetyBolt.SLDPRT": {
+   "before": "957f60a3f1a253f38a02e9b907d9f1e4e064f4a366f6698c6bc1eba7265aa156",
+   "after": "152f5f4065e692865b4a73abef3fc103a129399da112764d7cae37832c4f9437"
+  },
+  "Components/SliderBody_MidPlateV2.SLDPRT": {
+   "before": "007719e75691655cf58d01ba55c9fc8c394e24beeabac8b31fb38921451e4687",
+   "after": "04893ecafa9e4a0c20a5f1cb6ffe734df3acc4aea3df9db4e8b975a6672c3a4c"
+  },
+  "Components/SliderBody_OutPlateV2.SLDPRT": {
+   "before": "6d6bb7133478bc2ac80a9592c616053ec8181c2707efa79da251edcb44bd3f0b",
+   "after": "06d48487fd59acfad40d954f00789c43dff454a78efd37514c48c458102a412e"
+  },
+  "Components/TriggerLeft.SLDPRT": {
+   "before": "52e9b21ac8b9cb4e3c3df464ee8185508cd287288529506fa6ce618c3334fa15",
+   "after": "ce718d1eb937316cb41b05a2ae317bbc9662a1a12628074e378d3a3e164950ba"
+  },
+  "Components/TriggerRight.SLDPRT": {
+   "before": "17f8b55432c734e1d8dce96ba42e7dc9397b2bdc86441d68d99181d2bc65628a",
+   "after": "286e3127458f9f2216e656b9e6066db4eaa2c38e25e9dc43466553d21486b0c9"
+  },
+  "Fasteners/3mm/3x33 Dowel.SLDPRT": {
+   "before": "dcf5f3ebbd30a404b8e4368a66c8dabf183ae844a2906523388df65e10361ca5",
+   "after": "e530e2b13e3d79ed58e25e76ad466bfb718e1f1c2e4b54a78ec7ef9d9ba972d7"
+  },
+  "Fasteners/5mm/5x33 Dowel.SLDPRT": {
+   "before": "df654515ec9965edf4bd1798dc0cc6626fc3d78fea9b59998d08d2584d704dee",
+   "after": "5865041e107f9b256238592248d009c0d787f5465233c8b817a56f92715995d0"
+  },
+  "SDSliderTest/MirrorLimbClamp1.SLDPRT": {
+   "before": "a31d2ec2171d7b89f90bdac623182275dd340734f802371c45ded0f3ddee18a1",
+   "after": "7e96abded3be48eade4c4f8adb5e4fe3f1635a9bc83f0cdba30e3d45166c0241"
+  }
+ },
+ "new_files": {
+  "Fasteners/3mm/3x31.4 Dowel.SLDPRT": "3c275e76c76043780f8dae362ee3613ac754f406bed3a8b7623eefc40f2a749f",
+  "Fasteners/Magnet 10x3x2 N52.SLDPRT": "27f297cad21c5197bad1476ade467bfa8d3250558eb65ac4d02387b74f1de3fd"
+ },
+ "moved_to_archive": {
+  "Components/MagnetStrip.SLDPRT": {
+   "to": "_archive/BOW-EDITS-CAD_2026-12-28/Components/MagnetStrip.SLDPRT",
+   "sha256": "477f8a79534970bc5147a64faceff9864141e91f95ab14effbcaa4df2c253ab6"
+  },
+  "Components/MirrorExtLimbClamp.SLDPRT": {
+   "to": "_archive/BOW-EDITS-CAD_2026-12-28/Components/MirrorExtLimbClamp.SLDPRT",
+   "sha256": "77290daaeae7ad88393c3a2861345d6ed83443c577ba44052c23485a83957fbc"
+  },
+  "Components/MirrorLimbClampSpacer.SLDPRT": {
+   "to": "_archive/BOW-EDITS-CAD_2026-12-28/Components/MirrorLimbClampSpacer.SLDPRT",
+   "sha256": "8bfef076bfc8a156940f7e0a7ac92004ff84b341a2c251055f04da1c2eac490d"
+  },
+  "Fasteners/M3/MirrorM3x8 Countersunk.SLDPRT": {
+   "to": "_archive/BOW-EDITS-CAD_2026-12-28/Fasteners/M3/MirrorM3x8 Countersunk.SLDPRT",
+   "sha256": "0825a38a1771a7ec8eaa723922be2fb62ee80dc76004cad3051478911ed277c1"
+  },
+  "Fasteners/M4/MirrorM4 Nut.SLDPRT": {
+   "to": "_archive/BOW-EDITS-CAD_2026-12-28/Fasteners/M4/MirrorM4 Nut.SLDPRT",
+   "sha256": "9f4dc167031ea1fe7ded89db8fc7ffa7ac5b550cb2c233840eae8a968beb7f59"
+  },
+  "Fasteners/M4/MirrorM4 Washer.SLDPRT": {
+   "to": "_archive/BOW-EDITS-CAD_2026-12-28/Fasteners/M4/MirrorM4 Washer.SLDPRT",
+   "sha256": "5a9c8b721dbd3ba10143a47d6ffb179b1829b9faab5b28adc684369faff7a464"
+  }
+ },
+ "existing_files_checked_unchanged": 236,
+ "volumes_mm3": {
+  "Components/LimbClamp.SLDPRT": [
+   4577.968,
+   5639.721
+  ],
+  "Components/MirrorLimbClamp.SLDPRT": [
+   4577.9,
+   5639.72
+  ],
+  "SDSliderTest/MirrorLimbClamp1.SLDPRT": [
+   4577.9,
+   5639.72
+  ],
+  "Bearings/6X25.SLDPRT": [
+   730.472,
+   733.3
+  ],
+  "Bearings/Mirror6X25.SLDPRT": [
+   730.472,
+   733.3
+  ],
+  "Components/SliderBody_MidPlateV2.SLDPRT": [
+   12631.145,
+   12625.468
+  ],
+  "Components/MirrorSliderBody_MidPlateV2.SLDPRT": [
+   12631.141,
+   12625.463
+  ],
+  "Components/SliderBody_OutPlateV2.SLDPRT": [
+   7881.621,
+   7881.431
+  ],
+  "Components/MirrorSliderBody_OutPlateV2.SLDPRT": [
+   7881.621,
+   7881.431
+  ],
+  "Components/SafetyBolt.SLDPRT": [
+   310.61,
+   305.669
+  ],
+  "Components/PlateArm.SLDPRT": [
+   15459.146,
+   15589.46
+  ],
+  "Components/PlateArm_ M.SLDPRT": [
+   15264.953,
+   15395.268
+  ],
+  "Fasteners/3mm/3x33 Dowel.SLDPRT": [
+   280.13,
+   314.622
+  ],
+  "Fasteners/5mm/5x33 Dowel.SLDPRT": [
+   784.105,
+   877.16
+  ],
+  "Components/PlateMidarmV2.SLDPRT": [
+   7774.444,
+   7570.521
+  ],
+  "Components/PlateMidarmV2_M.SLDPRT": [
+   7572.313,
+   7368.39
+  ],
+  "Components/TriggerLeft.SLDPRT": [
+   3394.837,
+   3346.922
+  ],
+  "Components/TriggerRight.SLDPRT": [
+   3284.1,
+   3236.178
+  ]
+ },
+ "changed_dimensions": {
+  "Components/LimbClamp.SLDPRT": {
+   "Axis_In@Sketch_Opening_Low": [
+    null,
+    5.0
+   ],
+   "Axis_In@Sketch_Opening_Low_Lower": [
+    null,
+    5.0
+   ],
+   "Axis_In@Sketch_Opening_Up": [
+    null,
+    5.0
+   ],
+   "Axis_In@Sketch_Opening_Up_Lower": [
+    null,
+    5.0
+   ],
+   "Axis_L@Sketch_Opening_Low": [
+    null,
+    10.0
+   ],
+   "Axis_L@Sketch_Opening_Low_Lower": [
+    null,
+    10.0
+   ],
+   "Axis_L@Sketch_Opening_Up": [
+    null,
+    10.0
+   ],
+   "Axis_L@Sketch_Opening_Up_Lower": [
+    null,
+    10.0
+   ],
+   "Axle_X@Sketch2": [
+    null,
+    10.0
+   ],
+   "Axle_Y@Sketch2": [
+    null,
+    7.85
+   ],
+   "D1@Chamfer1": [
+    0.5,
+    null
+   ],
+   "D1@Chamfer2": [
+    0.5,
+    null
+   ],
+   "D1@Cut-Extrude3": [
+    4.0,
+    null
+   ],
+   "D1@EndWallSketch": [
+    5.1,
+    null
+   ],
+   "D1@Fillet1": [
+    8.0,
+    5.0
+   ],
+   "D1@Fillet2": [
+    4.0,
+    null
+   ],
+   "D1@Sketch1": [
+    30.0,
+    null
+   ],
+   "D1@Sketch3": [
+    4.0,
+    null
+   ],
+   "D1@Sketch4": [
+    2.5,
+    null
+   ],
+   "D2@Chamfer1": [
+    45.0,
+    null
+   ],
+   "D2@Chamfer2": [
+    45.0,
+    null
+   ],
+   "D2@EndWallSketch": [
+    24.9,
+    null
+   ],
+   "D2@OuterEdges": [
+    null,
+    45.0
+   ],
+   "D2@Sketch2": [
+    0.25,
+    null
+   ],
+   "D2@Sketch3": [
+    12.0,
+    null
+   ],
+   "D2@Sketch4": [
+    2.5,
+    null
+   ],
+   "D3@EndWallSketch": [
+    12.45,
+    null
+   ],
+   "D3@Sketch1": [
+    3.1,
+    null
+   ],
+   "D3@Sketch3": [
+    4.1,
+    null
+   ],
+   "D4@EndWallSketch": [
+    2.0,
+    null
+   ],
+   "D4@Sketch1": [
+    8.0,
+    null
+   ],
+   "D5@EndWallSketch": [
+    0.5,
+    null
+   ],
+   "D5@Sketch1": [
+    8.0,
+    null
+   ],
+   "D6@Sketch1": [
+    1.95,
+    null
+   ],
+   "D7@Sketch1": [
+    2.0,
+    null
+   ],
+   "Drift_D@Sketch_DriftHole": [
+    null,
+    2.0
+   ],
+   "Drift_D@Sketch_DriftHole_Lower": [
+    null,
+    2.0
+   ],
+   "Drift_X@Sketch_DriftHole": [
+    null,
+    11.3
+   ],
+   "Drift_X@Sketch_DriftHole_Lower": [
+    null,
+    8.7
+   ],
+   "Drift_Y@Sketch_DriftHole": [
+    null,
+    8.85
+   ],
+   "Drift_Y@Sketch_DriftHole_Lower": [
+    null,
+    8.85
+   ],
+   "Edge_W@OuterEdges": [
+    null,
+    0.5
+   ],
+   "End_R@Sketch_Opening_Low": [
+    null,
+    2.55
+   ],
+   "End_R@Sketch_Opening_Low_Lower": [
+    null,
+    2.55
+   ],
+   "End_R@Sketch_Opening_Up": [
+    null,
+    2.55
+   ],
+   "End_R@Sketch_Opening_Up_Lower": [
+    null,
+    2.55
+   ],
+   "End_Z@Sketch_Opening_Low": [
+    null,
+    12.45
+   ],
+   "End_Z@Sketch_Opening_Low_Lower": [
+    null,
+    12.45
+   ],
+   "End_Z@Sketch_Opening_Up": [
+    null,
+    12.55
+   ],
+   "End_Z@Sketch_Opening_Up_Lower": [
+    null,
+    12.55
+   ],
+   "Lead_R@Sketch_Opening_Low": [
+    null,
+    282.55
+   ],
+   "Lead_R@Sketch_Opening_Low_Lower": [
+    null,
+    282.55
+   ],
+   "Lead_R@Sketch_Opening_Up": [
+    null,
+    282.55
+   ],
+   "Lead_R@Sketch_Opening_Up_Lower": [
+    null,
+    282.55
+   ],
+   "Mouth_R@BoreMouth": [
+    null,
+    1.0
+   ],
+   "Nose_L@Sketch1": [
+    null,
+    10.5
+   ],
+   "Nose_Out@Sketch1": [
+    null,
+    9.2
+   ],
+   "Nose_R@NoseCorner": [
+    null,
+    7.0
+   ],
+   "Offset@Plane_Opening": [
+    null,
+    11.0
+   ],
+   "Offset@Plane_Opening_Lower": [
+    null,
+    9.0
+   ],
+   "Pin_X@Sketch3": [
+    null,
+    10.0
+   ],
+   "SeatLow_Z@Sketch1": [
+    null,
+    12.45
+   ],
+   "SeatUp_Z@Sketch1": [
+    null,
+    12.55
+   ],
+   "Straight_L@Sketch_Opening_Low": [
+    null,
+    1.0
+   ],
+   "Straight_L@Sketch_Opening_Low_Lower": [
+    null,
+    1.0
+   ],
+   "Straight_L@Sketch_Opening_Up": [
+    null,
+    1.0
+   ],
+   "Straight_L@Sketch_Opening_Up_Lower": [
+    null,
+    1.0
+   ],
+   "Turn@Opening_Low": [
+    null,
+    2.0
+   ],
+   "Turn@Opening_Low_Lower": [
+    null,
+    2.0
+   ],
+   "Turn@Opening_Up": [
+    null,
+    2.0
+   ],
+   "Turn@Opening_Up_Lower": [
+    null,
+    2.0
+   ],
+   "WallThick_T@Sketch1": [
+    null,
+    3.1
+   ],
+   "WallThin_T@Sketch1": [
+    null,
+    2.0
+   ]
+  },
+  "Bearings/6X25.SLDPRT": {
+   "Axle_L@Boss-Extrude1": [
+    null,
+    26.2
+   ],
+   "D1@Boss-Extrude1": [
+    26.1,
+    null
+   ]
+  },
+  "Assemblies/A. Cam.SLDASM": {
+   "D1@Distance1": [
+    0.4,
+    null
+   ],
+   "D1@Distance_Cam_Clamp": [
+    null,
+    0.4
+   ],
+   "D1@LocalLPattern1": [
+    2.0,
+    null
+   ],
+   "D1@LocalLPattern2": [
+    2.0,
+    null
+   ],
+   "D3@LocalLPattern1": [
+    12.0,
+    null
+   ],
+   "D3@LocalLPattern2": [
+    13.0,
+    null
+   ]
+  },
+  "Assemblies/MirrorA. Cam.SLDASM": {
+   "D1@Distance5": [
+    0.4,
+    null
+   ],
+   "D1@Distance_Cam_Clamp": [
+    null,
+    0.4
+   ]
+  },
+  "Components/SliderBody_MidPlateV2.SLDPRT": {
+   "Slot_Centres_L@Sketch_MagnetSlot": [
+    null,
+    2.6
+   ],
+   "Slot_Depth@Cut-MagnetSlot": [
+    null,
+    1.7
+   ],
+   "Slot_H@Sketch_MagnetSlot": [
+    null,
+    2.2
+   ],
+   "Slot_X@Sketch_MagnetSlot": [
+    null,
+    3.5
+   ],
+   "Slot_Y@Sketch_MagnetSlot": [
+    null,
+    224.0
+   ],
+   "StripPocket_Centres_L@Sketch_LugPockets": [
+    2.9,
+    null
+   ],
+   "StripPocket_H@Sketch_LugPockets": [
+    2.1,
+    null
+   ],
+   "StripPocket_X@Sketch_LugPockets": [
+    3.45,
+    null
+   ],
+   "StripPocket_Y@Sketch_LugPockets": [
+    223.85,
+    null
+   ]
+  },
+  "Components/SliderBody_OutPlateV2.SLDPRT": {
+   "Mouth_R@PivotHole_Mouth": [
+    null,
+    0.3
+   ]
+  },
+  "Assemblies/A. Slider.SLDASM": {
+   "D1@BlockMagnet_x": [
+    null,
+    3.5
+   ],
+   "D1@BlockMagnet_y": [
+    null,
+    225.3
+   ],
+   "D1@BlockMagnet_z": [
+    null,
+    7.5
+   ],
+   "D1@MagnetStrip_x": [
+    3.45,
+    null
+   ],
+   "D1@MagnetStrip_y": [
+    225.3,
+    null
+   ],
+   "D1@MagnetStrip_z": [
+    7.5,
+    null
+   ],
+   "D1@UpperMagnet_x": [
+    0.45,
+    0.5
+   ],
+   "D1@UpperMagnet_y": [
+    226.0,
+    225.8
+   ]
+  },
+  "Components/SafetyBolt.SLDPRT": {
+   "Slot_Bottom_H@Sketch_TurnSlots": [
+    null,
+    31.2
+   ],
+   "Slot_Bottom_L@Sketch_TurnSlots": [
+    null,
+    0.8
+   ],
+   "Slot_Over_H@Sketch_TurnSlots": [
+    null,
+    1.6
+   ],
+   "Slot_Over_L@Sketch_TurnSlots": [
+    null,
+    1.6
+   ],
+   "Slot_W_H@Sketch_TurnSlots": [
+    null,
+    0.8
+   ],
+   "Slot_W_L@Sketch_TurnSlots": [
+    null,
+    0.8
+   ]
+  },
+  "Components/PlateArm.SLDPRT": {
+   "D5@Sketch1": [
+    10.0,
+    null
+   ],
+   "Hub_D@Sketch1": [
+    null,
+    11.4
+   ],
+   "Mouth_R@HingeBore_Mouth": [
+    null,
+    0.3
+   ],
+   "Thru Hole Depth@Sketch6": [
+    12.400025,
+    3.3
+   ]
+  },
+  "Assemblies/A. Arm.SLDASM": {
+   "D1@LeverPivot_Middle": [
+    null,
+    1.2
+   ]
+  },
+  "Fasteners/3mm/3x33 Dowel.SLDPRT": {
+   "Clip_R@Sketch1": [
+    null,
+    3.15
+   ],
+   "Clip_T@Sketch1": [
+    null,
+    0.6
+   ],
+   "D1@Sketch1": [
+    2.5,
+    null
+   ],
+   "D2@Sketch1": [
+    2.5,
+    null
+   ],
+   "D3@Sketch1": [
+    1.0,
+    null
+   ],
+   "D5@Sketch1": [
+    3.0,
+    null
+   ],
+   "D6@Sketch1": [
+    0.5,
+    null
+   ],
+   "D7@Sketch1": [
+    33.0,
+    null
+   ],
+   "Head_H@Sketch1": [
+    null,
+    3.0
+   ],
+   "Head_R@Sketch1": [
+    null,
+    3.0
+   ],
+   "Head_To_Clip@Sketch1": [
+    null,
+    29.2
+   ],
+   "Tail@Sketch1": [
+    null,
+    1.5
+   ]
+  },
+  "Fasteners/5mm/5x33 Dowel.SLDPRT": {
+   "Clip_R@Sketch1": [
+    null,
+    4.65
+   ],
+   "Clip_T@Sketch1": [
+    null,
+    0.7
+   ],
+   "D1@Sketch1": [
+    4.0,
+    null
+   ],
+   "D2@Sketch1": [
+    2.5,
+    null
+   ],
+   "D3@Sketch1": [
+    1.0,
+    null
+   ],
+   "D5@Sketch1": [
+    4.5,
+    null
+   ],
+   "D6@Sketch1": [
+    0.7,
+    null
+   ],
+   "D7@Sketch1": [
+    33.0,
+    null
+   ],
+   "Head_H@Sketch1": [
+    null,
+    3.0
+   ],
+   "Head_R@Sketch1": [
+    null,
+    5.0
+   ],
+   "Head_To_Clip@Sketch1": [
+    null,
+    29.2
+   ],
+   "Tail@Sketch1": [
+    null,
+    1.5
+   ]
+  },
+  "Components/PlateMidarmV2.SLDPRT": {
+   "D10@TriggerPocketSketch": [
+    1.5,
+    null
+   ],
+   "D1@TriggerPocketSketch": [
+    21.5,
+    null
+   ],
+   "D2@TriggerPocketSketch": [
+    5.5,
+    null
+   ],
+   "D502@ScallopFoot": [
+    null,
+    0.0
+   ],
+   "D504@ScallopFoot": [
+    null,
+    0.0
+   ],
+   "D508@ScallopFoot": [
+    null,
+    10.9
+   ],
+   "D9@TriggerPocketSketch": [
+    12.1,
+    null
+   ],
+   "NotchBulge_R@TriggerPocketSketch": [
+    null,
+    19.9
+   ],
+   "NotchCentres_D@TriggerPocketSketch": [
+    null,
+    27.0
+   ],
+   "NotchTip_R@TriggerPocketSketch": [
+    null,
+    5.5
+   ],
+   "RearScrew_X@Sketch10": [
+    16.5,
+    17.5
+   ],
+   "RearScrew_Y@Sketch10": [
+    17.5,
+    17.85
+   ],
+   "ScallopCorner_R@TriggerPocketSketch": [
+    null,
+    1.5
+   ],
+   "ScallopFoot_R@ScallopFoot": [
+    null,
+    1.0
+   ],
+   "ScallopLine_A@TriggerPocketSketch": [
+    null,
+    121.0
+   ],
+   "ScallopTop_X@TriggerPocketSketch": [
+    null,
+    11.1
+   ]
+  },
+  "Components/TriggerLeft.SLDPRT": {
+   "D02@VarFillet1": [
+    0.0,
+    1.0
+   ],
+   "D03@VarFillet1": [
+    null,
+    0.0
+   ],
+   "D10@Sketch1": [
+    2.0,
+    null
+   ],
+   "D13@Sketch1": [
+    47.0,
+    null
+   ],
+   "D14@Sketch1": [
+    1.8,
+    null
+   ],
+   "D31@Sketch1": [
+    16.928086,
+    null
+   ],
+   "D47@Sketch1": [
+    0.195392,
+    null
+   ],
+   "D6@Sketch5": [
+    0.546974,
+    null
+   ],
+   "FrontArcLow_X@Sketch1": [
+    null,
+    1.995392
+   ],
+   "FrontArc_X@Sketch1": [
+    null,
+    24.10336
+   ],
+   "FrontArc_Y@Sketch1": [
+    null,
+    30.071914
+   ],
+   "LowerScrew_dX@Sketch5": [
+    null,
+    0.8
+   ],
+   "Tip_R@Sketch1": [
+    null,
+    2.0
+   ],
+   "Tip_X@Sketch1": [
+    null,
+    0.35
+   ],
+   "Tip_Y@Sketch1": [
+    null,
+    45.547853
+   ]
+  },
+  "Components/TriggerRight.SLDPRT": {
+   "D10@Sketch1-TriggerLeft1": [
+    2.0,
+    null
+   ],
+   "D13@Sketch1-TriggerLeft1": [
+    47.0,
+    null
+   ],
+   "D14@Sketch1-TriggerLeft1": [
+    1.8,
+    null
+   ],
+   "D31@Sketch1-TriggerLeft1": [
+    16.928086,
+    null
+   ],
+   "D47@Sketch1-TriggerLeft1": [
+    0.195392,
+    null
+   ],
+   "D6@Sketch5-TriggerLeft1": [
+    0.546974,
+    null
+   ],
+   "LowerScrew_dX@Sketch5-TriggerLeft1": [
+    null,
+    0.8
+   ],
+   "Tip_R@Sketch1-TriggerLeft1": [
+    null,
+    2.0
+   ]
+  }
+ },
+ "PX2": {
+  "errors_after_rebuild": {
+   "Preload": [],
+   "Load": [
+    {
+     "fonction": "A. Slider-1",
+     "code": 1,
+     "nom": "swFeatureErrorUnknown",
+     "avertissement": true
+    }
+   ]
+  },
+  "parts": {
+   "Preload": [
+    273,
+    231
+   ],
+   "Load": [
+    275,
+    233
+   ]
+  },
+  "saved": true,
+  "clash_mm3_changed_old_new": {
+   "Preload": {
+    "A. Riser-1/25mm Limb Preload-2 | MirrorA. Cam-3/MirrorLimbClamp-1": [
+     0.4361,
+     0.5468
+    ],
+    "A. Riser-1/25mm Limb Preload-4 | MirrorA. Cam-3/MirrorLimbClamp1-3": [
+     3.3893,
+     2.5501
+    ],
+    "A. Cam-1/LimbClamp-2 | A. Riser-1/25mm Limb Preload-3": [
+     2.7173,
+     1.9457
+    ]
+   },
+   "Load": {
+    "A. Riser-1/25mm Limb-4 | MirrorA. Cam-3/MirrorLimbClamp1-3": [
+     0.8473,
+     0.5737
+    ],
+    "A. Riser-1/25mm Limb-3 | MirrorA. Cam-3/MirrorLimbClamp-1": [
+     0.8473,
+     0.5715
+    ],
+    "A. Cam-1/LimbClamp-1 | A. Riser-1/25mm Limb-1": [
+     0.8472,
+     0.5737
+    ],
+    "A. Cam-1/LimbClamp-2 | A. Riser-1/25mm Limb-2": [
+     0.8473,
+     0.5727
+    ]
+   }
+  },
+  "new_clashes": [],
+  "note": "A. Slider-1 in Load is SolidWorks' 'needs a rebuild' mark (a warning, code 1); A. Slider itself has no error; gone in Preload after one rebuild"
+ },
+ "lever": {
+  "full_swing": "docs/cad/BOW-EDITS-CAD/swing.json",
+  "stop_bolt_under_hub_mm": {
+   "A. Slider-1/SafetyStopBolt-1 under A. Arm-1/PlateArm_ M-1": {
+    "least_mm": 0.83,
+    "most_mm": 1.59
+   },
+   "A. Slider-1/SafetyStopBolt-1 under A. Arm-1/PlateArm-1": {
+    "least_mm": 0.83,
+    "most_mm": 1.59
+   }
+  },
+  "magnets_folded_gap_mm": 2.45
+ }
+}

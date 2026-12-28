@@ -1,4 +1,4 @@
-"""DRAFT, NEVER RUN. A. Slider, after midplate_edit.py and magnet_part.py: steel strip out, block magnet in, the round 6 x 2 magnet moved under it (MAGNET-DISC).
+"""Run on a copy, then on his files, 28 December. A. Slider, after midplate_edit.py and magnet_part.py: steel strip out, block magnet in, the round 6 x 2 magnet moved under it (MAGNET-DISC).
 Uses the helpers of docs/cad/LEVER-MAGNET/asm_edit.py, which ran on his files on 28 December. On a copy of the folder first. MagnetStrip.SLDPRT goes to _archive only after PX2 opens without it."""
 exec(compile(open(REPO + "docs/cad/LEVER-MAGNET/asm_edit.py", encoding="utf-8").read(), "asm_edit.py", "exec"), globals())
 EDITS = ["Assemblies/A. Slider.SLDASM"]
