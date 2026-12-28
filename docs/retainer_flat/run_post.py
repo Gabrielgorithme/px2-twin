@@ -103,8 +103,8 @@ def one(spec):
     if len(a) > 5 and a[5]:
         for kv in a[5].split(","):
             k, v = kv.split("=")
-            if k in ("mouth", "ring", "arc", "plastic", "h"):
-                opt[k] = v == "1" if k == "plastic" else float(v)
+            if k in ("mouth", "ring", "arc", "wide", "tip", "plastic", "h"):
+                opt[k] = v == "1" if k in ("wide", "plastic") else float(v)
             else:
                 geo[k] = v == "1" if k in ("flat", "swap") else float(v)
     pins = [(geo.get("px", 7.0), geo.get("py", -5.7)), (-geo.get("px", 7.0), geo.get("py", -5.7))]
@@ -112,7 +112,7 @@ def one(spec):
     r = fe.solve(c, quiet=True, timeout_s=3600)
     row = dict(key=r.key, pins=pin_loads(r.fields(), kind, geo.get("pr", 1.5)), zones=read(r, kind, pins, geo.get("pr", 1.5)), nodes=int(r.fields()["nodes"].shape[0]), equilibrium=r.reaction_audit.get("equilibrium_ok"), warnings=r.warnings[:3])
     if opt.get("ring"):
-        row["hole"] = hole(r.fields(), pins[0], geo.get("pr", 1.5), geo.get("cham", 0.0), geo.get("pe", post.PIN_END), geo.get("swap", False), geo.get("dep", 0.0))
+        row["hole"] = hole(r.fields(), pins[0], geo.get("pr", 1.5), geo.get("cham", 0.0), geo.get("pe", post.PIN_END) - geo.get("lead", 0.0), geo.get("swap", False), geo.get("dep", 0.0))
     D = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     D[spec] = row
     OUT.write_text(json.dumps(D, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -126,7 +126,7 @@ def reread():
         if "hole" in row:
             g = dict(kv.split("=") for kv in spec.split(":")[5].split(","))
             v = {k: float(x) for k, x in g.items()}
-            row["hole"] = hole(fe.load(row["key"]).fields(), (v["px"], v["py"]), v["pr"], v["cham"], v.get("pe", post.PIN_END), v.get("swap") == 1, v["dep"])
+            row["hole"] = hole(fe.load(row["key"]).fields(), (v["px"], v["py"]), v["pr"], v["cham"], v.get("pe", post.PIN_END) - v.get("lead", 0.0), v.get("swap") == 1, v["dep"])
     OUT.write_text(json.dumps(D, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 

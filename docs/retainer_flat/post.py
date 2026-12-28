@@ -58,11 +58,11 @@ def outline(occ, z, db, rb):
     return occ.addPlaneSurface([occ.addCurveLoop(r + m + l + [arc(P["a", -1], n10, P["a", 1])])])
 
 
-def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, cham=0.0, px=7.0, py=-5.7, pr=1.5, dep=None, swap=False, slack=0.0, pe=PIN_END):
+def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, cham=0.0, px=7.0, py=-5.7, pr=1.5, dep=None, swap=False, slack=0.0, pe=PIN_END, lead=0.0):
     """db: the back's round moved this far away from the limb. cham: 45 degree break on the flange's pin holes, at the web.
     px, py, pr: the pins' places (s +-px, n py) and radius; dep: depth of the flange's holes from below (None: right through).
     slack: the post's holes this much bigger than the pins (radius), pushed up against them on the side that loads them.
-    pe: the pins' end (z). swap: the pins glued in the post and loose in the riser, to read the riser's hole in contact."""
+    pe: the pins' end (z). lead: length of the 15 degree taper on that end (0: sharp cut end); the taper itself is left out of the contact. swap: the pins glued in the post and loose in the riser, to read the riser's hole in contact."""
     occ = gmsh.model.occ
     pins_at, r_hole = [(px, py), (-px, py)], pr - TIGHT
 
@@ -96,7 +96,9 @@ def build(gmsh, kind="new", flat=True, db=0.0, rb=4.85, rf=2.6, dhole=6.0, cham=
     web = [cyl(0, 0, 0, WEB, 16)]
     web, _ = occ.cut(web, [cyl(0, 0, -1, 4, 5.0 if kind == "today" else dhole / 2)] + ([cyl(x, y, -1, 4, 1.55) for x, y in M3] if kind == "today" else []))
     if kind != "today":
-        pins = [cyl(x, y, 0, pe, pr) for x, y in pins_at]
+        pins = [cyl(x, y, 0, pe - lead, pr) for x, y in pins_at]
+        if lead:
+            pins = [occ.fuse([c], [(3, occ.addCone(x, y, pe - lead, 0, 0, lead, pr, pr - lead * math.tan(math.radians(15))))])[0][0] for c, (x, y) in zip(pins, pins_at)]
         if swap:
             hole = [cyl(x, y, -1, WEB, r_hole) for x, y in pins_at] + [(3, occ.addCone(x, y, WEB + 0.1, 0, 0, -cham - 0.1, r_hole + cham + 0.1, r_hole)) for x, y in pins_at if cham]
             occ.cut(web, hole)
@@ -127,8 +129,8 @@ def sizes(kind, h, root, mouth, pins, pr, ring=0.0, cham=0.0, pe=PIN_END, swap=F
     return out
 
 
-def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, ring=0.0, arc=False, plastic=False, peak=None, name=None, **geo):
-    """F: push of one limb (N) at s = sc; clamp: the M5's force (N, whole screw). ring: element size at the loaded hole's contact edges (arc: only the quarter towards the M5 and a bit past it, where the peak sits).
+def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, ring=0.0, arc=False, wide=False, tip=0.0, plastic=False, peak=None, name=None, **geo):
+    """F: push of one limb (N) at s = sc; clamp: the M5's force (N, whole screw). ring: element size at the loaded hole's contact edges (arc: only the quarter towards the M5 and a bit past it, where the peak sits; wide: fine balls all along the pressed side, for a loose hole; tip: element size of three balls at the pin's far end instead).
     The mesher refuses sizes under a tenth of its global size (0.3 mm here) unless a `refine` ball asks for them: `mouth` under 0.3 never took effect."""
     pr = geo.get("pr", 1.5)
     pins = [(geo.get("px", 7.0), geo.get("py", -5.7)), (-geo.get("px", 7.0), geo.get("py", -5.7))]
@@ -154,6 +156,11 @@ def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, ring=0.0, ar
     mats = [soft, AL7075] + ([] if kind == "today" else [STEEL, STEEL])
     cham, swap = geo.get("cham", 0.0), geo.get("swap", False)
     extra = {"refine": [{"at": [pins[0][0] - 0.86 * pr, pins[0][1] + (-0.5 if swap else 0.5) * pr, WEB + (-cham if swap else cham)], "r": 0.3, "h": ring}]} if ring else {}
+    if ring and wide:                       # loose hole: the contact narrows and its peak can move, so balls along the whole pressed arc (60 to 165 degrees)
+        extra["refine"] = [{"at": [pins[0][0] + pr * math.cos(math.radians(a)), pins[0][1] + pr * math.sin(math.radians(a)), WEB + cham], "r": 0.35, "h": ring} for a in range(60, 166, 15)]
+    if ring and tip:                        # where the loose hole peaks (e97c2e78): near the pin's far end on the pressed side
+        at = [(a, geo.get("pe", PIN_END) - geo.get("lead", 0.0) - 0.2) for a in (75, 90, 105)]
+        extra["refine"] = [{"at": [pins[0][0] + pr * math.cos(math.radians(a)), pins[0][1] + pr * math.sin(math.radians(a)), z], "r": 0.35, "h": tip} for a, z in at]
     return dict(name=name or f"retflat_{kind}", geometry={"py": "docs.retainer_flat.post:build", "args": {"kind": kind, **geo}, "cache_tag": "g1"}, material=mats,
-                h=3.0 * h, fields=sizes(kind, h, root, mouth, pins, pr, ring, cham, geo.get("pe", PIN_END), swap, arc), curvature=8, high_order_optimize=0, fix=fix, contacts=con, loads=loads, first_inc=0.5, converge=False, straighten_bad=True,
+                h=3.0 * h, fields=sizes(kind, h, root, mouth, pins, pr, ring, cham, geo.get("pe", PIN_END) - geo.get("lead", 0.0), swap, arc), curvature=8, high_order_optimize=0, fix=fix, contacts=con, loads=loads, first_inc=0.5, converge=False, straighten_bad=True,
                 peak_in=peak or {"box": [[-12, -12, TOP + 0.05], [12, 9, 14]]}, **extra)
