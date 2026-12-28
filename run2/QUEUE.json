@@ -4051,6 +4051,7 @@
    "needs_sw": "edit",
    "priority": 21,
    "deps": [
+    "POST-ONE-KIND",
     "POST-WAY-ROUND",
     "BOW-EDITS-CAD",
     "RETAINER-FLAT",
@@ -4059,6 +4060,7 @@
     "OTHER-EDGES-CAD"
    ],
    "dep_reason": {
+    "POST-ONE-KIND": "one or two kinds of post",
     "POST-WAY-ROUND": "final places and depths of the pin holes",
     "BOW-EDITS-CAD": "saves the same assemblies first",
     "RETAINER-FLAT": "the posts' shape and Gabriel's answer",
@@ -4094,6 +4096,29 @@
    "spec": "run2/specs/POST-WAY-ROUND.md",
    "acceptance": [
     "One solve shows the moved hole costs no strength, every wrong way to fit a post is listed and blocked or marked, and one table of final sizes is ready for the CAD."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "POST-ONE-KIND",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 26,
+   "deps": [
+    "POST-WAY-ROUND"
+   ],
+   "dep_reason": {
+    "POST-WAY-ROUND": "the sizes it may replace"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Can left and right limb posts be the same part?",
+   "spec": "run2/specs/POST-ONE-KIND.md",
+   "acceptance": [
+    "Yes or no to equal pin holes on the final shape, with numbers, and one table of sizes for the CAD."
    ],
    "est_h": 2,
    "mem_class": "medium",

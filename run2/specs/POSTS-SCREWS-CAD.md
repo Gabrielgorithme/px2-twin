@@ -41,3 +41,5 @@ Shopping list: BODY-PINS dropped the pack of 5 mm dowels, RETAINER-FLAT needs it
 
 ## Prepared, never run in SolidWorks (12-28)
 `C:/PX2work/scratch/ahead/POSTS-SCREWS-CAD/AHEAD.md`: order in nine steps, draft scripts, solids of posts and riser that agree with RETAINER-FLAT's solved shape, values to read first. Check them, don't trust them. Final hole places, depth and pin length come from `docs/handoffs/POST-WAY-ROUND.md` (looser hole at s -7.0: a wrong post stays about 4 mm up). FEWER-SCREWS' 0.6 edge breaks on the riser, if it keeps them, are not in those scripts. Bench sheet: each post must lie flat by hand, without a gap, before its M5 goes in; ream each pair of pin holes in one set-up. Not checked yet: room at rest and folded.
+
+**If `docs/handoffs/POST-ONE-KIND.md` says yes, its table replaces POST-WAY-ROUND's:** both holes equal, one kind of upper and one of lower post (Gabriel 12-28: "Does it have to not be interchangeable?").
