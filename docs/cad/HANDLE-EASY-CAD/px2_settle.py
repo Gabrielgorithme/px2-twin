@@ -2,7 +2,7 @@
 Runs on the open PX2 of state["px2_root"]; saves only with state["px2_save"]."""
 T0 = time.time()
 R = state["px2_root"]
-B = json.load(open("C:/PX2work/wt2/w1/scratch/easy_cad/px2_before_still.json"))
+B = json.load(open("C:/PX2work/wt2/w3/scratch/easy_cad/px2_before_still.json"))
 d = next(x for x in docs() if x.GetPathName().lower() == (R + r"\Assemblies\PX2.SLDASM").lower())
 activate(d)
 MU = cast(swApp.GetMathUtility(), "IMathUtility")

@@ -1,0 +1,85 @@
+{
+ "label": "simulated, geometry (saved parts)",
+ "down, body's underside": {
+  "area_mm2": 695.73,
+  "x": [
+   12.24,
+   65.11
+  ],
+  "slope_deg": 0.0,
+  "z_at_ends": [
+   -23.0,
+   -23.0
+  ]
+ },
+ "down, stop flat of the left half": {
+  "area_mm2": 75.15,
+  "x": [
+   42.44,
+   73.04
+  ],
+  "slope_deg": -0.0162,
+  "z_at_ends": [
+   -22.9749,
+   -22.9836
+  ]
+ },
+ "down, stop flat of the right half": {
+  "area_mm2": 75.27,
+  "x": [
+   42.44,
+   73.04
+  ],
+  "slope_deg": -0.0162,
+  "z_at_ends": [
+   -22.9749,
+   -22.9836
+  ]
+ },
+ "pins_x_z": {
+  "A": [
+   94.158,
+   -33.488
+  ],
+  "B": [
+   77.756,
+   -35.69
+  ],
+  "A0": [
+   83.551,
+   -16.297
+  ],
+  "B0": [
+   95.56,
+   -8.5
+  ],
+  "Af": [
+   86.569,
+   -36.27
+  ],
+  "Bf": [
+   102.64,
+   -40.22
+  ]
+ },
+ "down, half stands in the body, mm at x": {
+  "42.4": 0.0251,
+  "65.1": 0.0187
+ },
+ "down, turned_out_deg": 0.049,
+ "down, handle_moves_at_pin_A_B_and_120_mm_below": [
+  0.0118,
+  0.0143,
+  0.1149
+ ],
+ "down, half_against_long_link_deg": 0.0239,
+ "folded, short link to bow piece": {
+  "least_gap_mm": 0.0025,
+  "at_bow_piece_x_y_z": [
+   11.0,
+   0.31,
+   -24.05
+  ],
+  "area_within_0.03_mm_share": 0.0248
+ }
+}

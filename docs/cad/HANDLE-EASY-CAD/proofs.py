@@ -1,7 +1,7 @@
 """HANDLE-EASY-CAD: the proofs of the saved parts -> proofs.json. Reads his files, tries on copies, saves nothing.
 state["proof_parts"]: names; state["proof_do"]: any of "sketch", "mill", "edit", "patch"."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-EASY-CAD/lib.py", encoding="utf8").read())
-OUT = r"C:/PX2work/wt2/w1/docs/cad/HANDLE-EASY-CAD/proofs.json"
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-EASY-CAD/lib.py", encoding="utf8").read())
+OUT = r"C:/PX2work/wt2/w3/docs/cad/HANDLE-EASY-CAD/proofs.json"
 res = json.load(open(OUT, encoding="utf8")) if os.path.exists(OUT) else {}
 WANT = {"HandleKey": {"Tip_R@Sketch_Wedge": 1.1, "Foot_R@Fillet_BarFeet": 1.1, "Groove_W@Sketch_Groove": 8.5, "Slot_R@Sketch_CrankSlot": 2.15},
         "HandleBowPiece": {"Pin_D@Sketch_Pins": 8.12, "EarA_R@Sketch_Ears": 7.1, "EarB_R@Sketch_Ears": 7.7},

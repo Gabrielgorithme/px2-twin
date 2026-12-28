@@ -1,5 +1,5 @@
 """The hinge pins (long ones 30 long with a pull-out thread, notches 3.1), the lever's neck round, and the two stock screws the new links need (new files, never over an old one)."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-EASY-CAD/lib.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-EASY-CAD/lib.py").read())
 do = state.get("small_do", ("pin", "lever", "screws"))
 if "pin" in do:
     d = begin("HandlePinLong")

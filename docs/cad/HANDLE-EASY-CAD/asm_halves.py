@@ -1,5 +1,5 @@
 """A. Handles after the grip halves and woods: mates whose face is new (clamp screw heads, rear spring), then asm_key.py with the first slot's new end wall."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-EASY-CAD/asm_lib.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-EASY-CAD/asm_lib.py").read())
 assert all(x.GetPathName().lower().startswith(ROOT.lower()) for x in docs()), [x.GetPathName() for x in docs() if not x.GetPathName().lower().startswith(ROOT.lower())]
 U_, W_ = (.99452, 0, .10453), (-.10453, 0, .99452)
 SCREW = {1: "M5x20 LowHead-1", 2: "M5x20 LowHead-2", 3: "M5x20 LowHead-3"}
@@ -13,7 +13,7 @@ with quiet():
     mate("SpringRear_Wall", DI, (N["spR"], "z"), pl("woodM", (26.67, 0, -6.07), W_), 2.7, "Wall_L", lim=5)
     print(log, wrong(d))
 state["key_gap"] = 1.4
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-EASY-CAD/asm_key.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-EASY-CAD/asm_key.py").read())
 if state.get("easy_asm_save"):
     assert not wrong(d)
     print(save_verified(d))

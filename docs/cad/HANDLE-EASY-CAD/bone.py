@@ -1,6 +1,6 @@
 """HANDLE-EASY-CAD: HandleBoneRight / HandleBoneLeft (CHANGES.md 1). The existing tree stays; what changes a lot (side plates' room, its opening, slot edges, hollows' round, head seats) is taken out and drawn again, the rest gets its new value where it is drawn.
 state["bone_side"]: -1 right, 1 left. state["stop_r"]: round on the stop face's outer edge. state["bone_save"]: save at the end."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-EASY-CAD/lib.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-EASY-CAD/lib.py").read())
 SD = state.get("bone_side", -1)
 OUT_ = "+y" if SD > 0 else "-y"
 NAME = "HandleBoneLeft" if SD > 0 else "HandleBoneRight"

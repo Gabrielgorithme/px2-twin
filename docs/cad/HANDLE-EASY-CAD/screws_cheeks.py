@@ -1,5 +1,5 @@
 """HANDLE-EASY-CAD: three new bought set screws (new files, made from M3x3 SetScrew) and the two walnut cheeks' sizes (CHANGES.md 2)."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-EASY-CAD/lib.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-EASY-CAD/lib.py").read())
 SRC = FAST + r"\M3\M3x3 SetScrew.SLDPRT"
 NEW = [("M2.5", 2.5, 3, .65), ("M2.5", 2.5, 4, .65), ("M3", 3, 4, .75)]
 with quiet():

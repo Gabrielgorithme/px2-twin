@@ -1,5 +1,5 @@
 """HandleKey, a fresh tree in the same file: HANDLE-EASY-MILL's key (easy.py KEY) with the crank slot 0.4 longer (HANDLE-MILL-PLAN, reserve.eye). Part origin = pin B, x = the way the key slides, y = 0 the bow's mid-plane, z square to the slide."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-EASY-CAD/lib.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-EASY-CAD/lib.py").read())
 d = begin("HandleKey")
 SIDE, CROSS = plane_facing(d, "y"), plane_facing(d, "x")
 H = 4.05

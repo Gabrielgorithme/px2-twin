@@ -1,5 +1,5 @@
 """A. Handles: the key's travel (gap to the first slot's end wall in both locks: 1.4 with the final halves, wall at u 7.8; state["key_gap"] = 0.5 with the old ones, wall at 8.7) and its crank, the equation, then Down, Folded, half-way: errors, what moves."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-EASY-CAD/asm_lib.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-EASY-CAD/asm_lib.py").read())
 GAP = state.get("key_gap", 1.4)
 WALL = (-28.45, 0, -11.39) if GAP < 1 else (-28.97, 0, -15.01)
 U_ = (.99452, 0, .10453)
@@ -41,6 +41,6 @@ with quiet():
         fold(a)
         print(a, "angle", round(ang(), 3), "gap", round(d.Parameter("Key_Gap@Key_Travel").SystemValue * 1e3, 3), wrong(d))
     print("back", moved(d, ref)[0], wrong(d))
-    P = json.load(open("C:/PX2work/wt2/w1/scratch/easy_cad/places_r1_before.json"))
+    P = json.load(open("C:/PX2work/wt2/w3/scratch/easy_cad/places_r1_before.json"))
     now = places(d)
     print("others moved from before", {k: 1 for k, v in P.items() if k in now and max(abs(a - b) for a, b in zip(v, now[k])) > 1e-6 and not k.startswith(("Handle", "M5x20 L", "M3x3 S", "6x20", "4x16", "M4x6 F"))}, "gone", sorted(set(P) - set(now)), "new", sorted(set(now) - set(P)))

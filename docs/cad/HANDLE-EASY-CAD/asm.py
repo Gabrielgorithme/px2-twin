@@ -1,5 +1,5 @@
 """A. Handles: the redrawn parts taken over. Mates that lost their faces are made again on the new ones, the set screws and the M6 change to the new lengths, key gap back to 0.5. state["asm_do"]: steps; nothing is saved here (asm_check.py does)."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-EASY-CAD/asm_lib.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-EASY-CAD/asm_lib.py").read())
 MU = cast(swApp.GetMathUtility(), "IMathUtility")
 BA0, BB0 = (19.59, 0, -18.14), (33.70, 0, -15.71)
 rad = math.radians
@@ -103,4 +103,4 @@ with quiet():
 state["easy_hn"] = {k: v for k, v in N.items()}
 print("%.0f s" % (time.time() - T0), "errors", wrong(d))
 print("moved from before", {k: round(v, 3) for k, v in moved(d, P0)[0].items()})
-json.dump(state["easy_hn"], open("C:/PX2work/wt2/w1/scratch/easy_cad/hn.json", "w"))
+json.dump(state["easy_hn"], open("C:/PX2work/wt2/w3/scratch/easy_cad/hn.json", "w"))

@@ -2,7 +2,7 @@
 Runs after px2_settle.py on the open PX2."""
 T0 = time.time()
 F = state["px2_root"] + r"\Assemblies\PX2.SLDASM"
-B = json.load(open("C:/PX2work/wt2/w1/scratch/easy_cad/px2_before_still.json"))
+B = json.load(open("C:/PX2work/wt2/w3/scratch/easy_cad/px2_before_still.json"))
 own = re.compile(r"A\. Handles-1/(Handle(Bone|Wood|Link|Pin|Key|Lever|Spring|Spacer|BowPiece)|M5x20 L|M3x3 S|6x20|4x16|M4x6 F)")
 
 

@@ -1,6 +1,6 @@
 """HANDLE-EASY-CAD: the bow body (CHANGES.md 5), each size corrected where it is drawn. HandleStock is the blank of the other three: open first, so they look at this folder's one.
 state["body_do"]: ("middle", "sides") by default."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-EASY-CAD/lib.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-EASY-CAD/lib.py").read())
 DO = state.get("body_do", ("middle", "sides"))
 
 

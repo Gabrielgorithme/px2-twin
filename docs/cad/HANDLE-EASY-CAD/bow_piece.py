@@ -1,6 +1,6 @@
 """HandleBowPiece, a fresh tree in the same file: HANDLE-EASY-MILL's piece (easy.py BOW). x = 0 is the face on the bow, 23.227 degrees off upright as his bow body's rear face, x grows to the rear; z = 0 the row of the three M6, z up along the face; y = 0 the bow's mid-plane.
 The two pin places are the solved ones seen from the real face (the old tree had them seen from a face at 23.00)."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-EASY-CAD/lib.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-EASY-CAD/lib.py").read())
 d = begin("HandleBowPiece")
 SIDE, FACE = plane_facing(d, "y"), plane_facing(d, "x")
 Ax, Az, Bx, Bz = 19.59, -18.14, 33.70, -15.71

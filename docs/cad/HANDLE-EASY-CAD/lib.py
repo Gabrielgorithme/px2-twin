@@ -2,7 +2,7 @@
 state["easy_root"]: the CAD folder to work in (a copy by default; his own for the replay). Files are saved only by save()."""
 ROOT = state.get("easy_root") or r"C:\PX2work\sw_jobs\HANDLE-EASY-CAD\r1"
 PARTS, ASMS, FAST = ROOT + r"\Components", ROOT + r"\Assemblies", ROOT + r"\Fasteners"
-STEP = r"C:/PX2work/wt2/w1/scratch/easy_cad"
+STEP = r"C:/PX2work/wt2/w3/scratch/easy_cad"
 T0 = time.time()
 
 

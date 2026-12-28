@@ -1,6 +1,6 @@
 """HandleLinkLong and HandleLinkShort: root round of the notches and the set-screw holes (HANDLE-MILL-PLAN, CHANGES.md 6), the deep holes opened outside the lock screw so that a common hand tap gets to the bore (link_open.py). The old holes and their sketches go, the new ones take their place.
 state["links_do"]: which ones."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-EASY-CAD/lib.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-EASY-CAD/lib.py").read())
 
 
 def hole(name, cut, c, a, drill, steps, end):

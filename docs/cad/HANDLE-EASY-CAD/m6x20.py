@@ -1,5 +1,5 @@
 """Fasteners/M6/M6x20.SLDPRT: the length the new bow piece was designed with (plate 10 + 10 in the body's 13 deep hole; HANDLE-MILL-REST change 2). A copy of M6x16, one size changed."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-EASY-CAD/lib.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-EASY-CAD/lib.py").read())
 SRC, NEW = FAST + r"\M6\M6x16.SLDPRT", FAST + r"\M6\M6x20.SLDPRT"
 with quiet():
     if not os.path.exists(NEW):

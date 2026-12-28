@@ -1,5 +1,5 @@
 """HANDLE-EASY-CAD: the woods of the grip (CHANGES.md 2). state["woods_do"]: ("middle", "right", "left") by default; state["bone_save"]: save each."""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-EASY-CAD/lib.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-EASY-CAD/lib.py").read())
 
 
 def size(n, v, deg=False):

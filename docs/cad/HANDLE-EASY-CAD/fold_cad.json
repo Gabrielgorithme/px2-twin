@@ -2,16 +2,16 @@
  "label": "simulated, exact meshes of the saved parts",
  "swapped": {
   "bone left": {
-   "volume_cad": 33825.7,
+   "volume_cad": 33834.3,
    "volume_planned": 33836.4,
-   "cad_outside_planned": 13.23,
-   "planned_outside_cad": 23.87
+   "cad_outside_planned": 14.23,
+   "planned_outside_cad": 16.31
   },
   "bone right": {
-   "volume_cad": 40596.7,
+   "volume_cad": 40605.2,
    "volume_planned": 40592.1,
-   "cad_outside_planned": 28.56,
-   "planned_outside_cad": 23.98
+   "cad_outside_planned": 29.56,
+   "planned_outside_cad": 16.42
   },
   "key": {
    "volume_cad": 3057.5,
@@ -188,8 +188,8 @@
    ],
    "lever / bone left": [
     0.2,
-    0,
-    0
+    0.975,
+    4.1
    ],
    "key / core": [
     0.217,

@@ -1,5 +1,5 @@
 """Saved parts -> STEP in scratch, for compare.py (working files, not an export for machining). Runs inside SolidWorks, in a call of its own. state["step_parts"] = [(file name without ending, configuration or "")]"""
-exec(open(r"C:/PX2work/wt2/w1/docs/cad/HANDLE-EASY-CAD/lib.py").read())
+exec(open(r"C:/PX2work/wt2/w3/docs/cad/HANDLE-EASY-CAD/lib.py").read())
 os.makedirs(STEP, exist_ok=True)
 for n, c in state["step_parts"]:
     d = begin(n)
