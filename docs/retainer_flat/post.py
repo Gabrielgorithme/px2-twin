@@ -138,10 +138,10 @@ def sizes(kind, h, root, mouth, pins, pr, ring=0.0, cham=0.0, pe=PIN_END, swap=F
     return out
 
 
-def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, ring=0.0, arc=False, wide=False, tip=0.0, spots=0.0, few=False, floor=0.0, plastic=False, peak=None, name=None, **geo):
+def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, ring=0.0, arc=False, wide=False, tip=0.0, spots=0.0, few=False, floor=0.0, span=30, plastic=False, peak=None, name=None, **geo):
     """F: push of one limb (N) at s = sc; clamp: the M5's force (N, whole screw). ring: element size at the loaded hole's contact edges (arc: only the quarter towards the M5 and a bit past it, where the peak sits; wide: fine balls all along the pressed side, for a loose hole; tip: element size of three balls at the pin's far end instead;
     spots: element size of balls at every place where the loose holes peak, mouth and far end; few: only the governing ones, 0 degrees at the mouth and the far end;
-    floor: element size of balls along the rounded floor corner on the pressed side, 60 to 120 degrees; the far end needs none of its own then).
+    floor: element size of balls along the rounded floor corner on the pressed side, 90 degrees +- span; the far end needs none of its own then).
     The mesher refuses sizes under a tenth of its global size (0.3 mm here) unless a `refine` ball asks for them: `mouth` under 0.3 never took effect."""
     pr = geo.get("pr", 1.5)
     grip = geo.get("pe", PIN_END) - geo.get("lead", 0.0) - geo.get("brk", 0.0)     # where the pin's straight side ends
@@ -179,7 +179,7 @@ def case(kind, F, sc, clamp, h=1.0, root=0.6, m3=2000.0, mouth=0.0, ring=0.0, ar
                            for a, z in ((0, WEB + cham), (150, WEB + cham), (180, WEB + cham), (82, far), (98, far)) if (not few or a < 120) and not (floor and z == far)]
     if floor:
         a0, rs, m = geo["fr"] * (1 - math.sqrt(0.5)), pr - TIGHT + geo.get("slack", 0.0), extra.setdefault("refine", [])
-        m += [{"at": [pins[0][0] + (rs - a0) * math.cos(math.radians(a)), pins[0][1] - geo.get("slack", 0.0) + (rs - a0) * math.sin(math.radians(a)), WEB + geo["dep"] - a0], "r": 0.25, "h": floor} for a in range(60, 121, 12)]
+        m += [{"at": [pins[0][0] + (rs - a0) * math.cos(math.radians(a)), pins[0][1] - geo.get("slack", 0.0) + (rs - a0) * math.sin(math.radians(a)), WEB + geo["dep"] - a0], "r": 0.25, "h": floor} for a in range(90 - int(span), 91 + int(span), 12 if span >= 12 else 6)]
     return dict(name=name or f"retflat_{kind}", geometry={"py": "docs.retainer_flat.post:build", "args": {"kind": kind, **geo}, "cache_tag": "g1"}, material=mats,
                 h=3.0 * h, fields=sizes(kind, h, root, mouth, pins, pr, ring, cham, grip, swap, arc), curvature=8, high_order_optimize=0, fix=fix, contacts=con, loads=loads, first_inc=0.5, converge=False, straighten_bad=True,
                 peak_in=peak or {"box": [[-12, -12, TOP + 0.05], [12, 9, 14]]}, **extra)

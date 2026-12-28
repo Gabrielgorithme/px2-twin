@@ -107,7 +107,7 @@ def one(spec, where="winder"):
     if len(a) > 5 and a[5]:
         for kv in a[5].split(","):
             k, v = kv.split("=")
-            if k in ("mouth", "ring", "arc", "wide", "tip", "spots", "few", "floor", "plastic", "h"):
+            if k in ("mouth", "ring", "arc", "wide", "tip", "spots", "few", "floor", "span", "plastic", "h"):
                 opt[k] = v == "1" if k in ("wide", "few", "plastic") else float(v)
             else:
                 geo[k] = v == "1" if k in ("flat", "swap") else float(v)
