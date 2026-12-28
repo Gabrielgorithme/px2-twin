@@ -4,7 +4,7 @@
     python -m docs.string_front.study shots | draws | inputs [workers]
 
 shots   154, 190, 250, 400 gr and 186 to 194 gr, today's limb clamp (old) and LIMBCLAMP-ONE's (new), contact on, 80 ms.
-draws   190 gr, 24 sets of inputs over STRING-SWING's ranges and the shot's cord stiffness, new clamp: the later swings are chaotic, one run is chance.
+draws   190 gr, 18 sets of inputs over STRING-SWING's ranges and the shot's cord stiffness, the two clamps by turns: the later swings are chaotic, one run is chance.
 inputs  one input at a time.
 Model: docs/dryfire/swing/model.py (his string free to climb) with the bolt; tip weights as docs/limbclamp_one/shot.py. The guide and the plates are cut from the CAD export
 of 12-27 (R20 at the slope's foot), read from data/meshes, or from scratch/px2_2026-12-27.glb while that set is not on main.
@@ -35,13 +35,13 @@ T_MS = 80.0
 SPAN = W.SPAN | dict(ea=(159e3, 270e3))  # the shot's cord: BOLT-GUIDE-REAL's range about 222.5 kN
 
 
-def draws(n: int = 24) -> dict:
+def draws(n: int = 18) -> dict:
     rng = np.random.default_rng(1228)
     u = {k: (rng.permutation(n) + rng.random(n)) / n for k in SPAN}
     out = {}
     for i in range(n):
         kw = {k: float(a * (b / a) ** u[k][i] if k in W.LOG else a + (b - a) * u[k][i]) for k, (a, b) in SPAN.items()}
-        out[f"draw {i:02d}, 190 gr new"] = SHOT | W.WIDE | kw | dict(bolt_kg=190 * G)
+        out[f"draw {i:02d}, 190 gr {('old', 'new')[i % 2]}"] = SHOT | W.WIDE | kw | dict(bolt_kg=190 * G)
     return out
 
 
@@ -50,7 +50,7 @@ GROUPS = {
     "shots": {f"{g} gr {t}": SHOT | dict(bolt_kg=g * G) for g in (154, 190, 250, 400, 186, 188, 192, 194) for t in ("old", "new")},
     "draws": draws(),
     "inputs": {f"190 gr, {n} new": SHOT | dict(bolt_kg=190 * G) | k for n, k in {
-        "no contact": W.OFF, "wall 1e5": dict(k_wall=1e5), "wall 1e7": dict(k_wall=1e7), "half step": dict(dt=0.025e-6), "string at the CAD sketch's height": dict(z_nut=25.389e-3, z_cam=25.389e-3)}.items()},
+        "no contact": W.OFF, "wall 1e5": dict(k_wall=1e5), "wall 1e7": dict(k_wall=1e7), "string at the CAD sketch's height": dict(z_nut=25.389e-3, z_cam=25.389e-3)}.items()},
 }
 
 
