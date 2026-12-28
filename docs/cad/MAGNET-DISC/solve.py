@@ -45,16 +45,19 @@ def top(X, v, m):
     return [round(float(v[j]), 2), X[j].round(2).tolist()]
 
 
-def main():
+def main(only=("landing", "body", "dry")):
+    """``only``: some of the three, so that their solves wait in the queue side by side; the last run takes all from the cache and writes the file"""
     import landing as L
     import solid as B
     out = dict(label="simulated", pocket=D.POCKET, landing={}, body={}, dry={})
 
     def keep():
+        if len(only) < 3:
+            return
         (HERE / "fe.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     touch = lambda X: (np.abs(X[:, 2]) < 0.02) & (X[:, 0] > -7.75) & (X[:, 0] < -6.25)  # noqa: E731  the load's own patch
     was = json.loads((HERE.parent / "LEVER-MAGNET/landing.json").read_text())["runs"]
-    for k in (1.0, 0.65):
+    for k in (1.0, 0.65) if "landing" in only else ():
         for load in ("rear", "front"):
             c = L.case(False, k, load)
             c.update(name=f"mdb_{load}_{k:g}".replace(".", "p"), geometry={"py": "block_shape:plate", "args": {"kind": "block"}, "cache_tag": TAG}, fields=c["fields"] + [FINE.format(a=0.13 * k)])
@@ -69,7 +72,7 @@ def main():
             keep()
             print(load, k, out["landing"][f"{load}, mesh {k:g}"], flush=True)
     now = json.loads((REPO / "docs/fe/lever_land/solid.json").read_text())
-    for k in (1.0, 0.7):
+    for k in (1.0, 0.7) if "body" in only else ():
         c = B.case(k)
         c.update(name=f"mdb_body_{k:g}".replace(".", "p"), geometry={"py": "solve:body", "args": c["geometry"]["args"], "cache_tag": TAG}, fields=c["fields"] + [FINE.format(a=0.2 * k)])
         r = fe.solve(c, quiet=True, timeout_s=5400)
@@ -84,7 +87,7 @@ def main():
         keep()
         print(k, out["body"][f"mesh {k:g}"], flush=True)
     from docs.dryfire.mid_web import web as W
-    for n, key in (("front", "f26964e6a639ccca"), ("middle", "bda6af5f20d75787")):
+    for n, key in (("front", "f26964e6a639ccca"), ("middle", "bda6af5f20d75787")) if "dry" in only else ():
         c = dict(W.cases("new", 1.0)[n])
         c.update(name=f"mdb_dry_{n}", geometry={"py": "block_shape:plate", "args": {"kind": "block", "patches": []}, "cache_tag": TAG}, fields=c["fields"] + [FINE.format(a=0.2)])
         r = fe.solve(c, quiet=True, timeout_s=5400)
@@ -98,4 +101,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(tuple(sys.argv[1:]) or ("landing", "body", "dry"))

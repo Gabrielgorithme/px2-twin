@@ -3,638 +3,591 @@
  "mesh": "px2_2026-12-27",
  "poses": 507,
  "lever_stop": {
-  "magnet to magnet, folded": 2.94,
-  "magnet to magnet, at the stop": 1.2,
-  "magnet to magnet, at the stop, every error": 0.84,
-  "bar's own metal to the disc, at the stop": 0.99,
-  "bar's own metal to the disc, at the stop, every error": 0.78
+  "magnet to magnet, folded": 2.34,
+  "magnet to magnet, at the stop": 0.6,
+  "magnet to magnet, at the stop, every error": 0.2,
+  "bar's own metal to the disc, at the stop": 0.41,
+  "bar's own metal to the disc, at the stop, every error": 0.16,
+  "if the glue ever let go and the disc sat on the bar's magnet: its top to the block, at the stop": 0.6
  },
- "errors": "magnets: bar's magnet 0.1 thick, glue 0.05 under it, pocket 0.05 low, bar 0.05 high in its screw holes, plates and lever squashed 0.11 at the kick (LEVER-MAGNET); the disc lies on its lower wall, so its own thickness doesn't count",
+ "errors": "0.40 and 0.25 as LEVER-MAGNET: both discs 0.1 thick, glue 0.05 under each, pocket 0.05 low, bar 0.05 high; for the bar's metal only the upper disc's share counts. Squash at the kick, 0.05 to 0.11 (its reduced model), comes off these as it did off today's",
  "within_15_mm": [
   {
    "part": "MirrorSliderBody_MidPlateV2#1",
    "moves_with": "static",
    "nominal": 0.0,
-   "nominal_to": "disc",
+   "nominal_to": "block",
    "where": {
     "rear_pin_x": null,
     "at": [
-     -13.29,
+     -12.08,
      -3.5,
-     1.18
+     2.53
     ]
    },
    "every_error": 0.0,
-   "every_error_to": "disc"
+   "every_error_to": "block"
   },
   {
    "part": "SliderBody_MidPlateV2#1",
    "moves_with": "static",
    "nominal": 0.0,
-   "nominal_to": "disc",
+   "nominal_to": "block",
    "where": {
     "rear_pin_x": null,
     "at": [
-     -13.29,
+     -12.08,
      3.5,
-     1.18
+     2.53
     ]
    },
    "every_error": 0.0,
-   "every_error_to": "disc"
+   "every_error_to": "block"
   },
   {
    "part": "Mirror2x1 Oblong Slider Trimmed#1",
    "moves_with": "closer",
-   "nominal": 0.52,
-   "nominal_to": "rider",
+   "nominal": 1.52,
+   "nominal_to": "block",
    "where": {
     "rear_pin_x": -19.2,
     "at": [
-     -7.72,
-     -2.5,
-     5.47
+     -8.42,
+     -3.5,
+     5.76
     ]
    },
-   "every_error": 0.11,
-   "every_error_to": "rider"
+   "every_error": 1.22,
+   "every_error_to": "block"
   },
   {
    "part": "2x1 Oblong Slider Trimmed#1",
    "moves_with": "closer",
-   "nominal": 0.52,
-   "nominal_to": "rider",
+   "nominal": 1.52,
+   "nominal_to": "block",
    "where": {
     "rear_pin_x": -19.2,
     "at": [
-     -7.72,
+     -8.42,
      2.5,
-     5.47
+     5.76
     ]
    },
-   "every_error": 0.11,
-   "every_error_to": "rider"
+   "every_error": 1.22,
+   "every_error_to": "block"
   },
   {
-   "part": "PlateMidarmV2_M#1",
-   "moves_with": "midarm",
-   "nominal": 0.63,
+   "part": "4.3x0 Oblong Slider#2",
+   "moves_with": "rear",
+   "nominal": 1.8,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -13.83,
+     -4.81,
+     4.92
+    ]
+   },
+   "every_error": 1.51,
+   "every_error_to": "block"
+  },
+  {
+   "part": "4.3x0 Oblong Slider#1",
+   "moves_with": "rear",
+   "nominal": 1.8,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -13.83,
+     3.2,
+     4.92
+    ]
+   },
+   "every_error": 1.51,
+   "every_error_to": "block"
+  },
+  {
+   "part": "ArmSpacer#1",
+   "moves_with": "lever",
+   "nominal": 2.14,
    "nominal_to": "disc",
    "where": {
     "rear_pin_x": -19.2,
     "at": [
-     -15.27,
-     -0.16,
-     3.34
+     -13.06,
+     -0.14,
+     -1.74
     ]
    },
-   "every_error": 0.23,
+   "every_error": 2.04,
+   "every_error_to": "disc"
+  },
+  {
+   "part": "PlateMidarmV2_M#1",
+   "moves_with": "midarm",
+   "nominal": 2.33,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -15.07,
+     -0.16,
+     3.64
+    ]
+   },
+   "every_error": 1.71,
    "every_error_to": "disc"
   },
   {
    "part": "PlateMidarmV2#1",
    "moves_with": "midarm",
-   "nominal": 0.63,
+   "nominal": 2.33,
    "nominal_to": "disc",
    "where": {
     "rear_pin_x": -19.2,
     "at": [
-     -15.27,
+     -15.07,
      0.16,
-     3.34
+     3.64
     ]
    },
-   "every_error": 0.23,
+   "every_error": 1.71,
    "every_error_to": "disc"
-  },
-  {
-   "part": "4.3x0 Oblong Slider#2",
-   "moves_with": "rear",
-   "nominal": 1.13,
-   "nominal_to": "disc",
-   "where": {
-    "rear_pin_x": -19.2,
-    "at": [
-     -14.66,
-     -3.2,
-     3.72
-    ]
-   },
-   "every_error": 0.73,
-   "every_error_to": "disc"
-  },
-  {
-   "part": "4.3x0 Oblong Slider#1",
-   "moves_with": "rear",
-   "nominal": 1.13,
-   "nominal_to": "disc",
-   "where": {
-    "rear_pin_x": -19.2,
-    "at": [
-     -14.66,
-     3.2,
-     3.72
-    ]
-   },
-   "every_error": 0.73,
-   "every_error_to": "disc"
-  },
-  {
-   "part": "3x7.5 Dowel#2",
-   "moves_with": "carriage",
-   "nominal": 1.52,
-   "nominal_to": "rider",
-   "where": {
-    "rear_pin_x": -19.2,
-    "at": [
-     -7.29,
-     -2.5,
-     6.44
-    ]
-   },
-   "every_error": 1.15,
-   "every_error_to": "rider"
-  },
-  {
-   "part": "3x7.5 Dowel#1",
-   "moves_with": "carriage",
-   "nominal": 1.52,
-   "nominal_to": "rider",
-   "where": {
-    "rear_pin_x": -19.2,
-    "at": [
-     -7.51,
-     2.5,
-     6.48
-    ]
-   },
-   "every_error": 1.15,
-   "every_error_to": "rider"
   },
   {
    "part": "IgliCoating#2",
    "moves_with": "static",
    "nominal": 2.5,
-   "nominal_to": "disc",
+   "nominal_to": "block",
    "where": {
     "rear_pin_x": null,
     "at": [
-     -9.74,
+     -12.09,
      -7.5,
-     1.56
+     2.45
     ]
    },
-   "every_error": 2.15,
-   "every_error_to": "disc"
+   "every_error": 2.25,
+   "every_error_to": "block"
+  },
+  {
+   "part": "3x7.5 Dowel#1",
+   "moves_with": "carriage",
+   "nominal": 2.55,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -7.84,
+     2.5,
+     6.62
+    ]
+   },
+   "every_error": 2.25,
+   "every_error_to": "block"
+  },
+  {
+   "part": "3x7.5 Dowel#2",
+   "moves_with": "carriage",
+   "nominal": 2.56,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -19.2,
+    "at": [
+     -7.91,
+     -3.67,
+     6.67
+    ]
+   },
+   "every_error": 2.26,
+   "every_error_to": "block"
   },
   {
    "part": "PlateArm_ M#1",
    "moves_with": "lever",
-   "nominal": 2.74,
+   "nominal": 2.62,
    "nominal_to": "disc",
    "where": {
     "rear_pin_x": -19.2,
     "at": [
-     -11.94,
+     -10.15,
      -4.5,
      -1.74
     ]
    },
-   "every_error": 2.74,
-   "every_error_to": "disc"
-  },
-  {
-   "part": "ArmSpacer#1",
-   "moves_with": "lever",
-   "nominal": 2.74,
-   "nominal_to": "disc",
-   "where": {
-    "rear_pin_x": -19.2,
-    "at": [
-     -14.63,
-     0.0,
-     -1.74
-    ]
-   },
-   "every_error": 2.74,
+   "every_error": 2.25,
    "every_error_to": "disc"
   },
   {
    "part": "PlateArm#1",
    "moves_with": "lever",
-   "nominal": 2.74,
+   "nominal": 2.62,
    "nominal_to": "disc",
    "where": {
     "rear_pin_x": -19.2,
     "at": [
-     -11.94,
+     -10.15,
      4.5,
      -1.74
     ]
    },
-   "every_error": 2.74,
-   "every_error_to": "disc"
-  },
-  {
-   "part": "5x33 Dowel#1",
-   "moves_with": "carriage",
-   "nominal": 2.87,
-   "nominal_to": "disc",
-   "where": {
-    "rear_pin_x": -19.2,
-    "at": [
-     -17.14,
-     0.06,
-     4.56
-    ]
-   },
-   "every_error": 2.46,
+   "every_error": 2.25,
    "every_error_to": "disc"
   },
   {
    "part": "PlateSliderV3_M#1",
    "moves_with": "carriage",
-   "nominal": 3.24,
-   "nominal_to": "disc",
+   "nominal": 3.1,
+   "nominal_to": "block",
    "where": {
-    "rear_pin_x": -19.2,
+    "rear_pin_x": -19.7,
     "at": [
-     -10.13,
+     -12.07,
      -8.1,
-     3.9
+     4.37
     ]
    },
    "every_error": 2.85,
-   "every_error_to": "disc"
+   "every_error_to": "block"
   },
   {
    "part": "PlateSliderV3#1",
    "moves_with": "carriage",
-   "nominal": 3.24,
+   "nominal": 3.1,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -19.7,
+    "at": [
+     -12.07,
+     8.1,
+     4.37
+    ]
+   },
+   "every_error": 2.85,
+   "every_error_to": "block"
+  },
+  {
+   "part": "5x33 Dowel#1",
+   "moves_with": "carriage",
+   "nominal": 4.57,
    "nominal_to": "disc",
    "where": {
     "rear_pin_x": -19.2,
     "at": [
-     -10.13,
-     8.1,
-     3.9
+     -17.02,
+     -0.07,
+     4.75
     ]
    },
-   "every_error": 2.85,
-   "every_error_to": "disc"
-  },
-  {
-   "part": "2x1 Oblong Slider#2",
-   "moves_with": "front",
-   "nominal": 4.05,
-   "nominal_to": "disc",
-   "where": {
-    "rear_pin_x": -21.7,
-    "at": [
-     -1.21,
-     -2.5,
-     4.15
-    ]
-   },
-   "every_error": 3.66,
-   "every_error_to": "disc"
-  },
-  {
-   "part": "2x1 Oblong Slider#1",
-   "moves_with": "front",
-   "nominal": 4.05,
-   "nominal_to": "disc",
-   "where": {
-    "rear_pin_x": -21.7,
-    "at": [
-     -1.21,
-     2.5,
-     4.15
-    ]
-   },
-   "every_error": 3.66,
-   "every_error_to": "disc"
-  },
-  {
-   "part": "3x33 Dowel#1",
-   "moves_with": "carriage",
-   "nominal": 4.61,
-   "nominal_to": "disc",
-   "where": {
-    "rear_pin_x": -21.6,
-    "at": [
-     -0.3,
-     0.06,
-     4.26
-    ]
-   },
-   "every_error": 4.22,
+   "every_error": 3.94,
    "every_error_to": "disc"
   },
   {
    "part": "IgliCoating#1",
    "moves_with": "static",
    "nominal": 5.0,
-   "nominal_to": "disc",
+   "nominal_to": "block",
    "where": {
     "rear_pin_x": null,
     "at": [
-     -9.74,
+     -12.09,
      10.0,
-     1.56
+     2.45
     ]
    },
-   "every_error": 4.65,
-   "every_error_to": "disc"
+   "every_error": 4.75,
+   "every_error_to": "block"
   },
   {
    "part": "MirrorSliderBody_OutPlateV2#1",
    "moves_with": "static",
    "nominal": 5.5,
-   "nominal_to": "disc",
+   "nominal_to": "block",
    "where": {
     "rear_pin_x": null,
     "at": [
-     -9.74,
+     -12.08,
      -10.5,
-     2.91
+     2.7
     ]
    },
-   "every_error": 5.15,
-   "every_error_to": "disc"
+   "every_error": 5.25,
+   "every_error_to": "block"
   },
   {
    "part": "SliderBody_OutPlateV2#1",
    "moves_with": "static",
    "nominal": 5.5,
-   "nominal_to": "disc",
+   "nominal_to": "block",
    "where": {
     "rear_pin_x": null,
     "at": [
-     -9.74,
+     -12.08,
      10.5,
-     2.91
+     2.7
     ]
    },
-   "every_error": 5.15,
-   "every_error_to": "disc"
+   "every_error": 5.25,
+   "every_error_to": "block"
   },
   {
    "part": "M3x25#3",
    "moves_with": "static",
-   "nominal": 6.26,
+   "nominal": 5.66,
    "nominal_to": "disc",
    "where": {
     "rear_pin_x": null,
     "at": [
      -8.74,
-     -4.75,
+     -1.62,
      -5.26
     ]
    },
-   "every_error": 6.26,
-   "every_error_to": "disc"
-  },
-  {
-   "part": "M3x25#4",
-   "moves_with": "static",
-   "nominal": 6.31,
-   "nominal_to": "disc",
-   "where": {
-    "rear_pin_x": null,
-    "at": [
-     -14.74,
-     -0.06,
-     -5.31
-    ]
-   },
-   "every_error": 6.31,
+   "every_error": 5.56,
    "every_error_to": "disc"
   },
   {
    "part": "2x2 Oblong Slider_RearPin_D5#2",
    "moves_with": "rear",
-   "nominal": 6.52,
-   "nominal_to": "disc",
+   "nominal": 5.79,
+   "nominal_to": "block",
    "where": {
     "rear_pin_x": -19.2,
     "at": [
-     -14.17,
+     -13.83,
      -10.5,
-     4.27
+     4.92
     ]
    },
-   "every_error": 6.14,
-   "every_error_to": "disc"
+   "every_error": 5.46,
+   "every_error_to": "block"
   },
   {
    "part": "2x2 Oblong Slider_RearPin_D5#1",
    "moves_with": "rear",
-   "nominal": 6.52,
-   "nominal_to": "disc",
+   "nominal": 5.79,
+   "nominal_to": "block",
    "where": {
     "rear_pin_x": -19.2,
     "at": [
-     -14.17,
+     -13.83,
      10.5,
-     4.27
+     4.92
     ]
    },
-   "every_error": 6.14,
+   "every_error": 5.46,
+   "every_error_to": "block"
+  },
+  {
+   "part": "M3x25#4",
+   "moves_with": "static",
+   "nominal": 5.93,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": null,
+    "at": [
+     -14.52,
+     -0.06,
+     -5.36
+    ]
+   },
+   "every_error": 5.71,
+   "every_error_to": "disc"
+  },
+  {
+   "part": "2x1 Oblong Slider#2",
+   "moves_with": "front",
+   "nominal": 6.47,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": -21.7,
+    "at": [
+     -1.21,
+     -2.5,
+     4.15
+    ]
+   },
+   "every_error": 5.86,
+   "every_error_to": "disc"
+  },
+  {
+   "part": "2x1 Oblong Slider#1",
+   "moves_with": "front",
+   "nominal": 6.47,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": -21.7,
+    "at": [
+     -1.21,
+     2.5,
+     4.15
+    ]
+   },
+   "every_error": 5.86,
+   "every_error_to": "disc"
+  },
+  {
+   "part": "3x33 Dowel#1",
+   "moves_with": "carriage",
+   "nominal": 7.05,
+   "nominal_to": "disc",
+   "where": {
+    "rear_pin_x": -21.7,
+    "at": [
+     -0.34,
+     0.06,
+     4.4
+    ]
+   },
+   "every_error": 6.44,
    "every_error_to": "disc"
   },
   {
    "part": "2x2 Oblong Slider#2",
    "moves_with": "front",
-   "nominal": 8.81,
-   "nominal_to": "disc",
+   "nominal": 9.24,
+   "nominal_to": "block",
    "where": {
-    "rear_pin_x": -22.0,
+    "rear_pin_x": -23.9,
     "at": [
-     -1.07,
+     -3.11,
      -10.5,
-     4.87
+     8.79
     ]
    },
-   "every_error": 8.43,
-   "every_error_to": "disc"
+   "every_error": 8.83,
+   "every_error_to": "block"
   },
   {
    "part": "2x2 Oblong Slider#1",
    "moves_with": "front",
-   "nominal": 8.81,
-   "nominal_to": "disc",
+   "nominal": 9.24,
+   "nominal_to": "block",
    "where": {
-    "rear_pin_x": -22.0,
+    "rear_pin_x": -23.9,
     "at": [
-     -1.07,
+     -3.11,
      10.5,
-     4.87
+     8.79
     ]
    },
-   "every_error": 8.43,
-   "every_error_to": "disc"
+   "every_error": 8.83,
+   "every_error_to": "block"
   },
   {
    "part": "M5 4mm Thick Spacer#1",
    "moves_with": "carriage",
-   "nominal": 10.7,
-   "nominal_to": "disc",
+   "nominal": 10.05,
+   "nominal_to": "block",
    "where": {
     "rear_pin_x": -19.2,
     "at": [
-     -15.45,
+     -15.32,
      -14.5,
-     4.6
+     4.99
     ]
    },
-   "every_error": 10.33,
-   "every_error_to": "disc"
+   "every_error": 9.72,
+   "every_error_to": "block"
+  },
+  {
+   "part": "M3 4mm Thick Spacer#1",
+   "moves_with": "carriage",
+   "nominal": 11.49,
+   "nominal_to": "block",
+   "where": {
+    "rear_pin_x": -23.9,
+    "at": [
+     -3.87,
+     -14.5,
+     8.21
+    ]
+   },
+   "every_error": 11.11,
+   "every_error_to": "block"
   },
   {
    "part": "FrontLock#1",
    "moves_with": "static",
-   "nominal": 11.14,
+   "nominal": 13.5,
    "nominal_to": "disc",
    "where": {
     "rear_pin_x": null,
     "at": [
      6.4,
      0.0,
-     1.48
+     0.89
     ]
    },
-   "every_error": 10.79,
-   "every_error_to": "disc"
-  },
-  {
-   "part": "M3 4mm Thick Spacer#1",
-   "moves_with": "carriage",
-   "nominal": 11.55,
-   "nominal_to": "disc",
-   "where": {
-    "rear_pin_x": -22.3,
-    "at": [
-     -2.16,
-     -14.5,
-     5.12
-    ]
-   },
-   "every_error": 11.17,
+   "every_error": 12.95,
    "every_error_to": "disc"
   },
   {
    "part": "SliderSpacer#1",
    "moves_with": "carriage",
-   "nominal": 11.78,
-   "nominal_to": "rider",
+   "nominal": 13.92,
+   "nominal_to": "disc",
    "where": {
     "rear_pin_x": -19.2,
     "at": [
-     1.87,
+     2.23,
      0.0,
-     13.05
+     12.73
     ]
    },
-   "every_error": 11.32,
-   "every_error_to": "rider"
-  },
-  {
-   "part": "M3x25#2",
-   "moves_with": "static",
-   "nominal": 12.74,
-   "nominal_to": "disc",
-   "where": {
-    "rear_pin_x": null,
-    "at": [
-     8.0,
-     -0.0,
-     0.89
-    ]
-   },
-   "every_error": 12.39,
-   "every_error_to": "disc"
-  },
-  {
-   "part": "FrontSpacer#2",
-   "moves_with": "static",
-   "nominal": 12.79,
-   "nominal_to": "disc",
-   "where": {
-    "rear_pin_x": null,
-    "at": [
-     6.4,
-     -7.5,
-     1.51
-    ]
-   },
-   "every_error": 12.44,
-   "every_error_to": "disc"
-  },
-  {
-   "part": "FrontSpacer#1",
-   "moves_with": "static",
-   "nominal": 12.79,
-   "nominal_to": "disc",
-   "where": {
-    "rear_pin_x": null,
-    "at": [
-     6.4,
-     7.5,
-     1.51
-    ]
-   },
-   "every_error": 12.44,
+   "every_error": 13.32,
    "every_error_to": "disc"
   },
   {
    "part": "M2.5x16#1",
    "moves_with": "carriage",
-   "nominal": 13.26,
-   "nominal_to": "rider",
+   "nominal": 14.66,
+   "nominal_to": "block",
    "where": {
     "rear_pin_x": -19.2,
     "at": [
-     3.08,
-     -0.02,
-     13.91
+     2.09,
+     -7.56,
+     13.52
     ]
    },
-   "every_error": 12.79,
-   "every_error_to": "rider"
+   "every_error": 14.31,
+   "every_error_to": "block"
   }
  ],
  "trigger_group_nearest_mm": [
   [
-   20.6,
+   21.3,
    "M3 Nut#5"
   ],
   [
-   26.0,
+   26.4,
    "M3 Nut#4"
   ],
   [
-   85.8,
+   85.4,
    "M4 Nut#4"
   ],
   [
-   85.9,
+   85.5,
    "MirrorM4 Nut#4"
   ],
   [
-   93.9,
+   93.4,
    "M4 Nut#3"
   ],
   [
-   93.9,
+   93.4,
    "MirrorM4 Nut#3"
   ],
   [
-   103.1,
+   102.4,
    "M4 Nut#1"
   ],
   [
-   103.2,
+   102.6,
    "MirrorM4 Nut#1"
   ]
  ]
