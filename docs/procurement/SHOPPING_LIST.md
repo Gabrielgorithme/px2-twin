@@ -15,27 +15,36 @@ plate: line P35 under "Already on hand"), release block (7075, milled), eccentri
 strings, TPU cushions, the limb-clamp spacers (now black POM from your scrap, P31). Parts you already have are listed
 under "Already on hand" (no cost).
 
-## What the new folding handle needs (HANDLE-GRIP, 12-27)
+## What the new folding handle needs (HANDLE-GRIP and HANDLE-CAD-ASM, 12-27)
 
-Nothing ordered; the handle is not in the CAD yet.
+Nothing ordered. The handle is in the CAD since 12-27, but its grip halves are being redrawn for easier milling: **hold the plate, the walnut and the M5 screws until then.**
 - **New P44: HandleMiddle must be 7075-T6, not 6061-T6.** Its new tongue is the hook the handle locks on: 362 MPa in a knock (simulated, u 0.79 in 7075), 6061 yields at 276.
   20 mm plate, a piece about 75 x 45. Price not read, so not in the totals.
+- **New P46 and P47: 7075-T6 plate 20 mm for the other handle parts, and solid walnut.** No French price found in a search; not sourced.
+- **New P48, P49, P50: hardened dowels** 8 x 18 (2), 8 x 28 (2), 4 x 16 (1) at [visseriefixations.fr](https://www.visseriefixations.fr/goupilles/goupille-cylindrique-rectifiee-m6/acier-din-6325.html):
+  0.59, 0.52 and 0.15 € each, VAT included (seen 12-27; check stock and shipping, the page contradicts itself on the 8 x 18).
+- **New P51: dowel 6 x 20 with an M4 thread inside** (DIN 7979 D). **New P52: two small springs.** No offer found for the pin; the springs are not chosen yet.
+- **M4 x 30: 3 instead of 6** (F05, K13). The three M6 x 16 of the old handle now hold the bow piece (F07, K18). Small screws: F08, K24 to K27.
 
 ## What changed for the cable knobs (MOUNT-TAKEUP, 12-26)
 
 The stronger cable mount in the CAD takes a thicker screw, and since Gabriel's "Yes, round hole" (12-26) the knob sits in a plain hole. Nothing ordered.
 - **K17 is now a stock shoulder screw, Ø10 x 12 with M8 thread, 12.9**, 2 needed, instead of the M6 x 20 countersunk. Seen at
   [RS France](https://fr.rs-online.com/web/p/vis-epaulees/1247267), 38.11 € for 10 (search result read 12-26, page not opened, shipping not read), so not in the totals.
-- **New K23: M8 nut and large hard washer Ø24 x 2 (300 HV)**, 2 of each. No French offer that states 300 HV was found; no price.
+- **New K23: M8 nut and large washer Ø24 x 2, ISO 7093-1, 200 HV**, 2 of each. The ordinary 200 HV holds in a dry fire, so the 300 HV first asked for is not needed
+  (at most 0.2 % strain at one edge, no dent; simulated, HOLDER-PINHOLE 12-27). [TDI](https://www.tdi.fr/product/rondelle-plate-serie-large-l-iso-7093-8mm-acier-200-hv-zingue-ecotri-1): 0.334 € each by 10, VAT included, in stock (read 12-27, repacking and shipping not read).
 - The M6 x 20 countersunk screws and their two nuts and washers are no longer needed.
 
 ## What changed for the rear limb holders (HOLDER-CAD, 12-26)
 
 Gabriel 12-26: "Yes, the pin". Nothing ordered.
-- **New P43: dowel Ø8 x 12, hardened, 2 needed**, one per rear limb holder instead of its middle M4 x 8. A stock length: no cutting. Seen on eBay (GCr15, 10 pieces,
-  about 2.74 USD) and at GWR Fasteners (DIN 6325, out of stock) on 12-26; no French price read, so not in the totals.
+- **P43: hardened dowel Ø10 m6 x 16, cut to 12, 2 needed** (HOLDER-PINHOLE), one per rear limb holder instead of its middle M4 x 8. The 10 x 12 is only sold by 100;
+  the 10 x 16 is 0.62 € each at [visseriefixations.fr](https://www.visseriefixations.fr/goupilles/goupille-cylindrique-rectifiee-m6.html) (seen 12-27, shipping not read). Buy 4. Cut wet, square the cut end, break its edge 0.3 mm:
+  **maker's end in the riser, cut end outside, 0.5 mm out of the holder.** Length ±0.1 is enough.
+- **P45: 7075-T6 plate, 12 mm, 100 x 100, one piece for both rear limb holders** (Gabriel 12-27: "Yes, 7075 for the two holders"; they were 6061). Price not read: a
+  [B&T Metall listing](https://www.amazon.fr/dp/B00S9NP0PA) shows a 12 mm option in search results, its page refused to open. Skip if you have 7075-T6 of 12 mm or more.
 - **M4 x 8: 8 instead of 10.** The 4 of the rear holders (K22) must be **12.9, with threadlocker**.
-- Holes: Ø7.8 milled through holder and riser together, then the Ø8 H7 reamer of the T01 set.
+- Holes: Ø9.8 milled through holder and riser together, then the Ø10 H7 reamer of the T01 set.
 
 ## What changed for the cam axle (AXLE-BEND, 12-23)
 
@@ -236,7 +245,7 @@ cheapest basket that states hardness and m6 is 91.05 €, against 77.25 € (see
 | G | Scholz Mechanik (Germany) | cam axles: one ASP23 punch Ø6.00 x 100, No. 63814 (P17, AXLE-BEND) | **22.55 €** + shipping not shown |
 | E | norelem.fr (France) | sear roller: DIN 179 A 4 x 7 x 8 drill bush (P36, 2) | **needed, not counted**: price not read (the DIN 179 page shows from 3.49 €) |
 | not read | safety bolt stock | tube Ø4 x 1 E235+C (P28, shop to pick) and M2.5 threaded rod, 8.8 only (P29, eBay lead) | prices not read, not counted |
-| out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 83.89 € if your kits lack them |
+| out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 87.23 € if your kits lack them |
 
 All orders: 94.22 + 66.76 + 26.26 + 22.55 = **209.79 €** (shipping on C assumed, on F and G not read; was 187.24 € before AXLE-BEND, 185.98 € before HW-LIST6, 130.80 € before HW-LIST5), plus order D (the Koyo cam bearings on quote), order E (the sear roller bush P36, not read) and the safety bolt stock P28, P29 (not read).
 
@@ -252,7 +261,7 @@ Tools (separate list, `TOOLS_LIST.md`): 132.55 € for all seven, 54.09 € for 
 | S4 | every dowel | one stock length per diameter, each dowel cut to size from its own stock piece (second pass): Ø2 from 2 x 25, Ø3 from 3 x 40 (P14 33 is 7 mm off), Ø5 from 5 x 36, Ø1.5 from 1.5 x 16 (Ø1 from the P06 wire, PINS-SIMPLE). Abrasive cut-off wheel, face squared on a diamond plate, edge broken | strength unchanged: same diameter and the same hardened ground surface; only the end is cut | none |
 | S5 | ~~P19 BoltHold pivot~~ | ~~soft Ø2 rod with a filed e-clip groove instead of a hardened dowel~~ **superseded by PINS-SIMPLE (12-15): an M2 x 10 socket screw (K20) tapped into the ear** | carries under 4 N; M2 thread in 2.5 mm 5052 strips at about 1070 N (assumed) | BoltHoldBracket ear hole Ø1.6 tapped M2, BoltHoldArm hole Ø2.0 H7 reamed, as before (done) |
 | S6 | F02 / K02 BoltHold stop screw (from your kits, or the maybe list) | stainless cone-point M2x4 instead of 45H steel | it only sets the foot height against a dowel, under 4 N, locked with 243 | none |
-| S7 | F04 / K03-K08 M3 screws (from your kits) | M3x4 and M3x6 (one each) cut from kit M3x8; M3x25 cut from M3x30; M3x8 countersunk in grade 10.9 | the lock asks 12.9 only for the M4x12 countersunk (tensioner); M3 countersunk joints carry no quoted load case | none |
+| S7 | F04 / K03-K08 M3 screws (from your kits) | M3x4 and M3x6 (one each) cut from kit M3x8; M3x25 cut from M3x30; M3x8 countersunk: 12.9 since 12-27, was 10.9 or any | the axle caps now have a load (FRONT-SAFE): in a dry fire an M3x8 bends even in 12.9 (1.14 times its yield; 10.9: 1.34; simulated joint) and its real 2.05 mm of thread is at its limit. **Replacement worked out: 8 x M4 x 10 socket head 12.9 (K28), 0.79**; waits for Gabriel's yes, their heads stand 4 mm out | none |
 | S9 | P36 sear roller (SEAR-BUSH; replaces the old S9, the needle grinding) | A stock DIN 179 A 4 x 7 x 8 drill bush cut to 6.0 ± 0.1: hold it in a vice with a wet rag, cut it with a thin (0.8-1 mm) cut-off wheel about 6.1 from one end, square the cut face on a diamond plate until the calipers read 5.9-6.1 over the whole face, break both outer edges (about 0.3). The OD and the bore are not touched. The P23 needles (Ø1 x 5.8) are used as bought | Garage work as DESIGN_LOCK's hobby-hardware rule allows (cut-off wheel, diamond plate, ±0.1, one part). Uncut, the 8.0 bush is wider than the 7.0 release block: its contact would end on the block's edges and the trigger halves would need a relief (SEAR-BUSH layout L1). Cut to 6.0 it sits between the sear cheeks (7.0 apart) with an M2 washer each side, end play 0.15-0.65, and loads the block like today's roller | the sear's cheeks carry the axle, the centre plate's fork goes, lobe trim extended (SEAR-BUSH) |
 | S8 | P11, P18, P20, P21, P22 dowels | 1.4034 stainless, hardened and ground, ISO 8734 (type C, 460-560 HV) instead of steel type A | ISO 8734 type C is about Rm 1500-1800 MPa, above the 1300 MPa the lock and TWIN-12 use (3x27 crank pin 581 MPa = 0.45 of 1300). Second pass: P12 and P15 are now hardened steel DIN 6325, cut from the P14 stock | none |
 | S10 | C01 retaining compound | **Loctite 641** (10 ml, medium strength, removable) instead of 648 / 638 (TRIG-REVIEW-CHK) | the bond carries no load (metal does, DESIGN_LOCK 3); it stops pins turning and walking: 641 derated to 2.4 MPa gives about 0.27 N·m and 180 N per pin against 0.30 N·m of friction at 600 N (a pin that turns only wears its hole) and grams of axial load. 648/638 need about 250 °C to release, bad for 7075-T6, and would lock the release block in | none |
@@ -487,6 +496,7 @@ Total: **26.26 €** + shipping (not read).
   2. Push the guide down on the pocket floors and check the gap between lug top and pocket roof, front and rear: **a 0.05 mm feeler goes in, a 0.10 mm
   one does not.** Do the same in the other plate. 3. Close the second inner plate over the pins. The guide must then still move a hair up and down and
   not rattle along the bow. To take it out, one inner plate has to come off. **After any dry fire** look at the round ends of the guide's front lugs: a bend or a crack means a new guide.
+- **Axle-cap screws (8, two per cap): M4 x 10 (K28) at 2.8 N·m** if Gabriel says yes to them, else M3 x 8 countersunk 12.9 (K08) at 1.2 N·m; blue threadlocker (C02), paint mark. Steps and checks: `docs/trigger_hw/bench_sheet.md` section 8.
 - **Rear limb-holder M4 x 8 12.9 (K22, 4 screws, two per holder): 2.4 N·m**, with the 3 mm hex key. Without a torque driver: about 3.5 kg pulled at the end of
   the long arm (70 mm). **Tighten twice:** the first time dry, before you mill and ream the pin hole, to settle the faces; at final assembly with medium
   threadlocker (C02) wet on the thread, 2.4, loosen and tighten again to 2.4 one screw at a time before it sets. It gives about 3.3 kN per screw, 2.7 to 4.1 kN
@@ -534,7 +544,8 @@ drawn" means the CAD's alloy steel (12.9 was bought in the first pass); only two
 | K20 | M2 x 10 | socket head ISO 4762 (low head ISO 7984 also fits) | as drawn | 1 | BoltHold arm pivot (PINS-SIMPLE): through the arm's Ø2.0 H7 hole and the spring into the tapped ear; head 0.2 off the arm (the arm must swing freely), threadlocker on the ear thread |
 | K21 | M2 washer | ISO 7089 (DIN 125-A) 2.2 x 5 x 0.3, or ISO 7092 2.2 x 4.5 x 0.3 | steel or A2 | 2 | Sear roller side keepers on the Ø2 axle, one each side of the bush (SEAR-BUSH); 0.25-0.35 thick: the bush end play is then 0.15-0.65 mm between the cheeks |
 | K03-K07 | M3 x 4 (1), x 6 (1), x 8 (6), x 16 (6), x 25 (4) | socket head ISO 4762 | as drawn | 18 | General M3 fixing: trigger halves, clamps, BoltHold bracket. Cut M3 x 4 and x 6 from an M3 x 8, and x 25 from a x 30, if the kit lacks them (S7) |
-| K08 | M3 x 8 | countersunk ISO 10642 | any steel grade (no load case quoted, S7) | 13 | Countersunk M3 joints in the BOM |
+| K08 | M3 x 8 | countersunk ISO 10642 | 12.9 only at the axle caps, and even these bend in a dry fire (never 10.9, 8.8 or stainless there: FRONT-SAFE). 8 of the 13 are for the caps and drop out if the caps go to M4 x 10 (K28) | 13 | Countersunk M3 joints in the BOM |
+| K28 | M4 x 10 | socket head ISO 4762 | **12.9 only** | 8 | Axle caps, two each (FRONT-SAFE; replaces 8 of K08; only if Gabriel says yes to the heads standing 4 mm out) |
 | K09 | M3 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 5 + 3 | With the M3 screws |
 | K10-K13 | M4 x 8 (4), x 14 (8), x 18 (8), x 30 (6) | socket head ISO 4762 | as drawn | 26 | Front limb holders, riser, handle and plate bolts (cut x 18 from a x 20 if needed). The 8 limb-clamp M4 x 14 (through the POM spacer): **1.0 N·m**, re-tighten once after the first session (BOW-PAPER) |
 | K22 | M4 x 8 | socket head ISO 4762 | **12.9 only** (dry fire: u 0.43 in 12.9, 0.74 in 8.8, simulated) | 4 | Rear limb holders, 2 per side, with medium threadlocker (C02): **2.4 N·m**, tighten twice ("Assembly notes", HOLDER-THREAD) |
@@ -542,7 +553,7 @@ drawn" means the CAD's alloy steel (12.9 was bought in the first pass); only two
 | K15 | M4 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 9 + 8 | With the M4 screws |
 | K16 | M5 x 50 | socket head ISO 4762 | as drawn | 2 | Bottom limb retainer bolts |
 | K17 | Ø10 x 12 shoulder, M8 x 13 thread | shoulder screw ISO 7379, head Ø16 x 7 | **12.9 only** (dry fire: u 0.71 of 1080 MPa in the thread's core, simulated) | 2, plus 2 for each dry fire | Cable knobs on the Tensioner (DRYFIRE-PARTS-CAD, MOUNT-TAKEUP; replaces the M6 x 20 countersunk). **10 N·m on the nut**, see "Assembly notes" |
-| K23 | M8 nut / large washer 8.4 x 24 x 2 | ISO 4032 / ISO 7093-1 | nut 8 or better / **washer 300 HV** (a soft one dents: 453 MPa under the nut's edge, simulated) | 2 + 2 | With the K17 screws |
+| K23 | M8 nut / large washer 8.4 x 24 x 2 | ISO 4032 / ISO 7093-1 | nut 8 or better / washer 200 HV (holds in a dry fire, simulated, HOLDER-PINHOLE) | 2 + 2 | With the K17 screws |
 | K18 | M6 x 16 | socket head ISO 4762 | as drawn | 3 | Other M6 fixings in the BOM |
 
 ### Maybe: special screws your kits may not have (check your kits first)
@@ -556,6 +567,6 @@ Priced, not in the totals. Buy only what your kits lack.
 | K01 | M2.5 x 16 12.9 | M2.5 is often missing from M3-M8 kits | [B0GSXC241N](https://www.amazon.fr/dp/B0GSXC241N) (kit, 20 x M2.5x16) | 300 | 9.09 |
 | K16 | M5 x 50 socket head | kits often stop at 30-40 mm | [B0G58MJRLF](https://www.amazon.fr/dp/B0G58MJRLF) (grade not stated: check the head marking) | 50 | 11.98 |
 | K17 | Shoulder screw ISO 7379 Ø10 x 12, M8, 12.9 | shoulder screws are in no usual kit | [RS France 1247267](https://fr.rs-online.com/web/p/vis-epaulees/1247267) | 10 | 38.11 (search result read 12-26, shipping not read) |
-| K23 | M8 large washer 24 x 2, 300 HV | kit washers are smaller and softer | not found with a stated 300 HV | - | not read |
+| K23 | M8 large washer 24 x 2, ISO 7093-1, 200 HV | kit washers are often smaller | [TDI](https://www.tdi.fr/product/rondelle-plate-serie-large-l-iso-7093-8mm-acier-200-hv-zingue-ecotri-1) | 10 | 3.34 (read 12-27, repacking and shipping not read) |
 
-The priced ones: 83.89 € (K17 at RS France, shipping not read; the others Amazon.fr, free delivery, they join basket B).
+The priced ones: 87.23 € (K17 at RS France and K23 at TDI, shipping not read; the others Amazon.fr, free delivery, they join basket B).

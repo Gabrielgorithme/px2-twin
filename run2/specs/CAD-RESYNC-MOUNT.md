@@ -48,3 +48,9 @@ DRYFIRE-PARTS-CAD draws the slimmer, dry-fire-proof mount (Tensioner, cable knob
 
 ## Out of scope; stop and park if
 A changed computed value that these parts don't explain.
+
+## SolidWorks only for the read (12-27)
+The last resync held SolidWorks 109 min for 10 min of use. So: all reads first in one go (record, STEP, clearances of steps 5 and 7), commit them, then tell COORDINATOR "SolidWorks free" and work from the record. The new folding handle is already in his assembly: record it, but its take-up is CAD-RESYNC-HANDLE's.
+
+## Last session: wording only (coordinator, 12-28)
+Don't open SolidWorks, solve nothing. The coordinator has already corrected the inner plates' lines in the handoff, run the accepts, stamped the repaired riser after a read-back (269 parts, none moved) and added a narrow temporary exemption to `merge_problems` (`waits_for`, handle's files at today's hash; test included). Read those commits, check they are right, and close with the facts restated: the plate's 197 MPa is "cocking, 140.7 N of string"; its governing case is PLATE-CAD's dry fire, u 0.85 at 9 in 10, worst 1.13.

@@ -38,3 +38,6 @@ Holder and riser at u 0.85 or less at both ends of the tightening, saved with a 
 
 ## Out of scope; stop and park if
 Any other spot gets worse than today and over 0.85.
+
+## Third audit (coordinator, 12-27): the merges only
+Two audits read the saved CAD and passed it (tip `c756fcf4`). Since then the only change is the merge of main with one conflict solved by the coordinator: `data/cad_snapshots/classification.json` keeps both tasks' lines. Check that merge (`git diff-tree --cc`) and that nothing else moved since the passed tip. **Don't open SolidWorks:** HANDLE-CAD-BODY is editing in it. That is why `needs_sw` says none now; the CAD edit itself is saved and audited.

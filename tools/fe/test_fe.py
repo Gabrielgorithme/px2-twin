@@ -1083,3 +1083,108 @@ def test_fix_nodes_keeps_a_mirror_plane_off_the_edge_of_a_bore(tmp_path):
     ccx.write_inp(tmp_path / "edge.inp", m, c)
     with pytest.raises(fe.FEError, match="no node is in all"):
         fe_mesh.fix_nodes_or_fail(m, fe.nodes(flat, fe.plane("z", 1.0)), "fix")
+
+
+def lever_geo(gmsh):
+    """A flat lever, x -20 to 30, on a pin of radius 4 about y; its mirror plane is y = 0."""
+    occ = gmsh.model.occ
+    occ.cut([(3, occ.addBox(-20, 0, -8, 50, 4, 16))], [(3, occ.addCylinder(0, -1, 0, 0, 6, 0, 4.0))])
+    occ.synchronize()
+
+
+def _lever(**kw):
+    bore, ax = fe.cyl([0, 0, 0], [0, 1, 0], 4.0, tol=0.02), [[0, 0, 0], [0, 1, 0]]
+    return dict(dict(name="lever", geometry={"py": "tools.fe.test_fe:lever_geo", "cache_tag": "lever1"}, material="steel", h=2.5, converge=False,
+                     fix=[fe.fix(bore, "x", cyl=ax), fe.fix(fe.plane("y", 0), "y"), fe.fix(fe.plane("x", -20), "z")],
+                     loads=[fe.force(fe.plane("x", 30), [0, 0, -100.0])]), **kw)
+
+
+def test_bore_and_mirror_plane_do_not_clamp_the_turn():
+    """FE-CYL-PLANE: a free pin carries no moment, so the stop 20 mm behind it takes 100 N x 30 / 20 = 150 N and the pin 250 N. The plane's "y" on the
+    bore's edge was read as the bore's tangent: the pin took part of the moment and the stop only 79 N. In either order of the two fixes."""
+    c = _lever()
+    f = c["fix"]
+    for fx in (f, [f[1], f[0], f[2]]):
+        r = fe.solve(dict(c, fix=fx), where="local", quiet=True)
+        stop = r["reactions"]["FIX2"]
+        assert abs(stop[2] + 150.0) < 0.1 and abs(stop[0]) < 0.1, stop
+        assert r["mixed_axes_nodes"] > 0 and r["reaction_audit"]["equilibrium_ok"]
+        X, U = r.fields()["nodes"], r.fields()["disp"]
+        assert np.abs(U[np.abs(X[:, 1]) < 1e-6, 1]).max() < 1e-8        # the whole plane still holds y, the bore's edge too
+    # a load on the plane's own face, clear of the stop, lands on the edge nodes too: turned into their axes, the moment about the pin still adds up
+    on = {**fe.plane("y", 0), "box": [[-15, -1, -9], [31, 1, 9]]}
+    c = _lever(name="lever_face", loads=[fe.force(on, [0, 0, -100.0])])
+    r = fe.solve(c, where="local", quiet=True)
+    from tools.fe import case as fe_case, mesh as fe_mesh
+    m, _ = fe_mesh.build_mesh(fe_case.normalise(c), c["h"], [])
+    ids = fe_mesh.faces_or_fail(m, on, "")
+    n, q = fe_mesh.traction_nodal(m, ids, np.tile([0, 0, -100.0 / m.bf_area[ids].sum()], (len(ids), 1)))
+    arm = float((m.nodes[n][:, 0] * q[:, 2]).sum()) / -100.0
+    assert arm > 5 and abs(r["reactions"]["FIX2"][2] + 100 * arm / 20) < 0.1, (arm, r["reactions"])
+
+
+def test_mixed_axes_only_where_the_direction_changes(tmp_path):
+    from tools.fe import case as fe_case, mesh as fe_mesh
+
+    c = fe_case.normalise(_lever())
+    m, _ = fe_mesh.build_mesh(c, c["h"], [])
+    ax, bore, flat = [[0, 0, 0], [0, 1, 0]], c["fix"][0]["on"], c["fix"][1]["on"]
+    edge = np.intersect1d(*(fe_mesh.fix_nodes_or_fail(m, s, "") for s in (bore, flat)))
+
+    def deck(fixes, **kw):
+        q = fe_case.normalise(_lever(fix=fixes, **kw))
+        info = ccx.write_inp(tmp_path / "d.inp", m, q)
+        return info["mixed_axes_nodes"], (tmp_path / "d.inp").read_text(encoding="ascii")
+
+    n, txt = deck(c["fix"])
+    assert n == len(edge) and "HELD1" in txt and txt.count("*TRANSFORM, NSET=AXES") == n
+    same = [c["fix"][0], fe.fix(flat, "z", cyl=ax)]                           # along the bore's own axis: nothing to turn
+    apart = [c["fix"][0], fe.fix(fe.nodes(flat, out=[bore]), "y"), c["fix"][2]]             # no shared node
+    clamp = [fe.fix(bore, "xyz", cyl=ax), c["fix"][1]]                                      # held in all three: any axes will do
+    for fixes in (same, apart, clamp):
+        n, txt = deck(fixes)
+        assert n == 0 and "AXES" not in txt and "HELD" not in txt
+    # the old deck, as the tool wrote it, is recognised when read back
+    old = deck(apart)[1]
+    i = old.index("*NSET, NSET=FIX1\n") + len("*NSET, NSET=FIX1\n")
+    (tmp_path / "old.inp").write_text(old[:i] + ",".join(str(k + 1) for k in edge[:5]) + "\n" + old[i:], encoding="ascii", newline="\n")
+    assert ccx.deck_mixed_axes(tmp_path / "old.inp") == 5 and ccx.deck_mixed_axes(tmp_path / "d.inp") == 0
+    # a moved plane keeps its value on the shared nodes; two fixes that move a node to different places are refused
+    n, txt = deck([c["fix"][0], fe.fix(flat, "y", value=0.01), c["fix"][2]])
+    assert n == len(edge) and all(f"\n{k + 1}," in txt.split("*STEP")[1] for k in edge)
+    with pytest.raises(fe.FEError, match="different places"):
+        deck([c["fix"][0], fe.fix(flat, "y", value=0.01), fe.fix(flat, "y", value=0.02)])
+    ax2, v = ccx._joint_hold(0, [np.array([1.0, 0, 0]), np.array([0.6, 0.8, 0])], [0.1, 0.14])
+    assert np.allclose(ax2[:2].T @ v, [0.1, 0.1, 0]) and np.allclose(ax2 @ ax2.T, np.eye(3))
+
+
+def test_tie_on_a_turned_hold_is_refused(tmp_path):
+    from tools.fe import case as fe_case, mesh as fe_mesh
+
+    c, _ = cases.tied_bars()
+    c = fe_case.normalise(dict(c, fix=[*c["fix"], fe.fix(fe.plane("x", 100, body=0), "z", cyl=[[100, 0, 0], [1, 0, 0]])]))
+    m, _ = fe_mesh.build_mesh(c, c["h"], [])
+    with pytest.raises(fe.FEError, match="held in other axes"):
+        ccx.write_inp(tmp_path / "t.inp", m, c)
+
+
+def test_result_with_wrong_axes_is_not_replayed(tmp_path, monkeypatch, capsys):
+    """A cached result of the old tool: the case gets a second key, and loading the old one by its key says what is wrong with it."""
+    from tools.fe import api as fe_api, case as fe_case
+
+    monkeypatch.setenv("PX2_FE_CACHE", str(tmp_path))
+    c = fe_case.normalise(_lever())
+    key = fe_case.cache_key(c, "local")
+    assert fe.case_key(_lever(), "local") == key
+    d = tmp_path / key
+    d.mkdir()
+    (d / "log.txt").write_text(f"key\n{json.dumps(c)}\n", encoding="utf-8", newline="\n")
+    (d / "result.json").write_text(json.dumps(dict(name="lever", key=key, status="ok")), encoding="utf-8", newline="\n")
+    monkeypatch.setattr(ccx, "deck_mixed_axes", lambda p: 7)
+    (d / "lever.inp").write_text("", encoding="ascii")
+    new = fe.case_key(_lever(), "local")
+    assert new != key and not fe.is_cached(_lever(), "local")
+    assert "wrong direction" in fe.load(key)["warnings"][-1] and "WARNING" in capsys.readouterr().err
+    (d / "result.json").write_text(json.dumps(dict(name="lever", key=key, status="ok", mixed_axes_nodes=7)), encoding="utf-8", newline="\n")
+    assert fe.case_key(_lever(), "local") == key and not fe.load(key)["warnings"]
+    assert fe_api.result_key(fe_case.normalise(dict(_lever(), fix=[fe.fix(fe.plane("x", 0))])), "local")

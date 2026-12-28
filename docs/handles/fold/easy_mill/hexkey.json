@@ -1,0 +1,18 @@
+{
+ "y +0": {
+  "way 0.0, short arm in": 250,
+  "way 0.0, long arm in": 360,
+  "way 0.5, short arm in": 250,
+  "way 0.5, long arm in": 360,
+  "way 1.0, short arm in": 250,
+  "way 1.0, long arm in": "axis blocked at 72.1"
+ },
+ "y +15": {
+  "way 0.0, short arm in": 280,
+  "way 0.0, long arm in": 360,
+  "way 0.5, short arm in": 280,
+  "way 0.5, long arm in": 360,
+  "way 1.0, short arm in": 280,
+  "way 1.0, long arm in": 220
+ }
+}

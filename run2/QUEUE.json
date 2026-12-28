@@ -2813,23 +2813,30 @@
    "id": "CAD-RESYNC-MOUNT",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "read",
+   "needs_sw": "none",
    "deps": [
-    "PAD-TURN", "GUIDE-PAD",
+    "PAD-TURN",
+    "GUIDE-PAD",
     "DRYFIRE-PARTS-CAD",
     "CAD-RESYNC-LAST",
     "EFFORT-EYE-AXLE",
     "FIELDS-TODAY",
     "PLATE-CAD",
     "GUIDE-LUG",
-    "HOLDER-PINHOLE", "HOLDER-CAD", "MOUNT-TAKEUP"
+    "HOLDER-PINHOLE",
+    "HOLDER-CAD",
+    "MOUNT-TAKEUP",
+    "KNOB-EDGE"
    ],
    "dep_reason": {
     "GUIDE-PAD": "it saves the carriage again; one read-in after it",
     "PAD-TURN": "a read-in with the pads turned would move the twin's rear stop 2 mm",
     "PLATE-CAD": "one read-in for all these edits",
     "GUIDE-LUG": "the same guide, one read-in after it",
-    "HOLDER-PINHOLE": "the holders again, one read-in after it", "HOLDER-CAD": "one read-in for both edits", "MOUNT-TAKEUP": "it saves the mount again; one read-in after it",
+    "KNOB-EDGE": "it may change the mount once more; one read-in after it",
+    "HOLDER-PINHOLE": "the holders again, one read-in after it",
+    "HOLDER-CAD": "one read-in for both edits",
+    "MOUNT-TAKEUP": "it saves the mount again; one read-in after it",
     "FIELDS-TODAY": "it edits the same marks in test_field_shape",
     "EFFORT-EYE-AXLE": "it edits the same Effort rows",
     "DRYFIRE-PARTS-CAD": "the parts it reads",
@@ -2842,9 +2849,10 @@
     "cad_stale lists none of the mount's parts; draw force, latched force, bolt energy and clearances old against new in the handoff."
    ],
    "est_h": 1,
-   "mem_class": "heavy",
+   "mem_class": "light",
    "test_budget_min": 20,
-   "audit": "full"
+   "audit": "full",
+   "priority": 37
   },
   {
    "id": "DRYFIRE-PARTS-CAD",
@@ -3024,7 +3032,7 @@
    "id": "HOLDER-PINHOLE",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "edit",
+   "needs_sw": "none",
    "deps": [
     "HOLDER-THREAD"
    ],
@@ -3171,6 +3179,7 @@
   },
   {
    "id": "HANDLE-CAD-ASM",
+   "priority": 41,
    "tier": 2,
    "mode": "auto",
    "needs_sw": "edit",
@@ -3198,11 +3207,15 @@
    "needs_sw": "read",
    "deps": [
     "HANDLE-CAD-ASM",
-    "CAD-RESYNC-MOUNT"
+    "CAD-RESYNC-MOUNT",
+    "SMALL-EDITS-CAD",
+    "HANDLE-EASY-CAD"
    ],
    "dep_reason": {
     "HANDLE-CAD-ASM": "the handle it reads in",
-    "CAD-RESYNC-MOUNT": "the same data files and scripts"
+    "CAD-RESYNC-MOUNT": "the same data files and scripts",
+    "SMALL-EDITS-CAD": "the small changes are read in with it",
+    "HANDLE-EASY-CAD": "the final handle parts, so one read-in instead of two"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
    "title": "The folding handle reaches the twin",
@@ -3211,6 +3224,505 @@
     "cad_stale lists none of the handle's parts, the twin shows the new handle, and draw force, latched force and bolt energy are unchanged."
    ],
    "est_h": 2,
+   "mem_class": "heavy",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "KNOB-EDGE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "HOLDER-PINHOLE"
+   ],
+   "dep_reason": {
+    "HOLDER-PINHOLE": "its washer study is the starting point"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The cable mount's knob hole in a dry fire, solved with its real edge and clamp",
+   "spec": "run2/specs/KNOB-EDGE.md",
+   "acceptance": [
+    "One converged u for the hole's edge with the CAD's chamfer and the torque's highest clamp, and either 'stays as drawn' or one CAD dimension to change."
+   ],
+   "est_h": 1,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-EASY-MILL",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 38,
+   "deps": [
+    "HANDLE-CAD-PARTS"
+   ],
+   "dep_reason": {
+    "HANDLE-CAD-PARTS": "the parts it simplifies"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The folding handle's key and bow piece made easy to mill",
+   "spec": "run2/specs/HANDLE-EASY-MILL.md",
+   "acceptance": [
+    "Old against new per part: set-ups, cutters, pieces, u; the new shapes solved, folded, and an operation plan per part, set-up by set-up, that the shape was corrected by."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-MILL-BONES-1",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 38,
+   "deps": [
+    "HANDLE-CAD-BODY"
+   ],
+   "dep_reason": {
+    "HANDLE-CAD-BODY": "the drawn parts it plans"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The two grip halves with the fewest set-ups, plan 1",
+   "spec": "run2/specs/HANDLE-MILL-BONES-1.md",
+   "acceptance": [
+    "A plan for both halves and their woods, reachable set-up by set-up by computation, hours old against new, shape changes solved."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-MILL-BONES-2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 38,
+   "deps": [
+    "HANDLE-CAD-BODY"
+   ],
+   "dep_reason": {
+    "HANDLE-CAD-BODY": "the drawn parts it plans"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The two grip halves with the fewest set-ups, plan 2",
+   "spec": "run2/specs/HANDLE-MILL-BONES-2.md",
+   "acceptance": [
+    "A plan for both halves and their woods, reachable set-up by set-up by computation, hours old against new, shape changes solved."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-MILL-REST",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 39,
+   "deps": [
+    "HANDLE-CAD-BODY"
+   ],
+   "dep_reason": {
+    "HANDLE-CAD-BODY": "the drawn parts it plans"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The handle's other parts with the fewest set-ups",
+   "spec": "run2/specs/HANDLE-MILL-REST.md",
+   "acceptance": [
+    "A plan per part, reachable by computation, hours old against new, and the list of shape changes."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-MILL-PLAN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 36,
+   "deps": [
+    "HANDLE-MILL-BONES-1",
+    "HANDLE-MILL-BONES-2",
+    "HANDLE-MILL-REST",
+    "HANDLE-EASY-MILL",
+    "MILL-REACH",
+    "HANDLE-CAD-ASM"
+   ],
+   "dep_reason": {
+    "HANDLE-MILL-BONES-1": "one of the two plans it picks from",
+    "HANDLE-MILL-BONES-2": "the other plan",
+    "HANDLE-MILL-REST": "the other parts' plans",
+    "HANDLE-EASY-MILL": "the key and the bow piece",
+    "MILL-REACH": "how deep a cutter may go",
+    "HANDLE-CAD-ASM": "what the assembly showed"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The final design of the handle's parts, thought through to the cutter",
+   "spec": "run2/specs/HANDLE-MILL-PLAN.md",
+   "acceptance": [
+    "Final part designs that fold, hold and can be cut, no worse in their job than today, and the list of changes for the CAD."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-EASY-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 35,
+   "deps": [
+    "HANDLE-MILL-PLAN",
+    "HANDLE-CAD-ASM"
+   ],
+   "dep_reason": {
+    "HANDLE-MILL-PLAN": "the list of changes it draws",
+    "HANDLE-CAD-ASM": "the assembly it must still fit"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "The handle's parts redrawn for easy milling",
+   "spec": "run2/specs/HANDLE-EASY-CAD.md",
+   "acceptance": [
+    "All listed parts saved with 0 errors, compared with the planned solids and fitted in the assembly."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "MILL-REACH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 40,
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py",
+   "title": "How deep his 4 mm cutters can really go in aluminium",
+   "spec": "run2/specs/MILL-REACH.md",
+   "acceptance": [
+    "A table of reasonable depths with sources and uncertainty, an answer for the bow piece's slot, and a test cut that would confirm it."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "TWIN-LABELS-2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Two shot notes and one energy label say what is true",
+   "spec": "run2/specs/TWIN-LABELS-2.md",
+   "acceptance": [
+    "No live text says 'limb E assumed' for a build whose modulus is measured; the energy row and its note agree; no number changes."
+   ],
+   "est_h": 1,
+   "mem_class": "light",
+   "test_budget_min": 15,
+   "audit": "light"
+  },
+  {
+   "id": "LIMBCLAMP-ONE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py",
+   "title": "The limb clamp in one piece, slot closed in the metal",
+   "spec": "run2/specs/LIMBCLAMP-ONE.md",
+   "acceptance": [
+    "A yes or no with strength, shot and fit old against new, and the solid ready to draw if yes."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "RETAINER-FLAT",
+   "priority": 28,
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py",
+   "title": "Limb retainers without the step under the flange",
+   "spec": "run2/specs/RETAINER-FLAT.md",
+   "acceptance": [
+    "A yes or no with strength and slip old against new, and exact dimensions to draw if yes."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "LEVER-RING",
+   "priority": 30,
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "The mid arm's screw clear of the trigger pocket, the crank pin better held",
+   "spec": "run2/specs/LEVER-RING.md",
+   "acceptance": [
+    "Exact shapes, margins old against new, clearances and a ready edit script with its own checks; anything that fails stays out with the reason. SMALL-EDITS-CAD applies it."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "SMALL-PARTS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Bolt hold arm, sear cheeks and eccentric bush, better and simpler",
+   "spec": "run2/specs/SMALL-PARTS.md",
+   "acceptance": [
+    "Exact shapes, margins old against new, clearances and a ready edit script with its own checks; anything that fails stays out with the reason. SMALL-EDITS-CAD applies it."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "RISER-FLAT",
+   "priority": 29,
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py",
+   "title": "Risers cut from their two flat sides only, no holes in the edge",
+   "spec": "run2/specs/RISER-FLAT.md",
+   "acceptance": [
+    "A yes or no for the holders and for the clamp, separately, with numbers old against new, and the solids ready to draw if yes."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "LEVER-MAGNET",
+   "priority": 30,
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Two small magnets keep the cocking lever folded",
+   "spec": "run2/specs/LEVER-MAGNET.md",
+   "acceptance": [
+    "Exact shapes, margins old against new, clearances and a ready edit script with its own checks; anything that fails stays out with the reason. SMALL-EDITS-CAD applies it."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "SMALL-EDITS-CAD",
+   "priority": 34,
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "HANDLE-CAD-ASM",
+    "CAD-RESYNC-MOUNT",
+    "LEVER-RING",
+    "LEVER-MAGNET",
+    "SMALL-PARTS",
+    "LEVER-LAND",
+    "FRONT-SAFE"
+   ],
+   "dep_reason": {
+    "HANDLE-CAD-ASM": "it saves the same assemblies",
+    "CAD-RESYNC-MOUNT": "it reads the CAD in; these parts change after it",
+    "LEVER-RING": "its shape and script",
+    "LEVER-MAGNET": "its shape and script",
+    "FRONT-SAFE": "its script for the cushion",
+    "LEVER-LAND": "its script for the plates, if a shape is needed",
+    "SMALL-PARTS": "its shapes and scripts"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Lever ring, magnets, bolt arm and sear go into the CAD together",
+   "spec": "run2/specs/SMALL-EDITS-CAD.md",
+   "acceptance": [
+    "Every change that passed its checks is in the CAD, saved one by one, 0 rebuild errors, one check of the whole bow, one picture old against new per change."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "BODY-PINS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 20,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "The body's cross pins can't walk out, wear parts can be changed",
+   "spec": "run2/specs/BODY-PINS.md",
+   "acceptance": [
+    "Every cross pin has a keeper by shape or stock part, the sear stop block can be changed, the bench sheet has the full build order, one picture old against new per change. No CAD change."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "FRONT-SAFE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 27,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "No screw reaches a limb, no cam on the wrong side, cap screws checked",
+   "spec": "run2/specs/FRONT-SAFE.md",
+   "acceptance": [
+    "No screw can reach a limb, a swapped cam is impossible or obvious, the cap screws have a load and a margin, the bench and string sheets are written, edit scripts ready. No CAD change."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "LEVER-LAND",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 25,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Does the body stand the cocking lever landing on it",
+   "spec": "run2/specs/LEVER-LAND.md",
+   "acceptance": [
+    "The middle plates' margin when the lever lands after cocking is known (two densities, or below u 0.6), yield and 25 000 cycles; if short, a shape at 0.85 or less that is easy to mill, old against new, with its edit script. No CAD change."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "FEWER-SCREWS",
+   "dep_reason": {
+    "RETAINER-FLAT": "the flat edge under the front holder",
+    "RISER-FLAT": "drilled holes or nuts",
+    "SMALL-PARTS": "the bracket's new tongue",
+    "LEVER-RING": "the middle arm's new shape"
+   },
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 24,
+   "deps": [
+    "RETAINER-FLAT",
+    "RISER-FLAT",
+    "SMALL-PARTS",
+    "LEVER-RING"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Fewer screws, and today's front limb holder checked in contact",
+   "spec": "run2/specs/FEWER-SCREWS.md",
+   "acceptance": [
+    "Today's front limb holder has a margin solved in contact at two densities; front holder, bolt hold bracket, body front and lever's middle arm each have a yes or no for fewer screws, with numbers, a picture and, for a yes, an edit script. No CAD change."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "BOW-EDITS-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 23,
+   "deps": [
+    "CAD-RESYNC-MOUNT",
+    "SMALL-EDITS-CAD",
+    "RISER-FLAT",
+    "LIMBCLAMP-ONE",
+    "RETAINER-FLAT",
+    "BODY-PINS",
+    "FEWER-SCREWS"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-MOUNT": "it reads the CAD in; these parts change after it",
+    "SMALL-EDITS-CAD": "it saves the same assemblies and body plates",
+    "RISER-FLAT": "depth of the front hole",
+    "LIMBCLAMP-ONE": "its shape",
+    "RETAINER-FLAT": "its shape",
+    "BODY-PINS": "its shapes",
+    "FEWER-SCREWS": "its shapes"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Limb clamps, limb posts, body pins and fewer screws go into the CAD",
+   "spec": "run2/specs/BOW-EDITS-CAD.md",
+   "acceptance": [
+    "Every change that passed its study is in the CAD, saved one by one, 0 rebuild errors, one check of the whole bow, one picture old against new per change."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-RESYNC-BOW",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "read",
+   "priority": 10,
+   "deps": [
+    "BOW-EDITS-CAD",
+    "CAD-RESYNC-HANDLE"
+   ],
+   "dep_reason": {
+    "BOW-EDITS-CAD": "the parts it reads in",
+    "CAD-RESYNC-HANDLE": "the same data files and scripts"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
+   "title": "The changed bow reaches the twin",
+   "spec": "run2/specs/CAD-RESYNC-BOW.md",
+   "acceptance": [
+    "cad_stale lists none of the changed parts, one shot and one dry fire compared with the loads the parts were judged at, the twin shows the new parts."
+   ],
+   "est_h": 3,
    "mem_class": "heavy",
    "test_budget_min": 20,
    "audit": "full"

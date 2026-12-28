@@ -189,6 +189,7 @@ Machining note (SEAR-CAD): the lug foot R1.5 (Ø3 end mill) and the six R1.0 lug
 centre/cheek layer steps a bull-nose cutter ≥ R0.25.
 
 ## 6. Handling (from SEAR-CAD Part D item 7, Gabriel 12-18, and NUT-CATCH-REAL)
+- **After the click keep your hand on the lever until it stops pushing (about 6 cm at the grip, hand calculation), then swing it home gently.** Letting go right after the click can bend the body (simulated, not tried; `docs/handoffs/LEVER-LAND.md`).
 - **Letting the string down:** only on the cocking lever: no bolt, hold the lever, Fire, pull the trigger, ease the lever forward. Never by knocking the nut or pushing it dry.
 - **Cocked with a bolt on, and you don't want to shoot** (coordinator 12-24, the safest order we know; **not tried yet**): shoot it into the backstop anyway. Don't take the
   bolt off by hand, and don't pull the lever: the carriage would hit the bolt (it meets it from about 10.4° of lever, `docs/bolt/carriage/HANG.md`).
@@ -212,3 +213,25 @@ centre/cheek layer steps a bull-nose cutter ≥ R0.25.
 
 [1: NUT-CATCH-REAL. 2: SAFE-NEW F8, Safe cannot go in with the trigger pulled 0.5° or more past the frame zero (about 1.5° from rest). 3: hand reasoning, SAFE-REAL: line 2 checks
 the trigger only, line 3 checks that the nut carries the string. The review's third line, pulling the trigger on Safe, stays on the bench (7b).]
+
+## 8. Building the bow half: where a wrong part looks right (FRONT-SAFE, 12-27)
+Loads are `simulated`, screw sums are by hand; nothing has been tried yet. Bow at rest, never cocked. String and cables on and off: `docs/strings/BUILD_STRINGS.md` section 8.
+
+**Never shoot without a bolt:** the string whips over and around the front and middle of the bow, up to 10 cm above it, the bolt guide can be thrown upward, and the string or a cable may break; keep face and fingers away
+from above the bow, from the stowed lever and from the cams. If it happens, replace string and cables, and check the guide, the hold-down arm's screw and the plate edges before the next shot. **A broken cord's ends are not covered by any
+simulation:** where they fly is not known, so eye protection at every shot. [DRYFIRE-HITS]
+
+1. **Cams: dot up on both sides, string level with the nut's groove.** A cam put on the other side turned over fits perfectly, but the string then runs about 4 mm too low. No dot in sight = wrong side.
+2. **Axle caps, eight screws: M4 x 10 socket head, grade 12.9, 2.8 N·m** (about 5.7 kg at the end of a 50 mm key). *New caps, 6.5 thick; waiting for Gabriel's yes.*
+   - Tap the clamp's holes (4.0 deep) to the bottom with a bottoming tap ground flat at its end. **Test without the cap: the screw must turn in 3.6 mm by hand** (6.4 left standing). It stops earlier: shorten its tip
+     by what is missing, but keep 3.1 mm of thread. A screw that bottoms feels tight and leaves the cap loose; an M4 x 12 always does, an M4 x 8 holds on 1.5 mm.
+   - Cap face to face on the clamp, no gap. Thread clean and dry, one drop of blue threadlocker, the two screws in turn, twice. Paint a line across head and cap.
+   - **Look at the eight paint lines after the first 10 shots, then at every session.** Lines straight: don't touch them, turning the screw again breaks the threadlocker. A line moved or a gap at the cap: bow at rest, limbs strapped,
+     clean, new drop, tighten again.
+   - After a dry fire: eight new screws, and look for a gap at each cap.
+   - *Old caps with M3 x 8 countersunk:* 12.9 only, 1.2 N·m. They are fine for shooting but **bend in a dry fire** and have only 2 mm of thread; an M3 x 10 bottoms, an M3 x 6 holds on nothing.
+3. **Limb cushions: no screw.** Pull the printed stud through the holder's hole from the inside until its head snaps out. If you still have a cushion with a hole: M3 x 8 only, an M3 x 10 presses its steel tip into the limb.
+4. **Rear limb holder: M4 x 8 only.** The rear screw's hole is blind, 8.5 deep: an M4 x 12 reaches exactly its floor (3.5 mm of holder under the head), so it can feel tight with the holder loose. Check that no paper goes under the holder.
+5. **Cable knob: foot (the smaller disc) down in its pocket, lip up, the same size on both sides.** Upside down it stands 1 mm out of its pocket and still tightens. Measure the lip with calipers before fitting: Ø18.0 is the smallest
+   size, Ø20.4 the largest, in steps of 0.4. Write the size on it with a marker.
+6. **Knob screw: 10 N·m on the nut, thread dry or with a drop of blue threadlocker, no grease.** Grease lets the same torque clamp about half as hard again (11.4 kN against 7.8, friction assumed). Never undo it with the cable tight: the knob tips out of its pocket and the cam spins.

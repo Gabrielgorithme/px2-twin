@@ -1,0 +1,46 @@
+{
+ "label": "simulated, exact meshes",
+ "moves": [
+  "bone left",
+  "wood left",
+  "lever",
+  "lever pin",
+  "lever screw"
+ ],
+ "taken_off_first": [
+  "long link left",
+  "set screw A0",
+  "set screw A",
+  "set screw B0 left",
+  "set screw B0 right",
+  "set screw B left",
+  "set screw B right",
+  "lever screw",
+  "clamp screw 1",
+  "clamp screw 2",
+  "clamp screw 3"
+ ],
+ "handle": {
+  "down": {
+   "overlaps_mm3_before_moving": {},
+   "worst_overlap_mm3_at_mm_out": {
+    "bone left / SliderBody_MidPlate2#1": [
+     570.71,
+     3.5
+    ],
+    "bone left / body left": [
+     79.42,
+     6.5
+    ],
+    "bone left / cheek left": [
+     47.49,
+     13.0
+    ]
+   }
+  },
+  "folded": {
+   "overlaps_mm3_before_moving": {},
+   "worst_overlap_mm3_at_mm_out": {}
+  }
+ }
+}

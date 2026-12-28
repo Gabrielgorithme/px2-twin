@@ -1,0 +1,5480 @@
+{
+ "ways": {
+  "square, from the rear (30.2 deep, drawing of 12-27 17:54)": {
+   "geometry": {
+    "out": [
+     30.7,
+     31,
+     31.5
+    ],
+    "deep": 30.2,
+    "area": 386.0,
+    "wall_len": 14.0,
+    "arm_h": 30.2,
+    "arm_l": 14.0
+   },
+   "nominal, tip": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 4,
+     "layers": 8,
+     "min": 4.0,
+     "wall_err": 0.0986,
+     "scatter": 0.00194,
+     "stress_MPa": 705.0,
+     "peak_N": 67.0
+    },
+    "walls": {
+     "band": 8,
+     "left_after_pass": [
+      0.048,
+      0.02
+     ],
+     "second_sings": true,
+     "stress_MPa": 618.0,
+     "bands": 4,
+     "min": 0.6,
+     "arm_N_per_mm_at_least": 1140.0,
+     "arm_gives_at_most": 0.0281
+    }
+   },
+   "hard, tip": {
+    "rough": {
+     "side": 0.2,
+     "step": 0.1,
+     "ap": 0.1,
+     "layers": 302,
+     "min": 301.6,
+     "wall_err": 0.0567,
+     "scatter": 0.0356,
+     "stress_MPa": 348.0,
+     "peak_N": 33.1
+    },
+    "walls": null
+   },
+   "kind, tip": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 11,
+     "layers": 3,
+     "min": 1.5,
+     "wall_err": 0.0894,
+     "scatter": 0.00205,
+     "stress_MPa": 784.0,
+     "peak_N": 74.5
+    },
+    "walls": {
+     "band": 11,
+     "left_after_pass": [
+      0.03,
+      0.014
+     ],
+     "second_sings": false,
+     "stress_MPa": 427.0,
+     "bands": 3,
+     "min": 0.5,
+     "arm_N_per_mm_at_least": 1140.0,
+     "arm_gives_at_most": 0.0281
+    }
+   },
+   "nominal, long8": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 8,
+     "layers": 4,
+     "min": 2.0,
+     "wall_err": 0.14,
+     "scatter": 0.00292,
+     "stress_MPa": 725.0,
+     "peak_N": 94.7
+    },
+    "walls": {
+     "band": 8,
+     "left_after_pass": [
+      0.045,
+      0.016
+     ],
+     "second_sings": true,
+     "stress_MPa": 441.0,
+     "bands": 4,
+     "min": 0.6,
+     "arm_N_per_mm_at_least": 1140.0,
+     "arm_gives_at_most": 0.0281
+    }
+   },
+   "hard, long8": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 0.1,
+     "layers": 302,
+     "min": 150.8,
+     "wall_err": 0.02,
+     "scatter": 0.0373,
+     "stress_MPa": 257.0,
+     "peak_N": 33.6
+    },
+    "walls": null
+   },
+   "nominal, long10": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 4,
+     "layers": 8,
+     "min": 4.0,
+     "wall_err": 0.0862,
+     "scatter": 0.00156,
+     "stress_MPa": 614.0,
+     "peak_N": 64.2
+    },
+    "walls": {
+     "band": 8,
+     "left_after_pass": [
+      0.046,
+      0.025
+     ],
+     "second_sings": true,
+     "stress_MPa": 551.0,
+     "bands": 4,
+     "min": 0.6,
+     "arm_N_per_mm_at_least": 1140.0,
+     "arm_gives_at_most": 0.0281
+    }
+   },
+   "hard, long10": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 0.1,
+     "layers": 302,
+     "min": 150.8,
+     "wall_err": 0.0257,
+     "scatter": 0.0328,
+     "stress_MPa": 293.0,
+     "peak_N": 30.7
+    },
+    "walls": null
+   },
+   "nominal, long12": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 4,
+     "layers": 8,
+     "min": 4.0,
+     "wall_err": 0.085,
+     "scatter": 0.00163,
+     "stress_MPa": 681.0,
+     "peak_N": 59.3
+    },
+    "walls": {
+     "band": 11,
+     "left_after_pass": [
+      0.054,
+      0.03
+     ],
+     "second_sings": true,
+     "stress_MPa": 744.0,
+     "bands": 3,
+     "min": 0.5,
+     "arm_N_per_mm_at_least": 1140.0,
+     "arm_gives_at_most": 0.0281
+    }
+   },
+   "hard, long12": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 0.1,
+     "layers": 302,
+     "min": 150.8,
+     "wall_err": 0.0298,
+     "scatter": 0.0358,
+     "stress_MPa": 364.0,
+     "peak_N": 31.7
+    },
+    "walls": null
+   },
+   "nominal, long16": {
+    "rough": {
+     "side": 0.1,
+     "step": 0.05,
+     "ap": 4,
+     "layers": 8,
+     "min": 16.0,
+     "wall_err": 0.0494,
+     "scatter": 0.000313,
+     "stress_MPa": 750.0,
+     "peak_N": 49.0
+    },
+    "walls": {
+     "band": 2,
+     "left_after_pass": [
+      0.034,
+      0.016
+     ],
+     "second_sings": true,
+     "stress_MPa": 642.0,
+     "bands": 16,
+     "min": 2.6,
+     "arm_N_per_mm_at_least": 1140.0,
+     "arm_gives_at_most": 0.0281
+    }
+   },
+   "hard, long16": {
+    "rough": {
+     "side": 0.2,
+     "step": 0.1,
+     "ap": 0.1,
+     "layers": 302,
+     "min": 301.6,
+     "wall_err": 0.0444,
+     "scatter": 0.0277,
+     "stress_MPa": 721.0,
+     "peak_N": 47.1
+    },
+    "walls": null
+   },
+   "nominal, long20": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 0.5,
+     "layers": 61,
+     "min": 30.5,
+     "wall_err": 0.0344,
+     "scatter": 0.00144,
+     "stress_MPa": 780.0,
+     "peak_N": 40.8
+    },
+    "walls": null
+   },
+   "hard, long20": {
+    "rough": {
+     "side": 0.1,
+     "step": 0.05,
+     "ap": 0.1,
+     "layers": 302,
+     "min": 603.1,
+     "wall_err": 0.0606,
+     "scatter": 0.0295,
+     "stress_MPa": 697.0,
+     "peak_N": 36.4
+    },
+    "walls": null
+   }
+  },
+  "the same, set 32 out": {
+   "geometry": {
+    "out": [
+     31.5,
+     32,
+     32.5
+    ],
+    "deep": 30.2,
+    "area": 386.0,
+    "wall_len": 14.0,
+    "arm_h": 30.2,
+    "arm_l": 14.0
+   },
+   "nominal, tip": {
+    "rough": {
+     "side": 0.1,
+     "step": 0.05,
+     "ap": 11,
+     "layers": 3,
+     "min": 6.0,
+     "wall_err": 0.0995,
+     "scatter": 0.00226,
+     "stress_MPa": 797.0,
+     "peak_N": 75.8
+    },
+    "walls": {
+     "band": 6,
+     "left_after_pass": [
+      0.052,
+      0.024
+     ],
+     "second_sings": true,
+     "stress_MPa": 752.0,
+     "bands": 6,
+     "min": 1.0,
+     "arm_N_per_mm_at_least": 1140.0,
+     "arm_gives_at_most": 0.0281
+    }
+   },
+   "hard, tip": {
+    "rough": {
+     "side": 0.2,
+     "step": 0.1,
+     "ap": 0.1,
+     "layers": 302,
+     "min": 301.6,
+     "wall_err": 0.0567,
+     "scatter": 0.038,
+     "stress_MPa": 479.0,
+     "peak_N": 45.5
+    },
+    "walls": null
+   },
+   "kind, tip": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 11,
+     "layers": 3,
+     "min": 1.5,
+     "wall_err": 0.0966,
+     "scatter": 0.00254,
+     "stress_MPa": 789.0,
+     "peak_N": 75.0
+    },
+    "walls": {
+     "band": 11,
+     "left_after_pass": [
+      0.033,
+      0.016
+     ],
+     "second_sings": false,
+     "stress_MPa": 432.0,
+     "bands": 3,
+     "min": 0.5,
+     "arm_N_per_mm_at_least": 1140.0,
+     "arm_gives_at_most": 0.0281
+    }
+   },
+   "nominal, long8": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 2,
+     "layers": 16,
+     "min": 8.0,
+     "wall_err": 0.0828,
+     "scatter": 0.000972,
+     "stress_MPa": 513.0,
+     "peak_N": 67.1
+    },
+    "walls": {
+     "band": 8,
+     "left_after_pass": [
+      0.047,
+      0.011
+     ],
+     "second_sings": true,
+     "stress_MPa": 455.0,
+     "bands": 4,
+     "min": 0.6,
+     "arm_N_per_mm_at_least": 1140.0,
+     "arm_gives_at_most": 0.0281
+    }
+   },
+   "nominal, long10": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 4,
+     "layers": 8,
+     "min": 4.0,
+     "wall_err": 0.0931,
+     "scatter": 0.00159,
+     "stress_MPa": 645.0,
+     "peak_N": 67.4
+    },
+    "walls": {
+     "band": 8,
+     "left_after_pass": [
+      0.047,
+      0.018
+     ],
+     "second_sings": true,
+     "stress_MPa": 566.0,
+     "bands": 4,
+     "min": 0.6,
+     "arm_N_per_mm_at_least": 1140.0,
+     "arm_gives_at_most": 0.0281
+    }
+   },
+   "nominal, long12": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 4,
+     "layers": 8,
+     "min": 4.0,
+     "wall_err": 0.0954,
+     "scatter": 0.00191,
+     "stress_MPa": 759.0,
+     "peak_N": 66.1
+    },
+    "walls": {
+     "band": 8,
+     "left_after_pass": [
+      0.048,
+      0.02
+     ],
+     "second_sings": true,
+     "stress_MPa": 675.0,
+     "bands": 4,
+     "min": 0.6,
+     "arm_N_per_mm_at_least": 1140.0,
+     "arm_gives_at_most": 0.0281
+    }
+   }
+  },
+  "tilted, from behind (27.4 deep)": {
+   "geometry": {
+    "out": [
+     28,
+     29,
+     30
+    ],
+    "deep": 27.4,
+    "area": 332.0,
+    "wall_len": 16.4,
+    "arm_h": 27.4,
+    "arm_l": 16.4
+   },
+   "nominal, tip": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 4,
+     "layers": 7,
+     "min": 3.3,
+     "wall_err": 0.0836,
+     "scatter": 0.00168,
+     "stress_MPa": 590.0,
+     "peak_N": 56.1
+    },
+    "walls": {
+     "band": 11,
+     "left_after_pass": [
+      0.053,
+      0.029
+     ],
+     "second_sings": true,
+     "stress_MPa": 624.0,
+     "bands": 3,
+     "min": 0.5,
+     "arm_N_per_mm_at_least": 1790.0,
+     "arm_gives_at_most": 0.0179
+    }
+   },
+   "hard, tip": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 0.1,
+     "layers": 274,
+     "min": 129.7,
+     "wall_err": 0.0288,
+     "scatter": 0.0381,
+     "stress_MPa": 341.0,
+     "peak_N": 32.4
+    },
+    "walls": null
+   },
+   "kind, tip": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 11,
+     "layers": 3,
+     "min": 1.4,
+     "wall_err": 0.0778,
+     "scatter": 0.00161,
+     "stress_MPa": 764.0,
+     "peak_N": 72.6
+    },
+    "walls": {
+     "band": 11,
+     "left_after_pass": [
+      0.027,
+      0.012
+     ],
+     "second_sings": false,
+     "stress_MPa": 361.0,
+     "bands": 3,
+     "min": 0.5,
+     "arm_N_per_mm_at_least": 1790.0,
+     "arm_gives_at_most": 0.0179
+    }
+   }
+  },
+  "square, from below (13.9 deep)": {
+   "geometry": {
+    "out": [
+     15,
+     16,
+     17
+    ],
+    "deep": 13.9,
+    "area": 314.0,
+    "wall_len": 28.0,
+    "arm_h": 13.9,
+    "arm_l": 28.0
+   },
+   "nominal, tip": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 6,
+     "layers": 3,
+     "min": 2.6,
+     "wall_err": 0.0506,
+     "scatter": 4.75e-05,
+     "stress_MPa": 742.0,
+     "peak_N": 69.3
+    },
+    "walls": {
+     "band": 11,
+     "left_after_pass": [
+      0.028,
+      0.013
+     ],
+     "second_sings": false,
+     "stress_MPa": 419.0,
+     "bands": 2,
+     "min": 0.5,
+     "arm_N_per_mm_at_least": 23400.0,
+     "arm_gives_at_most": 0.00137
+    }
+   },
+   "hard, tip": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 0.7,
+     "layers": 20,
+     "min": 17.6,
+     "wall_err": 0.0316,
+     "scatter": 0.0121,
+     "stress_MPa": 786.0,
+     "peak_N": 74.7
+    },
+    "walls": null
+   },
+   "kind, tip": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 11,
+     "layers": 2,
+     "min": 1.8,
+     "wall_err": 0.0234,
+     "scatter": 1.77e-05,
+     "stress_MPa": 554.0,
+     "peak_N": 52.7
+    },
+    "walls": {
+     "band": 11,
+     "left_after_pass": [
+      0.009,
+      0.002
+     ],
+     "second_sings": false,
+     "stress_MPa": 244.0,
+     "bands": 2,
+     "min": 0.5,
+     "arm_N_per_mm_at_least": 23400.0,
+     "arm_gives_at_most": 0.00137
+    }
+   },
+   "nominal, long12": {
+    "rough": {
+     "side": 0.2,
+     "step": 0.1,
+     "ap": 8,
+     "layers": 2,
+     "min": 3.5,
+     "wall_err": 0.04,
+     "scatter": 3.93e-05,
+     "stress_MPa": 614.0,
+     "peak_N": 52.2
+    },
+    "walls": {
+     "band": 11,
+     "left_after_pass": [
+      0.028,
+      0.013
+     ],
+     "second_sings": false,
+     "stress_MPa": 457.0,
+     "bands": 2,
+     "min": 0.5,
+     "arm_N_per_mm_at_least": 23400.0,
+     "arm_gives_at_most": 0.00137
+    }
+   },
+   "hard, long12": {
+    "rough": {
+     "side": 0.4,
+     "step": 0.2,
+     "ap": 0.5,
+     "layers": 28,
+     "min": 24.7,
+     "wall_err": 0.0218,
+     "scatter": 0.00553,
+     "stress_MPa": 515.0,
+     "peak_N": 44.8
+    },
+    "walls": null
+   }
+  }
+ },
+ "test": {
+  "20 out, nominal, long10": {
+   "push_10N_at_tip_mm": 0.0122,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00435,
+      6.72e-12,
+      159.0
+     ],
+     "worst": [
+      0.00473,
+      5.29e-11,
+      201.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0104,
+      1.54e-05,
+      254.0
+     ],
+     "worst": [
+      0.0116,
+      1.54e-05,
+      272.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0125,
+      1.85e-05,
+      246.0
+     ],
+     "worst": [
+      0.0139,
+      2.29e-05,
+      268.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0169,
+      2.18e-05,
+      260.0
+     ],
+     "worst": [
+      0.0183,
+      3.79e-05,
+      287.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0254,
+      4.03e-05,
+      380.0
+     ],
+     "worst": [
+      0.0272,
+      4.25e-05,
+      395.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0296,
+      2.48e-05,
+      378.0
+     ],
+     "worst": [
+      0.0315,
+      3.98e-05,
+      397.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.00223,
+      4.6e-11,
+      46.6
+     ],
+     "worst": [
+      0.00234,
+      5.08e-11,
+      47.4
+     ]
+    },
+    "0.2": {
+     "holds": true,
+     "exact": [
+      0.00429,
+      3.22e-07,
+      84.3
+     ],
+     "worst": [
+      0.019,
+      0.0128,
+      608.0
+     ]
+    },
+    "0.3": {
+     "holds": false,
+     "exact": [
+      0.00638,
+      7.86e-06,
+      123.0
+     ],
+     "worst": [
+      0.028,
+      0.0199,
+      873.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0106,
+      2.81e-05,
+      172.0
+     ],
+     "worst": [
+      0.0112,
+      2.81e-05,
+      175.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0185,
+      2.59e-05,
+      243.0
+     ],
+     "worst": [
+      0.0196,
+      4.62e-05,
+      254.0
+     ]
+    }
+   }
+  },
+  "20 out, hard, long10": {
+   "push_10N_at_tip_mm": 0.0237,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.0123,
+      0.00468,
+      314.0
+     ],
+     "worst": [
+      0.0193,
+      0.0211,
+      539.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0332,
+      0.00011,
+      416.0
+     ],
+     "worst": [
+      0.0365,
+      0.027,
+      654.0
+     ]
+    },
+    "2": {
+     "holds": false,
+     "exact": [
+      0.0465,
+      8.8e-05,
+      482.0
+     ],
+     "worst": [
+      0.0499,
+      0.0512,
+      934.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": false,
+     "exact": [
+      0.0509,
+      0.0426,
+      1290.0
+     ],
+     "worst": [
+      0.0585,
+      0.0494,
+      1520.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": false,
+     "exact": [
+      0.0143,
+      0.0969,
+      1830.0
+     ],
+     "worst": [
+      0.0462,
+      0.114,
+      1830.0
+     ]
+    }
+   }
+  },
+  "20 out, kind, long10": {
+   "push_10N_at_tip_mm": 0.00719,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00196,
+      0.0,
+      99.0
+     ],
+     "worst": [
+      0.0022,
+      2.04e-11,
+      128.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.00463,
+      7.26e-10,
+      161.0
+     ],
+     "worst": [
+      0.00531,
+      7.63e-06,
+      173.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.00524,
+      2.56e-08,
+      159.0
+     ],
+     "worst": [
+      0.00602,
+      1.09e-05,
+      177.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.00625,
+      5.22e-08,
+      164.0
+     ],
+     "worst": [
+      0.0071,
+      1.34e-05,
+      190.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.00956,
+      5.77e-06,
+      250.0
+     ],
+     "worst": [
+      0.0106,
+      1.04e-05,
+      264.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0106,
+      6.2e-06,
+      252.0
+     ],
+     "worst": [
+      0.0117,
+      1.36e-05,
+      270.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.000988,
+      0.0,
+      30.2
+     ],
+     "worst": [
+      0.00109,
+      3.11e-11,
+      30.9
+     ]
+    },
+    "0.2": {
+     "holds": true,
+     "exact": [
+      0.00194,
+      0.0,
+      59.1
+     ],
+     "worst": [
+      0.00211,
+      2.35e-07,
+      60.9
+     ]
+    },
+    "0.3": {
+     "holds": true,
+     "exact": [
+      0.00287,
+      9.52e-08,
+      86.4
+     ],
+     "worst": [
+      0.00314,
+      3.91e-07,
+      89.0
+     ]
+    },
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00467,
+      3.59e-06,
+      137.0
+     ],
+     "worst": [
+      0.00507,
+      5.07e-06,
+      140.0
+     ]
+    },
+    "0.7": {
+     "holds": true,
+     "exact": [
+      0.00637,
+      3.52e-09,
+      187.0
+     ],
+     "worst": [
+      0.0069,
+      4.1e-06,
+      189.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.00406,
+      0.0,
+      111.0
+     ],
+     "worst": [
+      0.00443,
+      1.31e-10,
+      115.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.00674,
+      4.58e-08,
+      164.0
+     ],
+     "worst": [
+      0.00735,
+      7.88e-06,
+      172.0
+     ]
+    }
+   }
+  },
+  "20 out, nominal, long12": {
+   "push_10N_at_tip_mm": 0.0129,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00444,
+      4.09e-11,
+      177.0
+     ],
+     "worst": [
+      0.00498,
+      7.51e-10,
+      237.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.011,
+      1.15e-05,
+      279.0
+     ],
+     "worst": [
+      0.0123,
+      2.36e-05,
+      325.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0136,
+      1.87e-05,
+      307.0
+     ],
+     "worst": [
+      0.0147,
+      3.86e-05,
+      321.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0179,
+      4.05e-05,
+      314.0
+     ],
+     "worst": [
+      0.0191,
+      4.05e-05,
+      341.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0267,
+      4.75e-05,
+      443.0
+     ],
+     "worst": [
+      0.0285,
+      5.21e-05,
+      466.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.031,
+      2.85e-05,
+      448.0
+     ],
+     "worst": [
+      0.0329,
+      4.31e-05,
+      471.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0395,
+      2.62e-05,
+      516.0
+     ],
+     "worst": [
+      0.0418,
+      5.71e-05,
+      536.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.00232,
+      5.39e-11,
+      54.3
+     ],
+     "worst": [
+      0.00245,
+      1.43e-06,
+      56.0
+     ]
+    },
+    "0.2": {
+     "holds": true,
+     "exact": [
+      0.00452,
+      1.26e-06,
+      101.0
+     ],
+     "worst": [
+      0.0201,
+      0.0131,
+      649.0
+     ]
+    },
+    "0.3": {
+     "holds": false,
+     "exact": [
+      0.00674,
+      6.05e-06,
+      149.0
+     ],
+     "worst": [
+      0.0276,
+      0.0202,
+      1020.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0111,
+      1.29e-05,
+      198.0
+     ],
+     "worst": [
+      0.0119,
+      3.39e-05,
+      208.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0193,
+      2.71e-05,
+      284.0
+     ],
+     "worst": [
+      0.0204,
+      4.49e-05,
+      304.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0246,
+      3.33e-05,
+      327.0
+     ],
+     "worst": [
+      0.0261,
+      4.34e-05,
+      344.0
+     ]
+    }
+   }
+  },
+  "20 out, hard, long12": {
+   "push_10N_at_tip_mm": 0.0248,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.0078,
+      0.00909,
+      453.0
+     ],
+     "worst": [
+      0.0197,
+      0.028,
+      730.0
+     ]
+    },
+    "1": {
+     "holds": false,
+     "exact": [
+      0.0372,
+      4.88e-05,
+      527.0
+     ],
+     "worst": [
+      0.0389,
+      0.0435,
+      922.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": false,
+     "exact": [
+      0.0361,
+      0.0288,
+      973.0
+     ],
+     "worst": [
+      0.0657,
+      0.0571,
+      1960.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": false,
+     "exact": [
+      0.021,
+      0.0686,
+      1240.0
+     ],
+     "worst": [
+      0.0475,
+      0.104,
+      1920.0
+     ]
+    }
+   }
+  },
+  "20 out, kind, long12": {
+   "push_10N_at_tip_mm": 0.00767,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00215,
+      2.67e-12,
+      125.0
+     ],
+     "worst": [
+      0.00237,
+      1.59e-11,
+      149.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.00514,
+      1.49e-06,
+      201.0
+     ],
+     "worst": [
+      0.00578,
+      9.53e-06,
+      210.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.00571,
+      2.72e-06,
+      195.0
+     ],
+     "worst": [
+      0.00649,
+      1.22e-05,
+      215.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.00676,
+      2.23e-06,
+      205.0
+     ],
+     "worst": [
+      0.00753,
+      1.4e-05,
+      226.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0103,
+      7.81e-06,
+      305.0
+     ],
+     "worst": [
+      0.0113,
+      1.4e-05,
+      314.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0113,
+      1.07e-05,
+      305.0
+     ],
+     "worst": [
+      0.0123,
+      1.57e-05,
+      319.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0139,
+      1.07e-05,
+      351.0
+     ],
+     "worst": [
+      0.0152,
+      2.19e-05,
+      366.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.00107,
+      1.86e-11,
+      36.3
+     ],
+     "worst": [
+      0.00115,
+      3.31e-11,
+      37.1
+     ]
+    },
+    "0.2": {
+     "holds": true,
+     "exact": [
+      0.00207,
+      0.0,
+      70.7
+     ],
+     "worst": [
+      0.00225,
+      6.81e-08,
+      73.1
+     ]
+    },
+    "0.3": {
+     "holds": true,
+     "exact": [
+      0.00307,
+      8.78e-08,
+      104.0
+     ],
+     "worst": [
+      0.00334,
+      3.76e-06,
+      107.0
+     ]
+    },
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00498,
+      2.51e-06,
+      164.0
+     ],
+     "worst": [
+      0.00538,
+      4.65e-06,
+      168.0
+     ]
+    },
+    "0.7": {
+     "holds": true,
+     "exact": [
+      0.00678,
+      9.39e-07,
+      225.0
+     ],
+     "worst": [
+      0.00731,
+      2.81e-06,
+      228.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.00434,
+      0.0,
+      136.0
+     ],
+     "worst": [
+      0.00471,
+      1.62e-10,
+      138.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.00714,
+      5.6e-06,
+      196.0
+     ],
+     "worst": [
+      0.00775,
+      8.91e-06,
+      205.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0088,
+      6.94e-06,
+      226.0
+     ],
+     "worst": [
+      0.00958,
+      1.05e-05,
+      231.0
+     ]
+    }
+   }
+  },
+  "30 out, nominal, long10": {
+   "push_10N_at_tip_mm": 0.0221,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.0126,
+      6.25e-05,
+      152.0
+     ],
+     "worst": [
+      0.0219,
+      0.000128,
+      291.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0253,
+      2.79e-05,
+      243.0
+     ],
+     "worst": [
+      0.0329,
+      0.00018,
+      378.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0276,
+      5.24e-05,
+      254.0
+     ],
+     "worst": [
+      0.0325,
+      0.000181,
+      314.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0332,
+      7.51e-05,
+      273.0
+     ],
+     "worst": [
+      0.0402,
+      0.000146,
+      378.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0497,
+      0.000433,
+      402.0
+     ],
+     "worst": [
+      0.0572,
+      0.000746,
+      503.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0552,
+      0.000771,
+      431.0
+     ],
+     "worst": [
+      0.0605,
+      0.00104,
+      470.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.0349,
+      0.0267,
+      451.0
+     ],
+     "worst": [
+      0.037,
+      0.0284,
+      468.0
+     ]
+    },
+    "0.2": {
+     "holds": false,
+     "exact": [
+      0.0632,
+      0.0493,
+      943.0
+     ],
+     "worst": [
+      0.0758,
+      0.057,
+      954.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.023,
+      0.000101,
+      204.0
+     ],
+     "worst": [
+      0.0277,
+      0.000135,
+      294.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0357,
+      9.72e-05,
+      300.0
+     ],
+     "worst": [
+      0.0389,
+      0.000262,
+      386.0
+     ]
+    }
+   }
+  },
+  "30 out, hard, long10": {
+   "push_10N_at_tip_mm": 0.0349,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": false,
+     "exact": [
+      0.037,
+      0.041,
+      403.0
+     ],
+     "worst": [
+      0.132,
+      0.0886,
+      1330.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": false,
+     "exact": [
+      0.111,
+      0.0889,
+      1510.0
+     ],
+     "worst": [
+      9.0,
+      9.0,
+      9000000000.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": false,
+     "exact": [
+      0.0542,
+      0.00754,
+      382.0
+     ],
+     "worst": [
+      0.0673,
+      0.221,
+      2410.0
+     ]
+    }
+   }
+  },
+  "30 out, kind, long10": {
+   "push_10N_at_tip_mm": 0.0163,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00703,
+      2.94e-05,
+      111.0
+     ],
+     "worst": [
+      0.01,
+      4.01e-05,
+      163.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0131,
+      2.87e-05,
+      167.0
+     ],
+     "worst": [
+      0.0164,
+      4.87e-05,
+      225.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0142,
+      2.54e-05,
+      185.0
+     ],
+     "worst": [
+      0.0158,
+      7.59e-05,
+      202.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0156,
+      4.45e-05,
+      192.0
+     ],
+     "worst": [
+      0.0184,
+      6.15e-05,
+      229.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0237,
+      3.88e-05,
+      279.0
+     ],
+     "worst": [
+      0.0269,
+      6.38e-05,
+      323.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0255,
+      5.83e-05,
+      300.0
+     ],
+     "worst": [
+      0.0279,
+      6.72e-05,
+      313.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.00267,
+      1.73e-07,
+      33.0
+     ],
+     "worst": [
+      0.00946,
+      0.00643,
+      120.0
+     ]
+    },
+    "0.2": {
+     "holds": true,
+     "exact": [
+      0.0193,
+      0.0151,
+      313.0
+     ],
+     "worst": [
+      0.0266,
+      0.0194,
+      348.0
+     ]
+    },
+    "0.3": {
+     "holds": true,
+     "exact": [
+      0.0342,
+      0.027,
+      509.0
+     ],
+     "worst": [
+      0.0394,
+      0.0307,
+      516.0
+     ]
+    },
+    "0.5": {
+     "holds": false,
+     "exact": [
+      0.0541,
+      0.0494,
+      866.0
+     ],
+     "worst": [
+      0.072,
+      0.0552,
+      877.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.011,
+      5.88e-05,
+      149.0
+     ],
+     "worst": [
+      0.0129,
+      8.51e-05,
+      171.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0168,
+      5.55e-05,
+      219.0
+     ],
+     "worst": [
+      0.0184,
+      7.55e-05,
+      243.0
+     ]
+    }
+   }
+  },
+  "30 out, nominal, long12": {
+   "push_10N_at_tip_mm": 0.0227,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.0133,
+      6.54e-05,
+      177.0
+     ],
+     "worst": [
+      0.0201,
+      0.000153,
+      303.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0258,
+      4.77e-05,
+      285.0
+     ],
+     "worst": [
+      0.0325,
+      0.000213,
+      402.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0288,
+      8.02e-05,
+      312.0
+     ],
+     "worst": [
+      0.0321,
+      0.000192,
+      371.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0341,
+      9.3e-05,
+      330.0
+     ],
+     "worst": [
+      0.0394,
+      0.000175,
+      404.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.051,
+      0.000152,
+      476.0
+     ],
+     "worst": [
+      0.0571,
+      0.000748,
+      562.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0567,
+      0.00016,
+      513.0
+     ],
+     "worst": [
+      0.061,
+      0.00101,
+      539.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0722,
+      0.000354,
+      613.0
+     ],
+     "worst": [
+      0.0788,
+      0.00152,
+      679.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.0342,
+      0.0283,
+      553.0
+     ],
+     "worst": [
+      0.0387,
+      0.0301,
+      553.0
+     ]
+    },
+    "0.2": {
+     "holds": false,
+     "exact": [
+      0.0583,
+      0.0535,
+      1120.0
+     ],
+     "worst": [
+      0.066,
+      0.0573,
+      1290.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0235,
+      0.00011,
+      251.0
+     ],
+     "worst": [
+      0.0272,
+      0.000145,
+      322.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0367,
+      0.000125,
+      369.0
+     ],
+     "worst": [
+      0.0398,
+      0.000275,
+      457.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0461,
+      0.000104,
+      406.0
+     ],
+     "worst": [
+      0.0501,
+      0.000218,
+      472.0
+     ]
+    }
+   }
+  },
+  "30 out, hard, long12": {
+   "push_10N_at_tip_mm": 0.0359,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": false,
+     "exact": [
+      0.033,
+      0.0567,
+      568.0
+     ],
+     "worst": [
+      0.063,
+      0.0984,
+      1070.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": false,
+     "exact": [
+      9.0,
+      9.0,
+      9000000000.0
+     ],
+     "worst": [
+      9.0,
+      9.0,
+      9000000000.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": false,
+     "exact": [
+      0.0687,
+      0.00139,
+      413.0
+     ],
+     "worst": [
+      0.0687,
+      0.214,
+      2560.0
+     ]
+    }
+   }
+  },
+  "30 out, kind, long12": {
+   "push_10N_at_tip_mm": 0.0168,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00747,
+      3.89e-05,
+      140.0
+     ],
+     "worst": [
+      0.00973,
+      4.22e-05,
+      190.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0134,
+      2.74e-05,
+      201.0
+     ],
+     "worst": [
+      0.0165,
+      4.87e-05,
+      256.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0148,
+      3.93e-05,
+      228.0
+     ],
+     "worst": [
+      0.0162,
+      8.35e-05,
+      244.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.016,
+      4.45e-05,
+      232.0
+     ],
+     "worst": [
+      0.0184,
+      6.21e-05,
+      261.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0243,
+      4.54e-05,
+      336.0
+     ],
+     "worst": [
+      0.0272,
+      6.99e-05,
+      374.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0261,
+      5.55e-05,
+      361.0
+     ],
+     "worst": [
+      0.0283,
+      7.41e-05,
+      367.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0328,
+      0.000131,
+      428.0
+     ],
+     "worst": [
+      0.0361,
+      0.000131,
+      459.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.00283,
+      1.93e-06,
+      39.6
+     ],
+     "worst": [
+      0.00938,
+      0.00624,
+      151.0
+     ]
+    },
+    "0.2": {
+     "holds": true,
+     "exact": [
+      0.019,
+      0.0142,
+      339.0
+     ],
+     "worst": [
+      0.0273,
+      0.0194,
+      417.0
+     ]
+    },
+    "0.3": {
+     "holds": true,
+     "exact": [
+      0.0297,
+      0.0266,
+      592.0
+     ],
+     "worst": [
+      0.0386,
+      0.032,
+      623.0
+     ]
+    },
+    "0.5": {
+     "holds": false,
+     "exact": [
+      0.0546,
+      0.0511,
+      1050.0
+     ],
+     "worst": [
+      0.0702,
+      0.057,
+      1050.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0114,
+      6.34e-05,
+      185.0
+     ],
+     "worst": [
+      0.0129,
+      8.49e-05,
+      200.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0173,
+      5.65e-05,
+      270.0
+     ],
+     "worst": [
+      0.0188,
+      7.05e-05,
+      291.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0213,
+      8.23e-05,
+      291.0
+     ],
+     "worst": [
+      0.0232,
+      0.000123,
+      312.0
+     ]
+    }
+   }
+  },
+  "20 out, nominal, long13": {
+   "push_10N_at_tip_mm": 0.0133,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00471,
+      5.43e-11,
+      185.0
+     ],
+     "worst": [
+      0.00516,
+      1.45e-08,
+      260.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0115,
+      1.19e-05,
+      292.0
+     ],
+     "worst": [
+      0.0132,
+      2.83e-05,
+      348.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0142,
+      1.77e-05,
+      326.0
+     ],
+     "worst": [
+      0.0154,
+      4e-05,
+      346.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0184,
+      2.78e-05,
+      330.0
+     ],
+     "worst": [
+      0.0198,
+      4.94e-05,
+      369.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0276,
+      2.78e-05,
+      470.0
+     ],
+     "worst": [
+      0.0296,
+      5.17e-05,
+      506.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0319,
+      2.31e-05,
+      485.0
+     ],
+     "worst": [
+      0.0338,
+      5.71e-05,
+      511.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0405,
+      3.36e-05,
+      550.0
+     ],
+     "worst": [
+      0.0429,
+      6.32e-05,
+      585.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.00234,
+      1.64e-11,
+      56.9
+     ],
+     "worst": [
+      0.00252,
+      2.39e-06,
+      59.6
+     ]
+    },
+    "0.2": {
+     "holds": true,
+     "exact": [
+      0.00468,
+      6.52e-06,
+      112.0
+     ],
+     "worst": [
+      0.0218,
+      0.015,
+      774.0
+     ]
+    },
+    "0.3": {
+     "holds": false,
+     "exact": [
+      0.0238,
+      0.019,
+      914.0
+     ],
+     "worst": [
+      0.0292,
+      0.0242,
+      1130.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0114,
+      1.16e-05,
+      202.0
+     ],
+     "worst": [
+      0.0121,
+      3.01e-05,
+      226.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0199,
+      2.81e-05,
+      315.0
+     ],
+     "worst": [
+      0.0209,
+      4.17e-05,
+      327.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0252,
+      3.6e-05,
+      355.0
+     ],
+     "worst": [
+      0.0267,
+      4.06e-05,
+      367.0
+     ]
+    }
+   }
+  },
+  "20 out, nominal, long15": {
+   "push_10N_at_tip_mm": 0.0144,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.0053,
+      3.1e-07,
+      296.0
+     ],
+     "worst": [
+      0.00583,
+      8.85e-06,
+      339.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0138,
+      2.68e-05,
+      405.0
+     ],
+     "worst": [
+      0.0142,
+      4.32e-05,
+      405.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.016,
+      3.97e-05,
+      399.0
+     ],
+     "worst": [
+      0.0173,
+      4.65e-05,
+      424.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0205,
+      5.79e-05,
+      423.0
+     ],
+     "worst": [
+      0.0214,
+      5.79e-05,
+      423.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0303,
+      7.31e-05,
+      580.0
+     ],
+     "worst": [
+      0.0318,
+      7.31e-05,
+      580.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0347,
+      7.16e-05,
+      582.0
+     ],
+     "worst": [
+      0.0364,
+      8.61e-05,
+      591.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0435,
+      7.28e-05,
+      680.0
+     ],
+     "worst": [
+      0.0456,
+      7.28e-05,
+      683.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.00253,
+      0.0,
+      66.8
+     ],
+     "worst": [
+      0.00287,
+      1.72e-06,
+      71.6
+     ]
+    },
+    "0.2": {
+     "holds": false,
+     "exact": [
+      0.00508,
+      9.42e-06,
+      132.0
+     ],
+     "worst": [
+      0.0253,
+      0.0179,
+      902.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0123,
+      3.91e-05,
+      229.0
+     ],
+     "worst": [
+      0.0131,
+      4.83e-05,
+      259.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0214,
+      3.83e-05,
+      379.0
+     ],
+     "worst": [
+      0.0228,
+      5.07e-05,
+      380.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.027,
+      3.58e-05,
+      448.0
+     ],
+     "worst": [
+      0.0287,
+      6.75e-05,
+      450.0
+     ]
+    }
+   }
+  },
+  "20 out, nominal, long16": {
+   "push_10N_at_tip_mm": 0.015,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00488,
+      1.2e-09,
+      255.0
+     ],
+     "worst": [
+      0.00603,
+      2.76e-05,
+      341.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0135,
+      9.39e-06,
+      350.0
+     ],
+     "worst": [
+      0.0154,
+      4.21e-05,
+      431.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0165,
+      1.86e-05,
+      380.0
+     ],
+     "worst": [
+      0.0183,
+      4.64e-05,
+      450.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.021,
+      2.19e-05,
+      411.0
+     ],
+     "worst": [
+      0.0223,
+      5.01e-05,
+      451.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0312,
+      4.2e-05,
+      608.0
+     ],
+     "worst": [
+      0.0333,
+      8.23e-05,
+      622.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0361,
+      5.7e-05,
+      630.0
+     ],
+     "worst": [
+      0.0378,
+      0.00012,
+      635.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.045,
+      4.43e-05,
+      751.0
+     ],
+     "worst": [
+      0.0474,
+      7.01e-05,
+      752.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.00264,
+      9.71e-10,
+      70.7
+     ],
+     "worst": [
+      0.00297,
+      0.000311,
+      84.4
+     ]
+    },
+    "0.2": {
+     "holds": false,
+     "exact": [
+      0.0248,
+      0.0183,
+      946.0
+     ],
+     "worst": [
+      0.0283,
+      0.0225,
+      1110.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0128,
+      3.69e-05,
+      245.0
+     ],
+     "worst": [
+      0.0136,
+      5.14e-05,
+      259.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0224,
+      2.45e-05,
+      410.0
+     ],
+     "worst": [
+      0.0237,
+      5.46e-05,
+      412.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0282,
+      2.39e-05,
+      494.0
+     ],
+     "worst": [
+      0.0298,
+      7.15e-05,
+      496.0
+     ]
+    }
+   }
+  },
+  "20 out, nominal, long17": {
+   "push_10N_at_tip_mm": 0.0158,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00558,
+      7.59e-06,
+      253.0
+     ],
+     "worst": [
+      0.00609,
+      2.92e-05,
+      367.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0146,
+      6.67e-06,
+      374.0
+     ],
+     "worst": [
+      0.016,
+      4.43e-05,
+      458.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0177,
+      1.72e-05,
+      412.0
+     ],
+     "worst": [
+      0.0193,
+      4.66e-05,
+      475.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0219,
+      1.93e-05,
+      422.0
+     ],
+     "worst": [
+      0.023,
+      4.93e-05,
+      478.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.033,
+      4.81e-05,
+      654.0
+     ],
+     "worst": [
+      0.0347,
+      7.94e-05,
+      659.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0378,
+      4.25e-05,
+      680.0
+     ],
+     "worst": [
+      0.0397,
+      0.000123,
+      682.0
+     ]
+    },
+    "11": {
+     "holds": false,
+     "exact": [
+      0.0471,
+      3.39e-05,
+      821.0
+     ],
+     "worst": [
+      0.0494,
+      6.82e-05,
+      823.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.00285,
+      1.49e-09,
+      75.4
+     ],
+     "worst": [
+      0.0167,
+      0.0111,
+      578.0
+     ]
+    },
+    "0.2": {
+     "holds": false,
+     "exact": [
+      0.0218,
+      0.0144,
+      745.0
+     ],
+     "worst": [
+      0.0322,
+      0.0243,
+      1180.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0135,
+      3.68e-05,
+      262.0
+     ],
+     "worst": [
+      0.0143,
+      5.66e-05,
+      266.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0235,
+      3.02e-05,
+      442.0
+     ],
+     "worst": [
+      0.0249,
+      6.21e-05,
+      443.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0296,
+      2.14e-05,
+      541.0
+     ],
+     "worst": [
+      0.0312,
+      8.16e-05,
+      542.0
+     ]
+    }
+   }
+  },
+  "20 out, nominal, long19": {
+   "push_10N_at_tip_mm": 0.0166,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00554,
+      1.32e-05,
+      384.0
+     ],
+     "worst": [
+      0.00656,
+      7.04e-05,
+      417.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0162,
+      3.74e-05,
+      427.0
+     ],
+     "worst": [
+      0.0182,
+      6.42e-05,
+      471.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0197,
+      4.43e-05,
+      504.0
+     ],
+     "worst": [
+      0.0221,
+      6.71e-05,
+      535.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0233,
+      3.03e-05,
+      469.0
+     ],
+     "worst": [
+      0.0256,
+      8.53e-05,
+      494.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0351,
+      6.52e-05,
+      698.0
+     ],
+     "worst": [
+      0.0388,
+      9.51e-05,
+      743.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.04,
+      0.000108,
+      728.0
+     ],
+     "worst": [
+      0.0439,
+      0.000143,
+      776.0
+     ]
+    },
+    "11": {
+     "holds": false,
+     "exact": [
+      0.0497,
+      2.98e-05,
+      889.0
+     ],
+     "worst": [
+      0.0545,
+      0.000132,
+      958.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.00312,
+      4.36e-07,
+      84.3
+     ],
+     "worst": [
+      0.0194,
+      0.0139,
+      675.0
+     ]
+    },
+    "0.2": {
+     "holds": false,
+     "exact": [
+      0.00585,
+      1.75e-07,
+      156.0
+     ],
+     "worst": [
+      0.036,
+      0.0297,
+      1290.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0144,
+      5.69e-05,
+      279.0
+     ],
+     "worst": [
+      0.0163,
+      6.44e-05,
+      313.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0249,
+      5.46e-05,
+      474.0
+     ],
+     "worst": [
+      0.028,
+      0.000124,
+      505.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0312,
+      9.25e-05,
+      588.0
+     ],
+     "worst": [
+      0.0352,
+      0.000152,
+      633.0
+     ]
+    }
+   }
+  },
+  "20 out, nominal, long20": {
+   "push_10N_at_tip_mm": 0.0166,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00554,
+      1.32e-05,
+      384.0
+     ],
+     "worst": [
+      0.00656,
+      7.04e-05,
+      417.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0162,
+      3.74e-05,
+      427.0
+     ],
+     "worst": [
+      0.0182,
+      6.42e-05,
+      471.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0197,
+      4.43e-05,
+      504.0
+     ],
+     "worst": [
+      0.0221,
+      6.71e-05,
+      535.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0233,
+      3.03e-05,
+      469.0
+     ],
+     "worst": [
+      0.0256,
+      8.53e-05,
+      494.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0351,
+      6.52e-05,
+      698.0
+     ],
+     "worst": [
+      0.0388,
+      9.51e-05,
+      743.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.04,
+      0.000108,
+      728.0
+     ],
+     "worst": [
+      0.0439,
+      0.000143,
+      776.0
+     ]
+    },
+    "11": {
+     "holds": false,
+     "exact": [
+      0.0497,
+      2.98e-05,
+      889.0
+     ],
+     "worst": [
+      0.0545,
+      0.000132,
+      958.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.00312,
+      4.36e-07,
+      84.3
+     ],
+     "worst": [
+      0.0194,
+      0.0139,
+      675.0
+     ]
+    },
+    "0.2": {
+     "holds": false,
+     "exact": [
+      0.00585,
+      1.75e-07,
+      156.0
+     ],
+     "worst": [
+      0.036,
+      0.0297,
+      1290.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0144,
+      5.69e-05,
+      279.0
+     ],
+     "worst": [
+      0.0163,
+      6.44e-05,
+      313.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0249,
+      5.46e-05,
+      474.0
+     ],
+     "worst": [
+      0.028,
+      0.000124,
+      505.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0312,
+      9.25e-05,
+      588.0
+     ],
+     "worst": [
+      0.0352,
+      0.000152,
+      633.0
+     ]
+    }
+   }
+  },
+  "20 out, nominal, long21": {
+   "push_10N_at_tip_mm": 0.0166,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00554,
+      1.32e-05,
+      384.0
+     ],
+     "worst": [
+      0.00656,
+      7.04e-05,
+      417.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0162,
+      3.74e-05,
+      427.0
+     ],
+     "worst": [
+      0.0182,
+      6.42e-05,
+      471.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0197,
+      4.43e-05,
+      504.0
+     ],
+     "worst": [
+      0.0221,
+      6.71e-05,
+      535.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0233,
+      3.03e-05,
+      469.0
+     ],
+     "worst": [
+      0.0256,
+      8.53e-05,
+      494.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0351,
+      6.52e-05,
+      698.0
+     ],
+     "worst": [
+      0.0388,
+      9.51e-05,
+      743.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.04,
+      0.000108,
+      728.0
+     ],
+     "worst": [
+      0.0439,
+      0.000143,
+      776.0
+     ]
+    },
+    "11": {
+     "holds": false,
+     "exact": [
+      0.0497,
+      2.98e-05,
+      889.0
+     ],
+     "worst": [
+      0.0545,
+      0.000132,
+      958.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.00312,
+      4.36e-07,
+      84.3
+     ],
+     "worst": [
+      0.0194,
+      0.0139,
+      675.0
+     ]
+    },
+    "0.2": {
+     "holds": false,
+     "exact": [
+      0.00585,
+      1.75e-07,
+      156.0
+     ],
+     "worst": [
+      0.036,
+      0.0297,
+      1290.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0144,
+      5.69e-05,
+      279.0
+     ],
+     "worst": [
+      0.0163,
+      6.44e-05,
+      313.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0249,
+      5.46e-05,
+      474.0
+     ],
+     "worst": [
+      0.028,
+      0.000124,
+      505.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0312,
+      9.25e-05,
+      588.0
+     ],
+     "worst": [
+      0.0352,
+      0.000152,
+      633.0
+     ]
+    }
+   }
+  },
+  "20 out, nominal, long23": {
+   "push_10N_at_tip_mm": 0.0166,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00554,
+      1.32e-05,
+      384.0
+     ],
+     "worst": [
+      0.00656,
+      7.04e-05,
+      417.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0162,
+      3.74e-05,
+      427.0
+     ],
+     "worst": [
+      0.0182,
+      6.42e-05,
+      471.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0197,
+      4.43e-05,
+      504.0
+     ],
+     "worst": [
+      0.0221,
+      6.71e-05,
+      535.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0233,
+      3.03e-05,
+      469.0
+     ],
+     "worst": [
+      0.0256,
+      8.53e-05,
+      494.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0351,
+      6.52e-05,
+      698.0
+     ],
+     "worst": [
+      0.0388,
+      9.51e-05,
+      743.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.04,
+      0.000108,
+      728.0
+     ],
+     "worst": [
+      0.0439,
+      0.000143,
+      776.0
+     ]
+    },
+    "11": {
+     "holds": false,
+     "exact": [
+      0.0497,
+      2.98e-05,
+      889.0
+     ],
+     "worst": [
+      0.0545,
+      0.000132,
+      958.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.00312,
+      4.36e-07,
+      84.3
+     ],
+     "worst": [
+      0.0194,
+      0.0139,
+      675.0
+     ]
+    },
+    "0.2": {
+     "holds": false,
+     "exact": [
+      0.00585,
+      1.75e-07,
+      156.0
+     ],
+     "worst": [
+      0.036,
+      0.0297,
+      1290.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0144,
+      5.69e-05,
+      279.0
+     ],
+     "worst": [
+      0.0163,
+      6.44e-05,
+      313.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0249,
+      5.46e-05,
+      474.0
+     ],
+     "worst": [
+      0.028,
+      0.000124,
+      505.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0312,
+      9.25e-05,
+      588.0
+     ],
+     "worst": [
+      0.0352,
+      0.000152,
+      633.0
+     ]
+    }
+   }
+  },
+  "20 out, nominal, long26": {
+   "push_10N_at_tip_mm": 0.0166,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00554,
+      1.32e-05,
+      384.0
+     ],
+     "worst": [
+      0.00656,
+      7.04e-05,
+      417.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0162,
+      3.74e-05,
+      427.0
+     ],
+     "worst": [
+      0.0182,
+      6.42e-05,
+      471.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0197,
+      4.43e-05,
+      504.0
+     ],
+     "worst": [
+      0.0221,
+      6.71e-05,
+      535.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0233,
+      3.03e-05,
+      469.0
+     ],
+     "worst": [
+      0.0256,
+      8.53e-05,
+      494.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0351,
+      6.52e-05,
+      698.0
+     ],
+     "worst": [
+      0.0388,
+      9.51e-05,
+      743.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.04,
+      0.000108,
+      728.0
+     ],
+     "worst": [
+      0.0439,
+      0.000143,
+      776.0
+     ]
+    },
+    "11": {
+     "holds": false,
+     "exact": [
+      0.0497,
+      2.98e-05,
+      889.0
+     ],
+     "worst": [
+      0.0545,
+      0.000132,
+      958.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.00312,
+      4.36e-07,
+      84.3
+     ],
+     "worst": [
+      0.0194,
+      0.0139,
+      675.0
+     ]
+    },
+    "0.2": {
+     "holds": false,
+     "exact": [
+      0.00585,
+      1.75e-07,
+      156.0
+     ],
+     "worst": [
+      0.036,
+      0.0297,
+      1290.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0144,
+      5.69e-05,
+      279.0
+     ],
+     "worst": [
+      0.0163,
+      6.44e-05,
+      313.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0249,
+      5.46e-05,
+      474.0
+     ],
+     "worst": [
+      0.028,
+      0.000124,
+      505.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0312,
+      9.25e-05,
+      588.0
+     ],
+     "worst": [
+      0.0352,
+      0.000152,
+      633.0
+     ]
+    }
+   }
+  },
+  "30 out, nominal, long13": {
+   "push_10N_at_tip_mm": 0.0232,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.0137,
+      5.68e-05,
+      192.0
+     ],
+     "worst": [
+      0.02,
+      0.000189,
+      325.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0263,
+      5.28e-05,
+      308.0
+     ],
+     "worst": [
+      0.0328,
+      0.000228,
+      425.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0294,
+      6.29e-05,
+      339.0
+     ],
+     "worst": [
+      0.0325,
+      0.000186,
+      404.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0347,
+      8.25e-05,
+      357.0
+     ],
+     "worst": [
+      0.0397,
+      0.000157,
+      426.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0519,
+      0.00011,
+      514.0
+     ],
+     "worst": [
+      0.0577,
+      0.000753,
+      598.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0576,
+      0.000213,
+      555.0
+     ],
+     "worst": [
+      0.0618,
+      0.00108,
+      581.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0732,
+      0.000229,
+      658.0
+     ],
+     "worst": [
+      0.0795,
+      0.00149,
+      724.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.0327,
+      0.0286,
+      595.0
+     ],
+     "worst": [
+      0.0379,
+      0.0306,
+      595.0
+     ]
+    },
+    "0.2": {
+     "holds": false,
+     "exact": [
+      0.0618,
+      0.0555,
+      1210.0
+     ],
+     "worst": [
+      0.0668,
+      0.0583,
+      1300.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0239,
+      0.000115,
+      273.0
+     ],
+     "worst": [
+      0.0274,
+      0.000145,
+      352.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0373,
+      0.000111,
+      401.0
+     ],
+     "worst": [
+      0.0405,
+      0.000291,
+      497.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0467,
+      0.000109,
+      439.0
+     ],
+     "worst": [
+      0.0505,
+      0.000215,
+      505.0
+     ]
+    }
+   }
+  },
+  "30 out, nominal, long15": {
+   "push_10N_at_tip_mm": 0.0243,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.0143,
+      5.76e-05,
+      221.0
+     ],
+     "worst": [
+      0.0213,
+      0.000194,
+      375.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0278,
+      5.18e-05,
+      356.0
+     ],
+     "worst": [
+      0.0343,
+      0.000219,
+      492.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0307,
+      8.47e-05,
+      386.0
+     ],
+     "worst": [
+      0.034,
+      0.000149,
+      467.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0361,
+      0.000105,
+      409.0
+     ],
+     "worst": [
+      0.0413,
+      0.000154,
+      495.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0539,
+      0.000267,
+      589.0
+     ],
+     "worst": [
+      0.0601,
+      0.000839,
+      689.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0597,
+      0.000476,
+      637.0
+     ],
+     "worst": [
+      0.064,
+      0.00115,
+      666.0
+     ]
+    },
+    "11": {
+     "holds": false,
+     "exact": [
+      0.0755,
+      0.00109,
+      759.0
+     ],
+     "worst": [
+      0.0823,
+      0.00163,
+      830.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.0346,
+      0.0309,
+      687.0
+     ],
+     "worst": [
+      0.0415,
+      0.0326,
+      687.0
+     ]
+    },
+    "0.2": {
+     "holds": false,
+     "exact": [
+      0.0642,
+      0.0585,
+      1510.0
+     ],
+     "worst": [
+      0.0691,
+      0.0619,
+      1650.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0248,
+      0.000106,
+      309.0
+     ],
+     "worst": [
+      0.0284,
+      0.000143,
+      404.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0386,
+      0.000136,
+      453.0
+     ],
+     "worst": [
+      0.0419,
+      0.000245,
+      569.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0483,
+      0.000127,
+      499.0
+     ],
+     "worst": [
+      0.0522,
+      0.000219,
+      581.0
+     ]
+    }
+   }
+  },
+  "30 out, nominal, long16": {
+   "push_10N_at_tip_mm": 0.0249,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.0147,
+      6.11e-05,
+      238.0
+     ],
+     "worst": [
+      0.0225,
+      0.000213,
+      408.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0289,
+      4.49e-05,
+      383.0
+     ],
+     "worst": [
+      0.0353,
+      0.000231,
+      541.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0314,
+      7.01e-05,
+      405.0
+     ],
+     "worst": [
+      0.0351,
+      0.000186,
+      493.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0369,
+      0.000115,
+      432.0
+     ],
+     "worst": [
+      0.0425,
+      0.000372,
+      543.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0551,
+      0.000776,
+      631.0
+     ],
+     "worst": [
+      0.0617,
+      0.00093,
+      746.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0609,
+      0.001,
+      676.0
+     ],
+     "worst": [
+      0.0655,
+      0.00122,
+      712.0
+     ]
+    },
+    "11": {
+     "holds": false,
+     "exact": [
+      0.077,
+      0.0015,
+      804.0
+     ],
+     "worst": [
+      0.0841,
+      0.00172,
+      892.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.0373,
+      0.0311,
+      719.0
+     ],
+     "worst": [
+      0.0428,
+      0.0331,
+      736.0
+     ]
+    },
+    "0.2": {
+     "holds": false,
+     "exact": [
+      0.0587,
+      0.0543,
+      1630.0
+     ],
+     "worst": [
+      0.0764,
+      0.0638,
+      1780.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0253,
+      9.59e-05,
+      324.0
+     ],
+     "worst": [
+      0.0291,
+      0.000141,
+      429.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0394,
+      0.000139,
+      473.0
+     ],
+     "worst": [
+      0.0425,
+      0.000276,
+      605.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0492,
+      0.00015,
+      526.0
+     ],
+     "worst": [
+      0.0534,
+      0.000235,
+      617.0
+     ]
+    }
+   }
+  },
+  "30 out, nominal, long17": {
+   "push_10N_at_tip_mm": 0.0257,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.0152,
+      7.02e-05,
+      260.0
+     ],
+     "worst": [
+      0.0246,
+      0.000255,
+      468.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0302,
+      5.21e-05,
+      412.0
+     ],
+     "worst": [
+      0.0372,
+      0.000221,
+      613.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0323,
+      6.1e-05,
+      421.0
+     ],
+     "worst": [
+      0.0369,
+      0.000226,
+      522.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0378,
+      0.000168,
+      457.0
+     ],
+     "worst": [
+      0.0446,
+      0.000421,
+      614.0
+     ]
+    },
+    "6": {
+     "holds": false,
+     "exact": [
+      0.0566,
+      0.000875,
+      671.0
+     ],
+     "worst": [
+      0.0642,
+      0.000989,
+      820.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.0424,
+      0.0313,
+      727.0
+     ],
+     "worst": [
+      0.0437,
+      0.0342,
+      770.0
+     ]
+    },
+    "0.2": {
+     "holds": false,
+     "exact": [
+      0.0661,
+      0.0528,
+      1650.0
+     ],
+     "worst": [
+      0.0762,
+      0.0628,
+      1920.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.026,
+      7.96e-05,
+      338.0
+     ],
+     "worst": [
+      0.0304,
+      0.000166,
+      473.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0402,
+      0.000149,
+      492.0
+     ],
+     "worst": [
+      0.0434,
+      0.000269,
+      640.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0504,
+      0.000154,
+      554.0
+     ],
+     "worst": [
+      0.0551,
+      0.000231,
+      675.0
+     ]
+    }
+   }
+  },
+  "30 out, nominal, long19": {
+   "push_10N_at_tip_mm": 0.0274,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.0169,
+      6.4e-05,
+      320.0
+     ],
+     "worst": [
+      0.0352,
+      0.000243,
+      785.0
+     ]
+    },
+    "1": {
+     "holds": false,
+     "exact": [
+      0.0333,
+      3.51e-05,
+      480.0
+     ],
+     "worst": [
+      0.0459,
+      0.000423,
+      948.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": false,
+     "exact": [
+      0.0409,
+      0.0286,
+      683.0
+     ],
+     "worst": [
+      0.0505,
+      0.0369,
+      846.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0277,
+      8.79e-05,
+      371.0
+     ],
+     "worst": [
+      0.0372,
+      0.00027,
+      797.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0424,
+      0.000168,
+      534.0
+     ],
+     "worst": [
+      0.0481,
+      0.00057,
+      719.0
+     ]
+    },
+    "11": {
+     "holds": false,
+     "exact": [
+      0.0533,
+      0.000187,
+      617.0
+     ],
+     "worst": [
+      0.0615,
+      0.000685,
+      912.0
+     ]
+    }
+   }
+  },
+  "30 out, nominal, long20": {
+   "push_10N_at_tip_mm": 0.0285,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": false,
+     "exact": [
+      0.0184,
+      6.15e-05,
+      357.0
+     ],
+     "worst": [
+      0.0371,
+      0.000635,
+      865.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": false,
+     "exact": [
+      0.0327,
+      0.0237,
+      604.0
+     ],
+     "worst": [
+      0.0512,
+      0.038,
+      891.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": false,
+     "exact": [
+      0.0287,
+      0.000103,
+      394.0
+     ],
+     "worst": [
+      0.0399,
+      0.000741,
+      942.0
+     ]
+    }
+   }
+  },
+  "30 out, nominal, long21": {
+   "push_10N_at_tip_mm": 0.0296,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": false,
+     "exact": [
+      0.0205,
+      5.92e-05,
+      404.0
+     ],
+     "worst": [
+      0.0363,
+      0.000652,
+      871.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": false,
+     "exact": [
+      0.0247,
+      0.0184,
+      465.0
+     ],
+     "worst": [
+      0.0479,
+      0.0388,
+      934.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": false,
+     "exact": [
+      0.0299,
+      0.0001,
+      425.0
+     ],
+     "worst": [
+      0.0402,
+      0.000637,
+      966.0
+     ]
+    }
+   }
+  },
+  "30 out, nominal, long23": {
+   "push_10N_at_tip_mm": 0.0323,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": false,
+     "exact": [
+      0.0275,
+      5.72e-05,
+      570.0
+     ],
+     "worst": [
+      0.0419,
+      0.000787,
+      1030.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": false,
+     "exact": [
+      0.0278,
+      0.0258,
+      592.0
+     ],
+     "worst": [
+      0.0657,
+      0.0529,
+      1190.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": false,
+     "exact": [
+      0.0337,
+      0.000102,
+      577.0
+     ],
+     "worst": [
+      0.0427,
+      0.00067,
+      1060.0
+     ]
+    }
+   }
+  },
+  "30 out, nominal, long26": {
+   "push_10N_at_tip_mm": 0.0372,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": false,
+     "exact": [
+      0.0272,
+      0.000284,
+      483.0
+     ],
+     "worst": [
+      0.0474,
+      0.00103,
+      1170.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": false,
+     "exact": [
+      0.0453,
+      0.0611,
+      1320.0
+     ],
+     "worst": [
+      0.0751,
+      0.0634,
+      1610.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": false,
+     "exact": [
+      0.0402,
+      0.000234,
+      752.0
+     ],
+     "worst": [
+      0.0479,
+      0.00119,
+      1200.0
+     ]
+    }
+   }
+  },
+  "20 out, nominal, tip": {
+   "push_10N_at_tip_mm": 0.0132,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.0047,
+      0.0,
+      161.0
+     ],
+     "worst": [
+      0.00523,
+      8e-08,
+      216.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0114,
+      1.09e-05,
+      251.0
+     ],
+     "worst": [
+      0.0129,
+      2.99e-05,
+      298.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0141,
+      1.09e-05,
+      277.0
+     ],
+     "worst": [
+      0.0154,
+      4.86e-05,
+      294.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0183,
+      2.57e-05,
+      280.0
+     ],
+     "worst": [
+      0.0198,
+      4.18e-05,
+      312.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0275,
+      2.67e-05,
+      402.0
+     ],
+     "worst": [
+      0.0296,
+      5.38e-05,
+      427.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0318,
+      2.22e-05,
+      407.0
+     ],
+     "worst": [
+      0.0341,
+      5.11e-05,
+      435.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0406,
+      3.79e-05,
+      475.0
+     ],
+     "worst": [
+      0.0433,
+      5.82e-05,
+      499.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.0023,
+      0.0,
+      48.0
+     ],
+     "worst": [
+      0.00263,
+      1.4e-06,
+      51.8
+     ]
+    },
+    "0.2": {
+     "holds": true,
+     "exact": [
+      0.00464,
+      5.34e-06,
+      95.1
+     ],
+     "worst": [
+      0.0216,
+      0.0144,
+      606.0
+     ]
+    },
+    "0.3": {
+     "holds": false,
+     "exact": [
+      0.0201,
+      0.0142,
+      622.0
+     ],
+     "worst": [
+      0.0285,
+      0.0215,
+      959.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0113,
+      1.24e-05,
+      169.0
+     ],
+     "worst": [
+      0.012,
+      2.98e-05,
+      187.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0198,
+      2.97e-05,
+      254.0
+     ],
+     "worst": [
+      0.0211,
+      4.69e-05,
+      279.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0253,
+      3.27e-05,
+      297.0
+     ],
+     "worst": [
+      0.027,
+      4.11e-05,
+      313.0
+     ]
+    }
+   }
+  },
+  "20 out, hard, tip": {
+   "push_10N_at_tip_mm": 0.0249,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.0177,
+      0.000765,
+      352.0
+     ],
+     "worst": [
+      0.0197,
+      0.0329,
+      665.0
+     ]
+    },
+    "1": {
+     "holds": false,
+     "exact": [
+      0.0165,
+      0.0235,
+      666.0
+     ],
+     "worst": [
+      0.0408,
+      0.0483,
+      941.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": false,
+     "exact": [
+      0.0503,
+      0.037,
+      1030.0
+     ],
+     "worst": [
+      0.0619,
+      0.0535,
+      1680.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": false,
+     "exact": [
+      0.0204,
+      0.0534,
+      889.0
+     ],
+     "worst": [
+      0.048,
+      0.11,
+      2090.0
+     ]
+    }
+   }
+  },
+  "20 out, kind, tip": {
+   "push_10N_at_tip_mm": 0.00809,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.0022,
+      3.25e-11,
+      111.0
+     ],
+     "worst": [
+      0.00248,
+      6.36e-11,
+      141.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.00544,
+      6.46e-06,
+      174.0
+     ],
+     "worst": [
+      0.00631,
+      1.04e-05,
+      193.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.00623,
+      9.32e-06,
+      191.0
+     ],
+     "worst": [
+      0.00699,
+      1.73e-05,
+      197.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.00724,
+      9.6e-06,
+      195.0
+     ],
+     "worst": [
+      0.00809,
+      1.91e-05,
+      209.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0109,
+      1.07e-05,
+      279.0
+     ],
+     "worst": [
+      0.0121,
+      2.33e-05,
+      292.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.012,
+      1.07e-05,
+      282.0
+     ],
+     "worst": [
+      0.0132,
+      3.2e-05,
+      295.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0147,
+      1.62e-05,
+      328.0
+     ],
+     "worst": [
+      0.0163,
+      2.5e-05,
+      343.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.00112,
+      2.29e-11,
+      33.5
+     ],
+     "worst": [
+      0.00124,
+      2.99e-11,
+      34.2
+     ]
+    },
+    "0.2": {
+     "holds": true,
+     "exact": [
+      0.00219,
+      0.0,
+      65.3
+     ],
+     "worst": [
+      0.00241,
+      4.71e-07,
+      67.0
+     ]
+    },
+    "0.3": {
+     "holds": true,
+     "exact": [
+      0.00325,
+      1.97e-06,
+      95.6
+     ],
+     "worst": [
+      0.00356,
+      5.95e-06,
+      98.0
+     ]
+    },
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00526,
+      4.67e-06,
+      152.0
+     ],
+     "worst": [
+      0.00573,
+      5.05e-06,
+      154.0
+     ]
+    },
+    "0.7": {
+     "holds": true,
+     "exact": [
+      0.00715,
+      1.29e-06,
+      207.0
+     ],
+     "worst": [
+      0.00779,
+      5.09e-06,
+      210.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.00455,
+      0.0,
+      120.0
+     ],
+     "worst": [
+      0.00499,
+      1.92e-10,
+      126.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.00751,
+      4.13e-06,
+      176.0
+     ],
+     "worst": [
+      0.00824,
+      1.25e-05,
+      188.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.00927,
+      6.87e-06,
+      206.0
+     ],
+     "worst": [
+      0.0102,
+      1.22e-05,
+      214.0
+     ]
+    }
+   }
+  },
+  "30 out, nominal, tip": {
+   "push_10N_at_tip_mm": 0.025,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.0155,
+      3.29e-05,
+      195.0
+     ],
+     "worst": [
+      0.0324,
+      0.000342,
+      466.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0309,
+      3.05e-05,
+      289.0
+     ],
+     "worst": [
+      0.0413,
+      0.000353,
+      563.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0312,
+      4.69e-05,
+      262.0
+     ],
+     "worst": [
+      0.0443,
+      0.000174,
+      481.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0377,
+      7.71e-05,
+      301.0
+     ],
+     "worst": [
+      0.0503,
+      0.000509,
+      554.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0563,
+      0.000652,
+      450.0
+     ],
+     "worst": [
+      0.0659,
+      0.000962,
+      633.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0616,
+      0.000995,
+      465.0
+     ],
+     "worst": [
+      0.0692,
+      0.00138,
+      560.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0789,
+      0.00131,
+      573.0
+     ],
+     "worst": [
+      0.089,
+      0.00178,
+      715.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.0308,
+      0.0222,
+      357.0
+     ],
+     "worst": [
+      0.0423,
+      0.0322,
+      501.0
+     ]
+    },
+    "0.2": {
+     "holds": false,
+     "exact": [
+      0.0591,
+      0.0425,
+      665.0
+     ],
+     "worst": [
+      0.0717,
+      0.0622,
+      1200.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0261,
+      5.96e-05,
+      221.0
+     ],
+     "worst": [
+      0.0345,
+      0.00027,
+      478.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0396,
+      0.000159,
+      315.0
+     ],
+     "worst": [
+      0.0446,
+      0.000384,
+      428.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0504,
+      0.000164,
+      373.0
+     ],
+     "worst": [
+      0.0575,
+      0.000619,
+      551.0
+     ]
+    }
+   }
+  },
+  "30 out, hard, tip": {
+   "push_10N_at_tip_mm": 0.038,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": false,
+     "exact": [
+      0.0344,
+      0.0293,
+      384.0
+     ],
+     "worst": [
+      0.159,
+      0.0998,
+      1660.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": false,
+     "exact": [
+      0.158,
+      0.168,
+      2650.0
+     ],
+     "worst": [
+      9.0,
+      9.0,
+      9000000000.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": false,
+     "exact": [
+      0.0283,
+      0.0809,
+      1170.0
+     ],
+     "worst": [
+      9.0,
+      9.0,
+      9000000000.0
+     ]
+    }
+   }
+  },
+  "30 out, kind, tip": {
+   "push_10N_at_tip_mm": 0.0192,
+   "side 0.2, 2000 mm/min": {
+    "0.5": {
+     "holds": true,
+     "exact": [
+      0.00841,
+      8.31e-06,
+      131.0
+     ],
+     "worst": [
+      0.016,
+      9.97e-05,
+      255.0
+     ]
+    },
+    "1": {
+     "holds": true,
+     "exact": [
+      0.0162,
+      1.69e-05,
+      196.0
+     ],
+     "worst": [
+      0.0204,
+      0.000134,
+      320.0
+     ]
+    },
+    "2": {
+     "holds": true,
+     "exact": [
+      0.0162,
+      3.09e-05,
+      184.0
+     ],
+     "worst": [
+      0.023,
+      9.63e-05,
+      313.0
+     ]
+    },
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0181,
+      5.45e-05,
+      208.0
+     ],
+     "worst": [
+      0.0253,
+      0.000135,
+      361.0
+     ]
+    },
+    "6": {
+     "holds": true,
+     "exact": [
+      0.0276,
+      6.45e-05,
+      310.0
+     ],
+     "worst": [
+      0.033,
+      0.000196,
+      405.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.0293,
+      5.56e-05,
+      322.0
+     ],
+     "worst": [
+      0.0336,
+      0.000186,
+      373.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0372,
+      7.46e-05,
+      393.0
+     ],
+     "worst": [
+      0.043,
+      0.00028,
+      474.0
+     ]
+    }
+   },
+   "full width, 1000 mm/min": {
+    "0.1": {
+     "holds": true,
+     "exact": [
+      0.0105,
+      0.00784,
+      141.0
+     ],
+     "worst": [
+      0.0157,
+      0.0109,
+      176.0
+     ]
+    },
+    "0.2": {
+     "holds": true,
+     "exact": [
+      0.0266,
+      0.0188,
+      333.0
+     ],
+     "worst": [
+      0.0314,
+      0.0231,
+      384.0
+     ]
+    },
+    "0.3": {
+     "holds": false,
+     "exact": [
+      0.0367,
+      0.0274,
+      462.0
+     ],
+     "worst": [
+      0.0437,
+      0.0362,
+      570.0
+     ]
+    }
+   },
+   "finish 0.1, 2000 mm/min": {
+    "4": {
+     "holds": true,
+     "exact": [
+      0.0127,
+      1.85e-05,
+      152.0
+     ],
+     "worst": [
+      0.0175,
+      0.000105,
+      297.0
+     ]
+    },
+    "8": {
+     "holds": true,
+     "exact": [
+      0.019,
+      3.21e-05,
+      220.0
+     ],
+     "worst": [
+      0.022,
+      0.000162,
+      273.0
+     ]
+    },
+    "11": {
+     "holds": true,
+     "exact": [
+      0.0239,
+      3.52e-05,
+      258.0
+     ],
+     "worst": [
+      0.0282,
+      0.00021,
+      352.0
+     ]
+    }
+   }
+  }
+ }
+}

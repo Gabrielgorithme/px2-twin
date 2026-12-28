@@ -1,0 +1,2263 @@
+{
+ "label": "geometry on CAD solids; stress simulated, two densities",
+ "swap": {
+  "LeftCam on the right": {
+   "outline_differs_mm": 0.0,
+   "overlap_wrong_cam_mm3": {
+    "MirrorA. Cam-3/Mirror6X25-1": 0.0,
+    "MirrorA. Cam-3/MirrorLimbClamp-1": 0.0,
+    "MirrorA. Cam-3/MirrorExtLimbClamp-1": 0.0,
+    "MirrorA. Cam-3/MirrorExtLimbClamp-2": 0.0,
+    "MirrorA. Cam-3/MirrorLimbClamp1-3": 0.0
+   },
+   "overlap_right_cam_mm3": {
+    "MirrorA. Cam-3/Mirror6X25-1": 0.0,
+    "MirrorA. Cam-3/MirrorLimbClamp-1": 0.0,
+    "MirrorA. Cam-3/MirrorExtLimbClamp-1": 0.0,
+    "MirrorA. Cam-3/MirrorExtLimbClamp-2": 0.0,
+    "MirrorA. Cam-3/MirrorLimbClamp1-3": 0.0
+   },
+   "z_wrong": [
+    19.2,
+    27.6
+   ],
+   "z_right": [
+    19.2,
+    27.6
+   ]
+  },
+  "MirrorLeftCam on the left": {
+   "outline_differs_mm": 0.0,
+   "overlap_wrong_cam_mm3": {
+    "A. Cam-1/LimbClamp-2": 0.0,
+    "A. Cam-1/ExtLimbClamp-1": 0.0,
+    "A. Cam-1/ExtLimbClamp-2": 0.0,
+    "A. Cam-1/6X25-1": 0.0,
+    "A. Cam-1/LimbClamp-1": 0.0
+   },
+   "overlap_right_cam_mm3": {
+    "A. Cam-1/LimbClamp-2": 0.0,
+    "A. Cam-1/ExtLimbClamp-1": 0.0,
+    "A. Cam-1/ExtLimbClamp-2": 0.0,
+    "A. Cam-1/6X25-1": 0.0,
+    "A. Cam-1/LimbClamp-1": 0.0
+   },
+   "z_wrong": [
+    19.2,
+    27.6
+   ],
+   "z_right": [
+    19.2,
+    27.6
+   ]
+  }
+ },
+ "cords_z": {
+  "LoadPrimaryString_ext": [
+   24.08,
+   26.75
+  ],
+  "LoadCableP_ext": [
+   18.52,
+   22.4
+  ]
+ },
+ "places": [
+  {
+   "at": [
+    -2.0,
+    -10.0
+   ],
+   "metal_mm": 5.06,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 10.2,
+   "MPa": {
+    "cf1_cable_mid": 26.6,
+    "cf1_cable_fine": 27.9,
+    "cf1_neck_mid": 33.1,
+    "cf1_neck_fine": 31.0,
+    "cf1_shot_mid": 10.4,
+    "cf1_shot_fine": 9.8
+   },
+   "u": 0.072
+  },
+  {
+   "at": [
+    -2.5,
+    -10.0
+   ],
+   "metal_mm": 4.99,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 10.3,
+   "MPa": {
+    "cf1_cable_mid": 26.6,
+    "cf1_cable_fine": 27.9,
+    "cf1_neck_mid": 35.3,
+    "cf1_neck_fine": 34.5,
+    "cf1_shot_mid": 9.0,
+    "cf1_shot_fine": 8.2
+   },
+   "u": 0.077
+  },
+  {
+   "at": [
+    -2.5,
+    -9.5
+   ],
+   "metal_mm": 5.41,
+   "to_edge_mm": 3.0,
+   "from_axle_mm": 9.8,
+   "MPa": {
+    "cf1_cable_mid": 26.4,
+    "cf1_cable_fine": 26.8,
+    "cf1_neck_mid": 35.3,
+    "cf1_neck_fine": 35.4,
+    "cf1_shot_mid": 9.0,
+    "cf1_shot_fine": 9.0
+   },
+   "u": 0.077
+  },
+  {
+   "at": [
+    -2.5,
+    -9.0
+   ],
+   "metal_mm": 8.4,
+   "to_edge_mm": 3.5,
+   "from_axle_mm": 9.3,
+   "MPa": {
+    "cf1_cable_mid": 25.6,
+    "cf1_cable_fine": 25.8,
+    "cf1_neck_mid": 35.9,
+    "cf1_neck_fine": 35.4,
+    "cf1_shot_mid": 9.4,
+    "cf1_shot_fine": 9.0
+   },
+   "u": 0.078
+  },
+  {
+   "at": [
+    -2.0,
+    -9.5
+   ],
+   "metal_mm": 5.57,
+   "to_edge_mm": 3.0,
+   "from_axle_mm": 9.7,
+   "MPa": {
+    "cf1_cable_mid": 26.4,
+    "cf1_cable_fine": 26.8,
+    "cf1_neck_mid": 33.8,
+    "cf1_neck_fine": 36.2,
+    "cf1_shot_mid": 10.4,
+    "cf1_shot_fine": 10.8
+   },
+   "u": 0.079
+  },
+  {
+   "at": [
+    -3.0,
+    -10.0
+   ],
+   "metal_mm": 4.91,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 10.4,
+   "MPa": {
+    "cf1_cable_mid": 26.6,
+    "cf1_cable_fine": 27.9,
+    "cf1_neck_mid": 37.9,
+    "cf1_neck_fine": 38.5,
+    "cf1_shot_mid": 8.3,
+    "cf1_shot_fine": 8.5
+   },
+   "u": 0.084
+  },
+  {
+   "at": [
+    -3.0,
+    -8.5
+   ],
+   "metal_mm": 8.4,
+   "to_edge_mm": 4.0,
+   "from_axle_mm": 9.0,
+   "MPa": {
+    "cf1_cable_mid": 24.4,
+    "cf1_cable_fine": 25.1,
+    "cf1_neck_mid": 38.4,
+    "cf1_neck_fine": 38.6,
+    "cf1_shot_mid": 8.0,
+    "cf1_shot_fine": 8.1
+   },
+   "u": 0.084
+  },
+  {
+   "at": [
+    -2.5,
+    -8.5
+   ],
+   "metal_mm": 8.4,
+   "to_edge_mm": 4.0,
+   "from_axle_mm": 8.9,
+   "MPa": {
+    "cf1_cable_mid": 25.4,
+    "cf1_cable_fine": 25.3,
+    "cf1_neck_mid": 38.6,
+    "cf1_neck_fine": 37.3,
+    "cf1_shot_mid": 9.4,
+    "cf1_shot_fine": 9.5
+   },
+   "u": 0.084
+  },
+  {
+   "at": [
+    -1.5,
+    -10.0
+   ],
+   "metal_mm": 5.1,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 10.1,
+   "MPa": {
+    "cf1_cable_mid": 26.4,
+    "cf1_cable_fine": 26.8,
+    "cf1_neck_mid": 38.6,
+    "cf1_neck_fine": 37.4,
+    "cf1_shot_mid": 11.9,
+    "cf1_shot_fine": 11.4
+   },
+   "u": 0.084
+  },
+  {
+   "at": [
+    -9.0,
+    -6.5
+   ],
+   "metal_mm": 4.41,
+   "to_edge_mm": 2.55,
+   "from_axle_mm": 11.1,
+   "MPa": {
+    "cf1_cable_mid": 29.9,
+    "cf1_cable_fine": 30.5,
+    "cf1_neck_mid": 39.2,
+    "cf1_neck_fine": 39.3,
+    "cf1_shot_mid": 12.6,
+    "cf1_shot_fine": 13.0
+   },
+   "u": 0.085
+  },
+  {
+   "at": [
+    -8.5,
+    -6.5
+   ],
+   "metal_mm": 4.86,
+   "to_edge_mm": 2.69,
+   "from_axle_mm": 10.7,
+   "MPa": {
+    "cf1_cable_mid": 29.9,
+    "cf1_cable_fine": 30.5,
+    "cf1_neck_mid": 38.8,
+    "cf1_neck_fine": 39.3,
+    "cf1_shot_mid": 12.9,
+    "cf1_shot_fine": 13.0
+   },
+   "u": 0.085
+  },
+  {
+   "at": [
+    -2.0,
+    -9.0
+   ],
+   "metal_mm": 8.4,
+   "to_edge_mm": 3.5,
+   "from_axle_mm": 9.2,
+   "MPa": {
+    "cf1_cable_mid": 25.6,
+    "cf1_cable_fine": 25.8,
+    "cf1_neck_mid": 39.1,
+    "cf1_neck_fine": 36.2,
+    "cf1_shot_mid": 10.9,
+    "cf1_shot_fine": 10.8
+   },
+   "u": 0.085
+  },
+  {
+   "at": [
+    -8.0,
+    -6.5
+   ],
+   "metal_mm": 5.0,
+   "to_edge_mm": 2.92,
+   "from_axle_mm": 10.3,
+   "MPa": {
+    "cf1_cable_mid": 29.5,
+    "cf1_cable_fine": 30.5,
+    "cf1_neck_mid": 39.4,
+    "cf1_neck_fine": 39.3,
+    "cf1_shot_mid": 12.9,
+    "cf1_shot_fine": 13.0
+   },
+   "u": 0.086
+  },
+  {
+   "at": [
+    -3.0,
+    -9.5
+   ],
+   "metal_mm": 5.25,
+   "to_edge_mm": 3.0,
+   "from_axle_mm": 10.0,
+   "MPa": {
+    "cf1_cable_mid": 26.4,
+    "cf1_cable_fine": 26.8,
+    "cf1_neck_mid": 39.9,
+    "cf1_neck_fine": 38.6,
+    "cf1_shot_mid": 8.3,
+    "cf1_shot_fine": 8.5
+   },
+   "u": 0.087
+  },
+  {
+   "at": [
+    -3.0,
+    -9.0
+   ],
+   "metal_mm": 8.4,
+   "to_edge_mm": 3.5,
+   "from_axle_mm": 9.5,
+   "MPa": {
+    "cf1_cable_mid": 25.6,
+    "cf1_cable_fine": 25.8,
+    "cf1_neck_mid": 39.9,
+    "cf1_neck_fine": 38.6,
+    "cf1_shot_mid": 8.3,
+    "cf1_shot_fine": 8.1
+   },
+   "u": 0.087
+  },
+  {
+   "at": [
+    -9.5,
+    -6.5
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 11.5,
+   "MPa": {
+    "cf1_cable_mid": 29.9,
+    "cf1_cable_fine": 30.5,
+    "cf1_neck_mid": 40.1,
+    "cf1_neck_fine": 40.7,
+    "cf1_shot_mid": 12.6,
+    "cf1_shot_fine": 13.0
+   },
+   "u": 0.088
+  },
+  {
+   "at": [
+    -9.5,
+    -6.0
+   ],
+   "metal_mm": 4.29,
+   "to_edge_mm": 2.69,
+   "from_axle_mm": 11.2,
+   "MPa": {
+    "cf1_cable_mid": 29.4,
+    "cf1_cable_fine": 29.8,
+    "cf1_neck_mid": 40.4,
+    "cf1_neck_fine": 40.7,
+    "cf1_shot_mid": 12.9,
+    "cf1_shot_fine": 12.9
+   },
+   "u": 0.088
+  },
+  {
+   "at": [
+    -7.5,
+    -6.5
+   ],
+   "metal_mm": 5.25,
+   "to_edge_mm": 3.16,
+   "from_axle_mm": 9.9,
+   "MPa": {
+    "cf1_cable_mid": 29.4,
+    "cf1_cable_fine": 29.8,
+    "cf1_neck_mid": 39.7,
+    "cf1_neck_fine": 40.4,
+    "cf1_shot_mid": 12.9,
+    "cf1_shot_fine": 13.1
+   },
+   "u": 0.088
+  },
+  {
+   "at": [
+    -9.0,
+    -6.0
+   ],
+   "metal_mm": 4.83,
+   "to_edge_mm": 3.04,
+   "from_axle_mm": 10.8,
+   "MPa": {
+    "cf1_cable_mid": 29.4,
+    "cf1_cable_fine": 29.8,
+    "cf1_neck_mid": 40.7,
+    "cf1_neck_fine": 40.8,
+    "cf1_shot_mid": 12.6,
+    "cf1_shot_fine": 12.6
+   },
+   "u": 0.089
+  },
+  {
+   "at": [
+    -8.5,
+    -6.0
+   ],
+   "metal_mm": 4.94,
+   "to_edge_mm": 3.16,
+   "from_axle_mm": 10.4,
+   "MPa": {
+    "cf1_cable_mid": 29.4,
+    "cf1_cable_fine": 29.8,
+    "cf1_neck_mid": 40.7,
+    "cf1_neck_fine": 40.8,
+    "cf1_shot_mid": 12.3,
+    "cf1_shot_fine": 12.6
+   },
+   "u": 0.089
+  },
+  {
+   "at": [
+    -8.0,
+    -6.0
+   ],
+   "metal_mm": 5.2,
+   "to_edge_mm": 3.35,
+   "from_axle_mm": 10.0,
+   "MPa": {
+    "cf1_cable_mid": 29.9,
+    "cf1_cable_fine": 29.8,
+    "cf1_neck_mid": 40.8,
+    "cf1_neck_fine": 40.3,
+    "cf1_shot_mid": 12.0,
+    "cf1_shot_fine": 12.1
+   },
+   "u": 0.089
+  },
+  {
+   "at": [
+    -3.5,
+    -8.0
+   ],
+   "metal_mm": 8.4,
+   "to_edge_mm": 3.81,
+   "from_axle_mm": 8.7,
+   "MPa": {
+    "cf1_cable_mid": 24.1,
+    "cf1_cable_fine": 24.8,
+    "cf1_neck_mid": 40.8,
+    "cf1_neck_fine": 41.0,
+    "cf1_shot_mid": 8.6,
+    "cf1_shot_fine": 8.3
+   },
+   "u": 0.089
+  },
+  {
+   "at": [
+    -3.0,
+    -8.0
+   ],
+   "metal_mm": 8.4,
+   "to_edge_mm": 3.64,
+   "from_axle_mm": 8.5,
+   "MPa": {
+    "cf1_cable_mid": 24.1,
+    "cf1_cable_fine": 24.8,
+    "cf1_neck_mid": 40.4,
+    "cf1_neck_fine": 41.0,
+    "cf1_shot_mid": 7.9,
+    "cf1_shot_fine": 7.8
+   },
+   "u": 0.089
+  },
+  {
+   "at": [
+    -7.5,
+    -6.0
+   ],
+   "metal_mm": 5.77,
+   "to_edge_mm": 3.61,
+   "from_axle_mm": 9.6,
+   "MPa": {
+    "cf1_cable_mid": 30.4,
+    "cf1_cable_fine": 30.7,
+    "cf1_neck_mid": 41.3,
+    "cf1_neck_fine": 41.9,
+    "cf1_shot_mid": 11.8,
+    "cf1_shot_fine": 12.0
+   },
+   "u": 0.091
+  },
+  {
+   "at": [
+    -7.0,
+    -6.5
+   ],
+   "metal_mm": 5.99,
+   "to_edge_mm": 3.35,
+   "from_axle_mm": 9.6,
+   "MPa": {
+    "cf1_cable_mid": 29.8,
+    "cf1_cable_fine": 29.5,
+    "cf1_neck_mid": 41.6,
+    "cf1_neck_fine": 41.8,
+    "cf1_shot_mid": 12.5,
+    "cf1_shot_fine": 12.1
+   },
+   "u": 0.091
+  },
+  {
+   "at": [
+    -1.5,
+    -9.5
+   ],
+   "metal_mm": 5.8,
+   "to_edge_mm": 3.0,
+   "from_axle_mm": 9.6,
+   "MPa": {
+    "cf1_cable_mid": 25.6,
+    "cf1_cable_fine": 26.4,
+    "cf1_neck_mid": 38.9,
+    "cf1_neck_fine": 42.0,
+    "cf1_shot_mid": 11.9,
+    "cf1_shot_fine": 12.4
+   },
+   "u": 0.091
+  },
+  {
+   "at": [
+    -9.0,
+    -5.5
+   ],
+   "metal_mm": 4.88,
+   "to_edge_mm": 3.04,
+   "from_axle_mm": 10.5,
+   "MPa": {
+    "cf1_cable_mid": 28.9,
+    "cf1_cable_fine": 28.9,
+    "cf1_neck_mid": 42.2,
+    "cf1_neck_fine": 42.4,
+    "cf1_shot_mid": 12.9,
+    "cf1_shot_fine": 12.9
+   },
+   "u": 0.092
+  },
+  {
+   "at": [
+    -8.5,
+    -5.5
+   ],
+   "metal_mm": 5.1,
+   "to_edge_mm": 3.54,
+   "from_axle_mm": 10.1,
+   "MPa": {
+    "cf1_cable_mid": 29.9,
+    "cf1_cable_fine": 29.2,
+    "cf1_neck_mid": 42.4,
+    "cf1_neck_fine": 42.4,
+    "cf1_shot_mid": 12.6,
+    "cf1_shot_fine": 12.9
+   },
+   "u": 0.092
+  },
+  {
+   "at": [
+    -8.0,
+    -7.0
+   ],
+   "metal_mm": 4.87,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 10.6,
+   "MPa": {
+    "cf1_cable_mid": 29.9,
+    "cf1_cable_fine": 30.5,
+    "cf1_neck_mid": 42.3,
+    "cf1_neck_fine": 42.1,
+    "cf1_shot_mid": 13.7,
+    "cf1_shot_fine": 14.0
+   },
+   "u": 0.092
+  },
+  {
+   "at": [
+    -4.0,
+    -8.0
+   ],
+   "metal_mm": 8.4,
+   "to_edge_mm": 4.03,
+   "from_axle_mm": 8.9,
+   "MPa": {
+    "cf1_cable_mid": 24.1,
+    "cf1_cable_fine": 24.8,
+    "cf1_neck_mid": 42.4,
+    "cf1_neck_fine": 42.4,
+    "cf1_shot_mid": 10.4,
+    "cf1_shot_fine": 9.5
+   },
+   "u": 0.092
+  },
+  {
+   "at": [
+    -3.5,
+    -8.5
+   ],
+   "metal_mm": 8.4,
+   "to_edge_mm": 4.0,
+   "from_axle_mm": 9.2,
+   "MPa": {
+    "cf1_cable_mid": 24.1,
+    "cf1_cable_fine": 25.1,
+    "cf1_neck_mid": 40.8,
+    "cf1_neck_fine": 42.4,
+    "cf1_shot_mid": 9.5,
+    "cf1_shot_fine": 9.5
+   },
+   "u": 0.092
+  },
+  {
+   "at": [
+    -9.5,
+    -5.5
+   ],
+   "metal_mm": 4.8,
+   "to_edge_mm": 2.55,
+   "from_axle_mm": 11.0,
+   "MPa": {
+    "cf1_cable_mid": 28.7,
+    "cf1_cable_fine": 28.9,
+    "cf1_neck_mid": 42.5,
+    "cf1_neck_fine": 42.6,
+    "cf1_shot_mid": 13.4,
+    "cf1_shot_fine": 13.4
+   },
+   "u": 0.093
+  },
+  {
+   "at": [
+    -8.0,
+    -5.5
+   ],
+   "metal_mm": 5.58,
+   "to_edge_mm": 3.81,
+   "from_axle_mm": 9.7,
+   "MPa": {
+    "cf1_cable_mid": 31.3,
+    "cf1_cable_fine": 30.6,
+    "cf1_neck_mid": 42.8,
+    "cf1_neck_fine": 42.4,
+    "cf1_shot_mid": 12.3,
+    "cf1_shot_fine": 12.4
+   },
+   "u": 0.093
+  },
+  {
+   "at": [
+    -6.5,
+    -6.5
+   ],
+   "metal_mm": 8.4,
+   "to_edge_mm": 3.61,
+   "from_axle_mm": 9.2,
+   "MPa": {
+    "cf1_cable_mid": 30.6,
+    "cf1_cable_fine": 30.2,
+    "cf1_neck_mid": 42.9,
+    "cf1_neck_fine": 43.0,
+    "cf1_shot_mid": 12.1,
+    "cf1_shot_fine": 12.0
+   },
+   "u": 0.093
+  },
+  {
+   "at": [
+    -2.5,
+    -8.0
+   ],
+   "metal_mm": 8.4,
+   "to_edge_mm": 3.54,
+   "from_axle_mm": 8.4,
+   "MPa": {
+    "cf1_cable_mid": 23.7,
+    "cf1_cable_fine": 24.1,
+    "cf1_neck_mid": 43.2,
+    "cf1_neck_fine": 40.0,
+    "cf1_shot_mid": 9.8,
+    "cf1_shot_fine": 9.5
+   },
+   "u": 0.094
+  },
+  {
+   "at": [
+    -2.0,
+    -8.5
+   ],
+   "metal_mm": 8.4,
+   "to_edge_mm": 4.0,
+   "from_axle_mm": 8.7,
+   "MPa": {
+    "cf1_cable_mid": 25.4,
+    "cf1_cable_fine": 25.1,
+    "cf1_neck_mid": 43.2,
+    "cf1_neck_fine": 41.4,
+    "cf1_shot_mid": 10.9,
+    "cf1_shot_fine": 11.3
+   },
+   "u": 0.094
+  },
+  {
+   "at": [
+    -7.5,
+    -5.5
+   ],
+   "metal_mm": 8.4,
+   "to_edge_mm": 4.03,
+   "from_axle_mm": 9.3,
+   "MPa": {
+    "cf1_cable_mid": 32.1,
+    "cf1_cable_fine": 32.1,
+    "cf1_neck_mid": 43.3,
+    "cf1_neck_fine": 43.8,
+    "cf1_shot_mid": 12.0,
+    "cf1_shot_fine": 11.8
+   },
+   "u": 0.095
+  },
+  {
+   "at": [
+    -7.0,
+    -6.0
+   ],
+   "metal_mm": 8.4,
+   "to_edge_mm": 3.81,
+   "from_axle_mm": 9.2,
+   "MPa": {
+    "cf1_cable_mid": 31.6,
+    "cf1_cable_fine": 32.1,
+    "cf1_neck_mid": 42.3,
+    "cf1_neck_fine": 43.8,
+    "cf1_shot_mid": 11.5,
+    "cf1_shot_fine": 11.3
+   },
+   "u": 0.095
+  },
+  {
+   "at": [
+    -5.5,
+    -7.0
+   ],
+   "metal_mm": 8.4,
+   "to_edge_mm": 3.91,
+   "from_axle_mm": 8.9,
+   "MPa": {
+    "cf1_cable_mid": 29.5,
+    "cf1_cable_fine": 30.2,
+    "cf1_neck_mid": 43.9,
+    "cf1_neck_fine": 43.8,
+    "cf1_shot_mid": 11.5,
+    "cf1_shot_fine": 11.5
+   },
+   "u": 0.095
+  },
+  {
+   "at": [
+    -4.5,
+    -7.5
+   ],
+   "metal_mm": 8.4,
+   "to_edge_mm": 3.91,
+   "from_axle_mm": 8.7,
+   "MPa": {
+    "cf1_cable_mid": 28.9,
+    "cf1_cable_fine": 27.7,
+    "cf1_neck_mid": 43.9,
+    "cf1_neck_fine": 43.8,
+    "cf1_shot_mid": 10.4,
+    "cf1_shot_fine": 10.9
+   },
+   "u": 0.095
+  },
+  {
+   "at": [
+    -18.5,
+    17.5
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 25.5,
+   "MPa": {
+    "cf1_cable_mid": 85.1,
+    "cf1_cable_fine": 86.1,
+    "cf1_neck_mid": 76.9,
+    "cf1_neck_fine": 73.3,
+    "cf1_shot_mid": 23.9,
+    "cf1_shot_fine": 24.1
+   },
+   "u": 0.187,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    235,
+    240,
+    245
+   ]
+  },
+  {
+   "at": [
+    -18.0,
+    17.0
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 24.8,
+   "MPa": {
+    "cf1_cable_mid": 85.1,
+    "cf1_cable_fine": 86.1,
+    "cf1_neck_mid": 76.9,
+    "cf1_neck_fine": 73.3,
+    "cf1_shot_mid": 23.9,
+    "cf1_shot_fine": 24.1
+   },
+   "u": 0.187,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    235,
+    240,
+    245
+   ]
+  },
+  {
+   "at": [
+    -17.5,
+    18.5
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 25.5,
+   "MPa": {
+    "cf1_cable_mid": 91.4,
+    "cf1_cable_fine": 90.5,
+    "cf1_neck_mid": 58.7,
+    "cf1_neck_fine": 56.6,
+    "cf1_shot_mid": 23.3,
+    "cf1_shot_fine": 23.1
+   },
+   "u": 0.199,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -17.0,
+    17.5
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 3.35,
+   "from_axle_mm": 24.4,
+   "MPa": {
+    "cf1_cable_mid": 91.4,
+    "cf1_cable_fine": 90.5,
+    "cf1_neck_mid": 64.3,
+    "cf1_neck_fine": 65.6,
+    "cf1_shot_mid": 23.9,
+    "cf1_shot_fine": 24.1
+   },
+   "u": 0.199,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -17.0,
+    18.0
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 3.2,
+   "from_axle_mm": 24.8,
+   "MPa": {
+    "cf1_cable_mid": 92.7,
+    "cf1_cable_fine": 92.6,
+    "cf1_neck_mid": 58.7,
+    "cf1_neck_fine": 56.6,
+    "cf1_shot_mid": 23.8,
+    "cf1_shot_fine": 23.6
+   },
+   "u": 0.202,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -17.0,
+    18.5
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.83,
+   "from_axle_mm": 25.1,
+   "MPa": {
+    "cf1_cable_mid": 92.7,
+    "cf1_cable_fine": 92.6,
+    "cf1_neck_mid": 58.7,
+    "cf1_neck_fine": 56.6,
+    "cf1_shot_mid": 23.3,
+    "cf1_shot_fine": 23.1
+   },
+   "u": 0.202,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -17.0,
+    19.0
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 25.5,
+   "MPa": {
+    "cf1_cable_mid": 92.7,
+    "cf1_cable_fine": 92.6,
+    "cf1_neck_mid": 54.1,
+    "cf1_neck_fine": 51.1,
+    "cf1_shot_mid": 23.3,
+    "cf1_shot_fine": 22.7
+   },
+   "u": 0.202,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -16.5,
+    17.0
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 3.2,
+   "from_axle_mm": 23.7,
+   "MPa": {
+    "cf1_cable_mid": 91.3,
+    "cf1_cable_fine": 93.0,
+    "cf1_neck_mid": 62.0,
+    "cf1_neck_fine": 62.9,
+    "cf1_shot_mid": 23.9,
+    "cf1_shot_fine": 24.1
+   },
+   "u": 0.202,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -16.5,
+    17.5
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 3.61,
+   "from_axle_mm": 24.1,
+   "MPa": {
+    "cf1_cable_mid": 93.5,
+    "cf1_cable_fine": 93.0,
+    "cf1_neck_mid": 58.7,
+    "cf1_neck_fine": 61.3,
+    "cf1_shot_mid": 23.8,
+    "cf1_shot_fine": 24.1
+   },
+   "u": 0.203,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -16.5,
+    18.0
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 3.54,
+   "from_axle_mm": 24.4,
+   "MPa": {
+    "cf1_cable_mid": 93.5,
+    "cf1_cable_fine": 93.0,
+    "cf1_neck_mid": 58.7,
+    "cf1_neck_fine": 56.6,
+    "cf1_shot_mid": 23.8,
+    "cf1_shot_fine": 23.6
+   },
+   "u": 0.203,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -16.5,
+    18.5
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 3.2,
+   "from_axle_mm": 24.8,
+   "MPa": {
+    "cf1_cable_mid": 93.5,
+    "cf1_cable_fine": 92.6,
+    "cf1_neck_mid": 50.8,
+    "cf1_neck_fine": 56.1,
+    "cf1_shot_mid": 23.3,
+    "cf1_shot_fine": 23.1
+   },
+   "u": 0.203,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -16.0,
+    20.0
+   ],
+   "metal_mm": 4.78,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 25.6,
+   "MPa": {
+    "cf1_cable_mid": 93.5,
+    "cf1_cable_fine": 92.6,
+    "cf1_neck_mid": 43.7,
+    "cf1_neck_fine": 43.4,
+    "cf1_shot_mid": 22.1,
+    "cf1_shot_fine": 22.1
+   },
+   "u": 0.203,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -15.5,
+    20.5
+   ],
+   "metal_mm": 4.92,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 25.7,
+   "MPa": {
+    "cf1_cable_mid": 93.5,
+    "cf1_cable_fine": 92.6,
+    "cf1_neck_mid": 50.0,
+    "cf1_neck_fine": 49.8,
+    "cf1_shot_mid": 21.6,
+    "cf1_shot_fine": 21.7
+   },
+   "u": 0.203,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -15.5,
+    20.0
+   ],
+   "metal_mm": 4.88,
+   "to_edge_mm": 2.83,
+   "from_axle_mm": 25.3,
+   "MPa": {
+    "cf1_cable_mid": 94.1,
+    "cf1_cable_fine": 94.9,
+    "cf1_neck_mid": 44.9,
+    "cf1_neck_fine": 45.0,
+    "cf1_shot_mid": 22.1,
+    "cf1_shot_fine": 21.7
+   },
+   "u": 0.206,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -15.0,
+    20.5
+   ],
+   "metal_mm": 5.25,
+   "to_edge_mm": 2.55,
+   "from_axle_mm": 25.4,
+   "MPa": {
+    "cf1_cable_mid": 94.1,
+    "cf1_cable_fine": 94.9,
+    "cf1_neck_mid": 58.0,
+    "cf1_neck_fine": 64.9,
+    "cf1_shot_mid": 21.6,
+    "cf1_shot_fine": 21.7
+   },
+   "u": 0.206,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -15.5,
+    19.5
+   ],
+   "metal_mm": 4.87,
+   "to_edge_mm": 3.2,
+   "from_axle_mm": 24.9,
+   "MPa": {
+    "cf1_cable_mid": 95.5,
+    "cf1_cable_fine": 94.9,
+    "cf1_neck_mid": 44.9,
+    "cf1_neck_fine": 43.4,
+    "cf1_shot_mid": 22.1,
+    "cf1_shot_fine": 22.1
+   },
+   "u": 0.208,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -15.0,
+    20.0
+   ],
+   "metal_mm": 5.18,
+   "to_edge_mm": 2.69,
+   "from_axle_mm": 25.0,
+   "MPa": {
+    "cf1_cable_mid": 95.7,
+    "cf1_cable_fine": 94.9,
+    "cf1_neck_mid": 57.1,
+    "cf1_neck_fine": 60.4,
+    "cf1_shot_mid": 22.1,
+    "cf1_shot_fine": 21.7
+   },
+   "u": 0.208,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -16.0,
+    16.5
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 3.2,
+   "from_axle_mm": 23.0,
+   "MPa": {
+    "cf1_cable_mid": 96.6,
+    "cf1_cable_fine": 95.1,
+    "cf1_neck_mid": 62.0,
+    "cf1_neck_fine": 61.3,
+    "cf1_shot_mid": 23.9,
+    "cf1_shot_fine": 24.1
+   },
+   "u": 0.21,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -15.5,
+    19.0
+   ],
+   "metal_mm": 4.84,
+   "to_edge_mm": 3.54,
+   "from_axle_mm": 24.5,
+   "MPa": {
+    "cf1_cable_mid": 95.7,
+    "cf1_cable_fine": 97.7,
+    "cf1_neck_mid": 44.7,
+    "cf1_neck_fine": 43.4,
+    "cf1_shot_mid": 22.8,
+    "cf1_shot_fine": 22.2
+   },
+   "u": 0.212,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -15.0,
+    19.0
+   ],
+   "metal_mm": 5.02,
+   "to_edge_mm": 3.04,
+   "from_axle_mm": 24.2,
+   "MPa": {
+    "cf1_cable_mid": 96.0,
+    "cf1_cable_fine": 97.7,
+    "cf1_neck_mid": 45.3,
+    "cf1_neck_fine": 43.4,
+    "cf1_shot_mid": 22.1,
+    "cf1_shot_fine": 22.2
+   },
+   "u": 0.212,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -15.0,
+    19.5
+   ],
+   "metal_mm": 5.09,
+   "to_edge_mm": 2.92,
+   "from_axle_mm": 24.6,
+   "MPa": {
+    "cf1_cable_mid": 95.7,
+    "cf1_cable_fine": 97.7,
+    "cf1_neck_mid": 50.9,
+    "cf1_neck_fine": 52.6,
+    "cf1_shot_mid": 22.1,
+    "cf1_shot_fine": 21.7
+   },
+   "u": 0.212,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -15.0,
+    18.5
+   ],
+   "metal_mm": 4.92,
+   "to_edge_mm": 3.16,
+   "from_axle_mm": 23.8,
+   "MPa": {
+    "cf1_cable_mid": 97.9,
+    "cf1_cable_fine": 97.7,
+    "cf1_neck_mid": 44.7,
+    "cf1_neck_fine": 43.4,
+    "cf1_shot_mid": 22.8,
+    "cf1_shot_fine": 22.4
+   },
+   "u": 0.213,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -14.5,
+    17.5
+   ],
+   "metal_mm": 4.91,
+   "to_edge_mm": 3.16,
+   "from_axle_mm": 22.7,
+   "MPa": {
+    "cf1_cable_mid": 100.7,
+    "cf1_cable_fine": 100.0,
+    "cf1_neck_mid": 42.0,
+    "cf1_neck_fine": 41.9,
+    "cf1_shot_mid": 22.9,
+    "cf1_shot_fine": 22.4
+   },
+   "u": 0.219,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -16.0,
+    16.0
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.83,
+   "from_axle_mm": 22.6,
+   "MPa": {
+    "cf1_cable_mid": 97.0,
+    "cf1_cable_fine": 102.9,
+    "cf1_neck_mid": 62.0,
+    "cf1_neck_fine": 61.3,
+    "cf1_shot_mid": 23.9,
+    "cf1_shot_fine": 24.2
+   },
+   "u": 0.224,
+   "seen_share": 0.96,
+   "hidden_deg": [
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -18.0,
+    17.5
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.83,
+   "from_axle_mm": 25.1,
+   "MPa": {
+    "cf1_cable_mid": 85.1,
+    "cf1_cable_fine": 86.1,
+    "cf1_neck_mid": 76.9,
+    "cf1_neck_fine": 73.3,
+    "cf1_shot_mid": 23.9,
+    "cf1_shot_fine": 24.1
+   },
+   "u": 0.187,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    235,
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -18.0,
+    18.0
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 25.5,
+   "MPa": {
+    "cf1_cable_mid": 89.8,
+    "cf1_cable_fine": 86.1,
+    "cf1_neck_mid": 64.4,
+    "cf1_neck_fine": 65.7,
+    "cf1_shot_mid": 23.8,
+    "cf1_shot_fine": 23.1
+   },
+   "u": 0.195,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    235,
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -17.5,
+    17.0
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.69,
+   "from_axle_mm": 24.4,
+   "MPa": {
+    "cf1_cable_mid": 89.8,
+    "cf1_cable_fine": 86.1,
+    "cf1_neck_mid": 76.9,
+    "cf1_neck_fine": 72.9,
+    "cf1_shot_mid": 23.9,
+    "cf1_shot_fine": 24.1
+   },
+   "u": 0.195,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    235,
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -17.5,
+    17.5
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 3.16,
+   "from_axle_mm": 24.7,
+   "MPa": {
+    "cf1_cable_mid": 89.8,
+    "cf1_cable_fine": 89.8,
+    "cf1_neck_mid": 64.4,
+    "cf1_neck_fine": 65.7,
+    "cf1_shot_mid": 23.9,
+    "cf1_shot_fine": 24.1
+   },
+   "u": 0.195,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    235,
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -17.0,
+    16.5
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 23.7,
+   "MPa": {
+    "cf1_cable_mid": 87.7,
+    "cf1_cable_fine": 90.5,
+    "cf1_neck_mid": 70.1,
+    "cf1_neck_fine": 68.6,
+    "cf1_shot_mid": 23.9,
+    "cf1_shot_fine": 24.1
+   },
+   "u": 0.197,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    235,
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -17.0,
+    17.0
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.92,
+   "from_axle_mm": 24.0,
+   "MPa": {
+    "cf1_cable_mid": 90.9,
+    "cf1_cable_fine": 90.5,
+    "cf1_neck_mid": 64.3,
+    "cf1_neck_fine": 65.7,
+    "cf1_shot_mid": 23.9,
+    "cf1_shot_fine": 24.1
+   },
+   "u": 0.198,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    235,
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -17.5,
+    18.0
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.83,
+   "from_axle_mm": 25.1,
+   "MPa": {
+    "cf1_cable_mid": 91.4,
+    "cf1_cable_fine": 90.5,
+    "cf1_neck_mid": 64.4,
+    "cf1_neck_fine": 65.7,
+    "cf1_shot_mid": 23.8,
+    "cf1_shot_fine": 23.6
+   },
+   "u": 0.199,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    235,
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -16.5,
+    16.5
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.83,
+   "from_axle_mm": 23.3,
+   "MPa": {
+    "cf1_cable_mid": 92.1,
+    "cf1_cable_fine": 93.1,
+    "cf1_neck_mid": 64.3,
+    "cf1_neck_fine": 62.9,
+    "cf1_shot_mid": 23.9,
+    "cf1_shot_fine": 24.1
+   },
+   "u": 0.202,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    235,
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -16.5,
+    19.0
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.83,
+   "from_axle_mm": 25.2,
+   "MPa": {
+    "cf1_cable_mid": 93.5,
+    "cf1_cable_fine": 92.6,
+    "cf1_neck_mid": 48.3,
+    "cf1_neck_fine": 49.7,
+    "cf1_shot_mid": 22.8,
+    "cf1_shot_fine": 22.7
+   },
+   "u": 0.203,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -16.5,
+    19.5
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 25.5,
+   "MPa": {
+    "cf1_cable_mid": 93.5,
+    "cf1_cable_fine": 92.6,
+    "cf1_neck_mid": 46.4,
+    "cf1_neck_fine": 49.7,
+    "cf1_shot_mid": 22.8,
+    "cf1_shot_fine": 22.4
+   },
+   "u": 0.203,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -16.0,
+    17.0
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 3.54,
+   "from_axle_mm": 23.3,
+   "MPa": {
+    "cf1_cable_mid": 94.2,
+    "cf1_cable_fine": 93.8,
+    "cf1_neck_mid": 56.4,
+    "cf1_neck_fine": 56.1,
+    "cf1_shot_mid": 23.8,
+    "cf1_shot_fine": 23.6
+   },
+   "u": 0.205,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -16.0,
+    19.0
+   ],
+   "metal_mm": 4.3,
+   "to_edge_mm": 3.2,
+   "from_axle_mm": 24.8,
+   "MPa": {
+    "cf1_cable_mid": 94.1,
+    "cf1_cable_fine": 94.9,
+    "cf1_neck_mid": 48.3,
+    "cf1_neck_fine": 49.7,
+    "cf1_shot_mid": 22.8,
+    "cf1_shot_fine": 22.4
+   },
+   "u": 0.206,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -16.0,
+    19.5
+   ],
+   "metal_mm": 4.42,
+   "to_edge_mm": 2.83,
+   "from_axle_mm": 25.2,
+   "MPa": {
+    "cf1_cable_mid": 94.1,
+    "cf1_cable_fine": 94.9,
+    "cf1_neck_mid": 44.7,
+    "cf1_neck_fine": 46.0,
+    "cf1_shot_mid": 22.8,
+    "cf1_shot_fine": 22.2
+   },
+   "u": 0.206,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -16.0,
+    17.5
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 3.91,
+   "from_axle_mm": 23.7,
+   "MPa": {
+    "cf1_cable_mid": 94.2,
+    "cf1_cable_fine": 95.2,
+    "cf1_neck_mid": 56.4,
+    "cf1_neck_fine": 56.1,
+    "cf1_shot_mid": 23.8,
+    "cf1_shot_fine": 23.6
+   },
+   "u": 0.207,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -16.0,
+    18.0
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 3.91,
+   "from_axle_mm": 24.1,
+   "MPa": {
+    "cf1_cable_mid": 95.5,
+    "cf1_cable_fine": 95.2,
+    "cf1_neck_mid": 50.8,
+    "cf1_neck_fine": 56.1,
+    "cf1_shot_mid": 23.3,
+    "cf1_shot_fine": 23.1
+   },
+   "u": 0.208,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -16.0,
+    18.5
+   ],
+   "metal_mm": 4.22,
+   "to_edge_mm": 3.54,
+   "from_axle_mm": 24.5,
+   "MPa": {
+    "cf1_cable_mid": 95.5,
+    "cf1_cable_fine": 95.2,
+    "cf1_neck_mid": 50.8,
+    "cf1_neck_fine": 49.7,
+    "cf1_shot_mid": 23.3,
+    "cf1_shot_fine": 22.7
+   },
+   "u": 0.208,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -16.5,
+    16.0
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 23.0,
+   "MPa": {
+    "cf1_cable_mid": 96.1,
+    "cf1_cable_fine": 95.1,
+    "cf1_neck_mid": 64.3,
+    "cf1_neck_fine": 62.9,
+    "cf1_shot_mid": 23.9,
+    "cf1_shot_fine": 24.1
+   },
+   "u": 0.209,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    235,
+    240,
+    245,
+    250
+   ]
+  },
+  {
+   "at": [
+    -15.5,
+    17.5
+   ],
+   "metal_mm": 4.24,
+   "to_edge_mm": 4.03,
+   "from_axle_mm": 23.4,
+   "MPa": {
+    "cf1_cable_mid": 96.1,
+    "cf1_cable_fine": 96.0,
+    "cf1_neck_mid": 50.8,
+    "cf1_neck_fine": 49.7,
+    "cf1_shot_mid": 23.5,
+    "cf1_shot_fine": 23.0
+   },
+   "u": 0.209,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -15.5,
+    18.0
+   ],
+   "metal_mm": 4.41,
+   "to_edge_mm": 3.81,
+   "from_axle_mm": 23.8,
+   "MPa": {
+    "cf1_cable_mid": 96.1,
+    "cf1_cable_fine": 97.7,
+    "cf1_neck_mid": 50.8,
+    "cf1_neck_fine": 49.7,
+    "cf1_shot_mid": 23.3,
+    "cf1_shot_fine": 23.0
+   },
+   "u": 0.212,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -15.5,
+    18.5
+   ],
+   "metal_mm": 4.82,
+   "to_edge_mm": 3.64,
+   "from_axle_mm": 24.1,
+   "MPa": {
+    "cf1_cable_mid": 95.7,
+    "cf1_cable_fine": 97.7,
+    "cf1_neck_mid": 44.7,
+    "cf1_neck_fine": 49.7,
+    "cf1_shot_mid": 22.9,
+    "cf1_shot_fine": 22.7
+   },
+   "u": 0.212,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -15.5,
+    17.0
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 3.91,
+   "from_axle_mm": 23.0,
+   "MPa": {
+    "cf1_cable_mid": 97.0,
+    "cf1_cable_fine": 97.8,
+    "cf1_neck_mid": 50.8,
+    "cf1_neck_fine": 49.7,
+    "cf1_shot_mid": 23.5,
+    "cf1_shot_fine": 23.6
+   },
+   "u": 0.213,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -15.0,
+    18.0
+   ],
+   "metal_mm": 4.86,
+   "to_edge_mm": 3.35,
+   "from_axle_mm": 23.4,
+   "MPa": {
+    "cf1_cable_mid": 97.9,
+    "cf1_cable_fine": 97.7,
+    "cf1_neck_mid": 44.7,
+    "cf1_neck_fine": 43.4,
+    "cf1_shot_mid": 22.9,
+    "cf1_shot_fine": 22.4
+   },
+   "u": 0.213,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -14.5,
+    19.0
+   ],
+   "metal_mm": 5.43,
+   "to_edge_mm": 2.55,
+   "from_axle_mm": 23.9,
+   "MPa": {
+    "cf1_cable_mid": 97.9,
+    "cf1_cable_fine": 98.6,
+    "cf1_neck_mid": 50.9,
+    "cf1_neck_fine": 52.6,
+    "cf1_shot_mid": 22.1,
+    "cf1_shot_fine": 21.7
+   },
+   "u": 0.214,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    245,
+    250,
+    255,
+    260
+   ]
+  },
+  {
+   "at": [
+    -14.5,
+    19.5
+   ],
+   "metal_mm": 5.69,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 24.3,
+   "MPa": {
+    "cf1_cable_mid": 97.5,
+    "cf1_cable_fine": 98.6,
+    "cf1_neck_mid": 65.5,
+    "cf1_neck_fine": 66.7,
+    "cf1_shot_mid": 22.1,
+    "cf1_shot_fine": 21.7
+   },
+   "u": 0.214,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    245,
+    250,
+    255,
+    260
+   ]
+  },
+  {
+   "at": [
+    -15.0,
+    17.5
+   ],
+   "metal_mm": 4.81,
+   "to_edge_mm": 3.61,
+   "from_axle_mm": 23.0,
+   "MPa": {
+    "cf1_cable_mid": 98.8,
+    "cf1_cable_fine": 98.0,
+    "cf1_neck_mid": 44.7,
+    "cf1_neck_fine": 45.8,
+    "cf1_shot_mid": 22.9,
+    "cf1_shot_fine": 23.0
+   },
+   "u": 0.215,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -14.5,
+    18.5
+   ],
+   "metal_mm": 5.21,
+   "to_edge_mm": 2.69,
+   "from_axle_mm": 23.5,
+   "MPa": {
+    "cf1_cable_mid": 99.3,
+    "cf1_cable_fine": 98.6,
+    "cf1_neck_mid": 45.3,
+    "cf1_neck_fine": 48.3,
+    "cf1_shot_mid": 22.1,
+    "cf1_shot_fine": 21.7
+   },
+   "u": 0.216,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    245,
+    250,
+    255,
+    260
+   ]
+  },
+  {
+   "at": [
+    -14.5,
+    18.0
+   ],
+   "metal_mm": 5.03,
+   "to_edge_mm": 2.92,
+   "from_axle_mm": 23.1,
+   "MPa": {
+    "cf1_cable_mid": 99.3,
+    "cf1_cable_fine": 100.0,
+    "cf1_neck_mid": 43.8,
+    "cf1_neck_fine": 41.9,
+    "cf1_shot_mid": 22.5,
+    "cf1_shot_fine": 22.4
+   },
+   "u": 0.217,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    245,
+    250,
+    255,
+    260
+   ]
+  },
+  {
+   "at": [
+    -14.0,
+    18.0
+   ],
+   "metal_mm": 5.47,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 22.8,
+   "MPa": {
+    "cf1_cable_mid": 99.9,
+    "cf1_cable_fine": 100.0,
+    "cf1_neck_mid": 48.7,
+    "cf1_neck_fine": 48.3,
+    "cf1_shot_mid": 22.5,
+    "cf1_shot_fine": 21.5
+   },
+   "u": 0.217,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    245,
+    250,
+    255,
+    260
+   ]
+  },
+  {
+   "at": [
+    -15.5,
+    16.5
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 3.54,
+   "from_axle_mm": 22.6,
+   "MPa": {
+    "cf1_cable_mid": 100.3,
+    "cf1_cable_fine": 100.2,
+    "cf1_neck_mid": 56.4,
+    "cf1_neck_fine": 49.4,
+    "cf1_shot_mid": 23.8,
+    "cf1_shot_fine": 23.6
+   },
+   "u": 0.218,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -15.0,
+    17.0
+   ],
+   "metal_mm": 4.37,
+   "to_edge_mm": 3.81,
+   "from_axle_mm": 22.7,
+   "MPa": {
+    "cf1_cable_mid": 100.7,
+    "cf1_cable_fine": 99.3,
+    "cf1_neck_mid": 46.4,
+    "cf1_neck_fine": 45.8,
+    "cf1_shot_mid": 23.5,
+    "cf1_shot_fine": 23.0
+   },
+   "u": 0.219,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -14.0,
+    17.5
+   ],
+   "metal_mm": 5.16,
+   "to_edge_mm": 2.69,
+   "from_axle_mm": 22.4,
+   "MPa": {
+    "cf1_cable_mid": 100.7,
+    "cf1_cable_fine": 100.0,
+    "cf1_neck_mid": 43.8,
+    "cf1_neck_fine": 48.3,
+    "cf1_shot_mid": 22.5,
+    "cf1_shot_fine": 22.4
+   },
+   "u": 0.219,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    245,
+    250,
+    255,
+    260
+   ]
+  },
+  {
+   "at": [
+    -15.0,
+    16.5
+   ],
+   "metal_mm": 4.22,
+   "to_edge_mm": 3.91,
+   "from_axle_mm": 22.3,
+   "MPa": {
+    "cf1_cable_mid": 101.6,
+    "cf1_cable_fine": 102.3,
+    "cf1_neck_mid": 46.4,
+    "cf1_neck_fine": 45.8,
+    "cf1_shot_mid": 23.5,
+    "cf1_shot_fine": 23.6
+   },
+   "u": 0.222,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -14.5,
+    17.0
+   ],
+   "metal_mm": 4.83,
+   "to_edge_mm": 3.35,
+   "from_axle_mm": 22.3,
+   "MPa": {
+    "cf1_cable_mid": 100.7,
+    "cf1_cable_fine": 101.9,
+    "cf1_neck_mid": 42.0,
+    "cf1_neck_fine": 41.9,
+    "cf1_shot_mid": 23.2,
+    "cf1_shot_fine": 23.0
+   },
+   "u": 0.222,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -14.0,
+    17.0
+   ],
+   "metal_mm": 4.98,
+   "to_edge_mm": 2.92,
+   "from_axle_mm": 22.0,
+   "MPa": {
+    "cf1_cable_mid": 102.5,
+    "cf1_cable_fine": 103.8,
+    "cf1_neck_mid": 36.5,
+    "cf1_neck_fine": 37.4,
+    "cf1_shot_mid": 23.1,
+    "cf1_shot_fine": 22.5
+   },
+   "u": 0.226,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    245,
+    250,
+    255,
+    260
+   ]
+  },
+  {
+   "at": [
+    -15.5,
+    16.0
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 3.2,
+   "from_axle_mm": 22.3,
+   "MPa": {
+    "cf1_cable_mid": 104.4,
+    "cf1_cable_fine": 102.9,
+    "cf1_neck_mid": 56.4,
+    "cf1_neck_fine": 49.4,
+    "cf1_shot_mid": 24.1,
+    "cf1_shot_fine": 24.2
+   },
+   "u": 0.227,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    240,
+    245,
+    250,
+    255
+   ]
+  },
+  {
+   "at": [
+    -16.0,
+    15.5
+   ],
+   "metal_mm": 4.2,
+   "to_edge_mm": 2.5,
+   "from_axle_mm": 22.3,
+   "MPa": {
+    "cf1_cable_mid": 104.4,
+    "cf1_cable_fine": 105.4,
+    "cf1_neck_mid": 62.0,
+    "cf1_neck_fine": 61.3,
+    "cf1_shot_mid": 24.3,
+    "cf1_shot_fine": 24.6
+   },
+   "u": 0.229,
+   "seen_share": 0.94,
+   "hidden_deg": [
+    235,
+    240,
+    245,
+    250
+   ]
+  }
+ ]
+}

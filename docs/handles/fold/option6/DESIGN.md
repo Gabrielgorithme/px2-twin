@@ -54,6 +54,8 @@ Knock 400 N at the grip end (assumed, once), limit 460 MPa for 7075, target u 0.
 | Steel pins, sideways | 85 MPa | 0.08 | simulated, limit 1100 MPa |
 | Cocking 25 000 times, worst spot (bow piece) | 116 MPa | 0.34 | hand calc., scaled from the knock |
 
+**Two rows are not valid any more (12-27): "real contact" and "Folded, lock at its worst".** The model stopped a link from turning on its pin (the first: `docs/fe/CYL_PLANE.md`) or bent the key with a turn that isn't there (the second: HANDLE-GRIP). The picked grip's own numbers replace them: `docs/handles/fold/grip_a/DESIGN.md`.
+
 Before, the largest was u 0.76 in the bones and 0.75 to 0.82 at the key.
 
 **Notes on the solves.** The key was solved just before one of its inside corners got an R1.2 (0.33 mm2 of metal added, about 104 MPa there); not solved again. In the two folded ones the parts turn 0.6 to 3.8 degrees as rigid bodies before the key holds them, because the model has the short link as a force and not as a part. That shifts the forces by a few percent at the lock. At 35 degrees the key carries nothing in reality, so its stress there is too high. The balance warnings in `fe.json` (bow piece, tongue) are double counting: nodes on the mirror plane also report the force of the tie they belong to. Without them, supports and loads agree within 2 N.

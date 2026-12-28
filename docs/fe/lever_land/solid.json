@@ -1,0 +1,247 @@
+{
+ "label": "simulated, MPa per 100 N on one side",
+ "today, mesh 1": {
+  "key": "8450dd10eec6e20d",
+  "nodes": 160847,
+  "balance": 0.09318246560782047,
+  "warnings": [],
+  "zones": {
+   "mid: front slot, bottom end": [
+    104.2,
+    [
+     0.69,
+     6.87,
+     -7.62
+    ]
+   ],
+   "mid: bowl, outer edge": [
+    65.0,
+    [
+     -3.88,
+     6.79,
+     -0.43
+    ]
+   ],
+   "mid: closer slot, lower end": [
+    55.4,
+    [
+     -7.12,
+     3.74,
+     4.69
+    ]
+   ],
+   "mid: rear slot, front end": [
+    416.0,
+    [
+     -15.56,
+     4.53,
+     8.87
+    ]
+   ],
+   "mid: touch": [
+    39.9,
+    [
+     -15.88,
+     6.98,
+     -0.0
+    ]
+   ],
+   "mid: long chords": [
+    223.1,
+    [
+     -18.04,
+     4.86,
+     9.1
+    ]
+   ],
+   "mid: slots, rear ends": [
+    288.8,
+    [
+     -180.09,
+     6.53,
+     14.95
+    ]
+   ],
+   "mid: rise at the touch, mm": 5.676,
+   "out: front slot, bottom end": [
+    54.7,
+    [
+     -1.0,
+     11.11,
+     -6.43
+    ]
+   ],
+   "out: bowl, outer edge": [
+    52.7,
+    [
+     -3.43,
+     11.98,
+     -1.34
+    ]
+   ],
+   "out: closer slot, lower end": [
+    29.7,
+    [
+     -8.73,
+     12.5,
+     6.34
+    ]
+   ],
+   "out: rear slot, front end": [
+    291.9,
+    [
+     -16.07,
+     11.84,
+     9.03
+    ]
+   ],
+   "out: touch": [
+    27.5,
+    [
+     -10.97,
+     11.0,
+     -0.0
+    ]
+   ],
+   "out: long chords": [
+    373.3,
+    [
+     -165.48,
+     11.31,
+     14.96
+    ]
+   ],
+   "out: slots, rear ends": [
+    134.5,
+    [
+     -183.6,
+     12.0,
+     -0.0
+    ]
+   ],
+   "out: rise at the touch, mm": 5.659
+  }
+ },
+ "today, mesh 0.7": {
+  "key": "a75d038836d58767",
+  "nodes": 237014,
+  "balance": 0.09334944100699002,
+  "warnings": [],
+  "zones": {
+   "mid: front slot, bottom end": [
+    101.6,
+    [
+     0.48,
+     6.79,
+     -7.6
+    ]
+   ],
+   "mid: bowl, outer edge": [
+    65.0,
+    [
+     -4.08,
+     6.99,
+     -0.26
+    ]
+   ],
+   "mid: closer slot, lower end": [
+    55.7,
+    [
+     -7.19,
+     3.76,
+     4.72
+    ]
+   ],
+   "mid: rear slot, front end": [
+    415.7,
+    [
+     -15.59,
+     4.36,
+     8.88
+    ]
+   ],
+   "mid: touch": [
+    39.3,
+    [
+     -15.87,
+     7.5,
+     -0.0
+    ]
+   ],
+   "mid: long chords": [
+    221.1,
+    [
+     -18.05,
+     4.39,
+     9.1
+    ]
+   ],
+   "mid: slots, rear ends": [
+    287.1,
+    [
+     -180.12,
+     6.82,
+     14.95
+    ]
+   ],
+   "mid: rise at the touch, mm": 5.677,
+   "out: front slot, bottom end": [
+    56.7,
+    [
+     -1.14,
+     11.73,
+     -5.97
+    ]
+   ],
+   "out: bowl, outer edge": [
+    53.3,
+    [
+     -3.43,
+     11.43,
+     -1.37
+    ]
+   ],
+   "out: closer slot, lower end": [
+    29.5,
+    [
+     -8.76,
+     10.5,
+     6.27
+    ]
+   ],
+   "out: rear slot, front end": [
+    293.1,
+    [
+     -16.06,
+     11.57,
+     9.02
+    ]
+   ],
+   "out: touch": [
+    27.5,
+    [
+     -11.35,
+     12.0,
+     -0.0
+    ]
+   ],
+   "out: long chords": [
+    373.4,
+    [
+     -165.46,
+     11.55,
+     14.96
+    ]
+   ],
+   "out: slots, rear ends": [
+    134.5,
+    [
+     -183.68,
+     12.0,
+     -0.0
+    ]
+   ],
+   "out: rise at the touch, mm": 5.661
+  }
+ }
+}

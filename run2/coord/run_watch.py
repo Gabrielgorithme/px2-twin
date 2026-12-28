@@ -13,6 +13,7 @@ It polls every 30 s. At start it prints one STATE line, then only changes:
   WINDER_RUNNER_STALE    the FE runner heartbeat is older than 2 min (solves fall back to direct SSH)
   WINDER_AWAY on|off     the runner switched to or from serving every solve on msi
   WINDER_KILLED          winder_runner.log says it killed a Winder solve
+  EXPLORER_RESTARTED     free commit under 8 GB and Windows Explorer held 6 GB or more of graphics memory (mem_guard.py)
   MEMORY_LOW             free RAM or free commit below 0.5 GB, two readings in a row
   DASHBOARD_DOWN / _UP   http://127.0.0.1:8765 did not answer twice in a row
   SW_CRASH / SW_OK       SolidWorks' crash window (SLDEXITAPP) is up, or SLDWORKS has not responded for two readings;
@@ -75,6 +76,16 @@ def run_alive() -> bool:
                           "[bool](Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'run2\\.py.* run ' })"],
                          capture_output=True, text=True).stdout.strip()
     return out != "False"
+
+
+def free_explorer():
+    """mem_guard.py --explorer: its line when it restarted Explorer, else ""."""
+    try:
+        out = _run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "mem_guard.py"), "--explorer"],
+                   capture_output=True, text=True).stdout.strip()
+        return out if out.startswith("EXPLORER_RESTARTED") else ""
+    except Exception:
+        return ""
 
 
 def memory():
@@ -173,6 +184,7 @@ def main() -> None:
     say("STATE " + " ".join(f"{k}:{s}" for k, s in sorted(prev.items()) if s not in ("done", "todo")))
     red_m = mtime(f"{STATE}/MAIN_RED.md")
     run_up, runner_ok, dash_ok, away = True, True, True, None
+    explorer_t = 0.0
     mem_bad = dash_bad = idle_n = sw_bad = 0
     sw_ok = True
     lp0 = f"{STATE}/winder_runner.log"
@@ -272,6 +284,11 @@ def main() -> None:
             mem = memory()
             if mem:
                 ram, commit = mem
+                if commit < 8 and time.time() - explorer_t > 1800:       # at most every 30 min
+                    explorer_t = time.time()
+                    done = free_explorer()
+                    if done:
+                        say(done)
                 mem_bad = mem_bad + 1 if (ram < 0.5 or commit < 0.5) else 0
                 if mem_bad == 2:
                     say(f"MEMORY_LOW free RAM {ram:.1f} GB, free commit {commit:.1f} GB")

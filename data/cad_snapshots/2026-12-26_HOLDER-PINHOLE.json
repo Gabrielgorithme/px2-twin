@@ -1,0 +1,74 @@
+{
+ "task": "HOLDER-PINHOLE",
+ "date": "2026-12-26",
+ "source": "read back from the saved files",
+ "backup": "PX2_backup_2026-12-26_HOLDER-PINHOLE_run2.zip",
+ "sha256": {
+  "Assemblies/A. Riser.SLDASM": {
+   "before": "18a0fa060ce9541b7616d4bd9d3d44ae34aad29408a9ad4b3b70505ead24174a",
+   "after": "9f4b445a9646fa4a49a1a1a9ee656d6ad380fc2fd56a0c93480022a83e2dffed"
+  },
+  "Assemblies/PX2.SLDASM": {
+   "before": "5cc83afa933aaf744398418a5886ebe9319c264acb0d3187e62f9f7c4f4c71f5",
+   "after": "6d15969a70cbc7ccac1fc3e812438da208f51848196f11bfcd369988edfd9c0b"
+  },
+  "Components/RearLimbHolder.SLDPRT": {
+   "before": "7727cee96edf340f38875465296bd9f18baf4e3de21de2a48d02cd5ce05150bc",
+   "after": "e7fba27feaf3832e422feca568f8ede150c875abe3aaaaf599cb8041c2264998"
+  },
+  "Components/RiserLeft.SLDPRT": {
+   "before": "72fcb594a7c50aa5d3bdfd301a7f2846dbfb6ce477dd0e2a5855f04c901f733f",
+   "after": "d628c2287fffc93776019ef78edf5c26a003a3c2ae1d74387074af0e03e92732"
+  },
+  "Components/RiserRight.SLDPRT": {
+   "before": "bce3f5a2c9327236df4c2a6b2e7e796fa9d763fd6872b13ec0494c64f284c9e6",
+   "after": "53c3a79a1c1a6586e5e5cf4aed4370934e4904de98d7b43483e74636449373e8"
+  },
+  "Components/RiserStock.SLDPRT": {
+   "before": "2ad077e4c845d3db7d0627a7b156b044600b731153480686521bb1b5d7e32094",
+   "after": "de970ab8b7789fe6ee6400e4ad1184c976ab58a9ac74c03fb1d916720af35b53"
+  },
+  "Fasteners/10mm/10x12 Dowel.SLDPRT": {
+   "before": null,
+   "after": "999a557c7c685a5e4c9ac0e9c3ebf6309e144f25497c4a0a612ac76427810b9e"
+  }
+ },
+ "mass_g": {
+  "RearLimbHolder": {
+   "before": 34.986,
+   "after": 34.761
+  },
+  "10x12 Dowel": {
+   "after": 7.007
+  }
+ },
+ "volume_mm3": {
+  "RearLimbHolder": {
+   "before": 12957.896,
+   "after": 12874.436
+  },
+  "RiserStock": {
+   "before": 34227.848,
+   "after": 34015.729
+  }
+ },
+ "hole_axes_off_mm": {
+  "RearLimbHolder-1 / RiserLeft-1": 0.0,
+  "RearLimbHolder-3 / RiserRight-1": 0.0
+ },
+ "parts_moved_in_A_Riser": 0,
+ "clearance_mm": {
+  "pin to limbs": 1.6,
+  "pin to rear screw": 1.5783,
+  "pin to front screw": 4.5277,
+  "holder to front holder": 30.4345,
+  "holder to TopHandle, left / right": [
+   10.9319,
+   11.0186
+  ]
+ },
+ "rebuild_errors": {
+  "A. Riser": 0,
+  "PX2": 0
+ }
+}

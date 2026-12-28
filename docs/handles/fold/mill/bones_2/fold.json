@@ -1,0 +1,135 @@
+{
+ "label": "simulated, exact meshes",
+ "positions": 47,
+ "moving_overlaps_worst_mm3_at_way_at_pull": {
+  "bow piece / pin A0": [
+   0.15,
+   0.025,
+   5.4
+  ],
+  "bow piece / pin B0": [
+   0.15,
+   0.075,
+   5.4
+  ],
+  "lever / lever pin": [
+   0.07,
+   0,
+   0.6
+  ],
+  "pin A / bone left": [
+   0.08,
+   0.996,
+   3.0
+  ],
+  "pin A / bone right": [
+   0.08,
+   0.996,
+   3.0
+  ],
+  "pin B / bone left": [
+   0.06,
+   0.996,
+   3.0
+  ]
+ },
+ "same_test_as_drawn": {
+  "bow piece / pin A0": [
+   0.15,
+   0.025,
+   5.4
+  ],
+  "bow piece / pin B0": [
+   0.15,
+   0.075,
+   5.4
+  ],
+  "lever / lever pin": [
+   0.07,
+   0,
+   0.6
+  ],
+  "pin A / bone left": [
+   0.08,
+   0.996,
+   3.0
+  ],
+  "pin A / bone right": [
+   0.08,
+   0.996,
+   3.0
+  ],
+  "pin B / bone left": [
+   0.06,
+   0.996,
+   3.0
+  ]
+ },
+ "bones_against_his_bow_overlaps_mm3": {},
+ "bones_least_gaps_mm_at_way": {
+  "bone left / SliderBody_MidPlate2#1": [
+   0.44,
+   0
+  ],
+  "bone right / SliderBody_MidPlate2#2": [
+   0.44,
+   0
+  ],
+  "bone right / MirrorSliderBody_OutPlateV2#1": [
+   0.5,
+   0
+  ],
+  "bone left / SliderBody_MidPlateV2#1": [
+   0.51,
+   0
+  ],
+  "bone right / MirrorSliderBody_MidPlateV2#1": [
+   0.51,
+   0
+  ],
+  "bone left / SliderBody_OutPlateV2#1": [
+   1.43,
+   0
+  ]
+ },
+ "as_drawn": {
+  "bone left / SliderBody_MidPlate2#1": [
+   0.4,
+   0
+  ],
+  "bone right / SliderBody_MidPlate2#2": [
+   0.4,
+   0
+  ],
+  "bone right / MirrorSliderBody_OutPlateV2#1": [
+   0.5,
+   0
+  ],
+  "bone left / SliderBody_MidPlateV2#1": [
+   0.51,
+   0
+  ],
+  "bone right / MirrorSliderBody_MidPlateV2#1": [
+   0.51,
+   0
+  ],
+  "bone left / SliderBody_OutPlateV2#1": [
+   1.4,
+   0
+  ]
+ },
+ "overlaps_when_the_handle_sits_off_mm": {
+  "0.25": {},
+  "0.45": {}
+ },
+ "bone_mm3": {
+  "bone left": [
+   28180,
+   28003
+  ],
+  "bone right": [
+   34956,
+   34758
+  ]
+ }
+}

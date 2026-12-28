@@ -903,6 +903,7 @@ def held_node_sets(result: dict, n_nodes: int | None = None) -> list[dict]:
                     n_deck += 1
                 elif cur == "*bnd":
                     tok = [s.strip().upper() for s in line.split(",")]
+                    tok[0] = re.sub(r"^HELD(?=\d+$)", "FIX", tok[0])      # a fix less the nodes it shares with other axes
                     if len(tok) >= 3 and tok[0] in sets:
                         dofs.setdefault(tok[0], set()).update(range(int(tok[1]), int(tok[2]) + 1))
                 elif cur is not None and cur in sets:

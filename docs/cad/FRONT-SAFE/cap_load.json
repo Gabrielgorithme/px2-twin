@@ -1,0 +1,328 @@
+{
+ "label": "simulated, read from existing solves",
+ "frame": "clamp part frame; y + = pulls the cap toward the clamp (screw in tension)",
+ "today, dry fire 4750 N": {
+  "key": "d4b41547a7c5951e",
+  "reaction_part_frame_N": {
+   "FIX0": [
+    1530.0,
+    1822.0,
+    281.0
+   ],
+   "FIX1": [
+    0.0,
+    0.0,
+    -281.0
+   ],
+   "FIX2": [
+    103.0,
+    -98.0,
+    -0.0
+   ]
+  },
+  "pads": {
+   "inner (x 3.5)": {
+    "F_N": [
+     690.0,
+     1814.0,
+     -25.0
+    ],
+    "M_Nmm": [
+     5540.0,
+     -1842.0,
+     4135.0
+    ],
+    "area": 31.3,
+    "axial_N": 1814,
+    "sideways_N": 691,
+    "spread_axial_N": 154
+   },
+   "outer (x 16.5)": {
+    "F_N": [
+     797.0,
+     1481.0,
+     120.0
+    ],
+    "M_Nmm": [
+     2594.0,
+     1059.0,
+     -3842.0
+    ],
+    "area": 31.6,
+    "axial_N": 1481,
+    "sideways_N": 806,
+    "spread_axial_N": 108
+   }
+  }
+ },
+ "today, dry fire 4750 N, finer": {
+  "key": "e3d47bc4971118e8",
+  "reaction_part_frame_N": {
+   "FIX0": [
+    1530.0,
+    1822.0,
+    290.0
+   ],
+   "FIX1": [
+    0.0,
+    0.0,
+    -290.0
+   ],
+   "FIX2": [
+    103.0,
+    -98.0,
+    0.0
+   ]
+  },
+  "pads": {
+   "inner (x 3.5)": {
+    "F_N": [
+     741.0,
+     1750.0,
+     -30.0
+    ],
+    "M_Nmm": [
+     5563.0,
+     -1840.0,
+     4363.0
+    ],
+    "area": 31.3,
+    "axial_N": 1750,
+    "sideways_N": 742,
+    "spread_axial_N": 86
+   },
+   "outer (x 16.5)": {
+    "F_N": [
+     830.0,
+     1449.0,
+     76.0
+    ],
+    "M_Nmm": [
+     2476.0,
+     1091.0,
+     -3656.0
+    ],
+    "area": 31.7,
+    "axial_N": 1449,
+    "sideways_N": 833,
+    "spread_axial_N": 103
+   }
+  }
+ },
+ "one-piece, dry fire 4750 N": {
+  "key": "dfc64baad08b17da",
+  "reaction_part_frame_N": {
+   "FIX0": [
+    1548.0,
+    1805.0,
+    290.0
+   ],
+   "FIX1": [
+    0.0,
+    0.0,
+    -290.0
+   ],
+   "FIX2": [
+    85.0,
+    -80.0,
+    -0.0
+   ]
+  },
+  "pads": {
+   "inner (x 3.5)": {
+    "F_N": [
+     877.0,
+     1547.0,
+     -5.0
+    ],
+    "M_Nmm": [
+     5177.0,
+     -2139.0,
+     3628.0
+    ],
+    "area": 31.3,
+    "axial_N": 1547,
+    "sideways_N": 877,
+    "spread_axial_N": 14
+   },
+   "outer (x 16.5)": {
+    "F_N": [
+     850.0,
+     1292.0,
+     73.0
+    ],
+    "M_Nmm": [
+     2121.0,
+     714.0,
+     -3041.0
+    ],
+    "area": 31.6,
+    "axial_N": 1292,
+    "sideways_N": 853,
+    "spread_axial_N": 195
+   }
+  }
+ },
+ "one-piece, dry fire 4750 N, finer": {
+  "key": "12b3e73eab4f47de",
+  "reaction_part_frame_N": {
+   "FIX0": [
+    1547.0,
+    1806.0,
+    303.0
+   ],
+   "FIX1": [
+    0.0,
+    0.0,
+    -303.0
+   ],
+   "FIX2": [
+    86.0,
+    -81.0,
+    0.0
+   ]
+  },
+  "pads": {
+   "inner (x 3.5)": {
+    "F_N": [
+     860.0,
+     1608.0,
+     -47.0
+    ],
+    "M_Nmm": [
+     5242.0,
+     -2044.0,
+     3816.0
+    ],
+    "area": 31.3,
+    "axial_N": 1608,
+    "sideways_N": 862,
+    "spread_axial_N": 153
+   },
+   "outer (x 16.5)": {
+    "F_N": [
+     901.0,
+     1302.0,
+     86.0
+    ],
+    "M_Nmm": [
+     2166.0,
+     726.0,
+     -3205.0
+    ],
+    "area": 31.7,
+    "axial_N": 1302,
+    "sideways_N": 905,
+    "spread_axial_N": 126
+   }
+  }
+ },
+ "today, shot 1815 N": {
+  "key": "3e51a45c66c3dbef",
+  "reaction_part_frame_N": {
+   "FIX0": [
+    602.0,
+    680.0,
+    42.0
+   ],
+   "FIX1": [
+    0.0,
+    0.0,
+    -42.0
+   ],
+   "FIX2": [
+    22.0,
+    -21.0,
+    -0.0
+   ]
+  },
+  "pads": {
+   "inner (x 3.5)": {
+    "F_N": [
+     288.0,
+     592.0,
+     -59.0
+    ],
+    "M_Nmm": [
+     2099.0,
+     -602.0,
+     1491.0
+    ],
+    "area": 31.3,
+    "axial_N": 592,
+    "sideways_N": 294,
+    "spread_axial_N": 48
+   },
+   "outer (x 16.5)": {
+    "F_N": [
+     308.0,
+     427.0,
+     -158.0
+    ],
+    "M_Nmm": [
+     803.0,
+     576.0,
+     -1230.0
+    ],
+    "area": 31.6,
+    "axial_N": 427,
+    "sideways_N": 347,
+    "spread_axial_N": 42
+   }
+  }
+ },
+ "one-piece, shot 1815 N": {
+  "key": "b52649be83fae4da",
+  "reaction_part_frame_N": {
+   "FIX0": [
+    602.0,
+    680.0,
+    41.0
+   ],
+   "FIX1": [
+    0.0,
+    0.0,
+    -41.0
+   ],
+   "FIX2": [
+    22.0,
+    -21.0,
+    -0.0
+   ]
+  },
+  "pads": {
+   "inner (x 3.5)": {
+    "F_N": [
+     319.0,
+     479.0,
+     -21.0
+    ],
+    "M_Nmm": [
+     1955.0,
+     -733.0,
+     1349.0
+    ],
+    "area": 31.3,
+    "axial_N": 479,
+    "sideways_N": 320,
+    "spread_axial_N": 19
+   },
+   "outer (x 16.5)": {
+    "F_N": [
+     319.0,
+     407.0,
+     -130.0
+    ],
+    "M_Nmm": [
+     621.0,
+     454.0,
+     -918.0
+    ],
+    "area": 31.6,
+    "axial_N": 407,
+    "sideways_N": 344,
+    "spread_axial_N": 49
+   }
+  }
+ }
+}

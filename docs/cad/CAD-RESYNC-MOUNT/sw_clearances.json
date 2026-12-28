@@ -1,0 +1,15 @@
+{
+ "label": "measured in CAD (SolidWorks ClosestDistance, PX2.SLDASM opened read-only, Load, 2026-12-27 20:16, closed without saving)",
+ "clearance_mm": {
+  "SafetyBolt-1 to Tensioner-1": 2.5001,
+  "NutV2-1 to BoltGuide-1 (nut where Load has it)": 7.2906,
+  "CableKnob-1 to SafetyBolt-1": 23.757,
+  "CableKnob-2 to SafetyBolt-1": 25.8228,
+  "M8x12 Shoulder-1 to SafetyBolt-1": 23.2146,
+  "M8x12 Shoulder-2 to SafetyBolt-1": 25.6723,
+  "M8x12 Shoulder-1 to LoadCableP_ext-1": 0.993,
+  "BoltGuide-1 to PlateSliderV3-4": 5.695,
+  "BoltGuide-1 to LoadPrimaryString_ext-1": 4.223,
+  "BoltGuide-1 to BoltFletch-1": 3.245
+ }
+}

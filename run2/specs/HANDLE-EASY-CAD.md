@@ -1,0 +1,47 @@
+# HANDLE-EASY-CAD: the handle's parts redrawn for easy milling, in his CAD
+
+## Why
+HANDLE-MILL-PLAN's list of shape changes. Gabriel, 12-27: "Making those parts in a clever way that requires less setups will save me hours and hours in front of the machine later, so give it all the effort needed".
+
+## Inputs to use, not re-derive
+- `docs/handoffs/HANDLE-MILL-PLAN.md`, `docs/handles/fold/mill/PLAN.md`; `docs/handles/fold/easy_mill/` (key, bow piece); `docs/cad/HANDLE-CAD-PARTS/`, `HANDLE-CAD-BODY/`, `HANDLE-CAD-ASM/` (scripts, `compare.py`, `fit.py`, mates)
+
+## Lock lines
+`run2/lock/6_solidworks.md`, all of it: named round editable dimensions, the original corrected and nothing stacked, copies first, backup.
+
+## Files
+- Change: only the handle's parts named in the list, in his `Components` (backup first); A. Handles for a mate that lost its face; `docs/procurement/shopping_list.csv` if stock or screws change
+- New: `docs/cad/HANDLE-EASY-CAD/`, a change record in `data/cad_snapshots/` with its line in `classification.json`
+- Must not change: every other file of his (hashes before and after); the place of every component that isn't on the list (0.001 mm)
+
+## Steps
+1. Draw the changes in the features that make those shapes. If a part changes a lot, a fresh tree in the same file after a backup, not cuts over the old one.
+2. Compare with the planned solids: 0.05 mm at pins, joints, seats and lock faces, 0.2 elsewhere. Mates, fit and gaps in the assembly, down, folded and between.
+3. `sketch_quality`, `edit_test`, `patch_audit`, `flat_mill_check` old against new in the change log.
+4. One picture for Gabriel if anything looks different from outside.
+
+## Done when
+All listed parts saved with 0 errors, compared and fitted in the assembly, no dangling mate.
+
+## Second pair of eyes
+Gabriel, 12-27: "For every agent on the handle mechanism, have a Fable 5.2 agent check their work and suggest improvements if possible". Before you finish, start one subagent on model `fable` (Fable 5.2) with this spec, your result and your files, read only. It checks the work and suggests improvements. Take what is right, answer the rest in one line each under "## Fable review" in your handoff. You still check every number yourself. The coordinator also has one looking at the work in progress: answer its points there too.
+
+## Size and budget
+- Size: 4 agent-hours. Test budget: 10 min. Memory class: medium. needs_sw: edit. Audit tier hint: full
+
+## Out of scope; stop and park if
+A change on the list doesn't fit in the assembly: say which and what is in the way.
+
+## From the audit of the grip halves (12-27)
+On the saved parts, solve again the 150 N sideways cases and the left half alone: on the final shape only the knock and the right half alone were solved, the sideways u 0.51 is scaled by hand, and the opened room raised the same round from 245 to 262 MPa.
+- If the second plan's shapes are used: also solve side_down and side_down_right again on the final shape (bone u 0.470 and 0.473 as drawn; low risk), beside the arm_folded and folded-lock cases its handoff lists.
+
+## From HANDLE-CAD-ASM's audit (12-27, passed)
+- **HandleBowPiece:** its bow face and M6 seats sit on the bow body's rear face at 23.224 degrees, the hinge was solved on 23.0. Turn the bow face and seats by that 0.22 against the pin bores, then `Key_Gap` back from 1.25 to 0.5 and the key against HandleMiddle's tongue again: 0 overlap. The key's strength and the lock's feel were never solved at the 0.75 mm shorter engagement.
+- **Folded end:** the hard stop and the key's notch fall at the same angle (118.75; the short link is 0.097 mm3 into the bow piece). Give the stop or the notch 0.2 to 0.3 mm so the key drops in with milling tolerance.
+
+## From HANDLE-MILL-REST's audit (12-27, passed)
+Long link, set-screw hole at the handle end: the peak (359 MPa, u 0.78; 387, u 0.84 at the allowed set-up error) sits where the screw hole opens into the pin bore, and no solve has the M3 thread's notch. Break that edge with a small chamfer, or keep the thread short of the bore if the screw still reaches the pin's notch, and solve the link again as drawn.
+
+## From HANDLE-EASY-MILL's audit (12-27, passed)
+Once the key, the bow piece and HANDLE-MILL-REST's new links are saved in the CAD, run the fold (all 47 positions) and the folded-lock solve again on the CAD exports. The branch's numbers (long link u 0.48) used grip_a's links, without the 30 degree set-screw holes and the R2 hand edge, and the fold ran on the key before its groove end moved 1.2 mm.
