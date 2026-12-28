@@ -46,15 +46,16 @@ def top(X, v, m):
 
 
 def main(only=("landing", "body", "dry")):
-    """``only``: some of the three, so that their solves wait in the queue side by side; the last run takes all from the cache and writes the file"""
+    """``only``: some of the three, so that their solves wait in the queue side by side; each adds its rows to the file"""
     import landing as L
     import solid as B
     out = dict(label="simulated", pocket=D.POCKET, landing={}, body={}, dry={})
 
     def keep():
-        if len(only) < 3:
-            return
-        (HERE / "fe.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+        p = HERE / "fe.json"
+        old = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
+        out.update({q: {**old.get(q, {}), **out[q]} for q in ("landing", "body", "dry")})
+        p.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     touch = lambda X: (np.abs(X[:, 2]) < 0.02) & (X[:, 0] > -7.75) & (X[:, 0] < -6.25)  # noqa: E731  the load's own patch
     was = json.loads((HERE.parent / "LEVER-MAGNET/landing.json").read_text())["runs"]
     for k in (1.0, 0.65) if "landing" in only else ():
@@ -74,7 +75,7 @@ def main(only=("landing", "body", "dry")):
     now = json.loads((REPO / "docs/fe/lever_land/solid.json").read_text())
     for k in (1.0, 0.7) if "body" in only else ():
         c = B.case(k)
-        c.update(name=f"mdb_body_{k:g}".replace(".", "p"), geometry={"py": "solve:body", "args": c["geometry"]["args"], "cache_tag": TAG}, fields=c["fields"] + [FINE.format(a=0.2 * k)])
+        c.update(name=f"mdb_body_{k:g}".replace(".", "p"), geometry={"py": "solve:body", "args": c["geometry"]["args"], "cache_tag": TAG}, fields=c["fields"] + [FINE.format(a={1.0: 0.2, 0.7: 0.16}[k]).replace("0.25*Max", "0.35*Max")] if k < 1 else c["fields"] + [FINE.format(a=0.2)])
         r = fe.solve(c, quiet=True, timeout_s=5400)
         f = r.fields()
         X, v, b = (np.asarray(f[q]) for q in ("nodes", "vm", "body"))
@@ -83,6 +84,11 @@ def main(only=("landing", "body", "dry")):
         o = now[f"today, mesh {k:g}"]
         z = B.zones(r)
         z["mid: round the block's pocket"] = top(X, v, n & zone(X) & ~touch(X))
+        g = fe.load(o["key"]).fields()                              # the strip's pocket in LEVER-LAND's own solve, read the same way
+        Y, w, a = (np.asarray(g[q]) for q in ("nodes", "vm", "body"))
+        m = np.zeros(len(Y), bool)
+        m[np.unique(np.asarray(g["tets"])[a == 0])] = True
+        o["zones"]["mid: round the block's pocket"] = top(Y, w, m & zone(Y) & ~touch(Y))
         out["body"][f"mesh {k:g}"] = dict(MPa_per="100 N on one side", key=r["key"], nodes=r["n_nodes"], block=z, strip={a: q[0] if isinstance(q, list) else q for a, q in o["zones"].items()}, strip_key=o["key"])
         keep()
         print(k, out["body"][f"mesh {k:g}"], flush=True)

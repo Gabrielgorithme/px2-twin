@@ -2,12 +2,12 @@
  "label": "simulated",
  "pocket": {
   "x": [
-   -14.237,
-   -5.237
+   -13.0,
+   -8.2
   ],
   "z": [
-   1.0,
-   3.2
+   2.4,
+   4.6
   ],
   "depth": 1.7,
   "r": 1.099
@@ -68,6 +68,156 @@
    "strip_key": "260e9cd5248df86c"
   }
  },
- "body": {},
+ "body": {
+  "mesh 1": {
+   "MPa_per": "100 N on one side",
+   "key": "32869a5bd34c3b43",
+   "nodes": 175096,
+   "block": {
+    "mid: front slot, bottom end": [
+     103.9,
+     [
+      0.69,
+      6.87,
+      -7.62
+     ]
+    ],
+    "mid: bowl, outer edge": [
+     65.0,
+     [
+      -3.74,
+      7.08,
+      -0.58
+     ]
+    ],
+    "mid: closer slot, lower end": [
+     67.2,
+     [
+      -7.28,
+      3.74,
+      4.75
+     ]
+    ],
+    "mid: rear slot, front end": [
+     414.0,
+     [
+      -15.44,
+      4.56,
+      8.81
+     ]
+    ],
+    "mid: touch": [
+     39.9,
+     [
+      -15.98,
+      6.43,
+      -0.0
+     ]
+    ],
+    "mid: long chords": [
+     222.2,
+     [
+      -18.04,
+      4.86,
+      9.1
+     ]
+    ],
+    "mid: slots, rear ends": [
+     287.4,
+     [
+      -180.09,
+      6.45,
+      14.95
+     ]
+    ],
+    "mid: rise at the touch, mm": 5.677,
+    "out: front slot, bottom end": [
+     55.4,
+     [
+      -1.17,
+      10.74,
+      -5.81
+     ]
+    ],
+    "out: bowl, outer edge": [
+     53.9,
+     [
+      -3.43,
+      11.51,
+      -1.32
+     ]
+    ],
+    "out: closer slot, lower end": [
+     30.0,
+     [
+      -8.78,
+      10.5,
+      6.94
+     ]
+    ],
+    "out: rear slot, front end": [
+     292.8,
+     [
+      -15.95,
+      11.88,
+      9.0
+     ]
+    ],
+    "out: touch": [
+     28.6,
+     [
+      -15.94,
+      10.96,
+      -0.0
+     ]
+    ],
+    "out: long chords": [
+     373.4,
+     [
+      -165.48,
+      11.31,
+      14.96
+     ]
+    ],
+    "out: slots, rear ends": [
+     134.5,
+     [
+      -183.5,
+      11.0,
+      -0.0
+     ]
+    ],
+    "out: rise at the touch, mm": 5.66,
+    "mid: round the block's pocket": [
+     135.79,
+     [
+      -12.48,
+      3.73,
+      4.42
+     ]
+    ]
+   },
+   "strip": {
+    "mid: front slot, bottom end": 104.2,
+    "mid: bowl, outer edge": 65.0,
+    "mid: closer slot, lower end": 55.4,
+    "mid: rear slot, front end": 416.0,
+    "mid: touch": 39.9,
+    "mid: long chords": 223.1,
+    "mid: slots, rear ends": 288.8,
+    "mid: rise at the touch, mm": 5.676,
+    "out: front slot, bottom end": 54.7,
+    "out: bowl, outer edge": 52.7,
+    "out: closer slot, lower end": 29.7,
+    "out: rear slot, front end": 291.9,
+    "out: touch": 27.5,
+    "out: long chords": 373.3,
+    "out: slots, rear ends": 134.5,
+    "out: rise at the touch, mm": 5.659,
+    "mid: round the block's pocket": 103.88
+   },
+   "strip_key": "8450dd10eec6e20d"
+  }
+ },
  "dry": {}
 }
