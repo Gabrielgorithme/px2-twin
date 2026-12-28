@@ -73,6 +73,23 @@ def reserve(N):
     return out
 
 
+def neck(N):
+    """only the one part that got metal where something moves past, the body's middle with its moved neck, against all moving parts through the whole fold (minutes; `fold` checks every pair and takes an hour or more)"""
+    T, hit, gap = L.D["travel"], {}, {}
+    for s, d in [(0, 0), (1, 0), (0, T), (1, T)] + [(float(s), min(T, max(L.lift(float(s)), T if s < 0.13 else 0) + 0.05)) for s in np.r_[0.004, np.linspace(0, 1, 41)[1:-1], 0.996]]:
+        for n, m in N.items():
+            if W.KIND[n] == "bow" or n == "body middle":
+                continue
+            q = m.transform(np.asarray(W.S.where(W.KIND[n], s, d))[:3, :4])
+            if W.near(q, N["body middle"], 3.0):
+                g, v = q.min_gap(N["body middle"], 3.0), (q ^ N["body middle"]).volume()
+                if v > hit.get(n, [0.02])[0]:
+                    hit[n] = [round(v, 2), round(s, 3), round(d, 2)]
+                if g < gap.get(n, [3.0])[0]:
+                    gap[n] = [round(g, 3), round(s, 3), round(d, 2)]
+    return {"overlap_mm3_at_way_at_pull": hit, "least_gap_mm_at_way_at_pull": gap}
+
+
 def bow(N):
     E, _ = W.his_bow()
     T = D["travel"]
@@ -109,7 +126,7 @@ if __name__ == "__main__":
     C.MOVES |= {n: ("bow piece", "short link", "long link left", "long link right", "body left", "body middle", "body right", "cheek left", "cheek right", "M6 left", "M6 right", "M6 middle") for n in ("bone left", "bone right")}
     C.MOVES |= {"lever": ("bone left", "wood left", "long link left", "key"), "long link left": ("body left", "cheek left", "key"), "long link right": ("body right", "cheek right", "key"), "pin B": ("cheek left", "cheek right", "body left", "body right"), "pin B0": ("bone left", "bone right", "wood left", "wood right")}
     C.MOVES = {a: tuple(b for b in bs if b in N) for a, bs in C.MOVES.items() if a in N}
-    for w in sys.argv[1:] or ("reserve", "fold", "bow", "slide"):
-        o[w] = {"fold": C.fold, "bow": bow, "slide": slide, "reserve": reserve}[w](N)
+    for w in sys.argv[1:] or ("reserve", "neck", "bow", "slide", "fold"):
+        o[w] = {"fold": C.fold, "bow": bow, "slide": slide, "reserve": reserve, "neck": neck}[w](N)
         print(w, json.dumps(o[w], indent=1), flush=True)
         f.write_text(json.dumps(o, indent=1) + "\n", encoding="utf-8", newline="\n")

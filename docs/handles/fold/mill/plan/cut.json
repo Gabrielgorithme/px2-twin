@@ -492,17 +492,17 @@
   "note": "in the cutter lists 'ball 4' is his 3 mm ball, 'ball 2' his 1 mm ball"
  },
  "job right": {
-  "says": "Set-up 1, inside up: takes 249.3 cm3; finishes 8928 mm2 of faces; 37.9 mm2 not cut: corner too tight for the cutter; 236.5 mm2 not cut: left by the plan (depth, area or tab)\nSet-up 2, outside up: takes 297.7 cm3; finishes 8746 mm2 of faces; 0.2 mm2 not cut: corner too tight for the cutter; 0.4 mm2 not cut: holder or shank hits first; 4 mm flat: walls stand 6.5 mm higher than its 12 mm of flutes; without a relieved neck the shank rubs\nAll together: 2 set-ups, very roughly 7.64 h, assumed. Still uncut: 0.2 mm2 (no cutter from these sides sees it (undercut, or a side not cut yet)), 0.2 mm2 (corner too tight for the cutter), 0.4 mm2 (holder or shank hits first). Metal still on the part: 0.00 cm3.",
+  "says": "Set-up 1, inside up: takes 249.3 cm3; finishes 8928 mm2 of faces; 37.9 mm2 not cut: corner too tight for the cutter; 236.5 mm2 not cut: left by the plan (depth, area or tab)\nSet-up 2, outside up: takes 297.7 cm3; finishes 8746 mm2 of faces; 0.2 mm2 not cut: corner too tight for the cutter; 0.4 mm2 not cut: holder or shank hits first; 4 mm flat: walls stand 6.5 mm higher than its 12 mm of flutes; without a relieved neck the shank rubs\nAll together: 2 set-ups, very roughly 7.64 h, assumed. Still uncut: 0.1 mm2 (no cutter from these sides sees it (undercut, or a side not cut yet)), 0.2 mm2 (corner too tight for the cutter), 0.4 mm2 (holder or shank hits first). Metal still on the part: 0.00 cm3.",
   "steel_heads_in_place": 0,
   "inside up": {
    "uncut_mm2": {
-    "hidden": 8472.8,
+    "hidden": 8471.9,
     "tight": 37.9,
     "on purpose": 236.5
    },
    "left": [
     {
-     "mm3": 297603.62,
+     "mm3": 297601.75,
      "part_box": [
       [
        -68.0,
@@ -613,7 +613,7 @@
   },
   "outside up": {
    "uncut_mm2": {
-    "hidden": 0.2,
+    "hidden": 0.1,
     "tight": 0.2,
     "holder": 0.4
    },

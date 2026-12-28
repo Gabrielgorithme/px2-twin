@@ -141,5 +141,25 @@
     0.0
    ]
   }
+ },
+ "neck": {
+  "overlap_mm3_at_way_at_pull": {},
+  "least_gap_mm_at_way_at_pull": {
+   "bone left": [
+    0.0,
+    0,
+    0
+   ],
+   "bone right": [
+    0.0,
+    0,
+    0
+   ],
+   "key": [
+    0.0,
+    0,
+    0
+   ]
+  }
  }
 }
