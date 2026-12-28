@@ -12,12 +12,12 @@
  "closed: foot to": {
   "upper: LeftCam#1": 0.4,
   "lower: LeftCam#1": 0.4,
-  "lower: LoadCableP_ext#1": 1.37,
-  "upper: LoadPrimaryString_ext#1": 1.63,
-  "upper: 25mm Limb#1": 2.45,
-  "lower: 25mm Limb#2": 2.45,
-  "lower: LoadPrimaryString_ext#1": 5.6,
-  "upper: LoadCableP_ext#1": 5.69,
+  "lower: LoadCableP_ext#1": 1.47,
+  "upper: LoadPrimaryString_ext#1": 1.65,
+  "upper: 25mm Limb#1": 2.46,
+  "lower: 25mm Limb#2": 2.46,
+  "lower: LoadPrimaryString_ext#1": 5.61,
+  "upper: LoadCableP_ext#1": 5.73,
   "upper: 25mm Limb#2": 12.07,
   "lower: 25mm Limb#1": 12.07
  },
@@ -28,12 +28,12 @@
  "keyed: foot to": {
   "upper: LeftCam#1": 0.4,
   "lower: LeftCam#1": 0.4,
-  "lower: LoadCableP_ext#1": 1.24,
-  "upper: LoadPrimaryString_ext#1": 1.63,
+  "lower: LoadCableP_ext#1": 1.32,
+  "upper: LoadPrimaryString_ext#1": 1.64,
   "upper: 25mm Limb#1": 2.46,
   "lower: 25mm Limb#2": 2.46,
-  "lower: LoadPrimaryString_ext#1": 5.44,
-  "upper: LoadCableP_ext#1": 5.66,
+  "lower: LoadPrimaryString_ext#1": 5.61,
+  "upper: LoadCableP_ext#1": 5.67,
   "upper: 25mm Limb#2": 12.07,
   "lower: 25mm Limb#1": 12.07
  },
@@ -58,7 +58,7 @@
   18.8
  ],
  "today: caps to": {
-  "LoadPrimaryString_ext#1": 1.86,
+  "LoadPrimaryString_ext#1": 1.89,
   "LoadCableP_ext#1": 1.3,
   "LeftCam#1": 0.4
  },
@@ -90,5 +90,554 @@
   "18 mm": "nothing within 25 mm",
   "21 mm": "nothing within 25 mm",
   "24 mm": "nothing within 25 mm"
+ },
+ "both tips slid off with the string on": {
+  "axles_further_apart_mm": 8.5,
+  "string_goes_straight_at_mm": 256.0,
+  "axle_to_axle_at_the_end_mm": {
+   "strapped to 240": 248.5,
+   "strapped to 245": 253.5,
+   "strapped to 250": 258.5
+  },
+  "label": "hand, cams held still; a cam turned the drawing way lets out more string"
+ },
+ "eyes off their posts": {
+  "other parts over the cam": [
+   "25mm Limb#1",
+   "25mm Limb#2"
+  ],
+  "label": "geometry on CAD solids and the solved shapes; cam angles about the axle, 0 = cocked as drawn",
+  "rest_at_deg": 82.7,
+  "strings_loose": "BUILD_STRINGS section 8: limbs strapped to 240-250 axle to axle",
+  "closed": {
+   "string post, upper clamp": {
+    "eye alone": {
+     "best_room_mm": 1.4,
+     "at_deg": 204,
+     "clear_over_deg": 135,
+     "room_at_rest_mm": -6.8,
+     "nearest_clear_turn_from_rest_deg": 85.3,
+     "clear_deg": [
+      [
+       168,
+       302
+      ]
+     ]
+    },
+    "with its legs, straight": {
+     "best_room_mm": 0.6,
+     "at_deg": 223,
+     "clear_over_deg": 97,
+     "room_at_rest_mm": -9.1,
+     "nearest_clear_turn_from_rest_deg": 123.3,
+     "clear_deg": [
+      [
+       206,
+       302
+      ]
+     ]
+    },
+    "with its legs, swung up to 45": {
+     "best_room_mm": 1.4,
+     "at_deg": 204,
+     "clear_over_deg": 135,
+     "room_at_rest_mm": -6.8,
+     "nearest_clear_turn_from_rest_deg": 85.3,
+     "clear_deg": [
+      [
+       168,
+       302
+      ]
+     ]
+    }
+   },
+   "string post, lower clamp (not its side)": {
+    "eye alone": {
+     "best_room_mm": 1.4,
+     "at_deg": 204,
+     "clear_over_deg": 135,
+     "room_at_rest_mm": -6.8,
+     "nearest_clear_turn_from_rest_deg": 85.3,
+     "clear_deg": [
+      [
+       168,
+       302
+      ]
+     ]
+    },
+    "with its legs, straight": {
+     "best_room_mm": 0.6,
+     "at_deg": 223,
+     "clear_over_deg": 97,
+     "room_at_rest_mm": -9.1,
+     "nearest_clear_turn_from_rest_deg": 123.3,
+     "clear_deg": [
+      [
+       206,
+       302
+      ]
+     ]
+    },
+    "with its legs, swung up to 45": {
+     "best_room_mm": 1.4,
+     "at_deg": 204,
+     "clear_over_deg": 135,
+     "room_at_rest_mm": -6.8,
+     "nearest_clear_turn_from_rest_deg": 85.3,
+     "clear_deg": [
+      [
+       168,
+       302
+      ]
+     ]
+    }
+   },
+   "cable post, upper clamp (not its side)": {
+    "eye alone": {
+     "best_room_mm": 5.3,
+     "at_deg": 128,
+     "clear_over_deg": 190,
+     "room_at_rest_mm": 3.3,
+     "nearest_clear_turn_from_rest_deg": 0.3,
+     "clear_deg": [
+      [
+       45,
+       234
+      ]
+     ]
+    },
+    "with its legs, straight": {
+     "best_room_mm": 3.8,
+     "at_deg": 106,
+     "clear_over_deg": 189,
+     "room_at_rest_mm": 3.0,
+     "nearest_clear_turn_from_rest_deg": 0.3,
+     "clear_deg": [
+      [
+       45,
+       233
+      ]
+     ]
+    },
+    "with its legs, swung up to 45": {
+     "best_room_mm": 5.3,
+     "at_deg": 128,
+     "clear_over_deg": 190,
+     "room_at_rest_mm": 3.3,
+     "nearest_clear_turn_from_rest_deg": 0.3,
+     "clear_deg": [
+      [
+       45,
+       234
+      ]
+     ]
+    }
+   },
+   "cable post, lower clamp": {
+    "eye alone": {
+     "best_room_mm": 5.3,
+     "at_deg": 128,
+     "clear_over_deg": 190,
+     "room_at_rest_mm": 3.3,
+     "nearest_clear_turn_from_rest_deg": 0.3,
+     "clear_deg": [
+      [
+       45,
+       234
+      ]
+     ]
+    },
+    "with its legs, straight": {
+     "best_room_mm": 3.8,
+     "at_deg": 106,
+     "clear_over_deg": 189,
+     "room_at_rest_mm": 3.0,
+     "nearest_clear_turn_from_rest_deg": 0.3,
+     "clear_deg": [
+      [
+       45,
+       233
+      ]
+     ]
+    },
+    "with its legs, swung up to 45": {
+     "best_room_mm": 5.3,
+     "at_deg": 128,
+     "clear_over_deg": 190,
+     "room_at_rest_mm": 3.3,
+     "nearest_clear_turn_from_rest_deg": 0.3,
+     "clear_deg": [
+      [
+       45,
+       234
+      ]
+     ]
+    }
+   }
+  },
+  "keyed": {
+   "string post, upper clamp": {
+    "eye alone": {
+     "best_room_mm": 2.1,
+     "at_deg": 235,
+     "clear_over_deg": 57,
+     "room_at_rest_mm": -6.8,
+     "nearest_clear_turn_from_rest_deg": 124.3,
+     "clear_deg": [
+      [
+       207,
+       263
+      ]
+     ]
+    },
+    "with its legs, straight": {
+     "best_room_mm": 1.3,
+     "at_deg": 254,
+     "clear_over_deg": 18,
+     "room_at_rest_mm": -9.1,
+     "nearest_clear_turn_from_rest_deg": 163.3,
+     "clear_deg": [
+      [
+       246,
+       263
+      ]
+     ]
+    },
+    "with its legs, swung up to 45": {
+     "best_room_mm": 2.1,
+     "at_deg": 235,
+     "clear_over_deg": 57,
+     "room_at_rest_mm": -6.8,
+     "nearest_clear_turn_from_rest_deg": 124.3,
+     "clear_deg": [
+      [
+       207,
+       263
+      ]
+     ]
+    }
+   },
+   "string post, lower clamp (not its side)": {
+    "eye alone": {
+     "best_room_mm": 2.1,
+     "at_deg": 235,
+     "clear_over_deg": 57,
+     "room_at_rest_mm": -6.8,
+     "nearest_clear_turn_from_rest_deg": 124.3,
+     "clear_deg": [
+      [
+       207,
+       263
+      ]
+     ]
+    },
+    "with its legs, straight": {
+     "best_room_mm": 1.3,
+     "at_deg": 254,
+     "clear_over_deg": 18,
+     "room_at_rest_mm": -9.1,
+     "nearest_clear_turn_from_rest_deg": 163.3,
+     "clear_deg": [
+      [
+       246,
+       263
+      ]
+     ]
+    },
+    "with its legs, swung up to 45": {
+     "best_room_mm": 2.1,
+     "at_deg": 235,
+     "clear_over_deg": 57,
+     "room_at_rest_mm": -6.8,
+     "nearest_clear_turn_from_rest_deg": 124.3,
+     "clear_deg": [
+      [
+       207,
+       263
+      ]
+     ]
+    }
+   },
+   "cable post, upper clamp (not its side)": {
+    "eye alone": {
+     "best_room_mm": 6.1,
+     "at_deg": 159,
+     "clear_over_deg": 190,
+     "room_at_rest_mm": 1.8,
+     "nearest_clear_turn_from_rest_deg": 0.3,
+     "clear_deg": [
+      [
+       45,
+       234
+      ]
+     ]
+    },
+    "with its legs, straight": {
+     "best_room_mm": 4.5,
+     "at_deg": 138,
+     "clear_over_deg": 135,
+     "room_at_rest_mm": 0.2,
+     "nearest_clear_turn_from_rest_deg": 4.3,
+     "clear_deg": [
+      [
+       45,
+       59
+      ],
+      [
+       87,
+       189
+      ],
+      [
+       217,
+       233
+      ]
+     ]
+    },
+    "with its legs, swung up to 45": {
+     "best_room_mm": 6.1,
+     "at_deg": 159,
+     "clear_over_deg": 189,
+     "room_at_rest_mm": 1.8,
+     "nearest_clear_turn_from_rest_deg": 0.3,
+     "clear_deg": [
+      [
+       45,
+       233
+      ]
+     ]
+    }
+   },
+   "cable post, lower clamp": {
+    "eye alone": {
+     "best_room_mm": 6.1,
+     "at_deg": 159,
+     "clear_over_deg": 190,
+     "room_at_rest_mm": 1.8,
+     "nearest_clear_turn_from_rest_deg": 0.3,
+     "clear_deg": [
+      [
+       45,
+       234
+      ]
+     ]
+    },
+    "with its legs, straight": {
+     "best_room_mm": 4.5,
+     "at_deg": 138,
+     "clear_over_deg": 135,
+     "room_at_rest_mm": 0.2,
+     "nearest_clear_turn_from_rest_deg": 4.3,
+     "clear_deg": [
+      [
+       45,
+       59
+      ],
+      [
+       87,
+       189
+      ],
+      [
+       217,
+       233
+      ]
+     ]
+    },
+    "with its legs, swung up to 45": {
+     "best_room_mm": 6.1,
+     "at_deg": 159,
+     "clear_over_deg": 189,
+     "room_at_rest_mm": 1.8,
+     "nearest_clear_turn_from_rest_deg": 0.3,
+     "clear_deg": [
+      [
+       45,
+       233
+      ]
+     ]
+    }
+   }
+  },
+  "today": {
+   "string post, upper clamp": {
+    "eye alone": {
+     "best_room_mm": 2.6,
+     "at_deg": 235,
+     "clear_over_deg": 64,
+     "room_at_rest_mm": -6.8,
+     "nearest_clear_turn_from_rest_deg": 121.3,
+     "clear_deg": [
+      [
+       204,
+       267
+      ]
+     ]
+    },
+    "with its legs, straight": {
+     "best_room_mm": 1.8,
+     "at_deg": 254,
+     "clear_over_deg": 25,
+     "room_at_rest_mm": -9.1,
+     "nearest_clear_turn_from_rest_deg": 160.3,
+     "clear_deg": [
+      [
+       243,
+       267
+      ]
+     ]
+    },
+    "with its legs, swung up to 45": {
+     "best_room_mm": 2.6,
+     "at_deg": 235,
+     "clear_over_deg": 63,
+     "room_at_rest_mm": -6.8,
+     "nearest_clear_turn_from_rest_deg": 122.3,
+     "clear_deg": [
+      [
+       205,
+       267
+      ]
+     ]
+    }
+   },
+   "string post, lower clamp (not its side)": {
+    "eye alone": {
+     "best_room_mm": 2.6,
+     "at_deg": 235,
+     "clear_over_deg": 64,
+     "room_at_rest_mm": -6.8,
+     "nearest_clear_turn_from_rest_deg": 121.3,
+     "clear_deg": [
+      [
+       204,
+       267
+      ]
+     ]
+    },
+    "with its legs, straight": {
+     "best_room_mm": 1.8,
+     "at_deg": 254,
+     "clear_over_deg": 25,
+     "room_at_rest_mm": -9.1,
+     "nearest_clear_turn_from_rest_deg": 160.3,
+     "clear_deg": [
+      [
+       243,
+       267
+      ]
+     ]
+    },
+    "with its legs, swung up to 45": {
+     "best_room_mm": 2.6,
+     "at_deg": 235,
+     "clear_over_deg": 63,
+     "room_at_rest_mm": -6.8,
+     "nearest_clear_turn_from_rest_deg": 122.3,
+     "clear_deg": [
+      [
+       205,
+       267
+      ]
+     ]
+    }
+   },
+   "cable post, upper clamp (not its side)": {
+    "eye alone": {
+     "best_room_mm": 6.6,
+     "at_deg": 159,
+     "clear_over_deg": 190,
+     "room_at_rest_mm": 1.6,
+     "nearest_clear_turn_from_rest_deg": 0.3,
+     "clear_deg": [
+      [
+       45,
+       234
+      ]
+     ]
+    },
+    "with its legs, straight": {
+     "best_room_mm": 5.0,
+     "at_deg": 138,
+     "clear_over_deg": 106,
+     "room_at_rest_mm": -0.7,
+     "nearest_clear_turn_from_rest_deg": 20.3,
+     "clear_deg": [
+      [
+       45,
+       58
+      ],
+      [
+       103,
+       183
+      ],
+      [
+       223,
+       233
+      ]
+     ]
+    },
+    "with its legs, swung up to 45": {
+     "best_room_mm": 6.6,
+     "at_deg": 159,
+     "clear_over_deg": 189,
+     "room_at_rest_mm": 1.6,
+     "nearest_clear_turn_from_rest_deg": 0.3,
+     "clear_deg": [
+      [
+       45,
+       233
+      ]
+     ]
+    }
+   },
+   "cable post, lower clamp": {
+    "eye alone": {
+     "best_room_mm": 6.6,
+     "at_deg": 159,
+     "clear_over_deg": 190,
+     "room_at_rest_mm": 1.6,
+     "nearest_clear_turn_from_rest_deg": 0.3,
+     "clear_deg": [
+      [
+       45,
+       234
+      ]
+     ]
+    },
+    "with its legs, straight": {
+     "best_room_mm": 5.0,
+     "at_deg": 138,
+     "clear_over_deg": 106,
+     "room_at_rest_mm": -0.7,
+     "nearest_clear_turn_from_rest_deg": 20.3,
+     "clear_deg": [
+      [
+       45,
+       58
+      ],
+      [
+       103,
+       183
+      ],
+      [
+       223,
+       233
+      ]
+     ]
+    },
+    "with its legs, swung up to 45": {
+     "best_room_mm": 6.6,
+     "at_deg": 159,
+     "clear_over_deg": 189,
+     "room_at_rest_mm": 1.6,
+     "nearest_clear_turn_from_rest_deg": 0.3,
+     "clear_deg": [
+      [
+       45,
+       233
+      ]
+     ]
+    }
+   }
+  }
  }
 }

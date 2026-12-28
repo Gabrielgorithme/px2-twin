@@ -350,7 +350,7 @@ def bore_marks(X, fr, b=0):
     c = X[t[:, :4]].mean(1)
     r = np.hypot(c[:, 0] - A.B.PX, c[:, 1] - A.B.PY) - A.B.RB
     w = np.linalg.eigvalsh(np.stack([sg[:, [0, 3, 5]], sg[:, [3, 1, 4]], sg[:, [5, 4, 2]]], 1))
-    near = (np.linalg.norm(c - np.array(A.B.HOLD), axis=1) < 2) | (np.linalg.norm(c - [19.5, -7.4, -17.0], axis=1) < 2)   # the model's held spots
+    near = (np.linalg.norm(c - np.array(A.B.HOLD), axis=1) < 2) | (np.linalg.norm(c - [19.5, -7.4, -17.0], axis=1) < 2) | (np.linalg.norm(c - A.ZHOLD, axis=1) < 2)   # the model's held spots
     al = np.where(near, 0, al)
     out = {}
     for n, m in (("blind end", (c[:, 1] > -7.5) & (c[:, 2] > -13.5)), ("mouth", (c[:, 1] < -7.5) & (c[:, 2] < -13.5)), ("anywhere else", ((c[:, 1] > -7.5) == (c[:, 2] <= -13.5)))):
@@ -379,7 +379,20 @@ def seam(X, tet, body, S):
     return out
 
 
+def respot():
+    """read the clamp's spots again from the stresses kept in scratch, for the cases as drawn now"""
+    o = json.loads(OUT.read_text(encoding="utf-8"))
+    for k, r in o.items():
+        f = A.HERE.parents[1] / "scratch/axle_cap_flush/decks" / (k.replace(":", "_") + ".npz")
+        if k.startswith(("closed", "keyed")) and f.exists():
+            d = np.load(f)
+            r["clamp_spots"] = A.spots(d["X"], d["tets"], d["body"], d["S"])
+    OUT.write_text(json.dumps(o, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
+
+
 def main():
+    if sys.argv[1:] == ["respot"]:
+        return respot()
     for a in sys.argv[1:]:
         name, src = a.split("=", 1) if "=" in a else (a, str(A.write_deck(a)))
         p = Path(src)
@@ -397,6 +410,7 @@ def main():
             r["bore_marks"] = bore_marks(mesh.nodes, fr[-1])
             if 2 in fr[-1]["plastic"]:
                 r["bore_marks_cap"] = bore_marks(mesh.nodes, fr[-1], 2)
+        np.savez_compressed(p.with_suffix(".npz") if p.parent.name == "decks" else A.HERE.parents[1] / "scratch/axle_cap_flush" / (p.stem + ".npz"), X=mesh.nodes, tets=mesh.tets, body=mesh.body, S=fr[-1]["STRESS"])
         r["clamp_spots"] = A.spots(mesh.nodes, mesh.tets, mesh.body, fr[-1]["STRESS"])
         if name.startswith("keyed"):
             r["seam"] = seam(mesh.nodes, mesh.tets, mesh.body, fr[-1]["STRESS"])
