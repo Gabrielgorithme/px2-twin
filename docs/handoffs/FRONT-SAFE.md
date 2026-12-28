@@ -6,7 +6,7 @@ Status: ready, closed as a study with its scripts ready. **No CAD file changed; 
 - **`cap_edit.py` and `cap_clamp_edit.py` wait for CAP-SCREWS** (the question on the screw heads, asked to Gabriel separately), **then BOW-EDITS-CAD, together with LIMBCLAMP-ONE's clamp.**
 - **Cap screws, solved in contact:** **today's M3x8 is over yield in a dry fire even in 12.9: u 1.14** (10.9: 1.34; one density). It breaks rules row 28 ("no yield, no fracture"); this stays open until CAP-SCREWS. Its real 2.05 mm of thread is at its limit too (u 1.00).
   Sized fix: M4x10 socket head 12.9 on a plain cap 0.5 thicker, u 0.72 to 0.79. Heads stand 4 mm out.
-@@MESH@@
+- **Still open: the M4 has no clean two-mesh check.** The finer mesh gives u 0.78, but tightened to 4590 N, not 5210. The matching solve was queued on Winder on 12-28 and had not run when this closed (Next steps, 7).
 - **Cushion:** today's M3x8 stops 1.4 to 1.6 mm from the limb; an M3x10 from the kit overlaps it in every pose. So the screw goes: hole closed, a printed stud snaps into the holder's present hole. Stiffness 8 % under today's (simulated).
 - **Cams:** each fits the other side turned over, and the string then runs about 4.1 mm low. No free shape guard found (reasoned). Gabriel's dot, margin 1.64 in a dry fire and 4.7 in a shot, makes the swap obvious, not impossible.
 - **Post nuts:** handed to RETAINER-FLAT. **Relaxing without a press:** in the string sheet with conditions; judged on paper, not tried.
@@ -64,3 +64,7 @@ Files are in `docs/cad/FRONT-SAFE/` unless named.
 **CAP-SCREWS, then BOW-EDITS-CAD together with LIMBCLAMP-ONE's clamp** (5 and 6; not before Gabriel's answer, picture `docs/cards/FRONT-SAFE_cap_screws.png`):
 5. On his yes: `cap_edit.py` (701.455 -> 719.036 mm3) and `cap_clamp_edit.py` (Default 4577.968 -> 4548.814 on today's clamp; other volumes on LIMBCLAMP-ONE's, which keeps the same cap and needs the same two holes), never one without the other. Then rebuild `MirrorExtLimbClamp`, `MirrorLimbClamp`, `MirrorLimbClamp1` (as in DRYFIRE-GAINS' CHANGE_LOG), and swap the M3x8 for `Fasteners/M4/M4x10` in `A. Cam` and `MirrorA. Cam`: that swap has no script. Clearances to check there: cam 0.4, string 1.3 mm (from solids, cocked pose only). Today's CAD screw is drawn 0.9 mm too deep: it overlaps cap and clamp.
 6. On a no: the M3 stays over yield in a dry fire, his call.
+
+**Open solve** (7; CAP-SCREWS or BOW-EDITS-CAD, before the M4 is cut):
+7. Finer mesh, same clamp force as the first: preload asked 5295 N, meant to give 5210 N. Folder `C:/PX2work/fe_cache/CS_477ef26671a3ae3d`, Winder request `1798421452709_19064_98ad02f5`: the queue's priority script set it aside behind other jobs and puts it back by itself, so look for a `.frd` there before asking for it again. About 35 min of solving. Not run here on the PC: solves stay on Winder while it is up.
+   Read it with `python -m docs.dryfire.cap_screws.model read=m4:0.10:5295:4750:h1.7@CS_477ef26671a3ae3d` (prints, writes nothing). Compare with the first mesh, dry fire: 5209 N tightened, 5710 N pull, 872 MPa, u 0.79. Within 5 %: converged.
