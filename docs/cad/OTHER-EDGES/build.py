@@ -14,7 +14,7 @@ sys.path[:0] = [str(HERE)]
 import edges as E  # noqa: E402
 import pick  # noqa: E402
 
-CHIN_R, NOTCH_R, WEB_R, BEVEL = 3.0, 4.0, 3.0, 0.5
+CHIN_R, NOTCH_R, WEB_R, BEVEL = 3.0, 2.5, 3.0, 0.5
 # right plate's part frame -> frame B, stowed: docs/cad/PLATE-ROUNDS-CAD/recess_fe.py
 R_PB, T_PB = np.array([[-0.987496, 0, -0.157643], [0.157643, 0, -0.987496], [0, -1, 0]]), np.array([11.770, -7.165, -25.266])
 o = gmsh.model.occ

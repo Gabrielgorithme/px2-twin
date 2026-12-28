@@ -1,10 +1,10 @@
 {
  "label": "simulated on CAD shapes, nominal",
  "plate_to_spacer_stowing_mm": {
-  "today": 0.5116421508486593,
-  "soft_plate_today_spacer": 0.5123183457830656,
-  "today_plate_soft_spacer": 0.05017004838463174,
-  "both_soft": 0.5123183457830656
+  "today": 0.512,
+  "soft_plate_today_spacer": 0.512,
+  "today_plate_soft_spacer": 0.395,
+  "both_soft": 0.395
  },
  "added_notch_metal_to_others_mm": {
   "MirrorSliderBody_MidPlateV2#1": [
