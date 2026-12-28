@@ -5670,5 +5670,275 @@
     ]
    }
   }
+ },
+ "new:1540:7:5000:1.0:db=3,px=7.5,py=2.0,pr=2.5,cham=0.3,dep=4.3,pe=6.5,fr=0.5,slack=0.0135,h=1.4,ring=0.4,few=1,spots=0.4,pround=0.3,end=0.2": {
+  "key": "d132958dff31b530",
+  "pins": [
+   [
+    13,
+    -1216
+   ],
+   [
+    -5,
+    -57
+   ]
+  ],
+  "zones": {
+   "root back": [
+    175.3,
+    [
+     -0.0,
+     -8.0,
+     8.3
+    ],
+    -176.0
+   ],
+   "root front": [
+    180.2,
+    [
+     7.4,
+     4.3,
+     6.7
+    ],
+    86.0
+   ],
+   "post above": [
+    132.7,
+    [
+     2.2,
+     1.3,
+     30.2
+    ],
+    -140.0
+   ],
+   "seat": [
+    154.7,
+    [
+     -1.0,
+     2.4,
+     31.6
+    ],
+    -194.0
+   ],
+   "flange below": [
+    212.5,
+    [
+     10.0,
+     2.2,
+     2.8
+    ],
+    9.0
+   ],
+   "web": [
+    312.5,
+    [
+     7.0,
+     4.4,
+     2.5
+    ],
+    409.0
+   ],
+   "flange pin hole 0": [
+    212.5,
+    [
+     10.0,
+     2.2,
+     2.8
+    ],
+    9.0
+   ],
+   "web pin hole 0": [
+    312.5,
+    [
+     7.0,
+     4.4,
+     2.5
+    ],
+    409.0
+   ],
+   "pin 0": [
+    429.8,
+    [
+     7.5,
+     4.5,
+     2.7
+    ],
+    415.0
+   ],
+   "flange pin hole 1": [
+    76.0,
+    [
+     -5.5,
+     0.4,
+     2.8
+    ],
+    -6.0
+   ],
+   "web pin hole 1": [
+    18.2,
+    [
+     -7.9,
+     -0.5,
+     0.3
+    ],
+    -22.0
+   ],
+   "pin 1": [
+    41.3,
+    [
+     -7.3,
+     4.3,
+     6.2
+    ],
+    -2.0
+   ]
+  },
+  "nodes": 66926,
+  "equilibrium": true,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 212.5 MPa at (10.01, 2.18, 2.80) mm (dist clamp 5.77 mm, contact 0.00 mm) EXCEEDS peak_in 180.2 MPa \u2014 check peak_in selector bounds"
+  ],
+  "hole": {
+   "mouth edge": {
+    "MPa": 212.5,
+    "at": [
+     10.01,
+     2.18,
+     2.8
+    ],
+    "deg": 4,
+    "edge_mm": 0.356,
+    "to_edges_mm": [
+     0.01,
+     3.4
+    ]
+   },
+   "pin end": {
+    "MPa": 177.6,
+    "at": [
+     7.07,
+     4.46,
+     6.11
+    ],
+    "deg": 100,
+    "edge_mm": 0.258,
+    "to_edges_mm": [
+     3.31,
+     0.09
+    ]
+   },
+   "wall round the pin's end": {
+    "MPa": 193.2,
+    "at": [
+     7.89,
+     4.66,
+     6.1
+    ],
+    "deg": 82,
+    "edge_mm": 0.265,
+    "to_edges_mm": [
+     3.31,
+     0.21
+    ]
+   },
+   "floor corner": {
+    "MPa": 180.2,
+    "at": [
+     7.36,
+     4.29,
+     6.71
+    ],
+    "deg": 94,
+    "edge_mm": 0.342,
+    "to_edges_mm": [
+     3.91,
+     0.55
+    ]
+   },
+   "floor corner, largest tension": {
+    "MPa": 220.4,
+    "at": [
+     7.86,
+     4.31,
+     6.66
+    ],
+    "deg": 81,
+    "edge_mm": 0.248,
+    "to_edges_mm": [
+     3.87,
+     0.49
+    ]
+   },
+   "over 0.15 mm from both edges": {
+    "MPa": 201.2,
+    "at": [
+     10.0,
+     2.27,
+     3.08
+    ],
+    "deg": 6,
+    "edge_mm": 0.44,
+    "to_edges_mm": [
+     0.28,
+     3.12
+    ]
+   },
+   "over 0.3 mm from both edges": {
+    "MPa": 199.8,
+    "at": [
+     10.01,
+     2.13,
+     3.13
+    ],
+    "deg": 3,
+    "edge_mm": 0.471,
+    "to_edges_mm": [
+     0.33,
+     3.07
+    ]
+   },
+   "over 0.5 mm from both edges": {
+    "MPa": 189.2,
+    "at": [
+     10.01,
+     1.99,
+     3.38
+    ],
+    "deg": 0,
+    "edge_mm": 0.555,
+    "to_edges_mm": [
+     0.58,
+     2.82
+    ]
+   },
+   "mouth edge, largest tension": {
+    "MPa": 218.3,
+    "at": [
+     10.01,
+     2.18,
+     2.8
+    ],
+    "deg": 4,
+    "edge_mm": 0.356,
+    "to_edges_mm": [
+     0.01,
+     3.4
+    ]
+   },
+   "largest tension": {
+    "MPa": 220.4,
+    "at": [
+     7.86,
+     4.31,
+     6.66
+    ],
+    "deg": 81,
+    "edge_mm": 0.248,
+    "to_edges_mm": [
+     3.87,
+     0.49
+    ]
+   }
+  }
  }
 }
