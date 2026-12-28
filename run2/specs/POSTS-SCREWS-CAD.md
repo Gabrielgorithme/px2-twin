@@ -37,12 +37,16 @@ Shopping list: BODY-PINS dropped the pack of 5 mm dowels, RETAINER-FLAT needs it
 
 ## From RETAINER-FLAT's audit (passed, 12-28 17:29), and Gabriel's answer
 - He said yes at 17:24: posts in 6061, the hidden mark at the pin's end is fine, that spot only (`run2/lock/2_build.md`).
-- **Pins, holes, drawing and shop list: only the table in `docs/handoffs/POST-WAY-ROUND.md`** (merged 12-28 18:54). It replaces RETAINER-FLAT's 13.6 and its audit's 12.9 to 13.1: pin 13.5, straight side 12.6 to 12.9, pushed into the riser so that 4.2 to 4.3 stands out on each side. The centring is what keeps the mark at the size Gabriel accepted (the straight side then ends where it was solved): it goes on the drawing and the bench sheet, with the check that a pin can't slide in the riser by hand.
+- **Pins, holes, drawing and shop list: only the table in `docs/handoffs/POST-ONE-KIND.md`** (12-28 21:52). Left and right posts are the same part: both pin holes at s +-7.50, drawn 5.03, 5.02 to 5.035; `LOOSE_S = 7.5`, `SNUG = LOOSE = 5.03`, the `Right` configuration goes. It replaces POST-WAY-ROUND's -7.0 hole and every older size. Pin 13.5, straight side 12.6 to 12.9, pushed in so that 4.2 to 4.3 stands out on each side: the centring keeps the mark at the size Gabriel accepted. It goes on the drawing and the bench sheet, with the check that a pin can't slide in the riser by hand.
 
 ## Prepared, never run in SolidWorks (12-28)
-`C:/PX2work/scratch/ahead/POSTS-SCREWS-CAD/AHEAD.md`: order in nine steps, draft scripts, solids of posts and riser that agree with RETAINER-FLAT's solved shape, values to read first. Check them, don't trust them. Final hole places, depth and pin length come from `docs/handoffs/POST-WAY-ROUND.md` (looser hole at s -7.0: a wrong post stays about 4 mm up). FEWER-SCREWS' 0.6 edge breaks on the riser, if it keeps them, are not in those scripts. Bench sheet: each post must lie flat by hand, without a gap, before its M5 goes in; ream each pair of pin holes in one set-up. Not checked yet: room at rest and folded.
-
-**If `docs/handoffs/POST-ONE-KIND.md` says yes, its table replaces POST-WAY-ROUND's:** both holes equal, one kind of upper and one of lower post (Gabriel 12-28: "Does it have to not be interchangeable?").
+`C:/PX2work/scratch/ahead/POSTS-SCREWS-CAD/AHEAD.md`: order in nine steps, draft scripts, solids of posts and riser that agree with RETAINER-FLAT's solved shape, values to read first. Check them, don't trust them. Final hole places, depth and pin length come from `docs/handoffs/POST-ONE-KIND.md`. FEWER-SCREWS' 0.6 edge breaks on the riser, if it keeps them, are not in those scripts. Bench sheet: each post must lie flat by hand, without a gap, before its M5 goes in; ream each pair of pin holes in one set-up. Not checked yet: room at rest and folded.
 
 ## From FEWER-SCREWS (12-28)
 Its section "For BOW-EDITS-CAD (POSTS-SCREWS-CAD)" lists scripts and order; the bracket's ear and the middle arm's neck come from `docs/handoffs/EAR-AND-NECK.md`. Drawing note on the front holder: don't cut before one printed cushion has been pressed (its push at a known squeeze); the holder's 0.82 to 0.84 holds up to about 765 N per cushion.
+
+## From the audits of POST-ONE-KIND and EAR-AND-NECK (passed, 12-28 21:52)
+- **Bench sheet, post holes:** nothing catches a hole that is too big, and one of 5.05 or more makes the mark larger than the one he accepted. Mill a trial hole in 6061 scrap first; a post is good if a 5.03 gauge pin (or the 5 mm dowel with a measured strip) goes in and a 5.04 one doesn't. Name a stock gauge or a home way to do it.
+- **Lever's middle arm:** measure the gap to the outer arm plate, lever folded, on the copy before the real files change (0.70 mm computed, 1.20 today, pin play and flex left out). Under 0.4 read: stop and tell the coordinator. Put a 0.2 to 0.3 edge break at (-38.8, 7.9, 0) on the drawing of both halves; as a modelled round if SolidWorks takes it.
+- That neck's fact reads right only with this beside it: local corner, still rising with the mesh (u 0.75, 0.79, 0.83, 0.91), u 0.64 to 0.67 more than 0.5 mm away.
+- The bracket's hinge hole: from `docs/handoffs/BOLT-HINGE.md`.
