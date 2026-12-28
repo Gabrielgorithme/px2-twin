@@ -34,7 +34,9 @@ Nothing ordered. The handle is in the CAD since 12-27, but its grip halves are b
 - **New P48, P49, P50: hardened dowels** 8 x 18 (2), 8 x 28 (2), 4 x 16 (1) at [visseriefixations.fr](https://www.visseriefixations.fr/goupilles/goupille-cylindrique-rectifiee-m6/acier-din-6325.html):
   0.59, 0.52 and 0.15 € each, VAT included (seen 12-27; check stock and shipping, the page contradicts itself on the 8 x 18).
 - **New P51: dowel 6 x 20 with an M4 thread inside** (DIN 7979 D). **New P52: two small springs.** No offer found for the pin; the springs are not chosen yet.
-- **M4 x 30: 3 instead of 6** (F05, K13). The three M6 x 16 of the old handle now hold the bow piece (F07, K18). Small screws: F08, K24 to K27.
+- **M4 x 30: 3 instead of 6** (F05, K13). The three M6 x 16 of the old handle now hold the bow piece (F07, K18). Small screws: F08, K24 to K29.
+- **Changed 12-28 (HANDLE-MILL-PLAN): the pin screws of the links.** All with a flat end, in black 45H steel, not stainless. M2.5 x 3 (4) and M2.5 x 5 (2) for the long links, M3 x 3 (2) and M3 x 4 (1) for the short one.
+  The M2.5 ones are rarely in kits: buy 10 of each for spares, price to look up. The two long pins (P49) become 8 x 30 with an M5 thread in one end (ISO 8735), price to look up.
 
 ## What changed for the cable knobs (MOUNT-TAKEUP, 12-26)
 

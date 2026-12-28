@@ -1,0 +1,343 @@
+{
+ "label": "simulated, exact meshes",
+ "parts": {
+  "bone left, CAD against the solved handle, mm3 apart": [
+   921.3,
+   440.9
+  ],
+  "bone right, CAD against the solved handle, mm3 apart": [
+   1056.8,
+   494.7
+  ],
+  "tongue: corner and neck add / take mm2": [
+   4.43,
+   4.04
+  ],
+  "long link corners add mm2": 0.31,
+  "lever neck adds mm2": 0.1
+ },
+ "reserve": {
+  "way 0, in -0.0: lever / lever pin": 0.06,
+  "way 0, in 0.5: key / body middle": 0.76,
+  "way 0, in 0.5: lever / lever pin": 0.07,
+  "way 0, in 0.95: key / body middle": 1.79,
+  "way 0, in 0.95: lever / lever pin": 0.06,
+  "way 1, in -0.0: lever / lever pin": 0.06,
+  "way 1, in 0.5: key / long link left": 0.26,
+  "way 1, in 0.5: key / long link right": 0.26,
+  "way 1, in 0.5: lever / lever pin": 0.07,
+  "way 1, in 0.95: key / long link left": 0.59,
+  "way 1, in 0.95: key / long link right": 0.59,
+  "way 1, in 0.95: lever / lever pin": 0.06
+ },
+ "bow": {
+  "overlaps_mm3": {
+   "bow piece / SliderBody_MidPlate2#2": [
+    0.05,
+    0
+   ],
+   "bow piece / SliderBody_MidPlate2#1": [
+    0.05,
+    0
+   ]
+  },
+  "least_gaps_mm": {
+   "bone left / SliderBody_MidPlate2#1": [
+    0.44,
+    0
+   ],
+   "bone right / SliderBody_MidPlate2#2": [
+    0.44,
+    0
+   ],
+   "bone right / MirrorSliderBody_OutPlateV2#1": [
+    0.5,
+    0
+   ],
+   "wood left / SliderBody_MidPlate2#1": [
+    0.5,
+    0
+   ],
+   "wood right / SliderBody_MidPlate2#2": [
+    0.5,
+    0
+   ],
+   "key / SliderBody_MidPlate2#2": [
+    0.5,
+    0
+   ],
+   "key / SliderBody_MidPlate2#1": [
+    0.5,
+    0
+   ],
+   "bone left / SliderBody_MidPlateV2#1": [
+    0.51,
+    0
+   ],
+   "bone right / MirrorSliderBody_MidPlateV2#1": [
+    0.51,
+    0
+   ],
+   "long link left / SliderBody_MidPlate2#1": [
+    0.81,
+    0
+   ],
+   "long link right / SliderBody_MidPlate2#2": [
+    0.81,
+    0
+   ],
+   "bone left / SliderBody_OutPlateV2#1": [
+    1.43,
+    0
+   ],
+   "lever / SliderBody_OutPlateV2#1": [
+    2.27,
+    0
+   ],
+   "lever / SliderBody_MidPlate2#1": [
+    2.27,
+    0
+   ]
+  },
+  "handle_pushed_out_of_place_mm": {
+   "0.25": {},
+   "0.45": {}
+  }
+ },
+ "slide": {
+  "folded, moves": [
+   "bone left",
+   "wood left",
+   "lever",
+   "crank pin"
+  ],
+  "off_first": [
+   "long link left",
+   "set screw A0",
+   "set screw A",
+   "set screw B0 left",
+   "set screw B0 right",
+   "set screw B left",
+   "set screw B right",
+   "lever screw",
+   "clamp screw 1",
+   "clamp screw 2",
+   "clamp screw 3",
+   "pin B"
+  ],
+  "stays, among others": [
+   "lever pin",
+   "spacers",
+   "core",
+   "key"
+  ],
+  "worst_overlap_mm3_at_mm_out": {
+   "bone left / lever pin": [
+    0.34,
+    0.0
+   ],
+   "lever / lever pin": [
+    0.06,
+    0.0
+   ]
+  }
+ },
+ "neck": {
+  "overlap_mm3_at_way_at_pull": {},
+  "least_gap_mm_at_way_at_pull": {
+   "bone left": [
+    0.0,
+    0,
+    0
+   ],
+   "bone right": [
+    0.0,
+    0,
+    0
+   ],
+   "key": [
+    0.0,
+    0,
+    0
+   ]
+  }
+ },
+ "fold": {
+  "meshes_thinned_within_mm": 0.004,
+  "positions": 47,
+  "overlaps_worst_mm3_at_way_at_pull": {
+   "bow piece / pin A0": [
+    0.18,
+    1,
+    0
+   ],
+   "bow piece / pin B0": [
+    0.22,
+    0.65,
+    4.54
+   ],
+   "lever / lever pin": [
+    0.07,
+    0,
+    0.6
+   ],
+   "pin B / bone left": [
+    0.06,
+    0.996,
+    3.0
+   ],
+   "pin B / bone right": [
+    0.05,
+    0.996,
+    3.0
+   ]
+  },
+  "least_gap_mm_at_way_at_pull": {
+   "key / body middle": [
+    0.0,
+    0,
+    0
+   ],
+   "key / long link left": [
+    0.0,
+    1,
+    0
+   ],
+   "key / long link right": [
+    0.0,
+    1,
+    0
+   ],
+   "bone left / body middle": [
+    0.0,
+    0,
+    0
+   ],
+   "bone right / body middle": [
+    0.0,
+    0,
+    0
+   ],
+   "long link left / key": [
+    0.0,
+    1,
+    0
+   ],
+   "long link right / key": [
+    0.0,
+    1,
+    0
+   ],
+   "bow piece / short link": [
+    0.002,
+    1,
+    5.4
+   ],
+   "key / bone left": [
+    0.043,
+    0,
+    0
+   ],
+   "key / bone right": [
+    0.043,
+    1,
+    0
+   ],
+   "bow piece / long link left": [
+    0.2,
+    0.996,
+    3.0
+   ],
+   "bow piece / long link right": [
+    0.2,
+    0.996,
+    3.0
+   ],
+   "bone left / short link": [
+    0.2,
+    0.996,
+    3.0
+   ],
+   "bone left / long link left": [
+    0.2,
+    0.996,
+    3.0
+   ],
+   "bone right / short link": [
+    0.2,
+    0.996,
+    3.0
+   ],
+   "bone right / long link right": [
+    0.2,
+    0.996,
+    3.0
+   ],
+   "lever / bone left": [
+    0.2,
+    0,
+    0
+   ],
+   "key / core": [
+    0.214,
+    0.975,
+    4.1
+   ],
+   "bow piece / bone left": [
+    0.3,
+    0,
+    5.4
+   ],
+   "bow piece / bone right": [
+    0.3,
+    0,
+    5.4
+   ],
+   "bone left / bow piece": [
+    0.3,
+    0,
+    5.4
+   ],
+   "bone right / bow piece": [
+    0.3,
+    0,
+    5.4
+   ],
+   "bone left / body left": [
+    0.5,
+    0,
+    5.4
+   ],
+   "bone left / cheek left": [
+    0.5,
+    0,
+    5.4
+   ],
+   "bone right / body right": [
+    0.5,
+    0,
+    5.4
+   ],
+   "bone right / cheek right": [
+    0.5,
+    0,
+    5.4
+   ],
+   "lever / wood left": [
+    0.945,
+    0,
+    0.6
+   ],
+   "bow piece / pin B": [
+    1.55,
+    0,
+    0
+   ]
+  },
+  "same_group_overlaps_mm3": {
+   "body left / bow piece": 0.12,
+   "body right / bow piece": 0.1,
+   "body middle / bow piece": 0.28
+  }
+ }
+}
