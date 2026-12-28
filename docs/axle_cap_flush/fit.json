@@ -1,0 +1,73 @@
+{
+ "label": "from his CAD, pose as exported",
+ "clamp_axis_x_in_B": [
+  -0.9949,
+  0.1005,
+  -0.0
+ ],
+ "cam_z_mm": [
+  19.2,
+  27.6
+ ],
+ "closed: foot to": {
+  "upper: LeftCam#1": 0.4,
+  "lower: LeftCam#1": 0.4,
+  "lower: LoadCableP_ext#1": 1.37,
+  "upper: LoadPrimaryString_ext#1": 1.63,
+  "upper: 25mm Limb#1": 2.45,
+  "lower: 25mm Limb#2": 2.45,
+  "lower: LoadPrimaryString_ext#1": 5.6,
+  "upper: LoadCableP_ext#1": 5.69,
+  "upper: 25mm Limb#2": 12.07,
+  "lower: 25mm Limb#1": 12.07
+ },
+ "closed: z of the feet": [
+  28.0,
+  18.8
+ ],
+ "sunk: foot to": {
+  "upper: LeftCam#1": 0.4,
+  "lower: LeftCam#1": 0.4,
+  "lower: LoadCableP_ext#1": 1.24,
+  "upper: LoadPrimaryString_ext#1": 1.6,
+  "upper: 25mm Limb#1": 2.46,
+  "lower: 25mm Limb#2": 2.46,
+  "lower: LoadPrimaryString_ext#1": 5.43,
+  "upper: LoadCableP_ext#1": 5.66,
+  "upper: 25mm Limb#2": 12.08,
+  "lower: 25mm Limb#1": 12.08
+ },
+ "sunk: z of the feet": [
+  28.0,
+  18.8
+ ],
+ "cords near the tip, z range": {
+  "LoadPrimaryString_ext#1": [
+   24.08,
+   26.75
+  ],
+  "LoadCableP_ext#1": [
+   20.04,
+   22.4
+  ],
+  "LoadCableM_ext#1": [
+   0.0,
+   0.0
+  ]
+ },
+ "parts within 25 mm of the tip": [
+  "25mm Limb#1",
+  "25mm Limb#2"
+ ],
+ "way off, least gap to anything but the limbs": {
+  "0 mm": "nothing within 25 mm",
+  "3 mm": "nothing within 25 mm",
+  "6 mm": "nothing within 25 mm",
+  "9 mm": "nothing within 25 mm",
+  "12 mm": "nothing within 25 mm",
+  "15 mm": "nothing within 25 mm",
+  "18 mm": "nothing within 25 mm",
+  "21 mm": "nothing within 25 mm",
+  "24 mm": "nothing within 25 mm"
+ }
+}

@@ -1,8 +1,9 @@
 """AXLE-CAP-FLUSH: two ways to hold the cam axle with nothing sticking out, solved in contact on the one-piece clamp with LIMB-PRESS's opened pocket.
 
 closed: no cap. The foot is one metal with the clamp, a blind 6.05 bore 8.5 deep from the cam's side, a rounded nose round it.
-sunk:   the cap stays, deeper, its two M3 x 8 socket heads (5.5 x 3) sunk level with its face; 3.5 mm of thread instead of 2.05.
-Both: the foot goes 1.5 further along the axle (z -7.5, today -9), so the bore has a full 1.0 floor (drift hole 2.5) and today's R8 moves with it.
+sunk:   the cap stays, deeper, its two M3 x 10 socket heads (5.5 x 3) sunk level with its face; 6.5 mm of free screw, which bends half as
+        much as the 4.5 of an M3 x 8 (tried first: u 0.84, and 0.93 on the finer mesh); 3.5 mm of thread instead of 2.05.
+Both: the foot goes 1.5 further along the axle (z -7.5, today -9), so the bore has a full 1.0 floor (drift hole 2.0, 1.2 off centre, away from the wall) and today's R8 moves with it.
 
 Frame, loads, supports, loose tilted axle, screw bars and how they are read: docs/dryfire/cap_screws/model.py (M) and docs/dryfire/clamp_bore/bore.py (B).
 
@@ -31,10 +32,13 @@ from tools import fe
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "results.json"
 OPEN = HERE.parents[1] / "docs/limb_press/clamp_open.step"
-BACK, FLOOR, NOSE, RHO = -7.5, -8.5, 5.75, 2.81e-3
+BACK, FLOOR, NOSE, RHO = -7.5, -8.5, 6.25, 2.81e-3
 SP = M.SPLIT
-M.SHAPES["sunk"] = dict(rs=1.25, rh=2.75, k=3.0, rn=1.5, seat=0.05, L=11.0, dz=-0.3, cone=False, hole=1.6, thick=7.55)
+M.SHAPES["sunk"] = dict(rs=1.25, rh=2.75, k=3.0, rn=1.5, seat=0.05, L=13.0, dz=-0.3, cone=False, hole=1.6, thick=9.55)
 RECESS = 3.0
+# what stops the clamp from sliding on to the cam is the 26.1 axle's end on the bore's floor (AXLE-BEND). bore.py and M hold a corner of the clamp's face
+# instead, where a 25 axle let it touch the cam: about 750 N that yield that corner in the model only. closed: the floor; sunk: M's corner, or :floor
+ON_FLOOR = {"ball": [10.0, -6.7, FLOOR, 1.2], "body": 0, "centroid": True}
 LOADS = {"dry": 4750.0, "shot": 2020.0}
 WHERE = os.environ.get("ACF_WHERE", "winder")
 
@@ -51,7 +55,7 @@ def clamp(occ):
 
 
 def bore(occ):
-    return [(3, occ.addCylinder(B.PX, B.PY, -18.0, 0, 0, FLOOR + 18.0, B.RB)), (3, occ.addCylinder(B.PX, B.PY, -9.0, 0, 0, 8.0, 1.25))]
+    return [(3, occ.addCylinder(B.PX, B.PY, -18.0, 0, 0, FLOOR + 18.0, B.RB)), (3, occ.addCylinder(B.PX, B.PY - 1.2, -9.0, 0, 0, 8.0, 1.0))]
 
 
 def axle(occ, gmsh):
@@ -82,12 +86,16 @@ def nose(occ):
     return [x for x in v if x[0] == 3]
 
 
-def solids(occ, name, holes=True):
+def solids(occ, name, holes=True, mouth=0.0):
     """[clamp] or [clamp, cap] in M's frame"""
     c = clamp(occ)
     if name == "closed":
         c, _ = occ.fuse(c, nose(occ))
         c, _ = occ.cut(c, bore(occ))
+        if mouth:                                              # the bore's edge on the cam's side rounded
+            occ.synchronize()
+            e = [t for _, t in occ.getEntitiesInBoundingBox(B.PX - 3.1, B.PY - 3.1, -17.01, B.PX + 3.1, B.PY + 3.1, -16.99, 1)]
+            c = [x for x in occ.fillet([c[0][1]], e, [mouth]) if x[0] == 3]
         return [c]
     s = M.shape("sunk")
     top, zs, xs = SP - s["thick"], -13.0 + s["dz"], (10 - s["x"], 10 + s["x"])
@@ -99,9 +107,9 @@ def solids(occ, name, holes=True):
     return [c, cap]
 
 
-def build(gmsh, name="closed"):
+def build(gmsh, name="closed", mouth=0.0):
     occ = gmsh.model.occ
-    v = solids(occ, name, holes=False)
+    v = solids(occ, name, holes=False, mouth=mouth)
     a = axle(occ, gmsh)
     if name == "closed":
         occ.synchronize()
@@ -130,21 +138,20 @@ def limb_loads(F):
             fe.force({"box": [[2.88, -2.5, -15.1], [3.12, 2.7, 14.0]], "normal": [1, 0, 0], "body": 0, "centroid": True}, [-n * F, 0, 0])]
 
 
-def closed_case(load, h, ep):
+def closed_case(load, h, ep, mouth=0.0):
     ax = {**fe.cyl([B.PX, B.PY, 0], [0, 0, 1], B.RB, tol=0.04), "body": 0, "box": [[6.5, -11, -17.01], [13.5, -4.6, FLOOR + 0.01]]}
     pin = {"box": [[5, -12, -17.8], [15, -3, B.Z_END - 0.03]], "body": 1}
     r = f"Abs(Sqrt((x-10)^2+(y+7.743)^2)-3.0)"
     sizes = [f"{0.45 * h}+0.4*Max(0,Max({r}-0.3,z+8.4))", f"{0.8 * h}+0.4*Max(0,Max(y+1.5,z+1.5))"]
-    return dict(name=f"ACF_closed_{load}_{'ep' if ep else 'el'}_h{int(100 * h)}", geometry={"py": "docs.axle_cap_flush.model:build", "args": {"name": "closed"}, "cache_tag": "acf1"},
+    return dict(name=f"ACF_closed_{load}_{'ep' if ep else 'el'}_h{int(100 * h)}", geometry={"py": "docs.axle_cap_flush.model:build", "args": {"name": "closed"} | ({"mouth": mouth} if mouth else {}), "cache_tag": "acf4"},
                 h=2.4 * h, fields=sizes, curvature=8, contacts=[fe.contact(ax, pin, 0.0, M.K)], high_order_optimize=0, algo3d=1,
                 fix=[fe.fix({"box": [[5, -12, B.Z_MID - 0.05], [15, -3, B.Z_MID + 0.05]], "body": 1}, "xyz"),
-                     fe.fix({"ball": [19.5, -7.4, -17.0, 0.9], "body": 0, "centroid": True}, "z"),
-                     {**fe.stabilize(B.HOLD, "x", body=0), "rect": [[*B.E, 0], [0.0, 0.0, 1.0]]}],
+                     fe.fix(ON_FLOOR, "z"), {**fe.stabilize(B.HOLD, "x", body=0), "rect": [[*B.E, 0], [0.0, 0.0, 1.0]]}],
                 loads=limb_loads(LOADS[load]), material=[EP460 if ep else "7075-T6", "steel"], allowable=[460.0, 1300.0], first_inc=0.1)
 
 
 def spots(X, tets, body, S, q=None):
-    """highest von Mises and first principal per region of the clamp (node values), the metal within 2 mm of the two held spots left out"""
+    """highest von Mises and first principal per region of the clamp (node values), the metal round the held spots left out"""
     n = np.unique(tets[body == 0])
     P, S = X[n], S[n]
     T = S[:, [0, 3, 5, 3, 1, 4, 5, 4, 2]].reshape(-1, 3, 3)
@@ -152,7 +159,7 @@ def spots(X, tets, body, S, q=None):
     vm, s1 = np.sqrt(1.5 * (d * d).sum((1, 2))), np.linalg.eigvalsh(T)[:, 2]
     x, y, z = P.T
     r = np.hypot(x - B.PX, y - B.PY)
-    away = (np.linalg.norm(P - np.array(B.HOLD), axis=1) > 2) & (np.linalg.norm(P - [19.5, -7.4, -17.0], axis=1) > 2)
+    away = (np.linalg.norm(P - np.array(B.HOLD), axis=1) > 2) & (np.linalg.norm(P - [19.5, -7.4, -17.0], axis=1) > 2) & (np.linalg.norm(P - ON_FLOOR["ball"][:3], axis=1) > 1.6)
     foot = (z < -7.4) & (y < -5.5) & (r < 9)
     reg = {"nose and flanks, 0.5 or more off the bore": foot & (r > B.RB + 0.5) & (y < -7.5), "nose, outer skin over the bore": foot & (y < -12.0) & (r > NOSE - 0.1),
            "bore wall, within 0.5": foot & (r <= B.RB + 0.5), "floor of the bore": (z > FLOOR - 0.01) & (z < BACK + 0.01) & (r < 3.1),
@@ -185,14 +192,46 @@ def run_closed(a):
                  spots=spots(f["nodes"], f["tets"], f["body"], f["stress"], f.get("peeq") if hasattr(f, "get") else (f["peeq"] if "peeq" in f else None))))
 
 
-def sunk_case(name, mu, F, h):
+def sunk_case(name, mu, F, h, floor=False):
     c = M.case(name, mu, F, True, h)
+    if floor:
+        c["fix"][1] = fe.fix(ON_FLOOR, "z")
+        c["name"] += "_floor"
     if name == "sunk":
         tag = c["geometry"]["cache_tag"]
         c["name"] = "ACF_" + c["name"]
-        c["geometry"] = {"py": "docs.axle_cap_flush.model:build", "args": {"name": "sunk"}, "cache_tag": "acf1" + tag}
+        c["geometry"] = {"py": "docs.axle_cap_flush.model:build", "args": {"name": "sunk"}, "cache_tag": "acf2" + tag}
         c["contacts"][0]["slave"]["box"][1][2] = FLOOR + 0.01
     return c
+
+
+def write_deck(a):
+    """the CalculiX deck of a case in scratch/axle_cap_flush/decks, for quick.py"""
+    from tools.fe import ccx
+    from tools.fe.case import normalise
+    from tools.fe.mesh import build_mesh
+    from docs.dryfire.holder import model as H
+    q, tmp = a.split(":"), HERE.parents[1] / "scratch/axle_cap_flush/decks"
+    tmp.mkdir(parents=True, exist_ok=True)
+    p = tmp / (a.replace(":", "_") + ".inp")
+    if q[0] == "closed":
+        c = normalise(closed_case(q[1], float(q[2]), "ep" in q, 0.6 if "round" in q else 0.0))
+        mesh, _ = build_mesh(c, c["h"], [])
+        ccx.write_inp(p, mesh, c)
+        return p
+    s, pre = M.shape(q[0]), float(q[2])
+    c = normalise({**sunk_case(q[0], float(q[1]), float(q[3]), float(q[4][1:]), "floor" in q), "material": [EP460, "steel", EP460] + [M.STEEL] * 6 if "ep" in q else ["7075-T6", "steel", "7075-T6"] + [M.STEEL] * 6, "first_inc": 0.5})
+    mesh, _ = build_mesh(c, c["h"], [])
+    M.order(mesh)
+    H.straighten(mesh)
+    ccx.write_inp(p, mesh, c)
+    p.write_text(M.deck(p.read_text(encoding="ascii"), shrink_of(s, pre), len(c["contacts"])), encoding="ascii", newline="\n")
+    return p
+
+
+def shrink_of(s, pre):
+    free = (SP + 0.35) - (SP - s["thick"] + s["seat"] + s["k"])
+    return pre / free * ((free + 1.2) / (math.pi * s["rs"] ** 2 * 210000) + M.CAL[s["rs"]])
 
 
 def run_sunk(a):
@@ -203,13 +242,11 @@ def run_sunk(a):
     q = a.split(":")
     name, mu, pre, F, h = q[0], float(q[1]), float(q[2]), float(q[3]), float(q[4][1:])
     s = M.shape(name)
-    top = SP - s["thick"]
     c = normalise({**sunk_case(name, mu, F, h), "material": ["7075-T6", "steel", "7075-T6"] + [M.STEEL] * 6, "first_inc": 0.5})
     mesh, _ = build_mesh(c, c["h"], [])
     M.order(mesh)
     H.straighten(mesh)
-    free = (SP + 0.35) - (top + s["seat"] + s["k"])
-    shrink = pre / free * ((free + 1.2) / (math.pi * s["rs"] ** 2 * 210000) + M.CAL[s["rs"]])
+    shrink = shrink_of(s, pre)
     tmp = HERE.parents[1] / "scratch/axle_cap_flush"
     tmp.mkdir(parents=True, exist_ok=True)
     p = tmp / f"{c['name']}.inp"
