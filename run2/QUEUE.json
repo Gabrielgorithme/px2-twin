@@ -3878,6 +3878,29 @@
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
+  },
+  {
+   "id": "DECK-HITS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 20,
+   "deps": [
+    "STRING-FRONT"
+   ],
+   "dep_reason": {
+    "STRING-FRONT": "its shots and hits"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Do the outer plates stand the string's taps",
+   "spec": "run2/specs/DECK-HITS.md",
+   "acceptance": [
+    "Fatigue of the top strip, slot end and front lock in ordinary shots, or the small shape change that holds."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "quick"
   }
  ]
 }

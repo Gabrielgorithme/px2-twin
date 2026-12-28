@@ -112,7 +112,7 @@ All (5) [S]. Wider than when new: the cords have grown. Correct the cables first
 | Twist (none, or far over 15 / 4 turns) | None: loose strands, no way to trim. Too much: centre strands idle, softer |
 | Matching the cables | One cam turns ahead of the other |
 
-**First shots:** write down the 190 gr speed over a chronograph (bench sheet, test 12).
+**First shots:** write down the 190 gr speed over a chronograph (bench sheet, test 12). After the first 20 or so shots, look at the centre serving about 3 mm each side of the middle: there the string taps the bolt guide's two walls after every shot (simulated; wear was not). Frayed or flat: serve it again, and note after how many shots.
 
 ## 8. On and off the bow, without a press (FRONT-SAFE, 12-27; not tried yet)
 **Only on a bow at rest: lever home, no bolt, string forward.** At rest each side pulls 107 N [S] and the limbs hold about 1.4 J; cocked it is about 15 J and 660 N a side. If the bow is cocked or hangs, stop: bench sheet section 6. Never use the strap to let a cocked bow down.
