@@ -6,6 +6,7 @@ Hits: STRING-FRONT's 53 runs (docs/string_front/study.py, npz in scratch/settle/
 Strip: DRYFIRE-HITS' beam (docs/dryfire/hits/parts.py), 1 % damping, exact step by step per mode, 40 ms of ringing added after the run; its still give is checked against plate_fe.py.
 Slot's ends: plate_fe's stress tensors node by node, as moment and shear force of the strip just beside the spot (least squares over its still loads).
 Top strip: the beam's bending all along (bottom edge), and on the top edge the string's own press added at the moment of the hit, from the FE under the load.
+Cocking (cocking.json) goes once per shot in front of the taps. leans(): lean.py's five repeats with the string leaning, on the plate's edge, and other damping.
 Fatigue: STRING-FRONT's counting (rainflow on the spot's own signed history, life_7075: 338 MPa from 0 to max at 25 000 cycles, rule 24). u_fatigue: factor on stress that
 5000 shots x 5 may have, turned over; 1 = just spent. Simulated on assumed inputs, elastic; the string was pushed off a plate that does not give: on the high side."""
 from __future__ import annotations
@@ -13,7 +14,7 @@ from __future__ import annotations
 import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
-from functools import lru_cache
+from functools import lru_cache, partial
 from pathlib import Path
 
 import numpy as np
@@ -23,6 +24,7 @@ from docs.string_front.strength import damage, life_7075, SCR, SHOTS, SW
 HERE = Path(__file__).resolve().parent
 ST, HALF, TAIL, DT = 2, 0.5, 40_000, 1e-6
 SLOPE = 1 / 0.143
+LOW = 0.003  # damping of a strip that is one piece with its plate, if the joints and the liner on its inner face damp nothing (assumed)
 CUT = {"slot's rear end": -162.0, "slot's front end": -19.0}  # x of the strip's section whose moment and shear carry the spot
 
 
@@ -133,11 +135,11 @@ def press() -> float:
     return max(max(o), 0.0)
 
 
-def history(name: str, again: bool = False) -> tuple:
+def history(name: str, again: bool = False, tail: int = TAIL) -> tuple:
     """again: lean.py's repeat of the run."""
     z = np.load(SCR / (("lean_" if again else "") + SW.slug(name) + ".npz"))
     r, h = z["rows"], z["hits"][:, ST]
-    n = int(z["n"] if again else len(z["h"])) + TAIL
+    n = int(z["n"] if again else len(z["h"])) + tail
     at, f = np.full(n, -0.1), np.zeros(n)
     k = h[:, 2] > 0
     at[r[k]], f[r[k]] = h[k, 3], -h[k, 1] * HALF
@@ -165,7 +167,7 @@ def leaning(name: str, n: int) -> np.ndarray:
 def one(name: str, lean: bool = False, edge: float = 1.0, turn: float = 1.0, damp: float = 0.01, again: bool = False) -> tuple[str, dict]:
     """lean: with the side push of a leaning string. edge: factor on the slot ends' stress for a string on the plate's outer edge. turn: factor on the side push."""
     b = beam()
-    at, f = history(name, again)
+    at, f = history(name, again, int(TAIL * max(1.0, 0.01 / damp)))
     Q = ring(b, at, f, damp)
     cock = json.loads((HERE / "cocking.json").read_text(encoding="utf-8"))["places"]
     before = lambda k: np.array([0.0, cock[k]["pull"], cock[k]["push"], 0.0])  # noqa: E731  cocking, once per shot
@@ -222,8 +224,12 @@ def u(D: float) -> float:
 
 
 def edge_factor() -> float:
-    """Slot ends' stress with the string on the outer 0.4 mm of the plate, over the whole width (FE); the higher of both places and both ends, at least 1."""
+    """Slot ends' stress with the string on the outer 0.4 mm of the plate, over the whole width (FE); the higher of both places and both ends, at least 1.
+    While those two solves are missing, by hand: 100 N at 0.8 mm off the middle is 80 N mm, shared by the two ends 40 / (0.25 x 3.9 x 2^2) = 10 MPa of shear in the strip, 17 as
+    von Mises, against 110 to 567 of bending: 1.2 % on 110. 1.05 is used."""
     c = json.loads((HERE / "plate_fe.json").read_text(encoding="utf-8"))["cases"]["mesh 1"]
+    if not {"edge_100", "edge_43"} <= set(c):
+        return 1.05
     return max(1.0, *(c[f"edge_{x}"][k] / c[f"down_{x}"][k] for x in (100, 43) for k in ("slot_end_MPa", "nose_MPa")))
 
 
@@ -242,11 +248,7 @@ def leans() -> dict:
     return out
 
 
-def main() -> None:
-    db = json.loads((HERE.parent / "string_front" / "runs.json").read_text(encoding="utf-8"))
-    names = [n for n in db if isinstance(db[n], dict) and not n.startswith("check") and db[n]["guide"]]
-    with ProcessPoolExecutor(int(sys.argv[1]) if sys.argv[1:] else 3) as ex:
-        runs = dict(ex.map(one, names))
+def groups(runs: dict) -> dict:
     s = {}
     for g, pick in GROUPS.items():
         rs = [r for n, r in runs.items() if pick(n)]
@@ -255,12 +257,22 @@ def main() -> None:
             s.setdefault(g, {})[sp] = dict(runs=len(rs), peak_MPa=[round(float(np.median(top)), 1), round(float(top.max()), 1)], u_yield_worst=round(float(top.max()) / 460, 3), u_fatigue_mean_shot=round(u(D.mean()), 3), u_fatigue_worst_run_every_shot=round(u(D.max()), 3),
                                            worst_run=[n for n in runs if pick(n)][int(D.argmax())])
         s[g]["push on one plate, N"] = [round(float(q), 1) for q in (np.median([r["hardest_push_one_plate_N"] for r in rs]), max(r["hardest_push_one_plate_N"] for r in rs))]
+    return s
+
+
+def main() -> None:
+    db = json.loads((HERE.parent / "string_front" / "runs.json").read_text(encoding="utf-8"))
+    names = [n for n in db if isinstance(db[n], dict) and not n.startswith("check") and db[n]["guide"]]
+    with ProcessPoolExecutor(int(sys.argv[1]) if sys.argv[1:] else 3) as ex:
+        runs = dict(ex.map(one, names))
+        rings = dict(ex.map(partial(one, damp=LOW), names))
+    s, low = groups(runs), groups(rings)
     b = beam()
     chk = {n: dict(fe_um=r["moves_um"], beam_um=round(float(abs(b.V[2 * int(np.abs(b.x * 1e3 + float(n.split("_")[1])).argmin())] @ still(b, -float(n.split("_")[1]), -100.0)) * 1e6), 1))
            for n, r in json.loads((HERE / "plate_fe.json").read_text(encoding="utf-8"))["cases"]["mesh 1"].items() if n.startswith("down")}
     out = dict(label="simulated on assumed inputs, elastic; per spot [damage per shot, highest MPa, swings larger than it]; peak_MPa: median and highest run", first_mode_Hz=round(float(np.sqrt(b.w2[0]) / 2 / np.pi)), press_MPa_per_N=round(press(), 3),
                beam_against_fe=chk, slot_ends_fe_against_fit={n: v["check"] for n, v in spots("mesh 1").items()}, side_fe_against_fit={n: v["check"] for n, v in spots("mesh 1", "side").items()}, side_give_fe_against_beam_um=side_give(),
-               leaning_MPa_and_u_fatigue=leans(), summary=s, runs=runs)
+               leaning_MPa_and_u_fatigue=leans(), summary=s, **{f"summary, damping {LOW:.1%}": low}, runs=runs)
     (HERE / "strength.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: out[k] for k in out if k != "runs"}, indent=1))
 

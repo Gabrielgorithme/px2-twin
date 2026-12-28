@@ -1,39 +1,59 @@
-# DECK-HITS: half done, no verdict yet; first look says the outer plates' slot end is far from yield
+# DECK-HITS: yes, the outer plates stand the string's taps for 25 000 cycles, no shape change
 
-## Result (session 1, 2026-12-28)
-Status: continue. Put on hold by the coordinator at 11:41 for a safety task; nothing failed.
-- **No fatigue number yet.** The acceptance table (three spots, average and worst shot) is still to be made.
-- Done: the hits sorted by place and part; the strip's dynamics as a beam; 9 of 18 still-load FE cases of today's OutPlateV2.
-- **First look, slot's rear end:** 83 MPa in `190 gr new`, 146 MPa in `draw 01` (946 N on both plates, the hardest hit of all runs), against 460 yield and 338 fatigue from 0 to max. This is the beam's stress times one FE factor (567 / 409), by hand; cycles are not counted, and only these two runs were looked at.
-- **Front lock: no run touches it.** The model has no contact place on it, so this is read from the string's middle: one run of 53 (`draw 09`) passes over it, lowest z 25.2 against 24.34 to touch.
-- `docs/deck_hits/strength.py` is written but **never run end to end**: check it before trusting it.
+## Result (session 2, 2026-12-28)
+Status: ready. All `simulated` on `assumed` inputs unless said; limb E 37 GPa, 7075-T6 (460 yield, 338 fatigue from 0 to max, rule 24).
+- **Holds.** The governing spot is the rear end of OutPlateV2's upper slot. Average shot: u 0.38 over the 32 shots of 154 to 400 gr, 0.40 over the 18 input sets. Every shot as bad as the worst run: 0.61 (400 gr). Target 0.85.
+- The top strip is at 0.24 on average and 0.34 for the worst run. The slot's front end, a fourth spot, is at 0.24 and 0.36.
+- **Front lock: not touched in any of the 53 runs.** If it took the hardest hit of all alone (946 N): about 0.38 in its body and 0.28 in its screw, by hand.
+- **What could make it worse:** less damping. At 0.3 % instead of 1 % the worst run goes to 0.80, the average shot to 0.58. Only when the leaning string, its place on the plate's edge, 0.3 % damping and the worst repeat every shot are all piled up does it pass the target: 0.87, still under 1.
+- Cocking does not add to it: cocking's own worst spot (262 MPa, u 0.78) is on the other side of the same slot end, where the taps give about 1 % of their stress.
+- **Not solved:** the two FE cases with the string on the plate's outer edge (`edge_100`, `edge_43`). They were set aside in Winder's queue. A hand factor of 1.05 stands in for them.
+- **STRING-FRONT's runs do not all repeat:** 1 of the 5 I ran again came out the same; 4 part from the saved run after 12 to 19 ms. Read them as a crowd.
 
-## Numbers
+Check first: `strength.py` `ring`, `spots`, `edge_factor`; the damping (assumed).
+
+## The table
+25 000 cycles (5 000 shots x 5). Peak: median run / worst run, MPa. u in fatigue. `docs/deck_hits/strength.json`; simulated, one density but for the rear end.
+
+| Spot | Peak, all bolts | u, average shot: 190 gr group / all bolts / input sets | u, every shot as the worst run: same three | same, damping 0.3 %: average (highest group) / worst |
+|---|---|---|---|---|
+| Top strip, lower edge | 31 / 83 | 0.14 / 0.21 / 0.22 | 0.18 / 0.33 / 0.30 | 0.30 / 0.41 |
+| Top strip, under the string | 36 / 92 | 0.16 / 0.21 / 0.24 | 0.19 / 0.34 / 0.33 | 0.31 / 0.41 |
+| **Slot's rear end** | 52 / 167 | 0.27 / 0.38 / 0.40 | 0.33 / **0.61** / 0.53 | 0.58 / **0.80** |
+| Slot's front end | 34 / 88 | 0.16 / 0.23 / 0.24 | 0.21 / 0.36 / 0.33 | 0.34 / 0.46 |
+| Front lock | not touched, 53 runs | 0 | 0 | hand bound: body 128 MPa, 0.38; screw shear 104 of 369 MPa, 0.28 |
+
+190 gr group: 10 runs, 186 to 194 gr. All bolts: 32 runs. Input sets: 18 runs. Against yield the highest is 0.36 at the rear end.
+Front lock: DRYFIRE-HITS' hand numbers for 1720 N (233 and 190 MPa) scaled to 946 N; the screw is static only.
+
+## Checks and variations
 | Quantity | Value | Label | Source |
 |---|---|---|---|
-| Hardest push on both plates at y 11.5: `190 gr new` / worst of all | 322 N at x -39.9 / 946 N at x -43.1 | simulated | STRING-FRONT's runs |
-| Beam bending at the slot's rear end, same two runs | 59.7 / 105 MPa | simulated, beam | `strength.py` `ring` |
-| `ring` against the older stepping (`parts.Beam.run`), `190 gr new` | 59.7 / 59.3 MPa | check | - |
-| Strip's own frequency | 798 Hz | simulated, beam | `strength.py` `beam` |
-| FE, still 100 N at x -100: slot's rear end / front end | 567 / 308 MPa | simulated, one density | `docs/deck_hits/plate_fe.json` |
-| FE, highest front end so far (100 N at x -60) | 405 MPa | simulated, one density | same |
-| Strip moves under 100 N at x -100, FE / beam | 2.91 / 2.72 mm | simulated | same |
+| Slot's rear end, FE against the fit used | within 7 % (loads at x -35 to -140) | simulated | `strength.json` |
+| Slot's front end, same | within 6 % where the stress is over 180 MPa per 100 N | simulated | same |
+| Strip's give, FE / beam, 100 N at x -100: down, sideways | 2.91 / 2.72 mm, 13.8 / 12.5 mm | simulated | same |
+| Slot's rear end on GUIDE-HOLD's mesh, two densities within 5 % | 566.9 MPa, here 566.9 | simulated, converged | `docs/dryfire/guide_hold/plate_fe.json` `out_middle_today` |
+| String's slope across the plate while it pushes, median / steepest | 0.06 / 0.54 | simulated, 5 runs | `lean.json` |
+| Hardest side push on one plate, same 5 runs | 37.5 N | simulated | `strength.json` |
+| Rear end, 400 gr old: straight / leaning / leaning on the edge | 0.61 / 0.61 / 0.64 | simulated; the edge by hand | same |
+| Rear end, worst repeat (`draw 11`): straight / leaning on the edge / and 0.3 % damping | 0.62 / 0.66 / 0.87 | same | same |
+| Cocking at the taps' spot: rear end / front end / strip | 27 / 9 / 12 MPa | simulated | `cocking.json` |
+| Wall stiffness 1e5 / 1e7 N/m, one run each | 0.31 / 0.26 | simulated | `strength.json` |
 
-## What the hits land on
-- At y 11.5 nearly all land on the plates' flat top (z 23), mostly x -35 to -50.
-- Ahead of x -12 only 4 runs hit anything at y 4.5 or 11.5: `154 gr E35 new`, `154 gr old`, `250 gr old`, `draw 09`. Hardest 145 N, on the inner plate's notch edge; hardest on the carriage 93 N.
-- The model's deck outline leaves OutPlateV2 out (`swing/model.py` `DECK`), so there the string dips into the notch at y 11.5, where OutPlateV2 is really solid up to z 23.
+## Limits
+- The hits stop at 80 ms; after that only the ringing is counted. By then they have faded (STRING-FRONT: 66 N on the guide in the last 20 ms).
+- The string's local press on the plate's edge is not solved. By hand it is about 150 to 250 MPa: at most a polished edge.
+- Hits ahead of x -12 come in 4 runs only: 145 N at most on the inner plate's notch edge, 93 N on the carriage. In the model the notch is also cut in OutPlateV2, which really is solid there and holds the string higher.
 
 ## Decisions
+- 2026-12-28 Decided: no shape change; why: every spot is under 0.85, also with every shot as the worst run.
 - 2026-12-28 Decided: reuse STRING-FRONT's 53 runs; alternative new runs; why: same bow, same CAD.
 - 2026-12-28 Decided: use GUIDE-HOLD's solid of OutPlateV2; why: his file has the same SHA-256 (68751e4c...) in the 12-25 and 12-27 CAD records.
 - 2026-12-28 Decided: slot ends from FE tensors as moment and shear of the strip, so one set of still solves serves every run.
-- 2026-12-28 Decided: the slot's front end (x -12, z 18.9) is read as a fourth spot; why: FE gives more there than at the rear end for pushes ahead of about x -65.
+- 2026-12-28 Decided: GUIDE-HOLD's two densities serve as the second mesh for the rear end; alternative three finer solves here; why: same solid, spot and load, and Winder's queue is full.
+- 2026-12-28 Decided: runs that do not repeat are kept as extra runs with their own hits; why: the later swings are chaotic.
+- 2026-12-28 Decided: the pile-up at 0.87 does not call for a shape change; why: it takes four worst cases at once in every one of 25 000 cycles.
 
 ## Next steps
-1. Inputs, not in git: `scratch/settle/string_front/*.npz` and `scratch/settle/distance_px2_2026-12-27.npz` (copied from `C:/PX2work/wt2/w2/scratch/settle`, the same as in w3), `scratch/gh/out.brep`, `scratch/gh_branch`.
-2. `python -m docs.deck_hits.plate_fe 1 down_25 down_15 side_140 side_100 side_60 side_43 side_30 edge_100 edge_43` (about 45 s each). The other 9 `down` cases are solved and cached; their keys are in `plate_fe.json`. `down_25` may have been cut off mid-solve.
-3. `python -m docs.deck_hits.strength 3`, then check: beam against FE give, fit against FE at both slot ends, the sign of the top edge's stress.
-4. Not covered yet: the string leaning on the plate's outer edge or pushing sideways. `side_` and `edge_` give the stress; the string's slope at the hit is not in the saved runs, so re-run the worst few with `snap` kept.
-5. Front lock: a hand bound under the hardest push. Second mesh only where u is 0.6 or more.
-6. Over u 0.85: the smallest shape change, as a proposal; his visible edges stay.
+None needed. The two edge requests still lie in Winder's queue as `aside_req_1798467123314_5484_17c902e2` and `aside_req_1798467146817_21536_7e549e15`; nothing waits for them any more. If Winder has room: `python -m docs.deck_hits.plate_fe 1 edge_100 edge_43`, then `python -m docs.deck_hits.strength 3` (8 min) replaces the hand factor by itself.
+Inputs not in git: `scratch/settle/string_front`, `scratch/settle/distance_px2_2026-12-27.npz`, `scratch/gh`, `scratch/gh_branch` (also in `C:/PX2work/wt2/w5/scratch`).

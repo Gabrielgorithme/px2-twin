@@ -102,6 +102,66 @@
     "under_load_MPa": 68.5,
     "moves_um": 225.1,
     "warnings": []
+   },
+   "down_15": {
+    "fe_key": "06d5420336d2cf62",
+    "nodes": 82587,
+    "equilibrium": true,
+    "slot_end_MPa": 15.3,
+    "nose_MPa": 78.7,
+    "under_load_MPa": 50.3,
+    "moves_um": 42.0,
+    "warnings": []
+   },
+   "side_100": {
+    "fe_key": "51f39a469d52ae41",
+    "nodes": 83440,
+    "equilibrium": true,
+    "slot_end_MPa": 1038.9,
+    "nose_MPa": 541.9,
+    "under_load_MPa": 813.4,
+    "moves_um": 13756.4,
+    "warnings": []
+   },
+   "side_43": {
+    "fe_key": "343d424ff1bc06d9",
+    "nodes": 83837,
+    "equilibrium": true,
+    "slot_end_MPa": 363.2,
+    "nose_MPa": 575.2,
+    "under_load_MPa": 480.9,
+    "moves_um": 6114.5,
+    "warnings": []
+   },
+   "side_140": {
+    "fe_key": "ca77d6bf55d92991",
+    "nodes": 83404,
+    "equilibrium": true,
+    "slot_end_MPa": 792.0,
+    "nose_MPa": 174.3,
+    "under_load_MPa": 361.3,
+    "moves_um": 3963.1,
+    "warnings": []
+   },
+   "side_60": {
+    "fe_key": "61612c1416044461",
+    "nodes": 83507,
+    "equilibrium": true,
+    "slot_end_MPa": 602.7,
+    "nose_MPa": 681.2,
+    "under_load_MPa": 694.9,
+    "moves_um": 10794.0,
+    "warnings": []
+   },
+   "side_30": {
+    "fe_key": "c20c7e2164db7284",
+    "nodes": 83265,
+    "equilibrium": true,
+    "slot_end_MPa": 198.5,
+    "nose_MPa": 416.8,
+    "under_load_MPa": 296.3,
+    "moves_um": 2876.2,
+    "warnings": []
    }
   }
  }

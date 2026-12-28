@@ -38,41 +38,57 @@
   "down_35": {
    "fe_um": 618.2,
    "beam_um": 568.1
+  },
+  "down_25": {
+   "fe_um": 225.1,
+   "beam_um": 169.2
+  },
+  "down_15": {
+   "fe_um": 42.0,
+   "beam_um": 31.0
   }
  },
  "slot_ends_fe_against_fit": {
   "slot's rear end": {
    "down_100": [
     566.9,
-    575.9
+    576.2
    ],
    "down_140": [
     455.0,
-    451.4
+    451.2
    ],
    "down_120": [
     582.6,
-    584.2
+    584.4
    ],
    "down_80": [
     458.7,
-    453.3
+    453.7
    ],
    "down_60": [
     304.8,
-    292.3
+    292.6
    ],
    "down_50": [
     219.7,
-    218.3
+    218.5
    ],
    "down_43": [
     167.6,
-    165.9
+    166.0
    ],
    "down_35": [
     110.2,
-    102.6
+    102.7
+   ],
+   "down_25": [
+    52.7,
+    41.2
+   ],
+   "down_15": [
+    15.3,
+    11.2
    ]
   },
   "slot's front end": {
@@ -114,6 +130,648 @@
    ]
   }
  },
+ "side_fe_against_fit": {
+  "slot's rear end": {
+   "side_100": [
+    1038.9,
+    1060.9
+   ],
+   "side_43": [
+    363.2,
+    353.3
+   ],
+   "side_140": [
+    792.0,
+    785.9
+   ],
+   "side_60": [
+    602.7,
+    581.6
+   ],
+   "side_30": [
+    198.5,
+    182.5
+   ]
+  },
+  "slot's front end": {
+   "side_100": [
+    541.9,
+    543.6
+   ],
+   "side_43": [
+    572.8,
+    569.7
+   ],
+   "side_140": [
+    174.3,
+    162.5
+   ],
+   "side_60": [
+    681.2,
+    685.2
+   ]
+  }
+ },
+ "side_give_fe_against_beam_um": {
+  "side_100": [
+   13756.4,
+   12518.2
+  ],
+  "side_43": [
+   6114.5,
+   5384.4
+  ],
+  "side_140": [
+   3963.1,
+   3302.6
+  ],
+  "side_60": [
+   10794.0,
+   9452.2
+  ],
+  "side_30": [
+   2876.2,
+   2326.8
+  ]
+ },
+ "leaning_MPa_and_u_fatigue": {
+  "edge_factor": 1.05,
+  "400 gr old": {
+   "straight": {
+    "top strip, lower edge": [
+     82.8,
+     0.331
+    ],
+    "top strip, under the string": [
+     91.8,
+     0.335
+    ],
+    "slot's rear end": [
+     167.0,
+     0.611
+    ],
+    "slot's front end": [
+     87.7,
+     0.361
+    ]
+   },
+   "leaning": {
+    "top strip, lower edge": [
+     87.0,
+     0.333
+    ],
+    "top strip, under the string": [
+     95.7,
+     0.337
+    ],
+    "slot's rear end": [
+     166.7,
+     0.611
+    ],
+    "slot's front end": [
+     90.3,
+     0.361
+    ],
+    "hardest_side_push_N": 10.2
+   },
+   "leaning, on the edge": {
+    "top strip, lower edge": [
+     87.0,
+     0.333
+    ],
+    "top strip, under the string": [
+     95.7,
+     0.337
+    ],
+    "slot's rear end": [
+     175.1,
+     0.642
+    ],
+    "slot's front end": [
+     94.6,
+     0.379
+    ],
+    "hardest_side_push_N": 10.2
+   },
+   "leaning, side push x 2": {
+    "top strip, lower edge": [
+     91.5,
+     0.335
+    ],
+    "top strip, under the string": [
+     100.2,
+     0.34
+    ],
+    "slot's rear end": [
+     174.9,
+     0.642
+    ],
+    "slot's front end": [
+     97.3,
+     0.381
+    ],
+    "hardest_side_push_N": 20.5
+   },
+   "leaning, on the edge, damping 0.3 %": {
+    "top strip, lower edge": [
+     92.6,
+     0.403
+    ],
+    "top strip, under the string": [
+     101.3,
+     0.408
+    ],
+    "slot's rear end": [
+     195.8,
+     0.794
+    ],
+    "slot's front end": [
+     106.1,
+     0.462
+    ],
+    "hardest_side_push_N": 10.2
+   },
+   "leaning, on the edge, damping 3 %": {
+    "top strip, lower edge": [
+     78.1,
+     0.263
+    ],
+    "top strip, under the string": [
+     87.1,
+     0.266
+    ],
+    "slot's rear end": [
+     152.0,
+     0.512
+    ],
+    "slot's front end": [
+     84.9,
+     0.3
+    ],
+    "hardest_side_push_N": 10.2
+   }
+  },
+  "draw 11, 190 gr new": {
+   "straight": {
+    "top strip, lower edge": [
+     87.6,
+     0.345
+    ],
+    "top strip, under the string": [
+     129.1,
+     0.349
+    ],
+    "slot's rear end": [
+     178.0,
+     0.624
+    ],
+    "slot's front end": [
+     101.0,
+     0.382
+    ]
+   },
+   "leaning": {
+    "top strip, lower edge": [
+     88.4,
+     0.347
+    ],
+    "top strip, under the string": [
+     129.0,
+     0.351
+    ],
+    "slot's rear end": [
+     177.7,
+     0.624
+    ],
+    "slot's front end": [
+     102.0,
+     0.383
+    ],
+    "hardest_side_push_N": 9.8
+   },
+   "leaning, on the edge": {
+    "top strip, lower edge": [
+     88.4,
+     0.347
+    ],
+    "top strip, under the string": [
+     129.0,
+     0.351
+    ],
+    "slot's rear end": [
+     186.6,
+     0.655
+    ],
+    "slot's front end": [
+     107.1,
+     0.402
+    ],
+    "hardest_side_push_N": 9.8
+   },
+   "leaning, side push x 2": {
+    "top strip, lower edge": [
+     89.2,
+     0.35
+    ],
+    "top strip, under the string": [
+     128.9,
+     0.354
+    ],
+    "slot's rear end": [
+     186.3,
+     0.655
+    ],
+    "slot's front end": [
+     108.2,
+     0.405
+    ],
+    "hardest_side_push_N": 19.5
+   },
+   "leaning, on the edge, damping 0.3 %": {
+    "top strip, lower edge": [
+     99.3,
+     0.449
+    ],
+    "top strip, under the string": [
+     128.6,
+     0.452
+    ],
+    "slot's rear end": [
+     209.4,
+     0.867
+    ],
+    "slot's front end": [
+     124.6,
+     0.521
+    ],
+    "hardest_side_push_N": 9.8
+   },
+   "leaning, on the edge, damping 3 %": {
+    "top strip, lower edge": [
+     77.9,
+     0.277
+    ],
+    "top strip, under the string": [
+     128.7,
+     0.319
+    ],
+    "slot's rear end": [
+     160.2,
+     0.517
+    ],
+    "slot's front end": [
+     91.1,
+     0.321
+    ],
+    "hardest_side_push_N": 9.8
+   }
+  },
+  "draw 07, 190 gr new": {
+   "straight": {
+    "top strip, lower edge": [
+     49.2,
+     0.19
+    ],
+    "top strip, under the string": [
+     82.6,
+     0.23
+    ],
+    "slot's rear end": [
+     108.1,
+     0.4
+    ],
+    "slot's front end": [
+     51.7,
+     0.218
+    ]
+   },
+   "leaning": {
+    "top strip, lower edge": [
+     49.3,
+     0.189
+    ],
+    "top strip, under the string": [
+     82.2,
+     0.228
+    ],
+    "slot's rear end": [
+     108.0,
+     0.401
+    ],
+    "slot's front end": [
+     52.3,
+     0.218
+    ],
+    "hardest_side_push_N": 37.5
+   },
+   "leaning, on the edge": {
+    "top strip, lower edge": [
+     49.3,
+     0.189
+    ],
+    "top strip, under the string": [
+     82.2,
+     0.228
+    ],
+    "slot's rear end": [
+     113.4,
+     0.421
+    ],
+    "slot's front end": [
+     54.9,
+     0.229
+    ],
+    "hardest_side_push_N": 37.5
+   },
+   "leaning, side push x 2": {
+    "top strip, lower edge": [
+     49.4,
+     0.189
+    ],
+    "top strip, under the string": [
+     81.9,
+     0.228
+    ],
+    "slot's rear end": [
+     113.4,
+     0.421
+    ],
+    "slot's front end": [
+     55.6,
+     0.229
+    ],
+    "hardest_side_push_N": 75.0
+   },
+   "leaning, on the edge, damping 0.3 %": {
+    "top strip, lower edge": [
+     58.9,
+     0.243
+    ],
+    "top strip, under the string": [
+     82.7,
+     0.257
+    ],
+    "slot's rear end": [
+     134.4,
+     0.532
+    ],
+    "slot's front end": [
+     63.6,
+     0.283
+    ],
+    "hardest_side_push_N": 37.5
+   },
+   "leaning, on the edge, damping 3 %": {
+    "top strip, lower edge": [
+     42.3,
+     0.153
+    ],
+    "top strip, under the string": [
+     82.1,
+     0.21
+    ],
+    "slot's rear end": [
+     91.4,
+     0.316
+    ],
+    "slot's front end": [
+     45.3,
+     0.175
+    ],
+    "hardest_side_push_N": 37.5
+   }
+  },
+  "draw 01, 190 gr new": {
+   "straight": {
+    "top strip, lower edge": [
+     38.1,
+     0.173
+    ],
+    "top strip, under the string": [
+     66.6,
+     0.192
+    ],
+    "slot's rear end": [
+     67.6,
+     0.282
+    ],
+    "slot's front end": [
+     42.0,
+     0.19
+    ]
+   },
+   "leaning": {
+    "top strip, lower edge": [
+     39.0,
+     0.174
+    ],
+    "top strip, under the string": [
+     67.3,
+     0.194
+    ],
+    "slot's rear end": [
+     67.9,
+     0.283
+    ],
+    "slot's front end": [
+     42.3,
+     0.191
+    ],
+    "hardest_side_push_N": 18.0
+   },
+   "leaning, on the edge": {
+    "top strip, lower edge": [
+     39.0,
+     0.174
+    ],
+    "top strip, under the string": [
+     67.3,
+     0.194
+    ],
+    "slot's rear end": [
+     71.3,
+     0.297
+    ],
+    "slot's front end": [
+     44.4,
+     0.2
+    ],
+    "hardest_side_push_N": 18.0
+   },
+   "leaning, side push x 2": {
+    "top strip, lower edge": [
+     40.1,
+     0.178
+    ],
+    "top strip, under the string": [
+     68.9,
+     0.197
+    ],
+    "slot's rear end": [
+     72.8,
+     0.298
+    ],
+    "slot's front end": [
+     44.9,
+     0.203
+    ],
+    "hardest_side_push_N": 36.1
+   },
+   "leaning, on the edge, damping 0.3 %": {
+    "top strip, lower edge": [
+     55.3,
+     0.247
+    ],
+    "top strip, under the string": [
+     67.9,
+     0.247
+    ],
+    "slot's rear end": [
+     88.8,
+     0.432
+    ],
+    "slot's front end": [
+     64.0,
+     0.285
+    ],
+    "hardest_side_push_N": 18.0
+   },
+   "leaning, on the edge, damping 3 %": {
+    "top strip, lower edge": [
+     33.6,
+     0.127
+    ],
+    "top strip, under the string": [
+     66.9,
+     0.179
+    ],
+    "slot's rear end": [
+     62.2,
+     0.226
+    ],
+    "slot's front end": [
+     37.9,
+     0.146
+    ],
+    "hardest_side_push_N": 18.0
+   }
+  },
+  "190 gr new": {
+   "straight": {
+    "top strip, lower edge": [
+     11.6,
+     0.044
+    ],
+    "top strip, under the string": [
+     17.0,
+     0.045
+    ],
+    "slot's rear end": [
+     26.5,
+     0.076
+    ],
+    "slot's front end": [
+     11.8,
+     0.04
+    ]
+   },
+   "leaning": {
+    "top strip, lower edge": [
+     11.6,
+     0.044
+    ],
+    "top strip, under the string": [
+     17.0,
+     0.045
+    ],
+    "slot's rear end": [
+     26.5,
+     0.076
+    ],
+    "slot's front end": [
+     11.8,
+     0.04
+    ],
+    "hardest_side_push_N": 1.5
+   },
+   "leaning, on the edge": {
+    "top strip, lower edge": [
+     11.6,
+     0.044
+    ],
+    "top strip, under the string": [
+     17.0,
+     0.045
+    ],
+    "slot's rear end": [
+     26.5,
+     0.077
+    ],
+    "slot's front end": [
+     12.4,
+     0.042
+    ],
+    "hardest_side_push_N": 1.5
+   },
+   "leaning, side push x 2": {
+    "top strip, lower edge": [
+     11.6,
+     0.044
+    ],
+    "top strip, under the string": [
+     17.0,
+     0.045
+    ],
+    "slot's rear end": [
+     26.5,
+     0.077
+    ],
+    "slot's front end": [
+     12.4,
+     0.042
+    ],
+    "hardest_side_push_N": 2.9
+   },
+   "leaning, on the edge, damping 0.3 %": {
+    "top strip, lower edge": [
+     12.7,
+     0.053
+    ],
+    "top strip, under the string": [
+     16.8,
+     0.055
+    ],
+    "slot's rear end": [
+     26.5,
+     0.086
+    ],
+    "slot's front end": [
+     13.1,
+     0.054
+    ],
+    "hardest_side_push_N": 1.5
+   },
+   "leaning, on the edge, damping 3 %": {
+    "top strip, lower edge": [
+     11.6,
+     0.042
+    ],
+    "top strip, under the string": [
+     16.8,
+     0.039
+    ],
+    "slot's rear end": [
+     26.5,
+     0.074
+    ],
+    "slot's front end": [
+     10.8,
+     0.036
+    ],
+    "hardest_side_push_N": 1.5
+   }
+  }
+ },
  "summary": {
   "190 gr and 186 to 194": {
    "top strip, lower edge": {
@@ -134,25 +792,25 @@
      63.3
     ],
     "u_yield_worst": 0.138,
-    "u_fatigue_mean_shot": 0.157,
-    "u_fatigue_worst_run_every_shot": 0.192,
+    "u_fatigue_mean_shot": 0.156,
+    "u_fatigue_worst_run_every_shot": 0.191,
     "worst_run": "190 gr new"
    },
    "slot's rear end": {
     "runs": 10,
     "peak_MPa": [
-     44.7,
-     83.1
+     44.6,
+     83.0
     ],
-    "u_yield_worst": 0.181,
-    "u_fatigue_mean_shot": 0.27,
-    "u_fatigue_worst_run_every_shot": 0.33,
+    "u_yield_worst": 0.18,
+    "u_fatigue_mean_shot": 0.269,
+    "u_fatigue_worst_run_every_shot": 0.329,
     "worst_run": "190 gr new"
    },
    "slot's front end": {
     "runs": 10,
     "peak_MPa": [
-     29.1,
+     29.2,
      57.3
     ],
     "u_yield_worst": 0.125,
@@ -184,19 +842,19 @@
      91.8
     ],
     "u_yield_worst": 0.2,
-    "u_fatigue_mean_shot": 0.211,
+    "u_fatigue_mean_shot": 0.21,
     "u_fatigue_worst_run_every_shot": 0.335,
     "worst_run": "400 gr old"
    },
    "slot's rear end": {
     "runs": 32,
     "peak_MPa": [
-     51.9,
-     167.1
+     51.8,
+     167.0
     ],
     "u_yield_worst": 0.363,
-    "u_fatigue_mean_shot": 0.383,
-    "u_fatigue_worst_run_every_shot": 0.612,
+    "u_fatigue_mean_shot": 0.382,
+    "u_fatigue_worst_run_every_shot": 0.611,
     "worst_run": "400 gr old"
    },
    "slot's front end": {
@@ -241,18 +899,18 @@
    "slot's rear end": {
     "runs": 18,
     "peak_MPa": [
-     55.6,
-     145.0
+     55.4,
+     144.7
     ],
     "u_yield_worst": 0.315,
     "u_fatigue_mean_shot": 0.397,
-    "u_fatigue_worst_run_every_shot": 0.526,
+    "u_fatigue_worst_run_every_shot": 0.525,
     "worst_run": "draw 11, 190 gr new"
    },
    "slot's front end": {
     "runs": 18,
     "peak_MPa": [
-     29.9,
+     30.4,
      76.2
     ],
     "u_yield_worst": 0.166,
@@ -291,12 +949,12 @@
    "slot's rear end": {
     "runs": 1,
     "peak_MPa": [
-     66.4,
-     66.4
+     66.3,
+     66.3
     ],
     "u_yield_worst": 0.144,
-    "u_fatigue_mean_shot": 0.311,
-    "u_fatigue_worst_run_every_shot": 0.311,
+    "u_fatigue_mean_shot": 0.31,
+    "u_fatigue_worst_run_every_shot": 0.31,
     "worst_run": "190 gr, wall 1e5 new"
    },
    "slot's front end": {
@@ -334,30 +992,282 @@
      103.2
     ],
     "u_yield_worst": 0.224,
-    "u_fatigue_mean_shot": 0.264,
-    "u_fatigue_worst_run_every_shot": 0.264,
+    "u_fatigue_mean_shot": 0.265,
+    "u_fatigue_worst_run_every_shot": 0.265,
     "worst_run": "190 gr, wall 1e7 new"
    },
    "slot's rear end": {
     "runs": 1,
     "peak_MPa": [
-     62.5,
-     62.5
+     62.4,
+     62.4
     ],
     "u_yield_worst": 0.136,
-    "u_fatigue_mean_shot": 0.265,
-    "u_fatigue_worst_run_every_shot": 0.265,
+    "u_fatigue_mean_shot": 0.264,
+    "u_fatigue_worst_run_every_shot": 0.264,
     "worst_run": "190 gr, wall 1e7 new"
    },
    "slot's front end": {
     "runs": 1,
     "peak_MPa": [
-     47.7,
-     47.7
+     48.5,
+     48.5
     ],
-    "u_yield_worst": 0.104,
-    "u_fatigue_mean_shot": 0.172,
-    "u_fatigue_worst_run_every_shot": 0.172,
+    "u_yield_worst": 0.105,
+    "u_fatigue_mean_shot": 0.175,
+    "u_fatigue_worst_run_every_shot": 0.175,
+    "worst_run": "190 gr, wall 1e7 new"
+   },
+   "push on one plate, N": [
+    313.0,
+    313.0
+   ]
+  }
+ },
+ "summary, damping 0.3%": {
+  "190 gr and 186 to 194": {
+   "top strip, lower edge": {
+    "runs": 10,
+    "peak_MPa": [
+     34.8,
+     62.0
+    ],
+    "u_yield_worst": 0.135,
+    "u_fatigue_mean_shot": 0.196,
+    "u_fatigue_worst_run_every_shot": 0.255,
+    "worst_run": "190 gr new"
+   },
+   "top strip, under the string": {
+    "runs": 10,
+    "peak_MPa": [
+     36.6,
+     63.4
+    ],
+    "u_yield_worst": 0.138,
+    "u_fatigue_mean_shot": 0.202,
+    "u_fatigue_worst_run_every_shot": 0.256,
+    "worst_run": "190 gr new"
+   },
+   "slot's rear end": {
+    "runs": 10,
+    "peak_MPa": [
+     59.0,
+     118.2
+    ],
+    "u_yield_worst": 0.257,
+    "u_fatigue_mean_shot": 0.387,
+    "u_fatigue_worst_run_every_shot": 0.477,
+    "worst_run": "190 gr new"
+   },
+   "slot's front end": {
+    "runs": 10,
+    "peak_MPa": [
+     37.6,
+     75.0
+    ],
+    "u_yield_worst": 0.163,
+    "u_fatigue_mean_shot": 0.224,
+    "u_fatigue_worst_run_every_shot": 0.289,
+    "worst_run": "190 gr new"
+   },
+   "push on one plate, N": [
+    102.8,
+    160.8
+   ]
+  },
+  "all bolts 154 to 400 gr, E 37 and 35": {
+   "top strip, lower edge": {
+    "runs": 32,
+    "peak_MPa": [
+     34.7,
+     92.1
+    ],
+    "u_yield_worst": 0.2,
+    "u_fatigue_mean_shot": 0.255,
+    "u_fatigue_worst_run_every_shot": 0.403,
+    "worst_run": "400 gr old"
+   },
+   "top strip, under the string": {
+    "runs": 32,
+    "peak_MPa": [
+     37.0,
+     97.6
+    ],
+    "u_yield_worst": 0.212,
+    "u_fatigue_mean_shot": 0.258,
+    "u_fatigue_worst_run_every_shot": 0.408,
+    "worst_run": "400 gr old"
+   },
+   "slot's rear end": {
+    "runs": 32,
+    "peak_MPa": [
+     66.5,
+     186.7
+    ],
+    "u_yield_worst": 0.406,
+    "u_fatigue_mean_shot": 0.479,
+    "u_fatigue_worst_run_every_shot": 0.756,
+    "worst_run": "400 gr old"
+   },
+   "slot's front end": {
+    "runs": 32,
+    "peak_MPa": [
+     38.5,
+     101.0
+    ],
+    "u_yield_worst": 0.22,
+    "u_fatigue_mean_shot": 0.28,
+    "u_fatigue_worst_run_every_shot": 0.44,
+    "worst_run": "400 gr old"
+   },
+   "push on one plate, N": [
+    84.1,
+    193.8
+   ]
+  },
+  "18 input sets, 190 gr": {
+   "top strip, lower edge": {
+    "runs": 18,
+    "peak_MPa": [
+     37.1,
+     89.4
+    ],
+    "u_yield_worst": 0.194,
+    "u_fatigue_mean_shot": 0.304,
+    "u_fatigue_worst_run_every_shot": 0.409,
+    "worst_run": "draw 07, 190 gr new"
+   },
+   "top strip, under the string": {
+    "runs": 18,
+    "peak_MPa": [
+     42.6,
+     126.3
+    ],
+    "u_yield_worst": 0.275,
+    "u_fatigue_mean_shot": 0.307,
+    "u_fatigue_worst_run_every_shot": 0.411,
+    "worst_run": "draw 07, 190 gr new"
+   },
+   "slot's rear end": {
+    "runs": 18,
+    "peak_MPa": [
+     66.9,
+     175.2
+    ],
+    "u_yield_worst": 0.381,
+    "u_fatigue_mean_shot": 0.577,
+    "u_fatigue_worst_run_every_shot": 0.8,
+    "worst_run": "draw 07, 190 gr new"
+   },
+   "slot's front end": {
+    "runs": 18,
+    "peak_MPa": [
+     38.6,
+     100.8
+    ],
+    "u_yield_worst": 0.219,
+    "u_fatigue_mean_shot": 0.339,
+    "u_fatigue_worst_run_every_shot": 0.458,
+    "worst_run": "draw 07, 190 gr new"
+   },
+   "push on one plate, N": [
+    112.8,
+    473.1
+   ]
+  },
+  "190 gr, wall 1e5": {
+   "top strip, lower edge": {
+    "runs": 1,
+    "peak_MPa": [
+     50.0,
+     50.0
+    ],
+    "u_yield_worst": 0.109,
+    "u_fatigue_mean_shot": 0.233,
+    "u_fatigue_worst_run_every_shot": 0.233,
+    "worst_run": "190 gr, wall 1e5 new"
+   },
+   "top strip, under the string": {
+    "runs": 1,
+    "peak_MPa": [
+     50.0,
+     50.0
+    ],
+    "u_yield_worst": 0.109,
+    "u_fatigue_mean_shot": 0.234,
+    "u_fatigue_worst_run_every_shot": 0.234,
+    "worst_run": "190 gr, wall 1e5 new"
+   },
+   "slot's rear end": {
+    "runs": 1,
+    "peak_MPa": [
+     98.0,
+     98.0
+    ],
+    "u_yield_worst": 0.213,
+    "u_fatigue_mean_shot": 0.461,
+    "u_fatigue_worst_run_every_shot": 0.461,
+    "worst_run": "190 gr, wall 1e5 new"
+   },
+   "slot's front end": {
+    "runs": 1,
+    "peak_MPa": [
+     55.0,
+     55.0
+    ],
+    "u_yield_worst": 0.12,
+    "u_fatigue_mean_shot": 0.256,
+    "u_fatigue_worst_run_every_shot": 0.256,
+    "worst_run": "190 gr, wall 1e5 new"
+   },
+   "push on one plate, N": [
+    39.0,
+    39.0
+   ]
+  },
+  "190 gr, wall 1e7": {
+   "top strip, lower edge": {
+    "runs": 1,
+    "peak_MPa": [
+     47.1,
+     47.1
+    ],
+    "u_yield_worst": 0.102,
+    "u_fatigue_mean_shot": 0.201,
+    "u_fatigue_worst_run_every_shot": 0.201,
+    "worst_run": "190 gr, wall 1e7 new"
+   },
+   "top strip, under the string": {
+    "runs": 1,
+    "peak_MPa": [
+     102.7,
+     102.7
+    ],
+    "u_yield_worst": 0.223,
+    "u_fatigue_mean_shot": 0.293,
+    "u_fatigue_worst_run_every_shot": 0.293,
+    "worst_run": "190 gr, wall 1e7 new"
+   },
+   "slot's rear end": {
+    "runs": 1,
+    "peak_MPa": [
+     85.7,
+     85.7
+    ],
+    "u_yield_worst": 0.186,
+    "u_fatigue_mean_shot": 0.362,
+    "u_fatigue_worst_run_every_shot": 0.362,
+    "worst_run": "190 gr, wall 1e7 new"
+   },
+   "slot's front end": {
+    "runs": 1,
+    "peak_MPa": [
+     56.3,
+     56.3
+    ],
+    "u_yield_worst": 0.122,
+    "u_fatigue_mean_shot": 0.219,
+    "u_fatigue_worst_run_every_shot": 0.219,
     "worst_run": "190 gr, wall 1e7 new"
    },
    "push on one plate, N": [
@@ -372,23 +1282,23 @@
    "at_x_mm": -39.7,
    "impulse_mNs": 3.12,
    "slot's rear end": [
-    7.924453897586917e-09,
-    84.72215935853565,
+    7.816495319751618e-09,
+    84.49247945012631,
     7
    ],
    "slot's front end": [
-    6.658789091118327e-11,
+    6.658822418928027e-11,
     37.80892211613654,
     12
    ],
    "top strip, lower edge": [
-    1.820118819404528e-11,
+    1.820117805453173e-11,
     36.07339846908266,
     7
    ],
    "strip_worst_x_mm": -130.5,
    "top strip, under the string": [
-    2.6016647987113904e-11,
+    2.602062824010894e-11,
     36.07339846908266,
     10
    ],
@@ -399,23 +1309,23 @@
    "at_x_mm": -49.5,
    "impulse_mNs": 10.84,
    "slot's rear end": [
-    3.3749875659144275e-08,
-    87.56092732025431,
+    3.3533337693580016e-08,
+    87.45233259300707,
     16
    ],
    "slot's front end": [
-    9.345686087834202e-10,
+    9.34568908876548e-10,
     54.19802627159916,
     16
    ],
    "top strip, lower edge": [
-    4.751714538414441e-10,
+    4.752009245587248e-10,
     60.62879453548449,
     18
    ],
    "strip_worst_x_mm": -51.7,
    "top strip, under the string": [
-    4.946328235108648e-10,
+    4.946328201249297e-10,
     69.59291185379959,
     22
    ],
@@ -426,25 +1336,25 @@
    "at_x_mm": -70.8,
    "impulse_mNs": 0.38,
    "slot's rear end": [
-    1.557339239948428e-15,
-    7.4366965549323085,
-    16
+    4.565310668605738e-14,
+    26.5,
+    0
    ],
    "slot's front end": [
-    4.973630804948304e-17,
-    4.732435250234514,
-    11
+    4.161766767954876e-16,
+    9.2,
+    3
    ],
    "top strip, lower edge": [
-    1.0743913128831465e-17,
-    5.133501603944792,
-    5
+    2.1962157278881886e-15,
+    11.6,
+    2
    ],
    "strip_worst_x_mm": -69.2,
    "top strip, under the string": [
-    1.0418848578504081e-16,
-    8.818808548406182,
-    4
+    1.5161514758023764e-15,
+    11.6,
+    2
    ],
    "strip_moves_mm": 0.024
   },
@@ -453,23 +1363,23 @@
    "at_x_mm": -39.9,
    "impulse_mNs": 4.39,
    "slot's rear end": [
-    1.7179594038317724e-08,
-    83.09423353965329,
+    1.6998614040359553e-08,
+    82.96873537806756,
     12
    ],
    "slot's front end": [
-    6.612055379754438e-10,
+    6.611956496603597e-10,
     57.28015348176162,
     8
    ],
    "top strip, lower edge": [
-    2.909299770088206e-10,
+    2.9092957960807706e-10,
     48.61530954572688,
     9
    ],
    "strip_worst_x_mm": -14.4,
    "top strip, under the string": [
-    3.8404617056819743e-10,
+    3.733986895318245e-10,
     63.25759888825323,
     10
    ],
@@ -480,23 +1390,23 @@
    "at_x_mm": -60.7,
    "impulse_mNs": 6.73,
    "slot's rear end": [
-    2.6538154155949812e-08,
-    88.19481396824558,
+    2.631112020426914e-08,
+    88.08448292888542,
     11
    ],
    "slot's front end": [
-    7.082784675176241e-10,
+    7.082790379748822e-10,
     51.67145327051306,
     13
    ],
    "top strip, lower edge": [
-    3.4302087014782464e-10,
+    3.4314711850512007e-10,
     50.647727720623706,
     15
    ],
    "strip_worst_x_mm": -51.7,
    "top strip, under the string": [
-    3.5855282927109533e-10,
+    3.585527467430388e-10,
     56.42234302794553,
     15
    ],
@@ -507,25 +1417,25 @@
    "at_x_mm": -57.8,
    "impulse_mNs": 2.66,
    "slot's rear end": [
-    9.064015652219718e-12,
-    27.76373696561463,
-    14
+    1.2302568496141104e-11,
+    27.700231940204826,
+    13
    ],
    "slot's front end": [
-    2.3430918111368475e-13,
+    2.3644156417391967e-13,
     16.017538590380504,
-    14
+    15
    ],
    "top strip, lower edge": [
-    4.912853715931706e-14,
+    5.330773023241811e-14,
     14.9531793592035,
-    8
+    9
    ],
    "strip_worst_x_mm": -58.2,
    "top strip, under the string": [
-    2.514548148557746e-13,
+    2.816336997581888e-13,
     24.428133299438993,
-    14
+    12
    ],
    "strip_moves_mm": 0.06
   },
@@ -534,23 +1444,23 @@
    "at_x_mm": -45.0,
    "impulse_mNs": 7.8,
    "slot's rear end": [
-    1.2874116022538436e-06,
-    167.1452967367998,
+    1.2776362373628493e-06,
+    166.9548363229226,
     7
    ],
    "slot's front end": [
-    3.214476101847041e-08,
+    3.214471547158864e-08,
     87.69086670642628,
     11
    ],
    "top strip, lower edge": [
-    1.7683766961629573e-08,
+    1.768376566077011e-08,
     82.82383557446391,
     9
    ],
    "strip_worst_x_mm": -42.9,
    "top strip, under the string": [
-    1.9135999848115167e-08,
+    1.9136002195247517e-08,
     91.81759437564293,
     9
    ],
@@ -561,25 +1471,25 @@
    "at_x_mm": -36.9,
    "impulse_mNs": 0.22,
    "slot's rear end": [
-    2.058142024893168e-15,
-    8.320977413628283,
-    12
+    4.7011781839617485e-14,
+    26.5,
+    0
    ],
    "slot's front end": [
-    6.375071696057782e-17,
-    6.062685901209205,
-    7
+    5.3312134233050996e-17,
+    9.2,
+    1
    ],
    "top strip, lower edge": [
-    2.8269778331083426e-17,
-    5.15062462649974,
-    7
+    2.2071862610128644e-15,
+    11.6,
+    2
    ],
    "strip_worst_x_mm": -38.5,
    "top strip, under the string": [
-    3.5531085160244135e-16,
-    9.011115164874367,
-    7
+    2.0830548974947147e-15,
+    11.6,
+    2
    ],
    "strip_moves_mm": 0.014
   },
@@ -588,25 +1498,25 @@
    "at_x_mm": -50.8,
    "impulse_mNs": 3.4,
    "slot's rear end": [
-    1.7405706109041347e-11,
-    28.88724121185496,
+    2.0639517078976305e-11,
+    28.855820084906338,
     12
    ],
    "slot's front end": [
-    4.740105690936876e-13,
+    4.740040438549707e-13,
     19.617880365808514,
     8
    ],
    "top strip, lower edge": [
-    2.0471864951046356e-13,
+    2.0466331306699212e-13,
     17.13468823341181,
     9
    ],
    "strip_worst_x_mm": -45.1,
    "top strip, under the string": [
-    2.0968802570478836e-13,
+    2.4064675673761675e-13,
     20.193031833414764,
-    15
+    17
    ],
    "strip_moves_mm": 0.059
   },
@@ -615,23 +1525,23 @@
    "at_x_mm": -42.0,
    "impulse_mNs": 10.66,
    "slot's rear end": [
-    1.300457165763235e-08,
-    73.23569896397741,
-    13
+    1.2853512070489874e-08,
+    73.03693886649954,
+    14
    ],
    "slot's front end": [
-    8.862056241738744e-11,
-    40.44647109326437,
+    8.862021866241988e-11,
+    40.45216017669282,
     14
    ],
    "top strip, lower edge": [
-    4.6727202438497855e-11,
+    4.577712647558914e-11,
     39.837746718936835,
-    12
+    11
    ],
    "strip_worst_x_mm": -137.1,
    "top strip, under the string": [
-    1.849128307327911e-10,
+    1.8455888062128262e-10,
     54.7288130759775,
     12
    ],
@@ -642,25 +1552,25 @@
    "at_x_mm": -43.7,
    "impulse_mNs": 3.08,
    "slot's rear end": [
-    7.714514924898749e-11,
-    34.85219898975184,
+    7.671840579203417e-11,
+    34.80430165333099,
     13
    ],
    "slot's front end": [
-    2.139443899932416e-12,
+    2.13944011930172e-12,
     23.06560198741027,
     11
    ],
    "top strip, lower edge": [
-    1.0915281377051057e-12,
+    1.0685264199136953e-12,
     20.969647022903935,
     13
    ],
    "strip_worst_x_mm": -14.4,
    "top strip, under the string": [
-    1.1182475206038848e-12,
+    1.1365784828227061e-12,
     21.64252614376132,
-    16
+    14
    ],
    "strip_moves_mm": 0.101
   },
@@ -669,23 +1579,23 @@
    "at_x_mm": -46.7,
    "impulse_mNs": 8.21,
    "slot's rear end": [
-    8.6870006814022e-09,
-    69.80438263080306,
+    8.478659820635132e-09,
+    69.68365474699075,
     14
    ],
    "slot's front end": [
-    2.2937278669787269e-10,
+    2.293727792225847e-10,
     52.51881602394114,
     5
    ],
    "top strip, lower edge": [
-    9.620532723019883e-11,
+    9.62050730358855e-11,
     45.73053237481652,
     7
    ],
    "strip_worst_x_mm": -14.4,
    "top strip, under the string": [
-    1.6062749610737838e-10,
+    1.606302652896993e-10,
     49.201343994785454,
     10
    ],
@@ -696,23 +1606,23 @@
    "at_x_mm": -35.1,
    "impulse_mNs": 3.71,
    "slot's rear end": [
-    8.966650352346976e-11,
-    41.823693416885476,
+    8.913696554592397e-11,
+    41.775538658918315,
     13
    ],
    "slot's front end": [
-    5.191372693742241e-12,
-    25.049919059348902,
+    5.193281026693731e-12,
+    25.27613356646905,
     14
    ],
    "top strip, lower edge": [
-    2.546566869511287e-12,
+    2.550618919472147e-12,
     24.31230630546045,
     14
    ],
    "strip_worst_x_mm": -159.0,
    "top strip, under the string": [
-    2.582621777893395e-12,
+    2.5799083011645644e-12,
     30.57286033657225,
     14
    ],
@@ -723,25 +1633,25 @@
    "at_x_mm": -38.8,
    "impulse_mNs": 4.04,
    "slot's rear end": [
-    2.5840580094369534e-09,
-    56.501124674991765,
+    2.5271865970212126e-09,
+    56.37692697241755,
     16
    ],
    "slot's front end": [
-    4.038678951788024e-11,
-    33.1338708835748,
+    4.0386393127061334e-11,
+    33.15124953493899,
     17
    ],
    "top strip, lower edge": [
-    1.798365874777409e-11,
+    1.798359534672869e-11,
     32.14658639854276,
     8
    ],
    "strip_worst_x_mm": -139.3,
    "top strip, under the string": [
-    6.911246297722463e-11,
+    6.823245677085426e-11,
     46.778645436006116,
-    13
+    14
    ],
    "strip_moves_mm": 0.108
   },
@@ -750,23 +1660,23 @@
    "at_x_mm": -37.6,
    "impulse_mNs": 2.98,
    "slot's rear end": [
-    1.239416724843221e-11,
-    31.862763160275335,
+    1.8063644961041565e-11,
+    31.834730872800527,
     6
    ],
    "slot's front end": [
-    3.576947631387446e-13,
-    17.803352955660873,
+    3.576744051399808e-13,
+    17.975949376327602,
     10
    ],
    "top strip, lower edge": [
-    1.7413055295210333e-13,
+    1.74114583180342e-13,
     16.13089540167214,
     10
    ],
    "strip_worst_x_mm": -159.0,
    "top strip, under the string": [
-    2.691025239167679e-13,
+    2.719217488549337e-13,
     23.285993988850315,
     15
    ],
@@ -777,23 +1687,23 @@
    "at_x_mm": -37.4,
    "impulse_mNs": 4.21,
    "slot's rear end": [
-    5.632361242241629e-10,
-    47.580742198733425,
+    5.519874437923983e-10,
+    47.410123420727004,
     13
    ],
    "slot's front end": [
-    1.6723795182933663e-11,
-    36.49008255236868,
+    1.8483266067887048e-11,
+    36.988890978375835,
     7
    ],
    "top strip, lower edge": [
-    1.8965934034179425e-11,
+    1.896594481353402e-11,
     34.052767611374115,
     9
    ],
    "strip_worst_x_mm": -36.3,
    "top strip, under the string": [
-    1.4108051108379273e-10,
+    1.3514667115207275e-10,
     57.82453876999025,
     9
    ],
@@ -804,23 +1714,23 @@
    "at_x_mm": -48.2,
    "impulse_mNs": 7.55,
    "slot's rear end": [
-    1.124963473902512e-08,
-    66.36536601579661,
+    1.1156595784819845e-08,
+    66.30621911062804,
     25
    ],
    "slot's front end": [
-    2.2966452509730168e-10,
+    2.2963239947845006e-10,
     38.549045413379915,
     22
    ],
    "top strip, lower edge": [
-    1.2160275936251242e-10,
+    1.2159397300794045e-10,
     34.83088521841629,
     21
    ],
    "strip_worst_x_mm": -14.4,
    "top strip, under the string": [
-    1.2374081293097785e-10,
+    1.2387261798789432e-10,
     34.83088521841629,
     26
    ],
@@ -831,23 +1741,23 @@
    "at_x_mm": -38.6,
    "impulse_mNs": 1.85,
    "slot's rear end": [
-    5.6834397422405006e-11,
-    35.16111739665336,
-    11
+    5.5145235655033904e-11,
+    35.04168571247945,
+    12
    ],
    "slot's front end": [
-    8.319441631280109e-13,
-    23.267626174009166,
+    8.636909024489587e-13,
+    23.33753922626341,
     8
    ],
    "top strip, lower edge": [
-    1.56795978190873e-12,
+    1.668054178047317e-12,
     23.452145297515532,
-    6
+    7
    ],
    "strip_worst_x_mm": -38.5,
    "top strip, under the string": [
-    8.189481323175714e-12,
+    7.928881354433298e-12,
     35.27207349501979,
     8
    ],
@@ -858,23 +1768,23 @@
    "at_x_mm": -37.4,
    "impulse_mNs": 6.23,
    "slot's rear end": [
-    3.686742816435092e-09,
-    62.495236283198246,
+    3.625827863513496e-09,
+    62.41342417424832,
     12
    ],
    "slot's front end": [
-    1.8207186775284571e-10,
-    47.73719288210366,
-    8
+    2.025418134235452e-10,
+    48.4514995245243,
+    6
    ],
    "top strip, lower edge": [
-    6.432239323762363e-11,
+    6.301881030728394e-11,
     43.82189964090343,
     8
    ],
    "strip_worst_x_mm": -36.3,
    "top strip, under the string": [
-    3.6543037212081557e-09,
+    3.7003005977695918e-09,
     103.20259725694548,
     17
    ],
@@ -885,23 +1795,23 @@
    "at_x_mm": -38.1,
    "impulse_mNs": 4.63,
    "slot's rear end": [
-    1.0215466110988215e-08,
-    74.71734373384047,
-    11
+    9.949732310540323e-09,
+    74.46152134152643,
+    12
    ],
    "slot's front end": [
-    1.9393927435725397e-10,
+    1.939479102824265e-10,
     46.359130148074875,
     9
    ],
    "top strip, lower edge": [
-    1.9969302824048806e-10,
+    1.9969296328293606e-10,
     49.403403947248954,
     6
    ],
    "strip_worst_x_mm": -36.3,
    "top strip, under the string": [
-    6.998792569455062e-10,
+    6.998819032414541e-10,
     68.14813300796783,
     14
    ],
@@ -912,23 +1822,23 @@
    "at_x_mm": -31.1,
    "impulse_mNs": 2.59,
    "slot's rear end": [
-    1.9820819681577173e-11,
-    31.946018009407034,
+    1.967295567279206e-11,
+    31.884319334659654,
     9
    ],
    "slot's front end": [
-    2.929590529771955e-13,
+    2.90808987597727e-13,
     16.010007494384155,
-    18
+    17
    ],
    "top strip, lower edge": [
-    8.947623390993792e-14,
+    8.745391340777787e-14,
     15.798497840213999,
     6
    ],
    "strip_worst_x_mm": -80.1,
    "top strip, under the string": [
-    1.1101856524620027e-13,
+    1.1083362424922533e-13,
     18.773365972815547,
     11
    ],
@@ -939,23 +1849,23 @@
    "at_x_mm": -43.1,
    "impulse_mNs": 6.55,
    "slot's rear end": [
-    2.5924646322749233e-07,
-    144.96532169114283,
+    2.565701131300174e-07,
+    144.7214889111107,
     5
    ],
    "slot's front end": [
-    6.648439156550585e-09,
+    6.648439977227496e-09,
     73.42968673747518,
     10
    ],
    "top strip, lower edge": [
-    2.737098023546985e-09,
+    2.7371004370304467e-09,
     75.12882765864342,
     9
    ],
    "strip_worst_x_mm": -42.9,
    "top strip, under the string": [
-    5.136957629769481e-09,
+    5.1969889148477075e-09,
     94.91597376109321,
     9
    ],
@@ -966,23 +1876,23 @@
    "at_x_mm": -43.0,
    "impulse_mNs": 9.75,
    "slot's rear end": [
-    1.2156994693885273e-07,
-    108.996572470435,
-    11
+    1.205516092503091e-07,
+    108.83477540532104,
+    12
    ],
    "slot's front end": [
-    1.6893577763303682e-09,
+    1.6893579412057166e-09,
     54.34453450875949,
     16
    ],
    "top strip, lower edge": [
-    9.043173399183549e-10,
+    9.043200745465205e-10,
     49.87686401248538,
     14
    ],
    "strip_worst_x_mm": -159.0,
    "top strip, under the string": [
-    9.383559560112057e-10,
+    9.383557530159304e-10,
     55.467624695623,
     14
    ],
@@ -993,23 +1903,23 @@
    "at_x_mm": -35.1,
    "impulse_mNs": 2.97,
    "slot's rear end": [
-    1.4300515112822618e-10,
-    43.781712343322226,
-    6
+    1.4078281756278804e-10,
+    43.586550150535466,
+    7
    ],
    "slot's front end": [
-    4.693511456721168e-12,
-    30.78794976673144,
-    5
+    5.719155604452022e-12,
+    31.35981452554807,
+    4
    ],
    "top strip, lower edge": [
-    3.4383963648128526e-12,
+    4.261431652179809e-12,
     30.570450711527272,
     7
    ],
    "strip_worst_x_mm": -36.3,
    "top strip, under the string": [
-    5.874960348082272e-11,
+    5.3692842995140744e-11,
     56.426683281237885,
     15
    ],
@@ -1020,23 +1930,23 @@
    "at_x_mm": -38.9,
    "impulse_mNs": 1.95,
    "slot's rear end": [
-    2.9662874162158234e-09,
-    64.5701194741761,
+    2.920220441591796e-09,
+    64.45067404216293,
     8
    ],
    "slot's front end": [
-    4.669720327211748e-11,
-    38.43338553233237,
+    4.684198281357784e-11,
+    38.53119457263437,
     7
    ],
    "top strip, lower edge": [
-    2.1402740663746335e-11,
+    2.2722393626949026e-11,
     35.501556907956754,
     7
    ],
    "strip_worst_x_mm": -47.3,
    "top strip, under the string": [
-    4.984388428094637e-10,
+    4.737850797910077e-10,
     72.03217755729338,
     7
    ],
@@ -1047,25 +1957,25 @@
    "at_x_mm": -41.4,
    "impulse_mNs": 1.33,
    "slot's rear end": [
-    2.120836963652645e-12,
-    21.34409786704189,
-    18
+    3.8026736196097414e-13,
+    26.5,
+    4
    ],
    "slot's front end": [
-    2.2398908299151532e-13,
-    18.54501677096657,
-    9
+    2.4985986306087503e-13,
+    18.644800868037063,
+    4
    ],
    "top strip, lower edge": [
-    5.554369461428383e-14,
+    8.252695965717272e-14,
     14.668272316646146,
     11
    ],
    "strip_worst_x_mm": -14.4,
    "top strip, under the string": [
-    7.05983000302252e-12,
+    5.985686021774701e-12,
     44.61901642165858,
-    11
+    10
    ],
    "strip_moves_mm": 0.035
   },
@@ -1074,23 +1984,23 @@
    "at_x_mm": -44.4,
    "impulse_mNs": 11.38,
    "slot's rear end": [
-    2.7096769895087766e-07,
-    105.75727901734648,
+    2.680570384022667e-07,
+    105.58671872391794,
     23
    ],
    "slot's front end": [
-    7.403178555164348e-09,
+    7.40317906086264e-09,
     69.26258972611036,
-    20
+    19
    ],
    "top strip, lower edge": [
-    3.421044230011611e-09,
+    3.4210469949794105e-09,
     64.09179381875141,
     18
    ],
    "strip_worst_x_mm": -42.9,
    "top strip, under the string": [
-    4.262248005133344e-09,
+    4.26220794460537e-09,
     75.18347419957017,
     19
    ],
@@ -1101,23 +2011,23 @@
    "at_x_mm": -28.3,
    "impulse_mNs": 4.85,
    "slot's rear end": [
-    7.917697166893886e-10,
-    54.53496409727057,
-    11
+    7.775106605345196e-10,
+    54.275296679238444,
+    13
    ],
    "slot's front end": [
-    1.4388312064866356e-11,
-    29.037421089765523,
-    15
+    1.4388279989818658e-11,
+    29.37348032134319,
+    14
    ],
    "top strip, lower edge": [
-    5.610104507734726e-12,
+    5.655359729951591e-12,
     31.078332415050728,
-    5
+    6
    ],
    "strip_worst_x_mm": -139.3,
    "top strip, under the string": [
-    9.73791159197516e-12,
+    9.748579685182279e-12,
     36.91964269146532,
     12
    ],
@@ -1128,25 +2038,25 @@
    "at_x_mm": -8.2,
    "impulse_mNs": 0.35,
    "slot's rear end": [
-    1.4272832036052916e-15,
-    7.488050214004401,
-    10
+    1.6613614788688583e-13,
+    26.5,
+    1
    ],
    "slot's front end": [
-    3.220268244240506e-16,
-    8.68450303612654,
-    3
+    3.287005798477517e-16,
+    9.2,
+    1
    ],
    "top strip, lower edge": [
-    5.286446772938732e-17,
-    6.78914184196899,
-    4
+    1.641624041375433e-15,
+    11.6,
+    2
    ],
    "strip_worst_x_mm": -14.4,
    "top strip, under the string": [
-    1.762742076552984e-16,
-    7.228230316233676,
-    4
+    2.5066021874028843e-15,
+    11.6,
+    3
    ],
    "strip_moves_mm": 0.013
   },
@@ -1155,25 +2065,25 @@
    "at_x_mm": -41.9,
    "impulse_mNs": 3.24,
    "slot's rear end": [
-    1.1336817949148046e-11,
-    26.79324821072163,
-    19
+    1.1191864112415762e-11,
+    26.716966426577816,
+    16
    ],
    "slot's front end": [
-    2.314958316687523e-13,
-    17.955189844814846,
+    2.2470094515974796e-13,
+    18.181392049718564,
     13
    ],
    "top strip, lower edge": [
-    1.1403378404557286e-13,
+    1.556482774363371e-13,
     16.206138914643724,
     12
    ],
    "strip_worst_x_mm": -86.7,
    "top strip, under the string": [
-    3.278909660765273e-13,
+    3.150339128420547e-13,
     21.931010743003373,
-    18
+    13
    ],
    "strip_moves_mm": 0.065
   },
@@ -1182,25 +2092,25 @@
    "at_x_mm": -40.6,
    "impulse_mNs": 8.27,
    "slot's rear end": [
-    4.4602658073401754e-07,
-    140.07369630299064,
+    4.43461857930502e-07,
+    139.94114481589344,
     11
    ],
    "slot's front end": [
-    1.7521298011272054e-08,
+    1.752129794489652e-08,
     76.17753124517873,
     14
    ],
    "top strip, lower edge": [
-    8.896306861751975e-09,
+    8.896309521940458e-09,
     66.4169821151881,
     14
    ],
    "strip_worst_x_mm": -14.4,
    "top strip, under the string": [
-    1.817086739659947e-08,
+    1.8156353085626005e-08,
     118.2551252934297,
-    14
+    13
    ],
    "strip_moves_mm": 0.276
   },
@@ -1219,15 +2129,15 @@
     0
    ],
    "top strip, lower edge": [
-    0.0,
-    0.0,
-    0
+    9.989052552089217e-16,
+    11.6,
+    1
    ],
    "strip_worst_x_mm": -14.4,
    "top strip, under the string": [
-    0.0,
-    0.0,
-    0
+    9.989052552089217e-16,
+    11.6,
+    1
    ],
    "strip_moves_mm": 0.0
   },
@@ -1236,23 +2146,23 @@
    "at_x_mm": -40.6,
    "impulse_mNs": 4.04,
    "slot's rear end": [
-    1.0696664984582755e-08,
-    75.42583982963711,
+    1.0472063647289793e-08,
+    75.24698109098497,
     9
    ],
    "slot's front end": [
-    2.2913988288754186e-10,
-    47.41467686929357,
-    12
+    2.3992212983434536e-10,
+    48.23096956049971,
+    9
    ],
    "top strip, lower edge": [
-    6.920615872117374e-11,
+    6.923513199462208e-11,
     44.337631421736106,
     4
    ],
    "strip_worst_x_mm": -113.0,
    "top strip, under the string": [
-    1.0798105064270678e-09,
+    1.0798127466101628e-09,
     82.98576640038316,
     10
    ],
@@ -1263,25 +2173,25 @@
    "at_x_mm": -34.6,
    "impulse_mNs": 0.88,
    "slot's rear end": [
-    5.758243545148801e-13,
-    21.77149982550907,
-    5
+    4.2983760213449347e-13,
+    26.5,
+    1
    ],
    "slot's front end": [
-    7.443078190454728e-15,
-    13.642108925496693,
-    4
+    1.948807621158186e-15,
+    13.813139361456624,
+    2
    ],
    "top strip, lower edge": [
-    6.2345033071625344e-15,
-    11.499653682931708,
+    1.7536357845987706e-14,
+    11.6,
     6
    ],
    "strip_worst_x_mm": -14.4,
    "top strip, under the string": [
-    4.555645411361011e-14,
+    1.661957919492243e-14,
     19.403120059906847,
-    14
+    6
    ],
    "strip_moves_mm": 0.018
   },
@@ -1290,25 +2200,25 @@
    "at_x_mm": -39.6,
    "impulse_mNs": 6.63,
    "slot's rear end": [
-    2.458569821561969e-09,
-    56.6334538678348,
+    2.513318803313404e-09,
+    56.56054767128358,
     19
    ],
    "slot's front end": [
-    8.554308473452883e-11,
+    8.554307351775101e-11,
     33.418692678448814,
     20
    ],
    "top strip, lower edge": [
-    4.470339578009637e-11,
+    4.470339584135133e-11,
     31.231107101970363,
     20
    ],
    "strip_worst_x_mm": -159.0,
    "top strip, under the string": [
-    4.497701823175605e-11,
+    4.528963672609673e-11,
     34.8428367314058,
-    20
+    21
    ],
    "strip_moves_mm": 0.215
   },
@@ -1317,25 +2227,25 @@
    "at_x_mm": -68.8,
    "impulse_mNs": 1.26,
    "slot's rear end": [
-    1.095178975471491e-12,
-    23.81101285212468,
-    5
+    2.536316353642786e-13,
+    26.5,
+    2
    ],
    "slot's front end": [
-    8.93780886084576e-15,
+    8.942360494190603e-15,
     9.565384042482545,
-    10
+    11
    ],
    "top strip, lower edge": [
-    8.474593733012304e-15,
+    2.1216661177863877e-14,
     11.829450915114588,
-    8
+    9
    ],
    "strip_worst_x_mm": -95.5,
    "top strip, under the string": [
-    1.2472856019069289e-14,
+    9.897101954570913e-15,
     13.171071262206482,
-    21
+    10
    ],
    "strip_moves_mm": 0.046
   },
@@ -1344,23 +2254,23 @@
    "at_x_mm": -33.8,
    "impulse_mNs": 6.53,
    "slot's rear end": [
-    1.186078240081003e-09,
-    59.049573998856495,
-    13
+    1.1762044466990612e-09,
+    58.883646573093266,
+    14
    ],
    "slot's front end": [
-    1.1049865632374261e-11,
+    1.1049776140442781e-11,
     26.950460608217668,
     24
    ],
    "top strip, lower edge": [
-    5.986979931616304e-12,
+    6.0008618868490895e-12,
     27.856867552939104,
     8
    ],
    "strip_worst_x_mm": -106.4,
    "top strip, under the string": [
-    6.150449235899312e-12,
+    6.150100287926046e-12,
     31.83746799434793,
     14
    ],
@@ -1371,23 +2281,23 @@
    "at_x_mm": -43.9,
    "impulse_mNs": 5.29,
    "slot's rear end": [
-    3.777086540011026e-10,
-    43.98745236669035,
+    3.732392096825858e-10,
+    43.83249882401112,
     12
    ],
    "slot's front end": [
-    4.250487323045181e-12,
-    26.973785838579953,
-    9
+    4.2556083898165695e-12,
+    27.235634913267056,
+    8
    ],
    "top strip, lower edge": [
-    3.4092937582983418e-12,
+    3.734103509906223e-12,
     25.627007525917012,
-    9
+    8
    ],
    "strip_worst_x_mm": -45.1,
    "top strip, under the string": [
-    1.7688966929123605e-11,
+    1.6812563540221232e-11,
     41.277156782948836,
     11
    ],
@@ -1398,25 +2308,25 @@
    "at_x_mm": -38.4,
    "impulse_mNs": 1.16,
    "slot's rear end": [
-    4.194911194279008e-12,
-    25.77324816374729,
+    7.531205539575154e-12,
+    26.5,
     10
    ],
    "slot's front end": [
-    2.5166386856497824e-13,
+    2.515613940799123e-13,
     17.318469088146642,
     7
    ],
    "top strip, lower edge": [
-    1.1397128518423828e-13,
+    1.0943617821332358e-13,
     16.42806434109113,
     8
    ],
    "strip_worst_x_mm": -69.2,
    "top strip, under the string": [
-    2.6323873480732574e-13,
+    2.6254499934249296e-13,
     23.286964898102813,
-    10
+    12
    ],
    "strip_moves_mm": 0.075
   },
@@ -1425,23 +2335,23 @@
    "at_x_mm": -43.6,
    "impulse_mNs": 2.53,
    "slot's rear end": [
-    2.4827442168397983e-10,
-    44.48363687137667,
+    2.4515975297504796e-10,
+    44.381259649814844,
     9
    ],
    "slot's front end": [
-    4.386974422733917e-12,
-    24.891192964476517,
+    4.387460616271693e-12,
+    24.997541877921254,
     9
    ],
    "top strip, lower edge": [
-    1.954360337275102e-12,
+    2.1330762836940426e-12,
     23.580508263402027,
     9
    ],
    "strip_worst_x_mm": -132.7,
    "top strip, under the string": [
-    4.07632118348387e-12,
+    4.067842380092772e-12,
     29.860024384808654,
     10
    ],
@@ -1452,23 +2362,23 @@
    "at_x_mm": -41.3,
    "impulse_mNs": 3.32,
    "slot's rear end": [
-    9.252442772753048e-10,
-    56.30885762332011,
+    9.145906072527548e-10,
+    56.163432698054734,
     14
    ],
    "slot's front end": [
-    4.164374392906457e-11,
+    4.1643720025246463e-11,
     38.07525153802571,
-    11
+    10
    ],
    "top strip, lower edge": [
-    1.7914563041495558e-11,
+    1.7916575142950557e-11,
     32.008692957311524,
-    11
+    10
    ],
    "strip_worst_x_mm": -14.4,
    "top strip, under the string": [
-    1.8740663653818513e-11,
+    1.8685711197053956e-11,
     32.477618381028066,
     11
    ],
@@ -1479,23 +2389,23 @@
    "at_x_mm": -43.2,
    "impulse_mNs": 6.03,
    "slot's rear end": [
-    6.315207178428031e-08,
-    102.57048729347396,
+    6.27250738033589e-08,
+    102.47145826487306,
     10
    ],
    "slot's front end": [
-    1.5508841948171742e-09,
+    1.5508841489240115e-09,
     53.737310923693364,
     12
    ],
    "top strip, lower edge": [
-    7.863266477113545e-10,
+    7.863138815716027e-10,
     54.777322742643236,
     14
    ],
    "strip_worst_x_mm": -45.1,
    "top strip, under the string": [
-    7.94953630375094e-10,
+    7.950214805827109e-10,
     64.3492279849943,
     14
    ],
@@ -1506,25 +2416,25 @@
    "at_x_mm": -44.0,
    "impulse_mNs": 1.44,
    "slot's rear end": [
-    1.6683416610227144e-11,
-    35.18427576299709,
+    2.3852478837579678e-11,
+    35.06820912381547,
     7
    ],
    "slot's front end": [
-    2.9395519778559903e-13,
+    2.941765854885355e-13,
     17.818072049832605,
     9
    ],
    "top strip, lower edge": [
-    1.8308779289615427e-13,
+    1.8307114734584793e-13,
     17.314518985352365,
     7
    ],
    "strip_worst_x_mm": -45.1,
    "top strip, under the string": [
-    7.363634214722547e-13,
+    7.387243893831257e-13,
     25.798170375981933,
-    9
+    10
    ],
    "strip_moves_mm": 0.059
   },
@@ -1533,25 +2443,25 @@
    "at_x_mm": -47.7,
    "impulse_mNs": 2.24,
    "slot's rear end": [
-    1.7826196470454116e-13,
-    13.003052145481982,
-    23
+    4.773720307364524e-13,
+    26.5,
+    1
    ],
    "slot's front end": [
-    1.0620816479617899e-14,
+    1.1137766452040398e-14,
     9.689776482506229,
     21
    ],
    "top strip, lower edge": [
-    5.354404773387979e-15,
-    8.841514081380735,
-    21
+    5.674063888105729e-15,
+    11.6,
+    10
    ],
    "strip_worst_x_mm": -14.4,
    "top strip, under the string": [
-    5.394067391082711e-15,
-    8.841514081380735,
-    21
+    1.1057693391559005e-14,
+    11.6,
+    10
    ],
    "strip_moves_mm": 0.049
   },
@@ -1560,25 +2470,25 @@
    "at_x_mm": -43.6,
    "impulse_mNs": 1.19,
    "slot's rear end": [
-    2.0494697872442894e-11,
-    33.44801410974872,
+    2.0094147772640783e-11,
+    33.36366977173506,
     9
    ],
    "slot's front end": [
-    3.4832131569873916e-13,
+    3.5074060524244396e-13,
     19.261592311999127,
     8
    ],
    "top strip, lower edge": [
-    2.49199159010754e-13,
+    2.4898821685202567e-13,
     18.088894013519656,
     5
    ],
    "strip_worst_x_mm": -49.5,
    "top strip, under the string": [
-    8.870298509698058e-13,
+    4.868346927002923e-13,
     25.193949147537538,
-    7
+    9
    ],
    "strip_moves_mm": 0.054
   },
@@ -1587,23 +2497,23 @@
    "at_x_mm": -40.8,
    "impulse_mNs": 3.35,
    "slot's rear end": [
-    6.709378963590908e-10,
-    58.18261373727446,
+    6.634907983776878e-10,
+    58.097840841764246,
     7
    ],
    "slot's front end": [
-    2.1702999414781013e-11,
+    2.1703457936121287e-11,
     34.937446652845985,
     6
    ],
    "top strip, lower edge": [
-    9.514352310861943e-12,
+    9.51923216171361e-12,
     30.74743959192671,
     10
    ],
    "strip_worst_x_mm": -14.4,
    "top strip, under the string": [
-    1.2310716078564825e-11,
+    1.2310717827246216e-11,
     37.49593026606155,
     10
    ],
@@ -1614,23 +2524,23 @@
    "at_x_mm": -42.9,
    "impulse_mNs": 7.84,
    "slot's rear end": [
-    2.1181119903947756e-08,
-    91.47663612841592,
+    2.106589586721243e-08,
+    91.39892613788827,
     9
    ],
    "slot's front end": [
-    7.724205065349175e-10,
+    7.724206593772241e-10,
     52.78400780169099,
     10
    ],
    "top strip, lower edge": [
-    4.047069539950803e-10,
+    4.047069493300719e-10,
     47.71510815230423,
     12
    ],
    "strip_worst_x_mm": -14.4,
    "top strip, under the string": [
-    4.1756834738835364e-10,
+    4.176029870988272e-10,
     47.71510815230423,
     12
    ],
@@ -1641,23 +2551,23 @@
    "at_x_mm": -35.7,
    "impulse_mNs": 3.7,
    "slot's rear end": [
-    1.2972249453539406e-08,
-    76.38923045424202,
-    8
-   ],
-   "slot's front end": [
-    2.482345058074953e-10,
-    53.426676911027926,
+    1.2745350376447139e-08,
+    76.10862073024823,
     9
    ],
+   "slot's front end": [
+    2.594095537352624e-10,
+    54.31173041874851,
+    7
+   ],
    "top strip, lower edge": [
-    1.6300099401941426e-10,
+    1.630055759292718e-10,
     44.75036260809563,
     7
    ],
    "strip_worst_x_mm": -14.4,
    "top strip, under the string": [
-    2.748296170773845e-10,
+    2.7483818062230386e-10,
     64.06092748332622,
     9
    ],
@@ -1668,23 +2578,23 @@
    "at_x_mm": -39.1,
    "impulse_mNs": 7.66,
    "slot's rear end": [
-    4.9837362137887244e-08,
-    87.45151405689997,
+    4.929568331855806e-08,
+    87.22678995821826,
     12
    ],
    "slot's front end": [
-    9.179965396159911e-10,
+    9.179932984494961e-10,
     53.886311202546274,
     11
    ],
    "top strip, lower edge": [
-    2.689061391055278e-10,
+    2.694948957019986e-10,
     50.997464908787755,
     7
    ],
    "strip_worst_x_mm": -45.1,
    "top strip, under the string": [
-    9.961712004990065e-10,
+    9.946436298861308e-10,
     72.57504375482111,
     7
    ],
@@ -1695,25 +2605,25 @@
    "at_x_mm": -71.0,
    "impulse_mNs": 2.76,
    "slot's rear end": [
-    8.975537449587951e-11,
-    35.33415796361723,
+    8.831834321596446e-11,
+    35.22989537771715,
     14
    ],
    "slot's front end": [
-    4.150234810818314e-12,
+    4.150814190321383e-12,
     25.484027490987117,
     8
    ],
    "top strip, lower edge": [
-    1.3587755465697715e-12,
+    1.3587401373292112e-12,
     22.574771540569564,
     12
    ],
    "strip_worst_x_mm": -71.4,
    "top strip, under the string": [
-    3.2106246967234538e-12,
+    3.003600406741371e-12,
     34.93243691547058,
-    15
+    14
    ],
    "strip_moves_mm": 0.075
   },
@@ -1722,25 +2632,25 @@
    "at_x_mm": -38.9,
    "impulse_mNs": 7.74,
    "slot's rear end": [
-    7.091427569001071e-09,
-    67.85495253840783,
+    6.966189928529031e-09,
+    67.60875714438075,
     18
    ],
    "slot's front end": [
-    1.1017232871942821e-10,
-    37.54864875005116,
-    18
+    1.1017223491143544e-10,
+    37.908245102959015,
+    17
    ],
    "top strip, lower edge": [
-    5.5305457481520455e-11,
+    5.778180312521533e-11,
     41.011397217359814,
     10
    ],
    "strip_worst_x_mm": -38.5,
    "top strip, under the string": [
-    1.7636712538946517e-10,
+    1.7636666902190236e-10,
     56.85877500123832,
-    14
+    15
    ],
    "strip_moves_mm": 0.14
   },
@@ -1749,23 +2659,23 @@
    "at_x_mm": -39.6,
    "impulse_mNs": 3.77,
    "slot's rear end": [
-    1.2180685652623706e-09,
-    59.943453418654656,
+    1.2688387680668874e-09,
+    59.8833611691994,
     10
    ],
    "slot's front end": [
-    4.554522621395696e-11,
+    4.554519006446293e-11,
     34.663872999216956,
     12
    ],
    "top strip, lower edge": [
-    2.4886146822017715e-11,
+    2.488612781698439e-11,
     31.365706648011795,
     13
    ],
    "strip_worst_x_mm": -14.4,
    "top strip, under the string": [
-    2.5167670424942085e-11,
+    2.5582171360586954e-11,
     31.365706648011795,
     15
    ],
@@ -1776,25 +2686,25 @@
    "at_x_mm": -27.2,
    "impulse_mNs": 4.78,
    "slot's rear end": [
-    1.617984026200257e-10,
-    35.788069447138525,
+    1.7284888055705693e-10,
+    35.78322097228644,
     18
    ],
    "slot's front end": [
-    1.0140260053978556e-11,
+    1.0140225293231843e-11,
     27.32902122971979,
     15
    ],
    "top strip, lower edge": [
-    5.3817698001555026e-12,
+    5.381747289583847e-12,
     24.79091433643301,
     19
    ],
    "strip_worst_x_mm": -14.4,
    "top strip, under the string": [
-    5.462873412275536e-12,
+    5.600761802264682e-12,
     24.79091433643301,
-    19
+    18
    ],
    "strip_moves_mm": 0.141
   }
