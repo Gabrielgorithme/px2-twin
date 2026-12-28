@@ -4,7 +4,7 @@
 Status: ready. Session 1 drew and saved everything; session 2 checked the saved parts from their STEP exports, without SolidWorks. No part has to change.
 - **Saved, 0 rebuild errors (session 1):** 17 handle parts, 4 new screw files, `A. Handles`, `PX2`. The files on disk still have the change log's hashes.
 - **Fold, 47 positions, the saved halves:** clean, no overlap over 0.07 mm3.
-- **Stop edge, 120 N across the grip at the toe, one half taking all of it, 25 000 cycles:** peak 146 then 177 MPa with elements of 0.20 and 0.10 mm: it still climbs, so it is not settled, but u is 0.52 of fatigue 338. From 0.3 mm away it is settled: 133 and 134 MPa. No shape change needed. @200@
+- **Stop edge, 120 N across the grip at the toe, one half taking all of it, 25 000 cycles:** peak 146, 177, 195 MPa with elements of 0.20, 0.10, 0.05 mm. It still climbs, by less each time; carried on at that pace it ends near 220 MPa, u 0.65 of fatigue 338 (extrapolated by hand). Read at the finest mesh: u 0.58. Under 0.85, so no shape change. Left half on the first mesh: 144. @200@
 - **Knock, handle down, saved halves:** halves 310, key 324, hook 295 MPa, u 0.67 / 0.70 / 0.64 of yield, within 4 % of the plan's.
 - **Handle down:** each half stands 0.019 to 0.025 mm inside the bow body at the stop. In metal that is the handle standing 0.05 deg farther out, 0.12 mm at the toe; the key goes about 0.08 mm deeper, out of its 1 mm of reserve.
 - **Folded:** the bow piece and the short link are meant to touch, that is the fold's stop. The CAD shows the short link's flat to size; a note in the part says to leave 0.2 on it, and it is filed at assembly.
@@ -14,7 +14,7 @@ Status: ready. Session 1 drew and saved everything; session 2 checked the saved 
 ## Numbers
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
-| Stop edge R0.5, right half, 120 N, elements 0.20 / 0.10 mm | 146 / 177 MPa peak; 133 / 134 beyond 0.3 mm | 338 fatigue | 0.43 / 0.52; 0.40 | simulated, peak not converged | `saved_fe.json` |
+| Stop edge R0.5, right half, 120 N, elements 0.20 / 0.10 / 0.05 mm | 146 / 177 / 195 MPa peak; 133 / 134 / 140 beyond 0.3 mm | 338 fatigue | 0.43 / 0.52 / 0.58; 0.41 | simulated, peak not converged: last step 10 % | `saved_fe.json` |
 | Same, left half, elements 0.18 mm | 144 MPa peak; 115 beyond 0.3 mm | 338 | 0.43; 0.34 | simulated, one density | same |
 @R3@
 | Knock 400 N at the toe (assumed), down: halves / key / hook | 310 / 324 / 295 MPa | 460 yield | 0.67 / 0.70 / 0.64 | simulated, one density here; the plan's two meshes of the same case agree within 3 % | same, `tongue_down` |
@@ -42,7 +42,7 @@ Status: ready. Session 1 drew and saved everything; session 2 checked the saved 
 **Sharp corners `flat_mill_check` flags** (`sharp.json`, 13 parts, not the side woods): none asks for a new cutter. One needs a chisel: the upright corner of the front spring's room in the middle wood.
 
 ## Decisions
-- 12-28 Decided: stop edge stays R0.5; alternatives R1.0, the pad set back 1 mm; why: 120 N gives u 0.52 at the finest mesh, and R1.0 did not settle either.
+- 12-28 Decided: stop edge stays R0.5; alternatives R1.0, the pad set back 1 mm; why: 120 N gives u 0.58 at the finest mesh and about 0.65 carried on, and R1.0 did not settle either.
 - 12-28 Decided: the folded lock and the folded arm are not solved again on the saved halves; why: the plan has them at u 0.45 and 0.39, the slots and pin holes are drawn within 0.06 mm of it, and HANDLE-MILL-PLAN asked for them only if the lock area came out different.
 - 12-28 Decided: M2.5x4 with M2.5x3 on top in the long links, not x5; holes opened to 3.0 and 3.6 beyond 10.5.
 - 12-28 Decided: M6x20 for the bow piece (M6x16 before); from his kits, no exact 12.9 offer found.
@@ -54,7 +54,7 @@ Status: ready. Session 1 drew and saved everything; session 2 checked the saved 
 ## Fable review
 Fable 5.2, read only, 3 min, before the last solves were in.
 1. Left half not solved at 120 N: since solved, in the table.
-2. The peak does not converge, so u 0.52 is a floor: right; a third mesh was added, see the Result.
+2. The peak does not converge, so u 0.52 is a floor: right. A third mesh gives 0.58, the climb slows from 31 to 18 MPa, and it heads for about 0.65.
 3. Body's middle not covered: its 588 mm3 are explained above.
 4. The short link's 0.2 is a note, not metal in the CAD: right, wording corrected; no CAD change, the flat is fitted by hand either way.
 5. The stop seats on a line, not flat: added above.
