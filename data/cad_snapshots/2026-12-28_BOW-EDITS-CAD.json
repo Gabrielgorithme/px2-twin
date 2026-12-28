@@ -81,11 +81,11 @@
   },
   "Components/TriggerLeft.SLDPRT": {
    "before": "52e9b21ac8b9cb4e3c3df464ee8185508cd287288529506fa6ce618c3334fa15",
-   "after": "ce718d1eb937316cb41b05a2ae317bbc9662a1a12628074e378d3a3e164950ba"
+   "after": "828851de47e2c3203898b6a10ab56d7dd1a8319e33b55cbd70325677030b509f"
   },
   "Components/TriggerRight.SLDPRT": {
    "before": "17f8b55432c734e1d8dce96ba42e7dc9397b2bdc86441d68d99181d2bc65628a",
-   "after": "286e3127458f9f2216e656b9e6066db4eaa2c38e25e9dc43466553d21486b0c9"
+   "after": "1e04bb6fc1afb79a5eec391e2b1199f79dcaac237eebefb32f90d99bfe2fe16a"
   },
   "Fasteners/3mm/3x33 Dowel.SLDPRT": {
    "before": "dcf5f3ebbd30a404b8e4368a66c8dabf183ae844a2906523388df65e10361ca5",
@@ -900,6 +900,10 @@
    "Tip_Y@Sketch1": [
     null,
     45.547853
+   ],
+   "BackArc_X@Sketch1": [
+    null,
+    25.341547
    ]
   },
   "Components/TriggerRight.SLDPRT": {

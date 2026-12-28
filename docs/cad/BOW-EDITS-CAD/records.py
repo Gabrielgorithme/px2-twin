@@ -12,7 +12,7 @@ diff, new, gone = changed(O)
 assert len(diff) == 23 and len(new) == 2 and len(gone) == 6, (len(diff), new, gone)
 A = O / "_archive/BOW-EDITS-CAD_2026-12-28"
 runs = [json.loads(ln) for ln in (W / "real.jsonl").open(encoding="utf-8")]
-assert len(runs) == 12 and not any("FAILED" in r for r in runs)
+assert len(runs) == 13 and not any("FAILED" in r for r in runs)
 dims, vol = {}, {}
 for r in runs:
     for f, c in r["changes"].items():
@@ -33,8 +33,6 @@ rec = dict(task="BOW-EDITS-CAD", date="2026-12-28", label="simulated (read from 
                     clash_mm3_changed_old_new={c: low(c) for c in px}, new_clashes=[k for c in px for k in px[c]["clash_mm3"] if k not in was[c]["clash_mm3"]],
                     note="A. Slider-1 in Load is SolidWorks' 'needs a rebuild' mark (a warning, code 1); A. Slider itself has no error; gone in Preload after one rebuild"),
            lever=dict(full_swing="docs/cad/BOW-EDITS-CAD/swing.json", stop_bolt_under_hub_mm=sw["cover_new"], magnets_folded_gap_mm=sw["magnets_new"]["gap_z_mm"]))
-for n in rec["moved_to_archive"]:
-    pass
 (R / "data/cad_snapshots/2026-12-28_BOW-EDITS-CAD.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 c = R / "data/cad_snapshots/classification.json"
 s = c.read_bytes().decode("utf-8")

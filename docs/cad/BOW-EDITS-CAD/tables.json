@@ -458,10 +458,10 @@
   "s": 22
  },
  "Components/TriggerLeft.SLDPRT": {
-  "quality": "**TriggerLeft: editable NO, agent standard NO.** 2 of 2 sketches not editable\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch1 | yes | 59 | 79 | 46 | 5 | 15 | 71 | no | no |\n| Sketch5 | yes | 5 | 9 | 5 | 0 | 0 | 8 | no | no |\n\n0 features, None sketched ones under 0.5 mm3 (None = not measured); 88 sketch dimensions.",
+  "quality": "**TriggerLeft: editable NO, agent standard NO.** 2 of 2 sketches not editable\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch1 | yes | 59 | 80 | 46 | 5 | 16 | 71 | no | no |\n| Sketch5 | yes | 5 | 9 | 5 | 0 | 0 | 8 | no | no |\n\n0 features, None sketched ones under 0.5 mm3 (None = not measured); 89 sketch dimensions.",
   "patch": "**TriggerLeft: 11 features, 1 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|\n| Block recess | 21.49 | Boss-Extrude1 | Sketch1 | its sketch repeats 7 of its 11 segments from this feature's sketch | look |",
   "edit": {
-   "ok": false,
+   "ok": true,
    "errors_before": [],
    "volume_mm3": 3346.922,
    "rows": [
@@ -470,105 +470,47 @@
      "old": 2.0,
      "new": 1.9,
      "unit": "mm",
-     "volume_change_mm3": -3346.92,
-     "box_change_mm": [],
-     "shape_moved": true,
-     "errors": [
-      {
-       "fonction": "Boss-Extrude1",
-       "code": 72,
-       "nom": "swFeatureErrorSketchContainsSelfIntersectingContour",
-       "avertissement": false
-      },
-      {
-       "fonction": "Chamfer1",
-       "code": 1,
-       "nom": "swFeatureErrorUnknown",
-       "avertissement": false
-      },
-      {
-       "fonction": "Sketch5",
-       "code": 51,
-       "nom": "swSketchErrorExtRefFail",
-       "avertissement": true
-      },
-      {
-       "fonction": "Tap Drill for M3 Tap1",
-       "code": 1,
-       "nom": "swFeatureErrorUnknown",
-       "avertissement": false
-      },
-      {
-       "fonction": "Sketch9",
-       "code": 1,
-       "nom": "swFeatureErrorUnknown",
-       "avertissement": true
-      },
-      {
-       "fonction": "Block recess",
-       "code": 1,
-       "nom": "swFeatureErrorUnknown",
-       "avertissement": false
-      },
-      {
-       "fonction": "Dowel hole",
-       "code": 1,
-       "nom": "swFeatureErrorUnknown",
-       "avertissement": false
-      },
-      {
-       "fonction": "Cut-Extrude5",
-       "code": 1,
-       "nom": "swFeatureErrorUnknown",
-       "avertissement": false
-      },
-      {
-       "fonction": "Fillet7",
-       "code": 1,
-       "nom": "swFeatureErrorUnknown",
-       "avertissement": false
-      },
-      {
-       "fonction": "Chamfer4",
-       "code": 1,
-       "nom": "swFeatureErrorUnknown",
-       "avertissement": false
-      },
-      {
-       "fonction": "VarFillet1",
-       "code": 1,
-       "nom": "swFeatureErrorUnknown",
-       "avertissement": false
-      },
-      {
-       "fonction": "ChannelSketch",
-       "code": 1,
-       "nom": "swFeatureErrorUnknown",
-       "avertissement": true
-      },
-      {
-       "fonction": "Spring channel",
-       "code": 1,
-       "nom": "swFeatureErrorUnknown",
-       "avertissement": false
-      },
-      {
-       "fonction": "Safety keyhole",
-       "code": 1,
-       "nom": "swFeatureErrorUnknown",
-       "avertissement": false
-      }
+     "volume_change_mm3": -2.4,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.023,
+      0.0
      ],
+     "shape_moved": true,
+     "errors": [],
      "not_defined": [],
      "came_back": true,
-     "ok": false
+     "ok": true
+    },
+    {
+     "dimension": "Tip_X@Sketch1",
+     "old": 0.35,
+     "new": 0.45,
+     "unit": "mm",
+     "volume_change_mm3": -2.66,
+     "box_change_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.072,
+      0.0
+     ],
+     "shape_moved": true,
+     "errors": [],
+     "not_defined": [],
+     "came_back": true,
+     "ok": true
     },
     {
      "dimension": "LowerScrew_dX@Sketch5",
      "old": 0.8,
      "new": 0.9,
      "unit": "mm",
-     "volume_change_mm3": -0.0,
+     "volume_change_mm3": 0.0,
      "box_change_mm": [
       0.0,
       0.0,
