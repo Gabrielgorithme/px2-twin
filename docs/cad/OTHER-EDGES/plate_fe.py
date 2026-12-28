@@ -14,6 +14,7 @@ sys.path[:0] = [str(REPO), str(HERE)]
 _s = importlib.util.spec_from_file_location("prc", REPO / "docs/cad/PLATE-ROUNDS-CAD/recess_fe.py")
 Q = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(Q)
+import build  # noqa: E402
 import edges as E  # noqa: E402
 from tools import fe  # noqa: E402
 
@@ -28,10 +29,6 @@ def soft_step(side):
     if out.exists():
         return out
     IN.mkdir(parents=True, exist_ok=True)
-    if side == "L":
-        cc, t1, t2 = E.chin(E.outline("PlateSliderV3", 1.0), 5.0)[1:]
-        X = E.corner(E.CHIN[0], E.CHIN[1] - E.CHIN[0], E.CHIN[3], E.CHIN[2] - E.CHIN[3])
-        a, c, b, x = E.frames_of()[0](np.array([t1, cc, t2, X]))
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
     o = gmsh.model.occ
@@ -41,9 +38,7 @@ def soft_step(side):
     else:
         o.synchronize()
         old = o.getMass(*V[0])
-        p = [o.addPoint(q[0], 7.5, q[1]) for q in (a, c, b, x)]
-        f = o.addPlaneSurface([o.addCurveLoop([o.addCircleArc(p[0], p[1], p[2]), o.addLine(p[2], p[3]), o.addLine(p[3], p[0])])])
-        V, _ = o.cut(V, [d for d in o.extrude([(2, f)], 0, 3, 0) if d[0] == 3])
+        V, _ = o.cut(V, build.chin_tool(E.frames_of()[0](E.CHIN), build.CHIN_R, 7.5, 3, axis=1)[0])
         print("left plate", round(old, 2), "->", round(o.getMass(*V[0]), 2))
     o.synchronize()
     assert len(gmsh.model.getEntities(3)) == 1

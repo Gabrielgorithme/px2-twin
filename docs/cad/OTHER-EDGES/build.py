@@ -79,21 +79,43 @@ def circle(face_bb):
     raise RuntimeError(face_bb)
 
 
+def chin_tool(near, r, z0, dz, axis=2):
+    """What comes off the plate's front corner. near: E.CHIN laid on this plate, good to 0.05; the four corners are read from its own vertices, so
+    the cut leaves no hair along the two edges. axis 2: outline in x, y (part frames); axis 1: in x, z (frame B)."""
+    ij = [0, 1] if axis == 2 else [0, 2]
+    V = np.array([gmsh.model.getValue(0, t, []) for _, t in gmsh.model.getEntities(0)])[:, ij]
+    a, b, c, d = (V[np.linalg.norm(V - q, axis=1).argmin()] for q in near)
+    assert max(np.linalg.norm(x - q) for x, q in zip((a, b, c, d), near)) < 0.05
+    u, w = (b - a) / np.linalg.norm(b - a), (c - d) / np.linalg.norm(c - d)
+    X = E.corner(a, u, d, w)
+    half = math.acos(np.clip(-u @ -w, -1, 1)) / 2
+    t = r / math.tan(half)
+    m = -(u + w) / np.linalg.norm(u + w)
+    cc, t1, t2 = X + m * r / math.sin(half), X - u * t, X - w * t
+    n1, n2 = (t1 - cc) / r, (t2 - cc) / r                                 # out of the plate
+    loop = [t1, cc, t2, t2 + n2, X - 4 * m, t1 + n1]
+    p = [o.addPoint(q[0], q[1], z0) if axis == 2 else o.addPoint(q[0], z0, q[1]) for q in loop]
+    f = o.addPlaneSurface([o.addCurveLoop([o.addCircleArc(p[0], p[1], p[2])] + [o.addLine(p[i], p[(i + 1) % 6]) for i in (2, 3, 4, 5)])])
+    return [x for x in o.extrude([(2, f)], *((0, 0, dz) if axis == 2 else (0, dz, 0))) if x[0] == 3], cc, t1, t2
+
+
+def chin_on_right():
+    """E.CHIN on the right plate's part frame, through frame B"""
+    B = E.frames_of()[0](E.CHIN)
+    return ((np.c_[B[:, 0], np.zeros(4), B[:, 1]] - T_PB) @ R_PB.T)[:, :2]
+
+
 def plates():
     out = {}
-    cc, t1, t2 = E.chin(E.outline("PlateSliderV3", 1.0), CHIN_R)[1:]
-    X = E.corner(E.CHIN[0], E.CHIN[1] - E.CHIN[0], E.CHIN[3], E.CHIN[2] - E.CHIN[3])
-    v, old = start("PlateSliderV3")
-    v, _ = o.cut(v, prism([tuple(t1), ("arc", tuple(cc)), tuple(t2), tuple(X)], -1, 9))
-    info = dict(chin_R=CHIN_R, centre=cc.round(4).tolist(), tangent_points=[t1.round(4).tolist(), t2.round(4).tolist()])
-    out["PlateSliderV3"] = end("PlateSliderV3", v, old, info)
-    B = E.frames_of()[0](np.array([t1, cc, t2, X]))                       # same place on the right plate, through frame B
-    M = (np.c_[B[:, 0], np.zeros(4), B[:, 1]] - T_PB) @ R_PB.T
-    v, old = start("PlateSliderV3_M")
-    z = gmsh.model.getBoundingBox(*v[0])[2::3]
-    a, c, b, x = (tuple(q[:2]) for q in M)
-    v, _ = o.cut(v, prism([a, ("arc", c), b, x], z[0] - 1, z[1] - z[0] + 2))
-    out["PlateSliderV3_M"] = end("PlateSliderV3_M", v, old, dict(chin_R=CHIN_R, centre=np.round(c, 4).tolist(), tangent_points=[np.round(a, 4).tolist(), np.round(b, 4).tolist()]))
+    for part, near in (("PlateSliderV3", E.CHIN), ("PlateSliderV3_M", chin_on_right())):
+        v, old = start(part)
+        n0 = len(gmsh.model.getEntities(2))
+        z = gmsh.model.getBoundingBox(*v[0])[2::3]
+        tool, cc, t1, t2 = chin_tool(near, CHIN_R, z[0] - 1, z[1] - z[0] + 2)
+        v, _ = o.cut(v, tool)
+        o.synchronize()
+        assert len(gmsh.model.getEntities(2)) == n0, "the short flat becomes the arc: same number of faces"
+        out[part] = end(part, v, old, dict(chin_R=CHIN_R, centre=cc.round(4).tolist(), tangent_points=[t1.round(4).tolist(), t2.round(4).tolist()]))
     return out
 
 
