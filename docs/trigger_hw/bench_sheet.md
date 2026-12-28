@@ -221,12 +221,14 @@ from above the bow, from the stowed lever and from the cams. If it happens, repl
 simulation:** where they fly is not known, so eye protection at every shot. [DRYFIRE-HITS]
 
 1. **Cams: dot up on both sides, string level with the nut's groove.** A cam put on the other side turned over fits perfectly, but the string then runs about 4 mm too low. No dot in sight = wrong side.
-2. **Axle caps: M3 x 8 countersunk only, grade 12.9, eight of them.**
-   - An M3 x 10 bottoms in its 4 mm deep hole: it feels tight and the cap is loose. An M3 x 6 holds on 0.9 mm of thread. The M3 x 8 has 2.9 mm. Tap the holes to the bottom, at least 3.2 mm of full thread.
-   - Cap face to face on the clamp, no gap. Thread clean and dry, one drop of blue threadlocker, **1.2 N·m** (about 2.4 kg at the end of a 50 mm key), each pair in turn, twice. Paint a line across head and cap.
+2. **Axle caps, eight screws: M4 x 10 socket head, grade 12.9, 2.8 N·m** (about 5.7 kg at the end of a 50 mm key). *New caps, 6.5 thick; waiting for Gabriel's yes.*
+   - Tap the clamp's holes (4.0 deep) to the bottom with a bottoming tap ground flat at its end. **Test without the cap: the screw must turn in 3.6 mm by hand** (6.4 left standing). It stops earlier: shorten its tip
+     by what is missing, but keep 3.1 mm of thread. A screw that bottoms feels tight and leaves the cap loose; an M4 x 12 always does, an M4 x 8 holds on 1.5 mm.
+   - Cap face to face on the clamp, no gap. Thread clean and dry, one drop of blue threadlocker, the two screws in turn, twice. Paint a line across head and cap.
    - **Look at the eight paint lines after the first 10 shots, then at every session.** Lines straight: don't touch them, turning the screw again breaks the threadlocker. A line moved or a gap at the cap: bow at rest, limbs strapped,
      clean, new drop, tighten again.
-   - After a dry fire: eight new screws, and look for a gap at each cap and a mark on its hole.
+   - After a dry fire: eight new screws, and look for a gap at each cap.
+   - *Old caps with M3 x 8 countersunk:* 12.9 only, 1.2 N·m. They are fine for shooting but **bend in a dry fire** and have only 2 mm of thread; an M3 x 10 bottoms, an M3 x 6 holds on nothing.
 3. **Limb cushions: no screw.** Pull the printed stud through the holder's hole from the inside until its head snaps out. If you still have a cushion with a hole: M3 x 8 only, an M3 x 10 presses its steel tip into the limb.
 4. **Rear limb holder: M4 x 8 only.** The rear screw's hole is blind, 8.5 deep: an M4 x 12 reaches exactly its floor (3.5 mm of holder under the head), so it can feel tight with the holder loose. Check that no paper goes under the holder.
 5. **Cable knob: foot (the smaller disc) down in its pocket, lip up, the same size on both sides.** Upside down it stands 1 mm out of its pocket and still tightens. Measure the lip with calipers before fitting: Ø18.0 is the smallest

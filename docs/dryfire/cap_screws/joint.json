@@ -1,0 +1,1385 @@
+{
+ "c22:0.1:2225:4750:h2.3": {
+  "key": "CS_dc4f7dad7710d4fb",
+  "label": "simulated",
+  "nodes": 24472,
+  "mesh_factor": 2.3,
+  "friction": 0.1,
+  "preload_asked_N": 2225.0,
+  "axle_N": 4750.0,
+  "clamp": "today",
+  "shape": {
+   "rs": 1.25,
+   "rh": 2.75,
+   "rim": 0.4,
+   "k": 1.65,
+   "rn": 1.5,
+   "seat": 0.6,
+   "L": 8.0,
+   "dz": 0.0,
+   "cone": true,
+   "hole": 1.55,
+   "x": 6.507,
+   "plain": true
+  },
+  "tightened": {
+   "inner": {
+    "y": -10.24,
+    "pull_N": 2259,
+    "side_N": 5,
+    "bend_Nmm": 32,
+    "pull_MPa": 449,
+    "bend_MPa": 20,
+    "vm_pull_MPa": 472,
+    "vm_MPa": 491,
+    "cover": 0.92,
+    "u": {
+     "10.9": 0.52,
+     "12.9": 0.45
+    }
+   },
+   "outer": {
+    "y": -10.24,
+    "pull_N": 2225,
+    "side_N": 3,
+    "bend_Nmm": 25,
+    "pull_MPa": 442,
+    "bend_MPa": 16,
+    "vm_pull_MPa": 465,
+    "vm_MPa": 480,
+    "cover": 0.91,
+    "u": {
+     "10.9": 0.51,
+     "12.9": 0.44
+    }
+   },
+   "cap_peak": {
+    "vm_MPa": 243,
+    "at": [
+     18.0,
+     -11.3,
+     -12.7
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 447,
+    "at": [
+     4.4,
+     -7.2,
+     -12.1
+    ]
+   },
+   "cap_slides_um": [
+    -0.0,
+    -0.0
+   ],
+   "cap_leans_mrad": [
+    0.0,
+    0.0
+   ],
+   "contact_N": {
+    "axle on clamp": [
+     97,
+     128,
+     0
+    ],
+    "axle on cap": [
+     -50,
+     -74,
+     1
+    ],
+    "cap face": [
+     46,
+     -4304,
+     8
+    ],
+    "inner head": [
+     -3,
+     -2199,
+     4
+    ],
+    "outer head": [
+     0,
+     -2179,
+     5
+    ]
+   }
+  },
+  "load": {
+   "inner": {
+    "y": -7.96,
+    "pull_N": 3431,
+    "side_N": 192,
+    "bend_Nmm": 903,
+    "pull_MPa": 682,
+    "bend_MPa": 567,
+    "vm_pull_MPa": 713,
+    "vm_MPa": 1267,
+    "cover": 0.91,
+    "u": {
+     "10.9": 1.35,
+     "12.9": 1.15
+    }
+   },
+   "outer": {
+    "y": -10.24,
+    "pull_N": 3211,
+    "side_N": 179,
+    "bend_Nmm": 547,
+    "pull_MPa": 638,
+    "bend_MPa": 344,
+    "vm_pull_MPa": 670,
+    "vm_MPa": 1003,
+    "cover": 0.91,
+    "u": {
+     "10.9": 1.07,
+     "12.9": 0.91
+    }
+   },
+   "cap_peak": {
+    "vm_MPa": 1350,
+    "at": [
+     7.7,
+     -9.7,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 2133,
+    "at": [
+     17.9,
+     -7.5,
+     -17.0
+    ]
+   },
+   "cap_slides_um": [
+    -11.9,
+    -10.8
+   ],
+   "cap_leans_mrad": [
+    4.21,
+    0.35
+   ],
+   "contact_N": {
+    "axle on clamp": [
+     2075,
+     4555,
+     629
+    ],
+    "axle on cap": [
+     -532,
+     -2745,
+     22
+    ],
+    "cap face": [
+     258,
+     -3870,
+     -45
+    ],
+    "inner head": [
+     -187,
+     -3486,
+     137
+    ],
+    "outer head": [
+     -86,
+     -3131,
+     -161
+    ]
+   }
+  }
+ },
+ "today:0.1:2225:4750:h2.3": {
+  "key": "CS_610cca0e9ed672ee",
+  "label": "simulated",
+  "nodes": 24462,
+  "mesh_factor": 2.3,
+  "friction": 0.1,
+  "preload_asked_N": 2225.0,
+  "axle_N": 4750.0,
+  "clamp": "today",
+  "shape": {
+   "rs": 1.25,
+   "rh": 2.75,
+   "rim": 0.4,
+   "k": 1.65,
+   "rn": 1.5,
+   "seat": 0.05,
+   "L": 8.0,
+   "dz": 0.0,
+   "cone": true,
+   "hole": 1.55,
+   "x": 6.507,
+   "plain": false
+  },
+  "tightened": {
+   "inner": {
+    "y": -10.68,
+    "pull_N": 2164,
+    "side_N": 7,
+    "bend_Nmm": 25,
+    "pull_MPa": 430,
+    "bend_MPa": 16,
+    "vm_pull_MPa": 454,
+    "vm_MPa": 469,
+    "cover": 0.93,
+    "u": {
+     "10.9": 0.5,
+     "12.9": 0.43
+    }
+   },
+   "outer": {
+    "y": -10.68,
+    "pull_N": 2165,
+    "side_N": 5,
+    "bend_Nmm": 22,
+    "pull_MPa": 431,
+    "bend_MPa": 14,
+    "vm_pull_MPa": 454,
+    "vm_MPa": 467,
+    "cover": 0.93,
+    "u": {
+     "10.9": 0.5,
+     "12.9": 0.42
+    }
+   },
+   "cap_peak": {
+    "vm_MPa": 240,
+    "at": [
+     2.5,
+     -11.8,
+     -11.8
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 435,
+    "at": [
+     4.4,
+     -7.2,
+     -12.1
+    ]
+   },
+   "cap_slides_um": [
+    -0.1,
+    -0.1
+   ],
+   "cap_leans_mrad": [
+    -0.0,
+    0.0
+   ],
+   "contact_N": {
+    "axle on clamp": [
+     97,
+     128,
+     0
+    ],
+    "axle on cap": [
+     -50,
+     -75,
+     1
+    ],
+    "cap face": [
+     50,
+     -4183,
+     12
+    ],
+    "inner head": [
+     -2,
+     -2134,
+     7
+    ],
+    "outer head": [
+     1,
+     -2124,
+     6
+    ]
+   }
+  },
+  "load": {
+   "inner": {
+    "y": -8.07,
+    "pull_N": 3380,
+    "side_N": 202,
+    "bend_Nmm": 900,
+    "pull_MPa": 672,
+    "bend_MPa": 566,
+    "vm_pull_MPa": 705,
+    "vm_MPa": 1256,
+    "cover": 0.91,
+    "u": {
+     "10.9": 1.34,
+     "12.9": 1.14
+    }
+   },
+   "outer": {
+    "y": -10.68,
+    "pull_N": 3130,
+    "side_N": 186,
+    "bend_Nmm": 522,
+    "pull_MPa": 622,
+    "bend_MPa": 328,
+    "vm_pull_MPa": 655,
+    "vm_MPa": 973,
+    "cover": 0.93,
+    "u": {
+     "10.9": 1.04,
+     "12.9": 0.88
+    }
+   },
+   "cap_peak": {
+    "vm_MPa": 1299,
+    "at": [
+     8.7,
+     -10.5,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 2586,
+    "at": [
+     17.9,
+     -7.5,
+     -17.0
+    ]
+   },
+   "cap_slides_um": [
+    -13.9,
+    -12.6
+   ],
+   "cap_leans_mrad": [
+    4.32,
+    0.39
+   ],
+   "contact_N": {
+    "axle on clamp": [
+     2017,
+     4541,
+     644
+    ],
+    "axle on cap": [
+     -473,
+     -2732,
+     27
+    ],
+    "cap face": [
+     220,
+     -3741,
+     -37
+    ],
+    "inner head": [
+     -181,
+     -3416,
+     142
+    ],
+    "outer head": [
+     -72,
+     -3059,
+     -153
+    ]
+   }
+  }
+ },
+ "m4:0.1:4667:4750:h2.3": {
+  "key": "CS_c5b1b9f9d94f267b",
+  "label": "simulated",
+  "nodes": 26971,
+  "mesh_factor": 2.3,
+  "friction": 0.1,
+  "preload_asked_N": 4667.0,
+  "axle_N": 4750.0,
+  "clamp": "today",
+  "shape": {
+   "rs": 1.65,
+   "rh": 3.5,
+   "rim": 0.4,
+   "k": 4.0,
+   "rn": 2.0,
+   "seat": -4.0,
+   "L": 14.0,
+   "dz": 0.0,
+   "cone": false,
+   "hole": 2.15,
+   "x": 6.507,
+   "plain": false,
+   "thick": 6.5
+  },
+  "tightened": {
+   "inner": {
+    "y": -12.44,
+    "pull_N": 5209,
+    "side_N": 12,
+    "bend_Nmm": 65,
+    "pull_MPa": 593,
+    "bend_MPa": 18,
+    "vm_pull_MPa": 619,
+    "vm_MPa": 636,
+    "cover": 0.94,
+    "u": {
+     "10.9": 0.68,
+     "12.9": 0.58
+    }
+   },
+   "outer": {
+    "y": -8.51,
+    "pull_N": 5183,
+    "side_N": 13,
+    "bend_Nmm": 43,
+    "pull_MPa": 590,
+    "bend_MPa": 12,
+    "vm_pull_MPa": 616,
+    "vm_MPa": 628,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.67,
+     "12.9": 0.57
+    }
+   },
+   "cap_peak": {
+    "vm_MPa": 271,
+    "at": [
+     18.7,
+     -7.5,
+     -13.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 589,
+    "at": [
+     15.5,
+     -7.2,
+     -11.7
+    ]
+   },
+   "cap_slides_um": [
+    -0.0,
+    -0.1
+   ],
+   "cap_leans_mrad": [
+    -0.01,
+    0.0
+   ],
+   "contact_N": {
+    "axle on clamp": [
+     98,
+     134,
+     -1
+    ],
+    "axle on cap": [
+     -51,
+     -80,
+     1
+    ],
+    "cap face": [
+     52,
+     -10180,
+     -13
+    ],
+    "inner head": [
+     6,
+     -5152,
+     -3
+    ],
+    "outer head": [
+     -5,
+     -5108,
+     -9
+    ]
+   }
+  },
+  "load": {
+   "inner": {
+    "y": -8.51,
+    "pull_N": 5710,
+    "side_N": 144,
+    "bend_Nmm": 725,
+    "pull_MPa": 650,
+    "bend_MPa": 198,
+    "vm_pull_MPa": 681,
+    "vm_MPa": 872,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.93,
+     "12.9": 0.79
+    }
+   },
+   "outer": {
+    "y": -12.44,
+    "pull_N": 5598,
+    "side_N": 85,
+    "bend_Nmm": 424,
+    "pull_MPa": 638,
+    "bend_MPa": 116,
+    "vm_pull_MPa": 666,
+    "vm_MPa": 777,
+    "cover": 0.94,
+    "u": {
+     "10.9": 0.83,
+     "12.9": 0.71
+    }
+   },
+   "cap_peak": {
+    "vm_MPa": 1333,
+    "at": [
+     8.7,
+     -10.5,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 1721,
+    "at": [
+     18.2,
+     -7.5,
+     -17.0
+    ]
+   },
+   "cap_slides_um": [
+    -5.3,
+    -5.8
+   ],
+   "cap_leans_mrad": [
+    0.85,
+    0.09
+   ],
+   "contact_N": {
+    "axle on clamp": [
+     2264,
+     4906,
+     693
+    ],
+    "axle on cap": [
+     -726,
+     -3092,
+     9
+    ],
+    "cap face": [
+     590,
+     -8087,
+     -51
+    ],
+    "inner head": [
+     -138,
+     -5638,
+     44
+    ],
+    "outer head": [
+     2,
+     -5540,
+     -86
+    ]
+   }
+  }
+ },
+ "m4:0.2:2573:4750:h2.3": {
+  "key": "CS_0be1d8e01766fa25",
+  "label": "simulated",
+  "nodes": 26944,
+  "mesh_factor": 2.3,
+  "friction": 0.2,
+  "preload_asked_N": 2573.0,
+  "axle_N": 4750.0,
+  "clamp": "today",
+  "shape": {
+   "rs": 1.65,
+   "rh": 3.5,
+   "rim": 0.4,
+   "k": 4.0,
+   "rn": 2.0,
+   "seat": -4.0,
+   "L": 14.0,
+   "dz": 0.0,
+   "cone": false,
+   "hole": 2.15,
+   "x": 6.507,
+   "plain": false,
+   "thick": 6.5
+  },
+  "tightened": {
+   "inner": {
+    "y": -12.44,
+    "pull_N": 2929,
+    "side_N": 5,
+    "bend_Nmm": 38,
+    "pull_MPa": 334,
+    "bend_MPa": 10,
+    "vm_pull_MPa": 370,
+    "vm_MPa": 379,
+    "cover": 0.94,
+    "u": {
+     "10.9": 0.4,
+     "12.9": 0.34
+    }
+   },
+   "outer": {
+    "y": -8.51,
+    "pull_N": 2916,
+    "side_N": 7,
+    "bend_Nmm": 25,
+    "pull_MPa": 332,
+    "bend_MPa": 7,
+    "vm_pull_MPa": 369,
+    "vm_MPa": 375,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.4,
+     "12.9": 0.34
+    }
+   },
+   "cap_peak": {
+    "vm_MPa": 177,
+    "at": [
+     8.7,
+     -10.5,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 332,
+    "at": [
+     15.5,
+     -7.2,
+     -11.7
+    ]
+   },
+   "cap_slides_um": [
+    -0.0,
+    -0.0
+   ],
+   "cap_leans_mrad": [
+    -0.0,
+    0.0
+   ],
+   "contact_N": {
+    "axle on clamp": [
+     98,
+     133,
+     -1
+    ],
+    "axle on cap": [
+     -51,
+     -80,
+     1
+    ],
+    "cap face": [
+     50,
+     -5690,
+     -6
+    ],
+    "inner head": [
+     2,
+     -2897,
+     -1
+    ],
+    "outer head": [
+     -4,
+     -2873,
+     -5
+    ]
+   }
+  },
+  "load": {
+   "inner": {
+    "y": -8.51,
+    "pull_N": 4029,
+    "side_N": 194,
+    "bend_Nmm": 1132,
+    "pull_MPa": 459,
+    "bend_MPa": 309,
+    "vm_pull_MPa": 499,
+    "vm_MPa": 792,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.84,
+     "12.9": 0.72
+    }
+   },
+   "outer": {
+    "y": -12.44,
+    "pull_N": 3788,
+    "side_N": 79,
+    "bend_Nmm": 634,
+    "pull_MPa": 431,
+    "bend_MPa": 173,
+    "vm_pull_MPa": 465,
+    "vm_MPa": 629,
+    "cover": 0.94,
+    "u": {
+     "10.9": 0.67,
+     "12.9": 0.57
+    }
+   },
+   "cap_peak": {
+    "vm_MPa": 1344,
+    "at": [
+     8.7,
+     -10.5,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 1811,
+    "at": [
+     18.2,
+     -7.5,
+     -17.0
+    ]
+   },
+   "cap_slides_um": [
+    -5.8,
+    -9.3
+   ],
+   "cap_leans_mrad": [
+    2.24,
+    0.2
+   ],
+   "contact_N": {
+    "axle on clamp": [
+     2207,
+     4848,
+     683
+    ],
+    "axle on cap": [
+     -671,
+     -3033,
+     10
+    ],
+    "cap face": [
+     501,
+     -4696,
+     -10
+    ],
+    "inner head": [
+     -178,
+     -3984,
+     79
+    ],
+    "outer head": [
+     9,
+     -3747,
+     -78
+    ]
+   }
+  }
+ },
+ "m4:0.1:4667:4750:h1.7": {
+  "key": "CS_4ddcf5599a5b2e25",
+  "label": "simulated",
+  "nodes": 45640,
+  "mesh_factor": 1.7,
+  "friction": 0.1,
+  "preload_asked_N": 4667.0,
+  "axle_N": 4750.0,
+  "clamp": "today",
+  "shape": {
+   "rs": 1.65,
+   "rh": 3.5,
+   "rim": 0.4,
+   "k": 4.0,
+   "rn": 2.0,
+   "seat": -4.0,
+   "L": 14.0,
+   "dz": 0.0,
+   "cone": false,
+   "hole": 2.15,
+   "x": 6.507,
+   "plain": false,
+   "thick": 6.5
+  },
+  "tightened": {
+   "inner": {
+    "y": -12.44,
+    "pull_N": 4591,
+    "side_N": 8,
+    "bend_Nmm": 47,
+    "pull_MPa": 523,
+    "bend_MPa": 13,
+    "vm_pull_MPa": 552,
+    "vm_MPa": 564,
+    "cover": 0.96,
+    "u": {
+     "10.9": 0.6,
+     "12.9": 0.51
+    }
+   },
+   "outer": {
+    "y": -12.44,
+    "pull_N": 4538,
+    "side_N": 12,
+    "bend_Nmm": 44,
+    "pull_MPa": 517,
+    "bend_MPa": 12,
+    "vm_pull_MPa": 546,
+    "vm_MPa": 558,
+    "cover": 0.97,
+    "u": {
+     "10.9": 0.59,
+     "12.9": 0.51
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 177,
+    "at": [
+     2.9,
+     -4.6,
+     -11.5
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 242,
+    "at": [
+     18.0,
+     -7.5,
+     -14.5
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 522,
+    "at": [
+     2.7,
+     -7.2,
+     -11.5
+    ]
+   },
+   "cap_slides_um": [
+    -0.0,
+    -0.1
+   ],
+   "cap_leans_mrad": [
+    -0.0,
+    0.0
+   ],
+   "contact_N": {
+    "axle on clamp": [
+     99,
+     131,
+     0
+    ],
+    "axle on cap": [
+     -51,
+     -77,
+     1
+    ],
+    "cap face": [
+     50,
+     -9096,
+     -13
+    ],
+    "inner head": [
+     3,
+     -4607,
+     -5
+    ],
+    "outer head": [
+     -5,
+     -4566,
+     -7
+    ]
+   }
+  },
+  "load": {
+   "inner": {
+    "y": -8.51,
+    "pull_N": 5104,
+    "side_N": 251,
+    "bend_Nmm": 897,
+    "pull_MPa": 581,
+    "bend_MPa": 244,
+    "vm_pull_MPa": 623,
+    "vm_MPa": 856,
+    "cover": 0.97,
+    "u": {
+     "10.9": 0.91,
+     "12.9": 0.78
+    }
+   },
+   "outer": {
+    "y": -12.44,
+    "pull_N": 4900,
+    "side_N": 127,
+    "bend_Nmm": 511,
+    "pull_MPa": 558,
+    "bend_MPa": 139,
+    "vm_pull_MPa": 593,
+    "vm_MPa": 725,
+    "cover": 0.97,
+    "u": {
+     "10.9": 0.77,
+     "12.9": 0.66
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 305,
+    "at": [
+     13.3,
+     -3.7,
+     -10.8
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 1403,
+    "at": [
+     7.9,
+     -9.9,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 2190,
+    "at": [
+     20.0,
+     -6.3,
+     -16.5
+    ]
+   },
+   "cap_slides_um": [
+    -12.4,
+    -3.6
+   ],
+   "cap_leans_mrad": [
+    0.84,
+    0.12
+   ],
+   "contact_N": {
+    "axle on clamp": [
+     2397,
+     4676,
+     458
+    ],
+    "axle on cap": [
+     -842,
+     -2877,
+     31
+    ],
+    "cap face": [
+     546,
+     -7165,
+     -30
+    ],
+    "inner head": [
+     -224,
+     -5110,
+     104
+    ],
+    "outer head": [
+     -72,
+     -4930,
+     -103
+    ]
+   }
+  }
+ },
+ "m4:0.1:4667:1815:h2.3": {
+  "key": "CS_3311aa6ffed096d8",
+  "label": "simulated",
+  "nodes": 26867,
+  "mesh_factor": 2.3,
+  "friction": 0.1,
+  "preload_asked_N": 4667.0,
+  "axle_N": 1815.0,
+  "clamp": "today",
+  "shape": {
+   "rs": 1.65,
+   "rh": 3.5,
+   "rim": 0.4,
+   "k": 4.0,
+   "rn": 2.0,
+   "seat": -4.0,
+   "L": 14.0,
+   "dz": 0.0,
+   "cone": false,
+   "hole": 2.15,
+   "x": 6.507,
+   "plain": false,
+   "thick": 6.5
+  },
+  "tightened": {
+   "inner": {
+    "y": -12.44,
+    "pull_N": 4679,
+    "side_N": 11,
+    "bend_Nmm": 48,
+    "pull_MPa": 533,
+    "bend_MPa": 13,
+    "vm_pull_MPa": 561,
+    "vm_MPa": 574,
+    "cover": 0.94,
+    "u": {
+     "10.9": 0.61,
+     "12.9": 0.52
+    }
+   },
+   "outer": {
+    "y": -8.51,
+    "pull_N": 4659,
+    "side_N": 11,
+    "bend_Nmm": 38,
+    "pull_MPa": 531,
+    "bend_MPa": 10,
+    "vm_pull_MPa": 559,
+    "vm_MPa": 569,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.61,
+     "12.9": 0.52
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 165,
+    "at": [
+     15.9,
+     -4.5,
+     -11.5
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 245,
+    "at": [
+     18.7,
+     -7.5,
+     -13.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 530,
+    "at": [
+     15.5,
+     -7.2,
+     -11.7
+    ]
+   },
+   "cap_slides_um": [
+    -0.0,
+    -0.0
+   ],
+   "cap_leans_mrad": [
+    -0.0,
+    -0.0
+   ],
+   "contact_N": {
+    "axle on clamp": [
+     41,
+     55,
+     0
+    ],
+    "axle on cap": [
+     -23,
+     -34,
+     0
+    ],
+    "cap face": [
+     24,
+     -9187,
+     -12
+    ],
+    "inner head": [
+     5,
+     -4630,
+     -4
+    ],
+    "outer head": [
+     -5,
+     -4591,
+     -8
+    ]
+   }
+  },
+  "load": {
+   "inner": {
+    "y": -8.51,
+    "pull_N": 4822,
+    "side_N": 58,
+    "bend_Nmm": 256,
+    "pull_MPa": 549,
+    "bend_MPa": 70,
+    "vm_pull_MPa": 580,
+    "vm_MPa": 646,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.69,
+     "12.9": 0.59
+    }
+   },
+   "outer": {
+    "y": -8.51,
+    "pull_N": 4784,
+    "side_N": 15,
+    "bend_Nmm": 106,
+    "pull_MPa": 545,
+    "bend_MPa": 29,
+    "vm_pull_MPa": 573,
+    "vm_MPa": 601,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.64,
+     "12.9": 0.55
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 217,
+    "at": [
+     15.9,
+     -4.5,
+     -11.5
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 708,
+    "at": [
+     7.7,
+     -9.7,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 740,
+    "at": [
+     18.2,
+     -7.5,
+     -17.0
+    ]
+   },
+   "cap_slides_um": [
+    -1.0,
+    -0.7
+   ],
+   "cap_leans_mrad": [
+    0.11,
+    0.02
+   ],
+   "contact_N": {
+    "axle on clamp": [
+     1072,
+     1793,
+     137
+    ],
+    "axle on cap": [
+     -477,
+     -1106,
+     5
+    ],
+    "cap face": [
+     429,
+     -8370,
+     6
+    ],
+    "inner head": [
+     -52,
+     -4759,
+     24
+    ],
+    "outer head": [
+     3,
+     -4716,
+     -14
+    ]
+   }
+  }
+ },
+ "m4:0.1:4667:4750:one:h2.3": {
+  "key": "CS_603fc1b1f69c2ccf",
+  "label": "simulated",
+  "nodes": 25098,
+  "mesh_factor": 2.3,
+  "friction": 0.1,
+  "preload_asked_N": 4667.0,
+  "axle_N": 4750.0,
+  "clamp": "one-piece",
+  "shape": {
+   "rs": 1.65,
+   "rh": 3.5,
+   "rim": 0.4,
+   "k": 4.0,
+   "rn": 2.0,
+   "seat": -4.0,
+   "L": 14.0,
+   "dz": 0.0,
+   "cone": false,
+   "hole": 2.15,
+   "x": 6.507,
+   "plain": false,
+   "thick": 6.5
+  },
+  "tightened": {
+   "inner": {
+    "y": -12.44,
+    "pull_N": 4680,
+    "side_N": 10,
+    "bend_Nmm": 53,
+    "pull_MPa": 533,
+    "bend_MPa": 15,
+    "vm_pull_MPa": 562,
+    "vm_MPa": 575,
+    "cover": 0.94,
+    "u": {
+     "10.9": 0.61,
+     "12.9": 0.52
+    }
+   },
+   "outer": {
+    "y": -8.51,
+    "pull_N": 4664,
+    "side_N": 13,
+    "bend_Nmm": 40,
+    "pull_MPa": 531,
+    "bend_MPa": 11,
+    "vm_pull_MPa": 560,
+    "vm_MPa": 570,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.61,
+     "12.9": 0.52
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 165,
+    "at": [
+     4.1,
+     -4.5,
+     -11.5
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 247,
+    "at": [
+     18.7,
+     -7.5,
+     -13.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 531,
+    "at": [
+     15.5,
+     -7.2,
+     -11.7
+    ]
+   },
+   "cap_slides_um": [
+    -0.0,
+    -0.0
+   ],
+   "cap_leans_mrad": [
+    -0.01,
+    -0.0
+   ],
+   "contact_N": {
+    "axle on clamp": [
+     100,
+     125,
+     0
+    ],
+    "axle on cap": [
+     -53,
+     -72,
+     1
+    ],
+    "cap face": [
+     50,
+     -9160,
+     -13
+    ],
+    "inner head": [
+     4,
+     -4635,
+     -4
+    ],
+    "outer head": [
+     -7,
+     -4596,
+     -8
+    ]
+   }
+  },
+  "load": {
+   "inner": {
+    "y": -8.51,
+    "pull_N": 5146,
+    "side_N": 193,
+    "bend_Nmm": 780,
+    "pull_MPa": 586,
+    "bend_MPa": 213,
+    "vm_pull_MPa": 624,
+    "vm_MPa": 827,
+    "cover": 0.95,
+    "u": {
+     "10.9": 0.88,
+     "12.9": 0.75
+    }
+   },
+   "outer": {
+    "y": -12.44,
+    "pull_N": 5017,
+    "side_N": 89,
+    "bend_Nmm": 418,
+    "pull_MPa": 571,
+    "bend_MPa": 114,
+    "vm_pull_MPa": 603,
+    "vm_MPa": 712,
+    "cover": 0.94,
+    "u": {
+     "10.9": 0.76,
+     "12.9": 0.65
+    }
+   },
+   "clamp_behind_screws": {
+    "vm_MPa": 289,
+    "at": [
+     17.6,
+     -2.4,
+     -9.6
+    ]
+   },
+   "cap_peak": {
+    "vm_MPa": 1261,
+    "at": [
+     7.7,
+     -9.7,
+     -17.0
+    ]
+   },
+   "clamp_peak": {
+    "vm_MPa": 1635,
+    "at": [
+     18.2,
+     -7.5,
+     -17.0
+    ]
+   },
+   "cap_slides_um": [
+    -8.3,
+    -4.0
+   ],
+   "cap_leans_mrad": [
+    0.75,
+    0.1
+   ],
+   "contact_N": {
+    "axle on clamp": [
+     2284,
+     4522,
+     754
+    ],
+    "axle on cap": [
+     -738,
+     -2715,
+     23
+    ],
+    "cap face": [
+     522,
+     -7328,
+     -42
+    ],
+    "inner head": [
+     -186,
+     -5073,
+     65
+    ],
+    "outer head": [
+     -30,
+     -4968,
+     -83
+    ]
+   }
+  }
+ }
+}
