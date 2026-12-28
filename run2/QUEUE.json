@@ -3641,7 +3641,6 @@
   {
    "id": "FEWER-SCREWS",
    "dep_reason": {
-    "RETAINER-FLAT": "the flat edge under the front holder",
     "RISER-FLAT": "drilled holes or nuts",
     "SMALL-PARTS": "the bracket's new tongue",
     "LEVER-RING": "the middle arm's new shape"
@@ -3651,7 +3650,6 @@
    "needs_sw": "none",
    "priority": 24,
    "deps": [
-    "RETAINER-FLAT",
     "RISER-FLAT",
     "SMALL-PARTS",
     "LEVER-RING"
