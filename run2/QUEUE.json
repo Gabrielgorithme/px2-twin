@@ -3379,7 +3379,7 @@
    "id": "HANDLE-EASY-CAD",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "edit",
+   "needs_sw": "none",
    "priority": 35,
    "deps": [
     "HANDLE-MILL-PLAN",
