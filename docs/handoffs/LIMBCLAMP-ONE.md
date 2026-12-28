@@ -6,7 +6,7 @@ Status: ready.
 - **Squeeze:** none is lost. The spacer (5.10) is as thick as the slot, the limb is 5.00: tight screws press the spacer, not the limb.
 - **Weight:** 12.1 g against 20.3 g per clamp; 28 loose pieces go.
 - **Clamp, dry fire 4750 N:** new end 174 MPa (today's open end 222), axle-side wall u 0.74 (0.76), bore marks as today. Shot: highest 217 MPa, u 0.64 on 338.
-- **Limb pressed by the clamp, dry fire, highest pressure anywhere on its sides:** 421 -> 234 MPa, finer mesh 182 new, today not solved there. At the new end itself: 185 / 182 MPa at two densities.
+- **Limb pressed by the clamp, dry fire, highest pressure anywhere on its sides:** 421 -> 234 MPa, same mesh; on a finer one the new clamp's highest is 182. Today's clamp has one density only, and the mouth's peak moves with the mesh, so read it as "today's is not lower", not as a ratio. At the new end itself: 185 / 182 MPa at two densities.
 - **That is over the limb's assumed strength across its fibres, 100 MPa (70-140, LIMB-ROOT): u 1.8.** Today's clamp is over it too, by more. A limb at a realistic 12 GPa across its fibres does not lower it: 181 MPa at the new end, 217 at the cam-side end, which is today's metal.
 - **Shot, 190 gr:** 14.3 -> 14.6 J, axle 1509 -> 1339 N. Dry fire: cable +8 N in 5050, axle -270 N.
 - **Rises every shot:** the string's second swing, 634 -> 804 N (mean, 186-194 gr); cam's string post u 0.62 at 872 N (estimate).
@@ -67,3 +67,4 @@ Pocket 5.10 x 30.10, z -15.00 to 15.10, new end a full round R2.55 (4 mm cutter)
 - 2026-12-28 Decided: the yes stands with the limb over its assumed strength; alternative a no; why: today's clamp presses it harder in the same model, so the change makes the limb's worst spot lighter, though the new end itself presses a little more than the plastic did.
 - 2026-12-28 Decided: the pocket keeps its R1.5 mouth; alternative an R20 lead-in over the last 5 mm, solved; why: mouth 234 -> 192 MPa but the free end 185 -> 364 (`pocket.json`, lead:dry).
 - 2026-12-28 Decided: the limb's strength across its fibres is LIMB-ROOT's 100 MPa (70-140), not the 120-150 this handoff first assumed; why: the project's own table.
+- 2026-12-28 Decided: closed with today's clamp at one density in the pocket model; why: its finer solve (old:dry:0.7) was still running on Winder at the time limit.
