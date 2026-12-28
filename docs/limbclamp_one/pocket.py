@@ -3,7 +3,7 @@
 Built on the ahead session's psmall.py, on the corrected shape. Clamp held in its axle seat; limb stub 30 x 5 with R2.5 edges, 30 mm long, leaning
 across its play as the load seats it; friction 0.15. Loads on one clamp: half the axle force F, and the sideways twist `yaw` the axle's bending puts
 in the limb's end (docs/axle_bend/model.py joint(), limb taken as rigidly held in the clamp: an upper value).
-Limb stub isotropic, E 37 GPa: too stiff across its fibres, so its edge pressures read high. Spacer POM, E 2800 MPa, joined to the walls.
+Limb stub isotropic, E 37 GPa; with 12 GPa (:E12, nearer its stiffness across the fibres) the pressures on its sides do not fall. Spacer POM, E 2800 MPa, joined to the walls.
 
     python -m docs.limbclamp_one.pocket yaw                        -> the twist, printed and kept in pocket.json
     python -m docs.limbclamp_one.pocket new:shot old:shot new:dry old:dry [new:shot:0.7] ...     -> pocket.json     (:mesh factor)
