@@ -4,7 +4,7 @@
 shape  a key of SHAPES (today = his CAD; the others are proposals)
 sides  both | one (one cushion pushes, the other is missing)
 el|ep  elastic metal | yielding metal, and then the push is let off and put on again
-mesh   a | b (b: elements 1.5 times smaller)
+mesh   a | b | c (b: elements 1.5 times smaller, c: 1.35 times larger, for the half model)
 Frame: the holder's own part axes: x across the riser (the cushions at +-17.5), y along the limb, z inwards from the holder's outer face
 (z 0), riser seat at z 2.5. Quarter model (x, y >= 0) with both cushions, half model (y >= 0) with one; numbers printed are for whole parts. A proposal grows outwards, to z < 0.
 - holder: drawn here from his CAD's sizes; check() compares it with the STEP of the 25 December export (his file still has that record's hash);
@@ -57,7 +57,7 @@ SHAPES = {
 }
 MATS = {"6061": M.AL6061, "7075": M.AL7075}
 FAT = {"6061": 264.0, "7075": 338.0}
-MESH = {"a": 1.0, "b": 1 / 1.5}
+MESH = {"a": 1.0, "b": 1 / 1.5, "c": 1.35}
 
 
 def shape(n):

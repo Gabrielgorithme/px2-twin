@@ -1,0 +1,188 @@
+{
+ "today:both:2690:el52:a": {
+  "key": "FS_7d1f5b9f8d10b2f6",
+  "label": "simulated",
+  "nodes": 30125,
+  "material": "6061",
+  "yield_MPa": 276.0,
+  "steps": [
+   {
+    "limb_mm": 0.0,
+    "push_N": 0,
+    "zones": {
+     "beside the head, outer face": {
+      "MPa": 58.8,
+      "u": 0.213,
+      "at": [
+       0.38,
+       0.0,
+       0.0
+      ]
+     },
+     "hole wall": {
+      "MPa": 167.3,
+      "u": 0.606,
+      "at": [
+       1.98,
+       4.53,
+       2.5
+      ]
+     },
+     "seat corner": {
+      "MPa": 12.8,
+      "u": 0.046,
+      "at": [
+       6.53,
+       6.22,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 3.0,
+      "u": 0.011,
+      "at": [
+       9.9,
+       8.5,
+       3.0
+      ]
+     },
+     "0.5 mm or more from corners and contact": {
+      "MPa": 58.9,
+      "u": 0.213,
+      "at": [
+       0.0,
+       7.82,
+       2.22
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 3059,
+     "side_N": -158,
+     "bend_Nmm": 0,
+     "clamp_under_holder_N": 3059
+    },
+    "arm_tip_moves_mm": 0.0096,
+    "edge_lifts_mm": -0.0005
+   },
+   {
+    "limb_mm": 0.87,
+    "push_N": 490,
+    "zones": {
+     "beside the head, outer face": {
+      "MPa": 363.1,
+      "u": 1.315,
+      "at": [
+       3.31,
+       5.43,
+       0.0
+      ]
+     },
+     "hole wall": {
+      "MPa": 488.5,
+      "u": 1.77,
+      "at": [
+       1.98,
+       3.47,
+       2.5
+      ]
+     },
+     "seat corner": {
+      "MPa": 383.5,
+      "u": 1.389,
+      "at": [
+       6.55,
+       0.1,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 204.1,
+      "u": 0.739,
+      "at": [
+       9.85,
+       8.06,
+       3.0
+      ]
+     },
+     "0.5 mm or more from corners and contact": {
+      "MPa": 337.0,
+      "u": 1.221,
+      "at": [
+       3.1,
+       6.21,
+       0.0
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 3228,
+     "side_N": -491,
+     "bend_Nmm": 0,
+     "clamp_under_holder_N": 2738
+    },
+    "arm_tip_moves_mm": 0.6038,
+    "edge_lifts_mm": 0.0617
+   },
+   {
+    "limb_mm": 1.1,
+    "push_N": 633,
+    "zones": {
+     "beside the head, outer face": {
+      "MPa": 472.6,
+      "u": 1.712,
+      "at": [
+       3.31,
+       5.43,
+       0.0
+      ]
+     },
+     "hole wall": {
+      "MPa": 599.0,
+      "u": 2.17,
+      "at": [
+       1.98,
+       4.53,
+       2.5
+      ]
+     },
+     "seat corner": {
+      "MPa": 491.8,
+      "u": 1.782,
+      "at": [
+       6.55,
+       0.1,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 261.4,
+      "u": 0.947,
+      "at": [
+       9.85,
+       8.06,
+       3.0
+      ]
+     },
+     "0.5 mm or more from corners and contact": {
+      "MPa": 440.0,
+      "u": 1.594,
+      "at": [
+       3.1,
+       6.21,
+       0.0
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 3425,
+     "side_N": -550,
+     "bend_Nmm": 0,
+     "clamp_under_holder_N": 2793
+    },
+    "arm_tip_moves_mm": 0.7879,
+    "edge_lifts_mm": 0.0829
+   }
+  ]
+ }
+}
