@@ -5,6 +5,7 @@ Gabriel asked for it on 12-28 (see HANDLE-LOOK). "Don't wait for me for CAD" (12
 
 ## Inputs to use, not re-derive
 - `docs/handoffs/HANDLE-LOOK.md` (sizes per feature, STEPs), the second look at it in `C:/PX2work/scratch/handle_look/CHECK.md` if it exists, `docs/cad/HANDLE-EASY-CAD/` (scripts that drew the parts), `run2/lock/6_solidworks.md`
+- `docs/handoffs/HANDLE-KEY-SEAT.md`: if it changes the key or its slots, those sizes go in here too
 
 ## Files
 - Change in his CAD: only the handle parts HANDLE-LOOK names, and the assemblies that hold them; `docs/cad/HANDLE-LOOK-CAD/`, change records with their lines in `classification.json`

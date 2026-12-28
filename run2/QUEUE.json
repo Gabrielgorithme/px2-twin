@@ -4207,10 +4207,12 @@
    "needs_sw": "edit",
    "priority": 24,
    "deps": [
+    "HANDLE-KEY-SEAT",
     "HANDLE-LOOK",
     "POSTS-SCREWS-CAD"
    ],
    "dep_reason": {
+    "HANDLE-KEY-SEAT": "a change of key or slots goes in with it",
     "HANDLE-LOOK": "the shapes that passed",
     "POSTS-SCREWS-CAD": "saves A. Handles and PX2 first"
    },
@@ -4224,6 +4226,29 @@
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
+  },
+  {
+   "id": "HANDLE-KEY-SEAT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 38,
+   "deps": [
+    "HANDLE-EASY-CAD"
+   ],
+   "dep_reason": {
+    "HANDLE-EASY-CAD": "the saved handle parts and their solves"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Does the handle's key lock tight on both sides with real milling errors?",
+   "spec": "run2/specs/HANDLE-KEY-SEAT.md",
+   "acceptance": [
+    "The springs push the key home and both sides carry with his milling errors, or the cheapest cure with numbers."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "light"
   }
  ]
 }
