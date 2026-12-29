@@ -157,7 +157,7 @@ def read(arg):
         rows.append(row)
     db = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     q = {"stopped": (d / "stopped.txt").read_text()} if stopped else json.loads((d / "done.json").read_text())
-    db[arg] = dict(label="simulated, elastic-plastic, " + RULE[arg.split(":")[1]][0].split("=")[-1].lower().replace("*plastic", "isotropic") + " hardening", folder=d.name, nodes=len(X), solve=q,
+    db[arg] = dict(label="simulated, control: never yields" if arg.split(":")[1] == "el" else "simulated, elastic-plastic, " + RULE[arg.split(":")[1]][0].split("=")[-1].lower().replace("*plastic", "isotropic") + " hardening", folder=d.name, nodes=len(X), solve=q,
                    push_direction=e.round(4).tolist(), states=rows)
     OUT.write_text(json.dumps(db, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(arg, d.name)
