@@ -90,16 +90,16 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         dm_meta = json.loads(dm_meta_p.read_text(encoding="utf-8"))
         assert dm_meta["format"] == "px2.fe_dmesh"
         assert dm_meta["mirror_y"] is mir
-        assert dm_meta["n_full"] == 55826 and dm_meta["n_tri_full"] == 111704   # CAD-RESYNC-MOUNT: c0202d8c on the 12-27 plates (f0ecc4a2: 59442 / 118936; 37470a4b: 61450 / 122952)
-        assert dm_meta["n_lite"] == 13937 and dm_meta["n_tri_lite"] == 27926   # (f0ecc4a2: 14841 / 29734; 37470a4b: 15343 / 30738)
+        assert dm_meta["n_full"] == 56010 and dm_meta["n_tri_full"] == 112072   # CAD-RESYNC-BOW: 4a44accc on the 12-29 plates (c0202d8c: 55826 / 111704; f0ecc4a2: 59442 / 118936; 37470a4b: 61450 / 122952)
+        assert dm_meta["n_lite"] == 13983 and dm_meta["n_tri_lite"] == 28018   # (c0202d8c: 13937 / 27926; f0ecc4a2: 14841 / 29734; 37470a4b: 15343 / 30738)
         assert dm_meta["index_dtype_lite"] == "u16" and dm_meta["index_dtype_full"] == "u16"
 
         pos_p = pdir / dm_meta["files"]["pos"]
         lite_p = pdir / dm_meta["files"]["lite"]
         full_p = pdir / dm_meta["files"]["full"]
-        assert pos_p.stat().st_size == 55826 * 12
-        assert lite_p.stat().st_size == 27926 * 6
-        assert full_p.stat().st_size == 111704 * 6
+        assert pos_p.stat().st_size == 56010 * 12
+        assert lite_p.stat().st_size == 28018 * 6
+        assert full_p.stat().st_size == 112072 * 6
 
         # Geometry checks: closed, outward, edges < 2.5 mm, area <= 0.5%, corners <= 0.1 mm
         pos = np.frombuffer(pos_p.read_bytes(), dtype="<f4").reshape(-1, 3).astype(np.float64)
