@@ -4,7 +4,7 @@
 Status: ready. Covers CAD-RESYNC-HANDLE too (`CAD-RESYNC-HANDLE.md`): both merge here.
 - **CAD in the twin:** the 12-29 read is mesh set `px2_2026-12-29`. `cad_stale`: no live file behind its CAD. `merge_problems`: empty.
 - **Loads:** one dry fire and one shot are at or below the loads the parts were judged at (cable at the cam 5058 against 5050 N, 0.2 %). **One load grew: the string's second swing, up to 1023 N with a 158 gr bolt (873 before). Cam string post u 0.62 -> 0.73, fatigue.** Simulated.
-- **The missing pictures are made:** 24 fields, on limb posts, front holders and riser halves; 91 pictures again. Highest u: front holder 0.83, upper post 0.79, lower post 0.74, riser 0.67, all in one dry fire. Under 0.85, simulated.
+- **The missing pictures are made:** 24 fields, on limb posts, front holders and riser halves; 91 pictures again. Highest u: front holder 0.83, upper post 0.77, lower post 0.74, riser 0.67, all in one dry fire. Under 0.85, simulated.
 - **16 of the 91 pictures are still of the shape before 12-28,** marked "older shape" on the page: cams, outer plates (latched), arms, middle arms, spacer, sear, trigger halves.
 - **Changed in his CAD (session 2):** trigger halves, `Web_Y` 17.0 -> 16.85, front gap 1.81 -> 1.94 mm (1.90 needed). M3x10 and M4x10 now say alloy steel.
 - **Frame time:** no slowdown shown, none ruled out. Moving frames -3 % (95 % range -19 to +45), slower in 5 of 10 turns; session 2 read +33 % (-3 to +52). Measured, shared PC.
@@ -43,13 +43,13 @@ Per side, N, limb E 37. Simulated on assumed inputs. `docs/cad/CAD-RESYNC-BOW/sh
 
 | Part, spot | Latched | Shot | Dry fire | Meshes |
 |---|---|---|---|---|
-| Upper post, mouth of the loaded pin hole | 166 MPa, u 0.63 | @TS@ | @TD@ | @TM@ |
-| Lower post, same | 160, u 0.60 | @BS@ | 203, u 0.74 | @BM@ |
+| Upper post, mouth of the loaded pin hole | 166 MPa, u 0.63 | 187, u 0.71 | 213, u 0.77 | two, within 2 % |
+| Lower post, same | 157, u 0.59 | 178, u 0.67 | 203, u 0.74 | two, within 3 % |
 | Front holder, edge of the M4 hole | 379, u 0.83 | same solve | same solve | two, 379 and 388 |
 | Riser half, front 5 mm pin hole; dry fire: 10 mm hole | 162, u 0.48 | 193, u 0.57 | 310, u 0.67 | dry fire two (+0.1 %), others one |
 
-Limits: 6061 264 MPa fatigue (assumed) and 276 yield; 7075 338 and 460. The largest tension at the same post edge is higher than the von Mises shown: 222 MPa upper, 221 lower, dry fire.
-Not judged in the post pictures: the strip where the pin's end presses, 171 MPa on the coarse mesh and 234 on the fine (u 0.85, still rising). It is the mark under 0.1 mm deep Gabriel accepted 12-28 (`POST-ONE-KIND.md`).
+Limits: 6061 264 MPa fatigue (assumed) and 276 yield; 7075 338 and 460. The largest tension at the same post edge is higher than the von Mises shown: 219 MPa upper, 221 lower, dry fire. The back of the post's root rose 4 to 11 % between the two meshes, so it is not converged; the fine mesh reads 206 MPa there, u 0.75, below the governing spot.
+Not judged in the post pictures: the strip where the pin's end presses, up to 171 MPa on the coarse mesh and 234 on the fine (lower post, dry fire, u 0.85, still rising). It is the mark under 0.1 mm deep Gabriel accepted 12-28 (`POST-ONE-KIND.md`).
 
 **Where the 91 pictures stand.** Reused: front holders, 6 fields, from FEWER-SCREWS' solve of this shape (volume 2816.6 against CAD 2816.0 mm3). Solved here: posts 12, riser halves 6. Still older: the 16 above. The rest were settled in session 2.
 
@@ -66,7 +66,7 @@ Not judged in the post pictures: the strip where the pin's end presses, 171 MPa 
 - 12-29 Decided: pictures on gone shapes are taken out, not shown as current.
 - 12-29 Decided: the 12-27 mesh set is back as main has it; its two `waits_for` marks, for the handle, are removed.
 - 12-29 Coordinator: the floor of 91 stays, the pictures are made in this task.
-- 12-29 Decided: posts solved on the saved STEP. The upper post's older dry fire `7feed6011f673871` has sharp flange edges, up to 0.35 mm off his CAD; it serves as a cross-check (213 MPa against 217 here).
+- 12-29 Decided: posts solved on the saved STEP. The upper post's older dry fire `7feed6011f673871` has sharp flange edges, up to 0.35 mm off his CAD; it serves as a cross-check (213 to 214 MPa against 213 here).
 - 12-29 Decided: riser half solved alone, linear, pins carrying 60 % of the push along the limb: HOLDER-PINHOLE's contact solve gives 3920 N less about 1020 friction and 570 on the screws. With all of it on the pins the 10 mm hole read 351 MPa against that solve's 221, so 310 here still reads high.
 - 12-29 Decided: one front holder solve, at its largest push (765 N per cushion), stands for all three loads.
 - 12-29 Decided: rear holders, knobs and handle bones keep their fine facets. Hiding all six saves 5 % of a moving frame (1 to 12), so coarser ones would save less, and the pictures need the points.

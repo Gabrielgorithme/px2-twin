@@ -276,6 +276,94 @@
    "h_at_peak": 0.4863434236526791,
    "equilibrium": true,
    "warnings": []
+  },
+  "post_bottom_shot_b": {
+   "key": "2ecbbed538e22bbf",
+   "nodes": 90461,
+   "volumes_mm3": [
+    6785.0,
+    1835.1,
+    128.7,
+    128.3
+   ],
+   "peak_vm_MPa": 367.54106223715615,
+   "peak_at": [
+    7.0748695603357605,
+    4.479117186278295,
+    2.6911022659838126
+   ],
+   "peak_body": 2,
+   "converged": null,
+   "change_pct": null,
+   "h_at_peak": 0.4863434236526791,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "post_top_latched_b": {
+   "key": "4108289171cb2b14",
+   "nodes": 86284,
+   "volumes_mm3": [
+    6372.7,
+    1835.1,
+    128.7,
+    128.3
+   ],
+   "peak_vm_MPa": 316.1314777441606,
+   "peak_at": [
+    7.0748695603357605,
+    4.479117186278295,
+    2.6911022659838126
+   ],
+   "peak_body": 2,
+   "converged": null,
+   "change_pct": null,
+   "h_at_peak": 0.4863434236526789,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "post_top_dry_b": {
+   "key": "9a8aadcb4c089bed",
+   "nodes": 86294,
+   "volumes_mm3": [
+    6372.7,
+    1835.1,
+    128.7,
+    128.3
+   ],
+   "peak_vm_MPa": 427.94936495176484,
+   "peak_at": [
+    7.0748695603357605,
+    4.479117186278295,
+    2.6911022659838126
+   ],
+   "peak_body": 2,
+   "converged": null,
+   "change_pct": null,
+   "h_at_peak": 0.4863434236526791,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "post_bottom_latched_b": {
+   "key": "8353f98876b99275",
+   "nodes": 90440,
+   "volumes_mm3": [
+    6785.0,
+    1835.1,
+    128.7,
+    128.3
+   ],
+   "peak_vm_MPa": 318.49168243130106,
+   "peak_at": [
+    7.0748695603357605,
+    4.479117186278295,
+    2.6911022659838126
+   ],
+   "peak_body": 2,
+   "converged": null,
+   "change_pct": null,
+   "h_at_peak": 0.4863434236526789,
+   "equilibrium": true,
+   "warnings": []
   }
  }
 }
