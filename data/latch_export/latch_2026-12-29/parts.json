@@ -4,7 +4,7 @@
  "units": "mm",
  "pose": "Load, as PX2.SLDASM stores it",
  "base_set": "px2_2026-12-29",
- "glb_sha256": "ccf1ac0e1c879c6f5b8ab936ae3fcae89d2c8be40aa4971eab34da0108a6d204",
+ "glb_sha256": "2d109abc7ba0240ed1ec196981ec5ecc8256377ef6c905334b0ce9abd53f6fea",
  "tessellation": {
   "tol_linear_mm": 0.05,
   "tol_angular_rad": 0.5,
@@ -23,9 +23,9 @@
   {
    "node": "TriggerLeft#1",
    "cad": "Components/TriggerLeft.SLDPRT",
-   "sha256": "9e21d60d68ec7bd8e89e0d3534d90c6662c353ee42985e14306e008e44a1865e",
+   "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608",
    "how": "cut from data/meshes/px2_2026-12-29",
-   "volume_mm3": 3359.744,
+   "volume_mm3": 3351.017,
    "bbox_B": [
     [
      -232.522,
@@ -42,9 +42,9 @@
   {
    "node": "TriggerRight#1",
    "cad": "Components/TriggerRight.SLDPRT",
-   "sha256": "2f9a0a12719efb256508d089064df4b2a9f85875e3dd91a0cbc65b31885dddee",
+   "sha256": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23",
    "how": "cut from data/meshes/px2_2026-12-29",
-   "volume_mm3": 3249.984,
+   "volume_mm3": 3241.257,
    "bbox_B": [
     [
      -232.522,
@@ -345,8 +345,8 @@
   }
  ],
  "sources": {
-  "Components/TriggerLeft.SLDPRT": "9e21d60d68ec7bd8e89e0d3534d90c6662c353ee42985e14306e008e44a1865e",
-  "Components/TriggerRight.SLDPRT": "2f9a0a12719efb256508d089064df4b2a9f85875e3dd91a0cbc65b31885dddee",
+  "Components/TriggerLeft.SLDPRT": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608",
+  "Components/TriggerRight.SLDPRT": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23",
   "Components/TriggerReleaseBlock.SLDPRT": "267a52c5aa853002661426826ac31aaee27bd3747b603edb68feb76238edfbfe",
   "Components/Sear.SLDPRT": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128",
   "Components/SearRoller.SLDPRT": "bc5fef98f9a4cf663fe7ba6e2bfc7214577bbb3f0ef3772287cabe8218b51e19",

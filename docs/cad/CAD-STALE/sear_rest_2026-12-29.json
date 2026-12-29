@@ -1,15 +1,15 @@
 {
  "source": {
   "what": "sear silhouette (all plates, projected along the pivot axis), nose dowel hole and roller, sear REST pose, frame B",
-  "read_on": "2026-12-29T16:38",
-  "task": "CAD-RESYNC-BOW",
-  "how": "docs/cad/CAD-RESYNC-BOW/derived_files.py sear: silhouette of every body of the read-only STEP copy (sw_export.json) projected along the pivot axis, frame B as sear_profiles.py; nose-dowel hole and roller from the 12-21 file, the hole checked on the new silhouette",
+  "read_on": "2026-12-29T17:30",
+  "task": "CAD-RESYNC-1220",
+  "how": "docs/cad/CAD-RESYNC-1220/sear_files.py: silhouette of every body of the read-only STEP copy (sw_export_2026-12-21.json) projected along the pivot axis, frame B as sear_profiles.py; nose-dowel hole and roller from the 12-19 file, the hole checked on the new silhouette",
   "files": [
    {
     "cad": "Components/Sear.SLDPRT",
     "sha256": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128",
     "mtime": "2026-12-28 10:52",
-    "basis": "hashed by CAD-RESYNC-BOW's read-only STEP export (sw_export.json)"
+    "basis": "hashed by CAD-RESYNC-1220's read-only STEP export (sw_export_2026-12-21.json)"
    },
    {
     "cad": "Components/SearRoller.SLDPRT",
@@ -21,7 +21,7 @@
   "readers": [
    "docs/trigger_hw/hw_geom.py sear_B(), roller_B()"
   ],
-  "previous": "docs/cad/CAD-STALE/sear_rest_2026-12-21.json"
+  "previous": "docs/cad/CAD-STALE/sear_rest_2026-12-19.json"
  },
  "pose": "rest: the Sear model frame with no rotation, B = pivot + (-x_model, -y_model) (TRIG-FIX's trigfix_spec convention; the nose-dowel hole is 6.5000 mm from the pivot in both). The CAD's Load pose has the sear turned 2.79 deg from it.",
  "pivot_B": [
@@ -66588,7 +66588,7 @@
   "r": 3.5,
   "note": "SearRoller OD (SEAR-BUSH's bush), on the sear's r 1.0 axle hole"
  },
- "check_vs_2026-12-21": {
+ "check_vs_2026-12-19": {
   "area_old_mm2": 123.5797,
   "area_new_mm2": 125.3587,
   "sym_diff_mm2": 1.7901,

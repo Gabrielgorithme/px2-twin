@@ -2134,56 +2134,56 @@
     -26.18399
    ],
    [
-    -0.25043,
-    -24.32955
+    -0.24109,
+    -24.27908
    ],
    [
-    -0.22242,
-    -24.17818
+    -0.2155,
+    -24.14078
    ],
    [
-    0.12096,
-    -22.67168
+    0.13615,
+    -22.61712
    ],
    [
-    0.28655,
-    -22.04755
+    0.31074,
+    -21.96226
    ],
    [
-    0.65464,
-    -20.85533
+    0.69242,
+    -20.74572
    ],
    [
-    0.83386,
-    -20.31562
+    0.88017,
+    -20.18711
    ],
    [
-    1.49271,
-    -18.64107
+    1.56909,
+    -18.46825
    ],
    [
-    1.82765,
-    -18.06182
+    1.90562,
+    -17.89495
    ],
    [
-    2.28267,
-    -17.57123
+    2.36017,
+    -17.40983
    ],
    [
-    2.8351,
-    -17.19368
+    2.91039,
+    -17.03673
    ],
    [
-    3.45747,
-    -16.94798
+    3.52925,
+    -16.79396
    ],
    [
-    4.11884,
-    -16.84634
+    4.1864,
+    -16.69345
    ],
    [
-    8.13957,
-    -16.68241
+    8.13347,
+    -16.53254
    ],
    [
     18.38812,
@@ -5257,7 +5257,7 @@
   "_label": "measured (CAD export): projections of the CAD meshes along y, true arcs fitted to the export's vertices with the radii read back in SolidWorks (TRIG-INSERT 12-21)",
   "tool": "px2_twin/sims/latch_contact/cad_contact.py",
   "mesh_set": "latch_2026-12-29",
-  "glb_sha256": "ccf1ac0e1c879c6f5b8ab936ae3fcae89d2c8be40aa4971eab34da0108a6d204",
+  "glb_sha256": "2d109abc7ba0240ed1ec196981ec5ecc8256377ef6c905334b0ce9abd53f6fea",
   "trigger_ref_deg": 0.0,
   "sear_ref_deg": -2.7905,
   "frames": "relative to the spec pivots_B, B axes; trigger angle 0 = CAD body as exported (twin reference 0); sear angle 0 = CAD body turned by -sear_ref_deg (from the CAD nose dowel)",

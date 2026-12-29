@@ -7,10 +7,10 @@
  "provenance": "derived: CAD mesh export and CAD snapshot geometry; no simulation, nothing measured on a part",
  "mesh": {
   "id": "px2_2026-12-29",
-  "source_file": "PX2_2026-12-29.STEP",
-  "step_header_time": "2026-12-29T15:13:58",
-  "parts_json_sha256": "5cc674c22ee27eec1a1a616bf929766d22aebf73c72b1d35285a0ac728704cae",
-  "glb_sha256": "390d9f899da2371657d6e4b47d07971570bd0698198f5aeedacc219304123b3e",
+  "source_file": "PX2_2026-12-29_b.STEP",
+  "step_header_time": "2026-12-29T16:09:45",
+  "parts_json_sha256": "fcaf79431762c114d5f9653a4476ccee18a4414e709c80ada9b7053e5b1b2749",
+  "glb_sha256": "6d18fc5efff0cdbf3b111bdb1747c226d1744e8b130859d57058862415e38bd9",
   "n_nodes": 212
  },
  "preset": "build:p2_sized",

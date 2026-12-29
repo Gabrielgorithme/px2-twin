@@ -102,7 +102,7 @@
    "derived": "data/cad_sync/reference.json",
    "what": "cad_sync guard reference (per part: mass, bores, box, placement)",
    "task": "CAD-SYNC .. CAD-RESYNC-MOUNT, CAD-RESYNC-HANDLE, CAD-RESYNC-BOW",
-   "read_on": "2026-12-29T16:41",
+   "read_on": "2026-12-29T17:30",
    "readers": [
     "tools/cad_sync.py guard",
     "tests/test_cad_sync.py"
@@ -776,8 +776,8 @@
     },
     {
      "cad": "Components/TriggerLeft.SLDPRT",
-     "sha256": "9e21d60d68ec7bd8e89e0d3534d90c6662c353ee42985e14306e008e44a1865e",
-     "mtime": "2026-12-28 22:57",
+     "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608",
+     "mtime": "2026-12-29 17:07",
      "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
@@ -800,8 +800,8 @@
     },
     {
      "cad": "Components/TriggerRight.SLDPRT",
-     "sha256": "2f9a0a12719efb256508d089064df4b2a9f85875e3dd91a0cbc65b31885dddee",
-     "mtime": "2026-12-28 22:57",
+     "sha256": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23",
+     "mtime": "2026-12-29 17:07",
      "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
@@ -2876,12 +2876,12 @@
    "derived": "docs/sear_bush/searbush_asbuilt_spec.json",
    "what": "latch twin spec: contact outlines, pivots, springs, stop bolt",
    "task": "SEAR-BUSH (checked CAD-RESYNC-1219, CAD-RESYNC-1220, CAD-RESYNC-NEXT, CAD-RESYNC-LAST, CAD-RESYNC-BOW)",
-   "read_on": "2026-12-29T16:41",
+   "read_on": "2026-12-29T17:30",
    "sources": [
     {
      "cad": "Components/TriggerLeft.SLDPRT",
-     "sha256": "9e21d60d68ec7bd8e89e0d3534d90c6662c353ee42985e14306e008e44a1865e",
-     "mtime": "2026-12-28 22:57",
+     "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608",
+     "mtime": "2026-12-29 17:07",
      "basis": "re-read 12-29 (docs/cad/CAD-RESYNC-BOW/searbush_reread_2026-12-29.json): pivots, holes, poses as on 12-25, only the volume moved (edges the spec does not hold)"
     },
     {
@@ -9667,7 +9667,7 @@
    "derived": "data/meshes/px2_2026-12-29",
    "what": "the twin's 3D mesh set and FE part map (p2_sized, front page) from the whole-bow read of 12-29 (docs/cad/CAD-RESYNC-BOW/mesh_set.py)",
    "task": "CAD-RESYNC-BOW",
-   "read_on": "2026-12-29T16:41",
+   "read_on": "2026-12-29T17:30",
    "readers": [
     "px2_twin/web/3d (p2_sized)",
     "tools/fe display maps"
@@ -10323,8 +10323,8 @@
     },
     {
      "cad": "Components/TriggerLeft.SLDPRT",
-     "sha256": "9e21d60d68ec7bd8e89e0d3534d90c6662c353ee42985e14306e008e44a1865e",
-     "mtime": "2026-12-28 22:57",
+     "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608",
+     "mtime": "2026-12-29 17:07",
      "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow)"
     },
     {
@@ -10347,8 +10347,8 @@
     },
     {
      "cad": "Components/TriggerRight.SLDPRT",
-     "sha256": "2f9a0a12719efb256508d089064df4b2a9f85875e3dd91a0cbc65b31885dddee",
-     "mtime": "2026-12-28 22:57",
+     "sha256": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23",
+     "mtime": "2026-12-29 17:07",
      "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow)"
     },
     {
@@ -10953,34 +10953,34 @@
   },
   {
    "derived": "docs/fe/inputs/TriggerRight_2026-12-29.step",
-   "what": "TriggerRight STEP copy exported read-only from the part saved in his CAD (3247.483 mm3; 3284.296 before), part frame as the old copy",
+   "what": "TriggerRight STEP copy exported read-only from the part saved in his CAD (3238.746 mm3; 3284.296 before), part frame as the old copy",
    "task": "CAD-RESYNC-BOW",
-   "read_on": "2026-12-29T16:41",
+   "read_on": "2026-12-29T17:30",
    "readers": [
     "new FE studies"
    ],
    "sources": [
     {
      "cad": "Components/TriggerRight.SLDPRT",
-     "sha256": "2f9a0a12719efb256508d089064df4b2a9f85875e3dd91a0cbc65b31885dddee",
-     "mtime": "2026-12-28 22:57",
+     "sha256": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23",
+     "mtime": "2026-12-29 17:07",
      "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); read-only STEP of the same file (docs/cad/CAD-RESYNC-BOW/sw_export.json)"
     }
    ]
   },
   {
    "derived": "docs/fe/inputs/TriggerLeft_2026-12-29.step",
-   "what": "TriggerLeft STEP copy exported read-only from the part saved in his CAD (3358.276 mm3; 3395.103 before), part frame as the old copy",
+   "what": "TriggerLeft STEP copy exported read-only from the part saved in his CAD (3349.54 mm3; 3395.103 before), part frame as the old copy",
    "task": "CAD-RESYNC-BOW",
-   "read_on": "2026-12-29T16:41",
+   "read_on": "2026-12-29T17:30",
    "readers": [
     "new FE studies"
    ],
    "sources": [
     {
      "cad": "Components/TriggerLeft.SLDPRT",
-     "sha256": "9e21d60d68ec7bd8e89e0d3534d90c6662c353ee42985e14306e008e44a1865e",
-     "mtime": "2026-12-28 22:57",
+     "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608",
+     "mtime": "2026-12-29 17:07",
      "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); read-only STEP of the same file (docs/cad/CAD-RESYNC-BOW/sw_export.json)"
     }
    ]
@@ -11006,15 +11006,15 @@
    "derived": "docs/cad/CAD-STALE/trigR_faces_2026-12-29.json",
    "what": "TriggerRight z-normal planar faces (trigger outline), part model mm, CAD-D3 format",
    "task": "CAD-RESYNC-BOW",
-   "read_on": "2026-12-29T16:41",
+   "read_on": "2026-12-29T17:30",
    "readers": [
     "(for a right-half check; no loader yet)"
    ],
    "sources": [
     {
      "cad": "Components/TriggerRight.SLDPRT",
-     "sha256": "2f9a0a12719efb256508d089064df4b2a9f85875e3dd91a0cbc65b31885dddee",
-     "mtime": "2026-12-28 22:57",
+     "sha256": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23",
+     "mtime": "2026-12-29 17:07",
      "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); read-only STEP of the same file (docs/cad/CAD-RESYNC-BOW/sw_export.json)"
     }
    ]
@@ -11023,15 +11023,15 @@
    "derived": "docs/cad/CAD-STALE/trigL_faces_2026-12-29.json",
    "what": "TriggerLeft z-normal planar faces (trigger outline), part model mm, CAD-D3 format",
    "task": "CAD-RESYNC-BOW",
-   "read_on": "2026-12-29T16:41",
+   "read_on": "2026-12-29T17:30",
    "readers": [
     "docs/trigger_hw/hw_geom.py trigger_faces()"
    ],
    "sources": [
     {
      "cad": "Components/TriggerLeft.SLDPRT",
-     "sha256": "9e21d60d68ec7bd8e89e0d3534d90c6662c353ee42985e14306e008e44a1865e",
-     "mtime": "2026-12-28 22:57",
+     "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608",
+     "mtime": "2026-12-29 17:07",
      "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); read-only STEP of the same file (docs/cad/CAD-RESYNC-BOW/sw_export.json)"
     }
    ]
@@ -11150,7 +11150,7 @@
    "derived": "data/latch_export/latch_2026-12-29",
    "what": "latch-only CAD export: the parts latch_contact takes outlines or positions from (cad_contact.LATCH_NODES), frame B, Load",
    "task": "CAD-RESYNC-BOW",
-   "read_on": "2026-12-29T16:41",
+   "read_on": "2026-12-29T17:30",
    "readers": [
     "px2_twin/sims/latch_contact (cad_contact.py, latch_margin.py, mesh_clearance.py)",
     "docs/latch_margin/study.py"
@@ -11158,14 +11158,14 @@
    "sources": [
     {
      "cad": "Components/TriggerLeft.SLDPRT",
-     "sha256": "9e21d60d68ec7bd8e89e0d3534d90c6662c353ee42985e14306e008e44a1865e",
-     "mtime": "2026-12-28 22:57",
+     "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608",
+     "mtime": "2026-12-29 17:07",
      "why": "read by build_latch_export.py"
     },
     {
      "cad": "Components/TriggerRight.SLDPRT",
-     "sha256": "2f9a0a12719efb256508d089064df4b2a9f85875e3dd91a0cbc65b31885dddee",
-     "mtime": "2026-12-28 22:57",
+     "sha256": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23",
+     "mtime": "2026-12-29 17:07",
      "why": "read by build_latch_export.py"
     },
     {

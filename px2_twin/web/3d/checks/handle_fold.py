@@ -3,8 +3,8 @@
 No simulation poses the handle: he folds it by hand before he cocks. In the twin the arm's own angle drives it, so the timeline and Play fold it with no new
 control: down at rest, in the shot and whenever the arm is home, folded before the arm comes near. Marked "display rule" (assumed).
 
-    python px2_twin/web/3d/checks/handle_fold.py --mesh px2_2026-12-27                      # writes twin/fold_rule_<mesh>.json
-    python px2_twin/web/3d/checks/handle_fold.py --mesh px2_2026-12-27 --check              # exit 1 if the committed file is stale
+    python px2_twin/web/3d/checks/handle_fold.py --mesh px2_2026-12-29                      # writes twin/fold_rule_<mesh>.json
+    python px2_twin/web/3d/checks/handle_fold.py --mesh px2_2026-12-29 --check              # exit 1 if the committed file is stale
     python px2_twin/web/3d/checks/handle_fold.py --mesh ... --clear scratch/handle_payload.json --out <json>   # least gaps along the cycle
 
 Motion: his CAD's four-bar, solved in frame B from the places SolidWorks read (data/cad_exports/2026-12-28_CAD-RESYNC-HANDLE/places.json). The two long links turn
@@ -233,7 +233,7 @@ def clear(R, payload, out):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mesh", default="px2_2026-12-27")
+    ap.add_argument("--mesh", default="px2_2026-12-29")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--clear")
     ap.add_argument("--out")

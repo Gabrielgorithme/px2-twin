@@ -1,0 +1,124 @@
+{
+ "edit": {
+  "root": "C:/PX2work/sw_jobs/CAD-RESYNC-BOW/copy",
+  "sizes": {
+   "Web_Y": 16.85
+  },
+  "loaded": [
+   "C:\\PX2work\\sw_jobs\\CAD-RESYNC-BOW\\copy\\Components\\TriggerLeft.SLDPRT",
+   "C:\\PX2work\\sw_jobs\\CAD-RESYNC-BOW\\copy\\Components\\TriggerRight.SLDPRT"
+  ],
+  "set": {
+   "RightBlank Web_Y": "{'name': 'Web_Y@Sketch1', 'old': 17.0, 'new': 16.85, 'unit': 'mm', 'status': 0, 'rebuild_ok': True, 'new_errors': []}",
+   "Default Web_Y": "{'name': 'Web_Y@Sketch1', 'old': 17.0, 'new': 16.85, 'unit': 'mm', 'status': 0, 'rebuild_ok': True, 'new_errors': []}"
+  },
+  "sketch_points_moved": {
+   "Arc21.p0": 0.1889,
+   "Arc71.pc": 0.1671,
+   "Arc71.p0": 0.1889,
+   "Arc71.p1": 0.1671,
+   "Line6.p0": 0.1671,
+   "Line6.p1": 0.15,
+   "Line7.p0": 0.15
+  },
+  "volume_mm3": [
+   [
+    3358.231,
+    3247.487
+   ],
+   [
+    3349.495,
+    3238.751
+   ]
+  ],
+  "inventory_diff": [
+   "{'clean': True, 'items': []}",
+   "{'clean': True, 'items': []}"
+  ],
+  "errors": [
+   [],
+   []
+  ],
+  "saved": [
+   "{'ok': True, 'errors': 0, 'warnings': 0, 'mtime_changed': True, 'dirty': False}",
+   "{'ok': True, 'errors': 0, 'warnings': 0, 'mtime_changed': True, 'dirty': False}"
+  ],
+  "step": [
+   "{'ok': True, 'errors': 0, 'warnings': 0, 'path': 'C:/PX2work/sw_jobs/CAD-RESYNC-BOW/step_final_copy/TriggerLeft.step', 'kb': 306.7}",
+   "{'ok': True, 'errors': 0, 'warnings': 0, 'path': 'C:/PX2work/sw_jobs/CAD-RESYNC-BOW/step_final_copy/TriggerRight.step', 'kb': 293.1}"
+  ],
+  "still_open": [
+   "C:\\PX2work\\sw_jobs\\CAD-RESYNC-BOW\\copy\\Components\\TriggerLeft.SLDPRT",
+   "C:\\PX2work\\sw_jobs\\CAD-RESYNC-BOW\\copy\\Components\\TriggerRight.SLDPRT"
+  ]
+ },
+ "sketch_quality": "**TriggerLeft: editable NO, agent standard NO.** 1 of 1 sketches not editable\n\n| Sketch | Defined | Segments | Dimensions | Odd, no reason | Odd, explained | Bare points | Default names | Editable | Agent standard |\n|---|---|---|---|---|---|---|---|---|---|\n| Sketch1 | yes | 58 | 79 | 42 | 5 | 17 | 67 | no | no |\n\n0 features, None sketched ones under 0.5 mm3 (None = not measured); 79 sketch dimensions.",
+ "edit_test": {
+  "ok": true,
+  "errors_before": [],
+  "volume_mm3": 3349.495,
+  "rows": [
+   {
+    "dimension": "Web_Y@Sketch1",
+    "old": 16.85,
+    "new": 17.0,
+    "unit": "mm",
+    "volume_change_mm3": 8.74,
+    "box_change_mm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shape_moved": true,
+    "errors": [],
+    "not_defined": [],
+    "came_back": true,
+    "ok": true
+   },
+   {
+    "dimension": "WebCorner_R@Sketch1",
+    "old": 3.0,
+    "new": 2.5,
+    "unit": "mm",
+    "volume_change_mm3": -0.92,
+    "box_change_mm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shape_moved": true,
+    "errors": [],
+    "not_defined": [],
+    "came_back": true,
+    "ok": true
+   },
+   {
+    "dimension": "BevelBack_W@Sketch_BevelBack",
+    "old": 0.5,
+    "new": 0.4,
+    "unit": "mm",
+    "volume_change_mm3": 0.45,
+    "box_change_mm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shape_moved": true,
+    "errors": [],
+    "not_defined": [],
+    "came_back": true,
+    "ok": true
+   }
+  ]
+ },
+ "patch_audit": "**TriggerLeft: 13 features, 1 of them only correct an earlier one.**\n\n| Feature | mm3 | Corrects | Belongs in | Why | Sure |\n|---|---|---|---|---|---|\n| Block recess | 21.49 | Boss-Extrude1 | Sketch1 | its sketch repeats 7 of its 11 segments from this feature's sketch | look |"
+}

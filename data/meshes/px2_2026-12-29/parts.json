@@ -1,14 +1,14 @@
 {
  "id": "px2_2026-12-29",
  "pipeline": "tools/mesh_pipeline.py 1.0.0",
- "generated": "2026-12-29T16:27:58+01:00",
+ "generated": "2026-12-29T17:10:51+01:00",
  "source": {
-  "file": "PX2_2026-12-29.STEP",
-  "bytes": 30026878,
-  "sha256": "4d655fcef243c4fd639565c2a386c38d60dbd87d114bcaadf58faedb505bb397",
-  "step_header_time": "2026-12-29T15:13:58",
+  "file": "PX2_2026-12-29_b.STEP",
+  "bytes": 30026812,
+  "sha256": "60647e2adfd83575befa4668ff5dc8454de6a899f2956e3a921ae68d80b634e5",
+  "step_header_time": "2026-12-29T16:09:45",
   "n_products": 143,
-  "root_product": "PX2_2026-12-29"
+  "root_product": "PX2_2026-12-29_b"
  },
  "frame": "B",
  "units": "mm",
@@ -55,7 +55,7 @@
   "PX2"
  ],
  "n_parts": 212,
- "n_faces": 340140,
+ "n_faces": 340166,
  "parts": [
   {
    "node": "Bolt_B250_B250#1",
@@ -420,7 +420,7 @@
      18.801
     ]
    ],
-   "faces": 2842,
+   "faces": 2840,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -650,7 +650,7 @@
      36.0
     ]
    ],
-   "faces": 6218,
+   "faces": 6192,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1571,7 +1571,7 @@
      23.0
     ]
    ],
-   "faces": 4018,
+   "faces": 4036,
    "material_class": "aluminium",
    "sldmat_material": "6061-T6 (SS)",
    "material_provenance": "measured",
@@ -1595,7 +1595,7 @@
      23.0
     ]
    ],
-   "faces": 4316,
+   "faces": 4324,
    "material_class": "aluminium",
    "sldmat_material": "6061-T6 (SS)",
    "material_provenance": "measured",
@@ -2275,7 +2275,7 @@
      0.025
     ]
    ],
-   "faces": 9702,
+   "faces": 9704,
    "material_class": "aluminium",
    "sldmat_material": "7075-T6 (SN)",
    "material_provenance": "measured",
@@ -2683,7 +2683,7 @@
      16.592
     ]
    ],
-   "faces": 964,
+   "faces": 974,
    "material_class": "wood",
    "sldmat_material": "Teak",
    "material_provenance": "measured",
@@ -2707,7 +2707,7 @@
      16.581
     ]
    ],
-   "faces": 942,
+   "faces": 960,
    "material_class": "wood",
    "sldmat_material": "Teak",
    "material_provenance": "measured",
@@ -3570,7 +3570,7 @@
      9.989
     ]
    ],
-   "faces": 2509,
+   "faces": 2507,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"

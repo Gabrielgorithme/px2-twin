@@ -2,7 +2,7 @@
  "task": "CAD-SYNC",
  "date": "2026-12-29",
  "label": "measured from CAD (SolidWorks API, Load)",
- "source": "tools/cad_sync.py, C:\\PX2work\\wt2\\w2\\data\\cad_exports\\2026-12-29_CAD-RESYNC-BOW_raw\\PX2_2026-12-29.STEP",
+ "source": "tools/cad_sync.py, C:\\PX2work\\wt2\\w2\\data\\cad_exports\\2026-12-29_CAD-RESYNC-BOW_raw\\PX2_2026-12-29_b.STEP",
  "load_pose": {
   "axle_B": [
    -65.3015,

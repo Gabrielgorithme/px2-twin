@@ -2149,13 +2149,13 @@
    "file": "Components/TriggerRight.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 9.125439,
-   "volume_mm3": 3247.4874,
+   "mass_g": 9.10089,
+   "volume_mm3": 3238.7507,
    "density_g_cm3": 2.81,
    "com_mm": [
-    -1.49881,
-    15.6415,
-    -7.75937
+    -1.52316,
+    15.64016,
+    -7.75906
    ],
    "box_mm": [
     [
@@ -2243,7 +2243,7 @@
      1.0
     ]
    ],
-   "read_s": 0.64,
+   "read_s": 0.61,
    "instances": [
     {
      "name": "A. Slider-1/TriggerRight-1",
@@ -2263,7 +2263,7 @@
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (judged by OTHER-EDGES-CAD)"
+   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (Web_Y 17.0 -> 16.85, trigger_gap.json; coordinator 12-29)"
   },
   "Sear": {
    "file": "Components/Sear.SLDPRT",
@@ -2844,13 +2844,13 @@
    "file": "Components/TriggerLeft.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 9.43663,
-   "volume_mm3": 3358.2313,
+   "mass_g": 9.41208,
+   "volume_mm3": 3349.4947,
    "density_g_cm3": 2.81,
    "com_mm": [
-    -1.64481,
-    16.27707,
-    -2.72637
+    -1.66874,
+    16.27743,
+    -2.72664
    ],
    "box_mm": [
     [
@@ -2920,7 +2920,7 @@
      1.0
     ]
    ],
-   "read_s": 0.65,
+   "read_s": 0.6,
    "instances": [
     {
      "name": "A. Slider-1/TriggerLeft-1",
@@ -2940,7 +2940,7 @@
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (judged by OTHER-EDGES-CAD)"
+   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (Web_Y 17.0 -> 16.85, trigger_gap.json; coordinator 12-29)"
   },
   "M3x6": {
    "file": "Fasteners/M3/M3x6.SLDPRT",
@@ -3013,7 +3013,7 @@
     ]
    ],
    "cylinders": [],
-   "read_s": 0.09,
+   "read_s": 0.08,
    "instances": [
     {
      "name": "A. Slider-1/TriggerReleaseBlock-1",
@@ -3033,7 +3033,7 @@
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (judged by OTHER-EDGES-CAD)"
+   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (Web_Y 17.0 -> 16.85, trigger_gap.json; coordinator 12-29)"
   },
   "TriggerBlockDowel": {
    "file": "Components/TriggerBlockDowel.SLDPRT",
@@ -3080,7 +3080,7 @@
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (judged by OTHER-EDGES-CAD)"
+   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (Web_Y 17.0 -> 16.85, trigger_gap.json; coordinator 12-29)"
   },
   "TriggerPivotPin": {
    "file": "Components/TriggerPivotPin.SLDPRT",

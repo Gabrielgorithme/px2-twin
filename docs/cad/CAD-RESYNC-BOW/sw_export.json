@@ -70,49 +70,51 @@
  },
  "TriggerLeft": {
   "cad": "Components/TriggerLeft.SLDPRT",
-  "sha256": "9e21d60d68ec7bd8e89e0d3534d90c6662c353ee42985e14306e008e44a1865e",
+  "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608",
   "mass_props": {
-   "mass_g": 9.43663,
-   "volume_mm3": 3358.2313,
+   "mass_g": 9.41208,
+   "volume_mm3": 3349.4947,
    "density_g_cm3": 2.81,
    "com_mm": [
-    -1.64481,
-    16.27707,
-    -2.72637
+    -1.66874,
+    16.27743,
+    -2.72664
    ]
   },
   "bodies": [
    {
     "name": "Safety keyhole",
-    "volume_mm3": 3358.2313
+    "volume_mm3": 3349.4947
    }
   ],
   "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-BOW\\steps\\TriggerLeft.step",
   "step_ok": true,
-  "step_sha256": "269e5ab23e4a49f8b5b0cf65b640e6886c717b31b0104e96dcf164472ab21ac1"
+  "step_sha256": "d66eaf5a038eb616afe833cf3839482c59754704e9348932107ffb073c092953",
+  "note": "after this task's Web_Y 17.0 -> 16.85"
  },
  "TriggerRight": {
   "cad": "Components/TriggerRight.SLDPRT",
-  "sha256": "2f9a0a12719efb256508d089064df4b2a9f85875e3dd91a0cbc65b31885dddee",
+  "sha256": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23",
   "mass_props": {
-   "mass_g": 9.125439,
-   "volume_mm3": 3247.4874,
+   "mass_g": 9.10089,
+   "volume_mm3": 3238.7507,
    "density_g_cm3": 2.81,
    "com_mm": [
-    -1.49881,
-    15.6415,
-    -7.75937
+    -1.52316,
+    15.64016,
+    -7.75906
    ]
   },
   "bodies": [
    {
     "name": "Mirror1",
-    "volume_mm3": 3247.4874
+    "volume_mm3": 3238.7507
    }
   ],
   "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-BOW\\steps\\TriggerRight.step",
   "step_ok": true,
-  "step_sha256": "d086d189e96912b26c616b03ac7b326431ad13f6384cc21dc35211847ed7e6a5"
+  "step_sha256": "5b7af5a47a3c5325226c45c079eea6a5ee0cc5630a79c28e6ff9364027ed1e38",
+  "note": "after this task's Web_Y 17.0 -> 16.85"
  },
  "Sear": {
   "cad": "Components/Sear.SLDPRT",

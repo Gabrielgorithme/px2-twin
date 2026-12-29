@@ -23,18 +23,18 @@
    "old": "TriggerLeft_2026-12-25.step",
    "volume_mm3_old_new": [
     3395.103,
-    3358.276
+    3349.54
    ],
-   "sw_volume_mm3": 3358.2313
+   "sw_volume_mm3": 3349.4947
   },
   "TriggerRight": {
    "new": "docs/fe/inputs/TriggerRight_2026-12-29.step",
    "old": "TriggerRight_2026-12-25.step",
    "volume_mm3_old_new": [
     3284.296,
-    3247.483
+    3238.746
    ],
-   "sw_volume_mm3": 3247.4874
+   "sw_volume_mm3": 3238.7507
   }
  },
  "halves": {
@@ -74,7 +74,7 @@
     "area_mm2": {
      "-5.25": [
       652.779,
-      642.308
+      640.644
      ],
      "-3.1": [
       120.856,
@@ -94,10 +94,10 @@
      ],
      "0.0": [
       474.903,
-      472.431
+      470.767
      ]
     },
-    "worst_symmetric_difference_mm2": 16.796
+    "worst_symmetric_difference_mm2": 17.633
    }
   },
   "TriggerRight": {
@@ -144,7 +144,7 @@
     "area_mm2": {
      "-10.5": [
       458.389,
-      455.917
+      454.253
      ],
      "-9.95": [
       0.785,
@@ -172,10 +172,10 @@
      ],
      "-5.25": [
       652.896,
-      642.425
+      640.761
      ]
     },
-    "worst_symmetric_difference_mm2": 17.075
+    "worst_symmetric_difference_mm2": 17.912
    }
   }
  },
