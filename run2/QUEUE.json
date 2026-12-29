@@ -1986,13 +1986,13 @@
     "SEAR-STOP-RESOLVE",
     "NUT-CATCH-REAL",
     "CAD-RESYNC-NEXT",
-    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "CAD-RESYNC-HANDLE", "FE-CYL-PLANE",
+    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "CAD-RESYNC-BOW", "FE-CYL-PLANE",
     "BUILD-DOCS-FIX",
     "DRYFIRE-REJUDGE",
     "PLATE-CORNER-FILLET",
     "ALLOWABLE-7075"
    ],
-   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "CAD-RESYNC-HANDLE": "the handle as he will cut it", "FE-CYL-PLANE": "margins free of the wrong clamp",
+   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "CAD-RESYNC-BOW": "the handle and the bow as he will cut them", "FE-CYL-PLANE": "margins free of the wrong clamp",
     "STRING-PATH-REAL": "slider plates and cams are cut only if the string does not rub on them",
     "SEAR-STOP-RESOLVE": "the sear is only ready to cut with this number",
     "NUT-CATCH-REAL": "a possible hang at the shot is settled before he cuts",
@@ -3719,16 +3719,14 @@
     "POSTS-SCREWS-CAD",
     "BOW-EDITS-CAD",
     "OTHER-EDGES-CAD",
-    "TENSIONER-CHAMFER-CAD",
-    "CAD-RESYNC-HANDLE"
+    "TENSIONER-CHAMFER-CAD"
    ],
    "dep_reason": {
     "HANDLE-LOOK-CAD": "the handle's soft edges come in with the same read",
     "POSTS-SCREWS-CAD": "the posts and screws it reads in",
     "OTHER-EDGES-CAD": "changes parts the twin shows",
     "BOW-EDITS-CAD": "the parts it reads in",
-    "TENSIONER-CHAMFER-CAD": "the changed tensioner",
-    "CAD-RESYNC-HANDLE": "the same data files and scripts"
+    "TENSIONER-CHAMFER-CAD": "the changed tensioner"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
    "title": "The changed bow reaches the twin",

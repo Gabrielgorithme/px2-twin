@@ -29,5 +29,8 @@ From BOW-EDITS-CAD's audit (passed, 12-28 22:13): `px2_twin/effort/rows.json`, `
 
 HANDLE-LOOK-CAD (soft edges on the handle's bow piece and perhaps other handle parts) is read in here, after CAD-RESYNC-HANDLE brought in the handle itself.
 
-## Remove the temporary exemption (coordinator, 12-29)
-CAD-RESYNC-HANDLE merges with the bow's own parts still behind their CAD (BOW-EDITS-CAD, OTHER-EDGES-CAD and POSTS-SCREWS-CAD changed them; this task reads them in). For that, rows in `data/cad_sync/` carry `waits_for: CAD-RESYNC-BOW`, for the bow files named there only. Read the parts in, then delete every one. Done when `git grep waits_for -- data` is empty and `merge_problems` is empty for your branch without any exemption.
+## Takes over CAD-RESYNC-HANDLE's branch (coordinator, 12-29 01:40)
+The handle's read-in is finished on branch `run2/CAD-RESYNC-HANDLE` but doesn't merge alone: five files the bow lost (mirrored clamp caps, spacers and their screws, nuts, washers) are sources of the same mesh-set and reference rows, and the merge check rightly refuses rows with missing sources. No exemption was given. So:
+1. First step here: `git merge run2/CAD-RESYNC-HANDLE` into this branch, read its handoff, keep its results (224 other nodes identical, draw, latched force and bolt energy identical).
+2. Then this task's own read. Done when no `waits_for` is left in `data/` (the old ones name CAD-RESYNC-HANDLE) and `merge_problems` is empty without any exemption.
+3. The handoff covers both tasks; the full audit judges both. The coordinator closes CAD-RESYNC-HANDLE after this merge.
