@@ -1,0 +1,75 @@
+{
+ "task": "POCKET-RIM-CAD",
+ "date": "2026-12-29",
+ "label": "simulated (read from the CAD, SolidWorks 2025)",
+ "approval": "geometry for margin without asking (Gabriel 12-21); spec run2/specs/POCKET-RIM-CAD.md; SliderBody_SlotMaster added by the coordinator's answer of 12-29",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2026-12-29_CAD-RESYNC-BOW_run2.zip"
+ },
+ "changed_files": {
+  "Components/MirrorSliderBody_MidPlateV2.SLDPRT": {
+   "before": "de10e39e0c2c15639119872e644cb62199cdca1404823ba6f35cc5807602ce35",
+   "after": "3ca2750ba05b4206ccc09c362b2c9474afced0d48a4357ab499bf7edf5f96698"
+  },
+  "Components/SliderBody_MidPlateV2.SLDPRT": {
+   "before": "c675905c7bc64c16a25902e09655e08e5e8a2964ecc22e48f27f534bbb1592ef",
+   "after": "67367131065d6eed5d1843d66681f3db2671d9554b2580b5afa3e008c212d6eb"
+  },
+  "Components/SliderBody_SlotMaster.SLDPRT": {
+   "before": "1f585a2a0cfacd75632398701802f073e8f7a322459a6549f2e49a711a5ecbd5",
+   "after": "eef2da8a530d891634ac154af7275000ecfd995ea9f74fa064fa051743506aa9"
+  }
+ },
+ "dimensions_mm": {
+  "Nose_X@MidPocket@SliderBody_SlotMaster": {
+   "before": 14.2,
+   "after": 14.0
+  }
+ },
+ "volumes_mm3": {
+  "SliderBody_MidPlateV2": {
+   "before": 12629.364,
+   "after": 12625.621,
+   "mass_g": 35.478
+  },
+  "MirrorSliderBody_MidPlateV2": {
+   "before": 12629.359,
+   "after": 12625.616,
+   "mass_g": 35.478
+  }
+ },
+ "same_solid_before_and_after_rebuild": {
+  "FrontLock": {
+   "volume_mm3": 1309.331,
+   "faces": 12,
+   "vertices": 16,
+   "points_sha": "b0d556e83235ae68"
+  },
+  "FrontSpacer": {
+   "volume_mm3": 458.323,
+   "faces": 15,
+   "vertices": 22,
+   "points_sha": "a8d088efa4ec4a59"
+  },
+  "IgliCoating": {
+   "volume_mm3": 675.922,
+   "faces": 21,
+   "vertices": 38,
+   "points_sha": "9269fa518c877951"
+  },
+  "MirrorSliderBody_OutPlateV2": {
+   "volume_mm3": 7883.379,
+   "faces": 55,
+   "vertices": 80,
+   "points_sha": "d38ab33525fc7c61"
+  },
+  "SliderBody_OutPlateV2": {
+   "volume_mm3": 7883.379,
+   "faces": 55,
+   "vertices": 80,
+   "points_sha": "4abdb48da7f9a7cb"
+  }
+ },
+ "rebuild_errors": 0,
+ "files_compared": 215
+}
