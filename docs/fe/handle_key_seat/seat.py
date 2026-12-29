@@ -2,8 +2,10 @@
 The mirrored half models of before (HANDLE-EASY-CAD's saved_fe.py) cannot show one side touching first.
   folded_<tight>_<gap>[_<load>]   both grip halves (his saved STEPs), both long links, the whole key, the short link; 400 N knock at the toe (assumed). The <tight> side's slot sits on
                                   the key, the other side's low flank stands <gap> mm (hundredths) farther off. <load>: percent of the knock
+  foldedK_<tight>_<gap>           the same with his saved key instead of the plan's
   down_<tight>_<gap>              the same with the handle down: the key's hook under the tongue, the other half's slot top <gap> higher
-  downA_, downA60b16_             the lip round along only: one arc in the side view, R60, highest 1.6 behind the front end
+  downA_, downA60b16_             the lip round along only: one arc in the side view, R60, highest 1.6 behind the front end; downA60b16e10_: its long edges round too, R1.0
+  downBb11_                       downB_ with its highest point 1.1 behind the front end
   downR_, downC_, downB_          the same with the bow tongue's lip shaped: its long edges R1.0; crowned across R100; round both ways (across R100, along R60, highest 1.6 behind the front end)
 The body numbers: 0 left half, 1 left long link, 2 key, 3 right half, 4 right long link, 5 short link, 6 the tongue (down only).
 Differences from the half models: the short link is a body, so nothing holds the butt and the key carries what the statics say (no x 1.17; `moment_check` = carried / statics);
@@ -92,9 +94,19 @@ TRIM = {"folded": (9.5, 9.1), "down": (9.7, 8.6)}                   # u from pin
 SPOT = {"folded": (12.0, -3.5, 7.0), "down": (23.6, 13.2, 6.0)}      # u, t from pin B and |y| where the key presses in a half's slot
 
 
-def solids(how, tight, gap, r=0.0, along=None):
-    """along = (radius along the lip, mm the highest line stands behind the flat's front end): one arc in the side view, straight across (downA_)"""
-    f = OUT / f"{how}{'A%g_%g' % along if along else 'B' if r == BARREL else 'C' if r > 5 else 'R' if r else ''}_{tight}_{round(gap * 1000):03d}.brep"
+def saved_key():
+    """the y > 0 half of his saved key (HandleKey.step, its own axes: u, y, t from pin B), placed as drawn. The plan's key has a sharp 0.2 mm step at the foot of the first bar where his has an R1.0"""
+    k = [e for e in gmsh.model.occ.importShapes(str(ROOT / "scratch/easy_cad/HandleKey.step")) if e[0] == 3]
+    o, u, t = (np.array(L.loc(*q)) for q in ((0, 0), (1, 0), (0, 1)))
+    u, t = u - o, t - o
+    gmsh.model.occ.affineTransform(k, [u[0], 0, t[0], o[0], 0, 1, 0, 0, u[1], 0, t[1], o[1]])
+    far = gmsh.model.occ.addBox(-600, -60, -300, 600, 60, 500)
+    return [q for q in gmsh.model.occ.cut(k, [(3, far)])[0] if q[0] == 3][0]
+
+
+def solids(how, tight, gap, r=0.0, along=None, cad=False):
+    """along = (radius along the lip, mm the highest line stands behind the flat's front end, round of the long edges or 0): one arc in the side view, straight across (downA_)"""
+    f = OUT / f"{how}{'A' + '_'.join('%g' % q for q in along if q) if along else ('B' if BACK == 1.6 else f'B{BACK:g}') if r == BARREL else 'C' if r > 5 else 'R' if r else ''}{'K' * cad}_{tight}_{round(gap * 1000):03d}.brep"
     half = E.case("lock_folded" if how == "folded" else "tongue_down", 0.2, 1.0)["geometry"]["brep"]
     right, short = E.saved("right"), short_whole(how == "folded")
     if f.exists():
@@ -107,6 +119,8 @@ def solids(how, tight, gap, r=0.0, along=None):
     keep = [b[0], b[1]]
     br, sh = vol(right), vol(short)
     hk = b[2] if how == "folded" else b[3]                         # the solved half key and its mirror: the key file's own far side meshes with flat elements
+    if cad:
+        hk = saved_key()
     c, w = np.array(L.loc(TRIM[how][0], 0.0)), 12.0                      # the wedge's tip 0.3 shorter, outside the halves: 1.5 mm in front of where it presses, and it takes away a sliver no mesh gets round
     t = occ.addBox(c[0] - w, TRIM[how][1], c[1] - w, w, 20.0, 2 * w)
     occ.rotate([(3, t)], c[0], 0, c[1], 0, 1, 0, -math.radians(L.D["key_deg"]))
@@ -141,13 +155,17 @@ def solids(how, tight, gap, r=0.0, along=None):
             tool = []
             at = lambda y, dn: occ.addPoint(p0[0] + dn * n[0], y, p0[1] + dn * n[1])
             if r == BARREL or along:                               # round both ways: along the lip R60 (part of the outline), across R100, highest BACK behind the flat's front end
-                BARREL_, back = along or (BARREL, BACK)
+                BARREL_, back, e = along or (BARREL, BACK, 0.0)
                 w, m = 4.3, p1 - back * d
                 at = lambda y, dn: occ.addPoint(m[0] + dn * n[0], y, m[1] + dn * n[1])
                 q = [at(-w, (CROWN ** 2 - w * w) ** 0.5 - CROWN), at(0, 0), at(w, (CROWN ** 2 - w * w) ** 0.5 - CROWN), at(w, 1), at(-w, 1)]
                 if along:
                     q = [at(-w, 0), at(0, 0), at(w, 0), at(w, 1), at(-w, 1)]
-                w = [occ.addLine(q[i], q[i + 1]) for i in (0, 1)] + [occ.addLine(q[i], q[j]) for i, j in ((2, 3), (3, 4), (4, 0))] if along else [occ.addCircleArc(q[0], at(0, -CROWN), q[1]), occ.addCircleArc(q[1], at(0, -CROWN), q[2])] + [occ.addLine(q[i], q[j]) for i, j in ((2, 3), (3, 4), (4, 0))]
+                if e:                                              # the same arc with its long edges round
+                    q = [at(*p) for p in ((-4 + e, 0), (4 - e, 0), (4, -e), (5, -e), (5, 1), (-5, 1), (-5, -e), (-4, -e))]
+                    w = [occ.addLine(q[0], q[1]), occ.addCircleArc(q[1], at(4 - e, -e), q[2])] + [occ.addLine(q[i], q[i + 1]) for i in range(2, 7)] + [occ.addCircleArc(q[7], at(-4 + e, -e), q[0])]
+                else:
+                    w = [occ.addLine(q[i], q[i + 1]) for i in (0, 1)] + [occ.addLine(q[i], q[j]) for i, j in ((2, 3), (3, 4), (4, 0))] if along else [occ.addCircleArc(q[0], at(0, -CROWN), q[1]), occ.addCircleArc(q[1], at(0, -CROWN), q[2])] + [occ.addLine(q[i], q[j]) for i, j in ((2, 3), (3, 4), (4, 0))]
                 f0 = occ.addPlaneSurface([occ.addCurveLoop(w)])
                 c = m - BARREL_ * n
                 sgn = 1 if np.cross([0, 1, 0], [n[0], 0, n[1]]) @ [d[0], 0, d[1]] > 0 else -1      # turning about +y carries the top forward or back
@@ -182,6 +200,8 @@ def solids(how, tight, gap, r=0.0, along=None):
     info["drawn_gap_mm"] = {k: round(v, 4) for k, v in gaps.items()}
     if how == "folded":                                            # slide the key in along its wedge's face until the tight side has the 0.011 of the plan's solve
         pw, nw = flank(order[2], np.array([-316.06, 11.55, -33.0]))
+        if cad:                                                    # his key's wedge is not a plain flat for gmsh: the same direction as the plan's
+            nw = np.array([0.1392, 0.0, 0.9903])
         a, w = nk[[0, 2]] / np.linalg.norm(nk[[0, 2]]), nw[[0, 2]] / np.linalg.norm(nw[[0, 2]])
         v = np.linalg.solve(np.array([a, w]), [gaps[tight] - 0.011, 0.0])
         occ.translate([order[2]], v[0], 0, v[1])
@@ -243,13 +263,17 @@ def solids(how, tight, gap, r=0.0, along=None):
 
 def case(name, z=1.0):
     how, tight, gap, *load = name.split("_")
-    along = None
+    cad, how = how == "foldedK", how.replace("foldedK", "folded")
+    global BACK
+    along, BACK = None, 1.6
+    if how.startswith("downBb"):                                   # downBb11: the barrel's highest point 1.1 behind the front end instead of 1.6 (a setting-up error)
+        how, BACK = "downB", float(how[6:]) / 10
     if how.startswith("downA"):                                    # downA, or downA60b16: radius, tenths behind the front end
-        a, b = (how[5:] or "60b16").split("b")
-        how, along = "down", (float(a), float(b) / 10)
+        a, b, e = ((how[5:] or "60b16") + "e0").replace("b", "e").split("e")[:3]
+        how, along = "down", (float(a), float(b) / 10, float(e) / 10)
     r = {"R": ROUND, "C": CROWN, "B": BARREL}.get(how[-1], 0.0)
     how = how.rstrip("RCB")
-    f, info = solids(how, tight, float(gap) / 100, r, along)
+    f, info = solids(how, tight, float(gap) / 100, r, along, cad)
     c = E.case("lock_folded" if how == "folded" else "tongue_down", 0.2, z)
     fold, t = how == "folded", SIDES[tight]
     bone, link = {1: 0, -1: 3}, {1: 1, -1: 4}
@@ -305,7 +329,7 @@ def case(name, z=1.0):
     if not fold:                                                   # the lip's two edges, where a tilted hook presses
         fine += [{"at": [x, s * 3.7, z], "r": 0.9, "h": 0.3 if s == t else 0.5} for s in (1, -1) for x, z in ((-303.2, -31.3), (-304.6, -30.9))] if r != BARREL and not along else [{"at": [-304.6, y, -30.8], "r": 0.9, "h": 0.22} for y in (0.0, 0.8 * t)] + [{"at": [-303.6, 0.5 * t, -31.1], "r": 0.6, "h": 0.25}]
     if along:                                                      # straight across: a tilted hook presses toward the edges too
-        fine += [{"at": [-304.6, y * t, -30.8], "r": 0.9, "h": 0.22} for y in (-3.7, -2.4, 2.4, 3.7)] + [{"at": [-303.6, y * t, -31.1], "r": 0.6, "h": 0.25} for y in (-3.7, 3.7)]
+        fine += [{"at": [-304.6, y * t, -30.8], "r": 0.9, "h": 0.22} for y in ((-3.7, -2.4, 2.4, 3.7) if not along[2] else (2.4, 3.2))] + [{"at": [-303.6, y * t, -31.1], "r": 0.6, "h": 0.25} for y in ((-3.7, 3.7) if not along[2] else (3.2,))]
     fine += [{"at": v3(q, 0.0), "r": 6.0, "h": 1.2} for q in (L.A, a0)]      # the short link's bores, else too coarse to be found
     c |= {"name": f"seat_{name}", "geometry": {"brep": str(f)}, "material": ["7075-T6"] * (6 if fold else 7), "fix": fix, "ties": ties, "contacts": con, "loads": loads, "refine": fine + coarse, "h": (3.6 if fold else 2.4) * z, "curvature": 5}
     return c
