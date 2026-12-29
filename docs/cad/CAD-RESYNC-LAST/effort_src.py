@@ -35,11 +35,13 @@ def regions(X):
 
 
 def cam():
-    d, out = J("docs/cad/CAM-FLOW-CAD/fe.json"), {}
+    """BOW-FIELDS 12-29: the solves of the cam with Gabriel's dot stand beside those of the cam before it; the largest of all counts."""
+    d, dot, out = J("docs/cad/CAM-FLOW-CAD/fe.json"), J("docs/fe/bow_fields/fe.json"), {}
     for case, (tp, ts) in LOADS.items():
-        out[case] = {"Tp_N": tp, "Ts_N": ts, "fe_keys": [d[f"cf1_{case}_{m}"]["key"] for m in ("mid", "fine")], "MPa": {}, "both_meshes": {}}
-        for m in ("mid", "fine"):
-            f = fe.load(d[f"cf1_{case}_{m}"]["key"]).fields()
+        keys = [d[f"cf1_{case}_{m}"]["key"] for m in ("mid", "fine")] + [dot[f"dot_{case}_{m}"]["key"] for m in ("mid", "fine") if f"dot_{case}_{m}" in dot]
+        out[case] = {"Tp_N": tp, "Ts_N": ts, "fe_keys": keys, "MPa": {}, "both_meshes": {}}
+        for key in keys:
+            f = fe.load(key).fields()
             v, X = f["vm"] if "vm" in f else f["vm_MPa"], R.B_to_part(f["nodes"])
             ok = ~R.strip(X) if hasattr(R, "strip") else np.ones(len(X), bool)
             for n, g in regions(X).items():
