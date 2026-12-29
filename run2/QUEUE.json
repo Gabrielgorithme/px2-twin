@@ -4376,6 +4376,52 @@
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "light"
+  },
+  {
+   "id": "FOLDER-PLAN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [
+    "CUT-GATE"
+   ],
+   "dep_reason": {
+    "CUT-GATE": "Gabriel 12-29: when no other task is left"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "What is in the PX2 and PX2work folders, and where each thing should live",
+   "spec": "run2/specs/FOLDER-PLAN.md",
+   "acceptance": [
+    "Every top-level entry of both folders has a word and a reason, every move its references and its way back, nothing moved yet, one picture of the new layout."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "quick"
+  },
+  {
+   "id": "FOLDER-CLEANUP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 1,
+   "deps": [
+    "FOLDER-PLAN"
+   ],
+   "dep_reason": {
+    "FOLDER-PLAN": "the list of moves, seen by Gabriel once"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_stale.py",
+   "title": "Both folders in order, by the plan",
+   "spec": "run2/specs/FOLDER-CLEANUP.md",
+   "acceptance": [
+    "Every planned move done and logged with hashes, nothing deleted, twin starts, PX2 opens with 0 errors, a README at the top of each folder."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 20,
+   "audit": "full"
   }
  ]
 }
