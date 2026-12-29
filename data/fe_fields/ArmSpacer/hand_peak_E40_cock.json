@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "ArmSpacer#1",
- "mesh_set": "px2_2026-12-27",
- "glb_sha256": "531d99337f2ba1933a8c59c3ad2d18e896e29a835f27cfdc18ae0b9420aca23c",
+ "mesh_set": "px2_2026-12-29",
+ "glb_sha256": "6d18fc5efff0cdbf3b111bdb1747c226d1744e8b130859d57058862415e38bd9",
  "n_vertices": 552,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "9c4419d662604a31dd26dc77f30e21cc99bb938acdf068a39a11468b195d3211",
+ "vertices_sha256": "ef6a0a53832ebd264a5cec674e29e0ad1ec8b33b6dd7d2555807ba8a0652d7aa",
  "load_case": "hand_peak_E40_cock",
  "case_group": "latched",
  "load_applied": "hand force 105.4 N on the top face (fingers pulling the lever), both end faces clamped to the lever plates; carriage_statics p2_pick hand peak, E35 x 40/35",
@@ -60,10 +60,8 @@
    "vertices": [
     458,
     459,
-    460,
     472,
-    473,
-    474
+    473
    ]
   },
   {
@@ -125,10 +123,8 @@
    ],
    "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes",
    "vertices": [
-    80,
     81,
     82,
-    492,
     493,
     494
    ]
@@ -158,10 +154,8 @@
    ],
    "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes",
    "vertices": [
-    465,
     466,
     467,
-    479,
     480,
     481
    ]
@@ -227,10 +221,8 @@
    "vertices": [
     73,
     74,
-    75,
     485,
-    486,
-    487
+    486
    ]
   },
   {
@@ -313,14 +305,14 @@
   "sampling": "surface_point",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
   "nearest_vertex_vm_MPa": 2.02,
-  "nearest_vertex_dist_mm": 1.2
+  "nearest_vertex_dist_mm": 1.201
  },
  "part_max": {
   "vm_MPa": 6.19,
   "at_B": [
    -6.437,
    4.5,
-   -1.745
+   -1.744
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -330,7 +322,7 @@
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 1.2,
+  "nearest_vertex_to_fe_peak_mm": 1.201,
   "peak_gap_mm": 0.001,
   "peak_surface_dist_mm": 0.0007,
   "element_size_at_peak_mm": 0.14,
@@ -340,19 +332,10 @@
   "peak_projected_to_vertex": false,
   "n_matching_points": 56,
   "n_surface_points": 490,
-  "max_rel_diff_pct": 0.0,
-  "p95_rel_diff_pct": 0.0,
+  "max_rel_diff_pct": 0.07,
+  "p95_rel_diff_pct": 0.06,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.125
- },
- "unmasked_part_max": {
-  "vm_MPa": 6.19,
-  "at_B": [
-   -6.437,
-   4.5,
-   -1.745
-  ],
-  "n_masked_vertices": 49
  },
  "bc_regions": [
   {
@@ -433,19 +416,13 @@
     89,
     90,
     91,
-    92,
     93,
     94,
-    95,
-    96,
     97,
     98,
     99,
-    100,
     101,
     102,
-    103,
-    104,
     105,
     106,
     107,
@@ -465,12 +442,8 @@
     121,
     122,
     123,
-    124,
-    125,
     126,
     127,
-    128,
-    129,
     130,
     131,
     132,
@@ -564,12 +537,8 @@
     220,
     221,
     222,
-    223,
-    224,
     225,
     226,
-    227,
-    228,
     229,
     230,
     231,
@@ -685,18 +654,14 @@
     341,
     342,
     343,
-    344,
-    345,
     346,
     347,
     348,
     349,
-    350,
     351,
     352,
     353,
     354,
-    355,
     356,
     357,
     358,
@@ -815,5 +780,14 @@
     551
    ]
   }
- ]
+ ],
+ "unmasked_part_max": {
+  "vm_MPa": 6.19,
+  "at_B": [
+   -6.437,
+   4.5,
+   -1.744
+  ],
+  "n_masked_vertices": 41
+ }
 }

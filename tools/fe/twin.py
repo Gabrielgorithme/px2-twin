@@ -1066,7 +1066,7 @@ def target_rotation(entry: dict, part: str):
 def _unmasked_fe_governing_peak(result: dict, f: dict, nodes: np.ndarray, tets: np.ndarray, vm: np.ndarray,
                                 used: np.ndarray, nc_fe_mask: np.ndarray, mirror_y: bool,
                                 mirror_z: float | None = None, mirror_y0: float = 0.0,
-                                t_B: np.ndarray | None = None, rot=None) -> tuple[np.ndarray, float, float]:
+                                t_B: np.ndarray | None = None, rot=None, body: int | None = None) -> tuple[np.ndarray, float, float]:
     """Recompute the FE governing peak (p_fe, fe_peak_vm, h_at_peak) on body outside nc_fe_mask when result['peak_at']
     itself falls inside a registered not_converged singular region."""
     from scipy.spatial import cKDTree
@@ -1088,13 +1088,18 @@ def _unmasked_fe_governing_peak(result: dict, f: dict, nodes: np.ndarray, tets: 
             except (ValueError, OSError):
                 saved_case = None
 
-    if saved_case and saved_case.get("peak_in"):
+    # a window drawn on another body of the solve says nothing about this one (CAD-RESYNC-BOW: the arm's window, z up to 20, cut the
+    # cable knob at its lower face and named 208 MPa there; the knob's own highest is 280)
+    win = (saved_case or {}).get("peak_in")
+    if isinstance(win, dict) and body is not None and win.get("body") is not None and int(win["body"]) != int(body):
+        win = None
+    if win:
         pts_unmirrored = _unplace(nodes[used], rot, t_B)
         if mirror_y:
             pts_unmirrored[:, 1] = 2.0 * float(mirror_y0) - pts_unmirrored[:, 1]
         if mirror_z is not None:
             pts_unmirrored[:, 2] = 2.0 * float(mirror_z) - pts_unmirrored[:, 2]
-        fe_ok &= node_mask(pts_unmirrored, saved_case["peak_in"])
+        fe_ok &= node_mask(pts_unmirrored, win)
 
     if skip > 0.0 and "disp" in f:
         allf = tets[:, FACES].reshape(-1, 6)
@@ -1404,7 +1409,7 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     if fe_peak_masked:
         p_fe, fe_peak_vm, h_peak = _unmasked_fe_governing_peak(
             result, f, nodes, tets, vm, used, nc_fe_mask, mirror_y=mirror_y, mirror_z=mirror_z, mirror_y0=mirror_y0,
-            t_B=t_B, rot=rot,
+            t_B=t_B, rot=rot, body=int(body),
         )
 
     # check 1, the governing peak (outside any registered not_converged singular regions and away from held faces):

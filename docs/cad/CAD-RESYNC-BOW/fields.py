@@ -1,0 +1,144 @@
+"""CAD-RESYNC-BOW: the twin's stress pictures after the 12-28 and 12-29 edits. New here: the solid limb clamp, the chamfered Tensioner and the two carriage plates and the slotted bush, each a solve of the
+saved shape. The knobs and rear holders keep their solves (same shape, drawn with a finer mesh). Every other part edited since its solve keeps its picture, marked "older shape".
+
+    python docs/cad/CAD-RESYNC-BOW/fields.py entries      -> data/fe_fields/manifest.d/CAD-RESYNC-BOW.json (older entries stay in their files, superseded)
+    python docs/cad/CAD-RESYNC-BOW/fields.py plate        -> the inner plates' entry in FE-MOVE.json (after plate_solve.py and plate_stations.py)
+    python docs/cad/CAD-RESYNC-BOW/fields.py shapes       -> field_shapes.json (after the export)
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+sys.path.insert(0, str(REPO))
+from tools.fe import field_shape as F  # noqa: E402
+from tools.fe.case import settings  # noqa: E402
+from tools.fe.twin import manifest_entries  # noqa: E402
+
+TASK, SET, NEXT = "CAD-RESYNC-BOW", "px2_2026-12-29", "BOW-FIELDS"
+MAN = REPO / f"data/fe_fields/manifest.d/{TASK}.json"
+J = lambda p: json.loads((REPO / p).read_text(encoding="utf-8"))  # noqa: E731
+SY, FAT = (460.0, "7075-T6 Sy 460 MPa (rows.json)"), (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)")
+NEW = {"LimbClamp": "docs/cad/BOW-EDITS-CAD/LimbClamp_cad.step", "Tensioner": "docs/cad/CAD-RESYNC-BOW/steps/Tensioner.step", "PlateSliderV3": "docs/cad/CAD-RESYNC-BOW/steps/PlateSliderV3.step"}
+GONE = "FrontLimbHolder"                                   # 4 mm of 6061 in its solve, 6 mm of 7075 in his CAD: neither its shape nor its limit says anything of today's part
+WHY = "solved on the part before the edits of 12-28 and 12-29; replaced by the entry below (CAD-RESYNC-BOW)"
+PRESS = "contact pressure under the axle, all compression: the accepted mark, not judged on von Mises (docs/handoffs/BOW-EDITS-CAD.md)"
+POSTS = "the front limb posts since 12-29: pins instead of screws, thicker back, round foot (POSTS-SCREWS-CAD); judged in docs/handoffs/POST-ONE-KIND.md"
+MID = "since 12-28 the trigger pocket's front is redrawn, the front screw is gone and the neck is 0.5 mm thicker; neck judged in docs/handoffs/EAR-AND-NECK.md"
+ARM = "since 12-28 a ring at the crank hole, a bigger hub and blind holes; hinge hole judged in docs/cad/BOW-EDITS-CAD/arm_fe.json (u 0.87 at one node at the rear stop)"
+OUTER = "since 12-28 a leftover circle, the hinge hole's edge round 0.3 and the lower front pin's hole (0.2 % of the metal)"
+OLDER = {"LeftCam": "Gabriel's dot, 4.0 x 0.6 on the string side, since 12-28 (0.1 % of the metal, away from the grooves; its own margin 1.64 in a dry fire)",
+         "SliderBody_OutPlateV2": OUTER, "PlateArm": ARM, "PlateArm_ M": ARM, "PlateMidarmV2": MID, "PlateMidarmV2_M": MID,
+         "ArmSpacer": "magnet pocket 2.2 deep instead of 2.8 since 12-28; 2 MPa in it",
+         "TopCylLimbRetainer": POSTS, "BottomCylLimbRetainer": POSTS,
+         "Sear": "0.3 mm pads inside the roller's pocket since 12-28; solved with them, the axle's bore falls from u 0.78 to 0.67, the highest spot stays 0.77 (docs/handoffs/SMALL-PARTS.md)",
+         "TriggerLeft": "lower tip, front corner and web edge redrawn 12-28 and 12-29, away from the pin's cheek", "TriggerRight": "lower tip, front corner and web edge redrawn 12-28 and 12-29, away from the pin's cheek",
+         "RiserLeft": "the rear holder's pin holes (12-27) and the front posts' pins and flat (12-29); u 0.48 at the rear holes in a dry fire (docs/dryfire/holder_pinhole)"}
+older = lambda name: OLDER.get(name) or OLDER.get(name.removeprefix("Mirror")) or OLDER.get(name.replace("Right", "Left"))  # noqa: E731
+
+
+def place(part, off):
+    """rotate_B and translate_B that put a solve made in the part's own frame (shifted by off) where the CAD read has the part."""
+    t = np.array(J("data/cad_sync/records/2026-12-29_resyncbow.json")["parts"][part]["instances"][0]["transform"], float)
+    u, _, v = np.linalg.svd(t[:9].reshape(3, 3).T)
+    R = u @ v
+    assert np.linalg.det(R) > 0 and np.abs(R - t[:9].reshape(3, 3).T).max() < 1e-4
+    return {"rotate_B": {"R": R.round(9).tolist(), "about": [0.0, 0.0, 0.0], "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"},
+            "translate_B": (t[9:12] - R @ np.array(off)).round(6).tolist()}
+
+
+def entries():
+    c, t, p = J("docs/cad/BOW-EDITS-CAD/clamp_fe.json"), J(f"docs/cad/{TASK}/tensioner_solve.json"), J("docs/cad/CARRIAGE-TOOTH-CAD/fe_final.json")["rows"]
+    off = [0.0, 0.1, 0.0]                                # the clamp solve's part sits 0.1 up in y of the drawn one
+    clamp = {"part": "LimbClamp#1", **place("LimbClamp", off), "body": 0, "fe_key": c["shot:2.0"]["key"], "load_case": "shot_190gr_E37_axle2020_solid", "case_group": "shot_peak",
+             "allowable_MPa": FAT[0], "allowable_name": FAT[1], "load": "axle 2020 N in the design shot (190 gr, limb E 37)",
+             "source": "BOW-EDITS-CAD's contact solve of the one-piece clamp as saved in his CAD, docs/cad/BOW-EDITS-CAD/clamp_fe.json shot, one density. Largest tension 223 MPa at the hole's floor, u 0.66",
+             "scaling": {"mode": "none", "channel": "axle_N", "ref_load_N": 2020.0, "ref_source": "docs/ballistics/cord/loads.json", "valid_u_max": 1.0, "note": "the axle presses on a small patch that grows with the load: solved at 2020 N only"},
+             "not_converged": [{"where": w, "at_B": q, "radius_mm": r, "note": n} for w, q, r, n in (
+                 ("the patch the axle presses at its hole's floor", [11.5, -5.5, -9.9], 3.0, PRESS), ("the patch the axle presses, far edge", [13.0, -7.4, -9.8], 1.7, PRESS), ("the hole's mouth, where the bent axle presses", [8.6, -9.9, -16.0], 2.8, PRESS),
+                 ("the solve's own hold at the outer corner (not a real load)", [19.0, -5.2, -16.6], 3.2, "a small ball is kept from drifting there; nothing on the crossbow does"))],
+             "display_mesh": False, "display_mesh_note": "twin-vertex field", "peak_to_nearest_vertex": "fe_node",
+             "mirror_parts": [{"part": "LimbClamp_Lower#1", **place("LimbClamp@Lower", off)}, {"part": "MirrorLimbClamp#1", "mirror_z": 0.0, **place("MirrorLimbClamp", off)},
+                              {"part": "MirrorLimbClamp1_Lower#1", "mirror_z": 0.0, **place("MirrorLimbClamp1@Lower", off)}]}
+    out = [clamp]
+    joint = [{"where": f"knob joint ({i} of 3), {'+' if s > 0 else '-'}y side", "at_B": [-189.5, (38.55 if s > 0 else -38.65), z], "radius_mm": 12.0, "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"}
+             for i, z in enumerate((9.0, 14.0, 19.0), 1) for s in (1, -1)]
+    held = [{"where": f"edge of the held face, {s}y side", "at_B": [-230.54, y, 22.0], "radius_mm": 2.0, "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"} for s, y in (("+", 10.5), ("-", -10.6))]
+    for n, (lc, group, load, (al, name)) in {"shot": ("shot_190gr_1416N_chamfer", "shot_peak", "cable 1416 N, direction [0.753, 0.658], the design shot (190 gr, limb E 37)", FAT),
+                                             "latched": ("latched_580N_chamfer", "latched", "cable 580 N, direction [0.904, 0.427], bow latched", FAT),
+                                             "dry": ("dry_fire_5050N_chamfer", "dry_fire", "cable 5050 N, direction [0.753, 0.658], one dry fire (rule 28)", SY)}.items():
+        src = f"the arm alone, linear, on his part of 12-29, docs/cad/{TASK}/tensioner_solve.py {n}; one density"
+        if n == "dry":
+            src += f". Rear corner {t[n]['max_vm_MPa']['rear corner']:.0f} MPa here, 359 in the contact solve of the whole joint on two meshes, which is the one judged (u 0.78, docs/dryfire/parts/chamfer.json)"
+        out.append({"part": "Tensioner#1", "sym_y": -0.05, "body": 0, "fe_key": t[n]["key"], "load_case": lc, "case_group": group, "allowable_MPa": al, "allowable_name": name, "load": load + "; solved on the arm alone", "source": src,
+                    "scaling": {"mode": "linear", "channel": "Ts_N", "ref_load_N": t[n]["Ts_N"], "ref_source": f"docs/cad/{TASK}/tensioner_solve.json", "ratio_check": None, "valid_u_max": 1.0, "note": "linear elastic, away from the knob joint"},
+                    "not_converged": joint + held, "display_mesh": False, "display_mesh_note": "Half model (cut at y -0.05): the twin-vertex field is drawn on both halves, as for the fields it replaces.", "peak_to_nearest_vertex": "bore_wall"})
+    for part, k, dy in (("PlateSliderV3#1", "L", 0.1), ("PlateSliderV3_M#1", "R", -0.1)):
+        q = p[k]
+        out.append({"part": part, "translate_B": [0.0, dy, 0.0], "body": 0, "fe_key": q["key"], "load_case": "latched_rear_stop_E37_tooth", "case_group": "latched", "allowable_MPa": FAT[0], "allowable_name": FAT[1],
+                    "load": "string on the tooth, 208.7 N back and 144.0 N inward per side; rear stop, limb E 37",
+                    "source": f"CARRIAGE-TOOTH-CAD: the plate as saved 12-29, docs/cad/CARRIAGE-TOOTH-CAD/fe_final.json {k}, two densities; lane corner {q['lane_corner']['MPa']:.0f} MPa, u {q['lane_corner']['u']:.2f}",
+                    "scaling": {"mode": "linear", "channel": "hook_N", "ref_load_N": 2 * q["load_N"][0], "ref_source": "docs/cad/CARRIAGE-TOOTH-CAD/fe_final.json", "ratio_check": None, "valid_u_max": 1.0, "note": "tooth load is the string on the hooks per side"},
+                    "not_converged": [], "display_mesh": False, "display_mesh_note": "drawn on the twin's own vertices, as the field it replaces", "peak_to_nearest_vertex": "fe_node"})
+    old, q = next(e for e in J("data/fe_fields/manifest.d/FE-KNOB.json")["entries"] if e["part"] == "EccentricBush#1"), J(f"docs/cad/{TASK}/bush_solve.json")
+    out.append({**old, "fe_key": q["key"], "load_case": "trigger_overtravel_45N_bush_slot", "not_converged": [], "peak_to_nearest_vertex": "fe_node",
+                "source": f"docs/cad/{TASK}/bush_solve.py: FE-KNOB's load on the bush with one straight slot, saved 12-28; {q['peak_vm_MPa']:.1f} MPa, u 0.02, last refinement {q['change_pct']:+.0f} % (far below any limit)"})
+    mine = {(e["part"], e["load_case"]) for e in out}
+    if MAN.exists():
+        sup = J(MAN.relative_to(REPO))["supersedes"]
+    else:
+        names = {"LimbClamp", "EccentricBush", "Tensioner", "PlateSliderV3", "PlateSliderV3_M"}
+        sup = [{"part": e["part"], "load_case": e["load_case"], "why": WHY} for e in manifest_entries() if e["part"].split("#")[0] in names and (e["part"], e["load_case"]) not in mine]
+        sup += [{"part": e["part"], "load_case": e["load_case"], "why": "a 4 mm holder of 6061: since 12-29 it is 6 mm of 7075 with rounds and four M4 (POSTS-SCREWS-CAD); no picture until it is solved again (CAD-RESYNC-BOW)"}
+                for e in manifest_entries() if e["part"].split("#")[0] == GONE]
+    MAN.write_text(json.dumps({"supersedes": sup, "entries": out}, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(len(out), "entries,", len(sup), "superseded;", len(manifest_entries()), "in all")
+
+
+def plate():
+    """The inner plates' moving-load field, in place in FE-MOVE.json as before (a part and load case is registered once): plate_solve.py and plate_stations.py."""
+    q, cache = J(f"docs/cad/{TASK}/plate_solve.json")["cases"]["midplateV2_station"], "moving_midplate_v9"
+    meta = json.loads((settings()["cache"] / cache / "meta.json").read_text(encoding="utf-8"))
+    assert meta["mesh_fe_key"] == q["key"]
+    diff = (meta.get("reference_vs_ccx") or {}).get("diff_pct", float("nan"))
+    path = MAN.parent / "FE-MOVE.json"
+    d = json.loads(path.read_text(encoding="utf-8"))
+    (e,) = [e for e in d["entries"] if e["part"] == "SliderBody_MidPlateV2#1"]
+    if e["fe_key"] != q["key"]:
+        old = e["fe_key"]
+        e["fe_key"], e["scaling"]["station_cache"] = q["key"], cache
+        e["load"] = e["load"].replace("px2_2026-12-27 plates", "px2_2026-12-29 plates")
+        e["scaling"]["note"] = e["scaling"]["note"].rstrip(".") + f"; plate of 12-29: station study {q['key']} ({cache}, {TASK})."
+        e["source"] = f"{TASK} re-solve on his plates of 12-29: docs/cad/{TASK}/plate_solve.py, study {q['key']} ({q['n_nodes']:,} nodes; {q['peak_vm_MPa']:.1f} MPa, one density), stations plate_stations.py ({cache}; in-house vs CalculiX {diff:+.3f} %). Before: {old}. " + e["source"]
+        e["accuracy"]["note"] += f" [plates of 12-29 ({TASK}): stations re-built on {q['key']}; the slow-slide frames were not re-run; in-house reference against CalculiX {diff:+.3f} %]"
+        path.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    print(e["fe_key"], cache, q["peak_vm_MPa"], diff)
+
+
+def shapes():
+    got, new, shown = F.rows(), [], {}
+    note = {"LimbClamp": "solved on LimbClamp_cad.step, exported from the saved part (5639.7 mm3)", "Tensioner": f"solved on docs/cad/{TASK}/steps/Tensioner.step, the saved part", "EccentricBush": "solved on this mesh set's part", "SliderBody_MidPlateV2": "solved on docs/cad/CAD-RESYNC-BOW/steps, the saved plates", "PlateSliderV3": "solved on the saved part (docs/cad/CARRIAGE-TOOTH-CAD)",
+            "CableKnob": "same knob, drawn with finer facets in this set", "RearLimbHolder": "same holder, drawn with finer facets in this set"}
+    for e, part in F.targets():
+        name, k = part.split("#")[0], (part, e["load_case"])
+        base = next((n for n in note if n in name), None)
+        if base:
+            new.append(F.make_row(e, part, mesh_set=SET, note=note[base]))
+            continue
+        r = {q: v for q, v in got[k].items() if q != "older"}
+        shown.setdefault(part, F.fingerprint(part, SET))
+        d = F.difference(r["shape"], shown[part])
+        if d > F.TOL:
+            r["older"] = {"note": older(name), "until": NEXT}
+            assert r["older"]["note"], name
+            print(f"{part} / {e['load_case']}: older shape, {100 * d:.3f} %")
+        new.append(r)
+    F.write(new)
+    print("\n".join(F.check()) or f"{len(F.rows())} fields: every shape is the part shown, or marked older")
+
+
+if __name__ == "__main__":
+    globals()[sys.argv[1]]()

@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "RiserLeft#1",
- "mesh_set": "px2_2026-12-27",
- "glb_sha256": "531d99337f2ba1933a8c59c3ad2d18e896e29a835f27cfdc18ae0b9420aca23c",
- "n_vertices": 6476,
+ "mesh_set": "px2_2026-12-29",
+ "glb_sha256": "6d18fc5efff0cdbf3b111bdb1747c226d1744e8b130859d57058862415e38bd9",
+ "n_vertices": 6584,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "1baba9a8c379943b5c9443e27cc333773555590f46eecea988bcb118f1b83399",
+ "vertices_sha256": "ac010db040c2c79677a25ae2eec52d2c8fbc5b61c7a18ca3cb6224dd7723cb0b",
  "load_case": "dry_fire_EA300_E40",
  "case_group": "dry_fire",
  "load_applied": "DRY-PAST (b) EA 300 peak 6 mm past brace: brace pair bounds the bending, 3789 N tip push along the limb: both left limbs, crown 200.2 N per retainer, rear 156.7 N per flat, butt push 1894.5 N per limb, through the fused retainers and holders",
@@ -40,9 +40,9 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    838,
-    1262,
-    2287
+    952,
+    988,
+    2374
    ]
   },
   {
@@ -55,10 +55,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    839,
-    840,
-    2288,
-    2289
+    959,
+    960,
+    2372,
+    2373
    ]
   },
   {
@@ -71,10 +71,8 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    840,
-    841,
-    2289,
-    2290
+    958,
+    2371
    ]
   },
   {
@@ -87,8 +85,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    842,
-    2291
+    956,
+    957,
+    2369,
+    2370
    ]
   },
   {
@@ -101,10 +101,8 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    843,
-    844,
-    2292,
-    2293
+    955,
+    2368
    ]
   },
   {
@@ -117,8 +115,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    845,
-    2294
+    953,
+    954,
+    2366,
+    2367
    ]
   },
   {
@@ -131,10 +131,13 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    846,
-    847,
-    2295,
-    2296
+    941,
+    1375,
+    1376,
+    1377,
+    2365,
+    2411,
+    2412
    ]
   },
   {
@@ -147,10 +150,13 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    847,
-    848,
-    2296,
-    2297
+    1373,
+    1374,
+    1375,
+    1383,
+    2409,
+    2410,
+    2411
    ]
   },
   {
@@ -162,10 +168,8 @@
    ],
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
-   "vertices": [
-    849,
-    2298
-   ]
+   "vertices": [],
+   "absent_on_cad": true
   },
   {
    "where": "retainer flange edge on the pocket floor (z 25.9, 90 deg)",
@@ -176,12 +180,8 @@
    ],
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
-   "vertices": [
-    850,
-    851,
-    2299,
-    2300
-   ]
+   "vertices": [],
+   "absent_on_cad": true
   },
   {
    "where": "retainer flange edge on the pocket floor (z 25.9, 100 deg)",
@@ -192,10 +192,8 @@
    ],
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
-   "vertices": [
-    852,
-    2301
-   ]
+   "vertices": [],
+   "absent_on_cad": true
   },
   {
    "where": "retainer flange edge on the pocket floor (z 25.9, 110 deg)",
@@ -206,12 +204,8 @@
    ],
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
-   "vertices": [
-    853,
-    854,
-    2302,
-    2303
-   ]
+   "vertices": [],
+   "absent_on_cad": true
   },
   {
    "where": "retainer flange edge on the pocket floor (z 25.9, 120 deg)",
@@ -222,12 +216,8 @@
    ],
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
-   "vertices": [
-    854,
-    855,
-    2303,
-    2304
-   ]
+   "vertices": [],
+   "absent_on_cad": true
   },
   {
    "where": "retainer flange edge on the pocket floor (z 25.9, 130 deg)",
@@ -238,10 +228,8 @@
    ],
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
-   "vertices": [
-    856,
-    2305
-   ]
+   "vertices": [],
+   "absent_on_cad": true
   },
   {
    "where": "retainer flange edge on the pocket floor (z 25.9, 140 deg)",
@@ -253,12 +241,15 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    857,
-    858,
-    2306,
-    2307,
-    2992,
-    3006
+    1386,
+    1389,
+    1390,
+    1391,
+    2406,
+    2407,
+    2408,
+    2946,
+    2960
    ]
   },
   {
@@ -271,8 +262,15 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    859,
-    2308
+    1367,
+    1372,
+    1387,
+    1388,
+    1389,
+    2403,
+    2404,
+    2405,
+    2406
    ]
   },
   {
@@ -285,10 +283,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    860,
-    861,
-    2309,
-    2310
+    1371,
+    1372,
+    2402,
+    2403
    ]
   },
   {
@@ -301,10 +299,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    861,
-    862,
-    2310,
-    2311
+    1369,
+    1370,
+    2400,
+    2401
    ]
   },
   {
@@ -317,9 +315,9 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    811,
-    1237,
-    2312
+    987,
+    1368,
+    2399
    ]
   },
   {
@@ -332,10 +330,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1238,
-    1239,
-    2313,
-    2314
+    1011,
+    1012,
+    2397,
+    2398
    ]
   },
   {
@@ -348,10 +346,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1239,
-    1240,
-    2314,
-    2315
+    1010,
+    1011,
+    2396,
+    2397
    ]
   },
   {
@@ -364,8 +362,8 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1241,
-    2316
+    1009,
+    2395
    ]
   },
   {
@@ -378,10 +376,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1242,
-    1243,
-    2317,
-    2318
+    1007,
+    1008,
+    2393,
+    2394
    ]
   },
   {
@@ -394,8 +392,8 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1244,
-    2319
+    1006,
+    2392
    ]
   },
   {
@@ -408,10 +406,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1245,
-    1246,
-    2320,
-    2321
+    1004,
+    1005,
+    2390,
+    2391
    ]
   },
   {
@@ -424,10 +422,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1246,
-    1247,
-    2321,
-    2322
+    1003,
+    1004,
+    2389,
+    2390
    ]
   },
   {
@@ -440,8 +438,8 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1248,
-    2323
+    1002,
+    2388
    ]
   },
   {
@@ -454,10 +452,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1249,
-    1250,
-    2324,
-    2325
+    1000,
+    1001,
+    2386,
+    2387
    ]
   },
   {
@@ -470,8 +468,8 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1251,
-    2326
+    999,
+    2385
    ]
   },
   {
@@ -484,10 +482,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1252,
-    1253,
-    2327,
-    2328
+    997,
+    998,
+    2383,
+    2384
    ]
   },
   {
@@ -500,10 +498,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1253,
-    1254,
-    2328,
-    2329
+    996,
+    997,
+    2382,
+    2383
    ]
   },
   {
@@ -516,8 +514,8 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1255,
-    2330
+    995,
+    2381
    ]
   },
   {
@@ -530,10 +528,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1256,
-    1257,
-    2331,
-    2332
+    993,
+    994,
+    2379,
+    2380
    ]
   },
   {
@@ -546,8 +544,8 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1258,
-    2333
+    992,
+    2378
    ]
   },
   {
@@ -560,10 +558,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1259,
-    1260,
-    2334,
-    2335
+    990,
+    991,
+    2376,
+    2377
    ]
   },
   {
@@ -576,10 +574,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1260,
-    1261,
-    2335,
-    2336
+    989,
+    990,
+    2375,
+    2376
    ]
   },
   {
@@ -592,9 +590,9 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    785,
-    1846,
-    2152
+    879,
+    889,
+    2253
    ]
   },
   {
@@ -607,10 +605,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    783,
-    784,
-    2150,
-    2151
+    877,
+    878,
+    2251,
+    2252
    ]
   },
   {
@@ -623,10 +621,8 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    782,
-    783,
-    2149,
-    2150
+    876,
+    2250
    ]
   },
   {
@@ -639,8 +635,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    781,
-    2148
+    874,
+    875,
+    2248,
+    2249
    ]
   },
   {
@@ -653,10 +651,8 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    779,
-    780,
-    2146,
-    2147
+    873,
+    2247
    ]
   },
   {
@@ -669,8 +665,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    778,
-    2145
+    871,
+    872,
+    2245,
+    2246
    ]
   },
   {
@@ -683,10 +681,13 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    776,
-    777,
-    2143,
-    2144
+    870,
+    2217,
+    2218,
+    2219,
+    2242,
+    2243,
+    2244
    ]
   },
   {
@@ -699,10 +700,13 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    775,
-    776,
-    2142,
-    2143
+    2215,
+    2216,
+    2217,
+    2228,
+    2240,
+    2241,
+    2242
    ]
   },
   {
@@ -714,10 +718,8 @@
    ],
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
-   "vertices": [
-    774,
-    2141
-   ]
+   "vertices": [],
+   "absent_on_cad": true
   },
   {
    "where": "retainer flange edge on the pocket floor (z 20.9, 90 deg)",
@@ -728,12 +730,8 @@
    ],
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
-   "vertices": [
-    772,
-    773,
-    2139,
-    2140
-   ]
+   "vertices": [],
+   "absent_on_cad": true
   },
   {
    "where": "retainer flange edge on the pocket floor (z 20.9, 100 deg)",
@@ -744,10 +742,8 @@
    ],
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
-   "vertices": [
-    771,
-    2138
-   ]
+   "vertices": [],
+   "absent_on_cad": true
   },
   {
    "where": "retainer flange edge on the pocket floor (z 20.9, 110 deg)",
@@ -758,12 +754,8 @@
    ],
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
-   "vertices": [
-    769,
-    770,
-    2136,
-    2137
-   ]
+   "vertices": [],
+   "absent_on_cad": true
   },
   {
    "where": "retainer flange edge on the pocket floor (z 20.9, 120 deg)",
@@ -774,12 +766,8 @@
    ],
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
-   "vertices": [
-    768,
-    769,
-    2135,
-    2136
-   ]
+   "vertices": [],
+   "absent_on_cad": true
   },
   {
    "where": "retainer flange edge on the pocket floor (z 20.9, 130 deg)",
@@ -790,10 +778,8 @@
    ],
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
-   "vertices": [
-    767,
-    2134
-   ]
+   "vertices": [],
+   "absent_on_cad": true
   },
   {
    "where": "retainer flange edge on the pocket floor (z 20.9, 140 deg)",
@@ -805,12 +791,15 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    501,
-    765,
-    766,
-    2132,
-    2133,
-    3018
+    701,
+    2226,
+    2231,
+    2232,
+    2233,
+    2239,
+    2285,
+    2286,
+    2972
    ]
   },
   {
@@ -823,8 +812,15 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    764,
-    2131
+    1981,
+    1982,
+    2229,
+    2230,
+    2231,
+    2282,
+    2283,
+    2284,
+    2285
    ]
   },
   {
@@ -837,10 +833,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    762,
-    763,
-    2129,
-    2130
+    1980,
+    1981,
+    2281,
+    2282
    ]
   },
   {
@@ -853,10 +849,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    761,
-    762,
-    2128,
-    2129
+    1978,
+    1979,
+    2279,
+    2280
    ]
   },
   {
@@ -869,9 +865,9 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    760,
-    1871,
-    2127
+    914,
+    1977,
+    2278
    ]
   },
   {
@@ -884,10 +880,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1869,
-    1870,
-    2175,
-    2176
+    912,
+    913,
+    2276,
+    2277
    ]
   },
   {
@@ -900,10 +896,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1868,
-    1869,
-    2174,
-    2175
+    911,
+    912,
+    2275,
+    2276
    ]
   },
   {
@@ -916,8 +912,8 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1867,
-    2173
+    910,
+    2274
    ]
   },
   {
@@ -930,10 +926,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1865,
-    1866,
-    2171,
-    2172
+    908,
+    909,
+    2272,
+    2273
    ]
   },
   {
@@ -946,8 +942,8 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1864,
-    2170
+    907,
+    2271
    ]
   },
   {
@@ -960,10 +956,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1862,
-    1863,
-    2168,
-    2169
+    905,
+    906,
+    2269,
+    2270
    ]
   },
   {
@@ -976,10 +972,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1861,
-    1862,
-    2167,
-    2168
+    904,
+    905,
+    2268,
+    2269
    ]
   },
   {
@@ -992,8 +988,8 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1860,
-    2166
+    903,
+    2267
    ]
   },
   {
@@ -1006,10 +1002,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1858,
-    1859,
-    2164,
-    2165
+    901,
+    902,
+    2265,
+    2266
    ]
   },
   {
@@ -1022,8 +1018,8 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1857,
-    2163
+    900,
+    2264
    ]
   },
   {
@@ -1036,10 +1032,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1855,
-    1856,
-    2161,
-    2162
+    898,
+    899,
+    2262,
+    2263
    ]
   },
   {
@@ -1052,10 +1048,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1854,
-    1855,
-    2160,
-    2161
+    897,
+    898,
+    2261,
+    2262
    ]
   },
   {
@@ -1068,8 +1064,8 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1853,
-    2159
+    896,
+    2260
    ]
   },
   {
@@ -1082,10 +1078,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1851,
-    1852,
-    2157,
-    2158
+    894,
+    895,
+    2258,
+    2259
    ]
   },
   {
@@ -1098,8 +1094,8 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1850,
-    2156
+    893,
+    2257
    ]
   },
   {
@@ -1112,10 +1108,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1848,
-    1849,
-    2154,
-    2155
+    891,
+    892,
+    2255,
+    2256
    ]
   },
   {
@@ -1128,10 +1124,10 @@
    "radius_mm": 1.3,
    "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner",
    "vertices": [
-    1847,
-    1848,
-    2153,
-    2154
+    890,
+    891,
+    2254,
+    2255
    ]
   },
   {
@@ -1144,22 +1140,22 @@
    "radius_mm": 2.0,
    "note": "sharp corner of the riser at the bonded (fused) rear-holder interface: 369 MPa at h 1.5, 984 MPa at h 0.15 (+42 % per halving, riser_RiserLeftAsmRear_latched_E40); never quoted",
    "vertices": [
-    718,
-    719,
-    720,
-    721,
-    722,
-    1544,
-    1545,
-    4156,
-    4163,
-    4165,
-    4166,
-    6422,
-    6423,
-    6424,
-    6425,
-    6429
+    834,
+    835,
+    836,
+    837,
+    838,
+    1678,
+    1679,
+    4084,
+    4091,
+    4093,
+    4094,
+    6352,
+    6353,
+    6354,
+    6355,
+    6359
    ]
   },
   {
@@ -1172,22 +1168,22 @@
    "radius_mm": 2.0,
    "note": "sharp corner of the riser at the bonded (fused) rear-holder interface: 369 MPa at h 1.5, 984 MPa at h 0.15 (+42 % per halving, riser_RiserLeftAsmRear_latched_E40); never quoted",
    "vertices": [
-    291,
-    292,
-    293,
-    713,
-    714,
-    715,
-    723,
-    724,
-    1543,
-    1548,
-    4441,
-    6413,
-    6414,
-    6415,
-    6416,
-    6420
+    459,
+    460,
+    461,
+    829,
+    830,
+    831,
+    839,
+    840,
+    1677,
+    1682,
+    4371,
+    6343,
+    6344,
+    6345,
+    6346,
+    6350
    ]
   },
   {
@@ -1200,36 +1196,76 @@
    "radius_mm": 2.0,
    "note": "313 MPa at the end of the face held bonded to a rigid body; a boundary artefact, never quoted",
    "vertices": [
-    1199,
-    1200,
-    1204,
-    1205,
-    1442,
-    1447,
-    3377,
-    3378,
-    3383,
-    3384,
-    4084,
-    4085,
-    4091,
-    4092,
-    4093,
-    4094,
-    4095,
-    4096,
-    4097,
-    4110,
-    4111,
-    4145,
-    4149,
-    4152,
-    6275,
-    6276,
-    6277,
-    6278,
-    6279,
-    6280,
+    1349,
+    1350,
+    1354,
+    1355,
+    1576,
+    1581,
+    3305,
+    3306,
+    3311,
+    3312,
+    4012,
+    4013,
+    4019,
+    4020,
+    4021,
+    4022,
+    4023,
+    4024,
+    4025,
+    4038,
+    4039,
+    4073,
+    4077,
+    4080,
+    6205,
+    6206,
+    6207,
+    6208,
+    6209,
+    6210,
+    6211,
+    6212,
+    6213,
+    6214,
+    6215,
+    6216,
+    6217,
+    6218,
+    6219,
+    6220,
+    6221,
+    6222,
+    6223,
+    6224,
+    6225,
+    6226,
+    6227,
+    6228,
+    6229,
+    6230,
+    6231,
+    6236,
+    6237,
+    6239,
+    6240,
+    6244,
+    6245,
+    6246,
+    6247,
+    6248,
+    6249,
+    6250,
+    6252,
+    6264,
+    6267,
+    6268,
+    6269,
+    6270,
+    6271,
+    6272,
     6281,
     6282,
     6283,
@@ -1240,47 +1276,7 @@
     6288,
     6289,
     6290,
-    6291,
-    6292,
-    6293,
-    6294,
-    6295,
-    6296,
-    6297,
-    6298,
-    6299,
-    6300,
-    6301,
-    6306,
-    6307,
-    6309,
-    6310,
-    6314,
-    6315,
-    6316,
-    6317,
-    6318,
-    6319,
-    6320,
-    6322,
-    6334,
-    6337,
-    6338,
-    6339,
-    6340,
-    6341,
-    6342,
-    6351,
-    6352,
-    6353,
-    6354,
-    6355,
-    6356,
-    6357,
-    6358,
-    6359,
-    6360,
-    6361
+    6291
    ]
   },
   {
@@ -1293,9 +1289,9 @@
    "radius_mm": 2.0,
    "note": "re-entrant edge where the riser face meets the bonded holder face (120-190 MPa): support-model edge",
    "vertices": [
-    1927,
-    2567,
-    4154
+    2023,
+    2605,
+    4082
    ]
   },
   {
@@ -1308,9 +1304,9 @@
    "radius_mm": 2.0,
    "note": "re-entrant edge where the riser face meets the bonded holder face (120-190 MPa): support-model edge",
    "vertices": [
-    1706,
-    2570,
-    4440
+    1840,
+    2608,
+    4370
    ]
   }
  ],
@@ -1330,7 +1326,7 @@
    24.222,
    26.026
   ],
-  "twin_vm_MPa": 339.51,
+  "twin_vm_MPa": 339.52,
   "twin_u": 0.7381,
   "twin_at_B": [
    -285.441,
@@ -1341,7 +1337,7 @@
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 892.0,
+  "vm_MPa": 892.13,
   "at_B": [
    -306.077,
    17.65,
@@ -1357,7 +1353,7 @@
  "check": {
   "nearest_vertex_to_fe_peak_mm": 0.364,
   "peak_gap_mm": 0.0,
-  "peak_surface_dist_mm": 0.021,
+  "peak_surface_dist_mm": 0.0211,
   "element_size_at_peak_mm": 0.167,
   "peak_within_one_element": true,
   "peak_value_diff_pct": -2.06,
@@ -1368,16 +1364,9 @@
   "max_rel_diff_pct": 0.01,
   "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.093
- },
- "unmasked_part_max": {
-  "vm_MPa": 339.51,
-  "at_B": [
-   -285.441,
-   24.546,
-   26.092
-  ],
-  "n_masked_vertices": 327
+  "max_vertex_to_fe_mm": 1.284,
+  "cad_glb_mismatch": true,
+  "cad_glb_mismatch_note": "shown on the part of 12-29, solved on the one before (CAD-RESYNC-BOW: marked 'older shape' until BOW-FIELDS solves it again)"
  },
  "bc_regions": [
   {
@@ -1394,68 +1383,300 @@
    "n_fe_nodes": 3134,
    "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
    "vertices": [
-    84,
-    85,
-    86,
-    87,
-    88,
-    89,
-    90,
-    91,
-    118,
-    133,
-    134,
-    135,
-    136,
-    137,
-    138,
-    139,
-    140,
-    141,
-    142,
-    143,
-    144,
-    145,
-    876,
-    880,
-    881,
-    882,
-    883,
-    884,
-    885,
-    886,
-    897,
-    898,
-    899,
-    900,
-    901,
-    902,
-    903,
-    904,
-    905,
-    906,
-    907,
-    908,
-    909,
-    910,
-    925,
-    926,
-    927,
-    928,
-    929,
-    930,
-    931,
-    932,
-    933,
-    934,
-    935,
-    936,
-    937,
-    938,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    286,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    1026,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035,
+    1036,
+    1047,
+    1048,
+    1049,
     1050,
     1051,
+    1052,
+    1053,
+    1054,
+    1055,
+    1056,
+    1057,
+    1058,
     1059,
     1060,
+    1075,
+    1076,
+    1077,
+    1078,
+    1079,
+    1080,
+    1081,
+    1082,
+    1083,
+    1084,
+    1085,
+    1086,
+    1087,
+    1088,
+    1200,
+    1201,
+    1209,
+    1210,
+    1211,
+    1212,
+    1213,
+    1214,
+    1215,
+    1216,
+    1217,
+    1218,
+    1219,
+    1220,
+    1221,
+    1222,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242,
+    1243,
+    1244,
+    1245,
+    1246,
+    1247,
+    1248,
+    1249,
+    1250,
+    1302,
+    1304,
+    1321,
+    1348,
+    1565,
+    1566,
+    1567,
+    1568,
+    1569,
+    1570,
+    1571,
+    1572,
+    1573,
+    1574,
+    1575,
+    1576,
+    1577,
+    1578,
+    1579,
+    1580,
+    1581,
+    1582,
+    1583,
+    1584,
+    1585,
+    1586,
+    1587,
+    1588,
+    1589,
+    1590,
+    1591,
+    1592,
+    1593,
+    1594,
+    1595,
+    1596,
+    1597,
+    1598,
+    1599,
+    1600,
+    1601,
+    1602,
+    1603,
+    1604,
+    1605,
+    1606,
+    1607,
+    1608,
+    1609,
+    1610,
+    1611,
+    1612,
+    1613,
+    1614,
+    1615,
+    1616,
+    1617,
+    1618,
+    1619,
+    1620,
+    1621,
+    1622,
+    1623,
+    1624,
+    1625,
+    1626,
+    1627,
+    1628,
+    1629,
+    1630,
+    1631,
+    1632,
+    1633,
+    1634,
+    1635,
+    1636,
+    1637,
+    1638,
+    1639,
+    1640,
+    1641,
+    1642,
+    1643,
+    1644,
+    1645,
+    1646,
+    1647,
+    1648,
+    1649,
+    1650,
+    1651,
+    1652,
+    1653,
+    1654,
+    1655,
+    1656,
+    1657,
+    1658,
+    1659,
+    1660,
+    1661,
+    1662,
+    1663,
+    1664,
+    1665,
+    1666,
+    1667,
+    1668,
+    1669,
+    1670,
+    1671,
+    1672,
+    1673,
+    1674,
+    1675,
+    1676,
+    3062,
+    3063,
+    3068,
+    3102,
+    3103,
+    3127,
+    3128,
+    3129,
+    3139,
+    3140,
+    3141,
+    3142,
+    3143,
+    3144,
+    3246,
+    3311,
+    3840,
+    3841,
+    3867,
+    3868,
+    3890,
+    3894,
+    3902,
+    4142,
+    4143,
+    4148,
+    6155,
+    6156,
+    6157,
+    6158,
+    6159,
+    6160,
+    6161,
+    6162,
+    6163,
+    6164,
+    6165,
+    6166,
+    6167,
+    6168,
+    6213,
+    6232,
+    6233,
+    6234,
+    6235,
+    6236,
+    6237,
+    6238,
+    6253,
+    6280
+   ]
+  },
+  {
+   "kind": "held",
+   "where": "held face FIX1",
+   "fix": "FIX1",
+   "dofs": "xyz",
+   "at_B": [
+    -273.767,
+    12.348,
+    27.0
+   ],
+   "radius_mm": 32.945,
+   "n_fe_nodes": 2755,
+   "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
+   "vertices": [
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1046,
     1061,
     1062,
     1063,
@@ -1468,8 +1689,8 @@
     1070,
     1071,
     1072,
-    1087,
-    1088,
+    1073,
+    1074,
     1089,
     1090,
     1091,
@@ -1482,60 +1703,58 @@
     1098,
     1099,
     1100,
-    1152,
-    1154,
-    1171,
-    1198,
-    1431,
-    1432,
-    1433,
-    1434,
-    1435,
-    1436,
-    1437,
-    1438,
-    1439,
-    1440,
-    1441,
-    1442,
-    1443,
-    1444,
-    1445,
-    1446,
-    1447,
-    1448,
-    1449,
-    1450,
-    1451,
-    1452,
-    1453,
-    1454,
-    1455,
-    1456,
-    1457,
-    1458,
-    1459,
-    1460,
-    1461,
-    1462,
-    1463,
-    1464,
-    1465,
-    1466,
-    1467,
-    1468,
-    1469,
-    1470,
-    1471,
-    1472,
-    1473,
-    1474,
-    1475,
-    1476,
-    1477,
-    1478,
-    1479,
-    1480,
+    1101,
+    1196,
+    1197,
+    1223,
+    1224,
+    1225,
+    1226,
+    1227,
+    1228,
+    1229,
+    1230,
+    1231,
+    1232,
+    1233,
+    1234,
+    1235,
+    1236,
+    1251,
+    1252,
+    1253,
+    1254,
+    1255,
+    1256,
+    1257,
+    1258,
+    1259,
+    1260,
+    1261,
+    1262,
+    1263,
+    1264,
+    1397,
+    1398,
+    1399,
+    1400,
+    1401,
+    1402,
+    1403,
+    1404,
+    1405,
+    1406,
+    1407,
+    1408,
+    1409,
+    1410,
+    1411,
+    1412,
+    1413,
+    1414,
+    1422,
+    1423,
+    1424,
     1481,
     1482,
     1483,
@@ -1545,23 +1764,6 @@
     1487,
     1488,
     1489,
-    1490,
-    1491,
-    1492,
-    1493,
-    1494,
-    1495,
-    1496,
-    1497,
-    1498,
-    1499,
-    1500,
-    1501,
-    1502,
-    1503,
-    1504,
-    1505,
-    1506,
     1507,
     1508,
     1509,
@@ -1598,268 +1800,58 @@
     1540,
     1541,
     1542,
-    3134,
-    3135,
-    3140,
-    3174,
-    3175,
-    3199,
-    3200,
-    3201,
-    3211,
-    3212,
-    3213,
-    3214,
-    3215,
-    3216,
-    3318,
-    3383,
-    3912,
-    3913,
-    3939,
-    3940,
-    3962,
-    3966,
-    3974,
-    4213,
-    4214,
-    4219,
-    6225,
-    6226,
-    6227,
-    6228,
-    6229,
-    6230,
-    6231,
-    6232,
-    6233,
-    6234,
-    6235,
-    6236,
-    6237,
-    6238,
-    6283,
-    6292,
+    1543,
+    1544,
+    1545,
+    1546,
+    1547,
+    1548,
+    1549,
+    1550,
+    1551,
+    1552,
+    1553,
+    1554,
+    1555,
+    1556,
+    1557,
+    1558,
+    1559,
+    1560,
+    1561,
+    1562,
+    1563,
+    1564,
+    2556,
+    3109,
+    3775,
+    3800,
+    3801,
+    3811,
+    3812,
+    3836,
+    4184,
+    4185,
+    4186,
+    5405,
+    5406,
+    6301,
     6302,
     6303,
     6304,
     6305,
     6306,
-    6307,
-    6308,
-    6320,
-    6323,
-    6324,
-    6335,
-    6350
-   ]
-  },
-  {
-   "kind": "held",
-   "where": "held face FIX1",
-   "fix": "FIX1",
-   "dofs": "xyz",
-   "at_B": [
-    -273.767,
-    12.348,
-    27.0
-   ],
-   "radius_mm": 32.945,
-   "n_fe_nodes": 2755,
-   "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
-   "vertices": [
-    35,
-    36,
-    37,
-    38,
-    39,
-    40,
-    41,
-    101,
-    102,
-    103,
-    104,
-    105,
-    106,
-    107,
-    108,
-    109,
-    863,
-    864,
-    865,
-    866,
-    867,
-    868,
-    869,
-    870,
-    896,
-    911,
-    912,
-    913,
-    914,
-    915,
-    916,
-    917,
-    918,
-    919,
-    920,
-    921,
-    922,
-    923,
-    924,
-    939,
-    940,
-    941,
-    942,
-    943,
-    944,
-    945,
-    946,
-    947,
-    948,
-    949,
-    950,
-    951,
-    1046,
-    1047,
-    1073,
-    1074,
-    1075,
-    1076,
-    1077,
-    1078,
-    1079,
-    1080,
-    1081,
-    1082,
-    1083,
-    1084,
-    1085,
-    1086,
-    1101,
-    1102,
-    1103,
-    1104,
-    1105,
-    1106,
-    1107,
-    1108,
-    1109,
-    1110,
-    1111,
-    1112,
-    1113,
-    1114,
-    1263,
-    1264,
-    1265,
-    1266,
-    1267,
-    1268,
-    1269,
-    1270,
-    1271,
-    1272,
-    1273,
-    1274,
-    1275,
-    1276,
-    1277,
-    1278,
-    1279,
-    1280,
-    1288,
-    1289,
-    1290,
-    1347,
-    1348,
-    1349,
-    1350,
-    1351,
-    1352,
-    1353,
-    1354,
-    1355,
-    1373,
-    1374,
-    1375,
-    1376,
-    1377,
-    1378,
-    1379,
-    1380,
-    1381,
-    1382,
-    1383,
-    1384,
-    1385,
-    1386,
-    1387,
-    1388,
-    1389,
-    1390,
-    1391,
-    1392,
-    1393,
-    1394,
-    1395,
-    1396,
-    1397,
-    1398,
-    1399,
-    1400,
-    1401,
-    1402,
-    1403,
-    1404,
-    1405,
-    1406,
-    1407,
-    1408,
-    1409,
-    1410,
-    1411,
-    1412,
-    1413,
-    1414,
-    1415,
-    1416,
-    1417,
-    1418,
-    1419,
-    1420,
-    1421,
-    1422,
-    1423,
-    1424,
-    1425,
-    1426,
-    1427,
-    1428,
-    1429,
-    1430,
-    2518,
-    3181,
-    3847,
-    3872,
-    3873,
-    3883,
-    3884,
-    3890,
-    3908,
-    4255,
-    4256,
-    4257,
-    5475,
-    5476,
-    6371,
-    6372,
-    6373,
-    6374,
-    6375,
-    6376,
-    6377
+    6307
    ]
   }
- ]
+ ],
+ "unmasked_part_max": {
+  "vm_MPa": 339.52,
+  "at_B": [
+   -285.441,
+   24.546,
+   26.092
+  ],
+  "n_masked_vertices": 327
+ }
 }

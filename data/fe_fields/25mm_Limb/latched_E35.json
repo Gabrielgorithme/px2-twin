@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "25mm Limb#1",
- "mesh_set": "px2_2026-12-27",
- "glb_sha256": "531d99337f2ba1933a8c59c3ad2d18e896e29a835f27cfdc18ae0b9420aca23c",
+ "mesh_set": "px2_2026-12-29",
+ "glb_sha256": "6d18fc5efff0cdbf3b111bdb1747c226d1744e8b130859d57058862415e38bd9",
  "n_vertices": 1970,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "8f33c9929e0724e401f5ca3a1719d275f7c779d5f6cf65c517d4ed12d501d13e",
+ "vertices_sha256": "4e1e001d57d77c4980d84522123ca1467f4529d00612c8de58fec95f5c9c7a81",
  "load_case": "latched_E35",
  "case_group": "latched",
  "load_applied": "latched (full draw, string on the nut seat), E 37 GPa: limb end force 411.7 N per limb (-749.1, -341.8) N per cam, clamp moment -31.41 N m per limb; draw_force full draw, string on the nut seat (STR-REPOSE Load), crown f_R300e + TPU root, p2_sized E37 t 0.715",
@@ -619,7 +619,7 @@
   "fe_vm_MPa": 272.55,
   "strain_pct": 0.7366,
   "fe_at_s_mm": 22.0,
-  "twin_vm_MPa": 271.36,
+  "twin_vm_MPa": 271.37,
   "twin_u": 0.9525,
   "twin_at_B": [
    -263.298,
@@ -631,7 +631,7 @@
   "note": "the beam's peak surface strain x E; colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 271.36,
+  "vm_MPa": 271.37,
   "at_B": [
    -263.298,
    76.329,

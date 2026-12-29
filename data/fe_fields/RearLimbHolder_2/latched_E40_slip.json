@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "RearLimbHolder#2",
- "mesh_set": "px2_2026-12-27",
- "glb_sha256": "531d99337f2ba1933a8c59c3ad2d18e896e29a835f27cfdc18ae0b9420aca23c",
- "n_vertices": 2888,
+ "mesh_set": "px2_2026-12-29",
+ "glb_sha256": "6d18fc5efff0cdbf3b111bdb1747c226d1744e8b130859d57058862415e38bd9",
+ "n_vertices": 9996,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "4c6076b9db5d6a9a481f03016a31a1fa086e8861f902b287422b5472d9c42f3e",
+ "vertices_sha256": "2b96f91ed7d71a1adac858d56d258968ef9ff6cedc6ca536973869144611bd70",
  "load_case": "latched_E40_slip",
  "case_group": "latched",
  "load_applied": "full draw on the nut: rear reaction 551.4 N per limb on each flat. Drawn with the release snap's solve, the same pull with a butt push of 804 instead of 379 N per limb: an upper estimate",
@@ -42,25 +42,25 @@
  "governing_peak": {
   "fe_vm_MPa": 215.38,
   "fe_at_B": [
-   -343.048,
+   -343.044,
    -65.23,
    23.4
   ],
-  "twin_vm_MPa": 214.09,
-  "twin_u": 0.4654,
+  "twin_vm_MPa": 215.38,
+  "twin_u": 0.4682,
   "twin_at_B": [
-   -344.9,
-   -65.975,
+   -343.044,
+   -65.23,
    23.4
   ],
   "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 214.09,
+  "vm_MPa": 215.38,
   "at_B": [
-   -344.9,
-   -65.975,
+   -343.044,
+   -65.23,
    23.4
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
@@ -71,21 +71,27 @@
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 0.26,
-  "peak_gap_mm": 1.736,
-  "peak_surface_dist_mm": 0.0134,
+  "nearest_vertex_to_fe_peak_mm": 0.0,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.0,
   "element_size_at_peak_mm": 0.194,
-  "peak_within_one_element": false,
-  "peak_value_diff_pct": -0.6,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": 0.0,
   "peak_value_within_5pct": true,
-  "peak_projected_to_vertex": false,
-  "n_matching_points": 0,
-  "n_surface_points": 2760,
-  "max_rel_diff_pct": null,
-  "p95_rel_diff_pct": null,
-  "median_vertex_to_fe_mm": 0.0023,
-  "max_vertex_to_fe_mm": 0.244,
-  "peak_projection_mode": "fe_node"
+  "peak_projected_to_vertex": true,
+  "n_matching_points": 164,
+  "n_surface_points": 9735,
+  "max_rel_diff_pct": 0.08,
+  "p95_rel_diff_pct": 0.02,
+  "median_vertex_to_fe_mm": 0.0001,
+  "max_vertex_to_fe_mm": 0.241,
+  "peak_projection_mode": "fe_node",
+  "peak_vertex_lifted_from_MPa": 215.38
  },
- "mirror_y0": -0.05
+ "mirror_y0": -0.05,
+ "translate_B": [
+  0.0044,
+  0.0,
+  -0.0001
+ ]
 }
