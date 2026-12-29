@@ -9457,17 +9457,6 @@
      "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
     }
    ],
-   "waits_for": {
-    "task": "CAD-RESYNC-HANDLE",
-    "why": "the folding handle; every other part read back in place 12-28",
-    "cad": {
-     "Assemblies/A. Handles.SLDASM": "e21170535250cfd359d6e03f6e8ee4b75781897760e25bd599d93dad5c3f8c8e",
-     "Components/HandleLeft.SLDPRT": "bbc3aae1abfa8de3297b9b64319e7057c40b6530f6119bc59a2efa76971e55ca",
-     "Components/HandleMiddle.SLDPRT": "6919df62a596524bc70758d32fba5e844f2a91b5d62eda004ae20ac223004f21",
-     "Components/HandleRight.SLDPRT": "a08be3c6484c48e38e967bcb601ce03555d775fc8853b68b852096dc71911762",
-     "Components/HandleStock.SLDPRT": "f5bafe70f2890924a8f6a898987ec185e0984c24701bcdf4d53a1a7212583b04"
-    }
-   },
    "superseded_by": "data/meshes/px2_2026-12-29 (CAD-RESYNC-BOW, 2026-12-29: p2_sized moved onto the 12-29 set, FE fields re-mapped; kept, nothing reads it as a build)"
   },
   {
@@ -9540,13 +9529,6 @@
      "basis": "not taken: the twin still draws the handle of 12-25; CAD-RESYNC-HANDLE brings the new one"
     }
    ],
-   "waits_for": {
-    "task": "CAD-RESYNC-HANDLE",
-    "why": "the folding handle; every other part read back in place 12-28",
-    "cad": {
-     "Components/HandleLeft.SLDPRT": "bbc3aae1abfa8de3297b9b64319e7057c40b6530f6119bc59a2efa76971e55ca"
-    }
-   },
    "superseded_by": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-29.json (CAD-RESYNC-BOW, 2026-12-29: Tensioner's chamfers, outer plates, inner right plate (its 12-27 outline lacked 66 mm2 of the plate))"
   },
   {

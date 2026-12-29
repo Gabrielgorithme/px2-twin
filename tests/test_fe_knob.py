@@ -68,6 +68,11 @@ def test_manifest_entries_and_fields(man):
     new = json.loads((MAN.parent / "CAD-RESYNC-MOUNT.json").read_text(encoding="utf-8"))
     gone = {(q["part"], q["load_case"]) for q in new["supersedes"]} & {(e["part"], e["load_case"]) for e in man}
     assert {p for p, _ in gone} == {"CableKnob#1", "CableKnob#2"} <= {e["part"] for e in new["entries"]}
+    # CAD-RESYNC-BOW: the slotted bush, solved again, replaced the bush's field
+    bow = json.loads((MAN.parent / "CAD-RESYNC-BOW.json").read_text(encoding="utf-8"))
+    bush = {(q["part"], q["load_case"]) for q in bow["supersedes"]} & {(e["part"], e["load_case"]) for e in man}
+    assert {p for p, _ in bush} == {"EccentricBush#1"} <= {e["part"] for e in bow["entries"]}
+    gone |= bush
     seen = set()
     for e in man:
         assert (e["part"], e["load_case"]) not in seen
