@@ -6,6 +6,7 @@ The mirrored half models of before (HANDLE-EASY-CAD's saved_fe.py) cannot show o
   down_<tight>_<gap>              the same with the handle down: the key's hook under the tongue, the other half's slot top <gap> higher
   downA_, downA60b16_             the lip round along only: one arc in the side view, R60, highest 1.6 behind the front end; downA60b16e10_: its long edges round too, R1.0
   downBb11_                       downB_ with its highest point 1.1 behind the front end
+  downBr20c200b10_                the barrel with its own radii: R20 along, R200 across, highest 1.0 behind the front end
   downR_, downC_, downB_          the same with the bow tongue's lip shaped: its long edges R1.0; crowned across R100; round both ways (across R100, along R60, highest 1.6 behind the front end)
 The body numbers: 0 left half, 1 left long link, 2 key, 3 right half, 4 right long link, 5 short link, 6 the tongue (down only).
 Differences from the half models: the short link is a body, so nothing holds the butt and the key carries what the statics say (no x 1.17; `moment_check` = carried / statics);
@@ -16,6 +17,7 @@ Run: python docs/fe/handle_key_seat/seat.py case ... [--mesh] [--fine] [--spot] 
 import importlib.util
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -85,7 +87,7 @@ def short_whole(folded):
 
 
 CUT_Z = -104.0
-BARREL, BACK = 60.0, 1.6
+BARREL, BACK, OWN = 60.0, 1.6, False                                # OWN: a barrel with its own radii (downBr20c200b10_)
 ROUND, CROWN = 1.0, 100.0                                         # mm: the tongue's lip with round edges (downR_), or crowned across (downC_)
 LIP = ((-305.4, -30.59), (-303.18, -31.23))                      # x, z of the lip's flat: where the round starts, its front end
 KEY_END = 30.0
@@ -104,9 +106,15 @@ def saved_key():
     return [q for q in gmsh.model.occ.cut(k, [(3, far)])[0] if q[0] == 3][0]
 
 
+def high_line():
+    """x, z of the lip's highest line"""
+    p0, p1 = np.array(LIP[0]), np.array(LIP[1])
+    return (p1 - BACK * (p1 - p0) / np.linalg.norm(p1 - p0)).tolist()
+
+
 def solids(how, tight, gap, r=0.0, along=None, cad=False):
     """along = (radius along the lip, mm the highest line stands behind the flat's front end, round of the long edges or 0): one arc in the side view, straight across (downA_)"""
-    f = OUT / f"{how}{'A' + '_'.join('%g' % q for q in along if q) if along else ('B' if BACK == 1.6 else f'B{BACK:g}') if r == BARREL else 'C' if r > 5 else 'R' if r else ''}{'K' * cad}_{tight}_{round(gap * 1000):03d}.brep"
+    f = OUT / f"{how}{'A' + '_'.join('%g' % q for q in along if q) if along else ('B' if BACK == 1.6 else f'B{BACK:g}') + (f'r{BARREL:g}c{CROWN:g}' if OWN else '') if r == BARREL else 'C' if r > 5 else 'R' if r else ''}{'K' * cad}_{tight}_{round(gap * 1000):03d}.brep"
     half = E.case("lock_folded" if how == "folded" else "tongue_down", 0.2, 1.0)["geometry"]["brep"]
     right, short = E.saved("right"), short_whole(how == "folded")
     if f.exists():
@@ -264,8 +272,10 @@ def solids(how, tight, gap, r=0.0, along=None, cad=False):
 def case(name, z=1.0):
     how, tight, gap, *load = name.split("_")
     cad, how = how == "foldedK", how.replace("foldedK", "folded")
-    global BACK
-    along, BACK = None, 1.6
+    global BACK, BARREL, CROWN, OWN
+    along, BACK, BARREL, CROWN, OWN = None, 1.6, 60.0, 100.0, False
+    if q := re.fullmatch(r"downBr(\d+)c(\d+)b(\d+)", how):
+        how, OWN, BARREL, CROWN, BACK = "downB", True, float(q[1]), float(q[2]), float(q[3]) / 10
     if how.startswith("downBb"):                                   # downBb11: the barrel's highest point 1.1 behind the front end instead of 1.6 (a setting-up error)
         how, BACK = "downB", float(how[6:]) / 10
     if how.startswith("downA"):                                    # downA, or downA60b16: radius, tenths behind the front end
@@ -330,6 +340,9 @@ def case(name, z=1.0):
         fine += [{"at": [x, s * 3.7, z], "r": 0.9, "h": 0.3 if s == t else 0.5} for s in (1, -1) for x, z in ((-303.2, -31.3), (-304.6, -30.9))] if r != BARREL and not along else [{"at": [-304.6, y, -30.8], "r": 0.9, "h": 0.22} for y in (0.0, 0.8 * t)] + [{"at": [-303.6, 0.5 * t, -31.1], "r": 0.6, "h": 0.25}]
     if along:                                                      # straight across: a tilted hook presses toward the edges too
         fine += [{"at": [-304.6, y * t, -30.8], "r": 0.9, "h": 0.22} for y in ((-3.7, -2.4, 2.4, 3.7) if not along[2] else (2.4, 3.2))] + [{"at": [-303.6, y * t, -31.1], "r": 0.6, "h": 0.25} for y in ((-3.7, 3.7) if not along[2] else (3.2,))]
+    if OWN:                                                        # a narrower band: evenly fine along the high line, both ways from the middle
+        x, z = high_line()
+        fine += [{"at": [x, y, z], "r": 1.0, "h": 0.18} for y in (-2.1, -0.7, 0.7, 2.1)]
     fine += [{"at": v3(q, 0.0), "r": 6.0, "h": 1.2} for q in (L.A, a0)]      # the short link's bores, else too coarse to be found
     c |= {"name": f"seat_{name}", "geometry": {"brep": str(f)}, "material": ["7075-T6"] * (6 if fold else 7), "fix": fix, "ties": ties, "contacts": con, "loads": loads, "refine": fine + coarse, "h": (3.6 if fold else 2.4) * z, "curvature": 5}
     return c
@@ -364,6 +377,9 @@ def main():
             spots = [(x, y, z) for y in (3.1, 3.7) for x, z in ((-303.2, -31.25), (-303.9, -31.0))] if n[0] == "d" else [(-317.1, 3.8, -34.3), (-315.3, 5.0, -39.4), (-321.0, 6.2, -38.1), (-321.4, 10.2, -33.8), (-321.2, 13.0, -33.4)]
             if n.startswith("downB"):                              # the barrel lip's top, its root, the halves' and the key's hot spots
                 spots = [(-303.3, 0.2, -31.4), (-303.7, 5.7, -25.3), (-303.6, -6.0, -25.8), (-307.5, 0.3, -29.4)]
+            if OWN:                                                # the second mesh: the whole pressed band finer, not one spot
+                spots = []
+                c["refine"] += [{"at": [high_line()[0], y, high_line()[1]], "r": 0.9, "h": 0.13} for y in (-1.8, -0.6, 0.6, 1.8)] + [{"at": [x, s * y, z], "r": 0.8, "h": 0.2} for x, y, z in ((-307.6, 1.0, -29.2), (-303.7, 5.7, -25.3), (-303.6, -6.0, -25.8))]
             c["refine"] += [{"at": [x, s * y, z], "r": 0.5 if n[0] == "d" else 0.8, "h": 0.15} for x, y, z in spots]
             if "--spot2" in sys.argv:                              # third mesh, only where the folded key peaks, or the lip
                 c["refine"].append({"at": [-315.3, 5.0 * s, -39.4], "r": 0.45, "h": 0.09} if n[0] == "f" else {"at": [-303.3, 0.2 * s, -31.4], "r": 0.4, "h": 0.1})
