@@ -324,9 +324,12 @@ def main():
     for n in [a for a in sys.argv[1:] if not a.startswith("--")]:
         F.declare(*((3300.0, 10.0) if fine else (1200.0, 6.5)))
         c = case(n, G.FINE if fine else 1.0)
-        if "--spot" in sys.argv:                                   # finer only at the lip's edge on the tight side (not for downC, downB: their peak is near the middle)
+        if "--spot" in sys.argv:                                   # finer only where the tight side peaks: the lip's edge, or folded key, half and link (not for downC: its peak is near the middle)
             s = SIDES[n.split("_")[1]]
-            c["refine"] += [{"at": [x, s * y, z], "r": 0.5, "h": 0.15} for y in (3.1, 3.7) for x, z in ((-303.2, -31.25), (-303.9, -31.0))]
+            spots = [(x, y, z) for y in (3.1, 3.7) for x, z in ((-303.2, -31.25), (-303.9, -31.0))] if n[0] == "d" else [(-317.1, 3.8, -34.3), (-315.3, 5.0, -39.4), (-321.0, 6.2, -38.1), (-321.4, 10.2, -33.8), (-321.2, 13.0, -33.4)]
+            if n.startswith("downB"):                              # the barrel lip's top, its root, the halves' and the key's hot spots
+                spots = [(-303.3, 0.2, -31.4), (-303.7, 5.7, -25.3), (-303.6, -6.0, -25.8), (-307.5, 0.3, -29.4)]
+            c["refine"] += [{"at": [x, s * y, z], "r": 0.5 if n[0] == "d" else 0.8, "h": 0.15} for x, y, z in spots]
         if "--mesh" in sys.argv:
             from tools.fe import mesh
             from tools.fe.case import normalise
