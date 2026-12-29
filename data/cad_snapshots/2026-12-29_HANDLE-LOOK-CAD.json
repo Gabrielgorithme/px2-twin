@@ -1,0 +1,79 @@
+{
+ "task": "HANDLE-LOOK-CAD",
+ "date": "2026-12-29",
+ "label": "simulated (read from the CAD, SolidWorks 2025)",
+ "approval": "spec run2/specs/HANDLE-LOOK-CAD.md, shapes docs/handles/look/CAD.md with the coordinator's five changes",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2026-12-29_POSTS-SCREWS-CAD_run2.zip"
+ },
+ "changed_files": {
+  "Assemblies/A. Handles.SLDASM": {
+   "before": "020ffe5763da440caf3c91fffe118df089ec15847eca37343c3ce8b30ac77ff7",
+   "after": "ae9e8d53fcb61105e68f7fe8a424f6a9eaafae09123912ece7b4c0e2a88d23f6"
+  },
+  "Assemblies/PX2.SLDASM": {
+   "before": "3e8c7be01981072e9a9b5bb57da6e26224e7fb1522552e8068ff1f3a97cdc3c2",
+   "after": "b53021743a11ade2f2ad72913ec255831d2a0d911df50a1ae6f785de68ab5fa8"
+  },
+  "Components/HandleBoneLeft.SLDPRT": {
+   "before": "6cb7fbdddb37811db8252b4f9444373c509996736c31a308766053fd3723ae79",
+   "after": "2d9a329d9b266a4fe6c711e3aed2bbf6a51972cb39d49a0541c37bec1f8fa116"
+  },
+  "Components/HandleBoneRight.SLDPRT": {
+   "before": "01133d2f699a57a489ab68f73ee4395a43f6308f5b5cdc597d5d3544377e88cd",
+   "after": "74c4885cfba777691efb7cc4ec8b74393193beb546ef57171fa8a49cf081f298"
+  },
+  "Components/HandleBowPiece.SLDPRT": {
+   "before": "f9ce3cdfe9cde3ddb1419d63ed8ac0a32e90399ddff77950ef0d0ebf9aed70a5",
+   "after": "eb1190d4529d9b1dc0d8a30d81bb6bd460549f8a131cd636ee87a96730a9ad33"
+  },
+  "Components/HandleKey.SLDPRT": {
+   "before": "c0adb34417de28d4d719dbb6accc5e8f0f2ebee00cead8b23c88ee17134d5ea9",
+   "after": "c4a558f9475f45f070aca1a31c56a197127d7693a4ca8d45aaca6b543f694ecf"
+  },
+  "Components/HandleLever.SLDPRT": {
+   "before": "6cbe02e27f9888ab76146edb5e5013b06004897a2c21120ad346a02dd1a4c225",
+   "after": "1759fd667db55a9785e5bf01f84b19349a0e91a2c10826362645373cd0ef3ccd"
+  }
+ },
+ "new_files": {
+  "Fasteners/M6/M6x18.SLDPRT": {
+   "before": null,
+   "after": "53ed5cdc629b0573c9d4dda7317e4a49cf14cb272b85be1b730d38f00a3e1b68"
+  }
+ },
+ "volumes_mm3": {
+  "HandleBowPiece": {
+   "before": 16159.3,
+   "after": 15950.33,
+   "mass_g": 44.82
+  },
+  "HandleBoneLeft": {
+   "before": 33846.743,
+   "after": 33812.754,
+   "mass_g": 95.01
+  },
+  "HandleBoneRight": {
+   "before": 40618.766,
+   "after": 40584.685,
+   "mass_g": 114.04
+  },
+  "HandleLever": {
+   "before": 919.678,
+   "after": 910.411,
+   "mass_g": 2.56
+  },
+  "HandleKey": {
+   "before": 3058.002,
+   "after": 3056.635,
+   "mass_g": 8.59
+  },
+  "M6x18": {
+   "before": null,
+   "after": null,
+   "mass_g": 7.05
+  }
+ },
+ "rebuild_errors": 0,
+ "files_compared": 213
+}
