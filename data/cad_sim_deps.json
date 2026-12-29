@@ -728,10 +728,24 @@
     "todo": "re-run the bolt guide string-clearance check (BAL-05 / BOLT-G)"
    }
   },
-  "HandleSwivel": {
-   "group": "front handle swivel",
+  "HandleBoneLeft": {
+   "group": "folding handle: grip, links, key, lever (CAD-RESYNC-HANDLE; the swivel handle it replaces left the CAD 12-27)",
+   "also": [
+    "HandleBoneRight",
+    "HandleWoodLeft",
+    "HandleWoodMiddle",
+    "HandleWoodRight",
+    "HandleBowPiece",
+    "HandleKey",
+    "HandleLever",
+    "HandleLinkLong",
+    "HandleLinkShort",
+    "HandlePinLong",
+    "HandlePinShort"
+   ],
    "used_by": [
-    "TWIN-UI4-C swivel clearance check (px2_twin/web/3d/checks/swivel_clearance.py, on the mesh set)"
+    "the twin's fold rule and its arm clearance (px2_twin/web/3d/checks/handle_fold.py)",
+    "handle strength studies (docs/handles/fold/mill, docs/cad/HANDLE-EASY-CAD)"
    ],
    "drift_keys": [],
    "probes": [
@@ -741,7 +755,7 @@
    "box_axes": "xyz",
    "recipe": {
     "kind": "needs a task",
-    "todo": "re-run px2_twin/web/3d/checks/swivel_clearance.py on the new mesh set"
+    "todo": "new STEPs and places, then docs/cad/CAD-RESYNC-HANDLE/mesh_set.py and px2_twin/web/3d/checks/handle_fold.py (--clear); strength if a loaded wall changed"
    }
   },
   "TriggerSpring": {
@@ -860,18 +874,26 @@
  "no_sim_use": {
   "about": "CAD parts no sim, sizing row or check reads (fasteners other than those above, handles, risers, spacers, detents, stop pins, strings drawn from the sims). A change to them is cosmetic for the twin; the guard still prints their mass change. Filled from the CAD read of 2026-12-05 (tools/cad_sync.py registry --missing lists any part of a newer read that is in neither list).",
   "parts": [
+   "4x16 Dowel",
+   "6x20 Dowel M4 Tapped",
    "BoltSpring",
    "DIN6799_EClip_2mm",
    "FrontLock",
    "FrontSpacer",
+   "HandleCheekLeft",
+   "HandleCheekRight",
    "HandleLeft",
    "HandleMiddle",
    "HandleRight",
+   "HandleSpacer",
+   "HandleSpring",
    "HandleStock",
    "LoadCableM_ext",
    "LoadCableP_ext",
    "LoadPrimaryString_ext",
    "M2 Washer",
+   "M2.5x3 SetScrew",
+   "M2.5x4 SetScrew",
    "M2x10",
    "M2x4 SetScrew",
    "M3 4mm Thick Spacer",
@@ -879,7 +901,9 @@
    "M3 Washer",
    "M3x16",
    "M3x25",
+   "M3x3 SetScrew",
    "M3x4",
+   "M3x4 SetScrew",
    "M3x6",
    "M3x8",
    "M3x8 Countersunk",
@@ -888,12 +912,15 @@
    "M4x12 Countersunk",
    "M4x18",
    "M4x30",
+   "M4x6 FlangeButton",
    "M4x8",
    "M5 4mm Thick Spacer",
+   "M5x20 LowHead",
    "M5x50",
    "M6 Nut",
    "M6 Washer",
    "M6x16",
+   "M6x20",
    "MirrorM3x8 Countersunk",
    "MirrorM4 Nut",
    "MirrorM4 Washer",

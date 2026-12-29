@@ -4243,6 +4243,16 @@
    "follow_up": null
   },
   {
+   "part": "Folding handle (grip halves, wood, hinge links, pins, key, lever, cheeks)",
+   "cad_products": [
+    "^Handle(Bone(Left|Right)|Wood(Left|Middle|Right)|Cheek(Left|Right)|BowPiece|Key|LinkLong|LinkShort|Lever|PinLong|PinShort|Spacer|Spring)$",
+    "^4x16 Dowel$",
+    "^6x20 Dowel M4 Tapped$"
+   ],
+   "reason": "loaded by the hand, not by the shot: its strength has its own study (docs/handoffs/HANDLE-EASY-CAD.md), which the shot's loads cannot scale",
+   "follow_up": null
+  },
+  {
    "part": "TPU pads and cushions",
    "cad_products": [
     "^LimbCushion$"
@@ -4263,7 +4273,8 @@
    "cad_products": [
     "^(Mirror)?(?!M6x(?:16|20) Countersunk$)(M\\d+x[\\d.\\-]+( Countersunk)?|M\\d+ (Nut|Washer))$",
     "^M6 (Nut|Washer)$",
-    "^M6x16$"
+    "^M6x(16|20)$",
+    "^M[\\d.]+x\\d+ (SetScrew|LowHead|FlangeButton)$"
    ],
    "reason": "no handoff sizes them (except the CableKnob M6 x 16 countersunk, which has rows)",
    "follow_up": null

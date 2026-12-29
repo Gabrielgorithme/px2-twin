@@ -3,7 +3,7 @@
  "version": "1.1",
  "part": "RiserLeft#1",
  "mesh_set": "px2_2026-12-27",
- "glb_sha256": "661e812d3ac7ca6e3ea0bac08359ed807891189f6e486d527531cb7625244176",
+ "glb_sha256": "531d99337f2ba1933a8c59c3ad2d18e896e29a835f27cfdc18ae0b9420aca23c",
  "n_vertices": 6476,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
  "vertices_sha256": "1baba9a8c379943b5c9443e27cc333773555590f46eecea988bcb118f1b83399",

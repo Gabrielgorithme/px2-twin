@@ -130,6 +130,7 @@
   "2026-12-22_CAD-RESYNC-NEXT_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
   "2026-12-25_CAD-RESYNC-LAST_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
   "2026-12-25_CAD-RESYNC-LAST_cam": "not read by drift: mass record of the smooth cam in his CAD since 12-24 (LeftCam and MirrorLeftCam: mass 19.388 g, CoM and inertia about the axle, part frame, TWIN-MESH's layout); read by px2_twin.twin.build (p2_sized cam_mass_properties) as shot_dynamics mass overrides; holds no mass_properties.json",
-  "2026-12-27_CAD-RESYNC-MOUNT_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json"
+  "2026-12-27_CAD-RESYNC-MOUNT_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
+  "2026-12-28_CAD-RESYNC-HANDLE": "not read by drift: the folding handle's final parts (18 STEPs, places, screws' triangles), the source of its nodes in mesh set px2_2026-12-27; holds no mass_properties.json"
  }
 }

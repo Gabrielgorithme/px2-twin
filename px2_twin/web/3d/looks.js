@@ -11,6 +11,7 @@ export const REALISTIC = {
   steel: { color: [0.56, 0.57, 0.58], metalness: 1.0, roughness: 0.28, source: "display choice" },
   gfrp: { color: [0.62, 0.66, 0.45], metalness: 0.0, roughness: 0.45, source: "display choice (pultruded E-glass)" },
   dyneema: { color: [0.93, 0.93, 0.9], metalness: 0.0, roughness: 0.85, source: "display choice" },
+  wood: { hex: "#6b4630", color: [0.147, 0.061, 0.03], metalness: 0.0, roughness: 0.6, source: "display choice (walnut)" },
   iglidur: { color: [0.2, 0.2, 0.22], metalness: 0.0, roughness: 0.7, source: "sldmat shader: dark grey low gloss plastic" },
   tpu: { color: [0.08, 0.08, 0.08], metalness: 0.0, roughness: 0.9, source: "sldmat shader: black soft touch plastic" },
   unassigned: { color: [1.0, 0.0, 1.0], metalness: 0.0, roughness: 0.6, source: "no material class: shown magenta" },
@@ -44,6 +45,7 @@ export const REAL_MATERIALS = {
   steel4140: { hex: "#7d8288", metalness: 1.0, roughness: 0.3, cad: "1.7225 (42CrMo4 = 4140)", source: "display choice: hardened steel" },
   steel: { hex: "#a3a8ae", metalness: 1.0, roughness: 0.28, cad: "alloy steel", source: "display choice" },
   ti64: { hex: "#8f9196", metalness: 1.0, roughness: 0.36, cad: "Ti-6Al-4V STA (Bolt_B250, CAD read 2026-12-12_sync2)", source: "display choice: bare titanium" },
+  walnut: { hex: "#6b4630", metalness: 0.0, roughness: 0.6, cad: "Teak in the CAD file (walnut is planned)", source: "display choice: oiled walnut" }, // CAD-RESYNC-HANDLE
   dyneema: { color: [0.93, 0.93, 0.9], metalness: 0.0, roughness: 0.85, cad: "Dyneema (UHMWPE fibre)", source: "neutral (the data gives no string colour)" },
 };
 export const REAL_RULES = [
@@ -62,12 +64,16 @@ export const REAL_RULES = [
   [/^Sear$/, "al7075"], // HSS-FATIGUE: the Sear is all-7075-T6 (DESIGN_LOCK, Gabriel 12-17); takes the existing 7075 look
   [/^SearRoller$/, "steel4140"],
   [/^(Trigger|Sear|BoltHold)Spring$|^(Safety)?DetentWire$/, "spring"],
+  [/^Handle(Wood|Cheek)(Left|Middle|Right)$/, "walnut"], // CAD-RESYNC-HANDLE: the folding handle's parts, their CAD materials
+  [/^Handle(Bone(Left|Right)|BowPiece|Key|LinkLong|LinkShort|Lever|Spacer)$/, "al7075"],
+  [/^HandlePin(Long|Short)$/, "dowel"],
+  [/^HandleSpring$/, "spring"],
   [/Dowel|^(Mirror)?6X25$|^StopPin|PivotPin$|Axle$|Needle$/, "dowel"],
   [/Nut$|Washer$/, "zinc"],
   [/^(Mirror)?M\d|^Safety(Stop)?Bolt$|^TriggerPlunger$/, "screw"],
   [/^(Mirror)?LeftCam$|^PlateMidarmV2|^PlateSliderV3|^SliderSpacer$|^(Mirror)?LimbClamp|^Tensioner$|^Trigger(Left|Right)$|^EccentricBush$|^BoltHoldArm$|^TriggerReleaseBlock$|^(Mirror)?SliderBody_MidPlateV2$|^Riser(Left|Right)$|^(Mirror)?ExtLimbClamp$|^CableKnob$/, "al7075"],
 ];
-const CLASS_REAL = { aluminium: "al6061", steel: "steel", gfrp: "limb", dyneema: "dyneema", iglidur: "iglidur", tpu: "tpu" };
+const CLASS_REAL = { aluminium: "al6061", steel: "steel", gfrp: "limb", dyneema: "dyneema", iglidur: "iglidur", tpu: "tpu", wood: "walnut" };
 const _realKeyCache = new Map();
 // The realistic appearance key of one CAD part: its product's rule, else its material class's, else "unassigned".
 export function realKey(product, cls) {
