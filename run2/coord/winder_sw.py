@@ -93,7 +93,7 @@ ENV_DRAFT = "WINDER_SW_DRAFT"
 # sweep() (restores and verifies, no rebuild) and reload(), as in GG-SolidWorks-MCP's own read-only mode
 # (SWMCP_READONLY=1), which Winder's server should also run with.
 READ_ONLY_CALLS = (
-    r"Save(?!BMP)\w*", r"SaveAs\w*", "save_verified", "backup_zip", r"SaveToFile\w*",
+    r"Save(?!BMP)\w*", r"SaveAs\w*", "save_verified", "save_watched", "watch_places", "backup_zip", r"SaveToFile\w*",
     r"ForceRebuild\d*", r"EditRebuild\d*", r"Rebuild\w*",
     r"SetSystemValue\d*", r"SetValue\d*", "set_dim", r"SetMaterialPropertyName\d*", r"SetUserPreference\w*",
     r"Feature(?:Extrusion|Cut|Fillet|Chamfer|Revolve|Sweep|Loft|Shell)\w*", r"Insert\w+", r"Create\w*Feature\w*",
