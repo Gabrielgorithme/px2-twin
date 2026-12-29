@@ -1,0 +1,3205 @@
+{
+ "label": "simulated on assumed inputs; per side, N; limb E 37 GPa",
+ "post": {
+  "MPa_per_N": 0.2441445,
+  "load_at_margin_1_3": 1065,
+  "load_at_u_0_85": 1177,
+  "load_at_yield": 1884
+ },
+ "190": {
+  "runs": 30,
+  "whole_run": {
+   "cable": {
+    "n": 30,
+    "low": 1112,
+    "median": 1236,
+    "p90": 1290,
+    "high": 1319,
+    "p90_known_to": [
+     1262.0,
+     1307.0
+    ]
+   },
+   "cable_cam": {
+    "n": 30,
+    "low": 1115,
+    "median": 1246,
+    "p90": 1288,
+    "high": 1318,
+    "p90_known_to": [
+     1269.0,
+     1305.0
+    ]
+   },
+   "string_nock": {
+    "n": 30,
+    "low": 597,
+    "median": 736,
+    "p90": 866,
+    "high": 996,
+    "p90_known_to": [
+     828.0,
+     897.0
+    ]
+   },
+   "string": {
+    "n": 30,
+    "low": 594,
+    "median": 733,
+    "p90": 936,
+    "high": 978,
+    "p90_known_to": [
+     798.0,
+     967.0
+    ]
+   },
+   "axle": {
+    "n": 30,
+    "low": 1292,
+    "median": 1408,
+    "p90": 1582,
+    "high": 1715,
+    "p90_known_to": [
+     1518.0,
+     1677.0
+    ]
+   },
+   "limb_end": {
+    "n": 30,
+    "low": 1134,
+    "median": 1264,
+    "p90": 1339,
+    "high": 1453,
+    "p90_known_to": [
+     1310.0,
+     1438.0
+    ]
+   }
+  },
+  "after_the_first_swing": {
+   "cable": {
+    "n": 30,
+    "low": 837,
+    "median": 1076,
+    "p90": 1185,
+    "high": 1259,
+    "p90_known_to": [
+     1147.0,
+     1251.0
+    ]
+   },
+   "cable_cam": {
+    "n": 30,
+    "low": 841,
+    "median": 1082,
+    "p90": 1187,
+    "high": 1271,
+    "p90_known_to": [
+     1154.0,
+     1254.0
+    ]
+   },
+   "string_nock": {
+    "n": 30,
+    "low": 587,
+    "median": 727,
+    "p90": 866,
+    "high": 996,
+    "p90_known_to": [
+     828.0,
+     897.0
+    ]
+   },
+   "string": {
+    "n": 30,
+    "low": 580,
+    "median": 720,
+    "p90": 936,
+    "high": 978,
+    "p90_known_to": [
+     798.0,
+     967.0
+    ]
+   },
+   "axle": {
+    "n": 30,
+    "low": 832,
+    "median": 1132,
+    "p90": 1274,
+    "high": 1296,
+    "p90_known_to": [
+     1225.0,
+     1292.0
+    ]
+   },
+   "limb_end": {
+    "n": 30,
+    "low": 846,
+    "median": 1028,
+    "p90": 1167,
+    "high": 1208,
+    "p90_known_to": [
+     1107.0,
+     1177.0
+    ]
+   }
+  },
+  "later_swing_higher": {
+   "cable": 4,
+   "cable_cam": 4,
+   "string_nock": 25,
+   "string": 25,
+   "axle": 0,
+   "limb_end": 0
+  },
+  "per_swing": [
+   {
+    "string": {
+     "n": 30,
+     "low": 564,
+     "median": 660,
+     "p90": 711,
+     "high": 753,
+     "p90_known_to": [
+      692.0,
+      742.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 1292,
+     "median": 1408,
+     "p90": 1582,
+     "high": 1715,
+     "p90_known_to": [
+      1518.0,
+      1677.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 1134,
+     "median": 1264,
+     "p90": 1339,
+     "high": 1453,
+     "p90_known_to": [
+      1310.0,
+      1438.0
+     ]
+    },
+    "string_at_ms": 7.4
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 403,
+     "median": 720,
+     "p90": 936,
+     "high": 978,
+     "p90_known_to": [
+      798.0,
+      967.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 832,
+     "median": 1114,
+     "p90": 1270,
+     "high": 1296,
+     "p90_known_to": [
+      1212.0,
+      1292.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 819,
+     "median": 1028,
+     "p90": 1167,
+     "high": 1208,
+     "p90_known_to": [
+      1101.0,
+      1177.0
+     ]
+    },
+    "string_at_ms": 15.8
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 318,
+     "median": 500,
+     "p90": 670,
+     "high": 785,
+     "p90_known_to": [
+      634.0,
+      699.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 689,
+     "median": 871,
+     "p90": 1037,
+     "high": 1276,
+     "p90_known_to": [
+      940.0,
+      1166.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 558,
+     "median": 769,
+     "p90": 968,
+     "high": 1164,
+     "p90_known_to": [
+      877.0,
+      1028.0
+     ]
+    },
+    "string_at_ms": 23.5
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 240,
+     "median": 368,
+     "p90": 467,
+     "high": 549,
+     "p90_known_to": [
+      434.0,
+      548.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 423,
+     "median": 662,
+     "p90": 823,
+     "high": 1168,
+     "p90_known_to": [
+      775.0,
+      999.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 368,
+     "median": 592,
+     "p90": 812,
+     "high": 952,
+     "p90_known_to": [
+      692.0,
+      902.0
+     ]
+    },
+    "string_at_ms": 30.4
+   },
+   {
+    "string": {
+     "n": 29,
+     "low": 181,
+     "median": 260,
+     "p90": 403,
+     "high": 466,
+     "p90_known_to": [
+      375.0,
+      454.0
+     ]
+    },
+    "axle": {
+     "n": 29,
+     "low": 334,
+     "median": 575,
+     "p90": 862,
+     "high": 966,
+     "p90_known_to": [
+      726.0,
+      896.0
+     ]
+    },
+    "limb_end": {
+     "n": 29,
+     "low": 319,
+     "median": 517,
+     "p90": 765,
+     "high": 879,
+     "p90_known_to": [
+      604.0,
+      802.0
+     ]
+    },
+    "string_at_ms": 37.3
+   },
+   {
+    "string": {
+     "n": 26,
+     "low": 125,
+     "median": 230,
+     "p90": 336,
+     "high": 417,
+     "p90_known_to": [
+      284.0,
+      378.0
+     ]
+    },
+    "axle": {
+     "n": 26,
+     "low": 315,
+     "median": 482,
+     "p90": 710,
+     "high": 766,
+     "p90_known_to": [
+      620.0,
+      761.0
+     ]
+    },
+    "limb_end": {
+     "n": 26,
+     "low": 314,
+     "median": 450,
+     "p90": 617,
+     "high": 680,
+     "p90_known_to": [
+      528.0,
+      672.0
+     ]
+    },
+    "string_at_ms": 44.3
+   }
+  ],
+  "bolt_mps": 48.4,
+  "post": {
+   "one_pull_N": {
+    "n": 30,
+    "low": 686,
+    "median": 818,
+    "p90": 989,
+    "high": 1060,
+    "p90_known_to": [
+     870.0,
+     1034.0
+    ]
+   },
+   "mix_one_pull_N": 861,
+   "margin_nine_in_ten_every_shot": 1.48,
+   "margin_counted_mix": 1.61,
+   "margin_counted_nine_in_ten_bow": 1.4,
+   "margin_highest_every_shot": 1.42,
+   "yield_margin_highest": 1.93,
+   "runs_over_margin_1_3": 0
+  },
+  "string_vs_cord_stiffness_correlation": -0.05
+ },
+ "dry": {
+  "runs": 30,
+  "whole_run": {
+   "cable": {
+    "n": 30,
+    "low": 4875,
+    "median": 5060,
+    "p90": 5142,
+    "high": 5204,
+    "p90_known_to": [
+     5115.0,
+     5202.0
+    ]
+   },
+   "cable_cam": {
+    "n": 30,
+    "low": 4898,
+    "median": 5077,
+    "p90": 5162,
+    "high": 5217,
+    "p90_known_to": [
+     5133.0,
+     5212.0
+    ]
+   },
+   "string_nock": {
+    "n": 30,
+    "low": 2276,
+    "median": 2512,
+    "p90": 3080,
+    "high": 3393,
+    "p90_known_to": [
+     2808.0,
+     3133.0
+    ]
+   },
+   "string": {
+    "n": 30,
+    "low": 2284,
+    "median": 2521,
+    "p90": 3109,
+    "high": 3211,
+    "p90_known_to": [
+     2913.0,
+     3185.0
+    ]
+   },
+   "axle": {
+    "n": 30,
+    "low": 4212,
+    "median": 4478,
+    "p90": 4674,
+    "high": 4762,
+    "p90_known_to": [
+     4609.0,
+     4722.0
+    ]
+   },
+   "limb_end": {
+    "n": 30,
+    "low": 3638,
+    "median": 3844,
+    "p90": 4082,
+    "high": 4353,
+    "p90_known_to": [
+     3976.0,
+     4224.0
+    ]
+   }
+  },
+  "after_the_first_swing": {
+   "cable": {
+    "n": 30,
+    "low": 3378,
+    "median": 3988,
+    "p90": 4204,
+    "high": 4267,
+    "p90_known_to": [
+     4074.0,
+     4213.0
+    ]
+   },
+   "cable_cam": {
+    "n": 30,
+    "low": 3456,
+    "median": 4000,
+    "p90": 4254,
+    "high": 4357,
+    "p90_known_to": [
+     4095.0,
+     4269.0
+    ]
+   },
+   "string_nock": {
+    "n": 30,
+    "low": 1438,
+    "median": 2260,
+    "p90": 3080,
+    "high": 3393,
+    "p90_known_to": [
+     2808.0,
+     3133.0
+    ]
+   },
+   "string": {
+    "n": 30,
+    "low": 1605,
+    "median": 2461,
+    "p90": 3109,
+    "high": 3211,
+    "p90_known_to": [
+     2913.0,
+     3185.0
+    ]
+   },
+   "axle": {
+    "n": 30,
+    "low": 3791,
+    "median": 4305,
+    "p90": 4606,
+    "high": 4722,
+    "p90_known_to": [
+     4542.0,
+     4677.0
+    ]
+   },
+   "limb_end": {
+    "n": 30,
+    "low": 3102,
+    "median": 3614,
+    "p90": 3962,
+    "high": 4353,
+    "p90_known_to": [
+     3828.0,
+     4113.0
+    ]
+   }
+  },
+  "later_swing_higher": {
+   "cable": 0,
+   "cable_cam": 0,
+   "string_nock": 13,
+   "string": 16,
+   "axle": 5,
+   "limb_end": 4
+  },
+  "per_swing": [
+   {
+    "string": {
+     "n": 30,
+     "low": 2280,
+     "median": 2361,
+     "p90": 2518,
+     "high": 2602,
+     "p90_known_to": [
+      2452.0,
+      2557.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 4212,
+     "median": 4476,
+     "p90": 4646,
+     "high": 4762,
+     "p90_known_to": [
+      4584.0,
+      4703.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 3638,
+     "median": 3844,
+     "p90": 4005,
+     "high": 4210,
+     "p90_known_to": [
+      3926.0,
+      4060.0
+     ]
+    },
+    "string_at_ms": 6.3
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 1605,
+     "median": 2458,
+     "p90": 3109,
+     "high": 3211,
+     "p90_known_to": [
+      2913.0,
+      3185.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 3791,
+     "median": 4305,
+     "p90": 4606,
+     "high": 4722,
+     "p90_known_to": [
+      4542.0,
+      4677.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 3102,
+     "median": 3614,
+     "p90": 3962,
+     "high": 4353,
+     "p90_known_to": [
+      3828.0,
+      4113.0
+     ]
+    },
+    "string_at_ms": 19.3
+   },
+   {
+    "string": {
+     "n": 28,
+     "low": 121,
+     "median": 1478,
+     "p90": 2147,
+     "high": 2491,
+     "p90_known_to": [
+      1869.0,
+      2450.0
+     ]
+    },
+    "axle": {
+     "n": 28,
+     "low": 996,
+     "median": 2838,
+     "p90": 3504,
+     "high": 3702,
+     "p90_known_to": [
+      3266.0,
+      3610.0
+     ]
+    },
+    "limb_end": {
+     "n": 28,
+     "low": 911,
+     "median": 2448,
+     "p90": 3038,
+     "high": 3286,
+     "p90_known_to": [
+      2807.0,
+      3194.0
+     ]
+    },
+    "string_at_ms": 31.1
+   },
+   {
+    "string": {
+     "n": 28,
+     "low": 70,
+     "median": 1111,
+     "p90": 2336,
+     "high": 2625,
+     "p90_known_to": [
+      2000.0,
+      2476.0
+     ]
+    },
+    "axle": {
+     "n": 28,
+     "low": 696,
+     "median": 2292,
+     "p90": 2920,
+     "high": 3272,
+     "p90_known_to": [
+      2768.0,
+      3189.0
+     ]
+    },
+    "limb_end": {
+     "n": 28,
+     "low": 742,
+     "median": 1918,
+     "p90": 2502,
+     "high": 2816,
+     "p90_known_to": [
+      2288.0,
+      2794.0
+     ]
+    },
+    "string_at_ms": 41.8
+   },
+   {
+    "string": {
+     "n": 27,
+     "low": 121,
+     "median": 1005,
+     "p90": 1552,
+     "high": 1827,
+     "p90_known_to": [
+      1351.0,
+      1739.0
+     ]
+    },
+    "axle": {
+     "n": 27,
+     "low": 955,
+     "median": 1902,
+     "p90": 2198,
+     "high": 2459,
+     "p90_known_to": [
+      2080.0,
+      2329.0
+     ]
+    },
+    "limb_end": {
+     "n": 27,
+     "low": 884,
+     "median": 1665,
+     "p90": 1908,
+     "high": 2379,
+     "p90_known_to": [
+      1780.0,
+      2366.0
+     ]
+    },
+    "string_at_ms": 51.8
+   },
+   {
+    "string": {
+     "n": 10,
+     "low": 602,
+     "median": 883,
+     "p90": 1254,
+     "high": 1637,
+     "p90_known_to": [
+      972.0,
+      1637.0
+     ]
+    },
+    "axle": {
+     "n": 10,
+     "low": 979,
+     "median": 1281,
+     "p90": 1867,
+     "high": 2029,
+     "p90_known_to": [
+      1359.0,
+      2029.0
+     ]
+    },
+    "limb_end": {
+     "n": 10,
+     "low": 874,
+     "median": 1333,
+     "p90": 1599,
+     "high": 1723,
+     "p90_known_to": [
+      1377.0,
+      1723.0
+     ]
+    },
+    "string_at_ms": 51.6
+   }
+  ]
+ },
+ "light": {
+  "runs": 30,
+  "whole_run": {
+   "cable": {
+    "n": 30,
+    "low": 1162,
+    "median": 1336,
+    "p90": 1484,
+    "high": 1499,
+    "p90_known_to": [
+     1400.0,
+     1492.0
+    ]
+   },
+   "cable_cam": {
+    "n": 30,
+    "low": 1158,
+    "median": 1346,
+    "p90": 1492,
+    "high": 1509,
+    "p90_known_to": [
+     1400.0,
+     1501.0
+    ]
+   },
+   "string_nock": {
+    "n": 30,
+    "low": 666,
+    "median": 886,
+    "p90": 1053,
+    "high": 1227,
+    "p90_known_to": [
+     967.0,
+     1132.0
+    ]
+   },
+   "string": {
+    "n": 30,
+    "low": 663,
+    "median": 882,
+    "p90": 1040,
+    "high": 1162,
+    "p90_known_to": [
+     961.0,
+     1124.0
+    ]
+   },
+   "axle": {
+    "n": 30,
+    "low": 1450,
+    "median": 1556,
+    "p90": 1710,
+    "high": 1788,
+    "p90_known_to": [
+     1643.0,
+     1750.0
+    ]
+   },
+   "limb_end": {
+    "n": 30,
+    "low": 1238,
+    "median": 1362,
+    "p90": 1527,
+    "high": 1575,
+    "p90_known_to": [
+     1476.0,
+     1549.0
+    ]
+   }
+  },
+  "after_the_first_swing": {
+   "cable": {
+    "n": 30,
+    "low": 1032,
+    "median": 1194,
+    "p90": 1368,
+    "high": 1484,
+    "p90_known_to": [
+     1295.0,
+     1441.0
+    ]
+   },
+   "cable_cam": {
+    "n": 30,
+    "low": 1031,
+    "median": 1192,
+    "p90": 1378,
+    "high": 1492,
+    "p90_known_to": [
+     1295.0,
+     1492.0
+    ]
+   },
+   "string_nock": {
+    "n": 30,
+    "low": 609,
+    "median": 886,
+    "p90": 1053,
+    "high": 1227,
+    "p90_known_to": [
+     967.0,
+     1132.0
+    ]
+   },
+   "string": {
+    "n": 30,
+    "low": 564,
+    "median": 872,
+    "p90": 1040,
+    "high": 1162,
+    "p90_known_to": [
+     961.0,
+     1124.0
+    ]
+   },
+   "axle": {
+    "n": 30,
+    "low": 1054,
+    "median": 1362,
+    "p90": 1522,
+    "high": 1617,
+    "p90_known_to": [
+     1476.0,
+     1612.0
+    ]
+   },
+   "limb_end": {
+    "n": 30,
+    "low": 926,
+    "median": 1186,
+    "p90": 1358,
+    "high": 1516,
+    "p90_known_to": [
+     1269.0,
+     1500.0
+    ]
+   }
+  },
+  "later_swing_higher": {
+   "cable": 7,
+   "cable_cam": 6,
+   "string_nock": 20,
+   "string": 20,
+   "axle": 3,
+   "limb_end": 2
+  },
+  "per_swing": [
+   {
+    "string": {
+     "n": 30,
+     "low": 663,
+     "median": 745,
+     "p90": 876,
+     "high": 933,
+     "p90_known_to": [
+      787.0,
+      925.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 1450,
+     "median": 1556,
+     "p90": 1710,
+     "high": 1788,
+     "p90_known_to": [
+      1643.0,
+      1750.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 1238,
+     "median": 1362,
+     "p90": 1527,
+     "high": 1575,
+     "p90_known_to": [
+      1476.0,
+      1549.0
+     ]
+    },
+    "string_at_ms": 7.1
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 483,
+     "median": 824,
+     "p90": 1040,
+     "high": 1162,
+     "p90_known_to": [
+      961.0,
+      1124.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 1021,
+     "median": 1352,
+     "p90": 1522,
+     "high": 1617,
+     "p90_known_to": [
+      1476.0,
+      1612.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 824,
+     "median": 1186,
+     "p90": 1358,
+     "high": 1516,
+     "p90_known_to": [
+      1269.0,
+      1500.0
+     ]
+    },
+    "string_at_ms": 16.7
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 384,
+     "median": 644,
+     "p90": 792,
+     "high": 884,
+     "p90_known_to": [
+      692.0,
+      850.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 729,
+     "median": 1149,
+     "p90": 1298,
+     "high": 1439,
+     "p90_known_to": [
+      1206.0,
+      1327.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 607,
+     "median": 1016,
+     "p90": 1162,
+     "high": 1283,
+     "p90_known_to": [
+      1088.0,
+      1223.0
+     ]
+    },
+    "string_at_ms": 25.7
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 350,
+     "median": 480,
+     "p90": 597,
+     "high": 920,
+     "p90_known_to": [
+      561.0,
+      692.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 437,
+     "median": 894,
+     "p90": 1060,
+     "high": 1396,
+     "p90_known_to": [
+      960.0,
+      1139.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 440,
+     "median": 804,
+     "p90": 972,
+     "high": 1102,
+     "p90_known_to": [
+      887.0,
+      1060.0
+     ]
+    },
+    "string_at_ms": 34.3
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 200,
+     "median": 385,
+     "p90": 502,
+     "high": 699,
+     "p90_known_to": [
+      461.0,
+      575.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 450,
+     "median": 734,
+     "p90": 892,
+     "high": 930,
+     "p90_known_to": [
+      815.0,
+      928.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 406,
+     "median": 640,
+     "p90": 786,
+     "high": 862,
+     "p90_known_to": [
+      736.0,
+      859.0
+     ]
+    },
+    "string_at_ms": 42.0
+   },
+   {
+    "string": {
+     "n": 22,
+     "low": 185,
+     "median": 287,
+     "p90": 428,
+     "high": 439,
+     "p90_known_to": [
+      364.0,
+      438.0
+     ]
+    },
+    "axle": {
+     "n": 22,
+     "low": 401,
+     "median": 562,
+     "p90": 722,
+     "high": 794,
+     "p90_known_to": [
+      622.0,
+      789.0
+     ]
+    },
+    "limb_end": {
+     "n": 22,
+     "low": 369,
+     "median": 484,
+     "p90": 659,
+     "high": 731,
+     "p90_known_to": [
+      579.0,
+      726.0
+     ]
+    },
+    "string_at_ms": 48.0
+   }
+  ],
+  "bolt_mps": 52.0,
+  "post": {
+   "one_pull_N": {
+    "n": 30,
+    "low": 726,
+    "median": 953,
+    "p90": 1097,
+    "high": 1186,
+    "p90_known_to": [
+     1016.0,
+     1170.0
+    ]
+   },
+   "mix_one_pull_N": 994,
+   "margin_nine_in_ten_every_shot": 1.33,
+   "margin_counted_mix": 1.39,
+   "margin_counted_nine_in_ten_bow": 1.26,
+   "margin_highest_every_shot": 1.19,
+   "yield_margin_highest": 1.62,
+   "runs_over_margin_1_3": 3,
+   "hardest_sets_shot_again": {
+    "light 24": {
+     "first": 1185.9,
+     "again": [
+      1193.7,
+      1094.3,
+      1016.1,
+      1082.1,
+      1064.0,
+      1154.5
+     ],
+     "average_shot": 1110
+    },
+    "light 15": {
+     "first": 1167.8,
+     "again": [
+      1163.3,
+      1034.6,
+      1128.4,
+      1196.1,
+      1072.1,
+      1027.8
+     ],
+     "average_shot": 1115
+    },
+    "light 00": {
+     "first": 1149.1,
+     "again": [
+      1090.6,
+      1066.7,
+      1239.4,
+      967.2,
+      1019.2,
+      1171.0
+     ],
+     "average_shot": 1115
+    },
+    "light 19": {
+     "first": 1091.3,
+     "again": [
+      1116.5,
+      975.1,
+      1079.0,
+      1060.2,
+      1032.0,
+      943.0
+     ],
+     "average_shot": 1044
+    },
+    "light 22": {
+     "first": 1074.4,
+     "again": [
+      914.2,
+      1262.6,
+      861.4,
+      1064.6,
+      856.0,
+      915.7
+     ],
+     "average_shot": 1050
+    }
+   },
+   "margin_hardest_bow_average_shot": 1.24
+  },
+  "string_vs_cord_stiffness_correlation": 0.08
+ },
+ "250": {
+  "runs": 30,
+  "whole_run": {
+   "cable": {
+    "n": 30,
+    "low": 846,
+    "median": 1002,
+    "p90": 1094,
+    "high": 1137,
+    "p90_known_to": [
+     1055.0,
+     1131.0
+    ]
+   },
+   "cable_cam": {
+    "n": 30,
+    "low": 855,
+    "median": 1012,
+    "p90": 1106,
+    "high": 1133,
+    "p90_known_to": [
+     1069.0,
+     1130.0
+    ]
+   },
+   "string_nock": {
+    "n": 30,
+    "low": 516,
+    "median": 660,
+    "p90": 746,
+    "high": 901,
+    "p90_known_to": [
+     703.0,
+     818.0
+    ]
+   },
+   "string": {
+    "n": 30,
+    "low": 542,
+    "median": 672,
+    "p90": 770,
+    "high": 973,
+    "p90_known_to": [
+     731.0,
+     834.0
+    ]
+   },
+   "axle": {
+    "n": 30,
+    "low": 1116,
+    "median": 1240,
+    "p90": 1335,
+    "high": 1351,
+    "p90_known_to": [
+     1276.0,
+     1349.0
+    ]
+   },
+   "limb_end": {
+    "n": 30,
+    "low": 934,
+    "median": 1044,
+    "p90": 1099,
+    "high": 1179,
+    "p90_known_to": [
+     1077.0,
+     1166.0
+    ]
+   }
+  },
+  "after_the_first_swing": {
+   "cable": {
+    "n": 30,
+    "low": 616,
+    "median": 912,
+    "p90": 1004,
+    "high": 1047,
+    "p90_known_to": [
+     985.0,
+     1035.0
+    ]
+   },
+   "cable_cam": {
+    "n": 30,
+    "low": 644,
+    "median": 910,
+    "p90": 1016,
+    "high": 1068,
+    "p90_known_to": [
+     990.0,
+     1057.0
+    ]
+   },
+   "string_nock": {
+    "n": 30,
+    "low": 413,
+    "median": 615,
+    "p90": 713,
+    "high": 901,
+    "p90_known_to": [
+     688.0,
+     818.0
+    ]
+   },
+   "string": {
+    "n": 30,
+    "low": 409,
+    "median": 612,
+    "p90": 735,
+    "high": 973,
+    "p90_known_to": [
+     689.0,
+     797.0
+    ]
+   },
+   "axle": {
+    "n": 30,
+    "low": 792,
+    "median": 908,
+    "p90": 1142,
+    "high": 1279,
+    "p90_known_to": [
+     1006.0,
+     1257.0
+    ]
+   },
+   "limb_end": {
+    "n": 30,
+    "low": 663,
+    "median": 840,
+    "p90": 1030,
+    "high": 1179,
+    "p90_known_to": [
+     934.0,
+     1166.0
+    ]
+   }
+  },
+  "later_swing_higher": {
+   "cable": 6,
+   "cable_cam": 7,
+   "string_nock": 10,
+   "string": 12,
+   "axle": 0,
+   "limb_end": 3
+  },
+  "per_swing": [
+   {
+    "string": {
+     "n": 30,
+     "low": 542,
+     "median": 639,
+     "p90": 731,
+     "high": 819,
+     "p90_known_to": [
+      685.0,
+      754.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 1116,
+     "median": 1240,
+     "p90": 1335,
+     "high": 1351,
+     "p90_known_to": [
+      1276.0,
+      1349.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 934,
+     "median": 1044,
+     "p90": 1087,
+     "high": 1135,
+     "p90_known_to": [
+      1076.0,
+      1098.0
+     ]
+    },
+    "string_at_ms": 7.8
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 409,
+     "median": 612,
+     "p90": 733,
+     "high": 973,
+     "p90_known_to": [
+      680.0,
+      797.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 792,
+     "median": 892,
+     "p90": 1142,
+     "high": 1279,
+     "p90_known_to": [
+      1006.0,
+      1257.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 611,
+     "median": 835,
+     "p90": 1030,
+     "high": 1179,
+     "p90_known_to": [
+      925.0,
+      1166.0
+     ]
+    },
+    "string_at_ms": 15.5
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 233,
+     "median": 442,
+     "p90": 584,
+     "high": 731,
+     "p90_known_to": [
+      538.0,
+      664.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 632,
+     "median": 782,
+     "p90": 926,
+     "high": 1010,
+     "p90_known_to": [
+      902.0,
+      997.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 497,
+     "median": 723,
+     "p90": 828,
+     "high": 1006,
+     "p90_known_to": [
+      783.0,
+      883.0
+     ]
+    },
+    "string_at_ms": 23.4
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 230,
+     "median": 351,
+     "p90": 450,
+     "high": 593,
+     "p90_known_to": [
+      393.0,
+      519.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 525,
+     "median": 674,
+     "p90": 832,
+     "high": 984,
+     "p90_known_to": [
+      758.0,
+      931.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 454,
+     "median": 608,
+     "p90": 703,
+     "high": 823,
+     "p90_known_to": [
+      678.0,
+      730.0
+     ]
+    },
+    "string_at_ms": 30.2
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 138,
+     "median": 257,
+     "p90": 353,
+     "high": 438,
+     "p90_known_to": [
+      330.0,
+      400.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 316,
+     "median": 536,
+     "p90": 742,
+     "high": 795,
+     "p90_known_to": [
+      651.0,
+      775.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 258,
+     "median": 496,
+     "p90": 646,
+     "high": 749,
+     "p90_known_to": [
+      604.0,
+      730.0
+     ]
+    },
+    "string_at_ms": 36.7
+   },
+   {
+    "string": {
+     "n": 29,
+     "low": 133,
+     "median": 236,
+     "p90": 307,
+     "high": 377,
+     "p90_known_to": [
+      290.0,
+      332.0
+     ]
+    },
+    "axle": {
+     "n": 29,
+     "low": 317,
+     "median": 431,
+     "p90": 625,
+     "high": 741,
+     "p90_known_to": [
+      537.0,
+      695.0
+     ]
+    },
+    "limb_end": {
+     "n": 29,
+     "low": 292,
+     "median": 404,
+     "p90": 536,
+     "high": 633,
+     "p90_known_to": [
+      484.0,
+      583.0
+     ]
+    },
+    "string_at_ms": 43.9
+   }
+  ],
+  "bolt_mps": 42.7,
+  "post": {
+   "one_pull_N": {
+    "n": 30,
+    "low": 646,
+    "median": 758,
+    "p90": 881,
+    "high": 991,
+    "p90_known_to": [
+     821.0,
+     900.0
+    ]
+   },
+   "mix_one_pull_N": 793,
+   "margin_nine_in_ten_every_shot": 1.8,
+   "margin_counted_mix": 1.75,
+   "margin_counted_nine_in_ten_bow": 1.57,
+   "margin_highest_every_shot": 1.42,
+   "yield_margin_highest": 1.94,
+   "runs_over_margin_1_3": 0
+  },
+  "string_vs_cord_stiffness_correlation": 0.4
+ },
+ "400": {
+  "runs": 30,
+  "whole_run": {
+   "cable": {
+    "n": 30,
+    "low": 654,
+    "median": 796,
+    "p90": 927,
+    "high": 1017,
+    "p90_known_to": [
+     877.0,
+     1008.0
+    ]
+   },
+   "cable_cam": {
+    "n": 30,
+    "low": 659,
+    "median": 798,
+    "p90": 931,
+    "high": 1026,
+    "p90_known_to": [
+     876.0,
+     1004.0
+    ]
+   },
+   "string_nock": {
+    "n": 30,
+    "low": 424,
+    "median": 554,
+    "p90": 622,
+    "high": 695,
+    "p90_known_to": [
+     588.0,
+     654.0
+    ]
+   },
+   "string": {
+    "n": 30,
+    "low": 453,
+    "median": 564,
+    "p90": 635,
+    "high": 684,
+    "p90_known_to": [
+     599.0,
+     674.0
+    ]
+   },
+   "axle": {
+    "n": 30,
+    "low": 847,
+    "median": 973,
+    "p90": 1210,
+    "high": 1278,
+    "p90_known_to": [
+     1130.0,
+     1253.0
+    ]
+   },
+   "limb_end": {
+    "n": 30,
+    "low": 814,
+    "median": 852,
+    "p90": 1031,
+    "high": 1132,
+    "p90_known_to": [
+     981.0,
+     1117.0
+    ]
+   }
+  },
+  "after_the_first_swing": {
+   "cable": {
+    "n": 30,
+    "low": 543,
+    "median": 732,
+    "p90": 893,
+    "high": 1007,
+    "p90_known_to": [
+     801.0,
+     959.0
+    ]
+   },
+   "cable_cam": {
+    "n": 30,
+    "low": 547,
+    "median": 734,
+    "p90": 883,
+    "high": 1001,
+    "p90_known_to": [
+     811.0,
+     960.0
+    ]
+   },
+   "string_nock": {
+    "n": 30,
+    "low": 296,
+    "median": 443,
+    "p90": 534,
+    "high": 577,
+    "p90_known_to": [
+     507.0,
+     568.0
+    ]
+   },
+   "string": {
+    "n": 30,
+    "low": 287,
+    "median": 460,
+    "p90": 530,
+    "high": 643,
+    "p90_known_to": [
+     506.0,
+     598.0
+    ]
+   },
+   "axle": {
+    "n": 30,
+    "low": 603,
+    "median": 801,
+    "p90": 997,
+    "high": 1111,
+    "p90_known_to": [
+     948.0,
+     1068.0
+    ]
+   },
+   "limb_end": {
+    "n": 30,
+    "low": 513,
+    "median": 707,
+    "p90": 935,
+    "high": 1053,
+    "p90_known_to": [
+     832.0,
+     977.0
+    ]
+   }
+  },
+  "later_swing_higher": {
+   "cable": 9,
+   "cable_cam": 8,
+   "string_nock": 4,
+   "string": 5,
+   "axle": 1,
+   "limb_end": 1
+  },
+  "per_swing": [
+   {
+    "string": {
+     "n": 30,
+     "low": 453,
+     "median": 558,
+     "p90": 614,
+     "high": 684,
+     "p90_known_to": [
+      598.0,
+      674.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 847,
+     "median": 973,
+     "p90": 1210,
+     "high": 1278,
+     "p90_known_to": [
+      1130.0,
+      1253.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 814,
+     "median": 852,
+     "p90": 1031,
+     "high": 1132,
+     "p90_known_to": [
+      981.0,
+      1117.0
+     ]
+    },
+    "string_at_ms": 7.2
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 58,
+     "median": 425,
+     "p90": 517,
+     "high": 643,
+     "p90_known_to": [
+      484.0,
+      598.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 321,
+     "median": 776,
+     "p90": 981,
+     "high": 1111,
+     "p90_known_to": [
+      943.0,
+      1068.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 293,
+     "median": 688,
+     "p90": 934,
+     "high": 1053,
+     "p90_known_to": [
+      821.0,
+      977.0
+     ]
+    },
+    "string_at_ms": 15.8
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 192,
+     "median": 352,
+     "p90": 485,
+     "high": 525,
+     "p90_known_to": [
+      404.0,
+      519.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 495,
+     "median": 650,
+     "p90": 840,
+     "high": 1054,
+     "p90_known_to": [
+      783.0,
+      968.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 430,
+     "median": 625,
+     "p90": 765,
+     "high": 935,
+     "p90_known_to": [
+      689.0,
+      855.0
+     ]
+    },
+    "string_at_ms": 22.6
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 135,
+     "median": 303,
+     "p90": 383,
+     "high": 470,
+     "p90_known_to": [
+      359.0,
+      430.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 291,
+     "median": 568,
+     "p90": 688,
+     "high": 799,
+     "p90_known_to": [
+      648.0,
+      762.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 338,
+     "median": 522,
+     "p90": 630,
+     "high": 722,
+     "p90_known_to": [
+      590.0,
+      678.0
+     ]
+    },
+    "string_at_ms": 29.4
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 104,
+     "median": 262,
+     "p90": 373,
+     "high": 442,
+     "p90_known_to": [
+      298.0,
+      408.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 268,
+     "median": 465,
+     "p90": 586,
+     "high": 675,
+     "p90_known_to": [
+      511.0,
+      667.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 273,
+     "median": 428,
+     "p90": 558,
+     "high": 656,
+     "p90_known_to": [
+      476.0,
+      609.0
+     ]
+    },
+    "string_at_ms": 35.8
+   },
+   {
+    "string": {
+     "n": 29,
+     "low": 87,
+     "median": 176,
+     "p90": 228,
+     "high": 333,
+     "p90_known_to": [
+      220.0,
+      265.0
+     ]
+    },
+    "axle": {
+     "n": 29,
+     "low": 264,
+     "median": 398,
+     "p90": 478,
+     "high": 523,
+     "p90_known_to": [
+      435.0,
+      519.0
+     ]
+    },
+    "limb_end": {
+     "n": 29,
+     "low": 261,
+     "median": 352,
+     "p90": 432,
+     "high": 448,
+     "p90_known_to": [
+      400.0,
+      447.0
+     ]
+    },
+    "string_at_ms": 41.8
+   }
+  ],
+  "bolt_mps": 34.3,
+  "post": {
+   "one_pull_N": {
+    "n": 30,
+    "low": 522,
+    "median": 644,
+    "p90": 721,
+    "high": 749,
+    "p90_known_to": [
+     693.0,
+     747.0
+    ]
+   },
+   "mix_one_pull_N": 661,
+   "margin_nine_in_ten_every_shot": 2.18,
+   "margin_counted_mix": 2.1,
+   "margin_counted_nine_in_ten_bow": 1.92,
+   "margin_highest_every_shot": 2.02,
+   "yield_margin_highest": 2.75,
+   "runs_over_margin_1_3": 0
+  },
+  "string_vs_cord_stiffness_correlation": 0.55
+ },
+ "190stiff": {
+  "runs": 30,
+  "whole_run": {
+   "cable": {
+    "n": 30,
+    "low": 1248,
+    "median": 1295,
+    "p90": 1332,
+    "high": 1350,
+    "p90_known_to": [
+     1315.0,
+     1340.0
+    ]
+   },
+   "cable_cam": {
+    "n": 30,
+    "low": 1246,
+    "median": 1307,
+    "p90": 1334,
+    "high": 1353,
+    "p90_known_to": [
+     1321.0,
+     1347.0
+    ]
+   },
+   "string_nock": {
+    "n": 30,
+    "low": 648,
+    "median": 824,
+    "p90": 946,
+    "high": 975,
+    "p90_known_to": [
+     898.0,
+     955.0
+    ]
+   },
+   "string": {
+    "n": 30,
+    "low": 643,
+    "median": 825,
+    "p90": 924,
+    "high": 999,
+    "p90_known_to": [
+     894.0,
+     961.0
+    ]
+   },
+   "axle": {
+    "n": 30,
+    "low": 1573,
+    "median": 1656,
+    "p90": 1725,
+    "high": 1777,
+    "p90_known_to": [
+     1702.0,
+     1772.0
+    ]
+   },
+   "limb_end": {
+    "n": 30,
+    "low": 1325,
+    "median": 1388,
+    "p90": 1460,
+    "high": 1474,
+    "p90_known_to": [
+     1428.0,
+     1472.0
+    ]
+   }
+  },
+  "after_the_first_swing": {
+   "cable": {
+    "n": 30,
+    "low": 978,
+    "median": 1126,
+    "p90": 1183,
+    "high": 1221,
+    "p90_known_to": [
+     1167.0,
+     1212.0
+    ]
+   },
+   "cable_cam": {
+    "n": 30,
+    "low": 958,
+    "median": 1141,
+    "p90": 1203,
+    "high": 1229,
+    "p90_known_to": [
+     1172.0,
+     1215.0
+    ]
+   },
+   "string_nock": {
+    "n": 30,
+    "low": 648,
+    "median": 824,
+    "p90": 946,
+    "high": 975,
+    "p90_known_to": [
+     898.0,
+     955.0
+    ]
+   },
+   "string": {
+    "n": 30,
+    "low": 610,
+    "median": 825,
+    "p90": 924,
+    "high": 999,
+    "p90_known_to": [
+     894.0,
+     961.0
+    ]
+   },
+   "axle": {
+    "n": 30,
+    "low": 1073,
+    "median": 1312,
+    "p90": 1425,
+    "high": 1468,
+    "p90_known_to": [
+     1378.0,
+     1443.0
+    ]
+   },
+   "limb_end": {
+    "n": 30,
+    "low": 1013,
+    "median": 1212,
+    "p90": 1289,
+    "high": 1397,
+    "p90_known_to": [
+     1266.0,
+     1374.0
+    ]
+   }
+  },
+  "later_swing_higher": {
+   "cable": 0,
+   "cable_cam": 0,
+   "string_nock": 30,
+   "string": 29,
+   "axle": 0,
+   "limb_end": 1
+  },
+  "per_swing": [
+   {
+    "string": {
+     "n": 30,
+     "low": 636,
+     "median": 684,
+     "p90": 737,
+     "high": 806,
+     "p90_known_to": [
+      712.0,
+      753.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 1573,
+     "median": 1656,
+     "p90": 1725,
+     "high": 1777,
+     "p90_known_to": [
+      1702.0,
+      1772.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 1325,
+     "median": 1384,
+     "p90": 1460,
+     "high": 1474,
+     "p90_known_to": [
+      1428.0,
+      1472.0
+     ]
+    },
+    "string_at_ms": 7.5
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 610,
+     "median": 818,
+     "p90": 924,
+     "high": 999,
+     "p90_known_to": [
+      894.0,
+      961.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 1073,
+     "median": 1312,
+     "p90": 1425,
+     "high": 1468,
+     "p90_known_to": [
+      1378.0,
+      1443.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 1013,
+     "median": 1212,
+     "p90": 1289,
+     "high": 1397,
+     "p90_known_to": [
+      1266.0,
+      1374.0
+     ]
+    },
+    "string_at_ms": 15.7
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 322,
+     "median": 646,
+     "p90": 771,
+     "high": 835,
+     "p90_known_to": [
+      733.0,
+      818.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 778,
+     "median": 982,
+     "p90": 1082,
+     "high": 1157,
+     "p90_known_to": [
+      1033.0,
+      1144.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 656,
+     "median": 833,
+     "p90": 955,
+     "high": 1045,
+     "p90_known_to": [
+      927.0,
+      987.0
+     ]
+    },
+    "string_at_ms": 23.2
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 275,
+     "median": 442,
+     "p90": 539,
+     "high": 612,
+     "p90_known_to": [
+      483.0,
+      608.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 601,
+     "median": 816,
+     "p90": 911,
+     "high": 1003,
+     "p90_known_to": [
+      893.0,
+      992.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 532,
+     "median": 728,
+     "p90": 839,
+     "high": 904,
+     "p90_known_to": [
+      780.0,
+      864.0
+     ]
+    },
+    "string_at_ms": 30.4
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 188,
+     "median": 359,
+     "p90": 491,
+     "high": 545,
+     "p90_known_to": [
+      464.0,
+      535.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 406,
+     "median": 647,
+     "p90": 825,
+     "high": 963,
+     "p90_known_to": [
+      780.0,
+      874.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 360,
+     "median": 600,
+     "p90": 769,
+     "high": 806,
+     "p90_known_to": [
+      719.0,
+      775.0
+     ]
+    },
+    "string_at_ms": 37.2
+   },
+   {
+    "string": {
+     "n": 28,
+     "low": 189,
+     "median": 314,
+     "p90": 431,
+     "high": 483,
+     "p90_known_to": [
+      386.0,
+      476.0
+     ]
+    },
+    "axle": {
+     "n": 28,
+     "low": 379,
+     "median": 596,
+     "p90": 731,
+     "high": 776,
+     "p90_known_to": [
+      664.0,
+      773.0
+     ]
+    },
+    "limb_end": {
+     "n": 28,
+     "low": 342,
+     "median": 549,
+     "p90": 627,
+     "high": 701,
+     "p90_known_to": [
+      606.0,
+      684.0
+     ]
+    },
+    "string_at_ms": 43.8
+   }
+  ],
+  "bolt_mps": 48.5,
+  "post": {
+   "one_pull_N": {
+    "n": 30,
+    "low": 709,
+    "median": 913,
+    "p90": 969,
+    "high": 1018,
+    "p90_known_to": [
+     947.0,
+     993.0
+    ]
+   },
+   "mix_one_pull_N": 915,
+   "margin_nine_in_ten_every_shot": 1.5,
+   "margin_counted_mix": 1.51,
+   "margin_counted_nine_in_ten_bow": 1.43,
+   "margin_highest_every_shot": 1.39,
+   "yield_margin_highest": 1.89,
+   "runs_over_margin_1_3": 0
+  }
+ },
+ "lightstiff": {
+  "runs": 30,
+  "whole_run": {
+   "cable": {
+    "n": 30,
+    "low": 1434,
+    "median": 1488,
+    "p90": 1534,
+    "high": 1570,
+    "p90_known_to": [
+     1518.0,
+     1551.0
+    ]
+   },
+   "cable_cam": {
+    "n": 30,
+    "low": 1436,
+    "median": 1502,
+    "p90": 1547,
+    "high": 1564,
+    "p90_known_to": [
+     1530.0,
+     1562.0
+    ]
+   },
+   "string_nock": {
+    "n": 30,
+    "low": 657,
+    "median": 790,
+    "p90": 892,
+    "high": 929,
+    "p90_known_to": [
+     834.0,
+     910.0
+    ]
+   },
+   "string": {
+    "n": 30,
+    "low": 683,
+    "median": 780,
+    "p90": 871,
+    "high": 907,
+    "p90_known_to": [
+     814.0,
+     890.0
+    ]
+   },
+   "axle": {
+    "n": 30,
+    "low": 1669,
+    "median": 1763,
+    "p90": 1828,
+    "high": 1891,
+    "p90_known_to": [
+     1783.0,
+     1854.0
+    ]
+   },
+   "limb_end": {
+    "n": 30,
+    "low": 1464,
+    "median": 1550,
+    "p90": 1598,
+    "high": 1618,
+    "p90_known_to": [
+     1585.0,
+     1607.0
+    ]
+   }
+  },
+  "after_the_first_swing": {
+   "cable": {
+    "n": 30,
+    "low": 1004,
+    "median": 1212,
+    "p90": 1355,
+    "high": 1530,
+    "p90_known_to": [
+     1329.0,
+     1422.0
+    ]
+   },
+   "cable_cam": {
+    "n": 30,
+    "low": 1041,
+    "median": 1217,
+    "p90": 1378,
+    "high": 1562,
+    "p90_known_to": [
+     1336.0,
+     1474.0
+    ]
+   },
+   "string_nock": {
+    "n": 30,
+    "low": 493,
+    "median": 790,
+    "p90": 892,
+    "high": 929,
+    "p90_known_to": [
+     833.0,
+     910.0
+    ]
+   },
+   "string": {
+    "n": 30,
+    "low": 524,
+    "median": 760,
+    "p90": 871,
+    "high": 907,
+    "p90_known_to": [
+     814.0,
+     890.0
+    ]
+   },
+   "axle": {
+    "n": 30,
+    "low": 1194,
+    "median": 1403,
+    "p90": 1545,
+    "high": 1773,
+    "p90_known_to": [
+     1472.0,
+     1589.0
+    ]
+   },
+   "limb_end": {
+    "n": 30,
+    "low": 987,
+    "median": 1216,
+    "p90": 1439,
+    "high": 1485,
+    "p90_known_to": [
+     1356.0,
+     1479.0
+    ]
+   }
+  },
+  "later_swing_higher": {
+   "cable": 0,
+   "cable_cam": 1,
+   "string_nock": 17,
+   "string": 16,
+   "axle": 1,
+   "limb_end": 0
+  },
+  "per_swing": [
+   {
+    "string": {
+     "n": 30,
+     "low": 675,
+     "median": 738,
+     "p90": 780,
+     "high": 812,
+     "p90_known_to": [
+      765.0,
+      800.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 1669,
+     "median": 1762,
+     "p90": 1828,
+     "high": 1891,
+     "p90_known_to": [
+      1783.0,
+      1854.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 1464,
+     "median": 1550,
+     "p90": 1598,
+     "high": 1618,
+     "p90_known_to": [
+      1585.0,
+      1607.0
+     ]
+    },
+    "string_at_ms": 7.3
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 467,
+     "median": 716,
+     "p90": 871,
+     "high": 907,
+     "p90_known_to": [
+      813.0,
+      890.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 1194,
+     "median": 1403,
+     "p90": 1545,
+     "high": 1773,
+     "p90_known_to": [
+      1472.0,
+      1589.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 987,
+     "median": 1206,
+     "p90": 1439,
+     "high": 1485,
+     "p90_known_to": [
+      1356.0,
+      1479.0
+     ]
+    },
+    "string_at_ms": 16.3
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 368,
+     "median": 589,
+     "p90": 787,
+     "high": 809,
+     "p90_known_to": [
+      709.0,
+      794.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 788,
+     "median": 998,
+     "p90": 1186,
+     "high": 1310,
+     "p90_known_to": [
+      1172.0,
+      1232.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 661,
+     "median": 912,
+     "p90": 1132,
+     "high": 1336,
+     "p90_known_to": [
+      1078.0,
+      1230.0
+     ]
+    },
+    "string_at_ms": 24.1
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 193,
+     "median": 392,
+     "p90": 538,
+     "high": 648,
+     "p90_known_to": [
+      480.0,
+      553.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 459,
+     "median": 709,
+     "p90": 966,
+     "high": 1172,
+     "p90_known_to": [
+      831.0,
+      1009.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 410,
+     "median": 668,
+     "p90": 812,
+     "high": 1121,
+     "p90_known_to": [
+      754.0,
+      899.0
+     ]
+    },
+    "string_at_ms": 31.3
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 207,
+     "median": 373,
+     "p90": 492,
+     "high": 626,
+     "p90_known_to": [
+      461.0,
+      566.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 495,
+     "median": 716,
+     "p90": 872,
+     "high": 1106,
+     "p90_known_to": [
+      807.0,
+      981.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 432,
+     "median": 650,
+     "p90": 793,
+     "high": 890,
+     "p90_known_to": [
+      733.0,
+      886.0
+     ]
+    },
+    "string_at_ms": 38.0
+   },
+   {
+    "string": {
+     "n": 29,
+     "low": 190,
+     "median": 320,
+     "p90": 463,
+     "high": 542,
+     "p90_known_to": [
+      395.0,
+      496.0
+     ]
+    },
+    "axle": {
+     "n": 29,
+     "low": 338,
+     "median": 556,
+     "p90": 752,
+     "high": 1029,
+     "p90_known_to": [
+      658.0,
+      884.0
+     ]
+    },
+    "limb_end": {
+     "n": 29,
+     "low": 330,
+     "median": 510,
+     "p90": 669,
+     "high": 778,
+     "p90_known_to": [
+      591.0,
+      766.0
+     ]
+    },
+    "string_at_ms": 43.9
+   }
+  ],
+  "bolt_mps": 52.4,
+  "post": {
+   "one_pull_N": {
+    "n": 30,
+    "low": 722,
+    "median": 871,
+    "p90": 952,
+    "high": 994,
+    "p90_known_to": [
+     931.0,
+     985.0
+    ]
+   },
+   "mix_one_pull_N": 882,
+   "margin_nine_in_ten_every_shot": 1.59,
+   "margin_counted_mix": 1.57,
+   "margin_counted_nine_in_ten_bow": 1.45,
+   "margin_highest_every_shot": 1.53,
+   "yield_margin_highest": 2.08,
+   "runs_over_margin_1_3": 0
+  }
+ },
+ "170": {
+  "runs": 30,
+  "whole_run": {
+   "cable": {
+    "n": 30,
+    "low": 1152,
+    "median": 1276,
+    "p90": 1394,
+    "high": 1409,
+    "p90_known_to": [
+     1353.0,
+     1403.0
+    ]
+   },
+   "cable_cam": {
+    "n": 30,
+    "low": 1155,
+    "median": 1282,
+    "p90": 1394,
+    "high": 1425,
+    "p90_known_to": [
+     1354.0,
+     1422.0
+    ]
+   },
+   "string_nock": {
+    "n": 30,
+    "low": 647,
+    "median": 818,
+    "p90": 931,
+    "high": 1107,
+    "p90_known_to": [
+     896.0,
+     968.0
+    ]
+   },
+   "string": {
+    "n": 30,
+    "low": 650,
+    "median": 790,
+    "p90": 937,
+    "high": 1152,
+    "p90_known_to": [
+     881.0,
+     976.0
+    ]
+   },
+   "axle": {
+    "n": 30,
+    "low": 1359,
+    "median": 1492,
+    "p90": 1650,
+    "high": 1689,
+    "p90_known_to": [
+     1583.0,
+     1662.0
+    ]
+   },
+   "limb_end": {
+    "n": 30,
+    "low": 1189,
+    "median": 1282,
+    "p90": 1374,
+    "high": 1448,
+    "p90_known_to": [
+     1338.0,
+     1446.0
+    ]
+   }
+  },
+  "after_the_first_swing": {
+   "cable": {
+    "n": 30,
+    "low": 930,
+    "median": 1072,
+    "p90": 1210,
+    "high": 1305,
+    "p90_known_to": [
+     1182.0,
+     1287.0
+    ]
+   },
+   "cable_cam": {
+    "n": 30,
+    "low": 955,
+    "median": 1077,
+    "p90": 1217,
+    "high": 1318,
+    "p90_known_to": [
+     1190.0,
+     1307.0
+    ]
+   },
+   "string_nock": {
+    "n": 30,
+    "low": 430,
+    "median": 818,
+    "p90": 931,
+    "high": 1107,
+    "p90_known_to": [
+     896.0,
+     968.0
+    ]
+   },
+   "string": {
+    "n": 30,
+    "low": 451,
+    "median": 790,
+    "p90": 937,
+    "high": 1152,
+    "p90_known_to": [
+     881.0,
+     976.0
+    ]
+   },
+   "axle": {
+    "n": 30,
+    "low": 975,
+    "median": 1202,
+    "p90": 1369,
+    "high": 1425,
+    "p90_known_to": [
+     1295.0,
+     1387.0
+    ]
+   },
+   "limb_end": {
+    "n": 30,
+    "low": 844,
+    "median": 1090,
+    "p90": 1260,
+    "high": 1343,
+    "p90_known_to": [
+     1161.0,
+     1314.0
+    ]
+   }
+  },
+  "later_swing_higher": {
+   "cable": 1,
+   "cable_cam": 1,
+   "string_nock": 23,
+   "string": 20,
+   "axle": 1,
+   "limb_end": 2
+  },
+  "per_swing": [
+   {
+    "string": {
+     "n": 30,
+     "low": 615,
+     "median": 695,
+     "p90": 830,
+     "high": 842,
+     "p90_known_to": [
+      764.0,
+      838.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 1359,
+     "median": 1492,
+     "p90": 1650,
+     "high": 1689,
+     "p90_known_to": [
+      1583.0,
+      1662.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 1189,
+     "median": 1282,
+     "p90": 1374,
+     "high": 1448,
+     "p90_known_to": [
+      1338.0,
+      1446.0
+     ]
+    },
+    "string_at_ms": 7.2
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 451,
+     "median": 790,
+     "p90": 912,
+     "high": 1152,
+     "p90_known_to": [
+      876.0,
+      976.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 975,
+     "median": 1202,
+     "p90": 1369,
+     "high": 1425,
+     "p90_known_to": [
+      1292.0,
+      1387.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 822,
+     "median": 1080,
+     "p90": 1260,
+     "high": 1343,
+     "p90_known_to": [
+      1161.0,
+      1314.0
+     ]
+    },
+    "string_at_ms": 16.4
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 353,
+     "median": 549,
+     "p90": 730,
+     "high": 935,
+     "p90_known_to": [
+      622.0,
+      793.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 750,
+     "median": 981,
+     "p90": 1172,
+     "high": 1339,
+     "p90_known_to": [
+      1070.0,
+      1261.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 659,
+     "median": 852,
+     "p90": 1030,
+     "high": 1072,
+     "p90_known_to": [
+      980.0,
+      1067.0
+     ]
+    },
+    "string_at_ms": 24.4
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 202,
+     "median": 346,
+     "p90": 537,
+     "high": 629,
+     "p90_known_to": [
+      491.0,
+      591.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 426,
+     "median": 686,
+     "p90": 911,
+     "high": 1246,
+     "p90_known_to": [
+      862.0,
+      1036.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 382,
+     "median": 614,
+     "p90": 857,
+     "high": 1093,
+     "p90_known_to": [
+      730.0,
+      1048.0
+     ]
+    },
+    "string_at_ms": 31.9
+   },
+   {
+    "string": {
+     "n": 30,
+     "low": 147,
+     "median": 315,
+     "p90": 429,
+     "high": 772,
+     "p90_known_to": [
+      375.0,
+      504.0
+     ]
+    },
+    "axle": {
+     "n": 30,
+     "low": 405,
+     "median": 630,
+     "p90": 804,
+     "high": 981,
+     "p90_known_to": [
+      734.0,
+      864.0
+     ]
+    },
+    "limb_end": {
+     "n": 30,
+     "low": 368,
+     "median": 546,
+     "p90": 695,
+     "high": 973,
+     "p90_known_to": [
+      644.0,
+      732.0
+     ]
+    },
+    "string_at_ms": 38.1
+   },
+   {
+    "string": {
+     "n": 27,
+     "low": 114,
+     "median": 283,
+     "p90": 404,
+     "high": 428,
+     "p90_known_to": [
+      331.0,
+      420.0
+     ]
+    },
+    "axle": {
+     "n": 27,
+     "low": 350,
+     "median": 504,
+     "p90": 736,
+     "high": 806,
+     "p90_known_to": [
+      633.0,
+      765.0
+     ]
+    },
+    "limb_end": {
+     "n": 27,
+     "low": 292,
+     "median": 460,
+     "p90": 633,
+     "high": 665,
+     "p90_known_to": [
+      587.0,
+      655.0
+     ]
+    },
+    "string_at_ms": 44.4
+   }
+  ],
+  "bolt_mps": 50.3,
+  "post": {
+   "one_pull_N": {
+    "n": 30,
+    "low": 716,
+    "median": 896,
+    "p90": 993,
+    "high": 1203,
+    "p90_known_to": [
+     971.0,
+     1107.0
+    ]
+   },
+   "mix_one_pull_N": 937,
+   "margin_nine_in_ten_every_shot": 1.48,
+   "margin_counted_mix": 1.48,
+   "margin_counted_nine_in_ten_bow": 1.39,
+   "margin_highest_every_shot": 1.2,
+   "yield_margin_highest": 1.64,
+   "runs_over_margin_1_3": 1
+  },
+  "string_vs_cord_stiffness_correlation": -0.36
+ },
+ "design": {
+  "what": "nine in ten stay under it, to 10 N; string: the higher of the two 190 gr crowds; limb end: dry fire",
+  "shot_string_N": 940.0,
+  "dry_limb_end_N": 4080.0
+ },
+ "dry_parts_u": {
+  "limbclamp_slot_wall": {
+   "at 3920": 0.6,
+   "nine in ten": 0.63,
+   "highest": 0.67
+  },
+  "limbclamp_exit_edge": {
+   "at 3920": 0.44,
+   "nine in ten": 0.45,
+   "highest": 0.46
+  },
+  "limbclamp_end_wall": {
+   "at 3920": 0.03,
+   "nine in ten": 0.03,
+   "highest": 0.04
+  },
+  "limb_end_face_bearing": {
+   "at 3920": 0.03,
+   "nine in ten": 0.03,
+   "highest": 0.03
+  },
+  "riser_window_end": {
+   "at 3920": 0.78,
+   "nine in ten": 0.81,
+   "highest": 0.87
+  },
+  "rear_holder_dry": {
+   "at 3920": 0.58,
+   "nine in ten": 0.6,
+   "highest": 0.64
+  },
+  "upper limb post, mouth of the pin hole": {
+   "at 3920": 0.77,
+   "nine in ten": 0.8,
+   "highest": 0.86
+  },
+  "lower limb post, same": {
+   "at 3920": 0.74,
+   "nine in ten": 0.77,
+   "highest": 0.82
+  },
+  "riser half, 10 mm hole": {
+   "at 3920": 0.67,
+   "nine in ten": 0.7,
+   "highest": 0.74
+  }
+ },
+ "front_holder_cushion_N": {
+  "nine in ten": 743,
+  "highest": 746,
+  "solved at": 765,
+  "u there, two meshes": [
+   0.82,
+   0.84
+  ]
+ }
+}

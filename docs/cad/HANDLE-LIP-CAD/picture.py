@@ -1,4 +1,4 @@
-"""The hook's lip, old against new, cut through the middle of the saved parts (STEP exports, handle down) -> docs/cards/HANDLE-LIP-CAD_lip.png. The lip's round (0.04 mm) is drawn 10 times larger, said on the picture.
+"""The hook's lip, old against new, cut through the middle of the saved parts (STEP exports, handle down) -> docs/cards/HANDLE-LIP-CAD_lip.png. True proportions: the round is only 0.04 mm high. The card in docs/cards is the new shape alone, all joints of the outline tangent (0.000 degrees, read from the STEP export).
 Run: python docs/cad/HANDLE-LIP-CAD/picture.py <old HandleMiddle STEP> <percent before> <percent now>"""
 import sys
 from pathlib import Path
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[3]
 E = ROOT / "scratch/easy_cad"
 MIDDLE = [0, -1, 0.00028, -236.79349, 1, 0, 0, 28.6024, 0, 0.00028, 1, -7.03521]
 KEY = [0.97815, 0, 0.20791, -328.39962, 0, 1, 0, 0, -0.20791, 0, 0.97815, -33.70498]      # their places in A. Handles, Down, in the solver's side view
-TIMES = 10
+TIMES = 1                                                            # 10 drew a sharp corner that the part does not have (the stretch stops at s = -3.1); Gabriel saw it, 12-29
 
 
 def section(f, m, y=0.0):
@@ -72,7 +72,7 @@ def main():
         a.text(0.5, -0.04, num + " %", transform=a.transAxes, ha="center", va="top", fontsize=38, fontweight="bold", color=col)
         a.text(front[0] - 2.2, front[1] - 3.2, "hook", ha="center", fontsize=17, color="#22262b")
         a.text(front[0] - 1.6, front[1] + 2.0, "key", ha="center", fontsize=17, color="#3d2f10")
-    fig.text(0.5, 0.035, "of what the hook's metal can take in a hard knock (simulated). The round is drawn 10 times bigger.", ha="center", fontsize=15, color="#333")
+    fig.text(0.5, 0.035, "of what the hook's metal can take in a hard knock (simulated).", ha="center", fontsize=15, color="#333")
     fig.subplots_adjust(left=0.02, right=0.98, top=0.9, bottom=0.2, wspace=0.02)
     fig.savefig(ROOT / "docs/cards/HANDLE-LIP-CAD_lip.png", facecolor="white")
 

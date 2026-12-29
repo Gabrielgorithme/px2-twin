@@ -1,5 +1,5 @@
 """Winder compute (audit 12-21, P-I): the runner's two lanes, the pyjob path checks and the memory gate.
-Pure functions only: no ssh, no solver, no browser (well under a second)."""
+No ssh, no solver, no browser: pure functions, and the runner's main loop on a temp queue with fake solves (2 s)."""
 
 from __future__ import annotations
 
@@ -7,7 +7,11 @@ import importlib.util
 import io
 import json
 import os
+import sys
 import tarfile
+import threading
+import time
+import types
 from pathlib import Path
 
 import pytest
@@ -87,6 +91,185 @@ def test_history_from_the_runner_log(runner, tmp_path):
     h = runner.load_history(log)
     assert set(h) == {"job_a"} and h["job_a"]["secs"] == pytest.approx(208.334)
     assert h["job_a"]["peak_gb"] == pytest.approx(9.07, abs=0.01)
+
+
+def _wait(rid, nodes=None, short=False, peak=2.0, how="declared", op="solve", prio=0.0):
+    return (rid, None, {"op": op, "n_nodes": nodes}, None, short, peak, f"expect 900 s, {peak} GB by {how}", prio)
+
+
+def test_a_waiting_long_solve_fills_the_idle_short_lane(runner):
+    busy = {"long": 5.0, "short": None}
+    line = [_wait("a", 200_000), _wait("b", 85_000), _wait("c", 39_000), _wait("d", 20_000), _wait("e")]
+    assert runner.pick_filler(line, busy, 0.0) == ("c", 2.0)              # up to 40k at once, oldest first
+    assert runner.pick_filler(line, busy, 299.0) == ("c", 2.0)
+    assert runner.pick_filler(line, busy, 301.0) == ("b", 2.0)            # up to 90k after 5 idle minutes
+    none = (None, 0.0)
+    assert runner.pick_filler(line, {"long": 5.0, "short": 1.0}, 0.0) == none
+    assert runner.pick_filler(line, {"long": None, "short": None}, 0.0) == none
+    assert runner.pick_filler([*line, _wait("s", short=True)], busy, 999.0) == none     # a real short job waits
+    assert runner.pick_filler([_wait("p", 9_000, op="pyjob"), _wait("q", "9000")], busy, 999.0) == none
+
+
+def test_a_filler_keeps_the_memory_rule(runner):
+    line = [_wait("a", 38_000, peak=6.0), _wait("b", 22_000, peak=0.7, how="inp size, nonlinear")]
+    assert runner.pick_filler(line, {"long": runner.RAM_BUDGET_GB - 6.0, "short": None}, 0.0) == ("a", 6.0)
+    # a does not fit; b counts 2.0 GB, not the low guess from its size
+    assert runner.pick_filler(line, {"long": runner.RAM_BUDGET_GB - 2.0, "short": None}, 0.0) == ("b", 2.0)
+    assert runner.pick_filler(line, {"long": runner.RAM_BUDGET_GB - 1.9, "short": None}, 0.0) == (None, 0.0)
+
+
+def test_priority_from_the_side_file_or_the_request(runner, tmp_path):
+    assert runner.read_priority(tmp_path) == {}
+    for bad in ("not json", "[1]"):
+        (tmp_path / runner.PRIORITY_NAME).write_text(bad, encoding="utf-8")
+        assert runner.read_priority(tmp_path) == {}
+    (tmp_path / runner.PRIORITY_NAME).write_text('{"77": 5, "1_77_ab": 9}', encoding="utf-8")
+    table = runner.read_priority(tmp_path)
+    assert runner.priority_of("1_77_ab", {}, table) == 9 and runner.priority_of("2_77_cd", {"priority": 1}, table) == 5
+    assert runner.priority_of("3_8_ef", {"priority": 2}, table) == 2
+    for req in ({}, {"priority": None}, {"priority": "high"}, {"priority": float("nan")}):
+        assert runner.priority_of("plain", req, table) == 0
+
+
+def test_a_wrong_short_declaration_counts_as_long(runner):
+    hist = {"slow": {"secs": 1700.0, "peak_gb": 3.0}, "near": {"secs": 500.0, "peak_gb": 3.0}}
+    e, pk, how = runner.predict({"expect_s": 200, "peak_gb": 4}, "slow", 10**6, hist)
+    assert (e, pk) == (1700.0, 4.0) and "last run" in how and not runner.is_short(e, pk)
+    assert runner.predict({"expect_s": 200, "peak_gb": 4}, "near", 10**6, hist) == (200.0, 4.0, "declared")
+    assert runner.predict({"expect_s": 900, "peak_gb": 4}, "slow", 10**6, hist) == (900.0, 4.0, "declared")
+
+
+def test_a_long_job_waiting_for_memory_is_not_overtaken(runner):
+    busy = {"long": None, "short": 5.0}
+    assert runner.pick_lane(False, 9.0, busy, long_waiting=False, away=False) is None
+    assert runner.pick_lane(False, 2.0, busy, long_waiting=True, away=False) is None
+
+
+class _Sim:
+    """main() on a temp queue: solves are fake and end when the test says so; time is the test's own clock."""
+
+    def __init__(self, runner, tmp_path, monkeypatch):
+        self.r, self.t, self.q = runner, 1000.0, tmp_path / "_winder_queue"
+        self.q.mkdir()
+        self.tmp, self.started, self.ends = tmp_path, [], {}
+        monkeypatch.setenv("PX2_FE_CACHE", str(tmp_path))
+        monkeypatch.setattr(runner, "LOG_PATH", tmp_path / "runner.log")
+        monkeypatch.setattr(runner.ccx, "winder_ok", lambda: True)
+        monkeypatch.setattr(runner.ccx, "_run_winder_direct", self._solve)
+        monkeypatch.setattr(runner, "time", types.SimpleNamespace(
+            time=lambda: self.t, strftime=time.strftime, sleep=self._sleep))
+
+    def _solve(self, inp, timeout_s, threads=None):
+        self.started.append(inp.stem)
+        assert self.ends.setdefault(inp.stem, threading.Event()).wait(20)
+        return "CCX_DONE 0 1000000000 1000", None
+
+    def add(self, name, size=1, **req):
+        (self.tmp / f"{name}.inp").write_bytes(b"*" * size)
+        rid = f"{1000 + len(self.ends)}_{req.pop('pid', 5)}_{name}"
+        self.ends[name] = threading.Event()
+        body = {"id": rid, "op": "solve", "inp_path": str(self.tmp / f"{name}.inp"), "timeout_s": 60.0, **req}
+        (self.q / f"req_{rid}.json").write_text(json.dumps(body), encoding="utf-8")
+
+    def end(self, name):
+        self.ends[name].set()
+        stop = time.time() + 10
+        while time.time() < stop and (list(self.q.glob(f"req_*_{name}.json")) or name in self._lanes()):
+            time.sleep(0.01)
+
+    def _lanes(self):
+        fr = sys._getframe()
+        while fr and fr.f_code.co_name != "main":
+            fr = fr.f_back
+        return [j["req_id"].split("_")[2] for j in fr.f_locals["lanes"].values() if j]
+
+    def _sleep(self, _):
+        time.sleep(0.03)      # lets the lane threads reach the fake solve
+        try:
+            next(self.steps)
+        except StopIteration:
+            raise KeyboardInterrupt from None
+
+    def play(self, steps):
+        self.steps = steps
+        try:
+            assert self.r.main() == 0
+        finally:
+            for e in self.ends.values():
+                e.set()
+            for th in threading.enumerate():    # a late lane thread would write to the run's own log
+                if th.name in ("winder-long", "winder-short"):
+                    th.join(10)
+
+
+@pytest.fixture
+def sim(runner, tmp_path, monkeypatch):
+    return _Sim(runner, tmp_path, monkeypatch)
+
+
+LONG = {"expect_s": 2000.0, "peak_gb": 4.0}
+
+
+def test_the_runner_fills_its_short_lane_from_the_queue(sim):
+    sim.add("run", n_nodes=200_000, **LONG)
+    sim.add("big", n_nodes=200_000, **LONG)
+    sim.add("mid", n_nodes=80_000, **LONG)
+    sim.add("old", 2_000_000, n_nodes=30_000, nonlinear=True)      # an old request: nothing declared, no priority
+
+    def steps():
+        yield
+        yield
+        assert sim.started == ["run", "old"]            # small enough at once
+        sim.end("old")
+        yield
+        sim.t += 290
+        yield
+        assert sim.started == ["run", "old"]
+        sim.t += 20
+        yield
+        assert sim.started == ["run", "old", "mid"]     # 5 idle minutes later
+        sim.end("run")
+        yield
+        assert sim.started == ["run", "old", "mid", "big"]
+    sim.play(steps())
+    assert "fills the idle short lane" in (sim.tmp / "runner.log").read_text(encoding="utf-8")
+
+
+def test_the_runner_takes_higher_priority_first(sim):
+    for name, extra in (("run", {}), ("plain", {}), ("own", {"priority": 3}), ("side", {"pid": 77}), ("last", {})):
+        sim.add(name, n_nodes=200_000, **LONG, **extra)
+    (sim.q / "priority.json").write_text('{"77": 10}', encoding="utf-8")
+
+    def steps():
+        yield
+        for name in ("side", "own", "run", "plain", "last"):
+            assert sim.started[-1] == name
+            sim.end(name)
+            yield
+    sim.play(steps())
+
+
+def test_short_jobs_go_first_while_a_wrong_estimate_holds_their_lane(sim):
+    short = {"expect_s": 60.0, "peak_gb": 1.0}
+    sim.add("run", **LONG)
+    sim.add("wrong", **short)
+
+    def steps():
+        yield
+        assert sorted(sim.started) == ["run", "wrong"]
+        sim.add("next", **LONG)
+        sim.add("quick", **short)
+        sim.t += 599
+        yield
+        assert len(sim.started) == 2
+        sim.t += 2
+        sim.end("run")
+        yield
+        assert sim.started[2:] == ["quick"]
+        sim.end("quick")
+        yield
+        assert sim.started[2:] == ["quick", "next"]     # the long one is next, in its own lane
+    sim.play(steps())
 
 
 # ---------------------------------------------------------------------------------------------- pyjob paths

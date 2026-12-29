@@ -38,9 +38,6 @@ P95_LIMIT_MM = 0.25
 MAX_LIMIT_MM = 1.0
 SYM_TOL_MM = 1e-4
 CLIP_MM = 0.5
-_FUSED_CLAMP = "FE body is LimbClamp fused with LimbClampSpacer (FE-BOW; FE-EXPORT coverage table): the spacer's faces are dropped"
-_FUSED_RISER = ("FE body is the riser fused with its two retainers and two limb holders (FE-RISER assembly model): only the "
-                "faces on the twin riser are kept (the retainers and holders draw their own solved meshes)")
 # Parts whose solved body is a fused assembly larger than the twin part: only the boundary faces with all three
 # corners within CLIP_MM of the twin part's surface are drawn ("where it applies"). Every other part is drawn whole,
 # so the position check still sees any pose or transform error on it.
@@ -49,10 +46,9 @@ _FUSED_RISER = ("FE body is the riser fused with its two retainers and two limb 
 # than the 12-17 twin trigger, so only its faces on the twin trigger are drawn, as for the fused bodies.
 _PRECUT_TRIGGER = ("FE body is FE-TRIG's trigger before TRIG-STOCK cut the channel and keyhole (LIMB-TWIN decision 20): "
                    "the faces off the 12-17 trigger are dropped")
+# CAD-RESYNC-BOW 12-29: the clamps and riser halves are solved alone now, so they are drawn whole; the clip had hidden the
+# lower clamps' field placed up to 2.6 mm off.
 CLIP_TO_TWIN = {
-    "RiserLeft#1": _FUSED_RISER, "RiserRight#1": _FUSED_RISER,
-    "LimbClamp#1": _FUSED_CLAMP, "MirrorLimbClamp#1": _FUSED_CLAMP,
-    "LimbClamp_Lower#1": _FUSED_CLAMP, "MirrorLimbClamp1_Lower#1": _FUSED_CLAMP,
     "TriggerLeft#1": _PRECUT_TRIGGER, "TriggerRight#1": _PRECUT_TRIGGER,
 }
 

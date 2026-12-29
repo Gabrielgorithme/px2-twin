@@ -581,7 +581,13 @@
    },
    "display_mesh": false,
    "display_mesh_note": "twin-vertex field, as before",
-   "peak_to_nearest_vertex": "fe_node"
+   "peak_to_nearest_vertex": "fe_node",
+   "translate_B": [
+    0.0044,
+    0.0,
+    -0.0001
+   ],
+   "translate_note": "CAD-RESYNC-BOW: the solve sat a constant 0.0044 mm off the twin's holder (its limb-root axes are rounded to 28.0), seen on 141 shared corners; same shape, same stress"
   },
   {
    "part": "RearLimbHolder#2",
@@ -603,7 +609,13 @@
    },
    "display_mesh": false,
    "display_mesh_note": "twin-vertex field, as before",
-   "peak_to_nearest_vertex": "fe_node"
+   "peak_to_nearest_vertex": "fe_node",
+   "translate_B": [
+    0.0044,
+    0.0,
+    -0.0001
+   ],
+   "translate_note": "CAD-RESYNC-BOW: the solve sat a constant 0.0044 mm off the twin's holder (its limb-root axes are rounded to 28.0), seen on 141 shared corners; same shape, same stress"
   },
   {
    "part": "RearLimbHolder#1",
@@ -623,7 +635,13 @@
    },
    "display_mesh": false,
    "display_mesh_note": "twin-vertex field, as before",
-   "peak_to_nearest_vertex": "fe_node"
+   "peak_to_nearest_vertex": "fe_node",
+   "translate_B": [
+    0.0044,
+    0.0,
+    -0.0001
+   ],
+   "translate_note": "CAD-RESYNC-BOW: the solve sat a constant 0.0044 mm off the twin's holder (its limb-root axes are rounded to 28.0), seen on 141 shared corners; same shape, same stress"
   },
   {
    "part": "RearLimbHolder#2",
@@ -645,7 +663,13 @@
    },
    "display_mesh": false,
    "display_mesh_note": "twin-vertex field, as before",
-   "peak_to_nearest_vertex": "fe_node"
+   "peak_to_nearest_vertex": "fe_node",
+   "translate_B": [
+    0.0044,
+    0.0,
+    -0.0001
+   ],
+   "translate_note": "CAD-RESYNC-BOW: the solve sat a constant 0.0044 mm off the twin's holder (its limb-root axes are rounded to 28.0), seen on 141 shared corners; same shape, same stress"
   },
   {
    "part": "RearLimbHolder#1",
@@ -665,7 +689,13 @@
    },
    "display_mesh": false,
    "display_mesh_note": "twin-vertex field, as before",
-   "peak_to_nearest_vertex": "fe_node"
+   "peak_to_nearest_vertex": "fe_node",
+   "translate_B": [
+    0.0044,
+    0.0,
+    -0.0001
+   ],
+   "translate_note": "CAD-RESYNC-BOW: the solve sat a constant 0.0044 mm off the twin's holder (its limb-root axes are rounded to 28.0), seen on 141 shared corners; same shape, same stress"
   },
   {
    "part": "RearLimbHolder#2",
@@ -687,7 +717,13 @@
    },
    "display_mesh": false,
    "display_mesh_note": "twin-vertex field, as before",
-   "peak_to_nearest_vertex": "fe_node"
+   "peak_to_nearest_vertex": "fe_node",
+   "translate_B": [
+    0.0044,
+    0.0,
+    -0.0001
+   ],
+   "translate_note": "CAD-RESYNC-BOW: the solve sat a constant 0.0044 mm off the twin's holder (its limb-root axes are rounded to 28.0), seen on 141 shared corners; same shape, same stress"
   }
  ]
 }

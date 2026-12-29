@@ -20,12 +20,13 @@ FIELDS = REPO / "data" / "fe_fields"
 OK_7075 = {A.SY_7075_MPA, A.FATIGUE_7075_25K_MPA, A.SHEAR_7075_MPA, A.LINE_CONTACT_7075_MPA, A.SHAKEDOWN_7075_MPA, 250.0}
 # the two rear limb holders were 6061-T6 until Gabriel chose 7075 on 12-27 (HOLDER-METAL). A solve of the 6061 part keeps
 # its own metal's 276 MPa, as history only: superseded in the FE manifest, or in the dated folder of an older mesh set
-OLDER_6061 = {"part": "RearLimbHolder", "allowable": 276.0, "name": "6061-T6 Sy 276 MPa", "variant": "px2_2026-12-14"}
+OLDER_6061 = {"part": ("RearLimbHolder", "FrontLimbHolder"), "allowable": 276.0, "name": "6061-T6 Sy 276 MPa", "variant": "px2_2026-12-14"}
+# FrontLimbHolder: 4 mm of 6061 until CAD-RESYNC-BOW, 6 mm of 7075 in the CAD since 12-29; its old fields are superseded, not live
 STEEL_VARIANT = ("Sear", "px2_2026-12-14")  # the 12-14 sear was 4140 steel (655 MPa): a dated variant of another part
 
 
 def is_older_6061(part: str, m: dict) -> bool:
-    return (re.split(r"[#_]", part)[0] == OLDER_6061["part"] and m["allowable_MPa"] == OLDER_6061["allowable"]
+    return (re.split(r"[#_]", part)[0] in OLDER_6061["part"] and m["allowable_MPa"] == OLDER_6061["allowable"]
             and m["allowable_name"].startswith(OLDER_6061["name"]))
 
 

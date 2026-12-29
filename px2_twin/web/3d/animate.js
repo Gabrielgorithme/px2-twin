@@ -1726,14 +1726,14 @@ export class Animator {
     const T = [...(rule.table || [])].sort((a, b) => a.lever_deg - b.lever_deg);
     if (!nodes.length || T.length < 2 || !this.rigid[rule.driver_part || "lever"]) return false;
     for (const q of nodes) q.mesh.matrixAutoUpdate = false;
-    const d = { id: rule.part, nodes, rule, driver: rule.driver_part || "lever", x: T.map((t) => t.lever_deg), y: T.map((t) => t.swivel_deg),
-      pivot: rule.pivot, M: new THREE.Matrix4(), deg: null, driverDeg: null };
+    const d = { id: rule.part, nodes, rule, driver: rule.driver_part || "lever", x: T.map((t) => t.lever_deg), y: T.map((t) => t.turn_deg ?? t.swivel_deg),
+      dx: T.map((t) => t.dx_mm || 0), dz: T.map((t) => t.dz_mm || 0), pivot: rule.pivot, M: new THREE.Matrix4(), deg: null, driverDeg: null };
     this.rules[d.id] = d;
     return true;
   }
 
-  ruleAngle(d, a) {
-    const { x, y } = d;
+  ruleAngle(d, a, y = d.y) {
+    const { x } = d;
     if (a <= x[0]) return y[0];
     if (a >= x[x.length - 1]) return y[y.length - 1];
     let k = 0;
@@ -1741,12 +1741,20 @@ export class Animator {
     return y[k] + ((y[k + 1] - y[k]) * (a - x[k])) / (x[k + 1] - x[k]);
   }
 
+  // The rule's matrix at driver angle a: the turn about its pivot, then the pivot's own shift (CAD-RESYNC-HANDLE: the
+  // folding handle's parts hang on moving pins; a swivel's shift is 0).
+  ruleMatrix(d, a, M = new THREE.Matrix4()) {
+    const o = d.pivot.origin_B;
+    const to = [o[0] + this.ruleAngle(d, a, d.dx), o[1], o[2] + this.ruleAngle(d, a, d.dz)];
+    return M.copy(poseMatrix({ ...d.pivot, origin_B: to, angle_deg: this.ruleAngle(d, a) }).multiply(poseMatrix({ ...d.pivot, angle_deg: 0 }).invert()));
+  }
+
   applyRule(d) {
     const a = this.rigid[d.driver]?.angle;
     d.driverDeg = typeof a === "number" ? a : null;
     d.deg = d.driverDeg === null ? null : this.ruleAngle(d, d.driverDeg);
     if (d.deg === null) d.M.identity();
-    else d.M.copy(poseMatrix({ ...d.pivot, angle_deg: d.deg }).multiply(poseMatrix({ ...d.pivot, angle_deg: 0 }).invert()));
+    else this.ruleMatrix(d, d.driverDeg, d.M);
     this.applyRigid(d);
   }
 

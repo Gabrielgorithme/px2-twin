@@ -1,0 +1,42 @@
+{
+ "task": "CARRIAGE-TOOTH-CAD",
+ "date": "2026-12-29",
+ "label": "simulated (read from the CAD, SolidWorks 2025)",
+ "approval": "geometry for margin without asking (Gabriel 12-21); spec run2/specs/CARRIAGE-TOOTH-CAD.md",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2026-12-29_HANDLE-LIP-CAD_run2_round2.zip"
+ },
+ "changed_files": {
+  "Components/PlateSliderV3.SLDPRT": {
+   "before": "b3a18f54d153579b7eca76f1c9f55f4fa713e05dce59dfd4733dd374d85e9227",
+   "after": "eb93ba3d7cf128dd1f0f7b07479c96a2450cfab7072e1bdb98dc828d0bc2535c"
+  },
+  "Components/PlateSliderV3_M.SLDPRT": {
+   "before": "782f46181083cebae70c7a3657a8271723b0d003a283f5160d66c3f3fec1c97c",
+   "after": "90e5ed56819ef0f4647a9a2accd1793b320ff4cb0b6bd3bd118aa375ef96c627"
+  }
+ },
+ "volumes_mm3": {
+  "PlateSliderV3": {
+   "before": 1066.37,
+   "after": 1063.554,
+   "mass_g": 2.989
+  },
+  "PlateSliderV3_M": {
+   "before": 1021.164,
+   "after": 1018.35,
+   "mass_g": 2.862
+  }
+ },
+ "places_abs_y_mm": {
+  "tooth_outer_face": {
+   "before": 6.0,
+   "after": 5.9
+  },
+  "string_round_centre": 4.5,
+  "tooth_inner_face": 4.0,
+  "folding_pocket_floor": 6.15
+ },
+ "rebuild_errors": 0,
+ "files_compared": 215
+}

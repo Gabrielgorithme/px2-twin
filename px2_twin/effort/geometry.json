@@ -1,261 +1,240 @@
 {
  "format": "px2_effort_geometry",
- "note": "The CAD file and SHA-256 behind every active typed Effort row (rows.json and rows_hand.json), as read 2026-12-27. python -m px2_twin.cad_stale lists a row when a file differs: re-solve it, or, if the edit does not reach the row, record the new hash with the reason in basis. Pass-through rows (a sim's own stress) are not listed.",
+ "note": "The CAD file and SHA-256 behind every active typed Effort row (rows.json and rows_hand.json), as read 2026-12-29. python -m px2_twin.cad_stale lists a row when a file differs: re-solve it, or, if the edit does not reach the row, record the new hash with the reason in basis. Pass-through rows (a sim's own stress) are not listed.",
  "rows": {
   "cam_post_neck": {
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "89c32f105fef6ae77f5fc99fe037812a2dc303e8e5024712d2929b30183dcfa6"
+     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "c2f70fc09fcb3ff01ab818e00a60f7c439024e5c5032764ec17f5fc001ae200a"
+     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
     }
    ],
-   "basis": "solved on this save's shape (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step)"
+   "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
   },
   "cam_post_neck_fatigue": {
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "89c32f105fef6ae77f5fc99fe037812a2dc303e8e5024712d2929b30183dcfa6"
+     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "c2f70fc09fcb3ff01ab818e00a60f7c439024e5c5032764ec17f5fc001ae200a"
+     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
     }
    ],
-   "basis": "solved on this save's shape (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step)"
+   "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
   },
   "cam_post_foot_cf": {
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "89c32f105fef6ae77f5fc99fe037812a2dc303e8e5024712d2929b30183dcfa6"
+     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "c2f70fc09fcb3ff01ab818e00a60f7c439024e5c5032764ec17f5fc001ae200a"
+     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
     }
    ],
-   "basis": "solved on this save's shape (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step)"
+   "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
   },
   "cam_post_lug_cf": {
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "89c32f105fef6ae77f5fc99fe037812a2dc303e8e5024712d2929b30183dcfa6"
+     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "c2f70fc09fcb3ff01ab818e00a60f7c439024e5c5032764ec17f5fc001ae200a"
+     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
     }
    ],
-   "basis": "solved on this save's shape (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step)"
+   "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
   },
   "cam_cable_foot": {
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "89c32f105fef6ae77f5fc99fe037812a2dc303e8e5024712d2929b30183dcfa6"
+     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "c2f70fc09fcb3ff01ab818e00a60f7c439024e5c5032764ec17f5fc001ae200a"
+     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
     }
    ],
-   "basis": "solved on this save's shape (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step)"
+   "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
   },
   "cam_cable_foot_fatigue": {
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "89c32f105fef6ae77f5fc99fe037812a2dc303e8e5024712d2929b30183dcfa6"
+     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "c2f70fc09fcb3ff01ab818e00a60f7c439024e5c5032764ec17f5fc001ae200a"
+     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
     }
    ],
-   "basis": "solved on this save's shape (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step)"
+   "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
   },
   "cam_h1_groove_cf": {
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "89c32f105fef6ae77f5fc99fe037812a2dc303e8e5024712d2929b30183dcfa6"
+     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "c2f70fc09fcb3ff01ab818e00a60f7c439024e5c5032764ec17f5fc001ae200a"
+     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
     }
    ],
-   "basis": "solved on this save's shape (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step)"
+   "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
   },
   "cam_h1_hole_wall_cf": {
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "89c32f105fef6ae77f5fc99fe037812a2dc303e8e5024712d2929b30183dcfa6"
+     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "c2f70fc09fcb3ff01ab818e00a60f7c439024e5c5032764ec17f5fc001ae200a"
+     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
     }
    ],
-   "basis": "solved on this save's shape (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step)"
+   "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
   },
   "cam_h1_lobe_cf": {
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "89c32f105fef6ae77f5fc99fe037812a2dc303e8e5024712d2929b30183dcfa6"
+     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "c2f70fc09fcb3ff01ab818e00a60f7c439024e5c5032764ec17f5fc001ae200a"
+     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
     }
    ],
-   "basis": "solved on this save's shape (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step)"
+   "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
   },
   "cam_bore_sleeve_bearing": {
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "89c32f105fef6ae77f5fc99fe037812a2dc303e8e5024712d2929b30183dcfa6"
+     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "c2f70fc09fcb3ff01ab818e00a60f7c439024e5c5032764ec17f5fc001ae200a"
+     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
     }
    ],
-   "basis": "hand row on the 10 x 8.4 mm bore, unchanged; the cam edits since only add metal round the hub (docs/cad/CAM-DRYPROOF-CAD/CHANGE_LOG.md)"
+   "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
   },
   "cam_bore_shear_out": {
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "89c32f105fef6ae77f5fc99fe037812a2dc303e8e5024712d2929b30183dcfa6"
+     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "c2f70fc09fcb3ff01ab818e00a60f7c439024e5c5032764ec17f5fc001ae200a"
+     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
     }
    ],
-   "basis": "hand row on the 10 x 8.4 mm bore, unchanged; the cam edits since only add metal round the hub (docs/cad/CAM-DRYPROOF-CAD/CHANGE_LOG.md)"
+   "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
   },
   "cam_bore_hub_groove_wall": {
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "89c32f105fef6ae77f5fc99fe037812a2dc303e8e5024712d2929b30183dcfa6"
+     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "c2f70fc09fcb3ff01ab818e00a60f7c439024e5c5032764ec17f5fc001ae200a"
+     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
     }
    ],
-   "basis": "hand row on the 10 x 8.4 mm bore, unchanged; the cam edits since only add metal round the hub (docs/cad/CAM-DRYPROOF-CAD/CHANGE_LOG.md)"
+   "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
   },
   "axle_pin_limbs": {
    "parts": [
     {
      "cad": "Bearings/6X25.SLDPRT",
-     "sha256": "215a80ed8f3bd4dbf6512bfc4cca96f8137f73c4a91711cb1e986be3ed5ca81c"
+     "sha256": "3b28b54172ae6f728a086a7fe7679a5dccccfdb959479283283a0235c1ea92a0"
     },
     {
      "cad": "Bearings/Mirror6X25.SLDPRT",
-     "sha256": "d1c10e610ae6053b9c2d715cd09ddd392a3b7131cb055143f8c6b17dff1af45c"
+     "sha256": "0ddf673ccb56f170528d49cdc24042bed8a3cc1d517ddb840eea7bdf962fd7a6"
     }
    ],
-   "basis": "the 26.1 mm axle the row was solved for, drawn 12-23 (AXLE-LENGTH-CAD)"
+   "basis": "solved at 26.3 mm, the length the punch is cut to; drawn 26.2 (BOW-EDITS-CAD)"
   },
   "axle_pin_limbs_fatigue": {
    "parts": [
     {
      "cad": "Bearings/6X25.SLDPRT",
-     "sha256": "215a80ed8f3bd4dbf6512bfc4cca96f8137f73c4a91711cb1e986be3ed5ca81c"
+     "sha256": "3b28b54172ae6f728a086a7fe7679a5dccccfdb959479283283a0235c1ea92a0"
     },
     {
      "cad": "Bearings/Mirror6X25.SLDPRT",
-     "sha256": "d1c10e610ae6053b9c2d715cd09ddd392a3b7131cb055143f8c6b17dff1af45c"
+     "sha256": "0ddf673ccb56f170528d49cdc24042bed8a3cc1d517ddb840eea7bdf962fd7a6"
     }
    ],
-   "basis": "the 26.1 mm axle the row was solved for, drawn 12-23 (AXLE-LENGTH-CAD)"
-  },
-  "limbclamp_half_bore": {
-   "parts": [
-    {
-     "cad": "Components/ExtLimbClamp.SLDPRT",
-     "sha256": "f3bab3600760a52040c7120d6bec79f4b13618fdfe9f524dd5cbe3cca2ffae10"
-    },
-    {
-     "cad": "Components/LimbClamp.SLDPRT",
-     "sha256": "d8b72cd8287239e49433c43a5a27e4ddff40de441137f08b856dba827ad63f67"
-    },
-    {
-     "cad": "Components/MirrorExtLimbClamp.SLDPRT",
-     "sha256": "77290daaeae7ad88393c3a2861345d6ed83443c577ba44052c23485a83957fbc"
-    },
-    {
-     "cad": "Components/MirrorLimbClamp.SLDPRT",
-     "sha256": "a9ffa3297ba79c4a67097092f6d72bfd30b6d6bd550feac7170e847721e42b3a"
-    }
-   ],
-   "basis": "hand row; the slot moved 0.1 mm away from the axle on 12-23, so the wall is 3.1 where the row counts 3.0 (safe side)"
+   "basis": "solved at 26.3 mm, the length the punch is cut to; drawn 26.2 (BOW-EDITS-CAD)"
   },
   "limbclamp_slot_wall": {
    "parts": [
     {
      "cad": "Components/LimbClamp.SLDPRT",
-     "sha256": "d8b72cd8287239e49433c43a5a27e4ddff40de441137f08b856dba827ad63f67"
+     "sha256": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e"
     },
     {
      "cad": "Components/MirrorLimbClamp.SLDPRT",
-     "sha256": "a9ffa3297ba79c4a67097092f6d72bfd30b6d6bd550feac7170e847721e42b3a"
+     "sha256": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42"
     }
    ],
-   "basis": "hand row; the slot moved 0.1 mm away from the axle on 12-23, so the wall is 3.1 where the row counts 3.0 (safe side)"
+   "basis": "hand row on the clamp's 3.1 mm walls and its floor, the same in the one-piece clamp, whose end wall and opened mouth only help (LIMBCLAMP-ONE, LIMB-PRESS)"
   },
   "limbclamp_exit_edge": {
    "parts": [
     {
      "cad": "Components/LimbClamp.SLDPRT",
-     "sha256": "d8b72cd8287239e49433c43a5a27e4ddff40de441137f08b856dba827ad63f67"
+     "sha256": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e"
     },
     {
      "cad": "Components/MirrorLimbClamp.SLDPRT",
-     "sha256": "a9ffa3297ba79c4a67097092f6d72bfd30b6d6bd550feac7170e847721e42b3a"
+     "sha256": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42"
     }
    ],
-   "basis": "hand row; the slot moved 0.1 mm away from the axle on 12-23, so the wall is 3.1 where the row counts 3.0 (safe side)"
+   "basis": "hand row on the clamp's 3.1 mm walls and its floor, the same in the one-piece clamp, whose end wall and opened mouth only help (LIMBCLAMP-ONE, LIMB-PRESS)"
   },
   "limbclamp_end_wall": {
    "parts": [
     {
      "cad": "Components/LimbClamp.SLDPRT",
-     "sha256": "d8b72cd8287239e49433c43a5a27e4ddff40de441137f08b856dba827ad63f67"
+     "sha256": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e"
     },
     {
      "cad": "Components/MirrorLimbClamp.SLDPRT",
-     "sha256": "a9ffa3297ba79c4a67097092f6d72bfd30b6d6bd550feac7170e847721e42b3a"
+     "sha256": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42"
     }
    ],
-   "basis": "hand row; the slot moved 0.1 mm away from the axle on 12-23, so the wall is 3.1 where the row counts 3.0 (safe side)"
+   "basis": "hand row on the clamp's 3.1 mm walls and its floor, the same in the one-piece clamp, whose end wall and opened mouth only help (LIMBCLAMP-ONE, LIMB-PRESS)"
   },
   "limb_end_face_bearing": {
    "parts": [
     {
      "cad": "Components/LimbClamp.SLDPRT",
-     "sha256": "d8b72cd8287239e49433c43a5a27e4ddff40de441137f08b856dba827ad63f67"
+     "sha256": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e"
     },
     {
      "cad": "Components/MirrorLimbClamp.SLDPRT",
-     "sha256": "a9ffa3297ba79c4a67097092f6d72bfd30b6d6bd550feac7170e847721e42b3a"
+     "sha256": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42"
     }
    ],
-   "basis": "hand row; the slot moved 0.1 mm away from the axle on 12-23, so the wall is 3.1 where the row counts 3.0 (safe side)"
+   "basis": "hand row on the clamp's 3.1 mm walls and its floor, the same in the one-piece clamp, whose end wall and opened mouth only help (LIMBCLAMP-ONE, LIMB-PRESS)"
   },
   "primary_string_eye": {
    "parts": [],
@@ -265,27 +244,14 @@
    "parts": [],
    "basis": "no CAD file: a cord, a bought screw or the limb, whose shape the row takes from its source"
   },
-  "slider_notch_r15": {
-   "parts": [
-    {
-     "cad": "Components/PlateSliderV3.SLDPRT",
-     "sha256": "d0f6faed293fe3a27333fc3f76d07d3ec5a37e04fb749b5959eab4f3ce0a7865"
-    },
-    {
-     "cad": "Components/PlateSliderV3_M.SLDPRT",
-     "sha256": "efde1ad9d2c9bcec7bb4e65dbcc60f5c44212b7bdcc91a56451afb0d221da416"
-    }
-   ],
-   "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
-  },
   "slider_spacer_bearing": {
    "parts": [
     {
      "cad": "Components/SliderSpacer.SLDPRT",
-     "sha256": "1687478f05ce329397b87912b1e53a3d97ae34d36aeb2068135618a5e9b92b9a"
+     "sha256": "3aa59894cfb42ea7a7643246bc253c417dd704fd40f1c20e9e26c72183abbaae"
     }
    ],
-   "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
+   "basis": "the spacer is 8.0 wide instead of 7.8 (CARRIAGE-TAPE-CAD): the edge it presses on is as long, the row holds"
   },
   "limb_root_crown_pressure": {
    "parts": [],
@@ -344,10 +310,10 @@
     },
     {
      "cad": "Components/Sear.SLDPRT",
-     "sha256": "574bb050cfd1936dde4bbe764b18f1b644363b3ed228566885d33b67ca36202a"
+     "sha256": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128"
     }
    ],
-   "basis": "hand row or contact on the nose and bores, which the 12-24 rounds leave as they were (docs/cad/SEAR-ROUNDS-CAD/CHANGE_LOG.md)"
+   "basis": "contact on the nose, which the 12-28 edit leaves as it was: it adds two 0.3 pads in the roller's pocket (SMALL-EDITS-CAD)"
   },
   "r9a_nut_sear_1p3mrad": {
    "parts": [
@@ -357,36 +323,36 @@
     },
     {
      "cad": "Components/Sear.SLDPRT",
-     "sha256": "574bb050cfd1936dde4bbe764b18f1b644363b3ed228566885d33b67ca36202a"
+     "sha256": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128"
     }
    ],
-   "basis": "hand row or contact on the nose and bores, which the 12-24 rounds leave as they were (docs/cad/SEAR-ROUNDS-CAD/CHANGE_LOG.md)"
+   "basis": "contact on the nose, which the 12-28 edit leaves as it was: it adds two 0.3 pads in the roller's pocket (SMALL-EDITS-CAD)"
   },
   "trigger_cheek_seated_fe": {
    "parts": [
     {
      "cad": "Components/TriggerLeft.SLDPRT",
-     "sha256": "ec12b727fa8ce5b05bbe4303b1ffaa27885245f1558091181e254331603a571d"
+     "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608"
     },
     {
      "cad": "Components/TriggerRight.SLDPRT",
-     "sha256": "06c4212171a6f0cee640ab5772e8366505b8c10966e5feadec475b7b4f1a1869"
+     "sha256": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23"
     }
    ],
-   "basis": "solved on the save of 12-22; the 12-24 edit deepens the safety pocket, away from the cheek; solved on the save of 12-22; later saves leave the shape as it was"
+   "basis": "12-28 and 12-29 edits: soft edges, lower tip, web edge, all away from the cheek. The release block's pin hole went 1.0 -> 1.1 in the cheek: 15 % more stress there than this row shows (SMALL-PARTS: u 0.41 -> 0.47), not the governing spot"
   },
   "trigger_cheek_bearing_seated": {
    "parts": [
     {
      "cad": "Components/TriggerLeft.SLDPRT",
-     "sha256": "ec12b727fa8ce5b05bbe4303b1ffaa27885245f1558091181e254331603a571d"
+     "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608"
     },
     {
      "cad": "Components/TriggerRight.SLDPRT",
-     "sha256": "06c4212171a6f0cee640ab5772e8366505b8c10966e5feadec475b7b4f1a1869"
+     "sha256": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23"
     }
    ],
-   "basis": "solved on the save of 12-22; the 12-24 edit deepens the safety pocket, away from the cheek; solved on the save of 12-22; later saves leave the shape as it was"
+   "basis": "12-28 and 12-29 edits: soft edges, lower tip, web edge, all away from the cheek. The release block's pin hole went 1.0 -> 1.1 in the cheek: 15 % more stress there than this row shows (SMALL-PARTS: u 0.41 -> 0.47), not the governing spot"
   },
   "release_dowel_shear_seated": {
    "parts": [
@@ -410,19 +376,19 @@
    "parts": [
     {
      "cad": "Components/Sear.SLDPRT",
-     "sha256": "574bb050cfd1936dde4bbe764b18f1b644363b3ed228566885d33b67ca36202a"
+     "sha256": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128"
     }
    ],
-   "basis": "solved on this save's shape (docs/fe/sear_stop/rounds.json)"
+   "basis": "solved on the sear before the two 0.3 pads in the roller's pocket (SMALL-EDITS-CAD); solved again with them, the lug and foot read the same and the axle's bore 0.67 instead of 0.78 (docs/handoffs/SMALL-PARTS.md)"
   },
   "sear_stop_lug_600": {
    "parts": [
     {
      "cad": "Components/Sear.SLDPRT",
-     "sha256": "574bb050cfd1936dde4bbe764b18f1b644363b3ed228566885d33b67ca36202a"
+     "sha256": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128"
     }
    ],
-   "basis": "solved on this save's shape (docs/fe/sear_stop/rounds.json)"
+   "basis": "solved on the sear before the two 0.3 pads in the roller's pocket (SMALL-EDITS-CAD); solved again with them, the lug and foot read the same and the axle's bore 0.67 instead of 0.78 (docs/handoffs/SMALL-PARTS.md)"
   },
   "sear_stop_backer_hss_600": {
    "parts": [
@@ -464,295 +430,243 @@
    "parts": [
     {
      "cad": "Components/RiserLeft.SLDPRT",
-     "sha256": "d628c2287fffc93776019ef78edf5c26a003a3c2ae1d74387074af0e03e92732"
+     "sha256": "f33cf35e167d82becb89d0b392b72fefd857963264d0ecfea78fa228b841ac10"
     },
     {
      "cad": "Components/RiserRight.SLDPRT",
-     "sha256": "53c3a79a1c1a6586e5e5cf4aed4370934e4904de98d7b43483e74636449373e8"
+     "sha256": "f34565d3ad0027d07be15497cf4a5c714cfc6cb56f8bea7e4519c7d62684dfd9"
     }
    ],
-   "basis": "solved on the riser before 12-27; that edit is the 10 mm pin's holes at the rear limb holder, 1.5 % of the metal, away from the window's end nearest the body (docs/cad/HOLDER-PINHOLE/CHANGE_LOG.md)"
+   "basis": "solved on the riser before 12-27; since then the 10 mm pin's holes at the rear holder and, on 12-29, the front posts' pin holes and flat, 4 mm more metal round the pocket (POSTS-SCREWS-CAD), both away from the window's end nearest the body"
   },
   "riser_window_end_fatigue": {
    "parts": [
     {
      "cad": "Components/RiserLeft.SLDPRT",
-     "sha256": "d628c2287fffc93776019ef78edf5c26a003a3c2ae1d74387074af0e03e92732"
+     "sha256": "f33cf35e167d82becb89d0b392b72fefd857963264d0ecfea78fa228b841ac10"
     },
     {
      "cad": "Components/RiserRight.SLDPRT",
-     "sha256": "53c3a79a1c1a6586e5e5cf4aed4370934e4904de98d7b43483e74636449373e8"
+     "sha256": "f34565d3ad0027d07be15497cf4a5c714cfc6cb56f8bea7e4519c7d62684dfd9"
     }
    ],
-   "basis": "solved on the riser before 12-27; that edit is the 10 mm pin's holes at the rear limb holder, 1.5 % of the metal, away from the window's end nearest the body (docs/cad/HOLDER-PINHOLE/CHANGE_LOG.md)"
-  },
-  "limbclamp_slot_face": {
-   "parts": [
-    {
-     "cad": "Components/LimbClamp.SLDPRT",
-     "sha256": "d8b72cd8287239e49433c43a5a27e4ddff40de441137f08b856dba827ad63f67"
-    },
-    {
-     "cad": "Components/MirrorLimbClamp.SLDPRT",
-     "sha256": "a9ffa3297ba79c4a67097092f6d72bfd30b6d6bd550feac7170e847721e42b3a"
-    }
-   ],
-   "basis": "solved on this save's shape (DRYFIRE-GAINS session 2)"
-  },
-  "limbclamp_slot_face_fatigue": {
-   "parts": [
-    {
-     "cad": "Components/LimbClamp.SLDPRT",
-     "sha256": "d8b72cd8287239e49433c43a5a27e4ddff40de441137f08b856dba827ad63f67"
-    },
-    {
-     "cad": "Components/MirrorLimbClamp.SLDPRT",
-     "sha256": "a9ffa3297ba79c4a67097092f6d72bfd30b6d6bd550feac7170e847721e42b3a"
-    }
-   ],
-   "basis": "solved on this save's shape (DRYFIRE-GAINS session 2)"
-  },
-  "limbclamp_cap_mouth": {
-   "parts": [
-    {
-     "cad": "Components/ExtLimbClamp.SLDPRT",
-     "sha256": "f3bab3600760a52040c7120d6bec79f4b13618fdfe9f524dd5cbe3cca2ffae10"
-    },
-    {
-     "cad": "Components/MirrorExtLimbClamp.SLDPRT",
-     "sha256": "77290daaeae7ad88393c3a2861345d6ed83443c577ba44052c23485a83957fbc"
-    }
-   ],
-   "basis": "solved on this save's shape"
-  },
-  "limbclamp_cap_mouth_fatigue": {
-   "parts": [
-    {
-     "cad": "Components/ExtLimbClamp.SLDPRT",
-     "sha256": "f3bab3600760a52040c7120d6bec79f4b13618fdfe9f524dd5cbe3cca2ffae10"
-    },
-    {
-     "cad": "Components/MirrorExtLimbClamp.SLDPRT",
-     "sha256": "77290daaeae7ad88393c3a2861345d6ed83443c577ba44052c23485a83957fbc"
-    }
-   ],
-   "basis": "solved on this save's shape"
+   "basis": "solved on the riser before 12-27; since then the 10 mm pin's holes at the rear holder and, on 12-29, the front posts' pin holes and flat, 4 mm more metal round the pocket (POSTS-SCREWS-CAD), both away from the window's end nearest the body"
   },
   "midarm_shank": {
    "parts": [
     {
      "cad": "Components/PlateMidarmV2.SLDPRT",
-     "sha256": "a3d144ef5e169d02755b7fd6f6c4058d368abea0d9e4d68d305aa9354e9df7bd"
+     "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b"
     },
     {
      "cad": "Components/PlateMidarmV2_M.SLDPRT",
-     "sha256": "4b7a6be64339fe9837426656b514da3cea637c6c1bcd6a6ac7b7d8b273a87787"
+     "sha256": "4e51e5c605586c8e1d11d8259b9d816d96cab1d52adcde666db8e1b7d4fad0a0"
     }
    ],
-   "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
+   "basis": "hand row on the eyes and the shank; since 12-22: front screw out, trigger pocket's front redrawn, neck by the rear pin 0.5 thicker, R0.5 at the crank hole's outer mouth: bores and pins the same. The neck itself is solved in EAR-AND-NECK (u 0.79 snapping back in the hand)"
   },
   "midarm_rear_eye_bearing": {
    "parts": [
     {
      "cad": "Components/PlateMidarmV2.SLDPRT",
-     "sha256": "a3d144ef5e169d02755b7fd6f6c4058d368abea0d9e4d68d305aa9354e9df7bd"
+     "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b"
     },
     {
      "cad": "Components/PlateMidarmV2_M.SLDPRT",
-     "sha256": "4b7a6be64339fe9837426656b514da3cea637c6c1bcd6a6ac7b7d8b273a87787"
+     "sha256": "4e51e5c605586c8e1d11d8259b9d816d96cab1d52adcde666db8e1b7d4fad0a0"
     }
    ],
-   "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
+   "basis": "hand row on the eyes and the shank; since 12-22: front screw out, trigger pocket's front redrawn, neck by the rear pin 0.5 thicker, R0.5 at the crank hole's outer mouth: bores and pins the same. The neck itself is solved in EAR-AND-NECK (u 0.79 snapping back in the hand)"
   },
   "midarm_rear_eye_net": {
    "parts": [
     {
      "cad": "Components/PlateMidarmV2.SLDPRT",
-     "sha256": "a3d144ef5e169d02755b7fd6f6c4058d368abea0d9e4d68d305aa9354e9df7bd"
+     "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b"
     },
     {
      "cad": "Components/PlateMidarmV2_M.SLDPRT",
-     "sha256": "4b7a6be64339fe9837426656b514da3cea637c6c1bcd6a6ac7b7d8b273a87787"
+     "sha256": "4e51e5c605586c8e1d11d8259b9d816d96cab1d52adcde666db8e1b7d4fad0a0"
     }
    ],
-   "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
+   "basis": "hand row on the eyes and the shank; since 12-22: front screw out, trigger pocket's front redrawn, neck by the rear pin 0.5 thicker, R0.5 at the crank hole's outer mouth: bores and pins the same. The neck itself is solved in EAR-AND-NECK (u 0.79 snapping back in the hand)"
   },
   "midarm_rear_eye_shear_out": {
    "parts": [
     {
      "cad": "Components/PlateMidarmV2.SLDPRT",
-     "sha256": "a3d144ef5e169d02755b7fd6f6c4058d368abea0d9e4d68d305aa9354e9df7bd"
+     "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b"
     },
     {
      "cad": "Components/PlateMidarmV2_M.SLDPRT",
-     "sha256": "4b7a6be64339fe9837426656b514da3cea637c6c1bcd6a6ac7b7d8b273a87787"
+     "sha256": "4e51e5c605586c8e1d11d8259b9d816d96cab1d52adcde666db8e1b7d4fad0a0"
     }
    ],
-   "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
+   "basis": "hand row on the eyes and the shank; since 12-22: front screw out, trigger pocket's front redrawn, neck by the rear pin 0.5 thicker, R0.5 at the crank hole's outer mouth: bores and pins the same. The neck itself is solved in EAR-AND-NECK (u 0.79 snapping back in the hand)"
   },
   "midarm_crank_eye_bearing": {
    "parts": [
     {
      "cad": "Components/PlateMidarmV2.SLDPRT",
-     "sha256": "a3d144ef5e169d02755b7fd6f6c4058d368abea0d9e4d68d305aa9354e9df7bd"
+     "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b"
     },
     {
      "cad": "Components/PlateMidarmV2_M.SLDPRT",
-     "sha256": "4b7a6be64339fe9837426656b514da3cea637c6c1bcd6a6ac7b7d8b273a87787"
+     "sha256": "4e51e5c605586c8e1d11d8259b9d816d96cab1d52adcde666db8e1b7d4fad0a0"
     }
    ],
-   "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
+   "basis": "hand row on the eyes and the shank; since 12-22: front screw out, trigger pocket's front redrawn, neck by the rear pin 0.5 thicker, R0.5 at the crank hole's outer mouth: bores and pins the same. The neck itself is solved in EAR-AND-NECK (u 0.79 snapping back in the hand)"
   },
   "midarm_crank_eye_net": {
    "parts": [
     {
      "cad": "Components/PlateMidarmV2.SLDPRT",
-     "sha256": "a3d144ef5e169d02755b7fd6f6c4058d368abea0d9e4d68d305aa9354e9df7bd"
+     "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b"
     },
     {
      "cad": "Components/PlateMidarmV2_M.SLDPRT",
-     "sha256": "4b7a6be64339fe9837426656b514da3cea637c6c1bcd6a6ac7b7d8b273a87787"
+     "sha256": "4e51e5c605586c8e1d11d8259b9d816d96cab1d52adcde666db8e1b7d4fad0a0"
     }
    ],
-   "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
+   "basis": "hand row on the eyes and the shank; since 12-22: front screw out, trigger pocket's front redrawn, neck by the rear pin 0.5 thicker, R0.5 at the crank hole's outer mouth: bores and pins the same. The neck itself is solved in EAR-AND-NECK (u 0.79 snapping back in the hand)"
   },
   "midarm_crank_eye_shear_out": {
    "parts": [
     {
      "cad": "Components/PlateMidarmV2.SLDPRT",
-     "sha256": "a3d144ef5e169d02755b7fd6f6c4058d368abea0d9e4d68d305aa9354e9df7bd"
+     "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b"
     },
     {
      "cad": "Components/PlateMidarmV2_M.SLDPRT",
-     "sha256": "4b7a6be64339fe9837426656b514da3cea637c6c1bcd6a6ac7b7d8b273a87787"
+     "sha256": "4e51e5c605586c8e1d11d8259b9d816d96cab1d52adcde666db8e1b7d4fad0a0"
     }
    ],
-   "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
+   "basis": "hand row on the eyes and the shank; since 12-22: front screw out, trigger pocket's front redrawn, neck by the rear pin 0.5 thicker, R0.5 at the crank hole's outer mouth: bores and pins the same. The neck itself is solved in EAR-AND-NECK (u 0.79 snapping back in the hand)"
   },
   "crank_pin_bending_dowel": {
    "parts": [
     {
      "cad": "Fasteners/3mm/3x27 Dowel.SLDPRT",
-     "sha256": "f9e0e83adf2468a5915a4a3f26d09bd95ce03df1d84deaf21096c8b52ce2fafc"
+     "sha256": "c62178b5fb3d1c0e75a1947a8b4a9d8187d1cd9d32d7708adf27fde62d278d01"
     }
    ],
-   "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
+   "basis": "the pin is 24 long instead of 27, held in blind holes (SMALL-EDITS-CAD); the span between the lever plates it bends over is the same"
   },
   "lever_arm_bending": {
    "parts": [
     {
      "cad": "Components/PlateArm.SLDPRT",
-     "sha256": "9d3751a97e455e7903351156e88e08eea100eb5c7cc6781d4b3c9c00d096cb43"
+     "sha256": "ecc1a78815a6348a44af20d67f87e3fe584afe4ab0bf80f1011a66e136c7460f"
     },
     {
      "cad": "Components/PlateArm_ M.SLDPRT",
-     "sha256": "5cd6603eefe863d110a6cc2c86183db534af4485fd6ce3dd02820666632435d9"
+     "sha256": "8b88cce480a046bc1ed4ea464e5b32ba90240e01a695cc4d7844404bb8ad30ba"
     }
    ],
-   "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
+   "basis": "since 12-22: a ring at the crank hole, hub R5.0 -> R5.7, both holes blind (SMALL-EDITS-CAD, BOW-EDITS-CAD); the scanned sections lie between them"
   },
   "lever_inboard_axial": {
    "parts": [
     {
      "cad": "Components/PlateArm.SLDPRT",
-     "sha256": "9d3751a97e455e7903351156e88e08eea100eb5c7cc6781d4b3c9c00d096cb43"
+     "sha256": "ecc1a78815a6348a44af20d67f87e3fe584afe4ab0bf80f1011a66e136c7460f"
     },
     {
      "cad": "Components/PlateArm_ M.SLDPRT",
-     "sha256": "5cd6603eefe863d110a6cc2c86183db534af4485fd6ce3dd02820666632435d9"
+     "sha256": "8b88cce480a046bc1ed4ea464e5b32ba90240e01a695cc4d7844404bb8ad30ba"
     }
    ],
-   "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
+   "basis": "since 12-22: a ring at the crank hole, hub R5.0 -> R5.7, both holes blind (SMALL-EDITS-CAD, BOW-EDITS-CAD); the least section between the holes only gains metal"
   },
   "lever_crank_bore_bearing": {
    "parts": [
     {
      "cad": "Components/PlateArm.SLDPRT",
-     "sha256": "9d3751a97e455e7903351156e88e08eea100eb5c7cc6781d4b3c9c00d096cb43"
+     "sha256": "ecc1a78815a6348a44af20d67f87e3fe584afe4ab0bf80f1011a66e136c7460f"
     },
     {
      "cad": "Components/PlateArm_ M.SLDPRT",
-     "sha256": "5cd6603eefe863d110a6cc2c86183db534af4485fd6ce3dd02820666632435d9"
+     "sha256": "8b88cce480a046bc1ed4ea464e5b32ba90240e01a695cc4d7844404bb8ad30ba"
     }
    ],
-   "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
+   "basis": "since 12-22: a ring at the crank hole, hub R5.0 -> R5.7, both holes blind (SMALL-EDITS-CAD, BOW-EDITS-CAD); the ring makes the crank hole's band longer: safe side"
   },
   "lever_pivot_bore_bearing": {
    "parts": [
     {
      "cad": "Components/PlateArm.SLDPRT",
-     "sha256": "9d3751a97e455e7903351156e88e08eea100eb5c7cc6781d4b3c9c00d096cb43"
+     "sha256": "ecc1a78815a6348a44af20d67f87e3fe584afe4ab0bf80f1011a66e136c7460f"
     },
     {
      "cad": "Components/PlateArm_ M.SLDPRT",
-     "sha256": "5cd6603eefe863d110a6cc2c86183db534af4485fd6ce3dd02820666632435d9"
+     "sha256": "8b88cce480a046bc1ed4ea464e5b32ba90240e01a695cc4d7844404bb8ad30ba"
     }
    ],
-   "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
+   "basis": "since 12-22: a ring at the crank hole, hub R5.0 -> R5.7, both holes blind (SMALL-EDITS-CAD, BOW-EDITS-CAD); 1.0 mm of the 4.3 mm pivot seat is a floor now: 30 % more bearing stress than this row shows, still far under yield. The hole's edge is solved in BOW-EDITS-CAD: 402 MPa at the rear stop, u 0.87 at one node"
   },
   "lever_pivot_pin_bending_dowel": {
    "parts": [
     {
-     "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
-     "sha256": "dcf5f3ebbd30a404b8e4368a66c8dabf183ae844a2906523388df65e10361ca5"
+     "cad": "Fasteners/3mm/3x31.4 Dowel.SLDPRT",
+     "sha256": "3c275e76c76043780f8dae362ee3613ac754f406bed3a8b7623eefc40f2a749f"
     }
    ],
-   "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
+   "basis": "the lever's own 31.4 pin since 12-28 (3x31.4 Dowel, was a 3x33): 3 mm, same steel, same arm of bending"
   },
   "body_plate_pivot_bore_bearing": {
    "parts": [
     {
      "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
-     "sha256": "fec2d20a07da441a57e658d6238df4754337e5539489b53ca0168c2664d59b12"
+     "sha256": "fc779f27b92773bcdde72863c0bf35d1c5d7981c47b05d2c6990934ff3dcc125"
     },
     {
      "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
-     "sha256": "68751e4c650e94e72ca90d0b29b72fce403fc9030651eaca8023fc3e0ec5e9dc"
+     "sha256": "4100b6805c88db64dc1c8695a94251c01b73b5daf81e701bf620cd1c94ef3846"
     }
    ],
-   "basis": "hand row on the bore and the slot; the later saves clean sketches, volume the same within 0.00014 mm"
+   "basis": "hand row on the 3 mm hole in the 2.0 outer plate; R0.3 on its outer edge since 12-28 (BOW-EDITS-CAD): at most 18 % more than this row shows, not governing"
   },
   "slot_flank_front": {
    "parts": [
     {
      "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
-     "sha256": "54cc4519f132e82d1d7a33341e1d30bace631a6627d7d3e6589b75ea1a3451dd"
+     "sha256": "3ca2750ba05b4206ccc09c362b2c9474afced0d48a4357ab499bf7edf5f96698"
     },
     {
      "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
-     "sha256": "fec2d20a07da441a57e658d6238df4754337e5539489b53ca0168c2664d59b12"
+     "sha256": "fc779f27b92773bcdde72863c0bf35d1c5d7981c47b05d2c6990934ff3dcc125"
     },
     {
      "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
-     "sha256": "3ff41b6cce14ecfccb4267980816d045c90cc940527b58c91bae395349739b3d"
+     "sha256": "67367131065d6eed5d1843d66681f3db2671d9554b2580b5afa3e008c212d6eb"
     },
     {
      "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
-     "sha256": "68751e4c650e94e72ca90d0b29b72fce403fc9030651eaca8023fc3e0ec5e9dc"
+     "sha256": "4100b6805c88db64dc1c8695a94251c01b73b5daf81e701bf620cd1c94ef3846"
     }
    ],
-   "basis": "hand row on the slot's flanks, which PLATE-CAD leaves as they were: it rounds the notch at the web and closes the guide's pockets (docs/cad/PLATE-CAD/CHANGE_LOG.md)"
+   "basis": "hand row on the slot's flanks, which the edits of 12-28 and 12-29 leave as they were: magnet slot, lower front pin hole, folding pocket and its rim (POSTS-SCREWS-CAD, POCKET-RIM-CAD)"
   },
   "slot_flank_rear": {
    "parts": [
     {
      "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
-     "sha256": "54cc4519f132e82d1d7a33341e1d30bace631a6627d7d3e6589b75ea1a3451dd"
+     "sha256": "3ca2750ba05b4206ccc09c362b2c9474afced0d48a4357ab499bf7edf5f96698"
     },
     {
      "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
-     "sha256": "fec2d20a07da441a57e658d6238df4754337e5539489b53ca0168c2664d59b12"
+     "sha256": "fc779f27b92773bcdde72863c0bf35d1c5d7981c47b05d2c6990934ff3dcc125"
     },
     {
      "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
-     "sha256": "3ff41b6cce14ecfccb4267980816d045c90cc940527b58c91bae395349739b3d"
+     "sha256": "67367131065d6eed5d1843d66681f3db2671d9554b2580b5afa3e008c212d6eb"
     },
     {
      "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
-     "sha256": "68751e4c650e94e72ca90d0b29b72fce403fc9030651eaca8023fc3e0ec5e9dc"
+     "sha256": "4100b6805c88db64dc1c8695a94251c01b73b5daf81e701bf620cd1c94ef3846"
     }
    ],
-   "basis": "hand row on the slot's flanks, which PLATE-CAD leaves as they were: it rounds the notch at the web and closes the guide's pockets (docs/cad/PLATE-CAD/CHANGE_LOG.md)"
+   "basis": "hand row on the slot's flanks, which the edits of 12-28 and 12-29 leave as they were: magnet slot, lower front pin hole, folding pocket and its rim (POSTS-SCREWS-CAD, POCKET-RIM-CAD)"
   },
   "trigger_nut_pin_bending": {
    "parts": [
@@ -785,59 +699,41 @@
    "parts": [
     {
      "cad": "Components/Sear.SLDPRT",
-     "sha256": "574bb050cfd1936dde4bbe764b18f1b644363b3ed228566885d33b67ca36202a"
+     "sha256": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128"
     }
    ],
-   "basis": "hand row or contact on the nose and bores, which the 12-24 rounds leave as they were (docs/cad/SEAR-ROUNDS-CAD/CHANGE_LOG.md)"
+   "basis": "hand row on the sear's pivot bore; the two 0.3 pads of 12-28 are in the roller's pocket"
   },
   "trigger_halves_bore_bearing": {
    "parts": [
     {
      "cad": "Components/TriggerLeft.SLDPRT",
-     "sha256": "ec12b727fa8ce5b05bbe4303b1ffaa27885245f1558091181e254331603a571d"
+     "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608"
     },
     {
      "cad": "Components/TriggerRight.SLDPRT",
-     "sha256": "06c4212171a6f0cee640ab5772e8366505b8c10966e5feadec475b7b4f1a1869"
+     "sha256": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23"
     }
    ],
-   "basis": "solved on the save of 12-22; the 12-24 edit deepens the safety pocket, away from the cheek; solved on the save of 12-22; later saves leave the shape as it was"
-  },
-  "tensioner_pocket_corner": {
-   "parts": [
-    {
-     "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "d088c57d3f5932a2bf237d394385b5b65d7bfea4463a27d8515aa648ea1fc2f4"
-    }
-   ],
-   "basis": "solved on this save's shape (docs/cad/MOUNT-TAKEUP/Tensioner_hole.step)"
+   "basis": "12-28 and 12-29 edits: soft edges, lower tip, web edge, all away from the pivot bore"
   },
   "tensioner_rear_corner": {
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "d088c57d3f5932a2bf237d394385b5b65d7bfea4463a27d8515aa648ea1fc2f4"
+     "sha256": "a7cbf9bf39a3d955b709c6909e3a1635030d858ac0427e365ddab2c30e90f9a8"
     }
    ],
-   "basis": "solved on this save's shape (docs/cad/MOUNT-TAKEUP/Tensioner_hole.step)"
-  },
-  "tensioner_pocket_corner_fatigue": {
-   "parts": [
-    {
-     "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "d088c57d3f5932a2bf237d394385b5b65d7bfea4463a27d8515aa648ea1fc2f4"
-    }
-   ],
-   "basis": "solved on this save's shape (docs/cad/MOUNT-TAKEUP/Tensioner_hole.step)"
+   "basis": "solved on this shape (docs/dryfire/parts/chamfer.json cad_light); the bolt hold's bracket screws moved since (25 mm3 of metal more, POSTS-SCREWS-CAD), away from the arms"
   },
   "tensioner_hole_edge_fatigue": {
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "d088c57d3f5932a2bf237d394385b5b65d7bfea4463a27d8515aa648ea1fc2f4"
+     "sha256": "a7cbf9bf39a3d955b709c6909e3a1635030d858ac0427e365ddab2c30e90f9a8"
     }
    ],
-   "basis": "solved on this save's shape (docs/cad/MOUNT-TAKEUP/Tensioner_hole.step)"
+   "basis": "solved before the 12-28 chamfers, which also break the knob holes' edges; the joint solved with them reads 277 MPa round the knob where the old part read 295 (docs/dryfire/parts/chamfer.json), so the row is on the safe side"
   },
   "cableknob_m8": {
    "parts": [
@@ -892,6 +788,67 @@
     }
    ],
    "basis": "solved on this save's shape (docs/cad/HOLDER-PINHOLE/RearLimbHolder_new.step)"
+  },
+  "limbclamp_round": {
+   "parts": [
+    {
+     "cad": "Components/LimbClamp.SLDPRT",
+     "sha256": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e"
+    },
+    {
+     "cad": "Components/MirrorLimbClamp.SLDPRT",
+     "sha256": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42"
+    }
+   ],
+   "basis": "solved on this save's STEP (docs/cad/BOW-EDITS-CAD/clamp_fe.json)"
+  },
+  "limbclamp_round_fatigue": {
+   "parts": [
+    {
+     "cad": "Components/LimbClamp.SLDPRT",
+     "sha256": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e"
+    },
+    {
+     "cad": "Components/MirrorLimbClamp.SLDPRT",
+     "sha256": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42"
+    }
+   ],
+   "basis": "solved on this save's STEP (docs/cad/BOW-EDITS-CAD/clamp_fe.json)"
+  },
+  "tensioner_rear_corner_fatigue": {
+   "parts": [
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "sha256": "a7cbf9bf39a3d955b709c6909e3a1635030d858ac0427e365ddab2c30e90f9a8"
+    }
+   ],
+   "basis": "solved on this shape (docs/dryfire/parts/chamfer.json cad_light); the bolt hold's bracket screws moved since (25 mm3 of metal more, POSTS-SCREWS-CAD), away from the arms"
+  },
+  "slider_lane_corner_fatigue": {
+   "parts": [
+    {
+     "cad": "Components/PlateSliderV3.SLDPRT",
+     "sha256": "eb93ba3d7cf128dd1f0f7b07479c96a2450cfab7072e1bdb98dc828d0bc2535c"
+    },
+    {
+     "cad": "Components/PlateSliderV3_M.SLDPRT",
+     "sha256": "90e5ed56819ef0f4647a9a2accd1793b320ff4cb0b6bd3bd118aa375ef96c627"
+    }
+   ],
+   "basis": "solved on this save's STEP (docs/cad/CARRIAGE-TOOTH-CAD/fe_final.json)"
+  },
+  "limbclamp_dent_edge": {
+   "parts": [
+    {
+     "cad": "Components/LimbClamp.SLDPRT",
+     "sha256": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e"
+    },
+    {
+     "cad": "Components/MirrorLimbClamp.SLDPRT",
+     "sha256": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42"
+    }
+   ],
+   "basis": "solved on this save's STEP (docs/cad/BOW-EDITS-CAD/clamp_fe.json)"
   }
  }
 }

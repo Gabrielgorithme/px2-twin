@@ -25,7 +25,7 @@ from px2_twin import cad_outline
 
 from .design import GuideClearance, _section_segments
 
-MESH_SET = "px2_2026-12-27"
+MESH_SET = "px2_2026-12-29"
 WALL_178_SET = "px2_2026-12-22"  # the guide before the wall was raised from 1.78 to 1.98 mm: the study sized the raise on it
 FOOT_R2_SET = "px2_2026-12-25"  # the 1.98 mm wall with the R2 round at the slope's foot; GUIDE-LUG made it R20 on 12-27
 FOOT_X = (-29.0, -22.1)  # where that R20 round runs (docs/cad/GUIDE-LUG/CHANGE_LOG.md); metal only added

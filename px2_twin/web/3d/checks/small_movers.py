@@ -13,8 +13,8 @@ table on a pose the simulations give. No force or angle is invented; none of it 
   sear_spring      leg S1 lies against the underside of the sear's lobe (table on the sear's turn from its CAD pose), leg
                    S2 against pin C (fixed turn: the CAD draws both legs a little inside what they rest on).
 
-    python px2_twin/web/3d/checks/small_movers.py --mesh px2_2026-12-27          # writes twin/movers_rule_<mesh>.json
-    python px2_twin/web/3d/checks/small_movers.py --mesh px2_2026-12-27 --check  # exit 1 if the committed file is stale
+    python px2_twin/web/3d/checks/small_movers.py --mesh px2_2026-12-29          # writes twin/movers_rule_<mesh>.json
+    python px2_twin/web/3d/checks/small_movers.py --mesh px2_2026-12-29 --check  # exit 1 if the committed file is stale
 
 Angles are positive about axis_B = -Y (the cycle contract's, seen as counter-clockwise with x right and z up).
 Overlap = the deepest point of either outline inside the other, on x-z sections of the drawn meshes (mm).
@@ -43,7 +43,14 @@ GAP = 0.005            # mm left between touching parts, so the drawn surfaces d
 ARM, SCREW, HOLD_SPRING = "BoltHoldArm#1", "M2x4 SetScrew#1", "BoltHoldSpring#1"
 PLUNGER, TRIG_SPRING, STOP_BOLT = "TriggerPlunger#1", "TriggerSpring#1", "SafetyStopBolt#1"
 SEAR, SEAR_SPRING = "Sear#1", "SearSpring#1"
-MOVED = (ARM, SCREW, HOLD_SPRING, PLUNGER, TRIG_SPRING, SEAR_SPRING)
+MOVED = (ARM, HOLD_SPRING, PLUNGER, TRIG_SPRING, SEAR_SPRING)
+
+
+def moved(nodes) -> tuple[str, ...]:
+    """The small parts of one mesh set: the arm's set screw too, on the sets drawn before it left the CAD (12-29)."""
+    return (*MOVED, SCREW) if SCREW in nodes else MOVED
+
+
 CARRIAGE_X = (-183.6, -150.0)      # rear-pin x where the carriage is upright and near the arm (rear stop -183.52)
 TRIGGER_TURN = (-26.0, 8.0)        # deg from the CAD pose: the cycle uses -19.9 to 1
 SEAR_TURN = (-6.0, 52.0)           # deg from the CAD pose: the cycle uses -5.4 to 34.2
@@ -154,8 +161,8 @@ def smallest_lift(arm, obstacles, pivot, hi=12.0):
 
 def bolt_hold(G: Geo) -> list[dict]:
     y = 0.0
-    # pivot: the round part the arm turns on (dowel, or M2 screw since 12-22), read at the arm's mid-height
-    boss = min((n for n in G.nodes if n.startswith(("2x10 Dowel", "M2x10"))),
+    # pivot: the round part the arm turns on (dowel, M2 screw since 12-22, M3x10 since 12-29), read at the arm's mid-height
+    boss = min((n for n in G.nodes if n.startswith(("2x10 Dowel", "M2x10", "M3x10"))),
                key=lambda n: np.hypot(*(G.bounds(n).mean(0)[[0, 2]] - (-206.0, 35.5))))
     pivot = [round(float(v), 3) for v in circle(G.section(boss, -1.0))[0]]
     if math.hypot(pivot[0] + 206.0, pivot[1] - 35.5) > 0.1:
@@ -182,7 +189,7 @@ def bolt_hold(G: Geo) -> list[dict]:
     # the fixed leg is the one in the bracket (y below the coil), the moving one lies on the arm
     fixed, mov = sorted(legs, key=lambda g: g["y"][0])
     return [
-        {"part": "bolt_hold", "kind": "turn", "nodes": [ARM, SCREW], "pivot": piv, "rule": text,
+        {"part": "bolt_hold", "kind": "turn", "nodes": [n for n in (ARM, SCREW) if n in moved(G.nodes)], "pivot": piv, "rule": text,
          "tables": [{"driver": "carriage_x", "x": tx, "y": ty}, {"driver": "bolt_x", "x": ux, "y": uy}]},
         {"part": "bolt_hold_spring", "kind": "twist", "nodes": [HOLD_SPRING], "pivot": piv,
          "ends": [{"y": fixed["y"][1], "deg": 0.0}, {"y": mov["y"][0], "follows": "bolt_hold"}],
@@ -321,8 +328,8 @@ def build(mesh_id: str) -> dict:
 
 # ------------------------------------------------------------------------------------------------ the check
 # Pairs that are assembled into each other, not neighbours: a screw in its thread, a coil on its own pin, a wire in its hole.
-ASSEMBLED = {ARM: ("M2x4 SetScrew", "2x10 Dowel", "M2x10", "BoltHoldSpring", "DIN6799"), SCREW: ("BoltHoldArm",),
-             HOLD_SPRING: ("BoltHold", "2x10 Dowel", "M2x10"), PLUNGER: (), TRIG_SPRING: (), SEAR_SPRING: ()}
+ASSEMBLED = {ARM: ("M2x4 SetScrew", "2x10 Dowel", "M2x10", "M3x10", "BoltHoldSpring", "DIN6799"), SCREW: ("BoltHoldArm",),
+             HOLD_SPRING: ("BoltHold", "2x10 Dowel", "M2x10", "M3x10"), PLUNGER: (), TRIG_SPRING: (), SEAR_SPRING: ()}
 
 
 def _xz(M) -> list[float]:
@@ -338,7 +345,7 @@ class Drawn:
         self.G, self.part = G, {n: k for k, p in G.map["parts"].items() for n in p["nodes"]}
         self.skip = {n for g in ("string", "limbs") for n in _names(G.map[g])} | {n for n in G.nodes if "Bolt_B" in n or "Fletch" in n}
         self.pairs = {}
-        for a in MOVED:
+        for a in moved(G.nodes):
             ba = G.bounds(a) + np.array([[-9.0, 0, -9.0], [9.0, 0, 9.0]])      # room for the part's own swing
             self.pairs[a] = [(b, y) for b in G.nodes if b != a and b not in self.skip and not b.startswith(ASSEMBLED[a] or ("\0",))
                              and (b in self.part or bool((G.bounds(b)[0] < ba[1]).all() and (G.bounds(b)[1] > ba[0]).all()))

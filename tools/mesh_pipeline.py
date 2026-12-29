@@ -68,11 +68,14 @@ MATERIAL_RULES: list[tuple[str, str, str | None]] = [
     (r"LimbCushion", "tpu", "TPU 95A"),
     # trigger small parts (CAD-D5, docs/cad/CAD-D5.md section 3: Alloy Steel; EccentricBush 7075-T6; CAD-SAFE / CAD-E)
     (r"^(StopPin2x24|SafetyStopBolt|SafetyBolt|SafetyDetentWire|DetentWire|TriggerPlunger|TriggerSpring|SearSpring)$", "steel", None),
+    (r"^Magnet \d", "steel", None),  # nickel-plated magnets (CAD-RESYNC-BOW)
     (r"^(BoltHoldSpring|DIN6799_EClip_2mm)$", "steel", None),
     (r"^(BoltHoldArm|BoltHoldBracket)$", "aluminium", None),
     (r"^EccentricBush$", "aluminium", None),
     (r"^Sear", "steel", None),  # preset latch.sear_material_name = 4140 steel
     (r"IgliCoating|Oblong Slider", "iglidur", "iglidur G"),
+    (r"^Handle(Wood(Left|Middle|Right)|Cheek(Left|Right))$", "wood", None),  # folding handle: Teak in the CAD
+    (r"^Handle(Pin(Long|Short)|Spring)$", "steel", None),
     (r"^(Mirror)?M\d|Dowel|^(Mirror)?\d+[xX]\d|Washer|Nut$|Nut_|^M\d Nut", "steel", None),
     (r"Plate|Slider|Spacer|Handle|Riser|Clamp|Holder|Retainer|Cam|Nut|Sear|Trigger|Tilt|"
      r"Lock|Guide|Tensioner|Knob|Support|Swivel", "aluminium", None),

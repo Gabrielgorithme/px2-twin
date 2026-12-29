@@ -348,8 +348,9 @@ def test_cam_rows_are_the_saved_cams_own_solves():
         assert top >= 1 - 1e-6, r["id"]
     neck, foot = BY_ID["cam_post_neck"], BY_ID["cam_cable_foot"]
     assert round(row_value(neck, {"Tp_N": 2630.0})["u"], 2) == 1.40 and round(row_value(foot, {"Ts_N": 5050.0})["u"], 2) == 1.31
-    m = row_value(BY_ID["cam_post_neck_fatigue"], {"Tp_N": 880.0})["margin"]
-    assert m == pytest.approx(1.57, abs=0.01) and m >= 1.3  # the cams' margin, ledger #26
+    # SHOT-SWING, old -> new: 1.57 at 880 N -> 1.47 at 940 N (nine 190 gr shots in ten, the string's second swing counted)
+    m = row_value(BY_ID["cam_post_neck_fatigue"], {"Tp_N": load_table()["design_case"]["shot"]["loads"]["Tp_N"]})["margin"]
+    assert m == pytest.approx(1.47, abs=0.01) and m >= 1.3  # the cams' margin, ledger #26
 
 
 def test_cam_roots_on_the_edited_cam():
@@ -537,9 +538,9 @@ def test_utilisation_governing_and_reference_rows():
     assert cams["governing_row"] == "cam_post_neck" and cams["u"] == pytest.approx(want, abs=2e-3)
     # superseded rows (AS-SIZE's R0.25 cam, the cam of 12-13) are reported but never govern
     assert {r["id"] for r in cams["reference_rows"]} >= {"cam_post_root_r025", "cam_h1_boss_root_r025", "cam_post_root", "cam_window_corner"}
-    # CAD-RESYNC-MOUNT: the saved Tensioner's pocket corner (the old part's slot edge before); AS-SIZE's three hand rows, the first
-    # slot-edge line and now the last one never govern
-    assert out["tensioner"]["governing_row"] == "tensioner_pocket_corner" and len(out["tensioner"]["reference_rows"]) == 5
+    # CAD-RESYNC-BOW: the chamfered Tensioner's rear corner (CAD-RESYNC-MOUNT: the pocket's corner, filled since); AS-SIZE's three hand
+    # rows, the two slot-edge lines and the pocket's corner never govern
+    assert out["tensioner"]["governing_row"] == "tensioner_rear_corner" and len(out["tensioner"]["reference_rows"]) == 6
     # only some loads given: the other parts get no value
     out = utilisation({"N_ns_N": 895.8})
     assert out["nut"]["governing_row"] == "nut_riser_fatigue" and out["cams"]["u"] is None
@@ -602,8 +603,9 @@ DESIGN_PARTS = ("cams", "tensioner", "cable_anchor", "knob_screw", "limb_tips", 
 
 
 def _design_table():
-    last, mount = (_json(f"docs/cad/CAD-RESYNC-{n}/effort_src.json") for n in ("LAST", "MOUNT"))
-    return {**last["table"], **mount["table"]}
+    # CAD-RESYNC-BOW: the one-piece clamp, the axle in it and the chamfered tensioner, docs/cad/CAD-RESYNC-BOW/effort_src.json, same loads
+    last, mount, bow = (_json(f"docs/cad/CAD-RESYNC-{n}/effort_src.json") for n in ("LAST", "MOUNT", "BOW"))
+    return {**last["table"], **mount["table"], **bow["table"]}
 
 
 @pytest.mark.parametrize("case", ["shot", "dry_fire"])
@@ -626,25 +628,33 @@ def test_the_design_table_is_the_two_studies_own():
     t = _design_table()
     settle = _json("docs/dryfire/settle/parts.json")["rows"]
     cord = _json("docs/ballistics/cord/parts.json")["rows"]
-    dry = {"limb_tips": "Limb clamp", "riser": "Riser", "axle_pin": "Cam axle", "string": "Cable"}
+    dry = {"riser": "Riser", "string": "Cable"}
     for p, n in dry.items():
         assert t[p]["dry_fire"] >= max(r["u"]["**settled 5050**"] for r in settle if r["part"] == n) - 0.0051, p
-    for p, n in (("limb_tips", "Limb clamp"), ("riser", "Riser"),
-                 ("axle_pin", "Cam axle, ASP23"), ("string", "Cable")):
+    for p, n in (("riser", "Riser"), ("string", "Cable")):
         assert t[p]["shot"] >= max(r["u_set"] for r in cord if re.fullmatch(n + "( cap)?", r["part"])) - 0.0051, p  # their two decimals
     assert t["cams"]["dry_fire"] >= max(r["u"]["**settled 5050**"] for r in settle if r["part"].startswith("Cam, "))
     # CAD-RESYNC-MOUNT: the new mount and the slipping holder joint against their own studies (the two studies above judged the old parts)
-    arm = _json("docs/dryfire/parts/takeup.json")["sub"]["hole_small"]
+    # CAD-RESYNC-BOW, the same way: the chamfered tensioner, the one-piece clamp (its dent's edge in a dry fire) and the axle with its play in it
+    arm = _json("docs/dryfire/parts/chamfer.json")["sub"]["cad_light"]
+    clamp, play = _json("docs/cad/BOW-EDITS-CAD/clamp_fe.json"), _json("docs/axle_play/results.json")["cases"]
+    dent = clamp["dry:2.0"]["corner_read_apart_from_the_pressed_patch"]["inside the metal beside the pressed patch, compression leading"]
+    assert t["limb_tips"]["dry_fire"] >= dent["vm_MPa"] / 460 - 0.0006
+    assert t["limb_tips"]["shot"] >= clamp["shot:2.0"]["spots"]["floor of the bore"]["tension_MPa"] / 338 - 0.0006
+    for c, case, limit, pin in (("shot", "190 gr shot", 951.6, 2020.0), ("dry_fire", "dry fire", 3150.0, 4750.0)):
+        a = play["axle 26.3|one-piece clamp, loads axle_bend|opened 0.10|mu 0.0|" + case]
+        assert t["axle_pin"][c] >= a["sigma_peak_MPa"] / a["F_peak_N"] * pin / limit - 0.0006
     edge = _json("docs/dryfire/parts/knob_edge.json")["shots"]["scaled to 1520 N"]["u"]
-    assert t["tensioner"]["dry_fire"] >= arm["pocket"]["h 0.12"][0] / 460 - 0.0006 and t["tensioner"]["shot"] >= edge - 0.0006
+    assert t["tensioner"]["dry_fire"] >= max(v["h 0.12"][0] for v in arm.values()) / 460 - 0.0006 and t["tensioner"]["shot"] >= edge - 0.0006
     pin = _json("docs/cad/CAD-RESYNC-MOUNT/holder_import.json")["states"]["dry"]["peak_MPa"]        # read from the solve's own result file
     assert t["rear_holder"]["dry_fire"] >= pin / 460 - 0.0006
 
 
 def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     """At least one active 338 MPa row per shot-loaded 7075 part, driven by a shot load; at the design case the part's u is its
-    worse of yield and fatigue: cam 0.64, knob 0.56, Tensioner 0.44, limb clamp 0.70, riser 0.47, rear holder 0.65 (simulated).
-    CAD-RESYNC-MOUNT, old -> new: knob 0.78 -> 0.56 and Tensioner 0.56 -> 0.44 (the new mount), rear holder new. CAD-RESYNC-LAST,
+    worse of yield and fatigue: cam 0.68, knob 0.56, Tensioner 0.44, limb clamp 0.66, riser 0.47, rear holder 0.66 (simulated).
+    SHOT-SWING, old -> new: cam 0.64 -> 0.68, string 880 -> 940 N; dry fire, limb end 3920 -> 4080 N: rear holder 0.58 -> 0.60, riser 0.78 -> 0.81.
+    CAD-RESYNC-BOW, old -> new: rear holder 0.65 -> 0.66 (BOW-FINER-CHECKS, finer mesh), limb clamp 0.70 -> 0.66 (in one piece, its caps gone). CAD-RESYNC-MOUNT, old -> new: knob 0.78 -> 0.56 and Tensioner 0.56 -> 0.44 (the new mount), rear holder new. CAD-RESYNC-LAST,
     old -> new: cam 0.99 -> 0.64 (the stronger cam, at 10 % more cable load), 0.78 -> 0.78, 0.51 -> 0.56, 0.50 -> 0.70 (the cap's
     bore mouth, not judged before), 0.40 -> 0.47; cable 1376 -> 1520 N in the shot, 3585 -> 5050 N in the dry fire."""
     from px2_twin.twin.effort_timeline import design_case
@@ -659,8 +669,8 @@ def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     assert all(r["allowable"] == 338.0 for v in fat.values() for r in v)
     dc = design_case()
     s = dc["shot"]["parts"]
-    assert {p: round(s[p]["u"], 2) for p in fat} == {"cams": 0.64, "cable_anchor": 0.56, "tensioner": 0.44, "limb_tips": 0.70,
-                                                      "riser": 0.47, "rear_holder": 0.65}
+    assert {p: round(s[p]["u"], 2) for p in fat} == {"cams": 0.68, "cable_anchor": 0.56, "tensioner": 0.44, "limb_tips": 0.66,
+                                                      "riser": 0.47, "rear_holder": 0.66}
     assert s["cams"]["u"] == pytest.approx(_json("docs/cad/CAM-FLOW-CAD/fe.json")["cf1_neck_mid"]["peaks"][0]["vm_MPa"] / 2630
                                            * dc["shot"]["loads"]["Tp_N"] / 338, abs=0.001)  # the solve itself; linear
     for p in fat:
@@ -668,8 +678,10 @@ def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     d = dc["dry_fire"]["parts"]
     # cams 1.40 -> 1.65: the string's peak over 60 ms, 2630 -> 3100 N (STRING-SWING); the others, old -> new: 1.03 -> 1.33 (the upper band; 1.07 with the rope's wrap pressure), 1.44 -> 1.93
     # CAD-RESYNC-MOUNT, the new mount: knob 1.33 -> 0.65, screw 1.93 -> 0.71, Tensioner 1.28 -> 0.85
-    assert round(d["cams"]["u"], 2) == 1.65 and round(d["cable_anchor"]["u"], 2) == 0.65 and round(d["knob_screw"]["u"], 2) == 0.71
-    assert round(d["tensioner"]["u"], 2) == 0.85 and round(d["rear_holder"]["u"], 2) == 0.58
+    assert round(d["cams"]["u"], 2) == 1.65 and round(d["cable_anchor"]["u"], 2) == 0.63 and round(d["knob_screw"]["u"], 2) == 0.60
+    # CAD-RESYNC-BOW, BOW-FINER-CHECKS' finer meshes: knob 0.65 -> 0.63 (rope groove), its screw 0.71 -> 0.60
+    # CAD-RESYNC-BOW: Tensioner 0.85 -> 0.78 (its rear corner, the pocket is filled)
+    assert round(d["tensioner"]["u"], 2) == 0.78 and round(d["rear_holder"]["u"], 2) == 0.60 and round(d["riser"]["u"], 2) == 0.81
     assert not any(BY_ID[v["row"]].get("bolt_only") for v in d.values() if v["row"] in BY_ID)
 
 
@@ -677,7 +689,7 @@ def test_knob_screw_fatigue_is_the_parts_table():
     """The knob screw's fatigue rows, under the page's worse-of-both rule for a bolt, silent in a dry fire, no 7075 limit
     borrowed. CAD-RESYNC-LAST: the page shows SHOT-CORD's reading of the contact solves with the screw loose (u 0.65 at 1520 N);
     the hand upper bound it replaces (0.91 at 1416 N, 0.97 at 1520 N) stays as a reference row. CAD-RESYNC-MOUNT: both were the M6 screw's
-    and are reference rows now; the M8 shoulder screw's swing (u 0.08) is the page's, and its steady core stress (0.51) is the worse one."""
+    and are reference rows now; the M8 shoulder screw's swing (u 0.08) is the page's, and its steady core stress (0.47) is the worse one."""
     from px2_twin.twin.effort_timeline import answers, design_case
     r = BY_ID["knob_screw_fatigue"]
     assert r["tag"].startswith("assumed (hand, upper bound") and answers(r, dry=False) and not answers(r, dry=True)
@@ -695,16 +707,18 @@ def test_knob_screw_fatigue_is_the_parts_table():
 
 
 def test_axle_fatigue_row_is_the_shot_table():
-    """EFFORT-EYE-AXLE: the cam axle in the design shot is judged on bending over 25 000 shots (u 0.24 on yield -> 0.62), on the
-    sourced high-speed steel limit; a dry fire stays on yield, 0.56."""
+    """EFFORT-EYE-AXLE: the cam axle in the design shot is judged on bending over 25 000 shots, on the sourced high-speed steel limit;
+    a dry fire stays on yield. CAD-RESYNC-BOW, old -> new: AXLE-PLAY's solves with the axle's play in the one-piece clamp, shot 0.62 -> 0.71
+    (the older model held the axle without play), dry fire 0.56 -> 0.55."""
     from px2_twin.twin.effort_timeline import answers, design_case
     r = BY_ID["axle_pin_limbs_fatigue"]
     assert r["allowable"] == _json("docs/hss_fatigue/allowable.json")["allowable_R0_MPa"] and not answers(r, dry=True)
     (cord,) = [x for x in _json("docs/ballistics/cord/parts.json")["rows"] if x["part"] == "Cam axle, ASP23"]
+    u = _design_table()["axle_pin"]["shot"]
     dc = design_case()
     s, d = (dc[c]["parts"]["axle_pin"] for c in ("shot", "dry_fire"))
-    assert (s["row"], round(s["u"], 2), cord["limit"]) == (r["id"], cord["u_set"], r["allowable"])
-    assert (d["row"], round(d["u"], 2)) == ("axle_pin_limbs", 0.56)
+    assert (s["row"], round(s["u"], 2), cord["limit"]) == (r["id"], round(u, 2), r["allowable"]) and u >= cord["u_set"]
+    assert (d["row"], round(d["u"], 2)) == ("axle_pin_limbs", 0.55)
     # the model's own run at 10 % more load: the line is not under it
     more = _json("docs/axle_bend/results.json")["variations"]["load +10 %"]["190 gr shot"]
     assert row_value(r, {"axle_N": 1.1 * 1814.5})["stress"] >= more["sigma_peak_MPa"]
@@ -717,7 +731,7 @@ def test_the_cam_turns_on_its_needle_bearing_and_the_knob_on_its_m6x20():
     r = BY_ID["cam_needle_bearing"]
     line = next(x for x in (REPO / r["source_file"]).read_text(encoding="utf-8").splitlines() if x.startswith("| **Koyo (JTEKT) HK0608**"))
     assert float(re.search(r"\*\*([\d.]+) / ", line).group(1)) * 1000 == r["allowable"]
-    nodes = _json("px2_twin/web/3d/twin/partmap_px2_2026-12-27.json")
+    nodes = _json("px2_twin/web/3d/twin/partmap_px2_2026-12-29.json")
     assert '"HK0608#1"' in json.dumps(nodes) and any(re.search(p, "HK0608") for p in r["cad_products"])
     dc = design_case()
     got = {c: dc[c]["parts"]["cam_bearing"] for c in ("shot", "dry_fire")}
@@ -731,13 +745,18 @@ def test_the_cam_turns_on_its_needle_bearing_and_the_knob_on_its_m6x20():
 def test_design_case_loads_are_the_design_tables():
     """CAD-RESYNC-LAST: SHOT-CORD's set (was shot_load.json: 626.7 / 1376.1 / 1763.5 / 1488.3 N) and DRYFIRE-SETTLE's design run,
     rounded as its handoff does (was rejudge's 313 kN: 1767.7 / 3584.8 / 4675.9 / 3870.8 N); the string from STRING-SWING's 60 ms runs,
-    2630 -> 3100 N, never under the first swing's peak."""
+    2630 -> 3100 N, never under the first swing's peak. SHOT-SWING's crowds, every swing: the shot's string 880 -> 940 N, the dry fire's
+    limb end 3920 -> 4080 N, neither under the older studies' value."""
     dc = load_table()["design_case"]
     peak = _json("docs/dryfire/settle/runs.json")["real, cam t5, flat loss 0.05"]["peak"]
     string = _json("docs/dryfire/swing/load.json")["design_N"]
     assert string >= max(peak["Tp_cam"])
-    settled = {"Tp": string, "Ts": max(peak["Ts_knob"]), "pin": max(peak["axle"]), "clamp": max(peak["limb_end"])}
-    for case, src, tol in (("shot", _json("docs/ballistics/cord/loads.json")["set"], 0.051), ("dry_fire", settled, 5.0)):
+    crowd = _json("docs/dryfire/swing/shot/load.json")["design"]
+    settled = {"Tp": string, "Ts": max(peak["Ts_knob"]), "pin": max(peak["axle"]), "clamp": crowd["dry_limb_end_N"]}
+    cord = _json("docs/ballistics/cord/loads.json")["set"]
+    assert crowd["shot_string_N"] >= cord["Tp"] and crowd["dry_limb_end_N"] >= max(peak["limb_end"])
+    shot = cord | {"Tp": crowd["shot_string_N"]}
+    for case, src, tol in (("shot", shot, 0.051), ("dry_fire", settled, 5.0)):
         for load, k in (("Tp_N", "Tp"), ("Ts_N", "Ts"), ("axle_N", "pin"), ("clamp_N", "clamp")):
             assert dc[case]["loads"][load] == pytest.approx(src[k], abs=tol), (case, load)
 

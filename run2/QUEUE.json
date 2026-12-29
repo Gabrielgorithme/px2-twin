@@ -1986,13 +1986,13 @@
     "SEAR-STOP-RESOLVE",
     "NUT-CATCH-REAL",
     "CAD-RESYNC-NEXT",
-    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "CAD-RESYNC-BOW", "FE-CYL-PLANE",
+    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "CAD-RESYNC-BOW", "SHOT-SWING", "BOW-FIELDS", "FE-CYL-PLANE",
     "BUILD-DOCS-FIX",
     "DRYFIRE-REJUDGE",
     "PLATE-CORNER-FILLET",
     "ALLOWABLE-7075"
    ],
-   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "CAD-RESYNC-BOW": "the handle and the bow as he will cut them", "FE-CYL-PLANE": "margins free of the wrong clamp",
+   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "CAD-RESYNC-BOW": "the handle and the bow as he will cut them", "SHOT-SWING": "the cam post's margin before the cams are cut", "BOW-FIELDS": "the lever pivot's edge", "FE-CYL-PLANE": "margins free of the wrong clamp",
     "STRING-PATH-REAL": "slider plates and cams are cut only if the string does not rub on them",
     "SEAR-STOP-RESOLVE": "the sear is only ready to cut with this number",
     "NUT-CATCH-REAL": "a possible hang at the shot is settled before he cuts",
@@ -2009,7 +2009,8 @@
    "acceptance": [
     "cad_stale clean and no open refusal, or each named; every machined part ready or blocked with one reason."
    ],
-   "est_h": 0.5,
+   "est_h": 2,
+   "audit": "full",
    "mem_class": "light",
    "test_budget_min": 5
   },
@@ -3715,6 +3716,7 @@
    "needs_sw": "edit",
    "priority": 10,
    "deps": [
+    "POCKET-RIM-CAD",
     "CARRIAGE-TOOTH-CAD",
     "CARRIAGE-TAPE-CAD",
     "HANDLE-LIP-CAD",
@@ -3726,6 +3728,7 @@
     "TENSIONER-CHAMFER-CAD"
    ],
    "dep_reason": {
+    "POCKET-RIM-CAD": "changes an inner plate",
     "CARRIAGE-TOOTH-CAD": "changes both carriage plates",
     "CARRIAGE-TAPE-CAD": "new spacer width and liners",
     "HANDLE-LIP-CAD": "the last change of a handle part",
@@ -3736,7 +3739,7 @@
     "BOW-EDITS-CAD": "the parts it reads in",
     "TENSIONER-CHAMFER-CAD": "the changed tensioner"
    },
-   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py",
    "title": "The changed bow reaches the twin",
    "spec": "run2/specs/CAD-RESYNC-BOW.md",
    "acceptance": [
@@ -4326,6 +4329,146 @@
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "light"
+  },
+  {
+   "id": "BOW-FINER-CHECKS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 20,
+   "deps": [
+    "POSTS-SCREWS-CAD",
+    "BOW-EDITS-CAD"
+   ],
+   "dep_reason": {
+    "POSTS-SCREWS-CAD": "last shape of screws and body",
+    "BOW-EDITS-CAD": "last shape of the lever"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Second mesh on three spots, and does the lever's snap-back wear its hinge",
+   "spec": "run2/specs/BOW-FINER-CHECKS.md",
+   "acceptance": [
+    "Each spot on two meshes within 5 %, the hinge judged for growing play with a number, simulated."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "quick"
+  },
+  {
+   "id": "POCKET-RIM-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 28,
+   "deps": [
+    "CARRIAGE-TOOTH-CAD"
+   ],
+   "dep_reason": {
+    "CARRIAGE-TOOTH-CAD": "its gap script and the tooth's new shape"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "SW The folding pocket's rim clears the right carriage plate",
+   "spec": "run2/specs/POCKET-RIM-CAD.md",
+   "acceptance": [
+    "Saved with 0 errors, every gap over the whole fold at least 0.10 mm with the carriage pushed 0.10, or named with why."
+   ],
+   "est_h": 1,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "light"
+  },
+  {
+   "id": "FOLDER-PLAN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [
+    "CUT-GATE"
+   ],
+   "dep_reason": {
+    "CUT-GATE": "Gabriel 12-29: when no other task is left"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "What is in the PX2 and PX2work folders, and where each thing should live",
+   "spec": "run2/specs/FOLDER-PLAN.md",
+   "acceptance": [
+    "Every top-level entry of both folders has a word and a reason, every move its references and its way back, nothing moved yet, one picture of the new layout."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "quick"
+  },
+  {
+   "id": "FOLDER-CLEANUP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 1,
+   "deps": [
+    "FOLDER-PLAN"
+   ],
+   "dep_reason": {
+    "FOLDER-PLAN": "the list of moves, seen by Gabriel once"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_stale.py",
+   "title": "Both folders in order, by the plan",
+   "spec": "run2/specs/FOLDER-CLEANUP.md",
+   "acceptance": [
+    "Every planned move done and logged with hashes, nothing deleted, twin starts, PX2 opens with 0 errors, a README at the top of each folder."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "SHOT-SWING",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 25,
+   "deps": [
+    "CAD-RESYNC-BOW"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-BOW": "today's lighter tips and its loads"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
+   "title": "The string's second swing in normal shots: is the cam's post fine for years of them",
+   "spec": "run2/specs/SHOT-SWING.md",
+   "acceptance": [
+    "Post margin on a crowd's load per bolt weight against 1.3; limb end and axle loads over all dry-fire swings; simulated."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "BOW-FIELDS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 15,
+   "deps": [
+    "CAD-RESYNC-BOW"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-BOW": "the new shapes and the list of older pictures"
+   },
+   "tests": "tests/test_line_endings.py tools/fe/test_fe.py",
+   "title": "The last 16 stress pictures on today's shapes",
+   "spec": "run2/specs/BOW-FIELDS.md",
+   "acceptance": [
+    "No picture marked older shape, the lever pivot's edge judged on two meshes, field tests green."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 15,
+   "audit": "quick"
   }
  ]
 }

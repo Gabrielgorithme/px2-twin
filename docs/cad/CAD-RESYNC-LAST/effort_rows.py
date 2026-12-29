@@ -73,7 +73,7 @@ def new_rows():
     est = "simulated, estimate (elastic-plastic contact solve at axle 4750 N, two meshes, strain turned into elastic stress by hand)"
     out = [
         cam_row("cam_post_neck", "post_neck", neck, "Tp_N", f"u 1.65 in a dry fire (string 3100 N, docs/dryfire/swing; 1.40 at the first swing's 2630 N); {pic}. The solved mark is 0.50 % strain (docs/dryfire/count/cam_cycle.json, string 3130 N; 0.40 % at 2630 N), of the kind Gabriel accepts on the cams. At the shot the same spot reads 17 % less per newton", only="neck"),
-        cam_row("cam_post_neck_fatigue", "post_neck", neck, "Tp_N", "the cam's worst spot over the shots: u 0.64 at the design case, margin 1.57 against the cams' 1.3. Taken from the string-peak solve, 20 % more per newton than the shot's own", True, "neck"),
+        cam_row("cam_post_neck_fatigue", "post_neck", neck, "Tp_N", "the cam's worst spot over the shots: u 0.68 at the design case, margin 1.47 against the cams' 1.3 (string 940 N, its second swing: SHOT-SWING; 0.64 at 880 N). Taken from the string-peak solve, 20 % more per newton than the shot's own", True, "neck"),
         cam_row("cam_post_foot_cf", "post_foot", "string post, foot (z 0 to 0.6)", "Tp_N", "below the neck"),
         cam_row("cam_post_lug_cf", "post_lug", "string post, lug under the post (z under 0.28)", "Tp_N", "below the neck"),
         cam_row("cam_cable_foot", "cable_foot", foot, "Ts_N", f"u 1.31 at cable 5050 N; {pic}. Solved mark 0.26 % strain. Doesn't fall at the same instant as the string post's peak", only="cable"),
@@ -192,10 +192,10 @@ def main():
     S, D = E["loads_N"]["shot"], E["loads_N"]["dry_fire"]
     ld = lambda x: {"Tp_N": x["Tp"], "Ts_N": x["Ts"], "axle_N": x["pin"], "clamp_N": x["clamp"]}  # noqa: E731
     t["design_case"] = {"note": "TWIN-HONEST: the loads the design tables judge at, beside the loads the page's own shot gives. Peaks per side, not at one instant, simulated on assumed inputs.",
-                        "shot": {"label": "190 gr bolt, limb E 37 GPa, cord EA 313 kN, cam free, highest of 12 runs (likely cord 209 kN: cable about 1250 N)", "loads": ld(S),
-                                 "source_file": "docs/ballistics/cord/loads.json", "source_key": "set (Tp, Ts, pin, clamp)"},
+                        "shot": {"label": "190 gr bolt, limb E 37 GPa, cord EA 313 kN, cam free, highest of 12 runs, string nine in ten of 60 (likely cord 209 kN: cable about 1250 N)", "loads": ld(S),
+                                 "source_file": "docs/ballistics/cord/loads.json", "source_key": "set (Ts, pin, clamp); Tp_N: docs/dryfire/swing/shot/load.json design.shot_string_N (nine shots in ten, every swing: SHOT-SWING; 880 N before)"},
                         "dry_fire": {"label": "dry fire, limb E 37 GPa, cord EA 313 kN (cable 5050 N, 4620 to 5350)", "loads": ld(D),
-                                     "source_file": "docs/dryfire/settle/runs.json", "source_key": "'real, cam t5, flat loss 0.05' (rounded: docs/dryfire/settle/README.md)"}}
+                                     "source_file": "docs/dryfire/settle/runs.json", "source_key": "'real, cam t5, flat loss 0.05' (rounded: docs/dryfire/settle/README.md); Tp_N: docs/dryfire/swing/load.json design_N (the string's later swings, STRING-SWING; 2630 N in the first swing); clamp_N: docs/dryfire/swing/shot/load.json design.dry_limb_end_N (nine dry fires in ten, every swing: SHOT-SWING; 3920 N before)"}}
     ROWS.write_text(json.dumps(t, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     g = geometry(t["rows"] + J("px2_twin/effort/rows_hand.json")["rows"])
     GEOM.write_text(json.dumps({"format": "px2_effort_geometry", "note": "The CAD file and SHA-256 behind every active typed Effort row (rows.json and rows_hand.json), as read 2026-12-25. python -m px2_twin.cad_stale "

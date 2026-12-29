@@ -99,7 +99,7 @@
     "MirrorLeftCam"
    ],
    "used_by": [
-    "shot_dynamics / shot_energy cam mass, inertia and CoM (p2_sized: data/cad_exports/2026-12-25_CAD-RESYNC-LAST_cam/cam_mass_properties.json; p2_pick keeps TWIN-MESH: data/cad_exports/2026-12-14_TWIN-MESH_cam/cam_mass_properties.json)",
+    "shot_dynamics / shot_energy cam mass, inertia and CoM (p2_sized: data/cad_exports/2026-12-29_CAD-RESYNC-BOW_cam/cam_mass_properties.json; p2_pick keeps TWIN-MESH: data/cad_exports/2026-12-14_TWIN-MESH_cam/cam_mass_properties.json)",
     "cam FE rows: AS-SIZE post and H1 boss (docs/as_size/), CAD-A R0.2 FE, DRY-PAST margins",
     "the twin's part map cam fit (bore and post-hole centres, data/cad_exports/2026-12-04_TWIN-13_raw/twin13_cams_allfaces.json)"
    ],
@@ -214,14 +214,15 @@
    }
   },
   "FrontLimbHolder": {
-   "group": "limb root (RearLimbHolder, TopCylLimbRetainer, BottomCylLimbRetainer, LimbCushion: same function)",
+   "group": "limb root (RearLimbHolder, TopCylLimbRetainer, BottomCylLimbRetainer, LimbCushion, and the 5x13.5 pins the lower posts stand on: same function)",
    "also": [
     "RearLimbHolder",
     "8x12 Dowel",
     "10x12 Dowel",
     "TopCylLimbRetainer",
     "BottomCylLimbRetainer",
-    "LimbCushion"
+    "LimbCushion",
+    "5x13.5 Dowel"
    ],
    "used_by": [
     "STR-08 retainer crown R40 contact and root strain (docs/strings/clamp_edge.md)",
@@ -533,9 +534,9 @@
    }
   },
   "3x33 Dowel": {
-   "group": "front carriage pin and lever pivot pin",
+   "group": "front carriage pin",
    "used_by": [
-    "carriage_statics pins, TWIN-12 lever pivot pin row",
+    "carriage_statics pins",
     "drift front_pin_d, cad00_front_pin_stow, pin_spacing, carriage_dx"
    ],
    "drift_keys": [
@@ -728,10 +729,24 @@
     "todo": "re-run the bolt guide string-clearance check (BAL-05 / BOLT-G)"
    }
   },
-  "HandleSwivel": {
-   "group": "front handle swivel",
+  "HandleBoneLeft": {
+   "group": "folding handle: grip, links, key, lever (CAD-RESYNC-HANDLE; the swivel handle it replaces left the CAD 12-27)",
+   "also": [
+    "HandleBoneRight",
+    "HandleWoodLeft",
+    "HandleWoodMiddle",
+    "HandleWoodRight",
+    "HandleBowPiece",
+    "HandleKey",
+    "HandleLever",
+    "HandleLinkLong",
+    "HandleLinkShort",
+    "HandlePinLong",
+    "HandlePinShort"
+   ],
    "used_by": [
-    "TWIN-UI4-C swivel clearance check (px2_twin/web/3d/checks/swivel_clearance.py, on the mesh set)"
+    "the twin's fold rule and its arm clearance (px2_twin/web/3d/checks/handle_fold.py)",
+    "handle strength studies (docs/handles/fold/mill, docs/cad/HANDLE-EASY-CAD)"
    ],
    "drift_keys": [],
    "probes": [
@@ -741,7 +756,7 @@
    "box_axes": "xyz",
    "recipe": {
     "kind": "needs a task",
-    "todo": "re-run px2_twin/web/3d/checks/swivel_clearance.py on the new mesh set"
+    "todo": "new STEPs and places, then docs/cad/CAD-RESYNC-HANDLE/mesh_set.py and px2_twin/web/3d/checks/handle_fold.py (--clear); strength if a loaded wall changed"
    }
   },
   "TriggerSpring": {
@@ -855,45 +870,79 @@
     "run": "tip_mass",
     "how": "sum the CAD masses of the A. Cam / MirrorA. Cam parts (now with the bearing) and compare with the twin's tip_assembly_total (63 g per side, band 55-70, assumed). The CAD bearing is a solid steel tube (3.10 g); a real HK0608 is about 2 g (assumed)."
    }
+  },
+  "3x31.4 Dowel": {
+   "group": "lever pivot pin (BOW-EDITS-CAD: its own pin in closed holes; the 3x33 Dowel is the front carriage pin only)",
+   "used_by": [
+    "TWIN-12 lever pivot pin row (lever_pivot_pin_bending_dowel)"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "cylinders",
+    "position"
+   ],
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run the lever pivot pin row (TWIN-12, BODY-PINS)"
+   }
   }
  },
  "no_sim_use": {
   "about": "CAD parts no sim, sizing row or check reads (fasteners other than those above, handles, risers, spacers, detents, stop pins, strings drawn from the sims). A change to them is cosmetic for the twin; the guard still prints their mass change. Filled from the CAD read of 2026-12-05 (tools/cad_sync.py registry --missing lists any part of a newer read that is in neither list).",
   "parts": [
+   "4x16 Dowel",
+   "6x20 Dowel M4 Tapped",
    "BoltSpring",
    "DIN6799_EClip_2mm",
    "FrontLock",
    "FrontSpacer",
+   "HandleCheekLeft",
+   "HandleCheekRight",
    "HandleLeft",
    "HandleMiddle",
    "HandleRight",
+   "HandleSpacer",
+   "HandleSpring",
    "HandleStock",
    "LoadCableM_ext",
    "LoadCableP_ext",
    "LoadPrimaryString_ext",
    "M2 Washer",
+   "M2.5x3 SetScrew",
+   "M2.5x4 SetScrew",
    "M2x10",
    "M2x4 SetScrew",
    "M3 4mm Thick Spacer",
    "M3 Nut",
    "M3 Washer",
+   "M3x10",
    "M3x16",
    "M3x25",
+   "M3x3 SetScrew",
    "M3x4",
+   "M3x4 SetScrew",
    "M3x6",
+   "M3x6 Countersunk",
    "M3x8",
    "M3x8 Countersunk",
    "M4 Nut",
    "M4 Washer",
+   "M4x10",
    "M4x12 Countersunk",
    "M4x18",
    "M4x30",
+   "M4x6 FlangeButton",
    "M4x8",
    "M5 4mm Thick Spacer",
+   "M5x20 LowHead",
    "M5x50",
    "M6 Nut",
    "M6 Washer",
    "M6x16",
+   "M6x18",
+   "M6x20",
+   "Magnet 10x3x2 N52",
+   "Magnet 6x2 N52",
    "MirrorM3x8 Countersunk",
    "MirrorM4 Nut",
    "MirrorM4 Washer",
@@ -908,7 +957,9 @@
    "HandleStock": "excluded from the BOM (CAD-03)",
    "fasteners": "standard hardware with no sizing row (the sized ones, M6x16 Countersunk, M2.5x16, M4x14, are in 'parts')",
    "DIN6799_EClip_2mm, M2x4 SetScrew": "CAD-E bolt-hold hardware (pivot pin clip, bracket set screw): standard parts with no sizing row; the BOLT-G retention reads the arm, pivot, bracket and spring (registry BoltHoldArm), not these (CAD-SYNC2)",
-   "M2x10": "PINS-SIMPLE bolt-hold pivot screw (M2 x 10 socket head, tapped into the BoltHoldBracket ear; replaces the 2x10 Dowel-1 pivot and the DIN 6799 e-clip). Standard part with no sizing row; the pivot position BOLT-G reads is unchanged (registry BoltHoldArm)"
+   "M2x10": "PINS-SIMPLE bolt-hold pivot screw (M2 x 10 socket head, tapped into the BoltHoldBracket ear; replaces the 2x10 Dowel-1 pivot and the DIN 6799 e-clip). Standard part with no sizing row; the pivot position BOLT-G reads is unchanged (registry BoltHoldArm)",
+   "M3x10, M3x6 Countersunk, M4x10, M6x18": "standard screws of 12-28 and 12-29 (POSTS-SCREWS-CAD, HANDLE-LOOK-CAD): no sizing row (CAD-RESYNC-BOW)",
+   "Magnet 10x3x2 N52, Magnet 6x2 N52": "lever and safety magnets (LEVER-MAGNET, MAGNET-DISC): their pull is in those studies, no sim reads the CAD part (CAD-RESYNC-BOW)"
   }
  }
 }

@@ -80,7 +80,7 @@ def main():
     t["tensioner"] = {"shot": round(max(pocket / 5050 * S / 338, lin(mount["hole_edge_fatigue"], S) / 338), 3), "dry_fire": round(pocket * D / 5050 / 460, 3), "from": here}
     t["cable_anchor"] = {"shot": round(max(lin(mount["knob_fatigue"], S) / 338, lin(mount["knob"], S) / 460), 3), "dry_fire": round(lin(mount["knob"], D) / 460, 3), "from": here}
     t["knob_screw"] = {"shot": round(max(lin(mount["screw_core"], S) / SCREW_SY, mount["screw_swing"]["half_swing_MPa"] * S / 5050 / SCREW_AMP), 3), "dry_fire": round(lin(mount["screw_core"], D) / SCREW_SY, 3), "from": here}
-    t["rear_holder"] = {"shot": round(max(holder["shot_fatigue_eq_MPa"] * L["shot"]["clamp"] / 1608 / 338, holder["shot_MPa"] / 460), 3), "dry_fire": round(holder["dry_MPa"] / 460, 3), "from": here}
+    t["rear_holder"] = {"shot": round(max(holder["shot_fatigue_eq_MPa"] * L["shot"]["clamp"] / 1608 / 338, holder["shot_MPa"] / 460), 3), "dry_fire": round(holder["dry_MPa"] * L["dry_fire"]["clamp"] / holder["dry_clamp_N"] / 460, 3), "from": here}
     OUT.write_text(json.dumps({"label": "simulated on assumed inputs", "loads_N": L, "mount": mount, "holder": holder, "table": t}, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"mount": mount, "holder": holder, "table": {k: t[k] for k in ("tensioner", "cable_anchor", "knob_screw", "rear_holder")}}, indent=1))
 

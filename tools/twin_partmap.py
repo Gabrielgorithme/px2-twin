@@ -80,8 +80,9 @@ NAME_TABLE: list[tuple[str, str, str, str | None]] = [
     (r"^MirrorA\. Cam$", r"^Mirror6X25$", "limb_tip_right", "axle_pin"),
     (r"^MirrorA\. Cam$", r".", "limb_tip_right", None),
     # cocking lever and midarm
-    (r"^A\. Arm$", r"^3x33 Dowel$", "static", "lever_pivot_pin"),
-    (r"^A\. Arm$", r"^(PlateArm|PlateArm_ ?M|ArmSpacer|M3x25)$", "lever", None),
+    # the pivot pin is 31.4 long since BOW-EDITS-CAD (12-28), 33 before
+    (r"^A\. Arm$", r"^(3x33 Dowel|3x31\.4 Dowel)$", "static", "lever_pivot_pin"),
+    (r"^A\. Arm$", r"^(PlateArm|PlateArm_ ?M|ArmSpacer|M3x25|Magnet 6x2 N52)$", "lever", None),   # the magnet sits in the hand bar
     (r"^A\. Arm$", r"^3x27 Dowel$", "midarm", "joint_pin"),
     (r"^A\. Arm$", r"^(PlateMidarmV2|PlateMidarmV2_M|Tilt1|Tilt2|M3x8|3x10|3X11\.9)$", "midarm", None),
     # carriage
@@ -119,7 +120,7 @@ NAME_TABLE: list[tuple[str, str, str, str | None]] = [
     # body-fixed parts of the moving sub-assemblies
     (r"^A\. Slider$", r"^(SliderBody_MidPlate2|SliderBody_MidPlateV2|SliderBody_OutPlateV2|"
                       r"MirrorSliderBody_MidPlateV2|MirrorSliderBody_OutPlateV2|FrontSpacer|BoltGuide|FrontLock|"
-                      r"M3x25|M3 Nut|TriggerSpringSupport|IgliCoating)$", "static", None),
+                      r"Magnet 6x2 N52|Magnet 10x3x2 N52|M3x25|M3 Nut|TriggerSpringSupport|IgliCoating)$", "static", None),
     # anything else inside a moving sub-assembly: reported, stays static
     (r"^(A\. Arm|A\. Cam|MirrorA\. Cam|A\. Slider)$", r".", "unassigned", None),
 ]

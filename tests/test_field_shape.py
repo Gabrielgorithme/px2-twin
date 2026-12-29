@@ -12,13 +12,16 @@ from tools.fe import field_shape as F
 from tools.fe.case import REPO, FEError
 
 # fields still of an older shape -> the task that ends each; the page marks them "older shape"
-OLDER: dict[str, str] = {
-    "RiserLeft#1": "RISER-FLAT", "RiserRight#1": "RISER-FLAT",      # the rear holder's pin holes, 12-27
-}
-SOLVED_1225 = {"LeftCam#1", "MirrorLeftCam#1", "LimbClamp#1", "MirrorLimbClamp#1", "LimbClamp_Lower#1", "MirrorLimbClamp1_Lower#1",
-               "RearLimbHolder#1", "RearLimbHolder#2", "Sear#1", "TriggerLeft#1"}      # the last four: FIELDS-TODAY
-# CAD-RESYNC-MOUNT: the new cable mount and the inner plates of 12-26 (the rear holders too, already above)
-SOLVED_1227 = {"Tensioner#1", "CableKnob#1", "CableKnob#2", "SliderBody_MidPlateV2#1", "MirrorSliderBody_MidPlateV2#1"}
+OLDER: dict[str, str] = {p: "BOW-FIELDS" for p in (      # CAD-RESYNC-BOW 12-29: redrawn 12-27 to 12-29, their fields still to be solved again
+    "LeftCam#1", "MirrorLeftCam#1", "SliderBody_OutPlateV2#1", "MirrorSliderBody_OutPlateV2#1", "PlateArm#1", "PlateArm_ M#1", "PlateMidarmV2#1",
+    "PlateMidarmV2_M#1", "ArmSpacer#1", "Sear#1", "TriggerLeft#1", "TriggerRight#1")}
+# CAD-RESYNC-BOW: every part whose field shows its shape of 12-29 and not the one of 12-27 (nor any earlier set's)
+SOLVED_1229 = {f"{p}#{i}" for p in ("TopCylLimbRetainer", "BottomCylLimbRetainer", "FrontLimbHolder", "RearLimbHolder", "CableKnob", "EccentricBush") for i in (1, 2)} | {
+    "SliderBody_OutPlateV2#1", "MirrorSliderBody_OutPlateV2#1"} | {      # the outer plates: two of their three pictures are new, the latched one is older
+    f"{p}#1" for p in ("RiserLeft", "RiserRight", "LimbClamp", "MirrorLimbClamp", "LimbClamp_Lower", "MirrorLimbClamp1_Lower", "Tensioner", "SliderBody_MidPlateV2",
+                       "MirrorSliderBody_MidPlateV2", "PlateSliderV3", "PlateSliderV3_M")}
+# a field marked older that was solved on 12-25 or later is on no shape of the sets before that: no mark to drop there
+SINCE_1225 = {"LeftCam#1", "MirrorLeftCam#1", "Sear#1", "TriggerLeft#1"}
 
 
 def test_every_field_is_a_solve_of_the_part_shown():
@@ -34,13 +37,15 @@ def test_the_exceptions_are_todays_and_marked_on_the_page():
 
 
 @pytest.mark.parametrize("mesh_set, changed, marks_due", [
-    ("px2_2026-12-22", SOLVED_1225 | SOLVED_1227, set(OLDER)),
-    ("px2_2026-12-21", SOLVED_1225 | SOLVED_1227 | {"TriggerRight#1", "TriggerReleaseBlock#1", "PlateSliderV3_M#1"}, set(OLDER)),
+    ("px2_2026-12-27", SOLVED_1229, set(OLDER)),
+    ("px2_2026-12-22", SOLVED_1229, set(OLDER) - SINCE_1225),
+    ("px2_2026-12-21", SOLVED_1229 | {"TriggerReleaseBlock#1"}, set(OLDER) - SINCE_1225 - {"TriggerRight#1"}),
 ])
 def test_a_resync_that_changes_a_part_is_caught(mesh_set, changed, marks_due):
-    """An earlier mesh set stands in for a changed CAD: exactly the parts edited since are named, and no part the CAD left
-    alone. 12-22: the parts re-solved on the shapes of 12-25 and 12-27; 12-21: also those edited 12-22, the right trigger half
-    among them (0.13 mm off one slot end). A field marked older is back on its own shape there, so its mark is refused."""
+    """An earlier mesh set stands in for a changed CAD: exactly the parts solved again since are named, and no part the CAD left
+    alone. 12-27 and 12-22: the bow of 12-29; 12-21: also the release block, edited 12-22 (the right trigger half too, 0.13 mm
+    off one slot end, but its field is marked older). A field marked older is back on its own shape in the set it was solved on,
+    so its mark is refused there."""
     bad = F.check(mesh_set)
     named = {b.split(" / ")[0] for b in bad if "is of an older shape" in b}
     refused = {b.split(" / ")[0] for b in bad if "drop the mark" in b}

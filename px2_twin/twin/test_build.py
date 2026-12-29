@@ -248,18 +248,18 @@ def test_pick_differs_from_strbal_only_in_the_shot(pick, res):
 
 
 def test_sized_uses_the_as_built_tip_assembly():
-    """E37-SWITCH: p2_sized's shot takes the tip assembly read in the CAD (75.71 g per side since CAD-RESYNC-LAST,
+    """E37-SWITCH: p2_sized's shot takes the tip assembly read in the CAD (60.89 g per side since CAD-RESYNC-BOW, 75.71 g in CAD-RESYNC-LAST,
     73.08 g in BOW-CAD's read of 12-14) through tip_assembly_mass, and its own cam's record; p2_pick (the comparison row) keeps the CAD-01 rest + cam."""
     from px2_twin.core.cad_import import load_snapshot
 
-    read = json.loads((REPO / "data" / "cad_sync" / "pending" / "2026-12-25_resynclast.json").read_text(encoding="utf-8"))["parts"]
+    read = json.loads((REPO / "data" / "cad_sync" / "records" / "2026-12-29_resyncbow.json").read_text(encoding="utf-8"))["parts"]
     as_built = round(sum(p["mass_g"] * sum(i["name"].startswith("A. Cam-1/") for i in p["instances"]) for p in read.values()), 2)
     out = {}
     for name in ("p2_sized", "p2_pick"):
         defn = B.load_definition(name)
         design = B.build_design(defn)
         out[name] = B.cam_mass_overrides(defn, design, load_snapshot(B._v(defn, "cad_snapshot")))
-    assert B.load_definition("p2_sized")["tip_assembly_mass"]["value"] == as_built == 75.71
+    assert B.load_definition("p2_sized")["tip_assembly_mass"]["value"] == as_built == 60.89
     assert out["p2_sized"]["tip_assembly_total"]["value"] == as_built
     assert out["p2_sized"]["tip_assembly_total"]["provenance"] == "assumed"
     assert out["p2_sized"]["cam_mass"]["value"] == pytest.approx(read["LeftCam"]["mass_g"], abs=5e-4)
@@ -336,7 +336,7 @@ def test_bolt190_cad_cam_fatigue_factor():
     factor = FATIGUE_7075_25K_MPA / peak
     assert factor >= 1.0, factor
     # u at 1520 N, linear in the cable's load; 0.504 at 1404.3 N. The string post's neck follows the string instead, whose peak falls
-    # at another instant: u 0.64 at 880 N (effort row cam_post_neck_fatigue, margin 1.57)
+    # at another instant: u 0.68 at 940 N (effort row cam_post_neck_fatigue, margin 1.47)
     assert abs(1.0 / factor - 0.546) < 1e-3
 
 

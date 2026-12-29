@@ -1,0 +1,110 @@
+{
+ "nose_X": 14.0,
+ "before": {
+  "SliderBody_MidPlateV2": {
+   "volume_mm3": 12629.364,
+   "faces": 126,
+   "vertices": 221,
+   "points_sha": "c906d08285af719a"
+  },
+  "MirrorSliderBody_MidPlateV2": {
+   "volume_mm3": 12629.359,
+   "faces": 126,
+   "vertices": 221,
+   "points_sha": "d98c3267c168168d"
+  },
+  "FrontLock": {
+   "volume_mm3": 1309.331,
+   "faces": 12,
+   "vertices": 16,
+   "points_sha": "b0d556e83235ae68"
+  },
+  "FrontSpacer": {
+   "volume_mm3": 458.323,
+   "faces": 15,
+   "vertices": 22,
+   "points_sha": "a8d088efa4ec4a59"
+  },
+  "IgliCoating": {
+   "volume_mm3": 675.922,
+   "faces": 21,
+   "vertices": 38,
+   "points_sha": "9269fa518c877951"
+  },
+  "MirrorSliderBody_OutPlateV2": {
+   "volume_mm3": 7883.379,
+   "faces": 55,
+   "vertices": 80,
+   "points_sha": "d38ab33525fc7c61"
+  },
+  "SliderBody_OutPlateV2": {
+   "volume_mm3": 7883.379,
+   "faces": 55,
+   "vertices": 80,
+   "points_sha": "4abdb48da7f9a7cb"
+  }
+ },
+ "after": {
+  "SliderBody_MidPlateV2": {
+   "volume_mm3": 12625.621,
+   "faces": 126,
+   "vertices": 221,
+   "points_sha": "697961a0092c52a2"
+  },
+  "MirrorSliderBody_MidPlateV2": {
+   "volume_mm3": 12625.616,
+   "faces": 126,
+   "vertices": 221,
+   "points_sha": "9bd8c587119f2baa"
+  },
+  "FrontLock": {
+   "volume_mm3": 1309.331,
+   "faces": 12,
+   "vertices": 16,
+   "points_sha": "b0d556e83235ae68"
+  },
+  "FrontSpacer": {
+   "volume_mm3": 458.323,
+   "faces": 15,
+   "vertices": 22,
+   "points_sha": "a8d088efa4ec4a59"
+  },
+  "IgliCoating": {
+   "volume_mm3": 675.922,
+   "faces": 21,
+   "vertices": 38,
+   "points_sha": "9269fa518c877951"
+  },
+  "MirrorSliderBody_OutPlateV2": {
+   "volume_mm3": 7883.379,
+   "faces": 55,
+   "vertices": 80,
+   "points_sha": "d38ab33525fc7c61"
+  },
+  "SliderBody_OutPlateV2": {
+   "volume_mm3": 7883.379,
+   "faces": 55,
+   "vertices": 80,
+   "points_sha": "4abdb48da7f9a7cb"
+  }
+ },
+ "ok": true,
+ "arcs": [
+  [
+   "Arc1",
+   30.7
+  ],
+  [
+   "Arc2",
+   3.3
+  ],
+  [
+   "Arc5",
+   30.05
+  ],
+  [
+   "Arc8",
+   1.1
+  ]
+ ]
+}

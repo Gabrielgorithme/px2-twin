@@ -14,6 +14,9 @@ identical before and after (`docs/mfg/PLATE-R075-CHECK_corners.json`: edge coord
 **Both plates, since 12-29 (CARRIAGE-TAPE-CAD): the lane is 2.25 thick, was 1.90.** The 0.35 is on the inner face only: that face is cut 0.35 less deep, same
 set-ups, same 6.10 stock. The head now stands 3.85 above the lane face, was 4.20.
 
+**Both plates, tooth's outer face 4.20 deep from the plate's outer face, was 4.10 (CARRIAGE-TOOTH-CAD 12-29).** Same set-up, same cutter for its R1.0 foot round.
+The string's R1.5 round does not move: it now runs out on the face at a shallow edge (21 degrees), broken 0.3. The string leaves the round there: no burr, polish it.
+
 **Right plate, PlateSliderV3_M: both floor rounds are in the CAD. Cut them as drawn.** The round is 1.0 since 12-29, was 1.2: with the thicker lane a 1.2 round
 leaves too little room to the inner plate when folded. The inner plates carry no sheet any more, so there is no relief to cut with it.
 
