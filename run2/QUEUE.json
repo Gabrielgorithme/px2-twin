@@ -3715,6 +3715,7 @@
    "needs_sw": "edit",
    "priority": 10,
    "deps": [
+    "CARRIAGE-TAPE-CAD",
     "HANDLE-LIP-CAD",
     "HANDLE-KEY-SEAT",
     "HANDLE-LOOK-CAD",
@@ -3724,6 +3725,7 @@
     "TENSIONER-CHAMFER-CAD"
    ],
    "dep_reason": {
+    "CARRIAGE-TAPE-CAD": "new spacer width and liners",
     "HANDLE-LIP-CAD": "the last change of a handle part",
     "HANDLE-KEY-SEAT": "whether key or slots still change",
     "HANDLE-LOOK-CAD": "the handle's soft edges come in with the same read",
@@ -4274,6 +4276,29 @@
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "quick"
+  },
+  {
+   "id": "CARRIAGE-TAPE-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 30,
+   "deps": [
+    "HANDLE-LOOK-CAD"
+   ],
+   "dep_reason": {
+    "HANDLE-LOOK-CAD": "saved PX2 last"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "SW The carriage gets sliding room: tape on the two outer plates, new spacer width",
+   "spec": "run2/specs/CARRIAGE-TAPE-CAD.md",
+   "acceptance": [
+    "Saved with 0 errors, play 0.05 to 0.25 a side in every position, nut still closes, picture old against new."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
   }
  ]
 }
