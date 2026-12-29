@@ -392,7 +392,9 @@ def interpolate(nodes, tets, values, X, k: int = 24):
                     Lc = np.where(sL > 0.0, Lc / np.where(sL > 0.0, sL, 1.0), 0.25)
                     proj_c = np.einsum("nk,nkj->nj", _shape10(Lc), P_sub)
                     dc = np.linalg.norm(proj_c - X_sub, axis=1)
-                    inside = L.min(1) >= -1e-5
+                    # inside only if the iteration got there: stopped short, it can end on in-range coordinates 0.6 mm from the
+                    # point and beat the tet 0.09 mm away (lower clamps, CAD-RESYNC-BOW)
+                    inside = (L.min(1) >= -1e-5) & (dc < 1e-3)
                     better = (inside & ~best_in[sub]) | ((inside == best_in[sub]) & (dc < best_dc[sub]))
                     if better.any():
                         idx_b = rem[sub[better]]

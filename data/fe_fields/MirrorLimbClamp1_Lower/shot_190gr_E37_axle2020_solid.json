@@ -405,11 +405,11 @@
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
   "n_matching_points": 170,
-  "n_surface_points": 2124,
+  "n_surface_points": 2126,
   "max_rel_diff_pct": 2.89,
   "p95_rel_diff_pct": 0.02,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.607,
+  "max_vertex_to_fe_mm": 0.377,
   "peak_projection_mode": "fe_node"
  },
  "translate_B": [
