@@ -336,7 +336,7 @@ def test_bolt190_cad_cam_fatigue_factor():
     factor = FATIGUE_7075_25K_MPA / peak
     assert factor >= 1.0, factor
     # u at 1520 N, linear in the cable's load; 0.504 at 1404.3 N. The string post's neck follows the string instead, whose peak falls
-    # at another instant: u 0.64 at 880 N (effort row cam_post_neck_fatigue, margin 1.57)
+    # at another instant: u 0.68 at 940 N (effort row cam_post_neck_fatigue, margin 1.47)
     assert abs(1.0 / factor - 0.546) < 1e-3
 
 

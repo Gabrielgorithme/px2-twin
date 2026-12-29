@@ -15,6 +15,7 @@ import sys
 import numpy as np
 
 from docs.dryfire.count.life import rainflow
+from px2_twin.effort.model import utilisation
 from docs.dryfire.swing.shot.study import HERE, OUT, REPO, SCR, W, turns
 
 SWINGS = HERE / "swings.json"
@@ -94,6 +95,17 @@ def main() -> dict:
             o["post"]["margin_hardest_bow_average_shot"] = round(fat / k / max(m.values()), 2)
         if np.ptp(ea) > 1:
             o["string_vs_cord_stiffness_correlation"] = round(float(np.corrcoef(ea, top["string"])[0, 1]), 2)
+    out["design"] = dict(what="nine in ten stay under it, to 10 N; string: the higher of the two 190 gr crowds; limb end: dry fire", shot_string_N=round(max(out[g]["whole_run"]["string"]["p90"] for g in ("190", "190stiff") if g in out), -1) * 1.0,
+                         dry_limb_end_N=round(out["dry"]["whole_run"]["limb_end"]["p90"], -1) * 1.0)
+    # what a dry fire's limb end does to the parts judged at 3920 N: rows of the Effort table, and the stress pictures of CAD-RESYNC-BOW's limb root (its handoff's table),
+    # all in proportion to the load. The post's push is partly the latched bow's own, which does not grow, so that reads high.
+    le = out["dry"]["whole_run"]["limb_end"]
+    dry = {r["id"]: r["u"] for q in utilisation(dict(clamp_N=3920.0)).values() for r in q["rows"] if r["u"] is not None and r["load"] == "clamp_N" and not rows.get(r["id"], {}).get("bolt_only")}
+    expo = {i: rows[i]["n"] for i in dry}
+    dry |= {"upper limb post, mouth of the pin hole": 0.77, "lower limb post, same": 0.74, "riser half, 10 mm hole": 0.67}
+    out["dry_parts_u"] = {i: {"at 3920": round(u, 2), "nine in ten": round(u * (le["p90"] / 3920) ** expo.get(i, 1.0), 2), "highest": round(u * (le["high"] / 3920) ** expo.get(i, 1.0), 2)} for i, u in dry.items()}
+    # the front holder feels the cushions, not the limb end: 707 N each latched (limb end 814 N), 741 in a dry fire at 3920; it was solved at 765
+    out["front_holder_cushion_N"] = {k: round(707 + (741 - 707) * (le[q] - 814) / (3920 - 814)) for k, q in (("nine in ten", "p90"), ("highest", "high"))} | {"solved at": 765, "u there, two meshes": [0.82, 0.84]}
     (HERE / "load.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     return out
 

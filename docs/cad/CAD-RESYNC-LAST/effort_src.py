@@ -57,12 +57,14 @@ def main():
             "stiff_gent_600": round(w600 * s["stiff_gent_600"] / s["stiff_secant_600"], 1), "spot": max(r, key=lambda k: r[k]["new"]["408_C"])}
     clamp = {"axle_N": 4750.0, "slot_face_MPa": round(cord.yielded(0.0022, 4750.0) * 4750.0, 1), "cap_mouth_MPa": round(cord.yielded(0.00289, 4750.0) * 4750.0, 1),
              "strain_pct": {"slot_face": 0.22, "cap_mouth": 0.289}, "from": "docs/dryfire/settle/parts_fe.json clamp_t, clamp_s; Neuber as docs/ballistics/cord/parts.py"}
-    S, D = J("docs/ballistics/cord/loads.json")["set"], dict(Ts=5050.0, Tp=J("docs/dryfire/swing/load.json")["design_N"], pin=4750.0, clamp=3920.0)  # string: its later swings pull harder than the first (STRING-SWING; 2630 before)
-    first = D | dict(Tp=2630.0)  # settle's tables stop after the first swing
+    crowd = J("docs/dryfire/swing/shot/load.json")["design"]  # SHOT-SWING: nine shots in ten stay under it, every swing counted (string 880 before, limb end in a dry fire 3920)
+    was = J("docs/ballistics/cord/loads.json")["set"]
+    S, D = was | dict(Tp=crowd["shot_string_N"]), dict(Ts=5050.0, Tp=J("docs/dryfire/swing/load.json")["design_N"], pin=4750.0, clamp=crowd["dry_limb_end_N"])  # string: its later swings pull harder than the first (STRING-SWING; 2630 before)
+    first = D | dict(Tp=2630.0, clamp=3920.0)  # settle's tables stop after the first swing
     # the two studies' own formulas, unrounded, at the design loads; checked against their written tables
-    shot = {(p, s): f(S) / lim for p, s, f, lim, *_ in cord.rows()}
+    shot, shot_was = ({(p, s): f(q) / lim for p, s, f, lim, *_ in cord.rows()} for q in (S, was))
     settle, at_first = ({(p, s): (f(d) if callable(f) else f * d[k] / OLD[k]) / lim for p, s, f, k, lim, _ in ROWS if not p.startswith(("Cam, ", "Knob screw"))} for d in (D, first))
-    for q, want in ((shot, {(x["part"], x["spot"]): x["u_set"] for x in J("docs/ballistics/cord/parts.json")["rows"]}),
+    for q, want in ((shot_was, {(x["part"], x["spot"]): x["u_set"] for x in J("docs/ballistics/cord/parts.json")["rows"]}),
                     (at_first, {(x["part"], x["spot"]): x["u"]["**settled 5050**"] for x in J("docs/dryfire/settle/parts.json")["rows"]})):
         assert all(abs(v - want[k]) < 0.011 for k, v in q.items())
     big = lambda d, p: max(v for (a, _), v in d.items() if a.startswith(p))  # noqa: E731
