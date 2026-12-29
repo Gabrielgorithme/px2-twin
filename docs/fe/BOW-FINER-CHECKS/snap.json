@@ -2516,5 +2516,134 @@
     }
    }
   }
+ },
+ "1670:el:0.14:1": {
+  "label": "simulated, elastic-plastic, kinematic hardening",
+  "folder": "BFCS_2264990e9b0f9492",
+  "nodes": 38365,
+  "solve": {
+   "secs": 1666.954,
+   "mem_GB": 2.6259117126464844,
+   "where": "winder",
+   "pc": "WINDER"
+  },
+  "push_direction": [
+   -0.9981,
+   -0.0614
+  ],
+  "states": [
+   {
+    "slip": 1,
+    "load": "full",
+    "arm": {
+     "hole_wall_out_um": 8.35,
+     "at": [
+      1.49,
+      0.07,
+      -6.45
+     ],
+     "mean 0 to 0.35 mm in, um": 7.44,
+     "mean 0.35 to 0.8 mm in, um": 6.13,
+     "mean 0.8 to 1.5 mm in, um": 3.8,
+     "mean 1.5 to 2.5 mm in, um": 1.08,
+     "plastic_strain_pct": 0.0,
+     "strain_at": [
+      -1.85,
+      0.11,
+      -6.1
+     ],
+     "vm_MPa": 610.9
+    },
+    "plate": {
+     "hole_wall_out_um": 9.2,
+     "at": [
+      -1.5,
+      0.04,
+      -6.0
+     ],
+     "mean 0 to 0.35 mm in, um": 8.41,
+     "mean 0.35 to 0.8 mm in, um": 6.29,
+     "mean 0.8 to 1.5 mm in, um": 4.5,
+     "mean 1.5 to 2.5 mm in, um": 2.01,
+     "plastic_strain_pct": 0.0,
+     "strain_at": [
+      9.0,
+      -0.0,
+      3.0
+     ],
+     "vm_MPa": 571.0
+    },
+    "pin_vm_MPa": 600.0
+   },
+   {
+    "slip": 1,
+    "load": "let off",
+    "arm": {
+     "hole_wall_out_um": 0.97,
+     "at": [
+      1.48,
+      0.24,
+      -6.51
+     ],
+     "mean 0 to 0.35 mm in, um": 0.34,
+     "mean 0.35 to 0.8 mm in, um": 0.27,
+     "mean 0.8 to 1.5 mm in, um": 0.06,
+     "mean 1.5 to 2.5 mm in, um": 0.02,
+     "plastic_strain_pct": 0.0,
+     "strain_at": [
+      -1.85,
+      0.11,
+      -6.1
+     ],
+     "vm_MPa": 183.6
+    },
+    "plate": {
+     "hole_wall_out_um": 0.99,
+     "at": [
+      -1.5,
+      0.04,
+      -6.0
+     ],
+     "mean 0 to 0.35 mm in, um": 0.69,
+     "mean 0.35 to 0.8 mm in, um": 0.29,
+     "mean 0.8 to 1.5 mm in, um": 0.0,
+     "mean 1.5 to 2.5 mm in, um": -0.09,
+     "plastic_strain_pct": 0.0,
+     "strain_at": [
+      9.0,
+      -0.0,
+      3.0
+     ],
+     "vm_MPa": 144.7
+    },
+    "pin_vm_MPa": 177.7
+   }
+  ],
+  "ball": {
+   "arm": {
+    "ball_MPa": 306.1,
+    "at": [
+     1.63,
+     -0.13,
+     -6.45
+    ],
+    "over_first_yield": {
+     "cyc": 0.676,
+     "soft": 0.814
+    }
+   },
+   "plate": {
+    "ball_MPa": 286.1,
+    "at": [
+     -1.46,
+     -0.34,
+     -6.0
+    ],
+    "over_first_yield": {
+     "cyc": 0.632,
+     "soft": 0.761
+    }
+   }
+  }
  }
 }
