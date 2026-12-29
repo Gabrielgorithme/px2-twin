@@ -37,7 +37,17 @@ BROWSER = next((b for b in BROWSERS if Path(b).exists()), None)
 
 # Every mesh set a build is served on: a CAD resync that re-points a build without a rule leaves the swivel still in the
 # timeline and in Play (12-20 and 12-21 sets, Gabriel 12-20 and 12-21). Fix: checks/swivel_clearance.py --mesh <id>.
-@pytest.mark.parametrize("mesh", sorted(set(_IDX["builds"].values())))
+# CAD-RESYNC-HANDLE: only the sets that still have the swivel; the folding handle's rule has its own test (test_handle_fold.py).
+_NODES = {m: {p["node"] for p in json.loads((V3D / "meshes" / m / "parts.json").read_text(encoding="utf-8"))["parts"]} for m in set(_IDX["builds"].values())}
+
+
+def test_every_served_mesh_has_a_moving_handle():
+    for m, nodes in _NODES.items():
+        assert ("HandleSwivel#1" in nodes) != ("HandleKey#1" in nodes), m
+        assert (V3D / "twin" / f"{'fold' if 'HandleKey#1' in nodes else 'swivel'}_rule_{m}.json").exists(), m
+
+
+@pytest.mark.parametrize("mesh", sorted(m for m, nodes in _NODES.items() if "HandleSwivel#1" in nodes))
 def test_swivel_rule_is_a_stated_display_rule(mesh):
     R = json.loads((V3D / "twin" / f"swivel_rule_{mesh}.json").read_text(encoding="utf-8"))
     assert R["mesh"] == mesh

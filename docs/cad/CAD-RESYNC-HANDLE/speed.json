@@ -1,0 +1,88 @@
+{
+ "label": "measured, headless browser on a shared PC, turns alternating",
+ "turns": 16,
+ "load_s": {
+  "paired_change_pct": 4.6,
+  "paired_95_pct": [
+   -18.7,
+   9.5
+  ],
+  "old": 4.65,
+  "new": 4.43,
+  "change_pct": -4.9,
+  "old_range": [
+   3.07,
+   5.56
+  ],
+  "new_range": [
+   2.57,
+   6.1
+  ]
+ },
+ "page_load_ms": {
+  "paired_change_pct": 5.8,
+  "paired_95_pct": [
+   -24.7,
+   16.1
+  ],
+  "old": 3210.55,
+  "new": 3256.8,
+  "change_pct": 1.4,
+  "old_range": [
+   2089.3,
+   4346.1
+  ],
+  "new_range": [
+   1773.2,
+   4851.7
+  ]
+ },
+ "frame_moving": {
+  "paired_change_pct": 1.6,
+  "paired_95_pct": [
+   -20.3,
+   22.6
+  ],
+  "old": 44.75,
+  "new": 44.1,
+  "change_pct": -1.5,
+  "old_range": [
+   28.4,
+   62.8
+  ],
+  "new_range": [
+   36.6,
+   59
+  ]
+ },
+ "frame_still": {
+  "paired_change_pct": 10.2,
+  "paired_95_pct": [
+   -4.5,
+   22.4
+  ],
+  "old": 8.2,
+  "new": 8.65,
+  "change_pct": 5.5,
+  "old_range": [
+   5.3,
+   10.2
+  ],
+  "new_range": [
+   6.1,
+   12.9
+  ]
+ },
+ "drawn": {
+  "old": {
+   "calls": 317,
+   "triangles": 311156,
+   "lines": 72011
+  },
+  "new": {
+   "calls": 353,
+   "triangles": 335596,
+   "lines": 82861
+  }
+ }
+}
