@@ -3,7 +3,7 @@
  "version": "1.1",
  "part": "TriggerLeft#1",
  "mesh_set": "px2_2026-12-27",
- "glb_sha256": "661e812d3ac7ca6e3ea0bac08359ed807891189f6e486d527531cb7625244176",
+ "glb_sha256": "531d99337f2ba1933a8c59c3ad2d18e896e29a835f27cfdc18ae0b9420aca23c",
  "n_vertices": 2511,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
  "vertices_sha256": "e8f32a7a163b6979bb59fdcb88cee1bfb39b9a3e6069833bafff4517e9b719ac",
