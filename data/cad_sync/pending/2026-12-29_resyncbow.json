@@ -5,7 +5,7 @@
  "px2": "C:\\Users\\gabri\\OneDrive\\PX2\\Assemblies\\PX2.SLDASM",
  "cad_files": {
   "n": 212,
-  "sha256": "917bccc08b51ae73fb92d7d2bdbe1a06842c67207abdfe9331b3b396ecd24299",
+  "sha256": "6a0e3a80ff378eb07af4fb6d48cfc59c281c98ee23a6eef996a649805bc33331",
   "files": {
    "Assemblies/A. Arm.SLDASM": {
     "size": 457044,
@@ -813,9 +813,9 @@
     "sha256": "3929caa3f04de098063b6d9c251533afd03ac9f4bd7b6cadb2e388c3daf17ad8"
    },
    "Fasteners/M3/M3x10.SLDPRT": {
-    "size": 573994,
-    "mtime_ns": 1780836436787190200,
-    "sha256": "578f245ec94bd783d3a5d8c88eaf8cb09fa360fb240e10d57450dc89bc42a640"
+    "size": 51396,
+    "mtime_ns": 1798557591162792500,
+    "sha256": "8ebe05d970d574b8e7b0aa9dda70fcd62c1392a936793cfb5edebf12e1f175e5"
    },
    "Fasteners/M3/M3x16.SLDPRT": {
     "size": 258182,
@@ -928,9 +928,9 @@
     "sha256": "a096e2665b296b23271126ff038c86971b3eab815ad60c436aa668e33aed61d8"
    },
    "Fasteners/M4/M4x10.SLDPRT": {
-    "size": 100198,
-    "mtime_ns": 1780756379165670500,
-    "sha256": "f28bcb2746c6666ad2df9b790a6daed598a7bd1181217b1fc5586fc2952c65f8"
+    "size": 50818,
+    "mtime_ns": 1798557593970949100,
+    "sha256": "631ba187d0e7b0bb01132a079412a62f2933ebb30b1de268f32d1ccffc882987"
    },
    "Fasteners/M4/M4x12 Countersunk.SLDPRT": {
     "size": 102033,
@@ -1068,7 +1068,8 @@
     "sha256": "939218b23145b4f5f2e39636342f2c2b43000d5d4b3f5b1bea54e525c0514b23"
    }
   },
-  "identical_after": true
+  "identical_after": true,
+  "note": "M3x10 and M4x10: read again after this task set their material (data/cad_snapshots/2026-12-29_CAD-RESYNC-BOW.json)"
  },
  "open": {
   "errors": 2,
@@ -2042,10 +2043,10 @@
   "M4x10": {
    "file": "Fasteners/M4/M4x10.SLDPRT",
    "config": "Default",
-   "material": null,
-   "mass_g": 0.264013,
+   "material": "Alloy Steel",
+   "mass_g": 2.032902,
    "volume_mm3": 264.0133,
-   "density_g_cm3": 1.0,
+   "density_g_cm3": 7.7,
    "com_mm": [
     -0.0,
     0.0,
@@ -11172,10 +11173,10 @@
   "M3x10": {
    "file": "Fasteners/M3/M3x10.SLDPRT",
    "config": "Default",
-   "material": null,
-   "mass_g": 0.131135,
+   "material": "Alloy Steel",
+   "mass_g": 1.009743,
    "volume_mm3": 131.1354,
-   "density_g_cm3": 1.0,
+   "density_g_cm3": 7.7,
    "com_mm": [
     0.0,
     -0.0,

@@ -1,0 +1,28 @@
+{
+ "label": "read (SolidWorks, saved files)",
+ "task": "CAD-RESYNC-BOW",
+ "asked_by": "COORDINATOR 2026-12-29",
+ "backup": "OneDrive/PX2/_backups/PX2_backup_2026-12-29_CAD-RESYNC-BOW_run2_round2.zip",
+ "what": "material Alloy Steel (SOLIDWORKS Materials) set, none before; black (dark powdercoat) kept, now on the body over the material's own bright look; shape unchanged, 0 rebuild errors",
+ "other_files_identical": 210,
+ "changed_files": {
+  "Fasteners/M3/M3x10.SLDPRT": {
+   "before": "578f245ec94bd783d3a5d8c88eaf8cb09fa360fb240e10d57450dc89bc42a640",
+   "after": "8ebe05d970d574b8e7b0aa9dda70fcd62c1392a936793cfb5edebf12e1f175e5",
+   "mass_g": [
+    0.131135,
+    1.0097
+   ],
+   "volume_mm3": 131.1354
+  },
+  "Fasteners/M4/M4x10.SLDPRT": {
+   "before": "f28bcb2746c6666ad2df9b790a6daed598a7bd1181217b1fc5586fc2952c65f8",
+   "after": "631ba187d0e7b0bb01132a079412a62f2933ebb30b1de268f32d1ccffc882987",
+   "mass_g": [
+    0.264013,
+    2.0329
+   ],
+   "volume_mm3": 264.0133
+  }
+ }
+}
