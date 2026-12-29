@@ -1,0 +1,58 @@
+{
+ "mesh_set": "px2_2026-12-29",
+ "cases": {
+  "outplate_station": {
+   "name": "femove3_outplate_h1p25_s0p5_1229",
+   "key": "9c816fdb9c37f917",
+   "n_nodes": 128953,
+   "peak_vm_MPa": 150.38,
+   "peak_at_B": [
+    -188.578,
+    11.575,
+    23.044
+   ],
+   "u": 0.5449,
+   "allowable_MPa": 276.0,
+   "converged": false,
+   "change_pct": 6.464463837546961,
+   "convergence": "+6.5 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "peaks_by_pass": [
+    {
+     "vm": 143.50384793070174,
+     "at": [
+      -188.62027353922028,
+      11.944626088857104,
+      23.05756920648852
+     ],
+     "nodes": 123021
+    },
+    {
+     "vm": 140.6578953419837,
+     "at": [
+      -188.58557192633054,
+      11.993481232507511,
+      23.046514435629383
+     ],
+     "nodes": 123976
+    },
+    {
+     "vm": 150.37909773424326,
+     "at": [
+      -188.57783445267748,
+      11.575074839418807,
+      23.044220815316972
+     ],
+     "nodes": 128953
+    }
+   ],
+   "not_converged": null,
+   "unmasked_peak": null,
+   "equilibrium_ok": null,
+   "warnings": [],
+   "old": {
+    "fe_key": "384dd522e1cb3536",
+    "field": "SliderBody_OutPlateV2/moving_cocking_outplate_E40"
+   }
+  }
+ }
+}

@@ -3,8 +3,8 @@
  "label": "Prototype 2 pick with the sized strings: cam D (drawn mass), 30 x 5 mm limbs, 10-strand primary / 14-strand cables Dynaflight 97 (STR-SIZE) on their centrelines, final trigger",
  "note": "STR-MODEL: p2_pick with STR-SIZE's strings (string_model, ea_kN, string_seat.shot_nut 'seat'). p2_pick and p2_pick_strbal are kept unchanged as the comparison rows (BAL-04's 300 kN placeholder cord, Ø3 centreline). Build definition for px2_twin.twin.build.run_build (TWIN-1). Every value carries its source. Nothing here is tuned: each value is the one the named handoff used. Frame B, mm, N, J, kN.",
  "preset": {
-  "value": "str03_pick_camD_30x5",
-  "source": "STR-03 (docs/handoffs/STR-03.md; data/presets/str03_pick_camD_30x5.json), limbs 30 x 5 stadium, delta_Lp 65.7628, E 35 GPa",
+  "value": "px2_2026_12_29",
+  "source": "CAD-RESYNC-BOW (data/presets/px2_2026_12_29.json): str03_pick_camD_30x5 (STR-03: limbs 30 x 5 stadium, delta_Lp 65.7628, E 35 GPa) with the carriage plates of his CAD of 12-29, |y| 7.85 to 10.10 (was 8.1 to 10.0). p2_pick keeps STR-03's preset",
   "provenance": "assumed"
  },
  "cad_snapshot": {
@@ -25,16 +25,16 @@
   "provenance": "assumed"
  },
  "cam_mass_properties": {
-  "file": "data/cad_exports/2026-12-25_CAD-RESYNC-LAST_cam/cam_mass_properties.json",
+  "file": "data/cad_exports/2026-12-29_CAD-RESYNC-BOW_cam/cam_mass_properties.json",
   "component": "A. Cam-1/LeftCam-1",
-  "source": "CAD-RESYNC-LAST: the smooth cam in his CAD since 12-24 (CAM-FLOW-CAD; 7075-T6) read from SolidWorks 12-25: mass 19.388 g, I about the axle 6968.3 g mm2, CoM (-5.979, 1.979) mm in the part frame. Was TWIN-MESH's 12-13 cam, 17.535 g / 6568.5 g mm2 / (-6.902, 1.716), which p2_pick (the comparison build, mesh set px2_2026-12-14) keeps. Used in the shot only (shot_dynamics moving-mass overrides); the rest of A. Cam stays the CAD-01 export's CoM and radius of gyration",
+  "source": "CAD-RESYNC-BOW: the cam saved 12-28 (string-hole edges rounded; 7075-T6): mass 19.368 g, I about the axle 6957.1 g mm2, CoM (-5.968, 1.964) mm in the part frame. Was CAD-RESYNC-LAST's: the smooth cam of 12-24 (CAM-FLOW-CAD; 7075-T6) read from SolidWorks 12-25: mass 19.388 g, I about the axle 6968.3 g mm2, CoM (-5.979, 1.979) mm in the part frame. Was TWIN-MESH's 12-13 cam, 17.535 g / 6568.5 g mm2 / (-6.902, 1.716), which p2_pick (the comparison build, mesh set px2_2026-12-14) keeps. Used in the shot only (shot_dynamics moving-mass overrides); the rest of A. Cam stays the CAD-01 export's CoM and radius of gyration",
   "provenance": "assumed"
  },
  "tip_assembly_mass": {
-  "value": 75.71,
+  "value": 60.89,
   "unit": "g",
   "provenance": "assumed",
-  "source": "CAD-RESYNC-LAST CAD read 2026-12-25 (data/cad_sync/pending/2026-12-25_resynclast.json): A. Cam per side, 27 parts, 75.706 g (cam 19.39, clamps 25.73, 26.1 mm axle 5.62, HK0608 drawn as a solid tube 3.10; a real one is about 2 g), CAD volume x database density; was BOW-CAD's 73.08 g of 12-14 (cam 17.54, clamps 25.15, axle 5.43)"
+  "source": "CAD-RESYNC-BOW CAD read 2026-12-29 (data/cad_sync/records/2026-12-29_resyncbow.json): A. Cam per side, 7 parts, 60.895 g (cam 19.37, two solid clamps 31.70, axle drawn 26.2 mm 5.65, HK0608 drawn as a solid tube 3.10, two 3 x 10 pins 1.09), CAD volume x database density; the caps, spacers and their screws are gone (BOW-EDITS-CAD). Was 75.71 g on 12-25"
  },
  "length_kink_y": {
   "value": 3.5236,
@@ -85,9 +85,9 @@
  "string_seat": {
   "value": "px2_twin.core.string_seat",
   "shot_nut": "seat",
-  "sliders_edge_y_B": 5.9,
+  "sliders_edge_y_B": 6.0,
   "sliders_edge_r_mm": 1.5,
-  "sliders_edge_source": "TWIN-FIX3 (Gabriel 12-10): the carriage seat on the CAR-W tooth as drawn (docs/cad/CAR-W_design.md section 3, docs/established/CAR-W.md, TWIN-SNAP Decision 5 read on mesh px2_2026-12-07_final): PlateSliderV3 / _M tooth |y| 3.90-5.90, the string turns round the vertical R1.5 on its outer-rear edge, centre |y| 4.40 (tangent to the outer face |y| 5.90). With the served offset 1.336 the cocking kink is (4.40, 2.836) instead of the pre-CAR-W plate edge (10.0, 1.336). from CAD; served offset assumed (STR-SIZE). p2_pick keeps the |y| 10 seat as the comparison row.",
+  "sliders_edge_source": "CAD-RESYNC-BOW: since CARRIAGE-TAPE-CAD (12-29) the tooth's round stands 0.10 further out: R1.5, centre |y| 4.50, read on the STEP of the saved PlateSliderV3 / _M; CARRIAGE-TOOTH-CAD's cut of the outer face to |y| 5.90 ends the round at |y| 5.875 and leaves it where it is, so the seat's edge is 6.00 (tangent of the round). Before: TWIN-FIX3 (Gabriel 12-10): the carriage seat on the CAR-W tooth as drawn (docs/cad/CAR-W_design.md section 3, docs/established/CAR-W.md, TWIN-SNAP Decision 5 read on mesh px2_2026-12-07_final): PlateSliderV3 / _M tooth |y| 3.90-5.90, the string turns round the vertical R1.5 on its outer-rear edge, centre |y| 4.40 (tangent to the outer face |y| 5.90). With the served offset 1.336 the cocking kink is (4.40, 2.836) instead of the pre-CAR-W plate edge (10.0, 1.336). from CAD; served offset assumed (STR-SIZE). p2_pick keeps the |y| 10 seat as the comparison row.",
   "source": "STR-SEAT seats (docs/handoffs/STR-SEAT.md) with the served cord; STR-MODEL: shot_nut 'seat', so the shot's nut-held energy is on the nut seat too (served cord round the R0.5 roll-out), not BAL-04's Ø3 kink 3.5236. STR-SEAT (docs/handoffs/STR-SEAT.md): the string on the carriage sliders (PlateSliderV3 outer faces |y| 10.0, sharp edge) while cocking, from brace to the rear stop and back to the hand-over; on the frozen nut (side faces |y| 3.3125, R0.5 roll-out) once latched; STR-SIZE's served cord (centreline offset 1.336) at both. draw_force's points and latched probe go on the nut seat, hook_points and overtravel_points on the sliders seat. shot_nut 'nut_kink_y': the shot keeps BAL-04's nut kink 3.5236, as p2_pick_strbal does, so that p2_pick still differs from strbal only in the cam's mass (TWIN-1C). On the nut seat the nut-held energy is summary['build']['seat']['nut']['latched']['dU_J'] (14.94 J against 15.07 J, -0.84 %, bolt speed -0.3 %). nut_kink_y above feeds the shot (BAL-04's basis) and, with hook_kink_y, the STR-03 reproduction in summary['build'] (STR-03's own holders).",
   "provenance": "assumed"
  },

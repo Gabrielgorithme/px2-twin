@@ -1,0 +1,61 @@
+{
+ "label": "read (SolidWorks, saved files)",
+ "task": "CAD-RESYNC-BOW",
+ "asked_by": "COORDINATOR 2026-12-29",
+ "backup": "OneDrive/PX2/_backups/PX2_backup_2026-12-29_CAD-RESYNC-BOW_run2_round2.zip",
+ "what": "material Alloy Steel (SOLIDWORKS Materials) set, none before; black (dark powdercoat) kept, now on the body over the material's own bright look; shape unchanged, 0 rebuild errors",
+ "other_files_identical": 210,
+ "changed_files": {
+  "Fasteners/M3/M3x10.SLDPRT": {
+   "before": "578f245ec94bd783d3a5d8c88eaf8cb09fa360fb240e10d57450dc89bc42a640",
+   "after": "8ebe05d970d574b8e7b0aa9dda70fcd62c1392a936793cfb5edebf12e1f175e5",
+   "mass_g": [
+    0.131135,
+    1.0097
+   ],
+   "volume_mm3": 131.1354
+  },
+  "Fasteners/M4/M4x10.SLDPRT": {
+   "before": "f28bcb2746c6666ad2df9b790a6daed598a7bd1181217b1fc5586fc2952c65f8",
+   "after": "631ba187d0e7b0bb01132a079412a62f2933ebb30b1de268f32d1ccffc882987",
+   "mass_g": [
+    0.264013,
+    2.0329
+   ],
+   "volume_mm3": 264.0133
+  }
+ },
+ "trigger_edit": {
+  "label": "read (SolidWorks, saved files)",
+  "asked_by": "COORDINATOR 2026-12-29",
+  "backup": "OneDrive/PX2/_backups/PX2_backup_2026-12-29_CAD-RESYNC-BOW_run2_round3.zip",
+  "what": "TriggerLeft Sketch1, both configurations: Web_Y 17.0 -> 16.85 mm (WebCorner_R 3.0 kept); TriggerRight follows; 0 rebuild errors; front gap to the mid arm at the rear stop 1.81 -> 1.94 mm (docs/cad/CAD-RESYNC-BOW/trigger_gap.json)",
+  "other_files_identical": 210,
+  "changed_files": {
+   "Components/TriggerLeft.SLDPRT": {
+    "before": "9e21d60d68ec7bd8e89e0d3534d90c6662c353ee42985e14306e008e44a1865e",
+    "after": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608",
+    "mass_g": [
+     9.43663,
+     9.41208
+    ],
+    "volume_mm3": [
+     3358.2313,
+     3349.4947
+    ]
+   },
+   "Components/TriggerRight.SLDPRT": {
+    "before": "2f9a0a12719efb256508d089064df4b2a9f85875e3dd91a0cbc65b31885dddee",
+    "after": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23",
+    "mass_g": [
+     9.125439,
+     9.10089
+    ],
+    "volume_mm3": [
+     3247.4874,
+     3238.7507
+    ]
+   }
+  }
+ }
+}

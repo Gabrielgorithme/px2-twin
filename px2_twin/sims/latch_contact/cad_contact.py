@@ -6,7 +6,7 @@ sim's sear still carried TRIG-FIX's Ø6 tail roller at its old axle, while the C
 release arc R1.5, 0.1 breaks) stands up to 0.28 mm proud of the generated trigger outline at its top corner.
 
 This module cuts, from the CAD mesh export (data/latch_export/<set>/px2.glb, frame B, the assembly's Load pose; the parts the
-latch reads and no other, LATCH_NODES, built by docs/cad/CAD-RESYNC-LAST/build_latch_export.py):
+latch reads and no other, LATCH_NODES, built by docs/cad/CAD-RESYNC-BOW/build_latch_export.py):
 
 - the trigger outline: the projection along y of TriggerLeft + TriggerRight + TriggerReleaseBlock, with the block's
   true arcs (R6 face, R1.5 release arc; radii read back in SolidWorks) fitted to the export's vertices and drawn
@@ -25,7 +25,7 @@ latch reads and no other, LATCH_NODES, built by docs/cad/CAD-RESYNC-LAST/build_l
 
 The nut and the sear's nut-side rings (sear_vs_nut) are not touched. Geometry only: labels "measured (CAD export)".
 
-    python -m px2_twin.sims.latch_contact.cad_contact --mesh latch_2026-12-25 --write data/twin/builds/p2_pick_latch_spec.json
+    python -m px2_twin.sims.latch_contact.cad_contact --mesh latch_2026-12-29 --write data/twin/builds/p2_pick_latch_spec.json
 """
 
 from __future__ import annotations
@@ -40,7 +40,7 @@ from typing import Any
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[3]
-MESH_SET = "latch_2026-12-25"
+MESH_SET = "latch_2026-12-29"
 MESH_ROOTS = ("data/latch_export", "data/meshes")
 TRIGGER_NODES = ("TriggerLeft#1", "TriggerRight#1", "TriggerReleaseBlock#1")
 BLOCK_NODE = "TriggerReleaseBlock#1"

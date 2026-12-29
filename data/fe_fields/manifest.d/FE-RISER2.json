@@ -790,7 +790,9 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin GLB RiserLeft is not a closed solid: FE from the 12-05_b STEP assembly, twin-vertex field only"
+   "display_mesh_note": "twin GLB RiserLeft is not a closed solid: FE from the 12-05_b STEP assembly, twin-vertex field only",
+   "allow_cad_mismatch": true,
+   "cad_mismatch_note": "shown on the riser of 12-29, solved on the one before its new pin holes and front seat (CAD-RESYNC-BOW); marked 'older shape' until RISER-FLAT"
   },
   {
    "part": "RiserRight#1",
@@ -2716,7 +2718,9 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin GLB RiserRight is not a closed solid: twin-vertex field only"
+   "display_mesh_note": "twin GLB RiserRight is not a closed solid: twin-vertex field only",
+   "allow_cad_mismatch": true,
+   "cad_mismatch_note": "shown on the riser of 12-29, solved on the one before its new pin holes and front seat (CAD-RESYNC-BOW); marked 'older shape' until RISER-FLAT"
   }
  ]
 }

@@ -1,0 +1,60 @@
+{
+ "label": "measured (CAD), parts not weighed",
+ "old, swivel handle": {
+  "all_parts": {
+   "mass_g": 2131.9,
+   "centre_B_mm": [
+    -228.29,
+    0.9,
+    3.39
+   ]
+  },
+  "handle": {
+   "mass_g": 644.0,
+   "centre_B_mm": [
+    -299.47,
+    0.1,
+    -29.46
+   ]
+  },
+  "no_mass": []
+ },
+ "new, handle down": {
+  "all_parts": {
+   "mass_g": 2014.1,
+   "centre_B_mm": [
+    -226.79,
+    0.55,
+    6.44
+   ]
+  },
+  "handle": {
+   "mass_g": 534.7,
+   "centre_B_mm": [
+    -295.63,
+    -0.3,
+    -24.56
+   ]
+  },
+  "no_mass": []
+ },
+ "new, handle folded": {
+  "all_parts": {
+   "mass_g": 2014.1,
+   "centre_B_mm": [
+    -242.76,
+    0.55,
+    15.2
+   ]
+  },
+  "handle": {
+   "mass_g": 534.7,
+   "centre_B_mm": [
+    -355.78,
+    -0.3,
+    8.43
+   ]
+  },
+  "no_mass": []
+ }
+}

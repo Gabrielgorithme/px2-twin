@@ -96,11 +96,14 @@ def test_manifest_entries_and_fields():
     # CAR-W carriage registered at FE-EXPORT on px2_2026-12-07_final: PlateSliderV3 L/R; the SliderSpacer field fails
     # the twin peak check there (-12.8 %) and waits for Gabriel's approximate tag (export_cock.py SPACER_FIELD_OK)
     # TRIGGER-FIELD 12-23, old -> new: 7 -> 6, PlateSliderV3_M#1 out (its solve is of the plate before the 12-22 rounds)
-    assert {e["part"] for e in ents} == {"SliderBody_OutPlateV2#1", "PlateSliderV3#1", "PlateArm#1",
+    # CAD-RESYNC-BOW 12-29, old -> new: 6 -> 5, PlateSliderV3#1 out too (tooth moved; its new field is CARRIAGE-TOOTH-CAD's solve)
+    assert {e["part"] for e in ents} == {"SliderBody_OutPlateV2#1", "PlateArm#1",
                                          "PlateArm_ M#1", "PlateMidarmV2#1", "PlateMidarmV2_M#1"}
-    assert len(ents) == 6
+    assert len(ents) == 5
     top = json.loads((FIELDS / "manifest.json").read_text(encoding="utf-8"))["entries"]
     assert not {e["fe_key"] for e in top} & {e["fe_key"] for e in ents}, "FE-COCK entries belong in manifest.d only"
+    from tools.fe.field_shape import rows
+    older = {k for k, r in rows().items() if r.get("older")}
     for e in ents:
         assert e["case_group"] == "latched"
         sc = e["scaling"]
@@ -114,9 +117,13 @@ def test_manifest_entries_and_fields():
             vm = np.frombuffer((FIELDS / twin._safe(part) / meta["files"]["vm"]).read_bytes(), "<f2")
             assert len(vm) == meta["n_vertices"] and np.isfinite(vm).all()
             c = meta["check"]   # same field self-check as tools/fe test_fe_field_demo_export
+            if c.get("cad_glb_mismatch"):   # shown on a redrawn part, marked "older shape" on the page: that test's own check for it (Gabriel 12-20)
+                assert (part, e["load_case"]) in older and c["cad_glb_mismatch_note"], part
+                assert c["median_vertex_to_fe_mm"] <= 0.25 and c["n_surface_points"] >= 500 and c["peak_value_within_5pct"], part
+                assert c["max_rel_diff_pct"] <= 5.0, part
+                continue
             assert c["n_matching_points"] >= 20 and c["max_rel_diff_pct"] <= 5.0, part
-            if not c.get("cad_glb_mismatch"):
-                assert c["peak_within_one_element"] and c["peak_value_within_5pct"], part
+            assert c["peak_within_one_element"] and c["peak_value_within_5pct"], part
 
 
 def test_export_all_idempotent_from_cache():

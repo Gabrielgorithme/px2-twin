@@ -1,0 +1,102 @@
+{
+ "label": "simulated on assumed inputs",
+ "clamp": {
+  "dry_axle_N": 4750.0,
+  "round_dry_MPa": 304,
+  "dent_edge_dry_MPa": 485,
+  "shot_axle_N": 2020.0,
+  "round_shot_tension_MPa": 223,
+  "from": "docs/cad/BOW-EDITS-CAD/clamp_fe.json: solid clamp as drawn, R0.5 at the hole's floor, one density"
+ },
+ "axle": {
+  "dry_axle_N": 4535,
+  "dry_MPa": 1652.2,
+  "shot_axle_N": 1814,
+  "shot_MPa": 606.2,
+  "from": "docs/axle_play/results.json, axle 26.3|one-piece clamp, loads axle_bend|opened 0.10|mu 0.0"
+ },
+ "tensioner": {
+  "Ts_N": 5050.0,
+  "rear_MPa": 359.0,
+  "rear_coarser_MPa": 358.6,
+  "from": "docs/dryfire/parts/chamfer.json sub.cad_light.rear (the part as saved in his CAD)"
+ },
+ "carriage": {
+  "hook_N": 417.4,
+  "lane_corner_MPa": 262.5,
+  "hook_notch_MPa": 151.8,
+  "from": "docs/cad/CARRIAGE-TOOTH-CAD/fe_final.json rows.R: 208.7 N back and 144.0 N inward a side, two densities; hook_N is the backward pull of both sides"
+ },
+ "knob": {
+  "at_N_MPa": [
+   [
+    0.0,
+    208.5
+   ],
+   [
+    5050.0,
+    288.3
+   ]
+  ],
+  "from": "docs/fe/BOW-FINER-CHECKS/spots.json: rope groove of the D18 knob, two cut-out meshes 3.4 % apart; at no load the screw's squeeze as CAD-RESYNC-MOUNT read it at the bore on a coarse mesh (reads high)"
+ },
+ "screw_core": {
+  "at_N_MPa": [
+   [
+    0.0,
+    454.2
+   ],
+   [
+    5050.0,
+    649.4
+   ]
+  ],
+  "from": "docs/fe/BOW-FINER-CHECKS/spots.json: worst of the band 0.6 mm above the nut corner, finest cut-out (655 / 649 MPa on two meshes); at no load the squeeze alone, as before"
+ },
+ "holder": {
+  "shot_clamp_N": 1608.0,
+  "shot_fatigue_u": 0.62,
+  "shot_fatigue_eq_MPa": 209.6,
+  "from": "docs/fe/BOW-FINER-CHECKS/spots.json: rim at 0.22 mm, last two meshes 1.4 % apart"
+ },
+ "loads_N": {
+  "shot": {
+   "Ts": 1520.0,
+   "Tp": 880.0,
+   "pin": 2020.0,
+   "clamp": 1720.0
+  },
+  "dry_fire": {
+   "Ts": 5050.0,
+   "Tp": 3100.0,
+   "pin": 4750.0,
+   "clamp": 3920.0
+  }
+ },
+ "table": {
+  "limb_tips": {
+   "shot": 0.66,
+   "dry_fire": 1.054
+  },
+  "axle_pin": {
+   "shot": 0.709,
+   "dry_fire": 0.549
+  },
+  "tensioner": {
+   "shot": 0.439,
+   "dry_fire": 0.78
+  },
+  "cable_anchor": {
+   "shot": 0.558,
+   "dry_fire": 0.627
+  },
+  "knob_screw": {
+   "shot": 0.475,
+   "dry_fire": 0.601
+  },
+  "rear_holder": {
+   "shot": 0.663,
+   "dry_fire": 0.58
+  }
+ }
+}

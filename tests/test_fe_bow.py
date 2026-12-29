@@ -98,12 +98,13 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
     tens_metas = {s["load_case"]: s for s in disc["parts"]["Tensioner#1"]}
     # CAD-RESYNC-MOUNT: solves of the new cable mount's Tensioner (saved 12-26); the fields of the 12-22 part (1349, 578, 3245 N) are in _archive.
     # Allowable per ledger #24: fatigue 338 MPa for the loads of every shot, yield 460 MPa for the one-off dry fire.
-    allow = {"shot_190gr_1416N_m8": (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)"),
-             "latched_580N_m8": (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)"),
-             "dry_fire_5050N_m8": (460.0, "7075-T6 Sy 460 MPa (rows.json)")}
+    # CAD-RESYNC-BOW 12-29: solves of the chamfered Tensioner without its pocket; the three "_m8" fields are superseded.
+    allow = {"shot_190gr_1416N_chamfer": (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)"),
+             "latched_580N_chamfer": (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)"),
+             "dry_fire_5050N_chamfer": (460.0, "7075-T6 Sy 460 MPa (rows.json)")}
     assert set(tens_metas) == set(allow)
-    solved = json.loads((REPO / "docs/cad/CAD-RESYNC-MOUNT/mount_solve.json").read_text(encoding="utf-8"))
-    of = {"shot_190gr_1416N_m8": "shot", "latched_580N_m8": "latched", "dry_fire_5050N_m8": "dry"}
+    solved = json.loads((REPO / "docs/cad/CAD-RESYNC-BOW/tensioner_solve.json").read_text(encoding="utf-8"))
+    of = {"shot_190gr_1416N_chamfer": "shot", "latched_580N_chamfer": "latched", "dry_fire_5050N_chamfer": "dry"}
     for lc, s in tens_metas.items():
         meta = json.loads((FIELDS_DIR / "Tensioner" / f"{lc}.json").read_bytes())
         assert meta["format"] == "px2.fe_field" and meta["version"] == "1.1"
@@ -122,34 +123,33 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
         # shown peak = solved peak within 0.1 %: the written colours, outside the regions marked not judged
         row, skip = solved[of[lc]], [v for n in meta["not_converged"] for v in n["vertices"]]
         assert meta["fe_key"] == row["key"] and meta["scaling"]["ref_load_N"] == row["Ts_N"]
-        # outside the knob joint the arm peaks at its pocket corner in all three
-        peak = row["max_vm_MPa"]["pocket corner"]
+        # outside the knob joint the arm peaks at its rear corner in the shot and the dry fire (the pocket is gone), lower on the arm when latched
+        peak = row["max_vm_MPa"]["rear corner"] if of[lc] != "latched" else row["max_vm_MPa"]["highest away from the joint"][0]
         assert meta["governing_peak"]["fe_vm_MPa"] == pytest.approx(peak, abs=0.06)
         assert np.delete(vm.astype(float), skip).max() == pytest.approx(meta["governing_peak"]["fe_vm_MPa"], rel=1e-3)
 
     # LimbClamp checks: all 4 mirrored/lower nodes, median dist ~0, strict 5% match & peak checks, blind-end corner in not_converged
     for part in CLAMP_PARTS:
         pdir = twin._safe(part)
-        jp = FIELDS_DIR / pdir / "shot_190gr_E37_axle2020.json"  # CAD-RESYNC-LAST: today's clamp at the design shot
+        jp = FIELDS_DIR / pdir / "shot_190gr_E37_axle2020_solid.json"  # CAD-RESYNC-BOW: the one-piece clamp of 12-29 at the design shot (was fd45c2e3, the clamp of 12-25)
         meta = json.loads(jp.read_text(encoding="utf-8"))
         assert meta["format"] == "px2.fe_field" and meta["version"] == "1.1"
-        assert meta["fe_key"] == "fd45c2e34c25c8b8"
+        assert meta["fe_key"] == json.loads((REPO / "docs/cad/CAD-RESYNC-BOW/clamp_solve.json").read_text(encoding="utf-8"))["key"]
         assert meta["glb_sha256"] == glb_sha
-        assert meta["allowable_MPa"] == 460.0
-        assert meta["allowable_name"] == "7075-T6 Sy 460 MPa (rows.json)"
+        assert meta["allowable_MPa"] == 338.0      # every shot: judged on fatigue, stricter than the yield 460 of before
+        assert meta["allowable_name"] == "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)"
         assert meta["scales_linearly"] is False
         assert meta["scaling"]["mode"] == "none"
-        assert meta["scaling"]["channel"] == "clamp_N"
+        assert meta["scaling"]["channel"] == "axle_N"
         assert meta["check"]["median_vertex_to_fe_mm"] <= 0.05
         assert meta["check"]["max_rel_diff_pct"] <= 5.0
         assert meta["check"]["peak_within_one_element"] is True
         assert meta["check"]["peak_value_within_5pct"] is True
         assert meta["check"]["n_surface_points"] >= 1000
-        # two spots not judged by colour: the bore's blind end (contact; it was a sharp corner growing over three meshes, 628 to
-        # 818 MPa, until DRYFIRE-GAINS re-cut it) and the solve's own hold on the cap, which only grazes the clamp
-        nc, hold = meta["not_converged"]
-        assert nc["where"].startswith("blind end") and nc["note"] and hold["note"]
-        assert len(nc["vertices"]) >= 5
+        # spots not judged by colour: the three patches the axle presses (contact, all compression) and the solve's own hold
+        *press, hold = meta["not_converged"]
+        assert len(press) == 3 and all("axle presses" in n["where"] and n["note"] and len(n["vertices"]) >= 5 for n in press)
+        assert "own hold" in hold["where"] and hold["note"]
         vm = np.frombuffer((FIELDS_DIR / pdir / meta["files"]["vm"]).read_bytes(), "<f2")
         u = np.frombuffer((FIELDS_DIR / pdir / meta["files"]["u"]).read_bytes(), "<f2")
         assert len(vm) == len(u) == meta["n_vertices"]

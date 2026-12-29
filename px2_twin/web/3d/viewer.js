@@ -459,6 +459,8 @@ async function loadPartMap(id) {
 //     rule of twin/swivel_rule_<mesh>.json (checks/swivel_clearance.py: the smallest turn that keeps the arm 2 mm
 //     clear, up to its stop), driven by the drawn lever angle. Marked "display rule". A clash the rule cannot avoid is
 //     reported with its lever angle in the animation status line.
+//   - Folding handle (CAD-RESYNC-HANDLE, the mesh sets that have it): twin/fold_rule_<mesh>.json (checks/handle_fold.py),
+//     driven by the same lever angle: down at rest, folded before the arm comes near. Marked "display rule".
 const TRIGGER_REF_DEG = 0;
 async function useDisplayDrivers(id) {
   const tr = S.partmap.parts?.trigger;
@@ -478,15 +480,19 @@ async function useDisplayDrivers(id) {
       `turned by the simulated sear angle (payload poses.sear) about the sear pivot; CAD body as exported at ${ref} deg (the part map's fit). ` +
       `Its outline is the CAD's, not the sim profile (rms ${se.reference_points?.at(-1)?.rms_mm ?? "?"} mm, worst ${se.residual_mm} mm). Part map: ${se.reason || "animated: false"}`);
   }
-  S.swivelRule = null;
+  S.swivelRule = S.foldRule = null;
   try {
-    const r = await fetch(`/web/3d/twin/swivel_rule_${id}.json`);
-    if (r.ok) {
+    const fold = !!S.byNode["HandleKey#1"];
+    const r = await fetch(`/web/3d/twin/${fold ? "fold" : "swivel"}_rule_${id}.json`);
+    if (r.ok && fold) {
+      const { bodies, ...rule } = await r.json();
+      if (bodies.map((b) => S.anim.addRule({ ...rule, ...b })).every(Boolean)) S.foldRule = rule;
+    } else if (r.ok) {
       const rule = await r.json();
       if (S.anim.addRule(rule)) S.swivelRule = rule;
     }
   } catch (_) {
-    S.swivelRule = null;
+    S.swivelRule = S.foldRule = null;
   }
   // SMALL-MOVERS: the bolt-hold arm, the trigger plunger and the springs, on their contact rule (checks/small_movers.py)
   S.anim.boltX = () => S.shot?.drawnBoltX() ?? null;
@@ -506,6 +512,13 @@ function swivelNow() {
   const on = R.clash_onset_lever_deg;
   const clash = d.driverDeg !== null && typeof on === "number" && d.driverDeg < on;
   return { part: d.id, lever_deg: d.driverDeg, swivel_deg: d.deg, clash, onset_deg: on, rear: R.clash_at_rear_stop };
+}
+
+// CAD-RESYNC-HANDLE: where the folding handle is now: "down", "folded" or "folding"
+function foldNow() {
+  const a = S.anim?.rules?.["Handle grip"]?.driverDeg;
+  if (!S.foldRule || typeof a !== "number") return S.foldRule ? "down" : null;
+  return a >= S.foldRule.down_from_lever_deg ? "down" : a <= S.foldRule.folded_below_lever_deg ? "folded" : "folding";
 }
 
 // TWIN-UI2: the drawn string diameters and where they come from (placeholder marked).
@@ -600,6 +613,8 @@ function renderAnimStatus() {
     parts.push(`HandleSwivel by display rule (not a sim): ${sw.swivel_deg === null ? "at its CAD pose" : `${sw.swivel_deg.toFixed(1)}° at lever ${sw.lever_deg.toFixed(1)}°`} ${provChip("assumed")}`);
     if (sw.clash) parts.push(`<span class="held">CAD clash: the arm plates cut the HandleSwivel boss at its pivot from lever ${sw.onset_deg}° (${sw.rear ? `${sw.rear.arm_interference_mm3} mm³ at ${sw.rear.lever_deg}°, ` : ""}whatever the swivel angle)</span>`);
   }
+  const fd = foldNow();
+  if (fd) parts.push(`handle ${fd === "folding" ? "half folded" : fd} by display rule (not a sim): you fold it by hand before cocking ${provChip("assumed")}`);
   const mv = Object.keys(S.anim.movers);
   if (mv.length) parts.push(`placed by display rule (not a sim), on what they touch: ${mv.map((k) => k.replaceAll("_", " ")).join(", ")} ${provChip("assumed")}`);
   if (st.notSim.length) parts.push(`drawn by assumption: ${st.notSim.join(", ")} ${provChip("assumed")}`);
@@ -3041,6 +3056,7 @@ function motionState() {
     const r = rotAbout(t.M, t.cad, now && (t.animated || t.display) ? now.origin_B : t.cad.origin_B);
     out.trigger = { kind: t.animated ? "rigid" : t.display ? "sim_angle" : "static", angle_deg: t.angle, drawn_deg: t.animated || t.display ? r.deg + ref : null, pivot_err_mm: r.pivot_err, basis: t.basis, held: t.held };
   }
+  if (S.foldRule) out.fold = { state: foldNow(), lever_deg: A.rules["Handle grip"].driverDeg, bodies: Object.fromEntries(Object.values(A.rules).map((d) => [d.id, A.partMatrix(d.id)])) };
   const sw = swivelNow();
   if (sw) {
     const d = A.rules[sw.part];

@@ -18,7 +18,7 @@
 // hidden part's lines by placing them outside the clip volume. Vertex positions and the 0.1 % pull toward the camera
 // are the same arithmetic as the per-part path, so a line covers the same pixels.
 import * as THREE from "three";
-import { deltaMatrix, poseMatrix } from "./animate.js";
+import { deltaMatrix } from "./animate.js";
 
 export const STATIC_TOL = 1e-9; // largest |M - I| entry (mm for the translation column) still called the CAD pose
 export const OUTLINE_LAYER = 31; // a merged part's own LineSegments sits on this layer: kept for its state, not drawn
@@ -76,8 +76,7 @@ export function staticOverPayload(parts, anim) {
       for (let i = 0; i < n && !why; i++) {
         const a = rigidAngleAt(anim, anim.rigid[d.driver], i);
         if (a === null) continue;
-        const deg = anim.ruleAngle(d, a);
-        const M = poseMatrix({ ...d.pivot, angle_deg: deg }).multiply(poseMatrix({ ...d.pivot, angle_deg: 0 }).invert());
+        const M = anim.ruleMatrix(d, a);
         if (!nearIdentity(M)) why = `rule ${d.id} turns it (sample ${i})`;
       }
       // a rule's matrix is written after the rigid parts' (Animator.update order): it decides for its nodes

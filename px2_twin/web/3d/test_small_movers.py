@@ -113,7 +113,7 @@ def judge(G: sm.Geo, d: dict, before: bool = False) -> dict:
     for r in d["rows"]:
         mats = dict(r["m"])
         if before:
-            for n in sm.MOVED:
+            for n in sm.moved(G.nodes):
                 mats.pop(n, None)
             verts = {}
         else:
@@ -136,7 +136,7 @@ def test_every_served_mesh_has_its_rule_and_it_is_this_meshs(mesh):
     pm = json.loads((V3D / "twin" / f"partmap_{mesh}.json").read_text(encoding="utf-8"))
     assert R["mesh"] == mesh and R["parts_json_sha256"] == pm["mesh"]["parts_json_sha256"], "run checks/small_movers.py --mesh"
     assert "display rule" in R["provenance"] and "not a simulation" in R["provenance"]
-    assert {n for r in R["rules"] for n in r["nodes"]} == set(sm.MOVED)
+    assert {n for r in R["rules"] for n in r["nodes"]} == set(sm.moved(sm.Geo(mesh).nodes))
 
 
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
@@ -161,7 +161,7 @@ def test_small_parts_do_not_enter_their_neighbours_in_either_mode(twin_server):
                 want = max(np.interp(q, t["x"], t["y"]) for q, t in zip(x["drivers"], R[part]["tables"]) if q is not None)
                 assert abs(want - x["value"]) < 1e-6, (mode, r["tag"], part)
     marks = got["timeline"]["marks"]
-    assert len(marks) == len(sm.MOVED) and all(m[1] == "display rule" and "not a simulation" in m[2] for m in marks), marks
+    assert len(marks) == len(sm.moved(G.nodes)) and all(m[1] == "display rule" and "not a simulation" in m[2] for m in marks), marks
 
 
 if __name__ == "__main__":

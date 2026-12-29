@@ -35,7 +35,9 @@ KNOWN_GEOMETRY_DIFF = {
 }
 # TEMPORARY exemptions go here, one per part whose field the page marks "older shape", with the largest distance in mm; once the
 # mark is gone the exemption fails the test below. The knob's two (0.35 mm) ended with CAD-RESYNC-MOUNT's solve of the new knob.
-OLDER_SHAPE: dict[str, float] = {}
+# CAD-RESYNC-BOW 12-29: the arms and middle arms he changed on 12-28 still show their earlier solves; BOW-FIELDS (queued) solves them
+# again and takes these four out.
+OLDER_SHAPE: dict[str, float] = {"PlateArm#1": 0.95, "PlateArm_ M#1": 1.0, "PlateMidarmV2#1": 3.25, "PlateMidarmV2_M#1": 3.25}
 
 
 def _index() -> dict:

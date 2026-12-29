@@ -1,0 +1,37 @@
+{
+ "format": "px2.fe_dmesh",
+ "version": "1.0",
+ "key": "f4d0f9afbfe6",
+ "part": "SliderBody_MidPlateV2#1",
+ "mesh_set": "px2_2026-12-29",
+ "glb_sha256": "6d18fc5efff0cdbf3b111bdb1747c226d1744e8b130859d57058862415e38bd9",
+ "mirror_y": false,
+ "n_lite": 13983,
+ "n_full": 56010,
+ "n_tri_lite": 28018,
+ "n_tri_full": 112072,
+ "index_dtype_lite": "u16",
+ "index_dtype_full": "u16",
+ "files": {
+  "pos": "dmesh_f4d0f9afbfe6.pos.f32",
+  "lite": "dmesh_f4d0f9afbfe6.lite.u16",
+  "full": "dmesh_f4d0f9afbfe6.full.u16"
+ },
+ "check": {
+  "open_edges_full": 0,
+  "open_edges_lite": 0,
+  "signed_volume_mm3": 12637.94,
+  "area_twin_mm2": 13143.35,
+  "area_full_mm2": 13152.59,
+  "area_lite_mm2": 13152.59,
+  "area_diff_full_pct": 0.0703,
+  "area_diff_lite_pct": 0.0703,
+  "max_corner_to_twin_mm": 0.035531,
+  "max_midside_edge_offset_mm": 0.0,
+  "max_curved_midside_to_twin_mm": 0.0,
+  "max_edge_full_mm": 1.708,
+  "median_edge_full_mm": 0.295,
+  "max_edge_lite_mm": 3.416,
+  "median_edge_lite_mm": 0.59
+ }
+}

@@ -402,9 +402,9 @@
     "lever"
    ],
    "cad_products": [
-    "^3x33 Dowel$"
+    "^3x31.4 Dowel$"
    ],
-   "check": "lever pivot pin \u00d83 (3x33 dowel): bending as a cantilever from the body plate stack to the lever boss mid-thickness (alloy steel (CAD library))",
+   "check": "lever pivot pin \u00d83 (3x31.4 dowel): bending as a cantilever from the body plate stack to the lever boss mid-thickness (alloy steel (CAD library))",
    "load": "midarm_N",
    "mode": "scaled",
    "k": 0.5055007690553468,
@@ -431,9 +431,9 @@
     "lever"
    ],
    "cad_products": [
-    "^3x33 Dowel$"
+    "^3x31.4 Dowel$"
    ],
-   "check": "lever pivot pin \u00d83 (3x33 dowel): bending as a cantilever from the body plate stack to the lever boss mid-thickness (hardened dowel ISO 8734)",
+   "check": "lever pivot pin \u00d83 (3x31.4 dowel): bending as a cantilever from the body plate stack to the lever boss mid-thickness (hardened dowel ISO 8734)",
    "load": "midarm_N",
    "mode": "scaled",
    "k": 0.5055007690553468,
@@ -692,7 +692,7 @@
   ],
   "Lever: crank and grip (PlateArm pair, ArmSpacer, lever pivot pin)": [
    "^PlateArm(_ ?M)?$",
-   "^3x33 Dowel$"
+   "^3x31.4 Dowel$"
   ],
   "Slotted body plates (slot flanks)": [
    "^(Mirror)?SliderBody_(MidPlate2|MidPlateV2|OutPlateV2)$"

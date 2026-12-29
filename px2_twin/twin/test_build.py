@@ -248,18 +248,18 @@ def test_pick_differs_from_strbal_only_in_the_shot(pick, res):
 
 
 def test_sized_uses_the_as_built_tip_assembly():
-    """E37-SWITCH: p2_sized's shot takes the tip assembly read in the CAD (75.71 g per side since CAD-RESYNC-LAST,
+    """E37-SWITCH: p2_sized's shot takes the tip assembly read in the CAD (60.89 g per side since CAD-RESYNC-BOW, 75.71 g in CAD-RESYNC-LAST,
     73.08 g in BOW-CAD's read of 12-14) through tip_assembly_mass, and its own cam's record; p2_pick (the comparison row) keeps the CAD-01 rest + cam."""
     from px2_twin.core.cad_import import load_snapshot
 
-    read = json.loads((REPO / "data" / "cad_sync" / "pending" / "2026-12-25_resynclast.json").read_text(encoding="utf-8"))["parts"]
+    read = json.loads((REPO / "data" / "cad_sync" / "records" / "2026-12-29_resyncbow.json").read_text(encoding="utf-8"))["parts"]
     as_built = round(sum(p["mass_g"] * sum(i["name"].startswith("A. Cam-1/") for i in p["instances"]) for p in read.values()), 2)
     out = {}
     for name in ("p2_sized", "p2_pick"):
         defn = B.load_definition(name)
         design = B.build_design(defn)
         out[name] = B.cam_mass_overrides(defn, design, load_snapshot(B._v(defn, "cad_snapshot")))
-    assert B.load_definition("p2_sized")["tip_assembly_mass"]["value"] == as_built == 75.71
+    assert B.load_definition("p2_sized")["tip_assembly_mass"]["value"] == as_built == 60.89
     assert out["p2_sized"]["tip_assembly_total"]["value"] == as_built
     assert out["p2_sized"]["tip_assembly_total"]["provenance"] == "assumed"
     assert out["p2_sized"]["cam_mass"]["value"] == pytest.approx(read["LeftCam"]["mass_g"], abs=5e-4)

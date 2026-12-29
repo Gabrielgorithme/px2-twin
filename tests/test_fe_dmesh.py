@@ -57,7 +57,7 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         ("SliderBody_MidPlateV2", "SliderBody_MidPlateV2#1", False),
         ("MirrorSliderBody_MidPlateV2", "MirrorSliderBody_MidPlateV2#1", True),
     ]
-    r_study = fe_api.load("c0202d8cbd85769c")  # the registered station study on the px2_2026-12-27 plates (CAD-RESYNC-MOUNT; f0ecc4a2 on 12-21, 37470a4b on 12-17)
+    r_study = fe_api.load("4a44accc12dfc909")  # the registered station study on the px2_2026-12-29 plates (CAD-RESYNC-BOW; c0202d8c on 12-27, f0ecc4a2 on 12-21, 37470a4b on 12-17)
     f_study = r_study.fields()
     all_files_mtime: dict[Path, int] = {}
 
@@ -90,16 +90,16 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         dm_meta = json.loads(dm_meta_p.read_text(encoding="utf-8"))
         assert dm_meta["format"] == "px2.fe_dmesh"
         assert dm_meta["mirror_y"] is mir
-        assert dm_meta["n_full"] == 55826 and dm_meta["n_tri_full"] == 111704   # CAD-RESYNC-MOUNT: c0202d8c on the 12-27 plates (f0ecc4a2: 59442 / 118936; 37470a4b: 61450 / 122952)
-        assert dm_meta["n_lite"] == 13937 and dm_meta["n_tri_lite"] == 27926   # (f0ecc4a2: 14841 / 29734; 37470a4b: 15343 / 30738)
+        assert dm_meta["n_full"] == 56010 and dm_meta["n_tri_full"] == 112072   # CAD-RESYNC-BOW: 4a44accc on the 12-29 plates (c0202d8c: 55826 / 111704; f0ecc4a2: 59442 / 118936; 37470a4b: 61450 / 122952)
+        assert dm_meta["n_lite"] == 13983 and dm_meta["n_tri_lite"] == 28018   # (c0202d8c: 13937 / 27926; f0ecc4a2: 14841 / 29734; 37470a4b: 15343 / 30738)
         assert dm_meta["index_dtype_lite"] == "u16" and dm_meta["index_dtype_full"] == "u16"
 
         pos_p = pdir / dm_meta["files"]["pos"]
         lite_p = pdir / dm_meta["files"]["lite"]
         full_p = pdir / dm_meta["files"]["full"]
-        assert pos_p.stat().st_size == 55826 * 12
-        assert lite_p.stat().st_size == 27926 * 6
-        assert full_p.stat().st_size == 111704 * 6
+        assert pos_p.stat().st_size == 56010 * 12
+        assert lite_p.stat().st_size == 28018 * 6
+        assert full_p.stat().st_size == 112072 * 6
 
         # Geometry checks: closed, outward, edges < 2.5 mm, area <= 0.5%, corners <= 0.1 mm
         pos = np.frombuffer(pos_p.read_bytes(), dtype="<f4").reshape(-1, 3).astype(np.float64)
@@ -170,7 +170,7 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
 
 
 def test_two_load_cases_share_one_dmesh_set(tmp_path):
-    r0 = fe_api.load("c0202d8cbd85769c")  # CAD-RESYNC-MOUNT: the registered study on the current set (was f0ecc4a2, 12-21 plates)
+    r0 = fe_api.load("4a44accc12dfc909")  # CAD-RESYNC-BOW: the registered study on the current set (was c0202d8c, 12-27; f0ecc4a2, 12-21 plates)
     out_dir = tmp_path / "SliderBody_MidPlateV2"
     m1 = twin.map_to_twin(
         r0, "SliderBody_MidPlateV2#1", load_case="case_a", load="load a",
@@ -197,7 +197,7 @@ def test_two_load_cases_share_one_dmesh_set(tmp_path):
 
 
 def test_export_self_checks_fail_loudly_and_u32_threshold():
-    r0 = fe_api.load("c0202d8cbd85769c")  # CAD-RESYNC-MOUNT: the registered study on the current set (was f0ecc4a2, 12-21 plates)
+    r0 = fe_api.load("4a44accc12dfc909")  # CAD-RESYNC-BOW: the registered study on the current set (was c0202d8c, 12-27; f0ecc4a2, 12-21 plates)
     f0 = r0.fields()
     nodes = f0["nodes"].copy()
     tets = f0["tets"][f0["body"] == 0]
@@ -283,7 +283,7 @@ def test_api_catalogue_range_206_lite_ratio_and_v11_fallback(tmp_path):
     cat = client.get("/api/fe_fields").json()
     mid = next(f for f in cat["fields"] if f["part"] == "SliderBody_MidPlateV2#1")
     dm = mid["display_mesh"]
-    assert dm["n_lite"] == 13937 and dm["n_full"] == 55826   # CAD-RESYNC-MOUNT 12-27 (f0ecc4a2: 14841 / 59442; 37470a4b: 15343 / 61450)
+    assert dm["n_lite"] == 13983 and dm["n_full"] == 56010   # CAD-RESYNC-BOW 12-29 (12-27: 13937 / 55826; f0ecc4a2: 14841 / 59442; 37470a4b: 15343 / 61450)
     for k in ("meta", "pos", "lite", "full", "u", "vm"):
         assert "?k=" in dm["urls"][k]
         r = client.get(dm["urls"][k])

@@ -1,0 +1,82 @@
+{
+ "format": "TWIN-MESH cam mass record (the fields px2_twin.twin.build.cam_mass_overrides reads, in TWIN-1C's layout): mass_g, material, density, volume and part_frame com_mm / I_axle_gmm2 (inertia about the part z axis through the origin = the axle bore).",
+ "units": {
+  "mass": "g",
+  "length": "mm",
+  "inertia": "g*mm^2"
+ },
+ "source": {
+  "task": "CAD-RESYNC-BOW",
+  "date": "2026-12-29",
+  "cad": "LeftCam.SLDPRT / MirrorLeftCam.SLDPRT as saved 12-28. Mass, volume, CoM: SolidWorks, read-only 12-29 (sw_export.json); inertia: OpenCASCADE on its STEP",
+  "provenance": {
+   "geometry": "CAD",
+   "mass_com_inertia": "assumed",
+   "density": "assumed",
+   "note": "CAD volume x SolidWorks database density (7075-T6 2.81 g/cm3); nothing weighed"
+  },
+  "replaces": "data/cad_exports/2026-12-25_CAD-RESYNC-LAST_cam/cam_mass_properties.json in p2_sized"
+ },
+ "components": {
+  "A. Cam-1/LeftCam-1": {
+   "file": "Components/LeftCam.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "group": "cam_left",
+   "mass_g": 19.368121,
+   "material": "7075-T6 (SN)",
+   "density_g_cm3": 2.81,
+   "volume_mm3": 6892.5698,
+   "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62",
+   "part_frame": {
+    "com_mm": [
+     -5.96828,
+     1.96379,
+     0.84665
+    ],
+    "I_axle_gmm2": 6957.079,
+    "I_axle_source": "OpenCASCADE on the STEP of the saved part (docs/cad/CAD-RESYNC-BOW/derived_files.py cam; the same on the 12-24 cam: 6968.33, SolidWorks 6968.31)",
+    "Izz_com_gmm2": 6191.918
+   },
+   "was_CAD-RESYNC-LAST": {
+    "mass_g": 19.387519,
+    "I_axle_gmm2": 6968.306,
+    "com_mm": [
+     -5.97882,
+     1.97933,
+     0.84972
+    ]
+   }
+  },
+  "MirrorA. Cam-3/MirrorLeftCam-1": {
+   "file": "Components/MirrorLeftCam.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "group": "cam_right",
+   "mass_g": 19.368326,
+   "material": "7075-T6 (SN)",
+   "density_g_cm3": 2.81,
+   "volume_mm3": 6892.6426,
+   "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e",
+   "part_frame": {
+    "com_mm": [
+     -5.96831,
+     1.96219,
+     -0.84666
+    ],
+    "I_axle_gmm2": 6957.95,
+    "I_axle_source": "OpenCASCADE on the STEP of the saved part (docs/cad/CAD-RESYNC-BOW/derived_files.py cam; the same on the 12-24 cam: 6968.33, SolidWorks 6968.31)",
+    "Izz_com_gmm2": 6193.665
+   },
+   "was_CAD-RESYNC-LAST": {
+    "mass_g": 19.387724,
+    "I_axle_gmm2": 6968.975,
+    "com_mm": [
+     -5.97885,
+     1.97774,
+     -0.84974
+    ]
+   }
+  }
+ }
+}

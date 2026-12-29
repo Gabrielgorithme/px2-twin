@@ -1,0 +1,1724 @@
+{
+ "supersedes": [
+  {
+   "part": "LimbClamp#1",
+   "load_case": "shot_190gr_E37_axle2020",
+   "why": "solved on the part before the edits of 12-28 and 12-29; replaced by the entry below (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "Tensioner#1",
+   "load_case": "shot_190gr_1416N_m8",
+   "why": "solved on the part before the edits of 12-28 and 12-29; replaced by the entry below (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "Tensioner#1",
+   "load_case": "latched_580N_m8",
+   "why": "solved on the part before the edits of 12-28 and 12-29; replaced by the entry below (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "Tensioner#1",
+   "load_case": "dry_fire_5050N_m8",
+   "why": "solved on the part before the edits of 12-28 and 12-29; replaced by the entry below (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "PlateSliderV3#1",
+   "load_case": "latched_rear_stop_E40_cock",
+   "why": "solved on the part before the edits of 12-28 and 12-29; replaced by the entry below (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "EccentricBush#1",
+   "load_case": "trigger_overtravel_45N_bush",
+   "why": "solved on the part before the edits of 12-28 and 12-29; replaced by the entry below (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "PlateSliderV3_M#1",
+   "load_case": "latched_rear_stop_E40_rounds_1222",
+   "why": "solved on the part before the edits of 12-28 and 12-29; replaced by the entry below (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "FrontLimbHolder#1",
+   "load_case": "latched_E40",
+   "why": "a 4 mm holder of 6061: since 12-29 it is 6 mm of 7075 with rounds and four M4 (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "FrontLimbHolder#1",
+   "load_case": "shot_154gr_E40",
+   "why": "a 4 mm holder of 6061: since 12-29 it is 6 mm of 7075 with rounds and four M4 (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "FrontLimbHolder#1",
+   "load_case": "dry_fire_EA300_E40",
+   "why": "a 4 mm holder of 6061: since 12-29 it is 6 mm of 7075 with rounds and four M4 (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "FrontLimbHolder#2",
+   "load_case": "latched_E40",
+   "why": "a 4 mm holder of 6061: since 12-29 it is 6 mm of 7075 with rounds and four M4 (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "FrontLimbHolder#2",
+   "load_case": "shot_154gr_E40",
+   "why": "a 4 mm holder of 6061: since 12-29 it is 6 mm of 7075 with rounds and four M4 (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "FrontLimbHolder#2",
+   "load_case": "dry_fire_EA300_E40",
+   "why": "a 4 mm holder of 6061: since 12-29 it is 6 mm of 7075 with rounds and four M4 (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "TopCylLimbRetainer#1",
+   "load_case": "latched_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "TopCylLimbRetainer#1",
+   "load_case": "shot_154gr_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "TopCylLimbRetainer#1",
+   "load_case": "dry_fire_EA300_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "BottomCylLimbRetainer#1",
+   "load_case": "latched_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "BottomCylLimbRetainer#1",
+   "load_case": "shot_154gr_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "BottomCylLimbRetainer#1",
+   "load_case": "dry_fire_EA300_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "TopCylLimbRetainer#3",
+   "load_case": "latched_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "TopCylLimbRetainer#3",
+   "load_case": "shot_154gr_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "TopCylLimbRetainer#3",
+   "load_case": "dry_fire_EA300_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "BottomCylLimbRetainer#2",
+   "load_case": "latched_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "BottomCylLimbRetainer#2",
+   "load_case": "shot_154gr_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "BottomCylLimbRetainer#2",
+   "load_case": "dry_fire_EA300_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "RiserLeft#1",
+   "load_case": "latched_E40",
+   "why": "its one judged spot (26 to 31 MPa, u 0.07) lay in the front post's old seat, redrawn 12-29; solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "RiserLeft#1",
+   "load_case": "shot_154gr_E40",
+   "why": "its one judged spot (26 to 31 MPa, u 0.07) lay in the front post's old seat, redrawn 12-29; solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "RiserRight#1",
+   "load_case": "latched_E40",
+   "why": "its one judged spot (26 to 31 MPa, u 0.07) lay in the front post's old seat, redrawn 12-29; solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "RiserRight#1",
+   "load_case": "shot_154gr_E40",
+   "why": "its one judged spot (26 to 31 MPa, u 0.07) lay in the front post's old seat, redrawn 12-29; solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "RiserLeft#1",
+   "load_case": "dry_fire_EA300_E40",
+   "why": "the riser before the rear pin holes (12-27) and the front posts' pins and flat (12-29); solved again on the new shape (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "RiserRight#1",
+   "load_case": "dry_fire_EA300_E40",
+   "why": "the riser before the rear pin holes (12-27) and the front posts' pins and flat (12-29); solved again on the new shape (CAD-RESYNC-BOW)"
+  }
+ ],
+ "entries": [
+  {
+   "part": "LimbClamp#1",
+   "rotate_B": {
+    "R": [
+     [
+      -0.994933983,
+      -0.10053044,
+      -3.449e-06
+     ],
+     [
+      0.10053044,
+      -0.994933983,
+      -2e-09
+     ],
+     [
+      -3.431e-06,
+      -3.48e-07,
+      1.0
+     ]
+    ],
+    "about": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+   },
+   "translate_B": [
+    -56.131257,
+    77.151773,
+    45.00075
+   ],
+   "body": 0,
+   "fe_key": "7d7c6d03035c64c2",
+   "load_case": "shot_190gr_E37_axle2020_solid",
+   "case_group": "shot_peak",
+   "allowable_MPa": 338.0,
+   "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
+   "load": "axle 2020 N in the design shot (190 gr, limb E 37)",
+   "source": "BOW-EDITS-CAD's contact solve of the one-piece clamp as saved in his CAD, solved again with a finer mesh over the hole (docs/cad/CAD-RESYNC-BOW/clamp_solve.py). Largest tension at the hole's floor 210 MPa here, 223 in the first solve, which is the one judged (u 0.66)",
+   "scaling": {
+    "mode": "none",
+    "channel": "axle_N",
+    "ref_load_N": 2020.0,
+    "ref_source": "docs/ballistics/cord/loads.json",
+    "valid_u_max": 1.0,
+    "note": "the axle presses on a small patch that grows with the load: solved at 2020 N only"
+   },
+   "not_converged": [
+    {
+     "where": "the patch the axle presses at its hole's floor",
+     "at_B": [
+      11.5,
+      -5.5,
+      -9.9
+     ],
+     "radius_mm": 3.0,
+     "note": "contact pressure under the axle, all compression: the accepted mark, not judged on von Mises (docs/handoffs/BOW-EDITS-CAD.md)"
+    },
+    {
+     "where": "the patch the axle presses, far edge",
+     "at_B": [
+      13.0,
+      -7.4,
+      -9.8
+     ],
+     "radius_mm": 1.7,
+     "note": "contact pressure under the axle, all compression: the accepted mark, not judged on von Mises (docs/handoffs/BOW-EDITS-CAD.md)"
+    },
+    {
+     "where": "the hole's mouth, where the bent axle presses",
+     "at_B": [
+      8.6,
+      -9.9,
+      -16.0
+     ],
+     "radius_mm": 2.8,
+     "note": "contact pressure under the axle, all compression: the accepted mark, not judged on von Mises (docs/handoffs/BOW-EDITS-CAD.md)"
+    },
+    {
+     "where": "the solve's own hold at the outer corner (not a real load)",
+     "at_B": [
+      19.0,
+      -5.2,
+      -16.6
+     ],
+     "radius_mm": 3.2,
+     "note": "a small ball is kept from drifting there; nothing on the crossbow does"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field",
+   "peak_to_nearest_vertex": "fe_node",
+   "mirror_parts": [
+    {
+     "part": "LimbClamp_Lower#1",
+     "mirror_z": 0.0,
+     "rotate_B": {
+      "R": [
+       [
+        -0.994933983,
+        -0.10053044,
+        3.449e-06
+       ],
+       [
+        0.10053044,
+        -0.994933983,
+        2e-09
+       ],
+       [
+        3.431e-06,
+        3.48e-07,
+        1.0
+       ]
+      ],
+      "about": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fit": "the upper clamp's place, mirrored about z 23.4007"
+     },
+     "translate_B": [
+      -56.131257,
+      77.151773,
+      1.80065
+     ]
+    },
+    {
+     "part": "MirrorLimbClamp#1",
+     "mirror_z": 0.0,
+     "rotate_B": {
+      "R": [
+       [
+        -0.994933983,
+        -0.10053044,
+        3.449e-06
+       ],
+       [
+        -0.10053044,
+        0.994933983,
+        -2e-09
+       ],
+       [
+        -3.431e-06,
+        -3.48e-07,
+        -1.0
+       ]
+      ],
+      "about": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+     },
+     "translate_B": [
+      -56.131257,
+      -77.251713,
+      45.00075
+     ]
+    },
+    {
+     "part": "MirrorLimbClamp1_Lower#1",
+     "mirror_y": true,
+     "mirror_z": 0.0,
+     "rotate_B": {
+      "R": [
+       [
+        -0.994933983,
+        0.10053044,
+        3.449e-06
+       ],
+       [
+        -0.10053044,
+        -0.994933983,
+        -2e-09
+       ],
+       [
+        3.431e-06,
+        -3.48e-07,
+        1.0
+       ]
+      ],
+      "about": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fit": "the upper clamp's place, mirrored about z 23.4007 and y -0.05"
+     },
+     "translate_B": [
+      -56.131257,
+      -77.251773,
+      1.80065
+     ]
+    }
+   ]
+  },
+  {
+   "part": "Tensioner#1",
+   "sym_y": -0.05,
+   "body": 0,
+   "fe_key": "f30d29475d4e6665",
+   "load_case": "shot_190gr_1416N_chamfer",
+   "case_group": "shot_peak",
+   "allowable_MPa": 338.0,
+   "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
+   "load": "cable 1416 N, direction [0.753, 0.658], the design shot (190 gr, limb E 37); solved on the arm alone",
+   "source": "the arm alone, linear, on his part of 12-29, docs/cad/CAD-RESYNC-BOW/tensioner_solve.py shot; one density",
+   "scaling": {
+    "mode": "linear",
+    "channel": "Ts_N",
+    "ref_load_N": 1415.75,
+    "ref_source": "docs/cad/CAD-RESYNC-BOW/tensioner_solve.json",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic, away from the knob joint"
+   },
+   "not_converged": [
+    {
+     "where": "knob joint (1 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      9.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (1 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      9.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (2 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      14.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (2 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      14.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (3 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      19.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (3 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      19.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "edge of the held face, +y side",
+     "at_B": [
+      -230.54,
+      10.5,
+      22.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
+    },
+    {
+     "where": "edge of the held face, -y side",
+     "at_B": [
+      -230.54,
+      -10.6,
+      22.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "Half model (cut at y -0.05): the twin-vertex field is drawn on both halves, as for the fields it replaces.",
+   "peak_to_nearest_vertex": "bore_wall"
+  },
+  {
+   "part": "Tensioner#1",
+   "sym_y": -0.05,
+   "body": 0,
+   "fe_key": "75c7d58856e9377c",
+   "load_case": "latched_580N_chamfer",
+   "case_group": "latched",
+   "allowable_MPa": 338.0,
+   "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
+   "load": "cable 580 N, direction [0.904, 0.427], bow latched; solved on the arm alone",
+   "source": "the arm alone, linear, on his part of 12-29, docs/cad/CAD-RESYNC-BOW/tensioner_solve.py latched; one density",
+   "scaling": {
+    "mode": "linear",
+    "channel": "Ts_N",
+    "ref_load_N": 579.64,
+    "ref_source": "docs/cad/CAD-RESYNC-BOW/tensioner_solve.json",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic, away from the knob joint"
+   },
+   "not_converged": [
+    {
+     "where": "knob joint (1 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      9.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (1 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      9.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (2 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      14.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (2 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      14.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (3 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      19.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (3 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      19.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "edge of the held face, +y side",
+     "at_B": [
+      -230.54,
+      10.5,
+      22.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
+    },
+    {
+     "where": "edge of the held face, -y side",
+     "at_B": [
+      -230.54,
+      -10.6,
+      22.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "Half model (cut at y -0.05): the twin-vertex field is drawn on both halves, as for the fields it replaces.",
+   "peak_to_nearest_vertex": "bore_wall"
+  },
+  {
+   "part": "Tensioner#1",
+   "sym_y": -0.05,
+   "body": 0,
+   "fe_key": "88edd35c603229f1",
+   "load_case": "dry_fire_5050N_chamfer",
+   "case_group": "dry_fire",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "load": "cable 5050 N, direction [0.753, 0.658], one dry fire (rule 28); solved on the arm alone",
+   "source": "the arm alone, linear, on his part of 12-29, docs/cad/CAD-RESYNC-BOW/tensioner_solve.py dry; one density. Rear corner 317 MPa here, 359 in the contact solve of the whole joint on two meshes, which is the one judged (u 0.78, docs/dryfire/parts/chamfer.json)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "Ts_N",
+    "ref_load_N": 5050.0,
+    "ref_source": "docs/cad/CAD-RESYNC-BOW/tensioner_solve.json",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic, away from the knob joint"
+   },
+   "not_converged": [
+    {
+     "where": "knob joint (1 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      9.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (1 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      9.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (2 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      14.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (2 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      14.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (3 of 3), +y side",
+     "at_B": [
+      -189.5,
+      38.55,
+      19.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "knob joint (3 of 3), -y side",
+     "at_B": [
+      -189.5,
+      -38.65,
+      19.0
+     ],
+     "radius_mm": 12.0,
+     "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"
+    },
+    {
+     "where": "edge of the held face, +y side",
+     "at_B": [
+      -230.54,
+      10.5,
+      22.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
+    },
+    {
+     "where": "edge of the held face, -y side",
+     "at_B": [
+      -230.54,
+      -10.6,
+      22.0
+     ],
+     "radius_mm": 2.0,
+     "note": "the model holds the arm's root rigidly at the handle: a mark of the hold, not a stress of the part"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "Half model (cut at y -0.05): the twin-vertex field is drawn on both halves, as for the fields it replaces.",
+   "peak_to_nearest_vertex": "bore_wall"
+  },
+  {
+   "part": "PlateSliderV3#1",
+   "translate_B": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "body": 0,
+   "fe_key": "035e8a2f100a9a8e",
+   "load_case": "latched_rear_stop_E37_tooth",
+   "case_group": "latched",
+   "allowable_MPa": 338.0,
+   "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
+   "load": "string on the tooth, 208.7 N back and 144.0 N inward per side; rear stop, limb E 37",
+   "source": "CARRIAGE-TOOTH-CAD: the plate as saved 12-29, docs/cad/CARRIAGE-TOOTH-CAD/fe_final.json L, two densities; lane corner 209 MPa, u 0.62",
+   "scaling": {
+    "mode": "linear",
+    "channel": "hook_N",
+    "ref_load_N": 417.4,
+    "ref_source": "docs/cad/CARRIAGE-TOOTH-CAD/fe_final.json",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "tooth load is the string on the hooks per side"
+   },
+   "not_converged": [],
+   "display_mesh": false,
+   "display_mesh_note": "drawn on the twin's own vertices, as the field it replaces",
+   "peak_to_nearest_vertex": "fe_node"
+  },
+  {
+   "part": "PlateSliderV3_M#1",
+   "translate_B": [
+    0.0,
+    -0.1,
+    0.0
+   ],
+   "body": 0,
+   "fe_key": "70d39c82ecc48188",
+   "load_case": "latched_rear_stop_E37_tooth",
+   "case_group": "latched",
+   "allowable_MPa": 338.0,
+   "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
+   "load": "string on the tooth, 208.7 N back and 144.0 N inward per side; rear stop, limb E 37",
+   "source": "CARRIAGE-TOOTH-CAD: the plate as saved 12-29, docs/cad/CARRIAGE-TOOTH-CAD/fe_final.json R, two densities; lane corner 262 MPa, u 0.78",
+   "scaling": {
+    "mode": "linear",
+    "channel": "hook_N",
+    "ref_load_N": 417.4,
+    "ref_source": "docs/cad/CARRIAGE-TOOTH-CAD/fe_final.json",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "tooth load is the string on the hooks per side"
+   },
+   "not_converged": [],
+   "display_mesh": false,
+   "display_mesh_note": "drawn on the twin's own vertices, as the field it replaces",
+   "peak_to_nearest_vertex": "fe_node"
+  },
+  {
+   "part": "EccentricBush#1",
+   "body": 0,
+   "fe_key": "2b347b271d7397e8",
+   "load_case": "trigger_overtravel_45N_bush_slot",
+   "case_group": "shot_peak",
+   "mirror_parts": [
+    "EccentricBush#2"
+   ],
+   "display_mesh": false,
+   "load": "safety-stop bolt on the bore at the 45 N trigger-pull cap: 200 N on the bolt, 100 N per bush (TRIG-HW s2), cosine bearing along z; outer surface held in the OutPlateV2 hole",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "source": "docs/cad/CAD-RESYNC-BOW/bush_solve.py: FE-KNOB's load on the bush with one straight slot, saved 12-28; 8.1 MPa, u 0.02, last refinement +12 % (far below any limit)",
+   "scaling": {
+    "mode": "none",
+    "note": "the bolt load has no twin channel (trigger pull force): baked at the 45 N pull cap; the 150 N yank is 3.335 x (handoff)",
+    "unloaded_holders": [
+     "brace",
+     "carriage",
+     "nut"
+    ],
+    "unloaded_note": "TWIN-FE-TIME: the safety-stop bolt is touched only past the trigger's break; while the string is at brace, on the carriage or on the nut it carries no load (rest colour); from the release on the overtravel load is not in the sims (no data)"
+   },
+   "not_converged": [],
+   "peak_to_nearest_vertex": "fe_node",
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
+  },
+  {
+   "part": "TopCylLimbRetainer#1",
+   "rotate_B": {
+    "R": [
+     [
+      0.965925825,
+      -0.258819049,
+      -3.448e-06
+     ],
+     [
+      0.258819049,
+      0.965925825,
+      -1e-09
+     ],
+     [
+      3.331e-06,
+      -8.91e-07,
+      1.0
+     ]
+    ],
+    "about": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+   },
+   "translate_B": [
+    -269.802662,
+    69.949977,
+    23.40047
+   ],
+   "body": 0,
+   "fe_key": "4108289171cb2b14",
+   "load_case": "latched_1143N_pins",
+   "case_group": "latched",
+   "allowable_MPa": 264.0,
+   "allowable_name": "6061-T6, 25 000 cycles, 264 MPa (assumed)",
+   "load": "limb's push 1143 N on the crown, bow latched, hardest cushion (assumed); M5 at 5 kN",
+   "source": "docs/cad/CAD-RESYNC-BOW/limb_root_solve.py post_top_latched_b: contact on two pins, no friction, on the saved part; two densities. The strip under 0.1 mm deep where the pin's end presses, which Gabriel accepted on 12-28, is marked, not judged here (docs/handoffs/POST-ONE-KIND.md)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 802.0,
+    "ref_source": "docs/cad/CAD-RESYNC-BOW/limb_root.json",
+    "valid_u_max": 1.0,
+    "note": "contact: solved at this push only"
+   },
+   "not_converged": [
+    {
+     "where": "strip where the pin's end presses the hole's wall",
+     "at_B": [
+      7.5,
+      4.5,
+      6.35
+     ],
+     "radius_mm": 1.25,
+     "note": "line contact: reads higher the finer the mesh (171 to 234 MPa here). Judged in the yielding cut-out: a mark under 0.1 mm deep, accepted by Gabriel 12-28; 179 MPa, u 0.65, 0.2 mm beside it (docs/handoffs/RETAINER-FLAT.md)"
+    }
+   ],
+   "peak_to_nearest_vertex": "bore_wall",
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field",
+   "mirror_parts": [
+    {
+     "part": "TopCylLimbRetainer#2",
+     "mirror_y": true,
+     "rotate_B": {
+      "R": [
+       [
+        0.965925825,
+        0.258819049,
+        -3.448e-06
+       ],
+       [
+        -0.258819049,
+        0.965925825,
+        1e-09
+       ],
+       [
+        3.331e-06,
+        8.91e-07,
+        1.0
+       ]
+      ],
+      "about": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+     },
+     "translate_B": [
+      -269.802662,
+      -70.049977,
+      23.40047
+     ]
+    }
+   ]
+  },
+  {
+   "part": "TopCylLimbRetainer#1",
+   "rotate_B": {
+    "R": [
+     [
+      0.965925825,
+      -0.258819049,
+      -3.448e-06
+     ],
+     [
+      0.258819049,
+      0.965925825,
+      -1e-09
+     ],
+     [
+      3.331e-06,
+      -8.91e-07,
+      1.0
+     ]
+    ],
+    "about": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+   },
+   "translate_B": [
+    -269.802662,
+    69.949977,
+    23.40047
+   ],
+   "body": 0,
+   "fe_key": "54b7f4a356131cbc",
+   "load_case": "shot_1308N_pins",
+   "case_group": "shot_peak",
+   "allowable_MPa": 264.0,
+   "allowable_name": "6061-T6, 25 000 cycles, 264 MPa (assumed)",
+   "load": "limb's push 1308 N on the crown, design shot (190 gr, limb E 37), hardest cushion (assumed); M5 at 5 kN",
+   "source": "docs/cad/CAD-RESYNC-BOW/limb_root_solve.py post_top_shot_b: contact on two pins, no friction, on the saved part; two densities. The strip under 0.1 mm deep where the pin's end presses, which Gabriel accepted on 12-28, is marked, not judged here (docs/handoffs/POST-ONE-KIND.md)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 1164.0,
+    "ref_source": "docs/cad/CAD-RESYNC-BOW/limb_root.json",
+    "valid_u_max": 1.0,
+    "note": "contact: solved at this push only"
+   },
+   "not_converged": [
+    {
+     "where": "strip where the pin's end presses the hole's wall",
+     "at_B": [
+      7.5,
+      4.5,
+      6.35
+     ],
+     "radius_mm": 1.25,
+     "note": "line contact: reads higher the finer the mesh (171 to 234 MPa here). Judged in the yielding cut-out: a mark under 0.1 mm deep, accepted by Gabriel 12-28; 179 MPa, u 0.65, 0.2 mm beside it (docs/handoffs/RETAINER-FLAT.md)"
+    }
+   ],
+   "peak_to_nearest_vertex": "bore_wall",
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field",
+   "mirror_parts": [
+    {
+     "part": "TopCylLimbRetainer#2",
+     "mirror_y": true,
+     "rotate_B": {
+      "R": [
+       [
+        0.965925825,
+        0.258819049,
+        -3.448e-06
+       ],
+       [
+        -0.258819049,
+        0.965925825,
+        1e-09
+       ],
+       [
+        3.331e-06,
+        8.91e-07,
+        1.0
+       ]
+      ],
+      "about": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+     },
+     "translate_B": [
+      -269.802662,
+      -70.049977,
+      23.40047
+     ]
+    }
+   ]
+  },
+  {
+   "part": "TopCylLimbRetainer#1",
+   "rotate_B": {
+    "R": [
+     [
+      0.965925825,
+      -0.258819049,
+      -3.448e-06
+     ],
+     [
+      0.258819049,
+      0.965925825,
+      -1e-09
+     ],
+     [
+      3.331e-06,
+      -8.91e-07,
+      1.0
+     ]
+    ],
+    "about": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+   },
+   "translate_B": [
+    -269.802662,
+    69.949977,
+    23.40047
+   ],
+   "body": 0,
+   "fe_key": "9a8aadcb4c089bed",
+   "load_case": "dry_1540N_pins",
+   "case_group": "dry_fire",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 yield 276 MPa",
+   "load": "limb's push 1540 N on the crown, one dry fire, hardest cushion (assumed); M5 at 5 kN",
+   "source": "docs/cad/CAD-RESYNC-BOW/limb_root_solve.py post_top_dry_b: contact on two pins, no friction, on the saved part; two densities. The strip under 0.1 mm deep where the pin's end presses, which Gabriel accepted on 12-28, is marked, not judged here (docs/handoffs/POST-ONE-KIND.md)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 3920.0,
+    "ref_source": "docs/cad/CAD-RESYNC-BOW/limb_root.json",
+    "valid_u_max": 1.0,
+    "note": "contact: solved at this push only"
+   },
+   "not_converged": [
+    {
+     "where": "strip where the pin's end presses the hole's wall",
+     "at_B": [
+      7.5,
+      4.5,
+      6.35
+     ],
+     "radius_mm": 1.25,
+     "note": "line contact: reads higher the finer the mesh (171 to 234 MPa here). Judged in the yielding cut-out: a mark under 0.1 mm deep, accepted by Gabriel 12-28; 179 MPa, u 0.65, 0.2 mm beside it (docs/handoffs/RETAINER-FLAT.md)"
+    }
+   ],
+   "peak_to_nearest_vertex": "bore_wall",
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field",
+   "mirror_parts": [
+    {
+     "part": "TopCylLimbRetainer#2",
+     "mirror_y": true,
+     "rotate_B": {
+      "R": [
+       [
+        0.965925825,
+        0.258819049,
+        -3.448e-06
+       ],
+       [
+        -0.258819049,
+        0.965925825,
+        1e-09
+       ],
+       [
+        3.331e-06,
+        8.91e-07,
+        1.0
+       ]
+      ],
+      "about": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+     },
+     "translate_B": [
+      -269.802662,
+      -70.049977,
+      23.40047
+     ]
+    }
+   ]
+  },
+  {
+   "part": "BottomCylLimbRetainer#1",
+   "mirror_z": 0.0,
+   "rotate_B": {
+    "R": [
+     [
+      0.965925825,
+      -0.258819049,
+      3.448e-06
+     ],
+     [
+      0.258819049,
+      0.965925825,
+      1e-09
+     ],
+     [
+      -3.331e-06,
+      8.91e-07,
+      1.0
+     ]
+    ],
+    "about": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+   },
+   "translate_B": [
+    -269.802662,
+    69.949977,
+    23.39953
+   ],
+   "body": 0,
+   "fe_key": "8353f98876b99275",
+   "load_case": "latched_1143N_pins",
+   "case_group": "latched",
+   "allowable_MPa": 264.0,
+   "allowable_name": "6061-T6, 25 000 cycles, 264 MPa (assumed)",
+   "load": "limb's push 1143 N on the crown, bow latched, hardest cushion (assumed); M5 at 5 kN",
+   "source": "docs/cad/CAD-RESYNC-BOW/limb_root_solve.py post_bottom_latched_b: contact on two pins, no friction, on the saved part; two densities. The strip under 0.1 mm deep where the pin's end presses, which Gabriel accepted on 12-28, is marked, not judged here (docs/handoffs/POST-ONE-KIND.md)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 802.0,
+    "ref_source": "docs/cad/CAD-RESYNC-BOW/limb_root.json",
+    "valid_u_max": 1.0,
+    "note": "contact: solved at this push only"
+   },
+   "not_converged": [
+    {
+     "where": "strip where the pin's end presses the hole's wall",
+     "at_B": [
+      7.5,
+      4.5,
+      6.35
+     ],
+     "radius_mm": 1.25,
+     "note": "line contact: reads higher the finer the mesh (171 to 234 MPa here). Judged in the yielding cut-out: a mark under 0.1 mm deep, accepted by Gabriel 12-28; 179 MPa, u 0.65, 0.2 mm beside it (docs/handoffs/RETAINER-FLAT.md)"
+    }
+   ],
+   "peak_to_nearest_vertex": "bore_wall",
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field",
+   "mirror_parts": [
+    {
+     "part": "BottomCylLimbRetainer#2",
+     "mirror_y": true,
+     "mirror_z": 0.0,
+     "rotate_B": {
+      "R": [
+       [
+        0.965925825,
+        0.258819049,
+        3.448e-06
+       ],
+       [
+        -0.258819049,
+        0.965925825,
+        -1e-09
+       ],
+       [
+        -3.331e-06,
+        -8.91e-07,
+        1.0
+       ]
+      ],
+      "about": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+     },
+     "translate_B": [
+      -269.802662,
+      -70.049977,
+      23.39953
+     ]
+    }
+   ]
+  },
+  {
+   "part": "BottomCylLimbRetainer#1",
+   "mirror_z": 0.0,
+   "rotate_B": {
+    "R": [
+     [
+      0.965925825,
+      -0.258819049,
+      3.448e-06
+     ],
+     [
+      0.258819049,
+      0.965925825,
+      1e-09
+     ],
+     [
+      -3.331e-06,
+      8.91e-07,
+      1.0
+     ]
+    ],
+    "about": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+   },
+   "translate_B": [
+    -269.802662,
+    69.949977,
+    23.39953
+   ],
+   "body": 0,
+   "fe_key": "2ecbbed538e22bbf",
+   "load_case": "shot_1308N_pins",
+   "case_group": "shot_peak",
+   "allowable_MPa": 264.0,
+   "allowable_name": "6061-T6, 25 000 cycles, 264 MPa (assumed)",
+   "load": "limb's push 1308 N on the crown, design shot (190 gr, limb E 37), hardest cushion (assumed); M5 at 5 kN",
+   "source": "docs/cad/CAD-RESYNC-BOW/limb_root_solve.py post_bottom_shot_b: contact on two pins, no friction, on the saved part; two densities. The strip under 0.1 mm deep where the pin's end presses, which Gabriel accepted on 12-28, is marked, not judged here (docs/handoffs/POST-ONE-KIND.md)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 1164.0,
+    "ref_source": "docs/cad/CAD-RESYNC-BOW/limb_root.json",
+    "valid_u_max": 1.0,
+    "note": "contact: solved at this push only"
+   },
+   "not_converged": [
+    {
+     "where": "strip where the pin's end presses the hole's wall",
+     "at_B": [
+      7.5,
+      4.5,
+      6.35
+     ],
+     "radius_mm": 1.25,
+     "note": "line contact: reads higher the finer the mesh (171 to 234 MPa here). Judged in the yielding cut-out: a mark under 0.1 mm deep, accepted by Gabriel 12-28; 179 MPa, u 0.65, 0.2 mm beside it (docs/handoffs/RETAINER-FLAT.md)"
+    }
+   ],
+   "peak_to_nearest_vertex": "bore_wall",
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field",
+   "mirror_parts": [
+    {
+     "part": "BottomCylLimbRetainer#2",
+     "mirror_y": true,
+     "mirror_z": 0.0,
+     "rotate_B": {
+      "R": [
+       [
+        0.965925825,
+        0.258819049,
+        3.448e-06
+       ],
+       [
+        -0.258819049,
+        0.965925825,
+        -1e-09
+       ],
+       [
+        -3.331e-06,
+        -8.91e-07,
+        1.0
+       ]
+      ],
+      "about": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+     },
+     "translate_B": [
+      -269.802662,
+      -70.049977,
+      23.39953
+     ]
+    }
+   ]
+  },
+  {
+   "part": "BottomCylLimbRetainer#1",
+   "mirror_z": 0.0,
+   "rotate_B": {
+    "R": [
+     [
+      0.965925825,
+      -0.258819049,
+      3.448e-06
+     ],
+     [
+      0.258819049,
+      0.965925825,
+      1e-09
+     ],
+     [
+      -3.331e-06,
+      8.91e-07,
+      1.0
+     ]
+    ],
+    "about": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+   },
+   "translate_B": [
+    -269.802662,
+    69.949977,
+    23.39953
+   ],
+   "body": 0,
+   "fe_key": "02a643abf5695c49",
+   "load_case": "dry_1540N_pins",
+   "case_group": "dry_fire",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 yield 276 MPa",
+   "load": "limb's push 1540 N on the crown, one dry fire, hardest cushion (assumed); M5 at 5 kN",
+   "source": "docs/cad/CAD-RESYNC-BOW/limb_root_solve.py post_bottom_dry_b: contact on two pins, no friction, on the saved part; two densities. The strip under 0.1 mm deep where the pin's end presses, which Gabriel accepted on 12-28, is marked, not judged here (docs/handoffs/POST-ONE-KIND.md)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 3920.0,
+    "ref_source": "docs/cad/CAD-RESYNC-BOW/limb_root.json",
+    "valid_u_max": 1.0,
+    "note": "contact: solved at this push only"
+   },
+   "not_converged": [
+    {
+     "where": "strip where the pin's end presses the hole's wall",
+     "at_B": [
+      7.5,
+      4.5,
+      6.35
+     ],
+     "radius_mm": 1.25,
+     "note": "line contact: reads higher the finer the mesh (171 to 234 MPa here). Judged in the yielding cut-out: a mark under 0.1 mm deep, accepted by Gabriel 12-28; 179 MPa, u 0.65, 0.2 mm beside it (docs/handoffs/RETAINER-FLAT.md)"
+    }
+   ],
+   "peak_to_nearest_vertex": "bore_wall",
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field",
+   "mirror_parts": [
+    {
+     "part": "BottomCylLimbRetainer#2",
+     "mirror_y": true,
+     "mirror_z": 0.0,
+     "rotate_B": {
+      "R": [
+       [
+        0.965925825,
+        0.258819049,
+        3.448e-06
+       ],
+       [
+        -0.258819049,
+        0.965925825,
+        -1e-09
+       ],
+       [
+        -3.331e-06,
+        -8.91e-07,
+        1.0
+       ]
+      ],
+      "about": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+     },
+     "translate_B": [
+      -269.802662,
+      -70.049977,
+      23.39953
+     ]
+    }
+   ]
+  },
+  {
+   "part": "FrontLimbHolder#1",
+   "rotate_B": {
+    "R": [
+     [
+      3.448e-06,
+      0.965925825,
+      0.258819049
+     ],
+     [
+      1e-09,
+      0.258819049,
+      -0.965925825
+     ],
+     [
+      -1.0,
+      3.331e-06,
+      8.91e-07
+     ]
+    ],
+    "about": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+   },
+   "translate_B": [
+    -278.65952,
+    89.83527,
+    23.39999
+   ],
+   "body": 0,
+   "fe_key": "fsb38a46f0a373fe",
+   "load_case": "latched_765N_6mm",
+   "case_group": "latched",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "load": "765 N on each cushion, the worst of full draw, shot and dry fire (this load's own: 707 N), hardest cushion (assumed); two M4 at 2.69 kN",
+   "source": "FEWER-SCREWS' contact solve of this shape (pock3_two:both:2690:el52:a, docs/fe/fewer_screws/front_results.json), a quarter completed by its mirror images; two densities, 379 and 388 MPa at the hole's edge. Judged on yield: most of it is the screws' steady squeeze; 25 000 shots between rest and here u 0.50 (hand)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 802.0,
+    "ref_source": "docs/cad/CAD-RESYNC-BOW/limb_root.json",
+    "valid_u_max": 1.0,
+    "note": "contact and tightened screws: solved at this push only"
+   },
+   "not_converged": [],
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field",
+   "peak_to_nearest_vertex": "bore_wall",
+   "mirror_parts": [
+    {
+     "part": "FrontLimbHolder#2",
+     "rotate_B": {
+      "R": [
+       [
+        -3.448e-06,
+        0.965925825,
+        0.258819049
+       ],
+       [
+        1e-09,
+        -0.258819049,
+        0.965925825
+       ],
+       [
+        1.0,
+        3.331e-06,
+        8.91e-07
+       ]
+      ],
+      "about": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+     },
+     "translate_B": [
+      -278.65952,
+      -89.93521,
+      23.39999
+     ]
+    }
+   ]
+  },
+  {
+   "part": "FrontLimbHolder#1",
+   "rotate_B": {
+    "R": [
+     [
+      3.448e-06,
+      0.965925825,
+      0.258819049
+     ],
+     [
+      1e-09,
+      0.258819049,
+      -0.965925825
+     ],
+     [
+      -1.0,
+      3.331e-06,
+      8.91e-07
+     ]
+    ],
+    "about": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+   },
+   "translate_B": [
+    -278.65952,
+    89.83527,
+    23.39999
+   ],
+   "body": 0,
+   "fe_key": "fsb38a46f0a373fe",
+   "load_case": "shot_765N_6mm",
+   "case_group": "shot_peak",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "load": "765 N on each cushion, the worst of full draw, shot and dry fire (this load's own: 720 N), hardest cushion (assumed); two M4 at 2.69 kN",
+   "source": "FEWER-SCREWS' contact solve of this shape (pock3_two:both:2690:el52:a, docs/fe/fewer_screws/front_results.json), a quarter completed by its mirror images; two densities, 379 and 388 MPa at the hole's edge. Judged on yield: most of it is the screws' steady squeeze; 25 000 shots between rest and here u 0.50 (hand)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 1164.0,
+    "ref_source": "docs/cad/CAD-RESYNC-BOW/limb_root.json",
+    "valid_u_max": 1.0,
+    "note": "contact and tightened screws: solved at this push only"
+   },
+   "not_converged": [],
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field",
+   "peak_to_nearest_vertex": "bore_wall",
+   "mirror_parts": [
+    {
+     "part": "FrontLimbHolder#2",
+     "rotate_B": {
+      "R": [
+       [
+        -3.448e-06,
+        0.965925825,
+        0.258819049
+       ],
+       [
+        1e-09,
+        -0.258819049,
+        0.965925825
+       ],
+       [
+        1.0,
+        3.331e-06,
+        8.91e-07
+       ]
+      ],
+      "about": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+     },
+     "translate_B": [
+      -278.65952,
+      -89.93521,
+      23.39999
+     ]
+    }
+   ]
+  },
+  {
+   "part": "FrontLimbHolder#1",
+   "rotate_B": {
+    "R": [
+     [
+      3.448e-06,
+      0.965925825,
+      0.258819049
+     ],
+     [
+      1e-09,
+      0.258819049,
+      -0.965925825
+     ],
+     [
+      -1.0,
+      3.331e-06,
+      8.91e-07
+     ]
+    ],
+    "about": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+   },
+   "translate_B": [
+    -278.65952,
+    89.83527,
+    23.39999
+   ],
+   "body": 0,
+   "fe_key": "fsb38a46f0a373fe",
+   "load_case": "dry_765N_6mm",
+   "case_group": "dry_fire",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "load": "765 N on each cushion, the worst of full draw, shot and dry fire (this load's own: 741 N), hardest cushion (assumed); two M4 at 2.69 kN",
+   "source": "FEWER-SCREWS' contact solve of this shape (pock3_two:both:2690:el52:a, docs/fe/fewer_screws/front_results.json), a quarter completed by its mirror images; two densities, 379 and 388 MPa at the hole's edge. Judged on yield: most of it is the screws' steady squeeze; 25 000 shots between rest and here u 0.50 (hand)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 3920.0,
+    "ref_source": "docs/cad/CAD-RESYNC-BOW/limb_root.json",
+    "valid_u_max": 1.0,
+    "note": "contact and tightened screws: solved at this push only"
+   },
+   "not_converged": [],
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field",
+   "peak_to_nearest_vertex": "bore_wall",
+   "mirror_parts": [
+    {
+     "part": "FrontLimbHolder#2",
+     "rotate_B": {
+      "R": [
+       [
+        -3.448e-06,
+        0.965925825,
+        0.258819049
+       ],
+       [
+        1e-09,
+        -0.258819049,
+        0.965925825
+       ],
+       [
+        1.0,
+        3.331e-06,
+        8.91e-07
+       ]
+      ],
+      "about": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+     },
+     "translate_B": [
+      -278.65952,
+      -89.93521,
+      23.39999
+     ]
+    }
+   ]
+  },
+  {
+   "part": "RiserLeft#1",
+   "body": 0,
+   "fe_key": "97136bfb674e6b83",
+   "load_case": "latched_E37_pins",
+   "case_group": "latched",
+   "allowable_MPa": 338.0,
+   "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
+   "load": "bow latched, per limb: post 1143 N, along the limb 401 N, rear holder 367 N, cushion 707 N; hardest cushion (assumed)",
+   "source": "docs/cad/CAD-RESYNC-BOW/limb_root_solve.py riser_latched: his RiserLeft of 12-29 alone, linear, pins pressing their holes without friction; two densities, +0.0 %. Left out: the M5's and M4s' own squeeze. At the front pin's hole the judged value is the contact solve's (309 MPa, u 0.67, dry fire, docs/handoffs/RETAINER-FLAT.md)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 802.0,
+    "ref_source": "docs/cad/CAD-RESYNC-BOW/limb_root.json",
+    "valid_u_max": 1.0,
+    "note": "the pushes don't grow together: shown at this load only"
+   },
+   "not_converged": [],
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field",
+   "peak_to_nearest_vertex": "bore_wall",
+   "mirror_parts": [
+    {
+     "part": "RiserRight#1",
+     "mirror_y": true,
+     "mirror_y0": -0.05
+    }
+   ]
+  },
+  {
+   "part": "RiserLeft#1",
+   "body": 0,
+   "fe_key": "ad4bc397ff051481",
+   "load_case": "shot_E37_pins",
+   "case_group": "shot_peak",
+   "allowable_MPa": 338.0,
+   "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
+   "load": "design shot (190 gr, limb E 37), per limb: post 1308 N, along the limb 582 N, rear holder 392 N, cushion 720 N; hardest cushion (assumed)",
+   "source": "docs/cad/CAD-RESYNC-BOW/limb_root_solve.py riser_shot: his RiserLeft of 12-29 alone, linear, pins pressing their holes without friction; two densities, -0.2 %. Left out: the M5's and M4s' own squeeze. At the front pin's hole the judged value is the contact solve's (309 MPa, u 0.67, dry fire, docs/handoffs/RETAINER-FLAT.md)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 1164.0,
+    "ref_source": "docs/cad/CAD-RESYNC-BOW/limb_root.json",
+    "valid_u_max": 1.0,
+    "note": "the pushes don't grow together: shown at this load only"
+   },
+   "not_converged": [],
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field",
+   "peak_to_nearest_vertex": "bore_wall",
+   "mirror_parts": [
+    {
+     "part": "RiserRight#1",
+     "mirror_y": true,
+     "mirror_y0": -0.05
+    }
+   ]
+  },
+  {
+   "part": "RiserLeft#1",
+   "body": 0,
+   "fe_key": "4041fafb1e68825d",
+   "load_case": "dry_E37_pins",
+   "case_group": "dry_fire",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "load": "one dry fire, per limb: post 1540 N, along the limb 1960 N, rear holder 416 N, cushion 741 N; hardest cushion (assumed)",
+   "source": "docs/cad/CAD-RESYNC-BOW/limb_root_solve.py riser_dry: his RiserLeft of 12-29 alone, linear, pins pressing their holes without friction; two densities, +0.1 %. Left out: the M5's and M4s' own squeeze. At the front pin's hole the judged value is the contact solve's (309 MPa, u 0.67, dry fire, docs/handoffs/RETAINER-FLAT.md)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 3920.0,
+    "ref_source": "docs/cad/CAD-RESYNC-BOW/limb_root.json",
+    "valid_u_max": 1.0,
+    "note": "the pushes don't grow together: shown at this load only"
+   },
+   "not_converged": [],
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field",
+   "peak_to_nearest_vertex": "bore_wall",
+   "mirror_parts": [
+    {
+     "part": "RiserRight#1",
+     "mirror_y": true,
+     "mirror_y0": -0.05
+    }
+   ]
+  }
+ ]
+}

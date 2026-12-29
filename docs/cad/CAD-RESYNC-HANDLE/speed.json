@@ -1,0 +1,313 @@
+{
+ "label": "measured, headless browser on a shared PC, turns alternating",
+ "turns": 24,
+ "same_scene_twice": {
+  "note": "both columns are the NEW page (one tab by mistake): how far apart two equal pages read on this PC, 48 turns",
+  "frame_moving_wall_ms": {
+   "paired_change_pct": -6.4,
+   "paired_95_pct": [
+    -13.8,
+    2.4
+   ],
+   "old": 40.75,
+   "new": 35.25,
+   "change_pct": -13.5,
+   "old_range": [
+    32,
+    57.9
+   ],
+   "new_range": [
+    31.2,
+    60.3
+   ]
+  },
+  "burst_moving_cpu_ms": {
+   "paired_change_pct": -8.4,
+   "paired_95_pct": [
+    -17.2,
+    0.9
+   ],
+   "old": 2104.28,
+   "new": 1832.29,
+   "change_pct": -12.9,
+   "old_range": [
+    1544.04,
+    2970.68
+   ],
+   "new_range": [
+    1531.54,
+    2832.61
+   ]
+  },
+  "frame_still_wall_ms": {
+   "paired_change_pct": -1.4,
+   "paired_95_pct": [
+    -10.5,
+    6.6
+   ],
+   "old": 7.5,
+   "new": 7.5,
+   "change_pct": 0.0,
+   "old_range": [
+    4.8,
+    12.4
+   ],
+   "new_range": [
+    4.7,
+    10.6
+   ]
+  },
+  "burst_still_cpu_ms": {
+   "paired_change_pct": -9.7,
+   "paired_95_pct": [
+    -16.4,
+    -0.9
+   ],
+   "old": 308.54,
+   "new": 258.8,
+   "change_pct": -16.1,
+   "old_range": [
+    212.07,
+    417.46
+   ],
+   "new_range": [
+    191.76,
+    392.16
+   ]
+  }
+ },
+ "earlier_16_turns": {
+  "note": "wall time only; loads and frames of one page after the other",
+  "load_s": {
+   "paired_change_pct": 4.6,
+   "paired_95_pct": [
+    -18.7,
+    9.5
+   ],
+   "old": 4.65,
+   "new": 4.43,
+   "change_pct": -4.9,
+   "old_range": [
+    3.07,
+    5.56
+   ],
+   "new_range": [
+    2.57,
+    6.1
+   ]
+  },
+  "page_load_ms": {
+   "paired_change_pct": 5.8,
+   "paired_95_pct": [
+    -24.7,
+    16.1
+   ],
+   "old": 3210.55,
+   "new": 3256.8,
+   "change_pct": 1.4,
+   "old_range": [
+    2089.3,
+    4346.1
+   ],
+   "new_range": [
+    1773.2,
+    4851.7
+   ]
+  },
+  "frame_moving": {
+   "paired_change_pct": 1.6,
+   "paired_95_pct": [
+    -20.3,
+    22.6
+   ],
+   "old": 44.75,
+   "new": 44.1,
+   "change_pct": -1.5,
+   "old_range": [
+    28.4,
+    62.8
+   ],
+   "new_range": [
+    36.6,
+    59
+   ]
+  },
+  "frame_still": {
+   "paired_change_pct": 10.2,
+   "paired_95_pct": [
+    -4.5,
+    22.4
+   ],
+   "old": 8.2,
+   "new": 8.65,
+   "change_pct": 5.5,
+   "old_range": [
+    5.3,
+    10.2
+   ],
+   "new_range": [
+    6.1,
+    12.9
+   ]
+  }
+ },
+ "earlier_24_turns": {
+  "note": "loads only",
+  "load_wall_ms": {
+   "paired_change_pct": 1.2,
+   "paired_95_pct": [
+    -9.2,
+    19.3
+   ],
+   "old": 3400.2,
+   "new": 3503.85,
+   "change_pct": 3.0,
+   "old_range": [
+    1935.2,
+    4717.5
+   ],
+   "new_range": [
+    1665.3,
+    5051.9
+   ]
+  },
+  "load_cpu_ms": {
+   "paired_change_pct": 3.0,
+   "paired_95_pct": [
+    -3.0,
+    8.1
+   ],
+   "old": 3200.81,
+   "new": 3271.81,
+   "change_pct": 2.2,
+   "old_range": [
+    1693.68,
+    4026.02
+   ],
+   "new_range": [
+    1541.45,
+    4392.36
+   ]
+  }
+ },
+ "load_wall_ms": {
+  "paired_change_pct": -8.4,
+  "paired_95_pct": [
+   -14.0,
+   0.4
+  ],
+  "old": 2987.8,
+  "new": 2642.5,
+  "change_pct": -11.6,
+  "old_range": [
+   1645.6,
+   4611.4
+  ],
+  "new_range": [
+   1578.3,
+   3904.3
+  ]
+ },
+ "load_cpu_ms": {
+  "paired_change_pct": -5.3,
+  "paired_95_pct": [
+   -8.1,
+   -0.8
+  ],
+  "old": 2681.37,
+  "new": 2623.29,
+  "change_pct": -2.2,
+  "old_range": [
+   1465.33,
+   4467.81
+  ],
+  "new_range": [
+   1454.22,
+   3815.41
+  ]
+ },
+ "frame_moving_wall_ms": {
+  "paired_change_pct": 13.6,
+  "paired_95_pct": [
+   -6.2,
+   26.5
+  ],
+  "old": 28.1,
+  "new": 32.5,
+  "change_pct": 15.7,
+  "old_range": [
+   20.7,
+   42.7
+  ],
+  "new_range": [
+   19.9,
+   53.6
+  ]
+ },
+ "burst_moving_cpu_ms": {
+  "paired_change_pct": 18.9,
+  "paired_95_pct": [
+   -6.0,
+   33.9
+  ],
+  "old": 2028.77,
+  "new": 2278.33,
+  "change_pct": 12.3,
+  "old_range": [
+   1532.97,
+   2756.51
+  ],
+  "new_range": [
+   1356.06,
+   3779.25
+  ]
+ },
+ "frame_still_wall_ms": {
+  "paired_change_pct": 5.0,
+  "paired_95_pct": [
+   -7.7,
+   28.1
+  ],
+  "old": 5.95,
+  "new": 6.6,
+  "change_pct": 10.9,
+  "old_range": [
+   3.8,
+   10.6
+  ],
+  "new_range": [
+   4.6,
+   10.4
+  ]
+ },
+ "burst_still_cpu_ms": {
+  "paired_change_pct": 11.5,
+  "paired_95_pct": [
+   -4.1,
+   45.3
+  ],
+  "old": 299.9,
+  "new": 358.03,
+  "change_pct": 19.4,
+  "old_range": [
+   231.05,
+   499.88
+  ],
+  "new_range": [
+   223.87,
+   515.83
+  ]
+ },
+ "drawn": {
+  "new": {
+   "calls": 353,
+   "triangles": 335596,
+   "lines": 82861
+  },
+  "old": {
+   "calls": 317,
+   "triangles": 311156,
+   "lines": 72011
+  }
+ }
+}

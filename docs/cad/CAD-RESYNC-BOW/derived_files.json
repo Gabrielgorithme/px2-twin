@@ -1,0 +1,302 @@
+{
+ "steps": {
+  "SliderBody_OutPlateV2": {
+   "new": "docs/fe/inputs/SliderBody_OutPlateV2_frameB_2026-12-29.step",
+   "old": "SliderBody_OutPlateV2_frameB_2026-12-25.step",
+   "volume_mm3_old_new": [
+    7863.853,
+    7879.783
+   ],
+   "sw_volume_mm3": 7883.3789
+  },
+  "Tensioner": {
+   "new": "docs/fe/inputs/Tensioner_2026-12-29.step",
+   "old": "Tensioner_2026-12-27.step",
+   "volume_mm3_old_new": [
+    29050.075,
+    28532.679
+   ],
+   "sw_volume_mm3": 28532.8882
+  },
+  "TriggerLeft": {
+   "new": "docs/fe/inputs/TriggerLeft_2026-12-29.step",
+   "old": "TriggerLeft_2026-12-25.step",
+   "volume_mm3_old_new": [
+    3395.103,
+    3349.54
+   ],
+   "sw_volume_mm3": 3349.4947
+  },
+  "TriggerRight": {
+   "new": "docs/fe/inputs/TriggerRight_2026-12-29.step",
+   "old": "TriggerRight_2026-12-25.step",
+   "volume_mm3_old_new": [
+    3284.296,
+    3238.746
+   ],
+   "sw_volume_mm3": 3238.7507
+  }
+ },
+ "halves": {
+  "TriggerLeft": {
+   "method_check_old_step_vs_old_file": {
+    "levels_only_in_one": [],
+    "area_mm2": {
+     "-5.25": [
+      652.779,
+      652.779
+     ],
+     "-3.1": [
+      120.856,
+      120.856
+     ],
+     "-1.75": [
+      5.354,
+      5.354
+     ],
+     "-1.5": [
+      161.977,
+      161.977
+     ],
+     "-0.55": [
+      0.785,
+      0.785
+     ],
+     "0.0": [
+      474.903,
+      474.903
+     ]
+    },
+    "worst_symmetric_difference_mm2": 0.0
+   },
+   "old_file_vs_new": {
+    "levels_only_in_one": [],
+    "area_mm2": {
+     "-5.25": [
+      652.779,
+      640.644
+     ],
+     "-3.1": [
+      120.856,
+      120.856
+     ],
+     "-1.75": [
+      5.354,
+      5.189
+     ],
+     "-1.5": [
+      161.977,
+      151.154
+     ],
+     "-0.55": [
+      0.785,
+      0.95
+     ],
+     "0.0": [
+      474.903,
+      470.767
+     ]
+    },
+    "worst_symmetric_difference_mm2": 17.633
+   }
+  },
+  "TriggerRight": {
+   "method_check_old_step_vs_old_file": {
+    "levels_only_in_one": [],
+    "area_mm2": {
+     "-10.5": [
+      458.389,
+      458.389
+     ],
+     "-9.95": [
+      0.785,
+      0.785
+     ],
+     "-9.0": [
+      140.996,
+      140.996
+     ],
+     "-8.75": [
+      5.354,
+      5.354
+     ],
+     "-7.5": [
+      18.873,
+      18.873
+     ],
+     "-7.4": [
+      120.856,
+      120.856
+     ],
+     "-6.0": [
+      18.873,
+      18.873
+     ],
+     "-5.25": [
+      652.896,
+      652.896
+     ]
+    },
+    "worst_symmetric_difference_mm2": 0.0
+   },
+   "old_file_vs_new": {
+    "levels_only_in_one": [],
+    "area_mm2": {
+     "-10.5": [
+      458.389,
+      454.253
+     ],
+     "-9.95": [
+      0.785,
+      0.95
+     ],
+     "-9.0": [
+      140.996,
+      129.728
+     ],
+     "-8.75": [
+      5.354,
+      5.189
+     ],
+     "-7.5": [
+      18.873,
+      18.873
+     ],
+     "-7.4": [
+      120.856,
+      120.856
+     ],
+     "-6.0": [
+      18.873,
+      18.873
+     ],
+     "-5.25": [
+      652.896,
+      640.761
+     ]
+    },
+    "worst_symmetric_difference_mm2": 17.912
+   }
+  }
+ },
+ "envelope": {
+  "SliderBody_MidPlateV2-1": {
+   "method_check_old_mesh_vs_old_file_mm2": 1.641,
+   "area_mm2": [
+    1207.579,
+    1206.871
+   ],
+   "added_mm2": 0.0,
+   "removed_mm2": 0.0
+  },
+  "MirrorSliderBody_MidPlateV2-2": {
+   "method_check_old_mesh_vs_old_file_mm2": 67.453,
+   "area_mm2": [
+    1207.579,
+    1206.871
+   ],
+   "added_mm2": 65.812,
+   "removed_mm2": 0.0
+  },
+  "SliderBody_OutPlateV2-1": {
+   "method_check_old_mesh_vs_old_file_mm2": 0.801,
+   "area_mm2": [
+    1236.73,
+    1243.559
+   ],
+   "added_mm2": 7.0,
+   "removed_mm2": 0.0
+  },
+  "MirrorSliderBody_OutPlateV2-2": {
+   "method_check_old_mesh_vs_old_file_mm2": 0.801,
+   "area_mm2": [
+    1236.73,
+    1243.559
+   ],
+   "added_mm2": 7.0,
+   "removed_mm2": 0.0
+  },
+  "SliderBody_MidPlate2-1": {
+   "method_check_old_mesh_vs_old_file_mm2": 0.908,
+   "area_mm2": [
+    907.406,
+    907.321
+   ],
+   "added_mm2": 0.0,
+   "removed_mm2": 0.0
+  },
+  "Tensioner-1": {
+   "method_check_old_mesh_vs_old_file_mm2": 0.013,
+   "area_mm2": [
+    747.331,
+    737.645
+   ],
+   "added_mm2": 0.007,
+   "removed_mm2": 9.692
+  },
+  "HandleLeft-1": {
+   "method_check_old_mesh_vs_old_file_mm2": 0.005,
+   "area_mm2": [
+    210.874,
+    210.872
+   ],
+   "added_mm2": 0.0,
+   "removed_mm2": 0.0
+  }
+ },
+ "cam": {
+  "method_check_12-24_cam_g_mm2": {
+   "this": 6968.33,
+   "SolidWorks": 6968.306
+  },
+  "LeftCam": {
+   "old": {
+    "mass_g": 19.387519,
+    "I_axle_gmm2": 6968.306,
+    "com_mm": [
+     -5.97882,
+     1.97933,
+     0.84972
+    ]
+   },
+   "new": {
+    "mass_g": 19.368121,
+    "I_axle_gmm2": 6957.079,
+    "com_mm": [
+     -5.96828,
+     1.96379,
+     0.84665
+    ]
+   }
+  },
+  "MirrorLeftCam": {
+   "old": {
+    "mass_g": 19.387724,
+    "I_axle_gmm2": 6968.975,
+    "com_mm": [
+     -5.97885,
+     1.97774,
+     -0.84974
+    ]
+   },
+   "new": {
+    "mass_g": 19.368326,
+    "I_axle_gmm2": 6957.95,
+    "com_mm": [
+     -5.96831,
+     1.96219,
+     -0.84666
+    ]
+   }
+  }
+ },
+ "sear": {
+  "area_old_mm2": 123.5797,
+  "area_new_mm2": 125.3587,
+  "sym_diff_mm2": 1.7901,
+  "hausdorff_mm": 0.2018,
+  "nose_hole_found": true,
+  "nose_hole_r_mm": 1.4952,
+  "nose_hole_centre_shift_mm": 0.0003
+ }
+}

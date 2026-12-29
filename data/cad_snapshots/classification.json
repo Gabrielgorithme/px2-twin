@@ -110,7 +110,9 @@
   "2026-12-28_HANDLE-EASY-CAD.json": "not read yet: HANDLE-EASY-CAD change record (folding handle redrawn for easy milling: grip halves, woods, key, bow piece, bow body, links, lever, long pins, set screws, M6x20): SHA-256 before/after, volumes; no drift row comes from it, the twin's meshes follow at the next CAD resync",
   "2026-12-28_OTHER-EDGES-CAD.json": "not read yet: OTHER-EDGES-CAD change record (soft edges: two R3.0 at the front corner of PlateSliderV3 and PlateSliderV3_M, R2.5 in the FrontSpacer notch, R3.0 front corner and 0.5 bevel on TriggerLeft and TriggerRight): SHA-256 before/after, volumes, distances to the solved shapes; no drift row comes from it, the twin's mesh follows at CAD-RESYNC-BOW",
   "2026-12-28_TENSIONER-CHAMFER-CAD.json": "not read yet: TENSIONER-CHAMFER-CAD change record (Tensioner's edge chamfers back, 2.0 mm on the arms fading to 1.0 mm, pocket under the middle filled; 80.1 g, same outside box; no other part changed): SHA-256 before/after, volume, mass, errors and places of all parts; no drift row comes from it, the twin's mesh follows at CAD-RESYNC-BOW",
-  "2026-12-27_HANDLE-CAD-ASM.json": "not read yet: HANDLE-CAD-ASM change record (the folding handle in A. Handles, configurations Down and Folded, the old swivel handle out, HandleStock without Sketch16, the two cheeks rounded R2): SHA-256 before/after, masses, errors; no drift row comes from it"
+  "2026-12-27_HANDLE-CAD-ASM.json": "not read yet: HANDLE-CAD-ASM change record (the folding handle in A. Handles, configurations Down and Folded, the old swivel handle out, HandleStock without Sketch16, the two cheeks rounded R2): SHA-256 before/after, masses, errors; no drift row comes from it",
+  "2026-12-29_CAD-RESYNC-BOW.json": "not read yet: CAD-RESYNC-BOW change record (M3x10 and M4x10: material Alloy Steel set, black look kept, shape unchanged; no other file saved): SHA-256 before/after, masses; no drift row comes from it",
+  "2026-12-29_CAD-SYNC_export.json": "not a CAD reading of twin parameters: CAD-SYNC frame-check reference for tools/mesh_pipeline.py --snapshot (Load-pose cam axle measured in SolidWorks for the export of the same date); drift reads nothing from it"
  },
  "exports": {
   "2026-11-30_v1": "read (CAD-01 pack): transforms.json + meshes (slider, carriage plate and limb extents), mass_properties.json (material assignments, limb density)",
@@ -131,6 +133,9 @@
   "2026-12-22_CAD-RESYNC-NEXT_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
   "2026-12-25_CAD-RESYNC-LAST_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
   "2026-12-25_CAD-RESYNC-LAST_cam": "not read by drift: mass record of the smooth cam in his CAD since 12-24 (LeftCam and MirrorLeftCam: mass 19.388 g, CoM and inertia about the axle, part frame, TWIN-MESH's layout); read by px2_twin.twin.build (p2_sized cam_mass_properties) as shot_dynamics mass overrides; holds no mass_properties.json",
-  "2026-12-27_CAD-RESYNC-MOUNT_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json"
+  "2026-12-27_CAD-RESYNC-MOUNT_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
+  "2026-12-28_CAD-RESYNC-HANDLE": "not read by drift: the folding handle's final parts (18 STEPs, places, screws' triangles), the source of its nodes in mesh set px2_2026-12-27; holds no mass_properties.json",
+  "2026-12-29_CAD-RESYNC-BOW_cam": "not read by drift: mass record of the cam with Gabriel's dot, in his CAD since 12-28 (LeftCam and MirrorLeftCam: mass 19.368 g, CoM and inertia about the axle, part frame, TWIN-MESH's layout); read by px2_twin.twin.build (p2_sized cam_mass_properties)",
+  "2026-12-29_CAD-RESYNC-BOW_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json"
  }
 }

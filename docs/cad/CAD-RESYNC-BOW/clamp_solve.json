@@ -1,0 +1,28 @@
+{
+ "label": "simulated",
+ "key": "7d7c6d03035c64c2",
+ "axle_N": 2020.0,
+ "corner_R05": {
+  "vm_MPa": 156,
+  "at": [
+   10.43,
+   -5.08,
+   -8.53
+  ],
+  "tension_MPa": 210,
+  "tension_at": [
+   11.5,
+   -5.52,
+   -8.53
+  ],
+  "nodes": 668,
+  "plastic_pct": 0.0
+ },
+ "pocket_face_MPa": 212.3,
+ "n_nodes": 33052,
+ "solve_s": 367.524,
+ "warnings": [
+  "stabilizer reaction leakage on FIX1 (16 nodes): carries 105.34 N (10.4% > 2% of 1010.0 N load, vector (-1.692e-12, 4.687e-12, -105.3) N) \u2014 primary load path is shorted to ground",
+  "stabilizer reaction leakage on FIX2 (1 nodes): carries 45.87 N (4.5% > 2% of 1010.0 N load, vector (33.3, -31.54, 4.115e-12) N) \u2014 primary load path is shorted to ground"
+ ]
+}
