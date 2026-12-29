@@ -21,6 +21,7 @@ Prices include VAT. Buy from the tables on this page; the details of each line a
 | D | 123roulement.com (France) | Cam bearings Koyo HK0608 P30: ask a quote for 4. Needle rollers 3 x 23.8 P10 (6), 3 x 9.8 P27 (4), 1 x 5.8 P23 (12, 13.08 € seen on 14 December). Loctite 641 C01 (about 14.20 € elsewhere) |
 | E | norelem.fr (France) | Drill bush 4 x 7 x 8 P36 (2), for the sear roller |
 | - | no shop fixed yet | Safety bolt: steel tube 4 x 1 P28, M2.5 threaded rod P29 |
+| - | Tyma (Czech Republic) | [PTFE glass-cloth tape with glue](https://www.tyma.eu/products/tfs-25-59-490-0-25-122-mm-self-adhesive/), 0.25 x 122 mm, 1 m (P60), for the carriage: 11.52 €, shipping to France not shown. Replaces the four W300 plastic sheets: don't buy those |
 | - | no price read | 7075-T6 plate, 12 mm, 100 x 100 (P45), for the four limb holders. Its size is final, ready to buy |
 
 **From your kits:** 19 kinds of screws, nuts and washers, list "Screws from your kits" below. If you had none of them: 10.36 €, of which 7.02 € in the same parcel H.
