@@ -17,11 +17,11 @@ FE_FIELDS_DIR = REPO / "data" / "fe_fields"
 NUT_STEP_SHA256 = "26183262b974b765f7555e08bdeffcbc21c23fff48278a43d63b650b4b55c45b"
 EXPECTED_TRIG_PARTS = (
     ("NutV2#1", "L2_latched_600N_mu030_D2", 1000.0, False, "none"),
-    # FIELDS-TODAY 12-25: sear and left trigger on the shapes of 12-24 (were L2_latched_600N_mu030_4140 and ..._saved_1222)
-    ("Sear#1", "latched_600N_mu030_saved_1224", 460.0, True, "linear"),   # 7075-T6 at 600 N
+    # BOW-FIELDS 12-29: sear and trigger halves on the shapes of 12-28/12-29 (were ..._saved_1224 x2 and, right half, ..._saved_1222)
+    ("Sear#1", "latched_600N_mu030_saved_1229", 460.0, True, "linear"),   # 7075-T6 at 600 N
     # TRIGGER-FIELD 12-23: solves of the shapes saved 12-21/12-22 (were L2_latched_600N_mu030_7075 x2 and ..._O1_D2)
-    ("TriggerLeft#1", "latched_600N_mu030_saved_1224", 460.0, True, "linear"),
-    ("TriggerRight#1", "latched_600N_mu030_saved_1222", 460.0, True, "linear"),
+    ("TriggerLeft#1", "latched_600N_mu030_saved_1229", 460.0, True, "linear"),
+    ("TriggerRight#1", "latched_600N_mu030_saved_1229", 460.0, True, "linear"),
     ("TriggerReleaseBlock#1", "latched_600N_mu030_saved_1222", 460.0, True, "linear"),  # 7075-T6 (Gabriel 12-11, TWIN-FIX4)
 )
 
@@ -212,8 +212,8 @@ def test_fe_fields_manifest_and_exported_v11():
             assert meta["not_converged"], f"{part} should register sharp corner regions under not_converged"
         if part == "Sear#1":
             # SEAR-EDGE rounded all 28 layer steps R0.75: every one of FE-SEAR-1219's 22 spots converges, so the field registers
-            # none and its peak is a converged one. FIELDS-TODAY: the same check on today's sear, read from its results
-            st = _load_json(REPO / "docs" / "fe" / "fields_today" / "results.json")["sear"]
+            # none and its peak is a converged one. FIELDS-TODAY, BOW-FIELDS: the same check on today's sear, read from its results
+            st = _load_json(REPO / "docs" / "fe" / "bow_fields" / "results.json")["sear"]
             assert not meta["not_converged"] and ent["fe_key"] == st["B"]["key"], part
             ck = meta["check"]      # the peak sits mid-wall in the dowel hole: carried to a rim vertex, and the picture says from what
             assert ck["peak_projection_mode"] == "bore_wall" and ck["nearest_vertex_to_fe_peak_mm"] <= 1.0

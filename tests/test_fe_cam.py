@@ -14,8 +14,7 @@ from tools.fe import twin
 REPO = Path(__file__).resolve().parents[1]
 RESULTS_PATH = REPO / "docs" / "fe" / "cam" / "results.json"
 # CAD-RESYNC-LAST: the twin's cam fields are the solves of the cam saved 12-24 (were FE-1212's on the cam of 12-13, FE-CAM.json)
-CAM_FLOW_FE_PATH = REPO / "docs" / "cad" / "CAM-FLOW-CAD" / "fe.json"
-CAM_LATCHED_PATH = REPO / "docs" / "cad" / "CAD-RESYNC-LAST" / "cam_latched.json"
+CAM_FE_PATH = REPO / "docs" / "fe" / "bow_fields" / "fe.json"      # BOW-FIELDS 12-29: solved again on the cam with Gabriel's dot (were CAM-FLOW-CAD's cf1 solves)
 MANIFEST_D_PATH = REPO / "data" / "fe_fields" / "manifest.d" / "CAD-RESYNC-LAST.json"
 FE_FIELDS_DIR = REPO / "data" / "fe_fields"
 
@@ -208,12 +207,12 @@ def test_fe_fields_manifest_and_mirror_files():
     assert {e["load_case"] for e in twin.manifest_entries() if e["part"] == "LeftCam#1"} == set(cam_entries)
     # CAD-RESYNC-LAST: the twin's cam fields are CAM-FLOW-CAD's solves of the saved cam (cf1) and one latched solve of it;
     # FE-CAM's own results.json keeps the first cam's solves as history, FE-CAM.json the fields of the 12-13 cam
-    flow = json.loads(CAM_FLOW_FE_PATH.read_text(encoding="utf-8"))
-    want = {"latched_E35_cf1": json.loads(CAM_LATCHED_PATH.read_text(encoding="utf-8"))["cf1_latched_mid"]["key"],
-            "shot_190gr_E37_cf1": flow["cf1_shot_fine"]["key"], "dry_fire_5050N_cf1": flow["cf1_cable_fine"]["key"]}
+    # BOW-FIELDS: the same model on the cam with the dot; the shot in one density (u under 0.6)
+    flow = json.loads(CAM_FE_PATH.read_text(encoding="utf-8"))
+    want = {"latched_E35_cf1": flow["dot_latched_mid"]["key"], "shot_190gr_E37_cf1": flow["dot_shot_mid"]["key"], "dry_fire_5050N_cf1": flow["dot_cable_fine"]["key"]}
     for e in cam_entries.values():
         assert e["fe_key"] == want[e["load_case"]]
-        assert "accuracy" not in e and "LeftCam_cf1.step" in e["source"]
+        assert "accuracy" not in e and "CAD-RESYNC-BOW/steps/LeftCam.step" in e["source"]
     assert set(cam_entries) == {c for c, _, _ in CAM_FIELD_CASES}
 
     for load_case, case_group, scaling_mode in CAM_FIELD_CASES:

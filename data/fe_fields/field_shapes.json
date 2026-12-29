@@ -365,22 +365,19 @@
   {
    "part": "ArmSpacer#1",
    "load_case": "hand_peak_E40_cock",
-   "fe_key": "b643d51c3a687421",
+   "fe_key": "506be68dd909165c",
    "source": {
-    "mesh_set": "px2_2026-12-22"
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on this mesh set's part"
    },
    "shape": {
-    "volume_mm3": 1099.8429,
-    "area_mm2": 997.9507,
+    "volume_mm3": 1117.7815,
+    "area_mm2": 986.2924,
     "inertia_mm5": [
-     13734.324,
-     44668.372,
-     46513.714
+     13862.481,
+     45162.214,
+     46964.758
     ]
-   },
-   "older": {
-    "note": "magnet pocket 2.2 deep instead of 2.8 since 12-28; 2 MPa in it",
-    "until": "BOW-FIELDS"
    }
   },
   {
@@ -746,67 +743,55 @@
   {
    "part": "LeftCam#1",
    "load_case": "dry_fire_5050N_cf1",
-   "fe_key": "fab6fd4091825c74",
+   "fe_key": "b4bbc3c13b02eb62",
    "source": {
-    "mesh_set": "px2_2026-12-25",
-    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on the saved part's export, docs/cad/CAD-RESYNC-BOW/steps"
    },
    "shape": {
-    "volume_mm3": 6916.5729,
-    "area_mm2": 5404.8639,
+    "volume_mm3": 6909.755,
+    "area_mm2": 5409.5681,
     "inertia_mm5": [
-     837178.243,
-     1442036.932,
-     2218456.507
+     836518.849,
+     1440161.507,
+     2216036.908
     ]
-   },
-   "older": {
-    "note": "Gabriel's dot, 4.0 x 0.6 on the string side, since 12-28 (0.1 % of the metal, away from the grooves; its own margin 1.64 in a dry fire)",
-    "until": "BOW-FIELDS"
    }
   },
   {
    "part": "LeftCam#1",
    "load_case": "latched_E35_cf1",
-   "fe_key": "13207ee8caf13bc7",
+   "fe_key": "3f6b1dcba38e54b3",
    "source": {
-    "mesh_set": "px2_2026-12-25",
-    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on the saved part's export, docs/cad/CAD-RESYNC-BOW/steps"
    },
    "shape": {
-    "volume_mm3": 6916.5729,
-    "area_mm2": 5404.8639,
+    "volume_mm3": 6909.755,
+    "area_mm2": 5409.5681,
     "inertia_mm5": [
-     837178.243,
-     1442036.932,
-     2218456.507
+     836518.849,
+     1440161.507,
+     2216036.908
     ]
-   },
-   "older": {
-    "note": "Gabriel's dot, 4.0 x 0.6 on the string side, since 12-28 (0.1 % of the metal, away from the grooves; its own margin 1.64 in a dry fire)",
-    "until": "BOW-FIELDS"
    }
   },
   {
    "part": "LeftCam#1",
    "load_case": "shot_190gr_E37_cf1",
-   "fe_key": "0f9f7402c2ac80a7",
+   "fe_key": "91dda8c8516784da",
    "source": {
-    "mesh_set": "px2_2026-12-25",
-    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on the saved part's export, docs/cad/CAD-RESYNC-BOW/steps"
    },
    "shape": {
-    "volume_mm3": 6916.5729,
-    "area_mm2": 5404.8639,
+    "volume_mm3": 6909.755,
+    "area_mm2": 5409.5681,
     "inertia_mm5": [
-     837178.243,
-     1442036.932,
-     2218456.507
+     836518.849,
+     1440161.507,
+     2216036.908
     ]
-   },
-   "older": {
-    "note": "Gabriel's dot, 4.0 x 0.6 on the string side, since 12-28 (0.1 % of the metal, away from the grooves; its own margin 1.64 in a dry fire)",
-    "until": "BOW-FIELDS"
    }
   },
   {
@@ -848,67 +833,55 @@
   {
    "part": "MirrorLeftCam#1",
    "load_case": "dry_fire_5050N_cf1",
-   "fe_key": "fab6fd4091825c74",
+   "fe_key": "b4bbc3c13b02eb62",
    "source": {
-    "mesh_set": "px2_2026-12-25",
-    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on the saved part's export, docs/cad/CAD-RESYNC-BOW/steps"
    },
    "shape": {
-    "volume_mm3": 6916.8679,
-    "area_mm2": 5405.4666,
+    "volume_mm3": 6910.0498,
+    "area_mm2": 5410.171,
     "inertia_mm5": [
-     837302.608,
-     1442175.148,
-     2218717.769
+     836642.858,
+     1440299.974,
+     2216298.073
     ]
-   },
-   "older": {
-    "note": "Gabriel's dot, 4.0 x 0.6 on the string side, since 12-28 (0.1 % of the metal, away from the grooves; its own margin 1.64 in a dry fire)",
-    "until": "BOW-FIELDS"
    }
   },
   {
    "part": "MirrorLeftCam#1",
    "load_case": "latched_E35_cf1",
-   "fe_key": "13207ee8caf13bc7",
+   "fe_key": "3f6b1dcba38e54b3",
    "source": {
-    "mesh_set": "px2_2026-12-25",
-    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on the saved part's export, docs/cad/CAD-RESYNC-BOW/steps"
    },
    "shape": {
-    "volume_mm3": 6916.8679,
-    "area_mm2": 5405.4666,
+    "volume_mm3": 6910.0498,
+    "area_mm2": 5410.171,
     "inertia_mm5": [
-     837302.608,
-     1442175.148,
-     2218717.769
+     836642.858,
+     1440299.974,
+     2216298.073
     ]
-   },
-   "older": {
-    "note": "Gabriel's dot, 4.0 x 0.6 on the string side, since 12-28 (0.1 % of the metal, away from the grooves; its own margin 1.64 in a dry fire)",
-    "until": "BOW-FIELDS"
    }
   },
   {
    "part": "MirrorLeftCam#1",
    "load_case": "shot_190gr_E37_cf1",
-   "fe_key": "0f9f7402c2ac80a7",
+   "fe_key": "91dda8c8516784da",
    "source": {
-    "mesh_set": "px2_2026-12-25",
-    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on the saved part's export, docs/cad/CAD-RESYNC-BOW/steps"
    },
    "shape": {
-    "volume_mm3": 6916.8679,
-    "area_mm2": 5405.4666,
+    "volume_mm3": 6910.0498,
+    "area_mm2": 5410.171,
     "inertia_mm5": [
-     837302.608,
-     1442175.148,
-     2218717.769
+     836642.858,
+     1440299.974,
+     2216298.073
     ]
-   },
-   "older": {
-    "note": "Gabriel's dot, 4.0 x 0.6 on the string side, since 12-28 (0.1 % of the metal, away from the grooves; its own margin 1.64 in a dry fire)",
-    "until": "BOW-FIELDS"
    }
   },
   {
@@ -968,22 +941,19 @@
   {
    "part": "MirrorSliderBody_OutPlateV2#1",
    "load_case": "latched_rear_stop_E40_cock",
-   "fe_key": "24b75513765727be",
+   "fe_key": "41fc07aec8bffb47",
    "source": {
-    "mesh_set": "px2_2026-12-20"
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on the saved part's export, docs/cad/CAD-RESYNC-BOW/steps"
    },
    "shape": {
-    "volume_mm3": 7870.0132,
-    "area_mm2": 10836.6725,
+    "volume_mm3": 7885.7477,
+    "area_mm2": 10831.3704,
     "inertia_mm5": [
-     434625.732,
-     53117250.144,
-     53546630.53
+     435126.326,
+     53246672.248,
+     53676542.949
     ]
-   },
-   "older": {
-    "note": "since 12-28 a leftover circle, the hinge hole's edge round 0.3 and the lower front pin's hole (0.2 % of the metal)",
-    "until": "BOW-FIELDS"
    }
   },
   {
@@ -1027,97 +997,73 @@
   {
    "part": "PlateArm#1",
    "load_case": "latched_rear_stop_E40_cock",
-   "fe_key": "f23f79a14a8851f9",
+   "fe_key": "83fd5380fe965ba4",
    "source": {
-    "step": "docs/fe/inputs/PlateArm.step",
-    "sha256": "aa11c721590c87e0",
-    "volume_mm3": 15420.484,
-    "cad_mm3": 15420.0317
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on the saved part's export, docs/cad/CAD-RESYNC-BOW/steps"
    },
    "shape": {
-    "volume_mm3": 15411.1405,
-    "area_mm2": 8033.184,
+    "volume_mm3": 15580.2132,
+    "area_mm2": 8135.1257,
     "inertia_mm5": [
-     288949.281,
-     65669237.553,
-     65814736.583
+     308932.313,
+     67385329.378,
+     67548657.058
     ]
-   },
-   "older": {
-    "note": "since 12-28 a ring at the crank hole, a bigger hub and blind holes; hinge hole judged in docs/cad/BOW-EDITS-CAD/arm_fe.json (u 0.87 at one node at the rear stop)",
-    "until": "BOW-FIELDS"
    }
   },
   {
    "part": "PlateArm_ M#1",
    "load_case": "latched_hand_peak_E40_cock",
-   "fe_key": "b5d27170fc9dd727",
+   "fe_key": "1d777b26cbb9309b",
    "source": {
-    "step": "docs/fe/inputs/PlateArm_M.step",
-    "sha256": "5485728357e3b35e",
-    "volume_mm3": 15200.974,
-    "cad_mm3": 15199.725
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on the left arm's export mirrored, with its own screw holes (docs/fe/bow_fields/geom.json)"
    },
    "shape": {
-    "volume_mm3": 15193.0604,
-    "area_mm2": 8124.1271,
+    "volume_mm3": 15387.9788,
+    "area_mm2": 8215.0914,
     "inertia_mm5": [
-     286248.511,
-     63389971.044,
-     63536826.109
+     306549.683,
+     65077196.216,
+     65242022.119
     ]
-   },
-   "older": {
-    "note": "since 12-28 a ring at the crank hole, a bigger hub and blind holes; hinge hole judged in docs/cad/BOW-EDITS-CAD/arm_fe.json (u 0.87 at one node at the rear stop)",
-    "until": "BOW-FIELDS"
    }
   },
   {
    "part": "PlateMidarmV2#1",
    "load_case": "latched_rear_stop_E40_cock",
-   "fe_key": "49d8925cc60e15fe",
+   "fe_key": "2f857fec65c3b947",
    "source": {
-    "step": "docs/fe/inputs/fe1212/PlateMidarmV2_1.step",
-    "sha256": "a4659db375aa224f",
-    "volume_mm3": 7775.221,
-    "cad_mm3": 7775.0041
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on the saved part's export, docs/cad/CAD-RESYNC-BOW/steps"
    },
    "shape": {
-    "volume_mm3": 7762.8867,
-    "area_mm2": 6166.0873,
+    "volume_mm3": 7911.6687,
+    "area_mm2": 6199.8734,
     "inertia_mm5": [
-     645339.708,
-     8624395.667,
-     9210635.271
+     652351.858,
+     9005914.789,
+     9597880.956
     ]
-   },
-   "older": {
-    "note": "since 12-28 the trigger pocket's front is redrawn, the front screw is gone and the neck is 0.5 mm thicker; neck judged in docs/handoffs/EAR-AND-NECK.md",
-    "until": "BOW-FIELDS"
    }
   },
   {
    "part": "PlateMidarmV2_M#1",
    "load_case": "latched_rear_stop_E40_cock",
-   "fe_key": "3c7524d702edc8a7",
+   "fe_key": "45de62b2507294c4",
    "source": {
-    "step": "docs/fe/inputs/fe1212/PlateMidarmV2_M_1.step",
-    "sha256": "ff635b11633072a7",
-    "volume_mm3": 7576.336,
-    "cad_mm3": 7575.7061
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on the left middle arm's export mirrored, with its own screw hole (docs/fe/bow_fields/geom.json)"
    },
    "shape": {
-    "volume_mm3": 7566.4308,
-    "area_mm2": 6194.0482,
+    "volume_mm3": 7827.5372,
+    "area_mm2": 6235.8969,
     "inertia_mm5": [
-     636571.019,
-     8465800.903,
-     9044633.162
+     651750.512,
+     8965272.298,
+     9557254.123
     ]
-   },
-   "older": {
-    "note": "since 12-28 the trigger pocket's front is redrawn, the front screw is gone and the neck is 0.5 mm thicker; neck judged in docs/handoffs/EAR-AND-NECK.md",
-    "until": "BOW-FIELDS"
    }
   },
   {
@@ -1374,27 +1320,20 @@
   },
   {
    "part": "Sear#1",
-   "load_case": "latched_600N_mu030_saved_1224",
-   "fe_key": "5abc9cd6506c7ddc",
+   "load_case": "latched_600N_mu030_saved_1229",
+   "fe_key": "c6fc484084853ea8",
    "source": {
-    "step": "docs/cad/SEAR-ROUNDS-CAD/Sear_saved.step",
-    "sha256": "86bac2e77f2f09a6",
-    "volume_mm3": 959.166,
-    "cad_mm3": 959.1709,
-    "note": "two solids in the STEP, one part"
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on the saved part's export, docs/cad/CAD-RESYNC-BOW/steps"
    },
    "shape": {
-    "volume_mm3": 961.1056,
-    "area_mm2": 1241.3438,
+    "volume_mm3": 964.9839,
+    "area_mm2": 1245.9813,
     "inertia_mm5": [
-     14982.14,
-     30020.562,
-     36208.951
+     15094.02,
+     30757.801,
+     37045.559
     ]
-   },
-   "older": {
-    "note": "0.3 mm pads inside the roller's pocket since 12-28; solved with them, the axle's bore falls from u 0.78 to 0.67, the highest spot stays 0.77 (docs/handoffs/SMALL-PARTS.md)",
-    "until": "BOW-FIELDS"
    }
   },
   {
@@ -1452,22 +1391,19 @@
   {
    "part": "SliderBody_OutPlateV2#1",
    "load_case": "latched_rear_stop_E40_cock",
-   "fe_key": "24b75513765727be",
+   "fe_key": "41fc07aec8bffb47",
    "source": {
-    "mesh_set": "px2_2026-12-20"
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on the saved part's export, docs/cad/CAD-RESYNC-BOW/steps"
    },
    "shape": {
-    "volume_mm3": 7870.0132,
-    "area_mm2": 10836.6725,
+    "volume_mm3": 7885.7477,
+    "area_mm2": 10831.3704,
     "inertia_mm5": [
-     434625.732,
-     53117250.188,
-     53546630.573
+     435126.326,
+     53246672.29,
+     53676542.992
     ]
-   },
-   "older": {
-    "note": "since 12-28 a leftover circle, the hinge hole's edge round 0.3 and the lower front pin's hole (0.2 % of the metal)",
-    "until": "BOW-FIELDS"
    }
   },
   {
@@ -1652,26 +1588,20 @@
   },
   {
    "part": "TriggerLeft#1",
-   "load_case": "latched_600N_mu030_saved_1224",
-   "fe_key": "dfd9344138555c99",
+   "load_case": "latched_600N_mu030_saved_1229",
+   "fe_key": "8691724acdb92be2",
    "source": {
-    "step": "docs/cad/SAFE-POCKET-CAD/TriggerLeft_saved.step",
-    "sha256": "c922a5c704d5ad08",
-    "volume_mm3": 3395.103,
-    "cad_mm3": 3395.0347
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on the saved part's export, docs/cad/CAD-RESYNC-BOW/steps"
    },
    "shape": {
-    "volume_mm3": 3396.7327,
-    "area_mm2": 2760.5124,
+    "volume_mm3": 3351.0172,
+    "area_mm2": 2708.331,
     "inertia_mm5": [
-     171172.562,
-     592045.032,
-     749765.197
+     162745.672,
+     555711.849,
+     705112.054
     ]
-   },
-   "older": {
-    "note": "lower tip, front corner and web edge redrawn 12-28 and 12-29, away from the pin's cheek",
-    "until": "BOW-FIELDS"
    }
   },
   {
@@ -1696,26 +1626,20 @@
   },
   {
    "part": "TriggerRight#1",
-   "load_case": "latched_600N_mu030_saved_1222",
-   "fe_key": "754bc439d6efb00c",
+   "load_case": "latched_600N_mu030_saved_1229",
+   "fe_key": "8691724acdb92be2",
    "source": {
-    "step": "docs/cad/TRIG-STOP-TRIM/TriggerRight_saved.step",
-    "sha256": "f8fadf90d0d50014",
-    "volume_mm3": 3284.296,
-    "cad_mm3": 3284.2978
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on the saved part's export, docs/cad/CAD-RESYNC-BOW/steps"
    },
    "shape": {
-    "volume_mm3": 3286.9025,
-    "area_mm2": 2815.8616,
+    "volume_mm3": 3241.2568,
+    "area_mm2": 2763.7452,
     "inertia_mm5": [
-     169277.568,
-     562118.087,
-     718270.137
+     160150.85,
+     524705.382,
+     671838.933
     ]
-   },
-   "older": {
-    "note": "lower tip, front corner and web edge redrawn 12-28 and 12-29, away from the pin's cheek",
-    "until": "BOW-FIELDS"
    }
   }
  ]

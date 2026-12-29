@@ -883,191 +883,270 @@
    }
   },
   "platearm_m_hand_peak_e40": {
-   "name": "platearm_m_hand_peak_e40",
-   "key": "b5d27170fc9dd727",
+   "name": "bowfields_arm_R",
+   "key": "1d777b26cbb9309b",
    "where": "winder",
-   "n_nodes": 106812,
-   "n_elements": 68024,
+   "n_nodes": 115466,
+   "n_elements": 75161,
    "h": 4.0,
-   "h_at_peak": 0.2737,
-   "peak_vm_MPa": 125.16,
+   "h_at_peak": 0.2734,
+   "peak_vm_MPa": 122.8,
    "peak_at_B": [
-    -134.63,
+    -134.627,
     -12.6,
-    -1.634
+    -1.633
    ],
-   "allowable_MPa": 276.0,
-   "u": 0.4535,
-   "margin_SF": 2.205,
+   "allowable_MPa": 460.0,
+   "u": 0.267,
+   "margin_SF": 3.746,
    "converged": true,
-   "change_pct": 3.62,
-   "convergence": "+3.6 % from local h 0.5 to 0.25 mm -> converged",
+   "change_pct": 1.7,
+   "convergence": "+1.7 % from local h 0.5 to 0.25 mm -> converged",
    "peaks_by_pass": [
     {
-     "vm": 124.39988019696803,
+     "vm": 120.64898457481564,
      "at": [
-      -134.83144285278456,
-      -12.599999999999998,
-      -1.5017287151166907
+      -133.91098004085325,
+      -12.905686093159051,
+      -1.620500286484593
      ],
-     "nodes": 94046
+     "nodes": 103755
     },
     {
-     "vm": 120.63294695974912,
+     "vm": 120.71434338198257,
      "at": [
-      -134.22537085532923,
-      -13.558610308636958,
-      -1.0735196196195518
+      -134.6828382795625,
+      -12.600000000000001,
+      -1.5496891431948236
      ],
-     "nodes": 95364
+     "nodes": 105581
     },
     {
-     "vm": 125.16236723570547,
+     "vm": 122.80285594837036,
      "at": [
-      -134.62982356381036,
-      -12.6,
-      -1.6341674239768962
+      -134.62668852528788,
+      -12.600000000000001,
+      -1.6329371840083486
      ],
-     "nodes": 106812
+     "nodes": 115466
     }
    ],
    "applied_N": [
     -157.854,
-    0.0,
+    -0.0,
     99.703
    ],
    "reactions_N": {
     "FIX0": [
      157.854,
-     3.913,
+     4.895,
      -99.703
     ],
     "FIX1": [
-     -0.0,
-     -3.913,
+     0.0,
+     -4.895,
      -0.0
     ]
    },
-   "eq_err_pct": 1e-05,
+   "eq_err_pct": 2e-05,
    "eq_residual_N": [
-    -0.0,
+    0.0,
     0.0,
     0.0
    ],
-   "max_disp_mm": 1.90589,
+   "max_disp_mm": 1.86759,
    "linear": true,
-   "solve_s": 122.1,
-   "mem_GB": 2.596,
-   "spots": {
-    "arm_outboard_bending": {
-     "vm_MPa": 125.16,
-     "p95_vm_MPa": 73.43,
-     "mean_vm_MPa": 37.57,
-     "at_B": [
-      -134.63,
-      -12.6,
-      -1.634
+   "solve_s": 203.0,
+   "mem_GB": 3.861,
+   "mesh_set": "px2_2026-12-29",
+   "source": "BOW-FIELDS 12-29: docs/fe/bow_fields/solve.py",
+   "superseded_before_12_29": {
+    "name": "platearm_m_hand_peak_e40",
+    "key": "b5d27170fc9dd727",
+    "where": "winder",
+    "n_nodes": 106812,
+    "n_elements": 68024,
+    "h": 4.0,
+    "h_at_peak": 0.2737,
+    "peak_vm_MPa": 125.16,
+    "peak_at_B": [
+     -134.63,
+     -12.6,
+     -1.634
+    ],
+    "allowable_MPa": 276.0,
+    "u": 0.4535,
+    "margin_SF": 2.205,
+    "converged": true,
+    "change_pct": 3.62,
+    "convergence": "+3.6 % from local h 0.5 to 0.25 mm -> converged",
+    "peaks_by_pass": [
+     {
+      "vm": 124.39988019696803,
+      "at": [
+       -134.83144285278456,
+       -12.599999999999998,
+       -1.5017287151166907
+      ],
+      "nodes": 94046
+     },
+     {
+      "vm": 120.63294695974912,
+      "at": [
+       -134.22537085532923,
+       -13.558610308636958,
+       -1.0735196196195518
+      ],
+      "nodes": 95364
+     },
+     {
+      "vm": 125.16236723570547,
+      "at": [
+       -134.62982356381036,
+       -12.6,
+       -1.6341674239768962
+      ],
+      "nodes": 106812
+     }
+    ],
+    "applied_N": [
+     -157.854,
+     0.0,
+     99.703
+    ],
+    "reactions_N": {
+     "FIX0": [
+      157.854,
+      3.913,
+      -99.703
      ],
-     "n_nodes": 44653
+     "FIX1": [
+      -0.0,
+      -3.913,
+      -0.0
+     ]
     },
-    "arm_inboard_axial": {
-     "vm_MPa": 79.95,
-     "p95_vm_MPa": 33.49,
-     "mean_vm_MPa": 14.32,
-     "at_B": [
-      -153.763,
-      -13.543,
-      -1.038
-     ],
-     "n_nodes": 3834
-    },
-    "crank_bore": {
-     "vm_MPa": 98.52,
-     "p95_vm_MPa": 60.14,
-     "mean_vm_MPa": 25.51,
-     "at_B": [
-      -144.053,
-      -8.03,
-      -3.056
-     ],
-     "n_nodes": 5528
-    },
-    "pivot_bore": {
-     "vm_MPa": 28.78,
-     "p95_vm_MPa": 15.28,
-     "mean_vm_MPa": 6.14,
-     "at_B": [
-      -229.856,
-      -12.6,
-      4.475
-     ],
-     "n_nodes": 3855
+    "eq_err_pct": 1e-05,
+    "eq_residual_N": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "max_disp_mm": 1.90589,
+    "linear": true,
+    "solve_s": 122.1,
+    "mem_GB": 2.596,
+    "spots": {
+     "arm_outboard_bending": {
+      "vm_MPa": 125.16,
+      "p95_vm_MPa": 73.43,
+      "mean_vm_MPa": 37.57,
+      "at_B": [
+       -134.63,
+       -12.6,
+       -1.634
+      ],
+      "n_nodes": 44653
+     },
+     "arm_inboard_axial": {
+      "vm_MPa": 79.95,
+      "p95_vm_MPa": 33.49,
+      "mean_vm_MPa": 14.32,
+      "at_B": [
+       -153.763,
+       -13.543,
+       -1.038
+      ],
+      "n_nodes": 3834
+     },
+     "crank_bore": {
+      "vm_MPa": 98.52,
+      "p95_vm_MPa": 60.14,
+      "mean_vm_MPa": 25.51,
+      "at_B": [
+       -144.053,
+       -8.03,
+       -3.056
+      ],
+      "n_nodes": 5528
+     },
+     "pivot_bore": {
+      "vm_MPa": 28.78,
+      "p95_vm_MPa": 15.28,
+      "mean_vm_MPa": 6.14,
+      "at_B": [
+       -229.856,
+       -12.6,
+       4.475
+      ],
+      "n_nodes": 3855
+     }
     }
    }
   },
   "platearm_rear_stop_e40": {
-   "name": "platearm_rear_stop_e40",
-   "key": "f23f79a14a8851f9",
+   "name": "bowfields_arm_L",
+   "key": "83fd5380fe965ba4",
    "where": "winder",
-   "n_nodes": 106162,
-   "n_elements": 67634,
+   "n_nodes": 113674,
+   "n_elements": 74315,
    "h": 4.0,
-   "h_at_peak": 0.2843,
-   "peak_vm_MPa": 84.13,
+   "h_at_peak": 0.2933,
+   "peak_vm_MPa": 70.5,
    "peak_at_B": [
-    -218.638,
-    13.6,
-    -1.952
+    -134.234,
+    13.5,
+    -10.418
    ],
-   "allowable_MPa": 276.0,
-   "u": 0.3048,
-   "margin_SF": 3.281,
+   "allowable_MPa": 460.0,
+   "u": 0.1533,
+   "margin_SF": 6.525,
    "converged": true,
-   "change_pct": 0.33,
-   "convergence": "+0.3 % from local h 0.5 to 0.25 mm -> converged",
+   "change_pct": 0.13,
+   "convergence": "+0.1 % from local h 0.5 to 0.25 mm -> converged",
    "peaks_by_pass": [
     {
-     "vm": 80.09766678183608,
+     "vm": 69.55215476209058,
      "at": [
-      -219.074585252391,
-      13.6,
-      -1.6941712934286972
+      -134.2637263442213,
+      13.499999999999973,
+      -10.433113511233255
      ],
-     "nodes": 95877
+     "nodes": 105633
     },
     {
-     "vm": 83.85043235375134,
+     "vm": 70.40768184122129,
      "at": [
-      -218.91135193301324,
-      13.6,
-      -1.798389178965805
+      -134.13609808781175,
+      13.49999999999997,
+      -10.40848547495229
      ],
-     "nodes": 98399
+     "nodes": 106937
     },
     {
-     "vm": 84.12978439505262,
+     "vm": 70.4984210740553,
      "at": [
-      -218.63843575120472,
-      13.6,
-      -1.9520285674651725
+      -134.2343374485207,
+      13.499999999999972,
+      -10.418072658004014
      ],
-     "nodes": 106162
+     "nodes": 113674
     }
    ],
    "applied_N": [
     -302.446,
-    -0.0,
+    0.0,
     83.985
    ],
    "reactions_N": {
     "FIX0": [
      302.446,
-     -5.929,
+     -8.839,
      -83.985
     ],
     "FIX1": [
      -0.0,
-     5.929,
+     8.839,
      0.0
     ]
    },
@@ -1075,112 +1154,349 @@
    "eq_residual_N": [
     -0.0,
     -0.0,
-    0.0
+    -0.0
    ],
-   "max_disp_mm": 0.33055,
+   "max_disp_mm": 0.41955,
    "linear": true,
-   "solve_s": 107.6,
-   "mem_GB": 2.501,
-   "spots": {
-    "arm_outboard_bending": {
-     "vm_MPa": 67.81,
-     "p95_vm_MPa": 38.75,
-     "mean_vm_MPa": 19.6,
-     "at_B": [
-      -134.831,
-      12.6,
-      -1.502
+   "solve_s": 231.1,
+   "mem_GB": 3.531,
+   "mesh_set": "px2_2026-12-29",
+   "source": "BOW-FIELDS 12-29: docs/fe/bow_fields/solve.py",
+   "superseded_before_12_29": {
+    "name": "platearm_rear_stop_e40",
+    "key": "f23f79a14a8851f9",
+    "where": "winder",
+    "n_nodes": 106162,
+    "n_elements": 67634,
+    "h": 4.0,
+    "h_at_peak": 0.2843,
+    "peak_vm_MPa": 84.13,
+    "peak_at_B": [
+     -218.638,
+     13.6,
+     -1.952
+    ],
+    "allowable_MPa": 276.0,
+    "u": 0.3048,
+    "margin_SF": 3.281,
+    "converged": true,
+    "change_pct": 0.33,
+    "convergence": "+0.3 % from local h 0.5 to 0.25 mm -> converged",
+    "peaks_by_pass": [
+     {
+      "vm": 80.09766678183608,
+      "at": [
+       -219.074585252391,
+       13.6,
+       -1.6941712934286972
+      ],
+      "nodes": 95877
+     },
+     {
+      "vm": 83.85043235375134,
+      "at": [
+       -218.91135193301324,
+       13.6,
+       -1.798389178965805
+      ],
+      "nodes": 98399
+     },
+     {
+      "vm": 84.12978439505262,
+      "at": [
+       -218.63843575120472,
+       13.6,
+       -1.9520285674651725
+      ],
+      "nodes": 106162
+     }
+    ],
+    "applied_N": [
+     -302.446,
+     -0.0,
+     83.985
+    ],
+    "reactions_N": {
+     "FIX0": [
+      302.446,
+      -5.929,
+      -83.985
      ],
-     "n_nodes": 33460
+     "FIX1": [
+      -0.0,
+      5.929,
+      0.0
+     ]
     },
-    "arm_inboard_axial": {
-     "vm_MPa": 84.13,
-     "p95_vm_MPa": 72.25,
-     "mean_vm_MPa": 32.68,
-     "at_B": [
-      -218.638,
-      13.6,
-      -1.952
-     ],
-     "n_nodes": 8734
-    },
-    "crank_bore": {
-     "vm_MPa": 62.77,
-     "p95_vm_MPa": 36.17,
-     "mean_vm_MPa": 16.62,
-     "at_B": [
-      -144.034,
-      8.297,
-      -3.063
-     ],
-     "n_nodes": 6223
-    },
-    "pivot_bore": {
-     "vm_MPa": 50.66,
-     "p95_vm_MPa": 27.17,
-     "mean_vm_MPa": 9.55,
-     "at_B": [
-      -229.036,
-      12.6,
-      4.734
-     ],
-     "n_nodes": 3865
+    "eq_err_pct": 1e-05,
+    "eq_residual_N": [
+     -0.0,
+     -0.0,
+     0.0
+    ],
+    "max_disp_mm": 0.33055,
+    "linear": true,
+    "solve_s": 107.6,
+    "mem_GB": 2.501,
+    "spots": {
+     "arm_outboard_bending": {
+      "vm_MPa": 67.81,
+      "p95_vm_MPa": 38.75,
+      "mean_vm_MPa": 19.6,
+      "at_B": [
+       -134.831,
+       12.6,
+       -1.502
+      ],
+      "n_nodes": 33460
+     },
+     "arm_inboard_axial": {
+      "vm_MPa": 84.13,
+      "p95_vm_MPa": 72.25,
+      "mean_vm_MPa": 32.68,
+      "at_B": [
+       -218.638,
+       13.6,
+       -1.952
+      ],
+      "n_nodes": 8734
+     },
+     "crank_bore": {
+      "vm_MPa": 62.77,
+      "p95_vm_MPa": 36.17,
+      "mean_vm_MPa": 16.62,
+      "at_B": [
+       -144.034,
+       8.297,
+       -3.063
+      ],
+      "n_nodes": 6223
+     },
+     "pivot_bore": {
+      "vm_MPa": 50.66,
+      "p95_vm_MPa": 27.17,
+      "mean_vm_MPa": 9.55,
+      "at_B": [
+       -229.036,
+       12.6,
+       4.734
+      ],
+      "n_nodes": 3865
+     }
     }
    }
   },
   "midarm_v2_rear_stop_e40": {
-   "name": "midarm_v2_rear_stop_e40",
-   "key": "49d8925cc60e15fe",
+   "name": "bowfields_mid_L",
+   "key": "2f857fec65c3b947",
    "where": "winder",
-   "n_nodes": 156683,
-   "peak_vm_MPa": 160.1,
+   "n_nodes": 167287,
+   "n_elements": 106656,
+   "h": 2.5,
+   "h_at_peak": 0.2715,
+   "peak_vm_MPa": 114.09,
    "peak_at_B": [
-    -33.397,
-    5.5,
-    -0.274
+    -30.309,
+    1.6,
+    1.837
    ],
-   "allowable_MPa": 503.0,
-   "u": 0.3183,
-   "margin_SF": 3.142,
-   "converged": false,
-   "change_pct": 5.26,
-   "convergence": "+5.3 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): the sharp step corner of the 12-12 relieved midarm (singular), quoted through its region maxima as FE-COCK did",
+   "allowable_MPa": 460.0,
+   "u": 0.248,
+   "margin_SF": 4.032,
+   "converged": true,
+   "change_pct": 2.12,
+   "convergence": "+2.1 % from local h 0.5 to 0.25 mm -> converged",
    "peaks_by_pass": [
-    150.56,
-    151.67,
-    160.1
+    {
+     "vm": 110.98074642573961,
+     "at": [
+      -30.30351516685149,
+      0.5713452058286923,
+      1.8361453032062638
+     ],
+     "nodes": 155135
+    },
+    {
+     "vm": 111.67429674567721,
+     "at": [
+      -30.31032563365474,
+      1.9220628581519446,
+      1.8273797129668483
+     ],
+     "nodes": 155233
+    },
+    {
+     "vm": 114.08806682214973,
+     "at": [
+      -30.308692075919247,
+      1.600293134244963,
+      1.836849714712665
+     ],
+     "nodes": 167287
+    }
    ],
-   "C_N": 644.21,
-   "eq_err_pct": 0.04844,
+   "applied_N": [
+    320.962,
+    -0.0,
+    27.097
+   ],
+   "reactions_N": {
+    "FIX0": [
+     -320.962,
+     0.02,
+     -27.097
+    ],
+    "FIX1": [
+     -2.103,
+     -0.156,
+     -0.164
+    ]
+   },
+   "eq_err_pct": 0.04857,
+   "eq_residual_N": [
+    -0.0,
+    -0.1565,
+    0.0
+   ],
+   "max_disp_mm": 0.39509,
    "linear": true,
-   "source": "FE-1212: FE-COCK's case verbatim on the 12-12 STEP (CAD-GAB3 relieved midarm), docs/fe/fe1212/run_fe1212.py slot fe1212_midarm_v2_rear_stop_e40, solved on Winder 12-12 23:16-23:40; simulated"
+   "solve_s": 359.6,
+   "mem_GB": 4.567,
+   "mesh_set": "px2_2026-12-29",
+   "source": "BOW-FIELDS 12-29: docs/fe/bow_fields/solve.py",
+   "superseded_before_12_29": {
+    "name": "midarm_v2_rear_stop_e40",
+    "key": "49d8925cc60e15fe",
+    "where": "winder",
+    "n_nodes": 156683,
+    "peak_vm_MPa": 160.1,
+    "peak_at_B": [
+     -33.397,
+     5.5,
+     -0.274
+    ],
+    "allowable_MPa": 503.0,
+    "u": 0.3183,
+    "margin_SF": 3.142,
+    "converged": false,
+    "change_pct": 5.26,
+    "convergence": "+5.3 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): the sharp step corner of the 12-12 relieved midarm (singular), quoted through its region maxima as FE-COCK did",
+    "peaks_by_pass": [
+     150.56,
+     151.67,
+     160.1
+    ],
+    "C_N": 644.21,
+    "eq_err_pct": 0.04844,
+    "linear": true,
+    "source": "FE-1212: FE-COCK's case verbatim on the 12-12 STEP (CAD-GAB3 relieved midarm), docs/fe/fe1212/run_fe1212.py slot fe1212_midarm_v2_rear_stop_e40, solved on Winder 12-12 23:16-23:40; simulated"
+   }
   },
   "midarm_v2_m_rear_stop_e40": {
-   "name": "midarm_v2_m_rear_stop_e40",
-   "key": "3c7524d702edc8a7",
+   "name": "bowfields_mid_R",
+   "key": "45de62b2507294c4",
    "where": "winder",
-   "n_nodes": 158101,
-   "peak_vm_MPa": 166.62,
+   "n_nodes": 163998,
+   "n_elements": 104523,
+   "h": 2.5,
+   "h_at_peak": 0.3077,
+   "peak_vm_MPa": 113.52,
    "peak_at_B": [
-    -33.397,
-    -5.5,
-    -0.274
+    -30.325,
+    -1.439,
+    1.818
    ],
-   "allowable_MPa": 503.0,
-   "u": 0.3312,
-   "margin_SF": 3.019,
-   "converged": false,
-   "change_pct": 8.44,
-   "convergence": "+8.4 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): the sharp step corner of the 12-12 relieved midarm (singular), quoted through its region maxima as FE-COCK did",
+   "allowable_MPa": 460.0,
+   "u": 0.2468,
+   "margin_SF": 4.052,
+   "converged": true,
+   "change_pct": 0.33,
+   "convergence": "+0.3 % from local h 0.5 to 0.25 mm -> converged",
    "peaks_by_pass": [
-    149.53,
-    152.56,
-    166.62
+    {
+     "vm": 112.0383440214571,
+     "at": [
+      -30.303450415819455,
+      -1.92847866528327,
+      1.8362299396144637
+     ],
+     "nodes": 154271
+    },
+    {
+     "vm": 113.14476252428894,
+     "at": [
+      -30.330673529929882,
+      -1.9928470645019802,
+      1.8038149097707796
+     ],
+     "nodes": 154440
+    },
+    {
+     "vm": 113.5152934865652,
+     "at": [
+      -30.32488517404567,
+      -1.43888844493494,
+      1.8177435374800526
+     ],
+     "nodes": 163998
+    }
    ],
-   "C_N": 644.21,
-   "eq_err_pct": 0.0482,
+   "applied_N": [
+    320.962,
+    0.0,
+    27.097
+   ],
+   "reactions_N": {
+    "FIX0": [
+     -320.962,
+     -0.019,
+     -27.097
+    ],
+    "FIX1": [
+     -2.102,
+     0.158,
+     -0.162
+    ]
+   },
+   "eq_err_pct": 0.04907,
+   "eq_residual_N": [
+    0.0,
+    0.1581,
+    0.0
+   ],
+   "max_disp_mm": 0.39592,
    "linear": true,
-   "source": "FE-1212: FE-COCK's case verbatim on the 12-12 STEP (CAD-GAB3 relieved midarm), docs/fe/fe1212/run_fe1212.py slot fe1212_midarm_v2_m_rear_stop_e40, solved on Winder 12-12 23:16-23:40; simulated"
+   "solve_s": 350.9,
+   "mem_GB": 4.406,
+   "mesh_set": "px2_2026-12-29",
+   "source": "BOW-FIELDS 12-29: docs/fe/bow_fields/solve.py",
+   "superseded_before_12_29": {
+    "name": "midarm_v2_m_rear_stop_e40",
+    "key": "3c7524d702edc8a7",
+    "where": "winder",
+    "n_nodes": 158101,
+    "peak_vm_MPa": 166.62,
+    "peak_at_B": [
+     -33.397,
+     -5.5,
+     -0.274
+    ],
+    "allowable_MPa": 503.0,
+    "u": 0.3312,
+    "margin_SF": 3.019,
+    "converged": false,
+    "change_pct": 8.44,
+    "convergence": "+8.4 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): the sharp step corner of the 12-12 relieved midarm (singular), quoted through its region maxima as FE-COCK did",
+    "peaks_by_pass": [
+     149.53,
+     152.56,
+     166.62
+    ],
+    "C_N": 644.21,
+    "eq_err_pct": 0.0482,
+    "linear": true,
+    "source": "FE-1212: FE-COCK's case verbatim on the 12-12 STEP (CAD-GAB3 relieved midarm), docs/fe/fe1212/run_fe1212.py slot fe1212_midarm_v2_m_rear_stop_e40, solved on Winder 12-12 23:16-23:40; simulated"
+   }
   },
   "midarm_v2_sens_crank_loaded": {
    "name": "midarm_v2_sens_crank_loaded",
@@ -1277,221 +1593,295 @@
    }
   },
   "outplate_v2_glb_rear_stop_e40": {
-   "name": "outplate_v2_glb_rear_stop_e40_1220",
-   "key": "24b75513765727be",
+   "name": "bowfields_outplate",
+   "key": "41fc07aec8bffb47",
    "where": "winder",
-   "mesh_set": "px2_2026-12-20",
-   "n_nodes": 55125,
-   "n_elements": 30191,
+   "n_nodes": 68150,
+   "n_elements": 37992,
    "h": 2.5,
-   "h_at_peak": 0.2636,
-   "peak_vm_MPa": 140.96,
+   "h_at_peak": 0.2563,
+   "peak_vm_MPa": 135.93,
    "peak_at_B": [
-    -184.997,
-    10.5,
-    9.012
+    -184.888,
+    10.879,
+    9.038
    ],
-   "allowable_MPa": 276.0,
-   "u": 0.5107,
-   "margin_SF": 1.958,
-   "converged": false,
-   "change_pct": 5.68,
-   "convergence": "+5.7 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "allowable_MPa": 460.0,
+   "u": 0.2955,
+   "margin_SF": 3.384,
+   "converged": true,
+   "change_pct": 0.16,
+   "convergence": "+0.2 % from local h 0.5 to 0.25 mm -> converged",
    "peaks_by_pass": [
     {
-     "vm": 131.70468162940267,
+     "vm": 134.5148272778545,
      "at": [
-      -184.94677423760527,
-      11.445512007430295,
-      9.017792955285097
+      -184.8610964886645,
+      11.375553932845637,
+      9.043071750071729
      ],
-     "nodes": 50823
+     "nodes": 60165
     },
     {
-     "vm": 132.95064046557775,
+     "vm": 135.71289365045467,
      "at": [
-      -184.875531629532,
-      11.449063536617206,
-      9.026443498010382
+      -184.91821919277442,
+      11.366536442902792,
+      9.031412503578961
      ],
-     "nodes": 50799
+     "nodes": 59967
     },
     {
-     "vm": 140.95733747980273,
+     "vm": 135.93351724284497,
      "at": [
-      -184.99701728958382,
-      10.5,
-      9.011692256847132
+      -184.88848810180002,
+      10.879256498183423,
+      9.03762051801354
      ],
-     "nodes": 55125
+     "nodes": 68150
     }
    ],
-   "eq_err_pct": 1.7e-05,
-   "max_disp_mm": 0.14199,
+   "applied_N": [
+    199.814,
+    0.0,
+    21.856
+   ],
+   "reactions_N": {
+    "FIX0": [
+     -199.814,
+     -0.0,
+     -21.856
+    ]
+   },
+   "eq_err_pct": 2e-05,
+   "eq_residual_N": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "max_disp_mm": 0.14424,
    "linear": true,
-   "solve_s": 18.5,
-   "mem_GB": 0.77,
-   "source": "FE-PLATES-1219 12-20: docs/fe/plates1219/plates1219.py slot outplate_glb (plates1217 case on the 12-20 plate, pin D hold moved with the hole; same loads, supports, material, mesh rule)",
-   "superseded_12_17": {
-    "name": "outplate_v2_glb_rear_stop_e40_1217",
-    "key": "aa3c84f446506585",
+   "solve_s": 41.4,
+   "mem_GB": 1.406,
+   "mesh_set": "px2_2026-12-29",
+   "source": "BOW-FIELDS 12-29: docs/fe/bow_fields/solve.py",
+   "superseded_before_12_29": {
+    "name": "outplate_v2_glb_rear_stop_e40_1220",
+    "key": "24b75513765727be",
     "where": "winder",
-    "mesh_set": "px2_2026-12-17",
-    "n_nodes": 57293,
-    "n_elements": 31250,
+    "mesh_set": "px2_2026-12-20",
+    "n_nodes": 55125,
+    "n_elements": 30191,
     "h": 2.5,
-    "h_at_peak": 0.3186,
-    "peak_vm_MPa": 146.09,
+    "h_at_peak": 0.2636,
+    "peak_vm_MPa": 140.96,
     "peak_at_B": [
-     -185.021,
-     10.869,
-     9.006
+     -184.997,
+     10.5,
+     9.012
     ],
     "allowable_MPa": 276.0,
-    "u": 0.5293,
-    "margin_SF": 1.889,
+    "u": 0.5107,
+    "margin_SF": 1.958,
     "converged": false,
-    "change_pct": 8.78,
-    "convergence": "+8.8 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+    "change_pct": 5.68,
+    "convergence": "+5.7 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
     "peaks_by_pass": [
      {
-      "vm": 129.36283324472194,
+      "vm": 131.70468162940267,
       "at": [
-       -184.99749280181572,
-       11.355842498241262,
-       8.99321657286411
+       -184.94677423760527,
+       11.445512007430295,
+       9.017792955285097
       ],
-      "nodes": 53010
+      "nodes": 50823
      },
      {
-      "vm": 133.25491271046283,
+      "vm": 132.95064046557775,
       "at": [
-       -184.94668323824163,
-       11.779209573102904,
-       9.017804004766642
+       -184.875531629532,
+       11.449063536617206,
+       9.026443498010382
       ],
-      "nodes": 52894
+      "nodes": 50799
      },
      {
-      "vm": 146.08614118271893,
+      "vm": 140.95733747980273,
       "at": [
-       -185.02090715689548,
-       10.869483502554315,
-       9.006394895866208
+       -184.99701728958382,
+       10.5,
+       9.011692256847132
       ],
-      "nodes": 57293
+      "nodes": 55125
      }
     ],
     "eq_err_pct": 1.7e-05,
-    "max_disp_mm": 0.14458,
+    "max_disp_mm": 0.14199,
     "linear": true,
-    "solve_s": 17.8,
-    "mem_GB": 0.786,
-    "source": "LIMB-TWIN 12-18: docs/fe/cocking/plates1217.py (same loads, supports, material, mesh rule)",
-    "superseded_12_09": {
-     "name": "outplate_v2_glb_rear_stop_e40",
-     "key": "e6f80d901bc044cb",
+    "solve_s": 18.5,
+    "mem_GB": 0.77,
+    "source": "FE-PLATES-1219 12-20: docs/fe/plates1219/plates1219.py slot outplate_glb (plates1217 case on the 12-20 plate, pin D hold moved with the hole; same loads, supports, material, mesh rule)",
+    "superseded_12_17": {
+     "name": "outplate_v2_glb_rear_stop_e40_1217",
+     "key": "aa3c84f446506585",
      "where": "winder",
-     "n_nodes": 55143,
-     "n_elements": 30108,
+     "mesh_set": "px2_2026-12-17",
+     "n_nodes": 57293,
+     "n_elements": 31250,
      "h": 2.5,
-     "h_at_peak": 0.2627,
-     "peak_vm_MPa": 146.67,
+     "h_at_peak": 0.3186,
+     "peak_vm_MPa": 146.09,
      "peak_at_B": [
-      -185.054,
-      11.534,
-      8.994
+      -185.021,
+      10.869,
+      9.006
      ],
      "allowable_MPa": 276.0,
-     "u": 0.5314,
-     "margin_SF": 1.882,
+     "u": 0.5293,
+     "margin_SF": 1.889,
      "converged": false,
-     "change_pct": 6.98,
-     "convergence": "+7.0 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+     "change_pct": 8.78,
+     "convergence": "+8.8 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
      "peaks_by_pass": [
       {
-       "vm": 141.66335923796242,
+       "vm": 129.36283324472194,
        "at": [
-        -184.9855359894675,
-        11.389004472088134,
-        9.010809854407595
+        -184.99749280181572,
+        11.355842498241262,
+        8.99321657286411
        ],
-       "nodes": 50810
+       "nodes": 53010
       },
       {
-       "vm": 136.42841154441234,
+       "vm": 133.25491271046283,
        "at": [
-        -184.94180092107996,
-        11.553691424143354,
-        9.018396833894428
+        -184.94668323824163,
+        11.779209573102904,
+        9.017804004766642
        ],
-       "nodes": 50796
+       "nodes": 52894
       },
       {
-       "vm": 146.67014839003798,
+       "vm": 146.08614118271893,
        "at": [
-        -185.05443406503423,
-        11.533998635392663,
-        8.993679769830749
+        -185.02090715689548,
+        10.869483502554315,
+        9.006394895866208
        ],
-       "nodes": 55143
+       "nodes": 57293
       }
      ],
-     "applied_N": [
-      199.814,
-      0.0,
-      21.856
-     ],
-     "reactions_N": {
-      "FIX0": [
-       -199.814,
-       0.0,
-       -21.856
-      ]
-     },
-     "eq_err_pct": 2e-05,
-     "eq_residual_N": [
-      -0.0,
-      0.0,
-      0.0
-     ],
-     "max_disp_mm": 0.14638,
+     "eq_err_pct": 1.7e-05,
+     "max_disp_mm": 0.14458,
      "linear": true,
      "solve_s": 17.8,
-     "mem_GB": 0.768,
-     "spots": {
-      "lever_pivot_bore": {
-       "vm_MPa": 119.09,
-       "p95_vm_MPa": 90.64,
-       "mean_vm_MPa": 31.03,
-       "at_B": [
-        -228.737,
-        12.37,
-        6.947
-       ],
-       "n_nodes": 2324
+     "mem_GB": 0.786,
+     "source": "LIMB-TWIN 12-18: docs/fe/cocking/plates1217.py (same loads, supports, material, mesh rule)",
+     "superseded_12_09": {
+      "name": "outplate_v2_glb_rear_stop_e40",
+      "key": "e6f80d901bc044cb",
+      "where": "winder",
+      "n_nodes": 55143,
+      "n_elements": 30108,
+      "h": 2.5,
+      "h_at_peak": 0.2627,
+      "peak_vm_MPa": 146.67,
+      "peak_at_B": [
+       -185.054,
+       11.534,
+       8.994
+      ],
+      "allowable_MPa": 276.0,
+      "u": 0.5314,
+      "margin_SF": 1.882,
+      "converged": false,
+      "change_pct": 6.98,
+      "convergence": "+7.0 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+      "peaks_by_pass": [
+       {
+        "vm": 141.66335923796242,
+        "at": [
+         -184.9855359894675,
+         11.389004472088134,
+         9.010809854407595
+        ],
+        "nodes": 50810
+       },
+       {
+        "vm": 136.42841154441234,
+        "at": [
+         -184.94180092107996,
+         11.553691424143354,
+         9.018396833894428
+        ],
+        "nodes": 50796
+       },
+       {
+        "vm": 146.67014839003798,
+        "at": [
+         -185.05443406503423,
+         11.533998635392663,
+         8.993679769830749
+        ],
+        "nodes": 55143
+       }
+      ],
+      "applied_N": [
+       199.814,
+       0.0,
+       21.856
+      ],
+      "reactions_N": {
+       "FIX0": [
+        -199.814,
+        0.0,
+        -21.856
+       ]
       },
-      "slot_flank_front": {
-       "vm_MPa": 61.76,
-       "p95_vm_MPa": 56.7,
-       "mean_vm_MPa": 36.54,
-       "at_B": [
-        -165.683,
-        11.602,
-        15.041
-       ],
-       "n_nodes": 576
-      },
-      "slot_flank_rear": {
-       "vm_MPa": 146.67,
-       "p95_vm_MPa": 124.62,
-       "mean_vm_MPa": 86.33,
-       "at_B": [
-        -185.054,
-        11.534,
-        8.994
-       ],
-       "n_nodes": 3016
+      "eq_err_pct": 2e-05,
+      "eq_residual_N": [
+       -0.0,
+       0.0,
+       0.0
+      ],
+      "max_disp_mm": 0.14638,
+      "linear": true,
+      "solve_s": 17.8,
+      "mem_GB": 0.768,
+      "spots": {
+       "lever_pivot_bore": {
+        "vm_MPa": 119.09,
+        "p95_vm_MPa": 90.64,
+        "mean_vm_MPa": 31.03,
+        "at_B": [
+         -228.737,
+         12.37,
+         6.947
+        ],
+        "n_nodes": 2324
+       },
+       "slot_flank_front": {
+        "vm_MPa": 61.76,
+        "p95_vm_MPa": 56.7,
+        "mean_vm_MPa": 36.54,
+        "at_B": [
+         -165.683,
+         11.602,
+         15.041
+        ],
+        "n_nodes": 576
+       },
+       "slot_flank_rear": {
+        "vm_MPa": 146.67,
+        "p95_vm_MPa": 124.62,
+        "mean_vm_MPa": 86.33,
+        "at_B": [
+         -185.054,
+         11.534,
+         8.994
+        ],
+        "n_nodes": 3016
+       }
       }
      }
     }

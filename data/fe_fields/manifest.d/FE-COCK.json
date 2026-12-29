@@ -2,14 +2,14 @@
  "entries": [
   {
    "part": "SliderBody_OutPlateV2#1",
-   "fe_key": "24b75513765727be",
+   "fe_key": "41fc07aec8bffb47",
    "body": 0,
    "load_case": "latched_rear_stop_E40_cock",
    "case_group": "latched",
    "load": "lever pivot reaction 313.9 N per plate, slot pins N1 478.3 / N2 -191.1 N at share 0.5 per plate with mu 0.2; E40 rear stop",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows_hand.json)",
-   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), outplate_v2_glb_rear_stop_e40 [LIMB-TWIN 12-18: re-solved on the px2_2026-12-17 plate, docs/fe/cocking/plates1217.py slot outplate_v2_glb_rear_stop_e40_1217; was e6f80d901bc044cb] [FE-PLATES-1219 12-20: re-solved on the px2_2026-12-20 plate (pin D moved 2.5 mm, its held hole with it), docs/fe/plates1219/plates1219.py slot outplate_glb; was aa3c84f446506585]",
+   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), outplate_v2_glb_rear_stop_e40 [LIMB-TWIN 12-18: re-solved on the px2_2026-12-17 plate, docs/fe/cocking/plates1217.py slot outplate_v2_glb_rear_stop_e40_1217; was e6f80d901bc044cb] [FE-PLATES-1219 12-20: re-solved on the px2_2026-12-20 plate (pin D moved 2.5 mm, its held hole with it), docs/fe/plates1219/plates1219.py slot outplate_glb; was aa3c84f446506585] [BOW-FIELDS 12-29: solved again on his plate of 12-29, the CAD's own solid, docs/fe/bow_fields/solve.py; was 24b75513765727be]",
    "scaling": {
     "mode": "linear",
     "channel": "midarm_N",
@@ -23,56 +23,15 @@
     "valid_u_max": 1.0,
     "note": "pivot reaction scales with the midarm force C; ratio_check watches N1/C"
    },
-   "not_converged": [
-    {
-     "where": "outplate_v2_glb_rear_stop_e40 peak, rear slot flank (slot pin N1 patch, bound share 0.5), faceted 12-04 GLB: two-density change 6.98 % from the GLB facets, not a CAD corner",
-     "at_B": [
-      -185.054,
-      11.534,
-      8.994
-     ],
-     "radius_mm": 1.47,
-     "values_MPa": [
-      {
-       "vm": 131.70468162940267,
-       "at": [
-        -184.94677423760527,
-        11.445512007430295,
-        9.017792955285097
-       ],
-       "nodes": 50823
-      },
-      {
-       "vm": 132.95064046557775,
-       "at": [
-        -184.875531629532,
-        11.449063536617206,
-        9.026443498010382
-       ],
-       "nodes": 50799
-      },
-      {
-       "vm": 140.95733747980273,
-       "at": [
-        -184.99701728958382,
-        10.5,
-        9.011692256847132
-       ],
-       "nodes": 55125
-      }
-     ],
-     "note": "masked on the twin-part field only because the faceted GLB flank does not converge; the STEP solve outplate_v2_rear_stop_e40 (33468b247a7614d1, real radii) converges here (+0.13 %) at 137.86 MPa, u 0.50, SF 2.00: that is the governing finite peak of OutPlateV2 [12-17 re-solve aa3c84f446506585: +8.8 % on the last pass, peak 0.67 mm from this ball's centre; highest value outside the ball 143.7 MPa] [12-20 re-solve 24b75513765727be: +5.7 % on the last pass, peak 1.04 mm from this ball's centre; highest value outside the ball 138.5 MPa]"
-    }
-   ],
+   "not_converged": [],
    "mirror_parts": [
     "MirrorSliderBody_OutPlateV2#1"
    ],
-   "field_note": "field from the twin-part solve (same loads/supports); reference numbers from the STEP solve outplate_v2_rear_stop_e40 (33468b247a7614d1, real radii, 137.9 MPa converged)",
    "peak_to_nearest_vertex": "fe_node",
    "display_mesh": false,
    "display_mesh_note": "drawn on the twin vertices: a 2 x 14.5k-triangle display mesh pushed the FE-TEX self-test FE-on/off sample-step ratio from 1.116 (main) to 1.112-1.155 against its 1.15 limit (FE-COCK decision 12)",
-   "governing_peak_note": "OutPlateV2 governing finite peak 137.86 MPa on the rear slot flank, u 0.50, SF 2.00 (STEP solve 33468b247a7614d1, converged +0.13 %, slot-pin bound share 0.5)",
-   "peak_note": "12-20 plate (24b75513765727be): the field's highest value outside the masked rear slot flank is 138.5 MPa at (-188.59, 10.65, 23.06), the re-entrant corner where STOPS-CAD's boss round the held stop hole (-192.0, 22.4) meets the top edge z 23.0 (u 0.50 against 276 MPa; 143.7 MPa on the 12-17 solve aa3c84f446506585). That corner lies inside the solve's clamp_skip 2.5 mm (a bore held rigid in xyz, stiffer than the real screw), so it is not the governing peak; the governing peak outside the masked flank and the held zones is 117.5 MPa at the lever bore (-228.89, 11.10, 7.12), u 0.426; the masked study 08eb0464191e4d95 puts its two-density check there: 123.55 MPa, converged +3.3 %. The 12-17 field's 125.4 MPa on the front slot flank (-166.42, 12.5, 15.49), the edge of the slot-pin load patch, reads 108.7 MPa on this mesh (largest node within 1 mm; a load-patch edge, mesh dependent; pin D is 44 mm away). [12-09 field: pivot-bore peak 119.1 MPa.]"
+   "governing_peak_note": "rear slot flank, 135.9 MPa, u 0.30 on 460; three meshes 134, 136, 136 MPa",
+   "peak_note": "12-29 plate (41fc07aec8bffb47): solved on the CAD's own round slot, so the rear flank settles (+0.2 %) and nothing is masked any more; before, the twin's flat facets made it climb"
   },
   {
    "part": "PlateSliderV3#1",
@@ -204,14 +163,14 @@
   },
   {
    "part": "PlateArm#1",
-   "fe_key": "f23f79a14a8851f9",
+   "fe_key": "83fd5380fe965ba4",
    "body": 0,
    "load_case": "latched_rear_stop_E40_cock",
    "case_group": "latched",
    "load": "midarm pull C/2 322.1 N on the crank bore, hand 30.7 N per plate; E40 rear stop",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows_hand.json)",
-   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), platearm_rear_stop_e40",
+   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), platearm_rear_stop_e40 [BOW-FIELDS 12-29: solved again on his arm of 12-29 (ring at the crank, bigger hub, blind holes), docs/fe/bow_fields/solve.py; was f23f79a14a8851f9]",
    "scaling": {
     "mode": "linear",
     "channel": "midarm_N",
@@ -225,20 +184,18 @@
     "valid_u_max": 1.0,
     "note": "midarm pull governs; ratio watches hand/C"
    },
-   "not_converged": [],
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "FE on the PX2_2026-12-05_b STEP; px2_2026-12-04 GLB differs (re-export on px2_2026-12-07_final at FE-EXPORT)"
+   "not_converged": []
   },
   {
    "part": "PlateArm_ M#1",
-   "fe_key": "b5d27170fc9dd727",
+   "fe_key": "1d777b26cbb9309b",
    "body": 0,
    "load_case": "latched_hand_peak_E40_cock",
    "case_group": "latched",
    "load": "midarm pull C/2 217.6 N, hand 52.7 N per plate; E40 hand peak",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows_hand.json)",
-   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), platearm_m_hand_peak_e40",
+   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), platearm_m_hand_peak_e40 [BOW-FIELDS 12-29: solved again on his right arm of 12-29, docs/fe/bow_fields/solve.py; was b5d27170fc9dd727]",
    "scaling": {
     "mode": "linear",
     "channel": "hand_N",
@@ -252,20 +209,18 @@
     "valid_u_max": 1.0,
     "note": "hand-force bending; ratio watches C/hand"
    },
-   "not_converged": [],
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "FE on the PX2_2026-12-05_b STEP; px2_2026-12-04 GLB differs (re-export on px2_2026-12-07_final at FE-EXPORT)"
+   "not_converged": []
   },
   {
    "part": "PlateMidarmV2#1",
-   "fe_key": "49d8925cc60e15fe",
+   "fe_key": "2f857fec65c3b947",
    "body": 0,
    "load_case": "latched_rear_stop_E40_cock",
    "case_group": "latched",
    "load": "midarm link tension C/2 322.1 N per plate along the pin line; E40 rear stop",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows_hand.json)",
-   "source": "FE-1212 on the 12-12 relieved midarm (CAD-GAB3), FE-COCK's case (docs/fe/fe1212/run_fe1212.py, fe1212_midarm_v2_rear_stop_e40)",
+   "source": "FE-1212 on the 12-12 relieved midarm (CAD-GAB3), FE-COCK's case (docs/fe/fe1212/run_fe1212.py, fe1212_midarm_v2_rear_stop_e40) [BOW-FIELDS 12-29: solved again on his middle arm of 12-29 (neck 0.5 mm thicker, new trigger pocket, no front screw), docs/fe/bow_fields/solve.py; was 49d8925cc60e15fe]",
    "scaling": {
     "mode": "linear",
     "channel": "midarm_N",
@@ -275,37 +230,19 @@
     "valid_u_max": 1.0,
     "note": "two-force link: scales with C"
    },
-   "not_converged": [
-    {
-     "where": "fe1212_midarm_v2_rear_stop_e40 peak (sharp CAD corner: two-density change 5.26 %)",
-     "at_B": [
-      -33.397,
-      5.5,
-      -0.274
-     ],
-     "radius_mm": 1.0,
-     "values_MPa": [
-      150.56,
-      151.67,
-      160.1
-     ],
-     "note": "singular sharp corner, value grows with refinement: not a finite stress"
-    }
-   ],
-   "peak_to_nearest_vertex": "fe_node",
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "FE on the 12-12 assembly STEP (PX2_2026-12-12_b), the same CAD as mesh set px2_2026-12-12"
+   "not_converged": [],
+   "peak_to_nearest_vertex": "fe_node"
   },
   {
    "part": "PlateMidarmV2_M#1",
-   "fe_key": "3c7524d702edc8a7",
+   "fe_key": "45de62b2507294c4",
    "body": 0,
    "load_case": "latched_rear_stop_E40_cock",
    "case_group": "latched",
    "load": "midarm link tension C/2 322.1 N per plate along the pin line; E40 rear stop",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows_hand.json)",
-   "source": "FE-1212 on the 12-12 relieved midarm (CAD-GAB3), FE-COCK's case (docs/fe/fe1212/run_fe1212.py, fe1212_midarm_v2_m_rear_stop_e40)",
+   "source": "FE-1212 on the 12-12 relieved midarm (CAD-GAB3), FE-COCK's case (docs/fe/fe1212/run_fe1212.py, fe1212_midarm_v2_m_rear_stop_e40) [BOW-FIELDS 12-29: solved again on his right middle arm of 12-29, docs/fe/bow_fields/solve.py; was 3c7524d702edc8a7]",
    "scaling": {
     "mode": "linear",
     "channel": "midarm_N",
@@ -315,26 +252,8 @@
     "valid_u_max": 1.0,
     "note": "two-force link: scales with C"
    },
-   "not_converged": [
-    {
-     "where": "fe1212_midarm_v2_m_rear_stop_e40 peak (sharp CAD corner: two-density change 8.44 %)",
-     "at_B": [
-      -33.397,
-      -5.5,
-      -0.274
-     ],
-     "radius_mm": 1.0,
-     "values_MPa": [
-      149.53,
-      152.56,
-      166.62
-     ],
-     "note": "singular sharp corner, value grows with refinement: not a finite stress"
-    }
-   ],
-   "peak_to_nearest_vertex": "fe_node",
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "FE on the 12-12 assembly STEP (PX2_2026-12-12_b), the same CAD as mesh set px2_2026-12-12"
+   "not_converged": [],
+   "peak_to_nearest_vertex": "fe_node"
   }
  ]
 }

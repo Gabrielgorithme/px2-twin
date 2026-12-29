@@ -198,7 +198,7 @@
    "material": "7075-T6",
    "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
    "source_key": "cam.shot.MPa.post_foot / Tp_N",
-   "tag": "simulated (3D FE of the cam saved 12-24; two meshes 127 / 124 MPa)",
+   "tag": "simulated (3D FE of the cam saved 12-24, then with Gabriel's dot; meshes 127 / 124 / 126 MPa)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the string's load, from the solve at the 190 gr shot, string 646 / cable 1416 N",
    "active": true,
    "note": "CAD-RESYNC-LAST: below the neck",
@@ -237,16 +237,16 @@
    "check": "string post, lug under the post (z under 0.28), yield",
    "load": "Tp_N",
    "mode": "scaled",
-   "k": 0.1772624,
+   "k": 0.1831695,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 460.0,
    "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
    "material": "7075-T6",
    "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
-   "source_key": "cam.neck.MPa.post_lug / Tp_N",
-   "tag": "simulated (3D FE of the cam saved 12-24; two meshes 466 / 434 MPa)",
-   "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the string's load, from the solve at the string's first dry-fire peak, string 2630 / cable 2170 N",
+   "source_key": "cam.shot.MPa.post_lug / Tp_N",
+   "tag": "simulated (3D FE of the cam saved 12-24, then with Gabriel's dot; meshes 114 / 112 / 118 MPa)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the string's load, from the solve at the 190 gr shot, string 646 / cable 1416 N",
    "active": true,
    "note": "CAD-RESYNC-LAST: below the neck",
    "derive": {
@@ -255,7 +255,7 @@
      "docs/cad/CAD-RESYNC-LAST/effort_src.json",
      [
       "cam",
-      "neck",
+      "shot",
       "MPa",
       "post_lug"
      ]
@@ -264,7 +264,7 @@
      "docs/cad/CAD-RESYNC-LAST/effort_src.json",
      [
       "cam",
-      "neck",
+      "shot",
       "Tp_N"
      ]
     ]
@@ -284,7 +284,7 @@
    "check": "round by the cable groove's foot, yield",
    "load": "Ts_N",
    "mode": "scaled",
-   "k": 0.1189703,
+   "k": 0.1192475,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 460.0,
@@ -292,7 +292,7 @@
    "material": "7075-T6",
    "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
    "source_key": "cam.cable.MPa.cable_foot / Ts_N",
-   "tag": "simulated (3D FE of the cam saved 12-24; two meshes 601 / 598 MPa)",
+   "tag": "simulated (3D FE of the cam saved 12-24, then with Gabriel's dot; meshes 601 / 598 / 602 / 598 MPa)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the cable's load, from the solve at the cable's dry-fire peak, cable 5050 N",
    "active": true,
    "note": "CAD-RESYNC-LAST: u 1.31 at cable 5050 N; elastic: over 460 MPa it says the spot yields, not how high the stress goes. Solved mark 0.26 % strain. Doesn't fall at the same instant as the string post's peak",
@@ -331,7 +331,7 @@
    "check": "round by the cable groove's foot, fatigue over 25 000 shots",
    "load": "Ts_N",
    "mode": "scaled",
-   "k": 0.1213491,
+   "k": 0.1216316,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 338.0,
@@ -339,7 +339,7 @@
    "material": "7075-T6",
    "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
    "source_key": "cam.shot.MPa.cable_foot / Ts_N",
-   "tag": "simulated (3D FE of the cam saved 12-24; two meshes 172 / 171 MPa)",
+   "tag": "simulated (3D FE of the cam saved 12-24, then with Gabriel's dot; meshes 172 / 171 / 172 MPa)",
    "valid_for": "bolt shots, 25 000 cycles: linear in the cable's load, from the solve at the 190 gr shot, string 646 / cable 1416 N",
    "active": true,
    "bolt_only": true,
@@ -387,7 +387,7 @@
    "material": "7075-T6",
    "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
    "source_key": "cam.cable.MPa.h1_groove / Ts_N",
-   "tag": "simulated (3D FE of the cam saved 12-24; two meshes 594 / 592 MPa)",
+   "tag": "simulated (3D FE of the cam saved 12-24, then with Gabriel's dot; meshes 594 / 592 / 593 / 592 MPa)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the cable's load, from the solve at the cable's dry-fire peak, cable 5050 N",
    "active": true,
    "note": "CAD-RESYNC-LAST: beside the governing round",
@@ -426,16 +426,16 @@
    "check": "cable boss, wall of the hole, yield",
    "load": "Ts_N",
    "mode": "scaled",
-   "k": 0.0892813,
+   "k": 0.09061386,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 460.0,
    "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
    "material": "7075-T6",
    "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
-   "source_key": "cam.shot.MPa.h1_hole_wall / Ts_N",
-   "tag": "simulated (3D FE of the cam saved 12-24; two meshes 126 / 123 MPa)",
-   "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the cable's load, from the solve at the 190 gr shot, string 646 / cable 1416 N",
+   "source_key": "cam.cable.MPa.h1_hole_wall / Ts_N",
+   "tag": "simulated (3D FE of the cam saved 12-24, then with Gabriel's dot; meshes 450 / 438 / 452 / 458 MPa)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the cable's load, from the solve at the cable's dry-fire peak, cable 5050 N",
    "active": true,
    "note": "CAD-RESYNC-LAST: beside the governing round",
    "derive": {
@@ -444,7 +444,7 @@
      "docs/cad/CAD-RESYNC-LAST/effort_src.json",
      [
       "cam",
-      "shot",
+      "cable",
       "MPa",
       "h1_hole_wall"
      ]
@@ -453,7 +453,7 @@
      "docs/cad/CAD-RESYNC-LAST/effort_src.json",
      [
       "cam",
-      "shot",
+      "cable",
       "Ts_N"
      ]
     ]
@@ -481,7 +481,7 @@
    "material": "7075-T6",
    "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
    "source_key": "cam.shot.MPa.h1_lobe / Ts_N",
-   "tag": "simulated (3D FE of the cam saved 12-24; two meshes 78 / 79 MPa)",
+   "tag": "simulated (3D FE of the cam saved 12-24, then with Gabriel's dot; meshes 78 / 79 / 79 MPa)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the cable's load, from the solve at the 190 gr shot, string 646 / cable 1416 N",
    "active": true,
    "note": "CAD-RESYNC-LAST: beside the governing round",
