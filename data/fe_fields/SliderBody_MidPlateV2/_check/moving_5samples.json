@@ -4,7 +4,7 @@
  "field_id": "SliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075",
  "part": "SliderBody_MidPlateV2#1",
  "n_samples": 5,
- "n_vertices": 55826,
+ "n_vertices": 56010,
  "dtype": "float32",
  "twin_request": {
   "build": "p2_pick",
@@ -36,8 +36,8 @@
     ]
    ],
    "status": "scaled",
-   "u_peak_live": 0.0039,
-   "max_u_f32": 0.003855
+   "u_peak_live": 0.0038,
+   "max_u_f32": 0.003793
   },
   {
    "name": "draw_early_neg_n2",
@@ -59,8 +59,8 @@
     ]
    ],
    "status": "scaled",
-   "u_peak_live": 0.0598,
-   "max_u_f32": 0.059819
+   "u_peak_live": 0.0603,
+   "max_u_f32": 0.060309
   },
   {
    "name": "draw_mid_pos_n2",
@@ -82,8 +82,8 @@
     ]
    ],
    "status": "scaled",
-   "u_peak_live": 0.3697,
-   "max_u_f32": 0.369746
+   "u_peak_live": 0.3738,
+   "max_u_f32": 0.373837
   },
   {
    "name": "latch_approach",
@@ -105,8 +105,8 @@
     ]
    ],
    "status": "scaled",
-   "u_peak_live": 0.4789,
-   "max_u_f32": 0.47888
+   "u_peak_live": 0.4846,
+   "max_u_f32": 0.484641
   },
   {
    "name": "latch_peak_n1",
@@ -128,8 +128,8 @@
     ]
    ],
    "status": "scaled",
-   "u_peak_live": 0.413,
-   "max_u_f32": 0.412979
+   "u_peak_live": 0.4147,
+   "max_u_f32": 0.414736
   }
  ]
 }

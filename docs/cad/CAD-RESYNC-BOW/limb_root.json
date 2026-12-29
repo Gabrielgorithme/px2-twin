@@ -254,6 +254,28 @@
    "h_at_peak": 0.4534899853403458,
    "equilibrium": true,
    "warnings": []
+  },
+  "post_top_shot_b": {
+   "key": "54b7f4a356131cbc",
+   "nodes": 86158,
+   "volumes_mm3": [
+    6372.7,
+    1835.1,
+    128.7,
+    128.3
+   ],
+   "peak_vm_MPa": 365.3730220428692,
+   "peak_at": [
+    7.0748695603357605,
+    4.479117186278295,
+    2.6911022659838126
+   ],
+   "peak_body": 2,
+   "converged": null,
+   "change_pct": null,
+   "h_at_peak": 0.4863434236526791,
+   "equilibrium": true,
+   "warnings": []
   }
  }
 }
