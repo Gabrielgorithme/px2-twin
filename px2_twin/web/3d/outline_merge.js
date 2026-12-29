@@ -18,7 +18,7 @@
 // hidden part's lines by placing them outside the clip volume. Vertex positions and the 0.1 % pull toward the camera
 // are the same arithmetic as the per-part path, so a line covers the same pixels.
 import * as THREE from "three";
-import { deltaMatrix, poseMatrix } from "./animate.js";
+import { deltaMatrix } from "./animate.js";
 
 export const STATIC_TOL = 1e-9; // largest |M - I| entry (mm for the translation column) still called the CAD pose
 export const OUTLINE_LAYER = 31; // a merged part's own LineSegments sits on this layer: kept for its state, not drawn
