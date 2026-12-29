@@ -180,13 +180,13 @@
     45.00075
    ],
    "body": 0,
-   "fe_key": "6fd1c243d3f41226",
+   "fe_key": "7d7c6d03035c64c2",
    "load_case": "shot_190gr_E37_axle2020_solid",
    "case_group": "shot_peak",
    "allowable_MPa": 338.0,
    "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
    "load": "axle 2020 N in the design shot (190 gr, limb E 37)",
-   "source": "BOW-EDITS-CAD's contact solve of the one-piece clamp as saved in his CAD, docs/cad/BOW-EDITS-CAD/clamp_fe.json shot, one density. Largest tension 223 MPa at the hole's floor, u 0.66",
+   "source": "BOW-EDITS-CAD's contact solve of the one-piece clamp as saved in his CAD, solved again with a finer mesh over the hole (docs/cad/CAD-RESYNC-BOW/clamp_solve.py). Largest tension at the hole's floor 210 MPa here, 223 in the first solve, which is the one judged (u 0.66)",
    "scaling": {
     "mode": "none",
     "channel": "axle_N",

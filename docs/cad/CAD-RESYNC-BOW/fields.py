@@ -49,11 +49,11 @@ def place(part, off):
 
 
 def entries():
-    c, t, p = J("docs/cad/BOW-EDITS-CAD/clamp_fe.json"), J(f"docs/cad/{TASK}/tensioner_solve.json"), J("docs/cad/CARRIAGE-TOOTH-CAD/fe_final.json")["rows"]
+    c, t, p = J(f"docs/cad/{TASK}/clamp_solve.json"), J(f"docs/cad/{TASK}/tensioner_solve.json"), J("docs/cad/CARRIAGE-TOOTH-CAD/fe_final.json")["rows"]
     off = [0.0, 0.1, 0.0]                                # the clamp solve's part sits 0.1 up in y of the drawn one
-    clamp = {"part": "LimbClamp#1", **place("LimbClamp", off), "body": 0, "fe_key": c["shot:2.0"]["key"], "load_case": "shot_190gr_E37_axle2020_solid", "case_group": "shot_peak",
+    clamp = {"part": "LimbClamp#1", **place("LimbClamp", off), "body": 0, "fe_key": c["key"], "load_case": "shot_190gr_E37_axle2020_solid", "case_group": "shot_peak",
              "allowable_MPa": FAT[0], "allowable_name": FAT[1], "load": "axle 2020 N in the design shot (190 gr, limb E 37)",
-             "source": "BOW-EDITS-CAD's contact solve of the one-piece clamp as saved in his CAD, docs/cad/BOW-EDITS-CAD/clamp_fe.json shot, one density. Largest tension 223 MPa at the hole's floor, u 0.66",
+             "source": "BOW-EDITS-CAD's contact solve of the one-piece clamp as saved in his CAD, solved again with a finer mesh over the hole (docs/cad/CAD-RESYNC-BOW/clamp_solve.py). Largest tension at the hole's floor 210 MPa here, 223 in the first solve, which is the one judged (u 0.66)",
              "scaling": {"mode": "none", "channel": "axle_N", "ref_load_N": 2020.0, "ref_source": "docs/ballistics/cord/loads.json", "valid_u_max": 1.0, "note": "the axle presses on a small patch that grows with the load: solved at 2020 N only"},
              "not_converged": [{"where": w, "at_B": q, "radius_mm": r, "note": n} for w, q, r, n in (
                  ("the patch the axle presses at its hole's floor", [11.5, -5.5, -9.9], 3.0, PRESS), ("the patch the axle presses, far edge", [13.0, -7.4, -9.8], 1.7, PRESS), ("the hole's mouth, where the bent axle presses", [8.6, -9.9, -16.0], 2.8, PRESS),
