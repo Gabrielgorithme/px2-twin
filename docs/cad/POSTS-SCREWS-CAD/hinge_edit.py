@@ -1,6 +1,6 @@
 """BOLT-HINGE: the bolt hold arm turns on an M3 x 10 screw instead of the M2 x 10. This script: the arm's hole 2.0 -> 3.0 (reamed H7) and the screw in A. Handles.
 The bracket's own hole (tap drill 1.6 -> 2.5) is in docs/cad/FEWER-SCREWS/bracket_edit.py: run that FIRST, in the same session.
-NOT RUN YET: first on a copy of the CAD folder (docs/cad/SMALL-EDITS-CAD/run_edit.py), then on his files.
+Run 28-29 December, on a copy, then on his files.
 The arm hung on the old screw (mate Concentric_Arm_M2), so it is mated to the new one before anything is checked.
 Not on record, so read and refused if different: where the M3x10 part has its origin (taken as M3x8: head top at 0, shank down -z).
 V2 for POSTS-SCREWS-CAD (28 December): EditRebuild3 only. All its places come from the bracket's own transform, so A. Handles' turned frame doesn't matter. Run spring_edit.py just before it."""

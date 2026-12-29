@@ -1,4 +1,4 @@
-"""V2, NEVER RUN. New file Fasteners/5mm/5x13.5 Dowel.SLDPRT (4 per bow, cut from bought 5 m6 x 36, hardened): axis z, origin in its middle, ends rounded.
+"""Run 28-29 December, on a copy, then on his files. New file Fasteners/5mm/5x13.5 Dowel.SLDPRT (4 per bow, cut from bought 5 m6 x 36, hardened): axis z, origin in its middle, ends rounded.
 Makes a file, so not for run_edit.py: send with sw_run_script and add  result = make(ROOT)  (the copy's folder first)."""
 import os
 import math

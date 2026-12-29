@@ -1,4 +1,4 @@
-"""V2, NEVER RUN. The riser halves, drawn in RiserStock (Left and Right follow). Three runs of run_edit.py; not for cad_rehearse.py (it reads common.py).
+"""Run 28-29 December, on a copy, then on his files. The riser halves, drawn in RiserStock (Left and Right follow). Three runs of run_edit.py; not for cad_rehearse.py (it reads common.py).
   STAGE "holes": the two 5H7 pin holes at each post, M3 holes still there. Before the assembly's mates move.
   STAGE "shape": after they moved: M3 holes out, 10 mm hole to 6 (ream 6H7), pocket's side towards the limb flat, 0.3 at the pin holes' edges.
   STAGE "front": the front-most M4 hole 2.5 -> 6.0 deep (the other one is 6.0 already), and the two long edges under the front holder broken 0.6 (FEWER-SCREWS: the holder's pocket stands 0.05 from them). Both M4 stay.

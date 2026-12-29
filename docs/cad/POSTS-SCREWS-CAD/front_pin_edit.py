@@ -2,7 +2,7 @@
 through the front lock, both spacers and the four plates together with the other body pins, and kept in by BODY-PINS' bond and three punch dents per end.
 Parts: ONE number, D2 (the lower hole's diameter) 3.2 -> 3.0 in sketch FrontBolts of SliderBody_SlotMaster; the seven parts inherit it.
 A. Slider: M3x25-2 and M3 Nut-2 out, the pin in, its middle on the body's middle plane (ends 0.5 under the outer plates).
-NOT RUN YET: first on a copy of the CAD folder (docs/cad/SMALL-EDITS-CAD/run_edit.py), then on his files. The master must be open while the others rebuild.
+Run 28-29 December, on a copy, then on his files. The master must be open while the others rebuild.
 V2 for POSTS-SCREWS-CAD (28 December): the lower hole's place in A. Slider is read from FrontLock-1 (the old AXIS (9.5, 1.0) is frame B; A. Slider's own x is 132.44 less, about -122.94);
 EditRebuild3 only. OTHER-EDGES-CAD changes FrontSpacer (and perhaps A. Slider) first: this script works with differences, so it only needs that job finished."""
 import math

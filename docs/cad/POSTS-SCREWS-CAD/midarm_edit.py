@@ -4,7 +4,7 @@ Then (EAR-AND-NECK, 28 December) the neck beside the eye gets 0.5 mm more metal 
 the scallop, D19) 25 -> 25.5 about the same centre; NeckFlow_R (his R40 on to the elbow, D5) 40 -> 60, still tangent. Pocket, trigger side, eye and holes stay. Same set-up, same cutter.
 A. Arm: M3x8-2 out.
 Runs AFTER TRIGGER-TOUCH's midarm_touch_edit.py (that one checks the volumes and the front hole of today; the neck was sized on its shape).
-NOT RUN YET: first on a copy of the CAD folder (docs/cad/SMALL-EDITS-CAD/run_edit.py), then on his files.
+Run 28-29 December, on a copy, then on his files.
 Read first: 25 December's export draws this screw 2.15 mm beside its hole; print() below gives the live figure, which leaves with the screw.
 V2 for POSTS-SCREWS-CAD (28 December): EditRebuild3 only. midarm_touch_edit.py HAS run on his files (28 December, BOW-EDITS-CAD): never run it again. Start volumes 7570.5 and 7368.4.
 Not in here: the 0.2 to 0.3 edge break at (-38.8, 7.9, 0) on both halves (drawing note, see RUN_ORDER.md) and the folded gap (check/neck_folded.py, on the copy's STEP)."""

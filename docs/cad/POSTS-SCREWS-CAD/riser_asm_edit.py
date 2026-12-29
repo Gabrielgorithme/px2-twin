@@ -1,4 +1,4 @@
-"""V2, NEVER RUN. A. Riser, three runs of run_edit.py. Not for cad_rehearse.py. FN="look", SAVE=False first: mates, mirror seeds, patterns, both configurations.
+"""Run 28-29 December, on a copy, then on his files. A. Riser, three runs of run_edit.py. Not for cad_rehearse.py. FN="look", SAVE=False first: mates, mirror seeds, patterns, both configurations.
   STAGE "mates": after posts_edit "holes", riser_edit "holes", pin_part. The left posts' Concentric24 to 27 leave the riser's M3 holes for the pin holes.
   STAGE "hardware": spare TopCylLimbRetainer-2, M3x16, M3 nuts and washers out; 4 pins in.
   then riser_edit "shape", posts_edit "shape"; then STAGE "check": nothing moved, every pin in its hole, no clash.

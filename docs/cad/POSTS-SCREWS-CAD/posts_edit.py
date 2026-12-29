@@ -1,4 +1,4 @@
-"""V2, NEVER RUN. The limb posts, two runs of run_edit.py with other edits between them. Not for cad_rehearse.py (it reads common.py).
+"""Run 28-29 December, on a copy, then on his files. The limb posts, two runs of run_edit.py with other edits between them. Not for cad_rehearse.py (it reads common.py).
   STAGE "holes": the two plain pin holes, drawn ONCE in CylLimbRetainerStock; Top and Bottom follow. M3 holes still there, nothing moves.
   then riser_edit "holes", pin_part, riser_asm_edit "mates" and "hardware"; then
   STAGE "shape": the stock's step, M3 holes and notches out, thicker back, foot round all round, flat edge, pin holes' floor round and mouth. All in the stock.

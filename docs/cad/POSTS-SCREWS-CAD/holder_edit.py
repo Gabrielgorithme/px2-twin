@@ -4,7 +4,7 @@ Its pockets are drawn on the inner face, so TWO numbers do it: D1@Boss-Extrude1 
 LimbCushion: 2.3 mm taller at its base so that it still meets the limb at the same place, D1@Boss-Extrude1 7.5 -> 9.8; its stud's neck follows the thinner arm, Neck_L 3.1 -> 2.8.
 A. Riser: holders and their M4 heads stand 2.0 further out, the cushions' bases 2.3; the limbs and the riser don't move. Its four M4x8 become M4x10.
 The riser's two long edges under this holder must be broken 0.6 (they stand 0.05 from the pocket's walls); that and the hole depth go in with the riser's
-own edit (docs/handoffs/FEWER-SCREWS.md). NOT RUN YET: first on a copy of the CAD folder (docs/cad/SMALL-EDITS-CAD/run_edit.py), then on his files.
+own edit (docs/handoffs/FEWER-SCREWS.md). Run 28-29 December, on a copy, then on his files.
 V2 for POSTS-SCREWS-CAD (28 December): only the left pair's seed M4x8-2 is replaced by hand; -3 (pattern) and -6, -7 (MirrorComponent2) are copies and should follow. What is left over is replaced one by one.
 Left is y < 0 in A. Riser's own frame (the old gap check had the sides crossed). EditRebuild3 only."""
 import math

@@ -5,8 +5,8 @@ the bend. His own features only: the bend's height and length, the tall part's f
 hinge and spring holes, tall part, tongue and stop screw as they are. Made: cut flat, bend, THEN drill and countersink the two screw holes (their heads end 0.7 inside the bend).
 Then (BOLT-HINGE, 28 December) the hinge hole in the ear: tap drill 1.6 -> 2.5, for an M3 screw instead of an M2. docs/cad/BOLT-HINGE/hinge_edit.py comes right after
 this script (the arm's hole and the screw itself).
-A. Handles: M3x8 Countersunk-3 leaves, -2 moves to the new hole. The front one is bought as M3 x 6 (its tip then stays inside the 5.1 mm of the cable mount).
-NOT RUN YET: first on a copy of the CAD folder (docs/cad/SMALL-EDITS-CAD/run_edit.py), then on his files. Volumes are computed on his STEP solids.
+A. Handles: M3x8 Countersunk-4 leaves, -5 moves to the new hole. The front one is bought as M3 x 6 (its tip then stays inside the 5.1 mm of the cable mount).
+Run 28-29 December, on a copy, then on his files. Volumes are computed on his STEP solids.
 Not on record for the ear: which way the bend is extruded and which feature rounds the base's corners; both are read, printed and refused if unclear.
 Not on record, so read here and refused if different: which circle is which (found by place), the relations of the construction lines between the holes.
 V2 for POSTS-SCREWS-CAD (28 December): the hole kept in the bracket is now the one over the Tensioner's; the moved screw is checked against the bracket itself (A. Handles is turned half round against frame B, so the

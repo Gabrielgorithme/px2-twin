@@ -1,4 +1,4 @@
-"""V2, NEVER RUN. Shared by the scripts of POSTS-SCREWS-CAD: the numbers of docs/handoffs/POST-ONE-KIND.md (28 December, 21:52) once, and small readers. Not a script of its own."""
+"""Run 28-29 December, on a copy, then on his files. Shared by the scripts of POSTS-SCREWS-CAD: the numbers of docs/handoffs/POST-ONE-KIND.md (28 December, 21:52) once, and small readers. Not a script of its own."""
 import math
 
 REPO_DIR = "docs/cad/POSTS-SCREWS-CAD/"

@@ -1,4 +1,4 @@
-"""V2, NEW, NEVER RUN. BOLT-HINGE step 2: BoltHoldSpring's ear leg starts 1.46 mm from the hinge axis (its wire's surface), so it overlaps the new M3 by 0.04. The leg's start goes 0.3 mm out in Sketch3D_EarLeg.
+"""Run 28-29 December, on a copy, then on his files. BOLT-HINGE step 2: BoltHoldSpring's ear leg starts 1.46 mm from the hinge axis (its wire's surface), so it overlaps the new M3 by 0.04. The leg's start goes 0.3 mm out in Sketch3D_EarLeg.
 On the real, hand-wound spring the leg is simply bent clear.
 FN="look", SAVE=False first: prints the points and relations of the sketch. From docs/cad/CAD-E.md: leg from (2.25, -1.89, 0) to (0, -3.7, -4.0), two segments, no dimensions, not fully defined (status 2, his).
 Straight line, computed: axis distance 1.961 -> 2.150, wire surface 1.461 -> 1.650, 0.15 clear of the M3's 1.5.
