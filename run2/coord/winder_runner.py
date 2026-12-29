@@ -7,7 +7,14 @@ fe_cache\\_pyjobs\\<request id> (tools.fe.pyjob._remove_stage).
 
 Two lanes (audit 12-21, a09 F3: Winder was busy 15 % of the time, yet short solves waited 33 h behind long ones):
   * the long lane runs any job; the short lane runs only jobs expected to take <= SHORT_S and peak <= SHORT_PEAK_GB;
-  * a short job may also take an idle long lane when no long job is waiting; a long job never takes the short lane;
+  * a short job may also take an idle long lane when no long job is waiting ahead of it;
+  * a long job takes the short lane only as a filler (12-29): the lane is idle, a job runs in the long lane and no short
+    job waits. Then the first waiting solve of up to 40k nodes goes there at once, up to 90k after 5 idle minutes;
+  * order: priority, higher first (12-29: "priority" in the request, or priority.json in the queue folder, see
+    read_priority), then age;
+  * a wrong short estimate (12-29): a job declared short whose last run took over 10 min counts as long, and while a job
+    holds the short lane for over 10 min the waiting short jobs go before the long ones of the same priority. A long job
+    that waits only for memory keeps its turn: no long job behind it overtakes it;
   * two jobs run at once only if their expected peaks add up to <= RAM_BUDGET_GB (Winder's RAM minus room for
     the owner's desktop);
   * threads: a job alone on Winder gets threads_winder (6); the short lane gets 2 and a long job started next to a
@@ -163,6 +170,11 @@ RAM_BUDGET_GB = WINDER_RAM_GB - 3.5          # Winder is also the owner's deskto
 SHORT_S = 300.0
 SHORT_PEAK_GB = 6.0
 SHORT_THREADS = 2
+OVERRUN_S = 2 * SHORT_S                      # a "short" job that took longer than this was clearly wrongly estimated
+FILL_NODES = 40_000                          # a waiting long solve up to this size takes the idle short lane at once,
+FILL_NODES_LATER = 90_000                    # up to this size after FILL_IDLE_S
+FILL_IDLE_S = 300.0
+PRIORITY_NAME = "priority.json"
 LANES = ("long", "short")
 DONE_RE = re.compile(r"solve done  \S+: ([A-Za-z0-9_\-]+)\.inp in [\d.]+s -> CCX_DONE 0 (\d+) (\d+)")
 
@@ -185,9 +197,12 @@ def load_history(log_path: Path) -> dict:
 
 def predict(req: dict, name: str, size_bytes: int, history: dict) -> tuple[float, float, str]:
     """(expected seconds, expected peak GB, how it was guessed) for a solve or pyjob request."""
-    if req.get("expect_s") and req.get("peak_gb"):
-        return float(req["expect_s"]), float(req["peak_gb"]), "declared"
     h = history.get(name)
+    if req.get("expect_s") and req.get("peak_gb"):
+        exp_s, pk = float(req["expect_s"]), float(req["peak_gb"])
+        if h and exp_s <= SHORT_S and h["secs"] > OVERRUN_S:
+            return float(h["secs"]), max(pk, float(h["peak_gb"])), f"last run, declared {exp_s:.0f} s"
+        return exp_s, pk, "declared"
     if h:
         return float(h["secs"]), float(h["peak_gb"]), "last run"
     if req.get("op") == "pyjob":
@@ -213,12 +228,47 @@ def pick_lane(short: bool, peak_gb: float, busy: dict, long_waiting: bool, away:
     other = {"long": busy.get("short"), "short": busy.get("long")}
     fits = {ln: (other[ln] or 0.0) + peak_gb <= RAM_BUDGET_GB or other[ln] is None for ln in LANES}
     if not short:
-        return "long" if busy.get("long") is None and fits["long"] else None
+        return "long" if busy.get("long") is None and not long_waiting and fits["long"] else None
     if busy.get("short") is None and fits["short"]:
         return "short"
     if busy.get("long") is None and not long_waiting and fits["long"]:
         return "long"
     return None
+
+
+def pick_filler(pending: list, busy: dict, idle_s: float) -> tuple[str | None, float]:
+    """(request id, expected peak GB) of the long solve that may use the short lane, idle for idle_s, or (None, 0.0)."""
+    if busy.get("short") is not None or busy.get("long") is None or any(p[4] for p in pending):
+        return None, 0.0
+    cap = FILL_NODES_LATER if idle_s > FILL_IDLE_S else FILL_NODES
+    for req_id, _, req, _, _, peak, note, _ in pending:
+        nn = req.get("n_nodes")
+        if req.get("op") != "solve" or not isinstance(nn, (int, float)) or not 0 < nn <= cap:
+            continue
+        if "by inp size" in note:   # median 1.4 to 1.9 times that guess in 205 nonlinear solves up to 90k nodes, 12-25..12-29
+            peak = max(peak, 1.0 + nn / 22000)
+        if busy["long"] + peak <= RAM_BUDGET_GB:
+            return req_id, peak
+    return None, 0.0
+
+
+def read_priority(qdir: Path) -> dict:
+    """priority.json: {"<request id or client pid>": number}, e.g. {"22604": 10}; a bad or missing file sets nothing."""
+    try:
+        d = json.loads((qdir / PRIORITY_NAME).read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except (ValueError, OSError):
+        return {}
+
+
+def priority_of(req_id: str, req: dict, table: dict) -> float:
+    """The side file's number for this request id, else for its client's pid (<ms>_<pid>_<hex>), else the request's own, else 0."""
+    pid = (req_id.split("_") + [""])[1]
+    try:
+        v = float(table.get(req_id, table.get(pid, req.get("priority", 0))))
+        return v if v == v else 0.0
+    except (TypeError, ValueError):
+        return 0.0
 
 
 def threads_for(lane: str, busy: dict, alone_threads: int) -> int:
@@ -402,9 +452,11 @@ def main() -> int:
              f"RAM budget {RAM_BUDGET_GB:g} GB, {len(history)} job names in history)")
     log_line(solve_host_line())
 
+    short_used = time.time()         # when the short lane was last seen busy
     try:
         while not stop_ev.is_set():
-            pending = []   # (req_id, rp, req, inp, short, peak, note) in file-name (= time) order
+            pending = []   # (req_id, rp, req, inp, short, peak, note, priority) in file-name (= time) order
+            prio = read_priority(qdir)
             for rp in sorted(qdir.glob("req_*.json")):
                 req_id = rp.stem[4:]
                 if req_id in taken:
@@ -440,13 +492,23 @@ def main() -> int:
                     with lock:
                         exp_s, peak, how = predict(req, name, size, history)
                     pending.append((req_id, rp, req, inp, is_short(exp_s, peak), peak,
-                                    f"expect {exp_s:.0f} s, {peak:.1f} GB by {how}"))
+                                    f"expect {exp_s:.0f} s, {peak:.1f} GB by {how}", priority_of(req_id, req, prio)))
                 except Exception as exc:
                     log_line(f"req failed  {req_id}: {exc}")
                     respond(req_id, rp, {"ok": False, "error": str(exc)})
             away = away_state(qdir)["away"]
+            now = time.time()
+            with lock:
+                busy = {ln: (j["peak"] if j else None) for ln, j in lanes.items()}
+                overrun = bool(lanes["short"]) and now - lanes["short"]["t0"] > OVERRUN_S
+            if busy["short"] is not None:
+                short_used = now
+            pending.sort(key=lambda p: (-p[7], overrun and not p[4]))   # stable: then by age
+            filler, fill_peak = pick_filler(pending, busy, now - short_used)
             placed: set = set()
-            for i, (req_id, rp, req, inp, short, peak, note) in enumerate(pending):
+            for i, (req_id, rp, req, inp, short, peak, note, _) in enumerate(pending):
+                if req_id == filler:
+                    short, peak, note = True, fill_peak, f"{note}, fills the idle short lane at {fill_peak:.1f} GB"
                 long_waiting = any(not p[4] and p[0] not in placed for p in pending[:i])
                 try:
                     waited = max(0.0, time.time() - rp.stat().st_mtime)
@@ -459,7 +521,7 @@ def main() -> int:
                         continue
                     threads = threads_for(lane, busy, int(settings()["threads_winder"]))
                     lanes[lane] = {"req_id": req_id, "peak": peak, "kind": req.get("op"), "winder": False,
-                                   "stopped": False, "rd": None,
+                                   "stopped": False, "rd": None, "t0": now,
                                    "note": f"lane {lane}, {threads} threads, {note}, waited {waited:.0f} s"}
                     taken.add(req_id)
                 placed.add(req_id)
