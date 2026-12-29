@@ -26,6 +26,9 @@ JOBS = ["dry 313", "shot 190 gr", "shot 154 gr", "shot 250 gr", "shot 400 gr", "
 JOBS += [f"near: shot {g} gr" for g in (150, 152, 154, 156, 158, 170, 180, 200, 220)]      # how far the string's second swing scatters
 L.NEAR.update({f"near: shot {g} gr": (dict(ea=L.S.EA_SHOT, bolt_kg=g * L.G), 25.0) for g in (150, 152, 154, 156, 158, 170, 180, 200, 220)})
 
+LATE = [f"late: dry {ea}" for ea in range(309, 318)]      # the string's second swing in a dry fire comes near 20 ms, "dry 313" stops at 16: these run to 35 ms, old and new tips
+L.NEAR.update({n: (dict(ea=float(n.split()[-1]) * 1e3), 35.0) for n in LATE})
+
 
 def tip(new: bool) -> dict:
     """LIMBCLAMP-ONE's tip(), with the weights read from the CAD record instead of a clamp weight typed in."""
@@ -44,9 +47,9 @@ def tip(new: bool) -> dict:
     return dict(g=m, com=r @ (c - axle), k=math.sqrt(sum(q[1] * ((q[2] - c) ** 2).sum() for q in rows) / m), n=len(rows))
 
 
-def one(name):
+def one(name, new=True):
     L.tip = tip
-    return L.run(name, True)
+    return L.run(name, new)
 
 
 if __name__ == "__main__":
@@ -54,10 +57,17 @@ if __name__ == "__main__":
     db = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"label": "simulated on assumed inputs; per side; [N, ms]; first swing up to 11 ms"}
     db["tips"] = {k: {a: (round(b, 3) if isinstance(b, float) else np.round(b, 3).tolist()) for a, b in tip(k == "12-29").items()} for k in ("12-27", "12-29")}
     print(db["tips"], flush=True)
-    todo = [n for n in JOBS if f"{n} new" not in db]
+    todo = [(n, True) for n in JOBS + LATE if f"{n} new" not in db] + [(n, False) for n in LATE if f"{n} old" not in db]
     with ProcessPoolExecutor(3) as ex:
-        for q in as_completed([ex.submit(one, n) for n in todo]):
+        for q in as_completed([ex.submit(one, *j) for j in todo]):
             k, v = q.result()
             db[k] = v
             f.write_text(json.dumps(db, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
             print(k, json.dumps(v, default=float), flush=True)
+    late = {"label": "simulated on assumed inputs, no bolt guide; N per side; EA 309 to 317 kN; highest string load at the cam post, after 11 ms"}
+    for w in ("old", "new"):
+        v = [db[f"{n} {w}"]["later"]["string_cam"] for n in LATE]
+        late[f"{w} tips"] = {"peak_N": sorted(x[0] for x in v), "median_N": float(np.median([x[0] for x in v])), "at_ms": [min(x[1] for x in v), max(x[1] for x in v)]}
+    db["late_dry_string"] = late
+    f.write_text(json.dumps(db, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps(late, indent=1))
