@@ -1,9 +1,9 @@
 """BOW-FINER-CHECKS: a clearly finer mesh at the governing spots of the knob screw, the cable knob and the rear limb holder. Same models, loads and supports as the solves
 behind the Effort rows; only element sizes change.
-  knob    docs/dryfire/parts/knob_edge.py "dry" (largest knob, 7.8 kN, 5050 N): bore's upper rim 1.6 -> 0.4 mm, thread core 1.6 -> 0.4
+  knob    docs/dryfire/parts/knob_edge.py "dry" (7.8 kN, 5050 N), largest (D20.4) and CAD's (D18) knob: whole loaded bore 1.6 -> 0.5 -> 0.32 mm
   screw   the one-piece screw, nut and washer of takeup.py "hole_small" (9.2 kN, 5050 N), cut out and driven by that solve; read at the same place as before
   holder  docs/dryfire/holder_pinhole/run.py "shot:2600:p10fin:...": rear rim 0.70 / 0.62 -> 0.25 mm
-    python docs/fe/BOW-FINER-CHECKS/spots.py knob|screw|holder ...      -> spots.json"""
+    python docs/fe/BOW-FINER-CHECKS/spots.py "knob big 0.5"|screw|holder ...      -> spots.json"""
 import json
 import sys
 from pathlib import Path
@@ -39,35 +39,49 @@ def top(X, T, v, ids, n=4, apart=0.8):
     return [dict(value=round(float(v[i]), 4), at=X[i].round(2).tolist(), element_mm=size_at(X, T, i)) for i in out]
 
 
-def knob_case():
+def knob_case(size="big", h=0.5, hg=0.8):
+    """h: element size over the whole loaded (rear) half of the knob's bore and the shoulder in it. The first solves had 1.3 to 1.8 there: the flat sides of such elements
+    stand 0.05 to 0.08 mm off the round, more than the 0.025 mm of play. hg: the rope groove's floor."""
     from docs.dryfire.parts import knob_edge as KE
     from docs.dryfire.parts import tens as TN
     from docs.dryfire.parts import drawn as DR
-    kw = dict(KE.CASES["dry"], h_ring=0.6)                       # the arm's edge is not judged here
-    c = KE.case("dry_knobfine", **kw)
+    kw = dict(KE.CASES["dry"], h_ring=0.8)                       # the arm's edge is not judged here
+    if size == "small":
+        kw.update(knob_r=9.0, foot_r=8.0)
+    name = f"dry_bore_{size}_{int(100 * h)}"
+    c = KE.case(name, **kw)
     S = DR.ENDS["hole"] + TN.GAP * TN.D
     x, y = S
     r = f"Sqrt((x-({x}))^2+(y-({y}))^2)"
-    c["fields"].append(f"0.4+0.45*Max(0,Sqrt(({r}-5.05)^2+(z-20)^2)-0.7)+0.6*Max(0,(x-({x}))*{TN.D[0]:.5f}+(y-({y}))*{TN.D[1]:.5f}+1.0)")
-    c["fields"].append(f"0.4+0.45*Max(0,Sqrt(({r}-3.23)^2+(z-6.3)^2)-0.6)")
+    front = f"Max(0,(x-({x}))*{TN.D[0]:.5f}+(y-({y}))*{TN.D[1]:.5f}-0.5)"
+    c["fields"].append(f"{h}+0.45*Max(0,Abs({r}-5.0)-0.35)+0.6*Max(0,19.7-z)+0.6*Max(0,z-23.8)+0.6*{front}")
+    c["fields"].append(f"{hg}+0.45*Max(0,Sqrt(({r}-{kw['knob_r'] - 1.5})^2+(z-21)^2)-0.4)+0.6*{front}")
+    c["fields"].append(f"0.5+0.5*Max(0,Sqrt(({r}-3.23)^2+(z-6.3)^2)-0.5)")
     return c, kw
 
 
-def knob():
+KNOBS = {"big 0.5": ("big", 0.5, 0.8), "big 0.32": ("big", 0.32, 0.6), "small 0.5": ("small", 0.5, 0.8), "small 0.32": ("small", 0.32, 0.6)}
+
+
+def knob_row(q, kw):
+    from docs.dryfire.parts import drawn as DR
     from docs.dryfire.parts import knob_edge as KE
+    from docs.dryfire.parts import takeup  # noqa: F401
+    from docs.dryfire.parts import tens as TN
+    f = q.fields()
+    X, T, b, vm = f["nodes"], f["tets"], f["body"], f["vm"]
+    k, s = np.unique(T[b == 1]), np.unique(T[b == 2])
+    K = DR.ENDS["hole"] + (TN.GAP + 0.025) * TN.D
+    r, p = np.hypot(*(X[k, :2] - K).T), KE.post(f, kw)
+    return dict(key=q["key"], nodes=len(X), knob=top(X, T, vm, k, 5), groove=top(X, T, vm, k[(r > 6.2) & (abs(X[k, 2] - 21) < 1.45)], 2), foot_rim_and_outside=top(X, T, vm, k[r > 6.2], 2),
+                screw_core=top(X, T, vm, s[X[s, 2] < 11.7], 3), screw_core_0p6_above_the_corner=top(X, T, vm, s[(X[s, 2] < 11.7) & (X[s, 2] > 6.44)], 2),
+                pull_N=round(p["screw_pull_thread_N"]), solve_s=round(q["solve_s"]))
+
+
+def knob(n):
     from tools import fe
-    c, kw = knob_case()
-    r = fe.solve(c, timeout_s=7200, quiet=True)
-    old = json.loads((ROOT / "docs/dryfire/parts/knob_edge.json").read_text(encoding="utf-8"))["dry"]["key"]
-    out = dict(label="simulated", load="5050 N of cable, 7.8 kN of clamp, largest knob")
-    for n, q in (("coarse", fe.load(old)), ("fine", r)):
-        f = q.fields()
-        X, T, b, vm = f["nodes"], f["tets"], f["body"], f["vm"]
-        k, s = np.unique(T[b == 1]), np.unique(T[b == 2])
-        p = KE.post(f, kw)
-        out[n] = dict(key=q["key"], nodes=len(X), knob=top(X, T, vm, k, 6), screw_core=top(X, T, vm, s[X[s, 2] < 11.7], 4), screw_core_at_6p4_up=top(X, T, vm, s[(X[s, 2] < 11.7) & (X[s, 2] > 6.4)], 2),
-                      pull_N=p["screw_pull_thread_N"], reactions=q["reactions"], solve_s=q["solve_s"])
-    save("knob", out)
+    c, kw = knob_case(*KNOBS[n])
+    save("knob " + n, dict(label="simulated", load="5050 N of cable, about 7.8 kN of clamp", **knob_row(fe.solve(c, timeout_s=7200, quiet=True), kw)))
 
 
 def screw_build(gmsh):
@@ -165,4 +179,4 @@ def holder():
 if __name__ == "__main__":
     sys.path.insert(0, str(HERE))
     for a in sys.argv[1:]:
-        {"knob": knob, "screw": screw, "holder": holder}[a]()
+        knob(a[5:]) if a.startswith("knob ") else {"screw": screw, "holder": holder}[a]()
