@@ -1,0 +1,374 @@
+{
+ "HandleBowPiece": {
+  "volume_drawn_mm3": 15959.79,
+  "volume_studied_mm3": 15949.74,
+  "drawn_to_studied": {
+   "spots": 337795,
+   "max": 0.4595,
+   "over_0.02": 1503,
+   "worst": [
+    [
+     11.76,
+     9.47,
+     5.91,
+     0.078
+    ],
+    [
+     11.75,
+     -9.47,
+     5.92,
+     0.078
+    ],
+    [
+     12.51,
+     -8.3,
+     6.55,
+     0.049
+    ],
+    [
+     12.51,
+     8.3,
+     6.55,
+     0.049
+    ],
+    [
+     10.76,
+     8.97,
+     7.05,
+     0.048
+    ],
+    [
+     10.76,
+     -8.97,
+     7.05,
+     0.047
+    ],
+    [
+     9.52,
+     2.9,
+     -28.27,
+     0.039
+    ],
+    [
+     10.49,
+     10.28,
+     6.26,
+     0.019
+    ],
+    [
+     10.51,
+     -10.38,
+     6.18,
+     0.018
+    ]
+   ],
+   "rim of the middle screw's opening": 0.299,
+   "slot's mouth, top and its two rounds": 0.459,
+   "slot's mouth, low side": 0.251,
+   "nose's upright front edges, filed": 0.212,
+   "everywhere_else": 0.0779
+  },
+  "studied_to_drawn": {
+   "spots": 348340,
+   "max": 0.9354,
+   "over_0.02": 1518,
+   "worst": [
+    [
+     11.72,
+     9.4,
+     5.89,
+     0.077
+    ],
+    [
+     11.72,
+     -9.4,
+     5.89,
+     0.077
+    ],
+    [
+     10.61,
+     9.17,
+     6.92,
+     0.041
+    ],
+    [
+     10.61,
+     -9.17,
+     6.92,
+     0.041
+    ],
+    [
+     12.79,
+     -8.38,
+     6.22,
+     0.033
+    ],
+    [
+     13.05,
+     8.52,
+     5.9,
+     0.015
+    ],
+    [
+     10.36,
+     -10.55,
+     6.19,
+     0.012
+    ],
+    [
+     10.36,
+     10.55,
+     6.19,
+     0.012
+    ]
+   ],
+   "rim of the middle screw's opening": 0.285,
+   "slot's mouth, top and its two rounds": 0.935,
+   "slot's mouth, low side": 0.354,
+   "nose's upright front edges, filed": 0.15,
+   "everywhere_else": 0.0774
+  }
+ },
+ "HandleBoneLeft": {
+  "volume_drawn_mm3": 33787.35,
+  "volume_studied_mm3": 33789.26,
+  "drawn_to_studied": {
+   "spots": 515940,
+   "max": 0.4113,
+   "over_0.02": 173,
+   "worst": [
+    [
+     -57.23,
+     8.73,
+     -26.03,
+     0.411
+    ],
+    [
+     -32.12,
+     8.93,
+     -1.74,
+     0.217
+    ],
+    [
+     -56.28,
+     4.44,
+     -26.8,
+     0.199
+    ],
+    [
+     -55.85,
+     8.58,
+     -26.83,
+     0.156
+    ]
+   ],
+   "run-outs, outside": 0.0,
+   "run-outs, outside, at the slot": 0.0,
+   "run-outs, inside": 0.0,
+   "run-outs, inside, front": 0.342,
+   "everywhere_else": 0.4113
+  },
+  "studied_to_drawn": {
+   "spots": 517686,
+   "max": 0.7087,
+   "over_0.02": 1524,
+   "worst": [
+    [
+     -58.69,
+     9.2,
+     -25.65,
+     0.709
+    ],
+    [
+     -32.55,
+     9.2,
+     -1.11,
+     0.707
+    ],
+    [
+     -57.41,
+     9.0,
+     -26.53,
+     0.566
+    ],
+    [
+     -57.38,
+     4.2,
+     -26.55,
+     0.354
+    ],
+    [
+     -56.0,
+     8.66,
+     -27.0,
+     0.204
+    ],
+    [
+     -55.91,
+     4.31,
+     -27.0,
+     0.133
+    ]
+   ],
+   "run-outs, outside": 0.0,
+   "run-outs, outside, at the slot": 0.0,
+   "run-outs, inside": 0.0,
+   "run-outs, inside, front": 0.588,
+   "everywhere_else": 0.7087
+  }
+ },
+ "HandleBoneRight": {
+  "volume_drawn_mm3": 40555.38,
+  "volume_studied_mm3": 40557.12,
+  "drawn_to_studied": {
+   "spots": 500195,
+   "max": 0.4113,
+   "over_0.02": 178,
+   "worst": [
+    [
+     -57.23,
+     -8.73,
+     -26.03,
+     0.411
+    ],
+    [
+     -32.21,
+     -8.6,
+     -1.43,
+     0.228
+    ],
+    [
+     -56.28,
+     -4.44,
+     -26.8,
+     0.199
+    ],
+    [
+     -55.83,
+     -8.58,
+     -26.84,
+     0.15
+    ]
+   ],
+   "run-outs, outside": 0.0,
+   "run-outs, outside, at the slot": 0.0,
+   "run-outs, inside": 0.0,
+   "run-outs, inside, front": 0.338,
+   "everywhere_else": 0.4113
+  },
+  "studied_to_drawn": {
+   "spots": 501586,
+   "max": 0.7087,
+   "over_0.02": 1522,
+   "worst": [
+    [
+     -58.69,
+     -9.2,
+     -25.65,
+     0.709
+    ],
+    [
+     -32.55,
+     -9.2,
+     -1.11,
+     0.707
+    ],
+    [
+     -57.41,
+     -9.0,
+     -26.53,
+     0.567
+    ],
+    [
+     -57.38,
+     -4.2,
+     -26.55,
+     0.354
+    ],
+    [
+     -56.0,
+     -8.66,
+     -27.0,
+     0.204
+    ],
+    [
+     -55.91,
+     -4.31,
+     -27.0,
+     0.133
+    ]
+   ],
+   "run-outs, outside": 0.0,
+   "run-outs, outside, at the slot": 0.0,
+   "run-outs, inside": 0.0,
+   "run-outs, inside, front": 0.588,
+   "everywhere_else": 0.7087
+  }
+ },
+ "HandleKey": {
+  "volume_drawn_mm3": 3056.64,
+  "volume_studied_mm3": 3057.05,
+  "drawn_to_studied": {
+   "spots": 159012,
+   "max": 0.1509,
+   "over_0.02": 86,
+   "worst": [],
+   "crown's end edges, whole length": 0.151,
+   "run-outs, first bar": 0.129,
+   "everywhere_else": 0.0028
+  },
+  "studied_to_drawn": {
+   "spots": 159969,
+   "max": 0.2148,
+   "over_0.02": 389,
+   "worst": [],
+   "crown's end edges, whole length": 0.215,
+   "run-outs, first bar": 0.212,
+   "everywhere_else": 0.0033
+  }
+ },
+ "HandleLever": {
+  "volume_drawn_mm3": 910.41,
+  "volume_studied_mm3": 910.62,
+  "drawn_to_studied": {
+   "spots": 76361,
+   "max": 0.2586,
+   "over_0.02": 350,
+   "worst": [
+    [
+     15.71,
+     3.11,
+     -0.85,
+     0.129
+    ]
+   ],
+   "run-outs, face": 0.117,
+   "run-outs, face, at the lip": 0.25,
+   "lip": 0.259,
+   "everywhere_else": 0.1289
+  },
+  "studied_to_drawn": {
+   "spots": 76609,
+   "max": 0.5001,
+   "over_0.02": 1065,
+   "worst": [
+    [
+     15.5,
+     3.21,
+     -1.1,
+     0.25
+    ],
+    [
+     16.97,
+     2.39,
+     -1.06,
+     0.221
+    ]
+   ],
+   "run-outs, face": 0.355,
+   "run-outs, face, at the lip": 0.5,
+   "lip": 0.354,
+   "everywhere_else": 0.25
+  }
+ }
+}
