@@ -1,5 +1,5 @@
 """HANDLE-LOOK: the bow piece with soft edges, solved in HANDLE-EASY-MILL's own cases (docs/handles/fold/easy_mill/solve.py: loads, holds, contacts unchanged) -> fe.json. CalculiX on Winder. simulated.
-Different: the solid (docs/handles/look/bow_look.py), and the outer screws press at x 9.0 instead of 10.0. Added: folded knock at 35 degrees (largest pull on the arm).
+Different: the solid (docs/handles/look/bow_look.py), and the outer screws press at x 9.15 instead of 10.0. The bow holds the flat face only, not the new 0.5 bevels round it. Added: folded knock at 35 degrees (largest pull on the arm).
 MPa_all is the highest anywhere; "away" leaves out where the model holds the plate's edge against the bow (peaks.py's own rule).
 Run: python docs/fe/handle_look/solve.py [case ...] [--mesh] [--fine]"""
 import importlib.util
@@ -16,7 +16,7 @@ MILL = ROOT / "docs/handles/fold/easy_mill"
 sys.path[:0] = [str(ROOT), str(MILL), str(ROOT / "docs/handles/look")]
 import easy as E  # noqa: E402
 
-SEAT_X = 9.0
+SEAT_X = 9.15
 
 
 def bring():
@@ -52,6 +52,12 @@ fe = M.fe
 def outer(c):
     c["ties"][-1]["a"] = {**fe.ball(M.P(SEAT_X, 0, 15.0), 5.0), "centroid": True, "normal": M.N3, "body": 0}      # the outer screw is the last tie in every case
     c["refine"] += [{"at": M.P(SEAT_X + .1, 5.3 * np.sin(q), 15 - 5.3 * np.cos(q)), "r": 1.6, "h": 0.4} for q in (-.9, 0, .9)]
+    on = c["fix"][-1]["on"]                                             # the bow's face holds only the flat: the selector takes faces within 60 deg of its direction, so that is leaned 50 deg away from the bevel at the held end (side bevels then fall outside too)
+    mid = np.mean(on["box"], axis=0)
+    up = (np.array([mid[0], mid[2]]) - E.C0) @ E.FS > 0
+    FN3, FS3 = np.array([E.FN[0], 0, E.FN[1]]), np.array([E.FS[0], 0, E.FS[1]])
+    a = np.radians(50)
+    on["normal"] = (-np.cos(a) * FN3 + (-1 if up else 1) * np.sin(a) * FS3).tolist()
     return c | {"name": c["name"].replace("easy_", "look_")}
 
 
@@ -71,7 +77,7 @@ CASES = {**{n: M.CASES[n] for n in M.CASES if n.startswith("bow")}, "bow_folded_
 
 def read(r):
     q = r.fields()
-    i = np.unique(q["tets"])
+    i = np.unique(q["tets"][np.asarray(q["body"]) == 0] if "body" in q else q["tets"])      # the bow piece, not the small blocks that stand for the screws
     p, v = q["nodes"][i], q["vm"][i]
     x, z = (p[:, [0, 2]] - E.C0) @ E.FN, (p[:, [0, 2]] - E.C0) @ E.FS
     far = ~((x < 1.5) & ((z > 4.5) | (z < -13.5)))

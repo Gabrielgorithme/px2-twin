@@ -1,0 +1,133 @@
+{
+ "label": "simulated, one density unless _fine; limit 460 MPa (7075-T6 yield) once",
+ "bow_folded_turn": {
+  "key": "aba8225610eda10d",
+  "nodes": 122432,
+  "MPa_all": 200,
+  "MPa_away_from_held_edges": 200,
+  "u": 0.43,
+  "u_all": 0.43,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    200,
+    30.6,
+    5.7,
+    -18.3
+   ],
+   [
+    191,
+    30.9,
+    8.3,
+    -18.5
+   ],
+   [
+    159,
+    37.6,
+    4.9,
+    -14.9
+   ],
+   [
+    153,
+    18.9,
+    4.6,
+    -22.1
+   ],
+   [
+    153,
+    11.8,
+    4.2,
+    -21.5
+   ]
+  ],
+  "reactions_N": {
+   "FIX0": [
+    -30.0,
+    85.0,
+    15.0
+   ],
+   "FIX1": [
+    949.0,
+    -0.0,
+    -132.0
+   ],
+   "FIX2": [
+    709.0,
+    -85.0,
+    -356.0
+   ],
+   "FIX3": [
+    -1558.0,
+    4.0,
+    661.0
+   ]
+  },
+  "warnings": [
+   "equilibrium deviation 4.02% (> 2%): applied (-100, 7.189e-11, -173.2) N vs total reaction (108, -2.081e-09, 172.1) N (residual (7.973, -2.009e-09, -1.11) N, 8.05 N) \u2014 check if loads overlap fixed DOFs"
+  ]
+ },
+ "bow_folded_back": {
+  "key": "3bcd6fdb2581e4be",
+  "nodes": 122501,
+  "MPa_all": 330,
+  "MPa_away_from_held_edges": 218,
+  "u": 0.47,
+  "u_all": 0.72,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    218,
+    10.0,
+    2.7,
+    4.4
+   ],
+   [
+    212,
+    10.0,
+    0.1,
+    5.1
+   ],
+   [
+    205,
+    1.6,
+    5.4,
+    7.1
+   ],
+   [
+    203,
+    1.6,
+    0.0,
+    7.1
+   ],
+   [
+    199,
+    1.7,
+    2.5,
+    7.1
+   ]
+  ],
+  "reactions_N": {
+   "FIX0": [
+    -51.0,
+    167.0,
+    15.0
+   ],
+   "FIX1": [
+    1469.0,
+    -0.0,
+    -1458.0
+   ],
+   "FIX2": [
+    1723.0,
+    -167.0,
+    -112.0
+   ],
+   "FIX3": [
+    -3292.0,
+    -11.0,
+    1397.0
+   ]
+  },
+  "warnings": [
+   "equilibrium deviation 8.70% (> 2%): applied (100, -4.289e-12, 173.2) N vs total reaction (-87.65, -4.683e-10, -185.5) N (residual (12.35, -4.726e-10, -12.25) N, 17.39 N) \u2014 check if loads overlap fixed"
+  ]
+ }
+}

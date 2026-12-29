@@ -1,0 +1,30 @@
+{
+ "HandleLever": [
+  {
+   "name": "LeverFace_C",
+   "mm": 0.5,
+   "edges": 11,
+   "length": 58.8,
+   "took_mm3": 7.43,
+   "a_45_bevel_takes_mm3": 7.35
+  },
+  {
+   "name": "LeverLip_C",
+   "mm": 0.5,
+   "edges": 2,
+   "length": 12.6,
+   "took_mm3": 1.62,
+   "a_45_bevel_takes_mm3": 1.57
+  }
+ ],
+ "HandleKey": [
+  {
+   "name": "KeyEnd_C",
+   "mm": 0.3,
+   "edges": 4,
+   "length": 21.4,
+   "took_mm3": 0.96,
+   "a_45_bevel_takes_mm3": 0.96
+  }
+ ]
+}

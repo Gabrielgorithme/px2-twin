@@ -20,7 +20,7 @@ NEW = {"Root_R": 6.0,               # Sketch_Ears: round from the plate's top in
        "Corner_C": 2.5,             # the plate's four corners, 45 degrees, cut from the two sides
        "Edge_C": 1.0,               # his 1.0 x 45 all round: plate's rear edge, ears' outside
        "Front_C": 0.5,              # plate's edge on the bow
-       "HeadSeat_X": 9.0,           # outer two screw heads sit 1.0 deeper, so the end bevels leave them their whole seat
+       "HeadSeat_X": 9.15,          # outer two screw heads sit 0.85 deeper, so the end bevels leave them their whole seat (flat to y 20.15, head to 20.0)
        "HeadFloor_R": 0.5, "HeadRim_C": 0.3, "MidRim_C": 0.6, "Slot_C": 0.5, "Nose_C": 0.3, "LowFoot_R": 1.0, "Pin_C": 0.3}
 
 

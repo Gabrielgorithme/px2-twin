@@ -1,6 +1,6 @@
 """HANDLE-LOOK: the fold with the soft-edged bow piece against every part that moves past it, 47 positions, and the parts that stand still beside it -> fold.json. simulated, exact meshes.
 Same positions and solids as docs/cad/HANDLE-EASY-CAD/fold_cad.py (the saved parts; outer walnut and lever as planned). The old bow piece runs beside it as the control.
-The bolts stand where they are drawn: the outer two 1.0 deeper with the new piece.  Run: python docs/handles/look/fold.py"""
+The bolts stand where they are drawn: the outer two 0.85 deeper with the new piece.  Run: python docs/handles/look/fold.py"""
 import importlib.util
 import json
 import sys
@@ -25,8 +25,10 @@ def solid(step, T):
     return W.A.man(m)
 
 
+print("reading the planned parts", flush=True)
 N, _ = F.parts()
 for n, (step, comp) in Q.SWAP.items():
+    print(n, flush=True)
     N[n] = solid(Q.CAD / f"{step}.step", Q.HALF if n.startswith("bone") else Q.place(comp))
 BOWS = {"old": N["bow piece"], "new": solid(ROOT / "scratch/look/bow_new.step", Q.place("HandleBowPiece-1"))}
 T = L.D["travel"]

@@ -39,10 +39,7 @@ def turn(v, e):
     t = float(np.degrees(np.arccos(np.clip(a @ b, -1, 1))))
     if t < 3 or t > 177:
         return t, True
-    c = b - (b @ a) * a
-    c /= np.linalg.norm(c)
-    n = sum(G.isInside(3, v, list(p + 0.02 * (np.cos(w) * a + np.sin(w) * c))) for w in np.linspace(0, 2 * np.pi, 36, endpoint=False))
-    return t, n < 18
+    return t, not G.isInside(3, v, list(p + 0.03 * (a - b) / np.linalg.norm(a - b)))      # beside the edge, along one face's normal and against the other's: metal only in a hollow corner
 
 
 def near(v, *places, tol=0.3):
@@ -52,7 +49,12 @@ def near(v, *places, tol=0.3):
         q = np.asarray(q, float)
         d = {}
         for e, (_, _, _, p) in E.items():
-            c, _ = G.getClosestPoint(1, e, q)
+            if np.linalg.norm(p - q, axis=1).min() > 12 + tol:                  # far off; also skips curves this kernel cannot project on
+                continue
+            try:
+                c, _ = G.getClosestPoint(1, e, q)
+            except Exception:                                                   # "curve is null": the nearest of its nine points
+                c = p[np.linalg.norm(p - q, axis=1).argmin()]
             d[e] = float(np.linalg.norm(np.array(c[:3]) - q))
         e = min(d, key=d.get)
         assert d[e] < tol, (q, e, d[e])
