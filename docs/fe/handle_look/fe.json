@@ -1,0 +1,649 @@
+{
+ "label": "simulated; _light = 71 000 nodes, no suffix = 122 000 nodes; limit 460 MPa (7075-T6 yield) once",
+ "bow_folded_back_light": {
+  "key": "82f0acf7bdac2843",
+  "nodes": 71569,
+  "MPa_all": 274,
+  "MPa_away_from_held_edges": 212,
+  "u": 0.46,
+  "u_all": 0.6,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    212,
+    10.0,
+    2.4,
+    4.4
+   ],
+   [
+    197,
+    31.9,
+    8.5,
+    -12.1
+   ],
+   [
+    189,
+    31.4,
+    4.2,
+    -12.4
+   ],
+   [
+    181,
+    1.9,
+    5.6,
+    7.1
+   ],
+   [
+    181,
+    10.0,
+    4.7,
+    1.8
+   ]
+  ],
+  "reactions_N": {
+   "FIX0": [
+    -42.0,
+    170.0,
+    9.0
+   ],
+   "FIX1": [
+    1659.0,
+    -0.0,
+    -1565.0
+   ],
+   "FIX2": [
+    1928.0,
+    -170.0,
+    -173.0
+   ],
+   "FIX3": [
+    -3687.0,
+    -27.0,
+    1565.0
+   ]
+  },
+  "warnings": [
+   "equilibrium deviation 11.93% (> 2%): applied (100, 5.224e-11, 173.2) N vs total reaction (-82.64, -2.497e-09, -189.6) N (residual (17.36, -2.444e-09, -16.38) N, 23.86 N) \u2014 check if loads overlap fixed"
+  ]
+ },
+ "bow_folded_turn_light": {
+  "key": "1a61422bde9bfb09",
+  "nodes": 71552,
+  "MPa_all": 214,
+  "MPa_away_from_held_edges": 200,
+  "u": 0.43,
+  "u_all": 0.47,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    200,
+    30.8,
+    5.3,
+    -18.4
+   ],
+   [
+    184,
+    30.8,
+    8.5,
+    -18.5
+   ],
+   [
+    156,
+    37.6,
+    5.5,
+    -14.8
+   ],
+   [
+    152,
+    29.8,
+    6.7,
+    -16.5
+   ],
+   [
+    148,
+    11.8,
+    4.2,
+    -21.4
+   ]
+  ],
+  "reactions_N": {
+   "FIX0": [
+    -24.0,
+    85.0,
+    13.0
+   ],
+   "FIX1": [
+    955.0,
+    -0.0,
+    -134.0
+   ],
+   "FIX2": [
+    714.0,
+    -85.0,
+    -359.0
+   ],
+   "FIX3": [
+    -1569.0,
+    -10.0,
+    666.0
+   ]
+  },
+  "warnings": [
+   "equilibrium deviation 5.04% (> 2%): applied (-100, -8.17e-11, -173.2) N vs total reaction (110, 4.497e-10, 171.8) N (residual (9.99, 3.68e-10, -1.402) N, 10.09 N) \u2014 check if loads overlap fixed DOFs o"
+  ]
+ },
+ "bow_folded_35_light": {
+  "key": "5bfa1c37b8b2a2bc",
+  "nodes": 71289,
+  "MPa_all": 242,
+  "MPa_away_from_held_edges": 188,
+  "u": 0.41,
+  "u_all": 0.53,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    188,
+    10.0,
+    2.4,
+    4.4
+   ],
+   [
+    187,
+    31.9,
+    8.5,
+    -12.1
+   ],
+   [
+    180,
+    31.4,
+    4.2,
+    -12.4
+   ],
+   [
+    162,
+    19.5,
+    4.2,
+    -22.1
+   ],
+   [
+    161,
+    1.9,
+    5.6,
+    7.1
+   ]
+  ],
+  "reactions_N": {
+   "FIX0": [
+    -38.0,
+    150.0,
+    8.0
+   ],
+   "FIX1": [
+    1453.0,
+    -0.0,
+    -1378.0
+   ],
+   "FIX2": [
+    1700.0,
+    -150.0,
+    -144.0
+   ],
+   "FIX3": [
+    -3317.0,
+    -23.0,
+    1408.0
+   ]
+  },
+  "warnings": [
+   "equilibrium deviation 10.48% (> 2%): applied (163.8, 2.675e-11, 114.7) N vs total reaction (-148.6, 3.433e-09, -129.1) N (residual (15.21, 3.46e-09, -14.42) N, 20.96 N) \u2014 check if loads overlap fixed "
+  ]
+ },
+ "bow_down_light": {
+  "key": "3b7cb0ef73f08c63",
+  "nodes": 71293,
+  "MPa_all": 180,
+  "MPa_away_from_held_edges": 118,
+  "u": 0.26,
+  "u_all": 0.39,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    118,
+    10.0,
+    -0.0,
+    -5.0
+   ],
+   [
+    107,
+    11.6,
+    4.1,
+    -21.3
+   ],
+   [
+    102,
+    10.0,
+    3.1,
+    -3.9
+   ],
+   [
+    88,
+    15.7,
+    5.6,
+    -19.2
+   ],
+   [
+    84,
+    19.2,
+    5.7,
+    -22.1
+   ]
+  ],
+  "reactions_N": {
+   "FIX0": [
+    -27.0,
+    25.0,
+    18.0
+   ],
+   "FIX1": [
+    701.0,
+    -0.0,
+    366.0
+   ],
+   "FIX2": [
+    528.0,
+    -25.0,
+    104.0
+   ],
+   "FIX3": [
+    -1426.0,
+    -4.0,
+    605.0
+   ]
+  },
+  "warnings": []
+ },
+ "bow_down_back_light": {
+  "key": "da4b9992f89f5de6",
+  "nodes": 71341,
+  "MPa_all": 163,
+  "MPa_away_from_held_edges": 163,
+  "u": 0.35,
+  "u_all": 0.35,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    163,
+    10.0,
+    0.0,
+    5.0
+   ],
+   [
+    144,
+    10.0,
+    3.3,
+    4.0
+   ],
+   [
+    135,
+    10.0,
+    4.7,
+    1.8
+   ],
+   [
+    112,
+    10.0,
+    4.9,
+    -0.9
+   ],
+   [
+    97,
+    10.0,
+    3.8,
+    -3.3
+   ]
+  ],
+  "reactions_N": {
+   "FIX0": [
+    -22.0,
+    126.0,
+    1.0
+   ],
+   "FIX1": [
+    886.0,
+    -0.0,
+    -1220.0
+   ],
+   "FIX2": [
+    1016.0,
+    -126.0,
+    -382.0
+   ],
+   "FIX3": [
+    -1932.0,
+    -16.0,
+    820.0
+   ]
+  },
+  "warnings": [
+   "equilibrium deviation 2.01% (> 2%): applied (30.1, 9.631e-11, 782.4) N vs total reaction (-20.83, 6.832e-10, -795.1) N (residual (9.27, 7.795e-10, -12.76) N, 15.78 N) \u2014 check if loads overlap fixed DO"
+  ]
+ },
+ "bow_seat_light": {
+  "key": "8eb98d78e28541d7",
+  "nodes": 71606,
+  "MPa_all": 100,
+  "MPa_away_from_held_edges": 88,
+  "u": 0.19,
+  "u_all": 0.22,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    88,
+    11.1,
+    3.5,
+    -21.0
+   ],
+   [
+    48,
+    1.5,
+    2.9,
+    -17.7
+   ],
+   [
+    42,
+    5.4,
+    -0.0,
+    -25.6
+   ],
+   [
+    42,
+    5.6,
+    2.6,
+    -25.8
+   ],
+   [
+    41,
+    8.5,
+    3.2,
+    -20.7
+   ]
+  ],
+  "reactions_N": {
+   "FIX0": [
+    -22.0,
+    22.0,
+    10.0
+   ],
+   "FIX1": [
+    247.0,
+    0.0,
+    -13.0
+   ],
+   "FIX2": [
+    191.0,
+    -22.0,
+    -75.0
+   ],
+   "FIX3": [
+    -567.0,
+    -2.0,
+    241.0
+   ]
+  },
+  "warnings": []
+ },
+ "bow_side_down_light": {
+  "key": "26baa00868ee97d9",
+  "nodes": 71551,
+  "MPa_all": 126,
+  "MPa_away_from_held_edges": 126,
+  "u": 0.27,
+  "u_all": 0.27,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    126,
+    11.4,
+    4.0,
+    -21.3
+   ],
+   [
+    87,
+    18.5,
+    4.2,
+    -22.0
+   ],
+   [
+    71,
+    34.7,
+    8.9,
+    -19.6
+   ],
+   [
+    67,
+    18.8,
+    7.0,
+    -22.1
+   ],
+   [
+    63,
+    13.3,
+    4.7,
+    -22.7
+   ]
+  ],
+  "reactions_N": {
+   "FIX0": [
+    415.0,
+    -0.0,
+    -272.0
+   ],
+   "FIX1": [
+    -0.0,
+    -31.0,
+    -0.0
+   ],
+   "FIX2": [
+    69.0,
+    -44.0,
+    -253.0
+   ]
+  },
+  "warnings": []
+ },
+ "bow_side_folded_light": {
+  "key": "290dec81e8f622ac",
+  "nodes": 71568,
+  "MPa_all": 94,
+  "MPa_away_from_held_edges": 94,
+  "u": 0.2,
+  "u_all": 0.2,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    94,
+    11.4,
+    4.0,
+    -21.3
+   ],
+   [
+    62,
+    18.2,
+    4.6,
+    -21.9
+   ],
+   [
+    45,
+    11.5,
+    4.0,
+    -18.6
+   ],
+   [
+    42,
+    15.7,
+    4.2,
+    -21.5
+   ],
+   [
+    41,
+    13.3,
+    4.7,
+    -22.7
+   ]
+  ],
+  "reactions_N": {
+   "FIX0": [
+    544.0,
+    -0.0,
+    -59.0
+   ],
+   "FIX1": [
+    0.0,
+    -31.0,
+    -0.0
+   ],
+   "FIX2": [
+    169.0,
+    -44.0,
+    -88.0
+   ]
+  },
+  "warnings": []
+ },
+ "bow_folded_back": {
+  "key": "576a28ccc5a8308f",
+  "nodes": 122429,
+  "MPa_all": 262,
+  "MPa_away_from_held_edges": 224,
+  "u": 0.49,
+  "u_all": 0.57,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    224,
+    10.0,
+    1.8,
+    4.8
+   ],
+   [
+    209,
+    10.0,
+    3.9,
+    3.3
+   ],
+   [
+    195,
+    32.1,
+    6.9,
+    -12.0
+   ],
+   [
+    190,
+    31.4,
+    4.2,
+    -12.4
+   ],
+   [
+    184,
+    1.7,
+    7.3,
+    7.1
+   ]
+  ],
+  "reactions_N": {
+   "FIX0": [
+    -46.0,
+    161.0,
+    13.0
+   ],
+   "FIX1": [
+    1541.0,
+    -0.0,
+    -1499.0
+   ],
+   "FIX2": [
+    1819.0,
+    -161.0,
+    -143.0
+   ],
+   "FIX3": [
+    -3460.0,
+    -10.0,
+    1469.0
+   ]
+  },
+  "warnings": [
+   "equilibrium deviation 9.03% (> 2%): applied (100, -4.288e-12, 173.2) N vs total reaction (-87.05, -1.138e-09, -185.8) N (residual (12.95, -1.143e-09, -12.59) N, 18.06 N) \u2014 check if loads overlap fixed"
+  ]
+ },
+ "bow_folded_35": {
+  "key": "06f2fcce12bb5413",
+  "nodes": 122432,
+  "MPa_all": 232,
+  "MPa_away_from_held_edges": 198,
+  "u": 0.43,
+  "u_all": 0.5,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    198,
+    10.0,
+    1.8,
+    4.8
+   ],
+   [
+    185,
+    10.0,
+    3.9,
+    3.3
+   ],
+   [
+    185,
+    31.8,
+    8.3,
+    -12.2
+   ],
+   [
+    180,
+    31.4,
+    4.2,
+    -12.4
+   ],
+   [
+    164,
+    1.7,
+    7.3,
+    7.1
+   ]
+  ],
+  "reactions_N": {
+   "FIX0": [
+    -42.0,
+    142.0,
+    12.0
+   ],
+   "FIX1": [
+    1351.0,
+    -0.0,
+    -1321.0
+   ],
+   "FIX2": [
+    1606.0,
+    -142.0,
+    -118.0
+   ],
+   "FIX3": [
+    -3120.0,
+    -9.0,
+    1324.0
+   ]
+  },
+  "warnings": [
+   "equilibrium deviation 7.94% (> 2%): applied (163.8, 1.905e-10, 114.7) N vs total reaction (-152.5, 6.52e-10, -125.8) N (residual (11.35, 8.425e-10, -11.1) N, 15.87 N) \u2014 check if loads overlap fixed DO"
+  ]
+ },
+ "not used: with a 0.5 bevel on the top front edge too": {
+  "bow_folded_back": {
+   "key": "50a727099ebd5b0b",
+   "nodes": 122464,
+   "MPa_all": 393,
+   "MPa_away_from_held_edges": 221
+  },
+  "bow_folded_back_light": {
+   "key": "5b79e7b8c63fe1d2",
+   "nodes": 71121,
+   "MPa_all": 350,
+   "MPa_away_from_held_edges": 216
+  }
+ }
+}
