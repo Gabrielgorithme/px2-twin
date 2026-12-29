@@ -1566,7 +1566,110 @@
     "strings_Mz_vs_physical_err_pct": 0.506,
     "moment_equilibrium_err_pct": 0.419
    },
-   "label": "simulated, linear"
+   "label": "simulated, linear",
+   "step_sha256": "24608a01ef35ddfd3ebaca22d00796a112681a7f79dd610a417206013eb765d2"
+  },
+  "dot_shot_fine": {
+   "key": "97da8c408a1d1ce2",
+   "n_nodes": 96871,
+   "mem_GB": 2.5847930908203125,
+   "Tp_N": 645.85,
+   "Ts_N": 1415.75,
+   "limit_MPa": 338.0,
+   "hook_moment_error_Nmm": 15.3,
+   "peaks": [
+    {
+     "vm_MPa": 171.1,
+     "at_part": [
+      -1.3,
+      11.943,
+      -0.681
+     ],
+     "u": 0.506
+    },
+    {
+     "vm_MPa": 165.0,
+     "at_part": [
+      -0.506,
+      12.085,
+      -0.666
+     ],
+     "u": 0.488
+    },
+    {
+     "vm_MPa": 165.0,
+     "at_part": [
+      -8.116,
+      12.363,
+      -0.697
+     ],
+     "u": 0.488
+    },
+    {
+     "vm_MPa": 156.5,
+     "at_part": [
+      -8.916,
+      12.452,
+      -0.719
+     ],
+     "u": 0.463
+    },
+    {
+     "vm_MPa": 156.5,
+     "at_part": [
+      0.383,
+      12.309,
+      -0.638
+     ],
+     "u": 0.463
+    },
+    {
+     "vm_MPa": 154.4,
+     "at_part": [
+      -2.056,
+      11.55,
+      -0.678
+     ],
+     "u": 0.457
+    }
+   ],
+   "equilibrium": {
+    "fix_mode": "frictionless_pin",
+    "target_F_B_N": [
+     -1460.96,
+     1252.98,
+     -0.0
+    ],
+    "applied_B_N": [
+     -1460.96,
+     1252.98,
+     -0.0
+    ],
+    "reaction_FIX0_B_N": [
+     1460.84,
+     -1249.37,
+     0.0
+    ],
+    "reaction_total_B_N": [
+     1460.83,
+     -1253.19,
+     0.0
+    ],
+    "applied_vs_target_err_pct": 0.0,
+    "equilibrium_err_pct": 0.013,
+    "physical_Mp_Nmm": -18480.69,
+    "physical_Ms_Nmm": 15036.68,
+    "physical_target_Mz_Nmm": -3444.01,
+    "applied_strings_Mz_Nmm": -3306.29,
+    "applied_inertia_Mz_Nmm": 3444.01,
+    "applied_total_Mz_Nmm": 137.72,
+    "antirot_RF_N": 3.83,
+    "antirot_Mz_Nmm": -57.91,
+    "strings_Mz_vs_physical_err_pct": 0.745,
+    "moment_equilibrium_err_pct": 0.432
+   },
+   "label": "simulated, linear",
+   "step_sha256": "24608a01ef35ddfd3ebaca22d00796a112681a7f79dd610a417206013eb765d2"
   }
  },
  "cam_latched": {
@@ -1670,6 +1773,212 @@
     "moment_equilibrium_err_pct": 0.373
    },
    "label": "simulated, linear"
+  }
+ },
+ "cam_neck": {
+  "dot_neck_mid": {
+   "key": "dd453ba0750c9542",
+   "n_nodes": 87099,
+   "mem_GB": 2.214324951171875,
+   "Tp_N": 2630.0,
+   "Ts_N": 2170.0,
+   "limit_MPa": 460.0,
+   "hook_moment_error_Nmm": 78.9,
+   "peaks": [
+    {
+     "vm_MPa": 638.5,
+     "at_part": [
+      12.628,
+      11.059,
+      2.044
+     ],
+     "u": 1.388
+    },
+    {
+     "vm_MPa": 611.2,
+     "at_part": [
+      11.836,
+      10.953,
+      1.958
+     ],
+     "u": 1.329
+    },
+    {
+     "vm_MPa": 594.7,
+     "at_part": [
+      13.417,
+      10.917,
+      2.029
+     ],
+     "u": 1.293
+    },
+    {
+     "vm_MPa": 553.4,
+     "at_part": [
+      11.112,
+      10.644,
+      1.699
+     ],
+     "u": 1.203
+    },
+    {
+     "vm_MPa": 509.9,
+     "at_part": [
+      11.48,
+      3.763,
+      0.356
+     ],
+     "u": 1.108
+    },
+    {
+     "vm_MPa": 498.2,
+     "at_part": [
+      11.135,
+      4.379,
+      0.738
+     ],
+     "u": 1.083
+    }
+   ],
+   "equilibrium": {
+    "fix_mode": "frictionless_pin",
+    "target_F_B_N": [
+     -3629.62,
+     2571.5,
+     -0.01
+    ],
+    "applied_B_N": [
+     -3629.62,
+     2571.5,
+     -0.01
+    ],
+    "reaction_FIX0_B_N": [
+     3634.73,
+     -2564.37,
+     0.01
+    ],
+    "reaction_total_B_N": [
+     3627.81,
+     -2574.41,
+     0.01
+    ],
+    "applied_vs_target_err_pct": 0.0,
+    "equilibrium_err_pct": 0.077,
+    "physical_Mp_Nmm": -72162.39,
+    "physical_Ms_Nmm": 23047.57,
+    "physical_target_Mz_Nmm": -49114.82,
+    "applied_strings_Mz_Nmm": -48783.54,
+    "applied_inertia_Mz_Nmm": 49114.82,
+    "applied_total_Mz_Nmm": 331.28,
+    "antirot_RF_N": 12.19,
+    "antirot_Mz_Nmm": 10.63,
+    "strings_Mz_vs_physical_err_pct": 0.459,
+    "moment_equilibrium_err_pct": 0.474
+   },
+   "label": "simulated, linear",
+   "step_sha256": "24608a01ef35ddfd3ebaca22d00796a112681a7f79dd610a417206013eb765d2"
+  },
+  "dot_neck_fine": {
+   "key": "5a3ed3983485db69",
+   "n_nodes": 88797,
+   "mem_GB": 2.251697540283203,
+   "Tp_N": 2630.0,
+   "Ts_N": 2170.0,
+   "limit_MPa": 460.0,
+   "hook_moment_error_Nmm": 95.5,
+   "peaks": [
+    {
+     "vm_MPa": 645.0,
+     "at_part": [
+      12.376,
+      11.054,
+      1.997
+     ],
+     "u": 1.402
+    },
+    {
+     "vm_MPa": 626.4,
+     "at_part": [
+      13.172,
+      10.987,
+      2.129
+     ],
+     "u": 1.362
+    },
+    {
+     "vm_MPa": 609.0,
+     "at_part": [
+      11.62,
+      10.912,
+      1.751
+     ],
+     "u": 1.324
+    },
+    {
+     "vm_MPa": 544.0,
+     "at_part": [
+      13.908,
+      10.682,
+      1.988
+     ],
+     "u": 1.183
+    },
+    {
+     "vm_MPa": 531.4,
+     "at_part": [
+      10.904,
+      10.496,
+      1.662
+     ],
+     "u": 1.155
+    },
+    {
+     "vm_MPa": 530.7,
+     "at_part": [
+      11.819,
+      11.021,
+      2.575
+     ],
+     "u": 1.154
+    }
+   ],
+   "equilibrium": {
+    "fix_mode": "frictionless_pin",
+    "target_F_B_N": [
+     -3629.62,
+     2571.5,
+     -0.01
+    ],
+    "applied_B_N": [
+     -3629.62,
+     2571.5,
+     -0.01
+    ],
+    "reaction_FIX0_B_N": [
+     3628.38,
+     -2559.87,
+     0.01
+    ],
+    "reaction_total_B_N": [
+     3627.74,
+     -2574.51,
+     0.01
+    ],
+    "applied_vs_target_err_pct": 0.0,
+    "equilibrium_err_pct": 0.08,
+    "physical_Mp_Nmm": -72162.39,
+    "physical_Ms_Nmm": 23047.57,
+    "physical_target_Mz_Nmm": -49114.82,
+    "applied_strings_Mz_Nmm": -48554.05,
+    "applied_inertia_Mz_Nmm": 49114.82,
+    "applied_total_Mz_Nmm": 560.77,
+    "antirot_RF_N": 14.66,
+    "antirot_Mz_Nmm": -207.73,
+    "strings_Mz_vs_physical_err_pct": 0.777,
+    "moment_equilibrium_err_pct": 0.489
+   },
+   "label": "simulated, linear",
+   "step_sha256": "24608a01ef35ddfd3ebaca22d00796a112681a7f79dd610a417206013eb765d2"
   }
  }
 }

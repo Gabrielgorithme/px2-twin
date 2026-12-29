@@ -10,6 +10,7 @@ pinned number changed. Seconds are serial, from `run2_state/test_durations.json`
 | `smoke_browser` | `tests/smoke_browser_tests.txt` | The browser smoke set the merge runs for branches touching the twin UI, the toy or browser paths: affected ones in list order, up to about 600 s. |
 | `load_sensitive` | `tests/load_sensitive_tests.txt` | Timing tests that fail more often on a busy PC: a failure is rerun once alone before it counts. |
 | `slow` | `tests/slow_tests.txt` | Unchanged: dropped by the merge's quick runs. |
+| `cad_pin` | none: read from the test's own text (`derived.json`, `load_manifest(`) or its marker | Never marked slow (12-30): a test that ties a part to the CAD by hash runs in every merge that takes its file, and a CAD resync always does (`tests/test_slow_list.py`). |
 
 ## `nightly` (7,991 s of the 21,419 s suite)
 
