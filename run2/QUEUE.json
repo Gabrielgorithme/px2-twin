@@ -1986,13 +1986,13 @@
     "SEAR-STOP-RESOLVE",
     "NUT-CATCH-REAL",
     "CAD-RESYNC-NEXT",
-    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "CAD-RESYNC-BOW", "SHOT-SWING", "BOW-FIELDS", "FE-CYL-PLANE",
+    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "CAD-RESYNC-BOW", "SHOT-SWING", "BOW-FIELDS", "POST-SWING", "FE-CYL-PLANE",
     "BUILD-DOCS-FIX",
     "DRYFIRE-REJUDGE",
     "PLATE-CORNER-FILLET",
     "ALLOWABLE-7075"
    ],
-   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "CAD-RESYNC-BOW": "the handle and the bow as he will cut them", "SHOT-SWING": "the cam post's margin before the cams are cut", "BOW-FIELDS": "the lever pivot's edge", "FE-CYL-PLANE": "margins free of the wrong clamp",
+   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "CAD-RESYNC-BOW": "the handle and the bow as he will cut them", "SHOT-SWING": "the cam post's margin before the cams are cut", "BOW-FIELDS": "the lever pivot's edge", "POST-SWING": "the limb posts' dry-fire margin", "FE-CYL-PLANE": "margins free of the wrong clamp",
     "STRING-PATH-REAL": "slider plates and cams are cut only if the string does not rub on them",
     "SEAR-STOP-RESOLVE": "the sear is only ready to cut with this number",
     "NUT-CATCH-REAL": "a possible hang at the shot is settled before he cuts",
@@ -4468,6 +4468,31 @@
    "est_h": 4,
    "mem_class": "medium",
    "test_budget_min": 15,
+   "audit": "quick"
+  },
+  {
+   "id": "POST-SWING",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 25,
+   "deps": [
+    "SHOT-SWING",
+    "BOW-FIELDS"
+   ],
+   "dep_reason": {
+    "SHOT-SWING": "its 30 dry-fire sets and loads",
+    "BOW-FIELDS": "both change the effort rows"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
+   "title": "The push on the limb posts in a dry fire, swing by swing",
+   "spec": "run2/specs/POST-SWING.md",
+   "acceptance": [
+    "Post, holder and riser u on a dry-fire load read at every swing of 30 sets, against 0.85; simulated."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
    "audit": "quick"
   }
  ]
