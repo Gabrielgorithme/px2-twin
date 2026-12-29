@@ -1,0 +1,114 @@
+{
+ "label": "simulated; geometry from the CAD of 12-29",
+ "spacer": {
+  "name": "bowfields_spacer",
+  "key": "506be68dd909165c",
+  "nodes": 51903,
+  "peak_vm_MPa": 2.3,
+  "at_B": [
+   -6.904,
+   -0.738,
+   -2.95
+  ],
+  "u": 0.008,
+  "allowable_MPa": 276.0,
+  "converged": true,
+  "change_pct": -2.625160613085399,
+  "passes": [
+   [
+    2.2,
+    33568
+   ],
+   [
+    2.4,
+    34833
+   ],
+   [
+    2.3,
+    51903
+   ]
+  ],
+  "unmasked": [
+   2.495047456963514,
+   [
+    -6.9006391694552764,
+    -0.7307470889688885,
+    -2.2347701503235715
+   ]
+  ],
+  "equilibrium_ok": true,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 2.5 MPa at (-6.90, -0.73, -2.23) mm (dist clamp 3.77 mm, contact n/a) EXCEEDS peak_in 2.3 MPa \u2014 check peak_in selector bounds"
+  ]
+ },
+ "outplate": {
+  "name": "bowfields_outplate",
+  "key": "41fc07aec8bffb47",
+  "nodes": 68150,
+  "peak_vm_MPa": 135.9,
+  "at_B": [
+   -184.888,
+   10.879,
+   9.038
+  ],
+  "u": 0.296,
+  "allowable_MPa": 460.0,
+  "converged": true,
+  "change_pct": 0.16230257030438855,
+  "passes": [
+   [
+    134.5,
+    60165
+   ],
+   [
+    135.7,
+    59967
+   ],
+   [
+    135.9,
+    68150
+   ]
+  ],
+  "unmasked": [
+   null,
+   null
+  ],
+  "equilibrium_ok": true,
+  "warnings": []
+ },
+ "arm_L": {
+  "name": "bowfields_arm_L",
+  "key": "5a624ecacf381afd",
+  "nodes": 94462,
+  "peak_vm_MPa": 70.4,
+  "at_B": [
+   -134.234,
+   13.5,
+   -10.418
+  ],
+  "u": 0.153,
+  "allowable_MPa": 460.0,
+  "converged": true,
+  "change_pct": 0.9712531402798442,
+  "passes": [
+   [
+    69.9,
+    85969
+   ],
+   [
+    69.7,
+    87755
+   ],
+   [
+    70.4,
+    94462
+   ]
+  ],
+  "unmasked": [
+   null,
+   null
+  ],
+  "equilibrium_ok": true,
+  "warnings": []
+ }
+}

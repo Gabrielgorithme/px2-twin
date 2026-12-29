@@ -102,8 +102,6 @@ def test_manifest_entries_and_fields():
     assert len(ents) == 5
     top = json.loads((FIELDS / "manifest.json").read_text(encoding="utf-8"))["entries"]
     assert not {e["fe_key"] for e in top} & {e["fe_key"] for e in ents}, "FE-COCK entries belong in manifest.d only"
-    from tools.fe.field_shape import rows
-    older = {k for k, r in rows().items() if r.get("older")}
     for e in ents:
         assert e["case_group"] == "latched"
         sc = e["scaling"]
@@ -117,11 +115,6 @@ def test_manifest_entries_and_fields():
             vm = np.frombuffer((FIELDS / twin._safe(part) / meta["files"]["vm"]).read_bytes(), "<f2")
             assert len(vm) == meta["n_vertices"] and np.isfinite(vm).all()
             c = meta["check"]   # same field self-check as tools/fe test_fe_field_demo_export
-            if c.get("cad_glb_mismatch"):   # shown on a redrawn part, marked "older shape" on the page: that test's own check for it (Gabriel 12-20)
-                assert (part, e["load_case"]) in older and c["cad_glb_mismatch_note"], part
-                assert c["median_vertex_to_fe_mm"] <= 0.25 and c["n_surface_points"] >= 500 and c["peak_value_within_5pct"], part
-                assert c["max_rel_diff_pct"] <= 5.0, part
-                continue
             assert c["n_matching_points"] >= 20 and c["max_rel_diff_pct"] <= 5.0, part
             assert c["peak_within_one_element"] and c["peak_value_within_5pct"], part
 

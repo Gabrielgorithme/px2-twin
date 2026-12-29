@@ -1,0 +1,31 @@
+{
+ "label": "geometry from the CAD, read 12-29",
+ "PlateArm": {
+  "volume_mm3": 15591.68,
+  "cad_mm3": 15589.4604,
+  "off_pct": 0.014,
+  "twin_vertex_to_solid_max_mm": 0.0003,
+  "vertices": 2335
+ },
+ "PlateArm_ M": {
+  "volume_mm3": 15390.85,
+  "cad_mm3": 15395.2684,
+  "off_pct": -0.029,
+  "twin_vertex_to_solid_max_mm": 0.0003,
+  "vertices": 2483
+ },
+ "PlateMidarmV2": {
+  "volume_mm3": 7929.55,
+  "cad_mm3": 7923.6286,
+  "off_pct": 0.075,
+  "twin_vertex_to_solid_max_mm": 0.0006,
+  "vertices": 2026
+ },
+ "PlateMidarmV2_M": {
+  "volume_mm3": 7839.25,
+  "cad_mm3": 7837.2171,
+  "off_pct": 0.026,
+  "twin_vertex_to_solid_max_mm": 0.0006,
+  "vertices": 2072
+ }
+}
