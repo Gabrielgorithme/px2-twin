@@ -71,7 +71,7 @@ def test_point_results_carry_the_shot_maxima():
 def test_fatigue_rows_answer_for_a_bolt_and_not_for_a_dry_fire():
     """TWIN-HONEST: the same loads as a bolt shot and as a dry fire: the 338 MPa rows answer only in the first, the
     yield rows (the knob's and the cam's among them) in both."""
-    # each load under the design shot's (Tp 880, Ts 1520, axle 2020, tip 1720 N since CAD-RESYNC-LAST; 626.7 / 1376.1 / 1763.5 /
+    # each load under the design shot's (Tp 940, Ts 1520, axle 2020, tip 1720 N since CAD-RESYNC-LAST; 626.7 / 1376.1 / 1763.5 /
     # 1488.3 before, 1 to 2 % over this sample), as the last line needs a
     # shot inside the design case. Until DRYFIRE-SIGN (12-24) that was Ts 1415.7 N and the sample 640 / 1400 / 1800 / 1500 N:
     # the shot's cable peak falls 5 mm in front of the string's straight line, where the arc's sign was wrong for a bolt too

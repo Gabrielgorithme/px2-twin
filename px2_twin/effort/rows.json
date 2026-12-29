@@ -154,7 +154,7 @@
    "valid_for": "bolt shots, 25 000 cycles: linear in the string's load, from the solve at the string's first dry-fire peak, string 2630 / cable 2170 N",
    "active": true,
    "bolt_only": true,
-   "note": "CAD-RESYNC-LAST: the cam's worst spot over the shots: u 0.64 at the design case, margin 1.57 against the cams' 1.3. Taken from the string-peak solve, 20 % more per newton than the shot's own",
+   "note": "CAD-RESYNC-LAST: the cam's worst spot over the shots: u 0.68 at the design case, margin 1.47 against the cams' 1.3 (string 940 N, its second swing: SHOT-SWING; 0.64 at 880 N). Taken from the string-peak solve, 20 % more per newton than the shot's own",
    "derive": {
     "kind": "json_point",
     "stress": [
@@ -4521,15 +4521,15 @@
  "design_case": {
   "note": "TWIN-HONEST: the loads the design tables judge at, beside the loads the page's own shot gives. Peaks per side, not at one instant, simulated on assumed inputs.",
   "shot": {
-   "label": "190 gr bolt, limb E 37 GPa, cord EA 313 kN, cam free, highest of 12 runs (likely cord 209 kN: cable about 1250 N)",
+   "label": "190 gr bolt, limb E 37 GPa, cord EA 313 kN, cam free, highest of 12 runs, string nine in ten of 60 (likely cord 209 kN: cable about 1250 N)",
    "loads": {
-    "Tp_N": 880.0,
+    "Tp_N": 940.0,
     "Ts_N": 1520.0,
     "axle_N": 2020.0,
     "clamp_N": 1720.0
    },
    "source_file": "docs/ballistics/cord/loads.json",
-   "source_key": "set (Tp, Ts, pin, clamp)"
+   "source_key": "set (Ts, pin, clamp); Tp_N: docs/dryfire/swing/shot/load.json design.shot_string_N (nine shots in ten, every swing: SHOT-SWING; 880 N before)"
   },
   "dry_fire": {
    "label": "dry fire, limb E 37 GPa, cord EA 313 kN (cable 5050 N, 4620 to 5350)",
@@ -4537,10 +4537,10 @@
     "Tp_N": 3100.0,
     "Ts_N": 5050.0,
     "axle_N": 4750.0,
-    "clamp_N": 3920.0
+    "clamp_N": 4080.0
    },
    "source_file": "docs/dryfire/settle/runs.json",
-   "source_key": "'real, cam t5, flat loss 0.05' (rounded: docs/dryfire/settle/README.md); Tp_N: docs/dryfire/swing/load.json design_N (the string's later swings, STRING-SWING; 2630 N in the first swing)"
+   "source_key": "'real, cam t5, flat loss 0.05' (rounded: docs/dryfire/settle/README.md); Tp_N: docs/dryfire/swing/load.json design_N (the string's later swings, STRING-SWING; 2630 N in the first swing); clamp_N: docs/dryfire/swing/shot/load.json design.dry_limb_end_N (nine dry fires in ten, every swing: SHOT-SWING; 3920 N before)"
   }
  }
 }

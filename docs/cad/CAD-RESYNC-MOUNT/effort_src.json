@@ -3,7 +3,7 @@
  "loads_N": {
   "shot": {
    "Ts": 1520.0,
-   "Tp": 880.0,
+   "Tp": 940.0,
    "pin": 2020.0,
    "clamp": 1720.0
   },
@@ -11,7 +11,7 @@
    "Ts": 5050.0,
    "Tp": 3100.0,
    "pin": 4750.0,
-   "clamp": 3920.0
+   "clamp": 4080.0
   }
  },
  "mount": {
@@ -94,7 +94,7 @@
  },
  "table": {
   "cams": {
-   "shot": 0.636,
+   "shot": 0.679,
    "dry_fire": 1.645,
    "from": "this file, cam (the saved cam's own solves, linear in the load)"
   },
@@ -120,7 +120,7 @@
   },
   "riser": {
    "shot": 0.4664,
-   "dry_fire": 0.7811,
+   "dry_fire": 0.813,
    "from": "cord/parts.json, settle/parts.json"
   },
   "axle_pin": {
@@ -135,7 +135,7 @@
   },
   "rear_holder": {
    "shot": 0.654,
-   "dry_fire": 0.58,
+   "dry_fire": 0.603,
    "from": "this file"
   }
  }
