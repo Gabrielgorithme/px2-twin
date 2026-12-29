@@ -63,6 +63,40 @@ def test_step_parts_match_the_twin_nodes():
     assert a["parts"][0] == "RiserRight#1" and len(a["parts"]) == 5
 
 
+def _bow() -> tuple[set, list[dict]]:
+    """CAD-RESYNC-BOW 12-29: posts, front holders and riser halves were redrawn (pins, 6 mm of 7075, flat) and solved again. Returns the fields it retired and the
+    ones that replace them (docs/cad/CAD-RESYNC-BOW/limb_root_solve.py)."""
+    d = _j(FIELDS / "manifest.d" / "CAD-RESYNC-BOW.json")
+    keys = {s["key"] for s in _j(REPO / "docs/cad/CAD-RESYNC-BOW/limb_root.json")["solves"].values()}
+    return {(q["part"], q["load_case"]) for q in d["supersedes"]}, [e for e in d["entries"] if e["fe_key"] in keys]
+
+
+def test_limb_root_fields_of_the_12_29_shapes():
+    """Every limb post, front holder and riser half shows a latched, a shot and a dry-fire field of today's shape; each passes the checks the retired ones passed."""
+    from tools.fe.field_shape import rows
+    from tools.fe.twin import _safe, manifest_entries, mesh_set_info
+    ms, (_, new), got = mesh_set_info(), _bow(), rows()
+    seen = {}
+    for e in new:
+        assert e in manifest_entries()
+        al = e["allowable_MPa"]
+        assert al == (276.0 if e["case_group"] == "dry_fire" else 264.0) if "Retainer" in e["part"] else al in (460.0, 338.0), e["part"]
+        for part in [e["part"], *(m["part"] for m in e["mirror_parts"])]:
+            seen.setdefault(part, set()).add(e["case_group"])
+            meta = _j(FIELDS / _safe(part) / f"{e['load_case']}.json")
+            assert meta["fe_key"] == e["fe_key"] and meta["glb_sha256"] == ms["glb_sha256"] and meta["allowable_MPa"] == al
+            assert meta["format"] == "px2.fe_field" and meta["version"] == "1.1" and meta["case_group"] == e["case_group"]
+            assert meta["scaling"]["mode"] == e["scaling"]["mode"]
+            vm = np.frombuffer((FIELDS / _safe(part) / meta["files"]["vm"]).read_bytes(), dtype="<f2")
+            assert len(vm) == meta["n_vertices"] > 100 and np.isfinite(vm).all()
+            ck = meta["check"]
+            assert ck["peak_within_one_element"] and ck["peak_value_within_5pct"], (part, e["load_case"])
+            assert 0.0 < meta["governing_peak"]["twin_u"] < 0.85, (part, e["load_case"])
+            assert not got[(part, e["load_case"])].get("older")
+    want = {f"{p}#{i}" for p in ("TopCylLimbRetainer", "BottomCylLimbRetainer", "FrontLimbHolder") for i in (1, 2)} | {"RiserLeft#1", "RiserRight#1"}
+    assert set(seen) == want and all(g == {"latched", "shot_peak", "dry_fire"} for g in seen.values())
+
+
 def _cases() -> dict:
     return _j(RISER / "results.json")["cases"]
 
@@ -210,7 +244,9 @@ def test_manifest_and_exported_fields_v11():
         meta = _j(FIELDS / _safe(e["part"]) / f"{e['load_case']}.json")
         assert meta["fe_key"] == e["fe_key"] and meta["glb_sha256"] == ms["glb_sha256"] and meta["check"]["peak_value_within_5pct"]
         assert 0.0 < meta["governing_peak"]["twin_u"] < 0.85
-    assert len(new) == 6 and all(e in manifest_entries() for e in ents + now)
+    # CAD-RESYNC-BOW 12-29: the rest are retired too, all of them (test_limb_root_fields_of_the_12_29_shapes checks what replaces them); their results are still checked below
+    assert {(e["part"], e["load_case"]) for e in ents} <= _bow()[0]
+    assert len(new) == 6 and all(e in manifest_entries() for e in now) and not any(e in manifest_entries() for e in ents)
     held = {c["key"]: c for c in _j(REPO / "docs" / "fe" / "fields_today" / "results.json")["holder"].values() if "key" in c}
     for e in new:
         c = held[e["fe_key"]]
@@ -237,17 +273,6 @@ def test_manifest_and_exported_fields_v11():
             assert sc["channel"]
         if sc["mode"] == "linear":
             assert sc["channel"] == "limb_strain_pct" and sc["ref_load_N"] > 0
-        for part in [e["part"], *e["mirror_parts"]]:
-            d = FIELDS / _safe(part)
-            meta = _j(d / f"{e['load_case']}.json")
-            assert meta["format"] == "px2.fe_field" and meta["version"] == "1.1"
-            assert meta["glb_sha256"] == ms["glb_sha256"]
-            assert meta["fe_key"] == e["fe_key"] and meta["case_group"] == e["case_group"]
-            assert meta["scaling"]["mode"] == sc["mode"]
-            ck = meta["check"]
-            assert ck["peak_within_one_element"] and ck["peak_value_within_5pct"], (part, e["load_case"])
-            vm = np.frombuffer((d / meta["files"]["vm"]).read_bytes(), dtype="<f2")
-            assert len(vm) == meta["n_vertices"] > 100 and np.isfinite(vm).all()
 
 
 def test_handoff_present():
@@ -319,12 +344,18 @@ def test_riser_right_is_the_tagged_mirror():
             assert "accuracy" not in e and "right_vs_mirror.json" in e["mirror_check"]["note"]
         else:
             assert e["accuracy"]["level"] == "approximate" and "Gabriel 12-09" in e["accuracy"]["note"]
-        from tools.fe.twin import _safe
-        meta = _j(FIELDS / _safe("RiserRight#1") / f"{lc}.json")
-        assert meta["mirror_y0"] == e["mirror_y0"]
+    # retired 12-29 (CAD-RESYNC-BOW); the right half's fields of today are the left's mirror about the same plane
+    from tools.fe.twin import _safe
+    retired, new = _bow()
+    assert {("RiserRight#1", lc) for lc in right} <= retired
+    new = [e for e in new if e["part"] == "RiserLeft#1"]
+    assert len(new) == 3
+    for e in new:
+        assert e["mirror_parts"] == [{"part": "RiserRight#1", "mirror_y": True, "mirror_y0": -RIGHT_DY / 2}]
+        meta = _j(FIELDS / _safe("RiserRight#1") / f"{e['load_case']}.json")
         ck = meta["check"]
         assert ck["n_matching_points"] >= 20 and ck["max_rel_diff_pct"] <= 5.0
-        assert ck["peak_within_one_element"] and ck["peak_value_within_5pct"]
+        assert meta["mirror_y0"] == -RIGHT_DY / 2 and ck["peak_within_one_element"] and ck["peak_value_within_5pct"]
 
 
 def test_riser_bodies_7075_other_parts_6061():
@@ -345,7 +376,6 @@ def test_fe_riser2_dry_fire_riser_and_fields():
     import sys
     sys.path.insert(0, str(REPO))
     from docs.fe.riser.run_fe_riser import GLOBAL_DRY_KEY
-    from tools.fe.twin import _safe
     cases = _cases()
     g = cases["riser_RiserLeftAsm_dry_fire_EA300_E40"]
     assert g["fe_key"] != GLOBAL_DRY_KEY and g["replaces"]["fe_key"] == GLOBAL_DRY_KEY
@@ -361,9 +391,7 @@ def test_fe_riser2_dry_fire_riser_and_fields():
         c = keys[e["fe_key"]]
         assert c["converged"] is True and abs(c["change_pct"]) <= 5.0 and 0.0 < c["u"] < 1.0
         assert e["allowable_MPa"] == 460.0 and e["part"] in ("RiserLeft#1", "RiserRight#1")
-        meta = _j(FIELDS / _safe(e["part"]) / f"{e['load_case']}.json")
-        assert meta["fe_key"] == e["fe_key"] and meta["allowable_MPa"] == 460.0
-        assert meta["check"]["peak_within_one_element"] and meta["check"]["peak_value_within_5pct"]
+        assert (e["part"], e["load_case"]) in _bow()[0]      # retired 12-29 (CAD-RESYNC-BOW): its picture is archived, the new one is checked above
 
 
 def test_fe_riser2_handoff():

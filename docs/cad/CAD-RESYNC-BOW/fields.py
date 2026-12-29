@@ -23,7 +23,8 @@ MAN = REPO / f"data/fe_fields/manifest.d/{TASK}.json"
 J = lambda p: json.loads((REPO / p).read_text(encoding="utf-8"))  # noqa: E731
 SY, FAT = (460.0, "7075-T6 Sy 460 MPa (rows.json)"), (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)")
 NEW = {"LimbClamp": "docs/cad/BOW-EDITS-CAD/LimbClamp_cad.step", "Tensioner": "docs/cad/CAD-RESYNC-BOW/steps/Tensioner.step", "PlateSliderV3": "docs/cad/CAD-RESYNC-BOW/steps/PlateSliderV3.step"}
-RISER_NC = []
+PIN_END = [{"where": "strip where the pin's end presses the hole's wall", "at_B": [7.5, 4.5, 6.35], "radius_mm": 1.25,      # in the post's own solve frame
+            "note": "line contact: reads higher the finer the mesh (171 to 234 MPa here). Judged in the yielding cut-out: a mark under 0.1 mm deep, accepted by Gabriel 12-28; 179 MPa, u 0.65, 0.2 mm beside it (docs/handoffs/RETAINER-FLAT.md)"}]
 GONE = "FrontLimbHolder"                                   # 4 mm of 6061 in its solve, 6 mm of 7075 in his CAD: neither its shape nor its limit says anything of today's part
 WHY = "solved on the part before the edits of 12-28 and 12-29; replaced by the entry below (CAD-RESYNC-BOW)"
 PRESS = "contact pressure under the axle, all compression: the accepted mark, not judged on von Mises (docs/handoffs/BOW-EDITS-CAD.md)"
@@ -69,8 +70,8 @@ def limb_root():
                         "allowable_MPa": 276.0 if k == "dry" else 264.0, "allowable_name": "6061-T6 yield 276 MPa" if k == "dry" else "6061-T6, 25 000 cycles, 264 MPa (assumed)",
                         "load": f"limb's push {Q[k]['post']:.0f} N on the crown, {event}, hardest cushion (assumed); M5 at 5 kN",
                         "source": f"docs/cad/{TASK}/limb_root_solve.py {c}: contact on two pins, no friction, on the saved part; " + ("two densities" if c.endswith("_b") else "one density")
-                        + ". The strip under 0.1 mm deep where the pin's end presses, which Gabriel accepted on 12-28, is finer than this mesh (docs/handoffs/POST-ONE-KIND.md)",
-                        "scaling": scale(Q[k], "contact: solved at this push only"), "not_converged": [], "peak_to_nearest_vertex": "bore_wall", "display_mesh": False, "display_mesh_note": "twin-vertex field",
+                        + ". The strip under 0.1 mm deep where the pin's end presses, which Gabriel accepted on 12-28, is marked, not judged here (docs/handoffs/POST-ONE-KIND.md)",
+                        "scaling": scale(Q[k], "contact: solved at this push only"), "not_converged": PIN_END, "peak_to_nearest_vertex": "bore_wall", "display_mesh": False, "display_mesh_note": "twin-vertex field",
                         "mirror_parts": [{"part": right, **spot(True, w == "bottom")}]})
     f = S["front"]
     for k, (group, event) in case.items():
@@ -87,7 +88,7 @@ def limb_root():
                     "load": f"{event}, per limb: post {q['post']:.0f} N, along the limb {q['limb_end']} N, rear holder {q['rear']} N, cushion {q['cushion']} N; hardest cushion (assumed)",
                     "source": f"docs/cad/{TASK}/limb_root_solve.py riser_{k}: his RiserLeft of 12-29 alone, linear, pins pressing their holes without friction; {'two densities, ' + format(c['change_pct'], '+.1f') + ' %' if c['change_pct'] is not None else 'one density'}. "
                     "Left out: the M5's and M4s' own squeeze. At the front pin's hole the judged value is the contact solve's (309 MPa, u 0.67, dry fire, docs/handoffs/RETAINER-FLAT.md)",
-                    "scaling": scale(q, "the pushes don't grow together: shown at this load only"), "not_converged": RISER_NC, "display_mesh": False, "display_mesh_note": "twin-vertex field", "peak_to_nearest_vertex": "bore_wall",
+                    "scaling": scale(q, "the pushes don't grow together: shown at this load only"), "not_converged": [], "display_mesh": False, "display_mesh_note": "twin-vertex field", "peak_to_nearest_vertex": "bore_wall",
                     "mirror_parts": [{"part": "RiserRight#1", "mirror_y": True, "mirror_y0": -0.05}]})
     return out
 

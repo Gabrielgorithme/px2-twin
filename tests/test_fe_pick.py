@@ -43,7 +43,8 @@ def test_variant_needs_the_active_mesh_hash_and_keeps_its_own_accuracy(tmp_path)
     assert f["stale"] is False and "accuracy" not in f and f["fe_key"].startswith("5a451636")
     # FE-SEAR-1219 re-solved the sear on the 12-20 CAD and removed p2_sized's TEMPORARY "made on the earlier sear" tag
     # FIELDS-TODAY: the same again on the sear of 12-24 (it said "older shape" between CAD-RESYNC-LAST and this solve)
-    assert "accuracy" not in discover_fe_fields(build="p2_sized", base_dir=FE_FIELDS_DIR)["parts"]["Sear#1"][0]
+    # CAD-RESYNC-BOW: redrawn 12-28/12-29 (2.4 %), so "older shape" again until BOW-FIELDS solves it
+    assert discover_fe_fields(build="p2_sized", base_dir=FE_FIELDS_DIR)["parts"]["Sear#1"][0]["accuracy"]["level"] == "older shape"
     vj = dst / "px2_2026-12-14" / "L2_latched_600N_mu030_4140.json"
     meta = json.loads(vj.read_text(encoding="utf-8"))
     meta["glb_sha256"] = "0" * 64

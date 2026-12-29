@@ -1,0 +1,184 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "TopCylLimbRetainer#2",
+ "mesh_set": "px2_2026-12-29",
+ "glb_sha256": "6d18fc5efff0cdbf3b111bdb1747c226d1744e8b130859d57058862415e38bd9",
+ "n_vertices": 2299,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "1dd267b5a5819ebbcc9a478775eb17dc6d8cb8f605afe1e11576e67e9308fd51",
+ "load_case": "shot_1308N_pins",
+ "case_group": "shot_peak",
+ "load_applied": "limb's push 1308 N on the crown, design shot (190 gr, limb E 37), hardest cushion (assumed); M5 at 5 kN",
+ "allowable_MPa": 264.0,
+ "allowable_name": "6061-T6, 25 000 cycles, 264 MPa (assumed)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "shot_1308N_pins.vm.f16",
+  "u": "shot_1308N_pins.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": false,
+ "scaling_note": "contact: solved at this push only",
+ "scaling": {
+  "mode": "none",
+  "note": "contact: solved at this push only",
+  "ref_load_N": 1164.0,
+  "channel": "clamp_N"
+ },
+ "not_converged": [
+  {
+   "where": "strip where the pin's end presses the hole's wall",
+   "at_B": [
+    -263.723,
+    -76.338,
+    29.75
+   ],
+   "radius_mm": 1.25,
+   "note": "line contact: reads higher the finer the mesh (171 to 234 MPa here). Judged in the yielding cut-out: a mark under 0.1 mm deep, accepted by Gabriel 12-28; 179 MPa, u 0.65, 0.2 mm beside it (docs/handoffs/RETAINER-FLAT.md)",
+   "vertices": [
+    1297,
+    1870,
+    1871,
+    1872,
+    1873,
+    1883,
+    1884,
+    1885,
+    1886,
+    2045,
+    2046,
+    2047,
+    2048,
+    2065,
+    2066,
+    2067,
+    2068,
+    2103,
+    2105,
+    2106,
+    2107,
+    2108,
+    2109,
+    2110,
+    2111,
+    2112,
+    2113,
+    2114,
+    2115,
+    2116,
+    2117,
+    2118,
+    2119,
+    2120,
+    2121,
+    2122,
+    2123,
+    2124,
+    2125,
+    2126,
+    2128
+   ]
+  }
+ ],
+ "tensor_order": [
+  "xx",
+  "yy",
+  "zz",
+  "xy",
+  "yz",
+  "zx"
+ ],
+ "tensor_units": "MPa",
+ "governing_peak": {
+  "fe_vm_MPa": 191.13,
+  "fe_at_B": [
+   -260.647,
+   -74.574,
+   26.2
+  ],
+  "twin_vm_MPa": 191.13,
+  "twin_u": 0.724,
+  "twin_at_B": [
+   -260.647,
+   -74.574,
+   26.2
+  ],
+  "sampling": "vertex",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
+ },
+ "part_max": {
+  "vm_MPa": 191.13,
+  "at_B": [
+   -260.647,
+   -74.574,
+   26.2
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "docs/cad/CAD-RESYNC-BOW/limb_root_solve.py post_top_shot_a: contact on two pins, no friction, on the saved part; one density. The strip under 0.1 mm deep where the pin's end presses, which Gabriel accepted on 12-28, is marked, not judged here (docs/handoffs/POST-ONE-KIND.md)",
+ "fe_case": "bow_post_top_shot_a",
+ "fe_key": "9f6d8e0e197b10f8",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 0.0,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.0,
+  "element_size_at_peak_mm": 0.575,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": 0.0,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": true,
+  "n_matching_points": 83,
+  "n_surface_points": 2261,
+  "max_rel_diff_pct": 0.02,
+  "p95_rel_diff_pct": 0.01,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.128,
+  "peak_projection_mode": "bore_wall",
+  "peak_vertex_lifted_from_MPa": 191.12
+ },
+ "translate_B": [
+  -269.802662,
+  -70.049977,
+  23.40047
+ ],
+ "rotate_B": {
+  "R": [
+   [
+    0.965925825,
+    0.258819049,
+    -3.448e-06
+   ],
+   [
+    -0.258819049,
+    0.965925825,
+    1e-09
+   ],
+   [
+    3.331e-06,
+    8.91e-07,
+    1.0
+   ]
+  ],
+  "about": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 191.13,
+  "at_B": [
+   -260.647,
+   -74.574,
+   26.2
+  ],
+  "n_masked_vertices": 41
+ }
+}

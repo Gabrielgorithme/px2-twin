@@ -384,6 +384,114 @@
    }
   },
   {
+   "part": "BottomCylLimbRetainer#1",
+   "load_case": "dry_1540N_pins",
+   "fe_key": "02a643abf5695c49",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/POSTS-SCREWS-CAD/step, the saved part"
+   },
+   "shape": {
+    "volume_mm3": 6771.2842,
+    "area_mm2": 3439.8759,
+    "inertia_mm5": [
+     327457.711,
+     861831.736,
+     958185.81
+    ]
+   }
+  },
+  {
+   "part": "BottomCylLimbRetainer#1",
+   "load_case": "latched_1143N_pins",
+   "fe_key": "467550e7eaab7938",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/POSTS-SCREWS-CAD/step, the saved part"
+   },
+   "shape": {
+    "volume_mm3": 6771.2842,
+    "area_mm2": 3439.8759,
+    "inertia_mm5": [
+     327457.711,
+     861831.736,
+     958185.81
+    ]
+   }
+  },
+  {
+   "part": "BottomCylLimbRetainer#1",
+   "load_case": "shot_1308N_pins",
+   "fe_key": "f429ca1d1907767f",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/POSTS-SCREWS-CAD/step, the saved part"
+   },
+   "shape": {
+    "volume_mm3": 6771.2842,
+    "area_mm2": 3439.8759,
+    "inertia_mm5": [
+     327457.711,
+     861831.736,
+     958185.81
+    ]
+   }
+  },
+  {
+   "part": "BottomCylLimbRetainer#2",
+   "load_case": "dry_1540N_pins",
+   "fe_key": "02a643abf5695c49",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/POSTS-SCREWS-CAD/step, the saved part"
+   },
+   "shape": {
+    "volume_mm3": 6771.2865,
+    "area_mm2": 3439.876,
+    "inertia_mm5": [
+     327457.858,
+     861832.009,
+     958186.139
+    ]
+   }
+  },
+  {
+   "part": "BottomCylLimbRetainer#2",
+   "load_case": "latched_1143N_pins",
+   "fe_key": "467550e7eaab7938",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/POSTS-SCREWS-CAD/step, the saved part"
+   },
+   "shape": {
+    "volume_mm3": 6771.2865,
+    "area_mm2": 3439.876,
+    "inertia_mm5": [
+     327457.858,
+     861832.009,
+     958186.139
+    ]
+   }
+  },
+  {
+   "part": "BottomCylLimbRetainer#2",
+   "load_case": "shot_1308N_pins",
+   "fe_key": "f429ca1d1907767f",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/POSTS-SCREWS-CAD/step, the saved part"
+   },
+   "shape": {
+    "volume_mm3": 6771.2865,
+    "area_mm2": 3439.876,
+    "inertia_mm5": [
+     327457.858,
+     861832.009,
+     958186.139
+    ]
+   }
+  },
+  {
    "part": "CableKnob#1",
    "load_case": "dry_fire_5050N_m8",
    "fe_key": "18813fd2e50ce555",
@@ -524,6 +632,114 @@
      683.641,
      765.151,
      769.398
+    ]
+   }
+  },
+  {
+   "part": "FrontLimbHolder#1",
+   "load_case": "dry_765N_6mm",
+   "fe_key": "fsb38a46f0a373fe",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "FEWER-SCREWS' shape pock3_two, 2816.6 mm3 meshed, the saved part 2816.0"
+   },
+   "shape": {
+    "volume_mm3": 2816.1535,
+    "area_mm2": 2295.2142,
+    "inertia_mm5": [
+     72662.492,
+     453210.414,
+     514940.062
+    ]
+   }
+  },
+  {
+   "part": "FrontLimbHolder#1",
+   "load_case": "latched_765N_6mm",
+   "fe_key": "fsb38a46f0a373fe",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "FEWER-SCREWS' shape pock3_two, 2816.6 mm3 meshed, the saved part 2816.0"
+   },
+   "shape": {
+    "volume_mm3": 2816.1535,
+    "area_mm2": 2295.2142,
+    "inertia_mm5": [
+     72662.492,
+     453210.414,
+     514940.062
+    ]
+   }
+  },
+  {
+   "part": "FrontLimbHolder#1",
+   "load_case": "shot_765N_6mm",
+   "fe_key": "fsb38a46f0a373fe",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "FEWER-SCREWS' shape pock3_two, 2816.6 mm3 meshed, the saved part 2816.0"
+   },
+   "shape": {
+    "volume_mm3": 2816.1535,
+    "area_mm2": 2295.2142,
+    "inertia_mm5": [
+     72662.492,
+     453210.414,
+     514940.062
+    ]
+   }
+  },
+  {
+   "part": "FrontLimbHolder#2",
+   "load_case": "dry_765N_6mm",
+   "fe_key": "fsb38a46f0a373fe",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "FEWER-SCREWS' shape pock3_two, 2816.6 mm3 meshed, the saved part 2816.0"
+   },
+   "shape": {
+    "volume_mm3": 2816.1542,
+    "area_mm2": 2295.2143,
+    "inertia_mm5": [
+     72662.533,
+     453210.549,
+     514940.24
+    ]
+   }
+  },
+  {
+   "part": "FrontLimbHolder#2",
+   "load_case": "latched_765N_6mm",
+   "fe_key": "fsb38a46f0a373fe",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "FEWER-SCREWS' shape pock3_two, 2816.6 mm3 meshed, the saved part 2816.0"
+   },
+   "shape": {
+    "volume_mm3": 2816.1542,
+    "area_mm2": 2295.2143,
+    "inertia_mm5": [
+     72662.533,
+     453210.549,
+     514940.24
+    ]
+   }
+  },
+  {
+   "part": "FrontLimbHolder#2",
+   "load_case": "shot_765N_6mm",
+   "fe_key": "fsb38a46f0a373fe",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "FEWER-SCREWS' shape pock3_two, 2816.6 mm3 meshed, the saved part 2816.0"
+   },
+   "shape": {
+    "volume_mm3": 2816.1542,
+    "area_mm2": 2295.2143,
+    "inertia_mm5": [
+     72662.533,
+     453210.549,
+     514940.24
     ]
    }
   },
@@ -1050,46 +1266,110 @@
   },
   {
    "part": "RiserLeft#1",
-   "load_case": "dry_fire_EA300_E40",
-   "fe_key": "508ec309ab445a78",
+   "load_case": "dry_E37_pins",
+   "fe_key": "4041fafb1e68825d",
    "source": {
-    "mesh_set": "px2_2026-12-04",
-    "note": "solved from a STEP of the same part, joined to its limb holders and to retainers of an earlier shape"
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/CAD-RESYNC-BOW/steps/RiserLeft.step, the saved part (right: its mirror image)"
    },
    "shape": {
-    "volume_mm3": 34583.1351,
-    "area_mm2": 17372.26,
+    "volume_mm3": 34442.5034,
+    "area_mm2": 17405.8087,
     "inertia_mm5": [
-     17715698.155,
-     23254413.872,
-     40212977.118
+     18070216.031,
+     22148792.686,
+     39457639.353
     ]
+   }
+  },
+  {
+   "part": "RiserLeft#1",
+   "load_case": "latched_E37_pins",
+   "fe_key": "97136bfb674e6b83",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/CAD-RESYNC-BOW/steps/RiserLeft.step, the saved part (right: its mirror image)"
    },
-   "older": {
-    "note": "the rear holder's pin holes (12-27) and the front posts' pins and flat (12-29); u 0.48 at the rear holes in a dry fire (docs/dryfire/holder_pinhole)",
-    "until": "RISER-FLAT"
+   "shape": {
+    "volume_mm3": 34442.5034,
+    "area_mm2": 17405.8087,
+    "inertia_mm5": [
+     18070216.031,
+     22148792.686,
+     39457639.353
+    ]
+   }
+  },
+  {
+   "part": "RiserLeft#1",
+   "load_case": "shot_E37_pins",
+   "fe_key": "ad4bc397ff051481",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/CAD-RESYNC-BOW/steps/RiserLeft.step, the saved part (right: its mirror image)"
+   },
+   "shape": {
+    "volume_mm3": 34442.5034,
+    "area_mm2": 17405.8087,
+    "inertia_mm5": [
+     18070216.031,
+     22148792.686,
+     39457639.353
+    ]
    }
   },
   {
    "part": "RiserRight#1",
-   "load_case": "dry_fire_EA300_E40",
-   "fe_key": "a5dae517d31dbcd2",
+   "load_case": "dry_E37_pins",
+   "fe_key": "4041fafb1e68825d",
    "source": {
-    "mesh_set": "px2_2026-12-04",
-    "note": "solved from a STEP of the same part, joined to its limb holders and to retainers of an earlier shape"
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/CAD-RESYNC-BOW/steps/RiserLeft.step, the saved part (right: its mirror image)"
    },
    "shape": {
-    "volume_mm3": 34583.0674,
-    "area_mm2": 17372.3367,
+    "volume_mm3": 34442.4332,
+    "area_mm2": 17405.8851,
     "inertia_mm5": [
-     17715651.67,
-     23254291.708,
-     40212805.434
+     18070168.002,
+     22148680.924,
+     39457476.564
     ]
+   }
+  },
+  {
+   "part": "RiserRight#1",
+   "load_case": "latched_E37_pins",
+   "fe_key": "97136bfb674e6b83",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/CAD-RESYNC-BOW/steps/RiserLeft.step, the saved part (right: its mirror image)"
    },
-   "older": {
-    "note": "the rear holder's pin holes (12-27) and the front posts' pins and flat (12-29); u 0.48 at the rear holes in a dry fire (docs/dryfire/holder_pinhole)",
-    "until": "RISER-FLAT"
+   "shape": {
+    "volume_mm3": 34442.4332,
+    "area_mm2": 17405.8851,
+    "inertia_mm5": [
+     18070168.002,
+     22148680.924,
+     39457476.564
+    ]
+   }
+  },
+  {
+   "part": "RiserRight#1",
+   "load_case": "shot_E37_pins",
+   "fe_key": "ad4bc397ff051481",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/CAD-RESYNC-BOW/steps/RiserLeft.step, the saved part (right: its mirror image)"
+   },
+   "shape": {
+    "volume_mm3": 34442.4332,
+    "area_mm2": 17405.8851,
+    "inertia_mm5": [
+     18070168.002,
+     22148680.924,
+     39457476.564
+    ]
    }
   },
   {
@@ -1259,6 +1539,114 @@
      9241866.51,
      24408371.838,
      33034612.759
+    ]
+   }
+  },
+  {
+   "part": "TopCylLimbRetainer#1",
+   "load_case": "dry_1540N_pins",
+   "fe_key": "2d77a3f4fc8ac492",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/POSTS-SCREWS-CAD/step, the saved part"
+   },
+   "shape": {
+    "volume_mm3": 6344.2171,
+    "area_mm2": 3581.3517,
+    "inertia_mm5": [
+     323533.789,
+     777578.114,
+     873964.408
+    ]
+   }
+  },
+  {
+   "part": "TopCylLimbRetainer#1",
+   "load_case": "latched_1143N_pins",
+   "fe_key": "92b94822ec1510c9",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/POSTS-SCREWS-CAD/step, the saved part"
+   },
+   "shape": {
+    "volume_mm3": 6344.2171,
+    "area_mm2": 3581.3517,
+    "inertia_mm5": [
+     323533.789,
+     777578.114,
+     873964.408
+    ]
+   }
+  },
+  {
+   "part": "TopCylLimbRetainer#1",
+   "load_case": "shot_1308N_pins",
+   "fe_key": "9f6d8e0e197b10f8",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/POSTS-SCREWS-CAD/step, the saved part"
+   },
+   "shape": {
+    "volume_mm3": 6344.2171,
+    "area_mm2": 3581.3517,
+    "inertia_mm5": [
+     323533.789,
+     777578.114,
+     873964.408
+    ]
+   }
+  },
+  {
+   "part": "TopCylLimbRetainer#2",
+   "load_case": "dry_1540N_pins",
+   "fe_key": "2d77a3f4fc8ac492",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/POSTS-SCREWS-CAD/step, the saved part"
+   },
+   "shape": {
+    "volume_mm3": 6344.2185,
+    "area_mm2": 3581.3514,
+    "inertia_mm5": [
+     323533.817,
+     777578.193,
+     873964.526
+    ]
+   }
+  },
+  {
+   "part": "TopCylLimbRetainer#2",
+   "load_case": "latched_1143N_pins",
+   "fe_key": "92b94822ec1510c9",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/POSTS-SCREWS-CAD/step, the saved part"
+   },
+   "shape": {
+    "volume_mm3": 6344.2185,
+    "area_mm2": 3581.3514,
+    "inertia_mm5": [
+     323533.817,
+     777578.193,
+     873964.526
+    ]
+   }
+  },
+  {
+   "part": "TopCylLimbRetainer#2",
+   "load_case": "shot_1308N_pins",
+   "fe_key": "9f6d8e0e197b10f8",
+   "source": {
+    "mesh_set": "px2_2026-12-29",
+    "note": "solved on docs/cad/POSTS-SCREWS-CAD/step, the saved part"
+   },
+   "shape": {
+    "volume_mm3": 6344.2185,
+    "area_mm2": 3581.3514,
+    "inertia_mm5": [
+     323533.817,
+     777578.193,
+     873964.526
     ]
    }
   },
