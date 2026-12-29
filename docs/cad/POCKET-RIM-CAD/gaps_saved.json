@@ -1,0 +1,1705 @@
+{
+ "label": "simulated (CAD solids, SolidWorks), his saved files, mm",
+ "rows": [
+  {
+   "fold": 35,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2411,
+   "on_inner_plate": [
+    -21.28,
+    6.13,
+    22.88
+   ]
+  },
+  {
+   "fold": 35,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2411,
+   "on_inner_plate": [
+    -21.28,
+    -6.13,
+    22.88
+   ]
+  },
+  {
+   "fold": 35,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1445,
+   "on_inner_plate": [
+    -21.28,
+    6.14,
+    22.93
+   ]
+  },
+  {
+   "fold": 35,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -29.91,
+    -7.5,
+    2.42
+   ]
+  },
+  {
+   "fold": 35,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -4.28,
+    7.5,
+    18.12
+   ]
+  },
+  {
+   "fold": 35,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1445,
+   "on_inner_plate": [
+    -21.28,
+    -6.14,
+    22.93
+   ]
+  },
+  {
+   "fold": 55,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2407,
+   "on_inner_plate": [
+    -10.89,
+    6.15,
+    23.0
+   ]
+  },
+  {
+   "fold": 55,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2407,
+   "on_inner_plate": [
+    -10.89,
+    -6.15,
+    23.0
+   ]
+  },
+  {
+   "fold": 55,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1418,
+   "on_inner_plate": [
+    -10.89,
+    6.15,
+    23.0
+   ]
+  },
+  {
+   "fold": 55,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -22.93,
+    -7.5,
+    10.73
+   ]
+  },
+  {
+   "fold": 55,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    0.67,
+    7.5,
+    13.65
+   ]
+  },
+  {
+   "fold": 55,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1418,
+   "on_inner_plate": [
+    -10.89,
+    -6.15,
+    23.0
+   ]
+  },
+  {
+   "fold": 62,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2183,
+   "on_inner_plate": [
+    -10.89,
+    6.15,
+    23.0
+   ]
+  },
+  {
+   "fold": 62,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2183,
+   "on_inner_plate": [
+    -10.89,
+    -6.15,
+    23.0
+   ]
+  },
+  {
+   "fold": 62,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1219,
+   "on_inner_plate": [
+    -10.89,
+    6.15,
+    23.0
+   ]
+  },
+  {
+   "fold": 62,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -21.71,
+    -7.5,
+    10.65
+   ]
+  },
+  {
+   "fold": 62,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    2.05,
+    7.5,
+    11.71
+   ]
+  },
+  {
+   "fold": 62,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1219,
+   "on_inner_plate": [
+    -10.89,
+    -6.15,
+    23.0
+   ]
+  },
+  {
+   "fold": 72,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2498,
+   "on_inner_plate": [
+    -10.89,
+    6.15,
+    23.0
+   ]
+  },
+  {
+   "fold": 72,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2498,
+   "on_inner_plate": [
+    -10.89,
+    -6.15,
+    23.0
+   ]
+  },
+  {
+   "fold": 72,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1498,
+   "on_inner_plate": [
+    -10.89,
+    6.15,
+    23.0
+   ]
+  },
+  {
+   "fold": 72,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -20.08,
+    -7.5,
+    10.47
+   ]
+  },
+  {
+   "fold": 72,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    2.64,
+    7.5,
+    22.48
+   ]
+  },
+  {
+   "fold": 72,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1498,
+   "on_inner_plate": [
+    -10.89,
+    -6.15,
+    23.0
+   ]
+  },
+  {
+   "fold": 86,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -7.91,
+    6.15,
+    18.32
+   ]
+  },
+  {
+   "fold": 86,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -4.43,
+    -6.15,
+    18.74
+   ]
+  },
+  {
+   "fold": 86,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.15,
+   "on_inner_plate": [
+    -7.92,
+    6.15,
+    18.33
+   ]
+  },
+  {
+   "fold": 86,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -18.02,
+    -7.5,
+    10.08
+   ]
+  },
+  {
+   "fold": 86,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    6.11,
+    7.5,
+    18.41
+   ]
+  },
+  {
+   "fold": 86,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.15,
+   "on_inner_plate": [
+    -4.43,
+    -6.15,
+    18.74
+   ]
+  },
+  {
+   "fold": 95.0,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -3.5,
+    6.15,
+    16.21
+   ]
+  },
+  {
+   "fold": 95.0,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -3.5,
+    -6.15,
+    16.21
+   ]
+  },
+  {
+   "fold": 95.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.15,
+   "on_inner_plate": [
+    -3.5,
+    6.15,
+    16.21
+   ]
+  },
+  {
+   "fold": 95.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -10.44,
+    -7.5,
+    5.09
+   ]
+  },
+  {
+   "fold": 95.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    8.37,
+    7.5,
+    14.64
+   ]
+  },
+  {
+   "fold": 95.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.15,
+   "on_inner_plate": [
+    -3.5,
+    -6.15,
+    16.21
+   ]
+  },
+  {
+   "fold": 95.5,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -3.4,
+    6.15,
+    16.09
+   ]
+  },
+  {
+   "fold": 95.5,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -3.4,
+    -6.15,
+    16.09
+   ]
+  },
+  {
+   "fold": 95.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.15,
+   "on_inner_plate": [
+    -3.4,
+    6.15,
+    16.09
+   ]
+  },
+  {
+   "fold": 95.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -10.41,
+    -7.5,
+    5.03
+   ]
+  },
+  {
+   "fold": 95.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    8.24,
+    7.5,
+    14.9
+   ]
+  },
+  {
+   "fold": 95.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.15,
+   "on_inner_plate": [
+    -3.4,
+    -6.15,
+    16.09
+   ]
+  },
+  {
+   "fold": 96.0,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -6.51,
+    6.15,
+    17.58
+   ]
+  },
+  {
+   "fold": 96.0,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -4.5,
+    -6.15,
+    18.88
+   ]
+  },
+  {
+   "fold": 96.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.15,
+   "on_inner_plate": [
+    -6.47,
+    6.15,
+    17.53
+   ]
+  },
+  {
+   "fold": 96.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -10.38,
+    -7.5,
+    4.96
+   ]
+  },
+  {
+   "fold": 96.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    8.34,
+    7.5,
+    14.7
+   ]
+  },
+  {
+   "fold": 96.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.15,
+   "on_inner_plate": [
+    -3.29,
+    -6.15,
+    15.98
+   ]
+  },
+  {
+   "fold": 96.5,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -6.43,
+    6.15,
+    17.54
+   ]
+  },
+  {
+   "fold": 96.5,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -4.5,
+    -6.15,
+    18.88
+   ]
+  },
+  {
+   "fold": 96.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.15,
+   "on_inner_plate": [
+    -6.39,
+    6.15,
+    17.49
+   ]
+  },
+  {
+   "fold": 96.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -10.35,
+    -7.5,
+    4.9
+   ]
+  },
+  {
+   "fold": 96.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    8.73,
+    7.5,
+    13.89
+   ]
+  },
+  {
+   "fold": 96.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.15,
+   "on_inner_plate": [
+    -3.18,
+    -6.15,
+    15.87
+   ]
+  },
+  {
+   "fold": 97.0,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -6.35,
+    6.15,
+    17.49
+   ]
+  },
+  {
+   "fold": 97.0,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -4.5,
+    -6.15,
+    18.88
+   ]
+  },
+  {
+   "fold": 97.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.15,
+   "on_inner_plate": [
+    -6.31,
+    6.15,
+    17.44
+   ]
+  },
+  {
+   "fold": 97.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -20.34,
+    -7.5,
+    2.9
+   ]
+  },
+  {
+   "fold": 97.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    8.53,
+    7.5,
+    14.32
+   ]
+  },
+  {
+   "fold": 97.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.15,
+   "on_inner_plate": [
+    -4.5,
+    -6.15,
+    18.88
+   ]
+  },
+  {
+   "fold": 97.5,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -6.28,
+    6.15,
+    17.44
+   ]
+  },
+  {
+   "fold": 97.5,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -4.5,
+    -6.15,
+    18.88
+   ]
+  },
+  {
+   "fold": 97.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.15,
+   "on_inner_plate": [
+    -6.23,
+    6.15,
+    17.39
+   ]
+  },
+  {
+   "fold": 97.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -20.33,
+    -7.5,
+    2.9
+   ]
+  },
+  {
+   "fold": 97.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    8.91,
+    7.5,
+    13.49
+   ]
+  },
+  {
+   "fold": 97.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.15,
+   "on_inner_plate": [
+    -2.97,
+    -6.15,
+    15.64
+   ]
+  },
+  {
+   "fold": 98.0,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2498,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 98.0,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2498,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 98.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1498,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 98.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -20.31,
+    -7.5,
+    2.9
+   ]
+  },
+  {
+   "fold": 98.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    9.0,
+    7.5,
+    13.3
+   ]
+  },
+  {
+   "fold": 98.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1498,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 98.5,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2489,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 98.5,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2489,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 98.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1491,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 98.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -20.3,
+    -7.5,
+    2.9
+   ]
+  },
+  {
+   "fold": 98.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    8.81,
+    7.5,
+    13.73
+   ]
+  },
+  {
+   "fold": 98.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1491,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 99.0,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2476,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 99.0,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2476,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 99.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1478,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 99.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -20.29,
+    -7.5,
+    2.9
+   ]
+  },
+  {
+   "fold": 99.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    9.17,
+    7.5,
+    12.9
+   ]
+  },
+  {
+   "fold": 99.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1478,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 99.5,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2458,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 99.5,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2458,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 99.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1462,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 99.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -2.82,
+    -7.5,
+    0.57
+   ]
+  },
+  {
+   "fold": 99.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    9.25,
+    7.5,
+    12.7
+   ]
+  },
+  {
+   "fold": 99.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1462,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 100.0,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2436,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 100.0,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2436,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 100.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1443,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 100.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -2.82,
+    -7.5,
+    0.45
+   ]
+  },
+  {
+   "fold": 100.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    9.34,
+    7.5,
+    12.5
+   ]
+  },
+  {
+   "fold": 100.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1443,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 100.5,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2412,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 100.5,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2412,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 100.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1422,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 100.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -2.82,
+    -7.5,
+    0.34
+   ]
+  },
+  {
+   "fold": 100.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    9.42,
+    7.5,
+    12.3
+   ]
+  },
+  {
+   "fold": 100.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1422,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 101.0,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2386,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 101.0,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2386,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 101.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1399,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 101.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -15.63,
+    -7.5,
+    9.44
+   ]
+  },
+  {
+   "fold": 101.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    9.5,
+    7.5,
+    12.1
+   ]
+  },
+  {
+   "fold": 101.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1399,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 101.5,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2359,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 101.5,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2359,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 101.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1375,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 101.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    -2.83,
+    -7.5,
+    0.1
+   ]
+  },
+  {
+   "fold": 101.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    9.57,
+    7.5,
+    11.89
+   ]
+  },
+  {
+   "fold": 101.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1375,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 102.0,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2331,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 102.0,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2331,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 102.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.135,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 102.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "on_inner_plate": [
+    1.77,
+    -7.5,
+    -7.52
+   ]
+  },
+  {
+   "fold": 102.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    9.65,
+    7.5,
+    11.69
+   ]
+  },
+  {
+   "fold": 102.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.135,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 102.5,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2303,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 102.5,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2303,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 102.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1326,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 102.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2479,
+   "on_inner_plate": [
+    7.39,
+    -7.5,
+    15.13
+   ]
+  },
+  {
+   "fold": 102.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    9.49,
+    7.5,
+    12.14
+   ]
+  },
+  {
+   "fold": 102.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1326,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 103.0,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2276,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 103.0,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2276,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 103.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1302,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 103.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.232,
+   "on_inner_plate": [
+    7.39,
+    -7.5,
+    15.15
+   ]
+  },
+  {
+   "fold": 103.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    9.8,
+    7.5,
+    11.29
+   ]
+  },
+  {
+   "fold": 103.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1302,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 103.5,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.225,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 103.5,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.225,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 103.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1279,
+   "on_inner_plate": [
+    0.63,
+    6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 103.5,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2052,
+   "on_inner_plate": [
+    7.39,
+    -7.5,
+    15.11
+   ]
+  },
+  {
+   "fold": 103.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "on_inner_plate": [
+    9.87,
+    7.5,
+    11.08
+   ]
+  },
+  {
+   "fold": 103.5,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1279,
+   "on_inner_plate": [
+    0.63,
+    -6.15,
+    13.27
+   ]
+  },
+  {
+   "fold": 104.0001,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2178,
+   "on_inner_plate": [
+    2.98,
+    6.6,
+    10.8
+   ]
+  },
+  {
+   "fold": 104.0001,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2178,
+   "on_inner_plate": [
+    2.98,
+    -6.6,
+    10.8
+   ]
+  },
+  {
+   "fold": 104.0001,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1245,
+   "on_inner_plate": [
+    2.17,
+    6.15,
+    11.07
+   ]
+  },
+  {
+   "fold": 104.0001,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1709,
+   "on_inner_plate": [
+    7.4,
+    -7.5,
+    15.05
+   ]
+  },
+  {
+   "fold": 104.0001,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2416,
+   "on_inner_plate": [
+    3.03,
+    6.57,
+    10.73
+   ]
+  },
+  {
+   "fold": 104.0001,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1245,
+   "on_inner_plate": [
+    2.17,
+    -6.15,
+    11.07
+   ]
+  },
+  {
+   "fold": 104.1,
+   "push": 0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2083,
+   "on_inner_plate": [
+    3.0,
+    6.59,
+    10.78
+   ]
+  },
+  {
+   "fold": 104.1,
+   "push": 0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2083,
+   "on_inner_plate": [
+    3.0,
+    -6.59,
+    10.78
+   ]
+  },
+  {
+   "fold": 104.1,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1232,
+   "on_inner_plate": [
+    2.19,
+    6.15,
+    11.04
+   ]
+  },
+  {
+   "fold": 104.1,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1633,
+   "on_inner_plate": [
+    7.4,
+    -7.5,
+    15.04
+   ]
+  },
+  {
+   "fold": 104.1,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2324,
+   "on_inner_plate": [
+    3.04,
+    6.56,
+    10.71
+   ]
+  },
+  {
+   "fold": 104.1,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1232,
+   "on_inner_plate": [
+    2.19,
+    -6.15,
+    11.04
+   ]
+  }
+ ],
+ "boxes_near_the_moved_wall": {
+  "A. Slider-1/FrontSpacer-2": [
+   6.4,
+   -10.5,
+   -8.03,
+   14.0,
+   -7.5,
+   23.0
+  ],
+  "A. Slider-1/FrontSpacer-1": [
+   6.4,
+   7.5,
+   -8.03,
+   14.0,
+   10.5,
+   23.0
+  ],
+  "A. Slider-1/M3x25-1": [
+   7.55,
+   -12.5,
+   15.25,
+   13.05,
+   15.5,
+   20.75
+  ],
+  "A. Slider-1/FrontLock-1": [
+   6.4,
+   -3.5,
+   -8.03,
+   14.0,
+   3.5,
+   23.0
+  ],
+  "A. Slider-1/M2.5x16-1": [
+   1.04,
+   -10.0,
+   11.91,
+   6.84,
+   8.5,
+   17.71
+  ],
+  "A. Slider-1/SliderSpacer-1": [
+   0.81,
+   -4.0,
+   10.72,
+   7.08,
+   4.0,
+   18.99
+  ]
+ }
+}

@@ -3715,6 +3715,7 @@
    "needs_sw": "edit",
    "priority": 10,
    "deps": [
+    "POCKET-RIM-CAD",
     "CARRIAGE-TOOTH-CAD",
     "CARRIAGE-TAPE-CAD",
     "HANDLE-LIP-CAD",
@@ -3726,6 +3727,7 @@
     "TENSIONER-CHAMFER-CAD"
    ],
    "dep_reason": {
+    "POCKET-RIM-CAD": "changes an inner plate",
     "CARRIAGE-TOOTH-CAD": "changes both carriage plates",
     "CARRIAGE-TAPE-CAD": "new spacer width and liners",
     "HANDLE-LIP-CAD": "the last change of a handle part",
@@ -4351,6 +4353,29 @@
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "quick"
+  },
+  {
+   "id": "POCKET-RIM-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 28,
+   "deps": [
+    "CARRIAGE-TOOTH-CAD"
+   ],
+   "dep_reason": {
+    "CARRIAGE-TOOTH-CAD": "its gap script and the tooth's new shape"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "SW The folding pocket's rim clears the right carriage plate",
+   "spec": "run2/specs/POCKET-RIM-CAD.md",
+   "acceptance": [
+    "Saved with 0 errors, every gap over the whole fold at least 0.10 mm with the carriage pushed 0.10, or named with why."
+   ],
+   "est_h": 1,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "light"
   }
  ]
 }
