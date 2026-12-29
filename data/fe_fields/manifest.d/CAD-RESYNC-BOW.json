@@ -253,22 +253,23 @@
    "mirror_parts": [
     {
      "part": "LimbClamp_Lower#1",
+     "mirror_z": 0.0,
      "rotate_B": {
       "R": [
        [
-        0.994933983,
+        -0.994933983,
         -0.10053044,
         3.449e-06
        ],
        [
-        -0.10053044,
+        0.10053044,
         -0.994933983,
         2e-09
        ],
        [
         3.431e-06,
-        -3.48e-07,
-        -1.0
+        3.48e-07,
+        1.0
        ]
       ],
       "about": [
@@ -276,12 +277,12 @@
        0.0,
        0.0
       ],
-      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+      "fit": "the upper clamp's place, mirrored about z 23.4007"
      },
      "translate_B": [
-      -76.029787,
-      79.162383,
-      1.80069
+      -56.131257,
+      77.151773,
+      1.80065
      ]
     },
     {
@@ -320,18 +321,19 @@
     },
     {
      "part": "MirrorLimbClamp1_Lower#1",
+     "mirror_y": true,
      "mirror_z": 0.0,
      "rotate_B": {
       "R": [
        [
-        0.994933983,
-        -0.10053044,
-        -3.449e-06
+        -0.994933983,
+        0.10053044,
+        3.449e-06
        ],
        [
-        0.10053044,
-        0.994933983,
-        2e-09
+        -0.10053044,
+        -0.994933983,
+        -2e-09
        ],
        [
         3.431e-06,
@@ -344,12 +346,12 @@
        0.0,
        0.0
       ],
-      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+      "fit": "the upper clamp's place, mirrored about z 23.4007 and y -0.05"
      },
      "translate_B": [
-      -76.029787,
-      -79.262323,
-      1.80068
+      -56.131257,
+      -77.251773,
+      1.80065
      ]
     }
    ]

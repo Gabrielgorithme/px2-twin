@@ -175,9 +175,12 @@ def test_stress_pictures_say_what_they_leave_out():
             assert "E 37" in f["judged"]["note"]
         else:
             assert "judged" not in f, f["id"]
-    assert {f["id"] for f in fs if "judged" in f and f["allowable_MPa"] == 338.0} == {"Tensioner/shot_190gr_1416N_m8", "Tensioner/latched_580N_m8"}
+    assert {f["id"] for f in fs if "judged" in f and f["allowable_MPa"] == 338.0} == {
+        "Tensioner/shot_190gr_1416N_chamfer", "Tensioner/latched_580N_chamfer",  # CAD-RESYNC-BOW: the 12-29 shapes, clamps and riser halves too
+        *(f"{c}/shot_190gr_E37_axle2020_solid" for c in ("LimbClamp", "LimbClamp_Lower", "MirrorLimbClamp", "MirrorLimbClamp1_Lower")),
+        *(f"{r}/{c}_E37_pins" for r in ("RiserLeft", "RiserRight") for c in ("latched", "shot"))}
     knob = next(f for f in fs if f["part"].startswith("CableKnob"))["judged"]["note"]
-    assert "u 0.56" in knob and "u 0.65" in knob  # CAD-RESYNC-MOUNT: the new knob at cable 1520 / 5050 N; 0.78 / 1.33 with the old knob's lip
+    assert "u 0.56" in knob and "u 0.63" in knob  # BOW-FINER-CHECKS: 0.65 before, on the coarser mesh; CAD-RESYNC-MOUNT: the new knob at cable 1520 / 5050 N; 0.78 / 1.33 with the old knob's lip
 
 
 # ---------------------------------------------------------------------------------------------- the page

@@ -77,7 +77,7 @@ def test_server_passes_accuracy_through(tmp_path):
     acc = {"level": "approximate", "note": "moving load, mesh check failed (test)"}
     entry = {"part": "LeftCam#1", "mirror_parts": ["MirrorLeftCam#1"], "load_case": "latched_E35_cf1", "accuracy": acc}
     # dict-form mirror part ({part, mirror_y, mirror_z}, as the real LimbClamp entry in manifest.json) must not crash
-    lc = "shot_190gr_E37_axle2020"
+    lc = "shot_190gr_E37_axle2020_solid"  # the solid clamp of 12-29
     entry2 = {"part": "LimbClamp#1", "load_case": lc, "accuracy": acc,
               "mirror_parts": [{"part": "LimbClamp_Lower#1", "mirror_y": False, "mirror_z": 23.3}]}
     (tmp_path / "manifest.d" / "T.json").write_text(json.dumps({"entries": [entry, entry2]}), encoding="utf-8", newline="\n")

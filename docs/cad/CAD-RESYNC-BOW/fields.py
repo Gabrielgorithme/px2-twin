@@ -96,7 +96,13 @@ def limb_root():
 def entries():
     c, t, p = J(f"docs/cad/{TASK}/clamp_solve.json"), J(f"docs/cad/{TASK}/tensioner_solve.json"), J("docs/cad/CARRIAGE-TOOTH-CAD/fe_final.json")["rows"]
     off = [0.0, 0.1, 0.0]                                # the clamp solve's part sits 0.1 up in y of the drawn one
-    clamp = {"part": "LimbClamp#1", **place("LimbClamp", off), "body": 0, "fe_key": c["key"], "load_case": "shot_190gr_E37_axle2020_solid", "case_group": "shot_peak",
+    up, K = place("LimbClamp", off), np.diag([1.0, 1.0, -1.0])
+
+    def lower(m, dy):                                    # his Lower configuration is the upper clamp's mirror image about z 23.4007 (0.03 mm on the meshes), not the same part turned
+        S = m @ K
+        return {"mirror_z": 0.0, "rotate_B": {"R": (S @ np.array(up["rotate_B"]["R"]) @ S).round(9).tolist(), "about": [0.0, 0.0, 0.0], "fit": "the upper clamp's place, mirrored about z 23.4007" + (" and y -0.05" if dy else "")},
+                "translate_B": (S @ np.array(up["translate_B"]) + [0.0, dy, 46.8014]).round(6).tolist()}
+    clamp = {"part": "LimbClamp#1", **up, "body": 0, "fe_key": c["key"], "load_case": "shot_190gr_E37_axle2020_solid", "case_group": "shot_peak",
              "allowable_MPa": FAT[0], "allowable_name": FAT[1], "load": "axle 2020 N in the design shot (190 gr, limb E 37)",
              "source": "BOW-EDITS-CAD's contact solve of the one-piece clamp as saved in his CAD, solved again with a finer mesh over the hole (docs/cad/CAD-RESYNC-BOW/clamp_solve.py). Largest tension at the hole's floor 210 MPa here, 223 in the first solve, which is the one judged (u 0.66)",
              "scaling": {"mode": "none", "channel": "axle_N", "ref_load_N": 2020.0, "ref_source": "docs/ballistics/cord/loads.json", "valid_u_max": 1.0, "note": "the axle presses on a small patch that grows with the load: solved at 2020 N only"},
@@ -104,8 +110,8 @@ def entries():
                  ("the patch the axle presses at its hole's floor", [11.5, -5.5, -9.9], 3.0, PRESS), ("the patch the axle presses, far edge", [13.0, -7.4, -9.8], 1.7, PRESS), ("the hole's mouth, where the bent axle presses", [8.6, -9.9, -16.0], 2.8, PRESS),
                  ("the solve's own hold at the outer corner (not a real load)", [19.0, -5.2, -16.6], 3.2, "a small ball is kept from drifting there; nothing on the crossbow does"))],
              "display_mesh": False, "display_mesh_note": "twin-vertex field", "peak_to_nearest_vertex": "fe_node",
-             "mirror_parts": [{"part": "LimbClamp_Lower#1", **place("LimbClamp@Lower", off)}, {"part": "MirrorLimbClamp#1", "mirror_z": 0.0, **place("MirrorLimbClamp", off)},
-                              {"part": "MirrorLimbClamp1_Lower#1", "mirror_z": 0.0, **place("MirrorLimbClamp1@Lower", off)}]}
+             "mirror_parts": [{"part": "LimbClamp_Lower#1", **lower(np.eye(3), 0.0)}, {"part": "MirrorLimbClamp#1", "mirror_z": 0.0, **place("MirrorLimbClamp", off)},
+                              {"part": "MirrorLimbClamp1_Lower#1", "mirror_y": True, **lower(np.diag([1.0, -1.0, 1.0]), -0.1)}]}
     out = [clamp]
     joint = [{"where": f"knob joint ({i} of 3), {'+' if s > 0 else '-'}y side", "at_B": [-189.5, (38.55 if s > 0 else -38.65), z], "radius_mm": 12.0, "note": "the arm alone: the screw's steady squeeze round the hole is not in this solve; judged in docs/dryfire/parts/knob_edge.json (25 000 shots, u 0.44)"}
              for i, z in enumerate((9.0, 14.0, 19.0), 1) for s in (1, -1)]
