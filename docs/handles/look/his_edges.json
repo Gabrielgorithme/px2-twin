@@ -1,0 +1,123 @@
+{
+ "Tensioner (as he drew its edges)": {
+  "file": "docs/cad/TENSIONER-CHAMFER/Tensioner_chamfer.step",
+  "bevels, leg mm (45 deg) and angles: length mm": {
+   "2.0 (45, 45)": 232,
+   "1.0 (45, 45)": 129,
+   "0.7 (45, 45)": 70,
+   "0.5 (45, 45)": 70,
+   "1.9 (45, 46)": 33,
+   "1.2 (45, 45)": 26,
+   "1.8 (45, 45)": 25,
+   "1.1 (45, 45)": 18,
+   "1.0 (40, 42)": 11,
+   "0.9 (52, 60)": 11,
+   "0.8 (31, 31)": 10,
+   "0.9 (52, 59)": 9
+  },
+  "rounds, radius mm: length mm": {
+   "3.0": 53,
+   "14.0": 39,
+   "4.0": 23,
+   "8.0": 23,
+   "3.5": 20,
+   "1.5": 19,
+   "12.0": 11,
+   "10.5": 8,
+   "1.2": 7,
+   "11.0": 6,
+   "16.5": 6
+  }
+ },
+ "Rear limb holder": {
+  "file": "docs/cad/HOLDER-PINHOLE/RearLimbHolder_new.step",
+  "bevels, leg mm (45 deg) and angles: length mm": {
+   "0.1 (45, 45)": 32,
+   "0.2 (45, 45)": 30
+  },
+  "rounds, radius mm: length mm": {
+   "0.9": 184,
+   "1.0": 70,
+   "2.0": 66,
+   "1.7": 55,
+   "5.0": 31,
+   "2.5": 27,
+   "3.8": 24,
+   "2.2": 14,
+   "2.1": 14,
+   "3.7": 12,
+   "1.5": 8
+  }
+ },
+ "Front limb holder": {
+  "file": "docs/fe/inputs/riser/FrontLimbHolder_1.step",
+  "bevels, leg mm (45 deg) and angles: length mm": {},
+  "rounds, radius mm: length mm": {
+   "6.0": 38,
+   "2.0": 26,
+   "1.6": 19
+  }
+ },
+ "Riser": {
+  "file": "docs/fe/inputs/riser/RiserLeft_1.step",
+  "bevels, leg mm (45 deg) and angles: length mm": {
+   "1.0 (45, 45)": 651,
+   "1.5 (45, 45)": 257,
+   "0.3 (45, 45)": 161,
+   "0.9 (42, 48)": 89,
+   "1.6 (45, 45)": 61,
+   "2.5 (45, 45)": 29,
+   "1.0 (33, 33)": 13,
+   "0.8 (36, 36)": 13,
+   "0.8 (37, 37)": 13,
+   "1.0 (51, 56)": 12,
+   "2.2 (37, 53)": 12,
+   "1.1 (53, 53)": 12
+  },
+  "rounds, radius mm: length mm": {
+   "3.0": 210,
+   "5.0": 162,
+   "12.5": 157,
+   "2.0": 110,
+   "1.6": 101,
+   "10.0": 70,
+   "2.1": 61,
+   "6.0": 58,
+   "1.0": 45,
+   "2.5": 37,
+   "15.0": 35
+  }
+ },
+ "HandleMiddle (bow body right above the block)": {
+  "file": "scratch/look/HandleMiddle.step",
+  "bevels, leg mm (45 deg) and angles: length mm": {},
+  "rounds, radius mm: length mm": {
+   "1.7": 161,
+   "5.1": 112,
+   "2.1": 68,
+   "1.6": 48,
+   "2.6": 26,
+   "2.5": 16,
+   "2.0": 16,
+   "0.4": 8
+  }
+ },
+ "HandleLeft (bow body, side)": {
+  "file": "scratch/look/HandleLeft.step",
+  "bevels, leg mm (45 deg) and angles: length mm": {},
+  "rounds, radius mm: length mm": {
+   "1.6": 100,
+   "2.6": 26,
+   "2.0": 17,
+   "2.1": 16,
+   "51.2": 14,
+   "40.0": 13,
+   "3.8": 13,
+   "3.5": 13,
+   "5.0": 11,
+   "16.6": 10,
+   "45.0": 9,
+   "2.3": 7
+  }
+ }
+}
