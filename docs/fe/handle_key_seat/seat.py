@@ -164,7 +164,7 @@ def solids(how, tight, gap, r=0.0, along=None, cad=False):
             at = lambda y, dn: occ.addPoint(p0[0] + dn * n[0], y, p0[1] + dn * n[1])
             if r == BARREL or along:                               # round both ways: along the lip R60 (part of the outline), across R100, highest BACK behind the flat's front end
                 BARREL_, back, e = along or (BARREL, BACK, 0.0)
-                w, m = 4.3, p1 - back * d
+                w, m = 4.3, p1 - back * d - 0.005 * OWN * n         # OWN: 0.005 deep, else the outline's own 0.003 leaves a flat band along the high line
                 at = lambda y, dn: occ.addPoint(m[0] + dn * n[0], y, m[1] + dn * n[1])
                 q = [at(-w, (CROWN ** 2 - w * w) ** 0.5 - CROWN), at(0, 0), at(w, (CROWN ** 2 - w * w) ** 0.5 - CROWN), at(w, 1), at(-w, 1)]
                 if along:
@@ -341,8 +341,8 @@ def case(name, z=1.0):
     if along:                                                      # straight across: a tilted hook presses toward the edges too
         fine += [{"at": [-304.6, y * t, -30.8], "r": 0.9, "h": 0.22} for y in ((-3.7, -2.4, 2.4, 3.7) if not along[2] else (2.4, 3.2))] + [{"at": [-303.6, y * t, -31.1], "r": 0.6, "h": 0.25} for y in ((-3.7, 3.7) if not along[2] else (3.2,))]
     if OWN:                                                        # a narrower band: evenly fine along the high line, both ways from the middle
-        x, z = high_line()
-        fine += [{"at": [x, y, z], "r": 1.0, "h": 0.18} for y in (-2.1, -0.7, 0.7, 2.1)]
+        hx, hz = high_line()
+        fine += [{"at": [hx, y, hz], "r": 1.0, "h": 0.18 if "--spot" in sys.argv else 0.24} for y in (-2.1, -0.7, 0.7, 2.1)]
     fine += [{"at": v3(q, 0.0), "r": 6.0, "h": 1.2} for q in (L.A, a0)]      # the short link's bores, else too coarse to be found
     c |= {"name": f"seat_{name}", "geometry": {"brep": str(f)}, "material": ["7075-T6"] * (6 if fold else 7), "fix": fix, "ties": ties, "contacts": con, "loads": loads, "refine": fine + coarse, "h": (3.6 if fold else 2.4) * z, "curvature": 5}
     return c
@@ -377,9 +377,8 @@ def main():
             spots = [(x, y, z) for y in (3.1, 3.7) for x, z in ((-303.2, -31.25), (-303.9, -31.0))] if n[0] == "d" else [(-317.1, 3.8, -34.3), (-315.3, 5.0, -39.4), (-321.0, 6.2, -38.1), (-321.4, 10.2, -33.8), (-321.2, 13.0, -33.4)]
             if n.startswith("downB"):                              # the barrel lip's top, its root, the halves' and the key's hot spots
                 spots = [(-303.3, 0.2, -31.4), (-303.7, 5.7, -25.3), (-303.6, -6.0, -25.8), (-307.5, 0.3, -29.4)]
-            if OWN:                                                # the second mesh: the whole pressed band finer, not one spot
+            if OWN:                                                # the second mesh: the whole pressed band at 0.18 instead of 0.24 (case()), not one spot
                 spots = []
-                c["refine"] += [{"at": [high_line()[0], y, high_line()[1]], "r": 0.9, "h": 0.13} for y in (-1.8, -0.6, 0.6, 1.8)] + [{"at": [x, s * y, z], "r": 0.8, "h": 0.2} for x, y, z in ((-307.6, 1.0, -29.2), (-303.7, 5.7, -25.3), (-303.6, -6.0, -25.8))]
             c["refine"] += [{"at": [x, s * y, z], "r": 0.5 if n[0] == "d" else 0.8, "h": 0.15} for x, y, z in spots]
             if "--spot2" in sys.argv:                              # third mesh, only where the folded key peaks, or the lip
                 c["refine"].append({"at": [-315.3, 5.0 * s, -39.4], "r": 0.45, "h": 0.09} if n[0] == "f" else {"at": [-303.3, 0.2 * s, -31.4], "r": 0.4, "h": 0.1})
