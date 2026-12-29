@@ -11,7 +11,7 @@ Correct the first two in the features that made them. The rest are chamfer passe
 | `Cut_M6_Heads` | `HeadSeatOut_X` | 9.15 | Outer two circles move to their own sketch on a plane at 9.15 (middle stays on `HeadSeat_X` 10). Hole 11.6 wide above x 10 on the open side, tangent to the arm |
 | after `Boss_Ears` | `Corner_C` | 2.5 x 45 | Four corners of the plate |
 | | `Edge_C` | 1.0 x 45 | Plate's rear edge all round, outside edges of both ears, foot of the ears; as his riser and tensioner |
-| | `Front_C` | 0.5 x 45 | Plate's edges against the bow |
+| | `Front_C` | 0.5 x 45 | Plate's edges against the bow: both ends, corners, low side. **Not the top one**, see 3 |
 | `Fillet_NoseFoot` | `LowFoot_R` | 1.0 | Also where the ears stand under the plate |
 | after `Boss_Nose` | `Nose_C` | 0.3 x 45 | Nose, all round |
 | after `Cut_Slot` | `Slot_C` | 0.5 x 45 | Slot's edges on the ears |
@@ -47,13 +47,14 @@ Break them with a file only (0.1 to 0.2). List with places: `edges.json`.
 | Links: holes of the set screws | Small threaded holes. The links' own edges are already round |
 | Pin holes in halves and lever | 0.3 at most: pins bear up to the face |
 | Bow body, middle: outline | His own part, bolted between two others |
+| Bow piece: plate's top edge against the bow | It lies in the seam under the bow's lip, and the plate tips on it in a knock backwards: with a 0.5 bevel the solve reads 393 MPa on that line against at most 262 without (simulated), and more with smaller elements |
 | Bow piece: holes under the screw heads | Hidden by the heads |
 
 ## 4. Each outside edge of the bow piece, and what it touches
 | Edge | Touches or guides | Now |
 |---|---|---|
 | Plate, rear edge | nothing | 1.0 |
-| Plate, front edge | outline on the bow, pressed there in a knock | 0.5 |
+| Plate, front edge | outline on the bow | 0.5; top one square (tips there in a knock) |
 | Plate, corners | nothing; the lower two stand past the bow's face | 2.5 |
 | Arm's root by the middle screw | nothing | R6 |
 | Ears, outside | long links pass 0.3 beside the flat face | 1.0 |

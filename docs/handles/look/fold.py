@@ -1,6 +1,6 @@
 """HANDLE-LOOK: the fold with the soft-edged bow piece against every part that moves past it, 47 positions, and the parts that stand still beside it -> fold.json. simulated, exact meshes.
 Same positions and solids as docs/cad/HANDLE-EASY-CAD/fold_cad.py (the saved parts; outer walnut and lever as planned). The old bow piece runs beside it as the control.
-The bolts stand where they are drawn: the outer two 0.85 deeper with the new piece.  Run: python docs/handles/look/fold.py"""
+The bolts stand where they are drawn: the outer two 0.85 deeper with the new piece.  Run: python docs/handles/look/fold.py [old] [new]"""
 import importlib.util
 import json
 import sys
@@ -34,8 +34,11 @@ BOWS = {"old": N["bow piece"], "new": solid(ROOT / "scratch/look/bow_new.step", 
 T = L.D["travel"]
 poses = [(0, 0), (1, 0), (0, 0.6), (1, T / 2), (0, T), (1, T)] + [(float(s), min(T, max(L.lift(float(s)), T if s < 0.13 else 0) + 0.05)) for s in np.r_[0.004, np.linspace(0, 1, 41)[1:-1], 0.996]]
 seen = {json.dumps(p) for p in poses}
-out = {"label": "simulated, exact meshes of the saved parts", "positions": len(poses), "mm3": {k: round(v.volume(), 1) for k, v in BOWS.items()}}
-for tag, b in BOWS.items():
+f = HERE / "fold.json"
+out = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+out |= {"label": "simulated, exact meshes of the saved parts", "positions": len(poses), "mm3": {k: round(v.volume(), 1) for k, v in BOWS.items()}}
+for tag in sys.argv[1:] or BOWS:
+    b = BOWS[tag]
     hit, gap = {}, {}
     for s, d in poses:
         for n, m in N.items():
@@ -53,4 +56,4 @@ for tag, b in BOWS.items():
     still = {e: [round((b ^ q).volume(), 3), round(b.min_gap(q, 3.0), 3)] for e, q in E.items() if W.near(b, q, 3.0)}
     out[tag] = {"moving parts: overlap mm3, way, pull": hit, "moving parts: least gap mm (under 3), way, pull": dict(sorted(gap.items(), key=lambda t: t[1][0])), "parts that stand still: overlap mm3, gap mm": still}
     print(tag, json.dumps(out[tag], indent=1), flush=True)
-(HERE / "fold.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+f.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")

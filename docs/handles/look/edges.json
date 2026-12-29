@@ -1690,11 +1690,28 @@
   ]
  },
  "bow piece, new": {
-  "square edges, mm, seen": 95,
+  "square edges, mm, seen": 131,
   "square, hidden": 172,
   "sharp inside corners, mm, seen": 6,
   "hidden": 6,
   "edges": [
+   {
+ "mm": 34.2,
+ "turn": 90,
+ "hollow": false,
+ "at": [
+  0.0,
+  0.0,
+  7.1
+ ],
+ "between": [
+  "Plane",
+  "Plane"
+ ],
+ "Down": 0.42,
+ "Folded": 0.42,
+ "seen": true
+   },
    {
  "mm": 25.2,
  "turn": 90,
@@ -2152,6 +2169,40 @@
  ],
  "Down": 0.53,
  "Folded": 0.51,
+ "seen": true
+   },
+   {
+ "mm": 0.9,
+ "turn": 60,
+ "hollow": false,
+ "at": [
+  0.3,
+  -17.4,
+  7.1
+ ],
+ "between": [
+  "Plane",
+  "Plane"
+ ],
+ "Down": 0.33,
+ "Folded": 0.32,
+ "seen": true
+   },
+   {
+ "mm": 0.9,
+ "turn": 60,
+ "hollow": false,
+ "at": [
+  0.3,
+  17.4,
+  7.1
+ ],
+ "between": [
+  "Plane",
+  "Plane"
+ ],
+ "Down": 0.32,
+ "Folded": 0.32,
  "seen": true
    },
    {

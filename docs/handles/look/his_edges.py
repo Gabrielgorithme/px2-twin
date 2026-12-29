@@ -1,5 +1,5 @@
 """HANDLE-LOOK: his language of edges, read on the exported solids of his own parts beside the bow piece -> his_edges.json. simulated, geometry.
-Bevel = plane face whose two long neighbours turn less than 75 degrees each at the shared edge and more than 100 deg... kept simple: width = area / longest edge, angle = turn to each long neighbour. Rounds = cylinder faces, by radius, convex or hollow not told apart.
+Bevel = plane face whose two long neighbours turn less than 75 degrees each at the shared edge: width = area / longest edge, angle = turn to each long neighbour. Rounds = cylinder faces, by radius, convex or hollow not told apart.
 Run: python docs/handles/look/his_edges.py"""
 import collections
 import json

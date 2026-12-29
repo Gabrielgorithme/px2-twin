@@ -19,7 +19,7 @@ S = (1, -1)
 NEW = {"Root_R": 6.0,               # Sketch_Ears: round from the plate's top into the arm's slope, starts at the plate's rear edge
        "Corner_C": 2.5,             # the plate's four corners, 45 degrees, cut from the two sides
        "Edge_C": 1.0,               # his 1.0 x 45 all round: plate's rear edge, ears' outside
-       "Front_C": 0.5,              # plate's edge on the bow
+       "Front_C": 0.5,              # plate's edge on the bow, ends and low side; not the top
        "HeadSeat_X": 9.15,          # outer two screw heads sit 0.85 deeper, so the end bevels leave them their whole seat (flat to y 20.15, head to 20.0)
        "HeadFloor_R": 0.5, "HeadRim_C": 0.3, "MidRim_C": 0.6, "Slot_C": 0.5, "Nose_C": 0.3, "LowFoot_R": 1.0, "Pin_C": 0.3}
 
@@ -262,8 +262,7 @@ def edges_out(v, q):
             v = cut(v, bevel(P(a), P(b), nx, up, k))
             v = cut(v, bevel(P(b), P(g), nx, y, k))
             v = cut(v, bevel(P(g), P(i), nx, lo, k))
-    v = cut(v, bevel((0, -W, TOP), (0, W, TOP), F, (0, 0, 1), f))
-    return v
+    return v                                                         # the plate's top front edge stays square: it lies in the seam under the bow's lip, and the plate tips on it when knocked backwards
 
 
 def edges_in(v, q):

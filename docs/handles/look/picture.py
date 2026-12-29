@@ -22,7 +22,7 @@ NEWS = {"HandleBowPiece": "bow_new", "HandleLever": "HandleLever_new", "HandleBo
 
 
 LABELS = [((632, 478), (802, 428), "Bow block\n(holds the handle\non the bow)"), ((1124, 392), (1088, 425), "Links\n(let it fold)"), ((1094, 512), (1048, 572), "Handle halves\n(metal of\nthe grip)"),
-          ((632, 684), (868, 834), "Inner corner\nby middle bolt:\nnow round")]
+          ((632, 684), (868, 834), "Inner corner\nby middle bolt:\nround")]
 
 
 def at(t):
@@ -90,7 +90,7 @@ def main():
     card = Image.new("RGB", (2 * W, TOP + 2 * (H + ROW)), "white")
     d = ImageDraw.Draw(card)
     f = lambda z, b=False: ImageFont.truetype("C:/Windows/Fonts/" + ("segoeuib.ttf" if b else "segoeui.ttf"), z)
-    d.text((W, 30), "Folding handle: edges are now soft", font=f(38, True), fill="#1b1e22", anchor="mm")
+    d.text((W, 30), "Folding handle with soft edges", font=f(38, True), fill="#1b1e22", anchor="mm")
     for i, t in enumerate(("OLD", "NEW")):
         d.text((W * i + W // 2, 74), t, font=f(28, True), fill=("#8a8f96", "#1d6fb8")[i], anchor="mm")
     for r, pose in enumerate(("Down", "Folded")):

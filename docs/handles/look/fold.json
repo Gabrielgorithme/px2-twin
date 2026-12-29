@@ -1,0 +1,196 @@
+{
+ "old": {
+  "moving parts: overlap mm3, way, pull": {},
+  "moving parts: least gap mm (under 3), way, pull": {
+   "pin A0": [
+    0.0,
+    0,
+    0
+   ],
+   "pin B0": [
+    0.0,
+    0,
+    0
+   ],
+   "short link": [
+    0.007,
+    1,
+    5.4
+   ],
+   "long link left": [
+    0.2,
+    0,
+    0
+   ],
+   "long link right": [
+    0.2,
+    0,
+    0
+   ],
+   "bone left": [
+    0.301,
+    0,
+    0
+   ],
+   "bone right": [
+    0.301,
+    0,
+    0
+   ],
+   "set screw A0": [
+    1.173,
+    0.996,
+    3.0
+   ],
+   "set screw B0 left": [
+    1.2,
+    0.996,
+    3.0
+   ],
+   "set screw B0 right": [
+    1.2,
+    0,
+    0
+   ],
+   "pin B": [
+    1.551,
+    0,
+    0
+   ]
+  },
+  "parts that stand still: overlap mm3, gap mm": {
+   "SliderBody_MidPlate2#2": [
+    0.004,
+    0.0
+   ],
+   "SliderBody_MidPlate2#1": [
+    0.004,
+    0.0
+   ],
+   "RiserClamp#1": [
+    0.0,
+    3.0
+   ],
+   "RiserRight#1": [
+    0.0,
+    0.005
+   ],
+   "RiserLeft#1": [
+    0.001,
+    0.0
+   ],
+   "body left": [
+    0.003,
+    0.0
+   ],
+   "body middle": [
+    0.0,
+    0.0
+   ],
+   "body right": [
+    0.003,
+    0.0
+   ]
+  }
+ },
+ "label": "simulated, exact meshes of the saved parts",
+ "positions": 47,
+ "mm3": {
+  "old": 16163.2,
+  "new": 15935.5
+ },
+ "new": {
+  "moving parts: overlap mm3, way, pull": {},
+  "moving parts: least gap mm (under 3), way, pull": {
+   "pin A0": [
+    0.0,
+    0.05,
+    5.4
+   ],
+   "pin B0": [
+    0.0,
+    0,
+    0
+   ],
+   "short link": [
+    0.007,
+    1,
+    5.4
+   ],
+   "long link left": [
+    0.2,
+    0,
+    0
+   ],
+   "long link right": [
+    0.2,
+    0,
+    0
+   ],
+   "bone right": [
+    0.313,
+    0.6,
+    4.54
+   ],
+   "bone left": [
+    0.318,
+    0.6,
+    4.54
+   ],
+   "set screw A0": [
+    1.173,
+    0.996,
+    3.0
+   ],
+   "set screw B0 left": [
+    1.2,
+    0.996,
+    3.0
+   ],
+   "set screw B0 right": [
+    1.2,
+    0,
+    0
+   ],
+   "pin B": [
+    1.551,
+    0,
+    5.4
+   ]
+  },
+  "parts that stand still: overlap mm3, gap mm": {
+   "SliderBody_MidPlate2#2": [
+    0.004,
+    0.0
+   ],
+   "SliderBody_MidPlate2#1": [
+    0.004,
+    0.0
+   ],
+   "RiserClamp#1": [
+    0.0,
+    3.0
+   ],
+   "RiserRight#1": [
+    0.0,
+    0.598
+   ],
+   "RiserLeft#1": [
+    0.0,
+    0.598
+   ],
+   "body left": [
+    0.003,
+    0.0
+   ],
+   "body middle": [
+    0.0,
+    0.0
+   ],
+   "body right": [
+    0.003,
+    0.0
+   ]
+  }
+ }
+}

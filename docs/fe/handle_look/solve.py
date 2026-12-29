@@ -1,7 +1,7 @@
 """HANDLE-LOOK: the bow piece with soft edges, solved in HANDLE-EASY-MILL's own cases (docs/handles/fold/easy_mill/solve.py: loads, holds, contacts unchanged) -> fe.json. CalculiX on Winder. simulated.
 Different: the solid (docs/handles/look/bow_look.py), and the outer screws press at x 9.15 instead of 10.0. The bow holds the flat face only, not the new 0.5 bevels round it. Added: folded knock at 35 degrees (largest pull on the arm).
 MPa_all is the highest anywhere; "away" leaves out where the model holds the plate's edge against the bow (peaks.py's own rule).
-Run: python docs/fe/handle_look/solve.py [case ...] [--mesh] [--fine]"""
+Run: python docs/fe/handle_look/solve.py [case ...] [--mesh] [--fine | --light]"""
 import importlib.util
 import json
 import sys
@@ -53,11 +53,12 @@ def outer(c):
     c["ties"][-1]["a"] = {**fe.ball(M.P(SEAT_X, 0, 15.0), 5.0), "centroid": True, "normal": M.N3, "body": 0}      # the outer screw is the last tie in every case
     c["refine"] += [{"at": M.P(SEAT_X + .1, 5.3 * np.sin(q), 15 - 5.3 * np.cos(q)), "r": 1.6, "h": 0.4} for q in (-.9, 0, .9)]
     on = c["fix"][-1]["on"]                                             # the bow's face holds only the flat: the selector takes faces within 60 deg of its direction, so that is leaned 50 deg away from the bevel at the held end (side bevels then fall outside too)
-    mid = np.mean(on["box"], axis=0)
-    up = (np.array([mid[0], mid[2]]) - E.C0) @ E.FS > 0
-    FN3, FS3 = np.array([E.FN[0], 0, E.FN[1]]), np.array([E.FS[0], 0, E.FS[1]])
-    a = np.radians(50)
-    on["normal"] = (-np.cos(a) * FN3 + (-1 if up else 1) * np.sin(a) * FS3).tolist()
+    if "box" in on:                                                     # the sideways cases have no such hold
+        mid = np.mean(on["box"], axis=0)
+        up = (np.array([mid[0], mid[2]]) - E.C0) @ E.FS > 0
+        FN3, FS3 = np.array([E.FN[0], 0, E.FN[1]]), np.array([E.FS[0], 0, E.FS[1]])
+        a = np.radians(50)
+        on["normal"] = (-np.cos(a) * FN3 + (-1 if up else 1) * np.sin(a) * FS3).tolist()
     return c | {"name": c["name"].replace("easy_", "look_")}
 
 
@@ -91,10 +92,11 @@ def read(r):
 
 
 if __name__ == "__main__":
-    z = M.G.FINE if "--fine" in sys.argv else 1.0
+    z, tag = (M.G.FINE, "_fine") if "--fine" in sys.argv else (1.3, "_light") if "--light" in sys.argv else (1.0, "")      # light: elements 1.3 times larger, under 3 GB, runs on Winder beside a long job
     f = HERE / "fe.json"
     for n in [a for a in sys.argv[1:] if not a.startswith("--")] or CASES:
         c = outer(CASES[n](z)) | {"high_order_optimize": 0, "straighten_bad": True}
+        c["name"] += tag
         if "--mesh" in sys.argv:
             from tools.fe import mesh
             from tools.fe.case import normalise
@@ -109,6 +111,6 @@ if __name__ == "__main__":
             print(n, "FAILED", str(err)[:1500], flush=True)
             continue
         out = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"label": "simulated, one density unless _fine; limit 460 MPa (7075-T6 yield) once"}
-        out[n + "_fine" * ("--fine" in sys.argv)] = {"key": r["key"], "nodes": r["n_nodes"], **read(r), "reactions_N": {a: np.round(v).tolist() for a, v in r["reactions"].items()}, "warnings": [str(w)[:200] for w in (r.warnings or [])]}
+        out[n + tag] = {"key": r["key"], "nodes": r["n_nodes"], **read(r), "reactions_N": {a: np.round(v).tolist() for a, v in r["reactions"].items()}, "warnings": [str(w)[:200] for w in (r.warnings or [])]}
         f.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
-        print(n, json.dumps(out[n + "_fine" * ("--fine" in sys.argv)]), flush=True)
+        print(n, json.dumps(out[n + tag]), flush=True)
