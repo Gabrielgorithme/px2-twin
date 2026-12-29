@@ -1,0 +1,168 @@
+"""BOW-FINER-CHECKS: a clearly finer mesh at the governing spots of the knob screw, the cable knob and the rear limb holder. Same models, loads and supports as the solves
+behind the Effort rows; only element sizes change.
+  knob    docs/dryfire/parts/knob_edge.py "dry" (largest knob, 7.8 kN, 5050 N): bore's upper rim 1.6 -> 0.4 mm, thread core 1.6 -> 0.4
+  screw   the one-piece screw, nut and washer of takeup.py "hole_small" (9.2 kN, 5050 N), cut out and driven by that solve; read at the same place as before
+  holder  docs/dryfire/holder_pinhole/run.py "shot:2600:p10fin:...": rear rim 0.70 / 0.62 -> 0.25 mm
+    python docs/fe/BOW-FINER-CHECKS/spots.py knob|screw|holder ...      -> spots.json"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path[:0] = [str(ROOT)]
+OUT = HERE / "spots.json"
+GLOBAL = "18813fd2e50ce555"                                      # takeup.py hole_small
+
+
+def save(k, v):
+    d = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    d[k] = v
+    OUT.write_text(json.dumps(d, indent=1, default=lambda q: float(f"{float(q):.5g}")) + "\n", encoding="utf-8", newline="\n")
+    print(k, json.dumps(v, default=float), flush=True)
+
+
+def size_at(X, T, i):
+    c = X[T[(T == i).any(1)][:, :4]]
+    return round(float(np.mean([np.linalg.norm(c[:, a] - c[:, b], axis=1).mean() for a in range(4) for b in range(a)])), 3)
+
+
+def top(X, T, v, ids, n=4, apart=0.8):
+    ids, out = ids[np.argsort(-v[ids])], []
+    for i in ids:
+        if all(np.linalg.norm(X[i] - X[j]) > apart for j in out):
+            out.append(i)
+            if len(out) == n:
+                break
+    return [dict(value=round(float(v[i]), 4), at=X[i].round(2).tolist(), element_mm=size_at(X, T, i)) for i in out]
+
+
+def knob_case():
+    from docs.dryfire.parts import knob_edge as KE
+    from docs.dryfire.parts import tens as TN
+    from docs.dryfire.parts import drawn as DR
+    kw = dict(KE.CASES["dry"], h_ring=0.6)                       # the arm's edge is not judged here
+    c = KE.case("dry_knobfine", **kw)
+    S = DR.ENDS["hole"] + TN.GAP * TN.D
+    x, y = S
+    r = f"Sqrt((x-({x}))^2+(y-({y}))^2)"
+    c["fields"].append(f"0.4+0.45*Max(0,Sqrt(({r}-5.05)^2+(z-20)^2)-0.7)+0.6*Max(0,(x-({x}))*{TN.D[0]:.5f}+(y-({y}))*{TN.D[1]:.5f}+1.0)")
+    c["fields"].append(f"0.4+0.45*Max(0,Sqrt(({r}-3.23)^2+(z-6.3)^2)-0.6)")
+    return c, kw
+
+
+def knob():
+    from docs.dryfire.parts import knob_edge as KE
+    from tools import fe
+    c, kw = knob_case()
+    r = fe.solve(c, timeout_s=7200, quiet=True)
+    old = json.loads((ROOT / "docs/dryfire/parts/knob_edge.json").read_text(encoding="utf-8"))["dry"]["key"]
+    out = dict(label="simulated", load="5050 N of cable, 7.8 kN of clamp, largest knob")
+    for n, q in (("coarse", fe.load(old)), ("fine", r)):
+        f = q.fields()
+        X, T, b, vm = f["nodes"], f["tets"], f["body"], f["vm"]
+        k, s = np.unique(T[b == 1]), np.unique(T[b == 2])
+        p = KE.post(f, kw)
+        out[n] = dict(key=q["key"], nodes=len(X), knob=top(X, T, vm, k, 6), screw_core=top(X, T, vm, s[X[s, 2] < 11.7], 4), screw_core_at_6p4_up=top(X, T, vm, s[(X[s, 2] < 11.7) & (X[s, 2] > 6.4)], 2),
+                      pull_N=p["screw_pull_thread_N"], reactions=q["reactions"], solve_s=q["solve_s"])
+    save("knob", out)
+
+
+def screw_build(gmsh):
+    """tens.py's one-piece steel below z 11: thread core r 3.23, nut z 2 to 7, r 5.843. The washer is cut off at the nut's top face."""
+    from docs.dryfire.parts import drawn as DR
+    from docs.dryfire.parts import tens as TN
+    import docs.dryfire.parts.takeup  # noqa: F401
+    x, y = DR.ENDS["hole"] + TN.GAP * TN.D
+    o = gmsh.model.occ
+    v, _ = o.fuse([(3, o.addCylinder(x, y, 2.0, 0, 0, 9.0, 3.23))], [(3, o.addCylinder(x, y, 2.0, 0, 0, 5.0, 5.843))])
+    ring, _ = o.cut([(2, o.addDisk(x, y, 7.0, 4.043, 4.043))], [(2, o.addDisk(x, y, 7.0, 3.23, 3.23))])      # the washer's bore: outside it the nut's face was one metal with the washer
+    o.fragment(v, ring)
+    o.synchronize()
+    assert len(gmsh.model.getEntities(3)) == 1
+
+
+def screw():
+    from docs.dryfire.parts import takeup  # noqa: F401  (its import adds the hole to drawn.ENDS)
+    from docs.dryfire.parts import drawn as DR
+    from docs.dryfire.parts import tens as TN
+    from tools import fe
+    sys.path.insert(0, str(HERE))
+    S = DR.ENDS["hole"] + TN.GAP * TN.D
+    g = fe.load(GLOBAL).fields()
+
+    def section(f, body, z0=7.6, z1=8.9, rr=3.23):
+        X, T = f["nodes"], f["tets"][f["body"] == body]
+        P = X[T[:, :4]]
+        q, vol, sg = P.mean(1), np.abs(np.linalg.det(P[:, 1:] - P[:, :1])) / 6, f["stress"][T[:, :4]].mean(1)
+        m = (q[:, 2] > z0) & (q[:, 2] < z1) & (np.hypot(*(q[:, :2] - S).T) < rr)
+        v, A = vol[m] / vol[m].sum(), np.pi * rr**2
+        N, d = float(v @ sg[m, 2] * A), q[m][:, :2] - S
+        M = float(np.hypot(*[(v * sg[m, 2]) @ d[:, i] * A for i in (0, 1)]))
+        return dict(tension_N=round(N), moment_Nmm=round(M), tension_plus_bending_MPa=round(N / A + M / (np.pi * rr**3 / 4), 1))
+
+    def row(f, body):
+        X, T, vm = f["nodes"], f["tets"], f["vm"]
+        i = np.unique(T[f["body"] == body])
+        i = i[(X[i, 2] < 10.0) & (np.hypot(*(X[i, :2] - S).T) < 3.29)]
+        o = {"0.6 mm or more above the corner (the Effort row's reading)": top(X, T, vm, i[X[i, 2] >= 7.58], 2), "corner": top(X, T, vm, i[X[i, 2] < 7.58], 2)}
+        for a in (0.6, 0.9, 1.2, 1.6):
+            o[f"highest {a} mm above, +- 0.1"] = round(float(vm[i[abs(X[i, 2] - 7 - a) < 0.1]].max(initial=0)), 1)
+        return {**o, "section": section(f, body)}
+    out = {"label": "simulated", "load": "5050 N of cable, 9.2 kN of clamp, one-piece nut and washer", "coarse, whole joint": dict(key=GLOBAL, **row(g, 2))}
+    for h in (0.5, 0.25, 0.12):
+        r3, up = f"Sqrt((Sqrt((x-({S[0]}))^2+(y-({S[1]}))^2)-3.23)^2+(z-7.3)^2)", {"plane": ["z", 11.0]}
+        c = dict(name=f"BFC_screw_{int(100 * h)}", geometry={"py": "spots:screw_build", "cache_tag": "s2"}, material={"name": "steel", "E": 210000.0, "nu": 0.30, "Sy": 1080.0}, h=1.2, curvature=0,
+                 fields=[f"{h}+0.4*Max(0,{r3}-0.6)"], converge=False, second_order_linear=1, high_order_optimize=0, loads=[],
+                 fix=[fe.fix_field(up, GLOBAL, body=2), fe.fix_field(washer_face(S), GLOBAL, body=2)])
+        r = fe.solve(c, timeout_s=1800, quiet=True)
+        out[f"cut out, {h} mm"] = dict(key=r["key"], nodes=r["n_nodes"], **row(r.fields(), 0))
+    save("screw", out)
+
+
+def washer_face(S):
+    """The nut's top face outside the washer's bore: boxes round the core."""
+    q = []
+    for t in np.radians(np.arange(0, 360, 10)):
+        p = S + 5.0 * np.array([np.cos(t), np.sin(t)])
+        q.append({"plane": ["z", 7.0], "tol": 0.002, "ball": [float(p[0]), float(p[1]), 7.0, 0.95], "centroid": True})
+    return q
+
+
+def holder():
+    from docs.dryfire.clamp_bore.cycle import steps
+    from docs.dryfire.holder import model as M
+    from docs.dryfire.holder_pinhole import run as R
+    from tools.fe import ccx
+    from tools.fe.case import settings
+    base, solve0 = "shot:2600:p10fin:100LR30:mu50:snug:7075", M.solve
+    tmp = HERE.parents[2] / "scratch/bfc/holder.json"
+
+    def finer(c, mu, alpha, **k):
+        k["balls"] = list(k.get("balls") or []) + [dict(at=[-58.25, 8.5, 0.3], r=1.0, h=0.25)]
+        return solve0({**c, "name": "BFC_holder_rim"}, mu, alpha, **k)
+    M.solve, R.OUT, argv = finer, tmp, sys.argv
+    if not tmp.exists():
+        sys.argv = ["run", base]
+        R.main()
+        sys.argv = argv
+    old = json.loads((ROOT / "docs/dryfire/holder_pinhole/results.json").read_text(encoding="utf-8"))
+    out = dict(label="simulated", load="shot 1608 N, screws 2.69 kN; Effort's 0.65 is this u x 1720 / 1608")
+    for n, r in (("100LR30", old[base]), ("60LR20", old[base.replace("100LR30", "60LR20")]), ("rim 0.25", json.loads(tmp.read_text(encoding="utf-8"))[base])):
+        d = settings()["cache"] / r["folder"]
+        z = np.load(d / "mesh.npz")
+        X, T, B = z["nodes"], z["tets"], z["body"]
+        fr = [s["STRESS"] for s in steps(next(d.glob("*.frd")), len(X))]
+        i = np.unique(T[B == 0])
+        u = ccx.von_mises(fr[1] - fr[2]) / 2 / (169 / (1 - 169 / 529)) + ccx.von_mises((fr[1] + fr[2]) / 2) / 529      # shots.py's rule
+        w = top(X, T, u, i, 5)
+        out[n] = dict(folder=r["folder"], nodes=len(X), fatigue_u=w, at_the_effort_load=round(w[0]["value"] * 1720 / 1608, 3), peak_MPa=top(X, T, ccx.von_mises(fr[1]), i, 3))
+    save("holder", out)
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(HERE))
+    for a in sys.argv[1:]:
+        {"knob": knob, "screw": screw, "holder": holder}[a]()
