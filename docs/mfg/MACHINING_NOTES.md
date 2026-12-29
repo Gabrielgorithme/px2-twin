@@ -11,14 +11,16 @@ per section).
 Source: PLATE-R075-CHECK, 2026-12-21. Both SLDPRT read in SolidWorks, opened read-only, closed unsaved, SHA-256
 identical before and after (`docs/mfg/PLATE-R075-CHECK_corners.json`: edge coordinates, volumes, hashes).
 
-**Right plate, PlateSliderV3_M: both floor rounds are in the CAD since 12-22 (PLATE-ROUNDS-CAD). Cut them as drawn.** Both corners
-sit just under the 0.85 target, so there is nothing to give away. Cut this plate and the liner relief (IgliCoating, below) as a pair:
-the 1.2 mm round overlaps an uncut inner right liner by 0.28 mm when folded.
+**Both plates, since 12-29 (CARRIAGE-TAPE-CAD): the lane is 2.25 thick, was 1.90.** The 0.35 is on the inner face only: that face is cut 0.35 less deep, same
+set-ups, same 6.10 stock. The head now stands 3.85 above the lane face, was 4.20.
+
+**Right plate, PlateSliderV3_M: both floor rounds are in the CAD. Cut them as drawn.** The round is 1.0 since 12-29, was 1.2: with the thicker lane a 1.2 round
+leaves too little room to the inner plate when folded. The inner plates carry no sheet any more, so there is no relief to cut with it.
 
 | Corner (right plate) | CAD radius | Cutter | Rating (cocking, E37, fatigue 338 MPa, simulated) |
 |---|---|---|---|
-| Lane face to head wall, the three edges from the string window to the R3 end | **1.2** | ball end mill of R1.2 or less, e.g. a D2 ball (R1) stepped over the round; neck at least 4.2 mm free. Rough with the r 0.75 corner-radius mill | 286 MPa, **u 0.846** |
-| Floor of the D4.8 x 2.6 mm screw recess | **0.30** | **D0.6 ball end mill (R0.3), 2 flutes, long neck at least 3 mm free**, one lap at recess radius 2.10 | 283 MPa, **u 0.836** (0.846 on the study shape; mesh scatter about 1 %) |
+| Lane face to head wall, the three edges from the string window to the R3 end | **1.0** | ball end mill of R1.0 or less, e.g. a D2 ball (R1); neck at least 3.9 mm free. Rough with the r 0.75 corner-radius mill | 264 MPa, **u 0.78** (lane 2.25; was 286, 0.846) |
+| Floor of the D4.8 x 2.6 mm screw recess | **0.30** | **D0.6 ball end mill (R0.3), 2 flutes, long neck at least 3 mm free**, one lap at recess radius 2.10 | 254 MPa, **u 0.75** (lane 2.25; was 283, 0.836) |
 
 - The small ball mill is a stock size (listed R0.3, D4 shank, long neck). Gabriel's smallest corner radius on a flat mill is 0.75, too big for
   this recess: it would leave a D3.3 flat under a D4.5 head. Rough the recess with a flat D2 mill to 0.3 mm above the floor in the outer
@@ -36,15 +38,19 @@ the 1.2 mm round overlaps an uncut inner right liner by 0.28 mm when folded.
      re-centre or break the edge a little more. Looking for light under the head does not work, the gap is too small to see.
   Torque stays 0.57 N.m, oiled.
 
-## IgliCoating (plastic liner, W300 0.5 mm)
+## IgliCoating (since 12-29: PTFE glass-cloth tape 0.30, on the two outer plates only)
 
-- New 2.2 mm wide slot at the lower-front edge of the middle pocket, 1.55 mm between centres, same D2 mill as the pocket's R1.1. It is needed
-  on the inner right liner. All four liners share the file, so all four get it: one part number, 1.9 mm2 less plastic each.
+- Nothing to mill: tape with glue on one side, stuck on and cut by hand with a blade. Steps: bench sheet section 9, "Carriage tape and spacer".
+- Drawn 0.30 (tape 0.25, 0.295 with its glue), slots 0.5 wider all round than the plate's. The four 0.5 mm iglidur W300 sheets are gone; the inner plates stay bare.
+
+## SliderSpacer (between the two carriage plates)
+
+- Drawn 8.00 wide, was 7.80. **Cut it last**, to the measured body with its tape on, for 0.20 of side play in total (same bench step). Outline and hole as before.
 
 ## PlateSliderV3 (left plate): lane corner
 
-**Left plate only since 12-22. Head side, lane face around the head: use the r 0.75 corner-radius end mill.** This is the floor where the 1.9 mm
-lane meets the 4.2 mm tall head (the "string-window corner" / "head pocket floor" of PLATE-FIX and MARGIN-SWEEP).
+**Left plate only since 12-22. Head side, lane face around the head: use the r 0.75 corner-radius end mill.** This is the floor where the 2.25 mm
+lane meets the 3.85 mm tall head (1.90 and 4.20 before 12-29) (the "string-window corner" / "head pocket floor" of PLATE-FIX and MARGIN-SWEEP).
 It is sharp in the CAD (one edge chain, no fillet). The cutter's corner radius becomes the round, so:
 
 | Corner (left plate) | CAD radius | Length mm | Cutter | Rating that depends on it |
@@ -53,7 +59,7 @@ It is sharp in the CAD (one edge chain, no fillet). The cutter's corner radius b
 | Lane face to head wall, second straight edge (14.9 deg kink) | 0 (sharp) | 2.88 | r 0.75 corner-radius end mill | see below |
 | Lane face to the head's R3 end, to where it meets the outline | 0 (sharp) | 3.93 | r 0.75 corner-radius end mill | see below |
 
-- Cutter: his r 0.75 corner-radius end mill, cutting length at least 4.2 mm (the head is 4.2 mm tall above the lane
+- Cutter: his r 0.75 corner-radius end mill, cutting length at least 3.9 mm (the head is 3.85 mm tall above the lane
   face; check the tool's flute length before CAM). Floor and walls in the same pass, so the round is continuous along
   the 7.5 mm chain. The lane face is open to the outline, so the tool reaches the whole chain from outside; at the
   R3 end the round simply runs out through the plate outline.
@@ -67,8 +73,8 @@ It is sharp in the CAD (one edge chain, no fillet). The cutter's corner radius b
 | r 0.5 | 367.6 MPa | 1.09, **fails** | 0.799 |
 | r 0.2 / flat | higher than r 0.5 (not solved) | fails | n/a |
 
-- Left plate (PlateSliderV3): same chain, same cutter. Solved 12-21: **u 0.687** with r 0.75 (232 MPa, simulated,
-  converged), so r 0.75 is enough there. It replaces the 0.62 estimate.
+- Left plate (PlateSliderV3): same chain, same cutter. Solved 12-29 with the 2.25 lane: **u 0.62** with r 0.75 (210 MPa, simulated,
+  two densities within 0.4 %; 0.687 with the 1.90 lane), so r 0.75 is enough there. It replaces the 0.62 estimate.
 
 Not covered by this note (no rating depends on their cutter today): the small tooth-step face on the head, the window
 slot's R1.8 end and the outline's internal vertical rounds. Normal practice applies (internal vertical corners at or above

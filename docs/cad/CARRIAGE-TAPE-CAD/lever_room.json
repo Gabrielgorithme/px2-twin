@@ -1,0 +1,19 @@
+{
+ "label": "simulated (geometry)",
+ "pivot_B": [
+  -229.887,
+  6.0
+ ],
+ "rows": {
+  "|y| 10.05, lever opening": {
+   "gap_mm": 2.97,
+   "rear_pin_x": -150,
+   "lever_deg": 7.0
+  },
+  "|y| 10.10, lever opening": {
+   "gap_mm": 2.97,
+   "rear_pin_x": -150,
+   "lever_deg": 7.0
+  }
+ }
+}

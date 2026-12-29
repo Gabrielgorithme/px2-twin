@@ -1,0 +1,167 @@
+{
+ "task": "CARRIAGE-TAPE-CAD",
+ "label": "simulated",
+ "fatigue_MPa": 338.0,
+ "target_u": 0.85,
+ "rows": {
+  "R": {
+   "key": "cd114a997c275ef0",
+   "nodes": 162524,
+   "load_N": [
+    208.7,
+    144.0
+   ],
+   "lane_corner": {
+    "MPa": 264.0,
+    "u": 0.781,
+    "at_B": [
+     4.19,
+     -7.73,
+     9.81
+    ]
+   },
+   "hook_notch": {
+    "MPa": 142.6,
+    "u": 0.422,
+    "at_B": [
+     1.47,
+     -4.23,
+     16.41
+    ]
+   },
+   "elsewhere": {
+    "MPa": 206.7,
+    "u": 0.612,
+    "at_B": [
+     4.59,
+     -8.35,
+     8.79
+    ]
+   },
+   "overall": {
+    "MPa": 264.0,
+    "u": 0.781,
+    "at_B": [
+     4.19,
+     -7.73,
+     9.81
+    ]
+   },
+   "change_pct": 0.4,
+   "converged": true,
+   "equilibrium_error_pct": 2e-05,
+   "recess": {
+    "MPa": 253.6,
+    "u": 0.75,
+    "at_B": [
+     2.59,
+     -7.5,
+     12.92
+    ]
+   }
+  },
+  "L": {
+   "key": "98d273cc5935cc3d",
+   "nodes": 113886,
+   "load_N": [
+    208.7,
+    144.0
+   ],
+   "lane_corner": {
+    "MPa": 210.4,
+    "u": 0.622,
+    "at_B": [
+     4.08,
+     7.74,
+     9.94
+    ]
+   },
+   "hook_notch": {
+    "MPa": 138.3,
+    "u": 0.409,
+    "at_B": [
+     -2.55,
+     5.87,
+     18.26
+    ]
+   },
+   "elsewhere": {
+    "MPa": 192.8,
+    "u": 0.57,
+    "at_B": [
+     4.6,
+     8.35,
+     8.76
+    ]
+   },
+   "overall": {
+    "MPa": 210.4,
+    "u": 0.622,
+    "at_B": [
+     4.08,
+     7.74,
+     9.94
+    ]
+   },
+   "change_pct": 0.39,
+   "converged": false,
+   "equilibrium_error_pct": 2e-05
+  },
+  "R:coarse": {
+   "key": "b8f9ba9fbabeb138",
+   "nodes": 131910,
+   "load_N": [
+    208.7,
+    144.0
+   ],
+   "lane_corner": {
+    "MPa": 263.4,
+    "u": 0.779,
+    "at_B": [
+     4.19,
+     -7.72,
+     9.83
+    ]
+   },
+   "hook_notch": {
+    "MPa": 154.6,
+    "u": 0.457,
+    "at_B": [
+     1.37,
+     -4.21,
+     16.34
+    ]
+   },
+   "elsewhere": {
+    "MPa": 205.9,
+    "u": 0.609,
+    "at_B": [
+     2.34,
+     -9.6,
+     12.23
+    ]
+   },
+   "overall": {
+    "MPa": 263.4,
+    "u": 0.779,
+    "at_B": [
+     4.19,
+     -7.72,
+     9.83
+    ]
+   },
+   "change_pct": null,
+   "converged": null,
+   "equilibrium_error_pct": 2e-05,
+   "recess": {
+    "MPa": 251.1,
+    "u": 0.743,
+    "at_B": [
+     2.51,
+     -7.5,
+     12.97
+    ]
+   }
+  }
+ }
+}

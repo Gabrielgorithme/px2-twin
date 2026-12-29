@@ -2,6 +2,8 @@
 
 **Short:** thicken on the inner side only, 2.25. It gives the same strength as 2.40 (0.78 against 0.77), keeps the cord's gap and his 6.10 plate. The spacer screw needs no change. Never move the string window.
 
+**Corrected 12-29 (CARRIAGE-TAPE-CAD):** the folding pocket in `MidPlateV2` is 2.65 deep today (floor at 6.15 from the middle, PLATE-CAD 12-26), not 2.70 (6.20) as taken here. So the tooth has 0.15 to that floor instead of 0.20 (0.12 at its foot round), and 0.03 instead of 0.10 with the carriage hard over. Measured gaps: `docs/handoffs/CARRIAGE-TAPE-CAD.md`.
+
 ## Draw this
 | Part | Dimension | Old | New | If he wants only the 0.12 tape |
 |---|---|---|---|---|
