@@ -2,8 +2,9 @@
 behind the Effort rows; only element sizes change.
   knob    docs/dryfire/parts/knob_edge.py "dry" (7.8 kN, 5050 N), largest (D20.4) and CAD's (D18) knob: whole loaded bore 1.6 -> 0.5 -> 0.32 mm
   screw   the one-piece screw, nut and washer of takeup.py "hole_small" (9.2 kN, 5050 N), cut out and driven by that solve; read at the same place as before
+  groove  the D18 knob's highest point in the same solve (rope groove's floor, 280 MPa), cut out the same way
   holder  docs/dryfire/holder_pinhole/run.py "shot:2600:p10fin:...": rear rim 0.70 / 0.62 -> 0.25 mm
-    python docs/fe/BOW-FINER-CHECKS/spots.py "knob big 0.5"|screw|holder ...      -> spots.json"""
+    python docs/fe/BOW-FINER-CHECKS/spots.py "knob big 0.5"|screw|groove|holder ...      -> spots.json"""
 import json
 import sys
 from pathlib import Path
@@ -145,6 +146,71 @@ def washer_face(S):
     return q
 
 
+GROOVE, AZ = (-194.651, 44.740, 21.112), 25.0                   # highest point of the D18 knob in takeup.py "hole_small", floor of the rope's groove; half width of the cut-out, deg
+
+
+def groove_build(gmsh):
+    """A piece of the D18 knob round that point: r 6 to 9 from its axis, z 19.7 to 23.3 (no contact face on it), +- AZ."""
+    from docs.dryfire.parts import drawn as DR
+    from docs.dryfire.parts import knob_edge as KE
+    from docs.dryfire.parts import takeup as TU
+    from docs.dryfire.parts import tens as TN
+    q, o = TU.HOLES["hole_small"], gmsh.model.occ
+    with DR.at("hole"):
+        k, s = TN.joint(gmsh, q["zt"], KE.ZB, 0.0, zs=19.0, **{n: q[n] for n in ("knob_r", "bore", "kc", "ls", "zg", "m8", "kr", "foot_r", "wash")})
+        o.remove(s, recursive=True)
+        k = DR.edges03(gmsh, k, DR.G.F + TN.GAP * TN.D, q["zt"], 19.0, q["knob_r"], q["foot_r"], q["bore"])
+    K = DR.ENDS["hole"] + (TN.GAP + 0.025) * TN.D
+    a0 = np.arctan2(GROOVE[1] - K[1], GROOVE[0] - K[0])
+    tool = [(3, o.addCylinder(K[0], K[1], 19.7, 0, 0, 3.6, 12.0, angle=2 * np.radians(AZ)))]
+    o.rotate(tool, K[0], K[1], 0, 0, 0, 1, a0 - np.radians(AZ))
+    tool, _ = o.cut(tool, [(3, o.addCylinder(K[0], K[1], 19.0, 0, 0, 5.0, 6.0))])
+    o.intersect(k, tool)
+    o.synchronize()
+    assert len(gmsh.model.getEntities(3)) == 1
+
+
+def groove():
+    from docs.dryfire.parts import drawn as DR
+    from docs.dryfire.parts import takeup as TU
+    from docs.dryfire.parts import tens as TN
+    from tools import fe
+    q = TU.HOLES["hole_small"]
+    K = DR.ENDS["hole"] + (TN.GAP + 0.025) * TN.D
+    a0 = np.arctan2(GROOVE[1] - K[1], GROOVE[0] - K[0])
+    load = TN.rope(K, q["knob_r"], q["zg"], q.get("Ts", 5050.0), q["foot_r"])
+    keep = []
+    for s in load["on"]:
+        d = np.arctan2(s["ball"][1] - K[1], s["ball"][0] - K[0]) - a0
+        if abs((d + np.pi) % (2 * np.pi) - np.pi) < np.radians(AZ - 1):
+            keep.append({**s, "body": 0})
+    load = {**load, "on": keep}
+    side = []
+    for s in (-1, 1):
+        a = a0 + s * np.radians(AZ)
+        side.append({"point": [float(K[0]), float(K[1]), 21.0], "n": [float(-s * np.sin(a)), float(s * np.cos(a)), 0.0]})
+    out = dict(label="simulated", load="5050 N of cable, 9.2 kN of clamp, D18 knob on the whole arm", )
+    g = fe.load(GLOBAL).fields()
+    i = np.unique(g["tets"][g["body"] == 1])
+    i = i[np.linalg.norm(g["nodes"][i] - np.array(GROOVE), axis=1) < 1.6]
+    out["coarse, whole joint"] = dict(key=GLOBAL, groove=top(g["nodes"], g["tets"], g["vm"], i, 2))
+    cutfaces = [{"plane": ["z", 19.7]}, {"plane": ["z", 23.3]}, fe.cyl([float(K[0]), float(K[1]), 0], [0, 0, 1], 6.0, tol=0.01)]
+    for c0 in side:                                              # the two radial cut faces, picked by balls strung over them
+        n = np.array(c0["n"])
+        u = np.array([n[1], -n[0], 0.0])
+        u = u if u[:2] @ np.array([np.cos(a0), np.sin(a0)]) > 0 else -u
+        cutfaces.append({"normal": n.tolist(), "box": [[-260, 0, 19.7], [-170, 60, 23.3]], "ball": [float(v) for v in (*(K + 7.5 * u[:2]), 21.5)] + [2.6]})
+    for h in (0.5, 0.25):
+        c = dict(name=f"BFC_groove_{int(100 * h)}", geometry={"py": "spots:groove_build", "cache_tag": "g1"}, material={"name": "7075-T6", "E": 71700.0, "nu": 0.33, "Sy": 460.0}, h=1.0, curvature=0,
+                 refine=[dict(at=list(GROOVE), r=1.2, h=h)], converge=False, second_order_linear=1, high_order_optimize=0, loads=[load], fix=[fe.fix_field(cutfaces, GLOBAL, body=1)])
+        r = fe.solve(c, timeout_s=1800, quiet=True)
+        f = r.fields()
+        i = np.unique(f["tets"])
+        i = i[np.linalg.norm(f["nodes"][i] - np.array(GROOVE), axis=1) < 1.6]
+        out[f"cut out, {h} mm"] = dict(key=r["key"], nodes=r["n_nodes"], groove=top(f["nodes"], f["tets"], f["vm"], i, 2))
+    save("groove", out)
+
+
 def holder():
     from docs.dryfire.clamp_bore.cycle import steps
     from docs.dryfire.holder import model as M
@@ -179,4 +245,4 @@ def holder():
 if __name__ == "__main__":
     sys.path.insert(0, str(HERE))
     for a in sys.argv[1:]:
-        knob(a[5:]) if a.startswith("knob ") else {"screw": screw, "holder": holder}[a]()
+        knob(a[5:]) if a.startswith("knob ") else {"screw": screw, "groove": groove, "holder": holder}[a]()

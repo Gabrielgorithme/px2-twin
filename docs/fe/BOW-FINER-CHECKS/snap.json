@@ -16,12 +16,6 @@
    {
     "slip": 1,
     "load": "full",
-    "arm_against_body_um": 51.27,
-    "arm_leans_mrad": [
-     -2.726,
-     -1.167,
-     -30.301
-    ],
     "arm": {
      "hole_wall_out_um": 14.75,
      "at": [
@@ -29,9 +23,10 @@
       -0.1,
       -6.4
      ],
-     "0 to 0.5 mm from the edge, um": 14.75,
-     "0.5 to 1 mm from the edge, um": 13.85,
-     "1 to 2 mm from the edge, um": 8.92,
+     "mean 0 to 0.35 mm in, um": 13.19,
+     "mean 0.35 to 0.8 mm in, um": 9.93,
+     "mean 0.8 to 1.5 mm in, um": 5.74,
+     "mean 1.5 to 2.5 mm in, um": 1.14,
      "plastic_strain_pct": 1.638,
      "strain_at": [
       1.45,
@@ -47,9 +42,10 @@
       -0.26,
       -6.0
      ],
-     "0 to 0.5 mm from the edge, um": 16.71,
-     "0.5 to 1 mm from the edge, um": 10.59,
-     "1 to 2 mm from the edge, um": 7.94,
+     "mean 0 to 0.35 mm in, um": 14.48,
+     "mean 0.35 to 0.8 mm in, um": 10.35,
+     "mean 0.8 to 1.5 mm in, um": 7.15,
+     "mean 1.5 to 2.5 mm in, um": 3.68,
      "plastic_strain_pct": 1.32,
      "strain_at": [
       -1.48,
@@ -63,12 +59,6 @@
    {
     "slip": 1,
     "load": "let off",
-    "arm_against_body_um": 15.03,
-    "arm_leans_mrad": [
-     -0.038,
-     -0.728,
-     0.029
-    ],
     "arm": {
      "hole_wall_out_um": 3.86,
      "at": [
@@ -76,9 +66,10 @@
       -0.24,
       -6.4
      ],
-     "0 to 0.5 mm from the edge, um": 3.86,
-     "0.5 to 1 mm from the edge, um": 3.13,
-     "1 to 2 mm from the edge, um": 1.37,
+     "mean 0 to 0.35 mm in, um": 2.67,
+     "mean 0.35 to 0.8 mm in, um": 1.48,
+     "mean 0.8 to 1.5 mm in, um": 0.92,
+     "mean 1.5 to 2.5 mm in, um": 0.5,
      "plastic_strain_pct": 1.638,
      "strain_at": [
       1.45,
@@ -94,9 +85,10 @@
       -0.26,
       -6.0
      ],
-     "0 to 0.5 mm from the edge, um": 3.91,
-     "0.5 to 1 mm from the edge, um": 0.78,
-     "1 to 2 mm from the edge, um": 0.67,
+     "mean 0 to 0.35 mm in, um": 2.58,
+     "mean 0.35 to 0.8 mm in, um": 0.85,
+     "mean 0.8 to 1.5 mm in, um": 0.61,
+     "mean 1.5 to 2.5 mm in, um": 0.34,
      "plastic_strain_pct": 1.32,
      "strain_at": [
       -1.48,
@@ -110,12 +102,6 @@
    {
     "slip": 2,
     "load": "full",
-    "arm_against_body_um": 54.55,
-    "arm_leans_mrad": [
-     -2.656,
-     -1.225,
-     -30.282
-    ],
     "arm": {
      "hole_wall_out_um": 15.45,
      "at": [
@@ -123,9 +109,10 @@
       -0.1,
       -6.4
      ],
-     "0 to 0.5 mm from the edge, um": 15.45,
-     "0.5 to 1 mm from the edge, um": 13.71,
-     "1 to 2 mm from the edge, um": 8.38,
+     "mean 0 to 0.35 mm in, um": 13.26,
+     "mean 0.35 to 0.8 mm in, um": 9.5,
+     "mean 0.8 to 1.5 mm in, um": 5.49,
+     "mean 1.5 to 2.5 mm in, um": 1.15,
      "plastic_strain_pct": 1.961,
      "strain_at": [
       1.45,
@@ -141,9 +128,10 @@
       -0.26,
       -6.0
      ],
-     "0 to 0.5 mm from the edge, um": 17.9,
-     "0.5 to 1 mm from the edge, um": 10.24,
-     "1 to 2 mm from the edge, um": 7.84,
+     "mean 0 to 0.35 mm in, um": 14.97,
+     "mean 0.35 to 0.8 mm in, um": 10.08,
+     "mean 0.8 to 1.5 mm in, um": 7.08,
+     "mean 1.5 to 2.5 mm in, um": 3.86,
      "plastic_strain_pct": 1.703,
      "strain_at": [
       -1.48,
@@ -157,12 +145,6 @@
    {
     "slip": 2,
     "load": "let off",
-    "arm_against_body_um": 17.95,
-    "arm_leans_mrad": [
-     -0.11,
-     -0.833,
-     0.017
-    ],
     "arm": {
      "hole_wall_out_um": 4.61,
      "at": [
@@ -170,9 +152,10 @@
       -0.38,
       -6.4
      ],
-     "0 to 0.5 mm from the edge, um": 4.61,
-     "0.5 to 1 mm from the edge, um": 3.47,
-     "1 to 2 mm from the edge, um": 1.32,
+     "mean 0 to 0.35 mm in, um": 2.91,
+     "mean 0.35 to 0.8 mm in, um": 1.45,
+     "mean 0.8 to 1.5 mm in, um": 0.93,
+     "mean 1.5 to 2.5 mm in, um": 0.59,
      "plastic_strain_pct": 3.382,
      "strain_at": [
       0.35,
@@ -188,9 +171,10 @@
       -0.26,
       -6.0
      ],
-     "0 to 0.5 mm from the edge, um": 4.83,
-     "0.5 to 1 mm from the edge, um": 0.7,
-     "1 to 2 mm from the edge, um": 0.69,
+     "mean 0 to 0.35 mm in, um": 3.0,
+     "mean 0.35 to 0.8 mm in, um": 0.8,
+     "mean 0.8 to 1.5 mm in, um": 0.6,
+     "mean 1.5 to 2.5 mm in, um": 0.46,
      "plastic_strain_pct": 1.703,
      "strain_at": [
       -1.48,
@@ -204,12 +188,6 @@
    {
     "slip": 3,
     "load": "full",
-    "arm_against_body_um": 56.2,
-    "arm_leans_mrad": [
-     -2.656,
-     -1.226,
-     -30.282
-    ],
     "arm": {
      "hole_wall_out_um": 15.69,
      "at": [
@@ -217,9 +195,10 @@
       -0.1,
       -6.4
      ],
-     "0 to 0.5 mm from the edge, um": 15.69,
-     "0.5 to 1 mm from the edge, um": 13.66,
-     "1 to 2 mm from the edge, um": 8.23,
+     "mean 0 to 0.35 mm in, um": 13.27,
+     "mean 0.35 to 0.8 mm in, um": 9.36,
+     "mean 0.8 to 1.5 mm in, um": 5.41,
+     "mean 1.5 to 2.5 mm in, um": 1.15,
      "plastic_strain_pct": 3.496,
      "strain_at": [
       0.35,
@@ -235,9 +214,10 @@
       -0.26,
       -6.0
      ],
-     "0 to 0.5 mm from the edge, um": 18.49,
-     "0.5 to 1 mm from the edge, um": 10.14,
-     "1 to 2 mm from the edge, um": 7.77,
+     "mean 0 to 0.35 mm in, um": 15.22,
+     "mean 0.35 to 0.8 mm in, um": 10.0,
+     "mean 0.8 to 1.5 mm in, um": 7.04,
+     "mean 1.5 to 2.5 mm in, um": 3.91,
      "plastic_strain_pct": 1.89,
      "strain_at": [
       -1.48,
@@ -251,12 +231,6 @@
    {
     "slip": 3,
     "load": "let off",
-    "arm_against_body_um": 18.72,
-    "arm_leans_mrad": [
-     -0.032,
-     -0.882,
-     0.018
-    ],
     "arm": {
      "hole_wall_out_um": 4.83,
      "at": [
@@ -264,9 +238,10 @@
       -0.38,
       -6.4
      ],
-     "0 to 0.5 mm from the edge, um": 4.83,
-     "0.5 to 1 mm from the edge, um": 3.53,
-     "1 to 2 mm from the edge, um": 1.3,
+     "mean 0 to 0.35 mm in, um": 2.99,
+     "mean 0.35 to 0.8 mm in, um": 1.46,
+     "mean 0.8 to 1.5 mm in, um": 0.9,
+     "mean 1.5 to 2.5 mm in, um": 0.6,
      "plastic_strain_pct": 3.497,
      "strain_at": [
       0.35,
@@ -282,9 +257,10 @@
       -0.26,
       -6.0
      ],
-     "0 to 0.5 mm from the edge, um": 5.32,
-     "0.5 to 1 mm from the edge, um": 0.71,
-     "1 to 2 mm from the edge, um": 0.69,
+     "mean 0 to 0.35 mm in, um": 3.24,
+     "mean 0.35 to 0.8 mm in, um": 0.82,
+     "mean 0.8 to 1.5 mm in, um": 0.6,
+     "mean 1.5 to 2.5 mm in, um": 0.45,
      "plastic_strain_pct": 1.89,
      "strain_at": [
       -1.48,
@@ -298,12 +274,6 @@
    {
     "slip": 4,
     "load": "full",
-    "arm_against_body_um": 56.36,
-    "arm_leans_mrad": [
-     -2.714,
-     -1.294,
-     -30.287
-    ],
     "arm": {
      "hole_wall_out_um": 16.17,
      "at": [
@@ -311,9 +281,10 @@
       -0.1,
       -6.4
      ],
-     "0 to 0.5 mm from the edge, um": 16.17,
-     "0.5 to 1 mm from the edge, um": 14.02,
-     "1 to 2 mm from the edge, um": 8.36,
+     "mean 0 to 0.35 mm in, um": 13.58,
+     "mean 0.35 to 0.8 mm in, um": 9.53,
+     "mean 0.8 to 1.5 mm in, um": 5.5,
+     "mean 1.5 to 2.5 mm in, um": 1.16,
      "plastic_strain_pct": 3.53,
      "strain_at": [
       0.35,
@@ -329,9 +300,10 @@
       -0.26,
       -6.0
      ],
-     "0 to 0.5 mm from the edge, um": 18.86,
-     "0.5 to 1 mm from the edge, um": 10.22,
-     "1 to 2 mm from the edge, um": 7.81,
+     "mean 0 to 0.35 mm in, um": 15.46,
+     "mean 0.35 to 0.8 mm in, um": 10.09,
+     "mean 0.8 to 1.5 mm in, um": 7.06,
+     "mean 1.5 to 2.5 mm in, um": 3.87,
      "plastic_strain_pct": 1.968,
      "strain_at": [
       -1.48,
@@ -345,12 +317,6 @@
    {
     "slip": 4,
     "load": "let off",
-    "arm_against_body_um": 16.65,
-    "arm_leans_mrad": [
-     -0.077,
-     -0.811,
-     0.021
-    ],
     "arm": {
      "hole_wall_out_um": 5.18,
      "at": [
@@ -358,9 +324,10 @@
       -0.38,
       -6.4
      ],
-     "0 to 0.5 mm from the edge, um": 5.18,
-     "0.5 to 1 mm from the edge, um": 3.78,
-     "1 to 2 mm from the edge, um": 1.45,
+     "mean 0 to 0.35 mm in, um": 3.24,
+     "mean 0.35 to 0.8 mm in, um": 1.6,
+     "mean 0.8 to 1.5 mm in, um": 0.93,
+     "mean 1.5 to 2.5 mm in, um": 0.52,
      "plastic_strain_pct": 3.535,
      "strain_at": [
       0.35,
@@ -376,9 +343,10 @@
       -0.26,
       -6.0
      ],
-     "0 to 0.5 mm from the edge, um": 5.69,
-     "0.5 to 1 mm from the edge, um": 0.85,
-     "1 to 2 mm from the edge, um": 0.71,
+     "mean 0 to 0.35 mm in, um": 3.51,
+     "mean 0.35 to 0.8 mm in, um": 0.97,
+     "mean 0.8 to 1.5 mm in, um": 0.63,
+     "mean 1.5 to 2.5 mm in, um": 0.35,
      "plastic_strain_pct": 1.968,
      "strain_at": [
       -1.48,
@@ -392,12 +360,6 @@
    {
     "slip": 5,
     "load": "full",
-    "arm_against_body_um": 53.3,
-    "arm_leans_mrad": [
-     -2.779,
-     -1.248,
-     -30.287
-    ],
     "arm": {
      "hole_wall_out_um": 16.81,
      "at": [
@@ -405,9 +367,10 @@
       -0.1,
       -6.4
      ],
-     "0 to 0.5 mm from the edge, um": 16.81,
-     "0.5 to 1 mm from the edge, um": 14.69,
-     "1 to 2 mm from the edge, um": 8.81,
+     "mean 0 to 0.35 mm in, um": 14.17,
+     "mean 0.35 to 0.8 mm in, um": 9.98,
+     "mean 0.8 to 1.5 mm in, um": 5.7,
+     "mean 1.5 to 2.5 mm in, um": 1.14,
      "plastic_strain_pct": 3.569,
      "strain_at": [
       0.35,
@@ -423,9 +386,10 @@
       -0.26,
       -6.0
      ],
-     "0 to 0.5 mm from the edge, um": 19.07,
-     "0.5 to 1 mm from the edge, um": 10.57,
-     "1 to 2 mm from the edge, um": 7.97,
+     "mean 0 to 0.35 mm in, um": 15.78,
+     "mean 0.35 to 0.8 mm in, um": 10.41,
+     "mean 0.8 to 1.5 mm in, um": 7.17,
+     "mean 1.5 to 2.5 mm in, um": 3.72,
      "plastic_strain_pct": 1.952,
      "strain_at": [
       -1.48,
@@ -439,12 +403,6 @@
    {
     "slip": 5,
     "load": "let off",
-    "arm_against_body_um": 5.79,
-    "arm_leans_mrad": [
-     -0.231,
-     -0.33,
-     0.031
-    ],
     "arm": {
      "hole_wall_out_um": 5.65,
      "at": [
@@ -452,9 +410,10 @@
       -0.24,
       -6.4
      ],
-     "0 to 0.5 mm from the edge, um": 5.65,
-     "0.5 to 1 mm from the edge, um": 4.12,
-     "1 to 2 mm from the edge, um": 1.83,
+     "mean 0 to 0.35 mm in, um": 3.9,
+     "mean 0.35 to 0.8 mm in, um": 1.94,
+     "mean 0.8 to 1.5 mm in, um": 0.79,
+     "mean 1.5 to 2.5 mm in, um": 0.16,
      "plastic_strain_pct": 3.569,
      "strain_at": [
       0.35,
@@ -470,9 +429,10 @@
       -0.26,
       -6.0
      ],
-     "0 to 0.5 mm from the edge, um": 6.06,
-     "0.5 to 1 mm from the edge, um": 1.24,
-     "1 to 2 mm from the edge, um": 0.69,
+     "mean 0 to 0.35 mm in, um": 3.93,
+     "mean 0.35 to 0.8 mm in, um": 1.34,
+     "mean 0.8 to 1.5 mm in, um": 0.54,
+     "mean 1.5 to 2.5 mm in, um": 0.01,
      "plastic_strain_pct": 1.952,
      "strain_at": [
       -1.48,
@@ -482,6 +442,464 @@
      "vm_MPa": 299.8
     },
     "pin_vm_MPa": 174.5
+   }
+  ]
+ },
+ "2708:cyc:0.3:4": {
+  "label": "simulated, elastic-plastic, kinematic hardening",
+  "folder": "BFCS_39e3f7d53f2d8c4f",
+  "nodes": 20468,
+  "solve": {
+   "stopped": "stopped by hand on 12-29 15:14: the contact did not settle in the third slip; slips 1 and 2 are complete"
+  },
+  "push_direction": [
+   -0.9981,
+   -0.0614
+  ],
+  "states": [
+   {
+    "slip": 1,
+    "load": "full",
+    "arm": {
+     "hole_wall_out_um": 12.85,
+     "at": [
+      1.49,
+      0.14,
+      -6.5
+     ],
+     "mean 0 to 0.35 mm in, um": 11.6,
+     "mean 0.35 to 0.8 mm in, um": 9.11,
+     "mean 0.8 to 1.5 mm in, um": 5.42,
+     "mean 1.5 to 2.5 mm in, um": 1.09,
+     "plastic_strain_pct": 0.852,
+     "strain_at": [
+      1.45,
+      -0.38,
+      -6.4
+     ],
+     "vm_MPa": 592.0
+    },
+    "plate": {
+     "hole_wall_out_um": 15.14,
+     "at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "mean 0 to 0.35 mm in, um": 13.3,
+     "mean 0.35 to 0.8 mm in, um": 9.91,
+     "mean 0.8 to 1.5 mm in, um": 6.91,
+     "mean 1.5 to 2.5 mm in, um": 3.54,
+     "plastic_strain_pct": 0.725,
+     "strain_at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "vm_MPa": 607.4
+    },
+    "pin_vm_MPa": 790.4
+   },
+   {
+    "slip": 1,
+    "load": "let off",
+    "arm": {
+     "hole_wall_out_um": 1.13,
+     "at": [
+      1.49,
+      0.1,
+      -6.6
+     ],
+     "mean 0 to 0.35 mm in, um": 0.69,
+     "mean 0.35 to 0.8 mm in, um": 0.67,
+     "mean 0.8 to 1.5 mm in, um": 0.63,
+     "mean 1.5 to 2.5 mm in, um": 0.41,
+     "plastic_strain_pct": 0.852,
+     "strain_at": [
+      1.45,
+      -0.38,
+      -6.4
+     ],
+     "vm_MPa": 213.0
+    },
+    "plate": {
+     "hole_wall_out_um": 1.42,
+     "at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "mean 0 to 0.35 mm in, um": 0.87,
+     "mean 0.35 to 0.8 mm in, um": 0.48,
+     "mean 0.8 to 1.5 mm in, um": 0.44,
+     "mean 1.5 to 2.5 mm in, um": 0.22,
+     "plastic_strain_pct": 0.725,
+     "strain_at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "vm_MPa": 150.5
+    },
+    "pin_vm_MPa": 160.6
+   },
+   {
+    "slip": 2,
+    "load": "full",
+    "arm": {
+     "hole_wall_out_um": 12.36,
+     "at": [
+      1.49,
+      0.14,
+      -6.5
+     ],
+     "mean 0 to 0.35 mm in, um": 11.2,
+     "mean 0.35 to 0.8 mm in, um": 8.64,
+     "mean 0.8 to 1.5 mm in, um": 5.25,
+     "mean 1.5 to 2.5 mm in, um": 1.1,
+     "plastic_strain_pct": 0.911,
+     "strain_at": [
+      1.45,
+      -0.38,
+      -6.4
+     ],
+     "vm_MPa": 593.6
+    },
+    "plate": {
+     "hole_wall_out_um": 15.24,
+     "at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "mean 0 to 0.35 mm in, um": 13.16,
+     "mean 0.35 to 0.8 mm in, um": 9.68,
+     "mean 0.8 to 1.5 mm in, um": 6.92,
+     "mean 1.5 to 2.5 mm in, um": 3.71,
+     "plastic_strain_pct": 0.803,
+     "strain_at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "vm_MPa": 627.9
+    },
+    "pin_vm_MPa": 805.2
+   },
+   {
+    "slip": 2,
+    "load": "let off",
+    "arm": {
+     "hole_wall_out_um": 1.97,
+     "at": [
+      1.49,
+      0.1,
+      -6.6
+     ],
+     "mean 0 to 0.35 mm in, um": 1.32,
+     "mean 0.35 to 0.8 mm in, um": 0.77,
+     "mean 0.8 to 1.5 mm in, um": 0.19,
+     "mean 1.5 to 2.5 mm in, um": 0.2,
+     "plastic_strain_pct": 0.911,
+     "strain_at": [
+      1.45,
+      -0.38,
+      -6.4
+     ],
+     "vm_MPa": 208.9
+    },
+    "plate": {
+     "hole_wall_out_um": 2.79,
+     "at": [
+      -1.49,
+      0.18,
+      -6.0
+     ],
+     "mean 0 to 0.35 mm in, um": 1.72,
+     "mean 0.35 to 0.8 mm in, um": 0.71,
+     "mean 0.8 to 1.5 mm in, um": 0.03,
+     "mean 1.5 to 2.5 mm in, um": -0.21,
+     "plastic_strain_pct": 0.803,
+     "strain_at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "vm_MPa": 161.5
+    },
+    "pin_vm_MPa": 186.4
+   }
+  ]
+ },
+ "1670:soft:0.3:4": {
+  "label": "simulated, elastic-plastic, kinematic hardening",
+  "folder": "BFCS_803ea561449021be",
+  "nodes": 20550,
+  "solve": {
+   "stopped": "stopped by hand on 12-29 15:36: the contact did not settle in the fourth let-off; slips 1 to 3 are complete"
+  },
+  "push_direction": [
+   -0.9981,
+   -0.0614
+  ],
+  "states": [
+   {
+    "slip": 1,
+    "load": "full",
+    "arm": {
+     "hole_wall_out_um": 8.02,
+     "at": [
+      1.49,
+      0.14,
+      -6.5
+     ],
+     "mean 0 to 0.35 mm in, um": 7.21,
+     "mean 0.35 to 0.8 mm in, um": 5.89,
+     "mean 0.8 to 1.5 mm in, um": 3.67,
+     "mean 1.5 to 2.5 mm in, um": 0.9,
+     "plastic_strain_pct": 0.449,
+     "strain_at": [
+      1.45,
+      -0.38,
+      -6.4
+     ],
+     "vm_MPa": 430.6
+    },
+    "plate": {
+     "hole_wall_out_um": 9.26,
+     "at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "mean 0 to 0.35 mm in, um": 8.15,
+     "mean 0.35 to 0.8 mm in, um": 6.16,
+     "mean 0.8 to 1.5 mm in, um": 4.22,
+     "mean 1.5 to 2.5 mm in, um": 2.06,
+     "plastic_strain_pct": 0.312,
+     "strain_at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "vm_MPa": 462.1
+    },
+    "pin_vm_MPa": 537.3
+   },
+   {
+    "slip": 1,
+    "load": "let off",
+    "arm": {
+     "hole_wall_out_um": 0.57,
+     "at": [
+      1.47,
+      0.27,
+      -7.3
+     ],
+     "mean 0 to 0.35 mm in, um": 0.01,
+     "mean 0.35 to 0.8 mm in, um": 0.24,
+     "mean 0.8 to 1.5 mm in, um": 0.29,
+     "mean 1.5 to 2.5 mm in, um": 0.22,
+     "plastic_strain_pct": 0.449,
+     "strain_at": [
+      1.45,
+      -0.38,
+      -6.4
+     ],
+     "vm_MPa": 117.9
+    },
+    "plate": {
+     "hole_wall_out_um": 0.36,
+     "at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "mean 0 to 0.35 mm in, um": 0.17,
+     "mean 0.35 to 0.8 mm in, um": 0.26,
+     "mean 0.8 to 1.5 mm in, um": 0.2,
+     "mean 1.5 to 2.5 mm in, um": 0.06,
+     "plastic_strain_pct": 0.312,
+     "strain_at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "vm_MPa": 85.2
+    },
+    "pin_vm_MPa": 108.1
+   },
+   {
+    "slip": 2,
+    "load": "full",
+    "arm": {
+     "hole_wall_out_um": 7.56,
+     "at": [
+      1.49,
+      0.14,
+      -6.5
+     ],
+     "mean 0 to 0.35 mm in, um": 6.85,
+     "mean 0.35 to 0.8 mm in, um": 5.58,
+     "mean 0.8 to 1.5 mm in, um": 3.58,
+     "mean 1.5 to 2.5 mm in, um": 0.91,
+     "plastic_strain_pct": 0.479,
+     "strain_at": [
+      1.45,
+      -0.38,
+      -6.4
+     ],
+     "vm_MPa": 424.8
+    },
+    "plate": {
+     "hole_wall_out_um": 9.08,
+     "at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "mean 0 to 0.35 mm in, um": 7.89,
+     "mean 0.35 to 0.8 mm in, um": 6.03,
+     "mean 0.8 to 1.5 mm in, um": 4.25,
+     "mean 1.5 to 2.5 mm in, um": 2.17,
+     "plastic_strain_pct": 0.312,
+     "strain_at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "vm_MPa": 454.3
+    },
+    "pin_vm_MPa": 529.0
+   },
+   {
+    "slip": 2,
+    "load": "let off",
+    "arm": {
+     "hole_wall_out_um": 0.58,
+     "at": [
+      1.48,
+      0.25,
+      -7.8
+     ],
+     "mean 0 to 0.35 mm in, um": -0.01,
+     "mean 0.35 to 0.8 mm in, um": 0.21,
+     "mean 0.8 to 1.5 mm in, um": 0.32,
+     "mean 1.5 to 2.5 mm in, um": 0.26,
+     "plastic_strain_pct": 0.479,
+     "strain_at": [
+      1.45,
+      -0.38,
+      -6.4
+     ],
+     "vm_MPa": 124.1
+    },
+    "plate": {
+     "hole_wall_out_um": 0.34,
+     "at": [
+      -1.49,
+      0.16,
+      -5.09
+     ],
+     "mean 0 to 0.35 mm in, um": 0.12,
+     "mean 0.35 to 0.8 mm in, um": 0.24,
+     "mean 0.8 to 1.5 mm in, um": 0.24,
+     "mean 1.5 to 2.5 mm in, um": 0.11,
+     "plastic_strain_pct": 0.312,
+     "strain_at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "vm_MPa": 88.7
+    },
+    "pin_vm_MPa": 98.6
+   },
+   {
+    "slip": 3,
+    "load": "full",
+    "arm": {
+     "hole_wall_out_um": 7.57,
+     "at": [
+      1.49,
+      0.14,
+      -6.5
+     ],
+     "mean 0 to 0.35 mm in, um": 6.85,
+     "mean 0.35 to 0.8 mm in, um": 5.54,
+     "mean 0.8 to 1.5 mm in, um": 3.56,
+     "mean 1.5 to 2.5 mm in, um": 0.91,
+     "plastic_strain_pct": 0.495,
+     "strain_at": [
+      1.45,
+      -0.38,
+      -6.4
+     ],
+     "vm_MPa": 423.5
+    },
+    "plate": {
+     "hole_wall_out_um": 9.09,
+     "at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "mean 0 to 0.35 mm in, um": 7.89,
+     "mean 0.35 to 0.8 mm in, um": 6.02,
+     "mean 0.8 to 1.5 mm in, um": 4.25,
+     "mean 1.5 to 2.5 mm in, um": 2.18,
+     "plastic_strain_pct": 0.316,
+     "strain_at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "vm_MPa": 456.6
+    },
+    "pin_vm_MPa": 531.8
+   },
+   {
+    "slip": 3,
+    "load": "let off",
+    "arm": {
+     "hole_wall_out_um": 0.58,
+     "at": [
+      1.49,
+      0.16,
+      -7.4
+     ],
+     "mean 0 to 0.35 mm in, um": 0.11,
+     "mean 0.35 to 0.8 mm in, um": 0.26,
+     "mean 0.8 to 1.5 mm in, um": 0.32,
+     "mean 1.5 to 2.5 mm in, um": 0.23,
+     "plastic_strain_pct": 0.495,
+     "strain_at": [
+      1.45,
+      -0.38,
+      -6.4
+     ],
+     "vm_MPa": 138.4
+    },
+    "plate": {
+     "hole_wall_out_um": 0.49,
+     "at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "mean 0 to 0.35 mm in, um": 0.25,
+     "mean 0.35 to 0.8 mm in, um": 0.28,
+     "mean 0.8 to 1.5 mm in, um": 0.21,
+     "mean 1.5 to 2.5 mm in, um": 0.05,
+     "plastic_strain_pct": 0.316,
+     "strain_at": [
+      -1.48,
+      -0.26,
+      -6.0
+     ],
+     "vm_MPa": 79.4
+    },
+    "pin_vm_MPa": 104.6
    }
   ]
  }

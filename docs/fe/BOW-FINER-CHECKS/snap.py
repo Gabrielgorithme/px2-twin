@@ -103,51 +103,47 @@ def rigid(X, U):
 
 def read(arg):
     d, inp = make(arg)
-    if not (d / "done.json").exists():
+    if not ((d / "done.json").exists() or (d / "stopped.txt").exists()):
         print(arg, "not finished")
         return
     z = np.load(d / "mesh.npz")
     X, T, B = z["nodes"], z["tets"], z["body"]
     S = frd_steps(inp.with_suffix(".frd"), len(X))
     n = int(arg.split(":")[3])
-    assert len(S) == 2 * n, len(S)
+    stopped = len(S) < 2 * n                                       # the contact stopped settling: the slips that did finish are read
+    assert len(S) >= 2 and (len(S) == 2 * n or (d / "stopped.txt").exists()), len(S)
+    S = S[:len(S) // 2 * 2]
     f, H = C.forces("kick")
     e = (f + H) / np.hypot(*(f + H))                                # the way the arm is pushed: arm on pin, pin on plates
     ids = [np.unique(T[B == b]) for b in range(3)]
-    r0, r2 = np.hypot(*(X[:, :2] - e * (G.R_ARM - G.R_PIN + G.R_PLATE - G.R_PIN + .001)).T), np.hypot(*X[:, :2].T)
+    SH = e * (G.R_ARM - G.R_PIN + G.R_PLATE - G.R_PIN + .001)       # arm's hole centre as solved: every play closed the way of the push
+    r0, r2 = np.hypot(*(X[:, :2] - SH).T), np.hypot(*X[:, :2].T)
     arm, pin, pla = ids
     hub = arm[(r0[arm] > 3.6) & (r0[arm] < 5.75) & (X[arm, 2] < -6.0)]                              # hub metal away from the hole
     ring = pla[r2[pla] > 5]
     wall_a = arm[(np.abs(r0[arm] - G.R_ARM) < .004) & (X[arm, 2] > -10.35)]
-    wall_a = np.union1d(wall_a, arm[(r0[arm] < G.R_ARM + .31) & (X[arm, 2] > -6.42) & (r0[arm] > G.R_ARM - .01)])
     wall_p = pla[np.abs(r2[pla] - G.R_PLATE) < .004]
     rows = []
     pe = lambda s: s["PE" if "PE" in s else "PEEQ"][:, 0]  # noqa: E731
 
-    def body_move(k, U, at):
-        t, w = rigid(X[k], U[k])
-        return t + np.cross(w, at)
-    mouth = np.array([0., 0., -6.05])                               # where arm and plates meet
     for i, s in enumerate(S):
         # let off: what 15 % of the load still bends is taken away with the elastic way back from full load (straight line to no load)
         U = s["DISP"] if i % 2 == 0 else s["DISP"] - LOW / (1 - LOW) * (S[i - 1]["DISP"] - s["DISP"])
         row = dict(slip=i // 2 + 1, load="let off" if i % 2 else "full")
-        dU = U                                                      # the drawn geometry starts with every play closed the way of the push
-        row["arm_against_body_um"] = round(1e3 * float((body_move(hub, dU, mouth) - body_move(ring, dU, mouth))[:2] @ e), 2)      # added play of the hinge, along the push, at the joint
-        row["arm_leans_mrad"] = [round(1e3 * float(v), 3) for v in (rigid(X[hub], dU[hub])[1] - rigid(X[ring], dU[ring])[1])]
-        for nm, w, ref, c0 in (("arm", wall_a, hub, e * .029), ("plate", wall_p, ring, e * 0)):
+        for nm, w, ref, c0 in (("arm", wall_a, hub, SH), ("plate", wall_p, ring, 0 * SH)):
             t, q = rigid(X[ref], U[ref])
             V = U[w] - t - np.cross(np.broadcast_to(q, (len(w), 3)), X[w])
             rad = X[w, :2] - c0
             rad /= np.hypot(*rad.T)[:, None]
             g = (V[:, :2] * rad).sum(1)                             # wall moved outward = hole larger
             j = int(np.argmax(g))
-            row[nm] = dict(hole_wall_out_um=round(1e3 * float(g[j]), 2), at=X[w[j]].round(2).tolist())
-            for a, b in ((0, .5), (.5, 1), (1, 2)):
-                zz = np.abs(X[w, 2] - (-6.1 if nm == "arm" else -6.0))
-                k = (zz >= a) & (zz <= b)
-                if k.any():
-                    row[nm][f"{a} to {b} mm from the edge, um"] = round(1e3 * float(g[k].max()), 2)
+            row[nm] = dict(hole_wall_out_um=round(1e3 * float(g[j]), 2), at=X[w[j]].round(2).tolist())      # largest anywhere on the hole's wall
+            way = -e if nm == "arm" else e                          # side of the hole that is pressed
+            near = (rad @ way) > np.cos(np.radians(25))
+            dz = np.abs(X[w, 2] - (-6.4 if nm == "arm" else -6.0))
+            for lo, hi in ((0, .35), (.35, .8), (.8, 1.5), (1.5, 2.5)):
+                k = near & (dz >= lo) & (dz < hi)
+                row[nm][f"mean {lo} to {hi} mm in, um"] = round(1e3 * float(g[k].mean()), 2) if k.any() else None
             P = pe(s)[ids[0 if nm == "arm" else 2]]
             row[nm]["plastic_strain_pct"] = round(100 * float(P.max()), 3)
             row[nm]["strain_at"] = X[ids[0 if nm == "arm" else 2][int(P.argmax())]].round(2).tolist()
@@ -155,13 +151,13 @@ def read(arg):
         row["pin_vm_MPa"] = round(float(ccx.von_mises(s["STRESS"])[pin].max()), 1)
         rows.append(row)
     db = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    q = json.loads((d / "done.json").read_text())
+    q = {"stopped": (d / "stopped.txt").read_text()} if stopped else json.loads((d / "done.json").read_text())
     db[arg] = dict(label="simulated, elastic-plastic, " + RULE[arg.split(":")[1]][0].split("=")[-1].lower().replace("*plastic", "isotropic") + " hardening", folder=d.name, nodes=len(X), solve=q,
                    push_direction=e.round(4).tolist(), states=rows)
     OUT.write_text(json.dumps(db, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(arg, d.name)
     for r in rows:
-        print("  ", r["slip"], r["load"], "arm-body um", r["arm_against_body_um"], "| arm", r["arm"]["hole_wall_out_um"], r["arm"]["plastic_strain_pct"], "%", r["arm"]["vm_MPa"], "| plate", r["plate"]["hole_wall_out_um"],
+        print("  ", r["slip"], r["load"], "| arm", r["arm"]["hole_wall_out_um"], r["arm"]["mean 0 to 0.35 mm in, um"], r["arm"]["plastic_strain_pct"], "%", r["arm"]["vm_MPa"], "| plate", r["plate"]["hole_wall_out_um"], r["plate"]["mean 0 to 0.35 mm in, um"],
               r["plate"]["plastic_strain_pct"], "%", r["plate"]["vm_MPa"], "| pin", r["pin_vm_MPa"], flush=True)
 
 
