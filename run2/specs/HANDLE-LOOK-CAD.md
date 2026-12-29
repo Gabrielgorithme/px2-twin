@@ -5,7 +5,8 @@ Gabriel asked for it on 12-28 (see HANDLE-LOOK). "Don't wait for me for CAD" (12
 
 ## Inputs to use, not re-derive
 - `docs/handoffs/HANDLE-LOOK.md` (sizes per feature, STEPs), the second look at it in `C:/PX2work/scratch/handle_look/CHECK.md` if it exists, `docs/cad/HANDLE-EASY-CAD/` (scripts that drew the parts), `run2/lock/6_solidworks.md`
-- `docs/handoffs/HANDLE-KEY-SEAT.md`: if it changes the key or its slots, those sizes go in here too
+- HANDLE-KEY-SEAT (does the key lock tight on both sides?) is still solving, about an hour more. Don't wait for it: do the bow piece, screws and cam mates first, the halves and key last. The coordinator writes to you if key or slots change; without word by the time everything else is saved, finish.
+- `CHECK.md` above is being written now (12-29 02:50): it is there by the time your copy is done; read it before his files change
 
 ## Files
 - Change in his CAD: only the handle parts HANDLE-LOOK names, and the assemblies that hold them; `docs/cad/HANDLE-LOOK-CAD/`, change records with their lines in `classification.json`

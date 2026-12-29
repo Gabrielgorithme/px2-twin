@@ -3715,6 +3715,7 @@
    "needs_sw": "read",
    "priority": 10,
    "deps": [
+    "HANDLE-KEY-SEAT",
     "HANDLE-LOOK-CAD",
     "POSTS-SCREWS-CAD",
     "BOW-EDITS-CAD",
@@ -3722,6 +3723,7 @@
     "TENSIONER-CHAMFER-CAD"
    ],
    "dep_reason": {
+    "HANDLE-KEY-SEAT": "whether key or slots still change",
     "HANDLE-LOOK-CAD": "the handle's soft edges come in with the same read",
     "POSTS-SCREWS-CAD": "the posts and screws it reads in",
     "OTHER-EDGES-CAD": "changes parts the twin shows",
@@ -4205,12 +4207,10 @@
    "needs_sw": "edit",
    "priority": 24,
    "deps": [
-    "HANDLE-KEY-SEAT",
     "HANDLE-LOOK",
     "POSTS-SCREWS-CAD"
    ],
    "dep_reason": {
-    "HANDLE-KEY-SEAT": "a change of key or slots goes in with it",
     "HANDLE-LOOK": "the shapes that passed",
     "POSTS-SCREWS-CAD": "saves A. Handles and PX2 first"
    },
