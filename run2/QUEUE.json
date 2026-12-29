@@ -4270,10 +4270,10 @@
    "acceptance": [
     "Saved with 0 errors, lip within 0.01 mm of the solved form, key's travel free, picture old against new."
    ],
-   "est_h": 0.7,
+   "est_h": 1.2,
    "mem_class": "medium",
    "test_budget_min": 10,
-   "audit": "light"
+   "audit": "quick"
   }
  ]
 }

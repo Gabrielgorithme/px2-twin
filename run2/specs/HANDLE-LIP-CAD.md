@@ -8,7 +8,7 @@ The key that locks the folding handle hangs on a small hook of the bow body (`Ha
 - `docs/cad/HANDLE-LOOK-CAD/CHANGE_LOG.md`: state of the handle's files, and the script that saves PX2 and reads both cams' places before and after
 
 ## Files
-- Change in his CAD: `HandleMiddle`, and the assemblies that hold it only if they ask for it; `docs/cad/HANDLE-LIP-CAD/`, change records with their lines in `classification.json`
+- Change in his CAD: `HandleMiddle`, the cam mates of `PX2.SLDASM` in Preload (below), and the other assemblies that hold the part only if they ask for it; `docs/cad/HANDLE-LIP-CAD/`, change records with their lines in `classification.json`
 - Must not change: every other file (hashes before and after), `NutV2`
 
 ## Steps
@@ -18,8 +18,11 @@ The key that locks the folding handle hangs on a small hook of the bow body (`Ha
 4. How the lip is cut: cutter from his list, which of the part's set-ups, how much the form may be off (HANDLE-KEY-SEAT's sensitivity). One line in `docs/handles/fold/mill/PLAN.md`.
 5. Tell COORDINATOR "SolidWorks free", then one small picture old against new, records, handoff.
 
+## PX2, configuration Preload (from HANDLE-LOOK-CAD's audit, 12-29)
+HANDLE-LOOK-CAD gave the cams single-solution mates in Load. In Preload they still hang on the old angle mates (`AnglePreloadCam`, `AnglePreloadRightCam`); in a push test the right cam came back 0.06 mm / 0.28 degrees off. Give Preload the same plane and parallel mate, with the same proof (places within 0.001 mm and 0.001 degrees in both configurations, three saves, reopening, ten changes of configuration, his dragging of lever and carriage as before). Also add to `sw2025`'s save helper a read of both cams' places before and after every save of PX2, that stops the script on a difference, with a test.
+
 ## Size and budget
-- Size: 0.7 agent-hours. Test budget: 10 min. Memory class: medium. needs_sw: edit. Audit tier hint: light
+- Size: 1.2 agent-hours. Test budget: 10 min. Memory class: medium. needs_sw: edit. Audit tier hint: quick
 
 ## Out of scope; stop and park if
 The final form needs a new set-up, or it takes contact away from the key's seat with the handle folded.
