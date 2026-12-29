@@ -47,6 +47,7 @@ Checks: `field_shape check` "91 fields: every shape is the part shown"; export 1
 - 12-29 Decided: cam shot and latched on one density (u under 0.6); dry fire on two.
 - 12-29 Decided: SHOT-SWING is not merged, so the cam pictures do not carry the string's second swing after a shot (post, u 0.74 fatigue, CAD-RESYNC-BOW). That stays its own row.
 - 12-29 Decided: sear and trigger fields are named `_saved_1229` (`manifest.d/BOW-FIELDS.json`); the others keep their names. Old files: `data/fe_fields/_archive/BOW-FIELDS_superseded/`.
+- 12-29 Decided: the cam's strength rows now read the new solves beside the old, the largest counts (`effort_src.json`, `rows.json`); four rise: post lug +3.3 %, hole wall +1.5 % (dry fire u 0.99, inside the cam's accepted mark), cable foot +0.2 % (yield and fatigue). The string post's neck was not solved with the dot for the dry fire's string pull; at the shot's load it reads the same (131.7 MPa).
 - 12-29 Test edits, old -> new, all following the new solves:
   - `test_field_shape.py`: list of allowed older shapes, 12 parts -> empty; `test_view_mesh.py`: `OLDER_SHAPE` -> empty; `test_fe_pick.py`: sear label "older shape" -> none.
   - `test_fe_cock.py`: outer plate pin 24b75513765727be, flank masked, 137.86 quoted -> 41fc07aec8bffb47, nothing masked, 135.9; the temporary shape-mismatch allowance of CAD-RESYNC-BOW removed (stricter).

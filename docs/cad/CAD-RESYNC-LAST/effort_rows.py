@@ -53,12 +53,12 @@ def cam_row(rid, region, check, load, tag_note, fatigue=False, only=None):
     """The solve that gives the most stress per newton of the row's load, so the line is never under the other one."""
     cases = [only] if only else ["shot", "neck" if load == "Tp_N" else "cable"]
     c = max(cases, key=lambda k: E["cam"][k]["MPa"][region] / E["cam"][k][load])
-    a, b = E["cam"][c]["both_meshes"][region]
+    vals = " / ".join(f"{v:.0f}" for v in E["cam"][c]["both_meshes"][region])
     src = {"shot": "190 gr shot, string 646 / cable 1416 N", "neck": "string's first dry-fire peak, string 2630 / cable 2170 N", "cable": "cable's dry-fire peak, cable 5050 N"}[c]
     when = "bolt shots, 25 000 cycles: linear" if fatigue else ("shots 154 / 250 / 400 gr and dry fire: linear")
     return row(rid, CAMS, check + (", fatigue over 25 000 shots" if fatigue else ", yield"), load,
                {"kind": "json_point", "stress": [SRC, ["cam", c, "MPa", region]], "load": [SRC, ["cam", c, load]]}, SRC, f"cam.{c}.MPa.{region} / {load}",
-               f"simulated (3D FE of the cam saved 12-24; two meshes {a:.0f} / {b:.0f} MPa)", f"{when} in the {'string' if load == 'Tp_N' else 'cable'}'s load, from the solve at the {src}", tag_note, fatigue)
+               f"simulated (3D FE of the cam saved 12-24" + (", then with Gabriel's dot; meshes " if len(E["cam"][c]["fe_keys"]) > 2 else "; two meshes ") + f"{vals} MPa)", f"{when} in the {'string' if load == 'Tp_N' else 'cable'}'s load, from the solve at the {src}", tag_note, fatigue)
 
 
 def new_rows():
