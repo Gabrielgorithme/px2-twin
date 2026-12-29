@@ -1,0 +1,798 @@
+{
+ "label": "simulated, geometry (twin mesh set, surface points)",
+ "lever_range_deg": [
+  -139.68853810244684,
+  -7.00257444088762
+ ],
+ "least_mm": {
+  "lever": [
+   18.62,
+   -23.689
+  ],
+  "midarm": [
+   42.93,
+   -139.689
+  ],
+  "carriage": [
+   139.42,
+   -139.689
+  ]
+ },
+ "least_mm_handle_kept_down": {
+  "lever": [
+   0.01,
+   -123.689
+  ],
+  "midarm": [
+   0.02,
+   -139.689
+  ],
+  "carriage": [
+   63.86,
+   -139.689
+  ]
+ },
+ "own_frame_nodes": [
+  "HandleBowPiece#1",
+  "HandleCheekLeft#1",
+  "HandleCheekRight#1",
+  "HandleLeft#1",
+  "HandleMiddle#1",
+  "HandleRight#1",
+  "M4x30#1",
+  "M4x30#2",
+  "M6x20#1",
+  "M6x20#2",
+  "M6x20#3"
+ ],
+ "rows": [
+  {
+   "lever_deg": -139.689,
+   "lever": 36.43,
+   "lever_handle_kept_down": 0.02,
+   "midarm": 42.93,
+   "midarm_handle_kept_down": 0.02,
+   "carriage": 139.42,
+   "carriage_handle_kept_down": 63.86,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -137.689,
+   "lever": 39.4,
+   "lever_handle_kept_down": 0.05,
+   "midarm": 46.06,
+   "midarm_handle_kept_down": 0.03,
+   "carriage": 140.29,
+   "carriage_handle_kept_down": 64.72,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -135.689,
+   "lever": 42.3,
+   "lever_handle_kept_down": 0.02,
+   "midarm": 48.92,
+   "midarm_handle_kept_down": 0.02,
+   "carriage": 141.14,
+   "carriage_handle_kept_down": 65.55,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -133.689,
+   "lever": 45.12,
+   "lever_handle_kept_down": 0.03,
+   "midarm": 51.77,
+   "midarm_handle_kept_down": 0.05,
+   "carriage": 142.04,
+   "carriage_handle_kept_down": 66.43,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -131.689,
+   "lever": 47.86,
+   "lever_handle_kept_down": 0.02,
+   "midarm": 55.01,
+   "midarm_handle_kept_down": 0.07,
+   "carriage": 143.13,
+   "carriage_handle_kept_down": 67.49,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -129.689,
+   "lever": 50.51,
+   "lever_handle_kept_down": 0.02,
+   "midarm": 57.62,
+   "midarm_handle_kept_down": 0.04,
+   "carriage": 144.06,
+   "carriage_handle_kept_down": 68.41,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -127.689,
+   "lever": 53.03,
+   "lever_handle_kept_down": 0.03,
+   "midarm": 60.54,
+   "midarm_handle_kept_down": 0.07,
+   "carriage": 145.16,
+   "carriage_handle_kept_down": 69.49,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -125.689,
+   "lever": 55.47,
+   "lever_handle_kept_down": 0.04,
+   "midarm": 63.51,
+   "midarm_handle_kept_down": 0.04,
+   "carriage": 146.36,
+   "carriage_handle_kept_down": 70.66,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -123.689,
+   "lever": 57.81,
+   "lever_handle_kept_down": 0.01,
+   "midarm": 65.28,
+   "midarm_handle_kept_down": 0.04,
+   "carriage": 147.11,
+   "carriage_handle_kept_down": 71.4,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -121.689,
+   "lever": 60.06,
+   "lever_handle_kept_down": 0.04,
+   "midarm": 70.32,
+   "midarm_handle_kept_down": 0.09,
+   "carriage": 149.41,
+   "carriage_handle_kept_down": 73.65,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -119.689,
+   "lever": 62.16,
+   "lever_handle_kept_down": 0.02,
+   "midarm": 72.1,
+   "midarm_handle_kept_down": 0.08,
+   "carriage": 150.28,
+   "carriage_handle_kept_down": 74.51,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -117.689,
+   "lever": 64.17,
+   "lever_handle_kept_down": 0.04,
+   "midarm": 72.1,
+   "midarm_handle_kept_down": 0.08,
+   "carriage": 150.28,
+   "carriage_handle_kept_down": 74.51,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -115.689,
+   "lever": 66.07,
+   "lever_handle_kept_down": 0.03,
+   "midarm": 79.7,
+   "midarm_handle_kept_down": 2.83,
+   "carriage": 154.41,
+   "carriage_handle_kept_down": 78.56,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -113.689,
+   "lever": 67.86,
+   "lever_handle_kept_down": 0.02,
+   "midarm": 83.15,
+   "midarm_handle_kept_down": 6.39,
+   "carriage": 156.5,
+   "carriage_handle_kept_down": 80.63,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -111.689,
+   "lever": 69.51,
+   "lever_handle_kept_down": 0.02,
+   "midarm": 83.15,
+   "midarm_handle_kept_down": 6.39,
+   "carriage": 156.5,
+   "carriage_handle_kept_down": 80.63,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -109.689,
+   "lever": 71.04,
+   "lever_handle_kept_down": 0.05,
+   "midarm": 86.07,
+   "midarm_handle_kept_down": 9.43,
+   "carriage": 158.4,
+   "carriage_handle_kept_down": 82.5,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -107.689,
+   "lever": 72.48,
+   "lever_handle_kept_down": 0.04,
+   "midarm": 91.68,
+   "midarm_handle_kept_down": 15.37,
+   "carriage": 162.4,
+   "carriage_handle_kept_down": 86.44,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -105.689,
+   "lever": 73.82,
+   "lever_handle_kept_down": 0.08,
+   "midarm": 92.11,
+   "midarm_handle_kept_down": 15.83,
+   "carriage": 162.72,
+   "carriage_handle_kept_down": 86.76,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -103.689,
+   "lever": 75.05,
+   "lever_handle_kept_down": 0.07,
+   "midarm": 97.89,
+   "midarm_handle_kept_down": 22.05,
+   "carriage": 167.4,
+   "carriage_handle_kept_down": 91.38,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -101.689,
+   "lever": 76.09,
+   "lever_handle_kept_down": 0.27,
+   "midarm": 97.89,
+   "midarm_handle_kept_down": 22.05,
+   "carriage": 167.4,
+   "carriage_handle_kept_down": 91.38,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -99.689,
+   "lever": 77.01,
+   "lever_handle_kept_down": 0.64,
+   "midarm": 102.35,
+   "midarm_handle_kept_down": 26.88,
+   "carriage": 171.4,
+   "carriage_handle_kept_down": 95.33,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -97.689,
+   "lever": 77.8,
+   "lever_handle_kept_down": 1.08,
+   "midarm": 102.35,
+   "midarm_handle_kept_down": 26.88,
+   "carriage": 171.4,
+   "carriage_handle_kept_down": 95.33,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -95.689,
+   "lever": 78.44,
+   "lever_handle_kept_down": 1.44,
+   "midarm": 106.45,
+   "midarm_handle_kept_down": 31.35,
+   "carriage": 175.39,
+   "carriage_handle_kept_down": 99.29,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -93.689,
+   "lever": 78.89,
+   "lever_handle_kept_down": 1.87,
+   "midarm": 110.25,
+   "midarm_handle_kept_down": 35.53,
+   "carriage": 179.39,
+   "carriage_handle_kept_down": 103.25,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -91.689,
+   "lever": 79.27,
+   "lever_handle_kept_down": 2.14,
+   "midarm": 112.04,
+   "midarm_handle_kept_down": 37.5,
+   "carriage": 181.38,
+   "carriage_handle_kept_down": 105.22,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -89.689,
+   "lever": 79.64,
+   "lever_handle_kept_down": 2.39,
+   "midarm": 114.89,
+   "midarm_handle_kept_down": 40.63,
+   "carriage": 184.7,
+   "carriage_handle_kept_down": 108.51,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -87.689,
+   "lever": 79.95,
+   "lever_handle_kept_down": 2.71,
+   "midarm": 117.6,
+   "midarm_handle_kept_down": 43.61,
+   "carriage": 188.02,
+   "carriage_handle_kept_down": 111.81,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -85.689,
+   "lever": 80.3,
+   "lever_handle_kept_down": 3.05,
+   "midarm": 119.29,
+   "midarm_handle_kept_down": 45.48,
+   "carriage": 190.18,
+   "carriage_handle_kept_down": 113.95,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -83.689,
+   "lever": 80.64,
+   "lever_handle_kept_down": 3.42,
+   "midarm": 122.65,
+   "midarm_handle_kept_down": 49.12,
+   "carriage": 194.66,
+   "carriage_handle_kept_down": 118.4,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -81.689,
+   "lever": 81.02,
+   "lever_handle_kept_down": 3.83,
+   "midarm": 125.03,
+   "midarm_handle_kept_down": 51.68,
+   "carriage": 197.98,
+   "carriage_handle_kept_down": 121.7,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -79.689,
+   "lever": 81.42,
+   "lever_handle_kept_down": 4.27,
+   "midarm": 127.09,
+   "midarm_handle_kept_down": 53.87,
+   "carriage": 200.97,
+   "carriage_handle_kept_down": 124.67,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -77.689,
+   "lever": 81.85,
+   "lever_handle_kept_down": 4.71,
+   "midarm": 129.52,
+   "midarm_handle_kept_down": 56.4,
+   "carriage": 204.63,
+   "carriage_handle_kept_down": 128.3,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -75.689,
+   "lever": 82.3,
+   "lever_handle_kept_down": 5.16,
+   "midarm": 131.66,
+   "midarm_handle_kept_down": 58.58,
+   "carriage": 207.95,
+   "carriage_handle_kept_down": 131.6,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -73.689,
+   "lever": 82.75,
+   "lever_handle_kept_down": 5.6,
+   "midarm": 133.74,
+   "midarm_handle_kept_down": 60.63,
+   "carriage": 211.27,
+   "carriage_handle_kept_down": 134.9,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -71.689,
+   "lever": 83.22,
+   "lever_handle_kept_down": 6.1,
+   "midarm": 135.76,
+   "midarm_handle_kept_down": 62.56,
+   "carriage": 214.59,
+   "carriage_handle_kept_down": 138.2,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -69.689,
+   "lever": 83.72,
+   "lever_handle_kept_down": 6.63,
+   "midarm": 137.72,
+   "midarm_handle_kept_down": 64.36,
+   "carriage": 217.91,
+   "carriage_handle_kept_down": 141.51,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -67.689,
+   "lever": 84.24,
+   "lever_handle_kept_down": 7.16,
+   "midarm": 140.39,
+   "midarm_handle_kept_down": 66.74,
+   "carriage": 222.56,
+   "carriage_handle_kept_down": 146.13,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -65.689,
+   "lever": 84.78,
+   "lever_handle_kept_down": 7.69,
+   "midarm": 142.41,
+   "midarm_handle_kept_down": 68.55,
+   "carriage": 226.21,
+   "carriage_handle_kept_down": 149.77,
+   "fixed_parts_to_grip": 8.59,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -63.689,
+   "lever": 85.54,
+   "lever_handle_kept_down": 8.22,
+   "midarm": 144.42,
+   "midarm_handle_kept_down": 70.13,
+   "carriage": 229.53,
+   "carriage_handle_kept_down": 153.07,
+   "fixed_parts_to_grip": 8.8,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -61.689,
+   "lever": 87.11,
+   "lever_handle_kept_down": 8.78,
+   "midarm": 147.49,
+   "midarm_handle_kept_down": 71.91,
+   "carriage": 233.35,
+   "carriage_handle_kept_down": 156.87,
+   "fixed_parts_to_grip": 9.79,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -59.689,
+   "lever": 87.76,
+   "lever_handle_kept_down": 9.36,
+   "midarm": 151.59,
+   "midarm_handle_kept_down": 73.96,
+   "carriage": 237.83,
+   "carriage_handle_kept_down": 161.34,
+   "fixed_parts_to_grip": 11.43,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -57.689,
+   "lever": 88.39,
+   "lever_handle_kept_down": 9.95,
+   "midarm": 155.6,
+   "midarm_handle_kept_down": 75.43,
+   "carriage": 241.16,
+   "carriage_handle_kept_down": 164.65,
+   "fixed_parts_to_grip": 13.47,
+   "nearest_fixed": "SliderBody_MidPlate2#2"
+  },
+  {
+   "lever_deg": -55.689,
+   "lever": 89.02,
+   "lever_handle_kept_down": 10.54,
+   "midarm": 158.82,
+   "midarm_handle_kept_down": 76.9,
+   "carriage": 244.47,
+   "carriage_handle_kept_down": 167.95,
+   "fixed_parts_to_grip": 15.77,
+   "nearest_fixed": "SliderBody_MidPlate2#2"
+  },
+  {
+   "lever_deg": -53.689,
+   "lever": 89.67,
+   "lever_handle_kept_down": 11.14,
+   "midarm": 160.19,
+   "midarm_handle_kept_down": 78.35,
+   "carriage": 247.79,
+   "carriage_handle_kept_down": 171.26,
+   "fixed_parts_to_grip": 18.08,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -51.689,
+   "lever": 90.31,
+   "lever_handle_kept_down": 11.77,
+   "midarm": 162.2,
+   "midarm_handle_kept_down": 80.5,
+   "carriage": 252.77,
+   "carriage_handle_kept_down": 176.23,
+   "fixed_parts_to_grip": 20.31,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -49.689,
+   "lever": 90.95,
+   "lever_handle_kept_down": 12.39,
+   "midarm": 163.5,
+   "midarm_handle_kept_down": 81.92,
+   "carriage": 256.1,
+   "carriage_handle_kept_down": 179.54,
+   "fixed_parts_to_grip": 22.29,
+   "nearest_fixed": "SliderBody_MidPlate2#2"
+  },
+  {
+   "lever_deg": -47.689,
+   "lever": 91.61,
+   "lever_handle_kept_down": 13.02,
+   "midarm": 164.79,
+   "midarm_handle_kept_down": 83.34,
+   "carriage": 259.43,
+   "carriage_handle_kept_down": 182.85,
+   "fixed_parts_to_grip": 23.91,
+   "nearest_fixed": "SliderBody_MidPlate2#2"
+  },
+  {
+   "lever_deg": -45.689,
+   "lever": 92.19,
+   "lever_handle_kept_down": 13.66,
+   "midarm": 166.05,
+   "midarm_handle_kept_down": 84.73,
+   "carriage": 262.73,
+   "carriage_handle_kept_down": 186.16,
+   "fixed_parts_to_grip": 25.11,
+   "nearest_fixed": "SliderBody_MidPlate2#2"
+  },
+  {
+   "lever_deg": -43.689,
+   "lever": 92.68,
+   "lever_handle_kept_down": 14.29,
+   "midarm": 167.19,
+   "midarm_handle_kept_down": 85.99,
+   "carriage": 265.74,
+   "carriage_handle_kept_down": 189.14,
+   "fixed_parts_to_grip": 25.77,
+   "nearest_fixed": "SliderBody_MidPlate2#2"
+  },
+  {
+   "lever_deg": -41.689,
+   "lever": 92.98,
+   "lever_handle_kept_down": 14.92,
+   "midarm": 168.55,
+   "midarm_handle_kept_down": 87.49,
+   "carriage": 269.4,
+   "carriage_handle_kept_down": 192.78,
+   "fixed_parts_to_grip": 25.9,
+   "nearest_fixed": "SliderBody_MidPlate2#2"
+  },
+  {
+   "lever_deg": -39.689,
+   "lever": 93.2,
+   "lever_handle_kept_down": 15.55,
+   "midarm": 169.74,
+   "midarm_handle_kept_down": 88.81,
+   "carriage": 272.7,
+   "carriage_handle_kept_down": 196.09,
+   "fixed_parts_to_grip": 23.9,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -37.689,
+   "lever": 93.27,
+   "lever_handle_kept_down": 16.16,
+   "midarm": 153.47,
+   "midarm_handle_kept_down": 89.46,
+   "carriage": 274.36,
+   "carriage_handle_kept_down": 197.75,
+   "fixed_parts_to_grip": 17.23,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -35.689,
+   "lever": 80.63,
+   "lever_handle_kept_down": 16.69,
+   "midarm": 131.06,
+   "midarm_handle_kept_down": 90.76,
+   "carriage": 253.91,
+   "carriage_handle_kept_down": 201.06,
+   "fixed_parts_to_grip": 10.92,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -33.689,
+   "lever": 59.21,
+   "lever_handle_kept_down": 17.15,
+   "midarm": 114.02,
+   "midarm_handle_kept_down": 92.08,
+   "carriage": 236.41,
+   "carriage_handle_kept_down": 204.37,
+   "fixed_parts_to_grip": 4.91,
+   "nearest_fixed": "SliderBody_MidPlate2#2"
+  },
+  {
+   "lever_deg": -31.689,
+   "lever": 41.02,
+   "lever_handle_kept_down": 17.52,
+   "midarm": 102.44,
+   "midarm_handle_kept_down": 92.75,
+   "carriage": 223.21,
+   "carriage_handle_kept_down": 206.03,
+   "fixed_parts_to_grip": 0.77,
+   "nearest_fixed": "SliderBody_MidPlate2#2"
+  },
+  {
+   "lever_deg": -29.689,
+   "lever": 28.01,
+   "lever_handle_kept_down": 17.8,
+   "midarm": 97.94,
+   "midarm_handle_kept_down": 93.97,
+   "carriage": 217.02,
+   "carriage_handle_kept_down": 209.0,
+   "fixed_parts_to_grip": 0.55,
+   "nearest_fixed": "SliderBody_MidPlate2#2"
+  },
+  {
+   "lever_deg": -27.689,
+   "lever": 21.65,
+   "lever_handle_kept_down": 18.06,
+   "midarm": 96.75,
+   "midarm_handle_kept_down": 95.2,
+   "carriage": 215.18,
+   "carriage_handle_kept_down": 211.93,
+   "fixed_parts_to_grip": 0.55,
+   "nearest_fixed": "SliderBody_MidPlate2#2"
+  },
+  {
+   "lever_deg": -25.689,
+   "lever": 19.51,
+   "lever_handle_kept_down": 18.3,
+   "midarm": 96.3,
+   "midarm_handle_kept_down": 95.81,
+   "carriage": 214.2,
+   "carriage_handle_kept_down": 213.32,
+   "fixed_parts_to_grip": 0.45,
+   "nearest_fixed": "SliderBody_MidPlate2#1"
+  },
+  {
+   "lever_deg": -23.689,
+   "lever": 18.62,
+   "lever_handle_kept_down": 18.53,
+   "midarm": 96.98,
+   "midarm_handle_kept_down": 96.95,
+   "carriage": 215.91,
+   "carriage_handle_kept_down": 215.85,
+   "fixed_parts_to_grip": 0.31,
+   "nearest_fixed": "SliderBody_MidPlate2#2"
+  },
+  {
+   "lever_deg": -21.689,
+   "lever": 18.69,
+   "lever_handle_kept_down": 18.69,
+   "midarm": 97.94,
+   "midarm_handle_kept_down": 97.94,
+   "carriage": 218.04,
+   "carriage_handle_kept_down": 218.04,
+   "fixed_parts_to_grip": 0.23,
+   "nearest_fixed": "MirrorSliderBody_OutPlateV2#1"
+  },
+  {
+   "lever_deg": -19.689,
+   "lever": 18.84,
+   "lever_handle_kept_down": 18.84,
+   "midarm": 98.85,
+   "midarm_handle_kept_down": 98.85,
+   "carriage": 219.89,
+   "carriage_handle_kept_down": 219.89,
+   "fixed_parts_to_grip": 0.23,
+   "nearest_fixed": "MirrorSliderBody_OutPlateV2#1"
+  },
+  {
+   "lever_deg": -17.689,
+   "lever": 18.96,
+   "lever_handle_kept_down": 18.96,
+   "midarm": 99.63,
+   "midarm_handle_kept_down": 99.63,
+   "carriage": 221.46,
+   "carriage_handle_kept_down": 221.46,
+   "fixed_parts_to_grip": 0.23,
+   "nearest_fixed": "MirrorSliderBody_OutPlateV2#1"
+  },
+  {
+   "lever_deg": -15.689,
+   "lever": 19.06,
+   "lever_handle_kept_down": 19.06,
+   "midarm": 100.31,
+   "midarm_handle_kept_down": 100.31,
+   "carriage": 222.8,
+   "carriage_handle_kept_down": 222.8,
+   "fixed_parts_to_grip": 0.23,
+   "nearest_fixed": "MirrorSliderBody_OutPlateV2#1"
+  },
+  {
+   "lever_deg": -13.689,
+   "lever": 19.12,
+   "lever_handle_kept_down": 19.12,
+   "midarm": 100.93,
+   "midarm_handle_kept_down": 100.93,
+   "carriage": 223.94,
+   "carriage_handle_kept_down": 223.94,
+   "fixed_parts_to_grip": 0.23,
+   "nearest_fixed": "MirrorSliderBody_OutPlateV2#1"
+  },
+  {
+   "lever_deg": -11.689,
+   "lever": 19.14,
+   "lever_handle_kept_down": 19.14,
+   "midarm": 101.53,
+   "midarm_handle_kept_down": 101.53,
+   "carriage": 224.93,
+   "carriage_handle_kept_down": 224.93,
+   "fixed_parts_to_grip": 0.23,
+   "nearest_fixed": "MirrorSliderBody_OutPlateV2#1"
+  },
+  {
+   "lever_deg": -9.689,
+   "lever": 19.14,
+   "lever_handle_kept_down": 19.14,
+   "midarm": 102.28,
+   "midarm_handle_kept_down": 102.28,
+   "carriage": 226.21,
+   "carriage_handle_kept_down": 226.21,
+   "fixed_parts_to_grip": 0.23,
+   "nearest_fixed": "MirrorSliderBody_OutPlateV2#1"
+  },
+  {
+   "lever_deg": -7.689,
+   "lever": 19.15,
+   "lever_handle_kept_down": 19.15,
+   "midarm": 102.8,
+   "midarm_handle_kept_down": 102.8,
+   "carriage": 226.97,
+   "carriage_handle_kept_down": 226.97,
+   "fixed_parts_to_grip": 0.23,
+   "nearest_fixed": "MirrorSliderBody_OutPlateV2#1"
+  },
+  {
+   "lever_deg": -7.003,
+   "lever": 19.15,
+   "lever_handle_kept_down": 19.15,
+   "midarm": 102.85,
+   "midarm_handle_kept_down": 102.85,
+   "carriage": 227.04,
+   "carriage_handle_kept_down": 227.04,
+   "fixed_parts_to_grip": 0.23,
+   "nearest_fixed": "MirrorSliderBody_OutPlateV2#1"
+  }
+ ]
+}

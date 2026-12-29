@@ -76,8 +76,7 @@ export function staticOverPayload(parts, anim) {
       for (let i = 0; i < n && !why; i++) {
         const a = rigidAngleAt(anim, anim.rigid[d.driver], i);
         if (a === null) continue;
-        const deg = anim.ruleAngle(d, a);
-        const M = poseMatrix({ ...d.pivot, angle_deg: deg }).multiply(poseMatrix({ ...d.pivot, angle_deg: 0 }).invert());
+        const M = anim.ruleMatrix(d, a);
         if (!nearIdentity(M)) why = `rule ${d.id} turns it (sample ${i})`;
       }
       // a rule's matrix is written after the rigid parts' (Animator.update order): it decides for its nodes
