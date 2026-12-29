@@ -1,0 +1,293 @@
+{
+ "label": "simulated (CAD solids, SolidWorks), his saved files",
+ "rows": [
+  {
+   "fold": 65.0,
+   "push": 0.0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2227,
+   "plate_point": [
+    -10.86,
+    5.94,
+    23.05
+   ],
+   "spot": "tooth"
+  },
+  {
+   "fold": 65.0,
+   "push": 0.0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2227,
+   "plate_point": [
+    -10.86,
+    -5.94,
+    23.05
+   ],
+   "spot": "tooth"
+  },
+  {
+   "fold": 65.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1258,
+   "plate_point": [
+    -10.87,
+    6.03,
+    23.03
+   ],
+   "spot": "tooth"
+  },
+  {
+   "fold": 65.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.25,
+   "plate_point": [
+    -21.2,
+    -7.75,
+    10.6
+   ],
+   "spot": "round of the thin part, at the pocket's rim"
+  },
+  {
+   "fold": 65.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "plate_point": [
+    2.58,
+    7.75,
+    10.83
+   ],
+   "spot": "round of the thin part, at the pocket's rim"
+  },
+  {
+   "fold": 65.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1258,
+   "plate_point": [
+    -10.87,
+    -6.03,
+    23.03
+   ],
+   "spot": "tooth"
+  },
+  {
+   "fold": 102.0,
+   "push": 0.0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2331,
+   "plate_point": [
+    0.67,
+    5.92,
+    13.3
+   ],
+   "spot": "tooth"
+  },
+  {
+   "fold": 102.0,
+   "push": 0.0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2331,
+   "plate_point": [
+    0.67,
+    -5.92,
+    13.3
+   ],
+   "spot": "tooth"
+  },
+  {
+   "fold": 102.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.135,
+   "plate_point": [
+    0.65,
+    6.02,
+    13.29
+   ],
+   "spot": "tooth"
+  },
+  {
+   "fold": 102.0,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.2454,
+   "plate_point": [
+    7.22,
+    -7.74,
+    15.36
+   ],
+   "spot": "round of the thin part, at the pocket's rim"
+  },
+  {
+   "fold": 102.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.25,
+   "plate_point": [
+    9.65,
+    7.75,
+    11.69
+   ],
+   "spot": "round of the thin part, at the pocket's rim"
+  },
+  {
+   "fold": 102.0,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.135,
+   "plate_point": [
+    0.65,
+    -6.02,
+    13.29
+   ],
+   "spot": "tooth"
+  },
+  {
+   "fold": 104.0001,
+   "push": 0.0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2178,
+   "plate_point": [
+    3.14,
+    6.54,
+    10.94
+   ],
+   "spot": "tooth"
+  },
+  {
+   "fold": 104.0001,
+   "push": 0.0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1746,
+   "plate_point": [
+    6.37,
+    -7.64,
+    12.76
+   ],
+   "spot": "round of the thin part, at the pocket's rim"
+  },
+  {
+   "fold": 104.0001,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1245,
+   "plate_point": [
+    2.19,
+    6.03,
+    11.09
+   ],
+   "spot": "tooth"
+  },
+  {
+   "fold": 104.0001,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.0938,
+   "plate_point": [
+    6.41,
+    -7.58,
+    12.72
+   ],
+   "spot": "round of the thin part, at the pocket's rim"
+  },
+  {
+   "fold": 104.0001,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2416,
+   "plate_point": [
+    3.21,
+    6.52,
+    10.88
+   ],
+   "spot": "tooth"
+  },
+  {
+   "fold": 104.0001,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1245,
+   "plate_point": [
+    2.19,
+    -6.03,
+    11.09
+   ],
+   "spot": "tooth"
+  },
+  {
+   "fold": 104.1,
+   "push": 0.0,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2083,
+   "plate_point": [
+    3.15,
+    6.53,
+    10.91
+   ],
+   "spot": "tooth"
+  },
+  {
+   "fold": 104.1,
+   "push": 0.0,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1522,
+   "plate_point": [
+    6.37,
+    -7.62,
+    12.74
+   ],
+   "spot": "round of the thin part, at the pocket's rim"
+  },
+  {
+   "fold": 104.1,
+   "push": 0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.1232,
+   "plate_point": [
+    2.21,
+    6.03,
+    11.06
+   ],
+   "spot": "tooth"
+  },
+  {
+   "fold": 104.1,
+   "push": 0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.0733,
+   "plate_point": [
+    6.41,
+    -7.56,
+    12.7
+   ],
+   "spot": "round of the thin part, at the pocket's rim"
+  },
+  {
+   "fold": 104.1,
+   "push": -0.1,
+   "plate": "PlateSliderV3-4",
+   "mm": 0.2324,
+   "plate_point": [
+    3.22,
+    6.51,
+    10.86
+   ],
+   "spot": "tooth"
+  },
+  {
+   "fold": 104.1,
+   "push": -0.1,
+   "plate": "PlateSliderV3_M-2",
+   "mm": 0.1232,
+   "plate_point": [
+    2.21,
+    -6.03,
+    11.06
+   ],
+   "spot": "tooth"
+  }
+ ]
+}
