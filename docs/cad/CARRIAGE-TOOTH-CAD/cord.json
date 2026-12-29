@@ -1,0 +1,62 @@
+{
+ "label": "simulated (geometry)",
+ "string_leg_deg": {
+  "40.8": {
+   "outward_shift_mm": -0.0002,
+   "leaves_at": [
+    -0.83,
+    5.63,
+    19.39
+   ]
+  },
+  "25.8": {
+   "outward_shift_mm": -0.0001,
+   "leaves_at": [
+    -0.51,
+    5.84,
+    19.41
+   ]
+  },
+  "20.8": {
+   "outward_shift_mm": -0.0015,
+   "leaves_at": [
+    -0.42,
+    5.88,
+    19.4
+   ]
+  },
+  "19.8": {
+   "outward_shift_mm": -0.0026,
+   "leaves_at": [
+    -0.42,
+    5.88,
+    19.4
+   ]
+  },
+  "17.8": {
+   "outward_shift_mm": -0.0061,
+   "leaves_at": [
+    -0.42,
+    5.88,
+    19.4
+   ]
+  }
+ },
+ "to_post_mm": {
+  "before": {
+   "cord 2.67": 0.753,
+   "cord 2.85": 0.753,
+   "1 deg flatter": 0.513
+  },
+  "now": {
+   "cord 2.67": 0.753,
+   "cord 2.85": 0.753,
+   "1 deg flatter": 0.513
+  },
+  "tooth thinned as a whole instead": {
+   "cord 2.67": 0.66,
+   "cord 2.85": 0.66,
+   "1 deg flatter": 0.419
+  }
+ }
+}

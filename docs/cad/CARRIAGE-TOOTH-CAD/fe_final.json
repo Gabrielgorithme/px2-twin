@@ -1,0 +1,111 @@
+{
+ "task": "CARRIAGE-TOOTH-CAD",
+ "label": "simulated",
+ "fatigue_MPa": 338.0,
+ "target_u": 0.85,
+ "rows": {
+  "R": {
+   "key": "70d39c82ecc48188",
+   "nodes": 164481,
+   "load_N": [
+    208.7,
+    144.0
+   ],
+   "lane_corner": {
+    "MPa": 262.5,
+    "u": 0.777,
+    "at_B": [
+     4.16,
+     -7.73,
+     9.8
+    ]
+   },
+   "hook_notch": {
+    "MPa": 151.8,
+    "u": 0.449,
+    "at_B": [
+     -2.5,
+     -5.91,
+     18.32
+    ]
+   },
+   "elsewhere": {
+    "MPa": 205.5,
+    "u": 0.608,
+    "at_B": [
+     4.59,
+     -8.35,
+     8.79
+    ]
+   },
+   "overall": {
+    "MPa": 262.5,
+    "u": 0.777,
+    "at_B": [
+     4.16,
+     -7.73,
+     9.8
+    ]
+   },
+   "change_pct": 0.69,
+   "converged": true,
+   "equilibrium_error_pct": 2e-05,
+   "recess": {
+    "MPa": 253.6,
+    "u": 0.75,
+    "at_B": [
+     2.64,
+     -7.5,
+     12.88
+    ]
+   }
+  },
+  "L": {
+   "key": "035e8a2f100a9a8e",
+   "nodes": 115289,
+   "load_N": [
+    208.7,
+    144.0
+   ],
+   "lane_corner": {
+    "MPa": 208.9,
+    "u": 0.618,
+    "at_B": [
+     4.11,
+     7.73,
+     10.0
+    ]
+   },
+   "hook_notch": {
+    "MPa": 152.5,
+    "u": 0.451,
+    "at_B": [
+     -2.53,
+     5.89,
+     18.16
+    ]
+   },
+   "elsewhere": {
+    "MPa": 191.7,
+    "u": 0.567,
+    "at_B": [
+     4.59,
+     8.36,
+     8.81
+    ]
+   },
+   "overall": {
+    "MPa": 208.9,
+    "u": 0.618,
+    "at_B": [
+     4.11,
+     7.73,
+     10.0
+    ]
+   },
+   "change_pct": -0.24,
+   "converged": false,
+   "equilibrium_error_pct": 2e-05
+  }
+ }
+}
