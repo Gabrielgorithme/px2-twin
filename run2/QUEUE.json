@@ -3712,9 +3712,10 @@
    "id": "CAD-RESYNC-BOW",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "read",
+   "needs_sw": "edit",
    "priority": 10,
    "deps": [
+    "HANDLE-LIP-CAD",
     "HANDLE-KEY-SEAT",
     "HANDLE-LOOK-CAD",
     "POSTS-SCREWS-CAD",
@@ -3723,6 +3724,7 @@
     "TENSIONER-CHAMFER-CAD"
    ],
    "dep_reason": {
+    "HANDLE-LIP-CAD": "the last change of a handle part",
     "HANDLE-KEY-SEAT": "whether key or slots still change",
     "HANDLE-LOOK-CAD": "the handle's soft edges come in with the same read",
     "POSTS-SCREWS-CAD": "the posts and screws it reads in",
@@ -4246,6 +4248,31 @@
    "est_h": 3,
    "mem_class": "medium",
    "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "HANDLE-LIP-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 22,
+   "deps": [
+    "HANDLE-KEY-SEAT",
+    "HANDLE-LOOK-CAD"
+   ],
+   "dep_reason": {
+    "HANDLE-KEY-SEAT": "the lip's final form",
+    "HANDLE-LOOK-CAD": "saves the handle's files first"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "SW The handle hook's slightly round lip goes into the CAD",
+   "spec": "run2/specs/HANDLE-LIP-CAD.md",
+   "acceptance": [
+    "Saved with 0 errors, lip within 0.01 mm of the solved form, key's travel free, picture old against new."
+   ],
+   "est_h": 0.7,
+   "mem_class": "medium",
+   "test_budget_min": 10,
    "audit": "light"
   }
  ]

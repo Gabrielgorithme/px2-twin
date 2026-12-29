@@ -1,0 +1,25 @@
+# HANDLE-LIP-CAD: the hook's lip gets its slight round in the CAD
+
+## Why
+The key that locks the folding handle hangs on a small hook of the bow body (`HandleMiddle`). HANDLE-KEY-SEAT found that hook's flat lip over the target in a hard knock with the handle down, and solved a lip that is slightly round. Strength by shape, no added set-up: done without asking (lock, 12-21). Old against new is shown after.
+
+## Inputs to use, not re-derive
+- `docs/handoffs/HANDLE-KEY-SEAT.md`: the final form and its sizes (one curve along the lip with rounded edges, or round both ways)
+- `docs/cad/HANDLE-LOOK-CAD/CHANGE_LOG.md`: state of the handle's files, and the script that saves PX2 and reads both cams' places before and after
+
+## Files
+- Change in his CAD: `HandleMiddle`, and the assemblies that hold it only if they ask for it; `docs/cad/HANDLE-LIP-CAD/`, change records with their lines in `classification.json`
+- Must not change: every other file (hashes before and after), `NutV2`
+
+## Steps
+1. On a copy, then on his file, with a backup. The curve belongs in the sketch or feature that makes the hook if it is one curve; a round is a feature of its own. Sizes named and editable, sketches fully defined.
+2. `Hook_C` (0.3 on the hook's two side edges, HANDLE-LOOK's list) goes in with it if the lip's form leaves room and it takes no tool change; else say why not.
+3. Against the solved form: 0.01 mm on the lip. A. Handles down and folded, PX2 in both configurations: 0 errors, nothing moved, no new clash, both cams in place. The key still passes the hook over its whole travel, and the gap it needs to unlock is not smaller than before.
+4. How the lip is cut: cutter from his list, which of the part's set-ups, how much the form may be off (HANDLE-KEY-SEAT's sensitivity). One line in `docs/handles/fold/mill/PLAN.md`.
+5. Tell COORDINATOR "SolidWorks free", then one small picture old against new, records, handoff.
+
+## Size and budget
+- Size: 0.7 agent-hours. Test budget: 10 min. Memory class: medium. needs_sw: edit. Audit tier hint: light
+
+## Out of scope; stop and park if
+The final form needs a new set-up, or it takes contact away from the key's seat with the handle folded.

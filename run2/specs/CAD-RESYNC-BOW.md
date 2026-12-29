@@ -15,7 +15,7 @@ BOW-EDITS-CAD, OTHER-EDGES-CAD and POSTS-SCREWS-CAD change limb clamps, lever, t
 cad_stale lists none of the changed parts, the loads table is in the handoff, pins changed are shown old against new.
 
 ## Size and budget
-- Size: 3 agent-hours. Test budget: 20 min. Memory class: heavy. needs_sw: read. Audit tier hint: full
+- Size: 3 agent-hours. Test budget: 20 min. Memory class: heavy. needs_sw: edit (12-29: only to get the SolidWorks on this PC, because Winder's doesn't answer; his files are opened read-only and none is saved). Audit tier hint: full
 
 ## Finer checks left by earlier audits (12-28)
 - Knob screw (dry fire u 0.71), cable knob (0.65), rear limb holder (0.65 in the shot): one finer mesh of each governing spot, to confirm they stay under 0.85 (CAD-RESYNC-MOUNT).
