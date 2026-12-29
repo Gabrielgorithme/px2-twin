@@ -128,7 +128,7 @@ def shapes():
             "CableKnob": "same knob, drawn with finer facets in this set", "RearLimbHolder": "same holder, drawn with finer facets in this set"}
     for e, part in F.targets():
         name, k = part.split("#")[0], (part, e["load_case"])
-        base = next((n for n in note if n in name), None)
+        base = "SliderBody_MidPlateV2" if e["load_case"] == "moving_cocking_outplate_E40" else next((n for n in note if n in name), None)
         if base:
             new.append(F.make_row(e, part, mesh_set=SET, note=note[base]))
             continue

@@ -54,8 +54,8 @@
   "MirrorA. Cam",
   "PX2"
  ],
- "n_parts": 269,
- "n_faces": 313294,
+ "n_parts": 237,
+ "n_faces": 288854,
  "parts": [
   {
    "node": "Bolt_B250_B250#1",
@@ -5187,6 +5187,282 @@
    "material_provenance": "assumed"
   },
   {
+   "node": "HandleMiddle#1",
+   "product": "HandleMiddle",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO124",
+   "bbox_B": [
+    [
+     -320.047,
+     -10.6,
+     -28.612
+    ],
+    [
+     -250.646,
+     10.5,
+     23.0
+    ]
+   ],
+   "faces": 1352,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "HandleLeft#1",
+   "product": "HandleLeft",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO125",
+   "bbox_B": [
+    [
+     -324.665,
+     10.5,
+     -126.228
+    ],
+    [
+     -221.16,
+     23.5,
+     23.0
+    ]
+   ],
+   "faces": 10178,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "HandleRight#1",
+   "product": "HandleRight",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO126",
+   "bbox_B": [
+    [
+     -324.665,
+     -23.6,
+     -126.228
+    ],
+    [
+     -221.16,
+     -10.6,
+     23.0
+    ]
+   ],
+   "faces": 10734,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x30#1",
+   "product": "M4x30",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO127",
+   "bbox_B": [
+    [
+     -308.435,
+     -15.6,
+     -3.653
+    ],
+    [
+     -301.453,
+     18.4,
+     3.328
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M6x16#1",
+   "product": "M6x16",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO128",
+   "bbox_B": [
+    [
+     -318.357,
+     10.019,
+     7.387
+    ],
+    [
+     -295.0,
+     19.981,
+     23.38
+    ]
+   ],
+   "faces": 252,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "TopHandle#1",
+   "product": "TopHandle",
+   "occurrence": 1,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO129",
+   "bbox_B": [
+    [
+     -378.233,
+     -45.0,
+     -21.414
+    ],
+    [
+     -306.434,
+     45.0,
+     23.063
+    ]
+   ],
+   "faces": 13498,
+   "material_class": "aluminium",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x30#2",
+   "product": "M4x30",
+   "occurrence": 2,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO130",
+   "bbox_B": [
+    [
+     -282.786,
+     -15.6,
+     9.509
+    ],
+    [
+     -275.805,
+     18.4,
+     16.49
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x30#3",
+   "product": "M4x30",
+   "occurrence": 3,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO131",
+   "bbox_B": [
+    [
+     -293.796,
+     -15.6,
+     -16.767
+    ],
+    [
+     -286.814,
+     18.4,
+     -9.786
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x30#4",
+   "product": "M4x30",
+   "occurrence": 4,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO132",
+   "bbox_B": [
+    [
+     -276.118,
+     -15.6,
+     0.911
+    ],
+    [
+     -269.137,
+     18.4,
+     7.892
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M6x16#2",
+   "product": "M6x16",
+   "occurrence": 2,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO133",
+   "bbox_B": [
+    [
+     -318.357,
+     -4.981,
+     7.387
+    ],
+    [
+     -295.0,
+     4.981,
+     23.38
+    ]
+   ],
+   "faces": 252,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M6x16#3",
+   "product": "M6x16",
+   "occurrence": 3,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO134",
+   "bbox_B": [
+    [
+     -318.357,
+     -19.981,
+     7.387
+    ],
+    [
+     -295.0,
+     -10.019,
+     23.38
+    ]
+   ],
+   "faces": 252,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
+   "node": "M4x30#5",
+   "product": "M4x30",
+   "occurrence": 5,
+   "assembly": "A. Handles",
+   "step_nauo": "NAUO145",
+   "bbox_B": [
+    [
+     -308.198,
+     -15.6,
+     -40.393
+    ],
+    [
+     -301.199,
+     18.4,
+     -33.393
+    ]
+   ],
+   "faces": 236,
+   "material_class": "steel",
+   "sldmat_material": null,
+   "material_provenance": "assumed"
+  },
+  {
    "node": "M4x30#6",
    "product": "M4x30",
    "occurrence": 6,
@@ -5210,1137 +5486,32 @@
    "material_provenance": "assumed"
   },
   {
-   "node": "4x16 Dowel#1",
-   "product": "4x16 Dowel",
+   "node": "HandleSwivel#1",
+   "product": "HandleSwivel",
    "occurrence": 1,
    "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "4x16 Dowel-1",
+   "step_nauo": "NAUO148",
    "bbox_B": [
     [
-     -287.084,
-     -3.55,
-     -23.979
+     -323.704,
+     -14.8,
+     -126.098
     ],
     [
-     -283.087,
-     12.45,
-     -19.983
+     -279.539,
+     15.2,
+     -29.873
     ]
    ],
-   "faces": 164,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "6x20 Dowel M4 Tapped#1",
-   "product": "6x20 Dowel M4 Tapped",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "6x20 Dowel M4 Tapped-1",
-   "bbox_B": [
-    [
-     -283.77,
-     -7.55,
-     -17.709
-    ],
-    [
-     -277.77,
-     12.45,
-     -11.721
-    ]
-   ],
-   "faces": 292,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleBoneLeft#1",
-   "product": "HandleBoneLeft",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleBoneLeft-1",
-   "bbox_B": [
-    [
-     -353.703,
-     4.15,
-     -143.376
-    ],
-    [
-     -250.39,
-     22.102,
-     0.025
-    ]
-   ],
-   "faces": 9566,
+   "faces": 1012,
    "material_class": "aluminium",
-   "sldmat_material": "7075-T6 (SN)",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleBoneRight#1",
-   "product": "HandleBoneRight",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleBoneRight-1",
-   "bbox_B": [
-    [
-     -353.703,
-     -22.73,
-     -143.358
-    ],
-    [
-     -250.391,
-     -4.25,
-     0.025
-    ]
-   ],
-   "faces": 9872,
-   "material_class": "aluminium",
-   "sldmat_material": "7075-T6 (SN)",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleBowPiece#1",
-   "product": "HandleBowPiece",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleBowPiece-1",
-   "bbox_B": [
-    [
-     -353.688,
-     -20.35,
-     -7.168
-    ],
-    [
-     -306.242,
-     20.25,
-     26.116
-    ]
-   ],
-   "faces": 2506,
-   "material_class": "aluminium",
-   "sldmat_material": "7075-T6 (SN)",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleCheekLeft#1",
-   "product": "HandleCheekLeft",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleCheekLeft-1",
-   "bbox_B": [
-    [
-     -313.71,
-     17.1,
-     -3.0
-    ],
-    [
-     -280.195,
-     23.4,
-     16.581
-    ]
-   ],
-   "faces": 958,
-   "material_class": "wood",
-   "sldmat_material": "Teak",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleCheekRight#1",
-   "product": "HandleCheekRight",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleCheekRight-1",
-   "bbox_B": [
-    [
-     -313.71,
-     -23.6,
-     -3.0
-    ],
-    [
-     -280.195,
-     -17.2,
-     16.592
-    ]
-   ],
-   "faces": 982,
-   "material_class": "wood",
-   "sldmat_material": "Teak",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleKey#1",
-   "product": "HandleKey",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleKey-1",
-   "bbox_B": [
-    [
-     -319.859,
-     -14.45,
-     -25.886
-    ],
-    [
-     -281.189,
-     14.35,
-     -4.218
-    ]
-   ],
-   "faces": 1788,
-   "material_class": "aluminium",
-   "sldmat_material": "7075-T6 (SN)",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleLeft#1",
-   "product": "HandleLeft",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleLeft-1",
-   "bbox_B": [
-    [
-     -313.799,
-     10.5,
-     -3.0
-    ],
-    [
-     -221.16,
-     23.5,
-     23.0
-    ]
-   ],
-   "faces": 4100,
-   "material_class": "aluminium",
-   "sldmat_material": "6061-T6 (SS)",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleLever#1",
-   "product": "HandleLever",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleLever-1",
-   "bbox_B": [
-    [
-     -288.874,
-     9.45,
-     -31.094
-    ],
-    [
-     -256.852,
-     15.25,
-     -9.229
-    ]
-   ],
-   "faces": 1844,
-   "material_class": "aluminium",
-   "sldmat_material": "7075-T6 (SN)",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleLinkLong#1",
-   "product": "HandleLinkLong",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleLinkLong-1",
-   "bbox_B": [
-    [
-     -353.695,
-     9.35,
-     -26.371
-    ],
-    [
-     -316.728,
-     14.35,
-     21.989
-    ]
-   ],
-   "faces": 3222,
-   "material_class": "aluminium",
-   "sldmat_material": "7075-T6 (SN)",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleLinkLong#2",
-   "product": "HandleLinkLong",
-   "occurrence": 2,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleLinkLong-2",
-   "bbox_B": [
-    [
-     -353.695,
-     -14.45,
-     -26.371
-    ],
-    [
-     -316.728,
-     -9.45,
-     21.989
-    ]
-   ],
-   "faces": 3272,
-   "material_class": "aluminium",
-   "sldmat_material": "7075-T6 (SN)",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleLinkShort#1",
-   "product": "HandleLinkShort",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleLinkShort-1",
-   "bbox_B": [
-    [
-     -351.792,
-     -4.05,
-     -17.486
-    ],
-    [
-     -327.504,
-     3.95,
-     13.401
-    ]
-   ],
-   "faces": 2446,
-   "material_class": "aluminium",
-   "sldmat_material": "7075-T6 (SN)",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleMiddle#1",
-   "product": "HandleMiddle",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleMiddle-1",
-   "bbox_B": [
-    [
-     -317.541,
-     -7.5,
-     -15.15
-    ],
-    [
-     -250.646,
-     7.4,
-     23.0
-    ]
-   ],
-   "faces": 1072,
-   "material_class": "aluminium",
-   "sldmat_material": "7075-T6 (SN)",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandlePinLong#1",
-   "product": "HandlePinLong",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandlePinLong-1",
-   "bbox_B": [
-    [
-     -350.201,
-     -15.05,
-     10.506
-    ],
-    [
-     -342.21,
-     14.95,
-     18.493
-    ]
-   ],
-   "faces": 268,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandlePinLong#2",
-   "product": "HandlePinLong",
-   "occurrence": 2,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandlePinLong-2",
-   "bbox_B": [
-    [
-     -332.397,
-     -15.05,
-     -16.684
-    ],
-    [
-     -324.407,
-     14.95,
-     -8.696
-    ]
-   ],
-   "faces": 268,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandlePinShort#1",
-   "product": "HandlePinShort",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandlePinShort-1",
-   "bbox_B": [
-    [
-     -338.197,
-     -9.05,
-     2.714
-    ],
-    [
-     -330.199,
-     8.95,
-     10.691
-    ]
-   ],
-   "faces": 140,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandlePinShort#2",
-   "product": "HandlePinShort",
-   "occurrence": 2,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandlePinShort-2",
-   "bbox_B": [
-    [
-     -348.803,
-     -9.05,
-     -14.477
-    ],
-    [
-     -340.805,
-     8.95,
-     -6.5
-    ]
-   ],
-   "faces": 140,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleRight#1",
-   "product": "HandleRight",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleRight-1",
-   "bbox_B": [
-    [
-     -313.799,
-     -23.6,
-     -3.0
-    ],
-    [
-     -221.16,
-     -10.6,
-     23.0
-    ]
-   ],
-   "faces": 4370,
-   "material_class": "aluminium",
-   "sldmat_material": "6061-T6 (SS)",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleSpacer#1",
-   "product": "HandleSpacer",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleSpacer-1",
-   "bbox_B": [
-    [
-     -284.767,
-     -4.25,
-     -48.374
-    ],
-    [
-     -274.772,
-     4.15,
-     -38.384
-    ]
-   ],
-   "faces": 340,
-   "material_class": "aluminium",
-   "sldmat_material": "7075-T6 (SN)",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleSpacer#2",
-   "product": "HandleSpacer",
-   "occurrence": 2,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleSpacer-2",
-   "bbox_B": [
-    [
-     -293.745,
-     -4.25,
-     -72.795
-    ],
-    [
-     -283.75,
-     4.15,
-     -62.805
-    ]
-   ],
-   "faces": 340,
-   "material_class": "aluminium",
-   "sldmat_material": "7075-T6 (SN)",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleSpacer#3",
-   "product": "HandleSpacer",
-   "occurrence": 3,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleSpacer-3",
-   "bbox_B": [
-    [
-     -304.242,
-     -4.25,
-     -105.134
-    ],
-    [
-     -294.248,
-     4.15,
-     -95.144
-    ]
-   ],
-   "faces": 340,
-   "material_class": "aluminium",
-   "sldmat_material": "7075-T6 (SN)",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleSpring#1",
-   "product": "HandleSpring",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleSpring-1",
-   "bbox_B": [
-    [
-     -296.621,
-     -2.548,
-     -14.477
-    ],
-    [
-     -285.802,
-     2.449,
-     -7.515
-    ]
-   ],
-   "faces": 180,
-   "material_class": "steel",
    "sldmat_material": null,
-   "material_provenance": "assumed"
-  },
-  {
-   "node": "HandleSpring#2",
-   "product": "HandleSpring",
-   "occurrence": 2,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleSpring-2",
-   "bbox_B": [
-    [
-     -279.855,
-     -2.55,
-     -28.065
-    ],
-    [
-     -265.122,
-     2.443,
-     -20.27
-    ]
-   ],
-   "faces": 172,
-   "material_class": "steel",
-   "sldmat_material": null,
-   "material_provenance": "assumed"
-  },
-  {
-   "node": "HandleWoodLeft#1",
-   "product": "HandleWoodLeft",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleWoodLeft-1",
-   "bbox_B": [
-    [
-     -319.852,
-     9.15,
-     -133.497
-    ],
-    [
-     -259.307,
-     21.596,
-     -3.471
-    ]
-   ],
-   "faces": 3514,
-   "material_class": "wood",
-   "sldmat_material": "Teak",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleWoodMiddle#1",
-   "product": "HandleWoodMiddle",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleWoodMiddle-1",
-   "bbox_B": [
-    [
-     -321.782,
-     -4.25,
-     -143.494
-    ],
-    [
-     -250.388,
-     3.95,
-     -3.531
-    ]
-   ],
-   "faces": 1098,
-   "material_class": "wood",
-   "sldmat_material": "Teak",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "HandleWoodRight#1",
-   "product": "HandleWoodRight",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "HandleWoodRight-1",
-   "bbox_B": [
-    [
-     -319.852,
-     -21.696,
-     -133.497
-    ],
-    [
-     -259.307,
-     -9.25,
-     -3.471
-    ]
-   ],
-   "faces": 3582,
-   "material_class": "wood",
-   "sldmat_material": "Teak",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "M2.5x3 SetScrew#1",
-   "product": "M2.5x3 SetScrew",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M2.5x3 SetScrew-1",
-   "bbox_B": [
-    [
-     -352.725,
-     10.601,
-     14.576
-    ],
-    [
-     -349.034,
-     13.099,
-     17.975
-    ]
-   ],
-   "faces": 324,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "assumed"
-  },
-  {
-   "node": "M2.5x3 SetScrew#2",
-   "product": "M2.5x3 SetScrew",
-   "occurrence": 2,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M2.5x3 SetScrew-2",
-   "bbox_B": [
-    [
-     -352.725,
-     -13.199,
-     14.576
-    ],
-    [
-     -349.034,
-     -10.701,
-     17.975
-    ]
-   ],
-   "faces": 324,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "assumed"
-  },
-  {
-   "node": "M2.5x3 SetScrew#3",
-   "product": "M2.5x3 SetScrew",
-   "occurrence": 3,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M2.5x3 SetScrew-3",
-   "bbox_B": [
-    [
-     -338.661,
-     10.601,
-     -11.195
-    ],
-    [
-     -334.97,
-     13.099,
-     -7.796
-    ]
-   ],
-   "faces": 324,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "assumed"
-  },
-  {
-   "node": "M2.5x3 SetScrew#4",
-   "product": "M2.5x3 SetScrew",
-   "occurrence": 4,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M2.5x3 SetScrew-4",
-   "bbox_B": [
-    [
-     -338.661,
-     -13.199,
-     -11.195
-    ],
-    [
-     -334.97,
-     -10.701,
-     -7.796
-    ]
-   ],
-   "faces": 324,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "assumed"
-  },
-  {
-   "node": "M2.5x4 SetScrew#1",
-   "product": "M2.5x4 SetScrew",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M2.5x4 SetScrew-1",
-   "bbox_B": [
-    [
-     -335.856,
-     10.6,
-     -12.614
-    ],
-    [
-     -331.232,
-     13.1,
-     -8.863
-    ]
-   ],
-   "faces": 316,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "assumed"
-  },
-  {
-   "node": "M2.5x4 SetScrew#2",
-   "product": "M2.5x4 SetScrew",
-   "occurrence": 2,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M2.5x4 SetScrew-2",
-   "bbox_B": [
-    [
-     -335.856,
-     -13.2,
-     -12.614
-    ],
-    [
-     -331.232,
-     -10.7,
-     -8.863
-    ]
-   ],
-   "faces": 316,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "assumed"
-  },
-  {
-   "node": "M3x3 SetScrew#1",
-   "product": "M3x3 SetScrew",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M3x3 SetScrew-2",
-   "bbox_B": [
-    [
-     -351.237,
-     -1.55,
-     -14.893
-    ],
-    [
-     -347.173,
-     1.45,
-     -10.829
-    ]
-   ],
-   "faces": 328,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "M3x3 SetScrew#2",
-   "product": "M3x3 SetScrew",
-   "occurrence": 2,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M3x3 SetScrew-5",
-   "bbox_B": [
-    [
-     -344.151,
-     -1.55,
-     0.4
-    ],
-    [
-     -340.087,
-     1.45,
-     4.464
-    ]
-   ],
-   "faces": 328,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "M3x4 SetScrew#1",
-   "product": "M3x4 SetScrew",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M3x4 SetScrew-1",
-   "bbox_B": [
-    [
-     -341.51,
-     -1.55,
-     1.824
-    ],
-    [
-     -336.567,
-     1.447,
-     6.362
-    ]
-   ],
-   "faces": 320,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "assumed"
-  },
-  {
-   "node": "M4x30#1",
-   "product": "M4x30",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M4x30-1",
-   "bbox_B": [
-    [
-     -276.125,
-     -15.6,
-     0.911
-    ],
-    [
-     -269.131,
-     18.4,
-     7.901
-    ]
-   ],
-   "faces": 298,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "M4x30#2",
-   "product": "M4x30",
-   "occurrence": 2,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M4x30-3",
-   "bbox_B": [
-    [
-     -282.794,
-     -15.6,
-     9.51
-    ],
-    [
-     -275.8,
-     18.4,
-     16.5
-    ]
-   ],
-   "faces": 298,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "M4x6 FlangeButton#1",
-   "product": "M4x6 FlangeButton",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M4x6 FlangeButton-1",
-   "bbox_B": [
-    [
-     -285.47,
-     6.45,
-     -19.414
-    ],
-    [
-     -276.077,
-     14.65,
-     -10.02
-    ]
-   ],
-   "faces": 600,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "M5x20 LowHead#1",
-   "product": "M5x20 LowHead",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M5x20 LowHead-1",
-   "bbox_B": [
-    [
-     -284.019,
-     -9.85,
-     -47.619
-    ],
-    [
-     -275.528,
-     13.65,
-     -39.126
-    ]
-   ],
-   "faces": 408,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "M5x20 LowHead#2",
-   "product": "M5x20 LowHead",
-   "occurrence": 2,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M5x20 LowHead-2",
-   "bbox_B": [
-    [
-     -292.998,
-     -9.85,
-     -72.04
-    ],
-    [
-     -284.506,
-     13.65,
-     -63.547
-    ]
-   ],
-   "faces": 408,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "M5x20 LowHead#3",
-   "product": "M5x20 LowHead",
-   "occurrence": 3,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M5x20 LowHead-3",
-   "bbox_B": [
-    [
-     -303.495,
-     -9.85,
-     -104.379
-    ],
-    [
-     -295.004,
-     13.65,
-     -95.886
-    ]
-   ],
-   "faces": 408,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "measured"
-  },
-  {
-   "node": "M6x20#1",
-   "product": "M6x20",
-   "occurrence": 1,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M6x20-1",
-   "bbox_B": [
-    [
-     -325.715,
-     9.963,
-     8.96
-    ],
-    [
-     -298.674,
-     19.95,
-     26.549
-    ]
-   ],
-   "faces": 330,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "assumed"
-  },
-  {
-   "node": "M6x20#2",
-   "product": "M6x20",
-   "occurrence": 2,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M6x20-2",
-   "bbox_B": [
-    [
-     -325.715,
-     -5.037,
-     8.96
-    ],
-    [
-     -298.674,
-     4.95,
-     26.549
-    ]
-   ],
-   "faces": 330,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
-   "material_provenance": "assumed"
-  },
-  {
-   "node": "M6x20#3",
-   "product": "M6x20",
-   "occurrence": 3,
-   "assembly": "A. Handles",
-   "step_nauo": null,
-   "cad_component": "M6x20-3",
-   "bbox_B": [
-    [
-     -325.715,
-     -20.037,
-     8.96
-    ],
-    [
-     -298.674,
-     -10.05,
-     26.549
-    ]
-   ],
-   "faces": 330,
-   "material_class": "steel",
-   "sldmat_material": "Alloy Steel",
    "material_provenance": "assumed"
   }
  ],
- "handle": {
-  "task": "CAD-RESYNC-HANDLE",
-  "exports": "data/cad_exports/2026-12-28_CAD-RESYNC-HANDLE",
+ "carried_over": {
+  "from": "px2_2026-12-25",
   "nodes": [
-   "4x16 Dowel#1",
-   "6x20 Dowel M4 Tapped#1",
-   "HandleBoneLeft#1",
-   "HandleBoneRight#1",
-   "HandleBowPiece#1",
-   "HandleCheekLeft#1",
-   "HandleCheekRight#1",
-   "HandleKey#1",
-   "HandleLeft#1",
-   "HandleLever#1",
-   "HandleLinkLong#1",
-   "HandleLinkLong#2",
-   "HandleLinkShort#1",
-   "HandleMiddle#1",
-   "HandlePinLong#1",
-   "HandlePinLong#2",
-   "HandlePinShort#1",
-   "HandlePinShort#2",
-   "HandleRight#1",
-   "HandleSpacer#1",
-   "HandleSpacer#2",
-   "HandleSpacer#3",
-   "HandleSpring#1",
-   "HandleSpring#2",
-   "HandleWoodLeft#1",
-   "HandleWoodMiddle#1",
-   "HandleWoodRight#1",
-   "M2.5x3 SetScrew#1",
-   "M2.5x3 SetScrew#2",
-   "M2.5x3 SetScrew#3",
-   "M2.5x3 SetScrew#4",
-   "M2.5x4 SetScrew#1",
-   "M2.5x4 SetScrew#2",
-   "M3x3 SetScrew#1",
-   "M3x3 SetScrew#2",
-   "M3x4 SetScrew#1",
-   "M4x30#1",
-   "M4x30#2",
-   "M4x6 FlangeButton#1",
-   "M5x20 LowHead#1",
-   "M5x20 LowHead#2",
-   "M5x20 LowHead#3",
-   "M6x20#1",
-   "M6x20#2",
-   "M6x20#3"
-  ],
-  "replaces": [
    "HandleLeft#1",
    "HandleMiddle#1",
    "HandleRight#1",
@@ -6350,11 +5521,12 @@
    "M4x30#3",
    "M4x30#4",
    "M4x30#5",
+   "M4x30#6",
    "M6x16#1",
    "M6x16#2",
    "M6x16#3",
    "TopHandle#1"
   ],
-  "why": "the folding handle's final parts (HANDLE-EASY-CAD, 12-28) in place of the swivel handle; every other node as it was"
+  "why": "the old handle: his CAD has the folding handle, which CAD-RESYNC-HANDLE reads in once its final parts are drawn"
  }
 }

@@ -8350,9 +8350,9 @@
   },
   {
    "derived": "data/meshes/px2_2026-12-27",
-   "what": "the twin's 3D mesh set and FE part map (p2_sized, front page): the 12-27 read, with the folding handle's final parts of 12-28 (docs/cad/CAD-RESYNC-HANDLE/mesh_set.py)",
-   "task": "CAD-RESYNC-MOUNT, CAD-RESYNC-HANDLE",
-   "read_on": "2026-12-29T01:40",
+   "what": "the twin's 3D mesh set and FE part map (p2_sized, front page) from the 12-27 read, with the folding handle left out: its place holds the handle of 12-25 (docs/cad/CAD-RESYNC-MOUNT/mesh_set.py)",
+   "task": "CAD-RESYNC-MOUNT",
+   "read_on": "2026-12-27T20:50",
    "readers": [
     "px2_twin/web/3d (p2_sized)",
     "tools/fe display maps"
@@ -8587,124 +8587,34 @@
      "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
     },
     {
-     "cad": "Components/HandleBoneLeft.SLDPRT",
-     "sha256": "6cb7fbdddb37811db8252b4f9444373c509996736c31a308766053fd3723ae79",
-     "mtime": "2026-12-28 18:41",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
-     "cad": "Components/HandleBoneRight.SLDPRT",
-     "sha256": "01133d2f699a57a489ab68f73ee4395a43f6308f5b5cdc597d5d3544377e88cd",
-     "mtime": "2026-12-28 18:38",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
-     "cad": "Components/HandleBowPiece.SLDPRT",
-     "sha256": "f9ce3cdfe9cde3ddb1419d63ed8ac0a32e90399ddff77950ef0d0ebf9aed70a5",
-     "mtime": "2026-12-28 17:07",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
-     "cad": "Components/HandleCheekLeft.SLDPRT",
-     "sha256": "7887e3aff1988e5f54086c928c977ea1e94c7b354a42d9f10f17a3bf1cc80757",
-     "mtime": "2026-12-28 17:09",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
-     "cad": "Components/HandleCheekRight.SLDPRT",
-     "sha256": "73741cdb94c8587a6dfe29be9f636aca0e3fb3f44f2d6ff697d8a025611929a9",
-     "mtime": "2026-12-28 17:08",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
-     "cad": "Components/HandleKey.SLDPRT",
-     "sha256": "c0adb34417de28d4d719dbb6accc5e8f0f2ebee00cead8b23c88ee17134d5ea9",
-     "mtime": "2026-12-28 17:06",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
      "cad": "Components/HandleLeft.SLDPRT",
-     "sha256": "19e507ddb79d0dae9c095991be4ca919641652437e0f99dac06f2da96996c1a2",
-     "mtime": "2026-12-28 17:10",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
-     "cad": "Components/HandleLever.SLDPRT",
-     "sha256": "6cbe02e27f9888ab76146edb5e5013b06004897a2c21120ad346a02dd1a4c225",
-     "mtime": "2026-12-28 17:08",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
-     "cad": "Components/HandleLinkLong.SLDPRT",
-     "sha256": "0de4e1c7d82db896d3a27ae8f9e5cbb1ce52d10f4db36f1ededd5aec02ca5b95",
-     "mtime": "2026-12-28 17:07",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
-     "cad": "Components/HandleLinkShort.SLDPRT",
-     "sha256": "99fc6ea85922eed61d01d6f98f4d1aa877b39d668f7087e50790a0537bc2664c",
-     "mtime": "2026-12-28 17:07",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
+     "sha256": "7f49be328a89ac6e9c0142548fc8e33bfd61768512d8ba04ca09de2a45d50bb9",
+     "mtime": "2026-12-22 04:04",
+     "basis": "not taken: the twin still draws the handle of 12-25; CAD-RESYNC-HANDLE brings the new one"
     },
     {
      "cad": "Components/HandleMiddle.SLDPRT",
-     "sha256": "c7955ed60e4398325dec948247e108f6d7073c283bb383bb1e18746bf7f42eb3",
-     "mtime": "2026-12-28 17:09",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
-     "cad": "Components/HandlePinLong.SLDPRT",
-     "sha256": "9a6dfad067b2b9a378a70ccdba82abf71b68fa83c67d77896397d8649fd689f9",
-     "mtime": "2026-12-28 17:08",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
-     "cad": "Components/HandlePinShort.SLDPRT",
-     "sha256": "21fa97968a91db2bd4b137900aad5dccde92f440df32cb673fa5cad2ccee75a3",
-     "mtime": "2026-12-27 11:34",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
+     "sha256": "c6807d788546e6cdf30039ceacd0bf72ec8036acd3fe2dc0d2cc392a3183e0e8",
+     "mtime": "2026-11-29 22:52",
+     "basis": "not taken: the twin still draws the handle of 12-25; CAD-RESYNC-HANDLE brings the new one"
     },
     {
      "cad": "Components/HandleRight.SLDPRT",
-     "sha256": "b5f4e0c140e873cb2a96e6b4b2362ae49e2977703b99f89de0203d1bac88bec9",
-     "mtime": "2026-12-28 17:10",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
-     "cad": "Components/HandleSpacer.SLDPRT",
-     "sha256": "30010314757a61916b19f10f18adc80e19b185075308b3faf37ef01beecfedcf",
-     "mtime": "2026-12-27 11:34",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
-     "cad": "Components/HandleSpring.SLDPRT",
-     "sha256": "b36b0b85f6d0bfbfc0fac5cb8d7c608573f289ccf66e4df78f61543fb3592955",
-     "mtime": "2026-12-27 11:35",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
+     "sha256": "d9c9ab02bbbf579520166e13836ff8f55c80b22a2e7e58f5e324681ced4796cb",
+     "mtime": "2026-12-22 04:04",
+     "basis": "not taken: the twin still draws the handle of 12-25; CAD-RESYNC-HANDLE brings the new one"
     },
     {
      "cad": "Components/HandleStock.SLDPRT",
-     "sha256": "cc67383ea9752188dff6d5ede2d5c2f9f2eeb0ff8bada886220c900f9841face",
-     "mtime": "2026-12-28 17:09",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
+     "sha256": "84a39de009da60a981d9129f4f18cdeba50dd9d4404a0ce90c6eaf25559ed609",
+     "mtime": "2026-11-29 16:05",
+     "basis": "not taken: the twin still draws the handle of 12-25; CAD-RESYNC-HANDLE brings the new one"
     },
     {
-     "cad": "Components/HandleWoodLeft.SLDPRT",
-     "sha256": "a53cedf377402a77a38db26953df8a46a967381efcb117e18472aa04554dfd3a",
-     "mtime": "2026-12-28 18:46",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
-     "cad": "Components/HandleWoodMiddle.SLDPRT",
-     "sha256": "37893404bcb043985fc72adb929b0665eb0bec620c7a7ac56bfdafed4f3be3b6",
-     "mtime": "2026-12-28 18:42",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
-     "cad": "Components/HandleWoodRight.SLDPRT",
-     "sha256": "bf1a9727a9e28a67cf5104cc245981f06164eea2ba21106742360f8220258e71",
-     "mtime": "2026-12-28 18:44",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
+     "cad": "Components/HandleSwivel.SLDPRT",
+     "sha256": "f7acece44ec50923c3b97f0a6ab5a7f11465e67d2746f9149afa4d31d0866c42",
+     "mtime": "2026-11-29 22:52",
+     "basis": "not taken: the twin still draws the handle of 12-25; CAD-RESYNC-HANDLE brings the new one"
     },
     {
      "cad": "Components/IgliCoating.SLDPRT",
@@ -9013,6 +8923,12 @@
      "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
     },
     {
+     "cad": "Components/TopHandle.SLDPRT",
+     "sha256": "cfcad33f5cc9a96d8b30bb762b54dad3b527ef9752f9339c1435b1b059d34346",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
+    },
+    {
      "cad": "Components/TriggerBlockDowel.SLDPRT",
      "sha256": "713908b34c5d852cc83f6c2f1bbc1642a95947cb1b26dbaa13dfd4959958d2cc",
      "mtime": "2026-12-15 21:57",
@@ -9058,12 +8974,6 @@
      "cad": "Components/TriggerSpringSupport.SLDPRT",
      "sha256": "58ae0036467305e8bb5e67a837c7e8c9024344e3f7751771953e7b001e05d312",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
-    },
-    {
-     "cad": "Fasteners/10mm/10x12 Dowel.SLDPRT",
-     "sha256": "c0c156074b27e9e8d6232befb6d98d8722e53e94f6d6e4d8c67afb210b6739fb",
-     "mtime": "2026-12-27 08:38",
      "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
     },
     {
@@ -9145,22 +9055,10 @@
      "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
     },
     {
-     "cad": "Fasteners/4mm/4x16 Dowel.SLDPRT",
-     "sha256": "40b7b6f6ea476639b687fb7eef04078408b67c9bce306538ad53f7d6e53f188b",
-     "mtime": "2026-12-27 11:34",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
      "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
      "sha256": "df654515ec9965edf4bd1798dc0cc6626fc3d78fea9b59998d08d2584d704dee",
      "mtime": "2026-12-03 09:11",
      "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
-    },
-    {
-     "cad": "Fasteners/6mm/6x20 Dowel M4 Tapped.SLDPRT",
-     "sha256": "b99089927d114d2b222f167387cee5d02f2a0699f697b65acda1948838188a27",
-     "mtime": "2026-12-27 11:34",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
     },
     {
      "cad": "Fasteners/M2.5/M2.5 Nut.SLDPRT",
@@ -9179,18 +9077,6 @@
      "sha256": "be1fa3ac8c756ee124cb730d64e2f73c0f5bde2e2fdb0ed6a01a03274d1c07a2",
      "mtime": "2026-12-22 05:50",
      "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
-    },
-    {
-     "cad": "Fasteners/M2.5/M2.5x3 SetScrew.SLDPRT",
-     "sha256": "0660ef9a3a871bd2cba8cc8d72c26bb1ffda960f1147087f93dc98158d3ec172",
-     "mtime": "2026-12-28 17:08",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
-     "cad": "Fasteners/M2.5/M2.5x4 SetScrew.SLDPRT",
-     "sha256": "de04bd93ec188e408a6ed6a146a3e8f31514af938e2c7ac13c24532562cb35b9",
-     "mtime": "2026-12-28 17:08",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
     },
     {
      "cad": "Fasteners/M2/2x10 Dowel.SLDPRT",
@@ -9337,12 +9223,6 @@
      "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
     },
     {
-     "cad": "Fasteners/M3/M3x3 SetScrew.SLDPRT",
-     "sha256": "394bc5548c6aec2168499677c97fe52fe4a6265566273d5158dd43c73120686d",
-     "mtime": "2026-12-27 11:35",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
      "cad": "Fasteners/M3/M3x30-12.5.SLDPRT",
      "sha256": "5d19c89bb7125727da55f728e3fca9c0ec84bc924ded0032aa1768bbeef322f6",
      "mtime": "2026-06-18 15:13",
@@ -9359,12 +9239,6 @@
      "sha256": "7994411462ca79ea4c5155f5464d530e742b9b024c434cdf0027a756c0e95bc2",
      "mtime": "2026-06-18 12:01",
      "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
-    },
-    {
-     "cad": "Fasteners/M3/M3x4 SetScrew.SLDPRT",
-     "sha256": "21b4dad2b692e295564809ddbe268ca9f343a8c10ef55aaa4cf849826f3c893c",
-     "mtime": "2026-12-28 17:08",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
     },
     {
      "cad": "Fasteners/M3/M3x4.SLDPRT",
@@ -9472,19 +9346,13 @@
      "cad": "Fasteners/M4/M4x30.SLDPRT",
      "sha256": "94014ab342ea1df8adb8f94518d20b659ece56bee287f367816c3ad5a91a8bf1",
      "mtime": "2026-11-29 16:05",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
+     "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
     },
     {
      "cad": "Fasteners/M4/M4x40.SLDPRT",
      "sha256": "e90f58490a8625f7754c30df5666373b83d66eeea3b79878f8be1ae0f042bcc0",
      "mtime": "2026-06-08 12:53",
      "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
-    },
-    {
-     "cad": "Fasteners/M4/M4x6 FlangeButton.SLDPRT",
-     "sha256": "bfdd592ab4c3e0951847a5b6d0ffc741fb42183eb689e20d67ee7b99727cc6fa",
-     "mtime": "2026-12-27 11:35",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
     },
     {
      "cad": "Fasteners/M4/M4x8.SLDPRT",
@@ -9523,12 +9391,6 @@
      "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
     },
     {
-     "cad": "Fasteners/M5/M5x20 LowHead.SLDPRT",
-     "sha256": "15fe636a8fe10e24048f0f71d9fb9c03619133e8e64b1756e76e1a965ca211dc",
-     "mtime": "2026-12-27 11:35",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
-    },
-    {
      "cad": "Fasteners/M5/M5x46.SLDPRT",
      "sha256": "4bafb683fadcc042d8a1793432d4d92d9ebf0feefd4ce37a2b28edf5f14a292a",
      "mtime": "2026-06-01 20:50",
@@ -9559,16 +9421,22 @@
      "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
     },
     {
+     "cad": "Fasteners/M6/M6x16.SLDPRT",
+     "sha256": "31fc22960dd4c07d07c6abb78565979518081279b1428b38037a0c08161fb0cd",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
+    },
+    {
      "cad": "Fasteners/M6/M6x20 Countersunk.SLDPRT",
      "sha256": "cfa526ca09f53a54d06d4aac3a44dccbf68d581e54d77a572f804fcbe2eeee75",
      "mtime": "2026-12-22 10:06",
      "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
     },
     {
-     "cad": "Fasteners/M6/M6x20.SLDPRT",
-     "sha256": "36724a4e60281a12e6bc7dd4580c951f0ff40ce931cf2170d94b27b505200329",
-     "mtime": "2026-12-28 17:08",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
+     "cad": "Fasteners/10mm/10x12 Dowel.SLDPRT",
+     "sha256": "c0c156074b27e9e8d6232befb6d98d8722e53e94f6d6e4d8c67afb210b6739fb",
+     "mtime": "2026-12-27 08:38",
+     "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
     },
     {
      "cad": "Fasteners/M8/M8 Nut.SLDPRT",
@@ -9589,6 +9457,17 @@
      "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount)"
     }
    ],
+   "waits_for": {
+    "task": "CAD-RESYNC-HANDLE",
+    "why": "the folding handle; every other part read back in place 12-28",
+    "cad": {
+     "Assemblies/A. Handles.SLDASM": "e21170535250cfd359d6e03f6e8ee4b75781897760e25bd599d93dad5c3f8c8e",
+     "Components/HandleLeft.SLDPRT": "bbc3aae1abfa8de3297b9b64319e7057c40b6530f6119bc59a2efa76971e55ca",
+     "Components/HandleMiddle.SLDPRT": "6919df62a596524bc70758d32fba5e844f2a91b5d62eda004ae20ac223004f21",
+     "Components/HandleRight.SLDPRT": "a08be3c6484c48e38e967bcb601ce03555d775fc8853b68b852096dc71911762",
+     "Components/HandleStock.SLDPRT": "f5bafe70f2890924a8f6a898987ec185e0984c24701bcdf4d53a1a7212583b04"
+    }
+   },
    "superseded_by": "data/meshes/px2_2026-12-29 (CAD-RESYNC-BOW, 2026-12-29: p2_sized moved onto the 12-29 set, FE fields re-mapped; kept, nothing reads it as a build)"
   },
   {
@@ -9612,22 +9491,28 @@
   {
    "derived": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-27.json",
    "what": "frame plate, Tensioner and HandleLeft silhouettes seen along y in the trigger zone, frame B (= PX2 world, Load), clip x -245..-165 z -60..40",
-   "task": "CAD-RESYNC-MOUNT, CAD-RESYNC-HANDLE",
-   "read_on": "2026-12-29T01:40",
+   "task": "CAD-RESYNC-MOUNT",
+   "read_on": "2026-12-27T20:50",
    "readers": [
     "docs/trigger_hw/hw_geom.py plates(), plate_material()"
    ],
    "sources": [
     {
-     "cad": "Components/HandleLeft.SLDPRT",
-     "sha256": "19e507ddb79d0dae9c095991be4ca919641652437e0f99dac06f2da96996c1a2",
-     "mtime": "2026-12-28 17:10",
-     "basis": "the file whose shape and place CAD-RESYNC-HANDLE took (data/cad_sync/records/2026-12-28_resynchandle.json)"
+     "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+     "sha256": "3ff41b6cce14ecfccb4267980816d045c90cc940527b58c91bae395349739b3d",
+     "mtime": "2026-12-26 16:32",
+     "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount); silhouette from mesh set px2_2026-12-27"
     },
     {
      "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
      "sha256": "54cc4519f132e82d1d7a33341e1d30bace631a6627d7d3e6589b75ea1a3451dd",
      "mtime": "2026-12-26 16:32",
+     "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount); silhouette from mesh set px2_2026-12-27"
+    },
+    {
+     "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+     "sha256": "68751e4c650e94e72ca90d0b29b72fce403fc9030651eaca8023fc3e0ec5e9dc",
+     "mtime": "2026-12-24 19:12",
      "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount); silhouette from mesh set px2_2026-12-27"
     },
     {
@@ -9643,24 +9528,25 @@
      "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount); silhouette from mesh set px2_2026-12-27"
     },
     {
-     "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
-     "sha256": "3ff41b6cce14ecfccb4267980816d045c90cc940527b58c91bae395349739b3d",
-     "mtime": "2026-12-26 16:32",
-     "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount); silhouette from mesh set px2_2026-12-27"
-    },
-    {
-     "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
-     "sha256": "68751e4c650e94e72ca90d0b29b72fce403fc9030651eaca8023fc3e0ec5e9dc",
-     "mtime": "2026-12-24 19:12",
-     "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount); silhouette from mesh set px2_2026-12-27"
-    },
-    {
      "cad": "Components/Tensioner.SLDPRT",
      "sha256": "d088c57d3f5932a2bf237d394385b5b65d7bfea4463a27d8515aa648ea1fc2f4",
      "mtime": "2026-12-26 17:24",
      "basis": "hashed by the CAD-RESYNC-MOUNT cad_sync read (record 2026-12-27_resyncmount); silhouette from mesh set px2_2026-12-27"
+    },
+    {
+     "cad": "Components/HandleLeft.SLDPRT",
+     "sha256": "7f49be328a89ac6e9c0142548fc8e33bfd61768512d8ba04ca09de2a45d50bb9",
+     "mtime": "2026-12-22 04:04",
+     "basis": "not taken: the twin still draws the handle of 12-25; CAD-RESYNC-HANDLE brings the new one"
     }
    ],
+   "waits_for": {
+    "task": "CAD-RESYNC-HANDLE",
+    "why": "the folding handle; every other part read back in place 12-28",
+    "cad": {
+     "Components/HandleLeft.SLDPRT": "bbc3aae1abfa8de3297b9b64319e7057c40b6530f6119bc59a2efa76971e55ca"
+    }
+   },
    "superseded_by": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-29.json (CAD-RESYNC-BOW, 2026-12-29: Tensioner's chamfers, outer plates, inner right plate (its 12-27 outline lacked 66 mm2 of the plate))"
   },
   {

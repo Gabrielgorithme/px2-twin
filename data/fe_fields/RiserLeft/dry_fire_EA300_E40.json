@@ -1368,6 +1368,15 @@
   "cad_glb_mismatch": true,
   "cad_glb_mismatch_note": "shown on the part of 12-29, solved on the one before (CAD-RESYNC-BOW: marked 'older shape' until BOW-FIELDS solves it again)"
  },
+ "unmasked_part_max": {
+  "vm_MPa": 339.52,
+  "at_B": [
+   -285.441,
+   24.546,
+   26.092
+  ],
+  "n_masked_vertices": 327
+ },
  "bc_regions": [
   {
    "kind": "held",
@@ -1628,6 +1637,7 @@
     6167,
     6168,
     6213,
+    6222,
     6232,
     6233,
     6234,
@@ -1635,7 +1645,11 @@
     6236,
     6237,
     6238,
+    6250,
+    6251,
     6253,
+    6254,
+    6265,
     6280
    ]
   },
@@ -1660,6 +1674,7 @@
     207,
     208,
     209,
+    269,
     270,
     271,
     272,
@@ -1829,6 +1844,7 @@
     3801,
     3811,
     3812,
+    3818,
     3836,
     4184,
     4185,
@@ -1844,14 +1860,5 @@
     6307
    ]
   }
- ],
- "unmasked_part_max": {
-  "vm_MPa": 339.52,
-  "at_B": [
-   -285.441,
-   24.546,
-   26.092
-  ],
-  "n_masked_vertices": 327
- }
+ ]
 }
