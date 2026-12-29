@@ -1986,13 +1986,13 @@
     "SEAR-STOP-RESOLVE",
     "NUT-CATCH-REAL",
     "CAD-RESYNC-NEXT",
-    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "CAD-RESYNC-BOW", "SHOT-SWING", "BOW-FIELDS", "POST-SWING", "FE-CYL-PLANE",
+    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "CAD-RESYNC-BOW", "SHOT-SWING", "BOW-FIELDS", "POST-SWING", "CAM-FACTOR-TEST", "FE-CYL-PLANE",
     "BUILD-DOCS-FIX",
     "DRYFIRE-REJUDGE",
     "PLATE-CORNER-FILLET",
     "ALLOWABLE-7075"
    ],
-   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "CAD-RESYNC-BOW": "the handle and the bow as he will cut them", "SHOT-SWING": "the cam post's margin before the cams are cut", "BOW-FIELDS": "the lever pivot's edge", "POST-SWING": "the limb posts' dry-fire margin", "FE-CYL-PLANE": "margins free of the wrong clamp",
+   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "CAD-RESYNC-BOW": "the handle and the bow as he will cut them", "SHOT-SWING": "the cam post's margin before the cams are cut", "BOW-FIELDS": "the lever pivot's edge", "POST-SWING": "the limb posts' dry-fire margin", "CAM-FACTOR-TEST": "the cam's fatigue factor on today's cam", "FE-CYL-PLANE": "margins free of the wrong clamp",
     "STRING-PATH-REAL": "slider plates and cams are cut only if the string does not rub on them",
     "SEAR-STOP-RESOLVE": "the sear is only ready to cut with this number",
     "NUT-CATCH-REAL": "a possible hang at the shot is settled before he cuts",
@@ -4493,6 +4493,29 @@
    "est_h": 2,
    "mem_class": "medium",
    "test_budget_min": 10,
+   "audit": "quick"
+  },
+  {
+   "id": "CAM-FACTOR-TEST",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 25,
+   "deps": [
+    "BOW-FIELDS"
+   ],
+   "dep_reason": {
+    "BOW-FIELDS": "its cam solves"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/twin/test_build.py",
+   "title": "The cam's fatigue test reads today's cam, and slow tests that pin a part run when it changes",
+   "spec": "run2/specs/CAM-FACTOR-TEST.md",
+   "acceptance": [
+    "Cam factor at least 1.3 on two densities of today's cam; slow list green or each red named; a changed part pulls in the slow tests that pin it."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 40,
    "audit": "quick"
   }
  ]
