@@ -34,3 +34,6 @@ The handle's read-in is finished on branch `run2/CAD-RESYNC-HANDLE` but doesn't 
 
 ## Also in this read (12-29)
 CARRIAGE-TAPE-CAD (thicker carriage plates, spacer 8.00, tape 0.30 on the outer plates only: see its handoff's section for this task), CARRIAGE-TOOTH-CAD (0.10 off the tooth), HANDLE-LIP-CAD (hook lip; right cam assembly in Preload read again).
+
+## Stress pictures that fail their own check (found 12-29)
+`tools/fe/test_fe.py::test_fe_field_demo_export` fails on main since CAD-RESYNC-MOUNT (3f596cd4); no run suite collects that file, so nobody saw it. The twin's `CableKnob` pictures (both knobs, three loads) show a peak 13.7 % off the solve and 2.2 mm from its place; the `RearLimbHolder` `_slip` pictures have the right value but the peak 1.7 mm off. Draw those parts' mesh finer where the stress peaks (as was done for the inner plates) or bring in BOW-FINER-CHECKS's fields, until the test passes unchanged. Look for its other causes too: the test stops at the first one.

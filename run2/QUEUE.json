@@ -3736,7 +3736,7 @@
     "BOW-EDITS-CAD": "the parts it reads in",
     "TENSIONER-CHAMFER-CAD": "the changed tensioner"
    },
-   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py",
    "title": "The changed bow reaches the twin",
    "spec": "run2/specs/CAD-RESYNC-BOW.md",
    "acceptance": [
