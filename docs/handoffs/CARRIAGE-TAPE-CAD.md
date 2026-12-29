@@ -6,7 +6,7 @@ Status: ready.
 - **Play 0.10 a side to the outer tape in all 40 poses**, 0.35 to the bare inner plates.
 - **Problem: one gap is under the spec's 0.10.** Folded and pushed 0.10 sideways, the tooth's foot has only **0.026** to the folding pocket's floor (0.123 centred). The study counted on a deeper pocket (2.70; it is 2.65). Nothing overlaps. The coordinator accepted it; cure at the bench: ink check, stone 0.05 off the tooth if it rubs.
 - **Strength (simulated):** right plate u 0.781 (was 0.846), left plate u 0.622, target 0.85.
-- The nut should close as before: closer bushings and dowels did not move with the wider spacer. The overlap 0.81 is the study's figure, not re-measured.
+- The nut should close as before: the closer bushings sit on `MidPlateV2` and did not move with the wider spacer. The dowels went 0.10 outward with the plates, so each now ends 0.10 inside its bushing (2.60 against 2.50 from the middle, audit read-back). The overlap 0.81 is the study's figure, not re-measured.
 - Not done: cocking with the lever swung in SolidWorks, `flat_mill_check`, any bench trial of the tape. No tape maker gives a load limit.
 - Auditor first: the 0.026, then `data/cad_snapshots/2026-12-29_CARRIAGE-TAPE-CAD.json` against his files.
 
