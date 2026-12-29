@@ -1,0 +1,24 @@
+{
+ "Folded": {
+  "parts": 20
+ },
+ "Down": {
+  "HandleMiddle-1 / HandleBoneLeft-1": [
+   1.161,
+   [
+    53.01,
+    -5.35,
+    -22.99
+   ]
+  ],
+  "HandleMiddle-1 / HandleBoneRight-1": [
+   1.161,
+   [
+    53.01,
+    5.35,
+    -22.99
+   ]
+  ],
+  "parts": 20
+ }
+}

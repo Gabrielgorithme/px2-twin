@@ -11,6 +11,8 @@ Checks (open tasks only unless --all; "open" = not done in run2_state/state.json
   * error duplicate_key: a key written twice in one object (JSON keeps the last one silently: a second workers_live
     was ignored in Run 3), wherever it is in the file;
   * error tests_folder: a folder in an open task's `tests`, where a test file is expected (it would run every test in it);
+  * error tier1_audit: a tier 1 task with an `audit`: tier 1 merges on its tests alone, whatever `audit` says
+    (TRIGGER-TOUCH, a safety fix, went in unaudited on 12-28): give it tier 2;
   * dep_reason: a dependency between two tasks that do not use SolidWorks and share no path in `spec` or `tests`
     needs a `dep_reason` entry ({"DEP-ID": "why"}): 35 such pairs waited in Run 3 and then started right after their
     dependency merged (a01 F6). Paths that a quarter of the tasks share (DESIGN_LOCK.md, test_line_endings.py ...)
@@ -142,7 +144,9 @@ def lint_errors(tasks: list[dict], done: set[str], root: str, all_tasks: bool = 
     """Error lines beyond validate_queue's (pure but for the file checks under `root`)."""
     r2 = load_run2()
     return [f"tests_missing: {t['id']}: {p} is not in the repository (fix `tests`, or list it in `tests_new`)"
-            for t in tasks if all_tasks or t["id"] not in done for p in r2.missing_tests(t, root)]
+            for t in tasks if all_tasks or t["id"] not in done for p in r2.missing_tests(t, root)] + [
+        f"tier1_audit: {t['id']}: tier 1 is never audited, `audit: {t['audit']}` would be ignored: use tier 2"
+        for t in tasks if (all_tasks or t["id"] not in done) and t.get("tier") == 1 and t.get("audit")]
 
 
 def main(argv: list[str] | None = None) -> int:

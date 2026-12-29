@@ -1,0 +1,1141 @@
+{
+ "task": "POSTS-SCREWS-CAD",
+ "date": "2026-12-29",
+ "label": "simulated (read from the CAD, SolidWorks 2025, files opened again after the save)",
+ "approval": "passed studies (POST-ONE-KIND, RISER-FLAT, FEWER-SCREWS, EAR-AND-NECK, BOLT-HINGE); 'Don't wait for me for CAD' (Gabriel 12-27)",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2026-12-28_OTHER-EDGES-CAD_run2_round2.zip"
+ },
+ "changed_files": {
+  "Assemblies/A. Arm.SLDASM": {
+   "before": "84a44409c93c51b31179adc2f5cf4874bdb5c1eccc0f94ecc0f595536bd3f1ee",
+   "after": "cb034e9de02952df17d2b180428c8a2bf1c179483b9f76c3e182c1b95b1ca106"
+  },
+  "Assemblies/A. Handles.SLDASM": {
+   "before": "2f9f9930febbd11096934b5826f32f373d7e333a8e3c79969de422680babcaf3",
+   "after": "020ffe5763da440caf3c91fffe118df089ec15847eca37343c3ce8b30ac77ff7"
+  },
+  "Assemblies/A. Riser.SLDASM": {
+   "before": "cb806bb51ab89d7bb2eee430f12a6febc44dc11d1cb0895fbc0c61e7d4ef36c3",
+   "after": "ac2938cfa8ebd7a13ed88fa0ea5de1576948c2e796cb9fb521263e3e0437a466"
+  },
+  "Assemblies/A. Slider.SLDASM": {
+   "before": "5a954b0484546d56fc4d9f424eea30721a140e558e32688c6ce6471a1bbaa9ba",
+   "after": "a41ee9f45634ae6756524aacbb3b2280402c326a0cfcb5aff3d5f9ae71f93b40"
+  },
+  "Assemblies/PX2.SLDASM": {
+   "before": "7b1dd16bd0884a218ba696c433c35da4cd6e6a03290dccd09c63038bd797b9c5",
+   "after": "3e8c7be01981072e9a9b5bb57da6e26224e7fb1522552e8068ff1f3a97cdc3c2"
+  },
+  "Components/BoltHoldArm.SLDPRT": {
+   "before": "84ddf98c1d17e1a01a46dc2fc12f49fe7759a85f21b5489b875776677cf0bf11",
+   "after": "e14e2e2672fe52b7b061469277cd6e9432ebce1d329e265fae9ded13b5c405c0"
+  },
+  "Components/BoltHoldBracket.SLDPRT": {
+   "before": "52607442c5ad2e8cdfc658a01c4a309bd5348825b0028ea535c0a81ed50e43ef",
+   "after": "0ff881e68402b994fd2932db0b76c7f2738b5598f08409921f644bb8e5539b42"
+  },
+  "Components/BoltHoldSpring.SLDPRT": {
+   "before": "9ac0a81f99f60a9be6bdd895a0e338d7873b741d005d8130432d9b0bda9f7ffb",
+   "after": "141c126fc88ae182eaae2dac8c967ce8fd5c497649aa8037504227b3de211abe"
+  },
+  "Components/BottomCylLimbRetainer.SLDPRT": {
+   "before": "1c3804165fd7f3b3fdfec25feb7ed089624e20110cdac1630803e2ef73948bb4",
+   "after": "a2e005137c62761e05a1d8b5d7ab4d2ddaae4f7e938794e43b546211b6ba1791"
+  },
+  "Components/CylLimbRetainerStock.SLDPRT": {
+   "before": "873c3bd3e4f5c21567dacfd13114c3ffaa2ee710f365124b04b3c6092ff2b22d",
+   "after": "b7c1e3a664543601f5f368a100927fcd38edf5e5dcc91e4940c30cea8bee5377"
+  },
+  "Components/FrontLimbHolder.SLDPRT": {
+   "before": "5d052ab416d3d4773a5558e59690ae394e885b38f133bf2bb8fcccbee0edac7b",
+   "after": "378ab93481356181e1b1826efd32ad55cfc0f906637612fff490e20be3fe3647"
+  },
+  "Components/FrontLock.SLDPRT": {
+   "before": "030bc29df978c0daa4619f8526e765657e41587a2281dbae1eacb93ae51863a8",
+   "after": "b2392e4e2d0eef3aa6b197b3f2b979c2b76e82503589b6a4cf77ad04268654d6"
+  },
+  "Components/FrontSpacer.SLDPRT": {
+   "before": "d3970e2cafaef4a9db336051b3226b0458adfdeba323cd99b398389d654ce271",
+   "after": "5913811c39ab6d0f90c19995f7b9810cf36c2b1f97beb5fae56df07de1e2ca0d"
+  },
+  "Components/LimbCushion.SLDPRT": {
+   "before": "079ff4eace69174136cfe284b9eb7929ecd346bce5e79d806c7dc5d0188ad8be",
+   "after": "caa8c35bab876d440c53344618aed78f3e8e6193d9a3df1adb4c688fa530c96c"
+  },
+  "Components/MirrorSliderBody_MidPlateV2.SLDPRT": {
+   "before": "f59d88e73edc5ea02876361a95c3c6eb2f4789e570b764f69bbb470fd673061f",
+   "after": "de10e39e0c2c15639119872e644cb62199cdca1404823ba6f35cc5807602ce35"
+  },
+  "Components/MirrorSliderBody_OutPlateV2.SLDPRT": {
+   "before": "6d95fed09f06aa64fc22923bf0f1ab62718403c083cf784174d5f9c960d56904",
+   "after": "fc779f27b92773bcdde72863c0bf35d1c5d7981c47b05d2c6990934ff3dcc125"
+  },
+  "Components/PlateMidarmV2.SLDPRT": {
+   "before": "9364efc7437f7d88c08aaa75b6cb28424860fb3883852d97fca62a641a74c70e",
+   "after": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b"
+  },
+  "Components/PlateMidarmV2_M.SLDPRT": {
+   "before": "317010a2c71b17ad4c02ce6f4ea75fad7ec25d9226dc437ca12fbc4d54f89bca",
+   "after": "4e51e5c605586c8e1d11d8259b9d816d96cab1d52adcde666db8e1b7d4fad0a0"
+  },
+  "Components/RiserLeft.SLDPRT": {
+   "before": "d628c2287fffc93776019ef78edf5c26a003a3c2ae1d74387074af0e03e92732",
+   "after": "f33cf35e167d82becb89d0b392b72fefd857963264d0ecfea78fa228b841ac10"
+  },
+  "Components/RiserRight.SLDPRT": {
+   "before": "53c3a79a1c1a6586e5e5cf4aed4370934e4904de98d7b43483e74636449373e8",
+   "after": "f34565d3ad0027d07be15497cf4a5c714cfc6cb56f8bea7e4519c7d62684dfd9"
+  },
+  "Components/RiserStock.SLDPRT": {
+   "before": "de970ab8b7789fe6ee6400e4ad1184c976ab58a9ac74c03fb1d916720af35b53",
+   "after": "cc59c11c9bdb78147f233ca480ce3137b450dd2cbe623b1c2ad78f4a939606d2"
+  },
+  "Components/SliderBody_MidPlateV2.SLDPRT": {
+   "before": "04893ecafa9e4a0c20a5f1cb6ffe734df3acc4aea3df9db4e8b975a6672c3a4c",
+   "after": "c675905c7bc64c16a25902e09655e08e5e8a2964ecc22e48f27f534bbb1592ef"
+  },
+  "Components/SliderBody_OutPlateV2.SLDPRT": {
+   "before": "06d48487fd59acfad40d954f00789c43dff454a78efd37514c48c458102a412e",
+   "after": "4100b6805c88db64dc1c8695a94251c01b73b5daf81e701bf620cd1c94ef3846"
+  },
+  "Components/SliderBody_SlotMaster.SLDPRT": {
+   "before": "fb1e3b7dbe74eff0bc75f89d31854219b29cd915dcb1224b78dbf5125ba6a1f9",
+   "after": "1f585a2a0cfacd75632398701802f073e8f7a322459a6549f2e49a711a5ecbd5"
+  },
+  "Components/Tensioner.SLDPRT": {
+   "before": "d2e1e1913e133219f00965adf2e8913db36acbe8358eeac2236bfd117eec7469",
+   "after": "a7cbf9bf39a3d955b709c6909e3a1635030d858ac0427e365ddab2c30e90f9a8"
+  },
+  "Components/TopCylLimbRetainer.SLDPRT": {
+   "before": "cba830bd796abd72723ebe2ec4b08fe40bda2d937e097c1fe20a5a97c77eeb08",
+   "after": "5346b8b071e97f00e3fa8389655bd83cfd6ded774399edce624c824e309d806d"
+  }
+ },
+ "new_files": {
+  "Fasteners/5mm/5x13.5 Dowel.SLDPRT": "6b96301a2186edd2d44bd9e8c3c6655a13305d91c5be4f432f35bb06be967dad",
+  "Fasteners/M3/M3x6 Countersunk.SLDPRT": "9ab1dc65adfd927a83741d2d947b7f7f3b9277e7d9c2d1b7dfe88f5db0b82929"
+ },
+ "unchanged_files": 185,
+ "volumes_mm3": {
+  "Components/CylLimbRetainerStock.SLDPRT": [
+   5187.415,
+   7243.733
+  ],
+  "Components/TopCylLimbRetainer.SLDPRT": [
+   4259.861,
+   6341.714
+  ],
+  "Components/BottomCylLimbRetainer.SLDPRT": [
+   4697.708,
+   6771.342
+  ],
+  "Components/RiserStock.SLDPRT": [
+   34015.729,
+   34400.608
+  ],
+  "Components/RiserLeft.SLDPRT": [
+   34015.729,
+   34400.608
+  ],
+  "Components/RiserRight.SLDPRT": [
+   34016.041,
+   34400.92
+  ],
+  "Components/FrontLimbHolder.SLDPRT": [
+   2340.043,
+   2816.041
+  ],
+  "Components/LimbCushion.SLDPRT": [
+   1580.074,
+   2127.6
+  ],
+  "Components/FrontLock.SLDPRT": [
+   1302.514,
+   1309.331
+  ],
+  "Components/FrontSpacer.SLDPRT": [
+   455.401,
+   458.323
+  ],
+  "Components/SliderBody_MidPlateV2.SLDPRT": [
+   12625.468,
+   12629.364
+  ],
+  "Components/SliderBody_OutPlateV2.SLDPRT": [
+   7881.431,
+   7883.379
+  ],
+  "Components/MirrorSliderBody_MidPlateV2.SLDPRT": [
+   12625.463,
+   12629.359
+  ],
+  "Components/MirrorSliderBody_OutPlateV2.SLDPRT": [
+   7881.431,
+   7883.379
+  ],
+  "Components/BoltHoldBracket.SLDPRT": [
+   1307.391,
+   1453.095
+  ],
+  "Components/Tensioner.SLDPRT": [
+   28507.853,
+   28532.888
+  ],
+  "Components/BoltHoldSpring.SLDPRT": [
+   32.514,
+   32.434
+  ],
+  "Components/BoltHoldArm.SLDPRT": [
+   624.682,
+   612.901
+  ],
+  "Components/PlateMidarmV2.SLDPRT": [
+   7570.521,
+   7923.629
+  ],
+  "Components/PlateMidarmV2_M.SLDPRT": [
+   7368.39,
+   7837.217
+  ]
+ },
+ "changed_dimensions": {
+  "Components/CylLimbRetainerStock.SLDPRT": {
+   "PinHole_D@Sketch_PinHoles": [
+    null,
+    5.03
+   ],
+   "Pin_Apart@Sketch_PinHoles": [
+    null,
+    15.0
+   ],
+   "Pin_Deep@Cut-PinHoles": [
+    null,
+    4.6
+   ],
+   "Pin_N@Sketch_PinHoles": [
+    null,
+    2.0
+   ],
+   "Back_N@Sketch4": [
+    null,
+    3.0
+   ],
+   "Back_R@Sketch4": [
+    null,
+    4.85
+   ],
+   "Corner_R@FlatEdgeCorners": [
+    null,
+    3.0
+   ],
+   "CrownEnd_S@Sketch4": [
+    null,
+    11.2495
+   ],
+   "D1@CirPattern1": [
+    4.0,
+    null
+   ],
+   "D1@CrownEndBreak": [
+    0.5,
+    null
+   ],
+   "D1@Fillet1": [
+    2.6,
+    null
+   ],
+   "D1@Sketch2": [
+    4.85,
+    null
+   ],
+   "D1@Sketch3": [
+    3.1,
+    null
+   ],
+   "D2@PinHoleMouth": [
+    null,
+    45.0
+   ],
+   "D2@Sketch3": [
+    7.1,
+    null
+   ],
+   "D2@Sketch4": [
+    101.885051,
+    null
+   ],
+   "D3@CirPattern1": [
+    360.0,
+    null
+   ],
+   "D3@Sketch3": [
+    8.5,
+    null
+   ],
+   "D5@Sketch2": [
+    1.25,
+    null
+   ],
+   "Edge_R@CrownEndBreak": [
+    null,
+    0.5
+   ],
+   "Flat_N@Sketch_FlatEdge": [
+    null,
+    9.5
+   ],
+   "Floor_R@PinHoleFloor": [
+    null,
+    0.5
+   ],
+   "Foot_R@FootRound": [
+    null,
+    2.6
+   ],
+   "Mouth_W@PinHoleMouth": [
+    null,
+    0.3
+   ],
+   "Out_Low@Sketch_FlatEdge": [
+    null,
+    14.0
+   ],
+   "Out_N@Sketch_FlatEdge": [
+    null,
+    14.0
+   ],
+   "Out_Up@Sketch_FlatEdge": [
+    null,
+    14.0
+   ],
+   "Post_R@Sketch2": [
+    null,
+    4.85
+   ],
+   "Under_Z@Sketch2": [
+    null,
+    1.25
+   ]
+  },
+  "Components/TopCylLimbRetainer.SLDPRT": {
+   "PinHole_D@Sketch_PinHoles-CylLimbRetainerStock": [
+    null,
+    5.03
+   ],
+   "Pin_Apart@Sketch_PinHoles-CylLimbRetainerStock": [
+    null,
+    15.0
+   ],
+   "Back_R@Sketch4-CylLimbRetainerStock": [
+    null,
+    4.85
+   ],
+   "D1@Sketch2-CylLimbRetainerStock": [
+    4.85,
+    null
+   ],
+   "D1@Sketch3-CylLimbRetainerStock": [
+    3.1,
+    null
+   ],
+   "D2@Sketch3-CylLimbRetainerStock": [
+    7.1,
+    null
+   ],
+   "D2@Sketch4-CylLimbRetainerStock": [
+    101.885051,
+    null
+   ],
+   "D5@Sketch2-CylLimbRetainerStock": [
+    1.25,
+    null
+   ]
+  },
+  "Components/BottomCylLimbRetainer.SLDPRT": {
+   "PinHole_D@Sketch_PinHoles-CylLimbRetainerStock": [
+    null,
+    5.03
+   ],
+   "Pin_Apart@Sketch_PinHoles-CylLimbRetainerStock": [
+    null,
+    15.0
+   ],
+   "Back_R@Sketch4-CylLimbRetainerStock": [
+    null,
+    4.85
+   ],
+   "D1@Sketch2-CylLimbRetainerStock": [
+    4.85,
+    null
+   ],
+   "D1@Sketch3-CylLimbRetainerStock": [
+    3.1,
+    null
+   ],
+   "D2@Sketch3-CylLimbRetainerStock": [
+    7.1,
+    null
+   ],
+   "D2@Sketch4-CylLimbRetainerStock": [
+    101.885051,
+    null
+   ],
+   "D5@Sketch2-CylLimbRetainerStock": [
+    1.25,
+    null
+   ]
+  },
+  "Components/RiserStock.SLDPRT": {
+   "Limb_A@Sketch_PostPins": [
+    null,
+    15.0
+   ],
+   "Pin_D@Sketch_PostPins": [
+    null,
+    5.0
+   ],
+   "Pin_N@Sketch_PostPins": [
+    null,
+    2.0
+   ],
+   "Pin_S@Sketch_PostPins": [
+    null,
+    7.5
+   ],
+   "Straight_L@Sketch_PostPins": [
+    null,
+    5.0
+   ],
+   "Behind_R@Sketch_PocketFlat": [
+    null,
+    13.5
+   ],
+   "Corner_R@Sketch_PocketFlat": [
+    null,
+    2.5
+   ],
+   "D1@Cut-Extrude3": [
+    8.5,
+    null
+   ],
+   "D1@Sketch8": [
+    3.1,
+    null
+   ],
+   "D2@Chamfer_PostPins": [
+    null,
+    45.0
+   ],
+   "D2@Sketch8": [
+    8.5,
+    null
+   ],
+   "D3@Sketch8": [
+    4.0,
+    null
+   ],
+   "Down_Z@Boss-PocketFlat": [
+    null,
+    6.2
+   ],
+   "Edge_W@Chamfer_PostPins": [
+    null,
+    0.3
+   ],
+   "Flat_N@Sketch_PocketFlat": [
+    null,
+    9.65
+   ],
+   "Limb_A@Sketch_PocketFlat": [
+    null,
+    15.0
+   ],
+   "PostScrew_D@Sketch5": [
+    null,
+    6.0
+   ],
+   "Rim_R@Sketch_PocketFlat": [
+    null,
+    10.0
+   ],
+   "Straight_L@Sketch_PocketFlat": [
+    null,
+    5.0
+   ],
+   "Up_Z@Boss-PocketFlat": [
+    null,
+    7.0
+   ],
+   "D1@Cut-Extrude4": [
+    2.5,
+    null
+   ],
+   "D2@Chamfer_HolderEdges": [
+    null,
+    45.0
+   ],
+   "FrontHole_Deep@Cut-Extrude4": [
+    null,
+    6.0
+   ],
+   "HolderEdge_W@Chamfer_HolderEdges": [
+    null,
+    0.6
+   ]
+  },
+  "Components/RiserLeft.SLDPRT": {
+   "Limb_A@Sketch_PostPins-RiserStock": [
+    null,
+    15.0
+   ],
+   "Pin_D@Sketch_PostPins-RiserStock": [
+    null,
+    5.0
+   ],
+   "Pin_N@Sketch_PostPins-RiserStock": [
+    null,
+    2.0
+   ],
+   "Pin_S@Sketch_PostPins-RiserStock": [
+    null,
+    7.5
+   ],
+   "Straight_L@Sketch_PostPins-RiserStock": [
+    null,
+    5.0
+   ],
+   "Behind_R@Sketch_PocketFlat-RiserStock": [
+    null,
+    13.5
+   ],
+   "Corner_R@Sketch_PocketFlat-RiserStock": [
+    null,
+    2.5
+   ],
+   "D1@Sketch8-RiserStock": [
+    3.1,
+    null
+   ],
+   "D2@Sketch8-RiserStock": [
+    8.5,
+    null
+   ],
+   "D3@Sketch8-RiserStock": [
+    4.0,
+    null
+   ],
+   "Flat_N@Sketch_PocketFlat-RiserStock": [
+    null,
+    9.65
+   ],
+   "Limb_A@Sketch_PocketFlat-RiserStock": [
+    null,
+    15.0
+   ],
+   "PostScrew_D@Sketch5-RiserStock": [
+    null,
+    6.0
+   ],
+   "Rim_R@Sketch_PocketFlat-RiserStock": [
+    null,
+    10.0
+   ],
+   "Straight_L@Sketch_PocketFlat-RiserStock": [
+    null,
+    5.0
+   ]
+  },
+  "Components/RiserRight.SLDPRT": {
+   "Limb_A@Sketch_PostPins-RiserStock": [
+    null,
+    15.0
+   ],
+   "Pin_D@Sketch_PostPins-RiserStock": [
+    null,
+    5.0
+   ],
+   "Pin_N@Sketch_PostPins-RiserStock": [
+    null,
+    2.0
+   ],
+   "Pin_S@Sketch_PostPins-RiserStock": [
+    null,
+    7.5
+   ],
+   "Straight_L@Sketch_PostPins-RiserStock": [
+    null,
+    5.0
+   ],
+   "Behind_R@Sketch_PocketFlat-RiserStock": [
+    null,
+    13.5
+   ],
+   "Corner_R@Sketch_PocketFlat-RiserStock": [
+    null,
+    2.5
+   ],
+   "D1@Sketch8-RiserStock": [
+    3.1,
+    null
+   ],
+   "D2@Sketch8-RiserStock": [
+    8.5,
+    null
+   ],
+   "D3@Sketch8-RiserStock": [
+    4.0,
+    null
+   ],
+   "Flat_N@Sketch_PocketFlat-RiserStock": [
+    null,
+    9.65
+   ],
+   "Limb_A@Sketch_PocketFlat-RiserStock": [
+    null,
+    15.0
+   ],
+   "PostScrew_D@Sketch5-RiserStock": [
+    null,
+    6.0
+   ],
+   "Rim_R@Sketch_PocketFlat-RiserStock": [
+    null,
+    10.0
+   ],
+   "Straight_L@Sketch_PocketFlat-RiserStock": [
+    null,
+    5.0
+   ]
+  },
+  "Assemblies/A. Riser.SLDASM": {
+   "D1@LocalCirPattern1": [
+    3.0,
+    null
+   ],
+   "D1@PostPin_Left_Other_x": [
+    null,
+    0.121082
+   ],
+   "D1@PostPin_Left_Other_y": [
+    null,
+    69.990709
+   ],
+   "D1@PostPin_Left_Other_z": [
+    null,
+    0.4
+   ],
+   "D1@PostPin_Left_Tip_x": [
+    null,
+    14.367806
+   ],
+   "D1@PostPin_Left_Tip_y": [
+    null,
+    73.872994
+   ],
+   "D1@PostPin_Left_Tip_z": [
+    null,
+    0.4
+   ],
+   "D1@PostPin_Right_Other_x": [
+    null,
+    0.121082
+   ],
+   "D1@PostPin_Right_Other_y": [
+    null,
+    69.990709
+   ],
+   "D1@PostPin_Right_Other_z": [
+    null,
+    0.4
+   ],
+   "D1@PostPin_Right_Tip_x": [
+    null,
+    14.367806
+   ],
+   "D1@PostPin_Right_Tip_y": [
+    null,
+    73.872994
+   ],
+   "D1@PostPin_Right_Tip_z": [
+    null,
+    0.4
+   ],
+   "D2@LocalCirPattern1": [
+    90.0,
+    null
+   ]
+  },
+  "Components/FrontLimbHolder.SLDPRT": {
+   "ArmPocket_Depth@Cut-Extrude3": [
+    null,
+    3.3
+   ],
+   "D1@Boss-Extrude1": [
+    4.0,
+    null
+   ],
+   "D1@Cut-Extrude3": [
+    1.0,
+    null
+   ],
+   "InnerCorner_R@Fillet_InnerCorners": [
+    null,
+    0.5
+   ],
+   "Plate_T@Boss-Extrude1": [
+    null,
+    6.0
+   ]
+  },
+  "Components/LimbCushion.SLDPRT": {
+   "D1@Boss-Extrude1": [
+    7.5,
+    9.8
+   ],
+   "Neck_L@Sketch_Stud": [
+    3.1,
+    2.8
+   ],
+   "BaseEdge_R@Fillet_BaseEdge": [
+    null,
+    0.6
+   ]
+  },
+  "Components/SliderBody_SlotMaster.SLDPRT": {
+   "D2@FrontBolts": [
+    3.2,
+    3.0
+   ]
+  },
+  "Components/FrontLock.SLDPRT": {
+   "D2@FrontBolts-SliderBody_SlotMaster": [
+    3.2,
+    3.0
+   ]
+  },
+  "Components/FrontSpacer.SLDPRT": {
+   "D2@FrontBolts-SliderBody_SlotMaster": [
+    3.2,
+    3.0
+   ]
+  },
+  "Components/SliderBody_MidPlateV2.SLDPRT": {
+   "D2@FrontBolts-SliderBody_SlotMaster": [
+    3.2,
+    3.0
+   ]
+  },
+  "Components/SliderBody_OutPlateV2.SLDPRT": {
+   "D2@FrontBolts-SliderBody_SlotMaster": [
+    3.2,
+    3.0
+   ]
+  },
+  "Assemblies/A. Slider.SLDASM": {
+   "D1@FrontPin_Middle": [
+    null,
+    8.5
+   ]
+  },
+  "Components/BoltHoldBracket.SLDPRT": {
+   "BendLine_Y@Sketch_Base": [
+    null,
+    2.5
+   ],
+   "Corner_R@Corner_Rear": [
+    null,
+    2.5
+   ],
+   "Csk_D@Sketch_Csk": [
+    null,
+    6.4
+   ],
+   "D19@Boss-EarBend": [
+    12.5,
+    null
+   ],
+   "D1@Boss-EarBend": [
+    5.65,
+    null
+   ],
+   "D1@Chamfer-CSK": [
+    1.65,
+    null
+   ],
+   "D1@Cut-Csk": [
+    null,
+    1.65
+   ],
+   "D1@Fillet-BaseCorners": [
+    2.5,
+    null
+   ],
+   "D1@Sketch_EarUpper": [
+    10.25,
+    null
+   ],
+   "D1@Sketch_MountHoles": [
+    10.0,
+    null
+   ],
+   "D2@Chamfer-CSK": [
+    45.0,
+    null
+   ],
+   "D2@Sketch_EarUpper": [
+    13.0,
+    null
+   ],
+   "D2@Sketch_MountHoles": [
+    3.1,
+    null
+   ],
+   "D3@Cut-Csk": [
+    null,
+    45.0
+   ],
+   "D3@Sketch_Base": [
+    12.5,
+    null
+   ],
+   "D3@Sketch_EarHoles": [
+    1.6,
+    null
+   ],
+   "D3@Sketch_MountHoles": [
+    3.1,
+    null
+   ],
+   "D4@Sketch_Base": [
+    10.0,
+    null
+   ],
+   "D4@Sketch_EarBend": [
+    17.5,
+    null
+   ],
+   "D4@Sketch_MountHoles": [
+    3.1,
+    null
+   ],
+   "D5@Sketch_MountHoles": [
+    8.660254,
+    null
+   ],
+   "D6@Sketch_Base": [
+    2.5,
+    null
+   ],
+   "D6@Sketch_MountHoles": [
+    5.0,
+    null
+   ],
+   "Ear_Behind@Boss-EarBend": [
+    null,
+    5.0
+   ],
+   "Ear_L@Boss-EarBend": [
+    null,
+    23.15
+   ],
+   "HingeTap_D@Sketch_EarHoles": [
+    null,
+    2.5
+   ],
+   "LowEar_Z@Sketch_EarBend": [
+    null,
+    9.0
+   ],
+   "MountFront_D@Sketch_MountHoles": [
+    null,
+    3.1
+   ],
+   "MountFront_X@Sketch_MountHoles": [
+    null,
+    8.66
+   ],
+   "Step_R@Ear_Step": [
+    null,
+    3.0
+   ],
+   "TallEar_X0@Sketch_EarUpper": [
+    null,
+    10.25
+   ],
+   "TallEar_X1@Sketch_EarUpper": [
+    null,
+    18.15
+   ]
+  },
+  "Components/Tensioner.SLDPRT": {
+   "BracketFront_X@Sketch12": [
+    null,
+    35.0
+   ],
+   "BracketRear_X@Sketch12": [
+    null,
+    26.34
+   ],
+   "D1@Sketch12": [
+    10.0,
+    null
+   ],
+   "D2@Sketch12": [
+    35.0,
+    null
+   ],
+   "D3@Sketch12": [
+    2.5,
+    null
+   ],
+   "TapDrill_D@Sketch12": [
+    null,
+    2.5
+   ]
+  },
+  "Components/BoltHoldArm.SLDPRT": {
+   "D3@Sketch_Profile": [
+    2.0,
+    null
+   ],
+   "Hinge_D@Sketch_Profile": [
+    null,
+    3.0
+   ]
+  },
+  "Assemblies/A. Handles.SLDASM": {
+   "D1@Distance_M2Head_Arm": [
+    0.2,
+    null
+   ],
+   "D1@Distance_M3Head_Arm": [
+    null,
+    0.2
+   ]
+  },
+  "Components/PlateMidarmV2.SLDPRT": {
+   "D19@Sketch1": [
+    25.0,
+    null
+   ],
+   "D2@Sketch10": [
+    2.5,
+    null
+   ],
+   "D5@Sketch1": [
+    40.0,
+    null
+   ],
+   "NeckBack_R@Sketch1": [
+    null,
+    25.5
+   ],
+   "NeckFlow_R@Sketch1": [
+    null,
+    60.0
+   ],
+   "NeckEdge_R@NeckEdgeBreak": [
+    null,
+    0.25
+   ]
+  },
+  "Components/PlateMidarmV2_M.SLDPRT": {
+   "D1@Sketch2": [
+    3.1,
+    null
+   ]
+  }
+ },
+ "PX2": {
+  "errors": {
+   "Preload": [],
+   "Load": []
+  },
+  "parts": {
+   "Preload": [
+    231,
+    220
+   ],
+   "Load": [
+    233,
+    222
+   ]
+  },
+  "clash_mm3_changed_old_new": {
+   "Preload": {
+    "A. Arm-1/M3x8-2 | A. Arm-1/PlateMidarmV2-2": [
+     9.8273,
+     null
+    ],
+    "A. Handles-1/BoltHoldBracket-1 | A. Handles-1/M2x10-1": [
+     2.8274,
+     null
+    ],
+    "A. Handles-1/BoltHoldBracket-1 | A. Handles-1/M3x10-1": [
+     null,
+     5.3996
+    ],
+    "A. Handles-1/M3x6 Countersunk-5 | A. Handles-1/Tensioner-1": [
+     null,
+     7.5595
+    ],
+    "A. Handles-1/M3x8 Countersunk-4 | A. Handles-1/Tensioner-1": [
+     11.0152,
+     null
+    ],
+    "A. Handles-1/M3x8 Countersunk-4 | A. Slider-1/SliderBody_MidPlateV2-1": [
+     0.1918,
+     null
+    ],
+    "A. Handles-1/M3x8 Countersunk-5 | A. Handles-1/Tensioner-1": [
+     11.0152,
+     null
+    ],
+    "A. Handles-1/M3x8 Countersunk-5 | A. Slider-1/MirrorSliderBody_MidPlateV2-2": [
+     0.2201,
+     null
+    ],
+    "A. Riser-1/BottomCylLimbRetainer-1 | A. Riser-1/M5x50-1": [
+     40.105,
+     37.22
+    ],
+    "A. Riser-1/BottomCylLimbRetainer-2 | A. Riser-1/M5x50-2": [
+     40.1019,
+     37.2168
+    ],
+    "A. Riser-1/M3 Nut-1 | A. Riser-1/M3x16-1": [
+     4.66,
+     null
+    ],
+    "A. Riser-1/M3 Nut-2 | A. Riser-1/M3x16-2": [
+     4.66,
+     null
+    ],
+    "A. Riser-1/M3 Nut-3 | A. Riser-1/M3x16-3": [
+     4.66,
+     null
+    ],
+    "A. Riser-1/M4x10-2 | A. Riser-1/RiserLeft-1": [
+     null,
+     22.0736
+    ],
+    "A. Riser-1/M4x10-3 | A. Riser-1/RiserLeft-1": [
+     null,
+     22.0736
+    ],
+    "A. Riser-1/M4x10-6 | A. Riser-1/RiserRight-1": [
+     null,
+     22.0736
+    ],
+    "A. Riser-1/M4x10-7 | A. Riser-1/RiserRight-1": [
+     null,
+     22.0736
+    ],
+    "A. Riser-1/M4x8-2 | A. Riser-1/RiserLeft-1": [
+     22.0736,
+     null
+    ],
+    "A. Riser-1/M4x8-3 | A. Riser-1/RiserLeft-1": [
+     47.7326,
+     null
+    ],
+    "A. Riser-1/M4x8-6 | A. Riser-1/RiserRight-1": [
+     47.7326,
+     null
+    ],
+    "A. Riser-1/M4x8-7 | A. Riser-1/RiserRight-1": [
+     22.0736,
+     null
+    ]
+   },
+   "Load": {
+    "A. Arm-1/M3x8-2 | A. Arm-1/PlateMidarmV2-2": [
+     9.8273,
+     null
+    ],
+    "A. Handles-1/BoltHoldBracket-1 | A. Handles-1/M2x10-1": [
+     2.8274,
+     null
+    ],
+    "A. Handles-1/BoltHoldBracket-1 | A. Handles-1/M3x10-1": [
+     null,
+     5.3996
+    ],
+    "A. Handles-1/M3x6 Countersunk-5 | A. Handles-1/Tensioner-1": [
+     null,
+     7.5595
+    ],
+    "A. Handles-1/M3x8 Countersunk-4 | A. Handles-1/Tensioner-1": [
+     11.0152,
+     null
+    ],
+    "A. Handles-1/M3x8 Countersunk-4 | A. Slider-1/SliderBody_MidPlateV2-1": [
+     0.1918,
+     null
+    ],
+    "A. Handles-1/M3x8 Countersunk-5 | A. Handles-1/Tensioner-1": [
+     11.0152,
+     null
+    ],
+    "A. Handles-1/M3x8 Countersunk-5 | A. Slider-1/MirrorSliderBody_MidPlateV2-2": [
+     0.2201,
+     null
+    ],
+    "A. Riser-1/BottomCylLimbRetainer-1 | A. Riser-1/M5x50-1": [
+     40.105,
+     37.22
+    ],
+    "A. Riser-1/BottomCylLimbRetainer-2 | A. Riser-1/M5x50-2": [
+     40.1019,
+     37.2168
+    ],
+    "A. Riser-1/M3 Nut-1 | A. Riser-1/M3x16-1": [
+     4.66,
+     null
+    ],
+    "A. Riser-1/M3 Nut-2 | A. Riser-1/M3x16-2": [
+     4.66,
+     null
+    ],
+    "A. Riser-1/M3 Nut-3 | A. Riser-1/M3x16-3": [
+     4.66,
+     null
+    ],
+    "A. Riser-1/M4x10-2 | A. Riser-1/RiserLeft-1": [
+     null,
+     22.0736
+    ],
+    "A. Riser-1/M4x10-3 | A. Riser-1/RiserLeft-1": [
+     null,
+     22.0736
+    ],
+    "A. Riser-1/M4x10-6 | A. Riser-1/RiserRight-1": [
+     null,
+     22.0736
+    ],
+    "A. Riser-1/M4x10-7 | A. Riser-1/RiserRight-1": [
+     null,
+     22.0736
+    ],
+    "A. Riser-1/M4x8-2 | A. Riser-1/RiserLeft-1": [
+     22.0736,
+     null
+    ],
+    "A. Riser-1/M4x8-3 | A. Riser-1/RiserLeft-1": [
+     47.7326,
+     null
+    ],
+    "A. Riser-1/M4x8-6 | A. Riser-1/RiserRight-1": [
+     47.7326,
+     null
+    ],
+    "A. Riser-1/M4x8-7 | A. Riser-1/RiserRight-1": [
+     22.0736,
+     null
+    ]
+   }
+  },
+  "note": "clash check run before the last two small saves (neck_edge.py takes 0.19 mm3 off each half of the middle arm; cam_pose.py saves PX2 again); places and errors read again after them"
+ }
+}

@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .case import FEError, materials_of, settings
+from .case import FEError, materials_of, settings, solve_pc_label, this_pc
 from .mesh import Mesh, faces_or_fail, fix_nodes_or_fail, traction_nodal
 
 DOF = {"x": 1, "y": 2, "z": 3}
@@ -320,7 +320,7 @@ def _verify_load_resultant(load_idx: int, kind: str, F_req: np.ndarray, F_actual
 
 
 # ------------------------------------------------------------------------------------------------ input file
-def submodel_displacements(X: np.ndarray, global_key: str, k_near: int = 24) -> np.ndarray:
+def submodel_displacements(X: np.ndarray, global_key: str, k_near: int = 24, body: int | None = None) -> np.ndarray:
     """Displacement of a finished global solve (cache key) at the points X, from the C3D10 shape functions of the global
     tet that holds each point (largest smallest barycentric coordinate among the k nearest tets; a point just outside
     the global surface takes its nearest tet's value, barycentrics clipped). Raises if a point is > 0.5 mm outside."""
@@ -328,6 +328,8 @@ def submodel_displacements(X: np.ndarray, global_key: str, k_near: int = 24) -> 
     from .case import settings
     f = np.load(Path(settings()["cache"]) / global_key / "fields.npz")
     G, T, U = f["nodes"], f["tets"], f["disp"].astype(float)
+    if body is not None:
+        T = T[f["body"] == body]
     lo, hi = X.min(0) - 5.0, X.max(0) + 5.0
     cen = G[T[:, :4]].mean(1)
     keep = np.nonzero(np.all((cen > lo) & (cen < hi), axis=1))[0]
@@ -440,7 +442,7 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
             e2 = np.asarray(fx["rect"][1], float)
             b.write(f"*TRANSFORM, NSET=FIX{i}, TYPE=R\n" + ",".join(f"{v:.9g}" for v in (*e1, *e2)) + "\n")
         if fx.get("field_key"):   # submodel cut faces: per-node displacement from the global solve (fe.fix_field)
-            u_n = submodel_displacements(mesh.nodes[nid0], fx["field_key"])
+            u_n = submodel_displacements(mesh.nodes[nid0], fx["field_key"], body=fx.get("field_body"))
             fix_meta[-1]["field_key"] = fx["field_key"]
             moving.extend(f"{n},{k + 1},{k + 1},{u_n[j, k]:.9g}\n" for j, n in enumerate(nid) if n - 1 not in mixed for k in range(3))
             for j, n0 in enumerate(nid0):
@@ -625,19 +627,21 @@ $p=Start-Process -FilePath '{ccx}' -ArgumentList '{job}' -WorkingDirectory $d -N
 $null=$p.Handle
 $pk=0
 while(-not $p.HasExited){{ try{{ $p.Refresh(); if($p.PeakPagedMemorySize64 -gt $pk){{$pk=$p.PeakPagedMemorySize64}} }}catch{{}}
-  if($pk -gt {mem_cap}){{ $p.Kill(); Write-Output ("CCX_MEMORY {{0}}" -f $pk); exit 4 }}
-  if($sw.Elapsed.TotalSeconds -gt {timeout}){{ $p.Kill(); Write-Output 'CCX_TIMEOUT'; exit 3 }}
+  if($pk -gt {mem_cap}){{ $p.Kill(); Write-Output ("CCX_MEMORY {{0}} pc={{1}}" -f $pk,$env:COMPUTERNAME); exit 4 }}
+  if($sw.Elapsed.TotalSeconds -gt {timeout}){{ $p.Kill(); Write-Output "CCX_TIMEOUT pc=$env:COMPUTERNAME"; exit 3 }}
   Start-Sleep -Milliseconds 150 }}
 $p.WaitForExit()
-Write-Output ("CCX_DONE {{0}} {{1}} {{2}}" -f $p.ExitCode,$pk,[int]($sw.Elapsed.TotalMilliseconds))
+Write-Output ("CCX_DONE {{0}} {{1}} {{2}} pc={{3}}" -f $p.ExitCode,$pk,[int]($sw.Elapsed.TotalMilliseconds),$env:COMPUTERNAME)
 """
 
 
 def _run_local(exe: str, d: Path, job: str, threads: int, timeout_s: float) -> str:
-    """Run ccx here; returns the same CCX_DONE / CCX_TIMEOUT line as the Winder script (exit, peak bytes, ms)."""
+    """Run ccx here; returns the same CCX_DONE / CCX_TIMEOUT line as the Winder script (exit, peak bytes, ms,
+    and the name of the PC that ran it)."""
     import os
 
     import psutil
+    pc = this_pc()
     t0 = time.time()
     with open(d / f"{job}.log", "w") as lo, open(d / f"{job}.err", "w") as le:
         p = subprocess.Popen([exe, job], cwd=str(d), stdout=lo, stderr=le, env=dict(os.environ, OMP_NUM_THREADS=str(threads)),
@@ -652,11 +656,11 @@ def _run_local(exe: str, d: Path, job: str, threads: int, timeout_s: float) -> s
                     pass
                 if time.time() - t0 > timeout_s:
                     p.kill()
-                    return "CCX_TIMEOUT"
+                    return f"CCX_TIMEOUT pc={pc}"
                 time.sleep(0.1)
         except psutil.Error:
             p.wait()
-    return f"CCX_DONE {p.returncode} {pk} {int((time.time() - t0) * 1000)}"
+    return f"CCX_DONE {p.returncode} {pk} {int((time.time() - t0) * 1000)} pc={pc}"
 
 
 def _ps(script: str) -> list[str]:
@@ -670,9 +674,9 @@ def _ssh(args: list[str], timeout: float) -> subprocess.CompletedProcess:
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
-        raise FEError("Winder did not answer in time (ssh timed out): check it is on, or pass where='local'") from None
+        raise FEError(f"{solve_pc_label(s['ssh_host'])} did not answer in time (ssh timed out): check it is on, or pass where='local'") from None
     if r.returncode == 255:
-        raise FEError("Winder unreachable (ssh failed): check it is switched on and on the network, or pass where='local'")
+        raise FEError(f"{solve_pc_label(s['ssh_host'])} unreachable (ssh failed): check it is switched on and on the network, or pass where='local'")
     return r
 
 
@@ -683,10 +687,10 @@ def _scp(src: str, dst: str, timeout: float, cwd: Path) -> None:
         r = subprocess.run(["scp", "-q", "-F", s["ssh_config"], "-o", "BatchMode=yes", "-o", "ConnectTimeout=12", src, dst],
                            capture_output=True, text=True, timeout=timeout, cwd=str(cwd))
     except subprocess.TimeoutExpired:
-        raise FEError("Winder: the file copy timed out (check the network, or pass where='local')") from None
+        raise FEError(f"{solve_pc_label(s['ssh_host'])}: the file copy timed out (check the network, or pass where='local')") from None
     if r.returncode != 0:
         why = next((ln for ln in r.stderr.splitlines() if ln.strip() and "key" not in ln.lower()), "no message")[:120]
-        raise FEError(f"Winder: file copy failed ({why}); check Winder is on, or pass where='local'")
+        raise FEError(f"{solve_pc_label(s['ssh_host'])}: file copy failed ({why}); check it is on, or pass where='local'")
 
 
 _JOB_DIR = re.compile(r"C:\\PX2work\\fe_jobs\\[A-Za-z0-9_\-]+")
@@ -831,7 +835,8 @@ def _winder_size_check(n_nodes: int | None) -> None:
 def run_ccx(inp: Path, where: str = "winder", timeout_s: float = 3600.0, hint: dict | None = None) -> dict:
     """Run ccx on <inp> (results next to it). where: "winder" (copy in, run, copy back, clean up) or "local".
     hint: optional {"n_nodes": int, "nonlinear": bool} sent to the runner, which uses it to put short solves in its
-    short-job lane. Returns {"secs", "mem_GB", "where"}; raises FEError with one line if the solve failed."""
+    short-job lane. Returns {"secs", "mem_GB", "where", "pc"} (pc: the computer name the solving PC gave; no "pc" from
+    a runner started before 12-28); raises FEError with one line if the solve failed."""
     s = settings()
     job, d = inp.stem, inp.parent
     if where == "local":
@@ -870,7 +875,16 @@ def run_ccx(inp: Path, where: str = "winder", timeout_s: float = 3600.0, hint: d
         raise FEError(f"no convergence: the nonlinear solve diverged (check supports hold every body, lower contact k or first_inc); log: {log}")
     if err or int(m.group(1)) != 0 or not (d / f"{job}.frd").exists():
         raise FEError(f"CalculiX failed: {err or 'exit code ' + m.group(1)}; log: {log}")
-    return dict(secs=int(m.group(3)) / 1000.0, mem_GB=int(m.group(2)) / 2**30, where=where)
+    run = dict(secs=int(m.group(3)) / 1000.0, mem_GB=int(m.group(2)) / 2**30, where=where)
+    if pc := solved_by(out):
+        run["pc"] = pc
+    return run
+
+
+def solved_by(out: str) -> str | None:
+    """The computer name in a CCX_... or PYJOB_... line ("... pc=NAME"), or None in a line from before 12-28."""
+    m = re.search(r"\b(?:CCX|PYJOB)_[A-Z]+\b[^\r\n]*? pc=([\w\-.]+)", out or "")
+    return m.group(1) if m else None
 
 
 # ------------------------------------------------------------------------------------------------ results

@@ -1,0 +1,77 @@
+{
+ "task": "OTHER-EDGES-CAD",
+ "date": "2026-12-28",
+ "label": "simulated (read from the CAD, SolidWorks 2025, files opened again after the save)",
+ "approval": "Gabriel 12-28: only where it doesn't add a machining op; edits listed in docs/handoffs/OTHER-EDGES.md",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2026-12-28_OTHER-EDGES-CAD_run2.zip"
+ },
+ "changed_files": {
+  "Components/FrontSpacer.SLDPRT": {
+   "before": "b593209f0296fc8272abf2e96a4879c46de1d88c593141b6eaa01e9f8386cdbe",
+   "after": "d3970e2cafaef4a9db336051b3226b0458adfdeba323cd99b398389d654ce271"
+  },
+  "Components/PlateSliderV3.SLDPRT": {
+   "before": "d0f6faed293fe3a27333fc3f76d07d3ec5a37e04fb749b5959eab4f3ce0a7865",
+   "after": "c6a9180ad6f5dc391ce2258995513a1de2e1041039db9c1bef8a9138dabb22d7"
+  },
+  "Components/PlateSliderV3_M.SLDPRT": {
+   "before": "efde1ad9d2c9bcec7bb4e65dbcc60f5c44212b7bdcc91a56451afb0d221da416",
+   "after": "807160feaf5bfa2c9abf8d1043f736cb633633b0a5c73e219aade8237ea49e4e"
+  },
+  "Components/TriggerLeft.SLDPRT": {
+   "before": "828851de47e2c3203898b6a10ab56d7dd1a8319e33b55cbd70325677030b509f",
+   "after": "9e21d60d68ec7bd8e89e0d3534d90c6662c353ee42985e14306e008e44a1865e"
+  },
+  "Components/TriggerRight.SLDPRT": {
+   "before": "1e04bb6fc1afb79a5eec391e2b1199f79dcaac237eebefb32f90d99bfe2fe16a",
+   "after": "2f9a0a12719efb256508d089064df4b2a9f85875e3dd91a0cbc65b31885dddee"
+  }
+ },
+ "unchanged_files": 256,
+ "volume_mm3": {
+  "PlateSliderV3": [
+   959.966,
+   959.569
+  ],
+  "PlateSliderV3_M": [
+   915.382,
+   914.986
+  ],
+  "FrontSpacer": [
+   455.03,
+   455.401
+  ],
+  "TriggerLeft": [
+   3346.922,
+   3358.231
+  ],
+  "TriggerRight": [
+   3236.178,
+   3247.487
+  ]
+ },
+ "rebuild_errors": 0,
+ "largest_distance_to_solved_step_mm": {
+  "PlateSliderV3": 0.0017,
+  "PlateSliderV3_M": 0.0017,
+  "FrontSpacer": 0.0,
+  "TriggerLeft": 0.0139,
+  "TriggerRight": 0.0139
+ },
+ "px2_on_the_copy": {
+  "errors": {
+   "Preload": 0,
+   "Load": 0
+  },
+  "warnings": {
+   "Load": "A. Slider-1 needs a rebuild, as before"
+  },
+  "parts": [
+   231,
+   233
+  ],
+  "moved": 0,
+  "clashes_changed_over_0.02_mm3": 0
+ }
+}

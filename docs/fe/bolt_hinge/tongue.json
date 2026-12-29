@@ -1,0 +1,35 @@
+{
+ "0.5": {
+  "key": "c15c8c930cfaa264",
+  "label": "simulated, one density per row",
+  "nodes": 39233,
+  "down_um": 15.98,
+  "sharp inside corners, within 0.3": {
+   "MPa": 147.6,
+   "u": 0.76,
+   "at": [
+    18.4,
+    -2.0,
+    0.0
+   ]
+  },
+  "tongue and plate, 0.3 off hole and sharp corners": {
+   "MPa": 103.0,
+   "u": 0.53,
+   "at": [
+    18.65,
+    -2.0,
+    2.5
+   ]
+  },
+  "hole's edge": {
+   "MPa": 53.6,
+   "u": 0.28,
+   "at": [
+    21.05,
+    -0.2,
+    2.5
+   ]
+  }
+ }
+}

@@ -2,7 +2,7 @@
 Slot with round ends, 5.0 x 2.1, 1.1 deep like the guide's pockets (Pocket_Depth): part x -4.5 to -2.4, y 222.8 to 227.8, inner face z 4.
 No new feature. The mirror plate is derived and follows.
 
-NOT RUN YET. Riskiest step: the cut has to take the sketch's new outline by itself; if it was made on chosen outlines, the volume check stops the script."""
+Run on his files 2026-12-28 (docs/cad/SMALL-EDITS-CAD/CHANGE_LOG.md). Riskiest step: the cut has to take the sketch's new outline by itself; if it was made on chosen outlines, the volume check stops the script."""
 import math
 
 EDITS = ["Components/SliderBody_MidPlateV2.SLDPRT", "Components/MirrorSliderBody_MidPlateV2.SLDPRT"]

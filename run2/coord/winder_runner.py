@@ -17,7 +17,9 @@ Two lanes (audit 12-21, a09 F3: Winder was busy 15 % of the time, yet short solv
     (unknown counts as nonlinear, i.e. long);
   * Winder away: one lane only, everything on this PC as before (solves); pyjobs answer fallback_local and the
     client runs them in its own worktree.
-Winder: i7-8750H, 6 cores / 12 threads, 15.9 GB RAM (read back over SSH 12-21; PX2_WINDER_RAM_GB overrides).
+The solve PC ("Winder" in this file) is the one in run2_state/solve_host.json, else Winder (tools/fe/case.py,
+solve_host): read once at the start, a change counts from the next start; an unusable file ends the runner.
+Winder: i7-8750H, 6 cores / 12 threads, 15.9 GB RAM (read back over SSH 12-21; PX2_WINDER_RAM_GB or the settings file overrides).
 """
 
 from __future__ import annotations
@@ -39,7 +41,7 @@ if str(REPO) not in sys.path:
 
 import psutil  # noqa: E402
 from tools.fe import ccx, pyjob  # noqa: E402
-from tools.fe.case import FEError, settings  # noqa: E402
+from tools.fe.case import FEError, settings, solve_host, solve_host_line, solve_pc_label  # noqa: E402
 
 
 _NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -68,9 +70,9 @@ def _ORIG_SSH_WITH_DEVNULL(args: list[str], timeout: float):
     try:
         r = _run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
-        raise FEError("Winder did not answer in time (ssh timed out): check it is on, or pass where='local'") from None
+        raise FEError(f"{solve_pc_label(s['ssh_host'])} did not answer in time (ssh timed out): check it is on, or pass where='local'") from None
     if r.returncode == 255:
-        raise FEError("Winder unreachable (ssh failed): check it is switched on and on the network, or pass where='local'")
+        raise FEError(f"{solve_pc_label(s['ssh_host'])} unreachable (ssh failed): check it is switched on and on the network, or pass where='local'")
     return r
 
 
@@ -151,7 +153,12 @@ def validate_solve_request(inp_raw: str, cache_root: Path) -> Path:
 
 
 # ---- lanes ---------------------------------------------------------------------------------------------------------
-WINDER_RAM_GB = float(os.environ.get("PX2_WINDER_RAM_GB", "16"))
+try:
+    SOLVE_HOST = solve_host()
+except FEError as exc:       # never on to Winder by itself; the keeper logs the exit too and tries again
+    log_line(f"winder_runner not started: {exc}")
+    raise
+WINDER_RAM_GB = SOLVE_HOST["ram_gb"]
 RAM_BUDGET_GB = WINDER_RAM_GB - 3.5          # Winder is also the owner's desktop
 SHORT_S = 300.0
 SHORT_PEAK_GB = 6.0
@@ -282,6 +289,7 @@ def main() -> int:
                         "pid": os.getpid(),
                         "t": time.time(),
                         "winder_ok": winder_state["ok"],
+                        "solve_host": {k: SOLVE_HOST[k] for k in ("host", "threads", "ram_gb", "source")},
                         "winder_away": away_state(qdir)["away"],
                         "lanes": busy,
                         "updated": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
@@ -392,6 +400,7 @@ def main() -> int:
     hb.start()
     log_line(f"winder_runner started (pid={os.getpid()}, qdir={qdir}, cache={cache_root}, lanes long+short, "
              f"RAM budget {RAM_BUDGET_GB:g} GB, {len(history)} job names in history)")
+    log_line(solve_host_line())
 
     try:
         while not stop_ev.is_set():

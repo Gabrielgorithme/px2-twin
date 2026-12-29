@@ -64,24 +64,29 @@ def seg_dist(L, P):
     return float(d.min()), P[int(np.argmin(d.min(1)))]
 
 
-def main(old, new):
+def main(old, new, mesh_set=None, thin=1.0, h=0.6, near=None, out=None):
+    """mesh_set: None is the part list of px2_2026-12-21 on the design build's own meshes. h: the STEPs' surface mesh; thin: point spacing kept.
+    near=(box low, box high): the old part's own surface there instead of the added metal. out: a dict is returned, nothing written."""
     from argparse import Namespace
 
     import trimesh
     from tools import twin_motion_check as tm
     from tools.fe.twin import part_mesh
-    a, b = surface(old), surface(new)
+    a, b = surface(old, h), surface(new, h)
     d = trimesh.proximity.closest_point(a, b.vertices)[1]
     x = b.vertices[d > 0.05]
-    _, i = np.unique((x / 1.0).round().astype(int), axis=0, return_index=True)      # one point per mm
+    if near is not None:
+        x = a.vertices[np.all((a.vertices >= near[0]) & (a.vertices <= near[1]), axis=1)]
+    _, i = np.unique((x / thin).round().astype(int), axis=0, return_index=True)      # one point per `thin` mm
     x = x[np.sort(i)]
-    x = x[~a.contains(x)]
+    if near is None:
+        x = x[~a.contains(x)]
     print("added metal: points", len(x), "box", x.min(0).round(2), x.max(0).round(2), "furthest out", round(float(d.max()), 2))
-    res = {"label": "simulated (mesh distances, twin mesh set px2_2026-12-21 and the twin's dry-fire cycle)",
+    res = {"label": f"simulated (mesh distances, twin mesh set {mesh_set or 'px2_2026-12-21'} and the twin's dry-fire cycle)",
            "added_metal": dict(points=len(x), box_B=[x.min(0).round(2).tolist(), x.max(0).round(2).tolist()],
                                furthest_out_mm=round(float(d.max()), 2))}
-    names = [p.get("node") or p.get("name") for p in json.loads((REPO / "data/meshes/px2_2026-12-21/parts.json").read_text(encoding="utf-8"))["parts"]]
-    mesh = {n: part_mesh(n) for n in names if not n.startswith("Tensioner")}
+    names = [p.get("node") or p.get("name") for p in json.loads((REPO / "data/meshes" / (mesh_set or "px2_2026-12-21") / "parts.json").read_text(encoding="utf-8"))["parts"]]
+    mesh = {n: part_mesh(n, mesh_set) for n in names if not n.startswith("Tensioner")}
     rest = []
     for n, m in mesh.items():
         q, at = dist(m, x, 30.0)
@@ -128,6 +133,8 @@ def main(old, new):
     print(phases)
     for r in res["cycle"]["closest"]:
         print("  cycle", r)
+    if out is not None:
+        return res
     Path(__file__).with_name("clearance.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 

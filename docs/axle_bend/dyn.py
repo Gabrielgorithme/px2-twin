@@ -85,12 +85,15 @@ def softening(L, ang_deg):
     return Kg
 
 
-def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, scale=1.0, slow=1.0, dt=1e-6, stop=True, limb=True, soft=True, tie=0.0, gap=M.GAP_END, cam=M.CAM_GAP, **ax):
-    """slow > 1 stretches the load in time (a check). tie: turning stiffness, N mm/rad per clamp, of a part joining the two clamps."""
+def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, scale=1.0, slow=1.0, dt=1e-6, stop=True, limb=True, soft=True, tie=0.0, gap=M.GAP_END, cam=M.CAM_GAP, play=None, group=(M_CL, I_CL, Z_CG), **ax):
+    """play: the limb's end can turn and shift in the clamp's pocket (docs/axle_play/joint.py Pocket); None holds the two as one, as AXLE-BEND did.
+    With play the clamp has its own three motions, after the limb's. group: mass, inertia and balance point of the half clamp group.
+    slow > 1 stretches the load in time (a check). tie: turning stiffness, N mm/rad per clamp, of a part joining the two clamps."""
     L, K, Ms = limb_matrices(state, G12, E, s_root)
     if not limb:
         K = K * 1e-6
-    N = K.shape[0]
+    M_CL, I_CL, Z_CG = group  # noqa: N806
+    N = NL = K.shape[0]                                       # NL: the limb's own
     K[0, 0] += 1e7 if limb else 1.0                          # root held (its own diagonal terms are far softer)
     K[1, 1] += 1e10 if limb else 1.0
     K[2, 2] += 1e10 if limb else 1.0
@@ -101,8 +104,11 @@ def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, sc
     J = np.array([[M_CL, M_CL * cg[1], -M_CL * cg[0]], [0, 0, 0], [0, 0, 0]])
     J[1:, 0] = J[0, 1:]
     J[1:, 1:] = I_CL * np.eye(2) + M_CL * (np.array([[cg[1] ** 2, -cg[0] * cg[1]], [-cg[0] * cg[1], cg[0] ** 2]]) + zc**2 * np.eye(2))
-    J[1:, 1:] += RHO_L * M.SEC["I_edge"] * 20.0 * np.eye(2)
-    J[0, 0] += m_grip
+    Ms[-3:, -3:] += np.diag([m_grip] + [RHO_L * M.SEC["I_edge"] * 20.0] * 2)        # the limb's end inside the clamp
+    if play is not None:
+        N = NL + 3
+        K, Ms = (np.pad(q, (0, 3)) for q in (K, Ms))
+        play.start(t, nn)
     Ms[-3:, -3:] += J
     tt = np.array(trace["t_ms"]) * 1e-3
     Fx, Fy, Fc = (np.array(trace[k]) * scale for k in ("Fx", "Fy", "clamp"))
@@ -129,6 +135,8 @@ def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, sc
     cr = np.array([i_ * t + j_ * -nn for i_, j_ in M.FACE])                  # corners of the inner face, from the axle
     crow = np.array([zrow + np.array([0.0, c_[1], -c_[0]]) for c_ in cr])     # their z travel (first order, as zrow)
     n_ramp = int(1.0e-3 / dt) if slow == 1.0 else int(8e-3 / dt)
+    if gap < 0:                                              # an axle longer than its room spreads the clamps: put in slowly, before the load
+        n_ramp = max(n_ramp, int(6e-3 / dt))
     nt = int((t1 - t0) * 1e-3 * slow / dt)
     Fd = lambda x: np.array([np.interp(x, tt, Fx), np.interp(x, tt, Fy)])  # noqa: E731
     fd = np.zeros(N)
@@ -148,7 +156,7 @@ def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, sc
         cc = abs((1 - w) * C[j] + w * C[j + 1])
         mf = -pf / cc
         z = float(zrow @ u[-3:])
-        fz = STOP_K * max(0.0, -gap - z) if stop else 0.0
+        fz = STOP_K * max(0.0, -gap * (min(1.0, (i + n_ramp) / (0.7 * n_ramp)) if gap < 0 else 1.0) - z) if stop else 0.0
         mom = -(M.Z_LIMB - M.ZC) * F2 * b - zc * lost * b + mb * b + mf * fh
         mom -= tie * pb * b
         cv = 2 * damp * math.sqrt((I_CL + M_CL * zc**2) / cc)       # damping of the clamp's rocking on the axle
@@ -157,7 +165,13 @@ def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, sc
         fd[-3:] = fz * zrow + fc @ crow
         fd[-2:] += mom[:2]
         if Kg is not None:
-            fd = np.r_[np.zeros(N - 3), fd[-3:]] - (F2 - lost) * (Kg @ (u + 0.5 * dt * v))
+            fd = np.r_[np.zeros(N - 3), fd[-3:]]
+            fd[:NL] -= (F2 - lost) * (Kg @ (u + 0.5 * dt * v)[:NL])
+        if play is not None:
+            fd[NL - 3:NL] = fd[NL - 3:NL] * (Kg is not None)
+            on = play.forces(u + 0.5 * dt * v, v, 2 * (F2 - lost))              # on the limb's end; the clamp gets the opposite
+            fd[NL - 3:NL] += on
+            fd[-3:] -= on
         up = u + dt * v + 0.25 * dt * dt * acc
         vp = v + 0.5 * dt * acc
         acc = Ai @ (fd - K @ up - a1 * (K @ vp))
@@ -170,7 +184,7 @@ def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, sc
     o = np.array(out)
     k = int(np.argmax(o[:, 2]))
     W = math.pi * d**3 / 32
-    U = np.array(us)
+    U = np.array(us)[:, :NL]
     ed = np.array([abs((np.diff(U[k_].reshape(-1, 3)[:, 1:], axis=0) * L.R0[:-1, :2, 1]).sum(1) / L.len) for k_ in range(0, len(U), 5)])      # edgewise curvature
     sm = np.linspace(s_root, 212.0, L.n + 1)[:-1] + 0.5 * L.ds[0]
     root = ed[:, sm <= max(24.0, s_root + 4.0)].max()

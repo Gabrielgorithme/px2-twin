@@ -3,7 +3,7 @@ The pocket's wall goes from R3.8 to R4.05 round the axle (RollerClear_R in Sketc
 (to 3.2) runs on the flat. Only inside the pocket: higher up the nut, 3.31 half wide, runs between the cheeks, so Cheek-Extrude can't carry it.
 Tree: the two pads go just before the first round; the two "layer steps" rounds then take the pocket's new foot edge instead of the one now buried.
 
-NOT RUN YET. Riskiest step: the rounds (step 4). If one refuses, close without saving: today's sear with its two washers stays valid.
+Run on his files 2026-12-28 (docs/cad/SMALL-EDITS-CAD/CHANGE_LOG.md). Riskiest step: the rounds (step 4). If one refuses, close without saving: today's sear with its two washers stays valid.
 Never leave the old round at the new depth, or a sharp foot: u 0.87 (simulated, fe_stop_notch)."""
 import math
 
@@ -11,7 +11,7 @@ EDITS = ["Components/Sear.SLDPRT"]
 VOLUME = (959.171, 963.151)             # new: shapes.py's +3.980 on the CAD's own number
 AX = (6.4122, 8.9442)
 #        name        cheek face  new face  grows   the round, its edges today
-HALVES = (("Roller pad +Y", 1.75, 2.05, "+z", "Fillet layer steps R0.75 +Y", 13), ("Roller pad -Y", 8.75, 8.45, "-z", "Fillet layer steps R0.75 -Y", 10))
+HALVES = (("Roller pad +Y", 1.75, 2.05, "+z", "Fillet layer steps R0.75 +Y", 12), ("Roller pad -Y", 8.75, 8.45, "-z", "Fillet layer steps R0.75 -Y", 9))
 POCKET_MM2 = 21.545                     # inside R4.05, before the rounds
 
 
@@ -55,8 +55,11 @@ def pad(d, name, z, z_new, toward):
     sm.InsertSketch(True)
     assert sm.ActiveSketch is not None, "no sketch opened on the pocket's face"
     d.ClearSelection2(True)
-    assert cast(f, "IEntity").Select4(False, None)
-    assert sm.SketchUseEdge3(False, True), "the face's outline did not convert"        # with the axle's hole
+    edges = cast(f, "IFace2").GetEdges()                 # the face as a whole converts only its hole: edge by edge instead
+    assert len(edges) == 5, len(edges)
+    for k, e in enumerate(edges):
+        assert cast(e, "IEntity").Select4(k > 0, None)
+    assert sm.SketchUseEdge3(False, False), "the face's outline did not convert"
     sm.InsertSketch(True)
     new = [x for x in features(d) if x.Name not in had and x.GetTypeName2() == "ProfileFeature"]
     assert len(new) == 1, new
@@ -77,8 +80,9 @@ def refit(d, name, z_new, count):
     assert g.AccessSelections(d, None), name
     try:
         keep = [e for e in (cast(x, "IEdge") for x in (g.Edges or ()) if x is not None) if e is not None]
-        keep = [e for e in keep if not any(swApp.IsSame(e, n) == 1 for n in foot_edge(d, z_new))]
-        new = foot_edge(d, z_new)
+        new = foot_edge(d, z_new)                       # read once: every edge of the part is looked at
+        keep = [e for e in keep if not any(swApp.IsSame(e, n) == 1 for n in new)]
+        print(name, "edges held", len(keep), "foot edge", len(new))
         assert len(new) == 1 and len(keep) == count - 1, (name, len(keep), len(new), "edges kept / new")
         g.Edges = VARIANT(pythoncom.VT_ARRAY | pythoncom.VT_DISPATCH, keep + new)
         ok = f.ModifyDefinition(g, d, None)

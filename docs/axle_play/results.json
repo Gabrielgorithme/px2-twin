@@ -1,0 +1,2176 @@
+{
+ "label": "simulated (beam and rod model, dyn.py; the pocket's turn from press.py)",
+ "note": "face_to_cam_mm: how far the clamp gets towards the cam, 0.40 there; the cam is left out of its way unless said",
+ "cases": {
+  "AXLE-BEND again, stiff joint|dry fire": {
+   "sigma_peak_MPa": 1708.6,
+   "t_peak_ms": 6.81,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.31,
+   "lean_peak_mrad": 42.0,
+   "slide_mm": -0.06,
+   "end_push_N": 659,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1313,
+   "corners_mm": {
+    "-10,-5.8": 0.243,
+    "-10,5.2": 0.118,
+    "10,-5.8": 0.311,
+    "10,5.2": 0.05
+   },
+   "limb_turn_deg": 0.06,
+   "couple_on_limb_Nmm": 29601
+  },
+  "axle 26.1|today clamp, loads axle_bend|held|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1696.2,
+   "t_peak_ms": 6.81,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.3,
+   "lean_peak_mrad": 41.7,
+   "slide_mm": -0.06,
+   "end_push_N": 743,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1323,
+   "corners_mm": {
+    "-10,-5.8": 0.251,
+    "-10,5.2": 0.099,
+    "10,-5.8": 0.302,
+    "10,5.2": 0.05
+   }
+  },
+  "axle 26.1|today clamp, loads axle_bend|today|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1902.0,
+   "t_peak_ms": 6.739,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.44,
+   "lean_peak_mrad": 44.5,
+   "slide_mm": -0.06,
+   "end_push_N": 510,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1152,
+   "corners_mm": {
+    "-10,-5.8": 0.112,
+    "-10,5.2": 0.025,
+    "10,-5.8": 0.439,
+    "10,5.2": 0.094
+   },
+   "limb_turn_deg": 0.91,
+   "couple_on_limb_Nmm": 21571
+  },
+  "axle 26.1|today clamp, loads axle_bend|today|mu 0.15|dry fire": {
+   "sigma_peak_MPa": 1896.7,
+   "t_peak_ms": 6.756,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.42,
+   "lean_peak_mrad": 44.6,
+   "slide_mm": -0.06,
+   "end_push_N": 512,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1203,
+   "corners_mm": {
+    "-10,-5.8": 0.12,
+    "-10,5.2": 0.027,
+    "10,-5.8": 0.425,
+    "10,5.2": 0.077
+   },
+   "limb_turn_deg": 0.8,
+   "couple_on_limb_Nmm": 23048
+  },
+  "axle 26.1|today clamp, loads old|held|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1636.7,
+   "t_peak_ms": 6.89,
+   "F_peak_N": 4694,
+   "face_to_cam_mm": -0.29,
+   "lean_peak_mrad": 38.7,
+   "slide_mm": -0.06,
+   "end_push_N": 669,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1275,
+   "corners_mm": {
+    "-10,-5.8": 0.242,
+    "-10,5.2": 0.057,
+    "10,-5.8": 0.294,
+    "10,5.2": 0.065
+   }
+  },
+  "axle 26.1|today clamp, loads old|today|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1736.3,
+   "t_peak_ms": 6.88,
+   "F_peak_N": 4694,
+   "face_to_cam_mm": -0.38,
+   "lean_peak_mrad": 39.5,
+   "slide_mm": -0.07,
+   "end_push_N": 892,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1013,
+   "corners_mm": {
+    "-10,-5.8": 0.115,
+    "-10,5.2": 0.022,
+    "10,-5.8": 0.375,
+    "10,5.2": 0.109
+   },
+   "limb_turn_deg": 0.83,
+   "couple_on_limb_Nmm": 21645
+  },
+  "axle 26.1|today clamp, loads old|today|mu 0.15|dry fire": {
+   "sigma_peak_MPa": 1754.6,
+   "t_peak_ms": 6.87,
+   "F_peak_N": 4694,
+   "face_to_cam_mm": -0.39,
+   "lean_peak_mrad": 40.2,
+   "slide_mm": -0.07,
+   "end_push_N": 995,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0955,
+   "corners_mm": {
+    "-10,-5.8": 0.103,
+    "-10,5.2": 0.022,
+    "10,-5.8": 0.391,
+    "10,5.2": 0.1
+   },
+   "limb_turn_deg": 0.75,
+   "couple_on_limb_Nmm": 22681
+  },
+  "axle 26.1|one-piece clamp, loads new|held|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1344.3,
+   "t_peak_ms": 6.46,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.22,
+   "lean_peak_mrad": 31.2,
+   "slide_mm": -0.07,
+   "end_push_N": 832,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1246,
+   "corners_mm": {
+    "-10,-5.8": 0.187,
+    "-10,5.2": 0.062,
+    "10,-5.8": 0.224,
+    "10,5.2": 0.071
+   }
+  },
+  "axle 26.1|one-piece clamp, loads new|one-piece|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1439.2,
+   "t_peak_ms": 6.45,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.34,
+   "lean_peak_mrad": 33.3,
+   "slide_mm": -0.07,
+   "end_push_N": 920,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0995,
+   "corners_mm": {
+    "-10,-5.8": 0.121,
+    "-10,5.2": 0.063,
+    "10,-5.8": 0.338,
+    "10,5.2": 0.108
+   },
+   "limb_turn_deg": 0.68,
+   "couple_on_limb_Nmm": 21012
+  },
+  "axle 26.1|one-piece clamp, loads new|one-piece|mu 0.15|dry fire": {
+   "sigma_peak_MPa": 1461.4,
+   "t_peak_ms": 6.363,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.34,
+   "lean_peak_mrad": 33.9,
+   "slide_mm": -0.06,
+   "end_push_N": 749,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0937,
+   "corners_mm": {
+    "-10,-5.8": 0.108,
+    "-10,5.2": 0.065,
+    "10,-5.8": 0.341,
+    "10,5.2": 0.094
+   },
+   "limb_turn_deg": 0.59,
+   "couple_on_limb_Nmm": 22045
+  },
+  "axle 26.1|one-piece clamp, loads new|opened 0.05|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1454.7,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.35,
+   "lean_peak_mrad": 33.5,
+   "slide_mm": -0.07,
+   "end_push_N": 835,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0971,
+   "corners_mm": {
+    "-10,-5.8": 0.104,
+    "-10,5.2": 0.062,
+    "10,-5.8": 0.355,
+    "10,5.2": 0.1
+   },
+   "limb_turn_deg": 0.76,
+   "couple_on_limb_Nmm": 20015
+  },
+  "axle 26.1|one-piece clamp, loads new|opened 0.05|mu 0.15|dry fire": {
+   "sigma_peak_MPa": 1480.5,
+   "t_peak_ms": 6.362,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.35,
+   "lean_peak_mrad": 34.3,
+   "slide_mm": -0.07,
+   "end_push_N": 773,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0925,
+   "corners_mm": {
+    "-10,-5.8": 0.098,
+    "-10,5.2": 0.061,
+    "10,-5.8": 0.353,
+    "10,5.2": 0.102
+   },
+   "limb_turn_deg": 0.66,
+   "couple_on_limb_Nmm": 20965
+  },
+  "axle 26.1|one-piece clamp, loads new|opened 0.10|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1488.3,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.37,
+   "lean_peak_mrad": 34.0,
+   "slide_mm": -0.07,
+   "end_push_N": 878,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0953,
+   "corners_mm": {
+    "-10,-5.8": 0.091,
+    "-10,5.2": 0.063,
+    "10,-5.8": 0.369,
+    "10,5.2": 0.096
+   },
+   "limb_turn_deg": 0.82,
+   "couple_on_limb_Nmm": 18706
+  },
+  "axle 26.1|one-piece clamp, loads new|opened 0.10|mu 0.15|dry fire": {
+   "sigma_peak_MPa": 1489.5,
+   "t_peak_ms": 6.36,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.36,
+   "lean_peak_mrad": 34.4,
+   "slide_mm": -0.07,
+   "end_push_N": 841,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0928,
+   "corners_mm": {
+    "-10,-5.8": 0.092,
+    "-10,5.2": 0.067,
+    "10,-5.8": 0.358,
+    "10,5.2": 0.105
+   },
+   "limb_turn_deg": 0.69,
+   "couple_on_limb_Nmm": 20164
+  },
+  "axle 26.1|one-piece clamp, loads axle_bend|held|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1461.4,
+   "t_peak_ms": 6.736,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.27,
+   "lean_peak_mrad": 35.1,
+   "slide_mm": -0.08,
+   "end_push_N": 1620,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1273,
+   "corners_mm": {
+    "-10,-5.8": 0.231,
+    "-10,5.2": 0.043,
+    "10,-5.8": 0.27,
+    "10,5.2": 0.05
+   }
+  },
+  "axle 26.1|one-piece clamp, loads axle_bend|opened 0.10|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1667.6,
+   "t_peak_ms": 6.691,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.39,
+   "lean_peak_mrad": 37.9,
+   "slide_mm": -0.06,
+   "end_push_N": 555,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1029,
+   "corners_mm": {
+    "-10,-5.8": 0.115,
+    "-10,5.2": 0.096,
+    "10,-5.8": 0.393,
+    "10,5.2": 0.084
+   },
+   "limb_turn_deg": 0.82,
+   "couple_on_limb_Nmm": 18569
+  },
+  "axle 26.1|one-piece clamp, loads axle_bend|opened 0.10|mu 0.15|dry fire": {
+   "sigma_peak_MPa": 1673.0,
+   "t_peak_ms": 6.701,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.38,
+   "lean_peak_mrad": 38.2,
+   "slide_mm": -0.06,
+   "end_push_N": 542,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1042,
+   "corners_mm": {
+    "-10,-5.8": 0.141,
+    "-10,5.2": 0.19,
+    "10,-5.8": 0.383,
+    "10,5.2": 0.088
+   },
+   "limb_turn_deg": 0.71,
+   "couple_on_limb_Nmm": 20279
+  },
+  "axle 26.2|one-piece clamp, loads new|opened 0.05|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1449.7,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.3,
+   "lean_peak_mrad": 33.2,
+   "slide_mm": -0.01,
+   "end_push_N": 588,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0948,
+   "corners_mm": {
+    "-10,-5.8": 0.041,
+    "-10,5.2": 0.014,
+    "10,-5.8": 0.3,
+    "10,5.2": 0.047
+   },
+   "limb_turn_deg": 0.77,
+   "couple_on_limb_Nmm": 20142
+  },
+  "axle 26.2|one-piece clamp, loads new|opened 0.10|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1481.0,
+   "t_peak_ms": 6.348,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.31,
+   "lean_peak_mrad": 33.6,
+   "slide_mm": -0.01,
+   "end_push_N": 503,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0926,
+   "corners_mm": {
+    "-10,-5.8": 0.025,
+    "-10,5.2": 0.014,
+    "10,-5.8": 0.311,
+    "10,5.2": 0.049
+   },
+   "limb_turn_deg": 0.82,
+   "couple_on_limb_Nmm": 18738
+  },
+  "axle 26.2|one-piece clamp, loads new at 4750 N|opened 0.05|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1547.0,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4749,
+   "face_to_cam_mm": -0.31,
+   "lean_peak_mrad": 34.8,
+   "slide_mm": -0.01,
+   "end_push_N": 719,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1002,
+   "corners_mm": {
+    "-10,-5.8": 0.044,
+    "-10,5.2": 0.012,
+    "10,-5.8": 0.313,
+    "10,5.2": 0.048
+   },
+   "limb_turn_deg": 0.8,
+   "couple_on_limb_Nmm": 21717
+  },
+  "axle 26.2|one-piece clamp, loads new at 4750 N|opened 0.10|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1579.8,
+   "t_peak_ms": 6.345,
+   "F_peak_N": 4749,
+   "face_to_cam_mm": -0.33,
+   "lean_peak_mrad": 35.2,
+   "slide_mm": -0.01,
+   "end_push_N": 520,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0985,
+   "corners_mm": {
+    "-10,-5.8": 0.028,
+    "-10,5.2": 0.016,
+    "10,-5.8": 0.325,
+    "10,5.2": 0.051
+   },
+   "limb_turn_deg": 0.86,
+   "couple_on_limb_Nmm": 20370
+  },
+  "axle 26.2|one-piece clamp, loads axle_bend|opened 0.05|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1643.0,
+   "t_peak_ms": 6.697,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.33,
+   "lean_peak_mrad": 37.5,
+   "slide_mm": -0.02,
+   "end_push_N": 1146,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1075,
+   "corners_mm": {
+    "-10,-5.8": 0.087,
+    "-10,5.2": -0.009,
+    "10,-5.8": 0.333,
+    "10,5.2": 0.032
+   },
+   "limb_turn_deg": 0.74,
+   "couple_on_limb_Nmm": 19409
+  },
+  "axle 26.2|one-piece clamp, loads axle_bend|opened 0.10|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1659.5,
+   "t_peak_ms": 6.69,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.34,
+   "lean_peak_mrad": 37.7,
+   "slide_mm": -0.02,
+   "end_push_N": 1011,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1063,
+   "corners_mm": {
+    "-10,-5.8": 0.076,
+    "-10,5.2": -0.009,
+    "10,-5.8": 0.338,
+    "10,5.2": 0.033
+   },
+   "limb_turn_deg": 0.82,
+   "couple_on_limb_Nmm": 18569
+  },
+  "axle 26.3|one-piece clamp, loads new|opened 0.05|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1431.9,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.24,
+   "lean_peak_mrad": 32.8,
+   "slide_mm": 0.04,
+   "end_push_N": 599,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0998,
+   "corners_mm": {
+    "-10,-5.8": 0.013,
+    "-10,5.2": -0.028,
+    "10,-5.8": 0.244,
+    "10,5.2": 0.003
+   },
+   "limb_turn_deg": 0.76,
+   "couple_on_limb_Nmm": 20022
+  },
+  "axle 26.3|one-piece clamp, loads new|opened 0.10|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1459.5,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.25,
+   "lean_peak_mrad": 33.2,
+   "slide_mm": 0.04,
+   "end_push_N": 715,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0976,
+   "corners_mm": {
+    "-10,-5.8": -0.002,
+    "-10,5.2": -0.033,
+    "10,-5.8": 0.254,
+    "10,5.2": -0.004
+   },
+   "limb_turn_deg": 0.81,
+   "couple_on_limb_Nmm": 18681
+  },
+  "axle 26.3|one-piece clamp, loads new at 4750 N|opened 0.05|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1540.6,
+   "t_peak_ms": 6.47,
+   "F_peak_N": 4749,
+   "face_to_cam_mm": -0.26,
+   "lean_peak_mrad": 34.6,
+   "slide_mm": 0.03,
+   "end_push_N": 838,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1076,
+   "corners_mm": {
+    "-10,-5.8": 0.02,
+    "-10,5.2": -0.032,
+    "10,-5.8": 0.258,
+    "10,5.2": 0.009
+   },
+   "limb_turn_deg": 0.79,
+   "couple_on_limb_Nmm": 21629
+  },
+  "axle 26.3|one-piece clamp, loads new at 4750 N|opened 0.10|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1563.8,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4749,
+   "face_to_cam_mm": -0.27,
+   "lean_peak_mrad": 35.0,
+   "slide_mm": 0.04,
+   "end_push_N": 528,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1058,
+   "corners_mm": {
+    "-10,-5.8": 0.006,
+    "-10,5.2": -0.031,
+    "10,-5.8": 0.269,
+    "10,5.2": -0.004
+   },
+   "limb_turn_deg": 0.85,
+   "couple_on_limb_Nmm": 20260
+  },
+  "axle 26.3|one-piece clamp, loads axle_bend|opened 0.05|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1636.8,
+   "t_peak_ms": 6.698,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.28,
+   "lean_peak_mrad": 37.4,
+   "slide_mm": 0.02,
+   "end_push_N": 1331,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1136,
+   "corners_mm": {
+    "-10,-5.8": 0.04,
+    "-10,5.2": -0.056,
+    "10,-5.8": 0.285,
+    "10,5.2": -0.018
+   },
+   "limb_turn_deg": 0.75,
+   "couple_on_limb_Nmm": 19555
+  },
+  "axle 26.3|one-piece clamp, loads axle_bend|opened 0.10|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1652.2,
+   "t_peak_ms": 6.691,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.29,
+   "lean_peak_mrad": 37.6,
+   "slide_mm": 0.03,
+   "end_push_N": 1226,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1122,
+   "corners_mm": {
+    "-10,-5.8": 0.029,
+    "-10,5.2": -0.056,
+    "10,-5.8": 0.292,
+    "10,5.2": -0.018
+   },
+   "limb_turn_deg": 0.83,
+   "couple_on_limb_Nmm": 18637
+  },
+  "axle 26.4|one-piece clamp, loads new|opened 0.05|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1426.9,
+   "t_peak_ms": 6.47,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.19,
+   "lean_peak_mrad": 32.7,
+   "slide_mm": 0.09,
+   "end_push_N": 686,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1039,
+   "corners_mm": {
+    "-10,-5.8": -0.034,
+    "-10,5.2": -0.076,
+    "10,-5.8": 0.192,
+    "10,5.2": -0.044
+   },
+   "limb_turn_deg": 0.77,
+   "couple_on_limb_Nmm": 20128
+  },
+  "axle 26.4|one-piece clamp, loads new|opened 0.10|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1453.3,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.2,
+   "lean_peak_mrad": 33.1,
+   "slide_mm": 0.09,
+   "end_push_N": 707,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1016,
+   "corners_mm": {
+    "-10,-5.8": -0.049,
+    "-10,5.2": -0.074,
+    "10,-5.8": 0.202,
+    "10,5.2": -0.054
+   },
+   "limb_turn_deg": 0.82,
+   "couple_on_limb_Nmm": 18745
+  },
+  "axle 26.4|one-piece clamp, loads new at 4750 N|opened 0.05|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1539.1,
+   "t_peak_ms": 6.48,
+   "F_peak_N": 4749,
+   "face_to_cam_mm": -0.21,
+   "lean_peak_mrad": 34.4,
+   "slide_mm": 0.09,
+   "end_push_N": 663,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1107,
+   "corners_mm": {
+    "-10,-5.8": -0.027,
+    "-10,5.2": -0.075,
+    "10,-5.8": 0.206,
+    "10,5.2": -0.04
+   },
+   "limb_turn_deg": 0.8,
+   "couple_on_limb_Nmm": 21734
+  },
+  "axle 26.4|one-piece clamp, loads new at 4750 N|opened 0.10|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1555.4,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4749,
+   "face_to_cam_mm": -0.22,
+   "lean_peak_mrad": 34.8,
+   "slide_mm": 0.09,
+   "end_push_N": 681,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1087,
+   "corners_mm": {
+    "-10,-5.8": -0.042,
+    "-10,5.2": -0.077,
+    "10,-5.8": 0.217,
+    "10,5.2": -0.053
+   },
+   "limb_turn_deg": 0.86,
+   "couple_on_limb_Nmm": 20362
+  },
+  "axle 26.4|one-piece clamp, loads axle_bend|opened 0.05|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1633.1,
+   "t_peak_ms": 6.698,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.23,
+   "lean_peak_mrad": 37.3,
+   "slide_mm": 0.07,
+   "end_push_N": 1440,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1195,
+   "corners_mm": {
+    "-10,-5.8": -0.008,
+    "-10,5.2": -0.101,
+    "10,-5.8": 0.236,
+    "10,5.2": -0.068
+   },
+   "limb_turn_deg": 0.75,
+   "couple_on_limb_Nmm": 19672
+  },
+  "axle 26.4|one-piece clamp, loads axle_bend|opened 0.10|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1648.1,
+   "t_peak_ms": 6.692,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.24,
+   "lean_peak_mrad": 37.5,
+   "slide_mm": 0.07,
+   "end_push_N": 1351,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1178,
+   "corners_mm": {
+    "-10,-5.8": -0.02,
+    "-10,5.2": -0.101,
+    "10,-5.8": 0.244,
+    "10,5.2": -0.068
+   },
+   "limb_turn_deg": 0.84,
+   "couple_on_limb_Nmm": 18744
+  },
+  "axle 26.3|today clamp, loads axle_bend|today|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1890.9,
+   "t_peak_ms": 6.737,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.34,
+   "lean_peak_mrad": 44.2,
+   "slide_mm": 0.04,
+   "end_push_N": 352,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1263,
+   "corners_mm": {
+    "-10,-5.8": 0.02,
+    "-10,5.2": 0.004,
+    "10,-5.8": 0.336,
+    "10,5.2": -0.011
+   },
+   "limb_turn_deg": 0.94,
+   "couple_on_limb_Nmm": 21997
+  },
+  "axle 26.3|today clamp, loads old|today|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1706.4,
+   "t_peak_ms": 6.87,
+   "F_peak_N": 4694,
+   "face_to_cam_mm": -0.28,
+   "lean_peak_mrad": 39.0,
+   "slide_mm": 0.03,
+   "end_push_N": 1087,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1006,
+   "corners_mm": {
+    "-10,-5.8": 0.025,
+    "-10,5.2": -0.015,
+    "10,-5.8": 0.276,
+    "10,5.2": 0.005
+   },
+   "limb_turn_deg": 0.85,
+   "couple_on_limb_Nmm": 21849
+  },
+  "axle 26.3|one-piece clamp, loads new|opened 0.10|mu 0.15|dry fire": {
+   "sigma_peak_MPa": 1446.6,
+   "t_peak_ms": 6.356,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.24,
+   "lean_peak_mrad": 33.4,
+   "slide_mm": 0.04,
+   "end_push_N": 665,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0988,
+   "corners_mm": {
+    "-10,-5.8": -0.011,
+    "-10,5.2": -0.042,
+    "10,-5.8": 0.236,
+    "10,5.2": 0.009
+   },
+   "limb_turn_deg": 0.7,
+   "couple_on_limb_Nmm": 20162
+  },
+  "axle 26.0|one-piece clamp, loads new|opened 0.10|mu 0.0|dry fire": {
+   "sigma_peak_MPa": 1477.3,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.41,
+   "lean_peak_mrad": 33.7,
+   "slide_mm": -0.11,
+   "end_push_N": 657,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0987,
+   "corners_mm": {
+    "-10,-5.8": 0.121,
+    "-10,5.2": 0.136,
+    "10,-5.8": 0.412,
+    "10,5.2": 0.157
+   },
+   "limb_turn_deg": 0.83,
+   "couple_on_limb_Nmm": 18659
+  },
+  "AXLE-BEND again, stiff joint|190 gr shot": {
+   "sigma_peak_MPa": 528.0,
+   "t_peak_ms": 7.923,
+   "F_peak_N": 1814,
+   "face_to_cam_mm": -0.15,
+   "lean_peak_mrad": 15.2,
+   "slide_mm": -0.05,
+   "end_push_N": 143,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0442,
+   "corners_mm": {
+    "-10,-5.8": 0.126,
+    "-10,5.2": 0.038,
+    "10,-5.8": 0.153,
+    "10,5.2": 0.046
+   },
+   "limb_turn_deg": 0.02,
+   "couple_on_limb_Nmm": 12233
+  },
+  "axle 26.1|today clamp, loads axle_bend|held|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 525.5,
+   "t_peak_ms": 7.928,
+   "F_peak_N": 1814,
+   "face_to_cam_mm": -0.15,
+   "lean_peak_mrad": 14.9,
+   "slide_mm": -0.05,
+   "end_push_N": 127,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0441,
+   "corners_mm": {
+    "-10,-5.8": 0.128,
+    "-10,5.2": 0.039,
+    "10,-5.8": 0.147,
+    "10,5.2": 0.045
+   }
+  },
+  "axle 26.1|today clamp, loads axle_bend|today|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 628.7,
+   "t_peak_ms": 8.038,
+   "F_peak_N": 1814,
+   "face_to_cam_mm": -0.24,
+   "lean_peak_mrad": 19.5,
+   "slide_mm": -0.05,
+   "end_push_N": 192,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0304,
+   "corners_mm": {
+    "-10,-5.8": 0.059,
+    "-10,5.2": 0.013,
+    "10,-5.8": 0.244,
+    "10,5.2": 0.08
+   },
+   "limb_turn_deg": 0.5,
+   "couple_on_limb_Nmm": 7900
+  },
+  "axle 26.1|today clamp, loads axle_bend|today|mu 0.15|190 gr shot": {
+   "sigma_peak_MPa": 596.5,
+   "t_peak_ms": 8.038,
+   "F_peak_N": 1814,
+   "face_to_cam_mm": -0.23,
+   "lean_peak_mrad": 18.7,
+   "slide_mm": -0.05,
+   "end_push_N": 107,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0317,
+   "corners_mm": {
+    "-10,-5.8": 0.063,
+    "-10,5.2": 0.023,
+    "10,-5.8": 0.231,
+    "10,5.2": 0.076
+   },
+   "limb_turn_deg": 0.44,
+   "couple_on_limb_Nmm": 8690
+  },
+  "axle 26.1|today clamp, loads old|held|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 443.4,
+   "t_peak_ms": 8.05,
+   "F_peak_N": 1506,
+   "face_to_cam_mm": -0.14,
+   "lean_peak_mrad": 13.7,
+   "slide_mm": -0.06,
+   "end_push_N": 520,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0392,
+   "corners_mm": {
+    "-10,-5.8": 0.127,
+    "-10,5.2": 0.065,
+    "10,-5.8": 0.145,
+    "10,5.2": 0.074
+   }
+  },
+  "axle 26.1|today clamp, loads old|today|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 516.6,
+   "t_peak_ms": 7.73,
+   "F_peak_N": 1506,
+   "face_to_cam_mm": -0.23,
+   "lean_peak_mrad": 17.7,
+   "slide_mm": -0.06,
+   "end_push_N": 381,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0284,
+   "corners_mm": {
+    "-10,-5.8": 0.06,
+    "-10,5.2": 0.055,
+    "10,-5.8": 0.225,
+    "10,5.2": 0.093
+   },
+   "limb_turn_deg": 0.57,
+   "couple_on_limb_Nmm": 7643
+  },
+  "axle 26.1|today clamp, loads old|today|mu 0.15|190 gr shot": {
+   "sigma_peak_MPa": 518.0,
+   "t_peak_ms": 7.71,
+   "F_peak_N": 1506,
+   "face_to_cam_mm": -0.22,
+   "lean_peak_mrad": 17.7,
+   "slide_mm": -0.06,
+   "end_push_N": 466,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0294,
+   "corners_mm": {
+    "-10,-5.8": 0.071,
+    "-10,5.2": 0.056,
+    "10,-5.8": 0.222,
+    "10,5.2": 0.087
+   },
+   "limb_turn_deg": 0.52,
+   "couple_on_limb_Nmm": 7595
+  },
+  "axle 26.1|one-piece clamp, loads new|held|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 354.0,
+   "t_peak_ms": 7.65,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.12,
+   "lean_peak_mrad": 10.6,
+   "slide_mm": -0.06,
+   "end_push_N": 572,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.03,
+   "corners_mm": {
+    "-10,-5.8": 0.109,
+    "-10,5.2": 0.061,
+    "10,-5.8": 0.12,
+    "10,5.2": 0.069
+   }
+  },
+  "axle 26.1|one-piece clamp, loads new|one-piece|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 396.0,
+   "t_peak_ms": 7.61,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.2,
+   "lean_peak_mrad": 15.0,
+   "slide_mm": -0.06,
+   "end_push_N": 566,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0281,
+   "corners_mm": {
+    "-10,-5.8": 0.071,
+    "-10,5.2": 0.064,
+    "10,-5.8": 0.2,
+    "10,5.2": 0.08
+   },
+   "limb_turn_deg": 0.41,
+   "couple_on_limb_Nmm": 5831
+  },
+  "axle 26.1|one-piece clamp, loads new|one-piece|mu 0.15|190 gr shot": {
+   "sigma_peak_MPa": 404.0,
+   "t_peak_ms": 7.5,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.2,
+   "lean_peak_mrad": 15.0,
+   "slide_mm": -0.06,
+   "end_push_N": 366,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0242,
+   "corners_mm": {
+    "-10,-5.8": 0.06,
+    "-10,5.2": 0.042,
+    "10,-5.8": 0.197,
+    "10,5.2": 0.081
+   },
+   "limb_turn_deg": 0.38,
+   "couple_on_limb_Nmm": 6536
+  },
+  "axle 26.1|one-piece clamp, loads new|opened 0.05|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 414.0,
+   "t_peak_ms": 7.705,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.21,
+   "lean_peak_mrad": 15.1,
+   "slide_mm": -0.06,
+   "end_push_N": 462,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0226,
+   "corners_mm": {
+    "-10,-5.8": 0.065,
+    "-10,5.2": 0.054,
+    "10,-5.8": 0.209,
+    "10,5.2": 0.082
+   },
+   "limb_turn_deg": 0.46,
+   "couple_on_limb_Nmm": 5356
+  },
+  "axle 26.1|one-piece clamp, loads new|opened 0.05|mu 0.15|190 gr shot": {
+   "sigma_peak_MPa": 401.6,
+   "t_peak_ms": 7.5,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.2,
+   "lean_peak_mrad": 14.9,
+   "slide_mm": -0.06,
+   "end_push_N": 434,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0236,
+   "corners_mm": {
+    "-10,-5.8": 0.057,
+    "-10,5.2": 0.042,
+    "10,-5.8": 0.202,
+    "10,5.2": 0.085
+   },
+   "limb_turn_deg": 0.4,
+   "couple_on_limb_Nmm": 6034
+  },
+  "axle 26.1|one-piece clamp, loads new|opened 0.10|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 409.1,
+   "t_peak_ms": 7.48,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.21,
+   "lean_peak_mrad": 15.1,
+   "slide_mm": -0.06,
+   "end_push_N": 457,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0219,
+   "corners_mm": {
+    "-10,-5.8": 0.063,
+    "-10,5.2": 0.052,
+    "10,-5.8": 0.207,
+    "10,5.2": 0.084
+   },
+   "limb_turn_deg": 0.47,
+   "couple_on_limb_Nmm": 5216
+  },
+  "axle 26.1|one-piece clamp, loads new|opened 0.10|mu 0.15|190 gr shot": {
+   "sigma_peak_MPa": 411.0,
+   "t_peak_ms": 7.68,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.2,
+   "lean_peak_mrad": 15.1,
+   "slide_mm": -0.06,
+   "end_push_N": 441,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0231,
+   "corners_mm": {
+    "-10,-5.8": 0.056,
+    "-10,5.2": 0.042,
+    "10,-5.8": 0.203,
+    "10,5.2": 0.087
+   },
+   "limb_turn_deg": 0.42,
+   "couple_on_limb_Nmm": 5951
+  },
+  "axle 26.1|one-piece clamp, loads axle_bend|held|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 496.9,
+   "t_peak_ms": 7.95,
+   "F_peak_N": 1814,
+   "face_to_cam_mm": -0.14,
+   "lean_peak_mrad": 13.7,
+   "slide_mm": -0.05,
+   "end_push_N": 159,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0402,
+   "corners_mm": {
+    "-10,-5.8": 0.121,
+    "-10,5.2": 0.041,
+    "10,-5.8": 0.14,
+    "10,5.2": 0.046
+   }
+  },
+  "axle 26.1|one-piece clamp, loads axle_bend|opened 0.10|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 606.1,
+   "t_peak_ms": 7.965,
+   "F_peak_N": 1814,
+   "face_to_cam_mm": -0.24,
+   "lean_peak_mrad": 18.7,
+   "slide_mm": -0.05,
+   "end_push_N": 127,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0276,
+   "corners_mm": {
+    "-10,-5.8": 0.053,
+    "-10,5.2": 0.01,
+    "10,-5.8": 0.237,
+    "10,5.2": 0.083
+   },
+   "limb_turn_deg": 0.49,
+   "couple_on_limb_Nmm": 7253
+  },
+  "axle 26.1|one-piece clamp, loads axle_bend|opened 0.10|mu 0.15|190 gr shot": {
+   "sigma_peak_MPa": 570.5,
+   "t_peak_ms": 7.968,
+   "F_peak_N": 1814,
+   "face_to_cam_mm": -0.22,
+   "lean_peak_mrad": 17.9,
+   "slide_mm": -0.05,
+   "end_push_N": 84,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0304,
+   "corners_mm": {
+    "-10,-5.8": 0.064,
+    "-10,5.2": 0.02,
+    "10,-5.8": 0.222,
+    "10,5.2": 0.075
+   },
+   "limb_turn_deg": 0.41,
+   "couple_on_limb_Nmm": 8153
+  },
+  "axle 26.2|one-piece clamp, loads new|opened 0.05|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 405.2,
+   "t_peak_ms": 7.71,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.15,
+   "lean_peak_mrad": 14.9,
+   "slide_mm": -0.01,
+   "end_push_N": 542,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0313,
+   "corners_mm": {
+    "-10,-5.8": 0.021,
+    "-10,5.2": 0.001,
+    "10,-5.8": 0.153,
+    "10,5.2": 0.042
+   },
+   "limb_turn_deg": 0.47,
+   "couple_on_limb_Nmm": 5421
+  },
+  "axle 26.2|one-piece clamp, loads new|opened 0.10|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 408.4,
+   "t_peak_ms": 7.71,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.16,
+   "lean_peak_mrad": 15.0,
+   "slide_mm": -0.01,
+   "end_push_N": 516,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0316,
+   "corners_mm": {
+    "-10,-5.8": 0.021,
+    "-10,5.2": 0.001,
+    "10,-5.8": 0.156,
+    "10,5.2": 0.043
+   },
+   "limb_turn_deg": 0.48,
+   "couple_on_limb_Nmm": 5253
+  },
+  "axle 26.2|one-piece clamp, loads axle_bend|opened 0.05|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 602.6,
+   "t_peak_ms": 7.964,
+   "F_peak_N": 1814,
+   "face_to_cam_mm": -0.18,
+   "lean_peak_mrad": 18.7,
+   "slide_mm": -0.0,
+   "end_push_N": 90,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0284,
+   "corners_mm": {
+    "-10,-5.8": 0.009,
+    "-10,5.2": -0.034,
+    "10,-5.8": 0.182,
+    "10,5.2": 0.03
+   },
+   "limb_turn_deg": 0.49,
+   "couple_on_limb_Nmm": 7496
+  },
+  "axle 26.2|one-piece clamp, loads axle_bend|opened 0.10|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 609.3,
+   "t_peak_ms": 7.958,
+   "F_peak_N": 1814,
+   "face_to_cam_mm": -0.19,
+   "lean_peak_mrad": 18.8,
+   "slide_mm": -0.0,
+   "end_push_N": 93,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0277,
+   "corners_mm": {
+    "-10,-5.8": 0.005,
+    "-10,5.2": -0.035,
+    "10,-5.8": 0.186,
+    "10,5.2": 0.031
+   },
+   "limb_turn_deg": 0.51,
+   "couple_on_limb_Nmm": 7281
+  },
+  "axle 26.3|one-piece clamp, loads new|opened 0.05|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 410.8,
+   "t_peak_ms": 7.48,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.11,
+   "lean_peak_mrad": 15.2,
+   "slide_mm": 0.04,
+   "end_push_N": 436,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0384,
+   "corners_mm": {
+    "-10,-5.8": -0.03,
+    "-10,5.2": -0.023,
+    "10,-5.8": 0.107,
+    "10,5.2": -0.011
+   },
+   "limb_turn_deg": 0.49,
+   "couple_on_limb_Nmm": 5461
+  },
+  "axle 26.3|one-piece clamp, loads new|opened 0.10|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 415.2,
+   "t_peak_ms": 7.48,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.11,
+   "lean_peak_mrad": 15.3,
+   "slide_mm": 0.04,
+   "end_push_N": 432,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0385,
+   "corners_mm": {
+    "-10,-5.8": -0.032,
+    "-10,5.2": -0.022,
+    "10,-5.8": 0.109,
+    "10,5.2": -0.013
+   },
+   "limb_turn_deg": 0.5,
+   "couple_on_limb_Nmm": 5289
+  },
+  "axle 26.3|one-piece clamp, loads axle_bend|opened 0.05|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 599.2,
+   "t_peak_ms": 7.97,
+   "F_peak_N": 1814,
+   "face_to_cam_mm": -0.13,
+   "lean_peak_mrad": 18.6,
+   "slide_mm": 0.05,
+   "end_push_N": 96,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0326,
+   "corners_mm": {
+    "-10,-5.8": -0.041,
+    "-10,5.2": -0.075,
+    "10,-5.8": 0.132,
+    "10,5.2": -0.02
+   },
+   "limb_turn_deg": 0.5,
+   "couple_on_limb_Nmm": 7548
+  },
+  "axle 26.3|one-piece clamp, loads axle_bend|opened 0.10|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 606.2,
+   "t_peak_ms": 7.96,
+   "F_peak_N": 1814,
+   "face_to_cam_mm": -0.13,
+   "lean_peak_mrad": 18.7,
+   "slide_mm": 0.05,
+   "end_push_N": 94,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0323,
+   "corners_mm": {
+    "-10,-5.8": -0.044,
+    "-10,5.2": -0.075,
+    "10,-5.8": 0.135,
+    "10,5.2": -0.019
+   },
+   "limb_turn_deg": 0.53,
+   "couple_on_limb_Nmm": 7320
+  },
+  "axle 26.4|one-piece clamp, loads new|opened 0.05|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 405.6,
+   "t_peak_ms": 7.39,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.05,
+   "lean_peak_mrad": 15.1,
+   "slide_mm": 0.09,
+   "end_push_N": 443,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0362,
+   "corners_mm": {
+    "-10,-5.8": -0.069,
+    "-10,5.2": -0.07,
+    "10,-5.8": 0.054,
+    "10,5.2": -0.065
+   },
+   "limb_turn_deg": 0.51,
+   "couple_on_limb_Nmm": 5585
+  },
+  "axle 26.4|one-piece clamp, loads new|opened 0.10|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 405.8,
+   "t_peak_ms": 7.39,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.06,
+   "lean_peak_mrad": 15.2,
+   "slide_mm": 0.09,
+   "end_push_N": 498,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0365,
+   "corners_mm": {
+    "-10,-5.8": -0.075,
+    "-10,5.2": -0.068,
+    "10,-5.8": 0.056,
+    "10,5.2": -0.062
+   },
+   "limb_turn_deg": 0.52,
+   "couple_on_limb_Nmm": 5314
+  },
+  "axle 26.4|one-piece clamp, loads axle_bend|opened 0.05|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 594.7,
+   "t_peak_ms": 7.974,
+   "F_peak_N": 1814,
+   "face_to_cam_mm": -0.08,
+   "lean_peak_mrad": 18.5,
+   "slide_mm": 0.1,
+   "end_push_N": 102,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0377,
+   "corners_mm": {
+    "-10,-5.8": -0.09,
+    "-10,5.2": -0.121,
+    "10,-5.8": 0.08,
+    "10,5.2": -0.071
+   },
+   "limb_turn_deg": 0.52,
+   "couple_on_limb_Nmm": 7604
+  },
+  "axle 26.4|one-piece clamp, loads axle_bend|opened 0.10|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 602.1,
+   "t_peak_ms": 7.963,
+   "F_peak_N": 1814,
+   "face_to_cam_mm": -0.08,
+   "lean_peak_mrad": 18.7,
+   "slide_mm": 0.1,
+   "end_push_N": 103,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0375,
+   "corners_mm": {
+    "-10,-5.8": -0.093,
+    "-10,5.2": -0.122,
+    "10,-5.8": 0.084,
+    "10,5.2": -0.069
+   },
+   "limb_turn_deg": 0.55,
+   "couple_on_limb_Nmm": 7364
+  },
+  "axle 26.3|today clamp, loads axle_bend|today|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 608.0,
+   "t_peak_ms": 8.038,
+   "F_peak_N": 1814,
+   "face_to_cam_mm": -0.14,
+   "lean_peak_mrad": 19.0,
+   "slide_mm": 0.05,
+   "end_push_N": 95,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0294,
+   "corners_mm": {
+    "-10,-5.8": -0.043,
+    "-10,5.2": -0.076,
+    "10,-5.8": 0.137,
+    "10,5.2": -0.02
+   },
+   "limb_turn_deg": 0.52,
+   "couple_on_limb_Nmm": 8144
+  },
+  "axle 26.3|today clamp, loads old|today|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 497.8,
+   "t_peak_ms": 7.74,
+   "F_peak_N": 1506,
+   "face_to_cam_mm": -0.13,
+   "lean_peak_mrad": 17.4,
+   "slide_mm": 0.04,
+   "end_push_N": 650,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0329,
+   "corners_mm": {
+    "-10,-5.8": -0.024,
+    "-10,5.2": -0.016,
+    "10,-5.8": 0.125,
+    "10,5.2": -0.007
+   },
+   "limb_turn_deg": 0.59,
+   "couple_on_limb_Nmm": 7538
+  },
+  "axle 26.3|one-piece clamp, loads new|opened 0.10|mu 0.15|190 gr shot": {
+   "sigma_peak_MPa": 412.9,
+   "t_peak_ms": 7.48,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.1,
+   "lean_peak_mrad": 15.3,
+   "slide_mm": 0.04,
+   "end_push_N": 440,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0318,
+   "corners_mm": {
+    "-10,-5.8": -0.035,
+    "-10,5.2": -0.03,
+    "10,-5.8": 0.104,
+    "10,5.2": -0.015
+   },
+   "limb_turn_deg": 0.48,
+   "couple_on_limb_Nmm": 5980
+  },
+  "axle 26.0|one-piece clamp, loads new|opened 0.10|mu 0.0|190 gr shot": {
+   "sigma_peak_MPa": 429.7,
+   "t_peak_ms": 7.48,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.27,
+   "lean_peak_mrad": 16.1,
+   "slide_mm": -0.11,
+   "end_push_N": 326,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0267,
+   "corners_mm": {
+    "-10,-5.8": 0.113,
+    "-10,5.2": 0.099,
+    "10,-5.8": 0.268,
+    "10,5.2": 0.132
+   },
+   "limb_turn_deg": 0.45,
+   "couple_on_limb_Nmm": 5213
+  },
+  "axle 26.1|held|mu 0.0|full draw": {
+   "sigma_peak_MPa": 203.7,
+   "face_to_cam_mm": -0.09,
+   "edge_strain_pct_max": 0.0181,
+   "edge_strain_pct_root": 0.0069,
+   "end_push_N": 32,
+   "drift_pct": 0.144
+  },
+  "axle 26.1|today|mu 0.0|full draw": {
+   "sigma_peak_MPa": 214.9,
+   "face_to_cam_mm": -0.14,
+   "edge_strain_pct_max": 0.0165,
+   "edge_strain_pct_root": 0.0027,
+   "end_push_N": 25,
+   "drift_pct": 0.0
+  },
+  "axle 26.1|today|mu 0.15|full draw": {
+   "sigma_peak_MPa": 211.5,
+   "face_to_cam_mm": -0.12,
+   "edge_strain_pct_max": 0.017,
+   "edge_strain_pct_root": 0.003,
+   "end_push_N": 26,
+   "drift_pct": 0.0
+  },
+  "axle 26.1|one-piece|mu 0.0|full draw": {
+   "sigma_peak_MPa": 214.2,
+   "face_to_cam_mm": -0.14,
+   "edge_strain_pct_max": 0.0167,
+   "edge_strain_pct_root": 0.0028,
+   "end_push_N": 25,
+   "drift_pct": 0.002
+  },
+  "axle 26.1|one-piece|mu 0.15|full draw": {
+   "sigma_peak_MPa": 211.4,
+   "face_to_cam_mm": -0.12,
+   "edge_strain_pct_max": 0.0171,
+   "edge_strain_pct_root": 0.0032,
+   "end_push_N": 26,
+   "drift_pct": 0.0
+  },
+  "axle 26.1|opened 0.05|mu 0.0|full draw": {
+   "sigma_peak_MPa": 215.6,
+   "face_to_cam_mm": -0.15,
+   "edge_strain_pct_max": 0.0165,
+   "edge_strain_pct_root": 0.0028,
+   "end_push_N": 25,
+   "drift_pct": 0.004
+  },
+  "axle 26.1|opened 0.05|mu 0.15|full draw": {
+   "sigma_peak_MPa": 211.5,
+   "face_to_cam_mm": -0.12,
+   "edge_strain_pct_max": 0.0171,
+   "edge_strain_pct_root": 0.0032,
+   "end_push_N": 26,
+   "drift_pct": 0.0
+  },
+  "axle 26.1|opened 0.10|mu 0.0|full draw": {
+   "sigma_peak_MPa": 216.6,
+   "face_to_cam_mm": -0.16,
+   "edge_strain_pct_max": 0.0163,
+   "edge_strain_pct_root": 0.0028,
+   "end_push_N": 25,
+   "drift_pct": 0.011
+  },
+  "axle 26.1|opened 0.10|mu 0.15|full draw": {
+   "sigma_peak_MPa": 211.5,
+   "face_to_cam_mm": -0.12,
+   "edge_strain_pct_max": 0.0171,
+   "edge_strain_pct_root": 0.0032,
+   "end_push_N": 26,
+   "drift_pct": 0.0
+  },
+  "axle 26.2|opened 0.10|mu 0.0|full draw": {
+   "sigma_peak_MPa": 216.4,
+   "face_to_cam_mm": -0.1,
+   "edge_strain_pct_max": 0.0163,
+   "edge_strain_pct_root": 0.0051,
+   "end_push_N": 28,
+   "drift_pct": 0.009
+  },
+  "axle 26.3|opened 0.10|mu 0.0|full draw": {
+   "sigma_peak_MPa": 216.3,
+   "face_to_cam_mm": -0.05,
+   "edge_strain_pct_max": 0.0162,
+   "edge_strain_pct_root": 0.0077,
+   "end_push_N": 31,
+   "drift_pct": 0.016
+  },
+  "axle 26.4|opened 0.10|mu 0.0|full draw": {
+   "sigma_peak_MPa": 216.2,
+   "face_to_cam_mm": 0.0,
+   "edge_strain_pct_max": 0.0161,
+   "edge_strain_pct_root": 0.0103,
+   "end_push_N": 34,
+   "drift_pct": 0.021
+  },
+  "final, bed half as stiff|dry fire": {
+   "sigma_peak_MPa": 1507.3,
+   "t_peak_ms": 6.45,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.33,
+   "lean_peak_mrad": 46.5,
+   "slide_mm": 0.03,
+   "end_push_N": 871,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1157,
+   "corners_mm": {
+    "-10,-5.8": 0.05,
+    "-10,5.2": 0.006,
+    "10,-5.8": 0.333,
+    "10,5.2": 0.008
+   },
+   "limb_turn_deg": 0.89,
+   "couple_on_limb_Nmm": 19612
+  },
+  "final, bed half as stiff|190 gr shot": {
+   "sigma_peak_MPa": 401.6,
+   "t_peak_ms": 7.5,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.13,
+   "lean_peak_mrad": 18.2,
+   "slide_mm": 0.04,
+   "end_push_N": 398,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0394,
+   "corners_mm": {
+    "-10,-5.8": -0.031,
+    "-10,5.2": -0.027,
+    "10,-5.8": 0.133,
+    "10,5.2": -0.021
+   },
+   "limb_turn_deg": 0.55,
+   "couple_on_limb_Nmm": 5335
+  },
+  "final, bore clearance 0.04|dry fire": {
+   "sigma_peak_MPa": 1453.9,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.3,
+   "lean_peak_mrad": 38.7,
+   "slide_mm": 0.03,
+   "end_push_N": 764,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.109,
+   "corners_mm": {
+    "-10,-5.8": -0.0,
+    "-10,5.2": -0.028,
+    "10,-5.8": 0.296,
+    "10,5.2": 0.007
+   },
+   "limb_turn_deg": 0.93,
+   "couple_on_limb_Nmm": 20048
+  },
+  "final, bore clearance 0.04|190 gr shot": {
+   "sigma_peak_MPa": 393.1,
+   "t_peak_ms": 7.68,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.15,
+   "lean_peak_mrad": 19.4,
+   "slide_mm": 0.04,
+   "end_push_N": 388,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0388,
+   "corners_mm": {
+    "-10,-5.8": -0.026,
+    "-10,5.2": -0.037,
+    "10,-5.8": 0.154,
+    "10,5.2": 0.001
+   },
+   "limb_turn_deg": 0.68,
+   "couple_on_limb_Nmm": 5693
+  },
+  "final, both|dry fire": {
+   "sigma_peak_MPa": 1507.5,
+   "t_peak_ms": 6.45,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.38,
+   "lean_peak_mrad": 52.5,
+   "slide_mm": 0.03,
+   "end_push_N": 945,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1265,
+   "corners_mm": {
+    "-10,-5.8": 0.073,
+    "-10,5.2": 0.04,
+    "10,-5.8": 0.378,
+    "10,5.2": 0.026
+   },
+   "limb_turn_deg": 0.97,
+   "couple_on_limb_Nmm": 20820
+  },
+  "final, both|190 gr shot": {
+   "sigma_peak_MPa": 388.5,
+   "t_peak_ms": 7.37,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.18,
+   "lean_peak_mrad": 22.5,
+   "slide_mm": 0.04,
+   "end_push_N": 416,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.036,
+   "corners_mm": {
+    "-10,-5.8": -0.027,
+    "-10,5.2": -0.016,
+    "10,-5.8": 0.181,
+    "10,5.2": -0.011
+   },
+   "limb_turn_deg": 0.74,
+   "couple_on_limb_Nmm": 5840
+  },
+  "final, bore clearance 0.01|dry fire": {
+   "sigma_peak_MPa": 1479.2,
+   "t_peak_ms": 6.34,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.21,
+   "lean_peak_mrad": 28.0,
+   "slide_mm": 0.04,
+   "end_push_N": 476,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0942,
+   "corners_mm": {
+    "-10,-5.8": -0.022,
+    "-10,5.2": -0.037,
+    "10,-5.8": 0.212,
+    "10,5.2": -0.023
+   },
+   "limb_turn_deg": 0.7,
+   "couple_on_limb_Nmm": 17827
+  },
+  "final, bore clearance 0.01|190 gr shot": {
+   "sigma_peak_MPa": 426.3,
+   "t_peak_ms": 7.73,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.06,
+   "lean_peak_mrad": 10.6,
+   "slide_mm": 0.04,
+   "end_push_N": 718,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0294,
+   "corners_mm": {
+    "-10,-5.8": -0.027,
+    "-10,5.2": -0.028,
+    "10,-5.8": 0.056,
+    "10,5.2": -0.021
+   },
+   "limb_turn_deg": 0.33,
+   "couple_on_limb_Nmm": 5028
+  },
+  "final, no damping|dry fire": {
+   "sigma_peak_MPa": 1451.9,
+   "t_peak_ms": 6.348,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.25,
+   "lean_peak_mrad": 32.9,
+   "slide_mm": 0.04,
+   "end_push_N": 735,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.103,
+   "corners_mm": {
+    "-10,-5.8": -0.016,
+    "-10,5.2": -0.026,
+    "10,-5.8": 0.251,
+    "10,5.2": -0.003
+   },
+   "limb_turn_deg": 0.83,
+   "couple_on_limb_Nmm": 18790
+  },
+  "final, no damping|190 gr shot": {
+   "sigma_peak_MPa": 429.5,
+   "t_peak_ms": 7.48,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.11,
+   "lean_peak_mrad": 15.8,
+   "slide_mm": 0.04,
+   "end_push_N": 588,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0501,
+   "corners_mm": {
+    "-10,-5.8": -0.019,
+    "-10,5.2": -0.029,
+    "10,-5.8": 0.109,
+    "10,5.2": 0.002
+   },
+   "limb_turn_deg": 0.54,
+   "couple_on_limb_Nmm": 5331
+  },
+  "final, damping 10 %|dry fire": {
+   "sigma_peak_MPa": 1444.6,
+   "t_peak_ms": 6.47,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.25,
+   "lean_peak_mrad": 33.1,
+   "slide_mm": 0.04,
+   "end_push_N": 479,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0905,
+   "corners_mm": {
+    "-10,-5.8": -0.005,
+    "-10,5.2": -0.041,
+    "10,-5.8": 0.252,
+    "10,5.2": 0.003
+   },
+   "limb_turn_deg": 0.8,
+   "couple_on_limb_Nmm": 18584
+  },
+  "final, damping 10 %|190 gr shot": {
+   "sigma_peak_MPa": 400.6,
+   "t_peak_ms": 7.5,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.1,
+   "lean_peak_mrad": 14.9,
+   "slide_mm": 0.04,
+   "end_push_N": 317,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0249,
+   "corners_mm": {
+    "-10,-5.8": -0.036,
+    "-10,5.2": -0.032,
+    "10,-5.8": 0.104,
+    "10,5.2": -0.017
+   },
+   "limb_turn_deg": 0.49,
+   "couple_on_limb_Nmm": 5262
+  },
+  "final, G12 2800|dry fire": {
+   "sigma_peak_MPa": 1464.6,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.26,
+   "lean_peak_mrad": 33.3,
+   "slide_mm": 0.03,
+   "end_push_N": 830,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0981,
+   "corners_mm": {
+    "-10,-5.8": 0.001,
+    "-10,5.2": -0.042,
+    "10,-5.8": 0.255,
+    "10,5.2": -0.004
+   },
+   "limb_turn_deg": 0.81,
+   "couple_on_limb_Nmm": 18691
+  },
+  "final, G12 2800|190 gr shot": {
+   "sigma_peak_MPa": 427.5,
+   "t_peak_ms": 7.453,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.12,
+   "lean_peak_mrad": 15.8,
+   "slide_mm": 0.04,
+   "end_push_N": 627,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0434,
+   "corners_mm": {
+    "-10,-5.8": -0.036,
+    "-10,5.2": -0.048,
+    "10,-5.8": 0.122,
+    "10,5.2": -0.007
+   },
+   "limb_turn_deg": 0.51,
+   "couple_on_limb_Nmm": 5297
+  },
+  "final, G12 4800|dry fire": {
+   "sigma_peak_MPa": 1458.0,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.25,
+   "lean_peak_mrad": 33.2,
+   "slide_mm": 0.04,
+   "end_push_N": 553,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.098,
+   "corners_mm": {
+    "-10,-5.8": -0.006,
+    "-10,5.2": -0.028,
+    "10,-5.8": 0.254,
+    "10,5.2": -0.004
+   },
+   "limb_turn_deg": 0.81,
+   "couple_on_limb_Nmm": 18682
+  },
+  "final, G12 4800|190 gr shot": {
+   "sigma_peak_MPa": 440.6,
+   "t_peak_ms": 7.709,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.11,
+   "lean_peak_mrad": 16.0,
+   "slide_mm": 0.04,
+   "end_push_N": 612,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0295,
+   "corners_mm": {
+    "-10,-5.8": -0.033,
+    "-10,5.2": -0.031,
+    "10,-5.8": 0.115,
+    "10,5.2": -0.007
+   },
+   "limb_turn_deg": 0.48,
+   "couple_on_limb_Nmm": 5256
+  },
+  "final, limb E 35|dry fire": {
+   "sigma_peak_MPa": 1460.2,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.25,
+   "lean_peak_mrad": 33.2,
+   "slide_mm": 0.03,
+   "end_push_N": 908,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1027,
+   "corners_mm": {
+    "-10,-5.8": -0.007,
+    "-10,5.2": -0.039,
+    "10,-5.8": 0.255,
+    "10,5.2": -0.004
+   },
+   "limb_turn_deg": 0.81,
+   "couple_on_limb_Nmm": 18630
+  },
+  "final, limb E 35|190 gr shot": {
+   "sigma_peak_MPa": 416.9,
+   "t_peak_ms": 7.49,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.11,
+   "lean_peak_mrad": 15.3,
+   "slide_mm": 0.04,
+   "end_push_N": 537,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0361,
+   "corners_mm": {
+    "-10,-5.8": -0.034,
+    "-10,5.2": -0.044,
+    "10,-5.8": 0.109,
+    "10,5.2": -0.012
+   },
+   "limb_turn_deg": 0.5,
+   "couple_on_limb_Nmm": 5287
+  },
+  "final, root held at s -20|dry fire": {
+   "sigma_peak_MPa": 1474.1,
+   "t_peak_ms": 6.348,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.26,
+   "lean_peak_mrad": 33.5,
+   "slide_mm": 0.03,
+   "end_push_N": 954,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.098,
+   "corners_mm": {
+    "-10,-5.8": -0.027,
+    "-10,5.2": -0.035,
+    "10,-5.8": 0.261,
+    "10,5.2": -0.003
+   },
+   "limb_turn_deg": 0.8,
+   "couple_on_limb_Nmm": 18359
+  },
+  "final, root held at s -20|190 gr shot": {
+   "sigma_peak_MPa": 461.0,
+   "t_peak_ms": 7.524,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.12,
+   "lean_peak_mrad": 16.9,
+   "slide_mm": 0.04,
+   "end_push_N": 459,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0268,
+   "corners_mm": {
+    "-10,-5.8": -0.032,
+    "-10,5.2": -0.044,
+    "10,-5.8": 0.116,
+    "10,5.2": -0.017
+   },
+   "limb_turn_deg": 0.52,
+   "couple_on_limb_Nmm": 5293
+  },
+  "final, no load softening|dry fire": {
+   "sigma_peak_MPa": 1448.1,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.25,
+   "lean_peak_mrad": 32.8,
+   "slide_mm": 0.04,
+   "end_push_N": 578,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0874,
+   "corners_mm": {
+    "-10,-5.8": -0.01,
+    "-10,5.2": -0.036,
+    "10,-5.8": 0.252,
+    "10,5.2": -0.004
+   },
+   "limb_turn_deg": 0.83,
+   "couple_on_limb_Nmm": 18778
+  },
+  "final, no load softening|190 gr shot": {
+   "sigma_peak_MPa": 410.2,
+   "t_peak_ms": 7.48,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.11,
+   "lean_peak_mrad": 15.2,
+   "slide_mm": 0.04,
+   "end_push_N": 581,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.039,
+   "corners_mm": {
+    "-10,-5.8": -0.036,
+    "-10,5.2": -0.044,
+    "10,-5.8": 0.109,
+    "10,5.2": -0.01
+   },
+   "limb_turn_deg": 0.5,
+   "couple_on_limb_Nmm": 5285
+  },
+  "final, load +10 %|dry fire": {
+   "sigma_peak_MPa": 1597.4,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4863,
+   "face_to_cam_mm": -0.27,
+   "lean_peak_mrad": 35.5,
+   "slide_mm": 0.03,
+   "end_push_N": 852,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1077,
+   "corners_mm": {
+    "-10,-5.8": 0.008,
+    "-10,5.2": -0.033,
+    "10,-5.8": 0.274,
+    "10,5.2": -0.003
+   },
+   "limb_turn_deg": 0.86,
+   "couple_on_limb_Nmm": 20832
+  },
+  "final, load +10 %|190 gr shot": {
+   "sigma_peak_MPa": 457.3,
+   "t_peak_ms": 7.48,
+   "F_peak_N": 1472,
+   "face_to_cam_mm": -0.11,
+   "lean_peak_mrad": 16.2,
+   "slide_mm": 0.04,
+   "end_push_N": 691,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0379,
+   "corners_mm": {
+    "-10,-5.8": -0.034,
+    "-10,5.2": -0.034,
+    "10,-5.8": 0.112,
+    "10,5.2": -0.007
+   },
+   "limb_turn_deg": 0.52,
+   "couple_on_limb_Nmm": 5821
+  },
+  "final, pocket turns 25 % more|dry fire": {
+   "sigma_peak_MPa": 1480.3,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.26,
+   "lean_peak_mrad": 33.5,
+   "slide_mm": 0.03,
+   "end_push_N": 785,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0948,
+   "corners_mm": {
+    "-10,-5.8": -0.014,
+    "-10,5.2": -0.043,
+    "10,-5.8": 0.264,
+    "10,5.2": -0.003
+   },
+   "limb_turn_deg": 0.87,
+   "couple_on_limb_Nmm": 17745
+  },
+  "final, pocket turns 25 % more|190 gr shot": {
+   "sigma_peak_MPa": 414.7,
+   "t_peak_ms": 7.48,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.11,
+   "lean_peak_mrad": 15.3,
+   "slide_mm": 0.04,
+   "end_push_N": 552,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0392,
+   "corners_mm": {
+    "-10,-5.8": -0.037,
+    "-10,5.2": -0.044,
+    "10,-5.8": 0.111,
+    "10,5.2": -0.008
+   },
+   "limb_turn_deg": 0.51,
+   "couple_on_limb_Nmm": 5155
+  },
+  "final, pocket turns 25 % less|dry fire": {
+   "sigma_peak_MPa": 1427.5,
+   "t_peak_ms": 6.47,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.24,
+   "lean_peak_mrad": 32.6,
+   "slide_mm": 0.03,
+   "end_push_N": 756,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.1016,
+   "corners_mm": {
+    "-10,-5.8": 0.018,
+    "-10,5.2": -0.035,
+    "10,-5.8": 0.238,
+    "10,5.2": 0.013
+   },
+   "limb_turn_deg": 0.74,
+   "couple_on_limb_Nmm": 20715
+  },
+  "final, pocket turns 25 % less|190 gr shot": {
+   "sigma_peak_MPa": 409.8,
+   "t_peak_ms": 7.48,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.11,
+   "lean_peak_mrad": 15.2,
+   "slide_mm": 0.04,
+   "end_push_N": 449,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0379,
+   "corners_mm": {
+    "-10,-5.8": -0.032,
+    "-10,5.2": -0.024,
+    "10,-5.8": 0.106,
+    "10,5.2": -0.012
+   },
+   "limb_turn_deg": 0.48,
+   "couple_on_limb_Nmm": 5546
+  },
+  "final, no side play|dry fire": {
+   "sigma_peak_MPa": 1451.1,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.25,
+   "lean_peak_mrad": 33.0,
+   "slide_mm": 0.04,
+   "end_push_N": 687,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.101,
+   "corners_mm": {
+    "-10,-5.8": 0.001,
+    "-10,5.2": -0.025,
+    "10,-5.8": 0.252,
+    "10,5.2": -0.004
+   },
+   "limb_turn_deg": 0.82,
+   "couple_on_limb_Nmm": 18741
+  },
+  "final, no side play|190 gr shot": {
+   "sigma_peak_MPa": 408.5,
+   "t_peak_ms": 7.39,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.11,
+   "lean_peak_mrad": 15.3,
+   "slide_mm": 0.04,
+   "end_push_N": 578,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0378,
+   "corners_mm": {
+    "-10,-5.8": -0.028,
+    "-10,5.2": -0.018,
+    "10,-5.8": 0.107,
+    "10,5.2": -0.002
+   },
+   "limb_turn_deg": 0.52,
+   "couple_on_limb_Nmm": 5315
+  },
+  "final, 4 mrad play about the limb's length|dry fire": {
+   "sigma_peak_MPa": 1454.3,
+   "t_peak_ms": 6.349,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.26,
+   "lean_peak_mrad": 33.0,
+   "slide_mm": 0.04,
+   "end_push_N": 510,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0969,
+   "corners_mm": {
+    "-10,-5.8": -0.001,
+    "-10,5.2": -0.045,
+    "10,-5.8": 0.256,
+    "10,5.2": -0.001
+   },
+   "limb_turn_deg": 0.82,
+   "couple_on_limb_Nmm": 18743
+  },
+  "final, 4 mrad play about the limb's length|190 gr shot": {
+   "sigma_peak_MPa": 418.8,
+   "t_peak_ms": 7.48,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.11,
+   "lean_peak_mrad": 15.7,
+   "slide_mm": 0.04,
+   "end_push_N": 748,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0388,
+   "corners_mm": {
+    "-10,-5.8": -0.039,
+    "-10,5.2": -0.043,
+    "10,-5.8": 0.11,
+    "10,5.2": -0.009
+   },
+   "limb_turn_deg": 0.5,
+   "couple_on_limb_Nmm": 5288
+  },
+  "final, joint springs 3 to 4 times softer|dry fire": {
+   "sigma_peak_MPa": 1459.9,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.26,
+   "lean_peak_mrad": 33.2,
+   "slide_mm": 0.04,
+   "end_push_N": 673,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0971,
+   "corners_mm": {
+    "-10,-5.8": -0.0,
+    "-10,5.2": -0.029,
+    "10,-5.8": 0.257,
+    "10,5.2": -0.005
+   },
+   "limb_turn_deg": 0.81,
+   "couple_on_limb_Nmm": 18647
+  },
+  "final, joint springs 3 to 4 times softer|190 gr shot": {
+   "sigma_peak_MPa": 419.6,
+   "t_peak_ms": 7.48,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.11,
+   "lean_peak_mrad": 15.5,
+   "slide_mm": 0.04,
+   "end_push_N": 362,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.034,
+   "corners_mm": {
+    "-10,-5.8": -0.035,
+    "-10,5.2": -0.047,
+    "10,-5.8": 0.109,
+    "10,5.2": -0.012
+   },
+   "limb_turn_deg": 0.51,
+   "couple_on_limb_Nmm": 5291
+  },
+  "final, step halved|dry fire": {
+   "sigma_peak_MPa": 1461.6,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.25,
+   "lean_peak_mrad": 33.3,
+   "slide_mm": 0.03,
+   "end_push_N": 793,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0979,
+   "corners_mm": {
+    "-10,-5.8": -0.001,
+    "-10,5.2": -0.029,
+    "10,-5.8": 0.255,
+    "10,5.2": -0.005
+   },
+   "limb_turn_deg": 0.81,
+   "couple_on_limb_Nmm": 18672
+  },
+  "final, step halved|190 gr shot": {
+   "sigma_peak_MPa": 413.9,
+   "t_peak_ms": 7.48,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.11,
+   "lean_peak_mrad": 15.3,
+   "slide_mm": 0.04,
+   "end_push_N": 556,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0385,
+   "corners_mm": {
+    "-10,-5.8": -0.036,
+    "-10,5.2": -0.042,
+    "10,-5.8": 0.109,
+    "10,5.2": -0.006
+   },
+   "limb_turn_deg": 0.5,
+   "couple_on_limb_Nmm": 5285
+  },
+  "final, clamp group 15 % heavier|dry fire": {
+   "sigma_peak_MPa": 1474.6,
+   "t_peak_ms": 6.35,
+   "F_peak_N": 4421,
+   "face_to_cam_mm": -0.25,
+   "lean_peak_mrad": 33.7,
+   "slide_mm": 0.03,
+   "end_push_N": 809,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0975,
+   "corners_mm": {
+    "-10,-5.8": -0.018,
+    "-10,5.2": -0.027,
+    "10,-5.8": 0.254,
+    "10,5.2": -0.005
+   },
+   "limb_turn_deg": 0.8,
+   "couple_on_limb_Nmm": 18554
+  },
+  "final, clamp group 15 % heavier|190 gr shot": {
+   "sigma_peak_MPa": 415.5,
+   "t_peak_ms": 7.49,
+   "F_peak_N": 1338,
+   "face_to_cam_mm": -0.11,
+   "lean_peak_mrad": 15.4,
+   "slide_mm": 0.04,
+   "end_push_N": 394,
+   "cam_push_N": 0,
+   "edge_strain_pct_max": 0.0361,
+   "corners_mm": {
+    "-10,-5.8": -0.034,
+    "-10,5.2": -0.043,
+    "10,-5.8": 0.107,
+    "10,5.2": -0.016
+   },
+   "limb_turn_deg": 0.52,
+   "couple_on_limb_Nmm": 5276
+  }
+ }
+}

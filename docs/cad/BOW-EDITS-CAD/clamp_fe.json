@@ -1,0 +1,453 @@
+{
+ "label": "simulated",
+ "solid": "LimbClamp_cad.step, exported from the edited CAD, 5639.72 mm3",
+ "shot:2.0": {
+  "key": "6fd1c243d3f41226",
+  "n_nodes": 31528,
+  "axle_N": 2020.0,
+  "solve_s": 877.137,
+  "warnings": [
+   "stabilizer reaction leakage on FIX1 (16 nodes): carries 107.30 N (10.6% > 2% of 1010.0 N load, vector (-1.079e-13, -3.411e-12, -107.3) N) \u2014 primary load path is shorted to ground",
+   "stabilizer reaction leakage on FIX2 (1 nodes): carries 44.19 N (4.4% > 2% of 1010.0 N load, vector (32.09, -30.39, -6.925e-12) N) \u2014 primary load path is shorted to ground"
+  ],
+  "corner_R05": {
+   "vm_MPa": 204,
+   "at": [
+    11.24,
+    -4.75,
+    -9.0
+   ],
+   "tension_MPa": 223,
+   "tension_at": [
+    11.69,
+    -5.65,
+    -8.53
+   ],
+   "nodes": 635,
+   "plastic_pct": 0.0
+  },
+  "spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 303,
+    "at": [
+     8.6,
+     -11.1,
+     -15.9
+    ],
+    "tension_MPa": 89,
+    "tension_at": [
+     6.4,
+     -8.8,
+     -16.9
+    ],
+    "plastic_pct": 0.0
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 65,
+    "at": [
+     8.5,
+     -14.8,
+     -16.5
+    ],
+    "tension_MPa": 67,
+    "tension_at": [
+     8.5,
+     -14.8,
+     -16.5
+    ],
+    "plastic_pct": 0.0
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 541,
+    "at": [
+     12.5,
+     -6.0,
+     -9.4
+    ],
+    "tension_MPa": 160,
+    "tension_at": [
+     13.0,
+     -7.7,
+     -10.3
+    ],
+    "plastic_pct": 0.389
+   },
+   "floor of the bore": {
+    "vm_MPa": 171,
+    "at": [
+     11.5,
+     -5.5,
+     -8.5
+    ],
+    "tension_MPa": 223,
+    "tension_at": [
+     11.7,
+     -5.7,
+     -8.5
+    ],
+    "plastic_pct": 0.0
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 211,
+    "at": [
+     12.8,
+     -5.3,
+     -9.0
+    ],
+    "tension_MPa": 133,
+    "tension_at": [
+     11.2,
+     -2.4,
+     -8.8
+    ],
+    "plastic_pct": 0.0
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 145,
+    "at": [
+     11.1,
+     -2.4,
+     -9.9
+    ],
+    "tension_MPa": 164,
+    "tension_at": [
+     10.8,
+     -2.4,
+     -9.3
+    ],
+    "plastic_pct": 0.0
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 137,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 92,
+    "tension_at": [
+     11.1,
+     -2.4,
+     -1.1
+    ],
+    "plastic_pct": 0.0
+   },
+   "far wall": {
+    "vm_MPa": 47,
+    "at": [
+     18.5,
+     2.6,
+     12.1
+    ],
+    "tension_MPa": 45,
+    "tension_at": [
+     18.5,
+     2.6,
+     12.1
+    ],
+    "plastic_pct": 0.0
+   },
+   "side wall by the bore's edge, at the axle's height, 0.3 or more off the bore": {
+    "vm_MPa": 189,
+    "at": [
+     6.7,
+     -8.7,
+     -15.7
+    ],
+    "tension_MPa": 93,
+    "tension_at": [
+     6.6,
+     -8.4,
+     -16.8
+    ],
+    "plastic_pct": 0.0
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 165,
+    "at": [
+     13.0,
+     -7.2,
+     -10.4
+    ],
+    "tension_MPa": 160,
+    "tension_at": [
+     13.0,
+     -7.7,
+     -10.3
+    ],
+    "plastic_pct": 0.0
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 124,
+    "at": [
+     6.5,
+     -8.3,
+     -15.7
+    ],
+    "tension_MPa": 93,
+    "tension_at": [
+     6.6,
+     -8.4,
+     -16.8
+    ],
+    "plastic_pct": 0.0
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 200,
+    "at": [
+     13.0,
+     -7.9,
+     -9.6
+    ],
+    "tension_MPa": 160,
+    "tension_at": [
+     13.0,
+     -7.7,
+     -10.3
+    ],
+    "plastic_pct": 0.0
+   }
+  }
+ },
+ "dry:2.0": {
+  "key": "0c20e10a28d274e1",
+  "n_nodes": 31492,
+  "axle_N": 4750.0,
+  "solve_s": 809.346,
+  "warnings": [
+   "stabilizer reaction leakage on FIX1 (16 nodes): carries 494.11 N (20.8% > 2% of 2375.0 N load, vector (2.853e-12, -1.15e-12, -494.1) N) \u2014 primary load path is shorted to ground",
+   "stabilizer reaction leakage on FIX2 (1 nodes): carries 133.73 N (5.6% > 2% of 2375.0 N load, vector (97.1, -91.96, -2.057e-11) N) \u2014 primary load path is shorted to ground"
+  ],
+  "corner_R05": {
+   "vm_MPa": 539,
+   "at": [
+    11.37,
+    -5.05,
+    -9.0
+   ],
+   "tension_MPa": 372,
+   "tension_at": [
+    10.0,
+    -5.03,
+    -8.54
+   ],
+   "nodes": 629,
+   "plastic_pct": 1.234
+  },
+  "spots": {
+   "nose and flanks, 0.5 or more off the bore": {
+    "vm_MPa": 498,
+    "at": [
+     8.0,
+     -11.0,
+     -15.9
+    ],
+    "tension_MPa": 250,
+    "tension_at": [
+     6.6,
+     -9.2,
+     -16.4
+    ],
+    "plastic_pct": 1.027
+   },
+   "nose, outer skin over the bore": {
+    "vm_MPa": 156,
+    "at": [
+     8.5,
+     -14.8,
+     -16.5
+    ],
+    "tension_MPa": 159,
+    "tension_at": [
+     8.5,
+     -14.8,
+     -16.5
+    ],
+    "plastic_pct": 0.0
+   },
+   "bore wall, within 0.5": {
+    "vm_MPa": 547,
+    "at": [
+     10.7,
+     -10.7,
+     -16.0
+    ],
+    "tension_MPa": 334,
+    "tension_at": [
+     7.8,
+     -5.6,
+     -10.3
+    ],
+    "plastic_pct": 6.392
+   },
+   "floor of the bore": {
+    "vm_MPa": 411,
+    "at": [
+     11.3,
+     -5.1,
+     -8.8
+    ],
+    "tension_MPa": 372,
+    "tension_at": [
+     10.0,
+     -5.0,
+     -8.5
+    ],
+    "plastic_pct": 0.131
+   },
+   "wall by the bore, z -9 to -2": {
+    "vm_MPa": 486,
+    "at": [
+     12.8,
+     -5.3,
+     -9.0
+    ],
+    "tension_MPa": 317,
+    "tension_at": [
+     11.2,
+     -2.4,
+     -8.8
+    ],
+    "plastic_pct": 0.108
+   },
+   "pocket face over the bore": {
+    "vm_MPa": 370,
+    "at": [
+     11.1,
+     -2.4,
+     -9.9
+    ],
+    "tension_MPa": 417,
+    "tension_at": [
+     10.4,
+     -2.4,
+     -9.9
+    ],
+    "plastic_pct": 0.0
+   },
+   "axle-side wall beyond, z -2 to 12.5": {
+    "vm_MPa": 322,
+    "at": [
+     11.1,
+     -5.6,
+     -1.1
+    ],
+    "tension_MPa": 212,
+    "tension_at": [
+     11.1,
+     -2.4,
+     -1.1
+    ],
+    "plastic_pct": 0.0
+   },
+   "far wall": {
+    "vm_MPa": 129,
+    "at": [
+     18.5,
+     2.6,
+     12.1
+    ],
+    "tension_MPa": 118,
+    "tension_at": [
+     18.5,
+     2.6,
+     12.1
+    ],
+    "plastic_pct": 0.0
+   },
+   "side wall by the bore's edge, at the axle's height, 0.3 or more off the bore": {
+    "vm_MPa": 462,
+    "at": [
+     6.7,
+     -8.7,
+     -15.7
+    ],
+    "tension_MPa": 243,
+    "tension_at": [
+     6.5,
+     -8.2,
+     -16.1
+    ],
+    "plastic_pct": 0.278
+   },
+   "wall of the bore, free of the axle (pressed under 50 MPa)": {
+    "vm_MPa": 343,
+    "at": [
+     13.0,
+     -8.2,
+     -10.2
+    ],
+    "tension_MPa": 333,
+    "tension_at": [
+     13.0,
+     -8.2,
+     -10.2
+    ],
+    "plastic_pct": 0.0
+   },
+   "wall 0.3 or more off the bore, tension leading": {
+    "vm_MPa": 361,
+    "at": [
+     7.2,
+     -9.9,
+     -16.8
+    ],
+    "tension_MPa": 250,
+    "tension_at": [
+     6.6,
+     -9.2,
+     -16.4
+    ],
+    "plastic_pct": 0.0
+   },
+   "rim of the patch the axle presses, tension leading": {
+    "vm_MPa": 457,
+    "at": [
+     7.3,
+     -9.4,
+     -16.5
+    ],
+    "tension_MPa": 333,
+    "tension_at": [
+     13.0,
+     -8.2,
+     -10.2
+    ],
+    "plastic_pct": 0.033
+   }
+  },
+  "corner_read_apart_from_the_pressed_patch": {
+   "round and floor, tension leading": {
+    "vm_MPa": 304,
+    "tension_MPa": 370,
+    "at": [
+     10.23,
+     -5.24,
+     -8.5
+    ],
+    "plastic_pct": 0.0
+   },
+   "inside the metal beside the pressed patch, compression leading": {
+    "vm_MPa": 485,
+    "s3_MPa": -382,
+    "at": [
+     11.35,
+     -4.8,
+     -8.8
+    ],
+    "plastic_pct": 0.17
+   },
+   "pressed patch at the wall's end": {
+    "vm_MPa": 603,
+    "s3_MPa": -1100,
+    "at": [
+     9.7,
+     -4.74,
+     -9.29
+    ],
+    "plastic_pct": 2.65
+   },
+   "note": "nodes of the corner sorted by von Mises and by sign of the leading principal stress; corner_R05's 539 MPa sits on the pressed patch (z -9.0)"
+  }
+ }
+}

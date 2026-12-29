@@ -1,0 +1,27 @@
+{
+ "label": "computed from the outlines, mm the key can still go in from its drawn locked place",
+ "before": {
+  "first bar in its slot": 0.12,
+  "its wedge ends in the slot": 0.32,
+  "second bar in its slot": 0.5,
+  "second bar to the tongue's neck": 0.5,
+  "wedge in the long links' notch, folded (R2.2)": 1.58,
+  "metal from the first slot to pin B's bore": 4.7,
+  "metal between the two slots": 4.26,
+  "overlap of hook and lip along the key": 4.5,
+  "crank pin in the key's eye": 0.4,
+  "crank pin in the left half's window": 0.88
+ },
+ "final": {
+  "first bar in its slot": 1.02,
+  "its wedge ends in the slot": 1.22,
+  "second bar in its slot": 1.0,
+  "second bar to the tongue's neck": 1.0,
+  "wedge in the long links' notch, folded (R2.2)": 1.58,
+  "metal from the first slot to pin B's bore": 3.79,
+  "metal between the two slots": 4.16,
+  "overlap of hook and lip along the key": 4.5,
+  "crank pin in the key's eye": 1.26,
+  "crank pin in the left half's window": 1.58
+ }
+}

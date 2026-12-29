@@ -2,7 +2,7 @@
 Left arm drawn, right arm (PlateArm_ M) derived. Part frame: part z = 6.5 - |y|; crank hole at (-25.1, 0); inner level z -1, outer face z -8.
 Tree: the crank circle he drew becomes construction (its centre still places everything); one boss, one round, one bore. The recess's cut is deleted.
 
-NOT RUN YET. Riskiest step: 2. The records don't say which of the later bosses repeat the crank circle; the script finds them by place and prints them.
+Run on his files 2026-12-28 (docs/cad/SMALL-EDITS-CAD/CHANGE_LOG.md). Riskiest step: 2. The records don't say which of the later bosses repeat the crank circle; the script finds them by place and prints them.
 If a later sketch copied its circle from the hole's edge, SolidWorks reports a lost reference: then close without saving, take that copy out first."""
 import math
 
@@ -48,6 +48,7 @@ def on_axis(sk):
 
 
 def to_construction(d, sketch):
+    """The crank circle he drew becomes construction; a later copy of it, converted from the hole's edge, goes: its edge no longer exists."""
     d.ClearSelection2(True)
     f = feature(d, sketch)
     was = cast(f.GetSpecificFeature2(), "ISketch").GetConstrainedStatus()
@@ -56,7 +57,13 @@ def to_construction(d, sketch):
     sm = cast(d.SketchManager, "ISketchManager")
     sk = cast(sm.ActiveSketch, "ISketch")
     for s in on_axis(sk):
-        s.ConstructionGeometry = True
+        kinds = [cast(r, "ISketchRelation").GetRelationType() for r in s.GetRelations() or ()]
+        if 32 not in kinds:                                                      # 32: converted edge
+            s.ConstructionGeometry = True
+            continue
+        assert kinds == [32] and not cast(cast(s, "ISketchArc").GetCenterPoint2(), "ISketchPoint").GetRelations(), (sketch, "something hangs on the copy", kinds)
+        d.ClearSelection2(True)
+        assert s.Select4(False, None) and cast(d.Extension, "IModelDocExtension").DeleteSelection2(0), sketch
     now = sk.GetConstrainedStatus()
     d.ClearSelection2(True)
     sm.InsertSketch(True)
@@ -81,6 +88,34 @@ def recess(d):
     return f.Name, s.Name
 
 
+def drop_sketch(d, name):
+    """fold_delete leaves the feature's own sketch behind when SolidWorks does not count it as absorbed (seen on the copy, 2026-12-28)."""
+    f = feature(d, name) if name in [x.Name for x in features(d, sub=True)] else None
+    if f is not None:
+        assert not f.GetChildren(), name + " still carries something"
+        d.ClearSelection2(True)
+        assert f.Select2(False, 0) and cast(d.Extension, "IModelDocExtension").DeleteSelection2(0), name
+
+
+def free_old_sketch(d):
+    """His unused Sketch5 on the right arm holds a copy of the crank hole's edge. The edge goes: the circle stays where it is, on two dimensions of its own."""
+    d.ClearSelection2(True)
+    assert feature(d, "Sketch5").Select2(False, 0)
+    d.EditSketch()
+    sm = cast(d.SketchManager, "ISketchManager")
+    sk = cast(sm.ActiveSketch, "ISketch")
+    rm = cast(sk.RelationManager, "ISketchRelationManager")
+    copies = [r for r in (cast(x, "ISketchRelation") for x in rm.GetRelations(0)) if r.GetRelationType() == 32]
+    assert len(copies) == 1, len(copies)
+    names = [s.GetName() for s in on_axis(sk)]
+    assert len(names) == 1, names
+    rm.DeleteRelation(copies[0])
+    d.ClearSelection2(True)
+    sm.InsertSketch(True)
+    c = names[0]
+    print(sketch_edit(d, "Sketch5", relations=[("same_y", "O", c + ".center")], dims={"Crank_X": ("x", "O", c + ".center", -C_X), "Crank_D": ("dia", c, 3.0)})["status"])
+
+
 def edit(root):
     left, right = [open_doc(root + "/" + e) for e in EDITS]
     spacer = open_doc(root + "/" + NEEDS[0])
@@ -103,6 +138,8 @@ def edit(root):
     activate(right)
     cut, sk = recess(right)
     print("deleted:", cut, sk, fold_delete(right, cut))
+    drop_sketch(right, sk)
+    free_old_sketch(right)
     assert not rebuild(right) and feature(right, cut) is None and bore(right, 3.25) == 0, whats_wrong(right)
     assert abs(mass(right)["volume_mm3"] - VOLUME["right"][0] - math.pi * (3.25 ** 2 - 1.5 ** 2)) < 0.05, mass(right)
     activate(left)

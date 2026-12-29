@@ -1,6 +1,6 @@
 """LEVER-RING, outer body plates: the old sear stop's 3 mm hole goes. Its pin and sleeve left the bow on 12-19/20; nothing passes through it.
 One circle of SliderBody_OutPlateV2's Sketch7 is deleted; the mirrored plate follows. The same leftover in SliderBody_MidPlate2 is not in this task.
-NOT RUN YET: on a copy first."""
+Run on his files 2026-12-28 (docs/cad/SMALL-EDITS-CAD/CHANGE_LOG.md): on a copy first."""
 import math
 
 EDITS = ["Components/SliderBody_OutPlateV2.SLDPRT", "Components/MirrorSliderBody_OutPlateV2.SLDPRT"]

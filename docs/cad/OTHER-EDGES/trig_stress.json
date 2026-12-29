@@ -1,0 +1,42 @@
+{
+ "label": "simulated, latched at the 600 N string, two densities (TRIGGER-FIELD)",
+ "limit_MPa": 460.0,
+ "rows": {
+  "TriggerLeft": {
+   "worst in the part": 226.7,
+   "bevel, straight back": {
+    "nodes": 73,
+    "MPa": 1.9,
+    "u": 0.004
+   },
+   "bevel, blade's back": {
+    "nodes": 133,
+    "MPa": 6.5,
+    "u": 0.014
+   },
+   "web corner": {
+    "nodes": 180,
+    "MPa": 10.1,
+    "u": 0.022
+   }
+  },
+  "TriggerRight": {
+   "worst in the part": 227.0,
+   "bevel, straight back": {
+    "nodes": 69,
+    "MPa": 1.5,
+    "u": 0.003
+   },
+   "bevel, blade's back": {
+    "nodes": 134,
+    "MPa": 0.7,
+    "u": 0.001
+   },
+   "web corner": {
+    "nodes": 182,
+    "MPa": 10.2,
+    "u": 0.022
+   }
+  }
+ }
+}

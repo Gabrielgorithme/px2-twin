@@ -1,0 +1,29 @@
+{
+ "task": "HANDLE-LIP-CAD",
+ "date": "2026-12-29",
+ "label": "simulated (read from the CAD, SolidWorks 2025)",
+ "approval": "spec run2/specs/HANDLE-LIP-CAD.md; right cam's 0.03 mm / 0.14 deg in Preload accepted by the coordinator, 12-29",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2026-12-29_HANDLE-LIP-CAD_run2.zip"
+ },
+ "changed_files": {
+  "Assemblies/PX2.SLDASM": {
+   "before": "54e2c7efed35ad7ab9c71864f2446995b9bd195a11f664370b8fc9791876d1ae",
+   "after": "619498d7328d84951e138859b001b508969f366fc0853021bd81a7b61d9091e1"
+  },
+  "Components/HandleMiddle.SLDPRT": {
+   "before": "c7955ed60e4398325dec948247e108f6d7073c283bb383bb1e18746bf7f42eb3",
+   "after": "f97bbaf6ef53a220a20f58b02e562e3dc99c60e9885daac5a6c9678addd336a5"
+  }
+ },
+ "new_files": {},
+ "volumes_mm3": {
+  "HandleMiddle": {
+   "before": 18824.22,
+   "after": 18818.96,
+   "mass_g": 52.881
+  }
+ },
+ "rebuild_errors": 0,
+ "files_compared": 215
+}

@@ -1986,13 +1986,13 @@
     "SEAR-STOP-RESOLVE",
     "NUT-CATCH-REAL",
     "CAD-RESYNC-NEXT",
-    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "CAD-RESYNC-HANDLE", "FE-CYL-PLANE",
+    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "CAD-RESYNC-BOW", "FE-CYL-PLANE",
     "BUILD-DOCS-FIX",
     "DRYFIRE-REJUDGE",
     "PLATE-CORNER-FILLET",
     "ALLOWABLE-7075"
    ],
-   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "CAD-RESYNC-HANDLE": "the handle as he will cut it", "FE-CYL-PLANE": "margins free of the wrong clamp",
+   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "CAD-RESYNC-BOW": "the handle and the bow as he will cut them", "FE-CYL-PLANE": "margins free of the wrong clamp",
     "STRING-PATH-REAL": "slider plates and cams are cut only if the string does not rub on them",
     "SEAR-STOP-RESOLVE": "the sear is only ready to cut with this number",
     "NUT-CATCH-REAL": "a possible hang at the shot is settled before he cuts",
@@ -3379,7 +3379,7 @@
    "id": "HANDLE-EASY-CAD",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "edit",
+   "needs_sw": "none",
    "priority": 35,
    "deps": [
     "HANDLE-MILL-PLAN",
@@ -3641,7 +3641,6 @@
   {
    "id": "FEWER-SCREWS",
    "dep_reason": {
-    "RETAINER-FLAT": "the flat edge under the front holder",
     "RISER-FLAT": "drilled holes or nuts",
     "SMALL-PARTS": "the bracket's new tongue",
     "LEVER-RING": "the middle arm's new shape"
@@ -3651,7 +3650,6 @@
    "needs_sw": "none",
    "priority": 24,
    "deps": [
-    "RETAINER-FLAT",
     "RISER-FLAT",
     "SMALL-PARTS",
     "LEVER-RING"
@@ -3676,27 +3674,31 @@
    "deps": [
     "CAD-RESYNC-MOUNT",
     "SMALL-EDITS-CAD",
-    "RISER-FLAT",
     "LIMBCLAMP-ONE",
     "LIMB-PRESS",
+    "AXLE-PRESS-CHECK",
+    "AXLE-PLAY",
+    "AXLE-CAP-FLUSH",
     "STRING-FRONT",
-    "RETAINER-FLAT",
     "BODY-PINS",
-    "FEWER-SCREWS"
+    "MAGNET-DISC",
+    "TRIGGER-TOUCH"
    ],
    "dep_reason": {
+    "AXLE-PRESS-CHECK": "confirms the pocket before it is drawn",
+    "MAGNET-DISC": "the magnet that replaces the strip",
+    "TRIGGER-TOUCH": "the arm's or trigger's new edge",
     "CAD-RESYNC-MOUNT": "it reads the CAD in; these parts change after it",
     "SMALL-EDITS-CAD": "it saves the same assemblies and body plates",
-    "RISER-FLAT": "depth of the front hole",
     "LIMBCLAMP-ONE": "its shape",
     "LIMB-PRESS": "the pocket final shape",
+    "AXLE-PLAY": "the final opening and axle length",
+    "AXLE-CAP-FLUSH": "how the axle is held, one clamp drawing",
     "STRING-FRONT": "a guide change, if one is needed",
-    "RETAINER-FLAT": "its shape",
-    "BODY-PINS": "its shapes",
-    "FEWER-SCREWS": "its shapes"
+    "BODY-PINS": "its shapes"
    },
    "tests": "tests/test_line_endings.py tests/test_drift.py",
-   "title": "Limb clamps, limb posts, body pins and fewer screws go into the CAD",
+   "title": "Limb tips, lever magnet, pins and the trigger fix go into the CAD",
    "spec": "run2/specs/BOW-EDITS-CAD.md",
    "acceptance": [
     "Every change that passed its study is in the CAD, saved one by one, 0 rebuild errors, one check of the whole bow, one picture old against new per change."
@@ -3710,15 +3712,29 @@
    "id": "CAD-RESYNC-BOW",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "read",
+   "needs_sw": "edit",
    "priority": 10,
    "deps": [
+    "CARRIAGE-TOOTH-CAD",
+    "CARRIAGE-TAPE-CAD",
+    "HANDLE-LIP-CAD",
+    "HANDLE-KEY-SEAT",
+    "HANDLE-LOOK-CAD",
+    "POSTS-SCREWS-CAD",
     "BOW-EDITS-CAD",
-    "CAD-RESYNC-HANDLE"
+    "OTHER-EDGES-CAD",
+    "TENSIONER-CHAMFER-CAD"
    ],
    "dep_reason": {
+    "CARRIAGE-TOOTH-CAD": "changes both carriage plates",
+    "CARRIAGE-TAPE-CAD": "new spacer width and liners",
+    "HANDLE-LIP-CAD": "the last change of a handle part",
+    "HANDLE-KEY-SEAT": "whether key or slots still change",
+    "HANDLE-LOOK-CAD": "the handle's soft edges come in with the same read",
+    "POSTS-SCREWS-CAD": "the posts and screws it reads in",
+    "OTHER-EDGES-CAD": "changes parts the twin shows",
     "BOW-EDITS-CAD": "the parts it reads in",
-    "CAD-RESYNC-HANDLE": "the same data files and scripts"
+    "TENSIONER-CHAMFER-CAD": "the changed tensioner"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
    "title": "The changed bow reaches the twin",
@@ -3776,6 +3792,540 @@
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
+  },
+  {
+   "id": "AXLE-PLAY",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 26,
+   "deps": [
+    "LIMB-PRESS"
+   ],
+   "dep_reason": {
+    "LIMB-PRESS": "the limb's free turn in the opened pocket"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The cam axle with the limb's real play in the clamp",
+   "spec": "run2/specs/AXLE-PLAY.md",
+   "acceptance": [
+    "Axle bending, the clamp's distance to the cam and limb strain with the real play; final pocket opening and axle length."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "AXLE-CAP-FLUSH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 32,
+   "deps": [
+    "LIMBCLAMP-ONE",
+    "LIMB-PRESS"
+   ],
+   "dep_reason": {
+    "LIMBCLAMP-ONE": "the one-piece clamp",
+    "LIMB-PRESS": "its pocket"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Hold the cam axles with nothing sticking out",
+   "spec": "run2/specs/AXLE-CAP-FLUSH.md",
+   "acceptance": [
+    "Two or three flush options that hold a dry fire, one table and one picture for Gabriel's choice."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "TENSIONER-CHAMFER",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 38,
+   "deps": [
+    "CAD-RESYNC-MOUNT"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-MOUNT": "the mount as the twin has it"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "His chamfers back on the tensioner: shape and strength",
+   "spec": "run2/specs/TENSIONER-CHAMFER.md",
+   "acceptance": [
+    "Chamfers round both faces of both arms as in his design, every spot u 0.85 or less in a dry fire; a list of his other edges that went away."
+   ],
+   "est_h": 5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "TENSIONER-CHAMFER-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 38,
+   "deps": [
+    "TENSIONER-CHAMFER",
+    "SMALL-EDITS-CAD"
+   ],
+   "dep_reason": {
+    "TENSIONER-CHAMFER": "the shape that passed",
+    "SMALL-EDITS-CAD": "the same assemblies"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "SW The tensioner's chamfers go into the CAD",
+   "spec": "run2/specs/TENSIONER-CHAMFER-CAD.md",
+   "acceptance": [
+    "Saved with 0 errors, 0.02 mm or less from the solved shape, pictures old against new."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "DECK-HITS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 20,
+   "deps": [
+    "STRING-FRONT"
+   ],
+   "dep_reason": {
+    "STRING-FRONT": "its shots and hits"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Do the outer plates stand the string's taps",
+   "spec": "run2/specs/DECK-HITS.md",
+   "acceptance": [
+    "Fatigue of the top strip, slot end and front lock in ordinary shots, or the small shape change that holds."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "quick"
+  },
+  {
+   "id": "SOLVE-HOST",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 30,
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py",
+   "title": "The solve PC in one settings file, ready for the new PC",
+   "spec": "run2/specs/SOLVE-HOST.md",
+   "acceptance": [
+    "No file: same as today, a stored case still hits the cache; a broken file stops loudly; new results name the PC that solved them."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "quick"
+  },
+  {
+   "id": "OTHER-EDGES",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 27,
+   "deps": [
+    "TENSIONER-CHAMFER",
+    "SMALL-EDITS-CAD"
+   ],
+   "dep_reason": {
+    "TENSIONER-CHAMFER": "the list of lost edges",
+    "SMALL-EDITS-CAD": "the parts as saved there"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "His soft edges on the other parts, where no operation is added",
+   "spec": "run2/specs/OTHER-EDGES.md",
+   "acceptance": [
+    "For each lost edge: comes back or not, counted in cutting operations; none adds one; strength and function as today."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "quick"
+  },
+  {
+   "id": "OTHER-EDGES-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 22,
+   "deps": [
+    "OTHER-EDGES",
+    "BOW-EDITS-CAD"
+   ],
+   "dep_reason": {
+    "OTHER-EDGES": "the edges that passed",
+    "BOW-EDITS-CAD": "edits some of the same parts"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "SW The soft edges that passed go into the CAD",
+   "spec": "run2/specs/OTHER-EDGES-CAD.md",
+   "acceptance": [
+    "Saved with 0 errors, 0.02 mm or less from the solved shapes, picture old against new."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "TRIGGER-TOUCH",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 40,
+   "deps": [
+    "SMALL-EDITS-CAD"
+   ],
+   "dep_reason": {
+    "SMALL-EDITS-CAD": "the arms as saved there"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The cocking lever must never press on the trigger",
+   "spec": "run2/specs/TRIGGER-TOUCH.md",
+   "acceptance": [
+    "Worst-case overtravel at the rear stop computed, whether today's shapes could fire while cocking said plainly, a shape with at least 0.5 mm beyond it, and a test that guards it."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "MAGNET-DISC",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 29,
+   "deps": [
+    "SMALL-EDITS-CAD"
+   ],
+   "dep_reason": {
+    "SMALL-EDITS-CAD": "the magnet and strip as saved"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The lever's folding magnet with nothing to make in steel",
+   "spec": "run2/specs/MAGNET-DISC.md",
+   "acceptance": [
+    "No custom steel part: a bought magnet held by the plates' shape (or a bought pin), pull and clearances at least as today, sizes for the CAD."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "quick"
+  },
+  {
+   "id": "AXLE-PRESS-CHECK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 25,
+   "deps": [
+    "AXLE-PLAY",
+    "AXLE-CAP-FLUSH"
+   ],
+   "dep_reason": {
+    "AXLE-PLAY": "its scripts and numbers",
+    "AXLE-CAP-FLUSH": "the clamp shape to solve"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "A second solver's answer on the limb clamp's pocket",
+   "spec": "run2/specs/AXLE-PRESS-CHECK.md",
+   "acceptance": [
+    "CalculiX's pocket stress in the shot and the dry fire beside press.json's, within about 10 % or explained."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "POSTS-SCREWS-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 21,
+   "deps": [
+    "BOLT-HINGE",
+    "EAR-AND-NECK",
+    "POST-ONE-KIND",
+    "POST-WAY-ROUND",
+    "BOW-EDITS-CAD",
+    "RETAINER-FLAT",
+    "FEWER-SCREWS",
+    "RISER-FLAT",
+    "OTHER-EDGES-CAD"
+   ],
+   "dep_reason": {
+    "BOLT-HINGE": "the hinge hole in the bracket",
+    "EAR-AND-NECK": "final shape of the bracket and the middle arm",
+    "POST-ONE-KIND": "one or two kinds of post",
+    "POST-WAY-ROUND": "final places and depths of the pin holes",
+    "BOW-EDITS-CAD": "saves the same assemblies first",
+    "RETAINER-FLAT": "the posts' shape and Gabriel's answer",
+    "FEWER-SCREWS": "the screws that go",
+    "RISER-FLAT": "depth of the front hole",
+    "OTHER-EDGES-CAD": "saves the same assemblies"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "Limb posts on pins, riser holes and fewer screws go into the CAD",
+   "spec": "run2/specs/POSTS-SCREWS-CAD.md",
+   "acceptance": [
+    "Every change that passed its study is in the CAD, saved one by one, 0 rebuild errors, one check of the whole bow, one picture old against new per change."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "POST-WAY-ROUND",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 26,
+   "deps": [
+    "RETAINER-FLAT"
+   ],
+   "dep_reason": {
+    "RETAINER-FLAT": "the shape it changes"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "A limb post that only goes on the right way round",
+   "spec": "run2/specs/POST-WAY-ROUND.md",
+   "acceptance": [
+    "One solve shows the moved hole costs no strength, every wrong way to fit a post is listed and blocked or marked, and one table of final sizes is ready for the CAD."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "POST-ONE-KIND",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 26,
+   "deps": [
+    "POST-WAY-ROUND"
+   ],
+   "dep_reason": {
+    "POST-WAY-ROUND": "the sizes it may replace"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Can left and right limb posts be the same part?",
+   "spec": "run2/specs/POST-ONE-KIND.md",
+   "acceptance": [
+    "Yes or no to equal pin holes on the final shape, with numbers, and one table of sizes for the CAD."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "EAR-AND-NECK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 26,
+   "deps": [
+    "FEWER-SCREWS"
+   ],
+   "dep_reason": {
+    "FEWER-SCREWS": "its models and scripts"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "More metal at two small weak spots, bracket ear and lever neck",
+   "spec": "run2/specs/EAR-AND-NECK.md",
+   "acceptance": [
+    "Bracket ear and middle arm neck each have a shape at 0.85 or less at two densities, or a reason why not, and the edit scripts carry it."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "BOLT-HINGE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 26,
+   "deps": [
+    "EAR-AND-NECK"
+   ],
+   "dep_reason": {
+    "EAR-AND-NECK": "the bracket's new ear and its script"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Does the bolt hold arm's hinge screw survive a dry fire?",
+   "spec": "run2/specs/BOLT-HINGE.md",
+   "acceptance": [
+    "The hinge's real load in a dry fire, and either a margin of 0.85 or the cheapest change that gives it."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "HANDLE-LOOK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 40,
+   "deps": [
+    "HANDLE-EASY-CAD"
+   ],
+   "dep_reason": {
+    "HANDLE-EASY-CAD": "the saved handle parts it reshapes"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Soft edges for the folding handle's block on the bow",
+   "spec": "run2/specs/HANDLE-LOOK.md",
+   "acceptance": [
+    "No visible square edge left on the bow piece, u 0.85 or less, three set-ups, fold free, one picture old against new."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "HANDLE-LOOK-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 24,
+   "deps": [
+    "HANDLE-LOOK",
+    "POSTS-SCREWS-CAD"
+   ],
+   "dep_reason": {
+    "HANDLE-LOOK": "the shapes that passed",
+    "POSTS-SCREWS-CAD": "saves A. Handles and PX2 first"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "SW The handle's soft edges go into the CAD",
+   "spec": "run2/specs/HANDLE-LOOK-CAD.md",
+   "acceptance": [
+    "Saved with 0 errors, 0.02 mm or less from the studied shapes, picture old against new."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-KEY-SEAT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 38,
+   "deps": [
+    "HANDLE-EASY-CAD"
+   ],
+   "dep_reason": {
+    "HANDLE-EASY-CAD": "the saved handle parts and their solves"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Does the handle's key lock tight on both sides with real milling errors?",
+   "spec": "run2/specs/HANDLE-KEY-SEAT.md",
+   "acceptance": [
+    "The springs push the key home and both sides carry with his milling errors, or the cheapest cure with numbers."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "HANDLE-LIP-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 22,
+   "deps": [
+    "HANDLE-KEY-SEAT",
+    "HANDLE-LOOK-CAD"
+   ],
+   "dep_reason": {
+    "HANDLE-KEY-SEAT": "the lip's final form",
+    "HANDLE-LOOK-CAD": "saves the handle's files first"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "SW The handle hook's slightly round lip goes into the CAD",
+   "spec": "run2/specs/HANDLE-LIP-CAD.md",
+   "acceptance": [
+    "Saved with 0 errors, lip within 0.01 mm of the solved form, key's travel free, picture old against new."
+   ],
+   "est_h": 1.2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "quick"
+  },
+  {
+   "id": "CARRIAGE-TAPE-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 30,
+   "deps": [
+    "HANDLE-LOOK-CAD"
+   ],
+   "dep_reason": {
+    "HANDLE-LOOK-CAD": "saved PX2 last"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "SW The carriage gets sliding room: tape on the two outer plates, new spacer width",
+   "spec": "run2/specs/CARRIAGE-TAPE-CAD.md",
+   "acceptance": [
+    "Saved with 0 errors, play 0.05 to 0.25 a side in every position, nut still closes, picture old against new."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CARRIAGE-TOOTH-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 28,
+   "deps": [
+    "CARRIAGE-TAPE-CAD",
+    "HANDLE-LIP-CAD"
+   ],
+   "dep_reason": {
+    "CARRIAGE-TAPE-CAD": "same two plates",
+    "HANDLE-LIP-CAD": "its save helper for PX2"
+   },
+   "tests": "tests/test_line_endings.py tests/test_drift.py",
+   "title": "SW The carriage tooth gets its gap back when folded",
+   "spec": "run2/specs/CARRIAGE-TOOTH-CAD.md",
+   "acceptance": [
+    "Saved with 0 errors, at least 0.10 mm between tooth and folding pocket in the worst position, both plates under 0.85."
+   ],
+   "est_h": 1,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "light"
   }
  ]
 }

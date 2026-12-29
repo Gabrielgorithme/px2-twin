@@ -9,7 +9,9 @@ import hashlib
 import importlib
 import json
 import os
+import platform
 import re
+from functools import lru_cache
 from pathlib import Path
 
 from px2_twin.core.allowables import SY_7075_MPA
@@ -31,18 +33,100 @@ MATERIALS = {
 }
 
 
+# ---- which PC solves ------------------------------------------------------------------------------------------------
+# One settings file, not in git: {"host": <ssh alias>, "ssh_config": <path>, "threads": <int>, "ram_gb": <number>}.
+# Each value: its environment variable, else the file, else Winder's. No file = Winder. docs/fe/CALCULIX.md.
+SOLVE_HOST_FILE = "C:/PX2work/run2_state/solve_host.json"    # PX2_SOLVE_HOST_FILE overrides (tests)
+_SOLVE_HOST = {   # field: (environment variable, value without a file)
+    "host": ("PX2_FE_SSH_HOST", "winder"),
+    "ssh_config": ("PX2_FE_SSH_CONFIG", str(Path("C:/PX2work") / "run2_state/winder/ssh_config")),
+    "threads": ("PX2_FE_THREADS_WINDER", 6),
+    "ram_gb": ("PX2_WINDER_RAM_GB", 16.0),
+}
+
+
+@lru_cache(maxsize=None)
+def _solve_host_file(path: str) -> dict | None:
+    """The settings file, checked; None when there is none. Read once per process: a file changed under a running
+    runner must not send the end of a solve to another PC than its start. It counts from the next start."""
+    try:
+        text = Path(path).read_text(encoding="utf-8-sig")     # PowerShell 5 writes a BOM
+    except FileNotFoundError:
+        return None
+    except (OSError, UnicodeDecodeError) as e:
+        raise FEError(f"solve PC settings {path}: cannot be read ({type(e).__name__}); fix it, or move it away to use Winder") from None
+
+    def bad(why: str) -> FEError:
+        return FEError(f"solve PC settings {path}: {why}; fix it, or move it away to use Winder")
+    try:
+        d = json.loads(text)
+    except ValueError as e:
+        raise bad(f"not valid JSON ({e})") from None
+    if not isinstance(d, dict):
+        raise bad("must be one {...} object")
+    missing = [k for k in _SOLVE_HOST if k not in d]
+    if missing:
+        raise bad(f"no {', '.join(missing)}")
+    if not isinstance(d["host"], str) or not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.\-]*", d["host"]):
+        raise bad("host must be the alias in the ssh config (letters, digits, _ . -)")
+    if not isinstance(d["ssh_config"], str) or not Path(d["ssh_config"]).is_file():
+        raise bad("ssh_config is not an existing file")
+    if type(d["threads"]) is not int or d["threads"] < 1:
+        raise bad("threads must be a whole number, 1 or more")
+    if type(d["ram_gb"]) not in (int, float) or not 4 <= d["ram_gb"] <= 1024:
+        raise bad("ram_gb must be a number of GB, 4 or more")
+    return {k: d[k] for k in _SOLVE_HOST}
+
+
+def solve_host() -> dict:
+    """The PC that where="winder" means: host, ssh_config, threads, ram_gb, and "source": where each came from
+    ("environment", "file" or "default"). Raises FEError when the settings file is there but unusable."""
+    f = _solve_host_file(os.environ.get("PX2_SOLVE_HOST_FILE", SOLVE_HOST_FILE))
+    out: dict = {"source": {}}
+    for k, (var, default) in _SOLVE_HOST.items():
+        if var in os.environ:
+            out[k], out["source"][k] = os.environ[var], "environment"
+        elif f is not None:
+            out[k], out["source"][k] = f[k], "file"
+        else:
+            out[k], out["source"][k] = default, "default"
+    out["threads"], out["ram_gb"] = int(out["threads"]), float(out["ram_gb"])
+    return out
+
+
+def solve_host_line() -> str:
+    """One line for the runner's log: the solve PC and where each value came from (no address, no key)."""
+    h = solve_host()
+    src = h["source"]
+    path = os.environ.get("PX2_SOLVE_HOST_FILE", SOLVE_HOST_FILE)
+    return (f"solve PC {h['host']} ({src['host']}), {h['threads']} threads ({src['threads']}), "
+            f"{h['ram_gb']:g} GB RAM ({src['ram_gb']}), ssh config from {src['ssh_config']}; "
+            f"settings file {path}{'' if _solve_host_file(path) else ' not there'}")
+
+
+def this_pc() -> str:
+    """This computer's name, as the solve PC gives its own ($env:COMPUTERNAME)."""
+    return os.environ.get("COMPUTERNAME") or platform.node()
+
+
+def solve_pc_label(host: str) -> str:
+    """How messages name the solve PC: "Winder", or the alias of the PC that took over."""
+    return "Winder" if host == "winder" else host
+
+
 def settings() -> dict:
     env = os.environ
     px = Path("C:/PX2work")
+    sh = solve_host()
     return dict(
         ccx_local=env.get("PX2_CCX", str(px / "tools_ext/prepomax/PrePoMax v3.0.0/Solver/ccx_dynamic.exe")),
         ccx_winder=env.get("PX2_CCX_WINDER", r"C:\PX2work\tools_ext\ccx_solver\ccx_dynamic.exe"),
-        ssh_config=env.get("PX2_FE_SSH_CONFIG", str(px / "run2_state/winder/ssh_config")),
-        ssh_host=env.get("PX2_FE_SSH_HOST", "winder"),
+        ssh_config=sh["ssh_config"],
+        ssh_host=sh["host"],
         winder_jobs=r"C:\PX2work\fe_jobs",
         cache=Path(env.get("PX2_FE_CACHE", str(px / "fe_cache" if px.exists() else REPO / "scratch" / "fe_cache"))),
         threads_local=int(env.get("PX2_FE_THREADS", "4")),
-        threads_winder=int(env.get("PX2_FE_THREADS_WINDER", "6")),
+        threads_winder=sh["threads"],
         # the runner's own Python on Winder for tools.fe.pyjob (made by run2/coord/winder_pyenv_setup.ps1)
         py_winder=env.get("PX2_PY_WINDER", r"C:\PX2work\winder_py\python\python.exe"),
     )
@@ -198,11 +282,14 @@ DEFAULTS = dict(
 )
 
 
-def fix_field(on, global_key: str, label: str | None = None) -> dict:
+def fix_field(on, global_key: str, label: str | None = None, body: int | None = None) -> dict:
     """Submodel boundary: the faces (cut faces of a submodel) take, node by node, the displacement of a finished global
     solve (its cache key) interpolated with the C3D10 shape functions of the global tet that holds each node. The
-    global's fields.npz must be in the cache; the key names it, so the submodel's own cache key follows the global."""
+    global's fields.npz must be in the cache; the key names it, so the submodel's own cache key follows the global.
+    body: read only this body of the global (needed where the cut crosses a contact: the two sides move differently)."""
     d = {"on": on, "dofs": "xyz", "value": 0.0, "field_key": str(global_key)}
+    if body is not None:
+        d["field_body"] = int(body)
     if label is not None:
         d["label"] = str(label)
     return d

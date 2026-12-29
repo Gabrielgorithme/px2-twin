@@ -1,0 +1,122 @@
+diff --git a/run2/coord/README.md b/run2/coord/README.md
+index f2a8de5a..c4ce2305 100644
+--- a/run2/coord/README.md
++++ b/run2/coord/README.md
+@@ -20,7 +20,7 @@ note in one session. Python below means the project's venv python (the one `star
+ | `start_run.ps1` | Starts SolidWorks if needed, the Winder FE runner if its heartbeat is stale, then `run2.py run --cad --workers N --skip-preflight --stay`, logging to `run2_state\<Log>`. | Detached: `Start-Process powershell -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\PX2work\main\run2\coord\start_run.ps1','-Workers','3','-Log','run3.log' -WindowStyle Minimized` |
+ | `land.py` | Lands a coordinator branch on main: waits for a merge gap (live.json train and waiting empty), rebases the branch onto main, fast-forwards main, pushes. Never forces. It syncs the worktree itself: never merge main into a coordinator worktree by hand (Run 3 did it 74 times). Uncommitted changes stop it (LAND_FAIL); a branch with nothing new is fast-forwarded to main (NOTHING_TO_LAND); `--sync` fast-forwards only, to start new work. `--drain` holds the merge-ready tasks while trains run back to back, lands at the gap, releases them. | `python -I C:/PX2work/main/run2/coord/land.py --worktree C:/PX2work/wt2/coord_<short>` in the background. Prints `LANDED <sha>` or `LAND_FAIL`. |
+ | `winder_runner.py` | Runs the workers' Winder jobs through `fe_cache\_winder_queue` (req/resp JSON, `runner_alive.json` heartbeat with the busy lanes): CalculiX solves and `tools.fe.pyjob` Python FE jobs. Two lanes: a short job (<= 300 s and <= 6 GB expected, from the request, the last run of that job name or the .inp size) runs beside a long one when both peaks fit 12.5 GB (Winder: i7-8750H, 6 cores / 12 threads, 15.9 GB, read back 12-21); a long job never takes the short lane. With `winder_away.json` (`from`, `kill_at`, `note`) it serves solves on this PC one at a time from `from`, sends pyjobs back to run here, and at `kill_at` it kills what still runs on Winder and redoes solves here. Move the file to `_archive\` when Winder is back. | Started by `start_run.ps1`. Log: `run2_state\winder_runner.log`. To swap a running runner: wait for a "solve done" line and kill the old pid; the keeper starts the new one within 30 s. |
+-| `keep_runner.ps1` | Keeps `winder_runner.py` alive and logs each exit in `run2_state\winder_keeper.log`. One keeper at a time. | Started by `start_run.ps1`. To stop it: create `run2_state\STOP_RUNNER`, then stop the runner's pid. |
++| `keep_runner.ps1` | Keeps `winder_runner.py` alive and logs each exit in `run2_state\winder_keeper.log`. Which PC solves: `run2_state\solve_host.json`, none = Winder (`docs/fe/CALCULIX.md`); it counts from the runner's next start. One keeper at a time. | Started by `start_run.ps1`. To stop it: create `run2_state\STOP_RUNNER`, then stop the runner's pid. |
+ | `winder_suite.py` | The waiting slow tests on Winder, beside the workers and through a heavy task's pause (Gabriel 12-22; `winder_suite: true` in QUEUE.json's settings, read at the run's start). A pass there takes the file off the list; a failure, a skip or no answer leaves it to this PC, which alone marks main red: such a file is run here on the main of the moment before anything else that waits, and after 90 min (`winder_settle_max_wait_s`) it no longer gives way to merges, nor, with 4 GB free, to a heavy task (12-22: three red files stayed unseen for a day). It stops while Winder is marked away. By hand: `winder_suite.py try <file>`. Winder's side: `winder_suite_setup.ps1` + `winder_suite_requirements.txt` (re-run after a package change here) |
+ | `gh_tests.py` | The same kind of batch on GitHub's free Windows machines (pilot 12-22, Gabriel: "let's offload to GitHub as much as it will optimize us"), for tests that need only the processor and light page tests; heavy page tests stay on a PC with a graphics card. `NOT_THERE` lists the files that stay here and why. Same pass rule as `winder_suite.py`. The repo is public: only counts, seconds and scrubbed reasons leave the machine; the workflow `.github/workflows/gh_tests.yml` has a read-only token and no secrets. The run sends its waiting slow files there with `gh_suite: true` in QUEUE.json's settings (read at the run's start; off by default), from `gh_suite_min_files` (5) files on and only for commits already on origin/main; a pass takes the file off the list, anything else is judged on this PC. Results: `run2_state\gh_suite.jsonl`. By hand: `gh_tests.py try <branch> <commit> <file>` |
+ | `winder_pyenv_setup.ps1` | Makes pyjob's Python on Winder: `C:\PX2work\winder_py\python` (python.org 3.12.10 embeddable, MD5 and signature checked; no installer, registry or PATH) with the wheels of `winder_py_requirements.txt` (numpy, scipy, pypardiso and MKL, msi's versions, hash-pinned, from PyPI), installed offline; checks a PARDISO solve. Done 12-21 with the owner's OK (1.07 GB). | Steps at the top of the file (msi downloads, scp, run on Winder). Remove it all: `Remove-Item -LiteralPath C:\PX2work\winder_py -Recurse -Force` on Winder. |
+diff --git a/run2/coord/winder_runner.py b/run2/coord/winder_runner.py
+index 78d6e1b1..ac7c3baf 100644
+--- a/run2/coord/winder_runner.py
++++ b/run2/coord/winder_runner.py
+@@ -17,7 +17,9 @@ Two lanes (audit 12-21, a09 F3: Winder was busy 15 % of the time, yet short solv
+     (unknown counts as nonlinear, i.e. long);
+   * Winder away: one lane only, everything on this PC as before (solves); pyjobs answer fallback_local and the
+     client runs them in its own worktree.
+-Winder: i7-8750H, 6 cores / 12 threads, 15.9 GB RAM (read back over SSH 12-21; PX2_WINDER_RAM_GB overrides).
++The solve PC ("Winder" in this file) is the one in run2_state/solve_host.json, else Winder (tools/fe/case.py,
++solve_host): read once at the start, a change counts from the next start; an unusable file ends the runner.
++Winder: i7-8750H, 6 cores / 12 threads, 15.9 GB RAM (read back over SSH 12-21; PX2_WINDER_RAM_GB or the settings file overrides).
+ """
+ 
+ from __future__ import annotations
+@@ -39,7 +41,7 @@ if str(REPO) not in sys.path:
+ 
+ import psutil  # noqa: E402
+ from tools.fe import ccx, pyjob  # noqa: E402
+-from tools.fe.case import FEError, settings  # noqa: E402
++from tools.fe.case import FEError, settings, solve_host, solve_host_line, solve_pc_label  # noqa: E402
+ 
+ 
+ _NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+@@ -68,9 +70,9 @@ def _ORIG_SSH_WITH_DEVNULL(args: list[str], timeout: float):
+     try:
+         r = _run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)
+     except subprocess.TimeoutExpired:
+-        raise FEError("Winder did not answer in time (ssh timed out): check it is on, or pass where='local'") from None
++        raise FEError(f"{solve_pc_label(s['ssh_host'])} did not answer in time (ssh timed out): check it is on, or pass where='local'") from None
+     if r.returncode == 255:
+-        raise FEError("Winder unreachable (ssh failed): check it is switched on and on the network, or pass where='local'")
++        raise FEError(f"{solve_pc_label(s['ssh_host'])} unreachable (ssh failed): check it is switched on and on the network, or pass where='local'")
+     return r
+ 
+ 
+@@ -151,7 +153,12 @@ def validate_solve_request(inp_raw: str, cache_root: Path) -> Path:
+ 
+ 
+ # ---- lanes ---------------------------------------------------------------------------------------------------------
+-WINDER_RAM_GB = float(os.environ.get("PX2_WINDER_RAM_GB", "16"))
++try:
++    SOLVE_HOST = solve_host()
++except FEError as exc:       # never on to Winder by itself; the keeper logs the exit too and tries again
++    log_line(f"winder_runner not started: {exc}")
++    raise
++WINDER_RAM_GB = SOLVE_HOST["ram_gb"]
+ RAM_BUDGET_GB = WINDER_RAM_GB - 3.5          # Winder is also the owner's desktop
+ SHORT_S = 300.0
+ SHORT_PEAK_GB = 6.0
+@@ -282,6 +289,7 @@ def main() -> int:
+                         "pid": os.getpid(),
+                         "t": time.time(),
+                         "winder_ok": winder_state["ok"],
++                        "solve_host": {k: SOLVE_HOST[k] for k in ("host", "threads", "ram_gb", "source")},
+                         "winder_away": away_state(qdir)["away"],
+                         "lanes": busy,
+                         "updated": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+@@ -392,6 +400,7 @@ def main() -> int:
+     hb.start()
+     log_line(f"winder_runner started (pid={os.getpid()}, qdir={qdir}, cache={cache_root}, lanes long+short, "
+              f"RAM budget {RAM_BUDGET_GB:g} GB, {len(history)} job names in history)")
++    log_line(solve_host_line())
+ 
+     try:
+         while not stop_ev.is_set():
+diff --git a/tests/test_solve_host.py b/tests/test_solve_host.py
+index 12b91330..27e4e92f 100644
+--- a/tests/test_solve_host.py
++++ b/tests/test_solve_host.py
+@@ -3,7 +3,9 @@ No ssh, no solver: the last step before CalculiX is replaced."""
+ 
+ from __future__ import annotations
+ 
++import importlib.util
+ import json
++import os
+ from pathlib import Path
+ 
+ import pytest
+@@ -139,3 +141,28 @@ def test_the_result_record_names_the_pc_and_keeps_its_key(host_file, tmp_path, m
+     r2 = fe.solve(c, quiet=True)
+     assert r2["cached"] and r2["key"] == r["key"] == key and r2["peak_vm"] == r["peak_vm"]
+     assert ("(PC NEWPC)" in r2.summary) == (pc is not None)
++
++
++def load_runner(monkeypatch, log: Path):
++    monkeypatch.setenv("PX2_WINDER_RUNNER_LOG", str(log))
++    monkeypatch.setenv("PX2_WINDER_DIRECT", os.environ.get("PX2_WINDER_DIRECT", ""))    # the runner sets it: put back after
++    monkeypatch.setattr(ccx, "_ssh", ccx._ssh)                                          # the runner replaces it: same
++    spec = importlib.util.spec_from_file_location("winder_runner_sh", case.REPO / "run2" / "coord" / "winder_runner.py")
++    mod = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(mod)
++    return mod
++
++
++def test_the_runner_takes_its_memory_from_the_file(host_file, tmp_path, monkeypatch):
++    assert load_runner(monkeypatch, tmp_path / "r.log").RAM_BUDGET_GB == 12.5      # no file: Winder
++    good(host_file)
++    case._solve_host_file.cache_clear()
++    r = load_runner(monkeypatch, tmp_path / "r.log")
++    assert r.RAM_BUDGET_GB == 28.5 and r.SOLVE_HOST["host"] == "newpc"
++
++
++def test_the_runner_does_not_start_on_a_broken_file(host_file, tmp_path, monkeypatch):
++    host_file.write_text("{", encoding="utf-8")
++    with pytest.raises(FEError, match="solve_host.json"):
++        load_runner(monkeypatch, tmp_path / "r.log")
++    assert "not started" in (tmp_path / "r.log").read_text(encoding="utf-8")

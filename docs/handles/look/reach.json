@@ -1,0 +1,64 @@
+{
+ "label": "simulated, geometry",
+ "old": {
+  "unseen mm2": 0.0,
+  "of it the bow face, sawn or milled square as stock": 0.0,
+  "rest mm2": 0.0,
+  "where the rest is (x y z, mm2)": []
+ },
+ "new": {
+  "unseen mm2": 14.2,
+  "of it the bow face, sawn or milled square as stock": 0.0,
+  "rest mm2": 14.2,
+  "where the rest is (x y z, mm2)": [
+   [
+    16.5,
+    -4.4,
+    -24.0,
+    0.22
+   ],
+   [
+    16.5,
+    4.4,
+    -24.0,
+    0.22
+   ],
+   [
+    17.4,
+    -4.4,
+    -24.4,
+    0.17
+   ],
+   [
+    17.4,
+    4.4,
+    -24.4,
+    0.17
+   ],
+   [
+    17.7,
+    -4.4,
+    -24.5,
+    0.17
+   ],
+   [
+    17.7,
+    4.4,
+    -24.5,
+    0.17
+   ],
+   [
+    16.8,
+    -4.4,
+    -24.2,
+    0.17
+   ],
+   [
+    16.8,
+    4.4,
+    -24.2,
+    0.17
+   ]
+  ]
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "label": "simulated, still 100 N, elastic; one plate",
+ "cad": "SliderBody_OutPlateV2.SLDPRT 68751e4c, records 2026-12-25 and 2026-12-27",
+ "cases": {
+  "mesh 1": {
+   "down_100": {
+    "fe_key": "58f5c015486fbe72",
+    "nodes": 83458,
+    "equilibrium": true,
+    "slot_end_MPa": 566.9,
+    "nose_MPa": 307.8,
+    "under_load_MPa": 380.4,
+    "moves_um": 2913.5,
+    "warnings": []
+   },
+   "down_155": {
+    "fe_key": "408466ddf5063ff1",
+    "nodes": 83576,
+    "equilibrium": true,
+    "slot_end_MPa": 239.5,
+    "nose_MPa": 23.8,
+    "under_load_MPa": 44.0,
+    "moves_um": 111.3,
+    "warnings": []
+   },
+   "down_140": {
+    "fe_key": "a77ef07be076a387",
+    "nodes": 83422,
+    "equilibrium": true,
+    "slot_end_MPa": 455.0,
+    "nose_MPa": 83.2,
+    "under_load_MPa": 139.9,
+    "moves_um": 640.3,
+    "warnings": []
+   },
+   "down_120": {
+    "fe_key": "de882a3dc4da4aa7",
+    "nodes": 83233,
+    "equilibrium": true,
+    "slot_end_MPa": 582.6,
+    "nose_MPa": 193.7,
+    "under_load_MPa": 284.0,
+    "moves_um": 1870.8,
+    "warnings": []
+   },
+   "down_80": {
+    "fe_key": "274bd98f825325df",
+    "nodes": 83551,
+    "equilibrium": true,
+    "slot_end_MPa": 458.7,
+    "nose_MPa": 390.2,
+    "under_load_MPa": 390.4,
+    "moves_um": 3033.6,
+    "warnings": []
+   },
+   "down_60": {
+    "fe_key": "4e2b1addc17b199a",
+    "nodes": 83686,
+    "equilibrium": true,
+    "slot_end_MPa": 304.8,
+    "nose_MPa": 405.2,
+    "under_load_MPa": 311.1,
+    "moves_um": 2149.5,
+    "warnings": []
+   },
+   "down_50": {
+    "fe_key": "f6f9980724331bc6",
+    "nodes": 83306,
+    "equilibrium": true,
+    "slot_end_MPa": 220.5,
+    "nose_MPa": 377.7,
+    "under_load_MPa": 245.9,
+    "moves_um": 1507.4,
+    "warnings": []
+   },
+   "down_43": {
+    "fe_key": "e51af186e2c21db6",
+    "nodes": 83700,
+    "equilibrium": true,
+    "slot_end_MPa": 167.6,
+    "nose_MPa": 341.7,
+    "under_load_MPa": 195.4,
+    "moves_um": 1063.9,
+    "warnings": []
+   },
+   "down_35": {
+    "fe_key": "e6cb824f83439e8f",
+    "nodes": 83710,
+    "equilibrium": true,
+    "slot_end_MPa": 110.2,
+    "nose_MPa": 282.8,
+    "under_load_MPa": 136.0,
+    "moves_um": 618.2,
+    "warnings": []
+   },
+   "down_25": {
+    "fe_key": "e84c87193ee94e93",
+    "nodes": 83449,
+    "equilibrium": true,
+    "slot_end_MPa": 52.7,
+    "nose_MPa": 184.3,
+    "under_load_MPa": 68.5,
+    "moves_um": 225.1,
+    "warnings": []
+   },
+   "down_15": {
+    "fe_key": "06d5420336d2cf62",
+    "nodes": 82587,
+    "equilibrium": true,
+    "slot_end_MPa": 15.3,
+    "nose_MPa": 78.7,
+    "under_load_MPa": 50.3,
+    "moves_um": 42.0,
+    "warnings": []
+   },
+   "side_100": {
+    "fe_key": "51f39a469d52ae41",
+    "nodes": 83440,
+    "equilibrium": true,
+    "slot_end_MPa": 1038.9,
+    "nose_MPa": 541.9,
+    "under_load_MPa": 813.4,
+    "moves_um": 13756.4,
+    "warnings": []
+   },
+   "side_43": {
+    "fe_key": "343d424ff1bc06d9",
+    "nodes": 83837,
+    "equilibrium": true,
+    "slot_end_MPa": 363.2,
+    "nose_MPa": 575.2,
+    "under_load_MPa": 480.9,
+    "moves_um": 6114.5,
+    "warnings": []
+   },
+   "side_140": {
+    "fe_key": "ca77d6bf55d92991",
+    "nodes": 83404,
+    "equilibrium": true,
+    "slot_end_MPa": 792.0,
+    "nose_MPa": 174.3,
+    "under_load_MPa": 361.3,
+    "moves_um": 3963.1,
+    "warnings": []
+   },
+   "side_60": {
+    "fe_key": "61612c1416044461",
+    "nodes": 83507,
+    "equilibrium": true,
+    "slot_end_MPa": 602.7,
+    "nose_MPa": 681.2,
+    "under_load_MPa": 694.9,
+    "moves_um": 10794.0,
+    "warnings": []
+   },
+   "side_30": {
+    "fe_key": "c20c7e2164db7284",
+    "nodes": 83265,
+    "equilibrium": true,
+    "slot_end_MPa": 198.5,
+    "nose_MPa": 416.8,
+    "under_load_MPa": 296.3,
+    "moves_um": 2876.2,
+    "warnings": []
+   }
+  }
+ }
+}

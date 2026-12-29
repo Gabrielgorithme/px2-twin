@@ -8,7 +8,8 @@
 - since DRYFIRE-HITS, with `behind` on (off by default, and then every number is as before): the hinged bolt hold-down arm and what stands
   behind x -180, see docs/dryfire/hits;
 - air drag across the string (cylinder, Cd 1.1); gravity.
-Left out against settle's: the bolt and the study's ties. Not modelled: the string touching the cams' faces, itself or any other part,
+Since STRING-FRONT a bolt can be shot (`bolt_kg`, 0 by default, and then every number is as before): it pushes along x only, the string's height stays free.
+Left out against settle's: the study's ties. Not modelled: the string touching the cams' faces, itself or any other part,
 its bending stiffness, a cut or worn string. `check` compares it with settle's own run when all four are off.
 Units SI; frame B, z up. Simulated on assumed inputs."""
 
@@ -36,7 +37,7 @@ Y_DECK = (4.5e-3, 11.5e-3)  # the deck runs from 3.5 to 12.5 each side
 @njit(cache=True)
 def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, stn, sd, drag, F, T, out, gout, sdb, gb, arm, hit, fset, fphi, fq, fv, ff):
     """settle/model.py's forces, line for line, but: the string's nodes carry a height z (after the planar entries of q: nock, then each
-    side), so its pieces are straight lines in space; the guide pushes the string; air drags on it; no ties, no bolt.
+    side), so its pieces are straight lines in space; the guide pushes the string; air drags on it; no ties.
     gp: contact on/off, -, -, friction, -, grid x0, z0, step, the cams' z, gravity. stn, one row per place under the string: its y,
     stiffness N/m, loss N s/m, outline number, then the memory of `DEEP` per side. sd: signed distance of the string's centre to an outline less the string's radius.
     gout: force on the string x, z, push, power lost: 0-3 the guide, 4-7 the deck; 8 power lost on the places behind.
@@ -381,6 +382,11 @@ def forces(q, v, p, l0s, l0c, eas, eac, hc, curs, curc, icon, pr_q, branch, gp, 
                         stn[st, 4 + k] = low[st]
                         if low[st] == 0.0:
                             stn[st, 6 + k] = 0.0
+    if p[34] > 0.0 and q[0] > q[2]:  # the bolt (`bolt_kg`, STRING-FRONT), as in settle/model.py: pushed only
+        g = q[0] - q[2]
+        F[2] += p[35] * g
+        F[0] -= p[35] * g
+        U += 0.5 * p[35] * g * g
     if nside == 1:
         U *= 2.0
         D *= 2.0

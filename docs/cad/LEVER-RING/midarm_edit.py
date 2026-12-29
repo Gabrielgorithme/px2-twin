@@ -1,6 +1,6 @@
 """LEVER-RING, mid arms: the rear M3 tie screw moves 5.7 away from the trigger pocket, so its head recess no longer opens into it, and the mouth
 of the crank pin's hole gets a 0.5 round on the outer face, where the bent pin digs in. Two numbers of PlateMidarmV2's Sketch10 and one round there;
-the right half (clear hole, recess, crank hole) is derived from it and must follow. NOT RUN YET: on a copy first."""
+the right half (clear hole, recess, crank hole) is derived from it and must follow. Run on his files 2026-12-28 (docs/cad/SMALL-EDITS-CAD/CHANGE_LOG.md): on a copy first."""
 import math
 
 EDITS = ["Components/PlateMidarmV2.SLDPRT", "Components/PlateMidarmV2_M.SLDPRT"]

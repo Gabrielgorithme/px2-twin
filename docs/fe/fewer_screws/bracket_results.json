@@ -1,0 +1,57 @@
+{
+ "two:0.6": {
+  "key": "f10beccec55fbd5e",
+  "label": "simulated",
+  "nodes": 43378,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 224.5,
+   "u": 1.16,
+   "at": [
+    11.35,
+    -2.6,
+    2.5
+   ]
+  },
+  "bend at the ear": {
+   "MPa": 563.2,
+   "u": 2.92,
+   "at": [
+    12.5,
+    -6.83,
+    2.5
+   ]
+  },
+  "screw_pull_N": [
+   410,
+   720
+  ]
+ },
+ "three:0.6": {
+  "key": "282090ff1de6a6c6",
+  "label": "simulated",
+  "nodes": 52111,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 238.2,
+   "u": 1.23,
+   "at": [
+    12.34,
+    -4.27,
+    2.5
+   ]
+  },
+  "bend at the ear": {
+   "MPa": 606.5,
+   "u": 3.14,
+   "at": [
+    12.5,
+    -6.83,
+    2.5
+   ]
+  },
+  "screw_pull_N": [
+   456,
+   676,
+   426
+  ]
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "task": "CARRIAGE-TAPE-CAD",
+ "date": "2026-12-29",
+ "label": "simulated (read from the CAD, SolidWorks 2025)",
+ "approval": "Gabriel 12-29: tape on the outer sides, thicker sliders in the room it leaves; spec run2/specs/CARRIAGE-TAPE-CAD.md",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2026-12-29_CARRIAGE-TAPE-CAD_run2.zip"
+ },
+ "changed_files": {
+  "Assemblies/A. Slider.SLDASM": {
+   "before": "a41ee9f45634ae6756524aacbb3b2280402c326a0cfcb5aff3d5f9ae71f93b40",
+   "after": "4dc1c95d9785a742a8accb6ba91ab70fc491d2b0f0611ff9a17907f9e12b75ec"
+  },
+  "Assemblies/PX2.SLDASM": {
+   "before": "b53021743a11ade2f2ad72913ec255831d2a0d911df50a1ae6f785de68ab5fa8",
+   "after": "54e2c7efed35ad7ab9c71864f2446995b9bd195a11f664370b8fc9791876d1ae"
+  },
+  "Components/IgliCoating.SLDPRT": {
+   "before": "e30d3fd4c037836184e1b5f2ede9929c9c33d9c2737f2f09cbe79e61e98edbfb",
+   "after": "2f49ba5693e697910c6385c0d7f6797990eeaae39a2bc2700a9d799edcfecb8a"
+  },
+  "Components/PlateSliderV3.SLDPRT": {
+   "before": "c6a9180ad6f5dc391ce2258995513a1de2e1041039db9c1bef8a9138dabb22d7",
+   "after": "b3a18f54d153579b7eca76f1c9f55f4fa713e05dce59dfd4733dd374d85e9227"
+  },
+  "Components/PlateSliderV3_M.SLDPRT": {
+   "before": "807160feaf5bfa2c9abf8d1043f736cb633633b0a5c73e219aade8237ea49e4e",
+   "after": "782f46181083cebae70c7a3657a8271723b0d003a283f5160d66c3f3fec1c97c"
+  },
+  "Components/SliderSpacer.SLDPRT": {
+   "before": "1687478f05ce329397b87912b1e53a3d97ae34d36aeb2068135618a5e9b92b9a",
+   "after": "3aa59894cfb42ea7a7643246bc253c417dd704fd40f1c20e9e26c72183abbaae"
+  }
+ },
+ "new_files": {
+  "Materials/PX2 Tape.sldmat": {
+   "before": null,
+   "after": "958d2274a675bd32a20d63d4c2ca80793c12e5a1604632b36f6c8be4d738a757"
+  }
+ },
+ "volumes_mm3": {
+  "PlateSliderV3": {
+   "before": 959.569,
+   "after": 1066.37,
+   "mass_g": 2.996
+  },
+  "PlateSliderV3_M": {
+   "before": 915.382,
+   "after": 1021.164,
+   "mass_g": 2.869
+  },
+  "SliderSpacer": {
+   "before": 177.654,
+   "after": 182.209,
+   "mass_g": 0.512
+  },
+  "IgliCoating": {
+   "before": 1195.179,
+   "after": 675.922,
+   "mass_g": 1.352
+  }
+ },
+ "places_abs_y_mm": {
+  "carriage_lane": [
+   7.85,
+   10.1
+  ],
+  "carriage_head_inner": 4.0,
+  "tape": [
+   10.2,
+   10.5
+  ],
+  "inner_plate_outer_face": 7.5
+ },
+ "rebuild_errors": 0,
+ "files_compared": 214
+}

@@ -15,11 +15,11 @@ read 4 % higher.
 
 | # | Part, corner | Radius today | u (load) | Capped by the rule? | What limits the radius really | Would a larger round help? |
 |---|---|---|---|---|---|---|
-| 1 | Right carriage plate `PlateSliderV3_M`, lane to head | 0.75 when rated; **1.2 in his CAD since 12-22** | 0.951 -> **0.846** (cocking, fatigue) | **yes**: PLATE-FIX, PLATE-R075-CHECK | liner and MidPlateV2 when folded; stress is flat from 1.2 to 1.3 and rises after | **done** by PLATE-ROUNDS-CAD (audit and merge pending) |
+| 1 | Right carriage plate `PlateSliderV3_M`, lane to head | 0.75 when rated; 1.2 in his CAD since 12-22; **1.0 since 12-29, lane 2.25** | 0.951 -> 0.846 -> **0.78** (cocking, fatigue) | **yes**: PLATE-FIX, PLATE-R075-CHECK | liner and MidPlateV2 when folded; stress is flat from 1.2 to 1.3 and rises after | **done** by PLATE-ROUNDS-CAD (audit and merge pending) |
 | 2 | Cam, H1 cable-hook boss root | 0.5 | **0.940** (shot, fatigue) | **yes**: "0.75, your biggest corner cutter" | cable-loop seat 0.6 mm below the face: a plain round stops at about 0.55-0.6 | **candidate A**, as a wide, low blend. Plain R0.6: about 0.89 (estimate) |
 | 3 | Cam, raised floor to lobe wall | 0.5 | **0.937** (shot, fatigue) | **yes**: the 12-13 tool list; 0.75 never tried | string clearance (1.032 mm, guideline 1.0) near the track; floor strip 0.89 mm wide at the hot spot, 0.27 mm at its end | **candidate B**, small gain: 0.3 -> 0.5 gave only about 4 % |
 | 4 | Cam, string-post root | 0.5 | **0.928** (shot, fatigue) | **yes**: DRY-FIX counted 0.75 as the best | string groove edge: floor z 0.1, groove from z 0.6, so 0.5 mm of height | **candidate A**, as a wide, low blend; a plain round has no room |
-| 5 | Left carriage plate `PlateSliderV3`, lane to head | sharp in CAD, cut with 0.75 | 0.687 (cocking, fatigue) | **yes**, same notes | liner, 0.79 mm | no: 1.25 gives 0.686 |
+| 5 | Left carriage plate `PlateSliderV3`, lane to head | sharp in CAD, cut with 0.75 | 0.687, **0.62 since 12-29** (lane 2.25; cocking, fatigue) | **yes**, same notes | liner, 0.79 mm | no: 1.25 gives 0.686 |
 | 6 | LimbClamp, blind end of the axle bore | 0.5 | 0.501 (190 gr), 0.567 (154 gr, E40), tension, fatigue | partly: "largest of your radii that the pin clears" | the pin's own R0.5 end: 0.015 mm clear, 0.75 touches by 0.02 | no: under target, no room |
 | 7 | Sear, 28 centre/cheek layer steps | 0.75 | 0.498 at most (600 N latched, yield); 0.461 (408 N, fatigue) | **yes**: all 28, "largest cutter" | ledges 0-1.6 mm, nose-dowel bore, S1 spring leg | no for this load: the bores govern (0.598). See the note below |
 

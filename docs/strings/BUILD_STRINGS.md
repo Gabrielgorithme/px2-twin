@@ -112,25 +112,49 @@ All (5) [S]. Wider than when new: the cords have grown. Correct the cables first
 | Twist (none, or far over 15 / 4 turns) | None: loose strands, no way to trim. Too much: centre strands idle, softer |
 | Matching the cables | One cam turns ahead of the other |
 
-**First shots:** write down the 190 gr speed over a chronograph (bench sheet, test 12).
+**First shots:** write down the 190 gr speed over a chronograph (bench sheet, test 12). After the first 20 or so shots, look at the centre serving about 3 mm each side of the middle: there the string taps the bolt guide's two walls after every shot (simulated; wear was not). Frayed or flat: serve it again, and note after how many shots.
 
-## 8. On and off the bow, without a press (FRONT-SAFE, 12-27; not tried yet)
-**Only on a bow at rest: lever home, no bolt, string forward.** At rest each side pulls 107 N [S] and the limbs hold about 1.4 J; cocked it is about 15 J and 660 N a side. If the bow is cocked or hangs, stop: bench sheet section 6. Never use the strap to let a cocked bow down.
+## 8. On and off the bow, without a press (checked on the CAD, not tried)
+**Only on a bow at rest: lever home, no bolt, string forward.** The limbs are loaded even then: each side pulls 107 N [S] and the limbs hold about 1.4 J. Strapped as below they hold about 2.2 to 2.6 J [C]. Cocked it is about 15 J and 660 N a side. If the bow is cocked or hangs, stop: bench sheet section 6. Never use the strap to let a cocked bow down.
 
-**You need:** a strap or a cord doubled, rated 100 kg or more; a **second loop of cord** of the same strength; cloth tape; eye protection; a ruler. Bow on its side on a cloth, held so it can't roll.
+**A limb tip** here is one cam with its bearing and axle between two solid clamps. The clamps have no cap, so the axle can't come out while they sit on the limbs. The string's eye can't leave its post either: near rest the clamp covers it. **So the string comes off together with both limb tips.** The cables come off alone.
 
+**You need:** a strap or a cord doubled, rated 100 kg or more; a **second loop of cord** of the same strength; cloth tape; eye protection; a ruler; a pin punch of 2.5 to 2.8, and a small screw clamp or a light hammer; a cup for the four cross pins (two on each side). Bow on its side on a cloth, held so it can't roll.
+
+### Strap the limbs (every time)
 1. Wrap a few turns of cloth tape round each limb, 30 to 50 behind the tip clamp, and a thicker ring of tape just behind that, **on the grip side**. The limbs come closer together towards the grip, so a bare strap can slide that way and let go.
-2. Lay the strap round both limb pairs on the tape, over and under the body. Flat faces of the limbs only, never on a cam, a cap or a cable. Tie the second loop beside it, just slack: it catches the limbs if the strap slips or breaks.
-3. Tighten slowly until the string hangs loose: **about 250 from axle to axle, stop at 240** (256.0 at rest). Each run of the strap then carries about 85 to 110 N, 9 to 11 kg [C]. A ratchet strap: one click at a time, ruler after each. A cord twisted with a
-   stick: tie the stick to a limb before you let go of it, it spins back.
-4. **Face and body beside the bow, never in front of the limb tips or over the cords. Hands on the outside of the cam; no finger between cord and groove, in the strap's loop, or between limb and body.** If it all slips, each tip jumps out by 16 to 21 mm.
-5. **Off:** string eyes first, then cable eyes. **On:** cables first (cam, then knob), string last. Turn the cam by hand until the post is clear of the clamp. If it won't clear, take that side's two caps off and lift cam and axle out (new threadlocker when they go back).
-6. **Before letting go:** dot up on both cams, all six eyes down in their grooves, cords in the cam grooves all round, string level with the nut's groove, both cams at the same angle, caps closed.
-7. Let the strap out slowly, a little at a time, and look at the eyes again as each cord comes tight. Take the second loop off last. Axle to axle: 256.0.
+2. Lay the strap round both limb pairs on the tape, over and under the body. Flat faces of the limbs only, never on a cam, a clamp or a cable. **Tie the second loop beside it, just slack.** With the string and cables off, nothing else holds the limbs: if the strap slips or breaks, only this loop catches them. Never work without it.
+3. Tighten slowly and measure from axle to axle (256.0 at rest): **247 or less, aim for 245, never under 240.** At 250 the string goes tight before the tips are off the limbs. Each run of the strap then carries about 93 to 123 N, 9 to 13 kg [C]. A ratchet strap: one click at a time, ruler after each. A cord twisted with a stick: tie the stick to a limb before you let go of it, it spins back.
+4. **Face and body beside the bow, never in front of the limb tips or over the cords. Hands on the outside of the cam; no finger between cord and groove, in the strap's loop, or between limb and body.** If it all slips, each limb pair jumps out by 16 to 21 mm [C].
+5. **Now measure between the two sides' limbs just behind the clamps, mark the two spots with a pen and write the number down.** Once the tips are off there is no axle to measure from. This number tells you the strap has not moved.
 
-- To change a knob: cable eye off first, then its screw. Never undo a knob screw with the cable tight.
+### Taking the string off
+6. **Cables first:** lift the cam end of each cable off its post. There is 2.4 mm of room at rest [C]. If a cable is still tight, tighten the strap a little, never under 240. Don't lever the eye off.
+7. **First tip, its two cross pins.** Push each pin out with the punch from the clamp's thin wall (2.0), so that it leaves on the thick wall's side (3.1), the side the axle is on. Best with a small screw clamp and a short tube for the pin to go into. If you must tap: lightly, with a block of wood held against the clamp behind. No heavy blows on strapped limbs. Pins in the cup.
+8. **Slide the whole tip straight forward off both limbs, 24 mm,** both clamps together, with the string still on its posts. Hands at the sides of the cam, not in front of it. Keep the two clamps pressed towards the cam: off the limbs, the axle is loose in both and can fall out. If the string pulls tight, stop and push the tip back, then look at the strap. Lay the tip down beside the limb.
+9. The other tip the same way. With one tip off and lying loose the string has about 5 to 7 mm to spare [C].
+10. Measure your two pen marks again. Then leave the bow alone: **don't walk away from strapped limbs for long, and don't loosen the strap with the tips off.** Without string and cables the limbs would open past their place at rest, about 13 mm on each side [C].
+11. **On the table:** pull the upper clamp (dot side) off the axle, lift the string's eye off its post. Do one tip at a time so nothing gets mixed up.
+
+Have the new string finished before you start. If you have to stop halfway, put the tips back on with the old string first.
+
+### Putting the string on
+1. **On the table, each tip:** lower clamp, axle into its closed hole, cam on the axle with its dot up, string eye down on its post, upper clamp on the axle's other end. **Both ends of the string must be on now:** later they can't.
+2. Limbs strapped as above (steps 1 to 4), your two pen marks at the number you wrote down. **First time, when there is no number yet:** put both tips on the limbs without string and cables, cross pins in by hand only, strap to 245, write the number down, then take the tips off again.
+3. Slide the first tip on, both clamps together, until the limbs touch the bottom of their pockets. The string must lie free, not under a limb or round the strap. Look through each cross pin hole: the limb's hole must stand clear in the middle.
+4. Two cross pins, tapped in lightly **from the thick wall's side** (where the axle is), until they are flush. A pin that slides in by itself: clean and dry, one drop of retaining compound of medium strength (the kind that comes apart with a punch), and wait until it is hard. Paint mark across each pin end and the clamp.
+5. The other tip the same way. If the string won't let it go home, the strap is too loose: check the pen marks. Don't pull the tip on with force.
+6. **Cables last:** knob end first, then the cam end.
+7. **Before letting go:** **four cross pins in and flush, count them;** both limbs at the bottom of every pocket; dot up on both cams; all six eyes down in their grooves; cords in the cam grooves all round; string level with the nut's groove; both cams at the same angle.
+8. Let the strap out slowly, a little at a time, and look at the eyes and pins again as each cord comes tight. Take the second loop off last. Axle to axle: 256.0.
+
+### A stuck axle
+Only on the table, never on the bow. Pull the other clamp and the cam off first. The clamp with the stuck axle has a small hole (2.0) in the bottom of the axle's hole; it comes out behind the nose. Hold the clamp in soft jaws, put a straight punch of 1.9 or less in from behind and push the axle out. Don't grip the axle's round face with pliers: the bearing runs on it. An axle that only came out by force after a shot without a bolt: look for a crack in the clamp; a crack means a new clamp. A small dent where the axle presses is expected.
+
+- **To change only a knob or a cable:** strap to about 250, cable eyes off, tips stay on. Cable eye off first, then the knob's screw. Never undo a knob screw with the cable tight.
+- **Never pull a cross pin on a bow that isn't strapped,** and never shoot with a pin missing.
 - **Never shoot without a bolt:** the string or a cable may break, and where its ends fly is not known. The full sentence is in the bench sheet, section 8.
-- Strap sums: `docs/cad/FRONT-SAFE/relax.py` [C]. The method is judged safe on paper only. Do it once with the string still on before the first real change.
+- Strap sums: `docs/cad/FRONT-SAFE/relax.py` [C]. The room for the tips is checked on the CAD, the method is judged on paper only. **Try it once before the first real change: strap on, one tip off and back on.**
 
 ## Sources
 (1) `docs/handoffs/STR-SIZE.md` sections 1 to 4, `data/string_spec.json`. (2) The hook boss (round) and the string post have kept their size through the 12-23 cam change: `docs/handoffs/CAM-STRONGER.md`; knob setting (b): `docs/established/CAD-A3.md`.

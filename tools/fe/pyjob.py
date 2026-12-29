@@ -24,7 +24,7 @@ Here (`where="local"`, or Winder away, or the runner down): the script runs in t
 (tools/fe/memgate.py) lets a job of `peak_gb` start.
 
 peak_gb may be omitted once the script has run: its last measured peak (fe_cache/_pyjob_history.json) is used.
-Returns {"where", "secs", "mem_GB", "exit": 0, "log"}; raises FEError with one line if the job failed.
+Returns {"where", "pc" (computer name), "secs", "mem_GB", "exit": 0, "log"}; raises FEError with one line if the job failed.
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ import time
 import uuid
 from pathlib import Path
 
-from .case import FEError, settings
+from .case import FEError, settings, this_pc
 
 PX = Path("C:/PX2work")
 SEG = r"[A-Za-z0-9_.\-]+"
@@ -206,7 +206,8 @@ def _run_here(script: str, args: list[str], worktree: Path, peak_gb: float, time
                 time.sleep(0.5)
         except psutil.Error:
             p.wait()
-    return {"where": "local", "secs": time.time() - t0, "mem_GB": pk / 2**30, "exit": p.returncode, "log": str(log)}
+    return {"where": "local", "secs": time.time() - t0, "mem_GB": pk / 2**30, "exit": p.returncode, "log": str(log),
+            "pc": this_pc()}
 
 
 def run_pyjob(script: str, args=(), *, inputs=(), outputs=(), code_paths=("tools",), peak_gb: float | None = None,
@@ -241,6 +242,8 @@ def run_pyjob(script: str, args=(), *, inputs=(), outputs=(), code_paths=("tools
             log.parent.mkdir(parents=True, exist_ok=True)
             log.write_text(resp.get("log_tail", ""), encoding="utf-8", newline="\n")
             res = {"where": "winder", "secs": secs, "mem_GB": mem, "exit": code, "log": str(log)}
+            if pc := ccx.solved_by(resp["out"]):
+                res["pc"] = pc
             missing = [o for o in req["outputs"] if o not in (resp.get("outputs_found") or [])]
             if code == 0 and missing:
                 raise FEError(f"pyjob: {script} finished on Winder but produced no {', '.join(missing)}; log: {log}")
@@ -294,7 +297,7 @@ foreach($o in $m.outputs){{
 $pack=@('out_manifest.json','pyjob.log','pyjob.err') + @($files.Keys)
 tar -czf "$d\out.tgz" -C $d @pack
 if($to){{ Write-Output 'PYJOB_TIMEOUT'; exit 3 }}
-Write-Output ("PYJOB_DONE {{0}} {{1}} {{2}}" -f $p.ExitCode,$pk,[int]($sw.Elapsed.TotalMilliseconds))
+Write-Output ("PYJOB_DONE {{0}} {{1}} {{2}} pc={{3}}" -f $p.ExitCode,$pk,[int]($sw.Elapsed.TotalMilliseconds),$env:COMPUTERNAME)
 """
 
 

@@ -57,11 +57,15 @@ def slider(root):
     activate(a)
     assert not whats_wrong(a), whats_wrong(a)
     pos = {c.Name2: xf(c) for c in components(a, True)}
+    held = comp(a, "SearRoller-1").GetConstrainedStatus()
+    print("roller's mates", [(m["name"], m["type"], [e["composant"] for e in m["entites"]]) for m in mates(a) if any("SearRoller-1" in (e["composant"] or "") for e in m["entites"])])
     drop(a, ["M2 Washer-1", "M2 Washer-2"])
+    print("roller held before / after", held, comp(a, "SearRoller-1").GetConstrainedStatus())
     assert not whats_wrong(a), whats_wrong(a)
     now = {c.Name2: xf(c) for c in components(a, True)}
     moved = [n for n in now if max(abs(x - y) for x, y in zip(now[n], pos[n])) > 1e-6]
     assert not moved and len(now) == len(pos) - 2, moved
+    assert comp(a, "SearRoller-1").GetConstrainedStatus() == held, "the roller is no longer held sideways: mate it to a pad face, |y| 3.2"
     return {"roller to sear": clearance(a, "SearRoller-1", "Sear-1"), "sear to release block": clearance(a, "Sear-1", "TriggerReleaseBlock-1")}
 
 
@@ -70,7 +74,8 @@ def handles(root):
     open_doc(path)
     a = open_doc(root + "/" + EDITS[1])
     activate(a)
-    assert not whats_wrong(a), whats_wrong(a)
+    # the set screw's and stop pin's own mates have lost their holes by now (arm_edit, bracket_edit); they go with them
+    assert {w["fonction"] for w in whats_wrong(a)} <= {"Concentric_SS_Arm", "Concentric_D10_Stop"}, whats_wrong(a)
     arm, br = comp(a, "BoltHoldArm-1"), comp(a, "BoltHoldBracket-1")
     pos = {c.Name2: xf(c) for c in components(a, True)}
     held = arm.GetConstrainedStatus()
@@ -78,6 +83,7 @@ def handles(root):
     p0, p1 = to_asm(arm, (0, 0, -2.2)), to_asm(br, (15.147, 0, 10.3))
     assert abs(p0[0] - p1[0]) < 0.01 and abs(p0[2] - p1[2]) < 0.01, (p0, p1)
     drop(a, ["M2x4 SetScrew-1", "2x10 Dowel-2"])
+    assert not whats_wrong(a), whats_wrong(a)
     w = to_asm(br, (21.65, 1.0, 10.3))                  # the head's top
     c = cast(cast(a, "IAssemblyDoc").AddComponent5(path.replace("/", "\\"), 0, "", False, "", *[v / 1e3 for v in w]), "IComponent2")
     assert c is not None, path
@@ -100,7 +106,7 @@ def handles(root):
     assert max(abs(x - y) for x, y in zip(got, w)) < 0.001 and to_asm(c, (0, 0, -11))[2] < got[2] - 10.9, (got, w)
     assert comp(a, "BoltHoldArm-1").GetConstrainedStatus() == held, "the arm is held differently: look at Parallel_Arm_StopPose"
     n = c.Name2
-    return {"screw": n, "to arm": clearance(a, n, "BoltHoldArm-1"), "to spring": [clearance(a, n, x.Name2) for x in components(a, True) if "Spring" in x.Name2],
+    return {"screw": n, "to arm": clearance(a, n, "BoltHoldArm-1"), "to spring": [clearance(a, n, x.Name2) for x in components(a, True) if "HoldSpring" in x.Name2],
             "to pivot screw": clearance(a, n, "M2x10-1")}
 
 

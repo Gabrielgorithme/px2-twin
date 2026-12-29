@@ -1,0 +1,767 @@
+{
+ "5.6:2.5:mid-free:0.7": {
+  "key": "331773df9af22420",
+  "label": "simulated",
+  "nodes": 28980,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 264.7,
+   "u": 1.37,
+   "at": [
+    10.71,
+    -0.69,
+    2.5
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 232.8,
+   "u": 1.21,
+   "at": [
+    5.57,
+    -3.4,
+    2.5
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 391.6,
+   "u": 2.03,
+   "at": [
+    10.72,
+    -0.32,
+    2.5
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 55.7,
+   "u": 0.29,
+   "at": [
+    15.74,
+    -5.16,
+    8.58
+   ]
+  },
+  "screw_pull_N": [
+   57,
+   337
+  ]
+ },
+ "5.6:2.5:arm-free:0.7": {
+  "key": "dbbaad4172a420ca",
+  "label": "simulated",
+  "nodes": 28940,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 136.4,
+   "u": 0.71,
+   "at": [
+    12.29,
+    1.68,
+    2.5
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 215.3,
+   "u": 1.12,
+   "at": [
+    16.93,
+    -4.86,
+    4.17
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 222.9,
+   "u": 1.16,
+   "at": [
+    11.73,
+    0.87,
+    2.5
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 471.8,
+   "u": 2.44,
+   "at": [
+    15.75,
+    -5.0,
+    8.5
+   ]
+  },
+  "screw_pull_N": [
+   58,
+   338
+  ]
+ },
+ "-5:2.5:mid-free:0.7": {
+  "key": "6604c8112a390a2e",
+  "label": "simulated",
+  "nodes": 33413,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 179.6,
+   "u": 0.93,
+   "at": [
+    10.67,
+    -0.69,
+    2.5
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 96.2,
+   "u": 0.5,
+   "at": [
+    -0.27,
+    -3.78,
+    2.85
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 282.0,
+   "u": 1.46,
+   "at": [
+    9.8,
+    -0.76,
+    2.5
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 60.6,
+   "u": 0.31,
+   "at": [
+    15.74,
+    -5.16,
+    8.58
+   ]
+  },
+  "screw_pull_N": [
+   29,
+   309
+  ]
+ },
+ "-5:2.5:arm-free:0.7": {
+  "key": "3571ce0b7330e874",
+  "label": "simulated",
+  "nodes": 33581,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 96.0,
+   "u": 0.5,
+   "at": [
+    11.9,
+    0.58,
+    2.5
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 184.2,
+   "u": 0.95,
+   "at": [
+    16.62,
+    -4.98,
+    4.71
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 146.8,
+   "u": 0.76,
+   "at": [
+    11.14,
+    0.03,
+    2.5
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 458.5,
+   "u": 2.38,
+   "at": [
+    15.75,
+    -5.0,
+    8.5
+   ]
+  },
+  "screw_pull_N": [
+   72,
+   352
+  ]
+ },
+ "-5:0:mid-free:0.7": {
+  "key": "39ffcbb1b9e5bc43",
+  "label": "simulated",
+  "nodes": 32254,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 89.1,
+   "u": 0.46,
+   "at": [
+    12.34,
+    -0.38,
+    2.5
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 113.7,
+   "u": 0.59,
+   "at": [
+    10.65,
+    -3.17,
+    2.59
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 284.5,
+   "u": 1.47,
+   "at": [
+    10.22,
+    -2.97,
+    2.54
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 55.0,
+   "u": 0.28,
+   "at": [
+    15.74,
+    -5.16,
+    8.58
+   ]
+  },
+  "screw_pull_N": [
+   97,
+   377
+  ]
+ },
+ "-5:0:arm-free:0.7": {
+  "key": "6117155f5b1afb93",
+  "label": "simulated",
+  "nodes": 32302,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 84.4,
+   "u": 0.44,
+   "at": [
+    12.34,
+    -0.38,
+    2.5
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 179.0,
+   "u": 0.93,
+   "at": [
+    16.26,
+    -4.98,
+    4.7
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 110.9,
+   "u": 0.57,
+   "at": [
+    11.82,
+    -1.35,
+    2.5
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 456.2,
+   "u": 2.36,
+   "at": [
+    15.75,
+    -5.0,
+    8.5
+   ]
+  },
+  "screw_pull_N": [
+   91,
+   371
+  ]
+ },
+ "-5:0:mid-free:0.7:6.5:10.25": {
+  "key": "6d9dffdc30fc75e9",
+  "label": "simulated",
+  "nodes": 29984,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 109.1,
+   "u": 0.57,
+   "at": [
+    12.34,
+    -0.38,
+    2.5
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 127.4,
+   "u": 0.66,
+   "at": [
+    10.65,
+    -3.17,
+    2.59
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 305.6,
+   "u": 1.58,
+   "at": [
+    10.22,
+    -2.97,
+    2.54
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 83.2,
+   "u": 0.43,
+   "at": [
+    8.07,
+    -5.32,
+    6.62
+   ]
+  },
+  "screw_pull_N": [
+   85,
+   365
+  ]
+ },
+ "-5:0:arm-free:0.7:6.5:10.25": {
+  "key": "8b4e53030363e5ea",
+  "label": "simulated",
+  "nodes": 29955,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 101.1,
+   "u": 0.52,
+   "at": [
+    12.34,
+    -0.38,
+    2.5
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 216.5,
+   "u": 1.12,
+   "at": [
+    13.24,
+    -4.98,
+    4.72
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 129.9,
+   "u": 0.67,
+   "at": [
+    11.93,
+    -1.07,
+    2.5
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 498.4,
+   "u": 2.58,
+   "at": [
+    15.75,
+    -5.0,
+    8.5
+   ]
+  },
+  "screw_pull_N": [
+   77,
+   357
+  ]
+ },
+ "-5:0:mid-free:0.7:6.5:7": {
+  "key": "3b14ab8795afb920",
+  "label": "simulated",
+  "nodes": 31497,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 99.2,
+   "u": 0.51,
+   "at": [
+    12.34,
+    -0.38,
+    2.5
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 123.4,
+   "u": 0.64,
+   "at": [
+    10.65,
+    -3.17,
+    2.59
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 302.8,
+   "u": 1.57,
+   "at": [
+    10.22,
+    -2.97,
+    2.54
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 86.4,
+   "u": 0.45,
+   "at": [
+    5.3,
+    -5.0,
+    6.8
+   ]
+  },
+  "screw_pull_N": [
+   93,
+   373
+  ]
+ },
+ "-5:0:arm-free:0.7:6.5:7": {
+  "key": "67e0ba97b1bb92a2",
+  "label": "simulated",
+  "nodes": 31582,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 88.9,
+   "u": 0.46,
+   "at": [
+    12.34,
+    -0.38,
+    2.5
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 175.8,
+   "u": 0.91,
+   "at": [
+    13.39,
+    -4.88,
+    4.23
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 118.0,
+   "u": 0.61,
+   "at": [
+    11.82,
+    -1.35,
+    2.5
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 409.4,
+   "u": 2.12,
+   "at": [
+    15.75,
+    -5.0,
+    8.5
+   ]
+  },
+  "screw_pull_N": [
+   91,
+   371
+  ]
+ },
+ "-5:0:arm-free:0.7:9:12.5": {
+  "key": "3dacadedf4a39587",
+  "label": "simulated",
+  "nodes": 31452,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 88.0,
+   "u": 0.46,
+   "at": [
+    12.34,
+    -0.38,
+    2.5
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 204.6,
+   "u": 1.06,
+   "at": [
+    15.91,
+    -4.98,
+    4.68
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 113.5,
+   "u": 0.59,
+   "at": [
+    11.93,
+    -1.07,
+    2.5
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 577.3,
+   "u": 2.99,
+   "at": [
+    15.75,
+    -5.0,
+    8.5
+   ]
+  },
+  "screw_pull_N": [
+   88,
+   368
+  ]
+ },
+ "-5:0:mid:0.8": {
+  "key": "9e277ad7b14dab6a",
+  "label": "simulated",
+  "nodes": 38352,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 127.1,
+   "u": 0.66,
+   "at": [
+    11.81,
+    -1.97,
+    2.5
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 127.0,
+   "u": 0.66,
+   "at": [
+    11.41,
+    -2.5,
+    2.5
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 241.3,
+   "u": 1.25,
+   "at": [
+    10.15,
+    -3.02,
+    2.54
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 54.5,
+   "u": 0.28,
+   "at": [
+    15.74,
+    -5.16,
+    8.39
+   ]
+  },
+  "screw_pull_N": [
+   343,
+   721
+  ]
+ },
+ "-5:0:arm:0.8": {
+  "key": "3c91c4db3b811482",
+  "label": "simulated",
+  "nodes": 38544,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 70.2,
+   "u": 0.36,
+   "at": [
+    12.21,
+    -1.27,
+    2.5
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 181.8,
+   "u": 0.94,
+   "at": [
+    16.36,
+    -4.98,
+    4.66
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 104.5,
+   "u": 0.54,
+   "at": [
+    9.27,
+    -3.49,
+    2.73
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 466.1,
+   "u": 2.42,
+   "at": [
+    14.58,
+    -5.0,
+    8.69
+   ]
+  },
+  "screw_pull_N": [
+   358,
+   676
+  ]
+ },
+ "-5:0:mid:0.55": {
+  "key": "2782e28e779af392",
+  "label": "simulated",
+  "nodes": 77397,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 107.2,
+   "u": 0.56,
+   "at": [
+    11.62,
+    -2.32,
+    2.5
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 113.1,
+   "u": 0.59,
+   "at": [
+    10.46,
+    -3.29,
+    2.26
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 239.8,
+   "u": 1.24,
+   "at": [
+    11.26,
+    -2.16,
+    2.5
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 51.2,
+   "u": 0.27,
+   "at": [
+    15.75,
+    -5.0,
+    8.5
+   ]
+  },
+  "screw_pull_N": [
+   350,
+   717
+  ]
+ },
+ "-5:0:mid-head:0.8": {
+  "key": "4097b1c0cb6d3db2",
+  "label": "simulated",
+  "nodes": 40443,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 79.5,
+   "u": 0.41,
+   "at": [
+    4.8,
+    -1.15,
+    0.0
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 113.8,
+   "u": 0.59,
+   "at": [
+    2.77,
+    -2.5,
+    2.5
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 199.2,
+   "u": 1.03,
+   "at": [
+    1.5,
+    -3.03,
+    2.55
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 60.9,
+   "u": 0.32,
+   "at": [
+    -1.01,
+    -5.0,
+    5.0
+   ]
+  },
+  "screw_pull_N": [
+   437,
+   157
+  ]
+ },
+ "-5:0:mid-head:1.1": {
+  "key": "e5a0d8099a14c3cc",
+  "label": "simulated",
+  "nodes": 25922,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 81.7,
+   "u": 0.42,
+   "at": [
+    3.46,
+    -1.75,
+    2.5
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 120.0,
+   "u": 0.62,
+   "at": [
+    10.46,
+    -3.27,
+    2.0
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 324.1,
+   "u": 1.68,
+   "at": [
+    6.97,
+    -2.9,
+    2.57
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 59.4,
+   "u": 0.31,
+   "at": [
+    -1.32,
+    -5.0,
+    5.0
+   ]
+  },
+  "screw_pull_N": [
+   432,
+   152
+  ]
+ },
+ "-5:0:mid-head:0.65": {
+  "key": "2766b7ba040e6031",
+  "label": "simulated",
+  "nodes": 57694,
+  "plate, 0.5 off the screw heads": {
+   "MPa": 94.9,
+   "u": 0.49,
+   "at": [
+    3.03,
+    -2.3,
+    2.5
+   ]
+  },
+  "bend and slot end": {
+   "MPa": 102.1,
+   "u": 0.53,
+   "at": [
+    1.4,
+    -3.56,
+    2.74
+   ]
+  },
+  "beside a screw head, 0.1 to 0.5 off its rim": {
+   "MPa": 209.5,
+   "u": 1.09,
+   "at": [
+    1.6,
+    -2.94,
+    2.53
+   ]
+  },
+  "ear, 1 off the hinge thread": {
+   "MPa": 62.0,
+   "u": 0.32,
+   "at": [
+    -0.5,
+    -5.0,
+    5.0
+   ]
+  },
+  "screw_pull_N": [
+   434,
+   154
+  ]
+ }
+}

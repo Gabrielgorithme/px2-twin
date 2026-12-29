@@ -11,14 +11,16 @@ per section).
 Source: PLATE-R075-CHECK, 2026-12-21. Both SLDPRT read in SolidWorks, opened read-only, closed unsaved, SHA-256
 identical before and after (`docs/mfg/PLATE-R075-CHECK_corners.json`: edge coordinates, volumes, hashes).
 
-**Right plate, PlateSliderV3_M: both floor rounds are in the CAD since 12-22 (PLATE-ROUNDS-CAD). Cut them as drawn.** Both corners
-sit just under the 0.85 target, so there is nothing to give away. Cut this plate and the liner relief (IgliCoating, below) as a pair:
-the 1.2 mm round overlaps an uncut inner right liner by 0.28 mm when folded.
+**Both plates, since 12-29 (CARRIAGE-TAPE-CAD): the lane is 2.25 thick, was 1.90.** The 0.35 is on the inner face only: that face is cut 0.35 less deep, same
+set-ups, same 6.10 stock. The head now stands 3.85 above the lane face, was 4.20.
+
+**Right plate, PlateSliderV3_M: both floor rounds are in the CAD. Cut them as drawn.** The round is 1.0 since 12-29, was 1.2: with the thicker lane a 1.2 round
+leaves too little room to the inner plate when folded. The inner plates carry no sheet any more, so there is no relief to cut with it.
 
 | Corner (right plate) | CAD radius | Cutter | Rating (cocking, E37, fatigue 338 MPa, simulated) |
 |---|---|---|---|
-| Lane face to head wall, the three edges from the string window to the R3 end | **1.2** | ball end mill of R1.2 or less, e.g. a D2 ball (R1) stepped over the round; neck at least 4.2 mm free. Rough with the r 0.75 corner-radius mill | 286 MPa, **u 0.846** |
-| Floor of the D4.8 x 2.6 mm screw recess | **0.30** | **D0.6 ball end mill (R0.3), 2 flutes, long neck at least 3 mm free**, one lap at recess radius 2.10 | 283 MPa, **u 0.836** (0.846 on the study shape; mesh scatter about 1 %) |
+| Lane face to head wall, the three edges from the string window to the R3 end | **1.0** | ball end mill of R1.0 or less, e.g. a D2 ball (R1); neck at least 3.9 mm free. Rough with the r 0.75 corner-radius mill | 264 MPa, **u 0.78** (lane 2.25; was 286, 0.846) |
+| Floor of the D4.8 x 2.6 mm screw recess | **0.30** | **D0.6 ball end mill (R0.3), 2 flutes, long neck at least 3 mm free**, one lap at recess radius 2.10 | 254 MPa, **u 0.75** (lane 2.25; was 283, 0.836) |
 
 - The small ball mill is a stock size (listed R0.3, D4 shank, long neck). Gabriel's smallest corner radius on a flat mill is 0.75, too big for
   this recess: it would leave a D3.3 flat under a D4.5 head. Rough the recess with a flat D2 mill to 0.3 mm above the floor in the outer
@@ -36,15 +38,19 @@ the 1.2 mm round overlaps an uncut inner right liner by 0.28 mm when folded.
      re-centre or break the edge a little more. Looking for light under the head does not work, the gap is too small to see.
   Torque stays 0.57 N.m, oiled.
 
-## IgliCoating (plastic liner, W300 0.5 mm)
+## IgliCoating (since 12-29: PTFE glass-cloth tape 0.30, on the two outer plates only)
 
-- New 2.2 mm wide slot at the lower-front edge of the middle pocket, 1.55 mm between centres, same D2 mill as the pocket's R1.1. It is needed
-  on the inner right liner. All four liners share the file, so all four get it: one part number, 1.9 mm2 less plastic each.
+- Nothing to mill: tape with glue on one side, stuck on and cut by hand with a blade. Steps: bench sheet section 9, "Carriage tape and spacer".
+- Drawn 0.30 (tape 0.25, 0.295 with its glue), slots 0.5 wider all round than the plate's. The four 0.5 mm iglidur W300 sheets are gone; the inner plates stay bare.
+
+## SliderSpacer (between the two carriage plates)
+
+- Drawn 8.00 wide, was 7.80. **Cut it last**, to the measured body with its tape on, for 0.20 of side play in total (same bench step). Outline and hole as before.
 
 ## PlateSliderV3 (left plate): lane corner
 
-**Left plate only since 12-22. Head side, lane face around the head: use the r 0.75 corner-radius end mill.** This is the floor where the 1.9 mm
-lane meets the 4.2 mm tall head (the "string-window corner" / "head pocket floor" of PLATE-FIX and MARGIN-SWEEP).
+**Left plate only since 12-22. Head side, lane face around the head: use the r 0.75 corner-radius end mill.** This is the floor where the 2.25 mm
+lane meets the 3.85 mm tall head (1.90 and 4.20 before 12-29) (the "string-window corner" / "head pocket floor" of PLATE-FIX and MARGIN-SWEEP).
 It is sharp in the CAD (one edge chain, no fillet). The cutter's corner radius becomes the round, so:
 
 | Corner (left plate) | CAD radius | Length mm | Cutter | Rating that depends on it |
@@ -53,7 +59,7 @@ It is sharp in the CAD (one edge chain, no fillet). The cutter's corner radius b
 | Lane face to head wall, second straight edge (14.9 deg kink) | 0 (sharp) | 2.88 | r 0.75 corner-radius end mill | see below |
 | Lane face to the head's R3 end, to where it meets the outline | 0 (sharp) | 3.93 | r 0.75 corner-radius end mill | see below |
 
-- Cutter: his r 0.75 corner-radius end mill, cutting length at least 4.2 mm (the head is 4.2 mm tall above the lane
+- Cutter: his r 0.75 corner-radius end mill, cutting length at least 3.9 mm (the head is 3.85 mm tall above the lane
   face; check the tool's flute length before CAM). Floor and walls in the same pass, so the round is continuous along
   the 7.5 mm chain. The lane face is open to the outline, so the tool reaches the whole chain from outside; at the
   R3 end the round simply runs out through the plate outline.
@@ -67,8 +73,8 @@ It is sharp in the CAD (one edge chain, no fillet). The cutter's corner radius b
 | r 0.5 | 367.6 MPa | 1.09, **fails** | 0.799 |
 | r 0.2 / flat | higher than r 0.5 (not solved) | fails | n/a |
 
-- Left plate (PlateSliderV3): same chain, same cutter. Solved 12-21: **u 0.687** with r 0.75 (232 MPa, simulated,
-  converged), so r 0.75 is enough there. It replaces the 0.62 estimate.
+- Left plate (PlateSliderV3): same chain, same cutter. Solved 12-29 with the 2.25 lane: **u 0.62** with r 0.75 (210 MPa, simulated,
+  two densities within 0.4 %; 0.687 with the 1.90 lane), so r 0.75 is enough there. It replaces the 0.62 estimate.
 
 Not covered by this note (no rating depends on their cutter today): the small tooth-step face on the head, the window
 slot's R1.8 end and the outline's internal vertical rounds. Normal practice applies (internal vertical corners at or above
@@ -98,3 +104,46 @@ Source: PLATE-CAD and GUIDE-LUG, 2026-12-26 (CAD read back; stresses simulated o
   the outline. Never smaller or square there: the bar bends most at that spot. The rear lug keeps its R1.0 at the front and its R0.6 reliefs at the rear.
 - Guide's top, where the flat rear strip runs into the 20 degree slope: **one long R20 round** (R2.0 before 12-27), 7 mm long. Contour it with the slope, same ball end mill,
   same set-up. No step or tight corner there: with R2.0 it was over the strength target in a dry fire (u 0.90).
+
+## Limb tip clamps (four: two left, two right), 7075-T6 (in the CAD since 2026-12-28)
+
+**Measure the real limbs first, all four, thickness and width near the tip, then cut the pockets.** Pocket = thickness + 0.05 to 0.10, width + 0.10. Drawn 5.10 x 30.10 for a limb of 5.00 x 30.0. The old plastic spacer forgave a limb that was not 30.0 wide; the closed pocket doesn't. A limb that ends up loose: a 0.05 metal shim on the flat wall away from the axle.
+
+**Two set-ups on the mill, then the drill press.**
+1. *Pocket side:* pocket 17 deep, 4 mm end mill, ends full rounds R2.55; pocket mouth R1.5 all round; outline with its corners R4.55 and the 0.5 x 45 edges.
+   **Open the two ends of the pocket towards the mouth,** same cutter, same set-up, width stays 5.10. Steps of 0.5 mm in depth are fine.
+
+   | Depth below the mouth | 9 | 7 | 5 | 3 | 1.5 |
+   |---|---|---|---|---|---|
+   | Pocket length | 30.10 | 30.11 | 30.16 | 30.23 | 30.30 |
+
+   0.10 more at each end is the aim, 0.05 to 0.15 is good, 0.03 is too little. (If your pocket is not 30.10, add the same differences.)
+2. *Cam side:* the nose, the axle's hole and its edge in one go. Hole **6.05 x 8.5 deep, flat floor, milled round with a 4 mm end mill** in small steps to a hand fit on the finished axle. Not reamed: a reamer can't reach the floor. Never wider than 6.05: at 6.10 the axle leans twice as much. **Edge of the hole R1.0**: it carries the axle in a shot without a bolt. Not smaller: at R0.6 the wall already reaches its limit for 25 000 shots (simulated).
+   The small hole of 2.0 in the floor, off centre, is there to push a stuck axle out: drill it through.
+3. *Drill press:* the cross pin's hole through both walls in one pass, 2.9, then ream 3.0.
+- The edges on the back of the nose are broken by hand.
+- Write down the measured depth of each axle hole and mark the clamp: the axle is cut to it.
+
+**Limb's cross pin hole** (replaces the old way with the spacer and two tightened screws): push the limb to the bottom of the finished pocket and hold it there with a clamp. Drill 3.0 through the clamp's reamed holes, low feed, wood behind. Take the limb out, open its hole to 3.2, seal the edge with a thin coat of epoxy. The hole is 7.0 from the limb's end. Glass dust: mask, and wet or with a vacuum.
+- Corner at the bottom of the axle's hole: R0.5, a 4 mm cutter with a 0.5 corner. The axle's R1 end clears it.
+- **Look at the limb's edges too:** both ends of the pocket are full rounds now, drawn for limb edges of R2.5. A limb with square edges doesn't go in.
+
+## Lever arms, mid arms and trigger halves (BODY-PINS, TRIGGER-TOUCH; in the CAD since 2026-12-28)
+
+- **Hinge hole of each cocking arm: blind, from the inner face,** 3.3 deep, 1.0 mm of metal left outside. Its inner edge 0.3 round (countersink lightly, then a stone). The hub round the hole is R5.7.
+- Outer body plates: the lever pivot hole's outer edge 0.3 round, same tool.
+- Mid arms: the R1.0 round at the bottom of the scallop with a 2 mm ball, or a cutter of 3 mm or less with a R1 corner; it runs out with the cutter. No new set-up.
+- Trigger halves: the front edge's R1.0 and the 0.5 back chamfer follow the new line. The lower M3 x 4 sits 0.25 further back than before.
+- **Never mix old and new:** a trigger half or a mid arm cut to the old shape touches the other part at the rear stop.
+
+## Lever magnets: block magnet slot in SliderBody_MidPlateV2 and its mirror, magnet pocket in ArmSpacer (hand bar)
+
+Source: MAGNET-DISC, in the CAD since 2026-12-28 (BOW-EDITS-CAD). It replaces the steel strip.
+
+- Slot for the bought block (10 x 3 x 2) in each inner plate: 4.8 long x 2.2 high x 1.7 deep, 2 mm cutter, a separate cut in the same set-up as the guide's pockets.
+- **Try the bought block in both slots before the plate leaves the set-up.** It has only about 0.04 mm of play. Tight: open the slot about 0.05. Never press the block, it chips.
+- Hand bar: drill the screw holes first, mill the magnet's pocket last.
+- **The block goes in before the inner plates close, with the bolt guide. Afterwards it can't, and it can't come out.** A spot of epoxy stops the rattle.
+- Fit the magnets after all filing. Stack all three as they snap together, pen dot on each upper face, fit every one with its dot up.
+- Glue the upper 6 x 2 under the block with epoxy: 1 mm past the block's rear edge, 2 mm past its front edge, middle of the gap. Glue the other in the hand bar. No pressing, they chip.
+- Check with calipers: upper magnet at least 0.3 inside the plates' lower edge, lower one at least 0.15 below the bar's top.
