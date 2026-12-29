@@ -1,50 +1,56 @@
-# HANDLE-KEY-SEAT: folded, ten minutes of blue and file seat the key on both sides; handle down, the hook's lip needs a slight barrel shape
+# HANDLE-KEY-SEAT: folded, the key seats and is strong enough once filed to 0.05 mm; handle down, the hook's lip still needs a shape that forgives where it lands
 
-## Result (session 1, 2026-12-29)
-Status: continue: the two cures still need their finer mesh. All stresses simulated, 400 N knock at the toe (assumed), yield 460 MPa, no friction.
-- **Springs: yes.** They push the key the extra 0.67 mm with 9 to 17 times the drag, folded and down (hand calc.; springs, friction 0.1 to 0.2 and masses assumed, springs not bought).
-- **Folded: not safe as milled.** Four places can differ left to right, 0.05 mm each (assumed): 0.10 likely, 0.20 at worst. At 0.20 one side carries all 1089 N and the key reads u 0.96, over the 0.85 target and still climbing (0.72 on the coarser mesh). At 0.10 both sides carry, 843 / 242 N.
-- **Folded cure, a fitting step:** blue, then file the marked flank until a 0.05 feeler no longer goes in on the bare side. Tight side about 694 N, key about u 0.61 (scaled by hand, not solved). No part changes.
-- **Down: both sides always carry, but the lip of the bow body's hook is over the target as drawn:** u 1.2 to 1.3 in a tiny spot at its front end, with 0.02 or 0.05 mm of error. Edges rounded R1.0, or a crown across only, do not cure it (1.31).
-- **Cure: the lip slightly round both ways.** At 0.05 mm error: lip u 0.78 (was 1.35), key 0.76, halves 0.72 / 0.66. One density.
-- Bench lines (blue, 0.10 feeler, rattle) are in `CHANGE_LOG.md` and `changes.md`.
-- Auditor first: `seat.json` (`folded_left_20`, `downB_left_5`), and that its `down_left_5` row is from an earlier version of the script (below).
+## Result (session 2, 2026-12-29)
+Status: continue: folded is closed, the lip's shape is not. Stresses simulated, 400 N knock at the toe (assumed), yield 460 MPa, no friction.
+- **Springs: yes.** They push the key the extra 0.67 mm with 9 to 17 times the drag (hand calc.; springs, friction, masses assumed).
+- **Folded, 0.05 mm left/right error, with his saved key: links u 0.60, key 0.56, halves 0.52.** The loose side's slot still touches, but takes only about a tenth. At 0.10 mm it takes nothing.
+- **Folded cure, a fitting step:** blue, file the marked flank until a 0.05 feeler no longer goes in, better until both sides mark. No part changes.
+- **Corrected from session 1:** (1) "both sides carry, 843 / 242 N at 0.10" was the links' split, not the slots'. (2) Key u 0.96 at 0.20 mm sat on a sharp step the simulated key had; his key has R1.0 there.
+- **Down: the hook's lip as drawn is over yield even with no error, u 1.09.** The shape is the main cause.
+- **Barrel (R60 along, R100 across, highest 1.6 mm behind the front end): u 0.78, but 1.03 with the high point 0.5 mm nearer the front.** Not final: do not draw it.
+- Simpler shapes miss 0.85: R60 along only 0.91, with the long edges round too 0.89.
+- Auditor first: `seat.json` rows `foldedK_left_5_spot`, `down_left_0`, `downBb11_left_5`; `flanks.json`.
 
 ## Numbers
+All rows from `docs/fe/handle_key_seat/seat.json` unless named. Limit 460 MPa, target u 0.85. "One density" = one mesh.
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
 | Springs at 0.67 mm past drawn, against drag | 16.0 N against 0.9 to 1.7 | push > drag | 9 to 17 times | hand calc., inputs assumed | `docs/handles/key_seat/push.json` |
-| Same at 1.0 mm past, end of the slots | 15.5 N | same | 9 to 17 times | same | same |
-| Same, down, 0.08 mm past | 16.9 N against 1.0 to 1.8 | same | 9 to 17 times | same | same |
-| Drag that would stop it (dirt, burr) | about 14 N | - | - | same | same |
-| Folded, no error: key / links / halves | 181 / 177 / 176 MPa; sides 543 / 545 N | 460 yield | 0.40 / 0.39 / 0.38 | simulated, one density | `docs/fe/handle_key_seat/seat.json`, `folded_left_0` |
-| Folded, 0.10 mm: link / key / half | 260 / 252 / 251 MPa; sides 843 / 242 N | 460 | 0.57 / 0.55 / 0.55; key about 0.74 scaled from the finer mesh below | one density, not converged | `folded_left_10` |
-| Folded, 0.20 mm: key / link / half | 332 / 318 / 263 MPa; sides 1089 / 0 N | 460 | 0.72 / 0.69 / 0.57 | one density, not converged | `folded_left_20` |
-| **Same, elements 0.15 mm at the hot spots: key / link / half** | **441 / 347 / 280 MPa** | 460 | **0.96 / 0.75 / 0.61** | simulated, not converged | `folded_left_20_spot` |
-| Folded, 0.05 mm: tight side; key | about 694 N; 281 MPa | 460 | about 0.61 | by hand, 441 MPa scaled by load | here |
-| Down, 0.02 mm, lip as drawn: lip / halves / key | 560 / 355 / 350 MPa | 460 | 1.22 / 0.77 / 0.76 | one density, lip not converged | `down_left_2` |
-| Down, 0.05 mm, lip as drawn: lip / halves / key | 619 / 339 / 356 | 460 | 1.35 / 0.74 / 0.78 | same, earlier script | `down_left_5` |
-| Down, 0.05, lip edges R1.0: lip / key | 602 / 474 | 460 | 1.31 / 1.03 | one density | `downR_left_5` |
-| Down, 0.05, lip crowned across R100: lip / key | 603 / 339 | 460 | 1.31 / 0.74 | one density | `downC_left_5` |
-| **Down, 0.05, lip round both ways: lip / key / halves** | **359 / 352 / 331 and 304**; contact 574 MPa | 460 | **0.78 / 0.76 / 0.72 and 0.66** | simulated, one density | `downB_left_5` |
-| Wedge: key travel per 0.05 mm of flank | 0.7 mm | 1.0 to the slots' end | - | hand calc. | `push.json` |
+| Same at 1.0 mm past; down, 0.08 past | 15.5 N; 16.9 N | same | 9 to 17 times | same | same |
+| **Folded, 0.05 mm, his key: link / key / half** | **274 / 255 / 239 MPa** | 460 | **0.60 / 0.56 / 0.52** | simulated, one density (0.15 mm) | `foldedK_left_5_spot` |
+| Loose slot's share, error 0 / 0.05 / 0.10 mm | about half / a tenth / 0 | - | - | simulated; pressure summed roughly, shares only | `flanks.json` |
+| Folded, 0.10 mm, plan's key: link / half | 283 / 246 MPa | 460 | 0.62 / 0.53 | one density | `folded_left_10_spot` |
+| Folded, 0.20 mm, plan's key: link / half; key away from its step | 347 / 280; 366 MPa | 460 | 0.75 / 0.61; 0.80 | not converged | `folded_left_20_spot` |
+| Down, drawn lip, no error: lip / key / half | 502 / 353 / 350 MPa | 460 | 1.09 / 0.77 / 0.76 | one density, lip not converged | `down_left_0` |
+| Down, drawn lip, 0.02 mm: lip | 560 | 460 | 1.22 | same | `down_left_2` |
+| Down, drawn lip, 0.05 mm: lip | 619 | 460 | 1.35 | same, first version of the script | `down_left_5` |
+| Lip R60 along only, 0.05: lip / key | 418 / 359 | 460 | 0.91 / 0.78 | one density | `downA_left_5` |
+| Same, long edges R1.0 too | 410 / 354 | 460 | 0.89 / 0.77 | one density | `downA60b16e10_left_5` |
+| Lip edges R1.0 only; crowned across R100 only | 602; 603 | 460 | 1.31; 1.31 | one density | `downR_left_5`, `downC_left_5` |
+| Barrel, 0.05: lip / key / half | 359 / 352 / 331 | 460 | 0.78 / 0.76 / 0.72 | one density | `downB_left_5` |
+| Barrel, 0.10, finer mesh at the lip | 352 / 342 / 331 | 460 | 0.77 / 0.74 / 0.72 | one density | `downB_left_10_spot` |
+| **Barrel, 0.05, high point at 1.1 instead of 1.6: lip / key** | **474 / 350** | 460 | **1.03 / 0.76** | one density | `downBb11_left_5` |
+| Drawn lip in one hard knock: plastic strain, no error / 0.05 mm | about 0.1 % / 0.5 % | - | flat mark, microns deep | hand estimate (Neuber), no plastic solve | here |
 
-**Size for HANDLE-LOOK-CAD (`HandleMiddle`, the hook's lip; now a flat 8.0 wide and 3.2 mm long):** barrel R60 along the lip, R100 across, highest on the middle line 1.6 mm behind the flat's front end. That takes off 0.07 mm at the two long edges, 0.02 at the front end, nothing on top. Ball end mill, same set-up. The rest of the hook stays.
+**Does the mark grow?** Hand estimate: no, at the same load. The elastic stress (619 MPa) is under twice yield, so later knocks stay elastic.
 
-**Why the lip was missed:** the half model read 0.64 there with coarser elements. The peak sits where the flat runs into the R0.4 round at the tip (x -303.2). It is there with only 0.02 mm of error, so most of it probably comes from the drawn shape, not from milling errors; a solve with no error at all was not run.
+**The key's step:** at (-315.3, 5.0, -39.4) the plan's key read 347, then 448 MPa with elements of 0.15, then 0.09 mm (`folded_left_5_spot`, `_spot2`): a sharp inside corner. His key has an R1.0 there and the peak is gone.
 
-**What the model leaves out:** play in the pins (it would let the loose side help earlier); slip between the halves at their screws; the right side as the tight one; a down case at 0.10 mm. The error is put in the slot of one half, since what counts is only the left to right difference. In `folded_left_10` the loose half's bores were probably only partly picked; the moment it carries is still 0.996 of the statics. The contact peak of 2801 MPa in `folded_left_20` is one small spot on the side that carries 0 N; that half reads 0.34.
-
-**`down_left_5`** was solved with the first version of the script (springs tied to the ground, coarser lip). Its lip number is only used as "over the limit", which `down_left_2`, on the current script, shows too.
+**What the model leaves out:** play in the pins, slip between the halves at their screws, the right side as the tight one. The down cases still use the plan's key; the step is at the first bar, which the down model cuts off because it carries nothing there. In `folded_left_20` the pressure on the loose side is one bad spot (`flanks.json` shows an impossible -3400 N); that half reads 0.36.
 
 ## Decisions
-- 12-29 Decided: folded, fit by blue and file, no change of shape; alternatives both slots cut in one clamping (does not remove all four differences), a rounded flank or key edge (not tried); why: ten minutes, no new part, and it corrects all four at once.
-- 12-29 Decided: 0.05 mm feeler as the limit at the bench; alternative 0.10; why: 0.10 scales to about 0.74 on a peak that still climbs, 0.05 to about 0.61.
+- 12-29 Decided: folded, fit by blue and file, no change of shape; alternatives both slots cut in one clamping (does not remove all the differences), a rounded flank (not tried); why: ten minutes, no new part.
+- 12-29 Decided: 0.05 mm feeler as the bench limit, marks on both sides as the aim; alternative 0.10; why: at 0.10 one slot is bare.
 - 12-29 Decided: blue before filing the short link's flat; why: 0.05 mm off a flank costs 0.7 mm of the key's 1 mm.
-- 12-29 Decided: barrel-shaped lip; alternatives edges R1.0, crown across only; why: only a shape that also falls away at the front end lowers the peak. Added strength, no added set-up, so it needs no question (lock, 12-21).
+- 12-29 Decided: his saved key replaces the plan's in the folded model; why: the plan's had a sharp step where the stress was read (`changes.md` lists the difference as harmless, 0.58 mm).
+- 12-29 Decided: the barrel with its high point at 1.6 is withdrawn; why: 0.5 mm of setting-up error takes it over yield.
+- 12-29 Decided: `downB_left_5 --spot` not solved, its queued request withdrawn after its client hit a time limit; `downB_left_10_spot` has that finer mesh at a larger error.
 
 ## Next steps
-1. Two solves, about 12 min each on Winder: `python docs/fe/handle_key_seat/seat.py folded_left_5 downB_left_5 --spot` -> rows `*_spot` in `seat.json`. The first checks the feeler's 0.05 mm (expected about u 0.61), the second the shaped lip against its 0.78 (its mesh is checked: 194 464 nodes).
-2. If `folded_left_5_spot` is over 0.85, round the long edge of the key's low face where it peaks (-315.3, 5.0, -39.4), same set-up, and solve `folded_left_20 --spot` again.
-3. If `downB_left_5_spot` is within 5 % and under 0.85, the lip size above is final for HANDLE-LOOK-CAD. If not, try a longer radius along the lip (R100).
-4. Then Status ready. Springs and bench lines are done; no CAD was touched.
+Order and acceptance from the coordinator (12-29). **Accept a lip when lip and key read 0.85 or less at the drawn place and with the high point 0.5 mm off either way, at 0.05 mm error.** About 13 min per solve on Winder, one at a time.
+1. Which position error is realistic? If the lip's curve and the hook's key face are cut in one set-up with one tool, 0.5 mm may be far too much. State the number and why.
+2. Barrel further back: `python docs/fe/handle_key_seat/seat.py downBb21_left_5 downBb26_left_5` (1.6 is known: 0.78). The flat is only 2.31 mm long in the model, so at 2.6 the high point lies behind it: check the cut (`lip shaped: mm3 off`) before solving.
+3. Beside it, one form whose front end falls away clearly: R25 to R30 along, or R60 with the tip round R1.5 to R2 (now R0.4). Choose by a hand estimate of contact pressure. `downA30b16_left_5` gives R30 along only; a barrel of another radius needs `BARREL` made a parameter, as `BACK` is.
+4. The chosen lip on a second mesh (`--spot`), within 5 %.
+5. Folded is done. For a number at 0.10 or 0.20 mm with his key: `foldedK_left_10 foldedK_left_20 --spot`. The `folded_` rows are marked superseded for the key in `seat.json`.
+6. Then the lip line in `CHANGE_LOG.md` and `changes.md`, the size for HANDLE-LIP-CAD here, Status ready.

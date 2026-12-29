@@ -1,4 +1,28 @@
 {
+ "foldedK_left_5_spot": {
+  "links_at_pins_N": {
+   "left": 815,
+   "right": 273
+  },
+  "contact_N_and_mean_y": {
+   "left flank": [
+    1583,
+    7.2
+   ],
+   "left wedge": [
+    -1107,
+    11.4
+   ],
+   "right flank": [
+    188,
+    8.2
+   ],
+   "right wedge": [
+    -590,
+    10.5
+   ]
+  }
+ },
  "folded_left_0": {
   "links_at_pins_N": {
    "left": 543,
@@ -43,6 +67,30 @@
    ],
    "right wedge": [
     -610,
+    10.5
+   ]
+  }
+ },
+ "folded_left_5_spot2": {
+  "links_at_pins_N": {
+   "left": 815,
+   "right": 272
+  },
+  "contact_N_and_mean_y": {
+   "left flank": [
+    1654,
+    7.0
+   ],
+   "left wedge": [
+    -1103,
+    11.4
+   ],
+   "right flank": [
+    203,
+    8.1
+   ],
+   "right wedge": [
+    -609,
     10.5
    ]
   }

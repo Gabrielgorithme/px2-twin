@@ -39,7 +39,7 @@ def split(key):
 if __name__ == "__main__":
     seat = json.loads((HERE / "seat.json").read_text(encoding="utf-8"))
     out = {}
-    for n in ("folded_left_0", "folded_left_5_spot", "folded_left_5_spot2", "folded_left_10", "folded_left_10_spot", "folded_left_20", "folded_left_20_spot"):
+    for n in ("foldedK_left_5_spot", "folded_left_0", "folded_left_5_spot", "folded_left_5_spot2", "folded_left_10", "folded_left_10_spot", "folded_left_20", "folded_left_20_spot"):
         if n in seat:
             out[n] = {"links_at_pins_N": seat[n]["key_passes_N"], "contact_N_and_mean_y": split(seat[n]["key"])}
             print(n, json.dumps(out[n]), flush=True)
