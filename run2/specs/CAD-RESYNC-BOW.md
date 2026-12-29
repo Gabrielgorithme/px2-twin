@@ -28,3 +28,6 @@ From TENSIONER-CHAMFER's audit (12-28): `docs/cad/CAD-RESYNC-MOUNT/effort_rows.p
 From BOW-EDITS-CAD's audit (passed, 12-28 22:13): `px2_twin/effort/rows.json`, `geometry.json` and `rows_hand.json` still describe the removed axle caps, the old axle figure (1696 MPa instead of 1652) and the lever's pivot as a 3x33 dowel. Replace the cap rows with a row for the solid clamp, or the twin judges parts that are gone and leaves out the clamp that carries the load. The figures are in `docs/handoffs/BOW-EDITS-CAD.md` and `docs/cad/BOW-EDITS-CAD/clamp_fe.json`.
 
 HANDLE-LOOK-CAD (soft edges on the handle's bow piece and perhaps other handle parts) is read in here, after CAD-RESYNC-HANDLE brought in the handle itself.
+
+## Remove the temporary exemption (coordinator, 12-29)
+CAD-RESYNC-HANDLE merges with the bow's own parts still behind their CAD (BOW-EDITS-CAD, OTHER-EDGES-CAD and POSTS-SCREWS-CAD changed them; this task reads them in). For that, rows in `data/cad_sync/` carry `waits_for: CAD-RESYNC-BOW`, for the bow files named there only. Read the parts in, then delete every one. Done when `git grep waits_for -- data` is empty and `merge_problems` is empty for your branch without any exemption.
