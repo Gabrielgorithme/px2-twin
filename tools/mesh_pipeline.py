@@ -68,6 +68,7 @@ MATERIAL_RULES: list[tuple[str, str, str | None]] = [
     (r"LimbCushion", "tpu", "TPU 95A"),
     # trigger small parts (CAD-D5, docs/cad/CAD-D5.md section 3: Alloy Steel; EccentricBush 7075-T6; CAD-SAFE / CAD-E)
     (r"^(StopPin2x24|SafetyStopBolt|SafetyBolt|SafetyDetentWire|DetentWire|TriggerPlunger|TriggerSpring|SearSpring)$", "steel", None),
+    (r"^Magnet \d", "steel", None),  # nickel-plated magnets (CAD-RESYNC-BOW)
     (r"^(BoltHoldSpring|DIN6799_EClip_2mm)$", "steel", None),
     (r"^(BoltHoldArm|BoltHoldBracket)$", "aluminium", None),
     (r"^EccentricBush$", "aluminium", None),
