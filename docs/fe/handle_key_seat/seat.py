@@ -3,6 +3,7 @@ The mirrored half models of before (HANDLE-EASY-CAD's saved_fe.py) cannot show o
   folded_<tight>_<gap>[_<load>]   both grip halves (his saved STEPs), both long links, the whole key, the short link; 400 N knock at the toe (assumed). The <tight> side's slot sits on
                                   the key, the other side's low flank stands <gap> mm (hundredths) farther off. <load>: percent of the knock
   foldedK_<tight>_<gap>           the same with his saved key instead of the plan's
+  downK_<tight>_<gap>             down_ on the saved parts of HANDLE-LIP-CAD: his key, and his HandleMiddle with its round lip (R20 x R200) and Hook_C
   down_<tight>_<gap>              the same with the handle down: the key's hook under the tongue, the other half's slot top <gap> higher
   downA_, downA60b16_             the lip round along only: one arc in the side view, R60, highest 1.6 behind the front end; downA60b16e10_: its long edges round too, R1.0
   downBb11_                       downB_ with its highest point 1.1 behind the front end
@@ -106,6 +107,21 @@ def saved_key():
     return [q for q in gmsh.model.occ.cut(k, [(3, far)])[0] if q[0] == 3][0]
 
 
+MIDDLE = np.array([[0.0, -1.0, 0.00028, -236.79349], [1.0, 0.0, 0.0, 28.6024], [0.0, 0.00028, 1.0, -7.03521]])      # HandleMiddle's own axes -> the solver's: its place against the left half in A. Handles, Down
+
+
+def saved_tongue(plan):
+    """the hook of his saved HandleMiddle (scratch/easy_cad/HandleMiddle.step), cut out like the plan's. His hook stands 0.044 lower than the plan's; it is raised by that, so the solve starts from the same touch as the others (the handle only stops 0.1 degree later)"""
+    occ = gmsh.model.occ
+    k = [e for e in occ.importShapes(str(ROOT / "scratch/easy_cad/HandleMiddle.step")) if e[0] == 3]
+    occ.affineTransform(k, MIDDLE.ravel().tolist())
+    x0, _, _, x1, _, z1 = occ.getBoundingBox(*plan)
+    k = [q for q in occ.intersect(k, [(3, occ.addBox(x0 - 0.5, -4.2, -60, x1 - x0 + 0.5, 8.4, z1 + 60 - 0.045))])[0] if q[0] == 3]
+    assert len(k) == 1, k
+    occ.translate(k, 0, 0, 0.045)
+    return k
+
+
 def high_line():
     """x, z of the lip's highest line"""
     p0, p1 = np.array(LIP[0]), np.array(LIP[1])
@@ -154,9 +170,11 @@ def solids(how, tight, gap, r=0.0, along=None, cad=False):
     if how == "down":
         m = occ.copy([b[4]])
         occ.mirror(m, 0, 1, 0, 0)
-        tongue = [q for q in occ.fuse([b[4]], m)[0] if q[0] == 3]
+        tongue = saved_tongue(b[4]) if cad else [q for q in occ.fuse([b[4]], m)[0] if q[0] == 3]
         assert len(tongue) == 1
-        if r or along:                                             # both long edges of the lip rounded, from its tip back to behind the hook's flat (a ball cutter along the edge)
+        if cad:
+            print("saved hook", np.round(occ.getBoundingBox(*tongue[0]), 3), "mm3", round(occ.getMass(*tongue[0]), 1), "plan's half", round(occ.getMass(*b[4]), 1), flush=True)
+        elif r or along:                                             # both long edges of the lip rounded, from its tip back to behind the hook's flat (a ball cutter along the edge)
             p0, p1 = np.array(LIP[0]), np.array(LIP[1])
             d = (p1 - p0) / np.linalg.norm(p1 - p0)
             n = np.array([-d[1], d[0]])                            # out of the lip's flat
@@ -271,7 +289,7 @@ def solids(how, tight, gap, r=0.0, along=None, cad=False):
 
 def case(name, z=1.0):
     how, tight, gap, *load = name.split("_")
-    cad, how = how == "foldedK", how.replace("foldedK", "folded")
+    cad, how = how in ("foldedK", "downK"), how.replace("foldedK", "folded").replace("downK", "down")
     global BACK, BARREL, CROWN, OWN
     along, BACK, BARREL, CROWN, OWN = None, 1.6, 60.0, 100.0, False
     if q := re.fullmatch(r"downBr(\d+)c(\d+)b(\d+)", how):
@@ -284,6 +302,8 @@ def case(name, z=1.0):
     r = {"R": ROUND, "C": CROWN, "B": BARREL}.get(how[-1], 0.0)
     how = how.rstrip("RCB")
     f, info = solids(how, tight, float(gap) / 100, r, along, cad)
+    if cad and how == "down":                                      # the lip is round in the file already: only its fine elements
+        OWN, BARREL, CROWN, BACK, r = True, 20.0, 200.0, 1.2, 20.0
     c = E.case("lock_folded" if how == "folded" else "tongue_down", 0.2, z)
     fold, t = how == "folded", SIDES[tight]
     bone, link = {1: 0, -1: 3}, {1: 1, -1: 4}
@@ -377,6 +397,8 @@ def main():
             spots = [(x, y, z) for y in (3.1, 3.7) for x, z in ((-303.2, -31.25), (-303.9, -31.0))] if n[0] == "d" else [(-317.1, 3.8, -34.3), (-315.3, 5.0, -39.4), (-321.0, 6.2, -38.1), (-321.4, 10.2, -33.8), (-321.2, 13.0, -33.4)]
             if n.startswith("downB"):                              # the barrel lip's top, its root, the halves' and the key's hot spots
                 spots = [(-303.3, 0.2, -31.4), (-303.7, 5.7, -25.3), (-303.6, -6.0, -25.8), (-307.5, 0.3, -29.4)]
+            if n.startswith("downK"):                              # and the root of the key's hook, both sides (0.35 and 0.6 without)
+                c["refine"] += [{"at": [-303.55, y, -25.9], "r": 0.9, "h": 0.2} for y in (5.5, -5.8)]
             if OWN:                                                # the second mesh: the whole pressed band at 0.18 instead of 0.24 (case()), not one spot
                 spots = []
             c["refine"] += [{"at": [x, s * y, z], "r": 0.5 if n[0] == "d" else 0.8, "h": 0.15} for x, y, z in spots]

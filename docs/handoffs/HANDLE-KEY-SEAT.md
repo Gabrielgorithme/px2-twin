@@ -32,7 +32,8 @@ All rows from `docs/fe/handle_key_seat/seat.json` unless named. Limit 460 MPa, t
 | **Barrel, 0.05, high point at 1.1 instead of 1.6: lip / key** | **474 / 350** | 460 | **1.03 / 0.76** | one density | `downBb11_left_5` |
 | **Lip R20 along, R200 across, 0.05 mm; high point at 0.7: lip / key** | **378 / 353; second mesh 367 / 342** | 460 | **0.82 / 0.77; 0.80 / 0.74** | simulated, two densities (0.24, 0.18 mm), 3 % apart | `downBr20c200b07_left_5`, `_spot` |
 | Same, high point at 1.7: lip / key / half | 340 / 370 / 338; second mesh 335 / 381 / 338 | 460 | 0.74 / 0.81 / 0.74; 0.73 / 0.83 / 0.74 | simulated, two meshes; the second is finer at the lip only | `downBr20c200b17_left_5`, `_spot` |
-| **Same, at 1.2 (as to be drawn): lip / key / half** | **352 / 349 / 344** | 460 | **0.76 / 0.76 / 0.75** | simulated, one density (0.24 mm) | `downBr20c200b12_left_5` |
+| **Same, at 1.2 (as to be drawn): lip / key / half** | **352 / 349 / 344** | 460 | **0.76 / 0.76 / 0.75** | simulated, first mesh (0.24 mm) | `downBr20c200b12_left_5` |
+| **Second mesh at 1.2** (finished after this task closed, read by HANDLE-LIP-CAD 12-29) | **344 / 349 / 332** | 460 | **0.75 / 0.76 / 0.72** | simulated, 0.18 mm at the lip; lip 2.3 % from the first mesh | `downBr20c200b12_left_5_spot` |
 | Same, at 0.5 and at 1.5, finer mesh: lip | 411; 339 | 460 | 0.89; 0.74 | one density (0.18 mm) | `downBr20c200b05_left_5_spot`, `b15` |
 | Pressed band, R20 x R200, 1700 N on the lip | 2 x 0.56 along, 2 x 2.5 across, 582 MPa | - | model: 587 to 600 on the finer mesh | hand calc. (Hertz) | here |
 | Where the high point really lands: error along the lip, R20; R60 | 0.10 usual, 0.25 all errors added; 0.28, 0.64 | tested 0.5 | twice the worst at R20 | hand calc., milling errors assumed | here |
