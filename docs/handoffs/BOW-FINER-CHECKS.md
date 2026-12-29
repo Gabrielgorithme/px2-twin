@@ -4,7 +4,7 @@
 Status: continue (the hinge; the three spots are done).
 All simulated. None of the three spots is over 0.85; no CAD was touched.
 - **Rear limb holder** (part on the riser that holds the limb's rear), shot: u **0.66**, last two meshes 1.4 % apart.
-- **Knob screw** (screw that clamps the cable knob), dry fire: u **0.60** instead of 0.71, last two meshes 0.9 % apart (1.7 % at its worst spot).
+- **Knob screw** (screw that clamps the cable knob), dry fire: u **0.60** instead of 0.71, last two meshes within 2 %.
 - **Cable knob**, dry fire: u **0.63**, in the rope groove of today's Ø18 knob, two cut-out meshes 3.4 % apart. The old 0.65 (largest knob, bore rim) was the mesh: with a fine bore that knob reads 185 MPa, u 0.40.
 - **Hinge of the cocking lever, let go at the click: not shown to stop opening.** At the real force (1670 N, body free) the two meshes disagree. On the 0.3 mm mesh the hole stays 0.6 µm larger in the arm and 0.5 µm in the plate over three slips. On the 0.2 mm mesh the second slip doubles it, 0.6 to 1.3 µm in the arm and 0.7 to 1.4 µm in the plate. Both use a pessimistic curve; the measured curve isn't run at this force.
 - **How fast at worst:** 1.4 µm of play per slip at the hinge, both holes together: 0.002 mm at the hand, 0.0014 mm at the closer. If it never slowed, 35 slips would add 0.05 mm, the play drawn in the arm's hole. At the upper bound (2708 N, a body that can't move): 2.7 µm per slip, 18 slips.
