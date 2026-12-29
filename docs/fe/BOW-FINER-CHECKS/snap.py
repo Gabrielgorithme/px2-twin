@@ -7,8 +7,13 @@ The deck is tools/fe's own; only the material's hardening rule and the load's co
 Materials, as docs/dryfire/count/cam_cycle.py (large strains on: this CalculiX gets the kinematic rule wrong without it):
   soft  376 MPa + 5000 MPa x strain, kinematic: pessimistic for growth       cyc  453 MPa + 18000 MPa x strain, kinematic: the measured cyclic curve
   iso   the handbook curve of the first load (460 at 0, 529 at 5 %), isotropic: cannot show growth, only the first dent
-    python docs/fe/BOW-FINER-CHECKS/snap.py run  <force, both arms>:<material>:<element at the edge>:<slips> ...      -> snap.json
+  el    never yields: what "let off" reads here is the error of the method, and the full load's stress is the range one slip works through
+    python docs/fe/BOW-FINER-CHECKS/snap.py run  <force, both arms>:<material>:<element at the edge>:<slips>[:<largest time increment, 0.5>] ...      -> snap.json
     python docs/fe/BOW-FINER-CHECKS/snap.py read <same> ...                                                          (finished solves only)
+    python docs/fe/BOW-FINER-CHECKS/snap.py ball <an el solve> ...                                                   does the hole settle?
+ball: Melan's rule for a kinematic material. If all the stress states of the never-yielding solve (full, let off, no load) fit in one ball of radius below the
+first yield of the curve, at every point, the metal yields a bounded amount and then stops, however often the load comes back. The rule is proven without friction;
+with friction (0.1 here) it is an indication, so it goes beside the slip-by-slip solves, not instead of them.
 """
 import hashlib
 import json
@@ -33,10 +38,10 @@ from tools.fe.mesh import build_mesh  # noqa: E402
 OUT = HERE / "snap.json"
 LOW, FULL = 0.15, 2708.0
 RULE = {"soft": ("*PLASTIC, HARDENING=KINEMATIC", [(376., 0.), (876., .1)]), "cyc": ("*PLASTIC, HARDENING=KINEMATIC", [(453., 0.), (2253., .1)]),
-        "iso": ("*PLASTIC", [(460., 0.), (529., .05)])}
+        "iso": ("*PLASTIC", [(460., 0.), (529., .05)]), "el": ("*PLASTIC, HARDENING=KINEMATIC", [(9000., 0.), (9100., .1)])}
 
 
-def deck(text, rule, n, scale):
+def deck(text, rule, n, scale, dt="0.5"):
     """tools/fe's one-step deck -> one step over time 0 to 2n: full load at 1, 3, 5 ..., 15 % at 2, 4, 6 ..."""
     head, rows = RULE[rule]
     text, k = re.subn(r"\*PLASTIC\n(?:[\d.,e+-]+\n)+", head + "\n" + "".join(f"{s:g},{e:g}\n" for s, e in rows), text)
@@ -46,7 +51,7 @@ def deck(text, rule, n, scale):
     tp = "*TIME POINTS, NAME=TP\n" + "".join(f"{t:g}\n" for t in range(1, 2 * n + 1))
     h, s = text.split("*STEP", 1)
     s = "*STEP" + s
-    s, k = re.subn(r"(\*STATIC, SOLVER=\w+)\n[\d.,e+-]+\n", rf"\1\n0.2,{2 * n}.,1e-5,0.5\n", s)
+    s, k = re.subn(r"(\*STATIC, SOLVER=\w+)\n[\d.,e+-]+\n", rf"\1\n0.2,{2 * n}.,1e-5,{dt}\n", s)
     assert k == 1
     for w in ("NODE", "EL", "CONTACT"):
         s = s.replace(f"*{w} FILE\n", f"*{w} FILE, TIME POINTS=TP\n")
@@ -56,10 +61,10 @@ def deck(text, rule, n, scale):
 
 
 def make(arg):
-    F, rule, hm, n = arg.split(":")
+    F, rule, hm, n, *dt = arg.split(":")
     c = A.case("kick", float(hm))
     c["material"] = [C.PLASTIC, C.PIN, C.PLASTIC]
-    c["name"], c["nlgeom"] = f"BFC_snap_{F}_{rule}_{hm.replace('.', 'p')}_{n}", True
+    c["name"], c["nlgeom"] = f"BFC_snap_{F}_{rule}_{hm.replace('.', 'p')}_{n}" + "".join("_dt" + x.replace(".", "p") for x in dt), True
     c = normalise(c)
     root = settings()["cache"]
     known = next((p for p in root.glob("BFCS_*/arg.txt") if p.read_text() == arg), None)
@@ -68,7 +73,7 @@ def make(arg):
     mesh, _ = build_mesh(c, c["h"], c["refine"])
     tmp = ROOT / "scratch/bfc" / f"{c['name']}.inp"
     ccx.write_inp(tmp, mesh, c)
-    text = deck(tmp.read_text(encoding="ascii"), rule, int(n), float(F) / FULL)
+    text = deck(tmp.read_text(encoding="ascii"), rule, int(n), float(F) / FULL, *dt)
     d = root / ("BFCS_" + hashlib.sha256(text.encode()).hexdigest()[:16])
     d.mkdir(exist_ok=True)
     np.savez_compressed(d / "mesh.npz", nodes=mesh.nodes, tets=mesh.tets, body=mesh.body)
@@ -161,6 +166,29 @@ def read(arg):
               r["plate"]["plastic_strain_pct"], "%", r["plate"]["vm_MPa"], "| pin", r["pin_vm_MPa"], flush=True)
 
 
+def ball(arg):
+    d, inp = make(arg)
+    z = np.load(d / "mesh.npz")
+    X, T, B = z["nodes"], z["tets"], z["body"]
+    Q = [s["STRESS"] for s in frd_steps(inp.with_suffix(".frd"), len(X))]
+    Q = np.array([0 * Q[0]] + Q)
+    c = Q.mean(0)
+    for k in range(1, 400):                                         # centre walks to the farthest state, by smaller and smaller steps
+        f = np.array([ccx.von_mises(q - c) for q in Q]).argmax(0)
+        c = c + (Q[f, np.arange(len(X))] - c) / (k + 1)
+    R = np.array([ccx.von_mises(q - c) for q in Q]).max(0)
+    db = json.loads(OUT.read_text(encoding="utf-8"))
+    row = {}
+    for b, nm in ((0, "arm"), (2, "plate")):
+        k = np.unique(T[B == b])
+        k = k[np.hypot(*X[k, :2].T) < 5]                            # round the hinge hole
+        j = k[R[k].argmax()]
+        row[nm] = dict(ball_MPa=round(float(R[j]), 1), at=X[j].round(2).tolist(), over_first_yield={m: round(float(R[j]) / RULE[m][1][0][0], 3) for m in ("cyc", "soft")})
+    db[arg]["ball"] = row
+    OUT.write_text(json.dumps(db, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(arg, json.dumps(row))
+
+
 if __name__ == "__main__":
     for a in sys.argv[2:]:
-        {"run": run, "read": read}[sys.argv[1]](a)
+        {"run": run, "read": read, "ball": ball}[sys.argv[1]](a)
