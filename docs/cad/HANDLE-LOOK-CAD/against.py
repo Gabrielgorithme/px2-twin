@@ -13,10 +13,10 @@ sys.path.insert(0, str(HERE.parent / "HANDLE-EASY-CAD"))
 from compare import near  # noqa: E402
 
 # x, |y|, z of boxes
-PLACES = {"HandleBowPiece": {"rim of the middle screw's opening": ([10.05, 0, -6.5], [33, 6.6, 6.6]), "slot's mouth, top and its two rounds": ([36.5, 0, -13.2], [41, 5, -9]), "slot's mouth, low side": ([28, 4.1, -24.5], [37.2, 5, -21.5]), "nose's upright front edges, filed": ([0, 2.4, -21.7], [1, 3.6, -16.7])},
-          "HandleBoneLeft": (_h := {"run-outs, outside": ([-62, 7, -27.1], [-55.8, 9.6, -20]), "run-outs, outside, at the slot": ([-33.5, 8, -2.2], [-31, 9.3, 0]), "run-outs, inside": ([-62, 0, -27.1], [-55.2, 5, -20]), "run-outs, inside, front": ([2, 0, 6], [6, 5.3, 8])}), "HandleBoneRight": _h,
+PLACES = {"HandleBowPiece": {"rim of the middle screw's opening": ([10.05, 0, -6.5], [33, 6.6, 6.6]), "slot's mouth, top and its two rounds": ([36.5, 0, -13.2], [41, 5, -9]), "slot's mouth, low side": ([28, 4.1, -24.5], [37.2, 5, -21.5]), "nose's upright front edges, filed": ([0, 2.4, -21.7], [1, 3.6, -16.7]), "arm's foot, where the rounds meet": ([10, 8, 4.8], [13.4, 10.7, 7.2]), "nose's tip": ([9, 2.4, -28.8], [10, 3.2, -27.8])},
+          "HandleBoneLeft": (_h := {"run-outs, outside": ([-62, 7, -27.1], [-55.2, 9.6, -20]), "run-outs, outside, at the slot": ([-33.5, 8, -2.2], [-31, 9.3, 0]), "run-outs, inside": ([-62, 0, -27.1], [-55.2, 5, -20]), "run-outs, inside, front": ([2, 0, 6], [6, 5.3, 8])}), "HandleBoneRight": _h,
           "HandleKey": {"crown's end edges, whole length": ([20, 6.5, 12.3], [31, 7.1, 13.3]), "run-outs, first bar": ([9, 14, -2.9], [9.7, 14.5, 2.9])},
-          "HandleLever": {"run-outs, face": ([10, 2, -10.8], [12, 3.5, -8]), "run-outs, face, at the lip": ([15.8, 2.4, -1.5], [17.4, 3.4, -.5]), "lip": ([10.5, 5, -4.2], [25.5, 6, -2])}}
+          "HandleLever": {"run-outs, face": ([10, 2, -10.8], [12, 3.5, -8]), "run-outs, face, at the lip": ([15.3, 2.2, -1.5], [17.4, 3.4, -.5]), "lip": ([10.5, 5, -4.2], [25.5, 6, -2])}}
 TMP = HERE.parents[2] / "scratch/cad"
 
 

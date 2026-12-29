@@ -1,6 +1,6 @@
 # Soft edges on the folding handle: what to draw
 
-For the task that puts this in his CAD. Nothing is drawn there yet. Shapes: `HandleBowPiece_look.step`, `HandleBoneLeft_look.step`, `HandleBoneRight_look.step`, `HandleLever_look.step`, `HandleKey_look.step`. Same part axes as the saved files (bow piece: x out of the bow face, y sideways, z up along the face, from the middle M6). Lengths in mm. The STEPs are targets to compare with, not bodies to import.
+**Drawn in his CAD on 29 December (HANDLE-LOOK-CAD), with changes: read `docs/cad/HANDLE-LOOK-CAD/CHANGE_LOG.md`, which wins over this page.** Outer two screws M6x18 (stock), no `HeadRim_C`, no 11.6 hole, `Slot_C` only at the mouth seen from the rear. Shapes: `HandleBowPiece_look.step`, `HandleBoneLeft_look.step`, `HandleBoneRight_look.step`, `HandleLever_look.step`, `HandleKey_look.step`. Same part axes as the saved files (bow piece: x out of the bow face, y sideways, z up along the face, from the middle M6). Lengths in mm. The STEPs are targets to compare with, not bodies to import.
 
 ## 1. Bow piece (block that bolts the handle to the bow)
 Correct the first two in the features that made them. The rest are chamfer passes, so a chamfer feature each is right.
@@ -22,8 +22,9 @@ Correct the first two in the features that made them. The rest are chamfer passe
 Unchanged: plate 10 thick and 40.6 wide, bow face angle, pin places, seat of the short link, slot, `Fillet_EarFoot` R3.
 
 **Set-ups: still three** (rear, one side, other side), with his 4 mm 45 degree mill added to each. From the sides it also cuts the front edges at the plate's ends, so the block that holds the part there must stay 2 mm inside the plate's edge. The slot's low inside edges (14 mm2 in all, `reach.json`) are the one place no straight cut reaches: file them when taking the burr off.
+In the CAD the bevel is drawn there too (`Slot_C`, about 8 mm a side): **no mill reaches it, it is filed.** The nose's two upright front edges (0.3) are filed too, and stay square in the CAD.
 
-**Screws:** the outer two M6x20 now reach 10.85 into holes with 11 of thread. Before tightening, turn them in by hand: the head must touch the plate. If one stops short, rub 0.5 off its tip.
+**Screws (superseded 29 December: the outer two are M6x18, nothing to rub down):** the outer two M6x20 now reach 10.85 into holes with 11 of thread. Before tightening, turn them in by hand: the head must touch the plate. If one stops short, rub 0.5 off its tip.
 
 ## 2. The other parts
 | Part | Name | Size | Where | Set-up |

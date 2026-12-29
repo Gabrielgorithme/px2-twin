@@ -43,9 +43,11 @@ with quiet():
     print("before, Load", off(), wrong())
     fm = cast(d.FeatureManager, "IFeatureManager")
     todo = []
+    assert off()[1][0] < 1e-3, off()
+    N0 = {old: [list(e.EntityParams)[3:6] for e in flat(old)] for old, _ in JOBS}      # read before anything is built: while the old mates are in, any change to the tree can flip a cam (it did on his file, not on the copy)
     for old, side in JOBS:                                             # both planes first: taking one old mate out flips the other cam
         cam, limb = flat(old)
-        nc, nl = list(cam.EntityParams)[3:6], list(limb.EntityParams)[3:6]
+        nc, nl = N0[old]
         ang = math.acos(sum(p * q for p, q in zip(nc, nl)))
         cf, lf = cam.Reference, limb.Reference
         # an edge of the limb's face across the limb (the plane turns about it)
@@ -59,7 +61,7 @@ with quiet():
                     break
         assert edge is not None
         plane = None
-        for flip in (0, 256):
+        for flip in (256, 0):
             was = {f.Name for f in features(d)}
             d.ClearSelection2(True)
             sm = cast(d.SelectionManager, "ISelectionMgr")
@@ -114,6 +116,12 @@ with quiet():
     good = lambda: off()[1][0] < 1e-3 and not wrong()
     if state.get("px2_save"):
         for k in range(state["px2_save"]):
+            assert good(), off()
+            d.ShowConfiguration2("Load")
+            d.EditRebuild3()
+            assert good(), ("Load, not saved", off())
+            d.ShowConfiguration2(first)
+            d.EditRebuild3()
             assert good(), off()
             print("save", k + 1, save_verified(d), off())
             d.ShowConfiguration2("Load")

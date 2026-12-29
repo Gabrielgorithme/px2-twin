@@ -1,6 +1,7 @@
 """HANDLE-LOOK-CAD: two knocks solved once on the SAVED parts (STEP exports) -> saved_fe.json. CalculiX on Winder; loads, contacts and holds are the earlier studies' own, only the solids are new.
   tongue_down       knocked with the handle down, left grip half (docs/cad/HANDLE-EASY-CAD/saved_fe.py). slot_bevel: highest stress round the end of the top edge's bevel at the key slot
   bow_folded_back   knocked backwards with the handle folded, bow piece (docs/fe/handle_look/solve.py)
+  tongue_pair       tongue_down twice on one recipe of mesh, 0.2 mm elements where it peaks (key's edge in its pocket) and coarser far away: the saved half with its bevels, and the same half before them
 The STEPs must be in scratch/easy_cad (halves) and scratch/cad (bow piece). Run: python docs/cad/HANDLE-LOOK-CAD/saved_fe.py <case> [--fine] [--mesh]"""
 import importlib.util
 import json
@@ -28,6 +29,38 @@ def write(name, row):
     out[name] = row
     f.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(name, json.dumps(row), flush=True)
+
+
+PEAK = [-302.6, 5.9, -25.3]                                        # solver's frame
+
+
+def pair():
+    """does the bevel, or the mesh, make the difference to the earlier solves?"""
+    S = module("easy_cad_fe", ROOT / "docs/cad/HANDLE-EASY-CAD/saved_fe.py")
+    for tag, folder in (("with_bevels", "easy_cad"), ("without_bevels", "easy_cad_old")):
+        S.CAD = ROOT / "scratch" / folder
+        c = S.case("tongue_down", 0.2, 1.0)
+        near = lambda q: np.linalg.norm(np.array(q["at"]) - PEAK) < 6
+        c["h"] *= 1.25
+        c["refine"] = [q if near(q) else q | {"h": 1.3 * q["h"]} for q in c["refine"]] + [{"at": PEAK, "r": 0.9, "h": 0.2}]
+        c["name"] = "saved_tongue_" + tag
+        if "--mesh" in sys.argv:
+            from tools.fe import mesh
+            from tools.fe.case import normalise
+            q = normalise(c)
+            print(tag, "nodes", len(mesh.build_mesh(q, q["h"], q["refine"])[0].nodes), flush=True)
+            continue
+        S.F.declare(290.0, 5.0)                                    # smaller than the usual mesh: Winder's short lane
+        r = S.fe.solve(c, timeout_s=3000.0)
+        z = r.fields()
+        X, vm, T = np.asarray(z["nodes"]), np.asarray(z["vm"]), np.asarray(z["tets"])
+        T = T[np.asarray(z["body"]) == 0]
+        p = np.unique(T)
+        p = p[np.linalg.norm(X[p] - PEAK, axis=1) < 2]
+        i = p[vm[p].argmax()]
+        away = np.linalg.norm(X[p] - X[i], axis=1)
+        write("tongue_" + tag, {"key": r["key"], "nodes": r["n_nodes"], "contact_MPa": round(r["peak_cpress"]), "half_peak_MPa": round(float(vm[i])), "u": round(float(vm[i]) / 460, 3), "at": X[i].round(2).tolist(),
+              "highest_farther_than_mm": {str(k): round(float(vm[p[away > k]].max())) for k in (.1, .2, .3, .5)}, "nodes_within_2mm": len(p), "parts": S.F.peaks(r, S.G.PART["tongue"])})
 
 
 def halves(fine):
@@ -84,4 +117,4 @@ def bow(fine):
 
 if __name__ == "__main__":
     for n in [a for a in sys.argv[1:] if not a.startswith("--")]:
-        {"tongue_down": halves, "bow_folded_back": bow}[n]("--fine" in sys.argv)
+        pair() if n == "tongue_pair" else {"tongue_down": halves, "bow_folded_back": bow}[n]("--fine" in sys.argv)
