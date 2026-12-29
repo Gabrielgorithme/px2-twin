@@ -1,0 +1,1229 @@
+{
+ "holder": {
+  "label": "simulated",
+  "load": "shot 1608 N, screws 2.69 kN; Effort's 0.65 is this u x 1720 / 1608",
+  "100LR30": {
+   "folder": "HS_91dcc9d93014afae",
+   "nodes": 35344,
+   "fatigue_u": [
+    {
+     "value": 0.6106,
+     "at": [
+      -58.25,
+      8.5,
+      0.0
+     ],
+     "element_mm": 0.703
+    },
+    {
+     "value": 0.5966,
+     "at": [
+      -56.65,
+      7.3,
+      0.0
+     ],
+     "element_mm": 0.229
+    },
+    {
+     "value": 0.5372,
+     "at": [
+      -58.07,
+      8.5,
+      1.17
+     ],
+     "element_mm": 0.797
+    },
+    {
+     "value": 0.521,
+     "at": [
+      -56.49,
+      7.3,
+      0.82
+     ],
+     "element_mm": 0.37
+    },
+    {
+     "value": 0.4957,
+     "at": [
+      -50.75,
+      8.5,
+      0.0
+     ],
+     "element_mm": 0.655
+    }
+   ],
+   "at_the_effort_load": 0.653,
+   "peak_MPa": [
+    {
+     "value": 217.9667,
+     "at": [
+      -56.65,
+      7.3,
+      0.0
+     ],
+     "element_mm": 0.229
+    },
+    {
+     "value": 214.097,
+     "at": [
+      -58.25,
+      8.5,
+      0.0
+     ],
+     "element_mm": 0.703
+    },
+    {
+     "value": 189.7567,
+     "at": [
+      -56.49,
+      7.3,
+      0.82
+     ],
+     "element_mm": 0.37
+    }
+   ]
+  },
+  "60LR20": {
+   "folder": "HS_177a6ce3b4051a43",
+   "nodes": 56481,
+   "fatigue_u": [
+    {
+     "value": 0.611,
+     "at": [
+      -58.25,
+      8.5,
+      0.0
+     ],
+     "element_mm": 0.622
+    },
+    {
+     "value": 0.5882,
+     "at": [
+      -56.65,
+      7.3,
+      0.0
+     ],
+     "element_mm": 0.194
+    },
+    {
+     "value": 0.5585,
+     "at": [
+      -58.12,
+      8.5,
+      0.98
+     ],
+     "element_mm": 0.673
+    },
+    {
+     "value": 0.526,
+     "at": [
+      -56.69,
+      7.5,
+      0.85
+     ],
+     "element_mm": 0.281
+    },
+    {
+     "value": 0.5021,
+     "at": [
+      -57.41,
+      7.5,
+      2.03
+     ],
+     "element_mm": 0.731
+    }
+   ],
+   "at_the_effort_load": 0.654,
+   "peak_MPa": [
+    {
+     "value": 215.3831,
+     "at": [
+      -56.65,
+      7.3,
+      0.0
+     ],
+     "element_mm": 0.194
+    },
+    {
+     "value": 214.2163,
+     "at": [
+      -58.25,
+      8.5,
+      0.0
+     ],
+     "element_mm": 0.622
+    },
+    {
+     "value": 195.7604,
+     "at": [
+      -58.12,
+      8.5,
+      0.98
+     ],
+     "element_mm": 0.673
+    }
+   ]
+  },
+  "rim 0.25": {
+   "folder": "HS_e98c6fc3789dec65",
+   "nodes": 39629,
+   "fatigue_u": [
+    {
+     "value": 0.62,
+     "at": [
+      -58.25,
+      8.5,
+      0.0
+     ],
+     "element_mm": 0.222
+    },
+    {
+     "value": 0.5945,
+     "at": [
+      -56.65,
+      7.3,
+      0.0
+     ],
+     "element_mm": 0.238
+    },
+    {
+     "value": 0.5782,
+     "at": [
+      -58.16,
+      8.5,
+      0.85
+     ],
+     "element_mm": 0.247
+    },
+    {
+     "value": 0.5305,
+     "at": [
+      -57.81,
+      7.5,
+      1.4
+     ],
+     "element_mm": 0.558
+    },
+    {
+     "value": 0.5184,
+     "at": [
+      -56.49,
+      7.3,
+      0.82
+     ],
+     "element_mm": 0.385
+    }
+   ],
+   "at_the_effort_load": 0.663,
+   "peak_MPa": [
+    {
+     "value": 217.4439,
+     "at": [
+      -58.25,
+      8.5,
+      0.0
+     ],
+     "element_mm": 0.222
+    },
+    {
+     "value": 217.2828,
+     "at": [
+      -56.65,
+      7.3,
+      0.0
+     ],
+     "element_mm": 0.238
+    },
+    {
+     "value": 202.672,
+     "at": [
+      -58.16,
+      8.5,
+      0.85
+     ],
+     "element_mm": 0.247
+    }
+   ]
+  }
+ },
+ "knob": {
+  "label": "simulated",
+  "load": "5050 N of cable, 7.8 kN of clamp, largest knob",
+  "coarse": {
+   "key": "277259bc3aace0d4",
+   "nodes": 68135,
+   "knob": [
+    {
+     "value": 296.7989,
+     "at": [
+      -194.68,
+      35.96,
+      20.0
+     ],
+     "element_mm": 1.561
+    },
+    {
+     "value": 292.304,
+     "at": [
+      -195.22,
+      37.21,
+      20.0
+     ],
+     "element_mm": 1.622
+    },
+    {
+     "value": 290.5024,
+     "at": [
+      -189.41,
+      33.63,
+      20.0
+     ],
+     "element_mm": 1.671
+    },
+    {
+     "value": 286.9165,
+     "at": [
+      -193.83,
+      34.91,
+      20.0
+     ],
+     "element_mm": 1.446
+    },
+    {
+     "value": 271.5848,
+     "at": [
+      -195.37,
+      39.18,
+      21.13
+     ],
+     "element_mm": 1.575
+    },
+    {
+     "value": 269.2946,
+     "at": [
+      -189.31,
+      33.7,
+      23.5
+     ],
+     "element_mm": 1.305
+    }
+   ],
+   "screw_core": [
+    {
+     "value": 495.2255,
+     "at": [
+      -193.24,
+      36.95,
+      6.43
+     ],
+     "element_mm": 1.574
+    },
+    {
+     "value": 486.0781,
+     "at": [
+      -195.05,
+      34.98,
+      7.24
+     ],
+     "element_mm": 0.797
+    },
+    {
+     "value": 482.396,
+     "at": [
+      -193.98,
+      33.91,
+      7.24
+     ],
+     "element_mm": 0.77
+    },
+    {
+     "value": 469.8267,
+     "at": [
+      -195.64,
+      35.94,
+      7.24
+     ],
+     "element_mm": 0.731
+    }
+   ],
+   "screw_core_at_6p4_up": [
+    {
+     "value": 495.2255,
+     "at": [
+      -193.24,
+      36.95,
+      6.43
+     ],
+     "element_mm": 1.574
+    },
+    {
+     "value": 486.0781,
+     "at": [
+      -195.05,
+      34.98,
+      7.24
+     ],
+     "element_mm": 0.797
+    }
+   ],
+   "pull_N": 7979.629869189724,
+   "reactions": {
+    "FIX0": [
+     -3844.501,
+     -3346.498,
+     0.3898796
+    ]
+   },
+   "solve_s": 599.072
+  },
+  "fine": {
+   "key": "8e95dfac193e5e8d",
+   "nodes": 61748,
+   "knob": [
+    {
+     "value": 546.2889,
+     "at": [
+      -195.39,
+      38.99,
+      23.5
+     ],
+     "element_mm": 1.33
+    },
+    {
+     "value": 535.9272,
+     "at": [
+      -194.18,
+      35.27,
+      23.5
+     ],
+     "element_mm": 1.159
+    },
+    {
+     "value": 521.3741,
+     "at": [
+      -191.96,
+      33.81,
+      23.5
+     ],
+     "element_mm": 1.285
+    },
+    {
+     "value": 490.2971,
+     "at": [
+      -194.91,
+      36.38,
+      23.5
+     ],
+     "element_mm": 1.243
+    },
+    {
+     "value": 429.5246,
+     "at": [
+      -195.33,
+      37.65,
+      23.5
+     ],
+     "element_mm": 1.305
+    },
+    {
+     "value": 397.7128,
+     "at": [
+      -193.17,
+      34.39,
+      23.5
+     ],
+     "element_mm": 1.313
+    }
+   ],
+   "screw_core": [
+    {
+     "value": 792.5457,
+     "at": [
+      -192.77,
+      36.29,
+      6.07
+     ],
+     "element_mm": 0.481
+    },
+    {
+     "value": 780.9631,
+     "at": [
+      -190.85,
+      35.33,
+      6.02
+     ],
+     "element_mm": 0.445
+    },
+    {
+     "value": 770.7389,
+     "at": [
+      -191.97,
+      35.69,
+      6.07
+     ],
+     "element_mm": 0.497
+    },
+    {
+     "value": 761.3785,
+     "at": [
+      -193.42,
+      37.27,
+      6.07
+     ],
+     "element_mm": 0.416
+    }
+   ],
+   "screw_core_at_6p4_up": [
+    {
+     "value": 497.7799,
+     "at": [
+      -195.14,
+      35.1,
+      7.24
+     ],
+     "element_mm": 1.038
+    },
+    {
+     "value": 497.065,
+     "at": [
+      -194.46,
+      34.32,
+      7.24
+     ],
+     "element_mm": 1.035
+    }
+   ],
+   "pull_N": 8264.228546907414,
+   "reactions": {
+    "FIX0": [
+     -3844.501,
+     -3346.498,
+     0.3898796
+    ]
+   },
+   "solve_s": 1316.833
+  }
+ },
+ "screw": {
+  "label": "simulated",
+  "load": "5050 N of cable, 9.2 kN of clamp, one-piece nut and washer",
+  "coarse, whole joint": {
+   "key": "18813fd2e50ce555",
+   "0.6 mm or more above the corner (the Effort row's reading)": [
+    {
+     "value": 767.3433,
+     "at": [
+      -192.84,
+      36.39,
+      7.63
+     ],
+     "element_mm": 1.542
+    },
+    {
+     "value": 733.0257,
+     "at": [
+      -193.5,
+      37.54,
+      7.58
+     ],
+     "element_mm": 1.531
+    }
+   ],
+   "corner": [
+    {
+     "value": 611.8283,
+     "at": [
+      -193.61,
+      38.53,
+      7.0
+     ],
+     "element_mm": 1.579
+    },
+    {
+     "value": 611.6339,
+     "at": [
+      -193.24,
+      40.12,
+      7.56
+     ],
+     "element_mm": 1.752
+    }
+   ],
+   "highest 0.6 mm above, +- 0.1": 767.3,
+   "highest 0.9 mm above, +- 0.1": 467.3,
+   "highest 1.2 mm above, +- 0.1": 596.3,
+   "highest 1.6 mm above, +- 0.1": 507.2,
+   "section": {
+    "tension_N": 12703,
+    "moment_Nmm": 2445,
+    "tension_plus_bending_MPa": 480.0
+   }
+  },
+  "cut out, 0.5 mm": {
+   "key": "9d75264dfb6fd744",
+   "nodes": 8812,
+   "0.6 mm or more above the corner (the Effort row's reading)": [
+    {
+     "value": 679.1665,
+     "at": [
+      -193.4,
+      37.23,
+      7.61
+     ],
+     "element_mm": 0.633
+    },
+    {
+     "value": 666.8083,
+     "at": [
+      -193.65,
+      38.15,
+      7.59
+     ],
+     "element_mm": 0.656
+    }
+   ],
+   "corner": [
+    {
+     "value": 1111.7192,
+     "at": [
+      -192.86,
+      36.38,
+      7.21
+     ],
+     "element_mm": 0.565
+    },
+    {
+     "value": 1035.6055,
+     "at": [
+      -193.66,
+      38.16,
+      7.21
+     ],
+     "element_mm": 0.624
+    }
+   ],
+   "highest 0.6 mm above, +- 0.1": 679.2,
+   "highest 0.9 mm above, +- 0.1": 598.3,
+   "highest 1.2 mm above, +- 0.1": 558.0,
+   "highest 1.6 mm above, +- 0.1": 528.6,
+   "section": {
+    "tension_N": 13074,
+    "moment_Nmm": 3304,
+    "tension_plus_bending_MPa": 523.7
+   }
+  },
+  "cut out, 0.25 mm": {
+   "key": "a4db214d450c811b",
+   "nodes": 26556,
+   "0.6 mm or more above the corner (the Effort row's reading)": [
+    {
+     "value": 632.0382,
+     "at": [
+      -193.22,
+      36.87,
+      7.59
+     ],
+     "element_mm": 0.335
+    },
+    {
+     "value": 630.361,
+     "at": [
+      -192.46,
+      36.31,
+      7.59
+     ],
+     "element_mm": 0.315
+    }
+   ],
+   "corner": [
+    {
+     "value": 1410.452,
+     "at": [
+      -193.37,
+      37.16,
+      7.08
+     ],
+     "element_mm": 0.261
+    },
+    {
+     "value": 1321.0323,
+     "at": [
+      -192.65,
+      36.17,
+      7.11
+     ],
+     "element_mm": 0.297
+    }
+   ],
+   "highest 0.6 mm above, +- 0.1": 655.3,
+   "highest 0.9 mm above, +- 0.1": 575.2,
+   "highest 1.2 mm above, +- 0.1": 540.1,
+   "highest 1.6 mm above, +- 0.1": 516.9,
+   "section": {
+    "tension_N": 13011,
+    "moment_Nmm": 3140,
+    "tension_plus_bending_MPa": 515.6
+   }
+  },
+  "cut out, 0.12 mm": {
+   "key": "6ab8dd05ea026cdb",
+   "nodes": 111565,
+   "0.6 mm or more above the corner (the Effort row's reading)": [
+    {
+     "value": 620.7697,
+     "at": [
+      -192.75,
+      36.49,
+      7.59
+     ],
+     "element_mm": 0.165
+    },
+    {
+     "value": 611.2573,
+     "at": [
+      -192.07,
+      35.94,
+      7.59
+     ],
+     "element_mm": 0.176
+    }
+   ],
+   "corner": [
+    {
+     "value": 1937.922,
+     "at": [
+      -192.37,
+      35.94,
+      7.03
+     ],
+     "element_mm": 0.13
+    },
+    {
+     "value": 1831.9257,
+     "at": [
+      -193.64,
+      38.03,
+      7.03
+     ],
+     "element_mm": 0.132
+    }
+   ],
+   "highest 0.6 mm above, +- 0.1": 649.4,
+   "highest 0.9 mm above, +- 0.1": 575.4,
+   "highest 1.2 mm above, +- 0.1": 539.8,
+   "highest 1.6 mm above, +- 0.1": 514.4,
+   "section": {
+    "tension_N": 12965,
+    "moment_Nmm": 3264,
+    "tension_plus_bending_MPa": 518.9
+   }
+  }
+ },
+ "knob small 0.5": {
+  "label": "simulated",
+  "load": "5050 N of cable, about 7.8 kN of clamp",
+  "key": "bcdb5db205afa788",
+  "nodes": 57198,
+  "knob": [
+   {
+    "value": 204.796,
+    "at": [
+     -196.41,
+     33.99,
+     20.66
+    ],
+    "element_mm": 1.003
+   },
+   {
+    "value": 203.2694,
+    "at": [
+     -193.29,
+     31.62,
+     20.77
+    ],
+    "element_mm": 0.967
+   },
+   {
+    "value": 202.4561,
+    "at": [
+     -195.06,
+     32.63,
+     20.67
+    ],
+    "element_mm": 1.095
+   },
+   {
+    "value": 202.1836,
+    "at": [
+     -197.13,
+     35.1,
+     21.1
+    ],
+    "element_mm": 0.99
+   },
+   {
+    "value": 196.2984,
+    "at": [
+     -195.81,
+     33.28,
+     20.65
+    ],
+    "element_mm": 1.1
+   }
+  ],
+  "groove": [
+   {
+    "value": 204.796,
+    "at": [
+     -196.41,
+     33.99,
+     20.66
+    ],
+    "element_mm": 1.003
+   },
+   {
+    "value": 203.2694,
+    "at": [
+     -193.29,
+     31.62,
+     20.77
+    ],
+    "element_mm": 0.967
+   }
+  ],
+  "foot_rim_and_outside": [
+   {
+    "value": 204.796,
+    "at": [
+     -196.41,
+     33.99,
+     20.66
+    ],
+    "element_mm": 1.003
+   },
+   {
+    "value": 203.2694,
+    "at": [
+     -193.29,
+     31.62,
+     20.77
+    ],
+    "element_mm": 0.967
+   }
+  ],
+  "screw_core": [
+   {
+    "value": 663.4841,
+    "at": [
+     -192.69,
+     36.21,
+     6.11
+    ],
+    "element_mm": 0.585
+   },
+   {
+    "value": 630.0988,
+    "at": [
+     -193.66,
+     38.16,
+     6.11
+    ],
+    "element_mm": 0.587
+   },
+   {
+    "value": 627.0437,
+    "at": [
+     -191.66,
+     35.54,
+     6.11
+    ],
+    "element_mm": 0.596
+   }
+  ],
+  "screw_core_0p6_above_the_corner": [
+   {
+    "value": 468.6714,
+    "at": [
+     -195.42,
+     35.52,
+     7.24
+    ],
+    "element_mm": 1.286
+   },
+   {
+    "value": 466.1906,
+    "at": [
+     -193.25,
+     36.96,
+     11.46
+    ],
+    "element_mm": 1.336
+   }
+  ],
+  "pull_N": 7887,
+  "solve_s": 629
+ },
+ "knob small 0.32": {
+  "label": "simulated",
+  "load": "5050 N of cable, about 7.8 kN of clamp",
+  "key": "d14df3a54f42929e",
+  "nodes": 83135,
+  "knob": [
+   {
+    "value": 225.9477,
+    "at": [
+     -196.22,
+     33.79,
+     21.0
+    ],
+    "element_mm": 0.713
+   },
+   {
+    "value": 217.3245,
+    "at": [
+     -196.97,
+     34.86,
+     21.16
+    ],
+    "element_mm": 0.773
+   },
+   {
+    "value": 212.6968,
+    "at": [
+     -195.29,
+     32.79,
+     20.66
+    ],
+    "element_mm": 0.721
+   },
+   {
+    "value": 206.3697,
+    "at": [
+     -194.52,
+     32.26,
+     20.97
+    ],
+    "element_mm": 0.831
+   },
+   {
+    "value": 206.3463,
+    "at": [
+     -197.52,
+     36.11,
+     21.07
+    ],
+    "element_mm": 0.686
+   }
+  ],
+  "groove": [
+   {
+    "value": 225.9477,
+    "at": [
+     -196.22,
+     33.79,
+     21.0
+    ],
+    "element_mm": 0.713
+   },
+   {
+    "value": 217.3245,
+    "at": [
+     -196.97,
+     34.86,
+     21.16
+    ],
+    "element_mm": 0.773
+   }
+  ],
+  "foot_rim_and_outside": [
+   {
+    "value": 225.9477,
+    "at": [
+     -196.22,
+     33.79,
+     21.0
+    ],
+    "element_mm": 0.713
+   },
+   {
+    "value": 217.3245,
+    "at": [
+     -196.97,
+     34.86,
+     21.16
+    ],
+    "element_mm": 0.773
+   }
+  ],
+  "screw_core": [
+   {
+    "value": 663.5778,
+    "at": [
+     -192.69,
+     36.21,
+     6.11
+    ],
+    "element_mm": 0.585
+   },
+   {
+    "value": 628.3496,
+    "at": [
+     -193.66,
+     38.16,
+     6.11
+    ],
+    "element_mm": 0.587
+   },
+   {
+    "value": 627.8998,
+    "at": [
+     -191.66,
+     35.54,
+     6.11
+    ],
+    "element_mm": 0.596
+   }
+  ],
+  "screw_core_0p6_above_the_corner": [
+   {
+    "value": 467.5844,
+    "at": [
+     -195.42,
+     35.52,
+     7.24
+    ],
+    "element_mm": 1.286
+   },
+   {
+    "value": 461.9059,
+    "at": [
+     -193.71,
+     33.72,
+     7.24
+    ],
+    "element_mm": 1.415
+   }
+  ],
+  "pull_N": 7948,
+  "solve_s": 1240
+ },
+ "groove": {
+  "label": "simulated",
+  "load": "5050 N of cable, 9.2 kN of clamp, D18 knob on the whole arm",
+  "coarse, whole joint": {
+   "key": "18813fd2e50ce555",
+   "groove": [
+    {
+     "value": 279.8927,
+     "at": [
+      -194.65,
+      44.74,
+      21.11
+     ],
+     "element_mm": 0.875
+    },
+    {
+     "value": 252.4393,
+     "at": [
+      -193.33,
+      45.49,
+      20.98
+     ],
+     "element_mm": 1.188
+    }
+   ]
+  },
+  "cut out, 0.5 mm": {
+   "key": "898c85ad74552152",
+   "nodes": 1615,
+   "groove": [
+    {
+     "value": 278.7611,
+     "at": [
+      -194.63,
+      44.76,
+      21.02
+     ],
+     "element_mm": 0.547
+    },
+    {
+     "value": 276.6094,
+     "at": [
+      -193.95,
+      45.19,
+      21.04
+     ],
+     "element_mm": 0.556
+    }
+   ]
+  },
+  "cut out, 0.25 mm": {
+   "key": "1ecbf549c62e62cf",
+   "nodes": 5862,
+   "groove": [
+    {
+     "value": 288.34,
+     "at": [
+      -194.09,
+      45.1,
+      20.89
+     ],
+     "element_mm": 0.296
+    },
+    {
+     "value": 281.8543,
+     "at": [
+      -194.78,
+      44.66,
+      20.95
+     ],
+     "element_mm": 0.288
+    }
+   ]
+  }
+ },
+ "knob big 0.5": {
+  "label": "simulated",
+  "load": "5050 N of cable, about 7.8 kN of clamp",
+  "key": "17a41add3977542a",
+  "nodes": 60101,
+  "knob": [
+   {
+    "value": 185.4679,
+    "at": [
+     -194.25,
+     35.29,
+     20.0
+    ],
+    "element_mm": 0.653
+   },
+   {
+    "value": 176.4999,
+    "at": [
+     -195.56,
+     31.46,
+     21.05
+    ],
+    "element_mm": 1.042
+   },
+   {
+    "value": 175.4139,
+    "at": [
+     -192.64,
+     30.13,
+     21.01
+    ],
+    "element_mm": 0.851
+   },
+   {
+    "value": 173.087,
+    "at": [
+     -197.63,
+     33.59,
+     21.08
+    ],
+    "element_mm": 1.026
+   },
+   {
+    "value": 168.8654,
+    "at": [
+     -196.89,
+     32.66,
+     21.19
+    ],
+    "element_mm": 1.19
+   }
+  ],
+  "groove": [
+   {
+    "value": 176.4999,
+    "at": [
+     -195.56,
+     31.46,
+     21.05
+    ],
+    "element_mm": 1.042
+   },
+   {
+    "value": 175.4139,
+    "at": [
+     -192.64,
+     30.13,
+     21.01
+    ],
+    "element_mm": 0.851
+   }
+  ],
+  "foot_rim_and_outside": [
+   {
+    "value": 176.4999,
+    "at": [
+     -195.56,
+     31.46,
+     21.05
+    ],
+    "element_mm": 1.042
+   },
+   {
+    "value": 175.4139,
+    "at": [
+     -192.64,
+     30.13,
+     21.01
+    ],
+    "element_mm": 0.851
+   }
+  ],
+  "screw_core": [
+   {
+    "value": 697.6752,
+    "at": [
+     -192.69,
+     36.21,
+     6.11
+    ],
+    "element_mm": 0.605
+   },
+   {
+    "value": 694.6335,
+    "at": [
+     -191.88,
+     35.64,
+     6.11
+    ],
+    "element_mm": 0.58
+   },
+   {
+    "value": 676.3472,
+    "at": [
+     -193.28,
+     36.99,
+     6.11
+    ],
+    "element_mm": 0.638
+   }
+  ],
+  "screw_core_0p6_above_the_corner": [
+   {
+    "value": 472.1005,
+    "at": [
+     -195.42,
+     35.52,
+     7.24
+    ],
+    "element_mm": 1.286
+   },
+   {
+    "value": 468.2886,
+    "at": [
+     -194.19,
+     34.12,
+     7.24
+    ],
+    "element_mm": 1.344
+   }
+  ],
+  "pull_N": 8121,
+  "solve_s": 518
+ }
+}
