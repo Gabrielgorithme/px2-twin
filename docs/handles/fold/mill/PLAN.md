@@ -54,7 +54,7 @@ Orange in the pictures = changed.
 **Must have**
 - 8 mm and 4 mm reamers (the 2 to 10 mm set already on the list has both).
 - One long 4 mm cutter with a 1 mm corner round, 75 mm long, plain shank: about 8 EUR.
-- Two pins 8 x 30 with an M5 thread in the end, and nine tiny screws with a flat end, in black steel, not stainless: M2.5 (four of 3 mm, two of 5 mm) and M3 (two of 3 mm, one of 4 mm). The M2.5 tap and its drill are already on your tool list.
+- Two pins 8 x 30 with an M5 thread in the end, and nine tiny screws with a flat end, in black steel, not stainless: M2.5 (four of 3 mm, two of 4 mm) and M3 (two of 3 mm, one of 4 mm). The M2.5 tap and its drill are already on your tool list.
 
 **Nice to have:** a cheap dial gauge, to see how true a cutter runs.
 

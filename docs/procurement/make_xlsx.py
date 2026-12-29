@@ -20,10 +20,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 DEFAULT_OUT = pathlib.Path("C:/Users/gabri/OneDrive/PX2/SHOPPING_LIST_2026-12-14.xlsx")
 SHIPPING = {  # order letter -> (shop, shipping EUR, note)
     "B": ("Amazon.fr, one basket (several sellers)", 0.0, "free delivery on every line in the totals"),
-    "C": ("Schraubenluchs.de (Germany)", 20.00, "ASSUMED 20.00: the France rate is not published (only Austria 20.00)"),
+    "H": ("visseriefixations.fr (France)", 0.0, "NOT READ: by weight, shown only at checkout, so 0.00 here understates order H"),
+    "G": ("Scholz Mechanik (Germany)", 0.0, "NOT READ: the page shows no shipping cost, so 0.00 here understates order G"),
+    "I": ("supermagnete.fr (ships from Germany)", 18.00, "6.90 shipping + 11.10 to reach the shop's 20.00 minimum order"),
     "F": ("filament2print.com (Spain)", 0.0, "NOT READ: free from 99 EUR to the EU; the France rate under 99 was not read "
           "(HW-LIST5), so 0.00 here understates order F"),
-    "G": ("Scholz Mechanik (Germany)", 0.0, "NOT READ: the page shows no shipping cost, so 0.00 here understates order G"),
 }
 HEAD_FILL = PatternFill("solid", fgColor="DDE6F0")
 
@@ -101,7 +102,7 @@ def build(out):
         if not r["in_totals"].startswith("yes"):
             ws.append([r["order_group"], r["id"] + " " + r["part"], r["in_totals"], "", "", "", r["price_eur_ttc"]])
     maybe = round(sum(price(s["maybe_price_eur_ttc"]) or 0 for s in screws if s["maybe_if_not_in_kit"] == "yes"), 2)
-    ws.append(["maybe", "Screws you may not have (check your kits first)", "K01, K02, K14, K16, K17, K23", maybe, "", "",
+    ws.append(["maybe", "Screws you may not have (check your kits first)", ", ".join(s["id"] for s in screws if s["maybe_if_not_in_kit"] == "yes"), maybe, "", "",
                "not in the totals"])
     sheet(wb, "Parts", ["Order / shop", "Line id", "Part", "Purpose", "Quantity", "Price EUR (TTC)", "Link",
                         "Spec to buy", "Pack", "In totals?", "What changed (second pass)", "Notes / substitution"],
