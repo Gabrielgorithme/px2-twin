@@ -26,3 +26,11 @@ cad_stale lists none of the changed parts, the loads table is in the handoff, pi
 From TENSIONER-CHAMFER's audit (12-28): `docs/cad/CAD-RESYNC-MOUNT/effort_rows.py` and `effort_src.py` judge the Tensioner at the pocket corner (`tensioner_pocket_corner` and its fatigue row), a spot that is gone once the chamfered part is in. Move those rows to the rear corner (359 MPa at 5050 N), or the twin shows the old governing spot.
 
 From BOW-EDITS-CAD's audit (passed, 12-28 22:13): `px2_twin/effort/rows.json`, `geometry.json` and `rows_hand.json` still describe the removed axle caps, the old axle figure (1696 MPa instead of 1652) and the lever's pivot as a 3x33 dowel. Replace the cap rows with a row for the solid clamp, or the twin judges parts that are gone and leaves out the clamp that carries the load. The figures are in `docs/handoffs/BOW-EDITS-CAD.md` and `docs/cad/BOW-EDITS-CAD/clamp_fe.json`.
+
+HANDLE-LOOK-CAD (soft edges on the handle's bow piece and perhaps other handle parts) is read in here, after CAD-RESYNC-HANDLE brought in the handle itself.
+
+## Takes over CAD-RESYNC-HANDLE's branch (coordinator, 12-29 01:40)
+The handle's read-in is finished on branch `run2/CAD-RESYNC-HANDLE` but doesn't merge alone: five files the bow lost (mirrored clamp caps, spacers and their screws, nuts, washers) are sources of the same mesh-set and reference rows, and the merge check rightly refuses rows with missing sources. No exemption was given. So:
+1. First step here: `git merge run2/CAD-RESYNC-HANDLE` into this branch, read its handoff, keep its results (224 other nodes identical, draw, latched force and bolt energy identical).
+2. Then this task's own read. Done when no `waits_for` is left in `data/` (the old ones name CAD-RESYNC-HANDLE) and `merge_problems` is empty without any exemption.
+3. The handoff covers both tasks; the full audit judges both. The coordinator closes CAD-RESYNC-HANDLE after this merge.
