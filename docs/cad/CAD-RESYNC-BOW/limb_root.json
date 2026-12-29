@@ -153,6 +153,85 @@
    "h_at_peak": 0.8179687572934498,
    "equilibrium": true,
    "warnings": []
+  },
+  "post_bottom_shot_a": {
+   "key": "f429ca1d1907767f",
+   "nodes": 47352,
+   "volumes_mm3": [
+    6789.3,
+    1833.0,
+    127.6,
+    126.9
+   ],
+   "peak_vm_MPa": 331.3276167620653,
+   "peak_at": [
+    6.789760639390855,
+    4.412575665884992,
+    2.7795568988480763
+   ],
+   "peak_body": 2,
+   "converged": null,
+   "change_pct": null,
+   "h_at_peak": 0.8179687572934498,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "riser_latched": {
+   "key": "b0f7b38f5fe8675a",
+   "nodes": 111891,
+   "volumes_mm3": [
+    34509.4
+   ],
+   "peak_vm_MPa": 161.73912395437662,
+   "peak_at": [
+    -263.6243384615988,
+    71.38394184800293,
+    23.636453191356683
+   ],
+   "peak_body": 0,
+   "converged": true,
+   "change_pct": -0.08628122727277467,
+   "h_at_peak": 0.21553677526233184,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "riser_shot": {
+   "key": "367905005771c69e",
+   "nodes": 111616,
+   "volumes_mm3": [
+    34509.2
+   ],
+   "peak_vm_MPa": 192.51916962163278,
+   "peak_at": [
+    -263.7803316488335,
+    71.42479365231299,
+    23.420947094404617
+   ],
+   "peak_body": 0,
+   "converged": true,
+   "change_pct": -0.10847539907435097,
+   "h_at_peak": 0.21359603751452094,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "riser_dry": {
+   "key": "dba7e6c743b2fbb3",
+   "nodes": 107378,
+   "volumes_mm3": [
+    34508.5
+   ],
+   "peak_vm_MPa": 350.52172894549113,
+   "peak_at": [
+    -330.1376460015538,
+    64.90195385358756,
+    18.406429446006456
+   ],
+   "peak_body": 0,
+   "converged": true,
+   "change_pct": 0.9993949106276305,
+   "h_at_peak": 0.20456631416378965,
+   "equilibrium": true,
+   "warnings": []
   }
  }
 }

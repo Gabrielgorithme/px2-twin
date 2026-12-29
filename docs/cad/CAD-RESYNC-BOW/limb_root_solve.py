@@ -9,7 +9,7 @@ Posts: RETAINER-FLAT's contact model (docs/retainer_flat/post.py: riser web, two
 part's STEP instead of drawn. Post frame: x = s (towards the limb's tip), y = n (towards the limb), z away from the web's middle. The lower post is solved the same way
 up and turned over on the twin; the M5 pulls on its thread instead of a seat.
 Riser half: frame B, linear, his RiserLeft alone, held where the body and the clamp grip it. The posts' push enters through the two 5 mm
-pin holes, the limbs' push along through the 10 mm one, each as a pin presses (no friction); the holders' pull through their M4 threads. Not in it: the M5's squeeze on the web, screws' own pull.
+pin holes, 60 % of the limbs' push along through the 10 mm one, each as a pin presses; the holders' pull and the rest of the push through their M4 threads. Not in it: the M5's squeeze on the web, screws' own pull.
 Loads per limb, hardest cushion (100 MPa, assumed, never measured): the case the parts were judged at. Everything simulated.
 """
 import hashlib
@@ -38,7 +38,8 @@ HOLE, PIN, PX, PY, DEP, FR, PE, PR = 2.515, 2.502, 7.5, 2.0, 4.6, 0.5, 6.6, 0.3 
 YP = PY + HOLE - PIN + P.TIGHT                                                    # the pin touches the side of the hole that presses it
 A15 = math.radians(15.0)
 T, N = [math.cos(A15), math.sin(A15), 0.0], [-math.sin(A15), math.cos(A15), 0.0]
-FAT7, FAT6 = 338.0, 264.0
+FAT7 = 338.0
+PIN_SHARE = 0.6     # of the limbs' push along: HOLDER-PINHOLE's contact solve of the dry fire, 3920 N less 1020 of friction and 570 on the screws; in a shot the pin takes less
 
 
 def save(k, v):
@@ -115,7 +116,8 @@ def riser_build(gmsh, riser, record):
 
 
 def riser_case(load):
-    """What the limbs do to one riser half. Posts: 2 x push over the two 5 mm pins, as a post at s = sc leans on them. Rear holder: the limbs' push along on the 10 mm pin; its lift (limbs at
+    """What the limbs do to one riser half. Posts: 2 x push over the two 5 mm pins, as a post at s = sc leans on them. Rear holder: the limbs' push along, 60 % on the 10 mm pin and the rest at its two
+    M4 (friction and screws); its lift (limbs at
     s -50, the middle of the holder's flats) on its two M4 threads by moments about the pin, which sits level with the limbs. Front holder: one cushion's push on each M4 thread."""
     q = J(OUT.relative_to(REPO))["loads"][load]
     at = lambda s, n, z=23.4: [-286.43 + s * T[0] + n * N[0], 72.74 + s * T[1] + n * N[1], z]  # noqa: E731
@@ -123,10 +125,11 @@ def riser_case(load):
     post = [-269.80, 69.95]                                                       # both posts' axis
     pin5 = {s: [post[0] + s * T[0] + PY * N[0], post[1] + s * T[1] + PY * N[1], 23.4] for s in (PX, -PX)}
     ld = [fe.bearing({"cyl": [pin5[s], [0, 0, 1], 2.5], "tol": 0.12, "body": 0, "box": [[-400, -200, 20.8], [-200, 200, 26.0]]}, [-2 * q["post"] * w * x for x in N]) for s, w in ((PX, (sc + PX) / (2 * PX)), (-PX, (PX - sc) / (2 * PX)))]
-    ld.append(fe.bearing({"cyl": [at(-44.5, 0), N, 5.0], "tol": 0.2, "box": z}, [-2 * q["limb_end"] * x for x in T]))
+    ld.append(fe.bearing({"cyl": [at(-44.5, 0), N, 5.0], "tol": 0.2, "box": z}, [-2 * q["limb_end"] * PIN_SHARE * x for x in T]))
     far = (-50.0 - span[0]) / (span[1] - span[0])
-    for s, F in ((span[0], 2 * q["rear"] * (1 - far)), (span[1], 2 * q["rear"] * far), (15.93, q["cushion"]), (7.93, q["cushion"])):
-        ld.append(fe.force({"cyl": [at(s, 0), N, 1.65], "tol": 0.2, "box": z}, [F * x for x in N]))
+    side = q["limb_end"] * (1 - PIN_SHARE)
+    for s, F, G in ((span[0], 2 * q["rear"] * (1 - far), side), (span[1], 2 * q["rear"] * far, side), (15.93, q["cushion"], 0.0), (7.93, q["cushion"], 0.0)):
+        ld.append(fe.force({"cyl": [at(s, 0), N, 1.65], "tol": 0.2, "box": z}, [F * a - G * b for a, b in zip(N, T)]))
     c = pin5[PX]
     edge = [[c[0] + 2.5 * math.cos(A15 + math.radians(d)), c[1] + 2.5 * math.sin(A15 + math.radians(d)), h] for h in (21.2, 25.6) for d in (0, 180, 270)]
     return dict(name=f"bow_riser_{load}", geometry={"py": "docs.cad.CAD-RESYNC-BOW.limb_root_solve:riser_build", "args": {"riser": STEP["riser"], "record": RECORD}, "cache_tag": "r2"}, material=P.AL7075,
