@@ -1,0 +1,147 @@
+{
+ "label": "hand calc.; springs, friction, lever mass assumed",
+ "cases": [
+  {
+   "place": "folded, drawn place to seated",
+   "key_past_drawn_mm": 0.67,
+   "friction": 0.1,
+   "springs_N": 16.0,
+   "drag_on_the_way_N": 0.9,
+   "times_enough_on_the_way": 16.9,
+   "wedge_presses_with_N": 56,
+   "closing_Nm": 0.78,
+   "over_bow_weight": {
+    "bow held level": 7.1,
+    "worst way up": 2.5
+   }
+  },
+  {
+   "place": "folded, drawn place to seated",
+   "key_past_drawn_mm": 0.67,
+   "friction": 0.15,
+   "springs_N": 16.0,
+   "drag_on_the_way_N": 1.3,
+   "times_enough_on_the_way": 11.9,
+   "wedge_presses_with_N": 40,
+   "closing_Nm": 0.55,
+   "over_bow_weight": {
+    "bow held level": 5.0,
+    "worst way up": 1.8
+   }
+  },
+  {
+   "place": "folded, drawn place to seated",
+   "key_past_drawn_mm": 0.67,
+   "friction": 0.2,
+   "springs_N": 16.0,
+   "drag_on_the_way_N": 1.7,
+   "times_enough_on_the_way": 9.2,
+   "wedge_presses_with_N": 30,
+   "closing_Nm": 0.42,
+   "over_bow_weight": {
+    "bow held level": 3.9,
+    "worst way up": 1.4
+   }
+  },
+  {
+   "place": "folded, 1 mm past drawn: the end of the slots",
+   "key_past_drawn_mm": 1.0,
+   "friction": 0.1,
+   "springs_N": 15.5,
+   "drag_on_the_way_N": 0.9,
+   "times_enough_on_the_way": 16.9,
+   "wedge_presses_with_N": 54,
+   "closing_Nm": 0.76,
+   "over_bow_weight": {
+    "bow held level": 6.9,
+    "worst way up": 2.4
+   }
+  },
+  {
+   "place": "folded, 1 mm past drawn: the end of the slots",
+   "key_past_drawn_mm": 1.0,
+   "friction": 0.15,
+   "springs_N": 15.5,
+   "drag_on_the_way_N": 1.3,
+   "times_enough_on_the_way": 11.9,
+   "wedge_presses_with_N": 38,
+   "closing_Nm": 0.54,
+   "over_bow_weight": {
+    "bow held level": 4.9,
+    "worst way up": 1.7
+   }
+  },
+  {
+   "place": "folded, 1 mm past drawn: the end of the slots",
+   "key_past_drawn_mm": 1.0,
+   "friction": 0.2,
+   "springs_N": 15.5,
+   "drag_on_the_way_N": 1.7,
+   "times_enough_on_the_way": 9.1,
+   "wedge_presses_with_N": 29,
+   "closing_Nm": 0.41,
+   "over_bow_weight": {
+    "bow held level": 3.7,
+    "worst way up": 1.3
+   }
+  },
+  {
+   "place": "down, drawn place to seated",
+   "key_past_drawn_mm": 0.08,
+   "friction": 0.1,
+   "springs_N": 16.9,
+   "drag_on_the_way_N": 1.0,
+   "times_enough_on_the_way": 17.1,
+   "wedge_presses_with_N": 59
+  },
+  {
+   "place": "down, drawn place to seated",
+   "key_past_drawn_mm": 0.08,
+   "friction": 0.15,
+   "springs_N": 16.9,
+   "drag_on_the_way_N": 1.4,
+   "times_enough_on_the_way": 12.0,
+   "wedge_presses_with_N": 42
+  },
+  {
+   "place": "down, drawn place to seated",
+   "key_past_drawn_mm": 0.08,
+   "friction": 0.2,
+   "springs_N": 16.9,
+   "drag_on_the_way_N": 1.8,
+   "times_enough_on_the_way": 9.2,
+   "wedge_presses_with_N": 32
+  },
+  {
+   "place": "down, end of the way",
+   "key_past_drawn_mm": 1.0,
+   "friction": 0.1,
+   "springs_N": 15.5,
+   "drag_on_the_way_N": 0.9,
+   "times_enough_on_the_way": 16.9,
+   "wedge_presses_with_N": 54
+  },
+  {
+   "place": "down, end of the way",
+   "key_past_drawn_mm": 1.0,
+   "friction": 0.15,
+   "springs_N": 15.5,
+   "drag_on_the_way_N": 1.3,
+   "times_enough_on_the_way": 11.9,
+   "wedge_presses_with_N": 38
+  },
+  {
+   "place": "down, end of the way",
+   "key_past_drawn_mm": 1.0,
+   "friction": 0.2,
+   "springs_N": 15.5,
+   "drag_on_the_way_N": 1.7,
+   "times_enough_on_the_way": 9.1,
+   "wedge_presses_with_N": 29
+  }
+ ],
+ "dirt": {
+  "drag_that_would_stop_it_0.67_past_N": 14.3
+ },
+ "key_travel_per_mm_of_gap": 14.3
+}
