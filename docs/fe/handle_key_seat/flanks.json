@@ -1,0 +1,194 @@
+{
+ "foldedK_left_5_spot": {
+  "links_at_pins_N": {
+   "left": 815,
+   "right": 273
+  },
+  "contact_N_and_mean_y": {
+   "left flank": [
+    1583,
+    7.2
+   ],
+   "left wedge": [
+    -1107,
+    11.4
+   ],
+   "right flank": [
+    188,
+    8.2
+   ],
+   "right wedge": [
+    -590,
+    10.5
+   ]
+  }
+ },
+ "folded_left_0": {
+  "links_at_pins_N": {
+   "left": 543,
+   "right": 545
+  },
+  "contact_N_and_mean_y": {
+   "left flank": [
+    996,
+    7.5
+   ],
+   "left wedge": [
+    -750,
+    11.1
+   ],
+   "right flank": [
+    1202,
+    7.5
+   ],
+   "right wedge": [
+    -990,
+    10.9
+   ]
+  }
+ },
+ "folded_left_5_spot": {
+  "links_at_pins_N": {
+   "left": 815,
+   "right": 272
+  },
+  "contact_N_and_mean_y": {
+   "left flank": [
+    1646,
+    7.0
+   ],
+   "left wedge": [
+    -1099,
+    11.4
+   ],
+   "right flank": [
+    207,
+    8.1
+   ],
+   "right wedge": [
+    -610,
+    10.5
+   ]
+  }
+ },
+ "folded_left_5_spot2": {
+  "links_at_pins_N": {
+   "left": 815,
+   "right": 272
+  },
+  "contact_N_and_mean_y": {
+   "left flank": [
+    1654,
+    7.0
+   ],
+   "left wedge": [
+    -1103,
+    11.4
+   ],
+   "right flank": [
+    203,
+    8.1
+   ],
+   "right wedge": [
+    -609,
+    10.5
+   ]
+  }
+ },
+ "folded_left_10": {
+  "links_at_pins_N": {
+   "left": 843,
+   "right": 242
+  },
+  "contact_N_and_mean_y": {
+   "left flank": [
+    1825,
+    7.0
+   ],
+   "left wedge": [
+    -1150,
+    11.4
+   ],
+   "right flank": [
+    0,
+    null
+   ],
+   "right wedge": [
+    -561,
+    10.4
+   ]
+  }
+ },
+ "folded_left_10_spot": {
+  "links_at_pins_N": {
+   "left": 846,
+   "right": 243
+  },
+  "contact_N_and_mean_y": {
+   "left flank": [
+    1721,
+    7.0
+   ],
+   "left wedge": [
+    -1135,
+    11.4
+   ],
+   "right flank": [
+    0,
+    null
+   ],
+   "right wedge": [
+    -565,
+    10.4
+   ]
+  }
+ },
+ "folded_left_20": {
+  "links_at_pins_N": {
+   "left": 1089,
+   "right": 0
+  },
+  "contact_N_and_mean_y": {
+   "left flank": [
+    2690,
+    6.8
+   ],
+   "left wedge": [
+    -1430,
+    11.7
+   ],
+   "right flank": [
+    -3330,
+    5.1
+   ],
+   "right wedge": [
+    0,
+    null
+   ]
+  }
+ },
+ "folded_left_20_spot": {
+  "links_at_pins_N": {
+   "left": 1089,
+   "right": 0
+  },
+  "contact_N_and_mean_y": {
+   "left flank": [
+    2543,
+    6.8
+   ],
+   "left wedge": [
+    -1425,
+    11.7
+   ],
+   "right flank": [
+    -3437,
+    5.1
+   ],
+   "right wedge": [
+    0,
+    null
+   ]
+  }
+ }
+}
