@@ -44,7 +44,7 @@ old = {s["cad"] for s in by["data/meshes/px2_2026-12-27"]["sources"]}
 print("mesh sources gone from the CAD:", sorted(old - set(F)))
 add(f"data/meshes/px2_{DAY}", "data/meshes/px2_2026-12-27", "p2_sized moved onto the 12-29 set, FE fields re-mapped; kept, nothing reads it as a build",
     [src(c) for c in sorted((old & set(F)) | (use & set(F)))], what=f"the twin's 3D mesh set and FE part map (p2_sized, front page) from the whole-bow read of 12-29 (docs/cad/{TASK}/mesh_set.py)")
-add(f"data/cad_exports/{DAY}_{TASK}_cam", "data/cad_exports/2026-12-25_CAD-RESYNC-LAST_cam", "string-hole edge rounds; 19.388 -> 19.368 g; kept: nothing reads it as a build", basis=STEP,
+add(f"data/cad_exports/{DAY}_{TASK}_cam", "data/cad_exports/2026-12-25_CAD-RESYNC-LAST_cam", "the 4.0 x 0.6 dot on the string side (SMALL-EDITS-CAD); 19.388 -> 19.368 g; kept: nothing reads it as a build", basis=STEP,
     what="cam mass properties of the cam saved 12-28")
 for p, o, why in (("SliderBody_OutPlateV2_frameB", "2026-12-25", "holes for the lower posts' pins (POSTS-SCREWS-CAD) and the other edges"), ("TriggerRight", "2026-12-25", "OTHER-EDGES-CAD's soft edges"),
                   ("TriggerLeft", "2026-12-25", "OTHER-EDGES-CAD's soft edges"), ("Tensioner", "2026-12-27", "Gabriel's chamfers (TENSIONER-CHAMFER-CAD); kept: input of committed FE results")):

@@ -1,0 +1,58 @@
+{
+ "label": "simulated on assumed inputs",
+ "clamp": {
+  "dry_axle_N": 4750.0,
+  "round_dry_MPa": 304,
+  "dent_edge_dry_MPa": 485,
+  "shot_axle_N": 2020.0,
+  "round_shot_tension_MPa": 223,
+  "from": "docs/cad/BOW-EDITS-CAD/clamp_fe.json: solid clamp as drawn, R0.5 at the hole's floor, one density"
+ },
+ "axle": {
+  "dry_axle_N": 4535,
+  "dry_MPa": 1652.2,
+  "shot_axle_N": 1814,
+  "shot_MPa": 606.2,
+  "from": "docs/axle_play/results.json, axle 26.3|one-piece clamp, loads axle_bend|opened 0.10|mu 0.0"
+ },
+ "tensioner": {
+  "Ts_N": 5050.0,
+  "rear_MPa": 359.0,
+  "rear_coarser_MPa": 358.6,
+  "from": "docs/dryfire/parts/chamfer.json sub.cad_light.rear (the part as saved in his CAD)"
+ },
+ "carriage": {
+  "hook_N": 417.4,
+  "lane_corner_MPa": 262.5,
+  "hook_notch_MPa": 151.8,
+  "from": "docs/cad/CARRIAGE-TOOTH-CAD/fe_final.json rows.R: 208.7 N back and 144.0 N inward a side, two densities; hook_N is the backward pull of both sides"
+ },
+ "loads_N": {
+  "shot": {
+   "Ts": 1520.0,
+   "Tp": 880.0,
+   "pin": 2020.0,
+   "clamp": 1720.0
+  },
+  "dry_fire": {
+   "Ts": 5050.0,
+   "Tp": 3100.0,
+   "pin": 4750.0,
+   "clamp": 3920.0
+  }
+ },
+ "table": {
+  "limb_tips": {
+   "shot": 0.66,
+   "dry_fire": 1.054
+  },
+  "axle_pin": {
+   "shot": 0.709,
+   "dry_fire": 0.549
+  },
+  "tensioner": {
+   "shot": 0.439,
+   "dry_fire": 0.78
+  }
+ }
+}

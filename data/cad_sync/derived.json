@@ -7954,7 +7954,7 @@
      "basis": "hashed by the CAD-RESYNC-LAST cad_sync read (record 2026-12-25_resynclast)"
     }
    ],
-   "superseded_by": "data/cad_exports/2026-12-29_CAD-RESYNC-BOW_cam (CAD-RESYNC-BOW, 2026-12-29: string-hole edge rounds; 19.388 -> 19.368 g; kept: nothing reads it as a build)"
+   "superseded_by": "data/cad_exports/2026-12-29_CAD-RESYNC-BOW_cam (CAD-RESYNC-BOW, 2026-12-29: the 4.0 x 0.6 dot on the string side (SMALL-EDITS-CAD); 19.388 -> 19.368 g; kept: nothing reads it as a build)"
   },
   {
    "derived": "docs/fe/inputs/SliderBody_MidPlate2_frameB_2026-12-25.step",
