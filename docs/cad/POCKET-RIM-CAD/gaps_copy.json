@@ -1,0 +1,2112 @@
+{
+ "root": "C:\\PX2work\\sw_jobs\\POCKET-RIM-CAD\\r1",
+ "label": "simulated (CAD solids, SolidWorks)",
+ "worst_mm": {
+  "folding | PlateSliderV3-4 | Magnet 6x2 N52-1": [
+   5.0387,
+   "fold 104.1"
+  ],
+  "folding | PlateSliderV3-4 | Magnet 10x3x2 N52-1": [
+   2.85,
+   "fold 96.0"
+  ],
+  "folding | PlateSliderV3-4 | SliderBody_MidPlateV2-1": [
+   0.2083,
+   "fold 104.1"
+  ],
+  "folding | PlateSliderV3-4 | SliderBody_OutPlateV2-1": [
+   0.4,
+   "fold 0.0"
+  ],
+  "folding | PlateSliderV3-4 | BoltGuide-1": [
+   0.6,
+   "fold 0.0"
+  ],
+  "folding | PlateSliderV3-4 | IgliCoating-1": [
+   0.1,
+   "fold 0.0"
+  ],
+  "folding | PlateSliderV3-4 | M3x25-2": [
+   7.2918,
+   "fold 104.1"
+  ],
+  "folding | PlateSliderV3-4 | M3x25-1": [
+   1.8046,
+   "fold 92.0"
+  ],
+  "folding | PlateSliderV3_M-2 | MirrorSliderBody_OutPlateV2-2": [
+   0.4,
+   "fold 0.0"
+  ],
+  "folding | PlateSliderV3_M-2 | MirrorSliderBody_MidPlateV2-2": [
+   0.2083,
+   "fold 104.1"
+  ],
+  "folding | PlateSliderV3_M-2 | Magnet 6x2 N52-1": [
+   5.0387,
+   "fold 104.1"
+  ],
+  "folding | PlateSliderV3_M-2 | Magnet 10x3x2 N52-1": [
+   2.85,
+   "fold 96.0"
+  ],
+  "folding | PlateSliderV3_M-2 | BoltGuide-1": [
+   0.6,
+   "fold 0.0"
+  ],
+  "folding | PlateSliderV3_M-2 | IgliCoating-6": [
+   0.1,
+   "fold 0.0"
+  ],
+  "folding | PlateSliderV3_M-2 | M3x25-2": [
+   6.1085,
+   "fold 104.1"
+  ],
+  "folding | PlateSliderV3_M-2 | M3x25-1": [
+   1.8046,
+   "fold 92.0"
+  ],
+  "folding | SliderSpacer-1 | MirrorSliderBody_MidPlateV2-2": [
+   0.4989,
+   "fold 104.1"
+  ],
+  "folding | SliderSpacer-1 | SliderBody_MidPlateV2-1": [
+   0.4989,
+   "fold 104.1"
+  ],
+  "folding | SliderSpacer-1 | BoltGuide-1": [
+   0.7108,
+   "fold 35.0"
+  ],
+  "folding | M2.5x16-1 | BoltGuide-1": [
+   2.1863,
+   "fold 35.0"
+  ],
+  "folding | M2.5x16-1 | MirrorSliderBody_OutPlateV2-2": [
+   0.5,
+   "fold 65.0"
+  ],
+  "folding | M2.5x16-1 | MirrorSliderBody_MidPlateV2-2": [
+   0.8447,
+   "fold 104.1"
+  ],
+  "folding | M2.5x16-1 | SliderBody_MidPlateV2-1": [
+   1.8294,
+   "fold 104.1"
+  ],
+  "folding | PlateSliderV3-4 | FrontSpacer-1": [
+   0.5151,
+   "fold 104.1"
+  ],
+  "folding | PlateSliderV3-4 | FrontLock-1": [
+   1.3194,
+   "fold 104.1"
+  ],
+  "folding | PlateSliderV3_M-2 | FrontSpacer-2": [
+   0.5151,
+   "fold 104.1"
+  ],
+  "folding | PlateSliderV3_M-2 | FrontLock-1": [
+   1.3194,
+   "fold 104.1"
+  ],
+  "folding | PlateSliderV3-4 | StopDowel3x24-5": [
+   1.9598,
+   "fold 104.1"
+  ],
+  "folding | PlateSliderV3_M-2 | StopDowel3x24-5": [
+   1.9598,
+   "fold 104.1"
+  ],
+  "folding | M2.5x16-1 | IgliCoating-6": [
+   0.2,
+   "fold 65.0"
+  ],
+  "folding | SliderSpacer-1 | FrontLock-1": [
+   1.1554,
+   "fold 104.1"
+  ],
+  "folding | M2.5x16-1 | FrontSpacer-2": [
+   2.1095,
+   "fold 104.0"
+  ],
+  "folding | M2.5x16-1 | FrontSpacer-1": [
+   3.1095,
+   "fold 104.0"
+  ],
+  "folding | M2.5x16-1 | FrontLock-1": [
+   2.7762,
+   "fold 104.1"
+  ],
+  "folding | SliderSpacer-1 | M3x25-1": [
+   2.8177,
+   "fold 104.1"
+  ],
+  "folding | M2.5x16-1 | M3x25-1": [
+   3.3639,
+   "fold 104.1"
+  ],
+  "cocking | PlateSliderV3-4 | Magnet 6x2 N52-1": [
+   13.6508,
+   "upright x -39.9"
+  ],
+  "cocking | PlateSliderV3-4 | Magnet 10x3x2 N52-1": [
+   11.0872,
+   "upright x -39.9"
+  ],
+  "cocking | PlateSliderV3-4 | SliderBody_MidPlateV2-1": [
+   0.35,
+   "upright x -39.9"
+  ],
+  "cocking | PlateSliderV3-4 | SliderBody_OutPlateV2-1": [
+   0.4,
+   "upright x -39.9"
+  ],
+  "cocking | PlateSliderV3-4 | BoltGuide-1": [
+   0.6,
+   "upright x -39.9"
+  ],
+  "cocking | PlateSliderV3-4 | IgliCoating-1": [
+   0.1,
+   "upright x -39.9"
+  ],
+  "cocking | PlateSliderV3-4 | M3x25-2": [
+   18.8078,
+   "upright x -39.9"
+  ],
+  "cocking | PlateSliderV3-4 | M3x25-1": [
+   20.7419,
+   "upright x -39.9"
+  ],
+  "cocking | PlateSliderV3_M-2 | MirrorSliderBody_OutPlateV2-2": [
+   0.4,
+   "upright x -39.9"
+  ],
+  "cocking | PlateSliderV3_M-2 | MirrorSliderBody_MidPlateV2-2": [
+   0.35,
+   "upright x -39.9"
+  ],
+  "cocking | PlateSliderV3_M-2 | Magnet 6x2 N52-1": [
+   13.6508,
+   "upright x -39.9"
+  ],
+  "cocking | PlateSliderV3_M-2 | Magnet 10x3x2 N52-1": [
+   11.0872,
+   "upright x -39.9"
+  ],
+  "cocking | PlateSliderV3_M-2 | BoltGuide-1": [
+   0.6,
+   "upright x -39.9"
+  ],
+  "cocking | PlateSliderV3_M-2 | IgliCoating-6": [
+   0.1,
+   "upright x -39.9"
+  ],
+  "cocking | PlateSliderV3_M-2 | M3x25-2": [
+   17.5809,
+   "upright x -39.9"
+  ],
+  "cocking | PlateSliderV3_M-2 | M3x25-1": [
+   19.5127,
+   "upright x -39.9"
+  ],
+  "cocking | SliderSpacer-1 | MirrorSliderBody_MidPlateV2-2": [
+   4.2754,
+   "upright x -39.9"
+  ],
+  "cocking | SliderSpacer-1 | SliderBody_MidPlateV2-1": [
+   4.2754,
+   "upright x -39.9"
+  ],
+  "cocking | SliderSpacer-1 | BoltGuide-1": [
+   3.6191,
+   "upright x -39.9"
+  ],
+  "cocking | M2.5x16-1 | BoltGuide-1": [
+   5.0935,
+   "upright x -39.9"
+  ],
+  "cocking | PlateSliderV3-4 | 25mm Limb-2": [
+   64.8163,
+   "upright x -60.0"
+  ],
+  "cocking | PlateSliderV3-4 | 25mm Limb-1": [
+   64.8262,
+   "upright x -60.0"
+  ],
+  "cocking | PlateSliderV3_M-2 | 25mm Limb-4": [
+   64.9162,
+   "upright x -60.0"
+  ],
+  "cocking | PlateSliderV3_M-2 | 25mm Limb-3": [
+   64.9261,
+   "upright x -60.0"
+  ],
+  "cocking | SliderSpacer-1 | 25mm Limb-3": [
+   71.0429,
+   "upright x -60.0"
+  ],
+  "cocking | SliderSpacer-1 | 25mm Limb-1": [
+   70.943,
+   "upright x -60.0"
+  ],
+  "cocking | M2.5x16-1 | 25mm Limb-3": [
+   65.1194,
+   "upright x -60.0"
+  ],
+  "cocking | M2.5x16-1 | 25mm Limb-1": [
+   66.5796,
+   "upright x -60.0"
+  ],
+  "cocking | PlateSliderV3-4 | SliderBody_MidPlate2-1": [
+   0.5494,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3-4 | Sear-1": [
+   4.7988,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3-4 | NutV2-1": [
+   0.6875,
+   "upright x -180.8"
+  ],
+  "cocking | PlateSliderV3-4 | TriggerLeft-1": [
+   8.7335,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3-4 | TriggerPivotPin-1": [
+   2.6997,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3-4 | TriggerPivotPin-2": [
+   6.2419,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3-4 | TriggerReleaseBlock-1": [
+   9.9344,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3-4 | StopDowel3x24-2": [
+   4.2837,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3-4 | 3x10 Dowel-1": [
+   6.7245,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3-4 | NutStopSleeve-1": [
+   2.5701,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3-4 | Tensioner-1": [
+   10.7613,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3_M-2 | SliderBody_MidPlate2-2": [
+   0.5494,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3_M-2 | Sear-1": [
+   4.7988,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3_M-2 | NutV2-1": [
+   0.6875,
+   "upright x -180.8"
+  ],
+  "cocking | PlateSliderV3_M-2 | TriggerRight-1": [
+   8.7335,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3_M-2 | TriggerPivotPin-1": [
+   2.6997,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3_M-2 | TriggerPivotPin-2": [
+   6.2419,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3_M-2 | TriggerReleaseBlock-1": [
+   9.9344,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3_M-2 | StopDowel3x24-2": [
+   4.2837,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3_M-2 | 3x10 Dowel-1": [
+   6.7245,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3_M-2 | NutStopSleeve-1": [
+   2.5701,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3_M-2 | Tensioner-1": [
+   10.836,
+   "upright x -183.5"
+  ],
+  "cocking | SliderSpacer-1 | NutV2-1": [
+   1.1139,
+   "upright x -183.5"
+  ],
+  "cocking | M2.5x16-1 | NutV2-1": [
+   2.7691,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3-4 | SearRoller-1": [
+   12.3151,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3-4 | TriggerBlockDowel-1": [
+   11.1821,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3-4 | SafetyDetentWire-1": [
+   8.8965,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3-4 | M3x8-1": [
+   9.4426,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3_M-2 | SearRoller-1": [
+   12.3151,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3_M-2 | TriggerBlockDowel-1": [
+   11.1821,
+   "upright x -183.5"
+  ],
+  "cocking | PlateSliderV3_M-2 | StopBlock98A-1": [
+   13.2774,
+   "upright x -183.5"
+  ],
+  "folding pushed 0.10 | PlateSliderV3-4 | Magnet 6x2 N52-1": [
+   4.9425,
+   "fold 104.1 dy-0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3-4 | StopDowel3x24-5": [
+   1.9598,
+   "fold 104.1 dy+0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3-4 | Magnet 10x3x2 N52-1": [
+   2.75,
+   "fold 96.0 dy-0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3-4 | SliderBody_MidPlateV2-1": [
+   0.1232,
+   "fold 104.1 dy+0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3-4 | SliderBody_OutPlateV2-1": [
+   0.3,
+   "fold 70.0 dy+0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3-4 | FrontSpacer-1": [
+   0.5151,
+   "fold 104.1 dy+0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3-4 | BoltGuide-1": [
+   0.5,
+   "fold 70.0 dy-0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3-4 | FrontLock-1": [
+   1.2848,
+   "fold 104.1 dy-0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3-4 | M3x25-1": [
+   1.8046,
+   "fold 92.0 dy+0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3-4 | IgliCoating-1": [
+   0.0,
+   "fold 70.0 dy+0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3-4 | M3x25-2": [
+   7.2918,
+   "fold 104.1 dy+0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3_M-2 | FrontSpacer-2": [
+   0.5151,
+   "fold 104.1 dy+0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3_M-2 | MirrorSliderBody_OutPlateV2-2": [
+   0.3,
+   "fold 70.0 dy-0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3_M-2 | MirrorSliderBody_MidPlateV2-2": [
+   0.1232,
+   "fold 104.1 dy-0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3_M-2 | Magnet 6x2 N52-1": [
+   4.9425,
+   "fold 104.1 dy+0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3_M-2 | StopDowel3x24-5": [
+   1.9598,
+   "fold 104.1 dy+0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3_M-2 | Magnet 10x3x2 N52-1": [
+   2.75,
+   "fold 96.0 dy+0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3_M-2 | BoltGuide-1": [
+   0.5,
+   "fold 70.0 dy+0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3_M-2 | FrontLock-1": [
+   1.2848,
+   "fold 104.1 dy+0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3_M-2 | M3x25-1": [
+   1.8046,
+   "fold 92.0 dy+0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3_M-2 | IgliCoating-6": [
+   0.0,
+   "fold 70.0 dy-0.10"
+  ],
+  "folding pushed 0.10 | PlateSliderV3_M-2 | M3x25-2": [
+   6.0945,
+   "fold 104.1 dy-0.10"
+  ],
+  "folding pushed 0.10 | SliderSpacer-1 | MirrorSliderBody_MidPlateV2-2": [
+   0.4989,
+   "fold 104.1 dy+0.10"
+  ],
+  "folding pushed 0.10 | SliderSpacer-1 | SliderBody_MidPlateV2-1": [
+   0.4989,
+   "fold 104.1 dy+0.10"
+  ],
+  "folding pushed 0.10 | M2.5x16-1 | MirrorSliderBody_OutPlateV2-2": [
+   0.4,
+   "fold 70.0 dy-0.10"
+  ],
+  "folding pushed 0.10 | M2.5x16-1 | MirrorSliderBody_MidPlateV2-2": [
+   0.8316,
+   "fold 104.1 dy+0.10"
+  ],
+  "folding pushed 0.10 | M2.5x16-1 | SliderBody_MidPlateV2-1": [
+   1.8294,
+   "fold 104.1 dy+0.10"
+  ],
+  "folding pushed 0.10 | M2.5x16-1 | IgliCoating-6": [
+   0.1,
+   "fold 70.0 dy-0.10"
+  ],
+  "folding pushed 0.10 | SliderSpacer-1 | FrontLock-1": [
+   1.1554,
+   "fold 104.1 dy+0.10"
+  ],
+  "folding pushed 0.10 | M2.5x16-1 | FrontSpacer-2": [
+   2.1095,
+   "fold 104.0 dy+0.10"
+  ],
+  "folding pushed 0.10 | M2.5x16-1 | FrontSpacer-1": [
+   3.1095,
+   "fold 104.0 dy+0.10"
+  ],
+  "folding pushed 0.10 | M2.5x16-1 | FrontLock-1": [
+   2.7762,
+   "fold 104.1 dy+0.10"
+  ],
+  "folding pushed 0.10 | SliderSpacer-1 | M3x25-1": [
+   2.8177,
+   "fold 104.1 dy+0.10"
+  ],
+  "folding pushed 0.10 | M2.5x16-1 | M3x25-1": [
+   3.3639,
+   "fold 104.1 dy+0.10"
+  ]
+ },
+ "touch": [
+  [
+   "fold 70.0 dy+0.10",
+   "PlateSliderV3-4",
+   "IgliCoating-1"
+  ],
+  [
+   "fold 75.0 dy+0.10",
+   "PlateSliderV3-4",
+   "IgliCoating-1"
+  ],
+  [
+   "fold 80.0 dy+0.10",
+   "PlateSliderV3-4",
+   "IgliCoating-1"
+  ],
+  [
+   "fold 82.0 dy+0.10",
+   "PlateSliderV3-4",
+   "IgliCoating-1"
+  ],
+  [
+   "fold 84.0 dy+0.10",
+   "PlateSliderV3-4",
+   "IgliCoating-1"
+  ],
+  [
+   "fold 86.0 dy+0.10",
+   "PlateSliderV3-4",
+   "IgliCoating-1"
+  ],
+  [
+   "fold 88.0 dy+0.10",
+   "PlateSliderV3-4",
+   "IgliCoating-1"
+  ],
+  [
+   "fold 90.0 dy+0.10",
+   "PlateSliderV3-4",
+   "IgliCoating-1"
+  ],
+  [
+   "fold 92.0 dy+0.10",
+   "PlateSliderV3-4",
+   "IgliCoating-1"
+  ],
+  [
+   "fold 94.0 dy+0.10",
+   "PlateSliderV3-4",
+   "IgliCoating-1"
+  ],
+  [
+   "fold 96.0 dy+0.10",
+   "PlateSliderV3-4",
+   "IgliCoating-1"
+  ],
+  [
+   "fold 98.0 dy+0.10",
+   "PlateSliderV3-4",
+   "IgliCoating-1"
+  ],
+  [
+   "fold 100.0 dy+0.10",
+   "PlateSliderV3-4",
+   "IgliCoating-1"
+  ],
+  [
+   "fold 102.0 dy+0.10",
+   "PlateSliderV3-4",
+   "IgliCoating-1"
+  ],
+  [
+   "fold 104.0 dy+0.10",
+   "PlateSliderV3-4",
+   "IgliCoating-1"
+  ],
+  [
+   "fold 104.1 dy+0.10",
+   "PlateSliderV3-4",
+   "IgliCoating-1"
+  ],
+  [
+   "fold 70.0 dy-0.10",
+   "PlateSliderV3_M-2",
+   "IgliCoating-6"
+  ],
+  [
+   "fold 75.0 dy-0.10",
+   "PlateSliderV3_M-2",
+   "IgliCoating-6"
+  ],
+  [
+   "fold 80.0 dy-0.10",
+   "PlateSliderV3_M-2",
+   "IgliCoating-6"
+  ],
+  [
+   "fold 82.0 dy-0.10",
+   "PlateSliderV3_M-2",
+   "IgliCoating-6"
+  ],
+  [
+   "fold 84.0 dy-0.10",
+   "PlateSliderV3_M-2",
+   "IgliCoating-6"
+  ],
+  [
+   "fold 86.0 dy-0.10",
+   "PlateSliderV3_M-2",
+   "IgliCoating-6"
+  ],
+  [
+   "fold 88.0 dy-0.10",
+   "PlateSliderV3_M-2",
+   "IgliCoating-6"
+  ],
+  [
+   "fold 90.0 dy-0.10",
+   "PlateSliderV3_M-2",
+   "IgliCoating-6"
+  ],
+  [
+   "fold 92.0 dy-0.10",
+   "PlateSliderV3_M-2",
+   "IgliCoating-6"
+  ],
+  [
+   "fold 94.0 dy-0.10",
+   "PlateSliderV3_M-2",
+   "IgliCoating-6"
+  ],
+  [
+   "fold 96.0 dy-0.10",
+   "PlateSliderV3_M-2",
+   "IgliCoating-6"
+  ],
+  [
+   "fold 98.0 dy-0.10",
+   "PlateSliderV3_M-2",
+   "IgliCoating-6"
+  ],
+  [
+   "fold 100.0 dy-0.10",
+   "PlateSliderV3_M-2",
+   "IgliCoating-6"
+  ],
+  [
+   "fold 102.0 dy-0.10",
+   "PlateSliderV3_M-2",
+   "IgliCoating-6"
+  ],
+  [
+   "fold 104.0 dy-0.10",
+   "PlateSliderV3_M-2",
+   "IgliCoating-6"
+  ],
+  [
+   "fold 104.1 dy-0.10",
+   "PlateSliderV3_M-2",
+   "IgliCoating-6"
+  ]
+ ],
+ "band": [
+  [
+   "A. Slider-1/FrontSpacer-2",
+   "-7.75 to -8.10",
+   [
+    -10.5,
+    -7.5
+   ]
+  ],
+  [
+   "A. Slider-1/FrontSpacer-2",
+   "-10.00 to -10.10",
+   [
+    -10.5,
+    -7.5
+   ]
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "-7.75 to -8.10",
+   [
+    -10.5,
+    -7.5
+   ]
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "-10.00 to -10.10",
+   [
+    -10.5,
+    -7.5
+   ]
+  ],
+  [
+   "A. Slider-1/StopDowel3x24-5",
+   "+7.75 to +8.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/StopDowel3x24-5",
+   "-7.75 to -8.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/StopDowel3x24-5",
+   "+10.00 to +10.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/StopDowel3x24-5",
+   "-10.00 to -10.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "+7.75 to +8.10",
+   [
+    7.5,
+    10.5
+   ]
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "+10.00 to +10.10",
+   [
+    7.5,
+    10.5
+   ]
+  ],
+  [
+   "A. Slider-1/FrontSpacer-1",
+   "+7.75 to +8.10",
+   [
+    7.5,
+    10.5
+   ]
+  ],
+  [
+   "A. Slider-1/FrontSpacer-1",
+   "+10.00 to +10.10",
+   [
+    7.5,
+    10.5
+   ]
+  ],
+  [
+   "A. Slider-1/5x33 Dowel-2",
+   "+7.75 to +8.10",
+   [
+    -16.9,
+    17.5
+   ]
+  ],
+  [
+   "A. Slider-1/5x33 Dowel-2",
+   "-7.75 to -8.10",
+   [
+    -16.9,
+    17.5
+   ]
+  ],
+  [
+   "A. Slider-1/5x33 Dowel-2",
+   "+10.00 to +10.10",
+   [
+    -16.9,
+    17.5
+   ]
+  ],
+  [
+   "A. Slider-1/5x33 Dowel-2",
+   "-10.00 to -10.10",
+   [
+    -16.9,
+    17.5
+   ]
+  ],
+  [
+   "A. Slider-1/M3x25-1",
+   "+7.75 to +8.10",
+   [
+    -12.5,
+    15.5
+   ]
+  ],
+  [
+   "A. Slider-1/M3x25-1",
+   "-7.75 to -8.10",
+   [
+    -12.5,
+    15.5
+   ]
+  ],
+  [
+   "A. Slider-1/M3x25-1",
+   "+10.00 to +10.10",
+   [
+    -12.5,
+    15.5
+   ]
+  ],
+  [
+   "A. Slider-1/M3x25-1",
+   "-10.00 to -10.10",
+   [
+    -12.5,
+    15.5
+   ]
+  ],
+  [
+   "A. Slider-1/3x33 Dowel-1",
+   "+7.75 to +8.10",
+   [
+    -16.8,
+    17.5
+   ]
+  ],
+  [
+   "A. Slider-1/3x33 Dowel-1",
+   "-7.75 to -8.10",
+   [
+    -16.8,
+    17.5
+   ]
+  ],
+  [
+   "A. Slider-1/3x33 Dowel-1",
+   "+10.00 to +10.10",
+   [
+    -16.8,
+    17.5
+   ]
+  ],
+  [
+   "A. Slider-1/3x33 Dowel-1",
+   "-10.00 to -10.10",
+   [
+    -16.8,
+    17.5
+   ]
+  ],
+  [
+   "A. Slider-1/3x7.5 Dowel-1",
+   "+7.75 to +8.10",
+   [
+    2.6,
+    10.1
+   ]
+  ],
+  [
+   "A. Slider-1/3x7.5 Dowel-1",
+   "+10.00 to +10.10",
+   [
+    2.6,
+    10.1
+   ]
+  ],
+  [
+   "A. Slider-1/TriggerPivotPin-1",
+   "+7.75 to +8.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/TriggerPivotPin-1",
+   "-7.75 to -8.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/TriggerPivotPin-1",
+   "+10.00 to +10.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/TriggerPivotPin-1",
+   "-10.00 to -10.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/3x7.5 Dowel-2",
+   "-7.75 to -8.10",
+   [
+    -10.1,
+    -2.6
+   ]
+  ],
+  [
+   "A. Slider-1/3x7.5 Dowel-2",
+   "-10.00 to -10.10",
+   [
+    -10.1,
+    -2.6
+   ]
+  ],
+  [
+   "A. Slider-1/TriggerPivotPin-2",
+   "+7.75 to +8.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/TriggerPivotPin-2",
+   "-7.75 to -8.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/TriggerPivotPin-2",
+   "+10.00 to +10.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/TriggerPivotPin-2",
+   "-10.00 to -10.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/TriggerPivotPin-3",
+   "+7.75 to +8.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/TriggerPivotPin-3",
+   "-7.75 to -8.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/TriggerPivotPin-3",
+   "+10.00 to +10.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/TriggerPivotPin-3",
+   "-10.00 to -10.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/StopDowel3x24-2",
+   "+7.75 to +8.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/StopDowel3x24-2",
+   "-7.75 to -8.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/StopDowel3x24-2",
+   "+10.00 to +10.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/StopDowel3x24-2",
+   "-10.00 to -10.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/EccentricBush-2",
+   "-7.75 to -8.10",
+   [
+    -12.5,
+    -5.5
+   ]
+  ],
+  [
+   "A. Slider-1/EccentricBush-2",
+   "-10.00 to -10.10",
+   [
+    -12.5,
+    -5.5
+   ]
+  ],
+  [
+   "A. Slider-1/StopPin2x24-3",
+   "+7.75 to +8.10",
+   [
+    -12.5,
+    12.5
+   ]
+  ],
+  [
+   "A. Slider-1/StopPin2x24-3",
+   "-7.75 to -8.10",
+   [
+    -12.5,
+    12.5
+   ]
+  ],
+  [
+   "A. Slider-1/StopPin2x24-3",
+   "+10.00 to +10.10",
+   [
+    -12.5,
+    12.5
+   ]
+  ],
+  [
+   "A. Slider-1/StopPin2x24-3",
+   "-10.00 to -10.10",
+   [
+    -12.5,
+    12.5
+   ]
+  ],
+  [
+   "A. Slider-1/SafetyBolt-1",
+   "+7.75 to +8.10",
+   [
+    -14.5,
+    17.5
+   ]
+  ],
+  [
+   "A. Slider-1/SafetyBolt-1",
+   "-7.75 to -8.10",
+   [
+    -14.5,
+    17.5
+   ]
+  ],
+  [
+   "A. Slider-1/SafetyBolt-1",
+   "+10.00 to +10.10",
+   [
+    -14.5,
+    17.5
+   ]
+  ],
+  [
+   "A. Slider-1/SafetyBolt-1",
+   "-10.00 to -10.10",
+   [
+    -14.5,
+    17.5
+   ]
+  ],
+  [
+   "A. Slider-1/StopDowel3x24-4",
+   "+7.75 to +8.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/StopDowel3x24-4",
+   "-7.75 to -8.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/StopDowel3x24-4",
+   "+10.00 to +10.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/StopDowel3x24-4",
+   "-10.00 to -10.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/EccentricBush-1",
+   "+7.75 to +8.10",
+   [
+    5.5,
+    12.5
+   ]
+  ],
+  [
+   "A. Slider-1/EccentricBush-1",
+   "+10.00 to +10.10",
+   [
+    5.5,
+    12.5
+   ]
+  ],
+  [
+   "A. Slider-1/SafetyStopBolt-1",
+   "+7.75 to +8.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/SafetyStopBolt-1",
+   "-7.75 to -8.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/SafetyStopBolt-1",
+   "+10.00 to +10.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Slider-1/SafetyStopBolt-1",
+   "-10.00 to -10.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Riser-1/M4x18-2",
+   "+7.75 to +8.10",
+   [
+    -0.39,
+    9.29
+   ]
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "-7.75 to -8.10",
+   [
+    -133.36,
+    -3.09
+   ]
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "-10.00 to -10.10",
+   [
+    -133.36,
+    -3.09
+   ]
+  ],
+  [
+   "A. Riser-1/M4x18-5",
+   "-7.75 to -8.10",
+   [
+    -9.39,
+    0.29
+   ]
+  ],
+  [
+   "A. Riser-1/M4x18-6",
+   "-10.00 to -10.10",
+   [
+    -18.39,
+    -8.71
+   ]
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "+7.75 to +8.10",
+   [
+    2.99,
+    133.26
+   ]
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "+10.00 to +10.10",
+   [
+    2.99,
+    133.26
+   ]
+  ],
+  [
+   "A. Riser-1/M4x18-4",
+   "+10.00 to +10.10",
+   [
+    8.61,
+    18.29
+   ]
+  ],
+  [
+   "A. Riser-1/M4x18-3",
+   "+7.75 to +8.10",
+   [
+    -0.39,
+    9.29
+   ]
+  ],
+  [
+   "A. Riser-1/M4x18-7",
+   "-7.75 to -8.10",
+   [
+    -9.39,
+    0.29
+   ]
+  ],
+  [
+   "A. Riser-1/M4x18-8",
+   "-10.00 to -10.10",
+   [
+    -18.39,
+    -8.71
+   ]
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "-7.75 to -8.10",
+   [
+    -133.36,
+    -3.09
+   ]
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "-10.00 to -10.10",
+   [
+    -133.36,
+    -3.09
+   ]
+  ],
+  [
+   "A. Riser-1/M4x12 Countersunk-2",
+   "-7.75 to -8.10",
+   [
+    -10.4,
+    -0.2
+   ]
+  ],
+  [
+   "A. Riser-1/M4x12 Countersunk-2",
+   "-10.00 to -10.10",
+   [
+    -10.4,
+    -0.2
+   ]
+  ],
+  [
+   "A. Riser-1/RiserLeft-1",
+   "+7.75 to +8.10",
+   [
+    0.2,
+    88.06
+   ]
+  ],
+  [
+   "A. Riser-1/RiserLeft-1",
+   "+10.00 to +10.10",
+   [
+    0.2,
+    88.06
+   ]
+  ],
+  [
+   "A. Riser-1/RiserRight-1",
+   "-7.75 to -8.10",
+   [
+    -88.16,
+    -0.3
+   ]
+  ],
+  [
+   "A. Riser-1/RiserRight-1",
+   "-10.00 to -10.10",
+   [
+    -88.16,
+    -0.3
+   ]
+  ],
+  [
+   "A. Riser-1/RiserClamp-1",
+   "+7.75 to +8.10",
+   [
+    -22.16,
+    22.06
+   ]
+  ],
+  [
+   "A. Riser-1/RiserClamp-1",
+   "-7.75 to -8.10",
+   [
+    -22.16,
+    22.06
+   ]
+  ],
+  [
+   "A. Riser-1/RiserClamp-1",
+   "+10.00 to +10.10",
+   [
+    -22.16,
+    22.06
+   ]
+  ],
+  [
+   "A. Riser-1/RiserClamp-1",
+   "-10.00 to -10.10",
+   [
+    -22.16,
+    22.06
+   ]
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "+7.75 to +8.10",
+   [
+    2.99,
+    133.26
+   ]
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "+10.00 to +10.10",
+   [
+    2.99,
+    133.26
+   ]
+  ],
+  [
+   "A. Riser-1/M4x18-1",
+   "+10.00 to +10.10",
+   [
+    8.61,
+    18.29
+   ]
+  ],
+  [
+   "A. Riser-1/M4x12 Countersunk-1",
+   "+7.75 to +8.10",
+   [
+    0.1,
+    10.3
+   ]
+  ],
+  [
+   "A. Riser-1/M4x12 Countersunk-1",
+   "+10.00 to +10.10",
+   [
+    0.1,
+    10.3
+   ]
+  ],
+  [
+   "A. Handles-1/M4x30-3",
+   "+7.75 to +8.10",
+   [
+    -15.6,
+    18.4
+   ]
+  ],
+  [
+   "A. Handles-1/M4x30-3",
+   "-7.75 to -8.10",
+   [
+    -15.6,
+    18.4
+   ]
+  ],
+  [
+   "A. Handles-1/M4x30-3",
+   "+10.00 to +10.10",
+   [
+    -15.6,
+    18.4
+   ]
+  ],
+  [
+   "A. Handles-1/M4x30-3",
+   "-10.00 to -10.10",
+   [
+    -15.6,
+    18.4
+   ]
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "+10.00 to +10.10",
+   [
+    9.95,
+    23.84
+   ]
+  ],
+  [
+   "A. Handles-1/M4x30-1",
+   "+7.75 to +8.10",
+   [
+    -15.6,
+    18.4
+   ]
+  ],
+  [
+   "A. Handles-1/M4x30-1",
+   "-7.75 to -8.10",
+   [
+    -15.6,
+    18.4
+   ]
+  ],
+  [
+   "A. Handles-1/M4x30-1",
+   "+10.00 to +10.10",
+   [
+    -15.6,
+    18.4
+   ]
+  ],
+  [
+   "A. Handles-1/M4x30-1",
+   "-10.00 to -10.10",
+   [
+    -15.6,
+    18.4
+   ]
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "-10.00 to -10.10",
+   [
+    -23.94,
+    -10.05
+   ]
+  ],
+  [
+   "A. Handles-1/BoltHoldBracket-1",
+   "+7.75 to +8.10",
+   [
+    -7.55,
+    9.95
+   ]
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "+10.00 to +10.10",
+   [
+    9.95,
+    23.84
+   ]
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "+7.75 to +8.10",
+   [
+    -52.5,
+    52.4
+   ]
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "-7.75 to -8.10",
+   [
+    -52.5,
+    52.4
+   ]
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "+10.00 to +10.10",
+   [
+    -52.5,
+    52.4
+   ]
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "-10.00 to -10.10",
+   [
+    -52.5,
+    52.4
+   ]
+  ],
+  [
+   "A. Handles-1/M4x30-7",
+   "+7.75 to +8.10",
+   [
+    -17.0,
+    17.0
+   ]
+  ],
+  [
+   "A. Handles-1/M4x30-7",
+   "-7.75 to -8.10",
+   [
+    -17.0,
+    17.0
+   ]
+  ],
+  [
+   "A. Handles-1/M4x30-7",
+   "+10.00 to +10.10",
+   [
+    -17.0,
+    17.0
+   ]
+  ],
+  [
+   "A. Handles-1/M4x30-7",
+   "-10.00 to -10.10",
+   [
+    -17.0,
+    17.0
+   ]
+  ],
+  [
+   "A. Handles-1/HandleLinkLong-1",
+   "+10.00 to +10.10",
+   [
+    9.35,
+    14.53
+   ]
+  ],
+  [
+   "A. Handles-1/HandleBowPiece-1",
+   "+7.75 to +8.10",
+   [
+    -20.52,
+    20.42
+   ]
+  ],
+  [
+   "A. Handles-1/HandleBowPiece-1",
+   "-7.75 to -8.10",
+   [
+    -20.52,
+    20.42
+   ]
+  ],
+  [
+   "A. Handles-1/HandleBowPiece-1",
+   "+10.00 to +10.10",
+   [
+    -20.52,
+    20.42
+   ]
+  ],
+  [
+   "A. Handles-1/HandleBowPiece-1",
+   "-10.00 to -10.10",
+   [
+    -20.52,
+    20.42
+   ]
+  ],
+  [
+   "A. Handles-1/HandleBoneRight-1",
+   "-7.75 to -8.10",
+   [
+    -24.67,
+    -0.37
+   ]
+  ],
+  [
+   "A. Handles-1/HandleBoneRight-1",
+   "-10.00 to -10.10",
+   [
+    -24.67,
+    -0.37
+   ]
+  ],
+  [
+   "A. Handles-1/HandleWoodLeft-1",
+   "+7.75 to +8.10",
+   [
+    5.09,
+    22.78
+   ]
+  ],
+  [
+   "A. Handles-1/HandleWoodLeft-1",
+   "+10.00 to +10.10",
+   [
+    5.09,
+    22.78
+   ]
+  ],
+  [
+   "A. Handles-1/HandleLinkLong-2",
+   "-10.00 to -10.10",
+   [
+    -14.63,
+    -9.45
+   ]
+  ],
+  [
+   "A. Handles-1/HandlePinShort-1",
+   "+7.75 to +8.10",
+   [
+    -9.05,
+    8.95
+   ]
+  ],
+  [
+   "A. Handles-1/HandlePinShort-1",
+   "-7.75 to -8.10",
+   [
+    -9.05,
+    8.95
+   ]
+  ],
+  [
+   "A. Handles-1/HandlePinShort-2",
+   "+7.75 to +8.10",
+   [
+    -9.05,
+    8.95
+   ]
+  ],
+  [
+   "A. Handles-1/HandlePinShort-2",
+   "-7.75 to -8.10",
+   [
+    -9.05,
+    8.95
+   ]
+  ],
+  [
+   "A. Handles-1/HandlePinLong-1",
+   "+7.75 to +8.10",
+   [
+    -15.05,
+    14.95
+   ]
+  ],
+  [
+   "A. Handles-1/HandlePinLong-1",
+   "-7.75 to -8.10",
+   [
+    -15.05,
+    14.95
+   ]
+  ],
+  [
+   "A. Handles-1/HandlePinLong-1",
+   "+10.00 to +10.10",
+   [
+    -15.05,
+    14.95
+   ]
+  ],
+  [
+   "A. Handles-1/HandlePinLong-1",
+   "-10.00 to -10.10",
+   [
+    -15.05,
+    14.95
+   ]
+  ],
+  [
+   "A. Handles-1/HandlePinLong-2",
+   "+7.75 to +8.10",
+   [
+    -15.05,
+    14.95
+   ]
+  ],
+  [
+   "A. Handles-1/HandlePinLong-2",
+   "-7.75 to -8.10",
+   [
+    -15.05,
+    14.95
+   ]
+  ],
+  [
+   "A. Handles-1/HandlePinLong-2",
+   "+10.00 to +10.10",
+   [
+    -15.05,
+    14.95
+   ]
+  ],
+  [
+   "A. Handles-1/HandlePinLong-2",
+   "-10.00 to -10.10",
+   [
+    -15.05,
+    14.95
+   ]
+  ],
+  [
+   "A. Handles-1/HandleBoneLeft-1",
+   "+7.75 to +8.10",
+   [
+    0.27,
+    24.42
+   ]
+  ],
+  [
+   "A. Handles-1/HandleBoneLeft-1",
+   "+10.00 to +10.10",
+   [
+    0.27,
+    24.42
+   ]
+  ],
+  [
+   "A. Handles-1/HandleWoodRight-1",
+   "-7.75 to -8.10",
+   [
+    -22.88,
+    -5.03
+   ]
+  ],
+  [
+   "A. Handles-1/HandleWoodRight-1",
+   "-10.00 to -10.10",
+   [
+    -22.88,
+    -5.03
+   ]
+  ],
+  [
+   "A. Handles-1/HandleLever-1",
+   "+10.00 to +10.10",
+   [
+    9.45,
+    15.34
+   ]
+  ],
+  [
+   "A. Handles-1/6x20 Dowel M4 Tapped-1",
+   "+7.75 to +8.10",
+   [
+    -7.55,
+    12.45
+   ]
+  ],
+  [
+   "A. Handles-1/6x20 Dowel M4 Tapped-1",
+   "+10.00 to +10.10",
+   [
+    -7.55,
+    12.45
+   ]
+  ],
+  [
+   "A. Handles-1/M6x18-1",
+   "+10.00 to +10.10",
+   [
+    9.95,
+    19.95
+   ]
+  ],
+  [
+   "A. Handles-1/M6x18-3",
+   "-10.00 to -10.10",
+   [
+    -20.05,
+    -10.05
+   ]
+  ],
+  [
+   "A. Handles-1/HandleKey-1",
+   "+7.75 to +8.10",
+   [
+    -14.45,
+    14.35
+   ]
+  ],
+  [
+   "A. Handles-1/HandleKey-1",
+   "-7.75 to -8.10",
+   [
+    -14.45,
+    14.35
+   ]
+  ],
+  [
+   "A. Handles-1/HandleKey-1",
+   "+10.00 to +10.10",
+   [
+    -14.45,
+    14.35
+   ]
+  ],
+  [
+   "A. Handles-1/HandleKey-1",
+   "-10.00 to -10.10",
+   [
+    -14.45,
+    14.35
+   ]
+  ],
+  [
+   "A. Handles-1/M4x6 FlangeButton-1",
+   "+7.75 to +8.10",
+   [
+    6.45,
+    14.65
+   ]
+  ],
+  [
+   "A. Handles-1/M4x6 FlangeButton-1",
+   "+10.00 to +10.10",
+   [
+    6.45,
+    14.65
+   ]
+  ],
+  [
+   "A. Handles-1/4x16 Dowel-1",
+   "+7.75 to +8.10",
+   [
+    -3.55,
+    12.45
+   ]
+  ],
+  [
+   "A. Handles-1/4x16 Dowel-1",
+   "+10.00 to +10.10",
+   [
+    -3.55,
+    12.45
+   ]
+  ],
+  [
+   "A. Handles-1/M3x10-1",
+   "-7.75 to -8.10",
+   [
+    -8.35,
+    4.65
+   ]
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "+7.75 to +8.10",
+   [
+    4.28,
+    16.9
+   ]
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "+10.00 to +10.10",
+   [
+    4.28,
+    16.9
+   ]
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "-7.75 to -8.10",
+   [
+    -16.9,
+    -4.28
+   ]
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "-10.00 to -10.10",
+   [
+    -16.9,
+    -4.28
+   ]
+  ],
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "+7.75 to +8.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "-7.75 to -8.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "+10.00 to +10.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "-10.00 to -10.10",
+   [
+    -12.0,
+    12.0
+   ]
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "+7.75 to +8.10",
+   [
+    -14.0,
+    14.0
+   ]
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "-7.75 to -8.10",
+   [
+    -14.0,
+    14.0
+   ]
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "+10.00 to +10.10",
+   [
+    -14.0,
+    14.0
+   ]
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "-10.00 to -10.10",
+   [
+    -14.0,
+    14.0
+   ]
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "+7.75 to +8.10",
+   [
+    -14.0,
+    14.0
+   ]
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "-7.75 to -8.10",
+   [
+    -14.0,
+    14.0
+   ]
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "+10.00 to +10.10",
+   [
+    -14.0,
+    14.0
+   ]
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "-10.00 to -10.10",
+   [
+    -14.0,
+    14.0
+   ]
+  ],
+  [
+   "A. Arm-1/3x31.4 Dowel-1",
+   "+7.75 to +8.10",
+   [
+    -15.7,
+    15.7
+   ]
+  ],
+  [
+   "A. Arm-1/3x31.4 Dowel-1",
+   "-7.75 to -8.10",
+   [
+    -15.7,
+    15.7
+   ]
+  ],
+  [
+   "A. Arm-1/3x31.4 Dowel-1",
+   "+10.00 to +10.10",
+   [
+    -15.7,
+    15.7
+   ]
+  ],
+  [
+   "A. Arm-1/3x31.4 Dowel-1",
+   "-10.00 to -10.10",
+   [
+    -15.7,
+    15.7
+   ]
+  ],
+  [
+   "A. Strings-1/LoadPrimaryString_ext-1",
+   "+7.75 to +8.10",
+   [
+    -119.4,
+    119.4
+   ]
+  ],
+  [
+   "A. Strings-1/LoadPrimaryString_ext-1",
+   "-7.75 to -8.10",
+   [
+    -119.4,
+    119.4
+   ]
+  ],
+  [
+   "A. Strings-1/LoadPrimaryString_ext-1",
+   "+10.00 to +10.10",
+   [
+    -119.4,
+    119.4
+   ]
+  ],
+  [
+   "A. Strings-1/LoadPrimaryString_ext-1",
+   "-10.00 to -10.10",
+   [
+    -119.4,
+    119.4
+   ]
+  ],
+  [
+   "BoltFletch-1",
+   "+7.75 to +8.10",
+   [
+    -9.29,
+    9.29
+   ]
+  ],
+  [
+   "BoltFletch-1",
+   "-7.75 to -8.10",
+   [
+    -9.29,
+    9.29
+   ]
+  ]
+ ],
+ "poses": 72,
+ "seconds": 1041
+}
