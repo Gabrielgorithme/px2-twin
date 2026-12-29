@@ -64,6 +64,86 @@
    "part": "FrontLimbHolder#2",
    "load_case": "dry_fire_EA300_E40",
    "why": "a 4 mm holder of 6061: since 12-29 it is 6 mm of 7075 with rounds and four M4 (POSTS-SCREWS-CAD); no picture until it is solved again (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "TopCylLimbRetainer#1",
+   "load_case": "latched_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); no picture until they are solved again. Judged in docs/handoffs/POST-ONE-KIND.md (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "TopCylLimbRetainer#1",
+   "load_case": "shot_154gr_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); no picture until they are solved again. Judged in docs/handoffs/POST-ONE-KIND.md (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "TopCylLimbRetainer#1",
+   "load_case": "dry_fire_EA300_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); no picture until they are solved again. Judged in docs/handoffs/POST-ONE-KIND.md (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "BottomCylLimbRetainer#1",
+   "load_case": "latched_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); no picture until they are solved again. Judged in docs/handoffs/POST-ONE-KIND.md (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "BottomCylLimbRetainer#1",
+   "load_case": "shot_154gr_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); no picture until they are solved again. Judged in docs/handoffs/POST-ONE-KIND.md (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "BottomCylLimbRetainer#1",
+   "load_case": "dry_fire_EA300_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); no picture until they are solved again. Judged in docs/handoffs/POST-ONE-KIND.md (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "TopCylLimbRetainer#3",
+   "load_case": "latched_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); no picture until they are solved again. Judged in docs/handoffs/POST-ONE-KIND.md (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "TopCylLimbRetainer#3",
+   "load_case": "shot_154gr_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); no picture until they are solved again. Judged in docs/handoffs/POST-ONE-KIND.md (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "TopCylLimbRetainer#3",
+   "load_case": "dry_fire_EA300_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); no picture until they are solved again. Judged in docs/handoffs/POST-ONE-KIND.md (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "BottomCylLimbRetainer#2",
+   "load_case": "latched_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); no picture until they are solved again. Judged in docs/handoffs/POST-ONE-KIND.md (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "BottomCylLimbRetainer#2",
+   "load_case": "shot_154gr_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); no picture until they are solved again. Judged in docs/handoffs/POST-ONE-KIND.md (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "BottomCylLimbRetainer#2",
+   "load_case": "dry_fire_EA300_E40",
+   "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); no picture until they are solved again. Judged in docs/handoffs/POST-ONE-KIND.md (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "RiserLeft#1",
+   "load_case": "latched_E40",
+   "why": "its one judged spot (26 to 31 MPa, u 0.07) lay in the front post's old seat, redrawn 12-29; the dry fire keeps its picture, marked older, until RISER-FLAT (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "RiserLeft#1",
+   "load_case": "shot_154gr_E40",
+   "why": "its one judged spot (26 to 31 MPa, u 0.07) lay in the front post's old seat, redrawn 12-29; the dry fire keeps its picture, marked older, until RISER-FLAT (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "RiserRight#1",
+   "load_case": "latched_E40",
+   "why": "its one judged spot (26 to 31 MPa, u 0.07) lay in the front post's old seat, redrawn 12-29; the dry fire keeps its picture, marked older, until RISER-FLAT (CAD-RESYNC-BOW)"
+  },
+  {
+   "part": "RiserRight#1",
+   "load_case": "shot_154gr_E40",
+   "why": "its one judged spot (26 to 31 MPa, u 0.07) lay in the front post's old seat, redrawn 12-29; the dry fire keeps its picture, marked older, until RISER-FLAT (CAD-RESYNC-BOW)"
   }
  ],
  "entries": [
@@ -268,7 +348,7 @@
    "part": "Tensioner#1",
    "sym_y": -0.05,
    "body": 0,
-   "fe_key": "7709db5da0ec1a80",
+   "fe_key": "f30d29475d4e6665",
    "load_case": "shot_190gr_1416N_chamfer",
    "case_group": "shot_peak",
    "allowable_MPa": 338.0,
@@ -374,7 +454,7 @@
    "part": "Tensioner#1",
    "sym_y": -0.05,
    "body": 0,
-   "fe_key": "b897453400d6d277",
+   "fe_key": "75c7d58856e9377c",
    "load_case": "latched_580N_chamfer",
    "case_group": "latched",
    "allowable_MPa": 338.0,
@@ -480,7 +560,7 @@
    "part": "Tensioner#1",
    "sym_y": -0.05,
    "body": 0,
-   "fe_key": "a82f979d8468e3b9",
+   "fe_key": "88edd35c603229f1",
    "load_case": "dry_fire_5050N_chamfer",
    "case_group": "dry_fire",
    "allowable_MPa": 460.0,

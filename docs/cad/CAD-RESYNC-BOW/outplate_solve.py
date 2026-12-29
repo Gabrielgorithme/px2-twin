@@ -1,4 +1,4 @@
-"""CAD-RESYNC-BOW: the outer plates' moving-load picture on his plate of 12-29 (hinge hole's edge round, lower front pin's hole, no leftover circle): docs/fe/plates1219's station case as it is,
+"""CAD-RESYNC-BOW: the outer plates' moving-load picture on his plate of 12-29 (hinge hole's edge round, lower front pin's hole, no leftover circle): docs/fe/plates1219's station case as it is but for its holes,
 on this task's STEP placed in frame B.
 
     python docs/cad/CAD-RESYNC-BOW/outplate_solve.py                 -> outplate_solve.json                       (Winder)
@@ -18,6 +18,10 @@ import numpy as np  # noqa: E402
 STEP, REC = HERE / "steps/SliderBody_OutPlateV2.step", REPO / "data/cad_sync/records/2026-12-29_resyncbow.json"
 
 
+# the holes that hold the plate on the body, read from the STEP: the M3 at (-202.5, 14.18) is gone, the lower front screw is a 3 mm pin at (9.5, 1.0)
+HOLES = [((-216.0, 13.2), 1.0, 0.06), ((-210.5, 12.25), 1.5, 0.06), ((-192.0, 22.4), 1.5, 0.06), ((10.3, 18.0), 1.6, 0.08), ((9.5, 1.0), 1.5, 0.06)]
+
+
 def plate(gmsh, sha=""):
     t = next(i for i in json.loads(REC.read_text(encoding="utf-8"))["parts"][STEP.stem]["instances"] if "Mirror" not in i["name"])["transform"]
     r, p, occ = np.array(t[:9]).reshape(3, 3).T, t[9:12], gmsh.model.occ
@@ -28,6 +32,7 @@ def plate(gmsh, sha=""):
 def point():
     """points plates1219's module at the 12-29 plate, and returns it"""
     P = importlib.import_module("plates1219")
+    P.BODY_HOLES_1220 = HOLES
     was = P.cases
 
     def cases():

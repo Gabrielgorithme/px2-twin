@@ -35,14 +35,41 @@ def source():
          "axle": {"dry_axle_N": dry["F_peak_N"], "dry_MPa": dry["sigma_peak_MPa"], "shot_axle_N": shot["F_peak_N"], "shot_MPa": shot["sigma_peak_MPa"], "from": "docs/axle_play/results.json, " + case.rstrip("|")},
          "tensioner": {"Ts_N": 5050.0, "rear_MPa": t["h 0.12"][0], "rear_coarser_MPa": t["h 0.25"][0], "from": "docs/dryfire/parts/chamfer.json sub.cad_light.rear (the part as saved in his CAD)"},
          "carriage": {"hook_N": 2 * q["load_N"][0], "lane_corner_MPa": q["lane_corner"]["MPa"], "hook_notch_MPa": q["hook_notch"]["MPa"], "from": "docs/cad/CARRIAGE-TOOTH-CAD/fe_final.json rows.R: 208.7 N back and 144.0 N inward a side, two densities; hook_N is the backward pull of both sides"}}
+    b, m = J("docs/fe/BOW-FINER-CHECKS/spots.json"), J("docs/cad/CAD-RESYNC-MOUNT/effort_src.json")
+    old, core, u = m["mount"], b["screw"]["cut out, 0.12 mm"]["highest 0.6 mm above, +- 0.1"], b["holder"]["rim 0.25"]["fatigue_u"][0]["value"]
+    s["knob"] = {"at_N_MPa": [old["knob"]["at_N_MPa"][0], [5050.0, round(b["groove"]["cut out, 0.25 mm"]["groove"][0]["value"], 1)]], "from": "docs/fe/BOW-FINER-CHECKS/spots.json: rope groove of the D18 knob, two cut-out meshes 3.4 % apart; at no load the screw's squeeze as CAD-RESYNC-MOUNT read it at the bore on a coarse mesh (reads high)"}
+    s["screw_core"] = {"at_N_MPa": [old["screw_core"]["at_N_MPa"][0], [5050.0, core]], "from": "docs/fe/BOW-FINER-CHECKS/spots.json: worst of the band 0.6 mm above the nut corner, finest cut-out (655 / 649 MPa on two meshes); at no load the squeeze alone, as before"}
+    s["holder"] = {"shot_clamp_N": m["holder"]["shot_clamp_N"], "shot_fatigue_u": u, "shot_fatigue_eq_MPa": round(338 * u, 1), "from": "docs/fe/BOW-FINER-CHECKS/spots.json: rim at 0.22 mm, last two meshes 1.4 % apart"}
     L = J("docs/cad/CAD-RESYNC-LAST/effort_src.json")["loads_N"]
     S, D, c, a, t = L["shot"], L["dry_fire"], s["clamp"], s["axle"], s["tensioner"]
     s["loads_N"] = L                                                               # the design table's own loads; the parts not here keep CAD-RESYNC-MOUNT's
     s["table"] = {"limb_tips": {"shot": round(c["round_shot_tension_MPa"] * S["pin"] / c["shot_axle_N"] / 338, 3), "dry_fire": round(c["dent_edge_dry_MPa"] * D["pin"] / c["dry_axle_N"] / 460, 3)},
                   "axle_pin": {"shot": round(a["shot_MPa"] * S["pin"] / a["shot_axle_N"] / 951.6, 3), "dry_fire": round(a["dry_MPa"] * D["pin"] / a["dry_axle_N"] / 3150, 3)},
-                  "tensioner": {"shot": J("docs/cad/CAD-RESYNC-MOUNT/effort_src.json")["table"]["tensioner"]["shot"], "dry_fire": round(t["rear_MPa"] * D["Ts"] / t["Ts_N"] / 460, 3)}}
+                  "tensioner": {"shot": J("docs/cad/CAD-RESYNC-MOUNT/effort_src.json")["table"]["tensioner"]["shot"], "dry_fire": round(t["rear_MPa"] * D["Ts"] / t["Ts_N"] / 460, 3)},
+                  "cable_anchor": {"shot": m["table"]["cable_anchor"]["shot"], "dry_fire": round(s["knob"]["at_N_MPa"][1][1] / 460, 3)},
+                  "knob_screw": {"shot": round((s["screw_core"]["at_N_MPa"][0][1] + (core - s["screw_core"]["at_N_MPa"][0][1]) * S["Ts"] / 5050.0) / 1080, 3), "dry_fire": round(core / 1080, 3)},
+                  "rear_holder": {"shot": round(u * S["clamp"] / s["holder"]["shot_clamp_N"], 3), "dry_fire": m["table"]["rear_holder"]["dry_fire"]}}
     W(REPO / SRC, s)
     return s
+
+
+def line(name, Ts):
+    a, b = J(SRC)[name]["at_N_MPa"]
+    return a[1] + (b[1] - a[1]) * (Ts - a[0]) / (b[0] - a[0])
+
+
+def finer(old):
+    """BOW-FINER-CHECKS: the three rows its finer meshes moved; same names, same limits."""
+    out = []
+    for rid, name, check, tag, note in (("cableknob_m8", "knob", "rope groove of the D18 knob, screw clamped, yield", "simulated (contact solve and cut-outs, two densities 279 / 288 MPa; screw clamp 9.2 kN and friction 0.35 assumed)", "u 0.63 at 5050 N in the rope groove; the 0.65 at the largest knob's bore rim was a coarse mesh (u 0.40 there on a fine one)"),
+                                        ("knob_screw_m8_core", "screw_core", old["knob_screw_m8_core"]["check"], "simulated (contact solve and cut-outs, two densities 655 / 649 MPa; screw clamp 9.2 kN and friction 0.35 assumed)", "u 0.60 at 5050 N, mostly its own tightening; 0.71 before was one coarse mesh")):
+        a, b = line(name, 0.0), line(name, 5050.0)
+        out.append({**old[rid], "check": check, "k": float(f"{(b - a) / 5050:.10g}"), "offset": a, "source_file": SRC, "source_key": f"{name}.at_N_MPa", "tag": tag, "note": "CAD-RESYNC-BOW: " + note + " (BOW-FINER-CHECKS)",
+                    "derive": {"kind": "py_line", "module": "docs.cad.CAD-RESYNC-BOW.effort_rows", "fn": "line", "pre": [name], "post": [], "at": [0.0, 5050.0]}})
+    h, r = J(SRC)["holder"], old["rear_holder_fatigue"]
+    out.append({**r, "k": float(f"{h['shot_fatigue_eq_MPa'] / h['shot_clamp_N']:.7g}"), "source_file": SRC, "source_key": "holder.shot_fatigue_eq_MPa / holder.shot_clamp_N", "tag": "simulated (joint that can slip, last two densities 1.4 % apart; friction and screw pull assumed)",
+                "note": "CAD-RESYNC-BOW: u 0.62 at 1608 N, 0.66 at the design case (BOW-FINER-CHECKS, Goodman), shown as u times 338 MPa", "derive": {"kind": "json_point", "stress": [SRC, ["holder", "shot_fatigue_eq_MPa"]], "load": [SRC, ["holder", "shot_clamp_N"]]}})
+    return out
 
 
 def row(rid, part, contract, rx, check, load, s, ld, tag, valid, note, allowable, basis, material="7075-T6", fatigue=False, bolt_only=None):
@@ -106,7 +133,7 @@ def main():
     F = J("data/cad_sync/records/2026-12-29_resyncbow.json")["cad_files"]["files"]
     t = json.loads(ROWS.read_text(encoding="utf-8"))
     new = new_rows({r["id"]: r for r in t["rows"]})
-    fresh = {r["id"]: r for r in new}
+    fresh = {r["id"]: r for r in [*new, *finer({r["id"]: r for r in t["rows"]})]}
     t["rows"] = [fresh.pop(r["id"], r) for r in t["rows"]]                       # a row that keeps its name keeps its place
     t["rows"] += list(fresh.values())
     for r in t["rows"]:

@@ -1,6 +1,6 @@
 """CAD-RESYNC-HANDLE: mass and centre of gravity of what the twin draws, old handle against new -> mass.json
-The parts of mesh set px2_2026-12-27 (strings and hidden masters left out), CAD masses and centres (data/cad_sync/reference.json, before this task and now), Load, frame B, handle down; and the new one folded.
-The other parts are the 12-27 read: CAD-RESYNC-BOW runs this again after its own read (python docs/cad/CAD-RESYNC-HANDLE/mass.py)."""
+The parts of mesh set px2_2026-12-27 before and px2_2026-12-29 now (strings and hidden masters left out), CAD masses and centres (data/cad_sync/reference.json, before this task and now), Load, frame B, handle down; and the new one folded.
+Run again by CAD-RESYNC-BOW on its own read of 12-29: every part, handle and bow."""
 import json
 import re
 import subprocess
@@ -24,8 +24,8 @@ def read(rev, f):
 
 def total(rev, folded=False):
     ref = read(rev, "data/cad_sync/reference.json")["parts"]
-    shown = {p["product"] for p in read(rev, "data/meshes/px2_2026-12-27/parts.json")["parts"]}
-    R = json.loads((HF.WEB / "twin/fold_rule_px2_2026-12-27.json").read_text(encoding="utf-8"))
+    shown = {p["product"] for p in read(rev, f"data/meshes/px2_2026-12-{27 if rev else 29}/parts.json")["parts"]}
+    R = json.loads((HF.WEB / "twin/fold_rule_px2_2026-12-29.json").read_text(encoding="utf-8"))
     fold = HF.Fold()
     move = {c: HF.move(fold.pivots()[b["part"]], b["table"][-1]) for b in R["bodies"] for c in HF.GROUPS[b["part"]]} if folded else {}
     m = np.zeros(4)

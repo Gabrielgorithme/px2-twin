@@ -57,7 +57,7 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         ("SliderBody_MidPlateV2", "SliderBody_MidPlateV2#1", False),
         ("MirrorSliderBody_MidPlateV2", "MirrorSliderBody_MidPlateV2#1", True),
     ]
-    r_study = fe_api.load("c0202d8cbd85769c")  # the registered station study on the px2_2026-12-27 plates (CAD-RESYNC-MOUNT; f0ecc4a2 on 12-21, 37470a4b on 12-17)
+    r_study = fe_api.load("4a44accc12dfc909")  # the registered station study on the px2_2026-12-29 plates (CAD-RESYNC-BOW; c0202d8c on 12-27, f0ecc4a2 on 12-21, 37470a4b on 12-17)
     f_study = r_study.fields()
     all_files_mtime: dict[Path, int] = {}
 

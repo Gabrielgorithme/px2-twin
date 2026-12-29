@@ -3,7 +3,7 @@
  "step": "docs/cad/CAD-RESYNC-BOW/steps/Tensioner.step",
  "step_sha256": "0fc26f602ec773816f293a025411ddcf7c696c451796e3208f546ac0b21b6c27",
  "dry": {
-  "key": "a82f979d8468e3b9",
+  "key": "88edd35c603229f1",
   "Ts_N": 5050.0,
   "pull": [
    0.75328863,
@@ -11,22 +11,22 @@
   ],
   "reactions": {
    "FIX0": [
-    7.293415e-12,
-    -4655.593,
-    -7.160751e-12
+    9.386665e-12,
+    -4654.989,
+    -1.305025e-12
    ],
    "FIX1": [
     -3804.108,
-    1334.258,
+    1333.654,
     -9.0
    ]
   },
   "max_vm_MPa": {
-   "rear corner": 317.1,
-   "where the pocket was": 185.6,
-   "root, rear": 273.1,
+   "rear corner": 316.9,
+   "where the pocket was": 185.2,
+   "root, rear": 264.1,
    "highest away from the joint": [
-    428.4,
+    424.3,
     [
      -230.54,
      10.5,
@@ -36,7 +36,7 @@
   }
  },
  "shot": {
-  "key": "7709db5da0ec1a80",
+  "key": "f30d29475d4e6665",
   "Ts_N": 1415.75,
   "pull": [
    0.75328863,
@@ -44,22 +44,22 @@
   ],
   "reactions": {
    "FIX0": [
-    -2.759926e-12,
-    -1305.175,
-    -6.117642e-14
+    2.078335e-12,
+    -1305.033,
+    -4.290052e-14
    ],
    "FIX1": [
     -1066.468,
-    374.05,
+    373.9085,
     -2.523119
    ]
   },
   "max_vm_MPa": {
-   "rear corner": 88.9,
-   "where the pocket was": 52.0,
-   "root, rear": 73.0,
+   "rear corner": 88.8,
+   "where the pocket was": 51.9,
+   "root, rear": 76.3,
    "highest away from the joint": [
-    120.1,
+    120.0,
     [
      -230.54,
      10.5,
@@ -69,7 +69,7 @@
   }
  },
  "latched": {
-  "key": "b897453400d6d277",
+  "key": "75c7d58856e9377c",
   "Ts_N": 579.64,
   "pull": [
    0.904,
@@ -77,22 +77,22 @@
   ],
   "reactions": {
    "FIX0": [
-    9.723369e-13,
-    -422.5285,
-    -1.133028e-13
+    3.443193e-12,
+    -422.576,
+    -3.276237e-12
    ],
    "FIX1": [
     -524.1138,
-    174.9659,
+    175.0134,
     -1.033022
    ]
   },
   "max_vm_MPa": {
-   "rear corner": 59.6,
-   "where the pocket was": 45.6,
-   "root, rear": 48.9,
+   "rear corner": 59.7,
+   "where the pocket was": 45.7,
+   "root, rear": 49.6,
    "highest away from the joint": [
-    68.6,
+    68.3,
     [
      -201.16,
      12.13,

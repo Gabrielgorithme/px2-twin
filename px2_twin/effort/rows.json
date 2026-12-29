@@ -3936,25 +3936,25 @@
    "cad_products": [
     "^CableKnob$"
    ],
-   "check": "worst spot of the knob (groove or bore), screw clamped, yield",
+   "check": "rope groove of the D18 knob, screw clamped, yield",
    "load": "Ts_N",
    "mode": "scaled",
-   "k": 0.01748514851,
+   "k": 0.0158019802,
    "offset": 208.5,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 460.0,
    "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
-   "source_key": "mount.knob.at_N_MPa",
-   "tag": "simulated (contact solves, one density, groove floors D15.0 and D17.4; screw clamp 7.84 to 9.2 kN and friction 0.2 to 0.35 assumed)",
+   "source_file": "docs/cad/CAD-RESYNC-BOW/effort_src.json",
+   "source_key": "knob.at_N_MPa",
+   "tag": "simulated (contact solve and cut-outs, two densities 279 / 288 MPa; screw clamp 9.2 kN and friction 0.35 assumed)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire: straight line from the screw's squeeze alone to the solve at 5050 N of cable",
    "active": true,
-   "note": "CAD-RESYNC-MOUNT: u 0.65 at 5050 N, the higher of two solves; the old knob's lip read 1.33",
+   "note": "CAD-RESYNC-BOW: u 0.63 at 5050 N in the rope groove; the 0.65 at the largest knob's bore rim was a coarse mesh (u 0.40 there on a fine one) (BOW-FINER-CHECKS)",
    "derive": {
     "kind": "py_line",
-    "module": "docs.cad.CAD-RESYNC-MOUNT.effort_src",
+    "module": "docs.cad.CAD-RESYNC-BOW.effort_rows",
     "fn": "line",
     "pre": [
      "knob"
@@ -4014,22 +4014,22 @@
    "check": "shoulder screw D10 x 12, M8 12.9: thread core, clamp and bending",
    "load": "Ts_N",
    "mode": "scaled",
-   "k": 0.06283168317,
+   "k": 0.03865346535,
    "offset": 454.2,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 1080.0,
    "allowable_basis": "12.9 yield 1080 MPa (docs/handoffs/MOUNT-TAKEUP.md; assumed)",
    "material": "12.9 steel",
-   "source_file": "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
-   "source_key": "mount.screw_core.at_N_MPa",
-   "tag": "simulated (contact solve, one density; screw clamp 9.2 kN and friction 0.35 assumed)",
+   "source_file": "docs/cad/CAD-RESYNC-BOW/effort_src.json",
+   "source_key": "screw_core.at_N_MPa",
+   "tag": "simulated (contact solve and cut-outs, two densities 655 / 649 MPa; screw clamp 9.2 kN and friction 0.35 assumed)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire: straight line from the screw's squeeze alone to the solve at 5050 N of cable",
    "active": true,
-   "note": "CAD-RESYNC-MOUNT: u 0.71 at 5050 N, mostly its own tightening; the old M6 read 1.93",
+   "note": "CAD-RESYNC-BOW: u 0.60 at 5050 N, mostly its own tightening; 0.71 before was one coarse mesh (BOW-FINER-CHECKS)",
    "derive": {
     "kind": "py_line",
-    "module": "docs.cad.CAD-RESYNC-MOUNT.effort_src",
+    "module": "docs.cad.CAD-RESYNC-BOW.effort_rows",
     "fn": "line",
     "pre": [
      "screw_core"
@@ -4134,30 +4134,30 @@
    "check": "outer edge behind the rear screw, steady squeeze and swing, fatigue over 25 000 shots",
    "load": "clamp_N",
    "mode": "scaled",
-   "k": 0.1284204,
+   "k": 0.1303483,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 338.0,
    "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+   "source_file": "docs/cad/CAD-RESYNC-BOW/effort_src.json",
    "source_key": "holder.shot_fatigue_eq_MPa / holder.shot_clamp_N",
-   "tag": "simulated (joint that can slip, two densities; friction and screw pull assumed)",
+   "tag": "simulated (joint that can slip, last two densities 1.4 % apart; friction and screw pull assumed)",
    "valid_for": "bolt shots, 25 000 cycles, at or above 1608 N of limb end; below, the screws' steady part makes it read low",
    "active": true,
    "bolt_only": true,
-   "note": "CAD-RESYNC-MOUNT: u 0.61 at 1608 N (docs/dryfire/holder_pinhole/shots.json, Goodman), shown as u times 338 MPa",
+   "note": "CAD-RESYNC-BOW: u 0.62 at 1608 N, 0.66 at the design case (BOW-FINER-CHECKS, Goodman), shown as u times 338 MPa",
    "derive": {
     "kind": "json_point",
     "stress": [
-     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     "docs/cad/CAD-RESYNC-BOW/effort_src.json",
      [
       "holder",
       "shot_fatigue_eq_MPa"
      ]
     ],
     "load": [
-     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     "docs/cad/CAD-RESYNC-BOW/effort_src.json",
      [
       "holder",
       "shot_clamp_N"

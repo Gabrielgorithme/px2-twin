@@ -26,14 +26,12 @@ NEW = {"LimbClamp": "docs/cad/BOW-EDITS-CAD/LimbClamp_cad.step", "Tensioner": "d
 GONE = "FrontLimbHolder"                                   # 4 mm of 6061 in its solve, 6 mm of 7075 in his CAD: neither its shape nor its limit says anything of today's part
 WHY = "solved on the part before the edits of 12-28 and 12-29; replaced by the entry below (CAD-RESYNC-BOW)"
 PRESS = "contact pressure under the axle, all compression: the accepted mark, not judged on von Mises (docs/handoffs/BOW-EDITS-CAD.md)"
-POSTS = "the front limb posts since 12-29: pins instead of screws, thicker back, round foot (POSTS-SCREWS-CAD); judged in docs/handoffs/POST-ONE-KIND.md"
 MID = "since 12-28 the trigger pocket's front is redrawn, the front screw is gone and the neck is 0.5 mm thicker; neck judged in docs/handoffs/EAR-AND-NECK.md"
 ARM = "since 12-28 a ring at the crank hole, a bigger hub and blind holes; hinge hole judged in docs/cad/BOW-EDITS-CAD/arm_fe.json (u 0.87 at one node at the rear stop)"
 OUTER = "since 12-28 a leftover circle, the hinge hole's edge round 0.3 and the lower front pin's hole (0.2 % of the metal)"
 OLDER = {"LeftCam": "Gabriel's dot, 4.0 x 0.6 on the string side, since 12-28 (0.1 % of the metal, away from the grooves; its own margin 1.64 in a dry fire)",
          "SliderBody_OutPlateV2": OUTER, "PlateArm": ARM, "PlateArm_ M": ARM, "PlateMidarmV2": MID, "PlateMidarmV2_M": MID,
          "ArmSpacer": "magnet pocket 2.2 deep instead of 2.8 since 12-28; 2 MPa in it",
-         "TopCylLimbRetainer": POSTS, "BottomCylLimbRetainer": POSTS,
          "Sear": "0.3 mm pads inside the roller's pocket since 12-28; solved with them, the axle's bore falls from u 0.78 to 0.67, the highest spot stays 0.77 (docs/handoffs/SMALL-PARTS.md)",
          "TriggerLeft": "lower tip, front corner and web edge redrawn 12-28 and 12-29, away from the pin's cheek", "TriggerRight": "lower tip, front corner and web edge redrawn 12-28 and 12-29, away from the pin's cheek",
          "RiserLeft": "the rear holder's pin holes (12-27) and the front posts' pins and flat (12-29); u 0.48 at the rear holes in a dry fire (docs/dryfire/holder_pinhole)"}
@@ -94,28 +92,34 @@ def entries():
         sup = [{"part": e["part"], "load_case": e["load_case"], "why": WHY} for e in manifest_entries() if e["part"].split("#")[0] in names and (e["part"], e["load_case"]) not in mine]
         sup += [{"part": e["part"], "load_case": e["load_case"], "why": "a 4 mm holder of 6061: since 12-29 it is 6 mm of 7075 with rounds and four M4 (POSTS-SCREWS-CAD); no picture until it is solved again (CAD-RESYNC-BOW)"}
                 for e in manifest_entries() if e["part"].split("#")[0] == GONE]
+        sup += [{"part": e["part"], "load_case": e["load_case"], "why": "the front limb posts on three screws: since 12-29 two pins, a thicker back, a round foot, a third of the solved shape differs (POSTS-SCREWS-CAD); no picture until they are solved again. Judged in docs/handoffs/POST-ONE-KIND.md (CAD-RESYNC-BOW)"}
+                for e in manifest_entries() if "CylLimbRetainer" in e["part"]]
+        sup += [{"part": e["part"], "load_case": e["load_case"], "why": "its one judged spot (26 to 31 MPa, u 0.07) lay in the front post's old seat, redrawn 12-29; the dry fire keeps its picture, marked older, until RISER-FLAT (CAD-RESYNC-BOW)"}
+                for e in manifest_entries() if e["part"].startswith("Riser") and "dry_fire" not in e["load_case"]]
     MAN.write_text(json.dumps({"supersedes": sup, "entries": out}, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(len(out), "entries,", len(sup), "superseded;", len(manifest_entries()), "in all")
 
 
 def plate():
-    """The inner plates' moving-load field, in place in FE-MOVE.json as before (a part and load case is registered once): plate_solve.py and plate_stations.py."""
-    q, cache = J(f"docs/cad/{TASK}/plate_solve.json")["cases"]["midplateV2_station"], "moving_midplate_v9"
-    meta = json.loads((settings()["cache"] / cache / "meta.json").read_text(encoding="utf-8"))
-    assert meta["mesh_fe_key"] == q["key"]
-    diff = (meta.get("reference_vs_ccx") or {}).get("diff_pct", float("nan"))
-    path = MAN.parent / "FE-MOVE.json"
-    d = json.loads(path.read_text(encoding="utf-8"))
-    (e,) = [e for e in d["entries"] if e["part"] == "SliderBody_MidPlateV2#1"]
-    if e["fe_key"] != q["key"]:
-        old = e["fe_key"]
-        e["fe_key"], e["scaling"]["station_cache"] = q["key"], cache
-        e["load"] = e["load"].replace("px2_2026-12-27 plates", "px2_2026-12-29 plates")
-        e["scaling"]["note"] = e["scaling"]["note"].rstrip(".") + f"; plate of 12-29: station study {q['key']} ({cache}, {TASK})."
-        e["source"] = f"{TASK} re-solve on his plates of 12-29: docs/cad/{TASK}/plate_solve.py, study {q['key']} ({q['n_nodes']:,} nodes; {q['peak_vm_MPa']:.1f} MPa, one density), stations plate_stations.py ({cache}; in-house vs CalculiX {diff:+.3f} %). Before: {old}. " + e["source"]
-        e["accuracy"]["note"] += f" [plates of 12-29 ({TASK}): stations re-built on {q['key']}; the slow-slide frames were not re-run; in-house reference against CalculiX {diff:+.3f} %]"
-        path.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    print(e["fe_key"], cache, q["peak_vm_MPa"], diff)
+    """The moving-load fields of the inner and outer plates, in place in their own files as before (a part and load case is registered once), each with its new station cache."""
+    for part, man, case, cache, src in (("SliderBody_MidPlateV2#1", "FE-MOVE", ("plate_solve", "midplateV2_station"), "moving_midplate_v9", "plate_stations.py"),
+                                        ("SliderBody_OutPlateV2#1", "FE-MOVE3", ("outplate_solve", "outplate_station"), "moving_outplate_v5", "outplate_solve.py stations")):
+        q = J(f"docs/cad/{TASK}/{case[0]}.json")["cases"][case[1]]
+        meta = json.loads((settings()["cache"] / cache / "meta.json").read_text(encoding="utf-8"))
+        assert q["key"] in meta.values(), part
+        diff = (meta.get("reference_vs_ccx") or {}).get("diff_pct", float("nan"))
+        path = MAN.parent / f"{man}.json"
+        d = json.loads(path.read_text(encoding="utf-8"))
+        (e,) = [e for e in d["entries"] if e["part"] == part]
+        if e["fe_key"] != q["key"]:
+            old = e["fe_key"]
+            e["fe_key"], e["scaling"]["station_cache"] = q["key"], cache
+            e["load"] = e["load"].replace("px2_2026-12-27 plates", "px2_2026-12-29 plates")
+            e["scaling"]["note"] = e["scaling"]["note"].rstrip(".") + f"; plate of 12-29: station study {q['key']} ({cache}, {TASK})."
+            e["source"] = f"{TASK} re-solve on his plates of 12-29: docs/cad/{TASK}/{case[0]}.py, study {q['key']} ({q['n_nodes']:,} nodes; {q['peak_vm_MPa']:.1f} MPa), stations {src} ({cache}; in-house vs CalculiX {diff:+.3f} %). Before: {old}. " + e["source"]
+            e["accuracy"]["note"] += f" [plates of 12-29 ({TASK}): stations re-built on {q['key']}; the slow-slide frames were not re-run; in-house reference against CalculiX {diff:+.3f} %]"
+            path.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        print(part, e["fe_key"], cache, q["peak_vm_MPa"], diff)
 
 
 def shapes():
@@ -132,7 +136,7 @@ def shapes():
         shown.setdefault(part, F.fingerprint(part, SET))
         d = F.difference(r["shape"], shown[part])
         if d > F.TOL:
-            r["older"] = {"note": older(name), "until": NEXT}
+            r["older"] = {"note": older(name), "until": "RISER-FLAT" if name.startswith("Riser") else NEXT}
             assert r["older"]["note"], name
             print(f"{part} / {e['load_case']}: older shape, {100 * d:.3f} %")
         new.append(r)

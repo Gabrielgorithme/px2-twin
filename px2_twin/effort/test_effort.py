@@ -651,8 +651,8 @@ def test_the_design_table_is_the_two_studies_own():
 
 def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     """At least one active 338 MPa row per shot-loaded 7075 part, driven by a shot load; at the design case the part's u is its
-    worse of yield and fatigue: cam 0.64, knob 0.56, Tensioner 0.44, limb clamp 0.66, riser 0.47, rear holder 0.65 (simulated).
-    CAD-RESYNC-BOW, old -> new: limb clamp 0.70 -> 0.66 (in one piece, its caps gone). CAD-RESYNC-MOUNT, old -> new: knob 0.78 -> 0.56 and Tensioner 0.56 -> 0.44 (the new mount), rear holder new. CAD-RESYNC-LAST,
+    worse of yield and fatigue: cam 0.64, knob 0.56, Tensioner 0.44, limb clamp 0.66, riser 0.47, rear holder 0.66 (simulated).
+    CAD-RESYNC-BOW, old -> new: rear holder 0.65 -> 0.66 (BOW-FINER-CHECKS, finer mesh), limb clamp 0.70 -> 0.66 (in one piece, its caps gone). CAD-RESYNC-MOUNT, old -> new: knob 0.78 -> 0.56 and Tensioner 0.56 -> 0.44 (the new mount), rear holder new. CAD-RESYNC-LAST,
     old -> new: cam 0.99 -> 0.64 (the stronger cam, at 10 % more cable load), 0.78 -> 0.78, 0.51 -> 0.56, 0.50 -> 0.70 (the cap's
     bore mouth, not judged before), 0.40 -> 0.47; cable 1376 -> 1520 N in the shot, 3585 -> 5050 N in the dry fire."""
     from px2_twin.twin.effort_timeline import design_case
@@ -668,7 +668,7 @@ def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     dc = design_case()
     s = dc["shot"]["parts"]
     assert {p: round(s[p]["u"], 2) for p in fat} == {"cams": 0.64, "cable_anchor": 0.56, "tensioner": 0.44, "limb_tips": 0.66,
-                                                      "riser": 0.47, "rear_holder": 0.65}
+                                                      "riser": 0.47, "rear_holder": 0.66}
     assert s["cams"]["u"] == pytest.approx(_json("docs/cad/CAM-FLOW-CAD/fe.json")["cf1_neck_mid"]["peaks"][0]["vm_MPa"] / 2630
                                            * dc["shot"]["loads"]["Tp_N"] / 338, abs=0.001)  # the solve itself; linear
     for p in fat:
@@ -676,7 +676,8 @@ def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     d = dc["dry_fire"]["parts"]
     # cams 1.40 -> 1.65: the string's peak over 60 ms, 2630 -> 3100 N (STRING-SWING); the others, old -> new: 1.03 -> 1.33 (the upper band; 1.07 with the rope's wrap pressure), 1.44 -> 1.93
     # CAD-RESYNC-MOUNT, the new mount: knob 1.33 -> 0.65, screw 1.93 -> 0.71, Tensioner 1.28 -> 0.85
-    assert round(d["cams"]["u"], 2) == 1.65 and round(d["cable_anchor"]["u"], 2) == 0.65 and round(d["knob_screw"]["u"], 2) == 0.71
+    assert round(d["cams"]["u"], 2) == 1.65 and round(d["cable_anchor"]["u"], 2) == 0.63 and round(d["knob_screw"]["u"], 2) == 0.60
+    # CAD-RESYNC-BOW, BOW-FINER-CHECKS' finer meshes: knob 0.65 -> 0.63 (rope groove), its screw 0.71 -> 0.60
     # CAD-RESYNC-BOW: Tensioner 0.85 -> 0.78 (its rear corner, the pocket is filled)
     assert round(d["tensioner"]["u"], 2) == 0.78 and round(d["rear_holder"]["u"], 2) == 0.58
     assert not any(BY_ID[v["row"]].get("bolt_only") for v in d.values() if v["row"] in BY_ID)
@@ -686,7 +687,7 @@ def test_knob_screw_fatigue_is_the_parts_table():
     """The knob screw's fatigue rows, under the page's worse-of-both rule for a bolt, silent in a dry fire, no 7075 limit
     borrowed. CAD-RESYNC-LAST: the page shows SHOT-CORD's reading of the contact solves with the screw loose (u 0.65 at 1520 N);
     the hand upper bound it replaces (0.91 at 1416 N, 0.97 at 1520 N) stays as a reference row. CAD-RESYNC-MOUNT: both were the M6 screw's
-    and are reference rows now; the M8 shoulder screw's swing (u 0.08) is the page's, and its steady core stress (0.51) is the worse one."""
+    and are reference rows now; the M8 shoulder screw's swing (u 0.08) is the page's, and its steady core stress (0.47) is the worse one."""
     from px2_twin.twin.effort_timeline import answers, design_case
     r = BY_ID["knob_screw_fatigue"]
     assert r["tag"].startswith("assumed (hand, upper bound") and answers(r, dry=False) and not answers(r, dry=True)

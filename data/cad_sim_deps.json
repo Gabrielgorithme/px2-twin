@@ -99,7 +99,7 @@
     "MirrorLeftCam"
    ],
    "used_by": [
-    "shot_dynamics / shot_energy cam mass, inertia and CoM (p2_sized: data/cad_exports/2026-12-25_CAD-RESYNC-LAST_cam/cam_mass_properties.json; p2_pick keeps TWIN-MESH: data/cad_exports/2026-12-14_TWIN-MESH_cam/cam_mass_properties.json)",
+    "shot_dynamics / shot_energy cam mass, inertia and CoM (p2_sized: data/cad_exports/2026-12-29_CAD-RESYNC-BOW_cam/cam_mass_properties.json; p2_pick keeps TWIN-MESH: data/cad_exports/2026-12-14_TWIN-MESH_cam/cam_mass_properties.json)",
     "cam FE rows: AS-SIZE post and H1 boss (docs/as_size/), CAD-A R0.2 FE, DRY-PAST margins",
     "the twin's part map cam fit (bore and post-hole centres, data/cad_exports/2026-12-04_TWIN-13_raw/twin13_cams_allfaces.json)"
    ],

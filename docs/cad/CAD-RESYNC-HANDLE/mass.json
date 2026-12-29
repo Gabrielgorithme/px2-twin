@@ -21,38 +21,38 @@
  },
  "new, handle down": {
   "all_parts": {
-   "mass_g": 2038.0,
+   "mass_g": 2014.1,
    "centre_B_mm": [
-    -224.12,
-    0.83,
-    6.54
+    -226.79,
+    0.55,
+    6.44
    ]
   },
   "handle": {
-   "mass_g": 550.2,
+   "mass_g": 534.7,
    "centre_B_mm": [
-    -296.15,
+    -295.63,
     -0.3,
-    -23.38
+    -24.56
    ]
   },
   "no_mass": []
  },
  "new, handle folded": {
   "all_parts": {
-   "mass_g": 2038.0,
+   "mass_g": 2014.1,
    "centre_B_mm": [
-    -239.9,
-    0.83,
+    -242.76,
+    0.55,
     15.2
    ]
   },
   "handle": {
-   "mass_g": 550.2,
+   "mass_g": 534.7,
    "centre_B_mm": [
-    -354.61,
+    -355.78,
     -0.3,
-    8.68
+    8.43
    ]
   },
   "no_mass": []

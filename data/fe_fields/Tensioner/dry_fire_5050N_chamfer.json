@@ -2006,14 +2006,14 @@
  ],
  "tensor_units": "MPa",
  "governing_peak": {
-  "fe_vm_MPa": 317.1,
+  "fe_vm_MPa": 316.86,
   "fe_at_B": [
    -219.212,
    12.825,
    22.0
   ],
-  "twin_vm_MPa": 317.1,
-  "twin_u": 0.6893,
+  "twin_vm_MPa": 316.86,
+  "twin_u": 0.6888,
   "twin_at_B": [
    -219.552,
    12.386,
@@ -2023,7 +2023,7 @@
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 369.64,
+  "vm_MPa": 372.02,
   "at_B": [
    -229.577,
    10.5,
@@ -2033,7 +2033,7 @@
  },
  "source_study": "the arm alone, linear, on his part of 12-29, docs/cad/CAD-RESYNC-BOW/tensioner_solve.py dry; one density. Rear corner 317 MPa here, 359 in the contact solve of the whole joint on two meshes, which is the one judged (u 0.78, docs/dryfire/parts/chamfer.json)",
  "fe_case": "CRB_arm_dry",
- "fe_key": "a82f979d8468e3b9",
+ "fe_key": "88edd35c603229f1",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
@@ -2045,14 +2045,14 @@
   "peak_value_diff_pct": 0.0,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": true,
-  "n_matching_points": 474,
-  "n_surface_points": 3864,
-  "max_rel_diff_pct": 11.19,
+  "n_matching_points": 466,
+  "n_surface_points": 3897,
+  "max_rel_diff_pct": 2.95,
   "p95_rel_diff_pct": 0.02,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.275,
+  "max_vertex_to_fe_mm": 0.398,
   "peak_projection_mode": "bore_wall",
-  "peak_vertex_lifted_from_MPa": 314.54
+  "peak_vertex_lifted_from_MPa": 314.29
  },
  "bc_regions": [
   {
@@ -2121,7 +2121,7 @@
   }
  ],
  "unmasked_part_max": {
-  "vm_MPa": 317.1,
+  "vm_MPa": 316.86,
   "at_B": [
    -219.552,
    12.386,

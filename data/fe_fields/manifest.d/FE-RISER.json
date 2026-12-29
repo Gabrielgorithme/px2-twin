@@ -83,9 +83,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)",
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "shown on the part of 12-29, solved on the one before (CAD-RESYNC-BOW: marked 'older shape' until BOW-FIELDS solves it again)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#1",
@@ -170,9 +168,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)",
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "shown on the part of 12-29, solved on the one before (CAD-RESYNC-BOW: marked 'older shape' until BOW-FIELDS solves it again)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#1",
@@ -257,9 +253,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)",
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "shown on the part of 12-29, solved on the one before (CAD-RESYNC-BOW: marked 'older shape' until BOW-FIELDS solves it again)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#1",
@@ -344,9 +338,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)",
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "shown on the part of 12-29, solved on the one before (CAD-RESYNC-BOW: marked 'older shape' until BOW-FIELDS solves it again)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#1",
@@ -431,9 +423,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)",
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "shown on the part of 12-29, solved on the one before (CAD-RESYNC-BOW: marked 'older shape' until BOW-FIELDS solves it again)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#1",
@@ -518,9 +508,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)",
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "shown on the part of 12-29, solved on the one before (CAD-RESYNC-BOW: marked 'older shape' until BOW-FIELDS solves it again)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#3",
@@ -607,9 +595,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)",
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "shown on the part of 12-29, solved on the one before (CAD-RESYNC-BOW: marked 'older shape' until BOW-FIELDS solves it again)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#3",
@@ -696,9 +682,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)",
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "shown on the part of 12-29, solved on the one before (CAD-RESYNC-BOW: marked 'older shape' until BOW-FIELDS solves it again)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#3",
@@ -785,9 +769,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)",
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "shown on the part of 12-29, solved on the one before (CAD-RESYNC-BOW: marked 'older shape' until BOW-FIELDS solves it again)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#2",
@@ -872,9 +854,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)",
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "shown on the part of 12-29, solved on the one before (CAD-RESYNC-BOW: marked 'older shape' until BOW-FIELDS solves it again)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#2",
@@ -959,9 +939,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)",
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "shown on the part of 12-29, solved on the one before (CAD-RESYNC-BOW: marked 'older shape' until BOW-FIELDS solves it again)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#2",
@@ -1046,9 +1024,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)",
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "shown on the part of 12-29, solved on the one before (CAD-RESYNC-BOW: marked 'older shape' until BOW-FIELDS solves it again)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "RearLimbHolder#1",
@@ -2009,9 +1985,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin GLB RiserLeft is not a closed solid: FE from the 12-05_b STEP assembly, twin-vertex field only",
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "shown on the part of 12-29, solved on the one before (CAD-RESYNC-BOW: marked 'older shape' until BOW-FIELDS solves it again)"
+   "display_mesh_note": "twin GLB RiserLeft is not a closed solid: FE from the 12-05_b STEP assembly, twin-vertex field only"
   },
   {
    "part": "RiserLeft#1",
@@ -2346,9 +2320,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin GLB RiserLeft is not a closed solid: FE from the 12-05_b STEP assembly, twin-vertex field only",
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "shown on the part of 12-29, solved on the one before (CAD-RESYNC-BOW: marked 'older shape' until BOW-FIELDS solves it again)"
+   "display_mesh_note": "twin GLB RiserLeft is not a closed solid: FE from the 12-05_b STEP assembly, twin-vertex field only"
   }
  ]
 }
