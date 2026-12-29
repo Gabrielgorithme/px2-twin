@@ -304,7 +304,7 @@
    "reason": null
   },
   "trigger": {
-   "animated": false,
+   "animated": true,
    "nodes": [
     "M3x4#1",
     "M3x6#1",
@@ -327,7 +327,7 @@
      -1.0,
      0.0
     ],
-    "angle_deg": -1.5615
+    "angle_deg": -0.0085
    },
    "method": "origin = pivot pin axis; angle = rotation of the contract outline poly_rel_B about it that best fits the mesh sections (7 cuts across the part thickness)",
    "reference_points": [
@@ -345,16 +345,16 @@
      "residual_mm": 0.0033
     },
     {
-     "point": "outline poly_rel_B (353 vertices), worst vertex",
+     "point": "outline poly_rel_B (322 vertices), worst vertex",
      "feature": "TriggerRight#1+TriggerLeft#1+TriggerReleaseBlock#1",
      "placed": null,
      "mesh": null,
-     "residual_mm": 1.7252,
-     "rms_mm": 0.5786
+     "residual_mm": 0.0098,
+     "rms_mm": 0.003
     }
    ],
-   "residual_mm": 1.7252,
-   "reason": "worst reference point 1.725 mm off the mesh feature (> 0.5 mm)"
+   "residual_mm": 0.0098,
+   "reason": null
   },
   "cam_left": {
    "animated": true,
