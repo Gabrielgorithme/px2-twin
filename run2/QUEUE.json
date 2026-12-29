@@ -4326,6 +4326,31 @@
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "light"
+  },
+  {
+   "id": "BOW-FINER-CHECKS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 20,
+   "deps": [
+    "POSTS-SCREWS-CAD",
+    "BOW-EDITS-CAD"
+   ],
+   "dep_reason": {
+    "POSTS-SCREWS-CAD": "last shape of screws and body",
+    "BOW-EDITS-CAD": "last shape of the lever"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Second mesh on three spots, and does the lever's snap-back wear its hinge",
+   "spec": "run2/specs/BOW-FINER-CHECKS.md",
+   "acceptance": [
+    "Each spot on two meshes within 5 %, the hinge judged for growing play with a number, simulated."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "quick"
   }
  ]
 }

@@ -17,10 +17,7 @@ cad_stale lists none of the changed parts, the loads table is in the handoff, pi
 ## Size and budget
 - Size: 3 agent-hours. Test budget: 20 min. Memory class: heavy. needs_sw: edit (12-29: only to get the SolidWorks on this PC, because Winder's doesn't answer; his files are opened read-only and none is saved). Audit tier hint: full
 
-## Finer checks left by earlier audits (12-28)
-- Knob screw (dry fire u 0.71), cable knob (0.65), rear limb holder (0.65 in the shot): one finer mesh of each governing spot, to confirm they stay under 0.85 (CAD-RESYNC-MOUNT).
-- Lever let go at the click, crank and pivot holes (elastic u about 2 at 2708 N, an upper bound; about 1670 N with the body free, LEVER-LAND): the finer solve `pivot_cases.py closed:kick:0.3:0.2`, then its elastic-plastic case for arm and middle plate at both forces: how large is the lasting dent, does the hinge get loose after one slip? (BODY-PINS)
-  Repeated snap-backs belong to that check: the hole must not open up shot after shot. Both hinge holes, the arm's and the middle plate's.
+The finer checks left by earlier audits (12-28) went to BOW-FINER-CHECKS (12-29): use its numbers if it has merged, don't solve them here.
 
 `Tensioner` also changes (TENSIONER-CHAMFER-CAD, Gabriel's chamfers): bring it in with the rest.
 From TENSIONER-CHAMFER's audit (12-28): `docs/cad/CAD-RESYNC-MOUNT/effort_rows.py` and `effort_src.py` judge the Tensioner at the pocket corner (`tensioner_pocket_corner` and its fatigue row), a spot that is gone once the chamfered part is in. Move those rows to the rear corner (359 MPa at 5050 N), or the twin shows the old governing spot.
@@ -34,3 +31,6 @@ The handle's read-in is finished on branch `run2/CAD-RESYNC-HANDLE` but doesn't 
 1. First step here: `git merge run2/CAD-RESYNC-HANDLE` into this branch, read its handoff, keep its results (224 other nodes identical, draw, latched force and bolt energy identical).
 2. Then this task's own read. Done when no `waits_for` is left in `data/` (the old ones name CAD-RESYNC-HANDLE) and `merge_problems` is empty without any exemption.
 3. The handoff covers both tasks; the full audit judges both. The coordinator closes CAD-RESYNC-HANDLE after this merge.
+
+## Also in this read (12-29)
+CARRIAGE-TAPE-CAD (thicker carriage plates, spacer 8.00, tape 0.30 on the outer plates only: see its handoff's section for this task), CARRIAGE-TOOTH-CAD (0.10 off the tooth), HANDLE-LIP-CAD (hook lip; right cam assembly in Preload read again).
