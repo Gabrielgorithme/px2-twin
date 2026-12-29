@@ -2009,7 +2009,8 @@
    "acceptance": [
     "cad_stale clean and no open refusal, or each named; every machined part ready or blocked with one reason."
    ],
-   "est_h": 0.5,
+   "est_h": 2,
+   "audit": "full",
    "mem_class": "light",
    "test_budget_min": 5
   },
