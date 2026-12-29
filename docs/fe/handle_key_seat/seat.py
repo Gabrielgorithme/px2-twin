@@ -3,13 +3,14 @@ The mirrored half models of before (HANDLE-EASY-CAD's saved_fe.py) cannot show o
   folded_<tight>_<gap>[_<load>]   both grip halves (his saved STEPs), both long links, the whole key, the short link; 400 N knock at the toe (assumed). The <tight> side's slot sits on
                                   the key, the other side's low flank stands <gap> mm (hundredths) farther off. <load>: percent of the knock
   down_<tight>_<gap>              the same with the handle down: the key's hook under the tongue, the other half's slot top <gap> higher
+  downA_, downA60b16_             the lip round along only: one arc in the side view, R60, highest 1.6 behind the front end
   downR_, downC_, downB_          the same with the bow tongue's lip shaped: its long edges R1.0; crowned across R100; round both ways (across R100, along R60, highest 1.6 behind the front end)
 The body numbers: 0 left half, 1 left long link, 2 key, 3 right half, 4 right long link, 5 short link, 6 the tongue (down only).
 Differences from the half models: the short link is a body, so nothing holds the butt and the key carries what the statics say (no x 1.17; `moment_check` = carried / statics);
 the grips are cut at z -104 and the knock put there as two forces of the same sum and moment, the key is cut at |y| 30; each half is held sideways at its screws as before; the two halves
 are tied to each other in the side view at their three screws (they are screwed together: no slip, the careful side); the key's springs hang on the halves, not on the ground.
 Pins without play (careful: play would let the loose side help earlier); no friction (careful).
-Run: python docs/fe/handle_key_seat/seat.py case ... [--mesh] [--fine] [--spot]"""
+Run: python docs/fe/handle_key_seat/seat.py case ... [--mesh] [--fine] [--spot] [--spot2] [--plastic]"""
 import importlib.util
 import json
 import math
@@ -91,8 +92,9 @@ TRIM = {"folded": (9.5, 9.1), "down": (9.7, 8.6)}                   # u from pin
 SPOT = {"folded": (12.0, -3.5, 7.0), "down": (23.6, 13.2, 6.0)}      # u, t from pin B and |y| where the key presses in a half's slot
 
 
-def solids(how, tight, gap, r=0.0):
-    f = OUT / f"{how}{'B' if r == BARREL else 'C' if r > 5 else 'R' if r else ''}_{tight}_{round(gap * 1000):03d}.brep"
+def solids(how, tight, gap, r=0.0, along=None):
+    """along = (radius along the lip, mm the highest line stands behind the flat's front end): one arc in the side view, straight across (downA_)"""
+    f = OUT / f"{how}{'A%g_%g' % along if along else 'B' if r == BARREL else 'C' if r > 5 else 'R' if r else ''}_{tight}_{round(gap * 1000):03d}.brep"
     half = E.case("lock_folded" if how == "folded" else "tongue_down", 0.2, 1.0)["geometry"]["brep"]
     right, short = E.saved("right"), short_whole(how == "folded")
     if f.exists():
@@ -132,22 +134,25 @@ def solids(how, tight, gap, r=0.0):
         occ.mirror(m, 0, 1, 0, 0)
         tongue = [q for q in occ.fuse([b[4]], m)[0] if q[0] == 3]
         assert len(tongue) == 1
-        if r:                                                      # both long edges of the lip rounded, from its tip back to behind the hook's flat (a ball cutter along the edge)
+        if r or along:                                             # both long edges of the lip rounded, from its tip back to behind the hook's flat (a ball cutter along the edge)
             p0, p1 = np.array(LIP[0]), np.array(LIP[1])
             d = (p1 - p0) / np.linalg.norm(p1 - p0)
             n = np.array([-d[1], d[0]])                            # out of the lip's flat
             tool = []
             at = lambda y, dn: occ.addPoint(p0[0] + dn * n[0], y, p0[1] + dn * n[1])
-            if r == BARREL:                                        # round both ways: along the lip R60 (part of the outline), across R100, highest BACK behind the flat's front end
-                w, m = 4.3, p1 - BACK * d
+            if r == BARREL or along:                               # round both ways: along the lip R60 (part of the outline), across R100, highest BACK behind the flat's front end
+                BARREL_, back = along or (BARREL, BACK)
+                w, m = 4.3, p1 - back * d
                 at = lambda y, dn: occ.addPoint(m[0] + dn * n[0], y, m[1] + dn * n[1])
                 q = [at(-w, (CROWN ** 2 - w * w) ** 0.5 - CROWN), at(0, 0), at(w, (CROWN ** 2 - w * w) ** 0.5 - CROWN), at(w, 1), at(-w, 1)]
-                w = [occ.addCircleArc(q[0], at(0, -CROWN), q[1]), occ.addCircleArc(q[1], at(0, -CROWN), q[2])] + [occ.addLine(q[i], q[j]) for i, j in ((2, 3), (3, 4), (4, 0))]
+                if along:
+                    q = [at(-w, 0), at(0, 0), at(w, 0), at(w, 1), at(-w, 1)]
+                w = [occ.addLine(q[i], q[i + 1]) for i in (0, 1)] + [occ.addLine(q[i], q[j]) for i, j in ((2, 3), (3, 4), (4, 0))] if along else [occ.addCircleArc(q[0], at(0, -CROWN), q[1]), occ.addCircleArc(q[1], at(0, -CROWN), q[2])] + [occ.addLine(q[i], q[j]) for i, j in ((2, 3), (3, 4), (4, 0))]
                 f0 = occ.addPlaneSurface([occ.addCurveLoop(w)])
-                c = m - BARREL * n
+                c = m - BARREL_ * n
                 sgn = 1 if np.cross([0, 1, 0], [n[0], 0, n[1]]) @ [d[0], 0, d[1]] > 0 else -1      # turning about +y carries the top forward or back
                 for way, far in ((1, 3.0), (-1, float(np.linalg.norm(m - p0)))):
-                    tool += [e for e in occ.revolve(occ.copy([(2, f0)]), c[0], 0, c[1], 0, 1, 0, sgn * way * far / BARREL) if e[0] == 3]
+                    tool += [e for e in occ.revolve(occ.copy([(2, f0)]), c[0], 0, c[1], 0, 1, 0, sgn * way * far / BARREL_) if e[0] == 3]
             elif r > 5:                                            # crown: the flat highest in the middle, round across with radius r
                 w = 4.3
                 q = [at(-w, -w * w / 2 / r), at(0, 0), at(w, -w * w / 2 / r), at(w, 1), at(-w, 1)]
@@ -238,9 +243,13 @@ def solids(how, tight, gap, r=0.0):
 
 def case(name, z=1.0):
     how, tight, gap, *load = name.split("_")
+    along = None
+    if how.startswith("downA"):                                    # downA, or downA60b16: radius, tenths behind the front end
+        a, b = (how[5:] or "60b16").split("b")
+        how, along = "down", (float(a), float(b) / 10)
     r = {"R": ROUND, "C": CROWN, "B": BARREL}.get(how[-1], 0.0)
     how = how.rstrip("RCB")
-    f, info = solids(how, tight, float(gap) / 100, r)
+    f, info = solids(how, tight, float(gap) / 100, r, along)
     c = E.case("lock_folded" if how == "folded" else "tongue_down", 0.2, z)
     fold, t = how == "folded", SIDES[tight]
     bone, link = {1: 0, -1: 3}, {1: 1, -1: 4}
@@ -294,7 +303,9 @@ def case(name, z=1.0):
     if fold:
         fine += [{"at": v3(L.loc(12.2, 3.2), s * y), "r": 0.9, "h": 0.35 if s == t else 0.5} for s in (1, -1) for y in (10.3, 11.8, 13.3)]      # the end of the link's flat, where it leans on the wedge
     if not fold:                                                   # the lip's two edges, where a tilted hook presses
-        fine += [{"at": [x, s * 3.7, z], "r": 0.9, "h": 0.3 if s == t else 0.5} for s in (1, -1) for x, z in ((-303.2, -31.3), (-304.6, -30.9))] if r != BARREL else [{"at": [-304.6, y, -30.8], "r": 0.9, "h": 0.22} for y in (0.0, 0.8 * t)] + [{"at": [-303.6, 0.5 * t, -31.1], "r": 0.6, "h": 0.25}]
+        fine += [{"at": [x, s * 3.7, z], "r": 0.9, "h": 0.3 if s == t else 0.5} for s in (1, -1) for x, z in ((-303.2, -31.3), (-304.6, -30.9))] if r != BARREL and not along else [{"at": [-304.6, y, -30.8], "r": 0.9, "h": 0.22} for y in (0.0, 0.8 * t)] + [{"at": [-303.6, 0.5 * t, -31.1], "r": 0.6, "h": 0.25}]
+    if along:                                                      # straight across: a tilted hook presses toward the edges too
+        fine += [{"at": [-304.6, y * t, -30.8], "r": 0.9, "h": 0.22} for y in (-3.7, -2.4, 2.4, 3.7)] + [{"at": [-303.6, y * t, -31.1], "r": 0.6, "h": 0.25} for y in (-3.7, 3.7)]
     fine += [{"at": v3(q, 0.0), "r": 6.0, "h": 1.2} for q in (L.A, a0)]      # the short link's bores, else too coarse to be found
     c |= {"name": f"seat_{name}", "geometry": {"brep": str(f)}, "material": ["7075-T6"] * (6 if fold else 7), "fix": fix, "ties": ties, "contacts": con, "loads": loads, "refine": fine + coarse, "h": (3.6 if fold else 2.4) * z, "curvature": 5}
     return c
@@ -324,12 +335,17 @@ def main():
     for n in [a for a in sys.argv[1:] if not a.startswith("--")]:
         F.declare(*((3300.0, 10.0) if fine else (1200.0, 6.5)))
         c = case(n, G.FINE if fine else 1.0)
-        if "--spot" in sys.argv:                                   # finer only where the tight side peaks: the lip's edge, or folded key, half and link (not for downC: its peak is near the middle)
+        if "--spot" in sys.argv or "--spot2" in sys.argv:                                   # finer only where the tight side peaks: the lip's edge, or folded key, half and link (not for downC: its peak is near the middle)
             s = SIDES[n.split("_")[1]]
             spots = [(x, y, z) for y in (3.1, 3.7) for x, z in ((-303.2, -31.25), (-303.9, -31.0))] if n[0] == "d" else [(-317.1, 3.8, -34.3), (-315.3, 5.0, -39.4), (-321.0, 6.2, -38.1), (-321.4, 10.2, -33.8), (-321.2, 13.0, -33.4)]
             if n.startswith("downB"):                              # the barrel lip's top, its root, the halves' and the key's hot spots
                 spots = [(-303.3, 0.2, -31.4), (-303.7, 5.7, -25.3), (-303.6, -6.0, -25.8), (-307.5, 0.3, -29.4)]
             c["refine"] += [{"at": [x, s * y, z], "r": 0.5 if n[0] == "d" else 0.8, "h": 0.15} for x, y, z in spots]
+            if "--spot2" in sys.argv:                              # third mesh, only where the folded key peaks, or the lip
+                c["refine"].append({"at": [-315.3, 5.0 * s, -39.4], "r": 0.45, "h": 0.09} if n[0] == "f" else {"at": [-303.3, 0.2 * s, -31.4], "r": 0.4, "h": 0.1})
+        if "--plastic" in sys.argv:                                # key and tongue may yield (the project's curve for 7075-T6, handbook, assumed)
+            soft = {"E": 71700., "nu": .33, "Sy": 460., "plastic": [[460., 0.], [480., .02], [530., .08]], "name": "7075-T6 plastic"}
+            c["material"] = [soft if i in (2, 6) else m for i, m in enumerate(c["material"])]
         if "--mesh" in sys.argv:
             from tools.fe import mesh
             from tools.fe.case import normalise
@@ -345,12 +361,12 @@ def main():
         except fe.FEError as err:
             print(n, "FAILED", str(err)[:1500], flush=True)
             continue
-        how = n.split("_")[0].rstrip("RCB")
+        how = "folded" if n.startswith("folded") else "down"
         row = {"key": r["key"], "nodes": r["n_nodes"], "max_disp_mm": round(float(r["max_disp"]), 3), "contact_MPa": r.get("peak_cpress") and round(r["peak_cpress"]), "key_passes_N": share(r, how),
                "reactions_N": {a: np.round(v).tolist() for a, v in r["reactions"].items()}, "moment_check": check(r, how), "warnings": [str(w)[:260] for w in (r.warnings or [])],
                "parts": F.peaks(r, ("left half", "left long link", "key", "right half", "right long link", "short link") + (("tongue",) if how == "down" else ()))}
         out = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-        out[n + "_fine" * fine + "_spot" * ("--spot" in sys.argv)] = row
+        out[n + "_fine" * fine + "_spot" * ("--spot" in sys.argv) + "_spot2" * ("--spot2" in sys.argv) + "_plastic" * ("--plastic" in sys.argv)] = row
         f.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(n, json.dumps(row), flush=True)
 
