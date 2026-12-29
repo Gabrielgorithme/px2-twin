@@ -1,0 +1,183 @@
+{
+ "supersedes": [
+  {
+   "part": "Sear#1",
+   "load_case": "latched_600N_mu030_saved_1224",
+   "why": "solved on the part before the edits of 12-28 and 12-29; replaced by the entry below (BOW-FIELDS)"
+  },
+  {
+   "part": "TriggerLeft#1",
+   "load_case": "latched_600N_mu030_saved_1224",
+   "why": "solved on the part before the edits of 12-28 and 12-29; replaced by the entry below (BOW-FIELDS)"
+  },
+  {
+   "part": "TriggerRight#1",
+   "load_case": "latched_600N_mu030_saved_1222",
+   "why": "solved on the part before the edits of 12-28 and 12-29; replaced by the entry below (BOW-FIELDS)"
+  }
+ ],
+ "entries": [
+  {
+   "part": "Sear#1",
+   "display_mesh": false,
+   "display_mesh_note": "the twin's Sear#1 GLB keeps each half's own split face (two touching shells, 1241.8 mm2) while the FE body is the fused sear (1090.9 mm2): -12.2 % in area, over the 0.5 % display-mesh limit, so the twin uses the v1.1 twin-vertex field (FE-SEAR-1219)",
+   "mirror_parts": [],
+   "fe_key": "c6fc484084853ea8",
+   "body": 0,
+   "load_case": "latched_600N_mu030_saved_1229",
+   "case_group": "latched",
+   "material": "7075-T6",
+   "load": "latched 600 N mu=0.30, latch twin row l2cad_v-0.52_c2.8_s-10.1_d600_mu030_rest-0.95: N_ns=1040.5 N on the nose dowel plus the moment-balancing friction T_ns=-32.16 N, N_st=417.5 N on the roller axle, cosine bearings on the two cheek holes; pivot bore held as a rigid frictionless pin (FE-SEAR-1219 latched.py)",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6, 460 MPa at 600 N (Gabriel 12-17 all-7075; SEAR-7075D / SEAR-CAD limit; 338 MPa at 408 N)",
+   "source": "BOW-FIELDS 12-29 (docs/fe/bow_fields/solve.py): SEAR-EDGE's model on the sear saved 12-28 (0.3 mm pads in the roller's pocket); peak 270.4 MPa; every spot over 200 MPa within 1.7 % from h 0.2 to 0.1",
+   "scaling": {
+    "mode": "linear",
+    "channel": "N_ns_N",
+    "ref_load_N": 1040.5,
+    "ref_source": "600 N mu 0.30 latched, latch twin l2cad_v-0.52_c2.8_s-10.1_d600_mu030_rest-0.95 (SEAR-CAD / CAD-RESYNC-1219 latch_recheck)",
+    "ratio_check": {
+     "other_channel": "N_st_N",
+     "ref_ratio": 0.4012493993272465,
+     "tol": 0.15
+    },
+    "valid_u_max": 1.0,
+    "note": "Linear elastic 7075-T6 sear; scales with N_ns_N while N_st_N/N_ns_N stays within 15% of the reference ratio (mu=0.30)."
+   },
+   "peak_to_nearest_vertex": "bore_wall",
+   "peak_projection_note": "The peak is halfway along the nose-dowel hole's wall, where the twin's sear has vertices only at the two rims (246 MPa there): it is carried to the nearest rim vertex, 0.63 mm away (never lowers a value)."
+  },
+  {
+   "part": "TriggerLeft#1",
+   "mirror_parts": [],
+   "fe_key": "8691724acdb92be2",
+   "body": 0,
+   "load_case": "latched_600N_mu030_saved_1229",
+   "case_group": "latched",
+   "load": "latched at the 600 N string, mu 0.30: roller push N_st 420.4 N on the block's R4 face, balanced by the finger pull in the groove; pivot pin held at |y| >= 5.5 mm, block bonded to its pocket at three patches",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (px2_twin/core/allowables.py)",
+   "source": "BOW-FIELDS 12-29 (docs/fe/bow_fields/solve.py): TRIGGER-FIELD's model with both halves as saved 12-29; peak 227.9 MPa, +3.4 % between two densities",
+   "scaling": {
+    "mode": "linear",
+    "channel": "N_st_N",
+    "ref_load_N": 420.4,
+    "ref_source": "600 N string, mu 0.30, R4 block (TRIG-SELFHOLD)",
+    "valid_u_max": 1.0,
+    "note": "Linear elastic: scales with the roller's push N_st."
+   },
+   "display_mesh": false,
+   "display_mesh_note": "drawn on the twin's own vertices, as the field it replaces (FE-EXPORT Decision 12)",
+   "peak_to_nearest_vertex": true,
+   "rotate_B": {
+    "R": [
+     [
+      0.999902513,
+      0.0,
+      -0.013962948
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.013962948,
+      0.0,
+      0.999902513
+     ]
+    ],
+    "about": [
+     -215.8867,
+     0.0,
+     6.0
+    ],
+    "deg": 0.8,
+    "fit": "FE-TRIG's solve frame to the part's place in the CAD record data/cad_sync/reference.json (rigid)"
+   },
+   "translate_B": [
+    -3e-05,
+    0.0,
+    0.0
+   ],
+   "not_converged": [
+    {
+     "region": "pocket fillet at the end of the bonded seat patch",
+     "at_B": [
+      -198.92,
+      3.28,
+      -1.8
+     ],
+     "radius_mm": 0.6,
+     "reason": "The block is bonded to its pocket at patches that end here: a corner of the model, not of the part."
+    }
+   ]
+  },
+  {
+   "part": "TriggerRight#1",
+   "mirror_parts": [],
+   "fe_key": "8691724acdb92be2",
+   "body": 1,
+   "load_case": "latched_600N_mu030_saved_1229",
+   "case_group": "latched",
+   "load": "latched at the 600 N string, mu 0.30: roller push N_st 420.4 N on the block's R4 face, balanced by the finger pull in the groove; pivot pin held at |y| >= 5.5 mm, block bonded to its pocket at three patches",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (px2_twin/core/allowables.py)",
+   "source": "BOW-FIELDS 12-29 (docs/fe/bow_fields/solve.py): TRIGGER-FIELD's model with both halves as saved 12-29; peak 227.1 MPa, -1.2 % between two densities",
+   "scaling": {
+    "mode": "linear",
+    "channel": "N_st_N",
+    "ref_load_N": 420.4,
+    "ref_source": "600 N string, mu 0.30, R4 block (TRIG-SELFHOLD)",
+    "valid_u_max": 1.0,
+    "note": "Linear elastic: scales with the roller's push N_st."
+   },
+   "display_mesh": false,
+   "display_mesh_note": "drawn on the twin's own vertices, as the field it replaces (FE-EXPORT Decision 12)",
+   "peak_to_nearest_vertex": true,
+   "rotate_B": {
+    "R": [
+     [
+      0.999902513,
+      0.0,
+      -0.013962948
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.013962948,
+      0.0,
+      0.999902513
+     ]
+    ],
+    "about": [
+     -215.8867,
+     0.0,
+     6.0
+    ],
+    "deg": 0.8,
+    "fit": "FE-TRIG's solve frame to the part's place in the CAD record data/cad_sync/reference.json (rigid)"
+   },
+   "translate_B": [
+    -3e-05,
+    0.0,
+    0.0
+   ],
+   "not_converged": [
+    {
+     "region": "pocket fillet at the end of the bonded seat patch",
+     "at_B": [
+      -198.92,
+      -3.28,
+      -1.8
+     ],
+     "radius_mm": 0.6,
+     "reason": "The block is bonded to its pocket at patches that end here: a corner of the model, not of the part."
+    }
+   ]
+  }
+ ]
+}

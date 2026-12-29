@@ -162,7 +162,8 @@ def entries():
 
 
 def shapes():
-    mine = {k for k, r in F.rows().items() if r.get("older")} | {(p, NEW) for p, _ in OLD}
+    old, keys = F.rows(), {R[k]["key"] for k in ("arm_L", "arm_R", "mid_L", "mid_R", "outplate", "spacer")}
+    mine = {k for k, r in old.items() if r.get("older")} | {(p, NEW) for p, _ in OLD} | {(p, e["load_case"]) for e, p in F.targets() if e["fe_key"] in keys}
     note = {"PlateArm_ M": "solved on the left arm's export mirrored, with its own screw holes (docs/fe/bow_fields/geom.json)", "PlateMidarmV2_M": "solved on the left middle arm's export mirrored, with its own screw hole (docs/fe/bow_fields/geom.json)",
             "ArmSpacer": "solved on this mesh set's part"}
     F.write([F.make_row(e, p, mesh_set=SET, note=note.get(p.split("#")[0], "solved on the saved part's export, docs/cad/CAD-RESYNC-BOW/steps")) for e, p in F.targets() if (p, e["load_case"]) in mine])

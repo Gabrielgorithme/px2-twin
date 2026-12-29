@@ -61,7 +61,9 @@ def arm(side):
     half = [0.5 * float(H[0]), 0.0, 0.5 * float(H[1])]
     return dict(name=f"bowfields_arm_{side}", geometry=py("geo", "PlateArm", part="PlateArm" if side == "L" else "PlateArm_ M"), material="7075-T6", allowable=SY,
                 h=4.0, curvature=3, h_peak=0.25, converge=True, second_order_linear=True,
-                refine=[dict(at=[-133.5, s * 10.5, -3.5], r=10.0, h=0.8), dict(at=[-144.133, s * 11.0, -4.549], r=4.5, h=0.45), dict(at=[-229.887, s * 14.75, 6.0], r=4.5, h=0.45)],
+                refine=[dict(at=[-133.5, s * 10.5, -3.5], r=10.0, h=0.8), dict(at=[-144.133, s * 11.0, -4.549], r=4.5, h=0.45), dict(at=[-229.887, s * 14.75, 6.0], r=4.5, h=0.45),
+                        # curvature 8 ran the mesher out of memory on the new 0.3 rounds: 3 here, and these balls keep the hub and the grip's screw holes round
+                        dict(at=[-229.887, s * 14.75, 6.0], r=7.0, h=1.0), dict(at=[-14.903, s * 9.5, -6.799], r=6.0, h=0.8), dict(at=[-8.701, s * 9.5, -6.756], r=6.0, h=0.8)],
                 fix=[fe.fix(cyl(-229.887, 6.0, 1.525), "xyz"),
                      fe.fix({"plane": ["y", s * 4.5], "box": [[-28.0, s * 4.5 - 0.1, -12.0], [-3.0, s * 4.5 + 0.1, 0.0]], "tol": 0.08}, "y")],
                 loads=[fe.bearing(cyl(-144.133, -4.549, 1.5), [float(Cv[0]), 0.0, float(Cv[1])]),

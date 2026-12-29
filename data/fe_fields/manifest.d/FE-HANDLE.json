@@ -2,14 +2,14 @@
  "entries": [
   {
    "part": "ArmSpacer#1",
-   "fe_key": "b643d51c3a687421",
+   "fe_key": "506be68dd909165c",
    "body": 0,
    "load_case": "hand_peak_E40_cock",
    "case_group": "latched",
    "load": "hand force 105.4 N on the top face (fingers pulling the lever), both end faces clamped to the lever plates; carriage_statics p2_pick hand peak, E35 x 40/35",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assignment)",
-   "source": "FE-HANDLE (docs/fe/handle/fe_handle.py), armspacer_hand_peak_e40_body [ARMSPACER-FIELD 12-23: re-solved on the bar 1.4 mm shorter (px2_2026-12-22), docs/fe/handle/armspacer_1223.py; was b1ef0131fe187b3f]",
+   "source": "FE-HANDLE (docs/fe/handle/fe_handle.py), armspacer_hand_peak_e40_body [ARMSPACER-FIELD 12-23: re-solved on the bar 1.4 mm shorter (px2_2026-12-22), docs/fe/handle/armspacer_1223.py; was b1ef0131fe187b3f] [BOW-FIELDS 12-29: solved again on the bar with the 2.2 mm magnet pocket, docs/fe/bow_fields/solve.py; was b643d51c3a687421]",
    "scaling": {
     "mode": "linear",
     "channel": "hand_N",
@@ -26,24 +26,24 @@
      "at_B": [
       -12.449,
       -1.778,
-      -4.54
+      -3.94
      ],
      "radius_mm": 1.1,
      "values_MPa": [
       {
-       "vm": 2.42,
-       "nodes": 33755
+       "vm": 2.7,
+       "nodes": 33568
       },
       {
-       "vm": 2.38,
-       "nodes": 35080
+       "vm": 2.48,
+       "nodes": 34833
       },
       {
-       "vm": 2.29,
-       "nodes": 51450
+       "vm": 2.6,
+       "nodes": 51903
       }
      ],
-     "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes"
+     "note": "sharp internal corner in the model, where a cutter leaves a radius"
     },
     {
      "where": "ArmSpacer round pocket, sharp floor corner, rear end (a sharp corner of the model: singular)",
@@ -51,24 +51,24 @@
      "at_B": [
       -13.01,
       0.0,
-      -4.54
+      -3.94
      ],
      "radius_mm": 1.1,
      "values_MPa": [
       {
-       "vm": 2.53,
-       "nodes": 33755
+       "vm": 2.52,
+       "nodes": 33568
       },
       {
-       "vm": 2.55,
-       "nodes": 35080
+       "vm": 2.02,
+       "nodes": 34833
       },
       {
-       "vm": 2.99,
-       "nodes": 51450
+       "vm": 2.49,
+       "nodes": 51903
       }
      ],
-     "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes"
+     "note": "sharp internal corner in the model, where a cutter leaves a radius"
     },
     {
      "where": "ArmSpacer round pocket, sharp floor corner, rear end (a sharp corner of the model: singular)",
@@ -76,24 +76,24 @@
      "at_B": [
       -12.449,
       1.778,
-      -4.54
+      -3.94
      ],
      "radius_mm": 1.1,
      "values_MPa": [
       {
-       "vm": 2.39,
-       "nodes": 33755
+       "vm": 2.47,
+       "nodes": 33568
       },
       {
-       "vm": 2.39,
-       "nodes": 35080
+       "vm": 2.28,
+       "nodes": 34833
       },
       {
-       "vm": 3.09,
-       "nodes": 51450
+       "vm": 2.44,
+       "nodes": 51903
       }
      ],
-     "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes"
+     "note": "sharp internal corner in the model, where a cutter leaves a radius"
     },
     {
      "where": "ArmSpacer round pocket, sharp floor corner, front end (a sharp corner of the model: singular)",
@@ -101,24 +101,24 @@
      "at_B": [
       -7.371,
       -1.778,
-      -4.54
+      -3.94
      ],
      "radius_mm": 1.1,
      "values_MPa": [
       {
-       "vm": 1.82,
-       "nodes": 33755
+       "vm": 2.19,
+       "nodes": 33568
       },
       {
-       "vm": 1.82,
-       "nodes": 35080
+       "vm": 2.33,
+       "nodes": 34833
       },
       {
-       "vm": 1.85,
-       "nodes": 51450
+       "vm": 2.94,
+       "nodes": 51903
       }
      ],
-     "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes"
+     "note": "sharp internal corner in the model, where a cutter leaves a radius"
     },
     {
      "where": "ArmSpacer round pocket, sharp floor corner, front end (a sharp corner of the model: singular)",
@@ -126,24 +126,24 @@
      "at_B": [
       -6.81,
       0.0,
-      -4.54
+      -3.94
      ],
      "radius_mm": 1.1,
      "values_MPa": [
       {
-       "vm": 1.85,
-       "nodes": 33755
+       "vm": 2.22,
+       "nodes": 33568
       },
       {
-       "vm": 1.48,
-       "nodes": 35080
+       "vm": 2.37,
+       "nodes": 34833
       },
       {
-       "vm": 1.73,
-       "nodes": 51450
+       "vm": 2.84,
+       "nodes": 51903
       }
      ],
-     "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes"
+     "note": "sharp internal corner in the model, where a cutter leaves a radius"
     },
     {
      "where": "ArmSpacer round pocket, sharp floor corner, front end (a sharp corner of the model: singular)",
@@ -151,24 +151,24 @@
      "at_B": [
       -7.371,
       1.778,
-      -4.54
+      -3.94
      ],
      "radius_mm": 1.1,
      "values_MPa": [
       {
-       "vm": 1.85,
-       "nodes": 33755
+       "vm": 2.25,
+       "nodes": 33568
       },
       {
-       "vm": 1.74,
-       "nodes": 35080
+       "vm": 2.39,
+       "nodes": 34833
       },
       {
-       "vm": 1.82,
-       "nodes": 51450
+       "vm": 2.58,
+       "nodes": 51903
       }
      ],
-     "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes"
+     "note": "sharp internal corner in the model, where a cutter leaves a radius"
     },
     {
      "where": "ArmSpacer top face, rim of the round pocket (edge of the hand-load patch: singular)",

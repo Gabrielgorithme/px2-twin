@@ -181,5 +181,188 @@
   "span of the metal over 391 MPa (u 0.85), mm": 0.0,
   "nodes over 391": 0,
   "contact peak MPa": 1880
+ },
+ "0.1": {
+  "key": "9e923079c7c4af14",
+  "nodes": 60016,
+  "skin": {
+   "vm_MPa": 285.3,
+   "principal_MPa": [
+    -545.0,
+    -270.0,
+    -251.0
+   ],
+   "at": [
+    1.49,
+    -0.141,
+    -6.4
+   ],
+   "n": 3057
+  },
+  "0.05 to 0.1 mm under": {
+   "vm_MPa": 315.7,
+   "principal_MPa": [
+    -349.0,
+    -60.0,
+    -12.0
+   ],
+   "at": [
+    1.478,
+    -0.592,
+    -6.419
+   ],
+   "n": 1406
+  },
+  "0.1 to 0.2 mm under": {
+   "vm_MPa": 310.8,
+   "principal_MPa": [
+    -325.0,
+    -47.0,
+    10.0
+   ],
+   "at": [
+    1.509,
+    -0.536,
+    -6.403
+   ],
+   "n": 2258
+  },
+  "0.2 to 0.4 mm under": {
+   "vm_MPa": 255.6,
+   "principal_MPa": [
+    -273.0,
+    -32.0,
+    -5.0
+   ],
+   "at": [
+    1.667,
+    -0.315,
+    -6.46
+   ],
+   "n": 3908
+  },
+  "0.4 mm under and deeper": {
+   "vm_MPa": 193.8,
+   "principal_MPa": [
+    -183.0,
+    6.0,
+    16.0
+   ],
+   "at": [
+    1.83,
+    -0.563,
+    -6.576
+   ],
+   "n": 5995
+  },
+  "largest tension": {
+   "vm_MPa": 154.2,
+   "principal_MPa": [
+    -11.0,
+    10.0,
+    153.0
+   ],
+   "at": [
+    1.122,
+    -0.995,
+    -6.585
+   ],
+   "tension_MPa": 152.9
+  },
+  "span of the metal over 391 MPa (u 0.85), mm": 0.0,
+  "nodes over 391": 0,
+  "contact peak MPa": 550
+ },
+ "0.15:plastic": {
+  "key": "6db2114b9c2b56de",
+  "nodes": 35543,
+  "skin": {
+   "vm_MPa": 265.6,
+   "principal_MPa": [
+    -394.0,
+    -140.0,
+    -118.0
+   ],
+   "at": [
+    1.342,
+    -0.663,
+    -6.4
+   ],
+   "n": 1906
+  },
+  "0.05 to 0.1 mm under": {
+   "vm_MPa": 294.7,
+   "principal_MPa": [
+    -371.0,
+    -94.0,
+    -62.0
+   ],
+   "at": [
+    1.515,
+    -0.46,
+    -6.426
+   ],
+   "n": 504
+  },
+  "0.1 to 0.2 mm under": {
+   "vm_MPa": 301.2,
+   "principal_MPa": [
+    -304.0,
+    -28.0,
+    18.0
+   ],
+   "at": [
+    1.628,
+    -0.394,
+    -6.452
+   ],
+   "n": 754
+  },
+  "0.2 to 0.4 mm under": {
+   "vm_MPa": 258.4,
+   "principal_MPa": [
+    -276.0,
+    -30.0,
+    -7.0
+   ],
+   "at": [
+    1.67,
+    -0.359,
+    -6.53
+   ],
+   "n": 1611
+  },
+  "0.4 mm under and deeper": {
+   "vm_MPa": 200.3,
+   "principal_MPa": [
+    -190.0,
+    4.0,
+    16.0
+   ],
+   "at": [
+    1.817,
+    -0.542,
+    -6.577
+   ],
+   "n": 3564
+  },
+  "largest tension": {
+   "vm_MPa": 137.5,
+   "principal_MPa": [
+    2.0,
+    23.0,
+    149.0
+   ],
+   "at": [
+    1.114,
+    -1.005,
+    -6.747
+   ],
+   "tension_MPa": 148.9
+  },
+  "span of the metal over 391 MPa (u 0.85), mm": 0.0,
+  "nodes over 391": 0,
+  "contact peak MPa": 1880,
+  "plastic strain": 0.0
  }
 }

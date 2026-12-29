@@ -125,21 +125,22 @@ def test_export_all_idempotent_from_cache():
 
 
 def test_outplate_governing_peak_is_the_converged_rear_flank():
-    """The OutPlateV2 governing finite peak is the converged STEP rear slot flank (137.86 MPa), not the 119.1 pivot-bore
-    value of the twin-part field, and the field's masked flank is not labelled a sharp CAD corner."""
+    """The OutPlateV2 governing finite peak is the converged STEP rear slot flank (137.86 MPa, 12-04 plate), not the 119.1
+    pivot-bore value of the twin-part field; since 12-29 the field settles there too, so nothing is masked."""
     s = RES["solves"]["outplate_v2_rear_stop_e40"]
     assert s["converged"] is True and abs(s["change_pct"]) < 1.0
     assert s["peak_vm_MPa"] == pytest.approx(137.86, abs=0.05)
     assert s["u"] == pytest.approx(0.50, abs=0.005)
     e = next(e for e in _entries() if e["part"] == "SliderBody_OutPlateV2#1")
-    assert "137.86" in e["governing_peak_note"] and "rear slot flank" in e["governing_peak_note"]
+    # BOW-FIELDS 12-29 pin old -> new: the field is solved on the CAD's own round slot (41fc07aec8bffb47), so its rear
+    # flank settles and is the governing peak itself, 135.9 MPa (was: masked, 137.86 MPa quoted from the STEP solve above)
+    assert "135.9" in e["governing_peak_note"] and "rear slot flank" in e["governing_peak_note"]
     # LIMB-TWIN 12-18 pin old -> new: the field is re-solved on the 12-17 plate (aa3c84f446506585); its highest value
     # outside the masked flank is now the boss corner beside the held moved stop hole (inside clamp_skip), and its
     # governing peak the front flank 125.4 MPa (was: "pivot-bore peak 119.1" on e6f80d901bc044cb)
     # FE-PLATES-1219 12-20 pin old -> new: re-solved on the 12-20 plate (24b75513765727be, pin D moved, its hold with it);
     # the governing peak outside the masked flank and the held zones is now the lever bore 117.5 MPa (was the front
     # flank 125.4 MPa on aa3c84f446506585, a load-patch edge that reads 108.7 MPa on the new mesh)
-    assert e["peak_note"].startswith("12-20 plate (24b75513765727be)") and "117.5 MPa" in e["peak_note"]
-    for nc in e["not_converged"]:
-        assert "sharp CAD corner" not in nc["where"] and "rear slot flank" in nc["where"]
-        assert "33468b247a7614d1" in nc["note"]
+    # BOW-FIELDS 12-29 pin old -> new: 24b75513765727be with a masked flank -> 41fc07aec8bffb47 with nothing masked
+    assert e["fe_key"] == "41fc07aec8bffb47" and e["peak_note"].startswith("12-29 plate (41fc07aec8bffb47)")
+    assert e["not_converged"] == []

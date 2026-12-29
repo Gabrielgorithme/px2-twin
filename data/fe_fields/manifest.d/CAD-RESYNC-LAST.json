@@ -61,14 +61,14 @@
      ]
     }
    ],
-   "fe_key": "13207ee8caf13bc7",
+   "fe_key": "3f6b1dcba38e54b3",
    "body": 0,
    "load_case": "latched_E35_cf1",
    "case_group": "latched",
    "load": "simulated (latched, limb E 35, p2_sized of CAD-RESYNC-LAST): Tp 202 N on the string groove and post, Ts 580 N on the cable groove and boss; frictionless pin in the bore",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
-   "source": "the saved cam, docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step (the saved part's shape, 6899.5 mm3); one density (u 0.15)",
+   "source": "BOW-FIELDS 12-29: CAM-FLOW-CAD's model on the saved cam with Gabriel's dot, docs/cad/CAD-RESYNC-BOW/steps/LeftCam.step, docs/fe/bow_fields/solve.py; one density, 68.3 MPa at the cable groove's foot. Before: 13207ee8caf13bc7, LeftCam_cf1.step",
    "scaling": {
     "mode": "linear",
     "channel": "Ts_N",
@@ -155,14 +155,14 @@
      ]
     }
    ],
-   "fe_key": "0f9f7402c2ac80a7",
+   "fe_key": "91dda8c8516784da",
    "body": 0,
    "load_case": "shot_190gr_E37_cf1",
    "case_group": "shot_peak",
    "load": "simulated (190 gr shot, limb E 37, DRYFIRE-PARTS set): Tp 646 N on the string groove and post, Ts 1416 N on the cable groove and boss; frictionless pin in the bore",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
-   "source": "the saved cam, docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step (the saved part's shape, 6899.5 mm3); two densities, 171.8 / 170.8 MPa at the cable groove's foot",
+   "source": "BOW-FIELDS 12-29: CAM-FLOW-CAD's model on the saved cam with Gabriel's dot, docs/cad/CAD-RESYNC-BOW/steps/LeftCam.step, docs/fe/bow_fields/solve.py; one density, 172.2 MPa at the cable groove's foot. Before: 0f9f7402c2ac80a7, LeftCam_cf1.step",
    "scaling": {
     "mode": "linear",
     "channel": "Ts_N",
@@ -249,14 +249,14 @@
      ]
     }
    ],
-   "fe_key": "fab6fd4091825c74",
+   "fe_key": "b4bbc3c13b02eb62",
    "body": 0,
    "load_case": "dry_fire_5050N_cf1",
    "case_group": "dry_fire",
    "load": "simulated (DRYFIRE-SETTLE, the instant the cable peaks): Tp 150 N on the string groove and post, Ts 5050 N on the cable groove and boss; frictionless pin in the bore",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
-   "source": "the saved cam, docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step (the saved part's shape, 6899.5 mm3); two densities, 600.8 / 598.0 MPa at the cable groove's foot",
+   "source": "BOW-FIELDS 12-29: CAM-FLOW-CAD's model on the saved cam with Gabriel's dot, docs/cad/CAD-RESYNC-BOW/steps/LeftCam.step, docs/fe/bow_fields/solve.py; two densities, 602.2 / 598.1 MPa at the cable groove's foot. Before: fab6fd4091825c74, LeftCam_cf1.step",
    "scaling": {
     "mode": "none",
     "channel": "Ts_N",
