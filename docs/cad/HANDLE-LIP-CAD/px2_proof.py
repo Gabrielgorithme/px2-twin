@@ -7,6 +7,11 @@ outside = [x.GetPathName() for x in docs() if not x.GetPathName().lower().starts
 assert not outside, outside
 MU = cast(swApp.GetMathUtility(), "IMathUtility")
 where = lambda n: [float(q) for q in cast(comp(n).Transform2, "IMathTransform").ArrayData]
+import sys
+import types
+sys.path.insert(0, r"C:/PX2work/wt2/w6/tools/sw")
+import save_watch
+HW = types.SimpleNamespace(components=components, cast=cast, save_verified=save_verified)
 O = {"places": {}, "rows": []}
 
 
@@ -17,7 +22,7 @@ def row(what):
     O["places"].setdefault(c, here)
     r = {"what": what, "configuration": c, "cams_from_first_mm_deg": [[round(v, 5) for v in far(here[n], O["places"][c][n])] for n in CAMS], "left_from_before": o["LeftCam-1"], "right_from_before": o["MirrorLeftCam-1"], "right_assembly": right, "rest": rest, "mirror": mirrored(), "errors": wrong()}
     O["rows"].append(r)
-    print(json.dumps(r), flush=True)
+    print(what, c, r["cams_from_first_mm_deg"], o["LeftCam-1"], rest[0], r["mirror"][0], r["errors"], flush=True)
     return max(max(v) for v in r["cams_from_first_mm_deg"]) < 1e-3 and rest[0] < 1e-3 and not r["errors"] and r["mirror"][0] < 1e-3
 
 
@@ -30,8 +35,9 @@ with quiet():
     for c in ("Load", "Preload"):
         go(c)
         assert row("before saving")
+    ref = save_watch.places(d, HW)
     for k in range(state["px2_save"]):
-        r = save_verified(d)
+        r = save_watch.save(d, HW, ref)
         assert r["ok"] and row("save %d" % (k + 1)), r
         for c in ("Load", "Preload"):
             go(c)

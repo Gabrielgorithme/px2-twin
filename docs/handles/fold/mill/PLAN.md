@@ -41,6 +41,7 @@ Orange in the pictures = changed.
 ![middle part](plan/pic_body.png)
 - **Better:** the hook's inner corner is much rounder. It was the most loaded spot of the handle; the bigger round took a fifth off it. The hook's neck sits 0.5 mm further back, for the key's extra travel. Some screw holes ran into each other; they are shorter now.
 - **Easier:** two sides each, then the top edge of all three bolted together. No part stands on its end any more.
+- **New, 29 December: the hook's lip is slightly round** (drawn in your CAD, R20 along, R200 across). Same 4 mm flat cutter and same two sides as the hook's outline. Go down in steps of 0.25 mm and move the outline into the lip a little at each one: 0.04 mm at the side faces, nothing in the middle. Start the second side 0.02 shallow and ease the line in the middle with a file. The highest spot may sit 0.5 mm forward or back; about 0.25 is the worst I expect. The hook's 0.3 bevels: same cutter in small steps, or a file. Don't bevel the lip's own edges.
 - **Still hard:** that last cut on the bolted stack. It's worth it, the rail needs one flat seat.
 
 ## 6. The links and the thumb lever
