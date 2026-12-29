@@ -4435,7 +4435,7 @@
    "dep_reason": {
     "CAD-RESYNC-BOW": "today's lighter tips and its loads"
    },
-   "tests": "tests/test_line_endings.py tests/test_effort.py",
+   "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
    "title": "The string's second swing in normal shots: is the cam's post fine for years of them",
    "spec": "run2/specs/SHOT-SWING.md",
    "acceptance": [
