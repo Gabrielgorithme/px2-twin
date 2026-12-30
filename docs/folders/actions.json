@@ -1,0 +1,1721 @@
+{
+ "made": "2026-12-30",
+ "note": "Plan only, nothing moved. PX2/ is the OneDrive project folder, PX2work/ is the program folder on C:. Sizes read 30 Dec about 03:10 with the run live. his_choice = number of the question in PLAN.md. <tree> = name of the worktree. Rows that name one folder and part of it say which part in \"why\".",
+ "actions": [
+  {
+   "id": "A01",
+   "from": "PX2/Assemblies",
+   "to": null,
+   "kind": "keep",
+   "bytes": 13723645,
+   "files": 8,
+   "newest": "2026-12-29",
+   "why": "the bow: PX2.SLDASM and its sub-assemblies. SolidWorks assemblies point at each other by these folders; run2.py, tools/cad_sync.py and data/cad_snapshots name them",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A02",
+   "from": "PX2/Components",
+   "to": null,
+   "kind": "keep",
+   "bytes": 24735815,
+   "files": 101,
+   "newest": "2026-12-29",
+   "why": "his parts. SolidWorks assemblies point at each other by these folders; run2.py, tools/cad_sync.py and data/cad_snapshots name them",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A03",
+   "from": "PX2/Fasteners",
+   "to": null,
+   "kind": "keep",
+   "bytes": 14475936,
+   "files": 94,
+   "newest": "2026-12-29",
+   "why": "screws, dowels, magnets. SolidWorks assemblies point at each other by these folders; run2.py, tools/cad_sync.py and data/cad_snapshots name them",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A04",
+   "from": "PX2/Bearings",
+   "to": null,
+   "kind": "keep",
+   "bytes": 552446,
+   "files": 9,
+   "newest": "2026-12-28",
+   "why": "bearings. SolidWorks assemblies point at each other by these folders; run2.py, tools/cad_sync.py and data/cad_snapshots name them",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A05",
+   "from": "PX2/Materials",
+   "to": null,
+   "kind": "keep",
+   "bytes": 17380,
+   "files": 3,
+   "newest": "2026-12-29",
+   "why": "SolidWorks materials. SolidWorks assemblies point at each other by these folders; run2.py, tools/cad_sync.py and data/cad_snapshots name them",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A06",
+   "from": "PX2/Fixture",
+   "to": null,
+   "kind": "keep",
+   "bytes": 461399,
+   "files": 6,
+   "newest": "2026-06-14",
+   "why": "3D-printed fixture bodies (June). SolidWorks assemblies point at each other by these folders; run2.py, tools/cad_sync.py and data/cad_snapshots name them",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A07",
+   "from": "PX2/SDSliderTest",
+   "to": null,
+   "kind": "keep",
+   "bytes": 29435784,
+   "files": 52,
+   "newest": "2026-12-28",
+   "why": "his first slider prototype; named by CAD records, so it stays where SolidWorks may look for it. SolidWorks assemblies point at each other by these folders; run2.py, tools/cad_sync.py and data/cad_snapshots name them",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A08",
+   "from": "PX2/STEP",
+   "to": null,
+   "kind": "keep",
+   "bytes": 54817975,
+   "files": 18,
+   "newest": "2026-12-22",
+   "why": "files for shops and tools: single parts, PX2.STEP (default of tools/mesh_pipeline.py), PX2_2026-12-04.STEP (default of tools/cad_sync.py), PX2_2026-12-21.STEP (newest)",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A09",
+   "from": [
+    "PX2/STEP/PX2_2026-12-05_b.STEP",
+    "PX2/STEP/PX2_2026-12-07.STEP",
+    "PX2/STEP/PX2_2026-12-07_b.STEP",
+    "PX2/STEP/PX2_2026-12-12_b.STEP",
+    "PX2/STEP/PX2_2026-12-14_b.STEP",
+    "PX2/STEP/PX2_2026-12-17.STEP",
+    "PX2/STEP/PX2_2026-12-20.STEP"
+   ],
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2/STEP/",
+   "kind": "archive",
+   "bytes": 120717364,
+   "files": 7,
+   "newest": "2026-12-20",
+   "why": "seven older exports of the whole bow; newer ones exist",
+   "references": [
+    "records only, no change needed: data/meshes/*/parts.json, data/cad_sync/records/*.json, data/cad_exports/2026-12-07_p2/*, data/cad_exports/tools/build_cadz.py"
+   ],
+   "when": "any time, nothing open",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0.12,
+   "frees_onedrive_gb": 0.12
+  },
+  {
+   "id": "A10",
+   "from": [
+    "PX2/_backups/PX2_backup_2026-12-02_2246_before_run2_CAD_full.zip",
+    "PX2/_backups/PX2_backup_2026-12-08_TWIN-EXP2_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-14_BOW-CAD_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-21_TRIG-SELFHOLD_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-26_HOLDER-PINHOLE_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-29_CARRIAGE-TAPE-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-29_HANDLE-LIP-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-29_HANDLE-LIP-CAD_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-29_CAD-RESYNC-BOW_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-29_CAD-RESYNC-BOW_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-29_CAD-RESYNC-BOW_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-29_CAD-RESYNC-BOW_run2_round4.zip"
+   ],
+   "to": null,
+   "kind": "keep",
+   "bytes": 881745138,
+   "files": 12,
+   "newest": "2026-12-29",
+   "why": "the 7 newest CAD backups (round4 of 29 Dec 18:35 is newer than every CAD file) and 5 older milestones: before run 2, 8, 14, 21 and 26 Dec (last before the new handle)",
+   "references": [
+    "run2/QUEUE.json cad_backup_dir, run2/coord/cad_backup.py and tools/cad_rehearse.py read this folder: it stays, with each kept zip's .fp beside it"
+   ],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A11",
+   "from": [
+    "PX2/_backups/PX2_backup_2026-12-05_CAD-GAB2_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-05_CAD-GAB2_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-05_CAD-SYNC_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-05_CAD-SYNC_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_CAD-STOW_run2_round4.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_CAD-STOW_run2_round5.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_CAD-SYNC_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_CAD-SYNC_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_CAD-SYNC_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_CAD-SYNC_run2_round4.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_CAD-SYNC_run2_round5.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_STR-MODEL_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_SW_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_SW_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_SW_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_SW_run2_round4.zip",
+    "PX2/_backups/PX2_backup_2026-12-07_CAD-Z_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-07_CAD-Z_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-07_CAD-Z_run2_round4.zip",
+    "PX2/_backups/PX2_backup_2026-12-07_CAD-Z_run2_round5.zip",
+    "PX2/_backups/PX2_backup_2026-12-07_CAD-Z_run2_round6.zip",
+    "PX2/_backups/PX2_backup_2026-12-07_STR-MODEL-CAD_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-07_TWIN-EXP2_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-07_TWIN-EXP2_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-07_TWIN-EXP2_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-07_TWIN-EXP2_run2_round4.zip",
+    "PX2/_backups/PX2_backup_2026-12-08_SW_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-09_SW_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-10_SW_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-12_BOLT-NOCK_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-12_CAD-SYNC2_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-12_LIMB-CROWN2_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-12_LIMB-CROWN2_run2_round4.zip",
+    "PX2/_backups/PX2_backup_2026-12-14_CAD-TOUCH_run2_round4.zip",
+    "PX2/_backups/PX2_backup_2026-12-14_SAFE-SOURCE_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-15_BOW-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-15_SAFE-GLUE_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-15_STOPS-CAD_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-15_SW_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-16_PINS-SIMPLE_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-16_PINS-SIMPLE_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-16_SEAR-BUSH_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-16_SEAR-BUSH_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-16_SEAR-BUSH_run2_round6.zip",
+    "PX2/_backups/PX2_backup_2026-12-16_SEAR-CHK_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-16_SEAR-CHK_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-16_STOPS-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-17_LIMB-PATH_run2_round4.zip",
+    "PX2/_backups/PX2_backup_2026-12-18_SEAR-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-18_SEAR-CAD_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-18_SEAR-CAD_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-18_SEAR-CAD_run2_round4.zip",
+    "PX2/_backups/PX2_backup_2026-12-18_SEAR-CAD_run2_round5.zip",
+    "PX2/_backups/PX2_backup_2026-12-18_SEAR-CAD_run2_round6.zip",
+    "PX2/_backups/PX2_backup_2026-12-18_SEAR-CAD_run2_round7.zip",
+    "PX2/_backups/PX2_backup_2026-12-18_SEAR-CAD_run2_round8.zip",
+    "PX2/_backups/PX2_backup_2026-12-18_SEAR-CAD_run2_round9.zip",
+    "PX2/_backups/PX2_backup_2026-12-18_SW_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-19_CAD-STALE_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-19_CAD-STALE_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-19_CAD-STALE_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-19_CAM-H1-OVAL_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-19_SEAR-CAD_run2_round10.zip",
+    "PX2/_backups/PX2_backup_2026-12-19_SEAR-CAD_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-19_SEAR-CAD_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-19_SEAR-CAD_run2_round4.zip",
+    "PX2/_backups/PX2_backup_2026-12-19_SEAR-CAD_run2_round5.zip",
+    "PX2/_backups/PX2_backup_2026-12-19_SEAR-CAD_run2_round6.zip",
+    "PX2/_backups/PX2_backup_2026-12-19_SEAR-CAD_run2_round7.zip",
+    "PX2/_backups/PX2_backup_2026-12-19_SEAR-CAD_run2_round8.zip",
+    "PX2/_backups/PX2_backup_2026-12-19_SW_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-19_SW_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-20_CAD-RESYNC-1219_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-20_CAD-RESYNC-1219_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-20_CAD-RESYNC-1219_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-20_MARGIN-SWEEP_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-20_MARGIN-SWEEP_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-20_SEAR-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-20_SEAR-MARGIN_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-20_SEAR-MARGIN_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-20_SW_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-21_CAD-RESYNC-1220_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-21_CAD-RESYNC-1220_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-21_CAD-RESYNC-1220_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-21_CAD-RESYNC-1220_run2_round4.zip",
+    "PX2/_backups/PX2_backup_2026-12-21_SEAR-EDGE_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-21_SW_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-21_SW_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-21_TRIG-INSERT_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-21_TRIG-INSERT_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-21_TRIG-INSERT_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-23_SW_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-23_SW_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-23_SW_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-25_DRYFIRE-PARTS-CAD_run2.zip"
+   ],
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2/_backups/",
+   "kind": "duplicate",
+   "bytes": 5606902851,
+   "files": 95,
+   "newest": "2026-12-25",
+   "why": "same content as another backup (file names, sizes and CRC-32 inside the zip compared, not the zip bytes)",
+   "references": [
+    "records only: data/cad_snapshots/*.json, docs/cad/*/apply.py name some zips by path"
+   ],
+   "when": "any time, nothing open",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 5.61,
+   "frees_onedrive_gb": 5.61,
+   "items": [
+    {
+     "name": "PX2_backup_2026-12-05_CAD-GAB2_run2.zip",
+     "same_as": "PX2_backup_2026-12-05_CAD-GAB2B_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-05_CAD-GAB2_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-05_CAD-GAB2B_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-05_CAD-SYNC_run2.zip",
+     "same_as": "PX2_backup_2026-12-06_STR-MODEL_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-05_CAD-SYNC_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-06_STR-MODEL_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-06_CAD-STOW_run2_round4.zip",
+     "same_as": "PX2_backup_2026-12-06_CAD-E_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-06_CAD-STOW_run2_round5.zip",
+     "same_as": "PX2_backup_2026-12-06_STR-MODEL-CAD_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-06_CAD-SYNC_run2.zip",
+     "same_as": "PX2_backup_2026-12-06_STR-MODEL_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-06_CAD-SYNC_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-06_STR-MODEL_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-06_CAD-SYNC_run2_round3.zip",
+     "same_as": "PX2_backup_2026-12-06_STR-MODEL_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-06_CAD-SYNC_run2_round4.zip",
+     "same_as": "PX2_backup_2026-12-06_CAD-STOW_run2_round2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-06_CAD-SYNC_run2_round5.zip",
+     "same_as": "PX2_backup_2026-12-06_CAD-STOW_run2_round2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-06_STR-MODEL_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-06_CAD-STOW_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-06_SW_run2.zip",
+     "same_as": "PX2_backup_2026-12-23_SW_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-06_SW_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-23_SW_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-06_SW_run2_round3.zip",
+     "same_as": "PX2_backup_2026-12-23_SW_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-06_SW_run2_round4.zip",
+     "same_as": "PX2_backup_2026-12-23_SW_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-07_CAD-Z_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-08_TWIN-EXP2_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-07_CAD-Z_run2_round3.zip",
+     "same_as": "PX2_backup_2026-12-08_TWIN-EXP2_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-07_CAD-Z_run2_round4.zip",
+     "same_as": "PX2_backup_2026-12-08_TWIN-EXP2_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-07_CAD-Z_run2_round5.zip",
+     "same_as": "PX2_backup_2026-12-08_TWIN-EXP2_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-07_CAD-Z_run2_round6.zip",
+     "same_as": "PX2_backup_2026-12-08_TWIN-EXP2_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-07_STR-MODEL-CAD_run2_round3.zip",
+     "same_as": "PX2_backup_2026-12-08_TWIN-EXP2_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-07_TWIN-EXP2_run2.zip",
+     "same_as": "PX2_backup_2026-12-08_TWIN-EXP2_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-07_TWIN-EXP2_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-08_TWIN-EXP2_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-07_TWIN-EXP2_run2_round3.zip",
+     "same_as": "PX2_backup_2026-12-08_TWIN-EXP2_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-07_TWIN-EXP2_run2_round4.zip",
+     "same_as": "PX2_backup_2026-12-08_TWIN-EXP2_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-08_SW_run2.zip",
+     "same_as": "PX2_backup_2026-12-23_SW_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-09_SW_run2.zip",
+     "same_as": "PX2_backup_2026-12-23_SW_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-10_SW_run2.zip",
+     "same_as": "PX2_backup_2026-12-23_SW_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-12_BOLT-NOCK_run2.zip",
+     "same_as": "PX2_backup_2026-12-12_LIMB-CROWN2_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-12_CAD-SYNC2_run2_round3.zip",
+     "same_as": "PX2_backup_2026-12-12_CAD-SYNC2_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-12_LIMB-CROWN2_run2_round3.zip",
+     "same_as": "PX2_backup_2026-12-12_CAD-SYNC2_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-12_LIMB-CROWN2_run2_round4.zip",
+     "same_as": "PX2_backup_2026-12-12_CAD-SYNC2_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-14_CAD-TOUCH_run2_round4.zip",
+     "same_as": "PX2_backup_2026-12-14_SAFE-SOURCE_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-14_SAFE-SOURCE_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-14_BOW-CAD_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-15_BOW-CAD_run2.zip",
+     "same_as": "PX2_backup_2026-12-15_STOPS-CAD_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-15_SAFE-GLUE_run2.zip",
+     "same_as": "PX2_backup_2026-12-16_PINS-SIMPLE_run2_round2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-15_STOPS-CAD_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-15_PLATE-FIX_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-15_SW_run2.zip",
+     "same_as": "PX2_backup_2026-12-23_SW_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-16_PINS-SIMPLE_run2.zip",
+     "same_as": "PX2_backup_2026-12-16_PINS-SIMPLE_run2_round2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-16_PINS-SIMPLE_run2_round3.zip",
+     "same_as": "PX2_backup_2026-12-16_TRIG-STOCK_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-16_SEAR-BUSH_run2.zip",
+     "same_as": "PX2_backup_2026-12-16_SEAR-BUSH_run2_round2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-16_SEAR-BUSH_run2_round3.zip",
+     "same_as": "PX2_backup_2026-12-16_SEAR-BUSH_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-16_SEAR-BUSH_run2_round6.zip",
+     "same_as": "PX2_backup_2026-12-16_TRIG-STOCK_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-16_SEAR-CHK_run2.zip",
+     "same_as": "PX2_backup_2026-12-16_TRIG-STOCK_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-16_SEAR-CHK_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-16_TRIG-STOCK_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-16_STOPS-CAD_run2.zip",
+     "same_as": "PX2_backup_2026-12-16_PINS-SIMPLE_run2_round2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-17_LIMB-PATH_run2_round4.zip",
+     "same_as": "PX2_backup_2026-12-17_LIMB-PATH_run2_round5.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-18_SEAR-CAD_run2.zip",
+     "same_as": "PX2_backup_2026-12-19_SEAR-CAD_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-18_SEAR-CAD_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-19_SEAR-CAD_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-18_SEAR-CAD_run2_round3.zip",
+     "same_as": "PX2_backup_2026-12-19_SEAR-CAD_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-18_SEAR-CAD_run2_round4.zip",
+     "same_as": "PX2_backup_2026-12-19_SEAR-CAD_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-18_SEAR-CAD_run2_round5.zip",
+     "same_as": "PX2_backup_2026-12-19_SEAR-CAD_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-18_SEAR-CAD_run2_round6.zip",
+     "same_as": "PX2_backup_2026-12-19_SEAR-CAD_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-18_SEAR-CAD_run2_round7.zip",
+     "same_as": "PX2_backup_2026-12-19_SEAR-CAD_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-18_SEAR-CAD_run2_round8.zip",
+     "same_as": "PX2_backup_2026-12-19_SEAR-CAD_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-18_SEAR-CAD_run2_round9.zip",
+     "same_as": "PX2_backup_2026-12-19_SEAR-CAD_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-18_SW_run2.zip",
+     "same_as": "PX2_backup_2026-12-23_SW_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-19_CAD-STALE_run2.zip",
+     "same_as": "PX2_backup_2026-12-20_SEAR-ASM_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-19_CAD-STALE_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-20_SEAR-ASM_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-19_CAD-STALE_run2_round3.zip",
+     "same_as": "PX2_backup_2026-12-20_SEAR-ASM_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-19_CAM-H1-OVAL_run2.zip",
+     "same_as": "PX2_backup_2026-12-20_SEAR-ASM_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-19_SEAR-CAD_run2_round10.zip",
+     "same_as": "PX2_backup_2026-12-19_SEAR-CAD_run2_round11.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-19_SEAR-CAD_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-19_SEAR-CAD_run2_round11.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-19_SEAR-CAD_run2_round3.zip",
+     "same_as": "PX2_backup_2026-12-19_SEAR-CAD_run2_round11.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-19_SEAR-CAD_run2_round4.zip",
+     "same_as": "PX2_backup_2026-12-19_SEAR-CAD_run2_round11.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-19_SEAR-CAD_run2_round5.zip",
+     "same_as": "PX2_backup_2026-12-19_SEAR-CAD_run2_round11.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-19_SEAR-CAD_run2_round6.zip",
+     "same_as": "PX2_backup_2026-12-19_SEAR-CAD_run2_round9.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-19_SEAR-CAD_run2_round7.zip",
+     "same_as": "PX2_backup_2026-12-19_SEAR-CAD_run2_round9.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-19_SEAR-CAD_run2_round8.zip",
+     "same_as": "PX2_backup_2026-12-19_SEAR-CAD_run2_round9.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-19_SW_run2.zip",
+     "same_as": "PX2_backup_2026-12-23_SW_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-19_SW_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-23_SW_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-20_CAD-RESYNC-1219_run2.zip",
+     "same_as": "PX2_backup_2026-12-20_SEAR-BACKER_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-20_CAD-RESYNC-1219_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-20_SEAR-BACKER_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-20_CAD-RESYNC-1219_run2_round3.zip",
+     "same_as": "PX2_backup_2026-12-20_SEAR-BACKER_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-20_MARGIN-SWEEP_run2.zip",
+     "same_as": "PX2_backup_2026-12-20_SEAR-BACKER_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-20_MARGIN-SWEEP_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-20_SEAR-BACKER_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-20_SEAR-CAD_run2.zip",
+     "same_as": "PX2_backup_2026-12-20_SEAR-ASM_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-20_SEAR-MARGIN_run2.zip",
+     "same_as": "PX2_backup_2026-12-20_SEAR-BACKER_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-20_SEAR-MARGIN_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-20_SEAR-BACKER_run2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-20_SW_run2.zip",
+     "same_as": "PX2_backup_2026-12-23_SW_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-21_CAD-RESYNC-1220_run2.zip",
+     "same_as": "PX2_backup_2026-12-21_TRIG-INSERT_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-21_CAD-RESYNC-1220_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-21_TRIG-INSERT_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-21_CAD-RESYNC-1220_run2_round3.zip",
+     "same_as": "PX2_backup_2026-12-21_TRIG-INSERT_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-21_CAD-RESYNC-1220_run2_round4.zip",
+     "same_as": "PX2_backup_2026-12-21_TRIG-INSERT_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-21_SEAR-EDGE_run2.zip",
+     "same_as": "PX2_backup_2026-12-21_SEAR-EDGE_run2_round2.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-21_SW_run2.zip",
+     "same_as": "PX2_backup_2026-12-23_SW_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-21_SW_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-23_SW_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-21_TRIG-INSERT_run2.zip",
+     "same_as": "PX2_backup_2026-12-21_TRIG-INSERT_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-21_TRIG-INSERT_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-21_TRIG-INSERT_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-21_TRIG-INSERT_run2_round3.zip",
+     "same_as": "PX2_backup_2026-12-21_TRIG-INSERT_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-23_SW_run2.zip",
+     "same_as": "PX2_backup_2026-12-23_SW_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-23_SW_run2_round2.zip",
+     "same_as": "PX2_backup_2026-12-23_SW_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-23_SW_run2_round3.zip",
+     "same_as": "PX2_backup_2026-12-23_SW_run2_round4.zip"
+    },
+    {
+     "name": "PX2_backup_2026-12-25_DRYFIRE-PARTS-CAD_run2.zip",
+     "same_as": "PX2_backup_2026-12-25_MOUNT-TAKEUP_run2.zip"
+    }
+   ],
+   "his_choice": 1
+  },
+  {
+   "id": "A12",
+   "from": [
+    "PX2/_backups/PX2_backup_2026-12-02_CAD-14_SW.zip",
+    "PX2/_backups/PX2_backup_2026-12-03_CAD-D4_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-04_CAD-GAB2_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-05_CAD-GAB2B_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-05_CAD-GAB2C_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-05_CAD-GAB2C_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-05_CAD-CARW_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-05_CAD-CARW_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_STR-MODEL_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_CAD-STOW_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_CAD-STOW_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_CAD-STOW_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_CAD-E_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_CAD-E_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-06_STR-MODEL-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-07_STR-MODEL-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-07_STR-MODEL-CAD_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-07_CAD-Z_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-11_CAD-GAB3_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-11_CAD-GAB3_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-11_CAD-GAB3_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-11_CAD-GAB3_run2_round4.zip",
+    "PX2/_backups/PX2_backup_2026-12-11_BOLT-VANES_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-11_BOLT-VANES_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-11_LIMB-CROWN_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-11_BOLT-NOCK_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-12_LIMB-CROWN2_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-12_LIMB-CROWN2_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-12_CAD-SYNC2_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-12_CAD-SYNC2_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-12_CAD-SYNC2_run2_round4.zip",
+    "PX2/_backups/PX2_backup_2026-12-14_CAD-TOUCH_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-14_CAD-TOUCH_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-14_CAD-TOUCH_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-14_SAFE-SOURCE_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-14_BOW-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-15_STOPS-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-15_PLATE-FIX_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-15_PINS-SIMPLE_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-16_PINS-SIMPLE_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-16_SEAR-BUSH_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-16_SEAR-BUSH_run2_round4.zip",
+    "PX2/_backups/PX2_backup_2026-12-16_SEAR-BUSH_run2_round5.zip",
+    "PX2/_backups/PX2_backup_2026-12-16_TRIG-STOCK_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-17_LIMB-PATH_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-17_LIMB-PATH_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-17_LIMB-PATH_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-17_LIMB-PATH_run2_round5.zip",
+    "PX2/_backups/PX2_backup_2026-12-19_SEAR-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-19_SEAR-CAD_run2_round9.zip",
+    "PX2/_backups/PX2_backup_2026-12-19_SEAR-CAD_run2_round11.zip",
+    "PX2/_backups/PX2_backup_2026-12-20_SEAR-ASM_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-20_SEAR-BACKER_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-20_GAB-CAM-EDIT_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-20_SLOT-TBONE_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-21_SEAR-EDGE_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-21_TRIG-INSERT_run2_round4.zip",
+    "PX2/_backups/PX2_backup_2026-12-21_PLATE-R075-CHECK_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-21_TRIG-SELFHOLD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-22_TENSIONER-CORNER_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-22_PLATE-ROUNDS-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-22_TRIG-CHEEK-REJUDGE_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-22_BOLTGUIDE-WALLS_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-22_TRIG-CHEEK-REJUDGE_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-22_BOLTGUIDE-WALLS_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-23_SLIDER-STOP-MATE_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-23_BOLT-GUIDE-WALL-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-23_SAFE-POCKET-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-23_CAM-STRONGER-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-23_SW_run2_round4.zip",
+    "PX2/_backups/PX2_backup_2026-12-23_CAM-STRONGER-CAD_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-23_CAM-STRONGER-CAD_run2_round3.zip",
+    "PX2/_backups/PX2_backup_2026-12-23_DRYFIRE-GAINS_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-23_DRYFIRE-GAINS_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-23_CLAMP-BORE_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-23_STOP-BLOCK-KEEP_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-23_CAM-DRYPROOF-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-23_AXLE-LENGTH-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-23_CAM-FLOW_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-24_CAD-SKETCH-SWEEP_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-24_CAM-FLOW-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-25_CAD-RESYNC-LAST_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-25_MOUNT-TAKEUP_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-26_PLATE-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-26_MOUNT-TAKEUP_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-26_GUIDE-LUG_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-26_HOLDER-PINHOLE_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-27_GUIDE-LUG_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-27_PAD-TURN_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-27_HOLDER-PINHOLE_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-27_HANDLE-CAD-PARTS_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-27_HANDLE-CAD-PARTS_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-27_HANDLE-CAD-BODY_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-27_HANDLE-CAD-BODY_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-27_HANDLE-CAD-ASM_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-27_RISER-MIRROR-FIX.zip",
+    "PX2/_backups/PX2_backup_2026-12-28_SMALL-EDITS-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-28_TENSIONER-CHAMFER-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-28_TENSIONER-CHAMFER-CAD_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-28_BOW-EDITS-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-28_OTHER-EDGES-CAD_run2.zip",
+    "PX2/_backups/PX2_backup_2026-12-28_OTHER-EDGES-CAD_run2_round2.zip",
+    "PX2/_backups/PX2_backup_2026-12-29_POSTS-SCREWS-CAD_run2.zip"
+   ],
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2/_backups/",
+   "kind": "archive",
+   "bytes": 7322670467,
+   "files": 103,
+   "newest": "2026-12-29",
+   "why": "older states of the CAD, each different. After the move they exist on ONE disk only (D:, same laptop), no longer in the cloud",
+   "references": [
+    "records only, as above; the \"way back\" of docs/cad/HANDLE-EASY-CAD/log.py is among them"
+   ],
+   "when": "any time, nothing open",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 7.32,
+   "frees_onedrive_gb": 7.32,
+   "his_choice": 1
+  },
+  {
+   "id": "A13",
+   "from": "PX2/_backups",
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2/_backups/",
+   "kind": "archive",
+   "bytes": 6186,
+   "files": 44,
+   "newest": "2026-12-29",
+   "why": "the small .fp files of the zips that move (each goes with its zip; those of kept zips stay)",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0.0,
+   "frees_onedrive_gb": 0.0
+  },
+  {
+   "id": "A14",
+   "from": "PX2/_backups",
+   "to": "PX2/_archive/old shopping lists/",
+   "kind": "move",
+   "bytes": 165202,
+   "files": 4,
+   "newest": "2026-12-26",
+   "why": "4 old copies of the shopping list, not CAD",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A15",
+   "from": "PX2/SHOPPING_LIST_2026-12-14.xlsx",
+   "to": null,
+   "kind": "keep",
+   "bytes": 46476,
+   "files": 1,
+   "newest": "2026-12-29",
+   "why": "he opens it. The name says 14 Dec but it is current (29 Dec); a plain \"Shopping list.xlsx\" would need one line in docs/procurement/make_xlsx.py",
+   "references": [
+    "docs/procurement/make_xlsx.py line 20 writes it here"
+   ],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A16",
+   "from": "PX2/Handle mock-up",
+   "to": null,
+   "kind": "keep",
+   "bytes": 14397139,
+   "files": 3,
+   "newest": "2026-12-27",
+   "why": "the grip to print, 27 Dec. He may have it open in the slicer",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A17",
+   "from": "PX2/Quotes",
+   "to": null,
+   "kind": "keep",
+   "bytes": 634806,
+   "files": 7,
+   "newest": "2026-12-04",
+   "why": "shop quotes",
+   "references": [
+    "data/cad_snapshots/2026-12-03_CAD-D1_nut.json"
+   ],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A18",
+   "from": "PX2/Tests",
+   "to": null,
+   "kind": "keep",
+   "bytes": 1390850,
+   "files": 11,
+   "newest": "2026-12-09",
+   "why": "bench test sheets he prints",
+   "references": [
+    "PX2/CLAUDE.md names Tests/PX2_test_limb_stiffness_lab.pdf",
+    "docs/tests/limb_bending_2026-12-09.md"
+   ],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A19",
+   "from": "PX2/Handoff_2026-11-29",
+   "to": null,
+   "kind": "keep",
+   "bytes": 1828882,
+   "files": 96,
+   "newest": "2026-11-30",
+   "why": "frozen: never touched",
+   "references": [
+    "run2/DESIGN_LOCK.md, AGENT_GUIDE.md and 50 more"
+   ],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A20",
+   "from": "PX2/LinkedIn",
+   "to": null,
+   "kind": "keep",
+   "bytes": 329563492,
+   "files": 128,
+   "newest": "2026-12-26",
+   "why": "To post, Prototype vs CAD (Best, New), Instagram picks, Night picks 25 Dec, STYLE.md",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A21",
+   "from": "PX2/LinkedIn",
+   "to": "PX2/LinkedIn/Older rounds/",
+   "kind": "move",
+   "bytes": 205048771,
+   "files": 141,
+   "newest": "2026-12-24",
+   "why": "the earlier rounds (instagram, strobe, stills_2, 11 loose files) one level down; kept, still on his phone",
+   "references": [
+    "LinkedIn/STYLE.md line 3: strobe/final/... becomes Older rounds/strobe/final/..."
+   ],
+   "when": "any time, nothing open",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A22",
+   "from": [
+    "PX2/LinkedIn/Prototype vs CAD/Dropped",
+    "PX2/LinkedIn/Prototype vs CAD/Older versions"
+   ],
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2/LinkedIn/Prototype vs CAD/",
+   "kind": "his to decide",
+   "bytes": 368556562,
+   "files": 112,
+   "newest": "2026-12-26",
+   "why": "pictures he swiped away or that a better version replaced; 24 of them are exact doubles, 77 MB",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0.37,
+   "frees_onedrive_gb": 0.37,
+   "his_choice": 4
+  },
+  {
+   "id": "A23",
+   "from": "PX2/Pictures 2026-12-28",
+   "to": "PX2/Pictures/2026-12-27 handle/",
+   "kind": "move",
+   "bytes": 28349255,
+   "files": 6,
+   "newest": "2026-12-27",
+   "why": "one Pictures folder, one dated folder per set",
+   "references": [
+    "run2_state/PILOT_NOTES.md (history, no change)"
+   ],
+   "when": "any time, nothing open",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A24",
+   "from": "PX2/Pictures 2026-12-28 new",
+   "to": "PX2/Pictures/2026-12-28 handle and tensioner/",
+   "kind": "move",
+   "bytes": 37459823,
+   "files": 8,
+   "newest": "2026-12-28",
+   "why": "same; newer set of the same views, not a double (sizes and pixels differ)",
+   "references": [
+    "run2_state/PILOT_NOTES.md (history, no change)"
+   ],
+   "when": "any time, nothing open",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A25",
+   "from": [
+    "PX2/Draft.blend",
+    "PX2/RiserDraft.blend",
+    "PX2/RiserDraft.blend1",
+    "PX2/Mechanism10001-0585.mp4",
+    "PX2/Assem1.PNG"
+   ],
+   "to": "PX2/My sketches/",
+   "kind": "his to decide",
+   "bytes": 23372965,
+   "files": 5,
+   "newest": "2026-08-01",
+   "why": "his own Blender sketches, video and picture (May to August); moved together, not changed. Blender's \"recent files\" list will not find them until opened once",
+   "references": [],
+   "when": "Blender closed",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0,
+   "his_choice": 3
+  },
+  {
+   "id": "A26",
+   "from": [
+    "PX2/AGENTS.md",
+    "PX2/AUDIT_SUMMARY_2026-12-21.md",
+    "PX2/BUILD_READINESS_2026-12-14.md",
+    "PX2/CAM_BEARING_2026-12-14.md",
+    "PX2/CAM_EDIT_STEPS_2026-12-13.md",
+    "PX2/CLAUDE.md.20261221_audit",
+    "PX2/CLAUDE_changes_2026-12-21.md",
+    "PX2/HW_SIMPLIFY_2026-12-14.xlsx",
+    "PX2/QUEUE_REVIEW_2026-12-14.md",
+    "PX2/TOY_TWIN_PLAN_2026-12-14.md",
+    "PX2/TOY_TWIN_TASKS_2026-12-14.json",
+    "PX2/TRIGGER_HW_REVIEW_2026-12-14.md",
+    "PX2/TWIN_REVIEW_2026-12-13.md",
+    "PX2/TWIN_REVIEW_2026-12-13.xlsx",
+    "PX2/px2_asker_brief.md.20261221_audit",
+    "PX2/winder_sw_bridge_brief.md"
+   ],
+   "to": "PX2/_archive/2026-12 reviews/",
+   "kind": "archive",
+   "bytes": 284722,
+   "files": 16,
+   "newest": "2026-12-21",
+   "why": "reviews, plans and old copies written by agents, all acted on or replaced. AGENTS.md is a 7 Dec copy of CLAUDE.md for another tool",
+   "references": [
+    "PX2/CLAUDE.md line 5 (CLAUDE_changes)",
+    "docs/hw_simplify/make_hw_simplify.py line 22 writes HW_SIMPLIFY at the top: change the path",
+    "CAM_BEARING needs no change: the repo has its own copy in docs/reviews",
+    "run2/coord/twin_review_brief.md"
+   ],
+   "when": "any time, nothing open",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A27",
+   "from": [
+    "PX2/toy_twin_specs",
+    "PX2/rear_handle_2026-12-13",
+    "PX2/rear_handle_3d_2026-12-13",
+    "PX2/Claude outputs",
+    "PX2/Retro"
+   ],
+   "to": "PX2/_archive/2026-12 reviews/",
+   "kind": "archive",
+   "bytes": 3316497,
+   "files": 144,
+   "newest": "2026-12-14",
+   "why": "old studies and drafts by agents (first handle ideas, play mode drafts, run 1 review)",
+   "references": [
+    "records only: docs/core/drift.md, docs/strings/cad_string_path.md, ops/* name \"Claude outputs\""
+   ],
+   "when": "any time, nothing open",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A28",
+   "from": "PX2/_archive_run1",
+   "to": "PX2/_archive/run 1/",
+   "kind": "move",
+   "bytes": 2946558,
+   "files": 33,
+   "newest": "2026-12-03",
+   "why": "2 archives become 1. 33 small files of run 1; its MANIFEST.md says how to put them back: add the new path there",
+   "references": [
+    "records only: run2/queue_archive/run3.json"
+   ],
+   "when": "any time, nothing open",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A29",
+   "from": "PX2/_archive",
+   "to": null,
+   "kind": "keep",
+   "bytes": 40673724,
+   "files": 32,
+   "newest": "2026-12-29",
+   "why": "32 files, 40.7 MB, 6 to 29 Dec: part copies from before CAD edits, old shopping lists. The zips stay at its top: tools/cad_rehearse.py looks there. SEAR-EDGE_before_2026-12-21_s2.zip is an exact double (14.8 MB), left in place",
+   "references": [
+    "tools/cad_rehearse.py BACKUPS"
+   ],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A30",
+   "from": [
+    "PX2/RUN3_LOG.md",
+    "PX2/px2_asker_brief.md"
+   ],
+   "to": "PX2/Run notes/",
+   "kind": "move",
+   "bytes": 55232,
+   "files": 2,
+   "newest": "2026-12-21",
+   "why": "the two files agents still use, off his top level",
+   "references": [
+    "PX2/CLAUDE.md lines 61, 75, 86",
+    "COORDINATOR.md line 19",
+    "run2/coord/asker.py docstring",
+    "run2/coord/README.md lines 19 and 181",
+    "AUDIT_BRIEF_NEXT_RUN.md (archived)",
+    "the px2-asker session is started from the brief: tell it the new path"
+   ],
+   "when": "run stopped, asker idle",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A31",
+   "from": "PX2/CLAUDE.md",
+   "to": null,
+   "kind": "keep",
+   "bytes": 15962,
+   "files": 1,
+   "newest": "2026-12-21",
+   "why": "must stay at the top: programs read it there",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A32",
+   "from": "PX2/.claude",
+   "to": null,
+   "kind": "keep",
+   "bytes": 124,
+   "files": 1,
+   "newest": "2026-12-05",
+   "why": "hidden, one lock file",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A33",
+   "from": "PX2work/main",
+   "to": null,
+   "kind": "keep",
+   "bytes": 4147550223,
+   "files": 11469,
+   "newest": "2026-12-30",
+   "why": "the program (git)",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A34",
+   "from": "PX2work/main/scratch",
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2work/main/scratch/",
+   "kind": "regenerable",
+   "bytes": 2523396149,
+   "files": 4430,
+   "newest": "2026-12-27",
+   "why": "old twin builds (21 Dec, unused since run2_state/twin_build_cache), browser test profiles, one settle folder. Made again by starting the twin",
+   "references": [],
+   "when": "run stopped",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 2.52,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A35",
+   "from": [
+    "PX2work/wt2/full",
+    "PX2work/wt2/merge",
+    "PX2work/wt2/prewarm",
+    "PX2work/wt2/w1",
+    "PX2work/wt2/w2",
+    "PX2work/wt2/w3",
+    "PX2work/wt2/w4",
+    "PX2work/wt2/w5",
+    "PX2work/wt2/w6"
+   ],
+   "to": null,
+   "kind": "keep",
+   "bytes": 24042577090,
+   "files": 89926,
+   "newest": "2026-12-30",
+   "why": "the run's own copies of the program, clean, merged except w1 and w5 (the two parked tasks). Not for the new PC: run2 makes them again",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A36",
+   "from": [
+    "PX2work/wt2/hand_CAM-FACTOR-TEST",
+    "PX2work/wt2/hand_POST-SWING"
+   ],
+   "to": null,
+   "kind": "keep",
+   "bytes": 4556857171,
+   "files": 18099,
+   "newest": "2026-12-30",
+   "why": "LIVE: two tasks finished by hand now, not merged (3 and 2 commits ahead), one changed file each. After their merge: git worktree remove",
+   "references": [],
+   "when": "after both merge",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A37",
+   "from": "PX2work/wt2/coord_motion",
+   "to": null,
+   "kind": "keep",
+   "bytes": 2580927081,
+   "files": 9198,
+   "newest": "2026-12-30",
+   "why": "LIVE: at the tip of main today. After use: git worktree remove",
+   "references": [],
+   "when": "after it lands",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A38",
+   "from": [
+    "PX2work/wt2/full",
+    "PX2work/wt2/merge",
+    "PX2work/wt2/prewarm",
+    "PX2work/wt2/w1",
+    "PX2work/wt2/w2",
+    "PX2work/wt2/w3",
+    "PX2work/wt2/w4",
+    "PX2work/wt2/w5",
+    "PX2work/wt2/w6"
+   ],
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2work/wt2/<tree>/scratch/",
+   "kind": "regenerable",
+   "bytes": 13896908942,
+   "files": 75676,
+   "newest": "2026-12-29",
+   "why": "leftover browser profiles of the page tests; run2/coord/clean_profiles.py lists and removes them (deleting needs his yes)",
+   "references": [
+    "run2/coord/clean_profiles.py"
+   ],
+   "when": "run stopped",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 13.9,
+   "frees_onedrive_gb": 0,
+   "his_choice": 5
+  },
+  {
+   "id": "A39",
+   "from": [
+    "PX2work/wt2/full",
+    "PX2work/wt2/merge",
+    "PX2work/wt2/prewarm",
+    "PX2work/wt2/w1",
+    "PX2work/wt2/w2",
+    "PX2work/wt2/w3",
+    "PX2work/wt2/w4",
+    "PX2work/wt2/w5",
+    "PX2work/wt2/w6"
+   ],
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2work/wt2/<tree>/scratch/twin_cache/",
+   "kind": "regenerable",
+   "bytes": 13447036493,
+   "files": 4235,
+   "newest": "2026-12-25",
+   "why": "old twin builds of 21 to 25 Dec; run2 builds them again",
+   "references": [],
+   "when": "run stopped",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 13.45,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A40",
+   "from": [
+    "PX2work/wt2/full",
+    "PX2work/wt2/merge",
+    "PX2work/wt2/prewarm",
+    "PX2work/wt2/w1",
+    "PX2work/wt2/w2",
+    "PX2work/wt2/w3",
+    "PX2work/wt2/w4",
+    "PX2work/wt2/w5",
+    "PX2work/wt2/w6"
+   ],
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2work/wt2/<tree>/scratch/",
+   "kind": "archive",
+   "bytes": 43244393992,
+   "files": 79617,
+   "newest": "2026-12-30",
+   "why": "work files of finished tasks: solver files, meshes, picture sources. Many scripts in docs/ name them as scratch/<name>, relative to their own copy: that is history, but a script run again needs its folder back",
+   "references": [
+    "about 200 names in docs/**: no change, the archive list says where each went",
+    "run2_state/coord_watch/scratch_to_d.py is the ready mover (list|go), but it skips folders named by code or newer than 2.5 days"
+   ],
+   "when": "run stopped, POST-SWING and CAM-FACTOR-TEST merged",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 43.24,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A41",
+   "from": [
+    "PX2work/wt2/coord_play",
+    "PX2work/wt2/coord_run3",
+    "PX2work/wt2/coord_runner",
+    "PX2work/wt2/coord_runsmooth",
+    "PX2work/wt2/coord_stills2"
+   ],
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2work/wt2/",
+   "kind": "archive",
+   "bytes": 8730279684,
+   "files": 36823,
+   "newest": "2026-12-29",
+   "why": "stale: 5 finished coordinator copies, merged, nothing uncommitted. Move with `git worktree move`, not by hand (git keeps their path)",
+   "references": [
+    "git worktree list"
+   ],
+   "when": "run stopped",
+   "undo": "git worktree move back",
+   "frees_c_gb": 8.73,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A42",
+   "from": "PX2work/wt2/scr_perffe3_lrt",
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2work/wt2/",
+   "kind": "archive",
+   "bytes": 2990489620,
+   "files": 9458,
+   "newest": "2026-12-12",
+   "why": "stale since 12 Dec, but its commit d8c6c9f2e is on no branch and fe_stress.js has 78 uncommitted lines: save `git diff` and a tag first, then `git worktree move`",
+   "references": [
+    "git worktree list"
+   ],
+   "when": "run stopped",
+   "undo": "git worktree move back",
+   "frees_c_gb": 2.99,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A43",
+   "from": "PX2work/run2_state",
+   "to": null,
+   "kind": "keep",
+   "bytes": 83930891,
+   "files": 4231,
+   "newest": "2026-12-30",
+   "why": "the run's memory: state, questions, logs, notes, new_pc plan",
+   "references": [
+    "run2/run2.py STATE"
+   ],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A44",
+   "from": "PX2work/run2_state/linkedin",
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2work/run2_state/linkedin/",
+   "kind": "archive",
+   "bytes": 18776153381,
+   "files": 19842,
+   "newest": "2026-12-28",
+   "why": "sources and thousands of trial frames of the LinkedIn pictures (23 to 28 Dec). The finished pictures are in PX2/LinkedIn. Scripts to remake one (picks.py, photo_match, swipe) go along; 22.9 GB of the same folder went to D: on 26 Dec",
+   "references": [
+    "run2_state/PILOT_NOTES.md (history)"
+   ],
+   "when": "no picture agent running",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 18.78,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A45",
+   "from": "PX2work/run2_state/twin_build_cache",
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2work/run2_state/twin_build_cache/",
+   "kind": "regenerable",
+   "bytes": 5817577770,
+   "files": 3206,
+   "newest": "2026-12-30",
+   "why": "twin builds; run2 fills it again at the next start (first start slower)",
+   "references": [
+    "run2/run2.py makes the folder itself"
+   ],
+   "when": "run stopped",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 5.82,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A46",
+   "from": "PX2work/run2_state/research/coopt_scratch",
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2work/run2_state/research/coopt_scratch/",
+   "kind": "archive",
+   "bytes": 101200613,
+   "files": 1652,
+   "newest": "2026-12-03",
+   "why": "raw files of a 3 Dec study; the .md results stay",
+   "references": [],
+   "when": "run stopped",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0.1,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A47",
+   "from": "PX2work/scratch",
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2work/scratch/",
+   "kind": "archive",
+   "bytes": 8195861384,
+   "files": 35331,
+   "newest": "2026-12-29",
+   "why": "88 folders and loose files of finished studies (12 to 29 Dec), handles above all. scratch stays as an empty folder for new work. tpf_merge and toy_gemini_repo in it are git copies: `git worktree move`",
+   "references": [
+    "auto-memory question-numeric-rules.md names scratch/audit_next_run",
+    "docs/** and docs/handoffs name about 30 of them as history",
+    "run2_state/winder/DIAG_2026-12-24.md, run2_state/drafts/SW-CRASH-2.md"
+   ],
+   "when": "run stopped",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 8.2,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A48",
+   "from": "PX2work/sw_jobs",
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2work/sw_jobs/",
+   "kind": "archive",
+   "bytes": 1731457700,
+   "files": 5701,
+   "newest": "2026-12-29",
+   "why": "23 finished SolidWorks job folders (to 29 Dec). The empty folder stays",
+   "references": [
+    "run2/run2.py, run2/selftest.py, run2/coord/winder_sw.py use the folder: keep it",
+    "data/cad_exports/2026-12-28_CAD-RESYNC-HANDLE/places.json (record)"
+   ],
+   "when": "run stopped",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 1.73,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A49",
+   "from": "PX2work/cad_scratch",
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2work/cad_scratch/",
+   "kind": "archive",
+   "bytes": 1707551518,
+   "files": 5507,
+   "newest": "2026-12-29",
+   "why": "copies of parts used for trials (pad_turn alone 1.1 GB). The empty folder stays. unsaved_2026-12-03 and dirty_copies_20261205_2128 hold copies of CAD that was open and unsaved: keep for good",
+   "references": [
+    "run2/run2.py line 1502 SWMCP_SCRATCH_DIR, run2/coord/mem_guard.py, tools/sw/toolbox_scan.py use the folder: keep it"
+   ],
+   "when": "run stopped, SolidWorks closed",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 1.71,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A50",
+   "from": "PX2work/tools_ext",
+   "to": null,
+   "kind": "keep",
+   "bytes": 683428126,
+   "files": 1607,
+   "newest": "2026-12-05",
+   "why": "the solver CalculiX and PrePoMax",
+   "references": [
+    "tools/fe/case.py line 122, run2/QUEUE.json, run2_state/new_pc/FIRST_PROMPT.md"
+   ],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A51",
+   "from": [
+    "PX2work/tools_ext/dl_prepomax",
+    "PX2work/tools_ext/dl_ccx"
+   ],
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2work/tools_ext/",
+   "kind": "duplicate",
+   "bytes": 247507548,
+   "files": 2,
+   "newest": "2026-12-05",
+   "why": "the downloaded installers of what is unpacked beside them (not compared file by file)",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0.25,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A52",
+   "from": "PX2work/fe_cache",
+   "to": null,
+   "kind": "keep",
+   "bytes": 0,
+   "files": 0,
+   "newest": "",
+   "why": "a link to D:/PX2_cache/fe_cache since 26 Dec: solver results. Without D: the run cannot solve",
+   "references": [
+    "run2/QUEUE.json, coord.py, run_watch.py, start_run.ps1, winder_runner.py, tools/fe/test_fe.py"
+   ],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A53",
+   "from": "PX2work/dashboard",
+   "to": null,
+   "kind": "keep",
+   "bytes": 11348456,
+   "files": 132,
+   "newest": "2026-12-30",
+   "why": "the page he follows the run on",
+   "references": [
+    "run2/coord/README.md"
+   ],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A54",
+   "from": "PX2work/skills_src",
+   "to": null,
+   "kind": "keep",
+   "bytes": 46566,
+   "files": 9,
+   "newest": "2026-12-29",
+   "why": "source of the SolidWorks skill",
+   "references": [
+    "COORDINATOR.md section 9"
+   ],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A55",
+   "from": "PX2work/.claude",
+   "to": null,
+   "kind": "keep",
+   "bytes": 2999,
+   "files": 5,
+   "newest": "2026-12-26",
+   "why": "settings and the coordinator skill",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A56",
+   "from": [
+    "PX2work/COORDINATOR.md",
+    "PX2work/local.json",
+    "PX2work/start_twin.bat",
+    "PX2work/stop_twin.bat"
+   ],
+   "to": null,
+   "kind": "keep",
+   "bytes": 19731,
+   "files": 4,
+   "newest": "2026-12-28",
+   "why": "used every day; two desktop shortcuts start the .bat files. start_twin.bat holds a private network address: never copy it to the public repo",
+   "references": [
+    "2 desktop shortcuts",
+    "run2/coord/coord.py, stop_check.sh, tools/mesh_pipeline.py"
+   ],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A57",
+   "from": [
+    "PX2work/AUDIT_BRIEF_NEXT_RUN.md",
+    "PX2work/BRIEF_AGENTIC_RUN_KIT.md",
+    "PX2work/COORDINATOR.md.20261221_audit",
+    "PX2work/COORDINATOR_SNAPSHOT.md",
+    "PX2work/HANDOFF.md",
+    "PX2work/NOTE_FOR_COORDINATOR_2026-12-08_merge_tests.md",
+    "PX2work/NOTE_FOR_COORDINATOR_2026-12-09_full_suite_background.md",
+    "PX2work/NOTE_FOR_COORDINATOR_2026-12-15_faster_passes.md",
+    "PX2work/coordinator_notes",
+    "PX2work/sketch_method"
+   ],
+   "to": "PX2work/_archive/notes/",
+   "kind": "archive",
+   "bytes": 291310,
+   "files": 20,
+   "newest": "2026-12-21",
+   "why": "old briefs and notes, all acted on. The sketch method lives in docs/cad/sketch_method now (METHOD.md there is newer)",
+   "references": [
+    "PX2/RUN3_LOG.md (history)",
+    "they name each other"
+   ],
+   "when": "any time, nothing open",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A58",
+   "from": [
+    "PX2work/media_kept",
+    "PX2work/visuals"
+   ],
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2work/",
+   "kind": "archive",
+   "bytes": 154741431,
+   "files": 1215,
+   "newest": "2026-12-04",
+   "why": "pictures of run 1 and early run 2",
+   "references": [
+    "PX2/CLAUDE.md line 25 (item 10) names visuals/scripts/generate_visuals.py: change the path or drop the item",
+    "run2_state/new_pc/PLAN.md step 3.4 copies media_kept: drop it there"
+   ],
+   "when": "any time, nothing open",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0.15,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A59",
+   "from": "PX2work/run",
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2work/run/",
+   "kind": "archive",
+   "bytes": 1221215,
+   "files": 22,
+   "newest": "2026-12-02",
+   "why": "last leftover of run 1 (1.2 MB)",
+   "references": [
+    "px2_twin/sims/string_opt/clamp_edge.py lines 48 and 51 read raw results there: change the path or leave this row out"
+   ],
+   "when": "any time, nothing open",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0.0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A60",
+   "from": "PX2work/_archive",
+   "to": null,
+   "kind": "keep",
+   "bytes": 318201,
+   "files": 45,
+   "newest": "2026-12-28",
+   "why": "old rule files and memory copies, 6 to 28 Dec",
+   "references": [],
+   "when": "any time, nothing open",
+   "undo": "nothing to undo",
+   "frees_c_gb": 0,
+   "frees_onedrive_gb": 0
+  },
+  {
+   "id": "A61",
+   "from": "PX2work/_archive",
+   "to": "D:/PX2_archive/2026-12_cleanup/PX2work/_archive/",
+   "kind": "archive",
+   "bytes": 89244039,
+   "files": 3,
+   "newest": "2026-12-19",
+   "why": "3 CAD backups of 13 and 19 Dec",
+   "references": [
+    "data/cad_snapshots/2026-12-13_FE-1212_LeftCam.json, 2026-12-14_CAD-TOUCH_session1.json (records)"
+   ],
+   "when": "any time, nothing open",
+   "undo": "move back from \"to\" to \"from\" (log has both paths and hashes)",
+   "frees_c_gb": 0.09,
+   "frees_onedrive_gb": 0
+  }
+ ]
+}
