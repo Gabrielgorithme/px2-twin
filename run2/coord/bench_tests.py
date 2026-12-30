@@ -35,14 +35,13 @@ OUT = os.path.join(REPO, "scratch", "bench_tests")
 CPU_MIX = ["px2_twin/sims/slider_beam/test_rear_pin.py", "px2_twin/sims/string_opt/test_metrics.py",
            "px2_twin/sims/latch_contact/test_trig03_optA.py", "px2_twin/sims/carriage_statics/test_return_stroke.py"]
 W3D = "px2_twin/web/3d/"
-BROWSER_MIX = [W3D + "test_viewer3d.py::test_viewer_selftest_in_headless_browser",
-               W3D + "test_motion.py::test_motion_selftest_on_the_workstation",
+BROWSER_MIX = [W3D + "test_motion.py::test_motion_selftest_on_the_workstation",
                W3D + "test_view_mesh.py::test_view_mesh_browser",
                W3D + "test_limb_root_twin.py::test_limb_root_twin_browser",
                W3D + "test_ws2d.py::test_ws2d_browser_selftest"]
 FLOOR = W3D + "test_fe_tex.py::test_fe_tex_browser_selftest"       # the longest single test, software rendering
 # seconds of one copy on the 6-core PC (i7-10750H, 12-30): the CPU mix with 3 copies at once, the browser mix alone
-REF_CPU_S, REF_BROWSER_S = 0.0, 0.0
+REF_CPU_S, REF_BROWSER_S = 50.0, 100.0
 BROWSER = next((p for p in (r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
                             r"C:\Program Files\Microsoft\Edge\Application\msedge.exe") if os.path.exists(p)), "")
 
@@ -146,6 +145,8 @@ def main() -> int:
     cards = [n for n, soft in dxgi_adapters() if not soft] if os.name == "nt" else []
     drawn = renderer() if BROWSER and bcounts else ""
     print(f"Graphics: {', '.join(cards) or 'none'}; tests ask for {backend()}; the browser draws with: {drawn or 'not asked'}")
+    if any("NVIDIA" in c.upper() for c in cards) and drawn and "NVIDIA" not in drawn.upper():
+        print("  NOT the graphics card: set Edge to 'High performance' in Windows' graphics settings, then run this again.")
 
     print("CPU tests", flush=True)
     cpu = [copies(n, CPU_MIX, "cpu") for n in counts if n <= max(m["logical"], 1)]
@@ -162,7 +163,8 @@ def main() -> int:
         env = dict(os.environ, PX2_TWIN_CACHE_DIR=os.path.join(OUT, "cache"), PYTHONUTF8="1")
         subprocess.run([sys.executable, "-c", run2.PREWARM_SCRIPT, "p2_sized", "p2_pick"], cwd=REPO, env=env,
                        stdout=subprocess.DEVNULL, check=True)
-        print(f"  twin on disk after {time.time() - t0:.0f} s", flush=True)
+        print(f"  twin on disk after {time.time() - t0:.0f} s; one pass that does not count (it fills the server's answers):", flush=True)
+        copies(1, BROWSER_MIX, "browser_warm", PX2_TOY_WARM="0")
         web = [copies(n, BROWSER_MIX, "browser", PX2_BROWSER_SLOTS=str(n), PX2_TOY_WARM="0") for n in bcounts]
     wpick = best(web, REF_BROWSER_S)
 

@@ -1303,6 +1303,31 @@ def M03_nightly_tests_spread_with_the_frame_time_tests_alone_and_none_left_out()
 
 
 @test
+def M04_cold_toy_packs_are_baked_once_before_the_shards_that_read_them():
+    r2, d = fast_unit("m04")
+    os.makedirs(os.path.join(d, "px2_twin", "api"))
+    open(os.path.join(d, "px2_twin", "api", "toy_bake.py"), "w").write('if argv[0] == "--all": pass\n')
+    os.makedirs(os.path.join(d, "tests"))
+    open(os.path.join(d, "tests", "test_a.py"), "w").write("from px2_twin.twin import toy_pack\n")
+    open(os.path.join(d, "tests", "test_b.py"), "w").write("pass\n")
+    calls = []
+
+    def fake(cmd, cwd, timeout_s, env=None, **kw):
+        calls.append("collect" if "--collect-only" in cmd else "bake" if "px2_twin.api.toy_bake" in cmd else "shard")
+        return 0, "".join(f"{f}::test_x\n" for f in files) if calls[-1] == "collect" else "", "", "ok"
+    r2.run_proc = fake
+    s = dict(r2.DEFAULTS, python=PY, suite_shards=2, suite_fresh_builds=True)
+    import contextlib, io
+    for files, jobs, want in ((["tests/test_a.py", "tests/test_b.py"], 3, ["collect", "bake", "shard", "shard"]),
+                              (["tests/test_a.py", "tests/test_b.py"], 0, ["collect", "shard", "shard"]),
+                              (["tests/test_b.py"], 3, ["collect", "shard"])):
+        calls.clear()
+        with contextlib.redirect_stdout(io.StringIO()):
+            res = r2.run_suite_sharded(dict(s, suite_toy_jobs=jobs), d, 60, only_files=files)
+        assert res[0] == "pass" and calls == want, (files, jobs, calls, res)
+
+
+@test
 def T56_targeted_parallel_does_not_wait_behind_running_merge_suite():
     c = Ctx("t56",
             [task("A", 2, tests=""), task("B", 2, tests="tests/test_fast.py")],

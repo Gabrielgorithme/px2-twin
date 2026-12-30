@@ -216,7 +216,8 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             # 12 threads replaces the suite_* values by its own; a smaller one keeps them all.
             "suite_follow_machine": False,
             # shards that hold the browser files (one app server and one browser each); the browser lock lets as many
-            # browsers in. 1: one browser at a time. Each one above the first needs suite_browser_commit_gb of commit.
+            # browsers in. 1: one browser at a time. Each one above the first needs suite_browser_commit_gb of commit
+            # (one shard with its server and browser took 3.2 GB on 12-30, 1.2 of it counted as a shard).
             "suite_browser_shards": 1, "suite_browser_commit_gb": 2.0,
             # processes baking the toy packs side by side, before the shards start when a selected file reads them and
             # after a merge; 0: after a merge only, one process
