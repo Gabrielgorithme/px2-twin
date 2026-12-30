@@ -58,7 +58,7 @@ INPUTS: dict[str, dict[str, Any]] = {
                     source="docs/strings/CORD_STIFFNESS_2026-12-22.md: slow drawing 170 (145 to 195) kN, from published cords"),
     "slider_mu": dict(name="slider friction", unit="-", nominal=0.2, lo=-0.1, best=0.0, hi=0.1, runs=(-0.1, 0.1),
                       label="assumed", source="docs/reviews/TWIN_ACCURACY_2026-12-22.md section 2: 0.1 to 0.3"),
-    "tip_mass": dict(name="limb tip mass", unit="g per side", nominal=75.71, lo=-2.0, best=0.0, hi=2.0, runs=(-2.0, 2.0),
+    "tip_mass": dict(name="limb tip mass", unit="g per side", nominal=60.89, lo=-2.0, best=0.0, hi=2.0, runs=(-2.0, 2.0),
                      label="assumed", source="docs/reviews/TWIN_ACCURACY_2026-12-22.md section 2; CAD volume x density, not weighed"),
 }
 PIN_FRICTION = dict(lo=0.03, best=0.035, hi=0.04)  # share of the hand force (TWIN_ACCURACY section 2, estimate)

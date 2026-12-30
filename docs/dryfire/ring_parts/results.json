@@ -1,0 +1,307 @@
+{
+ "label": "simulated on assumed weight and damping; 2 % is the likely damping, 5 % the kind one",
+ "loads_N": {
+  "Tp_N": 3100.0,
+  "Ts_N": 5050.0,
+  "axle_N": 4750.0,
+  "clamp_N": 4080.0
+ },
+ "rows": [
+  {
+   "row": "cam_post_neck",
+   "u_now": 1.645,
+   "factor_2": 1.16,
+   "factor_5": 1.07,
+   "u_2": 1.9,
+   "u_5": 1.76,
+   "why": "NOT KNOWN, 1.03 to 1.7: see string_post_not_bounded"
+  },
+  {
+   "row": "cam_post_foot_cf",
+   "u_now": 1.325,
+   "factor_2": 1.16,
+   "factor_5": 1.07,
+   "u_2": 1.53,
+   "u_5": 1.42,
+   "why": "NOT KNOWN, 1.03 to 1.7: see string_post_not_bounded"
+  },
+  {
+   "row": "cam_post_lug_cf",
+   "u_now": 1.234,
+   "factor_2": 1.16,
+   "factor_5": 1.07,
+   "u_2": 1.43,
+   "u_5": 1.32,
+   "why": "NOT KNOWN, 1.03 to 1.7: see string_post_not_bounded"
+  },
+  {
+   "row": "cam_cable_foot",
+   "u_now": 1.309,
+   "factor_2": 1.02,
+   "factor_5": 1.02,
+   "u_2": 1.34,
+   "u_5": 1.33,
+   "why": "cam's lobe swings at 5 to 9 kHz, cable rises in 0.46 ms"
+  },
+  {
+   "row": "cam_h1_groove_cf",
+   "u_now": 1.29,
+   "factor_2": 1.02,
+   "factor_5": 1.02,
+   "u_2": 1.32,
+   "u_5": 1.31,
+   "why": "cam's lobe swings at 5 to 9 kHz, cable rises in 0.46 ms"
+  },
+  {
+   "row": "cam_h1_hole_wall_cf",
+   "u_now": 0.995,
+   "factor_2": 1.01,
+   "factor_5": 1.01,
+   "u_2": 1.0,
+   "u_5": 1.0,
+   "why": "same"
+  },
+  {
+   "row": "cam_h1_lobe_cf",
+   "u_now": 0.611,
+   "factor_2": 1.18,
+   "factor_5": 1.07,
+   "u_2": 0.72,
+   "u_5": 0.66,
+   "why": "same"
+  },
+  {
+   "row": "cam_bore_sleeve_bearing",
+   "u_now": 0.157,
+   "factor_2": 1.0,
+   "factor_5": 1.0,
+   "u_2": 0.16,
+   "u_5": 0.16,
+   "why": "follows at once: the load is the push at the bore itself; the cam's bounce on its axle is in it"
+  },
+  {
+   "row": "cam_bore_shear_out",
+   "u_now": 0.237,
+   "factor_2": 1.0,
+   "factor_5": 1.0,
+   "u_2": 0.24,
+   "u_5": 0.24,
+   "why": "follows at once: the load is the push at the bore itself; the cam's bounce on its axle is in it"
+  },
+  {
+   "row": "cam_bore_hub_groove_wall",
+   "u_now": 0.489,
+   "factor_2": 1.0,
+   "factor_5": 1.0,
+   "u_2": 0.49,
+   "u_5": 0.49,
+   "why": "follows at once: the load is the push at the bore itself; the cam's bounce on its axle is in it"
+  },
+  {
+   "row": "cam_needle_bearing",
+   "u_now": 2.436,
+   "factor_2": 1.0,
+   "factor_5": 1.0,
+   "u_2": 2.44,
+   "u_5": 2.44,
+   "why": "follows at once: the load is the push at the bore itself; the cam's bounce on its axle is in it"
+  },
+  {
+   "row": "axle_pin_limbs",
+   "u_now": 0.549,
+   "factor_2": 1.0,
+   "factor_5": 1.0,
+   "u_2": 0.55,
+   "u_5": 0.55,
+   "why": "judged in time already (clamp's rocking in it); alone about 30 kHz"
+  },
+  {
+   "row": "limbclamp_slot_wall",
+   "u_now": 0.626,
+   "factor_2": 1.1,
+   "factor_5": 1.07,
+   "u_2": 0.69,
+   "u_5": 0.67,
+   "why": "riser's give, clamp's rocking and its own bending, all three at their highest"
+  },
+  {
+   "row": "limbclamp_exit_edge",
+   "u_now": 0.45,
+   "factor_2": 1.1,
+   "factor_5": 1.07,
+   "u_2": 0.47,
+   "u_5": 0.47,
+   "why": "riser's give, clamp's rocking and its own bending, all three at their highest"
+  },
+  {
+   "row": "limbclamp_end_wall",
+   "u_now": 0.035,
+   "factor_2": 1.1,
+   "factor_5": 1.07,
+   "u_2": 0.04,
+   "u_5": 0.04,
+   "why": "riser's give, clamp's rocking and its own bending, all three at their highest"
+  },
+  {
+   "row": "limb_end_face_bearing",
+   "u_now": 0.03,
+   "factor_2": 1.1,
+   "factor_5": 1.07,
+   "u_2": 0.03,
+   "u_5": 0.03,
+   "why": "riser's give, clamp's rocking and its own bending, all three at their highest"
+  },
+  {
+   "row": "primary_string_eye",
+   "u_now": 1.003,
+   "factor_2": 1.0,
+   "factor_5": 1.0,
+   "u_2": 1.0,
+   "u_5": 1.0,
+   "why": "follows at once: the cords are the moving masses of the bow model"
+  },
+  {
+   "row": "cable_eye",
+   "u_now": 1.057,
+   "factor_2": 1.0,
+   "factor_5": 1.0,
+   "u_2": 1.06,
+   "u_5": 1.06,
+   "why": "follows at once: the cords are the moving masses of the bow model"
+  },
+  {
+   "row": "riser_window_end",
+   "u_now": 0.91,
+   "factor_2": 1.23,
+   "factor_5": 1.2,
+   "u_2": 1.12,
+   "u_5": 1.09,
+   "why": "POST-SWING: on the riser's own spring, body held still"
+  },
+  {
+   "row": "tensioner_rear_corner",
+   "u_now": 0.78,
+   "factor_2": 1.06,
+   "factor_5": 1.03,
+   "u_2": 0.83,
+   "u_5": 0.81,
+   "why": "arm at 470, 1490, 2050 Hz; its top hardly feels it"
+  },
+  {
+   "row": "cableknob_m8",
+   "u_now": 0.627,
+   "factor_2": 1.02,
+   "factor_5": 1.02,
+   "u_2": 0.63,
+   "u_5": 0.63,
+   "why": "on the arm; only the cable's share grows"
+  },
+  {
+   "row": "knob_screw_m8_core",
+   "u_now": 0.601,
+   "factor_2": 1.07,
+   "factor_5": 1.06,
+   "u_2": 0.61,
+   "u_5": 0.61,
+   "why": "on the arm; only the cable's share grows"
+  },
+  {
+   "row": "rear_holder_dry",
+   "u_now": 0.66,
+   "factor_2": 1.29,
+   "factor_5": 1.26,
+   "u_2": 0.85,
+   "u_5": 0.83,
+   "why": "POST-SWING: on the riser's own spring, body held still"
+  },
+  {
+   "row": "limbclamp_round",
+   "u_now": 0.661,
+   "factor_2": 1.07,
+   "factor_5": 1.07,
+   "u_2": 0.71,
+   "u_5": 0.71,
+   "why": "axle's push follows at once; at most, if all of the clamp's rocking counts"
+  },
+  {
+   "row": "limbclamp_dent_edge",
+   "u_now": 1.054,
+   "factor_2": 1.07,
+   "factor_5": 1.07,
+   "u_2": 1.13,
+   "u_5": 1.13,
+   "why": "axle's push follows at once; at most, if all of the clamp's rocking counts"
+  }
+ ],
+ "not_in_effort": [
+  {
+   "row": "tensioner, rear corner's low edge",
+   "u_now": 0.54,
+   "factor_2": 2.4,
+   "factor_5": 1.94,
+   "u_2": 1.29,
+   "u_5": 1.04,
+   "grip_u_2": 1.27,
+   "grip_u_5": 1.12,
+   "why": "held at the riser's lip; the arm's end bobs at 470 Hz"
+  },
+  {
+   "row": "same edge, at the CAD's 0.2 mm ledge",
+   "u_now": 0.58,
+   "factor_2": 2.32,
+   "factor_5": 1.96,
+   "u_2": 1.34,
+   "u_5": 1.13,
+   "grip_u_2": 1.25,
+   "grip_u_5": 1.13,
+   "why": "held at the riser's lip; the arm's end bobs at 470 Hz"
+  },
+  {
+   "row": "riser, neighbour window's corner",
+   "u_now": 0.82,
+   "factor_2": 1.22,
+   "factor_5": 1.2,
+   "u_2": 1.0,
+   "u_5": 0.98,
+   "why": "POST-SWING, body held still"
+  },
+  {
+   "row": "riser, 10 mm hole",
+   "u_now": 0.55,
+   "factor_2": null,
+   "factor_5": 1.25,
+   "u_2": null,
+   "u_5": 0.69,
+   "why": "POST-SWING, body held still"
+  },
+  {
+   "row": "limb post, upper",
+   "u_now": 0.77,
+   "factor_2": 1.0,
+   "factor_5": 1.0,
+   "u_2": 0.77,
+   "u_5": 0.77,
+   "why": "follows at once: 10.9 kHz, load rises in 4 ms"
+  },
+  {
+   "row": "limb post, lower",
+   "u_now": 0.74,
+   "factor_2": 1.0,
+   "factor_5": 1.0,
+   "u_2": 0.74,
+   "u_5": 0.74,
+   "why": "follows at once"
+  },
+  {
+   "row": "front limb holder",
+   "u_now": 0.83,
+   "factor_2": 1.0,
+   "factor_5": 1.0,
+   "u_2": 0.83,
+   "u_5": 0.83,
+   "why": "follows at once: over 100 kHz on its seat, load rises in 1.5 ms or more"
+  }
+ ],
+ "string_post_not_bounded": "the string's saved history has steps as short as its own sampling; if they are the bow model's own, the factor is near the first pull's 1.03; if they are real, a mass on a spring at the post's 20 kHz makes 1.4 (5 %) to 1.7 (2 %) of them and still 1.25 at 60 kHz (hist.json). The mark on the cam is accepted either way",
+ "no_dry_load": "limb strain, crown, carriage, slider, nut, sear, trigger, rear pin: the string has left them; what the loose string hits is DRYFIRE-HITS"
+}

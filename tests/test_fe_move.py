@@ -368,8 +368,10 @@ def test_real_midplate_moving_export_shared_urls_and_check_file(tmp_path):
     # CAD-RESYNC-MOUNT 12-27 re-solve c0202d8c on the plate of 12-26 (PLATE-CAD). Before: f0ecc4a2 134.77 / 0.293 at the unconverged
     # groove-edge corner (2.3, 6.2, 10.7), a mesh 16 times denser there; meshed from the CAD's STEP that corner reads 49 MPa and
     # the highest judged spot is (-4.06, 6.40, 15.59). Re-recorded under Gabriel's 12-13 "Yes, if shown" (run2/lock/5_test_edits.md).
-    assert orig["governing_peak"]["fe_vm_MPa"] == 71.49
-    assert orig["governing_peak"]["twin_vm_MPa"] == 71.49
+    # 12-30 (CAM-FACTOR-TEST): 71.49 -> 71.47, solve 4a44accc on the plates of 12-29 (CAD-RESYNC-BOW, plate_solve.py), same spot, u unchanged.
+    assert json.loads((F.FE_FIELDS_DIR / "SliderBody_MidPlateV2" / "L1_cocking_MID_BR_pick_7075.json").read_text(encoding="utf-8"))["fe_key"] == "4a44accc12dfc909"
+    assert orig["governing_peak"]["fe_vm_MPa"] == 71.47
+    assert orig["governing_peak"]["twin_vm_MPa"] == 71.47
     assert orig["governing_peak"]["twin_u"] == 0.1554
     chk = orig["scaling"]["check"]
     assert chk["max_dec_err_comp_MPa_per_N"] <= chk["limit_2eps_MPa_per_N"]

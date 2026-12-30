@@ -1,0 +1,53 @@
+{
+ "label": "simulated; keys copied from docs/cad/RISER-CORNER-CAD/fe.json (branch run2/RISER-CORNER-CAD): RiserLeft_drawn.step, the shape in his CAD since 12-30; 1000 N per limb, one push at a time",
+ "solves": {
+  "along_a": {
+   "key": "306a81f7ac154a03",
+   "nodes": 198337
+  },
+  "post_a": {
+   "key": "2b039123bf4dd6c3",
+   "nodes": 198344
+  },
+  "rear_a": {
+   "key": "4273ff88835994b8",
+   "nodes": 198183
+  },
+  "cushion_a": {
+   "key": "a3fb758d70d6e0ba",
+   "nodes": 198365
+  },
+  "along_b": {
+   "key": "e911d05b598bb531",
+   "nodes": 205359
+  },
+  "post_b": {
+   "key": "3fd2baeacd5b346f",
+   "nodes": 205453
+  },
+  "rear_b": {
+   "key": "93a3acaa25da089d",
+   "nodes": 205270
+  },
+  "cushion_b": {
+   "key": "bb7748b1260f2f73",
+   "nodes": 205456
+  },
+  "along_d": {
+   "key": "ae67bccffb37140d",
+   "nodes": 148153
+  },
+  "post_d": {
+   "key": "1b5506a3745a2043",
+   "nodes": 148271
+  },
+  "rear_d": {
+   "key": "78a4167e551c36a5",
+   "nodes": 148109
+  },
+  "cushion_d": {
+   "key": "a745444c6e147e4c",
+   "nodes": 148227
+  }
+ }
+}

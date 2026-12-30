@@ -343,7 +343,7 @@
    "valid_for": "bolt shots, 25 000 cycles: linear in the cable's load, from the solve at the 190 gr shot, string 646 / cable 1416 N",
    "active": true,
    "bolt_only": true,
-   "note": "CAD-RESYNC-LAST: u 0.55 at the design case",
+   "note": "CAD-RESYNC-LAST: u 0.55 at the design case. SHOT-RING, simulated: every swing counted, the cam ringing: 0.65 at 2 % damping, 0.62 at 5 %",
    "derive": {
     "kind": "json_point",
     "stress": [
@@ -3213,22 +3213,34 @@
    "check": "window end nearest the body, yield",
    "load": "clamp_N",
    "mode": "scaled",
-   "k": 0.0916601,
+   "k": 0.1025,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 460.0,
    "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/dryfire/rejudge/rejudge.py",
-   "source_key": "ROWS 'Riser' / 'window end nearest the body': 347.3 MPa at 3789 N",
-   "tag": "simulated (3D FE, converged; +4.1 % if the 7075 stiffness is counted)",
-   "valid_for": "shots 154 / 250 / 400 gr and dry fire, linear in the limb-tip load",
+   "source_file": "docs/dryfire/swing/posts/effort_src.json",
+   "source_key": "riser.window_MPa / riser.dry_clamp_N",
+   "tag": "simulated (his RiserLeft of 12-29 alone, linear, two densities 418.2 / 417.9 MPa; pushes from 30 dry fires on assumed inputs)",
+   "valid_for": "the shot and the dry fire only: at the push the limbs' root gives in nine dry fires of ten, 4380 N, set against the 4080 N of limb end load the page has; in a shot the fatigue row governs",
    "active": true,
-   "note": "TWIN-HONEST: FE-RISER2's governing spot; the riser was grey on the page.",
+   "note": "POST-SWING: u 0.91 in a dry fire: over the 0.85 target, so not a pass (0.81 when it was judged at the limb end's 4080 N on FE-RISER2's 347.3 MPa at 3789 N): the limb's own weight adds to the push at its root. The riser taken as following at once. If it rings on its own stiffness with the bow's body held still, 0.99 to 1.20 by the stiffness, weight and damping assumed; a bow in the hands is freer, probably lower, about 0.8 to 0.95 in a two-weight estimate. This edge is pressed, not pulled",
    "derive": {
-    "kind": "rejudge_row",
-    "part": "Riser",
-    "spot": "window end nearest the body"
+    "kind": "json_point",
+    "stress": [
+     "docs/dryfire/swing/posts/effort_src.json",
+     [
+      "riser",
+      "window_MPa"
+     ]
+    ],
+    "load": [
+     "docs/dryfire/swing/posts/effort_src.json",
+     [
+      "riser",
+      "dry_clamp_N"
+     ]
+    ]
    }
   },
   {
@@ -3241,23 +3253,35 @@
    "check": "window end nearest the body, fatigue over 25 000 shots",
    "load": "clamp_N",
    "mode": "scaled",
-   "k": 0.0916601,
+   "k": 0.09411603,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 338.0,
    "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/dryfire/rejudge/rejudge.py",
-   "source_key": "ROWS 'Riser' / 'window end nearest the body': 347.3 MPa at 3789 N",
-   "tag": "simulated (3D FE, converged; +4.1 % if the 7075 stiffness is counted)",
-   "valid_for": "bolt shots, 25 000 cycles: linear in the limb-tip load",
+   "source_file": "docs/ballistics/shot_ring/effort_src.json",
+   "source_key": "riser.window_MPa / riser.shot_clamp_N",
+   "tag": "simulated (POST-SWING's four unit solves of RiserLeft with the R3 corner, two densities 136.6 / 136.6 MPa; pushes from 30 shots of 190 gr at the stiff cord, assumed inputs)",
+   "valid_for": "bolt shots, 25 000 cycles: at the push the limbs' root gives in nine shots of ten, 1601 N, set against the 1451 N of limb end load the page has",
    "active": true,
    "bolt_only": true,
-   "note": "TWIN-HONEST: the same solve on the fatigue limit.",
+   "note": "SHOT-RING: u 0.48 at the design case (0.47 at the limb end's load), judged at the push of the limbs' root, 1.10 times the limb end's. A shot does not make the riser ring up: on its own spring it gets less than held still. Every swing of a shot counted: 0.55 at the likely 2 % damping, 0.53 at 5 %, 0.65 on a riser that does not give. This is still the R3 corner; with the R6 of 12-30: 0.36, counted 0.41, and the neighbour window's corner 0.37, counted 0.42. Bow's body held still; weight and damping assumed",
    "derive": {
-    "kind": "rejudge_row",
-    "part": "Riser",
-    "spot": "window end nearest the body"
+    "kind": "json_point",
+    "stress": [
+     "docs/ballistics/shot_ring/effort_src.json",
+     [
+      "riser",
+      "window_MPa"
+     ]
+    ],
+    "load": [
+     "docs/ballistics/shot_ring/effort_src.json",
+     [
+      "riser",
+      "shot_clamp_N"
+     ]
+    ]
    }
   },
   {
@@ -3914,7 +3938,7 @@
    "valid_for": "bolt shots, 25 000 cycles: line through 1520 N and 5050 N per shot; mostly the squeeze, so nearly flat",
    "active": true,
    "bolt_only": true,
-   "note": "CAD-RESYNC-MOUNT: u 0.44 at the design case, 0.51 if every shot pulled 5050 N; stress shown = KNOB-EDGE's u times 338 MPa",
+   "note": "CAD-RESYNC-MOUNT: u 0.44 at the design case, 0.51 if every shot pulled 5050 N; stress shown = KNOB-EDGE's u times 338 MPa. SHOT-RING, simulated: every swing of the ringing arm counted: 0.48 at 2 % damping, 0.46 at 5 %",
    "derive": {
     "kind": "py_line",
     "module": "docs.cad.CAD-RESYNC-MOUNT.effort_src",
@@ -3989,7 +4013,7 @@
    "valid_for": "bolt shots, 25 000 cycles: line through 1520 N and 5050 N per shot",
    "active": true,
    "bolt_only": true,
-   "note": "CAD-RESYNC-MOUNT: u 0.56 at the design case (Goodman, shown as u times 338 MPa)",
+   "note": "CAD-RESYNC-MOUNT: u 0.56 at the design case (Goodman, shown as u times 338 MPa). SHOT-RING, simulated: every swing of the ringing arm counted: 0.61 at 2 % damping, 0.59 at 5 %",
    "derive": {
     "kind": "py_line",
     "module": "docs.cad.CAD-RESYNC-MOUNT.effort_src",
@@ -4063,7 +4087,7 @@
    "valid_for": "bolt shots, 25 000 cycles: linear in the cable load",
    "active": true,
    "bolt_only": true,
-   "note": "CAD-RESYNC-MOUNT: no notch factor on top: the limit is the rolled thread's own",
+   "note": "CAD-RESYNC-MOUNT: no notch factor on top: the limit is the rolled thread's own. SHOT-RING, simulated: every swing of the ringing arm counted: 0.22 at 2 % damping, 0.16 at 5 %",
    "derive": {
     "kind": "json_point",
     "stress": [
@@ -4094,29 +4118,29 @@
    "check": "mouth of the 10 mm pin's hole, yield",
    "load": "clamp_N",
    "mode": "scaled",
-   "k": 0.0680102,
+   "k": 0.074951,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 460.0,
    "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+   "source_file": "docs/dryfire/swing/posts/effort_src.json",
    "source_key": "holder.dry_MPa / holder.dry_clamp_N",
-   "tag": "simulated (joint that can slip, two densities 256 / 267 MPa; friction and screw pull assumed)",
-   "valid_for": "the shot and the dry fire only: solved at 3920 N of limb end; in a shot the fatigue row governs",
+   "tag": "simulated (joint that can slip, two densities 256 / 267 MPa at 3920 N; friction and screw pull assumed; carried on to 4380 N with all that is added on the pin)",
+   "valid_for": "the shot and the dry fire only: at the push the limbs' root gives in nine dry fires of ten, 4380 N, set against the 4080 N of limb end load the page has; in a shot the fatigue row governs",
    "active": true,
-   "note": "CAD-RESYNC-MOUNT: u 0.58 in a dry fire (HOLDER-PINHOLE); 0.83 on the 6061 holder glued and screwed",
+   "note": "POST-SWING: u 0.66 in a dry fire (0.60 at the limb end's 4080 N, 0.58 at 3920); 0.83 on the 6061 holder glued and screwed; if the riser rings, 0.80 solved with contact (SHOT-RING, 367 MPa at 5378 N, one density), 0.85 when only scaled",
    "derive": {
     "kind": "json_point",
     "stress": [
-     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     "docs/dryfire/swing/posts/effort_src.json",
      [
       "holder",
       "dry_MPa"
      ]
     ],
     "load": [
-     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     "docs/dryfire/swing/posts/effort_src.json",
      [
       "holder",
       "dry_clamp_N"
@@ -4134,30 +4158,30 @@
    "check": "outer edge behind the rear screw, steady squeeze and swing, fatigue over 25 000 shots",
    "load": "clamp_N",
    "mode": "scaled",
-   "k": 0.1303483,
+   "k": 0.1437684,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 338.0,
    "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/cad/CAD-RESYNC-BOW/effort_src.json",
+   "source_file": "docs/ballistics/shot_ring/effort_src.json",
    "source_key": "holder.shot_fatigue_eq_MPa / holder.shot_clamp_N",
-   "tag": "simulated (joint that can slip, last two densities 1.4 % apart; friction and screw pull assumed)",
-   "valid_for": "bolt shots, 25 000 cycles, at or above 1608 N of limb end; below, the screws' steady part makes it read low",
+   "tag": "simulated (joint that can slip, last two densities 1.4 % apart; friction and screw pull assumed; solved at 1608 N along the limbs' root, not solved again)",
+   "valid_for": "bolt shots, 25 000 cycles, at or above 1458 N of limb end, where the root pushes with the solved 1608 N; below, the screws' steady part makes it read low",
    "active": true,
    "bolt_only": true,
-   "note": "CAD-RESYNC-BOW: u 0.62 at 1608 N, 0.66 at the design case (BOW-FINER-CHECKS, Goodman), shown as u times 338 MPa",
+   "note": "SHOT-RING: u 0.73 at the design case (0.66 at the limb end's load), judged at the push of the limbs' root, 1.10 times the limb end's; BOW-FINER-CHECKS' solve carried on in a straight line, Goodman, shown as u times 338 MPa. A shot does not make it ring up. Every swing counted: 0.75 at the likely 2 % damping, 0.73 at 5 %, and 0.86 on a riser that does not give, over the 0.85 target; at the shots' own loads, without going up to the design case, 0.65 and 0.74",
    "derive": {
     "kind": "json_point",
     "stress": [
-     "docs/cad/CAD-RESYNC-BOW/effort_src.json",
+     "docs/ballistics/shot_ring/effort_src.json",
      [
       "holder",
       "shot_fatigue_eq_MPa"
      ]
     ],
     "load": [
-     "docs/cad/CAD-RESYNC-BOW/effort_src.json",
+     "docs/ballistics/shot_ring/effort_src.json",
      [
       "holder",
       "shot_clamp_N"
@@ -4280,7 +4304,7 @@
    "valid_for": "bolt shots, 25 000 cycles: linear in the cable load",
    "active": true,
    "bolt_only": true,
-   "note": "CAD-RESYNC-BOW: u 0.32 at 1520 N; the knob hole's edge governs in a shot",
+   "note": "CAD-RESYNC-BOW: u 0.32 at 1520 N; the knob hole's edge governs in a shot. SHOT-RING, simulated: the arm rings at 471 Hz: this spot 0.45 with every swing counted at 2 % damping, 0.39 at 5 %. The low edge of the same corner, which has no row, 0.88 and 0.62 at the shots' own cable load (1327 N), 1.01 and 0.71 brought up to 1520 N: over the 0.85 target at 2 %",
    "derive": {
     "kind": "json_point",
     "stress": [

@@ -80,9 +80,9 @@ export const TRIG_RETURN_WALL_S = 0.5; // the trigger's default free-flight fact
 // part=bolt_rail). After the bolt has left, the string swings forward past its rest:
 export const CLEAR_DEG = 9.0;
 // as long as it stays behind this x (its farthest forward point, over the whole run) it passes only over the carriage's low
-// rear part, 1.5 mm or more clear (250 gr: x -24, over 13 mm). Some runs, 100 gr for one, go over the carriage's hump:
+// rear part, 1.5 mm or more clear (250 gr: x -20, over 13 mm). Some runs, 400 gr for one (x -6), go over the carriage's hump:
 export const CLEAR_FRONT_X = -8.5;
-// there the string is 1.03 mm clear at this angle, and touches from about 8.2
+// there the string is 2.3 mm clear at this angle (1.03 mm for the 100 gr run before the lighter tips of 12-29, x +33, touching from about 8.2)
 export const CLEAR_OVER_DEG = 7.2;
 // DRYFIRE-RING: a dry fire's string swings forward over the carriage on its rebounds, so it is 1.2 mm
 // under the string at the stow stop, touched just above 8 (measured on the drawn CAD meshes, same test). No bolt loaded:

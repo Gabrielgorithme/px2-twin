@@ -6,7 +6,8 @@
   outplate        FE-PLATES-1219's latched outer plate, now on the CAD's own solid instead of the twin's facets, held at the holes of 12-29
   spacer          ARMSPACER-FIELD's bar under the hand (docs/fe/handle/armspacer_1223.py), the pocket's corner balls at its new floor (2.2 deep)
   sear            FIELDS-TODAY's latched sear, two densities       trigger   TRIGGER-FIELD's model with both new halves, two densities
-  cam LOAD        CAM-FLOW-CAD's model on the cam with Gabriel's dot: cable (dry fire, mid and fine), shot (mid, after cable), latched (mid). One load per process
+  cam LOAD        CAM-FLOW-CAD's model on the cam with Gabriel's dot: cable (dry fire, mid and fine), shot (mid and fine, after cable), latched (mid),
+                  neck (mid and fine: string 2630 / cable 2170 N, the string post's own solve, linear). One load per process
     python -m docs.fe.bow_fields.solve arm_L arm_R mid_L ...      -> results.json    (Winder, cached by input hash)
 Simulated (CalculiX C3D10, tools/fe); geometry from the CAD; loads simulated.
 """
@@ -156,15 +157,21 @@ def cam(load):
     d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     was = json.loads((ROOT / "docs/cad/CAM-FLOW-CAD/fe.json").read_text(encoding="utf-8"))
     d["dot_cable_scr"] = dict(was["cf1_cable_mid"], label="the cam before the dot: only places the balls")
+    if load == "neck":
+        d["dot_neck_scr"] = dict(was["cf1_neck_mid"], label="the cam before the dot: only places the balls")
     if load == "latched":
         A = importlib.import_module("docs.cad.CAD-RESYNC-LAST.run_cam_latched")
         F.LOADS.pop("latched", None)
         F.run_fe.load_case = A.load
         d["dot_latched_scr"] = d["dot_cable_scr"]
     f.write_text(json.dumps(d, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
-    for level in ("mid", "fine") if load == "cable" else ("mid",):
+    for level in ("mid",) if load == "latched" else ("mid", "fine"):
         F.fe(level, load, [tag])
     d = json.loads(f.read_text(encoding="utf-8"))
+    for k in d:                                                        # which export, of which saved LeftCam: test_build.py ties the cam's factor to the CAD by it
+        if k.startswith(f"dot_{load}_") and not k.endswith("scr"):
+            d[k]["step_sha256"] = hashlib.sha256((ROOT / step).read_bytes()).hexdigest()
+    f.write_text(json.dumps(d, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
     return {k: dict(v, peaks=v["peaks"][:6]) for k, v in d.items() if k.startswith(f"dot_{load}_") and not k.endswith("scr")}
 
 

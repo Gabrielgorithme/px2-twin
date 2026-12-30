@@ -177,7 +177,7 @@ TABLE_EDITS = [
     (r"A\. Slider", r"SUB-Carriage"),
     (r"^LoadPrimaryString\^", r"^String-Primary$"), (r"^LoadSecondarySpring\^", r"^Cable-Secondary$"),
     (r"^25mm Limb$", r"^30mm Limb$"), (r"^LeftCam$", r"^CamD-Left$"), (r"^MirrorLeftCam$", r"^CamD-Right$"),
-    (r"^6X25$", r"^Axle 6x25$"), (r"^Mirror6X25$", r"^Axle 6x25 R$"), (r"^3x33 Dowel$", r"^DIN6325 3x33$"),
+    (r"^6X25$", r"^Axle 6x25$"), (r"^Mirror6X25$", r"^Axle 6x25 R$"), (r"^(3x33 Dowel|3x31\.4 Dowel)$", r"^DIN6325 3x33$"),
     (r"PlateArm|PlateArm_ ?M", r"LeverPlate|LeverPlate-M"), (r"^3x27 Dowel$", r"^DIN6325 3x27$"),
     (r"PlateMidarmV2|PlateMidarmV2_M", r"Midarm-R3|Midarm-R3-M"), (r"^M3x20 Countersunk$", r"^ISO10642 M3x20$"),
     (r"PlateSliderV3|PlateSliderV3_M", r"SliderPlate4|PlateSliderV3_M"), (r"^NutV2$", r"^NutSteel$"),

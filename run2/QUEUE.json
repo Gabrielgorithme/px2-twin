@@ -1986,13 +1986,13 @@
     "SEAR-STOP-RESOLVE",
     "NUT-CATCH-REAL",
     "CAD-RESYNC-NEXT",
-    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "CAD-RESYNC-BOW", "SHOT-SWING", "BOW-FIELDS", "POST-SWING", "CAM-FACTOR-TEST", "CAD-RESYNC-RISER", "PARTS-RING", "FE-CYL-PLANE",
+    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "CAD-RESYNC-BOW", "SHOT-SWING", "BOW-FIELDS", "POST-SWING", "CAM-FACTOR-TEST", "CAD-RESYNC-RISER", "PARTS-RING", "SHOT-RING", "FE-CYL-PLANE",
     "BUILD-DOCS-FIX",
     "DRYFIRE-REJUDGE",
     "PLATE-CORNER-FILLET",
     "ALLOWABLE-7075"
    ],
-   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "CAD-RESYNC-BOW": "the handle and the bow as he will cut them", "SHOT-SWING": "the cam post's margin before the cams are cut", "BOW-FIELDS": "the lever pivot's edge", "POST-SWING": "the limb posts' dry-fire margin", "CAM-FACTOR-TEST": "the cam's fatigue factor on today's cam", "CAD-RESYNC-RISER": "the riser as he will cut it", "PARTS-RING": "parts that ring in a dry fire", "FE-CYL-PLANE": "margins free of the wrong clamp",
+   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "CAD-RESYNC-BOW": "the handle and the bow as he will cut them", "SHOT-SWING": "the cam post's margin before the cams are cut", "BOW-FIELDS": "the lever pivot's edge", "POST-SWING": "the limb posts' dry-fire margin", "CAM-FACTOR-TEST": "the cam's fatigue factor on today's cam", "CAD-RESYNC-RISER": "the riser as he will cut it", "PARTS-RING": "parts that ring in a dry fire", "SHOT-RING": "ringing in every shot, fatigue", "FE-CYL-PLANE": "margins free of the wrong clamp",
     "STRING-PATH-REAL": "slider plates and cams are cut only if the string does not rub on them",
     "SEAR-STOP-RESOLVE": "the sear is only ready to cut with this number",
     "NUT-CATCH-REAL": "a possible hang at the shot is settled before he cuts",
@@ -4571,10 +4571,12 @@
    "needs_sw": "edit",
    "priority": 29,
    "deps": [
-    "RISER-CORNER-CAD"
+    "RISER-CORNER-CAD",
+    "TENSIONER-EDGE-CAD"
    ],
    "dep_reason": {
-    "RISER-CORNER-CAD": "the new riser halves"
+    "RISER-CORNER-CAD": "the new riser halves",
+    "TENSIONER-EDGE-CAD": "the new tensioner edge"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py px2_twin/effort/test_effort.py",
    "title": "The rounder riser corner reaches the twin",
@@ -4585,6 +4587,54 @@
    "est_h": 2,
    "mem_class": "heavy",
    "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "TENSIONER-EDGE-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 30,
+   "deps": [
+    "PARTS-RING"
+   ],
+   "dep_reason": {
+    "PARTS-RING": "found the edge"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_stale.py",
+   "title": "The tensioner's low rear edge without a yield mark in a dry fire",
+   "spec": "run2/specs/TENSIONER-EDGE-CAD.md",
+   "acceptance": [
+    "Low edge at most 0.85 at 5 % damping and under 1.0 at 2 %, two mesh densities, his visible chamfers unchanged, no set-up added, 0 errors."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "SHOT-RING",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 31,
+   "deps": [
+    "POST-SWING",
+    "PARTS-RING"
+   ],
+   "dep_reason": {
+    "POST-SWING": "the push at the root",
+    "PARTS-RING": "the parts' modes"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
+   "title": "Do the parts ring in a normal shot too, and their fatigue with it",
+   "spec": "run2/specs/SHOT-RING.md",
+   "acceptance": [
+    "Reduced 12-30: what was found is written down and labelled; riser and rear holder fatigue rows on the root's load; what was not studied is said in one line."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 15,
    "audit": "full"
   }
  ]

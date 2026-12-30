@@ -1,0 +1,21 @@
+{
+ "label": "simulated on assumed inputs",
+ "note": "POST-SWING: nine dry fires in ten push the limbs' root with less than root_push_N (per side), at a limb end load of dry_clamp_N; docs/dryfire/swing/posts/load.py",
+ "riser": {
+  "dry_clamp_N": 4080.0,
+  "root_push_N": 4380,
+  "window_MPa": 418.2
+ },
+ "holder": {
+  "dry_clamp_N": 4080.0,
+  "dry_MPa": 305.8
+ },
+ "table": {
+  "riser": {
+   "dry_fire": 0.909
+  },
+  "rear_holder": {
+   "dry_fire": 0.665
+  }
+ }
+}
