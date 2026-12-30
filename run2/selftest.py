@@ -1354,14 +1354,17 @@ def M05_a_shared_set_up_never_makes_a_test_slow_and_old_wrong_times_do_not_last(
     # the state the old way left: 300 s of set-up booked on three quick tests in turn, one never timed in a full run
     json.dump({f"{A}::test_1": {"q": 301.0, "f": 1.0}, f"{A}::test_2": {"q": 302.0, "f": 2.0}, f"{A}::test_3": {"q": 303.0},
                f"{A}::test_slow": {"q": 40.0, "f": 380.0}, f"{B}::test_b": {"q": 90.0, "f": 90.0}}, open(r2.TEST_TIMES, "w"))
-    open(r2.SLOW_EXTRA, "w").write("".join(f"{A}::test_{n}\n" for n in ("1", "2", "3", "slow")))
-    assert pick() == {"test_3", "test_b"}, "timed in a full run: judged on that; test_3 is not yet"
-    assert r2.measure_here(s) == {A, B}, "no own times yet: the next full pass keeps the files here"
+    open(r2.SLOW_EXTRA, "w").write("".join(f"{A}::test_{n}\n" for n in ("1", "3", "slow")))
+    assert pick() == {"test_3", "test_b", "test_slow"}, "timed in a full run: judged on that; test_3 is not yet"
+    assert "test_3" in pick(merge_quick_budget_s=9999), "whatever the budget: it waits for its time from a full round"
+    assert r2.measure_here(s) == {A}, "no own times yet: the next full pass keeps the files here"
+    pick()
     assert r2.measure_here(dict(s, slow_measure_here_s=0)) == set() == r2.measure_here(dict(s, merge_quick_budget_s=0))
     assert r2.measure_here(dict(s, slow_measure_here_s=60)) == {A}, "the file with a test never timed here goes first"
     record("full", (A, "test_1", 301, 1), (A, "test_2", 2, 2), (A, "test_3", 3, 3), (A, "test_slow", 40, 40), (B, "test_b", 90, 90))
     row = times()
-    assert row[f"{A}::test_1"] == {"q": 301.0, "f": 301.0, "fo": 1.0} and row[A] == {"fs": 300.0} and row[B] == {"fs": 0.0}, row
+    assert row[f"{A}::test_1"] == {"q": 301.0, "f": 301.0, "fo": 1.0} and row[A] == {"fs": 300.0, "cold": [340.0, 300.0]} \
+        and row[B] == {"fs": 0.0, "cold": [0.0, 0.0]}, row
     assert r2.load_suite_times()[A] == 346.0, "a file's own seconds keep the set-up: the shards are split by them"
     assert pick() == {"test_b", "test_slow"} and r2.measure_here(s) == set(), "the old quick time does not keep test_3 out"
     # the set-up counts for the budget, once, and only while a test of the file runs
@@ -1383,12 +1386,29 @@ def M05_a_shared_set_up_never_makes_a_test_slow_and_old_wrong_times_do_not_last(
     record("full", (A, "test_1", 330, 30), (A, "test_2", 2, 2))
     record("quick", (A, "test_1", 330, 30), (A, "test_2", 2, 2))
     assert "test_1" in pick(), "a test that got slower is listed"
-    # Winder and GitHub leave the kept files to this PC
+    # Winder and GitHub leave the kept files of a full round to this PC, not those of a merge's slow tests
     st = {"post_merge": [{"sha": "a" * 40, "ids": ["P"], "files": [A, B], "marker": "", "t": "x"}]}
-    assert r2.winder_pick(s, st)[2] == [A, B]
     r2.measure_here = lambda _: {A}
-    r2.git_out = lambda *a, **k: (0, "", "")
-    assert r2.winder_pick(s, st)[2] == [B] == r2.gh_pick(dict(s, gh_suite_min_files=1), st)[2]
+    r2.git_out, r2.main_sha = (lambda *a, **k: (0, "", "")), (lambda: "b" * 40)
+    g = dict(s, gh_suite_min_files=1)
+    assert r2.winder_pick(s, st)[2] == [A, B] == r2.gh_pick(g, st)[2]
+    st = {"full_bg": {"started": "y", "todo": [A, B]}}
+    assert r2.winder_pick(s, st)[2] == [B] == r2.gh_pick(g, st)[2]
+    # a file that is out as a whole comes back only when its longest measured set-up fits what the others leave
+    C = "tests/test_c.py"
+    open(os.path.join(r2.MAIN, *C.split("/")), "w").write("")
+    json.dump({f"{A}::test_1": {"fo": 60.0}, A: {"fs": 0.0, "cold": [0.0]}, f"{C}::test_c1": {"q": 700.0, "fo": 1.0}, f"{C}::test_c2": {"fo": 2.0},
+               C: {"fs": 5.0, "cold": [650.0, 5.0]}}, open(r2.TEST_TIMES, "w"))
+    whole = lambda: r2.slow_list_ids(r2.SLOW_EXTRA)  # noqa: E731
+    open(r2.SLOW_EXTRA, "w").write(f"{C}::test_c1\n{C}::test_c2\n")
+    line = r2.refresh_slow_extra(dict(s, merge_quick_budget_s=700), force=True)
+    assert whole() == {C} and "2 extra slow test(s) (0 added, 0 dropped), 1 file(s) out as a whole" in line, (whole(), line)
+    r2.refresh_slow_extra(dict(s, merge_quick_budget_s=709), force=True)
+    assert whole() == {C}, "listed by its path: still out"
+    r2.refresh_slow_extra(dict(s, merge_quick_budget_s=710), force=True)
+    assert whole() == set(), "it fits: back, and a file that runs is not put out for its set-up"
+    r2.refresh_slow_extra(dict(s, merge_quick_budget_s=66), force=True)
+    assert whole() == {f"{A}::test_1"}, whole()
     # the root conftest.py: the time of a shared fixture, up or down, is not a test's own, its own fixtures are
     repo = os.path.dirname(KIT)
     if os.path.isfile(os.path.join(repo, "tests", "test_slow_list.py")):

@@ -103,9 +103,10 @@ test, and the rework that followed it. Run 3 is all Claude (`agent_backend: "cla
     `tests/slow_tests.txt` are listed in `run2_state\slow_tests_auto.txt` until the rest fits the budget (never one
     under `slow_min_test_s`); the root `conftest.py` marks that list slow too (`PX2_SLOW_EXTRA`, set for every test
     run of the orchestrator). They still run in the background full suite and as a task's own targeted tests. The
-    log says "slow list refreshed: ..." when it changes. A full pass keeps on this PC, away
-    from Winder and GitHub (they report no test times), about `slow_measure_here_s` seconds of files whose listed
-    tests have no own time yet. `slow_never` lists node ids or files that must stay in the quick runs; to start over delete the two files.
+    log says "slow list refreshed: ..." when it changes. A file out of the quick runs as a whole comes back only when
+    its longest measured set-up (`cold`, its last 20) fits what the other files leave of the budget. A full round keeps
+    on this PC, away from Winder and GitHub (they report no test times), about `slow_measure_here_s` seconds of files
+    whose listed tests have no own time yet; a listed test never timed outside quick runs stays listed. `slow_never` lists node ids or files that must stay in the quick runs; to start over delete the two files.
   - `merge_frees_worker` (T76): a task that reaches `merge_queue` leaves its worker; the loop merges it from a merge
     pool ("Merging X (merge_queue), no worker held", `live.json` shows it with an empty `wt`) and the worker builds
     the next task. More builders then run beside the merge tests: watch memory, and turn it off if it starves.

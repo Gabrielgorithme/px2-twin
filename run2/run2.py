@@ -168,7 +168,7 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             "progress_timeout_idle_s": 180, "progress_timeout_cpu_s": 5.0,
             "slow_refresh_s": 1800,
             "slow_min_test_s": 15,
-            "slow_measure_here_s": 1800,    # serial seconds of files a full pass keeps here to time their tests (measure_here)
+            "slow_measure_here_s": 3600,    # serial seconds of files a full pass keeps here to time their tests (measure_here)
             "slow_never": [],       # node ids or test files the extra list never takes: they stay in the quick runs
             # A train of one task: its own targeted test files (whole files, just run in full on that commit) are
             # not run again in the affected run. LIGHT_MERGE_ALWAYS files always run (they read the audit files).
@@ -2256,7 +2256,8 @@ def note_test_times(per: dict[str, float], kind: str, own: dict[str, float] | No
     """Per-test seconds of one sharded run into run2_state/test_durations.json. Of each test: "q" (a quick run) or "f"
     (any other) is all of its JUnit time, which holds the set-up of the file's shared fixtures when it ran first there;
     "qo" / "fo" is its own time without that (`own`, from the root conftest.py). Of each file (key: its path), "qs" /
-    "fs" is what the file took beyond its tests' own times: the shared set-up, whichever test paid it. Best effort."""
+    "fs" is what the file took beyond its tests' own times: the shared set-up, whichever test paid it; "cold" is its last
+    20 such set-ups, the longest of them the one with nothing cached (cold_setup). Best effort."""
     if not per:
         return
     with TEST_TIMES_LOCK:
@@ -2272,6 +2273,7 @@ def note_test_times(per: dict[str, float], kind: str, own: dict[str, float] | No
                 data[key] = {}
             data[key][name] = round(secs, 2)
         base: dict[str, float] = {}
+        seed = {f: [cold_setup(f, data, [n for n in data if n.startswith(f + "::")])] for f in {n.split("::", 1)[0] for n in per}}
         for nid, secs in per.items():
             put(nid, k, secs)
             if nid in (own or {}):
@@ -2280,7 +2282,10 @@ def note_test_times(per: dict[str, float], kind: str, own: dict[str, float] | No
                 base[f] = base.get(f, 0.0) + own_seconds(data[nid])
         for f, s in base.items():
             if f in (files or {}):
-                put(f, k + "s", max(files[f] - s, 0.0))
+                row, took = data.get(f) if isinstance(data.get(f), dict) else {}, max(files[f] - s, 0.0)
+                past = row.get("cold") or seed[f]
+                put(f, k + "s", took)
+                data[f]["cold"] = [round(x, 2) for x in [*past, took][-20:]]
         try:
             tmp = TEST_TIMES + ".tmp"
             with open(tmp, "w", encoding="utf-8", newline="\n") as f:
@@ -2308,14 +2313,27 @@ def file_setup(f: str, data: dict, names: list[str], listed: set[str]) -> float:
     for k in ("qs", "fs"):
         if isinstance(row.get(k), (int, float)):
             return float(row[k])
-    ran = [n for n in names if n not in listed]
+    ran = [n for n in names if n not in listed and f not in listed]
     if ran:
         return sum(max(float(data[n].get("q") or 0) - own_seconds(data[n]), 0.0) for n in ran)
     return max(load_suite_times().get(f, 0.0) - sum(own_seconds(data[n]) for n in names), 0.0)
 
 
+def not_timed(row) -> bool:
+    """A test that no run but quick ones measured: its time may be another test's set-up."""
+    return not isinstance(row, dict) or not ("fo" in row or "f" in row)
+
+
+def cold_setup(f: str, data: dict, names: list[str]) -> float:
+    """The longest set-up measured for file `f`: with nothing cached, as in a merge that changes what a build reads. For
+    times older than the file's own row, the most that one of its tests `names` took beyond its own time."""
+    row = data.get(f) if isinstance(data.get(f), dict) else {}
+    old = [max(float(data[n].get(k) or 0) - own_seconds(data[n]), 0.0) for n in names for k in ("q", "f")]
+    return max(row.get("cold") or old or [0.0])
+
+
 def measure_here(settings: dict) -> set[str]:
-    """Test files the next full pass keeps on this PC, so that the extra slow list is judged on own times: those with a
+    """Test files a full pass (not a merge's own slow tests) keeps on this PC, so that the extra slow list is judged on own times: those with a
     listed test never timed here without its file's shared set-up. Winder and GitHub report files, not tests, so a file
     that always goes there would keep its old times, right or wrong, for good. About `slow_measure_here_s` serial
     seconds of files at a time, those with no full-run time at all first; 0 = off."""
@@ -2330,9 +2348,9 @@ def measure_here(settings: dict) -> set[str]:
             return set()
     todo: dict[str, bool] = {}
     for nid in slow_list_ids(SLOW_EXTRA):
-        f, row = nid.split("::", 1)[0], data.get(nid)
-        row, whole = row if isinstance(row, dict) else {}, data.get(f)
-        never = "fo" not in row and "f" not in row
+        f = nid.split("::", 1)[0]
+        whole, mine = data.get(f), [nid] if nid != f else [n for n in data if n.startswith(f + "::")]
+        never = any(not_timed(data.get(n)) for n in mine)
         if never or not (isinstance(whole, dict) and "fs" in whole):
             todo[f] = todo.get(f, False) or never
     times, out = load_suite_times(), set()
@@ -2348,8 +2366,10 @@ def refresh_slow_extra(settings: dict, force: bool = False) -> str:
     """Rewrite run2_state/slow_tests_auto.txt so the quick runs stay near `merge_quick_budget_s` measured serial
     seconds: of the tests not in tests/slow_tests.txt, the slowest by their own time (own_seconds) are listed until the
     rest fits, never one under `slow_min_test_s`. What a file's shared set-up takes (file_setup) counts for the budget
-    as long as one of its tests runs, and never for a test. Returns a line for the log when the list changed, else ''.
-    The list is recomputed from the times each time; delete the file to start over."""
+    as long as one of its tests runs, and never for a test. A file that is out of the quick runs as a whole comes back
+    only when its longest measured set-up (cold_setup) fits what the other files leave of the budget; until then it is
+    listed by its path. A listed test never timed outside quick runs stays listed. Returns a line for the log when the
+    list changed, else ''. Recomputed from the times and the last list each time; delete the file to start over."""
     budget = float(settings.get("merge_quick_budget_s") or 0)
     if budget <= 0:
         return ""
@@ -2376,15 +2396,33 @@ def refresh_slow_extra(settings: dict, force: bool = False) -> str:
         names.setdefault(f, []).append(nid)
     setup = {f: file_setup(f, data, ns, old) for f, ns in names.items()}
     runs = {f: len(ns) for f, ns in names.items()}
-    left = sum(own for own, _ in rows) + sum(setup.values())
-    total, floor, picked = left, float(settings.get("slow_min_test_s") or 15), []
-    for own, nid in sorted(rows, reverse=True):
-        if left <= budget or own < floor:
-            break
-        picked.append((nid, own))
-        f = nid.split("::", 1)[0]
-        runs[f] -= 1
-        left -= own + (0.0 if runs[f] else setup[f])
+    total, floor = sum(own for own, _ in rows) + sum(setup.values()), float(settings.get("slow_min_test_s") or 15)
+    wait = {nid for own, nid in rows if nid in old and own >= floor and not_timed(data[nid])}
+
+    def choose(files: set[str]) -> tuple[list[tuple[str, float]], float]:
+        """The tests of `files` to list, and the seconds of the rest."""
+        mine = [(own, nid) for own, nid in rows if nid.split("::", 1)[0] in files]
+        todo, out = {f: runs[f] for f in files}, []
+        rest = sum(own for own, _ in mine) + sum(setup[f] for f in files)
+        for own, nid in sorted(mine, key=lambda r: (r[1] in wait, r), reverse=True):
+            if own < floor or (rest <= budget and nid not in wait):
+                break
+            out.append((nid, own))
+            f = nid.split("::", 1)[0]
+            todo[f] -= 1
+            rest -= own + (0.0 if todo[f] else setup[f])
+        return out, rest
+    cold = {f: cold_setup(f, data, ns) for f, ns in names.items()}
+    away = sorted((f for f, ns in names.items() if f in old or all(n in old for n in ns)), key=lambda f: (cold[f], f))
+    here = set(names) - set(away)
+    picked, left = choose(here)
+    whole = []
+    for f in away:
+        if cold[f] > max(budget - left, 0.0):
+            whole.append((f, cold[f]))
+            continue
+        here.add(f)
+        picked, left = choose(here)
     try:
         tmp = SLOW_EXTRA + ".tmp"
         with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
@@ -2394,13 +2432,20 @@ def refresh_slow_extra(settings: dict, force: bool = False) -> str:
                      f"# Measured quick run {total:.0f} s serial before, about {left:.0f} s with this list ({now_iso()}).\n")
             for nid, secs in picked:
                 fh.write(f"{nid}  # {secs:.0f} s\n")
+            for f, secs in whole:
+                fh.write(f"{f}  # the whole file: its set-up took up to {secs:.0f} s\n")
         os.replace(tmp, SLOW_EXTRA)
     except OSError:
         return ""
-    new = {nid for nid, _ in picked}
+    new = {nid for nid, _ in picked} | {f for f, _ in whole}
     if new == old:
         return ""
-    return (f"slow list refreshed: {len(new)} extra slow test(s) ({len(new - old)} added, {len(old - new)} dropped); "
+
+    def tests(ids: set[str]) -> set[str]:
+        return {n for i in ids for n in names.get(i, [i])}
+    was, now = tests(old), tests(new)
+    return (f"slow list refreshed: {len(now)} extra slow test(s) ({len(now - was)} added, {len(was - now)} dropped), "
+            f"{len(whole)} file(s) out as a whole for their set-up; "
             f"quick runs about {left:.0f} s of measured test time instead of {total:.0f} s")
 
 
@@ -4351,10 +4396,12 @@ def waiting_lists(settings: dict, st: dict) -> list[tuple[str, str, list[str], s
 
 def winder_pick(settings: dict, st: dict) -> tuple[str, str, list[str], str] | None:
     """(list key, commit, files, marker) of the next batch for Winder: the oldest post-merge job, then the cycle.
-    Files already red on main stay here, and those whose tests are to be timed here (measure_here). With GitHub on, the files it cannot run go to Winder first."""
-    red, here = set(st.get("main_red") or []) | measure_here(settings), gh_not_there(settings)
+    Files already red on main stay here, and of the cycle those whose tests are to be timed here (measure_here). With
+    GitHub on, the files it cannot run go to Winder first."""
+    red, here, cycle = set(st.get("main_red") or []), gh_not_there(settings), winder_key(st, None)
     for key, sha, files, marker in waiting_lists(settings, st):
         tried, busy = winder_note(st, key, "tried"), set(BG_FULL.get("names") or []) | away_now(key, but=WINDER_NOW)
+        busy |= measure_here(settings) if key == cycle else set()
         todo = [f for f in files if f not in tried and f not in red and f not in busy]
         todo.sort(key=lambda f: bool(here) and f not in here)
         if todo and sha:
@@ -4469,10 +4516,10 @@ def gh_not_there(settings: dict) -> set[str]:
 def gh_pick(settings: dict, st: dict) -> tuple[str, str, list[str]] | None:
     """(list key, commit, files) of the next batch for GitHub: the oldest waiting list with enough files it can run,
     on a commit already on origin/main (nothing else is ever sent there)."""
-    red, here = set(st.get("main_red") or []) | measure_here(settings), gh_not_there(settings)
+    red, here, cycle = set(st.get("main_red") or []), gh_not_there(settings), winder_key(st, None)
     for key, sha, files, _ in waiting_lists(settings, st):
         skip = (winder_note(st, key, "tried") | winder_note(st, key, "gh_none") | set(BG_FULL.get("names") or [])
-                | away_now(key, but=GH_NOW) | red | here)
+                | away_now(key, but=GH_NOW) | red | here | (measure_here(settings) if key == cycle else set()))
         todo = [f for f in files if f not in skip]
         if sha and len(todo) >= max(int(settings.get("gh_suite_min_files") or 1), 1) \
                 and git_out(MAIN, "merge-base", "--is-ancestor", sha, "origin/main")[0] == 0:
