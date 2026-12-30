@@ -2292,9 +2292,10 @@ def note_test_times(per: dict[str, float], kind: str, own: dict[str, float] | No
 
 
 def own_seconds(row: dict) -> float:
-    """A test's own seconds: the smallest of its latest measurements. Each can only be too long: a shared fixture or a
-    build that the test's own code makes is booked on the test that ran first, and that is another one in a run with
-    another choice of tests. A test that really got slower is long in the next run of each kind."""
+    """A test's own seconds: the smallest of its latest measurements. A shared fixture or a build that
+    the test's own code makes is booked on the test that ran first, and that is another one in a run with another choice
+    of tests. A solve taken from the suite's shared nodes (node_cache.py) makes a test look faster than it is alone
+    (test_golden.py); what it costs a quick run is then in the file's set-up (file_setup)."""
     got = [float(row[k]) for k in ("qo", "fo", "q", "f") if isinstance(row.get(k), (int, float))]
     return min(got) if got else 0.0
 
