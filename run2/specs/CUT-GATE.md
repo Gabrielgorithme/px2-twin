@@ -25,6 +25,8 @@ Gabriel cuts nothing before January, and then he needs one page that says which 
 
 7. The cam gets its own line for Gabriel before it is cut: at the string post the margin is 1.35 with every swing counted, 1.18 to 1.25 if the string's short spikes are real (SHOT-RING, not settled) against his 1.3. Say plainly what leaving it means and what the simplest way out would be if he wants more; he decides, this page doesn't.
 
+8. Known and left as is, one line each for Gabriel: the tensioner's hidden low edge in a dry fire (0.97 level, 1.09 if the cable pulls 0.5 degree low: a hidden mark under 0.6 mm by the earlier elastic-plastic check, no bend; TENSIONER-EDGE-CAD).
+
 ## Numeric rules
 Ledger #23 (u at most 0.85, cams margin 1.3), #24 (7075: 460 yield, 338 fatigue), #28 (one dry fire on real cord), #33, #33b.
 

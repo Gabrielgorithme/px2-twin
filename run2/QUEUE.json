@@ -4605,7 +4605,7 @@
    "title": "The tensioner's low rear edge without a yield mark in a dry fire",
    "spec": "run2/specs/TENSIONER-EDGE-CAD.md",
    "acceptance": [
-    "Low edge at most 0.85 at 5 % damping and under 1.0 at 2 %, two mesh densities, his visible chamfers unchanged, no set-up added, 0 errors."
+    "Low edge in a dry fire under yield with the cable level at 2 and 5 % damping, normal shot with ringing under the 0.85 target, two mesh densities, his visible chamfers unchanged, no set-up added, 0 errors; the 0.5 degree cable angle's 1.09 reported as known (scope cut by the coordinator 12-30 on Gabriel's word; the first aim of 0.85 in a dry fire was the coordinator's own)."
    ],
    "est_h": 4,
    "mem_class": "medium",
