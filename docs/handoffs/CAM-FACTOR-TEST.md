@@ -52,3 +52,6 @@ The 75.71 g tips put back in today's code give the old study exactly (0.67516), 
 
 ## Next steps
 None. The next full background suite on main clears `MAIN_RED.md`.
+
+## Coordinator, 2026-12-30
+Test edits read line by line and accepted, all of them (test_build, test_toy_shot, test_toy_fe, test_toy_accuracy, test_fe_move, test_twin_honest, test_twin_partmap): each follows a change already in his CAD (lighter tips, one solve per riser event, 12-29 plates, 3x31.4 pin), none loosens a limit; the cam factor test got stricter (1.0 -> 1.3).
