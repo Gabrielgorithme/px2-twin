@@ -62,6 +62,7 @@
   "suite_shard_commit_gb": 1.2,
   "suite_commit_reserve_gb": 4.0,
   "suite_browser_one_shard": true,
+  "suite_follow_machine": true,
   "merge_train_max": 6,
   "suite_twin_cache": true,
   "suite_persist_builds": true,
@@ -129,7 +130,7 @@
   "merge_smoke_marker": "smoke_browser",
   "nightly_marker": "nightly",
   "post_merge_slow": true,
-  "full_bg_nightly_at": "16:15",
+  "full_bg_nightly_at": "18:44",
   "suite_build_cache_max": 8,
   "merge_skip_closure_targeted": true,
   "audit_tiers": true

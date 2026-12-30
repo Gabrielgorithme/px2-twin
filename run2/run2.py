@@ -47,6 +47,7 @@ import zipfile
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # mergegate.py: the merge gate's pure parts
+import machine  # noqa: E402
 from mergegate import (CAD_STALE_SCRIPT, PREWARM_SCRIPT, budget_chunk,  # noqa: E402
                        failed_ids, full_output, main_delta_reaches, merge_quick_expr, merge_smoke_ids, nightly_due,
                        prewarm_needed, pytest_queue_error)
@@ -103,7 +104,7 @@ TEST_LOCK_WANT = [0]                # of those, the ones waiting for TEST_LOCK i
 PREWARM_MEMO: dict = {}             # (cache dir, tree, builds) -> the build files a pre-warm found or made for them
 BG_FULL: dict = {}                  # the background full suite's chunk right now, for live.json
 BG_PAUSE: dict = {}                 # {"by": [heavy task ids], "since": iso} while the background tests wait for them
-TEST_TIMES = os.path.join(STATE, "test_durations.json")     # {node id: {"f": s in a full run, "q": s in a quick run}}
+TEST_TIMES = os.path.join(STATE, "test_durations.json")     # {node id: {"f": s in a full run, "q": s in a quick run, ...}}, note_test_times
 SLOW_EXTRA = os.path.join(STATE, "slow_tests_auto.txt")     # slow tests picked from them (conftest.py: PX2_SLOW_EXTRA)
 TEST_TIMES_LOCK = threading.Lock()
 TARGETED_LOCK = threading.Lock()
@@ -167,6 +168,7 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             "progress_timeout_idle_s": 180, "progress_timeout_cpu_s": 5.0,
             "slow_refresh_s": 1800,
             "slow_min_test_s": 15,
+            "slow_measure_here_s": 3600,    # serial seconds of files a full pass keeps here to time their tests (measure_here)
             "slow_never": [],       # node ids or test files the extra list never takes: they stay in the quick runs
             # A train of one task: its own targeted test files (whole files, just run in full on that commit) are
             # not run again in the affected run. LIGHT_MERGE_ALWAYS files always run (they read the audit files).
@@ -211,6 +213,18 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             "suite_persist_builds": False,
             "suite_build_cache_max": 20,
             "suite_browser_one_shard": True,
+            # The PC decides (machine.py, README "Shards by free memory"): with suite_follow_machine a PC with more than
+            # 12 threads replaces the suite_* values by its own; a smaller one keeps them all.
+            "suite_follow_machine": False,
+            # shards that hold the browser files (one app server and one browser each); the browser lock lets as many
+            # browsers in. 1: one browser at a time. Each one above the first needs suite_browser_commit_gb of commit
+            # (one shard with its server and browser took 3.2 GB on 12-30, 1.2 of it counted as a shard).
+            "suite_browser_shards": 1, "suite_browser_commit_gb": 2.0,
+            # processes baking the toy packs side by side, before the shards start when a selected file reads them and
+            # after a merge; 0: after a merge only, one process
+            "suite_toy_jobs": 0,
+            # the nightly-only tests: those of nightly_alone alone in one process as always, the others in shards before
+            "nightly_spread": False, "nightly_alone": ["px2_twin/web/3d/test_perf.py", "px2_twin/web/3d/test_toy_perf.py"],
             # Before the shards start, a sharded run with browser test files and a build cache (suite_fresh_builds /
             # suite_persist_builds) warms these twin builds once into that cache (prewarm_builds), so the browser
             # tests' 600 s warm-up wait (headless_dump.WARM_TIMEOUT_S) finds them on disk. A cold p2_sized takes about
@@ -452,7 +466,7 @@ def validate_queue(data: object) -> tuple[dict, list[dict], list[str]]:
     """(settings, tasks, errors). The same checks at startup and at every hot reload."""
     if not isinstance(data, dict) or not isinstance(data.get("settings"), dict) or not isinstance(data.get("tasks"), list):
         return {}, [], ["the file must hold an object with \"settings\" (an object) and \"tasks\" (a list)"]
-    settings = dict(DEFAULTS, **data["settings"])
+    settings = machine.follow(dict(DEFAULTS, **data["settings"]), STATE)
     wl = settings.get("workers_live")
     if wl is not None and (isinstance(wl, bool) or not isinstance(wl, int)):
         return settings, [], [f"settings.workers_live must be a whole number (1 to {WORKERS_LIVE_MAX}), not {wl!r}"]
@@ -1056,6 +1070,10 @@ def compute_env(settings: dict) -> dict:
     env.pop("PX2_TEST_TERSE", None)
     env.pop("PX2_RUN_NIGHTLY", None)
     env.pop("PX2_BROWSER_PRIORITY", None)
+    for key, name in (("suite_browser_shards", "PX2_BROWSER_SLOTS"), ("suite_toy_jobs", "PX2_TOY_BAKE_JOBS")):
+        env.pop(name, None)
+        if int(settings.get(key) or 0) > 1:     # browsers at once (browser_lock.py), toy packs at once (toy_bake.py)
+            env[name] = str(int(settings[key]))
     if settings.get("_run_nightly"):
         env["PX2_RUN_NIGHTLY"] = "1"
     if settings.get("_browser_priority"):     # the merge train's runs go first at the browser lock (browser_lock.py)
@@ -2222,10 +2240,24 @@ def slow_list_ids(path: str) -> set[str]:
         return set()
 
 
-def note_test_times(per: dict[str, float], quick: bool) -> None:
-    """Per-test seconds of one sharded run into run2_state/test_durations.json ("q": a quick run, "f": a run with
-    every test). Kept apart because a module fixture's cost lands on the first test that runs: in a quick run that is
-    the first test not listed slow. Best effort."""
+def run_kind(settings: dict, marker: str) -> str:
+    """What a sharded run with this pytest marker measured: "quick" (merge_quick_marker, slow tests left out), "full"
+    (every test, or all but the nightly ones: the background cycle) or "part" (only the slow or the nightly tests: a
+    file's seconds there say nothing about the whole file)."""
+    quick, night = str(settings.get("merge_quick_marker") or ""), str(settings.get("nightly_marker") or "")
+    if not marker or (night and marker == f"not {night}"):
+        return "full"
+    if (night and marker == night) or (quick and marker.startswith(f"not ({quick})")):
+        return "part"
+    return "quick"
+
+
+def note_test_times(per: dict[str, float], kind: str, own: dict[str, float] | None = None, files: dict[str, float] | None = None) -> None:
+    """Per-test seconds of one sharded run into run2_state/test_durations.json. Of each test: "q" (a quick run) or "f"
+    (any other) is all of its JUnit time, which holds the set-up of the file's shared fixtures when it ran first there;
+    "qo" / "fo" is its own time without that (`own`, from the root conftest.py). Of each file (key: its path), "qs" /
+    "fs" is what the file took beyond its tests' own times: the shared set-up, whichever test paid it; "cold" is its last
+    20 such set-ups, the longest of them the one with nothing cached (cold_setup). Best effort."""
     if not per:
         return
     with TEST_TIMES_LOCK:
@@ -2234,12 +2266,26 @@ def note_test_times(per: dict[str, float], quick: bool) -> None:
                 data = json.load(f)
         except (OSError, ValueError):
             data = {}
-        k = "q" if quick else "f"
+        k = "q" if kind == "quick" else "f"
+
+        def put(key: str, name: str, secs: float) -> None:
+            if not isinstance(data.get(key), dict):
+                data[key] = {}
+            data[key][name] = round(secs, 2)
+        base: dict[str, float] = {}
+        seed = {f: [cold_setup(f, data, [n for n in data if n.startswith(f + "::")])] for f in {n.split("::", 1)[0] for n in per}}
         for nid, secs in per.items():
-            row = data.get(nid)
-            if not isinstance(row, dict):
-                row = data[nid] = {}
-            row[k] = round(secs, 2)
+            put(nid, k, secs)
+            if nid in (own or {}):
+                put(nid, k + "o", own[nid])
+                f = nid.split("::", 1)[0]
+                base[f] = base.get(f, 0.0) + own_seconds(data[nid])
+        for f, s in base.items():
+            if f in (files or {}):
+                row, took = data.get(f) if isinstance(data.get(f), dict) else {}, max(files[f] - s, 0.0)
+                past = row.get("cold") or seed[f]
+                put(f, k + "s", took)
+                data[f]["cold"] = [round(x, 2) for x in [*past, took][-20:]]
         try:
             tmp = TEST_TIMES + ".tmp"
             with open(tmp, "w", encoding="utf-8", newline="\n") as f:
@@ -2250,11 +2296,80 @@ def note_test_times(per: dict[str, float], quick: bool) -> None:
             pass
 
 
+def own_seconds(row: dict) -> float:
+    """A test's own seconds: the smallest of its latest measurements. A shared fixture or a build that
+    the test's own code makes is booked on the test that ran first, and that is another one in a run with another choice
+    of tests. A solve taken from the suite's shared nodes (node_cache.py) makes a test look faster than it is alone
+    (test_golden.py); what it costs a quick run is then in the file's set-up (file_setup)."""
+    got = [float(row[k]) for k in ("qo", "fo", "q", "f") if isinstance(row.get(k), (int, float))]
+    return min(got) if got else 0.0
+
+
+def file_setup(f: str, data: dict, names: list[str], listed: set[str]) -> float:
+    """Seconds a quick run spends on file `f` beyond the own times of its tests, however many of them run. From the
+    file's own row; for times older than that row, the excess on its tests that quick runs still took, or, when all of
+    them were listed, what the whole file took beyond them."""
+    row = data.get(f) if isinstance(data.get(f), dict) else {}
+    for k in ("qs", "fs"):
+        if isinstance(row.get(k), (int, float)):
+            return float(row[k])
+    ran = [n for n in names if n not in listed and f not in listed]
+    if ran:
+        return sum(max(float(data[n].get("q") or 0) - own_seconds(data[n]), 0.0) for n in ran)
+    return max(load_suite_times().get(f, 0.0) - sum(own_seconds(data[n]) for n in names), 0.0)
+
+
+def not_timed(row) -> bool:
+    """A test that no run but quick ones measured: its time may be another test's set-up."""
+    return not isinstance(row, dict) or not ("fo" in row or "f" in row)
+
+
+def cold_setup(f: str, data: dict, names: list[str]) -> float:
+    """The longest set-up measured for file `f`: with nothing cached, as in a merge that changes what a build reads. For
+    times older than the file's own row, the most that one of its tests `names` took beyond its own time."""
+    row = data.get(f) if isinstance(data.get(f), dict) else {}
+    old = [max(float(data[n].get(k) or 0) - own_seconds(data[n]), 0.0) for n in names for k in ("q", "f")]
+    return max(row.get("cold") or old or [0.0])
+
+
+def measure_here(settings: dict) -> set[str]:
+    """Test files a full pass (not a merge's own slow tests) keeps on this PC, so that the extra slow list is judged on own times: those with a
+    listed test never timed here without its file's shared set-up. Winder and GitHub report files, not tests, so a file
+    that always goes there would keep its old times, right or wrong, for good. About `slow_measure_here_s` serial
+    seconds of files at a time, those with no full-run time at all first; 0 = off."""
+    room = float(settings.get("slow_measure_here_s") or 0)
+    if room <= 0 or float(settings.get("merge_quick_budget_s") or 0) <= 0:
+        return set()
+    with TEST_TIMES_LOCK:
+        try:
+            with open(TEST_TIMES, encoding="utf-8") as fh:
+                data = json.load(fh)
+        except (OSError, ValueError):
+            return set()
+    todo: dict[str, bool] = {}
+    for nid in slow_list_ids(SLOW_EXTRA):
+        f = nid.split("::", 1)[0]
+        whole, mine = data.get(f), [nid] if nid != f else [n for n in data if n.startswith(f + "::")]
+        never = any(not_timed(data.get(n)) for n in mine)
+        if never or not (isinstance(whole, dict) and "fs" in whole):
+            todo[f] = todo.get(f, False) or never
+    times, out = load_suite_times(), set()
+    for f in sorted(todo, key=lambda f: (not todo[f], times.get(f, 60.0), f)):
+        if out and times.get(f, 60.0) > room:
+            break
+        out.add(f)
+        room -= times.get(f, 60.0)
+    return out
+
+
 def refresh_slow_extra(settings: dict, force: bool = False) -> str:
     """Rewrite run2_state/slow_tests_auto.txt so the quick runs stay near `merge_quick_budget_s` measured serial
-    seconds: of the tests not in tests/slow_tests.txt, the slowest (by the larger of their quick and full times)
-    are listed until the rest fits, never one under `slow_min_test_s`. Returns a line for the log when the list
-    changed, else ''. The list is recomputed from the times each time; delete the file to start over."""
+    seconds: of the tests not in tests/slow_tests.txt, the slowest by their own time (own_seconds) are listed until the
+    rest fits, never one under `slow_min_test_s`. What a file's shared set-up takes (file_setup) counts for the budget
+    as long as one of its tests runs, and never for a test. A file that is out of the quick runs as a whole comes back
+    only when its longest measured set-up (cold_setup) fits what the other files leave of the budget; until then it is
+    listed by its path. A listed test never timed outside quick runs stays listed. Returns a line for the log when the
+    list changed, else ''. Recomputed from the times and the last list each time; delete the file to start over."""
     budget = float(settings.get("merge_quick_budget_s") or 0)
     if budget <= 0:
         return ""
@@ -2271,21 +2386,43 @@ def refresh_slow_extra(settings: dict, force: bool = False) -> str:
             return ""
     base = slow_list_ids(os.path.join(MAIN, "tests", "slow_tests.txt"))
     keep = {str(x).replace("\\", "/") for x in (settings.get("slow_never") or [])}      # always in the quick runs
-    rows = []
+    rows, names, old = [], {}, slow_list_ids(SLOW_EXTRA)
     for nid, row in data.items():
         f = nid.split("::", 1)[0]
-        if (not isinstance(row, dict) or nid in base or f in base or nid in keep or f in keep
+        if (not isinstance(row, dict) or f == nid or nid in base or f in base or nid in keep or f in keep
                 or not os.path.isfile(os.path.join(MAIN, *f.split("/")))):
             continue
-        rows.append((max(float(row.get("q") or 0), float(row.get("f") or 0)), float(row.get("q") or row.get("f") or 0), nid))
-    left = sum(q for _, q, _ in rows)
-    total, floor, picked = left, float(settings.get("slow_min_test_s") or 15), []
-    for worst, q, nid in sorted(rows, reverse=True):
-        if left <= budget or worst < floor:
-            break
-        picked.append((nid, worst))
-        left -= q
-    old = slow_list_ids(SLOW_EXTRA)
+        rows.append((own_seconds(row), nid))
+        names.setdefault(f, []).append(nid)
+    setup = {f: file_setup(f, data, ns, old) for f, ns in names.items()}
+    runs = {f: len(ns) for f, ns in names.items()}
+    total, floor = sum(own for own, _ in rows) + sum(setup.values()), float(settings.get("slow_min_test_s") or 15)
+    wait = {nid for own, nid in rows if nid in old and own >= floor and not_timed(data[nid])}
+
+    def choose(files: set[str]) -> tuple[list[tuple[str, float]], float]:
+        """The tests of `files` to list, and the seconds of the rest."""
+        mine = [(own, nid) for own, nid in rows if nid.split("::", 1)[0] in files]
+        todo, out = {f: runs[f] for f in files}, []
+        rest = sum(own for own, _ in mine) + sum(setup[f] for f in files)
+        for own, nid in sorted(mine, key=lambda r: (r[1] in wait, r), reverse=True):
+            if own < floor or (rest <= budget and nid not in wait):
+                break
+            out.append((nid, own))
+            f = nid.split("::", 1)[0]
+            todo[f] -= 1
+            rest -= own + (0.0 if todo[f] else setup[f])
+        return out, rest
+    cold = {f: cold_setup(f, data, ns) for f, ns in names.items()}
+    away = sorted((f for f, ns in names.items() if f in old or all(n in old for n in ns)), key=lambda f: (cold[f], f))
+    here = set(names) - set(away)
+    picked, left = choose(here)
+    whole = []
+    for f in away:
+        if cold[f] > max(budget - left, 0.0):
+            whole.append((f, cold[f]))
+            continue
+        here.add(f)
+        picked, left = choose(here)
     try:
         tmp = SLOW_EXTRA + ".tmp"
         with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
@@ -2295,13 +2432,20 @@ def refresh_slow_extra(settings: dict, force: bool = False) -> str:
                      f"# Measured quick run {total:.0f} s serial before, about {left:.0f} s with this list ({now_iso()}).\n")
             for nid, secs in picked:
                 fh.write(f"{nid}  # {secs:.0f} s\n")
+            for f, secs in whole:
+                fh.write(f"{f}  # the whole file: its set-up took up to {secs:.0f} s\n")
         os.replace(tmp, SLOW_EXTRA)
     except OSError:
         return ""
-    new = {nid for nid, _ in picked}
+    new = {nid for nid, _ in picked} | {f for f, _ in whole}
     if new == old:
         return ""
-    return (f"slow list refreshed: {len(new)} extra slow test(s) ({len(new - old)} added, {len(old - new)} dropped); "
+
+    def tests(ids: set[str]) -> set[str]:
+        return {n for i in ids for n in names.get(i, [i])}
+    was, now = tests(old), tests(new)
+    return (f"slow list refreshed: {len(now)} extra slow test(s) ({len(now - was)} added, {len(was - now)} dropped), "
+            f"{len(whole)} file(s) out as a whole for their set-up; "
             f"quick runs about {left:.0f} s of measured test time instead of {total:.0f} s")
 
 
@@ -2326,10 +2470,11 @@ def load_suite_times(quick: bool = False) -> dict[str, float]:
 
 
 def plan_shards(counts: dict[str, int], times: dict[str, float], n: int,
-                group_pats: list[str] | None = None) -> list[list[str]]:
+                group_pats: list[str] | None = None, group_shards: int = 1) -> list[list[str]]:
     """Longest file first onto the least loaded shard. A file never measured weighs its test count times the mean
     seconds per test of the measured ones. Each shard keeps pytest's own file order. When `group_pats` matches
-    multiple files alongside other files, keep those files together on one shard (e.g. one browser uvicorn server)."""
+    multiple files alongside other files, keep those files together on one shard (e.g. one browser uvicorn server), or
+    on `group_shards` of them."""
     known = [f for f in counts if f in times]
     per_test = sum(times[f] for f in known) / max(sum(counts[f] for f in known), 1) if known else 1.0
     weight = {f: max(times.get(f, counts[f] * per_test), 0.05) for f in counts}     # 0.05 s: a file is never free
@@ -2337,11 +2482,14 @@ def plan_shards(counts: dict[str, int], times: dict[str, float], n: int,
     grouped = [f for f in counts if group_pats and matches_any(group_pats, f)]
     others = [f for f in counts if f not in grouped]
     if len(grouped) >= 2 and others and n >= 2:
+        parts: list[list[str]] = [[] for _ in range(max(1, min(group_shards, n, len(grouped))))]
+        for f in sorted(grouped, key=lambda f: (-weight[f], order[f])):
+            min(parts, key=lambda p: sum(weight[x] for x in p)).append(f)
         items: list[tuple[float, int, list[str]]] = [
-            (sum(weight[f] for f in grouped), min(order[f] for f in grouped), grouped)
+            (sum(weight[f] for f in p), min(order[f] for f in p), p) for p in parts
         ] + [(weight[f], order[f], [f]) for f in others]
     else:
-        eff_n = min(n, 2) if (len(grouped) >= 2 and not others) else n
+        eff_n = min(n, max(2, group_shards)) if (len(grouped) >= 2 and not others) else n
         items = [(weight[f], order[f], [f]) for f in counts]
         n = eff_n
     shards: list[list[str]] = [[] for _ in range(min(n, len(items)))]
@@ -2429,6 +2577,40 @@ def pick_shards(settings: dict, mem: tuple[float, float] | None, idle: float | N
             if above < base else "suite_shards"
     return n, (f"free commit {commit:.1f} GB, free RAM {ram:.1f} GB"
                + (f", {idle:.1f} idle cores" if idle is not None else "") + f": {n} of at most {max(top, base)}, decided by {by}")
+
+
+def pick_browser_shards(settings: dict, n: int, mem: tuple[float, float] | None) -> int:
+    """Browser shards of a suite of `n` shards: `suite_browser_shards`, as far as free commit holds each one above the
+    first (`suite_browser_commit_gb`: its app server and its browser) beside the shards and the reserve."""
+    want = min(int(settings.get("suite_browser_shards") or 1), n)
+    if want <= 1 or mem is None:
+        return 1
+    left = mem[1] - float(settings["suite_commit_reserve_gb"]) - n * float(settings["suite_shard_commit_gb"])
+    return max(1, min(want, 1 + int(left / max(float(settings["suite_browser_commit_gb"]), 0.1))))
+
+
+def reads_toy_packs(cwd: str, files: list[str]) -> bool:
+    """A test file of `files` reads the toy packs: a test_toy_* file, or one that names toy_pack or the sims' own."""
+    for f in files:
+        if os.path.basename(f).startswith("test_toy_"):
+            return True
+        try:
+            with open(os.path.join(cwd, *f.split("/")), encoding="utf-8", errors="replace") as fh:
+                if re.search(r"toy_pack|USES_TOY_PACKS", fh.read()):
+                    return True
+        except OSError:
+            pass
+    return False
+
+
+def toy_builds(settings: dict, cwd: str) -> list[str]:
+    """The builds whose toy packs the pre-warms bake; [] when the twin package of `cwd` has no `toy_bake --all`."""
+    tb = os.path.join(cwd, "px2_twin", "api", "toy_bake.py")
+    try:
+        with open(tb, encoding="utf-8", errors="replace") as f:
+            return [str(b) for b in (settings.get("prewarm_toy_builds") or ["p2_sized"])] if '"--all"' in f.read() else []
+    except OSError:
+        return []
 
 
 BUILD_GROUP = re.compile(r"^(.+?)_([0-9a-f]{24})")  # <build>_<key[:24]>: the build JSON and everything baked for it
@@ -2652,9 +2834,8 @@ def merge_prewarm_one(settings: dict, sha: str) -> None:
         # The toy packs of main's new builds too (audit 12-21, P-D), so the first Play test after a merge finds them:
         # `python -m px2_twin.api.toy_bake --all <builds>` takes the servers' own bake lock. Only once the twin
         # package has it (an older main has no --all).
-        tb = os.path.join(PREWARM_WT, "px2_twin", "api", "toy_bake.py")
-        toy = [str(b) for b in (settings.get("prewarm_toy_builds") or ["p2_sized"])]
-        if res == "ok" and toy and os.path.isfile(tb) and '"--all"' in open(tb, encoding="utf-8", errors="replace").read():
+        toy = toy_builds(settings, PREWARM_WT)
+        if res == "ok" and toy:
             t_toy = time.time()
             rc_t, out_t, err_t, fl_t = run_proc([settings["python"], "-m", "px2_twin.api.toy_bake", "--all", *toy],
                                                 PREWARM_WT, float(settings.get("suite_prewarm_timeout_s") or 2400), env,
@@ -2681,7 +2862,8 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
     for `suite_shards` processes and is stretched when there are fewer. `failed_files` receives the failing files."""
     py, base = settings["python"], max(int(settings.get("suite_shards") or 1), 1)
     adaptive = int(settings.get("suite_shards_max") or 0) > 0
-    n, why = pick_shards(settings, free_memory_gb(), idle_cores()) if adaptive else (base, "")
+    mem = free_memory_gb()
+    n, why = pick_shards(settings, mem, idle_cores()) if adaptive else (base, "")
     if n < base:        # fewer processes than planned: the same work takes longer, it is not a hang
         timeout_s = timeout_s * base / n
     deadline = time.time() + timeout_s
@@ -2718,7 +2900,8 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
         return None
     bpats = pattern_list(settings.get("browser_test_paths"))
     group_pats = bpats if settings.get("suite_browser_one_shard", True) else None
-    shards = plan_shards(counts, load_suite_times(bool(marker)), n, group_pats=group_pats)
+    shards = plan_shards(counts, load_suite_times(run_kind(settings, marker) == "quick"), n, group_pats=group_pats,
+                         group_shards=pick_browser_shards(settings, n, mem))
     threads = int(settings.get("suite_shard_threads") or max(1, int(settings["omp_threads"]) // len(shards)))
     env = compute_env(dict(settings, omp_threads=threads))
     xdir = tempfile.mkdtemp(prefix="run2_suite_")
@@ -2753,6 +2936,18 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
             say(f"twin pre-warm {pw} in {pw_s:.0f} s ({pw_what}); running the shards")
     elif pw_why:
         say(f"twin pre-warm skipped: {pw_why}")
+    toy = toy_builds(settings, cwd) if int(settings.get("suite_toy_jobs") or 0) > 0 and env.get("PX2_TWIN_CACHE_DIR") else []
+    if toy and reads_toy_packs(cwd, list(counts)):
+        # cold packs: baked once, side by side, before the shards; otherwise each shard that reads one bakes it for
+        # itself. Advisory and with its own time, like the pre-warm above.
+        t_toy = time.time()
+        rc_t, _, _, fl_t = run_proc([py, "-m", "px2_twin.api.toy_bake", "--all", *toy], cwd,
+                                    float(settings.get("suite_prewarm_timeout_s") or 2400), env,
+                                    low_priority=low_priority, abort=abort)
+        deadline += time.time() - t_toy
+        if time.time() - t_toy > 60 or fl_t != "ok" or rc_t != 0:
+            say(f"toy packs {fl_t if fl_t != 'ok' else ('ok' if rc_t == 0 else f'rc {rc_t}')} in "
+                f"{time.time() - t_toy:.0f} s; running the shards")
     results: list[tuple[str, float, str]] = [("stopped", 0.0, "")] * len(shards)
 
     def one(i: int) -> None:
@@ -2775,7 +2970,7 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
     verdicts = [r[0] for r in results]
     res = next((v for v in ("stopped", "fail", "timeout") if v in verdicts), "pass")
     is_partial = only_files is not None or bool(exclude_pats)
-    bad_files = record_suite_times(xdir, len(shards), counts, prune=not is_partial, quick=bool(marker))
+    bad_files = record_suite_times(xdir, len(shards), counts, prune=not is_partial, kind=run_kind(settings, marker))
     line = refresh_slow_extra(settings)
     if line:
         say(line)
@@ -2844,13 +3039,14 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
     return res, "\n".join(parts + [head])      # the summary goes last: readers keep the end of this text
 
 
-def record_suite_times(xdir: str, n: int, counts: dict[str, int], prune: bool = True, quick: bool = False) -> list[str]:
-    """Seconds per test file from the shards' JUnit reports, kept for the next split (quick=True: a run with a
-    marker leaves tests out, so its times go to their own file). Best effort: never fails a run.
+def record_suite_times(xdir: str, n: int, counts: dict[str, int], prune: bool = True, kind: str = "full") -> list[str]:
+    """Seconds per test file from the shards' JUnit reports, kept for the next split (`kind`, run_kind: a quick run
+    leaves tests out, so its times go to their own file, and a "part" run gives none). Best effort: never fails a run.
     Returns the test files with a failed or errored test (pytest's order), for the merge train."""
     import xml.etree.ElementTree as ET
     secs: dict[str, float] = {}
     per: dict[str, float] = {}
+    own: dict[str, float] = {}
     bad: list[str] = []
     for i in range(n):
         p = os.path.join(xdir, f"shard{i}.xml")
@@ -2864,6 +3060,9 @@ def record_suite_times(xdir: str, n: int, counts: dict[str, int], prune: bool = 
                         inner = cls[len(mod):].lstrip(".") if cls.startswith(mod) else ""
                         nid = "::".join([f, *([inner.replace(".", "::")] if inner else []), (tc.get("name") or "").split("[", 1)[0]])
                         per[nid] = per.get(nid, 0.0) + float(tc.get("time") or 0.0)     # parametrized cases add up
+                        mine = next((p.get("value") for p in tc.iter("property") if p.get("name") == "own_s"), None)
+                        if mine is not None:
+                            own[nid] = own.get(nid, 0.0) + float(mine)
                     if f in counts and f not in bad and (tc.find("failure") is not None or tc.find("error") is not None):
                         bad.append(f)
         except (OSError, ET.ParseError, ValueError):
@@ -2880,7 +3079,10 @@ def record_suite_times(xdir: str, n: int, counts: dict[str, int], prune: bool = 
         pass
     if not secs:
         return bad
-    note_test_times(per, quick)
+    note_test_times(per, kind, own, secs)
+    if kind == "part":
+        return bad
+    quick = kind == "quick"
     times = {k: v for k, v in load_suite_times(quick).items() if (not prune or k in counts)}
     times.update({k: round(v, 2) for k, v in secs.items() if k in counts})
     try:
@@ -4094,14 +4296,31 @@ def queue_post_merge(settings: dict, st: dict, sha: str, ids: list[str], files: 
         say(f"post-merge slow tests of {', '.join(j['ids'])} dropped (more than {cap} waiting): left to the full cycle")
 
 
+def bg_night_spread(settings: dict, alone: dict, marker: str, abort: threading.Event) -> tuple[str, list[str], list[str]]:
+    """The nightly-only tests on a PC with many cores (`nightly_spread`; the PC is idle): first the listed files but
+    those of `nightly_alone`, in shards, then everything else the marker selects in the whole suite, alone in one
+    process (settings `alone`): the frame-time tests, and any nightly test the list does not name. Together exactly
+    the tests of the one run it replaces. Returns what bg_run_recheck does, of both."""
+    keep = {str(f) for f in settings.get("nightly_alone") or []}
+    first = sorted(f for f in nightly_files(settings) - keep if os.path.isfile(os.path.join(FULL_WT, *f.split("/"))))
+    out = bg_run_recheck(dict(settings, _run_nightly=True), first, marker, abort, False) if first else ("pass", [], [])
+    if out[0] not in ("pass", "fail"):
+        return out
+    last = bg_run_recheck(alone, None, marker, abort, False, exclude=first)
+    # a run that failed without naming a file is red too, whatever the other one found
+    still = [f for r, s, k in (out, last) for f in (s or (["(nightly-only tests)"] if r == "fail" and not k else []))]
+    return (last[0] if last[0] != "pass" else out[0]), still, out[2] + last[2]
+
+
 def bg_run_recheck(settings: dict, only: list[str] | None, marker: str, abort: threading.Event,
-                   low: bool) -> tuple[str, list[str], list[str]]:
+                   low: bool, exclude: list[str] | None = None) -> tuple[str, list[str], list[str]]:
     """A background run in FULL_WT (TEST_LOCK held) of the files `only` (None: every test the marker selects); the
     failing files run once more alone (a test timed out by load passes there). Returns (result, files failing twice,
     files that passed alone); result "yield" when it stopped to give way (`abort` set, no STOP_NOW)."""
     to, failed, again = settings.get("suite_timeout_s", 2400), [], []
+    more = {"exclude_pats": exclude} if exclude else {}
     res, _, _ = run_tests(settings, FULL_WT, None, to, failed, only_files=only, marker=marker, lock_held=True,
-                          abort=abort, low_priority=low)
+                          abort=abort, low_priority=low, **more)
     bad = [f for f in failed if only is None or f in only] or list(only or [])
     if res == "fail" and bad:
         r2, _, _ = run_tests(settings, FULL_WT, None, to, again, only_files=bad, marker=marker, lock_held=True,
@@ -4177,10 +4396,12 @@ def waiting_lists(settings: dict, st: dict) -> list[tuple[str, str, list[str], s
 
 def winder_pick(settings: dict, st: dict) -> tuple[str, str, list[str], str] | None:
     """(list key, commit, files, marker) of the next batch for Winder: the oldest post-merge job, then the cycle.
-    Files already red on main stay here. With GitHub on, the files it cannot run go to Winder first."""
-    red, here = set(st.get("main_red") or []), gh_not_there(settings)
+    Files already red on main stay here, and of the cycle those whose tests are to be timed here (measure_here). With
+    GitHub on, the files it cannot run go to Winder first."""
+    red, here, cycle = set(st.get("main_red") or []), gh_not_there(settings), winder_key(st, None)
     for key, sha, files, marker in waiting_lists(settings, st):
         tried, busy = winder_note(st, key, "tried"), set(BG_FULL.get("names") or []) | away_now(key, but=WINDER_NOW)
+        busy |= measure_here(settings) if key == cycle else set()
         todo = [f for f in files if f not in tried and f not in red and f not in busy]
         todo.sort(key=lambda f: bool(here) and f not in here)
         if todo and sha:
@@ -4295,10 +4516,10 @@ def gh_not_there(settings: dict) -> set[str]:
 def gh_pick(settings: dict, st: dict) -> tuple[str, str, list[str]] | None:
     """(list key, commit, files) of the next batch for GitHub: the oldest waiting list with enough files it can run,
     on a commit already on origin/main (nothing else is ever sent there)."""
-    red, here = set(st.get("main_red") or []), gh_not_there(settings)
+    red, here, cycle = set(st.get("main_red") or []), gh_not_there(settings), winder_key(st, None)
     for key, sha, files, _ in waiting_lists(settings, st):
         skip = (winder_note(st, key, "tried") | winder_note(st, key, "gh_none") | set(BG_FULL.get("names") or [])
-                | away_now(key, but=GH_NOW) | red | here)
+                | away_now(key, but=GH_NOW) | red | here | (measure_here(settings) if key == cycle else set()))
         todo = [f for f in files if f not in skip]
         if sha and len(todo) >= max(int(settings.get("gh_suite_min_files") or 1), 1) \
                 and git_out(MAIN, "merge-base", "--is-ancestor", sha, "origin/main")[0] == 0:
@@ -4620,7 +4841,8 @@ def bg_full_step(settings: dict, st: dict) -> str:
         what = f"nightly-only tests (-m {night})" if here is None else "a chunk"
         BG_FULL.update(sha=sha[:10], files=len(here or []), left=len(cyc["todo"]), of=cyc["n"], since=now_iso())
         t_run = time.time()
-        res, still, flaky = ("pass", [], []) if here == [] else bg_run_recheck(rs, here, mk, abort, low)
+        res, still, flaky = (("pass", [], []) if here == [] else bg_night_spread(settings, rs, mk, abort)
+                             if here is None and settings.get("nightly_spread") else bg_run_recheck(rs, here, mk, abort, low))
         if res == "yield":
             say(f"background full suite: {what} gave way to a merge, a test run or a session after "
                 f"{time.time() - t_run:.0f} s; it stays on the queue")

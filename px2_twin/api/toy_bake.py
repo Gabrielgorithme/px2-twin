@@ -395,6 +395,44 @@ def bake_missing(build: str, parts: tuple[str, ...] = BACKGROUND_PARTS, poll_s: 
     return out
 
 
+JOBS_ENV = "PX2_TOY_BAKE_JOBS"  # bake processes of one --all (run2 sets it from suite_toy_jobs); unset or 1: one, in order
+
+
+def bake_chains(parts: tuple[str, ...] = BACKGROUND_PARTS) -> list[list[str]]:
+    """``parts`` as chains that do not read each other's packs (DEPS), each in its baking order: one process a chain."""
+    chains: list[list[str]] = []
+    for p in parts:
+        near = [c for c in chains if any(q in DEPS.get(p, ()) for q in c)]
+        chains = [c for c in chains if c not in near] + [[q for c in near for q in c] + [p]]
+    return chains
+
+
+def bake_all(build: str, jobs: int = 1) -> dict[str, str]:
+    """bake_missing; with ``jobs`` > 1 each chain in its own process, ``jobs`` at a time. The packs are the same: every
+    bake runs in one thread of one process either way, and the build itself is on disk first (one of them loads it)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from px2_twin.twin.build import run_build
+
+    if jobs <= 1 or packs_ready(build):
+        return bake_missing(build)
+    run_build(build)  # cold: built once here, not claimed by one child while the others wait
+
+    def chain(parts: list[str]) -> dict[str, str]:
+        p = subprocess.run([sys.executable, "-m", "px2_twin.api.toy_bake", "--parts", build, *parts], cwd=str(REPO),
+                           stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        line = next((ln for ln in p.stdout.splitlines() if ln.startswith("TOYPARTS ")), "")
+        if not line:
+            return {q: f"failed: exit code {p.returncode}: {(p.stderr or p.stdout)[-300:].strip()}" for q in parts}
+        return json.loads(line[len("TOYPARTS "):])
+
+    out: dict[str, str] = {}
+    with ThreadPoolExecutor(jobs) as ex:
+        for got in ex.map(chain, bake_chains()):
+            out.update(got)
+    return {p: out[p] for p in BACKGROUND_PARTS}
+
+
 def _register_parts() -> None:
     import px2_twin.toy.toy_latch  # noqa: F401  (registers part=latch, as the server does)
     import px2_twin.toy.toy_trigger  # noqa: F401  (registers part=trigger)
@@ -403,10 +441,18 @@ def _register_parts() -> None:
 
 def main(argv: list[str]) -> int:
     """The child: bake one pack with toy_pack.get_pack (which writes it to the cache atomically).
-    ``--all <build> [<build> ...]``: bake_missing for each build (the pre-warm's entry), one line per build."""
+    ``--all <build> [<build> ...]``: every pack of each build (the pre-warm's entry), one line per build;
+    ``--parts <build> <part> ...``: those packs, in order (one chain of a ``--all`` with several processes)."""
     if argv and argv[0] == "--all":
+        try:
+            jobs = int(os.environ.get(JOBS_ENV) or 1)
+        except ValueError:
+            jobs = 1
         for build in argv[1:]:
-            print(f"TOYPACKS {build} {json.dumps(bake_missing(build))}", flush=True)
+            print(f"TOYPACKS {build} {json.dumps(bake_all(build, jobs))}", flush=True)
+        return 0
+    if argv and argv[0] == "--parts":
+        print(f"TOYPARTS {json.dumps(bake_missing(argv[1], tuple(argv[2:])))}", flush=True)
         return 0
     build, part = argv[0], argv[1]
     _register_parts()

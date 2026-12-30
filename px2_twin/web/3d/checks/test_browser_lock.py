@@ -8,6 +8,8 @@ import sys
 import time
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
@@ -16,6 +18,13 @@ import browser_lock as bl  # noqa: E402
 HELPER = str(HERE / "browser_lock.py")
 PROBE = ("import sys; sys.path.insert(0, sys.argv[1]); import browser_lock as bl; "
          "fh = open(bl.lock_path(), 'a+b'); print('FREE' if bl._try_lock(fh) else 'BUSY')")
+
+
+@pytest.fixture(autouse=True)
+def _one_browser_at_a_time(monkeypatch):
+    """The tests below are about the lock with one slot, also in a suite that run2 gives several; the tests of the
+    slots set their own number."""
+    monkeypatch.delenv(bl.SLOTS_ENV, raising=False)
 
 
 def _env(lock: Path | str) -> dict:
@@ -182,3 +191,73 @@ def test_priority_waiter_does_not_defer_and_cleans_its_marker(tmp_path, monkeypa
         other.remove()
     assert not list(bl.prio_dir(lock).glob("*.mk"))
     assert "waited 0 s (priority) (merge" in capsys.readouterr().out
+
+
+def _slot_env(lock: Path, n: int, test: str = "") -> dict:
+    return {**_env(lock), bl.SLOTS_ENV: str(n), "PYTEST_CURRENT_TEST": test}
+
+
+def _held(lock: Path, n: int, test: str = "") -> subprocess.Popen:
+    p = subprocess.Popen([sys.executable, HELPER, "stdin"], env=_slot_env(lock, n, test), stdin=subprocess.PIPE,
+                         stdout=subprocess.PIPE, text=True)
+    _read_until(p, "TRYING")
+    return p
+
+
+def _holds_within(p: subprocess.Popen, seconds: float) -> bool:
+    import threading
+
+    got = threading.Event()
+
+    def read():
+        for ln in p.stdout:
+            if ln.strip() == "HELD":
+                got.set()
+
+    threading.Thread(target=read, daemon=True).start()
+    p.got = got  # asked again later: the reader goes on waiting
+    return got.wait(seconds)
+
+
+def test_slots_let_that_many_browsers_run_and_no_more(tmp_path):
+    lock = tmp_path / "px2_browser.lock"
+    ps = []
+    try:
+        for want in (True, True, False):
+            ps.append(_held(lock, 2))
+            assert _holds_within(ps[-1], 20 if want else 2) is want, len(ps)
+        ps[0].stdin.close()  # one slot is free again: the third gets it
+        assert ps[2].got.wait(20)
+    finally:
+        for p in ps:
+            p.kill()
+            p.wait(30)
+
+
+def test_a_frame_time_test_runs_alone_whatever_the_slots(tmp_path):
+    lock = tmp_path / "px2_browser.lock"
+    ps = []
+    try:
+        ps.append(_held(lock, 4))
+        assert _holds_within(ps[0], 20)
+        ps.append(_held(lock, 4, "px2_twin/web/3d/test_perf.py::test_perf_harness_desktop_and_phone (call)"))
+        assert not _holds_within(ps[1], 2), "a frame-time test started beside another browser"
+        ps.append(_held(lock, 4))
+        assert not _holds_within(ps[2], 2), "a new browser went past the waiting frame-time test"
+        ps[0].stdin.close()
+        assert ps[1].got.wait(20)
+        assert not ps[2].got.wait(2), "a browser started beside the frame-time test"
+        ps[1].stdin.close()
+        assert ps[2].got.wait(20)
+    finally:
+        for p in ps:
+            p.kill()
+            p.wait(30)
+
+
+def test_slots_default_to_one_browser(monkeypatch):
+    for v, n in ((None, 1), ("", 1), ("x", 1), ("0", 1), ("3", 3), ("99", bl.MAX_SLOTS)):
+        monkeypatch.delenv(bl.SLOTS_ENV, raising=False)
+        if v is not None:
+            monkeypatch.setenv(bl.SLOTS_ENV, v)
+        assert bl.slots() == n, v
