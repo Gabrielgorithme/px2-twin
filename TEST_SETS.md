@@ -115,6 +115,9 @@ page changes, draw calls) mean the same there. The millisecond limits: the paire
 keep their meaning. The two step ratios (0.92, limit 1.15; 1.12, limit 1.30) do not say what a shader costs there:
 a step is 36-40 ms, 26-34 ms of it script, and single steps spread from 23 to 58 ms, so they can fail by load alone.
 
+Browsers at once: one, machine-wide (`browser_lock.py`), unless run2 sets `PX2_BROWSER_SLOTS` on a larger PC
+(`run2/machine.py`, 12-30). `test_perf` and `test_toy_perf` take every slot, so they still run without another browser.
+
 Stage-2 comparison (idle PC, one pytest at a time, warm build cache, same commit):
 1. For each pilot test, run it twice per backend, alternating: `PX2_WEBGL=swiftshader`, `d3d11`, `swiftshader`, `d3d11`,
    with `PX2_RUN_NIGHTLY=1` and `--durations=0`; record wall seconds and pass/fail. Pilot tests:
