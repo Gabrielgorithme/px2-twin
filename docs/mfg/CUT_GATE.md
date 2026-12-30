@@ -171,25 +171,28 @@ All the handle's metal and reamed parts also need its bought pins on the table. 
 | Handle: links; bow piece; lever; body halves | `docs/handoffs/HANDLE-MILL-PLAN.md`; `docs/established/HANDLE-LOOK-CAD.md`; `docs/handoffs/HANDLE-DESIGN-1.md`; `HANDLE-GRIP.md` |
 
 ## Leftovers: paper to tidy, no part stops for it
+Most of it was fixed on 30 December and is marked **done**. No part's state, number or hash above changed.
+
 **Shopping list**
-- P44, P46, P47 (the handle's plate and wood) still say WAIT for two tasks. Both are done, so the rows can go to "buy".
-- P46 takes the bow piece out of 20 mm plate. It is 41 x 41 x 36: it needs a block, and no row has one.
-- P46 puts the handle's two body halves in 7075 plate. The CAD has them in 6061, on purpose (HANDLE-CAD-BODY, 27 December), and that holds.
-- No row for the bow's own metal: 7075 in 2, 3, 4, over 6.1, 8, 12, 15 and 20 mm, 6061, 5052 sheet 2.5. Look in your box first. Only P45 (12 mm, limb holders) is listed.
-- No row for the limbs, the bolt's rod, the string cord, the iglidur slider pads of the carriage, or the filament for the limb cushions.
-- P52 (key springs) not chosen.
-- Prices not read: P10, P23, P27 to P30, P36, P45, P60, C01.
+- P44, P46, P47 (the handle's plate and wood) still say WAIT for two tasks. Both are done, so the rows can go to "buy". **Done:** they no longer wait; you decide when to buy.
+- P46 takes the bow piece out of 20 mm plate. It is 41 x 41 x 36: it needs a block, and no row has one. **Done:** row P61.
+- P46 puts the handle's two body halves in 7075 plate. The CAD has them in 6061, on purpose (HANDLE-CAD-BODY, 27 December), and that holds. **Done:** row P62.
+- No row for the bow's own metal: 7075 in 2, 3, 4, over 6.1, 8, 12, 15 and 20 mm, 6061, 5052 sheet 2.5. Look in your box first. Only P45 (12 mm, limb holders) is listed. **Done:** rows P63 and P64, price not read.
+- No row for the limbs, the bolt's rod, the string cord, the iglidur slider pads of the carriage, or the filament for the limb cushions. **Done:** rows P65 to P69, price not read.
+- P52 (key springs) not chosen. Still open.
+- Prices not read: P10, P23, P27 to P30, P36, P45, P60, C01. Still open, and the new rows too.
 
 **Tools list**
-- The 0.6 mm ball mill for the right carriage plate is not on it. Nor the 1.2 mm mill the notes ask for in the middle plates: your 1 mm flat should do (`assumed`, from its size).
+- The 0.6 mm ball mill for the right carriage plate is not on it. **Done:** T12, no shop or price found yet.
+- Nor the 1.2 mm mill the notes ask for in the middle plates: your 1 mm flat should do (`assumed`, from its size).
 
 **Notes that are behind the CAD.** None describes the swivel, the rear handle, the clamp caps, the four liners or the 5 mm spacers as if still there; they are only named as gone. But:
-- `docs/handles/fold/mill/PLAN.md` still says "nothing is drawn" and "don't cut the two halves before" a second check. Both are done. Its bow piece and screw sizes are older too.
-- `docs/trigger_hw/bench_sheet.md` part 9 says its shapes hold "until those are in the parts". They are in. Parts 2 and 5 keep old passages marked "replaced".
-- `docs/procurement/SHOPPING_LIST.md` says the CAD shows three M6 x 20 in the bow piece. It now shows two M6 x 18 and one M6 x 20.
-- `docs/mfg/MACHINING_NOTES.md` has no part for the riser, Tensioner, cams, posts, holders and knobs. Posts and holders are in the bench sheet, part 8.
+- `docs/handles/fold/mill/PLAN.md` still says "nothing is drawn" and "don't cut the two halves before" a second check. Both are done. Its bow piece and screw sizes are older too. **Done.**
+- `docs/trigger_hw/bench_sheet.md` part 9 says its shapes hold "until those are in the parts". They are in. Parts 2 and 5 keep old passages marked "replaced". **Done:** corrected, old passages out.
+- `docs/procurement/SHOPPING_LIST.md` says the CAD shows three M6 x 20 in the bow piece. It now shows two M6 x 18 and one M6 x 20. **Done.**
+- `docs/mfg/MACHINING_NOTES.md` has no part for the riser, Tensioner, cams, posts, holders and knobs. Posts and holders are in the bench sheet, part 8. **Done:** a section for the riser and rear holders' shared pin hole, and a table of where the others have their note.
 
 **CAD, names only**
-- The woods are Teak in the CAD, walnut on the list.
+- The woods are Teak in the CAD, walnut on the list. **Done:** noted on the list, CAD left as it is.
 - Out of the bow but still in the folder: HandleSwivel, TopHandle, ExtLimbClamp, LimbClampSpacer, BackerBar7075, SearStopSleeve, TriggerSpringSupport. Don't cut those.
-- `px2_twin/effort/rows.json` still names the swivel, the rear handle and the clamp spacer in its list of parts without a row. Its sear row is on the shape of 24 December (0.79 there, 0.77 on today's).
+- `px2_twin/effort/rows.json` still names the swivel, the rear handle and the clamp spacer in its list of parts without a row. Its sear row is on the shape of 24 December (0.79 there, 0.77 on today's). Left: not a document.

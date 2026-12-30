@@ -150,3 +150,26 @@ Source: MAGNET-DISC, in the CAD since 2026-12-28 (BOW-EDITS-CAD). It replaces th
 - Fit the magnets after all filing. Stack all three as they snap together, pen dot on each upper face, fit every one with its dot up.
 - Glue the upper 6 x 2 under the block with epoxy: 1 mm past the block's rear edge, 2 mm past its front edge, middle of the gap. Glue the other in the hand bar. No pressing, they chip.
 - Check with calipers: upper magnet at least 0.3 inside the plates' lower edge, lower one at least 0.15 below the bar's top.
+
+## Riser and rear limb holders: the 10 mm pin hole is one hole through both parts
+
+Source: `docs/handoffs/HOLDER-PINHOLE.md`; shopping list rows P43 and K22, and its "Assembly notes" (tightening).
+
+- **Never finish this hole in the riser alone, or in the holder alone.** Screw the holder on in its place first, both M4 x 8 at 2.4 N·m, dry. Then open the hole to **9.8 through both parts together** and ream it **10H7**, in one go.
+- At final assembly loosen the screws and tighten them again, with blue threadlocker.
+- Pin: hardened 10 x 16 cut to 12, the maker's end in the riser, the cut end outside, 0.5 mm out of the holder.
+- Riser and left holder, riser and right holder stay pairs from then on: mark them.
+- The riser's holes for the limb posts' pins are another job: milled under size, then reamed 5H7, both in one set-up. See "Limb posts" below.
+
+## Where the other bow parts have their note
+
+Nothing new here, only the place to look.
+
+| Part | Where |
+|---|---|
+| Tensioner | `docs/cad/TENSIONER-EDGE-CAD/CHANGE_LOG.md`, "Machining": the hollow and the low edge, from below |
+| Cams | Groove cutter and grooves: `docs/cad/CAM-FLOW-CAD/CHANGE_LOG.md`. Rounds and pocket: `docs/cad/CAM-DRYPROOF-CAD/CHANGE_LOG.md`, "Machining". The dot that shows which side is up: `docs/trigger_hw/bench_sheet.md` part 8, step 1. Read the cam line in `docs/mfg/CUT_GATE.md` before you cut |
+| Limb posts | `docs/trigger_hw/bench_sheet.md` part 8, step 7: trial hole first, 5.03, one set-up |
+| Front limb holders | `docs/trigger_hw/bench_sheet.md` part 8, step 4: press test of one cushion before you cut |
+| Rear limb holders | the section above, and `docs/trigger_hw/bench_sheet.md` part 8, step 4 |
+| Cable knobs | Which size to cut: `docs/strings/BUILD_STRINGS.md` part 4, from your two finished cables. Fitting: `docs/trigger_hw/bench_sheet.md` part 8, steps 5 and 6 |

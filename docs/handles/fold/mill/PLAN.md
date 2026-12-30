@@ -1,6 +1,6 @@
 # The folding handle: final parts
 
-28 December. These are the shapes I would draw in your CAD. Nothing is drawn or cut yet. The numbers come from simulation or from counting set-ups; the knock they must survive (400 N at the tip of the grip) is assumed.
+Plan of 28 December, brought up to date on 30 December. **All of it is in your CAD now:** the shapes since 28 December, the soft edges and the round lip since 29 December. Where a picture here and your CAD differ, the CAD wins. What can be cut, and what waits for a measurement: `docs/mfg/CUT_GATE.md`. The numbers come from simulation or from counting set-ups; the knock they must survive (400 N at the tip of the grip) is assumed.
 
 **In short**
 - Same handle in the hand. From outside you'd only notice a 3 mm narrower plate behind the bow, a small nose under it, and two pin ends standing 0.6 mm proud.
@@ -8,8 +8,8 @@
 - Two places in the old drawing could not be cut at all, and one part (the long link) was over its limit in a hard knock. All three are gone.
 - The key can now go 1 mm deeper than its normal place when it locks. Before, it was stopped after 0.1 mm, so a little wear or dirt could have left the handle loose. That took small changes in five parts.
 - Folded and unfolded in the computer with all the final parts, 47 positions: nothing hits anything.
-- The two grip halves are fine when pushed sideways (at most 42 % of what the metal can take). Pushed hard across the grip, the highest spot is the edge of the face that stops the handle. That edge was sharp, now it gets a small 0.5 round: 69 % of what the metal can take on the right half, 77 % on the left. The two should be closer to each other, so a second check of both is still being calculated. Don't cut the two halves before that is done.
-- **The hard knock is calculated on the final shapes:** hook 66 %, grip halves 68 %, key 69 %, short link 71 %, long link 80 % of what the metal can take. The target is 85 %. Each was checked twice, on two grids, and both agree.
+- The two grip halves are fine when pushed sideways (at most 44 % of what the metal can take). Pushed across the grip, the highest spot is the edge of the face that stops the handle. That edge has a small 0.5 round now. **The second check is done, on the drawn halves:** with your whole hand force of 120 N on one half, 58 % of what the metal can take for 25 000 pushes. That number still crept up on finer grids; by hand I estimate it ends near 65 %. No reason left to wait with the halves, except one: measure the cutter's nut first, see below.
+- **The hard knock is calculated:** hook 75 %, key 75 %, grip halves 71 %, on the shapes in your CAD, with the key's two slots 0.05 mm uneven. Short link 71 %, long link 80 %, on this plan's shapes, checked on two grids. The target is 85 %.
 
 Orange in the pictures = changed.
 
@@ -35,6 +35,8 @@ Orange in the pictures = changed.
 ![piece behind the bow](plan/pic_bow_piece.png)
 - **Better:** its face now sits at your bow's real angle. It was 0.23 degrees off, which put the key into the metal. The stop for the folded handle is a flat wall cut together with the two pin holes: half the push on it, half the error.
 - **Easier:** three sides, no tilt. It was four or five, one or two of them tilted.
+- **Since 29 December, in your CAD but not in the picture:** softer edges, a round where the arm leaves the plate, and the outer two screw heads sit 0.85 deeper. The screws are **two M6 x 18 outside and one M6 x 20 in the middle**: don't swap them. The front edges of the nose and the low edge of the slot are filed, no cutter gets there.
+- **Stock:** the piece is 41 x 41 x 36, so a block, not 20 mm plate.
 - **Still hard:** the slot for the short link, 8.4 wide and 30 deep. It needs one long 4 mm cutter. The slot is only clearance, so it doesn't have to be pretty.
 
 ## 5. The bow body, three parts
@@ -49,7 +51,7 @@ Orange in the pictures = changed.
 - **Better:** the little screw holes moved to where the metal has the least to do, and in the long links they are smaller now: M2.5 instead of M3. As drawn, the long link was over its limit in a hard knock; now it is under. It is still the part with the least to spare. Every one of the small screws can be reached with the handle down; one of them couldn't at any angle.
 - **Easier:** both holes of a link point the same way, so one tilted set-up instead of two. 36 degrees on the long links, 30 on the short one. The thread goes straight through into the pin's hole, so there is no depth to watch. Ream the pin's hole after tapping.
 - **Still hard:** those holes start on a slope. Mill a small flat spot first.
-- The lever only gets a slightly rounder corner.
+- The lever only gets a slightly rounder corner, and since 29 December two small bevels.
 
 ## What you need
 **Must have**
@@ -71,4 +73,4 @@ The bow stays strung.
 4. Slide the left link off outwards. No glue in that hole.
 5. Lever off, three M5 out, slide the left half off sideways. Keep a finger on the front spring, it can jump.
 
-Back together in the reverse order. The last thing you ever fit by hand is one flat on the short link: rub it until the folded key stops 1 mm before the end of its travel. You can see that at the thumb lever: pushed by hand it still has about 2 mm to go at its tip.
+Back together in the reverse order. First seat the key in its two slots with marking blue, ten minutes (steps in `docs/cad/HANDLE-EASY-CAD/changes.md`). The last thing you ever fit by hand is one flat on the short link: rub it until the folded key stops 1 mm before the end of its travel. You can see that at the thumb lever: pushed by hand it still has about 2 mm to go at its tip.

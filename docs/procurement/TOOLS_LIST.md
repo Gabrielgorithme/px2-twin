@@ -1,9 +1,12 @@
-# PX2: tools the hardware needs (29 December 2026)
+# PX2: tools the hardware needs (30 December 2026)
 
 This list is separate from the parts. Same rows as `tools_list.csv`. String tools and the cutters you already have are left out. Prices include VAT.
 Seven tools are on Amazon.fr (read on 14 December, free delivery unless noted), the long end mill is on AliExpress (read on 27 December).
 
-**Total: 147.67 € for all eight (8.99 € shipping on T05 included); 69.21 € for the three you can't skip (T01, T07, T11).** Customs of about 3 € on T11 come on top (estimated).
+**Total: 147.67 € for the eight with a price (8.99 € shipping on T05 included); 69.21 € for the three you can't skip (T01, T07, T11).** Customs of about 3 € on T11 come on top (estimated).
+T12, a tiny ball mill, has no price yet and is not in the total. You need it too, but only when you machine the carriage plates.
+
+**What changed on 30 December:** T12 is new. The machining notes asked for it, this list didn't have it. No shop or price found in a quick search.
 
 **What changed on 29 December:** T11 is new. T01 is now used in seven sizes: 2, 3, 4, 5, 6, 8 and 10. The grip's M5 holes need a bottoming tap (T04). T10 has less to cut, most pins are bought at their length.
 
@@ -21,6 +24,7 @@ Seven tools are on Amazon.fr (read on 14 December, free delivery unless noted), 
 | T09 | Spring winding mandrel Ø3 | Hand-winding the bolt-hold spring (P03) | a drill shank or dowel of that size in a vice | yes: use spare dowels / drill shanks | - | - |
 | T10 | Abrasive cut-off wheel + diamond plate for hardened dowels | Shortening pins, now most are bought at length: one 3 x 32 to 31.4, three 3 x 8 (7.5, 7.5, 6.5), one 2 x 24 to 10.3, two 5 x 36 into four of 13.5, two 10 x 16 to 12, the Ø1 pin; the cam axles from the P17 punch (3 cuts, wet: AXLE-BEND); the two carriage pins with their clip grooves (P56, P57); the sear roller bush (P36), the backer bar (P42) and the flats on the handle's hinge pins | thin (0.8-1 mm) reinforced cut-off wheel on an angle grinder or rotary tool, dowel in a vice with a wet rag; then square the face and break the edge on a diamond plate. A hacksaw will not cut hardened dowels | yes if he has a grinder or rotary tool and cut-off wheels | - | - |
 | T11 | Long end mill 4 mm, corner radius 1 mm, carbide, 75 long | The folding handle's deep slots (docs/handles/fold/mill/PLAN.md, a must-have). Not needed before you machine the handle | choose the variant 4.0xR1.0x12x4x75: 4 mm, R1, flutes 12, plain shank 4, 75 long, 3 flutes, for aluminium | no: nothing in your cutter library reaches that deep | [AliExpress](https://fr.aliexpress.com/item/1005008683361752.html) (2 pieces at 7.56 (one spare, long thin cutters break); shipping free from 12.20; customs about 3 at checkout (estimated, not counted). Second listing: https://fr.aliexpress.com/item/4000246233343.html, 6.72 each, but its page doesn't state the flute length) | 15.12 |
+| T12 | Ball end mill 0.6 mm (R0.3), carbide, 2 flutes, long neck | The screw recess of the right carriage plate (PlateSliderV3_M): the round at its floor. Buy it only when you machine the carriage plates | 0.6 mm ball (R0.3), neck at least 3 mm free, shank 4 mm; docs/mfg/MACHINING_NOTES.md | no: a recess cut with a 0.2 corner reads u 0.96, over the 0.85 target (simulated); your 0.75 corner mill is too big for it | not sourced | not sourced |
 
 Not needed: pliers for the two clips on the carriage pins (sizes 2.3 and 4 push on with a small flat screwdriver).
 Nice to have: a dial gauge, to see how true a cutter runs; the lock says you have a dial indicator.
