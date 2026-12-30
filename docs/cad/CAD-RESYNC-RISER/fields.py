@@ -69,6 +69,11 @@ def entries():
             e.update(fe_key=c["key"], source=src, load=f"{head}, per limb: post {q['post']:.0f} N, along the limb {q['limb_end']:.0f} N, rear holder {q['rear']:.0f} N, cushion {q['cushion']:.0f} N; hardest cushion (assumed)")
             e["not_converged"] = [HOLD]
             e["scaling"].update(ref_load_N=2.0 * q["limb_end"], ref_source=f"docs/cad/{TASK}/riser_solve.json")
+            if k == "dry":                                                            # the twin's clamp_N is the push at the limb ends; the solve has the push of their root that goes with it, as the Effort row
+                R = J(REPO / "docs/dryfire/swing/posts/effort_src.json")["riser"]
+                assert abs(R["root_push_N"] - 2.0 * q["limb_end"]) < 1.0
+                e["scaling"].update(ref_load_N=R["dry_clamp_N"], ref_source="docs/dryfire/swing/posts/effort_src.json riser.dry_clamp_N",
+                                    note="solved at the push of the limbs' root, 4380 N a side, which goes with 4080 N at the limb ends (clamp_N); the pushes don't grow together")
         print(e["part"], e["load_case"], was, "->", e["fe_key"])
     twin_text = MAN.read_text(encoding="utf-8")
     MAN.write_text(json.dumps(d, indent=1, ensure_ascii="\\u" in twin_text or twin_text.isascii()) + "\n", encoding="utf-8", newline="\n")

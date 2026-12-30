@@ -1725,10 +1725,10 @@
    "scaling": {
     "mode": "none",
     "channel": "clamp_N",
-    "ref_load_N": 4380.0,
-    "ref_source": "docs/cad/CAD-RESYNC-RISER/riser_solve.json",
+    "ref_load_N": 4080.0,
+    "ref_source": "docs/dryfire/swing/posts/effort_src.json riser.dry_clamp_N",
     "valid_u_max": 1.0,
-    "note": "the pushes don't grow together: shown at this load only"
+    "note": "solved at the push of the limbs' root, 4380 N a side, which goes with 4080 N at the limb ends (clamp_N); the pushes don't grow together"
    },
    "not_converged": [
     {
