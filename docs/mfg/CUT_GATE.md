@@ -23,7 +23,7 @@
 | Do this | Time | Then you can cut |
 |---|---|---|
 | Measure the four limbs near the tip: thickness, width | 5 min | the four limb tip clamps |
-| Measure the plate you want to use: 6.10 or more, or take 8 mm plate | 5 min | the two carriage plates (they pull the string back). The right one also needs a 0.6 mm ball mill, to buy |
+| Measure the plate you want to use: 6.10 or more, or take 8 mm plate | 5 min | the two carriage plates (they pull the string back). |
 | Check the nut's catch (the nut holds the string): key, 3 mm pin, feelers | 5 min | the sear (hook that holds the nut) |
 | Measure the nut that holds your cutter. We planned with 19 mm | 5 min | the grip halves, and the piece behind the bow |
 | Mill the test coupon: hole spacings and one small pocket | an evening | the six body plates, the trigger halves |
@@ -70,7 +70,7 @@ Nothing else to decide.
 | Front lock (small piece at the front of the body) | `FrontLock` b2392e4e | 1 | 6061, 8 | 1* | 0.52, dry fire, its screw; body 0.51; upper bound | - | - | **ready** | - |
 | Front spacers | `FrontSpacer` 5913811c | 2 | 6061, 3 | 1 each* | 0.04, screw clamp only | - | - | **ready** | - |
 | Carriage plate, left (pulls the string back) | `PlateSliderV3` eb93ba3d | 1 | 7075, over 6.10 | 2* | 0.62, cocking, fatigue, two meshes | - | r 0.75 corner mill at the head's foot, 3.9 of flute; nothing sharper | **wait: measurement** | true thickness of the plate you want to use, 5 minutes: it must be 6.10 or more, else 8 mm plate |
-| Carriage plate, right | `PlateSliderV3_M` 90e5ed56 | 1 | 7075, over 6.10 | 2* | 0.78, cocking, fatigue, two meshes | **0.6 mm ball (R0.3), neck 3 mm: must buy** | R1.0 foot with your 1 mm ball in steps; screw recess R0.30, never less (u 0.96 at 0.2) | **wait: measurement** | same thickness |
+| Carriage plate, right | `PlateSliderV3_M` 90e5ed56 | 1 | 7075, over 6.10 | 2* | 0.78, cocking, fatigue, two meshes | - | R1.0 foot with your 1 mm ball in steps; screw recess R0.30, traced in small steps with your 4 mm R0.2 corner mill; never leave it at 0.2 | **wait: measurement** | same thickness |
 | Carriage spacer | `SliderSpacer` 3aa59894 | 1 | 7075, 10 | 1* | 0.43, cocking, under the screw joint, by hand | - | cut last of the body, to the measured width | **wait: bought part** | sliding tape P60: its real thickness sets the width |
 | Lever arms | `PlateArm` ecc1a788<br>`PlateArm_ M` 8b88cce4 | 2 | 7075, 15 | 2 each* | 0.69, pivot hole's edge, lever hard on its stop, two meshes | - | hinge hole blind, 3.3 deep; inner edge 0.3 round | **ready** | - |
 | Lever's middle arms | `PlateMidarmV2` 6f53e94c<br>`PlateMidarmV2_M` 4e51e5c6 | 2 | 7075, 8 | 2 each* | 0.75 / 0.79, neck, lever slips from the hand | - | R1.0 scallop with your 1 mm ball in steps; break the neck's edge 0.2 to 0.3 (0.83 / 0.91 with the drawn sharp corner) | **ready** | - |
@@ -183,7 +183,7 @@ Most of it was fixed on 30 December and is marked **done**. No part's state, num
 - Prices not read: P10, P23, P27 to P30, P36, P45, P60, C01. Still open, and the new rows too.
 
 **Tools list**
-- The 0.6 mm ball mill for the right carriage plate is not on it. **Done:** T12, no shop or price found yet.
+- The 0.6 mm ball mill for the right carriage plate is not on it. **Not needed:** Gabriel cuts the 0.3 round with his 4 mm R0.2 corner mill (12-30).
 - Nor the 1.2 mm mill the notes ask for in the middle plates: your 1 mm flat should do (`assumed`, from its size).
 
 **Notes that are behind the CAD.** None describes the swivel, the rear handle, the clamp caps, the four liners or the 5 mm spacers as if still there; they are only named as gone. But:
