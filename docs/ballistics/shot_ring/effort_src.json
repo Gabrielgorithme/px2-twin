@@ -1,0 +1,23 @@
+{
+ "label": "simulated on assumed inputs",
+ "note": "limb end's load of a shot at which the limbs' root gives the push the stress is for; per side; docs/ballistics/shot_ring/result.py",
+ "root_over_limb_end": 1.1029,
+ "riser": {
+  "shot_clamp_N": 1451.4,
+  "root_push_N": 1600.8,
+  "window_MPa": 136.6
+ },
+ "holder": {
+  "shot_clamp_N": 1457.9,
+  "root_push_N": 1608.0,
+  "shot_fatigue_eq_MPa": 209.6
+ },
+ "table": {
+  "riser": {
+   "shot": 0.479
+  },
+  "rear_holder": {
+   "shot": 0.732
+  }
+ }
+}

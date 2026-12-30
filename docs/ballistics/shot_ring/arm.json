@@ -1,0 +1,608 @@
+{
+ "label": "simulated on assumed weight, damping and hold; nine shots in ten of each crowd",
+ "lip": {
+  "nodes": 38065,
+  "Hz": [
+   471,
+   1488,
+   2048,
+   4755
+  ],
+  "crowds": {
+   "190stiff": {
+    "runs": 30,
+    "cable_N": {
+     "n": 30,
+     "median": 1295.0,
+     "p90": 1327.0,
+     "high": 1341.0,
+     "p90_known_to": [
+      1313.0,
+      1341.0
+     ]
+    },
+    "cable_one_pull_N": {
+     "n": 30,
+     "median": 1393.0,
+     "p90": 1420.0,
+     "high": 1443.0,
+     "p90_known_to": [
+      1401.0,
+      1437.0
+     ]
+    },
+    "0.02": {
+     "rear corner, top (the judged spot)": {
+      "at_once_MPa": 82.4,
+      "swinging_MPa": 85.7,
+      "one_pull_MPa": 116.0,
+      "one_pull_high_MPa": 122.2,
+      "u_counted": 0.343,
+      "one_swing_MPa": 147.7,
+      "swing_factor": 1.794,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -219.1,
+       13.1,
+       20.2
+      ]
+     },
+     "low edge": {
+      "at_once_MPa": 64.1,
+      "swinging_MPa": 209.9,
+      "one_pull_MPa": 296.6,
+      "one_pull_high_MPa": 318.6,
+      "u_counted": 0.878,
+      "one_swing_MPa": 415.0,
+      "swing_factor": 6.477,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -219.7,
+       12.3,
+       16.4
+      ]
+     },
+     "low edge, at the ledge": {
+      "at_once_MPa": 68.5,
+      "swinging_MPa": 179.3,
+      "one_pull_MPa": 280.7,
+      "one_pull_high_MPa": 311.1,
+      "u_counted": 0.831,
+      "one_swing_MPa": 384.2,
+      "swing_factor": 5.605,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -221.5,
+       10.6,
+       16.7
+      ]
+     },
+     "middle's front end, low edge": {
+      "at_once_MPa": 45.2,
+      "swinging_MPa": 94.7,
+      "one_pull_MPa": 132.9,
+      "one_pull_high_MPa": 142.9,
+      "u_counted": 0.393,
+      "one_swing_MPa": 179.1,
+      "swing_factor": 3.961,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -201.2,
+       12.1,
+       18.9
+      ]
+     },
+     "root, rear": {
+      "at_once_MPa": 71.8,
+      "swinging_MPa": 86.0,
+      "one_pull_MPa": 105.1,
+      "one_pull_high_MPa": 108.0,
+      "u_counted": 0.311,
+      "one_swing_MPa": 125.5,
+      "swing_factor": 1.748,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -215.5,
+       21.4,
+       19.3
+      ]
+     },
+     "all round the rear corner": {
+      "at_once_MPa": 79.4,
+      "swinging_MPa": 209.9,
+      "one_pull_MPa": 296.6,
+      "one_pull_high_MPa": 318.6,
+      "u_counted": 0.878,
+      "one_swing_MPa": 415.0,
+      "swing_factor": 5.225,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -219.7,
+       12.3,
+       16.4
+      ]
+     },
+     "knob hole's edge under the washer": {
+      "at_once_MPa": 57.2,
+      "swinging_MPa": 64.3,
+      "one_pull_MPa": 94.5,
+      "one_pull_high_MPa": 110.8,
+      "u_counted": 0.28,
+      "one_swing_MPa": 123.4,
+      "swing_factor": 2.156,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -185.8,
+       41.5,
+       9.0
+      ]
+     },
+     "knob, groove": {
+      "at_once_MPa": 173.6,
+      "swinging_MPa": 176.0,
+      "one_pull_MPa": 201.6,
+      "one_pull_high_MPa": 224.4,
+      "u_counted": 0.596,
+      "one_swing_MPa": 215.7,
+      "swing_factor": 1.243,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -195.1,
+       32.5,
+       19.0
+      ]
+     },
+     "screw, thread by the nut": {
+      "at_once_MPa": 10.8,
+      "swinging_MPa": 17.0,
+      "one_pull_MPa": 22.1,
+      "one_pull_high_MPa": 24.1,
+      "u_counted": 0.065,
+      "one_swing_MPa": 28.8,
+      "swing_factor": 2.671,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -192.7,
+       41.9,
+       9.1
+      ]
+     }
+    },
+    "0.05": {
+     "rear corner, top (the judged spot)": {
+      "at_once_MPa": 82.4,
+      "swinging_MPa": 80.7,
+      "one_pull_MPa": 101.0,
+      "one_pull_high_MPa": 103.6,
+      "u_counted": 0.299,
+      "one_swing_MPa": 121.4,
+      "swing_factor": 1.473,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -219.1,
+       13.0,
+       22.0
+      ]
+     },
+     "low edge": {
+      "at_once_MPa": 64.1,
+      "swinging_MPa": 149.9,
+      "one_pull_MPa": 210.0,
+      "one_pull_high_MPa": 225.6,
+      "u_counted": 0.621,
+      "one_swing_MPa": 291.3,
+      "swing_factor": 4.546,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -219.8,
+       12.1,
+       16.5
+      ]
+     },
+     "low edge, at the ledge": {
+      "at_once_MPa": 68.5,
+      "swinging_MPa": 150.5,
+      "one_pull_MPa": 211.4,
+      "one_pull_high_MPa": 214.1,
+      "u_counted": 0.626,
+      "one_swing_MPa": 290.6,
+      "swing_factor": 4.239,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -221.5,
+       10.6,
+       16.7
+      ]
+     },
+     "middle's front end, low edge": {
+      "at_once_MPa": 45.2,
+      "swinging_MPa": 85.1,
+      "one_pull_MPa": 107.2,
+      "one_pull_high_MPa": 111.9,
+      "u_counted": 0.317,
+      "one_swing_MPa": 133.7,
+      "swing_factor": 2.958,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -201.2,
+       12.1,
+       18.9
+      ]
+     },
+     "root, rear": {
+      "at_once_MPa": 71.8,
+      "swinging_MPa": 76.5,
+      "one_pull_MPa": 93.3,
+      "one_pull_high_MPa": 95.9,
+      "u_counted": 0.276,
+      "one_swing_MPa": 105.2,
+      "swing_factor": 1.465,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -215.5,
+       21.4,
+       19.3
+      ]
+     },
+     "all round the rear corner": {
+      "at_once_MPa": 79.4,
+      "swinging_MPa": 149.9,
+      "one_pull_MPa": 210.0,
+      "one_pull_high_MPa": 225.6,
+      "u_counted": 0.621,
+      "one_swing_MPa": 291.3,
+      "swing_factor": 3.667,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -219.8,
+       12.1,
+       16.5
+      ]
+     },
+     "knob hole's edge under the washer": {
+      "at_once_MPa": 57.2,
+      "swinging_MPa": 55.2,
+      "one_pull_MPa": 79.5,
+      "one_pull_high_MPa": 81.6,
+      "u_counted": 0.235,
+      "one_swing_MPa": 103.7,
+      "swing_factor": 1.812,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -185.8,
+       41.5,
+       9.0
+      ]
+     },
+     "knob, groove": {
+      "at_once_MPa": 173.6,
+      "swinging_MPa": 173.4,
+      "one_pull_MPa": 194.2,
+      "one_pull_high_MPa": 207.4,
+      "u_counted": 0.574,
+      "one_swing_MPa": 201.8,
+      "swing_factor": 1.162,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -195.1,
+       32.5,
+       19.0
+      ]
+     },
+     "screw, thread by the nut": {
+      "at_once_MPa": 10.8,
+      "swinging_MPa": 12.7,
+      "one_pull_MPa": 16.0,
+      "one_pull_high_MPa": 17.6,
+      "u_counted": 0.047,
+      "one_swing_MPa": 20.8,
+      "swing_factor": 1.929,
+      "swing_factor_if_it_followed_at_once": 1.07,
+      "at": [
+       -192.7,
+       41.9,
+       9.1
+      ]
+     }
+    }
+   },
+   "250": {
+    "runs": 30,
+    "cable_N": {
+     "n": 30,
+     "median": 1016.0,
+     "p90": 1100.0,
+     "high": 1165.0,
+     "p90_known_to": [
+      1060.0,
+      1141.0
+     ]
+    },
+    "cable_one_pull_N": {
+     "n": 30,
+     "median": 1080.0,
+     "p90": 1228.0,
+     "high": 1252.0,
+     "p90_known_to": [
+      1157.0,
+      1245.0
+     ]
+    },
+    "0.02": {
+     "rear corner, top (the judged spot)": {
+      "at_once_MPa": 68.3,
+      "swinging_MPa": 88.6,
+      "one_pull_MPa": 109.8,
+      "one_pull_high_MPa": 114.9,
+      "u_counted": 0.325,
+      "one_swing_MPa": 137.1,
+      "swing_factor": 2.008,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -219.1,
+       13.0,
+       22.0
+      ]
+     },
+     "low edge": {
+      "at_once_MPa": 53.1,
+      "swinging_MPa": 178.2,
+      "one_pull_MPa": 250.5,
+      "one_pull_high_MPa": 268.5,
+      "u_counted": 0.741,
+      "one_swing_MPa": 335.8,
+      "swing_factor": 6.323,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -219.7,
+       12.3,
+       16.4
+      ]
+     },
+     "low edge, at the ledge": {
+      "at_once_MPa": 56.8,
+      "swinging_MPa": 180.9,
+      "one_pull_MPa": 250.9,
+      "one_pull_high_MPa": 257.0,
+      "u_counted": 0.742,
+      "one_swing_MPa": 320.2,
+      "swing_factor": 5.635,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -221.5,
+       10.6,
+       16.7
+      ]
+     },
+     "middle's front end, low edge": {
+      "at_once_MPa": 37.5,
+      "swinging_MPa": 89.1,
+      "one_pull_MPa": 130.6,
+      "one_pull_high_MPa": 141.9,
+      "u_counted": 0.386,
+      "one_swing_MPa": 172.2,
+      "swing_factor": 4.596,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -201.2,
+       11.9,
+       18.9
+      ]
+     },
+     "root, rear": {
+      "at_once_MPa": 59.5,
+      "swinging_MPa": 75.3,
+      "one_pull_MPa": 97.3,
+      "one_pull_high_MPa": 101.4,
+      "u_counted": 0.288,
+      "one_swing_MPa": 116.0,
+      "swing_factor": 1.949,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -215.5,
+       21.4,
+       19.3
+      ]
+     },
+     "all round the rear corner": {
+      "at_once_MPa": 65.8,
+      "swinging_MPa": 178.2,
+      "one_pull_MPa": 250.5,
+      "one_pull_high_MPa": 268.5,
+      "u_counted": 0.741,
+      "one_swing_MPa": 335.8,
+      "swing_factor": 5.101,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -219.7,
+       12.3,
+       16.4
+      ]
+     },
+     "knob hole's edge under the washer": {
+      "at_once_MPa": 47.5,
+      "swinging_MPa": 60.5,
+      "one_pull_MPa": 87.8,
+      "one_pull_high_MPa": 97.3,
+      "u_counted": 0.26,
+      "one_swing_MPa": 116.6,
+      "swing_factor": 2.457,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -185.8,
+       41.5,
+       9.0
+      ]
+     },
+     "knob, groove": {
+      "at_once_MPa": 143.9,
+      "swinging_MPa": 143.3,
+      "one_pull_MPa": 170.7,
+      "one_pull_high_MPa": 173.6,
+      "u_counted": 0.505,
+      "one_swing_MPa": 178.0,
+      "swing_factor": 1.237,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -195.1,
+       32.5,
+       19.0
+      ]
+     },
+     "screw, thread by the nut": {
+      "at_once_MPa": 9.0,
+      "swinging_MPa": 13.8,
+      "one_pull_MPa": 21.2,
+      "one_pull_high_MPa": 21.4,
+      "u_counted": 0.063,
+      "one_swing_MPa": 28.3,
+      "swing_factor": 3.164,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -187.1,
+       40.8,
+       9.1
+      ]
+     }
+    },
+    "0.05": {
+     "rear corner, top (the judged spot)": {
+      "at_once_MPa": 68.3,
+      "swinging_MPa": 78.0,
+      "one_pull_MPa": 91.8,
+      "one_pull_high_MPa": 95.8,
+      "u_counted": 0.271,
+      "one_swing_MPa": 108.5,
+      "swing_factor": 1.589,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -219.1,
+       13.0,
+       22.0
+      ]
+     },
+     "low edge": {
+      "at_once_MPa": 53.1,
+      "swinging_MPa": 139.9,
+      "one_pull_MPa": 190.0,
+      "one_pull_high_MPa": 199.1,
+      "u_counted": 0.562,
+      "one_swing_MPa": 253.0,
+      "swing_factor": 4.764,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -219.8,
+       12.1,
+       16.5
+      ]
+     },
+     "low edge, at the ledge": {
+      "at_once_MPa": 56.8,
+      "swinging_MPa": 144.3,
+      "one_pull_MPa": 188.8,
+      "one_pull_high_MPa": 207.6,
+      "u_counted": 0.559,
+      "one_swing_MPa": 245.2,
+      "swing_factor": 4.315,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -221.5,
+       10.6,
+       16.7
+      ]
+     },
+     "middle's front end, low edge": {
+      "at_once_MPa": 37.5,
+      "swinging_MPa": 73.4,
+      "one_pull_MPa": 97.2,
+      "one_pull_high_MPa": 105.1,
+      "u_counted": 0.288,
+      "one_swing_MPa": 119.1,
+      "swing_factor": 3.178,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -201.2,
+       11.9,
+       18.9
+      ]
+     },
+     "root, rear": {
+      "at_once_MPa": 59.5,
+      "swinging_MPa": 67.5,
+      "one_pull_MPa": 84.8,
+      "one_pull_high_MPa": 88.0,
+      "u_counted": 0.251,
+      "one_swing_MPa": 95.9,
+      "swing_factor": 1.61,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -215.5,
+       21.4,
+       19.3
+      ]
+     },
+     "all round the rear corner": {
+      "at_once_MPa": 65.8,
+      "swinging_MPa": 139.9,
+      "one_pull_MPa": 190.0,
+      "one_pull_high_MPa": 199.1,
+      "u_counted": 0.562,
+      "one_swing_MPa": 253.0,
+      "swing_factor": 3.843,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -219.8,
+       12.1,
+       16.5
+      ]
+     },
+     "knob hole's edge under the washer": {
+      "at_once_MPa": 47.5,
+      "swinging_MPa": 52.5,
+      "one_pull_MPa": 72.6,
+      "one_pull_high_MPa": 77.8,
+      "u_counted": 0.215,
+      "one_swing_MPa": 93.9,
+      "swing_factor": 1.978,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -185.8,
+       41.5,
+       9.0
+      ]
+     },
+     "knob, groove": {
+      "at_once_MPa": 143.9,
+      "swinging_MPa": 142.4,
+      "one_pull_MPa": 163.2,
+      "one_pull_high_MPa": 166.6,
+      "u_counted": 0.483,
+      "one_swing_MPa": 169.7,
+      "swing_factor": 1.179,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -195.1,
+       32.5,
+       19.0
+      ]
+     },
+     "screw, thread by the nut": {
+      "at_once_MPa": 9.0,
+      "swinging_MPa": 10.4,
+      "one_pull_MPa": 15.1,
+      "one_pull_high_MPa": 16.5,
+      "u_counted": 0.045,
+      "one_swing_MPa": 19.5,
+      "swing_factor": 2.175,
+      "swing_factor_if_it_followed_at_once": 1.113,
+      "at": [
+       -192.7,
+       41.9,
+       9.1
+      ]
+     }
+    }
+   }
+  }
+ }
+}
