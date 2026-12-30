@@ -57,3 +57,6 @@ Over the twin's firing cycle no moving part comes within 6.8 mm of the metal add
 
 ## Next steps
 None for this task. The twin's mesh and an Effort row for this edge follow at the next CAD resync. Not solved: the side-grip hold on the new shape, 10 % damping, contact at 5350 and 1520 N.
+
+## Coordinator, 2026-12-30
+Scope cut on Gabriel's word ("getting out of the hobby territory"): the first aim of 0.85 in a dry fire was mine, not his; the shape is judged under yield with the cable level and under 0.85 in a normal shot. The 1.09 with the cable 0.5 degree low is reported to him and goes on the cut page as known. The body plates stay as they are. This branch contains RISER-CORNER-CAD's (one shared list in classification.json).
