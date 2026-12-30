@@ -1232,11 +1232,11 @@ def T55_browser_tests_grouped_onto_one_shard():
 @test
 def M01_test_settings_follow_the_pc_and_leave_a_small_one_alone():
     import machine as mc
-    msi = {"logical": 12, "fast": 6, "small": 0, "ram_gb": 16}
+    small = {"logical": 12, "fast": 6, "small": 0, "ram_gb": 16}
     new = {"logical": 24, "fast": 8, "small": 16, "ram_gb": 32}
     s = {"suite_follow_machine": True, "suite_shards": 3, "suite_shards_max": 5, "full_bg_chunk_s": 480, "model": "m"}
     d = tempfile.mkdtemp(dir=BASE)
-    assert mc.follow(s, d, msi) == s, "the 12-thread PC must keep every QUEUE.json value"
+    assert mc.follow(s, d, small) == s, "the 12-thread PC must keep every QUEUE.json value"
     assert mc.follow(dict(s, suite_follow_machine=False), d, new)["suite_shards_max"] == 5, "off: nothing changes"
     got = mc.follow(s, d, new)
     assert (got["suite_shards"], got["suite_shards_max"], got["suite_browser_shards"], got["suite_shard_threads"],
@@ -1249,7 +1249,7 @@ def M01_test_settings_follow_the_pc_and_leave_a_small_one_alone():
     save(mc.signature(new))
     got = mc.follow(s, d, new)
     assert got["suite_shards_max"] == 9 and "suite_timeout_s" not in got and "merge_quick_marker" not in got, got
-    assert mc.follow(s, d, msi) == s, "another PC's measurements were used"
+    assert mc.follow(s, d, small) == s, "another PC's measurements were used"
     p = mc.probe()
     assert p["logical"] == os.cpu_count() and p["fast"] + p["small"] >= 1, p
 

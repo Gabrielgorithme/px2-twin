@@ -8,6 +8,8 @@ import sys
 import time
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
@@ -16,6 +18,13 @@ import browser_lock as bl  # noqa: E402
 HELPER = str(HERE / "browser_lock.py")
 PROBE = ("import sys; sys.path.insert(0, sys.argv[1]); import browser_lock as bl; "
          "fh = open(bl.lock_path(), 'a+b'); print('FREE' if bl._try_lock(fh) else 'BUSY')")
+
+
+@pytest.fixture(autouse=True)
+def _one_browser_at_a_time(monkeypatch):
+    """The tests below are about the lock with one slot, also in a suite that run2 gives several; the tests of the
+    slots set their own number."""
+    monkeypatch.delenv(bl.SLOTS_ENV, raising=False)
 
 
 def _env(lock: Path | str) -> dict:
