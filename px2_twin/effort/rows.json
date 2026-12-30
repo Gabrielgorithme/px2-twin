@@ -3213,22 +3213,34 @@
    "check": "window end nearest the body, yield",
    "load": "clamp_N",
    "mode": "scaled",
-   "k": 0.0916601,
+   "k": 0.1037255,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 460.0,
    "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/dryfire/rejudge/rejudge.py",
-   "source_key": "ROWS 'Riser' / 'window end nearest the body': 347.3 MPa at 3789 N",
-   "tag": "simulated (3D FE, converged; +4.1 % if the 7075 stiffness is counted)",
-   "valid_for": "shots 154 / 250 / 400 gr and dry fire, linear in the limb-tip load",
+   "source_file": "docs/dryfire/swing/posts/effort_src.json",
+   "source_key": "riser.window_MPa / riser.dry_clamp_N",
+   "tag": "simulated (his RiserLeft of 12-29 alone, linear, two densities 423 / 422 MPa; pushes from 30 dry fires on assumed inputs)",
+   "valid_for": "the shot and the dry fire only: at the push the limbs' root gives in nine dry fires of ten, 4442 N, set against the 4080 N of limb end load the page has; in a shot the fatigue row governs",
    "active": true,
-   "note": "TWIN-HONEST: FE-RISER2's governing spot; the riser was grey on the page.",
+   "note": "POST-SWING: u 0.92 in a dry fire (0.81 when it was judged at the limb end's 4080 N on FE-RISER2's 347.3 MPa at 3789 N): the limb's own weight adds to the push at its root. The riser taken as following at once; if it rings on its own stiffness, about 1.1, an estimate",
    "derive": {
-    "kind": "rejudge_row",
-    "part": "Riser",
-    "spot": "window end nearest the body"
+    "kind": "json_point",
+    "stress": [
+     "docs/dryfire/swing/posts/effort_src.json",
+     [
+      "riser",
+      "window_MPa"
+     ]
+    ],
+    "load": [
+     "docs/dryfire/swing/posts/effort_src.json",
+     [
+      "riser",
+      "dry_clamp_N"
+     ]
+    ]
    }
   },
   {
@@ -4094,29 +4106,29 @@
    "check": "mouth of the 10 mm pin's hole, yield",
    "load": "clamp_N",
    "mode": "scaled",
-   "k": 0.0680102,
+   "k": 0.07625,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 460.0,
    "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+   "source_file": "docs/dryfire/swing/posts/effort_src.json",
    "source_key": "holder.dry_MPa / holder.dry_clamp_N",
-   "tag": "simulated (joint that can slip, two densities 256 / 267 MPa; friction and screw pull assumed)",
-   "valid_for": "the shot and the dry fire only: solved at 3920 N of limb end; in a shot the fatigue row governs",
+   "tag": "simulated (joint that can slip, two densities 256 / 267 MPa at 3920 N; friction and screw pull assumed; carried on to 4442 N with all that is added on the pin)",
+   "valid_for": "the shot and the dry fire only: at the push the limbs' root gives in nine dry fires of ten, 4442 N, set against the 4080 N of limb end load the page has; in a shot the fatigue row governs",
    "active": true,
-   "note": "CAD-RESYNC-MOUNT: u 0.58 in a dry fire (HOLDER-PINHOLE); 0.83 on the 6061 holder glued and screwed",
+   "note": "POST-SWING: u 0.68 in a dry fire (0.60 at the limb end's 4080 N, 0.58 at 3920); 0.83 on the 6061 holder glued and screwed",
    "derive": {
     "kind": "json_point",
     "stress": [
-     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     "docs/dryfire/swing/posts/effort_src.json",
      [
       "holder",
       "dry_MPa"
      ]
     ],
     "load": [
-     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
+     "docs/dryfire/swing/posts/effort_src.json",
      [
       "holder",
       "dry_clamp_N"

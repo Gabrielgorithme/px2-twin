@@ -605,7 +605,12 @@ DESIGN_PARTS = ("cams", "tensioner", "cable_anchor", "knob_screw", "limb_tips", 
 def _design_table():
     # CAD-RESYNC-BOW: the one-piece clamp, the axle in it and the chamfered tensioner, docs/cad/CAD-RESYNC-BOW/effort_src.json, same loads
     last, mount, bow = (_json(f"docs/cad/CAD-RESYNC-{n}/effort_src.json") for n in ("LAST", "MOUNT", "BOW"))
-    return {**last["table"], **mount["table"], **bow["table"]}
+    t = {**last["table"], **mount["table"], **bow["table"]}
+    # POST-SWING: riser and rear holder in a dry fire, at the push the limbs' root gives instead of the limb end's load; never under the tables before it
+    for p, new in _json("docs/dryfire/swing/posts/effort_src.json")["table"].items():
+        assert set(new) == {"dry_fire"} and new["dry_fire"] >= t[p]["dry_fire"], p
+        t[p] = {**t[p], **new}
+    return t
 
 
 @pytest.mark.parametrize("case", ["shot", "dry_fire"])
@@ -654,6 +659,7 @@ def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     """At least one active 338 MPa row per shot-loaded 7075 part, driven by a shot load; at the design case the part's u is its
     worse of yield and fatigue: cam 0.68, knob 0.56, Tensioner 0.44, limb clamp 0.66, riser 0.47, rear holder 0.66 (simulated).
     SHOT-SWING, old -> new: cam 0.64 -> 0.68, string 880 -> 940 N; dry fire, limb end 3920 -> 4080 N: rear holder 0.58 -> 0.60, riser 0.78 -> 0.81.
+    POST-SWING, old -> new, dry fire judged at the push of the limbs' root, 4442 N, not the limb end's 4080: rear holder 0.60 -> 0.68, riser 0.81 -> 0.92.
     CAD-RESYNC-BOW, old -> new: rear holder 0.65 -> 0.66 (BOW-FINER-CHECKS, finer mesh), limb clamp 0.70 -> 0.66 (in one piece, its caps gone). CAD-RESYNC-MOUNT, old -> new: knob 0.78 -> 0.56 and Tensioner 0.56 -> 0.44 (the new mount), rear holder new. CAD-RESYNC-LAST,
     old -> new: cam 0.99 -> 0.64 (the stronger cam, at 10 % more cable load), 0.78 -> 0.78, 0.51 -> 0.56, 0.50 -> 0.70 (the cap's
     bore mouth, not judged before), 0.40 -> 0.47; cable 1376 -> 1520 N in the shot, 3585 -> 5050 N in the dry fire."""
@@ -681,7 +687,7 @@ def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     assert round(d["cams"]["u"], 2) == 1.65 and round(d["cable_anchor"]["u"], 2) == 0.63 and round(d["knob_screw"]["u"], 2) == 0.60
     # CAD-RESYNC-BOW, BOW-FINER-CHECKS' finer meshes: knob 0.65 -> 0.63 (rope groove), its screw 0.71 -> 0.60
     # CAD-RESYNC-BOW: Tensioner 0.85 -> 0.78 (its rear corner, the pocket is filled)
-    assert round(d["tensioner"]["u"], 2) == 0.78 and round(d["rear_holder"]["u"], 2) == 0.60 and round(d["riser"]["u"], 2) == 0.81
+    assert round(d["tensioner"]["u"], 2) == 0.78 and round(d["rear_holder"]["u"], 2) == 0.68 and round(d["riser"]["u"], 2) == 0.92
     assert not any(BY_ID[v["row"]].get("bolt_only") for v in d.values() if v["row"] in BY_ID)
 
 

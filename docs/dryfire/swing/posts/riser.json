@@ -1,13 +1,13 @@
 {
  "label": "simulated; 1000 N per limb, one push at a time",
  "along_a": {
-  "key": "095a94d60350ee25",
-  "nodes": 120847,
-  "peak_vm_MPa": 193.11,
+  "key": "a25e8edbdcd7d80d",
+  "nodes": 120555,
+  "peak_vm_MPa": 193.56,
   "peak_at": [
-   -285.64,
-   24.13,
-   25.54
+   -285.58,
+   24.25,
+   25.48
   ],
   "equilibrium": true,
   "where": "winder",
@@ -53,9 +53,9 @@
   "warnings": []
  },
  "along_b": {
-  "key": "c8298ad7fd8c7f11",
-  "nodes": 230707,
-  "peak_vm_MPa": 192.96,
+  "key": "90298c3fbddce392",
+  "nodes": 230854,
+  "peak_vm_MPa": 193.15,
   "peak_at": [
    -285.61,
    24.19,
@@ -99,6 +99,32 @@
    -279.3,
    25.61,
    26.0
+  ],
+  "equilibrium": true,
+  "where": "winder",
+  "warnings": []
+ },
+ "along60_a": {
+  "key": "095a94d60350ee25",
+  "nodes": 120847,
+  "peak_vm_MPa": 193.11,
+  "peak_at": [
+   -285.64,
+   24.13,
+   25.54
+  ],
+  "equilibrium": true,
+  "where": "winder",
+  "warnings": []
+ },
+ "along60_b": {
+  "key": "c8298ad7fd8c7f11",
+  "nodes": 230707,
+  "peak_vm_MPa": 192.96,
+  "peak_at": [
+   -285.61,
+   24.19,
+   25.87
   ],
   "equilibrium": true,
   "where": "winder",

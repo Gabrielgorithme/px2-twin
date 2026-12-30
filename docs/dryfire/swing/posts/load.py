@@ -5,7 +5,10 @@
 
 Two kinds of peak, never together: the string's pull runs along the limb (`along`, `root_P`), and between two pulls the limb whips past straight or bent the other way
 from its rest, which presses post, cushion and rear holder (`post`...). Riser: riser.py's four unit solves added up at every instant (tensors, linear).
-Rear holder's pin hole: HOLDER-PINHOLE's contact solve; what friction and screws carried there stays the same, all that is added goes to the pin.
+10 mm pin's hole, in the holder and in the riser: HOLDER-PINHOLE's contact solve; what friction and screws carried there stays the same, all that is added goes to the pin. riser.py's own
+reading of that hole (pin as a smooth push on the wall) is half again higher at the same load: kept beside it as the most it can be.
+Riser and rear holder get the push at the limb's root (`root_P`), not the limb end's load: between the two the limb's own weight adds to it. `rings`: gives.py, the riser on its own spring.
+Also writes effort_src.json, the two points behind the Effort rows of the riser and the rear holder, in the form of docs/cad/CAD-RESYNC-MOUNT/effort_src.json.
 Per limb, N. Simulated on assumed inputs."""
 from __future__ import annotations
 
@@ -62,9 +65,17 @@ def mises(s: np.ndarray) -> np.ndarray:
     return np.sqrt(0.5 * ((a - b)**2 + (b - c)**2 + (c - a)**2) + 3 * (d * d + e * e + f * f))
 
 
-def riser_over_time(spots: dict, F: np.ndarray) -> dict[str, np.ndarray]:
-    """F: (instants, 4 pushes) -> highest stress of each spot at each instant."""
-    return {k: np.concatenate([mises(np.tensordot(q, S, 1)).max(1) for q in np.array_split(F, max(1, len(F) // 200))]) for k, S in spots.items()}
+def riser_highest(spots: dict, F: np.ndarray) -> dict[str, tuple[float, int]]:
+    """F: (instants, 4 pushes) -> highest stress of each spot and its instant. The von Mises stress of a linear part is a convex function of the four pushes, so its highest
+    value over a run is at a corner of the convex hull of the instants: only those are added up."""
+    from scipy.spatial import ConvexHull
+
+    i = ConvexHull(F).vertices if len(F) > 20 else np.arange(len(F))
+    out = {}
+    for k, S in spots.items():
+        v = np.concatenate([mises(np.tensordot(q, S, 1)).max(1) for q in np.array_split(F[i], max(1, len(i) // 50))])
+        out[k] = (float(v.max()), int(i[v.argmax()]))
+    return out
 
 
 def collect() -> None:
@@ -83,16 +94,25 @@ def collect() -> None:
         # where the limb is nearly straight (M over -15 000 N mm) the root's contact search finds nothing: the table is carried on in a straight line
         F3 = np.clip(R(np.c_[np.minimum(M[:, 0], 0.0), M[:, 1:]]), 0.0, None)      # post, cushion, rear
         at = F3[i]
-        F = np.c_[P, F3[:, 0], F3[:, 2], F3[:, 1]]      # over time, every 4 us
+        F = np.c_[P, F3[:, 0], F3[:, 2], F3[:, 1]]      # over time, every 2 us
         r = {}
         for m, s in spots.items():
-            top = riser_over_time(s, F[::2])
-            r[m] = {k: [round(float(v.max()), 1), round(float(t[::2][v.argmax()]), 2)] for k, v in top.items()}
-            r[m]["window end, only along"] = round(float(riser_over_time({"w": s["window end"]}, np.array([[P[i], 0, 0, 0.0]]))["w"][0]), 1)
+            r[m] = {k: [round(v, 1), round(float(t[j]), 2)] for k, (v, j) in riser_highest(s, F).items()}
+            r[m]["window end, only along"] = round(riser_highest({"w": s["window end"]}, np.array([[P[i], 0, 0, 0.0]]))["w"][0], 1)
         out[n] = dict(pull_peak=dict(t_ms=round(float(t[i]), 2), along=round(float(P[i]), 1), limb_end=round(float(y[i, 3]), 1), post=round(float(at[0]), 1), cushion=round(float(at[1]), 1), rear=round(float(at[2]), 1)),
                       along_means={k: round(float(np.convolve(P, np.ones(w) / w, "same").max()), 1) for k, w in MEANS.items()}, first_pull=round(float(P[t < 10].max()), 1), riser_MPa=r)
         print(n, out[n]["pull_peak"], r[MESHES[-1]], flush=True)
     (HERE / "pulls.json").write_text(json.dumps(out).replace('}, "dry', '},\n "dry') + "\n", encoding="utf-8", newline="\n")
+
+
+def src(out: dict, hole: float) -> None:
+    """The Effort rows' points: stress at the nine-in-ten push at the root, set against the design dry fire's limb end load, which is what the page has."""
+    clamp = J("docs/cad/CAD-RESYNC-LAST/effort_src.json")["loads_N"]["dry_fire"]["clamp"]
+    w = max(out["riser_MPa"][k]["window end"]["p90"] for k in out["riser_MPa"])
+    d = dict(label="simulated on assumed inputs", note="POST-SWING: nine dry fires in ten push the limbs' root with less than root_push_N (per side), at a limb end load of dry_clamp_N; docs/dryfire/swing/posts/load.py",
+             riser=dict(dry_clamp_N=clamp, root_push_N=round(2 * out["runs"]["root_P"]["p90"]), window_MPa=round(w, 1)), holder=dict(dry_clamp_N=clamp, dry_MPa=round(hole, 1)),
+             table=dict(riser=dict(dry_fire=round(w / Y7, 3)), rear_holder=dict(dry_fire=round(hole / Y7, 3))))
+    (HERE / "effort_src.json").write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 def main() -> dict:
@@ -129,15 +149,28 @@ def main() -> dict:
         x, s = np.array(pts[w]).T
         return float(s[-1] + (n - x[-1]) * (s[-1] - s[-2]) / (x[-1] - x[-2])) if n > x[-1] else float(np.interp(n, x, s))
     pin = J("docs/dryfire/holder_pinhole/results.json")["dry:2600:p10fin:60LR20B30:mu50:snug:7075"]["steps"]["fire"]["dowels"]["dowel middle"]
+    on_pin = lambda n: 1 + (2 * n - 3920.0) / pin["carries_N"]  # noqa: E731
     parts = {"upper post, mouth of the loaded pin hole": (0.77, lambda q: post("Top", L["post"][q]) / Y6),
              "lower post, same": (0.74, lambda q: post("Bottom", L["post"][q]) / Y6),
              "front holder, edge of the M4 hole": (0.84, lambda q: 0.843 * L["cushion"][q] / 765.0),
-             "rear holder, 10 mm pin's hole": (0.58, lambda q: pin["hole_vm"] * (1 + (2 * L["root_P"][q] - 3920.0) / pin["carries_N"]) / Y7),
+             "rear holder, 10 mm pin's hole": (0.58, lambda q: pin["hole_vm"] * on_pin(L["root_P"][q]) / Y7),
              "riser, window end": (0.67, lambda q: out["riser_MPa"][FINE]["window end"][q] / Y7),
-             "riser, 10 mm pin's hole": (0.48, lambda q: max(out["riser_MPa"][FINE][k][q] for k in ("10 mm hole", "10 mm hole, other end")) / Y7),
+             "riser, 10 mm pin's hole": (0.48, lambda q: pin["riser_vm"] * on_pin(L["root_P"][q]) / Y7),
+             "same, at most": (None, lambda q: max(out["riser_MPa"][FINE][k][q] for k in ("10 mm hole", "10 mm hole, other end")) / Y7),
              "riser, front 5 mm pin's hole": (None, lambda q: out["riser_MPa"][FINE]["front 5 mm pin hole"][q] / Y7)}
     out["parts_u"] = {k: dict(before=b, median=round(f("median"), 2), nine_in_ten=round(f("p90"), 2), highest=round(f("high"), 2)) for k, (b, f) in parts.items()}
     out["post_push_at_u_0_85"] = {w: round(1540 + (0.85 * Y6 - pts[w][-1][1]) * (pts[w][-1][0] - pts[w][-2][0]) / (pts[w][-1][1] - pts[w][-2][1])) for w in pts}
+    if (HERE / "gives.json").is_file():
+        g = json.loads((HERE / "gives.json").read_text(encoding="utf-8"))
+        out["rings"] = {}
+        for c, rs in g.items():
+            top = lambda k, rs=rs: spread([max(p[0] for p in v[k] if p) for v in rs.values()])  # noqa: E731
+            w = spread([v["riser_MPa"]["window end"][0] for v in rs.values()])
+            out["rings"][c] = dict(riser_gets_N=top("riser_gets"), limb_pushes_N=top("limb_pushes"), post_N=top("post"), window_MPa=w,
+                                   window_u={k: round(w[k] / Y7, 2) for k in ("median", "p90", "high")}, rear_holder_u={k: round(pin["hole_vm"] * on_pin(top("riser_gets")[k]) / Y7, 2) for k in ("median", "p90", "high")},
+                                   riser_10mm_hole_u={k: round(pin["riser_vm"] * on_pin(top("riser_gets")[k]) / Y7, 2) for k in ("median", "p90", "high")},
+                                   valid_to_ms_least=min(v["valid_to_ms"] for v in rs.values()), energy_off_J_most=max(v["energy_off_J"] for v in rs.values()))
+    src(out, pin["hole_vm"] * on_pin(L["root_P"]["p90"]))
     (HERE / "load.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     return out
 
@@ -148,5 +181,5 @@ if __name__ == "__main__":
     o = main()
     for k in KEYS:
         print(k, o["runs"][k], "again", o["again"][k])
-    for k in ("latched", "post_vs_limb_end_correlation", "along_the_root_means", "riser_MPa", "parts_u", "post_push_at_u_0_85"):
-        print(k, json.dumps(o[k], indent=0) if k == "parts_u" else o[k])
+    for k in ("latched", "post_vs_limb_end_correlation", "along_the_root_means", "riser_MPa", "parts_u", "rings", "post_push_at_u_0_85"):
+        print(k, json.dumps(o[k], indent=0) if k in ("parts_u", "rings") else o[k])

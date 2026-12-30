@@ -846,42 +846,84 @@
   "a": {
    "window end": {
     "n": 30,
+    "median": 388.6,
+    "p90": 423.2,
+    "high": 482.8,
+    "p90_known_to": [
+     406.8,
+     444.2
+    ]
+   },
+   "10 mm hole": {
+    "n": 30,
+    "median": 336.0,
+    "p90": 366.1,
+    "high": 419.2,
+    "p90_known_to": [
+     351.9,
+     388.8
+    ]
+   },
+   "10 mm hole, other end": {
+    "n": 30,
+    "median": 327.5,
+    "p90": 357.0,
+    "high": 408.9,
+    "p90_known_to": [
+     343.1,
+     379.4
+    ]
+   },
+   "front 5 mm pin hole": {
+    "n": 30,
+    "median": 216.8,
+    "p90": 231.3,
+    "high": 254.5,
+    "p90_known_to": [
+     225.1,
+     248.1
+    ]
+   }
+  },
+  "b": {
+   "window end": {
+    "n": 30,
     "median": 388.3,
-    "p90": 422.7,
+    "p90": 422.9,
     "high": 482.3,
     "p90_known_to": [
-     406.4,
+     406.5,
      443.7
     ]
    },
    "10 mm hole": {
     "n": 30,
-    "median": 303.6,
-    "p90": 330.7,
-    "high": 378.8,
+    "median": 336.8,
+    "p90": 367.0,
+    "high": 420.2,
     "p90_known_to": [
-     317.9,
-     351.2
+     352.7,
+     389.7
     ]
    },
    "10 mm hole, other end": {
     "n": 30,
-    "median": 295.6,
-    "p90": 322.0,
-    "high": 368.9,
+    "median": 329.8,
+    "p90": 359.4,
+    "high": 411.6,
     "p90_known_to": [
-     309.5,
-     342.2
+     345.4,
+     381.9
     ]
    },
    "front 5 mm pin hole": {
     "n": 30,
-    "median": 216.7,
-    "p90": 231.2,
-    "high": 254.3,
+    "median": 220.6,
+    "p90": 235.1,
+    "high": 258.3,
     "p90_known_to": [
-     224.9,
-     247.8
+     228.7,
+     252.6
     ]
    }
   }
@@ -931,19 +973,145 @@
   },
   "riser, 10 mm pin's hole": {
    "before": 0.48,
-   "median": 0.66,
-   "nine_in_ten": 0.72,
-   "highest": 0.82
+   "median": 0.51,
+   "nine_in_ten": 0.56,
+   "highest": 0.66
+  },
+  "same, at most": {
+   "before": null,
+   "median": 0.73,
+   "nine_in_ten": 0.8,
+   "highest": 0.91
   },
   "riser, front 5 mm pin's hole": {
    "before": null,
-   "median": 0.47,
-   "nine_in_ten": 0.5,
-   "highest": 0.55
+   "median": 0.48,
+   "nine_in_ten": 0.51,
+   "highest": 0.56
   }
  },
  "post_push_at_u_0_85": {
   "Top": 1728,
   "Bottom": 1829
+ },
+ "rings": {
+  "rock": {
+   "riser_gets_N": {
+    "n": 6,
+    "median": 1996.0,
+    "p90": 2057.0,
+    "high": 2072.0,
+    "p90_known_to": [
+     1999.0,
+     2072.0
+    ]
+   },
+   "limb_pushes_N": {
+    "n": 6,
+    "median": 1996.0,
+    "p90": 2057.0,
+    "high": 2072.0,
+    "p90_known_to": [
+     1999.0,
+     2072.0
+    ]
+   },
+   "post_N": {
+    "n": 6,
+    "median": 1523.0,
+    "p90": 1544.0,
+    "high": 1557.0,
+    "p90_known_to": [
+     1525.0,
+     1557.0
+    ]
+   },
+   "window_MPa": {
+    "n": 6,
+    "median": 376.1,
+    "p90": 391.8,
+    "high": 394.9,
+    "p90_known_to": [
+     379.7,
+     394.9
+    ]
+   },
+   "window_u": {
+    "median": 0.82,
+    "p90": 0.85,
+    "high": 0.86
+   },
+   "rear_holder_u": {
+    "median": 0.59,
+    "p90": 0.62,
+    "high": 0.62
+   },
+   "riser_10mm_hole_u": {
+    "median": 0.49,
+    "p90": 0.51,
+    "high": 0.52
+   },
+   "valid_to_ms_least": 24.0,
+   "energy_off_J_most": 0.034
+  },
+  "riser": {
+   "riser_gets_N": {
+    "n": 22,
+    "median": 2565.0,
+    "p90": 2630.0,
+    "high": 2673.0,
+    "p90_known_to": [
+     2593.0,
+     2669.0
+    ]
+   },
+   "limb_pushes_N": {
+    "n": 22,
+    "median": 2248.0,
+    "p90": 2389.0,
+    "high": 2465.0,
+    "p90_known_to": [
+     2330.0,
+     2458.0
+    ]
+   },
+   "post_N": {
+    "n": 22,
+    "median": 1496.0,
+    "p90": 1523.0,
+    "high": 1565.0,
+    "p90_known_to": [
+     1513.0,
+     1561.0
+    ]
+   },
+   "window_MPa": {
+    "n": 22,
+    "median": 489.9,
+    "p90": 502.4,
+    "high": 511.2,
+    "p90_known_to": [
+     495.5,
+     510.5
+    ]
+   },
+   "window_u": {
+    "median": 1.06,
+    "p90": 1.09,
+    "high": 1.11
+   },
+   "rear_holder_u": {
+    "median": 0.8,
+    "p90": 0.83,
+    "high": 0.84
+   },
+   "riser_10mm_hole_u": {
+    "median": 0.67,
+    "p90": 0.69,
+    "high": 0.7
+   },
+   "valid_to_ms_least": 24.0,
+   "energy_off_J_most": 0.092
+  }
  }
 }
