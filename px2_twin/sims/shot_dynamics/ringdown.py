@@ -249,7 +249,7 @@ def ringdown(f: Fields, setup: Any, base: dict[str, Any], bolt_gr: float | None,
     fl = r.flags
     reason = fl.get("stop_reason", "cap")
     reasons = DRY_REASONS if solved else REASONS
-    t_end = float(r.t_end_ms)
+    t_end = float(t_s[-1]) * 1e3 if len(t_s) else float(r.t_end_ms)  # the last record: a run cut by the cap stops one step after it (CAM-FACTOR-TEST)
     tail = (t_s >= t_s[-1] - SETTLE_QUIET_MS * 1e-3) & m if len(t_s) else m  # the run's last quiet window, after the end
     row0 = f.bow(0.0)
     ix = f.ix
