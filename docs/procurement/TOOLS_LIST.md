@@ -1,9 +1,11 @@
-# PX2: tools the hardware needs (29 December 2026)
+# PX2: tools the hardware needs (30 December 2026)
 
 This list is separate from the parts. Same rows as `tools_list.csv`. String tools and the cutters you already have are left out. Prices include VAT.
 Seven tools are on Amazon.fr (read on 14 December, free delivery unless noted), the long end mill is on AliExpress (read on 27 December).
 
-**Total: 147.67 € for all eight (8.99 € shipping on T05 included); 69.21 € for the three you can't skip (T01, T07, T11).** Customs of about 3 € on T11 come on top (estimated).
+**Total: 147.67 € for the eight with a price (8.99 € shipping on T05 included); 69.21 € for the three you can't skip (T01, T07, T11).** Customs of about 3 € on T11 come on top (estimated).
+
+**What changed on 30 December:** nothing to buy. The machining notes asked for a 0.6 mm ball mill; Gabriel cuts that round with his 4 mm R0.2 corner mill.
 
 **What changed on 29 December:** T11 is new. T01 is now used in seven sizes: 2, 3, 4, 5, 6, 8 and 10. The grip's M5 holes need a bottoming tap (T04). T10 has less to cut, most pins are bought at their length.
 

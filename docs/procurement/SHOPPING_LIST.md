@@ -1,6 +1,7 @@
 # PX2: what to buy (29 December 2026)
 
 Counted against your CAD as saved on 29 December, 01:12, whole bow. Nothing has been bought, put in a cart or ordered.
+Paper tidied on 30 December: see "What changed on 30 December". No price or total changed.
 Prices include VAT. Buy from the tables on this page; the details of each line are further down, under its order.
 
 ## What to buy, per shop
@@ -23,6 +24,8 @@ Prices include VAT. Buy from the tables on this page; the details of each line a
 | - | no shop fixed yet | Safety bolt: steel tube 4 x 1 P28, M2.5 threaded rod P29 |
 | - | Tyma (Czech Republic) | [PTFE glass-cloth tape with glue](https://www.tyma.eu/products/tfs-25-59-490-0-25-122-mm-self-adhesive/), 0.25 x 122 mm, 1 m (P60), for the carriage: 11.52 €, shipping to France not shown. Replaces the four W300 plastic sheets: don't buy those |
 | - | no price read | 7075-T6 plate, 12 mm, 100 x 100 (P45), for the four limb holders. Its size is final, ready to buy |
+| - | not sourced | **Folding handle:** 7075-T6 plate (P44, P46), a 7075-T6 **block** for the piece behind the bow (P61), 6061-T6 plate 16 mm for the two body halves (P62), walnut (P47) |
+| - | not sourced | **Look in your box first, not listed before:** the bow's own metal (P63, P64), limbs (P65), rod for the bolts (P66), string cord (P67), slider pads (P68), TPU for the limb cushions (P69). Details in "Not listed before" |
 
 **From your kits:** 19 kinds of screws, nuts and washers, list "Screws from your kits" below. If you had none of them: 10.36 €, of which 7.02 € in the same parcel H.
 
@@ -32,17 +35,27 @@ Prices include VAT. Buy from the tables on this page; the details of each line a
 
 | ID | What | Why |
 |---|---|---|
-| P44, P46 | 7075-T6 plate 20 mm for the folding handle, about 330 x 220 in all (estimate) | Two tasks still change the handle's shape (HANDLE-LOOK-CAD, HANDLE-KEY-SEAT). Nothing is cut before January |
-| P47 | Walnut, about 20 x 100 x 400; the middle wood is 8.2 thick | Same |
-| P52 | Two small springs for the handle's key | Not chosen; HANDLE-KEY-SEAT is working out how hard they must push |
+| P52 | Two small springs for the handle's key | Not chosen yet. The push asked for (about 20 N together) is enough: 9 to 17 times the drag (hand calculation, inputs assumed; HANDLE-KEY-SEAT) |
 | T11 | Long 4 mm end mill | Its size is settled, but you only need it when you machine the handle |
+
+## What changed on 30 December
+
+Only the paper: nothing bought, no price read, no total changed.
+- **P44, P46, P47 (the handle's plate and walnut) no longer wait.** The two tasks they waited for are done.
+- **New P61: the piece behind the bow needs a block.** It is 41 x 41 x 36, P46 had it in 20 mm plate.
+- **New P62: the handle's two body halves are 6061, on purpose.** P46 had them in 7075.
+- **P46 now names each part and its size.** The old "330 x 220 in all" still counted the bow piece and the body halves, so it is gone.
+- **The bow piece's screws, two M6 x 18 and one M6 x 20, are in the CAD** since 29 December. This page still said the CAD had three M6 x 20.
+- **New P63 to P69, never listed before:** the bow's own metal, limbs, rod for the bolts, string cord, slider pads, TPU for the cushions.
+- **P52 (key springs):** how hard they must push is settled. Which springs is not.
+- **Wood:** the CAD calls it Teak, this list walnut. Only a name.
 
 ## What changed on 29 December
 
 - **Order C (Schraubenluchs, 66.76 € with 20 € of assumed shipping) is gone.** It sold packs of 500 and 100. The same hardened pins come singly in parcel H, most of them at their length, so there is less to cut.
 - **P11 and P21 (2 and 1.5 mm pins) moved from Amazon.fr to parcel H**: 1.12 € instead of 14.80 €.
 - **The knobs' shoulder screw costs 1.56 € in parcel H**, not 38.11 € for ten. New line P59.
-- **Handle's bow piece: M6 x 18 for the outer two screws, M6 x 20 in the middle.** A bought M6 x 20 can touch the bottom of the outer holes. The CAD still shows three M6 x 20.
+- **Handle's bow piece: M6 x 18 for the outer two screws, M6 x 20 in the middle.** A bought M6 x 20 can touch the bottom of the outer holes. So in the CAD since 29 December.
 - **Set screws of the long links: M2.5 x 4**, not x 5.
 - **Out:** P07 and P41 (not needed since 20 December), H01 (sleeves for the old wooden handle), the plastic spacers.
 - **Ask for 4 Koyo bearings, not 2:** the SKF ones you have may not be fitted, so they are no spares.
@@ -178,10 +191,26 @@ Also used, already listed: the M2.5 tap (TOOLS T04, tap drill = the tube's Ø2.0
 | ID | Part | What it is for | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
 |---|---|---|---|---|---|---|---|
 | P45 | **7075-T6 plate 12 mm, 100 x 100 (the two rear limb holders; the two front ones come out of its offcut)** | Stock for the two rear limb holders, 7075 instead of 6061 since Gabriel 12-27: they press the limb roots down and pass the pull into the riser through the pin. | READY TO BUY, price not read. EN AW-7075 T6 or T651, 12 mm thick (the holder is 10.35 thick, 35.7 x 69.1 outside), 1 piece 100 x 100 gives both; the two front limb holders (6 mm thick) come out of its offcut. T6 must be stated by the seller. Skip if you have 7075-T6 of 12 mm or more. | 1 / 1 | [page](https://www.amazon.fr/dp/B00S9NP0PA) | B&T Metall listing: a search result shows a 12 mm option and a 100 x 100 size, alloy EN AW-7075, temper not seen; the page itself refused to open (12-27) | not read |
-| P44 | **7075-T6 plate 20 mm for HandleMiddle (new folding handle), a piece about 75 x 45** | The middle part of the bow body: its tongue is the hook the folding handle locks on when down. | WAIT: two tasks still change the handle's shape (HANDLE-LOOK-CAD, HANDLE-KEY-SEAT), so this size is not final. Nothing is cut before January. 7075-T6, 20 mm plate, faced to the part (14.9 thick, 66.5 x 38.2). Must be 7075: so in the CAD since 12-27 (HANDLE-CAD-BODY). The other 20 mm parts: P46. | 1 / 0 for now | - | - | not read |
-| P46 | **7075-T6 plate 20 mm for the rest of the folding handle** | Two bones 110 x 150 each, HandleLeft and HandleRight 100 x 32 each, bow piece, key, thumb lever (32 x 17 x 4.8) and the three spacers of the grip screws; the links also fit 6 and 10 mm plate. | WAIT: two tasks still change the handle's shape (HANDLE-LOOK-CAD, HANDLE-KEY-SEAT), so this size is not final. Nothing is cut before January. EN AW-7075 T6 or T651, 20 mm, T6 stated by the seller. Sizes: docs/handles/fold/grip_a/DESIGN.md part 5. | about 330 x 220 in all with P44 (estimate) / 0 for now | - | - | not read |
-| P47 | **Walnut, planed, for the grip and the two cheeks** | Middle wood 8.2 thick, two side woods, two cheeks. | WAIT: two tasks still change the handle's shape (HANDLE-LOOK-CAD, HANDLE-KEY-SEAT), so this size is not final. Nothing is cut before January. Solid walnut, grain along the grip, one board about 20 x 100 x 400 or offcuts. | 1 / 0 for now | - | - | not read |
+| P44 | **7075-T6 plate 20 mm for HandleMiddle (new folding handle), a piece about 75 x 45** | The middle part of the bow body: its tongue is the hook the folding handle locks on when down. | Size final since 29 December, nothing to wait for. Look in your box first. 7075-T6, 20 mm plate, faced to the part (14.9 thick, 66.5 x 38.2). Must be 7075: so in the CAD since 12-27 (HANDLE-CAD-BODY). The other 20 mm parts: P46. | 1 / what your box lacks | - | - | not read |
+| P46 | **7075-T6 plate for the rest of the folding handle's metal, 20 mm and some 6 and 10 mm** | 20 mm: the two grip halves, 110 x 150 each, and the key, about 45 x 35. 10 mm: the short link, 34 x 14, and the three spacers of the grip screws, 10 across. 6 mm: the two long links, 54 x 20 each, and the thumb lever, 32 x 18 (5.8 thick). The small ones also come out of the 20 mm offcuts. Not in here: the bow piece (P61) and the body's two halves (P62). | Size final since 29 December, nothing to wait for. Look in your box first. EN AW-7075 T6 or T651, T6 stated by the seller. Part sizes read from the CAD export of 12-30; the margin round them is assumed. | 1 set, pieces as listed / what your box lacks | - | - | not read |
+| P61 | **7075-T6 block for HandleBowPiece (the piece behind the bow)** | It bolts to the bow and carries the folding handle. | The piece is 41 x 41 x 36, so it does not come out of 20 mm plate. A block of about 45 x 45 x 40 (assumed margin). EN AW-7075 T6 or T651, T6 stated by the seller. | 1 / what your box lacks | - | - | not read |
+| P62 | **6061-T6 plate 16 mm for the handle's two body halves (HandleLeft, HandleRight)** | The left and right part of the bow body, either side of HandleMiddle. | 6061 on purpose (HANDLE-CAD-BODY 12-27): the load is low, u 0.25. Two pieces of 100 x 32, 16 mm (the halves are 92.6 x 26 x 13). | 2 pieces / what your box lacks | - | - | not read |
+| P47 | **Walnut, planed, for the grip and the two cheeks** | Middle wood 8.2 thick, two side woods, two cheeks. | Size final since 29 December, nothing to wait for. Look in your box first. The CAD file calls this wood Teak: only a name, nothing depends on it. Solid walnut, grain along the grip, one board about 20 x 100 x 400 or offcuts. | 1 / what your box lacks | - | - | not read |
 | P52 | **Two compression springs for the key** | They push the key into its lock at both ends of the fold. | 5 mm outside, room 10 long (front) and 14 long (rear) with the key home; together about 20 N home and 30 N with the key pulled 5.4 mm (assumed). Not chosen yet. | 2 / 0 until chosen | - | - | not read |
+
+## Not listed before: the bow's own metal, limbs, bolts, cord, slider pads, cushions
+
+No price read for any of these, so none is in the total. I don't know what you already have: **look in your box first.**
+
+| ID | Part | What it is for | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
+|---|---|---|---|---|---|---|---|
+| P63 | **The bow's own 7075-T6 plate** | Every 7075 part of the bow except the rear limb holders (P45). | Thickness, with the parts: 2 (outer body plates); 3 (rear spacer plates, release block, bolt hold arm); 4 (middle body plates); over 6.10, or 8 (carriage plates: measure first); 6 (trigger halves, cable knobs); 8 (the lever's middle arms); 10 (cams, carriage spacer); 12 (sear); 15 (lever arms, riser halves, Tensioner); 20 (limb tip clamps, four blocks of 20 x 20 x 35). The front limb holders come out of P45's offcut, the stop bolt's two small bushes out of any offcut of 7 or more. Thicknesses: docs/mfg/CUT_GATE.md, assumed from the part's size. | 1 set / what your box lacks | - | - | not read |
+| P64 | **The bow's own 6061-T6, and one piece of 5052 sheet** | The softer metal of the bow. | 6061: 3 (front spacers), 8 (front lock), 10 (bolt guide, riser clamp, the lever's hand bar), 25 (the four limb posts). 5052 sheet 2.5: the bolt hold bracket, bent. Thicknesses: docs/mfg/CUT_GATE.md, assumed from the part's size. | 1 set / what your box lacks | - | - | not read |
+| P65 | **Limbs, glass strip 30 x 5** | The bow's four springs. | Glass fibre strip 30 x 5 with full round edges (R2.5). Square edges do not go into the tip clamps. Same section as the 30 x 5 blank measured on 9 December. Length: read it in the CAD. | 4 / what your box lacks | - | - | not read |
+| P66 | **Rod for the bolts, 5 mm** | The shaft of the bolts; the vanes are printed. | Ø5 solid rod, about 200 long per bolt. The metal sets the weight: titanium grade 5, 193.3 long, gives the 250 grain bolt drawn in the CAD (metal assumed). The 190 grain bolt has no drawing yet, so no metal or length for it here. | per bolt / what your box lacks | - | - | not read |
+| P67 | **String cord and serving thread** | One string and two cables, made by hand (docs/strings/BUILD_STRINGS.md). | Dynaflight 97: 5.9 m for the string, 3.1 m for each cable, so 12.1 m for one set, no spare. Serving: Halo .017 and Halo .030. | 1 set / what your box lacks | - | - | not read |
+| P68 | **iglidur W300 for the slider pads of the carriage** | Ten small pads round the carriage pins; they slide in the slots of the body plates. | iglidur W300, a bar or plate at least 5 mm thick (the pads are 4.0 to 5.0 thick, none longer than 10). You mill them. Not the four 0.5 mm W300 sheets: the tape P60 replaced those. | 10 pads / what your box lacks | - | - | not read |
+| P69 | **TPU filament for the four limb cushions** | The printed cushions between limbs and front limb holders. | TPU, hardness never fixed. Any reel you have, then the press test: 765 N or less on one cushion (docs/mfg/CUT_GATE.md, bench list). | 4 printed / what your box lacks | - | - | not read |
 
 ## Screws from your kits
 
@@ -316,7 +345,7 @@ A hacksaw won't cut it.
 | S5 | ~~P19 BoltHold pivot~~ | ~~soft Ø2 rod with a filed e-clip groove instead of a hardened dowel~~ **superseded by PINS-SIMPLE (12-15): a socket screw (K20) tapped into the ear; since 28 December M3 x 10** | M3 since BOLT-HINGE (the M2 was too weak in a dry fire) | BoltHoldBracket ear hole Ø2.5 tapped M3, BoltHoldArm hole Ø3.0 H7 reamed (done) |
 | S6 | ~~F02 / K02 BoltHold stop screw~~ **gone since SMALL-EDITS-CAD (12-28): a plain M3 x 8 (K05) in the bracket's tongue is the stop** | stainless cone-point M2x4 instead of 45H steel | it only sets the foot height against a dowel, under 4 N, locked with 243 | none |
 | S7 | F04 / K03, K04, K07 M3 screws (only if you use your kits) | M3x4 and M3x6 (one each) cut from kit M3x8; M3x25 cut from M3x30 | same screw, shortened | none |
-| S9 | P36 sear roller (SEAR-BUSH; replaces the old S9, the needle grinding) | A stock DIN 179 A 4 x 7 x 8 drill bush cut to 6.0 ± 0.1: hold it in a vice with a wet rag, cut it with a thin (0.8-1 mm) cut-off wheel about 6.1 from one end, square the cut face on a diamond plate until the calipers read 5.9-6.1 over the whole face, break both outer edges (about 0.3). The OD and the bore are not touched. The P23 needles (Ø1 x 5.8) are used as bought | Garage work as DESIGN_LOCK's hobby-hardware rule allows (cut-off wheel, diamond plate, ±0.1, one part). Uncut, the 8.0 bush is wider than the 7.0 release block: its contact would end on the block's edges and the trigger halves would need a relief (SEAR-BUSH layout L1). Cut to 6.0 it sits between the sear cheeks (7.0 apart) with an M2 washer each side, end play 0.15-0.65, and loads the block like today's roller | the sear's cheeks carry the axle, the centre plate's fork goes, lobe trim extended (SEAR-BUSH) |
+| S9 | P36 sear roller (SEAR-BUSH; replaces the old S9, the needle grinding) | A stock DIN 179 A 4 x 7 x 8 drill bush cut to 6.0 ± 0.1: hold it in a vice with a wet rag, cut it with a thin (0.8-1 mm) cut-off wheel about 6.1 from one end, square the cut face on a diamond plate until the calipers read 5.9-6.1 over the whole face, break both outer edges (about 0.3). The OD and the bore are not touched. The P23 needles (Ø1 x 5.8) are used as bought | Garage work as DESIGN_LOCK's hobby-hardware rule allows (cut-off wheel, diamond plate, ±0.1, one part). Uncut, the 8.0 bush is wider than the 7.0 release block: its contact would end on the block's edges and the trigger halves would need a relief (SEAR-BUSH layout L1). Cut to 6.0 it sits between the sear cheeks with no washers (since 28 December the cheeks are thicker there and guide it themselves: SMALL-PARTS), and loads the block like today's roller | the sear's cheeks carry the axle, the centre plate's fork goes, lobe trim extended (SEAR-BUSH) |
 | S8 | P11, P21, P22 dowels | **Changed 29 December:** hardened steel DIN 6325 like all the others, no longer stainless 1.4034 | harder than the stainless ones: 550-650 HV against 460-560 HV (assumed from the standards) | none |
 | S10 | C01 retaining compound | **Loctite 641** (10 ml, medium strength, removable) instead of 648 / 638 (TRIG-REVIEW-CHK) | the bond carries no load (metal does, DESIGN_LOCK 3); it stops pins turning and walking: 641 derated to 2.4 MPa gives about 0.27 N·m and 180 N per pin against 0.30 N·m of friction at 600 N (a pin that turns only wears its hole) and grams of axial load. 648/638 need about 250 °C to release, bad for 7075-T6, and would lock the release block in | none |
 | S11 | C02 threadlocker | generic medium (blue) threadlocker, INBUS 20 g, instead of Loctite 243 | same class as 243; it locks the hold arm's stop screw, the eccentric bushes and the CableKnob M6 screws, now M8 at 10 N·m, thread dry or with a drop of it (MOUNT-TAKEUP; was M6) | none |
@@ -511,7 +540,7 @@ in the CAD (SEAR-BUSH session 2, 12-16).
   the edges. Its end faces are not rolling surfaces.
 - **P23 needles: Ø1 x 5.8 as bought** (NRA-1X5.80, order D), no more grinding to 4.8. The old S9 grinding step is gone.
 - **P22 axle: 2 x 10.3** cut from the P11 Ø2 stock (was 2 x 7). The two sear cheeks now carry it, 7.0 apart.
-- **Two M2 flat washers** (K21, from your kits) on the axle, one each side of the bush.
+- ~~Two M2 flat washers (K21)~~: out since 28 December, the sear guides the bush itself (SMALL-PARTS).
 - The old roller (Ø6 x 5.0 on 9 x Ø1 x 4.8 needles) is gone from the design.
 
 ### What changed for the pins and pivots (PINS-SIMPLE, 12-15)

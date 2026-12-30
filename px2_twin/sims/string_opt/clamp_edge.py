@@ -39,16 +39,20 @@ import numpy as np
 from px2_twin.sims.string_opt.contact_line import estar, hertz_line, solve_adaptive
 
 PRESET = "frozen_2026_11_29"
+# Solved states, outside git: archived with run 1 on 2026-12-30 (FOLDER-CLEANUP); where that archive is absent, a new
+# run writes them under this copy's scratch.
+_RAW_ARCHIVE = Path("D:/PX2_archive/2026-12_cleanup/PX2work/run/STR.scratch/s08")
+RAW = _RAW_ARCHIVE if _RAW_ARCHIVE.is_dir() else Path(__file__).resolve().parents[3] / "scratch" / "clamp_edge"
 # Builds. "frozen": Run 1's study (frozen preset, snapshot cam, 20 mm stadium). "pick": STR-03's Prototype 2 build,
 # cam D passed as cam_polylines, 30 x 5 stadium limbs, string length measured at the CAD Load kink 3.5236
 # (STR-03 build_pick._root: the same call). The retainers and rear holders grow 5 mm outward to bear on the full
 # 30 mm (STR-03 handoff L5), so the bearing width is the 25 mm flat (30 - 2 x R 2.5).
 BUILDS = {
     "frozen": dict(preset="frozen_2026_11_29", flat_w=15.0, cam_d=False, length_kink_y=None,
-                   cache="C:/PX2work/run/STR.scratch/s08/raw", out="docs/strings/clamp_edge_results.json",
+                   cache=RAW / "raw", out="docs/strings/clamp_edge_results.json",
                    rigid=dict(N=517.012, U=19.762, eps=1.0004)),
     "pick": dict(preset="str03_pick_camD_30x5", flat_w=25.0, cam_d=True, length_kink_y=3.5236,
-                 cache="C:/PX2work/run/STR.scratch/s08/raw_pick", out="docs/strings/clamp_edge_pick_results.json",
+                 cache=RAW / "raw_pick", out="docs/strings/clamp_edge_pick_results.json",
                  rigid=dict(N=333.9, U=15.24, eps=0.7700)),
 }
 APEX_S = 15.3429  # retainer post axis s (CAD-09)
