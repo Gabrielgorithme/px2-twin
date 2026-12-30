@@ -129,7 +129,7 @@
   "merge_smoke_marker": "smoke_browser",
   "nightly_marker": "nightly",
   "post_merge_slow": true,
-  "full_bg_nightly_at": "16:15",
+  "full_bg_nightly_at": "01:07",
   "suite_build_cache_max": 8,
   "merge_skip_closure_targeted": true,
   "audit_tiers": true
