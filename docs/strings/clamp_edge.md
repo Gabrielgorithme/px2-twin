@@ -16,7 +16,7 @@ holder.
 
 Reproduce (section 3 is the verbatim output of the second command on the committed JSON):
 ```
-python -m px2_twin.sims.string_opt.clamp_edge run --workers 4      # 16 full draw_force runs, ~2 min each; cached in C:/PX2work/run/STR.scratch/s08/raw
+python -m px2_twin.sims.string_opt.clamp_edge run --workers 4      # 16 full draw_force runs, ~2 min each; cached in D:/PX2_archive/2026-12_cleanup/PX2work/run/STR.scratch/s08/raw, or scratch/clamp_edge/raw without that archive
 python -m px2_twin.sims.string_opt.clamp_edge tables docs/strings/clamp_edge_results.json
 python -m pytest -q px2_twin/sims/string_opt/test_clamp_edge.py
 ```

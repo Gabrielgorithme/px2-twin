@@ -2,8 +2,8 @@
 
 **New or corrected sketches: start with [EDITABLE.md](EDITABLE.md).** This page is for finishing an existing sketch without moving it.
 
-Tool: `C:\PX2work\sketch_method\define_sketch.py` (to merge into `sw_helpers.py`; until then load it in
-`sw_run_script` with `exec(open(r"C:\PX2work\sketch_method\define_sketch.py", encoding="utf-8").read(), globals())`).
+Tool: `C:\PX2work\_archive\notes\sketch_method\define_sketch.py` (to merge into `sw_helpers.py`; until then load it in
+`sw_run_script` with `exec(open(r"C:\PX2work\_archive\notes\sketch_method\define_sketch.py", encoding="utf-8").read(), globals())`).
 Nothing in the tool saves. The caller saves, after reading the report.
 
 ## The rules (Gabriel)

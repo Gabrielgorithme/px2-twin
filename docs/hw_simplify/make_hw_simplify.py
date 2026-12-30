@@ -19,7 +19,7 @@ import openpyxl
 from openpyxl.styles import Alignment, Font, PatternFill
 
 HERE = pathlib.Path(__file__).resolve().parent
-DEFAULT_OUT = pathlib.Path("C:/Users/gabri/OneDrive/PX2/HW_SIMPLIFY_2026-12-14.xlsx")
+DEFAULT_OUT = pathlib.Path("C:/Users/gabri/OneDrive/PX2/_archive/2026-12 reviews/HW_SIMPLIFY_2026-12-14.xlsx")
 EFFORT = {"none": 1, "small": 2, "medium": 3, "big": 5}
 RISK = {"low": 1.0, "medium": 0.6, "high": 0.4}
 
