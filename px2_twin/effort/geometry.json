@@ -1,6 +1,6 @@
 {
  "format": "px2_effort_geometry",
- "note": "The CAD file and SHA-256 behind every active typed Effort row (rows.json and rows_hand.json), as read 2026-12-29. python -m px2_twin.cad_stale lists a row when a file differs: re-solve it, or, if the edit does not reach the row, record the new hash with the reason in basis. Pass-through rows (a sim's own stress) are not listed.",
+ "note": "The CAD file and SHA-256 behind every active typed Effort row (rows.json and rows_hand.json), as read 2026-12-30. python -m px2_twin.cad_stale lists a row when a file differs: re-solve it, or, if the edit does not reach the row, record the new hash with the reason in basis. Pass-through rows (a sim's own stress) are not listed.",
  "rows": {
   "cam_post_neck": {
    "parts": [
@@ -430,27 +430,27 @@
    "parts": [
     {
      "cad": "Components/RiserLeft.SLDPRT",
-     "sha256": "f33cf35e167d82becb89d0b392b72fefd857963264d0ecfea78fa228b841ac10"
+     "sha256": "252e1078c7810e03a31e2c00146f9bacb424dd67f76e10a0654bd78f291a5f8b"
     },
     {
      "cad": "Components/RiserRight.SLDPRT",
-     "sha256": "f34565d3ad0027d07be15497cf4a5c714cfc6cb56f8bea7e4519c7d62684dfd9"
+     "sha256": "5b633df7a860de82c1c147717a941d1b158ca8132016e8ce144238aefcd0db8d"
     }
    ],
-   "basis": "solved on this save's shape (docs/cad/CAD-RESYNC-BOW/steps/RiserLeft.step, POST-SWING); the right half is its mirror image"
+   "basis": "solved on this save's shape (docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step; the shot on RISER-CORNER-CAD's export, the same solid); the right half is its mirror image"
   },
   "riser_window_end_fatigue": {
    "parts": [
     {
      "cad": "Components/RiserLeft.SLDPRT",
-     "sha256": "f33cf35e167d82becb89d0b392b72fefd857963264d0ecfea78fa228b841ac10"
+     "sha256": "252e1078c7810e03a31e2c00146f9bacb424dd67f76e10a0654bd78f291a5f8b"
     },
     {
      "cad": "Components/RiserRight.SLDPRT",
-     "sha256": "f34565d3ad0027d07be15497cf4a5c714cfc6cb56f8bea7e4519c7d62684dfd9"
+     "sha256": "5b633df7a860de82c1c147717a941d1b158ca8132016e8ce144238aefcd0db8d"
     }
    ],
-   "basis": "solved on this save's shape (docs/cad/CAD-RESYNC-BOW/steps/RiserLeft.step, POST-SWING); the right half is its mirror image"
+   "basis": "solved on this save's shape (docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step; the shot on RISER-CORNER-CAD's export, the same solid); the right half is its mirror image"
   },
   "midarm_shank": {
    "parts": [
@@ -721,19 +721,19 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "a7cbf9bf39a3d955b709c6909e3a1635030d858ac0427e365ddab2c30e90f9a8"
+     "sha256": "33f754251a0c2306b6feb2e9fce767d9570b353ff3e86f9796dcb1bcaf8b897d"
     }
    ],
-   "basis": "solved on this shape (docs/dryfire/parts/chamfer.json cad_light); the bolt hold's bracket screws moved since (25 mm3 of metal more, POSTS-SCREWS-CAD), away from the arms"
+   "basis": "solved on this shape (docs/cad/TENSIONER-EDGE-CAD/fe.json, joint in contact)"
   },
   "tensioner_hole_edge_fatigue": {
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "a7cbf9bf39a3d955b709c6909e3a1635030d858ac0427e365ddab2c30e90f9a8"
+     "sha256": "33f754251a0c2306b6feb2e9fce767d9570b353ff3e86f9796dcb1bcaf8b897d"
     }
    ],
-   "basis": "solved before the 12-28 chamfers, which also break the knob holes' edges; the joint solved with them reads 277 MPa round the knob where the old part read 295 (docs/dryfire/parts/chamfer.json), so the row is on the safe side"
+   "basis": "solved before the 12-28 chamfers, which also break the knob holes' edges; the joint solved with them reads 277 MPa round the knob where the old part read 295 (docs/dryfire/parts/chamfer.json), so the row is on the safe side. CAD-RESYNC-RISER: the rib and low edge of 12-30 are 25 mm from the knob hole; the ringing runs read the same round it on the old and the new shape (278 MPa both, docs/cad/TENSIONER-EDGE-CAD/fe.json)"
   },
   "cableknob_m8": {
    "parts": [
@@ -819,10 +819,10 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "a7cbf9bf39a3d955b709c6909e3a1635030d858ac0427e365ddab2c30e90f9a8"
+     "sha256": "33f754251a0c2306b6feb2e9fce767d9570b353ff3e86f9796dcb1bcaf8b897d"
     }
    ],
-   "basis": "solved on this shape (docs/dryfire/parts/chamfer.json cad_light); the bolt hold's bracket screws moved since (25 mm3 of metal more, POSTS-SCREWS-CAD), away from the arms"
+   "basis": "solved on this shape (docs/cad/TENSIONER-EDGE-CAD/fe.json, joint in contact)"
   },
   "slider_lane_corner_fatigue": {
    "parts": [
@@ -849,6 +849,24 @@
     }
    ],
    "basis": "solved on this save's STEP (docs/cad/BOW-EDITS-CAD/clamp_fe.json)"
+  },
+  "tensioner_low_edge": {
+   "parts": [
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "sha256": "33f754251a0c2306b6feb2e9fce767d9570b353ff3e86f9796dcb1bcaf8b897d"
+    }
+   ],
+   "basis": "solved on this shape (docs/cad/TENSIONER-EDGE-CAD/fe.json, joint in contact)"
+  },
+  "tensioner_low_edge_fatigue": {
+   "parts": [
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "sha256": "33f754251a0c2306b6feb2e9fce767d9570b353ff3e86f9796dcb1bcaf8b897d"
+    }
+   ],
+   "basis": "solved on this shape (docs/cad/TENSIONER-EDGE-CAD/fe.json, joint in contact)"
   }
  }
 }
