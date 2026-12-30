@@ -1,16 +1,16 @@
 """POST-SWING: the riser half under each of the limbs' four pushes alone, so that any instant of a dry fire can be added up from them.
 
-    python -m docs.dryfire.swing.posts.riser [a] [b]      a coarse, b fine; writes riser.json (keys)
+    python -m docs.dryfire.swing.posts.riser [a] [b] [c] [d]      a coarse, b fine; c, d the same for the neighbour window's corner; writes riser.json (keys)
 
 Same part, supports and way of loading as docs/cad/CAD-RESYNC-BOW/limb_root_solve.py `riser_case` (his RiserLeft of 12-29, linear, held where body and clamp grip it), but one
 push at a time, 1000 N per limb, on one mesh: `along`, `post`, `rear`, `cushion`; `along60`, only to compare: the pin's old share. Mesh set by hand at the four spots that matter instead of by the solver's own search,
 so every case has the same mesh sizes there. Simulated.
 
-    python -m docs.dryfire.swing.posts.riser cure R3a R5a R6a R5b ...      -> riser.json "cure"
+    python -m docs.dryfire.swing.posts.riser cure R3a R5a R6a R6b R6c R6d ...      -> riser.json "cure" (last letter: the mesh)
 
 The window corner that governs, with a larger fillet: the corner is filled (z 18.2 to 27, the wall's height but for its lowest 1.4 mm) and the window cut again at that radius, tangent to
 the same rib and floor; its rim stays sharp instead of rounded 1 mm. R3 is his radius done the same way: compare with that one, not with the CAD's. All four pushes
-together, at the pull's peak of the nine-in-ten dry fire (load.json). A proposal's number, no CAD."""
+together, at one pull's peak (AT). A proposal's number, no CAD."""
 from __future__ import annotations
 
 import importlib
@@ -27,7 +27,10 @@ L = importlib.import_module("docs.cad.CAD-RESYNC-BOW.limb_root_solve")
 UNIT = 1000.0
 SHARE = 0.80     # of the push along that the 10 mm pin takes: 3125 of 3920 N in HOLDER-PINHOLE's solve (friction 509, screws 285). CAD-RESYNC-BOW's 0.60 took friction and screws twice
 SPOTS = {"window end": (-285.57, 24.26, 26.01), "10 mm hole": (-330.19, 65.05, 18.41), "10 mm hole, other end": (-330.19, 65.05, 28.39)}
-SIZE = {"a": 0.30, "b": 0.18}
+OTHER = {"neighbour window's corner": (-278.4, 23.6, 26.0)}      # across the same neck, in tension; read on meshes c and d, made fine there only (audit, 12-30)
+SIZE = {"a": 0.30, "b": 0.18, "c": 0.25, "d": 0.16}
+OVER_Z = [{"at": [-278.4, 23.6, z], "r": 2.6} for z in (19.5, 21.5, 23.0, 24.5, 26.0)]
+AT = dict(along=2221.0, post=449.0, cushion=591.0, rear=0.0)      # N per limb, the load the cure is solved at: the first reading of the nine-in-ten pull. The model is linear: load.py only takes ratios from it
 
 
 def case(push: str, mesh: str) -> dict:
@@ -41,6 +44,10 @@ def case(push: str, mesh: str) -> dict:
         L.J = real
     keep = [f for f in c["loads"] if max(abs(x) for x in f.get("bearing") or f["force"]) > 1e-9]
     h = SIZE[mesh]
+    if mesh in "cd":
+        c |= dict(name=f"post_swing_riser_{push}_{mesh}", loads=keep, h=2.0, refine=[q | {"h": h} | ({"r": 1.6} if mesh == "d" else {}) for q in OVER_Z], converge=False)
+        c.pop("fields")
+        return c
     c |= dict(name="post_swing_riser_" + {"along": "along80", "along60": "along"}.get(push, push) + f"_{mesh}", loads=keep, h=2.0 if mesh == "a" else 1.7,
               refine=[r | {"h": r["h"] * h / 0.30} for r in c["refine"]] + [{"at": list(x), "r": 2.0, "h": h} for x in SPOTS.values()])
     c.pop("fields")
@@ -80,8 +87,7 @@ def corner_build(gmsh, riser, record, R):
 
 
 def cure(name: str) -> dict:
-    R, mesh = float(name[1:-1]), name[-1]
-    q = json.loads((HERE / "load.json").read_text(encoding="utf-8"))["pull_nine_in_ten"]
+    R, mesh, q = float(name[1:-1]), name[-1], AT
     L.PIN_SHARE = SHARE
     real = L.J
     L.J = lambda p: {"loads": {"dry": dict(post=q["post"], cushion=q["cushion"], rear=q["rear"], limb_end=q["along"])}} if Path(p).name == "limb_root.json" else real(p)
@@ -94,6 +100,8 @@ def cure(name: str) -> dict:
     c |= dict(name=f"post_swing_riser_corner_{name}", h=2.0 if mesh == "a" else 1.7, converge=False, refine=[{"at": [-286.5, 24.8, z], "r": 3.5, "h": h} for z in (19.5, 22.0, 24.5, 26.5)],
               geometry={"py": "docs.dryfire.swing.posts.riser:corner_build", "args": {"riser": L.STEP["riser"], "record": L.RECORD, "R": R}, "cache_tag": "c5"},
               peak_in={"box": [[-297.0, 21.0, 18.3], [-280.0, 38.0, 27.1]]})
+    if mesh in "cd":      # the neighbour's corner; 0.6 mm on the new arc
+        c |= dict(h=2.0, refine=[q | {"h": h} | ({"r": 1.6} if mesh == "d" else {}) for q in OVER_Z] + [{"at": [-287.0, 25.0, 23.0], "r": 5.5, "h": 0.6}], peak_in={"box": [[-282.5, 21.0, 18.3], [-272.0, 32.0, 27.1]]})
     if mesh == "b":      # finer only round the two places the coarse mesh of R6 names: the new arc's middle, and its end at the rim
         c |= dict(h=2.0, refine=[{"at": [-287.9, 25.35, z], "r": 1.8, "h": 0.2} for z in (20.5, 23.0, 25.5)] + [{"at": [-285.82, 28.42, 27.0], "r": 1.5, "h": 0.2}, {"at": [-286.5, 24.8, 23.0], "r": 5.5, "h": 0.6}])
     return c
@@ -104,12 +112,12 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["cure"]:
         for n in sys.argv[2:]:
             r = fe.solve(cure(n), timeout_s=3600)
-            db.setdefault("cure", {})[n] = dict(key=r.key, nodes=r["n_nodes"], peak_vm_MPa=round(r.peak_vm, 1), peak_at=[round(x, 2) for x in r.peak_at], h_at_peak=round(r["h_at_peak"], 3))
+            db.setdefault("cure", {})[n] = dict(key=r.key, nodes=r["n_nodes"], peak_vm_MPa=round(r.peak_vm, 1), peak_at=[round(x, 2) for x in r.peak_at], h_at_peak=round(r["h_at_peak"], 3), warnings=[w[:300] for w in r.get("warnings") or []])
             OUT.write_text(json.dumps(db, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
             print(n, db["cure"][n], flush=True)
         sys.exit()
     for m in sys.argv[1:] or ["a", "b"]:
-        for p in ("along", "post", "rear", "cushion", "along60"):
+        for p in ("along", "post", "rear", "cushion", *(["along60"] if m in "ab" else [])):
             r = fe.solve(case(p, m), timeout_s=3600)
             db[f"{p}_{m}"] = dict(key=r.key, nodes=r["n_nodes"], peak_vm_MPa=round(r.peak_vm, 2), peak_at=[round(x, 2) for x in r.peak_at], equilibrium=(r.get("reaction_audit") or {}).get("equilibrium_ok"), warnings=[w[:200] for w in r.get("warnings") or []])
             OUT.write_text(json.dumps(db, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")

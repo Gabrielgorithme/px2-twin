@@ -2,9 +2,9 @@
 
     python -m docs.dryfire.swing.posts.push [again] [workers]      one record per run in runs.json (a record there is not run again)
 
-Same model, same 30 sets, same tips (docs/dryfire/swing/shot/study.py); each run's peaks must equal the ones saved there, or it is refused.
-`again` (runs_again.json): the same sets with the algebra on one thread, which moves the latched pose in its last digits only. Later swings then come out different, a change nobody
-could measure: it shows how much is chance.
+Same model, same 30 sets, same tips (docs/dryfire/swing/shot/study.py), the algebra on one thread. The first version ran on several, gave SHOT-SWING's saved peaks to the last digit (0.0 N) and is in git
+(e5d3e7311); one thread moves the latched pose in its last digits, so first pulls come back within a few % and later swings as another draw of the same crowd (`load.py` compares the two crowds).
+`again` (runs_again.json): the same sets with the string 0.01 mm higher at the nut, a change nobody could measure: it shows how much is chance.
 Root: moment M, force across V and compression P at the limb's junction, from the first beam piece every 2 us (as RETAINER-FLAT's push.py), then the project's
 two-support root (px2_twin/sims/draw_force/root.py, crown R300e) as a table over M, V, P at a cushion of 26 and 50 MPa, carried on in a straight line to 100 MPa,
 the hardest, never measured: the way the posts' 1540 N was made. The root's 80 mm follow at once (no mass of their own).
@@ -21,6 +21,9 @@ import warnings
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):      # read when numpy loads, here and in the workers
+    os.environ[_v] = "1"
+
 from docs.dryfire.swing.shot import study as Q  # puts numba on the path
 from docs.dryfire.swing.shot.load import humps
 
@@ -30,6 +33,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "runs.json"
 SCR = Q.S.SCR / "post_swing"
 KEYS = ("post", "cushion", "rear", "along", "root_P")
+AXIAL = 2e-7      # s: the model's damping of the limb's own squash (swing/model.py `Nd`); its bending has p[7], 1.02e-5. Until the audit of 12-30 this file used the bending's for both: +0.6 to 2.9 %
 GRID = (np.linspace(-85e3, -15e3, 15), np.linspace(-1200.0, 600.0, 7), np.linspace(-1500.0, 5500.0, 6))      # N mm, N, N; both limbs
 
 
@@ -97,12 +101,12 @@ def junction(b, snap: np.ndarray, dt: float) -> np.ndarray:
     a1, a2, r1, r2, kb = t1 - be, t2 - be, w1 - bd, w2 - bd, ei / hl
     M1 = kb * (4 * a1 + 2 * a2) + kb * tau * (4 * r1 + 2 * r2)
     M2 = kb * (2 * a1 + 4 * a2) + kb * tau * (2 * r1 + 4 * r2)
-    N, sh = ea * (L - hl) / hl + ea * tau * (cb * u2 + sb * z2) / hl, (M1 + M2) / L
+    N, sh = ea * (L - hl) / hl + ea * AXIAL * (cb * u2 + sb * z2) / hl, (M1 + M2) / L
     gx, gy, c, s = N * cb + sh * sb, N * sb - sh * cb, math.cos(th0), math.sin(th0)
     return np.c_[-M1 * 1e3, -s * gx + c * gy, -(c * gx + s * gy)]
 
 
-def one(name: str, kw: dict, want: dict) -> tuple[str, dict]:
+def one(name: str, kw: dict, want: dict, keep: bool = True) -> tuple[str, dict]:
     from scipy.interpolate import RegularGridInterpolator
 
     from docs.dryfire.swing.model import Swing, SwingBow
@@ -115,8 +119,8 @@ def one(name: str, kw: dict, want: dict) -> tuple[str, dict]:
     bad = np.flatnonzero(~(r["err"] < 0.01 * r["E0"]))
     n = max(int(bad[0]) - 10, 0) if len(bad) else len(r["err"])
     h, t = r["h"][:n], r["h"][:n, 0] * 1e3
-    got = {k: round(float(h[:, j].max()), 1) for k, j in Q.COL.items()}
-    off = max(abs(got[k] - want["peak"][k][0]) for k in got)
+    w, at = want["peak"]["limb_end"]
+    off = round(100 * (float(h[t < 12, Q.COL["limb_end"]].max()) / w - 1), 2) if at < 12 else None      # the first pull is not chance: it must come back
     m = min(len(r["snap"]), (n + 1) // 2)
     J = junction(b, r["snap"][:m], 2e-6)
     ei = float(c["ft"]["limb"]["ei"])
@@ -127,8 +131,9 @@ def one(name: str, kw: dict, want: dict) -> tuple[str, dict]:
     y = np.c_[F, h[:2 * m:2, Q.COL["limb_end"]][:m] / 2, J[:, 2] / 2]
     ts = t[:2 * m:2][:m]
     assert abs(ts[-1] - (m - 1) * 2e-3) < 1e-3
-    SCR.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(SCR / (name.replace(" ", "_") + ".npz"), t=ts.astype(np.float32), J=J.astype(np.float32), y=y.astype(np.float32))
+    if keep:
+        SCR.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(SCR / (name.replace(" ", "_") + ".npz"), t=ts.astype(np.float32), J=J.astype(np.float32), y=y.astype(np.float32))
     # limb end's swings as SHOT-SWING cuts them (at its low points). The posts are pushed hardest near those low points, when the limb whips past with a slack string,
     # so their swings are cut at the limb end's high points: 0 is before the string first stops the limb, 1 after it, and so on.
     le = h[:, Q.COL["limb_end"]]
@@ -151,7 +156,7 @@ def one(name: str, kw: dict, want: dict) -> tuple[str, dict]:
         except ValueError:
             o["post_solved"] = None
         sw["whip"].append(o)
-    rec = dict(peaks_off_N=round(off, 2), latched_MVP=[round(float(x), 1) for x in J[0]], latched={k: round(float(v), 1) for k, v in zip(KEYS, y[0])},
+    rec = dict(first_pull_off_pct=off, latched_MVP=[round(float(x), 1) for x in J[0]], latched={k: round(float(v), 1) for k, v in zip(KEYS, y[0])},
                valid_to_ms=round(float(t[-1]), 1), table_off_share=round(float((~lo & ((J < [g[0] for g in GRID]) | (J > [g[-1] for g in GRID])).any(1)).mean()), 4), **sw, seconds=round(time.time() - t0))
     return name, rec
 
@@ -159,22 +164,20 @@ def one(name: str, kw: dict, want: dict) -> tuple[str, dict]:
 def main(a: list[str]) -> None:
     twin = "again" in a
     out = HERE / "runs_again.json" if twin else OUT
-    if twin:      # read by the workers when they load numpy
-        os.environ |= dict(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
     nw = next((int(x) for x in a if x.isdigit()), 4)
     want = json.loads(Q.OUT.read_text(encoding="utf-8"))
     db = json.loads(out.read_text(encoding="utf-8")) if out.is_file() else {"label": "simulated on assumed inputs; per limb, N, ms; limb E 37 GPa; cushion 100 MPa (straight line from 26 and 50)"}
     table(float(Q.case()[0]["ft"]["limb"]["ei"]))
-    todo = [(n, k) for n, k in Q.draws("dry").items() if n not in db]
+    todo = [(n, k | dict(z_nut=k["z_nut"] + 1e-5) if twin else k) for n, k in Q.draws("dry").items() if n not in db]
     with ProcessPoolExecutor(nw) as ex:
-        for f in as_completed([ex.submit(one, n, k, want[n]) for n, k in todo]):
+        for f in as_completed([ex.submit(one, n, k, want[n], not twin) for n, k in todo]):
             n, r = f.result()
-            if r["peaks_off_N"] > 1.0 and not twin:
-                print(n, "REFUSED: not the saved run, off by", r["peaks_off_N"], "N", flush=True)
+            if r["first_pull_off_pct"] is not None and abs(r["first_pull_off_pct"]) > 5.0:
+                print(n, "REFUSED: not the saved run, limb end's first pull off by", r["first_pull_off_pct"], "%", flush=True)
                 continue
             db[n] = r
             top = max(r["whip"], key=lambda s: s["post"][0])
-            print(n, "post", top["post"], "solved", top.get("post_solved"), "along", max(s["along"][0] for s in r["pull"]), "off", r["peaks_off_N"], r["seconds"], "s", flush=True)
+            print(n, "post", top["post"], "solved", top.get("post_solved"), "along", max(s["along"][0] for s in r["pull"]), "root", max(s["root_P"][0] for s in r["pull"]), "first pull off", r["first_pull_off_pct"], "%", r["seconds"], "s", flush=True)
             out.write_text(json.dumps(db).replace('}, "dry', '},\n "dry') + "\n", encoding="utf-8", newline="\n")
 
 

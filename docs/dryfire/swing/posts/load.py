@@ -36,10 +36,17 @@ def spread(v) -> dict:
 
 
 def riser_spots(mesh: str) -> dict[str, np.ndarray]:
-    """Tensors per N of each push (4, nodes, 6) near the spots that can govern."""
-    from docs.dryfire.swing.posts.riser import OUT, SPOTS, UNIT
-    from tools.fe.case import settings
+    """Tensors per N of each push (4, nodes, 6) near the spots that can govern; the neighbour window's corner from the mesh made fine there (c beside a, d beside b)."""
+    from docs.dryfire.swing.posts.riser import OTHER, SPOTS
 
+    near = lambda c: lambda X: np.linalg.norm(X - np.array(c), axis=1) < 1.8  # noqa: E731
+    pin5 = lambda X: np.linalg.norm(X[:, :2] - [-263.07, 73.82], axis=1) < 3.2  # noqa: E731
+    return one_mesh(mesh, {k: near(c) for k, c in SPOTS.items()} | {"front 5 mm pin hole": pin5}) | one_mesh({"a": "c", "b": "d"}[mesh], {k: near(c) for k, c in OTHER.items()})
+
+
+def one_mesh(mesh: str, pick: dict) -> dict[str, np.ndarray]:
+    from docs.dryfire.swing.posts.riser import OUT, UNIT
+    from tools.fe.case import settings
     from tools.fe.twin import interpolate
 
     db, S, X = json.loads(OUT.read_text(encoding="utf-8")), [], None
@@ -47,8 +54,7 @@ def riser_spots(mesh: str) -> dict[str, np.ndarray]:
         z = np.load(settings()["cache"] / db[f"{p}_{mesh}"]["key"] / "fields.npz")
         if X is None:
             X = z["nodes"]
-            sets = {k: np.flatnonzero(np.linalg.norm(X - np.array(c), axis=1) < 1.8) for k, c in SPOTS.items()}
-            sets["front 5 mm pin hole"] = np.flatnonzero(np.linalg.norm(X[:, :2] - [-263.07, 73.82], axis=1) < 3.2)
+            sets = {k: np.flatnonzero(f(X)) for k, f in pick.items()}
             S.append({k: z["stress"][i] / UNIT for k, i in sets.items()})
             continue
         q = {}
@@ -155,6 +161,7 @@ def main() -> dict:
              "front holder, edge of the M4 hole": (0.84, lambda q: 0.843 * L["cushion"][q] / 765.0),
              "rear holder, 10 mm pin's hole": (0.58, lambda q: pin["hole_vm"] * on_pin(L["root_P"][q]) / Y7),
              "riser, window end": (0.67, lambda q: out["riser_MPa"][FINE]["window end"][q] / Y7),
+             "riser, neighbour window's corner, in tension": (None, lambda q: out["riser_MPa"][FINE]["neighbour window's corner"][q] / Y7),
              "riser, 10 mm pin's hole": (0.48, lambda q: pin["riser_vm"] * on_pin(L["root_P"][q]) / Y7),
              "same, at most": (None, lambda q: max(out["riser_MPa"][FINE][k][q] for k in ("10 mm hole", "10 mm hole, other end")) / Y7),
              "riser, front 5 mm pin's hole": (None, lambda q: out["riser_MPa"][FINE]["front 5 mm pin hole"][q] / Y7)}
@@ -166,16 +173,25 @@ def main() -> dict:
         for c, rs in g.items():
             top = lambda k, rs=rs: spread([max(p[0] for p in v[k] if p) for v in rs.values()])  # noqa: E731
             w = spread([v["riser_MPa"]["window end"][0] for v in rs.values()])
-            out["rings"][c] = dict(riser_gets_N=top("riser_gets"), limb_pushes_N=top("limb_pushes"), post_N=top("post"), window_MPa=w,
-                                   window_u={k: round(w[k] / Y7, 2) for k in ("median", "p90", "high")}, rear_holder_u={k: round(pin["hole_vm"] * on_pin(top("riser_gets")[k]) / Y7, 2) for k in ("median", "p90", "high")},
+            o_ = spread([v["riser_MPa"]["neighbour window's corner"][0] for v in rs.values()])
+            out["rings"][c] = dict(riser_gets_N=top("riser_gets"), limb_pushes_N=top("limb_pushes"), post_N=top("post"), window_MPa=w, neighbour_MPa=o_,
+                                   neighbour_u={k: round(o_[k] / Y7, 2) for k in ("median", "p90", "high")}, window_u={k: round(w[k] / Y7, 2) for k in ("median", "p90", "high")}, rear_holder_u={k: round(pin["hole_vm"] * on_pin(top("riser_gets")[k]) / Y7, 2) for k in ("median", "p90", "high")},
                                    riser_10mm_hole_u={k: round(pin["riser_vm"] * on_pin(top("riser_gets")[k]) / Y7, 2) for k in ("median", "p90", "high")},
                                    valid_to_ms_least=min(v["valid_to_ms"] for v in rs.values()), energy_off_J_most=max(v["energy_off_J"] for v in rs.values()))
     cure = J("docs/dryfire/swing/posts/riser.json").get("cure", {})
-    if "R3a" in cure and "rings" in out:      # each radius against R3 drawn the same way, taken off the CAD's own reading
-        out["cure"] = {n: dict(MPa=c["peak_vm_MPa"], of_R3=round(c["peak_vm_MPa"] / cure["R3a"]["peak_vm_MPa"], 3)) for n, c in cure.items()}
-        for c in out["cure"].values():
-            c["window_u"] = {"nine_in_ten": round(out["parts_u"]["riser, window end"]["nine_in_ten"] * c["of_R3"], 2), "highest": round(out["parts_u"]["riser, window end"]["highest"] * c["of_R3"], 2),
-                             **{f"rings, {k}, nine_in_ten": round(out["rings"][k]["window_u"]["p90"] * c["of_R3"], 2) for k in ("riser", "free") if k in out["rings"]}}
+    if "R3a" in cure and "rings" in out:
+        # all at riser.AT, one load. The corner itself: each radius against R3 drawn the same way. The neighbour's corner, same shape in all: against today's riser on the same mesh
+        from docs.dryfire.swing.posts.riser import AT
+
+        spot, F = "neighbour window's corner", np.array([[AT[p] for p in PUSHES]])
+        now = {"c": riser_highest(riser_spots("a"), F)[spot][0], "d": riser_highest(riser_spots("b"), F)[spot][0]}
+        out["cure"] = {"today_neighbour_MPa": {k: round(v, 1) for k, v in now.items()}}
+        for n, c in cure.items():
+            w = "neighbour" if n[-1] in now else "window"
+            q = c["peak_vm_MPa"] / (now[n[-1]] if w == "neighbour" else cure["R3a"]["peak_vm_MPa"])
+            p = out["riser_MPa"][FINE][{"window": "window end", "neighbour": spot}[w]]
+            out["cure"][n] = dict(spot=w, MPa=c["peak_vm_MPa"], of_today=round(q, 3), u=dict(nine_in_ten=round(p["p90"] / Y7 * q, 2), highest=round(p["high"] / Y7 * q, 2),
+                                  **{f"rings, {k}, nine_in_ten": round(out["rings"][k][w + "_MPa"]["p90"] / Y7 * q, 2) for k in ("riser", "free") if k in out["rings"]}))
     src(out, pin["hole_vm"] * on_pin(L["root_P"]["p90"]))
     (HERE / "load.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     return out
