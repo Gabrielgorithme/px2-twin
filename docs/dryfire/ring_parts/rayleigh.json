@@ -1,0 +1,42 @@
+{
+ "label": "simulated; free of preload solves only: a preloaded or loose joint moves without storing energy and reads nonsense here",
+ "riser, limb's push along": {
+  "key": "90298c3fbddce392",
+  "kHz": 2.97,
+  "grams": [
+   96.92
+  ],
+  "largest_move_mm": 0.1755,
+  "energy_Nmm": 243.77
+ },
+ "riser, post's push": {
+  "key": "4f7d2389cce596c5",
+  "kHz": 4.43,
+  "grams": [
+   96.92
+  ],
+  "largest_move_mm": 0.0489,
+  "energy_Nmm": 54.73
+ },
+ "riser, rear holder's lift": {
+  "key": "6f7ddbf23d22e4df",
+  "kHz": 2.88,
+  "grams": [
+   96.92
+  ],
+  "largest_move_mm": 0.1497,
+  "energy_Nmm": 123.42
+ },
+ "upper post, dry fire": {
+  "key": "9a8aadcb4c089bed",
+  "kHz": 10.92,
+  "grams": [
+   17.21,
+   4.95,
+   0.35,
+   0.35
+  ],
+  "largest_move_mm": 0.127,
+  "energy_Nmm": 195.8
+ }
+}
