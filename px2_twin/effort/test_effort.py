@@ -652,7 +652,7 @@ def test_the_design_table_is_the_two_studies_own():
     # (the two studies above judged the R3 corner)
     arm = _json("docs/cad/TENSIONER-EDGE-CAD/fe.json")["joint_contact_5050N_new_shape"]["sub"]["rear_top"]
     u6, corners = _json("docs/cad/RISER-CORNER-CAD/fe.json")["u"], ("window corner by the body", "neighbour window's corner")
-    assert t["riser"]["dry_fire"] >= max(u6["R6 a"][c]["nine_in_ten"][1] for c in corners) - 0.0051
+    assert t["riser"]["dry_fire"] >= max(u6["R6 a"][c]["nine_in_ten"][1] for c in corners) - 0.0016  # one solve at the nine-in-ten pushes (308.9 MPa) beside nine in ten of 30 runs' stresses (309.4)
     still, clamp_N = _json("docs/ballistics/shot_ring/root.json")["riser"]["190stiff, still"], _json("docs/ballistics/shot_ring/effort_src.json")["riser"]["shot_clamp_N"]
     assert t["riser"]["shot"] >= max(still[f"{c}, R6, mesh a"]["peak_MPa"]["p90"] for c in corners) / 338 * 1720.0 / clamp_N - 0.0006
     clamp, play = _json("docs/cad/BOW-EDITS-CAD/clamp_fe.json"), _json("docs/axle_play/results.json")["cases"]
