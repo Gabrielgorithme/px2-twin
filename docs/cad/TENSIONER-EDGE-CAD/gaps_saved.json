@@ -1,0 +1,1093 @@
+{
+ "label": "simulated: SolidWorks solids, nominal CAD, read-only; mm; [before, after]; faces of the low rear corner to every part near",
+ "before": "copy of the CAD before the edit",
+ "after": "his saved files",
+ "Load/Down": {
+  "rebuild_errors": 0,
+  "parts_resolved": [
+   220,
+   220
+  ],
+  "tensioner_moved": false,
+  "gaps": {
+   "HandleStock-1": [
+    0.0,
+    0.0
+   ],
+   "HandleLeft-1": [
+    0.0,
+    0.0
+   ],
+   "M3x8 Countersunk-1": [
+    0.0,
+    0.0
+   ],
+   "MirrorSliderBody_MidPlateV2-2": [
+    0.0,
+    0.0
+   ],
+   "HandleRight-1": [
+    0.0,
+    0.0
+   ],
+   "SliderBody_MidPlateV2-1": [
+    0.0,
+    0.0
+   ],
+   "M4x30-7": [
+    0.05,
+    0.05
+   ],
+   "SliderBody_MidPlate2-1": [
+    0.314,
+    0.231
+   ],
+   "SliderBody_MidPlate2-2": [
+    0.314,
+    0.26
+   ],
+   "BoltHoldBracket-1": [
+    0.3,
+    0.3
+   ],
+   "SliderBody_OutPlateV2-1": [
+    0.506,
+    0.507
+   ],
+   "MirrorSliderBody_OutPlateV2-2": [
+    0.584,
+    0.585
+   ],
+   "M4 Nut-1": [
+    0.984,
+    0.984
+   ],
+   "StopPin2x24-3": [
+    1.457,
+    1.385
+   ],
+   "M3x6 Countersunk-5": [
+    2.561,
+    2.561
+   ],
+   "StopDowel3x24-4": [
+    3.282,
+    3.366
+   ],
+   "PlateArm_ M-1": [
+    3.399,
+    3.399
+   ],
+   "PlateArm-1": [
+    3.469,
+    3.469
+   ],
+   "EccentricBush-1": [
+    3.525,
+    3.573
+   ],
+   "EccentricBush-2": [
+    3.579,
+    3.634
+   ],
+   "TriggerPivotPin-3": [
+    4.183,
+    4.183
+   ],
+   "TriggerRight-1": [
+    4.213,
+    4.213
+   ],
+   "TriggerLeft-1": [
+    4.213,
+    4.213
+   ],
+   "SearSpring-1": [
+    4.376,
+    4.376
+   ],
+   "SafetyStopBolt-1": [
+    5.07,
+    5.129
+   ],
+   "SearSpringSpacerA-1": [
+    5.376,
+    5.376
+   ],
+   "SearSpringSpacerB-1": [
+    5.376,
+    5.376
+   ],
+   "3x31.4 Dowel-1": [
+    6.007,
+    6.007
+   ],
+   "SafetyBolt-1": [
+    6.165,
+    6.165
+   ],
+   "RiserLeft-1": [
+    7.081,
+    7.081
+   ],
+   "RiserRight-1": [
+    7.081,
+    7.081
+   ],
+   "M8 Washer-1": [
+    7.113,
+    7.113
+   ],
+   "M8 Washer-2": [
+    7.113,
+    7.113
+   ],
+   "SafetyDetentWire-1": [
+    8.218,
+    8.218
+   ],
+   "TriggerPlunger-1": [
+    9.192,
+    9.192
+   ],
+   "StopBlock98A-1": [
+    9.361,
+    9.419
+   ],
+   "BackerFlatHSS2x4-1": [
+    8.276,
+    9.65
+   ],
+   "LoadCableM_ext-1": [
+    10.189,
+    10.189
+   ],
+   "LoadCableP_ext-1": [
+    10.189,
+    10.189
+   ],
+   "M4x12 Countersunk-1": [
+    10.249,
+    10.249
+   ],
+   "M4x12 Countersunk-2": [
+    10.249,
+    10.249
+   ],
+   "CableKnob-1": [
+    10.702,
+    10.702
+   ],
+   "CableKnob-2": [
+    10.702,
+    10.702
+   ],
+   "M8 Nut-1": [
+    11.938,
+    11.938
+   ],
+   "M8 Nut-2": [
+    11.938,
+    11.938
+   ],
+   "M8x12 Shoulder-1": [
+    12.186,
+    12.186
+   ],
+   "M8x12 Shoulder-2": [
+    12.186,
+    12.186
+   ],
+   "RiserClamp-1": [
+    13.713,
+    13.713
+   ],
+   "Sear-1": [
+    13.221,
+    14.862
+   ],
+   "BoltHoldArm-1": [
+    14.994,
+    14.994
+   ],
+   "M3x8-1": [
+    15.622,
+    15.622
+   ],
+   "TriggerPivotPin-2": [
+    15.257,
+    17.303
+   ],
+   "SearRoller-1": [
+    17.88,
+    18.255
+   ],
+   "SearNeedle-9": [
+    19.032,
+    19.462
+   ],
+   "NutStopSleeve-1": [
+    18.398,
+    20.225
+   ],
+   "HandleMiddle-1": [
+    21.296,
+    21.296
+   ],
+   "NutV2-1": [
+    20.379,
+    22.524
+   ],
+   "HandleBoneRight-1": [
+    28.5,
+    28.5
+   ],
+   "HandleBoneLeft-1": [
+    28.528,
+    28.528
+   ],
+   "HandleWoodMiddle-1": [
+    30.317,
+    30.317
+   ],
+   "25mm Limb-4": [
+    42.546,
+    42.546
+   ],
+   "25mm Limb-2": [
+    42.546,
+    42.546
+   ],
+   "BottomCylLimbRetainer-2": [
+    53.053,
+    53.053
+   ],
+   "BottomCylLimbRetainer-1": [
+    53.053,
+    53.053
+   ],
+   "HandleWoodRight-1": [
+    53.537,
+    53.537
+   ],
+   "HandleWoodLeft-1": [
+    53.537,
+    53.537
+   ],
+   "TopCylLimbRetainer-3": [
+    53.795,
+    53.795
+   ],
+   "TopCylLimbRetainer-1": [
+    53.795,
+    53.795
+   ]
+  }
+ },
+ "Load/Folded": {
+  "rebuild_errors": 0,
+  "parts_resolved": [
+   220,
+   220
+  ],
+  "tensioner_moved": false,
+  "gaps": {
+   "HandleStock-1": [
+    0.0,
+    0.0
+   ],
+   "HandleLeft-1": [
+    0.0,
+    0.0
+   ],
+   "M3x8 Countersunk-1": [
+    0.0,
+    0.0
+   ],
+   "MirrorSliderBody_MidPlateV2-2": [
+    0.0,
+    0.0
+   ],
+   "SliderBody_MidPlateV2-1": [
+    0.0,
+    0.0
+   ],
+   "HandleRight-1": [
+    0.0,
+    0.0
+   ],
+   "M4x30-7": [
+    0.05,
+    0.05
+   ],
+   "SliderBody_MidPlate2-1": [
+    0.314,
+    0.231
+   ],
+   "SliderBody_MidPlate2-2": [
+    0.314,
+    0.26
+   ],
+   "BoltHoldBracket-1": [
+    0.3,
+    0.3
+   ],
+   "SliderBody_OutPlateV2-1": [
+    0.506,
+    0.507
+   ],
+   "MirrorSliderBody_OutPlateV2-2": [
+    0.584,
+    0.585
+   ],
+   "M4 Nut-1": [
+    0.984,
+    0.984
+   ],
+   "StopPin2x24-3": [
+    1.457,
+    1.385
+   ],
+   "M3x6 Countersunk-5": [
+    2.561,
+    2.561
+   ],
+   "StopDowel3x24-4": [
+    3.282,
+    3.366
+   ],
+   "PlateArm_ M-1": [
+    3.399,
+    3.399
+   ],
+   "PlateArm-1": [
+    3.469,
+    3.469
+   ],
+   "EccentricBush-1": [
+    3.525,
+    3.573
+   ],
+   "EccentricBush-2": [
+    3.579,
+    3.634
+   ],
+   "TriggerPivotPin-3": [
+    4.183,
+    4.183
+   ],
+   "TriggerRight-1": [
+    4.213,
+    4.213
+   ],
+   "TriggerLeft-1": [
+    4.213,
+    4.213
+   ],
+   "SearSpring-1": [
+    4.376,
+    4.376
+   ],
+   "SafetyStopBolt-1": [
+    5.07,
+    5.129
+   ],
+   "SearSpringSpacerA-1": [
+    5.376,
+    5.376
+   ],
+   "SearSpringSpacerB-1": [
+    5.376,
+    5.376
+   ],
+   "3x31.4 Dowel-1": [
+    6.007,
+    6.007
+   ],
+   "SafetyBolt-1": [
+    6.165,
+    6.165
+   ],
+   "RiserLeft-1": [
+    7.081,
+    7.081
+   ],
+   "RiserRight-1": [
+    7.081,
+    7.081
+   ],
+   "M8 Washer-1": [
+    7.113,
+    7.113
+   ],
+   "M8 Washer-2": [
+    7.113,
+    7.113
+   ],
+   "SafetyDetentWire-1": [
+    8.218,
+    8.218
+   ],
+   "TriggerPlunger-1": [
+    9.192,
+    9.192
+   ],
+   "StopBlock98A-1": [
+    9.361,
+    9.419
+   ],
+   "BackerFlatHSS2x4-1": [
+    8.276,
+    9.65
+   ],
+   "LoadCableM_ext-1": [
+    10.189,
+    10.189
+   ],
+   "LoadCableP_ext-1": [
+    10.189,
+    10.189
+   ],
+   "M4x12 Countersunk-1": [
+    10.249,
+    10.249
+   ],
+   "M4x12 Countersunk-2": [
+    10.249,
+    10.249
+   ],
+   "CableKnob-1": [
+    10.702,
+    10.702
+   ],
+   "CableKnob-2": [
+    10.702,
+    10.702
+   ],
+   "M8 Nut-1": [
+    11.938,
+    11.938
+   ],
+   "M8 Nut-2": [
+    11.938,
+    11.938
+   ],
+   "M8x12 Shoulder-1": [
+    12.186,
+    12.186
+   ],
+   "M8x12 Shoulder-2": [
+    12.186,
+    12.186
+   ],
+   "RiserClamp-1": [
+    13.713,
+    13.713
+   ],
+   "Sear-1": [
+    13.221,
+    14.862
+   ],
+   "BoltHoldArm-1": [
+    14.994,
+    14.994
+   ],
+   "M3x8-1": [
+    15.622,
+    15.622
+   ],
+   "TriggerPivotPin-2": [
+    15.257,
+    17.303
+   ],
+   "SearRoller-1": [
+    17.88,
+    18.255
+   ],
+   "SearNeedle-9": [
+    19.032,
+    19.462
+   ],
+   "NutStopSleeve-1": [
+    18.398,
+    20.225
+   ],
+   "HandleMiddle-1": [
+    21.296,
+    21.296
+   ],
+   "NutV2-1": [
+    20.379,
+    22.524
+   ],
+   "25mm Limb-4": [
+    42.546,
+    42.546
+   ],
+   "25mm Limb-2": [
+    42.546,
+    42.546
+   ],
+   "BottomCylLimbRetainer-2": [
+    53.053,
+    53.053
+   ],
+   "BottomCylLimbRetainer-1": [
+    53.053,
+    53.053
+   ],
+   "TopCylLimbRetainer-3": [
+    53.795,
+    53.795
+   ],
+   "TopCylLimbRetainer-1": [
+    53.795,
+    53.795
+   ]
+  }
+ },
+ "Preload/Down": {
+  "rebuild_errors": 0,
+  "parts_resolved": [
+   218,
+   218
+  ],
+  "tensioner_moved": false,
+  "gaps": {
+   "HandleStock-1": [
+    0.0,
+    0.0
+   ],
+   "HandleLeft-1": [
+    0.0,
+    0.0
+   ],
+   "M3x8 Countersunk-1": [
+    0.0,
+    0.0
+   ],
+   "MirrorSliderBody_MidPlateV2-2": [
+    0.0,
+    0.0
+   ],
+   "HandleRight-1": [
+    0.0,
+    0.0
+   ],
+   "SliderBody_MidPlateV2-1": [
+    0.0,
+    0.0
+   ],
+   "M4x30-7": [
+    0.05,
+    0.05
+   ],
+   "SliderBody_MidPlate2-1": [
+    0.314,
+    0.231
+   ],
+   "SliderBody_MidPlate2-2": [
+    0.314,
+    0.26
+   ],
+   "BoltHoldBracket-1": [
+    0.3,
+    0.3
+   ],
+   "SliderBody_OutPlateV2-1": [
+    0.506,
+    0.507
+   ],
+   "MirrorSliderBody_OutPlateV2-2": [
+    0.584,
+    0.585
+   ],
+   "M4 Nut-1": [
+    0.984,
+    0.984
+   ],
+   "StopPin2x24-3": [
+    1.457,
+    1.385
+   ],
+   "M3x6 Countersunk-5": [
+    2.561,
+    2.561
+   ],
+   "StopDowel3x24-4": [
+    3.282,
+    3.366
+   ],
+   "PlateArm_ M-1": [
+    3.399,
+    3.399
+   ],
+   "PlateArm-1": [
+    3.469,
+    3.469
+   ],
+   "EccentricBush-1": [
+    3.525,
+    3.573
+   ],
+   "EccentricBush-2": [
+    3.579,
+    3.634
+   ],
+   "TriggerPivotPin-3": [
+    4.183,
+    4.183
+   ],
+   "TriggerRight-1": [
+    4.213,
+    4.213
+   ],
+   "TriggerLeft-1": [
+    4.213,
+    4.213
+   ],
+   "SearSpring-1": [
+    4.376,
+    4.376
+   ],
+   "SafetyStopBolt-1": [
+    5.07,
+    5.129
+   ],
+   "SearSpringSpacerA-1": [
+    5.376,
+    5.376
+   ],
+   "SearSpringSpacerB-1": [
+    5.376,
+    5.376
+   ],
+   "3x31.4 Dowel-1": [
+    6.007,
+    6.007
+   ],
+   "SafetyBolt-1": [
+    6.165,
+    6.165
+   ],
+   "RiserLeft-1": [
+    7.081,
+    7.081
+   ],
+   "RiserRight-1": [
+    7.081,
+    7.081
+   ],
+   "M8 Washer-1": [
+    7.113,
+    7.113
+   ],
+   "M8 Washer-2": [
+    7.113,
+    7.113
+   ],
+   "SafetyDetentWire-1": [
+    8.218,
+    8.218
+   ],
+   "TriggerPlunger-1": [
+    9.192,
+    9.192
+   ],
+   "StopBlock98A-1": [
+    9.361,
+    9.419
+   ],
+   "BackerFlatHSS2x4-1": [
+    8.276,
+    9.65
+   ],
+   "PreloadCableP_ext-1": [
+    10.189,
+    10.189
+   ],
+   "PreloadCableM_ext-1": [
+    10.189,
+    10.189
+   ],
+   "M4x12 Countersunk-1": [
+    10.248,
+    10.248
+   ],
+   "M4x12 Countersunk-2": [
+    10.249,
+    10.249
+   ],
+   "CableKnob-1": [
+    10.702,
+    10.702
+   ],
+   "CableKnob-2": [
+    10.702,
+    10.702
+   ],
+   "M8 Nut-1": [
+    11.938,
+    11.938
+   ],
+   "M8 Nut-2": [
+    11.938,
+    11.938
+   ],
+   "M8x12 Shoulder-1": [
+    12.186,
+    12.186
+   ],
+   "M8x12 Shoulder-2": [
+    12.186,
+    12.186
+   ],
+   "RiserClamp-1": [
+    13.713,
+    13.713
+   ],
+   "Sear-1": [
+    13.221,
+    14.862
+   ],
+   "BoltHoldArm-1": [
+    14.994,
+    14.994
+   ],
+   "M3x8-1": [
+    15.622,
+    15.622
+   ],
+   "TriggerPivotPin-2": [
+    15.257,
+    17.303
+   ],
+   "SearRoller-1": [
+    17.88,
+    18.255
+   ],
+   "SearNeedle-2": [
+    19.55,
+    20.118
+   ],
+   "NutStopSleeve-1": [
+    18.398,
+    20.225
+   ],
+   "HandleMiddle-1": [
+    21.296,
+    21.296
+   ],
+   "NutV2-1": [
+    20.379,
+    22.524
+   ],
+   "HandleBoneRight-1": [
+    28.5,
+    28.5
+   ],
+   "HandleBoneLeft-1": [
+    28.528,
+    28.528
+   ],
+   "HandleWoodMiddle-1": [
+    30.317,
+    30.317
+   ],
+   "25mm Limb Preload-4": [
+    47.521,
+    47.521
+   ],
+   "25mm Limb Preload-3": [
+    47.522,
+    47.522
+   ],
+   "BottomCylLimbRetainer-2": [
+    53.053,
+    53.053
+   ],
+   "BottomCylLimbRetainer-1": [
+    53.053,
+    53.053
+   ],
+   "HandleWoodRight-1": [
+    53.537,
+    53.537
+   ],
+   "HandleWoodLeft-1": [
+    53.537,
+    53.537
+   ],
+   "TopCylLimbRetainer-3": [
+    53.795,
+    53.795
+   ],
+   "TopCylLimbRetainer-1": [
+    53.795,
+    53.795
+   ]
+  }
+ },
+ "Preload/Folded": {
+  "rebuild_errors": 0,
+  "parts_resolved": [
+   218,
+   218
+  ],
+  "tensioner_moved": false,
+  "gaps": {
+   "HandleStock-1": [
+    0.0,
+    0.0
+   ],
+   "HandleLeft-1": [
+    0.0,
+    0.0
+   ],
+   "M3x8 Countersunk-1": [
+    0.0,
+    0.0
+   ],
+   "MirrorSliderBody_MidPlateV2-2": [
+    0.0,
+    0.0
+   ],
+   "HandleRight-1": [
+    0.0,
+    0.0
+   ],
+   "SliderBody_MidPlateV2-1": [
+    0.0,
+    0.0
+   ],
+   "M4x30-7": [
+    0.05,
+    0.05
+   ],
+   "SliderBody_MidPlate2-1": [
+    0.314,
+    0.231
+   ],
+   "SliderBody_MidPlate2-2": [
+    0.314,
+    0.26
+   ],
+   "BoltHoldBracket-1": [
+    0.3,
+    0.3
+   ],
+   "SliderBody_OutPlateV2-1": [
+    0.506,
+    0.507
+   ],
+   "MirrorSliderBody_OutPlateV2-2": [
+    0.584,
+    0.585
+   ],
+   "M4 Nut-1": [
+    0.984,
+    0.984
+   ],
+   "StopPin2x24-3": [
+    1.457,
+    1.385
+   ],
+   "M3x6 Countersunk-5": [
+    2.561,
+    2.561
+   ],
+   "StopDowel3x24-4": [
+    3.282,
+    3.366
+   ],
+   "PlateArm_ M-1": [
+    3.399,
+    3.399
+   ],
+   "PlateArm-1": [
+    3.469,
+    3.469
+   ],
+   "EccentricBush-1": [
+    3.525,
+    3.573
+   ],
+   "EccentricBush-2": [
+    3.579,
+    3.634
+   ],
+   "TriggerPivotPin-3": [
+    4.183,
+    4.183
+   ],
+   "TriggerRight-1": [
+    4.213,
+    4.213
+   ],
+   "TriggerLeft-1": [
+    4.213,
+    4.213
+   ],
+   "SearSpring-1": [
+    4.376,
+    4.376
+   ],
+   "SafetyStopBolt-1": [
+    5.07,
+    5.129
+   ],
+   "SearSpringSpacerA-1": [
+    5.376,
+    5.376
+   ],
+   "SearSpringSpacerB-1": [
+    5.376,
+    5.376
+   ],
+   "3x31.4 Dowel-1": [
+    6.007,
+    6.007
+   ],
+   "SafetyBolt-1": [
+    6.165,
+    6.165
+   ],
+   "RiserLeft-1": [
+    7.081,
+    7.081
+   ],
+   "RiserRight-1": [
+    7.081,
+    7.081
+   ],
+   "M8 Washer-1": [
+    7.113,
+    7.113
+   ],
+   "M8 Washer-2": [
+    7.113,
+    7.113
+   ],
+   "SafetyDetentWire-1": [
+    8.218,
+    8.218
+   ],
+   "TriggerPlunger-1": [
+    9.192,
+    9.192
+   ],
+   "StopBlock98A-1": [
+    9.361,
+    9.419
+   ],
+   "BackerFlatHSS2x4-1": [
+    8.276,
+    9.65
+   ],
+   "PreloadCableP_ext-1": [
+    10.189,
+    10.189
+   ],
+   "PreloadCableM_ext-1": [
+    10.189,
+    10.189
+   ],
+   "M4x12 Countersunk-1": [
+    10.248,
+    10.248
+   ],
+   "M4x12 Countersunk-2": [
+    10.249,
+    10.249
+   ],
+   "CableKnob-1": [
+    10.702,
+    10.702
+   ],
+   "CableKnob-2": [
+    10.702,
+    10.702
+   ],
+   "M8 Nut-1": [
+    11.938,
+    11.938
+   ],
+   "M8 Nut-2": [
+    11.938,
+    11.938
+   ],
+   "M8x12 Shoulder-1": [
+    12.186,
+    12.186
+   ],
+   "M8x12 Shoulder-2": [
+    12.186,
+    12.186
+   ],
+   "RiserClamp-1": [
+    13.713,
+    13.713
+   ],
+   "Sear-1": [
+    13.221,
+    14.862
+   ],
+   "BoltHoldArm-1": [
+    14.994,
+    14.994
+   ],
+   "M3x8-1": [
+    15.622,
+    15.622
+   ],
+   "TriggerPivotPin-2": [
+    15.257,
+    17.303
+   ],
+   "SearRoller-1": [
+    17.88,
+    18.255
+   ],
+   "SearNeedle-2": [
+    19.55,
+    20.118
+   ],
+   "NutStopSleeve-1": [
+    18.398,
+    20.225
+   ],
+   "HandleMiddle-1": [
+    21.296,
+    21.296
+   ],
+   "NutV2-1": [
+    20.379,
+    22.524
+   ],
+   "25mm Limb Preload-4": [
+    47.521,
+    47.521
+   ],
+   "25mm Limb Preload-3": [
+    47.522,
+    47.522
+   ],
+   "BottomCylLimbRetainer-2": [
+    53.053,
+    53.053
+   ],
+   "BottomCylLimbRetainer-1": [
+    53.053,
+    53.053
+   ],
+   "TopCylLimbRetainer-3": [
+    53.795,
+    53.795
+   ],
+   "TopCylLimbRetainer-1": [
+    53.795,
+    53.795
+   ]
+  }
+ }
+}
