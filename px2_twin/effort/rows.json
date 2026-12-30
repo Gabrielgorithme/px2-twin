@@ -154,7 +154,7 @@
    "valid_for": "bolt shots, 25 000 cycles: linear in the string's load, from the solve at the string's first dry-fire peak, string 2630 / cable 2170 N",
    "active": true,
    "bolt_only": true,
-   "note": "CAD-RESYNC-LAST: the cam's worst spot over the shots: u 0.68 at the design case, margin 1.47 against the cams' 1.3 (string 940 N, its second swing: SHOT-SWING; 0.64 at 880 N). Taken from the string-peak solve, 20 % more per newton than the shot's own",
+   "note": "CAD-RESYNC-LAST: the cam's worst spot over the shots: u 0.68 at the design case, margin 1.47 against the cams' 1.3 (string 940 N, its second swing: SHOT-SWING; 0.64 at 880 N). Taken from the string-peak solve, 20 % more per newton than the shot's own. Every swing of a shot counted: margin 1.35; with ringing 1.18 (2 % damping) to 1.25 (5 %) against Gabriel's 1.3, not settled: the string's short spikes may be the bow model's own (SHOT-RING)",
    "derive": {
     "kind": "json_point",
     "stress": [
@@ -437,7 +437,7 @@
    "tag": "simulated (3D FE of the cam saved 12-24, then with Gabriel's dot; meshes 450 / 438 / 452 / 458 MPa)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the cable's load, from the solve at the cable's dry-fire peak, cable 5050 N",
    "active": true,
-   "note": "CAD-RESYNC-LAST: beside the governing round",
+   "note": "CAD-RESYNC-LAST: beside the governing round. u 0.995 at rule 28's 5050 N, 1.02 at the 5162 N of nine dry fires in ten (SHOT-SWING): the small permanent mark Gabriel accepted on the cams; rule 28's cable stays 5050 N (coordinator, 12-30)",
    "derive": {
     "kind": "json_point",
     "stress": [
@@ -3210,32 +3210,32 @@
    "cad_products": [
     "^Riser(Left|Right)$"
    ],
-   "check": "window end nearest the body, yield",
+   "check": "window corner by the body and the neighbour window's corner, yield",
    "load": "clamp_N",
    "mode": "scaled",
-   "k": 0.1025,
+   "k": 0.075710784,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 460.0,
    "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/dryfire/swing/posts/effort_src.json",
-   "source_key": "riser.window_MPa / riser.dry_clamp_N",
-   "tag": "simulated (his RiserLeft of 12-29 alone, linear, two densities 418.2 / 417.9 MPa; pushes from 30 dry fires on assumed inputs)",
+   "source_file": "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+   "source_key": "riser.dry_MPa / riser.dry_clamp_N",
+   "tag": "simulated (his RiserLeft of 12-30 alone, linear; two densities, MPa: window corner by the body 307 / 308; neighbour window's corner 309 / 307; pushes from 30 dry fires on assumed inputs)",
    "valid_for": "the shot and the dry fire only: at the push the limbs' root gives in nine dry fires of ten, 4380 N, set against the 4080 N of limb end load the page has; in a shot the fatigue row governs",
    "active": true,
-   "note": "POST-SWING: u 0.91 in a dry fire: over the 0.85 target, so not a pass (0.81 when it was judged at the limb end's 4080 N on FE-RISER2's 347.3 MPa at 3789 N): the limb's own weight adds to the push at its root. The riser taken as following at once. If it rings on its own stiffness with the bow's body held still, 0.99 to 1.20 by the stiffness, weight and damping assumed; a bow in the hands is freer, probably lower, about 0.8 to 0.95 in a two-weight estimate. This edge is pressed, not pulled",
+   "note": "CAD-RESYNC-RISER: u 0.67 at both corners in nine dry fires of ten (0.91 before the corner by the body went from R3 to R6 on 12-30); 0.74 in the highest of 30. The string's pull alone: the post's push comes at another instant (POST-SWING). The riser taken as following at once. If it rings on its own stiffness with the bow's body held still, 0.80, 0.82 with less damping, about 0.88 at the stiffest assumed (scaled); a bow in the hands is freer, probably lower. The corner by the body is pressed, its neighbour is in tension. The 10 mm pin's hole reads 0.77 with the pin as a smooth push, which reads high there: 0.55 in contact on the shape before",
    "derive": {
     "kind": "json_point",
     "stress": [
-     "docs/dryfire/swing/posts/effort_src.json",
+     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
      [
       "riser",
-      "window_MPa"
+      "dry_MPa"
      ]
     ],
     "load": [
-     "docs/dryfire/swing/posts/effort_src.json",
+     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
      [
       "riser",
       "dry_clamp_N"
@@ -3250,33 +3250,33 @@
    "cad_products": [
     "^Riser(Left|Right)$"
    ],
-   "check": "window end nearest the body, fatigue over 25 000 shots",
+   "check": "window corner by the body and the neighbour window's corner, fatigue over 25 000 shots",
    "load": "clamp_N",
    "mode": "scaled",
-   "k": 0.09411603,
+   "k": 0.07399752,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 338.0,
    "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/ballistics/shot_ring/effort_src.json",
-   "source_key": "riser.window_MPa / riser.shot_clamp_N",
-   "tag": "simulated (POST-SWING's four unit solves of RiserLeft with the R3 corner, two densities 136.6 / 136.6 MPa; pushes from 30 shots of 190 gr at the stiff cord, assumed inputs)",
+   "source_file": "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+   "source_key": "riser.shot_MPa / riser.shot_clamp_N",
+   "tag": "simulated (RISER-CORNER-CAD's four unit solves of the R6 shape in his CAD, two densities, MPa: window corner by the body 101 / 101; neighbour window's corner 107 / 107; pushes from 30 shots of 190 gr at the stiff cord, assumed inputs)",
    "valid_for": "bolt shots, 25 000 cycles: at the push the limbs' root gives in nine shots of ten, 1601 N, set against the 1451 N of limb end load the page has",
    "active": true,
    "bolt_only": true,
-   "note": "SHOT-RING: u 0.48 at the design case (0.47 at the limb end's load), judged at the push of the limbs' root, 1.10 times the limb end's. A shot does not make the riser ring up: on its own spring it gets less than held still. Every swing of a shot counted: 0.55 at the likely 2 % damping, 0.53 at 5 %, 0.65 on a riser that does not give. This is still the R3 corner; with the R6 of 12-30: 0.36, counted 0.41, and the neighbour window's corner 0.37, counted 0.42. Bow's body held still; weight and damping assumed",
+   "note": "CAD-RESYNC-RISER: u 0.38 at the design case (0.48 with the R3 corner), judged at the push of the limbs' root, 1.10 times the limb end's (SHOT-RING). A shot does not make the riser ring up: on its own spring it gets less than held still. Every swing of a shot counted: 0.42 at the likely 2 % damping, 0.41 at 5 %, 0.49 on a riser that does not give. The front 5 mm pin's hole, pushed by the post at another instant, has no row: 0.52, counted 0.53. Bow's body held still; weight and damping assumed",
    "derive": {
     "kind": "json_point",
     "stress": [
-     "docs/ballistics/shot_ring/effort_src.json",
+     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
      [
       "riser",
-      "window_MPa"
+      "shot_MPa"
      ]
     ],
     "load": [
-     "docs/ballistics/shot_ring/effort_src.json",
+     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
      [
       "riser",
       "shot_clamp_N"
@@ -3842,29 +3842,29 @@
    "check": "rear corner of the arm, yield",
    "load": "Ts_N",
    "mode": "scaled",
-   "k": 0.07108911,
+   "k": 0.070712871,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 460.0,
    "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/cad/CAD-RESYNC-BOW/effort_src.json",
+   "source_file": "docs/cad/CAD-RESYNC-RISER/effort_src.json",
    "source_key": "tensioner.rear_MPa / tensioner.Ts_N",
-   "tag": "simulated (two meshes, 359 / 359 MPa)",
+   "tag": "simulated (his Tensioner of 12-30, joint in contact, two meshes, 356 / 357 MPa)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the cable load",
    "active": true,
-   "note": "CAD-RESYNC-BOW: u 0.78 at 5050 N, the part's worst spot since the pocket under its middle is filled (TENSIONER-CHAMFER-CAD)",
+   "note": "CAD-RESYNC-RISER: u 0.78 at 5050 N on the shape of 12-30 (359 MPa before). The arm rings at 467 Hz: this spot 0.75 in nine dry fires of ten at 2 % damping, 0.78 with the cable 0.5 degree low (arm glued to its knob). The low edge of the same corner has its own row",
    "derive": {
     "kind": "json_point",
     "stress": [
-     "docs/cad/CAD-RESYNC-BOW/effort_src.json",
+     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
      [
       "tensioner",
       "rear_MPa"
      ]
     ],
     "load": [
-     "docs/cad/CAD-RESYNC-BOW/effort_src.json",
+     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
      [
       "tensioner",
       "Ts_N"
@@ -4292,30 +4292,30 @@
    "check": "rear corner of the arm, fatigue over 25 000 shots",
    "load": "Ts_N",
    "mode": "scaled",
-   "k": 0.07108911,
+   "k": 0.070712871,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 338.0,
    "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/cad/CAD-RESYNC-BOW/effort_src.json",
+   "source_file": "docs/cad/CAD-RESYNC-RISER/effort_src.json",
    "source_key": "tensioner.rear_MPa / tensioner.Ts_N",
-   "tag": "simulated (two meshes, 359 / 359 MPa)",
+   "tag": "simulated (his Tensioner of 12-30, joint in contact, two meshes, 356 / 357 MPa)",
    "valid_for": "bolt shots, 25 000 cycles: linear in the cable load",
    "active": true,
    "bolt_only": true,
-   "note": "CAD-RESYNC-BOW: u 0.32 at 1520 N; the knob hole's edge governs in a shot. SHOT-RING, simulated: the arm rings at 471 Hz: this spot 0.45 with every swing counted at 2 % damping, 0.39 at 5 %. The low edge of the same corner, which has no row, 0.88 and 0.62 at the shots' own cable load (1327 N), 1.01 and 0.71 brought up to 1520 N: over the 0.85 target at 2 %",
+   "note": "CAD-RESYNC-RISER: u 0.32 at 1520 N; the knob hole's edge governs in a shot. Every swing of the ringing arm counted: 0.38 at 2 % damping, 0.34 at 5 % (TENSIONER-EDGE-CAD). The low edge of the same corner has its own row",
    "derive": {
     "kind": "json_point",
     "stress": [
-     "docs/cad/CAD-RESYNC-BOW/effort_src.json",
+     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
      [
       "tensioner",
       "rear_MPa"
      ]
     ],
     "load": [
-     "docs/cad/CAD-RESYNC-BOW/effort_src.json",
+     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
      [
       "tensioner",
       "Ts_N"
@@ -4407,6 +4407,87 @@
      [
       "clamp",
       "dry_axle_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tensioner_low_edge",
+   "part": "tensioner",
+   "contract_parts": [],
+   "cad_products": [
+    "^Tensioner$"
+   ],
+   "check": "low edge of the arm's rear corner, yield",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.051584158,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+   "source_key": "tensioner.low_edge_MPa / tensioner.Ts_N",
+   "tag": "simulated (his Tensioner of 12-30, joint in contact, two meshes, 259 / 260 MPa; ringing: docs/dryfire/ring_parts, docs/ballistics/shot_ring/arm.py, assumed weight and damping)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the cable load",
+   "active": true,
+   "note": "CAD-RESYNC-RISER: u 0.57 at 5050 N following at once; ringing makes it the arm's worst spot. Dry fire, the arm ringing at 467 Hz, cable level, 2 % damping: 0.97 in nine of ten, 1.01 in the highest; 2 of 30 dry fires pass yield. With the cable 0.5 degree low, 15 of 30 do (1.09 in nine of ten). A hidden mark, no bend: known, left as is (coordinator, 12-30). 0.95 at 5 % damping. 25 000 shots with every swing counted, at 1520 N: 0.73 at 2 % damping, 0.57 at 5 %, 0.77 with the cable 0.5 degree low. Before 12-30: 1.45 ringing",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+     [
+      "tensioner",
+      "low_edge_MPa"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+     [
+      "tensioner",
+      "Ts_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tensioner_low_edge_fatigue",
+   "part": "tensioner",
+   "contract_parts": [],
+   "cad_products": [
+    "^Tensioner$"
+   ],
+   "check": "low edge of the arm's rear corner, fatigue over 25 000 shots",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.051584158,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 338.0,
+   "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+   "source_key": "tensioner.low_edge_MPa / tensioner.Ts_N",
+   "tag": "simulated (his Tensioner of 12-30, joint in contact, two meshes, 259 / 260 MPa; ringing: docs/dryfire/ring_parts, docs/ballistics/shot_ring/arm.py, assumed weight and damping)",
+   "valid_for": "bolt shots, 25 000 cycles: linear in the cable load",
+   "active": true,
+   "bolt_only": true,
+   "note": "CAD-RESYNC-RISER: u 0.23 at 1520 N following at once; ringing makes it the arm's worst spot. 25 000 shots with every swing counted, at 1520 N: 0.73 at 2 % damping, 0.57 at 5 %, 0.77 with the cable 0.5 degree low (1.03 before 12-30)",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+     [
+      "tensioner",
+      "low_edge_MPa"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+     [
+      "tensioner",
+      "Ts_N"
      ]
     ]
    }

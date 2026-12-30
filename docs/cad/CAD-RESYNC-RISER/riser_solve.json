@@ -68,6 +68,266 @@
    "change_pct": null,
    "equilibrium": true,
    "warnings": []
+  },
+  "latched": {
+   "key": "3d79c53193b349fb",
+   "loads": {
+    "post": 1143,
+    "cushion": 707,
+    "rear": 367,
+    "limb_end": 401,
+    "unit": "N per limb",
+    "source": "crown.json 'shot | full draw'"
+   },
+   "nodes": 110238,
+   "volume_mm3": 34666.5,
+   "peak_vm_MPa": 161.9,
+   "peak_at": [
+    -263.62,
+    71.38,
+    23.64
+   ],
+   "spots_MPa": {
+    "window corner by the body": [
+     17.2,
+     [
+      -289.6,
+      23.55,
+      21.21
+     ]
+    ],
+    "neighbour window's corner": [
+     25.7,
+     [
+      -277.13,
+      22.4,
+      21.34
+     ]
+    ],
+    "10 mm pin's hole (smooth push, reads high)": [
+     62.8,
+     [
+      -330.19,
+      65.05,
+      18.41
+     ]
+    ],
+    "front 5 mm pin's hole": [
+     161.9,
+     [
+      -263.62,
+      71.38,
+      23.64
+     ]
+    ]
+   },
+   "held_edge_not_read": [
+    143.6,
+    [
+     -306.17,
+     17.83,
+     22.99
+    ]
+   ],
+   "converged": true,
+   "change_pct": -0.042690180449361355,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "shot": {
+   "key": "f6c9030001393b6a",
+   "loads": {
+    "post": 1308.0,
+    "cushion": 720,
+    "rear": 392,
+    "limb_end": 582,
+    "unit": "N per limb",
+    "source": "crown.json 'shot | after release, 0.76 ms'"
+   },
+   "nodes": 110060,
+   "volume_mm3": 34666.4,
+   "peak_vm_MPa": 192.6,
+   "peak_at": [
+    -263.78,
+    71.42,
+    23.42
+   ],
+   "spots_MPa": {
+    "window corner by the body": [
+     32.9,
+     [
+      -287.65,
+      25.99,
+      26.32
+     ]
+    ],
+    "neighbour window's corner": [
+     36.5,
+     [
+      -277.06,
+      22.41,
+      21.55
+     ]
+    ],
+    "10 mm pin's hole (smooth push, reads high)": [
+     89.7,
+     [
+      -330.19,
+      65.05,
+      18.41
+     ]
+    ],
+    "front 5 mm pin's hole": [
+     192.6,
+     [
+      -263.78,
+      71.42,
+      23.42
+     ]
+    ]
+   },
+   "held_edge_not_read": [
+    92.4,
+    [
+     -306.22,
+     17.71,
+     23.01
+    ]
+   ],
+   "converged": true,
+   "change_pct": -0.10743930054613093,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "dry_b": {
+   "key": "efa9c436790935a5",
+   "loads": {
+    "post": 449.0,
+    "cushion": 591.0,
+    "rear": 0.0,
+    "limb_end": 2190.0,
+    "unit": "N per limb",
+    "source": "docs/dryfire/swing/posts/load.json pull_nine_in_ten"
+   },
+   "nodes": 205655,
+   "volume_mm3": 34657.7,
+   "peak_vm_MPa": 352.7,
+   "peak_at": [
+    -330.11,
+    64.67,
+    18.41
+   ],
+   "spots_MPa": {
+    "window corner by the body": [
+     307.6,
+     [
+      -287.85,
+      25.47,
+      26.26
+     ]
+    ],
+    "neighbour window's corner": [
+     308.9,
+     [
+      -278.32,
+      23.44,
+      26.0
+     ]
+    ],
+    "10 mm pin's hole (smooth push, reads high)": [
+     352.7,
+     [
+      -330.11,
+      64.67,
+      18.41
+     ]
+    ],
+    "front 5 mm pin's hole": [
+     223.5,
+     [
+      -264.35,
+      71.69,
+      21.56
+     ]
+    ]
+   },
+   "held_edge_not_read": [
+    1336.1,
+    [
+     -306.17,
+     17.83,
+     22.99
+    ]
+   ],
+   "converged": null,
+   "change_pct": null,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "dry_d": {
+   "key": "6da3524f9cc5896b",
+   "loads": {
+    "post": 449.0,
+    "cushion": 591.0,
+    "rear": 0.0,
+    "limb_end": 2190.0,
+    "unit": "N per limb",
+    "source": "docs/dryfire/swing/posts/load.json pull_nine_in_ten"
+   },
+   "nodes": 147892,
+   "volume_mm3": 34672.1,
+   "peak_vm_MPa": 338.1,
+   "peak_at": [
+    -329.89,
+    64.54,
+    18.42
+   ],
+   "spots_MPa": {
+    "window corner by the body": [
+     293.8,
+     [
+      -288.07,
+      25.15,
+      26.24
+     ]
+    ],
+    "neighbour window's corner": [
+     307.3,
+     [
+      -278.29,
+      23.4,
+      26.0
+     ]
+    ],
+    "10 mm pin's hole (smooth push, reads high)": [
+     338.1,
+     [
+      -329.89,
+      64.54,
+      18.42
+     ]
+    ],
+    "front 5 mm pin's hole": [
+     209.4,
+     [
+      -264.33,
+      71.66,
+      25.6
+     ]
+    ]
+   },
+   "held_edge_not_read": [
+    1328.9,
+    [
+     -306.17,
+     17.83,
+     22.99
+    ]
+   ],
+   "converged": null,
+   "change_pct": null,
+   "equilibrium": true,
+   "warnings": []
   }
  }
 }

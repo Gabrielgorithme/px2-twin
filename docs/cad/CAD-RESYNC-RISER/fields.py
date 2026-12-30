@@ -21,6 +21,10 @@ J = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))  # noqa: E731
 EVENT = {"latched": "bow latched", "shot": "design shot (190 gr, limb E 37)", "dry": "one dry fire"}
 
 
+HOLD = {"where": "corner of the seat the body grips", "at_B": [-306.17, 17.83, 23.0], "radius_mm": 3.0,
+        "note": "the model holds this seat rigidly, so the stress at its edge has no limit (1331 MPa in the dry fire, finer mesh 1336) and is not read; judged a support effect, not proven (docs/handoffs/RISER-CORNER-CAD.md)"}
+
+
 def mine(e):
     return e["part"] in PARTS
 
@@ -63,6 +67,7 @@ def entries():
                 src += how + ". Left out: the M5's and M4s' own squeeze"
             head = "one dry fire, the string's pull alone (nine of ten pull less; the post's push comes at another instant)" if k == "dry" else EVENT[k]
             e.update(fe_key=c["key"], source=src, load=f"{head}, per limb: post {q['post']:.0f} N, along the limb {q['limb_end']:.0f} N, rear holder {q['rear']:.0f} N, cushion {q['cushion']:.0f} N; hardest cushion (assumed)")
+            e["not_converged"] = [HOLD]
             e["scaling"].update(ref_load_N=2.0 * q["limb_end"], ref_source=f"docs/cad/{TASK}/riser_solve.json")
         print(e["part"], e["load_case"], was, "->", e["fe_key"])
     twin_text = MAN.read_text(encoding="utf-8")
