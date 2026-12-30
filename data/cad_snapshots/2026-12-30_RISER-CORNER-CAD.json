@@ -1,0 +1,47 @@
+{
+ "task": "RISER-CORNER-CAD",
+ "date": "2026-12-30",
+ "label": "simulated (read from the CAD, SolidWorks 2025)",
+ "approval": "geometry for margin without asking (rule of 12-21); spec run2/specs/RISER-CORNER-CAD.md; coordinator's go after the rehearsal, 12-30",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2026-12-29_CAD-RESYNC-BOW_run2_round4.zip"
+ },
+ "changed_files": {
+  "Components/RiserLeft.SLDPRT": {
+   "before": "f33cf35e167d82becb89d0b392b72fefd857963264d0ecfea78fa228b841ac10",
+   "after": "252e1078c7810e03a31e2c00146f9bacb424dd67f76e10a0654bd78f291a5f8b"
+  },
+  "Components/RiserRight.SLDPRT": {
+   "before": "f34565d3ad0027d07be15497cf4a5c714cfc6cb56f8bea7e4519c7d62684dfd9",
+   "after": "5b633df7a860de82c1c147717a941d1b158ca8132016e8ce144238aefcd0db8d"
+  },
+  "Components/RiserStock.SLDPRT": {
+   "before": "cc59c11c9bdb78147f233ca480ce3137b450dd2cbe623b1c2ad78f4a939606d2",
+   "after": "3af17007d033dc0fbdda6774dd7f3ee9998a37ac40bad08352eed84284b2d623"
+  }
+ },
+ "dimensions_mm": {
+  "BodyCorner_R@Sketch4 (RiserStock)": {
+   "before": "3.0, shared with the other window corners",
+   "after": 6.0
+  }
+ },
+ "volumes_mm3": {
+  "RiserStock": {
+   "before": 34400.608,
+   "after": 34554.557
+  },
+  "RiserLeft": {
+   "before": 34400.608,
+   "after": 34554.557,
+   "mass_g": 97.098
+  },
+  "RiserRight": {
+   "before": 34400.92,
+   "after": 34554.817,
+   "mass_g": 97.099
+  }
+ },
+ "rebuild_errors": 0,
+ "files_compared": 215
+}
