@@ -352,10 +352,17 @@ def _rel(a, b) -> float:
 
 
 # PLAY-EDGES (TOY-FE-SHOT's auditor, 12-22): READ_JS leaves out a part still loading, so a part that stays grey through the
-# shot was not seen. After settle() the four parts the shot loads through several cases are there, drawn from all of them
-# (the risers: mode 2, two solves added up). The rear holders' joint can slip since 12-27, so their shot is one solve of the
-# whole event: mode 1 (HOLDER-PINHOLE, CAD-RESYNC-MOUNT)
-SHOT_PARTS = {"RiserLeft#1": 2, "RiserRight#1": 2, "RearLimbHolder#1": 1, "RearLimbHolder#2": 1}
+# shot was not seen. After settle() the four parts the shot loads through several cases are there, each drawn from one solve of
+# the whole event: mode 1. The rear holders since 12-27, their joint can slip (HOLDER-PINHOLE, CAD-RESYNC-MOUNT); the risers
+# since 12-29, before from two solves added up, mode 2: four pushes act on them that don't grow together (CAD-RESYNC-BOW)
+SHOT_PARTS = {"RiserLeft#1": 1, "RiserRight#1": 1, "RearLimbHolder#1": 1, "RearLimbHolder#2": 1}
+
+
+def two_load_parts() -> list[str]:
+    """The parts the manifest has a live two-load (superposition) field of: none since the risers' of 12-29 (CAD-RESYNC-BOW)."""
+    from tools.fe import twin
+
+    return sorted(e["part"] for e in twin.manifest_entries() if (e.get("scaling") or {}).get("mode") == "superposition")
 
 
 def _shot_parts_missing(parts: dict) -> dict:
@@ -494,7 +501,7 @@ def test_toy_fe(twin_server):
     for key in (BUILD, f"{BUILD}_dry"):
         r = report[key]
         assert r["n"] > 200 and r["nFields"] > 50 and r["nCmp"] == r["n"] * r["nFields"], key
-        assert {"linear", "moving", "superposition", "none"} <= set(r["modes"]), r["modes"]
+        assert set(r["modes"]) == {"linear", "moving", "none"} | ({"superposition"} if two_load_parts() else set()), r["modes"]
         assert r["nBad"] == 0, (key, r["bad"])
         assert r["worst"] <= TOL, (key, r["worst"])
         assert r["nPickBad"] == 0, (key, r["pickBad"])
@@ -522,7 +529,8 @@ def test_toy_fe(twin_server):
     assert _shot_parts_missing(P["shot_running_2"]["parts"]) == {}, _shot_parts_missing(P["shot_running_2"]["parts"])
     assert th["Sear#1"]["entry"]["scale"] != co["Sear#1"]["entry"]["scale"], (th["Sear#1"], co["Sear#1"])
     sr = P["shot_running_2"]["parts"]
-    assert sr["RiserLeft#1"]["mode"] == 2 and sr["RiserLeft#1"]["entry"]["status"] in ("scaled", "past_yield"), sr.get("RiserLeft#1")
+    # one solve of the shot, following clamp_N: the page says "approximate" (two solves and "scaled" until 12-29, SHOT_PARTS)
+    assert sr["RiserLeft#1"]["mode"] == 1 and sr["RiserLeft#1"]["entry"]["status"] == "approximate", sr.get("RiserLeft#1")
     assert sr["Sear#1"]["entry"]["status"] == "unloaded", sr.get("Sear#1")
     # 5. Weak point during the ring-down: the risers' drawn state is the timeline's at the same instant and swings with it
     for run, q in report["weak_ring"].items():
@@ -724,7 +732,7 @@ SHOT_PROGRAMS_JS = r"""(async (gr) => {
   const modes = () => Object.values(fe.state).filter((s) => s.kind === "fe").map((s) => s.feMode);
   const twoLoad = Object.values(fe.byId).filter((f) => f.scaling?.mode === "superposition");
   t.pause(true); t.queueDraw(true); t.reset("cocked");
-  const ahead = () => twoLoad.length && twoLoad.every((f) => fe.shownData(f)?.basis) && Object.values(fe.state).every((s) => s.kind !== "loading");
+  const ahead = () => twoLoad.every((f) => fe.shownData(f)?.basis) && Object.values(fe.state).every((s) => s.kind !== "loading");
   for (let k = 0; k < 1200 && !ahead(); k++) { t.frame(0.02); t.renderNow(); await wait(50); }
   mark("ahead");
   const out = { two_load: twoLoad.length, ahead: ahead(), modes_cocked: [...new Set(modes())].sort(), cocked: [...progs().values()].sort() };
@@ -776,16 +784,16 @@ def test_no_fe_program_is_first_built_during_a_shot(twin_server):
     finally:
         hb.close()
     print(json.dumps(got))
-    # the two-load fields are the ones the manifest has live: both risers. The rear holders' two were the other ones until
-    # 12-27; their joint can slip now, so each event is solved at its own loads and nothing is added up (HOLDER-PINHOLE)
-    from tools.fe import twin
-
-    two_load = sorted(e["part"] for e in twin.manifest_entries() if (e.get("scaling") or {}).get("mode") == "superposition")
-    assert two_load == ["RiserLeft#1", "RiserRight#1"]
+    # the two-load fields are the ones the manifest has live: none. The rear holders' two went on 12-27 (their joint can slip,
+    # HOLDER-PINHOLE), the risers' two on 12-29 (one solve per event, CAD-RESYNC-BOW). Should one come back, its program
+    # (px2-fe-2) must be built before the bolt is loaded and be drawn in the shot, as before
+    two_load = two_load_parts()
+    assert two_load == []
+    want = ["px2-fe-1", "px2-fe-1m"] + (["px2-fe-2"] if two_load else [])
     for gr, r in got.items():
         assert r["two_load"] == len(two_load) and r["ahead"] and r["fired"], (gr, r)
         assert 2 not in r["modes_cocked"], (gr, r)  # the two-load field was not drawn before the shot
-        assert r["cocked"] == ["px2-fe-1", "px2-fe-1m", "px2-fe-2"], (gr, r)  # built before the bolt is loaded
+        assert r["cocked"] == want, (gr, r)  # built before the bolt is loaded
         assert r["built_after_break"] == [], (gr, r)
         assert len(r["end"]) <= 4, (gr, r)
-    assert 2 in got["250"]["modes_shot"], got["250"]  # and the shot does draw it
+    assert (2 in got["250"]["modes_shot"]) == bool(two_load), got["250"]  # and the shot does draw it

@@ -599,10 +599,10 @@ STATES_JS = r"""(async () => { const { t, S, run, pull, lever, see, settle, cock
   await cock(250); o.latched = see();
   pull(1); o.stowed = see();
   await cock(250); letGo(8.5); pull(1); o.near_stop = see();                         // let go a little above the stop
-  await cock(100); letGo(7.3); pull(2); o.light_above = see();                       // a light bolt: its string swings over the carriage
-  letGo(5); pull(1); o.light_then = see();                                           // pushed home, shot again, no Reset
-  t.reset('cocked'); forget(100); await cock(100, false); letGo(8.5); pull(0); o.light_wait = see();   // its run not here yet:
-  await settle(refused); run(1); o.light_late = see(); letGo(5); pull(1); o.light_late_then = see();  // judged when it comes
+  await cock(400); letGo(7.3); pull(2); o.over_above = see();                        // a bolt whose string swings over the carriage's hump
+  letGo(5); pull(1); o.over_then = see();                                           // pushed home, shot again, no Reset
+  t.reset('cocked'); forget(400); await cock(400, false); letGo(8.5); pull(0); o.over_wait = see();   // its run not here yet:
+  await settle(refused); run(1); o.over_late = see(); letGo(5); pull(1); o.over_late_then = see();  // judged when it comes
   await cock(250); letGo(12); pull(0); o.above_break = see(); run(2); o.above = see();   // the carriage in the way
   o.above_grab = grab(); letGo(5); pull(1); o.above_then = see();                    // pushed home, shot again, no Reset
   t.reset('cocked'); forget(250); S.mode = 'down'; await cock(250, false); S.calls = 0; pull(1); o.down_wait = see();
@@ -626,10 +626,11 @@ STATES_JS = r"""(async () => { const { t, S, run, pull, lever, see, settle, cock
 # carriage under the drawn bolt's own outline (its lowest point at each y, swept forward), at the highest limit. The string:
 # from its surface to the carriage, wherever it passes (x up to its farthest forward point) in the whole height band the
 # drawn string moves in (a lower bound). That band is the same for every run (z 25.0 to 25.5); what differs is how far
-# forward the string swings. Dry (x +114) and at 100 gr (x +33) it passes over the carriage's hump; at 250 gr (x -24) only
-# over its low rear edge. edge_mm: a string that reaches just as far as CLEAR_FRONT_X, with the lever at CLEAR_DEG
+# forward the string swings. Dry (x +114) and at 400 gr (x -6) it passes over the carriage's hump; at 250 gr (x -20) only
+# over its low rear edge. The bolt over the hump was 100 gr (x +33) until the limb tips got 15 g lighter on 12-29: its string now
+# stops at x -27, and of the ten bolts tried from 100 to 400 gr only 400 passes CLEAR_FRONT_X (CAM-FACTOR-TEST). edge_mm: a string that reaches just as far as CLEAR_FRONT_X, with the lever at CLEAR_DEG
 CLEAR_JS = r"""(async () => { const { t, cock } = PSS, A = PX2V.anim, M = await import('/web/3d/toy/mode.js'), ctl = t.shotCtl;
-  await cock(null); await cock(100); await cock(250);
+  await cock(null); await cock(400); await cock(250);
   const V = A.rigid.carriage.nodes[0].mesh.position.constructor, live = { sample: { shapes: {}, poses: {}, scalars: {}, notes: [], forces: [] }, payload: { bowSerial: 0 }, bowOn: null };
   const swept = {};
   for (const [key, P] of ctl.packs) { const s = swept[key] = { x: -1e9, z0: 1e9, z1: -1e9 }; ctl.run = { key, phase: 'run', t: 0, w: 0 };
@@ -652,7 +653,7 @@ CLEAR_JS = r"""(async () => { const { t, cock } = PSS, A = PX2V.anim, M = await 
 def test_every_break_shoots_or_says_why(twin_server):
     base = twin_server
     ea = float(json.loads(_get(base, f"/api/twin/run_info?build={BUILD}")[0])["ea_kN"]["default"])
-    for g in (100, 250, None):
+    for g in (400, 250, None):
         _get(base, f"/api/twin/toy_pack?build={BUILD}&part=shot&bolt_gr={_label(g)}&ea_kN={ea}")
     hb = Headless(BROWSER, 1600, 1000, GPU, QUIET_FLAGS, tag="px2toyss_")
     try:
@@ -685,11 +686,11 @@ def test_every_break_shoots_or_says_why(twin_server):
         return (q["holder"] == "nut" and q["F"] == latch0["F"] and abs(q["string_moved_mm"] - held) < 1e-9 and abs(q["nut"] - latch0["nut"]) < 1
                 and not q["replay_ms"] and q["lever_free"] is True and words in (q["say"] or ""))
 
-    for k in ("stowed", "near_stop", "light_then", "light_late_then", "above_then", "down_then", "one_error", "wait_then", "no_constants", "second", "dry_home"):
+    for k in ("stowed", "near_stop", "over_then", "over_late_then", "above_then", "down_then", "one_error", "wait_then", "no_constants", "second", "dry_home"):
         check(k, shoots(s[k]))
-    for k in ("light_above", "light_late"):
+    for k in ("over_above", "over_late"):
         check(k, nothing_fired(s[k], "Push the lever fully home, then shoot"))
-    check("light_wait", nothing_fired(s["light_wait"], "Loading this shot"))
+    check("over_wait", nothing_fired(s["over_wait"], "Loading this shot"))
     check("above", nothing_fired(s["above"], "Push the lever fully home, then shoot"))
     check("dry_above", nothing_fired(s["dry_above"], "Push the lever fully home, then shoot"))
     check("above_break", nothing_fired(s["above_break"], "not fully home"))
@@ -707,9 +708,9 @@ def test_every_break_shoots_or_says_why(twin_server):
     assert not bad, json.dumps(bad, indent=1)
     assert clear and clear["bolt_mm"] >= 1.0 and clear["edge_mm"] >= 1.0, clear
     q = clear["runs"]
-    assert (q["250gr"]["deg"], q["100gr"]["deg"], q["dry"]["deg"]) == (clear["deg"], clear["over_deg"], clear["dry_deg"]), clear
+    assert (q["250gr"]["deg"], q["400gr"]["deg"], q["dry"]["deg"]) == (clear["deg"], clear["over_deg"], clear["dry_deg"]), clear
     for r in q.values():
         assert clear["stop"] < r["deg"] and r["string_mm"] >= 1.0 and abs(r["front_x"] - r["page_front_x"]) < 0.1, clear
     assert q["dry"]["front_x"] > 0, clear
-    # the levers let go above the stop stand where they were put: under 250 gr's limit, over 100 gr's
-    assert clear["over_deg"] < s["light_above"]["lever"] < s["near_stop"]["lever"] <= clear["deg"], clear
+    # the levers let go above the stop stand where they were put: under 250 gr's limit, over 400 gr's
+    assert clear["over_deg"] < s["over_above"]["lever"] < s["near_stop"]["lever"] <= clear["deg"], clear

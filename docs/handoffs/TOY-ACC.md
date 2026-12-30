@@ -49,7 +49,6 @@ T-state is 0.1 % of the quantity's scale over the timeline:
 
 | # | cause |
 |---|---|
-| E1 | The string's load on the hooks at the rear stop: Play reads its hooks table, the timeline's channel the hand-over table's first pose. Two solves of the same state, 0.17 % apart. (Until TIMELINE-GAPS, 2026-12-23, this row was the hooks curve against the timeline's nut-seat curve, up to 5 %: the timeline now cocks on Play's hooks table.) |
 | E3 | Display convention: the timeline clamps the latch travel at its 40 mm window; Play reports the travel itself (up to 143 mm). The same quantity, not clamped in Play. |
 | E4 | The timeline's return loop sweeps the trigger from its last pose after the shot (resting on the open sear's roller, by the outlines) back to its start over the rest samples; Play's rest state shows latch_contact's open pose. |
 | E6 | Different trigger pull models: the timeline shows the largest-pull model, Play's finger uses the trigger pack's statics_flat model (play_model). |
@@ -57,7 +56,6 @@ T-state is 0.1 % of the quantity's scale over the timeline:
 
 | # | quantity | largest difference (Play minus timeline), segment by segment |
 |---|---|---|
-| E1 | `scalar.string_on_carriage_N` | `latch/ease_off` -0.703 N |
 | E3 | `scalar.latch_t_mm` | `draw/draw` +104 mm; `stow/return_cocked` +103 mm |
 | E4 | `pose.trigger.angle_deg` | `return/rest` -0.0813 deg |
 | E6 | `force.trigger_finger` | `trigger_pull/trigger_pull` -0.550 N |
@@ -70,6 +68,11 @@ These samples are not compared:
 - the shot samples after 20 ms of ring-down: outside the window the acceptance names.
 
 The walk compares the shot at the timeline's own bolt (250 gr) and EA, read from the page's timeline.
+
+## E1 out of the table (12-30, CAM-FACTOR-TEST)
+The string's load on the hooks at the rear stop, -0.703 N, is gone: the two sides now differ by 0.00004 N on 395.4 N. The draw's carriage
+seat ended at |y| 5.9 and the hand-over's (`string_handover.TEETH_EDGE_Y_B`) at 6.0; CAD-RESYNC-BOW set the draw's to 6.0 from the CAD of 12-29,
+so both solve the same string path. Any difference there over 0.40 N (0.1 %) fails the test again.
 
 ## Sizes re-measured on today's CAD (12-25)
 After CAD-RESYNC-LAST (heavier cams, axles and closer as in his CAD): E1 -0.702 -> -0.703 N (measured 0.7027), E6 -0.548 -> -0.550 N (0.5496). Same causes,

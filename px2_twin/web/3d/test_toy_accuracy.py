@@ -115,7 +115,8 @@ def test_handoff_tables():
     for head in ("## Exception table", "## Marker table", "## Decisions"):
         assert head in txt, head
     ex = _exceptions()
-    assert len({r["id"] for r in ex}) >= 5 and all(r["sizes"] and all(v > 0 for v in r["sizes"].values()) and r["cause"] for r in ex), ex
+    # five causes until 12-30: E1 is gone, both sides solve the string on the same carriage seat since 12-29 (CAM-FACTOR-TEST)
+    assert len({r["id"] for r in ex}) >= 4 and all(r["sizes"] and all(v > 0 for v in r["sizes"].values()) and r["cause"] for r in ex), ex
     assert not [r for r in ex if "cushion" in r["key"]], "Play's cushions follow the timeline's law: no exception"
     # since TIMELINE-GAPS the timeline cocks on Play's own hooks table: no bow or lever load may differ while drawing or
     # closing (TOY-ACC's spec: with D4 taken, T-state is demanded there too)

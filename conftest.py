@@ -14,6 +14,10 @@ Second job: the `slow` marker. tests/slow_tests.txt lists the slowest tests (nod
 runs everything on the periodic full suite, so a slow test still guards main, only less often. Your own targeted
 tests always run in full. A test can also carry `@pytest.mark.slow` itself.
 
+A test that checks a part against the CAD by hash is never marked slow, listed or not (12-30): the cam's fatigue test was red
+for a day unseen, because its whole file is listed. It is known by its own text (CAD_PIN_WORDS) or by `@pytest.mark.cad_pin`;
+its file must name derived.json, which every CAD resync rewrites, so the merge picks the file (tests/test_slow_list.py).
+
 Third job (audit P-E, 2026-12-21): three more sets, each a list beside slow_tests.txt, read the same way; why each test
 is in a set, and how to move it back, is in TEST_SETS.md at the repo root.
 - `nightly` (tests/nightly_tests.txt): skipped unless PX2_RUN_NIGHTLY=1, `-m` names nightly, or the test is named on
@@ -28,6 +32,7 @@ Fifth job: PX2_TEST_TERSE=1 (set by run2 for worker sessions) trims the output f
 
 from __future__ import annotations
 
+import inspect
 import os
 
 import pytest
@@ -67,7 +72,22 @@ def slow_ids(path: str = SLOW_LIST) -> set[str]:
     return {r.replace("\\", "/") for r in rows if r}
 
 
+CAD_PIN_WORDS = ("derived.json", "load_manifest(")  # the record of each CAD file's hash, and its reader (px2_twin/cad_stale.py)
+
+
+def cad_pin(item) -> bool:
+    """The test ties something to the CAD by hash: by its marker, or its own source names the hash record."""
+    if item.get_closest_marker("cad_pin"):
+        return True
+    try:
+        text = inspect.getsource(item.function)
+    except (AttributeError, OSError, TypeError):
+        return False
+    return any(w in text for w in CAD_PIN_WORDS)
+
+
 def pytest_configure(config):
+    config.addinivalue_line("markers", "cad_pin: checks a part against today's CAD; never slow, so every merge that takes its file runs it")
     config.addinivalue_line("markers", "slow: long test; skipped by the merge train's quick runs (tests/slow_tests.txt)")
     config.addinivalue_line("markers", "nightly: runs only in the nightly full run or on an idle PC (tests/nightly_tests.txt)")
     config.addinivalue_line("markers", "smoke_browser: browser smoke set run at merge for UI/twin/toy branches "
@@ -117,7 +137,7 @@ def pytest_collection_modifyitems(config, items):
     run_nightly = nightly_runs(config)
     skip_nightly = pytest.mark.skip(reason="nightly only (tests/nightly_tests.txt; PX2_RUN_NIGHTLY=1 or name the test to run it)")
     for item in items:
-        if ids and listed(item.nodeid, ids):
+        if ids and listed(item.nodeid, ids) and not cad_pin(item):
             item.add_marker(pytest.mark.slow)
         for name, set_ids in sets.items():
             if set_ids and listed(item.nodeid, set_ids):

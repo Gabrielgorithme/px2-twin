@@ -1007,13 +1007,13 @@
   },
   {
    "assembly": "^A\\. Arm$",
-   "product": "^3x33 Dowel$",
+   "product": "^(3x33 Dowel|3x31\\.4 Dowel)$",
    "group": "static",
    "role": "lever_pivot_pin"
   },
   {
    "assembly": "^A\\. Arm$",
-   "product": "^(PlateArm|PlateArm_ ?M|ArmSpacer|M3x25)$",
+   "product": "^(PlateArm|PlateArm_ ?M|ArmSpacer|M3x25|Magnet 6x2 N52)$",
    "group": "lever",
    "role": null
   },
@@ -1145,7 +1145,7 @@
   },
   {
    "assembly": "^A\\. Slider$",
-   "product": "^(SliderBody_MidPlate2|SliderBody_MidPlateV2|SliderBody_OutPlateV2|MirrorSliderBody_MidPlateV2|MirrorSliderBody_OutPlateV2|FrontSpacer|BoltGuide|FrontLock|M3x25|M3 Nut|TriggerSpringSupport|IgliCoating)$",
+   "product": "^(SliderBody_MidPlate2|SliderBody_MidPlateV2|SliderBody_OutPlateV2|MirrorSliderBody_MidPlateV2|MirrorSliderBody_OutPlateV2|FrontSpacer|BoltGuide|FrontLock|Magnet 6x2 N52|Magnet 10x3x2 N52|M3x25|M3 Nut|TriggerSpringSupport|IgliCoating)$",
    "group": "static",
    "role": null
   },
