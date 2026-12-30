@@ -170,6 +170,12 @@ def main() -> dict:
                                    window_u={k: round(w[k] / Y7, 2) for k in ("median", "p90", "high")}, rear_holder_u={k: round(pin["hole_vm"] * on_pin(top("riser_gets")[k]) / Y7, 2) for k in ("median", "p90", "high")},
                                    riser_10mm_hole_u={k: round(pin["riser_vm"] * on_pin(top("riser_gets")[k]) / Y7, 2) for k in ("median", "p90", "high")},
                                    valid_to_ms_least=min(v["valid_to_ms"] for v in rs.values()), energy_off_J_most=max(v["energy_off_J"] for v in rs.values()))
+    cure = J("docs/dryfire/swing/posts/riser.json").get("cure", {})
+    if "R3a" in cure and "rings" in out:      # each radius against R3 drawn the same way, taken off the CAD's own reading
+        out["cure"] = {n: dict(MPa=c["peak_vm_MPa"], of_R3=round(c["peak_vm_MPa"] / cure["R3a"]["peak_vm_MPa"], 3)) for n, c in cure.items()}
+        for c in out["cure"].values():
+            c["window_u"] = {"nine_in_ten": round(out["parts_u"]["riser, window end"]["nine_in_ten"] * c["of_R3"], 2), "highest": round(out["parts_u"]["riser, window end"]["highest"] * c["of_R3"], 2),
+                             **{f"rings, {k}, nine_in_ten": round(out["rings"][k]["window_u"]["p90"] * c["of_R3"], 2) for k in ("riser", "free") if k in out["rings"]}}
     src(out, pin["hole_vm"] * on_pin(L["root_P"]["p90"]))
     (HERE / "load.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     return out
@@ -181,5 +187,5 @@ if __name__ == "__main__":
     o = main()
     for k in KEYS:
         print(k, o["runs"][k], "again", o["again"][k])
-    for k in ("latched", "post_vs_limb_end_correlation", "along_the_root_means", "riser_MPa", "parts_u", "rings", "post_push_at_u_0_85"):
-        print(k, json.dumps(o[k], indent=0) if k in ("parts_u", "rings") else o[k])
+    for k in ("latched", "post_vs_limb_end_correlation", "along_the_root_means", "riser_MPa", "parts_u", "rings", "cure", "post_push_at_u_0_85"):
+        print(k, json.dumps(o[k], indent=0) if k in ("parts_u", "rings", "cure") else o[k])

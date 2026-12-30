@@ -10,7 +10,6 @@
    25.48
   ],
   "equilibrium": true,
-  "where": "winder",
   "warnings": []
  },
  "post_a": {
@@ -23,7 +22,6 @@
    24.37
   ],
   "equilibrium": true,
-  "where": "winder",
   "warnings": []
  },
  "rear_a": {
@@ -36,7 +34,6 @@
    23.02
   ],
   "equilibrium": true,
-  "where": "winder",
   "warnings": []
  },
  "cushion_a": {
@@ -49,7 +46,6 @@
    26.0
   ],
   "equilibrium": true,
-  "where": "winder",
   "warnings": []
  },
  "along_b": {
@@ -62,7 +58,6 @@
    25.87
   ],
   "equilibrium": true,
-  "where": "winder",
   "warnings": []
  },
  "post_b": {
@@ -75,7 +70,6 @@
    22.85
   ],
   "equilibrium": true,
-  "where": "winder",
   "warnings": []
  },
  "rear_b": {
@@ -88,7 +82,6 @@
    23.03
   ],
   "equilibrium": true,
-  "where": "winder",
   "warnings": []
  },
  "cushion_b": {
@@ -101,7 +94,6 @@
    26.0
   ],
   "equilibrium": true,
-  "where": "winder",
   "warnings": []
  },
  "along60_a": {
@@ -114,7 +106,6 @@
    25.54
   ],
   "equilibrium": true,
-  "where": "winder",
   "warnings": []
  },
  "along60_b": {
@@ -127,7 +118,63 @@
    25.87
   ],
   "equilibrium": true,
-  "where": "winder",
   "warnings": []
+ },
+ "cure": {
+  "R3a": {
+   "key": "cf62559ec401c6bc",
+   "nodes": 123578,
+   "peak_vm_MPa": 410.1,
+   "peak_at": [
+    -285.65,
+    24.11,
+    24.93
+   ],
+   "h_at_peak": 0.325
+  },
+  "R5a": {
+   "key": "f2ac9f7cfba3b7b8",
+   "nodes": 140354,
+   "peak_vm_MPa": 322.4,
+   "peak_at": [
+    -287.19,
+    24.92,
+    25.67
+   ],
+   "h_at_peak": 0.332
+  },
+  "R7a": {
+   "key": "840d0f5533ecd216",
+   "nodes": 158702,
+   "peak_vm_MPa": 265.0,
+   "peak_at": [
+    -288.65,
+    25.82,
+    26.02
+   ],
+   "h_at_peak": 0.34
+  },
+  "R6a": {
+   "key": "394cd068375d6bdd",
+   "nodes": 149875,
+   "peak_vm_MPa": 296.7,
+   "peak_at": [
+    -285.82,
+    28.42,
+    27.0
+   ],
+   "h_at_peak": 0.406
+  },
+  "R6b": {
+   "key": "b59807d01686501e",
+   "nodes": 146093,
+   "peak_vm_MPa": 302.6,
+   "peak_at": [
+    -285.5,
+    27.91,
+    27.0
+   ],
+   "h_at_peak": 0.211
+  }
  }
 }

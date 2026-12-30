@@ -1,6 +1,6 @@
 """POST-SWING: the riser half under each of the limbs' four pushes alone, so that any instant of a dry fire can be added up from them.
 
-    python -m docs.dryfire.swing.posts.riser [a] [b]      a coarse, b fine; writes riser.json (keys) -- solves on Winder
+    python -m docs.dryfire.swing.posts.riser [a] [b]      a coarse, b fine; writes riser.json (keys)
 
 Same part, supports and way of loading as docs/cad/CAD-RESYNC-BOW/limb_root_solve.py `riser_case` (his RiserLeft of 12-29, linear, held where body and clamp grip it), but one
 push at a time, 1000 N per limb, on one mesh: `along`, `post`, `rear`, `cushion`; `along60`, only to compare: the pin's old share. Mesh set by hand at the four spots that matter instead of by the solver's own search,
@@ -94,6 +94,8 @@ def cure(name: str) -> dict:
     c |= dict(name=f"post_swing_riser_corner_{name}", h=2.0 if mesh == "a" else 1.7, converge=False, refine=[{"at": [-286.5, 24.8, z], "r": 3.5, "h": h} for z in (19.5, 22.0, 24.5, 26.5)],
               geometry={"py": "docs.dryfire.swing.posts.riser:corner_build", "args": {"riser": L.STEP["riser"], "record": L.RECORD, "R": R}, "cache_tag": "c5"},
               peak_in={"box": [[-297.0, 21.0, 18.3], [-280.0, 38.0, 27.1]]})
+    if mesh == "b":      # finer only round the two places the coarse mesh of R6 names: the new arc's middle, and its end at the rim
+        c |= dict(h=2.0, refine=[{"at": [-287.9, 25.35, z], "r": 1.8, "h": 0.2} for z in (20.5, 23.0, 25.5)] + [{"at": [-285.82, 28.42, 27.0], "r": 1.5, "h": 0.2}, {"at": [-286.5, 24.8, 23.0], "r": 5.5, "h": 0.6}])
     return c
 
 
@@ -109,6 +111,6 @@ if __name__ == "__main__":
     for m in sys.argv[1:] or ["a", "b"]:
         for p in ("along", "post", "rear", "cushion", "along60"):
             r = fe.solve(case(p, m), timeout_s=3600)
-            db[f"{p}_{m}"] = dict(key=r.key, nodes=r["n_nodes"], peak_vm_MPa=round(r.peak_vm, 2), peak_at=[round(x, 2) for x in r.peak_at], equilibrium=(r.get("reaction_audit") or {}).get("equilibrium_ok"), where=r["where"], warnings=[w[:200] for w in r.get("warnings") or []])
+            db[f"{p}_{m}"] = dict(key=r.key, nodes=r["n_nodes"], peak_vm_MPa=round(r.peak_vm, 2), peak_at=[round(x, 2) for x in r.peak_at], equilibrium=(r.get("reaction_audit") or {}).get("equilibrium_ok"), warnings=[w[:200] for w in r.get("warnings") or []])
             OUT.write_text(json.dumps(db, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
             print(p, m, db[f"{p}_{m}"], flush=True)

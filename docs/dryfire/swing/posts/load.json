@@ -1056,52 +1056,52 @@
   },
   "riser": {
    "riser_gets_N": {
-    "n": 22,
-    "median": 2565.0,
-    "p90": 2630.0,
+    "n": 30,
+    "median": 2571.0,
+    "p90": 2628.0,
     "high": 2673.0,
     "p90_known_to": [
      2593.0,
-     2669.0
+     2641.0
     ]
    },
    "limb_pushes_N": {
-    "n": 22,
-    "median": 2248.0,
-    "p90": 2389.0,
+    "n": 30,
+    "median": 2250.0,
+    "p90": 2361.0,
     "high": 2465.0,
     "p90_known_to": [
-     2330.0,
-     2458.0
+     2324.0,
+     2405.0
     ]
    },
    "post_N": {
-    "n": 22,
-    "median": 1496.0,
-    "p90": 1523.0,
+    "n": 30,
+    "median": 1491.0,
+    "p90": 1520.0,
     "high": 1565.0,
     "p90_known_to": [
-     1513.0,
-     1561.0
+     1509.0,
+     1529.0
     ]
    },
    "window_MPa": {
-    "n": 22,
-    "median": 489.9,
-    "p90": 502.4,
+    "n": 30,
+    "median": 491.0,
+    "p90": 502.1,
     "high": 511.2,
     "p90_known_to": [
-     495.5,
-     510.5
+     495.3,
+     504.8
     ]
    },
    "window_u": {
-    "median": 1.06,
+    "median": 1.07,
     "p90": 1.09,
     "high": 1.11
    },
    "rear_holder_u": {
-    "median": 0.8,
+    "median": 0.81,
     "p90": 0.83,
     "high": 0.84
    },
@@ -1112,6 +1112,235 @@
    },
    "valid_to_ms_least": 24.0,
    "energy_off_J_most": 0.092
+  },
+  "free": {
+   "riser_gets_N": {
+    "n": 10,
+    "median": 2622.0,
+    "p90": 2689.0,
+    "high": 2713.0,
+    "p90_known_to": [
+     2655.0,
+     2713.0
+    ]
+   },
+   "limb_pushes_N": {
+    "n": 10,
+    "median": 2289.0,
+    "p90": 2380.0,
+    "high": 2453.0,
+    "p90_known_to": [
+     2312.0,
+     2453.0
+    ]
+   },
+   "post_N": {
+    "n": 10,
+    "median": 1481.0,
+    "p90": 1512.0,
+    "high": 1519.0,
+    "p90_known_to": [
+     1500.0,
+     1519.0
+    ]
+   },
+   "window_MPa": {
+    "n": 10,
+    "median": 500.5,
+    "p90": 514.0,
+    "high": 518.5,
+    "p90_known_to": [
+     507.0,
+     518.5
+    ]
+   },
+   "window_u": {
+    "median": 1.09,
+    "p90": 1.12,
+    "high": 1.13
+   },
+   "rear_holder_u": {
+    "median": 0.82,
+    "p90": 0.85,
+    "high": 0.86
+   },
+   "riser_10mm_hole_u": {
+    "median": 0.69,
+    "p90": 0.71,
+    "high": 0.71
+   },
+   "valid_to_ms_least": 24.0,
+   "energy_off_J_most": 0.026
+  },
+  "soft": {
+   "riser_gets_N": {
+    "n": 10,
+    "median": 2534.0,
+    "p90": 2574.0,
+    "high": 2614.0,
+    "p90_known_to": [
+     2551.0,
+     2614.0
+    ]
+   },
+   "limb_pushes_N": {
+    "n": 10,
+    "median": 2131.0,
+    "p90": 2191.0,
+    "high": 2221.0,
+    "p90_known_to": [
+     2151.0,
+     2221.0
+    ]
+   },
+   "post_N": {
+    "n": 10,
+    "median": 1548.0,
+    "p90": 1580.0,
+    "high": 1603.0,
+    "p90_known_to": [
+     1560.0,
+     1603.0
+    ]
+   },
+   "window_MPa": {
+    "n": 10,
+    "median": 486.2,
+    "p90": 494.9,
+    "high": 502.5,
+    "p90_known_to": [
+     490.3,
+     502.5
+    ]
+   },
+   "window_u": {
+    "median": 1.06,
+    "p90": 1.08,
+    "high": 1.09
+   },
+   "rear_holder_u": {
+    "median": 0.79,
+    "p90": 0.81,
+    "high": 0.82
+   },
+   "riser_10mm_hole_u": {
+    "median": 0.66,
+    "p90": 0.67,
+    "high": 0.68
+   },
+   "valid_to_ms_least": 24.0,
+   "energy_off_J_most": 0.052
+  },
+  "damped": {
+   "riser_gets_N": {
+    "n": 10,
+    "median": 2393.0,
+    "p90": 2440.0,
+    "high": 2482.0,
+    "p90_known_to": [
+     2430.0,
+     2482.0
+    ]
+   },
+   "limb_pushes_N": {
+    "n": 10,
+    "median": 2215.0,
+    "p90": 2260.0,
+    "high": 2336.0,
+    "p90_known_to": [
+     2229.0,
+     2336.0
+    ]
+   },
+   "post_N": {
+    "n": 10,
+    "median": 1492.0,
+    "p90": 1501.0,
+    "high": 1524.0,
+    "p90_known_to": [
+     1496.0,
+     1524.0
+    ]
+   },
+   "window_MPa": {
+    "n": 10,
+    "median": 456.4,
+    "p90": 466.1,
+    "high": 473.9,
+    "p90_known_to": [
+     463.8,
+     473.9
+    ]
+   },
+   "window_u": {
+    "median": 0.99,
+    "p90": 1.01,
+    "high": 1.03
+   },
+   "rear_holder_u": {
+    "median": 0.74,
+    "p90": 0.76,
+    "high": 0.77
+   },
+   "riser_10mm_hole_u": {
+    "median": 0.61,
+    "p90": 0.63,
+    "high": 0.64
+   },
+   "valid_to_ms_least": 23.4,
+   "energy_off_J_most": 0.158
+  }
+ },
+ "cure": {
+  "R3a": {
+   "MPa": 410.1,
+   "of_R3": 1.0,
+   "window_u": {
+    "nine_in_ten": 0.92,
+    "highest": 1.05,
+    "rings, riser, nine_in_ten": 1.09,
+    "rings, free, nine_in_ten": 1.12
+   }
+  },
+  "R5a": {
+   "MPa": 322.4,
+   "of_R3": 0.786,
+   "window_u": {
+    "nine_in_ten": 0.72,
+    "highest": 0.83,
+    "rings, riser, nine_in_ten": 0.86,
+    "rings, free, nine_in_ten": 0.88
+   }
+  },
+  "R7a": {
+   "MPa": 265.0,
+   "of_R3": 0.646,
+   "window_u": {
+    "nine_in_ten": 0.59,
+    "highest": 0.68,
+    "rings, riser, nine_in_ten": 0.7,
+    "rings, free, nine_in_ten": 0.72
+   }
+  },
+  "R6a": {
+   "MPa": 296.7,
+   "of_R3": 0.723,
+   "window_u": {
+    "nine_in_ten": 0.67,
+    "highest": 0.76,
+    "rings, riser, nine_in_ten": 0.79,
+    "rings, free, nine_in_ten": 0.81
+   }
+  },
+  "R6b": {
+   "MPa": 302.6,
+   "of_R3": 0.738,
+   "window_u": {
+    "nine_in_ten": 0.68,
+    "highest": 0.77,
+    "rings, riser, nine_in_ten": 0.8,
+    "rings, free, nine_in_ten": 0.83
+   }
   }
  }
 }
