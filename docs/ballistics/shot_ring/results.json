@@ -1,0 +1,138 @@
+{
+ "label": "simulated on assumed weight and damping; u at the page's design shot; at once, then every swing counted: following at once, ringing at 2 % (likely) and 5 % damping",
+ "loads_N": {
+  "Ts_N": 1520.0,
+  "clamp_N": 1720.0,
+  "axle_N": 2020.0,
+  "Tp_N": 940.0
+ },
+ "rows": {
+  "riser, window corner by the body, R3": {
+   "u": 0.48,
+   "counted_at_once": 0.65,
+   "counted_ringing_2": 0.55,
+   "counted_ringing_5": 0.53,
+   "note": ""
+  },
+  "riser, window corner by the body, R6": {
+   "u": 0.36,
+   "counted_at_once": 0.48,
+   "counted_ringing_2": 0.41,
+   "counted_ringing_5": 0.39,
+   "note": ""
+  },
+  "riser, neighbour window's corner, R3": {
+   "u": 0.46,
+   "counted_at_once": 0.61,
+   "counted_ringing_2": 0.52,
+   "counted_ringing_5": 0.5,
+   "note": ""
+  },
+  "riser, neighbour window's corner, R6": {
+   "u": 0.37,
+   "counted_at_once": 0.49,
+   "counted_ringing_2": 0.42,
+   "counted_ringing_5": 0.41,
+   "note": ""
+  },
+  "riser, front 5 mm pin's hole (no row)": {
+   "u": 0.52,
+   "counted_at_once": 0.53,
+   "counted_ringing_2": 0.53,
+   "counted_ringing_5": 0.53,
+   "note": ""
+  },
+  "rear_holder_fatigue": {
+   "u": 0.73,
+   "counted_at_once": 0.86,
+   "counted_ringing_2": 0.75,
+   "counted_ringing_5": 0.73,
+   "note": "solve at 804 N per limb carried on in a straight line to the design shot"
+  },
+  "tensioner_hole_edge_fatigue": {
+   "u": 0.44,
+   "counted_at_once": 0.44,
+   "counted_ringing_2": 0.48,
+   "counted_ringing_5": 0.46,
+   "note": "only the cable's share grows"
+  },
+  "cableknob_m8_fatigue": {
+   "u": 0.56,
+   "counted_at_once": 0.57,
+   "counted_ringing_2": 0.61,
+   "counted_ringing_5": 0.59,
+   "note": "only the cable's share grows"
+  },
+  "knob_screw_m8_fatigue": {
+   "u": 0.08,
+   "counted_at_once": 0.09,
+   "counted_ringing_2": 0.22,
+   "counted_ringing_5": 0.16,
+   "note": "only the cable's share grows"
+  },
+  "tensioner_rear_corner_fatigue": {
+   "u": 0.32,
+   "counted_at_once": 0.34,
+   "counted_ringing_2": 0.45,
+   "counted_ringing_5": 0.39,
+   "note": ""
+  },
+  "tensioner, low edge (no row), at the runs' own cable load": {
+   "u": 0.19,
+   "counted_at_once": 0.2,
+   "counted_ringing_2": 0.88,
+   "counted_ringing_5": 0.62,
+   "note": ""
+  },
+  "tensioner, low edge (no row), brought up to 1520 N": {
+   "u": 0.22,
+   "counted_at_once": 0.23,
+   "counted_ringing_2": 1.01,
+   "counted_ringing_5": 0.71,
+   "note": ""
+  },
+  "tensioner, low edge, at the ledge (no row), at the runs' own cable load": {
+   "u": 0.2,
+   "counted_at_once": 0.22,
+   "counted_ringing_2": 0.83,
+   "counted_ringing_5": 0.63,
+   "note": ""
+  },
+  "tensioner, low edge, at the ledge (no row), brought up to 1520 N": {
+   "u": 0.23,
+   "counted_at_once": 0.25,
+   "counted_ringing_2": 0.95,
+   "counted_ringing_5": 0.72,
+   "note": ""
+  },
+  "cam_cable_foot_fatigue": {
+   "u": 0.55,
+   "counted_at_once": 0.58,
+   "counted_ringing_2": 0.65,
+   "counted_ringing_5": 0.62,
+   "note": ""
+  },
+  "cam_post_neck_fatigue": {
+   "u": 0.68,
+   "counted_at_once": 0.74,
+   "counted_ringing_2": 0.85,
+   "counted_ringing_5": 0.8,
+   "note": "NOT SETTLED: the string's short spikes may be the bow model's own cord pieces"
+  },
+  "axle_pin_limbs_fatigue": {
+   "u": 0.71,
+   "counted_at_once": null,
+   "counted_ringing_2": 0.74,
+   "counted_ringing_5": 0.73,
+   "note": "already solved in time; the axle load's own count on top"
+  },
+  "limbclamp_round_fatigue": {
+   "u": 0.66,
+   "counted_at_once": 0.68,
+   "counted_ringing_2": 0.77,
+   "counted_ringing_5": 0.75,
+   "note": "at most: as if all of the clamp's rocking counted"
+  }
+ },
+ "string_peak_190stiff_N": 900.1
+}

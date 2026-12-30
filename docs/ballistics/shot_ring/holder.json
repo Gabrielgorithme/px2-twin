@@ -1,0 +1,120 @@
+{
+ "label": "simulated; friction, screw pull, allowables assumed",
+ "crowd_push_per_limb_p90_N": 800.4,
+ "cases": {
+  "804 N, 100LR30": {
+   "folder": "HS_91dcc9d93014afae",
+   "row_u": 0.611,
+   "at": [
+    -58.25,
+    8.5,
+    0.0
+   ],
+   "peak_MPa": 218.0,
+   "counted": {
+    "190stiff, still": {
+     "n": 30,
+     "nine_in_ten": 0.727,
+     "highest": 0.764
+    },
+    "190stiff, 2": {
+     "n": 30,
+     "nine_in_ten": 0.637,
+     "highest": 0.641
+    },
+    "190stiff, 5": {
+     "n": 30,
+     "nine_in_ten": 0.62,
+     "highest": 0.652
+    },
+    "250, still": {
+     "n": 30,
+     "nine_in_ten": 0.551,
+     "highest": 0.62
+    },
+    "250, 2": {
+     "n": 4,
+     "nine_in_ten": 0.609,
+     "highest": 0.615
+    }
+   },
+   "check, one swing from 0": 0.615
+  },
+  "804 N, 60LR20": {
+   "folder": "HS_177a6ce3b4051a43",
+   "row_u": 0.611,
+   "at": [
+    -58.25,
+    8.5,
+    0.0
+   ],
+   "peak_MPa": 215.4,
+   "counted": {
+    "190stiff, still": {
+     "n": 30,
+     "nine_in_ten": 0.728,
+     "highest": 0.765
+    },
+    "190stiff, 2": {
+     "n": 30,
+     "nine_in_ten": 0.637,
+     "highest": 0.642
+    },
+    "190stiff, 5": {
+     "n": 30,
+     "nine_in_ten": 0.62,
+     "highest": 0.652
+    },
+    "250, still": {
+     "n": 30,
+     "nine_in_ten": 0.551,
+     "highest": 0.62
+    },
+    "250, 2": {
+     "n": 4,
+     "nine_in_ten": 0.609,
+     "highest": 0.615
+    }
+   },
+   "check, one swing from 0": 0.615
+  },
+  "804 N, rim 0.25": {
+   "folder": "HS_e98c6fc3789dec65",
+   "row_u": 0.62,
+   "at": [
+    -58.25,
+    8.5,
+    0.0
+   ],
+   "peak_MPa": 217.4,
+   "counted": {
+    "190stiff, still": {
+     "n": 30,
+     "nine_in_ten": 0.738,
+     "highest": 0.775
+    },
+    "190stiff, 2": {
+     "n": 30,
+     "nine_in_ten": 0.646,
+     "highest": 0.65
+    },
+    "190stiff, 5": {
+     "n": 30,
+     "nine_in_ten": 0.629,
+     "highest": 0.661
+    },
+    "250, still": {
+     "n": 30,
+     "nine_in_ten": 0.559,
+     "highest": 0.629
+    },
+    "250, 2": {
+     "n": 4,
+     "nine_in_ten": 0.618,
+     "highest": 0.624
+    }
+   },
+   "check, one swing from 0": 0.624
+  }
+ }
+}

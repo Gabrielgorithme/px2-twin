@@ -1,0 +1,10 @@
+{
+ "label": "simulated on assumed inputs; per limb, N: push along the limb, rear lift",
+ "hole_cases": {
+  "shot_design": [
+   949.0,
+   551.4
+  ]
+ },
+ "why": "NOT RUN (scope cut 12-30). design shot: limb end 1720 N a side (docs/ballistics/cord/loads.json), 860 per limb, times what the root gets over the limb end in the 190 gr crowd at the stiff cord, 800.4 / 725.7 N, nine in ten (root.json, `190stiff, still`); lift as in HOLDER-PINHOLE's shot"
+}

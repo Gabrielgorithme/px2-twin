@@ -610,6 +610,10 @@ def _design_table():
     for p, new in _json("docs/dryfire/swing/posts/effort_src.json")["table"].items():
         assert set(new) == {"dry_fire"} and new["dry_fire"] >= t[p]["dry_fire"], p
         t[p] = {**t[p], **new}
+    # SHOT-RING: the same two parts in a shot, at the push of the limbs' root; never under the tables before it
+    for p, new in _json("docs/ballistics/shot_ring/effort_src.json")["table"].items():
+        assert set(new) == {"shot"} and new["shot"] >= t[p]["shot"], p
+        t[p] = {**t[p], **new}
     return t
 
 
@@ -657,7 +661,8 @@ def test_the_design_table_is_the_two_studies_own():
 
 def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     """At least one active 338 MPa row per shot-loaded 7075 part, driven by a shot load; at the design case the part's u is its
-    worse of yield and fatigue: cam 0.68, knob 0.56, Tensioner 0.44, limb clamp 0.66, riser 0.47, rear holder 0.66 (simulated).
+    worse of yield and fatigue: cam 0.68, knob 0.56, Tensioner 0.44, limb clamp 0.66, riser 0.48, rear holder 0.73 (simulated).
+    SHOT-RING, old -> new, shot judged at the push of the limbs' root, 1.10 times the limb end's: riser 0.47 -> 0.48, rear holder 0.66 -> 0.73.
     SHOT-SWING, old -> new: cam 0.64 -> 0.68, string 880 -> 940 N; dry fire, limb end 3920 -> 4080 N: rear holder 0.58 -> 0.60, riser 0.78 -> 0.81.
     POST-SWING, old -> new, dry fire judged at the push of the limbs' root, 4380 N, not the limb end's 4080: rear holder 0.60 -> 0.66, riser 0.81 -> 0.91 (0.68 and 0.92 at 4442 N before the audit's repair).
     CAD-RESYNC-BOW, old -> new: rear holder 0.65 -> 0.66 (BOW-FINER-CHECKS, finer mesh), limb clamp 0.70 -> 0.66 (in one piece, its caps gone). CAD-RESYNC-MOUNT, old -> new: knob 0.78 -> 0.56 and Tensioner 0.56 -> 0.44 (the new mount), rear holder new. CAD-RESYNC-LAST,
@@ -676,7 +681,7 @@ def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     dc = design_case()
     s = dc["shot"]["parts"]
     assert {p: round(s[p]["u"], 2) for p in fat} == {"cams": 0.68, "cable_anchor": 0.56, "tensioner": 0.44, "limb_tips": 0.66,
-                                                      "riser": 0.47, "rear_holder": 0.66}
+                                                      "riser": 0.48, "rear_holder": 0.73}
     assert s["cams"]["u"] == pytest.approx(_json("docs/cad/CAM-FLOW-CAD/fe.json")["cf1_neck_mid"]["peaks"][0]["vm_MPa"] / 2630
                                            * dc["shot"]["loads"]["Tp_N"] / 338, abs=0.001)  # the solve itself; linear
     for p in fat:

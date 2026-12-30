@@ -1,0 +1,87 @@
+{
+ "label": "simulated on assumed inputs",
+ "clamp": {
+  "follows at once": {
+   "axle_MPa": 577.2316960344243,
+   "couple_on_bore_Nmm": 6073.070425226445,
+   "axle_N": 1814.4957228938292
+  },
+  "in time, 0.02": {
+   "axle_MPa": 606.1783377399568,
+   "couple_on_bore_Nmm": 6805.424203621406,
+   "axle_N": 1814.4957228938292
+  },
+  "factor, 0.02": {
+   "axle_MPa": 1.05,
+   "couple_on_bore_Nmm": 1.121
+  },
+  "in time, 0.05": {
+   "axle_MPa": 599.6436774411011,
+   "couple_on_bore_Nmm": 6669.0038596252,
+   "axle_N": 1814.4957228938292
+  },
+  "factor, 0.05": {
+   "axle_MPa": 1.039,
+   "couple_on_bore_Nmm": 1.098
+  }
+ },
+ "cam": {
+  "nodes": 52949,
+  "Hz": [
+   4785,
+   5692,
+   6802,
+   8899,
+   9327,
+   12911
+  ],
+  "190stiff, string post, all round it, 0.02": {
+   "first 9 ms": {
+    "peak_factor": 1.183,
+    "counted_at_once": 1.096,
+    "counted_swinging": 1.393
+   },
+   "whole shot": {
+    "peak_factor": 1.069,
+    "counted_at_once": 1.091,
+    "counted_swinging": 1.255
+   }
+  },
+  "190stiff, string post, all round it, 0.05": {
+   "first 9 ms": {
+    "peak_factor": 1.112,
+    "counted_at_once": 1.096,
+    "counted_swinging": 1.23
+   },
+   "whole shot": {
+    "peak_factor": 1.039,
+    "counted_at_once": 1.091,
+    "counted_swinging": 1.173
+   }
+  },
+  "190stiff, cable post, all round it, 0.02": {
+   "first 9 ms": {
+    "peak_factor": 1.04,
+    "counted_at_once": 1.001,
+    "counted_swinging": 1.065
+   },
+   "whole shot": {
+    "peak_factor": 1.044,
+    "counted_at_once": 1.069,
+    "counted_swinging": 1.19
+   }
+  },
+  "190stiff, cable post, all round it, 0.05": {
+   "first 9 ms": {
+    "peak_factor": 1.011,
+    "counted_at_once": 1.001,
+    "counted_swinging": 1.026
+   },
+   "whole shot": {
+    "peak_factor": 1.011,
+    "counted_at_once": 1.069,
+    "counted_swinging": 1.141
+   }
+  }
+ }
+}
