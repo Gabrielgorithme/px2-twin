@@ -23,7 +23,7 @@
 | Do this | Time | Then you can cut |
 |---|---|---|
 | Measure the four limbs near the tip: thickness, width | 5 min | the four limb tip clamps |
-| Measure the plate you want to use: 6.10 or more, or take 8 mm plate | 5 min | the two carriage plates (they pull the string back) |
+| Measure the plate you want to use: 6.10 or more, or take 8 mm plate | 5 min | the two carriage plates (they pull the string back). The right one also needs a 0.6 mm ball mill, to buy |
 | Check the nut's catch (the nut holds the string): key, 3 mm pin, feelers | 5 min | the sear (hook that holds the nut) |
 | Measure the nut that holds your cutter. We planned with 19 mm | 5 min | the grip halves, and the piece behind the bow |
 | Mill the test coupon: hole spacings and one small pocket | an evening | the six body plates, the trigger halves |
@@ -41,7 +41,7 @@ The string pulls on a small post on each cam. Your rule: 1.3 times stronger than
 - The simulation also shows very short spikes in the string. **If they are real: 1.18 to 1.25.** Not settled. Nobody has measured a shot.
 - **Leave it:** still stronger than 5,000 shots need, but under your rule if the spikes are real. Look at the foot of the post now and then: a crack means a new cam.
 - **Want more, the simple way:** shoot 250 grain bolts instead of 190. That gives 1.57, about 1.37 with the spikes. No part changes.
-- **Want more in the metal:** a neck 3 mm wider. It was already tried on the computer: about 1.3 times stronger there, 2 g heavier, and you'd see it.
+- **Want more in the metal:** a neck 3 mm wider together with a larger seat for the string (the neck alone was never solved). Already tried on the computer: about 1.3 times stronger there, 2 g heavier, and you'd see it.
 
 Nothing else to decide.
 
@@ -79,13 +79,13 @@ Nothing else to decide.
 | Bolt hold bracket (bent sheet that carries that arm) | `BoltHoldBracket` 0ff881e6 | 1 | 5052 sheet, 2.5 | 1, then bent* | 0.62, ear, 280 N | - | drill and countersink after bending | **ready** | - |
 | Riser halves (carry the limbs) | `RiserLeft` 252e1078<br>`RiserRight` 5b633df7 | 2 | 7075, 15 | 2 each*, edge holes on the drill press | 0.67, dry fire, both corners, two meshes; 0.80 ringing; 10 mm pin's hole 0.77 | - | post pins' holes in one clamping, under size, then 5H7; R6 corner as drawn | **ready** | - |
 | Riser clamp (joins the halves) | `RiserClamp` 19e47f8a | 1 | 6061, 10 | 2* | 0.16, dry fire | - | - | **ready** | - |
-| Rear limb holders | `RearLimbHolder` 81465182 | 2 | 7075, 12 | 2 each* | 0.73, shot, fatigue; 0.80 ringing dry fire | - | 10H7 hole for the bought pin | **ready** | - |
+| Rear limb holders | `RearLimbHolder` 81465182 | 2 | 7075, 12 | 2 each* | 0.73, shot, fatigue; 0.80 ringing dry fire | - | 10H7 hole for the bought pin: opened through holder and riser together, screwed in place | **ready** | - |
 | Front limb holders | `FrontLimbHolder` 378ab934 | 2 | 7075, 8 | 2 each* | 0.82 to 0.84, hardest cushion, 765 N, two meshes | - | needs M4 x 10 12.9 | **wait: measurement** | cushion press test: at most 765 N per cushion; an evening |
 | Upper limb posts | `TopCylLimbRetainer` 5346b8b0 | 2 | 6061, 25 | 2 each* | 0.77, dry fire, 1540 N | - | both pin holes and the M5 in one clamping, 5.03 | **wait: measurement** | cushion press test, then the trial 5.03 hole in scrap |
 | Lower limb posts | `BottomCylLimbRetainer` a2e00513 | 2 | 6061, 25 | 2 each* | 0.74, dry fire, 1540 N | - | same; not the same part as the upper | **wait: measurement** | same two |
 | Limb tip clamps, left | `LimbClamp` fee4c49b | 2 | 7075, 20 x 20 x 35 block | 2 + drill press | 0.66, shot and dry fire; small dent in a dry fire accepted | - | pocket 17 deep with 12 of flute: 0.5 steps; axle hole to a hand fit on the axle | **wait: measurement** | thickness and width of the four limbs near the tip, 5 minutes |
 | Limb tip clamps, right | `MirrorLimbClamp` c36a9ba1<br>`MirrorLimbClamp1` 7e96abde | 2 | same | 2 + drill press | same | - | same. One of the two files sits in the folder `SDSliderTest` | **wait: measurement** | same |
-| Tensioner (cable mount at the front) | `Tensioner` 33f75425 | 1 | 7075, 15 (part 14.0) | 2 | 0.78, dry fire, rear corner, two meshes | - | hollow from below with the 3 mm ball; low edges with the 45 degree mill | **ready** | - |
+| Tensioner (cable mount at the front) | `Tensioner` 33f75425 | 1 | 7075, 15 (part 14.0) | 2 | 0.78, dry fire, rear corner, two meshes; its hidden low edge reads higher when it rings (Known and left as is) | - | hollow from below with the 3 mm ball; low edges with the 45 degree mill | **ready** | - |
 | Cable knobs (cables hook on them) | `CableKnob` 6fc41d98 | 2 | 7075, 6 | 2 each* | 0.63, dry fire, rope groove | - | seven sizes, Ø18.0 to 20.4; same size both sides | **wait: measurement** | length of your two cables, made and stretched; an evening |
 | Cams | `LeftCam` abcaf9cf<br>`MirrorLeftCam` d41a0e8d | 2 | 7075, 10 | 2 each | shot: string post 0.74 with every swing counted (margin 1.35), 0.68 with one pull; dry fire 1.30 to 1.65: small permanent mark, accepted | - | your D6 R1.5 T-cutter, 3 mm ball, r 0.75 / 0.5 / 0.2 mills. Dot 4.0 x 0.6 on the string side | **ready** | cut last. Your word on the string post first, see the cam line |
 
@@ -140,7 +140,7 @@ All the handle's metal and reamed parts also need its bought pins on the table. 
 - **Tensioner's underside** may lightly touch the body plate in a dry fire: it sinks 0.31 to 0.36, the gap is 0.30 (simulated).
 - **Cams, dry fire:** a small permanent mark at both posts, accepted. No bolts under 170 grains.
 - **Cam bearing:** 1.04 of its rating at the hardest shot (simulated load on a catalogue figure), closed by you.
-- **Limb posts, riser, middle and outer plates:** in the hardest single dry fires of the simulated crowd they pass 0.85, and two pass 1.0: middle plates 1.02 (worst of 30), outer plates 1.06 (3 of 60 over 1.0). They would bend a little there. The rule judges nine in ten (simulated).
+- **Middle and outer plates:** in the hardest single dry fires of the simulated crowd they pass 0.85, and two pass 1.0: middle plates 1.02 (worst of 30), outer plates 1.06 (3 of 60 over 1.0). They would bend a little there. The rule judges nine in ten (simulated).
 - **Lever let go while the bow is held in a vise** bends the middle arm: hold the bow in your hands.
 - **Folding handle, folded:** the key must be seated with marking blue, or the lock reads 0.89 (bench note, `docs/cad/HANDLE-EASY-CAD/changes.md`).
 
