@@ -101,8 +101,8 @@
   {
    "derived": "data/cad_sync/reference.json",
    "what": "cad_sync guard reference (per part: mass, bores, box, placement)",
-   "task": "CAD-SYNC .. CAD-RESYNC-MOUNT, CAD-RESYNC-HANDLE, CAD-RESYNC-BOW",
-   "read_on": "2026-12-29T17:30",
+   "task": "CAD-SYNC .. CAD-RESYNC-MOUNT, CAD-RESYNC-HANDLE, CAD-RESYNC-BOW, CAD-RESYNC-RISER",
+   "read_on": "2026-12-30T12:06",
    "readers": [
     "tools/cad_sync.py guard",
     "tests/test_cad_sync.py"
@@ -112,1273 +112,1273 @@
      "cad": "Assemblies/A. Arm.SLDASM",
      "sha256": "cb034e9de02952df17d2b180428c8a2bf1c179483b9f76c3e182c1b95b1ca106",
      "mtime": "2026-12-29 01:14",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Assemblies/A. Cam.SLDASM",
      "sha256": "d0053bc63131fb85899e6d9d882f633137b952d10c6a69aebeb5d8c20a0b21a5",
      "mtime": "2026-12-28 20:36",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Assemblies/A. Handles.SLDASM",
      "sha256": "ae9e8d53fcb61105e68f7fe8a424f6a9eaafae09123912ece7b4c0e2a88d23f6",
      "mtime": "2026-12-29 04:18",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Assemblies/A. Riser.SLDASM",
      "sha256": "ac2938cfa8ebd7a13ed88fa0ea5de1576948c2e796cb9fb521263e3e0437a466",
      "mtime": "2026-12-29 00:44",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Assemblies/A. Slider.SLDASM",
      "sha256": "4dc1c95d9785a742a8accb6ba91ab70fc491d2b0f0611ff9a17907f9e12b75ec",
      "mtime": "2026-12-29 11:58",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Assemblies/A. Strings.SLDASM",
      "sha256": "7aca89b32fae8e9bd7f573120546b75efde30b3360601807ae78a4615fc4af44",
      "mtime": "2026-12-17 23:02",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Assemblies/MirrorA. Cam.SLDASM",
      "sha256": "a7cf7de4721f77175447cb7f8efcca64fdc95670681c3cd89ff7ca25cf40f8b2",
      "mtime": "2026-12-28 20:36",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Assemblies/PX2.SLDASM",
      "sha256": "619498d7328d84951e138859b001b508969f366fc0853021bd81a7b61d9091e1",
      "mtime": "2026-12-29 12:42",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Bearings/2x1 Oblong Slider Trimmed.SLDPRT",
      "sha256": "e29fe7cec1435dada872a48d471229fb75a6a5c88c66524ed28babc665394479",
      "mtime": "2026-12-24 16:10",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Bearings/2x1 Oblong Slider.SLDPRT",
      "sha256": "c52a51eea91dc4c114a5ac6be41131f8fe0329bad98f552d00423ec4cf82f265",
      "mtime": "2026-12-27 03:43",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Bearings/2x2 Oblong Slider.SLDPRT",
      "sha256": "bf9b834a33ef9f2c1ffa0b55ae25ba772ee646b1236c88e6a0fc77b803140a72",
      "mtime": "2026-12-23 18:40",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Bearings/4.3x0 Oblong Slider.SLDPRT",
      "sha256": "9f2d0ad15c10bc3b1ad8a653bdb5bb223103349948f94fa78c9eb017a34b2a4c",
      "mtime": "2026-12-03 09:11",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Bearings/6X25.SLDPRT",
      "sha256": "3b28b54172ae6f728a086a7fe7679a5dccccfdb959479283283a0235c1ea92a0",
      "mtime": "2026-12-28 20:34",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Bearings/HK0608 Washer.SLDPRT",
      "sha256": "3432ef3375f76562e3aef2f2075fb238601b56bae9706b01550fc46f28936ed9",
      "mtime": "2026-06-07 14:40",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Bearings/HK0608.SLDPRT",
      "sha256": "070288b467287dbf6d64096afcde6f57841306eb2948666a71d1a8cf43e376b1",
      "mtime": "2026-12-14 20:59",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Bearings/Mirror2x1 Oblong Slider Trimmed.SLDPRT",
      "sha256": "66b5295a3b2987ce3ad4dad7c889323d40e161fd3af83e08bbf6d8e7ea1b60ed",
      "mtime": "2026-12-24 16:10",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Bearings/Mirror6X25.SLDPRT",
      "sha256": "0ddf673ccb56f170528d49cdc24042bed8a3cc1d517ddb840eea7bdf962fd7a6",
      "mtime": "2026-12-28 20:34",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/25mm Limb Preload.SLDPRT",
      "sha256": "148869a53e06a188a012985d936e23f025f78361c433291051e90483d08aaf22",
      "mtime": "2026-12-17 03:44",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/25mm Limb.SLDPRT",
      "sha256": "785749c4338525f1c7da3d6e95d7274257a371f4e118ac1a3cf20281c9c24c48",
      "mtime": "2026-12-17 03:44",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/ArmSpacer.SLDPRT",
      "sha256": "94cd4c0a4ccb14a57ce5a9f1d13437bad3cc7d959a17ba006530b058412c0122",
      "mtime": "2026-12-28 10:42",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/BackerBar7075.SLDPRT",
      "sha256": "c6153f5fafc9435a9b4a33473b1e4476b9108054d8fd077fa17d51ad9b6d578d",
      "mtime": "2026-12-20 01:13",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/BackerFlatHSS2x4.SLDPRT",
      "sha256": "6793c861d2d1f446369c2e719f7c39188cdcb4f12b4de693e3667cb2fdb74be7",
      "mtime": "2026-12-20 10:17",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/BoltFletch.SLDPRT",
      "sha256": "8de8b9bfa924d004c06fe21fbf01a2d28742299aa03c16bbb87fbfb759fd0649",
      "mtime": "2026-12-11 16:10",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/BoltGuide.SLDPRT",
      "sha256": "b03a073b6cbe0dcf9467c26a995981b014b7b1f4e4a3ba2bd84d22e82530e1f3",
      "mtime": "2026-12-27 02:03",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/BoltHoldArm.SLDPRT",
      "sha256": "e14e2e2672fe52b7b061469277cd6e9432ebce1d329e265fae9ded13b5c405c0",
      "mtime": "2026-12-29 00:53",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/BoltHoldBracket.SLDPRT",
      "sha256": "0ff881e68402b994fd2932db0b76c7f2738b5598f08409921f644bb8e5539b42",
      "mtime": "2026-12-29 00:51",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/BoltHoldSpring.SLDPRT",
      "sha256": "141c126fc88ae182eaae2dac8c967ce8fd5c497649aa8037504227b3de211abe",
      "mtime": "2026-12-29 00:51",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/BoltSpring.SLDPRT",
      "sha256": "ccd370c956cc1fd8f63110dae5492509b0e9d363dd4119d868d67d74676bfafc",
      "mtime": "2026-11-29 16:09",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/Bolt_B250.SLDPRT",
      "sha256": "021fe742fde0c65710ca08f6723467fb8c4fdc681e7006d208684619e378835b",
      "mtime": "2026-12-11 20:53",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/BottomCylLimbRetainer.SLDPRT",
      "sha256": "a2e005137c62761e05a1d8b5d7ab4d2ddaae4f7e938794e43b546211b6ba1791",
      "mtime": "2026-12-29 00:44",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/CableKnob.SLDPRT",
      "sha256": "6fc41d983ca7ebaf558f1fa761793e18fe8d2f1265006f3c8f936bc635d314ae",
      "mtime": "2026-12-26 17:23",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/CylLimbRetainerStock.SLDPRT",
      "sha256": "b7c1e3a664543601f5f368a100927fcd38edf5e5dcc91e4940c30cea8bee5377",
      "mtime": "2026-12-29 00:44",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/DetentWire.SLDPRT",
      "sha256": "c7d556676ced5c7e5d735f38f143970dd55944d289f9fb05cf7dcc9f93c7385f",
      "mtime": "2026-12-04 06:37",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/EccentricBush.SLDPRT",
      "sha256": "1199f50b7c1222bc02dbc1eb2fe1f2c9464525bab2389695dfaa67420997efbb",
      "mtime": "2026-12-28 10:48",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/ExtLimbClamp.SLDPRT",
      "sha256": "f3bab3600760a52040c7120d6bec79f4b13618fdfe9f524dd5cbe3cca2ffae10",
      "mtime": "2026-12-14 03:35",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/FrontLimbHolder.SLDPRT",
      "sha256": "378ab93481356181e1b1826efd32ad55cfc0f906637612fff490e20be3fe3647",
      "mtime": "2026-12-29 00:44",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/FrontLock.SLDPRT",
      "sha256": "b2392e4e2d0eef3aa6b197b3f2b979c2b76e82503589b6a4cf77ad04268654d6",
      "mtime": "2026-12-29 00:48",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/FrontSpacer.SLDPRT",
      "sha256": "5913811c39ab6d0f90c19995f7b9810cf36c2b1f97beb5fae56df07de1e2ca0d",
      "mtime": "2026-12-29 00:48",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleBoneLeft.SLDPRT",
      "sha256": "2d9a329d9b266a4fe6c711e3aed2bbf6a51972cb39d49a0541c37bec1f8fa116",
      "mtime": "2026-12-29 04:16",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleBoneRight.SLDPRT",
      "sha256": "74c4885cfba777691efb7cc4ec8b74393193beb546ef57171fa8a49cf081f298",
      "mtime": "2026-12-29 04:17",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleBowPiece.SLDPRT",
      "sha256": "eb1190d4529d9b1dc0d8a30d81bb6bd460549f8a131cd636ee87a96730a9ad33",
      "mtime": "2026-12-29 04:15",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleCheekLeft.SLDPRT",
      "sha256": "7887e3aff1988e5f54086c928c977ea1e94c7b354a42d9f10f17a3bf1cc80757",
      "mtime": "2026-12-28 17:09",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleCheekRight.SLDPRT",
      "sha256": "73741cdb94c8587a6dfe29be9f636aca0e3fb3f44f2d6ff697d8a025611929a9",
      "mtime": "2026-12-28 17:08",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleKey.SLDPRT",
      "sha256": "c4a558f9475f45f070aca1a31c56a197127d7693a4ca8d45aaca6b543f694ecf",
      "mtime": "2026-12-29 04:18",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleLayout.SLDPRT",
      "sha256": "dd210a5f9ddb69af812a4c2aabe63513c7a3c8b461f0cc3d7898fd1273dfb582",
      "mtime": "2026-12-27 11:31",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleLeft.SLDPRT",
      "sha256": "19e507ddb79d0dae9c095991be4ca919641652437e0f99dac06f2da96996c1a2",
      "mtime": "2026-12-28 17:10",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleLever.SLDPRT",
      "sha256": "1759fd667db55a9785e5bf01f84b19349a0e91a2c10826362645373cd0ef3ccd",
      "mtime": "2026-12-29 04:17",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleLinkLong.SLDPRT",
      "sha256": "0de4e1c7d82db896d3a27ae8f9e5cbb1ce52d10f4db36f1ededd5aec02ca5b95",
      "mtime": "2026-12-28 17:07",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleLinkShort.SLDPRT",
      "sha256": "99fc6ea85922eed61d01d6f98f4d1aa877b39d668f7087e50790a0537bc2664c",
      "mtime": "2026-12-28 17:07",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleMiddle.SLDPRT",
      "sha256": "f97bbaf6ef53a220a20f58b02e562e3dc99c60e9885daac5a6c9678addd336a5",
      "mtime": "2026-12-29 12:57",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandlePinLong.SLDPRT",
      "sha256": "9a6dfad067b2b9a378a70ccdba82abf71b68fa83c67d77896397d8649fd689f9",
      "mtime": "2026-12-28 17:08",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandlePinShort.SLDPRT",
      "sha256": "21fa97968a91db2bd4b137900aad5dccde92f440df32cb673fa5cad2ccee75a3",
      "mtime": "2026-12-27 11:34",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleRight.SLDPRT",
      "sha256": "b5f4e0c140e873cb2a96e6b4b2362ae49e2977703b99f89de0203d1bac88bec9",
      "mtime": "2026-12-28 17:10",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleSpacer.SLDPRT",
      "sha256": "30010314757a61916b19f10f18adc80e19b185075308b3faf37ef01beecfedcf",
      "mtime": "2026-12-27 11:34",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleSpring.SLDPRT",
      "sha256": "b36b0b85f6d0bfbfc0fac5cb8d7c608573f289ccf66e4df78f61543fb3592955",
      "mtime": "2026-12-27 11:35",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleStock.SLDPRT",
      "sha256": "cc67383ea9752188dff6d5ede2d5c2f9f2eeb0ff8bada886220c900f9841face",
      "mtime": "2026-12-28 17:09",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleSwivel.SLDPRT",
      "sha256": "f7acece44ec50923c3b97f0a6ab5a7f11465e67d2746f9149afa4d31d0866c42",
      "mtime": "2026-11-29 22:52",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleWoodLeft.SLDPRT",
      "sha256": "a53cedf377402a77a38db26953df8a46a967381efcb117e18472aa04554dfd3a",
      "mtime": "2026-12-28 18:46",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleWoodMiddle.SLDPRT",
      "sha256": "37893404bcb043985fc72adb929b0665eb0bec620c7a7ac56bfdafed4f3be3b6",
      "mtime": "2026-12-28 18:42",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/HandleWoodRight.SLDPRT",
      "sha256": "bf1a9727a9e28a67cf5104cc245981f06164eea2ba21106742360f8220258e71",
      "mtime": "2026-12-28 18:44",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/IgliCoating.SLDPRT",
      "sha256": "2f49ba5693e697910c6385c0d7f6797990eeaae39a2bc2700a9d799edcfecb8a",
      "mtime": "2026-12-29 11:57",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/LeftCam.SLDPRT",
      "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62",
      "mtime": "2026-12-28 10:57",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/LimbClamp.SLDPRT",
      "sha256": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e",
      "mtime": "2026-12-28 20:34",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/LimbClampSpacer.SLDPRT",
      "sha256": "8e557fa774f2b2f12bbdf276ccba62f525762b061f34d66230d57996e0d90314",
      "mtime": "2026-12-14 21:37",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/LimbCushion.SLDPRT",
      "sha256": "caa8c35bab876d440c53344618aed78f3e8e6193d9a3df1adb4c688fa530c96c",
      "mtime": "2026-12-29 00:44",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
      "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e",
      "mtime": "2026-12-28 10:57",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/MirrorLimbClamp.SLDPRT",
      "sha256": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42",
      "mtime": "2026-12-28 20:34",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
      "sha256": "3ca2750ba05b4206ccc09c362b2c9474afced0d48a4357ab499bf7edf5f96698",
      "mtime": "2026-12-29 15:47",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
      "sha256": "fc779f27b92773bcdde72863c0bf35d1c5d7981c47b05d2c6990934ff3dcc125",
      "mtime": "2026-12-29 00:48",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/NutStopSleeve.SLDPRT",
      "sha256": "cbb84b17e31451ea67060b178d3f010aa147f85777eefea70568b412065da81f",
      "mtime": "2026-12-15 16:32",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/NutV2.SLDPRT",
      "sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645",
      "mtime": "2026-12-03 20:25",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/PlateArm.SLDPRT",
      "sha256": "ecc1a78815a6348a44af20d67f87e3fe584afe4ab0bf80f1011a66e136c7460f",
      "mtime": "2026-12-28 20:44",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/PlateArm_ M.SLDPRT",
      "sha256": "8b88cce480a046bc1ed4ea464e5b32ba90240e01a695cc4d7844404bb8ad30ba",
      "mtime": "2026-12-28 20:44",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/PlateMidarmV2.SLDPRT",
      "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b",
      "mtime": "2026-12-29 01:14",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/PlateMidarmV2_M.SLDPRT",
      "sha256": "4e51e5c605586c8e1d11d8259b9d816d96cab1d52adcde666db8e1b7d4fad0a0",
      "mtime": "2026-12-29 01:14",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/PlateSliderV3.SLDPRT",
      "sha256": "eb93ba3d7cf128dd1f0f7b07479c96a2450cfab7072e1bdb98dc828d0bc2535c",
      "mtime": "2026-12-29 14:25",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/PlateSliderV3_M.SLDPRT",
      "sha256": "90e5ed56819ef0f4647a9a2accd1793b320ff4cb0b6bd3bd118aa375ef96c627",
      "mtime": "2026-12-29 14:25",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/RearLimbHolder.SLDPRT",
      "sha256": "8146518273327cd21605578951577865a97d1cdaae3b5f653d36a25dde991751",
      "mtime": "2026-12-27 08:38",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/RiserClamp.SLDPRT",
      "sha256": "19e47f8acf1190378bcede90603bc8951c9f739a1b8cd8972f6beb3f550bea29",
      "mtime": "2026-11-29 17:21",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/RiserLeft.SLDPRT",
-     "sha256": "f33cf35e167d82becb89d0b392b72fefd857963264d0ecfea78fa228b841ac10",
-     "mtime": "2026-12-29 00:43",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "sha256": "252e1078c7810e03a31e2c00146f9bacb424dd67f76e10a0654bd78f291a5f8b",
+     "mtime": "2026-12-30 05:43",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/RiserRight.SLDPRT",
-     "sha256": "f34565d3ad0027d07be15497cf4a5c714cfc6cb56f8bea7e4519c7d62684dfd9",
-     "mtime": "2026-12-29 00:43",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "sha256": "5b633df7a860de82c1c147717a941d1b158ca8132016e8ce144238aefcd0db8d",
+     "mtime": "2026-12-30 05:43",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/RiserStock.SLDPRT",
-     "sha256": "cc59c11c9bdb78147f233ca480ce3137b450dd2cbe623b1c2ad78f4a939606d2",
-     "mtime": "2026-12-29 00:43",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "sha256": "3af17007d033dc0fbdda6774dd7f3ee9998a37ac40bad08352eed84284b2d623",
+     "mtime": "2026-12-30 05:43",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/SafetyBolt.SLDPRT",
      "sha256": "152f5f4065e692865b4a73abef3fc103a129399da112764d7cae37832c4f9437",
      "mtime": "2026-12-28 20:43",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/SafetyDetentWire.SLDPRT",
      "sha256": "149b15d52d3adb7fddbf6ca1a10b789baf631575a2da52aed8303c06f6ec2181",
      "mtime": "2026-12-04 16:27",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/SafetyStopBolt.SLDPRT",
      "sha256": "ccb6f47dba0530777eaa8c9eed8130bcb3d6c4bf292d22c43fe13269a79281d2",
      "mtime": "2026-12-16 21:53",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/Sear.SLDPRT",
      "sha256": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128",
      "mtime": "2026-12-28 10:52",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/SearNeedle.SLDPRT",
      "sha256": "e88106830ed71ec3260d2f3cac0bd470a6e14ce82917e5b186b62c78e9b1f192",
      "mtime": "2026-12-16 09:34",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/SearRoller.SLDPRT",
      "sha256": "bc5fef98f9a4cf663fe7ba6e2bfc7214577bbb3f0ef3772287cabe8218b51e19",
      "mtime": "2026-12-16 09:34",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/SearRollerAxle.SLDPRT",
      "sha256": "ecbe66c474eab96554a9af0cf5dd42c1ad57ec6c6aa81061c5b84c81ad779736",
      "mtime": "2026-12-16 09:34",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/SearSpring.SLDPRT",
      "sha256": "dae0a2e01a6d138a84e51cabed7fd8d28d1435256f3cd20850d3ab92eb2fd39a",
      "mtime": "2026-12-19 21:06",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/SearSpringSpacerA.SLDPRT",
      "sha256": "540c60c025191b47b0612272a924f7a7ec8c4671d6b09c912602a526ed7628da",
      "mtime": "2026-12-20 10:46",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/SearSpringSpacerB.SLDPRT",
      "sha256": "7a7520fdc23056c09683d6f139e5650b972ed017c82b6eb955574faa9dde0f92",
      "mtime": "2026-12-20 10:46",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/SearStopSleeve.SLDPRT",
      "sha256": "8dc8bf343e38859db21810095c84dd12d24cad0f0fca0dbdc46c182fe7e744a5",
      "mtime": "2026-12-15 16:32",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/SliderBody_MidPlate2.SLDPRT",
      "sha256": "e33c2fd1f93aad0795c7613970f8cb57f6fe1e8b4b474a2629b95e98743bdc9d",
      "mtime": "2026-12-24 19:11",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
      "sha256": "67367131065d6eed5d1843d66681f3db2671d9554b2580b5afa3e008c212d6eb",
      "mtime": "2026-12-29 15:47",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
      "sha256": "4100b6805c88db64dc1c8695a94251c01b73b5daf81e701bf620cd1c94ef3846",
      "mtime": "2026-12-29 00:48",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/SliderBody_SlotMaster.SLDPRT",
      "sha256": "eef2da8a530d891634ac154af7275000ecfd995ea9f74fa064fa051743506aa9",
      "mtime": "2026-12-29 15:47",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/SliderSpacer.SLDPRT",
      "sha256": "3aa59894cfb42ea7a7643246bc253c417dd704fd40f1c20e9e26c72183abbaae",
      "mtime": "2026-12-29 11:57",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/StopBlock98A.SLDPRT",
      "sha256": "2f701f4e8783a3ffcc9eb1dacf7da7ef7ca2cd86e59f0e4b8826510e3aadaf73",
      "mtime": "2026-12-23 19:20",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/StopDowel3x24.SLDPRT",
      "sha256": "055484147c0b24efa3f501cdec96f562ebddbbbffa819e0b096fe723af7ee211",
      "mtime": "2026-12-15 16:31",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/StopPin2x24.SLDPRT",
      "sha256": "a0612748698fbfda8aa219c85fd504ddc46238f2942b258b51e50d972b6efb11",
      "mtime": "2026-12-15 21:57",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/Strings/LoadCableM_ext.SLDPRT",
      "sha256": "ec2e2576456fe41fff3b08ea785a57458d399c8dd0bffdbbbeb7878800fc3879",
      "mtime": "2026-12-17 04:22",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/Strings/LoadCableP_ext.SLDPRT",
      "sha256": "e42235f18360f31b8f4968ea097b864a5510990f8d97f8533dd90f9b5f1a00ec",
      "mtime": "2026-12-17 04:19",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/Strings/LoadPrimaryString_ext.SLDPRT",
      "sha256": "feaf9e43b7ce0728b3edf0c120f7dd9be4edbf7859e2e882f349537b5a2288dd",
      "mtime": "2026-12-17 04:40",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/Strings/PreloadCableM_ext.SLDPRT",
      "sha256": "b0af3b9c22f779034fce9efa544f466bb95d98a30fa54547cb38bd766dbf7652",
      "mtime": "2026-12-17 04:13",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/Strings/PreloadCableP_ext.SLDPRT",
      "sha256": "780be4987ec7b76db7d52bd7d482cc8bd9f696c2e3b79d312f0462cd60f3b96a",
      "mtime": "2026-12-17 04:12",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/Strings/PreloadPrimaryString_ext.SLDPRT",
      "sha256": "a32bd2905cb074a1c293745fe64dbb2a001f342cdbd20b43614489834bcc955c",
      "mtime": "2026-12-17 04:32",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "a7cbf9bf39a3d955b709c6909e3a1635030d858ac0427e365ddab2c30e90f9a8",
-     "mtime": "2026-12-29 00:51",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "sha256": "33f754251a0c2306b6feb2e9fce767d9570b353ff3e86f9796dcb1bcaf8b897d",
+     "mtime": "2026-12-30 10:25",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/TopCylLimbRetainer.SLDPRT",
      "sha256": "5346b8b071e97f00e3fa8389655bd83cfd6ded774399edce624c824e309d806d",
      "mtime": "2026-12-29 00:44",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/TopHandle.SLDPRT",
      "sha256": "cfcad33f5cc9a96d8b30bb762b54dad3b527ef9752f9339c1435b1b059d34346",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/TriggerBlockDowel.SLDPRT",
      "sha256": "713908b34c5d852cc83f6c2f1bbc1642a95947cb1b26dbaa13dfd4959958d2cc",
      "mtime": "2026-12-15 21:57",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/TriggerLeft.SLDPRT",
      "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608",
      "mtime": "2026-12-29 17:07",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/TriggerPivotPin.SLDPRT",
      "sha256": "5367524811aaa5f920fc22fbae17b474ba809fa3ad45f52eca63e7a71e84fc9a",
      "mtime": "2026-12-03 23:37",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/TriggerPlunger.SLDPRT",
      "sha256": "0fd284751d48803faa7670c850f5768549f11bca77cc484dc60bf9b3fee95d4d",
      "mtime": "2026-12-16 21:54",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/TriggerReleaseBlock.SLDPRT",
      "sha256": "267a52c5aa853002661426826ac31aaee27bd3747b603edb68feb76238edfbfe",
      "mtime": "2026-12-21 22:45",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/TriggerRight.SLDPRT",
      "sha256": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23",
      "mtime": "2026-12-29 17:07",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/TriggerSpring.SLDPRT",
      "sha256": "e5570eceabf0367ae7db55902f7517a79358e65497651181e5ba6cb383683051",
      "mtime": "2026-12-16 21:54",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Components/TriggerSpringSupport.SLDPRT",
      "sha256": "58ae0036467305e8bb5e67a837c7e8c9024344e3f7751771953e7b001e05d312",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/10mm/10x12 Dowel.SLDPRT",
      "sha256": "c0c156074b27e9e8d6232befb6d98d8722e53e94f6d6e4d8c67afb210b6739fb",
      "mtime": "2026-12-27 08:38",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/3mm/10.15.SLDPRT",
      "sha256": "6ee040ea574a36f9fef8df32513db53d08801c9df99baa92cbaaca3d690377bb",
      "mtime": "2026-05-30 15:25",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/3mm/14.19.SLDPRT",
      "sha256": "88d57504b41f9110cbb4f56efcb440199c4222650e60937d90faed30af3c283f",
      "mtime": "2026-05-30 15:25",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/3mm/16.21.SLDPRT",
      "sha256": "c01030a083c832235983d4758d24b49a0772459c0c670872518e90688e54672e",
      "mtime": "2026-06-06 16:32",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/3mm/18.23.SLDPRT",
      "sha256": "8fd02e43e34e57e52c0e8edec5f9ff20bd57fce180c0fd0cb537bacc93e75f1d",
      "mtime": "2026-06-06 16:33",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/3mm/20.25.SLDPRT",
      "sha256": "2854d5bd84dfece45c65f60e12d529a5737d2b23a1f939aac8b920b885b1e339",
      "mtime": "2026-06-06 16:33",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/3mm/25.30.SLDPRT",
      "sha256": "c0e15e5f37ef3119df101812dfe28a0854d6fc6c8530adbf9d12cce8ab83a0db",
      "mtime": "2026-06-06 16:33",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/3mm/3X11.9.SLDPRT",
      "sha256": "51149b98cf7c1d7bf1c2742a4948f2347eb4c177f4dfc29bc2dfccfb6506eec0",
      "mtime": "2026-05-30 21:03",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/3mm/3x10 Dowel.SLDPRT",
      "sha256": "979145ea1fa12390c9c0f09993b6fba9a8b7b21f3dfdc72431626bdedfe7da03",
      "mtime": "2026-12-04 19:11",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/3mm/3x10.SLDPRT",
      "sha256": "96560cc5bfbeb106e35de20cb90e3b4042c79ed0d6673778fadfb86894954b42",
      "mtime": "2026-08-09 22:25",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/3mm/3x22 Dowel.SLDPRT",
      "sha256": "e677acb9395c640f8547f7d17f0b47ac44da5208cdc9cf7a39a7d79c2ff76fd1",
      "mtime": "2026-08-09 15:11",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/3mm/3x27 Dowel.SLDPRT",
      "sha256": "c62178b5fb3d1c0e75a1947a8b4a9d8187d1cd9d32d7708adf27fde62d278d01",
      "mtime": "2026-12-28 10:36",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/3mm/3x31.4 Dowel.SLDPRT",
      "sha256": "3c275e76c76043780f8dae362ee3613ac754f406bed3a8b7623eefc40f2a749f",
      "mtime": "2026-12-28 20:32",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
      "sha256": "e530e2b13e3d79ed58e25e76ad466bfb718e1f1c2e4b54a78ec7ef9d9ba972d7",
      "mtime": "2026-12-28 20:46",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/3mm/3x7.5 Dowel.SLDPRT",
      "sha256": "1e76ed489a4c7c12e32b03054eb26f7c096e69f5e8d74c5a5d568efeb9e0ca8e",
      "mtime": "2026-11-29 21:12",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/4mm/4x16 Dowel.SLDPRT",
      "sha256": "40b7b6f6ea476639b687fb7eef04078408b67c9bce306538ad53f7d6e53f188b",
      "mtime": "2026-12-27 11:34",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/5mm/5x13.5 Dowel.SLDPRT",
      "sha256": "6b96301a2186edd2d44bd9e8c3c6655a13305d91c5be4f432f35bb06be967dad",
      "mtime": "2026-12-29 00:37",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
      "sha256": "5865041e107f9b256238592248d009c0d787f5465233c8b817a56f92715995d0",
      "mtime": "2026-12-28 20:46",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/6mm/6x20 Dowel M4 Tapped.SLDPRT",
      "sha256": "b99089927d114d2b222f167387cee5d02f2a0699f697b65acda1948838188a27",
      "mtime": "2026-12-27 11:34",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/8mm/8x12 Dowel.SLDPRT",
      "sha256": "768befeaab1dcc01fd05b9c09879ae193d89a8992812867c75aa350bdb6a9482",
      "mtime": "2026-12-26 09:21",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M2.5/M2.5 Nut.SLDPRT",
      "sha256": "a86f8d3ab8dd31605d34184e60f72b6d57878250eae99a7e7a26bbd15523782b",
      "mtime": "2026-06-18 12:56",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M2.5/M2.5 Washer.SLDPRT",
      "sha256": "880f92e55302d2696787b8959493f7feecd23cbdee6bbaa1f094fd677333d630",
      "mtime": "2026-05-30 20:59",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M2.5/M2.5x16.SLDPRT",
      "sha256": "be1fa3ac8c756ee124cb730d64e2f73c0f5bde2e2fdb0ed6a01a03274d1c07a2",
      "mtime": "2026-12-22 05:50",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M2.5/M2.5x3 SetScrew.SLDPRT",
      "sha256": "0660ef9a3a871bd2cba8cc8d72c26bb1ffda960f1147087f93dc98158d3ec172",
      "mtime": "2026-12-28 17:08",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M2.5/M2.5x4 SetScrew.SLDPRT",
      "sha256": "de04bd93ec188e408a6ed6a146a3e8f31514af938e2c7ac13c24532562cb35b9",
      "mtime": "2026-12-28 17:08",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M2/2x10 Dowel.SLDPRT",
      "sha256": "5528a96b800c5620d1add897bddc0ee0d876e440820fe40875d58c23b0bd4034",
      "mtime": "2026-12-06 19:18",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M2/2x8 Dowel.SLDPRT",
      "sha256": "0fdacdf8e1d8c2009529771a5c652f9f2e17d609f3376e6f965ab3b03168ae86",
      "mtime": "2026-12-06 17:59",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M2/4mm Thick Spacer.SLDPRT",
      "sha256": "5145531c4fc80e692864d44f0079a10e6330a2de8e6d1a48de8bfdedbcab6329",
      "mtime": "2026-05-30 21:12",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M2/DIN6799_EClip_2mm.SLDPRT",
      "sha256": "48177969915726915d3072fbecc9bbf0722f1f9cbfb33e48ed1bb67fdd3469ae",
      "mtime": "2026-12-06 17:59",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M2/M2 Washer.SLDPRT",
      "sha256": "531e558dba61194ef1e29706405d4681be63f9aceed255bfce7a67d5f86ef8d5",
      "mtime": "2026-12-16 09:39",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M2/M2x10.SLDPRT",
      "sha256": "2894f9997c27f393ffcfed7b1a7a09bd4d236a517b0e8ed813e8a89c757f53c6",
      "mtime": "2026-12-15 21:57",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M2/M2x4 SetScrew.SLDPRT",
      "sha256": "469e7082fea1dc634ae2a5f1ef74fa03bbaf5c94793cf5c86f8e8b1199832fd7",
      "mtime": "2026-12-06 17:59",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M2/M2x4-2.5.SLDPRT",
      "sha256": "fd2475bd411f7230f1d145267c7a190c7c2323fe8069f727063c31263c192a5a",
      "mtime": "2026-06-19 21:38",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M2/M2x4.SLDPRT",
      "sha256": "998d3f0aa240b8ce958a3d49bcac6504046be3d1026c97560920f3d261226431",
      "mtime": "2026-06-06 16:32",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M2/M2x6.SLDPRT",
      "sha256": "ba0f662497d52169af7d92a35395764fc83f96cd44765b0221754a0e1e0426b4",
      "mtime": "2026-05-30 19:39",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M2/M2x8.SLDPRT",
      "sha256": "5f550cd22341db79f6bdc1504c844f2042df05c5c47467b6e4cbd00dc396869f",
      "mtime": "2026-05-30 20:24",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3 2mm Thick Spacer.SLDPRT",
      "sha256": "62e3da1fbbfa1fe869fd8f4aed164d1562517428f32563a448684ff0348e3664",
      "mtime": "2026-06-18 13:03",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3 4.5mm Thick Spacer.SLDPRT",
      "sha256": "726ba45495eebe01c825e14ada7561b0217e469e90c5b002c82e40649de75a4f",
      "mtime": "2026-06-18 13:03",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3 4mm Thick Spacer.SLDPRT",
      "sha256": "e1dc5bb6f004ea4ee5aba8bcf474ac3f752ad6eed084ecba04c0f6afe706faa9",
      "mtime": "2026-11-29 17:18",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3 5mm Thick Spacer.SLDPRT",
      "sha256": "312783d52855a0381b1db93ef0e6363e57baa149852407100ad705f0ae5ccf17",
      "mtime": "2026-06-18 12:57",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3 7mm Thick Spacer.SLDPRT",
      "sha256": "ddf582b1c0f908a55f32ce25f6796e63cd08cddf14d1b4a15e36952262cade28",
      "mtime": "2026-05-30 20:51",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3 Nut.SLDPRT",
      "sha256": "98394a9f3faefd718ba09491d64db757b313fa8d32adc043558a0956ac595b2b",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3 Washer.SLDPRT",
      "sha256": "3929caa3f04de098063b6d9c251533afd03ac9f4bd7b6cadb2e388c3daf17ad8",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x10.SLDPRT",
      "sha256": "8ebe05d970d574b8e7b0aa9dda70fcd62c1392a936793cfb5edebf12e1f175e5",
      "mtime": "2026-12-29 16:19",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x16.SLDPRT",
      "sha256": "ed8930cd5757455b80383f7403d04be9f7f86373208d74642b8a3d5f803bc81d",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x18.SLDPRT",
      "sha256": "e8a19323e827891af658bfc9169027927e50d1531b4986fead058659a6d9cace",
      "mtime": "2026-06-06 16:32",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x20 Countersunk.SLDPRT",
      "sha256": "e3306788c1cbf8487a894884e4cb45b451e4bf8da19536084b1876f889f454da",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x20.SLDPRT",
      "sha256": "f6ab3684f3fbecc3cf6e20806e83a42f35c2ae311167a8929cb433c571fac3fb",
      "mtime": "2026-05-30 18:34",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x25.SLDPRT",
      "sha256": "d79d27d97861cb7d63bd14db34f1c41534ba8d5158a6ef0963ea891913dd2db8",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x3 SetScrew.SLDPRT",
      "sha256": "394bc5548c6aec2168499677c97fe52fe4a6265566273d5158dd43c73120686d",
      "mtime": "2026-12-27 11:35",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x30-12.5.SLDPRT",
      "sha256": "5d19c89bb7125727da55f728e3fca9c0ec84bc924ded0032aa1768bbeef322f6",
      "mtime": "2026-06-18 15:13",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x35-23.SLDPRT",
      "sha256": "bc59397d0d5f0bad05aeeb480b5e606b73a0f53c143cd1c35072ba8cf6e630b3",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x35.SLDPRT",
      "sha256": "7994411462ca79ea4c5155f5464d530e742b9b024c434cdf0027a756c0e95bc2",
      "mtime": "2026-06-18 12:01",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x4 SetScrew.SLDPRT",
      "sha256": "21b4dad2b692e295564809ddbe268ca9f343a8c10ef55aaa4cf849826f3c893c",
      "mtime": "2026-12-28 17:08",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x4.SLDPRT",
      "sha256": "fe41daec1a353d625b45f842a28a8ef105dea486da8bddaa9db8b0370c2beab5",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x5 SetScrew.SLDPRT",
      "sha256": "3fd52ca8af22911f8e18adf761c53f338f72fb43e84114c57e0206c2b8c770b4",
      "mtime": "2026-12-27 11:35",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x50-32.SLDPRT",
      "sha256": "308f20df0e9f1c4d5af87815e9ddc52314261416bce71f1f23065b2415b83a31",
      "mtime": "2026-06-18 12:07",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x50-36.SLDPRT",
      "sha256": "84f2230fdaa873893687ec506943391d4944145cf3fa3df8b112c9d6d24b5829",
      "mtime": "2026-06-18 15:28",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x50-38.SLDPRT",
      "sha256": "3abc00e82af79bd867cd6f416606703e5cf7a52f4b18862389020b19925c933f",
      "mtime": "2026-06-18 15:45",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x50.SLDPRT",
      "sha256": "2439fe49b5e00d5a6ef17334bd8dbc29f87086bd1e5536096c59b60a6c50361d",
      "mtime": "2026-06-18 12:01",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x6 Countersunk.SLDPRT",
      "sha256": "9ab1dc65adfd927a83741d2d947b7f7f3b9277e7d9c2d1b7dfe88f5db0b82929",
      "mtime": "2026-12-29 00:49",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x6.SLDPRT",
      "sha256": "f94f6acd3e70e1eaaf6c83c2b0a18491b4a5963c738c4572389360cf0dfc3375",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x8 Countersunk.SLDPRT",
      "sha256": "f1affa8ff4e82be4f30c30d43cfbb08e0a4ea524ad4893f32f2e69073a77d4e2",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M3/M3x8.SLDPRT",
      "sha256": "ef7e259bc9526ac7d2297e0f286bc367380dede89f60dcb6887eebb16cfaf75c",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M4/M4 Nut.SLDPRT",
      "sha256": "cb553799cf22132dd497bc3a94bfc80f69e932888730ecb90b104a8149c9182b",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M4/M4 Washer.SLDPRT",
      "sha256": "a096e2665b296b23271126ff038c86971b3eab815ad60c436aa668e33aed61d8",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M4/M4x10.SLDPRT",
      "sha256": "631ba187d0e7b0bb01132a079412a62f2933ebb30b1de268f32d1ccffc882987",
      "mtime": "2026-12-29 16:19",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M4/M4x12 Countersunk.SLDPRT",
      "sha256": "52cfeefaa33b20db3c26eb8f9fcc87e9bd774c85f2a231af3d0d4f95aac88459",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M4/M4x12.SLDPRT",
      "sha256": "3f9ad3b4efbf1ae8d4bafd131fedaa691fce0c184cb83a2b2294f1d83279dc14",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M4/M4x14.SLDPRT",
      "sha256": "abe95d5f3889ea2051b2a27ec94dd8224fe9423ff03f369bc6daf30ab5337578",
      "mtime": "2026-12-05 00:47",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M4/M4x18.SLDPRT",
      "sha256": "da9b715f7145718c9b7a97cdd8256a30b44a8fffd5fed4ce75293f5719602a46",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M4/M4x25.SLDPRT",
      "sha256": "b4ddb63d06c43ef3ae67d811ca587d4dd3f5f1aeab4e4d4a01143e022d85315c",
      "mtime": "2026-07-13 10:06",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M4/M4x30.SLDPRT",
      "sha256": "94014ab342ea1df8adb8f94518d20b659ece56bee287f367816c3ad5a91a8bf1",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M4/M4x40.SLDPRT",
      "sha256": "e90f58490a8625f7754c30df5666373b83d66eeea3b79878f8be1ae0f042bcc0",
      "mtime": "2026-06-08 12:53",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M4/M4x6 FlangeButton.SLDPRT",
      "sha256": "bfdd592ab4c3e0951847a5b6d0ffc741fb42183eb689e20d67ee7b99727cc6fa",
      "mtime": "2026-12-27 11:35",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M4/M4x8.SLDPRT",
      "sha256": "e04a22a38439cba473572670e7637308c0bfc2c7b86bf5e2084ba2c755187d60",
      "mtime": "2026-12-17 23:02",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M4/MirrorM4x12.SLDPRT",
      "sha256": "f3aa1b1365678090c48858f6dc3ef2073f09c3a1c4072d56c2ed8cf08677dcdf",
      "mtime": "2026-12-05 09:12",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M5/M5 4mm Thick Spacer.SLDPRT",
      "sha256": "bbf57801f820e8f8eb042b87976715d18a06109c4bf14a8c75b7dd1d1eb77224",
      "mtime": "2026-12-03 09:11",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M5/M5 Nut.SLDPRT",
      "sha256": "5395201687f32fe1000275f11d75df3109a3a32fbb70b09a277a75dafcf3c98a",
      "mtime": "2026-06-06 17:16",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M5/M5x20 LowHead.SLDPRT",
      "sha256": "15fe636a8fe10e24048f0f71d9fb9c03619133e8e64b1756e76e1a965ca211dc",
      "mtime": "2026-12-27 11:35",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M5/M5x46.SLDPRT",
      "sha256": "4bafb683fadcc042d8a1793432d4d92d9ebf0feefd4ce37a2b28edf5f14a292a",
      "mtime": "2026-06-01 20:50",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M5/M5x50.SLDPRT",
      "sha256": "5a30f74d4ab4329758a7d40ca3815e368e8b30e9f49c97de41bd829b537cff84",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M6/M6 Nut.SLDPRT",
      "sha256": "797b18c2a26cf55ad438554fbc52c9d47b8b6fbec6c498738c6a978777ba9b18",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M6/M6 Washer.SLDPRT",
      "sha256": "c374da5183c01eaf7ee82bd70a7c88f114fedaa5ed44858986d9cfe8b82d6b16",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M6/M6x16 Countersunk.SLDPRT",
      "sha256": "e28c8406ec029babaa07c55efbe1e97be07ea8855dc981bc1a4872ab605ea82b",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M6/M6x16.SLDPRT",
      "sha256": "31fc22960dd4c07d07c6abb78565979518081279b1428b38037a0c08161fb0cd",
      "mtime": "2026-11-29 16:05",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M6/M6x18.SLDPRT",
      "sha256": "53ed5cdc629b0573c9d4dda7317e4a49cf14cb272b85be1b730d38f00a3e1b68",
      "mtime": "2026-12-29 04:15",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M6/M6x20 Countersunk.SLDPRT",
      "sha256": "cfa526ca09f53a54d06d4aac3a44dccbf68d581e54d77a572f804fcbe2eeee75",
      "mtime": "2026-12-22 10:06",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M6/M6x20.SLDPRT",
      "sha256": "36724a4e60281a12e6bc7dd4580c951f0ff40ce931cf2170d94b27b505200329",
      "mtime": "2026-12-28 17:08",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M8/M8 Nut.SLDPRT",
      "sha256": "eb48458d367e7c8d6b32d4b4148841ec7b0b59a0710ed3ba2b0349c5b1131f53",
      "mtime": "2026-12-25 15:22",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M8/M8 Washer.SLDPRT",
      "sha256": "d703283ed63fd5797824adc23aa0e38be1fed21f8a1c8b47f675312f0983558b",
      "mtime": "2026-12-25 15:23",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/M8/M8x12 Shoulder.SLDPRT",
      "sha256": "2120043ba5847f4aa1f5f8846ee72dbf4f81ee5c298c8ffa52266f625ef38ab2",
      "mtime": "2026-12-25 15:23",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/Magnet 10x3x2 N52.SLDPRT",
      "sha256": "27f297cad21c5197bad1476ade467bfa8d3250558eb65ac4d02387b74f1de3fd",
      "mtime": "2026-12-28 20:32",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     },
     {
      "cad": "Fasteners/Magnet 6x2 N52.SLDPRT",
      "sha256": "939218b23145b4f5f2e39636342f2c2b43000d5d4b3f5b1bea54e525c0514b23",
      "mtime": "2026-12-28 10:43",
-     "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); guard PASS 136/136 parts against the reference after the accepts"
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); guard PASS 136/136 parts against the reference after the accepts"
     }
    ],
    "note": "a reviewer's file: CAD-STALE does not accept parts into it; the accept commands are in docs/handoffs/CAD-STALE.md CAD-RESYNC-1219 (12-20): accepts from the 12-19 CAD-STALE and the 12-20 reads after the re-validations (docs/handoffs/CAD-RESYNC-1219.md); every source hash is the 12-20 read's."
@@ -10777,7 +10777,8 @@
      "mtime": "2026-12-28 10:43",
      "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow)"
     }
-   ]
+   ],
+   "superseded_by": "data/meshes/px2_2026-12-30 (CAD-RESYNC-RISER, 2026-12-30: p2_sized moved onto the 12-30 set, FE fields re-mapped; kept, nothing reads it as a build)"
   },
   {
    "derived": "data/cad_exports/2026-12-29_CAD-RESYNC-BOW_cam",
@@ -10868,7 +10869,8 @@
      "mtime": "2026-12-29 00:51",
      "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); read-only STEP of the same file (docs/cad/CAD-RESYNC-BOW/sw_export.json)"
     }
-   ]
+   ],
+   "superseded_by": "docs/fe/inputs/Tensioner_2026-12-30.step (CAD-RESYNC-RISER, 2026-12-30: TENSIONER-EDGE-CAD's rib and low edge; kept: input of committed FE results)"
   },
   {
    "derived": "docs/cad/CAD-STALE/trigR_faces_2026-12-29.json",
@@ -11012,7 +11014,8 @@
      "mtime": "2026-12-29 00:51",
      "basis": "hashed by the CAD-RESYNC-BOW cad_sync read (record 2026-12-29_resyncbow); silhouette from mesh set px2_2026-12-29"
     }
-   ]
+   ],
+   "superseded_by": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-30.json (CAD-RESYNC-RISER, 2026-12-30: TENSIONER-EDGE-CAD's rib)"
   },
   {
    "derived": "data/latch_export/latch_2026-12-29",
@@ -11165,6 +11168,1324 @@
    ],
    "governing": [
     "px2_twin/sims/latch_contact (the sear-trigger contact outlines, open stops, closer and midarm are cut from this export)"
+   ]
+  },
+  {
+   "derived": "data/meshes/px2_2026-12-30",
+   "what": "the twin's 3D mesh set and FE part map (p2_sized, front page): risers and Tensioner from the whole-bow read of 12-30, the other parts' triangles as on 12-29 (docs/cad/CAD-RESYNC-RISER/mesh_set.py)",
+   "task": "CAD-RESYNC-RISER",
+   "read_on": "2026-12-30T12:06",
+   "readers": [
+    "px2_twin/web/3d (p2_sized)",
+    "tools/fe display maps"
+   ],
+   "sources": [
+    {
+     "cad": "Assemblies/A. Arm.SLDASM",
+     "sha256": "cb034e9de02952df17d2b180428c8a2bf1c179483b9f76c3e182c1b95b1ca106",
+     "mtime": "2026-12-29 01:14",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Assemblies/A. Cam.SLDASM",
+     "sha256": "d0053bc63131fb85899e6d9d882f633137b952d10c6a69aebeb5d8c20a0b21a5",
+     "mtime": "2026-12-28 20:36",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Assemblies/A. Handles.SLDASM",
+     "sha256": "ae9e8d53fcb61105e68f7fe8a424f6a9eaafae09123912ece7b4c0e2a88d23f6",
+     "mtime": "2026-12-29 04:18",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Assemblies/A. Riser.SLDASM",
+     "sha256": "ac2938cfa8ebd7a13ed88fa0ea5de1576948c2e796cb9fb521263e3e0437a466",
+     "mtime": "2026-12-29 00:44",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Assemblies/A. Slider.SLDASM",
+     "sha256": "4dc1c95d9785a742a8accb6ba91ab70fc491d2b0f0611ff9a17907f9e12b75ec",
+     "mtime": "2026-12-29 11:58",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Assemblies/A. Strings.SLDASM",
+     "sha256": "7aca89b32fae8e9bd7f573120546b75efde30b3360601807ae78a4615fc4af44",
+     "mtime": "2026-12-17 23:02",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Assemblies/MirrorA. Cam.SLDASM",
+     "sha256": "a7cf7de4721f77175447cb7f8efcca64fdc95670681c3cd89ff7ca25cf40f8b2",
+     "mtime": "2026-12-28 20:36",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Assemblies/PX2.SLDASM",
+     "sha256": "619498d7328d84951e138859b001b508969f366fc0853021bd81a7b61d9091e1",
+     "mtime": "2026-12-29 12:42",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Bearings/2x1 Oblong Slider Trimmed.SLDPRT",
+     "sha256": "e29fe7cec1435dada872a48d471229fb75a6a5c88c66524ed28babc665394479",
+     "mtime": "2026-12-24 16:10",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Bearings/2x1 Oblong Slider.SLDPRT",
+     "sha256": "c52a51eea91dc4c114a5ac6be41131f8fe0329bad98f552d00423ec4cf82f265",
+     "mtime": "2026-12-27 03:43",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Bearings/2x2 Oblong Slider.SLDPRT",
+     "sha256": "bf9b834a33ef9f2c1ffa0b55ae25ba772ee646b1236c88e6a0fc77b803140a72",
+     "mtime": "2026-12-23 18:40",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Bearings/4.3x0 Oblong Slider.SLDPRT",
+     "sha256": "9f2d0ad15c10bc3b1ad8a653bdb5bb223103349948f94fa78c9eb017a34b2a4c",
+     "mtime": "2026-12-03 09:11",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Bearings/6X25.SLDPRT",
+     "sha256": "3b28b54172ae6f728a086a7fe7679a5dccccfdb959479283283a0235c1ea92a0",
+     "mtime": "2026-12-28 20:34",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Bearings/HK0608 Washer.SLDPRT",
+     "sha256": "3432ef3375f76562e3aef2f2075fb238601b56bae9706b01550fc46f28936ed9",
+     "mtime": "2026-06-07 14:40",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Bearings/HK0608.SLDPRT",
+     "sha256": "070288b467287dbf6d64096afcde6f57841306eb2948666a71d1a8cf43e376b1",
+     "mtime": "2026-12-14 20:59",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Bearings/Mirror2x1 Oblong Slider Trimmed.SLDPRT",
+     "sha256": "66b5295a3b2987ce3ad4dad7c889323d40e161fd3af83e08bbf6d8e7ea1b60ed",
+     "mtime": "2026-12-24 16:10",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Bearings/Mirror6X25.SLDPRT",
+     "sha256": "0ddf673ccb56f170528d49cdc24042bed8a3cc1d517ddb840eea7bdf962fd7a6",
+     "mtime": "2026-12-28 20:34",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/25mm Limb Preload.SLDPRT",
+     "sha256": "148869a53e06a188a012985d936e23f025f78361c433291051e90483d08aaf22",
+     "mtime": "2026-12-17 03:44",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/25mm Limb.SLDPRT",
+     "sha256": "785749c4338525f1c7da3d6e95d7274257a371f4e118ac1a3cf20281c9c24c48",
+     "mtime": "2026-12-17 03:44",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/ArmSpacer.SLDPRT",
+     "sha256": "94cd4c0a4ccb14a57ce5a9f1d13437bad3cc7d959a17ba006530b058412c0122",
+     "mtime": "2026-12-28 10:42",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/BackerBar7075.SLDPRT",
+     "sha256": "c6153f5fafc9435a9b4a33473b1e4476b9108054d8fd077fa17d51ad9b6d578d",
+     "mtime": "2026-12-20 01:13",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/BackerFlatHSS2x4.SLDPRT",
+     "sha256": "6793c861d2d1f446369c2e719f7c39188cdcb4f12b4de693e3667cb2fdb74be7",
+     "mtime": "2026-12-20 10:17",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/BoltFletch.SLDPRT",
+     "sha256": "8de8b9bfa924d004c06fe21fbf01a2d28742299aa03c16bbb87fbfb759fd0649",
+     "mtime": "2026-12-11 16:10",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/BoltGuide.SLDPRT",
+     "sha256": "b03a073b6cbe0dcf9467c26a995981b014b7b1f4e4a3ba2bd84d22e82530e1f3",
+     "mtime": "2026-12-27 02:03",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/BoltHoldArm.SLDPRT",
+     "sha256": "e14e2e2672fe52b7b061469277cd6e9432ebce1d329e265fae9ded13b5c405c0",
+     "mtime": "2026-12-29 00:53",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/BoltHoldBracket.SLDPRT",
+     "sha256": "0ff881e68402b994fd2932db0b76c7f2738b5598f08409921f644bb8e5539b42",
+     "mtime": "2026-12-29 00:51",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/BoltHoldSpring.SLDPRT",
+     "sha256": "141c126fc88ae182eaae2dac8c967ce8fd5c497649aa8037504227b3de211abe",
+     "mtime": "2026-12-29 00:51",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/BoltSpring.SLDPRT",
+     "sha256": "ccd370c956cc1fd8f63110dae5492509b0e9d363dd4119d868d67d74676bfafc",
+     "mtime": "2026-11-29 16:09",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/Bolt_B250.SLDPRT",
+     "sha256": "021fe742fde0c65710ca08f6723467fb8c4fdc681e7006d208684619e378835b",
+     "mtime": "2026-12-11 20:53",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/BottomCylLimbRetainer.SLDPRT",
+     "sha256": "a2e005137c62761e05a1d8b5d7ab4d2ddaae4f7e938794e43b546211b6ba1791",
+     "mtime": "2026-12-29 00:44",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/CableKnob.SLDPRT",
+     "sha256": "6fc41d983ca7ebaf558f1fa761793e18fe8d2f1265006f3c8f936bc635d314ae",
+     "mtime": "2026-12-26 17:23",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/CylLimbRetainerStock.SLDPRT",
+     "sha256": "b7c1e3a664543601f5f368a100927fcd38edf5e5dcc91e4940c30cea8bee5377",
+     "mtime": "2026-12-29 00:44",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/DetentWire.SLDPRT",
+     "sha256": "c7d556676ced5c7e5d735f38f143970dd55944d289f9fb05cf7dcc9f93c7385f",
+     "mtime": "2026-12-04 06:37",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/EccentricBush.SLDPRT",
+     "sha256": "1199f50b7c1222bc02dbc1eb2fe1f2c9464525bab2389695dfaa67420997efbb",
+     "mtime": "2026-12-28 10:48",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/ExtLimbClamp.SLDPRT",
+     "sha256": "f3bab3600760a52040c7120d6bec79f4b13618fdfe9f524dd5cbe3cca2ffae10",
+     "mtime": "2026-12-14 03:35",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/FrontLimbHolder.SLDPRT",
+     "sha256": "378ab93481356181e1b1826efd32ad55cfc0f906637612fff490e20be3fe3647",
+     "mtime": "2026-12-29 00:44",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/FrontLock.SLDPRT",
+     "sha256": "b2392e4e2d0eef3aa6b197b3f2b979c2b76e82503589b6a4cf77ad04268654d6",
+     "mtime": "2026-12-29 00:48",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/FrontSpacer.SLDPRT",
+     "sha256": "5913811c39ab6d0f90c19995f7b9810cf36c2b1f97beb5fae56df07de1e2ca0d",
+     "mtime": "2026-12-29 00:48",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleBoneLeft.SLDPRT",
+     "sha256": "2d9a329d9b266a4fe6c711e3aed2bbf6a51972cb39d49a0541c37bec1f8fa116",
+     "mtime": "2026-12-29 04:16",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleBoneRight.SLDPRT",
+     "sha256": "74c4885cfba777691efb7cc4ec8b74393193beb546ef57171fa8a49cf081f298",
+     "mtime": "2026-12-29 04:17",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleBowPiece.SLDPRT",
+     "sha256": "eb1190d4529d9b1dc0d8a30d81bb6bd460549f8a131cd636ee87a96730a9ad33",
+     "mtime": "2026-12-29 04:15",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleCheekLeft.SLDPRT",
+     "sha256": "7887e3aff1988e5f54086c928c977ea1e94c7b354a42d9f10f17a3bf1cc80757",
+     "mtime": "2026-12-28 17:09",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleCheekRight.SLDPRT",
+     "sha256": "73741cdb94c8587a6dfe29be9f636aca0e3fb3f44f2d6ff697d8a025611929a9",
+     "mtime": "2026-12-28 17:08",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleKey.SLDPRT",
+     "sha256": "c4a558f9475f45f070aca1a31c56a197127d7693a4ca8d45aaca6b543f694ecf",
+     "mtime": "2026-12-29 04:18",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleLeft.SLDPRT",
+     "sha256": "19e507ddb79d0dae9c095991be4ca919641652437e0f99dac06f2da96996c1a2",
+     "mtime": "2026-12-28 17:10",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleLever.SLDPRT",
+     "sha256": "1759fd667db55a9785e5bf01f84b19349a0e91a2c10826362645373cd0ef3ccd",
+     "mtime": "2026-12-29 04:17",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleLinkLong.SLDPRT",
+     "sha256": "0de4e1c7d82db896d3a27ae8f9e5cbb1ce52d10f4db36f1ededd5aec02ca5b95",
+     "mtime": "2026-12-28 17:07",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleLinkShort.SLDPRT",
+     "sha256": "99fc6ea85922eed61d01d6f98f4d1aa877b39d668f7087e50790a0537bc2664c",
+     "mtime": "2026-12-28 17:07",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleMiddle.SLDPRT",
+     "sha256": "f97bbaf6ef53a220a20f58b02e562e3dc99c60e9885daac5a6c9678addd336a5",
+     "mtime": "2026-12-29 12:57",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandlePinLong.SLDPRT",
+     "sha256": "9a6dfad067b2b9a378a70ccdba82abf71b68fa83c67d77896397d8649fd689f9",
+     "mtime": "2026-12-28 17:08",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandlePinShort.SLDPRT",
+     "sha256": "21fa97968a91db2bd4b137900aad5dccde92f440df32cb673fa5cad2ccee75a3",
+     "mtime": "2026-12-27 11:34",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleRight.SLDPRT",
+     "sha256": "b5f4e0c140e873cb2a96e6b4b2362ae49e2977703b99f89de0203d1bac88bec9",
+     "mtime": "2026-12-28 17:10",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleSpacer.SLDPRT",
+     "sha256": "30010314757a61916b19f10f18adc80e19b185075308b3faf37ef01beecfedcf",
+     "mtime": "2026-12-27 11:34",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleSpring.SLDPRT",
+     "sha256": "b36b0b85f6d0bfbfc0fac5cb8d7c608573f289ccf66e4df78f61543fb3592955",
+     "mtime": "2026-12-27 11:35",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleStock.SLDPRT",
+     "sha256": "cc67383ea9752188dff6d5ede2d5c2f9f2eeb0ff8bada886220c900f9841face",
+     "mtime": "2026-12-28 17:09",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleWoodLeft.SLDPRT",
+     "sha256": "a53cedf377402a77a38db26953df8a46a967381efcb117e18472aa04554dfd3a",
+     "mtime": "2026-12-28 18:46",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleWoodMiddle.SLDPRT",
+     "sha256": "37893404bcb043985fc72adb929b0665eb0bec620c7a7ac56bfdafed4f3be3b6",
+     "mtime": "2026-12-28 18:42",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/HandleWoodRight.SLDPRT",
+     "sha256": "bf1a9727a9e28a67cf5104cc245981f06164eea2ba21106742360f8220258e71",
+     "mtime": "2026-12-28 18:44",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/IgliCoating.SLDPRT",
+     "sha256": "2f49ba5693e697910c6385c0d7f6797990eeaae39a2bc2700a9d799edcfecb8a",
+     "mtime": "2026-12-29 11:57",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/LeftCam.SLDPRT",
+     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62",
+     "mtime": "2026-12-28 10:57",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/LimbClamp.SLDPRT",
+     "sha256": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e",
+     "mtime": "2026-12-28 20:34",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/LimbClampSpacer.SLDPRT",
+     "sha256": "8e557fa774f2b2f12bbdf276ccba62f525762b061f34d66230d57996e0d90314",
+     "mtime": "2026-12-14 21:37",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/LimbCushion.SLDPRT",
+     "sha256": "caa8c35bab876d440c53344618aed78f3e8e6193d9a3df1adb4c688fa530c96c",
+     "mtime": "2026-12-29 00:44",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/MirrorLeftCam.SLDPRT",
+     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e",
+     "mtime": "2026-12-28 10:57",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/MirrorLimbClamp.SLDPRT",
+     "sha256": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42",
+     "mtime": "2026-12-28 20:34",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+     "sha256": "3ca2750ba05b4206ccc09c362b2c9474afced0d48a4357ab499bf7edf5f96698",
+     "mtime": "2026-12-29 15:47",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+     "sha256": "fc779f27b92773bcdde72863c0bf35d1c5d7981c47b05d2c6990934ff3dcc125",
+     "mtime": "2026-12-29 00:48",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/NutStopSleeve.SLDPRT",
+     "sha256": "cbb84b17e31451ea67060b178d3f010aa147f85777eefea70568b412065da81f",
+     "mtime": "2026-12-15 16:32",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/NutV2.SLDPRT",
+     "sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645",
+     "mtime": "2026-12-03 20:25",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/PlateArm.SLDPRT",
+     "sha256": "ecc1a78815a6348a44af20d67f87e3fe584afe4ab0bf80f1011a66e136c7460f",
+     "mtime": "2026-12-28 20:44",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/PlateArm_ M.SLDPRT",
+     "sha256": "8b88cce480a046bc1ed4ea464e5b32ba90240e01a695cc4d7844404bb8ad30ba",
+     "mtime": "2026-12-28 20:44",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/PlateMidarmV2.SLDPRT",
+     "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b",
+     "mtime": "2026-12-29 01:14",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/PlateMidarmV2_M.SLDPRT",
+     "sha256": "4e51e5c605586c8e1d11d8259b9d816d96cab1d52adcde666db8e1b7d4fad0a0",
+     "mtime": "2026-12-29 01:14",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/PlateSliderV3.SLDPRT",
+     "sha256": "eb93ba3d7cf128dd1f0f7b07479c96a2450cfab7072e1bdb98dc828d0bc2535c",
+     "mtime": "2026-12-29 14:25",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/PlateSliderV3_M.SLDPRT",
+     "sha256": "90e5ed56819ef0f4647a9a2accd1793b320ff4cb0b6bd3bd118aa375ef96c627",
+     "mtime": "2026-12-29 14:25",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/RearLimbHolder.SLDPRT",
+     "sha256": "8146518273327cd21605578951577865a97d1cdaae3b5f653d36a25dde991751",
+     "mtime": "2026-12-27 08:38",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/RiserClamp.SLDPRT",
+     "sha256": "19e47f8acf1190378bcede90603bc8951c9f739a1b8cd8972f6beb3f550bea29",
+     "mtime": "2026-11-29 17:21",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/RiserLeft.SLDPRT",
+     "sha256": "252e1078c7810e03a31e2c00146f9bacb424dd67f76e10a0654bd78f291a5f8b",
+     "mtime": "2026-12-30 05:43",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/RiserRight.SLDPRT",
+     "sha256": "5b633df7a860de82c1c147717a941d1b158ca8132016e8ce144238aefcd0db8d",
+     "mtime": "2026-12-30 05:43",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/RiserStock.SLDPRT",
+     "sha256": "3af17007d033dc0fbdda6774dd7f3ee9998a37ac40bad08352eed84284b2d623",
+     "mtime": "2026-12-30 05:43",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/SafetyBolt.SLDPRT",
+     "sha256": "152f5f4065e692865b4a73abef3fc103a129399da112764d7cae37832c4f9437",
+     "mtime": "2026-12-28 20:43",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/SafetyDetentWire.SLDPRT",
+     "sha256": "149b15d52d3adb7fddbf6ca1a10b789baf631575a2da52aed8303c06f6ec2181",
+     "mtime": "2026-12-04 16:27",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/SafetyStopBolt.SLDPRT",
+     "sha256": "ccb6f47dba0530777eaa8c9eed8130bcb3d6c4bf292d22c43fe13269a79281d2",
+     "mtime": "2026-12-16 21:53",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/Sear.SLDPRT",
+     "sha256": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128",
+     "mtime": "2026-12-28 10:52",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/SearNeedle.SLDPRT",
+     "sha256": "e88106830ed71ec3260d2f3cac0bd470a6e14ce82917e5b186b62c78e9b1f192",
+     "mtime": "2026-12-16 09:34",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/SearRoller.SLDPRT",
+     "sha256": "bc5fef98f9a4cf663fe7ba6e2bfc7214577bbb3f0ef3772287cabe8218b51e19",
+     "mtime": "2026-12-16 09:34",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/SearRollerAxle.SLDPRT",
+     "sha256": "ecbe66c474eab96554a9af0cf5dd42c1ad57ec6c6aa81061c5b84c81ad779736",
+     "mtime": "2026-12-16 09:34",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/SearSpring.SLDPRT",
+     "sha256": "dae0a2e01a6d138a84e51cabed7fd8d28d1435256f3cd20850d3ab92eb2fd39a",
+     "mtime": "2026-12-19 21:06",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/SearSpringSpacerA.SLDPRT",
+     "sha256": "540c60c025191b47b0612272a924f7a7ec8c4671d6b09c912602a526ed7628da",
+     "mtime": "2026-12-20 10:46",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/SearSpringSpacerB.SLDPRT",
+     "sha256": "7a7520fdc23056c09683d6f139e5650b972ed017c82b6eb955574faa9dde0f92",
+     "mtime": "2026-12-20 10:46",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/SearStopSleeve.SLDPRT",
+     "sha256": "8dc8bf343e38859db21810095c84dd12d24cad0f0fca0dbdc46c182fe7e744a5",
+     "mtime": "2026-12-15 16:32",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+     "sha256": "e33c2fd1f93aad0795c7613970f8cb57f6fe1e8b4b474a2629b95e98743bdc9d",
+     "mtime": "2026-12-24 19:11",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+     "sha256": "67367131065d6eed5d1843d66681f3db2671d9554b2580b5afa3e008c212d6eb",
+     "mtime": "2026-12-29 15:47",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+     "sha256": "4100b6805c88db64dc1c8695a94251c01b73b5daf81e701bf620cd1c94ef3846",
+     "mtime": "2026-12-29 00:48",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/SliderBody_SlotMaster.SLDPRT",
+     "sha256": "eef2da8a530d891634ac154af7275000ecfd995ea9f74fa064fa051743506aa9",
+     "mtime": "2026-12-29 15:47",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/SliderSpacer.SLDPRT",
+     "sha256": "3aa59894cfb42ea7a7643246bc253c417dd704fd40f1c20e9e26c72183abbaae",
+     "mtime": "2026-12-29 11:57",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/StopBlock98A.SLDPRT",
+     "sha256": "2f701f4e8783a3ffcc9eb1dacf7da7ef7ca2cd86e59f0e4b8826510e3aadaf73",
+     "mtime": "2026-12-23 19:20",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/StopDowel3x24.SLDPRT",
+     "sha256": "055484147c0b24efa3f501cdec96f562ebddbbbffa819e0b096fe723af7ee211",
+     "mtime": "2026-12-15 16:31",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/StopPin2x24.SLDPRT",
+     "sha256": "a0612748698fbfda8aa219c85fd504ddc46238f2942b258b51e50d972b6efb11",
+     "mtime": "2026-12-15 21:57",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/Strings/LoadCableM_ext.SLDPRT",
+     "sha256": "ec2e2576456fe41fff3b08ea785a57458d399c8dd0bffdbbbeb7878800fc3879",
+     "mtime": "2026-12-17 04:22",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/Strings/LoadCableP_ext.SLDPRT",
+     "sha256": "e42235f18360f31b8f4968ea097b864a5510990f8d97f8533dd90f9b5f1a00ec",
+     "mtime": "2026-12-17 04:19",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/Strings/LoadPrimaryString_ext.SLDPRT",
+     "sha256": "feaf9e43b7ce0728b3edf0c120f7dd9be4edbf7859e2e882f349537b5a2288dd",
+     "mtime": "2026-12-17 04:40",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/Strings/PreloadCableM_ext.SLDPRT",
+     "sha256": "b0af3b9c22f779034fce9efa544f466bb95d98a30fa54547cb38bd766dbf7652",
+     "mtime": "2026-12-17 04:13",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/Strings/PreloadCableP_ext.SLDPRT",
+     "sha256": "780be4987ec7b76db7d52bd7d482cc8bd9f696c2e3b79d312f0462cd60f3b96a",
+     "mtime": "2026-12-17 04:12",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/Strings/PreloadPrimaryString_ext.SLDPRT",
+     "sha256": "a32bd2905cb074a1c293745fe64dbb2a001f342cdbd20b43614489834bcc955c",
+     "mtime": "2026-12-17 04:32",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "sha256": "33f754251a0c2306b6feb2e9fce767d9570b353ff3e86f9796dcb1bcaf8b897d",
+     "mtime": "2026-12-30 10:25",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/TopCylLimbRetainer.SLDPRT",
+     "sha256": "5346b8b071e97f00e3fa8389655bd83cfd6ded774399edce624c824e309d806d",
+     "mtime": "2026-12-29 00:44",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/TriggerBlockDowel.SLDPRT",
+     "sha256": "713908b34c5d852cc83f6c2f1bbc1642a95947cb1b26dbaa13dfd4959958d2cc",
+     "mtime": "2026-12-15 21:57",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/TriggerLeft.SLDPRT",
+     "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608",
+     "mtime": "2026-12-29 17:07",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/TriggerPivotPin.SLDPRT",
+     "sha256": "5367524811aaa5f920fc22fbae17b474ba809fa3ad45f52eca63e7a71e84fc9a",
+     "mtime": "2026-12-03 23:37",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/TriggerPlunger.SLDPRT",
+     "sha256": "0fd284751d48803faa7670c850f5768549f11bca77cc484dc60bf9b3fee95d4d",
+     "mtime": "2026-12-16 21:54",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/TriggerReleaseBlock.SLDPRT",
+     "sha256": "267a52c5aa853002661426826ac31aaee27bd3747b603edb68feb76238edfbfe",
+     "mtime": "2026-12-21 22:45",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/TriggerRight.SLDPRT",
+     "sha256": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23",
+     "mtime": "2026-12-29 17:07",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/TriggerSpring.SLDPRT",
+     "sha256": "e5570eceabf0367ae7db55902f7517a79358e65497651181e5ba6cb383683051",
+     "mtime": "2026-12-16 21:54",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Components/TriggerSpringSupport.SLDPRT",
+     "sha256": "58ae0036467305e8bb5e67a837c7e8c9024344e3f7751771953e7b001e05d312",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/10mm/10x12 Dowel.SLDPRT",
+     "sha256": "c0c156074b27e9e8d6232befb6d98d8722e53e94f6d6e4d8c67afb210b6739fb",
+     "mtime": "2026-12-27 08:38",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/3mm/10.15.SLDPRT",
+     "sha256": "6ee040ea574a36f9fef8df32513db53d08801c9df99baa92cbaaca3d690377bb",
+     "mtime": "2026-05-30 15:25",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/3mm/14.19.SLDPRT",
+     "sha256": "88d57504b41f9110cbb4f56efcb440199c4222650e60937d90faed30af3c283f",
+     "mtime": "2026-05-30 15:25",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/3mm/16.21.SLDPRT",
+     "sha256": "c01030a083c832235983d4758d24b49a0772459c0c670872518e90688e54672e",
+     "mtime": "2026-06-06 16:32",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/3mm/18.23.SLDPRT",
+     "sha256": "8fd02e43e34e57e52c0e8edec5f9ff20bd57fce180c0fd0cb537bacc93e75f1d",
+     "mtime": "2026-06-06 16:33",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/3mm/20.25.SLDPRT",
+     "sha256": "2854d5bd84dfece45c65f60e12d529a5737d2b23a1f939aac8b920b885b1e339",
+     "mtime": "2026-06-06 16:33",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/3mm/25.30.SLDPRT",
+     "sha256": "c0e15e5f37ef3119df101812dfe28a0854d6fc6c8530adbf9d12cce8ab83a0db",
+     "mtime": "2026-06-06 16:33",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/3mm/3X11.9.SLDPRT",
+     "sha256": "51149b98cf7c1d7bf1c2742a4948f2347eb4c177f4dfc29bc2dfccfb6506eec0",
+     "mtime": "2026-05-30 21:03",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/3mm/3x10 Dowel.SLDPRT",
+     "sha256": "979145ea1fa12390c9c0f09993b6fba9a8b7b21f3dfdc72431626bdedfe7da03",
+     "mtime": "2026-12-04 19:11",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/3mm/3x10.SLDPRT",
+     "sha256": "96560cc5bfbeb106e35de20cb90e3b4042c79ed0d6673778fadfb86894954b42",
+     "mtime": "2026-08-09 22:25",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/3mm/3x22 Dowel.SLDPRT",
+     "sha256": "e677acb9395c640f8547f7d17f0b47ac44da5208cdc9cf7a39a7d79c2ff76fd1",
+     "mtime": "2026-08-09 15:11",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/3mm/3x27 Dowel.SLDPRT",
+     "sha256": "c62178b5fb3d1c0e75a1947a8b4a9d8187d1cd9d32d7708adf27fde62d278d01",
+     "mtime": "2026-12-28 10:36",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/3mm/3x31.4 Dowel.SLDPRT",
+     "sha256": "3c275e76c76043780f8dae362ee3613ac754f406bed3a8b7623eefc40f2a749f",
+     "mtime": "2026-12-28 20:32",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
+     "sha256": "e530e2b13e3d79ed58e25e76ad466bfb718e1f1c2e4b54a78ec7ef9d9ba972d7",
+     "mtime": "2026-12-28 20:46",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/3mm/3x7.5 Dowel.SLDPRT",
+     "sha256": "1e76ed489a4c7c12e32b03054eb26f7c096e69f5e8d74c5a5d568efeb9e0ca8e",
+     "mtime": "2026-11-29 21:12",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/4mm/4x16 Dowel.SLDPRT",
+     "sha256": "40b7b6f6ea476639b687fb7eef04078408b67c9bce306538ad53f7d6e53f188b",
+     "mtime": "2026-12-27 11:34",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/5mm/5x13.5 Dowel.SLDPRT",
+     "sha256": "6b96301a2186edd2d44bd9e8c3c6655a13305d91c5be4f432f35bb06be967dad",
+     "mtime": "2026-12-29 00:37",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
+     "sha256": "5865041e107f9b256238592248d009c0d787f5465233c8b817a56f92715995d0",
+     "mtime": "2026-12-28 20:46",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/6mm/6x20 Dowel M4 Tapped.SLDPRT",
+     "sha256": "b99089927d114d2b222f167387cee5d02f2a0699f697b65acda1948838188a27",
+     "mtime": "2026-12-27 11:34",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M2.5/M2.5 Nut.SLDPRT",
+     "sha256": "a86f8d3ab8dd31605d34184e60f72b6d57878250eae99a7e7a26bbd15523782b",
+     "mtime": "2026-06-18 12:56",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M2.5/M2.5 Washer.SLDPRT",
+     "sha256": "880f92e55302d2696787b8959493f7feecd23cbdee6bbaa1f094fd677333d630",
+     "mtime": "2026-05-30 20:59",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M2.5/M2.5x16.SLDPRT",
+     "sha256": "be1fa3ac8c756ee124cb730d64e2f73c0f5bde2e2fdb0ed6a01a03274d1c07a2",
+     "mtime": "2026-12-22 05:50",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M2.5/M2.5x3 SetScrew.SLDPRT",
+     "sha256": "0660ef9a3a871bd2cba8cc8d72c26bb1ffda960f1147087f93dc98158d3ec172",
+     "mtime": "2026-12-28 17:08",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M2.5/M2.5x4 SetScrew.SLDPRT",
+     "sha256": "de04bd93ec188e408a6ed6a146a3e8f31514af938e2c7ac13c24532562cb35b9",
+     "mtime": "2026-12-28 17:08",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M2/2x10 Dowel.SLDPRT",
+     "sha256": "5528a96b800c5620d1add897bddc0ee0d876e440820fe40875d58c23b0bd4034",
+     "mtime": "2026-12-06 19:18",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M2/2x8 Dowel.SLDPRT",
+     "sha256": "0fdacdf8e1d8c2009529771a5c652f9f2e17d609f3376e6f965ab3b03168ae86",
+     "mtime": "2026-12-06 17:59",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M2/4mm Thick Spacer.SLDPRT",
+     "sha256": "5145531c4fc80e692864d44f0079a10e6330a2de8e6d1a48de8bfdedbcab6329",
+     "mtime": "2026-05-30 21:12",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M2/DIN6799_EClip_2mm.SLDPRT",
+     "sha256": "48177969915726915d3072fbecc9bbf0722f1f9cbfb33e48ed1bb67fdd3469ae",
+     "mtime": "2026-12-06 17:59",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M2/M2 Washer.SLDPRT",
+     "sha256": "531e558dba61194ef1e29706405d4681be63f9aceed255bfce7a67d5f86ef8d5",
+     "mtime": "2026-12-16 09:39",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M2/M2x10.SLDPRT",
+     "sha256": "2894f9997c27f393ffcfed7b1a7a09bd4d236a517b0e8ed813e8a89c757f53c6",
+     "mtime": "2026-12-15 21:57",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M2/M2x4 SetScrew.SLDPRT",
+     "sha256": "469e7082fea1dc634ae2a5f1ef74fa03bbaf5c94793cf5c86f8e8b1199832fd7",
+     "mtime": "2026-12-06 17:59",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M2/M2x4-2.5.SLDPRT",
+     "sha256": "fd2475bd411f7230f1d145267c7a190c7c2323fe8069f727063c31263c192a5a",
+     "mtime": "2026-06-19 21:38",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M2/M2x4.SLDPRT",
+     "sha256": "998d3f0aa240b8ce958a3d49bcac6504046be3d1026c97560920f3d261226431",
+     "mtime": "2026-06-06 16:32",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M2/M2x6.SLDPRT",
+     "sha256": "ba0f662497d52169af7d92a35395764fc83f96cd44765b0221754a0e1e0426b4",
+     "mtime": "2026-05-30 19:39",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M2/M2x8.SLDPRT",
+     "sha256": "5f550cd22341db79f6bdc1504c844f2042df05c5c47467b6e4cbd00dc396869f",
+     "mtime": "2026-05-30 20:24",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3 2mm Thick Spacer.SLDPRT",
+     "sha256": "62e3da1fbbfa1fe869fd8f4aed164d1562517428f32563a448684ff0348e3664",
+     "mtime": "2026-06-18 13:03",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3 4.5mm Thick Spacer.SLDPRT",
+     "sha256": "726ba45495eebe01c825e14ada7561b0217e469e90c5b002c82e40649de75a4f",
+     "mtime": "2026-06-18 13:03",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3 4mm Thick Spacer.SLDPRT",
+     "sha256": "e1dc5bb6f004ea4ee5aba8bcf474ac3f752ad6eed084ecba04c0f6afe706faa9",
+     "mtime": "2026-11-29 17:18",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3 5mm Thick Spacer.SLDPRT",
+     "sha256": "312783d52855a0381b1db93ef0e6363e57baa149852407100ad705f0ae5ccf17",
+     "mtime": "2026-06-18 12:57",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3 7mm Thick Spacer.SLDPRT",
+     "sha256": "ddf582b1c0f908a55f32ce25f6796e63cd08cddf14d1b4a15e36952262cade28",
+     "mtime": "2026-05-30 20:51",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3 Nut.SLDPRT",
+     "sha256": "98394a9f3faefd718ba09491d64db757b313fa8d32adc043558a0956ac595b2b",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3 Washer.SLDPRT",
+     "sha256": "3929caa3f04de098063b6d9c251533afd03ac9f4bd7b6cadb2e388c3daf17ad8",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x10.SLDPRT",
+     "sha256": "8ebe05d970d574b8e7b0aa9dda70fcd62c1392a936793cfb5edebf12e1f175e5",
+     "mtime": "2026-12-29 16:19",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x16.SLDPRT",
+     "sha256": "ed8930cd5757455b80383f7403d04be9f7f86373208d74642b8a3d5f803bc81d",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x18.SLDPRT",
+     "sha256": "e8a19323e827891af658bfc9169027927e50d1531b4986fead058659a6d9cace",
+     "mtime": "2026-06-06 16:32",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x20 Countersunk.SLDPRT",
+     "sha256": "e3306788c1cbf8487a894884e4cb45b451e4bf8da19536084b1876f889f454da",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x20.SLDPRT",
+     "sha256": "f6ab3684f3fbecc3cf6e20806e83a42f35c2ae311167a8929cb433c571fac3fb",
+     "mtime": "2026-05-30 18:34",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x25.SLDPRT",
+     "sha256": "d79d27d97861cb7d63bd14db34f1c41534ba8d5158a6ef0963ea891913dd2db8",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x3 SetScrew.SLDPRT",
+     "sha256": "394bc5548c6aec2168499677c97fe52fe4a6265566273d5158dd43c73120686d",
+     "mtime": "2026-12-27 11:35",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x30-12.5.SLDPRT",
+     "sha256": "5d19c89bb7125727da55f728e3fca9c0ec84bc924ded0032aa1768bbeef322f6",
+     "mtime": "2026-06-18 15:13",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x35-23.SLDPRT",
+     "sha256": "bc59397d0d5f0bad05aeeb480b5e606b73a0f53c143cd1c35072ba8cf6e630b3",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x35.SLDPRT",
+     "sha256": "7994411462ca79ea4c5155f5464d530e742b9b024c434cdf0027a756c0e95bc2",
+     "mtime": "2026-06-18 12:01",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x4 SetScrew.SLDPRT",
+     "sha256": "21b4dad2b692e295564809ddbe268ca9f343a8c10ef55aaa4cf849826f3c893c",
+     "mtime": "2026-12-28 17:08",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x4.SLDPRT",
+     "sha256": "fe41daec1a353d625b45f842a28a8ef105dea486da8bddaa9db8b0370c2beab5",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x50-32.SLDPRT",
+     "sha256": "308f20df0e9f1c4d5af87815e9ddc52314261416bce71f1f23065b2415b83a31",
+     "mtime": "2026-06-18 12:07",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x50-36.SLDPRT",
+     "sha256": "84f2230fdaa873893687ec506943391d4944145cf3fa3df8b112c9d6d24b5829",
+     "mtime": "2026-06-18 15:28",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x50-38.SLDPRT",
+     "sha256": "3abc00e82af79bd867cd6f416606703e5cf7a52f4b18862389020b19925c933f",
+     "mtime": "2026-06-18 15:45",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x50.SLDPRT",
+     "sha256": "2439fe49b5e00d5a6ef17334bd8dbc29f87086bd1e5536096c59b60a6c50361d",
+     "mtime": "2026-06-18 12:01",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x6 Countersunk.SLDPRT",
+     "sha256": "9ab1dc65adfd927a83741d2d947b7f7f3b9277e7d9c2d1b7dfe88f5db0b82929",
+     "mtime": "2026-12-29 00:49",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x6.SLDPRT",
+     "sha256": "f94f6acd3e70e1eaaf6c83c2b0a18491b4a5963c738c4572389360cf0dfc3375",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x8 Countersunk.SLDPRT",
+     "sha256": "f1affa8ff4e82be4f30c30d43cfbb08e0a4ea524ad4893f32f2e69073a77d4e2",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x8.SLDPRT",
+     "sha256": "ef7e259bc9526ac7d2297e0f286bc367380dede89f60dcb6887eebb16cfaf75c",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M4/M4 Nut.SLDPRT",
+     "sha256": "cb553799cf22132dd497bc3a94bfc80f69e932888730ecb90b104a8149c9182b",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M4/M4 Washer.SLDPRT",
+     "sha256": "a096e2665b296b23271126ff038c86971b3eab815ad60c436aa668e33aed61d8",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x10.SLDPRT",
+     "sha256": "631ba187d0e7b0bb01132a079412a62f2933ebb30b1de268f32d1ccffc882987",
+     "mtime": "2026-12-29 16:19",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x12 Countersunk.SLDPRT",
+     "sha256": "52cfeefaa33b20db3c26eb8f9fcc87e9bd774c85f2a231af3d0d4f95aac88459",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x12.SLDPRT",
+     "sha256": "3f9ad3b4efbf1ae8d4bafd131fedaa691fce0c184cb83a2b2294f1d83279dc14",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x14.SLDPRT",
+     "sha256": "abe95d5f3889ea2051b2a27ec94dd8224fe9423ff03f369bc6daf30ab5337578",
+     "mtime": "2026-12-05 00:47",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x18.SLDPRT",
+     "sha256": "da9b715f7145718c9b7a97cdd8256a30b44a8fffd5fed4ce75293f5719602a46",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x25.SLDPRT",
+     "sha256": "b4ddb63d06c43ef3ae67d811ca587d4dd3f5f1aeab4e4d4a01143e022d85315c",
+     "mtime": "2026-07-13 10:06",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x30.SLDPRT",
+     "sha256": "94014ab342ea1df8adb8f94518d20b659ece56bee287f367816c3ad5a91a8bf1",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x40.SLDPRT",
+     "sha256": "e90f58490a8625f7754c30df5666373b83d66eeea3b79878f8be1ae0f042bcc0",
+     "mtime": "2026-06-08 12:53",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x6 FlangeButton.SLDPRT",
+     "sha256": "bfdd592ab4c3e0951847a5b6d0ffc741fb42183eb689e20d67ee7b99727cc6fa",
+     "mtime": "2026-12-27 11:35",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x8.SLDPRT",
+     "sha256": "e04a22a38439cba473572670e7637308c0bfc2c7b86bf5e2084ba2c755187d60",
+     "mtime": "2026-12-17 23:02",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M4/MirrorM4x12.SLDPRT",
+     "sha256": "f3aa1b1365678090c48858f6dc3ef2073f09c3a1c4072d56c2ed8cf08677dcdf",
+     "mtime": "2026-12-05 09:12",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M5/M5 4mm Thick Spacer.SLDPRT",
+     "sha256": "bbf57801f820e8f8eb042b87976715d18a06109c4bf14a8c75b7dd1d1eb77224",
+     "mtime": "2026-12-03 09:11",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M5/M5 Nut.SLDPRT",
+     "sha256": "5395201687f32fe1000275f11d75df3109a3a32fbb70b09a277a75dafcf3c98a",
+     "mtime": "2026-06-06 17:16",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M5/M5x20 LowHead.SLDPRT",
+     "sha256": "15fe636a8fe10e24048f0f71d9fb9c03619133e8e64b1756e76e1a965ca211dc",
+     "mtime": "2026-12-27 11:35",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M5/M5x46.SLDPRT",
+     "sha256": "4bafb683fadcc042d8a1793432d4d92d9ebf0feefd4ce37a2b28edf5f14a292a",
+     "mtime": "2026-06-01 20:50",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M5/M5x50.SLDPRT",
+     "sha256": "5a30f74d4ab4329758a7d40ca3815e368e8b30e9f49c97de41bd829b537cff84",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M6/M6 Nut.SLDPRT",
+     "sha256": "797b18c2a26cf55ad438554fbc52c9d47b8b6fbec6c498738c6a978777ba9b18",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M6/M6 Washer.SLDPRT",
+     "sha256": "c374da5183c01eaf7ee82bd70a7c88f114fedaa5ed44858986d9cfe8b82d6b16",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M6/M6x16 Countersunk.SLDPRT",
+     "sha256": "e28c8406ec029babaa07c55efbe1e97be07ea8855dc981bc1a4872ab605ea82b",
+     "mtime": "2026-11-29 16:05",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M6/M6x18.SLDPRT",
+     "sha256": "53ed5cdc629b0573c9d4dda7317e4a49cf14cb272b85be1b730d38f00a3e1b68",
+     "mtime": "2026-12-29 04:15",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M6/M6x20 Countersunk.SLDPRT",
+     "sha256": "cfa526ca09f53a54d06d4aac3a44dccbf68d581e54d77a572f804fcbe2eeee75",
+     "mtime": "2026-12-22 10:06",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M6/M6x20.SLDPRT",
+     "sha256": "36724a4e60281a12e6bc7dd4580c951f0ff40ce931cf2170d94b27b505200329",
+     "mtime": "2026-12-28 17:08",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M8/M8 Nut.SLDPRT",
+     "sha256": "eb48458d367e7c8d6b32d4b4148841ec7b0b59a0710ed3ba2b0349c5b1131f53",
+     "mtime": "2026-12-25 15:22",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M8/M8 Washer.SLDPRT",
+     "sha256": "d703283ed63fd5797824adc23aa0e38be1fed21f8a1c8b47f675312f0983558b",
+     "mtime": "2026-12-25 15:23",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/M8/M8x12 Shoulder.SLDPRT",
+     "sha256": "2120043ba5847f4aa1f5f8846ee72dbf4f81ee5c298c8ffa52266f625ef38ab2",
+     "mtime": "2026-12-25 15:23",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/Magnet 10x3x2 N52.SLDPRT",
+     "sha256": "27f297cad21c5197bad1476ade467bfa8d3250558eb65ac4d02387b74f1de3fd",
+     "mtime": "2026-12-28 20:32",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    },
+    {
+     "cad": "Fasteners/Magnet 6x2 N52.SLDPRT",
+     "sha256": "939218b23145b4f5f2e39636342f2c2b43000d5d4b3f5b1bea54e525c0514b23",
+     "mtime": "2026-12-28 10:43",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser)"
+    }
+   ]
+  },
+  {
+   "derived": "docs/fe/inputs/Tensioner_2026-12-30.step",
+   "what": "Tensioner STEP copy exported read-only from the part saved in his CAD (28526.691 mm3; 28532.679 before), part frame as the old copy",
+   "task": "CAD-RESYNC-RISER",
+   "read_on": "2026-12-30T12:06",
+   "readers": [
+    "new FE studies"
+   ],
+   "sources": [
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "sha256": "33f754251a0c2306b6feb2e9fce767d9570b353ff3e86f9796dcb1bcaf8b897d",
+     "mtime": "2026-12-30 10:25",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); read-only STEP of the same file (docs/cad/CAD-RESYNC-RISER/sw_export.json)"
+    }
+   ]
+  },
+  {
+   "derived": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-30.json",
+   "what": "frame plate, Tensioner and HandleLeft silhouettes seen along y in the trigger zone, frame B (= PX2 world, Load), clip x -245..-165 z -60..40",
+   "task": "CAD-RESYNC-RISER",
+   "read_on": "2026-12-30T12:06",
+   "readers": [
+    "docs/trigger_hw/hw_geom.py plates(), plate_material()"
+   ],
+   "sources": [
+    {
+     "cad": "Components/HandleLeft.SLDPRT",
+     "sha256": "19e507ddb79d0dae9c095991be4ca919641652437e0f99dac06f2da96996c1a2",
+     "mtime": "2026-12-28 17:10",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); silhouette from mesh set px2_2026-12-30"
+    },
+    {
+     "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+     "sha256": "3ca2750ba05b4206ccc09c362b2c9474afced0d48a4357ab499bf7edf5f96698",
+     "mtime": "2026-12-29 15:47",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); silhouette from mesh set px2_2026-12-30"
+    },
+    {
+     "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+     "sha256": "fc779f27b92773bcdde72863c0bf35d1c5d7981c47b05d2c6990934ff3dcc125",
+     "mtime": "2026-12-29 00:48",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); silhouette from mesh set px2_2026-12-30"
+    },
+    {
+     "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+     "sha256": "e33c2fd1f93aad0795c7613970f8cb57f6fe1e8b4b474a2629b95e98743bdc9d",
+     "mtime": "2026-12-24 19:11",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); silhouette from mesh set px2_2026-12-30"
+    },
+    {
+     "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+     "sha256": "67367131065d6eed5d1843d66681f3db2671d9554b2580b5afa3e008c212d6eb",
+     "mtime": "2026-12-29 15:47",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); silhouette from mesh set px2_2026-12-30"
+    },
+    {
+     "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+     "sha256": "4100b6805c88db64dc1c8695a94251c01b73b5daf81e701bf620cd1c94ef3846",
+     "mtime": "2026-12-29 00:48",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); silhouette from mesh set px2_2026-12-30"
+    },
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "sha256": "33f754251a0c2306b6feb2e9fce767d9570b353ff3e86f9796dcb1bcaf8b897d",
+     "mtime": "2026-12-30 10:25",
+     "basis": "hashed by the CAD-RESYNC-RISER cad_sync read (record 2026-12-30_resyncriser); silhouette from mesh set px2_2026-12-30"
+    }
    ]
   }
  ]

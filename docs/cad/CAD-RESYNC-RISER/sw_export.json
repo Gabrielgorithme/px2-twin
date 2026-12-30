@@ -1,0 +1,73 @@
+{
+ "Tensioner": {
+  "cad": "Components/Tensioner.SLDPRT",
+  "sha256": "33f754251a0c2306b6feb2e9fce767d9570b353ff3e86f9796dcb1bcaf8b897d",
+  "mass_props": {
+   "mass_g": 80.160644,
+   "volume_mm3": 28526.9196,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    41.14299,
+    -7.35643,
+    -1e-05
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Chamfer_LowRear",
+    "volume_mm3": 28526.9196
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w4\\docs\\cad\\CAD-RESYNC-RISER\\steps\\Tensioner.step",
+  "step_ok": true,
+  "step_sha256": "9255ace61cc1f76441b24d7e10cf64862f9235b65b8e37c2932056d39ae49adf"
+ },
+ "RiserLeft": {
+  "cad": "Components/RiserLeft.SLDPRT",
+  "sha256": "252e1078c7810e03a31e2c00146f9bacb424dd67f76e10a0654bd78f291a5f8b",
+  "mass_props": {
+   "mass_g": 97.098307,
+   "volume_mm3": 34554.5575,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    7.572,
+    -45.8948,
+    0.54812
+   ]
+  },
+  "bodies": [
+   {
+    "name": "<RiserStock>-<Chamfer_HolderEdges>",
+    "volume_mm3": 34554.5575
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w4\\docs\\cad\\CAD-RESYNC-RISER\\steps\\RiserLeft.step",
+  "step_ok": true,
+  "step_sha256": "2cc06a8e496a5900e881097b5881c9214c6b84fa7ee00c3152c5b4e5288d880e"
+ },
+ "RiserRight": {
+  "cad": "Components/RiserRight.SLDPRT",
+  "sha256": "5b633df7a860de82c1c147717a941d1b158ca8132016e8ce144238aefcd0db8d",
+  "mass_props": {
+   "mass_g": 97.099036,
+   "volume_mm3": 34554.8169,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    7.57196,
+    45.89464,
+    0.54814
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Mirror1",
+    "volume_mm3": 34554.8169
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w4\\docs\\cad\\CAD-RESYNC-RISER\\steps\\RiserRight.step",
+  "step_ok": true,
+  "step_sha256": "1e8987d562108de091c4fac9b9ab9053eb50082c421e3111b4e4f42484c9a79e"
+ },
+ "_cad_identical_after": true,
+ "_changed": []
+}
