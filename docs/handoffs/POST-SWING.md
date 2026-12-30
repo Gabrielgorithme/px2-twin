@@ -59,3 +59,6 @@ Proposed, not done:
 2. The page's dry-fire picture of the riser halves (310 MPa) adds post and pull at once: solve it again at the pull alone, with the pin at 80 %, after that edit.
 3. Rule 28 (the coordinator's file): add "push at the limbs' root 4380 N a side, nine dry fires in ten".
 4. Whether other parts loaded by the first pull (clamps, axle, cams' posts) also ring has not been looked at.
+
+## Coordinator, 2026-12-30
+Test edits accepted: both pins go up with the loads (rear holder, riser), the table may only rise, no limit touched. An independent check (PASS WITH NOTES) was done before this repair; its three notes are in. The cure is already in his CAD (RISER-CORNER-CAD), the twin follows in CAD-RESYNC-RISER. The two bolt-energy tests in test_twin_honest.py are repaired on CAM-FACTOR-TEST.
