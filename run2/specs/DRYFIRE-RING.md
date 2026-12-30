@@ -1,44 +1,21 @@
-# DRYFIRE-RING: a dry fire keeps moving until it settles, in the timeline and in Play, from a computed motion
+# DRYFIRE-RING: do the other parts ring in a dry fire too
 
 ## Why
-Gabriel 12-21, after PLAY-RING-SETTLE: "Why does the dry fire stop early? Thats not a priority but it should last as well". Both views stop at 6.84 ms, 0.17 ms after the string crosses brace, because the twin's dry-fire run ends there: past brace its bow pose was a straight-line guess.
+Every dry-fire u so far takes the part as following its load at once. POST-SWING put the limbs' root on the riser's own spring and the riser's corner went from u 0.92 to about 1.09: the first pull is short enough to make it swing. Nobody has looked at the other parts loaded by that pull. The parts are cut after this.
 
 ## Inputs to use, not re-derive
-- `past_brace.py` (repaired by DRYFIRE-EA-LOAD): solved poses past brace; its study runs reach 8.5 ms and cover the first string stop.
-- `docs/handoffs/DRYFIRE-EA-LOAD.md` and `DRY-LOADS.md`: after the first stop the string goes slack and is thrown forward (over 100 mm in some runs), off the table. That rebound is not modelled.
-- `ringdown.py`: the bolt's ring-down, its settle test (5 % of the first swing for 20 ms, cap 200 ms) and its damping. The twin asks for `dry_fire_ringdown` already (`twin/service.py`, `core/cycle_adapters.py`).
-- `docs/handoffs/PLAY-RING-SETTLE.md`: how Play and the timeline time the wobble, before/after table.
-
-## Lock lines
-`run2/lock/2_build.md` (search "Dry fire"); DESIGN_LOCK "Gabriel's two rules": honest labels, no visible change beyond the one he asked for.
-
-## Files
-- Read: above
-- Change: `px2_twin/sims/shot_dynamics/` (past-brace use, a slack string, the dry ring-down) with its tests, the dry-fire part of `core/cycle_adapters.py`, `twin/service.py` and `web/3d/toy/shot_play.js`, the dry-fire texts, `docs/dryfire/ring/` (new), `docs/handoffs/DRYFIRE-RING.md`
-- Must not change: every bolt-shot number and motion; the dry-fire loads of DRYFIRE-EA-LOAD (first-stop peaks) and the load case (G3, Gabriel's); the shot before brace; the slow-motion setting
-
-## Numeric rules
-- Ledger row 13, real limit: step and half step agree, energy closes
-- Display: motion ends by `ringdown.py`'s own settle test, or at its cap with that said
+- `docs/dryfire/swing/posts/gives.py`, `README.md` (method, damping and stiffness tried, energy check); SHOT-SWING's 30 sets; the Effort rows with their governing solves
 
 ## Steps
-1. Say what the model needs after the first stop: a string that can go slack and catch again, poses over the whole range reached, damping (its source or `assumed`). Output: a short list with what exists already.
-2. Build the smallest model that carries limbs, cams and string to rest. A slack string carries no tension; its drawn curve is a drawing, not a result, and is labelled so. Check: energy closes, half step agrees, the first-stop peaks equal DRYFIRE-EA-LOAD's.
-3. Feed it to the timeline and to Play through the same path as the bolt's ring-down, same clock. Correct the texts that say the motion is not modelled, and say what is assumed. No drawn part passes through another without being reported.
-4. Table before/after: end time, seconds on screen, swing left at the end, timeline and Play. A test fails on today's code.
+1. For each part in the first pull's path (limb clamp, cam axle, cams at cable groove and string post, tensioner and its screw, cable knob and its screw, rear and front limb holders, posts, carriage and trigger where the dry fire reaches them): its own stiffness and the mass that moves with it, first natural time against the load's rise time. Hand formula or one unit solve; a part at least ten times quicker than the load doesn't ring: say so and stop there.
+2. For those left, the factor on the peak over the 30 sets with 2 to 10 % damping. New u = row's u times the factor.
+3. A table: u now, factor, u with ringing, all simulated on assumed weight and damping. Anything over 0.85 with ringing gets its cheapest shape cure as a proposal; anything over 1.0 that is not already accepted (cams, clamp dent, post mark, strings and cables) is named first.
 
 ## Done when
-Dry, both views run past brace to the settle test, end within one timeline sample of each other and come to rest without a jump; the bolt shots are byte-equal in their numbers; the labels say what is simulated and on which assumptions.
+Every dry-fire row in Effort has a line: follows at once, or its factor.
 
 ## Size and budget
-- Size: 3 agent-hours.
-- Test budget: 45 min.
-- Memory class: browser
-- needs_sw: none
-- Audit tier hint: full
-
-## Depends on
-- DRYFIRE-EA-LOAD: its repaired past-brace poses.
+- Size: 3 agent-hours. Test budget: 5 min. Memory class: medium. needs_sw: none. Audit tier hint: full
 
 ## Out of scope; stop and park if
-No motion is invented to fill the time. If the rebound cannot be computed honestly in this size, land the part that can (to the end of the first stop, about 8 ms), and park with what is missing. Part strength in a dry fire is DRYFIRE-REJUDGE's.
+No CAD, no limit moved, no row changed: a study and proposals.
