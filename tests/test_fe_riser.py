@@ -67,7 +67,9 @@ def _bow() -> tuple[set, list[dict]]:
     """CAD-RESYNC-BOW 12-29: posts, front holders and riser halves were redrawn (pins, 6 mm of 7075, flat) and solved again. Returns the fields it retired and the
     ones that replace them (docs/cad/CAD-RESYNC-BOW/limb_root_solve.py)."""
     d = _j(FIELDS / "manifest.d" / "CAD-RESYNC-BOW.json")
-    keys = {s["key"] for s in _j(REPO / "docs/cad/CAD-RESYNC-BOW/limb_root.json")["solves"].values()}
+    solves = {k: s for k, s in _j(REPO / "docs/cad/CAD-RESYNC-BOW/limb_root.json")["solves"].items() if not k.startswith("riser_")}
+    solves |= _j(REPO / "docs/cad/CAD-RESYNC-RISER/riser_solve.json")["cases"]      # CAD-RESYNC-RISER 12-30: the riser halves with the R6 window corner
+    keys = {s["key"] for s in solves.values()}
     return {(q["part"], q["load_case"]) for q in d["supersedes"]}, [e for e in d["entries"] if e["fe_key"] in keys]
 
 

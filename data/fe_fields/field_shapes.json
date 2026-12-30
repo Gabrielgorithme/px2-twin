@@ -1213,108 +1213,108 @@
   {
    "part": "RiserLeft#1",
    "load_case": "dry_E37_pins",
-   "fe_key": "4041fafb1e68825d",
+   "fe_key": "e118547e384293da",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "solved on docs/cad/CAD-RESYNC-BOW/steps/RiserLeft.step, the saved part (right: its mirror image)"
+    "mesh_set": "px2_2026-12-30",
+    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step, the saved part (right: its mirror image)"
    },
    "shape": {
-    "volume_mm3": 34442.5034,
-    "area_mm2": 17405.8087,
+    "volume_mm3": 34597.1169,
+    "area_mm2": 17433.9816,
     "inertia_mm5": [
-     18070216.031,
-     22148792.686,
-     39457639.353
+     18126782.325,
+     22163459.465,
+     39525474.665
     ]
    }
   },
   {
    "part": "RiserLeft#1",
    "load_case": "latched_E37_pins",
-   "fe_key": "97136bfb674e6b83",
+   "fe_key": "3d79c53193b349fb",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "solved on docs/cad/CAD-RESYNC-BOW/steps/RiserLeft.step, the saved part (right: its mirror image)"
+    "mesh_set": "px2_2026-12-30",
+    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step, the saved part (right: its mirror image)"
    },
    "shape": {
-    "volume_mm3": 34442.5034,
-    "area_mm2": 17405.8087,
+    "volume_mm3": 34597.1169,
+    "area_mm2": 17433.9816,
     "inertia_mm5": [
-     18070216.031,
-     22148792.686,
-     39457639.353
+     18126782.325,
+     22163459.465,
+     39525474.665
     ]
    }
   },
   {
    "part": "RiserLeft#1",
    "load_case": "shot_E37_pins",
-   "fe_key": "ad4bc397ff051481",
+   "fe_key": "f6c9030001393b6a",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "solved on docs/cad/CAD-RESYNC-BOW/steps/RiserLeft.step, the saved part (right: its mirror image)"
+    "mesh_set": "px2_2026-12-30",
+    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step, the saved part (right: its mirror image)"
    },
    "shape": {
-    "volume_mm3": 34442.5034,
-    "area_mm2": 17405.8087,
+    "volume_mm3": 34597.1169,
+    "area_mm2": 17433.9816,
     "inertia_mm5": [
-     18070216.031,
-     22148792.686,
-     39457639.353
+     18126782.325,
+     22163459.465,
+     39525474.665
     ]
    }
   },
   {
    "part": "RiserRight#1",
    "load_case": "dry_E37_pins",
-   "fe_key": "4041fafb1e68825d",
+   "fe_key": "e118547e384293da",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "solved on docs/cad/CAD-RESYNC-BOW/steps/RiserLeft.step, the saved part (right: its mirror image)"
+    "mesh_set": "px2_2026-12-30",
+    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step, the saved part (right: its mirror image)"
    },
    "shape": {
-    "volume_mm3": 34442.4332,
-    "area_mm2": 17405.8851,
+    "volume_mm3": 34596.9861,
+    "area_mm2": 17434.0649,
     "inertia_mm5": [
-     18070168.002,
-     22148680.924,
-     39457476.564
+     18126713.574,
+     22163346.936,
+     39525290.641
     ]
    }
   },
   {
    "part": "RiserRight#1",
    "load_case": "latched_E37_pins",
-   "fe_key": "97136bfb674e6b83",
+   "fe_key": "3d79c53193b349fb",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "solved on docs/cad/CAD-RESYNC-BOW/steps/RiserLeft.step, the saved part (right: its mirror image)"
+    "mesh_set": "px2_2026-12-30",
+    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step, the saved part (right: its mirror image)"
    },
    "shape": {
-    "volume_mm3": 34442.4332,
-    "area_mm2": 17405.8851,
+    "volume_mm3": 34596.9861,
+    "area_mm2": 17434.0649,
     "inertia_mm5": [
-     18070168.002,
-     22148680.924,
-     39457476.564
+     18126713.574,
+     22163346.936,
+     39525290.641
     ]
    }
   },
   {
    "part": "RiserRight#1",
    "load_case": "shot_E37_pins",
-   "fe_key": "ad4bc397ff051481",
+   "fe_key": "f6c9030001393b6a",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "solved on docs/cad/CAD-RESYNC-BOW/steps/RiserLeft.step, the saved part (right: its mirror image)"
+    "mesh_set": "px2_2026-12-30",
+    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step, the saved part (right: its mirror image)"
    },
    "shape": {
-    "volume_mm3": 34442.4332,
-    "area_mm2": 17405.8851,
+    "volume_mm3": 34596.9861,
+    "area_mm2": 17434.0649,
     "inertia_mm5": [
-     18070168.002,
-     22148680.924,
-     39457476.564
+     18126713.574,
+     22163346.936,
+     39525290.641
     ]
    }
   },
@@ -1427,54 +1427,54 @@
   {
    "part": "Tensioner#1",
    "load_case": "dry_fire_5050N_chamfer",
-   "fe_key": "88edd35c603229f1",
+   "fe_key": "d91f9981f00e5118",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "solved on docs/cad/CAD-RESYNC-BOW/steps/Tensioner.step, the saved part"
+    "mesh_set": "px2_2026-12-30",
+    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/Tensioner.step, the saved part"
    },
    "shape": {
-    "volume_mm3": 28533.4965,
-    "area_mm2": 10560.9397,
+    "volume_mm3": 28526.5985,
+    "area_mm2": 10540.3889,
     "inertia_mm5": [
-     9241866.51,
-     24408371.838,
-     33034612.759
+     9240317.293,
+     24407383.468,
+     33032196.55
     ]
    }
   },
   {
    "part": "Tensioner#1",
    "load_case": "latched_580N_chamfer",
-   "fe_key": "75c7d58856e9377c",
+   "fe_key": "2fced32cec538535",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "solved on docs/cad/CAD-RESYNC-BOW/steps/Tensioner.step, the saved part"
+    "mesh_set": "px2_2026-12-30",
+    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/Tensioner.step, the saved part"
    },
    "shape": {
-    "volume_mm3": 28533.4965,
-    "area_mm2": 10560.9397,
+    "volume_mm3": 28526.5985,
+    "area_mm2": 10540.3889,
     "inertia_mm5": [
-     9241866.51,
-     24408371.838,
-     33034612.759
+     9240317.293,
+     24407383.468,
+     33032196.55
     ]
    }
   },
   {
    "part": "Tensioner#1",
    "load_case": "shot_190gr_1416N_chamfer",
-   "fe_key": "f30d29475d4e6665",
+   "fe_key": "114b04a4b7b5ed18",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "solved on docs/cad/CAD-RESYNC-BOW/steps/Tensioner.step, the saved part"
+    "mesh_set": "px2_2026-12-30",
+    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/Tensioner.step, the saved part"
    },
    "shape": {
-    "volume_mm3": 28533.4965,
-    "area_mm2": 10560.9397,
+    "volume_mm3": 28526.5985,
+    "area_mm2": 10540.3889,
     "inertia_mm5": [
-     9241866.51,
-     24408371.838,
-     33034612.759
+     9240317.293,
+     24407383.468,
+     33032196.55
     ]
    }
   },

@@ -1,0 +1,56 @@
+{
+ "label": "simulated on assumed inputs; MPa, N per side; two meshes each (coarse, fine)",
+ "riser": {
+  "dry_clamp_N": 4080.0,
+  "dry_root_push_N": 4380,
+  "dry_corners": {
+   "window corner by the body": [
+    306.7,
+    307.6
+   ],
+   "neighbour window's corner": [
+    308.9,
+    307.3
+   ]
+  },
+  "dry_MPa": 308.9,
+  "dry_from": "riser_solve.json dry_a, dry_b, dry_d (the saved part, the pull alone)",
+  "shot_clamp_N": 1451.4,
+  "shot_root_push_N": 1600.8,
+  "shot_corners": {
+   "window corner by the body": [
+    101.2,
+    101.4
+   ],
+   "neighbour window's corner": [
+    107.4,
+    106.8
+   ]
+  },
+  "shot_MPa": 107.4,
+  "shot_from": "docs/ballistics/shot_ring/root.json, R6, '190stiff, still' (RISER-CORNER-CAD's unit solves, the same solid)"
+ },
+ "tensioner": {
+  "Ts_N": 5050.0,
+  "rear": [
+   356.4,
+   357.1
+  ],
+  "rear_MPa": 357.1,
+  "low_edge": [
+   259.4,
+   260.5
+  ],
+  "low_edge_MPa": 260.5,
+  "from": "docs/cad/TENSIONER-EDGE-CAD/fe.json, joint in contact"
+ },
+ "table": {
+  "riser": {
+   "shot": 0.377,
+   "dry_fire": 0.672
+  },
+  "tensioner": {
+   "dry_fire": 0.776
+  }
+ }
+}

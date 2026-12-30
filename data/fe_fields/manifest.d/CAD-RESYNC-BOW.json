@@ -360,18 +360,18 @@
    "part": "Tensioner#1",
    "sym_y": -0.05,
    "body": 0,
-   "fe_key": "f30d29475d4e6665",
+   "fe_key": "114b04a4b7b5ed18",
    "load_case": "shot_190gr_1416N_chamfer",
    "case_group": "shot_peak",
    "allowable_MPa": 338.0,
    "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
    "load": "cable 1416 N, direction [0.753, 0.658], the design shot (190 gr, limb E 37); solved on the arm alone",
-   "source": "the arm alone, linear, on his part of 12-29, docs/cad/CAD-RESYNC-BOW/tensioner_solve.py shot; one density",
+   "source": "the arm alone, linear, on his part of 12-30, docs/cad/CAD-RESYNC-RISER/tensioner_solve.py shot; one density",
    "scaling": {
     "mode": "linear",
     "channel": "Ts_N",
     "ref_load_N": 1415.75,
-    "ref_source": "docs/cad/CAD-RESYNC-BOW/tensioner_solve.json",
+    "ref_source": "docs/cad/CAD-RESYNC-RISER/tensioner_solve.json",
     "ratio_check": null,
     "valid_u_max": 1.0,
     "note": "linear elastic, away from the knob joint"
@@ -466,18 +466,18 @@
    "part": "Tensioner#1",
    "sym_y": -0.05,
    "body": 0,
-   "fe_key": "75c7d58856e9377c",
+   "fe_key": "2fced32cec538535",
    "load_case": "latched_580N_chamfer",
    "case_group": "latched",
    "allowable_MPa": 338.0,
    "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
    "load": "cable 580 N, direction [0.904, 0.427], bow latched; solved on the arm alone",
-   "source": "the arm alone, linear, on his part of 12-29, docs/cad/CAD-RESYNC-BOW/tensioner_solve.py latched; one density",
+   "source": "the arm alone, linear, on his part of 12-30, docs/cad/CAD-RESYNC-RISER/tensioner_solve.py latched; one density",
    "scaling": {
     "mode": "linear",
     "channel": "Ts_N",
     "ref_load_N": 579.64,
-    "ref_source": "docs/cad/CAD-RESYNC-BOW/tensioner_solve.json",
+    "ref_source": "docs/cad/CAD-RESYNC-RISER/tensioner_solve.json",
     "ratio_check": null,
     "valid_u_max": 1.0,
     "note": "linear elastic, away from the knob joint"
@@ -572,18 +572,18 @@
    "part": "Tensioner#1",
    "sym_y": -0.05,
    "body": 0,
-   "fe_key": "88edd35c603229f1",
+   "fe_key": "d91f9981f00e5118",
    "load_case": "dry_fire_5050N_chamfer",
    "case_group": "dry_fire",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
    "load": "cable 5050 N, direction [0.753, 0.658], one dry fire (rule 28); solved on the arm alone",
-   "source": "the arm alone, linear, on his part of 12-29, docs/cad/CAD-RESYNC-BOW/tensioner_solve.py dry; one density. Rear corner 317 MPa here, 359 in the contact solve of the whole joint on two meshes, which is the one judged (u 0.78, docs/dryfire/parts/chamfer.json)",
+   "source": "the arm alone, linear, on his part of 12-30, docs/cad/CAD-RESYNC-RISER/tensioner_solve.py dry; one density. Rear corner 316 MPa here, 357 in the contact solve of the whole joint on two meshes, which is the one judged (u 0.78, docs/cad/TENSIONER-EDGE-CAD/fe.json). Low edge 270 here, the arm held by its sides and following at once; held on the riser's lip and ringing 445 in nine dry fires of ten (u 0.97; Effort row tensioner_low_edge)",
    "scaling": {
     "mode": "linear",
     "channel": "Ts_N",
     "ref_load_N": 5050.0,
-    "ref_source": "docs/cad/CAD-RESYNC-BOW/tensioner_solve.json",
+    "ref_source": "docs/cad/CAD-RESYNC-RISER/tensioner_solve.json",
     "ratio_check": null,
     "valid_u_max": 1.0,
     "note": "linear elastic, away from the knob joint"
@@ -1633,22 +1633,33 @@
   {
    "part": "RiserLeft#1",
    "body": 0,
-   "fe_key": "97136bfb674e6b83",
+   "fe_key": "3d79c53193b349fb",
    "load_case": "latched_E37_pins",
    "case_group": "latched",
    "allowable_MPa": 338.0,
    "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
    "load": "bow latched, per limb: post 1143 N, along the limb 401 N, rear holder 367 N, cushion 707 N; hardest cushion (assumed)",
-   "source": "docs/cad/CAD-RESYNC-BOW/limb_root_solve.py riser_latched: his RiserLeft of 12-29 alone, linear, pins pressing their holes without friction; two densities, +0.0 %. Left out: the M5's and M4s' own squeeze. At the front pin's hole the judged value is the contact solve's (309 MPa, u 0.67, dry fire, docs/handoffs/RETAINER-FLAT.md)",
+   "source": "docs/cad/CAD-RESYNC-RISER/riser_solve.py latched: his RiserLeft of 12-30 (window corner R6) alone, linear, pins pressing their holes without friction, the 10 mm pin with 80 % of the push along the limb; two densities, -0.0 %. Left out: the M5's and M4s' own squeeze",
    "scaling": {
     "mode": "none",
     "channel": "clamp_N",
     "ref_load_N": 802.0,
-    "ref_source": "docs/cad/CAD-RESYNC-BOW/limb_root.json",
+    "ref_source": "docs/cad/CAD-RESYNC-RISER/riser_solve.json",
     "valid_u_max": 1.0,
     "note": "the pushes don't grow together: shown at this load only"
    },
-   "not_converged": [],
+   "not_converged": [
+    {
+     "where": "corner of the seat the body grips",
+     "at_B": [
+      -306.17,
+      17.83,
+      23.0
+     ],
+     "radius_mm": 3.0,
+     "note": "the model holds this seat rigidly, so the stress at its edge has no limit (1331 MPa in the dry fire, finer mesh 1336) and is not read; judged a support effect, not proven (docs/handoffs/RISER-CORNER-CAD.md)"
+    }
+   ],
    "display_mesh": false,
    "display_mesh_note": "twin-vertex field",
    "peak_to_nearest_vertex": "bore_wall",
@@ -1663,22 +1674,33 @@
   {
    "part": "RiserLeft#1",
    "body": 0,
-   "fe_key": "ad4bc397ff051481",
+   "fe_key": "f6c9030001393b6a",
    "load_case": "shot_E37_pins",
    "case_group": "shot_peak",
    "allowable_MPa": 338.0,
    "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
    "load": "design shot (190 gr, limb E 37), per limb: post 1308 N, along the limb 582 N, rear holder 392 N, cushion 720 N; hardest cushion (assumed)",
-   "source": "docs/cad/CAD-RESYNC-BOW/limb_root_solve.py riser_shot: his RiserLeft of 12-29 alone, linear, pins pressing their holes without friction; two densities, -0.2 %. Left out: the M5's and M4s' own squeeze. At the front pin's hole the judged value is the contact solve's (309 MPa, u 0.67, dry fire, docs/handoffs/RETAINER-FLAT.md)",
+   "source": "docs/cad/CAD-RESYNC-RISER/riser_solve.py shot: his RiserLeft of 12-30 (window corner R6) alone, linear, pins pressing their holes without friction, the 10 mm pin with 80 % of the push along the limb; two densities, -0.1 %. Left out: the M5's and M4s' own squeeze",
    "scaling": {
     "mode": "none",
     "channel": "clamp_N",
     "ref_load_N": 1164.0,
-    "ref_source": "docs/cad/CAD-RESYNC-BOW/limb_root.json",
+    "ref_source": "docs/cad/CAD-RESYNC-RISER/riser_solve.json",
     "valid_u_max": 1.0,
     "note": "the pushes don't grow together: shown at this load only"
    },
-   "not_converged": [],
+   "not_converged": [
+    {
+     "where": "corner of the seat the body grips",
+     "at_B": [
+      -306.17,
+      17.83,
+      23.0
+     ],
+     "radius_mm": 3.0,
+     "note": "the model holds this seat rigidly, so the stress at its edge has no limit (1331 MPa in the dry fire, finer mesh 1336) and is not read; judged a support effect, not proven (docs/handoffs/RISER-CORNER-CAD.md)"
+    }
+   ],
    "display_mesh": false,
    "display_mesh_note": "twin-vertex field",
    "peak_to_nearest_vertex": "bore_wall",
@@ -1693,22 +1715,33 @@
   {
    "part": "RiserLeft#1",
    "body": 0,
-   "fe_key": "4041fafb1e68825d",
+   "fe_key": "e118547e384293da",
    "load_case": "dry_E37_pins",
    "case_group": "dry_fire",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
-   "load": "one dry fire, per limb: post 1540 N, along the limb 1960 N, rear holder 416 N, cushion 741 N; hardest cushion (assumed)",
-   "source": "docs/cad/CAD-RESYNC-BOW/limb_root_solve.py riser_dry: his RiserLeft of 12-29 alone, linear, pins pressing their holes without friction; two densities, +0.1 %. Left out: the M5's and M4s' own squeeze. At the front pin's hole the judged value is the contact solve's (309 MPa, u 0.67, dry fire, docs/handoffs/RETAINER-FLAT.md)",
+   "load": "one dry fire, the string's pull alone (nine of ten pull less; the post's push comes at another instant), per limb: post 449 N, along the limb 2190 N, rear holder 0 N, cushion 591 N; hardest cushion (assumed)",
+   "source": "docs/cad/CAD-RESYNC-RISER/riser_solve.py dry: his RiserLeft of 12-30 (window corner R6) alone, linear, pins pressing their holes without friction, the 10 mm pin with 80 % of the push along the limb; window corner by the body 307 MPa (finer mesh 308), the neighbour window's corner 309 (307), u 0.67, about 0.80 if the riser rings with the bow's body held still. The 10 mm pin's hole reads high here, the pin being a smooth push: 0.55 in contact on the shape before (docs/handoffs/POST-SWING.md). Left out: the M5's and M4s' own squeeze",
    "scaling": {
     "mode": "none",
     "channel": "clamp_N",
-    "ref_load_N": 3920.0,
-    "ref_source": "docs/cad/CAD-RESYNC-BOW/limb_root.json",
+    "ref_load_N": 4080.0,
+    "ref_source": "docs/dryfire/swing/posts/effort_src.json riser.dry_clamp_N",
     "valid_u_max": 1.0,
-    "note": "the pushes don't grow together: shown at this load only"
+    "note": "solved at the push of the limbs' root, 4380 N a side, which goes with 4080 N at the limb ends (clamp_N); the pushes don't grow together"
    },
-   "not_converged": [],
+   "not_converged": [
+    {
+     "where": "corner of the seat the body grips",
+     "at_B": [
+      -306.17,
+      17.83,
+      23.0
+     ],
+     "radius_mm": 3.0,
+     "note": "the model holds this seat rigidly, so the stress at its edge has no limit (1331 MPa in the dry fire, finer mesh 1336) and is not read; judged a support effect, not proven (docs/handoffs/RISER-CORNER-CAD.md)"
+    }
+   ],
    "display_mesh": false,
    "display_mesh_note": "twin-vertex field",
    "peak_to_nearest_vertex": "bore_wall",

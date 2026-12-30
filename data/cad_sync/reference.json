@@ -4823,13 +4823,13 @@
    "file": "Components/Tensioner.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 80.177416,
-   "volume_mm3": 28532.8882,
+   "mass_g": 80.160644,
+   "volume_mm3": 28526.9196,
    "density_g_cm3": 2.81,
    "com_mm": [
-    41.13976,
-    -7.35675,
-    1e-05
+    41.14299,
+    -7.35643,
+    -1e-05
    ],
    "box_mm": [
     [
@@ -4908,7 +4908,7 @@
      0.0
     ]
    ],
-   "read_s": 1.45,
+   "read_s": 1.41,
    "instances": [
     {
      "name": "A. Handles-1/Tensioner-1",
@@ -4928,7 +4928,7 @@
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (judged by TENSIONER-CHAMFER-CAD)"
+   "source": "2026-12-30 resyncriser read, accepted by CAD-RESYNC-RISER (judged by TENSIONER-EDGE-CAD)"
   },
   "M4 Nut": {
    "file": "Fasteners/M4/M4 Nut.SLDPRT",
@@ -5026,13 +5026,13 @@
    "file": "Components/RiserRight.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 96.666585,
-   "volume_mm3": 34400.92,
+   "mass_g": 97.099036,
+   "volume_mm3": 34554.8169,
    "density_g_cm3": 2.81,
    "com_mm": [
-    7.56099,
-    45.98486,
-    0.55224
+    7.57196,
+    45.89464,
+    0.54814
    ],
    "box_mm": [
     [
@@ -5066,19 +5066,19 @@
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (judged by POSTS-SCREWS-CAD)"
+   "source": "2026-12-30 resyncriser read, accepted by CAD-RESYNC-RISER (judged by RISER-CORNER-CAD)"
   },
   "RiserLeft": {
    "file": "Components/RiserLeft.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 96.66571,
-   "volume_mm3": 34400.6084,
+   "mass_g": 97.098307,
+   "volume_mm3": 34554.5575,
    "density_g_cm3": 2.81,
    "com_mm": [
-    7.56102,
-    -45.98505,
-    0.55222
+    7.572,
+    -45.8948,
+    0.54812
    ],
    "box_mm": [
     [
@@ -5112,7 +5112,7 @@
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (judged by POSTS-SCREWS-CAD)"
+   "source": "2026-12-30 resyncriser read, accepted by CAD-RESYNC-RISER (judged by RISER-CORNER-CAD)"
   },
   "RearLimbHolder": {
    "file": "Components/RearLimbHolder.SLDPRT",
@@ -10439,5 +10439,5 @@
    "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (guard passed)"
   }
  },
- "updated": "2026-12-29"
+ "updated": "2026-12-30"
 }

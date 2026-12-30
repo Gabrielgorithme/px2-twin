@@ -1,0 +1,62 @@
+{
+ "task": "TENSIONER-EDGE-CAD",
+ "date": "2026-12-30",
+ "label": "simulated (read from the CAD, SolidWorks 2025)",
+ "approval": "geometry for margin without asking (rule of 12-21); spec run2/specs/TENSIONER-EDGE-CAD.md; coordinator's go after the rehearsal, 12-30",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2026-12-30_TENSIONER-EDGE-CAD_run2.zip"
+ },
+ "changed_files": {
+  "Components/Tensioner.SLDPRT": {
+   "before": "a7cbf9bf39a3d955b709c6909e3a1635030d858ac0427e365ddab2c30e90f9a8",
+   "after": "33f754251a0c2306b6feb2e9fce767d9570b353ff3e86f9796dcb1bcaf8b897d"
+  }
+ },
+ "dimensions": {
+  "Block_Z@Sketch_CornerRib": {
+   "before": 10.55,
+   "after": 9.55
+  },
+  "Slope_A@Sketch_CornerRib": {
+   "before": 116.5,
+   "after": 135.0
+  },
+  "Rib_R@Sketch_CornerRib": {
+   "before": 4.0,
+   "after": 5.5
+  },
+  "Rib_Y@Sketch_CornerRib": {
+   "before": 6.65,
+   "after": 6.0
+  },
+  "Climb_A@Sketch_RibDirection": {
+   "before": 19.5,
+   "after": 28.0
+  },
+  "Rib_L@Boss_CornerRib": {
+   "before": 14.0,
+   "after": 10.5
+  },
+  "Valley_R@Fillet_RibValley": {
+   "before": null,
+   "after": 3.0
+  },
+  "LowEdge_W@Chamfer_LowRear": {
+   "before": null,
+   "after": 1.3
+  },
+  "LowEdge_A@Chamfer_LowRear": {
+   "before": null,
+   "after": 45.0
+  }
+ },
+ "volumes_mm3": {
+  "Tensioner": {
+   "before": 28532.888,
+   "after": 28526.92,
+   "mass_g": 80.161
+  }
+ },
+ "rebuild_errors": 0,
+ "files_compared": 242
+}
