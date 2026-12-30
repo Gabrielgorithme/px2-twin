@@ -7,6 +7,7 @@ RISER-CORNER-CAD changed both riser halves. The twin, its stress pictures and th
 0. TENSIONER-EDGE-CAD changes both tensioners: one read for both parts; tensioner pictures and rows on its saved shape, a row for the low edge (with ringing in its note), PARTS-RING's table as the source.
 1. Read the bow back, close the refusals, new mesh set, masses (as CAD-RESYNC-BOW, riser and tensioner).
 2. Riser pictures latched, shot and dry fire solved on the saved shape: dry fire at the pull alone (POST-SWING's loads, 80 % on the 10 mm pin). Effort rows from the same solves; the ringing stays in the row's note.
+   Confirm on the saved R6 shape with its real 1 mm rims both the window corner and the neighbour window's corner (-278.4, 23.6, z 26, tension), two meshes; expected u about 0.67 at both, about 0.8 ringing.
 3. Slow tests that pin the riser pass or have their pins shown old against new.
 
 ## Done when
