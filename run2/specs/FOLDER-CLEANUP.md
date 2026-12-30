@@ -6,6 +6,16 @@ Gabriel, 12-29: "queue a deep cleanup and organizing of both PX2 and PX2Work fol
 ## Inputs to use, not re-derive
 - `docs/folders/PLAN.md`, `docs/folders/actions.json`, `C:/PX2work/run2_state/folders_private.json`; the coordinator's release note (what he wants otherwise)
 
+## His answer
+Gabriel 12-30 08:06, through the asker, with the before/after picture of the PX2 folder: "Yes, tidy it like the picture" (the recommendation, accepted): CAD folders stay, nothing deleted, old CAD backups leave OneDrive for the laptop's second disk and then get a copy on the new PC. Not asked yet: whether things that can be made again may be deleted for good.
+
+## Known before you start (FOLDER-PLAN)
+- Save first: commit `d8c6c9f2e` (on no branch) and the 78 uncommitted lines of `wt2/scr_perffe3_lrt`: a named branch and a patch file.
+- Never delete `cad_scratch/unsaved_2026-12-03` and `dirty_copies_20261205_2128` (CAD that was open unsaved); don't open the test browser profiles.
+- `start_twin.bat` holds a private address: it never goes into the repository.
+- Sizes and lists are of 12-30 03:10: read them again before each batch; the hand_* worktrees are gone or merged by then, check.
+- The 103 unique old backups: on D: with checksums, listed in the new-PC checklist to be copied there.
+
 ## Rules
 - **Nothing is deleted.** Old things go to `D:/PX2_archive/2026-12_cleanup/` with a list (path before, path after, size, hash). Regenerable caches and solver leftovers too: the coordinator empties that archive later, only with his yes. CLAUDE.md's rules on deleting hold.
 - Copy, compare hashes, then remove the original by its single full path, one entry at a time, each written to the log before it happens. The log can put everything back.

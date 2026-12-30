@@ -247,6 +247,7 @@ def test_pick_differs_from_strbal_only_in_the_shot(pick, res):
         assert pick.summary["build"][k] == res.summary["build"][k], k
 
 
+@pytest.mark.cad_pin
 def test_sized_uses_the_as_built_tip_assembly():
     """E37-SWITCH: p2_sized's shot takes the tip assembly read in the CAD (60.89 g per side since CAD-RESYNC-BOW, 75.71 g in CAD-RESYNC-LAST,
     73.08 g in BOW-CAD's read of 12-14) through tip_assembly_mass, and its own cam's record; p2_pick (the comparison row) keeps the CAD-01 rest + cam."""
@@ -307,37 +308,41 @@ def test_bolt190_cam_h1_root_factor_recorded():
 
 
 def test_bolt190_cad_cam_fatigue_factor():
-    """ALLOWABLE-7075, CAM-FLOW-CAD (12-24): the cam in Gabriel's CAD (the smooth shape, "t5" as drawn, "cf1") keeps a 190 gr fatigue
-    factor >= 1.0 at the design shot's cable load (SHOT-CORD's set, 1520 N; 1404.3 N before CAD-RESYNC-LAST), from the highest FE peak on the final SolidWorks export at two mesh densities.
+    """ALLOWABLE-7075, CAM-FACTOR-TEST (12-30): the cam in Gabriel's CAD (saved 12-28, with his dot) keeps a 190 gr fatigue factor >= 1.3
+    (lock, rule 26), at each of two mesh densities, at both of its worst spots: the plate at the cable groove's foot (follows the cable) and
+    the string post's neck (follows the string, whose peak falls at another instant).
 
-    The FE cam is tied to the CAD by hash: the saved LeftCam's export is the STEP the FE solved. Every current row of
-    data/cad_sync/derived.json (the p2_sized mesh set among them) was read from this
-    cam. Another cam turns this red until its own FE is in; re-solve it then, do not re-pin the hash."""
+    The FE cam is tied to the CAD by hash: derived.json's LeftCam = the 12-29 export record's = the file whose STEP the FE solved. Every
+    current row of derived.json (the p2_sized mesh set among them) was read from this cam. Another cam turns this red until its own FE is
+    in; re-solve it then, do not re-pin the hash. Runs in every merge that changes derived.json (conftest.py, cad_pin)."""
     from px2_twin.core.allowables import FATIGUE_7075_25K_MPA
     from tools.fe.twin import mesh_set_info
 
     load = lambda *q: json.loads(REPO.joinpath(*q).read_text(encoding="utf-8"))
-    edit = load("data", "cad_snapshots", "2026-12-24_CAM-FLOW-CAD.json")
-    fe = load("docs", "cad", "CAM-FLOW-CAD", "fe.json")
-    assert edit["export_comparison"]["verdict"].startswith("same")
-    assert edit["export_comparison"]["fe_shape"] == "cf1"
-    solved = edit["read_back_after"]["LeftCam"]["sha256"]
+    export = load("docs", "cad", "CAD-RESYNC-BOW", "sw_export.json")["LeftCam"]
+    fe = load("docs", "fe", "bow_fields", "fe.json")
     current = {r["derived"]: s["sha256"] for r in load("data", "cad_sync", "derived.json")["rows"]
                for s in r["sources"]
                if s["cad"] == "Components/LeftCam.SLDPRT" and not r.get("pinned") and not r.get("superseded_by")}
     assert f"data/meshes/{mesh_set_info()['id']}" in current
-    assert set(current.values()) == {solved}, current
+    assert set(current.values()) == {export["sha256"]}, current
+    step = REPO / "docs" / "cad" / "CAD-RESYNC-BOW" / "steps" / "LeftCam.step"
+    assert hashlib.sha256(step.read_bytes()).hexdigest() == export["step_sha256"]
 
     set_ = load("docs", "ballistics", "cord", "loads.json")["set"]
-    ts = max(set_["Ts"], _bolt190_run()["shots"]["190"]["Ts_peak_N"])  # the highest of the recorded 190 gr loads
-    # two densities, balls of h 0.10 / 0.05 mm on the hot spots
-    runs = [fe[f"cf1_shot_{q}"] for q in ("mid", "fine")]
-    peak = max(p["vm_MPa"] * ts / v["Ts_N"] for v in runs for p in v["peaks"])  # linear
-    factor = FATIGUE_7075_25K_MPA / peak
-    assert factor >= 1.0, factor
-    # u at 1520 N, linear in the cable's load; 0.504 at 1404.3 N. The string post's neck follows the string instead, whose peak falls
-    # at another instant: u 0.68 at 940 N (effort row cam_post_neck_fatigue, margin 1.47)
-    assert abs(1.0 / factor - 0.546) < 1e-3
+    shot = load("docs", "dryfire", "swing", "shot", "load.json")["design"]["shot_string_N"]
+    now = {"Ts_N": max(set_["Ts"], _bolt190_run()["shots"]["190"]["Ts_peak_N"]),  # the highest of the recorded 190 gr loads
+           "Tp_N": max(set_["Tp"], shot)}  # nine 190 gr shots in ten, the second swing counted (SHOT-SWING)
+    u = {}
+    for case, by in (("shot", "Ts_N"), ("neck", "Tp_N")):  # two densities, balls of h 0.10 / 0.05 mm on the hot spots; linear in the load
+        for q in ("mid", "fine"):
+            v = fe[f"dot_{case}_{q}"]
+            assert v["step_sha256"] == export["step_sha256"], (case, q)
+            u[case, q] = max(p["vm_MPa"] for p in v["peaks"]) * now[by] / v[by] / FATIGUE_7075_25K_MPA
+            assert 1.0 / u[case, q] >= 1.3, (case, q, 1.0 / u[case, q])
+    # u of each spot, the higher density counted: plate 0.547 at 1520 N (0.546 on the cam before the dot), post 0.682 at 940 N (margin 1.47)
+    assert abs(max(u["shot", "mid"], u["shot", "fine"]) - 0.547) < 1e-3
+    assert abs(max(u["neck", "mid"], u["neck", "fine"]) - 0.682) < 1e-3
 
 
 def test_cached_build_names_this_checkouts_latch_spec(tmp_path, monkeypatch):

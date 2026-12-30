@@ -437,7 +437,7 @@
      "sha256": "f34565d3ad0027d07be15497cf4a5c714cfc6cb56f8bea7e4519c7d62684dfd9"
     }
    ],
-   "basis": "solved on the riser before 12-27; since then the 10 mm pin's holes at the rear holder and, on 12-29, the front posts' pin holes and flat, 4 mm more metal round the pocket (POSTS-SCREWS-CAD), both away from the window's end nearest the body"
+   "basis": "solved on this save's shape (docs/cad/CAD-RESYNC-BOW/steps/RiserLeft.step, POST-SWING); the right half is its mirror image"
   },
   "riser_window_end_fatigue": {
    "parts": [
@@ -450,7 +450,7 @@
      "sha256": "f34565d3ad0027d07be15497cf4a5c714cfc6cb56f8bea7e4519c7d62684dfd9"
     }
    ],
-   "basis": "solved on the riser before 12-27; since then the 10 mm pin's holes at the rear holder and, on 12-29, the front posts' pin holes and flat, 4 mm more metal round the pocket (POSTS-SCREWS-CAD), both away from the window's end nearest the body"
+   "basis": "solved on this save's shape (docs/cad/CAD-RESYNC-BOW/steps/RiserLeft.step, POST-SWING); the right half is its mirror image"
   },
   "midarm_shank": {
    "parts": [

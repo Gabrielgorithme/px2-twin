@@ -1,6 +1,6 @@
 {
  "note": "simulated; p2_sized, one input moved per run; change from the build's value",
- "commit": "385f527df906543852811b0aff5a2818d3eff251",
+ "commit": "265413f4679cdefc1a3c7a9392715e0e25620e6e",
  "rows": [
   {
    "input": "nominal",
@@ -8,16 +8,16 @@
    "outputs": {
     "latch_force": 360.98985529533496,
     "stored_energy": 15.237843753137861,
-    "hand_force": 86.89536569541956,
+    "hand_force": 87.0408717983052,
     "limb_strain": 0.7187757126887376,
-    "bolt_speed_154": 48.5639521240575,
-    "bolt_energy_154": 11.767561326767872,
-    "bolt_speed_190": 45.00140907691044,
-    "bolt_energy_190": 12.466470995312088,
-    "bolt_speed_250": 40.42047864340001,
-    "bolt_energy_250": 13.233679652162081,
-    "bolt_speed_400": 33.04913044839078,
-    "bolt_energy_400": 14.155257393780866
+    "bolt_speed_154": 49.344650745644806,
+    "bolt_energy_154": 12.148945521953157,
+    "bolt_speed_190": 45.59257894226665,
+    "bolt_energy_190": 12.796158867708545,
+    "bolt_speed_250": 40.81413045823807,
+    "bolt_energy_250": 13.492698320673181,
+    "bolt_speed_400": 33.20172889889158,
+    "bolt_energy_400": 14.286277918959573
    },
    "not_pass": [
     "latch_physical_validation",
@@ -146,19 +146,18 @@
    "outputs": {
     "latch_force": 341.050356354254,
     "stored_energy": 14.387828741566015,
-    "hand_force": 82.06646269112404,
+    "hand_force": 82.2044455429379,
     "limb_strain": 0.7199211251138811,
-    "bolt_speed_154": 47.406632365084384,
-    "bolt_energy_154": 11.21338249421114,
-    "bolt_speed_190": 43.90823971653627,
-    "bolt_energy_190": 11.868159080854154,
-    "bolt_speed_250": 39.407618708282854,
-    "bolt_energy_250": 12.57876774842881,
-    "bolt_speed_400": 32.15335749650932,
-    "bolt_energy_400": 13.398320265175558
+    "bolt_speed_154": 48.15461349246995,
+    "bolt_energy_154": 11.570023165828935,
+    "bolt_speed_190": 44.472753582568245,
+    "bolt_energy_190": 12.17529088998194,
+    "bolt_speed_250": 39.768653088422646,
+    "bolt_energy_250": 12.810305238974241,
+    "bolt_speed_400": 32.28842663124131,
+    "bolt_energy_400": 13.511123452137085
    },
    "not_pass": [
-    "bolt_energy_floor_target",
     "latch_physical_validation",
     "latch_trigger_pull_min",
     "lever_full_draw_angle"
@@ -334,16 +333,16 @@
    "outputs": {
     "latch_force": 380.8397223472129,
     "stored_energy": 16.08627898366587,
-    "hand_force": 91.69756206975708,
+    "hand_force": 91.85179506487528,
     "limb_strain": 0.7174887023606924,
-    "bolt_speed_154": 49.674675500381376,
-    "bolt_energy_154": 12.311997063691548,
-    "bolt_speed_190": 46.05110905577575,
-    "bolt_energy_190": 13.054838197297332,
-    "bolt_speed_250": 41.4052040194322,
-    "bolt_energy_250": 13.886332865352678,
-    "bolt_speed_400": 33.91910370752788,
-    "bolt_energy_400": 14.910301718113534
+    "bolt_speed_154": 50.48566966088095,
+    "bolt_energy_154": 12.717292734968005,
+    "bolt_speed_190": 46.67462105842376,
+    "bolt_energy_190": 13.410745079060545,
+    "bolt_speed_250": 41.83375804239061,
+    "bolt_energy_250": 14.175274380662925,
+    "bolt_speed_400": 34.08706613840809,
+    "bolt_energy_400": 15.058334589576742
    },
    "not_pass": [
     "latch_physical_validation",
@@ -472,19 +471,18 @@
    "outputs": {
     "latch_force": 349.83283775850987,
     "stored_energy": 14.734507624981177,
-    "hand_force": 84.20165913261143,
+    "hand_force": 84.34635916442544,
     "limb_strain": 0.709682265201513,
-    "bolt_speed_154": 47.89932933515796,
-    "bolt_energy_154": 11.447674993542877,
-    "bolt_speed_190": 44.37204766039451,
-    "bolt_energy_190": 12.120212867795399,
-    "bolt_speed_250": 39.83277329873546,
-    "bolt_energy_250": 12.85164743117531,
-    "bolt_speed_400": 32.52522888356874,
-    "bolt_energy_400": 13.710030440381766
+    "bolt_speed_154": 48.6628120256285,
+    "bolt_energy_154": 11.81551969870197,
+    "bolt_speed_190": 44.9473609040279,
+    "bolt_energy_190": 12.436543694303708,
+    "bolt_speed_250": 40.20660125339012,
+    "bolt_energy_250": 13.094003095458438,
+    "bolt_speed_400": 32.66762081177798,
+    "bolt_energy_400": 13.830335261735353
    },
    "not_pass": [
-    "bolt_energy_floor_target",
     "latch_physical_validation",
     "latch_trigger_pull_min",
     "lever_full_draw_angle"
@@ -611,16 +609,16 @@
    "outputs": {
     "latch_force": 372.36286996479134,
     "stored_energy": 15.752588149536972,
-    "hand_force": 89.72635731465593,
+    "hand_force": 89.8736211683712,
     "limb_strain": 0.7278859254955873,
-    "bolt_speed_154": 49.22950127730206,
-    "bolt_energy_154": 12.092310716550106,
-    "bolt_speed_190": 45.63127214508552,
-    "bolt_energy_190": 12.817887599939548,
-    "bolt_speed_250": 41.01213796060461,
-    "bolt_energy_250": 13.623934054925854,
-    "bolt_speed_400": 33.5759262092204,
-    "bolt_energy_400": 14.610117196923957
+    "bolt_speed_154": 50.02690683717546,
+    "bolt_energy_154": 12.487218996947286,
+    "bolt_speed_190": 46.24033235429981,
+    "bolt_energy_190": 13.16234287053825,
+    "bolt_speed_250": 41.42663275569589,
+    "bolt_energy_250": 13.900709974345821,
+    "bolt_speed_400": 33.73828148835878,
+    "bolt_energy_400": 14.75175228251198
    },
    "not_pass": [
     "latch_physical_validation",
@@ -774,16 +772,16 @@
    "outputs": {
     "latch_force": 354.8814836867246,
     "stored_energy": 14.903664822436033,
-    "hand_force": 85.32563582600167,
+    "hand_force": 85.46696583497932,
     "limb_strain": 0.7106493274193569,
-    "bolt_speed_154": 48.106240232474114,
-    "bolt_energy_154": 11.546789727215174,
-    "bolt_speed_190": 44.567953332467276,
-    "bolt_energy_190": 12.22747228827193,
-    "bolt_speed_250": 40.018140581801994,
-    "bolt_energy_250": 12.97153956478425,
-    "bolt_speed_400": 32.69761396451685,
-    "bolt_energy_400": 13.855743037081416
+    "bolt_speed_154": 48.87352796910142,
+    "bolt_energy_154": 11.918066537654456,
+    "bolt_speed_190": 45.147502802501485,
+    "bolt_energy_190": 12.547545323607057,
+    "bolt_speed_250": 40.40015570870205,
+    "bolt_energy_250": 13.220375524913504,
+    "bolt_speed_400": 32.84373522032067,
+    "bolt_energy_400": 13.979858665178396
    },
    "not_pass": [
     "latch_physical_validation",
@@ -912,19 +910,18 @@
    "outputs": {
     "latch_force": 348.7771040163712,
     "stored_energy": 14.573545400930108,
-    "hand_force": 83.79268015667287,
+    "hand_force": 83.93122302555655,
     "limb_strain": 0.7022442949500022,
-    "bolt_speed_154": 47.650243325699044,
-    "bolt_energy_154": 11.328924202926373,
-    "bolt_speed_190": 44.13559247322403,
-    "bolt_energy_190": 11.991381709080557,
-    "bolt_speed_250": 39.61659501235948,
-    "bolt_energy_250": 12.71253042210948,
-    "bolt_speed_400": 32.346282243321895,
-    "bolt_energy_400": 13.559586306071209
+    "bolt_speed_154": 48.403806911261036,
+    "bolt_energy_154": 11.690079518877805,
+    "bolt_speed_190": 44.70347121741808,
+    "bolt_energy_190": 12.301945551830366,
+    "bolt_speed_250": 39.9868894516921,
+    "bolt_energy_250": 12.951287899858501,
+    "bolt_speed_400": 32.48588846385857,
+    "bolt_energy_400": 13.67688496016698
    },
    "not_pass": [
-    "bolt_energy_floor_target",
     "latch_physical_validation",
     "latch_trigger_pull_min",
     "lever_full_draw_angle"
@@ -1051,16 +1048,16 @@
    "outputs": {
     "latch_force": 368.86679729516214,
     "stored_energy": 15.728871428736909,
-    "hand_force": 89.54528005997894,
+    "hand_force": 89.69871807663118,
     "limb_strain": 0.7300821427472953,
-    "bolt_speed_154": 49.185730420415354,
-    "bolt_energy_154": 12.070817283264228,
-    "bolt_speed_190": 45.59834008411481,
-    "bolt_energy_190": 12.799392952981659,
-    "bolt_speed_250": 40.98281803081049,
-    "bolt_energy_250": 13.604461283022184,
-    "bolt_speed_400": 33.5471924489185,
-    "bolt_energy_400": 14.585121670535457
+    "bolt_speed_154": 49.992087263054266,
+    "bolt_energy_154": 12.469842414585777,
+    "bolt_speed_190": 46.21199425597902,
+    "bolt_energy_190": 13.146214895095534,
+    "bolt_speed_250": 41.395991913509306,
+    "bolt_energy_250": 13.880154504841993,
+    "bolt_speed_400": 33.711055684684474,
+    "bolt_energy_400": 14.7279534259816
    },
    "not_pass": [
     "latch_physical_validation",
@@ -1189,19 +1186,18 @@
    "outputs": {
     "latch_force": 352.99240257680066,
     "stored_energy": 14.754213658022604,
-    "hand_force": 84.37504266515212,
+    "hand_force": 84.51485175643985,
     "limb_strain": 0.7070485739260868,
-    "bolt_speed_154": 47.94167768767287,
-    "bolt_energy_154": 11.467925986078379,
-    "bolt_speed_190": 44.4026159602135,
-    "bolt_energy_190": 12.136918065719343,
-    "bolt_speed_250": 39.855110365797785,
-    "bolt_energy_250": 12.866065136823085,
-    "bolt_speed_400": 32.54806343536475,
-    "bolt_energy_400": 13.729287632704686
+    "bolt_speed_154": 48.696434603375025,
+    "bolt_energy_154": 11.831852724079438,
+    "bolt_speed_190": 44.97094071649162,
+    "bolt_energy_190": 12.449595774930259,
+    "bolt_speed_250": 40.22900201015617,
+    "bolt_energy_250": 13.108597578871388,
+    "bolt_speed_400": 32.68967841880181,
+    "bolt_energy_400": 13.849018415529438
    },
    "not_pass": [
-    "bolt_energy_floor_target",
     "latch_physical_validation",
     "latch_trigger_pull_min",
     "lever_full_draw_angle"
@@ -1328,22 +1324,21 @@
    "outputs": {
     "latch_force": 360.98985529533496,
     "stored_energy": 15.237843753137861,
-    "hand_force": 86.89536569541956,
+    "hand_force": 87.0408717983052,
     "limb_strain": 0.7187757126887376,
-    "bolt_speed_154": 47.38327460415531,
-    "bolt_energy_154": 11.202335306543342,
-    "bolt_speed_190": 44.03996159157528,
-    "bolt_energy_190": 11.939473306663222,
-    "bolt_speed_250": 39.753123537445916,
-    "bolt_energy_250": 12.800302413615114,
-    "bolt_speed_400": 32.75076761066223,
-    "bolt_energy_400": 13.900827787389485
+    "bolt_speed_154": 48.23060365021934,
+    "bolt_energy_154": 11.606568017365312,
+    "bolt_speed_190": 44.717253500116875,
+    "bolt_energy_190": 12.309532212242551,
+    "bolt_speed_250": 40.23502325247702,
+    "bolt_energy_250": 13.11252190935232,
+    "bolt_speed_400": 32.95678077517266,
+    "bolt_energy_400": 14.076259431284766
    },
    "not_pass": [
     "latch_physical_validation",
     "latch_trigger_pull_min",
-    "lever_full_draw_angle",
-    "shot_dynamics_vs_energy_balance"
+    "lever_full_draw_angle"
    ],
    "root_points_filled": [],
    "curve": [
@@ -1467,16 +1462,16 @@
    "outputs": {
     "latch_force": 360.98985529533496,
     "stored_energy": 15.237843753137861,
-    "hand_force": 86.89536569541956,
+    "hand_force": 87.0408717983052,
     "limb_strain": 0.7187757126887376,
-    "bolt_speed_154": 49.018831110983015,
-    "bolt_energy_154": 11.989037750230832,
-    "bolt_speed_190": 45.37245492492622,
-    "bolt_energy_190": 12.67289572916102,
-    "bolt_speed_250": 40.696925860384646,
-    "bolt_energy_250": 13.415316510664448,
-    "bolt_speed_400": 33.140854353283515,
-    "bolt_energy_400": 14.233938872423998
+    "bolt_speed_154": 49.76994779536525,
+    "bolt_energy_154": 12.359269323036198,
+    "bolt_speed_190": 45.94433866224671,
+    "bolt_energy_190": 12.99437258060714,
+    "bolt_speed_250": 41.05088868283782,
+    "bolt_energy_250": 13.649691634214363,
+    "bolt_speed_400": 33.26512293565187,
+    "bolt_energy_400": 14.340885282943399
    },
    "not_pass": [
     "latch_physical_validation",
@@ -1605,16 +1600,16 @@
    "outputs": {
     "latch_force": 359.4840210888533,
     "stored_energy": 15.192229053717778,
-    "hand_force": 86.60049419616197,
+    "hand_force": 86.74480889716091,
     "limb_strain": 0.7166103429103282,
-    "bolt_speed_154": 48.52686348492799,
-    "bolt_energy_154": 11.749594247931128,
-    "bolt_speed_190": 44.9615521333235,
-    "bolt_energy_190": 12.444398113394284,
-    "bolt_speed_250": 40.378323739164394,
-    "bolt_energy_250": 13.206090983446549,
-    "bolt_speed_400": 33.00715781618053,
-    "bolt_energy_400": 14.119325668647301
+    "bolt_speed_154": 49.30281773875775,
+    "bolt_energy_154": 12.12835518505667,
+    "bolt_speed_190": 45.548305273895686,
+    "bolt_energy_190": 12.77131895581037,
+    "bolt_speed_250": 40.768704701536834,
+    "bolt_energy_250": 13.462680533240688,
+    "bolt_speed_400": 33.15766905644981,
+    "bolt_energy_400": 14.2483863076896
    },
    "not_pass": [
     "latch_physical_validation",
@@ -1743,16 +1738,16 @@
    "outputs": {
     "latch_force": 362.1137788556055,
     "stored_energy": 15.27201145184447,
-    "hand_force": 87.11703595980569,
+    "hand_force": 87.26343643547652,
     "limb_strain": 0.7203879921178257,
-    "bolt_speed_154": 48.59072843331134,
-    "bolt_energy_154": 11.780541272273778,
-    "bolt_speed_190": 45.03045592036661,
-    "bolt_energy_190": 12.482569535518273,
-    "bolt_speed_250": 40.45150222022578,
-    "bolt_energy_250": 13.254001709021399,
-    "bolt_speed_400": 33.08027048519178,
-    "bolt_energy_400": 14.181945109703529
+    "bolt_speed_154": 49.37492667702742,
+    "bolt_energy_154": 12.163858323059358,
+    "bolt_speed_190": 45.62493537674247,
+    "bolt_energy_190": 12.814327833104041,
+    "bolt_speed_250": 40.84760538307873,
+    "bolt_energy_250": 13.514840274021523,
+    "bolt_speed_400": 33.23447380095399,
+    "bolt_energy_400": 14.31447123719457
    },
    "not_pass": [
     "latch_physical_validation",
@@ -1881,16 +1876,16 @@
    "outputs": {
     "latch_force": 360.98985529533496,
     "stored_energy": 15.237843753137861,
-    "hand_force": 78.67517834803171,
+    "hand_force": 78.81077500815984,
     "limb_strain": 0.7187757126887376,
-    "bolt_speed_154": 48.5639521240575,
-    "bolt_energy_154": 11.767561326767872,
-    "bolt_speed_190": 45.00140907691044,
-    "bolt_energy_190": 12.466470995312088,
-    "bolt_speed_250": 40.42047864340001,
-    "bolt_energy_250": 13.233679652162081,
-    "bolt_speed_400": 33.04913044839078,
-    "bolt_energy_400": 14.155257393780866
+    "bolt_speed_154": 49.344650745644806,
+    "bolt_energy_154": 12.148945521953157,
+    "bolt_speed_190": 45.59257894226665,
+    "bolt_energy_190": 12.796158867708545,
+    "bolt_speed_250": 40.81413045823807,
+    "bolt_energy_250": 13.492698320673181,
+    "bolt_speed_400": 33.20172889889158,
+    "bolt_energy_400": 14.286277918959573
    },
    "not_pass": [
     "latch_physical_validation",
@@ -2019,16 +2014,16 @@
    "outputs": {
     "latch_force": 360.98985529533496,
     "stored_energy": 15.237843753137861,
-    "hand_force": 97.83965205759905,
+    "hand_force": 98.00172735297727,
     "limb_strain": 0.7187757126887376,
-    "bolt_speed_154": 48.5639521240575,
-    "bolt_energy_154": 11.767561326767872,
-    "bolt_speed_190": 45.00140907691044,
-    "bolt_energy_190": 12.466470995312088,
-    "bolt_speed_250": 40.42047864340001,
-    "bolt_energy_250": 13.233679652162081,
-    "bolt_speed_400": 33.04913044839078,
-    "bolt_energy_400": 14.155257393780866
+    "bolt_speed_154": 49.344650745644806,
+    "bolt_energy_154": 12.148945521953157,
+    "bolt_speed_190": 45.59257894226665,
+    "bolt_energy_190": 12.796158867708545,
+    "bolt_speed_250": 40.81413045823807,
+    "bolt_energy_250": 13.492698320673181,
+    "bolt_speed_400": 33.20172889889158,
+    "bolt_energy_400": 14.286277918959573
    },
    "not_pass": [
     "latch_physical_validation",
@@ -2157,16 +2152,16 @@
    "outputs": {
     "latch_force": 360.98985529533496,
     "stored_energy": 15.237843753137861,
-    "hand_force": 86.89536569541956,
+    "hand_force": 87.0408717983052,
     "limb_strain": 0.7187757126887376,
-    "bolt_speed_154": 48.66729244830309,
-    "bolt_energy_154": 11.817695526904727,
-    "bolt_speed_190": 45.080797964753984,
-    "bolt_energy_190": 12.51049505025284,
-    "bolt_speed_250": 40.47358148320984,
-    "bolt_energy_250": 13.268474271835776,
-    "bolt_speed_400": 33.071435718751445,
-    "bolt_energy_400": 14.174370961144048
+    "bolt_speed_154": 49.45127365405783,
+    "bolt_energy_154": 12.201504629184932,
+    "bolt_speed_190": 45.672099103437596,
+    "bolt_energy_190": 12.840834559228659,
+    "bolt_speed_250": 40.86670680519697,
+    "bolt_energy_250": 13.527483023873106,
+    "bolt_speed_400": 33.221169032158905,
+    "bolt_energy_400": 14.303012496504364
    },
    "not_pass": [
     "latch_physical_validation",
@@ -2295,16 +2290,16 @@
    "outputs": {
     "latch_force": 360.98985529533496,
     "stored_energy": 15.237843753137861,
-    "hand_force": 86.89536569541956,
+    "hand_force": 87.0408717983052,
     "limb_strain": 0.7187757126887376,
-    "bolt_speed_154": 48.461243841717724,
-    "bolt_energy_154": 11.71783934607684,
-    "bolt_speed_190": 44.922084165249096,
-    "bolt_energy_190": 12.422559919993281,
-    "bolt_speed_250": 40.36734689431243,
-    "bolt_energy_250": 13.198911809347388,
-    "bolt_speed_400": 33.02650466389038,
-    "bolt_energy_400": 14.135882350166842
+    "bolt_speed_154": 49.238310183138054,
+    "bolt_energy_154": 12.096638591250649,
+    "bolt_speed_190": 45.5130547945201,
+    "bolt_energy_190": 12.751558795402529,
+    "bolt_speed_250": 40.761433674321296,
+    "bolt_energy_250": 13.45787887038512,
+    "bolt_speed_400": 33.181842942929975,
+    "bolt_energy_400": 14.269169700552126
    },
    "not_pass": [
     "latch_physical_validation",

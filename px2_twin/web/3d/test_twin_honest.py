@@ -232,10 +232,11 @@ def test_page_readouts(answers, twin_server):
     for t in (bolt["head"], bolt["energy"]):
         assert f"{b['v_bolt_mps']:.1f} ({b['v_bolt_mps_low']:.1f} to {b['v_bolt_mps_high']:.1f}) m/s" in t, t
     assert "absent" in dry["rows"]["best_speed"]["peak"] and dry["best"] is None
-    # 3. the dry fire's peaks are the run's own, and said to be at the brace crossing where there is no ring-down
+    # 3. the dry fire's peaks are the run's own, and said to be at the brace crossing where there is no ring-down. The window, old -> new:
+    # 6.8..8.0 -> 6.4..7.6 ms, the lighter tips of 12-29 (75.71 -> 60.89 g per side) cross the brace 0.38 ms sooner, 6.67 -> 6.29 ms (CAM-FACTOR-TEST)
     for row, k in (("Tp", "Tp"), ("Ts", "Ts"), ("axle", "pin"), ("tip", "clamp")):
         d = dry["rows"][row]
-        assert d["peak"]["value"] == dry["ring"][k] and d["tag"] == "peak" and 6.8 < d["peak"]["at"]["value"] < 8.0, d
+        assert d["peak"]["value"] == dry["ring"][k] and d["tag"] == "peak" and 6.4 < d["peak"]["at"]["value"] < 7.6, d
         assert r[row]["tag"] == "peak" and r[row]["peak"]["value"] < d["peak"]["value"]
     assert dry["noRing"] == "at the brace crossing"
     # 5. the axle distance (256.0 mm at brace) and the design case

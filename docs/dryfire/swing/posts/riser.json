@@ -1,0 +1,331 @@
+{
+ "label": "simulated; 1000 N per limb, one push at a time",
+ "along_a": {
+  "key": "a25e8edbdcd7d80d",
+  "nodes": 120555,
+  "peak_vm_MPa": 193.56,
+  "peak_at": [
+   -285.58,
+   24.25,
+   25.48
+  ],
+  "equilibrium": true,
+  "warnings": []
+ },
+ "post_a": {
+  "key": "9542b30670a2bbb5",
+  "nodes": 120769,
+  "peak_vm_MPa": 133.89,
+  "peak_at": [
+   -261.99,
+   71.57,
+   24.37
+  ],
+  "equilibrium": true,
+  "warnings": []
+ },
+ "rear_a": {
+  "key": "9dad1599a1523634",
+  "nodes": 120819,
+  "peak_vm_MPa": 193.44,
+  "peak_at": [
+   -307.29,
+   19.37,
+   23.02
+  ],
+  "equilibrium": true,
+  "warnings": []
+ },
+ "cushion_a": {
+  "key": "122b635362142fa8",
+  "nodes": 120783,
+  "peak_vm_MPa": 76.99,
+  "peak_at": [
+   -279.3,
+   25.61,
+   26.0
+  ],
+  "equilibrium": true,
+  "warnings": []
+ },
+ "along_b": {
+  "key": "90298c3fbddce392",
+  "nodes": 230854,
+  "peak_vm_MPa": 193.15,
+  "peak_at": [
+   -285.61,
+   24.19,
+   25.87
+  ],
+  "equilibrium": true,
+  "warnings": []
+ },
+ "post_b": {
+  "key": "4f7d2389cce596c5",
+  "nodes": 230784,
+  "peak_vm_MPa": 131.89,
+  "peak_at": [
+   -262.2,
+   71.48,
+   22.85
+  ],
+  "equilibrium": true,
+  "warnings": []
+ },
+ "rear_b": {
+  "key": "6f7ddbf23d22e4df",
+  "nodes": 230772,
+  "peak_vm_MPa": 213.62,
+  "peak_at": [
+   -307.25,
+   19.24,
+   23.03
+  ],
+  "equilibrium": true,
+  "warnings": []
+ },
+ "cushion_b": {
+  "key": "f1cd89fa5a1546c5",
+  "nodes": 230709,
+  "peak_vm_MPa": 78.97,
+  "peak_at": [
+   -279.3,
+   25.61,
+   26.0
+  ],
+  "equilibrium": true,
+  "warnings": []
+ },
+ "along60_a": {
+  "key": "095a94d60350ee25",
+  "nodes": 120847,
+  "peak_vm_MPa": 193.11,
+  "peak_at": [
+   -285.64,
+   24.13,
+   25.54
+  ],
+  "equilibrium": true,
+  "warnings": []
+ },
+ "along60_b": {
+  "key": "c8298ad7fd8c7f11",
+  "nodes": 230707,
+  "peak_vm_MPa": 192.96,
+  "peak_at": [
+   -285.61,
+   24.19,
+   25.87
+  ],
+  "equilibrium": true,
+  "warnings": []
+ },
+ "cure": {
+  "R3a": {
+   "key": "cf62559ec401c6bc",
+   "nodes": 123578,
+   "peak_vm_MPa": 410.1,
+   "peak_at": [
+    -285.65,
+    24.11,
+    24.93
+   ],
+   "h_at_peak": 0.325,
+   "warnings": []
+  },
+  "R5a": {
+   "key": "f2ac9f7cfba3b7b8",
+   "nodes": 140354,
+   "peak_vm_MPa": 322.4,
+   "peak_at": [
+    -287.19,
+    24.92,
+    25.67
+   ],
+   "h_at_peak": 0.332,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 335.0 MPa at (-307.53, 19.36, 23.24) mm (dist clamp 2.26 mm, contact n/a) EXCEEDS peak_in 322.4 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  "R7a": {
+   "key": "840d0f5533ecd216",
+   "nodes": 158702,
+   "peak_vm_MPa": 265.0,
+   "peak_at": [
+    -288.65,
+    25.82,
+    26.02
+   ],
+   "h_at_peak": 0.34,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 317.6 MPa at (-329.73, 64.27, 18.45) mm (dist clamp 52.48 mm, contact n/a) EXCEEDS peak_in 265.0 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  "R6a": {
+   "key": "394cd068375d6bdd",
+   "nodes": 149875,
+   "peak_vm_MPa": 296.7,
+   "peak_at": [
+    -285.82,
+    28.42,
+    27.0
+   ],
+   "h_at_peak": 0.406,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 320.7 MPa at (-305.88, 19.67, 22.65) mm (dist clamp 2.05 mm, contact n/a) EXCEEDS peak_in 296.7 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  "R6b": {
+   "key": "b59807d01686501e",
+   "nodes": 146093,
+   "peak_vm_MPa": 302.6,
+   "peak_at": [
+    -285.5,
+    27.91,
+    27.0
+   ],
+   "h_at_peak": 0.211,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 323.8 MPa at (-307.53, 19.36, 23.24) mm (dist clamp 2.26 mm, contact n/a) EXCEEDS peak_in 302.6 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  "R3c": {
+   "key": "0e4c24f192a61238",
+   "nodes": 134380,
+   "peak_vm_MPa": 379.2,
+   "peak_at": [
+    -278.27,
+    23.37,
+    26.0
+   ],
+   "h_at_peak": 0.273,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 411.4 MPa at (-285.69, 24.06, 24.48) mm (dist clamp 5.73 mm, contact n/a) EXCEEDS peak_in 379.2 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  "R6c": {
+   "key": "655b20a821c3c94e",
+   "nodes": 138193,
+   "peak_vm_MPa": 310.0,
+   "peak_at": [
+    -278.27,
+    23.37,
+    26.0
+   ],
+   "h_at_peak": 0.294,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 321.9 MPa at (-307.08, 19.43, 22.89) mm (dist clamp 2.05 mm, contact n/a) EXCEEDS peak_in 310.0 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  "R6d": {
+   "key": "4704519cd19514a3",
+   "nodes": 157162,
+   "peak_vm_MPa": 309.8,
+   "peak_at": [
+    -278.19,
+    23.27,
+    26.0
+   ],
+   "h_at_peak": 0.185,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 325.0 MPa at (-307.08, 19.43, 22.89) mm (dist clamp 2.05 mm, contact n/a) EXCEEDS peak_in 309.8 MPa \u2014 check peak_in selector bounds"
+   ]
+  }
+ },
+ "along_c": {
+  "key": "c1183aaf614b6f7e",
+  "nodes": 130917,
+  "peak_vm_MPa": 187.74,
+  "peak_at": [
+   -285.41,
+   24.64,
+   25.84
+  ],
+  "equilibrium": true,
+  "warnings": []
+ },
+ "post_c": {
+  "key": "9a4bcb70ed072749",
+  "nodes": 130963,
+  "peak_vm_MPa": 131.72,
+  "peak_at": [
+   -262.44,
+   71.4,
+   24.54
+  ],
+  "equilibrium": true,
+  "warnings": []
+ },
+ "rear_c": {
+  "key": "89dbc5392354acf3",
+  "nodes": 130853,
+  "peak_vm_MPa": 207.93,
+  "peak_at": [
+   -307.53,
+   19.36,
+   23.24
+  ],
+  "equilibrium": true,
+  "warnings": []
+ },
+ "cushion_c": {
+  "key": "ab781490ededfc86",
+  "nodes": 131151,
+  "peak_vm_MPa": 79.63,
+  "peak_at": [
+   -279.27,
+   25.49,
+   26.0
+  ],
+  "equilibrium": true,
+  "warnings": []
+ },
+ "along_d": {
+  "key": "33f42121db8d1cc9",
+  "nodes": 149751,
+  "peak_vm_MPa": 199.16,
+  "peak_at": [
+   -285.49,
+   24.43,
+   24.98
+  ],
+  "equilibrium": true,
+  "warnings": []
+ },
+ "post_d": {
+  "key": "8929f128448ba0f7",
+  "nodes": 149966,
+  "peak_vm_MPa": 131.64,
+  "peak_at": [
+   -262.44,
+   71.4,
+   24.54
+  ],
+  "equilibrium": true,
+  "warnings": []
+ },
+ "rear_d": {
+  "key": "85f10c72f1b9335a",
+  "nodes": 149712,
+  "peak_vm_MPa": 208.87,
+  "peak_at": [
+   -307.53,
+   19.36,
+   23.24
+  ],
+  "equilibrium": true,
+  "warnings": []
+ },
+ "cushion_d": {
+  "key": "38cfa61f64e56f9c",
+  "nodes": 149728,
+  "peak_vm_MPa": 79.91,
+  "peak_at": [
+   -279.25,
+   25.42,
+   26.0
+  ],
+  "equilibrium": true,
+  "warnings": []
+ }
+}

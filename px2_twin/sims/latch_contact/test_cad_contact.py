@@ -274,7 +274,7 @@ def test_play_stops_the_nut_and_the_sear_at_the_drawn_stops(spec):
 
 def test_latch_reads_only_the_parts_of_its_export(monkeypatch):
     """Coordinator 12-24: the latch export (data/latch_export) holds every CAD part latch_contact reads, each with the hash of
-    the file it was read from, and latch_contact's governing row is that export. A part read without being in it fails."""
+    the file it was read from, and latch_contact's governing row (data/cad_sync/derived.json) is that export. A part read without being in it fails."""
     import re
 
     from px2_twin import cad_stale as CS
