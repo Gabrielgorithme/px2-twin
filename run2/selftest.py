@@ -1960,7 +1960,7 @@ def T75_per_test_times_feed_an_extra_slow_list_that_keeps_quick_runs_in_budget()
         cmd = [PY, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider", "-m", "not slow", "tests/test_slow_list.py"]
         with_extra = sh(cmd, repo, env=dict(os.environ, PX2_SLOW_EXTRA=lst)).stdout
         without = sh(cmd, repo, env={k: v for k, v in os.environ.items() if k != "PX2_SLOW_EXTRA"}).stdout
-        assert "test_slow_list.py: 2" in without and "test_slow_list.py: 1" in with_extra, (with_extra, without)
+        assert "test_slow_list.py: 4" in without and "test_slow_list.py: 3" in with_extra, (with_extra, without)
 
 
 @test
