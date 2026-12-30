@@ -4571,10 +4571,12 @@
    "needs_sw": "edit",
    "priority": 29,
    "deps": [
-    "RISER-CORNER-CAD"
+    "RISER-CORNER-CAD",
+    "TENSIONER-EDGE-CAD"
    ],
    "dep_reason": {
-    "RISER-CORNER-CAD": "the new riser halves"
+    "RISER-CORNER-CAD": "the new riser halves",
+    "TENSIONER-EDGE-CAD": "the new tensioner edge"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py px2_twin/effort/test_effort.py",
    "title": "The rounder riser corner reaches the twin",
@@ -4585,6 +4587,29 @@
    "est_h": 2,
    "mem_class": "heavy",
    "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "TENSIONER-EDGE-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 30,
+   "deps": [
+    "PARTS-RING"
+   ],
+   "dep_reason": {
+    "PARTS-RING": "found the edge"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_stale.py",
+   "title": "The tensioner's low rear edge without a yield mark in a dry fire",
+   "spec": "run2/specs/TENSIONER-EDGE-CAD.md",
+   "acceptance": [
+    "Low edge at most 0.85 at 5 % damping and under 1.0 at 2 %, two mesh densities, his visible chamfers unchanged, no set-up added, 0 errors."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 10,
    "audit": "full"
   }
  ]

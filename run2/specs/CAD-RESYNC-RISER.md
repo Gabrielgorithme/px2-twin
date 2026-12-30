@@ -1,10 +1,11 @@
-# CAD-RESYNC-RISER: the rounder riser corner reaches the twin
+# CAD-RESYNC-RISER: the rounder riser corner and the new tensioner edge reach the twin
 
 ## Why
 RISER-CORNER-CAD changed both riser halves. The twin, its stress pictures and the Effort rows still have the R3 corner; the dry-fire picture (310 MPa) also adds the post's push and the limb's pull at the same instant, which POST-SWING showed never happens.
 
 ## Steps
-1. Read the bow back, close the refusals, new mesh set, masses (as CAD-RESYNC-BOW, riser only).
+0. TENSIONER-EDGE-CAD changes both tensioners: one read for both parts; tensioner pictures and rows on its saved shape, a row for the low edge (with ringing in its note), PARTS-RING's table as the source.
+1. Read the bow back, close the refusals, new mesh set, masses (as CAD-RESYNC-BOW, riser and tensioner).
 2. Riser pictures latched, shot and dry fire solved on the saved shape: dry fire at the pull alone (POST-SWING's loads, 80 % on the 10 mm pin). Effort rows from the same solves; the ringing stays in the row's note.
 3. Slow tests that pin the riser pass or have their pins shown old against new.
 
