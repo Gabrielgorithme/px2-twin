@@ -1986,13 +1986,13 @@
     "SEAR-STOP-RESOLVE",
     "NUT-CATCH-REAL",
     "CAD-RESYNC-NEXT",
-    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "CAD-RESYNC-BOW", "SHOT-SWING", "BOW-FIELDS", "POST-SWING", "CAM-FACTOR-TEST", "CAD-RESYNC-RISER", "DRYFIRE-RING", "FE-CYL-PLANE",
+    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT", "CAD-RESYNC-BOW", "SHOT-SWING", "BOW-FIELDS", "POST-SWING", "CAM-FACTOR-TEST", "CAD-RESYNC-RISER", "PARTS-RING", "FE-CYL-PLANE",
     "BUILD-DOCS-FIX",
     "DRYFIRE-REJUDGE",
     "PLATE-CORNER-FILLET",
     "ALLOWABLE-7075"
    ],
-   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "CAD-RESYNC-BOW": "the handle and the bow as he will cut them", "SHOT-SWING": "the cam post's margin before the cams are cut", "BOW-FIELDS": "the lever pivot's edge", "POST-SWING": "the limb posts' dry-fire margin", "CAM-FACTOR-TEST": "the cam's fatigue factor on today's cam", "CAD-RESYNC-RISER": "the riser as he will cut it", "DRYFIRE-RING": "parts that ring in a dry fire", "FE-CYL-PLANE": "margins free of the wrong clamp",
+   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it", "CAD-RESYNC-BOW": "the handle and the bow as he will cut them", "SHOT-SWING": "the cam post's margin before the cams are cut", "BOW-FIELDS": "the lever pivot's edge", "POST-SWING": "the limb posts' dry-fire margin", "CAM-FACTOR-TEST": "the cam's fatigue factor on today's cam", "CAD-RESYNC-RISER": "the riser as he will cut it", "PARTS-RING": "parts that ring in a dry fire", "FE-CYL-PLANE": "margins free of the wrong clamp",
     "STRING-PATH-REAL": "slider plates and cams are cut only if the string does not rub on them",
     "SEAR-STOP-RESOLVE": "the sear is only ready to cut with this number",
     "NUT-CATCH-REAL": "a possible hang at the shot is settled before he cuts",
@@ -4542,7 +4542,7 @@
    "audit": "full"
   },
   {
-   "id": "DRYFIRE-RING",
+   "id": "PARTS-RING",
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
@@ -4555,7 +4555,7 @@
    },
    "tests": "tests/test_line_endings.py",
    "title": "Do the other parts ring in a dry fire too",
-   "spec": "run2/specs/DRYFIRE-RING.md",
+   "spec": "run2/specs/PARTS-RING.md",
    "acceptance": [
     "Every dry-fire Effort row is shown to follow at once or has a ringing factor; anything over 0.85 has a proposal."
    ],
