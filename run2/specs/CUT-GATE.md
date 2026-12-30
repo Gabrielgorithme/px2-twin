@@ -21,6 +21,8 @@ Gabriel cuts nothing before January, and then he needs one page that says which 
 4. Check the tables against each other: does every part in his assembly appear, does every bought part have a shopping row, does any note still describe a shape that is gone (swivel, rear handle, clamp caps, four liners, 5 mm spacers)? Fix nothing outside the page: list it.
 5. A first page for Gabriel, for a phone: ready / waiting for what / nothing else to decide. Plain words, each part with what it is.
 
+6. Scope (Gabriel 12-30: "if you keep letting the scope creep to industrial level the queue is never going to end"): propose no new study. An open point is either something that really stops a part from being cut, or one line under "known and left as is". Bench checks he can do himself go on one short list.
+
 ## Numeric rules
 Ledger #23 (u at most 0.85, cams margin 1.3), #24 (7075: 460 yield, 338 fatigue), #28 (one dry fire on real cord), #33, #33b.
 

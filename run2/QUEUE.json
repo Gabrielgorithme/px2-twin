@@ -4630,7 +4630,7 @@
    "title": "Do the parts ring in a normal shot too, and their fatigue with it",
    "spec": "run2/specs/SHOT-RING.md",
    "acceptance": [
-    "Riser and rear holder fatigue on the root's load; every such row with a ringing answer in counted cycles; rear holder pin hole solved with contact."
+    "Reduced 12-30: what was found is written down and labelled; riser and rear holder fatigue rows on the root's load; what was not studied is said in one line."
    ],
    "est_h": 4,
    "mem_class": "medium",
