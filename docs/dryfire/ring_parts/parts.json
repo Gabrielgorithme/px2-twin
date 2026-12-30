@@ -1,0 +1,262 @@
+{
+ "label": "simulated on assumed inputs",
+ "cam": {
+  "grams": 19.5,
+  "nodes": 52949,
+  "loaded_nodes": [
+   487,
+   440
+  ],
+  "Hz": [
+   4785,
+   5692,
+   6802,
+   8899,
+   9327,
+   12911,
+   17004,
+   18620,
+   19946,
+   23715
+  ],
+  "share_of_give": {
+   "string post": [
+    0.0,
+    0.001,
+    0.0,
+    0.0,
+    0.006,
+    0.001,
+    0.003,
+    0.023,
+    0.196,
+    0.0
+   ],
+   "cable post": [
+    0.001,
+    0.008,
+    0.251,
+    0.177,
+    0.08,
+    0.065,
+    0.103,
+    0.01,
+    0.001,
+    0.004
+   ]
+  },
+  "spots": {
+   "string post, all round it": {
+    "0.02": {
+     "at_once_MPa": 617,
+     "first_pull": 1.064,
+     "all_60_ms": 1.156
+    },
+    "0.05": {
+     "at_once_MPa": 617,
+     "first_pull": 1.028,
+     "all_60_ms": 1.069
+    },
+    "0.1": {
+     "at_once_MPa": 617,
+     "first_pull": 1.009,
+     "all_60_ms": 1.011
+    }
+   },
+   "cable post, all round it": {
+    "0.02": {
+     "at_once_MPa": 590,
+     "first_pull": 1.023,
+     "all_60_ms": 1.023
+    },
+    "0.05": {
+     "at_once_MPa": 590,
+     "first_pull": 1.019,
+     "all_60_ms": 1.019
+    },
+    "0.1": {
+     "at_once_MPa": 590,
+     "first_pull": 1.015,
+     "all_60_ms": 1.015
+    }
+   },
+   "cable post, wall of its hole": {
+    "0.02": {
+     "at_once_MPa": 502,
+     "first_pull": 1.01,
+     "all_60_ms": 1.01
+    },
+    "0.05": {
+     "at_once_MPa": 502,
+     "first_pull": 1.008,
+     "all_60_ms": 1.008
+    },
+    "0.1": {
+     "at_once_MPa": 502,
+     "first_pull": 1.006,
+     "all_60_ms": 1.006
+    }
+   },
+   "rest of the cam": {
+    "0.02": {
+     "at_once_MPa": 535,
+     "first_pull": 1.025,
+     "all_60_ms": 1.177
+    },
+    "0.05": {
+     "at_once_MPa": 535,
+     "first_pull": 1.024,
+     "all_60_ms": 1.072
+    },
+    "0.1": {
+     "at_once_MPa": 535,
+     "first_pull": 1.02,
+     "all_60_ms": 1.025
+    }
+   }
+  }
+ },
+ "limb clamp on its limb, both faces held": {
+  "held": "both slot faces",
+  "nodes": 39430,
+  "Hz": [
+   29799,
+   33323,
+   52309,
+   58178,
+   74141,
+   83650
+  ],
+  "into the limb": {
+   "share_of_give": [
+    0.215,
+    0.0,
+    0.147,
+    0.0,
+    0.005,
+    0.0
+   ],
+   "hole's floor and mouth": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 1.0
+   },
+   "slot's walls at the mouth": {
+    "0.02": 1.013,
+    "0.05": 1.005,
+    "0.1": 1.002
+   }
+  },
+  "along the limb": {
+   "share_of_give": [
+    0.003,
+    0.678,
+    0.004,
+    0.0,
+    0.001,
+    0.0
+   ],
+   "hole's floor and mouth": {
+    "0.02": 1.006,
+    "0.05": 1.003,
+    "0.1": 1.001
+   },
+   "slot's walls at the mouth": {
+    "0.02": 1.012,
+    "0.05": 1.015,
+    "0.1": 1.007
+   }
+  }
+ },
+ "limb clamp on its limb, one face held": {
+  "held": "the pressed slot face only",
+  "nodes": 39430,
+  "Hz": [
+   12119,
+   22811,
+   26424,
+   26479,
+   32261,
+   32824
+  ],
+  "into the limb": {
+   "share_of_give": [
+    0.003,
+    0.001,
+    0.229,
+    0.03,
+    0.01,
+    0.012
+   ],
+   "hole's floor and mouth": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 1.0
+   },
+   "slot's walls at the mouth": {
+    "0.02": 1.032,
+    "0.05": 1.016,
+    "0.1": 1.01
+   }
+  },
+  "along the limb": {
+   "share_of_give": [
+    0.001,
+    0.001,
+    0.005,
+    0.017,
+    0.403,
+    0.234
+   ],
+   "hole's floor and mouth": {
+    "0.02": 1.004,
+    "0.05": 1.002,
+    "0.1": 1.001
+   },
+   "slot's walls at the mouth": {
+    "0.02": 1.023,
+    "0.05": 1.016,
+    "0.1": 1.007
+   }
+  }
+ },
+ "limb clamp, floating": {
+  "grams": 15.84,
+  "nodes": 17704,
+  "held": 0,
+  "Hz": [
+   11599,
+   14544,
+   21527,
+   28545,
+   29583,
+   37754
+  ]
+ },
+ "front limb holder, bottom face held": {
+  "grams": 7.91,
+  "nodes": 14080,
+  "held": 2381,
+  "Hz": [
+   140112,
+   142668,
+   149810,
+   160294,
+   161735,
+   167037
+  ]
+ },
+ "rear limb holder, floating": {
+  "grams": 36.09,
+  "nodes": 13107,
+  "held": 0,
+  "Hz": [
+   6022,
+   6290,
+   16046,
+   16768,
+   22847,
+   22962
+  ]
+ }
+}

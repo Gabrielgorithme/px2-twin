@@ -1,0 +1,94 @@
+{
+ "label": "simulated on assumed inputs; one side",
+ "clamp_rocks_ms": "about 0.5 (docs/axle_bend/dyn.py)",
+ "AXLE-BEND's dry fire": {
+  "follows at once": {
+   "axle_MPa": 1456,
+   "couple_on_bore_Nmm": 15600,
+   "couple_on_limb_Nmm": 18444,
+   "axle_N": 4535,
+   "at_ms": 6.634
+  },
+  "in time, 0.02 damping": {
+   "axle_MPa": 1652,
+   "couple_on_bore_Nmm": 20033,
+   "couple_on_limb_Nmm": 18637,
+   "axle_N": 4535,
+   "at_ms": 6.691
+  },
+  "in time, 0.05 damping": {
+   "axle_MPa": 1642,
+   "couple_on_bore_Nmm": 19845,
+   "couple_on_limb_Nmm": 18708,
+   "axle_N": 4535,
+   "at_ms": 6.693
+  },
+  "in time, 0.1 damping": {
+   "axle_MPa": 1627,
+   "couple_on_bore_Nmm": 19601,
+   "couple_on_limb_Nmm": 18898,
+   "axle_N": 4535,
+   "at_ms": 6.697
+  },
+  "factor, axle": {
+   "0.02": 1.13,
+   "0.05": 1.13,
+   "0.1": 1.12
+  },
+  "factor, couple_on_bore": {
+   "0.02": 1.28,
+   "0.05": 1.27,
+   "0.1": 1.26
+  },
+  "factor, couple_on_limb": {
+   "0.02": 1.01,
+   "0.05": 1.01,
+   "0.1": 1.02
+  }
+ },
+ "one-piece clamp's own dry fire, at 4750 N": {
+  "follows at once": {
+   "axle_MPa": 1553,
+   "couple_on_bore_Nmm": 16789,
+   "couple_on_limb_Nmm": 19537,
+   "axle_N": 4749,
+   "at_ms": 6.466
+  },
+  "in time, 0.02 damping": {
+   "axle_MPa": 1564,
+   "couple_on_bore_Nmm": 17942,
+   "couple_on_limb_Nmm": 20260,
+   "axle_N": 4749,
+   "at_ms": 6.35
+  },
+  "in time, 0.05 damping": {
+   "axle_MPa": 1560,
+   "couple_on_bore_Nmm": 17939,
+   "couple_on_limb_Nmm": 20141,
+   "axle_N": 4749,
+   "at_ms": 6.35
+  },
+  "in time, 0.1 damping": {
+   "axle_MPa": 1554,
+   "couple_on_bore_Nmm": 17819,
+   "couple_on_limb_Nmm": 20059,
+   "axle_N": 4749,
+   "at_ms": 6.47
+  },
+  "factor, axle": {
+   "0.02": 1.01,
+   "0.05": 1.0,
+   "0.1": 1.0
+  },
+  "factor, couple_on_bore": {
+   "0.02": 1.07,
+   "0.05": 1.07,
+   "0.1": 1.06
+  },
+  "factor, couple_on_limb": {
+   "0.02": 1.04,
+   "0.05": 1.03,
+   "0.1": 1.03
+  }
+ }
+}

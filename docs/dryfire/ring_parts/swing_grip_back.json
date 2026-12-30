@@ -1,0 +1,330 @@
+{
+ "label": "simulated on assumed inputs",
+ "hold": "grip",
+ "nodes": 42711,
+ "grams": [
+  40.7,
+  1.8,
+  30.43
+ ],
+ "tied_nodes": [
+  189,
+  207,
+  678
+ ],
+ "Hz": [
+  522,
+  1607,
+  2207,
+  5514,
+  6706,
+  13523
+ ],
+ "knob_drop_mm_level_5050": 0.369,
+ "knob_up_down_N_per_mm": 661,
+ "stops": [
+  [
+   -216.6,
+   7.1,
+   17.9
+  ],
+  [
+   -217.0,
+   11.0,
+   17.9
+  ],
+  [
+   -212.1,
+   6.9,
+   17.9
+  ],
+  [
+   -212.1,
+   11.0,
+   17.9
+  ],
+  [
+   -207.3,
+   7.0,
+   17.9
+  ],
+  [
+   -207.4,
+   11.0,
+   17.9
+  ],
+  [
+   -202.7,
+   6.9,
+   17.9
+  ],
+  [
+   -202.6,
+   11.0,
+   17.9
+  ]
+ ],
+ "cases": {
+  "2 %": {
+   "lowest_mm_at_the_stops": [
+    0.07,
+    0.06,
+    0.12,
+    0.12,
+    0.18,
+    0.18,
+    0.23,
+    0.24
+   ],
+   "most_push_on_one_stop_N": 0,
+   "spots": {
+    "rear corner, top (the judged spot)": {
+     "at_once_MPa": 266,
+     "swinging_MPa": 275,
+     "worst_run_MPa": 277,
+     "u": 0.6,
+     "at_ms": 6.61,
+     "at": [
+      -220.7,
+      12.9,
+      22.0
+     ]
+    },
+    "low edge": {
+     "at_once_MPa": 207,
+     "swinging_MPa": 559,
+     "worst_run_MPa": 642,
+     "u": 1.22,
+     "at_ms": 19.2,
+     "at": [
+      -221.1,
+      12.4,
+      16.4
+     ]
+    },
+    "low edge, at the ledge": {
+     "at_once_MPa": 265,
+     "swinging_MPa": 677,
+     "worst_run_MPa": 721,
+     "u": 1.47,
+     "at_ms": 19.21,
+     "at": [
+      -221.5,
+      10.6,
+      16.7
+     ]
+    },
+    "middle's front end, low edge": {
+     "at_once_MPa": 132,
+     "swinging_MPa": 243,
+     "worst_run_MPa": 249,
+     "u": 0.53,
+     "at_ms": 6.62,
+     "at": [
+      -201.2,
+      11.9,
+      18.9
+     ]
+    },
+    "root, rear": {
+     "at_once_MPa": 231,
+     "swinging_MPa": 262,
+     "worst_run_MPa": 264,
+     "u": 0.57,
+     "at_ms": 6.58,
+     "at": [
+      -216.2,
+      21.4,
+      19.3
+     ]
+    },
+    "all round the rear corner": {
+     "at_once_MPa": 265,
+     "swinging_MPa": 677,
+     "worst_run_MPa": 721,
+     "u": 1.47,
+     "at_ms": 19.21,
+     "at": [
+      -221.5,
+      10.6,
+      16.7
+     ]
+    }
+   }
+  },
+  "5 %": {
+   "lowest_mm_at_the_stops": [
+    0.06,
+    0.06,
+    0.11,
+    0.11,
+    0.16,
+    0.17,
+    0.22,
+    0.22
+   ],
+   "most_push_on_one_stop_N": 0,
+   "spots": {
+    "rear corner, top (the judged spot)": {
+     "at_once_MPa": 266,
+     "swinging_MPa": 262,
+     "worst_run_MPa": 265,
+     "u": 0.57,
+     "at_ms": 6.61,
+     "at": [
+      -220.7,
+      12.9,
+      22.0
+     ]
+    },
+    "low edge": {
+     "at_once_MPa": 207,
+     "swinging_MPa": 441,
+     "worst_run_MPa": 494,
+     "u": 0.96,
+     "at_ms": 6.96,
+     "at": [
+      -221.0,
+      12.5,
+      16.3
+     ]
+    },
+    "low edge, at the ledge": {
+     "at_once_MPa": 265,
+     "swinging_MPa": 529,
+     "worst_run_MPa": 557,
+     "u": 1.15,
+     "at_ms": 6.53,
+     "at": [
+      -221.8,
+      10.5,
+      17.1
+     ]
+    },
+    "middle's front end, low edge": {
+     "at_once_MPa": 132,
+     "swinging_MPa": 232,
+     "worst_run_MPa": 234,
+     "u": 0.5,
+     "at_ms": 6.64,
+     "at": [
+      -201.2,
+      11.9,
+      18.9
+     ]
+    },
+    "root, rear": {
+     "at_once_MPa": 231,
+     "swinging_MPa": 253,
+     "worst_run_MPa": 255,
+     "u": 0.55,
+     "at_ms": 6.58,
+     "at": [
+      -216.2,
+      21.4,
+      19.3
+     ]
+    },
+    "all round the rear corner": {
+     "at_once_MPa": 265,
+     "swinging_MPa": 529,
+     "worst_run_MPa": 557,
+     "u": 1.15,
+     "at_ms": 6.53,
+     "at": [
+      -221.8,
+      10.5,
+      17.1
+     ]
+    }
+   }
+  },
+  "10 %": {
+   "lowest_mm_at_the_stops": [
+    0.06,
+    0.06,
+    0.1,
+    0.1,
+    0.14,
+    0.15,
+    0.19,
+    0.2
+   ],
+   "most_push_on_one_stop_N": 0,
+   "spots": {
+    "rear corner, top (the judged spot)": {
+     "at_once_MPa": 266,
+     "swinging_MPa": 250,
+     "worst_run_MPa": 252,
+     "u": 0.54,
+     "at_ms": 6.61,
+     "at": [
+      -220.4,
+      13.2,
+      20.7
+     ]
+    },
+    "low edge": {
+     "at_once_MPa": 207,
+     "swinging_MPa": 392,
+     "worst_run_MPa": 415,
+     "u": 0.85,
+     "at_ms": 6.97,
+     "at": [
+      -221.0,
+      12.5,
+      16.3
+     ]
+    },
+    "low edge, at the ledge": {
+     "at_once_MPa": 265,
+     "swinging_MPa": 471,
+     "worst_run_MPa": 478,
+     "u": 1.02,
+     "at_ms": 6.52,
+     "at": [
+      -221.8,
+      10.5,
+      17.1
+     ]
+    },
+    "middle's front end, low edge": {
+     "at_once_MPa": 132,
+     "swinging_MPa": 219,
+     "worst_run_MPa": 221,
+     "u": 0.48,
+     "at_ms": 6.65,
+     "at": [
+      -201.2,
+      11.9,
+      18.9
+     ]
+    },
+    "root, rear": {
+     "at_once_MPa": 231,
+     "swinging_MPa": 244,
+     "worst_run_MPa": 247,
+     "u": 0.53,
+     "at_ms": 6.58,
+     "at": [
+      -216.2,
+      21.4,
+      19.3
+     ]
+    },
+    "all round the rear corner": {
+     "at_once_MPa": 265,
+     "swinging_MPa": 471,
+     "worst_run_MPa": 478,
+     "u": 1.02,
+     "at_ms": 6.52,
+     "at": [
+      -221.8,
+      10.5,
+      17.1
+     ]
+    }
+   }
+  }
+ }
+}
