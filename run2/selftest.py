@@ -148,7 +148,7 @@ class Ctx:
         w("never_passes.py", "def test_never():\n    assert False\n")
         w("notes.txt", "scratch\n")
         w(".gitignore", "__pycache__/\n.pytest_cache/\n")
-        for f in ("run2.py", "mergegate.py"):
+        for f in ("run2.py", "mergegate.py", "machine.py"):
             shutil.copy(os.path.join(KIT, f), os.path.join(self.main, "run2", f))
         for p in ("builder.md", "auditor.md", "wrapup.md"):
             shutil.copy(os.path.join(KIT, "prompts", p), os.path.join(self.main, "run2", "prompts", p))
@@ -1227,6 +1227,79 @@ def T55_browser_tests_grouped_onto_one_shard():
     assert len(shards) == 3, shards
     web_shards = [i for i, s in enumerate(shards) if any(f.startswith("px2_twin/web/3d/") for f in s)]
     assert len(web_shards) == 1, f"browser tests split across shards: {shards}"
+
+
+@test
+def M01_test_settings_follow_the_pc_and_leave_a_small_one_alone():
+    import machine as mc
+    msi = {"logical": 12, "fast": 6, "small": 0, "ram_gb": 16}
+    new = {"logical": 24, "fast": 8, "small": 16, "ram_gb": 32}
+    s = {"suite_follow_machine": True, "suite_shards": 3, "suite_shards_max": 5, "full_bg_chunk_s": 480, "model": "m"}
+    d = tempfile.mkdtemp(dir=BASE)
+    assert mc.follow(s, d, msi) == s, "the 12-thread PC must keep every QUEUE.json value"
+    assert mc.follow(dict(s, suite_follow_machine=False), d, new)["suite_shards_max"] == 5, "off: nothing changes"
+    got = mc.follow(s, d, new)
+    assert (got["suite_shards"], got["suite_shards_max"], got["suite_browser_shards"], got["suite_shard_threads"],
+            got["model"]) == (6, 12, 4, 1, "m") and got["full_bg_chunk_s"] > 480, got
+    assert set(mc.larger_pc(new)) <= mc.TUNABLE, "a setting outside TUNABLE"
+    # what the bench measured wins, on that PC only, and nothing but the spread can come from its file
+    def save(machine):
+        with open(os.path.join(d, mc.TUNING_FILE), "w", encoding="utf-8") as f:
+            json.dump({"machine": machine, "settings": {"suite_shards_max": 9, "suite_timeout_s": 1, "merge_quick_marker": "x"}}, f)
+    save(mc.signature(new))
+    got = mc.follow(s, d, new)
+    assert got["suite_shards_max"] == 9 and "suite_timeout_s" not in got and "merge_quick_marker" not in got, got
+    assert mc.follow(s, d, msi) == s, "another PC's measurements were used"
+    p = mc.probe()
+    assert p["logical"] == os.cpu_count() and p["fast"] + p["small"] >= 1, p
+
+
+@test
+def M02_browser_files_go_to_as_many_shards_as_allowed():
+    r2, _ = fast_unit("m02")
+    counts = {f"px2_twin/web/3d/test_{k}.py": 1 for k in "abcdef"} | {f"tests/test_{k}.py": 1 for k in "mnopq"}
+    times = {f: 100.0 for f in counts}
+    pats = ["px2_twin/web/3d/**"]
+    web = lambda shards: sum(any(f.startswith("px2_twin/") for f in s) for s in shards)
+    for k, n in ((1, 1), (2, 2), (3, 3)):
+        shards = r2.plan_shards(counts, times, 6, group_pats=pats, group_shards=k)
+        assert sorted(f for s in shards for f in s) == sorted(counts) and web(shards) == n, (k, shards)
+    assert r2.plan_shards(counts, times, 6, group_pats=pats) == r2.plan_shards(counts, times, 6, group_pats=pats, group_shards=1)
+    s = dict(r2.DEFAULTS, suite_browser_shards=4, suite_browser_commit_gb=2.0, suite_commit_reserve_gb=8.0, suite_shard_commit_gb=1.0)
+    assert r2.pick_browser_shards(s, 12, (20.0, 60.0)) == 4 and r2.pick_browser_shards(s, 12, (20.0, 24.5)) == 3
+    assert r2.pick_browser_shards(s, 12, (20.0, 10.0)) == 1 and r2.pick_browser_shards(s, 2, (20.0, 60.0)) == 2
+    assert r2.pick_browser_shards(r2.DEFAULTS, 12, (99.0, 99.0)) == 1
+    env = r2.compute_env(dict(s, suite_toy_jobs=3))
+    assert (env["PX2_BROWSER_SLOTS"], env["PX2_TOY_BAKE_JOBS"]) == ("4", "3"), env
+    env = r2.compute_env(r2.DEFAULTS)
+    assert "PX2_BROWSER_SLOTS" not in env and "PX2_TOY_BAKE_JOBS" not in env
+
+
+@test
+def M03_nightly_tests_spread_with_the_frame_time_tests_alone_and_none_left_out():
+    P, Q, T = "px2_twin/web/3d/test_perf.py", "tests/test_q.py", "tests/test_t.py"
+    st = {"full_bg": {"sha0": "sha1" + "0" * 36, "n": 1, "todo": [], "night_todo": True, "red": [], "flaky": [],
+                      "last_sha": "", "chunks": 1, "t0": time.time()}}
+    r2, _, _ = bg_unit("m03", {P: True, Q: True, T: True}, st)
+    open(os.path.join(r2.FULL_WT, "tests", "nightly_tests.txt"), "w").write(f"{P}::a  # 9 s\n{Q}::b\n{T}::c\n")
+    runs, res = [], ["pass"]
+
+    def fake(settings, cwd, tests, timeout_s, failed_files=None, only_files=None, exclude_pats=None, marker="", **kw):
+        runs.append((only_files, exclude_pats, marker, settings["suite_shards"], bool(settings.get("_run_nightly"))))
+        return res[0] if exclude_pats else "pass", 1.0, ""
+    r2.run_tests = fake
+    s = dict(r2.DEFAULTS, **BG_S, nightly_marker="nightly", nightly_spread=True, suite_shards=6, suite_shards_max=12, python=PY)
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        assert r2.bg_full_step(s, st) == "ran"
+    # the second run is the whole suite's nightly tests without the files of the first: nothing can fall between them
+    assert runs == [([Q, T], None, "nightly", 6, True), (None, [Q, T], "nightly", 1, True)], runs
+    assert st.get("green_sha") == "sha1" + "0" * 36, st
+    st["full_bg"].update(night_todo=True, red=[])
+    res[0] = "fail"         # it failed and named no file: red all the same
+    with contextlib.redirect_stdout(io.StringIO()):
+        r2.bg_full_step(s, st)
+    assert st["full_bg"]["red"] == ["(nightly-only tests)"], st["full_bg"]
 
 
 @test

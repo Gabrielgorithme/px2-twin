@@ -62,6 +62,7 @@
   "suite_shard_commit_gb": 1.2,
   "suite_commit_reserve_gb": 4.0,
   "suite_browser_one_shard": true,
+  "suite_follow_machine": true,
   "merge_train_max": 6,
   "suite_twin_cache": true,
   "suite_persist_builds": true,

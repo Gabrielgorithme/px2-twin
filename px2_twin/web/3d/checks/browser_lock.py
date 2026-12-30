@@ -23,6 +23,11 @@ turn comes, on the CPU they were calibrated on.
   tests) puts a marker in ``<lock file>.prio/`` while it waits; other waiters do not take the lock while a live
   marker is there, so the merge goes next. A marker is itself OS-locked by its waiter: a dead waiter's marker is free
   and ignored. The holder is never interrupted.
+- Several browsers at once (12-30, for a PC with many cores and a large graphics card): ``PX2_BROWSER_SLOTS=N`` (run2
+  sets it from its ``suite_browser_shards``) lets N holders in: the lock file above is slot 0, ``<lock file>.s1`` ...
+  the others, and a waiter takes the first free one. Unset or 1: one browser at a time, as described above.
+- The frame-time tests stay alone whatever N is (``ALONE``): they take every slot, so no other browser of the harness
+  runs beside them.
 """
 
 from __future__ import annotations
@@ -36,12 +41,16 @@ from pathlib import Path
 
 ENV = "PX2_BROWSER_LOCK"
 PRIORITY_ENV = "PX2_BROWSER_PRIORITY"
+SLOTS_ENV = "PX2_BROWSER_SLOTS"
+MAX_SLOTS = 8
+ALONE = ("test_perf.py", "test_toy_perf.py", "perf_real", "toy_perf_real")  # test files, or labels of the scripts
 POLL_S = 0.25
 LOG_MAX_BYTES = 1_000_000
 
 _mutex = threading.Lock()   # guards the per-process state below
 _depth = 0                  # re-entrancy count of this process
 _fh = None                  # the open lock file while this process holds the lock
+_more: list = []            # the other slots' open files, held by a test that runs alone
 
 
 def lock_path() -> Path | None:
@@ -50,6 +59,24 @@ def lock_path() -> Path | None:
     if v.lower() == "off":
         return None
     return Path(v) if v else Path(tempfile.gettempdir()) / "px2_browser.lock"
+
+
+def slots() -> int:
+    """How many browsers may run at once (``PX2_BROWSER_SLOTS``, 1 when unset or unreadable)."""
+    try:
+        return max(1, min(MAX_SLOTS, int(os.environ.get(SLOTS_ENV) or 1)))
+    except ValueError:
+        return 1
+
+
+def slot_path(path: Path, i: int) -> Path:
+    return path if i == 0 else path.with_name(f"{path.name}.s{i}")
+
+
+def runs_alone(label: str) -> bool:
+    """The holder times frames: its test file or its label is in ``ALONE``."""
+    test_file = os.environ.get("PYTEST_CURRENT_TEST", "").split("::")[0].replace("\\", "/").rsplit("/", 1)[-1]
+    return test_file in ALONE or label in ALONE
 
 
 def _try_lock(fh) -> bool:
@@ -160,6 +187,7 @@ class BrowserLock:
     def __init__(self, label: str = ""):
         test = os.environ.get("PYTEST_CURRENT_TEST", "").split(" ")[0]  # which test waited, in the log
         self.label = " ".join(x for x in (label, test) if x)
+        self.alone = runs_alone(label)
         self.held = False
         self.waited_s = 0.0
         self._t_acq = 0.0
@@ -169,7 +197,7 @@ class BrowserLock:
         return f" ({self.label})" if self.label else ""
 
     def acquire(self) -> "BrowserLock":
-        global _depth, _fh
+        global _depth, _fh, _more
         if self.held:
             return self
         self._path = lock_path()
@@ -185,21 +213,36 @@ class BrowserLock:
                 return self
         t0 = time.time()
         self._path.parent.mkdir(parents=True, exist_ok=True)
-        prio = os.environ.get(PRIORITY_ENV) == "1"
+        # with several slots a frame-time test asks new browsers to let it go first; the running ones finish
+        prio = os.environ.get(PRIORITY_ENV) == "1" or (self.alone and slots() > 1)
         mark = PriorityMark(self._path) if prio else None
-        fh = open(self._path, "a+b")
+        files = [open(slot_path(self._path, i), "a+b") for i in range(1 if self.alone else slots())]
+        more: list = []
         try:
             # a priority waiter tries at once; the others first let any live priority waiter go
-            while (not prio and priority_waiting(self._path)) or not _try_lock(fh):
-                time.sleep(POLL_S)
+            fh = None
+            while fh is None:
+                if prio or not priority_waiting(self._path):
+                    fh = next((f for f in files if _try_lock(f)), None)
+                if fh is None:
+                    time.sleep(POLL_S)
+            if self.alone:  # then every other slot, in order: two such waiters cannot block each other
+                for i in range(1, MAX_SLOTS):
+                    more.append(open(slot_path(self._path, i), "a+b"))
+                    while not _try_lock(more[-1]):
+                        time.sleep(POLL_S)
         except BaseException:
-            fh.close()
+            for f in files + more:  # closing a file frees its lock
+                f.close()
             raise
         finally:
             if mark is not None:
                 mark.remove()
+        for f in files:
+            if f is not fh:
+                f.close()
         with _mutex:
-            _fh, _depth = fh, 1
+            _fh, _more, _depth = fh, more, 1
         self.held = True
         self._t_acq = time.time()
         self.waited_s = self._t_acq - t0
@@ -207,22 +250,23 @@ class BrowserLock:
         return self
 
     def release(self) -> None:
-        global _depth, _fh
+        global _depth, _fh, _more
         if not self.held:
             return
         self.held = False
         with _mutex:
             _depth -= 1
-            fh = _fh if _depth == 0 else None
+            fh, more = (_fh, _more) if _depth == 0 else (None, [])
             if fh is not None:
-                _fh = None
+                _fh, _more = None, []
         # logged before the unlock, so the log's order is the lock's order
         _log(self._path, f"browser lock: released after {time.time() - self._t_acq:.0f} s held{self._tag()}")
-        if fh is not None:
-            try:
-                _unlock(fh)
-            finally:
-                fh.close()
+        for f in [*reversed(more), fh]:
+            if f is not None:
+                try:
+                    _unlock(f)
+                finally:
+                    f.close()
 
     def __enter__(self) -> "BrowserLock":
         return self.acquire()
