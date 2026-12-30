@@ -5,6 +5,10 @@ Sizes: about 108 GB off C:, of which 36 GB can be made again by a program. D: ne
 
 Work from `C:/PX2work/main`, with `PY = C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe`. `mover.py check <row>` changes nothing and says whether a row still is as planned; `go` refuses a row that differs unless `--changed-ok "<why>"` is given. A `go` that stops halfway can be started again: it takes what is still there. One `mover.py` at a time (they share the log).
 
+**Done on 30 December 2026, 14:31 to 16:20, with the run stopped.** Sections 3, 4, 5 and 6 went as written; git shows every moved copy on D:, none lost.
+Left out on purpose: section 2 (two notes agents read, 55 kB). Moving them would change paths in Gabriel's own notes and in the asker's brief for nothing.
+The rest of this page is kept as the record.
+
 ## 1. Stop
 1. No task open, asker idle, then stop the run, the twin server and its helpers as `run2/coord/README.md` says. The dashboard may stay.
 2. Note `df -h /c`, and check that no program works in `C:/PX2work/wt2`, `scratch`, `sw_jobs` or `cad_scratch` (their command lines).

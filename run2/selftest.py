@@ -1960,7 +1960,7 @@ def T75_per_test_times_feed_an_extra_slow_list_that_keeps_quick_runs_in_budget()
         cmd = [PY, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider", "-m", "not slow", "tests/test_slow_list.py"]
         with_extra = sh(cmd, repo, env=dict(os.environ, PX2_SLOW_EXTRA=lst)).stdout
         without = sh(cmd, repo, env={k: v for k, v in os.environ.items() if k != "PX2_SLOW_EXTRA"}).stdout
-        assert "test_slow_list.py: 2" in without and "test_slow_list.py: 1" in with_extra, (with_extra, without)
+        assert "test_slow_list.py: 4" in without and "test_slow_list.py: 3" in with_extra, (with_extra, without)
 
 
 @test
@@ -4195,6 +4195,38 @@ def T132_the_number_of_the_shell_that_started_a_run_is_not_given_out_again():
             assert n or f"parent {parent} held" in open(said).read(), open(said).read()
         finally:
             subprocess.run(["taskkill", "/PID", str(pid), "/F"], capture_output=True)
+
+
+@test
+def T133_a_submitted_task_that_is_still_held_is_said_by_submit_and_once_by_the_watch():
+    # 12-30: submitted at 10:34 under their old hold, released at 11:22: nothing had said so
+    import importlib.util
+    c = Ctx("t133", [task("T", 3, "interactive"), task("OLD")], {})
+    c.run("hold", "OLD", "--note", "waits for a decision")
+    c.run("hold", "T", "--note", "built by hand")
+    c.run("hand", "T")
+    wt = os.path.join(c.root, "wt2", "hand_T")
+    open(os.path.join(wt, "t.txt"), "w").write("by hand\n")
+    git(wt, "add", "-A"); git(wt, "-c", "user.name=g", "-c", "user.email=g@example.invalid", "commit", "-qm", "by hand")
+    rc, out = c.run("submit", "T")
+    assert rc == 0 and out.count("still HELD (built by hand): release it too: run2.py release T") == 1, out
+    st = c.state()
+    assert st["T"]["status"] == "needs_audit" and st["T"]["held"] and st["OLD"]["held"], st      # no automatic release
+    spec = importlib.util.spec_from_file_location("run_watch_t133", os.path.join(KIT, "coord", "run_watch.py"))
+    rw = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rw)
+    seen, said = {}, {}
+    assert rw.held_submitted(st, seen, said) == []                  # one reading: a release may follow the submit
+    lines = rw.held_submitted(st, seen, said)
+    assert len(lines) == 1 and lines[0].startswith("HELD_SUBMITTED T ") and "HELD_IDLE" not in lines[0], lines
+    assert rw.held_submitted(st, seen, said) == [] and rw.held_submitted(st, dict(seen), dict(said)) == []
+    st["T"]["held_at"] = "a later hold"
+    assert rw.held_submitted(st, seen, said) == [] and len(rw.held_submitted(st, seen, said)) == 1
+    st["T"].update(held_at="a drain", hold_note="land.py --drain: held while the coordinator lands x")
+    assert rw.held_submitted(st, seen, said) == rw.held_submitted(st, seen, said) == []
+    c.run("release", "T")
+    rc, out = c.run("submit", "T")
+    assert rc == 0 and "still HELD" not in out, out
 
 
 def main() -> int:

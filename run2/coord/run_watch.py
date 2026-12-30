@@ -21,15 +21,22 @@ It polls every 30 s. At start it prints one STATE line, then only changes:
   IDLE_WORKER            fewer tasks running than workers and nothing ready, two readings in a row
   HELD_IDLE <ids>        a worker is free while held tasks are ready: release them (order is set with "priority",
                          holds are for real conflicts only), two readings in a row
+  HELD_SUBMITTED <id>    a submitted task (needs_audit, merge_queue) is still held: release it. Two readings in a row,
+                         once per task and hold; not for the short holds of land.py --drain
+  SIGN_IN <words>        Claude's sign-in ends within 7 days (once a day) or is gone (at once); read every 30 min.
+                         "sign-in end unknown" wakes nobody: coord.py up shows it
   ANSWER <id>            Gabriel answered a question in run2_state/questions and it needs you: he chose an option
                          that is not the recommended one, typed text, or run2 has not applied it after 2 min
   FOLLOW_UP <n> new      audit notes marked follow-up were added to run2_state/FOLLOW_UPS.md (queue or close them)
   QUEUE_AUDIT_DUE        25 merges since the last queue-level audit (coord.py queue-audit-done records one)
   FULL_BG <text>         the background full suite on main: a green cycle, red files, load-sensitive files, a problem
   MILESTONE              every task named in --milestone is done (Run 3: the part FE tasks; push to Gabriel)
-Read-only: it changes nothing.
+Read-only, but for coord_watch/run_watch_said.json: what was said, since the watch restarts at every wake.
 """
 import json, os, subprocess, sys, time, urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from coord import sign_in       # noqa: E402
 
 
 _NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -51,6 +58,9 @@ MILESTONE = [x for x in MILESTONE.split(",") if x]
 READY = ("todo", "rework", "needs_audit", "merge_queue", "merge_retry")
 QUESTIONS = f"{STATE}/questions"
 QUEUE_AUDIT_EVERY = 25
+SUBMITTED = ("needs_audit", "merge_queue")
+SIGN_IN_EVERY_S = 1800
+SAID = f"{STATE}/coord_watch/run_watch_said.json"
 MEM_PS = ("$o=Get-CimInstance Win32_OperatingSystem;'{0} {1}' -f $o.FreePhysicalMemory,$o.FreeVirtualMemory")
 
 
@@ -163,6 +173,43 @@ def answers_needing_coordinator(st: dict, said: set) -> list:
     return out
 
 
+def held_submitted(st: dict, seen: dict, said: dict) -> list:
+    """HELD_SUBMITTED lines (see above). seen: the last reading; said: task -> the held_at already reported. The hold
+    note is left out: a word in it could match watch_once.sh's drop list."""
+    now = {k: str(v.get("held_at")) for k, v in st.items() if v.get("held") and v.get("status") in SUBMITTED
+           and not str(v.get("hold_note") or "").startswith("land.py --drain")}
+    new = [k for k, h in sorted(now.items()) if seen.get(k) == h and said.get(k) != h]
+    seen.clear()
+    seen.update(now)
+    said.update({k: now[k] for k in new})
+    return [f"HELD_SUBMITTED {k} ({st[k]['status']}) is submitted but still held: run2.py release {k}" for k in new]
+
+
+def sign_in_line(said: dict) -> str:
+    """The SIGN_IN line, or "" (see above). said: "t" the last reading, "soon" / "out" the day each was last said."""
+    if 0 <= time.time() - float(said.get("t") or 0) < SIGN_IN_EVERY_S:
+        return ""
+    said["t"] = time.time()
+    kind, words = sign_in()
+    day = time.strftime("%Y-%m-%d")
+    if kind in ("ok", "soon"):
+        said.pop("out", None)       # signed in again: the next time it is gone is said at once
+    if kind not in ("out", "soon") or said.get(kind) == day:
+        return ""
+    said[kind] = day
+    return f"SIGN_IN {words}"
+
+
+def save_said(said: dict) -> None:
+    try:
+        os.makedirs(os.path.dirname(SAID), exist_ok=True)
+        with open(SAID + ".tmp", "w", encoding="utf-8", newline="\n") as f:
+            json.dump(said, f)
+        os.replace(SAID + ".tmp", SAID)
+    except OSError:
+        pass        # this watch still knows it; only the next one may say it again
+
+
 def followup_lines() -> list:
     try:
         with open(f"{STATE}/FOLLOW_UPS.md", encoding="utf-8") as f:
@@ -194,6 +241,8 @@ def main() -> None:
     ans_said: set = set()
     answers_needing_coordinator({}, ans_said)       # answers already there at start were seen by an earlier watch
     held_n = 0
+    said = load(SAID) or {}
+    said_held, said_sign, held_seen = said.setdefault("held", {}), said.setdefault("sign_in", {}), {}
     fu_seen = set(followup_lines())
     qa = load(f"{STATE}/queue_audit.json") or {}
     qa_said = qa.get("done_at_audit")
@@ -238,6 +287,9 @@ def main() -> None:
                     say(f"FOLLOW_UP {len(fu_new)} new: " + " | ".join(x[6:120] for x in fu_new[:3]))
                 for line in answers_needing_coordinator(st, ans_said):
                     say(line)
+                for line in held_submitted(st, held_seen, said_held):
+                    say(line)
+                    save_said(said)
                 qa = load(f"{STATE}/queue_audit.json") or {}
                 base = qa.get("done_at_audit")
                 ndone = sum(1 for s_ in prev.values() if s_ == "done")
@@ -247,6 +299,13 @@ def main() -> None:
                 if not fe_announced and all(prev.get(t) == "done" for t in MILESTONE):
                     say("MILESTONE done: " + " ".join(MILESTONE))
                     fe_announced = True
+
+            t_sign = said_sign.get("t")
+            line = sign_in_line(said_sign)
+            if line:
+                say(line)
+            if said_sign.get("t") != t_sign:
+                save_said(said)
 
             m = mtime(f"{STATE}/MAIN_RED.md")
             if m and m != red_m:

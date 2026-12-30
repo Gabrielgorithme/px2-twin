@@ -6624,14 +6624,18 @@ def holder_of(branch: str) -> str:
     return ""
 
 
-def task_status(tid: str) -> str:
-    """The task's status in state.json (read-only; a live run may be replacing the file this instant)."""
+def task_row(tid: str) -> dict:
+    """The task's entry in state.json (read-only; a live run may be replacing the file this instant)."""
     for _ in range(20):
         try:
-            return str(read_state().get("tasks", {}).get(tid, {}).get("status") or "todo")
+            return dict(read_state().get("tasks", {}).get(tid) or {})
         except (OSError, ValueError):
             time.sleep(0.1)
-    return "todo"
+    return {}
+
+
+def task_status(tid: str) -> str:
+    return str(task_row(tid).get("status") or "todo")
 
 
 def cmd_hand(task: dict) -> int:
@@ -6687,6 +6691,9 @@ def cmd_submit(task: dict) -> int:
         if git_out(wt, "checkout", "--detach")[0] != 0:
             print(f"Could not free {branch} in {wt}. Nothing was submitted.")
             return 1
+    ts = task_row(tid)
+    if ts.get("held"):      # 12-30: two submitted tasks sat 48 min under their old hold and nothing said so
+        print(f"{tid}: still HELD ({ts.get('hold_note') or 'held'}): release it too: run2.py release {tid}")
     return 0
 
 

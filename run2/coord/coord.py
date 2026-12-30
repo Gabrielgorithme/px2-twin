@@ -18,6 +18,8 @@ import glob
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import time
 
@@ -31,6 +33,8 @@ RUNNER_BEAT_S = 4.0                             # winder_runner.py heartbeat_loo
 RUNNER_STALE_S = 60.0                           # keep_runner.ps1 restarts a dead runner within 30 s: past this, nobody did
 QUEUE_AUDIT_EVERY = 25                          # merges between queue-level audits (audit 12-21, a04 F5)
 W = 160                                         # line cap
+CLAUDE = ["claude"]                             # the tests put a stand-in here
+SIGN_IN_DAYS = 7                                # warn when the sign-in ends within this many days
 
 OPEN = ("todo", "doing", "testing", "rework", "needs_audit", "auditing", "merge_queue", "merge_retry", "needs_human",
         "hand")
@@ -172,6 +176,37 @@ def merges_since_queue_audit(st: dict) -> int:
     done = sum(1 for v in st.values() if v.get("status") == "done")
     base = (load(os.path.join(STATE, "queue_audit.json"), {}) or {}).get("done_at_audit")
     return done - int(base) if isinstance(base, int) else -1
+
+
+def sign_in() -> tuple[str, str]:
+    """(kind, words) for Claude's sign-in: kind "out", "soon", "ok" or "unknown" (12-30: it ran out at 01:26 and the
+    workers were down until 08:12). Reads two fields of `claude auth status`; the rest of that output is account
+    details, never to be printed, logged or stored."""
+    try:
+        p = subprocess.run([shutil.which(CLAUDE[0]), *CLAUDE[1:], "auth", "status"], stdin=subprocess.DEVNULL,
+                           capture_output=True, timeout=20, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        d = json.loads(p.stdout)
+        if d["loggedIn"] is False:
+            return "out", "sign-in: LOGGED OUT, no worker can run; sign in again: claude auth login"
+        end = dt.datetime.fromisoformat(d["loginExpiresAt"].replace("Z", "+00:00"))
+        days = (end.timestamp() - time.time()) / 86400
+        if d["loggedIn"] is not True:
+            raise ValueError("loggedIn changed shape")
+    except Exception:       # no command, too slow, a missing or changed field; its text is not shown: it may quote the output
+        return "unknown", "sign-in end unknown"
+    when = end.astimezone().strftime("%m-%d %H:%M")
+    if days <= 0:
+        return "out", f"sign-in ENDED {when}, no worker can run; sign in again: claude auth login"
+    if days < SIGN_IN_DAYS:
+        return "soon", f"sign-in ends {when}, in {days:.1f} days; sign in again before: claude auth login"
+    return "ok", f"sign-in ends {when}, in {days:.0f} days"
+
+
+def sign_in_lines(always: bool) -> list:
+    kind, words = sign_in()
+    if kind in ("out", "soon"):
+        return ["WARNING " + words]
+    return [words] if always else []
 
 
 # ---------------------------------------------------------------- views
@@ -377,9 +412,10 @@ def main(argv: list) -> int:
             pos.append(rest[i])
             i += 1
     if cmd == "state":
-        lines = view_state()
+        lines = view_state() + sign_in_lines(always=False)
     elif cmd == "up":
         lines = view_up()
+        lines[1:1] = sign_in_lines(always=True)
     elif cmd == "queue-audit-done":
         lines = queue_audit_done()
     elif cmd in ("task", "out", "msg") and pos:

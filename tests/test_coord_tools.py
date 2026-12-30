@@ -397,3 +397,72 @@ def test_land_waits_for_a_merge_live_json_does_not_show_yet(tmp_path, monkeypatc
     _write(live, {"live": True, "merge": {"train": ["C"]}})
     tasks(status="doing")
     assert not land.merge_idle()
+
+
+def test_sign_in_is_shown_and_said_only_when_it_is_near_or_gone(tmp_path, monkeypatch, capsys):
+    """12-30: the sign-in ran out at night and the workers were down until the morning."""
+    import datetime as dt
+    state, main = _run(tmp_path)
+    coord, rw = _load("coord"), _load("run_watch")
+    monkeypatch.setattr(coord, "STATE", str(state))
+    monkeypatch.setattr(coord, "MAIN", str(main))
+    monkeypatch.setattr(rw, "sign_in", coord.sign_in)
+    fake, reply, calls = tmp_path / "claude.py", tmp_path / "reply.txt", tmp_path / "calls.txt"
+    fake.write_text(f"open({str(calls)!r}, 'a').write('x')\nprint(open({str(reply)!r}).read())\n", encoding="utf-8")
+    monkeypatch.setattr(coord, "CLAUDE", [sys.executable, str(fake)])
+
+    def auth(days=None, **fields):
+        end = dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=days or 0)
+        d = {"email": "someone@example.invalid", **({"loginExpiresAt": end.isoformat().replace("+00:00", "Z")} if days else {})}
+        reply.write_text(json.dumps({**d, **fields}), encoding="utf-8")
+
+    def shown(cmd: str) -> list:
+        coord.main([cmd])
+        out = capsys.readouterr().out
+        assert "example.invalid" not in out
+        return [x for x in out.splitlines() if "sign-in" in x]
+    auth(28, loggedIn=True)
+    assert shown("state") == [] and "in 28 days" in shown("up")[0]
+    auth(3, loggedIn=True)
+    assert shown("state") == shown("up") and "WARNING sign-in ends" in shown("state")[0] and "in 3.0 days" in shown("up")[0]
+    said: dict = {}
+    calls.unlink()
+    assert rw.sign_in_line(said).startswith("SIGN_IN sign-in ends")
+    assert rw.sign_in_line(said) == "" and calls.read_text() == "x"         # within 30 min: not even asked
+    said["t"] -= 1801
+    assert rw.sign_in_line(said) == "" and calls.read_text() == "xx"        # asked again, said once a day
+    said.update(t=0, soon="2000-01-01")
+    assert rw.sign_in_line(said).startswith("SIGN_IN ")
+    for gone in (dict(loggedIn=False), dict(days=-1, loggedIn=True)):
+        auth(**gone)
+        assert "WARNING" in shown("state")[0]
+        said["t"] = 0
+        assert "sign in again" in rw.sign_in_line(said)                     # the same day as "soon": at once
+        said["t"] = 0
+        assert rw.sign_in_line(said) == ""
+        auth(28, loggedIn=True)
+        said["t"] = 0
+        assert rw.sign_in_line(said) == "" and "out" not in said
+    assert "example.invalid" not in json.dumps(said)
+    for bad in (dict(loggedIn=True), dict(days=3), dict(loggedIn=True, loginExpiresAt=5), dict(days=3, loggedIn="yes")):
+        auth(**bad)
+        said["t"] = 0
+        assert shown("up") == ["sign-in end unknown"] and shown("state") == [] and rw.sign_in_line(said) == "", bad
+    reply.write_text("not json someone@example.invalid", encoding="utf-8")
+    assert shown("up") == ["sign-in end unknown"]
+    monkeypatch.setattr(coord, "CLAUDE", ["no-such-command-px2"])
+    assert shown("up") == ["sign-in end unknown"] and shown("state") == []
+
+
+def test_watch_keeps_what_it_said_over_a_restart_and_the_drop_list_lets_the_new_lines_through(tmp_path, monkeypatch):
+    import re
+    rw = _load("run_watch")
+    monkeypatch.setattr(rw, "SAID", str(tmp_path / "coord_watch" / "said.json"))
+    rw.save_said({"held": {"T": "t1"}, "sign_in": {"t": 1.0}})
+    assert rw.load(rw.SAID) == {"held": {"T": "t1"}, "sign_in": {"t": 1.0}}
+    drop = re.search(r'^DROP="(.*)"$', (COORD / "watch_once.sh").read_text(encoding="utf-8"), re.M).group(1) + "|HELD_IDLE"
+    st, seen = {"T": {"status": "needs_audit", "held": True, "held_at": "t2", "hold_note": "HELD_IDLE"}}, {}
+    rw.held_submitted(st, seen, {})
+    monkeypatch.setattr(rw, "sign_in", lambda: ("out", "sign-in: LOGGED OUT"))
+    for line in rw.held_submitted(st, seen, {}) + [rw.sign_in_line({})]:
+        assert line and not re.search(drop, f"RUN 10:34 {line}"), line

@@ -23,11 +23,9 @@ leaves too little room to the inner plate when folded. The inner plates carry no
 | Corner (right plate) | CAD radius | Cutter | Rating (cocking, E37, fatigue 338 MPa, simulated) |
 |---|---|---|---|
 | Lane face to head wall, the three edges from the string window to the R3 end | **1.0** | ball end mill of R1.0 or less, e.g. a D2 ball (R1); neck at least 3.9 mm free. Rough with the r 0.75 corner-radius mill | 264 MPa, **u 0.78** (lane 2.25; was 286, 0.846) |
-| Floor of the D4.8 x 2.6 mm screw recess | **0.30** | **your D4 end mill with the R0.2 corner, in small steps that trace the 0.30 round** (Gabriel 12-30). One lap with a D0.6 ball (R0.3), neck 3 mm free, does it too | 254 MPa, **u 0.75** (lane 2.25; was 283, 0.836) |
+| Floor of the D4.8 x 2.6 mm screw recess | **0.30** | D4 end mill, R0.2 corner (Gabriel 12-30) | 254 MPa, **u 0.75** (lane 2.25; was 283, 0.836) |
 
-- **Trace the round, don't just plunge.** A plunged R0.2 corner leaves a 0.2 round: on the plate before 12-29 that read u 0.96 to 0.98, on today's thicker lane it was not solved.
-  Stepping out and down round the 0.30 arc gives the drawn shape: the corner's centre runs on an arc of 0.10, centred at recess radius 2.10 and 0.30 above the floor.
-  The R0.75 corner mill is too big here: it would leave a D3.3 flat under a D4.5 head.
+- The part needs the 0.30 round as drawn: left at 0.2 it read u 0.96 to 0.98 on the plate before 12-29 (simulated; not solved on today's thicker lane).
 - **Do not widen the recess.** D5.0 with a 0.35 mm round reads u 0.92, because it thins the 0.40 mm wall to the string window (one mesh).
 - **Screw M2.5x16 ISO 4762 12.9: select it, or break its edge. The flat ring under the head must be D4.1 to D4.2.** The recess flat is D4.2; a wider
   ring rides on the round, at the plate's u 0.836 corner. The standard gives D4.18 as a *minimum* for this ring, with no useful maximum (the head goes up
