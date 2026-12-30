@@ -14,12 +14,14 @@ import sys
 
 import numpy as np
 
-from docs.dryfire.swing.posts.push import HERE, KEYS, SCR, hardest
+from docs.dryfire.swing.posts.push import GRID, HERE, KEYS, SCR, table
 
 REPO = HERE.parents[3]
 Y6, Y7 = 276.0, 460.0
 J = lambda p: json.loads((REPO / p).read_text(encoding="utf-8"))  # noqa: E731
 PUSHES = ("along", "post", "rear", "cushion")
+MESHES = "ab"
+FINE = "b"
 MEANS = {"peak": 1, "20 us": 10, "50 us": 25, "100 us": 50}
 
 
@@ -35,18 +37,24 @@ def riser_spots(mesh: str) -> dict[str, np.ndarray]:
     from docs.dryfire.swing.posts.riser import OUT, SPOTS, UNIT
     from tools.fe.case import settings
 
-    db, S = json.loads(OUT.read_text(encoding="utf-8")), []
-    for p in PUSHES:
+    from tools.fe.twin import interpolate
+
+    db, S, X = json.loads(OUT.read_text(encoding="utf-8")), [], None
+    for p in PUSHES:      # the mesher does not repeat itself node for node: the other three are read at the first one's nodes
         z = np.load(settings()["cache"] / db[f"{p}_{mesh}"]["key"] / "fields.npz")
-        if S:
-            assert np.array_equal(z["nodes"], X), "the four cases must share one mesh"
-        X = z["nodes"]
-        S.append(z["stress"] / UNIT)
-    S = np.array(S)
-    near = lambda c, r: np.linalg.norm(X - c, axis=1) < r  # noqa: E731
-    out = {k: S[:, near(np.array(c), 1.8)] for k, c in SPOTS.items()}
-    out["front 5 mm pin hole"] = S[:, np.linalg.norm(X[:, :2] - [-263.07, 73.82], axis=1) < 3.2]
-    return out
+        if X is None:
+            X = z["nodes"]
+            sets = {k: np.flatnonzero(np.linalg.norm(X - np.array(c), axis=1) < 1.8) for k, c in SPOTS.items()}
+            sets["front 5 mm pin hole"] = np.flatnonzero(np.linalg.norm(X[:, :2] - [-263.07, 73.82], axis=1) < 3.2)
+            S.append({k: z["stress"][i] / UNIT for k, i in sets.items()})
+            continue
+        q = {}
+        for k, i in sets.items():
+            v, d = interpolate(z["nodes"], z["tets"], z["stress"], X[i])
+            assert d.max() < 0.02, (p, k, d.max())
+            q[k] = v / UNIT
+        S.append(q)
+    return {k: np.array([q[k] for q in S]) for k in S[0]}
 
 
 def mises(s: np.ndarray) -> np.ndarray:
@@ -61,21 +69,21 @@ def riser_over_time(spots: dict, F: np.ndarray) -> dict[str, np.ndarray]:
 
 def collect() -> None:
     db = json.loads((HERE / "runs.json").read_text(encoding="utf-8"))
+    from scipy.interpolate import RegularGridInterpolator
+
     from docs.dryfire.swing.shot.study import case
 
-    f, spots, out = hardest(float(case()[0]["ft"]["limb"]["ei"])), {m: riser_spots(m) for m in "ab"}, {"label": "simulated; per limb, N, MPa, ms"}
+    R = RegularGridInterpolator(GRID, table(float(case()[0]["ft"]["limb"]["ei"])), bounds_error=False, fill_value=None)
+    spots, out = {m: riser_spots(m) for m in MESHES}, {"label": "simulated; per limb, N, MPa, ms"}
     for n in (k for k in db if k.startswith("dry ")):
         z = np.load(SCR / (n.replace(" ", "_") + ".npz"))
         t, M, y = z["t"].astype(float), z["J"].astype(float), z["y"].astype(float)
         P = y[:, 4]
         i = int(P.argmax())
-        try:
-            at = f(tuple(M[i]))
-        except ValueError:
-            at = f(tuple(M[i] * [1.003, 1, 1]))
-        # over time, thinned to 4 us; where the limb is nearly straight the table gives nothing and the posts' push is taken as at the pull's peak
-        F = np.c_[P, y[:, 0], y[:, 2], y[:, 1]]
-        F[y[:, 0] == 0, 1:] = [at[0], at[2], at[1]]
+        # where the limb is nearly straight (M over -15 000 N mm) the root's contact search finds nothing: the table is carried on in a straight line
+        F3 = np.clip(R(np.c_[np.minimum(M[:, 0], 0.0), M[:, 1:]]), 0.0, None)      # post, cushion, rear
+        at = F3[i]
+        F = np.c_[P, F3[:, 0], F3[:, 2], F3[:, 1]]      # over time, every 4 us
         r = {}
         for m, s in spots.items():
             top = riser_over_time(s, F[::2])
@@ -83,7 +91,7 @@ def collect() -> None:
             r[m]["window end, only along"] = round(float(riser_over_time({"w": s["window end"]}, np.array([[P[i], 0, 0, 0.0]]))["w"][0]), 1)
         out[n] = dict(pull_peak=dict(t_ms=round(float(t[i]), 2), along=round(float(P[i]), 1), limb_end=round(float(y[i, 3]), 1), post=round(float(at[0]), 1), cushion=round(float(at[1]), 1), rear=round(float(at[2]), 1)),
                       along_means={k: round(float(np.convolve(P, np.ones(w) / w, "same").max()), 1) for k, w in MEANS.items()}, first_pull=round(float(P[t < 10].max()), 1), riser_MPa=r)
-        print(n, out[n]["pull_peak"], r["b"], flush=True)
+        print(n, out[n]["pull_peak"], r[MESHES[-1]], flush=True)
     (HERE / "pulls.json").write_text(json.dumps(out).replace('}, "dry', '},\n "dry') + "\n", encoding="utf-8", newline="\n")
 
 
@@ -106,8 +114,11 @@ def main() -> dict:
     a = [max(s["post"][0] for s in r["whip"]) for r in runs["runs"]]
     out["post_vs_limb_end_correlation"] = round(float(np.corrcoef(a, [max(s["along"][0] for s in r["pull"]) for r in runs["runs"]])[0, 1]), 2)
     out["along_the_root_means"] = {k: spread([p["along_means"][k] for p in pulls]) for k in MEANS}
-    out["riser_MPa"] = {m: {k: spread([p["riser_MPa"][m][k][0] for p in pulls]) for k in pulls[0]["riser_MPa"][m] if "only" not in k} for m in "ab"}
+    out["riser_MPa"] = {m: {k: spread([p["riser_MPa"][m][k][0] for p in pulls]) for k in pulls[0]["riser_MPa"][m] if "only" not in k} for m in pulls[0]["riser_MPa"]}
 
+    # the four pushes together at the pull's peak, along = nine in ten; the others as they are then, median of the 30 runs
+    x = np.array([[p["pull_peak"][k] for k in ("along", "post", "cushion", "rear")] for p in pulls])
+    out["pull_nine_in_ten"] = {"along": out["runs"]["root_P"]["p90"]} | {k: round(float(np.median(x[:, i])), 0) for i, k in enumerate(("post", "cushion", "rear"), 1)}
     judged, L = J("docs/cad/CAD-RESYNC-BOW/limb_root.json")["loads"]["dry"], out["runs"]
     out["judged_before"] = {k: judged[k] for k in ("post", "cushion", "rear", "limb_end")}
     pts = {w: [(1143.0, 0), (1308.0, 0), (1540.0, 0)] for w in ("Top", "Bottom")}
@@ -122,9 +133,9 @@ def main() -> dict:
              "lower post, same": (0.74, lambda q: post("Bottom", L["post"][q]) / Y6),
              "front holder, edge of the M4 hole": (0.84, lambda q: 0.843 * L["cushion"][q] / 765.0),
              "rear holder, 10 mm pin's hole": (0.58, lambda q: pin["hole_vm"] * (1 + (2 * L["root_P"][q] - 3920.0) / pin["carries_N"]) / Y7),
-             "riser, window end": (0.67, lambda q: out["riser_MPa"]["b"]["window end"][q] / Y7),
-             "riser, 10 mm pin's hole": (0.48, lambda q: max(out["riser_MPa"]["b"][k][q] for k in ("10 mm hole", "10 mm hole, other end")) / Y7),
-             "riser, front 5 mm pin's hole": (None, lambda q: out["riser_MPa"]["b"]["front 5 mm pin hole"][q] / Y7)}
+             "riser, window end": (0.67, lambda q: out["riser_MPa"][FINE]["window end"][q] / Y7),
+             "riser, 10 mm pin's hole": (0.48, lambda q: max(out["riser_MPa"][FINE][k][q] for k in ("10 mm hole", "10 mm hole, other end")) / Y7),
+             "riser, front 5 mm pin's hole": (None, lambda q: out["riser_MPa"][FINE]["front 5 mm pin hole"][q] / Y7)}
     out["parts_u"] = {k: dict(before=b, median=round(f("median"), 2), nine_in_ten=round(f("p90"), 2), highest=round(f("high"), 2)) for k, (b, f) in parts.items()}
     out["post_push_at_u_0_85"] = {w: round(1540 + (0.85 * Y6 - pts[w][-1][1]) * (pts[w][-1][0] - pts[w][-2][0]) / (pts[w][-1][1] - pts[w][-2][1])) for w in pts}
     (HERE / "load.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")

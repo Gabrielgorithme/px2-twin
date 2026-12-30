@@ -51,5 +51,57 @@
   "equilibrium": true,
   "where": "winder",
   "warnings": []
+ },
+ "along_b": {
+  "key": "c8298ad7fd8c7f11",
+  "nodes": 230707,
+  "peak_vm_MPa": 192.96,
+  "peak_at": [
+   -285.61,
+   24.19,
+   25.87
+  ],
+  "equilibrium": true,
+  "where": "winder",
+  "warnings": []
+ },
+ "post_b": {
+  "key": "4f7d2389cce596c5",
+  "nodes": 230784,
+  "peak_vm_MPa": 131.89,
+  "peak_at": [
+   -262.2,
+   71.48,
+   22.85
+  ],
+  "equilibrium": true,
+  "where": "winder",
+  "warnings": []
+ },
+ "rear_b": {
+  "key": "6f7ddbf23d22e4df",
+  "nodes": 230772,
+  "peak_vm_MPa": 213.62,
+  "peak_at": [
+   -307.25,
+   19.24,
+   23.03
+  ],
+  "equilibrium": true,
+  "where": "winder",
+  "warnings": []
+ },
+ "cushion_b": {
+  "key": "f1cd89fa5a1546c5",
+  "nodes": 230709,
+  "peak_vm_MPa": 78.97,
+  "peak_at": [
+   -279.3,
+   25.61,
+   26.0
+  ],
+  "equilibrium": true,
+  "where": "winder",
+  "warnings": []
  }
 }
