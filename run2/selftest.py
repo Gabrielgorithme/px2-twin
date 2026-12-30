@@ -1328,6 +1328,88 @@ def M04_cold_toy_packs_are_baked_once_before_the_shards_that_read_them():
 
 
 @test
+def M05_a_shared_set_up_never_makes_a_test_slow_and_old_wrong_times_do_not_last():
+    r2, d = fast_unit("m05")
+    A, B = "tests/test_a.py", "tests/test_b.py"
+    for f in (A, B):
+        open(os.path.join(r2.MAIN, *f.split("/")), "w").write("")
+    s = dict(r2.DEFAULTS, merge_quick_budget_s=100, slow_min_test_s=15, merge_quick_marker="not slow", nightly_marker="nightly")
+    # what a run measured, from its marker: the slow tests of a merge, run after it, are no quick run
+    kinds = {"": "full", "not nightly": "full", "not slow": "quick", "(not slow) and not nightly": "quick",
+             "not (not slow)": "part", "not (not slow) and not nightly": "part", "nightly": "part"}
+    assert {m: r2.run_kind(s, m) for m in kinds} == kinds
+
+    def record(kind, *rows):        # (file, test, JUnit seconds, own seconds)
+        x = os.path.join(d, "x%d" % len(os.listdir(d)))
+        os.makedirs(x)
+        open(os.path.join(x, "shard0.xml"), "w").write("<testsuites><testsuite>" + "".join(
+            f'<testcase classname="{f[:-3].replace("/", ".")}" name="{n}" file="{f}" time="{t}"><properties>'
+            f'<property name="own_s" value="{o}"/></properties></testcase>' for f, n, t, o in rows) + "</testsuite></testsuites>")
+        r2.record_suite_times(x, 1, {A: 4, B: 1}, prune=False, kind=kind)
+
+    def pick(**kw):
+        r2.refresh_slow_extra(dict(s, **kw), force=True)
+        return {n.split("::")[1] for n in r2.slow_list_ids(r2.SLOW_EXTRA)}
+    times = lambda: json.load(open(r2.TEST_TIMES))  # noqa: E731
+    # the state the old way left: 300 s of set-up booked on three quick tests in turn, one never timed in a full run
+    json.dump({f"{A}::test_1": {"q": 301.0, "f": 1.0}, f"{A}::test_2": {"q": 302.0, "f": 2.0}, f"{A}::test_3": {"q": 303.0},
+               f"{A}::test_slow": {"q": 40.0, "f": 380.0}, f"{B}::test_b": {"q": 90.0, "f": 90.0}}, open(r2.TEST_TIMES, "w"))
+    open(r2.SLOW_EXTRA, "w").write("".join(f"{A}::test_{n}\n" for n in ("1", "2", "3", "slow")))
+    assert pick() == {"test_3", "test_b"}, "timed in a full run: judged on that; test_3 is not yet"
+    assert r2.measure_here(s) == {A, B}, "no own times yet: the next full pass keeps the files here"
+    assert r2.measure_here(dict(s, slow_measure_here_s=0)) == set() == r2.measure_here(dict(s, merge_quick_budget_s=0))
+    assert r2.measure_here(dict(s, slow_measure_here_s=60)) == {A}, "the file with a test never timed here goes first"
+    record("full", (A, "test_1", 301, 1), (A, "test_2", 2, 2), (A, "test_3", 3, 3), (A, "test_slow", 40, 40), (B, "test_b", 90, 90))
+    row = times()
+    assert row[f"{A}::test_1"] == {"q": 301.0, "f": 301.0, "fo": 1.0} and row[A] == {"fs": 300.0} and row[B] == {"fs": 0.0}, row
+    assert r2.load_suite_times()[A] == 346.0, "a file's own seconds keep the set-up: the shards are split by them"
+    assert pick() == {"test_b", "test_slow"} and r2.measure_here(s) == set(), "the old quick time does not keep test_3 out"
+    # the set-up counts for the budget, once, and only while a test of the file runs
+    assert pick(merge_quick_budget_s=397) == {"test_b"} and pick(merge_quick_budget_s=346) == {"test_b"}
+    assert pick(merge_quick_budget_s=345) == {"test_b", "test_slow"} and pick(merge_quick_budget_s=436) == set()
+    # any test may pay the set-up in the next quick run: the list stays
+    pick()
+    for first in ("test_1", "test_2", "test_3"):
+        record("quick", *((A, n, o + 300 * (n == first), o) for n, o in (("test_1", 1), ("test_2", 2), ("test_3", 3))))
+        assert pick() == {"test_b", "test_slow"} and times()[A]["qs"] == 300.0, (first, times())
+    # a build the test's own code makes is in its own time when it comes first; the other kind of run shows the real one
+    record("quick", (A, "test_1", 301, 301), (A, "test_2", 2, 2), (A, "test_3", 3, 3))
+    assert pick() == {"test_b", "test_slow"} and times()[A]["qs"] == 300.0, times()
+    # the slow tests run after a merge: own times count, the file's seconds do not (they are not those of a whole run)
+    quick, full = r2.load_suite_times(True), r2.load_suite_times()
+    record("part", (A, "test_slow", 310, 10))
+    assert (r2.load_suite_times(True), r2.load_suite_times()) == (quick, full) and pick(slow_min_test_s=5) == {"test_b", "test_slow"}
+    assert pick() == {"test_b"}, "a test that got faster comes back"
+    record("full", (A, "test_1", 330, 30), (A, "test_2", 2, 2))
+    record("quick", (A, "test_1", 330, 30), (A, "test_2", 2, 2))
+    assert "test_1" in pick(), "a test that got slower is listed"
+    # Winder and GitHub leave the kept files to this PC
+    st = {"post_merge": [{"sha": "a" * 40, "ids": ["P"], "files": [A, B], "marker": "", "t": "x"}]}
+    assert r2.winder_pick(s, st)[2] == [A, B]
+    r2.measure_here = lambda _: {A}
+    r2.git_out = lambda *a, **k: (0, "", "")
+    assert r2.winder_pick(s, st)[2] == [B] == r2.gh_pick(dict(s, gh_suite_min_files=1), st)[2]
+    # the root conftest.py: the time of a shared fixture, up or down, is not a test's own, its own fixtures are
+    repo = os.path.dirname(KIT)
+    if os.path.isfile(os.path.join(repo, "tests", "test_slow_list.py")):
+        t = os.path.join(d, "own")
+        os.makedirs(t)
+        open(os.path.join(t, "test_own.py"), "w", newline="\n").write(
+            "import time\nimport pytest\n\n\n@pytest.fixture(scope='session')\ndef deep():\n    time.sleep(0.6)\n    yield\n    time.sleep(0.6)\n\n\n"
+            "@pytest.fixture(scope='module')\ndef big(request):\n    request.getfixturevalue('deep')\n    time.sleep(0.6)\n\n\n"
+            "@pytest.fixture\ndef mine():\n    time.sleep(0.2)\n\n\n"
+            "def test_first(big, mine):\n    time.sleep(0.2)\n\n\ndef test_last(big):\n    pass\n")
+        x = os.path.join(t, "x.xml")
+        r = sh([PY, "-m", "pytest", "-q", "-p", "conftest", "-p", "no:cacheprovider", "-o", "junit_family=xunit1",
+                f"--junitxml={x}", os.path.join(t, "test_own.py")], repo)
+        import xml.etree.ElementTree as ET
+        got = {c.get("name"): (float(c.get("time")), float(next(p.get("value") for p in c.iter("property") if p.get("name") == "own_s")))
+               for c in ET.parse(x).getroot().iter("testcase")}
+        assert got["test_first"][0] > 1.5 and 0.39 < got["test_first"][1] < 1.1, (got, r.stdout[-500:])
+        assert got["test_last"][0] > 0.55 and got["test_last"][1] < 0.3, got
+
+
+@test
 def T56_targeted_parallel_does_not_wait_behind_running_merge_suite():
     c = Ctx("t56",
             [task("A", 2, tests=""), task("B", 2, tests="tests/test_fast.py")],
@@ -2031,7 +2113,7 @@ def T75_per_test_times_feed_an_extra_slow_list_that_keeps_quick_runs_in_budget()
     r2.record_suite_times(junit([("tests/test_a.py", "tests.test_a", "test_first", 200), ("tests/test_a.py", "tests.test_a", "test_p[1]", 30),
                                  ("tests/test_a.py", "tests.test_a", "test_p[2]", 30), ("tests/test_a.py", "tests.test_a.TestK", "test_small", 4),
                                  ("tests/test_b.py", "tests.test_b", "test_listed", 300), ("tests/test_b.py", "tests.test_b", "test_mid", 20),
-                                 ("tests/test_gone.py", "tests.test_gone", "test_x", 500)]), 1, counts, prune=False, quick=False)
+                                 ("tests/test_gone.py", "tests.test_gone", "test_x", 500)]), 1, counts, prune=False)
     data = json.load(open(r2.TEST_TIMES))
     assert data["tests/test_a.py::test_p"] == {"f": 60.0} and data["tests/test_a.py::TestK::test_small"] == {"f": 4.0}, data
     s = dict(r2.DEFAULTS, merge_quick_budget_s=50, slow_min_test_s=15)
@@ -2040,12 +2122,13 @@ def T75_per_test_times_feed_an_extra_slow_list_that_keeps_quick_runs_in_budget()
     assert extra == {"tests/test_a.py::test_first", "tests/test_a.py::test_p"}, (extra, line)
     assert "2 extra slow test(s)" in line and "test_gone" not in open(r2.SLOW_EXTRA).read(), line
     assert r2.refresh_slow_extra(s) == "", "not rewritten before slow_refresh_s"
-    # a quick run with that list: test_first is skipped, so the fixture cost moves to test_small; it is listed next
+    # a quick run with that list: test_first is skipped, so the fixture cost moves to test_small. It is not listed for
+    # that (until 12-30 it was, then the next one, until the whole file was out): 4 s is its own time
     r2.record_suite_times(junit([("tests/test_a.py", "tests.test_a.TestK", "test_small", 204), ("tests/test_b.py", "tests.test_b", "test_mid", 20)]),
-                          1, counts, prune=False, quick=True)
+                          1, counts, prune=False, kind="quick")
     assert json.load(open(r2.TEST_TIMES))["tests/test_a.py::TestK::test_small"] == {"f": 4.0, "q": 204.0}
     r2.refresh_slow_extra(s, force=True)
-    assert "tests/test_a.py::TestK::test_small" in r2.slow_list_ids(r2.SLOW_EXTRA), open(r2.SLOW_EXTRA).read()
+    assert "tests/test_a.py::TestK::test_small" not in r2.slow_list_ids(r2.SLOW_EXTRA), open(r2.SLOW_EXTRA).read()
     r2.refresh_slow_extra(dict(s, slow_never=["tests/test_a.py::test_first"]), force=True)
     assert "tests/test_a.py::test_first" not in r2.slow_list_ids(r2.SLOW_EXTRA), "slow_never keeps a test in the quick runs"
     assert r2.refresh_slow_extra(dict(s, merge_quick_budget_s=0), force=True) == "", "0 turns it off"

@@ -185,6 +185,9 @@ def main() -> int:
     if not got or (bcounts and not wpick):
         print("No settings: " + ("no CPU count" if not got else "no browser count") + " passed and stayed as fast as the 6-core PC.")
     print("Recommended: " + (json.dumps(got) or "nothing"))
+    print(f"Next checks: {FLOOR} on this card. Time it as it is with --floor (software drawing), then run it a few times in a "
+          "working copy whose test starts Edge without the SwiftShader flags; on another card it was 8 times as fast but failed "
+          "sample_step_ratio in one of two runs. Software drawing stays the default.")
     if a.save and got and machine.larger_pc(m):
         path = os.path.join(run2.STATE, machine.TUNING_FILE)
         if not os.path.isdir(run2.STATE):

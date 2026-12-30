@@ -95,13 +95,17 @@ test, and the rework that followed it. Run 3 is all Claude (`agent_backend: "cla
     of 25 merge failures of the week.
   - `merge_quick_budget_s` (T75): `tests/slow_tests.txt` dated from 12-08 and the quick runs had grown from about
     1300 s to about 7000 s of measured test time. Every sharded run now writes per-test seconds to
-    `run2_state\test_durations.json` (`f`: a run with every test, `q`: a quick run, kept apart because a module
-    fixture's cost lands on the first test that runs). At most every `slow_refresh_s`, the slowest tests not in
+    `run2_state\test_durations.json` (`f`: a run with every test, `q`: a quick run; both are the whole JUnit time, so
+    with the file's shared set-up on whichever test ran first; `fo` / `qo`: the test's own time, from the root
+    `conftest.py`; on the row of a file, `fs` / `qs`: its shared set-up). A test counts with the smallest
+    of its times, the set-up counts for the budget and for no test (M05: until 12-30 each test that paid the set-up was
+    listed in turn, until its whole file was out). At most every `slow_refresh_s`, the slowest tests not in
     `tests/slow_tests.txt` are listed in `run2_state\slow_tests_auto.txt` until the rest fits the budget (never one
     under `slow_min_test_s`); the root `conftest.py` marks that list slow too (`PX2_SLOW_EXTRA`, set for every test
     run of the orchestrator). They still run in the background full suite and as a task's own targeted tests. The
-    log says "slow list refreshed: ..." when it changes. `slow_never` lists node ids or files that must stay in the
-    quick runs; to start over delete the two files.
+    log says "slow list refreshed: ..." when it changes. A full pass keeps on this PC, away
+    from Winder and GitHub (they report no test times), about `slow_measure_here_s` seconds of files whose listed
+    tests have no own time yet. `slow_never` lists node ids or files that must stay in the quick runs; to start over delete the two files.
   - `merge_frees_worker` (T76): a task that reaches `merge_queue` leaves its worker; the loop merges it from a merge
     pool ("Merging X (merge_queue), no worker held", `live.json` shows it with an empty `wt`) and the worker builds
     the next task. More builders then run beside the merge tests: watch memory, and turn it off if it starves.

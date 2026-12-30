@@ -27,6 +27,9 @@ is in a set, and how to move it back, is in TEST_SETS.md at the repo root.
   rerun once alone before it counts.
 Fourth job: after each test the Windows PATH that gmsh cuts is put back (tools/process_env.py), so a test that uses gmsh
 cannot make a later one in the same shard fail to find git.
+Sixth job: each test's own seconds go into the JUnit report as the property `own_s`: its time without the set-up of
+fixtures that other tests share (module, class, package, session scope), which pytest books on whichever test ran first.
+run2.py picks the extra slow list from them.
 Fifth job: PX2_TEST_TERSE=1 (set by run2 for worker sessions) trims the output for agents (tools/pytest_terse.py).
 """
 
@@ -34,6 +37,7 @@ from __future__ import annotations
 
 import inspect
 import os
+import time
 
 import pytest
 
@@ -51,6 +55,53 @@ def pytest_runtest_protocol(item, nextitem):
     finally:
         node_cache.set_enabled(True)
         process_env.restore()
+
+
+_SHARED = {"depth": 0, "s": 0.0}     # seconds spent setting up shared fixtures so far in this process
+
+
+@pytest.hookimpl(hookwrapper=True, tryfirst=True)
+def pytest_fixture_setup(fixturedef, request):
+    if fixturedef.scope == "function":
+        yield
+        return
+    _SHARED["depth"] += 1       # one shared fixture may ask for another while it is set up: counted once
+    t0 = time.perf_counter()
+    try:
+        yield
+    finally:
+        _SHARED["depth"] -= 1
+        if not _SHARED["depth"]:
+            _SHARED["s"] += time.perf_counter() - t0
+
+
+def _own_time(item, last=False):
+    """Around one phase of a test: its seconds without shared fixture set-up are added to the test's own time."""
+    t0, s0 = time.perf_counter(), _SHARED["s"]
+    yield
+    item._px2_own_s = getattr(item, "_px2_own_s", 0.0) + time.perf_counter() - t0 - (_SHARED["s"] - s0)
+    if last:
+        item.user_properties.append(("own_s", f"{max(item._px2_own_s, 0.0):.3f}"))
+
+
+@pytest.hookimpl(hookwrapper=True, tryfirst=True)
+def pytest_runtest_setup(item):
+    item._px2_own_s = 0.0
+    yield from _own_time(item)
+
+
+@pytest.hookimpl(hookwrapper=True, tryfirst=True)
+def pytest_runtest_call(item):
+    yield from _own_time(item)
+
+
+@pytest.hookimpl(hookwrapper=True, tryfirst=True)
+def pytest_runtest_teardown(item, nextitem):
+    if nextitem is not None and nextitem.path == item.path:
+        yield from _own_time(item, last=True)
+    else:       # the last test of a file also takes the shared fixtures down: not its own time
+        item.user_properties.append(("own_s", f"{max(getattr(item, '_px2_own_s', 0.0), 0.0):.3f}"))
+        yield
 
 
 SLOW_LIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tests", "slow_tests.txt")
