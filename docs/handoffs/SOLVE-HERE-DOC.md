@@ -2,7 +2,7 @@
 
 ## Result (session 1, 2026-12-31)
 Status: ready.
-`docs/fe/CALCULIX.md` has a 9-line part at the end of "Which PC solves" on a PC that solves for itself, and its opening lines
+`docs/fe/CALCULIX.md` has an 8-line part at the end of "Which PC solves" on a PC that solves for itself, and its opening lines
 no longer send every solve to Winder. The measured checks in the opening are unchanged. No code changed, no solve run.
 Check first: the table below, one row per statement of the new part.
 
