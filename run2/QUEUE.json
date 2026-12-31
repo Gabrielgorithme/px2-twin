@@ -4637,6 +4637,24 @@
    "mem_class": "medium",
    "test_budget_min": 15,
    "audit": "full"
+  },
+  {
+   "id": "SOLVE-HERE-DOC",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 10,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_solve_host.py",
+   "title": "The solver page says how solves run on a PC that solves for itself",
+   "spec": "run2/specs/SOLVE-HERE-DOC.md",
+   "acceptance": [
+    "docs/fe/CALCULIX.md says how a PC solves for itself: the away file, one solve at a time, threads, the 12 GB stop, Python jobs above 6 GB refused; every number and name agrees with the code; no other file of code or docs changed than the handoff."
+   ],
+   "est_h": 0.3,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "light"
   }
  ]
 }
