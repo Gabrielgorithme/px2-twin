@@ -40,7 +40,7 @@ def cad_file_list(root: Path = PX2_DIR) -> dict[str, list]:
     return out
 
 
-TLB = ("{83A33D31-27C5-11CE-BFD4-00400513BB57}", 0, 33, 0)  # SolidWorks 2025 type library
+LIBID = "{83A33D31-27C5-11CE-BFD4-00400513BB57}"  # the SolidWorks type library; its version is SolidWorks' own (2025: 33)
 _MOD = None
 
 
@@ -59,11 +59,16 @@ def connect():
     import win32com.client
     from win32com.client import gencache
     pythoncom.CoInitialize()
-    _MOD = gencache.EnsureModule(*TLB)
     try:
         sw = win32com.client.GetActiveObject("SldWorks.Application")
     except Exception as exc:  # noqa: BLE001
         raise RuntimeError("SolidWorks is not running (or not reachable over COM). Open SolidWorks, then rerun.") from exc
+    # the library of the SolidWorks that runs: 2025 and 2027 can be installed side by side (Gabriel, 12-31)
+    rev = sw.RevisionNumber
+    rev = str(rev() if callable(rev) else rev)
+    _MOD = gencache.EnsureModule(LIBID, 0, int(rev.split(".")[0]), 0)
+    if _MOD is None:
+        raise RuntimeError(f"no type library for the running SolidWorks {rev}: repair its installation, then rerun.")
     return cast(sw, "ISldWorks")
 
 
