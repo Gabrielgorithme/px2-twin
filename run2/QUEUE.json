@@ -4714,6 +4714,27 @@
    "mem_class": "medium",
    "test_budget_min": 20,
    "audit": "full"
+  },
+  {
+   "id": "KNOB-LOOK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 60,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Shapes for the cable knobs without the big screw heads, for Gabriel to choose from (no CAD change)",
+   "spec": "run2/specs/KNOB-LOOK.md",
+   "acceptance": [
+    "Posts in one piece with the bar (his idea) and a separate knob with a flush screw are each solved on the whole bar at 5050 N, two mesh densities, with the worst u of bar, post or knob and screw; a way that fails is shown as failing.",
+    "For each: what sticks out above and below in mm, whole height within 14.5, how he cuts it with his T-cutter (D6 R1.5, shaft 2.7), how the cable's length is set, parts to buy, grams.",
+    "One picture compares 24 December, today and the new shapes from above, from the side and from below, in the bow's own colours; a recommendation in three lines.",
+    "No CAD file changed."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
   }
  ]
 }
