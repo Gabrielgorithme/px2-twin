@@ -1064,6 +1064,8 @@ export class FEStressView {
         const fileIdx = isU32 ? new Uint32Array(idxBuf, 0, nTris * 3) : new Uint16Array(idxBuf, 0, nTris * 3);
         // TWIN-SPEED: the same triangles in vertex-cache order (2.78 -> 0.61 vertex shadings per triangle, the FE
         // frame's extra cost over the materials view from 10 to 1.5 ms in SwiftShader, 12-17); the picture is unchanged
+        // FE-VIEW-SPEED: on the desktop PC this order alone costs time in SwiftShader (step ratio 1.157 with it, 1.07
+        // without, 12-31); sortFaces spreads it in blocks, which keeps the reuse and takes that cost away
         // FE-VIEW-SPEED: then the flat faces first and last, so the one that points away can be left out (feSkipFace)
         const make = (idxArr, faces) => {
           const geom = new THREE.BufferGeometry();
