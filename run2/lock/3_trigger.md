@@ -41,6 +41,9 @@ History behind `run2/DESIGN_LOCK.md` (the standing rules, which come first). Mov
   - It **stays a separate part**, so a hardened block can be swapped in later. The halves keep their recess.
   - CAD-GAB3 makes the CAD edit (TRIG-NOBLOCK §6). TWIN-GAB4 moves the block allowables in `docs/fe/trig/loads.py` to 7075.
 - **Trigger nut FROZEN (Gabriel ordered it from PCBWay, 12-04 ~09:45):** `NutV2.SLDPRT` as of 2026-12-03 20:25 (SHA-256 9614f194...), quote pack `OneDrive\PX2\Quotes\TriggerNut\` (STEP 26183262..., drawing rev B), D2 at 58-61 HRC, bore Ø3.02 ±0.01. It is the fixed reference: **no task changes the nut's geometry, material or bore.** If anything later doesn't fit or fails at the nut (latch, sear, midarm, trigger halves, safety, pins), the fix goes on the other parts; a nut change needs Gabriel (it means a new paid order). Agents that touch the latch area check against this nut and say so in their handoff.
+- **Trigger nut's lock moved to the 2027 file (Gabriel 12-31, on "Trigger nut: same shape, re-saved in 2027. Update its lock?"):** "Yes, update it".
+  `NutV2.SLDPRT` is SHA-256 902ab505... as SolidWorks 2027 saved it on 12-31 09:45; the ordered file was 9614f194.... Volume, area, box, bore and 53 of 53 faces
+  are equal, measured old against new (CAD-HASH-2027, `docs/cad/CAD-HASH-2027/NUT.md`). The nut stays frozen: geometry, material and bore as ordered.
 - **Trigger pull minimum (Gabriel 12-21, after TRIG-REAL-LOAD):** asked whether a 10 N hard minimum with 15 N as the
   target is acceptable: "Yes if 10N is reasonable, I have no idea what a normal trigger pull force is". 10 N is 2.25 lb,
   at the light end of published crossbow triggers (about 2.4 to 5.7 lb). So: **10 N hard minimum, 15 N target**, judged
