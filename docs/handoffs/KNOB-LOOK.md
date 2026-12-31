@@ -24,6 +24,7 @@ Simulated on assumed loads, half bar with mirror plane, coarse / fine mesh. Limi
 | Arm round it | 263 / 279, u 0.61 | 279 / 365, **u 0.79**; element average 256 / 269 | `edges.json` |
 | Bar, rear corner's top | 322 / 326, u 0.71 | 322 / 326, u 0.71 | `results.json` |
 | Screw | none | 510 / 638, u 0.68; element average 444 / 444 | `edges.json` |
+| Screw's pull, clamped / in a dry fire | none | 4.29 / 4.24 to 4.35 kN: the knob does not work loose | B5_clamp |
 | Same at 5350 N, top of the band | u 0.88, one density | not solved; scaled u 0.84 | A166_5350 |
 
 On B's coarse mesh one node at the front end of the arm's edge break reads 374; meshed at 0.3 mm it is under 285.
@@ -60,7 +61,7 @@ Post, knob and hole in a normal shot: u about 0.34 (scaled from 5050 N, not solv
 - **CAD, A:** `Tensioner`: hole and its edge breaks out, post in. `CableKnob`, screw, washer, nut out of the assemblies, both hands.
 - **CAD, B:** `Tensioner`: D13 hole 6 deep, D6.4 through, 90 degree seat below. New `CableKnob` with spigot, sizes 16.6 to 19.0. M6 x 12 screw in; shoulder screw, washer, nut out.
 - **String sheet, both:** each cable 1.8 mm longer on the same D15 pin, eye closed at 23.5 (22 now), served length at the knob about 82 (76 now), new table of sizes.
-- **Order list:** line K17 and its washers and nuts out; for B two M6 x 12 in, tightening torque to be set (the clamp solved is below).
+- **Order list:** line K17 and its washers and nuts out; for B two M6 x 12 in, tightened to about 5 N·m with a drop of threadlocker (4.29 kN is the clamp solved; 5 N·m gives 3.5 to 5.2 kN, K 0.16 to 0.24 assumed).
 - Then the twin's mesh and Effort rows at the next CAD resync.
 
 Not solved: B at 5350 N, B's spread of clamp and fit, B's ringing on a second mesh, room over the firing cycle (largest knob D22 against D20.4 before: 13.1 less 0.8 = about 12.3 mm to the nearest part, by subtraction).
