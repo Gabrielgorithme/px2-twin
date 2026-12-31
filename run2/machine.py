@@ -23,6 +23,23 @@ TUNABLE = {"suite_shards", "suite_shards_max", "suite_shard_threads", "suite_sha
            "suite_browser_shards", "suite_browser_commit_gb", "suite_toy_jobs", "full_bg_chunk_s", "nightly_spread"}
 
 
+# SolidWorks 2027: beside 2025 on the first PC, in the plain folder on one that never had 2025
+SW_2027 = r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS (2)\SLDWORKS.exe"
+LOCAL_FILE = r"C:\PX2work\local.json"        # this PC's own settings, not in git
+
+
+def solidworks_exe(default: str = SW_2027, local: str = LOCAL_FILE) -> str:
+    """The SolidWorks to start here: `default` where it is installed, else "solidworks_exe" of local.json."""
+    if os.path.isfile(default):
+        return default
+    try:
+        with open(local, encoding="utf-8-sig") as f:
+            p = json.load(f).get("solidworks_exe")
+    except (OSError, ValueError, AttributeError):
+        p = None
+    return p if isinstance(p, str) and os.path.isfile(p) else default
+
+
 def _core_classes() -> list[tuple[int, int]]:
     """(efficiency class, logical processors) of every core; [] when Windows does not say."""
     if os.name != "nt":

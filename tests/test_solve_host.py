@@ -6,6 +6,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -166,3 +167,48 @@ def test_the_runner_does_not_start_on_a_broken_file(host_file, tmp_path, monkeyp
     with pytest.raises(FEError, match="solve_host.json"):
         load_runner(monkeypatch, tmp_path / "r.log")
     assert "not started" in (tmp_path / "r.log").read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------- solves on this PC (12-31: the run moved to one that solves for itself)
+def _program(tmp_path, text: str) -> str:
+    """A job CalculiX's place is taken by: python runs <job>. The base interpreter, as a venv's is only a launcher."""
+    (tmp_path / "job.py").write_text(text, encoding="utf-8")
+    return getattr(sys, "_base_executable", sys.executable)
+
+
+def test_a_local_solve_past_the_memory_limit_is_stopped(tmp_path, monkeypatch):
+    monkeypatch.setattr(ccx, "WINDER_MAX_GB", 0.25)
+    exe = _program(tmp_path, "import time\nb=[]\nfor _ in range(200):\n    b.append(bytearray(8<<20)); time.sleep(0.02)\n"
+                             "open('ended','w').close()\n")
+    out = ccx._run_local(exe, tmp_path, "job.py", 1, 60.0)
+    kind, peak, pc = out.split()
+    assert kind == "CCX_MEMORY" and int(peak) > 0.25 * 2**30 and pc == f"pc={case.this_pc()}"
+    assert not (tmp_path / "ended").exists()
+
+
+def test_a_local_solve_below_the_limit_ends_and_gives_its_peak(tmp_path):
+    exe = _program(tmp_path, "import time\nb=bytearray(150<<20); time.sleep(0.6)\n")
+    out = ccx._run_local(exe, tmp_path, "job.py", 1, 60.0)
+    kind, code, peak, _, _ = out.split()
+    assert (kind, code) == ("CCX_DONE", "0") and 150 * 2**20 < int(peak) < 400 * 2**20
+
+
+def test_the_memory_message_names_the_pc_that_stopped_it(tmp_path, monkeypatch):
+    (tmp_path / "ccx.exe").write_text("", encoding="utf-8")
+    monkeypatch.setenv("PX2_CCX", str(tmp_path / "ccx.exe"))
+    monkeypatch.setattr(ccx, "_run_local", lambda *a: "CCX_MEMORY 99 pc=THISPC")
+    with pytest.raises(FEError, match="past 12 GB on THISPC and was stopped"):
+        ccx.run_ccx(tmp_path / "a.inp", where="local")
+
+
+def test_threads_of_a_local_solve(tmp_path, monkeypatch):
+    f = tmp_path / "local.json"
+    monkeypatch.setattr(case, "LOCAL_FILE", str(f))
+    monkeypatch.delenv("PX2_FE_THREADS", raising=False)
+    assert case.settings()["threads_local"] == 4                 # no file
+    for text, n in (('{"solve_threads": 8}', 8), ('{"pc": "x"}', 4), ('{"solve_threads": 0}', 4), ("not json", 4), ("[]", 4)):
+        f.write_text(text, encoding="utf-8")
+        assert case.settings()["threads_local"] == n, text
+    f.write_text('{"solve_threads": 8}', encoding="utf-8")
+    monkeypatch.setenv("PX2_FE_THREADS", "2")
+    assert case.settings()["threads_local"] == 2

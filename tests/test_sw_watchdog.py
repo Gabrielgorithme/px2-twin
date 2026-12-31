@@ -307,3 +307,18 @@ def test_usage_reads_a_real_process():
     import os
     u = wd.process_usage(os.getpid())
     assert u["private_mb"] > 5 and u["handles"] > 10 and u["commit_free_gb"] > 0
+
+
+def test_the_solidworks_to_start_is_the_one_on_this_pc(tmp_path):
+    here, other, local = tmp_path / "a.exe", tmp_path / "b.exe", tmp_path / "local.json"
+    ask = lambda: wd.machine.solidworks_exe(str(here), str(local))      # noqa: E731
+    assert ask() == str(here)                                           # neither: the usual place
+    other.write_text("")
+    local.write_text(json.dumps({"solidworks_exe": str(other)}), encoding="utf-8")
+    assert ask() == str(other)                                          # only this PC's own path exists
+    here.write_text("")
+    assert ask() == str(here)                                           # the usual place wins where it is installed
+    here.unlink()
+    for text in ('{"solidworks_exe": "C:/no/such.exe"}', "{}", "[]", "not json"):
+        local.write_text(text, encoding="utf-8")
+        assert ask() == str(here), text

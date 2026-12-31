@@ -251,7 +251,7 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             # "" = none: CAD tasks then end on the refused MCP call. Needs Gabriel's OK (AGY_PORT.md section 4).
             "agy_cli_sw_settings": "",
             "sw_auto_restart": False,
-            "sw_exe": r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS (2)\SLDWORKS.exe",
+            "sw_exe": machine.solidworks_exe(),
             "sw_python": r"C:\Users\gabri\Documents\GitHub\GG-SolidWorks-MCP\sw2025\.venv\Scripts\python.exe",
             "sw_start_timeout_s": 240,
             # SolidWorks not answering within sw_start_timeout_s gets one more wait of this length before the task is
@@ -3301,7 +3301,7 @@ def ensure_solidworks(settings: dict) -> tuple[bool, str]:
     Never force-kills SolidWorks when a dialog (#32770) or unsaved dirty document is open.
     """
     sw_py = settings.get("sw_python") or r"C:\Users\gabri\Documents\GitHub\GG-SolidWorks-MCP\sw2025\.venv\Scripts\python.exe"
-    sw_exe = settings.get("sw_exe") or r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS (2)\SLDWORKS.exe"
+    sw_exe = settings.get("sw_exe") or machine.solidworks_exe()
     max_gb = float(settings.get("sw_max_mem_gb") or 0)
     probe = [sw_py, "-c", SW_PROBE]
     com_rev = ""

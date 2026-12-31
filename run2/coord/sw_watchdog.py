@@ -63,6 +63,9 @@ import sys
 import time
 from dataclasses import dataclass, field
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import machine  # noqa: E402
+
 
 _NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
@@ -94,7 +97,7 @@ HEARTBEAT_STALE_S = 120
 
 DEFAULT_SW_PY = os.path.join(os.path.expanduser("~"), "Documents", "GitHub", "GG-SolidWorks-MCP", "sw2025", ".venv",
                              "Scripts", "python.exe")
-DEFAULT_SW_EXE = r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS (2)\SLDWORKS.exe"
+DEFAULT_SW_EXE = machine.solidworks_exe()
 
 
 # ------------------------------------------------------------------------------------------------ pure decision
