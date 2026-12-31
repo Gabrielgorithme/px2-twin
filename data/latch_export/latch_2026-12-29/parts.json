@@ -23,7 +23,7 @@
   {
    "node": "TriggerLeft#1",
    "cad": "Components/TriggerLeft.SLDPRT",
-   "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608",
+   "sha256": "af49106c98d86817f761e4d9597b33f8ec5f7998e1d71ecb62b4f594341f9534",
    "how": "cut from data/meshes/px2_2026-12-29",
    "volume_mm3": 3351.017,
    "bbox_B": [
@@ -37,12 +37,14 @@
      5.25,
      9.989
     ]
-   ]
+   ],
+   "sha256_at_export": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608",
+   "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 63227273291b"
   },
   {
    "node": "TriggerRight#1",
    "cad": "Components/TriggerRight.SLDPRT",
-   "sha256": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23",
+   "sha256": "51eb34c0076f4f373bb596a5b727a0d8a12d9cb8dd32ca3f19d7f9ccef1f7921",
    "how": "cut from data/meshes/px2_2026-12-29",
    "volume_mm3": 3241.257,
    "bbox_B": [
@@ -56,12 +58,14 @@
      0.0,
      9.989
     ]
-   ]
+   ],
+   "sha256_at_export": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23",
+   "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 41c5845f7e51"
   },
   {
    "node": "TriggerReleaseBlock#1",
    "cad": "Components/TriggerReleaseBlock.SLDPRT",
-   "sha256": "267a52c5aa853002661426826ac31aaee27bd3747b603edb68feb76238edfbfe",
+   "sha256": "279df19189233d2c271d22999640ad9729c13ba50cd535ce3d5de3539627b4a0",
    "how": "cut from data/meshes/px2_2026-12-29",
    "volume_mm3": 38.161,
    "bbox_B": [
@@ -75,12 +79,14 @@
      3.5,
      1.831
     ]
-   ]
+   ],
+   "sha256_at_export": "267a52c5aa853002661426826ac31aaee27bd3747b603edb68feb76238edfbfe",
+   "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 267a52c5aa85"
   },
   {
    "node": "Sear#1",
    "cad": "Components/Sear.SLDPRT",
-   "sha256": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128",
+   "sha256": "0d9e96e98ae7c749a4f97d10d56355a712ad08f90613ce3776a36aadf92808b0",
    "how": "cut from data/meshes/px2_2026-12-29",
    "volume_mm3": 964.984,
    "bbox_B": [
@@ -94,12 +100,14 @@
      5.43,
      19.832
     ]
-   ]
+   ],
+   "sha256_at_export": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128",
+   "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before df766676fad2"
   },
   {
    "node": "SearRoller#1",
    "cad": "Components/SearRoller.SLDPRT",
-   "sha256": "bc5fef98f9a4cf663fe7ba6e2bfc7214577bbb3f0ef3772287cabe8218b51e19",
+   "sha256": "fc76cc4c6636dcbaff3c23393dcc9f2108d7928aa4e2c1c9835c56d07993502a",
    "how": "cut from data/meshes/px2_2026-12-29",
    "volume_mm3": 153.446,
    "bbox_B": [
@@ -113,12 +121,14 @@
      3.0,
      4.469
     ]
-   ]
+   ],
+   "sha256_at_export": "bc5fef98f9a4cf663fe7ba6e2bfc7214577bbb3f0ef3772287cabe8218b51e19",
+   "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before bc5fef98f9a4"
   },
   {
    "node": "3x10 Dowel#5",
    "cad": "Fasteners/3mm/3x10 Dowel.SLDPRT",
-   "sha256": "979145ea1fa12390c9c0f09993b6fba9a8b7b21f3dfdc72431626bdedfe7da03",
+   "sha256": "2fd3611c98f5f435325e0679c933ae8a0c39b9f66b3623ef31f20dddadfcf67f",
    "how": "cut from data/meshes/px2_2026-12-29",
    "volume_mm3": 70.0,
    "bbox_B": [
@@ -132,12 +142,14 @@
      5.0,
      16.52
     ]
-   ]
+   ],
+   "sha256_at_export": "979145ea1fa12390c9c0f09993b6fba9a8b7b21f3dfdc72431626bdedfe7da03",
+   "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 979145ea1fa1"
   },
   {
    "node": "NutStopSleeve#1",
    "cad": "Components/NutStopSleeve.SLDPRT",
-   "sha256": "cbb84b17e31451ea67060b178d3f010aa147f85777eefea70568b412065da81f",
+   "sha256": "553c4958e0bcace3cda3f22d2db9775cc9e6d916482d50c3c7998a04636a1774",
    "how": "cut from data/meshes/px2_2026-12-29",
    "volume_mm3": 274.127,
    "bbox_B": [
@@ -151,12 +163,14 @@
      5.3,
      25.635
     ]
-   ]
+   ],
+   "sha256_at_export": "cbb84b17e31451ea67060b178d3f010aa147f85777eefea70568b412065da81f",
+   "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before cbb84b17e314"
   },
   {
    "node": "StopBlock98A#1",
    "cad": "Components/StopBlock98A.SLDPRT",
-   "sha256": "2f701f4e8783a3ffcc9eb1dacf7da7ef7ca2cd86e59f0e4b8826510e3aadaf73",
+   "sha256": "100dfeddbb21063d96b9e58005a18627dddc9039932c1269c40c780f7a6b8785",
    "how": "cut from data/meshes/px2_2026-12-29",
    "volume_mm3": 166.838,
    "bbox_B": [
@@ -170,12 +184,14 @@
      2.6,
      17.059
     ]
-   ]
+   ],
+   "sha256_at_export": "2f701f4e8783a3ffcc9eb1dacf7da7ef7ca2cd86e59f0e4b8826510e3aadaf73",
+   "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 2f701f4e8783"
   },
   {
    "node": "NutV2#1",
    "cad": "Components/NutV2.SLDPRT",
-   "sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645",
+   "sha256": "902ab50528b0371e916a446401f57ffb1a93b35b3bd17a7e7d2f9f6de978373e",
    "how": "cut from data/meshes/px2_2026-12-29",
    "volume_mm3": 744.362,
    "bbox_B": [
@@ -189,12 +205,14 @@
      3.312,
      28.011
     ]
-   ]
+   ],
+   "sha256_at_export": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645",
+   "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 9614f194cbad"
   },
   {
    "node": "TriggerPivotPin#2",
    "cad": "Components/TriggerPivotPin.SLDPRT",
-   "sha256": "5367524811aaa5f920fc22fbae17b474ba809fa3ad45f52eca63e7a71e84fc9a",
+   "sha256": "87cfc1b6febcc718989cbf461bbbb167d647131646c3a8b953a5cd490f5a5c6f",
    "how": "cut from data/meshes/px2_2026-12-29",
    "volume_mm3": 167.215,
    "bbox_B": [
@@ -208,12 +226,14 @@
      12.0,
      11.09
     ]
-   ]
+   ],
+   "sha256_at_export": "5367524811aaa5f920fc22fbae17b474ba809fa3ad45f52eca63e7a71e84fc9a",
+   "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 5367524811aa"
   },
   {
    "node": "TriggerPivotPin#3",
    "cad": "Components/TriggerPivotPin.SLDPRT",
-   "sha256": "5367524811aaa5f920fc22fbae17b474ba809fa3ad45f52eca63e7a71e84fc9a",
+   "sha256": "87cfc1b6febcc718989cbf461bbbb167d647131646c3a8b953a5cd490f5a5c6f",
    "how": "cut from data/meshes/px2_2026-12-29",
    "volume_mm3": 167.216,
    "bbox_B": [
@@ -227,12 +247,14 @@
      12.0,
      7.5
     ]
-   ]
+   ],
+   "sha256_at_export": "5367524811aaa5f920fc22fbae17b474ba809fa3ad45f52eca63e7a71e84fc9a",
+   "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 5367524811aa"
   },
   {
    "node": "3x7.5 Dowel#1",
    "cad": "Fasteners/3mm/3x7.5 Dowel.SLDPRT",
-   "sha256": "1e76ed489a4c7c12e32b03054eb26f7c096e69f5e8d74c5a5d568efeb9e0ca8e",
+   "sha256": "718a64e412939bf5e19166fe4370340fd87e1145355888f872ac9676dbe96822",
    "how": "cut from data/meshes/px2_2026-12-29",
    "volume_mm3": 52.5,
    "bbox_B": [
@@ -246,12 +268,14 @@
      10.1,
      9.426
     ]
-   ]
+   ],
+   "sha256_at_export": "1e76ed489a4c7c12e32b03054eb26f7c096e69f5e8d74c5a5d568efeb9e0ca8e",
+   "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 1e76ed489a4c"
   },
   {
    "node": "2x1 Oblong Slider Trimmed#1",
    "cad": "Bearings/2x1 Oblong Slider Trimmed.SLDPRT",
-   "sha256": "e29fe7cec1435dada872a48d471229fb75a6a5c88c66524ed28babc665394479",
+   "sha256": "1a233a57c0a8cf5bd09b253a13d448ab01b8707faa9dd8917021ec783839943d",
    "how": "cut from data/meshes/px2_2026-12-29",
    "volume_mm3": 52.288,
    "bbox_B": [
@@ -265,12 +289,14 @@
      7.5,
      10.458
     ]
-   ]
+   ],
+   "sha256_at_export": "e29fe7cec1435dada872a48d471229fb75a6a5c88c66524ed28babc665394479",
+   "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before e29fe7cec143"
   },
   {
    "node": "Mirror2x1 Oblong Slider Trimmed#1",
    "cad": "Bearings/Mirror2x1 Oblong Slider Trimmed.SLDPRT",
-   "sha256": "66b5295a3b2987ce3ad4dad7c889323d40e161fd3af83e08bbf6d8e7ea1b60ed",
+   "sha256": "72238cf0c543a8ffcc56f711a8d2e28df55172789cc97d383f44f8505c4bcc4c",
    "how": "cut from data/meshes/px2_2026-12-29",
    "volume_mm3": 52.288,
    "bbox_B": [
@@ -284,12 +310,14 @@
      -2.5,
      10.458
     ]
-   ]
+   ],
+   "sha256_at_export": "66b5295a3b2987ce3ad4dad7c889323d40e161fd3af83e08bbf6d8e7ea1b60ed",
+   "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 66b5295a3b29"
   },
   {
    "node": "PlateMidarmV2#1",
    "cad": "Components/PlateMidarmV2.SLDPRT",
-   "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b",
+   "sha256": "f5fc339c9458c4d788903b7c55493ac3d6f9f837af4a5d047dbcf46269044d41",
    "how": "cut from data/meshes/px2_2026-12-29",
    "volume_mm3": 7911.669,
    "bbox_B": [
@@ -303,12 +331,14 @@
      6.45,
      10.731
     ]
-   ]
+   ],
+   "sha256_at_export": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b",
+   "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 6f53e94c797b"
   },
   {
    "node": "5x33 Dowel#1",
    "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
-   "sha256": "5865041e107f9b256238592248d009c0d787f5465233c8b817a56f92715995d0",
+   "sha256": "f05f5afdef78c641275e0d3e5935a2d3dd5a13bfdff9b982142cbbc879c65b73",
    "how": "cut from data/meshes/px2_2026-12-29",
    "volume_mm3": 870.436,
    "bbox_B": [
@@ -322,12 +352,14 @@
      17.5,
      10.996
     ]
-   ]
+   ],
+   "sha256_at_export": "5865041e107f9b256238592248d009c0d787f5465233c8b817a56f92715995d0",
+   "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 5865041e107f"
   },
   {
    "node": "3x33 Dowel#1",
    "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
-   "sha256": "e530e2b13e3d79ed58e25e76ad466bfb718e1f1c2e4b54a78ec7ef9d9ba972d7",
+   "sha256": "02c35e9b927244a27581e856a2f70de6de9db69c19065121854a6418b1b625e1",
    "how": "cut from data/meshes/px2_2026-12-29",
    "volume_mm3": 311.917,
    "bbox_B": [
@@ -341,10 +373,33 @@
      17.5,
      -0.965
     ]
-   ]
+   ],
+   "sha256_at_export": "e530e2b13e3d79ed58e25e76ad466bfb718e1f1c2e4b54a78ec7ef9d9ba972d7",
+   "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before e530e2b13e3d"
   }
  ],
  "sources": {
+  "Components/TriggerLeft.SLDPRT": "af49106c98d86817f761e4d9597b33f8ec5f7998e1d71ecb62b4f594341f9534",
+  "Components/TriggerRight.SLDPRT": "51eb34c0076f4f373bb596a5b727a0d8a12d9cb8dd32ca3f19d7f9ccef1f7921",
+  "Components/TriggerReleaseBlock.SLDPRT": "279df19189233d2c271d22999640ad9729c13ba50cd535ce3d5de3539627b4a0",
+  "Components/Sear.SLDPRT": "0d9e96e98ae7c749a4f97d10d56355a712ad08f90613ce3776a36aadf92808b0",
+  "Components/SearRoller.SLDPRT": "fc76cc4c6636dcbaff3c23393dcc9f2108d7928aa4e2c1c9835c56d07993502a",
+  "Fasteners/3mm/3x10 Dowel.SLDPRT": "2fd3611c98f5f435325e0679c933ae8a0c39b9f66b3623ef31f20dddadfcf67f",
+  "Components/NutStopSleeve.SLDPRT": "553c4958e0bcace3cda3f22d2db9775cc9e6d916482d50c3c7998a04636a1774",
+  "Components/StopBlock98A.SLDPRT": "100dfeddbb21063d96b9e58005a18627dddc9039932c1269c40c780f7a6b8785",
+  "Components/NutV2.SLDPRT": "902ab50528b0371e916a446401f57ffb1a93b35b3bd17a7e7d2f9f6de978373e",
+  "Components/TriggerPivotPin.SLDPRT": "87cfc1b6febcc718989cbf461bbbb167d647131646c3a8b953a5cd490f5a5c6f",
+  "Fasteners/3mm/3x7.5 Dowel.SLDPRT": "718a64e412939bf5e19166fe4370340fd87e1145355888f872ac9676dbe96822",
+  "Bearings/2x1 Oblong Slider Trimmed.SLDPRT": "1a233a57c0a8cf5bd09b253a13d448ab01b8707faa9dd8917021ec783839943d",
+  "Bearings/Mirror2x1 Oblong Slider Trimmed.SLDPRT": "72238cf0c543a8ffcc56f711a8d2e28df55172789cc97d383f44f8505c4bcc4c",
+  "Components/PlateMidarmV2.SLDPRT": "f5fc339c9458c4d788903b7c55493ac3d6f9f837af4a5d047dbcf46269044d41",
+  "Fasteners/5mm/5x33 Dowel.SLDPRT": "f05f5afdef78c641275e0d3e5935a2d3dd5a13bfdff9b982142cbbc879c65b73",
+  "Fasteners/3mm/3x33 Dowel.SLDPRT": "02c35e9b927244a27581e856a2f70de6de9db69c19065121854a6418b1b625e1",
+  "Assemblies/PX2.SLDASM": "0ed2f66615f88bb3d0b6a250f37a14fefb06f1f470b89ef7c9fc38caa2797317",
+  "Assemblies/A. Slider.SLDASM": "4804f5e518c4f5a9f79aba0532d6b3fb3bb873575f6f407db8f9d072c3da036c",
+  "Assemblies/A. Arm.SLDASM": "89d9bf78006611dccc5688aba8260456a7a9a039f568296d9d1b0e6c4034c680"
+ },
+ "sources_at_export": {
   "Components/TriggerLeft.SLDPRT": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608",
   "Components/TriggerRight.SLDPRT": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23",
   "Components/TriggerReleaseBlock.SLDPRT": "267a52c5aa853002661426826ac31aaee27bd3747b603edb68feb76238edfbfe",

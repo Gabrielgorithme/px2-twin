@@ -24,7 +24,7 @@
  },
  "LeftCam": {
   "cad": "Components/LeftCam.SLDPRT",
-  "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62",
+  "sha256": "218bd9337a876df346d1e914936154a90beea343cad60e7573f724b1b5b843ad",
   "mass_props": {
    "mass_g": 19.368121,
    "volume_mm3": 6892.5698,
@@ -43,11 +43,13 @@
   ],
   "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-BOW\\steps\\LeftCam.step",
   "step_ok": true,
-  "step_sha256": "24608a01ef35ddfd3ebaca22d00796a112681a7f79dd610a417206013eb765d2"
+  "step_sha256": "24608a01ef35ddfd3ebaca22d00796a112681a7f79dd610a417206013eb765d2",
+  "sha256_at_export": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62",
+  "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before abcaf9cf8edf"
  },
  "MirrorLeftCam": {
   "cad": "Components/MirrorLeftCam.SLDPRT",
-  "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e",
+  "sha256": "efdd9c268c2b677fb6b5fc4511aaa0b8f0fe754de9f2deac03f4083211407865",
   "mass_props": {
    "mass_g": 19.368326,
    "volume_mm3": 6892.6426,
@@ -66,11 +68,13 @@
   ],
   "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-BOW\\steps\\MirrorLeftCam.step",
   "step_ok": true,
-  "step_sha256": "b898f58c8ef4ef9269f61f173f501292647e88efb049d89714c359d0598e41be"
+  "step_sha256": "b898f58c8ef4ef9269f61f173f501292647e88efb049d89714c359d0598e41be",
+  "sha256_at_export": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e",
+  "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before d41a0e8dbe6d"
  },
  "TriggerLeft": {
   "cad": "Components/TriggerLeft.SLDPRT",
-  "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608",
+  "sha256": "af49106c98d86817f761e4d9597b33f8ec5f7998e1d71ecb62b4f594341f9534",
   "mass_props": {
    "mass_g": 9.41208,
    "volume_mm3": 3349.4947,
@@ -90,11 +94,13 @@
   "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-BOW\\steps\\TriggerLeft.step",
   "step_ok": true,
   "step_sha256": "d66eaf5a038eb616afe833cf3839482c59754704e9348932107ffb073c092953",
-  "note": "after this task's Web_Y 17.0 -> 16.85"
+  "note": "after this task's Web_Y 17.0 -> 16.85",
+  "sha256_at_export": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608",
+  "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 63227273291b"
  },
  "TriggerRight": {
   "cad": "Components/TriggerRight.SLDPRT",
-  "sha256": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23",
+  "sha256": "51eb34c0076f4f373bb596a5b727a0d8a12d9cb8dd32ca3f19d7f9ccef1f7921",
   "mass_props": {
    "mass_g": 9.10089,
    "volume_mm3": 3238.7507,
@@ -114,11 +120,13 @@
   "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-BOW\\steps\\TriggerRight.step",
   "step_ok": true,
   "step_sha256": "5b7af5a47a3c5325226c45c079eea6a5ee0cc5630a79c28e6ff9364027ed1e38",
-  "note": "after this task's Web_Y 17.0 -> 16.85"
+  "note": "after this task's Web_Y 17.0 -> 16.85",
+  "sha256_at_export": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23",
+  "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 41c5845f7e51"
  },
  "Sear": {
   "cad": "Components/Sear.SLDPRT",
-  "sha256": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128",
+  "sha256": "0d9e96e98ae7c749a4f97d10d56355a712ad08f90613ce3776a36aadf92808b0",
   "mass_props": {
    "mass_g": 2.706453,
    "volume_mm3": 963.1507,
@@ -141,11 +149,13 @@
   ],
   "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-BOW\\steps\\Sear.step",
   "step_ok": true,
-  "step_sha256": "98cda9ab6fa3bae9fbf421f88a5c4de53e5421dafbc0f95e8b7f7d10a4d43a69"
+  "step_sha256": "98cda9ab6fa3bae9fbf421f88a5c4de53e5421dafbc0f95e8b7f7d10a4d43a69",
+  "sha256_at_export": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128",
+  "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before df766676fad2"
  },
  "SliderBody_OutPlateV2": {
   "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
-  "sha256": "4100b6805c88db64dc1c8695a94251c01b73b5daf81e701bf620cd1c94ef3846",
+  "sha256": "ee01bf5d89ad9089e50885a47eccac91cce6f556f8e91dbbef00ab806fc5a654",
   "mass_props": {
    "mass_g": 22.152295,
    "volume_mm3": 7883.3789,
@@ -164,11 +174,13 @@
   ],
   "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-BOW\\steps\\SliderBody_OutPlateV2.step",
   "step_ok": true,
-  "step_sha256": "dc1c37d2dedefcc34a811d1ec5331a0a5ecb00a2c6675e418ab9576d2610b75a"
+  "step_sha256": "dc1c37d2dedefcc34a811d1ec5331a0a5ecb00a2c6675e418ab9576d2610b75a",
+  "sha256_at_export": "4100b6805c88db64dc1c8695a94251c01b73b5daf81e701bf620cd1c94ef3846",
+  "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 4100b6805c88"
  },
  "SliderBody_MidPlateV2": {
   "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
-  "sha256": "67367131065d6eed5d1843d66681f3db2671d9554b2580b5afa3e008c212d6eb",
+  "sha256": "88cec17693ad98f9bb2690f872e7a5d9bdc4204e5ebc0ed5ad686db8f5c2bd67",
   "mass_props": {
    "mass_g": 35.477995,
    "volume_mm3": 12625.6207,
@@ -187,11 +199,13 @@
   ],
   "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-BOW\\steps\\SliderBody_MidPlateV2.step",
   "step_ok": true,
-  "step_sha256": "af8e3d8e5569581a7d5575112560554ed256bf965f9861d598d428606ce55680"
+  "step_sha256": "af8e3d8e5569581a7d5575112560554ed256bf965f9861d598d428606ce55680",
+  "sha256_at_export": "67367131065d6eed5d1843d66681f3db2671d9554b2580b5afa3e008c212d6eb",
+  "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 67367131065d"
  },
  "MirrorSliderBody_MidPlateV2": {
   "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
-  "sha256": "3ca2750ba05b4206ccc09c362b2c9474afced0d48a4357ab499bf7edf5f96698",
+  "sha256": "24b62e3916fe801c36b0fc415fb059ccf70c17d0a638d4f4640f34b28efe38b9",
   "mass_props": {
    "mass_g": 35.477981,
    "volume_mm3": 12625.6158,
@@ -210,11 +224,13 @@
   ],
   "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-BOW\\steps\\MirrorSliderBody_MidPlateV2.step",
   "step_ok": true,
-  "step_sha256": "4124f41961ba71f4566631e0eee8f5ca698c78e72abf594f06d3a9fcbd4d77bb"
+  "step_sha256": "4124f41961ba71f4566631e0eee8f5ca698c78e72abf594f06d3a9fcbd4d77bb",
+  "sha256_at_export": "3ca2750ba05b4206ccc09c362b2c9474afced0d48a4357ab499bf7edf5f96698",
+  "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 3ca2750ba05b"
  },
  "LimbClamp": {
   "cad": "Components/LimbClamp.SLDPRT",
-  "sha256": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e",
+  "sha256": "371dc3043406769895b75a0912fcd4ab5c000e4dc6aeeb22fd462c59d07a3b88",
   "mass_props": {
    "mass_g": 15.847616,
    "volume_mm3": 5639.7211,
@@ -233,11 +249,13 @@
   ],
   "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-BOW\\steps\\LimbClamp.step",
   "step_ok": true,
-  "step_sha256": "6f58d0022995ec3889356ebbd9cfdc84ea2bedc42c7d9e575a082ff37c9c9540"
+  "step_sha256": "6f58d0022995ec3889356ebbd9cfdc84ea2bedc42c7d9e575a082ff37c9c9540",
+  "sha256_at_export": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e",
+  "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before fee4c49b9bcf"
  },
  "MirrorLimbClamp": {
   "cad": "Components/MirrorLimbClamp.SLDPRT",
-  "sha256": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42",
+  "sha256": "eb78a72071b5e493897c019ab9fd60a7764d4a76ea889cf9f439592c9dbb7b1d",
   "mass_props": {
    "mass_g": 15.847612,
    "volume_mm3": 5639.7196,
@@ -256,11 +274,13 @@
   ],
   "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-BOW\\steps\\MirrorLimbClamp.step",
   "step_ok": true,
-  "step_sha256": "be4119204c3fda2c3ba44bf49f3e3086d13b0f7e2ed3fbe408919ec60e846b2b"
+  "step_sha256": "be4119204c3fda2c3ba44bf49f3e3086d13b0f7e2ed3fbe408919ec60e846b2b",
+  "sha256_at_export": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42",
+  "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before c36a9ba14f4b"
  },
  "PlateMidarmV2": {
   "cad": "Components/PlateMidarmV2.SLDPRT",
-  "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b",
+  "sha256": "f5fc339c9458c4d788903b7c55493ac3d6f9f837af4a5d047dbcf46269044d41",
   "mass_props": {
    "mass_g": 22.265396,
    "volume_mm3": 7923.6286,
@@ -279,11 +299,13 @@
   ],
   "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-BOW\\steps\\PlateMidarmV2.step",
   "step_ok": true,
-  "step_sha256": "39ac25a83689ede115614a8a4b09054877b4f93b3b47323877e66039dc75552e"
+  "step_sha256": "39ac25a83689ede115614a8a4b09054877b4f93b3b47323877e66039dc75552e",
+  "sha256_at_export": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b",
+  "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 6f53e94c797b"
  },
  "PlateArm": {
   "cad": "Components/PlateArm.SLDPRT",
-  "sha256": "ecc1a78815a6348a44af20d67f87e3fe584afe4ab0bf80f1011a66e136c7460f",
+  "sha256": "e45b7dc13f50a0617dc67f5077b9cdff6a2d7771a75d21fdb408d5488ba4c92f",
   "mass_props": {
    "mass_g": 43.806385,
    "volume_mm3": 15589.4604,
@@ -302,11 +324,13 @@
   ],
   "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-BOW\\steps\\PlateArm.step",
   "step_ok": true,
-  "step_sha256": "e7d40e137883e33e483437c259448411db7e4b58f27162c4a34dd661f6ecacab"
+  "step_sha256": "e7d40e137883e33e483437c259448411db7e4b58f27162c4a34dd661f6ecacab",
+  "sha256_at_export": "ecc1a78815a6348a44af20d67f87e3fe584afe4ab0bf80f1011a66e136c7460f",
+  "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before ecc1a78815a6"
  },
  "PlateSliderV3": {
   "cad": "Components/PlateSliderV3.SLDPRT",
-  "sha256": "eb93ba3d7cf128dd1f0f7b07479c96a2450cfab7072e1bdb98dc828d0bc2535c",
+  "sha256": "20a2aeeb97ed745a958ed0cf0fc14dc2bc22759ec1a17fc7dfbf8509d2ed991b",
   "mass_props": {
    "mass_g": 2.988587,
    "volume_mm3": 1063.5541,
@@ -325,11 +349,13 @@
   ],
   "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-BOW\\steps\\PlateSliderV3.step",
   "step_ok": true,
-  "step_sha256": "93b1639bf421a7d935235cbb7083868dc89098d591936bed69738f686fa8f259"
+  "step_sha256": "93b1639bf421a7d935235cbb7083868dc89098d591936bed69738f686fa8f259",
+  "sha256_at_export": "eb93ba3d7cf128dd1f0f7b07479c96a2450cfab7072e1bdb98dc828d0bc2535c",
+  "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before eb93ba3d7cf1"
  },
  "PlateSliderV3_M": {
   "cad": "Components/PlateSliderV3_M.SLDPRT",
-  "sha256": "90e5ed56819ef0f4647a9a2accd1793b320ff4cb0b6bd3bd118aa375ef96c627",
+  "sha256": "a149023aea740214cb5bff62afd155606e51e4374aa193f2bf193efac977cce6",
   "mass_props": {
    "mass_g": 2.861565,
    "volume_mm3": 1018.3504,
@@ -348,7 +374,9 @@
   ],
   "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-BOW\\steps\\PlateSliderV3_M.step",
   "step_ok": true,
-  "step_sha256": "0bb1a94a3372ee7cf720688e6bb125bfcc7d1341cd8ccaa3a0c73095a11f0fa3"
+  "step_sha256": "0bb1a94a3372ee7cf720688e6bb125bfcc7d1341cd8ccaa3a0c73095a11f0fa3",
+  "sha256_at_export": "90e5ed56819ef0f4647a9a2accd1793b320ff4cb0b6bd3bd118aa375ef96c627",
+  "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 90e5ed56819e"
  },
  "RiserLeft": {
   "cad": "Components/RiserLeft.SLDPRT",
