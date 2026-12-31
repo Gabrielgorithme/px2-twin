@@ -265,6 +265,12 @@ at least 97 % of its peak within its own h of the new peak; a fillet-root peak w
   - free commit >= 1.2 x p + 4 GB and available RAM >= 0.5 x p + 1 GB, p = what both may still ask for;
   - twice the threads of one solve are within the PC's.
   Careful peak = the expected one x 1.6 (declared), 1.7 (last run), 1.8 (guessed by size, linear) or 2.7 (nonlinear), at most 12 GB.
+- **A solve here looks at the free memory first** (`where="local"`, SOLVE-GUARD) and starts once it fits (`memgate.wait_for_room`):
+  the same two conditions, p = its careful peak + what every CalculiX already running here may still take (careful peak
+  less what it holds; one that gave no careful peak counts at what it holds). The peak is guessed as for the queue
+  (`ccx.predict`, `careful_peak`). One process at a time looks and starts, so two that start together count each other.
+  - It says so: "solve <name> waits for memory: needs ..., free ...", again every 5 min. A cached result never waits.
+  - Never for good: after 15 min with nothing else solving, its expected peak is enough; after 60 min it ends with an error.
 - Threads, for each solve: `PX2_FE_THREADS`, else `solve_threads` in `C:/PX2work/local.json`, else 4.
 - A solve past 12 GB of committed memory is stopped (`WINDER_MAX_GB`, the same on either PC): "the solve grew past 12 GB on
   <PC> and was stopped so Windows does not run out: fewer nodes, less contact, or a smaller cut-out".
