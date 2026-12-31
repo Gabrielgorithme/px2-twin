@@ -266,10 +266,20 @@ def read_mcp_job_age(now: float) -> float | None:
         return None
 
 
+# 2025 (33) and 2027 (35) can be installed side by side; the plain name then means the newest one only, and a running
+# 2025 is not found under it. His real files are 2025, so that one comes first.
+SW_FIND = ("import win32com.client\n"
+           "sw = None\n"
+           "for n in ('SldWorks.Application.33', 'SldWorks.Application.35', 'SldWorks.Application'):\n"
+           "    try:\n"
+           "        sw = win32com.client.GetActiveObject(n); break\n"
+           "    except Exception: pass\n"
+           "if sw is None: raise SystemExit('no running SolidWorks answers')\n")
+
+
 def com_probe(sw_py: str) -> bool:
     # with or without pywin32's generated wrappers (run2.py SW_PROBE, 12-23)
-    code = ("import win32com.client; r = win32com.client.GetActiveObject('SldWorks.Application').RevisionNumber; "
-            "print(r() if callable(r) else r)")
+    code = SW_FIND + "r = sw.RevisionNumber; print(r() if callable(r) else r)"
     try:
         p = _run([sw_py, "-c", code], capture_output=True, text=True, timeout=COM_PROBE_S)
         return p.returncode == 0 and bool(p.stdout.strip())
@@ -327,9 +337,8 @@ def watch_event_1000(pid: int) -> None:
 
 def read_docs(sw_py: str) -> list[str] | None:
     """Titles of every open document, "*" after an unsaved one; None when COM does not answer. Read-only."""
-    code = ("import json, win32com.client\n"
+    code = (SW_FIND + "import json\n"
             "g = lambda o, n: (lambda v: v() if callable(v) and not hasattr(v, '_oleobj_') else v)(getattr(o, n))\n"
-            "sw = win32com.client.GetActiveObject('SldWorks.Application')\n"
             "ds = [win32com.client.dynamic.Dispatch(getattr(d, '_oleobj_', d)) for d in (g(sw, 'GetDocuments') or ())]\n"
             "print(json.dumps([g(d, 'GetTitle') + ('*' if g(d, 'GetSaveFlag') else '') for d in ds]))")
     try:

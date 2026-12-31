@@ -4102,6 +4102,17 @@ def T120_the_solidworks_probe_reads_the_revision_with_and_without_the_com_wrappe
                 with contextlib.redirect_stdout(out):
                     exec(c, {})
                 assert out.getvalue().strip() == "33.5.0", (c, out.getvalue())
+
+        def only_2025(n):                # 12-31: 2027 beside it took the plain name, a running 2025 is only found as .33
+            if n != "SldWorks.Application.33":
+                raise OSError("Operation unavailable")
+            return types.SimpleNamespace(RevisionNumber="33.5.0")
+        cl.GetActiveObject = only_2025
+        for c in codes:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                exec(c, {})
+            assert out.getvalue().strip() == "33.5.0", (c, out.getvalue())
     finally:
         for k, v in old.items():
             sys.modules.pop(k, None) if v is None else sys.modules.__setitem__(k, v)

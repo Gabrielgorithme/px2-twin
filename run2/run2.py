@@ -3274,8 +3274,16 @@ def cad_lock_files(cad_dir: str) -> list[str]:
 
 # RevisionNumber is a method with pywin32's generated wrappers and a plain string without them (its cache index in
 # %TEMP%\gen_py was emptied 12-23 16:34): the call then failed and a healthy SolidWorks was killed twice.
-SW_PROBE = ("import win32com.client; r = win32com.client.GetActiveObject('SldWorks.Application').RevisionNumber; "
-            "print(r() if callable(r) else r)")
+# 2025 (33) and 2027 (35) can be installed side by side; the plain name then means the newest one only, and a running
+# 2025 is not found under it. His real files are 2025, so that one comes first.
+SW_FIND = ("import win32com.client\n"
+           "sw = None\n"
+           "for n in ('SldWorks.Application.33', 'SldWorks.Application.35', 'SldWorks.Application'):\n"
+           "    try:\n"
+           "        sw = win32com.client.GetActiveObject(n); break\n"
+           "    except Exception: pass\n"
+           "if sw is None: raise SystemExit('no running SolidWorks answers')\n")
+SW_PROBE = SW_FIND + "r = sw.RevisionNumber; print(r() if callable(r) else r)"
 
 
 def sw_gone() -> bool:
@@ -3325,8 +3333,7 @@ def ensure_solidworks(settings: dict) -> tuple[bool, str]:
         if dlg:
             return False, "SolidWorks has a dialog open:\n" + dlg
         clean_code = (
-            "import sys, win32com.client\n"
-            "sw = win32com.client.GetActiveObject('SldWorks.Application')\n"
+            SW_FIND + "import sys\n"
             "docs = sw.GetDocuments() or []\n"
             "dirty = []\n"
             "for d in docs:\n"
