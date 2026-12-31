@@ -22,9 +22,22 @@ def geo(name):
         g["floor"] = 19.0
     if name.startswith("Bs"):
         g["gap"] = 0.0
-    if "_z" in name:                                             # groove's height in 0.1 mm: Bown_z212
+    if "_z" in name:                                             # groove's height in 0.1 mm: Bown_z212 (tried)
         g["zg"] = int(name.split("_z")[1][:3]) / 10
     return g
+
+
+def thicker(X, bar, d):
+    """The one cure that needs another part: the bar's middle, over the body's plates, d mm thicker underneath, its broken low edge moved down with it. The plates' tops would have to go down as much.
+    Done on the mesh: nodes slide down, fully at the underside (z 14 to 18), not at all at z 22 and at the arm's underside, starting along the rib (x -226 to -221) and fading out in the arm (y 14.5 to 20)."""
+    x, y, z = X[bar].T
+    s = np.interp(z, [10.5, 14.0, 18.0, 22.0], [0, 1, 1, 0]) * np.interp(x, [-226, -221], [0, 1]) * np.interp(y, [14.5, 20.0], [1, 0])
+    X = X.copy()
+    X[bar, 2] -= d * s
+    return X
+
+
+FRONT = ((-189.73, 23.06, 18.0), 1.2, 0.3)                        # where the front edge break ends at the arm's root: one node reads high unless it is meshed fine (names with "fr")
 
 
 def mesh(name, hl):
@@ -36,9 +49,12 @@ def mesh(name, hl):
     try:
         B.knob(gmsh, **g)
         at = [(a, 2.0, 1.6) for a, _ in M.SPOTS.values()]
-        X, T, b = R.Mo.grab(gmsh, 3.2, at + [(p, 1.7, hl) for p in R.LOWEDGE] + [(R.TOP, 2.0, 0.5), ((-201.1, 12.2, 18.9), 1.5, 0.5), ([*M.S, 20.0], 10.0, 1.1), ([*M.S, 12.0], 7.0, 1.0)])
+        X, T, b = R.Mo.grab(gmsh, 3.2, at + [(p, 1.7, hl) for p in R.LOWEDGE] + [(R.TOP, 2.0, 0.5), ((-201.1, 12.2, 18.9), 1.5, 0.5), ([*M.S, 20.0], 10.0, 1.1), ([*M.S, 12.0], 7.0, 1.0)] + ([FRONT] if "fr" in name else []))
     finally:
         gmsh.finalize()
+    if "_rib" in name:                                           # thicker under the middle, in 0.1 mm: Bown_rib10
+        X = thicker(X, np.unique(T[b == 0]), int(name.split("_rib")[1][:2]) / 10)
+        R.Mo.grads(X, T, np.full(4, 0.25))                       # stops if an element turned inside out
     vol = np.abs(np.linalg.det(X[T[:, 1:4]] - X[T[:, :1]])) / 6
     np.savez(R.HERE + f"mesh_{name}.npz", nodes=X, tets=T, body=b, hl=hl)
     print(name, "nodes", len(X), "g a side: bar, knob, screw", [round(vol[b == i].sum() * d, 2) for i, d in ((0, 2.81e-3), (1, 2.81e-3), (2, 7.85e-3))], flush=True)
@@ -96,7 +112,7 @@ def deck(name):
 
 def solve(name, h):
     if name.startswith("today"):
-        R.mesh(name, M.STEP, h)
+        R.mesh(name, M.STEP, h, (FRONT,) if "fr" in name else ())
         R.deck(name, "lip")
     else:
         mesh(name, h)

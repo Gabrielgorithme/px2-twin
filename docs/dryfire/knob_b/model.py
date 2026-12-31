@@ -22,9 +22,9 @@ TOP, ZG = 23.5, 21.0
 PICK = dict(floor=16.6, spig=6.5, deep=5.6, gap=0.01, neck=15.0, seat=13.6, face=9.25, long=10.0, blind=22.2, delta=0.03, brk=0.3)
 
 
-def knob(gmsh, floor, spig, deep, gap, neck, seat, face, long, blind, delta, brk, zg=ZG, sha=""):
+def knob(gmsh, floor, spig, deep, gap, neck, seat, face, long, blind, delta, brk, zg=ZG, lead=0.0, sha=""):
     """floor: groove floor's diameter; spig: spigot's radius; deep: its hole's depth from the arm's top; gap: radial play; neck: bored D6.4 below this height, threaded above; seat: 90 degree seat's diameter at the underside;
-    face: height of the screw head's face; long: screw's length; blind: flat floor of the thread's hole; delta: the screw's cone drawn this much too high = its pull; brk: edge break on the knob's top; zg: height of the groove's middle."""
+    face: height of the screw head's face; long: screw's length; blind: flat floor of the thread's hole; delta: the screw's cone drawn this much too high = its pull; brk: edge break on the knob's top; zg: height of the groove's middle; lead: the thread starts with a 45 degree bevel instead of a square step (tried: worse, a feather edge)."""
     occ = gmsh.model.occ
     cyl = lambda z0, z1, r: (3, occ.addCylinder(*S, z0, 0, 0, z1 - z0, r))  # noqa: E731
     cone = lambda z0, z1, r0, r1: (3, occ.addCone(*S, z0, 0, 0, z1 - z0, r0, r1))  # noqa: E731
@@ -50,7 +50,8 @@ def knob(gmsh, floor, spig, deep, gap, neck, seat, face, long, blind, delta, brk
     ring, _ = occ.cut([cyl(TOP - brk, TOP + 0.5, r + 1)], [cone(TOP - brk, TOP + 0.5, r, r - brk - 0.5)])
     rim, _ = occ.cut([cyl(Z1 - 0.5, zg, r + 1)], [cyl(Z1 - 1, zg + 1, rf)])
     end, _ = occ.cut([cyl(zs - 0.5, zs + 0.7, spig + 1)], [cone(zs - 0.5, zs + 0.7, spig - 1.2, spig)])
-    k, _ = occ.cut(k, ring + rim + end + [cyl(zs - 1, blind, M.CORE), cyl(zs - 1, neck, 3.2)])
+    mouth = [cyl(zs - 1, neck - lead, 3.2), cone(neck - lead, neck, 3.2, 3.2 - lead)] if lead else [cyl(zs - 1, neck, 3.2)]
+    k, _ = occ.cut(k, ring + rim + end + [cyl(zs - 1, blind, M.CORE)] + mouth)
     M.one(k, "knob")
     grip = face + long - 1.0                                     # the last pitch of a screw is its point
     a = apex + delta                                             # cone r = a - z against the seat's r = apex - z
@@ -67,7 +68,9 @@ def knob(gmsh, floor, spig, deep, gap, neck, seat, face, long, blind, delta, brk
 
 C0, F0 = dict(h=3.0, hk=0.8, hs=1.1), dict(h=3.0, hk=0.6, hs=0.8, front=0.3)
 CASES = {"P": dict(C0, geo={}), "P_neck155": dict(C0, geo=dict(neck=15.5)), "P_deep6": dict(C0, geo=dict(deep=6.0)), "P_clamp": dict(C0, geo={}, Ts=1.0), "P_big": dict(C0, geo=dict(floor=19.0)),
-         "P_fine": dict(F0, geo={}), "P_big_fine": dict(F0, geo=dict(floor=19.0)), "P_low": dict(C0, geo=dict(delta=0.024)), "P_high": dict(C0, geo=dict(delta=0.037)), "P_5350": dict(C0, geo={}, Ts=5350.0)}
+         "P_fine": dict(F0, geo={}), "P_big_fine": dict(F0, geo=dict(floor=19.0)), "P_low": dict(C0, geo=dict(delta=0.024)), "P_high": dict(C0, geo=dict(delta=0.037)), "P_5350": dict(C0, geo={}, Ts=5350.0), "P_loose": dict(C0, geo=dict(gap=0.03)),
+         "L_loose": dict(C0, geo=dict(lead=0.6, gap=0.03)), "L_fit04": dict(C0, geo=dict(lead=0.6, gap=0.02)), "L": dict(C0, geo=dict(lead=0.6)), "L_high": dict(C0, geo=dict(lead=0.6, delta=0.037)),
+         "P_fit03": dict(C0, geo=dict(gap=0.015)), "P_fit03_fine": dict(F0, geo=dict(gap=0.015))}
 
 
 def geo(name):

@@ -1,0 +1,45 @@
+# KNOB-B-CHECK: knob B, final dimensions
+
+Gabriel's pick of 31 December (`docs/cards/KNOB-LOOK_shapes.png`, B): a separate `CableKnob`, its spigot in a round hole of the bar, one flush M6 screw from below.
+Built on KNOB-LOOK (`../knob_look/`): same bar (his CAD of 12-30), loads, hold and dry fires. Frame B, mm: arm z 9 to 19, knob's top z 23.5, cable z 21.
+
+| File | What |
+|---|---|
+| `model.py`, `results.json` | contact solves of bar, knob and screw |
+| `ring.py`, `ring.json` | dry fires with ringing on B's own bar, today's bar beside it |
+| `shotcount.py`, `shot.json` | fatigue in ordinary shots |
+| `thread.py`, `thread.json` | screw and thread stack-up, stripping by hand |
+| `room.py`, `room.json` | room round the knob over the firing cycle |
+| `export.py`, `export.json`, `*.step` | STEP files, read back |
+
+`CableKnob_*.step`: on the knob's axis, foot at z 0, spigot down. `Tensioner_B.step`: in the frame of his Tensioner part, both hands. The tap hole is drawn D5.0; the solves carry the thread at its stress diameter, 5.06.
+
+## Dimensions to draw
+Heights on the knob are from its foot (the face that sits on the arm), up positive.
+
+| Knob, 7075-T6 | Size | Tolerance | Why |
+|---|---|---|---|
+| Groove floor, **the size he cuts to the cable** | D16.6 to D19.0 | +-0.05 | 0 to 2.8 mm of cable |
+| Rim | floor + 3.0 (D19.6 to D22.0) | +-0.1 | groove 1.5 deep |
+| Foot | floor + 1.0 (D17.6 to D20.0) | +-0.1 | |
+| Groove | R1.5, middle at +2.0 | +-0.05 | his T-cutter D6 R1.5, one pass |
+| Top | +4.5, edge 0.3 x 45 deg | +-0.1 | as on the picture |
+| Spigot | D13.0, 5.4 long, end broken 0.7 x 45 deg | D -0.01 / -0.04; length 0 / -0.1 | must not touch the hole's floor |
+| Spigot's root | R0.4 | 0 / -0.1 | clears the hole's 0.6 edge break |
+| Free bore for the screw | D6.4, from the spigot's end, 1.4 deep | +-0.1 | lets the screw bend |
+| Tap hole | D5.0, **flat floor**, 8.6 deep from the spigot's end | +-0.1 | 1.3 mm of metal left under the top, 1.2 at worst |
+| Thread | M6, full to at least 6.3 from the spigot's end | | longest screw reaches 6.2 |
+
+| Bar (`Tensioner`), each side | Size | Tolerance | Why |
+|---|---|---|---|
+| Hole, from above | D13.0, 5.6 deep, floor corner R0.5 | D +0.02 / 0; depth +-0.05 | play 0.01 to 0.06 on the diameter |
+| Its upper edge | 0.6 x 45 deg | +-0.1 | under the knob's foot, hidden |
+| Through hole | D6.4 | +-0.1 | |
+| Seat, from below | 90 deg, **D13.6** at the underside | +-0.1 | a real M6 head sits 0.03 to 0.48 inside |
+| Seat's upper edge | from D7.2, 0.4 wide by 1.0 high | +-0.1 | takes the sharp edge off |
+| Screw | M6 x 10, ISO 10642, class 10.9 (12.9 is as good) | stock | 5 N·m and a drop of threadlocker |
+
+## How the thread is made
+From below, in the set-up that makes the spigot: his 4 mm flat end mill (T40, 12 mm flutes) opens D6.4 x 1.4, then D5.0 x 8.6 with a flat floor. No drill point: a 118 degree point that leaves 1.0 mm under the top would end the full thread at z 18.8, short of the longest screw's end.
+Tap with a bottoming tap (lead of 2 threads at most), stopped 0.2 off the floor.
+**Check before fitting:** turn the bought screw into the knob alone by hand. It has to go 6.3 mm past the spigot's end. If it stops earlier, tap again or shorten the screw's point.
