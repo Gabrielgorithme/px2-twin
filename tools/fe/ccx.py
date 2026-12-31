@@ -16,6 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import memgate
 from .case import FEError, materials_of, settings, solve_pc_label, this_pc
 from .mesh import Mesh, faces_or_fail, fix_nodes_or_fail, traction_nodal
 
@@ -635,19 +636,26 @@ Write-Output ("CCX_DONE {{0}} {{1}} {{2}} pc={{3}}" -f $p.ExitCode,$pk,[int]($sw
 """
 
 
-def _run_local(exe: str, d: Path, job: str, threads: int, timeout_s: float) -> str:
+def _run_local(exe: str, d: Path, job: str, threads: int, timeout_s: float, careful_gb: float | None = None,
+               started=None) -> str:
     """Run ccx here; returns the same CCX_DONE / CCX_TIMEOUT / CCX_MEMORY line as the Winder script (exit, peak bytes
     of committed memory, ms, and the name of the PC that ran it). Stopped past WINDER_MAX_GB, as there (12-31: the
-    run moved to a PC that solves for itself, and only the Winder script had the stop)."""
+    run moved to a PC that solves for itself, and only the Winder script had the stop).
+    careful_gb: told to other solves through the process's environment (memgate.solves_here); started: called once it runs."""
     import os
 
     import psutil
     pc = this_pc()
     cap = WINDER_MAX_GB * 2**30
+    env = dict(os.environ, OMP_NUM_THREADS=str(threads))
+    if careful_gb is not None:
+        env[memgate.CAREFUL_ENV] = f"{careful_gb:.3f}"
     t0 = time.time()
     with open(d / f"{job}.log", "w") as lo, open(d / f"{job}.err", "w") as le:
-        p = subprocess.Popen([exe, job], cwd=str(d), stdout=lo, stderr=le, env=dict(os.environ, OMP_NUM_THREADS=str(threads)),
+        p = subprocess.Popen([exe, job], cwd=str(d), stdout=lo, stderr=le, env=env,
                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        if started:
+            started()
         pk = 0
         try:
             ps = psutil.Process(p.pid)
@@ -663,6 +671,7 @@ def _run_local(exe: str, d: Path, job: str, threads: int, timeout_s: float) -> s
                     return f"CCX_MEMORY {pk} pc={pc}"
                 if time.time() - t0 > timeout_s:
                     p.kill()
+                    p.wait()
                     return f"CCX_TIMEOUT pc={pc}"
                 time.sleep(0.1)
         except psutil.Error:
@@ -839,17 +848,88 @@ def _winder_size_check(n_nodes: int | None) -> None:
                       "coarsen away from the judged spots, or ask the coordinator")
 
 
+# ---- what a solve will take (the runner's estimate, 12-21 and SOLVE-ROOM; here since SOLVE-GUARD: one for both ways) ------
+SHORT_S = 300.0
+OVERRUN_S = 2 * SHORT_S                      # a "short" job that took longer than this was clearly wrongly estimated
+CAREFUL = {"inp size, linear": 1.8, "inp size, nonlinear": 2.7, "last run": 1.7, "declared": 1.6}   # careful_peak
+CAREFUL_MIN_GB = 1.5                         # CalculiX takes 1.16 to 1.25 GB here for the smallest solves (8 threads, 12-31)
+DONE_RE = re.compile(r"solve done  \S+: ([A-Za-z0-9_\-]+)\.inp in [\d.]+s -> CCX_DONE 0 (\d+) (\d+)")
+
+
+def runner_log() -> Path:
+    """The runner's log. PX2_WINDER_RUNNER_LOG: a test runner (its own PX2_FE_CACHE queue) keeps its lines out of the run's."""
+    return Path(os.environ.get("PX2_WINDER_RUNNER_LOG", r"C:\PX2work\run2_state\winder_runner.log"))
+
+
+def load_history(log_path: Path) -> dict:
+    """{job name: {"secs", "peak_gb"}} from the last successful Winder solve of each name in the runner log."""
+    hist: dict = {}
+    try:
+        with open(log_path, encoding="utf-8", errors="replace") as f:
+            for ln in f:
+                if "on msi" in ln:
+                    continue
+                m = DONE_RE.search(ln)
+                if m:
+                    hist[m.group(1)] = {"secs": int(m.group(3)) / 1000.0, "peak_gb": int(m.group(2)) / 2**30}
+    except OSError:
+        pass
+    return hist
+
+
+def predict(req: dict, name: str, size_bytes: int, history: dict) -> tuple[float, float, str]:
+    """(expected seconds, expected peak GB, how it was guessed) for a solve or pyjob request."""
+    h = history.get(name)
+    if req.get("expect_s") and req.get("peak_gb"):
+        exp_s, pk = float(req["expect_s"]), float(req["peak_gb"])
+        if h and exp_s <= SHORT_S and h["secs"] > OVERRUN_S:
+            return float(h["secs"]), max(pk, float(h["peak_gb"])), f"last run, declared {exp_s:.0f} s"
+        return exp_s, pk, "declared"
+    if h:
+        return float(h["secs"]), float(h["peak_gb"]), "last run"
+    if req.get("op") == "pyjob":
+        return float(req.get("expect_s") or 3600.0), float(req.get("peak_gb") or 8.0), "declared peak, time unknown"
+    # medians of 802 Winder solves (12-06..12-21): linear 2.25 GB and nonlinear 3.0 GB of peak per 100 k nodes
+    mb = size_bytes / 1e6
+    nn = req.get("n_nodes")
+    if req.get("nonlinear", True):
+        pk = 3.1 * nn / 1e5 if nn else 0.5 + 0.5 * mb
+        return 120.0 + 100.0 * mb, pk, "inp size, nonlinear"
+    pk = 2.3 * nn / 1e5 if nn else 0.3 + 0.3 * mb
+    return 10.0 + 8.0 * mb, pk, "inp size, linear"
+
+
+def careful_peak(peak_gb: float, how: str) -> float:
+    """The peak a solve counts with on this PC: about the 95th percentile of real / expected peak, never
+    above the stop of one solve nor under what the smallest one takes. how: predict()'s."""
+    f = next((v for k, v in CAREFUL.items() if k in how), max(CAREFUL.values()))
+    return min(WINDER_MAX_GB, max(CAREFUL_MIN_GB, f * peak_gb))
+
+
+def run_here(inp: Path, timeout_s: float, careful_gb: float, expected_gb: float, say=memgate._say) -> str:
+    """Run ccx on this PC once its careful peak fits the free memory (memgate.wait_for_room); _run_local's line."""
+    s = settings()
+    lock = memgate.wait_for_room(careful_gb, expected_gb, f"solve {inp.stem}", say=say)
+    try:
+        return _run_local(s["ccx_local"], inp.parent, inp.stem, s["threads_local"], timeout_s, careful_gb, lock.release)
+    finally:
+        lock.close()
+
+
 def run_ccx(inp: Path, where: str = "winder", timeout_s: float = 3600.0, hint: dict | None = None) -> dict:
-    """Run ccx on <inp> (results next to it). where: "winder" (copy in, run, copy back, clean up) or "local".
-    hint: optional {"n_nodes": int, "nonlinear": bool} sent to the runner, which uses it to put short solves in its
-    short-job lane. Returns {"secs", "mem_GB", "where", "pc"} (pc: the computer name the solving PC gave; no "pc" from
+    """Run ccx on <inp> (results next to it). where: "winder" (copy in, run, copy back, clean up) or "local" (waits
+    until it fits this PC's free memory).
+    hint: optional {"n_nodes": int, "nonlinear": bool} for the estimate of time and peak; the runner also uses it to put
+    short solves in its short-job lane. Returns {"secs", "mem_GB", "where", "pc"} (pc: the computer name the solving PC gave; no "pc" from
     a runner started before 12-28); raises FEError with one line if the solve failed."""
     s = settings()
     job, d = inp.stem, inp.parent
     if where == "local":
         if not Path(s["ccx_local"]).exists():
             raise FEError(f"CalculiX not found at {s['ccx_local']} (set PX2_CCX, or pass where='winder')")
-        out, r = _run_local(s["ccx_local"], d, job, s["threads_local"], timeout_s), None
+        size = inp.stat().st_size if inp.exists() else 0
+        _, peak, how = predict(hint or {}, job, size, load_history(runner_log()))
+        out, r = run_here(inp, timeout_s, careful_peak(peak, how), peak), None
     elif where == "winder":
         _winder_size_check((hint or {}).get("n_nodes"))
         if _runner_alive() is not None:
