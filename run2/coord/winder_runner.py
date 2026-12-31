@@ -22,9 +22,8 @@ Two lanes (audit 12-21, a09 F3: Winder was busy 15 % of the time, yet short solv
   * expected time and peak: declared by the request (expect_s, peak_gb), else the last run of the same job name
     (98 % right on 492 repeats in the 12-06..12-21 log), else the .inp size with the client's "nonlinear" hint
     (unknown counts as nonlinear, i.e. long);
-  * Winder away: every solve runs on this PC, strictly in order (priority, then age); pyjobs answer fallback_local and
-    the client runs them in its own worktree. A second solve starts beside the first only if room_beside says so
-    (SOLVE-ROOM, 12-31), else it waits: a 16 GB PC keeps one at a time.
+  * Winder away: one lane only, everything on this PC as before (solves); pyjobs answer fallback_local and the
+    client runs them in its own worktree.
 The solve PC ("Winder" in this file) is the one in run2_state/solve_host.json, else Winder (tools/fe/case.py,
 solve_host): read once at the start, a change counts from the next start; an unusable file ends the runner.
 Winder: i7-8750H, 6 cores / 12 threads, 15.9 GB RAM (read back over SSH 12-21; PX2_WINDER_RAM_GB or the settings file overrides).
@@ -32,7 +31,6 @@ Winder: i7-8750H, 6 cores / 12 threads, 15.9 GB RAM (read back over SSH 12-21; P
 
 from __future__ import annotations
 
-import contextlib
 import json
 import os
 import re
@@ -49,8 +47,8 @@ if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
 import psutil  # noqa: E402
-from tools.fe import ccx, memgate, pyjob  # noqa: E402
-from tools.fe.case import FEError, settings, solve_host, solve_host_line, solve_pc_label, this_pc, this_pc_threads  # noqa: E402
+from tools.fe import ccx, pyjob  # noqa: E402
+from tools.fe.case import FEError, settings, solve_host, solve_host_line, solve_pc_label, this_pc  # noqa: E402
 
 
 _NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -176,7 +174,6 @@ OVERRUN_S = 2 * SHORT_S                      # a "short" job that took longer th
 FILL_NODES = 40_000                          # a waiting long solve up to this size takes the idle short lane at once,
 FILL_NODES_LATER = 90_000                    # up to this size after FILL_IDLE_S
 FILL_IDLE_S = 300.0
-CAREFUL = {"inp size, linear": 1.8, "inp size, nonlinear": 2.7, "last run": 1.7, "declared": 1.6}   # careful_peak
 PRIORITY_NAME = "priority.json"
 LANES = ("long", "short")
 DONE_RE = re.compile(r"solve done  \S+: ([A-Za-z0-9_\-]+)\.inp in [\d.]+s -> CCX_DONE 0 (\d+) (\d+)")
@@ -224,52 +221,10 @@ def is_short(expect_s: float, peak_gb: float) -> bool:
     return expect_s <= SHORT_S and peak_gb <= SHORT_PEAK_GB
 
 
-def careful_peak(peak_gb: float, how: str) -> float:
-    """The peak a solve counts with when two share this PC: about the 95th percentile of real / expected peak, never
-    above the stop of one solve. how: predict()'s."""
-    f = next((v for k, v in CAREFUL.items() if k in how), max(CAREFUL.values()))
-    return min(ccx.WINDER_MAX_GB, f * peak_gb)
-
-
-def ccx_now_gb() -> float:
-    """Memory the CalculiX processes of this runner hold now (committed); 0 when unreadable, the careful side."""
-    tot = 0.0
-    try:
-        for p in psutil.Process().children(recursive=True):
-            try:
-                if p.name().lower().startswith("ccx"):
-                    mi = p.memory_info()
-                    tot += getattr(mi, "pagefile", mi.rss) / 2**30
-            except psutil.Error:
-                pass
-    except psutil.Error:
-        pass
-    return tot
-
-
-def room_beside(first_gb: float, second_gb: float, held_gb: float, mem: tuple[float, float] | None, threads: int,
-                cpus: int) -> tuple[bool, str]:
-    """May a second solve start beside the running one on this PC? (answer, reason). first_gb, second_gb: careful peaks;
-    held_gb: what the first holds already; mem: memgate.free_memory_gb(); threads: of each solve."""
-    if 2 * threads > cpus:
-        return False, f"2 x {threads} threads are more than this PC's {cpus}"
-    first_gb = max(first_gb, held_gb)        # it may have passed its careful peak already
-    top = memgate.beyond_reserve_gb()
-    if first_gb + second_gb > top:
-        return False, f"peaks {first_gb:.1f} + {second_gb:.1f} GB are over the {top:.1f} GB beyond this PC's reserve"
-    if mem is None:
-        return False, "memory unreadable"
-    n_ram, n_commit = memgate.need_gb(max(0.0, first_gb - held_gb) + second_gb)     # what both may still ask for
-    return (mem[0] >= n_ram and mem[1] >= n_commit,
-            f"needs RAM {n_ram:.1f} / commit {n_commit:.1f} GB, free {mem[0]:.1f} / {mem[1]:.1f} GB")
-
-
-def pick_lane(short: bool, peak_gb: float, busy: dict, long_waiting: bool, away: bool, room: bool = False) -> str | None:
-    """Which lane a job may start in now, or None. busy = {lane: running job's expected peak GB, or None}.
-    room: away only, room_beside's answer for this job beside the running one."""
-    if away:   # everything runs here: one at a time, two when there is room (the lane is then only a place)
-        free = [ln for ln in LANES if busy.get(ln) is None]
-        return free[0] if len(free) == len(LANES) or (free and room) else None
+def pick_lane(short: bool, peak_gb: float, busy: dict, long_waiting: bool, away: bool) -> str | None:
+    """Which lane a job may start in now, or None. busy = {lane: running job's expected peak GB, or None}."""
+    if away:   # everything runs here, one at a time
+        return None if any(v is not None for v in busy.values()) else "long"
     other = {"long": busy.get("short"), "short": busy.get("long")}
     fits = {ln: (other[ln] or 0.0) + peak_gb <= RAM_BUDGET_GB or other[ln] is None for ln in LANES}
     if not short:
@@ -341,7 +296,7 @@ def main() -> int:
     stop_ev = threading.Event()
     winder_state = {"ok": True}
     lock = threading.Lock()          # guards `lanes` and `history`
-    local_lock = threading.Lock()    # one job at a time on this PC, but for a job started beside another ("beside")
+    local_lock = threading.Lock()    # one job at a time on this PC
     lanes: dict = {ln: None for ln in LANES}   # lane -> {"req_id", "peak", "kind", "winder", "stopped", "rd"}
     taken: set = set()
     history = load_history(LOG_PATH)
@@ -409,8 +364,8 @@ def main() -> int:
         timeout_s = max(10.0, min(7200.0, t_raw))
         t0 = time.time()
         if away_state(qdir)["away"]:
-            log_line(f"solve start {req_id} on {this_pc()} (Winder away): {inp} (timeout={timeout_s:.0f}s; {job['note']})")
-            with contextlib.nullcontext() if job["beside"] else local_lock:
+            log_line(f"solve start {req_id} on {this_pc()} (Winder away): {inp} (timeout={timeout_s:.0f}s)")
+            with local_lock:
                 out = run_here(inp, timeout_s)
         else:
             log_line(f"solve start {req_id}: {inp} (timeout={timeout_s:.0f}s; {job['note']})")
@@ -497,7 +452,6 @@ def main() -> int:
     log_line(solve_host_line())
 
     short_used = time.time()         # when the short lane was last seen busy
-    told = None                      # the request whose wait for room is already in the log
     try:
         while not stop_ev.is_set():
             pending = []   # (req_id, rp, req, inp, short, peak, note, priority) in file-name (= time) order
@@ -545,11 +499,11 @@ def main() -> int:
             now = time.time()
             with lock:
                 busy = {ln: (j["peak"] if j else None) for ln, j in lanes.items()}
-                overrun = not away and bool(lanes["short"]) and now - lanes["short"]["t0"] > OVERRUN_S
+                overrun = bool(lanes["short"]) and now - lanes["short"]["t0"] > OVERRUN_S
             if busy["short"] is not None:
                 short_used = now
             pending.sort(key=lambda p: (-p[7], overrun and not p[4]))   # stable: then by age
-            filler, fill_peak = (None, 0.0) if away else pick_filler(pending, busy, now - short_used)
+            filler, fill_peak = pick_filler(pending, busy, now - short_used)
             placed: set = set()
             for i, (req_id, rp, req, inp, short, peak, note, _) in enumerate(pending):
                 if req_id == filler:
@@ -561,25 +515,13 @@ def main() -> int:
                     continue
                 with lock:
                     busy = {ln: (j["peak"] if j else None) for ln, j in lanes.items()}
-                    running = [j for j in lanes.values() if j]
-                    careful, room, why = careful_peak(peak, note), False, ""
-                    if away and len(running) == 1:
-                        room, why = room_beside(running[0]["careful"], careful, ccx_now_gb(), memgate.free_memory_gb(),
-                                                this_pc_threads(), os.cpu_count() or 1)
-                    lane = pick_lane(short, peak, busy, long_waiting, away, room)
+                    lane = pick_lane(short, peak, busy, long_waiting, away)
                     if lane is None:
-                        if away:        # in order: nothing behind it overtakes a solve that waits for room
-                            if why and req_id != told:
-                                told = req_id
-                                log_line(f"solve waits {req_id}: {why}")
-                            break
                         continue
-                    threads = this_pc_threads() if away else threads_for(lane, busy, int(settings()["threads_winder"]))
-                    where = ("beside another" if running else "alone") if away else f"lane {lane}"
-                    lanes[lane] = {"req_id": req_id, "peak": peak, "careful": careful, "kind": req.get("op"), "winder": False,
-                                   "beside": away and bool(running), "stopped": False, "rd": None, "t0": now,
-                                   "note": f"{where}, {threads} threads, {note}, waited {waited:.0f} s"
-                                           + (f"; {why}" if why else "")}
+                    threads = threads_for(lane, busy, int(settings()["threads_winder"]))
+                    lanes[lane] = {"req_id": req_id, "peak": peak, "kind": req.get("op"), "winder": False,
+                                   "stopped": False, "rd": None, "t0": now,
+                                   "note": f"lane {lane}, {threads} threads, {note}, waited {waited:.0f} s"}
                     taken.add(req_id)
                 placed.add(req_id)
                 threading.Thread(target=lane_worker, args=(lane, req_id, rp, req, inp, threads),

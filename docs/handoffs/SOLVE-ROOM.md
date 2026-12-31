@@ -1,16 +1,18 @@
-# SOLVE-ROOM: Python jobs up to 11.7 GB and two solves at a time on a 32 GB PC, with a 20 GB reserve
+# SOLVE-ROOM: Python jobs up to 11.7 GB on a 32 GB PC; two solves at a time is a patch to land
 
-## Result (session 1, 2026-12-31)
-Status: ready.
-On a PC that solves for itself, a second solve now starts beside the first when both careful peaks fit installed RAM less a 20 GB reserve
-(11.7 GB on 32 GB), the free memory of the moment and the PC's threads; else it waits, and nothing overtakes it. Never three. A Python job
-may take the same 11.7 GB (was 6). A 16 GB PC keeps 6 GB and one solve at a time.
-Shown live with my own runner on my own queue: two reference solves took 5.2 s together, 10.6 s one after the other (measured), results
-equal to the stored ones to 1e-5 of the field's maximum or better, and the `.frd` data the same together as alone.
-**Not shown through the runner:** the larger pair (3.1 GB each) running together. The PC never had the free commit it needs, so the second one
-waited, as it should; that pair ran together only in the direct bench, without the runner.
-The 12 GB stop, start conditions, solver settings and cache keys are unchanged. `run2/selftest.py`: 158 of 158, run as four parts at once.
-Check first: `room_beside` and the `away` lines of the main loop in `winder_runner.py`, and the 16 GB fixture (Decisions).
+## Result (session 1, 2026-12-31, after rework)
+Status: ready. **Coordinator: land `docs/handoffs/_log/SOLVE-ROOM_run2.patch`** (`run2/` is closed to workers, although the spec names its files).
+**Until then one solve runs at a time: the second acceptance line is met by the patch, not by this branch.**
+- In the branch: a Python job may take installed RAM less a 20 GB reserve, never under 6 GB: 11.7 GB on 32 GB, 6 GB on 16 GB.
+- In the patch only (runner, its five tests, its lines in `CALCULIX.md` and `run2/coord/README.md`): a second solve starts beside the first when
+  both careful peaks fit those 11.7 GB, the free memory of the moment and the PC's threads; else it waits, and nothing overtakes it.
+- Live, patched runner on its own queue: two reference solves took 5.2 s together, 10.6 s one after the other (measured), equal to the
+  stored results to 1e-5 of the field's maximum, and the `.frd` data the same together as alone.
+- **Not shown through the runner:** the larger pair (3.1 GB each) together. Free commit was too low, so the second one waited, as it
+  should; that pair ran together only in the direct bench, without the runner.
+- The 12 GB stop, start conditions, solver settings and cache keys are unchanged. `run2/selftest.py`: 158 of 158 with the patched runner,
+  before its last small edit (a running solve past its estimate counts at what it holds); no selftest covers the runner.
+Check first: in the patch, `room_beside` and the `away` lines of the main loop; in the branch, the 16 GB fixture (Decisions).
 
 ## Numbers
 | Quantity | Value | Limit / target | Label | Source |
@@ -44,6 +46,9 @@ Check first: `room_beside` and the `away` lines of the main loop in `winder_runn
 - The rule reads the free memory of the moment. A Python job or a `where="local"` solve that has just started and not yet grown is not seen,
   and `where="local"` skips the queue altogether. As before, the first solve starts without a memory check.
 - About 1 solve in 20 passes its careful peak; the 12 GB stop and the 4 GB of commit are what is left then.
+- 2026-12-31 Decided: the runner's part as a patch, as SOLVE-HOST did; why: the merge gate refuses a branch that touches `run2/`.
 
 ## Next steps
-The coordinator starts the runner again once merged (both `lanes` null in `runner_alive.json`, stop its `pid`): until then the old rule runs.
+1. Coordinator, from a coord worktree on main after this merges: `git apply docs/handoffs/_log/SOLVE-ROOM_run2.patch`, run
+   `tests/test_winder_compute.py` (33 pass) and `run2/selftest.py`, commit.
+2. Start the runner again: both `lanes` null in `runner_alive.json`, then stop its `pid`; the keeper starts the new one.
