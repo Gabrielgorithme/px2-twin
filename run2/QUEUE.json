@@ -279,10 +279,11 @@
    "spec": "run2/specs/KNOB-B-CAD.md",
    "acceptance": [
     "Backup made and checked; Tensioner and CableKnob saved with few named editable dimensions, within 0.02 mm of the solved shape; the M6 screw in, shoulder screw, washer and nut out, both sides.",
+    "The four drawn cables sit in the knob's groove, mid-height within 0.05 mm, on its floor, and touch nothing else: overlap with knob, bar and screw 0 in Load and Preload, both sides (Gabriel saw them clip on 31 December).",
     "The bow rebuilds with 0 errors and no new warning in Load and Preload; clearances listed; only the named files changed; the nut untouched.",
     "String sheet and order list agree with the new knob; one picture shows his CAD before and after in the views he chose from."
    ],
-   "est_h": 2.5,
+   "est_h": 3.5,
    "mem_class": "light",
    "test_budget_min": 10,
    "audit": "full"
@@ -304,6 +305,7 @@
    "spec": "run2/specs/CAD-RESYNC-KNOB.md",
    "acceptance": [
     "cad_stale clean, no picture marked older shape for bar, knob or screw; Effort rows on the saved shape, the shoulder screw's rows gone.",
+    "In the twin the cable lies in the knob's groove through the whole cycle, both sides, at most 0.1 mm inside the knob.",
     "Mass of the bow old against new; pins changed only through their test's own path, shown old against new."
    ],
    "est_h": 2,
