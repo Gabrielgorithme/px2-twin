@@ -443,6 +443,7 @@ def test_room_for_a_second_solve(runner, monkeypatch):
     assert not runner.room_beside(6.0, 6.0, 0.0, (28.0, 40.0), 8, 24)[0]    # both peaks within 11.7 GB
     assert not runner.room_beside(5.3, 5.3, 0.0, (20.0, 16.0), 8, 24)[0]    # 1.2 x 10.6 + 4 = 16.7 GB of commit
     assert runner.room_beside(5.3, 5.3, 3.0, (20.0, 16.0), 8, 24)[0]        # the first one holds 3 GB of it already
+    assert not runner.room_beside(5.3, 5.3, 8.0, (20.0, 25.0), 8, 24)[0]    # the first one has outgrown its estimate
     assert not runner.room_beside(5.3, 5.3, 0.0, (6.0, 25.0), 8, 24)[0]     # 0.5 x 10.6 + 1 = 6.3 GB of RAM
     assert not runner.room_beside(5.3, 5.3, 0.0, None, 8, 24)[0]
 

@@ -253,6 +253,7 @@ def room_beside(first_gb: float, second_gb: float, held_gb: float, mem: tuple[fl
     held_gb: what the first holds already; mem: memgate.free_memory_gb(); threads: of each solve."""
     if 2 * threads > cpus:
         return False, f"2 x {threads} threads are more than this PC's {cpus}"
+    first_gb = max(first_gb, held_gb)        # it may have passed its careful peak already
     top = memgate.beyond_reserve_gb()
     if first_gb + second_gb > top:
         return False, f"peaks {first_gb:.1f} + {second_gb:.1f} GB are over the {top:.1f} GB beyond this PC's reserve"
