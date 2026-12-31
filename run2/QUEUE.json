@@ -4655,6 +4655,65 @@
    "mem_class": "light",
    "test_budget_min": 5,
    "audit": "light"
+  },
+  {
+   "id": "FE-VIEW-SPEED",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 40,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/ws_v/a/test_va_boot.py px2_twin/web/3d/ws_v/a/test_ws_v_a.py",
+   "title": "The 3D view is as fast with stress colours on as before 14 December, same picture",
+   "spec": "run2/specs/FE-VIEW-SPEED.md",
+   "acceptance": [
+    "dmesh.sample_step_ratio <= 1.15 in five of five readings on the final code, median 1.05 or less or the reason why not; the limit and the way it is measured unchanged.",
+    "The lines that caused the slowdown are named, with the ratio with and without them.",
+    "Same picture before and after (pixel comparison of three views), every function of TWIN-CLEAN-UI kept."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 75
+  },
+  {
+   "id": "SOLVE-ROOM",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 35,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_winder_compute.py tests/test_solve_host.py",
+   "title": "A PC that solves for itself uses its memory: Python jobs above 6 GB and two solves at a time, with a reserve",
+   "spec": "run2/specs/SOLVE-ROOM.md",
+   "acceptance": [
+    "A Python job above 6 GB is accepted on a 32 GB PC up to a limit derived from its memory with a written reserve; a 16 GB PC behaves as before (existing cases unchanged).",
+    "Two reference solves run together on their own queue with results equal to the stored ones, time and memory given against one after the other; a second solve that does not fit waits. If it is not faster, one at a time is kept and said.",
+    "The 12 GB stop, solver settings and cache keys unchanged; CALCULIX.md agrees with the code; run2/selftest.py passes."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-HASH-2027",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "read",
+   "priority": 30,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_cad_stale.py tests/test_cad_sync.py",
+   "title": "The records know the CAD files saved by SolidWorks 2027, after a proof that no shape changed",
+   "spec": "run2/specs/CAD-HASH-2027.md",
+   "acceptance": [
+    "Each of the 81 files not measured on 31 December is compared old against new, or named with the reason why it could not be.",
+    "Only sources whose shape was shown equal get the new hash, by a script that refuses anything else; cad_stale before and after is in the handoff.",
+    "No CAD file changed; the nut's frozen hash is untouched and its comparison stands on its own page."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 20,
+   "audit": "full"
   }
  ]
 }
