@@ -8,7 +8,7 @@ $ErrorActionPreference = 'Continue'
 $held = Hold-Parent       # first of all: the shell that started this one may end any moment
 Remove-Item Env:GIT_CONFIG_PARAMETERS -ErrorAction SilentlyContinue
 $py = 'C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe'
-$swExe = 'C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe'
+$swExe = 'C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS (2)\SLDWORKS.exe'      # 2027, beside 2025 (Gabriel, 12-31)
 $log = Join-Path 'C:\PX2work\run2_state' $Log
 function Write-Log($m) { $line = (Get-Date -Format 's') + ' ' + $m; Add-Content -Path $log -Value $line -Encoding UTF8 }
 

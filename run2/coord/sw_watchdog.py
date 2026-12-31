@@ -94,7 +94,7 @@ HEARTBEAT_STALE_S = 120
 
 DEFAULT_SW_PY = os.path.join(os.path.expanduser("~"), "Documents", "GitHub", "GG-SolidWorks-MCP", "sw2025", ".venv",
                              "Scripts", "python.exe")
-DEFAULT_SW_EXE = r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe"
+DEFAULT_SW_EXE = r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS (2)\SLDWORKS.exe"
 
 
 # ------------------------------------------------------------------------------------------------ pure decision
@@ -267,10 +267,10 @@ def read_mcp_job_age(now: float) -> float | None:
 
 
 # 2025 (33) and 2027 (35) can be installed side by side; the plain name then means the newest one only, and a running
-# 2025 is not found under it. His real files are 2025, so that one comes first.
+# 2025 is not found under it. PX2 is on 2027 since 31 December (Gabriel), so that one comes first.
 SW_FIND = ("import win32com.client\n"
            "sw = None\n"
-           "for n in ('SldWorks.Application.33', 'SldWorks.Application.35', 'SldWorks.Application'):\n"
+           "for n in ('SldWorks.Application.35', 'SldWorks.Application.33', 'SldWorks.Application'):\n"
            "    try:\n"
            "        sw = win32com.client.GetActiveObject(n); break\n"
            "    except Exception: pass\n"
@@ -535,7 +535,7 @@ _FRAME = re.compile(r"^'\{[^}]*\}\s*(\S.*)$")
 
 def journal_dir() -> str:
     return os.environ.get("SW_JOURNAL_DIR") or os.path.join(os.environ.get("APPDATA", ""), "SolidWorks",
-                                                            "SOLIDWORKS 2025")
+                                                            "SOLIDWORKS 2027")
 
 
 def last_stack(text: str) -> tuple[list[str], int]:

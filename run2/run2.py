@@ -251,7 +251,7 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             # "" = none: CAD tasks then end on the refused MCP call. Needs Gabriel's OK (AGY_PORT.md section 4).
             "agy_cli_sw_settings": "",
             "sw_auto_restart": False,
-            "sw_exe": r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe",
+            "sw_exe": r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS (2)\SLDWORKS.exe",
             "sw_python": r"C:\Users\gabri\Documents\GitHub\GG-SolidWorks-MCP\sw2025\.venv\Scripts\python.exe",
             "sw_start_timeout_s": 240,
             # SolidWorks not answering within sw_start_timeout_s gets one more wait of this length before the task is
@@ -3275,10 +3275,10 @@ def cad_lock_files(cad_dir: str) -> list[str]:
 # RevisionNumber is a method with pywin32's generated wrappers and a plain string without them (its cache index in
 # %TEMP%\gen_py was emptied 12-23 16:34): the call then failed and a healthy SolidWorks was killed twice.
 # 2025 (33) and 2027 (35) can be installed side by side; the plain name then means the newest one only, and a running
-# 2025 is not found under it. His real files are 2025, so that one comes first.
+# 2025 is not found under it. PX2 is on 2027 since 31 December (Gabriel), so that one comes first.
 SW_FIND = ("import win32com.client\n"
            "sw = None\n"
-           "for n in ('SldWorks.Application.33', 'SldWorks.Application.35', 'SldWorks.Application'):\n"
+           "for n in ('SldWorks.Application.35', 'SldWorks.Application.33', 'SldWorks.Application'):\n"
            "    try:\n"
            "        sw = win32com.client.GetActiveObject(n); break\n"
            "    except Exception: pass\n"
@@ -3301,7 +3301,7 @@ def ensure_solidworks(settings: dict) -> tuple[bool, str]:
     Never force-kills SolidWorks when a dialog (#32770) or unsaved dirty document is open.
     """
     sw_py = settings.get("sw_python") or r"C:\Users\gabri\Documents\GitHub\GG-SolidWorks-MCP\sw2025\.venv\Scripts\python.exe"
-    sw_exe = settings.get("sw_exe") or r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe"
+    sw_exe = settings.get("sw_exe") or r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS (2)\SLDWORKS.exe"
     max_gb = float(settings.get("sw_max_mem_gb") or 0)
     probe = [sw_py, "-c", SW_PROBE]
     com_rev = ""

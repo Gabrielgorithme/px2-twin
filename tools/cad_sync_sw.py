@@ -52,7 +52,7 @@ def cast(obj, iface: str):
 
 
 # With 2025 (33) and 2027 (35) side by side the plain name means the newest one only.
-SW_NAMES = ("SldWorks.Application.33", "SldWorks.Application.35", "SldWorks.Application")
+SW_NAMES = ("SldWorks.Application.35", "SldWorks.Application.33", "SldWorks.Application")
 
 
 def connect():
