@@ -10,6 +10,7 @@ import { isSmallScreen, isSoftwareRenderer } from "./polish.js";
 import { FE_LIMB_KEY_PCT, limbFieldAt } from "./limb_load.js";
 import { tipsify } from "./tri_order.js";
 import { tipsifySteps } from "./tri_order.js"; // the same, in slices
+import { faceRange, sortFaces, sortFacesSteps } from "./tri_order.js"; // FE-VIEW-SPEED
 // TWIN-GAB5: a field that cannot follow the cycle's load says so plainly in the panel
 const FIXED_LOAD_NOTE = " · the colour is for this one fixed load: it does not follow the cycle";
 import { FE_MV_PINS, FE_MV_VERT_MAIN, FE_MV_VERT_PARS, FE_MV_WMAX, bindMoving, buildMovingSteps, movingTexels, mvU, setPins, uploadMovingSteps, uploadTextureSteps } from "./fe_moving.js";
@@ -272,7 +273,17 @@ export function* feClosedSteps(geom, tol = FE_CLOSED_TOL, crackTol = 1e-4) {
 // set it built a second program of that mode there: up to 3 more, by whether the closed check had ended before the draw.
 function feCullBefore(renderer, scene, camera, geometry, object) {
   const p = renderer.properties.get(this);
-  if (this.userData.feCull && p.currentProgram && p.__version === this.version) { this.side = THREE.FrontSide; object.onAfterRender = feCullAfter; }
+  if (this.userData.feCull && p.currentProgram && p.__version === this.version) { this.side = THREE.FrontSide; object.onAfterRender = feCullAfter; feSkipFace(camera, geometry, object); }
+}
+// FE-VIEW-SPEED: a plate's flat face that points away from the camera is not sent at all (tri_order.js sortFaces). Only
+// for a part whose back faces are skipped anyway, so the same pixels; three reads drawRange after onBeforeRender, and
+// feCullAfter puts it back (picking and the shadow pass see the whole mesh).
+const _inv = new THREE.Matrix4(), _cam = new THREE.Vector3();
+function feSkipFace(camera, geometry, object) {
+  const f = geometry.userData.feFaces, s = geometry.boundingSphere;
+  if (!f || !s || !camera.isPerspectiveCamera) return;
+  _cam.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(_inv.copy(object.matrixWorld).invert());
+  geometry.setDrawRange(...faceRange(f, geometry.index.count, _cam.x, _cam.y, _cam.z, _cam.distanceTo(s.center) + s.radius));
 }
 // renderer.compile for an FE mesh, noting the version as three's own draw does: the first draw takes this program and
 // skips the back faces already (the rim pixels of a double-sided first picture differ: fe_check.js 10c)
@@ -294,6 +305,7 @@ function feRecompile(mats) {
 }
 function feCullAfter(renderer, scene, camera, geometry, material) {
   if (material && material.userData?.feStress) material.side = THREE.DoubleSide;
+  if (geometry?.userData.feFaces) geometry.setDrawRange(0, Infinity);
 }
 // PLAY-FIRST-PULL-SMOOTH: true once the mesh is known to be closed. The first call starts the check in slices, and until
 // it is done the part is drawn double-sided (the same picture: the cull only saves the graphics card work); then
@@ -1052,18 +1064,23 @@ export class FEStressView {
         const fileIdx = isU32 ? new Uint32Array(idxBuf, 0, nTris * 3) : new Uint16Array(idxBuf, 0, nTris * 3);
         // TWIN-SPEED: the same triangles in vertex-cache order (2.78 -> 0.61 vertex shadings per triangle, the FE
         // frame's extra cost over the materials view from 10 to 1.5 ms in SwiftShader, 12-17); the picture is unchanged
-        const make = (idxArr) => {
+        // FE-VIEW-SPEED: then the flat faces first and last, so the one that points away can be left out (feSkipFace)
+        const make = (idxArr, faces) => {
           const geom = new THREE.BufferGeometry();
           geom.setAttribute("position", new THREE.BufferAttribute(pos, 3));
           geom.setIndex(new THREE.BufferAttribute(idxArr, 1));
           geom.computeBoundingSphere();
+          geom.userData.feFaces = faces;
           const rec = { geometry: geom, nVerts, nTris, key: dm.key, level };
           this.dmeshGeoms.set(key, rec);
           return rec;
         };
-        if (this.live) return make(await slices.run(tipsifySteps(fileIdx, nVerts))); // Play: a lever may be moving
+        if (this.live) { // Play: a lever may be moving
+          const cut = await slices.run(tipsifySteps(fileIdx, nVerts));
+          return make(cut, await slices.run(sortFacesSteps(cut, pos)));
+        }
         const idxArr = tipsify(fileIdx, nVerts);
-        return make(idxArr);
+        return make(idxArr, sortFaces(idxArr, pos));
       })
       .catch(() => null)
       .finally(() => this.dmeshLoading.delete(key));
