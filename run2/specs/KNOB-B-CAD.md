@@ -23,7 +23,9 @@ centre at R 9.0 on today's knob. DRYFIRE-PARTS-CAD raised the groove on 25 Decem
 4. Export, compare with the solved STEP within 0.02 mm. Clearances in Load and Preload and in both handle positions, the cable on the knob, the screw's head inside the arm.
 5. Then the real files, in one go: save, read back, 0 errors, 0 new warnings, nothing else changed. `NutV2.SLDPRT` is not opened for saving.
    **The four drawn cables go in the same save:** eye round the new knob's groove floor at the groove's mid-height (cord radius included), then a straight 3D line to the cam's track at the cam's own height, tangent at both ends,
-   no kink. The eye's height and radius follow the knob's named dimensions if that holds through a rebuild, else are written beside them as named dimensions. Then every drawn string against every knob, cam and guide it touches, Load and Preload: a clip that is left is named.
+   no kink. The eye's height and radius follow the knob's named dimensions if that holds through a rebuild, else are written beside them as named dimensions.
+   Keep it small (Gabriel, 31 December: "Knob doesn't need to be perfectly level with the cam post, a small height difference should be okay [...] Don't turn this into a mega task"): the groove stays at z 21, the cam's track at 21.22 to 21.25. No height
+   study. Hand estimate by the coordinator, assumed: up to 1 mm of difference is under 0.5 degree and about 40 N sideways in a dry fire; the knob goes no lower than z 21 because of the bar's rear edge, not because of the cable.
 6. Papers: the string sheet (cables 1.8 mm longer on the same pin, eye closed at 23.5, served length, table of sizes) and the order list (shoulder screws, washers and nuts out; the two M6 screws in, with the tightening).
 7. One picture, his CAD before against after, same views as the picture he chose from.
 
