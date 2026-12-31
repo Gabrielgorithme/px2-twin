@@ -1475,7 +1475,7 @@ def invoke_claude(settings: dict, role: str, tid: str, prompt: str, cwd: str, ti
                   info: dict | None = None, effort: str = "") -> tuple[int, dict, str, str]:
     exe = settings.get("claude_exe") or "claude"
     if isinstance(exe, str):
-        found = shutil.which(exe)
+        found = machine.find_claude(exe)
         if not found:
             return 127, {}, "claude executable not found", "ok"
         exe = [found]

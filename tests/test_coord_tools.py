@@ -466,3 +466,18 @@ def test_watch_keeps_what_it_said_over_a_restart_and_the_drop_list_lets_the_new_
     monkeypatch.setattr(rw, "sign_in", lambda: ("out", "sign-in: LOGGED OUT"))
     for line in rw.held_submitted(st, seen, {}) + [rw.sign_in_line({})]:
         assert line and not re.search(drop, f"RUN 10:34 {line}"), line
+
+
+def test_claude_is_found_where_its_installer_puts_it(tmp_path, monkeypatch):
+    """12-31: installed on the new PC, but its folder was not on the PATH: `up` said "sign-in end unknown"."""
+    coord = _load("coord")
+    find = coord.machine.find_claude
+    monkeypatch.setattr(coord.machine.shutil, "which", lambda n: None)
+    assert find("claude", str(tmp_path)) is None
+    exe = tmp_path / ".local" / "bin" / ("claude.exe" if os.name == "nt" else "claude")
+    exe.parent.mkdir(parents=True)
+    exe.write_bytes(b"")
+    assert find("claude", str(tmp_path)) == str(exe)
+    assert find("no-such-command-px2", str(tmp_path)) is None       # only claude itself is looked for there
+    monkeypatch.setattr(coord.machine.shutil, "which", lambda n: "C:/on/the/path/claude.exe")
+    assert find("claude", str(tmp_path)) == "C:/on/the/path/claude.exe"     # the PATH goes first
