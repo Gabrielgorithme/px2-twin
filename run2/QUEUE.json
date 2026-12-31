@@ -4735,6 +4735,26 @@
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
+  },
+  {
+   "id": "SOLVE-GUARD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 45,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_winder_compute.py tests/test_solve_host.py",
+   "title": "A solve on this PC looks at the free memory before it starts",
+   "spec": "run2/specs/SOLVE-GUARD.md",
+   "acceptance": [
+    "A where='local' solve and the runner's first solve wait until their careful peak fits the free memory (memgate's start conditions, unchanged); the line they print says what they wait for.",
+    "Two solves that start together do not count the same free memory twice; a crashed process leaves nothing blocked; no solve waits for good.",
+    "Cached solves and Winder solves behave as before; one real small solve each way equals its stored result; limits, solver settings and cache keys unchanged; CALCULIX.md agrees with the code."
+   ],
+   "est_h": 1.5,
+   "mem_class": "light",
+   "test_budget_min": 20,
+   "audit": "full"
   }
  ]
 }
