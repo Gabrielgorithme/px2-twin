@@ -268,7 +268,7 @@ at least 97 % of its peak within its own h of the new peak; a fillet-root peak w
 - **A solve here looks at the free memory first** (`where="local"`, SOLVE-GUARD) and starts once it fits (`memgate.wait_for_room`):
   the same two conditions, p = its careful peak + what every CalculiX already running here may still take (careful peak
   less what it holds; one that gave no careful peak counts at what it holds). The peak is guessed as for the queue
-  (`ccx.predict`, `careful_peak`). One process at a time looks and starts, so two that start together count each other.
+  (`ccx.predict`, `careful_peak`), at least 1.5 GB. One process at a time looks and starts, so two that start together count each other.
   - It says so: "solve <name> waits for memory: needs ..., free ...", again every 5 min. A cached result never waits.
   - Never for good: after 15 min with nothing else solving, its expected peak is enough; after 60 min it ends with an error.
 - Threads, for each solve: `PX2_FE_THREADS`, else `solve_threads` in `C:/PX2work/local.json`, else 4.

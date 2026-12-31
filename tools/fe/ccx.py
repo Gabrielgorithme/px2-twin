@@ -671,6 +671,7 @@ def _run_local(exe: str, d: Path, job: str, threads: int, timeout_s: float, care
                     return f"CCX_MEMORY {pk} pc={pc}"
                 if time.time() - t0 > timeout_s:
                     p.kill()
+                    p.wait()
                     return f"CCX_TIMEOUT pc={pc}"
                 time.sleep(0.1)
         except psutil.Error:
@@ -851,6 +852,7 @@ def _winder_size_check(n_nodes: int | None) -> None:
 SHORT_S = 300.0
 OVERRUN_S = 2 * SHORT_S                      # a "short" job that took longer than this was clearly wrongly estimated
 CAREFUL = {"inp size, linear": 1.8, "inp size, nonlinear": 2.7, "last run": 1.7, "declared": 1.6}   # careful_peak
+CAREFUL_MIN_GB = 1.5                         # CalculiX takes 1.16 to 1.25 GB here for the smallest solves (8 threads, 12-31)
 DONE_RE = re.compile(r"solve done  \S+: ([A-Za-z0-9_\-]+)\.inp in [\d.]+s -> CCX_DONE 0 (\d+) (\d+)")
 
 
@@ -899,9 +901,9 @@ def predict(req: dict, name: str, size_bytes: int, history: dict) -> tuple[float
 
 def careful_peak(peak_gb: float, how: str) -> float:
     """The peak a solve counts with on this PC: about the 95th percentile of real / expected peak, never
-    above the stop of one solve. how: predict()'s."""
+    above the stop of one solve nor under what the smallest one takes. how: predict()'s."""
     f = next((v for k, v in CAREFUL.items() if k in how), max(CAREFUL.values()))
-    return min(WINDER_MAX_GB, f * peak_gb)
+    return min(WINDER_MAX_GB, max(CAREFUL_MIN_GB, f * peak_gb))
 
 
 def run_here(inp: Path, timeout_s: float, careful_gb: float, expected_gb: float, say=memgate._say) -> str:

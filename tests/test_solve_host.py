@@ -363,6 +363,7 @@ def test_a_local_solve_is_estimated_like_the_runners(tmp_path, monkeypatch):
         return seen[-1]
     assert ask(n_nodes=100_000, nonlinear=False) == pytest.approx((1.8 * 2.3, 2.3))
     assert ask(n_nodes=100_000, nonlinear=True) == pytest.approx((2.7 * 3.1, 3.1))
+    assert ask(n_nodes=1_000, nonlinear=False) == pytest.approx((1.5, 0.023))       # what the smallest solve takes here
     (tmp_path / "no_runner.log").write_text(f"[t] solve done  1_2_ab: job.inp in 9.0s -> CCX_DONE 0 {2 * 2**30} 9000\n", encoding="utf-8")
     assert ask(n_nodes=100_000, nonlinear=True) == pytest.approx((3.4, 2.0))
     assert ask(n_nodes=900_000, nonlinear=True) == pytest.approx((3.4, 2.0))
