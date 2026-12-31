@@ -22,9 +22,10 @@ PROBE = ("import sys; sys.path.insert(0, sys.argv[1]); import browser_lock as bl
 
 @pytest.fixture(autouse=True)
 def _one_browser_at_a_time(monkeypatch):
-    """The tests below are about the lock with one slot, also in a suite that run2 gives several; the tests of the
-    slots set their own number."""
+    """The tests below are about the lock with one slot and no merge priority, also in a suite that run2 gives several
+    slots or, for a merge, the priority; the tests of the slots and of the priority set their own."""
     monkeypatch.delenv(bl.SLOTS_ENV, raising=False)
+    monkeypatch.delenv(bl.PRIORITY_ENV, raising=False)
 
 
 def _env(lock: Path | str) -> dict:

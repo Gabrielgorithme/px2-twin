@@ -32,6 +32,7 @@ turn comes, on the CPU they were calibrated on.
 
 from __future__ import annotations
 
+import itertools
 import os
 import sys
 import tempfile
@@ -51,6 +52,7 @@ _mutex = threading.Lock()   # guards the per-process state below
 _depth = 0                  # re-entrancy count of this process
 _fh = None                  # the open lock file while this process holds the lock
 _more: list = []            # the other slots' open files, held by a test that runs alone
+_marks = itertools.count()  # part of a marker's name: the clock can give two markers the same time
 
 
 def lock_path() -> Path | None:
@@ -130,7 +132,7 @@ class PriorityMark:
     def __init__(self, path: Path):
         d = prio_dir(path)
         d.mkdir(parents=True, exist_ok=True)
-        self.file = d / f"{os.getpid()}-{threading.get_ident()}-{time.time_ns()}.mk"
+        self.file = d / f"{os.getpid()}-{threading.get_ident()}-{time.time_ns()}-{next(_marks)}.mk"
         self._fh = open(self.file, "a+b")
         if not _try_lock(self._fh):  # a fresh, unique file: cannot be held by anyone else
             self._fh.close()
