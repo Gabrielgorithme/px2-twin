@@ -2,7 +2,15 @@
 
 ## Result (session 1, 2026-12-31)
 Status: ready.
-@RESULT@
+On a PC that solves for itself, a second solve now starts beside the first when both careful peaks fit installed RAM less a 20 GB reserve
+(11.7 GB on 32 GB), the free memory of the moment and the PC's threads; else it waits, and nothing overtakes it. Never three. A Python job
+may take the same 11.7 GB (was 6). A 16 GB PC keeps 6 GB and one solve at a time.
+Shown live with my own runner on my own queue: two reference solves took 5.2 s together, 10.6 s one after the other (measured), results
+equal to the stored ones to 1e-5 of the field's maximum or better, and the `.frd` data the same together as alone.
+**Not shown through the runner:** the larger pair (3.1 GB each) running together. The PC never had the free commit it needs, so the second one
+waited, as it should; that pair ran together only in the direct bench, without the runner.
+The 12 GB stop, start conditions, solver settings and cache keys are unchanged. `run2/selftest.py`: 158 of 158, run as four parts at once.
+Check first: `room_beside` and the `away` lines of the main loop in `winder_runner.py`, and the 16 GB fixture (Decisions).
 
 ## Numbers
 | Quantity | Value | Limit / target | Label | Source |
@@ -12,9 +20,12 @@ Status: ready.
 | Most a Python job may take | 11.7 GB (32 GB PC), 6 GB (16 GB PC) | installed less 20 GB, never under 6 | rule | `tools/fe/memgate.py` `local_max_gb` |
 | `resync_riser_shot`, `_latched` alone (110 060 nodes, 8 threads) | 10 to 11 s, 3.09 / 3.10 GB each | 12 GB stop | measured | `ccx._run_local` |
 | Both, direct, no runner, two repeats | 21.1 and 20.6 s one after the other; 10.8 and 11.1 s together | faster | measured | same |
-@LIVE@
-| Peak here / last peak in the old PC's log, 6 solves | 1.13 to 1.35 | factor 1.7 | measured | 8 threads here |
-| Peak here / guess by size | linear 1.22 to 1.64 (5 solves), nonlinear 1.49 (1 solve) | factors 1.8, 2.7 | measured | three more nonlinear ones passed my 60 s cap: no peak |
+| `dh_down_60`, `dh_side_60` (about 83 600 nodes), my runner | 10.6 s one after the other, 5.2 s together; 2.09 / 2.10 GB each both ways | faster | measured | keys `4e2b1addc17b199a`, `61612c1416044461` |
+| Same pair, less memory free | the second waited 3 s (needed 12.5 GB of commit, 11.9 free), then ran beside: 7.0 s against 10.3 s | waits | measured | same |
+| Riser pair, my runner | 22.9 s one after the other; second waited (needed 16.6 GB of commit, 9.3 free): 23.3 s | waits | measured | keys `f6c9030001393b6a`, `3d79c53193b349fb` |
+| Largest difference to the stored fields, 4 solves | displacement 8.4e-6, stress 1.5e-6 of the field's maximum; peak von Mises equal to 4 decimals | equal | measured | `fields.npz` of those keys |
+| Peak here / last peak in the old PC's log, 8 solves | 1.13 to 1.60 | factor 1.7 | measured | 8 threads here |
+| Peak here / guess by size | linear 1.09 to 1.64 (7 solves), nonlinear 1.49 (1 solve) | factors 1.8, 2.7 | measured | three more nonlinear ones passed my 60 s cap: no peak |
 | 95th percentile real / expected peak, runner log 12-06 to 12-30 | declared 1.59, last run 1.72, linear 1.75, nonlinear 2.64 | factors 1.6, 1.7, 1.8, 2.7 | measured | 432, 810, 620, 303 solves |
 
 ## Decisions
