@@ -1,37 +1,73 @@
 {
  "label": "computed by hand; strengths assumed",
- "tolerances": {
-  "seat_D": 0.1,
-  "blind": 0.1,
-  "neck": 0.1,
-  "spigot_hole": 0.05,
-  "foot": 0.05
- },
  "chosen": {
-  "seat_D": 13.6,
   "screw": "M6 x 10 ISO 10642",
+  "dims": {
+   "arm": [
+    10.0,
+    0.05,
+    0.05
+   ],
+   "seat_D": [
+    13.6,
+    0.1,
+    0.1
+   ],
+   "top": [
+    4.5,
+    0.1,
+    0.1
+   ],
+   "spigot": [
+    5.4,
+    0.05,
+    0.0
+   ],
+   "bore": [
+    1.4,
+    0.1,
+    0.1
+   ],
+   "hole": [
+    8.6,
+    0.05,
+    0.05
+   ]
+  },
   "head_inside_the_arm_mm": [
    0.03,
    0.48
   ],
   "screw_end_z": [
-   18.74,
-   19.77
+   18.69,
+   19.82
   ],
-  "full_thread_to_z": 19.9,
-  "spare_thread_past_the_screw_mm": 0.13,
+  "point_end": {
+   "full_thread_to_z": 19.95,
+   "spare_mm": 0.13
+  },
+  "head_end": {
+   "knob_thread_starts_z": [
+    14.9,
+    15.15
+   ],
+   "head_cone_ends_z": 12.9,
+   "unthreaded_under_the_head_allowed_mm": 2.0,
+   "the_standard_allows_mm": 3.0,
+   "spare_mm": -1.0
+  },
   "metal_under_the_top_mm": [
-   1.2,
+   1.1,
    1.3
   ],
   "engaged_full_thread_mm": {
-   "least": 1.64,
-   "usual": 3.25
+   "least": 1.54,
+   "usual": 3.26
   },
   "strips_at_N": {
    "least": {
-    "knob": 8956,
-    "screw": 11853
+    "knob": 8410,
+    "screw": 11130
    },
    "usual": {
     "knob": 17776,
@@ -40,44 +76,253 @@
   },
   "u_strip_knob": {
    "least": {
-    "clamp, highest of the 4 N·m band": 0.47,
-    "clamp, highest of the 5 N·m band": 0.58
+    "4 N·m, highest clamp with the dry fire": 0.51,
+    "5 N·m, highest clamp": 0.62
    },
    "usual": {
-    "clamp, highest of the 4 N·m band": 0.24,
-    "clamp, highest of the 5 N·m band": 0.29
+    "4 N·m, highest clamp with the dry fire": 0.24,
+    "5 N·m, highest clamp": 0.29
+   }
+  }
+ },
+ "bore_at_its_maximum_1_9": {
+  "screw": "M6 x 10 ISO 10642",
+  "dims": {
+   "arm": [
+    10.0,
+    0.05,
+    0.05
+   ],
+   "seat_D": [
+    13.6,
+    0.1,
+    0.1
+   ],
+   "top": [
+    4.5,
+    0.1,
+    0.1
+   ],
+   "spigot": [
+    5.4,
+    0.05,
+    0.0
+   ],
+   "bore": [
+    1.9,
+    0.1,
+    0.0
+   ],
+   "hole": [
+    8.6,
+    0.05,
+    0.05
+   ]
+  },
+  "head_inside_the_arm_mm": [
+   0.03,
+   0.48
+  ],
+  "screw_end_z": [
+   18.69,
+   19.82
+  ],
+  "point_end": {
+   "full_thread_to_z": 19.95,
+   "spare_mm": 0.13
+  },
+  "head_end": {
+   "knob_thread_starts_z": [
+    15.4,
+    15.55
+   ],
+   "head_cone_ends_z": 12.9,
+   "unthreaded_under_the_head_allowed_mm": 2.5,
+   "the_standard_allows_mm": 3.0,
+   "spare_mm": -0.5
+  },
+  "metal_under_the_top_mm": [
+   1.1,
+   1.3
+  ],
+  "engaged_full_thread_mm": {
+   "least": 1.14,
+   "usual": 2.76
+  },
+  "strips_at_N": {
+   "least": {
+    "knob": 6226,
+    "screw": 8239
+   },
+   "usual": {
+    "knob": 15045,
+    "screw": 19911
    }
   },
-  "shear_area_mm2_per_mm": {
-   "knob": 16.5,
-   "screw": 11.6
+  "u_strip_knob": {
+   "least": {
+    "4 N·m, highest clamp with the dry fire": 0.69,
+    "5 N·m, highest clamp": 0.84
+   },
+   "usual": {
+    "4 N·m, highest clamp with the dry fire": 0.29,
+    "5 N·m, highest clamp": 0.35
+   }
+  }
+ },
+ "bore_2_4_clears_any_standard_screw_not_chosen": {
+  "screw": "M6 x 10 ISO 10642",
+  "dims": {
+   "arm": [
+    10.0,
+    0.05,
+    0.05
+   ],
+   "seat_D": [
+    13.6,
+    0.1,
+    0.1
+   ],
+   "top": [
+    4.5,
+    0.1,
+    0.1
+   ],
+   "spigot": [
+    5.4,
+    0.05,
+    0.0
+   ],
+   "bore": [
+    2.4,
+    0.1,
+    0.1
+   ],
+   "hole": [
+    8.6,
+    0.05,
+    0.05
+   ]
+  },
+  "head_inside_the_arm_mm": [
+   0.03,
+   0.48
+  ],
+  "screw_end_z": [
+   18.69,
+   19.82
+  ],
+  "point_end": {
+   "full_thread_to_z": 19.95,
+   "spare_mm": 0.13
+  },
+  "head_end": {
+   "knob_thread_starts_z": [
+    15.9,
+    16.15
+   ],
+   "head_cone_ends_z": 12.9,
+   "unthreaded_under_the_head_allowed_mm": 3.0,
+   "the_standard_allows_mm": 3.0,
+   "spare_mm": -0.0
+  },
+  "metal_under_the_top_mm": [
+   1.1,
+   1.3
+  ],
+  "engaged_full_thread_mm": {
+   "least": 0.54,
+   "usual": 2.26
+  },
+  "strips_at_N": {
+   "least": {
+    "knob": 2949,
+    "screw": 3903
+   },
+   "usual": {
+    "knob": 12315,
+    "screw": 16297
+   }
+  },
+  "u_strip_knob": {
+   "least": {
+    "4 N·m, highest clamp with the dry fire": 1.46,
+    "5 N·m, highest clamp": 1.76
+   },
+   "usual": {
+    "4 N·m, highest clamp with the dry fire": 0.35,
+    "5 N·m, highest clamp": 0.42
+   }
   }
  },
  "KNOB_LOOK_M6x12": {
-  "seat_D": 12.8,
   "screw": "M6 x 12 ISO 10642",
+  "dims": {
+   "arm": [
+    10.0,
+    0.05,
+    0.05
+   ],
+   "seat_D": [
+    12.8,
+    0.1,
+    0.1
+   ],
+   "top": [
+    4.5,
+    0.1,
+    0.1
+   ],
+   "spigot": [
+    5.8,
+    0.05,
+    0.0
+   ],
+   "bore": [
+    2.3,
+    0.1,
+    0.1
+   ],
+   "hole": [
+    9.0,
+    0.05,
+    0.05
+   ]
+  },
   "head_inside_the_arm_mm": [
    -0.37,
    0.08
   ],
   "screw_end_z": [
-   20.34,
-   21.37
+   20.29,
+   21.42
   ],
-  "full_thread_to_z": 19.9,
-  "spare_thread_past_the_screw_mm": -1.47,
+  "point_end": {
+   "full_thread_to_z": 19.95,
+   "spare_mm": -1.47
+  },
+  "head_end": {
+   "knob_thread_starts_z": [
+    15.4,
+    15.65
+   ],
+   "head_cone_ends_z": 12.5,
+   "unthreaded_under_the_head_allowed_mm": 2.9,
+   "the_standard_allows_mm": 3.0,
+   "spare_mm": -0.1
+  },
   "metal_under_the_top_mm": [
-   1.2,
+   1.1,
    1.3
   ],
   "engaged_full_thread_mm": {
-   "least": 2.74,
+   "least": 2.64,
    "usual": 4.36
   },
   "strips_at_N": {
    "least": {
-    "knob": 14963,
-    "screw": 19802
+    "knob": 14417,
+    "screw": 19080
    },
    "usual": {
     "knob": 23783,
@@ -86,17 +331,22 @@
   },
   "u_strip_knob": {
    "least": {
-    "clamp, highest of the 4 N·m band": 0.28,
-    "clamp, highest of the 5 N·m band": 0.35
+    "4 N·m, highest clamp with the dry fire": 0.3,
+    "5 N·m, highest clamp": 0.36
    },
    "usual": {
-    "clamp, highest of the 4 N·m band": 0.18,
-    "clamp, highest of the 5 N·m band": 0.22
+    "4 N·m, highest clamp with the dry fire": 0.18,
+    "5 N·m, highest clamp": 0.22
    }
-  },
-  "shear_area_mm2_per_mm": {
-   "knob": 16.5,
-   "screw": 11.6
+  }
+ },
+ "hand_check": {
+  "mounted_distance_plus_r_at_least_mm": 4.55,
+  "limit_mm": 4.5,
+  "spare_mm": 0.05,
+  "longest_screw_deepest_head": {
+   "gap_at_the_blind_end": 3.94,
+   "allowed": 4.02
   }
  },
  "same_with_118_deg_drill_point": {

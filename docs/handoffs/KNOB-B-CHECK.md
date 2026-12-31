@@ -1,8 +1,9 @@
 # KNOB-B-CHECK: knob B is ready to draw, with a shorter screw, a deeper seat and a close fit
 
-## Result (session 1, 2026-12-31)
+## Result (session 2, 2026-12-31: screw and thread redone after the audit)
 Status: ready. No CAD file changed. Dimensions with tolerances and STEP files: `docs/dryfire/knob_b/README.md`.
-- **Screw: M6 x 10 (ISO 10642), not x 12.** At the worst mix of tolerances 0.13 mm of thread is left past its end, and 1.2 mm of metal under the knob's top, at every knob size. The hole's floor is flat, cut with his 4 mm end mill; a drill point does not fit.
+- **Screw: M6 x 10 (ISO 10642), not x 12.** The blind end is safe by its dimensions: 0.13 mm of thread left past the screw at the worst mix, arm's thickness included, and at least 1.1 mm of metal under the top.
+- **The head end is not safe for every screw the standard allows.** It lets 3 mm under the head go without full thread; the knob takes 2.0 at worst. So each bought screw gets a hand check (README): spigot's end to head, at most 4.5 mm less the head's depth in its seat. Cure: deepen the free bore from 1.4 to 1.9 at most (takes 2.5 mm), else another screw.
 - **New find: a real M6 head is wider than KNOB-LOOK drew it.** In its 12.8 seat it would stand up to 0.37 below the arm. The seat is now D13.6: head 0.03 to 0.48 inside.
 - **Joint holds in a dry fire (5050 N) on two meshes:** hole's edge u 0.78 (0.79 at the lowest clamp), knob 0.76 (0.80 at the largest size), screw 0.58.
 - **The fit matters:** the spigot is cut to its hole, 0.03 mm of play at most (knob u 0.85). With 0.06 one spot at the first thread goes over yield (508 MPa). Tighten to **4 N·m**, not 5: at 4.9 kN of clamp that spot reads u 0.92.
@@ -48,19 +49,24 @@ Everywhere else on B's bar with ringing: 0.75 or less (corner's top, cable down)
 
 | Thread and room | Value | Label |
 |---|---|---|
-| Thread holding: least / usual | 1.6 / 3.3 mm | computed |
-| Pull that strips the knob's thread: least / usual | 9.0 / 17.8 kN, against 4.2 at the top of the 4 N·m band: u 0.47 at worst | computed, strengths assumed |
+| Thread holding, bore 1.4 / at its maximum 1.9: least | 1.54 / 1.14 mm (usual 3.26 / 2.76) | computed |
+| Pull that strips the knob's thread, least: bore 1.4 / 1.9 | 8.4 / 6.2 kN, against 4.3 (top of the 4 N·m band with the dry fire): u 0.51 / 0.69 | computed, strengths assumed |
+| Spare past the screw's end, worst | 0.13 mm | computed |
+| Unthreaded length under the head it can take, worst: bore 1.4 / 1.9 | 2.0 / 2.5 mm, standard allows 3.0 | computed |
+| Metal under the top: worst / nominal | 1.1 / 1.3 mm | computed |
 | Largest knob, D22 rim: nearest part at rest / over the cycle | 15.0 / 13.7 mm (5x33 dowel, pulling away after latching) | simulated, 502 samples |
 | Its cable's eye | 13.5 / 12.9 mm | same |
 | Weight a side: smallest / largest knob / whole bar | 4.6 / 5.5 / 78.8 g | computed |
 
 ## Decisions
-1. 2026-12-31 Decided: M6 x 10 with a flat hole floor; alternatives x 12 (1.5 mm too long at worst), a 118 degree drill point (full thread ends 1 mm short); why: only one that clamps at every tolerance.
+1. 2026-12-31 Decided: M6 x 10 with a flat hole floor; alternatives x 12 (1.5 mm too long at worst), a 118 degree drill point (full thread ends 1 mm short); why: the only one that clears the blind end at every tolerance. The head end needs decision 7.
 2. 2026-12-31 Decided: seat D13.6 and spigot hole 5.6 deep, not 12.8 and 6.0; why: ISO 10642's head gauge is 13.44; the shallower hole keeps the metal between them.
-3. 2026-12-31 Decided: thread starts 1.4 from the spigot's end (was 2.3); why: a shorter screw needs the length, and the stresses are the same (`P_neck155`).
+3. 2026-12-31 Decided: thread starts 1.4 from the spigot's end (was 2.3), 1.9 at most; why: a shorter screw needs the length.
 4. 2026-12-31 Decided: spigot fitted to its hole by hand (play 0.01 to 0.03) and 4 N·m; tried a bevel at the first thread: worse; why: play and extra clamp both load the first thread. 4 N·m gives 2.8 to 4.2 kN (K 0.24 to 0.16 assumed).
 5. 2026-12-31 Decided: groove stays at z 21; tried 21.2, inside the same outline: level cable 0.84, but 0.88 with the cable down. No gain.
 6. 2026-12-31 Decided: the thicker bar is reported, not applied: the coordinator kept the body plates on 12-30, and it is a new CAD change.
+7. 2026-12-31 Decided: a measured limit on the bought screw, with a deeper bore as its cure; alternative: a 2.4 bore that takes every standard screw; why: that could leave 0.5 mm of thread (u 1.46), this keeps u 0.69 at worst.
+8. 2026-12-31 Decided: spigot length 0/-0.05 (was -0.1), tap hole +-0.05 (was 0.1), arm 10.0 +-0.05 at the knob; why: with the old ones the metal under the top was 1.0 at worst, with nothing to spare.
 
 Not solved: the arm touching the body's plate in a dry fire (known from TENSIONER-EDGE-CAD), the screw's hex socket, loosening over many shots.
 

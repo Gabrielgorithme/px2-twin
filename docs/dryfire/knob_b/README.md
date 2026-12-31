@@ -24,14 +24,15 @@ Heights on the knob are from its foot (the face that sits on the arm), up positi
 | Foot | floor + 1.0 (D17.6 to D20.0) | +-0.1 | |
 | Groove | R1.5, middle at +2.0 | +-0.05 | his T-cutter D6 R1.5, one pass |
 | Top | +4.5, edge 0.3 x 45 deg | +-0.1 | as on the picture |
-| Spigot | D13.0, 5.4 long, end broken 0.7 x 45 deg | **cut to its hole: 0.01 to 0.03 play on the diameter**; length 0 / -0.1 | more play makes the screw carry the cable; it must not touch the hole's floor |
+| Spigot | D13.0, 5.4 long, end broken 0.7 x 45 deg | **cut to its hole: 0.01 to 0.03 play on the diameter**; length 0 / **-0.05** | more play makes the screw carry the cable; it must not touch the hole's floor |
 | Spigot's root | R0.4 | 0 / -0.1 | clears the hole's 0.6 edge break |
-| Free bore for the screw | D6.4, from the spigot's end, 1.4 deep | +-0.1 | lets the screw bend |
-| Tap hole | D5.0, **flat floor**, 8.6 deep from the spigot's end | +-0.1 | 1.3 mm of metal left under the top, 1.2 at worst |
-| Thread | M6, full to at least 6.3 from the spigot's end | | longest screw reaches 6.2 |
+| Free bore for the screw | D6.4, from the spigot's end, 1.4 deep; **1.9 at most** if the bought screw needs it (hand check below) | +-0.1; the 1.9 is 0 / -0.1 | room for the part under the screw's head that has no thread |
+| Tap hole | D5.0, **flat floor**, 8.6 deep from the spigot's end | **+-0.05** | 1.3 mm of metal left under the top, 1.1 with top, spigot and hole all at their worst |
+| Thread | M6, full to at least 6.35 from the spigot's end | | longest screw reaches 6.22, in the thinnest arm |
 
 | Bar (`Tensioner`), each side | Size | Tolerance | Why |
 |---|---|---|---|
+| Arm's thickness at the knob | 10.0 | +-0.05 | a thinner arm lets the screw reach further into the knob, one for one |
 | Hole, from above | D13.0, 5.6 deep, floor corner R0.5 | D +0.05 / 0; depth +-0.05 | cut first; the spigot is fitted to it |
 | Its upper edge | 0.6 x 45 deg | +-0.1 | under the knob's foot, hidden |
 | Through hole | D6.4 | +-0.1 | |
@@ -44,4 +45,13 @@ From below, in the set-up that makes the spigot: his 4 mm flat end mill (T40, 12
 Tap with a bottoming tap (lead of 2 threads at most), stopped 0.2 off the floor.
 **Fit:** mill the bar's hole first. Then take the spigot down 0.01 at a time until it slides in by hand without a shake. It goes the same way for a bigger knob later.
 A 45 degree bevel at the start of the thread was tried and is worse in the model: leave the step square, or break it by 0.1 only.
-**Check before fitting:** turn the bought screw into the knob alone by hand. It has to go 6.3 mm past the spigot's end. If it stops earlier, tap again or shorten the screw's point.
+
+## Check each bought screw by hand, before fitting
+ISO 10642 lets a short screw stay without full thread for up to 3 mm under its head. The knob as drawn takes 2.0 mm at the worst mix of tolerances, so a screw within the standard can jam there before it clamps. The blind end is safe by its dimensions; the head end needs this check.
+1. Lay the screw in the bar's seat, without the knob. Measure how deep its flat face sits below the arm's underside: `r`, 0 to 0.5.
+2. Turn the screw into the knob alone, by hand, until it stops. Measure from the spigot's end to the head's flat face: `gap`.
+3. **`gap` must be 4.5 - r or less.** Then the screw clamps with at least 0.05 to spare.
+
+If `gap` is too big, see which end stopped it:
+- The plain part under the head has reached the thread: deepen the D6.4 bore by what is missing, **to 1.9 at most**, and check again. Still too big: use another screw. Never go deeper: a bore that takes every screw of the standard (2.4) could leave only 0.5 mm of thread, and that strips (u 1.46).
+- The point has reached the end of the thread: tap again, closer to the floor.
