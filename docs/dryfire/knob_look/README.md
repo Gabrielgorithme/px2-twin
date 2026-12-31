@@ -8,13 +8,14 @@ Frame B, mm. Arm z 9 to 19, plate top z 23, cable z 21: the cable's height and t
 | `model.py`, `results.json` | both shapes and their solves at 5050 N (half bar, mirror plane; hold and rope load of `docs/dryfire/parts`) |
 | `ring.py`, `ring.json` | dry fires with ringing, today's bar as control |
 | `shotcount.py`, `shot.json` | normal shots, fatigue at the low rear edge |
+| `edges.py`, `edges.json` | B's contact edges, both meshes |
 | `takeup.py`, `takeup.json` | cable take-up, room for the cutter |
 | `export.py`, `export.json`, `*.step` | STEP drafts and grams |
 | `picture.py` | `docs/cards/KNOB-LOOK_shapes.png` |
 
 ## Shapes
 **A, one piece.** Post on the arm, groove floor D16.6 (up to 19.0 for a longer cable), rim 3 wider, top z 23.5, R0.5 at its foot, no hole in the arm. Whole height 14.5, bar in 15 mm stock with 0.25 to skim on each side.
-**B, separate knob.** Same groove and top. Spigot D13 x 5.8 in a D13 hole 6 deep (0.02 play on the diameter), foot D17.6. From below an M6 x 12 countersunk screw (ISO 10642), its head 0.4 inside the arm. The knob is bored D6.4 up to z 15.5 and threaded above it, so the screw is free over 3 mm.
+**B, separate knob.** Same groove and top. Spigot D13 x 5.8 in a D13 hole 6 deep (0.02 play on the diameter), foot D17.6. From below an M6 x 12 countersunk screw (ISO 10642, class 10.9 or 12.9, not 8.8), its head 0.4 inside the arm. The knob is bored D6.4 up to z 15.5 and threaded above it, so the screw is free over 3 mm.
 
 ## What was tried on the way (one density, 5050 N, MPa of 460)
 | Version | Worst spot | Verdict |
@@ -29,7 +30,7 @@ Frame B, mm. Arm z 9 to 19, plate top z 23, cable z 21: the cable's height and t
 | B, spigot D10 x 5, thread right under the foot | screw 891, seat 856 | fails; its load also leaned 244 N up (model fault, mended after it) |
 | B, spigot D12 x 5 | seat's edge 570, screw 531 | fails at the seat |
 | B, spigot D13 x 6 | seat's edge 511, screw 590 | fails at the seat |
-| **B, same with a free length for the screw and the seat's edge broken** | see the handoff | holds |
+| **B, same with a free length for the screw and the seat's edge broken** | hole's top edge 279, finer 365 at one contact node (element average 256 / 269); knob 297 / 326; screw 510 / 638 of 940 | u 0.79, holds |
 
 The post's groove depends on how the cable is taken to press. The table uses pressure over the whole groove, which lifts the rim most. Pressed as in the solves of today's knob (only the band both sides of the groove share), D16.6 reads 290 and D15.0 319: u 0.63 and 0.69.
 
