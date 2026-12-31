@@ -40,11 +40,11 @@
   },
   "u_strip_knob": {
    "least": {
-    "clamp, nominal": 0.48,
+    "clamp, highest of the 4 N·m band": 0.47,
     "clamp, highest of the 5 N·m band": 0.58
    },
    "usual": {
-    "clamp, nominal": 0.24,
+    "clamp, highest of the 4 N·m band": 0.24,
     "clamp, highest of the 5 N·m band": 0.29
    }
   },
@@ -86,11 +86,11 @@
   },
   "u_strip_knob": {
    "least": {
-    "clamp, nominal": 0.29,
+    "clamp, highest of the 4 N·m band": 0.28,
     "clamp, highest of the 5 N·m band": 0.35
    },
    "usual": {
-    "clamp, nominal": 0.18,
+    "clamp, highest of the 4 N·m band": 0.18,
     "clamp, highest of the 5 N·m band": 0.22
    }
   },

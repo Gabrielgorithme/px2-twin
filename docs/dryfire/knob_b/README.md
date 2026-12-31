@@ -24,7 +24,7 @@ Heights on the knob are from its foot (the face that sits on the arm), up positi
 | Foot | floor + 1.0 (D17.6 to D20.0) | +-0.1 | |
 | Groove | R1.5, middle at +2.0 | +-0.05 | his T-cutter D6 R1.5, one pass |
 | Top | +4.5, edge 0.3 x 45 deg | +-0.1 | as on the picture |
-| Spigot | D13.0, 5.4 long, end broken 0.7 x 45 deg | D -0.01 / -0.04; length 0 / -0.1 | must not touch the hole's floor |
+| Spigot | D13.0, 5.4 long, end broken 0.7 x 45 deg | **cut to its hole: 0.01 to 0.03 play on the diameter**; length 0 / -0.1 | more play makes the screw carry the cable; it must not touch the hole's floor |
 | Spigot's root | R0.4 | 0 / -0.1 | clears the hole's 0.6 edge break |
 | Free bore for the screw | D6.4, from the spigot's end, 1.4 deep | +-0.1 | lets the screw bend |
 | Tap hole | D5.0, **flat floor**, 8.6 deep from the spigot's end | +-0.1 | 1.3 mm of metal left under the top, 1.2 at worst |
@@ -32,14 +32,16 @@ Heights on the knob are from its foot (the face that sits on the arm), up positi
 
 | Bar (`Tensioner`), each side | Size | Tolerance | Why |
 |---|---|---|---|
-| Hole, from above | D13.0, 5.6 deep, floor corner R0.5 | D +0.02 / 0; depth +-0.05 | play 0.01 to 0.06 on the diameter |
+| Hole, from above | D13.0, 5.6 deep, floor corner R0.5 | D +0.05 / 0; depth +-0.05 | cut first; the spigot is fitted to it |
 | Its upper edge | 0.6 x 45 deg | +-0.1 | under the knob's foot, hidden |
 | Through hole | D6.4 | +-0.1 | |
 | Seat, from below | 90 deg, **D13.6** at the underside | +-0.1 | a real M6 head sits 0.03 to 0.48 inside |
 | Seat's upper edge | from D7.2, 0.4 wide by 1.0 high | +-0.1 | takes the sharp edge off |
-| Screw | M6 x 10, ISO 10642, class 10.9 (12.9 is as good) | stock | 5 N·m and a drop of threadlocker |
+| Screw | M6 x 10, ISO 10642, class 10.9 (12.9 is as good) | stock | **4 N·m** and a drop of threadlocker |
 
 ## How the thread is made
 From below, in the set-up that makes the spigot: his 4 mm flat end mill (T40, 12 mm flutes) opens D6.4 x 1.4, then D5.0 x 8.6 with a flat floor. No drill point: a 118 degree point that leaves 1.0 mm under the top would end the full thread at z 18.8, short of the longest screw's end.
 Tap with a bottoming tap (lead of 2 threads at most), stopped 0.2 off the floor.
+**Fit:** mill the bar's hole first. Then take the spigot down 0.01 at a time until it slides in by hand without a shake. It goes the same way for a bigger knob later.
+A 45 degree bevel at the start of the thread was tried and is worse in the model: leave the step square, or break it by 0.1 only.
 **Check before fitting:** turn the bought screw into the knob alone by hand. It has to go 6.3 mm past the spigot's end. If it stops earlier, tap again or shorten the screw's point.

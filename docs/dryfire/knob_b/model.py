@@ -70,7 +70,7 @@ C0, F0 = dict(h=3.0, hk=0.8, hs=1.1), dict(h=3.0, hk=0.6, hs=0.8, front=0.3)
 CASES = {"P": dict(C0, geo={}), "P_neck155": dict(C0, geo=dict(neck=15.5)), "P_deep6": dict(C0, geo=dict(deep=6.0)), "P_clamp": dict(C0, geo={}, Ts=1.0), "P_big": dict(C0, geo=dict(floor=19.0)),
          "P_fine": dict(F0, geo={}), "P_big_fine": dict(F0, geo=dict(floor=19.0)), "P_low": dict(C0, geo=dict(delta=0.024)), "P_high": dict(C0, geo=dict(delta=0.037)), "P_5350": dict(C0, geo={}, Ts=5350.0), "P_loose": dict(C0, geo=dict(gap=0.03)),
          "L_loose": dict(C0, geo=dict(lead=0.6, gap=0.03)), "L_fit04": dict(C0, geo=dict(lead=0.6, gap=0.02)), "L": dict(C0, geo=dict(lead=0.6)), "L_high": dict(C0, geo=dict(lead=0.6, delta=0.037)),
-         "P_fit03": dict(C0, geo=dict(gap=0.015)), "P_fit03_fine": dict(F0, geo=dict(gap=0.015))}
+         "P_fit03": dict(C0, geo=dict(gap=0.015)), "P_4Nm_low": dict(C0, geo=dict(gap=0.015, delta=0.0105)), "P_fit03_fine": dict(F0, geo=dict(gap=0.015))}
 
 
 def geo(name):

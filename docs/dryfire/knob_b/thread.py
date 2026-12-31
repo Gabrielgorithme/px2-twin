@@ -9,7 +9,7 @@ P, D, D2 = 1.0, 6.0, 5.350
 HEAD_D, FLUSH, LEN_TOL = 13.44, 0.35, 0.29      # gauge diameter of the head, how far the head may sit under the gauge, length 10 (js15): ISO 10642 table 1
 ARM, TOP, TAU_7075, TAU_SCREW = (9.0, 19.0), 23.5, 331.0, 0.6 * 1040.0      # shear strengths: 7075-T6 handbook (MIL-HDBK order of size), 10.9 steel 0.6 Rm; both assumed
 TOL = dict(seat_D=0.1, blind=0.1, neck=0.1, spigot_hole=0.05, foot=0.05)
-F = {"clamp, nominal": 4300.0, "clamp, highest of the 5 N·m band": 5200.0}
+F = {"clamp, highest of the 4 N·m band": 4200.0, "clamp, highest of the 5 N·m band": 5200.0}
 
 
 def stack(seat, neck, blind, lead, long):
