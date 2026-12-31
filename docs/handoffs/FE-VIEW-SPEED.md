@@ -10,7 +10,8 @@ new code, median 1.065**; old code in the same alternating series 1.157, 1.121, 
    step, which ended the self-check's hold on the FE mesh lines, so they were drawn while the colours were timed. That line repaired on the merge
    commit: 2.343 -> **0.937**. Main has had this repair since 92d2bc5e2 (TWIN-FE-TIME); it was not PERF-FLAKE's shader fix that brought 2.3 down.
 2. FE-MOVE3 (`64282b8a5`, 14 December 14:22), which the spec had ruled out, gave the two outer plates FE meshes of 32 158 triangles each:
-   0.986 before it, 1.061 with it (one reading each, line 1 repaired in both).
+   0.986 before it, 1.061 with it (one reading each, line 1 repaired in both). Readings of one version spread by up to 0.12, so
+   it is a contributing cost, but its size (about 0.075) is only a rough figure.
 3. TWIN-SPEED (`a6b4ad552`), `const idxArr = tipsify(fileIdx, nVerts);` in `fe_stress.js`: the neighbour-by-neighbour triangle order meant to
    save time costs time on this PC's software renderer: old main 1.157 with it, 1.073 and 1.066 without.
 
