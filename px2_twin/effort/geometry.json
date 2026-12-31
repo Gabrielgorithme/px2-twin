@@ -6,11 +6,13 @@
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
+     "sha256": "218bd9337a876df346d1e914936154a90beea343cad60e7573f724b1b5b843ad",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before abcaf9cf8edf"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
+     "sha256": "efdd9c268c2b677fb6b5fc4511aaa0b8f0fe754de9f2deac03f4083211407865",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before d41a0e8dbe6d"
     }
    ],
    "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
@@ -19,11 +21,13 @@
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
+     "sha256": "218bd9337a876df346d1e914936154a90beea343cad60e7573f724b1b5b843ad",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before abcaf9cf8edf"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
+     "sha256": "efdd9c268c2b677fb6b5fc4511aaa0b8f0fe754de9f2deac03f4083211407865",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before d41a0e8dbe6d"
     }
    ],
    "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
@@ -32,11 +36,13 @@
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
+     "sha256": "218bd9337a876df346d1e914936154a90beea343cad60e7573f724b1b5b843ad",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before abcaf9cf8edf"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
+     "sha256": "efdd9c268c2b677fb6b5fc4511aaa0b8f0fe754de9f2deac03f4083211407865",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before d41a0e8dbe6d"
     }
    ],
    "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
@@ -45,11 +51,13 @@
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
+     "sha256": "218bd9337a876df346d1e914936154a90beea343cad60e7573f724b1b5b843ad",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before abcaf9cf8edf"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
+     "sha256": "efdd9c268c2b677fb6b5fc4511aaa0b8f0fe754de9f2deac03f4083211407865",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before d41a0e8dbe6d"
     }
    ],
    "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
@@ -58,11 +66,13 @@
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
+     "sha256": "218bd9337a876df346d1e914936154a90beea343cad60e7573f724b1b5b843ad",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before abcaf9cf8edf"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
+     "sha256": "efdd9c268c2b677fb6b5fc4511aaa0b8f0fe754de9f2deac03f4083211407865",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before d41a0e8dbe6d"
     }
    ],
    "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
@@ -71,11 +81,13 @@
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
+     "sha256": "218bd9337a876df346d1e914936154a90beea343cad60e7573f724b1b5b843ad",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before abcaf9cf8edf"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
+     "sha256": "efdd9c268c2b677fb6b5fc4511aaa0b8f0fe754de9f2deac03f4083211407865",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before d41a0e8dbe6d"
     }
    ],
    "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
@@ -84,11 +96,13 @@
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
+     "sha256": "218bd9337a876df346d1e914936154a90beea343cad60e7573f724b1b5b843ad",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before abcaf9cf8edf"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
+     "sha256": "efdd9c268c2b677fb6b5fc4511aaa0b8f0fe754de9f2deac03f4083211407865",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before d41a0e8dbe6d"
     }
    ],
    "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
@@ -97,11 +111,13 @@
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
+     "sha256": "218bd9337a876df346d1e914936154a90beea343cad60e7573f724b1b5b843ad",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before abcaf9cf8edf"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
+     "sha256": "efdd9c268c2b677fb6b5fc4511aaa0b8f0fe754de9f2deac03f4083211407865",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before d41a0e8dbe6d"
     }
    ],
    "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
@@ -110,11 +126,13 @@
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
+     "sha256": "218bd9337a876df346d1e914936154a90beea343cad60e7573f724b1b5b843ad",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before abcaf9cf8edf"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
+     "sha256": "efdd9c268c2b677fb6b5fc4511aaa0b8f0fe754de9f2deac03f4083211407865",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before d41a0e8dbe6d"
     }
    ],
    "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
@@ -123,11 +141,13 @@
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
+     "sha256": "218bd9337a876df346d1e914936154a90beea343cad60e7573f724b1b5b843ad",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before abcaf9cf8edf"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
+     "sha256": "efdd9c268c2b677fb6b5fc4511aaa0b8f0fe754de9f2deac03f4083211407865",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before d41a0e8dbe6d"
     }
    ],
    "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
@@ -136,11 +156,13 @@
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
+     "sha256": "218bd9337a876df346d1e914936154a90beea343cad60e7573f724b1b5b843ad",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before abcaf9cf8edf"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
+     "sha256": "efdd9c268c2b677fb6b5fc4511aaa0b8f0fe754de9f2deac03f4083211407865",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before d41a0e8dbe6d"
     }
    ],
    "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
@@ -149,11 +171,13 @@
    "parts": [
     {
      "cad": "Components/LeftCam.SLDPRT",
-     "sha256": "abcaf9cf8edf398562e380e497688616d5f214a538415d2e07182db18e875c62"
+     "sha256": "218bd9337a876df346d1e914936154a90beea343cad60e7573f724b1b5b843ad",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before abcaf9cf8edf"
     },
     {
      "cad": "Components/MirrorLeftCam.SLDPRT",
-     "sha256": "d41a0e8dbe6d977cd8371448c10656b600516630670a4ddd35c8811d7944e15e"
+     "sha256": "efdd9c268c2b677fb6b5fc4511aaa0b8f0fe754de9f2deac03f4083211407865",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before d41a0e8dbe6d"
     }
    ],
    "basis": "solved on the cam of 12-24 (docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step); since then only Gabriel's dot, 4.0 x 0.6 on the string side at (-16.5, 17.5), 4 mm of metal left, its own margin 1.64 in a dry fire (docs/handoffs/FRONT-SAFE.md)"
@@ -162,11 +186,13 @@
    "parts": [
     {
      "cad": "Bearings/6X25.SLDPRT",
-     "sha256": "3b28b54172ae6f728a086a7fe7679a5dccccfdb959479283283a0235c1ea92a0"
+     "sha256": "279e2648ecd46f718a523c8fb316b55e7f84585c18e39942e6c2489fbd932dfc",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 3b28b54172ae"
     },
     {
      "cad": "Bearings/Mirror6X25.SLDPRT",
-     "sha256": "0ddf673ccb56f170528d49cdc24042bed8a3cc1d517ddb840eea7bdf962fd7a6"
+     "sha256": "29e98ab905a1a9bed6f33f805fab89f9f5203ccbd67dc8dc7ed1fdc3de9b88c8",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 0ddf673ccb56"
     }
    ],
    "basis": "solved at 26.3 mm, the length the punch is cut to; drawn 26.2 (BOW-EDITS-CAD)"
@@ -175,11 +201,13 @@
    "parts": [
     {
      "cad": "Bearings/6X25.SLDPRT",
-     "sha256": "3b28b54172ae6f728a086a7fe7679a5dccccfdb959479283283a0235c1ea92a0"
+     "sha256": "279e2648ecd46f718a523c8fb316b55e7f84585c18e39942e6c2489fbd932dfc",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 3b28b54172ae"
     },
     {
      "cad": "Bearings/Mirror6X25.SLDPRT",
-     "sha256": "0ddf673ccb56f170528d49cdc24042bed8a3cc1d517ddb840eea7bdf962fd7a6"
+     "sha256": "29e98ab905a1a9bed6f33f805fab89f9f5203ccbd67dc8dc7ed1fdc3de9b88c8",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 0ddf673ccb56"
     }
    ],
    "basis": "solved at 26.3 mm, the length the punch is cut to; drawn 26.2 (BOW-EDITS-CAD)"
@@ -188,11 +216,13 @@
    "parts": [
     {
      "cad": "Components/LimbClamp.SLDPRT",
-     "sha256": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e"
+     "sha256": "371dc3043406769895b75a0912fcd4ab5c000e4dc6aeeb22fd462c59d07a3b88",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before fee4c49b9bcf"
     },
     {
      "cad": "Components/MirrorLimbClamp.SLDPRT",
-     "sha256": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42"
+     "sha256": "eb78a72071b5e493897c019ab9fd60a7764d4a76ea889cf9f439592c9dbb7b1d",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before c36a9ba14f4b"
     }
    ],
    "basis": "hand row on the clamp's 3.1 mm walls and its floor, the same in the one-piece clamp, whose end wall and opened mouth only help (LIMBCLAMP-ONE, LIMB-PRESS)"
@@ -201,11 +231,13 @@
    "parts": [
     {
      "cad": "Components/LimbClamp.SLDPRT",
-     "sha256": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e"
+     "sha256": "371dc3043406769895b75a0912fcd4ab5c000e4dc6aeeb22fd462c59d07a3b88",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before fee4c49b9bcf"
     },
     {
      "cad": "Components/MirrorLimbClamp.SLDPRT",
-     "sha256": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42"
+     "sha256": "eb78a72071b5e493897c019ab9fd60a7764d4a76ea889cf9f439592c9dbb7b1d",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before c36a9ba14f4b"
     }
    ],
    "basis": "hand row on the clamp's 3.1 mm walls and its floor, the same in the one-piece clamp, whose end wall and opened mouth only help (LIMBCLAMP-ONE, LIMB-PRESS)"
@@ -214,11 +246,13 @@
    "parts": [
     {
      "cad": "Components/LimbClamp.SLDPRT",
-     "sha256": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e"
+     "sha256": "371dc3043406769895b75a0912fcd4ab5c000e4dc6aeeb22fd462c59d07a3b88",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before fee4c49b9bcf"
     },
     {
      "cad": "Components/MirrorLimbClamp.SLDPRT",
-     "sha256": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42"
+     "sha256": "eb78a72071b5e493897c019ab9fd60a7764d4a76ea889cf9f439592c9dbb7b1d",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before c36a9ba14f4b"
     }
    ],
    "basis": "hand row on the clamp's 3.1 mm walls and its floor, the same in the one-piece clamp, whose end wall and opened mouth only help (LIMBCLAMP-ONE, LIMB-PRESS)"
@@ -227,11 +261,13 @@
    "parts": [
     {
      "cad": "Components/LimbClamp.SLDPRT",
-     "sha256": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e"
+     "sha256": "371dc3043406769895b75a0912fcd4ab5c000e4dc6aeeb22fd462c59d07a3b88",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before fee4c49b9bcf"
     },
     {
      "cad": "Components/MirrorLimbClamp.SLDPRT",
-     "sha256": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42"
+     "sha256": "eb78a72071b5e493897c019ab9fd60a7764d4a76ea889cf9f439592c9dbb7b1d",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before c36a9ba14f4b"
     }
    ],
    "basis": "hand row on the clamp's 3.1 mm walls and its floor, the same in the one-piece clamp, whose end wall and opened mouth only help (LIMBCLAMP-ONE, LIMB-PRESS)"
@@ -248,7 +284,8 @@
    "parts": [
     {
      "cad": "Components/SliderSpacer.SLDPRT",
-     "sha256": "3aa59894cfb42ea7a7643246bc253c417dd704fd40f1c20e9e26c72183abbaae"
+     "sha256": "a756a7267c8a8f288558c8ebca5e674b8ce5478249e5c6399cf5a0391828e919",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 3aa59894cfb4"
     }
    ],
    "basis": "the spacer is 8.0 wide instead of 7.8 (CARRIAGE-TAPE-CAD): the edge it presses on is as long, the row holds"
@@ -261,7 +298,8 @@
    "parts": [
     {
      "cad": "Components/NutV2.SLDPRT",
-     "sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645"
+     "sha256": "902ab50528b0371e916a446401f57ffb1a93b35b3bd17a7e7d2f9f6de978373e",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 9614f194cbad"
     }
    ],
    "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
@@ -270,7 +308,8 @@
    "parts": [
     {
      "cad": "Components/NutV2.SLDPRT",
-     "sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645"
+     "sha256": "902ab50528b0371e916a446401f57ffb1a93b35b3bd17a7e7d2f9f6de978373e",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 9614f194cbad"
     }
    ],
    "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
@@ -279,7 +318,8 @@
    "parts": [
     {
      "cad": "Components/NutV2.SLDPRT",
-     "sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645"
+     "sha256": "902ab50528b0371e916a446401f57ffb1a93b35b3bd17a7e7d2f9f6de978373e",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 9614f194cbad"
     }
    ],
    "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
@@ -288,7 +328,8 @@
    "parts": [
     {
      "cad": "Components/NutV2.SLDPRT",
-     "sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645"
+     "sha256": "902ab50528b0371e916a446401f57ffb1a93b35b3bd17a7e7d2f9f6de978373e",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 9614f194cbad"
     }
    ],
    "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
@@ -297,7 +338,8 @@
    "parts": [
     {
      "cad": "Components/NutV2.SLDPRT",
-     "sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645"
+     "sha256": "902ab50528b0371e916a446401f57ffb1a93b35b3bd17a7e7d2f9f6de978373e",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 9614f194cbad"
     }
    ],
    "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
@@ -306,11 +348,13 @@
    "parts": [
     {
      "cad": "Components/NutV2.SLDPRT",
-     "sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645"
+     "sha256": "902ab50528b0371e916a446401f57ffb1a93b35b3bd17a7e7d2f9f6de978373e",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 9614f194cbad"
     },
     {
      "cad": "Components/Sear.SLDPRT",
-     "sha256": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128"
+     "sha256": "0d9e96e98ae7c749a4f97d10d56355a712ad08f90613ce3776a36aadf92808b0",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before df766676fad2"
     }
    ],
    "basis": "contact on the nose, which the 12-28 edit leaves as it was: it adds two 0.3 pads in the roller's pocket (SMALL-EDITS-CAD)"
@@ -319,11 +363,13 @@
    "parts": [
     {
      "cad": "Components/NutV2.SLDPRT",
-     "sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645"
+     "sha256": "902ab50528b0371e916a446401f57ffb1a93b35b3bd17a7e7d2f9f6de978373e",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 9614f194cbad"
     },
     {
      "cad": "Components/Sear.SLDPRT",
-     "sha256": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128"
+     "sha256": "0d9e96e98ae7c749a4f97d10d56355a712ad08f90613ce3776a36aadf92808b0",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before df766676fad2"
     }
    ],
    "basis": "contact on the nose, which the 12-28 edit leaves as it was: it adds two 0.3 pads in the roller's pocket (SMALL-EDITS-CAD)"
@@ -332,11 +378,13 @@
    "parts": [
     {
      "cad": "Components/TriggerLeft.SLDPRT",
-     "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608"
+     "sha256": "af49106c98d86817f761e4d9597b33f8ec5f7998e1d71ecb62b4f594341f9534",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 63227273291b"
     },
     {
      "cad": "Components/TriggerRight.SLDPRT",
-     "sha256": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23"
+     "sha256": "51eb34c0076f4f373bb596a5b727a0d8a12d9cb8dd32ca3f19d7f9ccef1f7921",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 41c5845f7e51"
     }
    ],
    "basis": "12-28 and 12-29 edits: soft edges, lower tip, web edge, all away from the cheek. The release block's pin hole went 1.0 -> 1.1 in the cheek: 15 % more stress there than this row shows (SMALL-PARTS: u 0.41 -> 0.47), not the governing spot"
@@ -345,11 +393,13 @@
    "parts": [
     {
      "cad": "Components/TriggerLeft.SLDPRT",
-     "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608"
+     "sha256": "af49106c98d86817f761e4d9597b33f8ec5f7998e1d71ecb62b4f594341f9534",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 63227273291b"
     },
     {
      "cad": "Components/TriggerRight.SLDPRT",
-     "sha256": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23"
+     "sha256": "51eb34c0076f4f373bb596a5b727a0d8a12d9cb8dd32ca3f19d7f9ccef1f7921",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 41c5845f7e51"
     }
    ],
    "basis": "12-28 and 12-29 edits: soft edges, lower tip, web edge, all away from the cheek. The release block's pin hole went 1.0 -> 1.1 in the cheek: 15 % more stress there than this row shows (SMALL-PARTS: u 0.41 -> 0.47), not the governing spot"
@@ -358,7 +408,8 @@
    "parts": [
     {
      "cad": "Components/TriggerBlockDowel.SLDPRT",
-     "sha256": "713908b34c5d852cc83f6c2f1bbc1642a95947cb1b26dbaa13dfd4959958d2cc"
+     "sha256": "40829c4ce4295801318516ec27a95c11836d4e1895f8b5049eb10774b2855f88",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 713908b34c5d"
     }
    ],
    "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
@@ -367,7 +418,8 @@
    "parts": [
     {
      "cad": "Components/TriggerBlockDowel.SLDPRT",
-     "sha256": "713908b34c5d852cc83f6c2f1bbc1642a95947cb1b26dbaa13dfd4959958d2cc"
+     "sha256": "40829c4ce4295801318516ec27a95c11836d4e1895f8b5049eb10774b2855f88",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 713908b34c5d"
     }
    ],
    "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
@@ -376,7 +428,8 @@
    "parts": [
     {
      "cad": "Components/Sear.SLDPRT",
-     "sha256": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128"
+     "sha256": "0d9e96e98ae7c749a4f97d10d56355a712ad08f90613ce3776a36aadf92808b0",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before df766676fad2"
     }
    ],
    "basis": "solved on the sear before the two 0.3 pads in the roller's pocket (SMALL-EDITS-CAD); solved again with them, the lug and foot read the same and the axle's bore 0.67 instead of 0.78 (docs/handoffs/SMALL-PARTS.md)"
@@ -385,7 +438,8 @@
    "parts": [
     {
      "cad": "Components/Sear.SLDPRT",
-     "sha256": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128"
+     "sha256": "0d9e96e98ae7c749a4f97d10d56355a712ad08f90613ce3776a36aadf92808b0",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before df766676fad2"
     }
    ],
    "basis": "solved on the sear before the two 0.3 pads in the roller's pocket (SMALL-EDITS-CAD); solved again with them, the lug and foot read the same and the axle's bore 0.67 instead of 0.78 (docs/handoffs/SMALL-PARTS.md)"
@@ -394,7 +448,8 @@
    "parts": [
     {
      "cad": "Components/BackerFlatHSS2x4.SLDPRT",
-     "sha256": "6793c861d2d1f446369c2e719f7c39188cdcb4f12b4de693e3667cb2fdb74be7"
+     "sha256": "814df1b3e1ec68da9d8a76d2aaeeed8d1ab8c421797ce4899bb1d9790129fc11",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 6793c861d2d1"
     }
    ],
    "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
@@ -403,7 +458,8 @@
    "parts": [
     {
      "cad": "Components/BackerFlatHSS2x4.SLDPRT",
-     "sha256": "6793c861d2d1f446369c2e719f7c39188cdcb4f12b4de693e3667cb2fdb74be7"
+     "sha256": "814df1b3e1ec68da9d8a76d2aaeeed8d1ab8c421797ce4899bb1d9790129fc11",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 6793c861d2d1"
     }
    ],
    "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
@@ -412,7 +468,8 @@
    "parts": [
     {
      "cad": "Components/StopBlock98A.SLDPRT",
-     "sha256": "2f701f4e8783a3ffcc9eb1dacf7da7ef7ca2cd86e59f0e4b8826510e3aadaf73"
+     "sha256": "100dfeddbb21063d96b9e58005a18627dddc9039932c1269c40c780f7a6b8785",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 2f701f4e8783"
     }
    ],
    "basis": "the 12-23 edit adds a hook behind the block; the landing face the strain is read on is unchanged (docs/cad/STOP-BLOCK-KEEP/CHANGE_LOG.md)"
@@ -421,7 +478,8 @@
    "parts": [
     {
      "cad": "Components/StopBlock98A.SLDPRT",
-     "sha256": "2f701f4e8783a3ffcc9eb1dacf7da7ef7ca2cd86e59f0e4b8826510e3aadaf73"
+     "sha256": "100dfeddbb21063d96b9e58005a18627dddc9039932c1269c40c780f7a6b8785",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 2f701f4e8783"
     }
    ],
    "basis": "the 12-23 edit adds a hook behind the block; the landing face the strain is read on is unchanged (docs/cad/STOP-BLOCK-KEEP/CHANGE_LOG.md)"
@@ -430,11 +488,13 @@
    "parts": [
     {
      "cad": "Components/RiserLeft.SLDPRT",
-     "sha256": "252e1078c7810e03a31e2c00146f9bacb424dd67f76e10a0654bd78f291a5f8b"
+     "sha256": "11f65aebe893a0d91880def9cdfdc65efa613e4b181a35bfe338df7bea9c0183",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 252e1078c781"
     },
     {
      "cad": "Components/RiserRight.SLDPRT",
-     "sha256": "5b633df7a860de82c1c147717a941d1b158ca8132016e8ce144238aefcd0db8d"
+     "sha256": "829129d05acc584d12430274fed9cd0f71a01ee8dcc0d14d0801088547236167",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 5b633df7a860"
     }
    ],
    "basis": "solved on this save's shape (docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step; the shot on RISER-CORNER-CAD's export, the same solid); the right half is its mirror image"
@@ -443,11 +503,13 @@
    "parts": [
     {
      "cad": "Components/RiserLeft.SLDPRT",
-     "sha256": "252e1078c7810e03a31e2c00146f9bacb424dd67f76e10a0654bd78f291a5f8b"
+     "sha256": "11f65aebe893a0d91880def9cdfdc65efa613e4b181a35bfe338df7bea9c0183",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 252e1078c781"
     },
     {
      "cad": "Components/RiserRight.SLDPRT",
-     "sha256": "5b633df7a860de82c1c147717a941d1b158ca8132016e8ce144238aefcd0db8d"
+     "sha256": "829129d05acc584d12430274fed9cd0f71a01ee8dcc0d14d0801088547236167",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 5b633df7a860"
     }
    ],
    "basis": "solved on this save's shape (docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step; the shot on RISER-CORNER-CAD's export, the same solid); the right half is its mirror image"
@@ -456,11 +518,13 @@
    "parts": [
     {
      "cad": "Components/PlateMidarmV2.SLDPRT",
-     "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b"
+     "sha256": "f5fc339c9458c4d788903b7c55493ac3d6f9f837af4a5d047dbcf46269044d41",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 6f53e94c797b"
     },
     {
      "cad": "Components/PlateMidarmV2_M.SLDPRT",
-     "sha256": "4e51e5c605586c8e1d11d8259b9d816d96cab1d52adcde666db8e1b7d4fad0a0"
+     "sha256": "9e1064dc3d0b629eb405d40f4ec558b600bd7ff9a664c25df99abf4b1fe0f686",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 4e51e5c60558"
     }
    ],
    "basis": "hand row on the eyes and the shank; since 12-22: front screw out, trigger pocket's front redrawn, neck by the rear pin 0.5 thicker, R0.5 at the crank hole's outer mouth: bores and pins the same. The neck itself is solved in EAR-AND-NECK (u 0.79 snapping back in the hand)"
@@ -469,11 +533,13 @@
    "parts": [
     {
      "cad": "Components/PlateMidarmV2.SLDPRT",
-     "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b"
+     "sha256": "f5fc339c9458c4d788903b7c55493ac3d6f9f837af4a5d047dbcf46269044d41",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 6f53e94c797b"
     },
     {
      "cad": "Components/PlateMidarmV2_M.SLDPRT",
-     "sha256": "4e51e5c605586c8e1d11d8259b9d816d96cab1d52adcde666db8e1b7d4fad0a0"
+     "sha256": "9e1064dc3d0b629eb405d40f4ec558b600bd7ff9a664c25df99abf4b1fe0f686",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 4e51e5c60558"
     }
    ],
    "basis": "hand row on the eyes and the shank; since 12-22: front screw out, trigger pocket's front redrawn, neck by the rear pin 0.5 thicker, R0.5 at the crank hole's outer mouth: bores and pins the same. The neck itself is solved in EAR-AND-NECK (u 0.79 snapping back in the hand)"
@@ -482,11 +548,13 @@
    "parts": [
     {
      "cad": "Components/PlateMidarmV2.SLDPRT",
-     "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b"
+     "sha256": "f5fc339c9458c4d788903b7c55493ac3d6f9f837af4a5d047dbcf46269044d41",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 6f53e94c797b"
     },
     {
      "cad": "Components/PlateMidarmV2_M.SLDPRT",
-     "sha256": "4e51e5c605586c8e1d11d8259b9d816d96cab1d52adcde666db8e1b7d4fad0a0"
+     "sha256": "9e1064dc3d0b629eb405d40f4ec558b600bd7ff9a664c25df99abf4b1fe0f686",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 4e51e5c60558"
     }
    ],
    "basis": "hand row on the eyes and the shank; since 12-22: front screw out, trigger pocket's front redrawn, neck by the rear pin 0.5 thicker, R0.5 at the crank hole's outer mouth: bores and pins the same. The neck itself is solved in EAR-AND-NECK (u 0.79 snapping back in the hand)"
@@ -495,11 +563,13 @@
    "parts": [
     {
      "cad": "Components/PlateMidarmV2.SLDPRT",
-     "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b"
+     "sha256": "f5fc339c9458c4d788903b7c55493ac3d6f9f837af4a5d047dbcf46269044d41",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 6f53e94c797b"
     },
     {
      "cad": "Components/PlateMidarmV2_M.SLDPRT",
-     "sha256": "4e51e5c605586c8e1d11d8259b9d816d96cab1d52adcde666db8e1b7d4fad0a0"
+     "sha256": "9e1064dc3d0b629eb405d40f4ec558b600bd7ff9a664c25df99abf4b1fe0f686",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 4e51e5c60558"
     }
    ],
    "basis": "hand row on the eyes and the shank; since 12-22: front screw out, trigger pocket's front redrawn, neck by the rear pin 0.5 thicker, R0.5 at the crank hole's outer mouth: bores and pins the same. The neck itself is solved in EAR-AND-NECK (u 0.79 snapping back in the hand)"
@@ -508,11 +578,13 @@
    "parts": [
     {
      "cad": "Components/PlateMidarmV2.SLDPRT",
-     "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b"
+     "sha256": "f5fc339c9458c4d788903b7c55493ac3d6f9f837af4a5d047dbcf46269044d41",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 6f53e94c797b"
     },
     {
      "cad": "Components/PlateMidarmV2_M.SLDPRT",
-     "sha256": "4e51e5c605586c8e1d11d8259b9d816d96cab1d52adcde666db8e1b7d4fad0a0"
+     "sha256": "9e1064dc3d0b629eb405d40f4ec558b600bd7ff9a664c25df99abf4b1fe0f686",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 4e51e5c60558"
     }
    ],
    "basis": "hand row on the eyes and the shank; since 12-22: front screw out, trigger pocket's front redrawn, neck by the rear pin 0.5 thicker, R0.5 at the crank hole's outer mouth: bores and pins the same. The neck itself is solved in EAR-AND-NECK (u 0.79 snapping back in the hand)"
@@ -521,11 +593,13 @@
    "parts": [
     {
      "cad": "Components/PlateMidarmV2.SLDPRT",
-     "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b"
+     "sha256": "f5fc339c9458c4d788903b7c55493ac3d6f9f837af4a5d047dbcf46269044d41",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 6f53e94c797b"
     },
     {
      "cad": "Components/PlateMidarmV2_M.SLDPRT",
-     "sha256": "4e51e5c605586c8e1d11d8259b9d816d96cab1d52adcde666db8e1b7d4fad0a0"
+     "sha256": "9e1064dc3d0b629eb405d40f4ec558b600bd7ff9a664c25df99abf4b1fe0f686",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 4e51e5c60558"
     }
    ],
    "basis": "hand row on the eyes and the shank; since 12-22: front screw out, trigger pocket's front redrawn, neck by the rear pin 0.5 thicker, R0.5 at the crank hole's outer mouth: bores and pins the same. The neck itself is solved in EAR-AND-NECK (u 0.79 snapping back in the hand)"
@@ -534,11 +608,13 @@
    "parts": [
     {
      "cad": "Components/PlateMidarmV2.SLDPRT",
-     "sha256": "6f53e94c797b68097cf81b8eff68e6a7c9dcce8bfeeffc579838f60ec8a95c2b"
+     "sha256": "f5fc339c9458c4d788903b7c55493ac3d6f9f837af4a5d047dbcf46269044d41",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 6f53e94c797b"
     },
     {
      "cad": "Components/PlateMidarmV2_M.SLDPRT",
-     "sha256": "4e51e5c605586c8e1d11d8259b9d816d96cab1d52adcde666db8e1b7d4fad0a0"
+     "sha256": "9e1064dc3d0b629eb405d40f4ec558b600bd7ff9a664c25df99abf4b1fe0f686",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 4e51e5c60558"
     }
    ],
    "basis": "hand row on the eyes and the shank; since 12-22: front screw out, trigger pocket's front redrawn, neck by the rear pin 0.5 thicker, R0.5 at the crank hole's outer mouth: bores and pins the same. The neck itself is solved in EAR-AND-NECK (u 0.79 snapping back in the hand)"
@@ -547,7 +623,8 @@
    "parts": [
     {
      "cad": "Fasteners/3mm/3x27 Dowel.SLDPRT",
-     "sha256": "c62178b5fb3d1c0e75a1947a8b4a9d8187d1cd9d32d7708adf27fde62d278d01"
+     "sha256": "f11c3ffbaab09a3eed458e63ecd658b4b85590523f43df2b6a615f26ab008978",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before c62178b5fb3d"
     }
    ],
    "basis": "the pin is 24 long instead of 27, held in blind holes (SMALL-EDITS-CAD); the span between the lever plates it bends over is the same"
@@ -556,11 +633,13 @@
    "parts": [
     {
      "cad": "Components/PlateArm.SLDPRT",
-     "sha256": "ecc1a78815a6348a44af20d67f87e3fe584afe4ab0bf80f1011a66e136c7460f"
+     "sha256": "e45b7dc13f50a0617dc67f5077b9cdff6a2d7771a75d21fdb408d5488ba4c92f",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before ecc1a78815a6"
     },
     {
      "cad": "Components/PlateArm_ M.SLDPRT",
-     "sha256": "8b88cce480a046bc1ed4ea464e5b32ba90240e01a695cc4d7844404bb8ad30ba"
+     "sha256": "1e3531670bc2e9a579ed96598e0bdf60474a3af787daeff5d79968dd02d6228b",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 8b88cce480a0"
     }
    ],
    "basis": "since 12-22: a ring at the crank hole, hub R5.0 -> R5.7, both holes blind (SMALL-EDITS-CAD, BOW-EDITS-CAD); the scanned sections lie between them"
@@ -569,11 +648,13 @@
    "parts": [
     {
      "cad": "Components/PlateArm.SLDPRT",
-     "sha256": "ecc1a78815a6348a44af20d67f87e3fe584afe4ab0bf80f1011a66e136c7460f"
+     "sha256": "e45b7dc13f50a0617dc67f5077b9cdff6a2d7771a75d21fdb408d5488ba4c92f",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before ecc1a78815a6"
     },
     {
      "cad": "Components/PlateArm_ M.SLDPRT",
-     "sha256": "8b88cce480a046bc1ed4ea464e5b32ba90240e01a695cc4d7844404bb8ad30ba"
+     "sha256": "1e3531670bc2e9a579ed96598e0bdf60474a3af787daeff5d79968dd02d6228b",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 8b88cce480a0"
     }
    ],
    "basis": "since 12-22: a ring at the crank hole, hub R5.0 -> R5.7, both holes blind (SMALL-EDITS-CAD, BOW-EDITS-CAD); the least section between the holes only gains metal"
@@ -582,11 +663,13 @@
    "parts": [
     {
      "cad": "Components/PlateArm.SLDPRT",
-     "sha256": "ecc1a78815a6348a44af20d67f87e3fe584afe4ab0bf80f1011a66e136c7460f"
+     "sha256": "e45b7dc13f50a0617dc67f5077b9cdff6a2d7771a75d21fdb408d5488ba4c92f",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before ecc1a78815a6"
     },
     {
      "cad": "Components/PlateArm_ M.SLDPRT",
-     "sha256": "8b88cce480a046bc1ed4ea464e5b32ba90240e01a695cc4d7844404bb8ad30ba"
+     "sha256": "1e3531670bc2e9a579ed96598e0bdf60474a3af787daeff5d79968dd02d6228b",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 8b88cce480a0"
     }
    ],
    "basis": "since 12-22: a ring at the crank hole, hub R5.0 -> R5.7, both holes blind (SMALL-EDITS-CAD, BOW-EDITS-CAD); the ring makes the crank hole's band longer: safe side"
@@ -595,11 +678,13 @@
    "parts": [
     {
      "cad": "Components/PlateArm.SLDPRT",
-     "sha256": "ecc1a78815a6348a44af20d67f87e3fe584afe4ab0bf80f1011a66e136c7460f"
+     "sha256": "e45b7dc13f50a0617dc67f5077b9cdff6a2d7771a75d21fdb408d5488ba4c92f",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before ecc1a78815a6"
     },
     {
      "cad": "Components/PlateArm_ M.SLDPRT",
-     "sha256": "8b88cce480a046bc1ed4ea464e5b32ba90240e01a695cc4d7844404bb8ad30ba"
+     "sha256": "1e3531670bc2e9a579ed96598e0bdf60474a3af787daeff5d79968dd02d6228b",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 8b88cce480a0"
     }
    ],
    "basis": "since 12-22: a ring at the crank hole, hub R5.0 -> R5.7, both holes blind (SMALL-EDITS-CAD, BOW-EDITS-CAD); 1.0 mm of the 4.3 mm pivot seat is a floor now: 30 % more bearing stress than this row shows, still far under yield. The hole's edge is solved in BOW-EDITS-CAD: 402 MPa at the rear stop, u 0.87 at one node"
@@ -608,7 +693,8 @@
    "parts": [
     {
      "cad": "Fasteners/3mm/3x31.4 Dowel.SLDPRT",
-     "sha256": "3c275e76c76043780f8dae362ee3613ac754f406bed3a8b7623eefc40f2a749f"
+     "sha256": "cbab829aaa814671a1804c6495f1fe58ab50896abc530b8845a47df60646dcce",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 3c275e76c760"
     }
    ],
    "basis": "the lever's own 31.4 pin since 12-28 (3x31.4 Dowel, was a 3x33): 3 mm, same steel, same arm of bending"
@@ -617,11 +703,13 @@
    "parts": [
     {
      "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
-     "sha256": "fc779f27b92773bcdde72863c0bf35d1c5d7981c47b05d2c6990934ff3dcc125"
+     "sha256": "7567ac575565bce7efeef8af57dd53601d4e7430cbcfaffdfec90a8c716e9b3e",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before fc779f27b927"
     },
     {
      "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
-     "sha256": "4100b6805c88db64dc1c8695a94251c01b73b5daf81e701bf620cd1c94ef3846"
+     "sha256": "ee01bf5d89ad9089e50885a47eccac91cce6f556f8e91dbbef00ab806fc5a654",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 4100b6805c88"
     }
    ],
    "basis": "hand row on the 3 mm hole in the 2.0 outer plate; R0.3 on its outer edge since 12-28 (BOW-EDITS-CAD): at most 18 % more than this row shows, not governing"
@@ -630,19 +718,23 @@
    "parts": [
     {
      "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
-     "sha256": "3ca2750ba05b4206ccc09c362b2c9474afced0d48a4357ab499bf7edf5f96698"
+     "sha256": "24b62e3916fe801c36b0fc415fb059ccf70c17d0a638d4f4640f34b28efe38b9",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 3ca2750ba05b"
     },
     {
      "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
-     "sha256": "fc779f27b92773bcdde72863c0bf35d1c5d7981c47b05d2c6990934ff3dcc125"
+     "sha256": "7567ac575565bce7efeef8af57dd53601d4e7430cbcfaffdfec90a8c716e9b3e",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before fc779f27b927"
     },
     {
      "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
-     "sha256": "67367131065d6eed5d1843d66681f3db2671d9554b2580b5afa3e008c212d6eb"
+     "sha256": "88cec17693ad98f9bb2690f872e7a5d9bdc4204e5ebc0ed5ad686db8f5c2bd67",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 67367131065d"
     },
     {
      "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
-     "sha256": "4100b6805c88db64dc1c8695a94251c01b73b5daf81e701bf620cd1c94ef3846"
+     "sha256": "ee01bf5d89ad9089e50885a47eccac91cce6f556f8e91dbbef00ab806fc5a654",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 4100b6805c88"
     }
    ],
    "basis": "hand row on the slot's flanks, which the edits of 12-28 and 12-29 leave as they were: magnet slot, lower front pin hole, folding pocket and its rim (POSTS-SCREWS-CAD, POCKET-RIM-CAD)"
@@ -651,19 +743,23 @@
    "parts": [
     {
      "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
-     "sha256": "3ca2750ba05b4206ccc09c362b2c9474afced0d48a4357ab499bf7edf5f96698"
+     "sha256": "24b62e3916fe801c36b0fc415fb059ccf70c17d0a638d4f4640f34b28efe38b9",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 3ca2750ba05b"
     },
     {
      "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
-     "sha256": "fc779f27b92773bcdde72863c0bf35d1c5d7981c47b05d2c6990934ff3dcc125"
+     "sha256": "7567ac575565bce7efeef8af57dd53601d4e7430cbcfaffdfec90a8c716e9b3e",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before fc779f27b927"
     },
     {
      "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
-     "sha256": "67367131065d6eed5d1843d66681f3db2671d9554b2580b5afa3e008c212d6eb"
+     "sha256": "88cec17693ad98f9bb2690f872e7a5d9bdc4204e5ebc0ed5ad686db8f5c2bd67",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 67367131065d"
     },
     {
      "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
-     "sha256": "4100b6805c88db64dc1c8695a94251c01b73b5daf81e701bf620cd1c94ef3846"
+     "sha256": "ee01bf5d89ad9089e50885a47eccac91cce6f556f8e91dbbef00ab806fc5a654",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 4100b6805c88"
     }
    ],
    "basis": "hand row on the slot's flanks, which the edits of 12-28 and 12-29 leave as they were: magnet slot, lower front pin hole, folding pocket and its rim (POSTS-SCREWS-CAD, POCKET-RIM-CAD)"
@@ -672,7 +768,8 @@
    "parts": [
     {
      "cad": "Components/TriggerPivotPin.SLDPRT",
-     "sha256": "5367524811aaa5f920fc22fbae17b474ba809fa3ad45f52eca63e7a71e84fc9a"
+     "sha256": "87cfc1b6febcc718989cbf461bbbb167d647131646c3a8b953a5cd490f5a5c6f",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 5367524811aa"
     }
    ],
    "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
@@ -681,7 +778,8 @@
    "parts": [
     {
      "cad": "Components/TriggerPivotPin.SLDPRT",
-     "sha256": "5367524811aaa5f920fc22fbae17b474ba809fa3ad45f52eca63e7a71e84fc9a"
+     "sha256": "87cfc1b6febcc718989cbf461bbbb167d647131646c3a8b953a5cd490f5a5c6f",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 5367524811aa"
     }
    ],
    "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
@@ -690,7 +788,8 @@
    "parts": [
     {
      "cad": "Components/TriggerPivotPin.SLDPRT",
-     "sha256": "5367524811aaa5f920fc22fbae17b474ba809fa3ad45f52eca63e7a71e84fc9a"
+     "sha256": "87cfc1b6febcc718989cbf461bbbb167d647131646c3a8b953a5cd490f5a5c6f",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 5367524811aa"
     }
    ],
    "basis": "file unchanged since the accepted read of 12-22; the row's own source task read the part"
@@ -699,7 +798,8 @@
    "parts": [
     {
      "cad": "Components/Sear.SLDPRT",
-     "sha256": "df766676fad242b9dbfcb2f78215cea8ea4d01823b5b3bb27a5a6f4f6df59128"
+     "sha256": "0d9e96e98ae7c749a4f97d10d56355a712ad08f90613ce3776a36aadf92808b0",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before df766676fad2"
     }
    ],
    "basis": "hand row on the sear's pivot bore; the two 0.3 pads of 12-28 are in the roller's pocket"
@@ -708,11 +808,13 @@
    "parts": [
     {
      "cad": "Components/TriggerLeft.SLDPRT",
-     "sha256": "63227273291b40cb61bae8553547eaa57abbdb86663baa929135dc26f7ef4608"
+     "sha256": "af49106c98d86817f761e4d9597b33f8ec5f7998e1d71ecb62b4f594341f9534",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 63227273291b"
     },
     {
      "cad": "Components/TriggerRight.SLDPRT",
-     "sha256": "41c5845f7e514aa7fc1478cab0f574c92ed9b6c607e89547704dd47bc62eaa23"
+     "sha256": "51eb34c0076f4f373bb596a5b727a0d8a12d9cb8dd32ca3f19d7f9ccef1f7921",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 41c5845f7e51"
     }
    ],
    "basis": "12-28 and 12-29 edits: soft edges, lower tip, web edge, all away from the pivot bore"
@@ -721,7 +823,8 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "33f754251a0c2306b6feb2e9fce767d9570b353ff3e86f9796dcb1bcaf8b897d"
+     "sha256": "869af023bb59f4842c06fd77b01e26ee5a172f8a2e65257e27170f085cd68bde",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 33f754251a0c"
     }
    ],
    "basis": "solved on this shape (docs/cad/TENSIONER-EDGE-CAD/fe.json, joint in contact)"
@@ -730,7 +833,8 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "33f754251a0c2306b6feb2e9fce767d9570b353ff3e86f9796dcb1bcaf8b897d"
+     "sha256": "869af023bb59f4842c06fd77b01e26ee5a172f8a2e65257e27170f085cd68bde",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 33f754251a0c"
     }
    ],
    "basis": "solved before the 12-28 chamfers, which also break the knob holes' edges; the joint solved with them reads 277 MPa round the knob where the old part read 295 (docs/dryfire/parts/chamfer.json), so the row is on the safe side. CAD-RESYNC-RISER: the rib and low edge of 12-30 are 25 mm from the knob hole; the ringing runs read the same round it on the old and the new shape (278 MPa both, docs/cad/TENSIONER-EDGE-CAD/fe.json)"
@@ -739,7 +843,8 @@
    "parts": [
     {
      "cad": "Components/CableKnob.SLDPRT",
-     "sha256": "6fc41d983ca7ebaf558f1fa761793e18fe8d2f1265006f3c8f936bc635d314ae"
+     "sha256": "e073f9dbce8a5281b312ccdc9531c53f25ce43be661d3f7cba562d4ded668a2b",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 6fc41d983ca7"
     }
    ],
    "basis": "solved with this save's knob drawn in the model (docs/dryfire/parts), 0.3 mm apart at most, at the hand-broken rims"
@@ -748,7 +853,8 @@
    "parts": [
     {
      "cad": "Components/CableKnob.SLDPRT",
-     "sha256": "6fc41d983ca7ebaf558f1fa761793e18fe8d2f1265006f3c8f936bc635d314ae"
+     "sha256": "e073f9dbce8a5281b312ccdc9531c53f25ce43be661d3f7cba562d4ded668a2b",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 6fc41d983ca7"
     }
    ],
    "basis": "solved with this save's knob drawn in the model (docs/dryfire/parts), 0.3 mm apart at most, at the hand-broken rims"
@@ -757,7 +863,8 @@
    "parts": [
     {
      "cad": "Fasteners/M8/M8x12 Shoulder.SLDPRT",
-     "sha256": "2120043ba5847f4aa1f5f8846ee72dbf4f81ee5c298c8ffa52266f625ef38ab2"
+     "sha256": "e1e55d0af4611f2a812a98c782357a6192fc86a1d700c2e1bc38a1245e4623e4",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 2120043ba584"
     }
    ],
    "basis": "the solve's plain D10 x 12 shoulder and M8 thread core; undercuts not in the model"
@@ -766,7 +873,8 @@
    "parts": [
     {
      "cad": "Fasteners/M8/M8x12 Shoulder.SLDPRT",
-     "sha256": "2120043ba5847f4aa1f5f8846ee72dbf4f81ee5c298c8ffa52266f625ef38ab2"
+     "sha256": "e1e55d0af4611f2a812a98c782357a6192fc86a1d700c2e1bc38a1245e4623e4",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 2120043ba584"
     }
    ],
    "basis": "the solve's plain D10 x 12 shoulder and M8 thread core; undercuts not in the model"
@@ -775,7 +883,8 @@
    "parts": [
     {
      "cad": "Components/RearLimbHolder.SLDPRT",
-     "sha256": "8146518273327cd21605578951577865a97d1cdaae3b5f653d36a25dde991751"
+     "sha256": "79eeb0359dc87423ba221e44b808c9ae095066e3eed3fe187a3fbeda195a0158",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 814651827332"
     }
    ],
    "basis": "solved on this save's shape (docs/cad/HOLDER-PINHOLE/RearLimbHolder_new.step)"
@@ -784,7 +893,8 @@
    "parts": [
     {
      "cad": "Components/RearLimbHolder.SLDPRT",
-     "sha256": "8146518273327cd21605578951577865a97d1cdaae3b5f653d36a25dde991751"
+     "sha256": "79eeb0359dc87423ba221e44b808c9ae095066e3eed3fe187a3fbeda195a0158",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 814651827332"
     }
    ],
    "basis": "solved on this save's shape (docs/cad/HOLDER-PINHOLE/RearLimbHolder_new.step)"
@@ -793,11 +903,13 @@
    "parts": [
     {
      "cad": "Components/LimbClamp.SLDPRT",
-     "sha256": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e"
+     "sha256": "371dc3043406769895b75a0912fcd4ab5c000e4dc6aeeb22fd462c59d07a3b88",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before fee4c49b9bcf"
     },
     {
      "cad": "Components/MirrorLimbClamp.SLDPRT",
-     "sha256": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42"
+     "sha256": "eb78a72071b5e493897c019ab9fd60a7764d4a76ea889cf9f439592c9dbb7b1d",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before c36a9ba14f4b"
     }
    ],
    "basis": "solved on this save's STEP (docs/cad/BOW-EDITS-CAD/clamp_fe.json)"
@@ -806,11 +918,13 @@
    "parts": [
     {
      "cad": "Components/LimbClamp.SLDPRT",
-     "sha256": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e"
+     "sha256": "371dc3043406769895b75a0912fcd4ab5c000e4dc6aeeb22fd462c59d07a3b88",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before fee4c49b9bcf"
     },
     {
      "cad": "Components/MirrorLimbClamp.SLDPRT",
-     "sha256": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42"
+     "sha256": "eb78a72071b5e493897c019ab9fd60a7764d4a76ea889cf9f439592c9dbb7b1d",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before c36a9ba14f4b"
     }
    ],
    "basis": "solved on this save's STEP (docs/cad/BOW-EDITS-CAD/clamp_fe.json)"
@@ -819,7 +933,8 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "33f754251a0c2306b6feb2e9fce767d9570b353ff3e86f9796dcb1bcaf8b897d"
+     "sha256": "869af023bb59f4842c06fd77b01e26ee5a172f8a2e65257e27170f085cd68bde",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 33f754251a0c"
     }
    ],
    "basis": "solved on this shape (docs/cad/TENSIONER-EDGE-CAD/fe.json, joint in contact)"
@@ -828,11 +943,13 @@
    "parts": [
     {
      "cad": "Components/PlateSliderV3.SLDPRT",
-     "sha256": "eb93ba3d7cf128dd1f0f7b07479c96a2450cfab7072e1bdb98dc828d0bc2535c"
+     "sha256": "20a2aeeb97ed745a958ed0cf0fc14dc2bc22759ec1a17fc7dfbf8509d2ed991b",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before eb93ba3d7cf1"
     },
     {
      "cad": "Components/PlateSliderV3_M.SLDPRT",
-     "sha256": "90e5ed56819ef0f4647a9a2accd1793b320ff4cb0b6bd3bd118aa375ef96c627"
+     "sha256": "a149023aea740214cb5bff62afd155606e51e4374aa193f2bf193efac977cce6",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 90e5ed56819e"
     }
    ],
    "basis": "solved on this save's STEP (docs/cad/CARRIAGE-TOOTH-CAD/fe_final.json)"
@@ -841,11 +958,13 @@
    "parts": [
     {
      "cad": "Components/LimbClamp.SLDPRT",
-     "sha256": "fee4c49b9bcf1ab474e802c540a37a8196ea7e223acba44ef12b06e66bb59f3e"
+     "sha256": "371dc3043406769895b75a0912fcd4ab5c000e4dc6aeeb22fd462c59d07a3b88",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before fee4c49b9bcf"
     },
     {
      "cad": "Components/MirrorLimbClamp.SLDPRT",
-     "sha256": "c36a9ba14f4b0bf6ee7e5e0d227ca252ab506d9043252b5064f8ee6492019d42"
+     "sha256": "eb78a72071b5e493897c019ab9fd60a7764d4a76ea889cf9f439592c9dbb7b1d",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before c36a9ba14f4b"
     }
    ],
    "basis": "solved on this save's STEP (docs/cad/BOW-EDITS-CAD/clamp_fe.json)"
@@ -854,7 +973,8 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "33f754251a0c2306b6feb2e9fce767d9570b353ff3e86f9796dcb1bcaf8b897d"
+     "sha256": "869af023bb59f4842c06fd77b01e26ee5a172f8a2e65257e27170f085cd68bde",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 33f754251a0c"
     }
    ],
    "basis": "solved on this shape (docs/cad/TENSIONER-EDGE-CAD/fe.json, joint in contact)"
@@ -863,7 +983,8 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "33f754251a0c2306b6feb2e9fce767d9570b353ff3e86f9796dcb1bcaf8b897d"
+     "sha256": "869af023bb59f4842c06fd77b01e26ee5a172f8a2e65257e27170f085cd68bde",
+     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 33f754251a0c"
     }
    ],
    "basis": "solved on this shape (docs/cad/TENSIONER-EDGE-CAD/fe.json, joint in contact)"

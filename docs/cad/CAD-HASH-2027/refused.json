@@ -1,0 +1,3518 @@
+[
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-D3/trigL_faces_after.json",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+  "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+  "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+  "cad": "Components/HandleLeft.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "docs/trigger_fix/trigfix_spec.json#profiles_rel_B.sear",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "docs/trigger_fix/trigfix_spec.json#profiles_rel_B.sear",
+  "cad": "Components/SearRoller.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Bearings/2x1 Oblong Slider Trimmed.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Bearings/2x1 Oblong Slider.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Bearings/2x2 Oblong Slider.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Bearings/6X25.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Bearings/Mirror2x1 Oblong Slider Trimmed.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Bearings/Mirror6X25.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/25mm Limb.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/ArmSpacer.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/BoltGuide.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/BoltHoldArm.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/BoltHoldBracket.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/BoltHoldSpring.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/BottomCylLimbRetainer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/CableKnob.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/EccentricBush.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/FrontLimbHolder.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/FrontLock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/FrontSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/HandleLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/HandleMiddle.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/HandleRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/HandleStock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/IgliCoating.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/LeftCam.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/LimbClamp.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/LimbClampSpacer.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/LimbCushion.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/MirrorExtLimbClamp.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/MirrorLeftCam.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/MirrorLimbClamp.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/MirrorLimbClampSpacer.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/PlateArm.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/PlateArm_ M.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/PlateMidarmV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/PlateMidarmV2_M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/PlateSliderV3.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/PlateSliderV3_M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/RearLimbHolder.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/RiserLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/RiserRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/SafetyBolt.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/SafetyStopBolt.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/SearNeedle.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/SearRoller.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/SearRollerAxle.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/SearSpring.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/SliderSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/StopPin2x24.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/Strings/LoadCableM_ext.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/Strings/LoadCableP_ext.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/Strings/LoadPrimaryString_ext.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/TopCylLimbRetainer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/TriggerBlockDowel.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/TriggerPlunger.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/TriggerReleaseBlock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/TriggerRight.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Components/TriggerSpring.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Fasteners/3mm/3x27 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Fasteners/M2.5/M2.5x16.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Fasteners/M3/MirrorM3x8 Countersunk.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Fasteners/M4/M4x8.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Fasteners/M4/MirrorM4 Nut.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "Fasteners/M4/MirrorM4 Washer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-14",
+  "cad": "SDSliderTest/MirrorLimbClamp1.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Bearings/2x1 Oblong Slider Trimmed.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Bearings/2x1 Oblong Slider.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Bearings/2x2 Oblong Slider.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Bearings/6X25.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Bearings/Mirror2x1 Oblong Slider Trimmed.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Bearings/Mirror6X25.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/ArmSpacer.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/BoltGuide.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/BoltHoldArm.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/BoltHoldBracket.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/BoltHoldSpring.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/BottomCylLimbRetainer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/CableKnob.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/EccentricBush.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/FrontLimbHolder.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/FrontLock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/FrontSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/HandleLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/HandleMiddle.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/HandleRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/HandleStock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/IgliCoating.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/LeftCam.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/LimbClamp.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/LimbCushion.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/MirrorExtLimbClamp.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/MirrorLeftCam.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/MirrorLimbClamp.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/MirrorLimbClampSpacer.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/PlateArm.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/PlateArm_ M.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/PlateMidarmV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/PlateMidarmV2_M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/PlateSliderV3.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/PlateSliderV3_M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/RearLimbHolder.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/RiserLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/RiserRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/SafetyBolt.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/SearSpring.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/SearSpringSpacerA.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/SearSpringSpacerB.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/SliderSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/TopCylLimbRetainer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/TriggerReleaseBlock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Components/TriggerRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Fasteners/3mm/3x27 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Fasteners/M2.5/M2.5x16.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Fasteners/M3/MirrorM3x8 Countersunk.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Fasteners/M4/M4x8.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Fasteners/M4/MirrorM4 Nut.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "Fasteners/M4/MirrorM4 Washer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-17",
+  "cad": "SDSliderTest/MirrorLimbClamp1.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/SliderBody_MidPlate2_frameB.step",
+  "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/SliderBody_OutPlateV2_frameB.step",
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/Tensioner.step",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/TriggerLeft.step",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/TriggerRight.step",
+  "cad": "Components/TriggerRight.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "docs/sear_chk/cad_profiles.json",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/cad_exports/2026-12-14_TWIN-MESH_cam",
+  "cad": "Components/LeftCam.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/cad_exports/2026-12-14_TWIN-MESH_cam",
+  "cad": "Components/MirrorLeftCam.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/cad_snapshots/2026-12-01_cam_grooves_hooks.json",
+  "cad": "Components/LeftCam.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/cad_snapshots/2026-12-01_cam_grooves_hooks.json",
+  "cad": "Components/PlateSliderV3.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/cad_snapshots/2026-12-01_cam_grooves_hooks.json",
+  "cad": "Components/PlateSliderV3_M.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/cad_snapshots/2026-12-01_asbuilt.json",
+  "cad": "Components/NutV2.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/cad_snapshots/2026-12-01_asbuilt.json",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/cad_snapshots/2026-12-01_asbuilt.json",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/cad_snapshots/2026-11-29_baseline.json",
+  "cad": "Assemblies/PX2.SLDASM",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "data/cad_exports/2026-11-30_v1",
+  "cad": "Assemblies/PX2.SLDASM",
+  "why": "no hash was recorded at the read"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/sear_rest_2026-12-19.json",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-19.json",
+  "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-19.json",
+  "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-19.json",
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-19.json",
+  "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-19.json",
+  "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-19.json",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-19.json",
+  "cad": "Components/HandleLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-20.json",
+  "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-20.json",
+  "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-20.json",
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-20.json",
+  "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-20.json",
+  "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-20.json",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-20.json",
+  "cad": "Components/HandleLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigL_faces_2026-12-19.json",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigR_faces_2026-12-19.json",
+  "cad": "Components/TriggerRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Bearings/2x1 Oblong Slider Trimmed.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Bearings/2x1 Oblong Slider.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Bearings/2x2 Oblong Slider.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Bearings/6X25.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Bearings/Mirror2x1 Oblong Slider Trimmed.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Bearings/Mirror6X25.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/ArmSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/BoltGuide.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/BoltHoldArm.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/BoltHoldBracket.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/BoltHoldSpring.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/BottomCylLimbRetainer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/CableKnob.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/EccentricBush.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/FrontLimbHolder.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/FrontLock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/FrontSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/HandleLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/HandleMiddle.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/HandleRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/HandleStock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/IgliCoating.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/LeftCam.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/LimbClamp.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/LimbCushion.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/MirrorExtLimbClamp.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/MirrorLeftCam.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/MirrorLimbClamp.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/MirrorLimbClampSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/PlateArm.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/PlateArm_ M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/PlateMidarmV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/PlateMidarmV2_M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/PlateSliderV3.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/PlateSliderV3_M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/RearLimbHolder.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/RiserLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/RiserRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/SafetyBolt.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/SearSpringSpacerA.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/SearSpringSpacerB.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/SliderSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/TopCylLimbRetainer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/TriggerReleaseBlock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/TriggerRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Fasteners/3mm/3x27 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Fasteners/M2.5/M2.5x16.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Fasteners/M3/MirrorM3x8 Countersunk.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Fasteners/M4/MirrorM4 Nut.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Fasteners/M4/MirrorM4 Washer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-20",
+  "cad": "Components/StopBlock98A.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/SliderBody_MidPlate2_frameB_2026-12-20.step",
+  "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/SliderBody_OutPlateV2_frameB_2026-12-20.step",
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/Tensioner_2026-12-20.step",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/TriggerLeft_2026-12-20.step",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/TriggerRight_2026-12-20.step",
+  "cad": "Components/TriggerRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-RESYNC-1219/sear_cad_profiles_2026-12-20.json",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-RESYNC-1219/sear_vs_nut_2026-12-20.json",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-RESYNC-1219/cad11_reread_2026-12-20",
+  "cad": "Components/LeftCam.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-RESYNC-1219/cad11_reread_2026-12-20",
+  "cad": "Components/PlateSliderV3.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-RESYNC-1219/cad11_reread_2026-12-20",
+  "cad": "Components/PlateSliderV3_M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Assemblies/A. Arm.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Assemblies/A. Cam.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Assemblies/A. Handles.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Assemblies/A. Riser.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Assemblies/A. Slider.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Assemblies/MirrorA. Cam.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Assemblies/PX2.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Bearings/2x1 Oblong Slider Trimmed.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Bearings/2x1 Oblong Slider.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Bearings/2x2 Oblong Slider.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Bearings/6X25.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Bearings/Mirror2x1 Oblong Slider Trimmed.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Bearings/Mirror6X25.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/ArmSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/BoltGuide.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/BoltHoldArm.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/BoltHoldBracket.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/BoltHoldSpring.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/BottomCylLimbRetainer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/CableKnob.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/CylLimbRetainerStock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/EccentricBush.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/FrontLimbHolder.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/FrontLock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/FrontSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/HandleLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/HandleMiddle.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/HandleRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/HandleStock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/IgliCoating.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/LeftCam.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/LimbClamp.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/LimbCushion.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/MirrorExtLimbClamp.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/MirrorLeftCam.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/MirrorLimbClamp.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/MirrorLimbClampSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/PlateArm.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/PlateArm_ M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/PlateMidarmV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/PlateMidarmV2_M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/PlateSliderV3.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/PlateSliderV3_M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/RearLimbHolder.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/RiserLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/RiserRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/RiserStock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/SafetyBolt.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/SliderBody_SlotMaster.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/SliderSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/StopBlock98A.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/TopCylLimbRetainer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/TriggerReleaseBlock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Components/TriggerRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Fasteners/3mm/3x27 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Fasteners/M2.5/M2.5x16.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Fasteners/M3/M3x10.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Fasteners/M3/MirrorM3x8 Countersunk.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Fasteners/M4/M4x10.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Fasteners/M4/MirrorM4 Nut.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-21",
+  "cad": "Fasteners/M4/MirrorM4 Washer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-21.json",
+  "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-21.json",
+  "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-21.json",
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-21.json",
+  "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-21.json",
+  "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-21.json",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-21.json",
+  "cad": "Components/HandleLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/sear_rest_2026-12-21.json",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-RESYNC-1220/sear_cad_profiles_2026-12-21.json",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-RESYNC-1220/sear_vs_nut_2026-12-21.json",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/Tensioner_2026-12-21.step",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/Tensioner_2026-12-22.step",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/Tensioner_2026-12-22_nose.step",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Assemblies/A. Arm.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Assemblies/A. Cam.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Assemblies/A. Handles.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Assemblies/A. Riser.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Assemblies/A. Slider.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Assemblies/MirrorA. Cam.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Assemblies/PX2.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Bearings/2x1 Oblong Slider Trimmed.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Bearings/2x1 Oblong Slider.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Bearings/2x2 Oblong Slider.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Bearings/6X25.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Bearings/Mirror2x1 Oblong Slider Trimmed.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Bearings/Mirror6X25.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/ArmSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/BoltGuide.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/BoltHoldArm.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/BoltHoldBracket.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/BoltHoldSpring.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/BottomCylLimbRetainer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/CableKnob.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/CylLimbRetainerStock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/EccentricBush.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/FrontLimbHolder.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/FrontLock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/FrontSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/HandleLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/HandleMiddle.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/HandleRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/HandleStock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/IgliCoating.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/LeftCam.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/LimbClamp.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/LimbCushion.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/MirrorExtLimbClamp.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/MirrorLeftCam.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/MirrorLimbClamp.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/MirrorLimbClampSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/PlateArm.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/PlateArm_ M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/PlateMidarmV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/PlateMidarmV2_M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/PlateSliderV3.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/PlateSliderV3_M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/RearLimbHolder.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/RiserLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/RiserRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/RiserStock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/SafetyBolt.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/SliderBody_SlotMaster.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/SliderSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/StopBlock98A.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/TopCylLimbRetainer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Components/TriggerRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Fasteners/3mm/3x27 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Fasteners/M3/M3x10.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Fasteners/M3/MirrorM3x8 Countersunk.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Fasteners/M4/M4x10.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Fasteners/M4/MirrorM4 Nut.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-22",
+  "cad": "Fasteners/M4/MirrorM4 Washer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigL_faces_2026-12-22.json",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/TriggerLeft_2026-12-22.step",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigR_faces_2026-12-22.json",
+  "cad": "Components/TriggerRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/TriggerRight_2026-12-22.step",
+  "cad": "Components/TriggerRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-22.json",
+  "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-22.json",
+  "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-22.json",
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-22.json",
+  "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-22.json",
+  "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-22.json",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-22.json",
+  "cad": "Components/HandleLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-24",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-24",
+  "cad": "Components/TriggerRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-24",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-24",
+  "cad": "Bearings/2x1 Oblong Slider Trimmed.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-24",
+  "cad": "Components/PlateMidarmV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-24",
+  "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-24",
+  "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-24",
+  "cad": "Assemblies/PX2.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-24",
+  "cad": "Assemblies/A. Slider.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-24",
+  "cad": "Assemblies/A. Arm.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Assemblies/A. Arm.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Assemblies/A. Cam.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Assemblies/A. Handles.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Assemblies/A. Riser.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Assemblies/A. Slider.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Assemblies/MirrorA. Cam.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Assemblies/PX2.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Bearings/2x1 Oblong Slider.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Bearings/6X25.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Bearings/Mirror6X25.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/ArmSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/BoltGuide.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/BoltHoldArm.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/BoltHoldBracket.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/BoltHoldSpring.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/BottomCylLimbRetainer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/CableKnob.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/CylLimbRetainerStock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/EccentricBush.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/FrontLimbHolder.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/FrontLock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/FrontSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/HandleLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/HandleMiddle.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/HandleRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/HandleStock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/IgliCoating.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/LeftCam.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/LimbClamp.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/LimbCushion.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/MirrorExtLimbClamp.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/MirrorLeftCam.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/MirrorLimbClamp.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/MirrorLimbClampSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/PlateArm.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/PlateArm_ M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/PlateMidarmV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/PlateMidarmV2_M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/PlateSliderV3.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/PlateSliderV3_M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/RearLimbHolder.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/RiserLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/RiserRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/RiserStock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/SafetyBolt.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/SliderBody_SlotMaster.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/SliderSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/TopCylLimbRetainer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Components/TriggerRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Fasteners/3mm/3x27 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Fasteners/M3/M3x10.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Fasteners/M3/MirrorM3x8 Countersunk.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Fasteners/M4/M4x10.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Fasteners/M4/MirrorM4 Nut.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-25",
+  "cad": "Fasteners/M4/MirrorM4 Washer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/cad_exports/2026-12-25_CAD-RESYNC-LAST_cam",
+  "cad": "Components/LeftCam.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/cad_exports/2026-12-25_CAD-RESYNC-LAST_cam",
+  "cad": "Components/MirrorLeftCam.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/SliderBody_OutPlateV2_frameB_2026-12-25.step",
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/TriggerRight_2026-12-25.step",
+  "cad": "Components/TriggerRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigR_faces_2026-12-25.json",
+  "cad": "Components/TriggerRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/TriggerLeft_2026-12-25.step",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigL_faces_2026-12-25.json",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/Tensioner_2026-12-25.step",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/sear_rest_2026-12-25.json",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-RESYNC-LAST/sear_cad_profiles_2026-12-25.json",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-RESYNC-LAST/sear_vs_nut_2026-12-25.json",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-25.json",
+  "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-25.json",
+  "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-25.json",
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-25.json",
+  "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-25.json",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-25.json",
+  "cad": "Components/HandleLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-25",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-25",
+  "cad": "Components/TriggerRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-25",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-25",
+  "cad": "Components/PlateMidarmV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-25",
+  "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-25",
+  "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-25",
+  "cad": "Assemblies/PX2.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-25",
+  "cad": "Assemblies/A. Slider.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/latch_export/latch_2026-12-25",
+  "cad": "Assemblies/A. Arm.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Assemblies/A. Arm.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Assemblies/A. Cam.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Assemblies/A. Handles.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Assemblies/A. Riser.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Assemblies/A. Slider.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Assemblies/MirrorA. Cam.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Assemblies/PX2.SLDASM",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Bearings/6X25.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Bearings/Mirror6X25.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/ArmSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/BoltHoldArm.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/BoltHoldBracket.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/BoltHoldSpring.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/BottomCylLimbRetainer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/CylLimbRetainerStock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/EccentricBush.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/FrontLimbHolder.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/FrontLock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/FrontSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/HandleLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/HandleMiddle.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/HandleRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/HandleStock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/IgliCoating.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/LeftCam.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/LimbClamp.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/LimbCushion.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/MirrorExtLimbClamp.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/MirrorLeftCam.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/MirrorLimbClamp.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/MirrorLimbClampSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/PlateArm.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/PlateArm_ M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/PlateMidarmV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/PlateMidarmV2_M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/PlateSliderV3.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/PlateSliderV3_M.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/RiserLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/RiserRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/RiserStock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/SafetyBolt.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/Sear.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/SliderBody_SlotMaster.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/SliderSpacer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/TopCylLimbRetainer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Components/TriggerRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Fasteners/3mm/3x27 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Fasteners/M3/M3x10.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Fasteners/M3/MirrorM3x8 Countersunk.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Fasteners/M4/M4x10.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Fasteners/M4/MirrorM4 Nut.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-27",
+  "cad": "Fasteners/M4/MirrorM4 Washer.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/Tensioner_2026-12-27.step",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-27.json",
+  "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-27.json",
+  "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-27.json",
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-27.json",
+  "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-27.json",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-27.json",
+  "cad": "Components/HandleLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-29",
+  "cad": "Components/RiserLeft.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-29",
+  "cad": "Components/RiserRight.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-29",
+  "cad": "Components/RiserStock.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "data/meshes/px2_2026-12-29",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/fe/inputs/Tensioner_2026-12-29.step",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ },
+ {
+  "table": "derived",
+  "row": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-29.json",
+  "cad": "Components/Tensioner.SLDPRT",
+  "why": "(a) read from an older or other file than the one of 30 December"
+ }
+]
