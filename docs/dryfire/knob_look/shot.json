@@ -1,0 +1,63 @@
+{
+ "label": "simulated on assumed inputs; low rear edge; 30 shots, nine in ten; lip hold; against 338 MPa",
+ "today": {
+  "0.02 level": {
+   "one_pull_MPa": 225.3,
+   "u_at_1520_N": 0.746
+  },
+  "0.05 level": {
+   "one_pull_MPa": 171.3,
+   "u_at_1520_N": 0.567
+  },
+  "0.02 0.5 deg down": {
+   "one_pull_MPa": 243.9,
+   "u_at_1520_N": 0.807
+  },
+  "0.05 0.5 deg down": {
+   "one_pull_MPa": 178.3,
+   "u_at_1520_N": 0.59
+  },
+  "shots": 30,
+  "cable_p90_N": 1359
+ },
+ "A": {
+  "0.02 level": {
+   "one_pull_MPa": 182.6,
+   "u_at_1520_N": 0.605
+  },
+  "0.05 level": {
+   "one_pull_MPa": 122.3,
+   "u_at_1520_N": 0.405
+  },
+  "0.02 0.5 deg down": {
+   "one_pull_MPa": 211.7,
+   "u_at_1520_N": 0.701
+  },
+  "0.05 0.5 deg down": {
+   "one_pull_MPa": 132.8,
+   "u_at_1520_N": 0.44
+  },
+  "shots": 30,
+  "cable_p90_N": 1359
+ },
+ "B_mass": {
+  "0.02 level": {
+   "one_pull_MPa": 173.5,
+   "u_at_1520_N": 0.574
+  },
+  "0.05 level": {
+   "one_pull_MPa": 125.9,
+   "u_at_1520_N": 0.417
+  },
+  "0.02 0.5 deg down": {
+   "one_pull_MPa": 199.1,
+   "u_at_1520_N": 0.659
+  },
+  "0.05 0.5 deg down": {
+   "one_pull_MPa": 134.4,
+   "u_at_1520_N": 0.445
+  },
+  "shots": 30,
+  "cable_p90_N": 1359
+ }
+}

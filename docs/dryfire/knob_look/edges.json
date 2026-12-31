@@ -1,0 +1,115 @@
+{
+ "label": "simulated; MPa; distance from the node of the highest stress",
+ "B5": {
+  "arm round the knob": {
+   "highest": 278.8,
+   "at": [
+    -185.35,
+    34.53,
+    18.4
+   ],
+   "highest_beyond": {
+    "0.2 mm": 274.1,
+    "0.3 mm": 274.1,
+    "0.5 mm": 274.1
+   },
+   "highest_element_mean": 256.3,
+   "mm3_over": {
+    "391": 0.0,
+    "460": 0.0
+   }
+  },
+  "knob": {
+   "highest": 297.0,
+   "at": [
+    -188.04,
+    38.96,
+    15.5
+   ],
+   "highest_beyond": {
+    "0.2 mm": 279.9,
+    "0.3 mm": 279.9,
+    "0.5 mm": 279.9
+   },
+   "highest_element_mean": 233.1,
+   "mm3_over": {
+    "391": 0.0,
+    "460": 0.0
+   }
+  },
+  "screw": {
+   "highest": 509.8,
+   "at": [
+    -190.31,
+    35.89,
+    12.43
+   ],
+   "highest_beyond": {
+    "0.2 mm": 509.1,
+    "0.3 mm": 509.1,
+    "0.5 mm": 486.9
+   },
+   "highest_element_mean": 444.2,
+   "mm3_over": {
+    "799": 0.0,
+    "940": 0.0
+   }
+  }
+ },
+ "B5_fine": {
+  "arm round the knob": {
+   "highest": 365.3,
+   "at": [
+    -184.46,
+    36.05,
+    18.4
+   ],
+   "highest_beyond": {
+    "0.2 mm": 325.1,
+    "0.3 mm": 325.1,
+    "0.5 mm": 325.1
+   },
+   "highest_element_mean": 269.2,
+   "mm3_over": {
+    "391": 0.0,
+    "460": 0.0
+   }
+  },
+  "knob": {
+   "highest": 325.8,
+   "at": [
+    -183.89,
+    38.28,
+    18.87
+   ],
+   "highest_beyond": {
+    "0.2 mm": 310.6,
+    "0.3 mm": 310.6,
+    "0.5 mm": 304.4
+   },
+   "highest_element_mean": 238.3,
+   "mm3_over": {
+    "391": 0.0,
+    "460": 0.0
+   }
+  },
+  "screw": {
+   "highest": 638.2,
+   "at": [
+    -193.07,
+    33.08,
+    9.43
+   ],
+   "highest_beyond": {
+    "0.2 mm": 550.8,
+    "0.3 mm": 550.8,
+    "0.5 mm": 537.1
+   },
+   "highest_element_mean": 443.5,
+   "mm3_over": {
+    "799": 0.0,
+    "940": 0.0
+   }
+  }
+ }
+}

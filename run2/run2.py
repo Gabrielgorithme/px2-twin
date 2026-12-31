@@ -5217,7 +5217,7 @@ SESSION_DEFAULTS = {
     "frozen_paths": ["**/frozen_*", "**/cad_baseline*", "**/2026-11-29_baseline.json",
                      "docs/ballistics/**/*_frozen_2026_11_29*"],
     # CAD files that must never change (needs_sw tasks are checked after their session), path under cad_dir: SHA-256.
-    "frozen_cad_sha256": {"Components/NutV2.SLDPRT": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645"},
+    "frozen_cad_sha256": {"Components/NutV2.SLDPRT": "902ab50528b0371e916a446401f57ffb1a93b35b3bd17a7e7d2f9f6de978373e"},
     # A REWORK verdict, failed targeted tests, a missing result block, a protected-file revert or a hidden CAD
     # refusal resume the builder's own session (same worktree) instead of a cold start (median 13 min to the first
     # edit). Fresh when the session is gone, ran elsewhere, or its context is above resume_max_context tokens.

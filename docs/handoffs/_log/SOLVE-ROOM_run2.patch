@@ -1,0 +1,320 @@
+diff --git a/docs/fe/CALCULIX.md b/docs/fe/CALCULIX.md
+index 610ceac8c..e9b2e5e53 100644
+--- a/docs/fe/CALCULIX.md
++++ b/docs/fe/CALCULIX.md
+@@ -235,7 +235,7 @@ at least 97 % of its peak within its own h of the new peak; a fillet-root peak w
+ - Meshing failures it catches (one line, then a retry): a body left without elements, a flat element ("near (x, y, z)": a
+   sliver facet of a cut twin part; add `refine=[{"at": that point, "r": 3, "h": 0.3}]`).
+ - Memory: meshing stops itself past 2.8 GB (`PX2_FE_MEM_GB`); ccx memory is printed. Cache: `C:\PX2work\fe_cache\<key>`.
+-- Winder's queue has two lanes (12-21): a short solve (about 5 min or less, a few GB) runs beside a long one instead
++- Winder's queue has two lanes (12-21; a PC that solves for itself: see "Which PC solves"): a short solve (about 5 min or less, a few GB) runs beside a long one instead
+   of waiting behind it. `fe.solve` sends the node count and whether the case is nonlinear; nothing to do in a script.
+ - In-house Python FE (PARDISO station caches and the like) that peaks above 3 GB (`mem_class: heavy` in the queue): run it with
+   `tools/fe/pyjob.py` (`python -m tools.fe.pyjob <script> --peak-gb <GB> --in <file> --out <path> --code <dir>`).
+@@ -258,13 +258,18 @@ at least 97 % of its peak within its own h of the new peak; a fillet-root peak w
+ **A PC that solves for itself (12-31).** The switch is `winder_away.json` in `<cache>/_winder_queue/`: `{"from": "<local time>", "note": "..."}`.
+ - From that time the runner (`run2/coord/winder_runner.py`) runs every solve here. Scripts keep `where="winder"`: same queue, same
+   cache key. `where="local"` skips the queue and has a key of its own. The runner must be up: without it a solve still tries ssh.
+-- One solve at a time, no short lane: the others wait their turn.
+-- Threads: `PX2_FE_THREADS`, else `solve_threads` in `C:/PX2work/local.json`, else 4.
++- In order (priority, then age), no short lane. **A second solve runs beside the first when the PC has the room**
++  (`room_beside`), else it waits and nothing behind it overtakes; never three. Room means all of these:
++  - the two careful peaks add up to at most installed RAM less 20 GB (`PC_RESERVE_GB` in `memgate.py`: about 8 for SolidWorks
++    at work, 6 for Windows and the sessions, 6 for the tests): 11.7 GB on a 32 GB PC, nothing on a 16 GB PC (one at a time);
++  - free commit >= 1.2 x p + 4 GB and available RAM >= 0.5 x p + 1 GB, p = what both may still ask for;
++  - twice the threads of one solve are within the PC's.
++  Careful peak = the expected one x 1.6 (declared), 1.7 (last run), 1.8 (guessed by size, linear) or 2.7 (nonlinear), at most 12 GB.
++- Threads, for each solve: `PX2_FE_THREADS`, else `solve_threads` in `C:/PX2work/local.json`, else 4.
+ - A solve past 12 GB of committed memory is stopped (`WINDER_MAX_GB`, the same on either PC): "the solve grew past 12 GB on
+   <PC> and was stopped so Windows does not run out: fewer nodes, less contact, or a smaller cut-out".
+ - `tools.fe.pyjob` jobs run here too, behind `memgate.py`; a peak above installed RAM
+-  less 20 GB (`PC_RESERVE_GB`: about 8 for SolidWorks at work, 6 for Windows and the sessions, 6 for the tests), never under 6 GB,
+-  is refused: make the job smaller. That limit (`local_max_gb()`) is 11.7 GB on a 32 GB PC, 6 on 16.
++  less the same 20 GB, never under 6 GB (`local_max_gb()`: 11.7 GB on a 32 GB PC, 6 on 16), is refused: make the job smaller.
+ 
+ ## Winder safety (incident 12-05)
+ An unescaped `"\f"` in a hand-typed Python string (`"...C:\PX2work\fe_jobs\dbg1"`) became a form feed, which cmd
+diff --git a/run2/coord/README.md b/run2/coord/README.md
+index eb9310f1d..ce6541081 100644
+--- a/run2/coord/README.md
++++ b/run2/coord/README.md
+@@ -19,7 +19,7 @@ note in one session. Python below means the project's venv python (the one `star
+ | `asker.py` | The asker session's side of a question: `wait` blocks until `run2_state/questions/` has a new question (batches up to 4), `pending` lists open ones, `answer <ID> --choice "<label>" [--text "..."]` writes `<ID>.answer.json` and runs `run2.py answer <ID>`. File shapes: `run2/README.md`, "Questions to Gabriel". | Used by the asker session (brief: Gabriel's `OneDrive\PX2\px2_asker_brief.md`). |
+ | `start_run.ps1` | Starts SolidWorks if needed, the Winder FE runner if its heartbeat is stale, then `run2.py run --cad --workers N --skip-preflight --stay`, logging to `run2_state\<Log>`. | Detached: `Start-Process powershell -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\PX2work\main\run2\coord\start_run.ps1','-Workers','3','-Log','run3.log' -WindowStyle Minimized` |
+ | `land.py` | Lands a coordinator branch on main: waits for a merge gap (live.json train and waiting empty), rebases the branch onto main, fast-forwards main, pushes. Never forces. It syncs the worktree itself: never merge main into a coordinator worktree by hand (Run 3 did it 74 times). Uncommitted changes stop it (LAND_FAIL); a branch with nothing new is fast-forwarded to main (NOTHING_TO_LAND); `--sync` fast-forwards only, to start new work. `--drain` holds the merge-ready tasks while trains run back to back, lands at the gap, releases them. | `python -I C:/PX2work/main/run2/coord/land.py --worktree C:/PX2work/wt2/coord_<short>` in the background. Prints `LANDED <sha>` or `LAND_FAIL`. |
+-| `winder_runner.py` | Runs the workers' Winder jobs through `fe_cache\_winder_queue` (req/resp JSON, `runner_alive.json` heartbeat with the busy lanes): CalculiX solves and `tools.fe.pyjob` Python FE jobs. Two lanes: a short job (<= 300 s and <= 6 GB expected, from the request, the last run of that job name or the .inp size) runs beside a long one when both peaks fit 12.5 GB (Winder: i7-8750H, 6 cores / 12 threads, 15.9 GB, read back 12-21). A long solve takes the short lane only to fill it (12-29): the lane is idle beside a running long job and no short job waits; up to 40k nodes at once, up to 90k after 5 idle minutes, first in line first, same memory rule. **Order:** higher priority first, then age; the priority is a number `priority` in the request or, for requests already waiting, `fe_cache\_winder_queue\priority.json` = `{"<request id or client pid>": 10}` (the file wins, default 0, read every pass; take the entry out when done, Windows reuses pids). It never stops a running job. **Wrong short estimates:** a job declared short whose last run took over 10 min counts as long; when a job holds the short lane for over 10 min, the waiting short jobs go before the long ones of the same priority until it ends; a long job that waits only for memory is not overtaken by the long ones behind it. With `winder_away.json` (`from`, `kill_at`, `note`) it serves solves on this PC one at a time from `from`, sends pyjobs back to run here, and at `kill_at` it kills what still runs on Winder and redoes solves here. Move the file to `_archive\` when Winder is back. | Started by `start_run.ps1`. Log: `run2_state\winder_runner.log`. To swap a running runner: wait until both `lanes` in `runner_alive.json` are null and stop its `pid`; the keeper starts the new one within 30 s. Waiting requests stay in the queue; a solve still running then starts again from zero, while the old one may go on on Winder. |
++| `winder_runner.py` | Runs the workers' Winder jobs through `fe_cache\_winder_queue` (req/resp JSON, `runner_alive.json` heartbeat with the busy lanes): CalculiX solves and `tools.fe.pyjob` Python FE jobs. Two lanes: a short job (<= 300 s and <= 6 GB expected, from the request, the last run of that job name or the .inp size) runs beside a long one when both peaks fit 12.5 GB (Winder: i7-8750H, 6 cores / 12 threads, 15.9 GB, read back 12-21). A long solve takes the short lane only to fill it (12-29): the lane is idle beside a running long job and no short job waits; up to 40k nodes at once, up to 90k after 5 idle minutes, first in line first, same memory rule. **Order:** higher priority first, then age; the priority is a number `priority` in the request or, for requests already waiting, `fe_cache\_winder_queue\priority.json` = `{"<request id or client pid>": 10}` (the file wins, default 0, read every pass; take the entry out when done, Windows reuses pids). It never stops a running job. **Wrong short estimates:** a job declared short whose last run took over 10 min counts as long; when a job holds the short lane for over 10 min, the waiting short jobs go before the long ones of the same priority until it ends; a long job that waits only for memory is not overtaken by the long ones behind it. With `winder_away.json` (`from`, `kill_at`, `note`) it serves solves on this PC from `from`, in order, a second one beside the first only when both fit (`room_beside`; `docs/fe/CALCULIX.md`, "A PC that solves for itself"; a 16 GB PC: one at a time), sends pyjobs back to run here, and at `kill_at` it kills what still runs on Winder and redoes solves here. Move the file to `_archive\` when Winder is back. | Started by `start_run.ps1`. Log: `run2_state\winder_runner.log`. To swap a running runner: wait until both `lanes` in `runner_alive.json` are null and stop its `pid`; the keeper starts the new one within 30 s. Waiting requests stay in the queue; a solve still running then starts again from zero, while the old one may go on on Winder. |
+ | `keep_runner.ps1` | Keeps `winder_runner.py` alive and logs each exit in `run2_state\winder_keeper.log`. Which PC solves: `run2_state\solve_host.json`, none = Winder (`docs/fe/CALCULIX.md`); it counts from the runner's next start. One keeper at a time. | Started by `start_run.ps1`. To stop it: create `run2_state\STOP_RUNNER`, then stop the runner's pid. |
+ | `winder_suite.py` | The waiting slow tests on Winder, beside the workers and through a heavy task's pause (Gabriel 12-22; `winder_suite: true` in QUEUE.json's settings, read at the run's start). A pass there takes the file off the list; a failure, a skip or no answer leaves it to this PC, which alone marks main red: such a file is run here on the main of the moment before anything else that waits, and after 90 min (`winder_settle_max_wait_s`) it no longer gives way to merges, nor, with 4 GB free, to a heavy task (12-22: three red files stayed unseen for a day). It stops while Winder is marked away. By hand: `winder_suite.py try <file>`. Winder's side: `winder_suite_setup.ps1` + `winder_suite_requirements.txt` (re-run after a package change here) |
+ | `gh_tests.py` | The same kind of batch on GitHub's free Windows machines (pilot 12-22, Gabriel: "let's offload to GitHub as much as it will optimize us"), for tests that need only the processor and light page tests; heavy page tests stay on a PC with a graphics card. `NOT_THERE` lists the files that stay here and why. Same pass rule as `winder_suite.py`. The repo is public: only counts, seconds and scrubbed reasons leave the machine; the workflow `.github/workflows/gh_tests.yml` has a read-only token and no secrets. The run sends its waiting slow files there with `gh_suite: true` in QUEUE.json's settings (read at the run's start; off by default), from `gh_suite_min_files` (5) files on and only for commits already on origin/main; a pass takes the file off the list, anything else is judged on this PC. Results: `run2_state\gh_suite.jsonl`. By hand: `gh_tests.py try <branch> <commit> <file>` |
+@@ -73,11 +73,11 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
+ - Geometry questions: CAD read-back first, by the worker that has SolidWorks open (incident 12-18,
+   `docs/incident_stale_geom/REPORT.md`); every review packet names the read-back it is based on.
+ 
+-## Memory (the PC has about 16 GB)
++## Memory (written on a PC of about 16 GB; the run's PC since 12-31 has 32)
+ - The usual cause of failed merges and killed solves. Free commit is the hard limit (a merge that runs out of it
+   fails with MemoryError); low free RAM is the early sign. Heavy in-house FE (peak over 3 GB, `mem_class: heavy`) goes through
+   `python -m tools.fe.pyjob ... --peak-gb <GB>`: on Winder when its runner is up, else here behind `tools/fe/memgate.py`,
+-  which waits until commit and RAM fit that job's own peak. No fixed "8 GB free" windows (12-21: one task waited 2 h
++  which waits until commit and RAM fit that job's own peak (at most 6 GB on a 16 GB PC, 11.7 on 32). No fixed "8 GB free" windows (12-21: one task waited 2 h
+   for one, then ran in 11 min at 3.9 GB). Winder's runner has a short-job lane beside the long one (`winder_runner.py`).
+   Gabriel keeps Fusion 360 open (7.9 GB on 12-08): it is not yours to close.
+ - Free your own processes first: the twin server, leftover headless Edge whose `--user-data-dir` is in a worktree's
+diff --git a/run2/coord/winder_runner.py b/run2/coord/winder_runner.py
+index a58167fee..da0f902d8 100644
+--- a/run2/coord/winder_runner.py
++++ b/run2/coord/winder_runner.py
+@@ -22,8 +22,9 @@ Two lanes (audit 12-21, a09 F3: Winder was busy 15 % of the time, yet short solv
+   * expected time and peak: declared by the request (expect_s, peak_gb), else the last run of the same job name
+     (98 % right on 492 repeats in the 12-06..12-21 log), else the .inp size with the client's "nonlinear" hint
+     (unknown counts as nonlinear, i.e. long);
+-  * Winder away: one lane only, everything on this PC as before (solves); pyjobs answer fallback_local and the
+-    client runs them in its own worktree.
++  * Winder away: every solve runs on this PC, strictly in order (priority, then age); pyjobs answer fallback_local and
++    the client runs them in its own worktree. A second solve starts beside the first only if room_beside says so
++    (SOLVE-ROOM, 12-31), else it waits: a 16 GB PC keeps one at a time.
+ The solve PC ("Winder" in this file) is the one in run2_state/solve_host.json, else Winder (tools/fe/case.py,
+ solve_host): read once at the start, a change counts from the next start; an unusable file ends the runner.
+ Winder: i7-8750H, 6 cores / 12 threads, 15.9 GB RAM (read back over SSH 12-21; PX2_WINDER_RAM_GB or the settings file overrides).
+@@ -31,6 +32,7 @@ Winder: i7-8750H, 6 cores / 12 threads, 15.9 GB RAM (read back over SSH 12-21; P
+ 
+ from __future__ import annotations
+ 
++import contextlib
+ import json
+ import os
+ import re
+@@ -47,8 +49,8 @@ if str(REPO) not in sys.path:
+     sys.path.insert(0, str(REPO))
+ 
+ import psutil  # noqa: E402
+-from tools.fe import ccx, pyjob  # noqa: E402
+-from tools.fe.case import FEError, settings, solve_host, solve_host_line, solve_pc_label, this_pc  # noqa: E402
++from tools.fe import ccx, memgate, pyjob  # noqa: E402
++from tools.fe.case import FEError, settings, solve_host, solve_host_line, solve_pc_label, this_pc, this_pc_threads  # noqa: E402
+ 
+ 
+ _NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+@@ -174,6 +176,7 @@ OVERRUN_S = 2 * SHORT_S                      # a "short" job that took longer th
+ FILL_NODES = 40_000                          # a waiting long solve up to this size takes the idle short lane at once,
+ FILL_NODES_LATER = 90_000                    # up to this size after FILL_IDLE_S
+ FILL_IDLE_S = 300.0
++CAREFUL = {"inp size, linear": 1.8, "inp size, nonlinear": 2.7, "last run": 1.7, "declared": 1.6}   # careful_peak
+ PRIORITY_NAME = "priority.json"
+ LANES = ("long", "short")
+ DONE_RE = re.compile(r"solve done  \S+: ([A-Za-z0-9_\-]+)\.inp in [\d.]+s -> CCX_DONE 0 (\d+) (\d+)")
+@@ -221,10 +224,52 @@ def is_short(expect_s: float, peak_gb: float) -> bool:
+     return expect_s <= SHORT_S and peak_gb <= SHORT_PEAK_GB
+ 
+ 
+-def pick_lane(short: bool, peak_gb: float, busy: dict, long_waiting: bool, away: bool) -> str | None:
+-    """Which lane a job may start in now, or None. busy = {lane: running job's expected peak GB, or None}."""
+-    if away:   # everything runs here, one at a time
+-        return None if any(v is not None for v in busy.values()) else "long"
++def careful_peak(peak_gb: float, how: str) -> float:
++    """The peak a solve counts with when two share this PC: about the 95th percentile of real / expected peak, never
++    above the stop of one solve. how: predict()'s."""
++    f = next((v for k, v in CAREFUL.items() if k in how), max(CAREFUL.values()))
++    return min(ccx.WINDER_MAX_GB, f * peak_gb)
++
++
++def ccx_now_gb() -> float:
++    """Memory the CalculiX processes of this runner hold now (committed); 0 when unreadable, the careful side."""
++    tot = 0.0
++    try:
++        for p in psutil.Process().children(recursive=True):
++            try:
++                if p.name().lower().startswith("ccx"):
++                    mi = p.memory_info()
++                    tot += getattr(mi, "pagefile", mi.rss) / 2**30
++            except psutil.Error:
++                pass
++    except psutil.Error:
++        pass
++    return tot
++
++
++def room_beside(first_gb: float, second_gb: float, held_gb: float, mem: tuple[float, float] | None, threads: int,
++                cpus: int) -> tuple[bool, str]:
++    """May a second solve start beside the running one on this PC? (answer, reason). first_gb, second_gb: careful peaks;
++    held_gb: what the first holds already; mem: memgate.free_memory_gb(); threads: of each solve."""
++    if 2 * threads > cpus:
++        return False, f"2 x {threads} threads are more than this PC's {cpus}"
++    first_gb = max(first_gb, held_gb)        # it may have passed its careful peak already
++    top = memgate.beyond_reserve_gb()
++    if first_gb + second_gb > top:
++        return False, f"peaks {first_gb:.1f} + {second_gb:.1f} GB are over the {top:.1f} GB beyond this PC's reserve"
++    if mem is None:
++        return False, "memory unreadable"
++    n_ram, n_commit = memgate.need_gb(max(0.0, first_gb - held_gb) + second_gb)     # what both may still ask for
++    return (mem[0] >= n_ram and mem[1] >= n_commit,
++            f"needs RAM {n_ram:.1f} / commit {n_commit:.1f} GB, free {mem[0]:.1f} / {mem[1]:.1f} GB")
++
++
++def pick_lane(short: bool, peak_gb: float, busy: dict, long_waiting: bool, away: bool, room: bool = False) -> str | None:
++    """Which lane a job may start in now, or None. busy = {lane: running job's expected peak GB, or None}.
++    room: away only, room_beside's answer for this job beside the running one."""
++    if away:   # everything runs here: one at a time, two when there is room (the lane is then only a place)
++        free = [ln for ln in LANES if busy.get(ln) is None]
++        return free[0] if len(free) == len(LANES) or (free and room) else None
+     other = {"long": busy.get("short"), "short": busy.get("long")}
+     fits = {ln: (other[ln] or 0.0) + peak_gb <= RAM_BUDGET_GB or other[ln] is None for ln in LANES}
+     if not short:
+@@ -296,7 +341,7 @@ def main() -> int:
+     stop_ev = threading.Event()
+     winder_state = {"ok": True}
+     lock = threading.Lock()          # guards `lanes` and `history`
+-    local_lock = threading.Lock()    # one job at a time on this PC
++    local_lock = threading.Lock()    # one job at a time on this PC, but for a job started beside another ("beside")
+     lanes: dict = {ln: None for ln in LANES}   # lane -> {"req_id", "peak", "kind", "winder", "stopped", "rd"}
+     taken: set = set()
+     history = load_history(LOG_PATH)
+@@ -364,8 +409,8 @@ def main() -> int:
+         timeout_s = max(10.0, min(7200.0, t_raw))
+         t0 = time.time()
+         if away_state(qdir)["away"]:
+-            log_line(f"solve start {req_id} on {this_pc()} (Winder away): {inp} (timeout={timeout_s:.0f}s)")
+-            with local_lock:
++            log_line(f"solve start {req_id} on {this_pc()} (Winder away): {inp} (timeout={timeout_s:.0f}s; {job['note']})")
++            with contextlib.nullcontext() if job["beside"] else local_lock:
+                 out = run_here(inp, timeout_s)
+         else:
+             log_line(f"solve start {req_id}: {inp} (timeout={timeout_s:.0f}s; {job['note']})")
+@@ -452,6 +497,7 @@ def main() -> int:
+     log_line(solve_host_line())
+ 
+     short_used = time.time()         # when the short lane was last seen busy
++    told = None                      # the request whose wait for room is already in the log
+     try:
+         while not stop_ev.is_set():
+             pending = []   # (req_id, rp, req, inp, short, peak, note, priority) in file-name (= time) order
+@@ -499,11 +545,11 @@ def main() -> int:
+             now = time.time()
+             with lock:
+                 busy = {ln: (j["peak"] if j else None) for ln, j in lanes.items()}
+-                overrun = bool(lanes["short"]) and now - lanes["short"]["t0"] > OVERRUN_S
++                overrun = not away and bool(lanes["short"]) and now - lanes["short"]["t0"] > OVERRUN_S
+             if busy["short"] is not None:
+                 short_used = now
+             pending.sort(key=lambda p: (-p[7], overrun and not p[4]))   # stable: then by age
+-            filler, fill_peak = pick_filler(pending, busy, now - short_used)
++            filler, fill_peak = (None, 0.0) if away else pick_filler(pending, busy, now - short_used)
+             placed: set = set()
+             for i, (req_id, rp, req, inp, short, peak, note, _) in enumerate(pending):
+                 if req_id == filler:
+@@ -515,13 +561,25 @@ def main() -> int:
+                     continue
+                 with lock:
+                     busy = {ln: (j["peak"] if j else None) for ln, j in lanes.items()}
+-                    lane = pick_lane(short, peak, busy, long_waiting, away)
++                    running = [j for j in lanes.values() if j]
++                    careful, room, why = careful_peak(peak, note), False, ""
++                    if away and len(running) == 1:
++                        room, why = room_beside(running[0]["careful"], careful, ccx_now_gb(), memgate.free_memory_gb(),
++                                                this_pc_threads(), os.cpu_count() or 1)
++                    lane = pick_lane(short, peak, busy, long_waiting, away, room)
+                     if lane is None:
++                        if away:        # in order: nothing behind it overtakes a solve that waits for room
++                            if why and req_id != told:
++                                told = req_id
++                                log_line(f"solve waits {req_id}: {why}")
++                            break
+                         continue
+-                    threads = threads_for(lane, busy, int(settings()["threads_winder"]))
+-                    lanes[lane] = {"req_id": req_id, "peak": peak, "kind": req.get("op"), "winder": False,
+-                                   "stopped": False, "rd": None, "t0": now,
+-                                   "note": f"lane {lane}, {threads} threads, {note}, waited {waited:.0f} s"}
++                    threads = this_pc_threads() if away else threads_for(lane, busy, int(settings()["threads_winder"]))
++                    where = ("beside another" if running else "alone") if away else f"lane {lane}"
++                    lanes[lane] = {"req_id": req_id, "peak": peak, "careful": careful, "kind": req.get("op"), "winder": False,
++                                   "beside": away and bool(running), "stopped": False, "rd": None, "t0": now,
++                                   "note": f"{where}, {threads} threads, {note}, waited {waited:.0f} s"
++                                           + (f"; {why}" if why else "")}
+                     taken.add(req_id)
+                 placed.add(req_id)
+                 threading.Thread(target=lane_worker, args=(lane, req_id, rp, req, inp, threads),
+diff --git a/tests/test_winder_compute.py b/tests/test_winder_compute.py
+index 4fb26dc97..f2296fe01 100644
+--- a/tests/test_winder_compute.py
++++ b/tests/test_winder_compute.py
+@@ -425,3 +425,79 @@ def test_a_python_job_above_6_gb_runs_on_a_32_gb_pc(monkeypatch):
+     assert not memgate.fits(12.0, (30.0, 60.0))[0]
+     with pytest.raises(FEError, match="above this PC's 11.7 GB limit.*make the job smaller"):
+         memgate.wait_for_memory(12.0, read=lambda: (30.0, 60.0))
++
++
++def test_a_guessed_peak_counts_at_a_careful_value(runner):
++    for how, f in (("inp size, nonlinear", 2.7), ("inp size, linear", 1.8), ("last run", 1.7), ("declared", 1.6),
++                   ("last run, declared 60 s", 1.7), ("something new", 2.7)):
++        assert runner.careful_peak(2.0, f"expect 9 s, 2.0 GB by {how}") == pytest.approx(2.0 * f), how
++    assert runner.careful_peak(9.0, "last run") == runner.ccx.WINDER_MAX_GB == 12.0      # no solve gets past its stop
++
++
++def test_room_for_a_second_solve(runner, monkeypatch):
++    free = (20.0, 25.0)
++    assert not runner.room_beside(1.0, 1.0, 0.0, free, 4, 24)[0]            # 16 GB: never
++    monkeypatch.setattr(memgate, "installed_gb", lambda: PC32)
++    assert runner.room_beside(5.3, 5.3, 0.0, free, 8, 24)[0]
++    assert not runner.room_beside(5.3, 5.3, 0.0, free, 8, 12)[0]            # threads of both within the PC's
++    assert not runner.room_beside(6.0, 6.0, 0.0, (28.0, 40.0), 8, 24)[0]    # both peaks within 11.7 GB
++    assert not runner.room_beside(5.3, 5.3, 0.0, (20.0, 16.0), 8, 24)[0]    # 1.2 x 10.6 + 4 = 16.7 GB of commit
++    assert runner.room_beside(5.3, 5.3, 3.0, (20.0, 16.0), 8, 24)[0]        # the first one holds 3 GB of it already
++    assert not runner.room_beside(5.3, 5.3, 8.0, (20.0, 25.0), 8, 24)[0]    # the first one has outgrown its estimate
++    assert not runner.room_beside(5.3, 5.3, 0.0, (6.0, 25.0), 8, 24)[0]     # 0.5 x 10.6 + 1 = 6.3 GB of RAM
++    assert not runner.room_beside(5.3, 5.3, 0.0, None, 8, 24)[0]
++
++
++def test_away_takes_a_second_solve_only_with_room_and_never_a_third(runner):
++    one, two = {"long": 3.0, "short": None}, {"long": 3.0, "short": 3.0}
++    assert runner.pick_lane(False, 1.0, one, False, True, room=True) == "short"
++    assert runner.pick_lane(False, 1.0, {"long": None, "short": 3.0}, False, True, room=True) == "long"
++    assert runner.pick_lane(True, 1.0, two, False, True, room=True) is None
++    assert runner.pick_lane(True, 1.0, one, False, True, room=False) is None
++
++
++def _here(sim, monkeypatch, installed):
++    (sim.q / "winder_away.json").write_text('{"from": "1970-01-01T00:00:00+00:00"}', encoding="utf-8")
++    monkeypatch.setattr(memgate, "installed_gb", lambda: installed)
++    monkeypatch.setattr(memgate, "free_memory_gb", lambda: (20.0, 25.0))
++    monkeypatch.setattr(sim.r, "ccx_now_gb", lambda: 0.0)
++    monkeypatch.setattr(sim.r, "this_pc_threads", lambda: 1)
++    monkeypatch.setattr(sim.r, "run_here", lambda inp, t: sim._solve(inp, t)[0])
++
++
++def test_a_32_gb_pc_solves_two_at_a_time_in_order(sim, monkeypatch):
++    _here(sim, monkeypatch, PC32)
++    for name, gb in (("one", 3.0), ("two", 3.0), ("big", 5.0), ("small", 0.5)):
++        sim.add(name, expect_s=2000.0, peak_gb=gb)
++
++    def steps():
++        yield
++        yield
++        assert sorted(sim.started) == ["one", "two"]
++        sim.end("one")
++        yield
++        yield
++        assert len(sim.started) == 2           # 1.6 x (3 + 5) GB is too much; the small one behind it does not overtake
++        sim.end("two")
++        yield
++        yield
++        assert sorted(sim.started[2:]) == ["big", "small"]
++    sim.play(steps())
++    log = (sim.tmp / "runner.log").read_text(encoding="utf-8")
++    assert log.count("solve waits") == 1 and "over the 11.7 GB beyond this PC's reserve" in log
++
++
++def test_a_16_gb_pc_solves_one_at_a_time(sim, monkeypatch):
++    _here(sim, monkeypatch, PC16)
++    for name in ("one", "two"):
++        sim.add(name, expect_s=20.0, peak_gb=0.5)
++
++    def steps():
++        yield
++        yield
++        assert sim.started == ["one"]
++        sim.end("one")
++        yield
++        yield
++        assert sim.started == ["one", "two"]
++    sim.play(steps())
