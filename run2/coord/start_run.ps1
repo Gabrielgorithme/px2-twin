@@ -8,7 +8,12 @@ $ErrorActionPreference = 'Continue'
 $held = Hold-Parent       # first of all: the shell that started this one may end any moment
 Remove-Item Env:GIT_CONFIG_PARAMETERS -ErrorAction SilentlyContinue
 $py = 'C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe'
-$swExe = 'C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe'
+$own = Join-Path $env:USERPROFILE '.local\bin'       # where Anthropic's installer puts claude (not on every PC's PATH)
+if (-not (Get-Command claude -ErrorAction SilentlyContinue) -and (Test-Path "$own\claude.exe")) { $env:Path = "$own;$env:Path" }
+$swExe = 'C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS (2)\SLDWORKS.exe'      # 2027, beside 2025 (Gabriel, 12-31)
+if (-not (Test-Path $swExe)) {      # a PC that never had 2025: its own path, as run2/machine.py solidworks_exe
+    try { $swExe = (Get-Content 'C:\PX2work\local.json' -Raw | ConvertFrom-Json).solidworks_exe } catch {}
+}
 $log = Join-Path 'C:\PX2work\run2_state' $Log
 function Write-Log($m) { $line = (Get-Date -Format 's') + ' ' + $m; Add-Content -Path $log -Value $line -Encoding UTF8 }
 

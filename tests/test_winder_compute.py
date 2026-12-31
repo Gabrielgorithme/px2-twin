@@ -357,3 +357,45 @@ def test_wait_for_memory_needs_the_room_held():
     assert "commit" in why and t[0] == 45.0
     with pytest.raises(FEError):
         memgate.wait_for_memory(7.0, read=lambda: (20.0, 40.0))
+
+
+def test_a_solve_run_here_while_winder_is_away_gives_the_next_estimate(runner, tmp_path, monkeypatch):
+    """The run on a PC that solves for itself (12-31): away for good, and it still learns times and peaks."""
+    q = tmp_path / "_winder_queue"
+    q.mkdir()
+    (q / "winder_away.json").write_text('{"from": "2026-01-01T00:00:00"}', encoding="utf-8")
+    monkeypatch.setattr(runner, "LOG_PATH", tmp_path / "runner.log")
+    monkeypatch.setattr(runner, "settings", lambda: {"cache": str(tmp_path), "threads_winder": 6})
+    monkeypatch.setattr(runner, "run_here", lambda inp, t: f"CCX_DONE 0 {3 * 2**30} 41000 pc=HERE")
+    monkeypatch.setattr(runner, "this_pc", lambda: "HERE")
+
+    def add(n: int) -> None:
+        (tmp_path / "job.inp").write_text("x", encoding="utf-8")
+        (q / f"req_{n}_1_aa.json").write_text(json.dumps({"op": "solve", "inp_path": str(tmp_path / "job.inp")}), encoding="utf-8")
+
+    def wait(n: int) -> None:
+        for _ in range(200):
+            if (q / f"resp_{n}_1_aa.json").exists():
+                return
+            real_sleep(0.05)
+        raise AssertionError("no answer")
+    real_sleep, state = time.sleep, {"n": 0}
+
+    def step(_s: float) -> None:        # the runner's own pause: one request, its answer, the next, then stop
+        state["n"] += 1
+        if state["n"] in (1, 3):
+            add(state["n"])
+        elif state["n"] in (2, 4):
+            wait(state["n"] - 1)
+            real_sleep(0.1)
+        elif state["n"] > 4:
+            raise KeyboardInterrupt
+    monkeypatch.setattr(runner, "time", types.SimpleNamespace(**{k: getattr(time, k) for k in ("time", "strftime")}, sleep=step))
+    seen = []
+    old = runner.predict
+    monkeypatch.setattr(runner, "predict", lambda *a: seen.append(old(*a)) or seen[-1])
+    assert runner.main() == 0
+    assert seen[0][2].startswith("inp size") and seen[-1] == (41.0, 3.0, "last run")
+    log = (tmp_path / "runner.log").read_text(encoding="utf-8")
+    assert "on HERE (Winder away)" in log and "msi" not in log
+    assert runner.load_history(tmp_path / "runner.log")["job"] == {"secs": 41.0, "peak_gb": 3.0}

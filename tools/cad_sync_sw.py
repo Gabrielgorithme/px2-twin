@@ -20,7 +20,7 @@ from pathlib import Path
 
 PX2_DIR = Path(os.environ.get("PX2_ONEDRIVE", r"C:\Users\gabri\OneDrive\PX2"))
 PX2_ASM = PX2_DIR / "Assemblies" / "PX2.SLDASM"
-CAD_FOLDERS = ("Assemblies", "Components", "Fasteners", "Bearings")
+CAD_FOLDERS = ("Assemblies", "Components", "Fasteners", "Bearings", "SDSliderTest")  # PX2.SLDASM uses files of all five
 
 SW_DOC_PART, SW_DOC_ASM = 1, 2
 OPEN_SILENT, OPEN_READONLY = 1, 2
@@ -40,7 +40,7 @@ def cad_file_list(root: Path = PX2_DIR) -> dict[str, list]:
     return out
 
 
-TLB = ("{83A33D31-27C5-11CE-BFD4-00400513BB57}", 0, 33, 0)  # SolidWorks 2025 type library
+LIBID = "{83A33D31-27C5-11CE-BFD4-00400513BB57}"  # the SolidWorks type library; its version is SolidWorks' own (2025: 33)
 _MOD = None
 
 
@@ -51,6 +51,10 @@ def cast(obj, iface: str):
     return getattr(_MOD, iface)(getattr(obj, "_oleobj_", obj))
 
 
+# With 2025 (33) and 2027 (35) side by side the plain name means the newest one only.
+SW_NAMES = ("SldWorks.Application.35", "SldWorks.Application.33", "SldWorks.Application")
+
+
 def connect():
     """The running SolidWorks (never starts one: DESIGN_LOCK 6 says who may start it). Early-bound through the
     SolidWorks type library (gencache): out-parameters are left out of the call and come back in a tuple."""
@@ -59,11 +63,23 @@ def connect():
     import win32com.client
     from win32com.client import gencache
     pythoncom.CoInitialize()
-    _MOD = gencache.EnsureModule(*TLB)
-    try:
-        sw = win32com.client.GetActiveObject("SldWorks.Application")
-    except Exception as exc:  # noqa: BLE001
-        raise RuntimeError("SolidWorks is not running (or not reachable over COM). Open SolidWorks, then rerun.") from exc
+    found, last = {}, None
+    for name in SW_NAMES:
+        try:
+            one = win32com.client.GetActiveObject(name)
+            rev = one.RevisionNumber
+            found.setdefault(str(rev() if callable(rev) else rev), one)
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+    if len(found) > 1:
+        raise RuntimeError(f"two SolidWorks versions are open ({', '.join(sorted(found))}): close one, then rerun.")
+    if not found:
+        raise RuntimeError("SolidWorks is not running (or not reachable over COM). Open SolidWorks, then rerun.") from last
+    # the library of the SolidWorks that runs: 2025 and 2027 can be installed side by side (Gabriel, 12-31)
+    (rev, sw), = found.items()
+    _MOD = gencache.EnsureModule(LIBID, 0, int(rev.split(".")[0]), 0)
+    if _MOD is None:
+        raise RuntimeError(f"no type library for the running SolidWorks {rev}: repair its installation, then rerun.")
     return cast(sw, "ISldWorks")
 
 

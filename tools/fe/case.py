@@ -36,6 +36,7 @@ MATERIALS = {
 # ---- which PC solves ------------------------------------------------------------------------------------------------
 # One settings file, not in git: {"host": <ssh alias>, "ssh_config": <path>, "threads": <int>, "ram_gb": <number>}.
 # Each value: its environment variable, else the file, else Winder's. No file = Winder. docs/fe/CALCULIX.md.
+LOCAL_FILE = "C:/PX2work/local.json"                         # this PC's own settings, not in git
 SOLVE_HOST_FILE = "C:/PX2work/run2_state/solve_host.json"    # PX2_SOLVE_HOST_FILE overrides (tests)
 _SOLVE_HOST = {   # field: (environment variable, value without a file)
     "host": ("PX2_FE_SSH_HOST", "winder"),
@@ -114,6 +115,17 @@ def solve_pc_label(host: str) -> str:
     return "Winder" if host == "winder" else host
 
 
+def this_pc_threads() -> int:
+    """Threads of a solve on this PC: PX2_FE_THREADS, else "solve_threads" in C:/PX2work/local.json, else 4."""
+    if v := os.environ.get("PX2_FE_THREADS"):
+        return int(v)
+    try:
+        n = json.loads(Path(LOCAL_FILE).read_text(encoding="utf-8-sig")).get("solve_threads")
+    except (OSError, ValueError, AttributeError):
+        n = None
+    return n if type(n) is int and n >= 1 else 4
+
+
 def settings() -> dict:
     env = os.environ
     px = Path("C:/PX2work")
@@ -125,7 +137,7 @@ def settings() -> dict:
         ssh_host=sh["host"],
         winder_jobs=r"C:\PX2work\fe_jobs",
         cache=Path(env.get("PX2_FE_CACHE", str(px / "fe_cache" if px.exists() else REPO / "scratch" / "fe_cache"))),
-        threads_local=int(env.get("PX2_FE_THREADS", "4")),
+        threads_local=this_pc_threads(),
         threads_winder=sh["threads"],
         # the runner's own Python on Winder for tools.fe.pyjob (made by run2/coord/winder_pyenv_setup.ps1)
         py_winder=env.get("PX2_PY_WINDER", r"C:\PX2work\winder_py\python\python.exe"),

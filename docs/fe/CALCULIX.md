@@ -1,9 +1,10 @@
 # CalculiX through tools/fe: the project's FE solver (FE-CCX, 12-05)
 
 **When:** every new FE study (stress, contact, plasticity). In-house Python FE only for quick estimates.
-CalculiX 2.22 (C3D10, real surface-to-surface contact with friction, elastic-plastic), meshed with gmsh on msi and
-solved on **Winder by default** (6 cores, idle; msi keeps SolidWorks). Units mm, N, MPa. Checks that pass on both
-machines (`tools/fe/test_fe.py`): cantilever tip −0.76 % vs Timoshenko, Kirsch Kt 3.047 (3.03 finite width, +0.5 %),
+CalculiX 2.22 (C3D10, real surface-to-surface contact with friction, elastic-plastic), meshed with gmsh on the PC that
+runs the script and solved on the solve PC: a second PC (Winder) over the network, or **this PC when it solves for
+itself** (since 12-31; "Which PC solves" below). Units mm, N, MPa. Checks that pass on both
+machines, msi and Winder (`tools/fe/test_fe.py`): cantilever tip −0.76 % vs Timoshenko, Kirsch Kt 3.047 (3.03 finite width, +0.5 %),
 Hertz line contact peak pressure −3.6 %, two tied bars sharing a load (`fe.tie`) within 2 %.
 
 ## The calls (read this, not the code)
@@ -253,6 +254,15 @@ at least 97 % of its peak within its own h of the new peak; a fillet-root peak w
 - `r["pc"]` (and the runner's log line, `pc=NAME`) is the computer that solved; results from before have no `pc`. The PC is
   not in the cache key, so a stored result is found whichever PC solved it. To force a solve, set `PX2_FE_CACHE` to an
   empty folder: the runner's queue is in the cache folder too, so such a solve goes straight over ssh, past the runner.
+
+**A PC that solves for itself (12-31).** The switch is `winder_away.json` in `<cache>/_winder_queue/`: `{"from": "<local time>", "note": "..."}`.
+- From that time the runner (`run2/coord/winder_runner.py`) runs every solve here. Scripts keep `where="winder"`: same queue, same
+  cache key. `where="local"` skips the queue and has a key of its own. The runner must be up: without it a solve still tries ssh.
+- One solve at a time, no short lane: the others wait their turn.
+- Threads: `PX2_FE_THREADS`, else `solve_threads` in `C:/PX2work/local.json`, else 4.
+- A solve past 12 GB of committed memory is stopped (`WINDER_MAX_GB`, the same on either PC): "the solve grew past 12 GB on
+  <PC> and was stopped so Windows does not run out: fewer nodes, less contact, or a smaller cut-out".
+- `tools.fe.pyjob` jobs run here too, behind `memgate.py`; a peak above 6 GB (`LOCAL_MAX_GB`) is refused: make the job smaller.
 
 ## Winder safety (incident 12-05)
 An unescaped `"\f"` in a hand-typed Python string (`"...C:\PX2work\fe_jobs\dbg1"`) became a form feed, which cmd

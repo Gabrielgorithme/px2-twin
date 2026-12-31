@@ -48,7 +48,7 @@ if str(REPO) not in sys.path:
 
 import psutil  # noqa: E402
 from tools.fe import ccx, pyjob  # noqa: E402
-from tools.fe.case import FEError, settings, solve_host, solve_host_line, solve_pc_label  # noqa: E402
+from tools.fe.case import FEError, settings, solve_host, solve_host_line, solve_pc_label, this_pc  # noqa: E402
 
 
 _NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -364,7 +364,7 @@ def main() -> int:
         timeout_s = max(10.0, min(7200.0, t_raw))
         t0 = time.time()
         if away_state(qdir)["away"]:
-            log_line(f"solve start {req_id} on msi (Winder away): {inp} (timeout={timeout_s:.0f}s)")
+            log_line(f"solve start {req_id} on {this_pc()} (Winder away): {inp} (timeout={timeout_s:.0f}s)")
             with local_lock:
                 out = run_here(inp, timeout_s)
         else:
@@ -388,15 +388,14 @@ def main() -> int:
             finally:
                 job["winder"] = False
             if job["stopped"]:
-                log_line(f"solve {req_id} stopped on Winder (away): re-running it on msi")
+                log_line(f"solve {req_id} stopped on Winder (away): re-running it on {this_pc()}")
                 t0 = time.time()
                 with local_lock:
                     out = run_here(inp, timeout_s)
-            else:
-                m = re.search(r"CCX_DONE 0 (\d+) (\d+)", out or "")
-                if m:
-                    with lock:
-                        history[inp.stem] = {"secs": int(m.group(2)) / 1000.0, "peak_gb": int(m.group(1)) / 2**30}
+        m = re.search(r"CCX_DONE 0 (\d+) (\d+)", out or "")      # wherever it ran: the next estimate of this job
+        if m:
+            with lock:
+                history[inp.stem] = {"secs": int(m.group(2)) / 1000.0, "peak_gb": int(m.group(1)) / 2**30}
         log_line(f"solve done  {req_id}: {inp.name} in {time.time() - t0:.1f}s -> {(out or '').strip()}")
         return {"ok": True, "out": out}
 
@@ -412,13 +411,13 @@ def main() -> int:
         except FEError as exc:
             msg = str(exc).lower()
             if job["stopped"] or "unreachable" in msg or "timed out" in msg or "copy failed" in msg:
-                log_line(f"pyjob {req_id} could not run on Winder ({exc}): the client runs it on msi")
+                log_line(f"pyjob {req_id} could not run on Winder ({exc}): the client runs it on {this_pc()}")
                 return {"ok": False, "fallback_local": True, "error": f"Winder not usable: {exc}"}
             raise
         finally:
             job["winder"] = False
         if job["stopped"]:
-            log_line(f"pyjob {req_id} stopped on Winder (away): the client runs it on msi")
+            log_line(f"pyjob {req_id} stopped on Winder (away): the client runs it on {this_pc()}")
             return {"ok": False, "fallback_local": True, "error": "Winder away: stopped there, run it here"}
         m = re.search(r"PYJOB_DONE 0 (\d+) (\d+)", resp.get("out", ""))
         if m:
@@ -474,7 +473,7 @@ def main() -> int:
                     away = away_state(qdir)["away"]
                     if op == "ping":
                         # answered at once from the ping thread's state; solves are served even when Winder is away
-                        resp = ({"ok": True, "winder_ok": True, "served_on": "msi (Winder away)"} if away
+                        resp = ({"ok": True, "winder_ok": True, "served_on": f"{this_pc()} (Winder away)"} if away
                                 else {"ok": True, "winder_ok": winder_state["ok"]})
                         respond(req_id, rp, resp)
                         continue

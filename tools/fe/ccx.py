@@ -636,12 +636,14 @@ Write-Output ("CCX_DONE {{0}} {{1}} {{2}} pc={{3}}" -f $p.ExitCode,$pk,[int]($sw
 
 
 def _run_local(exe: str, d: Path, job: str, threads: int, timeout_s: float) -> str:
-    """Run ccx here; returns the same CCX_DONE / CCX_TIMEOUT line as the Winder script (exit, peak bytes, ms,
-    and the name of the PC that ran it)."""
+    """Run ccx here; returns the same CCX_DONE / CCX_TIMEOUT / CCX_MEMORY line as the Winder script (exit, peak bytes
+    of committed memory, ms, and the name of the PC that ran it). Stopped past WINDER_MAX_GB, as there (12-31: the
+    run moved to a PC that solves for itself, and only the Winder script had the stop)."""
     import os
 
     import psutil
     pc = this_pc()
+    cap = WINDER_MAX_GB * 2**30
     t0 = time.time()
     with open(d / f"{job}.log", "w") as lo, open(d / f"{job}.err", "w") as le:
         p = subprocess.Popen([exe, job], cwd=str(d), stdout=lo, stderr=le, env=dict(os.environ, OMP_NUM_THREADS=str(threads)),
@@ -651,9 +653,14 @@ def _run_local(exe: str, d: Path, job: str, threads: int, timeout_s: float) -> s
             ps = psutil.Process(p.pid)
             while p.poll() is None:
                 try:
-                    pk = max(pk, ps.memory_info().peak_wset if hasattr(ps.memory_info(), "peak_wset") else ps.memory_info().rss)
+                    mi = ps.memory_info()
+                    pk = max(pk, getattr(mi, "peak_pagefile", mi.rss))
                 except psutil.Error:
                     pass
+                if pk > cap:
+                    p.kill()
+                    p.wait()
+                    return f"CCX_MEMORY {pk} pc={pc}"
                 if time.time() - t0 > timeout_s:
                     p.kill()
                     return f"CCX_TIMEOUT pc={pc}"
@@ -818,7 +825,7 @@ def _run_winder_direct(inp: Path, timeout_s: float, threads: int | None = None) 
 
 # A running solve is stopped when the memory it asked for passes this (12-24: a 125 000-node contact solve grew to 16.6 GB
 # on Winder's 16; at the crash of 12-23 06:48 Windows had 53 GB promised). Counted as committed memory: the working set
-# never shows more than the RAM there is.
+# never shows more than the RAM there is. The same limit holds for a solve on this PC (_run_local).
 WINDER_MAX_GB = 12.0
 WINDER_MAX_NODES = 250_000     # about 10 GB committed (447 000 nodes held 19.3 GB on 12-23)
 
@@ -862,7 +869,7 @@ def run_ccx(inp: Path, where: str = "winder", timeout_s: float = 3600.0, hint: d
     if "CCX_TIMEOUT" in out:
         raise FEError(f"the solve ran past {timeout_s:.0f} s and was stopped (coarsen the mesh or raise timeout_s); log: {log}")
     if "CCX_MEMORY" in out:
-        raise FEError(f"the solve grew past {WINDER_MAX_GB:.0f} GB on Winder and was stopped so Windows does not run out: "
+        raise FEError(f"the solve grew past {WINDER_MAX_GB:.0f} GB on {solved_by(out) or solve_pc_label(s['ssh_host'])} and was stopped so Windows does not run out: "
                       f"fewer nodes, less contact, or a smaller cut-out; log: {log}")
     m = re.search(r"CCX_DONE (-?\d+) (\d+) (\d+)", out)
     if not m:

@@ -11,7 +11,7 @@ It polls every 30 s. At start it prints one STATE line, then only changes:
   MAIN_RED               run2_state/MAIN_RED.md appeared or changed
   RUN_DOWN / RUN_UP      run2.py process gone, or live.json not updated for 5 min
   WINDER_RUNNER_STALE    the FE runner heartbeat is older than 2 min (solves fall back to direct SSH)
-  WINDER_AWAY on|off     the runner switched to or from serving every solve on msi
+  WINDER_AWAY on|off     the runner switched to or from serving every solve on this PC
   WINDER_KILLED          winder_runner.log says it killed a Winder solve
   EXPLORER_RESTARTED     free commit under 8 GB and Windows Explorer held 6 GB or more of graphics memory (mem_guard.py)
   MEMORY_LOW             free RAM or free commit below 0.5 GB, two readings in a row
@@ -336,7 +336,7 @@ def main() -> None:
                     with open(lp, encoding="utf-8", errors="replace") as f:
                         f.seek(log_size)
                         for line in f.read().splitlines():
-                            if "kill" in line.lower() or "re-running it on msi" in line:
+                            if "kill" in line.lower() or "re-running it on " in line:
                                 say(f"WINDER_KILLED {line.strip()[:200]}")
                 log_size = size
 

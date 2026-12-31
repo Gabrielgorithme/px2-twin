@@ -569,3 +569,33 @@ def test_an_internal_fault_in_the_read_is_recorded_for_the_restart(fake_sw, monk
         finally:
             raise RuntimeError("closing failed too")
     assert rows == [42]
+
+
+def test_connect_with_2025_and_2027_installed(monkeypatch):
+    """12-31: the plain COM name means 2027 only; a running 2025 is found by its own name, two open ones are refused."""
+    import types
+
+    import pytest
+    client = pytest.importorskip("win32com.client")
+    from win32com.client import gencache
+
+    from tools import cad_sync_sw as S
+    open_now = {}
+
+    def active(name):
+        if name not in open_now:
+            raise OSError("Operation unavailable")
+        return types.SimpleNamespace(RevisionNumber=open_now[name])
+    libs = []
+    monkeypatch.setattr(client, "GetActiveObject", active)
+    monkeypatch.setattr(gencache, "EnsureModule", lambda _id, _l, major, _m: libs.append(major) or types.SimpleNamespace(ISldWorks=lambda o: o))
+    monkeypatch.setattr(S, "_MOD", None, raising=False)
+    with pytest.raises(RuntimeError, match="not running"):
+        S.connect()
+    open_now["SldWorks.Application.33"] = "33.5.0"
+    assert S.connect().RevisionNumber == "33.5.0"
+    open_now.update({"SldWorks.Application.35": "35.0.0", "SldWorks.Application": "35.0.0"})
+    with pytest.raises(RuntimeError, match="two SolidWorks"):
+        S.connect()
+    del open_now["SldWorks.Application.33"]
+    assert S.connect().RevisionNumber == "35.0.0" and libs == [33, 35]

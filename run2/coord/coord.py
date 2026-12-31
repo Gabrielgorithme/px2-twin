@@ -18,10 +18,12 @@ import glob
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 import time
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))      # run2/, for machine.py
+import machine  # noqa: E402
 
 STATE = os.environ.get("PX2_STATE", "C:/PX2work/run2_state")
 MAIN = os.environ.get("PX2_MAIN", "C:/PX2work/main")
@@ -183,7 +185,7 @@ def sign_in() -> tuple[str, str]:
     workers were down until 08:12). Reads two fields of `claude auth status`; the rest of that output is account
     details, never to be printed, logged or stored."""
     try:
-        p = subprocess.run([shutil.which(CLAUDE[0]), *CLAUDE[1:], "auth", "status"], stdin=subprocess.DEVNULL,
+        p = subprocess.run([machine.find_claude(CLAUDE[0]), *CLAUDE[1:], "auth", "status"], stdin=subprocess.DEVNULL,
                            capture_output=True, timeout=20, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         d = json.loads(p.stdout)
         if d["loggedIn"] is False:
