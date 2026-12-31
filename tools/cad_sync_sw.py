@@ -20,7 +20,7 @@ from pathlib import Path
 
 PX2_DIR = Path(os.environ.get("PX2_ONEDRIVE", r"C:\Users\gabri\OneDrive\PX2"))
 PX2_ASM = PX2_DIR / "Assemblies" / "PX2.SLDASM"
-CAD_FOLDERS = ("Assemblies", "Components", "Fasteners", "Bearings")
+CAD_FOLDERS = ("Assemblies", "Components", "Fasteners", "Bearings", "SDSliderTest")  # PX2.SLDASM uses files of all five
 
 SW_DOC_PART, SW_DOC_ASM = 1, 2
 OPEN_SILENT, OPEN_READONLY = 1, 2
