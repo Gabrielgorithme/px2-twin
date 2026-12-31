@@ -239,6 +239,79 @@
    "mem_class": "light",
    "test_budget_min": 20,
    "audit": "full"
+  },
+  {
+   "id": "KNOB-B-CHECK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 62,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Cable knob B: screw length and ringing settled before it is drawn",
+   "spec": "run2/specs/KNOB-B-CHECK.md",
+   "acceptance": [
+    "The screw clamps before it reaches the end of its thread, at the smallest and the largest knob, with a real drill point and at least 1.0 mm of metal left under the visible top; a stock ISO 10642 size.",
+    "The low rear edge with ringing is read on B's own bar, two densities, beside today's bar in the same runs; every u against 0.85 and yield, misses reported as they are.",
+    "One table of final dimensions with tolerances and new STEP files; nothing he sees differs from the picture he chose from; room round the largest knob measured through the firing cycle."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "KNOB-B-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 61,
+   "deps": [
+    "KNOB-B-CHECK",
+    "CAD-HASH-2027"
+   ],
+   "dep_reason": {
+    "KNOB-B-CHECK": "the final dimensions",
+    "CAD-HASH-2027": "the records know the files saved by SolidWorks 2027"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The cable knob with a flush screw, drawn in his CAD (he picked B on 31 December)",
+   "spec": "run2/specs/KNOB-B-CAD.md",
+   "acceptance": [
+    "Backup made and checked; Tensioner and CableKnob saved with few named editable dimensions, within 0.02 mm of the solved shape; the M6 screw in, shoulder screw, washer and nut out, both sides.",
+    "The four drawn cables sit in the knob's groove, mid-height within 0.05 mm, on its floor, and touch nothing else: overlap with knob, bar and screw 0 in Load and Preload, both sides (Gabriel saw them clip on 31 December).",
+    "The bow rebuilds with 0 errors and no new warning in Load and Preload; clearances listed; only the named files changed; the nut untouched.",
+    "String sheet and order list agree with the new knob; one picture shows his CAD before and after in the views he chose from."
+   ],
+   "est_h": 3.5,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-RESYNC-KNOB",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 60,
+   "deps": [
+    "KNOB-B-CAD"
+   ],
+   "dep_reason": {
+    "KNOB-B-CAD": "the saved parts"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py px2_twin/effort/test_effort.py",
+   "title": "The new cable knob reaches the twin",
+   "spec": "run2/specs/CAD-RESYNC-KNOB.md",
+   "acceptance": [
+    "cad_stale clean, no picture marked older shape for bar, knob or screw; Effort rows on the saved shape, the shoulder screw's rows gone.",
+    "In the twin the cable lies in the knob's groove through the whole cycle, both sides, at most 0.1 mm inside the knob.",
+    "Mass of the bow old against new; pins changed only through their test's own path, shown old against new."
+   ],
+   "est_h": 2,
+   "mem_class": "heavy",
+   "test_budget_min": 20,
+   "audit": "full"
   }
  ]
 }

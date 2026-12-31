@@ -26,7 +26,7 @@ Everything below formalizes these two. When a formal rule works against either, 
 Two-mesh convergence only where u ≥ 0.6 or the spot decides something. Below that, one mesh, labelled "simulated, one density". Two densities within 5 % are converged (tighter only where u > 0.9). Results to 3 significant figures. Lengths to 0.05 mm on machined parts, 0.1 mm on printed parts and garage work. A difference below that is not a finding and not a question.
 
 ## Frozen and protected
-- The trigger nut `NutV2` is frozen as ordered (12-04, SHA-256 9614f194...): nothing changes its geometry, material or bore. A misfit is fixed on the other parts.
+- The trigger nut `NutV2` is frozen as ordered (12-04; its file SHA-256 902ab505... since SolidWorks 2027 saved the same shape on 12-31, 9614f194... before): nothing changes its geometry, material or bore. A misfit is fixed on the other parts.
 - Frozen files: `frozen_*`, `cad_baseline`, `2026-11-29_baseline.json`, `OneDrive\PX2\Handoff_2026-11-29`. New values go in new presets.
 - Frame B (mm, N, MPa, deg) everywhere, via `px2_twin/core/frames.py`.
 - Never delete: superseded files go to `_archive/`. `ops/` is read-only. The repo is public.

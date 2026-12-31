@@ -51,8 +51,9 @@ ENV_ALLOW = "PX2_ALLOW_STALE_GEOM"
 ENV_CAD = "PX2_ONEDRIVE"
 DEFAULT_CAD = Path(r"C:\Users\gabri\OneDrive\PX2")
 # CAD files frozen by Gabriel: a different hash is a red line and counts in the exit code (audit 12-21, a06 F4).
-# NutV2: ordered from the maker 12-04, frozen as saved 2026-12-03 20:25 (run2/lock/3_trigger.md).
-FROZEN_CAD = {"Components/NutV2.SLDPRT": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645"}
+# NutV2: ordered from the maker 12-04, frozen as saved 2026-12-03 20:25 (run2/lock/3_trigger.md). That file was 9614f194...;
+# since 12-31 the same shape as SolidWorks 2027 saved it (53 of 53 faces equal, CAD-HASH-2027; Gabriel's yes).
+FROZEN_CAD = {"Components/NutV2.SLDPRT": "902ab50528b0371e916a446401f57ffb1a93b35b3bd17a7e7d2f9f6de978373e"}
 
 
 class StaleGeometry(RuntimeError):

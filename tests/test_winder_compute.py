@@ -375,7 +375,7 @@ def test_a_solve_run_here_while_winder_is_away_gives_the_next_estimate(runner, t
     (q / "winder_away.json").write_text('{"from": "2026-01-01T00:00:00"}', encoding="utf-8")
     monkeypatch.setattr(runner, "LOG_PATH", tmp_path / "runner.log")
     monkeypatch.setattr(runner, "settings", lambda: {"cache": str(tmp_path), "threads_winder": 6})
-    monkeypatch.setattr(runner, "run_here", lambda inp, t: f"CCX_DONE 0 {3 * 2**30} 41000 pc=HERE")
+    monkeypatch.setattr(runner, "run_here", lambda inp, t, careful, expected: f"CCX_DONE 0 {3 * 2**30} 41000 pc=HERE")
     monkeypatch.setattr(runner, "this_pc", lambda: "HERE")
 
     def add(n: int) -> None:
@@ -462,7 +462,7 @@ def _here(sim, monkeypatch, installed):
     monkeypatch.setattr(memgate, "free_memory_gb", lambda: (20.0, 25.0))
     monkeypatch.setattr(sim.r, "ccx_now_gb", lambda: 0.0)
     monkeypatch.setattr(sim.r, "this_pc_threads", lambda: 1)
-    monkeypatch.setattr(sim.r, "run_here", lambda inp, t: sim._solve(inp, t)[0])
+    monkeypatch.setattr(sim.r, "run_here", lambda inp, t, careful, expected: sim._solve(inp, t)[0])
 
 
 def test_a_32_gb_pc_solves_two_at_a_time_in_order(sim, monkeypatch):
@@ -501,3 +501,62 @@ def test_a_16_gb_pc_solves_one_at_a_time(sim, monkeypatch):
         yield
         assert sim.started == ["one", "two"]
     sim.play(steps())
+
+
+# ---------------------------------------------------------------------------------------------- the first solve too (SOLVE-GUARD)
+def _gated(sim, monkeypatch, installed):
+    """The runner's real run_here with only CalculiX replaced; the wait runs on the test's clock."""
+    real = sim.r.run_here
+    _here(sim, monkeypatch, installed)
+    monkeypatch.setattr(sim.r, "run_here", real)
+    monkeypatch.setattr(memgate, "solves_here", lambda: [])
+    monkeypatch.setattr(memgate.StartLock, "NAME", f"Local\\px2_test_{os.getpid()}")
+    wait = memgate.wait_for_room
+    monkeypatch.setattr(memgate, "wait_for_room", lambda c, e, what, say: wait(
+        c, e, what, say, sleep=lambda s: time.sleep(0.01), now=lambda: sim.t))
+
+    def solver(exe, d, job, threads, timeout_s, careful_gb, release):
+        release()
+        return sim._solve(d / f"{job}.inp", timeout_s)[0]
+    monkeypatch.setattr(sim.r.ccx, "_run_local", solver)
+
+
+def test_the_first_solve_waits_for_memory_and_is_not_overtaken(sim, monkeypatch):
+    _gated(sim, monkeypatch, PC32)
+    free = [(20.0, 10.0)]
+    monkeypatch.setattr(memgate, "free_memory_gb", lambda: free[0])
+    sim.add("big", expect_s=2000.0, peak_gb=5.0)              # 1.6 x 5 GB: needs 13.6 GB of commit
+    sim.add("small", expect_s=20.0, peak_gb=0.5)
+
+    def steps():
+        yield
+        yield
+        yield
+        assert sim.started == []
+        free[0] = (20.0, 25.0)
+        for _ in range(20):
+            yield
+        assert sorted(sim.started) == ["big", "small"]
+    sim.play(steps())
+    log = (sim.tmp / "runner.log").read_text(encoding="utf-8")
+    assert "solve big waits for memory: needs RAM 5.0 / commit 13.6 GB" in log and "free RAM 20.0 / commit 10.0 GB" in log
+
+
+def test_a_first_solve_that_never_fits_answers_and_the_next_one_runs(sim, monkeypatch):
+    _gated(sim, monkeypatch, PC32)
+    monkeypatch.setattr(memgate, "free_memory_gb", lambda: (20.0, 7.0))
+    sim.add("big", expect_s=2000.0, peak_gb=5.0)              # even its expected 5 GB needs 10 GB of commit
+    sim.add("small", expect_s=20.0, peak_gb=0.5)
+
+    def steps():
+        for t in (0, 3500, 101):
+            sim.t += t
+            yield
+            yield
+            yield
+        for _ in range(20):
+            yield
+        assert sim.started == ["small"]
+    sim.play(steps())
+    (answer,) = [json.loads(p.read_text(encoding="utf-8")) for p in sim.q.glob("resp_*_big.json")]
+    assert not answer["ok"] and "no room for solve big on this PC after 60 min" in answer["error"]
