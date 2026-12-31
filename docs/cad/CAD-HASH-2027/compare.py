@@ -261,8 +261,8 @@ def main():
 
     a, b = (r[NUT]["configs"]["Default"] for r in (pa, pb))
     md = ["# The trigger nut (NutV2) before and after SolidWorks 2027", "",
-          f"Frozen file (archive): `{F[NUT]['before']}`", f"File of today: `{F[NUT]['today']}`", "",
-          "The frozen hash in `px2_twin/cad_stale.py` is not changed here, so `cad_stale` still shows its red line.", "",
+          f"Ordered file (archive, frozen until 2026-12-31): `{F[NUT]['before']}`", f"File of today (frozen since 2026-12-31): `{F[NUT]['today']}`", "",
+          "Gabriel said yes on 2026-12-31 to taking today's file as the frozen one (main `9020ace81`); this task did not change the frozen hash. The nut stays frozen: geometry, material and bore as ordered.", "",
           "| Quantity | Before | Today | Gap |", "|---|---|---|---|"]
     for q in ("volume_mm3", "area_mm2", "mass_g", "com_mm", "box_mm", "n_faces", "n_edges", "solid_bodies"):
         md.append(f"| {q} | {' '.join(f'{v:.6g}' if isinstance(v, int) else f'{v:.6f}' for v in flat(a[q]))} | {' '.join(f'{v:.6g}' if isinstance(v, int) else f'{v:.6f}' for v in flat(b[q]))} | {gap(a[q], b[q]):.1e} |")

@@ -1,13 +1,14 @@
 # CAD-HASH-2027: the records know the CAD saved by SolidWorks 2027; all 212 files have the same shape as before
 
-## Result (session 1, 2026-12-31)
+## Result (session 2, 2026-12-31)
 Status: ready.
 Every CAD file of 30 December was compared, old copy against today's file, in SolidWorks 2027, read-only: **212 of 212 same, 0 not
 compared** (204 parts, 8 assemblies; the 81 that the 31 December read did not measure are listed one by one in `docs/cad/CAD-HASH-2027/evidence.md`).
 1323 sources in `derived.json` and 121 in `px2_twin/effort/geometry.json` took the new hash, each with a `restamped` note holding the start of
 the old one. 586 sources were refused; all sit in rows that are pinned or superseded.
-`cad_stale`: 20 stale files, 1 governing row and 74 effort rows before; 0, 0 and 0 after. It still exits 1, on purpose: the nut's red line
-stays, because its frozen hash is not this task's. The nut's comparison is on its own page, `docs/cad/CAD-HASH-2027/NUT.md` (53 of 53 faces the same).
+`cad_stale`: 20 stale files, 1 governing row and 74 effort rows before; 0, 0 and 0 after, exit code 0. The nut's red line
+is gone too: Gabriel said yes on 31 December to the file SolidWorks 2027 saved (902ab505...), and main (`9020ace81`, merged here) holds it as
+the frozen hash. This task changed neither the nut nor its frozen hash. The nut's comparison is on its own page, `docs/cad/CAD-HASH-2027/NUT.md` (53 of 53 faces the same).
 No CAD file changed: all 242 have the size, time and SHA-256 of the 31 December read, checked after the last SolidWorks call.
 Check first: the three dropped tree entries of `A. Handles` (Decisions 2).
 
@@ -20,7 +21,7 @@ Check first: the three dropped tree entries of `A. Handles` (Decisions 2).
 | Largest component move, Load and Preload (233 components) | 1.0e-7 mm | 1e-5 | - | measured from CAD | `evidence.json` |
 | Mates compared, each state | 432 | same type, side, parts, geometry | - | measured from CAD | `evidence.json` |
 | `cad_stale` before: stale / governing / effort / frozen | 20 / 1 / 74 / 1 | - | - | - | `cad_stale_before.json` |
-| `cad_stale` after: stale / governing / effort / frozen | 0 / 0 / 0 / 1 | - | - | - | `cad_stale_after.json` |
+| `cad_stale` after: stale / governing / effort / frozen | 0 / 0 / 0 / 0 | - | - | - | `cad_stale_after.json` |
 | Sources refused: older read / no hash recorded | 511 / 75 | - | - | - | `refused.json` |
 
 Files are in `docs/cad/CAD-HASH-2027/`. The archive passed its zip check, its `.sha256` list (271 files) and all 212 hashes of 30 December.
@@ -41,10 +42,12 @@ in every configuration. Assemblies were read as saved, with no rebuild asked for
 - 2026-12-31 Decided: faces are compared sorted by kind and area. My first version compared them in SolidWorks' order and flagged six parts
   (`HandleWoodLeft` and five strings); their faces are the same with a gap of 0, only listed in another order. A study that picks a face of these
   by its number must pick it again. The nut's faces are compared in order, one by one.
-- 2026-12-31 Decided: rows read from the nut take its new hash like any other source (the three conditions hold); `FROZEN_CAD` is untouched.
+- 2026-12-31 Decided: rows read from the nut take its new hash like any other source (the three conditions hold); this task left `FROZEN_CAD` alone.
+- 2026-12-31 Gabriel: "Yes, update it" to the nut's lock (`run2/lock/3_trigger.md`). The change came from main; here only `cad_stale_after.json`, `NUT.md` and the
+  text `compare.py` writes into it follow it.
 - 2026-12-31 Decided: superseded and pinned rows follow the same rule source by source; none became current.
 - `compare.py` first runs 10 controls (one small change each: a screw moved 0.00002 mm, a mate deleted...); all 10 are caught. `restamp.py`
   first runs 8 cases that must be refused.
 
 ## Next steps
-None for this task. The nut's frozen hash needs its own decision: today's file has the ordered shape but not the ordered bytes.
+None.

@@ -1,9 +1,9 @@
 # The trigger nut (NutV2) before and after SolidWorks 2027
 
-Frozen file (archive): `9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645`
-File of today: `902ab50528b0371e916a446401f57ffb1a93b35b3bd17a7e7d2f9f6de978373e`
+Ordered file (archive, frozen until 2026-12-31): `9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645`
+File of today (frozen since 2026-12-31): `902ab50528b0371e916a446401f57ffb1a93b35b3bd17a7e7d2f9f6de978373e`
 
-The frozen hash in `px2_twin/cad_stale.py` is not changed here, so `cad_stale` still shows its red line.
+Gabriel said yes on 2026-12-31 to taking today's file as the frozen one (main `9020ace81`); this task did not change the frozen hash. The nut stays frozen: geometry, material and bore as ordered.
 
 | Quantity | Before | Today | Gap |
 |---|---|---|---|
