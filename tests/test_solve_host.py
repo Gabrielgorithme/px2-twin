@@ -6,13 +6,18 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import shutil
+import subprocess
 import sys
+import threading
+import time
 from pathlib import Path
 
+import psutil
 import pytest
 
 from tools import fe
-from tools.fe import api, case, ccx, pyjob
+from tools.fe import api, case, ccx, memgate, pyjob
 from tools.fe.case import FEError
 
 ENV = ("PX2_FE_SSH_HOST", "PX2_FE_SSH_CONFIG", "PX2_FE_THREADS_WINDER", "PX2_WINDER_RAM_GB")
@@ -28,6 +33,15 @@ def host_file(tmp_path, monkeypatch):
     case._solve_host_file.cache_clear()
     yield p
     case._solve_host_file.cache_clear()
+
+
+@pytest.fixture(autouse=True)
+def a_quiet_pc(tmp_path, monkeypatch):
+    """Plenty of free memory and no other solve, whatever the PC that runs the tests is doing; a lock of its own."""
+    monkeypatch.setattr(memgate, "free_memory_gb", lambda: (20.0, 25.0))
+    monkeypatch.setattr(memgate, "solves_here", lambda: [])
+    monkeypatch.setattr(memgate.StartLock, "NAME", f"Local\\px2_test_{os.getpid()}")
+    monkeypatch.setenv("PX2_WINDER_RUNNER_LOG", str(tmp_path / "no_runner.log"))
 
 
 def good(p: Path, **change) -> dict:
@@ -212,3 +226,166 @@ def test_threads_of_a_local_solve(tmp_path, monkeypatch):
     f.write_text('{"solve_threads": 8}', encoding="utf-8")
     monkeypatch.setenv("PX2_FE_THREADS", "2")
     assert case.settings()["threads_local"] == 2
+
+
+# ---------------------------------------------------------------- a solve here looks at the free memory first (SOLVE-GUARD)
+class Clock:
+    """wait_for_room on its own clock; at(t) says what the PC has free and what else solves at second t."""
+
+    def __init__(self, monkeypatch, at):
+        self.t, self.said = 0.0, []
+        monkeypatch.setattr(memgate, "free_memory_gb", lambda: at(self.t)[0])
+        monkeypatch.setattr(memgate, "solves_here", lambda: at(self.t)[1])
+
+    def wait(self, careful, expected):
+        def sleep(s):
+            self.t += s
+        lock = memgate.wait_for_room(careful, expected, "solve x", say=self.said.append, sleep=sleep, now=lambda: self.t)
+        lock.close()
+        return self.t
+
+
+def test_a_solve_starts_at_once_with_room_and_waits_without(monkeypatch):
+    c = Clock(monkeypatch, lambda t: ((20.0, 25.0), []))
+    assert c.wait(8.0, 4.0) == 0.0 and not c.said
+    c = Clock(monkeypatch, lambda t: ((20.0, 13.5 if t < 400 else 13.7), []))       # 1.2 x 8 + 4 = 13.6 GB of commit
+    assert c.wait(8.0, 4.0) == 400.0
+    assert len(c.said) == 3 and "solve x waits for memory" in c.said[0]              # again after 5 min, then the start
+    assert "commit 13.6 GB" in c.said[0] and "commit 13.5 GB" in c.said[0] and "starts after 400 s" in c.said[2]
+    c = Clock(monkeypatch, lambda t: ((4.9 if t < 10 else 5.0, 25.0), []))           # 0.5 x 8 + 1 = 5 GB of RAM
+    assert c.wait(8.0, 4.0) == 10.0
+    c = Clock(monkeypatch, lambda t: (None, []))
+    assert c.wait(8.0, 4.0) == 0.0
+
+
+def test_memory_a_new_solve_has_not_taken_yet_is_not_free():
+    free = (20.0, 16.0)
+    assert memgate.room_for_solve(5.0, [], free)[0]
+    ok, why = memgate.room_for_solve(5.0, [(6.0, 0.1)], free)                        # 1.2 x (5 + 5.9) + 4 = 17.1 GB
+    assert not ok and "5.9 GB still to come for 1 running" in why
+    assert memgate.room_for_solve(5.0, [(6.0, 2.0)], free)[0]                        # it holds 2 GB of them: 14.8 GB
+    assert memgate.room_for_solve(5.0, [(6.0, 8.0), (None, 3.0)], free)[0]           # past its estimate; one that gave none
+
+
+def test_no_solve_waits_for_good(monkeypatch):
+    # its careful peak never fits (18.4 GB): alone, it starts on the expected one (9.4 GB) after 15 min
+    c = Clock(monkeypatch, lambda t: ((20.0, 12.0), []))
+    assert c.wait(12.0, 4.5) == memgate.ROOM_EXPECTED_S and "expected peak 4.5 GB" in c.said[-2]
+    # not while another one solves
+    c = Clock(monkeypatch, lambda t: ((20.0, 12.0), [(3.0, 3.0)] if t < 2000 else []))
+    assert c.wait(12.0, 4.5) == 2000.0
+    # and no start at all where even that does not fit
+    c = Clock(monkeypatch, lambda t: ((20.0, 5.0), []))
+    with pytest.raises(FEError, match="no room for solve x on this PC after 60 min: needs RAM 7.0 / commit 18.4 GB"):
+        c.wait(12.0, 4.5)
+    assert c.t == memgate.ROOM_GIVE_UP_S < 3720.0
+
+
+def _python(code: str, *args):
+    return subprocess.Popen([sys.executable, "-c", code, *args], cwd=case.REPO, stdout=subprocess.PIPE, text=True)
+
+
+TAKE = ("import sys, time\nfrom tools.fe import memgate\nmemgate.StartLock.NAME = sys.argv[1]\n"
+        "k = memgate.StartLock(); print(k.take(0), flush=True); time.sleep(60)\n")
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="a Windows mutex")
+def test_the_start_lock_is_held_by_one_process_and_freed_by_a_crash():
+    p = _python(TAKE, memgate.StartLock.NAME)
+    k = memgate.StartLock()
+    try:
+        assert p.stdout.readline().strip() == "True"
+        assert not k.take(0.05)
+        for c in psutil.Process(p.pid).children(recursive=True):     # a venv's python is a launcher
+            c.kill()
+        p.kill()
+        assert k.take(10.0)
+    finally:
+        p.kill()
+        p.wait()
+        k.close()
+
+
+def test_two_local_solves_started_together_count_each_other(tmp_path, monkeypatch):
+    """Two real run_ccx(where="local") at once, with a stand-in for CalculiX: each asks for 1.2 x 5.1 + 4 = 10.2 GB of the
+    12 GB free, both for 16.3. The second one starts when the first has ended."""
+    running, spans, started = [], [], threading.Event()
+
+    def fake(exe, d, job, threads, timeout_s, careful_gb, release):
+        time.sleep(0.2)                                   # between the look and the start: the lock is held
+        running.append((careful_gb, 0.0))
+        release()
+        t0 = time.monotonic()
+        started.set()
+        time.sleep(0.6)
+        running.pop()
+        spans.append((t0, time.monotonic()))
+        return "CCX_MEMORY 1 pc=X"                        # ends run_ccx without result files
+    (tmp_path / "ccx.exe").write_text("", encoding="utf-8")
+    monkeypatch.setenv("PX2_CCX", str(tmp_path / "ccx.exe"))
+    monkeypatch.setattr(memgate, "free_memory_gb", lambda: (20.0, 12.0))
+    monkeypatch.setattr(memgate, "solves_here", lambda: list(running))
+    monkeypatch.setattr(memgate, "ROOM_POLL_S", 0.05)
+    monkeypatch.setattr(ccx, "_run_local", fake)
+
+    def solve(n):
+        with pytest.raises(FEError, match="past 12 GB"):
+            ccx.run_ccx(tmp_path / f"{n}.inp", where="local", hint={"expect_s": 10, "peak_gb": 3.2})
+    ths = [threading.Thread(target=solve, args=(n,)) for n in "ab"]
+    for th in ths:
+        th.start()
+    for th in ths:
+        th.join(20)
+    (a0, a1), (b0, b1) = sorted(spans)
+    assert started.is_set() and b0 >= a1 - 0.01
+
+
+def test_a_running_solve_shows_its_careful_peak(tmp_path, monkeypatch):
+    """The real process list: a stand-in named ccx*.exe, started by the real _run_local."""
+    monkeypatch.undo()
+    exe = tmp_path / "ccx_stand_in.exe"
+    shutil.copy(Path(os.environ.get("SystemRoot", "C:/Windows")) / "System32" / "waitfor.exe", exe)
+    seen = []
+    ccx._run_local(str(exe), tmp_path, "px2nosignal", 1, 1.0, 7.125, lambda: seen.extend(memgate.solves_here()))
+    assert 7.125 in [c for c, _ in seen]
+    assert 7.125 not in [c for c, _ in memgate.solves_here()]
+
+
+def test_a_local_solve_is_estimated_like_the_runners(tmp_path, monkeypatch):
+    (tmp_path / "ccx.exe").write_text("", encoding="utf-8")
+    monkeypatch.setenv("PX2_CCX", str(tmp_path / "ccx.exe"))
+    seen = []
+    monkeypatch.setattr(ccx, "run_here", lambda inp, t, careful, expected: seen.append((careful, expected)) or "CCX_TIMEOUT")
+
+    def ask(**hint):
+        with pytest.raises(FEError, match="ran past"):
+            ccx.run_ccx(tmp_path / "job.inp", where="local", hint=hint)
+        return seen[-1]
+    assert ask(n_nodes=100_000, nonlinear=False) == pytest.approx((1.8 * 2.3, 2.3))
+    assert ask(n_nodes=100_000, nonlinear=True) == pytest.approx((2.7 * 3.1, 3.1))
+    assert ask(n_nodes=1_000, nonlinear=False) == pytest.approx((1.5, 0.023))       # what the smallest solve takes here
+    (tmp_path / "no_runner.log").write_text(f"[t] solve done  1_2_ab: job.inp in 9.0s -> CCX_DONE 0 {2 * 2**30} 9000\n", encoding="utf-8")
+    assert ask(n_nodes=100_000, nonlinear=True) == pytest.approx((3.4, 2.0))
+    assert ask(n_nodes=900_000, nonlinear=True) == pytest.approx((3.4, 2.0))
+
+
+def test_a_cached_solve_and_a_winder_solve_never_wait_here(tmp_path, monkeypatch):
+    monkeypatch.setattr(memgate, "wait_for_room", lambda *a, **k: pytest.fail("looked at this PC's memory"))
+    monkeypatch.setattr(ccx, "_runner_alive", lambda *a: None)
+    monkeypatch.setattr(ccx, "_run_winder_direct", lambda inp, t: ("CCX_TIMEOUT pc=WINDER", None))
+    with pytest.raises(FEError, match="ran past"):
+        ccx.run_ccx(tmp_path / "a.inp", where="winder")
+    monkeypatch.setenv("PX2_FE_CACHE", str(tmp_path / "cache"))
+    c = dict(name="cube", geometry={"box": [0, 0, 0, 4, 4, 4]}, material="steel", h=2.0, converge=False, allowable=100.0,
+             fix=[fe.fix(fe.plane("x", 0))], loads=[fe.force(fe.plane("x", 4), [10.0, 0, 0])])
+
+    def fake(inp, *a, **k):
+        (inp.parent / f"{inp.stem}.frd").write_text("", encoding="utf-8")
+        return "CCX_DONE 0 1073741824 2500 pc=X"
+    with monkeypatch.context() as m:
+        m.setattr(ccx, "run_here", fake)
+        m.setenv("PX2_CCX", sys.executable)
+        m.setattr(ccx, "read_frd", lambda p, n: {"DISP": api.np.zeros((n, 3)), "STRESS": api.np.ones((n, 6))})
+        m.setattr(ccx, "read_reactions", lambda p: {"FIX0": [-10.0, 0.0, 0.0], "FIXALL": [-10.0, 0.0, 0.0]})
+        assert not fe.solve(c, where="local", quiet=True)["cached"]
+    assert fe.solve(c, where="local", quiet=True)["cached"]
