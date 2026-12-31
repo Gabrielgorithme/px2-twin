@@ -1,6 +1,7 @@
-"""KNOB-LOOK: ringing in 30 dry fires with the lighter arm ends, by TENSIONER-EDGE-CAD's own model (docs/cad/TENSIONER-EDGE-CAD/ring.py: 30 natural shapes, lip hold, nine in ten).
+"""KNOB-LOOK: ringing in dry fires with the lighter arm ends, by TENSIONER-EDGE-CAD's own model (docs/cad/TENSIONER-EDGE-CAD/ring.py: 30 natural shapes, lip hold, nine in ten), on 29 dry fires.
 
-    python -m docs.dryfire.knob_look.ring today|A|B [h]     -> scratch/knob_look/out_<name>_lip.json
+    python -m docs.dryfire.knob_look.ring solve|post today|A|Bx [h]     -> ring.json
+Any name in A... has the post's own weight, in B... that of knob and screw.
 today: the bar with knob, shoulder screw, washer and nut, as that script builds it. A: one piece with its post. B: A's mesh, the post's region given the mass of knob and screw.
 Histories: scratch/settle/shot_swing, made again by docs/dryfire/swing/shot/study.py `one`."""
 import json
@@ -19,6 +20,18 @@ R.CACHE = str(R.settings()["cache"]) + "/knob_look_"
 os.makedirs(R.HERE, exist_ok=True)
 FLOOR = 16.6
 JOINT_B_G = 4.5                                                  # what B's arm end weighs more than A's bar without its post (export.json: 93.8 against 91.3 g for both sides)
+
+
+def loads():
+    """The cable's pull in every regenerated dry fire that is valid for the whole 23.8 ms (29 of 30: run 01 loses its energy balance at 17.0 ms on this PC). The same set for every shape."""
+    if R.P is None:
+        h = [np.load(R.H.SRC / f"dry_{i:02d}.npz")["h"][:, 2] for i in range(30)]
+        R.P = np.array([q[:23800].astype(float) for q in h if len(q) >= 23800])
+        print("dry fires", len(R.P), flush=True)
+    return R.P
+
+
+R.loads = loads
 
 
 def mesh(name, hl):
@@ -56,7 +69,7 @@ def deck(name):
     o = ["*HEADING", "KNOB-LOOK", "*NODE, NSET=NALL"] + [f"{i + 1},{x:.9g},{y:.9g},{z:.9g}" for i, (x, y, z) in enumerate(X)]
     for b, p in enumerate((2.81e-9, rho)):
         o += [f"*ELEMENT, TYPE=C3D10, ELSET=B{b}"] + [f"{e + 1}," + ",".join(str(n + 1) for n in T[e]) for e in np.flatnonzero(B == b)]
-        o += [f"*MATERIAL, NAME=M{b}", "*ELASTIC", "71700,0.33", "*DENSITY", f"{p}", f"*SOLID SECTION, ELSET=B{b}, MATERIAL=M{b}"]
+        o += [f"*MATERIAL, NAME=M{b}", "*ELASTIC", "71700,0.33", "*DENSITY", f"{p:.6g}", f"*SOLID SECTION, ELSET=B{b}, MATERIAL=M{b}"]
     for n, a in (("MIR", mir), ("HELD", held), ("GROOVE", g)):
         o += [f"*NSET, NSET={n}"] + [",".join(str(i + 1) for i in a[k:k + 12]) for k in range(0, len(a), 12)]
     o += ["*BOUNDARY", "MIR,2,2", "HELD,1,3"]
@@ -82,3 +95,7 @@ if __name__ == "__main__":
     else:
         o = R.post(name, "lip", "two")
         print(json.dumps({k: {z: v["u"] for z, v in c.items()} for k, c in o["cases"].items()}))
+        f = M.HERE / "ring.json"
+        d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"label": "simulated on assumed inputs; 29 dry fires, nine in ten; held at the riser's lip; u against 460 MPa"}
+        d[name] = o
+        f.write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8", newline="\n")

@@ -118,10 +118,11 @@ def main():
     a, b = shapes()
     g = json.loads((M.HERE / "export.json").read_text(encoding="utf-8"))
     was, now = 79.2, g["today"]["all_g"]
-    cols = [("24 December", "screw flush on top,\nscrew end and nut below", twin(OLD, 12.0, 20.0, 14.0), BAD, ["Above the arm: 4.5 mm", "Below the arm: 7.9 mm", f"{was:.0f} g", "Bends in a dry fire"]),
-            ("Today", "big screw heads", twin(NOW, 15.0, 21.0, 22.0), BAD, ["Above the arm: 12 mm", "Below the arm: 10 mm", f"{now:.0f} g", "Holds a dry fire"]),
-            ("A: one piece", "post milled with the bar", a, GOOD, ["Above the arm: 4.5 mm", "Below the arm: 0", f"{g['A']['all_g']:.0f} g ({now - g['A']['all_g']:.0f} g less)", CAP["A"][0], CAP["A"][1], CAP["A"][2]]),
-            ("B: separate knob", "one hidden screw from below", b, GOOD if CAP["B_ok"] else BAD, ["Above the arm: 4.5 mm", "Below the arm: 0", f"{g['B']['all_g']:.0f} g ({now - g['B']['all_g']:.0f} g less)", CAP["B"][0], CAP["B"][1], CAP["B"][2]])]
+    cut = lambda k: f"{g[k]['all_g']:.0f} g, {now - g[k]['all_g']:.0f} g lighter"  # noqa: E731
+    cols = [("24 December", "screw flush on top,\nscrew end and nut below", twin(OLD, 12.0, 20.0, 14.0), BAD, (1, 3), ["Above the arm: 4.5 mm", "Below the arm: 7.9 mm", f"{was:.0f} g", "Screw bends in a dry fire", "", ""]),
+            ("Today", "big screw heads", twin(NOW, 15.0, 21.0, 22.0), BAD, (0, 1), ["Above the arm: 12 mm", "Below the arm: 10 mm", f"{now:.0f} g", "Holds a dry fire", "Bar: 2 set-ups. Each knob: 2", "Buy screws, washers, nuts", "Cable stretched: bigger knob"]),
+            ("A: one piece", "post milled with the bar, like the cams", a, GOOD, (1, 3), ["Above the arm: 4.5 mm", "Below the arm: 0", cut("A"), "Holds a dry fire", "Bar: 2 set-ups. No knob", "Nothing to buy", "Cable stretched: make a new cable"]),
+            ("B: separate knob", "one flush screw, from below", b, GOOD, (1, 3), ["Above the arm: 4.5 mm", "Below the arm: 0", cut("B"), "Holds a dry fire", "Bar: 2 set-ups. Each knob: 2", "Buy 2 small screws", "Cable stretched: bigger knob"])]
     f = 0.5 if DRAFT else 1.0
     size = (int(1000 * f), int(860 * f))
     side = (int(1000 * f), int(560 * f))
@@ -134,7 +135,7 @@ def main():
     fig = plt.figure(figsize=(24, 21.5), facecolor=BG)
     fig.text(0.5, 0.978, "Cable knobs without the big screw heads", ha="center", va="center", fontsize=42, weight="bold", color=INK)
     tops, hs = [0.898, 0.622, 0.452], [0.27, 0.165, 0.27]
-    for i, (title, sub, own, col, lines) in enumerate(cols):
+    for i, (title, sub, own, col, bold, lines) in enumerate(cols):
         x0 = 0.035 + i * 0.241
         fig.text(x0 + 0.118, 0.945, title, ha="center", va="center", fontsize=31, weight="bold", color=INK)
         fig.text(x0 + 0.118, 0.916, sub, ha="center", va="center", fontsize=20, color=INK, linespacing=1.0)
@@ -146,14 +147,13 @@ def main():
             if not i:
                 fig.text(0.018, t - h / 2, name, rotation=90, ha="center", va="center", fontsize=24, weight="bold", color=INK)
         for j, q in enumerate(lines):
-            strong = j in (1, 3) and i != 1 or i == 1 and j in (0, 1)
-            fig.text(x0 + 0.118, 0.163 - j * 0.025, q, ha="center", va="center", fontsize=22, weight="bold" if strong else "normal", color=col if strong else INK)
-    fig.text(0.5, 0.012, "Strength by calculation, nothing tested yet. Weights: bar with everything that holds the two cables.", ha="center", va="center", fontsize=18, color=INK)
+            strong = j in bold
+            fig.text(x0 + 0.118, 0.168 - j * 0.0215, q, ha="center", va="center", fontsize=22, weight="bold" if strong else "normal", color=col if strong else INK)
+    fig.text(0.5, 0.012, "Strength by calculation, nothing tested. In a dry fire one hidden rear edge of the bar comes close to its limit in A and B, as it does today.", ha="center", va="center", fontsize=18, color=INK)
     out = M.G.REPO / ("scratch/knob_look/draft.png" if DRAFT else "docs/cards/KNOB-LOOK_shapes.png")
     fig.savefig(out, dpi=60 if DRAFT else 85, facecolor=BG)
     print(out)
 
 
-CAP = {"A": ("Holds a dry fire", "Nothing to buy", "No extra set-up"), "B": ("Holds a dry fire", "Buy 2 screws", "2 set-ups per knob"), "B_ok": True}
 if __name__ == "__main__":
     main()

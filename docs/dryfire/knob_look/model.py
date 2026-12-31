@@ -61,8 +61,9 @@ def post(gmsh, floor=15.0, zg=21.0, top=23.5, foot=0.5, brk=0.3, sink=0.0, band=
     return one(w, "bar with post")
 
 
-def knob(gmsh, floor=15.0, zg=21.0, top=23.5, spig=5.0, deep=5.0, gap=0.02, delta=0.05, sha=""):
-    """B. spig: spigot's radius; deep: depth of its hole from the arm's top; gap: radial play; delta: the screw's cone drawn this much too high = its pull."""
+def knob(gmsh, floor=15.0, zg=21.0, top=23.5, spig=5.0, deep=5.0, gap=0.02, delta=0.05, neck=0.0, long=10.0, ease=False, sha=""):
+    """B. spig: spigot's radius; deep: depth of its hole from the arm's top; gap: radial play; delta: the screw's cone drawn this much too high = its pull;
+    neck: the knob's thread starts at this height, bored D6.4 below it, so the screw has a free length to bend; long: screw's length; ease: the seat's sharp upper edge taken off."""
     occ = gmsh.model.occ
     w = bar(gmsh)
     zh = Z1 - deep
@@ -70,6 +71,8 @@ def knob(gmsh, floor=15.0, zg=21.0, top=23.5, spig=5.0, deep=5.0, gap=0.02, delt
     rh = spig + gap
     tool, _ = occ.fuse([(3, occ.addCylinder(*S, zh, 0, 0, deep + 1, rh))], [(3, occ.addCylinder(*S, Z0 - 1, 0, 0, deep + 6, 3.2)), (3, occ.addCone(*S, Z0 - 0.5, 0, 0, 3.7, 6.9, 3.2)),
                                                                               (3, occ.addCone(*S, Z1 - 0.6, 0, 0, 1.1, rh, rh + 1.1))])
+    if ease:
+        tool, _ = occ.fuse(tool, [(3, occ.addCone(*S, 11.8, 0, 0, 0.96, 3.6, 3.2))])
     corner, _ = occ.cut([(3, occ.addCylinder(*S, zh, 0, 0, 0.5, rh + 0.5))], [(3, occ.addCylinder(*S, zh - 1, 0, 0, 3, rh - 0.5)), (3, occ.addTorus(*S, zh + 0.5, rh - 0.5, 0.5))])
     corner, _ = occ.intersect(corner, [(3, occ.addCylinder(*S, zh, 0, 0, 0.5, rh))])
     tool, _ = occ.cut(tool, corner)                              # the end mill's R0.5 in the hole's floor corner
@@ -91,10 +94,11 @@ def knob(gmsh, floor=15.0, zg=21.0, top=23.5, spig=5.0, deep=5.0, gap=0.02, delt
     end, _ = occ.cut([(3, occ.addCylinder(*S, zs - 0.5, 0, 0, 1.2, spig + 1))], [(3, occ.addCone(*S, zs - 0.5, 0, 0, 1.2, spig - 1.2, spig))])
     cuts += ring + rim + end
     k, _ = occ.cut(k, cuts)
-    k, _ = occ.cut(k, [(3, occ.addCylinder(*S, zs - 1, 0, 0, 20.7 - zs + 1, CORE))])
+    end = 9.4 + long                                             # the screw's end; the thread's hole goes 0.8 further
+    k, _ = occ.cut(k, [(3, occ.addCylinder(*S, zs - 1, 0, 0, end + 0.8 - zs + 1, CORE))] + ([(3, occ.addCylinder(*S, zs - 1, 0, 0, neck - zs + 1, 3.2))] if neck else []))
     one(k, "knob")
     zc = 9.4 + delta                                             # head's face 0.4 inside the arm; cone r = 15.4 + delta - z touches the seat r = 15.4 - z
-    s, _ = occ.fuse([(3, occ.addCone(*S, zc, 0, 0, 3.0, 6.0, 3.0))], [(3, occ.addCylinder(*S, zc, 0, 0, 19.4 - zc, CORE))])
+    s, _ = occ.fuse([(3, occ.addCone(*S, zc, 0, 0, 3.0, 6.0, 3.0))], [(3, occ.addCylinder(*S, zc, 0, 0, end - zc, CORE))])
     one(s, "screw")
     occ.synchronize()
     ks, m = occ.fragment(k, s)                                   # thread: knob and screw share their nodes there
@@ -108,15 +112,15 @@ def knob(gmsh, floor=15.0, zg=21.0, top=23.5, spig=5.0, deep=5.0, gap=0.02, delt
         raise RuntimeError(f"bodies {gmsh.model.getEntities(3)}")
 
 
-PICK_B = dict(floor=16.6, spig=6.0, delta=0.03, gap=0.01)
+PICK_B = dict(floor=16.6, spig=6.5, deep=6.0, delta=0.03, gap=0.01, neck=15.5, long=12.0, ease=True)
 SPOTS = {"rear corner, top": ([-219.28, 12.73, 22.0], 2.5), "low rear edge": ([-219.9, 11.9, 17.4], 1.6), "arm's root, rear": ([-215.4, 21.32, 19.29], 2.5), "arm's root, front": ([-193.6, 21.1, 19.4], 2.5), "middle": ([-202.42, 4.7, 17.9], 2.0)}
 A = dict(kind="A", geo={}, h=2.2, hk=0.7, hs=0.45)
 B = dict(kind="B", geo={}, h=3.0, hk=0.8, hs=1.1)
-FA, FB = dict(h=2.0, hk=0.5, hs=0.32), dict(hk=0.55, hs=0.7)
+FA, FB = dict(h=2.0, hk=0.5, hs=0.32), dict(hk=0.6, hs=0.8, front=0.3)
 CASES = {"A": A, "A_flush": dict(A, geo=dict(top=23.0)), "A_low05": dict(A, geo=dict(top=22.5, zg=20.5, sink=0.5)), "A_low10": dict(A, geo=dict(top=22.0, zg=20.0, sink=1.0)), "A_big": dict(A, geo=dict(floor=17.4)),
          "A16": dict(A, geo=dict(floor=16.2)), "A16_fine": dict(A, **FA, geo=dict(floor=16.2)), "A18": dict(A, geo=dict(floor=18.6)), "A18_fine": dict(A, **FA, geo=dict(floor=18.6)), "A_fine": dict(A, **FA), "A16_flush": dict(A, geo=dict(floor=16.2, top=23.0)),
-         "A166": dict(A, geo=dict(floor=16.6)), "A166_fine": dict(A, **FA, geo=dict(floor=16.6)), "A15_band": dict(A, geo=dict(band=8.0)), "A166_band": dict(A, geo=dict(floor=16.6, band=8.8)),
-         "B2": dict(B, geo=dict(spig=6.0, delta=0.03, gap=0.01)), "B3": dict(B, geo=dict(spig=6.0, delta=0.03, gap=0.01, deep=6.0)),
+         "A166": dict(A, geo=dict(floor=16.6)), "A166_fine": dict(A, **FA, geo=dict(floor=16.6)), "A166_5350": dict(A, geo=dict(floor=16.6), Ts=5350.0), "A15_band": dict(A, geo=dict(band=8.0)), "A166_band": dict(A, geo=dict(floor=16.6, band=8.8)),
+         "B2": dict(B, geo=dict(spig=6.0, delta=0.03, gap=0.01)), "B4": dict(B, geo=dict(floor=16.6, spig=6.5, deep=6.0, delta=0.03, gap=0.01)), "B5": dict(B, geo=PICK_B), "B5_fine": dict(B, **FB, geo=PICK_B), "B5_clamp": dict(B, geo=PICK_B, Ts=1.0), "B5_loose": dict(B, geo=dict(PICK_B, gap=0.03)),
          "B": B, "B_s6": dict(B, geo=dict(spig=6.0)), "B_light": dict(B, geo=dict(delta=0.02)), "B_flush": dict(B, geo=dict(top=23.0))}
 
 
@@ -137,6 +141,8 @@ def case(name):
     rr = f"Sqrt((x-({S[0]}))^2+(y-({S[1]}))^2)"
     hk = kw["hk"]
     c["fields"] = [f"{hk} + 0.5*Max(0, {rr}-{r + 0.8}) + 0.35*Max(0, {r - 2.6}-{rr}) + 0.6*Max(0, {Z1 - 0.7 - g.get('sink', 0.0)}-z)"]
+    if kw.get("front"):                                          # where the arm's top edge break ends at the root's front: a one-node peak on the coarse mesh
+        c["refine"].append(dict(at=[-189.73, 23.06, 18.0], r=1.2, h=kw["front"]))
     if kw["kind"] == "A":
         c["material"] = dict(m)
         load = T.rope(S, r, zg, Ts, g.get("band", 0.0))
@@ -149,6 +155,8 @@ def case(name):
     sp = g.get("spig", 5.0)
     gap = g.get("gap", 0.02)
     c["fields"].append(f"{1.2 * hk} + 0.6*Max(0, {rr}-{sp + 1.0}) + 0.5*Max(0, z-{Z1 + 1}) ")
+    if g.get("ease"):                                            # the seat's upper edge, where the contact ends
+        c["fields"].append(f"{0.7 * hk} + 0.5*Sqrt(Max(0, Abs({rr}-3.5)-0.3)^2+Max(0, Abs(z-12)-0.5)^2)")
     c["material"] = [m, dict(m), {"name": "steel 8.8", "E": 210000.0, "nu": 0.30, "Sy": SCREW_SY}]
     c["loads"] = [T.rope(S, r, zg, Ts, floor / 2 + 0.5)]
     c["first_inc"] = 0.25
@@ -157,7 +165,7 @@ def case(name):
         fe.contact(fe.cyl([*S, 0], [0, 0, 1], sp, body=1, tol=0.05, centroid=True, box=[[-260, 0, zh + 0.8], [-170, 60, Z1 - 0.45]]),
                    fe.cyl([*S, 0], [0, 0, 1], sp + gap, body=0, tol=0.05, centroid=True, box=[[-260, 0, zh + 0.5], [-170, 60, Z1 - 0.55]]), mu=mu, k=T.sc.KC),
         fe.contact({"box": [[-260, 0, 9.5 + g.get("delta", 0.05)], [-170, 60, 12.35]], "ball": [*S, 10.8, 6.6], "body": 2, "centroid": True},
-                   {"box": [[-260, 0, 9.02], [-170, 60, 12.17]], "ball": [*S, 10.8, 7.2], "body": 0, "centroid": True}, mu=mu, k=T.sc.KC)]
+                   {"box": [[-260, 0, 9.02], [-170, 60, 11.79 if g.get("ease") else 12.17]], "ball": [*S, 10.8, 7.2], "body": 0, "centroid": True}, mu=mu, k=T.sc.KC)]
     return c
 
 
