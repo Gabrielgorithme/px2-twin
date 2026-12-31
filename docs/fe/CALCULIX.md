@@ -264,8 +264,8 @@ at least 97 % of its peak within its own h of the new peak; a fillet-root peak w
     at work, 6 for Windows and the sessions, 6 for the tests): 11.7 GB on a 32 GB PC, nothing on a 16 GB PC (one at a time);
   - free commit >= 1.2 x p + 4 GB and available RAM >= 0.5 x p + 1 GB, p = what both may still ask for;
   - twice the threads of one solve are within the PC's.
-  Careful peak = the expected one x 1.6 (declared), 1.7 (last run), 1.8 (guessed by size, linear) or 2.7 (nonlinear), at most 12 GB.
-- **A solve here looks at the free memory first** (`where="local"`, SOLVE-GUARD) and starts once it fits (`memgate.wait_for_room`):
+  Careful peak = the expected one x 1.6 (declared), 1.7 (last run), 1.8 (guessed by size, linear) or 2.7 (nonlinear), at least 1.5 and at most 12 GB.
+- **A solve here looks at the free memory first** (`where="local"` and the runner's, SOLVE-GUARD) and starts once it fits (`memgate.wait_for_room`):
   the same two conditions, p = its careful peak + what every CalculiX already running here may still take (careful peak
   less what it holds; one that gave no careful peak counts at what it holds). The peak is guessed as for the queue
   (`ccx.predict`, `careful_peak`), at least 1.5 GB. One process at a time looks and starts, so two that start together count each other.
