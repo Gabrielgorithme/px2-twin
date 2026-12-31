@@ -72,7 +72,8 @@ CASES = {"P": dict(C0, geo={}), "P_neck155": dict(C0, geo=dict(neck=15.5)), "P_d
          "L_loose": dict(C0, geo=dict(lead=0.6, gap=0.03)), "L_fit04": dict(C0, geo=dict(lead=0.6, gap=0.02)), "L": dict(C0, geo=dict(lead=0.6)), "L_high": dict(C0, geo=dict(lead=0.6, delta=0.037)),
          "P_fit03": dict(C0, geo=dict(gap=0.015)), "P_4Nm_low": dict(C0, geo=dict(gap=0.015, delta=0.0105)), "P_fit03_fine": dict(F0, geo=dict(gap=0.015)),
          # the bore deepened to its stated maximum, 1.9 from the spigot's end, for a bought screw whose thread stops short of its head
-         "P_neck155_fine": dict(F0, geo=dict(neck=15.5)), "P_neck155_fit03": dict(C0, geo=dict(neck=15.5, gap=0.015)), "P_neck155_fit03_fine": dict(F0, geo=dict(neck=15.5, gap=0.015)), "P_neck155_big": dict(C0, geo=dict(neck=15.5, floor=19.0))}
+         "P_neck155_fine": dict(F0, geo=dict(neck=15.5)), "P_neck155_fit03": dict(C0, geo=dict(neck=15.5, gap=0.015)), "P_neck155_fit03_fine": dict(F0, geo=dict(neck=15.5, gap=0.015)), "P_neck155_big": dict(C0, geo=dict(neck=15.5, floor=19.0)),
+         "P_neck155_big_fit03": dict(C0, geo=dict(neck=15.5, floor=19.0, gap=0.015)), "P_big_fit03": dict(C0, geo=dict(floor=19.0, gap=0.015))}
 
 
 def geo(name):

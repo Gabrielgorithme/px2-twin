@@ -3,7 +3,7 @@
 ## Result (session 2, 2026-12-31: screw and thread redone after the audit)
 Status: ready. No CAD file changed. Dimensions with tolerances and STEP files: `docs/dryfire/knob_b/README.md`.
 - **Screw: M6 x 10 (ISO 10642), not x 12.** The blind end is safe by its dimensions: 0.13 mm of thread left past the screw at the worst mix, arm's thickness included, and at least 1.1 mm of metal under the top.
-- **The head end is not safe for every screw the standard allows.** It lets 3 mm under the head go without full thread; the knob takes 2.0 at worst. So each bought screw gets a hand check (README): spigot's end to head, at most 4.5 mm less the head's depth in its seat. Cure: deepen the free bore from 1.4 to 1.9 at most (takes 2.5 mm), else another screw.
+- **The head end is not safe for every screw the standard allows.** It lets 3 mm under the head go without full thread; the knob takes 2.0 at worst. So each bought screw gets a hand check (README): spigot's end to head, at most 4.5 mm less the head's depth in its seat. Cure: another screw. If none passes, the free bore goes from 1.4 to 1.9 at most (takes 2.5 mm), **which misses the target: knob u 0.86 at 0.02 play, 0.92 at 0.03**, under yield.
 - **New find: a real M6 head is wider than KNOB-LOOK drew it.** In its 12.8 seat it would stand up to 0.37 below the arm. The seat is now D13.6: head 0.03 to 0.48 inside.
 - **Joint holds in a dry fire (5050 N) on two meshes:** hole's edge u 0.78 (0.79 at the lowest clamp), knob 0.76 (0.80 at the largest size), screw 0.58.
 - **The fit matters:** the spigot is cut to its hole, 0.03 mm of play at most (knob u 0.85). With 0.06 one spot at the first thread goes over yield (508 MPa). Tighten to **4 N·m**, not 5: at 4.9 kN of clamp that spot reads u 0.92.
@@ -25,6 +25,12 @@ Simulated on assumed loads, half bar with mirror plane. Limits: 7075 460 MPa, sc
 | Screw, of 940 | 539 / 500, u 0.53 | 558 / 545, u 0.58 | 444 / 505, u 0.54 |
 | Bar, rear corner's top | 321 / 322, u 0.70 | 321 / 326, u 0.71 | 323 / 324, u 0.70 |
 
+| Bore at its maximum, 1.9 | Smallest, 0.02 play | Smallest, 0.03 play | Largest, 0.02 / 0.03 play, coarse |
+|---|---|---|---|
+| Knob | 368 / 394, **u 0.86** | 400 / 421, **u 0.92** | 372 / @BIG@ |
+| Hole's upper edge | 271 / 325 | 287 / 317 | 330 / @BIGE@ |
+
+Largest knob with 0.03 play at the bore as drawn, coarse: knob @B14@.
 The hole's edge is a contact edge: its one highest node still climbs with the mesh (263 to 357), the averages agree within 8 %.
 At 0.03 play the coarse mesh has one node at u 0.88; the fine one has none over 0.85.
 
@@ -65,7 +71,7 @@ Everywhere else on B's bar with ringing: 0.75 or less (corner's top, cable down)
 4. 2026-12-31 Decided: spigot fitted to its hole by hand (play 0.01 to 0.03) and 4 N·m; tried a bevel at the first thread: worse; why: play and extra clamp both load the first thread. 4 N·m gives 2.8 to 4.2 kN (K 0.24 to 0.16 assumed).
 5. 2026-12-31 Decided: groove stays at z 21; tried 21.2, inside the same outline: level cable 0.84, but 0.88 with the cable down. No gain.
 6. 2026-12-31 Decided: the thicker bar is reported, not applied: the coordinator kept the body plates on 12-30, and it is a new CAD change.
-7. 2026-12-31 Decided: a measured limit on the bought screw, with a deeper bore as its cure; alternative: a 2.4 bore that takes every standard screw; why: that could leave 0.5 mm of thread (u 1.46), this keeps u 0.69 at worst.
+7. 2026-12-31 Decided: a measured limit on the bought screw, with a deeper bore as its cure; alternative: a 2.4 bore that takes every standard screw; why: that could leave 0.5 mm of thread (u 1.46), this keeps the thread at u 0.69 at worst. Another screw comes before the deeper bore, because the bore costs the knob margin (u 0.85 to 0.92 at the loosest fit).
 8. 2026-12-31 Decided: spigot length 0/-0.05 (was -0.1), tap hole +-0.05 (was 0.1), arm 10.0 +-0.05 at the knob; why: with the old ones the metal under the top was 1.0 at worst, with nothing to spare.
 
 Not solved: the arm touching the body's plate in a dry fire (known from TENSIONER-EDGE-CAD), the screw's hex socket, loosening over many shots.
