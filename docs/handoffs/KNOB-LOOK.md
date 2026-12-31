@@ -24,7 +24,7 @@ Simulated on assumed loads, half bar with mirror plane, coarse / fine mesh. Limi
 | Arm round it | 263 / 279, u 0.61 | 279 / 365, **u 0.79**; element average 256 / 269 | `edges.json` |
 | Bar, rear corner's top | 322 / 326, u 0.71 | 322 / 326, u 0.71 | `results.json` |
 | Screw | none | 510 / 638, u 0.68; element average 444 / 444 | `edges.json` |
-| Screw's pull, clamped / in a dry fire | none | 4.29 / 4.24 to 4.35 kN: the knob does not work loose | B5_clamp |
+| Screw's pull, clamped / in a dry fire | none | 4.29 / 4.24 to 4.35 kN: a dry fire barely changes it (loosening over shots not solved) | B5_clamp |
 | Same at 5350 N, top of the band | u 0.88, one density | not solved; scaled u 0.84 | A166_5350 |
 
 On B's coarse mesh one node at the front end of the arm's edge break reads 374; meshed at 0.3 mm it is under 285.
