@@ -1,0 +1,228 @@
+{
+ "label": "computed, cord radii assumed",
+ "served_cord_radius_mm": 1.4785,
+ "today": [
+  {
+   "floor_D": 15.0,
+   "rim_D": 18.0,
+   "takes_up_mm": 0.0,
+   "throat_mm": 22.0,
+   "leg_share": 0.548,
+   "slack_over_rim_mm": 10.1,
+   "shaft_to_rim_mm": 0.15,
+   "cutter_to_wall_mm": 4.34
+  },
+  {
+   "floor_D": 15.4,
+   "rim_D": 18.4,
+   "takes_up_mm": 0.44,
+   "throat_mm": 21.6,
+   "leg_share": 0.553,
+   "slack_over_rim_mm": 8.8,
+   "shaft_to_rim_mm": 0.15,
+   "cutter_to_wall_mm": 4.14
+  },
+  {
+   "floor_D": 15.8,
+   "rim_D": 18.8,
+   "takes_up_mm": 0.89,
+   "throat_mm": 21.1,
+   "leg_share": 0.558,
+   "slack_over_rim_mm": 7.6,
+   "shaft_to_rim_mm": 0.15,
+   "cutter_to_wall_mm": 3.94
+  },
+  {
+   "floor_D": 16.2,
+   "rim_D": 19.2,
+   "takes_up_mm": 1.35,
+   "throat_mm": 20.7,
+   "leg_share": 0.564,
+   "slack_over_rim_mm": 6.3,
+   "shaft_to_rim_mm": 0.15,
+   "cutter_to_wall_mm": 3.74
+  },
+  {
+   "floor_D": 16.6,
+   "rim_D": 19.6,
+   "takes_up_mm": 1.82,
+   "throat_mm": 20.2,
+   "leg_share": 0.572,
+   "slack_over_rim_mm": 5.1,
+   "shaft_to_rim_mm": 0.15,
+   "cutter_to_wall_mm": 3.54
+  },
+  {
+   "floor_D": 17.0,
+   "rim_D": 20.0,
+   "takes_up_mm": 2.3,
+   "throat_mm": 19.7,
+   "leg_share": 0.58,
+   "slack_over_rim_mm": 3.8,
+   "shaft_to_rim_mm": 0.15,
+   "cutter_to_wall_mm": 3.34
+  },
+  {
+   "floor_D": 17.4,
+   "rim_D": 20.4,
+   "takes_up_mm": 2.79,
+   "throat_mm": 19.2,
+   "leg_share": 0.59,
+   "slack_over_rim_mm": 2.5,
+   "shaft_to_rim_mm": 0.15,
+   "cutter_to_wall_mm": 3.14
+  }
+ ],
+ "posts": {
+  "eye closed at 23.5": [
+   {
+    "floor_D": 16.6,
+    "rim_D": 19.6,
+    "takes_up_mm": 0.0,
+    "throat_mm": 23.5,
+    "leg_share": 0.55,
+    "slack_over_rim_mm": 11.0,
+    "shaft_to_rim_mm": 0.15,
+    "cutter_to_wall_mm": 3.54
+   },
+   {
+    "floor_D": 17.0,
+    "rim_D": 20.0,
+    "takes_up_mm": 0.44,
+    "throat_mm": 23.1,
+    "leg_share": 0.555,
+    "slack_over_rim_mm": 9.7,
+    "shaft_to_rim_mm": 0.15,
+    "cutter_to_wall_mm": 3.34
+   },
+   {
+    "floor_D": 17.4,
+    "rim_D": 20.4,
+    "takes_up_mm": 0.9,
+    "throat_mm": 22.6,
+    "leg_share": 0.56,
+    "slack_over_rim_mm": 8.5,
+    "shaft_to_rim_mm": 0.15,
+    "cutter_to_wall_mm": 3.14
+   },
+   {
+    "floor_D": 17.8,
+    "rim_D": 20.8,
+    "takes_up_mm": 1.36,
+    "throat_mm": 22.1,
+    "leg_share": 0.566,
+    "slack_over_rim_mm": 7.2,
+    "shaft_to_rim_mm": 0.15,
+    "cutter_to_wall_mm": 2.94
+   },
+   {
+    "floor_D": 18.2,
+    "rim_D": 21.2,
+    "takes_up_mm": 1.83,
+    "throat_mm": 21.7,
+    "leg_share": 0.573,
+    "slack_over_rim_mm": 6.0,
+    "shaft_to_rim_mm": 0.15,
+    "cutter_to_wall_mm": 2.74
+   },
+   {
+    "floor_D": 18.6,
+    "rim_D": 21.6,
+    "takes_up_mm": 2.31,
+    "throat_mm": 21.2,
+    "leg_share": 0.581,
+    "slack_over_rim_mm": 4.7,
+    "shaft_to_rim_mm": 0.15,
+    "cutter_to_wall_mm": 2.54
+   },
+   {
+    "floor_D": 19.0,
+    "rim_D": 22.0,
+    "takes_up_mm": 2.81,
+    "throat_mm": 20.7,
+    "leg_share": 0.59,
+    "slack_over_rim_mm": 3.4,
+    "shaft_to_rim_mm": 0.15,
+    "cutter_to_wall_mm": 2.34
+   }
+  ],
+  "eye closed at 24.0": [
+   {
+    "floor_D": 16.6,
+    "rim_D": 19.6,
+    "takes_up_mm": 0.0,
+    "throat_mm": 24.0,
+    "leg_share": 0.548,
+    "slack_over_rim_mm": 11.9,
+    "shaft_to_rim_mm": 0.15,
+    "cutter_to_wall_mm": 3.54
+   },
+   {
+    "floor_D": 17.0,
+    "rim_D": 20.0,
+    "takes_up_mm": 0.44,
+    "throat_mm": 23.6,
+    "leg_share": 0.552,
+    "slack_over_rim_mm": 10.6,
+    "shaft_to_rim_mm": 0.15,
+    "cutter_to_wall_mm": 3.34
+   },
+   {
+    "floor_D": 17.4,
+    "rim_D": 20.4,
+    "takes_up_mm": 0.89,
+    "throat_mm": 23.1,
+    "leg_share": 0.557,
+    "slack_over_rim_mm": 9.4,
+    "shaft_to_rim_mm": 0.15,
+    "cutter_to_wall_mm": 3.14
+   },
+   {
+    "floor_D": 17.8,
+    "rim_D": 20.8,
+    "takes_up_mm": 1.34,
+    "throat_mm": 22.7,
+    "leg_share": 0.562,
+    "slack_over_rim_mm": 8.1,
+    "shaft_to_rim_mm": 0.15,
+    "cutter_to_wall_mm": 2.94
+   },
+   {
+    "floor_D": 18.2,
+    "rim_D": 21.2,
+    "takes_up_mm": 1.81,
+    "throat_mm": 22.2,
+    "leg_share": 0.569,
+    "slack_over_rim_mm": 6.9,
+    "shaft_to_rim_mm": 0.15,
+    "cutter_to_wall_mm": 2.74
+   },
+   {
+    "floor_D": 18.6,
+    "rim_D": 21.6,
+    "takes_up_mm": 2.28,
+    "throat_mm": 21.7,
+    "leg_share": 0.576,
+    "slack_over_rim_mm": 5.6,
+    "shaft_to_rim_mm": 0.15,
+    "cutter_to_wall_mm": 2.54
+   },
+   {
+    "floor_D": 19.0,
+    "rim_D": 22.0,
+    "takes_up_mm": 2.77,
+    "throat_mm": 21.2,
+    "leg_share": 0.584,
+    "slack_over_rim_mm": 4.4,
+    "shaft_to_rim_mm": 0.15,
+    "cutter_to_wall_mm": 2.34
+   }
+  ]
+ },
+ "cable_longer_than_today_mm_on_D15_pin": 1.82,
+ "thread_layer_halo17": {
+  "adds_to_D_mm": 0.86,
+  "takes_up_mm": 0.96,
+  "label": "0.43 mm thread, one layer, assumed; not tried"
+ }
+}
