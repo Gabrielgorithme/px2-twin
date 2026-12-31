@@ -37,6 +37,15 @@ def runner():
     return mod
 
 
+PC16, PC32 = 15.9, 31.7      # installed GB as Windows counts them
+
+
+@pytest.fixture(autouse=True)
+def a_16_gb_pc(monkeypatch):
+    """The cases below are a 16 GB PC's whichever PC runs them; the 32 GB cases set PC32 themselves."""
+    monkeypatch.setattr(memgate, "installed_gb", lambda: PC16)
+
+
 # ---------------------------------------------------------------------------------------------- runner lanes
 def test_short_jobs_do_not_wait_behind_a_long_one(runner):
     busy = {"long": 4.8, "short": None}
@@ -399,3 +408,20 @@ def test_a_solve_run_here_while_winder_is_away_gives_the_next_estimate(runner, t
     log = (tmp_path / "runner.log").read_text(encoding="utf-8")
     assert "on HERE (Winder away)" in log and "msi" not in log
     assert runner.load_history(tmp_path / "runner.log")["job"] == {"secs": 41.0, "peak_gb": 3.0}
+
+
+# ---------------------------------------------------------------------------------------------- a 32 GB PC (SOLVE-ROOM)
+@pytest.mark.parametrize("installed, limit, beyond", [(0.0, 6.0, 0.0), (PC16, 6.0, 0.0), (23.7, 6.0, 3.7), (PC32, 11.7, 11.7)])
+def test_the_python_limit_follows_the_installed_memory(monkeypatch, installed, limit, beyond):
+    monkeypatch.setattr(memgate, "installed_gb", lambda: installed)
+    assert memgate.local_max_gb() == pytest.approx(limit) and memgate.beyond_reserve_gb() == pytest.approx(beyond)
+
+
+def test_a_python_job_above_6_gb_runs_on_a_32_gb_pc(monkeypatch):
+    monkeypatch.setattr(memgate, "installed_gb", lambda: PC32)
+    assert memgate.fits(9.7, (14.0, 40.0))[0]
+    assert not memgate.fits(9.7, (14.0, 15.0))[0]          # the start conditions are the same: 1.2 x 9.7 + 4 = 15.6 GB
+    assert not memgate.fits(9.7, (5.0, 40.0))[0]
+    assert not memgate.fits(12.0, (30.0, 60.0))[0]
+    with pytest.raises(FEError, match="above this PC's 11.7 GB limit.*make the job smaller"):
+        memgate.wait_for_memory(12.0, read=lambda: (30.0, 60.0))

@@ -262,7 +262,9 @@ at least 97 % of its peak within its own h of the new peak; a fillet-root peak w
 - Threads: `PX2_FE_THREADS`, else `solve_threads` in `C:/PX2work/local.json`, else 4.
 - A solve past 12 GB of committed memory is stopped (`WINDER_MAX_GB`, the same on either PC): "the solve grew past 12 GB on
   <PC> and was stopped so Windows does not run out: fewer nodes, less contact, or a smaller cut-out".
-- `tools.fe.pyjob` jobs run here too, behind `memgate.py`; a peak above 6 GB (`LOCAL_MAX_GB`) is refused: make the job smaller.
+- `tools.fe.pyjob` jobs run here too, behind `memgate.py`; a peak above installed RAM
+  less 20 GB (`PC_RESERVE_GB`: about 8 for SolidWorks at work, 6 for Windows and the sessions, 6 for the tests), never under 6 GB,
+  is refused: make the job smaller. That limit (`local_max_gb()`) is 11.7 GB on a 32 GB PC, 6 on 16.
 
 ## Winder safety (incident 12-05)
 An unescaped `"\f"` in a hand-typed Python string (`"...C:\PX2work\fe_jobs\dbg1"`) became a form feed, which cmd

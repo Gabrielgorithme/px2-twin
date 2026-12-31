@@ -8,8 +8,9 @@ comes from it); available RAM is soft as long as the rest is idle and can be pag
 The rule, for a job whose peak is `peak_gb` (measured on its last run, or declared by its author):
   * free commit >= 1.2 x peak + 4 GB   (4 GB = mem_guard's alarm line, kept for SolidWorks, sessions and tests);
   * available RAM >= 0.5 x peak + 1 GB (the other half comes from paging out idle memory);
-  * peak <= LOCAL_MAX_GB (6 GB): above that the job runs on Winder or not at all (FE-1212's 5.68 GB pass is the
-    largest that ran here without trouble; the 9 GB run of 12-05 nearly filled the commit).
+  * peak <= local_max_gb(): installed RAM less PC_RESERVE_GB (20 GB: about 8 for SolidWorks at work, 6 for Windows and
+    the sessions, 6 for the tests), never under LOCAL_MAX_GB (6 GB). A 16 GB PC keeps 6 GB (FE-1212's 5.68 GB pass is
+    the largest that ran there without trouble; the 9 GB run of 12-05 nearly filled the commit); 32 GB gives 11.7 GB.
 Both conditions must hold for `hold_s` (default 60 s) in a row. CAD-RESYNC (3.93 GB) needs 8.7 GB commit and
 3.0 GB RAM: it would have started at once. A job whose peak is above 3 GB is `mem_class: heavy` in the task queue (QUEUE.json);
 the orchestrator runs at most one heavy task at a time.
@@ -29,6 +30,26 @@ from .case import FEError
 COMMIT_FACTOR, COMMIT_RESERVE_GB = 1.2, 4.0
 RAM_FACTOR, RAM_RESERVE_GB = 0.5, 1.0
 LOCAL_MAX_GB = 6.0
+PC_RESERVE_GB = 20.0
+
+
+def installed_gb() -> float:
+    """This PC's memory as Windows counts it (31.7 on a 32 GB PC); 0 when it cannot be read: the smallest limits."""
+    try:
+        import psutil
+        return psutil.virtual_memory().total / 2**30
+    except Exception:
+        return 0.0
+
+
+def beyond_reserve_gb() -> float:
+    """What heavy jobs may count on: installed RAM less the reserve; 0 on a PC of 20 GB or less."""
+    return max(0.0, installed_gb() - PC_RESERVE_GB)
+
+
+def local_max_gb() -> float:
+    """The most a Python job may take on this PC."""
+    return max(LOCAL_MAX_GB, beyond_reserve_gb())
 
 
 def free_memory_gb() -> tuple[float, float] | None:
@@ -71,8 +92,9 @@ def need_gb(peak_gb: float) -> tuple[float, float]:
 
 def fits(peak_gb: float, mem: tuple[float, float] | None) -> tuple[bool, str]:
     """Does a job of this peak fit now? (answer, one-line reason). mem = free_memory_gb()."""
-    if peak_gb > LOCAL_MAX_GB:
-        return False, f"peak {peak_gb:.2f} GB is above {LOCAL_MAX_GB:g} GB: Winder only"
+    top = local_max_gb()
+    if peak_gb > top:
+        return False, f"peak {peak_gb:.2f} GB is above {top:.3g} GB: too big for this PC"
     if mem is None:
         return True, "memory unreadable: not gated"
     ram, commit = mem
@@ -85,10 +107,11 @@ def fits(peak_gb: float, mem: tuple[float, float] | None) -> tuple[bool, str]:
 def wait_for_memory(peak_gb: float, max_wait_s: float = 3600.0, hold_s: float = 60.0, poll_s: float = 15.0,
                     read=free_memory_gb, sleep=time.sleep, now=time.monotonic, say=print) -> str:
     """Block until a job of `peak_gb` fits for `hold_s` in a row; return the reason line. Raises FEError when the
-    job can never fit here (above LOCAL_MAX_GB) or after max_wait_s."""
-    if peak_gb > LOCAL_MAX_GB:
-        raise FEError(f"peak {peak_gb:.2f} GB is above the {LOCAL_MAX_GB:g} GB local limit: run it on Winder "
-                      "(tools.fe.pyjob) or make the job smaller")
+    job can never fit here (above local_max_gb()) or after max_wait_s."""
+    top = local_max_gb()
+    if peak_gb > top:
+        raise FEError(f"peak {peak_gb:.2f} GB is above this PC's {top:.3g} GB limit for a Python job: make the job smaller "
+                      "(fewer nodes, or cases in batches); if a second PC solves, tools.fe.pyjob runs it there")
     t0 = now()
     ok_since = None
     last_said = -1e9
