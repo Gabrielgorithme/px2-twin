@@ -1,0 +1,34 @@
+{
+ "task": "KNURL-REAL",
+ "date": "2027-01-01",
+ "label": "simulated (read from the CAD, SolidWorks 2027)",
+ "approval": "Gabriel 2027-01-01, run2/specs/KNURL-REAL.md \"would be better if CAD showed how it will actually look\"",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2027-01-01_KNURL-REAL_run2.zip"
+ },
+ "changed_files": {
+  "Components/HandleWoodLeft.SLDPRT": {
+   "before": "b35355f3bb9b1d7e7559d760663f755af3c65ceb16b7d29154b8647a81c025eb",
+   "after": "01c39c7617a0553b2c94dcc2fd59a9651fb04e91d2c0b34705f9dbec51d2b422"
+  },
+  "Components/HandleWoodRight.SLDPRT": {
+   "before": "380e98cf98b4d762a39a21561d350be7eb400c1116e950828dfc0ad1a16c074e",
+   "after": "5c933f3bb60cdb06091d100b705757af3769488582ec3b6cb6fcae95a87bdd87"
+  }
+ },
+ "new_files": {},
+ "volumes_mm3": {
+  "HandleWoodLeft": {
+   "before": 5579.329,
+   "after": 5612.233,
+   "mass_g": 3.5357
+  },
+  "HandleWoodRight": {
+   "before": 6382.294,
+   "after": 6415.466,
+   "mass_g": 4.0417
+  }
+ },
+ "rebuild_errors": 0,
+ "files_compared": 267
+}
