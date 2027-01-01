@@ -153,11 +153,21 @@ Source: MAGNET-DISC, in the CAD since 2026-12-28 (BOW-EDITS-CAD). It replaces th
 
 Source: `docs/handoffs/HOLDER-PINHOLE.md`; shopping list rows P43 and K22, and its "Assembly notes" (tightening).
 
-- **Never finish this hole in the riser alone, or in the holder alone.** Screw the holder on in its place first, both M4 x 8 at 2.4 N·m, dry. Then open the hole to **9.8 through both parts together** and ream it **10H7**, in one go.
+- **Never finish this hole in the riser alone, or in the holder alone.** Screw the holder on in its place first, both M4 x 10 low heads (DIN 7984) at 2.4 N·m, dry. Then open the hole to **9.8 through both parts together** and ream it **10H7**, in one go.
 - At final assembly loosen the screws and tighten them again, with blue threadlocker.
-- Pin: hardened 10 x 16 cut to 12, the maker's end in the riser, the cut end outside, 0.5 mm out of the holder.
+- Pin: hardened 10 x 16 cut to 12.5, the maker's end in the riser, the cut end outside, flush with the holder.
 - Riser and left holder, riser and right holder stay pairs from then on: mark them.
 - The riser's holes for the limb posts' pins are another job: milled under size, then reamed 5H7, both in one set-up. See "Limb posts" below.
+
+## Sunk screw heads (SCREW-HEADS-CAD, in the CAD since 2027-01-01)
+
+Simulated geometry, mm, read from his CAD. Screw heads by catalogue (`assumed`): measure the bought ones first.
+
+- **Front limb holder, 7 thick:** two holes 3.2, two stud holes 3.1, all four countersunk 90 degrees to **Ø6.4** at the outer face.
+- **Riser, four front edge holes:** drill 2.5, 6.0 deep, tap M3. The screw goes 4.5 in.
+- **Rear limb holder, 11.35 thick, out of 12 plate:** recesses Ø7.7, 2.8 deep, for heads 7.0 x 2.8. Deepen a recess, not the plate, if a bought head is taller.
+- **Left outer body plate, upper front: countersink Ø6.2 is the maximum.** 0.60 of metal is left at the edge and a deeper cut thins it quickly. Stop when the head is level; a head of 6.0 x 1.7 stands 0.1 out at Ø6.2: file the head.
+- **Right outer body plate, same hole:** 2.5, tapped M3, no countersink.
 
 ## Folding handle: grip halves and bow piece (HANDLE-REAR-CAD, in the CAD since 2027-01-01)
 

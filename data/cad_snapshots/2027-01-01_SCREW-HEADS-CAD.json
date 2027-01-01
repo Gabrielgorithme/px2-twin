@@ -1,0 +1,125 @@
+{
+ "task": "SCREW-HEADS-CAD",
+ "date": "2027-01-01",
+ "label": "simulated (read from the CAD, SolidWorks 2027)",
+ "approval": "Gabriel 2027-01-01 16:19 \"All three places\"; sizes docs/screws/SIZES.md",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2027-01-01_SCREW-HEADS-CAD_run2.zip"
+ },
+ "changed_files": {
+  "Assemblies/A. Riser.SLDASM": {
+   "before": "e723ee3086c09db30da5b531fc12eb52d5745ed4d4234f0b3d0530d62bbf8a61",
+   "after": "7f67095a72e4a43812f86ad261aea10e815330ba7ebbbdf01f9c5ebe7794a599"
+  },
+  "Assemblies/A. Slider.SLDASM": {
+   "before": "d9d90a28dfb79444785a2d2fe7457227b4f05c896b54a959cbfad22169a533c8",
+   "after": "adc30d96071de43026e45d81dce595f308fdda4c8eb23949634d831c1763d1d4"
+  },
+  "Assemblies/PX2.SLDASM": {
+   "before": "1ce01f2dbf990bd34864fe646380520960f524b16ec7ee27e084b02e09bbb2a5",
+   "after": "894fbfdbe9266fb278b5e76c155be7be3c02ad6b05f63542114a8a875b485e09"
+  },
+  "Components/FrontLimbHolder.SLDPRT": {
+   "before": "ff7ecc74f6ad7f17b8ab83c8d6b2b20a558a59e210fb7d71fbb42ea2f816f17d",
+   "after": "bbe33f6db3652e668394ee2be4a2589a48254677e24a61af2484edb264a90089"
+  },
+  "Components/LimbCushion.SLDPRT": {
+   "before": "48c982aeda272a7fcd8c50be52d06377ad9f93cb53667f48769bc459c7c6fbc5",
+   "after": "edef5de200c95f7ab2590cd518daa9194bffe0c8c1a2bd00d1c660ed1579bf70"
+  },
+  "Components/MirrorSliderBody_OutPlateV2.SLDPRT": {
+   "before": "5d573c212e83d15559a782df02d94a3dd256205cf6ede158892271bfc40900c5",
+   "after": "793288fcccc9f58e31b81775c6fd4586449cc7d19e5d4ffeb246b7aaeacac75e"
+  },
+  "Components/RearLimbHolder.SLDPRT": {
+   "before": "79eeb0359dc87423ba221e44b808c9ae095066e3eed3fe187a3fbeda195a0158",
+   "after": "3ddbba1d8510304c08e874e018d8772a1021c7caa85e20c4c7469e2604077fe0"
+  },
+  "Components/RiserLeft.SLDPRT": {
+   "before": "11f65aebe893a0d91880def9cdfdc65efa613e4b181a35bfe338df7bea9c0183",
+   "after": "3e2bad7fa8b4cb83a6b30361689599112aa732425b0b03a0bebe3bf7c9617821"
+  },
+  "Components/RiserRight.SLDPRT": {
+   "before": "829129d05acc584d12430274fed9cd0f71a01ee8dcc0d14d0801088547236167",
+   "after": "3c5bc8503b659058a13cb979e1c969b981892697882cf1f7f7cc5144bbe3103d"
+  },
+  "Components/RiserStock.SLDPRT": {
+   "before": "65718cd5857e344c32ad557c7c570e3226487f13e6382965e28a66e047496da4",
+   "after": "070db1fb302f7a39c62ce48ea32655242482f888ad97b517fc239b2fc3500ec7"
+  },
+  "Components/SliderBody_OutPlateV2.SLDPRT": {
+   "before": "a0e3440467db06915bcfbabbd77a32af2b5a981c9d157c12bdc2f2a4039641d9",
+   "after": "d06e6395e71e01bdaa7f5b2d64ab70734ee89f417b0ea4ac3fe30e6aea9f3f71"
+  },
+  "Fasteners/10mm/10x12 Dowel.SLDPRT": {
+   "before": "0565882c9e8ee67fcba117a87d70dc52a6263ebcce9febb3963102bd0c5a1935",
+   "after": "1cda6ac6be18456393961dbc4db35468865a25cd8dce4116b1a56ca10a656a51"
+  }
+ },
+ "new_files": {
+  "Fasteners/M3/M3x10 Countersunk.SLDPRT": {
+   "before": null,
+   "after": "45fa9bc713d9d76e1ad97fb7f026148b08b6a8214595df77090a185e9996f27a"
+  },
+  "Fasteners/M3/M3x25 Countersunk.SLDPRT": {
+   "before": null,
+   "after": "81fb1290531ecdf248f2d6e5133f15701e35d81e1f81c09b6e0cad0a6218a91a"
+  },
+  "Fasteners/M4/M4x10 LowHead.SLDPRT": {
+   "before": null,
+   "after": "01cb4c52723ba95e4652e48640a3c0b36aecc9f9de93f0c8b355913565030f13"
+  }
+ },
+ "volumes_mm3": {
+  "FrontLimbHolder": {
+   "before": 2816.041,
+   "after": 3580.161
+  },
+  "RearLimbHolder": {
+   "before": 12874.436,
+   "after": 14947.205
+  },
+  "RiserStock": {
+   "before": 34554.557,
+   "after": 34598.288
+  },
+  "RiserLeft": {
+   "before": 34554.557,
+   "after": 34598.288
+  },
+  "RiserRight": {
+   "before": 34554.817,
+   "after": 34598.548
+  },
+  "LimbCushion": {
+   "before": 2127.6,
+   "after": 2127.6
+  },
+  "10x12 Dowel": {
+   "before": 924.858,
+   "after": 964.128
+  },
+  "SliderBody_OutPlateV2": {
+   "before": 7883.379,
+   "after": 7868.535
+  },
+  "MirrorSliderBody_OutPlateV2": {
+   "before": 7883.379,
+   "after": 7889.646
+  },
+  "M3x10 Countersunk": {
+   "before": null,
+   "after": 84.907
+  },
+  "M3x25 Countersunk": {
+   "before": null,
+   "after": 188.109
+  },
+  "M4x10 LowHead": {
+   "before": null,
+   "after": 223.603
+  }
+ },
+ "rebuild_errors": 0,
+ "files_compared": 264
+}

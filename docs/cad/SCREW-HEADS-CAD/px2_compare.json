@@ -203,15 +203,15 @@
    ]
   },
   "overlap only now, mm3": {
-   "A. Slider-1/M3x25 Countersunk-1 + A. Slider-1/MirrorSliderBody_OutPlateV2-2": 4.1037,
-   "A. Riser-1/M3x10 Countersunk-3 + A. Riser-1/RiserLeft-1": 9.7193,
-   "A. Riser-1/M3x10 Countersunk-2 + A. Riser-1/RiserLeft-1": 9.7193,
-   "A. Riser-1/M4x10 LowHead-4 + A. Riser-1/RiserLeft-1": 29.2977,
    "A. Riser-1/M3x10 Countersunk-6 + A. Riser-1/RiserRight-1": 9.7193,
    "A. Riser-1/M3x10 Countersunk-7 + A. Riser-1/RiserRight-1": 9.7193,
-   "A. Riser-1/M4x10 LowHead-9 + A. Riser-1/RiserRight-1": 29.2977,
    "A. Riser-1/M4x10 LowHead-10 + A. Riser-1/RiserRight-1": 29.2977,
-   "A. Riser-1/M4x10 LowHead-1 + A. Riser-1/RiserLeft-1": 29.2977
+   "A. Riser-1/M4x10 LowHead-9 + A. Riser-1/RiserRight-1": 29.2977,
+   "A. Riser-1/M4x10 LowHead-4 + A. Riser-1/RiserLeft-1": 29.2977,
+   "A. Riser-1/M3x10 Countersunk-3 + A. Riser-1/RiserLeft-1": 9.7193,
+   "A. Riser-1/M3x10 Countersunk-2 + A. Riser-1/RiserLeft-1": 9.7193,
+   "A. Riser-1/M4x10 LowHead-1 + A. Riser-1/RiserLeft-1": 29.2977,
+   "A. Slider-1/M3x25 Countersunk-1 + A. Slider-1/MirrorSliderBody_OutPlateV2-2": 4.1037
   },
   "overlap only before": {
    "A. Riser-1/M4x10-3 + A. Riser-1/RiserLeft-1": 22.0736,
