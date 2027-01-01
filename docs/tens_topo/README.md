@@ -47,7 +47,7 @@ Written without opening Fusion (out of scope here): menu names may differ.
 1. New document in `AGENT-PRACTICE`, units mm. Insert the STEP files of `step/` except `outer_box`; do not move them.
 2. Generative study. **Preserve:** `keep_mount`, `keep_knob_left`, `keep_knob_right`. **Obstacle:** the 11 `nogo_*`. They touch the keep bodies face to face, on purpose. Fusion has no "fill only this box": `nogo_frame` is the box.
 3. **Starting shape**, if wanted: `bar_today`.
-4. **Hold:** the two flat side faces of `keep_mount` (y 10.5 and -10.6), Fixed.
+4. **Hold:** the two flat side faces of `keep_mount` (y 10.5 and -10.6), Fixed. On today's bar the top edge of these held faces reads higher than the rear corner, over the allowed stress in some load cases: a mark of the hold, not of the shape. Do not judge the safety factor there.
 5. **Loads:** one load case for each of `load_cases` in `setup.json`, both hands in each: force by components on the post's round wall (z 20 to 22). `ring_up` and `ring_down` govern. Too many? Keep `ring_up`, `ring_down`, `dry_level`. Gravity off.
 6. **Material:** 7075-T6, yield set to 460 MPa, E 71 700, 2.81 g/cm3. Fusion's own 7075 is stronger: do not use it unchanged.
 7. **Objectives:** (a) least mass, safety factor 1.25; (b) most stiffness at a mass of 79 g, then 65 g, same factor.
