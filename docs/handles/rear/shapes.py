@@ -18,7 +18,23 @@ C0 = np.array([-309.0411, 15.6463])
 Y0 = -0.05                                                                              # the handle's middle plane in frame B
 XF, GAP = -290.0, 0.4                                                                   # where the new surfaces leave today's; the seam
 # today's flank at x -290: height over the handle side's lowest line -3.0 -> half-width
-CHEEK = json.load(open("docs/handles/rear/flank.json", encoding="utf-8"))["rows"]
+_F = json.load(open("docs/handles/rear/flank.json", encoding="utf-8"))
+TOP = 7.1                                                                               # above this the side is flat, half-width 23.45
+
+
+def cheek(x):
+    """section of the handle's low outside at x: as read at -290, goes on narrowing for 2 to 3 mm and smooths out, then stays"""
+    f = np.clip((XF - x) / 5, 0, 1)
+    f = f * f * (3 - 2 * f)
+    h, a = np.array(_F["read"][:9]).T                                                   # read, height 0 to 7.1
+    sm = 23.45 - 3.82 * (1 - h / TOP) ** 1.45                                           # smooth rows, within 0.15 of the read ones
+    in_ = 0.7 * (1 - h / TOP) ** 1.5 * (1 - np.exp((x - XF) / 2))
+    y = (1 - f) * a + f * sm - in_
+    y[-1] = 23.45
+    return list(zip(h, y))
+
+
+CHEEK = cheek(-320.0)
 WOOD = [(-3.4, 18.7), (-5, 16.6), (-6.5, 14.6), (-8, 12.8), (-9.5, 11.5), (-11, 10.55), (-13, 9.6)]
 
 
@@ -82,7 +98,7 @@ def side(f, s):
     return f if s > 0 else f.mirror(b.Plane((0, Y0, 0), x_dir=(1, 0, 0), z_dir=(0, 1, 0)))
 
 
-XS = [-290.0, -293.0, -295.0, -297.0, -299.5, -302.0, -305.0, -308.0, -311.0, -314.0, -317.0, -320.0]
+XS = [-290.0, -291.0, -292.5, -295.0, -298.0, -301.0, -304.5, -308.0, -312.0, -316.0, -320.0]
 
 
 def flank(sh):
@@ -90,7 +106,7 @@ def flank(sh):
     w = []
     for x in XS:
         z0 = sh.S(x)
-        p = [V(x, y + Y0, z0 + z) for z, y in CHEEK]
+        p = [V(x, y + Y0, z0 + z) for z, y in cheek(x)]
         q = [V(x, CHEEK[-1][1] + Y0, z0 + CHEEK[-1][0]), V(x, 5 + Y0, z0 + CHEEK[-1][0]), V(x, 5 + Y0, z0), p[0]]
         w.append(b.Wire([b.Edge.make_spline(p), b.Edge.make_line(q[0], q[1]), b.Edge.make_line(q[1], q[2]), b.Edge.make_line(q[2], q[3])]))
     return b.Solid.make_loft(w, False)
@@ -119,19 +135,43 @@ def handle_sides(sh):
     o = {}
     E = flank(sh) & front_of_face()
     low = below(sh)
-    cheek = prism_xz([(-322, -12), (-280, -12), (-280, 5.6), (-322, 5.6)], 17.2 + Y0, 40) + prism_xz([(-322, 5.6), (-280, 5.6), (-280, 30), (-322, 30)], 20 + Y0, 40)
+    box = lambda y, z0=-12, z1=30: prism_xz([(-322, z0), (-280, z0), (-280, z1), (-322, z1)], y + Y0, 40)
+
+    more = lambda y: prism_xz([(-322, 5.5), (-303, 5.5), (-303, 9.5), (-322, 9.5)], y + Y0, 30) if sh.name == "wedge" else b.Compound([])      # the straight line climbs past the wood's step: wood down to the line there too
+
+    def good(make):
+        """today's planes are 17.15 and 20.05 (wood | metal) and 10.55 (metal | middle plate) off the handle's middle; faces exactly on them fail at times, so up to 0.05 beside them"""
+        for a in ((17.2, 17.18, 17.17) if sh.name == "slim" else (17.18, 17.2, 17.17)) + (17.13, 17.1, 17.15):
+            for c in ((20.0, 20.03) if sh.name == "slim" else (20.03, 20.0)) + (20.07, 20.08, 20.05):
+                try:
+                    q = one(make(box(a, -12, 5.6) + box(c, 5.6) + more(a)))
+                except IndexError:
+                    continue
+                if q.is_valid:
+                    return q
+        raise SystemExit("no valid solid")
+
+    d = Path("scratch/rear") / sh.name / "tool"                     # the tools, for sides_mesh.py
+    d.mkdir(exist_ok=True)
+    for k, q in {"E": flank(sh), "front": front_of_face(), "low": low, "wood": box(17.15, -12, 5.6) + box(20.05, 5.6) + more(17.15), "metal": box(10.55), "plate": box(7.55)}.items():
+        b.export_step(q, str(d / f"{k}.step"))
     for s, n in ((1, "Left"), (-1, "Right")):
         body, wood = part("Handle" + n), part("HandleCheek" + n)
-        b0 = prism_xz([(-322, -12), (-280, -12), (-280, 30), (-322, 30)], 10.5 + Y0, 40) - cheek
-        o["Handle" + n] = one((body - side(low, s)) + side(E & b0, s))
-        o["HandleCheek" + n] = one((wood - side(low, s)) + side(E & cheek, s))
+        o["Handle" + n] = good(lambda w: (body - side(low, s)) + side(E & (box(10.56) - w), s))
+        o["HandleCheek" + n] = good(lambda w: (wood - side(low, s)) + side(E & w, s))
+        if sh.name == "slim":                                        # the rear end is seen: a metal band closes the wood
+            fr, band = front_of_face(-3.0), prism_xz([(-330, -12), (-280, -12), (-280, 40), (-330, 40)], 5, 40)
+            band = side(band, s) - fr
+            k = o["HandleCheek" + n] & band
+            o["Handle" + n] = one(o["Handle" + n] + (k + k.moved(b.Location((0, -0.1 * s, 0)))))
+            o["HandleCheek" + n] = one(o["HandleCheek" + n] - band)
     plate = b.import_step("scratch/rear/step/MidPlate2_trim.step").solids()[0]
     o["_plate"] = E & prism_xz([(-322, -12), (-280, -12), (-280, 30), (-322, 30)], 7.5 + Y0, 10.5 + Y0)
     return o
 
 
 WIDE = [(-290.0, 18.7), (-293.0, 18.35), (-297.0, 18.15), (-301.0, 18.0), (-305.0, 17.5), (-308.5, 16.3), (-311.0, 14.4), (-312.6, 12.2), (-313.3, 10.4)]
-ROOT = -15.0
+ROOT, EDGE = -15.0, -290.49                                                              # the swell melts in here; the wood's own rear edge at that height
 
 
 def shoulder(sh):
@@ -140,78 +180,134 @@ def shoulder(sh):
     for x, wide in WIDE:
         zt = sh.S(x) - GAP
         g = (wide - 9.15) / (18.7 - 9.15)
-        k = [(ROOT + (z - ROOT) * (zt - ROOT) / (-3.4 - ROOT), 9.15 + (v - 9.15) * g) for z, v in WOOD] + [(ROOT, 9.15)]
+        f = np.clip((-296.0 - x) / 10.5, 0, 1)
+        root = ROOT + 4.2 * f * f * (3 - 2 * f)                      # rises to -10.8 at the rear: over the key's low bar (reaches x -307.9, z -11.5 when pulled)
+        k = [(root + (z - ROOT) * (zt - root) / (-3.4 - ROOT), 9.15 + (v - 9.15) * g) for z, v in WOOD] + [(root, 9.15)]
         p = [V(x, v + Y0, z) for z, v in k]
-        q = [V(x, 6.0 + Y0, zt), V(x, 6.0 + Y0, ROOT)]
+        q = [V(x, 6.0 + Y0, zt), V(x, 6.0 + Y0, root)]
         w.append(b.Wire([b.Edge.make_spline(p), b.Edge.make_line(p[-1], q[1]), b.Edge.make_line(q[1], q[0]), b.Edge.make_line(q[0], p[0])]))
     s = b.Solid.make_loft(w, False)
     # the key's room (ends at 7.0 either side) stays: the window in the lip, 0.3 deeper than the key
-    key = prism_xz([(-307.95, -7.6), (-307.35, -4.4), (-305.9, -3.95), (-291.3, -7.05), (-290.6, -9.0), (-290.2, -11.0), (-292.5, -12.6), (-306.9, -9.55)], 4 + Y0, 7.3 + Y0)
-    return s - key
+    key = prism_xz([(-307.95, -7.6), (-307.35, -4.4), (-305.9, -3.95), (-290.9, -7.1), (-289.5, -7.6), (-289.5, -12.95), (-292.5, -12.95), (-306.9, -9.55)], 4 + Y0, 7.3 + Y0)
+    return s - key - prism_xz([(-325, -0.35), (-285, -0.35), (-285, 12), (-325, 12)], 4, 7.95)      # and 0.5 beside the body's middle (7.4)
+
+
+INLAY = [(-272.7, -5.7), (-253.2, -5.7), (-254.2, -9.5), (-255.7, -14.0), (-256.4, -20.6), (-264.6, -21.4), (-274.8, -13.0)]
+
+
+def lever_side(p):
+    """left half only. The rim of the lever's pocket and the front edge above it, which a finger meets: 1.0 x 45 all the way, from the wood to the boss"""
+    p0 = p
+    fs = [(f, f.bounding_box()) for f in p.faces()]
+    skin = next(f for f, q in fs if f.geom_type == b.GeomType.BSPLINE and f.area > 2000 and q.max.Y < 15)
+    flat = next(f for f, q in fs if f.geom_type == b.GeomType.PLANE and abs(q.max.Y - 9.15) < .01 and q.max.Y - q.min.Y < .01 and f.area > 2000)
+    rim = [e for e in skin.edges() for q in [e.bounding_box()] if q.max.Y > 9.3 and q.min.X > -291 and q.min.Z > -56 and q.max.Z < -9 and not (q.min.Z < -36 and q.max.X > -280)]
+    front = sorted([e for e in flat.edges() for q in [e.bounding_box()] if q.min.X > -256 and q.min.Z > -12], key=lambda e: -e.center().Z)
+    p = p.chamfer(1.0, None, rim)
+    p = one(p + (p0 & prism_xz([(-300, -26), (-282.63, -26), (-282.63, -29.5), (-275, -50), (-275, -60), (-300, -60)], 8, 30)))      # not along the wood: flush there
+    at = [(-272.7, -3.465), (-262.0, -3.465)]
+    for e in front:
+        k = sorted([e @ t for t in np.linspace(0, 1, 5)], key=lambda v: -v.Z)
+        at += [(v.X, v.Z) for v in (k if len(at) == 2 else k[1:])]
+    at = np.array(at + [(at[-1][0] - .02, -10.5)])
+    t = np.gradient(at, axis=0)
+    t /= np.linalg.norm(t, axis=1)[:, None]
+    ins = at + np.c_[t[:, 1], -t[:, 0]] * 1.0                        # into the metal
+    out = at - np.c_[t[:, 1], -t[:, 0]] * 0.5
+    w = []
+    for (a, k), (c, _), (g, _) in zip(zip(at, t), zip(ins, t), zip(out, t)):
+        w.append(b.Wire.make_polygon([V(a[0], 8.15, a[1]), V(c[0], 9.15, c[1]), V(c[0], 9.65, c[1]), V(g[0], 9.65, g[1]), V(g[0], 8.15, g[1])], close=True))
+    p1 = one(p - b.Solid.make_loft(w, True))
+    print("   edges broken: rim", round(sum(e.length for e in rim), 1), "front and top", round(sum(e.length for e in front) + 18, 1), "mm3", round(p0.volume - p1.volume, 1), p1.is_valid)
+    return p1
+
+
+def inlay():
+    f = b.Face(b.Wire.make_polygon([V(x, 9.15, z) for x, z in INLAY], close=True))
+    f = f.fillet_2d(1.5, f.vertices())
+    return b.Solid.extrude(f, V(0, -2.0, 0))
+
+
+def seal(sh, swell, wood, t=1.4, w=2.0):
+    """soft strip along the seam: bed w wide from the outside in and t deep in the top of swell and wood; the strip fills bed and seam. Gives bed and strip, left side"""
+    xs = [-318.0, *np.linspace(-314, XF, 13), -284.0, -280.9]
+    up = prism_xz([(x, sh.S(x) - GAP - t) for x in xs] + [(xs[-1], 9), (xs[0], 9)], 9.3, 40)
+    bed = []
+    for q in (swell, wood):
+        k = q & up
+        bed += [v for v in (k - k.moved(b.Location((0, -w, 0)))).solids() if v.volume > 1.0]
+    strip = [v + v.moved(b.Location((0, 0, GAP))) for v in bed]
+    return bed, strip
 
 
 def halves(sh):
     o = {}
     S_ = shoulder(sh)
     for s, n in ((1, "Left"), (-1, "Right")):
-        o["HandleBone" + n] = one(part("HandleBone" + n) + side(S_, s))
-        tip = prism_xz([(-300, ROOT), (XF, ROOT), (XF, 0), (-300, 0)], 5, 40)          # the wood's thin tip gives way to the metal
+        tip = prism_xz([(-300, ROOT), (EDGE, ROOT), (XF, -9), (XF, 0), (-300, 0)], 5, 40)   # the wood's thin tip gives way to the metal
         w = part("HandleWood" + n) - side(tip, s)
         o["HandleWood" + n] = b.Compound([q for q in w.solids() if q.volume > 5])
+        bone = part("HandleBone" + n)
+        if s > 0:
+            bone = lever_side(bone)
+        o["HandleBone" + n] = one(bone + (side(S_, s) - o["HandleWood" + n]))
+        if s > 0:
+            if sh.name == "flow":                                    # the two ideas, each can be left out
+                i = inlay()
+                o["HandleBone" + n], o["HandleWoodInlay"] = one(o["HandleBone" + n] - (i + i.moved(b.Location((0, 1.0, 0))))), i
+        if sh.name == "flow":
+            m = lambda q: side(q, s)
+            bed, strip = seal(sh, S_, b.Compound([m(q) for q in o["HandleWood" + n].solids()]))
+            for v in bed:
+                o["HandleBone" + n] = one(o["HandleBone" + n] - m(v))
+                o["HandleWood" + n] = b.Compound([q for q in (o["HandleWood" + n] - m(v)).solids() if q.volume > 5])
+            o["HandleSeal" + n] = b.Compound([q for v in strip for q in m(v).solids()])
     return o
 
 
 def bow(sh, back=0.5):
-    """plate redrawn to the handle's own rear outline, one even set-back; ears, nose, slot, holes as today"""
-    old = part("HandleBowPiece")
-    n3, u3 = (float(N[0]), 0, float(N[1])), (float(U[0]), 0, float(U[1]))
-    W, up, r = CHEEK[-1][1] - back, 7.1, 5.8
+    """two wings redrawn to the handle's own rear outline, one even set-back; the core between the ears, nose, slot and holes as today"""
+    own = loc("HandleBowPiece-1")                                    # drawn in the part's own exact axes (x out of the face, y sideways, z up it); N, U above are 0.00006 rad off
+    ax = b.Plane((0, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0))        # local: sideways, up the face, out of the face
+    old = ax.to_local_coords(b.import_step(STEP / "HandleBowPiece.step").solids()[0])
+    E, T, r = 9.2, 10.0, 5.8                                         # ears' outside, plate, top corner
+    W, up = CHEEK[-1][1] - back, 7.1
+    F, H = E + 3.0, 5.9                                              # the ear's fillet ends at F; above H its end and the top chamfer stay today's
+    core = one(old & b.Solid.make_box(2 * E, 80, 60, b.Plane((-E, -40, -1))) + [old & b.Solid.make_box(F - E, 10, 30, b.Plane((x, H, -1))) for x in (E, -F)])
     if sh.name == "slim":                                            # round ends about the outer screws
-        r, lo = 8.0, -8.0
-        pts = None
-    q = lambda y, z: V(*P(0, z, y))
-    e = []
-    for s in (1, -1):
-        t = []
-        if sh.name == "slim":
-            a = np.linspace(np.arcsin(7.1 / 8.0), -np.pi / 2, 3)
-            arc = b.Edge.make_three_point_arc(*[q(s * (15 + 8.0 * np.cos(k)), 8.0 * np.sin(k)) for k in a])
-            t = [b.Edge.make_line(q(0, 7.1), arc.position_at(0)), arc, b.Edge.make_line(arc.position_at(1), q(0, -8.0))]
-        else:
-            k = [(y - back, sh.low + z / U[1]) for z, y in CHEEK]
-            c = (W - r, up - r)
-            m = np.sqrt(.5) * r
-            t = [b.Edge.make_line(q(0, up), q(s * c[0], up)), b.Edge.make_three_point_arc(q(s * c[0], up), q(s * (c[0] + m), c[1] + m), q(s * W, c[1])), b.Edge.make_line(q(s * W, c[1]), q(s * k[-1][0], k[-1][1])),
-                 b.Edge.make_spline([q(s * y, z) for y, z in k[::-1]]), b.Edge.make_line(q(s * k[0][0], k[0][1]), q(0, k[0][1]))]
-        e += t
-    f = b.Face(b.Wire(e))
-    plate = b.Solid.extrude(f, V(*n3) * 10.0)
-    ax = b.Axis(P(0, 0), n3)
-    rear = plate.faces().sort_by(ax)[-1]
-    plate = one(b.chamfer(rear.edges(), 1.0))
-    cut = [P(-1, 20), P(10, 20), P(10, -40), P(-1, -40)]
-    xz = [(p[0], p[2]) for p in cut]
-    for y0, y1 in ((9.2, 30), (-30, -9.2)):
-        old = one(old - prism_xz(xz, y0 + Y0, y1 + Y0))
-    new = one(old + plate)
-    cyl = lambda y, u, d, h: b.Solid.make_cylinder(d / 2, h, b.Plane(origin=P(u, 0, y), z_dir=n3))
-    for y in (0, 15, -15):
-        new = new - cyl(y, -1, 6.6, 30)
-    for y in (15, -15):
-        new = new - cyl(y, 9.15, 11.0, 40)
-    new = new - cyl(0, 10.0, 11.0, 50)
-    sl = prism_xz([P(u, z)[::2] for u, z in ((11, -10.3), (60, -10.3), (60, -60), (11, -60))], -4.2 + Y0, 4.2 + Y0)
-    return one(new - sl)
-
-
-def middle(sh):
-    """rear low corners of the middle: round instead of square (seen from outside over the seam)"""
-    m = part("HandleMiddle")
-    return m
+        R = 8.0
+        top, bot = (15 + np.sqrt(R * R - up * up), up), (15.0, -R)
+        ln = [b.Edge.make_line((F, up), top), b.Edge.make_three_point_arc(top, (15 + R, 0.0), bot), b.Edge.make_line(bot, (E, -R)), b.Edge.make_line((E, -R), (E, H))]
+    else:
+        k = [(y - back, sh.low + z / U[1]) for z, y in CHEEK]
+        c, m = (W - r, up - r), np.sqrt(.5) * r
+        ln = [b.Edge.make_line((F, up), (c[0], up)), b.Edge.make_three_point_arc((c[0], up), (c[0] + m, c[1] + m), (W, c[1])), b.Edge.make_line((W, c[1]), k[-1]),
+              b.Edge.make_spline([V(*q) for q in k[::-1]]), b.Edge.make_line(k[0], (E, k[0][1])), b.Edge.make_line((E, k[0][1]), (E, H))]
+    ln += [b.Edge.make_line((E, H), (F, H)), b.Edge.make_line((F, H), (F, up))]
+    lo = min(e.bounding_box().min.Y for e in ln)
+    w = b.Solid.extrude(b.Face(b.Wire(ln)), V(0, 0, T))
+    rim = [e for e in w.faces().sort_by(b.Axis.Z)[-1].edges() if not (e.center().X < F + 0.01 and e.center().Y > lo + 0.01)]
+    w = one(w.chamfer(1.0, None, rim))
+    # R3 from wing to ear, as today
+    fil = b.Face(b.Wire([b.Edge.make_line((E, 0, T), (E + 3, 0, T)), b.Edge.make_three_point_arc((E + 3, 0, T), (E + 3 - 3 * np.sqrt(.5), 0, T + 3 - 3 * np.sqrt(.5)), (E, 0, T + 3)), b.Edge.make_line((E, 0, T + 3), (E, 0, T))]))
+    fil = b.Solid.extrude(fil, V(0, H - lo - 1, 0)).moved(b.Location((0, lo + 1, 0)))
+    cyl = lambda z, d, h: b.Solid.make_cylinder(d / 2, h, b.Plane((15, 0, z)))
+    w = one(one(w + fil) - cyl(-1, 6.6, 30))
+    w = one(w - cyl(9.15, 11.0, 30))
+    # the slot's low bevel looks into the slot, no set-up sees it (it was filed): square there
+    for x0, d in ((4.9, -0.7), (-5.5, 0.7)):
+        sl = core & b.Solid.make_box(0.6, 4.5, 8.0, b.Plane((x0, -26, 28.5)))
+        for g in (d / 2, d):
+            core = one(core + sl.moved(b.Location((g, 0, 0))))
+    new = one(one(core + w) + w.mirror(b.Plane.YZ))
+    return ax.from_local_coords(new).moved(own)
 
 
 def write(d, n, s):
+    if not s.is_valid:
+        s = s.fix()
     b.export_step(s, str(d / f"{n}.step"))
+    s = b.import_step(d / f"{n}.step")                               # fresh, so no old triangles are reused and the mesh closes
     b.export_stl(s, str(d / f"{n}.stl"), tolerance=0.03, angular_tolerance=0.15)
     print(n, "mm3", round(s.volume, 1), "valid", s.is_valid, flush=True)
 

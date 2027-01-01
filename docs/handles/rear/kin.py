@@ -20,7 +20,7 @@ def where(kind,s,pull=0.0):
     return UP@m@DN
 poses=[(0,0),(1,0),(0,0.6),(1,T/2),(0,T),(1,T)]+[(float(s),min(T,max(L.lift(float(s)),T if s<0.13 else 0)+0.05)) for s in np.r_[0.004,np.linspace(0,1,41)[1:-1],0.996]]
 def kind(n):
-    if n.startswith(("HandleBone","HandleWood","HandleSpacer","HandlePinShort#2","HandlePinLong#2","M5x20","M4x6 F","HandleSpring#2")): return "handle"
+    if n.startswith(("HandleBone","HandleSeal","HandleWood","HandleSpacer","HandlePinShort#2","HandlePinLong#2","M5x20","M4x6 F","HandleSpring#2")): return "handle"
     if n.startswith("HandlePinLong#1") or n.startswith("HandlePinShort#1"): return "bow"
     if n.startswith("HandleLinkLong"): return "long"
     if n.startswith("HandleLinkShort"): return "short"

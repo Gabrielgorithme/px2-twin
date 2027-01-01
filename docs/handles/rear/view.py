@@ -2,8 +2,8 @@
 import sys,pickle,numpy as np,pyvista as pv
 from pathlib import Path
 M=pickle.load(open("scratch/rear/m/scene.pkl","rb"))
-WOOD=("HandleWood","HandleCheek"); BLACK=("M2.5","M3","M4","M5","M6","LoadCable"); STEEL=("HandlePin","Dowel")
-COL={"HandleBowPiece":"#d9443a","HandleBone":"#3f78d6","HandleLink":"#9a6fd0","HandleLeft":"#e0a030","HandleRight":"#e0a030","HandleMiddle":"#3aa055","HandleKey":"#d97aa5","SliderBody_MidPlate2":"#7fd6d6"}
+WOOD=("HandleWood","HandleCheek"); BLACK=("HandleSeal","M2.5","M3","M4","M5","M6","LoadCable"); STEEL=("HandlePin","Dowel")
+COL={"HandleBowPiece":"#d9443a","HandleBone":"#3f78d6","HandleWoodInlay":"#c98a4b","HandleSeal":"#222222","HandleLink":"#9a6fd0","HandleLeft":"#e0a030","HandleRight":"#e0a030","HandleMiddle":"#3aa055","HandleKey":"#d97aa5","SliderBody_MidPlate2":"#7fd6d6"}
 def color(n,code):
     if code:
         for k,c in COL.items():
