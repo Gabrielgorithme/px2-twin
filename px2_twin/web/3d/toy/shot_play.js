@@ -72,7 +72,8 @@ export function preparePack(pack, C) {
   const a = (-b0.tip_deg * Math.PI) / 180, dx = b0.axle_x_B - tx, dy = b0.axle_y_B - ty;
   // the tip assembly's offset from the axle in the tip's frame, at brace (where the limb's last point is the tip)
   const tipOffset = [dx * Math.cos(a) - dy * Math.sin(a), dx * Math.sin(a) + dy * Math.cos(a)];
-  const G = { ...C, xBrace: C.xLatched + s0, tipOffset };
+  const cableBrace = { axle: [b0.axle_x_B, b0.axle_y_B], t: b0.secondary_tangent_xy_B }; // STRING-RUB
+  const G = { ...C, xBrace: C.xLatched + s0, tipOffset, cableBrace };
   const xFront = G.xBrace - pack.series.columns.s_mm.values.reduce((m, v) => Math.min(m, v), Infinity); // the string's farthest forward x
   const dry = pack.manifest.mode !== "bolt";
   const row = pack.headline.row;
