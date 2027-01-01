@@ -119,3 +119,44 @@ A first ringing run read 1.00 at (-222.6, 9.0, 15.9): a step of a few tenths whe
 | the same, t1 15.2, r1 8 | - | fine 0.88 / 0.92 |
 
 One geometry meshed twice differs by 0.02 (fine) to 0.04 (coarse), so the single coarse runs in the table above do not rank shapes closer than that.
+
+## Handoff as of session 5 (the blend; dropped by Gabriel on 1 January)
+
+TENS-TOPO: Fusion's tip B blended into the arm as one body; waits for Gabriel's yes on the shape
+
+Result (session 5, 2027-01-01)
+Status: needs_human (the look). His CAD and the twin are unchanged.
+- **Route 1, the blend, is drawn:** `docs/tens_topo/blend.py`, `result/Tensioner_blend.step`, picture `docs/cards/TENS-TOPO_blend.png` (B from his CAD above, blend below; his two views and the bow).
+- Ledge gone: one turned sweep (hollow R5, top R9) from 15.1 mm behind the knob's axis. Underside: one spline surface from mount to nose. Nothing copied from the mesh, reflection lines run evenly.
+- **At about B's width the knob's hole is too weak:** the blend drawn 21.1 wide there (B 21.7) read 488 MPa in contact, yield 460. Raw B itself was not solved. Now 24.4 wide, 1.4 more than B each side: 367, u 0.80; one point 422.
+- **Arm's root, ringing: u 0.88 coarse, 0.84 and 0.87 on two fine meshes of the same shape. About at the 0.85 target, not shown to be under it.** Frequencies 3 % off: 0.90 to 0.93. Holds; today's bar 0.92 and 1.02.
+- 30 ordinary shots, two densities: u 0.50, 0.53 with frequencies off.
+- Gaps (computed): bolt holder's screw 1.63, sear 1.18, plates 0.30, cable 0.53 mm; none smaller than today's.
+- 57 g (today 78.8). Every new face reached from above or below; smallest hollow underneath R2.6.
+- **Route 2 is ready:** bodies, loads, settings in `docs/tens_topo/whole/README.md`. Fusion not started.
+- Simulated on assumed loads, nothing tested. Auditor first: `judge.json` ring `blend`, `blend_fine`, `blend_fine_again`; contact `blend`, `blend_on_B_outline`.
+
+Numbers
+All simulated on assumed loads unless named. u of 460 MPa in a dry fire, of 338 in shots. `tie` is the round-ended bar of this morning.
+
+| Quantity | today | tie | blend | Limit | Source in `docs/tens_topo/` |
+|---|---|---|---|---|---|
+| Mass, g (computed) | 78.8 | 64.3 | 57 | none | `fit.json` |
+| Ringing, root's low edge, u (coarse / fine) | - / 0.92 | 0.85 / 0.84 | 0.88 / 0.87 and 0.84 | 0.85 target | `judge.json` ring |
+| The same, frequencies +-3 % | 1.02 | 0.95 / 0.93 | 0.93 / 0.92 and 0.90 | 1 | same |
+| Ringing, root's top, u (coarse / fine) | 0.81 | - | 0.81 / 0.81 | 0.85 | same |
+| Ringing, bridge, u | - | 0.80 | 0.75 / 0.74 | 0.85 | same |
+| Ringing, seat's edge (glued model, not counted) | 0.69 | 0.81 / 0.89 | 0.83 / 0.82 | - | same |
+| 30 shots, worst of the bar, u; frequencies +-3 % | 0.66; 0.71 | 0.62; 0.63 | 0.50 / 0.49; 0.53 / 0.53 | 0.85 | `judge.json` shot |
+| Contact, beside the hole, element mean, MPa | 279 (one spot) | 297 | 367 (u 0.80), one density; 488 when drawn at about B's width | 391 | `judge.json` contact |
+| Contact, root's top, MPa | 322 | 351 | 344 (u 0.75), one density | 391 | same |
+| Knob's sink in the glued model, 5050 N level, mm | - | 0.38 | 0.36 | none | ring, `knob_z_per_kN` |
+| Gap to the sear / bolt holder's screw, mm (computed) | 0.60 / 1.52 | 1.18 / 1.63 | 1.18 / 1.63 | 1.0 / 0.3 | `fit.json` |
+| Gap to the body plates, mm (computed) | 0.23 | 0.28 | 0.30 | 0.3 | same |
+| Thinnest up and down, mm (computed) | 5.1 | 4.5 | 4.5 (bridge) | 2 | `mill.json` |
+
+- The 0.17 mm overlap with the two middle plates at the mount is today's bar's own (known), unchanged.
+- The window is 4.0 mm wide with R1.8 corners: a 3 mm cutter, as on `tie`.
+- Under the bridge's foot his flat and the new surface meet 0.06 mm apart: a faint line, hidden.
+
+

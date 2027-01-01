@@ -1,6 +1,6 @@
 """TENS-TOPO: a Fusion shape for 3-axis milling as a clean smooth solid that keeps its ribs, hollows and sweeps.
 
-    python -m docs.tens_topo.smooth <name> [key=value ...]     -> scratch/tens_topo/smooth/<name>.step, .npz; measured against the mesh
+    python -m docs.tens_topo.smooth <name> [key=value ...]     -> scratch/tens_topo/smooth/<name>.step (frame B); a whole bar also as Tensioner_<name>.step in his part's frame, with keep=1 in result/
 Such a shape is seen whole from above and below. So it is two height surfaces inside one outline: each a cubic spline fitted to the mesh's heights with a penalty on change of curvature, which takes out dents and facets; flat places become true planes. Outline: the mesh's from above, faired. Frame B, mm."""
 from __future__ import annotations
 
@@ -15,7 +15,8 @@ from docs.tens_topo import tip as T
 OUT = B.G.REPO / "scratch/tens_topo/smooth"
 # pitch: knots; grid: samples; lam: fairness; band: mm left out along the outline, where the mesh rolls over its edge; fair: outline's allowed mean distance; edge: break of the edges; flats: heights that stay planes
 SET = dict(steep=2.5, rim=2.0, pitch=1.5, grid=0.3, lam=0.05, band=0.4, fair=0.08, edge=0.7, flats=(9.0, 17.9, 19.0, 23.0), snap=0.06, bore=8.4, whole=0, hand=1)
-SHAPES = {"tip": dict(stl="tip/fusion/tip_02_3axis_7075_it18.stl"), "first": dict(stl="fusion/outcome_02_3axis_7075_it19.stl", whole=1, bore=9.6)}
+STL = B.HERE / "whole/fusion"                                     # the whole-bar study's outcomes: any <name>.stl there is a shape
+SHAPES = {p.stem: dict(stl=f"whole/fusion/{p.name}", whole=1) for p in sorted(STL.glob("*.stl"))} | {"tip": dict(stl="tip/fusion/tip_02_3axis_7075_it18.stl"), "first": dict(stl="fusion/outcome_02_3axis_7075_it19.stl", whole=1, bore=9.6)}
 
 
 def basis(x, a, b, n):
@@ -289,7 +290,7 @@ def solid(r, g):
     v = BRepBuilderAPI_MakeSolid(TopoDS.Shell(x.Current())).Solid()
     BRepLib.OrientClosedSolid_s(v)
     p = GProp_GProps()
-    BRepGProp.VolumeProperties_s(v, p)
+    BRepGProp.VolumeProperties_s(v, p, 1e-3)                       # without the tolerance it is far off on these trimmed sheets
     x, y = (np.arange(*q, 0.1) for q in ((r["hi"]["G"][0, 0, 0], r["hi"]["G"][-1, 0, 0]), (r["hi"]["G"][0, 0, 1], r["hi"]["G"][0, -1, 1])))
     from scipy.interpolate import splev
     from shapely import contains_xy
@@ -384,6 +385,12 @@ def main(name, **kw):
         gmsh.write(str(d / f"{name}.step"))
         gmsh.write(str(d / f"{name}.brep"))
         print(name, "solids", len(gmsh.model.getEntities(3)), "faces", len(gmsh.model.getEntities(2)), "mm3", round(occ.getMass(*gmsh.model.getEntities(3)[0])), "kB", (d / f"{name}.step").stat().st_size // 1024)
+        if g["whole"]:                                           # the same in his Tensioner part's own frame, as the other results
+            occ.affineTransform(gmsh.model.getEntities(3), np.linalg.inv(np.array([*B.AFFINE, 0, 0, 0, 1][:16]).reshape(4, 4)).ravel().tolist())
+            occ.synchronize()
+            p = (B.HERE / "result" if g.get("keep") else d) / f"Tensioner_{name}.step"
+            gmsh.write(str(p))
+            p.write_bytes(p.read_bytes().replace(b"\r\n", b"\n"))
     finally:
         gmsh.finalize()
 

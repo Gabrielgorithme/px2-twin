@@ -1,39 +1,23 @@
-# TENS-TOPO: Fusion's tip B blended into the arm as one body; waits for Gabriel's yes on the shape
+# TENS-TOPO: whole bar optimised again in Fusion with free arm tips; the way from Fusion's mesh to a clean solid is ready
 
-## Result (session 5, 2027-01-01)
-Status: needs_human (the look). His CAD and the twin are unchanged.
-- **Route 1, the blend, is drawn:** `docs/tens_topo/blend.py`, `result/Tensioner_blend.step`, picture `docs/cards/TENS-TOPO_blend.png` (B from his CAD above, blend below; his two views and the bow).
-- Ledge gone: one turned sweep (hollow R5, top R9) from 15.1 mm behind the knob's axis. Underside: one spline surface from mount to nose. Nothing copied from the mesh, reflection lines run evenly.
-- **At about B's width the knob's hole is too weak:** the blend drawn 21.1 wide there (B 21.7) read 488 MPa in contact, yield 460. Raw B itself was not solved. Now 24.4 wide, 1.4 more than B each side: 367, u 0.80; one point 422.
-- **Arm's root, ringing: u 0.88 coarse, 0.84 and 0.87 on two fine meshes of the same shape. About at the 0.85 target, not shown to be under it.** Frequencies 3 % off: 0.90 to 0.93. Holds; today's bar 0.92 and 1.02.
-- 30 ordinary shots, two densities: u 0.50, 0.53 with frequencies off.
-- Gaps (computed): bolt holder's screw 1.63, sear 1.18, plates 0.30, cable 0.53 mm; none smaller than today's.
-- 57 g (today 78.8). Every new face reached from above or below; smallest hollow underneath R2.6.
-- **Route 2 is ready:** bodies, loads, settings in `docs/tens_topo/whole/README.md`. Fusion not started.
-- Simulated on assumed loads, nothing tested. Auditor first: `judge.json` ring `blend`, `blend_fine`, `blend_fine_again`; contact `blend`, `blend_on_B_outline`.
+## Result (session 6, 2027-01-01)
+Status: continue, waiting for Fusion's files. His CAD and the twin are unchanged.
+- **The blend is not chosen.** Gabriel: "I don't like the blending it takes away too much from the topological optimization, do a whole optimisation again". Files kept and marked; numbers in `_log/TENS-TOPO.md`.
+- **New study, run by the coordinator:** `docs/tens_topo/whole/README.md`. Open sleeves only, nothing forced at the tips (his words), a hollow instead of an upright wall behind the cable's room, factor 2.5, most stiffness at 65 g and 75 g.
+- **Why factor 2.5:** shapes Fusion sized to 367 MPa read 690 to 900 in our linear solve, over yield 460; the one sized to 201 read 350 (simulated, `fusion/judge.json`).
+- **Mesh to clean solid works** (`smooth.py`), tried on a whole Fusion bar (outcome 02): one closed solid, 52 faces, mount and holes exact, tightest hollow R2.15 (3 mm ball fits).
+- **Closeness target not met:** asked for about 0.3 mm nearly everywhere; 20 % of the surface is further off, nearly all of it metal added on steep flanks and the thin bridge. Half is within 0.09, 90 % within 0.49 (computed).
+- Sharp ledges become soft. Broad lumps stay, so stripes still have closed loops. The STEP was not opened in SolidWorks.
+- Nothing tested; all loads assumed.
 
 ## Numbers
-All simulated on assumed loads unless named. u of 460 MPa in a dry fire, of 338 in shots. `tie` is the round-ended bar of this morning.
-
-| Quantity | today | tie | blend | Limit | Source in `docs/tens_topo/` |
-|---|---|---|---|---|---|
-| Mass, g (computed) | 78.8 | 64.3 | 57 | none | `fit.json` |
-| Ringing, root's low edge, u (coarse / fine) | - / 0.92 | 0.85 / 0.84 | 0.88 / 0.87 and 0.84 | 0.85 target | `judge.json` ring |
-| The same, frequencies +-3 % | 1.02 | 0.95 / 0.93 | 0.93 / 0.92 and 0.90 | 1 | same |
-| Ringing, root's top, u (coarse / fine) | 0.81 | - | 0.81 / 0.81 | 0.85 | same |
-| Ringing, bridge, u | - | 0.80 | 0.75 / 0.74 | 0.85 | same |
-| Ringing, seat's edge (glued model, not counted) | 0.69 | 0.81 / 0.89 | 0.83 / 0.82 | - | same |
-| 30 shots, worst of the bar, u; frequencies +-3 % | 0.66; 0.71 | 0.62; 0.63 | 0.50 / 0.49; 0.53 / 0.53 | 0.85 | `judge.json` shot |
-| Contact, beside the hole, element mean, MPa | 279 (one spot) | 297 | 367 (u 0.80), one density; 488 when drawn at about B's width | 391 | `judge.json` contact |
-| Contact, root's top, MPa | 322 | 351 | 344 (u 0.75), one density | 391 | same |
-| Knob's sink in the glued model, 5050 N level, mm | - | 0.38 | 0.36 | none | ring, `knob_z_per_kN` |
-| Gap to the sear / bolt holder's screw, mm (computed) | 0.60 / 1.52 | 1.18 / 1.63 | 1.18 / 1.63 | 1.0 / 0.3 | `fit.json` |
-| Gap to the body plates, mm (computed) | 0.23 | 0.28 | 0.30 | 0.3 | same |
-| Thinnest up and down, mm (computed) | 5.1 | 4.5 | 4.5 (bridge) | 2 | `mill.json` |
-
-- The 0.17 mm overlap with the two middle plates at the mount is today's bar's own (known), unchanged.
-- The window is 4.0 mm wide with R1.8 corners: a 3 mm cutter, as on `tie`.
-- Under the bridge's foot his flat and the new surface meet 0.06 mm apart: a faint line, hidden.
+| Quantity | Value | Limit | Label | Source |
+|---|---|---|---|---|
+| Smoothed outcome 02 against Fusion's mesh: median / 90 % / 95 % | 0.09 / 0.49 / 0.68 mm | 0.3 aimed | computed | `smooth.py first`, `stripes.py` |
+| The same, metal added / lost by more than 0.3 | 19.2 % / 0.9 % of the surface | none | computed | same |
+| Volume, two ways | 14652 and 14654 mm3 | equal | computed | same |
+| Tightest hollow, top / underside | R2.66 / R2.15 | 1.5 | computed | same |
+| Wall beside the hole, 21.1 / 24.4 mm wide | 488 / 367 MPa | 391 (u 0.85) | simulated, one density, on the blend | `judge.json` contact |
 
 ## Decisions
 - 2027-01-01 Decided (Gabriel, through the coordinator): outcome 02 with the thin tie and a smooth root; looks before weight. The 65 g bar without tie (`slim`) is dropped on looks and kept as fallback.
@@ -55,11 +39,13 @@ All simulated on assumed loads unless named. u of 460 MPa in a dry fire, of 338 
 - 2027-01-01 Decided: whole-bar study recommended as "most stiffness at 65 g", not least mass: least mass gave arms that sank 0.72 mm.
 - 2027-01-01 Decided: the ring beside the knob's hole is 1.4 mm wider than B's each side (24.4 against 21.7 in all; nose 0.9 longer). Drawn 21.1 wide, the contact solve reads 488 MPa there, over the 460 yield. A lug's flanks carry the pull, the nose little, so the nose stays slim.
 - 2027-01-01 Decided: stopped at root u 0.84 to 0.88. The steps left are smaller than the meshes' scatter; the rest waits for his yes on the shape.
+- 2027-01-01 Decided (Gabriel): the blend is dropped; a whole new optimisation, and nothing forced at the arm tips. A wall for the hole that had been drawn into the sleeves was taken out again (`GIVEN` in `whole/build.py`).
+- 2027-01-01 Decided: Fusion's factor 2.5 instead of 1.37, and a hollow at the back of the cable's room.
+- 2027-01-01 Decided: a Fusion shape is redrawn as two smooth height surfaces in one faired outline, not as patches: a 3-axis shape is seen whole from above and below. Flanks steeper than 68 degrees are eased by adding metal; rims are about 2 mm high at least.
 
 ## Next steps
-1. Gabriel's yes on `docs/cards/TENS-TOPO_blend.png`, through the coordinator. Wishes: all shape numbers are `BLEND` in `blend.py` (`curve` the outline, `s1`, `s2` the sweep, `tongue`, `rim` the hollows, `edge` the lower edge, `t1` the arm's width at the root). A build takes about 10 s.
-2. Route 2, if wanted: the coordinator runs `whole/README.md` in Fusion and reads the cost line first. A ring as slim as B's came out too weak at the hole: look there first in what Fusion returns.
-3. After his yes: `judge contact blend_fine` (about 20 min on Winder); root under 0.85 on two fine meshes, read each twice because they scatter by 0.02 (coarse 0.04); then the final picture (today, optimised, machinable, mass and % of limit) and the comparison.
-4. Variants tried and what they gave: `_log/TENS-TOPO.md`. Starting the ramp under the arm earlier makes the root worse.
-5. `judge plain` cannot mesh this shape: its post brings back the old round D22 seat, which stands out past the nose. Use `ring` (sink) and `contact`.
-6. Solves side by side: give each its own `judge.OUT`, they all write `judge.json`. The ringing solves queue one at a time, about 1.5 min each for a fine mesh.
+1. Fusion's STLs, frame B, into `docs/tens_topo/whole/fusion/<name>.stl` (the coordinator puts them in `C:/PX2work/scratch/whole_bar/result/`). Judge the raw ones first as `fusion.py` does.
+2. `python -m docs.tens_topo.smooth <name> keep=1` -> `result/Tensioner_<name>.step`; then `python -m docs.tens_topo.stripes <png> scratch/tens_topo/smooth/<name>.step <stl> arm`. Closer to the mesh: `lam` down, `steep` up; calmer: `lam` up. It uses `nanocct` from `scratch/ocp` of this worktree.
+3. `judge contact` first: the wall beside the hole is the likely weak spot. Too weak: add metal there only, as little as needed, in the shape's own lines. Then `ring`, `ringpost`, `shot`, two densities where u is 0.6 or more; `fit`, `mill`.
+4. One picture to the coordinator: raw Fusion beside the clean one, his two views and the bow. After his yes: today, optimised, machinable with mass and % of limit, and the honest comparison.
+5. Open the STEP once in SolidWorks (not done; no SolidWorks lane in this task).
