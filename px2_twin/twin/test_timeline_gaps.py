@@ -220,6 +220,42 @@ def test_nut_and_string_leave_together(answers, service, shot):
             assert _val(s, "string_x_B") - x0 <= rm.horn_x(n0 - s["poses"]["nut"]["angle_deg"]) + 0.3, t
 
 
+@pytest.mark.parametrize("shot", ["bolt", "dry"])
+def test_the_drawn_string_leaves_the_nut_when_the_jaws_let_it_go(service, answers, shot):
+    """STRING-JAW: from the break on the string is never inside the CAD nut; once let go it is the sim's own straight line."""
+    from importlib import import_module
+
+    import numpy as np
+    import trimesh
+
+    SC = import_module("px2_twin.web.3d.checks.string_clearance")
+    index = json.loads((SC.REPO / "px2_twin/web/3d/meshes/index.json").read_text(encoding="utf-8"))
+    mesh = index["builds"].get(BUILD, index["default"])
+    part = json.loads((SC.REPO / f"px2_twin/web/3d/twin/partmap_{mesh}.json").read_text(encoding="utf-8"))["parts"]["nut"]
+    node = next(n for n in part["nodes"] if n.startswith("NutV2"))
+    sc = trimesh.load(SC.REPO / "data" / "meshes" / mesh / "px2.glb", force="scene")
+    T, g = sc.graph[node]
+    m = sc.geometry[g].copy()
+    m.apply_transform(T)
+    tri, closed = SC.closed_mesh(m)
+    cad = np.linalg.inv(SC.pose_matrix(part["cad_pose"]))
+    r = SC.string_spec()["runs"]["string_primary"]["d_mm"] / 2
+    S = [s for s in answers[shot]["samples"] if s["segment"] == "release" or s["phase"] == "launch"]
+    n_round = 0
+    for s in S:
+        P = np.array(s["shapes"]["string_primary_left"]["points_B"])
+        assert s["phase"] != "launch" or P[0][0] == pytest.approx(_val(s, "string_x_B"), abs=1e-9)  # the nock is the sim's
+        n_round += s["phase"] == "launch" and len(P) > 3
+        M = np.linalg.inv(SC.pose_matrix(s["poses"]["nut"]) @ cad)
+        X = SC.densify(P, 0.2)
+        X = (np.c_[X, np.ones(len(X))] @ M.T)[:, :3]
+        X = X[np.all((X > tri.min((0, 1)) - 2) & (X < tri.max((0, 1)) + 2), axis=1)]
+        if len(X):
+            depth, k, _ = SC.worst_depth(tri, closed, X, r)
+            assert depth[k] <= 0.03, (s["u"], depth[k])
+    assert n_round >= 5 and len(S[-1]["shapes"]["string_primary_left"]["points_B"]) == 3
+
+
 def test_answers_without_the_display_layer_do_not_use_it(service, answers):
     cm = service.cycle_model(BUILD, 250.0, answers["bolt"]["twin_request"]["ea_kN"], ringdown=True)
     assert cm.gaps is None

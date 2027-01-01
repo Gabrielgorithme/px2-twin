@@ -26,6 +26,25 @@ export function cableEndPastBrace(post, axle, cb) {
   return [axle[0] + r * Math.cos(a), axle[1] + r * Math.sin(a)];
 }
 
+// STRING-JAW: the string drawn round the nut's jaws until they let it go, then eased onto the sim's straight line. The same
+// rule and numbers as the timeline's (px2_twin/core/cycle_smooth.py jaw_weight, jaw_half; J.kinkY, J.kinkR: string_seat's nut)
+export const JAW = { easeMm: 3.0, arcN: 8, kinkY: 2.8125, kinkR: 1.836 };
+export function jawWeight(travel, clear) {
+  const q = Math.min(1, Math.max(0, (travel - clear) / JAW.easeMm));
+  return 1 - q * q * (3 - 2 * q);
+}
+export function jawHalf(nock, xJaw, T, k, J = JAW) {
+  const [x, , z] = nock, r = J.kinkR * k, cy = J.kinkY * k, cx = x + (xJaw - x) * k + r;
+  const dx = T[0] - cx, dy = T[1] - cy, end = Math.atan2(dy, dx) - Math.asin(r / Math.hypot(dx, dy));
+  const out = [[x, 0, z]];
+  for (let i = 0; i <= J.arcN; i++) {
+    const a = Math.PI / 2 + ((end - Math.PI / 2) * i) / J.arcN;
+    out.push([cx - r * Math.sin(a), cy + r * Math.cos(a), z]);
+  }
+  out.push([T[0], T[1], T[2]]);
+  return out;
+}
+
 // the drawn geometry of one replayed state: the few numbers a blend acts on (positions in mm, angles in deg)
 export function drawnGeo(r, b, G) {
   const past = b.past_brace_held;
@@ -122,8 +141,10 @@ export function setShotSample(live, t, r, b, g, G, meta) {
   for (const [side, sg] of [["left", 1], ["right", -1]]) {
     const m = side === "left" ? (g.past ? H : L) : R;
     const sp = (s.shapes[`string_primary_${side}`] ||= { points_B: [] });
-    Object.assign(sp, m, { note: "nock centre -> nock kink -> the cam's tangent point (as the timeline draws the shot); cam wrap not drawn" });
-    setPts(sp, [[g.nock_x, 0, G.zNock], [g.nock_x, sg * G.kinkY, G.zNock], [g.ptan[0], sg * g.ptan[1], G.zPrimary]]);
+    Object.assign(sp, m, { note: `${g.jaw ? "nock centre -> round the nut's jaws until they let the string go" : "nock centre -> nock kink"} -> the cam's tangent point (as the timeline draws the shot); cam wrap not drawn` });
+    const half = g.jaw ? jawHalf([g.nock_x, 0, G.zNock], g.jaw.x, [g.ptan[0], g.ptan[1], G.zPrimary], g.jaw.k)
+      : [[g.nock_x, 0, G.zNock], [g.nock_x, G.kinkY, G.zNock], [g.ptan[0], g.ptan[1], G.zPrimary]];
+    setPts(sp, half.map((p) => [p[0], sg * p[1], p[2]]));
     const cb = (s.shapes[`cable_secondary_${side}`] ||= { points_B: [] });
     Object.assign(cb, m);
     setPts(cb, [[G.post[0], sg * G.post[1], G.zCable], [g.stan[0], sg * g.stan[1], G.zCable]]);

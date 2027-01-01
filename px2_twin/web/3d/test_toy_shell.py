@@ -35,6 +35,7 @@ from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
 BROWSER = os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
 GPU = gpu_flags("--no-proxy-server")  # PX2_WEBGL: the graphics card, SwiftShader where there is none
 PAGE = "/web/3d/ws_v/a/index.html?build=p2_sized&nodense=1&shadows=0"
+PAGE_BUILDS = ("p2_sized",)  # conftest: the page's answer is solved first; without it the first-use test's server bakes cocking itself
 READY = "document.body && document.body.dataset.vaReady === '1' && window.PX2V && PX2V.ready"
 TOL_MM = 1e-6
 

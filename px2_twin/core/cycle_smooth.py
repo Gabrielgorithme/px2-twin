@@ -25,6 +25,10 @@ byte for byte. Nothing here is physics. It decides what is DRAWN where two model
   ``taut_half``). latch_contact's own string point, 1.8 mm inside the CAR-W hook notch and 0.2 mm inside the nut
   groove (TWIN-SNAP handoff), stays in the values and notes; draw_force's out-of-range overtravel no longer leaves
   the string undrawn (held) behind the moving carriage.
+- the nut's jaws (STRING-JAW): from the break the shot sim's string is a straight V from the nock to the cam, which cuts the
+  jaws while the nut is still closed. It is drawn round them (``jaw_half``) until the release model says the nut lets the
+  string go, then eased onto the sim's V over ``JAW_EASE_MM`` of string travel. The nock point, the bolt, every force and
+  time stay the sim's. Play draws the same (px2_twin/web/3d/toy/shot_live.js ``jawHalf``, ``jawWeight``).
 """
 
 from __future__ import annotations
@@ -34,7 +38,7 @@ from typing import Any
 
 import numpy as np
 
-VERSION = "1.6.0"  # PLAY-SHOT-AGREE: the uniform samples of the shot and of the latch closing sit on the sims' stored states. 1.5.0 BOLT-CARRIAGE: the bolt goes on where the carriage clears it (core/bolt_carriage.py). 1.4.0 TIMELINE-GAPS: the service attaches px2_twin/twin/timeline_gaps.py. 1.3.1 TOY-ACC-PER-QUANTITY: closer cushion on a tangent continuous at the path's vertices. 1.3.0 TWIN-COCK: iglidur cushions posed on their pins along the slot. 1.2.0 STR-HAND: hand-over drawn by px2_twin.core.string_handover (draw included). In the twin service's answer key: a change here serves no stale answer
+VERSION = "1.7.0"  # STRING-JAW: the string stays round the nut's jaws until they let it go. 1.6.0 PLAY-SHOT-AGREE: the uniform samples of the shot and of the latch closing sit on the sims' stored states. 1.5.0 BOLT-CARRIAGE: the bolt goes on where the carriage clears it (core/bolt_carriage.py). 1.4.0 TIMELINE-GAPS: the service attaches px2_twin/twin/timeline_gaps.py. 1.3.1 TOY-ACC-PER-QUANTITY: closer cushion on a tangent continuous at the path's vertices. 1.3.0 TWIN-COCK: iglidur cushions posed on their pins along the slot. 1.2.0 STR-HAND: hand-over drawn by px2_twin.core.string_handover (draw included). In the twin service's answer key: a change here serves no stale answer
 DENSE_TOL_MM = 1.0  # stated: drawn shot motion within 1 mm of shot_dynamics' native samples (straight-line blend)
 DENSE_ARM_MM = 40.0  # lever arm turning the cam and tip angles into mm for the thinning (assumed part size)
 DRAW_POSES = ("cam_left", "cam_right", "limb_tip_left", "limb_tip_right")
@@ -225,6 +229,33 @@ def taut_half(x_hold: float, circles, tangent_xy) -> list[tuple[float, float]]:
             k = (k + 1) % len(H)
             out.append(H[k])
     return [(float(x), float(y)) for x, y in out]
+
+
+# ---------------------------------------------------------------------------- STRING-JAW: the string round the nut's jaws
+JAW_EASE_MM = 3.0  # string travel over which the drawn string goes from round the jaws to the sim's line, once let go (assumed)
+JAW_ARC_N = 8  # pieces of the drawn arc at each jaw
+
+
+def jaw_weight(travel_mm: float, clear_mm: float) -> float:
+    """1 while the jaws hold the string (its travel from latched up to ``clear_mm``), 0 once it lies on the sim's line."""
+    return 1.0 - smoothstep((travel_mm - clear_mm) / JAW_EASE_MM)
+
+
+def jaw_half(nock, x_jaw: float, tangent, kink_y: float, kink_r: float, k: float) -> list[tuple[float, float, float]]:
+    """Half the string (y >= 0) from the nock point (x, 0, z) round the jaw's arc (centreline, string_seat's nut kink, its
+    rear point at ``x_jaw``) to the cam's tangent point. k scales the arc and its offset down: 1 round the jaw, towards 0 the
+    straight line from the nock to the cam."""
+    x, _, z = (float(v) for v in nock)
+    tx, ty, tz = (float(v) for v in tangent)
+    r, cy = kink_r * k, kink_y * k
+    cx = x + (x_jaw - x) * k + r
+    dx, dy = tx - cx, ty - cy
+    end = math.atan2(dy, dx) - math.asin(r / math.hypot(dx, dy))  # the leg's direction, the arc on its front side
+    out = [(x, 0.0, z)]
+    for i in range(JAW_ARC_N + 1):
+        a = math.pi / 2.0 + (end - math.pi / 2.0) * i / JAW_ARC_N
+        out.append((cx - r * math.sin(a), cy + r * math.cos(a), z))
+    return [*out, (tx, ty, tz)]
 
 
 # ---------------------------------------------------------------------------- TWIN-COCK: the iglidur cushions

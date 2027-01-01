@@ -94,3 +94,29 @@ def test_cable_end_past_brace_is_the_tangent_to_its_disc():
             assert np.linalg.norm(n) == pytest.approx(r, abs=1e-9)
             assert float(np.dot(n, np.subtract(post, t))) == pytest.approx(0.0, abs=1e-6)
             assert math.dist(t, brace["secondary_tangent_xy"]) < 2.5  # the same side of the disc
+
+
+def test_string_round_the_jaws():
+    """STRING-JAW: round the jaw the string is one kink radius off the arc's centre, leaves it on the tangent, and ends up on
+    the sim's straight line; the nock and the cam end never move. Play's copy carries the seat's own numbers."""
+    import re
+
+    from px2_twin.core import cycle_smooth as CS
+    from px2_twin.core.string_seat import seat
+
+    n = seat("nut")
+    nock, xj, cam = (-181.744, 0.0, 24.985), -181.968, (-54.75, 59.55, 25.51)
+    p = np.array(CS.jaw_half(nock, xj, cam, n.kink_y_B, n.kink_r_mm, 1.0))
+    assert tuple(p[0]) == nock and tuple(p[-1]) == cam
+    c = np.array([xj + n.kink_r_mm, n.kink_y_B])
+    assert np.linalg.norm(p[1:-1, :2] - c, axis=1) == pytest.approx(n.kink_r_mm, abs=1e-9)
+    assert p[1, 0] == pytest.approx(xj, abs=1e-9)
+    assert float(np.dot(p[-2, :2] - c, p[-1, :2] - p[-2, :2])) == pytest.approx(0.0, abs=1e-6)
+    flat = np.array(CS.jaw_half(nock, xj, cam, n.kink_y_B, n.kink_r_mm, 1e-9))
+    u = np.subtract(cam, nock)[:2] / math.dist(cam[:2], nock[:2])
+    assert np.abs((flat[:, 0] - nock[0]) * u[1] - (flat[:, 1] - nock[1]) * u[0]).max() < 1e-6
+    w = [CS.jaw_weight(s, 3.0) for s in (0.0, 3.0, 3.0 + CS.JAW_EASE_MM / 2, 3.0 + CS.JAW_EASE_MM, 60.0)]
+    assert w == pytest.approx([1.0, 1.0, 0.5, 0.0, 0.0])
+    js = (SC.REPO / "px2_twin/web/3d/toy/shot_live.js").read_text(encoding="utf-8")
+    got = [float(v) for v in re.search(r"JAW = \{ easeMm: (\S+), arcN: (\S+), kinkY: (\S+), kinkR: (\S+) \}", js).groups()]
+    assert got == pytest.approx([CS.JAW_EASE_MM, CS.JAW_ARC_N, n.kink_y_B, n.kink_r_mm])
