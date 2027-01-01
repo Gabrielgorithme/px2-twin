@@ -17,7 +17,7 @@ Simulated on assumed loads: play 0.02, clamp about 4.2 kN, friction 0.2; 5050 N 
 | Thread, raw peak, dry fire, 0.15 / 0.075 / 0.0375 mm: first | small 573 / 734 / 1079, large 595 / 758 / 1107 MPa | none: endless | simulated | `thread.json` |
 | Same, last thread | small 644 / 871 / 1095, large 638 / 870 / 1093 MPa | none: endless | simulated | `thread.json` |
 | Depth of metal over 460 MPa there | 0.07 first, 0.11 mm last | | simulated, elastic | `thread.json` |
-| Thread at 0.41 mm, dry fire, two finest meshes | first 251 / 239, large 260 / 245; last 260 / 249, large 252 / 246 MPa | 0.57 | simulated, 2 to 6 % apart, higher kept | `judge.json` |
+| Thread at 0.41 mm, dry fire, two finest meshes | first 251 / 239, large 260 / 245; last 260 / 249, large 252 / 246 MPa | 0.57 | simulated, 2 to 6 % apart (over 5 % only on the largest knob, u under 0.6), higher kept | `judge.json` |
 | Thread at 0.13 mm, shots with ringing, small knob | u 0.658 / 0.660 on the two finest meshes, x 1.02 real thread | 0.67 | simulated, two densities | `judge.json` |
 | Same, largest knob (x 1.055, from the coarse whole solves) | swing 50, mean 249 MPa on the small one | **0.71** | simulated | `judge.json` |
 | Last thread, same | swing 28, mean 245 MPa | 0.58 | simulated | `judge.json` |
@@ -31,7 +31,7 @@ Simulated on assumed loads: play 0.02, clamp about 4.2 kN, friction 0.2; 5050 N 
 | Screw, dry fire, nominal 295 MPa with 105 of twist | 940 MPa | 0.42 | simulated, twist by hand | `judge.json` |
 | Ringing, times the swing at once | first thread 1.16, last 1.35, upper edge 1.24, seat 1.36 | | simulated, 30 shots, worst of 3 meshes, 2 dampings, 2 directions, 3 % off in frequency | `ringfactor.json` |
 
-The cut-outs agree with the whole solve 1 mm inside the bar within about 12 MPa. The real M6 thread, over its whole root, goes over 460 MPa at its very surface under the squeeze alone (450 to 600 MPa), as any tightened thread does. The `no yield` rule is judged here at 0.41 mm, not at that skin.
+The cut-outs agree with the whole solve 1 mm inside the bar within about 12 MPa. The real M6 thread reads 410 to 600 MPa at the very surface of its roots under the squeeze alone: over 460 on a skin, as any tightened thread does. The `no yield` rule is judged here at 0.41 mm, not at that skin.
 
 ## Pins, old -> new
 | Test | Old | New |
