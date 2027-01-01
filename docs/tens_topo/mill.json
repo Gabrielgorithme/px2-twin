@@ -98,5 +98,15 @@
    -14.3,
    23.0
   ]
+ },
+ "tipb": {
+  "new_mm2": 3896.7,
+  "hidden_from_above_and_below_mm2": 0.0,
+  "thinnest_up_down_mm": 1.78,
+  "at": [
+   -204.6,
+   -42.1,
+   19.0
+  ]
  }
 }

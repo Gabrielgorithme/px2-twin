@@ -1,30 +1,29 @@
-# TENS-TOPO: whole bar shaped by our own optimiser on this PC; smooth solid and picture ready, its rear corner is still too weak
+# TENS-TOPO: Fusion's tip B with soft edges, growing out of an arm shaped by our own optimiser; shape ready for his look, strength not finished
 
-## Result (session 8, 2027-01-01)
+## Result (session 9, 2027-01-01)
 Status: needs_human (his look at the shape). His CAD and the twin are unchanged. Everything simulated on assumed loads.
-- **The shape:** `result/Tensioner_own.step`, one closed solid, 73.4 g (today 78.8). Broad arms, two soft ribs under each knob, one round out of the mount. Nothing forced at the tips but the open sleeve.
-- **Not strong enough yet.** Corner where the arm leaves the mount (x -218, y 12, z 18): 484 / 507 MPa on two densities, today's bar 421 / 403 there, yield 460 (plain linear solve). Contact, ringing and shots were not run. Do not say "holds".
-- **Little stiffer than today's:** 4 % less work of the loads (2433 against 2547), knob sinks 0.52 mm against 0.54. The optimiser's raw shape without stress term and corner round was 27 % better; the corner round, the slope beside the plates and the smoothing cost most of that.
-- **Milling:** nothing hidden from above and below (0.02 mm2), thinnest 3.3 mm, tightest hollow R3.15. No CAM made.
-- **Room:** outer plates 0.14 mm (today 0.29): still to be opened to 0.3. Moving parts 1.58 mm or more. Mount faces as today's.
-- **Optimiser:** knob sink agrees with CalculiX within 5 %; work within 4 % on today's bar, 7 % on a new one. Two grids (0.96 and 0.56 mm): same layout, work 1785 and 1755.
-- **Time:** 3.5 min a run at 0.96 mm on the processor, 3 to 6.5 min at 0.56 mm on the graphics card; about 80 min from nothing to this solid. Fusion stood at 52 % after 2 h.
-- **Optimiser's:** outline, hollows, ribs, sweep. **Ours:** the room for an R7 round at the corner, no link between the hands in front, 1.25 mm edge rounds, the smoothing (half the surface within about 0.1 mm of the raw shape; a quarter of the underside's heights off by more than 0.3).
+- **The shape:** `result/Tensioner_tipb.step`, one closed solid in his part's frame, 50.2 g (today 78.8). Picture `docs/cards/TENS-TOPO_tipb.png`.
+- **The tip is his:** taken from "Tip B Fusion" as it is in his CAD (`tip/cad_heights.npz`), not from the raw mesh: there the land and rib are one true flat. Top 93 %, underside 88 % within 0.3 mm of it (median 0.02). What moved: the edges he marked (rounds), and the land's upright walls now lean.
+- **The arm behind it** is the optimiser's, held to run on from the tip's flanks, saddle and rib. Ours, not the optimiser's: straight rear edge, R11 round out of the mount, front edge at x -201.4, top 0.7 higher outside the bolt holder, smoothing.
+- **Not strong enough yet.** Corner where the arm leaves the mount (x -217 to -220, y 11 to 14): 426 / 427 MPa below and 413 / 429 on top, on two densities, u 0.93 of yield 460, target 0.85 (today 421 / 403, same plain solve).
+- **Not solved: the wall beside the knob's hole.** An earlier drawing at this width read 488 MPa in contact, over yield. The leaning land walls add metal there; how much it helps is unknown. Contact, ringing, shots: after his yes. Do not say "holds".
+- **Softer than today's:** knob sinks 0.64 mm against 0.54.
+- **Milling:** nothing hidden from above and below (0.00 mm2). Thinnest 1.8 mm, at the wing's rim as in Fusion's. 0.8 % of the underside has hollows under R1.5 (down to R1.0, foot of the land): too tight for his 3 mm ball.
+- **Room:** bolt holder 0.00 (it sits there), outer plates 0.16 mm (today 0.29: still to be opened to 0.3), screw M3x8 0.40 (today 1.52), sear 1.45, cable 0.53 as today. Over the cycle, simulated (`whole/gaps.json`).
 
 ## Numbers
 | Quantity | New | Today | Limit | Label | Source |
 |---|---|---|---|---|---|
-| Mass | 73.4 g | 78.8 g | none | computed | `whole/verify.py` |
-| Corner, elements 2.0 / 1.4 mm | 484 / 507 MPa | 421 / 403 | 391 (u 0.85), yield 460 | simulated, linear, two densities | same |
-| Work of the three load cases, half bar | 2433 | 2547 N mm | none | simulated | same |
-| Knob sinks, ring_down | 0.518 mm | 0.541 mm | none | simulated | same |
-| Same corner, first 75 g shape, no stress term, no round | 1008 MPa | | | simulated, one density | same |
-| R9 round, more stress weight, 78 g | 482 MPa, and 609 at the mount's top edge | | | simulated, one density | not kept |
-| 3 / 6 mm more metal under the corner | 547 / 554 MPa (513 without) | | | simulated, one density | not kept |
-| Cells on the card against PARDISO, today's bar | 2517 / 2517 | | equal | simulated | `wholeopt.py weigh 12` |
-| Slopes against finite differences | within 3 %, with stress within 6 % | | 1 | computed | `wholeopt.py run chk 75 12 check=1 thin=0` |
+| Mass | 50.2 g | 78.8 g | none | computed | `smooth.py`, joined |
+| Corner, elements 2.0 / 1.4 mm | 426 / 427 MPa | 421 / 403 | 391 (u 0.85), yield 460 | simulated, linear, two densities | `whole/verify.py` |
+| Top of the same corner | 413 / 429 MPa | | 391 | same | same |
+| Work of the three load cases, half bar | 3591 | 2547 N mm | none | simulated | same |
+| Knob sinks, ring_down | 0.644 mm | 0.541 mm | none | simulated | same |
+| `blend` (dropped on looks), same solve | 417 MPa | | | simulated, one density | same |
+| Corner round 7 / 11 / 14 mm | 493 / 397 / 465 MPa | | | simulated, one density, edge 0.7 to 0.85, before the bevel | R14 runs into the handle's nose |
+| Gentle ramp from the thin middle to the deep arm | 533 MPa (493 without) | | | simulated, one density | not kept |
 
-How: `docs/tens_topo/whole/README.md`, last section. What Fusion has and ours lacks: a real stress limit (ours only weighs stress against stiffness) and its own smooth bodies.
+How: `docs/tens_topo/whole/README.md`, last section. An optimiser run took 50 s (0.56 mm, graphics card).
 
 ## Decisions
 - 2027-01-01 Decided (Gabriel, through the coordinator): outcome 02 with the thin tie and a smooth root; looks before weight. The 65 g bar without tie (`slim`) is dropped on looks and kept as fallback.
@@ -56,11 +55,16 @@ How: `docs/tens_topo/whole/README.md`, last section. What Fusion has and ours la
 - 2027-01-01 Decided: no link between the hands in front of the trigger: one came up half solid and left two pointed stubs.
 - 2027-01-01 Decided: 75 g with stress weight 1 is the shape shown; 65 g and the runs without stress are not cleaned to the end (65 g before the round: 954 MPa at the corner).
 - 2027-01-01 Noted: one 0.7 mm run on the processor took 4.3 GB and was started without the memory gate; stopped after a minute, `wholeopt.py` now goes through the gate by itself.
-
+- 2027-01-01 Decided: the tip is copied from his CAD's "Tip B Fusion", not from Fusion's mesh: that is the one he saw, and its flat land and crisp ledge are what makes it look so.
+- 2027-01-01 Decided: edges rounded by rolling a ball over the heights (outer 0.8 to 1.0 mm, hollows 2 to 3 mm), no averaging: what is rounder than the ball stays.
+- 2027-01-01 Decided: rear edge straight from the corner to the neck, R11 there; a wider root in front (487 MPa, was 498) and a gentle ramp below did not pay and were taken out.
+- 2027-01-01 Decided: the join with the mount goes through OpenCascade itself with volumes added up: gmsh's join crashed, or lost a third of the metal unnoticed.
 
 ## Next steps
-1. His look at `docs/cards/TENS-TOPO_own.png`.
-2. After a yes, the corner first: 507 has to come under today's 403. Tried and not enough: larger round, more metal below, softer edge (the last gave 30 MPa). Not tried: a fuller arm between the corner and the first rib inside the optimiser (least height 7 instead of 4 within 12 mm of the corner), a higher p-norm there, a finer grid at the corner. His mount's waist behind x -222.6 is frozen in the study; freeing it is his call.
-3. Underside 0.3 mm clear of the outer plates (`clear` in `smooth.py`).
-4. Then `judge contact own`, `ring`, `ringpost`, `shot`, two densities where u is 0.6 or more, and the picture with mass and % of limit for today, optimised and machinable.
-5. Open the STEP once in SolidWorks (not done).
+0. Decided on the way: the 0.7 mm rise of the arm's top starts at y 11.3, not 10.1: it touched the bolt holder's foot by 0.04 mm. It cost 373 -> 429 MPa on top of the corner; a rise that starts behind the foot only where the foot ends would give it back.
+1. His look at `docs/cards/TENS-TOPO_tipb.png`.
+2. After a yes, the wall beside the hole first (`judge contact tipb`): metal where it is not seen (wing's underside beside the land, pocket floor, nose depth), widen only if nothing else works, and say how much.
+3. The corner from 429 to 391: middle's underside is up to 0.6 mm higher than on `blend`; lower it there first.
+4. Hollows at the land's foot to R1.5.
+5. Then `judge ring`, `ringpost`, `shot`, two densities where u is 0.6 or more, and the picture with mass and % of limit for today, optimised and machinable.
+6. Open the STEP once in SolidWorks (not done).

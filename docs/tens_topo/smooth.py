@@ -411,7 +411,7 @@ def exact(occ, v, g):
 
 
 def joined(raw, d, name, back=0.0):
-    """exact() by OpenCascade itself with a tolerance of 1 um: gmsh's own lost a third of the metal, or crashed, on surfaces with many knots. Volumes are added up afterwards."""
+    """exact() by OpenCascade itself with a small tolerance: gmsh's own lost a third of the metal, or crashed, on surfaces with many knots. Volumes are added up afterwards."""
     from nanocct.BRep import BRep_Builder
     from nanocct.BRepAlgoAPI import BRepAlgoAPI_Common, BRepAlgoAPI_Cut, BRepAlgoAPI_Fuse
     from nanocct.BRepCheck import BRepCheck_Analyzer
@@ -431,10 +431,10 @@ def joined(raw, d, name, back=0.0):
         BRepGProp.VolumeProperties_s(v, q, 1e-3)
         return q.Mass()
 
-    def op(how, a, b):
+    def op(how, a, b, near=1e-3):
         x, y, o = NCollection_List[TopoDS_Shape](), NCollection_List[TopoDS_Shape](), how()
         x.Append(a), y.Append(b)
-        o.SetArguments(x), o.SetTools(y), o.SetFuzzyValue(1e-3), o.Build()
+        o.SetArguments(x), o.SetTools(y), o.SetFuzzyValue(near), o.Build()
         return o.Shape()
     occ, p = gmsh.model.occ, [d / f"{name}_{k}.brep" for k in ("tools", "mount", "whole")]
     for h in (1, -1):
@@ -456,7 +456,7 @@ def joined(raw, d, name, back=0.0):
     gmsh.clear()
     a, t, m = read(raw), read(p[0]), read(p[1])
     c = op(BRepAlgoAPI_Cut, a, t)
-    v = op(BRepAlgoAPI_Fuse, c, m)
+    v = op(BRepAlgoAPI_Fuse, c, m, 1e-2)                         # the surfaces meet the mount within a few hundredths: with 1 um the two kept edges of their own and the skin was not closed
     off = mm3(a) - mm3(op(BRepAlgoAPI_Common, a, t)) - mm3(c), mm3(c) + mm3(m) - mm3(v)
     print("joined mm3", round(mm3(v)), "g", round(mm3(v) * 2.81e-3, 1), "missing in cut and join", np.round(off, 1).tolist(), flush=True)
     if max(map(abs, off)) > 5 or not BRepCheck_Analyzer(v).IsValid():
@@ -514,7 +514,7 @@ def fit(name, g):
         np.maximum.at(b, i, p[:, 2])
         k = np.flatnonzero(k)
         lo[k], hi[k], n[k] = np.where(np.isfinite(a), a, lo[k]), np.where(np.isfinite(b), b, hi[k]), 2
-        firm[k] = 30.0
+        firm[k] = g.get("mountfirm", 30.0)
         ok = contains_xy(pol.buffer(-g["band"]), *xy.T) & ((n > 0) | hole) & np.isfinite(lo) & np.isfinite(hi)
         ok &= np.min([np.hypot(*(xy - c).T) - q for c, q in B.HOLES.values()], 0) > 0.5
         k = ok & ((xy[:, 1] > B.YM) == (g["hand"] > 0))            # one hand of the mesh, mirrored

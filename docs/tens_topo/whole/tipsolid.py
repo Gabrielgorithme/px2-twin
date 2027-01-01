@@ -10,7 +10,7 @@ from docs.tens_topo import smooth as Sm
 from docs.tens_topo.whole import tipkept as K
 from docs.tens_topo.whole import wholeopt as O
 
-SOLID = dict(whole=1, clear=True, seat=11.0, pitch=1.5, fine=(0.45, ((-208.0, -181.0),), ((20.0, 49.0), (-49.1, -20.1))), lam=0.6, lam_top=0.3, edge=0.7, rim=1.8, steep=8.0, fair=0.05, root=0.0, tipfirm=20000.0, flank=5.0, gap=0.05, up=0.7, front=-201.4, y_up=10.1, lean=1.6, corner=11.0, bevel=1.05, beside=0.05, waist=12.0, shoulder=6.0)
+SOLID = dict(whole=1, clear=True, seat=11.0, pitch=1.5, fine=(0.45, ((-208.0, -181.0),), ((20.0, 49.0), (-49.1, -20.1))), lam=0.6, lam_top=0.3, edge=0.7, rim=1.8, steep=8.0, fair=0.05, root=0.0, tipfirm=20000.0, flank=8.0, gap=0.22, up=0.7, front=-201.4, y_up=11.3, lean=1.6, corner=11.0, bevel=1.05, mountfirm=3000.0, beside=0.05, waist=12.0, shoulder=6.0)
 
 
 def given(name):
@@ -25,7 +25,6 @@ def given(name):
         hx, hz, N, a = O.axes(int(q["n"]))
         dc = q["dc"]
         kern = O.cone(float(q["rp"]), hx)
-        pad = lambda v: np.pad(v, ((0, 0), (len(a[1]) - 1, 0)), "reflect")[:, : 2 * len(a[1])]  # noqa: E731,F841
         metal = fftconvolve(np.where(dc, q["d"][0], q["solid"]) * 1.0, kern, "same") / kern.sum()
         x, y = np.arange(O.X0 - 1, B.X1 + 3, g["grid"]) + 0.0137, np.arange(-60, 60, g["grid"]) + 0.0137
         G = np.stack(np.meshgrid(x, y, indexing="ij"), -1)
@@ -41,7 +40,7 @@ def given(name):
         lin = lambda v: map_coordinates(v, at, order=1, mode="nearest")  # noqa: E731
         hi, lo = lin(np.where(dc, q["T"], Tk)[near]), lin(np.where(dc, q["L"], Lk)[near])
         soft = np.clip((left[..., 1] - 13) / 3, 0, 1)               # the cells' steps taken out of the arm, not of the middle
-        hi, lo = (v + soft * (gaussian_filter(v, 1.3 / g["grid"]) - v) for v in (hi, lo))
+        hi, lo = (v + soft * (gaussian_filter(v, 2.2 / g["grid"]) - v) for v in (hi, lo))
         hi, lo = np.minimum(hi, 23.0), np.maximum(lo, np.where(left[..., 1] < 12.6, np.maximum(lin(q["low"]), 9.0), 9.0))
         s = np.clip((left[..., 1] - g["y_up"]) / 4, 0, 1)                # outside the bolt holder's foot the arm's top is 0.7 higher, as on `tie` and where Fusion's tip ends
         hi = hi + g["up"] * s * s * (3 - 2 * s) * np.clip((hi - 21.5) / 1.5, 0, 1)

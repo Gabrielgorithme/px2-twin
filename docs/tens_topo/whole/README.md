@@ -49,3 +49,9 @@ Solver: PARDISO, or TOF3D (MIT, `C:/PX2work/tools_ext/tof3d/NOTES.md`) on the gr
 5. `python -m docs.tens_topo.whole.verify <STEP> [element size]`: CalculiX, same hold and pushes; `whole.card`: the picture
 
 The shape in `local/own.stl` was run with 0.1 mm over the plates; `wholeopt.py` now keeps 0.3, so a new run comes out slightly different.
+
+## Fusion's tip B held, only the arm optimised (1 January, 19:04: "the same look at the tip")
+1. `python -m docs.tens_topo.whole.tipkept tip` (heights of his CAD's tip with rolled edges; `tipkept cad <fusion_full.step>` made `../tip/cad_heights.npz`)
+2. `wholeopt grid 19`, then on the card `wholeopt run tipb 54 19 card=1 tip=1 stress=1 round=7 rh=7 rp=5 steps=45 hard=0.5` (50 s; the shape came out at 52 g, its room was full)
+3. `python -m docs.tens_topo.whole.tipkept solid tipb keep=1` -> `../result/Tensioner_tipb.step`
+4. `whole.verify <STEP> [element size]`, `whole.gaps tipb`, `mill tipb`; `whole.tipcard`: the picture
