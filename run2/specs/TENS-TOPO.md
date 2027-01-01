@@ -33,6 +33,18 @@ The picture shows today / `outcome_02` / the machinable one.
 - It must read as clearly not round from above and from below at a glance, also with the knob on. Same slick, continuous family as the thin bridge and the smooth arm root.
 - **Two or three outlines that differ in character** (for example a drop drawn out along the pull, a faceted or swept end, an end that grows out of the bridge), as quick solids first: STEP to COORDINATOR with one picture from above and below, before long solves. They go on his 3D page. Then the one he picks is solved as in step 3, u 0.85 or less, two set-ups, 15 mm stock, cables and strings clear over the cycle.
 
+## Gabriel's pick of the ends (1 January 2027, 11:28)
+"B looks the least bad but there's still some work to do". B is **cut corners** (`Tensioner_facet.step`). So: that direction, not that drawing. Drop and swept are out.
+What the coordinator sees still wrong on it (his eye decides in the end):
+- The end reads as a six-sided nut set on a stick: it widens with a kink after the arm. The arm's two edges should run straight on into the end, no waist, so that arm and end are one blade that is cut off at an angle.
+- Six sides of almost the same length. Fewer, with a clear long one and short ones, and each parallel to a line that is already there: the other arm edge, the bridge, the mount's side, the cable's pull.
+- The metal around the knob has no even rim: the knob should sit in it with the same margin on the two long sides.
+- The bevels are thin and the same everywhere. His own parts have broad bevels that run into each other and corners that taper (`run2/lock/6_solidworks.md`, 12-28); the end and the arm's ramp take one continuous bevel.
+- The window behind the bridge is a blob with a tooth. A clean trapezoid, sides parallel to the arms and the bridge, with even corner rounds; if the bolt holder's screw needs the tooth, hide that in a straight edge.
+- From the side: the step under the arm and the end's underside in one line, not two blocks.
+
+**Next to the coordinator: two refined versions of it at most,** big enough to judge: one picture each from above, in the bow with knob and cable, and from a low side angle, next to today's. Look at the picture yourself first and redraw what looks clumsy. Strength as before, u 0.85 or less; weight is no issue, so add metal where a line needs it. Long solves only after his yes.
+
 ## Done when
 The acceptance lines hold.
 
