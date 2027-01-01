@@ -1,6 +1,6 @@
 # Flush screw heads: sizes for the CAD task
 
-Gabriel, 1 January 2027: yes to all three places. Nothing is in his CAD yet. Reasons and strengths: `PROPOSAL.md`.
+Gabriel, 1 January 2027: yes to all three places. **In his CAD since 1 January** (SCREW-HEADS-CAD); what came out differently: `docs/cad/SCREW-HEADS-CAD/CHANGE_LOG.md`. Reasons and strengths: `PROPOSAL.md`.
 "Now" was read from the exports of his present parts; the files' hashes are still the recorded ones (`data/cad_sync/derived.json`, checked 1 January).
 Dimension names come from the edit scripts of December. Where the name was never recorded the table says "read it": the place and today's value tell which one it is.
 Method: `docs/cad/sketch_method/EDITABLE.md`; correct his sketches and depths, add a feature only where marked **new**.

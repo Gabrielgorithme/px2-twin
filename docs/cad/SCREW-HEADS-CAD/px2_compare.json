@@ -1,0 +1,228 @@
+{
+ "Preload": {
+  "messages": [
+   [],
+   []
+  ],
+  "parts": [
+   215,
+   214
+  ],
+  "moved_mm_and_turned": {
+   "A. Riser-1/FrontLimbHolder-2": [
+    1.0,
+    0.0
+   ],
+   "A. Riser-1/FrontLimbHolder-1": [
+    1.0,
+    0.0
+   ],
+   "A. Riser-1/10x12 Dowel-2": [
+    0.25,
+    0.0
+   ],
+   "A. Riser-1/10x12 Dowel-1": [
+    0.25,
+    0.0
+   ]
+  },
+  "gone": [
+   "A. Riser-1/M4x10-2",
+   "A. Riser-1/M4x10-3",
+   "A. Riser-1/M4x10-6",
+   "A. Riser-1/M4x10-7",
+   "A. Riser-1/M4x8-1",
+   "A. Riser-1/M4x8-10",
+   "A. Riser-1/M4x8-4",
+   "A. Riser-1/M4x8-9",
+   "A. Slider-1/M3 Nut-1",
+   "A. Slider-1/M3x25-1"
+  ],
+  "new": [
+   "A. Riser-1/M3x10 Countersunk-2",
+   "A. Riser-1/M3x10 Countersunk-3",
+   "A. Riser-1/M3x10 Countersunk-6",
+   "A. Riser-1/M3x10 Countersunk-7",
+   "A. Riser-1/M4x10 LowHead-1",
+   "A. Riser-1/M4x10 LowHead-10",
+   "A. Riser-1/M4x10 LowHead-4",
+   "A. Riser-1/M4x10 LowHead-9",
+   "A. Slider-1/M3x25 Countersunk-1"
+  ],
+  "configuration changed": {
+   "A. Riser-1/LimbCushion-2": [
+    "Default",
+    "Fitted"
+   ],
+   "A. Riser-1/LimbCushion-3": [
+    "Default",
+    "Fitted"
+   ],
+   "A. Riser-1/LimbCushion-4": [
+    "Default",
+    "Fitted"
+   ],
+   "A. Riser-1/LimbCushion-1": [
+    "Default",
+    "Fitted"
+   ]
+  },
+  "overlap only now, mm3": {
+   "A. Riser-1/M4x10 LowHead-4 + A. Riser-1/RiserLeft-1": 29.2977,
+   "A. Riser-1/M3x10 Countersunk-3 + A. Riser-1/RiserLeft-1": 9.7193,
+   "A. Riser-1/M3x10 Countersunk-2 + A. Riser-1/RiserLeft-1": 9.7193,
+   "A. Riser-1/M3x10 Countersunk-6 + A. Riser-1/RiserRight-1": 9.7193,
+   "A. Riser-1/M3x10 Countersunk-7 + A. Riser-1/RiserRight-1": 9.7193,
+   "A. Riser-1/M4x10 LowHead-9 + A. Riser-1/RiserRight-1": 29.2977,
+   "A. Riser-1/M4x10 LowHead-10 + A. Riser-1/RiserRight-1": 29.2977,
+   "A. Riser-1/M4x10 LowHead-1 + A. Riser-1/RiserLeft-1": 29.2977,
+   "A. Slider-1/M3x25 Countersunk-1 + A. Slider-1/MirrorSliderBody_OutPlateV2-2": 4.1037
+  },
+  "overlap only before": {
+   "A. Riser-1/M4x8-4 + A. Riser-1/RiserLeft-1": 18.0602,
+   "A. Riser-1/M4x10-2 + A. Riser-1/RiserLeft-1": 22.0736,
+   "A. Riser-1/M4x10-3 + A. Riser-1/RiserLeft-1": 22.0736,
+   "A. Riser-1/M4x10-7 + A. Riser-1/RiserRight-1": 22.0736,
+   "A. Riser-1/M4x10-6 + A. Riser-1/RiserRight-1": 22.0736,
+   "A. Riser-1/M4x8-9 + A. Riser-1/RiserRight-1": 18.0602,
+   "A. Riser-1/M4x8-10 + A. Riser-1/RiserRight-1": 18.0602,
+   "A. Riser-1/M4x8-1 + A. Riser-1/RiserLeft-1": 18.0602
+  },
+  "overlap changed": {}
+ },
+ "Load": {
+  "messages": [
+   [],
+   []
+  ],
+  "parts": [
+   217,
+   216
+  ],
+  "moved_mm_and_turned": {
+   "A. Slider-1/PlateSliderV3-4": [
+    0.0001,
+    2e-06
+   ],
+   "A. Slider-1/PlateSliderV3_M-2": [
+    0.0001,
+    2e-06
+   ],
+   "A. Slider-1/SliderSpacer-1": [
+    0.0002,
+    2e-06
+   ],
+   "A. Riser-1/FrontLimbHolder-2": [
+    1.0,
+    0.0
+   ],
+   "A. Riser-1/FrontLimbHolder-1": [
+    1.0,
+    0.0
+   ],
+   "A. Riser-1/10x12 Dowel-1": [
+    0.25,
+    0.0
+   ],
+   "A. Riser-1/10x12 Dowel-2": [
+    0.25,
+    0.0
+   ],
+   "A. Arm-1": [
+    0.0,
+    5e-06
+   ],
+   "A. Arm-1/PlateMidarmV2_M-1": [
+    0.0001,
+    3e-06
+   ],
+   "A. Arm-1/ArmSpacer-1": [
+    0.0005,
+    5e-06
+   ],
+   "A. Arm-1/PlateArm_ M-1": [
+    0.0005,
+    5e-06
+   ],
+   "A. Arm-1/PlateArm-1": [
+    0.0005,
+    5e-06
+   ],
+   "A. Arm-1/PlateMidarmV2-2": [
+    0.0002,
+    3e-06
+   ],
+   "A. Arm-1/M3x25-1": [
+    0.0011,
+    0.0
+   ],
+   "A. Arm-1/Magnet 6x2 N52-1": [
+    0.0011,
+    5e-06
+   ]
+  },
+  "gone": [
+   "A. Riser-1/M4x10-2",
+   "A. Riser-1/M4x10-3",
+   "A. Riser-1/M4x10-6",
+   "A. Riser-1/M4x10-7",
+   "A. Riser-1/M4x8-1",
+   "A. Riser-1/M4x8-10",
+   "A. Riser-1/M4x8-4",
+   "A. Riser-1/M4x8-9",
+   "A. Slider-1/M3 Nut-1",
+   "A. Slider-1/M3x25-1"
+  ],
+  "new": [
+   "A. Riser-1/M3x10 Countersunk-2",
+   "A. Riser-1/M3x10 Countersunk-3",
+   "A. Riser-1/M3x10 Countersunk-6",
+   "A. Riser-1/M3x10 Countersunk-7",
+   "A. Riser-1/M4x10 LowHead-1",
+   "A. Riser-1/M4x10 LowHead-10",
+   "A. Riser-1/M4x10 LowHead-4",
+   "A. Riser-1/M4x10 LowHead-9",
+   "A. Slider-1/M3x25 Countersunk-1"
+  ],
+  "configuration changed": {
+   "A. Riser-1/LimbCushion-2": [
+    "Default",
+    "Fitted"
+   ],
+   "A. Riser-1/LimbCushion-3": [
+    "Default",
+    "Fitted"
+   ],
+   "A. Riser-1/LimbCushion-4": [
+    "Default",
+    "Fitted"
+   ],
+   "A. Riser-1/LimbCushion-1": [
+    "Default",
+    "Fitted"
+   ]
+  },
+  "overlap only now, mm3": {
+   "A. Riser-1/M3x10 Countersunk-6 + A. Riser-1/RiserRight-1": 9.7193,
+   "A. Riser-1/M3x10 Countersunk-7 + A. Riser-1/RiserRight-1": 9.7193,
+   "A. Riser-1/M4x10 LowHead-10 + A. Riser-1/RiserRight-1": 29.2977,
+   "A. Riser-1/M4x10 LowHead-9 + A. Riser-1/RiserRight-1": 29.2977,
+   "A. Riser-1/M4x10 LowHead-4 + A. Riser-1/RiserLeft-1": 29.2977,
+   "A. Riser-1/M3x10 Countersunk-3 + A. Riser-1/RiserLeft-1": 9.7193,
+   "A. Riser-1/M3x10 Countersunk-2 + A. Riser-1/RiserLeft-1": 9.7193,
+   "A. Riser-1/M4x10 LowHead-1 + A. Riser-1/RiserLeft-1": 29.2977,
+   "A. Slider-1/M3x25 Countersunk-1 + A. Slider-1/MirrorSliderBody_OutPlateV2-2": 4.1037
+  },
+  "overlap only before": {
+   "A. Riser-1/M4x10-3 + A. Riser-1/RiserLeft-1": 22.0736,
+   "A. Riser-1/M4x10-2 + A. Riser-1/RiserLeft-1": 22.0736,
+   "A. Riser-1/M4x8-4 + A. Riser-1/RiserLeft-1": 18.0602,
+   "A. Riser-1/M4x10-6 + A. Riser-1/RiserRight-1": 22.0736,
+   "A. Riser-1/M4x10-7 + A. Riser-1/RiserRight-1": 22.0736,
+   "A. Riser-1/M4x8-9 + A. Riser-1/RiserRight-1": 18.0602,
+   "A. Riser-1/M4x8-10 + A. Riser-1/RiserRight-1": 18.0602,
+   "A. Riser-1/M4x8-1 + A. Riser-1/RiserLeft-1": 18.0602
+  },
+  "overlap changed": {}
+ }
+}
