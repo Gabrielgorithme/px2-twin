@@ -148,7 +148,7 @@ class Ctx:
         w("never_passes.py", "def test_never():\n    assert False\n")
         w("notes.txt", "scratch\n")
         w(".gitignore", "__pycache__/\n.pytest_cache/\n")
-        for f in ("run2.py", "mergegate.py", "machine.py"):
+        for f in ("run2.py", "mergegate.py", "machine.py", "frozen_cad.json"):
             shutil.copy(os.path.join(KIT, f), os.path.join(self.main, "run2", f))
         for p in ("builder.md", "auditor.md", "wrapup.md"):
             shutil.copy(os.path.join(KIT, "prompts", p), os.path.join(self.main, "run2", "prompts", p))
@@ -4439,6 +4439,29 @@ def T133_a_submitted_task_that_is_still_held_is_said_by_submit_and_once_by_the_w
     c.run("release", "T")
     rc, out = c.run("submit", "T")
     assert rc == 0 and "still HELD" not in out, out
+
+
+@test
+def T134_frozen_cad_list_is_read_live_and_a_missing_list_parks():
+    """run2/frozen_cad.json (the trigger nut, 1 January 2027): same file passes, another file or no list is a change."""
+    import hashlib, importlib.util
+    spec = importlib.util.spec_from_file_location("run2_t134", os.path.join(KIT, "run2.py"))
+    r2 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(r2)
+    here, cad = os.path.join(BASE, "t134_run2"), os.path.join(BASE, "t134_cad")
+    os.makedirs(here, exist_ok=True)
+    os.makedirs(os.path.join(cad, "Components"), exist_ok=True)
+    nut, r2.HERE = os.path.join(cad, "Components", "NutV2.SLDPRT"), here
+    open(nut, "wb").write(b"old")
+    s = dict(r2.DEFAULTS, cad_dir=cad)
+    assert r2.frozen_cad_changed(s), "no list must count as a change"
+    write = lambda data: open(os.path.join(here, "frozen_cad.json"), "w").write(json.dumps({"Components/NutV2.SLDPRT": hashlib.sha256(data).hexdigest()}))
+    write(b"old")
+    assert r2.frozen_cad_changed(s) == []
+    open(nut, "wb").write(b"new")
+    assert r2.frozen_cad_changed(s), "another file must be seen"
+    write(b"new")
+    assert r2.frozen_cad_changed(s) == [], "the list is read at every check"
 
 
 def main() -> int:
