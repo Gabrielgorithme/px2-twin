@@ -18,7 +18,7 @@ from docs.tens_topo import fit as F
 from tools.fe.twin import part_mesh
 
 
-V = [*P.V, ("From above", (-205.0, 0.0, 330.0), (-205.0, 0.0, 20.0), 4.2, (1, 0, 0))]      # the three of TENS-TOPO_blend.png, and one that shows the bridge
+V = [*P.V, ("Above, bolt holder off", (-200.0, 30.0, 330.0), (-206.0, 0.0, 20.0), 1.9, (1, 0, 0))]      # the three of TENS-TOPO_blend.png, and one that shows the bridge: on the bow the bolt holder lies over its middle
 
 
 def kept(path, f):
@@ -34,6 +34,7 @@ def main(out, old, new, foot="Shape to look at. Strength of the new one is not f
     names = [p["node"] for p in json.load(open(F.J.REPO / f"data/meshes/{P.SETS}/parts.json", encoding="utf-8"))["parts"]]
     bow = [(part_mesh(n, P.SETS), Q.ALU if n.startswith("CableKnob") else Q.tint(n)) for n in names if not n.startswith(("Tensioner#", "LoadCable"))]
     bow += [q for s in (1, -1) for q in Q.cable(s, 16.6, 21.0, 23.5)]
+    off = [q for q, n in zip(bow, [n for n in names if not n.startswith(("Tensioner#", "LoadCable"))]) if not n.startswith(("BoltHold", "M3x8", "BoltSpring", "M3"))]
     fig = plt.figure(figsize=(23.2, 11.6), facecolor=Q.BG)
     for j, v in enumerate(V):
         fig.text(0.112 + 0.221 * (j + 0.5), 0.965, v[0], ha="center", va="center", fontsize=28, weight="bold", color=Q.INK)
@@ -44,7 +45,7 @@ def main(out, old, new, foot="Shape to look at. Strength of the new one is not f
         for j, (_, cam, at, zoom, up) in enumerate(V):
             ax = fig.add_axes([0.112 + 0.221 * j, y, 0.218, 0.445])
             ax.axis("off")
-            ax.imshow(Q.shot(bow + [(m, Q.BAR)], [cam, at, up], (1000, 1020), zoom), aspect="auto")
+            ax.imshow(Q.shot((off if j == 3 else bow) + [(m, Q.BAR)], [cam, at, up], (1000, 1020), zoom), aspect="auto")
     fig.text(0.5, 0.016, foot, ha="center", fontsize=17, color=Q.INK)
     fig.savefig(out, dpi=62, facecolor=Q.BG)
 

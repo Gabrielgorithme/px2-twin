@@ -21,7 +21,7 @@ MESH = B.HERE / "tip/fusion/tip_02_3axis_7075_it18.stl"
 HEIGHTS = B.HERE / "tip/cad_heights.npz"
 UJ, H = -19.0, 0.2                                               # the tip is his ahead of UJ (along the pull, from the knob's axis); behind it the mesh still has the old arm's stub in it
 # ledge: the foot of the crest behind the knob is cut this far out first, so that its hollow does not grow towards the cable; balls: hollow and round on top, hollow and round underneath; rim: least height of the outline's edge
-TIP = dict(ledge=15.2, top_in=2.0, top_out=1.0, low_in=3.0, low_out=0.8, rim=1.8, steep=8.0)
+TIP = dict(ledge=15.2, top_in=2.0, top_out=1.0, low_in=3.0, low_out=0.8, rim=1.8, steep=8.0, sweep=7.0)
 
 
 def local(xy):
@@ -42,6 +42,18 @@ def rolled(z, r_in, r_out):
     z = grey_closing(z, footprint=f, structure=np.where(f, s, 0), mode="nearest")
     s, f = ball(r_out)
     return grey_opening(z, footprint=f, structure=np.where(f, s, 0), mode="nearest")
+
+
+def swept(z, u, w, r, deg):
+    """The crest behind the knob evened out along its own arc only, so that it keeps its section."""
+    from scipy.ndimage import gaussian_filter1d, map_coordinates
+    R, A = np.arange(11, 24, 0.1), np.radians(np.arange(90, 270.1, 0.5))
+    P = map_coordinates(z, [(R[:, None] * np.cos(A) - u[0]) / H, (R[:, None] * np.sin(A) - w[0]) / H], order=1, mode="nearest")
+    P = gaussian_filter1d(P, deg / 0.5, axis=1, mode="nearest")
+    a = np.degrees(np.arctan2(w[None], u[:, None])) % 360
+    v = map_coordinates(P, [(r - R[0]) / 0.1, (a - 90) / 0.5], order=1, mode="nearest")
+    t = np.clip((r - 12) / 1.5, 0, 1) * np.clip((21 - r) / 3, 0, 1) * np.clip((a - 100) / 15, 0, 1) * np.clip((260 - a) / 15, 0, 1)
+    return z + t * (v - z)
 
 
 def cad(step):
@@ -103,6 +115,7 @@ def tip(**kw):
     lo, hi = lo[near], hi[near]
     hi = np.where(r < g["ledge"], np.minimum(hi, 19.0), hi)
     hi = rolled(hi, g["top_in"], g["top_out"])
+    hi = swept(hi, u, w, r, g["sweep"])
     lo = np.minimum(lo, np.maximum(hi - g["rim"], 9.0))
     lo = Sm.eased(lo, lo.shape, dict(steep=g["steep"], grid=H), 1).reshape(lo.shape)
     lo = -rolled(-lo, g["low_in"], g["low_out"])
@@ -126,8 +139,8 @@ def tip(**kw):
     print("flanks at the join", np.round(ends, 2).tolist())
 
 
-def read(xy, broad=0.0):
-    """`broad`: the wall beside the knob's hole that many mm wider each side, run out to nothing 9 mm behind and 8 in front of its axis. At places in frame B, left hand: how far along the pull, the tip's heights (run on behind it), inside the tip's outline (run on by its flanks), and mm inside that outline."""
+def read(xy, wall=0.0, till=3.5):
+    """`wall`: no nearer to the axis of the knob's hole than this: Fusion's flanks come within 8.3 mm of it, 1.8 mm beside the hole, under the knob's 11 mm rim. At places in frame B, left hand: how far along the pull, the tip's heights (run on behind it), inside the tip's outline (run on by its flanks), and mm inside that outline."""
     from scipy.ndimage import map_coordinates
     from shapely import contains_xy, distance, points
     from shapely.geometry import LineString, Polygon
@@ -145,8 +158,11 @@ def read(xy, broad=0.0):
         s = np.interp(wc, q["w"], q[n + "_back"][1])
         z[n] = np.where(d > 0, np.interp(wc, q["w"], q[n + "_back"][0]) - np.clip(s, -0.5, 0.5) * run, v)
     o = q["outline"].copy()
-    t = np.clip(np.where(o[:, 0] < 0, -o[:, 0] / 9, o[:, 0] / 8), 0, 1)
-    o[:, 1] += np.sign(o[:, 1]) * broad * (1 - t * t) ** 2
+    if wall:
+        from shapely.geometry import box
+        own = Polygon(o).buffer(0)                               # the flanks beside the hole carry the pull; from `till` mm ahead of its axis they run straight to Fusion's slim nose
+        new = own.union(own.intersection(box(0, -20, 20, 20)).union(points(0.0, 0.0).buffer(wall, quad_segs=90).intersection(box(0, -20, till, 20))).convex_hull).union(points(0.0, 0.0).buffer(wall, quad_segs=90).intersection(box(-20, -20, till, 20)))
+        o = np.array(new.buffer(-4, quad_segs=90).buffer(4, quad_segs=90).buffer(8, quad_segs=90).buffer(-8, quad_segs=90).union(own).exterior.coords)
     pol = Polygon(o).buffer(0)
     wide = np.minimum(a - sa * run - w, w - (b - sb * run))        # mm inside the flanks carried on
     far = distance(points(p), LineString(pol.exterior.coords))

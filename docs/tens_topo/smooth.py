@@ -362,6 +362,15 @@ def solid(r, g):
     from nanocct.TopExp import TopExp_Explorer
     from nanocct import TopoDS
     S = strips(r, g)
+    from shapely.geometry import LineString
+    for q in S:                                                  # the line a height surface is cut along: a loop in it gives a face that is not sound, or one without triangles
+        t, c = through(q["inner"])
+        from scipy.interpolate import BSpline
+        k = LineString(BSpline(t, c, 3)(np.linspace(0, 1, 12 * len(q["inner"]))[:-1]))
+        if not k.is_simple:
+            from shapely import node
+            n = [x.centroid for x in node(k).geoms if x.length < 2]
+            print("the cutting line crosses itself at", [(round(x.x, 1), round(x.y, 1)) for x in n][:6])
     print("edge round", [(q["e"].min().round(2), q["e"].max().round(2)) for q in S], "wall's least height", [q["wall"].min().round(2) for q in S])
     sew = BRepBuilderAPI_Sewing(0.01)
     for q in S:
@@ -389,6 +398,14 @@ def solid(r, g):
         c = hollows(r, k, far)
         print(k, "tightest hollow R", c.min().round(2), "at", far[c.argmin()].round(1), "| tighter than 1.5:", round(100 * (c < 1.5).mean(), 2), "%")
     good = sew.NbFreeEdges() == 0 and BRepCheck_Analyzer(v).IsValid()
+    if not good:
+        x = TopExp_Explorer(v, TopAbs_ShapeEnum.TopAbs_FACE)
+        while x.More():
+            if not BRepCheck_Analyzer(x.Current()).IsValid():
+                q = GProp_GProps()
+                BRepGProp.SurfaceProperties_s(x.Current(), q)
+                print("not sound: face of", round(q.Mass(), 1), "mm2 round", [round(c, 1) for c in (q.CentreOfMass().X(), q.CentreOfMass().Y(), q.CentreOfMass().Z())])
+            x.Next()
     print("sewn: open edges", sew.NbFreeEdges(), "valid", good, "mm3", round(p.Mass()))
     return v, good
 
@@ -538,6 +555,8 @@ def fit(name, g):
     if g.get("clear"):
         mount = pol.intersection(shbox(-300, -60, B.CUT, 60))
         pol = pol.difference(beside(g.get("beside", 0.6), root=g["root"])).union(mount.buffer(0.01)).buffer(-1.3, quad_segs=32).buffer(1.3, quad_segs=32)      # corners wider than the edge round
+        rear = shbox(-300, -60, B.CUT - 3, 60)                   # the mount's own corners come later; here wider than its bevel, or the cutting line crosses itself
+        pol = pol.difference(rear).union(pol.buffer(-3, quad_segs=32).buffer(3, quad_segs=32).intersection(rear.buffer(0.01)))
         if g["root"]:
             corner = unary_union([shbox(B.CUT - 1, q, B.CUT + 2 * g["root"] + 3, q + 12) for q in (B.YM + 8.55, B.YM - 20.55)])
             pol = pol.union(pol.buffer(g["root"], quad_segs=32).buffer(-g["root"], quad_segs=32).intersection(corner)).buffer(0.02)

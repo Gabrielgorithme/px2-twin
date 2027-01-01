@@ -40,6 +40,12 @@ def surface(shape, h=1.0):
     m.merge_vertices(digits_vertex=5)
     if m.volume < 0:
         m.invert()
+    if not m.is_volume:                                          # gmsh left a gap between two faces: OpenCascade's own triangles then
+        from docs.tens_topo.stripes import load
+        P, T, _ = load(J.REPO / J.SHAPES[shape])
+        m = trimesh.Trimesh(P, T)
+        m.merge_vertices(digits_vertex=3)
+        m.apply_transform(np.array([*B.AFFINE, 0, 0, 0, 1][:16]).reshape(4, 4))
     assert len(w) == 1 and m.is_volume, shape
     return m, g
 

@@ -108,5 +108,25 @@
    -42.1,
    19.0
   ]
+ },
+ "h1": {
+  "new_mm2": 3886.9,
+  "hidden_from_above_and_below_mm2": 2.73,
+  "thinnest_up_down_mm": 2.4,
+  "at": [
+   -205.6,
+   -40.6,
+   19.2
+  ]
+ },
+ "q2": {
+  "new_mm2": 4043.2,
+  "hidden_from_above_and_below_mm2": 0.01,
+  "thinnest_up_down_mm": 2.25,
+  "at": [
+   -204.0,
+   42.5,
+   19.0
+  ]
  }
 }
