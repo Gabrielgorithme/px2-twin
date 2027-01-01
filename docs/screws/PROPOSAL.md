@@ -1,7 +1,7 @@
 # Flush screw heads: what changes, and what it costs
 
 Picture: `docs/cards/SCREW-HEADS_heads.png`. The part Gabriel means is `FrontLimbHolder`: it is the one that holds the TPU pads (`LimbCushion`).
-No CAD file is changed. Sizes here are the ones solved; the CAD task's table is written after his yes.
+**Gabriel, 1 January: yes to all three places.** The CAD task's sizes: `SIZES.md`. No CAD file is changed yet.
 
 ## 1. Front limb holder (first)
 Two M3 x 10 countersunk screws in the places of the two M4, holder 1 mm thicker outwards (7 mm plate instead of 6), and the same countersink round the two
@@ -19,10 +19,10 @@ pad studs, whose noses are cut flush after they are pulled through. Four equal d
 | Thread in the riser | M3, 4.0 mm of full thread, u 0.31; tip 4.7 deep in today's 6.0 hole |
 | His cutters | countersink 90 degrees (T06, already on the tools list) on the drill, four equal depths; the milled side is unchanged. Flip the plate once for the countersinks |
 | Key | 2 mm hex, straight from outside, nothing in the way |
-| Pad | still held by its stud and replaceable: pull through, cut the nose flush. Pad's height unchanged; stud's neck follows the 2.1 mm left under the cone |
+| Pad | still held by its stud and replaceable: pull through, cut the nose flush. The printed pad doesn't change (`SIZES.md`, part 2) |
 
-**Before the riser is tapped:** its two front holes per side become M3 (drill 2.5) instead of M4 (3.3). The cut list says the riser halves can be cut today: leave these four holes until he has answered.
-**Press test:** the stiffer holder takes 846 N from the hardest pad instead of 765. The test's go limit stays 765 N at 1.10 mm until the CAD task rewrites it.
+**Before the riser is tapped:** its two front holes per side become M3 (drill 2.5) instead of M4 (3.3). The cut list says the riser halves can be cut today: leave these four holes (`docs/mfg/CUT_GATE.md` says so since 1 January).
+**Press test:** the stiffer holder takes 846 N from the hardest pad instead of 765. The test's go limit stays 765 N at 1.10 mm: the limb posts wait for the same test.
 
 ## 2. Rear limb holder
 **Countersunk M4 fails here.** This joint slides a little on its 10 mm pin at every shot. Two cones stop that: they take 520 to 700 N sideways, the holder yields under the front head

@@ -2,12 +2,11 @@
 
 30 December 2026. Your CAD as saved today.
 
-**Nothing waits for another study.** 37 of the 65 pieces can be cut now. 28 wait: 26 for something you measure, 2 for something you buy.
+**Nothing waits for another study.** 35 of the 65 pieces can be cut now. 30 wait: 26 for something you measure, 2 for something you buy, 2 (rear limb holders) for the flush screw heads you said yes to on 1 January to go into the CAD.
 
 ## Ready
 **Bow**
-- Riser halves (they carry the limbs) and the clamp that joins them
-- Rear limb holders
+- Riser halves (they carry the limbs) and the clamp that joins them. **Not their four front edge holes yet:** they become M3 (drill 2.5), not M4
 - Tensioner (cable mount at the front)
 - Bolt guide (rail under the bolt). Cut it after the middle body plates
 - Lever arms, the lever's middle arms, its hand bar
@@ -63,7 +62,7 @@ Nothing else to decide.
 | Trigger halves | `TriggerLeft` 63227273<br>`TriggerRight` 41c5845f | 2 | 7075, 6 | 2 each* | 0.50, 600 N latched, two meshes | - | only from today's CAD: an old half touches the lever | **wait: measurement** | coupon (bench sheet 1), an evening |
 | Sear (hook that holds the nut) | `Sear` df766676 | 1 | 7075, 12 | 2 or more* | 0.77, nose pin's hole, 408 N, fatigue, two meshes | - | 28 small steps: r 0.75 corner mill or a ball | **wait: measurement** | nut's catch height, before the nose pin's hole; 5 minutes with key, pin, feelers |
 | Stop bolt's bushes | `EccentricBush` 1199f50b | 2 | 7075, 7 | 1* | 0.02, 200 N on the bolt | - | wall 0.8: light cuts | **ready** | - |
-| Outer body plates | `SliderBody_OutPlateV2` 4100b680<br>`MirrorSliderBody_OutPlateV2` fc779f27 | 2 | 7075, 2 | 1 each* | 0.78, cocking, fatigue; dry fire 0.70 | - | all six body plates drilled and reamed in one stack | **wait: measurement** | coupon, same evening |
+| Outer body plates | `SliderBody_OutPlateV2` 4100b680<br>`MirrorSliderBody_OutPlateV2` fc779f27 | 2 | 7075, 2 | 1 each* | 0.78, cocking, fatigue; dry fire 0.70 | - | all six body plates drilled and reamed in one stack. **Upper front screw hole: 2.5 through the stack, not 3.2**; M3 in the right outer plate, 3.2 in the others after (`docs/screws/SIZES.md`) | **wait: measurement** | coupon, same evening |
 | Middle body plates | `SliderBody_MidPlateV2` 67367131<br>`MirrorSliderBody_MidPlateV2` 3ca2750b | 2 | 7075, 4 | 2 each* | 0.84, dry fire, web behind the guide's pocket, nine in ten | 1.2 mm mill for the guide's pockets; your 1 mm flat also fits (my reading: 1.1 deep, 2 of flute) | fold pocket 2.65 deep, never more; try the block magnet before unclamping | **wait: measurement** | coupon, same evening |
 | Rear spacer plates (between the middle plates) | `SliderBody_MidPlate2` e33c2fd1 | 2 | 7075, 3 | 1 each* | 0.39, latched 517 N, nut pin's hole, against fatigue, by hand from 131 MPa | - | same stack | **wait: measurement** | coupon, same evening |
 | Bolt guide (rail under the bolt) | `BoltGuide` b03a073b | 1 | 6061, 10 | 1 | 0.68, slope's foot, dry fire | - | cut after the middle plates; take the lugs down until a 0.05 feeler goes in and a 0.10 doesn't | **ready** | - |
@@ -77,9 +76,9 @@ Nothing else to decide.
 | Lever's hand bar | `ArmSpacer` 94cd4c0a | 1 | 6061, 10 | 1* | 0.01, hand pull | - | screw holes first, magnet pocket last | **ready** | - |
 | Bolt hold arm (small arm that holds the bolt down) | `BoltHoldArm` e14e2e26 | 1 | 7075, 3 | 1 + hole* | 0.40, dry fire, by hand | - | - | **ready** | - |
 | Bolt hold bracket (bent sheet that carries that arm) | `BoltHoldBracket` 0ff881e6 | 1 | 5052 sheet, 2.5 | 1, then bent* | 0.62, ear, 280 N | - | drill and countersink after bending | **ready** | - |
-| Riser halves (carry the limbs) | `RiserLeft` 252e1078<br>`RiserRight` 5b633df7 | 2 | 7075, 15 | 2 each*, edge holes on the drill press | 0.67, dry fire, both corners, two meshes; 0.80 ringing; 10 mm pin's hole 0.77 | - | post pins' holes in one clamping, under size, then 5H7; R6 corner as drawn | **ready** | - |
+| Riser halves (carry the limbs) | `RiserLeft` 252e1078<br>`RiserRight` 5b633df7 | 2 | 7075, 15 | 2 each*, edge holes on the drill press | 0.67, dry fire, both corners, two meshes; 0.80 ringing; 10 mm pin's hole 0.77 | - | post pins' holes in one clamping, under size, then 5H7; R6 corner as drawn | **ready**, but not the four front edge holes | those four become M3, drill 2.5, 6.0 deep (`docs/screws/SIZES.md`) |
 | Riser clamp (joins the halves) | `RiserClamp` 19e47f8a | 1 | 6061, 10 | 2* | 0.16, dry fire | - | - | **ready** | - |
-| Rear limb holders | `RearLimbHolder` 81465182 | 2 | 7075, 12 | 2 each* | 0.73, shot, fatigue; 0.80 ringing dry fire | - | 10H7 hole for the bought pin: opened through holder and riser together, screwed in place | **ready** | - |
+| Rear limb holders | `RearLimbHolder` 81465182 | 2 | 7075, 12 | 2 each* | 0.73, shot, fatigue; 0.80 ringing dry fire | - | 10H7 hole for the bought pin: opened through holder and riser together, screwed in place | **wait: CAD** | flush screw heads: 1 mm thicker, deeper recesses (`docs/screws/SIZES.md`) |
 | Front limb holders | `FrontLimbHolder` 378ab934 | 2 | 7075, 8 | 2 each* | 0.82 to 0.84, hardest cushion, 765 N, two meshes | - | needs M4 x 10 12.9 | **wait: measurement** | cushion press test: at most 765 N per cushion; an evening |
 | Upper limb posts | `TopCylLimbRetainer` 5346b8b0 | 2 | 6061, 25 | 2 each* | 0.77, dry fire, 1540 N | - | both pin holes and the M5 in one clamping, 5.03 | **wait: measurement** | cushion press test, then the trial 5.03 hole in scrap |
 | Lower limb posts | `BottomCylLimbRetainer` a2e00513 | 2 | 6061, 25 | 2 each* | 0.74, dry fire, 1540 N | - | same; not the same part as the upper | **wait: measurement** | same two |

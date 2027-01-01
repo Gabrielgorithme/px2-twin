@@ -8,6 +8,9 @@ Axes: x along the limb, y out of the riser's edge (joint y 4, holder's outer fac
 - cone on cone contact, friction 0.1. Holder's u is on 460 MPa.
 ":low" instead: M4 low heads (DIN 7984, 7.0 across, 2.8 high) in today's two recesses cut 0.8 deeper and 7.7 wide instead of 7.5 (seat y 6.7, 2.7 mm of metal under it instead of 3.5),
 friction under the heads 0.05 as HOLDER-PINHOLE. The outer face is left where it is (y 8.5); the proposal moves it out 1.0 mm, which only adds metal.
+":low1" instead: the proposed shape itself: everything above y 7.2 stands 1.0 mm further out (face y 9.5), seat still y 6.7. The pin is left 12 long (end y 9.0; the proposal's 12.5 ends flush at 9.5).
+":low2": the same with the proposal's pin, 12.5 long, end y 9.5 (0.3 chamfer, bears up to y 9.2). Give preload 2800 there for 2.69 kN: the lower seat makes the screws' grip shorter.
+Loads shotnow, ring: today's design loads from SHOT-RING (docs/ballistics/shot_ring/loads.json `shot_design`; hole.py `dry_ring`), per limb; B<size> in the mesh: that element size at the pin hole's mouth too.
 """
 import hashlib
 import json
@@ -17,6 +20,7 @@ from pathlib import Path
 import numpy as np
 
 from docs.dryfire.clamp_bore.cycle import steps as frd_steps
+from docs.ballistics.shot_ring.hole import LOADS as NOW
 from docs.dryfire.holder import model as M
 from docs.dryfire.holder import run as R
 from docs.dryfire.holder_pinhole import run as P
@@ -30,11 +34,16 @@ ROWS = M.ROOT / "scratch/fs/rear_rows"
 FACE, SINK, HEAD_R, MOUTH_R, HOLE_R, PIN = 8.5, 0.2, 4.0, 4.2, 2.15, "p10fin"
 
 
-LOW = 6.7
+LOW, CUT = 6.7, 7.2
+LONG_PIN = dict(hi=9.2, tip=9.5)
+TODAY = {"shotnow": NOW["shot_design"], "ring": NOW["dry_ring"]}
 
 
-def build(gmsh, gaps, sha, low=False):
+def build(gmsh, gaps, sha, low=False, out=0.0, long_pin=False):
     occ = gmsh.model.occ
+    if long_pin:
+        P.PINS[PIN].update(LONG_PIN)
+        P.C.PINS[PIN] = P.PINS[PIN]
     M.SEATS.update({n: 7.5 for n in M.SEATS})                               # today's part is built first
     P.build(gmsh, gaps, PIN, sha, True, 0.0)
     if low:
@@ -50,6 +59,21 @@ def build(gmsh, gaps, sha, low=False):
     seat = 7.5
     f, r = M.SCREWS["front"], M.SCREWS["rear"]
     top = FACE
+    if out:                                                                 # the outer skin with its rounds moves out, the holder's own section at y 7.2 fills the step
+        slab = lambda a, b: (3, occ.addBox(-90, a, -5, 120, b - a, 60))  # noqa: E731
+        v0 = sum(occ.getMass(*v) for v in hold)
+        up, _ = occ.intersect(hold, [slab(CUT, 12)], removeObject=False)
+        mid, _ = occ.intersect(hold, [slab(CUT - 0.1, CUT)], removeObject=False)
+        area = sum(occ.getMass(*v) for v in mid) / 0.1
+        occ.synchronize()
+        face = [q for q in gmsh.model.getBoundary(mid, oriented=False) if box(q)[1] > CUT - 1e-3]
+        fill = [v for v in occ.extrude(face, 0, out, 0) if v[0] == 3]
+        occ.remove(mid, recursive=True)
+        down, _ = occ.intersect(hold, [slab(-20, CUT)])
+        occ.translate(up, 0, out, 0)
+        hold, _ = occ.fuse(down, fill + up)
+        got = sum(occ.getMass(*v) for v in hold) - v0
+        assert len(hold) == 1 and abs(got - area * out) < 0.5, (len(hold), got, area)
     if low:
         ch = S.RIM
         cut = [(3, occ.addCylinder(x, LOW, 0, 0, 3, 0, 3.85)) for x in (f, r)] + [(3, occ.addBox(f, LOW, 0, 10, 3, 3.85))]
@@ -84,15 +108,21 @@ def build(gmsh, gaps, sha, low=False):
 
 def solve(a):
     load, N, size, *low = a.split(":")
-    hw, _, rim = size.partition("R")
     sha = hashlib.sha256(P.step_of(PIN).read_bytes()).hexdigest()[:12]
-    lc = M.FT.holder_load(R.LOADS[load])
+    size, _, ball = size.partition("B")
+    out = 1.0 if low in (["low1"], ["low2"]) else 0.0
+    if low == ["low2"]:
+        P.PINS[PIN].update(LONG_PIN)
+    lc = dict(zip(("axial_N", "rear_N"), TODAY[load])) if load in TODAY else M.FT.holder_load(R.LOADS[load])
+    hw, _, rim = size.partition("R")
     S.use = lambda k: P.use(k, PIN)
     c, sg = S.case("m_" + PIN, (0.0,), 0.1, lc["axial_N"], lc["rear_N"], int(hw.rstrip("L")) / 100, "RF_" + a.replace(":", "_"), light=hw.endswith("L"), rim=int(rim) / 100)
     x, half = S.DOWELS["dowel middle"], S.R_DH + 1.0
     for s in ("slave", "master"):
         b = c["contacts"][-1][s]["box"]
         b[0][0], b[1][0], b[1][2] = x - half, x + half, half
+        if low == ["low2"]:
+            b[1][1] = FACE + out + 0.1
     for i in (2, 4) if low else ():
         for w, s in (("slave", c["contacts"][i]["slave"]), ("master", c["contacts"][i]["master"]), ("", c["contacts"][i + 1]["slave"]), ("", c["contacts"][i + 1]["master"])):
             if w:
@@ -110,7 +140,9 @@ def solve(a):
         c["fields"].append(f"{int(hw.rstrip('L')) / 100 * 0.7}+0.4*Max(0,Max(Abs(Sqrt((x-({q}))^2+z^2)-3.1)-1.1,Max(6.3-y,0)))")
     if not low:
         c["fields"].append(f"{int(rim) / 100}+0.4*Max(0,Sqrt((x+49.9)^2+(y-8.3)^2+z^2)-0.9)")            # the bridge between countersink and pin hole
-    c["geometry"] = {"py": "docs.screws.rear_flush:build", "args": {"gaps": list(sg), "sha": sha, **({"low": True} if low else {})}}
+    c["geometry"] = {"py": "docs.screws.rear_flush:build", "args": {"gaps": list(sg), "sha": sha, **({"low": True} if low else {}), **({"out": out} if out else {}), **({"long_pin": True} if low == ["low2"] else {})}}
+    if out:                                                                  # the rim behind the rear head, where a shot is worst, is now 1.0 mm further out
+        c["fields"].append(f"{int(rim) / 100}+0.4*Max(0,Sqrt((x+58.35)^2+(y-{FACE + out})^2+(z/2)^2)-0.6)")
     P.loosen(c, P.PINS[PIN]["lo"], 0.0)
     if "mesh" in sys.argv:
         from tools.fe.mesh import build_mesh, faces_or_fail
@@ -121,7 +153,8 @@ def solve(a):
     if low:
         M.SEATS.update({n: LOW for n in M.SEATS})
     d, inp, mesh = M.solve(c, 0.1, M.ALPHA * float(N) / 3100, mats=[M.AL7075, M.AL7075] + [M.STEEL] * 7,
-                           balls=[dict(at=[M.SCREWS["rear"] - M.R_HOLE, LOW if low else 6.45, 0.1], r=0.2, h=int(rim) / 100)], steps=(1.0,) if load == "dry" else (1.0, 0.02))
+                           balls=[dict(at=[M.SCREWS["rear"] - M.R_HOLE, LOW if low else 6.45, 0.1], r=0.2, h=int(rim) / 100)]
+                           + ([dict(at=[S.DOWELS["dowel middle"] + 4.08, M.JOINT + S.CH, 2.9], r=1.0, h=int(ball) / 100)] if ball else []), steps=(1.0,) if load in ("dry", "ring") else (1.0, 0.02))
     row = SR.read(d, inp, mesh, "m_" + PIN, sg, (0.0,))
     X, T, B = mesh.nodes, mesh.tets, mesh.body
     for st, q in zip(frd_steps(inp.with_suffix(".frd"), len(X)), row["steps"].values()):
@@ -129,13 +162,14 @@ def solve(a):
         h = np.unique(T[B == 0])
         zone = {"holder, everywhere": np.ones(len(X), bool), "bridge between countersink and pin hole": (np.abs(X[:, 0] + 49.9) < 0.7) & (X[:, 1] > 6) & (X[:, 2] < 2)}
         for n, x in M.SCREWS.items():
+            zone["pin hole"] = (np.abs(np.hypot(X[:, 0] - S.DOWELS["dowel middle"], X[:, 2]) - S.R_DH) < 0.15) & (X[:, 1] > 3.9)
             zone[n + " countersink"] = (np.hypot(X[:, 0] - x, X[:, 2]) < MOUTH_R + 0.3) & (X[:, 1] > 6.4)
         q["zones"] = {n: dict(MPa=round(float(vm[h[z[h]]].max()), 1), u=round(float(vm[h[z[h]]].max() / 460), 3), at=X[h[z[h]][np.argmax(vm[h[z[h]]])]].round(2).tolist()) for n, z in zone.items()}
         for i, n in enumerate(M.SCREWS):
             j = np.unique(T[B == 2 + 3 * i])
             j = j[(X[j, 1] > 3.9) & (X[j, 1] < 6.0)]
             q["zones"][n + " screw's shank, bending included, no twist"] = dict(MPa=round(float(vm[j].max()), 1))
-    if load == "shot":                                                       # 25 000 shots, holder_pinhole/shots.py's rule for the 7075 holder (Goodman, 338 MPa for 0 -> max)
+    if load.startswith("shot"):                                                       # 25 000 shots, holder_pinhole/shots.py's rule for the 7075 holder (Goodman, 338 MPa for 0 -> max)
         f = [q["STRESS"] for q in frd_steps(inp.with_suffix(".frd"), len(X))]
         h = np.unique(T[B == 0])
         u = (ccx.von_mises(f[1] - f[2]) / 2 / (169.0 / (1 - 169.0 / 529.0)) + ccx.von_mises(0.5 * (f[1] + f[2])) / 529.0)[h]
