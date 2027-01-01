@@ -28,6 +28,11 @@ Pictures in `C:/PX2work/scratch/handle_rear/`; the reading beside them is the co
 - A coloured look at it from four sides: `C:/PX2work/scratch/handle_rear/rear_look.png` (red bow piece, blue bones, purple links, orange handle sides, green middle, pink key). `rear_gap.py` beside it lists the heights.
 - The trimmed plate: `docs/cad/PLATE-TRIM-CAD/SliderBody_MidPlate2.step` on branch `run2/PLATE-TRIM-CAD` (`git show`), if not merged yet.
 
+## His answers to the shapes (1 January; the newest wins over the steps below)
+- 11:40, to three shapes: "In the current version the lower handle flows into the upper handle, in A the bow piece flows into the upper handle but upper handle doesn't flow with the lower handle, need a hybrid".
+- **11:55, to the hybrid: "It still doesn't look right, just take the current version and make the bow piece flow in with upper handle and fill the gap at the lower handle junction".** So: start from today's shape and change only these two places. The bow piece's outer ends carry on from today's handle side; the grip halves fill the gap by carrying on today's surfaces up to today's seam. No swell, no new line; wood, seam and grip curve stay as they are. Edge broken; soft strip hidden in the seam; the wood piece only if it follows today's lines.
+- Show: today and new only, same view as his marked pictures, and one from behind. No long solve before he likes it.
+
 ## Inputs to use, not re-derive
 - Loads, holds and limits of the bow piece and the grip halves: `docs/fe/handle_look/solve.py` and `fe.json`, `docs/handoffs/HANDLE-LOOK.md`, `docs/handoffs/HANDLE-LIP-CAD.md` (halves u 0.71, key 0.75 in the knock: little spare there).
 - Fold: `docs/handles/look/fold.py` (47 positions, exact meshes). Reach of the cutters and set-ups: `docs/handles/look/reach.py`. His edges: `docs/handles/look/his_edges.json`, `run2/lock/6_solidworks.md` (lines of 12-27 and 12-28). Saved shape: `docs/cad/HANDLE-LOOK-CAD/CHANGE_LOG.md`.
