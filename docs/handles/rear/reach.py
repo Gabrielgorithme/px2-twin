@@ -11,13 +11,20 @@ from scipy import ndimage as nd
 from solid_mesh import mesh
 
 name, R, H = sys.argv[1], [float(r) for r in sys.argv[2:]] or [1.0, 2.0], 0.2
-PL = json.load(open("data/cad_exports/2026-12-28_CAD-RESYNC-HANDLE/places.json", encoding="utf-8"))["load_B"]["places"]["HandleBowPiece-1"]
-f = Path("scratch/rear/step/HandleBowPiece.step") if name == "now" else Path(f"scratch/rear/{name}/HandleBowPiece.step")
+import os
+PART = os.environ.get("PART", "HandleBowPiece")                      # another part: in frame B, two set-ups (+y, -y), behind x -284 only
+BOW = PART == "HandleBowPiece"
+PL = json.load(open("data/cad_exports/2026-12-28_CAD-RESYNC-HANDLE/places.json", encoding="utf-8"))["load_B"]["places"][PART + "-1"]
+f = Path(f"scratch/rear/step/{PART}.step") if name == "now" else Path(f"scratch/rear/{name}/{PART}.step")
 m = mesh(f, 2.0, 24)
-if name != "now":                                                    # frame B -> the part's own axes
-    M, o = np.array(PL[:9]).reshape(3, 3).T, np.array(PL[9:12]) * 1e3
+M, o = np.array(PL[:9]).reshape(3, 3).T, np.array(PL[9:12]) * 1e3
+if name != "now" and BOW:                                            # frame B -> the part's own axes
     m.vertices = (m.vertices - o) @ M
+if name == "now" and not BOW:
+    m.vertices = m.vertices @ M.T + o
 lo, hi = m.bounds
+if not BOW:                                                          # the region that changes; the rest of the part stays as it is
+    lo, hi = np.array([-322.0, lo[1], -30.0]), np.array([-250.0, hi[1], 24.0])
 lo, n = lo - 2 * H, np.ceil((hi - lo + 4 * H) / H).astype(int)
 import manifold3d as mf  # noqa: E402
 q = mf.Manifold(mf.Mesh(np.asarray(m.vertices, np.float32), np.asarray(m.faces, np.uint32)))
@@ -31,7 +38,7 @@ for k in range(n[2]):
 out = {"label": "simulated, geometry, 0.2 mm voxels", "part mm3": round(float(S.sum() * H ** 3), 1)}
 for r in R:
     left = ~S
-    for ax, sg in ((0, 1), (1, 1), (1, -1)):
+    for ax, sg in ((0, 1), (1, 1), (1, -1))[0 if BOW else 1:]:
         A = np.moveaxis(S, ax, 0)
         A = A[::-1] if sg > 0 else A                                 # first layer = nearest the spindle
         shade = np.logical_or.accumulate(A, axis=0)
@@ -49,5 +56,5 @@ for r in R:
     s = sorted(((round(float((L[b] == i + 1).sum() * H ** 3), 2), [[round(float(lo[a] + b[a].start * H), 1), round(float(lo[a] + b[a].stop * H), 1)] for a in range(3)]) for i, b in enumerate(w)), key=lambda t: -t[0])
     out[f"cutter radius {r}: left standing mm3"] = round(sum(t[0] for t in s), 2)
     out[f"cutter radius {r}: where (mm3, x y z ranges, part axes)"] = [t for t in s if t[0] > 0.05][:12]
-json.dump(out, open(f"docs/handles/rear/reach_{name}.json", "w", encoding="utf-8", newline="\n"), indent=1)
-print(name, json.dumps(out, indent=0))
+json.dump(out, open(f"docs/handles/rear/reach_{name}{"" if BOW else "_" + PART}.json", "w", encoding="utf-8", newline="\n"), indent=1)
+print(name, PART, json.dumps(out, indent=0))

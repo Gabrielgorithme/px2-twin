@@ -2,12 +2,13 @@
 import sys,pickle,numpy as np,pyvista as pv
 from pathlib import Path
 M=pickle.load(open("scratch/rear/m/scene.pkl","rb"))
-WOOD=("HandleWood","HandleCheek"); BLACK=("HandleSeal","M2.5","M3","M4","M5","M6","LoadCable"); STEEL=("HandlePin","Dowel")
+WOOD=("HandleWood","HandleCheek"); BLACK=("M2.5","M3","M4","M5","M6","LoadCable"); STEEL=("HandlePin","Dowel")
 COL={"HandleBowPiece":"#d9443a","HandleBone":"#3f78d6","HandleWoodInlay":"#c98a4b","HandleSeal":"#222222","HandleLink":"#9a6fd0","HandleLeft":"#e0a030","HandleRight":"#e0a030","HandleMiddle":"#3aa055","HandleKey":"#d97aa5","SliderBody_MidPlate2":"#7fd6d6"}
 def color(n,code):
     if code:
         for k,c in COL.items():
             if n.startswith(k): return c
+    if n.startswith("HandleSeal"): return "#70757e"
     if n.startswith(WOOD): return "#8a5a36"
     if n.startswith(BLACK): return "#2b2e33"
     if n.startswith(STEEL): return "#b9b3a8"
@@ -20,6 +21,7 @@ V={"his":((-420,110,-70),(-312,12,3),(0,0,1),22),
    "side":((-310,330,-8),(-310,0,-8),(0,0,1),22),
    "below":((-390,90,-150),(-312,8,0),(0,0,1),22),
    "seam":((-345,120,-45),(-300,14,0),(0,0,1),22),
+   "close":((-372,128,-62),(-303,15,-2),(0,0,1),22),
    "full":((-520,260,60),(-290,0,-40),(0,0,1),30)}
 def load(swap=None):
     o={n:pv.PolyData.from_regular_faces(v,f) for n,(v,f) in M.items()}

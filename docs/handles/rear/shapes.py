@@ -1,5 +1,6 @@
 """HANDLE-REAR-LOOK: the rear of the folding handle drawn as one, three characters -> scratch/rear/<name>/*.step (frame B), *.stl.
 flow: one round line (R 60) under the handle that runs into the bow piece's own low side without a corner; grip halves swell up to it.  wedge: a short round, then one straight line on through the bow piece.  slim: the line of flow, bow piece slimmed to two round ends.
+hybrid (Gabriel 01-01): line and bow piece of flow; one skin through the seam from the grip half to the handle side, and the wood's rear edge runs on across the seam and sweeps back to the bow piece, metal behind it.
 Frame B mm. Changed: HandleBowPiece, HandleBone L/R, HandleLeft/Right, HandleCheek L/R, HandleMiddle, SliderBody_MidPlate2, HandleWood L/R (tip only).
 Run: PYTHONPATH=scratch/ocp python docs/handles/rear/shapes.py flow|wedge|slim [part ...]"""
 import json
@@ -22,13 +23,16 @@ _F = json.load(open("docs/handles/rear/flank.json", encoding="utf-8"))
 TOP = 7.1                                                                               # above this the side is flat, half-width 23.45
 
 
+TAU, OVER = (1.2, 0.7) if sys.argv[1:2] == ["hybrid"] or "joint" in sys.argv[0] and "hybrid" in sys.argv else (2.0, 0.0)      # hybrid: narrows from x -290 at the rate today's wood does; flat wall carried 0.7 higher, over a 0.2 dip in today's
+
+
 def cheek(x):
     """section of the handle's low outside at x: as read at -290, goes on narrowing for 2 to 3 mm and smooths out, then stays"""
     f = np.clip((XF - x) / 5, 0, 1)
     f = f * f * (3 - 2 * f)
     h, a = np.array(_F["read"][:9]).T                                                   # read, height 0 to 7.1
     sm = 23.45 - 3.82 * (1 - h / TOP) ** 1.45                                           # smooth rows, within 0.15 of the read ones
-    in_ = 0.7 * (1 - h / TOP) ** 1.5 * (1 - np.exp((x - XF) / 2))
+    in_ = 0.7 * (1 - h / TOP) ** 1.5 * (1 - np.exp((x - XF) / TAU))
     y = (1 - f) * a + f * sm - in_
     y[-1] = 23.45
     return list(zip(h, y))
@@ -107,15 +111,15 @@ def flank(sh):
     for x in XS:
         z0 = sh.S(x)
         p = [V(x, y + Y0, z0 + z) for z, y in cheek(x)]
-        q = [V(x, CHEEK[-1][1] + Y0, z0 + CHEEK[-1][0]), V(x, 5 + Y0, z0 + CHEEK[-1][0]), V(x, 5 + Y0, z0), p[0]]
-        w.append(b.Wire([b.Edge.make_spline(p), b.Edge.make_line(q[0], q[1]), b.Edge.make_line(q[1], q[2]), b.Edge.make_line(q[2], q[3])]))
+        q = [V(x, CHEEK[-1][1] + Y0, z0 + CHEEK[-1][0] + OVER), V(x, 5 + Y0, z0 + CHEEK[-1][0] + OVER), V(x, 5 + Y0, z0), p[0]]
+        w.append(b.Wire([b.Edge.make_spline(p)] + ([b.Edge.make_line(p[-1], q[0])] if OVER else []) + [b.Edge.make_line(q[0], q[1]), b.Edge.make_line(q[1], q[2]), b.Edge.make_line(q[2], q[3])]))
     return b.Solid.make_loft(w, False)
 
 
 def below(sh):
     """everything lower than the flank's top line, behind x -290"""
     xs = np.linspace(XF, -322, 17)
-    return prism_xz([(x, sh.S(x) + CHEEK[-1][0]) for x in xs] + [(-322, -12), (XF, -12)], 5 + Y0, 40)
+    return prism_xz([(x, sh.S(x) + CHEEK[-1][0] + OVER) for x in xs] + [(-322, -12), (XF, -12)], 5 + Y0, 40)
 
 
 def front_of_face(u=0.0):
@@ -153,6 +157,9 @@ def handle_sides(sh):
 
     d = Path("scratch/rear") / sh.name / "tool"                     # the tools, for sides_mesh.py
     d.mkdir(exist_ok=True)
+    if sh.name == "hybrid":
+        we = wood_edge(sh)
+        box_, box = box, lambda y, z0=-12, z1=30: box_(y, z0, z1) if y < 17 else box_(y, z0, z1) - we
     for k, q in {"E": flank(sh), "front": front_of_face(), "low": low, "wood": box(17.15, -12, 5.6) + box(20.05, 5.6) + more(17.15), "metal": box(10.55), "plate": box(7.55)}.items():
         b.export_step(q, str(d / f"{k}.step"))
     for s, n in ((1, "Left"), (-1, "Right")):
@@ -174,6 +181,78 @@ WIDE = [(-290.0, 18.7), (-293.0, 18.35), (-297.0, 18.15), (-301.0, 18.0), (-305.
 ROOT, EDGE = -15.0, -290.49                                                              # the swell melts in here; the wood's own rear edge at that height
 
 
+def wood_edge(sh):
+    """hybrid: rear edge of the wood above the seam: leaves the grip wood's edge upright, sweeps back, meets the bow's face square. Region behind and below it"""
+    c = np.array([-290.49, -3.0]), np.array([-290.49, 1.2]), None, np.array(sh.end) + 4.6 * U
+    p0, p1, p3 = c[0], c[1], c[3]
+    p2 = p3 - 13.0 * N
+    t = np.linspace(0, 1, 15)[:, None]
+    q = (1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t * t * p2 + t ** 3 * p3
+    e = q[-1] + 8 * N
+    w = b.Wire([b.Edge.make_line(V(q[0][0], 5, -12), V(q[0][0], 5, q[0][1])), b.Edge.make_spline([V(x, 5, z) for x, z in q], tangents=[V(0, 0, 1), V(N[0], 0, N[1])]),
+                b.Edge.make_line(V(q[-1][0], 5, q[-1][1]), V(e[0], 5, e[1])), b.Edge.make_line(V(e[0], 5, e[1]), V(e[0], 5, -12)), b.Edge.make_line(V(e[0], 5, -12), V(q[0][0], 5, -12))])
+    return b.Solid.extrude(b.Face(w), V(0, 40, 0))
+
+
+REAR = -313.7                                                        # 1.0 in front of the long links' sweep
+_T = (0, .1, .2, .32, .45, .6, .75, .88, 1.0)
+
+
+def under(sh, x):
+    """hybrid: section of the grip half's skin at x, as (z, half-width): the handle side's own skin carried on below the seam, then in to the half's flat side; at x -290 the grip wood's outline"""
+    f = np.clip((-296.0 - x) / 10.5, 0, 1)
+    root = ROOT + 4.2 * f * f * (3 - 2 * f)                          # over the key's low bar, as in shoulder()
+    S, c = sh.S(x), np.array(cheek(x))
+    y1, m1, L = c[0, 1], np.polyfit(c[:3, 0], c[:3, 1], 2)[1], S - root
+    t = np.array(_T)
+    top = y1 * (3 * t ** 2 - 2 * t ** 3) + 9.15 * (1 - 3 * t ** 2 + 2 * t ** 3) + m1 * L * (t ** 3 - t ** 2)
+    wz, wy = np.array(WOOD[::-1]).T
+    wood = np.interp(-15 + 12.0 * t, [-15, *wz, -3.0], [9.15, *wy, 19.2])
+    g = np.clip((XF - x) / 9, 0, 1)
+    g = g * g * (3 - 2 * g)
+    y = g * top + (1 - g) * wood
+    up = [(S + h, g * v + (1 - g) * (19.2 + 1.0 * h)) for h, v in c[1:3]]
+    return [(root + L * k, v) for k, v in zip(t, y)] + up
+
+
+def shoulder_hybrid(sh, full=False):
+    """one skin with the handle side; full: up to the seam's upper face, for the strip"""
+    w = []
+    for x in [*XS[:-2], -313.0, -316.0]:
+        k = under(sh, x)
+        w.append(b.Wire([b.Edge.make_spline([V(x, v + Y0, z) for z, v in k]), *[b.Edge.make_line(V(x, *i), V(x, *j)) for i, j in
+                 (((k[-1][1] + Y0, k[-1][0]), (6 + Y0, k[-1][0])), ((6 + Y0, k[-1][0]), (6 + Y0, k[0][0])), ((6 + Y0, k[0][0]), (k[0][1] + Y0, k[0][0])))]]))
+    s = b.Solid.make_loft(w, False)
+    # rear wall: sweeps from the half's side up to the bow piece's low corner, upright to the cutter
+    zt = sh.S(REAR)
+    a = [V(REAR - 0.3, 3, zt + 3), V(REAR, 3, zt - .4), V(-312.35, 3, -4.0), V(-312.0, 3, -7.0), V(-313.1, 3, -9.5), V(-316.0, 3, -10.75)]      # its foot runs out level on the half's own top, no notch
+    f = b.Wire([b.Edge.make_spline(a), b.Edge.make_line(a[-1], V(-325, 3, -10.75)), b.Edge.make_line(V(-325, 3, -10.75), V(-325, 3, zt + 3)), b.Edge.make_line(V(-325, 3, zt + 3), a[0])])
+    s = one(s - b.Solid.extrude(b.Face(f), V(0, 30, 0)))
+    edge = [e for e in s.edges() for q in [e.bounding_box()] if q.max.Y - q.min.Y > 4 and q.max.X < -304 and q.max.Z - q.min.Z > 5]
+    for R in (2.5, 2.2, 2.0, 1.8, 1.5, 1.2, 1.0):
+        try:
+            k = s.fillet(R, edge)
+            if k.is_valid:
+                s = k
+                print("   rear corner R", R)
+                break
+        except Exception:
+            continue
+    else:
+        print("   rear corner NOT rounded", len(edge))
+    xs = np.linspace(XF, -318, 29)
+    s = one(s & prism_xz([(x, sh.S(x) - (0 if full else GAP)) for x in xs] + [(-318, -20), (XF, -20)], 4, 40))
+    return s - key_room()
+
+
+def key_room():
+    # the key's room (ends at 7.0 either side) stays: the window in the lip, 0.3 deeper than the key
+    f = b.Face(b.Wire.make_polygon([V(x, 4 + Y0, z) for x, z in ((-307.95, -7.6), (-307.35, -4.4), (-305.9, -3.95), (-290.9, -7.1), (-289.0, -7.1), (-289.0, -12.95), (-292.5, -12.95), (-306.9, -9.55))], close=True))
+    f = f.fillet_2d(1.1, [v for v in f.vertices() if v.X < -306.5 or v.X > -290])
+    key = b.Solid.extrude(f, V(0, 3.3, 0))
+    return key + prism_xz([(-325, 0.0), (-285, 0.0), (-285, 12), (-325, 12)], 4, 7.95)
+
+
 def shoulder(sh):
     """the grip half's swell: today's wood outline at x -290 carried back, its top 0.4 under the handle's line, one round at the rear; melts into the half's side at z -15"""
     w = []
@@ -189,7 +268,7 @@ def shoulder(sh):
     s = b.Solid.make_loft(w, False)
     # the key's room (ends at 7.0 either side) stays: the window in the lip, 0.3 deeper than the key
     key = prism_xz([(-307.95, -7.6), (-307.35, -4.4), (-305.9, -3.95), (-290.9, -7.1), (-289.5, -7.6), (-289.5, -12.95), (-292.5, -12.95), (-306.9, -9.55)], 4 + Y0, 7.3 + Y0)
-    return s - key - prism_xz([(-325, -0.35), (-285, -0.35), (-285, 12), (-325, 12)], 4, 7.95)      # and 0.5 beside the body's middle (7.4)
+    return s - key - prism_xz([(-325, 0.0), (-285, 0.0), (-285, 12), (-325, 12)], 4, 7.95)      # and 0.5 beside the body's middle (7.4); floor level with the lip, so the cutter gets there from inside
 
 
 INLAY = [(-272.7, -5.7), (-253.2, -5.7), (-254.2, -9.5), (-255.7, -14.0), (-256.4, -20.6), (-264.6, -21.4), (-274.8, -13.0)]
@@ -235,14 +314,16 @@ def seal(sh, swell, wood, t=1.4, w=2.0):
     bed = []
     for q in (swell, wood):
         k = q & up
-        bed += [v for v in (k - k.moved(b.Location((0, -w, 0)))).solids() if v.volume > 1.0]
+        keep = k.moved(b.Location((0, -w, 0))) & q.moved(b.Location((0, -w, t / 2))) & q.moved(b.Location((0, -w, t)))      # inner wall straight up, not leaning out over the bed: the cutter comes from the side
+        bed += [v for v in (k - keep).solids() if v.volume > 1.0]
     strip = [v + v.moved(b.Location((0, 0, GAP))) for v in bed]
     return bed, strip
 
 
 def halves(sh):
     o = {}
-    S_ = shoulder(sh)
+    S_ = shoulder_hybrid(sh) if sh.name == "hybrid" else shoulder(sh)
+    soft = sh.name in ("flow", "hybrid")
     for s, n in ((1, "Left"), (-1, "Right")):
         tip = prism_xz([(-300, ROOT), (EDGE, ROOT), (XF, -9), (XF, 0), (-300, 0)], 5, 40)   # the wood's thin tip gives way to the metal
         w = part("HandleWood" + n) - side(tip, s)
@@ -252,12 +333,12 @@ def halves(sh):
             bone = lever_side(bone)
         o["HandleBone" + n] = one(bone + (side(S_, s) - o["HandleWood" + n]))
         if s > 0:
-            if sh.name == "flow":                                    # the two ideas, each can be left out
+            if soft:                                    # the two ideas, each can be left out
                 i = inlay()
                 o["HandleBone" + n], o["HandleWoodInlay"] = one(o["HandleBone" + n] - (i + i.moved(b.Location((0, 1.0, 0))))), i
-        if sh.name == "flow":
+        if soft:
             m = lambda q: side(q, s)
-            bed, strip = seal(sh, S_, b.Compound([m(q) for q in o["HandleWood" + n].solids()]))
+            bed, strip = seal(sh, S_, b.Compound([m(q) for q in o["HandleWood" + n].solids()]), 0.6 if sh.name == "hybrid" else 1.4)
             for v in bed:
                 o["HandleBone" + n] = one(o["HandleBone" + n] - m(v))
                 o["HandleWood" + n] = b.Compound([q for q in (o["HandleWood" + n] - m(v)).solids() if q.volume > 5])
