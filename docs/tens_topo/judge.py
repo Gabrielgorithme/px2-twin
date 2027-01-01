@@ -1,0 +1,221 @@
+"""TENS-TOPO: a new shape of the Tensioner judged as today's bar was: pulled slowly with knob and screw in contact, ringing in 29 dry fires, 30 ordinary shots. Simulated on assumed loads.
+
+The solves are knob_b's (model.py: contact; ring.py: glued joint, 30 natural shapes, riser's lip); only the bar is another STEP, and the whole bar is read, not today's known spots.
+Needs the histories in scratch/settle (shot_swing, shot_ring), as docs/dryfire/knob_look/ring.py and shotcount.py say.
+
+    python -m docs.tens_topo.judge plain <shape> ...            quick, linear: post and plain forces (simple.py), for choosing
+    python -m docs.tens_topo.judge contact <shape>[_fine] ...   5050 N, knob and screw in contact
+    python -m docs.tens_topo.judge ring <shape>[_fine] ...      solve; then ringpost and shot with the same names
+-> judge.json. <shape>: a name in SHAPES"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+
+import numpy as np
+
+from docs.tens_topo import build as B
+from docs.tens_topo import simple as P
+
+OUT = B.HERE / "judge.json"
+REPO, S = B.G.REPO, B.S
+SHAPES = {"today": "docs/dryfire/knob_b/Tensioner_B.step", "slim": "docs/tens_topo/result/Tensioner_slim.step"}
+# where the mesh is refined beside today's spots: (x, y, z), radius, size coarse, size fine
+HOT: dict[str, list] = {"today": [], "slim": []}
+
+
+def split(name):
+    return name.removesuffix("_fine"), name.endswith("_fine")
+
+
+def sha(shape):
+    return hashlib.sha256((REPO / SHAPES[shape]).read_bytes()).hexdigest()[:16]
+
+
+def half(gmsh, shape):
+    """The +y half, frame B, its hole as drawn."""
+    occ = gmsh.model.occ
+    w = [e for e in occ.importShapes(str(REPO / SHAPES[shape])) if e[0] == 3]
+    occ.affineTransform(w, B.AFFINE)
+    w = occ.intersect(w, [(3, occ.addBox(-260, B.YM, 0, 100, 65, 40))])[0]
+    if len(w) != 1:
+        raise RuntimeError(f"{shape}: {len(w)} pieces")
+    return w
+
+
+def spots(shape, f):
+    return [dict(at=list(a), r=r, h=h1 if f else h0) for a, r, h0, h1 in HOT[shape]]
+
+
+def save(kind, name, v):
+    d = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"label": "simulated on assumed loads; MPa; u against 460 in a dry fire, 338 in shots"}
+    d.setdefault(kind, {})[name] = v
+    OUT.write_text(json.dumps(d, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
+
+
+def peaks(X, v, mask, n=8, apart=4.0):
+    """The n highest places, `apart` mm from each other."""
+    i, o = np.flatnonzero(mask), []
+    i = i[np.argsort(-v[i])]
+    for k in i[:20000]:
+        if all(np.linalg.norm(X[k] - q) > apart for _, q in o):
+            o.append((v[k], X[k]))
+            if len(o) == n:
+                break
+    return [[round(float(a), 1), q.round(1).tolist()] for a, q in o]
+
+
+def places(X):
+    """The bar in regions, without the faces the mount is held by (behind x -228) and split at the knob."""
+    x, y, z = X.T
+    r = np.hypot(x - S[0], y - S[1])
+    far, corner = r > 13.5, (x > -228) & (x < -213.5) & (y > 8) & (y < 24)
+    low = z < 18.6
+    return {"corner, low": corner & low, "corner, top": corner & ~low & (x > -226), "middle": far & ~corner & (x > -228) & (y < 15),
+            "arm, low": far & ~corner & (y >= 15) & (z < 14), "arm, top": far & ~corner & (y >= 15) & (z >= 14), "round the knob": ~far}
+
+
+# ---- plain: the post and plain forces of simple.py
+def plain_geometry(gmsh, shape, sha=""):
+    occ = gmsh.model.occ
+    w = occ.fuse(half(gmsh, shape), B.keep_knob(occ, 1))[0]
+    occ.synchronize()
+    P.M.one(w, "bar")
+
+
+def plain_case(name, pull, up):
+    shape, f = split(name)
+    c = P.case(f"post_side_{pull}_{up}" + ("_fine" if f else ""))
+    c["name"] = f"TTJ_{name}_{pull}_{'m' if up < 0 else ''}{abs(up)}"
+    c["geometry"] = {"py": "docs.tens_topo.judge:plain_geometry", "cache_tag": "j1", "args": dict(shape=shape, sha=sha(shape))}
+    c["h"], c["refine"] = (1.6 if f else 2.0), [b for b in c["refine"] if b["h"] > 0.45 or f] + spots(shape, f)
+    return c
+
+
+def plain(name):
+    from tools import fe
+    from tools.fe.case import settings
+    row = {}
+    for what, pull, up in (("dry fire, level", 5050, 0), ("arm swings up", 5050, 160), ("arm swings down", 5050, -60), ("shot", 1520, 140)):
+        c = plain_case(name, pull, up)
+        r = fe.solve(c, where="winder", timeout_s=1500, quiet=True)
+        f = np.load(settings()["cache"] / r["key"] / "fields.npz")
+        X, v = f["nodes"], P.vm(f["stress"])
+        knob = (np.hypot(*(X[:, :2] - S).T) < 8.4) & (X[:, 2] > 19.5)
+        ok = (X[:, 0] > -228) & ~((abs(X[:, 1] - 10.5) < 0.6) & (X[:, 0] < -224)) & ~((np.hypot(*(X[:, :2] - S).T) < 9.6) & (X[:, 2] > 18.9))
+        row[what] = dict(sink_mm=round(float(-f["disp"][knob][:, 2].mean()), 3), move_mm=f["disp"][knob].mean(0).round(3).tolist(), nodes=len(X), key=r["key"], highest=peaks(X, v, ok))
+        print(name, what, row[what], flush=True)
+    save("plain", name, row)
+
+
+# ---- contact: knob_b/model.py with this bar
+def contact_geometry(gmsh, shape, sha="", **g):
+    from docs.dryfire.knob_b import model as K
+    old, K.M.bar = K.M.bar, lambda q: half(q, shape)
+    try:
+        K.knob(gmsh, **g)
+    finally:
+        K.M.bar = old
+
+
+def contact(name):
+    from docs.dryfire.knob_b import model as K
+    from tools import fe
+    shape, f = split(name)
+    c = K.case("P_fine" if f else "P")
+    a = dict(c["geometry"]["args"], shape=shape, sha=sha(shape))
+    c["name"], c["geometry"] = f"TTC_{name}", {"py": "docs.tens_topo.judge:contact_geometry", "cache_tag": "j1", "args": a}
+    c["refine"] = c["refine"] + spots(shape, f)
+    r = fe.solve(c, where="winder", timeout_s=5400, quiet=True)
+    t, q = K.T.sc.increments(r)[-1]
+    X, v = q["nodes"], q["vm"]
+    on = [np.isin(np.arange(len(X)), np.unique(q["tets"][q["body"] == b])) for b in range(3)]
+    ok = on[0] & ~((abs(X[:, 1] - 10.5) < 0.6) & (X[:, 0] < -224)) & (X[:, 0] > -228)
+    row = dict(key=r["key"], load_fraction=t, nodes=len(X), equilibrium_error_pct=r["reaction_audit"].get("equilibrium_error_pct"), warnings=r["warnings"],
+               knob_moves_mm=q["disp"][on[1]].mean(0).round(3).tolist(), places={k: peaks(X, v, ok & m, 3) for k, m in places(X).items()},
+               element_mean_round_the_knob=K.edge(q, 0, 460), knob=peaks(X, v, on[1], 2), screw=peaks(X, v, on[2] & ~on[1], 2))
+    save("contact", name, row)
+    print(name, json.dumps(row, default=float), flush=True)
+
+
+# ---- ringing and shots: knob_b/ring.py with this bar
+def ring_module():
+    from docs.dryfire.knob_b import ring as R
+    return R
+
+
+def ring(name):
+    import gmsh
+    K = ring_module()
+    R, M = K.R, K.B.M
+    shape, f = split(name)
+    gmsh.initialize()
+    gmsh.option.setNumber("General.Terminal", 0)
+    gmsh.option.setNumber("General.NumThreads", 4)
+    try:
+        contact_geometry(gmsh, shape, **K.geo("B"))
+        X, T, b = R.Mo.grab(gmsh, 3.2, [(a, 2.0, 1.6) for a, _ in M.SPOTS.values()] + [(p, 1.7, 0.2 if f else 0.35) for p in R.LOWEDGE] + [(R.TOP, 2.0, 0.5), ((-201.1, 12.2, 18.9), 1.5, 0.5), ([*S, 20.0], 10.0, 1.1), ([*S, 12.0], 7.0, 1.0)]
+                            + [(q["at"], q["r"], q["h"]) for q in spots(shape, f)])
+    finally:
+        gmsh.finalize()
+    vol = np.abs(np.linalg.det(X[T[:, 1:4]] - X[T[:, :1]])) / 6
+    n = "TT_" + name
+    np.savez(R.HERE + f"mesh_{n}.npz", nodes=X, tets=T, body=b, hl=0.2 if f else 0.35)
+    print(n, "nodes", len(X), "bar, g a side", round(vol[b == 0].sum() * 2.81e-3, 2), flush=True)
+    K.deck(n)
+    R.run(n + "_lip")
+
+
+def ring_case(name, shift=1.0, make=None):
+    c = (make or ring_module().R.Case)(name if name.startswith("Bown") else "TT_" + name, "lip")
+    c.w, c.fr, c.G = c.w * shift, c.fr * shift, c.G * shift**2    # the static share of each natural shape, G / w^2, stays
+    c.Z = {k: m & c.arm for k, m in places(c.X).items()}
+    return c
+
+
+def ringpost(name):
+    R = ring_module().R
+    row = {}
+    for s in (1.0, 0.97, 1.03):
+        c = ring_case(name, s)
+        for what, z, d in (("2 %, level", .02, 0), ("2 %, 0.5 deg down", .02, .0087), ("2 %, 0.5 deg up", .02, -.0087), ("5 %, level", .05, 0)):
+            if s != 1 and z != .02:
+                continue
+            row[k := what + (f", frequencies x{s:g}" if s != 1 else "")] = R.ringing(c, z, d)
+            print(name, k, {p: (v["u"], v["at"]) for p, v in row[k].items()}, flush=True)
+        if s == 1:
+            row["Hz"], row["nodes"], row["knob_z_per_kN"] = c.fr[:5].round().tolist(), len(c.X), [round(float(c.Us[k][c.kn, 2].mean() * 1000), 4) for k in (0, 1)]
+    row["worst u"] = {t: max((v["u"], k, p) for k, q in row.items() if isinstance(q, dict) and ("x0" in k or "x1" in k) == (t != "as solved") for p, v in q.items() if isinstance(v, dict)) for t in ("as solved", "3 % off")}
+    print(name, row["worst u"], flush=True)
+    save("ring", name, row)
+
+
+def shot(name):
+    from docs.dryfire.knob_look import shotcount as SC
+    row = {}
+    part = REPO / f"scratch/tens_topo/shot_{name}.json"
+    for where in ("the bar", "round the knob"):
+        for s in (1.0, 0.97, 1.03) if where == "the bar" else (1.0,):
+            old = SC.R.Case
+
+            def case(_, hold, s=s, where=where, old=old):
+                c = ring_case(name, s, old)
+                near = c.Z["round the knob"]
+                c.Z = {"corner_low": near if where != "the bar" else np.logical_or.reduce(list(c.Z.values())) & ~near}
+                return c
+            SC.R.Case = case                                     # its count, on these nodes
+            SC.OUT = part
+            part.unlink(missing_ok=True)
+            try:
+                SC.main([name])
+            finally:
+                SC.R.Case = old
+            row[where + (f", frequencies x{s:g}" if s != 1 else "")] = json.loads(part.read_text(encoding="utf-8"))[name]
+            print(name, where, s, row[where + (f", frequencies x{s:g}" if s != 1 else "")], flush=True)
+    save("shot", name, row)
+
+
+if __name__ == "__main__":
+    for q in sys.argv[2:]:
+        globals()[sys.argv[1]](q)

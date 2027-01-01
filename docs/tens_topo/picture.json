@@ -1,0 +1,5 @@
+{"title": "Cable bar: draft", "columns": [
+ {"name": "Today", "mesh": "today", "lines": [["79 g", ""], ["92 % of its limit", "bad"], ["2 set-ups", ""]]},
+ {"name": "Computer's shape", "mesh": "today", "lines": [["- g", ""], ["- % of its limit", ""]]},
+ {"name": "One you can mill", "mesh": "today", "lines": [["- g", ""], ["- % of its limit", ""]]}],
+ "on_the_bow": "today", "bow": "The one you can mill, on the bow", "foot": "By calculation, nothing tested."}
