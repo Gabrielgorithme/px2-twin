@@ -1,0 +1,161 @@
+{
+ "label": "simulated poses on the CAD mesh",
+ "mesh": "px2_2027-01-01",
+ "build": "p2_sized",
+ "raw|close|PlateSliderV3#1": [
+  [
+   0.496,
+   [
+    -148.94,
+    4.4,
+    24.81
+   ],
+   false
+  ],
+  46
+ ],
+ "raw|close|PlateSliderV3_M#1": [
+  [
+   0.496,
+   [
+    -148.94,
+    -4.4,
+    24.81
+   ],
+   false
+  ],
+  46
+ ],
+ "raw|pull_away|PlateSliderV3#1": [
+  [
+   1.877,
+   [
+    -181.1,
+    4.97,
+    24.81
+   ],
+   true
+  ],
+  64
+ ],
+ "raw|pull_away|PlateSliderV3_M#1": [
+  [
+   1.877,
+   [
+    -181.1,
+    -4.97,
+    24.81
+   ],
+   true
+  ],
+  64
+ ],
+ "page|close|PlateSliderV3#1": [
+  [
+   -0.387,
+   [
+    -153.01,
+    6.78,
+    25.5
+   ],
+   false
+  ],
+  93
+ ],
+ "page|close|PlateSliderV3_M#1": [
+  [
+   -0.384,
+   [
+    -162.02,
+    -6.77,
+    25.5
+   ],
+   false
+  ],
+  95
+ ],
+ "page|pull_away|PlateSliderV3#1": [
+  [
+   -0.388,
+   [
+    -184.95,
+    6.73,
+    25.5
+   ],
+   false
+  ],
+  124
+ ],
+ "page|pull_away|PlateSliderV3_M#1": [
+  [
+   -0.385,
+   [
+    -184.95,
+    -6.73,
+    25.5
+   ],
+   false
+  ],
+  124
+ ],
+ "string_on_tooth_mm": 1.336,
+ "groove_flat_proud_mm": 0.0285,
+ "cable_end_off_disc_mm": 0.0,
+ "cable_end_moved_mm": 1.18,
+ "cable_in_cam_after_shot_mm": {
+  "old": [
+   1.077,
+   [
+    -78.09,
+    136.02,
+    21.29
+   ],
+   false
+  ],
+  "new": [
+   0.014,
+   [
+    -78.76,
+    136.88,
+    21.29
+   ],
+   false
+  ]
+ },
+ "page|trigger_pull|NutV2#1": [
+  [
+   -0.173,
+   [
+    -183.12,
+    2.81,
+    24.98
+   ],
+   false
+  ],
+  188
+ ],
+ "page|release|NutV2#1": [
+  [
+   1.695,
+   [
+    -180.35,
+    2.25,
+    25.0
+   ],
+   true
+  ],
+  208
+ ],
+ "page|launch|NutV2#1": [
+  [
+   1.164,
+   [
+    -177.16,
+    1.72,
+    25.0
+   ],
+   true
+  ],
+  217
+ ]
+}

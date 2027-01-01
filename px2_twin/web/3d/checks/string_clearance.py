@@ -16,6 +16,10 @@ Inside is the winding number of the merged mesh (`closed_mesh`, `worst_depth`). 
 TEST-TRUTH (12-22) the raw GLB mesh had to be watertight; no GLB node is (each face carries its own vertices), so every
 depth was capped at r.
 
+The answer asked from the server is the one the 3D view plays (smooth, with the ring-down; cycle.js). The raw answer (--raw)
+draws the string while the nut takes over on other lines, up to 1.9 mm inside the slider plates, that nobody sees (STRING-RUB).
+A contact that is meant to be there is listed with its reason (WANTED), only as deep as that reason explains.
+
     python -m px2_twin.web.3d.checks.string_clearance --payload scratch/payload.json --out audit_out/string_clearance.json
     python -m px2_twin.web.3d.checks.string_clearance --url http://127.0.0.1:8794   (asks the server for the answer)
 
@@ -93,6 +97,12 @@ def _closest_on_triangles(p: np.ndarray, A: np.ndarray, B: np.ndarray, C: np.nda
 
 
 CAD_BOLT = re.compile(r"Bolt_B\d+|BoltFletch")  # the CAD's own bolt: the viewer hides it (animate.js hideCadBolt), shot.js draws the bolt
+# Contacts that belong there: (role, part node, deepest the reason explains in mm, reason). Deeper, or with the cord's centre
+# inside the part, the group stays unexplained. The list hides nothing and does not touch --tol (STRING-RUB).
+WANTED = [
+    ("cable_secondary", re.compile(r"(Mirror)?LeftCam#"), 0.03,
+     "the cable lies on its groove's floor; the mesh's flats across the R1.5 groove stand up to 0.029 mm proud of the round"),
+]
 OPEN_TOL = 0.05  # how far from a whole number the winding number may be before "inside" is called unknown
 
 
@@ -165,8 +175,14 @@ def drawn_cable(pts: np.ndarray, K: np.ndarray, eye: dict, n: int = 90) -> np.nd
     return np.vstack([F, ring, F, np.asarray(pts, float)[1:]])
 
 
-def fetch(url: str, build: str = "p2_pick") -> dict:
-    body = json.dumps({"build": build, "n": 241, "include_shapes": True}).encode()
+def wanted(role: str, node: str, depth: float, centre_inside: bool | None) -> str | None:
+    """The reason a contact is meant to be there, or None."""
+    return next((why for ro, nd, top, why in WANTED if ro == role and nd.match(node) and depth <= top and centre_inside is False), None)
+
+
+def fetch(url: str, build: str = "p2_pick", raw: bool = False) -> dict:
+    """The timeline answer the 3D view plays; raw: without its display layer and ring-down."""
+    body = json.dumps({"build": build, "n": 241, "include_shapes": True, "smooth": not raw, "ringdown": not raw}).encode()
     for _ in range(200):
         r = urllib.request.urlopen(urllib.request.Request(f"{url}/api/twin/timeline", data=body, headers={"Content-Type": "application/json"}), timeout=600)
         if r.status == 202:
@@ -182,6 +198,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--payload")
     ap.add_argument("--url")
+    ap.add_argument("--raw", action="store_true", help="ask for the raw answer, not the one the 3D view plays")
     ap.add_argument("--build", default="p2_pick", help="the answer asked from the server, and whose cable eye is drawn")
     ap.add_argument("--mesh", default=None, help="mesh set (default: the one the build is shown with)")
     ap.add_argument("--d-mm", type=float, default=None, help="draw every string at this diameter (default: string_spec)")
@@ -189,7 +206,7 @@ def main(argv=None) -> int:
     ap.add_argument("--tol", type=float, default=0.02, help="depth below this is a touch, not a clash (mm)")
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
-    P = json.loads(Path(a.payload).read_text()) if a.payload else fetch(a.url, a.build)
+    P = json.loads(Path(a.payload).read_text()) if a.payload else fetch(a.url, a.build, a.raw)
     index = json.loads((REPO / "px2_twin/web/3d/meshes/index.json").read_text(encoding="utf-8"))
     a.mesh = a.mesh or index["builds"].get(a.build, index["default"])
     spec = string_spec()
@@ -251,6 +268,7 @@ def main(argv=None) -> int:
             g.update({k: v for k, v in h.items() if k != "samples"})
     rows = sorted(groups.values(), key=lambda g: (-g["depth_mm"], g["shape"]))
     for g in rows:
+        g["wanted"] = wanted(role_of[g["shape"]], g["node"], g["depth_mm"], g["centre_inside"])
         g["samples"] = f"{min(g['samples'])}-{max(g['samples'])} ({len(g['samples'])})"
     res = {"spec": spec, "d_override_mm": a.d_mm, "tol_mm": a.tol, "n_samples": len(P["samples"]), "n_hits": len(hits), "groups": rows}
     txt = json.dumps(res, indent=1)
@@ -258,8 +276,9 @@ def main(argv=None) -> int:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(txt, encoding="utf-8", newline="\n")
     for g in rows:
-        print(f"{g['shape']:24s} {g['node']:30s} {g['segment']:14s} depth {g['depth_mm']:6.3f} (r {g['r_mm']:.3f}) centre_inside {g['centre_inside']!s:5s} mesh_closed {g['mesh_closed']!s:5s} at {g['at_B']} samples {g['samples']}")
-    print(f"{len(rows)} groups, {len(hits)} sample hits; spec: {spec['source']}", file=sys.stderr)
+        print(f"{g['shape']:24s} {g['node']:30s} {g['segment']:14s} depth {g['depth_mm']:6.3f} (r {g['r_mm']:.3f}) centre_inside {g['centre_inside']!s:5s} mesh_closed {g['mesh_closed']!s:5s} at {g['at_B']} samples {g['samples']}"
+              + (f"  [wanted: {g['wanted']}]" if g["wanted"] else ""))
+    print(f"{len(rows)} groups, {sum(not g['wanted'] for g in rows)} not wanted, {len(hits)} sample hits; spec: {spec['source']}", file=sys.stderr)
     return 0
 
 
