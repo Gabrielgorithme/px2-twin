@@ -1,0 +1,27 @@
+{
+ "label": "computed from files; the cable's radius is assumed",
+ "string_spec": {
+  "eye_r_mm": 9.779,
+  "throat_mm": 23.5,
+  "z_mm": 21.0
+ },
+ "string_geometry": {
+  "eye_r_mm": 9.779,
+  "z_mm": 21.0
+ },
+ "his_CAD": {
+  "LoadCableM_ext#1": {
+   "eye_r_mm": 9.78,
+   "z_mm": 21.0,
+   "tube_d_mm": 2.957,
+   "vertices": 816
+  },
+  "LoadCableP_ext#1": {
+   "eye_r_mm": 9.78,
+   "z_mm": 21.0,
+   "tube_d_mm": 2.957,
+   "vertices": 840
+  }
+ },
+ "largest_difference_mm": 0.001
+}
