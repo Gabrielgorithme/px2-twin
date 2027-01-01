@@ -10,7 +10,7 @@ from docs.tens_topo import smooth as Sm
 from docs.tens_topo.whole import tipkept as K
 from docs.tens_topo.whole import wholeopt as O
 
-SOLID = dict(whole=1, clear=True, seat=11.0, pitch=1.5, fine=(0.45, ((-208.0, -181.0),), ((20.0, 49.0), (-49.1, -20.1))), lam=3.0, lam_top=3.0, edge=0.7, rim=3.0, steep=3.0, fair=0.05, root=0.0, tipfirm=500.0, flank=8.0, gap=0.08, hold=40.0, up=0.67, front=-201.4, y_up=10.7, lean=1.5, corner=10.0, bevel=0.95, mountfirm=3000.0, beside=0.05, waist=12.0, shoulder=6.0, tie=3.0, tie_low=18.5, win_x=-209.5, win_y0=8.0, win_y1=14.0, win_r=2.0, wing=8.0, calm=5.0, band=-1.0, wall=10.6, till=6.0, crest=3.0, crestfirm=65.0, topfirm=6000.0, wingtop=15.0, heel=0.2, relief=0.2, rise=2.8, foot=150.0)
+SOLID = dict(whole=1, clear=True, seat=11.0, pitch=1.5, fine=(0.45, ((-208.0, -181.0),), ((20.0, 49.0), (-49.1, -20.1))), lam=3.0, lam_top=3.0, edge=0.7, rim=3.0, steep=3.0, fair=0.05, root=0.0, tipfirm=500.0, flank=8.0, gap=0.08, hold=40.0, up=0.67, front=-201.4, y_up=10.7, lean=1.5, corner=10.0, bevel=0.95, mountfirm=3000.0, beside=0.05, waist=12.0, shoulder=6.0, tie=3.0, tie_low=18.5, win_x=-209.5, win_y0=8.0, win_y1=14.0, win_r=2.0, wing=8.0, calm=5.0, band=-1.0, wall=11.0, till=7.0, crest=3.0, crestfirm=65.0, topfirm=6000.0, wingtop=15.0, heel=0.2, relief=0.2, rise=2.8, foot=150.0)
 
 
 def given(name):

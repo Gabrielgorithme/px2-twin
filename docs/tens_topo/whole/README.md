@@ -55,3 +55,11 @@ The shape in `local/own.stl` was run with 0.1 mm over the plates; `wholeopt.py` 
 2. `wholeopt grid 19`, then on the card `wholeopt run tipb 54 19 card=1 tip=1 stress=1 round=7 rh=7 rp=5 steps=45 hard=0.5` (50 s; the shape came out at 52 g, its room was full)
 3. `python -m docs.tens_topo.whole.tipkept solid tipb keep=1` -> `../result/Tensioner_tipb.step`
 4. `whole.verify <STEP> [element size]`, `whole.gaps tipb`, `mill tipb`; `whole.tipcard`: the picture
+
+## The thin bridge back, surfaces cleaned, strength finished (1 January, 20:09: "almost")
+1. Copy `scratch/tens_topo/whole/tipb.npz` to `bridge.npz` (same arm and tip), then `python -m docs.tens_topo.whole.tipkept solid bridge keep=1` -> `../result/Tensioner_bridge.step` (his part's frame); the same solid in frame B is `../result/bridge_frame_B.step`.
+2. What shapes it is in `SOLID` in `tipsolid.py`: `tie`, `win_*` the bridge and its window; `wall`, `till` the metal beside the knob's hole; `corner`, `lean`, `heel`, `rise` the corner where the arm leaves the mount; `wing*`, `crest*`, `lam*` how hard the surfaces are smoothed. Any of them can be given on the command line for a trial: `tipkept solid bridge out=try1 corner=11`.
+3. Look at the reflections before any solve: `python -m docs.tens_topo.stripes <out.png> <STEP in frame B>`.
+4. `judge contact bridge`, `judge ring bridge`, then `ringpost` and `shot`; each also with `bridge_fine`. `whole.gaps bridge`, `mill bridge`.
+
+Trials: a larger round at the corner (12.5) is worse, its lower edge rings higher; a smaller one (9.3) moves it to the top edge. A bevel under 0.95 there makes a sharp spot. Do not run two trials of one name, nor name one with `z` first (the ringing tool reads `_z` as a height).
