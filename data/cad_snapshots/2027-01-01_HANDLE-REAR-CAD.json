@@ -1,0 +1,92 @@
+{
+ "task": "HANDLE-REAR-CAD",
+ "date": "2027-01-01",
+ "label": "simulated (read from the CAD, SolidWorks 2025)",
+ "approval": "Gabriel 2027-01-01 12:06 (shape and soft strip), R2 corner the same day, limb clamp's colour the same day; sizes docs/handles/rear/CAD.md. His redrawn upper woods were rejected and are not in the files",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2027-01-01_TENS-TIP-CONFIG_run2.zip"
+ },
+ "changed_files": {
+  "Assemblies/A. Handles.SLDASM": {
+   "before": "f9e50b2fe9a51117ff010397df492982e35020c5cb369e5d0d70bb8767c4c69e",
+   "after": "a07ce9d54ddd30cf955421c721fb3b5fc78eebc520bca64167c60388bf51c51e"
+  },
+  "Assemblies/PX2.SLDASM": {
+   "before": "2e443e235c7a6fce7213f2043cfaefe0e4fb9995aa34fb72de56e53bfbcf53d7",
+   "after": "1ce01f2dbf990bd34864fe646380520960f524b16ec7ee27e084b02e09bbb2a5"
+  },
+  "Components/HandleBoneLeft.SLDPRT": {
+   "before": "fc94ce1b17b81de4b1aa01a5a7b85d3a44128ffc69163b5a12f637bde0dfc571",
+   "after": "05107510a39d517cdb2090d139c2d432a5ffe0b97abaaf28ad8b351524350187"
+  },
+  "Components/HandleBoneRight.SLDPRT": {
+   "before": "e9b452ad912239c9a12eb7bbca8c6c9fef7323088bbe61115fa834ec60bdcc4b",
+   "after": "9492227be2b111d7aaac0f94758037775857a32bf817657cd6ab5a19f8179dba"
+  },
+  "Components/HandleBowPiece.SLDPRT": {
+   "before": "dd13fd7933deba4db17e59e547b44a5e400600640645d66f53fbfbfdc7368d2b",
+   "after": "0957e9540dd2aa64010184e892cd4e11c217133d72be18130b7c696fafff2b2d"
+  },
+  "Components/HandleWoodLeft.SLDPRT": {
+   "before": "e5e8fa12404bcc6ae22503363cef3819d01f57c8b1c2e3f879e135bf245c4dfc",
+   "after": "b35355f3bb9b1d7e7559d760663f755af3c65ceb16b7d29154b8647a81c025eb"
+  },
+  "Components/HandleWoodRight.SLDPRT": {
+   "before": "2694d0981c019044c2ffcc667d20f5ee0b4a6f2614ce6a51aad2237b66a3a80c",
+   "after": "380e98cf98b4d762a39a21561d350be7eb400c1116e950828dfc0ad1a16c074e"
+  },
+  "SDSliderTest/MirrorLimbClamp1.SLDPRT": {
+   "before": "9ef7fdebdf0bafdb574187bb56d5881cd0dbbe2d53a6d990e6671b4b4a8416d8",
+   "after": "a4b3957a6b17bb61253509f7b77c2d4826cba1c68af3a97d1bc150fa6bd12006"
+  }
+ },
+ "new_files": {
+  "Components/HandleSeal.SLDPRT": {
+   "before": null,
+   "after": "e4b3f0dd64cce44c2d290d4634538dbe25690b592988458bef507ae2f54d1966"
+  },
+  "SDSliderTest/STL/HandleSeal.stl": {
+   "before": null,
+   "after": "dadc0fa21e4f86bef95f6874270ef8754bf93ba516e78ae4bdbda001246ae8be"
+  }
+ },
+ "volumes_mm3": {
+  "HandleBowPiece": {
+   "before": 15950.33,
+   "after": 16295.14,
+   "mass_g": 45.789
+  },
+  "HandleBoneLeft": {
+   "before": 33812.754,
+   "after": 34440.432,
+   "mass_g": 96.778
+  },
+  "HandleBoneRight": {
+   "before": 40584.685,
+   "after": 41271.761,
+   "mass_g": 115.974
+  },
+  "HandleWoodLeft": {
+   "before": 5532.211,
+   "after": 5579.329,
+   "mass_g": null
+  },
+  "HandleWoodRight": {
+   "before": 6335.037,
+   "after": 6382.294,
+   "mass_g": null
+  },
+  "HandleSeal": {
+   "before": null,
+   "after": 358.02,
+   "mass_g": 0.437
+  },
+  "MirrorLimbClamp1": {
+   "before": 5639.72,
+   "after": 5639.72,
+   "mass_g": 15.848
+  }
+ },
+ "rebuild_errors": 0,
+ "files_compared": 262
+}
