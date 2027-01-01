@@ -65,4 +65,4 @@ The hook's corners are soft print on a square bar; if it binds, break the bar's 
 
 ## Next steps
 None here. The twin still draws the old corner until the next CAD resync.
-Coordinator: his save of the whole bow at 10:21 (before this task) rewrote `NutV2.SLDPRT`: SHA-256 902ab505... -> ec32d7f4.... Same shape, compared in SolidWorks (volume 745.037 mm3, 0.0 mm apart, same material). The lock's hash line needs the new value; this task did not save the nut.
+Nut, accepted: Gabriel's own save at 10:21 (before this task) rewrote `NutV2.SLDPRT` with the same shape (53 of 53 faces, 0.0 mm apart); its new SHA-256 ec32d7f4... is in `run2/frozen_cad.json` (see `run2/lock/3_trigger.md`). This task did not save the nut.
