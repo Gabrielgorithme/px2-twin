@@ -5,7 +5,7 @@ Gabriel, 1 January 2027, after the middle plate was trimmed, with a picture of h
 "It still doesn't look right, I think it left an empty space and HandleBone should thicken to fill it. Also Bowpiece looks really out of place coming awkwardly out at a spot where the extra material doesn't seem to add strenght, this part of the crossbow definitely needs an aesthetic makover to make things look need and harmonious instead of mangled".
 So: looks are the goal, the whole area at once, no further patch. He sees shapes in 3D and chooses before anything goes into his CAD.
 
-## His marks on four pictures (1 January, 11:10; they come first)
+## His marks on four pictures (1 January, about 11:00; they come first)
 "Here in red the parts that look wrong and orange parts that don't look machinable. Final design needs to be slick, continuous, etc. You see what I mean". Pictures in `C:/PX2work/scratch/handle_rear/`, the reading beside them is the coordinator's: find each spot in the CAD read and name the part yourself.
 - `mark1_bowpiece_end_red.png`: the lower outer end of the bow piece, a faceted block standing in front of the handle side and the middle, with the hollow between it, the middle and the grip half.
 - `mark2_not_machinable_orange.png`: a plate's square, sharp corner beside a rounded pocket end, over a narrow slot. He doubts his 3-axis mill can cut it. Say which part it is and whether the cutters reach it; redraw it so they do, whatever the answer.
