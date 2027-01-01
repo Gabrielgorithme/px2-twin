@@ -621,6 +621,9 @@ def _design_table():
     # CAD-RESYNC-KNOB: the flush-screw knob of 2026-12-31, its M6 x 10 screw and the bar with its hole replace the three parts of the shoulder-screw mount
     for p, new in _json("docs/cad/CAD-RESYNC-KNOB/effort_src.json")["table"].items():
         t[p] = {**t[p], **new}
+    # CAD-RESYNC-REAR: the riser and the rear limb holder saved 2027-01-01 (sunk low heads, face 1.0 further out) replace the two shapes judged above
+    for p, new in _json("docs/cad/CAD-RESYNC-REAR/effort_src.json")["table"].items():
+        t[p] = {**t[p], **new}
     return t
 
 
@@ -672,13 +675,16 @@ def test_the_design_table_is_the_two_studies_own():
         assert t[p]["dry_fire"] >= max(q[k][0][0] for q in knob_b for k in spots) / limit - 0.0006, p
         assert t[p]["shot"] >= max(solved[k][0][0] for k in spots) / limit - 0.0006, p
     assert t["tensioner"]["dry_fire"] >= max(q["rear corner, top"][0] for q in knob_b) / 460 - 0.0006
-    pin = _json("docs/cad/CAD-RESYNC-MOUNT/holder_import.json")["states"]["dry"]["peak_MPa"]        # read from the solve's own result file
+    # CAD-RESYNC-REAR, the same way: the holder saved 2027-01-01 against its own solves (CAD-RESYNC-MOUNT's holder_import.json judged the one before), the shot on both of SCREW-HEADS' meshes
+    pin = _json("docs/cad/CAD-RESYNC-REAR/holder_import.json")["states"]["dry"]["peak_MPa"]        # read from the solve's own result file
     assert t["rear_holder"]["dry_fire"] >= pin / 460 - 0.0006
+    assert t["rear_holder"]["shot"] >= max(_json("docs/screws/rear_flush.json")[f"shotnow:2600:{m}:low1"]["shots_25000"]["u"] for m in ("60LR20", "100LR30")) - 0.0006
 
 
 def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     """At least one active 338 MPa row per shot-loaded 7075 part, driven by a shot load; at the design case the part's u is its
-    worse of yield and fatigue: cam 0.68, knob 0.71, Tensioner 0.63, limb clamp 0.66, riser 0.38, rear holder 0.73 (simulated).
+    worse of yield and fatigue: cam 0.68, knob 0.71, Tensioner 0.63, limb clamp 0.66, riser 0.38, rear holder 0.67 (simulated).
+    CAD-RESYNC-REAR, old -> new, the rear holder with sunk low heads (2027-01-01): 0.73 -> 0.67 in the shot, 0.66 -> 0.57 in a dry fire.
     CAD-RESYNC-KNOB, old -> new, the flush-screw knob for the shoulder screw: knob 0.56 -> 0.71, Tensioner 0.44 -> 0.63 in the shot; dry fire: knob 0.63 -> 0.80,
     Tensioner 0.78 -> 0.78 (its hole's edge, the rear corner before), screw 0.60 -> 0.57.
     CAD-RESYNC-RISER, old -> new, the window corner R3 -> R6 in his CAD: riser 0.48 -> 0.38 in the shot, 0.91 -> 0.67 in a dry fire.
@@ -701,7 +707,7 @@ def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     dc = design_case()
     s = dc["shot"]["parts"]
     assert {p: round(s[p]["u"], 2) for p in fat} == {"cams": 0.68, "cable_anchor": 0.71, "tensioner": 0.63, "limb_tips": 0.66,
-                                                      "riser": 0.38, "rear_holder": 0.73}
+                                                      "riser": 0.38, "rear_holder": 0.67}
     assert s["cams"]["u"] == pytest.approx(_json("docs/cad/CAM-FLOW-CAD/fe.json")["cf1_neck_mid"]["peaks"][0]["vm_MPa"] / 2630
                                            * dc["shot"]["loads"]["Tp_N"] / 338, abs=0.001)  # the solve itself; linear
     for p in fat:
@@ -719,7 +725,7 @@ def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     # CAD-RESYNC-BOW, BOW-FINER-CHECKS' finer meshes: knob 0.65 -> 0.63 (rope groove), its screw 0.71 -> 0.60
     # CAD-RESYNC-BOW: Tensioner 0.85 -> 0.78 (its rear corner, the pocket is filled)
     # CAD-RESYNC-KNOB, KNOB-B-CHECK's contact solves: knob 0.63 -> 0.80 (the largest knob's thread), screw 0.60 -> 0.57, Tensioner 0.78 -> 0.78 (its knob hole's edge)
-    assert round(d["tensioner"]["u"], 2) == 0.78 and round(d["rear_holder"]["u"], 2) == 0.66 and round(d["riser"]["u"], 2) == 0.67
+    assert round(d["tensioner"]["u"], 2) == 0.78 and round(d["rear_holder"]["u"], 2) == 0.57 and round(d["riser"]["u"], 2) == 0.67
     assert not any(BY_ID[v["row"]].get("bolt_only") for v in d.values() if v["row"] in BY_ID)
 
 

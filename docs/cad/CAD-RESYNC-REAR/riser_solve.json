@@ -1,0 +1,203 @@
+{
+ "label": "simulated on assumed inputs, linear",
+ "step": "docs/cad/CAD-RESYNC-REAR/steps/RiserLeft.step",
+ "step_sha256": "d0729d89f63f1e270ef43464e55e7188d9c392be14f5628cddcdcc2222ed89f7",
+ "pin_share": 0.8,
+ "cases": {
+  "latched": {
+   "key": "50d505d80d1bc886",
+   "loads": {
+    "post": 1143,
+    "cushion": 707,
+    "rear": 367,
+    "limb_end": 401,
+    "unit": "N per limb",
+    "source": "crown.json 'shot | full draw'"
+   },
+   "nodes": 111066,
+   "volume_mm3": 34708.7,
+   "peak_vm_MPa": 162.0,
+   "peak_at": [
+    -263.71,
+    71.41,
+    23.65
+   ],
+   "spots_MPa": {
+    "window corner by the body": [
+     17.4,
+     [
+      -289.59,
+      23.55,
+      21.19
+     ]
+    ],
+    "neighbour window's corner": [
+     26.0,
+     [
+      -277.13,
+      22.4,
+      21.34
+     ]
+    ],
+    "10 mm pin's hole (smooth push, reads high)": [
+     62.7,
+     [
+      -330.19,
+      65.05,
+      18.41
+     ]
+    ],
+    "front 5 mm pin's hole": [
+     162.0,
+     [
+      -263.71,
+      71.41,
+      23.65
+     ]
+    ]
+   },
+   "held_edge_not_read": [
+    145.3,
+    [
+     -306.17,
+     17.83,
+     22.99
+    ]
+   ],
+   "converged": true,
+   "change_pct": -0.07351858613425283,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "shot": {
+   "key": "f4ecccb2b8f6e02e",
+   "loads": {
+    "post": 1308.0,
+    "cushion": 720,
+    "rear": 392,
+    "limb_end": 582,
+    "unit": "N per limb",
+    "source": "crown.json 'shot | after release, 0.76 ms'"
+   },
+   "nodes": 110991,
+   "volume_mm3": 34708.7,
+   "peak_vm_MPa": 192.7,
+   "peak_at": [
+    -263.78,
+    71.42,
+    23.42
+   ],
+   "spots_MPa": {
+    "window corner by the body": [
+     33.9,
+     [
+      -287.89,
+      25.43,
+      25.46
+     ]
+    ],
+    "neighbour window's corner": [
+     36.7,
+     [
+      -277.8,
+      22.88,
+      21.32
+     ]
+    ],
+    "10 mm pin's hole (smooth push, reads high)": [
+     89.7,
+     [
+      -330.19,
+      65.05,
+      18.41
+     ]
+    ],
+    "front 5 mm pin's hole": [
+     192.7,
+     [
+      -263.78,
+      71.42,
+      23.42
+     ]
+    ]
+   },
+   "held_edge_not_read": [
+    88.8,
+    [
+     -306.22,
+     17.71,
+     23.01
+    ]
+   ],
+   "converged": true,
+   "change_pct": -0.1771817152019556,
+   "equilibrium": true,
+   "warnings": []
+  },
+  "dry_a": {
+   "key": "a5ff8aa36bc31961",
+   "loads": {
+    "post": 449.0,
+    "cushion": 591.0,
+    "rear": 0.0,
+    "limb_end": 2190.0,
+    "unit": "N per limb",
+    "source": "docs/dryfire/swing/posts/load.json pull_nine_in_ten"
+   },
+   "nodes": 198977,
+   "volume_mm3": 34697.1,
+   "peak_vm_MPa": 352.2,
+   "peak_at": [
+    -330.13,
+    64.64,
+    18.4
+   ],
+   "spots_MPa": {
+    "window corner by the body": [
+     306.7,
+     [
+      -287.72,
+      25.7,
+      26.28
+     ]
+    ],
+    "neighbour window's corner": [
+     309.4,
+     [
+      -278.26,
+      23.36,
+      26.0
+     ]
+    ],
+    "10 mm pin's hole (smooth push, reads high)": [
+     352.2,
+     [
+      -330.13,
+      64.64,
+      18.4
+     ]
+    ],
+    "front 5 mm pin's hole": [
+     220.8,
+     [
+      -264.52,
+      71.79,
+      22.28
+     ]
+    ]
+   },
+   "held_edge_not_read": [
+    1329.4,
+    [
+     -306.17,
+     17.83,
+     22.99
+    ]
+   ],
+   "converged": null,
+   "change_pct": null,
+   "equilibrium": true,
+   "warnings": []
+  }
+ }
+}

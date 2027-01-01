@@ -3,6 +3,7 @@ on this task's STEP placed in frame B.
 
     python docs/cad/CAD-RESYNC-REAR/outplate_solve.py                 -> outplate_solve.json                       (Winder)
     python docs/cad/CAD-RESYNC-REAR/outplate_solve.py stations        -> station cache moving_outplate_v6          (about 2.2 GB, after the solve; v5 = the 12-29 plate, kept)
+    python docs/cad/CAD-RESYNC-REAR/outplate_solve.py rearstop        -> outplate_rearstop.json  docs/fe/bow_fields/solve.py's latched case (loads, holds, mesh unchanged) on the same plate
 """
 import hashlib
 import importlib
@@ -46,7 +47,16 @@ def point():
 
 if __name__ == "__main__":
     P = point()
-    if "stations" in sys.argv:
+    if "rearstop" in sys.argv:
+        from docs.fe.bow_fields import solve as B
+        P._patch()
+        P.plates1217.MESH_SET = "px2_2026-12-29"
+        c = P.plates1217.outplate_case_1217()
+        c.update(name="resync_rear_outplate", material="7075-T6", allowable=B.SY, geometry=P.cases()["outplate_station"]["geometry"])
+        row = B.one("outplate", c)[1]
+        (HERE / "outplate_rearstop.json").write_text(json.dumps({"label": "simulated", "outplate": row}, indent=1) + "\n", encoding="utf-8", newline="\n")
+        print(json.dumps(row))
+    elif "stations" in sys.argv:
         S = importlib.import_module("stations_outplate1220")
         P._patch()
         S.SO.load_mesh, S.SO.CACHE_NAME, S.SO.HERE = S.load_mesh, "moving_outplate_v6", HERE

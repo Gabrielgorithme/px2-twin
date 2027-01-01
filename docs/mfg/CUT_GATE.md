@@ -27,6 +27,7 @@
 | Check the nut's catch (the nut holds the string): key, 3 mm pin, feelers | 5 min | the sear (hook that holds the nut) |
 | Measure the nut that holds your cutter. We planned with 19 mm | 5 min | the grip halves, and the piece behind the bow |
 | Mill the test coupon: hole spacings and one small pocket | an evening | the six body plates, the trigger halves |
+| Measure the first M3 countersunk screws you buy: head width, head height, depth of the hex hole. A head 6.0 wide and 1.75 high sits under the surface; the tallest allowed could stand 0.16 mm out at the limb holders, 0.26 at the body. Filing it down makes the 2 mm hex hole shallower | 5 min | the front limb holders, the countersink in the left outer body plate |
 | Squeeze one printed limb cushion, read the push | an evening | the front limb holders, and the limb posts (posts the limbs press on) |
 | Mill one 5.03 hole in scrap | same evening | the limb posts |
 | Make and stretch both cables, measure them | an evening | the two cable knobs |
