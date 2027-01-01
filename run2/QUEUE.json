@@ -754,6 +754,31 @@
    "mem_class": "heavy",
    "test_budget_min": 20,
    "audit": "full"
+  },
+  {
+   "id": "HANDLE-KEY-STATE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 66,
+   "deps": [
+    "CAD-RESYNC-REAR"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-REAR": "the saved handle and its solves"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
+   "title": "Does the handle's key really hold in only one way? (open point of the last audit)",
+   "spec": "run2/specs/HANDLE-KEY-STATE.md",
+   "acceptance": [
+    "The odd mesh solved again with the load in steps, sinking and side of contact reported beside the accepted solves.",
+    "The key pushed towards the second position (play both ways, load off centre): it returns, or the second position is real and its u counts.",
+    "CUT_GATE rows of the key and the hook part say the outcome; the script refuses a solve in the wrong state; his CAD unchanged."
+   ],
+   "est_h": 2.5,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
   }
  ]
 }
