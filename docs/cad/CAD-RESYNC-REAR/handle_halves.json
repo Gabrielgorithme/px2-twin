@@ -354,7 +354,7 @@
     ]
    }
   },
-  "not_used": "the contact settled in a wrong state: the key turned 0.6 degrees one way and pressed on the hook lip's front edge (9888 MPa contact); on the other mesh of this shape (downK_left_5), and on both meshes of the drawn shape (docs/fe/handle_rear), it turns 1.7 to 1.8 the other way and lies on the lip (530 to 600 MPa). Folded, same mesh rules, agrees with the drawn shape within 2 %"
+  "not_used": "a solver state, settled by HANDLE-KEY-STATE (2027-01-02): CalculiX took the first load step as converged with the key still 2.5 mm out of place (limit 1 % of the largest move; the key had flown 641 mm before any contact closed), then settled on the lip's front edge: key tipped 1.0 degree the wrong way, contact 0.049 mm deep (good solves 0.003). docs/handoffs/HANDLE-KEY-STATE.md; the script now refuses such a solve (docs/fe/handle_key_state/guard.py)"
  },
  "foldedK_left_5_spot": {
   "key": "76166e0b0242d192",
@@ -364,6 +364,9 @@
   "key_passes_N": {
    "left": 816,
    "right": 272
+  },
+  "state": {
+   "sinks_mm": 0.0027
   },
   "reactions_N": {
    "FIX0": [
@@ -650,6 +653,19 @@
   "max_disp_mm": 0.927,
   "contact_MPa": 595,
   "key_passes_N": null,
+  "state": {
+   "sinks_mm": 0.003,
+   "key_turn_deg": 1.763,
+   "grip_turn_deg": 0.524,
+   "key_tips_deg": 1.24,
+   "lip_MPa": 503,
+   "lip_at": [
+    -303.97,
+    0.58,
+    -31.02
+   ],
+   "slots_MPa": 595
+  },
   "reactions_N": {
    "FIX0": [
     236.0,
@@ -1333,7 +1349,7 @@
     ]
    }
   },
-  "not_used": "95 % of the knock on the first mesh: the same wrong contact state as downK_left_5_spot, so the state belongs to that mesh"
+  "not_used": "95 % of the knock on the same mesh: the same solver state as downK_left_5_spot (contact 0.053 mm deep, key tipped 1.0 degree the wrong way)"
  },
  "downK_left_5_100_spot": {
   "key": "cf792be1db34dc78",

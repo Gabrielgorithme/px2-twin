@@ -30,6 +30,9 @@ ROOT = HERE.parents[2]
 _s = importlib.util.spec_from_file_location("saved_fe", ROOT / "docs/cad/HANDLE-EASY-CAD/saved_fe.py")
 E = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(E)
+_s = importlib.util.spec_from_file_location("guard", ROOT / "docs/fe/handle_key_state/guard.py")
+GUARD = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(GUARD)
 G, F, L, fe, Q, S = E.G, E.F, E.G.L, E.fe, E.G.Q, E.G.S
 OUT = ROOT / "scratch/key_seat"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -388,7 +391,7 @@ def check(r, how):
 
 
 def main():
-    f, fine = HERE / "seat.json", "--fine" in sys.argv
+    f, fine, bad = HERE / "seat.json", "--fine" in sys.argv, []
     for n in [a for a in sys.argv[1:] if not a.startswith("--")]:
         F.declare(*((3300.0, 10.0) if fine else (1200.0, 6.5)))
         c = case(n, G.FINE if fine else 1.0)
@@ -423,13 +426,21 @@ def main():
             print(n, "FAILED", str(err)[:1500], flush=True)
             continue
         how = "folded" if n.startswith("folded") else "down"
-        row = {"key": r["key"], "nodes": r["n_nodes"], "max_disp_mm": round(float(r["max_disp"]), 3), "contact_MPa": r.get("peak_cpress") and round(r["peak_cpress"]), "key_passes_N": share(r, how),
+        z = r.fields()
+        state = GUARD.check(*(np.asarray(z[k]) for k in ("nodes", "tets", "body", "disp", "copen", "cpress")), how)
+        if state["wrong_state"]:                                   # never into the results (HANDLE-KEY-STATE)
+            print(n, "REFUSED, wrong contact state:", "; ".join(state["wrong_state"]), json.dumps(state), "key", r["key"], "- put the load on in steps: docs/fe/handle_key_state/steps.py", flush=True)
+            bad.append(n)
+            continue
+        row = {"key": r["key"], "nodes": r["n_nodes"], "max_disp_mm": round(float(r["max_disp"]), 3), "contact_MPa": r.get("peak_cpress") and round(r["peak_cpress"]), "key_passes_N": share(r, how), "state": {k: v for k, v in state.items() if k != "wrong_state"},
                "reactions_N": {a: np.round(v).tolist() for a, v in r["reactions"].items()}, "moment_check": check(r, how), "warnings": [str(w)[:260] for w in (r.warnings or [])],
                "parts": F.peaks(r, ("left half", "left long link", "key", "right half", "right long link", "short link") + (("tongue",) if how == "down" else ()))}
         out = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
         out[n + "_fine" * fine + "_spot" * ("--spot" in sys.argv) + "_spot2" * ("--spot2" in sys.argv) + "_plastic" * ("--plastic" in sys.argv)] = row
         f.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(n, json.dumps(row), flush=True)
+    if bad:
+        sys.exit("refused: " + ", ".join(bad))
 
 
 if __name__ == "__main__":
