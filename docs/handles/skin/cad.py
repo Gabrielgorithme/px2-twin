@@ -10,8 +10,9 @@ import build as B
 import build123d as b
 import numpy as np
 import shapes as S
-from nanocct.BRepBuilderAPI import BRepBuilderAPI_Sewing
+from nanocct.BRepBuilderAPI import BRepBuilderAPI_MakeSolid, BRepBuilderAPI_Sewing
 from nanocct.BRepPrimAPI import BRepPrimAPI_MakePrism
+from nanocct.STEPControl import STEPControl_AsIs, STEPControl_Writer
 import nanocct.TopoDS as TopoDS
 from nanocct.gp import gp_Vec
 
@@ -32,7 +33,28 @@ def skin():
     s.Perform()
     down = gp_Vec(0, 3.6, -45)                                       # nearly straight down, so that nothing is left standing under the skin's hidden low end
     T = [b.Solid(TopoDS.Solid(BRepPrimAPI_MakePrism(k.wrapped, down).Shape())) for k in f]
-    return b.Shape.cast(s.SewedShape()), T[0].fuse(T[1])
+    # a strip of the flat side, 2 high, above the turn: without it SolidWorks finds the seam between side and turn by itself, they only touch there, and leaves a sliver 0.07 wide that no bevel passes; only the bow piece needs it (HANDLE-SKIN-CAD)
+    e = min(f[0].edges(), key=lambda q: max(abs((q @ k).Y - B.SIDE_Y) for k in (0, .3, .6, 1)))
+    p, q, u = e @ 0, e @ 1, b.Vector(0, 0, 2)
+    L = b.Edge.make_line
+    sheet = b.Shape.cast(s.SewedShape())
+    if name != "HandleBowPiece":
+        return sheet, T[0].fuse(T[1])
+    side = b.Face(b.Wire([e, L(q, q + u), L(q + u, p + u), L(p + u, p)]))
+    s = BRepBuilderAPI_Sewing(1e-3)                                  # the whole skin of the tool sewn from its faces: a fuse of bodies that only touch along the seam fails
+    for k in (*f, side):
+        s.Add(k.wrapped)
+    s.Perform()
+    shell = b.Shape.cast(s.SewedShape())
+    once = [k for k in shell.edges() if sum(k.wrapped.IsSame(w.wrapped) for g in shell.faces() for w in g.edges()) == 1]
+    s = BRepBuilderAPI_Sewing(1e-3)
+    for k in [*shell.faces(), *shell.moved(b.Location((0, 3.6, -45))).faces()] + [b.Shape.cast(BRepPrimAPI_MakePrism(k.wrapped, down).Shape()) for k in once]:
+        s.Add(k.wrapped)
+    s.Perform()
+    w = b.Shape.cast(s.SewedShape())
+    print("   sewn", type(w).__name__, len(shell.faces()), "faces in the skin,", len(once), "walls, free edges", s.NbFreeEdges(), "shells", len(w.shells()))
+    t = b.Solid(BRepBuilderAPI_MakeSolid(w.shells()[0].wrapped).Solid())
+    return sheet, t if t.volume > 0 else b.Solid(TopoDS.Solid(t.wrapped.Reversed()))
 
 
 def drawn(sheet, tool):
@@ -94,7 +116,12 @@ if __name__ == "__main__":
     side = -1 if name in ("HandleCheekRight", "HandleBowPiece") else 1  # bow piece: its +y side is frame B's right
     for k, v in (("Tool", tool), ("Sheet", sheet)):
         v = B.mir(v, side).moved(at.inverse())
-        b.export_step(v, f"docs/handles/skin/cad/{k}_{name}.step")
+        if k == "Tool":                                              # one bare solid: with the exporter's product tree SolidWorks opens it as an assembly
+            w = STEPControl_Writer()
+            w.Transfer(v.solids()[0].wrapped, STEPControl_AsIs)
+            w.Write(f"docs/handles/skin/cad/{k}_{name}.step")
+        else:
+            b.export_step(v, f"docs/handles/skin/cad/{k}_{name}.step")
         bb = v.bounding_box()
         print(k, name, "valid", v.is_valid, "faces", len(v.faces()), "own axes", [round(c, 2) for c in (*bb.min, *bb.max)])
     p = drawn(sheet, tool)
