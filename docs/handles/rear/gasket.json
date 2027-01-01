@@ -1,106 +1,47 @@
 {
  "label": "simulated geometry, closed state",
- "seam edge mm": 243.6,
- "Left": {
-  "mm3": 349.4,
-  "box": [
-   -312.9,
-   4.1,
-   -5.95,
-   -252.0,
-   22.08,
-   4.84
-  ],
-  "pieces": 1
- },
- "Right": {
-  "mm3": 377.4,
+ "seam edge mm": 231.1,
+ "strip": {
+  "mm3": 995.5,
   "box": [
    -312.9,
    -22.67,
    -5.95,
-   -252.0,
-   4.1,
+   -255.0,
+   22.08,
    4.84
   ],
-  "pieces": 1
+  "pieces over 1 mm3": 1,
+  "crumbs left out mm3": 0.07
  },
  "closing force": {
   "label": "hand calculation, 98A 120 MPa assumed, squeeze 0.1, friction left out, a factor 2 either way",
-  "seam mm, both sides": 238,
+  "seam mm, both sides": 225,
   "of it low (0.4 to 0.75) and high (to 3.7)": [
    164,
-   74
+   61
   ],
-  "N at the seam": 16.5,
-  "N at the hand": 9.7
+  "N at the seam": 15.5,
+  "N at the hand": 8.9
  },
- "pegs x y z(top of hole)": [
-  [
-   -294.1,
-   -6.9,
-   -3.02
-  ],
-  [
-   -286.0,
-   17.5,
-   -3.47
-  ],
-  [
-   -277.2,
-   19.2,
-   -3.47
-  ],
-  [
-   -277.2,
-   8.3,
-   -5.5
-  ],
-  [
-   -269.0,
-   6.5,
-   -4.52
-  ],
-  [
-   -268.1,
-   -1.7,
-   -3.73
-  ],
-  [
-   -269.3,
-   -10.2,
-   -4.55
-  ],
-  [
-   -268.6,
-   -19.0,
-   -3.47
-  ],
-  [
-   -274.8,
-   -19.4,
-   -3.47
-  ],
-  [
-   -283.7,
-   -18.3,
-   -3.47
-  ],
-  [
-   -257.0,
-   6.6,
-   -3.46
-  ],
-  [
-   -257.0,
-   -7.4,
-   -3.46
-  ],
-  [
-   -289.5,
-   13.5,
-   -3.47
-  ]
- ],
- "edge mm farthest from a peg": 11.7
+ "pegs": [
+  {
+   "x y z(top)": [
+    -258.5,
+    6.6,
+    -3.47
+   ],
+   "solid 1.0 round it": 0.998,
+   "other parts mm3": 0.0
+  },
+  {
+   "x y z(top)": [
+    -258.5,
+    -7.4,
+    -3.47
+   ],
+   "solid 1.0 round it": 1.0,
+   "other parts mm3": 0.0
+  }
+ ]
 }

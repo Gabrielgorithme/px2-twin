@@ -1,0 +1,549 @@
+{
+ "label": "simulated geometry, exact STEP faces, outer side only, points every 0.25 mm",
+ "HandleCheekLeft": [
+  {
+   "z": 1,
+   "x": [
+    5.8,
+    19.3
+   ],
+   "wave mm, highest": 0.0064,
+   "at x": 12.8,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.032,
+    0.285
+   ]
+  },
+  {
+   "z": 3,
+   "x": [
+    2.3,
+    19.3
+   ],
+   "wave mm, highest": 0.008,
+   "at x": 11.0,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.009,
+    0.287
+   ]
+  }
+ ],
+ "HandleLeft": [
+  {
+   "z": -1,
+   "x": [
+    13.7,
+    25.7
+   ],
+   "wave mm, highest": 0.0,
+   "at x": 16.7,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "z": 1,
+   "x": [
+    13.7,
+    24.7
+   ],
+   "wave mm, highest": 0.0,
+   "at x": 16.7,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "z": 3,
+   "x": [
+    13.7,
+    21.2
+   ],
+   "wave mm, highest": 0.0,
+   "at x": 16.7,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "HandleCheekRight": [
+  {
+   "z": 1,
+   "x": [
+    5.8,
+    19.3
+   ],
+   "wave mm, highest": 0.0064,
+   "at x": 12.8,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.032,
+    0.285
+   ]
+  },
+  {
+   "z": 3,
+   "x": [
+    2.3,
+    19.3
+   ],
+   "wave mm, highest": 0.008,
+   "at x": 11.0,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.009,
+    0.287
+   ]
+  }
+ ],
+ "HandleBoneRight": [
+  {
+   "z": -8,
+   "x": [
+    -44.2,
+    -31.7
+   ],
+   "wave mm, highest": 0.0,
+   "at x": -41.2,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "z": -8,
+   "x": [
+    -30.7,
+    -22.7
+   ],
+   "wave mm, highest": 0.0251,
+   "at x": -25.7,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    -0.57,
+    0.0
+   ]
+  },
+  {
+   "z": -8,
+   "x": [
+    -22.2,
+    10.1
+   ],
+   "wave mm, highest": 0.0,
+   "at x": -19.2,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "z": -8,
+   "x": [
+    10.3,
+    38.3
+   ],
+   "wave mm, highest": 0.0142,
+   "at x": 35.3,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.014,
+    0.652
+   ]
+  },
+  {
+   "z": -14,
+   "x": [
+    -59.2,
+    -40.4
+   ],
+   "wave mm, highest": 0.0,
+   "at x": -56.2,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "z": -14,
+   "x": [
+    -15.2,
+    11.1
+   ],
+   "wave mm, highest": 0.0047,
+   "at x": -12.2,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.504
+   ]
+  },
+  {
+   "z": -14,
+   "x": [
+    11.3,
+    38.1
+   ],
+   "wave mm, highest": 0.0154,
+   "at x": 35.1,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.009,
+    0.695
+   ]
+  },
+  {
+   "z": -22,
+   "x": [
+    -50.4,
+    -21.7
+   ],
+   "wave mm, highest": 0.0106,
+   "at x": -24.7,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.505
+   ]
+  },
+  {
+   "z": -22,
+   "x": [
+    -3.7,
+    11.8
+   ],
+   "wave mm, highest": 0.027,
+   "at x": -0.2,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.64
+   ]
+  },
+  {
+   "z": -22,
+   "x": [
+    12.1,
+    34.6
+   ],
+   "wave mm, highest": 0.0114,
+   "at x": 29.1,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.009,
+    0.221
+   ]
+  },
+  {
+   "z": -30,
+   "x": [
+    0.6,
+    12.3
+   ],
+   "wave mm, highest": 0.0,
+   "at x": 3.6,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "z": -30,
+   "x": [
+    12.6,
+    29.1
+   ],
+   "wave mm, highest": 0.0043,
+   "at x": 26.1,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.013,
+    0.111
+   ]
+  }
+ ],
+ "HandleBoneRight new": [
+  {
+   "z": -8,
+   "x": [
+    -341.5,
+    -280.2
+   ],
+   "wave mm, highest": 0.0,
+   "at x": -338.5,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "z": -8,
+   "x": [
+    -280.0,
+    -252.2
+   ],
+   "wave mm, highest": 0.0164,
+   "at x": -255.2,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    -0.002,
+    0.742
+   ]
+  },
+  {
+   "z": -14,
+   "x": [
+    -342.7,
+    -332.2
+   ],
+   "wave mm, highest": 0.0,
+   "at x": -339.7,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "z": -14,
+   "x": [
+    -307.5,
+    -283.7
+   ],
+   "wave mm, highest": 0.0,
+   "at x": -304.5,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "z": -14,
+   "x": [
+    -280.5,
+    -251.7
+   ],
+   "wave mm, highest": 0.017,
+   "at x": -254.7,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.013,
+    0.756
+   ]
+  },
+  {
+   "z": -22,
+   "x": [
+    -334.5,
+    -281.7
+   ],
+   "wave mm, highest": 0.0124,
+   "at x": -331.5,
+   "curvature turns": 2,
+   "curvature 1/mm, range": [
+    -0.038,
+    0.358
+   ]
+  },
+  {
+   "z": -22,
+   "x": [
+    -281.5,
+    -252.7
+   ],
+   "wave mm, highest": 0.0139,
+   "at x": -255.7,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.004,
+    0.635
+   ]
+  },
+  {
+   "z": -30,
+   "x": [
+    -298.0,
+    -283.2
+   ],
+   "wave mm, highest": 0.0429,
+   "at x": -295.0,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.701
+   ]
+  },
+  {
+   "z": -30,
+   "x": [
+    -283.0,
+    -255.0
+   ],
+   "wave mm, highest": 0.0153,
+   "at x": -258.0,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.006,
+    0.7
+   ]
+  }
+ ],
+ "HandleBoneLeft new": [
+  {
+   "z": -8,
+   "x": [
+    -341.5,
+    -252.2
+   ],
+   "wave mm, highest": 0.0677,
+   "at x": -278.0,
+   "curvature turns": 2,
+   "curvature 1/mm, range": [
+    -0.165,
+    0.241
+   ]
+  },
+  {
+   "z": -14,
+   "x": [
+    -342.7,
+    -332.2
+   ],
+   "wave mm, highest": 0.0,
+   "at x": -339.7,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "z": -14,
+   "x": [
+    -307.5,
+    -283.7
+   ],
+   "wave mm, highest": 0.0,
+   "at x": -304.5,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "z": -14,
+   "x": [
+    -277.7,
+    -254.0
+   ],
+   "wave mm, highest": 0.0,
+   "at x": -274.7,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "z": -22,
+   "x": [
+    -334.5,
+    -288.7
+   ],
+   "wave mm, highest": 0.0124,
+   "at x": -331.5,
+   "curvature turns": 2,
+   "curvature 1/mm, range": [
+    -0.038,
+    0.358
+   ]
+  },
+  {
+   "z": -22,
+   "x": [
+    -277.2,
+    -255.0
+   ],
+   "wave mm, highest": 0.0,
+   "at x": -274.2,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "z": -30,
+   "x": [
+    -298.0,
+    -283.2
+   ],
+   "wave mm, highest": 0.0429,
+   "at x": -295.0,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.701
+   ]
+  },
+  {
+   "z": -30,
+   "x": [
+    -272.5,
+    -256.5
+   ],
+   "wave mm, highest": 0.0,
+   "at x": -269.5,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "HandleWoodLeft new": [
+  {
+   "z": -4.5,
+   "x": [
+    -293.6,
+    -280.9
+   ],
+   "wave mm, highest": 0.0166,
+   "at x": -286.6,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.033,
+    0.635
+   ]
+  },
+  {
+   "z": -6,
+   "x": [
+    -292.4,
+    -280.9
+   ],
+   "wave mm, highest": 0.0138,
+   "at x": -284.9,
+   "curvature turns": 0,
+   "curvature 1/mm, range": [
+    0.035,
+    0.554
+   ]
+  }
+ ]
+}

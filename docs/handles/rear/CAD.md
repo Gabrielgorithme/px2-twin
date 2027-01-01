@@ -2,7 +2,7 @@
 
 Gabriel's yes: 2027-01-01 12:06 ("Yes smooth it and add the tpu layer"), then "TPU layer of the handle should go all around to fill the visible gap". Pictures: `docs/cards/HANDLE-REAR-LOOK_final.png`, `_seam.png`. All numbers: simulated geometry, mm.
 Target solids: `docs/handles/rear/step/` (frame B, handle down); woods in `C:/PX2work/scratch/handle_rear/shapes/final/`; drawn by `shapes.py keep halves bow smooth soft` and `gasket.py` (strips, STL in closed shape). Compare the saved parts with these. Frame B to part axes: `data/cad_exports/2026-12-28_CAD-RESYNC-HANDLE/places.json`.
-**Correct his existing sketches; no cuts or lumps on top.** HandleLeft, HandleRight, cheeks, HandleMiddle, middle plates, NutV2: untouched.
+**Correct his existing sketches; no cuts or lumps on top. New faces are drawn as single smooth surfaces (planes, one spline outline extruded, one surface per skin), never as a copy of a mesh or a chain of small faces.** HandleLeft, HandleRight, cheeks, HandleMiddle, middle plates, NutV2: untouched.
 
 ## HandleBowPiece (part axes: x out of the bow's face, y sideways, z up the face; 0 at the middle M6)
 | Feature to correct | Now | New |
@@ -32,14 +32,18 @@ Core between the ears, nose, pocket, pins, screw seats: as today. Gap to the ris
 ## HandleWoodLeft, HandleWoodRight
 The tip at the junction (z -3.47 to -7.6) goes on in its own skin from half-width 11.0 down to 9.2. Edge on the metal, x, z: (-291.96, -7.9) (-292.31, -7.3) (-292.8, -6.5) (-293.59, -5.5) (-294.48, -4.5) (-295.27, -3.7). Correct `Surface_Skin`'s boundary and the ledge sketch; +46 mm3 each.
 
-## HandleSealLeft, HandleSealRight (new, printed, TPU 98A from the shopping list)
-One unbroken piece per side, top face flat on the bed, everything else stands up from it. Fills the seam and ends flush with the lower handle's skin. Closed shape: `step/HandleSeal*.stl`, 349 and 377 mm3 (as solid). Path: rear edge of the grip half (half-width 7.75 to 9.14, x -312.9 to -296), round the wood and the grip at 4.0 wide, left along the ledge at x -274 and the metal behind the lever, under the side plates to x -252, and across in front under HandleMiddle (x -269.4 to -265.4). The two pieces meet at half-width 4.1 left, where the metal half meets the middle wood.
-| Place | Seam height | Shape inside |
+## HandleSeal (new, printed, TPU 98A from the shopping list)
+**One unbroken piece**, open at the rear, laid on from above with the handle open; no joint. Fills the seam and ends flush with the lower handle's skin. Closed shape: `step/HandleSeal.stl`, 995 mm3 as solid (simulated geometry).
+| Place | Seam height | Shape |
 |---|---|---|
-| Rear edge, sides | 0.4 to 0.5 | sheet 0.33 thick, lies on the handle; a 0.12 rib 1.2 in from the edge lifts the outer flap, whose tip stands `Squeeze` above the seam when free; tip 0.43 thick for 0.5 |
-| Behind the lever, under the side plates | 0.6 to 2.5 | foot 0.6, wall 0.4 thick leaning 0.8 outwards, tip `Squeeze` above |
-| Front, under HandleMiddle | 3.7 | same wall, one at the front face |
-`Squeeze` 0.1 (98A). 95A or softer: up to 0.2. Closing push at the hand about 10 N, 17 N at the seam (hand calculation, 120 MPa assumed, factor 2 either way, friction left out).
-Pegs: four snap pegs d 2.0 in the pockets above; the others d 2.1 x 2.5 long in **2.0 mm holes drilled 2.8 deep by hand from above, through a printed template** (no milling set-up). Centres x, y, top z: (-294.1, -6.9, -3.02) (-286.0, 17.5, -3.47) (-277.2, 19.2, -3.47) (-277.2, 8.3, -5.5) (-269.0, 6.5, -4.52) (-268.1, -1.7, -3.73) (-269.3, -10.2, -4.55) (-268.6, -19.0, -3.47) (-274.8, -19.4, -3.47) (-283.7, -18.3, -3.47) (-257.0, 6.6, -3.46) (-257.0, -7.4, -3.46) (-289.5, 13.5, -3.47). Each has solid material 0.6 round it. The holes are not in the strength solves. Leave out -294.1, -6.9 (in the sloping part, the snap peg beside it holds).
-Out to replace: handle open, pull the pegs. The lock's stop and the knock stay metal on metal. A strip 0.1 too thick still closes: the flaps bend, nothing solid is squeezed.
-No strip at the very rear between the halves: metal seats meet there and the links pass.
+| Rear edge of the grip halves, half-width 7.75 to 9.14, x -312.9 to -296 | 0.4 | sheet 0.33 on the handle; a 0.12 rib 1.2 in from the edge lifts the outer flap, whose tip stands `Squeeze` above the seam when free; tip 0.43 thick for 0.5 |
+| Round wood and grip, 4.0 wide | 0.47 | same |
+| Left, behind the lever and under the plate, to x -274.4 | 0.6 to 3.5 | foot 0.6, wall 0.4 thick leaning 0.8 outwards, tip `Squeeze` above; end follows the metal's edge |
+| **Front lip**, one straight band from the left arm's skin (half-width 9.15) to the right plate's outer side (10.5) | 1.2, level: z -3.47 to -2.27 | front face at x -255.0, 0.3 behind where the metal's edge starts to round. Between the plates its top rises in one slope to HandleMiddle's underside (z 0 at x -264.3). Skin 0.5, hollow from below. Over the middle wood's sloping nose its lower line stays level, so a dark wedge shows under it there |
+`Squeeze` 0.1 (98A). 95A or softer: up to 0.2. Closing push at the hand about 9 N, 16 N at the seam (hand calculation, 120 MPa assumed, factor 2 either way, friction left out).
+Held by: four snap pegs d 2.0 in the milled pockets (rear); **two pegs, one per side**, d 2.1 x 2.5 long, in 2.0 mm holes drilled 2.8 deep by hand from above at x -258.5, half-width +6.6 and -7.4 (top z -3.47), hidden under the lip; a dab of flexible glue on each side's wood. Solid metal 1.0 all round and below both holes. Stress there 0.9 MPa at most in the knock; with a hole's factor 3, u 0.006 (simulated, one density; `docs/fe/handle_rear/pegs.json`, the halves before the key-slot correction, same metal there). Glue only, no holes, also works, but then the strip is cut off to replace it.
+Print underside down with supports; they touch hidden faces only.
+The lock's stop and the knock stay metal on metal. No strip at the very rear between the halves: metal seats meet there and the links pass.
+
+## Proposal, not part of this task: the upper wood's curved face (HandleCheekLeft, HandleCheekRight, today's CAD)
+Just under the crease, from x -302 to -286, the curved face has a hollow about 1 mm wide and 0.04 to 0.15 deep, with a ridge above and below it; towards the rear two more of 0.02 or less (read from the exact STEP face, `waves_cheek.json`). Front to rear it is clean. Level cuts have no such turn. It comes from the surface itself (one fitted face, 21 x 11 knots). Fix: redraw it as one boundary surface from four edges only, tangent to the metal beside it, no inner section curves, then check with zebra stripes. The right grip half's metal (HandleBoneRight, today's skin, untouched) only swells very gently up and down, bend 0.03 per mm or less away from its edges, about 0.05 high (estimate from the bend): leave it.

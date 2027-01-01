@@ -1,16 +1,14 @@
 {
  "label": "simulated, exact meshes, 47 positions; strip in its closed shape",
  "left out": [],
- "Left": {
+ "strip": {
   "SliderBody_MidPlateV2#1": [
-   0.006,
+   0.013,
    0.004,
    5.4
-  ]
- },
- "Right": {
+  ],
   "MirrorSliderBody_MidPlateV2#1": [
-   0.006,
+   0.013,
    0.004,
    5.4
   ]

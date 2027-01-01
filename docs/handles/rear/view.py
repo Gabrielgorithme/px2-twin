@@ -13,6 +13,7 @@ def color(n,code):
     if n.startswith(BLACK): return "#2b2e33"
     if n.startswith(STEEL): return "#b9b3a8"
     return "#bcc3cd"
+EDGE={}                                                              # finer parts: the lines still come from the plain mesh
 # name: (camera pos, focal, up, angle)
 V={"his":((-420,110,-70),(-312,12,3),(0,0,1),22),
    "his2":((-430,95,35),(-318,8,2),(0,0,1),24),
@@ -35,13 +36,24 @@ def load(swap=None):
         for f in Path(swap).glob("*.stl"):
             o[f.stem+"#1"]=pv.read(f)
     return o
+def fine(o,kinds=("now","new")):
+    """near-exact triangles with the surface's own normals (fine.py) for the handle's parts where they exist"""
+    o=dict(o); EDGE.clear()
+    for w in kinds:
+        for q in Path(f"scratch/rear/pic_{w}").glob("*.npz"):
+            k=q.stem+"#1"
+            if k in o:
+                z=np.load(q); EDGE[k]=o[k]; o[k]=pv.PolyData.from_regular_faces(z["X"],z["T"]); o[k].point_data.active_normals=z["N"].astype(np.float32)
+    return o
 def scene(p,o,code=False,T=None,hide=()):
     for n,m in o.items():
         if n.startswith(tuple(hide)) and hide: continue
         if T and n in T: m=m.transform(T[n],inplace=False)
-        p.add_mesh(m,color=color(n,code),smooth_shading=True,split_sharp_edges=True,feature_angle=25,specular=.3,specular_power=20)
+        p.add_mesh(m,color=color(n,code),smooth_shading=True,**({} if n in EDGE and m.n_cells!=EDGE[n].n_cells else {"split_sharp_edges":True,"feature_angle":25}),specular=.3,specular_power=20)
         if n.startswith("Handle") or n.startswith(("Riser","SliderBody")):
-            e=m.clean().extract_feature_edges(25,boundary_edges=False,manifold_edges=False,non_manifold_edges=False)
+            e=EDGE.get(n,m)
+            if T and n in T and n in EDGE: e=e.transform(T[n],inplace=False)
+            e=e.clean().extract_feature_edges(25,boundary_edges=False,manifold_edges=False,non_manifold_edges=False)
             if e.n_points: p.add_mesh(e,color="#1f2227",line_width=1.3)
 def shot(o,v,code=False,size=(900,800),T=None,hide=()):
     p=pv.Plotter(off_screen=True,window_size=size); p.set_background("#e9ebef")

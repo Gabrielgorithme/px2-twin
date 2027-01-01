@@ -12,7 +12,7 @@ c = Image.new("RGB", (2 * W + 8, 4 * (H + T)), "white")
 d = ImageDraw.Draw(c)
 rows = (("handle down", "his", False), ("close, from behind", "close", False), ("folded", "his", True))
 for i, (n, t) in enumerate((("now", "Today"), ("keep_soft", "New"))):
-    o = scene_of(n)
+    o = view.fine(scene_of(n)) if n != "now" else view.fine(scene_of(n), ("now",))
     for j, (k, v, up) in enumerate(rows):
         M = {a: where(kind(a), 1.0) for a in o} if up else None
         d.text((i * (W + 8) + 12, j * (H + T) + 6), f"{t}, {k}", fill="black", font=F)

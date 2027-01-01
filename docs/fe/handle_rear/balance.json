@@ -127,5 +127,21 @@
    -32.8,
    18.2
   ]
+ },
+ "keep bow_folded_back_fine": {
+  "applied": [
+   100.0,
+   173.2
+  ],
+  "holds that act": [
+   -100.0,
+   -173.2
+  ],
+  "miss %": 0.0,
+  "miss % with the printed total": 6.87,
+  "x and z booked on the mirror plane": [
+   -39.5,
+   11.4
+  ]
  }
 }
