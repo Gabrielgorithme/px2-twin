@@ -1,9 +1,9 @@
 # STRING-RUB: none of the ten is a real rub; the one drawing fault the 3D view showed is fixed
 
-## Result (session 1, 2027-01-01)
+## Result (session 2, 2027-01-01)
 Status: ready. All numbers: simulated poses of `p2_sized` on the CAD mesh `px2_2027-01-01`. No CAD, force or shot changed.
 - **The ten** (raw answer, listed again exactly at 121 samples): 5 are the cable lying in its cam groove, as meant; 4 are the string at the slider teeth in an answer the 3D view never plays; 1 is the cable in the cam after the shot, a drawing fault.
-- **Cable after the shot, fixed (timeline and Play):** its end was kept from rest while the cam turned 3 deg further, 1.08 mm deep. It now leaves its disc where the cam is: 0.02 mm, the same touch as at rest. Only that end moves, 1.18 mm at most; every other field of all 382 samples is identical.
+- **Cable after the shot, fixed (timeline and Play):** its end was kept from rest while the cam turned 3 deg further, 1.08 mm deep. It now leaves its disc where the cam is: 0.02 mm, the same touch as at rest. Only that end moves, 1.18 mm at most; every other field of all 382 samples is identical. In Play its force arrow had moved with it (up to 1.15 mm, caught at merge); it is back on the sim's own point, as in the timeline.
 - **Slider teeth, 1.86 mm:** the raw answer runs the string straight past the nut. In the view it lies on the tooth, 1.336 mm off, which is the served string's own radius.
 - **The tool** now asks for the answer the view plays (`--raw` for the other) and prints why a contact is wanted. Its tolerance is unchanged.
 - **Two contacts the old list missed, both on the page's answer:**
@@ -37,11 +37,11 @@ Depth in mm of the cord as drawn (string 1.895, cable 2.243). The tool gives lef
 The string in the nut: at the trigger break the drawing passes from the string bent round the nut's two jaws to the shot sim's line, a V from the bolt's nock straight to the cam. The nut has not turned yet, so the V cuts the jaws until it has opened about 30 deg, 1.35 ms after the break. The sample just before, same nut angle and string position, clears it. Not small: keeping the string round the jaws until they let go moves a visible jump of the legs into the launch, in the timeline and in Play.
 
 ## Tests
-Passed: `test_cycle_contract.py` 34 (1 skipped), `test_twin_ring.py` 11, `test_toy_shot.py` 2 (`pure`, `test_play_shot`), `test_string_clearance.py` 8, two of them new. A first `test_play_shot` run was cut off at 400 s while Play baked its data. Not run: the rest of `test_toy_shot.py` and the other browser tests.
+Passed: `test_cycle_contract.py` 34 (1 skipped), `test_twin_ring.py` 11, `test_toy_shot.py` 2 (`pure`, `test_play_shot`), `test_string_clearance.py` 8, two of them new. Session 2, after the arrow fix: `test_toy_loads.py` 7 (not slow, the merge failure `test_play_arrows_and_the_bolt_sliding_in` among them), `test_toy_shot.py` 2 (`pure`, `test_play_shot`), `play_cable.py` again 10.621 mm past brace. A first `test_play_shot` run was cut off at 400 s while Play baked its data. Not run: the rest of `test_toy_shot.py` and the other browser tests.
 
 ## Decisions
 - 2027-01-01 Decided: cable end recomputed past brace, in the raw answer too; alternative leave it held (STRING-PATH-REAL, 12-22); why: this spec asks for it, and it is one tangent.
-- 2027-01-01 Decided: the cable keeps its "held" mark and the force arrow the sim's own point; why: another mark would change its look, and no force may change.
+- 2027-01-01 Decided: the cable keeps its "held" mark and the force arrow the sim's own point; why: another mark would change its look, and no force may change. Play does the same since session 2 (`live.cablePull`, `toy/arrows.js`).
 - 2027-01-01 Decided: the raw answer's string line stays, the tool stops asking for it; why: nobody sees it, its values come from elsewhere.
 - 2027-01-01 Decided: wanted contacts stay on the list with their reason, at most 0.03 mm deep and the cord's centre outside; why: a real fault at the same place still shows.
 

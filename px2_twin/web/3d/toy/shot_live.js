@@ -47,6 +47,7 @@ export function drawnGeo(r, b, G) {
     // DRYFIRE-RING: a dry fire's pack says where the string leaves the cam (its nock runs far from the static draw)
     ptan: r.tangent_x_mm === undefined ? b.primary_tangent_xy_B : [r.tangent_x_mm, r.tangent_y_mm], past,
     stan: past && G.cableBrace ? cableEndPastBrace(G.post, [ax, ay], G.cableBrace) : b.secondary_tangent_xy_B,
+    spull: b.secondary_tangent_xy_B, // the cable arrow's point: the sim's own, as the timeline's (held past brace)
   };
 }
 
@@ -58,6 +59,7 @@ export function blendGeo(a, b, w) {
   if (a.limb && b.limb && a.limb.length === b.limb.length) o.limb = a.limb.map((p, i) => lerp2(p, b.limb[i]));
   if (a.ptan && b.ptan) o.ptan = lerp2(a.ptan, b.ptan);
   if (a.stan && b.stan) o.stan = lerp2(a.stan, b.stan);
+  if (a.spull && b.spull) o.spull = lerp2(a.spull, b.spull);
   return o;
 }
 
@@ -99,6 +101,7 @@ export function setShotSample(live, t, r, b, g, G, meta) {
     live.bowOn = "shot";
   }
   live.payload.bowSerial++;
+  live.cablePull = [g.spull[0], g.spull[1], G.zCable]; // left side; toy/arrows.js
   s.string_holder = "free";
   const P = s.poses;
   const pose = (o, ang, m) => ({ origin_B: o, axis_B: [0, 0, 1], angle_deg: ang, ...m });

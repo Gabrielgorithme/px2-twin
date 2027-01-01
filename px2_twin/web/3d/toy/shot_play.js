@@ -44,7 +44,7 @@ export function sampleGeo(q) {
   return {
     nock_x: x, bolt_x: x, cam_phi: q.poses.cam_left.angle_deg, ax: q.poses.cam_left.origin_B[0], ay: q.poses.cam_left.origin_B[1],
     tip: q.poses.limb_tip_left.angle_deg, tx: q.poses.limb_tip_left.origin_B[0], ty: q.poses.limb_tip_left.origin_B[1],
-    limb: q.shapes[limbKey].points_B.map((p) => [p[0], p[1]]), ptan: sp[sp.length - 1].slice(0, 2), stan: cb[cb.length - 1].slice(0, 2), past: false,
+    limb: q.shapes[limbKey].points_B.map((p) => [p[0], p[1]]), ptan: sp[sp.length - 1].slice(0, 2), stan: cb[cb.length - 1].slice(0, 2), spull: cb[cb.length - 1].slice(0, 2), past: false,
   };
 }
 
