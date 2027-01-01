@@ -490,109 +490,109 @@
   },
   {
    "part": "CableKnob#1",
-   "load_case": "dry_fire_5050N_m8",
-   "fe_key": "18813fd2e50ce555",
+   "load_case": "dry_fire_5050N_flush",
+   "fe_key": "c56f16834d2d846d",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "same knob, drawn with finer facets in this set"
+    "mesh_set": "px2_2027-01-01",
+    "note": "solved on KNOB-B-CHECK's knob, groove floor D16.6, the shape the saved part was drawn from (docs/cad/KNOB-B-CAD)"
    },
    "shape": {
-    "volume_mm3": 640.6596,
-    "area_mm2": 722.3183,
+    "volume_mm3": 1636.1263,
+    "area_mm2": 1179.2182,
     "inertia_mm5": [
-     16575.929,
-     16575.931,
-     30390.953
+     41974.746,
+     41975.019,
+     58714.77
     ]
    }
   },
   {
    "part": "CableKnob#1",
-   "load_case": "latched_580N_m8",
-   "fe_key": "18813fd2e50ce555",
+   "load_case": "latched_580N_flush",
+   "fe_key": "f683d37d74a2b117",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "same knob, drawn with finer facets in this set"
+    "mesh_set": "px2_2027-01-01",
+    "note": "solved on KNOB-B-CHECK's knob, groove floor D16.6, the shape the saved part was drawn from (docs/cad/KNOB-B-CAD)"
    },
    "shape": {
-    "volume_mm3": 640.6596,
-    "area_mm2": 722.3183,
+    "volume_mm3": 1636.1263,
+    "area_mm2": 1179.2182,
     "inertia_mm5": [
-     16575.929,
-     16575.931,
-     30390.953
+     41974.746,
+     41975.019,
+     58714.77
     ]
    }
   },
   {
    "part": "CableKnob#1",
-   "load_case": "shot_190gr_1416N_m8",
-   "fe_key": "18813fd2e50ce555",
+   "load_case": "shot_190gr_1520N_flush",
+   "fe_key": "a706fba29d14d425",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "same knob, drawn with finer facets in this set"
+    "mesh_set": "px2_2027-01-01",
+    "note": "solved on KNOB-B-CHECK's knob, groove floor D16.6, the shape the saved part was drawn from (docs/cad/KNOB-B-CAD)"
    },
    "shape": {
-    "volume_mm3": 640.6596,
-    "area_mm2": 722.3183,
+    "volume_mm3": 1636.1263,
+    "area_mm2": 1179.2182,
     "inertia_mm5": [
-     16575.929,
-     16575.931,
-     30390.953
+     41974.746,
+     41975.019,
+     58714.77
     ]
    }
   },
   {
    "part": "CableKnob#2",
-   "load_case": "dry_fire_5050N_m8",
-   "fe_key": "18813fd2e50ce555",
+   "load_case": "dry_fire_5050N_flush",
+   "fe_key": "c56f16834d2d846d",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "same knob, drawn with finer facets in this set"
+    "mesh_set": "px2_2027-01-01",
+    "note": "solved on KNOB-B-CHECK's knob, groove floor D16.6, the shape the saved part was drawn from (docs/cad/KNOB-B-CAD)"
    },
    "shape": {
-    "volume_mm3": 640.6596,
-    "area_mm2": 722.3183,
+    "volume_mm3": 1636.1262,
+    "area_mm2": 1179.2182,
     "inertia_mm5": [
-     16575.93,
-     16575.93,
-     30390.953
+     41974.741,
+     41975.018,
+     58714.767
     ]
    }
   },
   {
    "part": "CableKnob#2",
-   "load_case": "latched_580N_m8",
-   "fe_key": "18813fd2e50ce555",
+   "load_case": "latched_580N_flush",
+   "fe_key": "f683d37d74a2b117",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "same knob, drawn with finer facets in this set"
+    "mesh_set": "px2_2027-01-01",
+    "note": "solved on KNOB-B-CHECK's knob, groove floor D16.6, the shape the saved part was drawn from (docs/cad/KNOB-B-CAD)"
    },
    "shape": {
-    "volume_mm3": 640.6596,
-    "area_mm2": 722.3183,
+    "volume_mm3": 1636.1262,
+    "area_mm2": 1179.2182,
     "inertia_mm5": [
-     16575.93,
-     16575.93,
-     30390.953
+     41974.741,
+     41975.018,
+     58714.767
     ]
    }
   },
   {
    "part": "CableKnob#2",
-   "load_case": "shot_190gr_1416N_m8",
-   "fe_key": "18813fd2e50ce555",
+   "load_case": "shot_190gr_1520N_flush",
+   "fe_key": "a706fba29d14d425",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "same knob, drawn with finer facets in this set"
+    "mesh_set": "px2_2027-01-01",
+    "note": "solved on KNOB-B-CHECK's knob, groove floor D16.6, the shape the saved part was drawn from (docs/cad/KNOB-B-CAD)"
    },
    "shape": {
-    "volume_mm3": 640.6596,
-    "area_mm2": 722.3183,
+    "volume_mm3": 1636.1262,
+    "area_mm2": 1179.2182,
     "inertia_mm5": [
-     16575.93,
-     16575.93,
-     30390.953
+     41974.741,
+     41975.018,
+     58714.767
     ]
    }
   },
@@ -1426,55 +1426,55 @@
   },
   {
    "part": "Tensioner#1",
-   "load_case": "dry_fire_5050N_chamfer",
-   "fe_key": "d91f9981f00e5118",
+   "load_case": "dry_fire_5050N_flush",
+   "fe_key": "3e22c752952f4bc8",
    "source": {
-    "mesh_set": "px2_2026-12-30",
-    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/Tensioner.step, the saved part"
+    "mesh_set": "px2_2027-01-01",
+    "note": "solved on docs/cad/CAD-RESYNC-KNOB/steps/Tensioner.step, the saved part"
    },
    "shape": {
-    "volume_mm3": 28526.5985,
-    "area_mm2": 10540.3889,
+    "volume_mm3": 28003.7978,
+    "area_mm2": 10668.2631,
     "inertia_mm5": [
-     9240317.293,
-     24407383.468,
-     33032196.55
+     9092625.453,
+     23614778.706,
+     32103160.096
     ]
    }
   },
   {
    "part": "Tensioner#1",
-   "load_case": "latched_580N_chamfer",
-   "fe_key": "2fced32cec538535",
+   "load_case": "latched_580N_flush",
+   "fe_key": "7f83a145931cf784",
    "source": {
-    "mesh_set": "px2_2026-12-30",
-    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/Tensioner.step, the saved part"
+    "mesh_set": "px2_2027-01-01",
+    "note": "solved on docs/cad/CAD-RESYNC-KNOB/steps/Tensioner.step, the saved part"
    },
    "shape": {
-    "volume_mm3": 28526.5985,
-    "area_mm2": 10540.3889,
+    "volume_mm3": 28003.7978,
+    "area_mm2": 10668.2631,
     "inertia_mm5": [
-     9240317.293,
-     24407383.468,
-     33032196.55
+     9092625.453,
+     23614778.706,
+     32103160.096
     ]
    }
   },
   {
    "part": "Tensioner#1",
-   "load_case": "shot_190gr_1416N_chamfer",
-   "fe_key": "114b04a4b7b5ed18",
+   "load_case": "shot_190gr_1520N_flush",
+   "fe_key": "e53f83179622718e",
    "source": {
-    "mesh_set": "px2_2026-12-30",
-    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/Tensioner.step, the saved part"
+    "mesh_set": "px2_2027-01-01",
+    "note": "solved on docs/cad/CAD-RESYNC-KNOB/steps/Tensioner.step, the saved part"
    },
    "shape": {
-    "volume_mm3": 28526.5985,
-    "area_mm2": 10540.3889,
+    "volume_mm3": 28003.7978,
+    "area_mm2": 10668.2631,
     "inertia_mm5": [
-     9240317.293,
-     24407383.468,
-     33032196.55
+     9092625.453,
+     23614778.706,
+     32103160.096
     ]
    }
   },

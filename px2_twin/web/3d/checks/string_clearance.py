@@ -8,6 +8,10 @@ For each sample, shape and part the depth is how far the tube's surface goes int
     depth = r + d     when the polyline itself is inside the part (the path is wrong there, not only the radius).
 A depth above r means the drawn centreline is inside the part: the payload path, not the drawing, is wrong there.
 
+The cable is taken as the page draws it at the knob (animate.js knobThroat / knobEye): its eye round the groove's floor at the
+groove's height and its leg from the eye's throat, not the contract's line to the knob's centre, which put 2.36 mm of a cable
+nobody draws inside the knob (CAD-RESYNC-KNOB; the page itself is measured by checks/knob_cable.py).
+
 Inside is the winding number of the merged mesh (`closed_mesh`, `worst_depth`). Until DRYFIRE-RING and
 TEST-TRUTH (12-22) the raw GLB mesh had to be watertight; no GLB node is (each face carries its own vertices), so every
 depth was capped at r.
@@ -149,8 +153,20 @@ def worst_depth(tri: np.ndarray, watertight: bool, pts: np.ndarray, r: float) ->
     return depth, k, (bool(inside[k]) if known[k] else None)
 
 
-def fetch(url: str) -> dict:
-    body = json.dumps({"build": "p2_pick", "n": 241, "include_shapes": True}).encode()
+def drawn_cable(pts: np.ndarray, K: np.ndarray, eye: dict, n: int = 90) -> np.ndarray:
+    """The cable as animate.js draws it: round the eye (knobEye), then from the eye's throat to the cam (knobThroat).
+    pts: the contract's cable, knob first; K: the middle of the drawn knob; eye: the server's knob_eye."""
+    T = np.asarray(pts[-1], float)
+    d, r = eye["throat_mm"], eye["r_mm"]
+    u = (T[:2] - K[:2]) / np.linalg.norm(T[:2] - K[:2])
+    F = np.r_[K[:2] + d * u, eye["z_mm"]]
+    a = math.atan2(u[1], u[0]) + math.acos(min(1.0, r / d)) + (2 * math.pi - 2 * math.acos(min(1.0, r / d))) * np.linspace(0, 1, n)
+    ring = np.c_[K[0] + r * np.cos(a), K[1] + r * np.sin(a), np.full(n, eye["z_mm"])]
+    return np.vstack([F, ring, F, np.asarray(pts, float)[1:]])
+
+
+def fetch(url: str, build: str = "p2_pick") -> dict:
+    body = json.dumps({"build": build, "n": 241, "include_shapes": True}).encode()
     for _ in range(200):
         r = urllib.request.urlopen(urllib.request.Request(f"{url}/api/twin/timeline", data=body, headers={"Content-Type": "application/json"}), timeout=600)
         if r.status == 202:
@@ -166,13 +182,16 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--payload")
     ap.add_argument("--url")
-    ap.add_argument("--mesh", default="px2_2026-12-04")
+    ap.add_argument("--build", default="p2_pick", help="the answer asked from the server, and whose cable eye is drawn")
+    ap.add_argument("--mesh", default=None, help="mesh set (default: the one the build is shown with)")
     ap.add_argument("--d-mm", type=float, default=None, help="draw every string at this diameter (default: string_spec)")
     ap.add_argument("--step", type=float, default=0.25)
     ap.add_argument("--tol", type=float, default=0.02, help="depth below this is a touch, not a clash (mm)")
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
-    P = json.loads(Path(a.payload).read_text()) if a.payload else fetch(a.url)
+    P = json.loads(Path(a.payload).read_text()) if a.payload else fetch(a.url, a.build)
+    index = json.loads((REPO / "px2_twin/web/3d/meshes/index.json").read_text(encoding="utf-8"))
+    a.mesh = a.mesh or index["builds"].get(a.build, index["default"])
     spec = string_spec()
     pm = json.loads((REPO / "px2_twin" / "web" / "3d" / "twin" / f"partmap_{a.mesh}.json").read_text())
     sc = trimesh.load(REPO / "data" / "meshes" / a.mesh / "px2.glb", force="scene")
@@ -188,6 +207,9 @@ def main(argv=None) -> int:
         m.apply_transform(T)
         tri, wt = closed_mesh(m)
         meshes[n] = (tri, m.bounds, wt)
+    from px2_twin.api.server import knob_eye_for
+    eye = knob_eye_for(a.build)
+    knob = {"left" if (b[0][1] + b[1][1]) > 0 else "right": (b[0] + b[1]) / 2 for n, (_, b, _) in meshes.items() if n.startswith("CableKnob")}
     cad_inv = {pid: np.linalg.inv(pose_matrix(p["cad_pose"])) for pid, p in pm["parts"].items() if p.get("animated")}
     role_of = {sid: b["role"] for b in pm["string"]["bodies"] for sid in b["contract_shapes"]}
     hits = []
@@ -202,7 +224,9 @@ def main(argv=None) -> int:
             if not role or len(sh.get("points_B") or []) < 2:
                 continue
             r = (a.d_mm if a.d_mm else spec["runs"][role]["d_mm"]) / 2
-            X = densify(np.asarray(sh["points_B"], float), a.step)
+            pts = np.asarray(sh["points_B"], float)
+            K = knob.get(sid.rsplit("_", 1)[-1]) if role == "cable_secondary" else None
+            X = densify(pts if K is None else drawn_cable(pts, K, eye), a.step)
             for n, (m, bb, solid) in meshes.items():
                 pid = node_part.get(n)
                 if pid and pid not in Minv:

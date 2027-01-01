@@ -1,0 +1,247 @@
+{
+ "label": "simulated on assumed inputs (play 0.02, clamp about 4.2 kN, friction 0.2); MPa, N per side",
+ "joint": {
+  "hole_edge": {
+   "at_N_MPa": [
+    [
+     0.0,
+     258.3
+    ],
+    [
+     5050.0,
+     357.1
+    ]
+   ],
+   "clamp_coarse_fine_MPa": [
+    252.4,
+    258.3
+   ],
+   "dry_MPa": {
+    "smallest, coarse": 263.0,
+    "smallest, fine": 357.1,
+    "largest, coarse": 283.2,
+    "largest, fine": 321.2
+   },
+   "shot_1520N_MPa": 267.9
+  },
+  "knob": {
+   "at_N_MPa": [
+    [
+     0.0,
+     284.3
+    ],
+    [
+     5050.0,
+     366.0
+    ]
+   ],
+   "clamp_coarse_fine_MPa": [
+    253.8,
+    258.3
+   ],
+   "dry_MPa": {
+    "smallest, coarse": 353.0,
+    "smallest, fine": 348.7,
+    "largest, coarse": 344.3,
+    "largest, fine": 366.0
+   },
+   "shot_1520N_MPa": 308.9
+  },
+  "screw": {
+   "at_N_MPa": [
+    [
+     0.0,
+     474.8
+    ],
+    [
+     5050.0,
+     538.9
+    ]
+   ],
+   "clamp_coarse_fine_MPa": [
+    443.1,
+    474.8
+   ],
+   "dry_MPa": {
+    "smallest, coarse": 538.9,
+    "smallest, fine": 500.2,
+    "largest, coarse": 444.4,
+    "largest, fine": 505.3
+   },
+   "shot_1520N_MPa": 445.5
+  },
+  "hole_edge_fatigue": {
+   "at_N_MPa": [
+    [
+     1520.0,
+     177.0
+    ],
+    [
+     5050.0,
+     355.9
+    ]
+   ],
+   "nodes": {
+    "coarse": {
+     "shot": {
+      "u": 0.5155,
+      "half_swing_MPa": 30.9,
+      "mean_MPa": 206.9,
+      "at": [
+       -194.72,
+       39.2,
+       11.5
+      ]
+     },
+     "dry": {
+      "u": 0.767,
+      "half_swing_MPa": 125.9,
+      "mean_MPa": 137.5,
+      "at": [
+       -187.1,
+       32.94,
+       18.4
+      ]
+     }
+    },
+    "fine": {
+     "shot": {
+      "u": 0.5237,
+      "half_swing_MPa": 6.5,
+      "mean_MPa": 263.1,
+      "at": [
+       -186.22,
+       38.84,
+       11.51
+      ]
+     },
+     "dry": {
+      "u": 1.0529,
+      "half_swing_MPa": 176.6,
+      "mean_MPa": 180.7,
+      "at": [
+       -192.08,
+       44.8,
+       18.4
+      ]
+     }
+    }
+   },
+   "note": "Goodman u times 338 MPa"
+  },
+  "knob_fatigue": {
+   "at_N_MPa": [
+    [
+     1520.0,
+     240.1
+    ],
+    [
+     5050.0,
+     294.6
+    ]
+   ],
+   "nodes": {
+    "coarse": {
+     "shot": {
+      "u": 0.5807,
+      "half_swing_MPa": 17.9,
+      "mean_MPa": 269.1,
+      "at": [
+       -188.04,
+       38.04,
+       15.0
+      ]
+     },
+     "dry": {
+      "u": 0.8304,
+      "half_swing_MPa": 76.2,
+      "mean_MPa": 276.9,
+      "at": [
+       -188.37,
+       39.81,
+       18.25
+      ]
+     }
+    },
+    "fine": {
+     "shot": {
+      "u": 0.6767,
+      "half_swing_MPa": 37.6,
+      "mean_MPa": 277.9,
+      "at": [
+       -188.0,
+       38.84,
+       15.0
+      ]
+     },
+     "dry": {
+      "u": 0.8289,
+      "half_swing_MPa": 78.5,
+      "mean_MPa": 271.2,
+      "at": [
+       -188.25,
+       39.66,
+       17.93
+      ]
+     }
+    }
+   },
+   "largest_knob_factor": 1.05,
+   "note": "Goodman u times 338 MPa, raised by the largest knob's dry fire over the smallest's"
+  },
+  "screw_swing": {
+   "Ts_N": 5050.0,
+   "half_swing_MPa": 310.3,
+   "half_swing_1520N_MPa": 93.4,
+   "meshes": {
+    "coarse": {
+     "shot": 27.3,
+     "dry": 95.9
+    },
+    "fine": {
+     "shot": 93.4,
+     "dry": 106.2
+    }
+   },
+   "note": "largest half difference to the squeeze alone (the higher per newton of the two events), screw's core with its thread glued to the knob"
+  }
+ },
+ "bar": {
+  "Ts_N": 5050.0,
+  "rear": {
+   "smallest, coarse": 321.1,
+   "smallest, fine": 322.0,
+   "largest, coarse": 323.1,
+   "largest, fine": 324.2,
+   "cut-out 0.25 mm": 321.4
+  },
+  "rear_MPa": 324.2,
+  "low_edge": {
+   "smallest, coarse": 245.7,
+   "smallest, fine": 259.3,
+   "largest, coarse": 250.4,
+   "largest, fine": 254.3,
+   "cut-out 0.25 mm": 267.3
+  },
+  "low_edge_MPa": 267.3,
+  "before_MPa": {
+   "rear": 357.1,
+   "low_edge": 260.5
+  }
+ },
+ "from": "docs/dryfire/knob_b/results.json P, P_fine, P_big, P_big_fine, P_clamp; knob_solve.json; corner_check.json",
+ "table": {
+  "tensioner": {
+   "shot": 0.626,
+   "dry_fire": 0.776
+  },
+  "cable_anchor": {
+   "shot": 0.71,
+   "dry_fire": 0.796
+  },
+  "knob_screw": {
+   "shot": 0.526,
+   "dry_fire": 0.573
+  }
+ }
+}

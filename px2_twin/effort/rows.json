@@ -3842,31 +3842,31 @@
    "check": "rear corner of the arm, yield",
    "load": "Ts_N",
    "mode": "scaled",
-   "k": 0.070712871,
+   "k": 0.06419802,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 460.0,
    "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/cad/CAD-RESYNC-RISER/effort_src.json",
-   "source_key": "tensioner.rear_MPa / tensioner.Ts_N",
-   "tag": "simulated (his Tensioner of 12-30, joint in contact, two meshes, 356 / 357 MPa)",
+   "source_file": "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
+   "source_key": "bar.rear_MPa / bar.Ts_N",
+   "tag": "simulated (the bar with the flush-screw knob, joint in contact, MPa: 321 / 322 on two meshes, largest knob 323 / 324, cut-out at 0.25 mm 321)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the cable load",
    "active": true,
-   "note": "CAD-RESYNC-RISER: u 0.78 at 5050 N on the shape of 12-30 (359 MPa before). The arm rings at 467 Hz: this spot 0.75 in nine dry fires of ten at 2 % damping, 0.78 with the cable 0.5 degree low (arm glued to its knob). The low edge of the same corner has its own row",
+   "note": "CAD-RESYNC-KNOB: u 0.70 at 5050 N (357 MPa with the knob before, whose model also pulled about 30 N down at the arm's end; the same cut-out on this knob's solve reads 321, the arm alone under a level cable 320 and 337 with the 30 N (corner_check.json, docs/dryfire/parts/chamfer.json)). With ringing 0.75 or less everywhere on the bar but the low edge (KNOB-B-CHECK)",
    "derive": {
     "kind": "json_point",
     "stress": [
-     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+     "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
      [
-      "tensioner",
+      "bar",
       "rear_MPa"
      ]
     ],
     "load": [
-     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+     "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
      [
-      "tensioner",
+      "bar",
       "Ts_N"
      ]
     ]
@@ -3922,26 +3922,26 @@
    "cad_products": [
     "^Tensioner$"
    ],
-   "check": "edge of the knob hole under the washer, the screw's steady squeeze and the cable's swing, fatigue over 25 000 shots",
+   "check": "edge of the knob's hole, the screw's steady squeeze and the cable's swing, fatigue over 25 000 shots",
    "load": "Ts_N",
    "mode": "scaled",
-   "k": 0.007053824363,
-   "offset": 137.6782,
+   "k": 0.050679886686,
+   "offset": 99.9666,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 338.0,
    "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
-   "source_key": "mount.hole_edge_fatigue.at_N_MPa",
-   "tag": "simulated, one density (docs/dryfire/parts/knob_edge.json shots)",
-   "valid_for": "bolt shots, 25 000 cycles: line through 1520 N and 5050 N per shot; mostly the squeeze, so nearly flat",
+   "source_file": "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
+   "source_key": "joint.hole_edge_fatigue.at_N_MPa",
+   "tag": "simulated (contact solves of bar, knob and screw on this shape, play 0.02, clamp about 4.2 kN and friction 0.2 assumed; squeeze alone and 1520 N; two densities, u 0.52 / 0.52)",
+   "valid_for": "bolt shots, 25 000 cycles: line through 1520 N and 5050 N per shot",
    "active": true,
    "bolt_only": true,
-   "note": "CAD-RESYNC-MOUNT: u 0.44 at the design case, 0.51 if every shot pulled 5050 N; stress shown = KNOB-EDGE's u times 338 MPa. SHOT-RING, simulated: every swing of the ringing arm counted: 0.48 at 2 % damping, 0.46 at 5 %",
+   "note": "CAD-RESYNC-KNOB: u 0.52 at the design case, 1.05 if every shot pulled 5050 N (Goodman, shown as u times 338 MPa); 0.44 on the old mount. Not solved with the arm ringing",
    "derive": {
     "kind": "py_line",
-    "module": "docs.cad.CAD-RESYNC-MOUNT.effort_src",
+    "module": "docs.cad.CAD-RESYNC-KNOB.effort_rows",
     "fn": "line",
     "pre": [
      "hole_edge_fatigue"
@@ -3974,8 +3974,8 @@
    "source_key": "knob.at_N_MPa",
    "tag": "simulated (contact solve and cut-outs, two densities 279 / 288 MPa; screw clamp 9.2 kN and friction 0.35 assumed)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire: straight line from the screw's squeeze alone to the solve at 5050 N of cable",
-   "active": true,
-   "note": "CAD-RESYNC-BOW: u 0.63 at 5050 N in the rope groove; the 0.65 at the largest knob's bore rim was a coarse mesh (u 0.40 there on a fine one) (BOW-FINER-CHECKS)",
+   "active": false,
+   "note": "Reference only since CAD-RESYNC-KNOB: the D18 knob on the shoulder screw, before 12-31; replaced by cableknob_b. CAD-RESYNC-BOW: u 0.63 at 5050 N in the rope groove; the 0.65 at the largest knob's bore rim was a coarse mesh (u 0.40 there on a fine one) (BOW-FINER-CHECKS)",
    "derive": {
     "kind": "py_line",
     "module": "docs.cad.CAD-RESYNC-BOW.effort_rows",
@@ -4011,9 +4011,9 @@
    "source_key": "mount.knob_fatigue.at_N_MPa",
    "tag": "simulated (KNOB-EDGE's two solves, one density, the swing raised by 1.67 for the smallest groove; screw clamp 7.84 kN and friction 0.2 assumed)",
    "valid_for": "bolt shots, 25 000 cycles: line through 1520 N and 5050 N per shot",
-   "active": true,
+   "active": false,
    "bolt_only": true,
-   "note": "CAD-RESYNC-MOUNT: u 0.56 at the design case (Goodman, shown as u times 338 MPa). SHOT-RING, simulated: every swing of the ringing arm counted: 0.61 at 2 % damping, 0.59 at 5 %",
+   "note": "Reference only since CAD-RESYNC-KNOB: the D18 knob on the shoulder screw, before 12-31; replaced by cableknob_b_fatigue. CAD-RESYNC-MOUNT: u 0.56 at the design case (Goodman, shown as u times 338 MPa). SHOT-RING, simulated: every swing of the ringing arm counted: 0.61 at 2 % damping, 0.59 at 5 %",
    "derive": {
     "kind": "py_line",
     "module": "docs.cad.CAD-RESYNC-MOUNT.effort_src",
@@ -4025,86 +4025,6 @@
     "at": [
      1520.0,
      5050.0
-    ]
-   }
-  },
-  {
-   "id": "knob_screw_m8_core",
-   "part": "knob_screw",
-   "contract_parts": [],
-   "cad_products": [
-    "^M8x12 Shoulder$"
-   ],
-   "check": "shoulder screw D10 x 12, M8 12.9: thread core, clamp and bending",
-   "load": "Ts_N",
-   "mode": "scaled",
-   "k": 0.03865346535,
-   "offset": 454.2,
-   "n": 1.0,
-   "stress_unit": "MPa",
-   "allowable": 1080.0,
-   "allowable_basis": "12.9 yield 1080 MPa (docs/handoffs/MOUNT-TAKEUP.md; assumed)",
-   "material": "12.9 steel",
-   "source_file": "docs/cad/CAD-RESYNC-BOW/effort_src.json",
-   "source_key": "screw_core.at_N_MPa",
-   "tag": "simulated (contact solve and cut-outs, two densities 655 / 649 MPa; screw clamp 9.2 kN and friction 0.35 assumed)",
-   "valid_for": "shots 154 / 250 / 400 gr and dry fire: straight line from the screw's squeeze alone to the solve at 5050 N of cable",
-   "active": true,
-   "note": "CAD-RESYNC-BOW: u 0.60 at 5050 N, mostly its own tightening; 0.71 before was one coarse mesh (BOW-FINER-CHECKS)",
-   "derive": {
-    "kind": "py_line",
-    "module": "docs.cad.CAD-RESYNC-BOW.effort_rows",
-    "fn": "line",
-    "pre": [
-     "screw_core"
-    ],
-    "post": [],
-    "at": [
-     0.0,
-     5050.0
-    ]
-   }
-  },
-  {
-   "id": "knob_screw_m8_fatigue",
-   "part": "knob_screw",
-   "contract_parts": [],
-   "cad_products": [
-    "^M8x12 Shoulder$"
-   ],
-   "check": "shoulder screw M8 12.9: thread core, half its swing from 0 to full, fatigue over 25 000 shots",
-   "load": "Ts_N",
-   "mode": "scaled",
-   "k": 0.01362376,
-   "n": 1.0,
-   "stress_unit": "MPa",
-   "allowable": 256.0,
-   "allowable_basis": "rolled 12.9 thread, +-256 MPa at 25 000 cycles (docs/ballistics/free_tip/parts.py FAT_THREAD, from docs/reviews/LOADPATH_2026-12-22.md item 4; assumed)",
-   "material": "12.9 steel",
-   "source_file": "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
-   "source_key": "mount.screw_swing.half_swing_MPa / mount.screw_swing.Ts_N",
-   "tag": "simulated (half difference of KNOB-EDGE's two solves, squeeze alone and dry fire, one density; screw clamp 7.84 kN and friction 0.2 assumed)",
-   "valid_for": "bolt shots, 25 000 cycles: linear in the cable load",
-   "active": true,
-   "bolt_only": true,
-   "note": "CAD-RESYNC-MOUNT: no notch factor on top: the limit is the rolled thread's own. SHOT-RING, simulated: every swing of the ringing arm counted: 0.22 at 2 % damping, 0.16 at 5 %",
-   "derive": {
-    "kind": "json_point",
-    "stress": [
-     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
-     [
-      "mount",
-      "screw_swing",
-      "half_swing_MPa"
-     ]
-    ],
-    "load": [
-     "docs/cad/CAD-RESYNC-MOUNT/effort_src.json",
-     [
-      "mount",
-      "screw_swing",
-      "Ts_N"
-     ]
     ]
    }
   },
@@ -4292,32 +4212,32 @@
    "check": "rear corner of the arm, fatigue over 25 000 shots",
    "load": "Ts_N",
    "mode": "scaled",
-   "k": 0.070712871,
+   "k": 0.06419802,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 338.0,
    "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/cad/CAD-RESYNC-RISER/effort_src.json",
-   "source_key": "tensioner.rear_MPa / tensioner.Ts_N",
-   "tag": "simulated (his Tensioner of 12-30, joint in contact, two meshes, 356 / 357 MPa)",
+   "source_file": "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
+   "source_key": "bar.rear_MPa / bar.Ts_N",
+   "tag": "simulated (the bar with the flush-screw knob, joint in contact, MPa: 321 / 322 on two meshes, largest knob 323 / 324, cut-out at 0.25 mm 321)",
    "valid_for": "bolt shots, 25 000 cycles: linear in the cable load",
    "active": true,
    "bolt_only": true,
-   "note": "CAD-RESYNC-RISER: u 0.32 at 1520 N; the knob hole's edge governs in a shot. Every swing of the ringing arm counted: 0.38 at 2 % damping, 0.34 at 5 % (TENSIONER-EDGE-CAD). The low edge of the same corner has its own row",
+   "note": "CAD-RESYNC-KNOB: u 0.29 at 1520 N; the knob hole's edge governs in a shot. Ringing counted on the knob before: 0.38 at 2 % damping, 0.34 at 5 % (TENSIONER-EDGE-CAD). The low edge has its own row",
    "derive": {
     "kind": "json_point",
     "stress": [
-     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+     "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
      [
-      "tensioner",
+      "bar",
       "rear_MPa"
      ]
     ],
     "load": [
-     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+     "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
      [
-      "tensioner",
+      "bar",
       "Ts_N"
      ]
     ]
@@ -4421,31 +4341,31 @@
    "check": "low edge of the arm's rear corner, yield",
    "load": "Ts_N",
    "mode": "scaled",
-   "k": 0.051584158,
+   "k": 0.052930693,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 460.0,
    "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/cad/CAD-RESYNC-RISER/effort_src.json",
-   "source_key": "tensioner.low_edge_MPa / tensioner.Ts_N",
-   "tag": "simulated (his Tensioner of 12-30, joint in contact, two meshes, 259 / 260 MPa; ringing: docs/dryfire/ring_parts, docs/ballistics/shot_ring/arm.py, assumed weight and damping)",
+   "source_file": "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
+   "source_key": "bar.low_edge_MPa / bar.Ts_N",
+   "tag": "simulated (the bar with the flush-screw knob, joint in contact, MPa: 246 / 259 on two meshes, largest knob 250 / 254, cut-out at 0.25 mm 267; ringing: docs/dryfire/knob_b/ring.json and shot.json, assumed weight and damping)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the cable load",
    "active": true,
-   "note": "CAD-RESYNC-RISER: u 0.57 at 5050 N following at once; ringing makes it the arm's worst spot. Dry fire, the arm ringing at 467 Hz, cable level, 2 % damping: 0.97 in nine of ten, 1.01 in the highest; 2 of 30 dry fires pass yield. With the cable 0.5 degree low, 15 of 30 do (1.09 in nine of ten). A hidden mark, no bend: known, left as is (coordinator, 12-30). 0.95 at 5 % damping. 25 000 shots with every swing counted, at 1520 N: 0.73 at 2 % damping, 0.57 at 5 %, 0.77 with the cable 0.5 degree low. Before 12-30: 1.45 ringing",
+   "note": "CAD-RESYNC-KNOB: u 0.58 at 5050 N following at once; ringing makes it the arm's worst spot. Nine dry fires of ten, arm ringing, two meshes: 0.87 / 0.88 at 2 % damping (1.00 in the same runs with the knob before), 0.87 at 5 %, 0.84 with the cable 0.5 degree low; with the arm's frequencies up to 3 % off, 0.83 to 1.02: just over yield at the worst. A hidden mark, no bend: known, left as is (coordinator, 12-30); a bar 0.5 mm thicker would read 0.75 to 0.80. 25 000 shots with every swing counted, at 1520 N: 0.59 at 2 % damping, 0.42 at 5 %, 0.67 with the cable 0.5 degree low, up to 0.72 with the arm's frequencies 3 % higher as well",
    "derive": {
     "kind": "json_point",
     "stress": [
-     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+     "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
      [
-      "tensioner",
+      "bar",
       "low_edge_MPa"
      ]
     ],
     "load": [
-     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+     "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
      [
-      "tensioner",
+      "bar",
       "Ts_N"
      ]
     ]
@@ -4461,34 +4381,226 @@
    "check": "low edge of the arm's rear corner, fatigue over 25 000 shots",
    "load": "Ts_N",
    "mode": "scaled",
-   "k": 0.051584158,
+   "k": 0.052930693,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 338.0,
    "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/cad/CAD-RESYNC-RISER/effort_src.json",
-   "source_key": "tensioner.low_edge_MPa / tensioner.Ts_N",
-   "tag": "simulated (his Tensioner of 12-30, joint in contact, two meshes, 259 / 260 MPa; ringing: docs/dryfire/ring_parts, docs/ballistics/shot_ring/arm.py, assumed weight and damping)",
+   "source_file": "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
+   "source_key": "bar.low_edge_MPa / bar.Ts_N",
+   "tag": "simulated (the bar with the flush-screw knob, joint in contact, MPa: 246 / 259 on two meshes, largest knob 250 / 254, cut-out at 0.25 mm 267; ringing: docs/dryfire/knob_b/ring.json and shot.json, assumed weight and damping)",
    "valid_for": "bolt shots, 25 000 cycles: linear in the cable load",
    "active": true,
    "bolt_only": true,
-   "note": "CAD-RESYNC-RISER: u 0.23 at 1520 N following at once; ringing makes it the arm's worst spot. 25 000 shots with every swing counted, at 1520 N: 0.73 at 2 % damping, 0.57 at 5 %, 0.77 with the cable 0.5 degree low (1.03 before 12-30)",
+   "note": "CAD-RESYNC-KNOB: u 0.24 at 1520 N following at once; ringing makes it the arm's worst spot. 25 000 shots with every swing counted, at 1520 N: 0.59 at 2 % damping, 0.42 at 5 %, 0.67 with the cable 0.5 degree low, up to 0.72 with the arm's frequencies 3 % higher as well (0.75 in the same runs with the knob before)",
    "derive": {
     "kind": "json_point",
     "stress": [
-     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+     "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
      [
-      "tensioner",
+      "bar",
       "low_edge_MPa"
      ]
     ],
     "load": [
-     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+     "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
      [
-      "tensioner",
+      "bar",
       "Ts_N"
      ]
+    ]
+   }
+  },
+  {
+   "id": "cableknob_b",
+   "part": "cable_anchor",
+   "contract_parts": [],
+   "cad_products": [
+    "^CableKnob$"
+   ],
+   "check": "the flush-screw knob at its first and last thread, screw clamped, yield",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.016178217822,
+   "offset": 284.3,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
+   "source_key": "joint.knob.at_N_MPa",
+   "tag": "simulated (contact solves of bar, knob and screw on this shape, play 0.02, clamp about 4.2 kN and friction 0.2 assumed; two densities, MPa: smallest knob 353 / 349, largest 344 / 366)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: straight line from the screw's squeeze (raised where the solve at 1520 N lies above the line) to the solve at 5050 N of cable",
+   "active": true,
+   "note": "CAD-RESYNC-KNOB: u 0.80 at 5050 N, the largest knob's (smallest 0.77). The rope groove itself reads 179 MPa. The fit decides: at 0.03 play the largest knob reads 0.91, at 0.06 it yields; fit it to 0.01 to 0.02 and tighten to 4 N.m (KNOB-B-CHECK)",
+   "derive": {
+    "kind": "py_line",
+    "module": "docs.cad.CAD-RESYNC-KNOB.effort_rows",
+    "fn": "line",
+    "pre": [
+     "knob"
+    ],
+    "post": [],
+    "at": [
+     0.0,
+     5050.0
+    ]
+   }
+  },
+  {
+   "id": "cableknob_b_fatigue",
+   "part": "cable_anchor",
+   "contract_parts": [],
+   "cad_products": [
+    "^CableKnob$"
+   ],
+   "check": "the flush-screw knob at its threads, the screw's steady squeeze and the cable's swing, fatigue over 25 000 shots",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.015439093484,
+   "offset": 216.6326,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 338.0,
+   "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
+   "source_key": "joint.knob_fatigue.at_N_MPa",
+   "tag": "simulated (contact solves of bar, knob and screw on this shape, play 0.02, clamp about 4.2 kN and friction 0.2 assumed; squeeze alone and 1520 N; two densities, u 0.58 / 0.68 on the smallest knob)",
+   "valid_for": "bolt shots, 25 000 cycles: line through 1520 N and 5050 N per shot",
+   "active": true,
+   "bolt_only": true,
+   "note": "CAD-RESYNC-KNOB: u 0.71 at the design case, nearly all the steady squeeze (half swing 38, mean 278 MPa at the worst node; Goodman, shown as u times 338 MPa). Not solved with the arm ringing",
+   "derive": {
+    "kind": "py_line",
+    "module": "docs.cad.CAD-RESYNC-KNOB.effort_rows",
+    "fn": "line",
+    "pre": [
+     "knob_fatigue"
+    ],
+    "post": [],
+    "at": [
+     1520.0,
+     5050.0
+    ]
+   }
+  },
+  {
+   "id": "knob_screw_b_core",
+   "part": "knob_screw",
+   "contract_parts": [],
+   "cad_products": [
+    "^M6x10 Countersunk$"
+   ],
+   "check": "countersunk screw M6 x 10, class 10.9: core, clamp and bending",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.012693069307,
+   "offset": 474.8,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 940.0,
+   "allowable_basis": "10.9 yield 940 MPa (ISO 898-1; docs/dryfire/knob_b, assumed)",
+   "material": "10.9 steel",
+   "source_file": "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
+   "source_key": "joint.screw.at_N_MPa",
+   "tag": "simulated (contact solves of bar, knob and screw on this shape, play 0.02, clamp about 4.2 kN and friction 0.2 assumed; two densities, MPa: 539 / 500, largest knob 444 / 505)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: straight line from the screw's squeeze (raised where the solve at 1520 N lies above the line) to the solve at 5050 N of cable",
+   "active": true,
+   "note": "CAD-RESYNC-KNOB: u 0.57 at 5050 N, mostly its own tightening. The model's thread is glued and its hex socket left out (KNOB-B-CHECK)",
+   "derive": {
+    "kind": "py_line",
+    "module": "docs.cad.CAD-RESYNC-KNOB.effort_rows",
+    "fn": "line",
+    "pre": [
+     "screw"
+    ],
+    "post": [],
+    "at": [
+     0.0,
+     5050.0
+    ]
+   }
+  },
+  {
+   "id": "knob_screw_b_fatigue",
+   "part": "knob_screw",
+   "contract_parts": [],
+   "cad_products": [
+    "^M6x10 Countersunk$"
+   ],
+   "check": "countersunk screw M6 10.9: core, half its swing from 0 to full, fatigue over 25 000 shots",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.061445545,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 256.0,
+   "allowable_basis": "rolled thread, +-256 MPa at 25 000 cycles, the same for 10.9 and 12.9 (docs/ballistics/free_tip/parts.py FAT_THREAD, VDI 2230; assumed)",
+   "material": "10.9 steel",
+   "source_file": "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
+   "source_key": "joint.screw_swing.half_swing_MPa / joint.screw_swing.Ts_N",
+   "tag": "simulated (contact solves of bar, knob and screw on this shape, play 0.02, clamp about 4.2 kN and friction 0.2 assumed; half difference to the squeeze alone, two densities, MPa solved at 5050 N: 96 / 106)",
+   "valid_for": "bolt shots, 25 000 cycles: linear in the cable load",
+   "active": true,
+   "bolt_only": true,
+   "note": "CAD-RESYNC-KNOB: no notch factor on top: the limit is the rolled thread's own. Half swing 93 MPa solved at 1520 N. Loosening over many shots is not solved",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
+     [
+      "joint",
+      "screw_swing",
+      "half_swing_MPa"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
+     [
+      "joint",
+      "screw_swing",
+      "Ts_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tensioner_hole_edge",
+   "part": "tensioner",
+   "contract_parts": [],
+   "cad_products": [
+    "^Tensioner$"
+   ],
+   "check": "upper edge of the knob's hole, screw clamped, yield",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.019564356436,
+   "offset": 258.3,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-KNOB/effort_src.json",
+   "source_key": "joint.hole_edge.at_N_MPa",
+   "tag": "simulated (contact solves of bar, knob and screw on this shape, play 0.02, clamp about 4.2 kN and friction 0.2 assumed; two densities, MPa: smallest knob 263 / 357, largest 283 / 321)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: straight line from the screw's squeeze (raised where the solve at 1520 N lies above the line) to the solve at 5050 N of cable",
+   "active": true,
+   "note": "CAD-RESYNC-KNOB: u 0.78 at 5050 N at the one highest node of a contact edge, which still climbs with the mesh; the highest element average is 245 / 261 MPa, u 0.57 (KNOB-B-CHECK)",
+   "derive": {
+    "kind": "py_line",
+    "module": "docs.cad.CAD-RESYNC-KNOB.effort_rows",
+    "fn": "line",
+    "pre": [
+     "hole_edge"
+    ],
+    "post": [],
+    "at": [
+     0.0,
+     5050.0
     ]
    }
   }

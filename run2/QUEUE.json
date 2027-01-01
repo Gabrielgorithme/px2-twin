@@ -312,6 +312,56 @@
    "mem_class": "heavy",
    "test_budget_min": 20,
    "audit": "full"
+  },
+  {
+   "id": "KNOB-B-MESH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 50,
+   "deps": [
+    "CAD-RESYNC-KNOB"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
+   "title": "Cable knob B: its margins settled on a finer mesh",
+   "spec": "run2/specs/KNOB-B-MESH.md",
+   "acceptance": [
+    "Knob thread, hole edge and screw core: two densities within 5 %, or shown to be an endless peak of the model and judged by a sourced method chosen before the result, raw peak beside it.",
+    "The arm's ringing is counted in the knob's and the hole edge's fatigue.",
+    "Every u against 0.85 and yield; a miss reported as it is with its cheapest cure; no CAD change; pins old against new."
+   ],
+   "est_h": 1.5,
+   "mem_class": "heavy",
+   "test_budget_min": 15,
+   "audit": "full",
+   "dep_reason": {
+    "CAD-RESYNC-KNOB": "its mesh set, rows and drawn cable"
+   }
+  },
+  {
+   "id": "STRING-RUB",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 48,
+   "deps": [
+    "CAD-RESYNC-KNOB"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/checks/test_string_clearance.py",
+   "title": "Does the string or a cable really rub on the slider or a cam?",
+   "spec": "run2/specs/STRING-RUB.md",
+   "acceptance": [
+    "Each of the ten groups has a cause shown from the shapes: wanted contact, drawing fault or real rub.",
+    "Drawing faults that are small and local are fixed in the twin; the tool's tolerance is not raised.",
+    "A real rub is reported with place, depth, moment, picture and smallest cure; his CAD is not changed."
+   ],
+   "est_h": 1.5,
+   "mem_class": "medium",
+   "test_budget_min": 15,
+   "audit": "full",
+   "dep_reason": {
+    "CAD-RESYNC-KNOB": "its mesh set, rows and drawn cable"
+   }
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "format": "px2_effort_geometry",
- "note": "The CAD file and SHA-256 behind every active typed Effort row (rows.json and rows_hand.json), as read 2026-12-30. python -m px2_twin.cad_stale lists a row when a file differs: re-solve it, or, if the edit does not reach the row, record the new hash with the reason in basis. Pass-through rows (a sim's own stress) are not listed.",
+ "note": "The CAD file and SHA-256 behind every active typed Effort row (rows.json and rows_hand.json), as read 2027-01-01. python -m px2_twin.cad_stale lists a row when a file differs: re-solve it, or, if the edit does not reach the row, record the new hash with the reason in basis. Pass-through rows (a sim's own stress) are not listed.",
  "rows": {
   "cam_post_neck": {
    "parts": [
@@ -823,61 +823,19 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "869af023bb59f4842c06fd77b01e26ee5a172f8a2e65257e27170f085cd68bde",
-     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 33f754251a0c"
+     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
     }
    ],
-   "basis": "solved on this shape (docs/cad/TENSIONER-EDGE-CAD/fe.json, joint in contact)"
+   "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
   },
   "tensioner_hole_edge_fatigue": {
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "869af023bb59f4842c06fd77b01e26ee5a172f8a2e65257e27170f085cd68bde",
-     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 33f754251a0c"
+     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
     }
    ],
-   "basis": "solved before the 12-28 chamfers, which also break the knob holes' edges; the joint solved with them reads 277 MPa round the knob where the old part read 295 (docs/dryfire/parts/chamfer.json), so the row is on the safe side. CAD-RESYNC-RISER: the rib and low edge of 12-30 are 25 mm from the knob hole; the ringing runs read the same round it on the old and the new shape (278 MPa both, docs/cad/TENSIONER-EDGE-CAD/fe.json)"
-  },
-  "cableknob_m8": {
-   "parts": [
-    {
-     "cad": "Components/CableKnob.SLDPRT",
-     "sha256": "e073f9dbce8a5281b312ccdc9531c53f25ce43be661d3f7cba562d4ded668a2b",
-     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 6fc41d983ca7"
-    }
-   ],
-   "basis": "solved with this save's knob drawn in the model (docs/dryfire/parts), 0.3 mm apart at most, at the hand-broken rims"
-  },
-  "cableknob_m8_fatigue": {
-   "parts": [
-    {
-     "cad": "Components/CableKnob.SLDPRT",
-     "sha256": "e073f9dbce8a5281b312ccdc9531c53f25ce43be661d3f7cba562d4ded668a2b",
-     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 6fc41d983ca7"
-    }
-   ],
-   "basis": "solved with this save's knob drawn in the model (docs/dryfire/parts), 0.3 mm apart at most, at the hand-broken rims"
-  },
-  "knob_screw_m8_core": {
-   "parts": [
-    {
-     "cad": "Fasteners/M8/M8x12 Shoulder.SLDPRT",
-     "sha256": "e1e55d0af4611f2a812a98c782357a6192fc86a1d700c2e1bc38a1245e4623e4",
-     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 2120043ba584"
-    }
-   ],
-   "basis": "the solve's plain D10 x 12 shoulder and M8 thread core; undercuts not in the model"
-  },
-  "knob_screw_m8_fatigue": {
-   "parts": [
-    {
-     "cad": "Fasteners/M8/M8x12 Shoulder.SLDPRT",
-     "sha256": "e1e55d0af4611f2a812a98c782357a6192fc86a1d700c2e1bc38a1245e4623e4",
-     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 2120043ba584"
-    }
-   ],
-   "basis": "the solve's plain D10 x 12 shoulder and M8 thread core; undercuts not in the model"
+   "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
   },
   "rear_holder_dry": {
    "parts": [
@@ -933,11 +891,10 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "869af023bb59f4842c06fd77b01e26ee5a172f8a2e65257e27170f085cd68bde",
-     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 33f754251a0c"
+     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
     }
    ],
-   "basis": "solved on this shape (docs/cad/TENSIONER-EDGE-CAD/fe.json, joint in contact)"
+   "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
   },
   "slider_lane_corner_fatigue": {
    "parts": [
@@ -973,21 +930,64 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "869af023bb59f4842c06fd77b01e26ee5a172f8a2e65257e27170f085cd68bde",
-     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 33f754251a0c"
+     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
     }
    ],
-   "basis": "solved on this shape (docs/cad/TENSIONER-EDGE-CAD/fe.json, joint in contact)"
+   "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
   },
   "tensioner_low_edge_fatigue": {
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "869af023bb59f4842c06fd77b01e26ee5a172f8a2e65257e27170f085cd68bde",
-     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 33f754251a0c"
+     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
     }
    ],
-   "basis": "solved on this shape (docs/cad/TENSIONER-EDGE-CAD/fe.json, joint in contact)"
+   "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
+  },
+  "cableknob_b": {
+   "parts": [
+    {
+     "cad": "Components/CableKnob.SLDPRT",
+     "sha256": "eae1b5c2f7ef2f8584a5b9e2c78339abd15958c6df2a45c403fc227dbbfe877b"
+    }
+   ],
+   "basis": "solved on this shape, KNOB-B-CHECK's model the CAD was drawn from (groove floors D16.6, the saved one, and D19.0); volumes and sections compared in docs/cad/KNOB-B-CAD"
+  },
+  "cableknob_b_fatigue": {
+   "parts": [
+    {
+     "cad": "Components/CableKnob.SLDPRT",
+     "sha256": "eae1b5c2f7ef2f8584a5b9e2c78339abd15958c6df2a45c403fc227dbbfe877b"
+    }
+   ],
+   "basis": "solved on this shape, KNOB-B-CHECK's model the CAD was drawn from (groove floors D16.6, the saved one, and D19.0); volumes and sections compared in docs/cad/KNOB-B-CAD"
+  },
+  "knob_screw_b_core": {
+   "parts": [
+    {
+     "cad": "Fasteners/M6/M6x10 Countersunk.SLDPRT",
+     "sha256": "e452f5ababe5162d9adab06ad679f160f050d1168304818be252d90a0c44ab63"
+    }
+   ],
+   "basis": "ISO 10642 M6 x 10 as KNOB-B-CHECK solved it: D5.06 core, hex socket not in the model"
+  },
+  "knob_screw_b_fatigue": {
+   "parts": [
+    {
+     "cad": "Fasteners/M6/M6x10 Countersunk.SLDPRT",
+     "sha256": "e452f5ababe5162d9adab06ad679f160f050d1168304818be252d90a0c44ab63"
+    }
+   ],
+   "basis": "ISO 10642 M6 x 10 as KNOB-B-CHECK solved it: D5.06 core, hex socket not in the model"
+  },
+  "tensioner_hole_edge": {
+   "parts": [
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
+    }
+   ],
+   "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
   }
  }
 }
