@@ -213,4 +213,7 @@ with quiet():
     done(extrude_named(d, sk, "Drill_PegHole", 2.8, "Hole_L", cut=True, toward="-z"))
     step("strip's pockets and hole")
     print([n for n, _ in tree_names(d)][40:])
+    if state.get("rear_save"):
+        save(d, add_note("Rear carried up to the seam (1 January 2027). Key slots: each flank in one pass in one set-up, from the lip down through the new metal; no proud step above the lip. Snap pockets for the soft strip: 2 mm flat end mill, neck 1.7, round 2.1; rear two from the inside 0.9 deep, front two from the outside 1.55 deep. "
+                         "The 2.0 hole on top at the front is drilled by hand, 2.8 deep, only after one strip has been printed and tried on." + (" Lever pocket's rim and the front edge above it: bevel 1.0." if SD > 0 else "")), strict=False)
     step_out(tag="_a")

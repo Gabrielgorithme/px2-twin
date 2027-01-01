@@ -39,4 +39,4 @@ for NAME in ("HandleWoodLeft", "HandleWoodRight"):
     print(q["editable"], q["agent_ok"], q["why"], q["agent_why"])
     step_out(NAME, "_a")
     if state.get("rear_save"):
-        save(d, strict=False)
+        save(d, add_note("The tip at the junction runs on to the metal (1 January 2027): the room for the side plates ends before it, with a 2 mm cutter's round."), strict=False)

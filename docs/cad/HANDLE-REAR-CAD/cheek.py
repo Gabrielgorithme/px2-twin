@@ -94,4 +94,4 @@ for SD in state.get("cheek_sides") or (1, -1):
     print(q["editable"], q["agent_ok"], q["why"], q["agent_why"])
     step_out(NAME, "_a")
     if state.get("rear_save"):
-        save(d, strict=False)
+        save(d, add_note("Outside face: one smooth surface (1 January 2027); take the wood down to it flush with the metal round it."), strict=False)

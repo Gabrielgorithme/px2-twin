@@ -86,3 +86,9 @@ def step_out(name=None, tag=""):
     n = name or d.GetTitle().split(".")[0]
     p = (STEP + "/%s%s.step" % (n, tag)).replace("/", "\\")
     print("step", d.Extension.SaveAs3(p, 0, 3, None, None, 0, 0)[0], p)
+
+
+def add_note(text):
+    """adds to the part's own Note, once"""
+    old = d.Extension.CustomPropertyManager("").Get("Note") or ""
+    return old if text in old else (old.rstrip() + " " + text).strip()
