@@ -33,6 +33,7 @@ Two-mesh convergence only where u ≥ 0.6 or the spot decides something. Below t
 - Never delete: superseded files go to `_archive/`. `ops/` is read-only. The repo is public.
 
 ## CAD and hardware
+- **Shape optimisation runs on this PC, not in Fusion** (Gabriel 2027-01-01: "Yes make that the rule, as far as I know there's no reason local ones would be less reliable"; whole bar about 3 min here, Fusion's cloud at 52 % after 2 h). Tools: our own (`docs/tens_topo/whole/wholeopt.py`, milling from above and below built in) and TOF3D on the graphics card (`C:/PX2work/tools_ext/tof3d/NOTES.md`). They look for stiffness: an optimised shape counts as strong only after the usual CalculiX check. Fusion stays for toolpaths.
 - **CAD read-back first (12-18):** geometry for a study, review or margin question is first confirmed against his current CAD.
 - **A sim outline of a CAD part is generated from the CAD export with `px2_twin/cad_outline.py` and tested within 0.05 mm, never drawn by hand** (12-21: TRIG-INSERT's was 0.8 mm off).
 - Approved CAD edits are applied by a worker through SolidWorks, never left as steps for him (12-20: "If there's no reason have a worker do it"). How-to: `run2/lock/6_solidworks.md`.
