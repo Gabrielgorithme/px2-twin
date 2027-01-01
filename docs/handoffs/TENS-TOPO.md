@@ -1,7 +1,8 @@
 # TENS-TOPO: Fusion's shape B drawn for milling, in two versions; the fuller one just meets 0.85, the slim one is at 0.95 at one spot
 
-## Result (session 1, 2027-01-01)
+## Result (sessions 1 and 2, 2027-01-01)
 Status: continue. His CAD and the twin are unchanged.
+- **Gabriel has seen both (through the coordinator): they look the same to him, and the perfectly round ends under the knobs must go.** Work goes on from "tie" only; see Next steps. No not-round outline is drawn yet.
 - Fusion ran at no cost; five shapes saved (`docs/tens_topo/fusion/`). Gabriel chose B (outcome 02: slim arms, thin tie), without its sharp recess. In our solver raw B reads 1380 MPa at that recess (u 3.0) and the knob sinks 0.72 mm (today 0.42).
 - B drawn clean (`docs/tens_topo/tie.py`), both solids in `docs/tens_topo/result/`:
   - **open** (slim arms, open window, nearer to what he chose): 59.9 g, worst u **0.95**, misses 0.85 at one spot, the lower rear edge of the arm's root.
@@ -41,10 +42,27 @@ All simulated on assumed loads, nothing tested. u of 460 MPa in a dry fire, of 3
 - 2027-01-01 Decided: the tie 4.5 to 4.95 mm tall, 2.5 mm wide: thin from above; 3.5 tall gave 0.94 to 0.96 on the fuller arms.
 - 2027-01-01 Decided: his mount, side screw, top face, knob seats and the two nose holes unchanged. Visible edges that changed: arms, tie, window and nose get 1.0 mm breaks outside and 0.6 in the window; lower edge 1.05 x 0.73 as his.
 - 2027-01-01 Noted: `slim` was begun from a shape search of our own while Fusion was still computing; the two versions of B were not.
+- 2027-01-01 Decided (Gabriel, relayed by the coordinator): "Both tensioner option look pretty much the same to me, but I don't like the perfect roundness of the know attach point. Since the required strength isn't radially symmetrical have it done not round". Work on "open" stopped.
 
 ## Next steps
-1. Bring "open" from 0.95 to 0.85 at (-218.6, 13.0, 17.5). What did not help: larger rear round, more width inside (2 to 4 %), a later ramp. What helped: taller tie, the rise. The edge break there from 0.6 to 1.05 mm moves it only between 1.03 and 0.93. Not tried: a rounded edge at that spot; 16 mm stock for a higher rise (0.9 instead of 0.7 mm gave nothing).
-   `python -m docs.tens_topo.tie open`, then `judge ring|ringpost open`; about 75 s.
-2. Contact at a second density for the one he picks (`judge contact open_fine`): 12 GB and 20 min on this PC, run it alone or on Winder.
-3. Outcome 10 in our solver ran out of memory (stopped at 12 GB): tossed by him, not needed.
-4. His choice between the two, then the final picture.
+1. From "tie" only: two or three outlines of the end under each knob, different in character. Metal where the pull runs into the arm and the tie, drawn in on the idle side, one continuous line. Knob, seat height, bore and countersink stay; the seat stays supported, or say what overhangs and what it costs. The full text is to be in `run2/specs/TENS-TOPO.md` on main.
+   Where: `tie.py` `outline()` draws the end as two arcs of radius `nose` about the knob's axis S; replace those, and look at the top step (`step`) and the underside (`cone`), which are turned about S too and would still look round.
+2. Quick solids first: STEP and one picture from above and below to the coordinator, before long solves. Then ring, shot, contact on two densities, `fit`, `mill`, the final picture.
+3. Starting point worth taking: "tie" with `root=(-214.0, 2.7), tip=-208.6, rr=1.6, tr=0.9, t2=7.3, tie=3.2` on "open"'s other values (nose 13.5, tie_h 4.95, tu 1.2): 62.0 g, low edge u 0.85 as solved and 0.86 with frequencies +-3 %, against 0.95 for "tie" with +-3 %; highest in the middle 0.83. Simulated, one density, ringing only; not saved as a STEP.
+4. Contact on "tie" was solved at one density only.
+
+## Tried on "open" in session 2 (simulated, one density, ringing, low edge u as solved / +-3 %)
+| Change | g | u |
+|---|---|---|
+| none, drawn again | 59.9 | 0.96 / 0.97 |
+| rear edge further back at the knob (t1 12.5) | 61.5 | 0.98 / 0.95 |
+| tie 3.2 wide, not 2.5 | 60.2 | 0.93 / 0.91 |
+| tie 3.8 wide | 60.4 | 0.90 / 0.96 |
+| tie 3.2, rear round R12 | 60.0 | 0.97 / 0.92 |
+| tie 3.2, arm a little wider (t2 7.0) | 60.4 | 0.92 / 0.92 |
+| tie 3.2, window's root inwards (point 3 above) | 62.0 | 0.85 / 0.86 |
+| the same, t2 7.7 | 62.2 | 0.86 / 0.87 |
+| the same, t1 11.5 | 63.0 | 0.85 / 0.86 |
+
+The spot is pulled along the arm's edge, mostly by the first ringing shape (604 Hz on "open", 644 in the last three rows). A rounded low edge (R1.0) could be drawn but the mesher failed on it: not judged. Most window positions between "open" and the last rows fail in the modeller ("0 pieces", "chamfer"): try geometry alone first, about 2 s each.
+The ringing needs `scratch/settle` (shot_swing, shot_ring) in the worktree: copied from `C:/PX2work/wt2/w5/scratch/settle`.
