@@ -34,7 +34,7 @@ Depth in mm of the cord as drawn (string 1.895, cable 2.243). The tool gives lef
 - KNOB-B-CAD's 4.0 mm3 of cable in the cams in his CAD is not a rub either: STR-MODEL-CAD traced such overlaps to cords drawn for a cam pose about 0.1 mm off. Read from that handoff, not measured again.
 
 ## Left open
-The string in the nut: at the trigger break the drawing passes from the string bent round the nut's two jaws to the shot sim's line, a V from the bolt's nock straight to the cam. The nut has not turned yet, so the V cuts the jaws until it has opened about 25 deg, 1.3 ms. The sample just before, same nut angle and string position, clears it. Not small: keeping the string round the jaws until they let go moves a visible jump of the legs into the launch, in the timeline and in Play.
+The string in the nut: at the trigger break the drawing passes from the string bent round the nut's two jaws to the shot sim's line, a V from the bolt's nock straight to the cam. The nut has not turned yet, so the V cuts the jaws until it has opened about 30 deg, 1.35 ms after the break. The sample just before, same nut angle and string position, clears it. Not small: keeping the string round the jaws until they let go moves a visible jump of the legs into the launch, in the timeline and in Play.
 
 ## Tests
 Passed: `test_cycle_contract.py` 34 (1 skipped), `test_twin_ring.py` 11, `test_toy_shot.py` 2 (`pure`, `test_play_shot`), `test_string_clearance.py` 8, two of them new. A first `test_play_shot` run was cut off at 400 s while Play baked its data. Not run: the rest of `test_toy_shot.py` and the other browser tests.
