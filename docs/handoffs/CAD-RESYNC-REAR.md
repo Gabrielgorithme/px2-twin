@@ -95,3 +95,6 @@ Failures found and fixed on the way: two pictures of the outer plates (the two d
 - No CAD edited, nothing saved in SolidWorks.
 - Cut list: one line added for the first M3 countersunk screws (measure the head before cutting the front holders or the left plate's countersink).
 - Press test limit left at 765 N, SCREW-HEADS' decision.
+
+## Next steps
+- None here. He measures the first M3 countersunk screws before the cuts named above.
