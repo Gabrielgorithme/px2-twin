@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "RiserLeft#1",
- "mesh_set": "px2_2027-01-01_trim",
- "glb_sha256": "68de8b82eb739e93e0aec4d777e395fe355e3c5444f9eac785f597da2b9f2574",
- "n_vertices": 6551,
+ "mesh_set": "px2_2027-01-01_rear",
+ "glb_sha256": "13f4c9607679082813e36b32f923d7dfdd49ec6d57b921658c19cc1d1a254a17",
+ "n_vertices": 6550,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "4633be6c6f913042376a3e1ee48e020cb3c01bf2d25a053405916f4e40be54a7",
+ "vertices_sha256": "887006b7e6cfe8ceb981a514926dcbdeaa9665b91c9ce59e9689e3c3da3089f3",
  "load_case": "shot_E37_pins",
  "case_group": "shot_peak",
  "load_applied": "design shot (190 gr, limb E 37), per limb: post 1308 N, along the limb 582 N, rear holder 392 N, cushion 720 N; hardest cushion (assumed)",
@@ -88,6 +88,7 @@
     4071,
     4072,
     4073,
+    6171,
     6172,
     6173,
     6174,
@@ -114,20 +115,20 @@
     6195,
     6196,
     6197,
-    6198,
+    6201,
     6202,
     6203,
-    6204,
+    6205,
     6206,
-    6207,
+    6210,
     6211,
     6212,
     6213,
     6214,
     6215,
     6216,
-    6217,
-    6219,
+    6218,
+    6226,
     6227,
     6228,
     6229,
@@ -140,7 +141,7 @@
     6236,
     6237,
     6238,
-    6239,
+    6246,
     6247,
     6248,
     6249,
@@ -151,8 +152,7 @@
     6254,
     6255,
     6256,
-    6257,
-    6258
+    6257
    ]
   }
  ],
@@ -181,11 +181,11 @@
   ],
   "sampling": "surface_point",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
-  "nearest_vertex_vm_MPa": 151.51,
-  "nearest_vertex_dist_mm": 2.188
+  "nearest_vertex_vm_MPa": 151.55,
+  "nearest_vertex_dist_mm": 2.187
  },
  "part_max": {
-  "vm_MPa": 155.41,
+  "vm_MPa": 155.4,
   "at_B": [
    -263.962,
    71.485,
@@ -199,7 +199,7 @@
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 2.188,
+  "nearest_vertex_to_fe_peak_mm": 2.187,
   "peak_gap_mm": 0.015,
   "peak_surface_dist_mm": 0.0154,
   "element_size_at_peak_mm": 0.214,
@@ -208,11 +208,11 @@
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
   "n_matching_points": 45,
-  "n_surface_points": 6522,
-  "max_rel_diff_pct": 0.0,
-  "p95_rel_diff_pct": 0.0,
+  "n_surface_points": 6413,
+  "max_rel_diff_pct": 0.04,
+  "p95_rel_diff_pct": 0.03,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.121,
+  "max_vertex_to_fe_mm": 0.945,
   "peak_projection_mode": "bore_wall"
  },
  "bc_regions": [
@@ -460,6 +460,7 @@
     4135,
     4136,
     4141,
+    6121,
     6122,
     6123,
     6124,
@@ -473,17 +474,16 @@
     6132,
     6133,
     6134,
-    6135,
-    6180,
+    6179,
+    6198,
     6199,
     6200,
     6201,
     6202,
     6203,
     6204,
-    6205,
-    6220,
-    6221
+    6219,
+    6220
    ]
   },
   {
@@ -707,19 +707,19 @@
     4178,
     5376,
     5377,
+    6266,
     6267,
     6268,
     6269,
     6270,
     6271,
     6272,
-    6273,
-    6274
+    6273
    ]
   }
  ],
  "unmasked_part_max": {
-  "vm_MPa": 155.41,
+  "vm_MPa": 155.4,
   "at_B": [
    -263.962,
    71.485,

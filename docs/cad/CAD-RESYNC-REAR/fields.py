@@ -1,6 +1,6 @@
 """CAD-RESYNC-REAR: the stress pictures of the riser halves, both limb holders and the outer body plates on the shapes saved 1 January (SCREW-HEADS-CAD), each entry in place in its own manifest file.
 
-    python docs/cad/CAD-RESYNC-REAR/fields.py archive | entries | shapes     (archive, entries, then python -m tools.fe export-all, shapes, python -m tools.fe.mesh_edges)
+    python docs/cad/CAD-RESYNC-REAR/fields.py archive | entries [parts] | right | shapes     (archive, entries, then python -m tools.fe export-all, shapes, python -m tools.fe.mesh_edges)
 
 Riser: riser_solve.py. Holders: SCREW-HEADS' contact solves and holder_solve.py, brought in by holder_import.py. Outer plates: outplate_solve.py (moving load with its stations, and the rear stop).
 The folding handle has no picture, as before: the page shows the shot's loads, the handle is loaded by the hand."""
@@ -90,6 +90,7 @@ def rear(e, h):
 
 
 def entries():
+    only = sys.argv[2].split(",") if len(sys.argv) > 2 else PARTS      # some parts first, while the others still solve: front() is not made to run twice
     r, h = J(f"{H}/riser_solve.json")["cases"], J(f"{H}/holder_import.json")["states"]
     st, stop = J(f"{H}/outplate_solve.json")["cases"]["outplate_station"], J(f"{H}/outplate_rearstop.json")["outplate"]
     cache = "moving_outplate_v6"
@@ -102,7 +103,7 @@ def entries():
         d = json.loads(text)
         for e in d["entries"]:
             part, was = e["part"].split("#")[0], e.get("fe_key")
-            if part not in PARTS:
+            if part not in only:
                 continue
             if part == "RiserLeft":
                 riser(e, r)
@@ -124,10 +125,36 @@ def entries():
         p.write_text(json.dumps(d, indent=1, ensure_ascii=text.isascii()) + "\n", encoding="utf-8", newline="\n")
 
 
+def right():
+    """the moving picture of the right outer plate gets an entry of its own: since 2027-01-01 that plate is no longer the left one's mirror image (2.5 thread hole at the front screw, no countersink), 0.9 mm apart there"""
+    st = J(f"{H}/outplate_solve_right.json")["cases"]["outplate_station"]
+    cache = "moving_outplate_v6r"
+    meta = json.loads((settings()["cache"] / cache / "meta.json").read_text(encoding="utf-8"))
+    assert st["key"] in meta.values()
+    diff, name = meta["reference_vs_ccx"]["diff_pct"], "MirrorSliderBody_OutPlateV2#1"
+    p = twin.FIELDS / "manifest.d/FE-MOVE3.json"
+    text = p.read_text(encoding="utf-8")
+    d = json.loads(text)
+    i, e = next((i, e) for i, e in enumerate(d["entries"]) if e["part"] == "SliderBody_OutPlateV2#1")
+    d["entries"] = [q for q in d["entries"] if q["part"] != name]
+    e.pop("mirror_parts", None)
+    n = json.loads(json.dumps(e))
+    n.update(part=name, mirror_y=True, fe_key=st["key"])
+    n["scaling"]["station_cache"] = cache
+    left = J(f"{H}/outplate_solve.json")["cases"]["outplate_station"]["key"]
+    for box, k in ((n, "source"), (n["scaling"], "note"), (n["accuracy"], "note")):
+        box[k] = box[k].replace(left, st["key"]).replace("moving_outplate_v6", cache)
+    n["source"] = (f"{TASK}: his right plate of 2027-01-01 in its own shape (2.5 thread hole at the front screw), solved mirrored to the left: {H}/outplate_solve.py right, study {st['key']} ({st['n_nodes']:,} nodes; {st['peak_vm_MPa']:.1f} MPa), "
+                   f"{cache}; in-house vs CalculiX {diff:+.3f} %. Until then it was drawn as the left plate's mirror image")
+    d["entries"].insert(i + 1, n)
+    p.write_text(json.dumps(d, indent=1, ensure_ascii=text.isascii()) + "\n", encoding="utf-8", newline="\n")
+    print(name, st["key"], diff)
+
+
 def shapes():
     note = {"Riser": f"solved on {H}/steps/RiserLeft.step, the saved part (right: its mirror image)", "FrontLimbHolder": f"SCREW-HEADS' shape p7c; every skin node within 0.002 mm of the saved part ({H}/holder_shape.json)",
             "RearLimbHolder": f"SCREW-HEADS' shape; 99.6 % of its skin nodes within 0.05 mm of the saved part, one recess edge 0.41 mm off where it carries 35 MPa ({H}/holder_shape.json)",
-            "OutPlateV2": f"solved on {H}/steps/SliderBody_OutPlateV2.step, his left plate; the right one has a 2.5 thread hole instead of the countersink at the front screw"}
+            "OutPlateV2": f"solved on {H}/steps/SliderBody_OutPlateV2.step, his left plate; the right one has a 2.5 thread hole instead of the countersink at the front screw, and a solve of its own shape for the moving picture"}
     F.write([F.make_row(e, p, mesh_set=SET, note=next(v for k, v in note.items() if k in p)) for e, p in F.targets() if p.split("#")[0] in PARTS])
     print("\n".join(F.check()) or f"{len(F.rows())} fields: every shape is the part shown")
 

@@ -4,6 +4,7 @@ on this task's STEP placed in frame B.
     python docs/cad/CAD-RESYNC-REAR/outplate_solve.py                 -> outplate_solve.json                       (Winder)
     python docs/cad/CAD-RESYNC-REAR/outplate_solve.py stations        -> station cache moving_outplate_v6          (about 2.2 GB, after the solve; v5 = the 12-29 plate, kept)
     python docs/cad/CAD-RESYNC-REAR/outplate_solve.py rearstop        -> outplate_rearstop.json  docs/fe/bow_fields/solve.py's latched case (loads, holds, mesh unchanged) on the same plate
+    ... right | right stations   the same two for the right plate's own shape, mirrored to the left so that loads and holds stay as they are -> outplate_solve_right.json, cache moving_outplate_v6r
 """
 import hashlib
 import importlib
@@ -16,17 +17,21 @@ REPO = HERE.parents[2]
 sys.path[:0] = [str(REPO), str(REPO / "docs/fe/plates1219"), str(REPO / "docs/fe/fe_move")]
 import numpy as np  # noqa: E402
 
-STEP, REC = HERE / "steps/SliderBody_OutPlateV2.step", REPO / "data/cad_sync/pending/2027-01-01_resyncrear.json"
+STEP, REC = HERE / f"steps/{'Mirror' * ('right' in sys.argv)}SliderBody_OutPlateV2.step", REPO / "data/cad_sync/pending/2027-01-01_resyncrear.json"
 
 
 # the holes that hold the plate on the body, read from the STEP: the M3 at (-202.5, 14.18) is gone, the lower front screw is a 3 mm pin at (9.5, 1.0)
-HOLES = [((-216.0, 13.2), 1.0, 0.06), ((-210.5, 12.25), 1.5, 0.06), ((-192.0, 22.4), 1.5, 0.06), ((10.3, 18.0), 1.6, 0.08), ((9.5, 1.0), 1.5, 0.06)]
+RIGHT = "right" in sys.argv
+HOLES = [((-216.0, 13.2), 1.0, 0.06), ((-210.5, 12.25), 1.5, 0.06), ((-192.0, 22.4), 1.5, 0.06), ((10.3, 18.0), 1.25 if RIGHT else 1.6, 0.08), ((9.5, 1.0), 1.5, 0.06)]
 
 
 def plate(gmsh, sha=""):
-    t = next(i for i in json.loads(REC.read_text(encoding="utf-8"))["parts"][STEP.stem]["instances"] if "Mirror" not in i["name"])["transform"]
+    t = next(i for i in json.loads(REC.read_text(encoding="utf-8"))["parts"][STEP.stem]["instances"] if RIGHT or "Mirror" not in i["name"])["transform"]
     r, p, occ = np.array(t[:9]).reshape(3, 3).T, t[9:12], gmsh.model.occ
-    occ.affineTransform(occ.importShapes(str(STEP)), [v for i in range(3) for v in (*r[i], p[i])])
+    b = occ.importShapes(str(STEP))
+    occ.affineTransform(b, [v for i in range(3) for v in (*r[i], p[i])])
+    if RIGHT:
+        occ.mirror(b, 0, 1, 0, 0)
     occ.synchronize()
 
 
@@ -38,10 +43,10 @@ def point():
 
     def cases():
         o = was()["outplate_station"]
-        o["name"] = o["name"].replace("_1220", "_0101")
-        o["geometry"] = {"py": "docs.cad.CAD-RESYNC-REAR.outplate_solve:plate", "cache_tag": "b2", "args": {"sha": hashlib.sha256(STEP.read_bytes() + REC.read_bytes()).hexdigest()[:16]}}
+        o["name"] = o["name"].replace("_1220", "_0101" + "r" * RIGHT)
+        o["geometry"] = {"py": "docs.cad.CAD-RESYNC-REAR.outplate_solve:plate", "cache_tag": "b2r" if RIGHT else "b2", "args": {"sha": hashlib.sha256(STEP.read_bytes() + REC.read_bytes()).hexdigest()[:16]}}
         return {"outplate_station": o}
-    P.cases, P.MESH_SET, P.CKPT, P.OUT = cases, "px2_2026-12-29", HERE / "outplate_solve_ckpt.json", HERE / "outplate_solve.json"
+    P.cases, P.MESH_SET, P.CKPT, P.OUT = cases, "px2_2026-12-29", *(HERE / f"outplate_solve{'_right' * RIGHT}{q}.json" for q in ("_ckpt", ""))
     return P
 
 
@@ -59,7 +64,7 @@ if __name__ == "__main__":
     elif "stations" in sys.argv:
         S = importlib.import_module("stations_outplate1220")
         P._patch()
-        S.SO.load_mesh, S.SO.CACHE_NAME, S.SO.HERE = S.load_mesh, "moving_outplate_v6", HERE
+        S.SO.load_mesh, S.SO.CACHE_NAME, S.SO.HERE = S.load_mesh, "moving_outplate_v6" + "r" * RIGHT, HERE / "right" if RIGHT else HERE
         S.SO.run(force=False)
     else:
         P.main(["outplate_station"])

@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "RiserRight#1",
- "mesh_set": "px2_2027-01-01_trim",
- "glb_sha256": "68de8b82eb739e93e0aec4d777e395fe355e3c5444f9eac785f597da2b9f2574",
+ "mesh_set": "px2_2027-01-01_rear",
+ "glb_sha256": "13f4c9607679082813e36b32f923d7dfdd49ec6d57b921658c19cc1d1a254a17",
  "n_vertices": 6551,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "553c94002ef9c07aab1fdfa94afb1d6fb5ba5656f3dce53b1092940baaed5b83",
+ "vertices_sha256": "c3b28434abcde60d45c7303c67bb6e3a6d768e4518c788a1b72c8e1a26cff56c",
  "load_case": "shot_E37_pins",
  "case_group": "shot_peak",
  "load_applied": "design shot (190 gr, limb E 37), per limb: post 1308 N, along the limb 582 N, rear holder 392 N, cushion 720 N; hardest cushion (assumed)",
@@ -180,11 +180,11 @@
   ],
   "sampling": "surface_point",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
-  "nearest_vertex_vm_MPa": 151.5,
-  "nearest_vertex_dist_mm": 2.188
+  "nearest_vertex_vm_MPa": 151.54,
+  "nearest_vertex_dist_mm": 2.187
  },
  "part_max": {
-  "vm_MPa": 155.4,
+  "vm_MPa": 155.39,
   "at_B": [
    -263.962,
    -71.585,
@@ -198,7 +198,7 @@
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 2.188,
+  "nearest_vertex_to_fe_peak_mm": 2.187,
   "peak_gap_mm": 0.015,
   "peak_surface_dist_mm": 0.0153,
   "element_size_at_peak_mm": 0.214,
@@ -207,11 +207,11 @@
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
   "n_matching_points": 45,
-  "n_surface_points": 6523,
-  "max_rel_diff_pct": 0.01,
-  "p95_rel_diff_pct": 0.01,
+  "n_surface_points": 6415,
+  "max_rel_diff_pct": 0.04,
+  "p95_rel_diff_pct": 0.04,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.122,
+  "max_vertex_to_fe_mm": 0.945,
   "peak_projection_mode": "bore_wall"
  },
  "mirror_y0": -0.05,
@@ -719,7 +719,7 @@
   }
  ],
  "unmasked_part_max": {
-  "vm_MPa": 155.4,
+  "vm_MPa": 155.39,
   "at_B": [
    -263.962,
    -71.585,

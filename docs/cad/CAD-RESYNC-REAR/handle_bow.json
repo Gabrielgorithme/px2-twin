@@ -1,0 +1,72 @@
+{
+ "label": "simulated, one density unless _fine; limit 460 MPa (7075-T6 yield) once; loads 400 N knock, 150 N sideways assumed",
+ "keep_cad0101 bow_folded_turn": {
+  "key": "9ab8bf91c3cf3256",
+  "nodes": 124667,
+  "MPa_all": 205,
+  "MPa_away_from_held_edges": 198,
+  "u": 0.43,
+  "u_all": 0.45,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    198,
+    30.7,
+    5.9,
+    -18.3
+   ],
+   [
+    186,
+    31.2,
+    8.4,
+    -18.8
+   ],
+   [
+    164,
+    11.6,
+    4.1,
+    -21.9
+   ],
+   [
+    161,
+    37.6,
+    4.9,
+    -15.0
+   ],
+   [
+    153,
+    18.7,
+    4.8,
+    -22.1
+   ]
+  ],
+  "outer_end_MPa_highest_median": [
+   27.6,
+   5.2
+  ],
+  "reactions_N": {
+   "FIX0": [
+    -49.0,
+    103.0,
+    23.0
+   ],
+   "FIX1": [
+    1025.0,
+    0.0,
+    -210.0
+   ],
+   "FIX2": [
+    748.0,
+    -103.0,
+    -326.0
+   ],
+   "FIX3": [
+    -1673.0,
+    11.0,
+    710.0
+   ]
+  },
+  "warnings": [
+   "equilibrium deviation 4.29% (> 2%): applied (-100, -6.257e-11, -173.2) N vs total reaction (108.4, 2.27e-09, 171.5) N (residual (8.404, 2.208e-09, -1.725) N, 8.58 N) \u2014 check if loads overlap fixed DOF"
+  ]
+ }
+}

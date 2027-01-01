@@ -1,0 +1,95 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "RearLimbHolder#1",
+ "mesh_set": "px2_2027-01-01_rear",
+ "glb_sha256": "13f4c9607679082813e36b32f923d7dfdd49ec6d57b921658c19cc1d1a254a17",
+ "n_vertices": 9973,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "b9f972174558758eabeafc7df6a5e1e5ef9c916a5186fdabc8829d94c6439132",
+ "load_case": "dry_fire_nine_in_ten_slip",
+ "case_group": "dry_fire",
+ "load_applied": "one dry fire, nine of ten push less: 2190 N along each limb's root, rear reaction 156.7 N per limb on each flat",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "dry_fire_nine_in_ten_slip.vm.f16",
+  "u": "dry_fire_nine_in_ten_slip.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": false,
+ "scaling_note": "a joint held by friction, a pin and two clamped screws: solved at this event's loads only (4380 N a side at the limbs' root, which goes with 4080 N at the limb ends, clamp_N)",
+ "scaling": {
+  "mode": "none",
+  "note": "a joint held by friction, a pin and two clamped screws: solved at this event's loads only (4380 N a side at the limbs' root, which goes with 4080 N at the limb ends, clamp_N)",
+  "ref_load_N": 4080.0,
+  "channel": "clamp_N"
+ },
+ "not_converged": [],
+ "tensor_order": [
+  "xx",
+  "yy",
+  "zz",
+  "xy",
+  "yz",
+  "zx"
+ ],
+ "tensor_units": "MPa",
+ "governing_peak": {
+  "fe_vm_MPa": 263.62,
+  "fe_at_B": [
+   -326.221,
+   66.399,
+   25.74
+  ],
+  "twin_vm_MPa": 263.62,
+  "twin_u": 0.5731,
+  "twin_at_B": [
+   -326.128,
+   66.349,
+   25.57
+  ],
+  "sampling": "vertex",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
+ },
+ "part_max": {
+  "vm_MPa": 263.62,
+  "at_B": [
+   -326.128,
+   66.349,
+   25.57
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "SCREW-HEADS' joint that can slip, on his part of 2027-01-01 (7075-T6, face 1.0 out, two M4 low heads at about 2.6 kN, 10 x 12.5 pin, friction 0.05 under the heads and 0.1 elsewhere, assumed): nine:2800:60LR20B20:low2; brought in by docs/cad/CAD-RESYNC-REAR/holder_import.py. Peak 264 MPa, one density here (docs/cad/CAD-RESYNC-REAR/holder_solve.py); the ringing dry fire, 2689 N per limb, 332 and 327 MPa on two, u 0.72 (docs/screws/rear_flush.json)",
+ "fe_case": "screw_heads_rear_dry",
+ "fe_key": "hp5822fa758c19b4",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 0.201,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.0117,
+  "element_size_at_peak_mm": 0.22,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": 0.0,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": true,
+  "n_matching_points": 128,
+  "n_surface_points": 9324,
+  "max_rel_diff_pct": 0.06,
+  "p95_rel_diff_pct": 0.04,
+  "median_vertex_to_fe_mm": 0.0002,
+  "max_vertex_to_fe_mm": 0.547,
+  "peak_projection_mode": "fe_node"
+ },
+ "translate_B": [
+  0.0044,
+  0.0,
+  -0.0001
+ ]
+}

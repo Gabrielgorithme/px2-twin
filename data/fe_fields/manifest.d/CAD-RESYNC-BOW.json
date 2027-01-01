@@ -1371,19 +1371,19 @@
    "rotate_B": {
     "R": [
      [
-      3.448e-06,
+      -3.474e-06,
       0.965925825,
       0.258819049
      ],
      [
-      1e-09,
+      -0.0,
       0.258819049,
       -0.965925825
      ],
      [
       -1.0,
-      3.331e-06,
-      8.91e-07
+      -3.356e-06,
+      -8.99e-07
      ]
     ],
     "about": [
@@ -1391,21 +1391,21 @@
      0.0,
      0.0
     ],
-    "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+    "fit": "the part's place in the CAD read data/cad_sync/records/2027-01-01_wholebow_rear.json (exact, not fitted)"
    },
    "translate_B": [
-    -278.65952,
-    89.83527,
-    23.39999
+    -278.91823,
+    90.8012,
+    23.39997
    ],
    "body": 0,
-   "fe_key": "fsb38a46f0a373fe",
-   "load_case": "latched_765N_6mm",
+   "fe_key": "fs58282070542c3a",
+   "load_case": "latched_844N_7mm",
    "case_group": "latched",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
-   "load": "765 N on each cushion, the worst of full draw, shot and dry fire (this load's own: 707 N), hardest cushion (assumed); two M4 at 2.69 kN",
-   "source": "FEWER-SCREWS' contact solve of this shape (pock3_two:both:2690:el52:a, docs/fe/fewer_screws/front_results.json), a quarter completed by its mirror images; two densities, 379 and 388 MPa at the hole's edge. Judged on yield: most of it is the screws' steady squeeze; 25 000 shots between rest and here u 0.50 (hand)",
+   "load": "844 N on each cushion, pressed 1.10 mm, the worst of full draw, shot and dry fire (this load's own, on the softer holder before: 707 N), hardest cushion (assumed); two M3 countersunk at 2.2 kN",
+   "source": "SCREW-HEADS' contact solve of this shape (p7c:both:3600:el52:a, docs/screws/front_flush.json), a quarter completed by its mirror images; two densities, 334 and 330 MPa between the holes, u 0.73. Judged on yield: much of it is the screws' steady squeeze",
    "scaling": {
     "mode": "none",
     "channel": "clamp_N",
@@ -1424,19 +1424,19 @@
      "rotate_B": {
       "R": [
        [
-        -3.448e-06,
+        3.474e-06,
         0.965925825,
         0.258819049
        ],
        [
-        1e-09,
+        -0.0,
         -0.258819049,
         0.965925825
        ],
        [
         1.0,
-        3.331e-06,
-        8.91e-07
+        -3.356e-06,
+        -8.99e-07
        ]
       ],
       "about": [
@@ -1444,12 +1444,12 @@
        0.0,
        0.0
       ],
-      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+      "fit": "the part's place in the CAD read data/cad_sync/records/2027-01-01_wholebow_rear.json (exact, not fitted)"
      },
      "translate_B": [
-      -278.65952,
-      -89.93521,
-      23.39999
+      -278.91823,
+      -90.90114,
+      23.39997
      ]
     }
    ]
@@ -1459,19 +1459,19 @@
    "rotate_B": {
     "R": [
      [
-      3.448e-06,
+      -3.474e-06,
       0.965925825,
       0.258819049
      ],
      [
-      1e-09,
+      -0.0,
       0.258819049,
       -0.965925825
      ],
      [
       -1.0,
-      3.331e-06,
-      8.91e-07
+      -3.356e-06,
+      -8.99e-07
      ]
     ],
     "about": [
@@ -1479,21 +1479,21 @@
      0.0,
      0.0
     ],
-    "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+    "fit": "the part's place in the CAD read data/cad_sync/records/2027-01-01_wholebow_rear.json (exact, not fitted)"
    },
    "translate_B": [
-    -278.65952,
-    89.83527,
-    23.39999
+    -278.91823,
+    90.8012,
+    23.39997
    ],
    "body": 0,
-   "fe_key": "fsb38a46f0a373fe",
-   "load_case": "shot_765N_6mm",
+   "fe_key": "fs58282070542c3a",
+   "load_case": "shot_844N_7mm",
    "case_group": "shot_peak",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
-   "load": "765 N on each cushion, the worst of full draw, shot and dry fire (this load's own: 720 N), hardest cushion (assumed); two M4 at 2.69 kN",
-   "source": "FEWER-SCREWS' contact solve of this shape (pock3_two:both:2690:el52:a, docs/fe/fewer_screws/front_results.json), a quarter completed by its mirror images; two densities, 379 and 388 MPa at the hole's edge. Judged on yield: most of it is the screws' steady squeeze; 25 000 shots between rest and here u 0.50 (hand)",
+   "load": "844 N on each cushion, pressed 1.10 mm, the worst of full draw, shot and dry fire (this load's own, on the softer holder before: 720 N), hardest cushion (assumed); two M3 countersunk at 2.2 kN",
+   "source": "SCREW-HEADS' contact solve of this shape (p7c:both:3600:el52:a, docs/screws/front_flush.json), a quarter completed by its mirror images; two densities, 334 and 330 MPa between the holes, u 0.73. Judged on yield: much of it is the screws' steady squeeze",
    "scaling": {
     "mode": "none",
     "channel": "clamp_N",
@@ -1512,19 +1512,19 @@
      "rotate_B": {
       "R": [
        [
-        -3.448e-06,
+        3.474e-06,
         0.965925825,
         0.258819049
        ],
        [
-        1e-09,
+        -0.0,
         -0.258819049,
         0.965925825
        ],
        [
         1.0,
-        3.331e-06,
-        8.91e-07
+        -3.356e-06,
+        -8.99e-07
        ]
       ],
       "about": [
@@ -1532,12 +1532,12 @@
        0.0,
        0.0
       ],
-      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+      "fit": "the part's place in the CAD read data/cad_sync/records/2027-01-01_wholebow_rear.json (exact, not fitted)"
      },
      "translate_B": [
-      -278.65952,
-      -89.93521,
-      23.39999
+      -278.91823,
+      -90.90114,
+      23.39997
      ]
     }
    ]
@@ -1547,19 +1547,19 @@
    "rotate_B": {
     "R": [
      [
-      3.448e-06,
+      -3.474e-06,
       0.965925825,
       0.258819049
      ],
      [
-      1e-09,
+      -0.0,
       0.258819049,
       -0.965925825
      ],
      [
       -1.0,
-      3.331e-06,
-      8.91e-07
+      -3.356e-06,
+      -8.99e-07
      ]
     ],
     "about": [
@@ -1567,21 +1567,21 @@
      0.0,
      0.0
     ],
-    "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+    "fit": "the part's place in the CAD read data/cad_sync/records/2027-01-01_wholebow_rear.json (exact, not fitted)"
    },
    "translate_B": [
-    -278.65952,
-    89.83527,
-    23.39999
+    -278.91823,
+    90.8012,
+    23.39997
    ],
    "body": 0,
-   "fe_key": "fsb38a46f0a373fe",
-   "load_case": "dry_765N_6mm",
+   "fe_key": "fs58282070542c3a",
+   "load_case": "dry_844N_7mm",
    "case_group": "dry_fire",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
-   "load": "765 N on each cushion, the worst of full draw, shot and dry fire (this load's own: 741 N), hardest cushion (assumed); two M4 at 2.69 kN",
-   "source": "FEWER-SCREWS' contact solve of this shape (pock3_two:both:2690:el52:a, docs/fe/fewer_screws/front_results.json), a quarter completed by its mirror images; two densities, 379 and 388 MPa at the hole's edge. Judged on yield: most of it is the screws' steady squeeze; 25 000 shots between rest and here u 0.50 (hand)",
+   "load": "844 N on each cushion, pressed 1.10 mm, the worst of full draw, shot and dry fire (this load's own, on the softer holder before: 741 N), hardest cushion (assumed); two M3 countersunk at 2.2 kN",
+   "source": "SCREW-HEADS' contact solve of this shape (p7c:both:3600:el52:a, docs/screws/front_flush.json), a quarter completed by its mirror images; two densities, 334 and 330 MPa between the holes, u 0.73. Judged on yield: much of it is the screws' steady squeeze",
    "scaling": {
     "mode": "none",
     "channel": "clamp_N",
@@ -1600,19 +1600,19 @@
      "rotate_B": {
       "R": [
        [
-        -3.448e-06,
+        3.474e-06,
         0.965925825,
         0.258819049
        ],
        [
-        1e-09,
+        -0.0,
         -0.258819049,
         0.965925825
        ],
        [
         1.0,
-        3.331e-06,
-        8.91e-07
+        -3.356e-06,
+        -8.99e-07
        ]
       ],
       "about": [
@@ -1620,12 +1620,12 @@
        0.0,
        0.0
       ],
-      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+      "fit": "the part's place in the CAD read data/cad_sync/records/2027-01-01_wholebow_rear.json (exact, not fitted)"
      },
      "translate_B": [
-      -278.65952,
-      -89.93521,
-      23.39999
+      -278.91823,
+      -90.90114,
+      23.39997
      ]
     }
    ]
