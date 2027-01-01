@@ -2,13 +2,13 @@
 
 ## Result (session 9, 2027-01-01)
 Status: needs_human (his look at the shape). His CAD and the twin are unchanged. Everything simulated on assumed loads.
-- **The shape:** `result/Tensioner_tipb.step`, one closed solid in his part's frame, 50.2 g (today 78.8). Picture `docs/cards/TENS-TOPO_tipb.png`.
-- **The tip is his:** taken from "Tip B Fusion" as it is in his CAD (`tip/cad_heights.npz`), not from the raw mesh: there the land and rib are one true flat. Top 93 %, underside 88 % within 0.3 mm of it (median 0.02). What moved: the edges he marked (rounds), and the land's upright walls now lean.
-- **The arm behind it** is the optimiser's, held to run on from the tip's flanks, saddle and rib. Ours, not the optimiser's: straight rear edge, R11 round out of the mount, front edge at x -201.4, top 0.7 higher outside the bolt holder, smoothing.
+- **The shape:** `result/Tensioner_tipb.step` (his part's frame; `tipb_frame_B.step` for the 3D page), one closed solid, 50.2 g (today 78.8). Picture `docs/cards/TENS-TOPO_tipb.png`.
+- **The tip is his:** taken from "Tip B Fusion" as it is in his CAD (`tip/cad_heights.npz`), not from the raw mesh: there the land and rib are one true flat. Top 93 %, underside 88 % within 0.3 mm of it (median 0.02). Changed: the edges he marked are round, the land's upright walls lean.
+- **The arm behind it** is the optimiser's, held to run on from the tip's flanks, saddle and rib. Ours: straight rear edge, R11 round at the mount, front edge, 0.7 rise on top, smoothing.
 - **Not strong enough yet.** Corner where the arm leaves the mount (x -217 to -220, y 11 to 14): 426 / 427 MPa below and 413 / 429 on top, on two densities, u 0.93 of yield 460, target 0.85 (today 421 / 403, same plain solve).
-- **Not solved: the wall beside the knob's hole.** An earlier drawing at this width read 488 MPa in contact, over yield. The leaning land walls add metal there; how much it helps is unknown. Contact, ringing, shots: after his yes. Do not say "holds".
+- **Not solved: the wall beside the knob's hole.** An earlier drawing at this width read 488 MPa in contact, over yield. Contact, ringing, shots: after his yes.
 - **Softer than today's:** knob sinks 0.64 mm against 0.54.
-- **Milling:** nothing hidden from above and below (0.00 mm2). Thinnest 1.8 mm, at the wing's rim as in Fusion's. 0.8 % of the underside has hollows under R1.5 (down to R1.0, foot of the land): too tight for his 3 mm ball.
+- **Milling:** nothing hidden from above and below (0.00 mm2). Thinnest 1.8 mm, at the wing's rim as in Fusion's. 0.8 % of the underside has hollows under R1.5 (down to R1.0, foot of the land).
 - **Room:** bolt holder 0.00 (it sits there), outer plates 0.16 mm (today 0.29: still to be opened to 0.3), screw M3x8 0.40 (today 1.52), sear 1.45, cable 0.53 as today. Over the cycle, simulated (`whole/gaps.json`).
 
 ## Numbers
