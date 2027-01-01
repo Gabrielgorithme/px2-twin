@@ -4,7 +4,9 @@ The solves are knob_b's (model.py: contact; ring.py: glued joint, 30 natural sha
 Needs the histories in scratch/settle (shot_swing, shot_ring), as docs/dryfire/knob_look/ring.py and shotcount.py say.
 
     python -m docs.tens_topo.judge plain <shape> ...            quick, linear: post and plain forces (simple.py), for choosing
-    python -m docs.tens_topo.judge contact <shape>[_fine | _wall] ...   5050 N, knob and screw in contact
+    python -m docs.tens_topo.judge contact <shape>[_fine | _wall | _spot] ...   5050 N, knob and screw in contact
+    python -m docs.tens_topo.judge edge <solved contact>:<mm>[:<deg from the pull>] ...   the hole's upper edge cut out of that solve, meshed at <mm> (knob_mesh/edge.py); hangs on its driver here, use tip
+    python -m docs.tens_topo.judge tip [<shape>@]<solved contact>:<mm>[:<deg from the pull>] ...   arm cut 16.5 mm behind the knob, knob, screw and 5050 N whole, the hole's upper edge meshed at <mm>
     python -m docs.tens_topo.judge ring <shape>[_fine] ...      solve; then ringpost and shot with the same names
 -> judge.json. <shape>: a name in SHAPES"""
 from __future__ import annotations
@@ -133,10 +135,13 @@ def contact(name):
     from docs.dryfire.knob_b import model as K
     from tools import fe
     wall = name.endswith("_wall")                                # fine round the knob as _fine, coarse at the arm's corner and middle: _fine of `bridge` asks for more than the 13.2 GB a solve may take
-    shape, f = split(name.removesuffix("_wall"))
+    spot = name.endswith("_spot")                                # third density: coarse, but 0.4 at the two highest places beside the hole (0.8 coarse, 0.6 fine)
+    shape, f = split(name.removesuffix("_wall").removesuffix("_spot"))
     c = K.case("P_fine" if f or wall else "P")
     if wall:
         c["refine"] = [dict(q, h=max(q["h"], 1.1)) if q["h"] > 0.5 else q for q in c["refine"]]
+    if spot:
+        c["refine"] = c["refine"] + [dict(at=a, r=2.5, h=0.4) for a in ((-185.4, 34.3, 18.0), (-194.4, 43.7, 18.0))]
     a = dict(c["geometry"]["args"], shape=shape, sha=sha(shape))
     c["name"], c["geometry"] = f"TTC_{name}", {"py": "docs.tens_topo.judge:contact_geometry", "cache_tag": "j1", "args": a}
     c["refine"] = c["refine"] + spots(shape, f)
@@ -150,6 +155,85 @@ def contact(name):
                element_mean_round_the_knob=K.edge(q, 0, 460), knob=peaks(X, v, on[1], 2), screw=peaks(X, v, on[2] & ~on[1], 2))
     save("contact", name, row)
     print(name, json.dumps(row, default=float), flush=True)
+
+
+# ---- the hole's upper edge, where a whole solve's figure climbs with the mesh: knob_mesh/edge.py's cut-out with this bar
+def edge_geometry(gmsh, shape, sha="", **g):
+    from docs.dryfire.knob_b import model as K
+    from docs.dryfire.knob_mesh import edge as E
+    old, K.M.bar = K.M.bar, lambda q: half(q, shape)
+    try:
+        E.build(gmsh, **g)
+    finally:
+        K.M.bar = old
+
+
+def edge(spec):
+    from docs.dryfire.knob_mesh import edge as E
+    from tools import fe
+    name, h, *at = spec.split(":")
+    shape = name.removesuffix("_fine").removesuffix("_wall").removesuffix("_spot")
+    E.TH.DRIVERS["tt_" + name] = (json.loads(OUT.read_text(encoding="utf-8"))["contact"][name]["key"], {})
+    c = E.case("tt_" + name, float(h), float(at[0]) if at else None)
+    c["geometry"] = {"py": "docs.tens_topo.judge:edge_geometry", "cache_tag": "e1", "args": dict(c["geometry"]["args"], shape=shape, sha=sha(shape))}
+    r = fe.solve(c, where="local", timeout_s=3000, quiet=True)
+    row = dict(key=r["key"], driver=E.TH.DRIVERS["tt_" + name][0], nodes=r["n_nodes"], warnings=r["warnings"], **E.read(r["key"]))
+    save("edge", spec, row)
+    print(spec, json.dumps(row, default=float), flush=True)
+
+
+# ---- the same edge on the whole tip: one cut through the arm, so that the pull through the hole is the real one whatever the driver's mesh
+YC = 22.0
+
+
+def tip_geometry(gmsh, shape, sha="", mouth=0.0, **g):
+    """mouth: radius of a round on the hole's upper edge, instead of the 0.6 bevel."""
+    from docs.dryfire.knob_b import model as K
+    occ = gmsh.model.occ
+
+    def bar(q):
+        w = occ.intersect(half(q, shape), [(3, occ.addBox(-260, YC, 0, 100, 60, 40))])[0]
+        if mouth:
+            r, z = K.PICK["spig"] + K.PICK["gap"] + mouth, K.Z1 - mouth
+            off = occ.cut([(3, occ.addCylinder(*K.S, z, 0, 0, mouth + 1, r))], [(3, occ.addTorus(*K.S, z, r, mouth))])[0]
+            inner = [e for e in off if occ.getBoundingBox(*e)[2] < z + 0.01 or len(off) == 1]
+            w = occ.cut(w, inner)[0]
+        return K.M.one(w, "tip")
+    old, K.M.bar = K.M.bar, bar
+    try:
+        K.knob(gmsh, **g)
+    finally:
+        K.M.bar = old
+
+
+def mouth_peak(key):
+    """Highest node of the bar in the upper half of the hole's wall and its mouth, wherever it sits: [MPa, x, y, z]."""
+    f = np.load(__import__("tools.fe.case", fromlist=["settings"]).settings()["cache"] / key / "fields.npz")
+    X, v, on = f["nodes"], P.vm(f["stress"]), np.zeros(len(f["nodes"]), bool)
+    on[np.unique(f["tets"][f["body"] == 0])] = True
+    on &= (np.hypot(*(X[:, :2] - S).T) < 9) & (X[:, 2] > 14)
+    k = np.flatnonzero(on)[v[on].argmax()]
+    return [round(float(v[k]), 1), *X[k].round(2).tolist()]
+
+
+def tip(spec):
+    from docs.dryfire.knob_b import model as K
+    from docs.dryfire.knob_mesh import edge as E
+    from tools import fe
+    name, h, *at = spec.split(":")
+    shape, _, name = name.rpartition("@")                       # a trial that differs only round the knob may hang on the finished shape's solve
+    shape, _, mouth = shape.partition("~r")
+    h, shape = float(h), shape or name.removesuffix("_fine").removesuffix("_wall").removesuffix("_spot")
+    key = json.loads(K.OUT.read_text(encoding="utf-8"))["P"]["key"] if name == "today" else json.loads(OUT.read_text(encoding="utf-8"))["contact"][name]["key"]
+    c, e = K.case("P"), E.case("small_dry", h, float(at[0]) if at else None)
+    c["name"] = f"TTT_{shape}{mouth and '_r' + mouth.replace('.', 'p')}_{name}_{int(h * 1000)}" + (f"_a{at[0]}" if at else "")
+    c["geometry"] = {"py": "docs.tens_topo.judge:tip_geometry", "cache_tag": "t1", "args": dict(c["geometry"]["args"], shape=shape, sha=sha(shape), **({"mouth": float(mouth)} if mouth else {}))}
+    c["fix"] = [fe.fix_field(fe.plane("y", YC, body=0), key, body=0)]
+    c["fields"], c["refine"] = c["fields"] + e["fields"], e["refine"]
+    r = fe.solve(c, where="winder", timeout_s=3000, quiet=True)
+    row = dict(key=r["key"], driver=key, nodes=r["n_nodes"], equilibrium_error_pct=r["reaction_audit"].get("equilibrium_error_pct"), warnings=r["warnings"], **E.read(r["key"]), whole_mouth=mouth_peak(r["key"]))
+    save("tip", spec, row)
+    print(spec, json.dumps(row, default=float), flush=True)
 
 
 # ---- ringing and shots: knob_b/ring.py with this bar
