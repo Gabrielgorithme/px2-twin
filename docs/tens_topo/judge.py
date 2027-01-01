@@ -4,7 +4,7 @@ The solves are knob_b's (model.py: contact; ring.py: glued joint, 30 natural sha
 Needs the histories in scratch/settle (shot_swing, shot_ring), as docs/dryfire/knob_look/ring.py and shotcount.py say.
 
     python -m docs.tens_topo.judge plain <shape> ...            quick, linear: post and plain forces (simple.py), for choosing
-    python -m docs.tens_topo.judge contact <shape>[_fine] ...   5050 N, knob and screw in contact
+    python -m docs.tens_topo.judge contact <shape>[_fine | _wall] ...   5050 N, knob and screw in contact
     python -m docs.tens_topo.judge ring <shape>[_fine] ...      solve; then ringpost and shot with the same names
 -> judge.json. <shape>: a name in SHAPES"""
 from __future__ import annotations
@@ -132,8 +132,11 @@ def contact_geometry(gmsh, shape, sha="", **g):
 def contact(name):
     from docs.dryfire.knob_b import model as K
     from tools import fe
-    shape, f = split(name)
-    c = K.case("P_fine" if f else "P")
+    wall = name.endswith("_wall")                                # fine round the knob as _fine, coarse at the arm's corner and middle: _fine of `bridge` asks for more than the 13.2 GB a solve may take
+    shape, f = split(name.removesuffix("_wall"))
+    c = K.case("P_fine" if f or wall else "P")
+    if wall:
+        c["refine"] = [dict(q, h=max(q["h"], 1.1)) if q["h"] > 0.5 else q for q in c["refine"]]
     a = dict(c["geometry"]["args"], shape=shape, sha=sha(shape))
     c["name"], c["geometry"] = f"TTC_{name}", {"py": "docs.tens_topo.judge:contact_geometry", "cache_tag": "j1", "args": a}
     c["refine"] = c["refine"] + spots(shape, f)
