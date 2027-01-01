@@ -17,6 +17,15 @@ Gabriel, 1 January 2027: "As an experiment : agents should to a topological opti
 4. **Compare honestly:** mass, worst u, stiffness at the knob, milling time and set-ups, today / optimised / machinable. Say plainly if the gain is small or if today's bar is as good.
 5. **One picture for him:** the three shapes side by side from the same two angles, in the bow's colours, with mass and worst "% of its limit" under each. No codes. And the machinable one in place on the bow.
 
+## Gabriel's choice (1 January 2027, 10:04; it replaces the free hand of step 2)
+He looked at Fusion's five shapes, the worker's first bar and today's bar in 3D. Kept: A (`outcome_01`) and B (`outcome_02`, 3-axis). Tossed: the other three, the worker's 65 g bar, today's.
+- On A: "I like the thin bridge, helps the futuristic look and wouldn't be that hard to mill, also doesn't really require more stock material".
+- On B: "Pretty good except the sharp recess at the arms root".
+
+So the machinable version is `outcome_02` redrawn clean: slim curved arms, the thin bridge kept (2 mm at least each way; its strength, buckling and milling checked), and the recess where the arm's rear edge meets the mount block, near (-222, +-11), blended in one smooth curve, as large as the side handle's room allows.
+Target u 0.85 as before; arms grow in height before width; mass is free. Stiffness at the knob against today's bar in the same hold, with what it does to cable tension and draw. The 65 g bar stays as the fallback, one line.
+The picture shows today / `outcome_02` / the machinable one.
+
 ## Done when
 The acceptance lines hold.
 
