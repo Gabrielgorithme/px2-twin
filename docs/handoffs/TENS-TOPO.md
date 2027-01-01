@@ -1,8 +1,10 @@
 # TENS-TOPO: whole bar optimised again in Fusion with free arm tips; the way from Fusion's mesh to a clean solid is ready
 
-## Result (session 6, 2027-01-01)
-Status: continue, waiting for Fusion's files. His CAD and the twin are unchanged.
-- **The blend is not chosen.** Gabriel: "I don't like the blending it takes away too much from the topological optimization, do a whole optimisation again". Files kept and marked; numbers in `_log/TENS-TOPO.md`.
+## Result (session 7, 2027-01-01)
+Status: needs_human (coordinator), waiting for Fusion's files. No shape drawn or solved this session. His CAD and the twin are unchanged.
+- **The blend's underside was not redrawn, on purpose.** The note that asked for it was written at 15:18:18; Gabriel's "I don't like the blending it takes away too much from the topological optimization, do a whole optimisation again" went into the spec at 15:19 (main, 5a7bf9c77). The later word, his, wins.
+- **Fusion's files are not there (16:56):** no `result/` in `C:/PX2work/scratch/whole_bar/`, no new STL under `C:/PX2work`. Fusion lists a saved `PX2_tensioner_whole_free` in `AGENT-PRACTICE`; whether its study ran was not seen. It was not opened: the studies need his screen.
+- **Bodies checked:** the 16 files in `C:/PX2work/scratch/whole_bar/step_free/` have the volumes and boxes of `docs/tens_topo/whole/step/` (computed). The folder `step/` beside it is the older set.
 - **New study, run by the coordinator:** `docs/tens_topo/whole/README.md`. Open sleeves only, nothing forced at the tips (his words), a hollow instead of an upright wall behind the cable's room, factor 2.5, most stiffness at 65 g and 75 g.
 - **Why factor 2.5:** shapes Fusion sized to 367 MPa read 690 to 900 in our linear solve, over yield 460; the one sized to 201 read 350 (simulated, `fusion/judge.json`).
 - **Mesh to clean solid works** (`smooth.py`), tried on a whole Fusion bar (outcome 02): one closed solid, 52 faces, mount and holes exact, tightest hollow R2.15 (3 mm ball fits).
@@ -42,8 +44,10 @@ Status: continue, waiting for Fusion's files. His CAD and the twin are unchanged
 - 2027-01-01 Decided (Gabriel): the blend is dropped; a whole new optimisation, and nothing forced at the arm tips. A wall for the hole that had been drawn into the sleeves was taken out again (`GIVEN` in `whole/build.py`).
 - 2027-01-01 Decided: Fusion's factor 2.5 instead of 1.37, and a hollow at the back of the cable's room.
 - 2027-01-01 Decided: a Fusion shape is redrawn as two smooth height surfaces in one faired outline, not as patches: a 3-axis shape is seen whole from above and below. Flanks steeper than 68 degrees are eased by adding metal; rims are about 2 mm high at least.
+- 2027-01-01 Decided (session 7): no more work on the blend; the coordinator's note of 15:18 is older than Gabriel's no.
 
 ## Next steps
+0. Coordinator: export the outcomes of `PX2_tensioner_whole_free`, then unblock with a note that the blend note of 15:18 is void (it is still in `rework_notes`).
 1. Fusion's STLs, frame B, into `docs/tens_topo/whole/fusion/<name>.stl` (the coordinator puts them in `C:/PX2work/scratch/whole_bar/result/`). Judge the raw ones first as `fusion.py` does.
 2. `python -m docs.tens_topo.smooth <name> keep=1` -> `result/Tensioner_<name>.step`; then `python -m docs.tens_topo.stripes <png> scratch/tens_topo/smooth/<name>.step <stl> arm`. Closer to the mesh: `lam` down, `steep` up; calmer: `lam` up. It uses `nanocct` from `scratch/ocp` of this worktree.
 3. `judge contact` first: the wall beside the hole is the likely weak spot. Too weak: add metal there only, as little as needed, in the shape's own lines. Then `ring`, `ringpost`, `shot`, two densities where u is 0.6 or more; `fit`, `mill`.
