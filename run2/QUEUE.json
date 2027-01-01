@@ -114,6 +114,7 @@
   ],
   "sw_auto_restart": true,
   "sw_max_mem_gb": 6.0,
+  "mem_second_heavy_commit_gb": 14,
   "task_ceiling_s": 10800,
   "audit_ceiling_s": 5400,
   "stall_s": 2700,
@@ -434,7 +435,7 @@
     "One picture: today, optimised and machinable side by side with mass and % of its limit, and an honest comparison; his CAD and the twin unchanged."
    ],
    "est_h": 4,
-   "mem_class": "heavy",
+   "mem_class": "medium",
    "test_budget_min": 5,
    "audit": "full"
   },

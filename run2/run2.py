@@ -6387,7 +6387,10 @@ def mem_gate(t: dict, heavy_running: bool, free_commit_gb: float | None, setting
     mem_heavy_commit_gb. Unreadable memory does not block."""
     if t.get("mem_class") != "heavy":
         return ""
-    if heavy_running:
+    # a second one when much more is free (mem_second_heavy_commit_gb; 0 or unreadable memory: never two). The rule came
+    # from a 16 GB PC and held a CAD resync for an hour with 16 GB free (Gabriel's PC has 32, 2027-01-01)
+    second = float(settings.get("mem_second_heavy_commit_gb") or 0)
+    if heavy_running and not (second and free_commit_gb is not None and free_commit_gb >= second):
         return "memory: another heavy task runs"
     need = float(settings.get("mem_heavy_commit_gb") or 0)
     if free_commit_gb is not None and free_commit_gb < need:
