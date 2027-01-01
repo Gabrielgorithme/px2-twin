@@ -166,6 +166,8 @@ def ring(name):
     np.savez(R.HERE + f"mesh_{n}.npz", nodes=X, tets=T, body=b, hl=0.2 if f else 0.35)
     print(n, "nodes", len(X), "bar, g a side", round(vol[b == 0].sum() * 2.81e-3, 2), flush=True)
     K.deck(n)
+    from pathlib import Path
+    Path(R.CACHE + n + f"_lip/{n}_lip.frd.npz").unlink(missing_ok=True)      # ring.py's reader keeps the last shape of this name
     R.run(n + "_lip")
 
 

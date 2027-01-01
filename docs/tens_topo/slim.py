@@ -66,6 +66,39 @@ def turned(occ, r0, z0, z1, r_in, r_out, lean, far, reach=0.0):
     return [v for v in occ.revolve([(2, f)], *S, 0, 0, 0, 1, 2 * np.pi) if v[0] == 3]
 
 
+def creases(w):
+    """Hollow edges under the rear corner, where the ramp leaves his middle's curved underside."""
+    own, out = {}, []
+    for _, f in gmsh.model.getBoundary([(3, w)], oriented=False):
+        for _, e in gmsh.model.getBoundary([(2, f)], oriented=False):
+            own.setdefault(e, []).append(f)
+    for e, q in own.items():
+        if len(q) != 2:
+            continue
+        x = gmsh.model.getValue(1, e, [np.mean(gmsh.model.getParametrizationBounds(1, e))])
+        n = [np.array(gmsh.model.getNormal(f, gmsh.model.getParametrization(2, f, x))) for f in q]
+        if max(v[2] for v in n) < -0.5 and n[0] @ n[1] < 0.9995 and x[2] > 14.5:
+            out.append((e, np.round(x, 2).tolist(), round(float(np.degrees(np.arccos(min(1, n[0] @ n[1])))), 1)))
+    print("creases", out)
+    return [q[0] for q in out]
+
+
+def ramp(occ, y0, z, r1, r2, lean):
+    """Below the strut: flat at his middle's underside up to y0, round r1, a slope, round r2, flat at z. Same section all along x."""
+    t = np.radians(lean)
+    h1, h2 = r1 * (1 - np.cos(t)), r2 * (1 - np.cos(t))
+    k = (Z_MID - z - h1 - h2) / np.tan(t)
+    if k < 0:
+        raise ValueError("ramp: rounds too large for its height")
+    b = (y0 + r1 * np.sin(t), Z_MID - h1)
+    c = (b[0] + k, z + h2)
+    d = (c[0] + r2 * np.sin(t), z)
+    pt = lambda y, h: occ.addPoint(-232.0, y, h)  # noqa: E731
+    p = [pt(y0 - 20, Z_MID), pt(y0, Z_MID), pt(*b), pt(*c), pt(*d), pt(d[0], 0.0), pt(y0 - 20, 0.0)]
+    e = [occ.addLine(p[0], p[1]), occ.addCircleArc(p[1], pt(y0, Z_MID - r1), p[2]), occ.addLine(p[2], p[3]), occ.addCircleArc(p[3], pt(d[0], z + r2), p[4]), occ.addLine(p[4], p[5]), occ.addLine(p[5], p[6]), occ.addLine(p[6], p[0])]
+    return [v for v in occ.extrude([(2, occ.addPlaneSurface([occ.addCurveLoop(e)]))], 75.0, 0, 0) if v[0] == 3]
+
+
 def rims(w, top):
     """Edges between the new outline's upright walls and the faces above (top) or below it."""
     own, out = {}, []
@@ -84,14 +117,15 @@ def rims(w, top):
         k = int(abs(n[0]) < abs(n[1]))                            # the flatter of the two
         if abs(n[1 - k]) > 1e-3 or abs(n[k]) < 0.05 or x[1] < YS + 1e-3 or x[0] < XS + 1e-3 or (n[k] > 0) != top:
             continue
-        out.append((e, q[1 - k], q[k], x.round(1).tolist()))
+        out.append((e, q[1 - k], q[k], x.round(3).tolist()))
     return out
 
 
 C1, R1 = np.array([-225.71, 17.507]), 7.99                        # his round between the mount's side and the arm
+Z_MID = 17.9                                                      # his middle's underside
 XS, YS = -222.6, 9.0                                              # behind / inside of these his bar is untouched
-BASE = dict(nose=12.5, fx=-198.6, fy=14.6, rf=6.0, under=14.0, cone=12.5, step=15.2, wz=15.0, wy=12.2, ws=1.0, wx=-215.0, ch=1.0, chb=1.0, from_y=13.15)
-NAMES = {"slim": {}, "n13": dict(nose=13.3), "n14": dict(nose=14.0)}
+BASE = dict(nose=13.0, fx=-200.0, fy=14.8, rf=6.0, under=14.0, cone=12.0, step=15.2, ry=12.2, r1=4.0, r2=3.0, lean=45.0, turn=30.0, rx=-213.0, s1=4.5, s_lean=50.0, soft=3.0, ch=1.0, chb=1.0, from_y=16.0)
+NAMES = {"slim": {}, "n14": dict(nose=13.8), "s5": dict(soft=5.0)}
 
 
 def touch(c, r, p_or_c, r2=0.0, side=1, cross=True):
@@ -140,34 +174,39 @@ def body(occ, g):
     seg = outline(g)
     z = g["under"]
     full = prism(occ, seg, 9.0, 23.0)
-    # z 9 round the knob, rising at 45 degrees to the strut's own underside
-    arm = occ.cut(occ.intersect(occ.copy(full), [box(XS - 1, 13.1, 0, -165, 62, 23)])[0], turned(occ, g["cone"], 9.0, z, 2.0, 4.0, 45.0, 0.0, 70.0))[0]
+    # z 9 round the knob, rising at 45 degrees to the strut's own underside, which rises again in one smooth ramp to the middle's
+    arm = occ.cut(occ.intersect(occ.copy(full), [box(XS - 1, YS, 0, -165, 62, 23)])[0], turned(occ, g["cone"], 9.0, z, 2.0, 4.0, 45.0, 0.0, 70.0))[0]
+    low = ramp(occ, g["ry"], z, g["r1"], g["r2"], g["lean"])
+    if g["turn"]:                                                 # at the rear the same ramp, turned about (rx, ry), starts nearer the middle: no arch under the rear edge
+        t = occ.copy(low)
+        occ.translate(t, -30, 0, 0)
+        occ.rotate(t, g["rx"], g["ry"], 0, 0, 0, 1, np.radians(g["turn"]))
+        low = occ.intersect(low, t)[0]
+    arm = occ.cut(arm, low)[0]
     cut = occ.intersect(occ.copy(old), [box(XS, YS - 0.01, 0, -195, YS, 40)])[0]                 # his middle's own section at y 9 (a slice 0.01 thin), carried on outwards: no step where old and new meet
     sec = face_at(occ, cut, YS)
     occ.remove(cut, recursive=True)
-    mid = occ.intersect(occ.copy(full), [e for e in occ.extrude(sec, 0, 14.0 - YS, 0) if e[0] == 3])[0]
-    front = occ.intersect(occ.copy(full), [box(-204.5, YS - 1, 18.9, -190, 14, 23)])[0]           # the middle's front corner filled up to the new outline, above the sear's room
-    wires = []                                                    # the corner's underside: as low as the plates below let it, 15 mm3 more than his
-    for x in (XS - 1, g["wx"]):
-        zs = g["wz"] + 0.47 * (x + 219.95)
-        q = [(YS, 22.0), (YS, zs + g["ws"] * (g["wy"] - YS)), (g["wy"], zs), (14.0, zs), (14.0, 22.0)]
-        p = [occ.addPoint(x, *v) for v in q]
-        wires.append(occ.addCurveLoop([occ.addLine(p[i], p[(i + 1) % 5]) for i in range(5)]))
-    wedge = occ.intersect(full, [e for e in occ.addThruSections(wires, makeSolid=True, makeRuled=True) if e[0] == 3])[0]
-    new = B.fuse(occ, arm + mid + front + wedge)
-    new = occ.cut(new, turned(occ, g["step"], 19.0, 23.0, 3.0, 2.0, 60.0, 24.0))[0]
+    mid = occ.intersect(occ.copy(full), [e for e in occ.extrude(sec, 0, 22.0 - YS, 0) if e[0] == 3])[0]
+    front = occ.intersect(full, [box(-204.5, YS - 1, Z_MID, -190, g["ry"] + 0.5, 23)])[0]
+    new = B.fuse(occ, arm + mid + front)
+    new = occ.cut(new, turned(occ, g["step"], 19.0, 23.0, g["s1"], 2.0, g["s_lean"], 24.0))[0]
     occ.synchronize()
     if len(new) != 1:
         raise RuntimeError(f"new part in {len(new)} pieces")
-    for top, c in ((True, g["ch"]), (False, g["chb"])):           # his edges, made before the two parts meet: each run then ends on a flat section
-        r = rims(new[0][1], top) if c else []
-        if g.get("say"):
-            print("top" if top else "low", [q[3] for q in r])
-        r = [q for q in r if top or q[3][1] > g["from_y"]]
-        if r:
-            new = occ.chamfer([new[0][1]], [q[0] for q in r], [q[2] for q in r], [c], removeVolume=True)
-            occ.synchronize()
-    w = occ.fuse(old, new)[0]
+    # his edges, made before the two parts meet; each run ends on a flat section, the lower one at y from_y, on the ramp, where little is pulled
+    r = rims(new[0][1], True)
+    new = occ.chamfer([new[0][1]], [q[0] for q in r], [q[2] for q in r], [g["ch"]], removeVolume=True)
+    root = lambda: [box(-212.0, 0, 0, -165, g["from_y"], 40)]  # noqa: E731  the front run starts at y from_y; the rear one goes on into his own edge
+    far = occ.cut(occ.copy(new), root())[0]
+    new = occ.intersect(new, root())[0]
+    occ.synchronize()
+    c = creases(far[0][1]) if g["soft"] else []
+    if c:
+        far = occ.fillet([far[0][1]], c, [g["soft"]], removeVolume=True)
+        occ.synchronize()
+    r = [q for q in rims(far[0][1], False) if abs(q[3][1] - g["from_y"]) > 1e-3 and q[3][0] != -212.0 and q[3][1] > 9.01]
+    far = occ.chamfer([far[0][1]], [q[0] for q in r], [q[2] for q in r], [g["chb"]], removeVolume=True)
+    w = occ.fuse(old, new + far)[0]
     occ.synchronize()
     return w
 
