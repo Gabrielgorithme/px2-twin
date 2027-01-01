@@ -1,0 +1,339 @@
+{
+ "label": "simulated on assumed loads; vM MPa in the bar at the upper edge of the knob's hole; [MPa, degrees from the cable's pull]",
+ "big_clamp_300": {
+  "key": "5f9acd369606e18b",
+  "n_nodes": 35375,
+  "mem_GB": 2.525745391845703,
+  "solve_s": 68.19,
+  "warnings": [],
+  "load_fraction": 1.0,
+  "peak": 57.2,
+  "at": [
+   -196.05,
+   34.37,
+   18.82
+  ],
+  "deg_from_pull": 175.5,
+  "depth_over_460_mm": 0.0,
+  "at 0.41 mm": [
+   45.4,
+   186.9
+  ],
+  "at 0.13 mm": [
+   22.7,
+   186.9
+  ],
+  "at 0.065 mm": [
+   18.1,
+   327.9
+  ]
+ },
+ "big_dry_300": {
+  "key": "0415fd65de69f5e4",
+  "n_nodes": 35182,
+  "mem_GB": 2.5180892944335938,
+  "solve_s": 89.469,
+  "warnings": [],
+  "load_fraction": 1.0,
+  "peak": 262.8,
+  "at": [
+   -186.53,
+   33.33,
+   18.4
+  ],
+  "deg_from_pull": 266.3,
+  "depth_over_460_mm": 0.0,
+  "at 0.41 mm": [
+   250.5,
+   267.9
+  ],
+  "at 0.13 mm": [
+   258.5,
+   267.9
+  ],
+  "at 0.065 mm": [
+   260.2,
+   264.9
+  ]
+ },
+ "big_ring_300": {
+  "key": "ef793fa153057f85",
+  "n_nodes": 35187,
+  "mem_GB": 2.5161514282226562,
+  "solve_s": 62.625,
+  "warnings": [],
+  "load_fraction": 1.0,
+  "peak": 99.7,
+  "at": [
+   -195.82,
+   42.85,
+   18.78
+  ],
+  "deg_from_pull": 99.7,
+  "depth_over_460_mm": 0.0,
+  "at 0.41 mm": [
+   92.4,
+   96.9
+  ],
+  "at 0.13 mm": [
+   91.7,
+   99.9
+  ],
+  "at 0.065 mm": [
+   91.5,
+   99.9
+  ]
+ },
+ "small_clamp_300": {
+  "key": "da78801d2cca9145",
+  "n_nodes": 33804,
+  "mem_GB": 2.4672775268554688,
+  "solve_s": 48.821,
+  "warnings": [],
+  "load_fraction": 1.0,
+  "peak": 62.1,
+  "at": [
+   -196.96,
+   35.68,
+   18.59
+  ],
+  "deg_from_pull": 162.4,
+  "depth_over_460_mm": 0.0,
+  "at 0.41 mm": [
+   48.1,
+   186.9
+  ],
+  "at 0.13 mm": [
+   22.4,
+   186.9
+  ],
+  "at 0.065 mm": [
+   16.3,
+   171.9
+  ]
+ },
+ "small_clamp_coarse_300": {
+  "key": "6a459311fedd1403",
+  "n_nodes": 33865,
+  "mem_GB": 2.451244354248047,
+  "solve_s": 43.84,
+  "warnings": [],
+  "load_fraction": 1.0,
+  "peak": 63.4,
+  "at": [
+   -194.29,
+   32.56,
+   18.6
+  ],
+  "deg_from_pull": 196.3,
+  "depth_over_460_mm": 0.0,
+  "at 0.41 mm": [
+   50.2,
+   201.9
+  ],
+  "at 0.13 mm": [
+   24.6,
+   174.9
+  ],
+  "at 0.065 mm": [
+   21.2,
+   174.9
+  ]
+ },
+ "small_dry_150": {
+  "key": "fbc38870c091675e",
+  "n_nodes": 83402,
+  "mem_GB": 6.168769836425781,
+  "solve_s": 510.594,
+  "warnings": [],
+  "load_fraction": 1.0,
+  "peak": 263.4,
+  "at": [
+   -186.72,
+   33.19,
+   18.4
+  ],
+  "deg_from_pull": 264.2,
+  "depth_over_460_mm": 0.0,
+  "at 0.41 mm": [
+   252.6,
+   264.9
+  ],
+  "at 0.13 mm": [
+   260.5,
+   264.9
+  ],
+  "at 0.065 mm": [
+   261.8,
+   264.9
+  ]
+ },
+ "small_dry_300": {
+  "key": "ffc2578720c7039e",
+  "n_nodes": 33817,
+  "mem_GB": 2.4466705322265625,
+  "solve_s": 82.975,
+  "warnings": [],
+  "load_fraction": 1.0,
+  "peak": 263.4,
+  "at": [
+   -186.53,
+   33.33,
+   18.4
+  ],
+  "deg_from_pull": 266.3,
+  "depth_over_460_mm": 0.0,
+  "at 0.41 mm": [
+   251.7,
+   264.9
+  ],
+  "at 0.13 mm": [
+   259.4,
+   264.9
+  ],
+  "at 0.065 mm": [
+   261.0,
+   264.9
+  ]
+ },
+ "small_dry_37_a63": {
+  "key": "623ce90c3428816f",
+  "n_nodes": 31719,
+  "mem_GB": 2.656646728515625,
+  "solve_s": 159.658,
+  "warnings": [],
+  "load_fraction": 1.0,
+  "peak": 260.8,
+  "at": [
+   -186.79,
+   33.14,
+   18.4
+  ],
+  "deg_from_pull": 263.4,
+  "depth_over_460_mm": 0.0,
+  "at 0.41 mm": [
+   250.3,
+   264.9
+  ],
+  "at 0.13 mm": [
+   257.8,
+   264.9
+  ],
+  "at 0.065 mm": [
+   259.2,
+   264.9
+  ]
+ },
+ "small_dry_75_a265": {
+  "key": "741c6798d9eb267d",
+  "n_nodes": 23299,
+  "mem_GB": 1.9245109558105469,
+  "solve_s": 58.022,
+  "warnings": [],
+  "load_fraction": 1.0,
+  "peak": 262.8,
+  "at": [
+   -186.65,
+   33.24,
+   18.4
+  ],
+  "deg_from_pull": 265.0,
+  "depth_over_460_mm": 0.0,
+  "at 0.41 mm": [
+   251.2,
+   264.9
+  ],
+  "at 0.13 mm": [
+   259.5,
+   264.9
+  ],
+  "at 0.065 mm": [
+   261.0,
+   264.9
+  ]
+ },
+ "small_dry_75_a63": {
+  "key": "714f7cc557e43c2f",
+  "n_nodes": 23368,
+  "mem_GB": 1.9462432861328125,
+  "solve_s": 65.5,
+  "warnings": [],
+  "load_fraction": 1.0,
+  "peak": 263.3,
+  "at": [
+   -186.78,
+   33.15,
+   18.4
+  ],
+  "deg_from_pull": 263.6,
+  "depth_over_460_mm": 0.0,
+  "at 0.41 mm": [
+   252.2,
+   264.9
+  ],
+  "at 0.13 mm": [
+   260.0,
+   264.9
+  ],
+  "at 0.065 mm": [
+   261.3,
+   264.9
+  ]
+ },
+ "small_ring_300": {
+  "key": "4d6651c1810ad74d",
+  "n_nodes": 33829,
+  "mem_GB": 2.4519920349121094,
+  "solve_s": 71.393,
+  "warnings": [],
+  "load_fraction": 1.0,
+  "peak": 101.3,
+  "at": [
+   -195.92,
+   42.73,
+   18.78
+  ],
+  "deg_from_pull": 101.0,
+  "depth_over_460_mm": 0.0,
+  "at 0.41 mm": [
+   93.5,
+   258.9
+  ],
+  "at 0.13 mm": [
+   91.6,
+   99.9
+  ],
+  "at 0.065 mm": [
+   91.2,
+   99.9
+  ]
+ },
+ "small_shot_300": {
+  "key": "c2bc2ecf4cc14870",
+  "n_nodes": 33865,
+  "mem_GB": 2.452922821044922,
+  "solve_s": 60.75,
+  "warnings": [],
+  "load_fraction": 1.0,
+  "peak": 81.2,
+  "at": [
+   -195.82,
+   42.85,
+   18.78
+  ],
+  "deg_from_pull": 99.7,
+  "depth_over_460_mm": 0.0,
+  "at 0.41 mm": [
+   73.9,
+   258.9
+  ],
+  "at 0.13 mm": [
+   66.9,
+   261.9
+  ],
+  "at 0.065 mm": [
+   66.3,
+   261.9
+  ]
+ }
+}
