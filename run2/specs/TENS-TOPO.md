@@ -93,3 +93,19 @@ His SolidWorks CAD and the twin (he decides after the picture); a new mount; mon
 ## Coordinator's notes on Fusion (1 January)
 - Version 2707.1.38. `adsk.sim` has `GenerativeStudy`, milling limits and load cases, but `Simulations.get(doc)` answered None, also in a saved document and with the Simulation workspace open. Let Fusion load fully before the first call (a workspace opened too early breaks the session).
 - `generate()` sends the bodies to Autodesk's cloud; the document must be saved first.
+
+## Newest, 1 January 2027, 19:04: the tip's look is given, Fusion's tip B
+Gabriel, to the whole bar from our own optimiser (broad round arms): **"No it doesn't look like the previous tip I liked. What I'm looking for is the same look at the tip as the version that was ruined by blending"**. Earlier on the same tip: "Keeping B Fusion but 1. Smoothen the sharp red bits 2. Blend it with the existing body".
+
+**What makes that tip** (top row of `docs/cards/TENS-TOPO_blend.png`, `docs/cards/TENS-TIP-CONFIG_three.png` right, his marks in `C:/PX2work/scratch/tip_marks/`). All of it has to be recognisable at a glance, beside the original, same camera:
+- outline like a kite: narrow neck, straight flanks fanning out to the widest point just behind the knob's axis, then a slim nose that stays under the cable;
+- on top the arc-shaped crest behind the knob and the saddle that sweeps from it into the arm;
+- underneath the sculpted part: the raised land round the screw that runs back as one off-centre rib, with a hollow on each side. The blend filled these and lost the look.
+What he wants different from Fusion's file: the sharp edges he marked red become soft rounds (the crest's ledge on top; the land's edge, rib and small facets underneath), and the join to the arm disappears.
+
+**How**
+1. Hold the tip: redraw it as clean surfaces close to the mesh (0.3 mm nearly everywhere outside the rounds he asked for; show the map). No averaging over hollows, rib or crest: a smoother that flattens them is the wrong tool there.
+2. Let our optimiser shape only the arm and root behind it, with the tip's cells fixed, so that the metal runs on from the tip's own flanks, saddle and rib into the mount. Same room, loads and milling rule; the large round where the arm leaves the mount stays.
+3. Strength: the plain wall beside the hole read 488 MPa at this tip's width (yield 460) and 367 at 1.4 mm wider each side (contact solve, one density). Find the metal where it isn't seen first: height, the land, the hollow's floor, the nose's depth. Widen only if nothing else works, as little as needed, keeping the outline's character, and say how much.
+4. **Show before polishing.** First a picture of the redrawn tip on the whole bow beside Fusion's own tip, same cameras as `TENS-TOPO_blend.png` (behind the knob, from below, on the bow), plus the STEP in frame B for the 3D page; then needs_human. Root corner under 0.85 by the plain solve if it can be had in the same session; contact, ringing and shots after his yes.
+Done for this step: he would say "that's the tip I liked", now without sharp edges and growing out of the arm.
