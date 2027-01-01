@@ -1,0 +1,188 @@
+{
+ "RiserLeft": {
+  "cad": "Components/RiserLeft.SLDPRT",
+  "sha256": "3e2bad7fa8b4cb83a6b30361689599112aa732425b0b03a0bebe3bf7c9617821",
+  "mass_props": {
+   "mass_g": 97.221191,
+   "volume_mm3": 34598.2885,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    7.56152,
+    -45.94124,
+    0.54794
+   ]
+  },
+  "bodies": [
+   {
+    "name": "<RiserStock>-<Chamfer_HolderEdges>",
+    "volume_mm3": 34598.2885
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w4\\docs\\cad\\CAD-RESYNC-REAR\\steps\\RiserLeft.step",
+  "step_ok": true,
+  "step_sha256": "d0729d89f63f1e270ef43464e55e7188d9c392be14f5628cddcdcc2222ed89f7"
+ },
+ "FrontLimbHolder": {
+  "cad": "Components/FrontLimbHolder.SLDPRT",
+  "sha256": "bbe33f6db3652e668394ee2be4a2589a48254677e24a61af2484edb264a90089",
+  "mass_props": {
+   "mass_g": 10.060253,
+   "volume_mm3": 3580.1612,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    0.0,
+    -0.0,
+    2.51515
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Cut-Csk",
+    "volume_mm3": 3580.1612
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w4\\docs\\cad\\CAD-RESYNC-REAR\\steps\\FrontLimbHolder.step",
+  "step_ok": true,
+  "step_sha256": "6c54ee9a2859d42b4cbf028668b72d3755cb0166cb0804bb4e9357843587eed1"
+ },
+ "RearLimbHolder": {
+  "cad": "Components/RearLimbHolder.SLDPRT",
+  "sha256": "3ddbba1d8510304c08e874e018d8772a1021c7caa85e20c4c7469e2604077fe0",
+  "mass_props": {
+   "mass_g": 42.001645,
+   "volume_mm3": 14947.2047,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    17.64578,
+    1.85646,
+    -0.00116
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Chamfer_DowelMouth",
+    "volume_mm3": 14947.2047
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w4\\docs\\cad\\CAD-RESYNC-REAR\\steps\\RearLimbHolder.step",
+  "step_ok": true,
+  "step_sha256": "1fea641da40e1b23f0895b570a47ac862b1b9e78aaa50ef3f37f056be175b67c"
+ },
+ "SliderBody_OutPlateV2": {
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "sha256": "d06e6395e71e01bdaa7f5b2d64ab70734ee89f417b0ea4ac3fe30e6aea9f3f71",
+  "mass_props": {
+   "mass_g": 22.110583,
+   "volume_mm3": 7868.5348,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -10.67487,
+    117.96203,
+    1.00224
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Cut-Csk",
+    "volume_mm3": 7868.5348
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w4\\docs\\cad\\CAD-RESYNC-REAR\\steps\\SliderBody_OutPlateV2.step",
+  "step_ok": true,
+  "step_sha256": "49bd6bfebd8f679b4d04b43eb2013811b880257910725aea9697127aa24f1e3e"
+ },
+ "MirrorSliderBody_OutPlateV2": {
+  "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+  "sha256": "793288fcccc9f58e31b81775c6fd4586449cc7d19e5d4ffeb246b7aaeacac75e",
+  "mass_props": {
+   "mass_g": 22.169907,
+   "volume_mm3": 7889.6463,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -10.69448,
+    118.30514,
+    -1.00124
+   ]
+  },
+  "bodies": [
+   {
+    "name": "<SliderBody_OutPlateV2>-<Cut-FrontScrew>",
+    "volume_mm3": 7889.6463
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w4\\docs\\cad\\CAD-RESYNC-REAR\\steps\\MirrorSliderBody_OutPlateV2.step",
+  "step_ok": true,
+  "step_sha256": "985ca00783aaf30105439af19d159279d2b77f855c90c491de8648fad178322a"
+ },
+ "HandleBowPiece": {
+  "cad": "Components/HandleBowPiece.SLDPRT",
+  "sha256": "598c85de44c10f0d9c1ca12d415274df68966f35792bf056c4fbe3ca10c42767",
+  "mass_props": {
+   "mass_g": 45.819974,
+   "volume_mm3": 16306.0404,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    12.14235,
+    -0.00036,
+    -7.65913
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Fillet_LowFoot",
+    "volume_mm3": 16306.0404
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w4\\docs\\cad\\CAD-RESYNC-REAR\\steps\\HandleBowPiece.step",
+  "step_ok": true,
+  "step_sha256": "01391125517cd159fee876d379edfdb4ad710f622a4d4df45296af9c24bf93fb"
+ },
+ "HandleBoneLeft": {
+  "cad": "Components/HandleBoneLeft.SLDPRT",
+  "sha256": "05107510a39d517cdb2090d139c2d432a5ffe0b97abaaf28ad8b351524350187",
+  "mass_props": {
+   "mass_g": 96.777614,
+   "volume_mm3": 34440.4321,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    11.86273,
+    7.8352,
+    -48.23074
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Drill_PegHole",
+    "volume_mm3": 34440.4321
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w4\\docs\\cad\\CAD-RESYNC-REAR\\steps\\HandleBoneLeft.step",
+  "step_ok": true,
+  "step_sha256": "482723749912cca277799f838a8fdceecca2012f5da819418fe17c83ffa9c9c1"
+ },
+ "HandleBoneRight": {
+  "cad": "Components/HandleBoneRight.SLDPRT",
+  "sha256": "9492227be2b111d7aaac0f94758037775857a32bf817657cd6ab5a19f8179dba",
+  "mass_props": {
+   "mass_g": 115.973649,
+   "volume_mm3": 41271.7612,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    13.47916,
+    -8.68677,
+    -41.42649
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Drill_PegHole",
+    "volume_mm3": 41271.7612
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w4\\docs\\cad\\CAD-RESYNC-REAR\\steps\\HandleBoneRight.step",
+  "step_ok": true,
+  "step_sha256": "01ef7bd9d18fd4d6222f314e1b0565b36384d8beae80f294543a5416c055296b"
+ },
+ "_cad_identical_after": true,
+ "_changed": []
+}

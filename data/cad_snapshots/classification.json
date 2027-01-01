@@ -151,6 +151,7 @@
   "2026-12-29_CAD-RESYNC-BOW_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
   "2026-12-30_CAD-RESYNC-RISER_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
   "2027-01-01_CAD-RESYNC-KNOB_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
-  "2027-01-01_CAD-RESYNC-TRIM_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json"
+  "2027-01-01_CAD-RESYNC-TRIM_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
+  "2027-01-01_CAD-RESYNC-REAR_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json"
  }
 }
