@@ -19,7 +19,7 @@ def end(name, plane, x, low):
 
 
 NOTE = ("Three clampings: rear, one side, other side; 2 mm and 4 mm flat cutters reach every face, 4 mm 45 degree mill for the bevels. Seat (rear side of the nose) and both pin holes in the same clamping. Pin holes 8.02 to 8.03: the pins turn here. Slot 8.4 wide, 30 deep: a long 4 mm cutter; clearance only, up to 0.15 wider a side at the mouth is fine. "
-        "Both ends follow the handle side's own outline; their underside runs on at the handle's slope (2 mm in 10). Outer two screws M6x18, middle M6x20. File only the nose's two upright front edges (0.3); the slot's low inside edges stay square. The plate's top edge against the bow stays square: it carries when the handle is knocked backwards. Folded, only the nose stops the short link: fit the link's flat, not the seat.")
+        "Both ends follow the handle side's own outline; their underside runs on at the handle's slope (2 mm in 10). Outer two screws M6x18, middle M6x20. File only the nose's two upright front edges (0.3); the slot's low inside edges stay square. The plate's top edge against the bow stays square: it carries when the handle is knocked backwards. Folded, only the nose stops the short link: fit the link's flat, not the seat. Low corner between the ends and the ears: R2, 3 mm ball end mill from the side, reaching 14.3 down past the plate's end.")
 def slot_mouth():
     """Slot_C again without the slot's low side, which no mill reached: square there now"""
     bar("Sketch_M6")
@@ -60,11 +60,13 @@ with quiet():
     print("bevel dims", [cast(q, "IDimension").Name for q in [d.Parameter(k + "@Edge_C_Plate") for k in ("Edge_C", "Edge_C_OtherFace", "Edge_C_Angle")] if q is not None])
     if d.Parameter("Edge_C_OtherFace@Edge_C_Plate") is not None:
         assert eq.Add2(-1, '"Edge_C_OtherFace@Edge_C_Plate" = "Edge_C"', True) >= 0
+    v = mass(d)["volume_mm3"]                                       # Gabriel, 1 January 2027: R2 in the corner between the ends' underside (and its bevel) and the ear's side; was 1.0
+    done(fillet_named(d, "Fillet_LowFoot", 2.0, near=both((4.5, E, -12.9), (11, E, -12.17)), radius_name="LowFoot_R", tangent=False))
+    print("low foot R2 adds", mass(d)["volume_mm3"] - v)
     print("end", mass(d)["volume_mm3"], len(bodies(d)), rebuild(d))
     print(len(tree_names(d)))
     print("Slot_C edges", cast(cast(feature(d, "Slot_C"), "IFeature").GetDefinition(), "IChamferFeatureData2").GetEdgeCount())
     print("bevel's edges", [[round(v * 1e3, 2) for v in e["mid"]] for _, e in find_edges(d) if abs(abs(e["mid"][1]) * 1e3 - 23) < .6 and e["curve"] == "line"])
     if state.get("rear_save"):
         save(d, NOTE)
-    else:
-        step_out(tag="_a")
+    step_out(tag="_a")

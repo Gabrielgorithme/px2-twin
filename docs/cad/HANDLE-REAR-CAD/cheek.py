@@ -1,9 +1,9 @@
 """HandleCheekLeft / HandleCheekRight (the upper wood): its curved face becomes one smooth surface on today's own edges (docs/handles/rear/CAD.md).
-Cut_Flow (loft through eleven level sections, the cause of the bumps) still makes the edges; its face is taken off and filled by one surface led by upright guide curves, each one conic.
+Cut_Flow (loft through eleven level sections, the cause of the bumps) still makes the edges; its face is taken off and replaced by one lofted surface: today's edges as rails, six upright sections, each one conic. (A filled surface on the same edges sags up to 3 between its guides.)
 state["rear_save"]: save at the end; state["cheek_sides"]: default both; state["guides"]: for trying."""
 exec(open(r"C:/PX2work/wt2/w6/docs/cad/HANDLE-REAR-CAD/lib.py", encoding="utf-8").read())
 # name: x of the cut, aim point of the end tangents (from the middle, up), bulge
-GUIDES = state.get("guides") or [("A", -6, 21, 6.75, .5), ("B", 6, 20.75, 2.6, .75)]
+GUIDES = state.get("guides") or [("A", -9, 21.6, 7.1, .5), ("B", -4, 20.95, 6.65, .5), ("C", 0, 20.55, 5.95, .45), ("D", 3.5, 19.75, 3.25, .75), ("E", 8, 21.5, 2.3, .65), ("F", 13, 22.95, 3.05, .5)]
 DISP = lambda q: VARIANT(pythoncom.VT_ARRAY | pythoncom.VT_DISPATCH, q)
 INTS = lambda q: VARIANT(pythoncom.VT_ARRAY | pythoncom.VT_I4, q)
 
@@ -49,12 +49,18 @@ for SD in state.get("cheek_sides") or (1, -1):
                 T = cast(cast(cast(feature(d, "Sketch_Guide" + k), "IFeature").GetSpecificFeature2(), "ISketch").ModelToSketchTransform, "IMathTransform").ArrayData
                 uv = [sum(p[i] * T[3 * i + j] for i in range(3)) + T[9 + j] * 1e3 for j in (0, 1)]
                 assert math.dist(uv, (q.X * 1e3, q.Y * 1e3)) < .01, ("end off its edge", k, p, uv, q.X * 1e3, q.Y * 1e3)
-        at = lambda e: [sum(v) for v in zip(*(e.Evaluate2(u, 0)[:3] for u in (e.GetCurveParams3().UMinValue, e.GetCurveParams3().UMaxValue)))]
-        rear, front = min(E0, key=lambda e: at(e)[0]), max((e for e in E0 if abs(at(e)[2]) > 1e-4), key=lambda e: at(e)[0])
-        top = max((e for e in E0 if e not in (rear, front)), key=lambda e: at(e)[2])
-        low = sorted((e for e in E0 if e not in (rear, front, top)), key=lambda e: at(e)[0])
+        def ends(e):
+            a = e.GetCurveParams3()
+            return [[v * 1e3 for v in e.Evaluate2(u, 0)[:3]] for u in (a.UMinValue, a.UMaxValue)]
+        side = {}
+        for e in E0:                                                  # the right part has two slivers of 0.4 and 0.01 at the crease's rear end: they belong to the crease
+            p, q = ends(e)
+            k = "Seam" if max(p[2], q[2]) < .01 or max(abs(p[1]), abs(q[1])) < 17.21 else "Front" if min(p[0], q[0]) > 18.4 else "Rear" if max(p[0], q[0]) < -13 and abs(p[1] - q[1]) > 1 else "Crease"
+            side.setdefault(k, []).append((p[0] + q[0], e))
+        assert len(side["Front"]) == len(side["Rear"]) == 1, side
+        side = {k: [e for _, e in sorted(v, key=lambda w: w[0])] for k, v in side.items()}
         sd = cast(d.SelectionManager, "ISelectionMgr").CreateSelectData()
-        for name, es in (("Curve_Seam", low), ("Curve_Crease", [top]), ("Curve_Rear", [rear]), ("Curve_Front", [front])):
+        for name, es in [("Curve_" + k, side[k]) for k in ("Seam", "Crease", "Rear", "Front")]:
             d.ClearSelection2(True)
             sd.Mark = 1
             for e in es:
