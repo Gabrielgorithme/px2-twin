@@ -101,6 +101,21 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
   `data/cad_sync/records/` (`test_cad_sync` wants the reference to hold the newest record). Check `px2_twin.cad_stale.merge_problems` is empty and
   run the task's own tests with main merged in, then `release` (`submit` would send it to a second audit).
 
+## Fusion 360 on the run's PC (first used 2027-01-01, tensioner experiment)
+- His rule, 1 January: "I moved Fusion to the right display cause left is an oled". Keep every Fusion window on the
+  right display, also after a restart. A dialog can open off screen: list the windows' positions before calling it stuck.
+- Work only in new files in the Fusion project `AGENT-PRACTICE`. Read the cost line before every cloud job. Free reads
+  "Account: Education. Required: -. Available: unlimited. Will Remain: -"; the credits figure on the study's own row is
+  not a charge. Anything else there (terms, tokens, a balance going down, a purchase) is his: stop and ask.
+- Scripts (fusion-bridge) do geometry, materials, saving and the camera. They cannot make a simulation or generative
+  study: `adsk.sim` answers None, and switching workspace by script leaves it half loaded. Those steps need screen
+  control, which he grants, and Fusion's own workspace menu by mouse. Only one session drives Fusion at a time.
+- Generative study: a docked window can stop redrawing and look dead: drag it away from the edge. The study offers only
+  library materials, not a document's own: take the stock one and scale the safety factor by the two yields. A "keep"
+  body and a "no-go" body may not overlap even by rounding: shrink hole plugs by 0.05 mm. Gravity is on by default in
+  every load case. Hidden bodies still count. The preview is local and free: run it before the cloud job.
+- The mouse wheel zooms in when scrolled down; picking is surer with the camera set by script.
+
 ## SolidWorks on Winder (Gabriel 12-20)
 - Route: this PC `127.0.0.1:8793` -> SSH tunnel -> Winder `127.0.0.1:8792/mcp`, the MCP in Gabriel's desktop session
   with SolidWorks 2025 open. The Host header must be 127.0.0.1 or localhost. On Winder a console window keeps it up.
