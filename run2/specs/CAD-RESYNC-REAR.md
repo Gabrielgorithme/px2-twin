@@ -1,0 +1,25 @@
+# CAD-RESYNC-REAR: the new rear of the handle reaches the twin
+
+## Why
+HANDLE-REAR-CAD changes seven handle parts and adds the soft strip `HandleSeal`. The twin shows the old shapes.
+
+## Inputs to use, not re-derive
+- `docs/handoffs/HANDLE-REAR-CAD.md`, `docs/handoffs/TENS-TIP-CONFIG.md`, `docs/handoffs/CAD-RESYNC-TRIM.md` (how the last read was done).
+
+## Steps
+1. One read of the bow with the tensioner in today's configuration, refusals closed, new mesh set, masses old against new; list any other shape change.
+2. The strip as a soft printed part in the twin, moving with the lower handle. The handle's fold in the twin still runs free.
+3. Stress pictures and Effort rows of the changed parts from HANDLE-REAR-LOOK's solves, on the saved shape where it is within 0.05 mm of them; solved again only where it is not.
+4. Tests that pin these parts pass, or have their pins shown old against new.
+
+## Done when
+The acceptance lines hold.
+
+## Size and budget
+- Size: 2 agent-hours. Test budget: 20 min. Memory class: heavy. needs_sw: edit. Audit tier hint: full.
+
+## Depends on
+- HANDLE-REAR-CAD (the saved parts)
+
+## Out of scope; stop and park if
+New studies. A shape change that nobody made on purpose.

@@ -519,16 +519,70 @@
    "audit": "full"
   },
   {
+   "id": "HANDLE-REAR-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 72,
+   "deps": [
+    "HANDLE-REAR-LOOK",
+    "TENS-TIP-CONFIG"
+   ],
+   "dep_reason": {
+    "HANDLE-REAR-LOOK": "sizes and target solids",
+    "TENS-TIP-CONFIG": "has the bow open and saves it"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The new rear of the handle, the soft strip and the smooth upper wood in SolidWorks (Gabriel 1 January)",
+   "spec": "run2/specs/HANDLE-REAR-CAD.md",
+   "acceptance": [
+    "Backup made and checked; the seven handle parts corrected in their own sketches and the new part HandleSeal drawn, each within 0.05 mm (metal) or 0.1 mm (wood, print) of its target solid; curved faces are single smooth surfaces.",
+    "The bow rebuilds with 0 errors and 0 new warnings, handle down, half way and folded; no new clash but the strip's squeeze; nothing else changed.",
+    "Print file of the strip, holes, glue and cutter in the lists; one before / after picture from the views he approved."
+   ],
+   "est_h": 4,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-RESYNC-REAR",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 71,
+   "deps": [
+    "HANDLE-REAR-CAD"
+   ],
+   "dep_reason": {
+    "HANDLE-REAR-CAD": "the saved parts"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py px2_twin/effort/test_effort.py",
+   "title": "The new rear of the handle reaches the twin",
+   "spec": "run2/specs/CAD-RESYNC-REAR.md",
+   "acceptance": [
+    "cad_stale clean, no picture marked older shape for the changed handle parts; their Effort rows on the saved shape; the strip shown and moving with the lower handle.",
+    "Any other shape change since the last read is listed by part; mass of the bow old against new.",
+    "Pins changed only through their test's own path, shown old against new."
+   ],
+   "est_h": 2,
+   "mem_class": "heavy",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
    "id": "KNURL-REAL",
    "tier": 3,
    "mode": "auto",
    "needs_sw": "edit",
    "priority": 5,
    "deps": [
-    "HANDLE-REAR-LOOK"
+    "HANDLE-REAR-LOOK",
+    "HANDLE-REAR-CAD"
    ],
    "dep_reason": {
-    "HANDLE-REAR-LOOK": "may change the grip's wood"
+    "HANDLE-REAR-LOOK": "may change the grip's wood",
+    "HANDLE-REAR-CAD": "changes the same wood parts"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
    "title": "The wood's knurling drawn as the ball end mill cuts it (Gabriel 1 January, very low priority)",
