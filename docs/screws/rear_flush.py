@@ -106,7 +106,8 @@ def build(gmsh, gaps, sha, low=False, out=0.0, long_pin=False):
     assert len(gmsh.model.getEntities(3)) == 9, len(gmsh.model.getEntities(3))
 
 
-def solve(a):
+def solve(a, folder=None):
+    """folder: a finished solve of this same case in the cache, read again without meshing or solving (gmsh does not always give the same mesh twice)."""
     load, N, size, *low = a.split(":")
     sha = hashlib.sha256(P.step_of(PIN).read_bytes()).hexdigest()[:12]
     size, _, ball = size.partition("B")
@@ -152,7 +153,7 @@ def solve(a):
         return print(a, len(m.nodes), [[round(float(m.bf_area[faces_or_fail(m, k[w], w)].sum()), 2) for w in ("slave", "master")] for k in c["contacts"]])
     if low:
         M.SEATS.update({n: LOW for n in M.SEATS})
-    d, inp, mesh = M.solve(c, 0.1, M.ALPHA * float(N) / 3100, mats=[M.AL7075, M.AL7075] + [M.STEEL] * 7,
+    d, inp, mesh = M.saved(folder, "RF_" + a.replace(":", "_")) if folder else M.solve(c, 0.1, M.ALPHA * float(N) / 3100, mats=[M.AL7075, M.AL7075] + [M.STEEL] * 7,
                            balls=[dict(at=[M.SCREWS["rear"] - M.R_HOLE, LOW if low else 6.45, 0.1], r=0.2, h=int(rim) / 100)]
                            + ([dict(at=[S.DOWELS["dowel middle"] + 4.08, M.JOINT + S.CH, 2.9], r=1.0, h=int(ball) / 100)] if ball else []), steps=(1.0,) if load in ("dry", "ring") else (1.0, 0.02))
     row = SR.read(d, inp, mesh, "m_" + PIN, sg, (0.0,))
@@ -190,4 +191,4 @@ if __name__ == "__main__":
                 rows |= json.loads(p.read_text(encoding="utf-8"))
             ALL.write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8", newline="\n")
         elif a != "mesh":
-            solve(a)
+            solve(*a.split("@"))                                           # <case>@HS_<key>: read only

@@ -50,11 +50,11 @@
  },
  "rear holder, M4 x 10 low head 10.9": {
   "tight_MPa": 594.0,
-  "dry_fire_MPa": 489,
+  "ringing_dry_fire_MPa": 555,
   "u_10_9": 0.63,
-  "pull_N": 4225,
+  "pull_N": 4580,
   "head_strength_80pct_N": 7305,
-  "head_u": 0.58,
+  "head_u": 0.63,
   "into_riser_mm": 7.3,
   "hole_mm": 8.1
  }

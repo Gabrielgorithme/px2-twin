@@ -50,11 +50,16 @@ def main():
               cone_pressure_MPa=round(F / (math.pi * (3.0 ** 2 - rh ** 2))), note="x3: bending and crowding at the thin side, assumed upper factor")
     out["bow body, M3 x 25 countersunk through 2 mm plates"] = b
     F, tight, As = 4100.0, 594.0, SIZES["M4"]["As"]                        # hardest tightening at 2.4 N.m and its stress: docs/fe/fewer_screws/hand.json
-    r = json.loads((HERE / "rear_flush.json").read_text(encoding="utf-8"))["dry:4300:100LR30:low"]["steps"]["fire"]
-    bend = max(r["zones"][n + " screw's shank, bending included, no twist"]["MPa"] for n in ("front", "rear"))
+    rows = json.loads((HERE / "rear_flush.json").read_text(encoding="utf-8"))
+    fire = lambda k: rows[k]["steps"]["fire"]  # noqa: E731
+    shank = lambda q: max(q["zones"][n + " screw's shank, bending included, no twist"]["MPa"] for n in ("front", "rear"))  # noqa: E731
+    most = lambda q: max(v["tension_N"] for v in q["screws"].values())  # noqa: E731
+    r, soft, ring = fire("dry:4300:100LR30:low"), fire("dry:2600:100LR30:low"), fire("ring:2600:100LR30B30:low1")
+    # the hardest tightening was solved at the older dry fire only: what the ringing one adds at 2.5 kN is added on top
+    bend = shank(r) + shank(ring) - shank(soft)
     twist = math.sqrt(tight ** 2 - (F / As) ** 2)
-    pull = max(v["tension_N"] for v in r["screws"].values())
-    out["rear holder, M4 x 10 low head 10.9"] = dict(tight_MPa=tight, dry_fire_MPa=round(math.hypot(bend, twist / 2)), u_10_9=round(max(tight, math.hypot(bend, twist / 2)) / 940, 2),
+    pull = most(r) + most(ring) - most(soft)
+    out["rear holder, M4 x 10 low head 10.9"] = dict(tight_MPa=tight, ringing_dry_fire_MPa=round(math.hypot(bend, twist / 2)), u_10_9=round(max(tight, math.hypot(bend, twist / 2)) / 940, 2),
                                                      pull_N=round(pull), head_strength_80pct_N=round(0.8 * 1040 * As), head_u=round(pull / (0.8 * 1040 * As), 2), into_riser_mm=7.3, hole_mm=8.1)
     (HERE / "hand.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(out, indent=1))
