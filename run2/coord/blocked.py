@@ -4,7 +4,7 @@ make it so agents don't get stuck on these things so I can leave with peace of m
     ... --dry       look only
     ... --watch     every 30 s, one line per new window: the coordinator's watch runs it
 Closed by itself: the "recover documents" window (closing it deletes nothing, the backups stay on disk) and a notice whose only button is OK or Close.
-Never touched, only reported: anything with a choice, a field or a progress bar, and anything about money, licence, terms, sign-in, saving or deleting.
+A question listed in KNOWN gets its harmless answer. Never touched, only reported: any other choice, a field or a progress bar, and anything about money, licence, terms, sign-in, saving or deleting.
 Nothing is closed while somebody uses the mouse or keyboard (IDLE_S) or before the window has stood for STOOD_S."""
 import ctypes
 import os
@@ -19,6 +19,8 @@ HANDS_OFF = re.compile(r"licen[cs]e|subscri|purchas|\bbuy|token|credit|payment|p
                        r"|abonnement|achat|acheter|jeton|paiement|prix|essai|conditions|accept|connexion|mot de passe"
                        r"|sav(e|ing)\b|unsaved|discard|delet|overwrit|enregistr|supprim|[ée]cras", re.I)
 PLAIN = {"ok", "close", "fermer"}
+# questions met in real work whose answer changes nothing: (title, words in the text, the button to press). Add one only after reading what each answer does.
+KNOWN = [("FeatureWorks", re.compile(r"recogni|reconnaissance", re.I), {"no", "non"})]      # an imported part opened: it stays as imported (2027-01-01, 17:33)
 LOG = os.path.join(os.environ.get("PX2_RUN2_STATE") or "C:/PX2work/run2_state", "blocked_windows.log")
 
 u, k = ctypes.windll.user32, ctypes.windll.kernel32
@@ -29,8 +31,12 @@ PROC = ctypes.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
 
 # ---------------------------------------------------------------------------------------------- pure decision
 def judge(win: dict) -> str:
-    """'close' or 'tell' for a window that stands before its program. win: title, text, cls, buttons (names), fields, progress."""
+    """'close', 'tell' or ('press', button) for a window that stands before its program. win: title, text, cls, buttons (names), fields, progress."""
     said = f"{win['title']} {win['text']}"
+    for title, words, answer in KNOWN:
+        hit = [b for b in win["buttons"] if b.replace("&", "").strip().lower() in answer]
+        if win["title"].strip() == title and words.search(win["text"]) and len(hit) == 1:
+            return "press", hit[0]
     if RECOVER.search(win["title"]):
         return "close"
     if HANDS_OFF.search(said) or win["fields"] or win["progress"]:
@@ -66,7 +72,7 @@ def pids(names):
 
 def describe(h):
     """texts are read with GetWindowText for the window and, for a real dialog, InternalGetWindowText for its parts: neither waits for a hung program"""
-    d = dict(hwnd=h, title=_str(u.GetWindowTextW, h), cls=_str(u.GetClassNameW, h), text="", buttons=[], fields=0, progress=False)
+    d = dict(hwnd=h, title=_str(u.GetWindowTextW, h), cls=_str(u.GetClassNameW, h), text="", buttons=[], handles=[], fields=0, progress=False)
 
     def part(c, _l):
         if not u.IsWindowVisible(c):
@@ -74,6 +80,7 @@ def describe(h):
         cls, t = _str(u.GetClassNameW, c).lower(), _str(u.InternalGetWindowText, c)
         if cls == "button":
             d["buttons"].append(t)
+            d["handles"].append(c)
         elif cls == "static":
             d["text"] += t + " "
         elif "progress" in cls:
@@ -143,12 +150,17 @@ def clear(names, dry=False, idle=None):
         if d["hwnd"] not in {x["hwnd"] for x in blocking(p)}:
             continue                                          # gone by itself
         line = name(e, d)
-        if judge(d) == "tell":
+        does = judge(d)
+        if does == "tell":
             left.append(line)
         elif dry or (idle_s() if idle is None else idle) < IDLE_S:
             left.append(line + (" (would be closed)" if dry else " (somebody is at the PC: not closed yet)"))
         else:
-            u.PostMessageW(d["hwnd"], 0x0010, 0, 0)           # WM_CLOSE: as a click on the cross
+            if does == "close":
+                u.PostMessageW(d["hwnd"], 0x0010, 0, 0)       # WM_CLOSE: as a click on the cross
+            else:
+                u.PostMessageW(d["handles"][d["buttons"].index(does[1])], 0x00F5, 0, 0)      # BM_CLICK
+                line += f" answered {does[1].replace('&', '')}"
             time.sleep(1.5)
             gone = not u.IsWindow(d["hwnd"]) or not u.IsWindowVisible(d["hwnd"])
             (closed if gone else left).append(say(("closed " if gone else "did not close: ") + line))

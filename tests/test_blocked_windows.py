@@ -33,6 +33,13 @@ def test_a_choice_money_terms_saving_or_an_unknown_window_is_only_reported(w):
     assert B.judge(w) == "tell"
 
 
+def test_a_known_question_gets_its_harmless_answer_and_no_other_question_does():
+    ask = "Voulez-vous poursuivre la reconnaissance de fonctions?"
+    assert B.judge(win("FeatureWorks", ask, ["&Oui", "&Non", "Options...", "Ne plus me le demander"])) == ("press", "&Non")
+    assert B.judge(win("FeatureWorks", "Save the features?", ["&Yes", "&No"])) == "tell"
+    assert B.judge(win("SOLIDWORKS", ask, ["&Oui", "&Non"])) == "tell"
+
+
 def box(text, title, flags):
     code = f"import ctypes; ctypes.windll.user32.MessageBoxW(None, {text!r}, {title!r}, {flags})"
     return subprocess.Popen([sys.executable, "-I", "-c", code], creationflags=0x08000000)
@@ -50,7 +57,8 @@ def real_pid(p, t=10):
     raise AssertionError("no window came")
 
 
-@pytest.mark.parametrize("flags, title, text, goes", [(0, "PX2 test", "A plain notice.", True), (4, "PX2 test", "Yes or no?", False)])
+@pytest.mark.parametrize("flags, title, text, goes", [(0, "PX2 test", "A plain notice.", True), (4, "PX2 test", "Yes or no?", False),
+                                                      (4, "FeatureWorks", "Go on with feature recognition?", True)])
 def test_on_real_message_boxes(monkeypatch, tmp_path, flags, title, text, goes):
     monkeypatch.setattr(B, "LOG", str(tmp_path / "log"))
     p = box(text, title, flags)
