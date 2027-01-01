@@ -21,7 +21,7 @@ The acceptance lines hold. A miss against 0.85 is reported as it is, with the ch
 - Size: 1.5 agent-hours. Test budget: 15 min. Memory class: heavy (solves through `tools/fe`, at most 6 GB each). needs_sw: none. Audit tier hint: full.
 
 ## Depends on
-- none (CAD-RESYNC-KNOB is merged)
+- CAD-RESYNC-KNOB merged: its mesh set, rows and drawn cable. Merge main into the branch first if it is not in there.
 
 ## Out of scope; stop and park if
 Any CAD change; the bar's low rear edge (settled: u 0.88 carried); the screw's stress picture.

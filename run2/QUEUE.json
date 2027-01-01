@@ -319,7 +319,9 @@
    "mode": "auto",
    "needs_sw": "none",
    "priority": 50,
-   "deps": [],
+   "deps": [
+    "CAD-RESYNC-KNOB"
+   ],
    "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
    "title": "Cable knob B: its margins settled on a finer mesh",
    "spec": "run2/specs/KNOB-B-MESH.md",
@@ -331,7 +333,10 @@
    "est_h": 1.5,
    "mem_class": "heavy",
    "test_budget_min": 15,
-   "audit": "full"
+   "audit": "full",
+   "dep_reason": {
+    "CAD-RESYNC-KNOB": "its mesh set, rows and drawn cable"
+   }
   },
   {
    "id": "STRING-RUB",
@@ -339,7 +344,9 @@
    "mode": "auto",
    "needs_sw": "none",
    "priority": 48,
-   "deps": [],
+   "deps": [
+    "CAD-RESYNC-KNOB"
+   ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/checks/test_string_clearance.py",
    "title": "Does the string or a cable really rub on the slider or a cam?",
    "spec": "run2/specs/STRING-RUB.md",
@@ -351,7 +358,10 @@
    "est_h": 1.5,
    "mem_class": "medium",
    "test_budget_min": 15,
-   "audit": "full"
+   "audit": "full",
+   "dep_reason": {
+    "CAD-RESYNC-KNOB": "its mesh set, rows and drawn cable"
+   }
   }
  ]
 }

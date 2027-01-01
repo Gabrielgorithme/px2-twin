@@ -21,7 +21,7 @@ The acceptance lines hold.
 - Size: 1.5 agent-hours. Test budget: 15 min. Memory class: medium. needs_sw: none. Audit tier hint: full.
 
 ## Depends on
-- none (CAD-RESYNC-KNOB is merged)
+- CAD-RESYNC-KNOB merged: its mesh set, rows and drawn cable. Merge main into the branch first if it is not in there.
 
 ## Out of scope; stop and park if
 CAD edits; new string or cam physics; a fix that changes the string's forces or the shot.
