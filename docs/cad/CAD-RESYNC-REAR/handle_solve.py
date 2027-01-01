@@ -4,6 +4,7 @@
     python docs/cad/CAD-RESYNC-REAR/handle_solve.py place                                                   steps/*.step -> frame B, scratch/rear/<SHAPE>/
     python docs/cad/CAD-RESYNC-REAR/handle_solve.py bow bow_folded_turn bow_folded_back bow_down [--fine]   -> handle_bow.json
     python docs/cad/CAD-RESYNC-REAR/handle_solve.py halves downK_left_5 foldedK_left_5 --spot               -> handle_halves.json
+    ... halves downK_left_5 (second density), halves downK_left_5_100 --spot --finer (the same case, all of the load, on a third mesh)
 First: docs/handles/fold/easy_mill/easy.py key bow."""
 import importlib.util
 import json
@@ -73,6 +74,9 @@ def run(script, name, argv):
         exec(compile("if True:" + src, script, "exec"), m.__dict__)     # noqa: S102  its own main block
     else:
         m.T.HERE = Here()
+        if "--finer" in argv:                                           # every size 8 % smaller: another mesh where the first one's contact settled in a wrong state
+            old = m.T.case
+            m.T.case = lambda n, z=1.0: old(n, 0.92 * z)
         m.T.main()
 
 

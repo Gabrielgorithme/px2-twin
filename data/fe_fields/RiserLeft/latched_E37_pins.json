@@ -27,7 +27,7 @@
   "mode": "none",
   "channel": "clamp_N",
   "ref_load_N": 802.0,
-  "ref_source": "docs/cad/CAD-RESYNC-RISER/riser_solve.json",
+  "ref_source": "docs/cad/CAD-RESYNC-REAR/riser_solve.json",
   "valid_u_max": 1.0,
   "note": "the pushes don't grow together: shown at this load only"
  },
@@ -166,26 +166,26 @@
  ],
  "tensor_units": "MPa",
  "governing_peak": {
-  "fe_vm_MPa": 161.91,
+  "fe_vm_MPa": 162.03,
   "fe_at_B": [
-   -263.624,
-   71.384,
-   23.636
+   -263.712,
+   71.407,
+   23.65
   ],
-  "twin_vm_MPa": 161.9,
-  "twin_u": 0.479,
+  "twin_vm_MPa": 162.03,
+  "twin_u": 0.4794,
   "twin_at_B": [
-   -263.62,
-   71.401,
-   23.636
+   -263.708,
+   71.423,
+   23.65
   ],
   "sampling": "surface_point",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
-  "nearest_vertex_vm_MPa": 122.78,
-  "nearest_vertex_dist_mm": 1.979
+  "nearest_vertex_vm_MPa": 126.96,
+  "nearest_vertex_dist_mm": 1.967
  },
  "part_max": {
-  "vm_MPa": 129.93,
+  "vm_MPa": 130.13,
   "at_B": [
    -263.962,
    71.485,
@@ -193,27 +193,36 @@
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
- "source_study": "docs/cad/CAD-RESYNC-RISER/riser_solve.py latched: his RiserLeft of 12-30 (window corner R6) alone, linear, pins pressing their holes without friction, the 10 mm pin with 80 % of the push along the limb; two densities, -0.0 %. Left out: the M5's and M4s' own squeeze",
- "fe_case": "resync_riser_latched",
- "fe_key": "3d79c53193b349fb",
+ "source_study": "docs/cad/CAD-RESYNC-REAR/riser_solve.py latched: his RiserLeft of 2027-01-01 (front holes 2.5 for M3) alone, linear, pins pressing their holes without friction, the 10 mm pin with 80 % of the push along the limb; two densities, -0.1 %. Left out: the M5's and the holders' screws' own squeeze. Cushion push as in the solve before; the stiffer front holder takes up to 844 N from the hardest cushion",
+ "fe_case": "resync_riser_latched_0101",
+ "fe_key": "50d505d80d1bc886",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 1.979,
-  "peak_gap_mm": 0.018,
-  "peak_surface_dist_mm": 0.0177,
-  "element_size_at_peak_mm": 0.216,
+  "nearest_vertex_to_fe_peak_mm": 1.967,
+  "peak_gap_mm": 0.016,
+  "peak_surface_dist_mm": 0.0163,
+  "element_size_at_peak_mm": 0.193,
   "peak_within_one_element": true,
   "peak_value_diff_pct": -0.0,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
-  "n_matching_points": 43,
-  "n_surface_points": 6414,
+  "n_matching_points": 55,
+  "n_surface_points": 6524,
   "max_rel_diff_pct": 0.04,
   "p95_rel_diff_pct": 0.03,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.798,
+  "max_vertex_to_fe_mm": 0.27,
   "peak_projection_mode": "bore_wall"
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 130.13,
+  "at_B": [
+   -263.962,
+   71.485,
+   21.2
+  ],
+  "n_masked_vertices": 111
  },
  "bc_regions": [
   {
@@ -223,10 +232,10 @@
    "dofs": "xyz",
    "at_B": [
     -274.434,
-    10.685,
+    10.686,
     23.001
    ],
-   "radius_mm": 40.182,
+   "radius_mm": 40.183,
    "n_fe_nodes": 1448,
    "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
    "vertices": [
@@ -475,6 +484,7 @@
     6133,
     6134,
     6179,
+    6188,
     6198,
     6199,
     6200,
@@ -482,6 +492,7 @@
     6202,
     6203,
     6204,
+    6216,
     6219,
     6220
    ]
@@ -492,11 +503,11 @@
    "fix": "FIX1",
    "dofs": "xyz",
    "at_B": [
-    -271.966,
+    -271.968,
     11.406,
     27.001
    ],
-   "radius_mm": 34.121,
+   "radius_mm": 34.119,
    "n_fe_nodes": 1152,
    "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
    "vertices": [
@@ -717,14 +728,5 @@
     6273
    ]
   }
- ],
- "unmasked_part_max": {
-  "vm_MPa": 129.93,
-  "at_B": [
-   -263.962,
-   71.485,
-   21.2
-  ],
-  "n_masked_vertices": 111
- }
+ ]
 }

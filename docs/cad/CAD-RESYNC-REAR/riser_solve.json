@@ -263,6 +263,71 @@
    "change_pct": null,
    "equilibrium": true,
    "warnings": []
+  },
+  "dry_d": {
+   "key": "40f1adaae1065327",
+   "loads": {
+    "post": 449.0,
+    "cushion": 591.0,
+    "rear": 0.0,
+    "limb_end": 2190.0,
+    "unit": "N per limb",
+    "source": "docs/dryfire/swing/posts/load.json pull_nine_in_ten"
+   },
+   "nodes": 148870,
+   "volume_mm3": 34714.1,
+   "peak_vm_MPa": 338.1,
+   "peak_at": [
+    -329.89,
+    64.54,
+    18.42
+   ],
+   "spots_MPa": {
+    "window corner by the body": [
+     292.2,
+     [
+      -287.65,
+      25.99,
+      26.32
+     ]
+    ],
+    "neighbour window's corner": [
+     307.2,
+     [
+      -278.29,
+      23.4,
+      26.0
+     ]
+    ],
+    "10 mm pin's hole (smooth push, reads high)": [
+     338.1,
+     [
+      -329.89,
+      64.54,
+      18.42
+     ]
+    ],
+    "front 5 mm pin's hole": [
+     191.7,
+     [
+      -264.28,
+      71.74,
+      22.29
+     ]
+    ]
+   },
+   "held_edge_not_read": [
+    1338.7,
+    [
+     -306.17,
+     17.83,
+     22.99
+    ]
+   ],
+   "converged": null,
+   "change_pct": null,
+   "equilibrium": true,
+   "warnings": []
   }
  }
 }

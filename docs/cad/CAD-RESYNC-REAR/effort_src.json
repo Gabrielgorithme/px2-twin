@@ -1,0 +1,80 @@
+{
+ "label": "simulated on assumed inputs; MPa, N per side",
+ "riser": {
+  "dry_clamp_N": 4080.0,
+  "dry_root_push_N": 4380,
+  "dry_corners": {
+   "window corner by the body": [
+    306.7,
+    307.6
+   ],
+   "neighbour window's corner": [
+    309.4,
+    307.2
+   ]
+  },
+  "dry_MPa": 309.4,
+  "dry_from": "riser_solve.json dry_a, dry_b, dry_d (the saved part, the pull alone)",
+  "shot_clamp_N": 1451.4,
+  "shot_root_push_N": 1600.8,
+  "shot_corners": {
+   "window corner by the body": [
+    101.2,
+    101.4
+   ],
+   "neighbour window's corner": [
+    107.4,
+    106.8
+   ]
+  },
+  "shot_MPa": 107.4,
+  "shot_from": "docs/cad/CAD-RESYNC-RISER/effort_src.json: unit solves of the riser before its front holes went from 3.3 to 2.5; the corners read within 1.0 MPa on both, the governing one within 0.2 in the shot (corners_before_after_MPa)",
+  "corners_before_after_MPa": {
+   "latched, window corner by the body": [
+    17.2,
+    17.4
+   ],
+   "latched, neighbour window's corner": [
+    25.7,
+    26.0
+   ],
+   "shot, window corner by the body": [
+    32.9,
+    33.9
+   ],
+   "shot, neighbour window's corner": [
+    36.5,
+    36.7
+   ],
+   "dry_a, window corner by the body": [
+    306.7,
+    306.7
+   ],
+   "dry_a, neighbour window's corner": [
+    308.9,
+    309.4
+   ]
+  }
+ },
+ "holder": {
+  "dry_clamp_N": 4080.0,
+  "dry_root_push_N": 4380.0,
+  "dry_MPa": 263.6,
+  "dry_from": "holder_solve.json nine:2800:60LR20B20:low2",
+  "shot_clamp_N": 1720.0,
+  "shot_root_push_N": 1898.0,
+  "shot_fatigue_u": 0.666,
+  "shot_fatigue_eq_MPa": 225.1,
+  "shot_from": "docs/screws/rear_flush.json shotnow, Goodman, the higher of two meshes, given as u times 338 MPa; loads: docs/ballistics/shot_ring/loads.json shot_design"
+ },
+ "table": {
+  "riser": {
+   "shot": 0.377,
+   "dry_fire": 0.673
+  },
+  "rear_holder": {
+   "shot": 0.666,
+   "dry_fire": 0.573
+  }
+ }
+}
