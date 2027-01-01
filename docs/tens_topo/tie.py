@@ -13,8 +13,8 @@ from docs.tens_topo import slim as L
 
 B, S, YM, XS, YS, C1, R1, Z_MID = L.B, L.S, L.YM, L.XS, L.YS, L.C1, L.R1, L.Z_MID
 XF, TOP, XN = -202.6, 23.0, -208.0                               # the tie's front; the top face; ahead of XN his middle is not used
-BASE = dict(L.BASE, turn=42.0, rx=-214.5, ryt=12.6, soft=2.5, R2=11.0, nose=14.0, under=9.0, s1=6.0, s_lean=40.0, t1=10.0, t2=8.0, blend=12.0, root=(-213.5, 2.6), rr=1.6, rf=4.0, tie=2.5, tie_h=3.5, tip=-208.5, tr=0.9, tu=1.5, wch=0.6, up=0.7, up_lean=18.0, up_r=5.0, y_up=10.3, s2=2.0, from_y=16.0)
-NAMES = {"tie": {}}
+BASE = dict(L.BASE, turn=42.0, rx=-214.5, ryt=12.6, soft=4.0, R2=11.0, nose=14.0, under=9.0, s1=6.0, s_lean=40.0, t1=10.0, t2=8.0, blend=12.0, root=(-213.5, 2.6), rr=1.6, rf=4.0, tie=2.5, tie_h=4.5, tip=-208.5, tr=0.9, tu=1.5, wch=0.6, up=0.7, up_lean=14.0, up_r=10.0, y_up=10.1, s2=2.0, least=10.0, from_y=16.0)
+NAMES = {"tie": {}, "open": dict(nose=13.5, root=(-216.5, 4.0), rr=2.2, tip=-209.5, tr=1.2, t2=6.5, tie_h=4.95, tu=1.2)}
 
 
 def unit(v):
@@ -185,11 +185,11 @@ def body(occ, g):
     occ.synchronize()
     if len(far) != 1:
         raise RuntimeError(f"arm in {len(far)} pieces")
-    c = L.creases(far[0][1]) if g["soft"] else []
+    c = L.creases(far[0][1], g["least"]) if g["soft"] else []
     if c:
         far = occ.fillet([far[0][1]], c, [g["soft"]], removeVolume=True)
         occ.synchronize()
-    r = [q for q in L.rims(far[0][1], False) if abs(q[3][1] - g["from_y"]) > 1e-3 and q[3][0] != -212.0 and q[3][1] > 9.01 and q[3][2] < 17.5 and not (q[3][1] < g["from_y"] and q[3][0] > -214.5)]
+    r = [q for q in L.rims(far[0][1], False) if abs(q[3][1] - g["from_y"]) > 1e-3 and q[3][0] != -212.0 and q[3][1] > 9.01 and (q[3][2] < 17.5 or q[3][0] < -213.0) and not (q[3][1] < g["from_y"] and q[3][0] > -214.5)]
     if g.get("probe"):
         for q in r:
             try:

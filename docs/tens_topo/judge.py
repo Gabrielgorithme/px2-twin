@@ -23,7 +23,9 @@ REPO, S = B.G.REPO, B.S
 SHAPES = {"today": "docs/dryfire/knob_b/Tensioner_B.step", "slim": "docs/tens_topo/result/Tensioner_slim.step"}
 SHAPES |= {p.stem.removeprefix("Tensioner_"): p.relative_to(REPO).as_posix() for p in sorted((B.HERE / "result").glob("Tensioner_*.step"))}
 # where the mesh is refined beside today's spots: (x, y, z), radius, size coarse, size fine
-HOT: dict[str, list] = {"today": [], "slim": [((-222.6, 10.1, 16.8), 1.2, 0.35, 0.2), ((-219.3, 12.4, 17.0), 1.5, 0.35, 0.22), ((-222.0, 10.3, 15.8), 1.5, 0.35, 0.22), ((-219.3, 13.0, 15.4), 1.5, 0.35, 0.22), ((-215.0, 12.8, 17.6), 1.2, 0.5, 0.3), ((-206.5, 33.5, 19.5), 2.5, 0.6, 0.35),
+HOT: dict[str, list] = {"tie": [((-218.56, 13.07, 17.48), 1.5, 0.35, 0.22), ((-219.5, 12.0, 17.2), 1.5, 0.35, 0.22), ((-222.6, 10.1, 16.8), 1.2, 0.35, 0.22), ((-218.9, 11.6, 22.9), 2.0, 0.5, 0.3), ((-218.2, 13.4, 21.5), 1.5, 0.5, 0.3),
+                                       ((-205.1, 5.2, 18.5), 1.5, 0.4, 0.25), ((-202.6, 9.0, 18.5), 1.5, 0.4, 0.25), ((-202.6, 12.9, 18.5), 1.5, 0.4, 0.25), ((-211.35, 4.5, 17.9), 1.5, 0.4, 0.25), ((-206.0, 30.7, 19.4), 2.5, 0.6, 0.35)],
+                         "today": [], "slim": [((-222.6, 10.1, 16.8), 1.2, 0.35, 0.2), ((-218.6, 11.9, 17.3), 1.2, 0.35, 0.22), ((-219.3, 12.4, 17.0), 1.5, 0.35, 0.22), ((-222.0, 10.3, 15.8), 1.5, 0.35, 0.22), ((-219.3, 13.0, 15.4), 1.5, 0.35, 0.22), ((-215.0, 12.8, 17.6), 1.2, 0.5, 0.3), ((-206.5, 33.5, 19.5), 2.5, 0.6, 0.35),
                                               ((-192.0, 21.5, 19.7), 2.5, 0.6, 0.35), ((-220.0, 12.2, 22.3), 2.0, 0.6, 0.35), ((-223.0, 9.5, 22.5), 1.5, 0.6, 0.35)]}
 
 
@@ -47,7 +49,7 @@ def half(gmsh, shape):
 
 
 def spots(shape, f):
-    return [dict(at=list(a), r=r, h=h1 if f else h0) for a, r, h0, h1 in HOT.get(shape, HOT["slim"])]
+    return [dict(at=list(a), r=r, h=h1 if f else h0) for a, r, h0, h1 in HOT["tie" if shape == "open" else shape if shape in HOT else "slim"]]
 
 
 def save(kind, name, v):

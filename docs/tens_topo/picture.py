@@ -19,7 +19,7 @@ from docs.tens_topo import judge as J  # noqa: E402
 
 SET = "px2_2027-01-01"
 TEXT = J.B.HERE / "picture.json"                                 # title, one dict a column: name, mesh, lines; foot
-SIZE = (760, 560)
+SIZE = (760, 640)
 
 
 def solid(src):
@@ -42,11 +42,11 @@ def main():
         m, x = solid(c["mesh"]), (i + 0.5) / n
         fig.text(x, 0.932, c["name"], ha="center", fontsize=17, weight="bold", color=Q.INK)
         for cam, y in ((top, 0.735), (low, 0.545)):
-            ax = fig.add_axes([i / n + 0.005, y, 1 / n - 0.01, 0.185])
-            ax.imshow(Q.shot([(m, Q.BAR)], [cam, tuple(at), (0, 0, 1)], SIZE, 46, flat=True))
+            ax = fig.add_axes([i / n + 0.003, y, 1 / n - 0.006, 0.185])
+            ax.imshow(Q.shot([(m, Q.BAR)], [cam, tuple(at), (0, 0, 1)], SIZE, 51, flat=True))
             ax.axis("off")
         for k, (s, tone) in enumerate(c["lines"]):
-            fig.text(x, 0.515 - 0.027 * k, s, ha="center", fontsize=15 if k < 2 else 12.5, weight="bold" if k < 2 else "normal", color={"good": Q.GOOD, "bad": Q.BAD}.get(tone, Q.INK))
+            fig.text(x, 0.515 - 0.027 * k, s, ha="center", fontsize=14 if k < 2 else 12, weight="bold" if k < 2 else "normal", color={"good": Q.GOOD, "bad": Q.BAD}.get(tone, Q.INK))
     parts = json.loads((J.REPO / f"data/meshes/{SET}/parts.json").read_text(encoding="utf-8"))["parts"]
     bow = [(Q.part_mesh(p["node"], SET), Q.ALU if p["node"].startswith("CableKnob") else Q.tint(p["node"])) for p in parts if not p["node"].startswith(("Tensioner#", "LoadCable"))]
     bow += [q for s in (1, -1) for q in Q.cable(s, 16.6, 21.0, 23.5)] + [(solid(T["on_the_bow"]), Q.BAR)]

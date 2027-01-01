@@ -1,5 +1,6 @@
-{"title": "Cable bar: today, the computer's shape, one you can mill", "columns": [
- {"name": "Today", "mesh": "today", "lines": [["79 g", ""], ["92 % of its limit", "bad"], ["2 set-ups", ""]]},
- {"name": "Computer's shape", "mesh": "today", "lines": [["- g", ""], ["- % of its limit", ""]]},
- {"name": "One you can mill", "mesh": "slim", "lines": [["65 g", ""], ["- % of its limit", ""], ["2 set-ups", ""]]}],
- "on_the_bow": "slim", "bow": "The one you can mill, on the bow", "foot": "By calculation, nothing tested."}
+{"title": "Cable bar: drawn again from the shape you chose", "columns": [
+ {"name": "Today", "mesh": "today", "lines": [["79 g", ""], ["92 % of its limit", "bad"], ["cut from both sides", ""]]},
+ {"name": "The computer's B", "mesh": "docs/tens_topo/fusion/outcome_02_3axis_7075_it19.stl", "lines": [["40 g", ""], ["about 3 times its limit", "bad"], ["at the sharp recess", ""]]},
+ {"name": "Slim arms", "mesh": "open", "lines": [["60 g", ""], ["95 % of its limit", "bad"], ["cut from both sides", ""]]},
+ {"name": "Fuller arms", "mesh": "tie", "lines": [["64 g", ""], ["85 % of its limit", "good"], ["cut from both sides", ""]]}],
+ "on_the_bow": "open", "bow": "Slim arms, on the bow", "foot": "By calculation, nothing tested. Limit: the metal starts to bend for good in an accidental dry fire. Aim: 85 % or less.\nThe slim one misses the aim at one spot on the arm's root, the other just meets it."}
