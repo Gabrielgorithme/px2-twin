@@ -36,7 +36,7 @@ import numpy as np
 
 from px2_twin.twin import toy_pack as TP
 
-TRIGGER_PART_VERSION = "1.4.7"   # 1.4.7 CAD-RESYNC-KNOB: mesh set px2_2027-01-01 (trigger and sear parts unchanged); 1.4.6 CAD-RESYNC-RISER: mesh set px2_2026-12-30 (trigger and sear parts unchanged); 1.4.5 CAD-RESYNC-BOW: mesh set px2_2026-12-29 (lower tips, web edge and pin holes of the halves redrawn, sear pads); 1.4.4 CAD-RESYNC-MOUNT: mesh set px2_2026-12-27 (trigger and sear parts unchanged); 1.4.3 STRETCH-TIDY: checked at the new low latched force too (322.6 N); 1.4.2 STRETCH-ON: the breaks table rounds a crossing that sits on a lattice angle by the exact pose there (lattice_break); 1.4.1 CAD-RESYNC-LAST: mesh set px2_2026-12-25 (sear and trigger inertia, the deeper safety pocket); 1.4.0 TWIN-TRUTH-FIX: nut and sear open stops where the drawn parts meet, the nut on its sleeve law; 1.3.0 TOY-SAFE: the `safety` block; 1.2.2 CAD-RESYNC-NEXT: lattice breaks solved on the lattice, two inner steps in the baseline scheme, inertia of the 12-22 CAD; 1.2.1 TRIG-INSERT: rerun at the build's unrounded latched force, roll floor scanned up from the break; 1.1.0 TWIN-SEAR-1219: release replay on the approved sear stop; 1.2.0 roll_limit
+TRIGGER_PART_VERSION = "1.4.8"   # 1.4.8 CAD-RESYNC-TRIM: mesh set px2_2027-01-01_trim (trigger and sear parts unchanged); 1.4.7 CAD-RESYNC-KNOB: mesh set px2_2027-01-01 (trigger and sear parts unchanged); 1.4.6 CAD-RESYNC-RISER: mesh set px2_2026-12-30 (trigger and sear parts unchanged); 1.4.5 CAD-RESYNC-BOW: mesh set px2_2026-12-29 (lower tips, web edge and pin holes of the halves redrawn, sear pads); 1.4.4 CAD-RESYNC-MOUNT: mesh set px2_2026-12-27 (trigger and sear parts unchanged); 1.4.3 STRETCH-TIDY: checked at the new low latched force too (322.6 N); 1.4.2 STRETCH-ON: the breaks table rounds a crossing that sits on a lattice angle by the exact pose there (lattice_break); 1.4.1 CAD-RESYNC-LAST: mesh set px2_2026-12-25 (sear and trigger inertia, the deeper safety pocket); 1.4.0 TWIN-TRUTH-FIX: nut and sear open stops where the drawn parts meet, the nut on its sleeve law; 1.3.0 TOY-SAFE: the `safety` block; 1.2.2 CAD-RESYNC-NEXT: lattice breaks solved on the lattice, two inner steps in the baseline scheme, inertia of the 12-22 CAD; 1.2.1 TRIG-INSERT: rerun at the build's unrounded latched force, roll floor scanned up from the break; 1.1.0 TWIN-SEAR-1219: release replay on the approved sear stop; 1.2.0 roll_limit
 H_DEG = 2.0 ** -6            # pose and force table spacing: the sim's hold-scan lattice (nested in the break lattice)
 PHI_MAX_DEG = 5.0            # tables run to here (or to the last pose the sim can solve): every break below lies inside
 CHECK_FORCES_N = (322.6, 331.0, 517.0, 600.0)   # 322.6: low latched force since the strings stretch (STRETCH-ON); 331: the one before, which trigger_model_checks.py names
@@ -47,7 +47,7 @@ SENSES = ("pull", "return")
 OVERTRAVEL_STOP_DEG = 20.51  # hardware (TRIG-STOPS, not in the sim), assumed
 FINGER_MAX_N = 45.0          # the finger pushes only, 0..45 N (R8 cap), assumed
 REPO = Path(__file__).resolve().parents[2]
-MESH_SET = "px2_2027-01-01"   # the inertia's CAD export: p2_sized's own set (was 12-12 until CAD-RESYNC-NEXT)
+MESH_SET = "px2_2027-01-01_trim"   # the inertia's CAD export: p2_sized's own set (was 12-12 until CAD-RESYNC-NEXT)
 TRIGGER_BODIES = (("TriggerLeft#1", 2.81e-6), ("TriggerRight#1", 2.81e-6), ("TriggerReleaseBlock#1", 2.81e-6),
                   ("TriggerBlockDowel#1", 7.85e-6), ("TriggerPlunger#1", 7.85e-6))  # node, density kg/mm^3
 

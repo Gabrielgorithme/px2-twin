@@ -1,0 +1,769 @@
+{
+ "label": "measured from CAD",
+ "n_parts": [
+  134,
+  134
+ ],
+ "n_instances": [
+  209,
+  209
+ ],
+ "only_old": [],
+ "only_new": [],
+ "bow_mass_g": [
+  2036.25,
+  2031.19
+ ],
+ "shape_changes": {
+  "SliderBody_MidPlate2": {
+   "volume_mm3": [
+    8125.0475,
+    7225.7323
+   ],
+   "mass_g": [
+    22.831384,
+    20.304308
+   ],
+   "com_mm": [
+    [
+     -8.31632,
+     -22.47357,
+     1.5
+    ],
+    [
+     -9.79977,
+     -17.11253,
+     1.5
+    ]
+   ],
+   "box_mm": [
+    [
+     [
+      -25.4,
+      -84.1601,
+      0.0
+     ],
+     [
+      10.0,
+      53.4,
+      3.0
+     ]
+    ],
+    [
+     [
+      -25.4,
+      -77.7319,
+      0.0
+     ],
+     [
+      3.5646,
+      53.4,
+      3.0
+     ]
+    ]
+   ],
+   "n_cylinders": [
+    14,
+    13
+   ]
+  },
+  "StopBlock98A": {
+   "volume_mm3": [
+    166.9272,
+    166.6665
+   ],
+   "mass_g": [
+    0.166927,
+    0.166667
+   ],
+   "com_mm": [
+    [
+     4.46378,
+     8.32185,
+     3.25555
+    ],
+    [
+     4.46613,
+     8.32291,
+     3.25688
+    ]
+   ]
+  }
+ },
+ "moved": {
+  "A. Riser-1/10x12 Dowel-1": {
+   "turn": 6.6900000000036375e-06,
+   "shift_mm": 0.00034,
+   "largest_move_at_the_part_mm": 0.00046
+  },
+  "A. Riser-1/10x12 Dowel-2": {
+   "turn": 6.6900000000036375e-06,
+   "shift_mm": 0.00034,
+   "largest_move_at_the_part_mm": 0.00046
+  },
+  "A. Riser-1/25mm Limb-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00043,
+   "largest_move_at_the_part_mm": 0.00624
+  },
+  "A. Riser-1/25mm Limb-2": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00043,
+   "largest_move_at_the_part_mm": 0.00624
+  },
+  "A. Riser-1/25mm Limb-3": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00043,
+   "largest_move_at_the_part_mm": 0.00624
+  },
+  "A. Riser-1/25mm Limb-4": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00043,
+   "largest_move_at_the_part_mm": 0.00624
+  },
+  "A. Cam-1/3x10 Dowel-1": {
+   "turn": 7e-07,
+   "shift_mm": 0.00148,
+   "largest_move_at_the_part_mm": 0.00149
+  },
+  "A. Cam-1/3x10 Dowel-2": {
+   "turn": 7e-07,
+   "shift_mm": 0.00148,
+   "largest_move_at_the_part_mm": 0.00149
+  },
+  "MirrorA. Cam-3/3x10 Dowel-1": {
+   "turn": 7e-07,
+   "shift_mm": 0.00148,
+   "largest_move_at_the_part_mm": 0.00149
+  },
+  "MirrorA. Cam-3/3x10 Dowel-2": {
+   "turn": 7e-07,
+   "shift_mm": 0.00149,
+   "largest_move_at_the_part_mm": 0.0015
+  },
+  "A. Handles-1/4x16 Dowel-1": {
+   "turn": 6.769999999989285e-06,
+   "shift_mm": 0.00021,
+   "largest_move_at_the_part_mm": 0.00037
+  },
+  "A. Riser-1/5x13.5 Dowel-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00012,
+   "largest_move_at_the_part_mm": 0.00026
+  },
+  "A. Riser-1/5x13.5 Dowel-2": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00011,
+   "largest_move_at_the_part_mm": 0.00025
+  },
+  "A. Riser-1/5x13.5 Dowel-3": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00012,
+   "largest_move_at_the_part_mm": 0.00026
+  },
+  "A. Riser-1/5x13.5 Dowel-4": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00011,
+   "largest_move_at_the_part_mm": 0.00025
+  },
+  "A. Cam-1/6X25-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00149,
+   "largest_move_at_the_part_mm": 0.00176
+  },
+  "A. Handles-1/6x20 Dowel M4 Tapped-1": {
+   "turn": 6.769999999989285e-06,
+   "shift_mm": 0.00016,
+   "largest_move_at_the_part_mm": 0.00036
+  },
+  "A. Handles-1/BoltHoldArm-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00052,
+   "largest_move_at_the_part_mm": 0.00158
+  },
+  "A. Handles-1/BoltHoldBracket-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00041,
+   "largest_move_at_the_part_mm": 0.00091
+  },
+  "A. Handles-1/BoltHoldSpring-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00052,
+   "largest_move_at_the_part_mm": 0.00074
+  },
+  "A. Riser-1/BottomCylLimbRetainer-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00022,
+   "largest_move_at_the_part_mm": 0.00105
+  },
+  "A. Riser-1/BottomCylLimbRetainer-2": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00013,
+   "largest_move_at_the_part_mm": 0.00096
+  },
+  "A. Handles-1/CableKnob-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00062,
+   "largest_move_at_the_part_mm": 0.00082
+  },
+  "A. Handles-1/CableKnob-2": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00062,
+   "largest_move_at_the_part_mm": 0.00082
+  },
+  "A. Riser-1/FrontLimbHolder-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00011,
+   "largest_move_at_the_part_mm": 0.00063
+  },
+  "A. Riser-1/FrontLimbHolder-2": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00011,
+   "largest_move_at_the_part_mm": 0.00063
+  },
+  "A. Cam-1/HK0608-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00149,
+   "largest_move_at_the_part_mm": 0.00166
+  },
+  "MirrorA. Cam-3/HK0608-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00149,
+   "largest_move_at_the_part_mm": 0.00166
+  },
+  "A. Handles-1/HandleBoneLeft-1": {
+   "turn": 6.5900000000285175e-06,
+   "shift_mm": 0.00012,
+   "largest_move_at_the_part_mm": 0.0026
+  },
+  "A. Handles-1/HandleBoneRight-1": {
+   "turn": 6.5900000000285175e-06,
+   "shift_mm": 0.00012,
+   "largest_move_at_the_part_mm": 0.0026
+  },
+  "A. Handles-1/HandleBowPiece-1": {
+   "turn": 6.369999999977782e-06,
+   "shift_mm": 0.0002,
+   "largest_move_at_the_part_mm": 0.00099
+  },
+  "A. Handles-1/HandleCheekLeft-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00013,
+   "largest_move_at_the_part_mm": 0.00062
+  },
+  "A. Handles-1/HandleCheekRight-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00013,
+   "largest_move_at_the_part_mm": 0.00062
+  },
+  "A. Handles-1/HandleKey-1": {
+   "turn": 6.769999999989285e-06,
+   "shift_mm": 0.00033,
+   "largest_move_at_the_part_mm": 0.00131
+  },
+  "A. Handles-1/HandleLeft-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 8e-05,
+   "largest_move_at_the_part_mm": 0.00141
+  },
+  "A. Handles-1/HandleLever-1": {
+   "turn": 6.70999999999311e-06,
+   "shift_mm": 0.00016,
+   "largest_move_at_the_part_mm": 0.00068
+  },
+  "A. Handles-1/HandleLinkLong-1": {
+   "turn": 6.769999999989285e-06,
+   "shift_mm": 0.00033,
+   "largest_move_at_the_part_mm": 0.00095
+  },
+  "A. Handles-1/HandleLinkLong-2": {
+   "turn": 6.769999999989285e-06,
+   "shift_mm": 0.00033,
+   "largest_move_at_the_part_mm": 0.00095
+  },
+  "A. Handles-1/HandleLinkShort-1": {
+   "turn": 5.889999999952877e-06,
+   "shift_mm": 0.00037,
+   "largest_move_at_the_part_mm": 0.00085
+  },
+  "A. Handles-1/HandleMiddle-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.0003,
+   "largest_move_at_the_part_mm": 0.00198
+  },
+  "A. Handles-1/HandlePinLong-1": {
+   "turn": 6.469999999980658e-06,
+   "shift_mm": 0.00045,
+   "largest_move_at_the_part_mm": 0.00074
+  },
+  "A. Handles-1/HandlePinLong-2": {
+   "turn": 6.469999999980658e-06,
+   "shift_mm": 0.00033,
+   "largest_move_at_the_part_mm": 0.00062
+  },
+  "A. Handles-1/HandlePinShort-1": {
+   "turn": 6.09000000001414e-06,
+   "shift_mm": 0.00037,
+   "largest_move_at_the_part_mm": 0.00053
+  },
+  "A. Handles-1/HandlePinShort-2": {
+   "turn": 6.09000000001414e-06,
+   "shift_mm": 0.00044,
+   "largest_move_at_the_part_mm": 0.0006
+  },
+  "A. Handles-1/HandleRight-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00032,
+   "largest_move_at_the_part_mm": 0.00251
+  },
+  "A. Handles-1/HandleSpacer-1": {
+   "turn": 6.57999999997827e-06,
+   "shift_mm": 0.00036,
+   "largest_move_at_the_part_mm": 0.00046
+  },
+  "A. Handles-1/HandleSpacer-2": {
+   "turn": 6.57999999997827e-06,
+   "shift_mm": 0.00052,
+   "largest_move_at_the_part_mm": 0.00062
+  },
+  "A. Handles-1/HandleSpacer-3": {
+   "turn": 6.57999999997827e-06,
+   "shift_mm": 0.00075,
+   "largest_move_at_the_part_mm": 0.00085
+  },
+  "A. Handles-1/HandleSpring-1": {
+   "turn": 6.769999999989285e-06,
+   "shift_mm": 0.00012,
+   "largest_move_at_the_part_mm": 0.00032
+  },
+  "A. Handles-1/HandleSpring-2": {
+   "turn": 6.769999999989285e-06,
+   "shift_mm": 0.00022,
+   "largest_move_at_the_part_mm": 0.0005
+  },
+  "A. Handles-1/HandleStock-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00017,
+   "largest_move_at_the_part_mm": 0.00137
+  },
+  "A. Handles-1/HandleWoodLeft-1": {
+   "turn": 6.5900000000285175e-06,
+   "shift_mm": 0.00012,
+   "largest_move_at_the_part_mm": 0.00242
+  },
+  "A. Handles-1/HandleWoodMiddle-1": {
+   "turn": 6.5900000000285175e-06,
+   "shift_mm": 0.00012,
+   "largest_move_at_the_part_mm": 0.0026
+  },
+  "A. Handles-1/HandleWoodRight-1": {
+   "turn": 6.5900000000285175e-06,
+   "shift_mm": 0.00012,
+   "largest_move_at_the_part_mm": 0.00242
+  },
+  "A. Cam-1/LeftCam-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00149,
+   "largest_move_at_the_part_mm": 0.00217
+  },
+  "A. Cam-1/LimbClamp-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00155,
+   "largest_move_at_the_part_mm": 0.00197
+  },
+  "A. Cam-1/LimbClamp-2": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00142,
+   "largest_move_at_the_part_mm": 0.00184
+  },
+  "A. Riser-1/LimbCushion-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00022,
+   "largest_move_at_the_part_mm": 0.00042
+  },
+  "A. Riser-1/LimbCushion-2": {
+   "turn": 6.92e-06,
+   "shift_mm": 2e-05,
+   "largest_move_at_the_part_mm": 0.00022
+  },
+  "A. Riser-1/LimbCushion-3": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00022,
+   "largest_move_at_the_part_mm": 0.00042
+  },
+  "A. Riser-1/LimbCushion-4": {
+   "turn": 6.92e-06,
+   "shift_mm": 2e-05,
+   "largest_move_at_the_part_mm": 0.00022
+  },
+  "A. Handles-1/M2.5x3 SetScrew-1": {
+   "turn": 6.469999999980658e-06,
+   "shift_mm": 0.00048,
+   "largest_move_at_the_part_mm": 0.00054
+  },
+  "A. Handles-1/M2.5x3 SetScrew-2": {
+   "turn": 6.469999999980658e-06,
+   "shift_mm": 0.00048,
+   "largest_move_at_the_part_mm": 0.00054
+  },
+  "A. Handles-1/M2.5x3 SetScrew-3": {
+   "turn": 6.469999999980658e-06,
+   "shift_mm": 0.00038,
+   "largest_move_at_the_part_mm": 0.00044
+  },
+  "A. Handles-1/M2.5x3 SetScrew-4": {
+   "turn": 6.469999999980658e-06,
+   "shift_mm": 0.00038,
+   "largest_move_at_the_part_mm": 0.00044
+  },
+  "A. Handles-1/M2.5x4 SetScrew-1": {
+   "turn": 6.469999999980658e-06,
+   "shift_mm": 0.00036,
+   "largest_move_at_the_part_mm": 0.00044
+  },
+  "A. Handles-1/M2.5x4 SetScrew-2": {
+   "turn": 6.469999999980658e-06,
+   "shift_mm": 0.00036,
+   "largest_move_at_the_part_mm": 0.00044
+  },
+  "A. Handles-1/M3x10-1": {
+   "turn": 0.0,
+   "shift_mm": 0.00052,
+   "largest_move_at_the_part_mm": 0.00052
+  },
+  "A. Handles-1/M3x3 SetScrew-2": {
+   "turn": 6.09000000001414e-06,
+   "shift_mm": 0.00046,
+   "largest_move_at_the_part_mm": 0.00051
+  },
+  "A. Handles-1/M3x3 SetScrew-5": {
+   "turn": 6.09000000001414e-06,
+   "shift_mm": 0.00042,
+   "largest_move_at_the_part_mm": 0.00047
+  },
+  "A. Handles-1/M3x4 SetScrew-1": {
+   "turn": 6.09000000001414e-06,
+   "shift_mm": 0.00039,
+   "largest_move_at_the_part_mm": 0.00046
+  },
+  "A. Handles-1/M3x6 Countersunk-5": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00047,
+   "largest_move_at_the_part_mm": 0.00059
+  },
+  "A. Handles-1/M3x8-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00056,
+   "largest_move_at_the_part_mm": 0.00079
+  },
+  "A. Handles-1/M3x8 Countersunk-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00041,
+   "largest_move_at_the_part_mm": 0.00058
+  },
+  "A. Handles-1/M4 Nut-1": {
+   "turn": 6.000000000061512e-06,
+   "shift_mm": 0.00037,
+   "largest_move_at_the_part_mm": 0.00044
+  },
+  "A. Riser-1/M4x10-2": {
+   "turn": 6.70999999999311e-06,
+   "shift_mm": 0.00011,
+   "largest_move_at_the_part_mm": 0.00039
+  },
+  "A. Riser-1/M4x10-3": {
+   "turn": 6.70999999999311e-06,
+   "shift_mm": 0.00011,
+   "largest_move_at_the_part_mm": 0.00039
+  },
+  "A. Riser-1/M4x10-6": {
+   "turn": 6.70999999999311e-06,
+   "shift_mm": 0.00011,
+   "largest_move_at_the_part_mm": 0.00039
+  },
+  "A. Riser-1/M4x10-7": {
+   "turn": 6.70999999999311e-06,
+   "shift_mm": 0.00011,
+   "largest_move_at_the_part_mm": 0.00039
+  },
+  "A. Riser-1/M4x12 Countersunk-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00026,
+   "largest_move_at_the_part_mm": 0.00051
+  },
+  "A. Riser-1/M4x12 Countersunk-2": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00026,
+   "largest_move_at_the_part_mm": 0.00051
+  },
+  "A. Riser-1/M4x18-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.0002,
+   "largest_move_at_the_part_mm": 0.00066
+  },
+  "A. Riser-1/M4x18-2": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.0002,
+   "largest_move_at_the_part_mm": 0.00066
+  },
+  "A. Riser-1/M4x18-3": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.0002,
+   "largest_move_at_the_part_mm": 0.00066
+  },
+  "A. Riser-1/M4x18-4": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.0002,
+   "largest_move_at_the_part_mm": 0.00066
+  },
+  "A. Riser-1/M4x18-5": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.0002,
+   "largest_move_at_the_part_mm": 0.00066
+  },
+  "A. Riser-1/M4x18-6": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.0002,
+   "largest_move_at_the_part_mm": 0.00066
+  },
+  "A. Riser-1/M4x18-7": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.0002,
+   "largest_move_at_the_part_mm": 0.00066
+  },
+  "A. Riser-1/M4x18-8": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.0002,
+   "largest_move_at_the_part_mm": 0.00066
+  },
+  "A. Handles-1/M4x30-7": {
+   "turn": 0.0,
+   "shift_mm": 0.00037,
+   "largest_move_at_the_part_mm": 0.00037
+  },
+  "A. Handles-1/M4x6 FlangeButton-1": {
+   "turn": 6.769999999989285e-06,
+   "shift_mm": 0.00016,
+   "largest_move_at_the_part_mm": 0.00028
+  },
+  "A. Riser-1/M4x8-1": {
+   "turn": 5.310000000036119e-06,
+   "shift_mm": 0.00042,
+   "largest_move_at_the_part_mm": 0.00061
+  },
+  "A. Riser-1/M4x8-10": {
+   "turn": 5.310000000036119e-06,
+   "shift_mm": 0.00028,
+   "largest_move_at_the_part_mm": 0.00047
+  },
+  "A. Riser-1/M4x8-4": {
+   "turn": 5.310000000036119e-06,
+   "shift_mm": 0.00028,
+   "largest_move_at_the_part_mm": 0.00047
+  },
+  "A. Riser-1/M4x8-9": {
+   "turn": 5.310000000036119e-06,
+   "shift_mm": 0.00042,
+   "largest_move_at_the_part_mm": 0.00061
+  },
+  "A. Handles-1/M5x20 LowHead-1": {
+   "turn": 6.57999999997827e-06,
+   "shift_mm": 0.00036,
+   "largest_move_at_the_part_mm": 0.00075
+  },
+  "A. Handles-1/M5x20 LowHead-2": {
+   "turn": 6.57999999997827e-06,
+   "shift_mm": 0.00052,
+   "largest_move_at_the_part_mm": 0.00091
+  },
+  "A. Handles-1/M5x20 LowHead-3": {
+   "turn": 6.57999999997827e-06,
+   "shift_mm": 0.00075,
+   "largest_move_at_the_part_mm": 0.00114
+  },
+  "A. Riser-1/M5x50-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00036,
+   "largest_move_at_the_part_mm": 0.0015
+  },
+  "A. Riser-1/M5x50-2": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00036,
+   "largest_move_at_the_part_mm": 0.0015
+  },
+  "A. Handles-1/M6x10 Countersunk-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00062,
+   "largest_move_at_the_part_mm": 0.00083
+  },
+  "A. Handles-1/M6x10 Countersunk-2": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00062,
+   "largest_move_at_the_part_mm": 0.00083
+  },
+  "A. Handles-1/M6x18-1": {
+   "turn": 6.369999999977782e-06,
+   "shift_mm": 0.0003,
+   "largest_move_at_the_part_mm": 0.00076
+  },
+  "A. Handles-1/M6x18-3": {
+   "turn": 6.369999999977782e-06,
+   "shift_mm": 0.0003,
+   "largest_move_at_the_part_mm": 0.00076
+  },
+  "A. Handles-1/M6x20-2": {
+   "turn": 6.369999999977782e-06,
+   "shift_mm": 0.0003,
+   "largest_move_at_the_part_mm": 0.0008
+  },
+  "MirrorA. Cam-3/Mirror6X25-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00149,
+   "largest_move_at_the_part_mm": 0.00176
+  },
+  "MirrorA. Cam-3/MirrorLeftCam-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00149,
+   "largest_move_at_the_part_mm": 0.00217
+  },
+  "MirrorA. Cam-3/MirrorLimbClamp-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00155,
+   "largest_move_at_the_part_mm": 0.00197
+  },
+  "MirrorA. Cam-3/MirrorLimbClamp1-3": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00141,
+   "largest_move_at_the_part_mm": 0.00183
+  },
+  "A. Riser-1/RearLimbHolder-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00024,
+   "largest_move_at_the_part_mm": 0.00095
+  },
+  "A. Riser-1/RearLimbHolder-3": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00024,
+   "largest_move_at_the_part_mm": 0.00095
+  },
+  "A. Riser-1/RiserClamp-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00028,
+   "largest_move_at_the_part_mm": 0.00163
+  },
+  "A. Riser-1/RiserLeft-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.0001,
+   "largest_move_at_the_part_mm": 0.00192
+  },
+  "A. Riser-1/RiserRight-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.0001,
+   "largest_move_at_the_part_mm": 0.00192
+  },
+  "A. Handles-1/Tensioner-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00022,
+   "largest_move_at_the_part_mm": 0.0017
+  },
+  "A. Riser-1/TopCylLimbRetainer-1": {
+   "turn": 6.92e-06,
+   "shift_mm": 9e-05,
+   "largest_move_at_the_part_mm": 0.00092
+  },
+  "A. Riser-1/TopCylLimbRetainer-3": {
+   "turn": 6.92e-06,
+   "shift_mm": 0.00022,
+   "largest_move_at_the_part_mm": 0.00105
+  }
+ },
+ "files_changed": [
+  "Assemblies/A. Arm.SLDASM",
+  "Assemblies/A. Cam.SLDASM",
+  "Assemblies/A. Handles.SLDASM",
+  "Assemblies/A. Riser.SLDASM",
+  "Assemblies/A. Slider.SLDASM",
+  "Assemblies/A. Strings.SLDASM",
+  "Assemblies/MirrorA. Cam.SLDASM",
+  "Assemblies/PX2.SLDASM",
+  "Bearings/2x2 Oblong Slider.SLDPRT",
+  "Components/ArmSpacer.SLDPRT",
+  "Components/FrontLock.SLDPRT",
+  "Components/FrontSpacer.SLDPRT",
+  "Components/HandleLinkLong.SLDPRT",
+  "Components/HandleMiddle.SLDPRT",
+  "Components/HandleSpring.SLDPRT",
+  "Components/IgliCoating.SLDPRT",
+  "Components/LimbClamp.SLDPRT",
+  "Components/MirrorLimbClamp.SLDPRT",
+  "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+  "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+  "Components/NutV2.SLDPRT",
+  "Components/PlateArm.SLDPRT",
+  "Components/PlateArm_ M.SLDPRT",
+  "Components/PlateMidarmV2.SLDPRT",
+  "Components/PlateMidarmV2_M.SLDPRT",
+  "Components/PlateSliderV3.SLDPRT",
+  "Components/PlateSliderV3_M.SLDPRT",
+  "Components/Sear.SLDPRT",
+  "Components/SliderBody_MidPlate2.SLDPRT",
+  "Components/SliderBody_MidPlateV2.SLDPRT",
+  "Components/SliderBody_OutPlateV2.SLDPRT",
+  "Components/SliderSpacer.SLDPRT",
+  "Components/StopBlock98A.SLDPRT",
+  "Components/TriggerLeft.SLDPRT",
+  "Components/TriggerRight.SLDPRT",
+  "SDSliderTest/MirrorLimbClamp1.SLDPRT"
+ ],
+ "whats_wrong": [
+  [],
+  []
+ ],
+ "axle": [
+  [
+   -65.3015,
+   85.8678
+  ],
+  [
+   -65.3013,
+   85.8678
+  ]
+ ],
+ "moved_preload": {
+  "A. Slider-1/3x33 Dowel-1": 0.00186,
+  "A. Slider-1/2x2 Oblong Slider-1": 0.00186,
+  "A. Cam-1": 0.00144,
+  "A. Slider-1/2x2 Oblong Slider-3": 0.00186,
+  "A. Arm-1/Magnet 6x2 N52-1": 0.00561,
+  "A. Arm-1/PlateArm_ M-1": 0.00282,
+  "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2": 0.0011,
+  "MirrorA. Cam-3/MirrorLeftCam-1": 0.00144,
+  "A. Cam-1/HK0608-1": 0.00144,
+  "MirrorA. Cam-3/MirrorLimbClamp1-3": 0.0014,
+  "A. Cam-1/LimbClamp-2": 0.0014,
+  "MirrorA. Cam-3/Mirror6X25-1": 0.00144,
+  "A. Cam-1/3x10 Dowel-2": 0.00146,
+  "MirrorA. Cam-3/HK0608-1": 0.00144,
+  "MirrorA. Cam-3/MirrorLimbClamp-1": 0.00152,
+  "A. Cam-1/6X25-1": 0.00144,
+  "A. Slider-1/3x7.5 Dowel-1": 0.0011,
+  "A. Arm-1/ArmSpacer-1": 0.00266,
+  "MirrorA. Cam-3": 0.00144,
+  "A. Slider-1/2x1 Oblong Slider Trimmed-1": 0.0011,
+  "A. Slider-1/2x1 Oblong Slider-4": 0.00186,
+  "A. Cam-1/3x10 Dowel-1": 0.00146,
+  "A. Slider-1/M2.5x16-1": 0.0021,
+  "A. Arm-1/M3x25-2": 0.00549,
+  "A. Arm-1/PlateArm-1": 0.00282,
+  "A. Arm-1/M3x25-1": 0.00565,
+  "A. Slider-1/SliderSpacer-1": 0.00413,
+  "A. Slider-1/2x1 Oblong Slider-5": 0.00186,
+  "A. Cam-1/LeftCam-1": 0.00144,
+  "A. Cam-1/LimbClamp-1": 0.00152,
+  "A. Arm-1/3x27 Dowel-1": 0.00219,
+  "MirrorA. Cam-3/3x10 Dowel-1": 0.00146,
+  "A. Slider-1/PlateSliderV3_M-2": 0.0028,
+  "A. Slider-1/3x7.5 Dowel-2": 0.0011,
+  "MirrorA. Cam-3/3x10 Dowel-2": 0.00146
+ }
+}

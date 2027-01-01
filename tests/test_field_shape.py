@@ -22,6 +22,8 @@ SOLVED_1229 = {f"{p}#{i}" for p in ("TopCylLimbRetainer", "BottomCylLimbRetainer
 SOLVED_1230 = {"RiserLeft#1", "RiserRight#1", "Tensioner#1"}      # CAD-RESYNC-RISER: RISER-CORNER-CAD's R6 corner, TENSIONER-EDGE-CAD's low edge
 # CAD-RESYNC-KNOB: KNOB-B-CAD's bar and knobs
 SOLVED_2027 = {"Tensioner#1", "CableKnob#1", "CableKnob#2"}
+# CAD-RESYNC-TRIM: PLATE-TRIM-CAD's rear outline
+SOLVED_TRIM = {"SliderBody_MidPlate2#1", "SliderBody_MidPlate2#2"}
 
 
 def test_every_field_is_a_solve_of_the_part_shown():
@@ -37,15 +39,16 @@ def test_the_exceptions_are_todays_and_marked_on_the_page():
 
 
 @pytest.mark.parametrize("mesh_set, changed, marks_due", [
-    ("px2_2026-12-30", SOLVED_2027, set(OLDER)),
-    ("px2_2026-12-29", SOLVED_1230 | SOLVED_2027, set(OLDER)),
-    ("px2_2026-12-27", SOLVED_1229 | SOLVED_2027, set(OLDER)),
-    ("px2_2026-12-22", SOLVED_1229 | SOLVED_2027, set(OLDER)),
-    ("px2_2026-12-21", SOLVED_1229 | SOLVED_2027 | {"TriggerReleaseBlock#1"}, set(OLDER)),
+    ("px2_2027-01-01", SOLVED_TRIM, set(OLDER)),
+    ("px2_2026-12-30", SOLVED_2027 | SOLVED_TRIM, set(OLDER)),
+    ("px2_2026-12-29", SOLVED_1230 | SOLVED_2027 | SOLVED_TRIM, set(OLDER)),
+    ("px2_2026-12-27", SOLVED_1229 | SOLVED_2027 | SOLVED_TRIM, set(OLDER)),
+    ("px2_2026-12-22", SOLVED_1229 | SOLVED_2027 | SOLVED_TRIM, set(OLDER)),
+    ("px2_2026-12-21", SOLVED_1229 | SOLVED_2027 | {"TriggerReleaseBlock#1"} | SOLVED_TRIM, set(OLDER)),
 ])
 def test_a_resync_that_changes_a_part_is_caught(mesh_set, changed, marks_due):
     """An earlier mesh set stands in for a changed CAD: exactly the parts solved again since are named, and no part the CAD left
-    alone. 12-30: the cable mount of 2027-01-01; 12-29: also the two parts saved 12-30 (three with the right half); 12-27 and 12-22: the bow of 12-29; 12-21: also the release block, edited 12-22. A field marked older is back on its own shape in the set it was solved on,
+    alone. 2027-01-01: the middle plates trimmed that day; 12-30: also the cable mount of 2027-01-01; 12-29: also the two parts saved 12-30 (three with the right half); 12-27 and 12-22: the bow of 12-29; 12-21: also the release block, edited 12-22. A field marked older is back on its own shape in the set it was solved on,
     so its mark is refused there."""
     bad = F.check(mesh_set)
     named = {b.split(" / ")[0] for b in bad if "is of an older shape" in b}
