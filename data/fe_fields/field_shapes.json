@@ -634,109 +634,109 @@
   },
   {
    "part": "FrontLimbHolder#1",
-   "load_case": "dry_765N_6mm",
-   "fe_key": "fsb38a46f0a373fe",
+   "load_case": "dry_844N_7mm",
+   "fe_key": "fs58282070542c3a",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "FEWER-SCREWS' shape pock3_two, 2816.6 mm3 meshed, the saved part 2816.0"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "SCREW-HEADS' shape p7c; every skin node within 0.002 mm of the saved part (docs/cad/CAD-RESYNC-REAR/holder_shape.json)"
    },
    "shape": {
-    "volume_mm3": 2816.1535,
-    "area_mm2": 2295.2142,
+    "volume_mm3": 3580.8033,
+    "area_mm2": 2429.6662,
     "inertia_mm5": [
-     72662.492,
-     453210.414,
-     514940.062
+     95103.633,
+     600078.475,
+     676672.977
     ]
    }
   },
   {
    "part": "FrontLimbHolder#1",
-   "load_case": "latched_765N_6mm",
-   "fe_key": "fsb38a46f0a373fe",
+   "load_case": "latched_844N_7mm",
+   "fe_key": "fs58282070542c3a",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "FEWER-SCREWS' shape pock3_two, 2816.6 mm3 meshed, the saved part 2816.0"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "SCREW-HEADS' shape p7c; every skin node within 0.002 mm of the saved part (docs/cad/CAD-RESYNC-REAR/holder_shape.json)"
    },
    "shape": {
-    "volume_mm3": 2816.1535,
-    "area_mm2": 2295.2142,
+    "volume_mm3": 3580.8033,
+    "area_mm2": 2429.6662,
     "inertia_mm5": [
-     72662.492,
-     453210.414,
-     514940.062
+     95103.633,
+     600078.475,
+     676672.977
     ]
    }
   },
   {
    "part": "FrontLimbHolder#1",
-   "load_case": "shot_765N_6mm",
-   "fe_key": "fsb38a46f0a373fe",
+   "load_case": "shot_844N_7mm",
+   "fe_key": "fs58282070542c3a",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "FEWER-SCREWS' shape pock3_two, 2816.6 mm3 meshed, the saved part 2816.0"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "SCREW-HEADS' shape p7c; every skin node within 0.002 mm of the saved part (docs/cad/CAD-RESYNC-REAR/holder_shape.json)"
    },
    "shape": {
-    "volume_mm3": 2816.1535,
-    "area_mm2": 2295.2142,
+    "volume_mm3": 3580.8033,
+    "area_mm2": 2429.6662,
     "inertia_mm5": [
-     72662.492,
-     453210.414,
-     514940.062
+     95103.633,
+     600078.475,
+     676672.977
     ]
    }
   },
   {
    "part": "FrontLimbHolder#2",
-   "load_case": "dry_765N_6mm",
-   "fe_key": "fsb38a46f0a373fe",
+   "load_case": "dry_844N_7mm",
+   "fe_key": "fs58282070542c3a",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "FEWER-SCREWS' shape pock3_two, 2816.6 mm3 meshed, the saved part 2816.0"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "SCREW-HEADS' shape p7c; every skin node within 0.002 mm of the saved part (docs/cad/CAD-RESYNC-REAR/holder_shape.json)"
    },
    "shape": {
-    "volume_mm3": 2816.1542,
-    "area_mm2": 2295.2143,
+    "volume_mm3": 3580.8035,
+    "area_mm2": 2429.6663,
     "inertia_mm5": [
-     72662.533,
-     453210.549,
-     514940.24
+     95103.618,
+     600078.466,
+     676672.929
     ]
    }
   },
   {
    "part": "FrontLimbHolder#2",
-   "load_case": "latched_765N_6mm",
-   "fe_key": "fsb38a46f0a373fe",
+   "load_case": "latched_844N_7mm",
+   "fe_key": "fs58282070542c3a",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "FEWER-SCREWS' shape pock3_two, 2816.6 mm3 meshed, the saved part 2816.0"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "SCREW-HEADS' shape p7c; every skin node within 0.002 mm of the saved part (docs/cad/CAD-RESYNC-REAR/holder_shape.json)"
    },
    "shape": {
-    "volume_mm3": 2816.1542,
-    "area_mm2": 2295.2143,
+    "volume_mm3": 3580.8035,
+    "area_mm2": 2429.6663,
     "inertia_mm5": [
-     72662.533,
-     453210.549,
-     514940.24
+     95103.618,
+     600078.466,
+     676672.929
     ]
    }
   },
   {
    "part": "FrontLimbHolder#2",
-   "load_case": "shot_765N_6mm",
-   "fe_key": "fsb38a46f0a373fe",
+   "load_case": "shot_844N_7mm",
+   "fe_key": "fs58282070542c3a",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "FEWER-SCREWS' shape pock3_two, 2816.6 mm3 meshed, the saved part 2816.0"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "SCREW-HEADS' shape p7c; every skin node within 0.002 mm of the saved part (docs/cad/CAD-RESYNC-REAR/holder_shape.json)"
    },
    "shape": {
-    "volume_mm3": 2816.1542,
-    "area_mm2": 2295.2143,
+    "volume_mm3": 3580.8035,
+    "area_mm2": 2429.6663,
     "inertia_mm5": [
-     72662.533,
-     453210.549,
-     514940.24
+     95103.618,
+     600078.466,
+     676672.929
     ]
    }
   },
@@ -941,36 +941,36 @@
   {
    "part": "MirrorSliderBody_OutPlateV2#1",
    "load_case": "latched_rear_stop_E40_cock",
-   "fe_key": "41fc07aec8bffb47",
+   "fe_key": "4130e160e638fd45",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "solved on the saved part's export, docs/cad/CAD-RESYNC-BOW/steps"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "solved on docs/cad/CAD-RESYNC-REAR/steps/SliderBody_OutPlateV2.step, his left plate; the right one has a 2.5 thread hole instead of the countersink at the front screw, and a solve of its own shape for the moving picture"
    },
    "shape": {
-    "volume_mm3": 7885.7477,
-    "area_mm2": 10831.3704,
+    "volume_mm3": 7891.9544,
+    "area_mm2": 10833.1895,
     "inertia_mm5": [
-     435126.326,
-     53246672.248,
-     53676542.949
+     435365.15,
+     53348391.918,
+     53778497.306
     ]
    }
   },
   {
    "part": "MirrorSliderBody_OutPlateV2#1",
    "load_case": "moving_cocking_outplate_E40",
-   "fe_key": "9c816fdb9c37f917",
+   "fe_key": "e45aef924f969d84",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "solved on docs/cad/CAD-RESYNC-BOW/steps, the saved plates"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "solved on docs/cad/CAD-RESYNC-REAR/steps/SliderBody_OutPlateV2.step, his left plate; the right one has a 2.5 thread hole instead of the countersink at the front screw, and a solve of its own shape for the moving picture"
    },
    "shape": {
-    "volume_mm3": 7885.7477,
-    "area_mm2": 10831.3704,
+    "volume_mm3": 7891.9544,
+    "area_mm2": 10833.1895,
     "inertia_mm5": [
-     435126.326,
-     53246672.248,
-     53676542.949
+     435365.15,
+     53348391.918,
+     53778497.306
     ]
    }
   },
@@ -1104,217 +1104,217 @@
   },
   {
    "part": "RearLimbHolder#1",
-   "load_case": "dry_fire_5050N_slip",
-   "fe_key": "hp60eb495a81a7e9",
+   "load_case": "dry_fire_nine_in_ten_slip",
+   "fe_key": "hp5822fa758c19b4",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "same holder, drawn with finer facets in this set"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "SCREW-HEADS' shape; 99.6 % of its skin nodes within 0.05 mm of the saved part, one recess edge 0.41 mm off where it carries 35 MPa (docs/cad/CAD-RESYNC-REAR/holder_shape.json)"
    },
    "shape": {
-    "volume_mm3": 12867.4937,
-    "area_mm2": 6277.5975,
+    "volume_mm3": 14938.3808,
+    "area_mm2": 6557.1836,
     "inertia_mm5": [
-     1325019.013,
-     5384136.612,
-     6610061.0
+     1551264.712,
+     6307295.96,
+     7712232.756
     ]
    }
   },
   {
    "part": "RearLimbHolder#1",
    "load_case": "latched_E40_slip",
-   "fe_key": "hpe7767e48ded225",
+   "fe_key": "hpe78466c654a72a",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "same holder, drawn with finer facets in this set"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "SCREW-HEADS' shape; 99.6 % of its skin nodes within 0.05 mm of the saved part, one recess edge 0.41 mm off where it carries 35 MPa (docs/cad/CAD-RESYNC-REAR/holder_shape.json)"
    },
    "shape": {
-    "volume_mm3": 12867.4937,
-    "area_mm2": 6277.5975,
+    "volume_mm3": 14938.3808,
+    "area_mm2": 6557.1836,
     "inertia_mm5": [
-     1325019.013,
-     5384136.612,
-     6610061.0
+     1551264.712,
+     6307295.96,
+     7712232.756
     ]
    }
   },
   {
    "part": "RearLimbHolder#1",
-   "load_case": "shot_154gr_E40_slip",
-   "fe_key": "hpe7767e48ded225",
+   "load_case": "shot_190gr_E37_slip",
+   "fe_key": "hpe78466c654a72a",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "same holder, drawn with finer facets in this set"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "SCREW-HEADS' shape; 99.6 % of its skin nodes within 0.05 mm of the saved part, one recess edge 0.41 mm off where it carries 35 MPa (docs/cad/CAD-RESYNC-REAR/holder_shape.json)"
    },
    "shape": {
-    "volume_mm3": 12867.4937,
-    "area_mm2": 6277.5975,
+    "volume_mm3": 14938.3808,
+    "area_mm2": 6557.1836,
     "inertia_mm5": [
-     1325019.013,
-     5384136.612,
-     6610061.0
+     1551264.712,
+     6307295.96,
+     7712232.756
     ]
    }
   },
   {
    "part": "RearLimbHolder#2",
-   "load_case": "dry_fire_5050N_slip",
-   "fe_key": "hp60eb495a81a7e9",
+   "load_case": "dry_fire_nine_in_ten_slip",
+   "fe_key": "hp5822fa758c19b4",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "same holder, drawn with finer facets in this set"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "SCREW-HEADS' shape; 99.6 % of its skin nodes within 0.05 mm of the saved part, one recess edge 0.41 mm off where it carries 35 MPa (docs/cad/CAD-RESYNC-REAR/holder_shape.json)"
    },
    "shape": {
-    "volume_mm3": 12867.4984,
-    "area_mm2": 6277.5976,
+    "volume_mm3": 14938.3847,
+    "area_mm2": 6557.1838,
     "inertia_mm5": [
-     1325019.502,
-     5384139.034,
-     6610063.817
+     1551265.34,
+     6307297.821,
+     7712235.137
     ]
    }
   },
   {
    "part": "RearLimbHolder#2",
    "load_case": "latched_E40_slip",
-   "fe_key": "hpe7767e48ded225",
+   "fe_key": "hpe78466c654a72a",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "same holder, drawn with finer facets in this set"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "SCREW-HEADS' shape; 99.6 % of its skin nodes within 0.05 mm of the saved part, one recess edge 0.41 mm off where it carries 35 MPa (docs/cad/CAD-RESYNC-REAR/holder_shape.json)"
    },
    "shape": {
-    "volume_mm3": 12867.4984,
-    "area_mm2": 6277.5976,
+    "volume_mm3": 14938.3847,
+    "area_mm2": 6557.1838,
     "inertia_mm5": [
-     1325019.502,
-     5384139.034,
-     6610063.817
+     1551265.34,
+     6307297.821,
+     7712235.137
     ]
    }
   },
   {
    "part": "RearLimbHolder#2",
-   "load_case": "shot_154gr_E40_slip",
-   "fe_key": "hpe7767e48ded225",
+   "load_case": "shot_190gr_E37_slip",
+   "fe_key": "hpe78466c654a72a",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "same holder, drawn with finer facets in this set"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "SCREW-HEADS' shape; 99.6 % of its skin nodes within 0.05 mm of the saved part, one recess edge 0.41 mm off where it carries 35 MPa (docs/cad/CAD-RESYNC-REAR/holder_shape.json)"
    },
    "shape": {
-    "volume_mm3": 12867.4984,
-    "area_mm2": 6277.5976,
+    "volume_mm3": 14938.3847,
+    "area_mm2": 6557.1838,
     "inertia_mm5": [
-     1325019.502,
-     5384139.034,
-     6610063.817
+     1551265.34,
+     6307297.821,
+     7712235.137
     ]
    }
   },
   {
    "part": "RiserLeft#1",
    "load_case": "dry_E37_pins",
-   "fe_key": "e118547e384293da",
+   "fe_key": "a5ff8aa36bc31961",
    "source": {
-    "mesh_set": "px2_2026-12-30",
-    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step, the saved part (right: its mirror image)"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "solved on docs/cad/CAD-RESYNC-REAR/steps/RiserLeft.step, the saved part (right: its mirror image)"
    },
    "shape": {
-    "volume_mm3": 34597.1169,
-    "area_mm2": 17433.9816,
+    "volume_mm3": 34640.4146,
+    "area_mm2": 17403.8943,
     "inertia_mm5": [
-     18126782.325,
-     22163459.465,
-     39525474.665
+     18182498.045,
+     22170094.358,
+     39587708.645
     ]
    }
   },
   {
    "part": "RiserLeft#1",
    "load_case": "latched_E37_pins",
-   "fe_key": "3d79c53193b349fb",
+   "fe_key": "50d505d80d1bc886",
    "source": {
-    "mesh_set": "px2_2026-12-30",
-    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step, the saved part (right: its mirror image)"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "solved on docs/cad/CAD-RESYNC-REAR/steps/RiserLeft.step, the saved part (right: its mirror image)"
    },
    "shape": {
-    "volume_mm3": 34597.1169,
-    "area_mm2": 17433.9816,
+    "volume_mm3": 34640.4146,
+    "area_mm2": 17403.8943,
     "inertia_mm5": [
-     18126782.325,
-     22163459.465,
-     39525474.665
+     18182498.045,
+     22170094.358,
+     39587708.645
     ]
    }
   },
   {
    "part": "RiserLeft#1",
    "load_case": "shot_E37_pins",
-   "fe_key": "f6c9030001393b6a",
+   "fe_key": "f4ecccb2b8f6e02e",
    "source": {
-    "mesh_set": "px2_2026-12-30",
-    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step, the saved part (right: its mirror image)"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "solved on docs/cad/CAD-RESYNC-REAR/steps/RiserLeft.step, the saved part (right: its mirror image)"
    },
    "shape": {
-    "volume_mm3": 34597.1169,
-    "area_mm2": 17433.9816,
+    "volume_mm3": 34640.4146,
+    "area_mm2": 17403.8943,
     "inertia_mm5": [
-     18126782.325,
-     22163459.465,
-     39525474.665
+     18182498.045,
+     22170094.358,
+     39587708.645
     ]
    }
   },
   {
    "part": "RiserRight#1",
    "load_case": "dry_E37_pins",
-   "fe_key": "e118547e384293da",
+   "fe_key": "a5ff8aa36bc31961",
    "source": {
-    "mesh_set": "px2_2026-12-30",
-    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step, the saved part (right: its mirror image)"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "solved on docs/cad/CAD-RESYNC-REAR/steps/RiserLeft.step, the saved part (right: its mirror image)"
    },
    "shape": {
-    "volume_mm3": 34596.9861,
-    "area_mm2": 17434.0649,
+    "volume_mm3": 34640.2882,
+    "area_mm2": 17403.9784,
     "inertia_mm5": [
-     18126713.574,
-     22163346.936,
-     39525290.641
+     18182431.705,
+     22169983.235,
+     39587528.348
     ]
    }
   },
   {
    "part": "RiserRight#1",
    "load_case": "latched_E37_pins",
-   "fe_key": "3d79c53193b349fb",
+   "fe_key": "50d505d80d1bc886",
    "source": {
-    "mesh_set": "px2_2026-12-30",
-    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step, the saved part (right: its mirror image)"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "solved on docs/cad/CAD-RESYNC-REAR/steps/RiserLeft.step, the saved part (right: its mirror image)"
    },
    "shape": {
-    "volume_mm3": 34596.9861,
-    "area_mm2": 17434.0649,
+    "volume_mm3": 34640.2882,
+    "area_mm2": 17403.9784,
     "inertia_mm5": [
-     18126713.574,
-     22163346.936,
-     39525290.641
+     18182431.705,
+     22169983.235,
+     39587528.348
     ]
    }
   },
   {
    "part": "RiserRight#1",
    "load_case": "shot_E37_pins",
-   "fe_key": "f6c9030001393b6a",
+   "fe_key": "f4ecccb2b8f6e02e",
    "source": {
-    "mesh_set": "px2_2026-12-30",
-    "note": "solved on docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step, the saved part (right: its mirror image)"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "solved on docs/cad/CAD-RESYNC-REAR/steps/RiserLeft.step, the saved part (right: its mirror image)"
    },
    "shape": {
-    "volume_mm3": 34596.9861,
-    "area_mm2": 17434.0649,
+    "volume_mm3": 34640.2882,
+    "area_mm2": 17403.9784,
     "inertia_mm5": [
-     18126713.574,
-     22163346.936,
-     39525290.641
+     18182431.705,
+     22169983.235,
+     39587528.348
     ]
    }
   },
@@ -1397,36 +1397,36 @@
   {
    "part": "SliderBody_OutPlateV2#1",
    "load_case": "latched_rear_stop_E40_cock",
-   "fe_key": "41fc07aec8bffb47",
+   "fe_key": "08158abd64daf56e",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "solved on the saved part's export, docs/cad/CAD-RESYNC-BOW/steps"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "solved on docs/cad/CAD-RESYNC-REAR/steps/SliderBody_OutPlateV2.step, his left plate; the right one has a 2.5 thread hole instead of the countersink at the front screw, and a solve of its own shape for the moving picture"
    },
    "shape": {
-    "volume_mm3": 7885.7477,
-    "area_mm2": 10831.3704,
+    "volume_mm3": 7871.1448,
+    "area_mm2": 10825.51,
     "inertia_mm5": [
-     435126.326,
-     53246672.29,
-     53676542.992
+     434538.775,
+     53006695.664,
+     53435990.537
     ]
    }
   },
   {
    "part": "SliderBody_OutPlateV2#1",
    "load_case": "moving_cocking_outplate_E40",
-   "fe_key": "9c816fdb9c37f917",
+   "fe_key": "9751f2d3ef22fab8",
    "source": {
-    "mesh_set": "px2_2026-12-29",
-    "note": "solved on docs/cad/CAD-RESYNC-BOW/steps, the saved plates"
+    "mesh_set": "px2_2027-01-01_rear",
+    "note": "solved on docs/cad/CAD-RESYNC-REAR/steps/SliderBody_OutPlateV2.step, his left plate; the right one has a 2.5 thread hole instead of the countersink at the front screw, and a solve of its own shape for the moving picture"
    },
    "shape": {
-    "volume_mm3": 7885.7477,
-    "area_mm2": 10831.3704,
+    "volume_mm3": 7871.1448,
+    "area_mm2": 10825.51,
     "inertia_mm5": [
-     435126.326,
-     53246672.29,
-     53676542.992
+     434538.775,
+     53006695.664,
+     53435990.537
     ]
    }
   },

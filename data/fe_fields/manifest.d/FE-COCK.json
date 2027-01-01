@@ -24,14 +24,42 @@
     "note": "pivot reaction scales with the midarm force C; ratio_check watches N1/C"
    },
    "not_converged": [],
-   "mirror_parts": [
-    "MirrorSliderBody_OutPlateV2#1"
-   ],
    "peak_to_nearest_vertex": "fe_node",
-   "display_mesh": false,
-   "display_mesh_note": "drawn on the twin vertices: a 2 x 14.5k-triangle display mesh pushed the FE-TEX self-test FE-on/off sample-step ratio from 1.116 (main) to 1.112-1.155 against its 1.15 limit (FE-COCK decision 12)",
+   "display_mesh": true,
+   "display_mesh_note": "CAD-RESYNC-REAR: drawn on the solve's own surface, like the moving picture of the same plate; on the twin's vertices the peak on the slot's edge fell 0.63 mm from the nearest one (FE-COCK decision 12 kept it there for FE-TEX's sample-step budget: read again by this task)",
    "governing_peak_note": "rear slot flank, 136.2 MPa, u 0.30 on 460; three meshes 135, 134, 136 MPa",
    "peak_note": "2027-01-01 plate (08158abd64daf56e): solved on the CAD's own round slot, so the rear flank settles (+1.5 %) and nothing is masked any more; before, the twin's flat facets made it climb"
+  },
+  {
+   "part": "MirrorSliderBody_OutPlateV2#1",
+   "fe_key": "4130e160e638fd45",
+   "body": 0,
+   "load_case": "latched_rear_stop_E40_cock",
+   "case_group": "latched",
+   "load": "lever pivot reaction 313.9 N per plate, slot pins N1 478.3 / N2 -191.1 N at share 0.5 per plate with mu 0.2; E40 rear stop",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows_hand.json)",
+   "source": "CAD-RESYNC-REAR: FE-COCK's rear stop on his right plate of 2027-01-01 in its own shape (2.5 thread hole at the front screw), solved mirrored to the left, docs/cad/CAD-RESYNC-REAR/outplate_solve.py right rearstop. Until then drawn as the left plate's mirror image",
+   "scaling": {
+    "mode": "linear",
+    "channel": "midarm_N",
+    "ref_load_N": 644.2070953841372,
+    "ref_source": "carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK)",
+    "ratio_check": {
+     "other_channel": "slot_front_N",
+     "ref_ratio": 0.7424547784597019,
+     "tol": 0.15
+    },
+    "valid_u_max": 1.0,
+    "note": "pivot reaction scales with the midarm force C; ratio_check watches N1/C"
+   },
+   "not_converged": [],
+   "peak_to_nearest_vertex": "fe_node",
+   "display_mesh": true,
+   "display_mesh_note": "CAD-RESYNC-REAR: drawn on the solve's own surface, like the moving picture of the same plate; on the twin's vertices the peak on the slot's edge fell 0.63 mm from the nearest one (FE-COCK decision 12 kept it there for FE-TEX's sample-step budget: read again by this task)",
+   "governing_peak_note": "rear slot flank, 135.2 MPa, u 0.29 on 460; three meshes 135, 134, 135 MPa",
+   "peak_note": "solved on the CAD's own round slot, last two meshes +0.7 %",
+   "mirror_y": true
   },
   {
    "part": "PlateSliderV3#1",

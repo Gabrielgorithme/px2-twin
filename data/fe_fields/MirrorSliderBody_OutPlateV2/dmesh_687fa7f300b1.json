@@ -1,0 +1,37 @@
+{
+ "format": "px2.fe_dmesh",
+ "version": "1.0",
+ "key": "687fa7f300b1",
+ "part": "MirrorSliderBody_OutPlateV2#1",
+ "mesh_set": "px2_2027-01-01_rear",
+ "glb_sha256": "13f4c9607679082813e36b32f923d7dfdd49ec6d57b921658c19cc1d1a254a17",
+ "mirror_y": true,
+ "n_lite": 8529,
+ "n_full": 34194,
+ "n_tri_lite": 17110,
+ "n_tri_full": 68440,
+ "index_dtype_lite": "u16",
+ "index_dtype_full": "u16",
+ "files": {
+  "pos": "dmesh_687fa7f300b1.pos.f32",
+  "lite": "dmesh_687fa7f300b1.lite.u16",
+  "full": "dmesh_687fa7f300b1.full.u16"
+ },
+ "check": {
+  "open_edges_full": 0,
+  "open_edges_lite": 0,
+  "signed_volume_mm3": 7890.69,
+  "area_twin_mm2": 10833.19,
+  "area_full_mm2": 10832.84,
+  "area_lite_mm2": 10835.87,
+  "area_diff_full_pct": -0.0032,
+  "area_diff_lite_pct": 0.0247,
+  "max_corner_to_twin_mm": 0.024047,
+  "max_midside_edge_offset_mm": 0.114148,
+  "max_curved_midside_to_twin_mm": 0.024565,
+  "max_edge_full_mm": 1.704,
+  "median_edge_full_mm": 0.388,
+  "max_edge_lite_mm": 3.409,
+  "median_edge_lite_mm": 0.776
+ }
+}

@@ -149,6 +149,28 @@ def right():
     d["entries"].insert(i + 1, n)
     p.write_text(json.dumps(d, indent=1, ensure_ascii=text.isascii()) + "\n", encoding="utf-8", newline="\n")
     print(name, st["key"], diff)
+    rear_stop(name)
+
+
+def rear_stop(name):
+    """the rear stop's picture, both outer plates: each on its own solve, drawn on the solve's surface. On the plate's own points the peak (an edge evenly loaded through the thickness) falls between two of them, 0.63 mm off where 0.28 is allowed"""
+    k = {"SliderBody_OutPlateV2#1": J(f"{H}/outplate_rearstop.json")["outplate"], name: J(f"{H}/outplate_rearstop_right.json")["outplate"]}
+    assert all(q["converged"] for q in k.values())
+    p = twin.FIELDS / "manifest.d/FE-COCK.json"
+    text = p.read_text(encoding="utf-8")
+    d = json.loads(text)
+    case = "latched_rear_stop_E40_cock"
+    d["entries"] = [q for q in d["entries"] if q["part"] != name]
+    i, e = next((i, e) for i, e in enumerate(d["entries"]) if e["part"] == "SliderBody_OutPlateV2#1" and e["load_case"] == case)
+    e.pop("mirror_parts", None)
+    e.update(display_mesh=True, display_mesh_note=f"{TASK}: drawn on the solve's own surface, like the moving picture of the same plate; on the twin's vertices the peak on the slot's edge fell 0.63 mm from the nearest one (FE-COCK decision 12 kept it there for FE-TEX's sample-step budget: read again by this task)")
+    n = json.loads(json.dumps(e))
+    q = k[name]
+    n.update(part=name, mirror_y=True, fe_key=q["key"], source=f"{TASK}: FE-COCK's rear stop on his right plate of 2027-01-01 in its own shape (2.5 thread hole at the front screw), solved mirrored to the left, {H}/outplate_solve.py right rearstop. Until then drawn as the left plate's mirror image",
+             governing_peak_note=f"rear slot flank, {q['peak_vm_MPa']} MPa, u {q['u']:.2f} on 460; three meshes " + ", ".join(f"{v[0]:.0f}" for v in q["passes"]) + " MPa", peak_note=f"solved on the CAD's own round slot, last two meshes {q['change_pct']:+.1f} %")
+    d["entries"].insert(i + 1, n)
+    p.write_text(json.dumps(d, indent=1, ensure_ascii=text.isascii()) + "\n", encoding="utf-8", newline="\n")
+    print(name, case, q["key"], q["peak_vm_MPa"])
 
 
 def shapes():

@@ -57,9 +57,9 @@ if __name__ == "__main__":
         P._patch()
         P.plates1217.MESH_SET = "px2_2026-12-29"
         c = P.plates1217.outplate_case_1217()
-        c.update(name="resync_rear_outplate", material="7075-T6", allowable=B.SY, geometry=P.cases()["outplate_station"]["geometry"])
+        c.update(name="resync_rear_outplate" + "_right" * RIGHT, material="7075-T6", allowable=B.SY, geometry=P.cases()["outplate_station"]["geometry"])
         row = B.one("outplate", c)[1]
-        (HERE / "outplate_rearstop.json").write_text(json.dumps({"label": "simulated", "outplate": row}, indent=1) + "\n", encoding="utf-8", newline="\n")
+        (HERE / f"outplate_rearstop{'_right' * RIGHT}.json").write_text(json.dumps({"label": "simulated", "outplate": row}, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(json.dumps(row))
     elif "stations" in sys.argv:
         S = importlib.import_module("stations_outplate1220")
