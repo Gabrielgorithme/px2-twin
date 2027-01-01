@@ -60,6 +60,19 @@ He chose **"B, cleaned up"**: Fusion's 3-axis shape (`docs/tens_topo/tip/fusion/
 - The rest of the bar follows: arm edges, bridge and window in the same language (the window's blob with the tooth is still to be cleaned), one continuous bevel.
 - Order: quick solid, look at it on the bow yourself, redraw, then **one** version to the coordinator with pictures as in `tip/bow_picture.py` (on the bow, close, from below) beside B as it came. Long solves (u 0.85 or less, ringing included) only after his yes.
 
+## Gabriel after comparing both tips in SolidWorks (1 January 2027, about 14:00; it replaces "B, cleaned up" and `swell`)
+**"Keeping B Fusion but 1. Smoothen the sharp red bits 2. Blend it with the existing body : either blend it somehow or re do the study in Fusion for everything at once so it's already blended"**. His two marked pictures: `C:/PX2work/scratch/tip_marks/`.
+- `1_top_ledge.png`: the sharp curved ledge behind the knob, where the top drops to the flat under the cable, over its whole length and out to both sides.
+- `2_underside.png`: the sharp edges on the underside, all round the flat face with the screw seat and down both sides of the tongue that runs back to the arm.
+- His other complaint is the seam: the tip sits on the old arm like a cap, with steps at the sides, top and underside.
+**Coordinator's choice: blend, no new study** (he left it open). A new study gives another rough shape and loses the tip he likes. If the blend can't be made to look right, say so, then the study is next.
+- Start from the raw B as it is in his CAD (`docs/cad/TENS-TIP-CONFIG/fusion_full.step`, on main), not from `swell`: its outline, its sweep and its hollows underneath are what he keeps.
+- One body from the tip to the mount: outline, top, sides and underside run on into the arm with no seam, step or change of bevel; reshape the arm towards the mount as far as that needs. The mount, holes, screw and knob seats and the neighbours' room stay. Window behind the bridge as in `swell` (plain, no tooth).
+- The red edges become soft, broad transitions (a fillet that grows and fades, not a 0.5 mm break). At the ledge mind the cable's room and the knob's seat: round the upper edge, hollow the foot, nothing into the cable. Below: the flat round the screw seat flows into the hollows.
+- No bumps and no dents left over from the mesh: few large surfaces, checked with reflection lines. His mill: 3-axis from above and below, hollows for his 3 mm ball (R1.5 or more, larger where there is room).
+- Before he sees it: the quick checks on one density (plain pull, ringing, the cable's tipping) so that the shape shown can hold; weight is no issue, add metal where a line or the strength needs it. Gap to screw M3x8-1 and to the moving trigger parts over the cycle (the clean one came to 0.50 there, today 1.52).
+- Then one picture to the coordinator: his own two views (close from above behind the knob, straight from below) and one on the bow, raw B beside the blended one. Full solves after his yes; the CAD configuration is a short task of its own.
+
 ## Done when
 The acceptance lines hold.
 

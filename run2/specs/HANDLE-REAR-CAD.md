@@ -22,6 +22,8 @@ Gabriel, 1 January 2027, 13:21, to the picture with the whole change (today agai
 - Key's slot: a 0.03 mm step is inside what his mill does. Measure the saved flanks (one plane, no step above the lip), and write in the milling notes of both grip halves: each flank in one pass, same set-up, no proud step above the lip. If a small relief above the lip (metal set back 0.1 to 0.2, never proud) makes the slot safe against such a step, draw it and say so.
 - The strip is unproven (9 N is a hand estimate, walls 0.33 to 0.5): in the assembly steps, print and try one strip before the two 2 mm holes are drilled, and before the halves are cut if possible.
 
+- **Tensioner first:** Gabriel compared trial tips in PX2 on 1 January and may have left or saved one active. Read the bar's referenced configuration in `PX2` and `A. Handles` before the backup's reading and before you save: it must be `Default` (today's bar). His open PX2 follows the lock's rule: closed without saving only if nothing but assemblies is unsaved and he is not working in it.
+
 ## Done when
 The acceptance lines hold.
 
