@@ -26,7 +26,7 @@ Auditor first: `docs/cad/KNURL-REAL/CHANGE_LOG.md`, `knurl_round.py`, picture `d
 Pass `Up01`, 2 mm long in the border's top corner, has no rod: the other grooves already take all but 0.06 mm3 of it.
 
 ### sketch_quality (left copy; the right has the same sketches)
-Part: editable yes, agent standard yes (it was NO before, for `Surface_Skin` and `Move_KnurlFloor`).
+Every sketch: editable yes, agent standard yes. The whole part, both woods: the tool's default call says NO to both, only because it counts `Surface_Skin`, `Surface_BallPath`, `Curve_Border`, `Curve_Down` and `Curve_Up` as patches: helper surfaces and curves that remove nothing (before: editable yes, agent standard NO, for `Surface_Skin` and `Move_KnurlFloor`). Corrected by the auditor.
 | Sketch | Editable | Agent standard |
 |---|---|---|
 | Sketch_PassBorder, Sketch_PassesDown, Sketch_PassesUp (kept; Pitch now follows the shared value) | yes | yes |
