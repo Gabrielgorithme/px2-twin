@@ -454,6 +454,26 @@
    "audit": "full"
   },
   {
+   "id": "HANDLE-REAR-LOOK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 74,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "The rear of the folding handle reshaped as one: grip halves fill the gap, bow piece blends in (Gabriel 1 January)",
+   "spec": "run2/specs/HANDLE-REAR-LOOK.md",
+   "acceptance": [
+    "Two or three shapes that differ in character handed to the coordinator as STEP with a picture from Gabriel's view, before the long solves; what the bow piece's outer ends carry is stated with its number.",
+    "In the best one the grip halves fill the space under the handle sides with one even seam, the bow piece's outline follows its neighbours; free in all 47 fold positions, not more set-ups than today, every face reached.",
+    "Bow piece and halves u 0.85 or less in the saved load cases, two densities where u is 0.6 or more; old against new picture; sizes ready for a CAD task; his CAD and the twin unchanged."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-TRIM",
    "tier": 2,
    "mode": "auto",

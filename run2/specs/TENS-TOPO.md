@@ -26,6 +26,13 @@ So the machinable version is `outcome_02` redrawn clean: slim curved arms, the t
 **"Weight is not an issue, aesthetics are"** (Gabriel, 10:10): between shapes that hold, the better looking one wins; metal goes where it looks good, and nothing is cut just to save grams. Target u 0.85 as before; arms grow in height before width. Stiffness at the knob against today's bar in the same hold, with what it does to cable tension and draw. The 65 g bar stays as the fallback, one line.
 The picture shows today / `outcome_02` / the machinable one.
 
+## Gabriel on the two redrawn versions (1 January 2027, about 11:00; it replaces "two versions")
+"Both tensioner option look pretty much the same to me, but I don't like the perfect roundness of the know attach point. Since the required strength isn't radially symmetrical have it done not round".
+- **One base from now on: the fuller arms (`tie`),** the stronger of two that look alike to him (coordinator's choice). No more work on `open`.
+- **The arm's end under each knob is no longer a round disc.** Read from the saved solves how the load really goes round the knob (the cables' pull directions over the cycle and in the dry fire, the seat's pressure, the screw's bore), then let the outline follow it: metal where the force runs into the arm and the thin bridge, drawn in on the idle side, arm and end one continuous line with no circle added at its tip. The knob itself, its seat height, bore and countersink stay; the knob's seat stays fully supported, or say what overhangs and what that costs (simulated).
+- It must read as clearly not round from above and from below at a glance, also with the knob on. Same slick, continuous family as the thin bridge and the smooth arm root.
+- **Two or three outlines that differ in character** (for example a drop drawn out along the pull, a faceted or swept end, an end that grows out of the bridge), as quick solids first: STEP to COORDINATOR with one picture from above and below, before long solves. They go on his 3D page. Then the one he picks is solved as in step 3, u 0.85 or less, two set-ups, 15 mm stock, cables and strings clear over the cycle.
+
 ## Done when
 The acceptance lines hold.
 
