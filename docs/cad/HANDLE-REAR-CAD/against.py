@@ -10,7 +10,7 @@ import build123d as b
 import numpy as np
 import pyvista as pv
 import trimesh
-from OCP.BRepTools import BRepTools
+from nanocct.BRepTools import BRepTools
 
 HERE = Path(__file__).resolve().parent
 HOLES = []
