@@ -37,4 +37,4 @@ The redrawn upper woods: `cheek.py`; copies in `C:/PX2work/sw_jobs/HANDLE-REAR-C
 
 ## Which sizes can be changed (tried on copies)
 Yes: `LowFoot_R` 1.8, `Foot_R` 2.8, `TopStart_Y` 19.2, `LowRound_Z` 2.5; halves `PlateEdge_D`, `Under_Edge`, `Hole_D`; woods `PlateEdge_D`.
-**No: the bow piece's `Plate_T`** (9.9 or 10.1 gives errors in `Edge_C_Plate` and the foot rounds; back at 10.0 they go). Open, see the handoff.
+**No: on the bow piece, `Plate_T`, `PlateTop_Z`, `Half_W`, `Half_W_Back`, `Out_Y`, `Out_Y_Back`** and their copies in the end outlines: +/-0.1 gives errors, and the part before this task took them (audit, 1 January). Fix written, not run: `bow_tie.py`. Open, see the handoff.

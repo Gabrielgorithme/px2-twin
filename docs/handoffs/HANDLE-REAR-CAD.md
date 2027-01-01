@@ -1,15 +1,14 @@
 # HANDLE-REAR-CAD: the handle's closed rear and the soft strip are in his CAD
 
-## Result (session 1, 2027-01-01)
-Status: ready, with one open point (bow piece's plate thickness).
-- Saved in his files, 0 errors, 0 warnings: bow piece (R2 corner included), both grip halves, both side woods, new printed strip `HandleSeal`, `A. Handles`, `PX2`, one limb clamp's colour. 262 files compared with the backup: 8 changed, 2 new, the rest identical.
-- **Upper woods redrawn: not accepted** (Gabriel, 15:10). His own stay. The strip fits them.
-- Fold, 47 positions: no new clash except the strip's own squeeze.
-- **Not every spot is within 0.05 / 0.1 of the target.** The change log lists them: mostly intended, but the left half's wood joint (0.9 at one corner) and small areas up to 0.22 on the halves are plain differences.
-- **Open: changing the bow piece's thickness now gives errors; before this task it didn't.** Nothing is wrong at today's 10.0.
-- **The strip is unproven.** Thinnest 0.30. Print and try one before drilling or cutting.
-- The block to buy for the bow piece grows to 50 x 45 x 40: the part is 47 wide, was 41.
-- HANDLE-SKIN starts from `docs/cad/HANDLE-REAR-CAD/step/` (the five parts and the strip, from the saved files).
+## Result (session 2, 2027-01-01)
+Status: needs_human. SolidWorks hangs; the audit's point on the bow piece is **not fixed**. No CAD file was changed in this session.
+- **Hang:** 15:45, `ActivateDoc3` (giving the part its window) on a scratch copy of the saved `HandleBowPiece`, same bytes as his file (571469fa). Still inside that call after 13 min, one core busy, no dialog. Read from the call stack (measured).
+- **Risk, seen once, cause not known:** his own file may hang the same way when he opens it. Since the 15:41 restart the part had only been opened without a window, and that worked each time.
+- Session 1's "equation loop" may have been this hang too; not proven. That script's stack was not read.
+- SolidWorks answers "responding", so the watchdog will not restart it. I did not start it and did not kill it. Winder is retired (`winder_away.json`).
+- **Open: the bow piece is less editable than before this task**, wider than session 1 said: six sizes fail, not one (edit_test table). The shape itself is right at today's sizes.
+- Fix written, **never run**: `docs/cad/HANDLE-REAR-CAD/bow_tie.py`, on a copy, without a window.
+- Rest as session 1 left it: bow piece, both grip halves, both side woods, strip `HandleSeal`, `A. Handles`, `PX2` and one clamp's colour saved with 0 errors. His upper woods stay (redraw not accepted). Strip unproven: print and try one before drilling or cutting.
 
 Look first at: `docs/cards/HANDLE-REAR-CAD_before_after.png`, `docs/cad/HANDLE-REAR-CAD/CHANGE_LOG.md`.
 
@@ -53,7 +52,8 @@ All four: 7075-T6 (SN), 15.848 g, before and after. Only that one file was saved
 | Side woods: `PlateEdge_D` (one size only) | 2.2 -> 2.3 | +1.05 | pass |
 | Bow piece: `LowFoot_R`, `Foot_R` | 2.0 -> 1.8, 3.0 -> 2.8 | -3.95, -7.94 | pass |
 | Bow piece: `TopStart_Y`, `LowRound_Z` | 19.4 -> 19.2, 2.3 -> 2.5 | -4.74, -0.12 | the tool says fail ("did not come back"); by hand it comes back to 0.011 mm3 or better, no error |
-| **Bow piece: `Plate_T`** | 10.0 -> 9.9 or 10.1 | | **fail**, up to three errors |
+| **Bow piece: `Plate_T`, `PlateTop_Z` (Sketch_Plate); `Half_W`, `Half_W_Back` (Boss_Plate); `Out_Y`, `Out_Y_Back` (Boss_Ears)** | each +/-0.1 | | **fail** (found by the audit; the part before this task passed them) |
+| **Bow piece: the same sizes' copies in `Plane_EndBack`, `Sketch_EndFace`, `Sketch_EndBack`** | each +/-0.1 | | **fail** (audit) |
 
 ### patch_audit
 Strip: no "yes" row, five "look" (left/right twins or separate pieces). Halves: no row (2 and 1 comparisons failed in SolidWorks). Woods: two "look", his own. Bow piece: "yes" rows on `Boss_Ears` and the rounds on it, mostly features of 28 and 29 December; I read only the first part of its list.
@@ -69,8 +69,11 @@ Strip: no "yes" row, five "look" (left/right twins or separate pieces). Halves: 
 - Trained tools: not used.
 - They were not needed: the edits are scripts replayed from the copies.
 - So nothing was learned about them here.
-- SW crash: 14:38, `IBody2.GetTessellation` on a copy. Use STEP and mesh outside. SW loop: about 15:32, next section.
+- SW crash: 14:38, `IBody2.GetTessellation` on a copy. Use STEP and mesh outside. SW hang: `ActivateDoc3` on the saved bow piece, 15:45, see Result; the loop at about 15:32 may be the same.
 
 ## Next steps
-1. **Bow piece's `Plate_T`.** Cause as read: `Plate_T@Plane_EndBack` is its own 10.0, not tied to `Plate_T@Sketch_Plate`. Tried on the copy, in one inline script: the equations `"Plate_T@Plane_EndBack" = "Plate_T@Sketch_Plate"` and `"Low_Z@Sketch_EndBack" = "Low_Z@Sketch_EndFace" + 0.2 * "Plate_T@Sketch_Plate"` with `IEquationMgr.Add2(-1, e, True)`, then a forced rebuild. SolidWorks looped for over 8 minutes (job 113) before the copy was saved, so the fix is not proven. Try one equation at a time on a fresh copy, or draw `Plane_EndBack` on the plate's own back face.
-2. Gabriel: print and try one strip (`docs/trigger_hw/bench_sheet.md`, section 10).
+1. Coordinator: restart SolidWorks (job 3 holds only the scratch copy `sw_jobs/HANDLE-REAR-CAD/r2`, nothing of his).
+2. Run `bow_tie.py` (copy ready in `r3`). It adds nine equations one by one, rebuilds and times each, then tries `Plate_T`, `PlateTop_Z` and the half-width at +/-0.1; volume must return to 16 295.14 within 0.05. If equations fail: relations to the plate's edges and back face instead.
+3. Then find out, on a copy and with the coordinator ready to restart, whether the part opens in a window; compare with the backup's older part (copy in `r2_old`). **Do not show the saved part in a window before that.** If only the new one hangs, find the feature; suspects not tested: the conics, `Boss_Ends`.
+4. When both pass: save in his file, then hash in CUT_GATE and the snapshot, STEP, edit_test table, CHANGE_LOG.
+5. Gabriel: print and try one strip (`docs/trigger_hw/bench_sheet.md`, section 10).
