@@ -4799,7 +4799,9 @@ def bg_full_step(settings: dict, st: dict) -> str:
         due = [f for f in (st.get("main_red") or []) if at.get(f) != sha]
         if due and not pc_idle(st):     # a file with nightly-only tests is judged with them, on an idle PC
             due = [f for f in due if f not in nightly_files(settings)]
-        if cyc.get("todo") and due:     # main moved since they were judged: the red files first (a new cycle starts with them)
+        starts = not cyc.get("todo") and sha not in (cyc.get("last_sha"), st.get("green_sha")) and nightly_due(settings, cyc)
+        if due and not starts:          # main moved since they were judged: the red files first, also with no cycle open
+            # (01-01: a false red stood all day, because only an open cycle re-checked it); a new cycle starts with them
             return bg_red_recheck(settings, st, sha, due, abort)
         if settle:
             r = settle_step(settings, st, settle, sha, abort, low)
@@ -5279,7 +5281,8 @@ def worker_settings_file(settings: dict) -> str:
         return [{"type": "command", "command": " ".join([f'"{py}"', "-I", f'"{hd}/{script}"', *args]), "timeout": 30}]
     # post also hands over Gabriel's dashboard messages (12-27), so it follows the long SolidWorks calls and edits too
     post = [{"matcher": "Bash|PowerShell|Edit|Write|MultiEdit|NotebookEdit|mcp__.*", "hooks": hook("pytest_budget.py", "post")}]
-    data = {"hooks": {"PreToolUse": [{"matcher": "Bash|PowerShell", "hooks": hook("pytest_budget.py", "pre")},
+    data = {"disableClaudeAiConnectors": True,        # no mail, drive or other account connector for agents (Gabriel 01-01)
+            "hooks": {"PreToolUse": [{"matcher": "Bash|PowerShell", "hooks": hook("pytest_budget.py", "pre")},
                                      {"matcher": "Edit|Write|MultiEdit|NotebookEdit", "hooks": hook("protect_paths.py")}],
                       "PostToolUse": post, "PostToolUseFailure": post,
                       "Stop": [{"hooks": hook("pytest_budget.py", "stop")}]}}

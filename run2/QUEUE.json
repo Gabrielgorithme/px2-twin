@@ -19,6 +19,11 @@
    "mcp__claude_ai_Superhuman_Mail",
    "mcp__claude_ai_Claude_Docs",
    "mcp__claude-in-chrome",
+   "mcp__claude_ai_Gmail",
+   "RemoteTrigger",
+   "CronCreate",
+   "PushNotification",
+   "SavePlugin",
    "--effort",
    "medium"
   ],
