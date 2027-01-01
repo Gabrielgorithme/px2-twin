@@ -210,6 +210,21 @@ def corner_round(x0, x1, R=2.7):
     return bar - b.Solid.make_cylinder(R, 60, b.Plane((-330, 20 - R, 5.7 + R), x_dir=(0, 1, 0), z_dir=(1, 0, 0)))
 
 
+def meet(M, q, z):
+    """x near -268 where the master and today's metal stand equally far out at height z"""
+    def d(x):
+        h = q.find_intersection_points(b.Axis((x, 40, z), (0, -1, 0)))
+        k = np.linspace(8, 25, 1701)
+        p = np.array([M.at(x, v) for v in k])
+        return min(np.interp(z, p[::-1, 2], p[::-1, 1]) if p[0, 2] > p[-1, 2] else np.interp(z, p[:, 2], p[:, 1]), SIDE_Y) - max(v[0].Y for v in h)
+    lo, hi = -270.5, -267.3
+    for _ in range(14):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if d(m) < 0 else (lo, m)
+    print("   meets his roll at z", round(float(z), 2), "x", round(lo, 2))
+    return lo
+
+
 def parts(M, want, src):
     T = tool(M, SIDE_Y)
     print("tool", [(q.is_valid, round(q.volume)) for q in T])
@@ -223,7 +238,7 @@ def parts(M, want, src):
             d = SIDE_Y - side.center().Y
             if d > .01:
                 q = one(q + b.Solid.extrude(side, b.Vector(0, d, 0)))
-            fill = b.Solid.extrude(inner, b.Vector(0, SIDE_Y - inner.center().Y, 0)) + S.prism_xz([(back(-3), -3), (back(5.7), 5.7), (-292, 5.7), (-292, -3)], inner.center().Y, SIDE_Y)
+            fill = b.Solid.extrude(inner, b.Vector(0, SIDE_Y - inner.center().Y, 0)) + S.prism_xz([(back(-3) + .12, -3), (back(5.7) + .12, 5.7), (-292, 5.7), (-292, -3)], inner.center().Y, SIDE_Y)      # .12: his rear edge stands that far off the bow piece
             q = cut(one(q + fill), T)
             v1, k = q.volume, corner_round(.13, -299.0)              # 1 mm shorter than the metal's, which ends in the cutter's own shape
             q = one(q + k)
@@ -237,7 +252,8 @@ def parts(M, want, src):
             bed = b.Solid.extrude(plane_face(ck, 17.15), b.Vector(0, 8, 0))
             strip = S.prism_xz([(back(-3), -3), (back(5.6), 5.6), (-292, 5.6), (-292, -3)], 10.5, plane_face(ck, 17.15).center().Y)
             hole = b.Solid.make_cylinder(3.752 if s < 0 else 1.652, 20, b.Plane((-272.63, 8, 4.4), x_dir=(1, 0, 0), z_dir=(0, 1, 0)))
-            nose = S.prism_xz([(-283.5, -3), (-283.5, 2.2), (-267.3, 2.2), (-267.3, -3)], 18.0, SIDE_Y) - bed - hole
+            z = np.linspace(-3, -1.5, 7)                              # in front the new skin ends where it meets his Cut_Roll, without a ledge
+            nose = S.prism_xz([(-283.5, -3), (-283.5, 2.2), (-268.7, 2.2)] + [(meet(M, q, k), k) for k in z[::-1]], 18.0, SIDE_Y) - bed - hole
             q = one(q.cut(strip, nose))                              # flat cuts first: today's skin is so close to the new one that a direct cut fails
             for k in (strip, nose):
                 c = max(k.cut(*T).solids(), key=lambda v: v.bounding_box().max.Z)          # not the leftover under the tool's low end

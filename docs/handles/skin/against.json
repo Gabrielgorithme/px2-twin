@@ -3,22 +3,22 @@
  "HandleCheekLeft": {
   "new to today": {
    "added": [
-    0.78,
+    0.79,
     [
-     -305.3,
+     -306.9,
      19.2,
      6.5
     ]
    ],
    "taken": [
-    -0.88,
+    -0.89,
     [
-     -311.6,
-     22.5,
+     -311.9,
+     22.4,
      6.2
     ]
    ],
-   "share of spots over 0.5": 0.0217
+   "share of spots over 0.5": 0.0198
   },
   "today to new": {
    "added": [
@@ -45,20 +45,20 @@
    "added": [
     0.78,
     [
-     -309.9,
+     -305.1,
      -19.3,
      6.5
     ]
    ],
    "taken": [
-    -0.87,
+    -0.88,
     [
      -311.7,
-     -22.4,
-     6.1
+     -22.6,
+     6.2
     ]
    ],
-   "share of spots over 0.5": 0.0256
+   "share of spots over 0.5": 0.0242
   },
   "today to new": {
    "added": [
@@ -77,25 +77,25 @@
      5.5
     ]
    ],
-   "share of spots over 0.5": 0.0383
+   "share of spots over 0.5": 0.0384
   }
  },
  "HandleLeft": {
   "new to today": {
    "added": [
-    0.15,
+    0.18,
     [
-     -304.8,
+     -306.2,
      10.5,
-     2.1
+     2.6
     ]
    ],
    "taken": [
-    -0.73,
+    -0.76,
     [
-     -310.1,
-     19.1,
-     6.4
+     -307.3,
+     19.2,
+     6.5
     ]
    ],
    "share of spots over 0.5": 0.003
@@ -123,11 +123,11 @@
  "HandleRight": {
   "new to today": {
    "added": [
-    0.16,
+    0.18,
     [
-     -305.6,
-     -10.8,
-     2.4
+     -306.1,
+     -10.7,
+     2.6
     ]
    ],
    "taken": [
@@ -138,7 +138,7 @@
      6.5
     ]
    ],
-   "share of spots over 0.5": 0.0038
+   "share of spots over 0.5": 0.0036
   },
   "today to new": {
    "added": [

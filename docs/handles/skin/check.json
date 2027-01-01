@@ -152,35 +152,35 @@
    "kink at the seam, deg: most, mean, middle value": [
     0.02,
     0.01,
-    0.01
+    0.0
    ],
    "turn from one side to the other, deg: most, mean": [
     0.98,
     0.57
    ],
    "step mm: most, mean": [
-    0.002,
+    0.003,
     0.001
    ],
    "most turn at": [
-    -293.0,
-    17.0,
-    -2.8
+    -294.0,
+    16.9,
+    -2.2
    ]
   },
   "bow piece to upper wood": {
    "stations": 13,
    "kink at the seam, deg: most, mean, middle value": [
-    0.19,
-    0.07,
-    0.05
+    0.25,
+    0.12,
+    0.11
    ],
    "turn from one side to the other, deg: most, mean": [
     1.05,
-    0.8
+    0.83
    ],
    "step mm: most, mean": [
-    0.004,
+    0.003,
     0.001
    ],
    "most turn at": [
@@ -270,7 +270,7 @@
    ],
    "4": [
     0.42,
-    5.29
+    5.3
    ],
    "6": [
     3.46,
@@ -301,14 +301,14 @@
  "HandleCheekLeft: straight through along the width, first wall": {
   "spots both have": 3587,
   "only today": 29,
-  "only new": 8,
+  "only new": 6,
   "thinnest today, 1 % and 5 % of spots": [
    0.76,
    2.74
   ],
   "thinnest new, 1 % and 5 %": [
    0.81,
-   2.68
+   2.69
   ],
   "most lost": [
    -3.08,
