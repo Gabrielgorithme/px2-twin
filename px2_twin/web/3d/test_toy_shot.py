@@ -216,6 +216,7 @@ TIMELINE_JS = r"""(async (gr, ea) => {
     for (const k of sc) o[k] = s.scalars[k] ? s.scalars[k].value : null;
     o.nock_x = s.shapes.string_primary_left ? s.shapes.string_primary_left.points_B[0][0] : null;
     o.cam_x = s.poses.cam_left.origin_B[0]; o.cam_y = s.poses.cam_left.origin_B[1];
+    o.string = s.shapes.string_primary_left ? s.shapes.string_primary_left.points_B : null;
     return o;
   });
   return { point, rows, row: p.shot && p.shot.row ? { v: p.shot.row.v_bolt_mps, t_exit: p.shot.row.t_exit_ms, eff: p.shot.row.efficiency, KE: p.shot.row.KE_bolt_J } : null, bolt: p.shot && p.shot.bolt_gr, ea: p.shot && p.shot.ea_kN };
@@ -367,8 +368,12 @@ def test_play_shot(twin_server):
                 return {{ Tp_N: g('Tp_N'), Ts_N: g('Ts_N'), beta_mm: g('beta_mm'), cam_phi_deg: g('cam_phi_deg'), limb_tip_deg: g('limb_tip_deg'),
                   v_nock_mps: g('v_nock_mps'), v_bolt_mps: g('v_bolt_mps'), bolt_x_B: g('bolt_x_B'), nock_x: s.shapes.string_primary_left.points_B[0][0],
                   cam_x: s.poses.cam_left.origin_B[0], cam_y: s.poses.cam_left.origin_B[1], prov: s.scalars.Tp_N.provenance, basis: s.scalars.Tp_N.basis,
+                  string: s.shapes.string_primary_left.points_B,
                   blend: PX2V.toy.shot().last.blend }}; }})()""")
             assert s["prov"] == "simulated" and s["basis"] == "shot_dynamics, replayed" and s["blend"] is None
+            # the drawn string, round the nut's jaws and then straight, point by point as the timeline draws it (STRING-JAW)
+            assert len(s["string"]) == len(r["string"]), (r["t"], s["string"], r["string"])
+            assert np.abs(np.subtract(s["string"], r["string"])).max() <= 0.05, (r["t"], s["string"], r["string"])
             d = {}
             for k in units:
                 if r[k] is None:

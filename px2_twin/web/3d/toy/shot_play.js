@@ -21,7 +21,8 @@
 //   the ring-down to the rest state; dry fire the same, DRYFIRE-RING: its run goes on past brace to the settle test).
 
 import { shotTables, replay, bowAt } from "./replay.js";
-import { drawnGeo, blendGeo, setShotSample, BASIS } from "./shot_live.js";
+import { drawnGeo, blendGeo, setShotSample, jawWeight, BASIS } from "./shot_live.js";
+import { replayTables, replayAt } from "./trigger.js";
 
 export const SETTLE_WALL_S = 0.8; // wall time of the display blend to rest at the end of a run
 export const FRAME_MAX_S = 2; // the most wall time one frame adds to the shot's clock (a long freeze must not skip the launch)
@@ -51,14 +52,35 @@ export function sampleGeo(q) {
 // The build's constants of the drawn shot, from the timeline's own first shot sample (t = 0: the nock at the latched
 // string x; its z, the nock kink, the track z levels and the cable post are what cycle_adapters draws the shot with)
 export function shotConstants(payload, limbs) {
-  const q = (payload.samples || []).filter((s) => (s.phase === "launch" || s.phase === "after_shot") && typeof s.scalars?.time_s?.value === "number")
-    .sort((a, b) => a.scalars.time_s.value - b.scalars.time_s.value)[0];
+  const shot = (payload.samples || []).filter((s) => (s.phase === "launch" || s.phase === "after_shot") && typeof s.scalars?.time_s?.value === "number")
+    .sort((a, b) => a.scalars.time_s.value - b.scalars.time_s.value), q = shot[0];
   if (!q) return null;
+  // the sim's own line (nock centre, nock kink, cam) is drawn once the nut's jaws let the string go (STRING-JAW): the kink from there
+  const line = shot.map((s) => s.shapes.string_primary_left.points_B).find((p) => p.length === 3);
+  if (!line) return null;
   const sp = q.shapes.string_primary_left.points_B, cb = q.shapes.cable_secondary_left.points_B;
   return {
-    t0_s: q.scalars.time_s.value, xLatched: sp[0][0], zNock: sp[0][2], kinkY: sp[1][1], zPrimary: sp[2][2],
+    t0_s: q.scalars.time_s.value, xLatched: sp[0][0], zNock: sp[0][2], kinkY: line[1][1], zPrimary: line[2][2],
     zCable: cb[0][2], post: [cb[0][0], cb[0][1]], zAxle: q.poses.cam_left.origin_B[2], limbs,
     src: "the timeline's first shot sample (cycle_adapters: nock_B at t = 0 = shot_dynamics' latched string x; z levels, kink, cable post)",
+  };
+}
+
+// STRING-JAW: what the nut's jaws do to the drawn string, from the pack's own release (nut and string travel, the horn's table)
+export function jawsOf(release) {
+  if (!release?.horn_x_mm) return null;
+  const R = replayTables(release), H = release.horn_x_mm, n = H.length;
+  const horn = (a) => {
+    if (a <= H[0][0]) return H[0][1];
+    if (a >= H[n - 1][0]) return H[n - 1][1];
+    let i = 0;
+    while (H[i + 1][0] <= a) i++;
+    return H[i][1] + ((H[i + 1][1] - H[i][1]) * (a - H[i][0])) / (H[i + 1][0] - H[i][0]);
+  };
+  const clear = replayAt(R, release.events.string_clear_ms).string_x - R.sx[0]; // string travel where the nut lets it go
+  return (nockX, xLatched, t) => {
+    const k = jawWeight(nockX - xLatched, clear);
+    return k > 0 ? { k, x: Math.min(nockX, xLatched + horn(replayAt(R, t * 1e3).nut_open)) } : null;
   };
 }
 
@@ -78,7 +100,7 @@ export function preparePack(pack, C) {
   const dry = pack.manifest.mode !== "bolt";
   const row = pack.headline.row;
   return {
-    pack, R, ev, G, xFront, dry, row, bolt: dry ? null : pack.manifest.bolt_gr, ea: pack.manifest.ea_kN,
+    pack, R, ev, G, xFront, jaws: jawsOf(pack.release), dry, row, bolt: dry ? null : pack.manifest.bolt_gr, ea: pack.manifest.ea_kN,
     tTaut_s: (ev.taut?.t_ms ?? row.t_first_taut_ms ?? 0) * 1e-3, endBal03_ms: ev.end_bal03?.t_ms ?? row.t_end_ms, tEnd_s: R.t1,
     src: `toy pack part=shot ${dry ? "dry fire" : `${pack.manifest.bolt_gr} gr`}, EA ${pack.manifest.ea_kN} kN (shot_dynamics ${pack.manifest.sim_versions?.shot_dynamics || ""} + ringdown)`,
   };
@@ -336,6 +358,7 @@ export class ShotPlay {
       g = blendGeo(g0, this.restGeo, w);
       blend = { kind: P.dry ? "dry_settle" : "settle", w, text: P.dry ? `display blend to rest ${w.toFixed(3)}: the dry fire's run ends (${(P.tEnd_s * 1e3).toFixed(1)} ms) -> the rest state (not a sim; hits on parts not modelled)` : `display blend to rest ${w.toFixed(3)}: the ring-down's end (${(P.tEnd_s * 1e3).toFixed(1)} ms) -> the rest state (not a sim)` };
     }
+    g.jaw = run.phase === "run" && P.jaws ? P.jaws(g.nock_x, P.G.xLatched, t) : null;
     setShotSample(live, t, r, b, g, P.G, { src: P.src, bolt: P.dry ? null : P.bolt, blend: blend?.text, launchEnd_s: P.pack.bow_launch?.until_s });
     this.last = { t, r, b, g, g0, blend };
     return this.last;
