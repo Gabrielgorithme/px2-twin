@@ -551,19 +551,75 @@
    "audit": "full"
   },
   {
+   "id": "HANDLE-SKIN-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 74,
+   "deps": [
+    "HANDLE-SKIN"
+   ],
+   "dep_reason": {
+    "HANDLE-SKIN": "sizes and target solids"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The handle's clean skin in SolidWorks (Gabriel 1 January, after seeing it in 3D)",
+   "spec": "run2/specs/HANDLE-SKIN-CAD.md",
+   "acceptance": [
+    "Backup made and checked; upper woods, metal strip and bow piece ends cut from one clean surface, within 0.05 mm (metal) or 0.1 mm (wood) of their target solids; no kink, pinch or wave in the stripes on the bow, worst spot shown.",
+    "The bow rebuilds with 0 errors and 0 new warnings, handle down, half way and folded; no new clash; nothing else changed; what stays editable is stated.",
+    "One before / after picture from SolidWorks, stripes included."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "SCREW-HEADS-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 72,
+   "deps": [
+    "SCREW-HEADS",
+    "HANDLE-SKIN-CAD"
+   ],
+   "dep_reason": {
+    "SCREW-HEADS": "the sizes",
+    "HANDLE-SKIN-CAD": "has the bow open and saves it"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The sunk screw heads in SolidWorks, all three places (Gabriel 1 January)",
+   "spec": "run2/specs/SCREW-HEADS-CAD.md",
+   "acceptance": [
+    "Backup made and checked; front limb holder, rear limb holder and the bow body's front screw as in docs/screws/SIZES.md, drawn in the existing sketches; every head at or under its surface, measured.",
+    "The bow rebuilds with 0 errors and 0 new warnings; no clash; keys reach; nothing else changed.",
+    "Screw, shopping and cut lists and the press test line agree with the parts; one before / after picture."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-REAR",
    "tier": 2,
    "mode": "auto",
    "needs_sw": "edit",
    "priority": 71,
    "deps": [
-    "HANDLE-REAR-CAD"
+    "HANDLE-REAR-CAD",
+    "HANDLE-SKIN-CAD",
+    "SCREW-HEADS-CAD"
    ],
    "dep_reason": {
-    "HANDLE-REAR-CAD": "the saved parts"
+    "HANDLE-REAR-CAD": "the saved parts",
+    "HANDLE-SKIN-CAD": "changes the same handle parts: one read for both",
+    "SCREW-HEADS-CAD": "changes the limb holders: one read for all"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py px2_twin/effort/test_effort.py",
-   "title": "The new rear of the handle reaches the twin",
+   "title": "The new rear of the handle, its clean skin and the sunk screws reach the twin",
    "spec": "run2/specs/CAD-RESYNC-REAR.md",
    "acceptance": [
     "cad_stale clean, no picture marked older shape for the changed handle parts; their Effort rows on the saved shape; the strip shown and moving with the lower handle.",
@@ -624,12 +680,12 @@
    "deps": [
     "HANDLE-REAR-LOOK",
     "HANDLE-REAR-CAD",
-    "HANDLE-SKIN"
+    "HANDLE-SKIN-CAD"
    ],
    "dep_reason": {
     "HANDLE-REAR-LOOK": "may change the grip's wood",
     "HANDLE-REAR-CAD": "changes the same wood parts",
-    "HANDLE-SKIN": "may redraw the same wood"
+    "HANDLE-SKIN-CAD": "changes the same wood parts"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
    "title": "The wood's knurling drawn as the ball end mill cuts it (Gabriel 1 January, very low priority)",

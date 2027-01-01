@@ -3,7 +3,10 @@
 ## Why
 HANDLE-REAR-CAD changes seven handle parts and adds the soft strip `HandleSeal`. The twin shows the old shapes.
 
+Added 1 January, 16:45: HANDLE-SKIN-CAD (clean skin) and SCREW-HEADS-CAD (sunk screws, 1 mm thicker limb holders) go first; this task reads all three at once.
+
 ## Inputs to use, not re-derive
+- `docs/handoffs/HANDLE-SKIN-CAD.md`, `docs/handoffs/SCREW-HEADS-CAD.md`; the holders' stress pictures from `docs/screws/`.
 - `docs/handoffs/HANDLE-REAR-CAD.md`, `docs/handoffs/TENS-TIP-CONFIG.md`, `docs/handoffs/CAD-RESYNC-TRIM.md` (how the last read was done).
 
 ## Steps
@@ -19,7 +22,7 @@ The acceptance lines hold.
 - Size: 2 agent-hours. Test budget: 20 min. Memory class: heavy. needs_sw: edit. Audit tier hint: full.
 
 ## Depends on
-- HANDLE-REAR-CAD (the saved parts)
+- HANDLE-REAR-CAD, HANDLE-SKIN-CAD, SCREW-HEADS-CAD (the saved parts)
 
 ## Out of scope; stop and park if
 New studies. A shape change that nobody made on purpose.
