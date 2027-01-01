@@ -3,10 +3,13 @@ Part origin: frame B (-300, -0.05, -3.474): on the grip halves' level top, in th
 Two configurations: InBow = pressed shut as it sits in the bow, Print = free, the outer lips 0.1 higher (Squeeze). state["seal_out"]: folder to save in."""
 import numpy as np
 exec(open(r"C:/PX2work/wt2/w6/docs/cad/HANDLE-REAR-CAD/lib.py", encoding="utf-8").read())
-SQ = 0.1
-TAN = math.tan(math.radians(6.8))
-ZB = lambda x: TAN * (x - 39.85)                                     # the grip half's top edge under the side plates: falls 6.8 degrees to the rear
-NOSE = 1.55                                                          # round of the side plates' lower front corner
+import importlib
+import sys
+H_ = W6 + "/docs/cad/HANDLE-REAR-CAD"
+if H_ not in sys.path:
+    sys.path.insert(0, H_)
+import seal_shape as H
+importlib.reload(H)
 for x_ in [cast(v, "IModelDoc2") for v in swApp.GetDocuments() or ()]:
     if not x_.GetPathName():
         activate(x_)
@@ -15,42 +18,171 @@ for x_ in [cast(v, "IModelDoc2") for v in swApp.GetDocuments() or ()]:
             sm_.InsertSketch(False)
         swApp.CloseDoc(x_.GetTitle())
 d = activate(cast(swApp.NewDocument(swApp.GetUserPreferenceStringValue(C.swDefaultTemplatePart), 0, 0, 0), "IModelDoc2"))
+d.Extension.SetUserPreferenceInteger(C.swUnitSystem, 0, C.swUnitSystem_MMGS)
 SIDE, FACE, TOP = plane_facing(d, "y"), plane_facing(d, "x"), plane_facing(d, "z")
-XZ = lambda y=0.0, **k: {n: (v[0], y, v[1]) for n, v in k.items()}
-YZ = lambda x=0.0, **k: {n: (x, v[0], v[1]) for n, v in k.items()}
-XY = lambda **k: {n: (v[0], v[1], 0.0) for n, v in k.items()}
-stop = state.get("seal_stop")
+RISE = []                                                            # (dimension, sketch, closed value signed): rises by Squeeze
+WHY = "place in the part, from the table seal_shape.py"
 
 
-def poly(*n):
-    """closed chain of lines through the named points: {"L1": ("line", a, b), ...}"""
-    return {"%s_%s" % (a, b): ("line", a, b) for a, b in zip(n, n[1:] + n[:1])}
+def outline(name, plane, ax, at, pts, start=None, ref=None):
+    """closed outline from the table: points that share a place are tied, places come from the origin (or a point of another sketch), sizes from the length of straight edges"""
+    P3 = {k: ((v[0], at, v[1]) if ax == "xz" else (at, v[0], v[1])) for k, v in pts.items()}
+    k = list(pts)
+    ent = {"%s_%s" % (a, b): ("line", a, b) for a, b in zip(k, k[1:] + k[:1])}
+    rel, dims, why, o, rf, had = [], {}, {}, start or (0, 0), "Ref" if ref else "O", set()
+    for j, c in ((0, ax[0]), (1, "z")):
+        up = lambda n: len(pts[n]) > 2 and j == 1
+        grp = {}
+        for n in k:
+            grp.setdefault((round(pts[n][j], 3), up(n)), []).append(n)
+        for g in grp.values():
+            rel += [("same_" + c, g[0], n) for n in g[1:]]
+
+        def give(dn, spec, w):
+            dims[dn] = (*spec, abs(w))
+            if abs(round(w / .05) * .05 - w) > 1e-6:
+                why[dn] = WHY
+        todo, put = [], set()
+        if j == 1:
+            for n, e, f in H.PARALLEL.get(name[7:], ()):
+                rel.append(("parallel", e, f))
+                grp.pop((round(pts[n][1], 3), up(n)))
+        for key, g in grp.items():
+            w = round(key[0] - o[j], 3)
+            if w == 0:
+                rel.append(("same_" + c, rf, g[0]))
+                put |= set(g)
+            else:
+                todo.append((key, g, w))
+        while todo:
+            hit = next(((t, e, n) for t in todo if not t[0][1] for e, (_, p, q) in ent.items() for m, n in ((p, q), (q, p)) if n in t[1] and m in put and not up(m) and pts[p][1 - j] == pts[q][1 - j]), None)
+            if hit:                                                  # a straight edge reaches a place that is set already: its length is the size
+                t, e, n = hit
+                give(n + "_L" if j == 0 else n + "_H", ("len", e), t[0][0] - pts[next(m for m in ent[e][1:] if m != n)][j])
+            else:                                                    # from the origin, on a point that has no other dimension yet where there is one
+                t = todo[0]
+                n = next((n for n in t[1] if n not in had), t[1][0])
+                dn = "%s_%s" % (n, c.upper())
+                give(dn, (c, rf, n), t[2])
+                had.add(n)
+                if t[0][1]:
+                    RISE.append((dn, name, t[2]))
+            put |= set(t[1])
+            todo.remove(t)
+    SK(name, plane, P3, ent, rel, dims, refs={"Ref": ref} if ref else None, why=why)
 
 
-def lip(name, plane, P, n_axis, edge, sign, ref=None):
-    """the strip's section: sheet 0.33 on the grip; 1.2 in from the edge a 0.12 rib lifts the outer lip, whose tip stands Squeeze above the seam"""
-    q = {"e": (0, 0), "t": (0, .07), "T": (0, .47), "R": (1.2, .45), "S": (1.7, .33), "I": (4, .33), "i": (4, 0), "r": (1.2, 0), "k": (1.2, .12)}
-    pt = lambda a, z: (edge + sign * a, P, z) if n_axis == "x" else (P, edge + sign * a, z)
-    A = {k: pt(*v) for k, v in q.items() if k != "e"}
-    al = "along_x" if n_axis == "x" else "along_y"
-    ax = n_axis
-    return SK(name, plane, A, poly("t", "T", "R", "S", "I", "i", "r", "k"),
-              [("along_z", "t_T"), (al, "S_I"), ("along_z", "I_i"), (al, "i_r"), ("along_z", "r_k"), ("same_" + ax, "r", "R"), ("same_z", "O", "r")],
-              {"Edge": (ax, "O", "t", abs(edge)), "Tip_Under": ("z", "O", "t", .07), "Tip_T": ("len", "t_T", .4), "Lip_L": (ax, "t", "k", 1.2), "Rib_H": ("len", "r_k", .12), "Rib_Top": ("z", "O", "R", .45), "Ramp_L": (ax, "R", "S", .5), "Sheet_T": ("len", "I_i", .33), "Band_W": (ax, "t", "I", 4)},
-              why={"Rib_H": "a little more than one print layer"})
+PL = {}
 
 
-def ext(sk, name, depth, dn="Width", **k):
-    done(extrude_named(d, sk, name, depth, dn, **k))
+def plane_at(ax, v):
+    """SIDE or FACE itself, or a plane beside it, drawn once"""
+    if (ax, v) not in PL:
+        n = "Plane_%s%s" % ("Y" if ax == "y" else "X", ("%g" % abs(v)).replace(".", "_") + ("R" if v < 0 and ax == "y" else ""))
+        plane_named(d, n, SIDE if ax == "y" else FACE, abs(v), flip=v < 0, offset_name="Place")
+        PL[ax, v] = n
+    return PL[ax, v]
+
+
+def boxed(name, t):
+    ax, a, e, o = t
+    outline("Sketch_" + name, plane_at("y" if ax == "xz" else "x", a), ax, a, o)
+    done(extrude_named(d, "Sketch_" + name, "Boss_" + name, round(abs(e - a), 3), "Width", toward=("+" if e > a else "-") + ("y" if ax == "xz" else "x")))
+
+
+def sweep(name, prof, pth):
+    d.ClearSelection2(True)
+    x = cast(d.Extension, "IModelDocExtension")
+    assert x.SelectByID2(prof, "SKETCH", 0, 0, 0, False, 1, None, 0) and x.SelectByID2(pth, "SKETCH", 0, 0, 0, True, 4, None, 0)
+    f = cast(d.FeatureManager, "IFeatureManager").InsertProtrusionSwept4(False, False, 0, False, False, 0, 0, False, 0, 0, 0, 0, True, True, True, 0, False, False, 0, 0)
+    assert f is not None, ("sweep refused", name, whats_wrong(d))
+    cast(f, "IFeature").Name = name
+    d.ClearSelection2(True)
+    print("%5.1f s" % (time.time() - T0), name, mass(d)["volume_mm3"], len(bodies(d)), rebuild(d))
+
+
+def rim_path(x0, s):
+    R_ = H.RIM
+    t = math.radians(R_["Front_A"])
+    P = {"s": (x0, R_["Edge_Y"] + (x0 - R_["Front_X"]) * math.tan(t)), "a": (R_["Front_X"], R_["Edge_Y"])}
+    x, y, t = *P["a"], math.pi + t
+    for R, xn, m, n in ((R_["Arc1_R"], R_["Arc1_X"], "A", "b"), (R_["Arc2_R"], R_["Arc2_X"], "B", "c"), (R_["Arc3_R"], R_["Arc3_X"], "C", "e"), (R_["Arc4_R"], None, "D", "f")):
+        cx, cy = x - math.sin(t) * R, y + math.cos(t) * R
+        t = math.pi - math.asin((xn - cx) / R) if xn else 2 * math.pi - math.acos((cy - R_["End_Y"]) / R)
+        x, y = cx + math.sin(t) * R, cy - math.cos(t) * R
+        P[m], P[n] = (cx, cy), (x, y)
+    P["u"] = (P["s"][0] - 15, P["s"][1])
+    return {k: (v[0], s * v[1], 0.0) for k, v in P.items()}
 
 
 with quiet():
-    # ---- round the side woods: one sweep a side along the visible edge
-    for s, tag, x0 in ((1, "Left", 26.25), (-1, "Right", 39.8)):
-        t0 = math.tan(math.radians(2.65))
-        y0 = 22.1 + (x0 - 25.55) * t0
-        SK("Sketch_Path" + tag, TOP, XY(s=(x0, s * y0), a=(25.55, s * 22.1), b=(17.5, s * 21.25), c=(11.5, s * 19.4), e=(7.75, s * 16.2), f=(4.6, s * 9.25), A=(29, s * -51.8), B=(19.6, s * .4), C=(15.1, s * 10.1), D=(24, s * 6.6)),
-           {"Front": ("line", "s", "a"), "Arc1": ("arc", "A", "a", "b", "ccw" if s > 0 else "cw"), "Arc2": ("arc", "B", "b", "c", "ccw" if s > 0 else "cw"), "Arc3": ("arc", "C", "c", "e", "ccw" if s > 0 else "cw"), "Arc4": ("arc", "D", "e", "f", "ccw" if s > 0 else "cw"), "Level": ("c-line", "O", "u")} | {},
+    K = H.CREST
+    C_, R_, r_, Z0 = (K["Centre_X"], K["Centre_Z"]), K["Crest_R"], K["Hollow_R"], K["Level_Z"]
+    zc = Z0 + r_
+    xc = C_[0] + math.sqrt((R_ + r_) ** 2 - (zc - C_[1]) ** 2)
+    Tt = tuple(C_[i] + ((xc, zc)[i] - C_[i]) * R_ / (R_ + r_) for i in (0, 1))
+    xe, Y = K["End_X"], K["Edge_Y"]
+    SK("Sketch_PathCrest", plane_at("y", Y), XZ(Y, s=(K["Start_X"], Z0), h=(xc, Z0), H=(xc, zc), t=Tt, C=C_, e=(xe, C_[1] + math.sqrt(R_ ** 2 - (xe - C_[0]) ** 2))),
+       {"Level": ("line", "s", "h"), "Hollow": ("arc", "H", "h", "t", "ccw"), "Crest": ("arc", "C", "t", "e", "cw")}, [("along_x", "Level")] + chain("Level", "Hollow", "Crest"),
+       {"Start_X": ("x", "O", "s", K["Start_X"]), "Level_Z": ("z", "O", "s", Z0), "Hollow_R": ("rad", "Hollow", r_), "Crest_R": ("rad", "Crest", R_), "Centre_X": ("x", "O", "C", -C_[0]), "Centre_Z": ("z", "O", "C", -C_[1]), "End_X": ("x", "O", "e", -xe)})
+    outline("Sketch_LipCrest", plane_at("x", K["Start_X"]), "yz", K["Start_X"], {k: (Y - v[0], Z0 + v[1], *v[2:]) for k, v in H.TONGUE.items()}, start=(Y, Z0), ref=sk_point(d, "Sketch_PathCrest", (K["Start_X"], Y, Z0)))
+    sweep("Sweep_Crest", "Sketch_LipCrest", "Sketch_PathCrest")
+    for n, t in H.LINKS.items():
+        boxed(n, t)
+    at, y0 = [(x, C_[1] + math.sqrt(H.SNAP_REACH ** 2 - (x - C_[0]) ** 2)) for x in H.SNAP_REAR_X], 7.8
+    SK("Sketch_Snaps", plane_at("y", y0), XZ(y0, C=C_, p0=at[0], p1=at[1], p2=H.SNAP_FRONT), {"Reach0": ("c-line", "C", "p0"), "Reach1": ("c-line", "C", "p1"), "Snap0": ("circle", "p0", 2), "Snap1": ("circle", "p1", 2)}, [("equal", "Snap0", "Snap1")],
+       {"Snap_D": ("dia", "Snap0", 2), "Centre_X": ("x", "O", "C", -C_[0]), "Centre_Z": ("z", "O", "C", -C_[1]), "Reach": ("len", "Reach0", H.SNAP_REACH), "Reach_Front": ("len", "Reach1", H.SNAP_REACH), "Rear_X": ("x", "O", "p0", -at[0][0]), "Front_X": ("x", "O", "p1", -at[1][0])})
+    done(extrude_named(d, "Sketch_Snaps", "Boss_Snaps", .75, "Width", toward="+y"))
+    pt, en, rl, dm = {"C": C_}, {}, [], {"Centre_X": ("x", "O", "C", -C_[0]), "Centre_Z": ("z", "O", "C", -C_[1])}
+    for i, p in enumerate(at):
+        e = [(p[j] - C_[j]) / H.SNAP_REACH for j in (0, 1)]
+        tt = (-e[1], e[0])
+        at_ = lambda u, v: tuple(p[j] + tt[j] * u + e[j] * v for j in (0, 1))
+        pt.update({"m%d" % i: p, "a%d" % i: at_(-.75, 0), "b%d" % i: at_(.75, 0), "c%d" % i: at_(.75, 1.55), "e%d" % i: at_(-.75, 1.55)})
+        en.update({"Axis%d" % i: ("c-line", "C", "m%d" % i), "Low%d" % i: ("line", "a%d" % i, "b%d" % i), "Side%d" % i: ("line", "b%d" % i, "c%d" % i), "Top%d" % i: ("line", "c%d" % i, "e%d" % i), "Back%d" % i: ("line", "e%d" % i, "a%d" % i)})
+        rl += [("midpoint", "m%d" % i, "Low%d" % i), ("perpendicular", "Low%d" % i, "Axis%d" % i), ("parallel", "Side%d" % i, "Axis%d" % i), ("parallel", "Back%d" % i, "Axis%d" % i), ("parallel", "Top%d" % i, "Low%d" % i)]
+        dm.update({"Reach%d" % i: ("len", "Axis%d" % i, H.SNAP_REACH), "Peg%d_X" % i: ("x", "O", "m%d" % i, -p[0]), "Neck%d_W" % i: ("len", "Low%d" % i, 1.5), "Neck%d_L" % i: ("len", "Side%d" % i, 1.55)})
+    SK("Sketch_Necks", plane_at("y", y0), XZ(y0, **pt), en, rl, dm)
+    done(extrude_named(d, "Sketch_Necks", "Boss_Necks", .75, "Width", toward="+y"))
+    SK("Sketch_SnapFront", plane_at("y", y0), XZ(y0, p=H.SNAP_FRONT), {"Snap": ("circle", "p", 2)}, [], {"Snap_D": ("dia", "Snap", 2), "Snap_X": ("x", "O", "p", H.SNAP_FRONT[0]), "Snap_Z": ("z", "O", "p", -H.SNAP_FRONT[1])})
+    done(extrude_named(d, "Sketch_SnapFront", "Boss_SnapFront", 1.3, "Width", toward="+y"))
+    d.ClearSelection2(True)
+    assert len(bodies(d)) == 1 and d.Extension.SelectByID2(SIDE, "PLANE", 0, 0, 0, False, 2, None, 0)
+    sd_ = cast(d.SelectionManager, "ISelectionMgr").CreateSelectData()
+    sd_.Mark = 256
+    assert cast(bodies(d)[0], "IBody2").Select2(True, sd_)
+    f_ = cast(d.FeatureManager, "IFeatureManager").InsertMirrorFeature2(True, False, False, False, 0)
+    assert f_ is not None, "mirror refused"
+    cast(f_, "IFeature").Name = "Mirror_Rear"
+    d.ClearSelection2(True)
+    print("Mirror_Rear", mass(d)["volume_mm3"], len(bodies(d)), rebuild(d))
+    for s, tag in ((1, "Left"), (-1, "Right")):
+        x0, P, w, q = H.RIM_START[tag], rim_path(H.RIM_START[tag], s), "ccw" if s > 0 else "cw", H.RIM
+        SK("Sketch_Path" + tag, TOP, P, {"Front": ("line", "s", "a"), "Arc1": ("arc", "A", "a", "b", w), "Arc2": ("arc", "B", "b", "c", w), "Arc3": ("arc", "C", "c", "e", w), "Arc4": ("arc", "D", "e", "f", w), "Level": ("c-line", "s", "u")},
            chain("Front", "Arc1", "Arc2", "Arc3", "Arc4") + [("along_x", "Level")],
-           {"Start_X": ("x", "O", "s", x0), "Edge_Y": ("y", "O", "a", 22.1), "Front_A": ("angle", "Level", "Front", 2.65), "Front_X": ("x", "O", "a", 25.55), "Arc1_R": ("rad", "Arc1", 74), "Arc1_X": ("x", "O", "b", 17.5), "Arc2_R": ("rad", "Arc2", 21), "Arc2_X": ("x", "O", "c", 11.5),
-            "Arc3_R": ("rad", "Arc3", 10), "Arc3_X": ("x", "O", "e", 7.75), "Arc4_R": ("rad", "Arc4", 20), "End_Y": ("y", "O", "f", 9.25), "Level_L": ("len", "Level", 20)}, why={"Front_A": "the wood's own side line"}) if False else None
+           {"Start_X": ("x", "O", "s", x0), "Edge_Y": ("y", "O", "a", q["Edge_Y"]), "Front_A": ("angle", "Level", "Front", q["Front_A"]), "Front_X": ("x", "O", "a", q["Front_X"]), "Arc1_R": ("rad", "Arc1", q["Arc1_R"]), "Arc1_X": ("x", "O", "b", q["Arc1_X"]), "Arc2_R": ("rad", "Arc2", q["Arc2_R"]), "Arc2_X": ("x", "O", "c", q["Arc2_X"]),
+            "Arc3_R": ("rad", "Arc3", q["Arc3_R"]), "Arc3_X": ("x", "O", "e", q["Arc3_X"]), "Arc4_R": ("rad", "Arc4", q["Arc4_R"]), "End_Y": ("y", "O", "f", q["End_Y"]), "Level_L": ("len", "Level", 15)}, why={"Front_A": "the wood's own side line"})
+        ye = P["s"][1]
+        outline("Sketch_Lip" + tag, plane_at("x", x0), "yz", x0, {k: (ye - s * v[0], *v[1:]) for k, v in H.LIP.items()}, start=(ye, 0), ref=sk_point(d, "Sketch_Path" + tag, P["s"]))
+        sweep("Sweep_Rim" + tag, "Sketch_Lip" + tag, "Sketch_Path" + tag)
+    R4 = {"a": (4, 8, 0), "b": (6.95, 8, 0), "c": (6.95, 9.25, 0), "e": (4, 9.25, 0), "a2": (4, -8, 0), "b2": (6.95, -8, 0), "c2": (6.95, -9.25, 0), "e2": (4, -9.25, 0)}
+    SK("Sketch_RimEnds", TOP, R4, {"%s_%s%s" % (i, j, m): ("line", i + m, j + m) for m in ("", "2") for i, j in (("a", "b"), ("b", "c"), ("c", "e"), ("e", "a"))},
+       [(r, i + m, j + m) for m in ("", "2") for r, i, j in (("same_x", "a", "e"), ("same_x", "b", "c"), ("same_y", "a", "b"), ("same_y", "c", "e"))] + [("same_x", "a", "a2"), ("same_x", "b", "b2")],
+       {"Rear_X": ("x", "O", "a", 4), "Front_X": ("x", "O", "b", 6.95), "In_Y": ("y", "O", "a", 8), "Skin_Y": ("y", "O", "c", 9.25), "In_Y_Right": ("y", "O", "a2", 8), "Skin_Y_Right": ("y", "O", "c2", 9.25)})
+    done(extrude_named(d, "Sketch_RimEnds", "Cut_RimEnds", .5, "Up_H", cut=True, toward="+z", back_mm=.5, back_name="Down_H"))
+    if state.get("seal_stop") == 1:
+        raise SystemExit
+    if state.get("seal_stop") == 2:
+        raise SystemExit
+    for n, t in H.BOXES.items():
+        boxed(n, t)
+    for i, (x, o) in enumerate(H.WALL.items()):
+        outline("Sketch_Wall%d" % (i + 1), plane_at("x", x), "yz", x, o)
+    loft("Loft_Wall", ["Sketch_Wall1", "Sketch_Wall2"], [(x, o["In"][0], o["In"][1]) for x, o in H.WALL.items()])
+    SK("Sketch_LipPegs", TOP, {"p": (*H.LIP_PEGS[0], 0), "q": (*H.LIP_PEGS[1], 0)}, {"PegLeft": ("circle", "p", 2.1), "PegRight": ("circle", "q", 2.1)}, [("same_x", "p", "q"), ("equal", "PegLeft", "PegRight")],
+       {"Peg_D": ("dia", "PegLeft", 2.1), "Peg_X": ("x", "O", "p", H.LIP_PEGS[0][0]), "Left_Y": ("y", "O", "p", H.LIP_PEGS[0][1]), "Right_Y": ("y", "O", "q", -H.LIP_PEGS[1][1])})
+    done(extrude_named(d, "Sketch_LipPegs", "Boss_LipPegs", 2.5, "Peg_L", toward="-z", back_mm=.1, back_name="Root_L"))
+    print("drawn", mass(d)["volume_mm3"], len(bodies(d)), whats_wrong(d))
+state["rise"] = RISE
+json.dump(RISE, open(STEP + "/rise.json", "w"))
+p_ = state.get("seal_out") or r"C:\PX2work\sw_jobs\HANDLE-REAR-CAD\r1\Components\HandleSeal.SLDPRT"
