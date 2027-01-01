@@ -499,6 +499,26 @@
    "audit": "full"
   },
   {
+   "id": "TENS-TIP-CONFIG",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 73,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Both arm tips in SolidWorks as configurations to swap (Gabriel 1 January)",
+   "spec": "run2/specs/TENS-TIP-CONFIG.md",
+   "acceptance": [
+    "Backup made and checked; the part Tensioner has two more configurations, 'Tip B clean' and 'Tip B Fusion'; today's is unchanged, saved active, with the same volume and faces as before.",
+    "On the bow all three swap with knobs, screws and bolt holder in place, 0 errors, 0 new warnings; any new clash listed.",
+    "One SolidWorks picture of the three from the same view; two plain lines on how to swap and go back; what the twin reads is unchanged."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "KNURL-REAL",
    "tier": 3,
    "mode": "auto",
