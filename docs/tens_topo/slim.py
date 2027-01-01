@@ -127,7 +127,7 @@ XS, YS = -222.6, 9.0                                              # behind / ins
 BASE = dict(nose=13.0, fx=-200.0, fy=14.8, rf=6.0, under=14.0, cone=12.0, step=15.2, ry=12.2, r1=4.0, r2=3.0, lean=45.0, turn=30.0, rx=-213.0, ryt=12.2, s1=4.5, s_lean=50.0, soft=2.5, ch=1.0, cw=0.73, ct=1.05, from_y=16.0, R2=8.0)
 A = dict(turn=38.0, rx=-214.5, ryt=11.9)
 # the pick; the ones tried on the way are in the handoff
-NAMES = {"slim": dict(A, R2=11.0, nose=14.0, soft=4.0, ct=0.73)}
+NAMES = {"slim": dict(A, R2=11.0, nose=14.0, soft=4.0, ct=0.73), "c": dict(R2=11.0, nose=14.0, turn=42.0, rx=-214.5, ryt=13.1, soft=2.5)}
 
 
 def touch(c, r, p_or_c, r2=0.0, side=1, cross=True):
