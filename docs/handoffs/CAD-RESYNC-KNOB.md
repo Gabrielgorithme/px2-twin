@@ -1,14 +1,14 @@
 # CAD-RESYNC-KNOB: the flush-screw cable knob is in the twin, and the drawn cable lies in its groove
 
-## Result (session 1, 2027-01-01)
-Status: ready.
+## Result (session 2, 2027-01-01)
+Status: ready. Session 2 fixed the one test the merge run failed, `tests/test_fe_cam.py::test_geometry_and_mirror_verified`: the cam mirror check was still keyed to the 12-30 mesh set (see Pins).
 - One read-only read of the bow (134 parts, 209 instances, rebuild clean): only KNOB-B-CAD's parts differ. Mesh set `px2_2027-01-01`. `cad_stale` clean, no picture on an older shape (91 fields).
 - The cable was drawn to the knob's centre, 2.04 mm inside it. It now lies on the groove floor on both sides, in the timeline (763 places) and in Play (389): at most 0.001 mm inside the knob (limit 0.1), z 21.0 (simulated, read from the scene).
 - Mass of the bow 2094.78 -> 2036.25 g (CAD, not weighed).
 - Worst u (simulated): shot knob 0.71, bar 0.63, screw 0.53; dry fire knob 0.80, bar 0.78, screw 0.57. With the arm ringing, the bar's low rear edge reads 0.88 in nine dry fires of ten, 0.83 to 1.02 with its spread: known from KNOB-B-CHECK, in the row's note.
 - **Not delivered from step 2: a stress picture of the screw.** Its solved body has a plain D5.06 core and no socket, so it fails the page's position check (median 0.026 mm, limit 0.01). Not exempted. Its two Effort rows carry the result; the shoulder screw had no picture either.
 - Auditor first: the test edits under Pins, above all the Tensioner's governing row.
-- **Not run, the 20 min test budget was used up:** see "Tests".
+- Tests session 1 had not run: see "Tests".
 
 ## Numbers
 MPa, N per side; contact solves with play 0.02, clamp about 4.2 kN and friction 0.2 assumed. Cable 1520 N in the design shot, 5050 N in a dry fire. Source: `docs/cad/CAD-RESYNC-KNOB/effort_src.json`.
@@ -40,15 +40,17 @@ No limit or tolerance changed. All follow from the new mount.
 | `test_effort.py`, screw rows | `knob_screw_m8_*`, swing u 0.08 | `knob_screw_b_*`, swing u 0.36 |
 | `test_effort.py`, studies the table is held to | TENSIONER-EDGE-CAD, `knob_edge.json` | KNOB-B-CHECK's four solves and this task's shot |
 | `test_twin_honest.py`, the knob's note | 0.56 / 0.63 | 0.71 / 0.80 |
+| `test_fe_cam.py`, hash in `docs/fe/cam/results.json`, made again by `cam_geom.check_geometry_and_mirror()` | px2_2026-12-30, ad5a73a3 | px2_2027-01-01, 63f1ae23; every geometry value identical |
 | `test_fe_bow.py`, `test_fe_tex.py`, `test_effort_timeline.py`, `test_field_shape.py` | old case, row and mesh-set names | new names |
 
 **To judge:** `test_effort.py` said fatigue is the worse one for every 7075 part. That is no longer true of the Tensioner: the screw's steady squeeze (yield, 0.63) is worse than fatigue (0.52). I took the Tensioner out of that loop and pinned its governing row and its 0.52 instead.
 
 ## Tests
+- Session 2: `test_fe_cam.py` 6 passed (not slow). The merge's affected run (not slow, not nightly, 111 files, on the branch merged with main) had failed on that one test only.
 - Passed on the final code: `test_effort.py` 411, `test_fe_export.py` 97, `test_effort_timeline.py` 4, `checks/test_string_clearance.py` 6.
 - Passed earlier, not repeated after later edits: `test_cad_stale.py` 17, `test_cad_sync.py` 32, `test_line_endings.py` 4, `test_fe_bow.py` 3, `test_field_shape.py` 10, `test_fe_knob.py` 10, `test_fe_pick.py` 2, `test_view_mesh.py` 5, `test_fe_tex.py` 16, `test_knob_cable.py` 2.
 - `test_twin_honest.py`: two failed in the full not-slow run; both pass since, run alone.
-- Not run: `tools/fe/test_fe.py` (targeted list), `test_cad_outline.py`, `test_drift_classification.py`, `test_string_model.py`, `test_string_seat.py`, `test_twin_meas.py`, and the guide, carriage, toy and string-wrap tests of modules that moved to the new mesh set.
+- Not run by hand in session 1: `tools/fe/test_fe.py` (targeted list), `test_cad_outline.py`, `test_drift_classification.py`, `test_string_model.py`, `test_string_seat.py`, `test_twin_meas.py`, and the guide, carriage, toy and string-wrap tests of modules that moved to the new mesh set.
 
 ## Decisions
 - 2027-01-01 Decided: shot pictures and rows at the design shot's 1520 N; alternative 1416 N as before; why: the load the rows are judged at.
