@@ -14,7 +14,8 @@ Target solids: `docs/handles/rear/step/` (frame B, handle down); woods in `C:/PX
 | `Edge_C_Plate` | 1.0 | 1.0 x 45 round the outer rim of the ends |
 | `Fillet_EarFoot` | R3 | R3, ends with the sloped underside |
 | `Slot_C`, low side only | 0.5, filed | square, nothing filed |
-Core between the ears, nose, pocket, pins, screw seats: as today. Gap to the riser at the top corner 0.33 (today 0.60). Cutters: 2 mm and 4 mm flat reach every face in today's three set-ups.
+Core between the ears, nose, pocket, pins, screw seats: as today. Gap to the riser at the top corner 0.33 (today 0.60). Cutters: 2 mm and 4 mm flat reach every face in today's three set-ups, except the corner below.
+**Added 2027-01-01 (Gabriel: "I think just a R2 fillet would be fine if no bolt head or moving part needs this surface"): `Fillet_LowFoot`, `LowFoot_R` 2.0, was 1.0,** in the low corner between the ends' underside and the ear's side, left and right. No screw head or moving part comes there. 3 mm ball end mill, from the side, reaching 14.3 down past the plate's end.
 
 ## HandleBoneLeft, HandleBoneRight (frame B; left = +y, right mirrored about y -0.05)
 | Feature | Sizes |
@@ -44,6 +45,11 @@ The tip at the junction (z -3.47 to -7.6) goes on in its own skin from half-widt
 Held by: four snap pegs d 2.0 in the milled pockets (rear); **two pegs, one per side**, d 2.1 x 2.5 long, in 2.0 mm holes drilled 2.8 deep by hand from above at x -258.5, half-width +6.6 and -7.4 (top z -3.47), hidden under the lip; a dab of flexible glue on each side's wood. Solid metal 1.0 all round and below both holes. Stress there 0.9 MPa at most in the knock; with a hole's factor 3, u 0.006 (simulated, one density; `docs/fe/handle_rear/pegs.json`). Glue only, no holes, also works, but then the strip is cut off to replace it.
 Print underside down with supports; they touch hidden faces only.
 The lock's stop and the knock stay metal on metal. No strip at the very rear between the halves: metal seats meet there and the links pass.
+
+**As drawn in SolidWorks (2027-01-01):** hollow, 358 mm3, 0.44 g. Sheet 0.35, rib 0.10, lip 0.40 with 0.05 of air under it, front skin 0.5, front flap 0.30, rear tongues 0.30 with a rib 0.2 wide. Thinnest 0.30, narrowest link 1.5. `Squeeze` is one named size: 0 in configuration `InBow`, 0.1 in `Print`. The foremost pocket of each side (x -286.0) stays empty: the strip does not pass there, in the target neither.
+
+## Upper woods redrawn: NOT ACCEPTED (Gabriel, 2027-01-01 15:10)
+He rejected them at their zebra stripes. Today's upper woods stay in his files; HANDLE-SKIN designs the whole skin anew. What follows is the record of the old proposal.
 
 ## Separate item, needs its own yes: the upper wood's curved face (HandleCheekLeft, HandleCheekRight, today's CAD)
 **Today:** under the crease, x -302 to -286, a hollow about 1 mm wide and 0.04 to 0.15 deep with a ridge above and below (exact STEP face, `waves_cheek.json`). Front to rear it is clean.

@@ -159,6 +159,20 @@ Source: `docs/handoffs/HOLDER-PINHOLE.md`; shopping list rows P43 and K22, and i
 - Riser and left holder, riser and right holder stay pairs from then on: mark them.
 - The riser's holes for the limb posts' pins are another job: milled under size, then reamed 5H7, both in one set-up. See "Limb posts" below.
 
+## Folding handle: grip halves and bow piece (HANDLE-REAR-CAD, in the CAD since 2027-01-01)
+
+Simulated geometry, mm, read from his CAD. Cutter sizes are the drawing's, not tried.
+
+**Grip halves, `HandleBoneLeft` and `HandleBoneRight`**
+- **Print and try the soft strip (P70) before you cut them, if you can.** Its walls are 0.3 to 0.5 thick and nobody has printed one. If it fails, only the strip's pockets change.
+- Eight small pockets for the strip's pegs, four per half (the foremost one, x -286.0, gets no peg and can be left out): round 2.1, neck 1.7 wide, middle 1.4 under the top edge. **2 mm flat cutter.** The two rear ones of each half are cut from inside, half-width 7.6 to 8.6; the two front ones from outside, 7.6 to 9.2, hidden by the wood. The neck is narrower than the cutter: cut the round first, then open the neck with a smaller cutter or a file.
+- **Key's first slot: each long side in one pass, in the same set-up, from the lip through the new metal. No proud step above the lip.** A step of 0.03 there read 2970 MPa (simulated, a trial shape). The saved CAD has one flat face per side. No relief is drawn.
+- The two holes for the front pegs, 2.0, are **not milled**: drilled by hand at assembly (bench sheet, section 10), after the strip has been tried.
+
+**Bow piece, `HandleBowPiece`**
+- Low corner between the rounded ends and the ears: **R2, with a 3 mm ball end mill,** not a 4 mm one (a cutter the size of the round chatters in the corner). From the side it has to reach 14.3 down past the plate's end: check the free length.
+- The slot's low inside edges stay square. Nothing is filed there.
+
 ## Where the other bow parts have their note
 
 Nothing new here, only the place to look.

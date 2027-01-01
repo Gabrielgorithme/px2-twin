@@ -44,6 +44,23 @@ json.dump(q_, open(STEP + "/quality_HandleSeal.json", "w"), default=str)
 assert R_["InBow"][4] == .05 and abs(R_["Print"][4] - .15) < 1e-6 and not whats_wrong(d)
 assert abs(R_["InBow"][1] - 358.05) < .2 and abs(R_["Print"][1] - 359.4) < .2, R_   # volumes of the shape built outside SolidWorks from the same table (seal_check.py)
 print("density", d.Extension.SetUserPreferenceDouble(C.swMaterialPropertyDensity, 0, 1220.0))   # TPU 98A; the material library has no 98A and isn't on this PC's path
+# black: the template's own pale appearance goes, SolidWorks' "black soft touch plastic" comes; helper planes and sketches out of sight
+e_ = cast(d.Extension, "IModelDocExtension")
+I4 = lambda l: VARIANT(pythoncom.VT_ARRAY | pythoncom.VT_I4, l)
+for c in ("Print", "InBow"):
+    d.ShowConfiguration2(c)
+    for r in e_.GetRenderMaterials2(1, None) or ():
+        i = cast(r, "IRenderMaterial").GetMaterialIds()
+        e_.DeleteDisplayStateSpecificRenderMaterial(I4([i[0]]), I4([i[1]]))
+    m = cast(e_.CreateRenderMaterial(r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\data\graphics\materials\plastic\soft touch\black soft touch plastic.p2m"), "IRenderMaterial")
+    m.AddEntity(d)
+    print(c, e_.AddDisplayStateSpecificRenderMaterial(m, 2, None))
+for f in features(d):
+    if f.Name.startswith(("Plane_", "Sketch_")):
+        d.ClearSelection2(True)
+        f.Select2(False, 0)
+        d.BlankRefGeom() if f.Name.startswith("Plane_") else d.BlankSketch()
+d.ClearSelection2(True)
 prop("Note", "Soft strip round the folding handle's seam, one piece, printed in TPU 98A (reel P40). Print configuration Print (outer lips 0.1 higher), underside down with supports. InBow is the pressed shape. Front two pegs go in 2.0 holes drilled by hand after a strip has been tried on.")
 if not d.GetPathName():
     print("saved as", d.SaveAs3(OUT, 0, 0) if not os.path.exists(OUT) or state.get("seal_over") else "file exists: not written", d.GetPathName())

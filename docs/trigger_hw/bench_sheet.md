@@ -312,3 +312,12 @@ Why 15b: a lever that pushes the trigger can let the full draw go. With a hard p
 | E-clip not fully in its groove | pin walks | it must turn in the groove with a fingernail; look at both at each session |
 | A dent gone or a pin moved | paint mark broken | look at the paint marks, and at pins C and D behind the Tensioner's wings, at each session |
 | Uncut M3 x 8 in the trigger halves | rubs the wall | side play 0.25 stays after closing |
+
+## 10. The handle's soft strip (HANDLE-REAR-CAD, 2027-01-01; not tried yet)
+One printed piece (P70, `HandleSeal`) that fills the gap between the folding handle and the body. Sizes from the CAD, forces by hand calculation.
+
+1. **Print one strip and try it first:** before the two holes of step 3, and before the grip halves are cut if possible. File: `SDSliderTest/STL/HandleSeal.stl`, in mm. TPU 98A (P40), its flat underside down, supports on, they touch hidden faces only. The walls are 0.33 to 0.5 thick and the thinnest spot is 0.30: look at the slicer's preview for missing walls. Bend every tongue by hand. A wall that tears: stop, the strip needs thicker walls, don't drill.
+2. Side woods glued on. Handle open. Lay the strip on from above and press its six snap pegs into the milled pockets, three a side. **The foremost pocket of each side (x -286.0) stays empty:** the strip has no peg there.
+3. **Two holes, by hand, from above, drill 2.0, 2.8 deep** (tape on the drill), in the flat metal top of the grip halves just under the strip's front lip: 24.5 in front of the edge where the raised rear part ends (x -283.0), 6.6 from the middle on the left, 7.4 on the right. Use the strip's own pegs to mark them. 1.0 of metal stays round and below each.
+4. Press the two pegs under the front lip in (2.1 in 2.0). A small dab of **flexible** glue on each side's wood, none on the metal.
+5. Close the handle slowly. Expected push at the hand: about 9 N more than without the strip (hand calculation, could be half or double). The key must still drop fully home, by itself. If it doesn't: a softer or thinner strip, never a lighter lock.
