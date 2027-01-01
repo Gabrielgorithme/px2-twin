@@ -262,7 +262,7 @@ def shift(segs, dx):
     return o
 
 
-def build(knob_key="b"):
+def build(knob_key="cad"):
     kp, km = sp.KNOBS[knob_key]
     parts = {}
     for pose in ("Load", "Preload"):
@@ -317,7 +317,7 @@ def lengths(parts):
 
 
 if __name__ == "__main__":
-    key = sys.argv[1] if len(sys.argv) > 1 else "b"
+    key = sys.argv[1] if len(sys.argv) > 1 else "cad"
     parts = build(key)
     lens = lengths(parts)
     for name, p in parts.items():  # the drawn chains reproduce string_paths.py exactly

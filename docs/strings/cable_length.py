@@ -14,7 +14,7 @@ sys.path.insert(0, str(REPO / "docs/cad/CAD-A3"))
 import string_paths as SP  # noqa: E402
 
 LEG_KNOB, LEG_CAM = 2.957 / 2, 2.363 / 2                         # half the served legs, STR-SIZE
-R_NEW, R_OLD = 7.5 + LEG_KNOB, 6.0 + LEG_KNOB                    # the knob's groove bottom is 7.5 from its axis now, 6 before
+R_NEW, R_PIN = 8.3 + LEG_KNOB, 7.5 + LEG_KNOB                    # smallest knob (groove floor D16.6, KNOB-B-CAD) and the D15 pin the cables are measured on
 R_CAM12 = 6.0 + LEG_CAM                                          # the cam eye on a D12 pin; on D13 it is the boss itself
 
 
@@ -43,12 +43,12 @@ def main():
             out[f"{cfg} {side}"] = dict(knob_to_cam_throat=round(q["knobcentre_to_cam_throat"], 3), pull_deg=round(math.degrees(math.atan2(s * (q["tangent"][1] - k[1]), q["tangent"][0] - k[0])), 2))
     centre = sum(out["Preload " + s]["knob_to_cam_throat"] for s in ("+y", "-y")) / 2       # both cables are made alike
     cam13, cam12 = SP.THROAT_H1, throat(loop(SP.THROAT_H1, SP.R_H1), R_CAM12)
-    x = 22.0                                                     # the knob eye is closed here: on the largest knob (floor D17.4) its legs then open no more than before, 14 on the old D12 knob
+    x = SP.THROAT_KNOB                                           # the knob eye is closed here ON THE SMALLEST KNOB, 23.5 (KNOB-LOOK takeup.py)
     eye = loop(x, R_NEW)
-    x12 = throat(eye, 6.0 + LEG_KNOB)
+    x12, x15 = throat(eye, 6.0 + LEG_KNOB), throat(eye, R_PIN)
     out["knob centre to cam eye throat, mean"] = round(centre, 2)
-    out["eye loops"] = dict(cam=round(loop(12.0, SP.R_H1), 1), knob=round(eye, 1), knob_before=round(loop(14.0, R_OLD), 1), knob_throat=x)
-    out["pin to pin"] = {"knob or D15 pin, D13": round(centre + cam13, 2), "knob or D15 pin, D12": round(centre + cam12, 2), "D12, D12": round(centre - x + x12 + cam12, 2)}
+    out["eye loops"] = dict(cam=round(loop(12.0, SP.R_H1), 1), knob=round(eye, 1), knob_throat=x, knob_throat_on_D15_pin=round(x15, 1))
+    out["pin to pin"] = {"D16.6 knob, D13": round(centre + cam13, 2), "D16.6 knob, D12": round(centre + cam12, 2), "D15 pin, D13": round(centre - x + x15 + cam13, 2), "D15 pin, D12": round(centre - x + x15 + cam12, 2), "D12, D12": round(centre - x + x12 + cam12, 2)}
     # one wound turn = 2 (throat to throat + what the twist takes) + both eyes, round two D12 posts
     t2t = centre - x
     twist = (math.pi * 3 * 1.1215) ** 2 / t2t

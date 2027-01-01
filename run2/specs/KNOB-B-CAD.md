@@ -27,7 +27,9 @@ centre at R 9.0 on today's knob. DRYFIRE-PARTS-CAD raised the groove on 25 Decem
    Keep it small (Gabriel, 31 December: "Knob doesn't need to be perfectly level with the cam post, a small height difference should be okay [...] Don't turn this into a mega task"): the groove stays at z 21, the cam's track at 21.22 to 21.25. No height
    study. Hand estimate by the coordinator, assumed: up to 1 mm of difference is under 0.5 degree and about 40 N sideways in a dry fire; the knob goes no lower than z 21 because of the bar's rear edge, not because of the cable.
 6. Papers: the string sheet (cables 1.8 mm longer on the same pin, eye closed at 23.5, served length, table of sizes) and the order list (shoulder screws, washers and nuts out; the two M6 screws in, with the tightening). **The fit is a written check there, for every knob ever made:**
-   the spigot cut to its own hole with the play KNOB-B-CHECK allows (0.03 mm at most on 31 December; at 0.06 the knob's first thread yields in a dry fire), and how he checks it in the garage.
+   the spigot cut to its own hole with **0.02 mm of play at most** (coordinator, 1 January: the largest knob reads u 0.80 at 0.02, 0.91 at 0.03; the smallest yields at one thread at 0.06; simulated),
+   and how he checks it in the garage without a bore gauge (creep up on the spigot, try it in its own hole; what too loose feels like). This number replaces the 0.03 in KNOB-B-CHECK's README wherever the two differ: drawing, tolerances, papers.
+   The bar stays at its thickness: the 0.5 mm thicker one is not applied (body plates kept, 30 December); its low rear edge is carried at u 0.88 with ringing.
 7. One picture, his CAD before against after, same views as the picture he chose from.
 
 ## Done when
