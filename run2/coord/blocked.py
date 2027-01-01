@@ -21,6 +21,8 @@ HANDS_OFF = re.compile(r"licen[cs]e|subscri|purchas|\bbuy|token|credit|payment|p
 PLAIN = {"ok", "close", "fermer"}
 # questions met in real work whose answer changes nothing: (title, words in the text, the button to press). Add one only after reading what each answer does.
 KNOWN = [("FeatureWorks", re.compile(r"recogni|reconnaissance", re.I), {"no", "non"})]      # an imported part opened: it stays as imported (2027-01-01, 17:33)
+# Fusion draws its own boxes: no readable text, no button handles. (title, the open document must start with): Enter presses the marked button, here OK.
+KNOWN_ENTER = [("Convert to configured design", ("PX2_ARM_",))]      # an agent's own test copy gets a configuration table; free, no file of Gabriel's (2027-01-01, 23:01)
 LOG = os.path.join(os.environ.get("PX2_RUN2_STATE") or "C:/PX2work/run2_state", "blocked_windows.log")
 
 u, k = ctypes.windll.user32, ctypes.windll.kernel32
@@ -31,7 +33,7 @@ PROC = ctypes.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
 
 # ---------------------------------------------------------------------------------------------- pure decision
 def judge(win: dict) -> str:
-    """'close', 'tell' or ('press', button) for a window that stands before its program. win: title, text, cls, buttons (names), fields, progress."""
+    """'close', 'enter', 'tell' or ('press', button) for a window that stands before its program. win: title, text, cls, buttons (names), fields, progress."""
     said = f"{win['title']} {win['text']}"
     for title, words, answer in KNOWN:
         hit = [b for b in win["buttons"] if b.replace("&", "").strip().lower() in answer]
@@ -39,6 +41,8 @@ def judge(win: dict) -> str:
             return "press", hit[0]
     if RECOVER.search(win["title"]):
         return "close"
+    if any(win["title"].strip() == t and win.get("main", "").startswith(own) for t, own in KNOWN_ENTER):
+        return "enter"
     if HANDS_OFF.search(said) or win["fields"] or win["progress"]:
         return "tell"
     names = [b.replace("&", "").strip().lower() for b in win["buttons"]]
@@ -106,12 +110,13 @@ def blocking(pid):
         return True
     u.EnumWindows(PROC(one), 0)
     held = {h for h in tops if not u.IsWindowEnabled(h)}
+    main = max((_str(u.GetWindowTextW, h) for h in held), key=len, default="")          # the open document leads Fusion's title
     out = []
     for h in tops:
         if h in held:
             continue
         owner = u.GetWindow(h, 4)
-        d = describe(h)
+        d = dict(describe(h), main=main)
         if owner in held or (held and d["cls"] == "#32770") or RECOVER.search(d["title"]) or (d["cls"] == "#32770" and len(tops) == 1):
             out.append(d)
     return out
@@ -158,6 +163,10 @@ def clear(names, dry=False, idle=None):
         else:
             if does == "close":
                 u.PostMessageW(d["hwnd"], 0x0010, 0, 0)       # WM_CLOSE: as a click on the cross
+            elif does == "enter":
+                for msg in (0x0100, 0x0101):                 # key down, key up
+                    u.PostMessageW(d["hwnd"], msg, 0x0D, 0)
+                line += " answered with Enter"
             else:
                 u.PostMessageW(d["handles"][d["buttons"].index(does[1])], 0x00F5, 0, 0)      # BM_CLICK
                 line += f" answered {does[1].replace('&', '')}"

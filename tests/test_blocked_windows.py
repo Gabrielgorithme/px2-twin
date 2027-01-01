@@ -40,6 +40,13 @@ def test_a_known_question_gets_its_harmless_answer_and_no_other_question_does():
     assert B.judge(win("SOLIDWORKS", ask, ["&Oui", "&Non"])) == "tell"
 
 
+def test_fusions_conversion_box_is_accepted_only_for_an_agents_test_file():
+    w = dict(win("Convert to configured design", cls="Qt653QWindowIcon"), main="PX2_ARM_Two_positions* (GAB) - Autodesk Fusion (Education License) ")
+    assert B.judge(w) == "enter"
+    assert B.judge(dict(w, main="Hybrid card revA - CAM - Autodesk Fusion")) == "tell"
+    assert B.judge(dict(w, title="Purchase an extension")) == "tell"
+
+
 def box(text, title, flags):
     code = f"import ctypes; ctypes.windll.user32.MessageBoxW(None, {text!r}, {title!r}, {flags})"
     return subprocess.Popen([sys.executable, "-I", "-c", code], creationflags=0x08000000)
