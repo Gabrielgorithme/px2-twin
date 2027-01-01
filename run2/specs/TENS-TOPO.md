@@ -45,6 +45,13 @@ What the coordinator sees still wrong on it (his eye decides in the end):
 
 **Next to the coordinator: two refined versions of it at most,** big enough to judge: one picture each from above, in the bow with knob and cable, and from a low side angle, next to today's. Look at the picture yourself first and redraw what looks clumsy. Strength as before, u 0.85 or less; weight is no issue, so add metal where a line needs it. Long solves only after his yes.
 
+## A second optimisation, tips only (Gabriel, 1 January 2027, about 11:40; before refining the cut corners by hand)
+"For the tensioner arm tips maybe do another topological optimization but only for the tips and not taking the front cylinder for granted but seeing what shape the material takes naturally at the front".
+- One hand; the arm's stub is held, the rest of the bar is out. Fixed metal at the knob: a thin sleeve round the real, open hole and the screw's seat, nothing else. The first study kept a D22 disc with its hole filled, so a round end was given, not found.
+- The pull presses on the front half of the hole's wall, with the tipping from the cable's height. Free space forward and outboard as far as real neighbours allow.
+- Bodies and recipe: the worker, `docs/tens_topo/tip/`. Fusion: the coordinator. Free, 3-axis from above and below, and a stiffer one.
+- He sees the natural shapes first (one picture, side by side), then the drawn end follows what he likes in them, with the look points above. The chosen end still passes our own solves, u 0.85 or less.
+
 ## Done when
 The acceptance lines hold.
 
