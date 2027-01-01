@@ -25,7 +25,7 @@ BOXES = {
     "Ramp": ("xz", -5.45, 5.45, {"Front": (45, .05, "+"), "FrontTop": (45, 1.2, "+"), "Ridge": (35.7, 3.45, "+"), "Rear": (34.5, 3.45, "+"), "RearLow": (34.5, 2.95, "+"), "RidgeLow": (35.6, 2.95, "+"), "Inner": (44.5, .8, "+"), "InnerLow": (44.5, .05, "+")}),
     "CheekLeft": ("xz", 4.95, 5.45, {"Rear": (37, 0), "Front": (45, .9, "+"), "FrontTop": (45, 1.1, "+"), "RearTop": (37, 3.05, "+")}), "CheekRight": ("xz", -5.45, -4.95, {"Rear": (37, 0), "Front": (45, .9, "+"), "FrontTop": (45, 1.1, "+"), "RearTop": (37, 3.05, "+")}),
     "Apron": ("xz", -4.1, 3.9, {"LowRear": (44.5, -1.4, "+"), "Low": (45, -1.6, "+"), "Top": (45, .2, "+"), "TopRear": (44.5, .2, "+")}),
-    "PostRight": ("xz", -10.55, -9.95, {"Foot": (31.6, -.95), "FootFront": (33.35, -.75), "Top": (33.35, .35), "TopRear": (31.6, .35)}),
+    "PostRight": ("xz", -10.55, -9.9, {"Foot": (31.6, -.95), "FootFront": (33.35, -.75), "Top": (33.35, .35), "TopRear": (31.6, .35)}),
 }
 # the wall behind the lever: straight loft between two cuts
 WALL = {x: {"In": (7.2, z), "Edge": (9.2, z), "EdgeTop": (9.2, round(z + .5, 2)), "Groove": (8.4, round(z + .5, 2)), "Tip": (9.2, .95, "+"), "TipIn": (8.8, .95, "+"), "WallFoot": (8.0, round(z + .5, 2)), "InTop": (7.2, round(z + .5, 2))} for x, z in ((24.6, -1.8), (33.35, -.75))}
@@ -33,7 +33,8 @@ LIP_PEGS = ((41.5, 6.65), (41.5, -7.35))                            # d 2.1, 2.5
 # left ones, mirrored to the right
 TONGUE = {"Tip": (0, .05, "+"), "TipTop": (0, .35, "+"), "RibTop": (1.2, .35), "RibTopIn": (1.4, .35), "RibIn": (1.4, 0), "RibFoot": (1.2, 0), "Flap": (1.2, .05)}
 CREST = dict(Edge_Y=9.15, Level_Z=.5, Start_X=8.5, Hollow_R=2.5, Crest_R=40, Centre_X=-20.8, Centre_Z=-31.2, End_X=-12.3)
-LINKS = {"LinkLow": ("xz", 7.8, 9.9, {"Low": (7, 0), "LowFront": (8.5, 0), "Top": (8.5, .35), "TopRear": (7, .35)}), "LinkHigh": ("xz", 7.8, 9.15, {"Low": (7, -.9), "LowFront": (8.5, -.9), "Top": (8.5, .6), "TopRear": (7, .6)})}
-SNAP_REAR_X, SNAP_REACH, SNAP_FRONT = (-11.45, -8.0), 38.6, (7.75, -.9)   # d 2.0, in the 2.1 pockets; neck 1.5
+LINKS = {"LinkLow": ("xz", 7.8, 9.9, {"Low": (7, 0), "LowFront": (8.5, 0), "Top": (8.5, .35), "TopRear": (7, .35)})}
+SNAP_REAR_X, SNAP_REACH, SNAP_FRONT = (-11.45, -8.0), 38.6, (7.75, -.9)   # keyholes: round d 2.0 in the 2.1 pockets, neck 1.5
 # heights that follow from a parallel edge instead of a dimension: sketch -> [(point, edge, parallel to)]
 PARALLEL = {n: [("Inner", "FlapRoot_Inner", "FrontTop_Hinge"), ("FootFront", "FootFront_RearTop", "Rear_MetalEdge")] for n in ("FrontLeft", "FrontRight")}
+KEYHOLE = {"Snap_R": 1.0, "Neck_W": 1.5, "Rear_L": 1.55, "Front_L": 1.5, "Rear_Y": (7.8, 8.55), "Front_Y": (7.8, 9.15)}

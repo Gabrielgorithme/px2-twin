@@ -11,7 +11,7 @@ if H_ not in sys.path:
 import seal_shape as H
 importlib.reload(H)
 for x_ in [cast(v, "IModelDoc2") for v in swApp.GetDocuments() or ()]:
-    if not x_.GetPathName():
+    if not x_.GetPathName() or x_.GetTitle().split(".")[0] == "HandleSeal":   # also an old HandleSeal still open: this one replaces it
         activate(x_)
         sm_ = cast(x_.SketchManager, "ISketchManager")
         if sm_.ActiveSketch is not None:
@@ -58,10 +58,11 @@ def outline(name, plane, ax, at, pts, start=None, ref=None):
             hit = next(((t, e, n) for t in todo if not t[0][1] for e, (_, p, q) in ent.items() for m, n in ((p, q), (q, p)) if n in t[1] and m in put and not up(m) and pts[p][1 - j] == pts[q][1 - j]), None)
             if hit:                                                  # a straight edge reaches a place that is set already: its length is the size
                 t, e, n = hit
-                give(n + "_L" if j == 0 else n + "_H", ("len", e), t[0][0] - pts[next(m for m in ent[e][1:] if m != n)][j])
+                give(n + "_L" if j == 0 else n + "_H", ("len", e), round(pts[n][j] - pts[next(m for m in ent[e][1:] if m != n)][j], 3))
             else:                                                    # from the origin, on a point that has no other dimension yet where there is one
                 t = todo[0]
-                n = next((n for n in t[1] if n not in had), t[1][0])
+                free_ = lambda n: j == 0 and (any(n == q[0] for q in H.PARALLEL.get(name[7:], ())) or pts[n][1] == o[1] or sum(pts[m][1:] == pts[n][1:] for m in k) > 1)
+                n = min(t[1], key=lambda n: (n in had, not free_(n) and j == 0))
                 dn = "%s_%s" % (n, c.upper())
                 give(dn, (c, rf, n), t[2])
                 had.add(n)
@@ -129,23 +130,36 @@ with quiet():
     sweep("Sweep_Crest", "Sketch_LipCrest", "Sketch_PathCrest")
     for n, t in H.LINKS.items():
         boxed(n, t)
-    at, y0 = [(x, C_[1] + math.sqrt(H.SNAP_REACH ** 2 - (x - C_[0]) ** 2)) for x in H.SNAP_REAR_X], 7.8
-    SK("Sketch_Snaps", plane_at("y", y0), XZ(y0, C=C_, p0=at[0], p1=at[1], p2=H.SNAP_FRONT), {"Reach0": ("c-line", "C", "p0"), "Reach1": ("c-line", "C", "p1"), "Snap0": ("circle", "p0", 2), "Snap1": ("circle", "p1", 2)}, [("equal", "Snap0", "Snap1")],
-       {"Snap_D": ("dia", "Snap0", 2), "Centre_X": ("x", "O", "C", -C_[0]), "Centre_Z": ("z", "O", "C", -C_[1]), "Reach": ("len", "Reach0", H.SNAP_REACH), "Reach_Front": ("len", "Reach1", H.SNAP_REACH), "Rear_X": ("x", "O", "p0", -at[0][0]), "Front_X": ("x", "O", "p1", -at[1][0])})
-    done(extrude_named(d, "Sketch_Snaps", "Boss_Snaps", .75, "Width", toward="+y"))
-    pt, en, rl, dm = {"C": C_}, {}, [], {"Centre_X": ("x", "O", "C", -C_[0]), "Centre_Z": ("z", "O", "C", -C_[1])}
-    for i, p in enumerate(at):
-        e = [(p[j] - C_[j]) / H.SNAP_REACH for j in (0, 1)]
-        tt = (-e[1], e[0])
+    Q = H.KEYHOLE
+    at = [(x, C_[1] + math.sqrt(H.SNAP_REACH ** 2 - (x - C_[0]) ** 2)) for x in H.SNAP_REAR_X]
+
+
+    def keyhole(pt, en, rl, dm, i, p, e, length):
+        """round peg with its neck as one outline; e: the way the neck goes"""
+        h, tt = math.sqrt(Q["Snap_R"] ** 2 - Q["Neck_W"] ** 2 / 4), (-e[1], e[0])
         at_ = lambda u, v: tuple(p[j] + tt[j] * u + e[j] * v for j in (0, 1))
-        pt.update({"m%d" % i: p, "a%d" % i: at_(-.75, 0), "b%d" % i: at_(.75, 0), "c%d" % i: at_(.75, 1.55), "e%d" % i: at_(-.75, 1.55)})
-        en.update({"Axis%d" % i: ("c-line", "C", "m%d" % i), "Low%d" % i: ("line", "a%d" % i, "b%d" % i), "Side%d" % i: ("line", "b%d" % i, "c%d" % i), "Top%d" % i: ("line", "c%d" % i, "e%d" % i), "Back%d" % i: ("line", "e%d" % i, "a%d" % i)})
-        rl += [("midpoint", "m%d" % i, "Low%d" % i), ("perpendicular", "Low%d" % i, "Axis%d" % i), ("parallel", "Side%d" % i, "Axis%d" % i), ("parallel", "Back%d" % i, "Axis%d" % i), ("parallel", "Top%d" % i, "Low%d" % i)]
-        dm.update({"Reach%d" % i: ("len", "Axis%d" % i, H.SNAP_REACH), "Peg%d_X" % i: ("x", "O", "m%d" % i, -p[0]), "Neck%d_W" % i: ("len", "Low%d" % i, 1.5), "Neck%d_L" % i: ("len", "Side%d" % i, 1.55)})
-    SK("Sketch_Necks", plane_at("y", y0), XZ(y0, **pt), en, rl, dm)
-    done(extrude_named(d, "Sketch_Necks", "Boss_Necks", .75, "Width", toward="+y"))
-    SK("Sketch_SnapFront", plane_at("y", y0), XZ(y0, p=H.SNAP_FRONT), {"Snap": ("circle", "p", 2)}, [], {"Snap_D": ("dia", "Snap", 2), "Snap_X": ("x", "O", "p", H.SNAP_FRONT[0]), "Snap_Z": ("z", "O", "p", -H.SNAP_FRONT[1])})
-    done(extrude_named(d, "Sketch_SnapFront", "Boss_SnapFront", 1.3, "Width", toward="+y"))
+        w = Q["Neck_W"] / 2
+        pt.update({"p" + i: p, "a" + i: at_(w, h), "b" + i: at_(-w, h), "c" + i: at_(-w, length), "e" + i: at_(w, length), "m" + i: at_(0, length)})
+        en.update({"Snap" + i: ("arc", "p" + i, "a" + i, "b" + i, "cw"), "Side" + i: ("line", "b" + i, "c" + i), "Top" + i: ("line", "c" + i, "e" + i), "Back" + i: ("line", "e" + i, "a" + i), "Axis" + i: ("c-line", "p" + i, "m" + i)})
+        rl += [("midpoint", "m" + i, "Top" + i), ("perpendicular", "Top" + i, "Axis" + i), ("parallel", "Side" + i, "Axis" + i), ("parallel", "Back" + i, "Axis" + i)]
+        dm.update({"Snap_R" + i: ("rad", "Snap" + i, Q["Snap_R"]), "Neck_W" + i: ("len", "Top" + i, Q["Neck_W"]), "Neck_L" + i: ("len", "Axis" + i, length)})
+
+
+    y0, y1 = Q["Rear_Y"]
+    pt, en, rl, dm = {"C": C_}, {}, [], {"Centre_X": ("x", "O", "C", -C_[0]), "Centre_Z": ("z", "O", "C", -C_[1])}
+    for i, p in zip("12", at):
+        e = [(p[j] - C_[j]) / H.SNAP_REACH for j in (0, 1)]
+        keyhole(pt, en, rl, dm, i, p, e, Q["Rear_L"])
+        en["Reach" + i] = ("c-line", "C", "p" + i)
+        rl.append(("parallel", "Axis" + i, "Reach" + i))
+        dm.update({"Reach_L" + i: ("len", "Reach" + i, H.SNAP_REACH), "Peg_X" + i: ("x", "O", "p" + i, -p[0])})
+    SK("Sketch_Snaps", plane_at("y", y0), XZ(y0, **pt), en, rl, dm)
+    done(extrude_named(d, "Sketch_Snaps", "Boss_Snaps", round(y1 - y0, 3), "Width", toward="+y"))
+    y0, y1 = Q["Front_Y"]
+    pt, en, rl, dm = {}, {}, [("along_z", "Axis")], {"Peg_X": ("x", "O", "p", H.SNAP_FRONT[0]), "Peg_Z": ("z", "O", "p", -H.SNAP_FRONT[1])}
+    keyhole(pt, en, rl, dm, "", H.SNAP_FRONT, (0, 1), Q["Front_L"])
+    SK("Sketch_SnapFront", plane_at("y", y0), XZ(y0, **pt), en, rl, dm)
+    done(extrude_named(d, "Sketch_SnapFront", "Boss_SnapFront", round(y1 - y0, 3), "Width", toward="+y"))
     d.ClearSelection2(True)
     assert len(bodies(d)) == 1 and d.Extension.SelectByID2(SIDE, "PLANE", 0, 0, 0, False, 2, None, 0)
     sd_ = cast(d.SelectionManager, "ISelectionMgr").CreateSelectData()
@@ -185,4 +199,4 @@ with quiet():
     print("drawn", mass(d)["volume_mm3"], len(bodies(d)), whats_wrong(d))
 state["rise"] = RISE
 json.dump(RISE, open(STEP + "/rise.json", "w"))
-p_ = state.get("seal_out") or r"C:\PX2work\sw_jobs\HANDLE-REAR-CAD\r1\Components\HandleSeal.SLDPRT"
+state["seal_title"] = d.GetTitle()

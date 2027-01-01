@@ -1,7 +1,8 @@
 """HandleSeal, second half: the two configurations, Squeeze, material, note, checks, save. After seal.py, on the document it left open.
 Squeeze is one number per configuration: 0 in InBow, 0.1 in Print; every height of the table marked "+" follows it."""
 exec(open(r"C:/PX2work/wt2/w6/docs/cad/HANDLE-REAR-CAD/lib.py", encoding="utf-8").read())
-d = activate(active_doc())
+d = activate(state["seal_title"])
+assert not d.GetPathName()
 OUT = state.get("seal_out") or r"C:\PX2work\sw_jobs\HANDLE-REAR-CAD\r1\Components\HandleSeal.SLDPRT"
 RISE = [tuple(r) for r in json.load(open(STEP + "/rise.json"))]
 cm = cast(d.ConfigurationManager, "IConfigurationManager")
@@ -41,7 +42,7 @@ q_ = sketch_quality(d)
 print("editable", q_["editable"], "agent standard", q_["agent_ok"], q_["why"], q_["agent_why"], q_["totals"])
 json.dump(q_, open(STEP + "/quality_HandleSeal.json", "w"), default=str)
 assert R_["InBow"][4] == .05 and abs(R_["Print"][4] - .15) < 1e-6 and not whats_wrong(d)
-assert 358 < R_["InBow"][1] < 359 and 359 < R_["Print"][1] < 360.5, R_
+assert abs(R_["InBow"][1] - 358.05) < .2 and abs(R_["Print"][1] - 359.4) < .2, R_   # volumes of the shape built outside SolidWorks from the same table (seal_check.py)
 print("density", d.Extension.SetUserPreferenceDouble(C.swMaterialPropertyDensity, 0, 1220.0))   # TPU 98A; the material library has no 98A and isn't on this PC's path
 prop("Note", "Soft strip round the folding handle's seam, one piece, printed in TPU 98A (reel P40). Print configuration Print (outer lips 0.1 higher), underside down with supports. InBow is the pressed shape. Front two pegs go in 2.0 holes drilled by hand after a strip has been tried on.")
 if not d.GetPathName():

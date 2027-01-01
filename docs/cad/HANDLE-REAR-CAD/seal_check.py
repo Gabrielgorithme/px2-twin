@@ -45,7 +45,7 @@ for s,n in ((1,"L"),(-1,"R")):
     for px in H.SNAP_REAR_X:
         e=(px-C[0],math.sqrt(H.SNAP_REACH**2-(px-C[0])**2)); pz=C[1]+e[1]; e=(e[0]/H.SNAP_REACH,e[1]/H.SNAP_REACH); t=(-e[1],e[0]); y0,y1=sorted((s*7.8,s*8.55))
         parts[f"snap{n}{px}"]=cyl((px,s*7.8,pz),(0,s,0),1.0,.75); parts[f"neck{n}{px}"]=exY([(px+t[0]*q+e[0]*l,pz+t[1]*q+e[1]*l) for q,l in ((-.75,0),(.75,0),(.75,1.55),(-.75,1.55))],y0,y1)
-    parts["snap"+n]=cyl((H.SNAP_FRONT[0],s*7.8,H.SNAP_FRONT[1]),(0,s,0),1.0,1.3)
+    parts["snap"+n]=cyl((H.SNAP_FRONT[0],s*7.8,H.SNAP_FRONT[1]),(0,s,0),1.0,1.35); y0,y1=sorted((s*7.8,s*9.15)); parts["neck"+n]=box(7,8.5,y0,y1,-.9,.6)
 S=None
 for k,p in parts.items():
     if not p.is_valid or p.volume<=0: print("bad",k,p.is_valid,p.volume)
