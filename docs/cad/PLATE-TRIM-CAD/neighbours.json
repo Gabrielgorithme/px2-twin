@@ -1,0 +1,269 @@
+{
+ "_label": "distance from the plate to each neighbour, mm, before and after the trim, PX2 Preload, handle down; measured in CAD",
+ "mm": {
+  "A. Riser-1/RiserRight-1|1": [
+   7.8,
+   7.8
+  ],
+  "A. Riser-1/RiserRight-1|2": [
+   0.0,
+   0.0
+  ],
+  "A. Riser-1/RiserLeft-1|1": [
+   0.0,
+   0.0
+  ],
+  "A. Riser-1/RiserLeft-1|2": [
+   7.7,
+   7.7
+  ],
+  "A. Riser-1/RiserClamp-1|1": [
+   3.9998,
+   3.9998
+  ],
+  "A. Riser-1/RiserClamp-1|2": [
+   3.9998,
+   3.9998
+  ],
+  "A. Riser-1/M4x12 Countersunk-1|1": [
+   1.973,
+   1.9727
+  ],
+  "A. Riser-1/M4x12 Countersunk-1|2": [
+   10.8763,
+   10.8762
+  ],
+  "A. Riser-1/M4x18-1|1": [
+   0.95,
+   0.95
+  ],
+  "A. Riser-1/M4x18-3|1": [
+   1.05,
+   1.05
+  ],
+  "A. Riser-1/M4x18-3|2": [
+   9.95,
+   9.95
+  ],
+  "A. Riser-1/M4x18-8|2": [
+   1.05,
+   1.05
+  ],
+  "A. Riser-1/M4x18-2|1": [
+   1.05,
+   1.05
+  ],
+  "A. Riser-1/M4x18-2|2": [
+   9.95,
+   9.95
+  ],
+  "A. Riser-1/M4x18-5|1": [
+   10.05,
+   10.05
+  ],
+  "A. Riser-1/M4x18-5|2": [
+   0.95,
+   0.95
+  ],
+  "A. Riser-1/M4x18-6|2": [
+   1.05,
+   1.05
+  ],
+  "A. Riser-1/M4x18-4|1": [
+   0.95,
+   0.95
+  ],
+  "A. Riser-1/M4x18-7|1": [
+   10.05,
+   10.05
+  ],
+  "A. Riser-1/M4x18-7|2": [
+   0.95,
+   0.95
+  ],
+  "A. Riser-1/M4x12 Countersunk-2|1": [
+   10.9746,
+   10.9746
+  ],
+  "A. Riser-1/M4x12 Countersunk-2|2": [
+   1.9603,
+   1.96
+  ],
+  "A. Slider-1/SliderBody_MidPlateV2-1|1": [
+   0.0,
+   0.0
+  ],
+  "A. Slider-1/SliderBody_MidPlateV2-1|2": [
+   11.0,
+   11.0
+  ],
+  "A. Slider-1/SliderBody_OutPlateV2-1|1": [
+   0.0,
+   0.0
+  ],
+  "A. Slider-1/MirrorSliderBody_MidPlateV2-2|1": [
+   11.0,
+   11.0
+  ],
+  "A. Slider-1/MirrorSliderBody_MidPlateV2-2|2": [
+   0.0,
+   0.0
+  ],
+  "A. Slider-1/MirrorSliderBody_OutPlateV2-2|2": [
+   0.0,
+   0.0
+  ],
+  "A. Handles-1/M4x30-3|1": [
+   0.0,
+   0.0
+  ],
+  "A. Handles-1/M4x30-3|2": [
+   0.0,
+   0.0
+  ],
+  "A. Handles-1/M4x30-1|1": [
+   0.0,
+   0.0
+  ],
+  "A. Handles-1/M4x30-1|2": [
+   0.0,
+   0.0
+  ],
+  "A. Handles-1/HandleLeft-1|1": [
+   0.0,
+   0.0
+  ],
+  "A. Handles-1/HandleMiddle-1|1": [
+   0.1,
+   0.1
+  ],
+  "A. Handles-1/HandleMiddle-1|2": [
+   0.0,
+   0.0
+  ],
+  "A. Handles-1/HandleRight-1|2": [
+   0.1,
+   0.1
+  ],
+  "A. Handles-1/Tensioner-1|1": [
+   0.1999,
+   0.2
+  ],
+  "A. Handles-1/Tensioner-1|2": [
+   0.1999,
+   0.2
+  ],
+  "A. Handles-1/HandleBowPiece-1|1": [
+   0.0,
+   0.0
+  ],
+  "A. Handles-1/HandleBowPiece-1|2": [
+   0.0,
+   0.0
+  ],
+  "A. Handles-1/HandlePinLong-2|1": [
+   4.7776,
+   19.039
+  ],
+  "A. Handles-1/HandlePinLong-2|2": [
+   4.7776,
+   19.039
+  ],
+  "A. Handles-1/HandleLinkLong-1|1": [
+   0.8145,
+   12.9174
+  ],
+  "A. Handles-1/HandleWoodLeft-1|1": [
+   0.45,
+   1.0706
+  ],
+  "A. Handles-1/HandleLinkLong-2|2": [
+   0.8145,
+   12.9174
+  ],
+  "A. Handles-1/HandleBoneLeft-1|1": [
+   0.3125,
+   0.5737
+  ],
+  "A. Handles-1/HandleBoneLeft-1|2": [
+   11.65,
+   11.65
+  ],
+  "A. Handles-1/HandleWoodRight-1|2": [
+   0.4877,
+   1.1163
+  ],
+  "A. Handles-1/HandleWoodMiddle-1|1": [
+   3.55,
+   3.5793
+  ],
+  "A. Handles-1/HandleWoodMiddle-1|2": [
+   3.25,
+   3.2821
+  ],
+  "A. Handles-1/HandleBoneRight-1|1": [
+   11.75,
+   11.75
+  ],
+  "A. Handles-1/HandleBoneRight-1|2": [
+   0.2566,
+   0.55
+  ],
+  "A. Handles-1/HandleSpring-1|1": [
+   5.5616,
+   8.137
+  ],
+  "A. Handles-1/HandleSpring-1|2": [
+   5.4683,
+   8.0665
+  ],
+  "A. Handles-1/6x20 Dowel M4 Tapped-1|1": [
+   6.3165,
+   9.2152
+  ],
+  "A. Handles-1/6x20 Dowel M4 Tapped-1|2": [
+   6.3165,
+   9.2152
+  ],
+  "A. Handles-1/HandleLever-1|1": [
+   3.8165,
+   6.7152
+  ],
+  "A. Handles-1/M4x6 FlangeButton-1|1": [
+   5.0115,
+   7.764
+  ],
+  "A. Handles-1/HandleKey-1|1": [
+   0.55,
+   3.8193
+  ],
+  "A. Handles-1/HandleKey-1|2": [
+   0.45,
+   3.8003
+  ],
+  "A. Handles-1/M2.5x4 SetScrew-1|1": [
+   11.2503,
+   23.3403
+  ],
+  "A. Handles-1/M6x18-1|1": [
+   1.45,
+   1.45
+  ],
+  "A. Handles-1/M6x20-2|1": [
+   4.55,
+   4.55
+  ],
+  "A. Handles-1/M6x20-2|2": [
+   4.45,
+   4.45
+  ],
+  "A. Handles-1/M6x18-3|2": [
+   1.55,
+   1.55
+  ],
+  "A. Handles-1/M2.5x4 SetScrew-2|2": [
+   11.26,
+   23.3459
+  ]
+ }
+}
