@@ -1,13 +1,15 @@
-# TENS-TOPO: the cable bar drawn from Fusion's shape B; its arm tips are being optimised again, with no round end given
+# TENS-TOPO: the cable bar with Fusion's tip B, redrawn with smooth curves; waits for Gabriel's yes on the shape
 
-## Result (session 3, 2027-01-01)
-Status: continue, waiting for Fusion's tip shapes (the coordinator runs them). His CAD and the twin are unchanged.
-- **Gabriel, in order today:** ends not round; of three drawn ends, B (cut corners) is "the least bad"; then: optimise the tips again, "not taking the front cylinder for granted". The drawing of B stopped there.
-- **Bodies and loads for that are ready:** `docs/tens_topo/tip/` (README, `setup.json`, six STEP files). Kept at the tip: only an open sleeve, 1.8 mm of wall round the knob's hole. The knob's push is given as it is: pull on the hole's front wall, foot down in front, screw up.
-- They tell the truth on "tie": highest slices 270, 258, 213 MPa against 275, 258, 210 in the whole contact model (simulated, one density).
-- **Our own coarse run** (`tipopt.py`, `tip/density.png`; simulated, shape only, no stress read): from 2.8 to 4 cm3 the tip is widest 5 to 10 mm behind the knob, narrows past it and ends blunt, 10 to 13 mm in front. Cut from above (4 and 6 cm3) it also opens a slot behind the hole, two legs. Only the fullest free one (6 cm3, as much metal as "tie" has there) turns into a nearly round cup, 16 mm in front. Not fully settled after 36 rounds.
-- The whole-bar figures below still stand: "tie" 64.3 g, u 0.85 (0.84 on the finer mesh), today 78.8 g, u 0.92. No not-round end has had its long solves.
-- Auditor first: `tip.py` `loads()` (the force pair), and the 0.85 without margin.
+## Result (session 4, 2027-01-01)
+Status: needs_human (the look). His CAD and the twin are unchanged.
+- **Gabriel's pick, 12:40:** Fusion's 3-axis tip, "B, cleaned up", no bumps (spec, "Gabriel's pick of the tip"; that section is on main).
+- **Drawn:** `swell` in `tie.py`, `result/Tensioner_swell.step`, picture `docs/cards/TENS-TOPO_tip_clean.png` beside B as Fusion left it.
+- The tip's outline is one cubic curve between the arm's two straight edges: curvature is continuous by construction. No mesh was copied. Widest about 5 mm behind the knob's axis (26.9 mm across), nose 12.7 mm ahead with its tightest round 5.1 mm.
+- Underside: one flat face at z 9 and one broad ruled flank up to z 15. Top: one sweep from z 19 to z 23, then flat to the mount. Window without the tooth.
+- **Different from B:** nose 2.7 mm longer and fuller, sweep straight across the arm instead of hollowed round the knob, underside flat.
+- Computed: 58.0 g (today 78.8, `tie` 64.3). No new face hidden from above and below; thinnest up and down 4.5 mm. Smallest gaps to the neighbours as on `tie`.
+- **Strength: nothing solved on this shape.** Its arm is 0.7 mm lower than on `tie`, whose u is 0.85 with no margin, so expect the root to need metal.
+- Auditor first: the strength figures below belong to the older shapes, none to `swell`.
 
 ## Numbers
 All simulated on assumed loads, nothing tested. u of 460 MPa in a dry fire, of 338 in shots.
@@ -55,10 +57,13 @@ Gaps as on "tie", every face reached from above and below (`fit.json`, `mill.jso
 - 2027-01-01 Decided (Gabriel's pick through the coordinator): B, cut corners, over drop and swept; replaced within minutes by his wish for a new optimisation of the tips.
 - 2027-01-01 Decided: tip study held 25 mm behind the knob, not 28: further back the slice runs into the thin bridge.
 - 2027-01-01 Decided: the knob's tipping goes in as a force pair (foot, screw), not a moment: that is what the contact solve shows, and it loads the metal in front.
+- 2027-01-01 Decided: one version of B, cleaned up; arm top flat at z 23 (no 0.7 mm rise), because the sweep and its bevel stay one clean line.
+- 2027-01-01 Decided: bridge's front at x -201.4 and 3.0 mm wide, so that the window is 5.1 mm wide for a 4 mm cutter.
 
 ## Next steps
-1. Fusion's tip shapes from the coordinator (least mass at factor 1.37, free and 3-axis, and a stiffer one). If Fusion is out of reach, `tipopt.py` is the fallback.
-2. Draw the tip after them on "tie"'s arm in `tie.py`: `pointed()` takes the end by its corners (`ENDS`), `step()` makes the rise behind the knob straight. The coordinator's list for a good line (spec, "Gabriel's pick of the ends"): no waist, even rim on the two long sides, broad bevels that run on, a trapezoid window, underside in one line. `blade` and `chisel` in `ENDS` are outlines only: their edge break fails in the modeller (`tie.py` `body`, the lower edge).
-3. Use the wider rear edge (t1 13, tie 3.2): u 0.84 on B, 0.85 with +-3 %.
-4. Picture and STEP to the coordinator before long solves. Then ring, shot and contact at two densities, `fit`, `mill`, the final picture (acceptance: today, optimised, machinable).
-5. Ringing needs `scratch/settle` (shot_swing, shot_ring), copied from `C:/PX2work/wt2/w5/scratch/settle`. Solves side by side: give each its own `judge.OUT`, they all write `judge.json`.
+1. Gabriel's yes on `docs/cards/TENS-TOPO_tip_clean.png`, through the coordinator. Other wishes: the control points are `ENDS["swell"]` in `tie.py` (`curve` the outline, `low` the keel).
+2. First `judge plain swell` (was queued behind other tasks' long solves; stopped unsolved, nothing in `judge.json`) against `tie`'s row. Add `swell` spots to `HOT` in `judge.py`; without them it uses `tie`'s.
+3. Then ring, shot and contact at two densities. If the root is over 0.85: `up` 0.7 back (the top bevel then failed in the modeller with every sweep tried) or more width, `t1` and `t2`.
+4. `fit`, `mill`, the final picture (today, `outcome_02`, machinable) and one on the bow; compare mass, u, sink at the knob, milling.
+5. The modeller is touchy: `soft` 2.5 breaks the union, 3.0 works. A corner about 1 mm long under the front edge, near (-199, 16.4, 15.4), has no edge break yet.
+6. Ringing needs `scratch/settle` (shot_swing, shot_ring), copied from `C:/PX2work/wt2/w5/scratch/settle`. Solves side by side: give each its own `judge.OUT`, they all write `judge.json`.
