@@ -362,6 +362,31 @@
    "dep_reason": {
     "CAD-RESYNC-KNOB": "its mesh set, rows and drawn cable"
    }
+  },
+  {
+   "id": "STRING-JAW",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 40,
+   "deps": [
+    "STRING-RUB"
+   ],
+   "dep_reason": {
+    "STRING-RUB": "its tool and the cable's end"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/checks/test_string_clearance.py",
+   "title": "The drawn string no longer passes through the nut's jaws at release",
+   "spec": "run2/specs/STRING-JAW.md",
+   "acceptance": [
+    "From the trigger break on, the drawn string is at most 0.03 mm inside the nut, in the timeline and in Play; or the drawing is left as it is, with the reason measured.",
+    "No jump of the legs larger than today's largest in the launch; every other sample of the cycle identical.",
+    "Forces, bolt position and timing unchanged; a clash left at release is reported."
+   ],
+   "est_h": 1,
+   "mem_class": "medium",
+   "test_budget_min": 15,
+   "audit": "full"
   }
  ]
 }
