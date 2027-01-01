@@ -4472,7 +4472,7 @@
    "valid_for": "bolt shots, 25 000 cycles: line through 1520 N and 5050 N per shot",
    "active": true,
    "bolt_only": true,
-   "note": "u 0.71 at the design case, mostly the screw's steady squeeze. KNOB-B-MESH: 0.70 with the arm's ringing counted, so the row stands. The thread's sharp edge never settles in the model: that figure is read 0.13 mm into the metal (theory of critical distances, length assumed)",
+   "note": "u 0.71 at the design case, mostly the screw's steady squeeze. KNOB-B-MESH: 0.71 with the arm's ringing counted, so the row stands. The thread's sharp edge never settles in the model: that figure is read 0.13 mm into the metal (theory of critical distances, length assumed)",
    "derive": {
     "kind": "py_line",
     "module": "docs.cad.CAD-RESYNC-KNOB.effort_rows",

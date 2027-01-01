@@ -114,6 +114,10 @@ def verdict(o, bevel):
         k = ring.get(n + " thread", ring["first thread"])
         g, every = (goodman(a, a + (q - a) * k, R[n][0.13]) for q in (e, y))
         r["shots with ringing"][n] = dict(g, u_if_every_shot_pulled_5050_N=round(every["u"] * size, 3), largest_over_smallest=round(size, 3), u_largest=round(g["u"] * size, 3))
+    R2 = max(1.0, R["first"][0.065])
+    X = T.round_ring(15.0, 0.065)
+    a, e = T.stress_at(F["small_clamp"], X, 0), T.stress_at(F["small_shot"], X, 0)
+    r["first thread in shots if the assumed length were half"] = round(goodman(a, a + (e - a) * ring["first thread"], R2)["u"] * r["shots with ringing"]["first"]["largest_over_smallest"], 3)
     return r
 
 

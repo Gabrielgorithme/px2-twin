@@ -38,7 +38,7 @@ Heights on the knob are from its foot (the face that sits on the arm), up positi
 | Through hole | D6.4 | +-0.1 | |
 | Seat, from below | 90 deg, **D13.6** at the underside | +-0.1 | a real M6 head sits 0.03 to 0.48 inside |
 | Seat's upper edge | from D7.2, 0.4 wide by 1.0 high | +-0.1 | takes the sharp edge off |
-| Screw | M6 x 10, ISO 10642, class 10.9 (12.9 is as good) | stock | **4 N·m** and a drop of threadlocker |
+| Screw | M6 x 10, ISO 10642, class 10.9 (12.9 is as good), with its bevelled end as bought: never sawn flat (KNOB-B-MESH: the last thread in the knob then reads up to u 0.92 in fatigue, 0.58 with the bevel) | stock | **4 N·m** and a drop of threadlocker |
 
 ## How the thread is made
 From below, in the set-up that makes the spigot: his 4 mm flat end mill (T40, 12 mm flutes) opens D6.4 x 1.4, then D5.0 x 8.6 with a flat floor. No drill point: a 118 degree point that leaves 1.0 mm under the top would end the full thread at z 18.8, short of the longest screw's end.

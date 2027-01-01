@@ -196,13 +196,13 @@
   "real thread over glued": {
    "first": {
     "0.41": 1.0,
-    "0.13": 1.219,
+    "0.13": 1.225,
     "0.065": 1.187
    },
    "last": {
     "0.41": 1.123,
-    "0.13": 1.568,
-    "0.065": 1.463
+    "0.13": 1.593,
+    "0.065": 1.501
    },
    "bore's corner, D6.4": {
     "0.41": 2.14,
@@ -267,20 +267,20 @@
   },
   "shots with ringing": {
    "first": {
-    "u": 0.804,
-    "half_swing_MPa": 60.0,
-    "mean_MPa": 297.5,
-    "u_if_every_shot_pulled_5050_N": 1.113,
+    "u": 0.808,
+    "half_swing_MPa": 60.3,
+    "mean_MPa": 299.0,
+    "u_if_every_shot_pulled_5050_N": 1.118,
     "largest_over_smallest": 1.055,
-    "u_largest": 0.848
+    "u_largest": 0.852
    },
    "last": {
-    "u": 0.905,
-    "half_swing_MPa": 44.2,
-    "mean_MPa": 384.5,
-    "u_if_every_shot_pulled_5050_N": 1.583,
+    "u": 0.919,
+    "half_swing_MPa": 44.9,
+    "mean_MPa": 390.6,
+    "u_if_every_shot_pulled_5050_N": 1.608,
     "largest_over_smallest": 1.0,
-    "u_largest": 0.905
+    "u_largest": 0.919
    },
    "bore's corner, D6.4": {
     "u": 0.496,
@@ -291,6 +291,7 @@
     "u_largest": 0.523
    }
   },
+  "first thread in shots if the assumed length were half": 1.114,
   "bar's hole, shots with ringing": {
    "swing x": 1.358,
    "coarse": {
@@ -326,7 +327,7 @@
   "real thread over glued": {
    "first": {
     "0.41": 1.0,
-    "0.13": 1.007,
+    "0.13": 1.02,
     "0.065": 1.0
    },
    "last": {
@@ -335,7 +336,7 @@
     "0.065": 1.0
    },
    "bore's corner, D6.4": {
-    "0.41": 1.749,
+    "0.41": 1.751,
     "0.13": 2.081
    }
   },
@@ -379,7 +380,7 @@
     ]
    },
    "bore's corner, D6.4, smallest": {
-    "MPa": 257.5,
+    "MPa": 257.8,
     "u": 0.56,
     "glued_two_meshes_MPa": [
      145.8,
@@ -387,8 +388,8 @@
     ]
    },
    "bore's corner, D6.4, largest": {
-    "MPa": 262.7,
-    "u": 0.571,
+    "MPa": 263.0,
+    "u": 0.572,
     "glued_two_meshes_MPa": [
      149.7,
      150.2
@@ -397,12 +398,12 @@
   },
   "shots with ringing": {
    "first": {
-    "u": 0.664,
-    "half_swing_MPa": 49.6,
-    "mean_MPa": 245.8,
-    "u_if_every_shot_pulled_5050_N": 0.919,
+    "u": 0.673,
+    "half_swing_MPa": 50.2,
+    "mean_MPa": 248.9,
+    "u_if_every_shot_pulled_5050_N": 0.932,
     "largest_over_smallest": 1.055,
-    "u_largest": 0.701
+    "u_largest": 0.71
    },
    "last": {
     "u": 0.577,
@@ -420,6 +421,7 @@
     "largest_over_smallest": 1.055,
     "u_largest": 0.459
    }
-  }
+  },
+  "first thread in shots if the assumed length were half": 0.939
  }
 }

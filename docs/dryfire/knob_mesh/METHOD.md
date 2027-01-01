@@ -11,3 +11,11 @@ Places: the knob at its first loaded thread (z 15.0) and last (z 18.25); the upp
 3. **Screw:** VDI 2230. Fatigue on the nominal stress of the stress area (pull and bending of the section at the first thread), against its +-256 MPa, which is a nominal-stress limit already. Yield on the nominal stress too, with the twist left by tightening added.
 4. **Ringing:** the glued ringing model's stresses at the thread and hole edge over 30 ordinary shots. All swings of a shot are counted (rainflow, Miner, slope 0.143) into one equal swing; over the swing of the same cable pull following at once, this is the factor. Worst of two dampings, two cable directions and frequencies 3 % off.
    The contact joint is then solved at the cable load times that factor, since its stress does not grow in proportion.
+
+## Changed after the first results (2027-01-01)
+Said here because the rules above were written first.
+- **Slice's hold.** First held rigidly on its outside, which shielded the upper threads; now the whole knob stands on its foot, as on the arm. The ratios went from 1.38 to 1.15 (first thread, dry fire) and from 1.65 to 1.47 (last thread, shots).
+- **Read-out in the slice.** Points nearer to another face than to the thread root are left out: at 0.41 mm they fell on the free bore's own corner. That corner has its own line.
+- **Screw's end.** The slice's screw stopped dead after its last full tooth. A bought screw has a bevelled end (ISO 4753) whose partly formed tooth shares the load. Both are in `judge.json`: `verdict` (dead stop, upper bound) and `verdict, screw's end bevelled` (the part as bought, used).
+- **Ringing.** The place's own factor is put on the swing of the finer whole solves (clamp and 1520 N): that gives more swing than the whole solves at 2070 N on the coarse mesh. The largest knob is taken by the coarse pair's ratio, 1.055.
+- **Mesh floor.** `tools/fe` meshes no finer than a tenth of `h` unless a `refine` ball asks: the first 0.075 and 0.04 mm runs were really 0.1 mm, and were thrown away.
