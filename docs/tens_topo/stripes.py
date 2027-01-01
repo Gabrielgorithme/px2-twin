@@ -61,14 +61,24 @@ def load(f):
     return np.vstack(P), np.vstack(F), np.vstack(N)
 
 
-def main(out, f, other=None, rows=("stripes", "shaded")):
+def main(out, f, other=None, part="all", rows=("stripes", "shaded")):
     P, F, N = load(f)
+    import trimesh
+    t = trimesh.Trimesh(P, F)
+    t.merge_vertices(digits_vertex=3)
+    print("as triangles: closed", t.is_watertight, "pieces", t.body_count, "mm3", round(t.volume))
+    if part == "arm":                                            # one arm, close
+        k = (P[:, 1] > 9) & (P[:, 0] > -222.6)
+        F = F[k[F].all(1)]
+        u, F = np.unique(F, return_inverse=True)
+        P, N, F = P[u], N[u], F.reshape(-1, 3)
     m = pv.PolyData.from_regular_faces(P, F)
     rows = [*rows, *(["distance"] if other else [])]
     if other:
-        import trimesh
         d = -trimesh.proximity.signed_distance(trimesh.load(other), P)
         m["distance, mm"] = d
+        d0, d = d, d[(np.hypot(P[:, 0] + 190.49, abs(P[:, 1] + 0.05) - 38.55) > 9) & (P[:, 0] > -222.6)]      # mount and knob's hole are put in exact
+        print("under the mesh by more than 0.3:", round(100 * (d < -.3).mean(), 1), "%, over it:", round(100 * (d > .3).mean(), 1), "%")
         print("distance to the mesh: median", np.median(abs(d)).round(3), "90 %", np.percentile(abs(d), 90).round(2), "95 %", np.percentile(abs(d), 95).round(2), "over 0.3:", round(100 * (abs(d) > .3).mean(), 1), "%")
     c = (P.min(0) + P.max(0)) / 2
     p = pv.Plotter(off_screen=True, shape=(len(rows), len(VIEWS)), window_size=(460 * len(VIEWS), 480 * len(rows)), border=False)

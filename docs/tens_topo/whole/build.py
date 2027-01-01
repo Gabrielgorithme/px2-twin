@@ -24,6 +24,8 @@ SLACK = 0.05                                                     # Fusion refuse
 
 # The wall the hole needs, from the contact solves (judge.json): 21.1 wide beside the hole read 488 MPa, 24.4 wide and 11 ahead 367. Pulled at the flanks beside the axis (u 0, w +-6.5, z 18.4), little at the nose, next to nothing behind.
 # Half outline (along the pull, across it) from the knob's axis: ahead of it the wall of `blend`, which held; behind it drawn in to the sleeve, so that the arm may join as it likes. Only z 13.4 to 19: below, hollows stay free.
+# Not used: Gabriel, 1 January: "Make sure to not force shapes at the arm tips so it can grow organically". GIVEN = True brings it back.
+GIVEN = False
 COLLAR, Z_LOW = [(11.0, 0.0), (10.0, 3.4), (8.0, 6.2), (5.0, 9.1), (2.0, 11.2), (0.0, 12.1), (-2.5, 12.2), (-5.5, 10.4), (-7.8, 7.0), (-8.6, 3.4), (-8.8, 0.0)], T.Z_FLOOR
 SWEEP = dict(r0=15.1, r_in=5.0, r_out=9.0, lean=44.0)            # the cable's room behind the knob ends in this hollow, not in an upright wall: that wall gave the sharp ledge Gabriel marked, and our highest stress (fusion/judge.json, z 19.1)
 
@@ -49,9 +51,11 @@ def collar():
 
 
 def sleeve(occ, h):
-    """The open sleeve of the tip study in a wall shaped by the load; its faces stay apart, so that the same ones can be loaded."""
+    """The open sleeve of the tip study; GIVEN: in a wall shaped by the load, its faces kept apart, so that the same ones can be loaded."""
     with hand(h) as s:
         v = T.sleeve(occ)
+        if not GIVEN:
+            return v
         p = [occ.addPoint(*(s + u * T.U + w * T.W), Z_LOW) for u, w in collar()]
         f = occ.addPlaneSurface([occ.addCurveLoop([occ.addBSpline([*p, p[0]], degree=3)])])
         c = [e for e in occ.extrude([(2, f)], 0, 0, 19.0 - Z_LOW) if e[0] == 3]

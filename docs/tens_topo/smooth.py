@@ -14,7 +14,7 @@ from docs.tens_topo import tip as T
 
 OUT = B.G.REPO / "scratch/tens_topo/smooth"
 # pitch: knots; grid: samples; lam: fairness; band: mm left out along the outline, where the mesh rolls over its edge; fair: outline's allowed mean distance; edge: break of the edges; flats: heights that stay planes
-SET = dict(steep=1.7, rim=3.0, pitch=1.5, grid=0.3, lam=0.01, band=0.4, fair=0.08, edge=0.8, flats=(9.0, 19.0, 23.0), snap=0.06, bore=8.4, whole=0, hand=1)
+SET = dict(steep=2.5, rim=2.0, pitch=1.5, grid=0.3, lam=0.05, band=0.4, fair=0.08, edge=0.7, flats=(9.0, 17.9, 19.0, 23.0), snap=0.06, bore=8.4, whole=0, hand=1)
 SHAPES = {"tip": dict(stl="tip/fusion/tip_02_3axis_7075_it18.stl"), "first": dict(stl="fusion/outcome_02_3axis_7075_it19.stl", whole=1, bore=9.6)}
 
 
@@ -215,6 +215,18 @@ def grad(s, xy, h=0.02):
     return np.stack([(value(s, xy + d) - value(s, xy - d)) / (2 * h) for d in (np.array([h, 0]), np.array([0, h]))], -1)
 
 
+def hollows(r, k, xy, h=0.1):
+    """Radius of the tightest hollow at each place of a height surface, for the ball end mill: 1 / the larger principal curvature towards the tool."""
+    s = {"hi": 1, "lo": -1}[k]
+    f = lambda a, b: s * value(r[k], xy + [a * h, b * h])  # noqa: E731
+    z = f(0, 0)
+    p, q = (f(1, 0) - f(-1, 0)) / (2 * h), (f(0, 1) - f(0, -1)) / (2 * h)
+    a, c, b = (f(1, 0) - 2 * z + f(-1, 0)) / h**2, (f(0, 1) - 2 * z + f(0, -1)) / h**2, (f(1, 1) - f(1, -1) - f(-1, 1) + f(-1, -1)) / (4 * h**2)
+    w = np.sqrt(1 + p * p + q * q)
+    H, K = ((1 + q * q) * a - 2 * p * q * b + (1 + p * p) * c) / (2 * w**3), (a * c - b * b) / w**4
+    return 1 / np.maximum(H + np.sqrt(np.maximum(H * H - K, 0)), 1e-6)
+
+
 def strips(r, g):
     """Per ring of the outline: points along it, the way in, the edge's rounds as cubic sections that leave the height surface and the wall in their own direction."""
     from scipy.interpolate import splev
@@ -231,7 +243,8 @@ def strips(r, g):
         for _ in range(12):                                      # a thin rim takes a smaller round
             q, out_ = p + inward * e[:, None], lambda k: np.clip(-(grad(r[k], q) * inward).sum(1), -1.2, 1.2)
             h = value(r["hi"], q) - value(r["lo"], q) + 0.55 * e * (out_("hi") - out_("lo")) - 2 * e
-            e = np.where(h < 0.4, 0.8 * e, e)
+            e = np.where(h < 0.5, 0.85 * e, e)
+        e = np.min([np.roll(e[:-1], k) for k in range(-10, 11)], 0)[np.r_[0:n, 0]]
         e = np.convolve(np.r_[e[-31:-1], e, e[1:31]], np.ones(21) / 21, "same")[30:-30]
         q = p + inward * e[:, None]
         rim = {}
@@ -277,6 +290,19 @@ def solid(r, g):
     BRepLib.OrientClosedSolid_s(v)
     p = GProp_GProps()
     BRepGProp.VolumeProperties_s(v, p)
+    x, y = (np.arange(*q, 0.1) for q in ((r["hi"]["G"][0, 0, 0], r["hi"]["G"][-1, 0, 0]), (r["hi"]["G"][0, 0, 1], r["hi"]["G"][0, -1, 1])))
+    from scipy.interpolate import splev
+    from shapely import contains_xy
+    from shapely.geometry import Polygon
+    xy = np.stack(np.meshgrid(x, y, indexing="ij"), -1).reshape(-1, 2)
+    R = [np.array(splev(np.linspace(0, 1, 3000), c)).T for c in r["rings"]]
+    xy = xy[contains_xy(Polygon(R[0], R[1:]), *xy.T)]
+    print("mm3 by adding up heights", round(float((value(r["hi"], xy) - value(r["lo"], xy)).sum() * 0.01)), "(edges not yet rounded)")
+    far = xy[(np.min([np.hypot(*(xy - c).T) for c in ((B.S[0], B.S[1]), (B.S[0], 2 * B.YM - B.S[1]))], 0) > 9) & (xy[:, 0] > B.CUT + 0.5)]
+    far = far[contains_xy(Polygon(R[0], R[1:]).buffer(-0.7), *far.T)]
+    for k in ("hi", "lo"):
+        c = hollows(r, k, far)
+        print(k, "tightest hollow R", c.min().round(2), "at", far[c.argmin()].round(1), "| tighter than 1.5:", round(100 * (c < 1.5).mean(), 2), "%")
     print("sewn: open edges", sew.NbFreeEdges(), "valid", BRepCheck_Analyzer(v).IsValid(), "mm3", round(p.Mass()))
     return v
 
@@ -294,7 +320,7 @@ def exact(occ, v, g):
         v = occ.cut(v, [(3, occ.addBox(-270, -60, 0, 270 + B.CUT, 120, 50))])[0]
         for (x, y), q in (B.HOLES["m3_rear"], B.HOLES["m3_front"]):
             v = occ.cut(v, [(3, occ.addCylinder(x, y, 0, 0, 0, 50, q))])[0]
-        v = occ.fuse(B.keep_mount(occ), v)[0]
+        v = occ.fuse(occ.cut(B.keep_mount(occ), [(3, occ.addBox(B.CUT, -60, 0, 60, 120, 50))])[0], v)[0]      # only behind x -222.6: ahead of it the strip for the bolt holder is the surfaces' own planes, its holes exact
     return v
 
 
