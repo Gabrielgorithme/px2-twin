@@ -3,8 +3,11 @@ cables: overlap in mm3 with knob, bar, screw and everything else near; gaps in m
 assert not docs(), len(docs())
 A = open_doc(ROOT + "/Assemblies/PX2.SLDASM", readonly=True)
 activate(A)
-bad = [x.GetPathName() for x in docs() if not x.GetPathName().replace("\\", "/").lower().startswith(ROOT.lower())]
-assert not bad, bad[:5]
+HOME = "C:/Users/gabri/OneDrive/PX2"
+SHA = lambda p: __import__("hashlib").sha256(open(p, "rb").read()).hexdigest()  # noqa: E731
+OUTSIDE = [x.GetPathName().replace("\\", "/") for x in docs() if not x.GetPathName().replace("\\", "/").lower().startswith(ROOT.lower())]
+for p_ in OUTSIDE:                                                # derived parts keep the full path of their master: fine while it is byte for byte the one under ROOT
+    assert p_.startswith(HOME) and SHA(p_) == SHA(ROOT + p_[len(HOME):]), p_
 OUT = {"opened_with": whats_wrong(A)}
 T0 = time.time()
 
@@ -49,7 +52,7 @@ for cfg in ("Load", "Preload"):
             cab = [c for c in comps(A, resolved_only=True) if re.search(cfg + r"Cable[MP]_ext", c.Name2)]
             assert len(cab) == 2, [c.Name2 for c in cab]
             row["cable_gaps"] = {c.Name2.split("/")[-1]: near(c, 4, 12) for c in cab}
-            row["cable_overlaps"] = {c.Name2.split("/")[-1]: [[x["b"].split("/")[-1], round(x["volume_mm3"], 4)] for x in interference(A, c)["hits"]] for c in cab}
+            row["cable_overlaps"] = {c.Name2.split("/")[-1]: [[x["a"].split("/")[-1], x["b"].split("/")[-1], round(x["volume_mm3"], 4)] for x in interference(A, c)["hits"]] for c in cab}
         OUT[cfg + "/" + pos] = row
         print(cfg, pos, round(time.time() - T0), row["wrong"], row["parts"])
         print("  ", json.dumps({k: v for k, v in row.items() if k not in ("places", "wrong", "parts")}))
