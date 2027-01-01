@@ -1,6 +1,7 @@
 """HANDLE-REAR-CAD: drawn part against its target solid, both ways, in the part's own axes, mm. Outside SolidWorks.
 python docs/cad/HANDLE-REAR-CAD/against.py <name> <drawn.step> <target.step> [limit] -> compare.json (simulated, geometry)
 A distance runs from a spot on one exact surface to the nearest spot of the other's fine mesh (chord error 0.005). Spots: 0.35 mm apart."""
+import copy
 import json
 import sys
 from pathlib import Path
@@ -9,14 +10,36 @@ import build123d as b
 import numpy as np
 import pyvista as pv
 import trimesh
+from OCP.BRepTools import BRepTools
 
 HERE = Path(__file__).resolve().parent
+HOLES = []
 
 
 def surf(f):
+    """fine triangles of every face; a face the mesher gives up on (one old loft face does) is tried with other settings, and named if it stays open"""
     s = b.import_step(f)
-    v, t = b.Compound(list(s.solids())).tessellate(0.005, 0.1)
-    return trimesh.Trimesh(np.array([(p.X, p.Y, p.Z) for p in v]), np.array(t), process=False), sum(q.volume for q in s.solids())
+    V, T, n = [], [], 0
+    for F in s.faces():
+        for tol, ang in ((.005, .1), (.008, .15), (.003, .07), (.012, .2), (.02, .3), (.05, .5)):
+            w = F if tol == .005 else copy.deepcopy(F)
+            if tol != .005:
+                BRepTools.Clean_s(w.wrapped)
+            v, t = w.tessellate(tol, ang)
+            p = np.array([(q.X, q.Y, q.Z) for q in v]).reshape(-1, 3)
+            t = np.array(t, int).reshape(-1, 3)
+            ar = np.linalg.norm(np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]]), axis=1).sum() / 2 if len(t) else 0
+            if abs(ar - F.area) < .02 * F.area + .05:
+                break
+        else:
+            q = F.bounding_box()
+            print("   not meshed:", Path(f).name, round(F.area, 1), [round(x, 1) for x in (*q.min, *q.max)])
+            HOLES.append([*q.min, *q.max])
+            continue
+        V.append(p)
+        T.append(t + n)
+        n += len(p)
+    return trimesh.Trimesh(np.concatenate(V), np.concatenate(T), process=False), sum(q.volume for q in s.solids())
 
 
 def far(a, c, lim):
