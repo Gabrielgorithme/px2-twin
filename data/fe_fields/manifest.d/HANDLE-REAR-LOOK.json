@@ -1,0 +1,84 @@
+{
+ "entries": [],
+ "solved_not_exported": {
+  "note": "HANDLE-REAR-LOOK (2027-01-01): the new bow piece, 8 load cases (docs/fe/handle_rear/fe.json, rows 'keep ...'). Not mapped to the twin: the twin shows today's parts until the CAD is changed. The grip halves with key and hook: docs/fe/handle_rear/halves_final5.json, keys 3587b71bd8c979a8 (downK_left_5_spot), 46aa33c8b6f897af (foldedK_left_5_spot).",
+  "part": "HandleBowPiece#1",
+  "studies": [
+   {
+    "fe_key": "92b76071d59f0eeb",
+    "load_case": "bow_folded_turn",
+    "case_group": "handle_knock_and_fold",
+    "converged": false,
+    "note": "8 % between two densities, at the sharp end of the model's own hold; 1 % away from it"
+   },
+   {
+    "fe_key": "d5092b3dd3cc35cc",
+    "load_case": "bow_folded_back",
+    "case_group": "handle_knock_and_fold",
+    "converged": true
+   },
+   {
+    "fe_key": "bea8901bce9cd346",
+    "load_case": "bow_seat",
+    "case_group": "handle_knock_and_fold",
+    "converged": false,
+    "note": "one density, u below 0.6"
+   },
+   {
+    "fe_key": "58082de37ae4dbbe",
+    "load_case": "bow_down",
+    "case_group": "handle_knock_and_fold",
+    "converged": false,
+    "note": "8 % between two densities at the held edge, u 0.57 or less"
+   },
+   {
+    "fe_key": "4a5cfae2b6e79d13",
+    "load_case": "bow_down_back",
+    "case_group": "handle_knock_and_fold",
+    "converged": false,
+    "note": "one density, u below 0.6"
+   },
+   {
+    "fe_key": "80937a1f39854988",
+    "load_case": "bow_folded_35",
+    "case_group": "handle_knock_and_fold",
+    "converged": false,
+    "note": "one density, u below 0.6"
+   },
+   {
+    "fe_key": "1b601c0723698f6d",
+    "load_case": "bow_side_down",
+    "case_group": "handle_knock_and_fold",
+    "converged": false,
+    "note": "one density, u below 0.6"
+   },
+   {
+    "fe_key": "0595a8eb18d35182",
+    "load_case": "bow_side_folded",
+    "case_group": "handle_knock_and_fold",
+    "converged": false,
+    "note": "one density, u below 0.6"
+   },
+   {
+    "fe_key": "7911aaef1d9e4dfb",
+    "load_case": "bow_folded_turn_fine",
+    "case_group": "handle_knock_and_fold",
+    "converged": false,
+    "note": "8 % between two densities, at the sharp end of the model's own hold; 1 % away from it"
+   },
+   {
+    "fe_key": "5ca5184f714e009e",
+    "load_case": "bow_down_fine",
+    "case_group": "handle_knock_and_fold",
+    "converged": false,
+    "note": "8 % between two densities at the held edge, u 0.57 or less"
+   },
+   {
+    "fe_key": "aa5fd33159bc9574",
+    "load_case": "bow_folded_back_fine",
+    "case_group": "handle_knock_and_fold",
+    "converged": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "label": "simulated, one density, HANDLE-LOOK's saved solves; limit 460 MPa",
+ "unit": "MPa: highest, median",
+ "bow_folded_back_light": {
+  "outer end, low (|y| over 10, z under -7)": [
+   50.8,
+   12.1
+  ],
+  "its lowest 5 mm (|y| over 10, z under -11.7)": [
+   50.8,
+   10.7
+  ],
+  "outer strip beside the screw (|y| over 18)": [
+   224.9,
+   41.7
+  ],
+  "round the outer screw (|y| over 10, z over -7)": [
+   273.9,
+   34.5
+  ],
+  "whole piece": [
+   273.9,
+   24.6
+  ]
+ },
+ "bow_folded_turn_light": {
+  "outer end, low (|y| over 10, z under -7)": [
+   56.1,
+   10.0
+  ],
+  "its lowest 5 mm (|y| over 10, z under -11.7)": [
+   56.1,
+   12.3
+  ],
+  "outer strip beside the screw (|y| over 18)": [
+   42.9,
+   9.9
+  ],
+  "round the outer screw (|y| over 10, z over -7)": [
+   54.4,
+   17.3
+  ],
+  "whole piece": [
+   214.1,
+   18.8
+  ]
+ },
+ "bow_folded_35_light": {
+  "outer end, low (|y| over 10, z under -7)": [
+   45.7,
+   10.9
+  ],
+  "its lowest 5 mm (|y| over 10, z under -11.7)": [
+   45.7,
+   9.5
+  ],
+  "outer strip beside the screw (|y| over 18)": [
+   198.7,
+   37.0
+  ],
+  "round the outer screw (|y| over 10, z over -7)": [
+   242.3,
+   30.5
+  ],
+  "whole piece": [
+   242.3,
+   22.6
+  ]
+ },
+ "bow_down_light": {
+  "outer end, low (|y| over 10, z under -7)": [
+   45.3,
+   10.1
+  ],
+  "its lowest 5 mm (|y| over 10, z under -11.7)": [
+   45.3,
+   12.4
+  ],
+  "outer strip beside the screw (|y| over 18)": [
+   28.5,
+   5.8
+  ],
+  "round the outer screw (|y| over 10, z over -7)": [
+   45.3,
+   13.0
+  ],
+  "whole piece": [
+   179.8,
+   15.1
+  ]
+ },
+ "bow_down_back_light": {
+  "outer end, low (|y| over 10, z under -7)": [
+   23.4,
+   6.7
+  ],
+  "its lowest 5 mm (|y| over 10, z under -11.7)": [
+   23.4,
+   6.4
+  ],
+  "outer strip beside the screw (|y| over 18)": [
+   119.9,
+   25.1
+  ],
+  "round the outer screw (|y| over 10, z over -7)": [
+   143.7,
+   20.6
+  ],
+  "whole piece": [
+   163.0,
+   13.0
+  ]
+ },
+ "bow_seat_light": {
+  "outer end, low (|y| over 10, z under -7)": [
+   14.7,
+   3.3
+  ],
+  "its lowest 5 mm (|y| over 10, z under -11.7)": [
+   14.7,
+   3.5
+  ],
+  "outer strip beside the screw (|y| over 18)": [
+   9.7,
+   2.2
+  ],
+  "round the outer screw (|y| over 10, z over -7)": [
+   12.9,
+   4.2
+  ],
+  "whole piece": [
+   100.2,
+   4.7
+  ]
+ },
+ "bow_side_down_light": {
+  "outer end, low (|y| over 10, z under -7)": [
+   10.3,
+   1.9
+  ],
+  "its lowest 5 mm (|y| over 10, z under -11.7)": [
+   10.3,
+   1.8
+  ],
+  "outer strip beside the screw (|y| over 18)": [
+   17.1,
+   4.8
+  ],
+  "round the outer screw (|y| over 10, z over -7)": [
+   17.1,
+   4.1
+  ],
+  "whole piece": [
+   125.8,
+   7.3
+  ]
+ },
+ "bow_side_folded_light": {
+  "outer end, low (|y| over 10, z under -7)": [
+   16.2,
+   2.8
+  ],
+  "its lowest 5 mm (|y| over 10, z under -11.7)": [
+   16.2,
+   2.5
+  ],
+  "outer strip beside the screw (|y| over 18)": [
+   8.5,
+   2.6
+  ],
+  "round the outer screw (|y| over 10, z over -7)": [
+   10.2,
+   3.3
+  ],
+  "whole piece": [
+   93.5,
+   4.9
+  ]
+ },
+ "bow_folded_back": {
+  "outer end, low (|y| over 10, z under -7)": [
+   48.3,
+   12.9
+  ],
+  "its lowest 5 mm (|y| over 10, z under -11.7)": [
+   48.3,
+   11.7
+  ],
+  "outer strip beside the screw (|y| over 18)": [
+   217.8,
+   40.9
+  ],
+  "round the outer screw (|y| over 10, z over -7)": [
+   261.9,
+   34.1
+  ],
+  "whole piece": [
+   261.9,
+   24.3
+  ]
+ },
+ "bow_folded_35": {
+  "outer end, low (|y| over 10, z under -7)": [
+   44.3,
+   11.7
+  ],
+  "its lowest 5 mm (|y| over 10, z under -11.7)": [
+   44.3,
+   10.6
+  ],
+  "outer strip beside the screw (|y| over 18)": [
+   192.5,
+   36.2
+  ],
+  "round the outer screw (|y| over 10, z over -7)": [
+   231.8,
+   30.1
+  ],
+  "whole piece": [
+   231.8,
+   22.2
+  ]
+ }
+}

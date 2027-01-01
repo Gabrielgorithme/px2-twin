@@ -1,0 +1,16 @@
+{
+ "label": "simulated, one density, 400 N knock at the toe; highest von Mises within 2.5 mm of the hole's middle; the hole itself is not in the model: x 3 by hand (round hole in a pulled plate)",
+ "3587b71bd8c979a8": {
+  "case": "rear_final5_downK_left_5",
+  "left": {
+   "nodes": 74,
+   "MPa": 0.7,
+   "u with the hole": 0.005
+  },
+  "right": {
+   "nodes": 41,
+   "MPa": 0.9,
+   "u with the hole": 0.006
+  }
+ }
+}
