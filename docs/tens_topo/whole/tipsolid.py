@@ -10,7 +10,7 @@ from docs.tens_topo import smooth as Sm
 from docs.tens_topo.whole import tipkept as K
 from docs.tens_topo.whole import wholeopt as O
 
-SOLID = dict(whole=1, clear=True, seat=11.0, pitch=1.5, fine=(0.45, ((-208.0, -181.0),), ((20.0, 49.0), (-49.1, -20.1))), lam=3.0, lam_top=0.3, edge=0.7, rim=3.0, steep=3.0, fair=0.05, root=0.0, tipfirm=500.0, flank=8.0, gap=0.08, hold=200.0, up=0.95, front=-201.4, y_up=11.0, lean=1.6, corner=11.0, bevel=1.05, mountfirm=3000.0, beside=0.05, waist=12.0, shoulder=6.0, tie=3.0, tie_low=18.5, win_x=-209.5, win_y0=8.0, win_y1=14.0, win_r=2.0, wing=8.0, calm=4.0, band=-1.0, wall=10.8, till=2.5, crest=3.0, crestfirm=65.0, topfirm=1000.0, heel=0.18)
+SOLID = dict(whole=1, clear=True, seat=11.0, pitch=1.5, fine=(0.45, ((-208.0, -181.0),), ((20.0, 49.0), (-49.1, -20.1))), lam=3.0, lam_top=0.3, edge=0.7, rim=3.0, steep=3.0, fair=0.05, root=0.0, tipfirm=500.0, flank=8.0, gap=0.08, hold=200.0, up=0.85, front=-201.4, y_up=10.0, lean=1.6, corner=11.0, bevel=1.05, mountfirm=3000.0, beside=0.05, waist=12.0, shoulder=6.0, tie=3.0, tie_low=18.5, win_x=-209.5, win_y0=8.0, win_y1=14.0, win_r=2.0, wing=8.0, calm=4.0, band=-1.0, wall=10.6, till=5.5, crest=3.0, crestfirm=65.0, topfirm=1000.0, heel=0.4, heel_end=2.5, rise=5.0, foot=30.0)
 
 
 def given(name):
@@ -42,7 +42,7 @@ def given(name):
         soft = np.clip((left[..., 1] - 13) / 3, 0, 1)               # the cells' steps taken out of the arm, not of the middle
         hi, lo = (v + soft * (gaussian_filter(v, g["calm"] / g["grid"]) - v) for v in (hi, lo))
         hi, lo = np.minimum(hi, 23.0), np.maximum(lo, np.where(left[..., 1] < 12.6, np.maximum(lin(q["low"]), 9.0), 9.0))
-        s = np.clip((left[..., 1] - g["y_up"]) / 4, 0, 1)                # outside the bolt holder's foot the arm's top is 0.7 higher, as on `tie` and where Fusion's tip ends
+        s = np.clip((left[..., 1] - g["y_up"]) / g["rise"], 0, 1)                # outside the bolt holder's foot the arm's top is 0.7 higher, as on `tie` and where Fusion's tip ends
         hi = hi + g["up"] * s * s * (3 - 2 * s) * np.clip((hi - 21.5) / 1.5, 0, 1)
         u, th, tl, wide = K.read(left, g["wall"], g["till"])
         t = np.clip((u - K.UJ + g["flank"]) / g["flank"], 0, 1)     # over the last 3 mm the arm's heights go over into the tip's own, run on
@@ -84,8 +84,8 @@ def given(name):
             near = lambda k: gaussian_filter((distance_transform_edt(~(k & (u > K.UJ))) * g["grid"] < g["crest"]) * 1.0, 0.5 / g["grid"])  # noqa: E731      the crest behind the knob, the edge of land and rib: what the tip is known by
             firm = tuple((1 + (1 - far) * (g["wing"] - 1) + near(k) * (c - g["wing"]) + on(k) * (g["tipfirm"] - c)).ravel() for k, c in ((lo < 9.04, g["crestfirm"]), (abs(hi - 19) < 0.04, g["topfirm"])))
         m = SimpleNamespace(bounds=np.array([[pol.bounds[0], pol.bounds[1], 9], [pol.bounds[2], pol.bounds[3], 23]]))
-        foot = (left[..., 1] < 10.4) & (x[:, None] < g["front"] + 1)       # the bolt holder stands here: a true flat
-        firm = tuple(np.where(foot.ravel() & (k == 1), np.maximum(f, 200.0), f) for k, f in enumerate(firm if isinstance(firm, tuple) else (firm, firm)))
+        foot = (left[..., 1] < 10.0) & (x[:, None] < g["front"] + 1)       # the bolt holder stands here: a true flat
+        firm = tuple(np.where(foot.ravel() & (k == 1), np.maximum(f, g["foot"]), f) for k, f in enumerate(firm if isinstance(firm, tuple) else (firm, firm)))
         print("outline", np.round(pol.bounds, 2), "holes", len(pol.interiors), flush=True)
         return m, G.reshape(-1, 2), lo.ravel(), hi.ravel(), np.full(hi.size, 2), hi.shape, pol, firm
     return f
@@ -99,7 +99,7 @@ def under(g):
         z = 17.9 + (g["tie_low"] - 17.9) * t * t * (3 - 2 * t)
         k = (x > B.CUT + 4.5) & (y < 10.5) & np.isfinite(lo)
         lo = np.where(k, z, lo)
-        return lo - g["heel"] * np.clip((-215.5 - x) / 1.0, 0, 1) * np.clip((x - B.CUT) / 2.0, 0, 1) * np.clip((13 - y) / 1.0, 0, 1) * np.clip((y - 8.5) / 1.5, 0, 1), hi      # where the arm leaves the mount every tenth of height counts; no plate stands there
+        return lo - g["heel"] * np.clip((-217.0 - x) / g["heel_end"], 0, 1) * np.clip((x - B.CUT) / 1.6, 0, 1) * np.clip((13 - y) / 1.0, 0, 1) * np.clip((y - 8.5) / 1.5, 0, 1), hi      # where the arm leaves the mount every tenth of height counts; no plate stands there
     return f
 
 

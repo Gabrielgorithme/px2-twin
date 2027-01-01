@@ -429,7 +429,11 @@ def exact(occ, v, g):
 
 def joined(raw, d, name, back=0.0):
     """exact() by OpenCascade itself with a small tolerance: gmsh's own lost a third of the metal, or crashed, on surfaces with many knots. Volumes are added up afterwards."""
+    from nanocct.Bnd import Bnd_Box
     from nanocct.BRep import BRep_Builder
+    from nanocct.BRepBndLib import BRepBndLib
+    from nanocct.TopAbs import TopAbs_ShapeEnum
+    from nanocct.TopExp import TopExp_Explorer
     from nanocct.BRepAlgoAPI import BRepAlgoAPI_Common, BRepAlgoAPI_Cut, BRepAlgoAPI_Fuse
     from nanocct.BRepCheck import BRepCheck_Analyzer
     from nanocct.BRepGProp import BRepGProp
@@ -473,10 +477,22 @@ def joined(raw, d, name, back=0.0):
     gmsh.clear()
     a, t, m = read(raw), read(p[0]), read(p[1])
     c = op(BRepAlgoAPI_Cut, a, t)
-    v = op(BRepAlgoAPI_Fuse, c, m, 1e-2)                         # the surfaces meet the mount within a few hundredths: with 1 um the two kept edges of their own and the skin was not closed
-    off = mm3(a) - mm3(op(BRepAlgoAPI_Common, a, t)) - mm3(c), mm3(c) + mm3(m) - mm3(v)
-    print("joined mm3", round(mm3(v)), "g", round(mm3(v) * 2.81e-3, 1), "missing in cut and join", np.round(off, 1).tolist(), flush=True)
-    if max(map(abs, off)) > 5 or not BRepCheck_Analyzer(v).IsValid():
+    for near in (1e-2, 2e-2, 1.5e-2, 3e-2, 7e-3, 4e-2):          # the surfaces meet the mount within a few hundredths: too small a tolerance leaves two edges or a double wall inside, too large an unsound face
+        v = op(BRepAlgoAPI_Fuse, c, m, near)
+        off = mm3(a) - mm3(op(BRepAlgoAPI_Common, a, t)) - mm3(c), mm3(c) + mm3(m) - mm3(v)
+        x, inner = TopExp_Explorer(v, TopAbs_ShapeEnum.TopAbs_FACE), 0.0
+        while x.More():
+            q, k = GProp_GProps(), Bnd_Box()
+            BRepBndLib.Add_s(x.Current(), k)
+            if k.CornerMax().X() - k.CornerMin().X() < 0.1 and abs(k.CornerMin().X() - B.CUT + back) < 0.15:
+                BRepGProp.SurfaceProperties_s(x.Current(), q)
+                inner = max(inner, abs(q.Mass()))
+            x.Next()
+        sound = BRepCheck_Analyzer(v).IsValid()
+        print("joined at", near, "mm3", round(mm3(v)), "g", round(mm3(v) * 2.81e-3, 1), "missing in cut and join", np.round(off, 1).tolist(), "largest wall left inside, mm2", round(inner, 1), "sound", sound, flush=True)
+        if max(map(abs, off)) < 1 and inner < 10 and sound:
+            break
+    else:
         raise RuntimeError(f"{name}: the join with the mount is not sound")
     BRepTools.Write_s(v, str(p[2]))
     return occ.importShapes(str(p[2]))
