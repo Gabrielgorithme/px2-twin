@@ -64,7 +64,13 @@ No limit or tolerance changed.
 **To judge:** in `data/cad_sync/derived.json` the "governing" mark moved to the new latch export, as in the last resyncs.
 
 ## Tests
-@@TESTS@@
+Run by me, `-m "not slow"`, all passing in their last run:
+- Targeted list, final data: `test_line_endings.py` 4, `test_cad_sync.py` 32, `test_cad_stale.py` 17, `test_fe.py` 64, `test_effort.py` 411.
+- Pictures, final data: `test_field_shape.py` 12, `test_fe_export.py` 97, `test_fe_pick.py` 2, `test_fe_cam.py` 6, `test_fe_handle.py` 13, `test_view_mesh.py` 5, `test_fe_tex.py` 19 (with its browser self-test, page speed included).
+- Strip and motion: `test_handle_fold.py` 3, `test_motion.py` 4, `test_small_movers.py` 2, `test_bolt_carriage.py` 2, `test_twin_partmap.py` 9, `test_twin_cushions.py` 21.
+- Latch and the rest: `test_latch_margin.py` 5, `test_cad_contact.py` 11, `test_trigger_touch.py` 3, `test_guide_real.py` 7, `test_cad_outline.py` 8, `test_drift_classification.py` 23, `test_build.py` 2, `test_twin_api.py` 13, `test_twin_honest.py` 12. `test_twin_honest.py` and `test_motion.py` ran before the outer plates' last rear stop pictures; the first group of this line before the riser's and handle's.
+
+Failures found and fixed on the way: two pictures of the outer plates (the two decisions below), and the record's name. Not run: the nightly set.
 
 ## Decisions
 - 2027-01-01 Decided: the handle parts get no stress picture, as before; why: the page shows the shot's loads and the hand loads the handle, so a picture would mislead. Their strength is solved again on the saved shape and quoted in the Effort table's handle entry.
