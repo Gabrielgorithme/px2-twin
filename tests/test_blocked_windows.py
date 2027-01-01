@@ -1,0 +1,73 @@
+"""run2/coord/blocked.py: which window an agent's helper may close by itself, and that it does (Windows message boxes of a helper process)."""
+import importlib.util
+import os
+import subprocess
+import sys
+import time
+
+import pytest
+
+if sys.platform != "win32":
+    pytest.skip("Windows only", allow_module_level=True)
+SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "run2", "coord", "blocked.py")
+spec = importlib.util.spec_from_file_location("blocked", SRC)
+B = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(B)
+
+
+def win(title="", text="", buttons=(), cls="#32770", fields=0, progress=False):
+    return dict(title=title, text=text, buttons=list(buttons), cls=cls, fields=fields, progress=progress)
+
+
+@pytest.mark.parametrize("w", [win("Recovered Documents", cls="Qt653QWindowIcon"), win("SOLIDWORKS", "The view was rebuilt.", ["OK"]), win("Info", "Done.", ["&Fermer"])])
+def test_harmless_windows_are_closed(w):
+    assert B.judge(w) == "close"
+
+
+@pytest.mark.parametrize("w", [
+    win("SOLIDWORKS", "Save changes to Part1?", ["&Yes", "&No", "Cancel"]), win("SOLIDWORKS", "Rebuild the model?", ["Yes", "No"]),
+    win("Autodesk", "This job costs 11 tokens.", ["OK"]), win("Autodesk", "Your license has ended.", ["OK"]), win("Terms", "New terms of use.", ["OK"]),
+    win("Autodesk", "The unsaved document was closed.", ["OK"]), win("SOLIDWORKS", "Calculating", ["Cancel"], progress=True), win("SOLIDWORKS", "Working", ["Cancel"]),
+    win("Name", "New name", ["OK"], fields=1), win("SOLIDWORKS", "", ["OK"]), win("Something", "Text", [], cls="Qt653QWindowIcon")])
+def test_a_choice_money_terms_saving_or_an_unknown_window_is_only_reported(w):
+    assert B.judge(w) == "tell"
+
+
+def box(text, title, flags):
+    code = f"import ctypes; ctypes.windll.user32.MessageBoxW(None, {text!r}, {title!r}, {flags})"
+    return subprocess.Popen([sys.executable, "-I", "-c", code], creationflags=0x08000000)
+
+
+def real_pid(p, t=10):
+    """the box's own process: the venv's python.exe starts another one"""
+    import psutil
+    end = time.time() + t
+    while time.time() < end:
+        for q in [psutil.Process(p.pid), *psutil.Process(p.pid).children(recursive=True)]:
+            if B.blocking(q.pid):
+                return q.pid
+        time.sleep(.2)
+    raise AssertionError("no window came")
+
+
+@pytest.mark.parametrize("flags, title, text, goes", [(0, "PX2 test", "A plain notice.", True), (4, "PX2 test", "Yes or no?", False)])
+def test_on_real_message_boxes(monkeypatch, tmp_path, flags, title, text, goes):
+    monkeypatch.setattr(B, "LOG", str(tmp_path / "log"))
+    p = box(text, title, flags)
+    try:
+        pid = real_pid(p)
+        monkeypatch.setattr(B, "pids", lambda names: {pid: "toy.exe"})
+        h = B.blocking(pid)[0]["hwnd"]
+        assert B.clear(["toy.exe"], idle=0)[0] == [], "never while somebody is at the PC"
+        assert B.u.IsWindow(h), "still there"
+        closed, left = B.clear(["toy.exe"], idle=999)
+        if B.u.IsWindow(h) and not B.u.IsWindowVisible(h):
+            pytest.skip("an agent's screen control hides every other window just now")     # seen 2027-01-01, 17:00
+        assert (len(closed), len(left)) == ((1, 0) if goes else (0, 1)), (closed, left)
+        assert text in (closed or left)[0]
+        assert bool(B.blocking(pid)) is not goes
+    finally:
+        import psutil
+        for q in [*psutil.Process(p.pid).children(recursive=True)] if p.poll() is None else []:
+            q.kill()
+        p.kill()
