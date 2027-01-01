@@ -36,3 +36,6 @@ The acceptance lines hold.
 
 ## Out of scope; stop and park if
 A shape SolidWorks refuses and that would need another look than the one he approved; any row that would pass 0.85; new studies. He uses this PC: if he is working in SolidWorks, wait.
+
+## Changed on 1 January, about 15:10
+Gabriel rejected the redrawn upper wood at its zebra stripes. `HandleCheekLeft` and `HandleCheekRight` stay as they are in his files; HANDLE-SKIN redraws them. The acceptance line on curved faces then counts for the other parts only, and the strip must fit today's upper woods.

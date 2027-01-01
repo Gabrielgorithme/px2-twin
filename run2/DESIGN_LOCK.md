@@ -6,6 +6,7 @@ The rules every task follows. Numeric rules with their source and kind: `run2/lo
 "my rules are : scientifically honest, looks like I want [it to] ... those formalized rules shouldn't override mine later".
 1. **Scientifically honest.** Every number is labelled `assumed`, `simulated` or `measured` ("validated" only for a physical test), with how sure it is. Failures are reported as they are.
 2. **Looks like he wants it to.** The twin's look is locked at git tag `twin-look-2026-12-09`. A visual change ships as an option, off by default; speed work changes nothing visible. Caveats are a quiet marker explained on click (12-13).
+   **Visible shapes are designed, not patched** (Gabriel 2027-01-01, on a rippled wood surface: "They need to think and work like sports car or luxury industrial designer"): the few lines that make the shape first, then one large clean surface over neighbouring parts, their edges cut from it last, never a surface forced onto old edges. Check stripes and curvature in place on the bow before showing anything; he is not the one who finds the ripple. Method: `run2/specs/HANDLE-SKIN.md`.
 
 Everything below formalizes these two. When a formal rule works against either, or against something he asks for, bring him the conflict in plain words: the formal rule does not win by default.
 

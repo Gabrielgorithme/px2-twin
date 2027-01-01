@@ -571,6 +571,26 @@
    "audit": "full"
   },
   {
+   "id": "HANDLE-SKIN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 73,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "The handle's visible skin designed like a car body: clean lines first, one surface, edges cut from it (Gabriel 1 January)",
+   "spec": "run2/specs/HANDLE-SKIN.md",
+   "acceptance": [
+    "Every visible curved face of the handle judged by stripes and combs on the bow; faults listed by part and place, good faces left alone.",
+    "One proposal in which the faulty faces come from one master surface with few control points and edges cut from it: no kink, pinch or unmeant wave inside a face or from metal to wood, shown in a picture beside today with the same camera and the worst spot; the shape Gabriel chose is kept.",
+    "Distance to today's surface, wood thickness, fold, strip and reach of the cutters checked; no CAD file changed; sizes for the CAD task written after Gabriel's yes."
+   ],
+   "est_h": 4,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
    "id": "KNURL-REAL",
    "tier": 3,
    "mode": "auto",
@@ -578,11 +598,13 @@
    "priority": 5,
    "deps": [
     "HANDLE-REAR-LOOK",
-    "HANDLE-REAR-CAD"
+    "HANDLE-REAR-CAD",
+    "HANDLE-SKIN"
    ],
    "dep_reason": {
     "HANDLE-REAR-LOOK": "may change the grip's wood",
-    "HANDLE-REAR-CAD": "changes the same wood parts"
+    "HANDLE-REAR-CAD": "changes the same wood parts",
+    "HANDLE-SKIN": "may redraw the same wood"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
    "title": "The wood's knurling drawn as the ball end mill cuts it (Gabriel 1 January, very low priority)",
