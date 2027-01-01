@@ -23,6 +23,9 @@ PLAIN = {"ok", "close", "fermer"}
 KNOWN = [("FeatureWorks", re.compile(r"recogni|reconnaissance", re.I), {"no", "non"})]      # an imported part opened: it stays as imported (2027-01-01, 17:33)
 # Fusion draws its own boxes: no readable text, no button handles. (title, the open document must start with): Enter presses the marked button, here OK.
 KNOWN_ENTER = [("Convert to configured design", ("PX2_ARM_", "PX2_BOW_"))]      # an agent's own test copy gets a configuration table; free, no file of Gabriel's (2027-01-01, 23:01)
+# Fusion's list of recovered documents is only titled "Fusion360". (title, the open document must start with, minutes since the program started): the cross closes it, which opens
+# and deletes nothing (2027-01-01, 23:25). Later than that, or with a file open, the same title may be any question: it is told.
+KNOWN_START = [("Fusion360", "Untitled", 10)]
 LOG = os.path.join(os.environ.get("PX2_RUN2_STATE") or "C:/PX2work/run2_state", "blocked_windows.log")
 
 u, k = ctypes.windll.user32, ctypes.windll.kernel32
@@ -43,6 +46,8 @@ def judge(win: dict) -> str:
         return "close"
     if any(win["title"].strip() == t and win.get("main", "").startswith(own) for t, own in KNOWN_ENTER):
         return "enter"
+    if any(win["title"].strip() == t and win["cls"].startswith("Qt") and win.get("main", "").startswith(own) and win.get("age_min", 1e9) < m for t, own, m in KNOWN_START):
+        return "close"
     if HANDS_OFF.search(said) or win["fields"] or win["progress"]:
         return "tell"
     names = [b.replace("&", "").strip().lower() for b in win["buttons"]]
@@ -72,6 +77,19 @@ def pids(names):
         return True
     u.EnumWindows(PROC(one), 0)
     return {p: n for p, n in out.items() if n in want}
+
+
+def age_min(pid):
+    """minutes since the program started; very old when it cannot be read"""
+    q = k.OpenProcess(0x1000, False, pid)
+    if not q:
+        return 1e9
+    t, now = [W.FILETIME() for _ in range(4)], W.FILETIME()
+    ok = k.GetProcessTimes(W.HANDLE(q), *(ctypes.byref(x) for x in t))
+    k.CloseHandle(W.HANDLE(q))
+    k.GetSystemTimeAsFileTime(ctypes.byref(now))
+    n = lambda f: (f.dwHighDateTime << 32) + f.dwLowDateTime
+    return (n(now) - n(t[0])) / 6e8 if ok else 1e9
 
 
 def describe(h):
@@ -116,7 +134,7 @@ def blocking(pid):
         if h in held:
             continue
         owner = u.GetWindow(h, 4)
-        d = dict(describe(h), main=main)
+        d = dict(describe(h), main=main, age_min=age_min(pid))
         if owner in held or (held and d["cls"] == "#32770") or RECOVER.search(d["title"]) or (d["cls"] == "#32770" and len(tops) == 1):
             out.append(d)
     return out

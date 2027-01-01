@@ -49,6 +49,18 @@ def test_fusions_conversion_box_is_accepted_only_for_an_agents_test_file():
     assert B.judge(dict(w, title="Purchase an extension")) == "tell"
 
 
+def test_fusions_recovered_list_is_closed_only_right_after_the_start():
+    w = dict(win("Fusion360", cls="Qt653QWindowIcon"), main="Untitled - Autodesk Fusion (Education License)", age_min=1.5)
+    assert B.judge(w) == "close"
+    assert B.judge(dict(w, age_min=45)) == "tell"
+    assert B.judge(dict(w, main="PX2_BOW_Riser* - Autodesk Fusion (Education License)")) == "tell"
+    assert B.judge(dict(w, title="Purchase an extension")) == "tell"
+
+
+def test_a_programs_age_is_read():
+    assert 0 <= B.age_min(os.getpid()) < 60 and B.age_min(0) > 1e6
+
+
 def box(text, title, flags):
     code = f"import ctypes; ctypes.windll.user32.MessageBoxW(None, {text!r}, {title!r}, {flags})"
     return subprocess.Popen([sys.executable, "-I", "-c", code], creationflags=0x08000000)
