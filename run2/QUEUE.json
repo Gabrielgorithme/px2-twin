@@ -611,12 +611,14 @@
    "deps": [
     "HANDLE-REAR-CAD",
     "HANDLE-SKIN-CAD",
-    "SCREW-HEADS-CAD"
+    "SCREW-HEADS-CAD",
+    "KNURL-REAL"
    ],
    "dep_reason": {
     "HANDLE-REAR-CAD": "the saved parts",
     "HANDLE-SKIN-CAD": "changes the same handle parts: one read for both",
-    "SCREW-HEADS-CAD": "changes the limb holders: one read for all"
+    "SCREW-HEADS-CAD": "changes the limb holders: one read for all",
+    "KNURL-REAL": "changes the side woods: one read for all"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py px2_twin/effort/test_effort.py",
    "title": "The new rear of the handle, its clean skin and the sunk screws reach the twin",
