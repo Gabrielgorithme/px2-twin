@@ -10,7 +10,7 @@ from docs.tens_topo import smooth as Sm
 from docs.tens_topo.whole import tipkept as K
 from docs.tens_topo.whole import wholeopt as O
 
-SOLID = dict(whole=1, clear=True, seat=11.0, pitch=1.5, fine=(0.45, ((-208.0, -181.0),), ((20.0, 49.0), (-49.1, -20.1))), lam=3.0, lam_top=0.3, edge=0.7, rim=3.0, steep=3.0, fair=0.05, root=0.0, tipfirm=500.0, flank=8.0, gap=0.08, hold=200.0, up=0.85, front=-201.4, y_up=10.0, lean=1.6, corner=11.0, bevel=1.05, mountfirm=3000.0, beside=0.05, waist=12.0, shoulder=6.0, tie=3.0, tie_low=18.5, win_x=-209.5, win_y0=8.0, win_y1=14.0, win_r=2.0, wing=8.0, calm=4.0, band=-1.0, wall=10.6, till=5.5, crest=3.0, crestfirm=65.0, topfirm=1000.0, heel=0.4, heel_end=2.5, rise=5.0, foot=30.0)
+SOLID = dict(whole=1, clear=True, seat=11.0, pitch=1.5, fine=(0.45, ((-208.0, -181.0),), ((20.0, 49.0), (-49.1, -20.1))), lam=3.0, lam_top=3.0, edge=0.7, rim=3.0, steep=3.0, fair=0.05, root=0.0, tipfirm=500.0, flank=8.0, gap=0.08, hold=40.0, up=0.67, front=-201.4, y_up=10.7, lean=1.5, corner=10.0, bevel=0.95, mountfirm=3000.0, beside=0.05, waist=12.0, shoulder=6.0, tie=3.0, tie_low=18.5, win_x=-209.5, win_y0=8.0, win_y1=14.0, win_r=2.0, wing=8.0, calm=5.0, band=-1.0, wall=10.6, till=6.0, crest=3.0, crestfirm=65.0, topfirm=6000.0, wingtop=15.0, heel=0.2, relief=0.2, rise=2.8, foot=150.0)
 
 
 def given(name):
@@ -82,7 +82,7 @@ def given(name):
         if g["wing"]:                                            # only the tip's true flats (land and rib below, the knob's seat above) are held hard; hollows, saddle and flanks keep their course but not their lumps
             on = lambda k: gaussian_filter((k & (u > K.UJ)) * 1.0, 0.3 / g["grid"])  # noqa: E731
             near = lambda k: gaussian_filter((distance_transform_edt(~(k & (u > K.UJ))) * g["grid"] < g["crest"]) * 1.0, 0.5 / g["grid"])  # noqa: E731      the crest behind the knob, the edge of land and rib: what the tip is known by
-            firm = tuple((1 + (1 - far) * (g["wing"] - 1) + near(k) * (c - g["wing"]) + on(k) * (g["tipfirm"] - c)).ravel() for k, c in ((lo < 9.04, g["crestfirm"]), (abs(hi - 19) < 0.04, g["topfirm"])))
+            firm = tuple((1 + (1 - far) * (v - 1) + near(k) * (c - v) + on(k) * (max(g["tipfirm"], c) - c)).ravel() for k, c, v in ((lo < 9.04, g["crestfirm"], g["wing"]), (abs(hi - 19) < 0.04, g["topfirm"], g["wingtop"])))
         m = SimpleNamespace(bounds=np.array([[pol.bounds[0], pol.bounds[1], 9], [pol.bounds[2], pol.bounds[3], 23]]))
         foot = (left[..., 1] < 10.0) & (x[:, None] < g["front"] + 1)       # the bolt holder stands here: a true flat
         firm = tuple(np.where(foot.ravel() & (k == 1), np.maximum(f, g["foot"]), f) for k, f in enumerate(firm if isinstance(firm, tuple) else (firm, firm)))
@@ -99,7 +99,8 @@ def under(g):
         z = 17.9 + (g["tie_low"] - 17.9) * t * t * (3 - 2 * t)
         k = (x > B.CUT + 4.5) & (y < 10.5) & np.isfinite(lo)
         lo = np.where(k, z, lo)
-        return lo - g["heel"] * np.clip((-217.0 - x) / g["heel_end"], 0, 1) * np.clip((x - B.CUT) / 1.6, 0, 1) * np.clip((13 - y) / 1.0, 0, 1) * np.clip((y - 8.5) / 1.5, 0, 1), hi      # where the arm leaves the mount every tenth of height counts; no plate stands there
+        e = lambda v: np.clip(v, 0, 1) ** 2 * (3 - 2 * np.clip(v, 0, 1))  # noqa: E731
+        return lo - g["heel"] * e((-216.5 - x) / 3.0) * e((x - B.CUT) / 2.4) * e((13.5 - y) / 1.5) * e((y - 8.0) / 2.0) + g["relief"] * np.exp(-((x + 213.8) ** 2 + (y - 12.5) ** 2) / 2 / 1.5**2) + 0.09 * np.exp(-((x + 198.2) ** 2 + (y - 27.3) ** 2) / 2 / 2.0**2), hi      # where the arm leaves the mount every tenth of height counts; no plate stands there; the relief is for the outer plates' front corners, the last term keeps the smoothed underside within the 15 mm stock
     return f
 
 
