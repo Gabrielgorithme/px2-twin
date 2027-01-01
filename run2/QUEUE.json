@@ -591,6 +591,26 @@
    "audit": "light"
   },
   {
+   "id": "SCREW-HEADS",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 8,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Fewer protruding screw heads, front limb holder first: a proposal (Gabriel 1 January, low priority)",
+   "spec": "run2/specs/SCREW-HEADS.md",
+   "acceptance": [
+    "Every screw head that stands proud on the bow listed with how far, where and whether it is seen or touched, from the current CAD.",
+    "Front limb holder and the worst others: a flush solution with stock screws, checked for metal left, strength, thread, his cutters and key access, or one line why it stays.",
+    "One picture today against proposed; no CAD file changed; sizes written after Gabriel's yes."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
    "id": "KNURL-REAL",
    "tier": 3,
    "mode": "auto",

@@ -39,3 +39,8 @@ A shape SolidWorks refuses and that would need another look than the one he appr
 
 ## Changed on 1 January, about 15:10
 Gabriel rejected the redrawn upper wood at its zebra stripes. `HandleCheekLeft` and `HandleCheekRight` stay as they are in his files; HANDLE-SKIN redraws them. The acceptance line on curved faces then counts for the other parts only, and the strip must fit today's upper woods.
+
+## Added on 1 January, about 15:30: one limb clamp looks different (at the very end, after your own parts are saved)
+Gabriel: "Minor fix, one of the limb clamps is a different material than the 3 others in the cad". That is the yes for this fix.
+The four on the bow: `LimbClamp` (Default and Lower), `MirrorLimbClamp`, `SDSliderTest/MirrorLimbClamp1` (Lower). The last read says 7075-T6 (SN) and the same mass for all four, so look at what he sees: appearance and colour on part, configuration, body, feature and face, and overrides in the assemblies and their display states. Name the odd one and its difference, give it what the other three have, at the lowest level that holds it. Shape, material name, mass and mates stay. Backup first; if a file besides the clamp itself has to be saved, say which and why.
+Done when all four read the same in material and appearance, shown in the handoff as a small table old against new.

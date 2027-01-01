@@ -75,6 +75,9 @@ He chose **"B, cleaned up"**: Fusion's 3-axis shape (`docs/tens_topo/tip/fusion/
 - Before he sees it: the quick checks on one density (plain pull, ringing, the cable's tipping) so that the shape shown can hold; weight is no issue, add metal where a line or the strength needs it. Gap to screw M3x8-1 and to the moving trigger parts over the cycle (the clean one came to 0.50 there, today 1.52).
 - Then one picture to the coordinator: his own two views (close from above behind the knob, straight from below) and one on the bow, raw B beside the blended one. Full solves after his yes; the CAD configuration is a short task of its own.
 
+## Gabriel to the picture of the blend (1 January, about 15:25; the newest)
+**"I don't like the blending it takes away too much from the topological optimization, do a whole optimisation again".** (He wrote "New riser:" before it; the picture he answered was the arm tip's.) So route 2, the whole bar at once in Fusion; the blend is not chosen. What the optimiser finds is the look: its ribs, hollows and sweeps stay visible in the final part. Making it smooth means taking out facets and dents, not the shape. The ring round the knob's hole gets the wall it needs inside the study, so that nothing has to be fattened afterwards.
+
 ## Done when
 The acceptance lines hold.
 
