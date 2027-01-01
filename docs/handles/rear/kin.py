@@ -24,7 +24,8 @@ def kind(n):
     if n.startswith("HandlePinLong#1") or n.startswith("HandlePinShort#1"): return "bow"
     if n.startswith("HandleLinkLong"): return "long"
     if n.startswith("HandleLinkShort"): return "short"
-    if n.startswith(("HandleKey","HandleSpring#1")): return "key"
+    if n.startswith("6x20 Dowel"): return "handle"          # the lever's pivot, in the grip halves
+    if n.startswith(("HandleKey","HandleSpring#1","4x16 Dowel")): return "key"
     if n.startswith("HandleLever"): return "lever"
     return "bow"
 if __name__=="__main__":

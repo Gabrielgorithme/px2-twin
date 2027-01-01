@@ -1,7 +1,7 @@
 # Sizes for the CAD task: bow piece, grip halves, wood tip, soft strip
 
-Gabriel's yes: 2027-01-01 12:06 ("Yes smooth it and add the tpu layer"). Picture: `docs/cards/HANDLE-REAR-LOOK_final.png`. All numbers: simulated geometry, mm.
-Target solids: `docs/handles/rear/step/` (frame B, handle down); woods in `C:/PX2work/scratch/handle_rear/shapes/final/`; drawn by `shapes.py keep halves bow smooth soft`. Compare the saved parts with these. Frame B to part axes: `data/cad_exports/2026-12-28_CAD-RESYNC-HANDLE/places.json`.
+Gabriel's yes: 2027-01-01 12:06 ("Yes smooth it and add the tpu layer"), then "TPU layer of the handle should go all around to fill the visible gap". Pictures: `docs/cards/HANDLE-REAR-LOOK_final.png`, `_seam.png`. All numbers: simulated geometry, mm.
+Target solids: `docs/handles/rear/step/` (frame B, handle down); woods in `C:/PX2work/scratch/handle_rear/shapes/final/`; drawn by `shapes.py keep halves bow smooth soft` and `gasket.py` (strips, STL in closed shape). Compare the saved parts with these. Frame B to part axes: `data/cad_exports/2026-12-28_CAD-RESYNC-HANDLE/places.json`.
 **Correct his existing sketches; no cuts or lumps on top.** HandleLeft, HandleRight, cheeks, HandleMiddle, middle plates, NutV2: untouched.
 
 ## HandleBowPiece (part axes: x out of the bow's face, y sideways, z up the face; 0 at the middle M6)
@@ -19,28 +19,27 @@ Core between the ears, nose, pocket, pins, screw seats: as today. Gap to the ris
 ## HandleBoneLeft, HandleBoneRight (frame B; left = +y, right mirrored about y -0.05)
 | Feature | Sizes |
 |---|---|
-| Body's upper outline at the rear, in the flat side's own plane (outer face half-width 9.2, as the side is today) | top edge follows the middle plate's underside, **seam 0.4**, 0.5 square to the edge from x -304 to -293.5. Points x, z: (-315.5, 4.56) (-312, 4.27) (-309, 3.55) (-306, 2.53) (-303.4, 1.32) (-301, 0.09) (-299, -1.12) (-297, -2.48) (-296, -2.97) (-294.4, -3.02) (-292, -2.96) (-288, -2.9) (-281, -2.9); hollow corner R2 |
+| Body's upper outline at the rear, in the flat side's own plane (outer face half-width 9.2, as the side is today) | top edge follows the middle plate's underside, **seam 0.4**, 0.5 square to the edge from x -304 to -293.5 (a flat cut from either side). Points x, z: (-315.5, 4.56) (-312, 4.27) (-309, 3.55) (-306, 2.53) (-303.4, 1.32) (-301, 0.09) (-299, -1.12) (-297, -2.48) (-296, -2.97) (-294.4, -3.02) (-292, -2.96) (-288, -2.9) (-283, -2.9); hollow corner R2 |
 | Rear edge | parallel to the bow's face, 0.5 in front of it: (-313.32, 4.5) to (-317.23, -4.6); top corner R1.5 |
-| Foot | solid down to z -10.4 and back to x -321.8: closes the narrow pocket beside the pin's boss |
-| Inner side | above z 0 from half-width 7.7 (HandleMiddle stands at 7.4); key's room as today plus 0.3 |
-| Left only, lever's pocket rim and the front edge above it | 1.0 x 45 (the sharp edge a finger met); stops at the wood |
-| Strip's seat, rear (x -315.5 to -303.4) | groove from half-width 7.7 to 8.6, 1.2 deep square to the edge, open to the inside. Cut from inside |
-| Strip's seat, front (x -294.4 to -281.5) | same depth, half-width 7.6 to 9.2, open to the outside, covered by the wood. Cut from outside |
-| Four round pockets | d 2.1, neck 1.6, centres (x, z) (-311.6, 2.2) (-309.13, 1.56) inside, (-290.5, -4.85) (-284.5, -4.85) outside; same depths as their groove. **2 mm flat cutter** |
+| Foot | solid down to z -10.95 and back to x -321.8, joins the metal there: closes the narrow pocket beside the pin's boss. Stay above the hook slot's roof (z -11.46 at x -318) |
+| Front end | x -283.0, hidden behind the wood |
+| Inner side | above z 0 from half-width 7.7 (HandleMiddle stands at 7.4) |
+| **Key's first slot (`Sketch_KeySlots`)** | **cut to half-width 7.25 with the same four flanks and R2 corners: one plane from the lip through the new metal.** The key ends at 7.0. A step of 0.03 there gave 2970 MPa (simulated) |
+| Left only, lever's pocket rim and the front edge above it | 1.0 x 45 (the sharp edge a finger met); stops at the wood, and in front at z -9.6, on the plain edge |
+| Pockets for the strip's pegs | d 2.1, middle 1.4 under the top edge, neck 1.7. x -311.2 and -307.6: half-width 7.6 to 8.6, cut from inside. x -292.3 and -286.0: 7.6 to 9.2, cut from outside, hidden by the wood. **2 mm flat cutter** |
 | Other new edges | broken 0.2 to 0.3 by hand |
-Between x -303.4 and -294.4 there is no groove: the key's lip stands inside and the skin is bare outside. Wall outside the rear groove is 0.55 thick and 1.2 high: last, light passes.
-Floor corner of the rear groove and pockets may keep the cutter's radius up to 0.2; the strip is bevelled there.
 
 ## HandleWoodLeft, HandleWoodRight
 The tip at the junction (z -3.47 to -7.6) goes on in its own skin from half-width 11.0 down to 9.2. Edge on the metal, x, z: (-291.96, -7.9) (-292.31, -7.3) (-292.8, -6.5) (-293.59, -5.5) (-294.48, -4.5) (-295.27, -3.7). Correct `Surface_Skin`'s boundary and the ledge sketch; +46 mm3 each.
 
-## HandleSealLeft, HandleSealRight (new, printed, TPU)
-One piece, printed lying on its side, flat face (half-width 7.75) on the bed; 42.5 mm3 each. Foot 0.5 high on the groove's floor, lip 0.4 thick leaning outwards, free tip **0.2 above the seam's upper side** (the squeeze; one dimension, `Squeeze`). Flat band 0.4 high where there is no groove, not squeezed. Four round bulbs d 2.0 on 1.5 necks snap into the pockets.
-| TPU (stiffness assumed) | Extra closing push at the hand, hand calculation, about a factor 2 either way |
-|---|---|
-| 85A, 25 MPa | 4 N |
-| 95A, 60 MPa | 9 N |
-| 98A, 120 MPa | 18 N; with `Squeeze` 0.1: 9 N |
-Out to replace: handle open, lift the lip and pull; the front bulbs come up through their necks behind the wood, which stays on.
-The lock's knock goes key to metal, seam stays 0.4 open: the strip never carries it. A strip printed 0.1 too thick still closes (the lip folds, the band then just touches).
-Assembly: the strip moves with its half.
+## HandleSealLeft, HandleSealRight (new, printed, TPU 98A from the shopping list)
+One unbroken piece per side, top face flat on the bed, everything else stands up from it. Fills the seam and ends flush with the lower handle's skin. Closed shape: `step/HandleSeal*.stl`, 349 and 377 mm3 (as solid). Path: rear edge of the grip half (half-width 7.75 to 9.14, x -312.9 to -296), round the wood and the grip at 4.0 wide, left along the ledge at x -274 and the metal behind the lever, under the side plates to x -252, and across in front under HandleMiddle (x -269.4 to -265.4). The two pieces meet at half-width 4.1 left, where the metal half meets the middle wood.
+| Place | Seam height | Shape inside |
+|---|---|---|
+| Rear edge, sides | 0.4 to 0.5 | sheet 0.33 thick, lies on the handle; a 0.12 rib 1.2 in from the edge lifts the outer flap, whose tip stands `Squeeze` above the seam when free; tip 0.43 thick for 0.5 |
+| Behind the lever, under the side plates | 0.6 to 2.5 | foot 0.6, wall 0.4 thick leaning 0.8 outwards, tip `Squeeze` above |
+| Front, under HandleMiddle | 3.7 | same wall, one at the front face |
+`Squeeze` 0.1 (98A). 95A or softer: up to 0.2. Closing push at the hand about 10 N, 17 N at the seam (hand calculation, 120 MPa assumed, factor 2 either way, friction left out).
+Pegs: four snap pegs d 2.0 in the pockets above; the others d 2.1 x 2.5 long in **2.0 mm holes drilled 2.8 deep by hand from above, through a printed template** (no milling set-up). Centres x, y, top z: (-294.1, -6.9, -3.02) (-286.0, 17.5, -3.47) (-277.2, 19.2, -3.47) (-277.2, 8.3, -5.5) (-269.0, 6.5, -4.52) (-268.1, -1.7, -3.73) (-269.3, -10.2, -4.55) (-268.6, -19.0, -3.47) (-274.8, -19.4, -3.47) (-283.7, -18.3, -3.47) (-257.0, 6.6, -3.46) (-257.0, -7.4, -3.46) (-289.5, 13.5, -3.47). Each has solid material 0.6 round it. The holes are not in the strength solves. Leave out -294.1, -6.9 (in the sloping part, the snap peg beside it holds).
+Out to replace: handle open, pull the pegs. The lock's stop and the knock stay metal on metal. A strip 0.1 too thick still closes: the flaps bend, nothing solid is squeezed.
+No strip at the very rear between the halves: metal seats meet there and the links pass.

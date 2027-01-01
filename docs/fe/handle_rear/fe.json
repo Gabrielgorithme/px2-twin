@@ -1199,5 +1199,74 @@
    ]
   },
   "warnings": []
+ },
+ "keep bow_folded_back_fine": {
+  "key": "aa5fd33159bc9574",
+  "nodes": 198730,
+  "MPa_all": 222,
+  "MPa_away_from_held_edges": 222,
+  "u": 0.48,
+  "u_all": 0.48,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    222,
+    10.0,
+    2.6,
+    4.3
+   ],
+   [
+    209,
+    10.0,
+    0.1,
+    5.1
+   ],
+   [
+    196,
+    31.9,
+    7.6,
+    -12.1
+   ],
+   [
+    185,
+    31.4,
+    4.2,
+    -12.4
+   ],
+   [
+    180,
+    10.0,
+    4.4,
+    2.5
+   ]
+  ],
+  "outer_end_MPa_highest_median": [
+   80.6,
+   15.5
+  ],
+  "reactions_N": {
+   "FIX0": [
+    -39.0,
+    128.0,
+    11.0
+   ],
+   "FIX1": [
+    1486.0,
+    0.0,
+    -1447.0
+   ],
+   "FIX2": [
+    1837.0,
+    -128.0,
+    -180.0
+   ],
+   "FIX3": [
+    -3424.0,
+    -10.0,
+    1453.0
+   ]
+  },
+  "warnings": [
+   "equilibrium deviation 6.87% (> 2%): applied (100, 1.705e-10, 173.2) N vs total reaction (-90.15, 1.738e-09, -182.8) N (residual (9.846, 1.909e-09, -9.583) N, 13.74 N) \u2014 check if loads overlap fixed DO"
+  ]
  }
 }

@@ -1,0 +1,131 @@
+{
+ "label": "simulated; N, x and z, half model",
+ "keep bow_folded_turn": {
+  "applied": [
+   -100.0,
+   -173.2
+  ],
+  "holds that act": [
+   100.0,
+   173.2
+  ],
+  "miss %": 0.0,
+  "miss % with the printed total": 4.59,
+  "x and z booked on the mirror plane": [
+   -32.7,
+   15.8
+  ]
+ },
+ "keep bow_folded_back": {
+  "applied": [
+   100.0,
+   173.2
+  ],
+  "holds that act": [
+   -100.0,
+   -173.2
+  ],
+  "miss %": 0.0,
+  "miss % with the printed total": 9.0,
+  "x and z booked on the mirror plane": [
+   -44.2,
+   11.6
+  ]
+ },
+ "keep bow_seat": {
+  "applied": [
+   128.6,
+   -153.2
+  ],
+  "holds that act": [
+   -128.6,
+   153.2
+  ],
+  "miss %": 0.0,
+  "miss % with the printed total": 1.15,
+  "x and z booked on the mirror plane": [
+   -18.5,
+   8.6
+  ]
+ },
+ "keep bow_down": {
+  "applied": [
+   197.0,
+   -1075.0
+  ],
+  "holds that act": [
+   -197.0,
+   1075.0
+  ],
+  "miss %": 0.0,
+  "miss % with the printed total": 0.65,
+  "x and z booked on the mirror plane": [
+   -29.4,
+   18.1
+  ]
+ },
+ "keep bow_down_back": {
+  "applied": [
+   30.1,
+   782.4
+  ],
+  "holds that act": [
+   -30.1,
+   -782.4
+  ],
+  "miss %": 0.0,
+  "miss % with the printed total": 1.56,
+  "x and z booked on the mirror plane": [
+   -23.5,
+   2.7
+  ]
+ },
+ "keep bow_folded_35": {
+  "applied": [
+   163.8,
+   114.7
+  ],
+  "holds that act": [
+   -163.8,
+   -114.7
+  ],
+  "miss %": 0.0,
+  "miss % with the printed total": 7.92,
+  "x and z booked on the mirror plane": [
+   -40.1,
+   10.6
+  ]
+ },
+ "keep bow_folded_turn_fine": {
+  "applied": [
+   -100.0,
+   -173.2
+  ],
+  "holds that act": [
+   100.0,
+   173.2
+  ],
+  "miss %": 0.0,
+  "miss % with the printed total": 3.49,
+  "x and z booked on the mirror plane": [
+   -37.5,
+   17.4
+  ]
+ },
+ "keep bow_down_fine": {
+  "applied": [
+   197.0,
+   -1075.0
+  ],
+  "holds that act": [
+   -197.0,
+   1075.0
+  ],
+  "miss %": 0.0,
+  "miss % with the printed total": 0.5,
+  "x and z booked on the mirror plane": [
+   -32.8,
+   18.2
+  ]
+ }
+}

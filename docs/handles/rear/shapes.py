@@ -282,9 +282,17 @@ def shoulder_hybrid(sh, full=False):
 
 
 def key_room(y=7.95):
-    # the key's room (ends at 7.0 either side) stays: the window in the lip, 0.3 deeper than the key
-    f = b.Face(b.Wire.make_polygon([V(x, 4 + Y0, z) for x, z in ((-307.95, -7.6), (-307.35, -4.4), (-305.9, -3.95), (-290.9, -7.1), (-289.0, -7.1), (-289.0, -12.95), (-292.5, -12.95), (-306.9, -9.55))], close=True))
-    f = f.fillet_2d(1.1, [v for v in f.vertices() if v.X < -306.5 or v.X > -290])
+    """the key's slot goes on outwards in his own four flanks (planes read from HandleBoneLeft), to half-width 7.3: the key ends at 7.0"""
+    w = []
+    for f in part("HandleBoneLeft").faces():
+        q, m = f.bounding_box(), f.normal_at()
+        if f.geom_type == b.GeomType.PLANE and abs(m.Y) < .01 and q.min.X > -312 and q.max.X < -284 and q.max.Z < -2 and q.min.Z > -15 and f.area > 3:
+            w.append((m.X, m.Z, f.center().X * m.X + f.center().Z * m.Z))
+    (rear, c, d_), = [(k, u, -v) for u, v, k in w if u > .9]
+    front, top, bot = next(-k for u, v, k in w if u < -.9), next(k for u, v, k in w if v < -.9), next(k for u, v, k in w if v > .9)
+    at = lambda v, u: (c * u - d_ * v, -d_ * u - c * v)              # v across the slot (top flank 67.35), u along it
+    f = b.Face(b.Wire.make_polygon([V(x, 4 + Y0, z) for x, z in (at(top, rear), at(top, front), at(-bot, front), at(-bot, rear))], close=True))
+    f = f.fillet_2d(2.0, f.vertices())
     key = b.Solid.extrude(f, V(0, 3.3, 0))
     return key + prism_xz([(-325, 0.0), (-285, 0.0), (-285, 12), (-325, 12)], 4, y)
 
@@ -324,7 +332,9 @@ def lever_side(p):
     for e in front:
         k = sorted([e @ t for t in np.linspace(0, 1, 5)], key=lambda v: -v.Z)
         at += [(v.X, v.Z) for v in (k if len(at) == 2 else k[1:])]
-    at = np.array(at + [(at[-1][0] - .02, -10.5)])
+    lo = [q for q in at if q[1] < -9.6]                              # ends on the plain edge, 0.9 before the boss: run out to it, the last faces were slivers no mesh gets
+    hi = [q for q in at if q[1] >= -9.6]
+    at = np.array(hi + [(hi[-1][0] + (lo[0][0] - hi[-1][0]) * (hi[-1][1] + 9.6) / (hi[-1][1] - lo[0][1]), -9.6)])
     t = np.gradient(at, axis=0)
     t /= np.linalg.norm(t, axis=1)[:, None]
     ins = at + np.c_[t[:, 1], -t[:, 0]] * 1.0                        # into the metal
@@ -363,8 +373,8 @@ def seal(sh, swell, wood, t=1.4, w=2.0):
 FLAT = 9.15003                                                       # the half's own side plane, so the faces join
 
 
-FRONT, KNEE = -281.0, 2.0                                            # the filler goes on behind the grip wood to here; smallest hollow radius of its edge (4 mm flat cutter)
-GY, GD, FOOT, LIP, SQ = (7.7, 8.6), 1.2, 0.5, 0.4, 0.2                # groove: from, to half-width, depth; strip: foot's height, lip's thickness, squeeze
+FRONT, KNEE = -283.0, 2.0                                            # the filler goes on behind the grip wood to here; smallest hollow radius of its edge (4 mm flat cutter)
+GY, GD, FOOT, LIP, SQ = (7.7, 8.6), 1.2, 0.5, 0.4, 0.1                # groove: from, to half-width, depth; strip: foot's height, lip's thickness, squeeze
 BULB = (-284.5, -290.5, -308.6, -311.2)                              # strip's round bulbs, x; 2.0 across, neck 1.5
 
 
@@ -403,7 +413,7 @@ def filler(soft=False):
     v = lambda x, h: V(x, 6.0, h)
     top = [v(a, c) for a, c in zip(X, edge_z(X))]
     rear = [v(face(-4.6), -4.6), top[0]]
-    low = [v(FRONT, -7.0), v(-287.5, -8.0), v(-287.5, -13.2), v(-295.0, -13.0), v(-303.0, -11.6), v(-317.0, -10.6), v(-321.8, -10.4), v(-321.8, -4.6), rear[0]]                # foot: the narrow pocket towards the pin's boss is closed, no cutter enters it
+    low = [v(FRONT, -7.5), v(-287.5, -8.0), v(-287.5, -13.2), v(-295.0, -13.0), v(-303.0, -11.8), v(-311.0, -11.2), v(-314.0, -10.95), v(-321.8, -10.95), v(-321.8, -4.6), rear[0]]                # foot: the narrow pocket towards the pin's boss is closed, no cutter enters it
     f = b.Face(b.Wire([b.Edge.make_spline(top), *[b.Edge.make_line(i, j) for i, j in zip([top[-1]] + low[:-1], low)], b.Edge.make_line(*rear)]))
     s = b.Solid.extrude(f, V(0, FLAT - 6.0, 0))
     c = [e for e in s.edges() for q in [e.bounding_box()] if q.max.Y - q.min.Y > 3 and abs(q.max.X - top[0].X) < .02 and q.min.Z > 2]
@@ -414,41 +424,18 @@ def filler(soft=False):
 REAR_END, FRONT_END, BAND = -303.4, -294.4, 0.4                      # the groove's two parts end here; between them the strip is a flat band this thick lying in the seam
 
 
-def soft_strip():
-    """soft strip (left side): bed in the filler and strip, straight cuts only. Behind REAR_END a groove open to the inside (the handle's middle stands 0.35 beside it), in front of FRONT_END one open to the
-    outside (the grip wood covers it), in between a flat band without groove: there the key's lip stands inside and the skin is bare outside. Foot on the floor, lip 0.4 leaning outwards, its tip SQ into the
-    middle plate's underside when drawn free; round bulbs snap into pockets through a neck"""
+PEGS = ((-311.2, 7.6, 8.6), (-307.6, 7.6, 8.6), (-292.3, 7.6, 10.2), (-286.0, 7.6, 10.2))      # round pockets for the strip's pegs: x, from, to half-width; the rear two open to the inside, the front two to the outside behind the wood
+
+
+def pockets():
+    """2.1 across, middle 1.4 under the edge, neck 1.7: the strip's round pegs snap in; straight 2 mm cutter from the side"""
     slope = np.gradient(edge_z(_X), _X)
-    c = np.sqrt(1 + slope ** 2)
-    g0, g1 = GY
-
-    def loft(X, row):
-        w = [b.Wire.make_polygon([V(x, y, z) for y, z in row(edge_z(x), under_(x), np.interp(x, _X, c))], close=True) for x in X]      # depths are square to the edge
-        return b.Solid.make_loft(w, False)
-
-    def part(X, out, bulbs, bedX):
-        bed = loft(bedX, lambda e, u, k: [(g0 - .1, e - GD * k), (out, e - GD * k), (out, e + 3), (g0 - .1, e + 3)])
-        t = min(out, FLAT) - (0.1 if out > FLAT else 0)                                # foot and bulbs reach to here
-        st = loft(X, lambda e, u, k: [(g0 + .05, e - GD * k), (t, e - GD * k), (t, e - (GD - FOOT) * k), (g0 + .13 + LIP, e - (GD - FOOT) * k), (g1, u + SQ), (g1 - LIP, u + SQ), (g0 + .05, e - (GD - FOOT) * k)])
-        for x in bulbs:
-            n = np.array([-np.interp(x, _X, slope), 1.0]) / np.interp(x, _X, c)
-            m, q = np.array([x, float(edge_z(x))]) - n * (GD + .75), np.array([n[1], -n[0]])
-            cyl = lambda r, a, z: b.Solid.make_cylinder(r, z - a, b.Plane((m[0], a, m[1]), x_dir=(1, 0, 0), z_dir=(0, 1, 0)))
-            nk = lambda w, a, z: prism_xz([tuple(m + q * w), tuple(m + q * w + n), tuple(m - q * w + n), tuple(m - q * w)], a, z)
-            bed = bed + cyl(1.05, g0 - .1, out) + nk(.8, g0 - .1, out)
-            st = st + cyl(1.0, g0 + .05, t) + nk(.75, g0 + .05, t)
-        return bed, st
-    r, f = np.linspace(-315.5, REAR_END, 10), np.r_[FRONT_END, -293.4, -292.2, -291, -288.5, -286, -283.5, FRONT + .6]
-    bed0, s0 = part(np.r_[r[:-1], REAR_END - .2], g1, BULB[2:], r)
-    bed1, s1 = part(np.r_[FRONT_END + .2, f[1:]], FLAT + 1, BULB[:2], f)
-    m = np.r_[REAR_END - .7, np.linspace(REAR_END, FRONT_END, 14), FRONT_END + .7]
-    band = loft(m, lambda e, u, k: [(g0 + .05, e + .02), (g1, e + .02), (g1, e + .02 + BAND * k), (g0 + .05, e + .02 + BAND * k)])
-    a = np.linspace(REAR_END, FRONT_END, 60)
-    print("   seam over the band: gap square to the edge, least and most", ((under_(a) - edge_z(a)) / np.interp(a, _X, c)).min().round(2), ((under_(a) - edge_z(a)) / np.interp(a, _X, c)).max().round(2))
-    web = lambda x0, x1: loft([x0, x1], lambda e, u, k: [(g0 + .07, e - (GD - .03) * k), (g1 - .02, e - (GD - .03) * k), (g1 - .02, e + BAND * k), (g0 + .07, e + BAND * k)])      # joins band and foot
-    s = s0 + web(REAR_END - .9, REAR_END - .2) + band + web(FRONT_END + .2, FRONT_END + .9) + s1
-    box = lambda g: prism_xz([(face(-20) + g, -20), (face(10) + g, 10), (FRONT - .6, 10), (FRONT - .6, -20)], 5, 12)
-    return (bed0, bed1 & prism_xz([(-330, -20), (-330, 20), (FRONT - .5, 20), (FRONT - .5, -20)], 5, 12)), one(s & box(.4))
+    o = []
+    for x, a, z in PEGS:
+        n = np.array([-np.interp(x, _X, slope), 1.0]) / np.hypot(1, np.interp(x, _X, slope))
+        m, q = np.array([x, float(edge_z(x))]) - n * 1.4, np.array([n[1], -n[0]])
+        o += [b.Solid.make_cylinder(1.05, z - a, b.Plane((m[0], a, m[1]), x_dir=(1, 0, 0), z_dir=(0, 1, 0))), prism_xz([tuple(m + q * .85), tuple(m + q * .85 + n * 2.2), tuple(m - q * .85 + n * 2.2), tuple(m - q * .85)], a, z)]
+    return o
 
 
 def wood_tip(w):
@@ -483,12 +470,14 @@ def halves(sh):
     if sh.name == "keep":
         for s, n in ((1, "Left"), (-1, "Right")):
             bone = part("HandleBone" + n)
-            o["HandleBone" + n] = one((lever_side(bone) if s > 0 else bone) + side(filler(), s))
+            body = lever_side(bone) if s > 0 else bone
+            k = next(f for f in body.faces() if f.geom_type == b.GeomType.PLANE and f.area > 1500 and abs(abs(f.center().Y - Y0) - 9.2) < .01)
+            globals()["FLAT"] = k.center().Y if s > 0 else 2 * Y0 - k.center().Y       # his own plane to the last digit, so the two flats become one face
+            o["HandleBone" + n] = one((body + side(filler(), s)).clean())
             print("   added mm3", round(o["HandleBone" + n].volume - bone.volume, 1))
             if sh.name == "keep" and "soft" in sys.argv:
-                bed, st = soft_strip()
-                o["HandleBone" + n] = one(o["HandleBone" + n] - side(bed[0], s) - side(bed[1], s))
-                o["HandleSeal" + n] = side(st, s)
+                for q in pockets():
+                    o["HandleBone" + n] = one(o["HandleBone" + n] - side(q, s))
             if "smooth" in sys.argv:
                 w = part("HandleWood" + n)
                 o["HandleWood" + n] = side(wood_tip(side(w, s)), s)
