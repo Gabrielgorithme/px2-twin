@@ -1,50 +1,39 @@
-# TENS-TOPO: the cable bar with Fusion's tip B, redrawn with smooth curves; waits for Gabriel's yes on the shape
+# TENS-TOPO: Fusion's tip B blended into the arm as one body; waits for Gabriel's yes on the shape
 
-## Result (session 4, 2027-01-01)
+## Result (session 5, 2027-01-01)
 Status: needs_human (the look). His CAD and the twin are unchanged.
-- **Gabriel's pick, 12:40:** Fusion's 3-axis tip, "B, cleaned up", no bumps (spec, "Gabriel's pick of the tip"; that section is on main).
-- **Drawn:** `swell` in `tie.py`, `result/Tensioner_swell.step`, picture `docs/cards/TENS-TOPO_tip_clean.png` beside B as Fusion left it.
-- The tip's outline is one cubic curve between the arm's two straight edges: curvature is continuous by construction. No mesh was copied. Widest about 5 mm behind the knob's axis (26.9 mm across), nose 12.7 mm ahead with its tightest round 5.1 mm.
-- Underside: one flat face at z 9 and one broad ruled flank up to z 15. Top: one sweep from z 19 to z 23, then flat to the mount. Window without the tooth.
-- **Different from B:** nose 2.7 mm longer and fuller, sweep straight across the arm instead of hollowed round the knob, underside flat.
-- Computed: 58.0 g (today 78.8, `tie` 64.3). No new face hidden from above and below; thinnest up and down 4.5 mm. Smallest gaps to the neighbours as on `tie`.
-- **Strength: nothing solved on this shape.** Its arm is 0.7 mm lower than on `tie`, whose u is 0.85 with no margin, so expect the root to need metal.
-- Auditor first: the strength figures below belong to the older shapes, none to `swell`.
+- **Route 1, the blend, is drawn:** `docs/tens_topo/blend.py`, `result/Tensioner_blend.step`, picture `docs/cards/TENS-TOPO_blend.png` (B from his CAD above, blend below; his two views and the bow).
+- Ledge gone: one turned sweep (hollow R5, top R9) from 15.1 mm behind the knob's axis. Underside: one spline surface from mount to nose. Nothing copied from the mesh, reflection lines run evenly.
+- **At about B's width the knob's hole is too weak:** the blend drawn 21.1 wide there (B 21.7) read 488 MPa in contact, yield 460. Raw B itself was not solved. Now 24.4 wide, 1.4 more than B each side: 367, u 0.80; one point 422.
+- **Arm's root, ringing: u 0.88 coarse, 0.84 and 0.87 on two fine meshes of the same shape. About at the 0.85 target, not shown to be under it.** Frequencies 3 % off: 0.90 to 0.93. Holds; today's bar 0.92 and 1.02.
+- 30 ordinary shots, two densities: u 0.50, 0.53 with frequencies off.
+- Gaps (computed): bolt holder's screw 1.63, sear 1.18, plates 0.30, cable 0.53 mm; none smaller than today's.
+- 57 g (today 78.8). Every new face reached from above or below; smallest hollow underneath R2.6.
+- **Route 2 is ready:** bodies, loads, settings in `docs/tens_topo/whole/README.md`. Fusion not started.
+- Simulated on assumed loads, nothing tested. Auditor first: `judge.json` ring `blend`, `blend_fine`, `blend_fine_again`; contact `blend`, `blend_on_B_outline`.
 
 ## Numbers
-All simulated on assumed loads, nothing tested. u of 460 MPa in a dry fire, of 338 in shots.
+All simulated on assumed loads unless named. u of 460 MPa in a dry fire, of 338 in shots. `tie` is the round-ended bar of this morning.
 
-| Quantity | today | raw B | open | tie | slim (fallback) | Limit | Source in `docs/tens_topo/` |
-|---|---|---|---|---|---|---|---|
-| Mass, g (computed) | 78.8 | 40 | 59.9 | 64.3 | 65.1 | none | `fit.json`, `mill.json` |
-| Ringing, root's low edge, u (coarse / fine) | - / 0.92 | not run | 0.95 / 0.95 | 0.85 / 0.84 | 0.79 / 0.87, not converged | 0.85 | `judge.json` ring |
-| The same, frequencies +-3 % | 1.02 | not run | 0.96 / 0.93 | 0.95 / 0.93 | 0.89 / 1.02 | 1 | same |
-| Ringing, next highest spot away from the seat, u | 0.81 | not run | 0.81 | 0.80 (the tie) | 0.75 | 0.85 | same |
-| 30 shots, worst of the bar, u (coarse / fine), cable 0.5 deg down; worst with frequencies +-3 % | 0.66; 0.71 | not run | 0.73 / 0.69; 0.73 | 0.61 / 0.62; 0.63 | 0.70 / 0.79; 0.83 | 0.85 | `judge.json` shot |
-| Contact solve, corner top, MPa | 322 | not run | 368 (u 0.80), one density | 351 (u 0.76), one density | 349 / 351 at the arm | 391 | `judge.json` contact |
-| Contact solve, seat, element mean, MPa | 279 (one spot) | not run | 319 (u 0.69) | 297 (u 0.65) | 264 / 275 | 391 | same |
-| Sink at the knob, 5050 N, plain pull, mm | 0.41 | 0.72 | 0.47 | 0.42 | 0.45 | none | `judge.json` plain, `fusion/judge.json` |
-| The same, arm swinging down, mm | 0.53 | 1.04 | 0.63 | 0.56 | 0.57 | none | same |
-| Thinnest metal, mm | 5.1 | about 1.7 (tie) | tie 2.5 x 4.95 | tie 2.5 x 4.5 | 5.1 | 2 | `mill.json`, `tie.py` |
-| The tie's push, kN, and when it would buckle | - | - | not read | 1.7; 3.6 times that (hinged ends, 26 mm) | - | 1 | by hand from the plain solve |
-| Smallest hollow corner, mm | - | - | 1.2 under the tie, 2.2 in the window | 1.5, 1.6 | 2.5 | 1.1 | `tie.py` |
+| Quantity | today | tie | blend | Limit | Source in `docs/tens_topo/` |
+|---|---|---|---|---|---|
+| Mass, g (computed) | 78.8 | 64.3 | 57 | none | `fit.json` |
+| Ringing, root's low edge, u (coarse / fine) | - / 0.92 | 0.85 / 0.84 | 0.88 / 0.87 and 0.84 | 0.85 target | `judge.json` ring |
+| The same, frequencies +-3 % | 1.02 | 0.95 / 0.93 | 0.93 / 0.92 and 0.90 | 1 | same |
+| Ringing, root's top, u (coarse / fine) | 0.81 | - | 0.81 / 0.81 | 0.85 | same |
+| Ringing, bridge, u | - | 0.80 | 0.75 / 0.74 | 0.85 | same |
+| Ringing, seat's edge (glued model, not counted) | 0.69 | 0.81 / 0.89 | 0.83 / 0.82 | - | same |
+| 30 shots, worst of the bar, u; frequencies +-3 % | 0.66; 0.71 | 0.62; 0.63 | 0.50 / 0.49; 0.53 / 0.53 | 0.85 | `judge.json` shot |
+| Contact, beside the hole, element mean, MPa | 279 (one spot) | 297 | 367 (u 0.80), one density; 488 when drawn at about B's width | 391 | `judge.json` contact |
+| Contact, root's top, MPa | 322 | 351 | 344 (u 0.75), one density | 391 | same |
+| Knob's sink in the glued model, 5050 N level, mm | - | 0.38 | 0.36 | none | ring, `knob_z_per_kN` |
+| Gap to the sear / bolt holder's screw, mm (computed) | 0.60 / 1.52 | 1.18 / 1.63 | 1.18 / 1.63 | 1.0 / 0.3 | `fit.json` |
+| Gap to the body plates, mm (computed) | 0.23 | 0.28 | 0.30 | 0.3 | same |
+| Thinnest up and down, mm (computed) | 5.1 | 4.5 | 4.5 (bridge) | 2 | `mill.json` |
 
-- **The seat's edge in the ringing model.** The knob is glued on there, so z 19 is the glue's edge: 0.81 and 0.89 on two meshes of "tie", 0.91 and 0.84 on "open", 1.19 with a finer patch. It does not settle and is not counted; the contact solve judges the seat. Today's bar reads 0.69 there on the same model, so the new seats do carry more.
-- **Room at the recess.** The side handle's nose ends at x -224.4 from y 12.5 outwards, 3 to 4 mm behind the arm's edge. His round R8 by the side screw stays, then opens to R11 with no corner. R14 to R17 takes metal from the root: u 1.04.
-- **Underside there** cannot go lower than z 17.9 before y 12.5: an outer body plate lies 0.28 mm below (today 0.29). The arms rise 0.7 mm outside the bolt holder's foot instead.
-- **Milling the tie** (advice, not tested): top side first, window and tie walls cut while solid stock is below; then the underside, the cut under the tie last, in thin passes, with a 0.7 mm pad under the tie's top. The window needs a 4 mm cutter on "open", 3 mm on "tie".
-
-## The three not-round ends (ringing, one density, highest u anywhere away from the knob; spot: low rear edge of the arm's root, near (-218.5, 13.1, 17.5))
-| End | g | u as solved | u, frequencies +-3 % |
-|---|---|---|---|
-| A, drop | 63.5 | 0.85 | 0.91 |
-| B, cut corners | 61.8 | 0.88 | 0.89 |
-| C, swept forward | 63.7 | 0.89 | 0.93 |
-| B, tie 3.2 wide, rear edge 13 from the knob's axis | 64.6 | 0.84 | 0.85 |
-| A, the same | 66.9 | 0.83 | 0.88 |
-| C, rear edge 13, tie 3.8 | 67.6 | 0.94 | 0.90 |
-
-Gaps as on "tie", every face reached from above and below (`fit.json`, `mill.json`, the first three rows). On A, B, C the knob's foot is fully supported. Moving the rear edge out helps A and B, not C. `judge.json` ring: `drop`, `facet`, `horn`, `facet_t13`, `drop_r3`, `horn_t13`.
+- The 0.17 mm overlap with the two middle plates at the mount is today's bar's own (known), unchanged.
+- The window is 4.0 mm wide with R1.8 corners: a 3 mm cutter, as on `tie`.
+- Under the bridge's foot his flat and the new surface meet 0.06 mm apart: a faint line, hidden.
 
 ## Decisions
 - 2027-01-01 Decided (Gabriel, through the coordinator): outcome 02 with the thin tie and a smooth root; looks before weight. The 65 g bar without tie (`slim`) is dropped on looks and kept as fallback.
@@ -59,11 +48,18 @@ Gaps as on "tie", every face reached from above and below (`fit.json`, `mill.jso
 - 2027-01-01 Decided: the knob's tipping goes in as a force pair (foot, screw), not a moment: that is what the contact solve shows, and it loads the metal in front.
 - 2027-01-01 Decided: one version of B, cleaned up; arm top flat at z 23 (no 0.7 mm rise), because the sweep and its bevel stay one clean line.
 - 2027-01-01 Decided: bridge's front at x -201.4 and 3.0 mm wide, so that the window is 5.1 mm wide for a 4 mm cutter.
+- 2027-01-01 Decided (Gabriel): B as Fusion left it is kept, its sharp edges softened, blended into the arm; `swell` is dropped. A new study of the whole bar stays a live second route.
+- 2027-01-01 Decided: the blend is drawn from functions, not repaired on B's mesh: one outline, one turned sweep, one spline underside. Patches on the mesh would keep its dents.
+- 2027-01-01 Decided: arm top 0.7 mm higher outside the bolt holder (as on `tie` and B's own arm) and bridge 3.2 wide: the root came down from 0.91 to about 0.86 with them. This replaces "arm top flat at z 23".
+- 2027-01-01 Decided: wings under the tip 4 to 5 mm thick instead of about 3: weight is no issue, calmer hollows.
+- 2027-01-01 Decided: whole-bar study recommended as "most stiffness at 65 g", not least mass: least mass gave arms that sank 0.72 mm.
+- 2027-01-01 Decided: the ring beside the knob's hole is 1.4 mm wider than B's each side (24.4 against 21.7 in all; nose 0.9 longer). Drawn 21.1 wide, the contact solve reads 488 MPa there, over the 460 yield. A lug's flanks carry the pull, the nose little, so the nose stays slim.
+- 2027-01-01 Decided: stopped at root u 0.84 to 0.88. The steps left are smaller than the meshes' scatter; the rest waits for his yes on the shape.
 
 ## Next steps
-1. Gabriel's yes on `docs/cards/TENS-TOPO_tip_clean.png`, through the coordinator. Other wishes: the control points are `ENDS["swell"]` in `tie.py` (`curve` the outline, `low` the keel).
-2. First `judge plain swell` (was queued behind other tasks' long solves; stopped unsolved, nothing in `judge.json`) against `tie`'s row. Add `swell` spots to `HOT` in `judge.py`; without them it uses `tie`'s.
-3. Then ring, shot and contact at two densities. If the root is over 0.85: `up` 0.7 back (the top bevel then failed in the modeller with every sweep tried) or more width, `t1` and `t2`.
-4. `fit`, `mill`, the final picture (today, `outcome_02`, machinable) and one on the bow; compare mass, u, sink at the knob, milling.
-5. The modeller is touchy: `soft` 2.5 breaks the union, 3.0 works. A corner about 1 mm long under the front edge, near (-199, 16.4, 15.4), has no edge break yet.
-6. Ringing needs `scratch/settle` (shot_swing, shot_ring), copied from `C:/PX2work/wt2/w5/scratch/settle`. Solves side by side: give each its own `judge.OUT`, they all write `judge.json`.
+1. Gabriel's yes on `docs/cards/TENS-TOPO_blend.png`, through the coordinator. Wishes: all shape numbers are `BLEND` in `blend.py` (`curve` the outline, `s1`, `s2` the sweep, `tongue`, `rim` the hollows, `edge` the lower edge, `t1` the arm's width at the root). A build takes about 10 s.
+2. Route 2, if wanted: the coordinator runs `whole/README.md` in Fusion and reads the cost line first. A ring as slim as B's came out too weak at the hole: look there first in what Fusion returns.
+3. After his yes: `judge contact blend_fine` (about 20 min on Winder); root under 0.85 on two fine meshes, read each twice because they scatter by 0.02 (coarse 0.04); then the final picture (today, optimised, machinable, mass and % of limit) and the comparison.
+4. Variants tried and what they gave: `_log/TENS-TOPO.md`. Starting the ramp under the arm earlier makes the root worse.
+5. `judge plain` cannot mesh this shape: its post brings back the old round D22 seat, which stands out past the nose. Use `ring` (sink) and `contact`.
+6. Solves side by side: give each its own `judge.OUT`, they all write `judge.json`. The ringing solves queue one at a time, about 1.5 min each for a fine mesh.

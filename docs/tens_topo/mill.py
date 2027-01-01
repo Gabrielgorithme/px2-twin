@@ -41,4 +41,5 @@ def look(shape):
 if __name__ == "__main__":
     out = {s: look(s) for s in sys.argv[1:] or ["slim"]}
     print(out)
-    (J.B.HERE / "mill.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    f = J.B.HERE / "mill.json"
+    f.write_text(json.dumps((json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}) | out, indent=1) + "\n", encoding="utf-8", newline="\n")

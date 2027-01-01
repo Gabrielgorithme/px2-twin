@@ -63,3 +63,5 @@ Make the files again: `python -m docs.tens_topo.room`, `.build`, `.setup`, `.che
 - `judge.py` -> `judge.json`: plain pull, contact, ringing and shots on any of them; `fit.py` -> `fit.json`: room over the cycle; `mill.py` -> `mill.json`: reach from above and below; `picture.py`: the card.
 - Ringing is read off a model with the knob glued on. The seat's edge at z 19 is the edge of that glue, so its figure there moves 10 % with the mesh: judge the seat in `contact`.
 - `tie.py` also draws three ends that are not round (`result/Tensioner_drop`, `_facet`, `_horn`; picture `ends.py`); `tip.py`, `tip/`: bodies and loads for the arm tip alone; `tipopt.py`: our own coarse density run on them, `tip/density.png`.
+- `blend.py`, `result/Tensioner_blend.step`: Fusion's tip B and the arm as one body (Gabriel, 1 January, about 14:00); `blend_picture.py`: his two views, raw B beside it.
+- `whole/`: bodies, loads and settings for one Fusion study of the whole bar with open sleeves, ready to run.

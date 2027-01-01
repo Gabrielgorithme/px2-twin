@@ -28,6 +28,8 @@ def surface(shape, h=1.0):
         g = gmsh.model.occ.getMass(*w[0]) * 2.81e-3
         gmsh.option.setNumber("Mesh.MeshSizeMax", h)
         gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 40)
+        gmsh.option.setNumber("Mesh.MeshSizeMin", 0.1)                # a large spline surface with fine knots would take minutes otherwise
+        gmsh.option.setNumber("Mesh.Algorithm", 5)
         gmsh.model.mesh.generate(2)
         t, x, _ = gmsh.model.mesh.getNodes()
         ix = np.zeros(int(t.max()) + 1, int)

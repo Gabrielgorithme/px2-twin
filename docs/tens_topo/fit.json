@@ -1807,5 +1807,229 @@
     ]
    }
   }
+ },
+ "blend": {
+  "g": 57.2,
+  "box": [
+   [
+    -250.69,
+    -48.6,
+    9.0
+   ],
+   [
+    -180.41,
+    48.5,
+    23.7
+   ]
+  ],
+  "nogo_mm3": {
+   "nogo_bow_body": 31.7,
+   "nogo_frame": 184.6,
+   "nogo_hole_cross": 0.2,
+   "nogo_hole_m4_left": 0.1,
+   "nogo_hole_m4_right": 0.1,
+   "nogo_rear_left": 2.1,
+   "nogo_rear_right": 2.1
+  },
+  "gaps_mm": {
+   "SliderBody_MidPlateV2#1": {
+    "moves": false,
+    "least": -0.17,
+    "at": [
+     -222.0,
+     7.1,
+     16.5
+    ]
+   },
+   "MirrorSliderBody_MidPlateV2#1": {
+    "moves": false,
+    "least": -0.16,
+    "at": [
+     -221.9,
+     -6.1,
+     16.5
+    ]
+   },
+   "BoltHoldBracket#1": {
+    "moves": false,
+    "least": 0.0,
+    "at": [
+     -222.2,
+     8.9,
+     23.0
+    ]
+   },
+   "HandleLeft#1": {
+    "moves": false,
+    "least": 0.02,
+    "at": [
+     -221.9,
+     10.5,
+     21.0
+    ]
+   },
+   "HandleRight#1": {
+    "moves": false,
+    "least": 0.02,
+    "at": [
+     -221.9,
+     -10.6,
+     21.0
+    ]
+   },
+   "SliderBody_MidPlate2#1": {
+    "moves": false,
+    "least": 0.3,
+    "at": [
+     -212.4,
+     9.3,
+     17.6
+    ]
+   },
+   "SliderBody_OutPlateV2#1": {
+    "moves": false,
+    "least": 0.3,
+    "at": [
+     -204.4,
+     12.5,
+     17.6
+    ]
+   },
+   "SliderBody_MidPlate2#2": {
+    "moves": false,
+    "least": 0.3,
+    "at": [
+     -215.4,
+     -7.5,
+     17.6
+    ]
+   },
+   "MirrorSliderBody_OutPlateV2#1": {
+    "moves": false,
+    "least": 0.3,
+    "at": [
+     -207.1,
+     -10.6,
+     17.6
+    ]
+   },
+   "RiserRight#1": {
+    "moves": false,
+    "least": 0.35,
+    "at": [
+     -251.0,
+     -3.5,
+     22.3
+    ]
+   },
+   "HandleMiddle#1": {
+    "moves": false,
+    "least": 0.36,
+    "at": [
+     -250.6,
+     3.2,
+     15.3
+    ]
+   },
+   "RiserLeft#1": {
+    "moves": false,
+    "least": 0.4,
+    "at": [
+     -235.7,
+     6.5,
+     23.4
+    ]
+   },
+   "LoadCableP_ext#1": {
+    "moves": false,
+    "least": 0.53,
+    "at": [
+     -182.9,
+     32.1,
+     19.5
+    ]
+   },
+   "LoadCableM_ext#1": {
+    "moves": false,
+    "least": 0.53,
+    "at": [
+     -182.9,
+     -32.2,
+     19.5
+    ]
+   },
+   "Sear#1": {
+    "moves": true,
+    "least": 1.18,
+    "at": [
+     -201.8,
+     2.4,
+     17.7
+    ]
+   },
+   "M3x8#1": {
+    "moves": false,
+    "least": 1.63,
+    "at": [
+     -201.0,
+     1.0,
+     22.3
+    ]
+   },
+   "StopBlock98A#1": {
+    "moves": false,
+    "least": 1.7,
+    "at": [
+     -201.7,
+     2.6,
+     17.1
+    ]
+   },
+   "PlateArm_ M#1": {
+    "moves": true,
+    "least": 2.0,
+    "at": [
+     -247.0,
+     -12.6,
+     14.3
+    ]
+   },
+   "PlateArm#1": {
+    "moves": true,
+    "least": 2.1,
+    "at": [
+     -247.0,
+     12.6,
+     14.3
+    ]
+   },
+   "SearSpring#1": {
+    "moves": false,
+    "least": 2.15,
+    "at": [
+     -210.5,
+     5.1,
+     15.8
+    ]
+   },
+   "TriggerRight#1": {
+    "moves": true,
+    "least": 2.22,
+    "at": [
+     -224.3,
+     -4.1,
+     11.9
+    ]
+   },
+   "TriggerLeft#1": {
+    "moves": true,
+    "least": 2.22,
+    "at": [
+     -224.3,
+     2.9,
+     11.9
+    ]
+   }
+  }
  }
 }
