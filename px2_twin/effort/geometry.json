@@ -468,21 +468,19 @@
    "parts": [
     {
      "cad": "Components/StopBlock98A.SLDPRT",
-     "sha256": "100dfeddbb21063d96b9e58005a18627dddc9039932c1269c40c780f7a6b8785",
-     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 2f701f4e8783"
+     "sha256": "0a837c42bc20c6f40292ae23a8d9fc06fd87de8ea7b8ad2405f6552c2d5e8ef7"
     }
    ],
-   "basis": "the 12-23 edit adds a hook behind the block; the landing face the strain is read on is unchanged (docs/cad/STOP-BLOCK-KEEP/CHANGE_LOG.md)"
+   "basis": "landing face 3.35 x 8.1 mm flat plus the rounds, as read by PLATE-TRIM-CAD on this save; solved in docs/cad/CAD-RESYNC-TRIM/block_strain.json"
   },
   "sear_stop_block_strain_600": {
    "parts": [
     {
      "cad": "Components/StopBlock98A.SLDPRT",
-     "sha256": "100dfeddbb21063d96b9e58005a18627dddc9039932c1269c40c780f7a6b8785",
-     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 2f701f4e8783"
+     "sha256": "0a837c42bc20c6f40292ae23a8d9fc06fd87de8ea7b8ad2405f6552c2d5e8ef7"
     }
    ],
-   "basis": "the 12-23 edit adds a hook behind the block; the landing face the strain is read on is unchanged (docs/cad/STOP-BLOCK-KEEP/CHANGE_LOG.md)"
+   "basis": "landing face 3.35 x 8.1 mm flat plus the rounds, as read by PLATE-TRIM-CAD on this save; solved in docs/cad/CAD-RESYNC-TRIM/block_strain.json"
   },
   "riser_window_end": {
    "parts": [
