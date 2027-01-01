@@ -5217,7 +5217,8 @@ SESSION_DEFAULTS = {
     "frozen_paths": ["**/frozen_*", "**/cad_baseline*", "**/2026-11-29_baseline.json",
                      "docs/ballistics/**/*_frozen_2026_11_29*"],
     # CAD files that must never change (needs_sw tasks are checked after their session), path under cad_dir: SHA-256.
-    "frozen_cad_sha256": {"Components/NutV2.SLDPRT": "902ab50528b0371e916a446401f57ffb1a93b35b3bd17a7e7d2f9f6de978373e"},
+    # {} = the live list in run2/frozen_cad.json, read at every check (1 January: a re-saved nut needs no restart).
+    "frozen_cad_sha256": {},
     # A REWORK verdict, failed targeted tests, a missing result block, a protected-file revert or a hidden CAD
     # refusal resume the builder's own session (same worktree) instead of a cold start (median 13 min to the first
     # edit). Fresh when the session is gone, ran elsewhere, or its context is above resume_max_context tokens.
@@ -5557,10 +5558,20 @@ def hidden_cad_refusal(settings: dict, branch: str, wt: str, since: float) -> li
 
 
 def frozen_cad_changed(settings: dict) -> list[str]:
-    """Frozen CAD files (frozen_cad_sha256) whose SHA-256 is no longer the frozen one. A missing file is not checked."""
+    """Frozen CAD files (run2/frozen_cad.json, or the setting frozen_cad_sha256) whose SHA-256 is no longer the frozen
+    one. A missing CAD file is not checked; a list that cannot be read counts as a change."""
     import hashlib
     bad, cad = [], settings.get("cad_dir") or ""
-    for rel, want in (settings.get("frozen_cad_sha256") or {}).items():
+    frozen = settings.get("frozen_cad_sha256")
+    if not frozen and cad and os.path.isdir(cad):
+        try:
+            with open(os.path.join(HERE, "frozen_cad.json"), encoding="utf-8") as f:
+                frozen = json.load(f)
+            if not isinstance(frozen, dict) or not frozen:
+                raise ValueError("no file in it")
+        except (OSError, ValueError) as exc:
+            return [f"run2/frozen_cad.json could not be read ({exc})"]
+    for rel, want in (frozen or {}).items():
         p = os.path.join(cad, *str(rel).split("/"))
         if not cad or not os.path.isfile(p):
             continue

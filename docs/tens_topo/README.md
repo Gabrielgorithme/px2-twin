@@ -1,0 +1,57 @@
+# Tensioner for a shape optimiser: bodies, loads, holds, today's figures
+
+An experiment (Gabriel, 1 January 2027); nothing here is in his CAD. Frame B, mm, N: x forward, y left, z up. The STEP files in `step/` share it, `setup.json` names each one. All stresses are simulated on assumed loads.
+
+## Today's bar, to compare with
+Mass **78.8 g** without knobs and screws (computed from the STEP, 7075 at 2.81 g/cm3).
+Sink at the knob in a 5050 N dry fire, pulled slowly: **0.42 mm** (contact solve); 0.41 with the plain loads below; 0.53 with the arm swinging down.
+
+| Spot | Dry fire at once, MPa | u | Dry fire, ringing, u | Shots, ringing, u | Source |
+|---|---|---|---|---|---|
+| Low rear edge | 259 to 270 | 0.59 | **0.88**; 1.02 if it rings 3 % faster | 0.59; 0.67 cable 0.5 deg down | `ring.json`, `shot.json` |
+| Rear corner, top | 322 | 0.70 | 0.72; 0.75 cable down | not counted; 0.38 on the bar before knob B | `results.json`, `ring.json`, TENSIONER-EDGE-CAD |
+| Corner, middle height | 297 | 0.65 | 0.72 | | `ring.json` |
+| Arm's root | 277 | 0.60 | 0.66 | | `results.json`, `ring.json` |
+| Middle | 190 | 0.41 | 0.55 | | `results.json`, `ring.json` |
+| Knob hole's upper edge | 263 | 0.57 | not counted alone | 0.26 | `knob_mesh/` |
+| Hole at the screw's seat | 279 | 0.61 | not counted alone | 0.58 | `results.json`, `knob_mesh/judge.json` |
+
+u is of 460 MPa (yield) in a dry fire, of 338 in shots. Target 0.85: only the low rear edge misses it. Files are in `docs/dryfire/knob_b/` unless named.
+
+## Do the plain loads tell the truth?
+His bar, half of it, linear, two meshes (`simple.py`, `simple.json`). Knob and screw become a solid post; the cable is one plain force on its wall.
+
+| 5050 N, level, fine mesh | Known | Post, side faces fixed | Post, top face fixed | Real hole, side faces fixed |
+|---|---|---|---|---|
+| Rear corner, top | 322 | 322 (0 %) | 324 (+1 %) | 349 (+8 %) |
+| Low rear edge | 270 | 268 (-1 %) | 269 (0 %) | 263 (-3 %) |
+| Arm's root | 277 | 281 (+1 %) | 281 (+1 %) | 293 (+6 %) |
+| Middle | 190 | 190 (0 %) | 197 (+4 %) | 207 (+9 %) |
+| Hole's upper edge | 263 | not there: filled | not there | 261 (-1 %) |
+
+All within 10 %. **Use the post with the side faces fixed.** It cannot show the hole's edge: the seat is a keep body, so that spot stays near its u 0.57; check it again on the final shape.
+Ringing: 160 N up beside the pull gives the low edge 418 MPa (ringing study: 405); 60 N down gives the corner's top 355 (346). These pushes belong to today's bar. A lighter or softer arm rings differently: **judge the result with `docs/dryfire/knob_b/ring.py`, not with Fusion.**
+
+## Room
+The box is 85.7 x 124 x 14.0 mm (z 9 to 23). Free for the shape: 82 500 mm3, today's bar fills 28 000. It may grow past today's bar:
+- 11 mm forward of the nose, 9.6 mm outboard, and 22 mm forward of the arm's front edge at y 24. These are where the box stops, not where a part is: the limb is 8 mm further out, the cable runs above;
+- 5 to 10 mm back from the arm's rear edge, to the side handle's nose (x -220.8) and to x -224 past it;
+- upward from z 19 to 23 on the arm, except 15 mm round the knob and under the cable;
+- hardly at all in the middle: plates below, sear and nut in front.
+
+Gaps: 1.0 mm to moving parts, 0.3 to fixed ones, 0.5 under the cable as today. Checked against every part of the twin over 502 moments of its dry-fire cycle, lever folded and Preload's rest included (`check.json`).
+Today's bar breaks the 0.3 in places, 50 mm3 in all and 0.55 mm deep at most: its rib overlaps the two middle body plates by about 4 mm3 each round (-224.7, +-6.4, 14.2). That is old and known (CAD-A3, CAD-D5: 4.06 mm3). The keep body carries it as it is.
+
+## Recipe for Fusion
+Written without opening Fusion (out of scope here): menu names may differ.
+1. New document in `AGENT-PRACTICE`, units mm. Insert the STEP files of `step/` except `outer_box`; do not move them.
+2. Generative study. **Preserve:** `keep_mount`, `keep_knob_left`, `keep_knob_right`. **Obstacle:** the 11 `nogo_*`. They touch the keep bodies face to face, on purpose. Fusion has no "fill only this box": `nogo_frame` is the box.
+3. **Starting shape**, if wanted: `bar_today`.
+4. **Hold:** the two flat side faces of `keep_mount` (y 10.5 and -10.6), Fixed. On today's bar the top edge of these held faces reads higher than the rear corner, over the allowed stress in some load cases: a mark of the hold, not of the shape. Do not judge the safety factor there.
+5. **Loads:** one load case for each of `load_cases` in `setup.json`, both hands in each: force by components on the post's round wall (z 20 to 22). `ring_up` and `ring_down` govern. Too many? Keep `ring_up`, `ring_down`, `dry_level`. Gravity off.
+6. **Material:** 7075-T6, yield set to 460 MPa, E 71 700, 2.81 g/cm3. Fusion's own 7075 is stronger: do not use it unchanged.
+7. **Objectives:** (a) least mass, safety factor 1.25; (b) most stiffness at a mass of 79 g, then 65 g, same factor.
+8. **Making:** unrestricted, and beside it 3-axis milling, tool directions +z and -z, 4 mm cutter, thinnest wall 2 mm.
+9. Afterwards: put the knob's real hole and seat back (`knob_b/README.md`), take the post off, weigh that (the filled seat and post add 2 x about 5 g), then our own solves: joint, ringing, shots.
+
+Make the files again: `python -m docs.tens_topo.room`, `.build`, `.setup`, `.check`.

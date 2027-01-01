@@ -100,6 +100,7 @@
   "2026-12-27_HANDLE-CAD-BODY.json": "not read yet: HANDLE-CAD-BODY change record (HandleStock, HandleLeft, HandleRight, HandleMiddle rebuilt 21 mm shorter for the folding handle, HandleLinkLong's second configuration given its material, mates of A. Handles and PX2): SHA-256, volumes and masses before/after; no drift row comes from it",
   "2026-12-27_CAD-SYNC_export.json": "not a CAD reading of twin parameters: CAD-SYNC frame-check reference for tools/mesh_pipeline.py --snapshot (Load-pose cam axle measured in SolidWorks for the export of the same date); drift reads nothing from it",
   "2026-12-28_BOW-EDITS-CAD.json": "not read yet: BOW-EDITS-CAD change record (solid limb-tip clamps with opened pocket ends, caps, spacers and their screws out, cam axle drawn 26.2; block magnet across the inner plates instead of the steel strip; lever pivot 31.4 in closed holes, hub R5.7; headed carriage pins; two slots on the safety bolt; mid arms and trigger tip kept apart at the rear stop): hashes before/after, volumes, dimensions, clashes; no drift row comes from it",
+  "2027-01-01_PLATE-TRIM-CAD.json": "not read yet: PLATE-TRIM-CAD change record (SliderBody_MidPlate2 rear outline only): SHA-256 before/after, volumes, outline places, StopBlock98A read; no drift row comes from it, the twin's mesh follows at the next CAD resync",
   "2027-01-01_KNOB-B-CAD.json": "not read yet: KNOB-B-CAD change record (Tensioner, CableKnob, A. Handles, four cables; M6x10 in, M8 shoulder screw, washer and nut out): SHA-256 before/after, knob and cable places, volumes; no drift row comes from it, the twin's mesh follows at the next CAD resync",
   "2026-12-30_TENSIONER-EDGE-CAD.json": "not read yet: TENSIONER-EDGE-CAD change record (Tensioner: rib under the rear corner without a ledge, hollow round R3, low edge broken 1.3 x 45, both hands): SHA-256 before/after, dimensions, volume; no drift row comes from it, the twin's mesh follows at the next CAD resync",
   "2026-12-30_RISER-CORNER-CAD.json": "not read yet: RISER-CORNER-CAD change record (both riser halves: window corner by the body R3 to R6): SHA-256 before/after, volumes; no drift row comes from it, the twin's riser mesh and masses follow at CAD-RESYNC-RISER",
@@ -117,7 +118,8 @@
   "2026-12-29_CAD-RESYNC-BOW.json": "not read yet: CAD-RESYNC-BOW change record (M3x10 and M4x10: material Alloy Steel set, black look kept, shape unchanged; no other file saved): SHA-256 before/after, masses; no drift row comes from it",
   "2026-12-29_CAD-SYNC_export.json": "not a CAD reading of twin parameters: CAD-SYNC frame-check reference for tools/mesh_pipeline.py --snapshot (Load-pose cam axle measured in SolidWorks for the export of the same date); drift reads nothing from it",
   "2026-12-30_CAD-SYNC_export.json": "not a CAD reading of twin parameters: CAD-SYNC frame-check reference for tools/mesh_pipeline.py --snapshot (Load-pose cam axle measured in SolidWorks for the export of the same date); drift reads nothing from it",
-  "2027-01-01_CAD-SYNC_export.json": "not a CAD reading of twin parameters: CAD-SYNC frame-check reference for tools/mesh_pipeline.py --snapshot (Load-pose cam axle measured in SolidWorks for the export of the same date); drift reads nothing from it"
+  "2027-01-01_CAD-SYNC_export.json": "not a CAD reading of twin parameters: CAD-SYNC frame-check reference for tools/mesh_pipeline.py --snapshot (Load-pose cam axle measured in SolidWorks for the export of the same date); drift reads nothing from it",
+  "2027-01-01_TRIM_CAD-SYNC_export.json": "not a CAD reading of twin parameters: CAD-SYNC frame-check reference for tools/mesh_pipeline.py --snapshot (Load-pose cam axle measured in SolidWorks for the export of the same date); drift reads nothing from it"
  },
  "exports": {
   "2026-11-30_v1": "read (CAD-01 pack): transforms.json + meshes (slider, carriage plate and limb extents), mass_properties.json (material assignments, limb density)",
@@ -143,6 +145,7 @@
   "2026-12-29_CAD-RESYNC-BOW_cam": "not read by drift: mass record of the cam with Gabriel's dot, in his CAD since 12-28 (LeftCam and MirrorLeftCam: mass 19.368 g, CoM and inertia about the axle, part frame, TWIN-MESH's layout); read by px2_twin.twin.build (p2_sized cam_mass_properties)",
   "2026-12-29_CAD-RESYNC-BOW_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
   "2026-12-30_CAD-RESYNC-RISER_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
-  "2027-01-01_CAD-RESYNC-KNOB_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json"
+  "2027-01-01_CAD-RESYNC-KNOB_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
+  "2027-01-01_CAD-RESYNC-TRIM_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json"
  }
 }

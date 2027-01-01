@@ -86,7 +86,7 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
   restart it. Before a big solve, ask the other workers to hold their browser tests.
 
 ## SolidWorks
-- One job at a time, with a backup first. His unsaved documents are never discarded without his yes. While he edits in
+- One job at a time, with a backup first. His unsaved documents are never discarded without his yes. (Assemblies only: standing yes since 2027-01-01, `lock/6_solidworks.md`.) While he edits in
   SolidWorks, start no SolidWorks work and keep the CAD task parked until he says the part is saved and closed.
 - Hard crash (an SLDEXITAPP window, or SLDWORKS not responding for over ~3 min with no task driving it): restart it
   without asking (Gabriel 12-14), then tell him. Steps: tell the CAD worker to save nothing; stop SLDEXITAPP and the
@@ -95,11 +95,27 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
   "Not responding" during an export or a rebuild a task is driving is usually just busy: wait first.
   `sw_watchdog.py` does all of this by itself (table above); by hand only when it reports SW_RESTART_FAILED, SW_MULTI
   or SW_HUNG_NOT_TOUCHED, or is not running.
+- **SolidWorks sits on the right display (Gabriel 2027-01-01, "also put it on the right display").** A restart opens it on the left one: move its main window and the Welcome window over.
 - Clear the selection before a STEP export, or only the selected item is written; check the exported volume.
 - **Signing off a CAD resync (12-22, both skipped once and each cost a merge):** after its audit passes and BEFORE its merge, on its branch:
   the handoff's `cad_sync accept` commands, `pending --close`, then copy the accepted read from `data/cad_sync/pending/<date>_<tag>.json` to
   `data/cad_sync/records/` (`test_cad_sync` wants the reference to hold the newest record). Check `px2_twin.cad_stale.merge_problems` is empty and
   run the task's own tests with main merged in, then `release` (`submit` would send it to a second audit).
+
+## Fusion 360 on the run's PC (first used 2027-01-01, tensioner experiment)
+- His rule, 1 January: "I moved Fusion to the right display cause left is an oled". Keep every Fusion window on the
+  right display, also after a restart. A dialog can open off screen: list the windows' positions before calling it stuck.
+- Work only in new files in the Fusion project `AGENT-PRACTICE`. Read the cost line before every cloud job. Free reads
+  "Account: Education. Required: -. Available: unlimited. Will Remain: -"; the credits figure on the study's own row is
+  not a charge. Anything else there (terms, tokens, a balance going down, a purchase) is his: stop and ask.
+- Scripts (fusion-bridge) do geometry, materials, saving and the camera. They cannot make a simulation or generative
+  study: `adsk.sim` answers None, and switching workspace by script leaves it half loaded. Those steps need screen
+  control, which he grants, and Fusion's own workspace menu by mouse. Only one session drives Fusion at a time.
+- Generative study: a docked window can stop redrawing and look dead: drag it away from the edge. The study offers only
+  library materials, not a document's own: take the stock one and scale the safety factor by the two yields. A "keep"
+  body and a "no-go" body may not overlap even by rounding: shrink hole plugs by 0.05 mm. Gravity is on by default in
+  every load case. Hidden bodies still count. Load cases: switch gravity off in the first one, then clone it. In a value box click, Ctrl+A, type: a triple click leaves the old text in. The STEP import joins split round faces again: split them in Fusion by script. The preview is local and free: run it before the cloud job.
+- The mouse wheel zooms in when scrolled down; picking is surer with the camera set by script.
 
 ## SolidWorks on Winder (Gabriel 12-20)
 - Route: this PC `127.0.0.1:8793` -> SSH tunnel -> Winder `127.0.0.1:8792/mcp`, the MCP in Gabriel's desktop session

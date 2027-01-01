@@ -387,6 +387,140 @@
    "mem_class": "medium",
    "test_budget_min": 15,
    "audit": "full"
+  },
+  {
+   "id": "TENS-TOPO-SETUP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 70,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Tensioner experiment: loads, fixings and free room for the optimiser",
+   "spec": "run2/specs/TENS-TOPO-SETUP.md",
+   "acceptance": [
+    "Keep bodies, outer box and no-go bodies over the whole cycle as STEP in one frame, with setup.json naming role, load, fixing and units.",
+    "The simple loads and fixings give today's bar its known stresses within 10 %, or the difference is stated with the safety factor that covers it.",
+    "Today's mass, u at each spot and the arm's sink are in one table to compare with; no CAD file of his changed."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "TENS-TOPO",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 68,
+   "deps": [
+    "TENS-TOPO-SETUP"
+   ],
+   "dep_reason": {
+    "TENS-TOPO-SETUP": "the optimiser's bodies and loads"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Tensioner experiment: optimised in Fusion, then made machinable, shown to Gabriel",
+   "spec": "run2/specs/TENS-TOPO.md",
+   "acceptance": [
+    "Optimised in Fusion on the setup's bodies and loads, free shape and 3-axis milling, settings and outcomes saved; no money, token, extension or terms accepted.",
+    "The machinable version is a clean solid for 15 mm stock and his cutters in at most two set-ups, solved in our own solver like today's bar, every u against 0.85 and yield, room checked over the cycle.",
+    "One picture: today, optimised and machinable side by side with mass and % of its limit, and an honest comparison; his CAD and the twin unchanged."
+   ],
+   "est_h": 4,
+   "mem_class": "heavy",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "PLATE-TRIM-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 72,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The middle plate's rear corner trimmed to the new handle (Gabriel 1 January)",
+   "spec": "run2/specs/PLATE-TRIM-CAD.md",
+   "acceptance": [
+    "Backup made and checked; SliderBody_MidPlate2 saved with its original outline corrected: nothing of the plate shows past the handle parts from the side, behind or below; internal corners R1.1 or more; the plate forward of x -265 unchanged.",
+    "The bow rebuilds with 0 errors and 0 new warnings; every screw, pin and resting face of the plate kept; strength at the handle before against after, no loaded section over 0.85.",
+    "StopBlock98A untouched, his 0.2 mm fillets read and their effect on contact and clearances written; one before / after picture from his two views."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-REAR-LOOK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 74,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "The rear of the folding handle reshaped as one: grip halves fill the gap, bow piece blends in (Gabriel 1 January)",
+   "spec": "run2/specs/HANDLE-REAR-LOOK.md",
+   "acceptance": [
+    "Two or three shapes that differ in character handed to the coordinator as STEP with a picture from Gabriel's view, before the long solves; what the bow piece's outer ends carry is stated with its number.",
+    "In the best one the grip halves fill the space under the handle sides with one even seam, the bow piece's outline follows its neighbours; free in all 47 fold positions, not more set-ups than today, every face reached.",
+    "Bow piece and halves u 0.85 or less in the saved load cases, two densities where u is 0.6 or more; old against new picture; sizes ready for a CAD task; his CAD and the twin unchanged."
+   ],
+   "est_h": 4,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-RESYNC-TRIM",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 71,
+   "deps": [
+    "PLATE-TRIM-CAD"
+   ],
+   "dep_reason": {
+    "PLATE-TRIM-CAD": "the saved plate"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py px2_twin/effort/test_effort.py",
+   "title": "The trimmed plate and his stop block fillets reach the twin",
+   "spec": "run2/specs/CAD-RESYNC-TRIM.md",
+   "acceptance": [
+    "cad_stale clean, no picture marked older shape for the middle plate or the stop block; their Effort rows on the saved shape.",
+    "Any other shape change since the last read is listed by part; mass of the bow old against new.",
+    "Pins changed only through their test's own path, shown old against new."
+   ],
+   "est_h": 2,
+   "mem_class": "heavy",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "KNURL-REAL",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 5,
+   "deps": [
+    "HANDLE-REAR-LOOK"
+   ],
+   "dep_reason": {
+    "HANDLE-REAR-LOOK": "may change the grip's wood"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The wood's knurling drawn as the ball end mill cuts it (Gabriel 1 January, very low priority)",
+   "spec": "run2/specs/KNURL-REAL.md",
+   "acceptance": [
+    "Both side woods show round grooves of the 2 mm ball, parallel passes, 0.8 deep, same pitch and middle lines, still driven by named dimensions; or a plain account of what SolidWorks refuses.",
+    "Rebuild time and triangle count old against new; 0 errors, 0 new warnings; backup checked; one close-up picture old beside new."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "light"
   }
  ]
 }

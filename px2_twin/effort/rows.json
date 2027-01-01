@@ -2851,56 +2851,56 @@
    "mode": "cases",
    "n": 1.0,
    "cases": {
-    "shot408_98A_soft_gent": 0.349,
-    "shot408_98A_nominal_gent": 0.278,
-    "shot408_98A_stiff_gent": 0.216,
-    "shot408_98A_nominal_secant": 0.193,
-    "shot408_98A_stiff_secant": 0.161
+    "shot408_98A_soft_gent": 0.357,
+    "shot408_98A_nominal_gent": 0.284,
+    "shot408_98A_stiff_gent": 0.221,
+    "shot408_98A_nominal_secant": 0.197,
+    "shot408_98A_stiff_secant": 0.164
    },
    "stress_unit": "strain",
    "allowable": 0.4,
    "allowable_basis": "strain cap 0.40 at the 408 N shot (SEAR-CAD / TRIG-STOPS2 TPU rule: 0.40 real shot, 0.60 proof), assumed",
    "material": "Flexfill 98A (printed TPU)",
-   "source_file": "docs/sear_cad/flatface_s18.json",
-   "source_key": "blocks.real_b2.5[*].408.strain_max",
+   "source_file": "docs/cad/CAD-RESYNC-TRIM/block_strain.json",
+   "source_key": "blocks.strips[*].408.strain_max",
    "tag": "simulated (law estimate) on the drawn block",
    "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
    "active": true,
-   "note": "SEAR-CAD session 18: the drawn block's rubber profile under the shot energy, linear Winkler law; the soft end (Gent 42.3 MPa) governs (0.349 / 0.460). Margin x1.31 / 1.58 on energy at the soft end needs E_c >= 40.3 MPa (bench item 7).",
+   "note": "CAD-RESYNC-TRIM: the saved block, its landing face rounded 0.2 mm on both long edges (Gabriel, 2027-01-01). SEAR-CAD session 18's law, softest 98A (42.3 MPa): 0.357 if the rounds carry nothing (shown, upper bound), 0.34 if they close as drawn; 0.349 with sharp edges. The cap is assumed; the softest 98A is bench item 7.",
    "derive": {
     "kind": "cases_json",
     "cases": {
      "shot408_98A_soft_gent": [
       "blocks",
-      "real_b2.5",
+      "strips",
       "soft_gent",
       "408",
       "strain_max"
      ],
      "shot408_98A_nominal_gent": [
       "blocks",
-      "real_b2.5",
+      "strips",
       "nominal_gent",
       "408",
       "strain_max"
      ],
      "shot408_98A_stiff_gent": [
       "blocks",
-      "real_b2.5",
+      "strips",
       "stiff_gent",
       "408",
       "strain_max"
      ],
      "shot408_98A_nominal_secant": [
       "blocks",
-      "real_b2.5",
+      "strips",
       "nominal_secant",
       "408",
       "strain_max"
      ],
      "shot408_98A_stiff_secant": [
       "blocks",
-      "real_b2.5",
+      "strips",
       "stiff_secant",
       "408",
       "strain_max"
@@ -2922,56 +2922,56 @@
    "mode": "cases",
    "n": 1.0,
    "cases": {
-    "shot600_98A_soft_gent": 0.46,
-    "shot600_98A_nominal_gent": 0.366,
-    "shot600_98A_stiff_gent": 0.284,
-    "shot600_98A_nominal_secant": 0.254,
-    "shot600_98A_stiff_secant": 0.212
+    "shot600_98A_soft_gent": 0.471,
+    "shot600_98A_nominal_gent": 0.374,
+    "shot600_98A_stiff_gent": 0.291,
+    "shot600_98A_nominal_secant": 0.26,
+    "shot600_98A_stiff_secant": 0.217
    },
    "stress_unit": "strain",
    "allowable": 0.6,
    "allowable_basis": "strain cap 0.60 at the 600 N shot (SEAR-CAD / TRIG-STOPS2 TPU rule: 0.40 real shot, 0.60 proof), assumed",
    "material": "Flexfill 98A (printed TPU)",
-   "source_file": "docs/sear_cad/flatface_s18.json",
-   "source_key": "blocks.real_b2.5[*].600.strain_max",
+   "source_file": "docs/cad/CAD-RESYNC-TRIM/block_strain.json",
+   "source_key": "blocks.strips[*].600.strain_max",
    "tag": "simulated (law estimate) on the drawn block",
    "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
    "active": true,
-   "note": "SEAR-CAD session 18: the drawn block's rubber profile under the shot energy, linear Winkler law; the soft end (Gent 42.3 MPa) governs (0.349 / 0.460). Margin x1.31 / 1.58 on energy at the soft end needs E_c >= 40.3 MPa (bench item 7).",
+   "note": "CAD-RESYNC-TRIM: the saved block, its landing face rounded 0.2 mm on both long edges (Gabriel, 2027-01-01). SEAR-CAD session 18's law, softest 98A (42.3 MPa): 0.471 if the rounds carry nothing (shown, upper bound), 0.449 if they close as drawn; 0.46 with sharp edges. The cap is assumed; the softest 98A is bench item 7.",
    "derive": {
     "kind": "cases_json",
     "cases": {
      "shot600_98A_soft_gent": [
       "blocks",
-      "real_b2.5",
+      "strips",
       "soft_gent",
       "600",
       "strain_max"
      ],
      "shot600_98A_nominal_gent": [
       "blocks",
-      "real_b2.5",
+      "strips",
       "nominal_gent",
       "600",
       "strain_max"
      ],
      "shot600_98A_stiff_gent": [
       "blocks",
-      "real_b2.5",
+      "strips",
       "stiff_gent",
       "600",
       "strain_max"
      ],
      "shot600_98A_nominal_secant": [
       "blocks",
-      "real_b2.5",
+      "strips",
       "nominal_secant",
       "600",
       "strain_max"
      ],
      "shot600_98A_stiff_secant": [
       "blocks",
-      "real_b2.5",
+      "strips",
       "stiff_secant",
       "600",
       "strain_max"

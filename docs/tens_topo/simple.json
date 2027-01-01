@@ -1,0 +1,225 @@
+{
+ "label": "simulated, linear, on assumed loads; highest von Mises, MPa",
+ "known": {
+  "rear corner, top": {
+   "MPa": 322,
+   "source": "contact solve, knob_b/results.json P_fine"
+  },
+  "low rear edge": {
+   "MPa": 270,
+   "source": "glued ring model at once, 5050 N, Bown_fine; the contact solve reads 259"
+  },
+  "arm's root": {
+   "MPa": 277,
+   "source": "P_fine"
+  },
+  "middle": {
+   "MPa": 190,
+   "source": "P_fine"
+  },
+  "hole's upper edge": {
+   "MPa": 263,
+   "source": "knob_mesh/edge.json"
+  }
+ },
+ "ringing_target_MPa": {
+  "low rear edge": 405,
+  "rear corner, top": 346
+ },
+ "against_known_pct": {
+  "post_side_5050_0": {
+   "rear corner, top": -0.2,
+   "low rear edge": -0.4,
+   "arm's root": 0.2,
+   "middle": -0.4
+  },
+  "post_side_5050_0_fine": {
+   "rear corner, top": 0.1,
+   "low rear edge": -0.8,
+   "arm's root": 1.4,
+   "middle": -0.3
+  },
+  "post_top_5050_0": {
+   "rear corner, top": 0.2,
+   "low rear edge": -0.0,
+   "arm's root": 0.1,
+   "middle": -0.8
+  },
+  "post_top_5050_0_fine": {
+   "rear corner, top": 0.7,
+   "low rear edge": -0.4,
+   "arm's root": 1.4,
+   "middle": 3.8
+  },
+  "hole_side_5050_0": {
+   "rear corner, top": 7.3,
+   "low rear edge": -1.7,
+   "arm's root": 3.8,
+   "middle": 7.4,
+   "hole's upper edge": -1.4
+  },
+  "hole_side_5050_0_fine": {
+   "rear corner, top": 8.4,
+   "low rear edge": -2.5,
+   "arm's root": 5.9,
+   "middle": 9.2,
+   "hole's upper edge": -0.8
+  },
+  "hole_top_5050_0_fine": {
+   "rear corner, top": 8.9,
+   "low rear edge": -2.3,
+   "arm's root": 5.9,
+   "middle": 8.7,
+   "hole's upper edge": -0.8
+  }
+ },
+ "solves": {
+  "post_side_5050_0": {
+   "low rear edge": 268.9,
+   "corner, middle height": 295.2,
+   "rear corner, top": 321.2,
+   "arm's root": 277.5,
+   "middle": 189.2,
+   "sink_mm": 0.413,
+   "nodes": 47266
+  },
+  "post_side_5050_0_fine": {
+   "low rear edge": 267.9,
+   "corner, middle height": 297.4,
+   "rear corner, top": 322.4,
+   "arm's root": 280.9,
+   "middle": 189.5,
+   "sink_mm": 0.413,
+   "nodes": 57997
+  },
+  "post_side_5050_160_fine": {
+   "low rear edge": 418.5,
+   "corner, middle height": 303.1,
+   "rear corner, top": 253.6,
+   "arm's root": 250.7,
+   "middle": 148.0,
+   "sink_mm": 0.112,
+   "nodes": 58036
+  },
+  "post_side_5050_-60_fine": {
+   "low rear edge": 257.2,
+   "corner, middle height": 313.7,
+   "rear corner, top": 355.5,
+   "arm's root": 292.2,
+   "middle": 214.7,
+   "sink_mm": 0.528,
+   "nodes": 57645
+  },
+  "post_side_1520_140_fine": {
+   "low rear edge": 229.5,
+   "corner, middle height": 121.7,
+   "rear corner, top": 53.9,
+   "arm's root": 70.5,
+   "middle": 68.2,
+   "sink_mm": -0.14,
+   "nodes": 58008
+  },
+  "post_top_5050_0": {
+   "low rear edge": 269.9,
+   "corner, middle height": 294.8,
+   "rear corner, top": 322.7,
+   "arm's root": 277.4,
+   "middle": 188.5,
+   "sink_mm": 0.41,
+   "nodes": 47116
+  },
+  "post_top_5050_0_fine": {
+   "low rear edge": 268.8,
+   "corner, middle height": 298.9,
+   "rear corner, top": 324.1,
+   "arm's root": 280.9,
+   "middle": 197.3,
+   "sink_mm": 0.411,
+   "nodes": 57697
+  },
+  "post_side_5050_44_fine": {
+   "low rear edge": 289.1,
+   "corner, middle height": 286.0,
+   "rear corner, top": 298.3,
+   "arm's root": 272.5,
+   "middle": 181.1,
+   "sink_mm": 0.33,
+   "nodes": 58000
+  },
+  "post_side_5050_-44_fine": {
+   "low rear edge": 260.0,
+   "corner, middle height": 309.3,
+   "rear corner, top": 346.7,
+   "arm's root": 289.2,
+   "middle": 208.6,
+   "sink_mm": 0.497,
+   "nodes": 57938
+  },
+  "post_side_5050_160": {
+   "low rear edge": 419.1,
+   "corner, middle height": 303.2,
+   "rear corner, top": 255.4,
+   "arm's root": 247.1,
+   "middle": 142.6,
+   "sink_mm": 0.11,
+   "nodes": 47030
+  },
+  "hole_side_5050_0": {
+   "low rear edge": 265.3,
+   "corner, middle height": 306.4,
+   "rear corner, top": 345.6,
+   "arm's root": 287.6,
+   "middle": 204.0,
+   "hole's upper edge": 259.2,
+   "sink_mm": 0.501,
+   "nodes": 45235
+  },
+  "hole_side_5050_0_fine": {
+   "low rear edge": 263.2,
+   "corner, middle height": 311.4,
+   "rear corner, top": 349.1,
+   "arm's root": 293.4,
+   "middle": 207.4,
+   "hole's upper edge": 261.0,
+   "sink_mm": 0.508,
+   "nodes": 74224
+  },
+  "hole_top_5050_0_fine": {
+   "low rear edge": 263.7,
+   "corner, middle height": 313.3,
+   "rear corner, top": 350.6,
+   "arm's root": 293.3,
+   "middle": 206.6,
+   "hole's upper edge": 261.0,
+   "sink_mm": 0.513,
+   "nodes": 73969
+  },
+  "post_top_5050_160_fine": {
+   "low rear edge": 420.8,
+   "corner, middle height": 304.2,
+   "rear corner, top": 254.8,
+   "arm's root": 250.6,
+   "middle": 146.3,
+   "sink_mm": 0.068,
+   "nodes": 57729
+  },
+  "post_side_5050_-60": {
+   "low rear edge": 256.8,
+   "corner, middle height": 309.8,
+   "rear corner, top": 353.5,
+   "arm's root": 289.8,
+   "middle": 214.5,
+   "sink_mm": 0.526,
+   "nodes": 47130
+  },
+  "post_side_1520_140": {
+   "low rear edge": 229.6,
+   "corner, middle height": 120.2,
+   "rear corner, top": 52.4,
+   "arm's root": 69.8,
+   "middle": 65.3,
+   "sink_mm": -0.14,
+   "nodes": 47017
+  }
+ }
+}

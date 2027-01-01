@@ -1,0 +1,246 @@
+{
+ "task": "TENS-TOPO-SETUP",
+ "label": "loads and stresses simulated on assumed inputs",
+ "units": {
+  "length": "mm",
+  "force": "N",
+  "stress": "MPa",
+  "mass": "g"
+ },
+ "frame": "B: x forward, y to the left, z up. The bar's middle is y -0.05. left = +y. All files share it",
+ "material": {
+  "name": "7075-T6",
+  "E_MPa": 71700,
+  "nu": 0.33,
+  "density_g_cm3": 2.81,
+  "yield_MPa": 460,
+  "fatigue_MPa_25000_cycles": 338
+ },
+ "safety_factor": {
+  "value": 1.25,
+  "on": "yield 460 MPa",
+  "why": "design target u 0.85 is 1.18; the rest, 6 %, covers the plain loads (1.4 % off at most on the recommended set). It does not cover a shape that rings harder than today's"
+ },
+ "bodies": {
+  "keep_mount": {
+   "role": "keep",
+   "what": "today's mount, untouched: block, two M4 holes, cross screw's hole, rear face, and a 7 mm strip with the bolt holder's two M3 holes",
+   "fixing": "side_faces",
+   "file": "step/keep_mount.step"
+  },
+  "outer_box": {
+   "role": "reference",
+   "what": "the room the shape may fill, 14.0 tall; Fusion has no such input: nogo_frame closes it",
+   "file": "step/outer_box.step"
+  },
+  "bar_today": {
+   "role": "reference",
+   "what": "his bar as saved on 1 January (knob_b/Tensioner_B.step), 78.8 g; can serve as starting shape",
+   "file": "step/bar_today.step"
+  },
+  "nogo_frame": {
+   "role": "no-go",
+   "what": "closed shell round outer_box: height, stock, hex key's way to the knob's screw from below",
+   "gap_mm": 0,
+   "file": "step/nogo_frame.step"
+  },
+  "nogo_bow_body": {
+   "role": "no-go",
+   "what": "body plates, pins, trigger, sear, nut, bolt holder's screw end, carriage over the cycle",
+   "gap_mm": {
+    "fixed": 0.3,
+    "moving": 1.0
+   },
+   "file": "step/nogo_bow_body.step"
+  },
+  "nogo_hole_cross": {
+   "role": "no-go",
+   "what": "cross screw's hole, filled",
+   "file": "step/nogo_hole_cross.step"
+  },
+  "nogo_hole_m4_left": {
+   "role": "no-go",
+   "what": "screw hole of the mount, filled",
+   "file": "step/nogo_hole_m4_left.step"
+  },
+  "nogo_hole_m4_right": {
+   "role": "no-go",
+   "what": "screw hole of the mount, filled",
+   "file": "step/nogo_hole_m4_right.step"
+  },
+  "nogo_hole_m3_rear": {
+   "role": "no-go",
+   "what": "screw hole of the mount, filled",
+   "file": "step/nogo_hole_m3_rear.step"
+  },
+  "nogo_hole_m3_front": {
+   "role": "no-go",
+   "what": "screw hole of the mount, filled",
+   "file": "step/nogo_hole_m3_front.step"
+  },
+  "keep_knob_left": {
+   "role": "keep",
+   "what": "D22 x 10 seat with the knob's hole filled, and a D16.6 post that stands for knob and screw",
+   "load_face": "the post's round wall, D16.6, z 20 to 22: its middle is the cable's height, z 21",
+   "file": "step/keep_knob_left.step"
+  },
+  "nogo_rear_left": {
+   "role": "no-go",
+   "what": "side handle, lever's arm over the cycle, riser; all of the space outboard of the mount behind x -224",
+   "gap_mm": {
+    "fixed": 0.3,
+    "moving": 1.0
+   },
+   "file": "step/nogo_rear_left.step"
+  },
+  "nogo_cable_left": {
+   "role": "no-go",
+   "what": "cable over the cycle, its eye, and 15 mm round the knob to slip the eye over the largest rim",
+   "gap_mm": {
+    "to the side": 1.0,
+    "under the cable": "0.5 as today: the cable rides on the knob and moves with the arm"
+   },
+   "file": "step/nogo_cable_left.step"
+  },
+  "keep_knob_right": {
+   "role": "keep",
+   "what": "D22 x 10 seat with the knob's hole filled, and a D16.6 post that stands for knob and screw",
+   "load_face": "the post's round wall, D16.6, z 20 to 22: its middle is the cable's height, z 21",
+   "file": "step/keep_knob_right.step"
+  },
+  "nogo_rear_right": {
+   "role": "no-go",
+   "what": "side handle, lever's arm over the cycle, riser; all of the space outboard of the mount behind x -224",
+   "gap_mm": {
+    "fixed": 0.3,
+    "moving": 1.0
+   },
+   "file": "step/nogo_rear_right.step"
+  },
+  "nogo_cable_right": {
+   "role": "no-go",
+   "what": "cable over the cycle, its eye, and 15 mm round the knob to slip the eye over the largest rim",
+   "gap_mm": {
+    "to the side": 1.0,
+    "under the cable": "0.5 as today: the cable rides on the knob and moves with the arm"
+   },
+   "file": "step/nogo_cable_right.step"
+  }
+ },
+ "fixings": {
+  "side_faces": "recommended. keep_mount's two flat side faces, y 10.5 and y -10.6 (x -250.7 to -229.6, z 13.5 to 22), Fixed in x, y, z",
+  "top_face": "gives the same within 1.5 %, 4 % in the middle (simulated). keep_mount's top, z 23, from x -250.7 to -235.6 only: the face must be split at x -235.6"
+ },
+ "load_cases": {
+  "dry_level": {
+   "what": "dry fire, cable level",
+   "judged_against": "460 MPa yield",
+   "fixing": "side_faces",
+   "force_N": {
+    "keep_knob_left": [
+     3804.1,
+     3321.3,
+     0.0
+    ],
+    "keep_knob_right": [
+     3804.1,
+     -3321.3,
+     0.0
+    ]
+   }
+  },
+  "dry_up": {
+   "what": "dry fire, cable 0.5 degree up",
+   "judged_against": "460 MPa yield",
+   "fixing": "side_faces",
+   "force_N": {
+    "keep_knob_left": [
+     3804.1,
+     3321.3,
+     44.0
+    ],
+    "keep_knob_right": [
+     3804.1,
+     -3321.3,
+     44.0
+    ]
+   }
+  },
+  "dry_down": {
+   "what": "dry fire, cable 0.5 degree down",
+   "judged_against": "460 MPa yield",
+   "fixing": "side_faces",
+   "force_N": {
+    "keep_knob_left": [
+     3804.1,
+     3321.3,
+     -44.0
+    ],
+    "keep_knob_right": [
+     3804.1,
+     -3321.3,
+     -44.0
+    ]
+   }
+  },
+  "ring_up": {
+   "what": "dry fire with the arm swinging: reads the low rear edge like the ringing study (405 MPa there, 418 here)",
+   "judged_against": "460 MPa yield",
+   "fixing": "side_faces",
+   "force_N": {
+    "keep_knob_left": [
+     3804.1,
+     3321.3,
+     160.0
+    ],
+    "keep_knob_right": [
+     3804.1,
+     -3321.3,
+     160.0
+    ]
+   }
+  },
+  "ring_down": {
+   "what": "same, the other way: the rear corner's top (346 MPa there, 355 here)",
+   "judged_against": "460 MPa yield",
+   "fixing": "side_faces",
+   "force_N": {
+    "keep_knob_left": [
+     3804.1,
+     3321.3,
+     -60.0
+    ],
+    "keep_knob_right": [
+     3804.1,
+     -3321.3,
+     -60.0
+    ]
+   }
+  },
+  "shot": {
+   "what": "ordinary shot, 1520 N with its ringing (140 N up), both times 460/338 so that Fusion's one strength, yield, stands for the fatigue limit",
+   "judged_against": "338 MPa fatigue at 25 000 cycles, through the scaling",
+   "fixing": "side_faces",
+   "force_N": {
+    "keep_knob_left": [
+     1558.6,
+     1360.8,
+     191.0
+    ],
+    "keep_knob_right": [
+     1558.6,
+     -1360.8,
+     191.0
+    ]
+   }
+  }
+ },
+ "sources": {
+  "pull": "run2/lock/2_build.md, 5050 N a side",
+  "shot": "1520 N, TENSIONER-EDGE-CAD",
+  "ringing": "docs/dryfire/knob_b/ring.json, Bown_fine, 2 % damping",
+  "shot_ringing": "docs/dryfire/knob_b/shot.json, 0.5 degree down, u 0.66 to 0.67",
+  "plain_loads": "docs/tens_topo/simple.json",
+  "room": "docs/tens_topo/check.json"
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "task": "PLATE-TRIM-CAD",
+ "date": "2027-01-01",
+ "label": "simulated (read from the CAD, SolidWorks 2027)",
+ "approval": "Gabriel 2027-01-01: \"Midplate protruding at the back here looks very wrong, should be trimmed to fit the new handle and look good.\"; spec run2/specs/PLATE-TRIM-CAD.md",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2027-01-01_PLATE-TRIM-CAD_run2.zip"
+ },
+ "changed_files": {
+  "Components/SliderBody_MidPlate2.SLDPRT": {
+   "before": "eced2ae64d6720ec11f2a19417ee3b04b511fc7b020d20f075d648cb6a7fe620",
+   "after": "48588a54e641a9386f3ba2fbacf75d63a4cbab154839e9bc07d23c9d0a9d6605"
+  }
+ },
+ "new_files": {},
+ "volumes_mm3": {
+  "SliderBody_MidPlate2": {
+   "before": 8125.048,
+   "after": 7225.732,
+   "mass_g": {
+    "before": 22.83,
+    "after": 20.3
+   }
+  }
+ },
+ "rear_outline_B_mm": {
+  "low_edge_z": -2.5,
+  "step_start_x": -265.887,
+  "step_round_R": 1.5,
+  "curve_R": 37.85,
+  "curve_centre_xz": [
+   -319.237,
+   -32.45
+  ],
+  "rear_face": "same plane as before, now from z 5.0 up to 23"
+ },
+ "read_only": {
+  "Components/StopBlock98A.SLDPRT": {
+   "sha256": "0a837c42bc20c6f40292ae23a8d9fc06fd87de8ea7b8ad2405f6552c2d5e8ef7",
+   "volume_mm3": {
+    "2026-12-23": 166.927,
+    "now": 166.667
+   },
+   "landing_face_mm2": {
+    "2026-12-23": 30.375,
+    "now": 27.135
+   }
+  }
+ },
+ "rebuild_errors": 0,
+ "files_compared": 262
+}

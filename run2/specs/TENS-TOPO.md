@@ -1,0 +1,69 @@
+# TENS-TOPO: the Tensioner shaped by Fusion, then made machinable, shown to Gabriel
+
+## Why
+Gabriel, 1 January 2027: "As an experiment : agents should to a topological optimization for the tensioner in Fusion, then adapt it into a version that's machinable, and show it to me".
+
+## Inputs to use, not re-derive
+- `docs/tens_topo/` from TENS-TOPO-SETUP: keep bodies, no-go bodies, loads, fixings, recipe, today's figures.
+- Fusion on this PC through `mcp__fusion-bridge__*` (education licence). What works and what does not: the coordinator's notes below.
+- His machine and cutters: `run2/lock/6_solidworks.md` (4 mm or smaller, no 6 mm tool, ball end mills, floor fillets without an upper limit, garage 3-axis). His edges: same file, lines of 12-28.
+
+## Steps
+1. **Optimise in Fusion** on the setup's bodies and loads, in a new document in his Fusion project `AGENT-PRACTICE`, never in another project or document of his. At least two outcomes: free shape, and 3-axis milling. Save the outcomes' files and their settings.
+   Nothing that costs money or tokens, no purchase, trial, extension or terms to accept: if Fusion asks for one, stop and park with its exact words.
+2. **The machinable version:** a clean solid redrawn after the optimised shape, not its raw mesh: 15 mm stock, his cutters, at most the two set-ups he has today, each pocket reachable, thinnest web 2 mm, no pocket that only saves grams and costs an hour.
+   His look: soft chamfers and rounds on what one sees, in the proportions of his own parts. Knob seats and mount as today.
+3. **Check it with our own solver** as the bar today was checked: dry fire, ringing, shot fatigue, two densities where u is 0.6 or more; room round it over the cycle. Lengthen a web where it misses 0.85 and solve again.
+4. **Compare honestly:** mass, worst u, stiffness at the knob, milling time and set-ups, today / optimised / machinable. Say plainly if the gain is small or if today's bar is as good.
+5. **One picture for him:** the three shapes side by side from the same two angles, in the bow's colours, with mass and worst "% of its limit" under each. No codes. And the machinable one in place on the bow.
+
+## Gabriel's choice (1 January 2027, 10:04; it replaces the free hand of step 2)
+He looked at Fusion's five shapes, the worker's first bar and today's bar in 3D. Kept: A (`outcome_01`) and B (`outcome_02`, 3-axis). Tossed: the other three, the worker's 65 g bar, today's.
+- On A: "I like the thin bridge, helps the futuristic look and wouldn't be that hard to mill, also doesn't really require more stock material".
+- On B: "Pretty good except the sharp recess at the arms root".
+
+So the machinable version is `outcome_02` redrawn clean: slim curved arms, the thin bridge kept (2 mm at least each way; its strength, buckling and milling checked), and the recess where the arm's rear edge meets the mount block, near (-222, +-11), blended in one smooth curve, as large as the side handle's room allows.
+**"Weight is not an issue, aesthetics are"** (Gabriel, 10:10): between shapes that hold, the better looking one wins; metal goes where it looks good, and nothing is cut just to save grams. Target u 0.85 as before; arms grow in height before width. Stiffness at the knob against today's bar in the same hold, with what it does to cable tension and draw. The 65 g bar stays as the fallback, one line.
+The picture shows today / `outcome_02` / the machinable one.
+
+## Gabriel on the two redrawn versions (1 January 2027, about 11:00; it replaces "two versions")
+"Both tensioner option look pretty much the same to me, but I don't like the perfect roundness of the know attach point. Since the required strength isn't radially symmetrical have it done not round".
+- **One base from now on: the fuller arms (`tie`),** the stronger of two that look alike to him (coordinator's choice). No more work on `open`.
+- **The arm's end under each knob is no longer a round disc.** Read from the saved solves how the load really goes round the knob (the cables' pull directions over the cycle and in the dry fire, the seat's pressure, the screw's bore), then let the outline follow it: metal where the force runs into the arm and the thin bridge, drawn in on the idle side, arm and end one continuous line with no circle added at its tip. The knob itself, its seat height, bore and countersink stay; the knob's seat stays fully supported, or say what overhangs and what that costs (simulated).
+- It must read as clearly not round from above and from below at a glance, also with the knob on. Same slick, continuous family as the thin bridge and the smooth arm root.
+- **Two or three outlines that differ in character** (for example a drop drawn out along the pull, a faceted or swept end, an end that grows out of the bridge), as quick solids first: STEP to COORDINATOR with one picture from above and below, before long solves. They go on his 3D page. Then the one he picks is solved as in step 3, u 0.85 or less, two set-ups, 15 mm stock, cables and strings clear over the cycle.
+
+## Gabriel's pick of the ends (1 January 2027, 11:28)
+"B looks the least bad but there's still some work to do". B is **cut corners** (`Tensioner_facet.step`). So: that direction, not that drawing. Drop and swept are out.
+What the coordinator sees still wrong on it (his eye decides in the end):
+- The end reads as a six-sided nut set on a stick: it widens with a kink after the arm. The arm's two edges should run straight on into the end, no waist, so that arm and end are one blade that is cut off at an angle.
+- Six sides of almost the same length. Fewer, with a clear long one and short ones, and each parallel to a line that is already there: the other arm edge, the bridge, the mount's side, the cable's pull.
+- The metal around the knob has no even rim: the knob should sit in it with the same margin on the two long sides.
+- The bevels are thin and the same everywhere. His own parts have broad bevels that run into each other and corners that taper (`run2/lock/6_solidworks.md`, 12-28); the end and the arm's ramp take one continuous bevel.
+- The window behind the bridge is a blob with a tooth. A clean trapezoid, sides parallel to the arms and the bridge, with even corner rounds; if the bolt holder's screw needs the tooth, hide that in a straight edge.
+- From the side: the step under the arm and the end's underside in one line, not two blocks.
+
+**Next to the coordinator: two refined versions of it at most,** big enough to judge: one picture each from above, in the bow with knob and cable, and from a low side angle, next to today's. Look at the picture yourself first and redraw what looks clumsy. Strength as before, u 0.85 or less; weight is no issue, so add metal where a line needs it. Long solves only after his yes.
+
+## A second optimisation, tips only (Gabriel, 1 January 2027, about 11:40; before refining the cut corners by hand)
+"For the tensioner arm tips maybe do another topological optimization but only for the tips and not taking the front cylinder for granted but seeing what shape the material takes naturally at the front".
+- One hand; the arm's stub is held, the rest of the bar is out. Fixed metal at the knob: a thin sleeve round the real, open hole and the screw's seat, nothing else. The first study kept a D22 disc with its hole filled, so a round end was given, not found.
+- The pull presses on the front half of the hole's wall, with the tipping from the cable's height. Free space forward and outboard as far as real neighbours allow.
+- Bodies and recipe: the worker, `docs/tens_topo/tip/`. Fusion: the coordinator. Free, 3-axis from above and below, and a stiffer one.
+- He sees the natural shapes first (one picture, side by side), then the drawn end follows what he likes in them, with the look points above. The chosen end still passes our own solves, u 0.85 or less.
+
+## Done when
+The acceptance lines hold.
+
+## Size and budget
+- Size: 4 agent-hours. Test budget: 5 min. Memory class: heavy. needs_sw: none. Audit tier hint: full.
+
+## Depends on
+- TENS-TOPO-SETUP: the problem's bodies and loads.
+
+## Out of scope; stop and park if
+His SolidWorks CAD and the twin (he decides after the picture); a new mount; money, tokens or terms in Fusion.
+
+## Coordinator's notes on Fusion (1 January)
+- Version 2707.1.38. `adsk.sim` has `GenerativeStudy`, milling limits and load cases, but `Simulations.get(doc)` answered None, also in a saved document and with the Simulation workspace open. Let Fusion load fully before the first call (a workspace opened too early breaks the session).
+- `generate()` sends the bodies to Autodesk's cloud; the document must be saved first.
