@@ -18,7 +18,7 @@ import pytest
 from tools.fe import api as fe_api
 from tools.fe import twin
 
-FINAL = "px2_2027-01-01_trim"  # CAD-RESYNC-TRIM: the trimmed middle plate; CAD-RESYNC-KNOB: 2027-01-01; CAD-RESYNC-RISER: 12-30; CAD-RESYNC-BOW: 12-29; CAD-RESYNC-MOUNT: 12-27; CAD-RESYNC-LAST: 12-25; CAD-RESYNC-NEXT: p2_sized on the 12-22 CAD set; CAD-RESYNC-1220: p2_sized on the 12-21 CAD set (housekeeping, Gabriel 12-12); TWIN-MESH-1220: 12-20; LIMB-TWIN 12-17: 12-17; TWIN-MESH 12-15: 12-14
+FINAL = "px2_2027-01-01_rear"  # CAD-RESYNC-REAR: the handle's rear and skin, the sunk screws; CAD-RESYNC-TRIM: the trimmed middle plate; CAD-RESYNC-KNOB: 2027-01-01; CAD-RESYNC-RISER: 12-30; CAD-RESYNC-BOW: 12-29; CAD-RESYNC-MOUNT: 12-27; CAD-RESYNC-LAST: 12-25; CAD-RESYNC-NEXT: p2_sized on the 12-22 CAD set; CAD-RESYNC-1220: p2_sized on the 12-21 CAD set (housekeeping, Gabriel 12-12); TWIN-MESH-1220: 12-20; LIMB-TWIN 12-17: 12-17; TWIN-MESH 12-15: 12-14
 
 
 @functools.lru_cache(maxsize=4)

@@ -3,8 +3,8 @@
 No simulation poses the handle: he folds it by hand before he cocks. In the twin the arm's own angle drives it, so the timeline and Play fold it with no new
 control: down at rest, in the shot and whenever the arm is home, folded before the arm comes near. Marked "display rule" (assumed).
 
-    python px2_twin/web/3d/checks/handle_fold.py --mesh px2_2027-01-01_trim                      # writes twin/fold_rule_<mesh>.json
-    python px2_twin/web/3d/checks/handle_fold.py --mesh px2_2027-01-01_trim --check              # exit 1 if the committed file is stale
+    python px2_twin/web/3d/checks/handle_fold.py --mesh px2_2027-01-01_rear                      # writes twin/fold_rule_<mesh>.json
+    python px2_twin/web/3d/checks/handle_fold.py --mesh px2_2027-01-01_rear --check              # exit 1 if the committed file is stale
     python px2_twin/web/3d/checks/handle_fold.py --mesh ... --clear scratch/handle_payload.json --out <json>   # least gaps along the cycle
 
 Motion: his CAD's four-bar, solved in frame B from the places SolidWorks read (data/cad_exports/2026-12-28_CAD-RESYNC-HANDLE/places.json). The two long links turn
@@ -26,12 +26,13 @@ WEB = REPO / "px2_twin/web/3d"
 PLACES = REPO / "data/cad_exports/2026-12-28_CAD-RESYNC-HANDLE/places.json"
 GROUPS = {  # what turns together: CAD components
     "Handle grip": ["HandleBoneLeft-1", "HandleBoneRight-1", "HandleWoodLeft-1", "HandleWoodMiddle-1", "HandleWoodRight-1", "HandleSpacer-1", "HandleSpacer-2", "HandleSpacer-3", "HandleSpring-1", "HandleSpring-2",
-                    "6x20 Dowel M4 Tapped-1", "M4x6 FlangeButton-1", "M5x20 LowHead-1", "M5x20 LowHead-2", "M5x20 LowHead-3"],
+                    "6x20 Dowel M4 Tapped-1", "M4x6 FlangeButton-1", "M5x20 LowHead-1", "M5x20 LowHead-2", "M5x20 LowHead-3", "HandleSeal-1"],
     "Handle long links": ["HandleLinkLong-1", "HandleLinkLong-2", "HandlePinLong-1", "HandlePinLong-2", *(f"M2.5x3 SetScrew-{i}" for i in (1, 2, 3, 4)), "M2.5x4 SetScrew-1", "M2.5x4 SetScrew-2"],
     "Handle short link": ["HandleLinkShort-1", "HandlePinShort-1", "HandlePinShort-2", "M3x3 SetScrew-2", "M3x3 SetScrew-5", "M3x4 SetScrew-1"],
     "Handle key": ["HandleKey-1"],
     "Handle lever": ["HandleLever-1", "4x16 Dowel-1"],
 }
+RIDES = {"HandleSeal-1": "HandleBoneLeft-1"}   # drawn after that read: the soft strip is pegged into the grip halves and keeps their place (CAD-RESYNC-REAR)
 PULL = 5.4            # mm the key is pulled between the two locked ends (HANDLE-CAD-ASM, CAD equation)
 START, END = 12.0, 62.0   # deg the arm has left its rest: the fold runs between these two (assumed, a display choice; --clear shows the gaps it leaves)
 KEY_SHARE = 0.08      # share of the fold in which the key slides out, and in again (assumed)
@@ -59,6 +60,9 @@ class Fold:
         P = json.loads(PLACES.read_text(encoding="utf-8"))
         self.load, self.H = {k: mat(v) for k, v in P["load_B"]["places"].items()}, mat(P["handles_in_load_B"])
         self.D, self.F = ({k: mat(v) for k, v in P[n]["places"].items()} for n in ("Down", "Folded"))
+        for c, on in RIDES.items():
+            for q in (self.load, self.D, self.F):
+                q[c] = q[on]
         c = lambda n: self.load[n][[0, 2], 3]  # noqa: E731
         self.A0, self.A, self.B0, self.B = c("HandlePinShort-1"), c("HandlePinShort-2"), c("HandlePinLong-1"), c("HandlePinLong-2")
         self.pivot, self.crank = c("6x20 Dowel M4 Tapped-1"), c("4x16 Dowel-1")
@@ -233,7 +237,7 @@ def clear(R, payload, out):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mesh", default="px2_2027-01-01_trim")
+    ap.add_argument("--mesh", default="px2_2027-01-01_rear")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--clear")
     ap.add_argument("--out")

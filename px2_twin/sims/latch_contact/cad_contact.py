@@ -25,7 +25,7 @@ latch reads and no other, LATCH_NODES, built by docs/cad/CAD-RESYNC-BOW/build_la
 
 The nut and the sear's nut-side rings (sear_vs_nut) are not touched. Geometry only: labels "measured (CAD export)".
 
-    python -m px2_twin.sims.latch_contact.cad_contact --mesh latch_2027-01-01_trim --write data/twin/builds/p2_pick_latch_spec.json
+    python -m px2_twin.sims.latch_contact.cad_contact --mesh latch_2027-01-01_rear --write data/twin/builds/p2_pick_latch_spec.json
 """
 
 from __future__ import annotations
@@ -40,7 +40,7 @@ from typing import Any
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[3]
-MESH_SET = "latch_2027-01-01_trim"
+MESH_SET = "latch_2027-01-01_rear"
 MESH_ROOTS = ("data/latch_export", "data/meshes")
 TRIGGER_NODES = ("TriggerLeft#1", "TriggerRight#1", "TriggerReleaseBlock#1")
 BLOCK_NODE = "TriggerReleaseBlock#1"

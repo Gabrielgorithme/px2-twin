@@ -1,6 +1,6 @@
 """GUIDE-PAD: room between the carriage's ten plastic sliders ("pads") and every part they pass, from the rear stop to stowed.
 
-    python -m tools.pad_room --mesh px2_2027-01-01_trim              # a twin mesh set
+    python -m tools.pad_room --mesh px2_2027-01-01_rear              # a twin mesh set
     python -m tools.pad_room --npz scratch/gp/after.npz --out docs/cad/GUIDE-PAD/room_after.json     # his CAD (docs/cad/GUIDE-PAD/tess.py)
 
 CUSHION-ONE-OP's room.py with the pads read from the CAD instead of typed in, all six shapes, and usable by the tests: GUIDE-HOLD, GUIDE-GLUE

@@ -1,0 +1,62 @@
+{
+ "dry": {
+  "skin_nodes": 7332,
+  "over_0.05_mm_pct": 0.38,
+  "worst_mm": 0.411,
+  "where": [
+   {
+    "at_part": [
+     -1.0,
+     4.5,
+     3.85
+    ],
+    "off_mm": 0.411,
+    "nodes": 14,
+    "highest_MPa_there": 34.6
+   },
+   {
+    "at_part": [
+     -1.0,
+     3.57,
+     -3.85
+    ],
+    "off_mm": 0.411,
+    "nodes": 14,
+    "highest_MPa_there": 34.6
+   }
+  ]
+ },
+ "shot": {
+  "skin_nodes": 6768,
+  "over_0.05_mm_pct": 0.41,
+  "worst_mm": 0.411,
+  "where": [
+   {
+    "at_part": [
+     -1.0,
+     4.5,
+     3.85
+    ],
+    "off_mm": 0.411,
+    "nodes": 14,
+    "highest_MPa_there": 25.6
+   },
+   {
+    "at_part": [
+     -1.0,
+     3.57,
+     -3.85
+    ],
+    "off_mm": 0.411,
+    "nodes": 14,
+    "highest_MPa_there": 25.6
+   }
+  ]
+ },
+ "front": {
+  "skin_nodes": 5634,
+  "over_0.05_mm_pct": 0.0,
+  "worst_mm": 0.002,
+  "where": []
+ }
+}

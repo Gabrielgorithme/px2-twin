@@ -875,27 +875,27 @@
      1.0
     ]
    ],
-   "read_s": 0.5,
+   "read_s": 0.38,
    "instances": [
     {
      "name": "A. Slider-1/PlateSliderV3_M-2",
      "transform": [
-      -0.98749634,
-      -0.0,
-      -0.15764192,
-      0.15764192,
-      -0.0,
-      -0.98749634,
+      -0.98749615,
       0.0,
+      -0.15764315,
+      0.15764315,
+      0.0,
+      -0.98749615,
+      -0.0,
       -1.0,
-      0.0,
-      11.77049,
+      -0.0,
+      11.77046,
       -6.56498,
-      -25.26592
+      -25.26588
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (judged by CARRIAGE-TAPE-CAD, CARRIAGE-TOOTH-CAD)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (solver noise of the re-solved assembly)"
   },
   "M3x4": {
    "file": "Fasteners/M3/M3x4.SLDPRT",
@@ -1819,13 +1819,13 @@
    "file": "Components/SliderBody_OutPlateV2.SLDPRT",
    "config": "Default",
    "material": "7075-T6, Plate (SS)",
-   "mass_g": 22.152295,
-   "volume_mm3": 7883.3789,
+   "mass_g": 22.110583,
+   "volume_mm3": 7868.5348,
    "density_g_cm3": 2.81,
    "com_mm": [
-    -10.68867,
-    118.20347,
-    1.00124
+    -10.67487,
+    117.96203,
+    1.00224
    ],
    "box_mm": [
     [
@@ -1917,8 +1917,8 @@
      -18.0,
      246.187,
      0.0,
-     -0.0,
-     -0.0,
+     0.0,
+     0.0,
      1.0
     ],
     [
@@ -1976,7 +1976,7 @@
      1.0
     ]
    ],
-   "read_s": 0.49,
+   "read_s": 0.31,
    "instances": [
     {
      "name": "A. Slider-1/SliderBody_OutPlateV2-1",
@@ -1996,7 +1996,7 @@
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (judged by POSTS-SCREWS-CAD)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (SCREW-HEADS-CAD)"
   },
   "4.3x0 Oblong Slider": {
    "file": "Bearings/4.3x0 Oblong Slider.SLDPRT",
@@ -2085,52 +2085,6 @@
       -19.17763,
       -3.5,
       6.0
-     ]
-    }
-   ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (guard passed)"
-  },
-  "M3 Nut": {
-   "file": "Fasteners/M3/M3 Nut.SLDPRT",
-   "config": "Default",
-   "material": "Alloy Steel",
-   "mass_g": 0.386219,
-   "volume_mm3": 50.1583,
-   "density_g_cm3": 7.7,
-   "com_mm": [
-    -0.0,
-    -9e-05,
-    2e-05
-   ],
-   "box_mm": [
-    [
-     -3.1254,
-     -2.75,
-     -1.2
-    ],
-    [
-     3.1254,
-     2.75,
-     1.2
-    ]
-   ],
-   "read_s": 0.02,
-   "instances": [
-    {
-     "name": "A. Slider-1/M3 Nut-1",
-     "transform": [
-      0.99827149,
-      -0.0,
-      -0.05877094,
-      0.05877094,
-      -0.0,
-      0.99827149,
-      -0.0,
-      -1.0,
-      -0.0,
-      10.30027,
-      -13.7,
-      18.0
      ]
     }
    ],
@@ -2654,27 +2608,27 @@
      1.0
     ]
    ],
-   "read_s": 0.46,
+   "read_s": 0.37,
    "instances": [
     {
      "name": "A. Slider-1/PlateSliderV3-4",
      "transform": [
-      -0.98749634,
-      -0.0,
-      -0.15764192,
-      0.15764192,
-      -0.0,
-      -0.98749634,
+      -0.98749615,
       0.0,
+      -0.15764315,
+      0.15764315,
+      0.0,
+      -0.98749615,
+      -0.0,
       -1.0,
-      0.0,
-      -13.14403,
+      -0.0,
+      -13.14409,
       10.1,
-      6.96319
+      6.9632
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (judged by CARRIAGE-TAPE-CAD, CARRIAGE-TOOTH-CAD)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (solver noise of the re-solved assembly)"
   },
   "M3x25": {
    "file": "Fasteners/M3/M3x25.SLDPRT",
@@ -2714,9 +2668,9 @@
       -0.0,
       -1.0,
       0.0,
-      -8.70136,
+      -8.70141,
       -14.0,
-      -6.75596
+      -6.75678
      ]
     },
     {
@@ -2731,30 +2685,13 @@
       -0.0,
       -1.0,
       0.0,
-      -14.90303,
+      -14.90308,
       -14.0,
-      -6.7991
-     ]
-    },
-    {
-     "name": "A. Slider-1/M3x25-1",
-     "transform": [
-      -1.0,
-      0.0,
-      0.0,
-      0.0,
-      -0.0,
-      1.0,
-      0.0,
-      1.0,
-      0.0,
-      10.30027,
-      15.5,
-      18.0
+      -6.79989
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (guard passed)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (SCREW-HEADS-CAD)"
   },
   "5x33 Dowel": {
    "file": "Fasteners/5mm/5x33 Dowel.SLDPRT",
@@ -4056,12 +3993,12 @@
    "file": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
    "config": "Default",
    "material": "7075-T6, Plate (SS)",
-   "mass_g": 22.152295,
-   "volume_mm3": 7883.3789,
+   "mass_g": 22.169907,
+   "volume_mm3": 7889.6463,
    "density_g_cm3": 2.81,
    "com_mm": [
-    -10.68867,
-    118.20347,
+    -10.69448,
+    118.30514,
     -1.00124
    ],
    "box_mm": [
@@ -4081,6 +4018,15 @@
      1.0,
      -13.2,
      19.8867,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    [
+     1.25,
+     -18.0,
+     246.187,
      0.0,
      -0.0,
      -0.0,
@@ -4150,15 +4096,6 @@
      1.0
     ],
     [
-     1.6,
-     -18.0,
-     246.187,
-     0.0,
-     -0.0,
-     -0.0,
-     1.0
-    ],
-    [
      2.0,
      -4.5,
      26.39,
@@ -4213,7 +4150,7 @@
      1.0
     ]
    ],
-   "read_s": 0.38,
+   "read_s": 0.29,
    "instances": [
     {
      "name": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
@@ -4233,7 +4170,7 @@
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (judged by POSTS-SCREWS-CAD)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (SCREW-HEADS-CAD)"
   },
   "MirrorSliderBody_MidPlateV2": {
    "file": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
@@ -4538,47 +4475,47 @@
    "file": "Components/HandleRight.SLDPRT",
    "config": "Default",
    "material": "6061-T6 (SS)",
-   "mass_g": 39.8725,
-   "volume_mm3": 14767.6,
+   "mass_g": 39.730509,
+   "volume_mm3": 14715.0035,
    "density_g_cm3": 2.7,
    "com_mm": [
-    21.29,
-    -50.642,
-    4.358
+    21.29358,
+    -50.74299,
+    4.39622
    ],
    "box_mm": [
     [
-     13.86,
-     -105.349,
+     13.8603,
+     -105.3493,
      -10.683
     ],
     [
-     26.86,
-     -12.71,
+     26.8603,
+     -12.7424,
      15.317
     ]
    ],
+   "read_s": 0.02,
    "instances": [
     {
      "name": "A. Handles-1/HandleRight-1",
      "transform": [
-      -0.0,
+      0.0,
       1.0,
       -0.0,
       -1.0,
-      -0.0,
-      -3.45e-06,
-      -3.45e-06,
+      0.0,
+      3.47e-06,
+      3.47e-06,
       0.0,
       1.0,
       -326.509,
       -37.46028,
-      7.68279
+      7.68311
      ]
     }
    ],
-   "read_from": "CAD-RESYNC-HANDLE: SolidWorks' volume and places, centre and box from the STEP export",
-   "source": "2026-12-28 resynchandle read, accepted by CAD-RESYNC-HANDLE"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (HANDLE-REAR-CAD, HANDLE-SKIN-CAD)"
   },
   "HandleMiddle": {
    "file": "Components/HandleMiddle.SLDPRT",
@@ -4630,47 +4567,47 @@
    "file": "Components/HandleLeft.SLDPRT",
    "config": "Default",
    "material": "6061-T6 (SS)",
-   "mass_g": 42.306,
-   "volume_mm3": 15668.9,
+   "mass_g": 42.164197,
+   "volume_mm3": 15616.3693,
    "density_g_cm3": 2.7,
    "com_mm": [
-    18.856,
-    -9.235,
-    -7.98
+    18.85343,
+    -9.32964,
+    -7.94676
    ],
    "box_mm": [
     [
-     13.221,
-     -63.834,
-     -22.853
+     13.2212,
+     -63.8342,
+     -22.8527
     ],
     [
-     26.221,
-     28.805,
-     3.147
+     26.2212,
+     28.7728,
+     3.1473
     ]
    ],
+   "read_s": 0.02,
    "instances": [
     {
      "name": "A. Handles-1/HandleLeft-1",
      "transform": [
-      -0.0,
+      0.0,
       1.0,
       -0.0,
       -1.0,
-      -0.0,
-      3.4e-07,
-      3.4e-07,
+      0.0,
+      7.26e-06,
+      7.26e-06,
       0.0,
       1.0,
-      -284.99384,
+      -284.99376,
       -2.72116,
-      19.85259
+      19.85262
      ]
     }
    ],
-   "read_from": "CAD-RESYNC-HANDLE: SolidWorks' volume and places, centre and box from the STEP export",
-   "source": "2026-12-28 resynchandle read, accepted by CAD-RESYNC-HANDLE"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (HANDLE-REAR-CAD, HANDLE-SKIN-CAD)"
   },
   "M3x8 Countersunk": {
    "file": "Fasteners/M3/M3x8 Countersunk.SLDPRT",
@@ -5007,13 +4944,13 @@
    "file": "Components/HandleStock.SLDPRT",
    "config": "Default",
    "material": "6061-T6 (SS)",
-   "mass_g": 43.596394,
-   "volume_mm3": 16146.8128,
+   "mass_g": 43.454564,
+   "volume_mm3": 16094.2828,
    "density_g_cm3": 2.7,
    "com_mm": [
-    5.60973,
-    19.45191,
-    -11.19606
+    5.6031,
+    19.37153,
+    -11.16821
    ],
    "box_mm": [
     [
@@ -5023,43 +4960,43 @@
     ],
     [
      13.0,
-     57.9126,
+     57.8799,
      0.0
     ]
    ],
-   "read_s": 0.02,
+   "read_s": 0.01,
    "instances": [
     {
      "name": "A. Handles-1/HandleStock-1",
      "transform": [
-      -0.0,
+      0.0,
       1.0,
       -0.0,
       -1.0,
-      -0.0,
-      3.4e-07,
-      3.4e-07,
+      0.0,
+      7.26e-06,
+      7.26e-06,
       0.0,
       1.0,
-      -255.88677,
+      -255.88666,
       10.5,
-      22.9999
+      22.99973
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (guard passed)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (HANDLE-REAR-CAD, HANDLE-SKIN-CAD)"
   },
   "RiserRight": {
    "file": "Components/RiserRight.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 97.099036,
-   "volume_mm3": 34554.8169,
+   "mass_g": 97.22192,
+   "volume_mm3": 34598.5479,
    "density_g_cm3": 2.81,
    "com_mm": [
-    7.57196,
-    45.89464,
-    0.54814
+    7.56147,
+    45.94108,
+    0.54796
    ],
    "box_mm": [
     [
@@ -5080,32 +5017,32 @@
      "transform": [
       -1.0,
       0.0,
-      -3.45e-06,
+      3.47e-06,
       -0.0,
       -1.0,
       0.0,
-      -3.45e-06,
+      3.47e-06,
       0.0,
       1.0,
-      -277.4436,
+      -277.4435,
       -0.04997,
-      22.99999
+      22.99997
      ]
     }
    ],
-   "source": "2026-12-30 resyncriser read, accepted by CAD-RESYNC-RISER (judged by RISER-CORNER-CAD)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (SCREW-HEADS-CAD)"
   },
   "RiserLeft": {
    "file": "Components/RiserLeft.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 97.098307,
-   "volume_mm3": 34554.5575,
+   "mass_g": 97.221191,
+   "volume_mm3": 34598.2885,
    "density_g_cm3": 2.81,
    "com_mm": [
-    7.572,
-    -45.8948,
-    0.54812
+    7.56152,
+    -45.94124,
+    0.54794
    ],
    "box_mm": [
     [
@@ -5126,32 +5063,32 @@
      "transform": [
       -1.0,
       0.0,
-      -3.45e-06,
+      3.47e-06,
       -0.0,
       -1.0,
       0.0,
-      -3.45e-06,
+      3.47e-06,
       -0.0,
       1.0,
-      -277.4436,
+      -277.4435,
       -0.04997,
-      22.99999
+      22.99997
      ]
     }
    ],
-   "source": "2026-12-30 resyncriser read, accepted by CAD-RESYNC-RISER (judged by RISER-CORNER-CAD)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (SCREW-HEADS-CAD)"
   },
   "RearLimbHolder": {
    "file": "Components/RearLimbHolder.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 36.177165,
-   "volume_mm3": 12874.4359,
+   "mass_g": 42.001645,
+   "volume_mm3": 14947.2047,
    "density_g_cm3": 2.81,
    "com_mm": [
-    17.87609,
-    1.34315,
-    -0.00129
+    17.64578,
+    1.85646,
+    -0.00116
    ],
    "box_mm": [
     [
@@ -5161,7 +5098,7 @@
     ],
     [
      33.0,
-     4.5,
+     5.5,
      34.15
     ]
    ],
@@ -5185,7 +5122,7 @@
      -0.0
     ],
     [
-     3.75,
+     3.85,
      3.5,
      0.0,
      -0.0,
@@ -5194,7 +5131,7 @@
      -0.0
     ],
     [
-     3.75,
+     3.85,
      26.5,
      0.0,
      -0.0,
@@ -5212,7 +5149,7 @@
      -0.0
     ]
    ],
-   "read_s": 0.34,
+   "read_s": 0.47,
    "instances": [
     {
      "name": "A. Riser-1/RearLimbHolder-1",
@@ -5249,7 +5186,7 @@
      ]
     }
    ],
-   "source": "2027-01-01 resynctrim read, accepted by CAD-RESYNC-TRIM (solver noise of the re-solved assembly)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (SCREW-HEADS-CAD)"
   },
   "TopCylLimbRetainer": {
    "file": "Components/TopCylLimbRetainer.SLDPRT",
@@ -5365,13 +5302,13 @@
    "file": "Components/FrontLimbHolder.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 7.913074,
-   "volume_mm3": 2816.0407,
+   "mass_g": 10.060253,
+   "volume_mm3": 3580.1612,
    "density_g_cm3": 2.81,
    "com_mm": [
     0.0,
     -0.0,
-    2.01678
+    2.51515
    ],
    "box_mm": [
     [
@@ -5382,7 +5319,7 @@
     [
      25.0,
      8.5,
-     6.0
+     7.0
     ]
    ],
    "cylinders": [
@@ -5405,7 +5342,7 @@
      1.0
     ],
     [
-     2.05,
+     1.6,
      0.0,
      -4.0,
      0.0,
@@ -5414,7 +5351,7 @@
      1.0
     ],
     [
-     2.05,
+     1.6,
      -0.0,
      4.0,
      0.0,
@@ -5423,7 +5360,7 @@
      1.0
     ]
    ],
-   "read_s": 0.13,
+   "read_s": 0.19,
    "instances": [
     {
      "name": "A. Riser-1/FrontLimbHolder-1",
@@ -5437,8 +5374,8 @@
       0.25881905,
       -0.96592583,
       -9e-07,
-      -278.65941,
-      89.83527,
+      -278.91823,
+      90.8012,
       23.39997
      ]
     },
@@ -5454,13 +5391,13 @@
       0.25881905,
       0.96592583,
       -9e-07,
-      -278.65941,
-      -89.93521,
+      -278.91823,
+      -90.90114,
       23.39997
      ]
     }
    ],
-   "source": "2027-01-01 resynctrim read, accepted by CAD-RESYNC-TRIM (solver noise of the re-solved assembly)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (SCREW-HEADS-CAD)"
   },
   "BottomCylLimbRetainer": {
    "file": "Components/BottomCylLimbRetainer.SLDPRT",
@@ -5604,103 +5541,6 @@
       -240.64365,
       -0.54997,
       36.00012
-     ]
-    }
-   ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (guard passed)"
-  },
-  "M4x8": {
-   "file": "Fasteners/M4/M4x8.SLDPRT",
-   "config": "Default",
-   "material": "Alloy Steel",
-   "mass_g": 1.83938,
-   "volume_mm3": 238.8805,
-   "density_g_cm3": 7.7,
-   "com_mm": [
-    -0.0,
-    0.0,
-    -4.59031
-   ],
-   "box_mm": [
-    [
-     -3.5,
-     -3.5,
-     -12.0
-    ],
-    [
-     3.5,
-     3.5,
-     0.0
-    ]
-   ],
-   "read_s": 0.01,
-   "instances": [
-    {
-     "name": "A. Riser-1/M4x8-1",
-     "transform": [
-      0.61927032,
-      0.16593227,
-      -0.76744429,
-      -0.74129412,
-      -0.19862975,
-      -0.64111563,
-      -0.25881905,
-      0.96592583,
-      -8.9e-07,
-      -342.05388,
-      69.74297,
-      23.39977
-     ]
-    },
-    {
-     "name": "A. Riser-1/M4x8-10",
-     "transform": [
-      -0.61927032,
-      0.16593227,
-      0.76744429,
-      -0.74129412,
-      0.19862975,
-      -0.64111563,
-      -0.25881905,
-      -0.96592583,
-      -8.9e-07,
-      -319.83759,
-      -75.79575,
-      23.39984
-     ]
-    },
-    {
-     "name": "A. Riser-1/M4x8-4",
-     "transform": [
-      0.61927032,
-      0.16593227,
-      -0.76744429,
-      -0.74129412,
-      -0.19862975,
-      -0.64111563,
-      -0.25881905,
-      0.96592583,
-      -8.9e-07,
-      -319.83759,
-      75.69581,
-      23.39984
-     ]
-    },
-    {
-     "name": "A. Riser-1/M4x8-9",
-     "transform": [
-      -0.61927032,
-      0.16593227,
-      0.76744429,
-      -0.74129412,
-      0.19862975,
-      -0.64111563,
-      -0.25881905,
-      -0.96592583,
-      -8.9e-07,
-      -342.05388,
-      -69.84291,
-      23.39977
      ]
     }
    ],
@@ -6077,114 +5917,6 @@
     }
    ],
    "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (guard passed)"
-  },
-  "LimbCushion": {
-   "file": "Components/LimbCushion.SLDPRT",
-   "config": "Default",
-   "material": "TPU 95A",
-   "mass_g": 2.574396,
-   "volume_mm3": 2127.6001,
-   "density_g_cm3": 1.21,
-   "com_mm": [
-    0.34321,
-    0.00013,
-    4.22004
-   ],
-   "box_mm": [
-    [
-     -7.5,
-     -8.5,
-     -6.3
-    ],
-    [
-     7.5,
-     8.5,
-     9.8
-    ]
-   ],
-   "cylinders": [
-    [
-     1.5,
-     -0.5,
-     0.0,
-     0.0,
-     0.0,
-     -0.0,
-     1.0
-    ]
-   ],
-   "read_s": 0.1,
-   "instances": [
-    {
-     "name": "A. Riser-1/LimbCushion-1",
-     "transform": [
-      -3.47e-06,
-      0.0,
-      -1.0,
-      0.96592583,
-      0.25881905,
-      -3.36e-06,
-      0.25881905,
-      -0.96592583,
-      -9e-07,
-      -277.96054,
-      87.22727,
-      40.89997
-     ]
-    },
-    {
-     "name": "A. Riser-1/LimbCushion-2",
-     "transform": [
-      3.47e-06,
-      0.0,
-      1.0,
-      -0.96592583,
-      -0.25881905,
-      3.36e-06,
-      0.25881905,
-      -0.96592583,
-      -9e-07,
-      -277.96066,
-      87.22727,
-      5.89997
-     ]
-    },
-    {
-     "name": "A. Riser-1/LimbCushion-3",
-     "transform": [
-      -3.47e-06,
-      -0.0,
-      -1.0,
-      -0.96592583,
-      0.25881905,
-      3.36e-06,
-      0.25881905,
-      0.96592583,
-      -9e-07,
-      -277.96054,
-      -87.32721,
-      40.89997
-     ]
-    },
-    {
-     "name": "A. Riser-1/LimbCushion-4",
-     "transform": [
-      3.47e-06,
-      -0.0,
-      1.0,
-      0.96592583,
-      -0.25881905,
-      -3.36e-06,
-      0.25881905,
-      0.96592583,
-      -9e-07,
-      -277.96066,
-      -87.32721,
-      5.89997
-     ]
-    }
-   ],
-   "source": "2027-01-01 resynctrim read, accepted by CAD-RESYNC-TRIM (solver noise of the re-solved assembly)"
   },
   "M5x50": {
    "file": "Fasteners/M5/M5x50.SLDPRT",
@@ -6824,27 +6556,27 @@
    "dims": {
     "D6@Sketch1": 86.4
    },
-   "read_s": 0.73,
+   "read_s": 0.57,
    "instances": [
     {
      "name": "A. Arm-1/PlateArm-1",
      "transform": [
-      0.99251847,
+      0.99251802,
       0.0,
-      -0.12209455,
-      0.12209455,
+      -0.1220982,
+      0.1220982,
       0.0,
-      0.99251847,
+      0.99251802,
       0.0,
       -1.0,
       0.0,
-      -119.22092,
+      -119.22097,
       6.5,
-      -7.61354
+      -7.61395
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (judged by BOW-EDITS-CAD)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (solver noise of the re-solved assembly)"
   },
   "PlateArm_ M": {
    "file": "Components/PlateArm_ M.SLDPRT",
@@ -6947,27 +6679,27 @@
    "dims": {
     "D6@Sketch1": null
    },
-   "read_s": 1.11,
+   "read_s": 0.66,
    "instances": [
     {
      "name": "A. Arm-1/PlateArm_ M-1",
      "transform": [
-      0.99251847,
+      0.99251802,
       0.0,
-      -0.12209455,
-      0.12209455,
+      -0.1220982,
+      0.1220982,
       0.0,
-      0.99251847,
+      0.99251802,
       0.0,
       -1.0,
       0.0,
-      -119.22092,
+      -119.22097,
       -8.5,
-      -7.61354
+      -7.61395
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (judged by BOW-EDITS-CAD)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (solver noise of the re-solved assembly)"
   },
   "ArmSpacer": {
    "file": "Components/ArmSpacer.SLDPRT",
@@ -7022,27 +6754,27 @@
      -0.0
     ]
    ],
-   "read_s": 0.13,
+   "read_s": 0.11,
    "instances": [
     {
      "name": "A. Arm-1/ArmSpacer-1",
      "transform": [
-      0.99251847,
+      0.99251802,
       0.0,
-      -0.12209455,
-      0.12209455,
+      -0.1220982,
+      0.1220982,
       0.0,
-      0.99251847,
+      0.99251802,
       0.0,
       -1.0,
       0.0,
-      -125.40832,
+      -125.40825,
       14.89285,
-      22.86549
+      22.86511
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (judged by SMALL-EDITS-CAD)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (solver noise of the re-solved assembly)"
   },
   "PlateMidarmV2": {
    "file": "Components/PlateMidarmV2.SLDPRT",
@@ -7109,27 +6841,27 @@
    "dims": {
     "D14@Sketch1": 125.4
    },
-   "read_s": 0.41,
+   "read_s": 0.34,
    "instances": [
     {
      "name": "A. Arm-1/PlateMidarmV2-2",
      "transform": [
-      -0.99359968,
+      -0.9935994,
       -0.0,
-      -0.11295873,
-      0.11295873,
+      -0.11296124,
+      0.11296124,
       -0.0,
-      -0.99359968,
+      -0.9935994,
       -0.0,
       -1.0,
       0.0,
-      -74.13254,
+      -74.1326,
       5.5,
-      3.23027
+      3.23014
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (judged by POSTS-SCREWS-CAD)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (solver noise of the re-solved assembly)"
   },
   "PlateMidarmV2_M": {
    "file": "Components/PlateMidarmV2_M.SLDPRT",
@@ -7205,27 +6937,27 @@
    "dims": {
     "D14@Sketch1": null
    },
-   "read_s": 0.43,
+   "read_s": 0.35,
    "instances": [
     {
      "name": "A. Arm-1/PlateMidarmV2_M-1",
      "transform": [
-      -0.99359968,
+      -0.9935994,
       -0.0,
-      -0.11295873,
-      0.11295873,
+      -0.11296124,
+      0.11296124,
       -0.0,
-      -0.99359968,
+      -0.9935994,
       -0.0,
       -1.0,
       0.0,
-      -42.13931,
+      -42.13923,
       13.01828,
-      -51.67483
+      -51.67489
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (judged by POSTS-SCREWS-CAD)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (solver noise of the re-solved assembly)"
   },
   "LoadCableP_ext": {
    "file": "Components/Strings/LoadCableP_ext.SLDPRT",
@@ -8116,24 +7848,24 @@
    "file": "Fasteners/10mm/10x12 Dowel.SLDPRT",
    "config": "Default",
    "material": "Alloy Steel",
-   "mass_g": 7.121407,
-   "volume_mm3": 924.8581,
+   "mass_g": 7.423786,
+   "volume_mm3": 964.128,
    "density_g_cm3": 7.7,
    "com_mm": [
-    -0.0,
     0.0,
-    0.08467
+    0.0,
+    0.08507
    ],
    "box_mm": [
     [
      -5.0,
      -5.0,
-     -6.0
+     -6.25
     ],
     [
      5.0,
      5.0,
-     6.0
+     6.25
     ]
    ],
    "cylinders": [
@@ -8147,7 +7879,7 @@
      1.0
     ]
    ],
-   "read_s": 0.03,
+   "read_s": 0.04,
    "instances": [
     {
      "name": "A. Riser-1/10x12 Dowel-1",
@@ -8161,8 +7893,8 @@
       -0.25881905,
       0.96592583,
       9e-07,
-      -330.19456,
-      64.12079,
+      -330.25926,
+      64.36227,
       23.40015
      ]
     },
@@ -8178,13 +7910,13 @@
       -0.25881905,
       -0.96592583,
       9e-07,
-      -330.19456,
-      -64.22074,
+      -330.25926,
+      -64.46222,
       23.40015
      ]
     }
    ],
-   "source": "2027-01-01 resynctrim read, accepted by CAD-RESYNC-TRIM (solver noise of the re-solved assembly)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (SCREW-HEADS-CAD)"
   },
   "HandlePinShort": {
    "file": "Components/HandlePinShort.SLDPRT",
@@ -8264,23 +7996,23 @@
    "file": "Components/HandleBowPiece.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 44.820426,
-   "volume_mm3": 15950.3297,
+   "mass_g": 45.819974,
+   "volume_mm3": 16306.0404,
    "density_g_cm3": 2.81,
    "com_mm": [
-    12.27461,
-    2e-05,
-    -8.27765
+    12.14235,
+    -0.00036,
+    -7.65913
    ],
    "box_mm": [
     [
      0.0,
-     -20.3,
+     -23.55,
      -28.779
     ],
     [
      41.2,
-     20.3,
+     23.55,
      7.1
     ]
    ],
@@ -8358,7 +8090,7 @@
      -0.0
     ]
    ],
-   "read_s": 0.59,
+   "read_s": 0.68,
    "instances": [
     {
      "name": "A. Handles-1/HandleBowPiece-1",
@@ -8378,7 +8110,7 @@
      ]
     }
    ],
-   "source": "2027-01-01 resynctrim read, accepted by CAD-RESYNC-TRIM (solver noise of the re-solved assembly)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (HANDLE-REAR-CAD, HANDLE-SKIN-CAD)"
   },
   "HandleLinkShort": {
    "file": "Components/HandleLinkShort.SLDPRT",
@@ -8943,17 +8675,17 @@
    "file": "Components/HandleWoodRight.SLDPRT",
    "config": "Default",
    "material": "Teak",
-   "mass_g": 3.991073,
-   "volume_mm3": 6335.0371,
+   "mass_g": 4.041744,
+   "volume_mm3": 6415.4664,
    "density_g_cm3": 0.63,
    "com_mm": [
-    11.71104,
-    -11.35887,
-    -48.45422
+    11.61086,
+    -11.34511,
+    -48.13862
    ],
    "box_mm": [
     [
-     -7.8096,
+     -8.3162,
      -21.6458,
      -116.2744
     ],
@@ -8964,7 +8696,7 @@
     ]
    ],
    "cylinders": [],
-   "read_s": 1.57,
+   "read_s": 1.22,
    "instances": [
     {
      "name": "A. Handles-1/HandleWoodRight-1",
@@ -8984,7 +8716,7 @@
      ]
     }
    ],
-   "source": "2027-01-01 resynctrim read, accepted by CAD-RESYNC-TRIM (solver noise of the re-solved assembly)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (HANDLE-SKIN-CAD, KNURL-REAL)"
   },
   "HandleSpacer": {
    "file": "Components/HandleSpacer.SLDPRT",
@@ -9163,13 +8895,13 @@
    "file": "Components/HandleBoneLeft.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 95.013839,
-   "volume_mm3": 33812.7542,
+   "mass_g": 96.777614,
+   "volume_mm3": 34440.4321,
    "density_g_cm3": 2.81,
    "com_mm": [
-    12.46343,
-    7.8368,
-    -49.11567
+    11.86273,
+    7.8352,
+    -48.23074
    ],
    "box_mm": [
     [
@@ -9180,10 +8912,55 @@
     [
      51.2695,
      22.1516,
-     15.3638
+     15.9001
     ]
    ],
    "cylinders": [
+    [
+     1.0,
+     28.6268,
+     6.65,
+     9.3014,
+     -0.30902,
+     -0.0,
+     0.95106
+    ],
+    [
+     1.05,
+     -25.4,
+     0.0,
+     4.1055,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.05,
+     -21.8,
+     0.0,
+     4.1895,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.05,
+     -4.9,
+     0.0,
+     3.2446,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.05,
+     1.0,
+     0.0,
+     5.1616,
+     -0.0,
+     1.0,
+     -0.0
+    ],
     [
      2.4,
      5.7631,
@@ -9284,7 +9061,7 @@
      -0.0
     ]
    ],
-   "read_s": 0.74,
+   "read_s": 1.01,
    "instances": [
     {
      "name": "A. Handles-1/HandleBoneLeft-1",
@@ -9304,7 +9081,7 @@
      ]
     }
    ],
-   "source": "2027-01-01 resynctrim read, accepted by CAD-RESYNC-TRIM (solver noise of the re-solved assembly)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (HANDLE-REAR-CAD, HANDLE-SKIN-CAD)"
   },
   "6x20 Dowel M4 Tapped": {
    "file": "Fasteners/6mm/6x20 Dowel M4 Tapped.SLDPRT",
@@ -9356,63 +9133,63 @@
    "file": "Components/HandleCheekRight.SLDPRT",
    "config": "Default",
    "material": "Teak",
-   "mass_g": 1.1547,
-   "volume_mm3": 1832.9,
+   "mass_g": 1.150769,
+   "volume_mm3": 1826.6177,
    "density_g_cm3": 0.63,
    "com_mm": [
-    5.522,
-    -20.892,
-    9.547
+    5.56242,
+    -20.86862,
+    9.59451
    ],
    "box_mm": [
     [
-     -13.724,
+     -13.6109,
      -23.6,
      -0.0
     ],
     [
-     19.791,
+     19.7913,
      -17.2,
-     19.592
+     19.5922
     ]
    ],
+   "read_s": 0.01,
    "instances": [
     {
      "name": "A. Handles-1/HandleCheekRight-1",
      "transform": [
       1.0,
       -0.0,
-      3.45e-06,
+      -3.47e-06,
       0.0,
       1.0,
       -0.0,
-      -3.45e-06,
+      3.47e-06,
       0.0,
       1.0,
-      -299.98672,
-      -0.0,
-      -3.00016
+      -299.98679,
+      0.0,
+      -3.00003
      ]
     }
    ],
-   "read_from": "CAD-RESYNC-HANDLE: SolidWorks' volume and places, centre and box from the STEP export",
-   "source": "2026-12-28 resynchandle read, accepted by CAD-RESYNC-HANDLE"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (HANDLE-REAR-CAD, HANDLE-SKIN-CAD)"
   },
   "HandleWoodLeft": {
    "file": "Components/HandleWoodLeft.SLDPRT",
    "config": "Default",
    "material": "Teak",
-   "mass_g": 3.485293,
-   "volume_mm3": 5532.2114,
+   "mass_g": 3.535707,
+   "volume_mm3": 5612.2335,
    "density_g_cm3": 0.63,
    "com_mm": [
-    12.48887,
-    11.24072,
-    -54.69108
+    12.36347,
+    11.22674,
+    -54.24545
    ],
    "box_mm": [
     [
-     -7.8096,
+     -8.3162,
      9.2,
      -116.2744
     ],
@@ -9423,7 +9200,7 @@
     ]
    ],
    "cylinders": [],
-   "read_s": 1.61,
+   "read_s": 1.34,
    "instances": [
     {
      "name": "A. Handles-1/HandleWoodLeft-1",
@@ -9443,19 +9220,19 @@
      ]
     }
    ],
-   "source": "2027-01-01 resynctrim read, accepted by CAD-RESYNC-TRIM (solver noise of the re-solved assembly)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (HANDLE-SKIN-CAD, KNURL-REAL)"
   },
   "HandleBoneRight": {
    "file": "Components/HandleBoneRight.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 114.042965,
-   "volume_mm3": 40584.685,
+   "mass_g": 115.973649,
+   "volume_mm3": 41271.7612,
    "density_g_cm3": 2.81,
    "com_mm": [
-    13.98601,
-    -8.69588,
-    -42.10232
+    13.47916,
+    -8.68677,
+    -41.42649
    ],
    "box_mm": [
     [
@@ -9470,6 +9247,51 @@
     ]
    ],
    "cylinders": [
+    [
+     1.0,
+     28.6268,
+     -7.35,
+     9.3014,
+     -0.30902,
+     -0.0,
+     0.95106
+    ],
+    [
+     1.05,
+     -25.4,
+     0.0,
+     4.1055,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.05,
+     -21.8,
+     0.0,
+     4.1895,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.05,
+     -4.9,
+     0.0,
+     3.2446,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.05,
+     1.0,
+     0.0,
+     5.1616,
+     -0.0,
+     1.0,
+     -0.0
+    ],
     [
      2.1,
      18.0,
@@ -9525,7 +9347,7 @@
      -0.0
     ]
    ],
-   "read_s": 0.69,
+   "read_s": 0.89,
    "instances": [
     {
      "name": "A. Handles-1/HandleBoneRight-1",
@@ -9545,7 +9367,7 @@
      ]
     }
    ],
-   "source": "2027-01-01 resynctrim read, accepted by CAD-RESYNC-TRIM (solver noise of the re-solved assembly)"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (HANDLE-REAR-CAD, HANDLE-SKIN-CAD)"
   },
   "HandleSpring@Front": {
    "file": "Components/HandleSpring.SLDPRT",
@@ -9876,47 +9698,47 @@
    "file": "Components/HandleCheekLeft.SLDPRT",
    "config": "Default",
    "material": "Teak",
-   "mass_g": 1.1356,
-   "volume_mm3": 1802.6,
+   "mass_g": 1.150691,
+   "volume_mm3": 1826.4935,
    "density_g_cm3": 0.63,
    "com_mm": [
-    5.555,
-    20.849,
-    9.49
+    5.56288,
+    20.86871,
+    9.59453
    ],
    "box_mm": [
     [
-     -13.724,
+     -13.611,
      17.2,
      -0.0
     ],
     [
-     19.791,
-     23.5,
-     19.582
+     19.7913,
+     23.6,
+     19.5922
     ]
    ],
+   "read_s": 0.01,
    "instances": [
     {
      "name": "A. Handles-1/HandleCheekLeft-1",
      "transform": [
       1.0,
       -0.0,
-      -3.4e-07,
+      -7.26e-06,
       0.0,
       1.0,
       -0.0,
-      3.4e-07,
+      7.26e-06,
       0.0,
       1.0,
-      -299.98678,
+      -299.98685,
       -0.1,
-      -3.00008
+      -2.99995
      ]
     }
    ],
-   "read_from": "CAD-RESYNC-HANDLE: SolidWorks' volume and places, centre and box from the STEP export",
-   "source": "2026-12-28 resynchandle read, accepted by CAD-RESYNC-HANDLE"
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (HANDLE-REAR-CAD, HANDLE-SKIN-CAD)"
   },
   "M2.5x3 SetScrew": {
    "file": "Fasteners/M2.5/M2.5x3 SetScrew.SLDPRT",
@@ -10280,103 +10102,6 @@
     }
    ],
    "source": "2027-01-01 resynctrim read, accepted by CAD-RESYNC-TRIM (solver noise of the re-solved assembly)"
-  },
-  "M4x10": {
-   "file": "Fasteners/M4/M4x10.SLDPRT",
-   "config": "Default",
-   "material": "Alloy Steel",
-   "mass_g": 2.032902,
-   "volume_mm3": 264.0133,
-   "density_g_cm3": 7.7,
-   "com_mm": [
-    -0.0,
-    0.0,
-    -5.39087
-   ],
-   "box_mm": [
-    [
-     -3.5,
-     -3.5,
-     -14.0
-    ],
-    [
-     3.5,
-     3.5,
-     0.0
-    ]
-   ],
-   "read_s": 0.01,
-   "instances": [
-    {
-     "name": "A. Riser-1/M4x10-2",
-     "transform": [
-      -0.23812338,
-      -0.06380586,
-      -0.96913676,
-      -0.93611429,
-      -0.25083084,
-      0.24652369,
-      -0.25881905,
-      0.96592583,
-      -8.9e-07,
-      -283.5585,
-      92.6637,
-      23.39997
-     ]
-    },
-    {
-     "name": "A. Riser-1/M4x10-3",
-     "transform": [
-      -0.23812338,
-      -0.06380586,
-      -0.96913676,
-      -0.93611429,
-      -0.25083084,
-      0.24652369,
-      -0.25881905,
-      0.96592583,
-      -8.9e-07,
-      -275.83109,
-      94.73425,
-      23.4
-     ]
-    },
-    {
-     "name": "A. Riser-1/M4x10-6",
-     "transform": [
-      0.23812338,
-      -0.06380586,
-      0.96913676,
-      -0.93611429,
-      0.25083084,
-      0.24652369,
-      -0.25881905,
-      -0.96592583,
-      -8.9e-07,
-      -275.83109,
-      -94.83419,
-      23.4
-     ]
-    },
-    {
-     "name": "A. Riser-1/M4x10-7",
-     "transform": [
-      0.23812338,
-      -0.06380586,
-      0.96913676,
-      -0.93611429,
-      0.25083084,
-      0.24652369,
-      -0.25881905,
-      -0.96592583,
-      -8.9e-07,
-      -283.5585,
-      -92.76364,
-      23.39997
-     ]
-    }
-   ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (guard passed)"
   },
   "Magnet 10x3x2 N52": {
    "file": "Fasteners/Magnet 10x3x2 N52.SLDPRT",
@@ -10761,6 +10486,447 @@
     }
    ],
    "source": "2027-01-01 resynctrim read, accepted by CAD-RESYNC-TRIM (solver noise of the re-solved assembly)"
+  },
+  "HandleSeal@InBow": {
+   "file": "Components/HandleSeal.SLDPRT",
+   "config": "InBow",
+   "material": null,
+   "mass_g": 0.436785,
+   "volume_mm3": 358.0208,
+   "density_g_cm3": 1.22,
+   "com_mm": [
+    27.58177,
+    -0.85117,
+    0.7218
+   ],
+   "box_mm": [
+    [
+     -12.45,
+     -22.7596,
+     -2.5
+    ],
+    [
+     45.0,
+     22.1324,
+     8.2284
+    ]
+   ],
+   "cylinders": [
+    [
+     1.0,
+     -11.45,
+     0.0,
+     6.2505,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.0,
+     -8.0,
+     0.0,
+     5.2159,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.0,
+     7.75,
+     0.0,
+     -0.9,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     1.05,
+     41.5,
+     -7.35,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.05,
+     41.5,
+     6.65,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 1.51,
+   "instances": [
+    {
+     "name": "A. Handles-1/HandleSeal-1",
+     "transform": [
+      0.99999996,
+      0.0,
+      0.00027868,
+      -0.0,
+      1.0,
+      0.0,
+      -0.00027868,
+      -0.0,
+      0.99999996,
+      -299.98061,
+      -0.04997,
+      -3.47684
+     ]
+    }
+   ],
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (HANDLE-REAR-CAD, HANDLE-SKIN-CAD)"
+  },
+  "LimbCushion@Fitted": {
+   "file": "Components/LimbCushion.SLDPRT",
+   "config": "Fitted",
+   "material": "TPU 95A",
+   "mass_g": 2.547015,
+   "volume_mm3": 2104.9715,
+   "density_g_cm3": 1.21,
+   "com_mm": [
+    0.35227,
+    0.00012,
+    4.31711
+   ],
+   "box_mm": [
+    [
+     -7.5,
+     -8.5,
+     -3.65
+    ],
+    [
+     7.5,
+     8.5,
+     9.8
+    ]
+   ],
+   "cylinders": [
+    [
+     1.5,
+     -0.5,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.12,
+   "instances": [
+    {
+     "name": "A. Riser-1/LimbCushion-1",
+     "transform": [
+      -3.47e-06,
+      0.0,
+      -1.0,
+      0.96592583,
+      0.25881905,
+      -3.36e-06,
+      0.25881905,
+      -0.96592583,
+      -9e-07,
+      -277.96054,
+      87.22727,
+      40.89997
+     ]
+    },
+    {
+     "name": "A. Riser-1/LimbCushion-2",
+     "transform": [
+      3.47e-06,
+      0.0,
+      1.0,
+      -0.96592583,
+      -0.25881905,
+      3.36e-06,
+      0.25881905,
+      -0.96592583,
+      -9e-07,
+      -277.96066,
+      87.22727,
+      5.89997
+     ]
+    },
+    {
+     "name": "A. Riser-1/LimbCushion-3",
+     "transform": [
+      -3.47e-06,
+      -0.0,
+      -1.0,
+      -0.96592583,
+      0.25881905,
+      3.36e-06,
+      0.25881905,
+      0.96592583,
+      -9e-07,
+      -277.96054,
+      -87.32721,
+      40.89997
+     ]
+    },
+    {
+     "name": "A. Riser-1/LimbCushion-4",
+     "transform": [
+      3.47e-06,
+      -0.0,
+      1.0,
+      0.96592583,
+      -0.25881905,
+      -3.36e-06,
+      0.25881905,
+      0.96592583,
+      -9e-07,
+      -277.96066,
+      -87.32721,
+      5.89997
+     ]
+    }
+   ],
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (SCREW-HEADS-CAD)"
+  },
+  "M3x10 Countersunk": {
+   "file": "Fasteners/M3/M3x10 Countersunk.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.653786,
+   "volume_mm3": 84.9072,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    -4.2495
+   ],
+   "box_mm": [
+    [
+     -3.0,
+     -3.0,
+     -10.0
+    ],
+    [
+     3.0,
+     3.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.01,
+   "instances": [
+    {
+     "name": "A. Riser-1/M3x10 Countersunk-2",
+     "transform": [
+      -3.47e-06,
+      -0.0,
+      -1.0,
+      -0.96592583,
+      -0.25881905,
+      3.36e-06,
+      -0.25881905,
+      0.96592583,
+      9e-07,
+      -282.78193,
+      89.76592,
+      23.39999
+     ]
+    },
+    {
+     "name": "A. Riser-1/M3x10 Countersunk-3",
+     "transform": [
+      -3.47e-06,
+      -0.0,
+      -1.0,
+      -0.96592583,
+      -0.25881905,
+      3.36e-06,
+      -0.25881905,
+      0.96592583,
+      9e-07,
+      -275.05452,
+      91.83647,
+      23.39996
+     ]
+    },
+    {
+     "name": "A. Riser-1/M3x10 Countersunk-6",
+     "transform": [
+      3.47e-06,
+      0.0,
+      1.0,
+      -0.96592583,
+      0.25881905,
+      3.36e-06,
+      -0.25881905,
+      -0.96592583,
+      9e-07,
+      -275.05452,
+      -91.93641,
+      23.39996
+     ]
+    },
+    {
+     "name": "A. Riser-1/M3x10 Countersunk-7",
+     "transform": [
+      3.47e-06,
+      0.0,
+      1.0,
+      -0.96592583,
+      0.25881905,
+      3.36e-06,
+      -0.25881905,
+      -0.96592583,
+      9e-07,
+      -282.78193,
+      -89.86586,
+      23.39999
+     ]
+    }
+   ],
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (SCREW-HEADS-CAD)"
+  },
+  "M3x25 Countersunk": {
+   "file": "Fasteners/M3/M3x25 Countersunk.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 1.448436,
+   "volume_mm3": 188.1085,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    -11.67915
+   ],
+   "box_mm": [
+    [
+     -3.0,
+     -3.0,
+     -24.9
+    ],
+    [
+     3.0,
+     3.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.01,
+   "instances": [
+    {
+     "name": "A. Slider-1/M3x25 Countersunk-1",
+     "transform": [
+      -1.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      10.30027,
+      12.5,
+      18.0
+     ]
+    }
+   ],
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (SCREW-HEADS-CAD)"
+  },
+  "M4x10 LowHead": {
+   "file": "Fasteners/M4/M4x10 LowHead.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 1.721742,
+   "volume_mm3": 223.6029,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    -2.21433,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -3.5,
+     -10.0,
+     -3.5
+    ],
+    [
+     3.5,
+     2.8,
+     3.5
+    ]
+   ],
+   "read_s": 0.01,
+   "instances": [
+    {
+     "name": "A. Riser-1/M4x10 LowHead-1",
+     "transform": [
+      -0.96592583,
+      -0.25881905,
+      3.36e-06,
+      -0.25881905,
+      0.96592583,
+      9e-07,
+      -3.47e-06,
+      0.0,
+      -1.0,
+      -340.81144,
+      65.10653,
+      23.40019
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x10 LowHead-10",
+     "transform": [
+      0.96592583,
+      -0.25881905,
+      -3.36e-06,
+      -0.25881905,
+      -0.96592583,
+      9e-07,
+      -3.47e-06,
+      -0.0,
+      -1.0,
+      -318.59515,
+      -71.15931,
+      23.40011
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x10 LowHead-4",
+     "transform": [
+      -0.96592583,
+      -0.25881905,
+      3.36e-06,
+      -0.25881905,
+      0.96592583,
+      9e-07,
+      -3.47e-06,
+      0.0,
+      -1.0,
+      -318.59515,
+      71.05937,
+      23.40011
+     ]
+    },
+    {
+     "name": "A. Riser-1/M4x10 LowHead-9",
+     "transform": [
+      0.96592583,
+      -0.25881905,
+      -3.36e-06,
+      -0.25881905,
+      -0.96592583,
+      9e-07,
+      -3.47e-06,
+      -0.0,
+      -1.0,
+      -340.81144,
+      -65.20647,
+      23.40019
+     ]
+    }
+   ],
+   "source": "2027-01-01 resyncrear read, accepted by CAD-RESYNC-REAR (SCREW-HEADS-CAD)"
   }
  },
  "updated": "2027-01-01"

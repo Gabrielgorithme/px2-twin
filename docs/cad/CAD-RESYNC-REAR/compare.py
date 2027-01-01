@@ -7,7 +7,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 S = HERE.parents[2] / "data/cad_sync"
-new = next(p for p in (S / "records/2027-01-01_resyncrear.json", S / "pending/2027-01-01_resyncrear.json") if p.exists())
+new = next(p for p in (S / "records/2027-01-01_wholebow_rear.json", S / "pending/2027-01-01_resyncrear.json") if p.exists())
 A, B = (json.loads(p.read_text(encoding="utf-8")) for p in (S / "records/2027-01-01_resynctrim.json", new))
 a, b = A["parts"], B["parts"]
 ROT, MM = 1e-7, 1e-4
