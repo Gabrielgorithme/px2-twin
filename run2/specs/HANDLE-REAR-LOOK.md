@@ -1,0 +1,41 @@
+# HANDLE-REAR-LOOK: the rear of the folding handle reshaped as one piece of design, shapes for Gabriel to choose from
+
+## Why
+Gabriel, 1 January 2027, after the middle plate was trimmed, with a picture of his CAD (`C:/PX2work/scratch/handle_rear/gabriel_2027-01-01.png`):
+"It still doesn't look right, I think it left an empty space and HandleBone should thicken to fill it. Also Bowpiece looks really out of place coming awkwardly out at a spot where the extra material doesn't seem to add strenght, this part of the crossbow definitely needs an aesthetic makover to make things look need and harmonious instead of mangled".
+So: looks are the goal, the whole area at once, no further patch. He sees shapes in 3D and chooses before anything goes into his CAD.
+
+## What is there (coordinator, mesh set `px2_2027-01-01`, simulated geometry; read again)
+- **The empty space:** `HandleBoneLeft`/`Right` reach z 0 only as an inner lip, |y| under about 8. Outside it their top is at z -9.4 to -12.3 for x -318 to -294. The old middle plate (|y| 7.5 to 10.5) hid that step; trimmed, it is open up to the lower curve of `HandleLeft`/`Right` (z -3 at x -294, 0.6 at -302, 3.8 at -310; |y| 10.5 to 23.5).
+- **The bow piece:** its plate is 40.6 wide and runs from z 26.6 down to -7.2, square to a face tilted about 23 degrees. Its two outer ends (|y| 10 to 20) come out below and behind `HandleLeft`/`Right` (their rear face ends at x -313.8, z 4) as blocks with no line shared with any neighbour: not the handle sides' curve, not the riser clamp, not the links.
+- A coloured look at it from four sides: `C:/PX2work/scratch/handle_rear/rear_look.png` (red bow piece, blue bones, purple links, orange handle sides, green middle, pink key). `rear_gap.py` beside it lists the heights.
+- The trimmed plate: `docs/cad/PLATE-TRIM-CAD/SliderBody_MidPlate2.step` on branch `run2/PLATE-TRIM-CAD` (`git show`), if not merged yet.
+
+## Inputs to use, not re-derive
+- Loads, holds and limits of the bow piece and the grip halves: `docs/fe/handle_look/solve.py` and `fe.json`, `docs/handoffs/HANDLE-LOOK.md`, `docs/handoffs/HANDLE-LIP-CAD.md` (halves u 0.71, key 0.75 in the knock: little spare there).
+- Fold: `docs/handles/look/fold.py` (47 positions, exact meshes). Reach of the cutters and set-ups: `docs/handles/look/reach.py`. His edges: `docs/handles/look/his_edges.json`, `run2/lock/6_solidworks.md` (lines of 12-27 and 12-28). Saved shape: `docs/cad/HANDLE-LOOK-CAD/CHANGE_LOG.md`.
+
+## Steps
+1. **What does each bit of the bow piece carry?** From the saved solves: stress map per region, above all the outer ends below the M6 heads and the plate's low edge, in every case (knock down / folded / backwards, sideways, cocking). Say in two lines which metal works and which is idle. He suspects the outer ends are idle: confirm or show him wrong with the number. What must stay: pin places, seat of the short link, slot, bow face angle, three M6 with a full seat (one may move if the riser's existing holes allow it: they normally do not).
+2. **The bones fill the space:** thicker outside the lip, up to the handle sides' own lower curve, with one even seam line (0.3 to 0.5) along it, and a surface that carries on from `HandleLeft`/`Right` instead of a step. Free in all 47 fold positions, room for key, lever and links kept, the knurl, the wood and the grip he chose untouched. The slots of the key get no deeper reach than his cutters have.
+3. **The bow piece as part of the handle:** the outline of its outer ends follows the neighbours (the handle sides' rear face and lower curve, the clamp above, the links beside), idle metal gone, faces flush or with one even set-back, edges that run on from one part into the next. Look at the whole rear from his view, from straight behind, from the side and folded, and say which lines meet and which do not. If `HandleLeft`/`Right`, the links or the middle need a small change for the lines to meet, draw it too and name it.
+4. **Two or three shapes that really differ in character,** not in millimetres. First quick solids only: send them to COORDINATOR (STEP per changed part, in frame B or with the transform, plus one picture from his view) as soon as you have looked at them yourself and would be proud of them. The coordinator shows him the 3D page. Do not start long solves before that message; carry on with the one you think best meanwhile.
+5. **The best one checked:** u 0.85 or less in the cases above (two densities where u is 0.6 or more), fold free, set-ups not more than today (bow piece three, no tilt), every face reached, internal corners R1.1 or more, hand not pinched by a smaller gap. Weight is not an issue for him here, looks are.
+6. One picture for him: today against the new one, from his view and from the side, handle down and folded, in the bow's own colours. No codes.
+7. `docs/handles/rear/CAD.md`: sizes per feature for a later CAD task, as corrections of the existing sketches, not cuts on top.
+
+## Files
+- Change: `docs/handles/rear/`, `docs/fe/handle_rear/`, `docs/cards/`, `docs/handoffs/`, `data/fe_fields/manifest.d/`
+- Must not change: any CAD file, NutV2, the twin
+
+## Done when
+The acceptance lines hold.
+
+## Size and budget
+- Size: 4 agent-hours. Test budget: 5 min. Memory class: medium. needs_sw: none. Audit tier hint: full.
+
+## Depends on
+Nothing merged; the trimmed plate is read from its branch.
+
+## Out of scope; stop and park if
+Any change of the fold's mechanism or pin places, the grip's shape in the hand, a new bought part; anything in his SolidWorks files (a CAD task follows his choice).
