@@ -1,38 +1,36 @@
 # KNOB-B-CHECK: knob B is ready to draw, with a shorter screw, a deeper seat and a close fit
 
 ## Result (session 2, 2026-12-31: screw and thread redone after the audit)
-Status: ready. No CAD file changed. Dimensions with tolerances and STEP files: `docs/dryfire/knob_b/README.md`.
-- **Screw: M6 x 10 (ISO 10642), not x 12.** The blind end is safe by its dimensions: 0.13 mm of thread left past the screw at the worst mix, arm's thickness included, and at least 1.1 mm of metal under the top.
-- **The head end is not safe for every screw the standard allows.** It lets 3 mm under the head go without full thread; the knob takes 2.0 at worst. So each bought screw gets a hand check (README): spigot's end to head, at most 4.5 mm less the head's depth in its seat. Cure: another screw. If none passes, the free bore goes from 1.4 to 1.9 at most (takes 2.5 mm), **which misses the target: knob u 0.86 at 0.02 play, 0.92 at 0.03**, under yield.
-- **New find: a real M6 head is wider than KNOB-LOOK drew it.** In its 12.8 seat it would stand up to 0.37 below the arm. The seat is now D13.6: head 0.03 to 0.48 inside.
-- **Joint holds in a dry fire (5050 N) on two meshes:** hole's edge u 0.78 (0.79 at the lowest clamp), knob 0.76 (0.80 at the largest size), screw 0.58.
-- **The fit matters:** the spigot is cut to its hole, 0.03 mm of play at most (knob u 0.85). With 0.06 one spot at the first thread goes over yield (508 MPa). Tighten to **4 N·m**, not 5: at 4.9 kN of clamp that spot reads u 0.92.
-- **Low rear edge with ringing, B's own bar: carry u 0.88** (0.87 / 0.88 on two meshes, 2 % damping; today's bar 1.00 / 1.00 in the same runs). **Misses the 0.85 target.** If the real frequencies are 3 % higher it reads 1.02, just over yield; today's bar reaches 1.22 the same way.
-- Cheapest cure solved: bar 0.5 mm thicker under its middle, u 0.75 to 0.78. It needs the body plates' tops 0.5 mm lower, so it is not applied.
+Status: ready. No CAD file changed. Dimensions, tolerances, hand check: `docs/dryfire/knob_b/README.md`, STEP files beside it.
+- **Screw M6 x 10 (ISO 10642), not x 12.** Blind end safe by its dimensions: 0.13 mm of thread spare at worst, 1.1 mm of metal or more under the top.
+- **Head end: not safe for every standard screw.** The standard allows 3 mm without full thread under the head; the knob takes 2.0 at worst. Each bought screw gets a hand check (README). Cure: another screw; if none passes, free bore 1.9 deep at most (takes 2.5), which **misses 0.85**: knob u 0.86 at 0.02 play, 0.92 at 0.03.
+- Seat now D13.6: a real M6 head would stand 0.37 out of KNOB-LOOK's 12.8.
+- **Joint in a dry fire (5050 N), two meshes, play 0.02:** hole's edge u 0.78, knob 0.80, screw 0.54.
+- **The fit matters. New: the largest knob at 0.03 play reads u 0.91, a miss** (smallest 0.85). Aim for 0.01 to 0.02; 0.03 is the limit; 0.06 goes over yield (508 MPa). Tighten to **4 N·m**, not 5 (u 0.92).
+- **Low rear edge with ringing, B's own bar: u 0.88, misses 0.85** (two meshes, 2 % damping; today's bar 1.00). With frequencies 3 % higher: 1.02, just over yield (today's bar 1.22). Cure solved, not applied (coordinator): bar 0.5 thicker, 0.75 to 0.78.
 - Nearest part to the largest knob over the firing cycle: 13.7 mm; to its cable's eye 12.9.
-- He sees the same knob as on the picture. Only from below, the ring round the screw's head is 0.4 mm wider.
+- He sees the knob of the picture. From below only, the ring round the screw's head is 0.4 mm wider.
 
-Auditor first: the first thread, where screw and knob are glued in the model (`P_*` in `results.json`); the 3 % shift.
+Auditor first: first thread, glued in the model (`P_*` in `results.json`); `thread.py`, both ends.
 
 ## Numbers
 Simulated on assumed loads, half bar with mirror plane. Limits: 7075 460 MPa, screw 10.9 940 MPa. Folder `docs/dryfire/knob_b/`.
 
-| Dry fire 5050 N, MPa, coarse / fine | Smallest knob, 0.02 play | Smallest, 0.03 play | Largest, 0.02 play |
-|---|---|---|---|
-| Hole's upper edge | 263 / 357, **u 0.78** | 281 / 351, u 0.76 | 283 / 321, u 0.70 |
-| Same, highest element average | 245 / 261 | 254 / 258 | 240 / 259 |
-| Knob, at the first or last thread | 353 / 349, u 0.76 | 404 / 389, **u 0.85** | 344 / 366, u 0.80 |
-| Screw, of 940 | 539 / 500, u 0.53 | 558 / 545, u 0.58 | 444 / 505, u 0.54 |
-| Bar, rear corner's top | 321 / 322, u 0.70 | 321 / 326, u 0.71 | 323 / 324, u 0.70 |
+| Dry fire 5050 N, MPa, coarse / fine | Smallest knob, 0.02 play | Smallest, 0.03 play | Largest, 0.02 play | Largest, 0.03 play |
+|---|---|---|---|---|
+| Hole's upper edge | 263 / 357, **u 0.78** | 281 / 351, u 0.76 | 283 / 321, u 0.70 | 343 / 310, u 0.75 |
+| Same, highest element average | 245 / 261 | 254 / 258 | 240 / 259 | 240 / 259 |
+| Knob, at the first or last thread | 353 / 349, u 0.76 | 404 / 389, **u 0.85** | 344 / 366, u 0.80 | 422 / 417, **u 0.92 / 0.91** |
+| Screw, of 940 | 539 / 500, u 0.53 | 558 / 545, u 0.58 | 444 / 505, u 0.54 | 578 / 580, u 0.62 |
+| Bar, rear corner's top | 321 / 322, u 0.70 | 321 / 326, u 0.71 | 323 / 324, u 0.70 | 324 / 321, u 0.70 |
 
 | Bore at its maximum, 1.9 | Smallest, 0.02 play | Smallest, 0.03 play | Largest, 0.02 / 0.03 play, coarse |
 |---|---|---|---|
-| Knob | 368 / 394, **u 0.86** | 400 / 421, **u 0.92** | 372 / @BIG@ |
-| Hole's upper edge | 271 / 325 | 287 / 317 | 330 / @BIGE@ |
+| Knob | 368 / 394, **u 0.86** | 400 / 421, **u 0.92** | 372 / 408 |
+| Hole's upper edge | 271 / 325 | 287 / 317 | 330 / 326 |
 
-Largest knob with 0.03 play at the bore as drawn, coarse: knob @B14@.
 The hole's edge is a contact edge: its one highest node still climbs with the mesh (263 to 357), the averages agree within 8 %.
-At 0.03 play the coarse mesh has one node at u 0.88; the fine one has none over 0.85.
+Smallest knob at 0.03 play: one node at u 0.88 on the coarse mesh, none over 0.85 on the fine one.
 
 | One density | Knob | Hole's edge | Screw |
 |---|---|---|---|
@@ -68,10 +66,10 @@ Everywhere else on B's bar with ringing: 0.75 or less (corner's top, cable down)
 1. 2026-12-31 Decided: M6 x 10 with a flat hole floor; alternatives x 12 (1.5 mm too long at worst), a 118 degree drill point (full thread ends 1 mm short); why: the only one that clears the blind end at every tolerance. The head end needs decision 7.
 2. 2026-12-31 Decided: seat D13.6 and spigot hole 5.6 deep, not 12.8 and 6.0; why: ISO 10642's head gauge is 13.44; the shallower hole keeps the metal between them.
 3. 2026-12-31 Decided: thread starts 1.4 from the spigot's end (was 2.3), 1.9 at most; why: a shorter screw needs the length.
-4. 2026-12-31 Decided: spigot fitted to its hole by hand (play 0.01 to 0.03) and 4 N·m; tried a bevel at the first thread: worse; why: play and extra clamp both load the first thread. 4 N·m gives 2.8 to 4.2 kN (K 0.24 to 0.16 assumed).
+4. 2026-12-31 Decided: spigot fitted to its hole by hand (play 0.01 to 0.02, never over 0.03) and 4 N·m; tried a bevel at the first thread: worse; why: play and extra clamp both load the first thread. 4 N·m gives 2.8 to 4.2 kN (K 0.24 to 0.16 assumed).
 5. 2026-12-31 Decided: groove stays at z 21; tried 21.2, inside the same outline: level cable 0.84, but 0.88 with the cable down. No gain.
 6. 2026-12-31 Decided: the thicker bar is reported, not applied: the coordinator kept the body plates on 12-30, and it is a new CAD change.
-7. 2026-12-31 Decided: a measured limit on the bought screw, with a deeper bore as its cure; alternative: a 2.4 bore that takes every standard screw; why: that could leave 0.5 mm of thread (u 1.46), this keeps the thread at u 0.69 at worst. Another screw comes before the deeper bore, because the bore costs the knob margin (u 0.85 to 0.92 at the loosest fit).
+7. 2026-12-31 Decided: a measured limit on the bought screw, with a deeper bore as its cure; alternative: a 2.4 bore that takes every standard screw; why: that could leave 0.5 mm of thread (u 1.46), this keeps the thread at u 0.69 at worst. Another screw comes before the deeper bore, because the bore costs the knob margin (smallest knob at 0.03 play: u 0.85 to 0.92).
 8. 2026-12-31 Decided: spigot length 0/-0.05 (was -0.1), tap hole +-0.05 (was 0.1), arm 10.0 +-0.05 at the knob; why: with the old ones the metal under the top was 1.0 at worst, with nothing to spare.
 
 Not solved: the arm touching the body's plate in a dry fire (known from TENSIONER-EDGE-CAD), the screw's hex socket, loosening over many shots.
