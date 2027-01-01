@@ -8,7 +8,7 @@ So: looks are the goal, the whole area at once, no further patch. He sees shapes
 ## His marks on four pictures (1 January, about 11:00; they come first)
 "Here in red the parts that look wrong and orange parts that don't look machinable. Final design needs to be slick, continuous, etc. You see what I mean". Pictures in `C:/PX2work/scratch/handle_rear/`, the reading beside them is the coordinator's: find each spot in the CAD read and name the part yourself.
 - `mark1_bowpiece_end_red.png`: the lower outer end of the bow piece, a faceted block standing in front of the handle side and the middle, with the hollow between it, the middle and the grip half.
-- `mark2_not_machinable_orange.png`: a plate's square, sharp corner beside a rounded pocket end, over a narrow slot. He doubts his 3-axis mill can cut it. Say which part it is and whether the cutters reach it; redraw it so they do, whatever the answer.
+- `mark2_not_machinable_orange.png`, **on the bow piece (Gabriel, asked)**, most likely the square nose under it (`scratch/mark2_bow.png`; not confirmed): a plate's square, sharp corner beside a rounded pocket end, over a narrow slot. He doubts his 3-axis mill can cut it. Say which part it is and whether the cutters reach it; redraw it so they do, whatever the answer.
 - `mark3_jagged_seam_red.png`: where the handle side's lower curve, the grip half's top and the wood meet: a saw-tooth of wood and metal, no common line. One clean line there, wood included.
 - `mark4_from_behind_red.png`: from behind and above: the gap and step between the riser, the handle side's wood and the bow piece's front edge; and the faceted lower corner of the bow piece.
 
