@@ -701,6 +701,59 @@
    "mem_class": "light",
    "test_budget_min": 10,
    "audit": "light"
+  },
+  {
+   "id": "TENS-BAR-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 72,
+   "deps": [
+    "TENS-TOPO",
+    "CAD-RESYNC-REAR"
+   ],
+   "dep_reason": {
+    "TENS-TOPO": "the final shape and its strength",
+    "CAD-RESYNC-REAR": "is reading the bow with today's bar"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The new cable bar in SolidWorks (Gabriel 1 January, after seeing it in 3D)",
+   "spec": "run2/specs/TENS-BAR-CAD.md",
+   "acceptance": [
+    "Gate met before the edit: wall beside the knob's hole and every other row at 0.85 or under on two densities, for the shape Gabriel approved.",
+    "Backup made and checked; Tensioner holds the new bar within 0.05 mm of its target, the two trial configurations are out, what stays editable is stated; stripes clean.",
+    "The bow rebuilds with 0 errors and 0 new warnings in Load and Preload, knobs, screws and cables in place, no clash, nothing else changed.",
+    "Milling notes, cut and shopping lists agree with the new bar; one before / after picture."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-RESYNC-BAR",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 71,
+   "deps": [
+    "TENS-BAR-CAD"
+   ],
+   "dep_reason": {
+    "TENS-BAR-CAD": "the saved bar"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py px2_twin/effort/test_effort.py",
+   "title": "The new cable bar reaches the twin",
+   "spec": "run2/specs/CAD-RESYNC-BAR.md",
+   "acceptance": [
+    "cad_stale clean, no picture marked older shape for the bar; its Effort rows on the saved shape.",
+    "The cable lies in the knob's groove through the whole cycle, both sides; nothing touches the bar.",
+    "Mass of the bow old against new; pins changed only through their test's own path, shown old against new."
+   ],
+   "est_h": 1.5,
+   "mem_class": "heavy",
+   "test_budget_min": 20,
+   "audit": "full"
   }
  ]
 }
