@@ -1,6 +1,6 @@
 """CAD-RESYNC-REAR: the stress pictures of the riser halves, both limb holders and the outer body plates on the shapes saved 1 January (SCREW-HEADS-CAD), each entry in place in its own manifest file.
 
-    python docs/cad/CAD-RESYNC-REAR/fields.py archive | entries [parts] | right | shapes     (archive, entries, then python -m tools.fe export-all, shapes, python -m tools.fe.mesh_edges)
+    python docs/cad/CAD-RESYNC-REAR/fields.py archive | entries [parts] | right | cock_record | shapes     (archive, entries, then python -m tools.fe export-all, shapes, python -m tools.fe.mesh_edges)
 
 Riser: riser_solve.py. Holders: SCREW-HEADS' contact solves and holder_solve.py, brought in by holder_import.py. Outer plates: outplate_solve.py (moving load with its stations, and the rear stop).
 The folding handle has no picture, as before: the page shows the shot's loads, the handle is loaded by the hand."""
@@ -171,6 +171,24 @@ def rear_stop(name):
     d["entries"].insert(i + 1, n)
     p.write_text(json.dumps(d, indent=1, ensure_ascii=text.isascii()) + "\n", encoding="utf-8", newline="\n")
     print(name, case, q["key"], q["peak_vm_MPa"])
+
+
+def cock_record():
+    """FE-COCK's own results file: the left plate's row becomes this task's solve with the one it replaces kept inside (as docs/fe/bow_fields/register.py did), and the right plate gets a row, now that it has its own solve"""
+    from docs.fe.cocking import fe_cock as K
+    from tools import fe
+    p = REPO / "docs/fe/cocking/fe_cock_results.json"
+    text = p.read_text(encoding="utf-8")
+    d = json.loads(text)
+    s, study = d["solves"], "outplate_v2_glb_rear_stop_e40"
+    for name, side in ((study, ""), (f"{study}_right", "_right")):
+        key, was = J(f"{H}/outplate_rearstop{side}.json")["outplate"]["key"], s.get(name)
+        if was and was["key"] == key:
+            continue
+        r = fe.load(key)
+        s[name] = {**K._base_summary(r, *K._check_eq(r)), "mesh_set": SET, "source": f"{TASK} 2027-01-01: {H}/outplate_solve.py {'right ' if side else ''}rearstop", **({"superseded_before_2027_01_01": was} if was else {})}
+        print(name, was and was["key"], "->", key, s[name]["peak_vm_MPa"], s[name]["change_pct"])
+    p.write_text(json.dumps(d, indent=1, ensure_ascii="\\u" in text) + "\n", encoding="utf-8", newline="\n")
 
 
 def shapes():

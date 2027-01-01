@@ -1,7 +1,7 @@
 # CAD-RESYNC-REAR: the handle's new rear, its strip and the sunk screws are in the twin
 
-## Result (session 1, 2027-01-01)
-Status: ready.
+## Result (session 2, 2027-01-01)
+Status: ready. The merge's five failing tests (`test_fe_riser.py`, `test_fe_cock.py`) still read the solves this task replaced; they now read the new ones, same checks and limits. No number changed.
 - One read-only read of the bow (135 parts, 209 instances, rebuild clean, the 244 CAD files identical before and after). Every shape change belongs to HANDLE-REAR-CAD, HANDLE-SKIN-CAD, SCREW-HEADS-CAD or KNURL-REAL; no other was found.
 - Mass of the bow 2031.19 -> 2045.92 g (CAD, not weighed).
 - New mesh set `px2_2027-01-01_rear`. `cad_stale` exits 0: no row behind the CAD, no pending read, no Effort row on an old save.
@@ -52,6 +52,11 @@ No limit or tolerance changed.
 | `test_effort.py`, design table and dry fire peak | read from CAD-RESYNC-MOUNT's solves | read from this task's; one check added for the shot |
 | Modules and tests that name the mesh set | px2_2027-01-01_trim | px2_2027-01-01_rear |
 | `test_field_shape.py` | six older sets | a seventh, and the eight parts solved here added to each older set's list |
+| `test_fe_riser.py`, riser halves (latched, shot, dry) | 3d79c531, f6c90300, e118547e | 50d505d8, f4ecccb2, a5ff8aa3, from `riser_solve.json` |
+| Same, front holder; rear holder (dry, shot) | fsb38a46; hp60eb49, hpe7767e | fs582820; hp5822fa, hpe78466, from `holder_import.json` |
+| `test_fe_cock.py`, left outer plate, rear stop | 41fc07ae, 135.9 MPa | 08158abd, 136.2 MPa |
+| Same, number of entries | 5 | 6: the right plate has its own |
+| `docs/fe/cocking/fe_cock_results.json` (`fields.py cock_record`) | left plate's 12-29 row | this task's, the old one kept inside; a row added for the right plate, 135.2 MPa |
 | Right outer plate, `manifest.d/FE-MOVE3.json` and `FE-COCK.json` | mirror image of the left | entries of its own, solves e45aef92 and 4130e160 |
 | Left outer plate, same files | 9c816fdb, 41fc07ae | 9751f2d3, 08158abd |
 | `bolt_carriage.py`, hash of its outline file | c6940a7b | ee0badd6, layers identical |
@@ -69,6 +74,8 @@ Run by me, `-m "not slow"`, all passing in their last run:
 - Pictures, final data: `test_field_shape.py` 12, `test_fe_export.py` 97, `test_fe_pick.py` 2, `test_fe_cam.py` 6, `test_fe_handle.py` 13, `test_view_mesh.py` 5, `test_fe_tex.py` 19 (with its browser self-test, page speed included).
 - Strip and motion: `test_handle_fold.py` 3, `test_motion.py` 4, `test_small_movers.py` 2, `test_bolt_carriage.py` 2, `test_twin_partmap.py` 9, `test_twin_cushions.py` 21.
 - Latch and the rest: `test_latch_margin.py` 5, `test_cad_contact.py` 11, `test_trigger_touch.py` 3, `test_guide_real.py` 7, `test_cad_outline.py` 8, `test_drift_classification.py` 23, `test_build.py` 2, `test_twin_api.py` 13, `test_twin_honest.py` 12. `test_twin_honest.py` and `test_motion.py` ran before the outer plates' last rear stop pictures; the first group of this line before the riser's and handle's.
+
+- Session 2, after the merge's failures: `test_fe_riser.py` 14, `test_fe_cock.py` 17, `test_line_endings.py` 4, `test_fe_move.py` 11, `test_toy_fe.py` 6.
 
 Failures found and fixed on the way: two pictures of the outer plates (the two decisions below), and the record's name. Not run: the nightly set.
 
