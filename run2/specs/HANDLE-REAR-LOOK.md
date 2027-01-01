@@ -5,6 +5,15 @@ Gabriel, 1 January 2027, after the middle plate was trimmed, with a picture of h
 "It still doesn't look right, I think it left an empty space and HandleBone should thicken to fill it. Also Bowpiece looks really out of place coming awkwardly out at a spot where the extra material doesn't seem to add strenght, this part of the crossbow definitely needs an aesthetic makover to make things look need and harmonious instead of mangled".
 So: looks are the goal, the whole area at once, no further patch. He sees shapes in 3D and chooses before anything goes into his CAD.
 
+## His marks on four pictures (1 January, 11:10; they come first)
+"Here in red the parts that look wrong and orange parts that don't look machinable. Final design needs to be slick, continuous, etc. You see what I mean". Pictures in `C:/PX2work/scratch/handle_rear/`, the reading beside them is the coordinator's: find each spot in the CAD read and name the part yourself.
+- `mark1_bowpiece_end_red.png`: the lower outer end of the bow piece, a faceted block standing in front of the handle side and the middle, with the hollow between it, the middle and the grip half.
+- `mark2_not_machinable_orange.png`: a plate's square, sharp corner beside a rounded pocket end, over a narrow slot. He doubts his 3-axis mill can cut it. Say which part it is and whether the cutters reach it; redraw it so they do, whatever the answer.
+- `mark3_jagged_seam_red.png`: where the handle side's lower curve, the grip half's top and the wood meet: a saw-tooth of wood and metal, no common line. One clean line there, wood included.
+- `mark4_from_behind_red.png`: from behind and above: the gap and step between the riser, the handle side's wood and the bow piece's front edge; and the faceted lower corner of the bow piece.
+
+"Slick, continuous" is the test for every shape shown to him: neighbouring parts share one surface or one line, no leftover steps, hollows or facets. The wood's edge at these seams may change for it, the grip in the hand may not.
+
 ## What is there (coordinator, mesh set `px2_2027-01-01`, simulated geometry; read again)
 - **The empty space:** `HandleBoneLeft`/`Right` reach z 0 only as an inner lip, |y| under about 8. Outside it their top is at z -9.4 to -12.3 for x -318 to -294. The old middle plate (|y| 7.5 to 10.5) hid that step; trimmed, it is open up to the lower curve of `HandleLeft`/`Right` (z -3 at x -294, 0.6 at -302, 3.8 at -310; |y| 10.5 to 23.5).
 - **The bow piece:** its plate is 40.6 wide and runs from z 26.6 down to -7.2, square to a face tilted about 23 degrees. Its two outer ends (|y| 10 to 20) come out below and behind `HandleLeft`/`Right` (their rear face ends at x -313.8, z 4) as blocks with no line shared with any neighbour: not the handle sides' curve, not the riser clamp, not the links.
