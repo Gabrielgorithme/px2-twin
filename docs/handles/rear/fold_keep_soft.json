@@ -3,7 +3,7 @@
  "positions": 47,
  "not closed, left out": [],
  "moving: overlap mm3, way, pull / least gap": {
-  "HandleLeft#1 | HandleSealLeft#1": {
+  "HandleLeft#1 | HandleSeal#1": {
    "overlap mm3": [
     0.0,
     0.004,
@@ -15,7 +15,7 @@
     0
    ]
   },
-  "HandleRight#1 | HandleSealRight#1": {
+  "HandleRight#1 | HandleSeal#1": {
    "overlap mm3": [
     0.0,
     0,
@@ -87,7 +87,7 @@
     0
    ]
   },
-  "HandleCheekRight#1 | HandleSealRight#1": {
+  "HandleCheekRight#1 | HandleSeal#1": {
    "overlap mm3": [
     0.0,
     0,
@@ -99,7 +99,7 @@
     0
    ]
   },
-  "HandleCheekLeft#1 | HandleSealLeft#1": {
+  "HandleCheekLeft#1 | HandleSeal#1": {
    "overlap mm3": [
     0.0,
     0,
@@ -111,21 +111,9 @@
     0
    ]
   },
-  "HandleSealLeft#1 | SliderBody_MidPlate2#1": {
+  "HandleSeal#1 | SliderBody_MidPlate2#1": {
    "overlap mm3": [
     0.0,
-    0,
-    5.4
-   ],
-   "gap mm": [
-    0.0,
-    0,
-    0
-   ]
-  },
-  "HandleSealLeft#1 | SliderBody_MidPlateV2#1": {
-   "overlap mm3": [
-    0.006,
     0.004,
     5.4
    ],
@@ -135,33 +123,9 @@
     0
    ]
   },
-  "HandleSealRight#1 | SliderBody_MidPlate2#2": {
+  "HandleSeal#1 | SliderBody_MidPlateV2#1": {
    "overlap mm3": [
-    0.0,
-    0,
-    5.4
-   ],
-   "gap mm": [
-    0.0,
-    0,
-    0
-   ]
-  },
-  "HandleSealRight#1 | MirrorSliderBody_OutPlateV2#1": {
-   "overlap mm3": [
-    0.0,
-    0,
-    5.4
-   ],
-   "gap mm": [
-    0.0,
-    0,
-    0
-   ]
-  },
-  "HandleSealRight#1 | MirrorSliderBody_MidPlateV2#1": {
-   "overlap mm3": [
-    0.006,
+    0.013,
     0.004,
     5.4
    ],
@@ -171,19 +135,43 @@
     0
    ]
   },
-  "HandleSealLeft#1 | HandleMiddle#1": {
+  "HandleSeal#1 | SliderBody_MidPlate2#2": {
    "overlap mm3": [
-    0,
-    0,
-    0
+    0.0,
+    0.004,
+    5.4
    ],
    "gap mm": [
-    0.001,
+    0.0,
     0,
-    5.4
+    0
    ]
   },
-  "HandleSealRight#1 | HandleMiddle#1": {
+  "HandleSeal#1 | MirrorSliderBody_OutPlateV2#1": {
+   "overlap mm3": [
+    0.0,
+    0,
+    5.4
+   ],
+   "gap mm": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  "HandleSeal#1 | MirrorSliderBody_MidPlateV2#1": {
+   "overlap mm3": [
+    0.013,
+    0.004,
+    5.4
+   ],
+   "gap mm": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  "HandleSeal#1 | HandleMiddle#1": {
    "overlap mm3": [
     0,
     0,
@@ -507,19 +495,7 @@
     3.0
    ]
   },
-  "HandleBowPiece#1 | HandleSealLeft#1": {
-   "overlap mm3": [
-    0,
-    0,
-    0
-   ],
-   "gap mm": [
-    0.716,
-    0,
-    5.4
-   ]
-  },
-  "HandleBowPiece#1 | HandleSealRight#1": {
+  "HandleBowPiece#1 | HandleSeal#1": {
    "overlap mm3": [
     0,
     0,
@@ -567,7 +543,7 @@
     5.4
    ]
   },
-  "HandleSealLeft#1 | SliderBody_OutPlateV2#1": {
+  "HandleSeal#1 | SliderBody_OutPlateV2#1": {
    "overlap mm3": [
     0,
     0,
@@ -588,18 +564,6 @@
    "gap mm": [
     1.391,
     0,
-    5.4
-   ]
-  },
-  "HandleSealRight#1 | SliderBody_MidPlateV2#1": {
-   "overlap mm3": [
-    0,
-    0,
-    0
-   ],
-   "gap mm": [
-    1.4,
-    0.004,
     5.4
    ]
   },
@@ -1023,7 +987,7 @@
     0
    ]
   },
-  "HandleSealLeft#1 | M4x30#1": {
+  "HandleSeal#1 | M4x30#1": {
    "overlap mm3": [
     0,
     0,
@@ -1035,7 +999,7 @@
     0
    ]
   },
-  "HandleSealLeft#1 | HandleKey#1": {
+  "HandleSeal#1 | HandleKey#1": {
    "overlap mm3": [
     0,
     0,
@@ -1047,43 +1011,7 @@
     0
    ]
   },
-  "HandleSealLeft#1 | HandleSpring#1": {
-   "overlap mm3": [
-    0,
-    0,
-    0
-   ],
-   "gap mm": [
-    2.0,
-    0,
-    0
-   ]
-  },
-  "HandleSealRight#1 | M4x30#1": {
-   "overlap mm3": [
-    0,
-    0,
-    0
-   ],
-   "gap mm": [
-    2.0,
-    0,
-    0
-   ]
-  },
-  "HandleSealRight#1 | HandleKey#1": {
-   "overlap mm3": [
-    0,
-    0,
-    0
-   ],
-   "gap mm": [
-    2.0,
-    0,
-    0
-   ]
-  },
-  "HandleSealRight#1 | HandleSpring#1": {
+  "HandleSeal#1 | HandleSpring#1": {
    "overlap mm3": [
     0,
     0,
@@ -1167,7 +1095,7 @@
     0
    ]
   },
-  "HandleSealLeft#1 | HandleLever#1": {
+  "HandleSeal#1 | HandleLever#1": {
    "overlap mm3": [
     0,
     0,
@@ -1251,19 +1179,7 @@
     5.4
    ]
   },
-  "HandleSealLeft#1 | 4x16 Dowel#1": {
-   "overlap mm3": [
-    0,
-    0,
-    0
-   ],
-   "gap mm": [
-    2.0,
-    0.15,
-    4.41
-   ]
-  },
-  "HandleSealRight#1 | 4x16 Dowel#1": {
+  "HandleSeal#1 | 4x16 Dowel#1": {
    "overlap mm3": [
     0,
     0,
@@ -1323,7 +1239,7 @@
     4.54
    ]
   },
-  "HandleSealLeft#1 | HandleLinkLong#1": {
+  "HandleSeal#1 | HandleLinkLong#1": {
    "overlap mm3": [
     0,
     0,
@@ -1335,7 +1251,7 @@
     4.54
    ]
   },
-  "HandleSealRight#1 | HandleLinkLong#2": {
+  "HandleSeal#1 | HandleLinkLong#2": {
    "overlap mm3": [
     0,
     0,
