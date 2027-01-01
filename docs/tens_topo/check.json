@@ -1,0 +1,1072 @@
+{
+ "label": "computed from the STEP files read back; room: twin mesh set px2_2027-01-01, its dry-fire cycle",
+ "today's bar outside the box, mm3": 0.0,
+ "today's bar, box": [
+  [
+   -250.69,
+   -52.5,
+   9.0
+  ],
+  [
+   -175.99,
+   52.4,
+   23.0
+  ]
+ ],
+ "today's bar inside a no-go body, mm3": {
+  "nogo_bow_body": 45.74,
+  "nogo_cable_left": 0.0,
+  "nogo_cable_right": 0.0,
+  "nogo_frame": 0.0,
+  "nogo_hole_cross": 0.19,
+  "nogo_hole_m3_front": 0.02,
+  "nogo_hole_m3_rear": 0.02,
+  "nogo_hole_m4_left": 0.04,
+  "nogo_hole_m4_right": 0.05,
+  "nogo_rear_left": 2.09,
+  "nogo_rear_right": 2.09
+ },
+ "keep body inside a no-go body, mm3": {
+  "keep_mount / nogo_bow_body": 0.06,
+  "keep_mount / nogo_hole_cross": 0.19,
+  "keep_mount / nogo_hole_m3_front": 0.02,
+  "keep_mount / nogo_hole_m3_rear": 0.02,
+  "keep_mount / nogo_hole_m4_left": 0.04,
+  "keep_mount / nogo_hole_m4_right": 0.05
+ },
+ "today's bar into them, mm at most, where": {
+  "nogo_bow_body": [
+   0.55,
+   [
+    -222.0,
+    -4.3,
+    16.3
+   ]
+  ],
+  "nogo_rear_left": [
+   0.34,
+   [
+    -221.8,
+    10.5,
+    17.1
+   ]
+  ],
+  "nogo_rear_right": [
+   0.36,
+   [
+    -221.8,
+    -10.6,
+    20.6
+   ]
+  ]
+ },
+ "room for the optimiser, mm3": {
+  "outer_box": 148753,
+  "free": 82485,
+  "joined_to_the_keep_bodies": 82485,
+  "today": 27994
+ },
+ "distance from the free room to each part, mm": {
+  "HandleMiddle#1": {
+   "moves": false,
+   "least": -0.04,
+   "at": [
+    -250.6,
+    -1.4,
+    13.6
+   ]
+  },
+  "RiserLeft#1": {
+   "moves": false,
+   "least": 0.0,
+   "at": [
+    -245.6,
+    10.3,
+    23.0
+   ]
+  },
+  "RiserRight#1": {
+   "moves": false,
+   "least": 0.0,
+   "at": [
+    -244.7,
+    -10.3,
+    23.0
+   ]
+  },
+  "HandleLeft#1": {
+   "moves": false,
+   "least": -0.0,
+   "at": [
+    -226.4,
+    10.5,
+    19.7
+   ]
+  },
+  "HandleRight#1": {
+   "moves": false,
+   "least": -0.0,
+   "at": [
+    -223.9,
+    -10.6,
+    20.8
+   ]
+  },
+  "BoltHoldBracket#1": {
+   "moves": false,
+   "least": 0.0,
+   "at": [
+    -225.6,
+    9.0,
+    23.0
+   ]
+  },
+  "MirrorSliderBody_MidPlateV2#1": {
+   "moves": false,
+   "least": 0.14,
+   "at": [
+    -250.5,
+    -5.5,
+    9.1
+   ]
+  },
+  "SliderBody_MidPlate2#1": {
+   "moves": false,
+   "least": 0.3,
+   "at": [
+    -217.2,
+    10.5,
+    16.8
+   ]
+  },
+  "SliderBody_MidPlateV2#1": {
+   "moves": false,
+   "least": 0.3,
+   "at": [
+    -197.7,
+    7.5,
+    21.4
+   ]
+  },
+  "SliderBody_OutPlateV2#1": {
+   "moves": false,
+   "least": 0.3,
+   "at": [
+    -191.7,
+    12.5,
+    18.4
+   ]
+  },
+  "StopPin2x24#1": {
+   "moves": false,
+   "least": 0.3,
+   "at": [
+    -216.7,
+    12.5,
+    12.7
+   ]
+  },
+  "EccentricBush#1": {
+   "moves": false,
+   "least": 0.3,
+   "at": [
+    -222.0,
+    12.5,
+    9.4
+   ]
+  },
+  "M3x8#1": {
+   "moves": false,
+   "least": 0.33,
+   "at": [
+    -201.0,
+    1.0,
+    22.3
+   ]
+  },
+  "SliderBody_MidPlate2#2": {
+   "moves": false,
+   "least": 0.33,
+   "at": [
+    -196.1,
+    -10.5,
+    21.6
+   ]
+  },
+  "MirrorSliderBody_OutPlateV2#1": {
+   "moves": false,
+   "least": 0.33,
+   "at": [
+    -196.1,
+    -10.5,
+    21.6
+   ]
+  },
+  "LoadCableP_ext#1": {
+   "moves": false,
+   "least": 0.35,
+   "at": [
+    -198.0,
+    34.2,
+    21.9
+   ]
+  },
+  "LoadCableM_ext#1": {
+   "moves": false,
+   "least": 0.35,
+   "at": [
+    -184.3,
+    -32.6,
+    20.0
+   ]
+  },
+  "EccentricBush#2": {
+   "moves": false,
+   "least": 0.4,
+   "at": [
+    -222.0,
+    -12.5,
+    9.4
+   ]
+  },
+  "TriggerPivotPin#1": {
+   "moves": false,
+   "least": 0.8,
+   "at": [
+    -185.0,
+    12.0,
+    16.7
+   ]
+  },
+  "TriggerPivotPin#2": {
+   "moves": false,
+   "least": 0.8,
+   "at": [
+    -196.6,
+    12.0,
+    9.7
+   ]
+  },
+  "StopDowel3x24#1": {
+   "moves": false,
+   "least": 0.8,
+   "at": [
+    -190.8,
+    12.0,
+    22.5
+   ]
+  },
+  "StopDowel3x24#2": {
+   "moves": false,
+   "least": 0.8,
+   "at": [
+    -211.4,
+    12.0,
+    11.8
+   ]
+  },
+  "5x33 Dowel#1": {
+   "moves": true,
+   "least": 1.0,
+   "at": [
+    -178.9,
+    17.5,
+    9.3
+   ]
+  },
+  "3x33 Dowel#1": {
+   "moves": true,
+   "least": 1.0,
+   "at": [
+    -165.2,
+    17.5,
+    15.3
+   ]
+  },
+  "2x2 Oblong Slider#1": {
+   "moves": true,
+   "least": 1.04,
+   "at": [
+    -167.1,
+    14.5,
+    17.0
+   ]
+  },
+  "2x2 Oblong Slider#2": {
+   "moves": true,
+   "least": 1.04,
+   "at": [
+    -167.1,
+    -14.5,
+    17.0
+   ]
+  },
+  "Sear#1": {
+   "moves": true,
+   "least": 1.04,
+   "at": [
+    -199.7,
+    2.4,
+    18.9
+   ]
+  },
+  "PlateArm_ M#1": {
+   "moves": true,
+   "least": 1.04,
+   "at": [
+    -224.7,
+    -14.6,
+    8.4
+   ]
+  },
+  "PlateArm#1": {
+   "moves": true,
+   "least": 1.06,
+   "at": [
+    -224.7,
+    14.7,
+    8.5
+   ]
+  },
+  "SafetyStopBolt#1": {
+   "moves": false,
+   "least": 1.34,
+   "at": [
+    -223.1,
+    12.0,
+    7.9
+   ]
+  },
+  "NutStopSleeve#1": {
+   "moves": false,
+   "least": 1.43,
+   "at": [
+    -195.1,
+    5.3,
+    23.3
+   ]
+  },
+  "StopBlock98A#1": {
+   "moves": false,
+   "least": 1.46,
+   "at": [
+    -201.7,
+    -5.5,
+    17.1
+   ]
+  },
+  "TriggerPivotPin#3": {
+   "moves": false,
+   "least": 1.86,
+   "at": [
+    -215.9,
+    11.7,
+    7.5
+   ]
+  },
+  "2x2 Oblong Slider_RearPin_D5#1": {
+   "moves": true,
+   "least": 2.03,
+   "at": [
+    -180.9,
+    14.5,
+    10.0
+   ]
+  },
+  "2x2 Oblong Slider_RearPin_D5#2": {
+   "moves": true,
+   "least": 2.03,
+   "at": [
+    -183.5,
+    -12.8,
+    10.0
+   ]
+  },
+  "SafetyDetentWire#1": {
+   "moves": false,
+   "least": 2.12,
+   "at": [
+    -209.9,
+    12.1,
+    7.0
+   ]
+  },
+  "SearSpring#1": {
+   "moves": false,
+   "least": 2.15,
+   "at": [
+    -210.5,
+    -0.5,
+    15.8
+   ]
+  },
+  "TriggerRight#1": {
+   "moves": true,
+   "least": 2.22,
+   "at": [
+    -224.3,
+    -4.1,
+    11.9
+   ]
+  },
+  "TriggerLeft#1": {
+   "moves": true,
+   "least": 2.22,
+   "at": [
+    -224.3,
+    2.0,
+    11.9
+   ]
+  },
+  "IgliCoating#1": {
+   "moves": false,
+   "least": 2.3,
+   "at": [
+    -172.0,
+    10.5,
+    16.7
+   ]
+  },
+  "IgliCoating#2": {
+   "moves": false,
+   "least": 2.4,
+   "at": [
+    -172.0,
+    -10.5,
+    17.5
+   ]
+  },
+  "PlateSliderV3#1": {
+   "moves": true,
+   "least": 2.7,
+   "at": [
+    -172.3,
+    10.1,
+    18.9
+   ]
+  },
+  "3x7.5 Dowel#1": {
+   "moves": true,
+   "least": 2.7,
+   "at": [
+    -177.6,
+    10.1,
+    17.3
+   ]
+  },
+  "PlateSliderV3_M#1": {
+   "moves": true,
+   "least": 2.8,
+   "at": [
+    -179.6,
+    -10.1,
+    14.2
+   ]
+  },
+  "3x7.5 Dowel#2": {
+   "moves": true,
+   "least": 2.8,
+   "at": [
+    -173.0,
+    -10.1,
+    15.6
+   ]
+  }
+ },
+ "room and today's bar, left hand, by height": [
+  {
+   "z": 9.53,
+   "room_mm2": 2649,
+   "today_mm2": 951,
+   "y 18": {
+    "room": [
+     -221.5,
+     -188.4
+    ],
+    "today": [
+     -216.9,
+     -202.0
+    ]
+   },
+   "y 24": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -215.3,
+     -189.0
+    ]
+   },
+   "y 30": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -213.3,
+     -180.6
+    ]
+   },
+   "y 38.5": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -210.5,
+     -177.4
+    ]
+   }
+  },
+  {
+   "z": 10.53,
+   "room_mm2": 2654,
+   "today_mm2": 1060,
+   "y 18": {
+    "room": [
+     -221.5,
+     -187.5
+    ],
+    "today": [
+     -217.3,
+     -194.6
+    ]
+   },
+   "y 24": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -215.8,
+     -187.7
+    ]
+   },
+   "y 30": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -214.2,
+     -179.3
+    ]
+   },
+   "y 38.5": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -211.5,
+     -176.4
+    ]
+   }
+  },
+  {
+   "z": 11.53,
+   "room_mm2": 2663,
+   "today_mm2": 1102,
+   "y 18": {
+    "room": [
+     -221.5,
+     -186.0
+    ],
+    "today": [
+     -217.3,
+     -194.6
+    ]
+   },
+   "y 24": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -215.8,
+     -187.7
+    ]
+   },
+   "y 30": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -214.2,
+     -178.7
+    ]
+   },
+   "y 38.5": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -212.0,
+     -176.0
+    ]
+   }
+  },
+  {
+   "z": 12.53,
+   "room_mm2": 2783,
+   "today_mm2": 1103,
+   "y 18": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -217.3,
+     -194.6
+    ]
+   },
+   "y 24": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -215.8,
+     -187.7
+    ]
+   },
+   "y 30": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -214.2,
+     -178.7
+    ]
+   },
+   "y 38.5": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -212.0,
+     -176.0
+    ]
+   }
+  },
+  {
+   "z": 13.53,
+   "room_mm2": 2780,
+   "today_mm2": 1103,
+   "y 18": {
+    "room": [
+     -221.5,
+     -165.6
+    ],
+    "today": [
+     -217.3,
+     -194.6
+    ]
+   },
+   "y 24": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -215.8,
+     -187.7
+    ]
+   },
+   "y 30": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -214.2,
+     -178.7
+    ]
+   },
+   "y 38.5": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -212.0,
+     -176.0
+    ]
+   }
+  },
+  {
+   "z": 14.53,
+   "room_mm2": 2772,
+   "today_mm2": 1104,
+   "y 18": {
+    "room": [
+     -221.5,
+     -167.0
+    ],
+    "today": [
+     -217.3,
+     -194.6
+    ]
+   },
+   "y 24": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -215.8,
+     -187.7
+    ]
+   },
+   "y 30": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -214.2,
+     -178.7
+    ]
+   },
+   "y 38.5": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -212.0,
+     -176.0
+    ]
+   }
+  },
+  {
+   "z": 15.53,
+   "room_mm2": 2772,
+   "today_mm2": 1105,
+   "y 18": {
+    "room": [
+     -221.5,
+     -167.8
+    ],
+    "today": [
+     -217.3,
+     -194.6
+    ]
+   },
+   "y 24": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -215.8,
+     -187.7
+    ]
+   },
+   "y 30": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -214.2,
+     -178.7
+    ]
+   },
+   "y 38.5": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -212.0,
+     -176.0
+    ]
+   }
+  },
+  {
+   "z": 16.53,
+   "room_mm2": 2775,
+   "today_mm2": 1108,
+   "y 18": {
+    "room": [
+     -221.5,
+     -168.1
+    ],
+    "today": [
+     -217.3,
+     -194.6
+    ]
+   },
+   "y 24": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -215.8,
+     -187.7
+    ]
+   },
+   "y 30": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -214.2,
+     -178.7
+    ]
+   },
+   "y 38.5": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -212.0,
+     -176.0
+    ]
+   }
+  },
+  {
+   "z": 17.53,
+   "room_mm2": 2802,
+   "today_mm2": 1116,
+   "y 18": {
+    "room": [
+     -221.5,
+     -168.1
+    ],
+    "today": [
+     -217.3,
+     -194.6
+    ]
+   },
+   "y 24": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -215.8,
+     -187.7
+    ]
+   },
+   "y 30": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -214.2,
+     -179.4
+    ]
+   },
+   "y 38.5": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -211.5,
+     -176.5
+    ]
+   }
+  },
+  {
+   "z": 18.53,
+   "room_mm2": 3032,
+   "today_mm2": 1266,
+   "y 18": {
+    "room": [
+     -221.5,
+     -167.7
+    ],
+    "today": [
+     -217.3,
+     -194.6
+    ]
+   },
+   "y 24": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -215.2,
+     -189.2
+    ]
+   },
+   "y 30": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -213.2,
+     -180.7
+    ]
+   },
+   "y 38.5": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -210.4,
+     -177.5
+    ]
+   }
+  },
+  {
+   "z": 19.53,
+   "room_mm2": 2368,
+   "today_mm2": 420,
+   "y 18": {
+    "room": [
+     -221.5,
+     -166.9
+    ],
+    "today": [
+     -217.3,
+     -194.6
+    ]
+   },
+   "y 24": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": null
+   },
+   "y 30": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": null
+   },
+   "y 38.5": {
+    "room": [
+     -221.5,
+     -182.0
+    ],
+    "today": null
+   }
+  },
+  {
+   "z": 20.53,
+   "room_mm2": 2385,
+   "today_mm2": 393,
+   "y 18": {
+    "room": [
+     -221.5,
+     -165.8
+    ],
+    "today": [
+     -217.3,
+     -194.8
+    ]
+   },
+   "y 24": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": null
+   },
+   "y 30": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": null
+   },
+   "y 38.5": {
+    "room": [
+     -221.5,
+     -182.2
+    ],
+    "today": null
+   }
+  },
+  {
+   "z": 21.53,
+   "room_mm2": 2398,
+   "today_mm2": 379,
+   "y 18": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -217.3,
+     -195.5
+    ]
+   },
+   "y 24": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": null
+   },
+   "y 30": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": null
+   },
+   "y 38.5": {
+    "room": [
+     -221.5,
+     -182.2
+    ],
+    "today": null
+   }
+  },
+  {
+   "z": 22.53,
+   "room_mm2": 2168,
+   "today_mm2": 342,
+   "y 18": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": [
+     -216.5,
+     -196.3
+    ]
+   },
+   "y 24": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": null
+   },
+   "y 30": {
+    "room": [
+     -221.5,
+     -165.0
+    ],
+    "today": null
+   },
+   "y 38.5": {
+    "room": [
+     -221.5,
+     -205.5
+    ],
+    "today": null
+   }
+  }
+ ]
+}
