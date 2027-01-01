@@ -44,7 +44,7 @@ export function sampleGeo(q) {
   return {
     nock_x: x, bolt_x: x, cam_phi: q.poses.cam_left.angle_deg, ax: q.poses.cam_left.origin_B[0], ay: q.poses.cam_left.origin_B[1],
     tip: q.poses.limb_tip_left.angle_deg, tx: q.poses.limb_tip_left.origin_B[0], ty: q.poses.limb_tip_left.origin_B[1],
-    limb: q.shapes[limbKey].points_B.map((p) => [p[0], p[1]]), ptan: sp[sp.length - 1].slice(0, 2), stan: cb[cb.length - 1].slice(0, 2), past: false,
+    limb: q.shapes[limbKey].points_B.map((p) => [p[0], p[1]]), ptan: sp[sp.length - 1].slice(0, 2), stan: cb[cb.length - 1].slice(0, 2), spull: cb[cb.length - 1].slice(0, 2), past: false,
   };
 }
 
@@ -72,7 +72,8 @@ export function preparePack(pack, C) {
   const a = (-b0.tip_deg * Math.PI) / 180, dx = b0.axle_x_B - tx, dy = b0.axle_y_B - ty;
   // the tip assembly's offset from the axle in the tip's frame, at brace (where the limb's last point is the tip)
   const tipOffset = [dx * Math.cos(a) - dy * Math.sin(a), dx * Math.sin(a) + dy * Math.cos(a)];
-  const G = { ...C, xBrace: C.xLatched + s0, tipOffset };
+  const cableBrace = { axle: [b0.axle_x_B, b0.axle_y_B], t: b0.secondary_tangent_xy_B }; // STRING-RUB
+  const G = { ...C, xBrace: C.xLatched + s0, tipOffset, cableBrace };
   const xFront = G.xBrace - pack.series.columns.s_mm.values.reduce((m, v) => Math.min(m, v), Infinity); // the string's farthest forward x
   const dry = pack.manifest.mode !== "bolt";
   const row = pack.headline.row;

@@ -3,6 +3,7 @@ with its own vertices), and a mesh too open to tell inside from outside says so 
 
 from __future__ import annotations
 
+import math
 from importlib import import_module
 
 import numpy as np
@@ -65,3 +66,31 @@ def test_winding_carried_along_a_line_equals_computed():
     _, w = SC.distance_winding(tri, pts, R)
     assert w == pytest.approx([SC.winding(tri, p) for p in pts], abs=1e-9)
     assert 0 < int((np.abs(w) > 0.5).sum()) < len(pts)
+
+
+def test_wanted_contact_is_only_as_deep_as_its_reason():
+    """The cable on its groove floor is explained; the same place 0.1 mm deep, unknown or centre inside is not (STRING-RUB)."""
+    for node in ("LeftCam#1", "MirrorLeftCam#1"):
+        assert SC.wanted("cable_secondary", node, 0.028, False)
+        assert SC.wanted("cable_secondary", node, 0.1, False) is None
+        assert SC.wanted("cable_secondary", node, 0.028, True) is None and SC.wanted("cable_secondary", node, 0.028, None) is None
+        assert SC.wanted("string_primary", node, 0.028, False) is None
+    assert SC.wanted("cable_secondary", "PlateSliderV3#1", 0.028, False) is None
+
+
+def test_cable_end_past_brace_is_the_tangent_to_its_disc():
+    """Past brace the cable's drawn end stays on its disc and square to the radius; at brace it is the sim's own point."""
+    from px2_twin.core.cycle_adapters import cable_end_past_brace
+
+    post, c0, r = (-190.5, 38.5), (-69.0, 130.5), 10.621
+    d = math.dist(post, c0)
+    for side in (1, -1):
+        a = math.atan2(post[1] - c0[1], post[0] - c0[0]) + side * math.acos(r / d)
+        brace = {"axle_xy": c0, "secondary_tangent_xy": (c0[0] + r * math.cos(a), c0[1] + r * math.sin(a))}
+        assert cable_end_past_brace(post, c0, brace) == pytest.approx(brace["secondary_tangent_xy"], abs=1e-9)
+        for axle in ((-68.0, 131.5), (-70.5, 129.0)):
+            t = cable_end_past_brace(post, axle, brace)
+            n = np.subtract(t, axle)
+            assert np.linalg.norm(n) == pytest.approx(r, abs=1e-9)
+            assert float(np.dot(n, np.subtract(post, t))) == pytest.approx(0.0, abs=1e-6)
+            assert math.dist(t, brace["secondary_tangent_xy"]) < 2.5  # the same side of the disc

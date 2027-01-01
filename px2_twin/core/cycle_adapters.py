@@ -114,6 +114,24 @@ def _index_track(name: str, rows: list[dict[str, Any]]) -> Track:
 # ---------------------------------------------------------------------------
 
 
+def cable_end_past_brace(post: tuple[float, float], axle: tuple[float, float],
+                         brace: dict[str, Any]) -> tuple[float, float]:
+    """Where the cable leaves its round disc on the cam when the bow is past brace (STRING-RUB), left side, plan view.
+
+    The sims solve this point down to brace only; kept there while the cam goes on with the bow it lay up to 1.1 mm inside
+    the groove. Here it is the tangent from the cable's post to the same circle about the cam's axle now: the radius
+    is the brace state's own, the side the one the brace point is on. ``brace``: draw_force's brace row. Drawing only."""
+    t0, c0 = brace["secondary_tangent_xy"], brace["axle_xy"]
+    r = math.dist(t0, c0)
+    dx, dy = float(post[0]) - float(axle[0]), float(post[1]) - float(axle[1])
+    d = math.hypot(dx, dy)
+    if d <= r:
+        return float(t0[0]), float(t0[1])
+    side = math.copysign(1.0, (post[0] - c0[0]) * (t0[1] - c0[1]) - (post[1] - c0[1]) * (t0[0] - c0[0]))
+    a = math.atan2(dy, dx) + side * math.acos(r / d)
+    return float(axle[0]) + r * math.cos(a), float(axle[1]) + r * math.sin(a)
+
+
 @dataclass
 class DrawForceTracks:
     by_string: Track  # key = -string_x_B (ascending with draw), brace row first
@@ -1804,7 +1822,8 @@ class CycleModel:
             s.notes.append("bow past brace (beta < 0): " + (
                 "cam axle, cam and tip angles from the solved past-brace poses; the drawing keeps" if t_xy else
                 "shot_dynamics extrapolates the cam axle, cam and tip angles linearly in beta and keeps")
-                           + f" the brace limb shape, {'cable ' if t_xy else ''}tangent points and limb stress (held); "
+                           + f" the brace limb shape{'' if t_xy else ', string tangent point'} and limb stress (held); the cable's end is the "
+                           "tangent to its disc at the cam's place; "
                            "the limb-tip origin is placed from the axle and the tip angle")
         if t_xy and float(sh["Tp_N"]) <= 0.0:
             s.notes.append("the string is slack here (no tension): drawn straight, a drawing and not a result")
@@ -1872,12 +1891,16 @@ class CycleModel:
                     + ("; past brace the tangent point is the brace one (held)" if past else "")) if not t_xy else (
                     f"nock centre (y 0) -> nock kink (y {ky:g}) -> where the string leaves the cam for this nock and bow "
                     "state; drawn straight, slack included; cam wrap not drawn")
+            # STRING-RUB: the cable's drawn end follows the cam past brace; its force below keeps the sim's point
+            cab = cable_end_past_brace(post, (ax, ay), self.df.by_string.rows[0]) if past else stan
             for side, sg, pv_s, ssrc in (("left", 1.0, spv_, src), ("right", -1.0, mpv, mir)):
                 Sh[f"string_primary_{side}"] = Shape(
                     points_B=[(x, 0.0, z), (x, sg * ky, z), (ptan[0], sg * ptan[1], zp)], source=ssrc, note=note,
                     **pv_s)
                 Sh[f"cable_secondary_{side}"] = Shape(
-                    points_B=[(post[0], sg * post[1], zs2), (stan[0], sg * stan[1], zs2)], source=ssrc, **pv_s)
+                    points_B=[(post[0], sg * post[1], zs2), (cab[0], sg * cab[1], zs2)], source=ssrc,
+                    note="past brace: tangent from the post to the cable's disc at the cam's place now" if past else "",
+                    **pv_s)
             tsrc2 = src + (u_what or " (value and direction: the u_primary / u_secondary its loads use)")
             self._tension_forces(s, float(sh["Tp_N"]), float(sh["Ts_N"]), tuple(ptan), u_p,
                                  tuple(stan), tuple(sh["u_secondary_xy"]), tsrc2, pv, mir)

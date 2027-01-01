@@ -14,7 +14,8 @@
 //   nut        the timeline's latched sample; the two contacts from the timeline's own samples, on the carriage's x while
 //              it leaves the nut and on the trigger angle while the trigger is pulled
 //   shot       the replayed run's Tp and Ts, along the directions its loads use
-// The direction of a tension is the leg of the drawn shape; its point is the drawn tangent point.
+// The direction of a tension is the leg of the drawn shape; its point is the drawn tangent point,
+// but the cable's in the shot is the sim's own (live.cablePull): past brace the drawn end follows the cam, the force stays (STRING-RUB).
 
 const CONTACTS = ["nut_sear", "sear_trigger"];
 const TENSION = /^(string|cable)_tension_(left|right)$/;
@@ -61,14 +62,16 @@ export class LiveArrows {
     this.out = { forces: [], contacts: [] };
   }
 
-  // The four tensions on the drawn shapes. dirs: { p: [x, y], s: [x, y] } of the left side, or null: along the leg
-  tensions(shapes, Tp, Ts, src, dirs = null) {
+  // The four tensions on the drawn shapes. dirs: { p: [x, y], s: [x, y] } of the left side, or null: along the leg;
+  // cableAt: the cable's point on the left side, or null: the leg's end
+  tensions(shapes, Tp, Ts, src, dirs = null, cableAt = null) {
     const F = this.out.forces;
     for (const [what, N, id, d] of [["string_tension", Tp, "string_primary", dirs?.p], ["cable_tension", Ts, "cable_secondary", dirs?.s]]) {
       for (const side of ["left", "right"]) {
         const pts = shapes[`${id}_${side}`]?.points_B;
         if (!pts || !(N > 0)) continue;
-        const at = pts[pts.length - 1], left = side === "left";
+        const left = side === "left";
+        const at = cableAt && id === "cable_secondary" ? [cableAt[0], left ? cableAt[1] : -cableAt[1], cableAt[2]] : pts[pts.length - 1];
         F.push({ key: `${what}_${side}`, on: `cam_${side}`, N, sim: left ? src : `${src} (mirrored: left/right symmetry assumed)`,
           prov: left ? "simulated" : "assumed", basis: left ? "derived" : "mirrored",
           note: `${what === "string_tension" ? "primary half" : "secondary cable"} on the cam at its tangent point, per side, plan view`,
@@ -87,7 +90,7 @@ export class LiveArrows {
       const { r, b, dry, src, settle } = st.shot;
       // u_primary points from the nock to the cam: the string pulls the cam the other way; u_secondary from the cam to the
       // post. A dry fire's settle is a drawing between two states, with no force of its own
-      if (!(dry && settle)) this.tensions(s.shapes, r.Tp_N, r.Ts_N, src, { p: dry ? null : [-b.u_primary_x, -b.u_primary_y], s: [b.u_secondary_x, b.u_secondary_y] });
+      if (!(dry && settle)) this.tensions(s.shapes, r.Tp_N, r.Ts_N, src, { p: dry ? null : [-b.u_primary_x, -b.u_primary_y], s: [b.u_secondary_x, b.u_secondary_y] }, live.cablePull);
       return o;
     }
     if (st.holder === "brace") o.forces = this.rest;

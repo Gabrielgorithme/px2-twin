@@ -6,13 +6,25 @@
 // contract sample the way the timeline's shot samples carry them (cycle_adapters _shot_state / _bolt_state): cams and
 // limb tips at the axle, the four limb polylines, string legs nock centre -> nock kink -> the cam's tangent point,
 // cables post -> tangent point, the bolt at the nock end's x; right side = the left mirrored. Past brace the limbs,
-// tangent points and limb stress are the brace values (held, marked), the tip origin from the axle and the tip angle.
+// string tangent point and limb stress are the brace values (held, marked), the tip origin from the axle and the tip angle,
+// the cable's end the tangent to its disc at the cam's place (STRING-RUB, as cycle_adapters.cable_end_past_brace).
 //
 // A display blend (the seam at release, the settle to rest at the end) is an offset on the drawn geometry only, never
 // on a number: `off` (or null) is added to the drawn positions and angles with its weight; the scalars stay the
 // replay's. Every value says where it comes from (provenance simulated, basis "shot_dynamics, replayed").
 
 export const BASIS = "shot_dynamics, replayed";
+
+// STRING-RUB: where the cable leaves its round disc on the cam past brace: the tangent from its post to the circle about
+// the axle now, with the brace state's own radius and side (cb = { axle, t }, the brace state)
+export function cableEndPastBrace(post, axle, cb) {
+  const [cx, cy] = cb.axle, [tx, ty] = cb.t;
+  const r = Math.hypot(tx - cx, ty - cy), dx = post[0] - axle[0], dy = post[1] - axle[1], d = Math.hypot(dx, dy);
+  if (d <= r) return [tx, ty];
+  const side = Math.sign((post[0] - cx) * (ty - cy) - (post[1] - cy) * (tx - cx)) || 1;
+  const a = Math.atan2(dy, dx) + side * Math.acos(r / d);
+  return [axle[0] + r * Math.cos(a), axle[1] + r * Math.sin(a)];
+}
 
 // the drawn geometry of one replayed state: the few numbers a blend acts on (positions in mm, angles in deg)
 export function drawnGeo(r, b, G) {
@@ -33,7 +45,9 @@ export function drawnGeo(r, b, G) {
     nock_x: G.xBrace - r.s_mm, bolt_x: G.xBrace - r.bolt_s_mm, cam_phi: b.cam_phi_deg, ax, ay, tip, tx, ty,
     limb: b.limb_xy_B,
     // DRYFIRE-RING: a dry fire's pack says where the string leaves the cam (its nock runs far from the static draw)
-    ptan: r.tangent_x_mm === undefined ? b.primary_tangent_xy_B : [r.tangent_x_mm, r.tangent_y_mm], stan: b.secondary_tangent_xy_B, past,
+    ptan: r.tangent_x_mm === undefined ? b.primary_tangent_xy_B : [r.tangent_x_mm, r.tangent_y_mm], past,
+    stan: past && G.cableBrace ? cableEndPastBrace(G.post, [ax, ay], G.cableBrace) : b.secondary_tangent_xy_B,
+    spull: b.secondary_tangent_xy_B, // the cable arrow's point: the sim's own, as the timeline's (held past brace)
   };
 }
 
@@ -45,6 +59,7 @@ export function blendGeo(a, b, w) {
   if (a.limb && b.limb && a.limb.length === b.limb.length) o.limb = a.limb.map((p, i) => lerp2(p, b.limb[i]));
   if (a.ptan && b.ptan) o.ptan = lerp2(a.ptan, b.ptan);
   if (a.stan && b.stan) o.stan = lerp2(a.stan, b.stan);
+  if (a.spull && b.spull) o.spull = lerp2(a.spull, b.spull);
   return o;
 }
 
@@ -86,6 +101,7 @@ export function setShotSample(live, t, r, b, g, G, meta) {
     live.bowOn = "shot";
   }
   live.payload.bowSerial++;
+  live.cablePull = [g.spull[0], g.spull[1], G.zCable]; // left side; toy/arrows.js
   s.string_holder = "free";
   const P = s.poses;
   const pose = (o, ang, m) => ({ origin_B: o, axis_B: [0, 0, 1], angle_deg: ang, ...m });
@@ -130,7 +146,7 @@ export function setShotSample(live, t, r, b, g, G, meta) {
   s.forces.length = 0;
   s.notes = [`Play: the shot, replayed from the shot sim's own run (${src}) at t = ${(t * 1e3).toFixed(4)} ms after the break`];
   const dry = r.tangent_x_mm !== undefined;
-  if (g.past) s.notes.push(`bow past brace (beta < 0): cam and tip angles from the ${dry && !(t <= meta.launchEnd_s) ? "solved past-brace poses" : "sim's extrapolation in beta"}; limb shape, ${dry ? "cable " : ""}tangent points and limb stress held at brace`);
+  if (g.past) s.notes.push(`bow past brace (beta < 0): cam and tip angles from the ${dry && !(t <= meta.launchEnd_s) ? "solved past-brace poses" : "sim's extrapolation in beta"}; limb shape${dry ? "" : ", string tangent point"} and limb stress held at brace; the cable's end is the tangent to its disc at the cam's place`);
   if (dry && r.Tp_N <= 0) s.notes.push("the string is slack here (no tension): drawn straight, a drawing and not a result");
   if (meta.blend) s.notes.push(meta.blend);
   return s;
