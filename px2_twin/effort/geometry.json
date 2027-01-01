@@ -821,7 +821,8 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     }
    ],
    "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
@@ -830,7 +831,8 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     }
    ],
    "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
@@ -889,7 +891,8 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     }
    ],
    "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
@@ -928,7 +931,8 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     }
    ],
    "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
@@ -937,7 +941,8 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     }
    ],
    "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
@@ -982,7 +987,8 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     }
    ],
    "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"

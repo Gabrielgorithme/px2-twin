@@ -1,0 +1,80 @@
+{
+ "label": "read from his saved file and from the file in the backup zip; part frame; pairs are before, after",
+ "sha256": [
+  "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796",
+  "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d"
+ ],
+ "active": "Default",
+ "configurations": [
+  "Default",
+  "Tip B clean",
+  "Tip B Fusion"
+ ],
+ "faces": [
+  212,
+  212
+ ],
+ "largest_gap_kind_area_box": 0,
+ "volume_mm3": [
+  28001.814,
+  28001.814
+ ],
+ "area_mm2": [
+  10672.131,
+  10672.131
+ ],
+ "com_mm": [
+  [
+   40.8456,
+   -7.3669,
+   -0.0
+  ],
+  [
+   40.8456,
+   -7.3669,
+   -0.0
+  ]
+ ],
+ "mass_g": [
+  78.6851,
+  78.6851
+ ],
+ "his_features_same": true,
+ "new_features": [
+  [
+   "Commentaires de configuration",
+   "ConfigCommentsFolder",
+   false
+  ],
+  [
+   "Sketch_KeepOld",
+   "ProfileFeature",
+   true
+  ],
+  [
+   "Cut_KeepOld",
+   "ICE",
+   true
+  ],
+  [
+   "Import_Tip_B_clean",
+   "BaseBody",
+   true
+  ],
+  [
+   "Join_Tip_B_clean",
+   "CombineBodies",
+   true
+  ],
+  [
+   "Import_Tip_B_Fusion",
+   "BaseBody",
+   true
+  ],
+  [
+   "Join_Tip_B_Fusion",
+   "CombineBodies",
+   true
+  ]
+ ]
+}

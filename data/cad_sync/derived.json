@@ -753,9 +753,10 @@
     },
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796",
-     "mtime": "2027-01-01 01:33",
-     "basis": "hashed by the CAD-RESYNC-TRIM cad_sync read (record 2027-01-01_resynctrim); guard PASS against the reference after the accepts"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "mtime": "2027-01-01 13:42",
+     "basis": "hashed by the CAD-RESYNC-TRIM cad_sync read (record 2027-01-01_resynctrim); guard PASS against the reference after the accepts",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     },
     {
      "cad": "Components/TopCylLimbRetainer.SLDPRT",
@@ -14223,9 +14224,10 @@
     },
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796",
-     "mtime": "2027-01-01 01:33",
-     "basis": "hashed by the CAD-RESYNC-KNOB cad_sync read (record 2027-01-01_resyncknob)"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "mtime": "2027-01-01 13:42",
+     "basis": "hashed by the CAD-RESYNC-KNOB cad_sync read (record 2027-01-01_resyncknob)",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     },
     {
      "cad": "Components/TopCylLimbRetainer.SLDPRT",
@@ -14829,9 +14831,10 @@
    "sources": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796",
-     "mtime": "2027-01-01 01:33",
-     "basis": "hashed by the CAD-RESYNC-KNOB cad_sync read (record 2027-01-01_resyncknob); read-only STEP of the same file (docs/cad/CAD-RESYNC-KNOB/sw_export.json)"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "mtime": "2027-01-01 13:42",
+     "basis": "hashed by the CAD-RESYNC-KNOB cad_sync read (record 2027-01-01_resyncknob); read-only STEP of the same file (docs/cad/CAD-RESYNC-KNOB/sw_export.json)",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     }
    ]
   },
@@ -14882,9 +14885,10 @@
     },
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796",
-     "mtime": "2027-01-01 01:33",
-     "basis": "hashed by the CAD-RESYNC-KNOB cad_sync read (record 2027-01-01_resyncknob); silhouette from mesh set px2_2027-01-01"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "mtime": "2027-01-01 13:42",
+     "basis": "hashed by the CAD-RESYNC-KNOB cad_sync read (record 2027-01-01_resyncknob); silhouette from mesh set px2_2027-01-01",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     }
    ],
    "superseded_by": "docs/cad/CAD-STALE/trigger_zone_envelope_2027-01-01_trim.json (CAD-RESYNC-TRIM, 2027-01-01: the trimmed middle plate)"
@@ -15531,9 +15535,10 @@
     },
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796",
-     "mtime": "2027-01-01 01:33",
-     "basis": "hashed by the CAD-RESYNC-TRIM cad_sync read (record 2027-01-01_resynctrim)"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "mtime": "2027-01-01 13:42",
+     "basis": "hashed by the CAD-RESYNC-TRIM cad_sync read (record 2027-01-01_resynctrim)",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     },
     {
      "cad": "Components/TopCylLimbRetainer.SLDPRT",
@@ -16189,9 +16194,10 @@
     },
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796",
-     "mtime": "2027-01-01 01:33",
-     "basis": "hashed by the CAD-RESYNC-TRIM cad_sync read (record 2027-01-01_resynctrim); silhouette from mesh set px2_2027-01-01_trim"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "mtime": "2027-01-01 13:42",
+     "basis": "hashed by the CAD-RESYNC-TRIM cad_sync read (record 2027-01-01_resynctrim); silhouette from mesh set px2_2027-01-01_trim",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     }
    ]
   },
