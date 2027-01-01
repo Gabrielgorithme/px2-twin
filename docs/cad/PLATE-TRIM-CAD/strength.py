@@ -13,10 +13,11 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[2])]
 from docs.fe.handle import fe_handle as H  # noqa: E402
+from px2_twin.core.allowables import FATIGUE_7075_25K_MPA as ALLOW  # noqa: E402
 from tools import fe  # noqa: E402
 
 BOLTS = [(-279.296, 13.0), (-272.627, 4.401)]
-ALLOW = 369.8          # 7075-T6 plate, MPa (FE-PLATES-1219)
+KEY_ALLOW = 369.8      # superseded value, only part of the cached solves' key: no stress depends on it and no u is judged with it (ALLOW does that)
 M = [0, 1, 0, -235.887, 0, 0, -1, 10.5, -1, 0, 0, 0]          # part -> frame B, read in PX2.SLDASM
 
 
@@ -30,7 +31,7 @@ def case(kind, step, tag):
     H.BOLTS = BOLTS
     c = H.midplate2_case(kind, H.latch_pin_forces("600_mu030"), H.hand_force(), step=True)
     c.update(name=f"platetrim_{kind}_{tag}", geometry={"py": "docs.cad.PLATE-TRIM-CAD.strength:plate", "cache_tag": "s1", "args": {"step": step}},
-             material="7075-T6", allowable=ALLOW, converge=False, h=1.5)
+             material="7075-T6", allowable=KEY_ALLOW, converge=False, h=1.5)
     c.pop("h_peak", None)
     return c
 
@@ -52,7 +53,8 @@ if __name__ == "__main__":
         r = fe.solve(case(k, s, t), quiet=True)
         print(json.dumps(post(r)))
         sys.exit()
-    out = {"_label": "simulated, one density; share 0.5 per plate assumed; latched = 600 N at the nut, mu 0.30; cocking = lever pivot at the rear stop"}
+    out = {"_allowable": f"7075-T6 fatigue at 25 000 cycles, {ALLOW:g} MPa, assumed (px2_twin/core/allowables.py)",
+           "_label": "simulated, one density; share 0.5 per plate assumed; latched = 600 N at the nut, mu 0.30; cocking = lever pivot at the rear stop"}
     ps = [subprocess.Popen([sys.executable, __file__, str(i)], stdout=subprocess.PIPE, text=True, cwd=HERE.parents[2]) for i in range(len(J))]
     for (k, t, _), p in zip(J, ps):
         o = p.communicate()[0]

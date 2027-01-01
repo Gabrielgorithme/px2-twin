@@ -5,7 +5,7 @@ Status: ready. Saved in his CAD: `Components/SliderBody_MidPlate2.SLDPRT` only; 
 - **The triangle and the strip under the handle are gone.** The plate's rear outline now runs inside `HandleLeft`'s own lower edge: 0.5 mm under the handle, 0.19 to 0.66 mm along the curve. Nothing of it lies past the handle's outline (276 mm2 did).
 - **His original sketch is corrected:** 12 features before, the same 12 after. The step's inside corner is R1.5. Forward of x -265 the outline is the same.
 - **The corner and the empty hole had no job.** No screw, pin, mate or contact was on them. Both M4 screws and the riser, handle and bow-piece faces still touch as before.
-- **Strength:** highest u on the plate 0.406 (0.407 before), at the nut pin; at the handle end 0.181 (0.172 before). Target 0.85. Simulated, one density.
+- **Strength:** highest u on the plate 0.444 (0.446 before), at the nut pin; at the handle end 0.198 (0.189 before). Target 0.85, on fatigue 338 MPa. Simulated, one density.
 - **Bow:** 0 rebuild errors, no warning, in PX2 Load and Preload, A. Slider, A. Handles and A. Riser, read from disk.
 - **His 0.2 mm fillets on `StopBlock98A`:** part untouched, rebuilds clean, details below. They take 11 % of the landing face's area at first touch.
 
@@ -19,14 +19,14 @@ Files in `docs/cad/PLATE-TRIM-CAD/`.
 | Plate past the handle's side outline | 276 mm2 | 0 | 0 | measured in CAD | `gap.py` |
 | Set-back from the handle's edge: straight; curve | - | 0.5; 0.19 to 0.66 mm | 0.3 to 0.5 asked | measured in CAD | `gap.py` |
 | Volume; mass, each plate | 8125 mm3; 22.8 g | 7226 mm3; 20.3 g | - | simulated (CAD) | `CHANGE_LOG.md` |
-| Latched, 600 N at the nut: nut pin hole | 151 MPa, u 0.407 | 150 MPa, u 0.406 | 0.85 | simulated, one density | `strength.json` |
-| Same: M4 holes (held) | 36.6 MPa, u 0.099 | 37.3, u 0.101 | 0.85 | same | same |
-| Cocking, rear stop: M4 holes (held) | 63.8 MPa, u 0.172 | 66.8, u 0.181 | 0.85 | same | same |
-| Same: new lower edge, by the step | 20.7 MPa, u 0.056 | 35.3, u 0.095 | 0.85 | same | same |
+| Latched, 600 N at the nut: nut pin hole | 151 MPa, u 0.446 | 150 MPa, u 0.444 | 0.85 | simulated, one density | `strength.json` |
+| Same: M4 holes (held) | 36.6 MPa, u 0.108 | 37.3, u 0.110 | 0.85 | same | same |
+| Cocking, rear stop: M4 holes (held) | 63.8 MPa, u 0.189 | 66.8, u 0.198 | 0.85 | same | same |
+| Same: new lower edge, by the step | 20.7 MPa, u 0.061 | 35.3, u 0.104 | 0.85 | same | same |
 | Plate height at the M4 screws, x -272.6 / -279.3 | 23.4 / 24.2 mm of metal | 21.5 / 21.5 | - | measured in CAD | `gap.py` outline |
 | Nearest grip half (bone) to the plates, handle down | 0.31 / 0.26 mm | 0.57 / 0.55 | grows | measured in CAD | `neighbours.json` |
 
-Loads as in FE-HANDLE, with two changes: held at the two M4 screws really there (it held four), and 600 N in place of 517 N. Each plate carries its whole side (assumed, upper bound). Allowable 369.8 MPa (7075-T6, FE-PLATES-1219).
+Loads as in FE-HANDLE, with two changes: held at the two M4 screws really there (it held four), and 600 N in place of 517 N. Each plate carries its whole side (assumed, upper bound). Allowable: 7075-T6 fatigue at 25 000 cycles, 338 MPa, assumed (`px2_twin/core/allowables.py`, lock row 24). Session 1 used the superseded 369.8 MPa, so its u were 9 % too low; the stresses are the same cached solves.
 **Knock on the grip, by hand, not solved:** it goes from the bow piece into `HandleMiddle`, `HandleLeft` and `HandleRight` by the M6 screws, and on to the riser by the M4x18. The plates only add a strip of seat behind the bow piece: their rear faces went from about 24 to 20 mm long, 3 mm wide each, about 3 % of the whole seat (assumed areas).
 
 ### StopBlock98A (read only)
