@@ -45,7 +45,7 @@ def prism(occ, seg, z0, z1):
     def pt(p):
         k = (round(float(p[0]), 7), round(float(p[1]), 7))
         return ids.setdefault(k, None) or ids.__setitem__(k, occ.addPoint(*k, z0)) or ids[k]
-    c = [occ.addLine(pt(s[1]), pt(s[2])) if s[0] == "line" else occ.addCircleArc(pt(s[1]), occ.addPoint(*map(float, s[2]), z0), pt(s[3])) for s in seg]
+    c = [occ.addLine(pt(s[1]), pt(s[2])) if s[0] == "line" else occ.addBSpline([pt(q) for q in s[2]], degree=3) if s[0] == "spline" else occ.addCircleArc(pt(s[1]), occ.addPoint(*map(float, s[2]), z0), pt(s[3])) for s in seg]
     return [e for e in occ.extrude([(2, occ.addPlaneSurface([occ.addCurveLoop(c)]))], 0, 0, z1 - z0) if e[0] == 3]
 
 

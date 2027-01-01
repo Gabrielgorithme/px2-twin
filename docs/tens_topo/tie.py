@@ -24,6 +24,11 @@ ENDS = {"drop": dict(s1=5.0, t1=11.5, t2=9.0, end=[(3.0, "rear", 12.0), (22.0, 0
 BLADE = dict(s1=5.0, t1=12.5, t2=12.5, root=(-209.5, 5.6), rr=1.6, tie=3.2, rf=5.0, step=16.0, ch=1.6, wch=0.6, lean=33.0, r1=6.0, r2=6.0)
 ENDS |= {"blade": dict(BLADE, cuts=[("mount", 13.5, 5.0), ("bridge", 15.5, 4.0)], last=5.0),
          "chisel": dict(BLADE, cuts=[("other arm", 14.0, 5.0)], last=5.0)}
+# Gabriel's pick of Fusion's tips (tip/fusion/tip_02), drawn with one cubic curve: control points (along the pull, across it) from the knob's axis, between the arm's two straight edges, so that the curvature is continuous.
+# `low`: the same at z 9; between them, up to z `flank`, one straight-ruled flank: the underside is a slim keel and the swell flares out of it. tilt: how far the flank goes in along the straight arm.
+ENDS["swell"] = dict(up=0.0, soft=3.0, s1=8.0, s2=4.0, s_lean=46.0, step=15.5, t1=13.0, t2=9.0, root=(-209.5, 5.6), rr=1.6, xf=-201.4, tie=3.0, rf=5.0, ch=1.0, wch=0.6, flank=15.0, tilt=2.2, join=(-20.0, -17.5, -15.0),
+                     curve=[(-8, 13.9), (0, 12.9), (7.8, 8.0), (12.9, 2.5), (12.9, -2.5), (7.8, -8.0), (0, -13.2), (-8, -14.3)],
+                     low=[(-8, 9.6), (0, 9.9), (6.4, 6.9), (10.9, 2.1), (10.9, -2.1), (6.4, -6.9), (0, -10.1), (-8, -10.4)])
 NAMES = {"tie": {}, "open": dict(nose=13.5, root=(-216.5, 4.0), rr=2.2, tip=-209.5, tr=1.2, t2=6.5, tie_h=4.95, tu=1.2), **ENDS}
 
 
@@ -53,6 +58,8 @@ def outline(g):
     c2 = start + (C1 - start) * g["R2"] / R1
     a, q = L.touch(c2, g["R2"], S, g["t1"], side=-1)
     d = unit(q - a)
+    if "curve" in g:
+        return swell(g, start, c2, a, d)
     if "end" in g or "cuts" in g:
         return pointed(g, start, c2, a, d)
     e1, k1, b1 = blend(a, d, np.array([-d[1], d[0]]), g["nose"], g["blend"])
@@ -65,6 +72,47 @@ def outline(g):
     k, c = g["rf"] / np.tan(h), F + unit(u + v) * g["rf"] / np.sin(h)
     return [("arc", start, c2, a), ("line", a, e1), ("arc", e1, k1, b1), ("arc", b1, S, far), ("arc", far, S, b2), ("arc", b2, k2, e2), ("line", e2, F + k * u), ("arc", F + k * u, c, F + k * v),
             ("line", F + k * v, np.array([XF, YM])), ("line", np.array([XF, YM]), np.array([XN, YM])), ("line", np.array([XN, YM]), np.array([XN, YS])), ("line", np.array([XN, YS]), np.array([XS, YS])), ("line", np.array([XS, YS]), start)], F + k * u
+
+
+def rear(g):
+    start = np.array([XS, C1[1] - np.sqrt(R1**2 - (XS - C1[0]) ** 2)])
+    a, q = L.touch(start + (C1 - start) * g["R2"] / R1, g["R2"], S, g["t1"], side=-1)
+    return a, unit(q - a)
+
+
+def controls(g, k=0.0):
+    """The tip's control points; k 0: the outline, 1: at z 9."""
+    a, d = rear(g)
+    p, d2, n2 = front(g)
+    n1 = np.array([-d[1], d[0]])
+    on = lambda q, v, u: q + v * (u - (q - S) @ U) / (v @ U)  # noqa: E731
+    mid = (1 - k) * np.array(g["curve"], float) + k * np.array(g["low"], float)
+    return [on(a, d, u) - k * g["tilt"] * n1 for u in g["join"]] + [S + u * U + w * W for u, w in mid] + [on(p, d2, u) - k * g["tilt"] * n2 for u in g["join"][::-1]]
+
+
+def swell(g, start, c2, a, d):
+    """The outline with the swelling tip."""
+    c, (p, d2, _) = controls(g), front(g)
+    F = p + d2 * (XF - p[0]) / d2[0]
+    u, v = d2 * -1, np.array([0.0, -1.0])
+    h = np.arccos(-u @ v) / 2                                      # the corner between the arm's front edge and the tie's front, hollow side ahead
+    k, m = g["rf"] / np.tan(h), F + unit(-u + v) * g["rf"] / np.sin(h)
+    e0, e1 = F - k * u, F + k * v
+    return [("arc", start, c2, a), ("line", a, c[0]), ("spline", c[0], c, c[-1]), ("line", c[-1], e0), ("arc", e0, m, e1), ("line", e1, np.array([XF, YM])), ("line", np.array([XF, YM]), np.array([XN, YM])),
+            ("line", np.array([XN, YM]), np.array([XN, YS])), ("line", np.array([XN, YS]), np.array([XS, YS])), ("line", np.array([XS, YS]), start)], e0
+
+
+def flank(occ, g):
+    """What is milled away from below beside the keel: all that lies outside the ruled body through the outline at z `flank` and the keel's at z 9."""
+    d, d2 = rear(g)[1], front(g)[1]
+    wires = []
+    for z in (7.0, g["flank"] + 2.0):
+        c = controls(g, (g["flank"] - z) / (g["flank"] - 9.0))
+        q = [c[0] - 30 * d, *c, c[-1] - 30 * d2]
+        t = [occ.addPoint(*x, z) for x in q]
+        wires.append(occ.addCurveLoop([occ.addLine(t[0], t[1]), occ.addBSpline(t[1:-1], degree=3), occ.addLine(t[-2], t[-1]), occ.addLine(t[-1], t[0])]))
+    keel = [v for v in occ.addThruSections(wires, makeSolid=True, makeRuled=True) if v[0] == 3]
+    return occ.cut([(3, occ.addBox(-221.0, 9.0, 8.0, 56.0, 55.0, g["flank"] - 8.0 + 1e-3))], keel)[0]
 
 
 def pointed(g, start, c2, a, d):
@@ -96,8 +144,13 @@ def pointed(g, start, c2, a, d):
 
 
 def points(seg, n=60):
+    from scipy.interpolate import BSpline
     out = []
     for s in seg:
+        if s[0] == "spline":
+            k = np.r_[[0] * 3, np.linspace(0, 1, len(s[2]) - 2), [1] * 3]
+            out.append(BSpline(k, np.array(s[2]), 3)(np.linspace(0, 1, 5 * n)))
+            continue
         t = np.linspace(0, 1, n)[:, None]
         if s[0] == "line":
             out.append(s[1] + t * (s[2] - s[1]))
@@ -142,7 +195,7 @@ def window(occ, g):
     p, d, _ = front(g)
     xr = XF - g["tie"]
     F = p + d * (xr - p[0]) / d[0]
-    if "cuts" in g:                                                # a trapezoid: bridge, arm's edge, and behind it a straight edge ahead of the bolt holder's hole
+    if "cuts" in g or "curve" in g:                                                # a trapezoid: bridge, arm's edge, and behind it a straight edge ahead of the bolt holder's hole
         pts = [(xr, YM - 5, 0.0), (*F, g["rr"]), (*p, g["rr"]), (p[0], YM - 5, 0.0)]
     else:
         pts = [(xr, YM - 5, 0.0), (*F, min(g["rf"], 4.0) - 1.5), (*p, g["rr"]), (g["tip"], p[1], g["tr"]), (g["tip"], YM - 5, 0.0)]
@@ -199,6 +252,8 @@ def in_window(x, g):
 
 
 def body(occ, g):
+    global XF
+    XF = g.get("xf", -202.6)
     box = lambda x0, y0, z0, x1, y1, z1: (3, occ.addBox(x0, y0, z0, x1 - x0, y1 - y0, z1 - z0))  # noqa: E731
     old = occ.intersect(B.bar(occ), [box(-260, YM, 0, -170, 60, 40)])[0]
     old = occ.cut(old, [box(XS, YS, 0, -165, 62, 40), box(XN, YM - 1, 0, -165, 62, 40)])[0]
@@ -208,13 +263,15 @@ def body(occ, g):
     full = L.prism(occ, seg, 9.0, hi)
     if g["up"]:
         full = occ.cut(full, above(occ, g))[0]
-    full2 = occ.cut(occ.copy(full), step(occ, g, hi) if "end" in g or "cuts" in g else L.turned(occ, g["step"], 19.0, hi, g["s1"], g["s2"], g["s_lean"], hi + 1.0))[0]
+    full2 = occ.cut(occ.copy(full), step(occ, g, hi) if "end" in g or "cuts" in g or "curve" in g else L.turned(occ, g["step"], 19.0, hi, g["s1"], g["s2"], g["s_lean"], hi + 1.0))[0]
     occ.synchronize()
     print("top step", [round(occ.getMass(*v)) for v in full2], flush=True)
     full2 = [max(full2, key=lambda v: occ.getMass(*v))]
     arm = occ.intersect(full2, [box(XS - 1, YS, 0, -165, 62, 30)])[0]
     if z > 9.0:
         arm = occ.cut(arm, L.turned(occ, g["cone"], 9.0, z, 2.0, 4.0, 45.0, 0.0, 70.0))[0]
+    if "flank" in g:
+        arm = occ.cut(arm, flank(occ, g))[0]
     low = L.ramp(occ, g["ry"], z, g["r1"], g["r2"], g["lean"])
     t = occ.copy(low)
     occ.translate(t, -30, 0, 0)
@@ -259,7 +316,7 @@ def body(occ, g):
     if c:
         far = occ.fillet([far[0][1]], c, [g["soft"]], removeVolume=True)
         occ.synchronize()
-    r = [q for q in L.rims(far[0][1], False) if abs(q[3][1] - g["from_y"]) > 1e-3 and q[3][0] != -212.0 and q[3][1] > 9.01 and (q[3][2] < 17.5 or q[3][0] < -213.0) and not (q[3][1] < g["from_y"] and q[3][0] > -214.5)]
+    r = [q for q in L.rims(far[0][1], False) if abs(q[3][1] - g["from_y"]) > 1e-3 and q[3][0] != -212.0 and q[3][1] > 9.01 and (q[3][2] < 17.5 or q[3][0] < -213.0) and not (q[3][1] < g["from_y"] and q[3][0] > -214.5) and abs(q[3][2] - g.get("flank", 0.0)) > 0.01 and not ("flank" in g and q[3][0] > -212.0)]
     if g.get("probe"):
         for q in r:
             try:

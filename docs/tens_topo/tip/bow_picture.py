@@ -1,6 +1,7 @@
-"""The arm tips on the whole bow (twin meshes of 1 January), knob and cable on. Rows: cut corners, clean kite, A, B, C."""
-import sys; sys.path.insert(0, "C:/PX2work/wt2/w3")
-import json, numpy as np, pyvista as pv, trimesh, matplotlib; matplotlib.use("Agg")
+"""From the repo, with PYTHONPATH=. : python docs/tens_topo/tip/bow_picture.py [swell]   (swell: the drawn tip beside Fusion's B, -> docs/cards/TENS-TOPO_tip_clean.png)
+The arm tips on the whole bow (twin meshes of 1 January), knob and cable on. Rows: cut corners, clean kite, A, B, C."""
+import json
+import sys, numpy as np, pyvista as pv, trimesh, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from shapely.geometry import Polygon
 from docs.tens_topo import fit as F
@@ -28,20 +29,32 @@ mid = mid.extract_surface()
 def tip(t, smooth=True):
     return [(pv.wrap(x).smooth_taubin(n_iter=12, pass_band=.08) if smooth else pv.wrap(x), Q.BAR) for x in (t, mirror(t))]
 def load(f):
-    t = trimesh.load(f"C:/PX2work/wt2/w3/docs/tens_topo/tip/fusion/tip_{f}.stl"); t.merge_vertices(); return t
+    t = trimesh.load(str(F.J.REPO / f"docs/tens_topo/tip/fusion/tip_{f}.stl")); t.merge_vertices(); return t
 S = [("Cut corners", "your last pick", [(pv.wrap(cut), Q.BAR)]), ("Kite, clean", "quick sketch of A and B\nwith simple faces", [(mid, Q.BAR)] + tip(kite(), False)), ("A", "free shape,\ncan't be milled as is", [(mid, Q.BAR)] + tip(load("01_unrestricted_7075_it18"))),
      ("B", "for your mill, curved", [(mid, Q.BAR)] + tip(load("02_3axis_7075_it18"))), ("C", "for your mill, flat steps", [(mid, Q.BAR)] + tip(load("03_25axis_7075_it40")))]
+OUT, FOOT = "TENS-TOPO_tips_on_bow.png", "Shapes only. Strength is checked after you pick."
+if "swell" in sys.argv:
+    F.J.SHAPES.setdefault("swell", "docs/tens_topo/result/Tensioner_swell.step")
+    S = [("B", "as Fusion\nleft it", S[3][2]), ("B, clean", "redrawn with\nsmooth curves", [(pv.wrap(F.surface("swell", 0.4)[0]), Q.BAR)])]
+    OUT, FOOT = "TENS-TOPO_tip_clean.png", "Shape only. Strength is checked after your yes."
 names = [p["node"] for p in json.load(open(Q.M.G.REPO / f"data/meshes/{SETS}/parts.json", encoding="utf-8"))["parts"]]
 base = [(part_mesh(n, SETS), Q.ALU if n.startswith("CableKnob") else Q.tint(n)) for n in names if not n.startswith(("Tensioner#", "LoadCable"))]
 base += [q for s in (1, -1) for q in Q.cable(s, 16.6, 21.0, 23.5)]
 V = [((-20., 190., 250.), (-188., 8., 12.), 1.35), ((-60., 120., 130.), (-193., 30., 14.), 2.3), ((-110., 190., -170.), (-195., 24., 12.), 1.9)]
 if __name__ == "__main__":
-    fig = plt.figure(figsize=(17, 21.6), facecolor=Q.BG)
-    for j, h in enumerate(("On the bow", "Close", "From below")): fig.text(.15 + .283 * (j + .5), .985, h, ha="center", va="center", fontsize=25, weight="bold", color=Q.INK)
-    for i, (n, s, own) in enumerate(S):
-        y = .97 - (i + 1) * .19
-        fig.text(.075, y + .115, n, ha="center", va="center", fontsize=25, weight="bold", color=Q.INK); fig.text(.075, y + .088, s, ha="center", va="top", fontsize=15, color=Q.INK)
+    n = len(S)
+    H = 410 * n + 110
+    fig = plt.figure(figsize=(17, H / 100), facecolor=Q.BG)
+    for j, h in enumerate(("On the bow", "Close", "From below")):
+        fig.text(.15 + .283 * (j + .5), 1 - 32 / H, h, ha="center", va="center", fontsize=25, weight="bold", color=Q.INK)
+    for i, (name, sub, own) in enumerate(S):
+        y = 1 - (65 + 410 * (i + 1)) / H
+        fig.text(.075, y + 248 / H, name, ha="center", va="center", fontsize=25, weight="bold", color=Q.INK)
+        fig.text(.075, y + 190 / H, sub, ha="center", va="top", fontsize=15, color=Q.INK)
         for j, (c, a, z) in enumerate(V):
-            ax = fig.add_axes([.15 + .283 * j, y + .002, .28, .186]); ax.axis("off"); ax.imshow(Q.shot(base + own, [c, a, (0, 0, 1)], (900, 760), z), aspect="auto")
-    fig.text(.5, .01, "Shapes only. Strength is checked after you pick.", ha="center", fontsize=16, color=Q.INK)
-    fig.savefig("C:/PX2work/wt2/w3/docs/cards/TENS-TOPO_tips_on_bow.png", dpi=100, facecolor=Q.BG); print("ok")
+            ax = fig.add_axes([.15 + .283 * j, y + 4 / H, .28, 402 / H])
+            ax.axis("off")
+            ax.imshow(Q.shot(base + own, [c, a, (0, 0, 1)], (900, 760), z), aspect="auto")
+    fig.text(.5, 20 / H, FOOT, ha="center", fontsize=16, color=Q.INK)
+    fig.savefig(F.J.REPO / "docs/cards" / OUT, dpi=100, facecolor=Q.BG)
+    print("ok")
