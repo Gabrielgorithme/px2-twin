@@ -2,7 +2,7 @@
 
     python docs/cad/CAD-RESYNC-KNOB/effort_rows.py [rows]     (effort_src.json, then the rows; "rows": only the rows; idempotent; no solve; after knob_solve.py and corner_check.py)
 
-Yield rows are a straight line from the screw's squeeze alone to the dry fire at 5050 N. Fatigue rows are Goodman at every node, the squeeze steady and the shot's pull cycling,
+Yield rows are a straight line from the screw's squeeze alone to the dry fire at 5050 N, raised where the shot's own solve lies above it. Fatigue rows are Goodman at every node, the squeeze steady and the shot's pull cycling,
 from the solves at 1 N and 1520 N (beside it, as a bound, 5050 N every shot). What ringing adds is in the notes, as for every row. Simulated on assumed inputs."""
 import json
 import sys
@@ -27,32 +27,37 @@ def line(name, Ts):
     return a[1] + (b[1] - a[1]) * (Ts - a[0]) / (b[0] - a[0])
 
 
-def fatigue(S, KB):
-    """Goodman u at every node of hole's edge and knob, and the screw's half swing, from the solves' own stresses."""
+def fatigue(S, KB, gap=0.2):
+    """Goodman u at every node of the hole's edge and knob, and the screw's half swing, from the solves' own stresses."""
     import numpy as np
 
     from docs.dryfire.parts import tens as T
     from tools import fe
-    from tools.fe import ccx
+    from tools.fe import ccx, twin
     f = {k: T.sc.increments(fe.load(S[k]["key"]))[-1][1] for k in ("clamp", "shot", "dry")}
-    X = f["clamp"]["nodes"]
-    assert all(np.array_equal(f[k]["nodes"], X) and np.array_equal(f[k]["tets"], f["clamp"]["tets"]) for k in ("shot", "dry"))      # one mesh: node by node
-    t, b = f["clamp"]["tets"], f["clamp"]["body"]
-    on = {k: np.isin(np.arange(len(X)), np.unique(t[b == k])) for k in (0, 1, 2)}
-    near = np.linalg.norm(X[:, :2] - KB.S, axis=1) <= 13
-    pick = {"hole_edge": on[0] & near, "knob": on[1], "screw": on[2]}
+    bodies = {"hole_edge": 0, "knob": 1, "screw": 2}
+    c = f["clamp"]
+
+    def pair(n, k):
+        """Stress of the squeeze alone and of event k at k's own nodes of a spot: the meshes differ by a few nodes, so the first is interpolated inside its elements."""
+        q, b = f[k], bodies[n]
+        i = np.unique(q["tets"][q["body"] == b])
+        if n == "hole_edge":
+            i = i[np.linalg.norm(q["nodes"][i, :2] - KB.S, axis=1) <= 13]
+        a, off = twin.interpolate(c["nodes"], c["tets"][c["body"] == b], c["stress"].astype(float), q["nodes"][i])
+        assert float(np.max(off)) < gap, (n, k, float(np.max(off)))
+        return q["nodes"][i], a, q["stress"][i]
+
     out = {}
     for n in ("hole_edge", "knob"):
         out[n] = {}
-        for k, grow in (("shot", 1.0), ("dry", 1.0)):
-            i = np.flatnonzero(pick[n])
-            a, c = f["clamp"]["stress"][i], f[k]["stress"][i]
-            amp, mean = ccx.von_mises(c - a) / 2, ccx.von_mises((a + c) / 2)
+        for k in ("shot", "dry"):
+            X, a, e = pair(n, k)
+            amp, mean = ccx.von_mises(e - a) / 2, ccx.von_mises((a + e) / 2)
             u = amp / ((SA / 2) / (1 - SA / 2 / SU)) + mean / SU
             j = int(u.argmax())
-            out[n][k] = dict(u=round(float(u[j]), 4), half_swing_MPa=round(float(amp[j]), 1), mean_MPa=round(float(mean[j]), 1), at=X[i[j]].round(2).tolist())
-    i = np.flatnonzero(pick["screw"])
-    out["screw"] = {k: round(float((ccx.von_mises(f[k]["stress"][i] - f["clamp"]["stress"][i]) / 2).max()), 1) for k in ("shot", "dry")}
+            out[n][k] = dict(u=round(float(u[j]), 4), half_swing_MPa=round(float(amp[j]), 1), mean_MPa=round(float(mean[j]), 1), at=X[j].round(2).tolist())
+    out["screw"] = {k: round(float((ccx.von_mises(np.subtract(*pair("screw", k)[:0:-1])) / 2).max()), 1) for k in ("shot", "dry")}
     return out
 
 
@@ -63,13 +68,23 @@ def source():
     sizes = {"smallest, coarse": R["P"], "smallest, fine": R["P_fine"], "largest, coarse": R["P_big"], "largest, fine": R["P_big_fine"]}
     dry = {k: {n: peak(r, k) for n, r in sizes.items()} for k in NAMES}
     clamp = {k: [peak(R["P_clamp"], k), peak(S["clamp"], k)] for k in NAMES}
-    shot = {k: peak(S["shot"], k) for k in NAMES}
-    fat = fatigue(S, KB)
+    shot = {k: max(peak(S["shot"], k), peak(S["shot_coarse"], k)) for k in NAMES}
+    fine = fatigue(S, KB)
+    coarse = fatigue({"clamp": S["clamp_coarse"], "shot": S["shot_coarse"], "dry": R["P"]}, KB, 0.3)
+    fat = {n: {k: max(fine[n][k], coarse[n][k], key=lambda q: q["u"]) for k in ("shot", "dry")} for n in ("hole_edge", "knob")}        # the worse of the two meshes
+    fat["screw"] = {k: max(fine["screw"][k], coarse["screw"][k]) for k in ("shot", "dry")}
+    both = lambda n: dict(coarse=coarse[n], fine=fine[n])  # noqa: E731
     grow = max(1.0, max(dry["knob"].values()) / dry["knob"]["smallest, fine"])                 # the largest knob was solved in the dry fire only
-    joint = {k: dict(at_N_MPa=[[0.0, max(clamp[k])], [5050.0, max(dry[k].values())]], clamp_coarse_fine_MPa=clamp[k], dry_MPa=dry[k], shot_1520N_MPa=shot[k]) for k in NAMES}
-    joint["hole_edge_fatigue"] = dict(at_N_MPa=[[1520.0, round(fat["hole_edge"]["shot"]["u"] * SA, 1)], [5050.0, round(fat["hole_edge"]["dry"]["u"] * SA, 1)]], nodes=fat["hole_edge"], note="Goodman u times 338 MPa")
-    joint["knob_fatigue"] = dict(at_N_MPa=[[1520.0, round(fat["knob"]["shot"]["u"] * grow * SA, 1)], [5050.0, round(fat["knob"]["dry"]["u"] * grow * SA, 1)]], nodes=fat["knob"], largest_knob_factor=round(grow, 3), note="Goodman u times 338 MPa, raised by the largest knob's dry fire over the smallest's")
-    joint["screw_swing"] = dict(Ts_N=5050.0, half_swing_MPa=fat["screw"]["dry"], half_swing_1520N_MPa=fat["screw"]["shot"], note="largest half difference to the squeeze alone, screw's core with its thread glued to the knob")
+    x = 1520.0 / 5050.0
+
+    def start(k):
+        """The line's value at no cable: the squeeze alone, or higher where the shot's own solve lies above the straight line (the knob's first thread), so the line never reads under a solve."""
+        return round(max(*clamp[k], (shot[k] - max(dry[k].values()) * x) / (1 - x)), 1)
+
+    joint = {k: dict(at_N_MPa=[[0.0, start(k)], [5050.0, max(dry[k].values())]], clamp_coarse_fine_MPa=clamp[k], dry_MPa=dry[k], shot_1520N_MPa=shot[k]) for k in NAMES}
+    joint["hole_edge_fatigue"] = dict(at_N_MPa=[[1520.0, round(fat["hole_edge"]["shot"]["u"] * SA, 1)], [5050.0, round(fat["hole_edge"]["dry"]["u"] * SA, 1)]], nodes=both("hole_edge"), note="Goodman u times 338 MPa")
+    joint["knob_fatigue"] = dict(at_N_MPa=[[1520.0, round(fat["knob"]["shot"]["u"] * grow * SA, 1)], [5050.0, round(fat["knob"]["dry"]["u"] * grow * SA, 1)]], nodes=both("knob"), largest_knob_factor=round(grow, 3), note="Goodman u times 338 MPa, raised by the largest knob's dry fire over the smallest's")
+    joint["screw_swing"] = dict(Ts_N=5050.0, half_swing_MPa=round(max(fat["screw"]["dry"], fat["screw"]["shot"] / x), 1), half_swing_1520N_MPa=fat["screw"]["shot"], meshes=both("screw"), note="largest half difference to the squeeze alone (the higher per newton of the two events), screw's core with its thread glued to the knob")
     rear = {**{n: r["spots_MPa"]["rear corner, top"][0] for n, r in sizes.items()}, "cut-out 0.25 mm": C["P_fine"]["rear_top"][0]}
     low = {**{n: r["spots_MPa"]["low rear edge"][0] for n, r in sizes.items()}, "cut-out 0.25 mm": C["P_fine"]["low_edge"][0]}
     bar = dict(Ts_N=5050.0, rear=rear, rear_MPa=max(rear.values()), low_edge=low, low_edge_MPa=max(low.values()), before_MPa=dict(rear=357.1, low_edge=260.5))
@@ -96,27 +111,28 @@ def rows():
         (x0, y0), (x1, y1) = jt[name]["at_N_MPa"]
         k = (y1 - y0) / (x1 - x0)
         r = dict(id=id, part=part, contract_parts=[], cad_products=[product], check=check, load="Ts_N", mode="scaled", k=round(k, 12), offset=round(y0 - k * x0, 4), n=1.0, stress_unit="MPa", allowable=allowable, allowable_basis=basis,
-                 material=material, source_file=SRC, source_key=f"joint.{name}.at_N_MPa", tag=tag, valid_for=(SHOTS + ": line through 1520 N and 5050 N per shot") if fatigue else BOTH + ": straight line from the screw's squeeze alone to the solve at 5050 N of cable", active=True)
+                 material=material, source_file=SRC, source_key=f"joint.{name}.at_N_MPa", tag=tag, valid_for=(SHOTS + ": line through 1520 N and 5050 N per shot") if fatigue else BOTH + ": straight line from the screw's squeeze (raised where the solve at 1520 N lies above the line) to the solve at 5050 N of cable", active=True)
         if fatigue:
             r["bolt_only"] = True
         return {**r, "note": note, "derive": dict(kind="py_line", module=f"docs.cad.{TASK}.effort_rows", fn="line", pre=[name], post=[], at=[x0, x1])}
 
-    d, h, kf = jt["knob"]["dry_MPa"], jt["hole_edge"]["dry_MPa"], jt["knob_fatigue"]["nodes"]["shot"]
+    d, h, kf = jt["knob"]["dry_MPa"], jt["hole_edge"]["dry_MPa"], jt["knob_fatigue"]["nodes"]["fine"]["shot"]
     two = lambda q, a: f"{q[a + ', coarse']:.0f} / {q[a + ', fine']:.0f}"  # noqa: E731
     swing = jt["screw_swing"]
+    um = lambda q: " / ".join(f"{jt[q]['nodes'][m]['shot']['u']:.2f}" for m in ("coarse", "fine"))  # noqa: E731
     new = [
         on_line("cableknob_b", "cable_anchor", "^CableKnob$", "the flush-screw knob at its first and last thread, screw clamped, yield", "knob", 460.0, YIELD, "7075-T6",
                 f"simulated ({how}; two densities, MPa: smallest knob {two(d, 'smallest')}, largest {two(d, 'largest')})",
                 f"{TASK}: u {tab['cable_anchor']['dry_fire']:.2f} at 5050 N, the largest knob's (smallest 0.77). The rope groove itself reads 179 MPa. The fit decides: at 0.03 play the largest knob reads 0.91, at 0.06 it yields; fit it to 0.01 to 0.02 and tighten to 4 N.m (KNOB-B-CHECK)"),
         on_line("cableknob_b_fatigue", "cable_anchor", "^CableKnob$", "the flush-screw knob at its threads, the screw's steady squeeze and the cable's swing, fatigue over 25 000 shots", "knob_fatigue", 338.0, FAT, "7075-T6",
-                f"simulated ({how}; squeeze alone and 1520 N, one density)",
+                f"simulated ({how}; squeeze alone and 1520 N; two densities, u {um('knob_fatigue')} on the smallest knob)",
                 f"{TASK}: u {jt['knob_fatigue']['at_N_MPa'][0][1] / SA:.2f} at the design case, nearly all the steady squeeze (half swing {kf['half_swing_MPa']:.0f}, mean {kf['mean_MPa']:.0f} MPa at the worst node; Goodman, shown as u times 338 MPa). Not solved with the arm ringing", True),
         on_line("knob_screw_b_core", "knob_screw", "^M6x10 Countersunk$", "countersunk screw M6 x 10, class 10.9: core, clamp and bending", "screw", SCREW_SY, "10.9 yield 940 MPa (ISO 898-1; docs/dryfire/knob_b, assumed)", "10.9 steel",
                 f"simulated ({how}; two densities, MPa: {two(jt['screw']['dry_MPa'], 'smallest')}, largest knob {two(jt['screw']['dry_MPa'], 'largest')})",
                 f"{TASK}: u {tab['knob_screw']['dry_fire']:.2f} at 5050 N, mostly its own tightening. The model's thread is glued and its hex socket left out (KNOB-B-CHECK)"),
         {**{k: v for k, v in on_line("knob_screw_b_fatigue", "knob_screw", "^M6x10 Countersunk$", "countersunk screw M6 10.9: core, half its swing from 0 to full, fatigue over 25 000 shots", "screw", SCREW_AMP,
                                      "rolled thread, +-256 MPa at 25 000 cycles, the same for 10.9 and 12.9 (docs/ballistics/free_tip/parts.py FAT_THREAD, VDI 2230; assumed)", "10.9 steel",
-                                     f"simulated ({how}; half difference to the squeeze alone, one density)",
+                                     f"simulated ({how}; half difference to the squeeze alone, two densities, MPa solved at 5050 N: {swing['meshes']['coarse']['dry']:.0f} / {swing['meshes']['fine']['dry']:.0f})",
                                      f"{TASK}: no notch factor on top: the limit is the rolled thread's own. Half swing {swing['half_swing_1520N_MPa']:.0f} MPa solved at 1520 N. Loosening over many shots is not solved", True).items() if k != "offset"},
          "k": round(swing["half_swing_MPa"] / 5050, 9), "source_key": "joint.screw_swing.half_swing_MPa / joint.screw_swing.Ts_N", "valid_for": SHOTS + ": linear in the cable load",
          "derive": dict(kind="json_point", stress=[SRC, ["joint", "screw_swing", "half_swing_MPa"]], load=[SRC, ["joint", "screw_swing", "Ts_N"]])},
@@ -124,7 +140,7 @@ def rows():
                 f"simulated ({how}; two densities, MPa: smallest knob {two(h, 'smallest')}, largest {two(h, 'largest')})",
                 f"{TASK}: u {jt['hole_edge']['at_N_MPa'][1][1] / 460:.2f} at 5050 N at the one highest node of a contact edge, which still climbs with the mesh; the highest element average is 245 / 261 MPa, u 0.57 (KNOB-B-CHECK)"),
         on_line("tensioner_hole_edge_fatigue", "tensioner", "^Tensioner$", "edge of the knob's hole, the screw's steady squeeze and the cable's swing, fatigue over 25 000 shots", "hole_edge_fatigue", 338.0, FAT, "7075-T6",
-                f"simulated ({how}; squeeze alone and 1520 N, one density)",
+                f"simulated ({how}; squeeze alone and 1520 N; two densities, u {um('hole_edge_fatigue')})",
                 f"{TASK}: u {jt['hole_edge_fatigue']['at_N_MPa'][0][1] / SA:.2f} at the design case, {jt['hole_edge_fatigue']['at_N_MPa'][1][1] / SA:.2f} if every shot pulled 5050 N (Goodman, shown as u times 338 MPa); 0.44 on the old mount. Not solved with the arm ringing", True)]
 
     def point(key):

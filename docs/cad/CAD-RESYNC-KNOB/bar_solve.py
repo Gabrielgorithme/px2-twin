@@ -47,7 +47,7 @@ def case(n):
     fix = json.loads(json.dumps(c["fix"]))
     return dict(name=f"CRK_bar_{n}", material=c["material"][0], fix=fix, loads=loads, h=2.0, curvature=0, converge=False, second_order_linear=1, high_order_optimize=0,
                 refine=[dict(at=[*map(float, S), z], r=10.0, h=0.9) for z in (11.0, 16.0)] + [dict(at=[-215.4, 21.3, 19.3], r=2.5, h=0.5), *(q for q in R.FINE if abs(q["at"][0] + 190.49) > 0.1)],
-                peak_in={"box": [[-229, 0, 9], [-205, 25, 24]]}, geometry={"py": f"docs.cad.{HERE.name}.bar_solve:arm_build", "cache_tag": "k1", "args": {"sha": sha[:16]}}), sha
+                peak_in={"box": [[-229, 0, 8], [-197, 25, 25]]}, geometry={"py": f"docs.cad.{HERE.name}.bar_solve:arm_build", "cache_tag": "k1", "args": {"sha": sha[:16]}}), sha
 
 
 def main():

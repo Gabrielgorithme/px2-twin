@@ -215,15 +215,19 @@ def registry_accuracy(base_dir: Path | None = None) -> dict[tuple[str, str], dic
 def judged_notes() -> dict[str, dict[str, str]]:
     """TWIN-HONEST: {CAD product: {"level", "note"}}: what a shot-loaded 7075 part's stress picture does not say. Its colours
     compare with yield (``judged_note`` corrects the ones on fatigue); the part is judged on fatigue and at the design case's loads (the effort table's rows). Every number is ``effort_timeline.design_case``'s."""
+    from px2_twin.effort.model import load_rows, row_value
     from px2_twin.twin.effort_timeline import design_case
 
     dc = design_case()
+    fat = [r for r in load_rows() if r["active"] and r.get("bolt_only") and r["allowable"] == FATIGUE_7075_25K_MPA]
     shot, dry = dc["shot"], dc["dry_fire"]
     out: dict[str, dict[str, str]] = {}
     for part, products in JUDGED_PRODUCTS.items():
         s, d = shot["parts"][part], dry["parts"][part]
-        there = (f"u {s['u']:.2f} in the shot ({shot['label']}, 338 MPa over 25 000 shots), u {d['u']:.2f} in a dry fire "
-                 f"({dry['label'].removeprefix('dry fire, ')}, yield). Simulated; rows {s['row']} and {d['row']} of the Effort colours.")
+        steady = s["row"] == d["row"]        # CAD-RESYNC-KNOB: a row on yield governs the shot too (the Tensioner's knob hole, squeezed by its screw)
+        limit = f"460 MPa, yield: a screw's steady squeeze is the worse one; over 25 000 shots u {max(row_value(r, shot['loads'])['u'] for r in fat if r['part'] == part):.2f} of 338 MPa" if steady else "338 MPa over 25 000 shots"
+        there = (f"u {s['u']:.2f} in the shot ({shot['label']}, {limit}), u {d['u']:.2f} in a dry fire "
+                 f"({dry['label'].removeprefix('dry fire, ')}, yield). Simulated; {'row ' + s['row'] if steady else 'rows ' + s['row'] + ' and ' + d['row']} of the Effort colours.")
         a = {"level": "judged on yield", "note": "the colours compare this bow's own loads with yield, 460 MPa. Judged at "
              f"the design loads, the part's worst spot is at {there}"}
         out.update({p: a for p in products})

@@ -147,11 +147,12 @@ def test_dry_fire_peak_is_not_under_the_timeline(answers):
 
 def test_page_effort_shows_the_worse_of_yield_and_fatigue(answers):
     pk = answers["190"]["effort"]["peaks"]
-    want = {"cams": "cam_cable_foot_fatigue", "cable_anchor": "cableknob_m8_fatigue", "limb_tips": "limbclamp_round_fatigue",
-            "tensioner": "tensioner_hole_edge_fatigue", "riser": "riser_window_end_fatigue"}
+    want = {"cams": "cam_cable_foot_fatigue", "cable_anchor": "cableknob_b_fatigue", "limb_tips": "limbclamp_round_fatigue",
+            "tensioner": "tensioner_hole_edge",  # CAD-RESYNC-KNOB: yield, the countersunk screw's steady squeeze (its fatigue row before)
+            "riser": "riser_window_end_fatigue"}
     assert {p: pk[p]["row"] for p in want} == want
     d = answers["dry"]["effort"]
-    assert d["peaks"]["cable_anchor"]["row"] == "cableknob_m8" and d["peaks"]["cams"]["row"] == "cam_post_neck"
+    assert d["peaks"]["cable_anchor"]["row"] == "cableknob_b" and d["peaks"]["cams"]["row"] == "cam_post_neck"
     for case, parts in ((answers["190"]["effort"], "shot"), (d, "dry_fire")):
         for p in want:  # this bow's own loads are under the design case's, which the page names
             assert case["design_case"][parts]["parts"][p]["u"] > case["peaks"][p]["u"], (parts, p)
@@ -176,11 +177,11 @@ def test_stress_pictures_say_what_they_leave_out():
         else:
             assert "judged" not in f, f["id"]
     assert {f["id"] for f in fs if "judged" in f and f["allowable_MPa"] == 338.0} == {
-        "Tensioner/shot_190gr_1416N_chamfer", "Tensioner/latched_580N_chamfer",  # CAD-RESYNC-BOW: the 12-29 shapes, clamps and riser halves too
+        "Tensioner/shot_190gr_1520N_flush", "Tensioner/latched_580N_flush",  # CAD-RESYNC-BOW: the 12-29 shapes, clamps and riser halves too
         *(f"{c}/shot_190gr_E37_axle2020_solid" for c in ("LimbClamp", "LimbClamp_Lower", "MirrorLimbClamp", "MirrorLimbClamp1_Lower")),
         *(f"{r}/{c}_E37_pins" for r in ("RiserLeft", "RiserRight") for c in ("latched", "shot"))}
     knob = next(f for f in fs if f["part"].startswith("CableKnob"))["judged"]["note"]
-    assert "u 0.56" in knob and "u 0.63" in knob  # BOW-FINER-CHECKS: 0.65 before, on the coarser mesh; CAD-RESYNC-MOUNT: the new knob at cable 1520 / 5050 N; 0.78 / 1.33 with the old knob's lip
+    assert "u 0.71" in knob and "u 0.80" in knob  # CAD-RESYNC-KNOB, the flush-screw knob: 0.56 / 0.63 with the shoulder screw; BOW-FINER-CHECKS: 0.65 before, on the coarser mesh; CAD-RESYNC-MOUNT: the new knob at cable 1520 / 5050 N; 0.78 / 1.33 with the old knob's lip
 
 
 # ---------------------------------------------------------------------------------------------- the page

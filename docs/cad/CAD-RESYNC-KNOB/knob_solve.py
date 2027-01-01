@@ -17,9 +17,10 @@ from docs.dryfire.knob_b import model as B  # noqa: E402
 
 OUT, T = HERE / "knob_solve.json", B.T
 SHOT_DIR, LATCHED_DIR = T.D, np.array([0.904, 0.427]) / np.hypot(0.904, 0.427)               # direction of the cable at the knob: CAD-RESYNC-MOUNT mount_solve.py PULL
-RUNS = {"dry": ("P_fine", 5050.0, SHOT_DIR), "clamp": ("K_clamp", 1.0, SHOT_DIR), "shot": ("K_shot", 1520.0, SHOT_DIR), "latched": ("K_latched", 579.64, LATCHED_DIR)}
+RUNS = {"dry": ("P_fine", 5050.0, SHOT_DIR), "clamp": ("K_clamp", 1.0, SHOT_DIR), "shot": ("K_shot", 1520.0, SHOT_DIR), "latched": ("K_latched", 579.64, LATCHED_DIR),
+        "shot_coarse": ("K_shot_coarse", 1520.0, SHOT_DIR), "clamp_coarse": ("P_clamp", 1.0, SHOT_DIR)}
 for n, Ts, _ in RUNS.values():
-    B.CASES.setdefault(n, dict(B.F0, geo={}, Ts=Ts))
+    B.CASES.setdefault(n, dict(B.C0 if n.endswith("coarse") else B.F0, geo={}, Ts=Ts))
 
 
 def main(names):

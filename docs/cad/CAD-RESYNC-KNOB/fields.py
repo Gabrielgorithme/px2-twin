@@ -1,8 +1,9 @@
-"""CAD-RESYNC-KNOB: the twin's stress pictures of the bar, the two cable knobs and, new, their two countersunk screws, on the shapes of KNOB-B-CAD.
+"""CAD-RESYNC-KNOB: the twin's stress pictures of the bar and the two cable knobs, on the shapes of KNOB-B-CAD.
 
     python docs/cad/CAD-RESYNC-KNOB/fields.py entries | archive | shapes      (entries, archive, then python -m tools.fe export-all, shapes, python -m tools.fe.mesh_edges)
 
-Bar: bar_solve.py, linear, so its colours follow the cable through the cycle as before. Knob and screw: knob_solve.py, in contact, one solve per event (they were all scaled from the dry fire before)."""
+Bar: bar_solve.py, linear, so its colours follow the cable through the cycle as before. Knob: knob_solve.py, in contact, one solve per event (they were all scaled from the dry fire before).
+No picture of the screw: its solved body has a D5.06 core for the thread and no hex socket, a different shape from the part shown (test_view_mesh.py measures it); it is judged by its two Effort rows, as the shoulder screw was."""
 import json
 import shutil
 import sys
@@ -17,7 +18,6 @@ from tools.fe import twin  # noqa: E402
 TASK, SET = "CAD-RESYNC-KNOB", "px2_2027-01-01"
 MAN, ARCH = twin.FIELDS / f"manifest.d/{TASK}.json", twin.FIELDS / f"_archive/{TASK}_superseded"
 PARTS = ("Tensioner#1", "CableKnob#1", "CableKnob#2")
-SCREW = "M6x10 Countersunk"
 J = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))  # noqa: E731
 SY, FAT = (460.0, "7075-T6 Sy 460 MPa (rows.json)"), (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)")
 EVENT = {"shot": ("shot_190gr_1520N_flush", "shot_peak", "cable 1520 N, direction [0.753, 0.658], the design shot (190 gr, limb E 37)", FAT),
@@ -53,9 +53,7 @@ def entries():
         where = f"KNOB-B-CHECK's contact solve of bar, knob and screw (docs/cad/{TASK}/knob_solve.py {n}; {dens})"
         knob = dict(c, body=1, allowable_MPa=SY[0], allowable_name=SY[1], source=f"{where}. Groove floor D16.6, the one in his CAD: {spot['knob'][0][0]:.0f} MPa" + (f"; the largest knob, D19.0, reads {jt['knob']['dry_MPa']['largest, fine']:.0f}, which is the one judged (u {jt['knob']['at_N_MPa'][1][1] / 460:.2f})" if n == "dry" else "")
                     + ". Judged on yield: most of it is the screw's steady squeeze; over 25 000 shots " + f"u {jt['knob_fatigue']['at_N_MPa'][0][1] / 338:.2f} (Effort row cableknob_b_fatigue)")
-        screw = dict(c, body=2, allowable_MPa=940.0, allowable_name="10.9 yield 940 MPa (ISO 898-1, assumed)", source=f"{where}: {spot['screw'][0][0]:.0f} MPa. Thread as a D5.06 core glued to the knob, hex socket not in the model")
-        for p, q in (("CableKnob", knob), (SCREW, screw)):
-            out += [{"part": p + "#1", **q}, {"part": p + "#2", "mirror_y": True, "mirror_y0": -0.05, **q}]
+        out += [{"part": "CableKnob#1", **knob}, {"part": "CableKnob#2", "mirror_y": True, "mirror_y0": -0.05, **knob}]
     MAN.write_text(json.dumps({"supersedes": sup, "entries": out}, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(len(out), "entries,", len(sup), "superseded;", len(twin.manifest_entries()), "in all")
 
@@ -75,8 +73,7 @@ def archive():
 
 
 def shapes():
-    note = {"Tensioner": f"solved on docs/cad/{TASK}/steps/Tensioner.step, the saved part", "CableKnob": "solved on KNOB-B-CHECK's knob, groove floor D16.6, the shape the saved part was drawn from (docs/cad/KNOB-B-CAD)",
-            SCREW: "solved on KNOB-B-CHECK's screw: ISO 10642 head, D5.06 core for the thread, no hex socket"}
+    note = {"Tensioner": f"solved on docs/cad/{TASK}/steps/Tensioner.step, the saved part", "CableKnob": "solved on KNOB-B-CHECK's knob, groove floor D16.6, the shape the saved part was drawn from (docs/cad/KNOB-B-CAD)"}
     mine = [(e, p) for e, p in F.targets() if p.split("#")[0] in note]
     F.write([F.make_row(e, p, mesh_set=SET, note=note[p.split("#")[0]]) for e, p in mine])
     print("\n".join(F.check()) or f"{len(F.rows())} fields: every shape is the part shown")
