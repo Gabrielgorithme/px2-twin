@@ -1,7 +1,8 @@
-# PX2: what to buy (29 December 2026)
+# PX2: what to buy (29 December 2026, cable knobs changed 1 January 2027)
 
 Counted against your CAD as saved on 29 December, 01:12, whole bow. Nothing has been bought, put in a cart or ordered.
 Paper tidied on 30 December: see "What changed on 30 December". No price or total changed.
+**1 January: the cable knobs take two small M6 screws. The M8 shoulder screws, washers and nuts are off the list** (6.24 € less in parcel H, 3.58 € less in the kit list).
 Prices include VAT. Buy from the tables on this page; the details of each line are further down, under its order.
 
 ## What to buy, per shop
@@ -9,11 +10,11 @@ Prices include VAT. Buy from the tables on this page; the details of each line a
 | Order | Shop | What | Goods | Shipping | You pay |
 |---|---|---|---|---|---|
 | B | Amazon.fr | Trigger spring P01, sear spring P02, wire 1.0 and 0.8 mm P06 P05, threadlocker C02, steel flat P42 | 79.42 | free | **79.42 €** |
-| H | visseriefixations.fr (France) | **Pins:** 1.5 x 10 (4), 2 x 24 (4), 3 x 8 (5), 3 x 10 (6), 3 x 24 (6), 3 x 32 (2), 4 x 16 (2), 4 x 24 (2), 5 x 36 (5), 8 x 18 (3), 10 x 16 (4). **Pins with a thread inside:** 6 x 20 (2), 8 x 30 (3). **Screws:** shoulder screw 10 x 12 M8 (4), M6 x 18 (4), M5 x 20 low head (5), M4 x 6 flanged (3), set screws M2.5 x 3 (10), M2.5 x 4 (5), M3 x 3 (10), M3 x 4 (5). **Clips:** 2.3 (10), 4 (10) | 27.10 | by weight, only shown at checkout | **27.10 €** + shipping |
+| H | visseriefixations.fr (France) | **Pins:** 1.5 x 10 (4), 2 x 24 (4), 3 x 8 (5), 3 x 10 (6), 3 x 24 (6), 3 x 32 (2), 4 x 16 (2), 4 x 24 (2), 5 x 36 (5), 8 x 18 (3), 10 x 16 (4). **Pins with a thread inside:** 6 x 20 (2), 8 x 30 (3). **Screws:** M6 x 18 (4), M5 x 20 low head (5), M4 x 6 flanged (3), set screws M2.5 x 3 (10), M2.5 x 4 (5), M3 x 3 (10), M3 x 4 (5). **Clips:** 2.3 (10), 4 (10) | 20.86 | by weight, only shown at checkout | **20.86 €** + shipping |
 | G | Scholz Mechanik (Germany) | Punch 6 x 100 for the cam axles P17 (1), ejector pins 3 x 100 P56 (2) and 5 x 100 P57 (2) | 57.95 | not shown | **57.95 €** + shipping |
 | I | supermagnete.fr | Block magnets 10 x 3 x 2 P55 (10), disc magnets 6 x 2 P53 (10) | 8.90 | 6.90 | **26.90 €**: the shop wants at least 20 of goods |
 | F | filament2print.com (Spain) | Flexfill 98A filament P40 (1 spool) | 26.26 | not read | **26.26 €** + shipping |
-| | **Total** | | 199.63 | | **217.63 € + shipping of H, G and F** |
+| | **Total** | | 193.39 | | **211.39 € + shipping of H, G and F** |
 
 **Also needed, but no price could be read, so not in the total:**
 
@@ -23,11 +24,12 @@ Prices include VAT. Buy from the tables on this page; the details of each line a
 | E | norelem.fr (France) | Drill bush 4 x 7 x 8 P36 (2), for the sear roller |
 | - | no shop fixed yet | Safety bolt: steel tube 4 x 1 P28, M2.5 threaded rod P29 |
 | - | Tyma (Czech Republic) | [PTFE glass-cloth tape with glue](https://www.tyma.eu/products/tfs-25-59-490-0-25-122-mm-self-adhesive/), 0.25 x 122 mm, 1 m (P60), for the carriage: 11.52 €, shipping to France not shown. Replaces the four W300 plastic sheets: don't buy those |
+| - | no shop fixed yet | **Cable knob screws: M6 x 10 countersunk, hex socket, ISO 10642, 10.9 or 12.9, fully threaded (P59): buy 4.** A standard size, sold by several shops; no French page read yet |
 | - | no price read | 7075-T6 plate, 12 mm, 100 x 100 (P45), for the four limb holders. Its size is final, ready to buy |
 | - | not sourced | **Folding handle:** 7075-T6 plate (P44, P46), a 7075-T6 **block** for the piece behind the bow (P61), 6061-T6 plate 16 mm for the two body halves (P62), walnut (P47) |
 | - | not sourced | **Look in your box first, not listed before:** the bow's own metal (P63, P64), limbs (P65), rod for the bolts (P66), string cord (P67), slider pads (P68), TPU for the limb cushions (P69). Details in "Not listed before" |
 
-**From your kits:** 19 kinds of screws, nuts and washers, list "Screws from your kits" below. If you had none of them: 10.36 €, of which 7.02 € in the same parcel H.
+**From your kits:** 17 kinds of screws, nuts and washers, list "Screws from your kits" below. If you had none of them: 6.78 €, in the same parcel H.
 
 **Tools** (`TOOLS_LIST.md`): 147.67 € for all eight, 69.21 € for the three you can't skip.
 
@@ -37,6 +39,12 @@ Prices include VAT. Buy from the tables on this page; the details of each line a
 |---|---|---|
 | P52 | Two small springs for the handle's key | Not chosen yet. The push asked for (about 20 N together) is enough: 9 to 17 times the drag (hand calculation, inputs assumed; HANDLE-KEY-SEAT) |
 | T11 | Long 4 mm end mill | Its size is settled, but you only need it when you machine the handle |
+
+## What changed on 1 January
+
+- **Cable knobs (Gabriel's pick of 31 December, in the CAD since 1 January):** out are the shoulder screws (P59 before), the large washers (K23) and the M8 nuts (K32). In are two M6 x 10 countersunk screws, one from below in each knob: 4 N·m.
+- **The knobs' metal is now over 10 mm thick, so 12** (P63): the knob has a spigot under it and is 9.9 tall in all. Before, 6 was enough.
+- No new price: the M6 x 10 has none yet.
 
 ## What changed on 30 December
 
@@ -54,7 +62,7 @@ Only the paper: nothing bought, no price read, no total changed.
 
 - **Order C (Schraubenluchs, 66.76 € with 20 € of assumed shipping) is gone.** It sold packs of 500 and 100. The same hardened pins come singly in parcel H, most of them at their length, so there is less to cut.
 - **P11 and P21 (2 and 1.5 mm pins) moved from Amazon.fr to parcel H**: 1.12 € instead of 14.80 €.
-- **The knobs' shoulder screw costs 1.56 € in parcel H**, not 38.11 € for ten. New line P59.
+- The knobs' shoulder screw (P59) was priced here; gone on 1 January.
 - **Handle's bow piece: M6 x 18 for the outer two screws, M6 x 20 in the middle.** A bought M6 x 20 can touch the bottom of the outer holes. So in the CAD since 29 December.
 - **Set screws of the long links: M2.5 x 4**, not x 5.
 - **Out:** P07 and P41 (not needed since 20 December), H01 (sleeves for the old wooden handle), the plastic spacers.
@@ -96,12 +104,11 @@ All pins are ground to m6 and hardened; for the 6 x 20 and 8 x 30 the page does 
 | P43 | **Dowel Ø10 x 16 hardened, cut to 12 (rear limb holder)** | One per rear limb holder, in place of its middle M4: it carries the pull of the limbs into the riser, so the two screws only clamp. | 10 m6 x 16, hardened and ground (DIN 6325 / ISO 8734). Cut to 12 +-0.1: cut-off wheel, wet, short touches so the steel stays cool; square the cut end on a diamond plate and break its edge 0.3 mm. Goes in the riser with Loctite 641 (C01), the MAKER'S end in the riser, the CUT end outside, 0.5 mm out of the holder's outer face. Hole: 9.8 through holder and riser together, reamed 10 H7 (T01). | 2 / 4 | [page](https://www.visseriefixations.fr/goupilles/goupille-cylindrique-rectifiee-m6/acier-din-6325/goupille-cylindrique-rectifiee-m6-10x16-acier-trempe-din-6325.html) | per piece, 0.62 each; page read 12-29: marked available, no number shown | 2.48 |
 | P51 | **Dowel Ø6 x 20 hardened with an M4 thread inside (lever pin)** | The lever turns on it; the M4 flange screw holds the lever and pulls the pin out again. | 6 m6 x 20, M4 inner thread, DIN 7979 form D / ISO 8735. | 1 / 2 | [page](https://www.visseriefixations.fr/goupilles/goupille-cylindrique-taraudee-din-7979/acier/goupille-cylindrique-taraudee-m6-6x20-acier-din-7979d.html) | per piece, 0.43 each; page read 12-29: 1,160 available within 10 days | 0.86 |
 | P49 | **Dowel Ø8 x 30 hardened with M5 pull thread (hinge pins B0 and B, HandlePinLong)** | Pins of the long links; flats ground for the set screws. | 8 m6 x 30, hardened and ground, M5 thread at one end, DIN 7979 D (8 x 28 DIN 6325 until 12-28). Grind the flats by hand (garage work). | 2 / 3 | [page](https://www.visseriefixations.fr/goupilles/goupille-cylindrique-taraudee-din-7979/acier/goupille-cylindrique-taraudee-m6-8x30-acier-din-7979d.html) | per piece, 0.48 each; page read 12-29: 520 available within 10 days | 1.44 |
-| P59 | **Shoulder screw Ø10 x 12, M8, 12.9 black (cable knobs, K17)** | They hold the two cable knobs on the Tensioner. No kit has them. Two new ones after any dry fire. | ISO 7379, shoulder 10 x 12, thread M8, 12.9 black. 10 N·m on the nut (see Assembly notes) | 2 / 4 (2 for after a dry fire) | [page](https://www.visseriefixations.fr/vis-a-six-pans-creux/tete-cylindrique-hexagonale-creuse-a-epaulement/tchc-a-epaulement-acier-12-9-noir-iso-7379/vis-epaulee-10x12-m8-acier-12-9-noir-iso-7379.html) | per piece, 1.56 each; 90 available within 10 days | 6.24 |
 | F07 | **M6 screws of the handle's bow piece: M6x18 (outer two), M6x20 (middle)** | They hold the bow piece of the folding handle on the bow body. The M6x18 go outside, the M6x20 in the middle: don't swap them. | ISO 4762 / DIN 912, 12.9 black: M6x18 x2, M6x20 x1 | 2 + 1 / 4 of M6x18 (M6x20 from your kits) | [page](https://www.visseriefixations.fr/vis-a-six-pans-creux/tete-cylindrique-hexagonale-creuse/acier-12-9-noir/tchc-acier-12-9-noir-filetage-total-din-912/tchc-m6x18-acier-12-9-noir-ef-din-912.html) | per piece, 0.14 each; 8,018 available within 10 days | 0.56 |
 | F08 | **Small screws of the folding handle** | Three M5 clamp the two grip halves; nine set screws hold the hinge pins; one M4 holds the lever. | M5x20 low head DIN 7984 x3 (goes 5.6 mm into the thread, hole now 7.8 deep); set screws, flat end, DIN 913 45H black: M2.5x3 x4, M2.5x4 x2, M3x3 x2, M3x4 x1 (HANDLE-EASY-CAD 12-28; they replace M3x3 x4 and M3x5 x2); M4x6 flanged button head ISO 7380-2 x1 | 13 / 38, spares included | [page 1](https://www.visseriefixations.fr/vis-a-six-pans-creux/sans-tete-hexagonale-creuse/bout-plat/sthc-bout-plat-acier-14-9-noir-din-913/sthc-plat-m2-5x3-noir-din-913.html), [page 2](https://www.visseriefixations.fr/vis-a-six-pans-creux/sans-tete-hexagonale-creuse/bout-plat/sthc-bout-plat-acier-14-9-noir-din-913/sthc-plat-m2-5x4-noir-din-913.html), [page 3](https://www.visseriefixations.fr/vis-a-six-pans-creux/sans-tete-hexagonale-creuse/bout-plat/sthc-bout-plat-acier-14-9-noir-din-913/sthc-plat-m3x3-noir-din-913.html), [page 4](https://www.visseriefixations.fr/vis-a-six-pans-creux/sans-tete-hexagonale-creuse/bout-plat/sthc-bout-plat-acier-14-9-noir-din-913/sthc-plat-m3x4-noir-din-913.html), [page 5](https://www.visseriefixations.fr/vis-a-six-pans-creux/tete-cylindrique-hexagonale-creuse-avec-tete-basse/vis-a-tete-cylindrique-hexagonale-creuse-tete-basse-acier-10-9-noir-filetage-total-din-7984/tchc-tete-basse-m5x20-acier-10-9-noir-ef-din-7984.html), [page 6](https://www.visseriefixations.fr/vis-a-six-pans-creux/tete-bombee-hexagonale-creuse-a-embase/tbhc-a-embase-acier-10-9-noir/tbhc-embase-m4x6-acier-10-9-noir.html) | per piece: M2.5x3 0.28, M2.5x4 0.31, M3x3 0.05, M3x4 0.05, M5x20 low head 0.43 (10.9 black), M4x6 flanged 0.10 (10.9 black); all marked available | 7.55 |
 | P58 | **E-clips DIN 6799, 2.3 and 4** | Hold the two carriage pins on the right. | DIN 6799 size 2.3 (3 mm pin) and 4 (5 mm pin) | 1 + 1 / 10 + 10 | [page 1](https://www.visseriefixations.fr/circlips/collier-d-epaulement/acier-noir/collier-d-epaulement-0-2-3-pour-arbre-0-3-a-4-acier-din-6799-95396-95396.html), [page 2](https://www.visseriefixations.fr/circlips/collier-d-epaulement/acier-noir/collier-d-epaulement-pour-arbre-0-5-a-0-7-noir-din-6799-52269-52269.html) | per piece; 8,800 and 15,440 available within 10 days | 0.70 |
 
-Total: **27.10 €** + shipping (not read).
+Total: **20.86 €** + shipping (not read).
 
 ## Order G: Scholz Mechanik (Germany): cam axles and carriage pins
 
@@ -204,7 +211,8 @@ No price read for any of these, so none is in the total. I don't know what you a
 
 | ID | Part | What it is for | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
 |---|---|---|---|---|---|---|---|
-| P63 | **The bow's own 7075-T6 plate** | Every 7075 part of the bow except the rear limb holders (P45). | Thickness, with the parts: 2 (outer body plates); 3 (rear spacer plates, release block, bolt hold arm); 4 (middle body plates); over 6.10, or 8 (carriage plates: measure first); 6 (trigger halves, cable knobs); 8 (the lever's middle arms); 10 (cams, carriage spacer); 12 (sear); 15 (lever arms, riser halves, Tensioner); 20 (limb tip clamps, four blocks of 20 x 20 x 35). The front limb holders come out of P45's offcut, the stop bolt's two small bushes out of any offcut of 7 or more. Thicknesses: docs/mfg/CUT_GATE.md, assumed from the part's size. | 1 set / what your box lacks | - | - | not read |
+| P59 | **Countersunk screw M6 x 10, 10.9 or 12.9 (cable knobs, K17)** | They hold the two cable knobs on the Tensioner, from below. Two new ones after any dry fire. | ISO 10642 (DIN 7991), hex socket, 90 degree head, fully threaded. 4 N·m (see Assembly notes). Each one is tried by hand before fitting | 2 / 4 (2 for after a dry fire) | - | - | not read |
+| P63 | **The bow's own 7075-T6 plate** | Every 7075 part of the bow except the rear limb holders (P45). | Thickness, with the parts: 2 (outer body plates); 3 (rear spacer plates, release block, bolt hold arm); 4 (middle body plates); over 6.10, or 8 (carriage plates: measure first); 6 (trigger halves); 8 (the lever's middle arms); over 10, so 12 (cable knobs, 9.9 tall with their spigot); 10 (cams, carriage spacer); 12 (sear); 15 (lever arms, riser halves, Tensioner); 20 (limb tip clamps, four blocks of 20 x 20 x 35). The front limb holders come out of P45's offcut, the stop bolt's two small bushes out of any offcut of 7 or more. Thicknesses: docs/mfg/CUT_GATE.md, assumed from the part's size. | 1 set / what your box lacks | - | - | not read |
 | P64 | **The bow's own 6061-T6, and one piece of 5052 sheet** | The softer metal of the bow. | 6061: 3 (front spacers), 8 (front lock), 10 (bolt guide, riser clamp, the lever's hand bar), 25 (the four limb posts). 5052 sheet 2.5: the bolt hold bracket, bent. Thicknesses: docs/mfg/CUT_GATE.md, assumed from the part's size. | 1 set / what your box lacks | - | - | not read |
 | P65 | **Limbs, glass strip 30 x 5** | The bow's four springs. | Glass fibre strip 30 x 5 with full round edges (R2.5). Square edges do not go into the tip clamps. Same section as the 30 x 5 blank measured on 9 December. Length: read it in the CAD. | 4 / what your box lacks | - | - | not read |
 | P66 | **Rod for the bolts, 5 mm** | The shaft of the bolts; the vanes are printed. | Ø5 solid rod, about 200 long per bolt. The metal sets the weight: titanium grade 5, 193.3 long, gives the 250 grain bolt drawn in the CAD (metal assumed). The 190 grain bolt has no drawing yet, so no metal or length for it here. | per bolt / what your box lacks | - | - | not read |
@@ -234,9 +242,7 @@ Not in the total. The same rows are in `screws_from_kits.csv`. The screws are bl
 | K14 | M4 x 12 | countersunk ISO 10642 | 10.9 or better | 2 | Hold the tensioner on the riser lip (HANDLES: margin 2.16 in 12.9, about 1.8 in 10.9, 1.26 in 8.8: never 8.8) | 0.24 (order H, 4 at 0.06) |
 | K15 | M4 nut | ISO 4032 | 8 or better | 1 nut | With the M4 x 30 | 0.06 ([page](https://www.visseriefixations.fr/ecrous/ecrous-hexagonaux/ecrou-hexagonal-hu/ecrou-hu-acier-brut-din-934/ecrou-hu-acier-brut-classe-8-din-934.html)) |
 | K16 | M5 x 50 | socket head ISO 4762 | 12.9 (check the head marking) | 2 | Limb posts: 4.5 N·m, dry or with threadlocker, never oiled | 0.72 ([page](https://www.visseriefixations.fr/vis-a-six-pans-creux/tete-cylindrique-hexagonale-creuse/acier-12-9-noir/tchc-acier-12-9-noir-filetage-partiel-din-912/tchc-m5x50-acier-12-9-noir-pf-din-912.html)) |
-| K17 | Ø10 x 12 shoulder, M8 x 13 thread | shoulder screw ISO 7379, head Ø16 x 7 | 12.9 only | 2 | Cable knobs on the Tensioner (replaces the M6 x 20 countersunk). TIGHTEN 10 N·m on the nut, the head held with its hex key, thread dry or with a drop of threadlocker (C02) (5.2 to 7.8 kN, K 0.16-0.24 assumed). Fit two new ones after any dry fire (Gabriel 12-22) and check the knobs | counted: P59 |
-| K23 | M8 large washer 8.4 x 24 x 2 | ISO 7093-1 | 200 HV | 2 | With the K17 screws, under the nut. New ones with the new screws after a dry fire | 3.34 ([page](https://www.tdi.fr/product/rondelle-plate-serie-large-l-iso-7093-8mm-acier-200-hv-zingue-ecotri-1)) |
-| K32 | M8 nut | ISO 4032 | 8 or better | 2 nuts | On the K17 screws, over the large washer (K23). New ones after a dry fire | 0.24 ([page](https://www.visseriefixations.fr/ecrous/ecrous-hexagonaux/ecrou-hexagonal-hu/ecrou-hu-acier-brut-din-934/ecrou-hu-acier-brut-classe-8-din-934.html)) |
+| K17 | M6 x 10 | countersunk ISO 10642 (DIN 7991), fully threaded | 10.9 or 12.9 | 2 | Cable knobs, from below, head inside the bar. TIGHTEN 4 N·m (4 mm hex key) with a drop of blue threadlocker (C02). Try each screw by hand first: string sheet, section 6. Fit two new ones after any dry fire (Gabriel 12-22) and check the knobs | counted: P59 |
 | K18 | M6 x 20 | socket head ISO 4762 | 12.9 black (10.9 will do) | 1 | Bow piece of the folding handle on the bow body: the middle screw | 0.24 ([page](https://www.visseriefixations.fr/vis-a-six-pans-creux/tete-cylindrique-hexagonale-creuse/acier-12-9-noir/tchc-acier-12-9-noir-filetage-total-din-912/tchc-m6x20-acier-12-9-noir-ef-din-912.html)) |
 | K31 | M6 x 18 | socket head ISO 4762 | 12.9 black | 2 | Bow piece of the folding handle on the bow body: the outer two screws | counted: F07 |
 | K24 | M5 x 20 | low head DIN 7984 | 10.9 black at order H | 3 | Clamp the two grip halves of the folding handle (length final: 5.6 mm into the thread) | counted: F08 |
@@ -246,7 +252,7 @@ Not in the total. The same rows are in `screws_from_kits.csv`. The screws are bl
 | K28 | M2.5 x 3 | set screw, flat end, ISO 4026 / DIN 913 | 45H black, not stainless | 4 | Long links of the folding handle: pin B0 (2), and the lock screws on top at pin B (2), with threadlocker (C02). | counted: F08 |
 | K29 | M2.5 x 4 | set screw, flat end, ISO 4026 / DIN 913 | 45H black, not stainless | 2 | Long links of the folding handle: pin B, with threadlocker (C02). | counted: F08 |
 
-All priced lines together: **10.36 €**: 7.02 € in parcel H and 3.34 € for K23 (TDI, its packing and shipping not read).
+All priced lines together: **6.78 €**, all in parcel H.
 
 **K14, M4 x 12 countersunk:** 10.9 is enough: about 1.8 of margin in the worst dry fire (hand calculation), and it comes singly in parcel H. 12.9 is fine too if your kits have it. 8.8 (1.26) is not.
 
@@ -306,10 +312,10 @@ A hacksaw won't cut it.
   `docs/trigger_hw/bench_sheet.md` section 3 (30.3° and 39.1° down at offset 0.20; 26.0° and 33.3° at 0.23; 36.4° and
   45° at 0.17, where 45° stops the rest at -0.95°).
 
-- **CableKnob shoulder screw Ø10 x 12, M8, 12.9 (K17), both knobs:** **10 N·m on the nut** (13 mm spanner), the screw's head held with its hex key; about 6.8 kg
-  pulled 150 mm out on the spanner. Thread dry or with a drop of blue threadlocker (C02), no grease. The large washer (K23) goes under the nut. It gives 5.2 to
-  7.8 kN of clamp (K 0.16-0.24 assumed). The hole holds the knob, the clamp only keeps the joint quiet (MOUNT-TAKEUP).
-- **After any dry fire:** fit two new knob screws (Gabriel 12-22, said of the old M6 that bent; this one is simulated at u 0.71 in a dry fire). **Check the knob:**
+- **Cable knob fit, for every knob ever made:** the spigot is cut to its own hole with **0.02 mm of play at most** on the diameter. Creep up on it 0.01 at a time and try it in the hole; it must slide in by light finger pressure and not rock.
+  Dropping in by its own weight or clicking from side to side is too loose: make it again. In a dry fire the largest knob reads u 0.80 at 0.02 and 0.91 at 0.03; the smallest yields at one thread at 0.06 (simulated, KNOB-B-CHECK). Step by step: string sheet, section 4.
+- **Cable knob screw M6 x 10 (K17), both knobs:** **4 N·m** from below, 4 mm hex key, with a drop of blue threadlocker (C02), no grease. Its head ends inside the bar. Try each bought screw by hand first (string sheet, section 6).
+- **After any dry fire:** fit two new knob screws (Gabriel 12-22, said of the old M6 that bent; this one is simulated at u 0.54 in a dry fire). **Check the knob:**
   a raised burr, a crack or an oval bore means a new knob. Check the cams too.
   **Check the four limb clamps:** take both limb tips off (string sheet, section 8). The axle must slide out of both clamps by hand;
   a small dent where it presses is expected; a crack, or an axle that sticks, means a new clamp.
@@ -348,7 +354,7 @@ A hacksaw won't cut it.
 | S9 | P36 sear roller (SEAR-BUSH; replaces the old S9, the needle grinding) | A stock DIN 179 A 4 x 7 x 8 drill bush cut to 6.0 ± 0.1: hold it in a vice with a wet rag, cut it with a thin (0.8-1 mm) cut-off wheel about 6.1 from one end, square the cut face on a diamond plate until the calipers read 5.9-6.1 over the whole face, break both outer edges (about 0.3). The OD and the bore are not touched. The P23 needles (Ø1 x 5.8) are used as bought | Garage work as DESIGN_LOCK's hobby-hardware rule allows (cut-off wheel, diamond plate, ±0.1, one part). Uncut, the 8.0 bush is wider than the 7.0 release block: its contact would end on the block's edges and the trigger halves would need a relief (SEAR-BUSH layout L1). Cut to 6.0 it sits between the sear cheeks with no washers (since 28 December the cheeks are thicker there and guide it themselves: SMALL-PARTS), and loads the block like today's roller | the sear's cheeks carry the axle, the centre plate's fork goes, lobe trim extended (SEAR-BUSH) |
 | S8 | P11, P21, P22 dowels | **Changed 29 December:** hardened steel DIN 6325 like all the others, no longer stainless 1.4034 | harder than the stainless ones: 550-650 HV against 460-560 HV (assumed from the standards) | none |
 | S10 | C01 retaining compound | **Loctite 641** (10 ml, medium strength, removable) instead of 648 / 638 (TRIG-REVIEW-CHK) | the bond carries no load (metal does, DESIGN_LOCK 3); it stops pins turning and walking: 641 derated to 2.4 MPa gives about 0.27 N·m and 180 N per pin against 0.30 N·m of friction at 600 N (a pin that turns only wears its hole) and grams of axial load. 648/638 need about 250 °C to release, bad for 7075-T6, and would lock the release block in | none |
-| S11 | C02 threadlocker | generic medium (blue) threadlocker, INBUS 20 g, instead of Loctite 243 | same class as 243; it locks the hold arm's stop screw, the eccentric bushes and the CableKnob M6 screws, now M8 at 10 N·m, thread dry or with a drop of it (MOUNT-TAKEUP; was M6) | none |
+| S11 | C02 threadlocker | generic medium (blue) threadlocker, INBUS 20 g, instead of Loctite 243 | same class as 243; it locks the hold arm's stop screw, the eccentric bushes and the two cable knob M6 screws (4 N·m) | none |
 
 **S1 acceptance (P01, do this before fitting the spring): by force, on a kitchen scale (TRIG-REVIEW-CHK).**
 Counting coils does not fix the force: the 68.1/n rate assumes wire of exactly 0.70 and OD 4.00, and 0.02 mm of wire
@@ -436,7 +442,7 @@ Nothing ordered. The handle is in the CAD since 12-27, but its grip halves are b
 - **Changed 12-28 (HANDLE-MILL-PLAN): the pin screws of the links.** All with a flat end, in black 45H steel, not stainless. M2.5 x 3 (4) and M2.5 x 5 (2) for the long links, M3 x 3 (2) and M3 x 4 (1) for the short one.
   The M2.5 ones are rarely in kits: buy 10 of each for spares, price to look up. The two long pins (P49) become 8 x 30 with an M5 thread in one end (ISO 8735), price to look up.
 
-### What changed for the cable knobs (MOUNT-TAKEUP, 12-26)
+### What changed for the cable knobs (MOUNT-TAKEUP, 12-26; replaced on 1 January by the M6 x 10, see the top)
 
 The stronger cable mount in the CAD takes a thicker screw, and since Gabriel's "Yes, round hole" (12-26) the knob sits in a plain hole. Nothing ordered.
 - **K17 is now a stock shoulder screw, Ø10 x 12 with M8 thread, 12.9**, 2 needed, instead of the M6 x 20 countersunk. Seen at
