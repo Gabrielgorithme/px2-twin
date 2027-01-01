@@ -17,6 +17,11 @@ Gabriel, 1 January 2027, 13:21, to the picture with the whole change (today agai
 6. Lists: the strip in the print list, the two hand-drilled 2 mm holes and the glue in the assembly steps, the 2 mm flat cutter's pockets in the milling notes of the grip halves.
 7. One picture from SolidWorks: before / after from the views he approved (`docs/cards/HANDLE-REAR-LOOK_final.png`), plus the front.
 
+## From HANDLE-REAR-LOOK's audit (1 January)
+- The side woods' target solids exist only in scratch: first copy `HandleWoodLeft.step` and `HandleWoodRight.step` into `docs/handles/rear/step/` and commit them.
+- Key's slot: a 0.03 mm step is inside what his mill does. Measure the saved flanks (one plane, no step above the lip), and write in the milling notes of both grip halves: each flank in one pass, same set-up, no proud step above the lip. If a small relief above the lip (metal set back 0.1 to 0.2, never proud) makes the slot safe against such a step, draw it and say so.
+- The strip is unproven (9 N is a hand estimate, walls 0.33 to 0.5): in the assembly steps, print and try one strip before the two 2 mm holes are drilled, and before the halves are cut if possible.
+
 ## Done when
 The acceptance lines hold.
 
