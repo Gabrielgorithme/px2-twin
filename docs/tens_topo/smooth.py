@@ -14,9 +14,9 @@ from docs.tens_topo import tip as T
 
 OUT = B.G.REPO / "scratch/tens_topo/smooth"
 # pitch: knots; grid: samples; lam: fairness; band: mm left out along the outline, where the mesh rolls over its edge; fair: outline's allowed mean distance; edge: break of the edges; flats: heights that stay planes
-SET = dict(steep=2.5, rim=2.0, pitch=1.5, grid=0.3, lam=0.05, band=0.4, fair=0.08, edge=0.7, flats=(9.0, 17.9, 19.0, 23.0), snap=0.06, bore=8.4, back=0.0, whole=0, hand=1)
-STL = B.HERE / "whole/fusion"                                     # the whole-bar study's outcomes: any <name>.stl there is a shape
-SHAPES = {p.stem: dict(stl=f"whole/fusion/{p.name}", whole=1) for p in sorted(STL.glob("*.stl"))} | {"tip": dict(stl="tip/fusion/tip_02_3axis_7075_it18.stl"), "first": dict(stl="fusion/outcome_02_3axis_7075_it19.stl", whole=1, bore=9.6)}
+SET = dict(steep=2.5, rim=2.0, pitch=1.5, grid=0.3, lam=0.05, band=0.4, fair=0.08, edge=0.7, flats=(9.0, 17.9, 19.0, 23.0), snap=0.06, bore=8.4, seat=0.0, root=0.0, back=0.0, whole=0, hand=1)
+STL = B.HERE / "whole/fusion"                                     # the whole-bar study's outcomes: any <name>.stl there is a shape; whole/local holds our own optimiser's
+SHAPES = {p.stem: dict(stl=p.relative_to(B.HERE).as_posix(), whole=1, clear=p.parent.name == "local", **(dict(seat=11.0) if p.parent.name == "local" else {})) for p in (*sorted(STL.glob("*.stl")), *sorted((B.HERE / "whole/local").glob("*.stl")))} | {"tip": dict(stl="tip/fusion/tip_02_3axis_7075_it18.stl"), "first": dict(stl="fusion/outcome_02_3axis_7075_it19.stl", whole=1, bore=9.6)}
 
 
 def basis(x, a, b, n):
@@ -77,6 +77,9 @@ def surface(xy, z, g, box, w):
     G = np.stack(np.meshgrid([tx[i + 1:i + 4].mean() for i in range(kx)], [ty[i + 1:i + 4].mean() for i in range(ky)], indexing="ij"), -1)
     from scipy.spatial import cKDTree
     t = cKDTree(xy)
+    for c in ((B.S[0], B.S[1]), (B.S[0], 2 * B.YM - B.S[1])) if g["seat"] and z.mean() > 15 else ():
+        k = (np.hypot(G[..., 0] - c[0], G[..., 1] - c[1]) < g["seat"]) & (np.abs(C - 19) < 0.5)
+        C[k] = 19.0
     for f in g["flats"]:                                         # a control point whose whole neighbourhood in the mesh is flat at f lies on f: true plane there, run into smoothly
         flat = np.abs(z - f) < g["snap"]
         for i, j in np.argwhere(np.abs(C - f) < 0.4):
@@ -110,6 +113,53 @@ def eased(z, shape, g, sign):
                 q[max(i, 0):shape[0] + min(i, 0), max(j, 0):shape[1] + min(j, 0)] = a[max(-i, 0):shape[0] + min(-i, 0), max(-j, 0):shape[1] + min(-j, 0)]
                 np.minimum(o, q + g["steep"] * d * g["grid"], out=o)
     return sign * np.where(np.isfinite(a), o, a).ravel()
+
+
+def clear(lo, hi, xy, shape, g, gap=0.45):
+    """The underside kept over the parts in the middle of the bow: metal beside them is taken away down a slope of `steep`, or the easing would fill their room. Their own gaps are in the body already."""
+    from docs.tens_topo import check as C
+    old, B.STEP = B.STEP, B.HERE / "whole/step"
+    try:
+        m = C.surface("nogo_bow_body")
+    finally:
+        B.STEP = old
+    k = np.flatnonzero(np.isfinite(lo) & (xy[:, 0] > B.CUT))
+    p, i, _ = m.ray.intersects_location(np.c_[xy[k], np.zeros(len(k))], np.tile([0, 0, 1.0], (len(k), 1)))
+    ok = p[:, 2] < hi[k][i] - 1.5                                # what lies under the metal, not beside it
+    top = np.full(len(xy), -np.inf)
+    np.maximum.at(top, k[i[ok]], p[ok, 2] + gap)
+    a = top.reshape(shape)
+    o, n = a.copy(), int(4.0 / g["grid"])
+    for i in range(-n, n + 1):
+        for j in range(-n, n + 1):
+            if 0 < (d := np.hypot(i, j)) <= n:
+                q = np.full(shape, -np.inf)
+                q[max(i, 0):shape[0] + min(i, 0), max(j, 0):shape[1] + min(j, 0)] = a[max(-i, 0):shape[0] + min(-i, 0), max(-j, 0):shape[1] + min(-j, 0)]
+                np.maximum(o, q - g["steep"] * max(0.0, d * g["grid"] - 0.6), out=o)
+    return np.where(np.isfinite(lo), np.maximum(lo, o.ravel()), lo)
+
+
+def beside(extra=0.6, root=0.0):
+    """Outline, both hands, of what stands beside the metal: the handles, and the plates and trigger parts that come up through its height. `extra`: its corners become rounds the cutter can leave, and the fairing of the outline stays out. `root`: the arm leaves the mount this much further forward of the handle, room for a round of that radius."""
+    from shapely.affinity import scale, translate
+    from shapely.ops import unary_union
+
+    from docs.tens_topo import check as C
+    from docs.tens_topo import room as R
+    old, zs, v = B.STEP, R.ZS, []
+    B.STEP = B.HERE / "whole/step"
+    try:
+        for n, z in (("nogo_bow_body", [20.03, 21.53, 22.53]), ("nogo_rear_left", [9.53, 12.03, 13.53, 15.03, 17.03, 19.03, 21.53, 22.53])):
+            R.ZS = np.array(z)
+            m = C.surface(n)
+            v.append(unary_union(list(R.level(m.vertices, m.faces).values())).buffer(extra))
+            if "rear" in n and root:
+                from shapely.geometry import box as shbox
+                v.append(unary_union([translate(v[-1].simplify(0.02), q) for q in np.arange(0, root + 0.1, 0.2)]).intersection(shbox(-300, B.YM + 10.55, 0, 100)))
+    finally:
+        B.STEP, R.ZS = old, zs
+    v = unary_union(v)
+    return v.union(scale(v, 1, -1, origin=(0, B.YM)))
 
 
 def row_kron(a, b):
@@ -332,6 +382,7 @@ def fit(name, g):
     from shapely.affinity import scale
     from shapely.geometry import Polygon
     from shapely.geometry import box as shbox
+    from shapely.ops import unary_union
     m = trimesh.load(str(B.HERE / SHAPES[name]["stl"]))
     m.merge_vertices()
     xy, lo, hi, n, shape = heights(m, g)
@@ -342,6 +393,10 @@ def fit(name, g):
     pol = Polygon(pol.exterior, [q for q in pol.interiors if Polygon(q).area > 15 and not near(Polygon(q), 3)])      # the screws' and the knobs' holes are cut exactly afterwards
     hole = np.min([np.hypot(*(xy - k).T) for k in knobs], 0) < g["bore"]      # inside the sleeve the heights are the hole's, not the shape's: flat at 9 and 19 there
     hi[hole], lo[hole] = 19.0, 9.0
+    seat = np.min([np.hypot(*(xy - k).T) for k in knobs], 0) < g["seat"]      # the knob's foot stands here: a true plane, where the shape is within 0.5 of it
+    hi[seat & (abs(hi - 19) < 0.5)] = 19.0
+    if g.get("clear"):
+        lo = clear(lo, hi, xy, shape, g)
     rim = np.minimum(hi, 23.8) - g["rim"]
     lo = eased(np.where(np.isfinite(lo), np.minimum(lo, np.maximum(rim, 9.0)), lo), shape, g, 1)
     hi = eased(hi, shape, g, -1)
@@ -375,6 +430,13 @@ def fit(name, g):
         pol = side.buffer(0.02).union(scale(side, 1, -1, origin=(0, B.YM)).buffer(0.02))
     box = [(m.bounds[0, i] - 3, m.bounds[1, i] + 3) for i in (0, 1)]
     r = dict(lo=surface(xy[ok], lo[ok], g, box, firm[ok] * upright(xy[ok], lo[ok])), hi=surface(xy[ok], hi[ok], g, box, firm[ok] * upright(xy[ok], hi[ok])))
+    if g.get("clear"):
+        mount = pol.intersection(shbox(-300, -60, B.CUT, 60))
+        pol = pol.difference(beside(root=g["root"])).union(mount.buffer(0.01)).buffer(-0.5).buffer(0.5)
+        if g["root"]:
+            corner = unary_union([shbox(B.CUT - 1, q, B.CUT + 2 * g["root"] + 3, q + 12) for q in (B.YM + 8.55, B.YM - 20.55)])
+            pol = pol.union(pol.buffer(g["root"], quad_segs=32).buffer(-g["root"], quad_segs=32).intersection(corner)).buffer(0.02)
+        pol = max(getattr(pol, "geoms", [pol]), key=lambda q: q.area)
     R = [fair_ring(q, g) for q in (pol.exterior, *pol.interiors)]
     r["rings"] = [c for c, _ in R]
     for k in ("lo", "hi"):
