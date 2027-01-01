@@ -49,7 +49,7 @@ def half(gmsh, shape):
 
 
 def spots(shape, f):
-    return [dict(at=list(a), r=r, h=h1 if f else h0) for a, r, h0, h1 in HOT["tie" if shape == "open" else shape if shape in HOT else "slim"]]
+    return [dict(at=list(a), r=r, h=h1 if f else h0) for a, r, h0, h1 in HOT[shape if shape in HOT else "slim" if shape.startswith("slim") else "tie"]]
 
 
 def save(kind, name, v):

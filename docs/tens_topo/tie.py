@@ -21,6 +21,9 @@ W = np.array([-U[1], U[0]])
 ENDS = {"drop": dict(s1=5.0, t1=11.5, t2=9.0, end=[(3.0, "rear", 12.0), (22.0, 0.0, 4.5), (1.5, -13.6, 12.0), (-16.0, "front", 30.0)]),
         "facet": dict(s1=5.0, t1=11.5, t2=9.0, end=[(0.0, "rear", 5.0), (13.5, 7.8, 3.0), (13.5, -7.8, 3.0), (0.5, -13.2, 5.0), (-16.0, "front", 30.0)]),
         "horn": dict(s1=5.0, step=18.0, tip=-208.1, t1=11.3, t2=11.3, rf=7.0, end=[(7.0, "rear", 13.0), (22.0, "front", 3.5)])}
+BLADE = dict(s1=5.0, t1=12.5, t2=12.5, root=(-209.5, 5.6), rr=1.6, tie=3.2, rf=5.0, step=16.0, ch=1.6, wch=0.6, lean=33.0, r1=6.0, r2=6.0)
+ENDS |= {"blade": dict(BLADE, cuts=[("mount", 13.5, 5.0), ("bridge", 15.5, 4.0)], last=5.0),
+         "chisel": dict(BLADE, cuts=[("other arm", 14.0, 5.0)], last=5.0)}
 NAMES = {"tie": {}, "open": dict(nose=13.5, root=(-216.5, 4.0), rr=2.2, tip=-209.5, tr=1.2, t2=6.5, tie_h=4.95, tu=1.2), **ENDS}
 
 
@@ -50,7 +53,7 @@ def outline(g):
     c2 = start + (C1 - start) * g["R2"] / R1
     a, q = L.touch(c2, g["R2"], S, g["t1"], side=-1)
     d = unit(q - a)
-    if "end" in g:
+    if "end" in g or "cuts" in g:
         return pointed(g, start, c2, a, d)
     e1, k1, b1 = blend(a, d, np.array([-d[1], d[0]]), g["nose"], g["blend"])
     p, d2, n2 = front(g)
@@ -69,7 +72,21 @@ def pointed(g, start, c2, a, d):
     p, d2, _ = front(g)
     F = p + d2 * (XF - p[0]) / d2[0]
     on = lambda q, v, u: q + v * (u - (q - S) @ U) / (v @ U)  # noqa: E731
-    P = [(*(on(a, d, u) if w == "rear" else on(p, d2, u) if w == "front" else S + u * U + w * W), r) for u, w, r in g["end"]]
+    if "cuts" in g:                                                # the two arm edges run straight on; the end is the lines (direction, distance from the axis) that cut them
+        ang = lambda t: np.array([np.cos(np.radians(t)), np.sin(np.radians(t))])  # noqa: E731
+        side = {"other arm": 180.0 - np.degrees(np.arctan2(d2[1], d2[0])), "mount": 0.0, "bridge": 90.0}
+        lines = [(a, d)]
+        for t, far, _ in g["cuts"]:
+            v = ang(side[t])
+            m = np.array([-v[1], v[0]])
+            lines.append((S + far * m * np.sign(m @ U), v))
+        lines.append((p, d2))
+        P = []
+        for (q0, v0), (q1, v1), r in zip(lines, lines[1:], [c[2] for c in g["cuts"]] + [g["last"]]):
+            k = np.linalg.solve(np.array([v0, -v1]).T, q1 - q0)
+            P.append((*(q0 + k[0] * v0), r))
+    else:
+        P = [(*(on(a, d, u) if w == "rear" else on(p, d2, u) if w == "front" else S + u * U + w * W), r) for u, w, r in g["end"]]
     seg = L.rounded([(*a, 0.0), *P, (*F, g["rf"]), (XF, YM, 0.0), (XN, YM, 0.0), (XN, YS, 0.0), (XS, YS, 0.0), (*start, 0.0)])
     seg = [s for s in seg if not (np.allclose(s[1], start) and np.allclose(s[-1], a))]
     end = next(s[1] for s in seg if s[0] == "arc" and abs(s[3][0] - XF) < 1e-6)
@@ -125,7 +142,10 @@ def window(occ, g):
     p, d, _ = front(g)
     xr = XF - g["tie"]
     F = p + d * (xr - p[0]) / d[0]
-    pts = [(xr, YM - 5, 0.0), (*F, min(g["rf"], 4.0) - 1.5), (*p, g["rr"]), (g["tip"], p[1], g["tr"]), (g["tip"], YM - 5, 0.0)]
+    if "cuts" in g:                                                # a trapezoid: bridge, arm's edge, and behind it a straight edge ahead of the bolt holder's hole
+        pts = [(xr, YM - 5, 0.0), (*F, g["rr"]), (*p, g["rr"]), (p[0], YM - 5, 0.0)]
+    else:
+        pts = [(xr, YM - 5, 0.0), (*F, min(g["rf"], 4.0) - 1.5), (*p, g["rr"]), (g["tip"], p[1], g["tr"]), (g["tip"], YM - 5, 0.0)]
     ch = g["wch"]
     plain = L.prism(occ, L.rounded(pts), 0.0, TOP + 5)
     deep = L.prism(occ, L.rounded(pts), 0.0, TOP)
@@ -188,7 +208,7 @@ def body(occ, g):
     full = L.prism(occ, seg, 9.0, hi)
     if g["up"]:
         full = occ.cut(full, above(occ, g))[0]
-    full2 = occ.cut(occ.copy(full), step(occ, g, hi) if "end" in g else L.turned(occ, g["step"], 19.0, hi, g["s1"], g["s2"], g["s_lean"], hi + 1.0))[0]
+    full2 = occ.cut(occ.copy(full), step(occ, g, hi) if "end" in g or "cuts" in g else L.turned(occ, g["step"], 19.0, hi, g["s1"], g["s2"], g["s_lean"], hi + 1.0))[0]
     occ.synchronize()
     print("top step", [round(occ.getMass(*v)) for v in full2], flush=True)
     full2 = [max(full2, key=lambda v: occ.getMass(*v))]
