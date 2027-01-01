@@ -1,0 +1,366 @@
+"""TENS-TOPO: a Fusion shape for 3-axis milling as a clean smooth solid that keeps its ribs, hollows and sweeps.
+
+    python -m docs.tens_topo.smooth <name> [key=value ...]     -> scratch/tens_topo/smooth/<name>.step, .npz; measured against the mesh
+Such a shape is seen whole from above and below. So it is two height surfaces inside one outline: each a cubic spline fitted to the mesh's heights with a penalty on change of curvature, which takes out dents and facets; flat places become true planes. Outline: the mesh's from above, faired. Frame B, mm."""
+from __future__ import annotations
+
+import sys
+
+import gmsh
+import numpy as np
+
+from docs.tens_topo import build as B
+from docs.tens_topo import tip as T
+
+OUT = B.G.REPO / "scratch/tens_topo/smooth"
+# pitch: knots; grid: samples; lam: fairness; band: mm left out along the outline, where the mesh rolls over its edge; fair: outline's allowed mean distance; edge: break of the edges; flats: heights that stay planes
+SET = dict(steep=1.7, rim=3.0, pitch=1.5, grid=0.3, lam=0.01, band=0.4, fair=0.08, edge=0.8, flats=(9.0, 19.0, 23.0), snap=0.06, bore=8.4, whole=0, hand=1)
+SHAPES = {"tip": dict(stl="tip/fusion/tip_02_3axis_7075_it18.stl"), "first": dict(stl="fusion/outcome_02_3axis_7075_it19.stl", whole=1, bore=9.6)}
+
+
+def basis(x, a, b, n):
+    from scipy.interpolate import BSpline
+    t = np.r_[[a] * 3, np.linspace(a, b, n + 1), [b] * 3]
+    return BSpline.design_matrix(np.clip(x, a, b - 1e-9), t, 3).tocsr(), t
+
+
+def heights(m, g):
+    """Top and underside of the mesh over a grid: highest and lowest crossing of an upright ray."""
+    x, y = (np.arange(m.bounds[0, i] - 3, m.bounds[1, i] + 3, g["grid"]) + 0.0137 for i in (0, 1))
+    X, Y = np.meshgrid(x, y, indexing="ij")
+    o = np.c_[X.ravel(), Y.ravel(), np.full(X.size, m.bounds[0, 2] - 5)]
+    p, r, _ = m.ray.intersects_location(o, np.tile([0, 0, 1.0], (len(o), 1)))
+    lo, hi, n = np.full(len(o), np.inf), np.full(len(o), -np.inf), np.bincount(r, minlength=len(o))
+    np.minimum.at(lo, r, p[:, 2])
+    np.maximum.at(hi, r, p[:, 2])
+    return o[:, :2], lo, hi, n, X.shape
+
+
+def fair_ring(q, g):
+    """A closed line as one cubic periodic spline: evenly sampled, smoothed."""
+    from scipy.interpolate import splev, splprep
+    q = np.array(q.segmentize(0.2).coords)[:-1]
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(np.vstack([q, q[:1]]), axis=0).T))]
+    e = np.linspace(0, d[-1], int(d[-1] / 0.2), endpoint=False)
+    r = np.vstack([q, q[:1]])
+    q = np.c_[np.interp(e, d, r[:, 0]), np.interp(e, d, r[:, 1])]
+    c, _ = splprep(np.vstack([q, q[:1]]).T, s=len(q) * g["fair"] ** 2, per=True)
+    return c, np.array(splev(np.linspace(0, 1, 4 * len(q)), c)).T
+
+
+def outline(m, g):
+    """All triangles seen from above, joined. trimesh's own projection() left a slot and folded back on itself here."""
+    from shapely import buffer, polygons, union_all
+    t = m.triangles[np.abs(m.face_normals[:, 2]) > 1e-3][:, :, :2]
+    return buffer(union_all(buffer(polygons(t), 0.005, quad_segs=1)), -0.005)
+
+
+def surface(xy, z, g, box, w):
+    """Penalised fit: third differences of the control net are kept small."""
+    import scipy.sparse as sp
+    from scipy.sparse.linalg import spsolve
+    (a, b), (c, d) = box
+    nx, ny = (int(round((q - p) / g["pitch"])) for p, q in box)
+    Bx, tx = basis(xy[:, 0], a, b, nx)
+    By, ty = basis(xy[:, 1], c, d, ny)
+    A = row_kron(Bx, By)
+    kx, ky = nx + 3, ny + 3
+    D = lambda n, k: sp.csr_matrix(np.diff(np.eye(n), k, axis=0))  # noqa: E731
+    P = sp.kron(D(kx, 3).T @ D(kx, 3), sp.eye(ky)) + sp.kron(sp.eye(kx), D(ky, 3).T @ D(ky, 3)) + sp.kron(D(kx, 2).T @ D(kx, 2), D(ky, 1).T @ D(ky, 1)) + sp.kron(D(kx, 1).T @ D(kx, 1), D(ky, 2).T @ D(ky, 2))
+    Q = A.multiply(w[:, None]).tocsr()
+    k = 1 / (g["grid"] / g["pitch"]) ** 2
+    K = A.T @ Q + g["lam"] * k * P + 1e-7 * sp.eye(kx * ky)
+    C = spsolve(K.tocsc(), Q.T @ (z - z.mean())).reshape(kx, ky) + z.mean()
+    res = A @ C.ravel() - z
+    G = np.stack(np.meshgrid([tx[i + 1:i + 4].mean() for i in range(kx)], [ty[i + 1:i + 4].mean() for i in range(ky)], indexing="ij"), -1)
+    from scipy.spatial import cKDTree
+    t = cKDTree(xy)
+    for f in g["flats"]:                                         # a control point whose whole neighbourhood in the mesh is flat at f lies on f: true plane there, run into smoothly
+        flat = np.abs(z - f) < g["snap"]
+        for i, j in np.argwhere(np.abs(C - f) < 0.4):
+            k = t.query_ball_point(G[i, j], 1.0 * g["pitch"])
+            if len(k) > 5 and flat[k].mean() > 0.97:
+                C[i, j] = f
+    return dict(C=C, tx=tx, ty=ty, G=G, rms=float(np.sqrt((res**2).mean())), worst=float(np.abs(res).max()), res=A @ C.ravel() - z)
+
+
+def upright(xy, z):
+    """Weight of a sample: the square of the upright part of the surface's normal, so that distances count square to the surface."""
+    from scipy.spatial import cKDTree
+    k = cKDTree(xy).query(xy, 9)[1]
+    d = xy[k] - xy[k].mean(1, keepdims=True)
+    e = z[k] - z[k].mean(1, keepdims=True)
+    a, b, c = (d[..., 0] ** 2).sum(1), (d[..., 0] * d[..., 1]).sum(1), (d[..., 1] ** 2).sum(1)
+    u, v = (d[..., 0] * e).sum(1), (d[..., 1] * e).sum(1)
+    t = a * c - b * b
+    gx, gy = (c * u - b * v) / t, (a * v - b * u) / t
+    return 1 / (1 + gx**2 + gy**2)
+
+
+def eased(z, shape, g, sign):
+    """Metal added until no flank is steeper than `steep` (sign 1: the underside, -1: the top), 4 mm far; what is left of a flank at the outline becomes upright wall."""
+    a = (sign * z).reshape(shape)
+    o, n = a.copy(), int(4.0 / g["grid"])
+    for i in range(-n, n + 1):
+        for j in range(-n, n + 1):
+            if 0 < (d := np.hypot(i, j)) <= n:
+                q = np.full(shape, np.inf)
+                q[max(i, 0):shape[0] + min(i, 0), max(j, 0):shape[1] + min(j, 0)] = a[max(-i, 0):shape[0] + min(-i, 0), max(-j, 0):shape[1] + min(-j, 0)]
+                np.minimum(o, q + g["steep"] * d * g["grid"], out=o)
+    return sign * np.where(np.isfinite(a), o, a).ravel()
+
+
+def row_kron(a, b):
+    import scipy.sparse as sp
+    a, b = a.tocsr(), b.tocsr()
+    i = np.repeat(np.arange(a.shape[0]), 16)
+    ja, jb = a.indices.reshape(-1, 4), b.indices.reshape(-1, 4)
+    va, vb = a.data.reshape(-1, 4), b.data.reshape(-1, 4)
+    j = (ja[:, :, None] * b.shape[1] + jb[:, None, :]).reshape(-1)
+    return sp.csr_matrix(((va[:, :, None] * vb[:, None, :]).reshape(-1), (i, j)), shape=(a.shape[0], a.shape[1] * b.shape[1]))
+
+
+def value(s, xy):
+    from scipy.interpolate import BSpline
+    a = BSpline.design_matrix(xy[:, 0], s["tx"], 3).tocsr()
+    b = BSpline.design_matrix(xy[:, 1], s["ty"], 3).tocsr()
+    return np.asarray(row_kron(a, b) @ s["C"].ravel())
+
+
+def sheet(occ, s):
+    kx, mx = np.unique(s["tx"], return_counts=True)
+    ky, my = np.unique(s["ty"], return_counts=True)
+    n, m = s["C"].shape
+    P = [occ.addPoint(*s["G"][i, j], s["C"][i, j]) for j in range(m) for i in range(n)]
+    return occ.addBSplineSurface(P, n, degreeU=3, degreeV=3, knotsU=kx.tolist(), knotsV=ky.tolist(), multiplicitiesU=mx.tolist(), multiplicitiesV=my.tolist())
+
+
+def ocp():
+    """OpenCascade's own Python, if this PC has it: the faces are made one by one and sewn. In scratch/ocp (HANDLE-REAR-LOOK put it there: nanocct, with build123d)."""
+    p = str(B.G.REPO / "scratch/ocp")
+    if p not in sys.path:
+        sys.path.append(p)
+
+
+def bspline(tx, ty, C):
+    """Geom surface from knots with repeats and a control net (n, m, 3)."""
+    from nanocct.Geom import Geom_BSplineSurface
+    from nanocct.gp import gp_Pnt
+    from nanocct.NCollection import NCollection_Array1, NCollection_Array2
+    P = NCollection_Array2[gp_Pnt](1, C.shape[0], 1, C.shape[1])
+    for i in range(C.shape[0]):
+        for j in range(C.shape[1]):
+            P.SetValue(i + 1, j + 1, gp_Pnt(*map(float, C[i, j])))
+    a = []
+    for t in (tx, ty):
+        k, m = np.unique(t, return_counts=True)
+        K, M = NCollection_Array1[float](1, len(k)), NCollection_Array1[int](1, len(k))
+        for i in range(len(k)):
+            K.SetValue(i + 1, float(k[i])), M.SetValue(i + 1, int(m[i]))
+        a.append((K, M))
+    return Geom_BSplineSurface(P, a[0][0], a[1][0], a[0][1], a[1][1], len(tx) - C.shape[0] - 1, len(ty) - C.shape[1] - 1)
+
+
+def through(P):
+    """Cubic spline through closed rows of points: knots and control points, same direction at the seam."""
+    from scipy.interpolate import make_interp_spline
+    P = P.copy()
+    P[-1] = P[0]
+    n = len(P) - 1
+    d = (P[1] - P[-2]) / 2 * n
+    c = make_interp_spline(np.linspace(0, 1, n + 1), P, 3, bc_type=([(1, d)], [(1, d)]))
+    return c.t, c.c
+
+
+def natural(P):
+    """A strip along the outline (first index) by its own section (second index: Bezier control points)."""
+    from nanocct.BRepBuilderAPI import BRepBuilderAPI_MakeFace
+    t, c = through(P)
+    m = P.shape[1]
+    return BRepBuilderAPI_MakeFace(bspline(t, np.r_[[0.0] * m, [1.0] * m], c), 1e-6).Face()
+
+
+def trimmed(s, rings):
+    """A height surface cut off along rings in x, y, which are its own parameters."""
+    from nanocct.BRepBuilderAPI import BRepBuilderAPI_MakeEdge, BRepBuilderAPI_MakeFace, BRepBuilderAPI_MakeWire
+    from nanocct.BRepLib import BRepLib
+    from nanocct.Geom2d import Geom2d_BSplineCurve
+    from nanocct.gp import gp_Pnt2d
+    from nanocct.ShapeFix import ShapeFix_Face
+    from nanocct.NCollection import NCollection_Array1
+    S = bspline(s["tx"], s["ty"], np.dstack([s["G"], s["C"]]))
+    W = []
+    for q in rings:
+        t, c = through(q)
+        P = NCollection_Array1[gp_Pnt2d](1, len(c))
+        for i, x in enumerate(c):
+            P.SetValue(i + 1, gp_Pnt2d(*map(float, x)))
+        k, m = np.unique(t, return_counts=True)
+        K, M = NCollection_Array1[float](1, len(k)), NCollection_Array1[int](1, len(k))
+        for i in range(len(k)):
+            K.SetValue(i + 1, float(k[i])), M.SetValue(i + 1, int(m[i]))
+        W.append(BRepBuilderAPI_MakeWire(BRepBuilderAPI_MakeEdge(Geom2d_BSplineCurve(P, K, M, 3), S).Edge()).Wire())
+    f = BRepBuilderAPI_MakeFace(S, W[0], True)
+    for w in W[1:]:
+        f.Add(w)
+    f = f.Face()
+    BRepLib.BuildCurves3d_s(f)
+    x = ShapeFix_Face(f)
+    x.FixOrientation()
+    x.Perform()
+    return x.Face()
+
+
+def grad(s, xy, h=0.02):
+    return np.stack([(value(s, xy + d) - value(s, xy - d)) / (2 * h) for d in (np.array([h, 0]), np.array([0, h]))], -1)
+
+
+def strips(r, g):
+    """Per ring of the outline: points along it, the way in, the edge's rounds as cubic sections that leave the height surface and the wall in their own direction."""
+    from scipy.interpolate import splev
+    out = []
+    for i, c in enumerate(r["rings"]):
+        n = max(60, int(ring_length(c) / 0.5))
+        t = np.linspace(0, 1, n + 1)
+        t[-1] = 0.0
+        p, d = np.array(splev(t, c)).T, np.array(splev(t, c, der=1)).T
+        d /= np.hypot(*d.T)[:, None]
+        area = 0.5 * np.sum(p[:-1, 0] * p[1:, 1] - p[1:, 0] * p[:-1, 1])
+        inward = np.stack([-d[:, 1], d[:, 0]], -1) * np.sign(area) * (1 if i == 0 else -1)
+        e = np.full(n + 1, g["edge"])
+        for _ in range(12):                                      # a thin rim takes a smaller round
+            q, out_ = p + inward * e[:, None], lambda k: np.clip(-(grad(r[k], q) * inward).sum(1), -1.2, 1.2)
+            h = value(r["hi"], q) - value(r["lo"], q) + 0.55 * e * (out_("hi") - out_("lo")) - 2 * e
+            e = np.where(h < 0.4, 0.8 * e, e)
+        e = np.convolve(np.r_[e[-31:-1], e, e[1:31]], np.ones(21) / 21, "same")[30:-30]
+        q = p + inward * e[:, None]
+        rim = {}
+        for k, up in (("hi", -1), ("lo", 1)):
+            z = value(r[k], q)
+            s = np.clip(-(grad(r[k], q) * inward).sum(1), -1.2, 1.2)     # slope of the surface on the way out
+            zw = z + s * e * 0.55 + up * e                        # where the wall begins
+            f = 0.55
+            v = lambda xy, z: np.c_[xy, z]  # noqa: E731
+            rim[k] = np.stack([v(q, z), v(q - inward * (f * e)[:, None], z + s * f * e), v(p, zw - up * f * e), v(p, zw)], 1)
+        out.append(dict(rim=rim, inner=q, e=e, wall=rim["hi"][:, 3, 2] - rim["lo"][:, 3, 2], turn=p))
+    return out
+
+
+def ring_length(c):
+    from scipy.interpolate import splev
+    q = np.array(splev(np.linspace(0, 1, 2000), c)).T
+    return np.hypot(*np.diff(q, axis=0).T).sum()
+
+
+def solid(r, g):
+    """Top, underside, and per ring two edge rounds and a wall, sewn into one body."""
+    ocp()
+    from nanocct.BRepBuilderAPI import BRepBuilderAPI_MakeSolid, BRepBuilderAPI_Sewing
+    from nanocct.BRepCheck import BRepCheck_Analyzer
+    from nanocct.BRepGProp import BRepGProp
+    from nanocct.BRepLib import BRepLib
+    from nanocct.GProp import GProp_GProps
+    from nanocct.TopAbs import TopAbs_ShapeEnum
+    from nanocct.TopExp import TopExp_Explorer
+    from nanocct import TopoDS
+    S = strips(r, g)
+    print("edge round", [(q["e"].min().round(2), q["e"].max().round(2)) for q in S], "wall's least height", [q["wall"].min().round(2) for q in S])
+    sew = BRepBuilderAPI_Sewing(0.01)
+    for q in S:
+        for f in (natural(q["rim"]["hi"]), natural(q["rim"]["lo"]), natural(np.stack([q["rim"]["hi"][:, 3], q["rim"]["lo"][:, 3]], 1))):
+            sew.Add(f)
+    for k in ("hi", "lo"):
+        sew.Add(trimmed(r[k], [q["inner"] for q in S]))
+    sew.Perform()
+    x = TopExp_Explorer(sew.SewedShape(), TopAbs_ShapeEnum.TopAbs_SHELL)
+    v = BRepBuilderAPI_MakeSolid(TopoDS.Shell(x.Current())).Solid()
+    BRepLib.OrientClosedSolid_s(v)
+    p = GProp_GProps()
+    BRepGProp.VolumeProperties_s(v, p)
+    print("sewn: open edges", sew.NbFreeEdges(), "valid", BRepCheck_Analyzer(v).IsValid(), "mm3", round(p.Mass()))
+    return v
+
+
+def exact(occ, v, g):
+    """His own mount instead of its picture in the mesh, the knob's holes as drawn."""
+    for h in (1, -1) if g["whole"] else (1,):
+        keep = T.S
+        T.S = np.array([B.S[0], B.S[1] if h > 0 else 2 * B.YM - B.S[1]])
+        try:
+            v = occ.cut(v, T.bore(occ))[0]
+        finally:
+            T.S = keep
+    if g["whole"]:
+        v = occ.cut(v, [(3, occ.addBox(-270, -60, 0, 270 + B.CUT, 120, 50))])[0]
+        for (x, y), q in (B.HOLES["m3_rear"], B.HOLES["m3_front"]):
+            v = occ.cut(v, [(3, occ.addCylinder(x, y, 0, 0, 0, 50, q))])[0]
+        v = occ.fuse(B.keep_mount(occ), v)[0]
+    return v
+
+
+def fit(name, g):
+    import trimesh
+    from shapely import contains_xy
+    from shapely.affinity import scale
+    from shapely.geometry import Polygon
+    from shapely.geometry import box as shbox
+    m = trimesh.load(str(B.HERE / SHAPES[name]["stl"]))
+    m.merge_vertices()
+    xy, lo, hi, n, shape = heights(m, g)
+    pol = outline(m, g)
+    pol = max(getattr(pol, "geoms", [pol]), key=lambda q: q.area)
+    knobs = [(B.S[0], B.S[1]), (B.S[0], 2 * B.YM - B.S[1])]
+    near = lambda q, d: min(np.hypot(q.centroid.x - a, q.centroid.y - b) for a, b in knobs) < d  # noqa: E731
+    pol = Polygon(pol.exterior, [q for q in pol.interiors if Polygon(q).area > 15 and not near(Polygon(q), 3)])      # the screws' and the knobs' holes are cut exactly afterwards
+    hole = np.min([np.hypot(*(xy - k).T) for k in knobs], 0) < g["bore"]      # inside the sleeve the heights are the hole's, not the shape's: flat at 9 and 19 there
+    hi[hole], lo[hole] = 19.0, 9.0
+    rim = np.minimum(hi, 23.8) - g["rim"]
+    lo = eased(np.where(np.isfinite(lo), np.minimum(lo, np.maximum(rim, 9.0)), lo), shape, g, 1)
+    hi = eased(hi, shape, g, -1)
+    ok = contains_xy(pol.buffer(-g["band"]), *xy.T) & ((n > 0) | hole)
+    if g["whole"]:
+        ok &= np.min([np.hypot(*(xy - c).T) - q for c, q in B.HOLES.values()], 0) > 0.5
+        k = ok & ((xy[:, 1] > B.YM) == (g["hand"] > 0))            # one hand of the mesh, mirrored
+        flip = xy[k] * [1, -1] + [0, 2 * B.YM]
+        xy, lo, hi, n, ok = np.vstack([xy[k], flip]), np.tile(lo[k], 2), np.tile(hi[k], 2), np.tile(n[k], 2), np.ones(2 * k.sum(), bool)
+        side = pol.intersection(shbox(-300, B.YM, 0, 100) if g["hand"] > 0 else shbox(-300, -100, 0, B.YM))
+        side = max(getattr(side, "geoms", [side]), key=lambda q: q.area)
+        pol = side.buffer(0.02).union(scale(side, 1, -1, origin=(0, B.YM)).buffer(0.02))
+    box = [(m.bounds[0, i] - 3, m.bounds[1, i] + 3) for i in (0, 1)]
+    r = dict(lo=surface(xy[ok], lo[ok], g, box, upright(xy[ok], lo[ok])), hi=surface(xy[ok], hi[ok], g, box, upright(xy[ok], hi[ok])))
+    R = [fair_ring(q, g) for q in (pol.exterior, *pol.interiors)]
+    r["rings"] = [c for c, _ in R]
+    for k in ("lo", "hi"):
+        e = np.abs(r[k]["res"])
+        print(k, "height off by: median", np.median(e).round(3), "95 %", np.percentile(e, 95).round(3), "most", e.max().round(2), "at", xy[ok][e.argmax()].round(1), "over 0.3:", round(100 * (e > .3).mean(), 1), "%", flush=True)
+    print("upright rays with more than two crossings", round(100 * (n[ok] > 2).mean(), 1), "%; outline points", [len(c[1][0]) for c in r["rings"]])
+    return m, r
+
+
+def main(name, **kw):
+    g = SET | SHAPES[name] | kw
+    d = OUT / g.get("out", "")
+    d.mkdir(parents=True, exist_ok=True)
+    m, r = fit(name, g)
+    body = solid(r, g)
+    gmsh.initialize()
+    gmsh.option.setNumber("General.Terminal", 0)
+    try:
+        occ = gmsh.model.occ
+        from nanocct.BRepTools import BRepTools
+        raw = str(d / f"{name}_raw.brep")
+        BRepTools.Write_s(body, raw)
+        v = occ.importShapes(raw)
+        v = exact(occ, v, g)
+        occ.synchronize()
+        occ.remove([e for e in gmsh.model.getEntities(3) if e not in v], recursive=True)
+        occ.synchronize()
+        gmsh.write(str(d / f"{name}.step"))
+        gmsh.write(str(d / f"{name}.brep"))
+        print(name, "solids", len(gmsh.model.getEntities(3)), "faces", len(gmsh.model.getEntities(2)), "mm3", round(occ.getMass(*gmsh.model.getEntities(3)[0])), "kB", (d / f"{name}.step").stat().st_size // 1024)
+    finally:
+        gmsh.finalize()
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], **{k: v if k == "out" else float(v) for k, v in (q.split("=") for q in sys.argv[2:])})
