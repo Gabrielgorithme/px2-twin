@@ -18,6 +18,9 @@ from docs.tens_topo import fit as F
 from tools.fe.twin import part_mesh
 
 
+V = [*P.V, ("From above", (-205.0, 0.0, 330.0), (-205.0, 0.0, 20.0), 4.2, (1, 0, 0))]      # the three of TENS-TOPO_blend.png, and one that shows the bridge
+
+
 def kept(path, f):
     """The surface mesh of a file, made once."""
     c = F.J.REPO / f"scratch/tens_topo/mesh_{hashlib.sha256(open(path, 'rb').read()).hexdigest()[:12]}.ply"
@@ -27,23 +30,23 @@ def kept(path, f):
 
 
 def main(out, old, new, foot="Shape to look at. Strength of the new one is not finished: by calculation, nothing tested."):
-    rows = [("Fusion's tip", "the one\nyou liked", kept(old, P.raw)), ("Now", "soft edges,\ngrows out of\nthe arm", kept(new, P.stepped))]
+    rows = [("Fusion's tip", "the one\nyou liked", kept(old, P.raw)), ("Now", "clean surfaces,\nthin bridge\nis back", kept(new, P.stepped))]
     names = [p["node"] for p in json.load(open(F.J.REPO / f"data/meshes/{P.SETS}/parts.json", encoding="utf-8"))["parts"]]
     bow = [(part_mesh(n, P.SETS), Q.ALU if n.startswith("CableKnob") else Q.tint(n)) for n in names if not n.startswith(("Tensioner#", "LoadCable"))]
     bow += [q for s in (1, -1) for q in Q.cable(s, 16.6, 21.0, 23.5)]
-    fig = plt.figure(figsize=(18, 11.6), facecolor=Q.BG)
-    for j, v in enumerate(P.V):
-        fig.text(0.14 + 0.285 * (j + 0.5), 0.965, v[0], ha="center", va="center", fontsize=28, weight="bold", color=Q.INK)
+    fig = plt.figure(figsize=(23.2, 11.6), facecolor=Q.BG)
+    for j, v in enumerate(V):
+        fig.text(0.112 + 0.221 * (j + 0.5), 0.965, v[0], ha="center", va="center", fontsize=28, weight="bold", color=Q.INK)
     for i, (name, sub, m) in enumerate(rows):
         y = 0.49 - 0.455 * i
-        fig.text(0.07, y + 0.26, name, ha="center", va="center", fontsize=25, weight="bold", color=Q.INK)
-        fig.text(0.07, y + 0.215, sub, ha="center", va="top", fontsize=17, color=Q.INK)
-        for j, (_, cam, at, zoom, up) in enumerate(P.V):
-            ax = fig.add_axes([0.14 + 0.285 * j, y, 0.281, 0.445])
+        fig.text(0.056, y + 0.26, name, ha="center", va="center", fontsize=25, weight="bold", color=Q.INK)
+        fig.text(0.056, y + 0.215, sub, ha="center", va="top", fontsize=17, color=Q.INK)
+        for j, (_, cam, at, zoom, up) in enumerate(V):
+            ax = fig.add_axes([0.112 + 0.221 * j, y, 0.218, 0.445])
             ax.axis("off")
             ax.imshow(Q.shot(bow + [(m, Q.BAR)], [cam, at, up], (1000, 1020), zoom), aspect="auto")
     fig.text(0.5, 0.016, foot, ha="center", fontsize=17, color=Q.INK)
-    fig.savefig(out, dpi=80, facecolor=Q.BG)
+    fig.savefig(out, dpi=62, facecolor=Q.BG)
 
 
 if __name__ == "__main__":

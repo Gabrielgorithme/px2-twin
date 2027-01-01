@@ -10,7 +10,7 @@ from docs.tens_topo import smooth as Sm
 from docs.tens_topo.whole import tipkept as K
 from docs.tens_topo.whole import wholeopt as O
 
-SOLID = dict(whole=1, clear=True, seat=11.0, pitch=1.5, fine=(0.45, ((-208.0, -181.0),), ((20.0, 49.0), (-49.1, -20.1))), lam=0.6, lam_top=0.3, edge=0.7, rim=1.8, steep=8.0, fair=0.05, root=0.0, tipfirm=20000.0, flank=8.0, gap=0.22, up=0.7, front=-201.4, y_up=11.3, lean=1.6, corner=11.0, bevel=1.05, mountfirm=3000.0, beside=0.05, waist=12.0, shoulder=6.0)
+SOLID = dict(whole=1, clear=True, seat=11.0, pitch=1.5, fine=(0.45, ((-208.0, -181.0),), ((20.0, 49.0), (-49.1, -20.1))), lam=3.0, lam_top=2.0, edge=0.7, rim=3.0, steep=3.0, fair=0.05, root=0.0, tipfirm=500.0, flank=8.0, gap=-0.1, up=0.7, front=-201.4, y_up=11.3, lean=1.6, corner=11.0, bevel=1.05, mountfirm=3000.0, beside=0.05, waist=12.0, shoulder=6.0, tie=3.0, tie_low=18.5, win_x=-209.5, win_y0=6.5, win_y1=11.5, win_r=2.0, wing=6.0, calm=4.0, band=-1.0, broad=0.0)
 
 
 def given(name):
@@ -40,11 +40,11 @@ def given(name):
         lin = lambda v: map_coordinates(v, at, order=1, mode="nearest")  # noqa: E731
         hi, lo = lin(np.where(dc, q["T"], Tk)[near]), lin(np.where(dc, q["L"], Lk)[near])
         soft = np.clip((left[..., 1] - 13) / 3, 0, 1)               # the cells' steps taken out of the arm, not of the middle
-        hi, lo = (v + soft * (gaussian_filter(v, 2.2 / g["grid"]) - v) for v in (hi, lo))
+        hi, lo = (v + soft * (gaussian_filter(v, g["calm"] / g["grid"]) - v) for v in (hi, lo))
         hi, lo = np.minimum(hi, 23.0), np.maximum(lo, np.where(left[..., 1] < 12.6, np.maximum(lin(q["low"]), 9.0), 9.0))
         s = np.clip((left[..., 1] - g["y_up"]) / 4, 0, 1)                # outside the bolt holder's foot the arm's top is 0.7 higher, as on `tie` and where Fusion's tip ends
         hi = hi + g["up"] * s * s * (3 - 2 * s) * np.clip((hi - 21.5) / 1.5, 0, 1)
-        u, th, tl, wide = K.read(left)
+        u, th, tl, wide = K.read(left, g["broad"])
         t = np.clip((u - K.UJ + g["flank"]) / g["flank"], 0, 1)     # over the last 3 mm the arm's heights go over into the tip's own, run on
         t = t * t * (3 - 2 * t)
         hi, lo = hi + t * (th - hi), lo + t * (tl - lo)
@@ -74,14 +74,31 @@ def given(name):
         pol = unary_union([pol, more, scale(more, 1, -1, origin=(0, B.YM))]).buffer(0.02)
         pol = pol.buffer(-1.5, quad_segs=24).buffer(1.5, quad_segs=24) if g.get("soft") else pol
         pol = max(getattr(pol, "geoms", [pol]), key=lambda r: r.area)
+        if g["tie"]:                                             # the thin bridge: a window behind the front edge, its sides in line with the arms' front edges (Gabriel, 1 January, 20:09)
+            x0, y0, y1, x1, r = g["win_x"], g["win_y0"], g["win_y1"], g["front"] - g["tie"], g["win_r"]
+            pol = pol.difference(Polygon([(x0, B.YM - y0), (x1, B.YM - y1), (x1, B.YM + y1), (x0, B.YM + y0)]).buffer(-r).buffer(r, quad_segs=32))
         far = np.clip((K.UJ - u) / 4, 0, 1)
         firm = (1 + (g["tipfirm"] - 1) * (1 - far)).ravel()
+        if g["wing"]:                                            # only the tip's true flats (land and rib below, the knob's seat above) are held hard; hollows, saddle and flanks keep their course but not their lumps
+            on = lambda k: gaussian_filter((k & (u > K.UJ)) * 1.0, 0.3 / g["grid"])  # noqa: E731
+            firm = tuple((1 + (1 - far) * (g["wing"] - 1) + on(k) * (g["tipfirm"] - g["wing"])).ravel() for k in (lo < 9.04, abs(hi - 19) < 0.04))
         m = SimpleNamespace(bounds=np.array([[pol.bounds[0], pol.bounds[1], 9], [pol.bounds[2], pol.bounds[3], 23]]))
         print("outline", np.round(pol.bounds, 2), "holes", len(pol.interiors), flush=True)
         return m, G.reshape(-1, 2), lo.ravel(), hi.ravel(), np.full(hi.size, 2), hi.shape, pol, firm
     return f
 
 
+def under(g):
+    """The bridge's underside is one flat; the metal behind the window keeps the mount strip's own."""
+    def f(xy, lo, hi):
+        y, x = abs(xy[:, 1] - B.YM), xy[:, 0]
+        t = np.clip((x - g["win_x"]) / (g["front"] - g["tie"] - g["win_x"]), 0, 1)
+        z = 17.9 + (g["tie_low"] - 17.9) * t * t * (3 - 2 * t)
+        k = (x > B.CUT + 4.5) & (y < 10.5) & np.isfinite(lo)
+        return np.where(k, z, lo), hi
+    return f
+
+
 def main(name, **kw):
-    Sm.SHAPES[name] = SOLID | dict(given=given(name))
+    Sm.SHAPES[name] = SOLID | dict(given=given(name), last=under(SOLID | kw) if (SOLID | kw)["tie"] else None)
     Sm.main(name, **kw)

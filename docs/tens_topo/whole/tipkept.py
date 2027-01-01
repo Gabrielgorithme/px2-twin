@@ -126,8 +126,8 @@ def tip(**kw):
     print("flanks at the join", np.round(ends, 2).tolist())
 
 
-def read(xy):
-    """At places in frame B, left hand: how far along the pull, the tip's heights (run on behind it), inside the tip's outline (run on by its flanks), and mm inside that outline."""
+def read(xy, broad=0.0):
+    """`broad`: the wall beside the knob's hole that many mm wider each side, run out to nothing 9 mm behind and 8 in front of its axis. At places in frame B, left hand: how far along the pull, the tip's heights (run on behind it), inside the tip's outline (run on by its flanks), and mm inside that outline."""
     from scipy.ndimage import map_coordinates
     from shapely import contains_xy, distance, points
     from shapely.geometry import LineString, Polygon
@@ -144,7 +144,9 @@ def read(xy):
         v = map_coordinates(q[n], at, order=1, mode="nearest")
         s = np.interp(wc, q["w"], q[n + "_back"][1])
         z[n] = np.where(d > 0, np.interp(wc, q["w"], q[n + "_back"][0]) - np.clip(s, -0.5, 0.5) * run, v)
-    o = q["outline"]
+    o = q["outline"].copy()
+    t = np.clip(np.where(o[:, 0] < 0, -o[:, 0] / 9, o[:, 0] / 8), 0, 1)
+    o[:, 1] += np.sign(o[:, 1]) * broad * (1 - t * t) ** 2
     pol = Polygon(o).buffer(0)
     wide = np.minimum(a - sa * run - w, w - (b - sb * run))        # mm inside the flanks carried on
     far = distance(points(p), LineString(pol.exterior.coords))

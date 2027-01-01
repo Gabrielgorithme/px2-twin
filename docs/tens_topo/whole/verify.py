@@ -25,7 +25,14 @@ def mesh(step, h):
             occ.affineTransform(w, B.AFFINE)
         occ.intersect(w, [(3, occ.addBox(-260, B.YM, 0, 100, 65, 40))])
         occ.synchronize()
-        gmsh.model.mesh.generate(3)
+        for k in (1, 1.06, 0.94, 1.12):                          # now and then the cells of two thin faces cross at one size
+            try:
+                gmsh.option.setNumber("Mesh.MeshSizeMax", h * k)
+                gmsh.model.mesh.clear()
+                gmsh.model.mesh.generate(3)
+                break
+            except Exception as e:
+                print("mesh size", round(h * k, 2), e, flush=True)
         gmsh.option.setNumber("Mesh.SecondOrderLinear", 1)
         gmsh.model.mesh.setOrder(2)
         tag, X, _ = gmsh.model.mesh.getNodes()

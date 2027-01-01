@@ -218,12 +218,11 @@ def joined(n, low, top):
 
 def room(n, round_=0.0, tip=0):
     """Kept share, share the optimiser may fill, and per column the heights between which it is free in one piece."""
-    q = np.load(OUT / f"grid_{n}.npz")
+    q = dict(np.load(OUT / f"grid_{n}.npz"))                     # read once: unpacking it again for every column took 19 s
     hx, hz, N, a = axes(n)
     keep = q["keep"].astype(float)
     if tip:                                                      # the tip's own cells; the cable's room is in its shape already
         from docs.tens_topo.whole import tipkept as K
-        q = dict(q)
         q["no"] = q["no_tip"]
         u, hi, lo, wide = K.read(np.stack(np.meshgrid(a[0], a[1], indexing="ij"), -1))
         z = a[2][None, None]

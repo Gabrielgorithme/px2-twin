@@ -30,10 +30,16 @@ def load(f):
     from nanocct.TopAbs import TopAbs_ShapeEnum
     from nanocct.TopExp import TopExp_Explorer
     from nanocct.TopLoc import TopLoc_Location
-    r = STEPControl_Reader()
-    r.ReadFile(str(f))
-    r.TransferRoots()
-    w = r.OneShape()
+    if str(f).endswith(".brep"):
+        from nanocct.BRep import BRep_Builder
+        from nanocct.TopoDS import TopoDS_Shape
+        w = TopoDS_Shape()
+        BRepTools.Read_s(w, str(f), BRep_Builder())
+    else:
+        r = STEPControl_Reader()
+        r.ReadFile(str(f))
+        r.TransferRoots()
+        w = r.OneShape()
     BRepMesh_IncrementalMesh(w, 0.01, False, 0.12, True)
     P, F, N, n = [], [], [], 0
     x = TopExp_Explorer(w, TopAbs_ShapeEnum.TopAbs_FACE)

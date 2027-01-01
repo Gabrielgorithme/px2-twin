@@ -490,11 +490,14 @@ def fit(name, g):
     hi[seat & (abs(hi - 19) < 0.5)] = 19.0
     if g.get("clear"):
         lo, tight = clear(lo, hi, xy, shape, g, g.get("gap", 0.3))
+        if g.get("last"):
+            lo, hi = g["last"](xy, lo, hi)
     rim = np.minimum(hi, 23.8) - g["rim"]
     lo = eased(np.where(np.isfinite(lo), np.minimum(lo, np.maximum(rim, 9.0)), lo), shape, g, 1)
     hi = eased(hi, shape, g, -1)
     ok = contains_xy(pol.buffer(-g["band"]), *xy.T) & ((n > 0) | hole)
     firm = np.ones(len(xy)) if firm is None else firm
+    firm = np.stack(firm if isinstance(firm, tuple) else (firm, firm), 1)      # underside, top
     if g.get("clear"):
         firm[tight] = np.maximum(firm[tight], g.get("hold", 8.0))                          # next to the plates the smoothing may not drift
     if g["whole"]:                                               # behind x -222.6 the mount's own heights and sides, held firmly, so that the surfaces run into it without a step
@@ -519,12 +522,19 @@ def fit(name, g):
         ok &= np.min([np.hypot(*(xy - c).T) - q for c, q in B.HOLES.values()], 0) > 0.5
         k = ok & ((xy[:, 1] > B.YM) == (g["hand"] > 0))            # one hand of the mesh, mirrored
         flip = xy[k] * [1, -1] + [0, 2 * B.YM]
-        xy, firm, lo, hi, n, ok = np.vstack([xy[k], flip]), np.tile(firm[k], 2), np.tile(lo[k], 2), np.tile(hi[k], 2), np.tile(n[k], 2), np.ones(2 * k.sum(), bool)
+        xy, firm, lo, hi, n, ok = np.vstack([xy[k], flip]), np.tile(firm[k], (2, 1)), np.tile(lo[k], 2), np.tile(hi[k], 2), np.tile(n[k], 2), np.ones(2 * k.sum(), bool)
         side = pol.intersection(shbox(-300, B.YM, 0, 100) if g["hand"] > 0 else shbox(-300, -100, 0, B.YM))
         side = max(getattr(side, "geoms", [side]), key=lambda q: q.area)
         pol = side.buffer(0.02).union(scale(side, 1, -1, origin=(0, B.YM)).buffer(0.02))
     box = [(m.bounds[0, i] - 3, m.bounds[1, i] + 3) for i in (0, 1)]
-    r = dict(lo=surface(xy[ok], lo[ok], g, box, firm[ok] * upright(xy[ok], lo[ok])), hi=surface(xy[ok], hi[ok], g | {"lam": g.get("lam_top", g["lam"])}, box, firm[ok] * upright(xy[ok], hi[ok])))
+    r = dict(lo=surface(xy[ok], lo[ok], g, box, firm[ok, 0] * upright(xy[ok], lo[ok])), hi=surface(xy[ok], hi[ok], g | {"lam": g.get("lam_top", g["lam"])}, box, firm[ok, 1] * upright(xy[ok], hi[ok])))
+    for _ in range(6 if g.get("least") else 0):                  # smoothing may not thin a rim: where metal is missing the underside is asked to lie lower, and fitted again
+        d = g["least"] - (value(r["hi"], xy[ok]) - value(r["lo"], xy[ok]))
+        if d.max() < 0.05:
+            break
+        lo[ok] -= 1.5 * np.maximum(d, 0)
+        firm[ok, 0] = np.where(d > 0, np.maximum(firm[ok, 0], 20), firm[ok, 0])
+        r["lo"] = surface(xy[ok], np.maximum(lo[ok], 9.0), g, box, firm[ok, 0] * upright(xy[ok], lo[ok]))
     if g.get("clear"):
         mount = pol.intersection(shbox(-300, -60, B.CUT, 60))
         pol = pol.difference(beside(g.get("beside", 0.6), root=g["root"])).union(mount.buffer(0.01)).buffer(-1.3, quad_segs=32).buffer(1.3, quad_segs=32)      # corners wider than the edge round
@@ -559,6 +569,8 @@ def main(name, **kw):
         from nanocct.BRepTools import BRepTools
         raw = str(d / f"{name}_raw.brep")
         BRepTools.Write_s(body, raw)
+        if g.get("raw"):                                         # to look at: before the exact mount and holes, which take 18 s
+            return
         v = joined(raw, d, name, g["back"]) if g.get("given") else exact(occ, occ.importShapes(raw), g)
         occ.synchronize()
         occ.remove([e for e in gmsh.model.getEntities(3) if e not in v], recursive=True)
