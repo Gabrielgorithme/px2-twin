@@ -55,6 +55,9 @@ if __name__ == "__main__":
     f = HERE / "fe.json"
     for n in [a for a in sys.argv[1:] if not a.startswith("--")] or K.CASES:
         c = K.outer(K.CASES[n](z)) | {"high_order_optimize": 0, "straighten_bad": True}
+        on = c["fix"][-1]["on"]
+        if SHAPE.startswith("keep") and "box" in on and np.mean(on["box"], axis=0)[2] < -10:      # low edge: only where something stands behind the face (docs/handles/rear/behind.json: HandleMiddle, half-width 7.45)
+            on["box"][1][1] = 7.45
         c["name"] = c["name"].replace("look_", f"rear_{SHAPE}_") + tag
         if "--mesh" in sys.argv:
             from tools.fe import mesh

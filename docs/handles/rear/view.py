@@ -8,7 +8,7 @@ def color(n,code):
     if code:
         for k,c in COL.items():
             if n.startswith(k): return c
-    if n.startswith("HandleSeal"): return "#70757e"
+    if n.startswith("HandleSeal"): return "#1d1f22"
     if n.startswith(WOOD): return "#8a5a36"
     if n.startswith(BLACK): return "#2b2e33"
     if n.startswith(STEEL): return "#b9b3a8"

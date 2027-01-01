@@ -363,25 +363,119 @@ def seal(sh, swell, wood, t=1.4, w=2.0):
 FLAT = 9.15003                                                       # the half's own side plane, so the faces join
 
 
-def filler():
-    """keep: closes the hollow over the grip half, in the plane of the half's own flat side (half-width 9.2), 0.4 under today's wavy edge; the rear edge runs out on the half's own top"""
+FRONT, KNEE = -281.0, 2.0                                            # the filler goes on behind the grip wood to here; smallest hollow radius of its edge (4 mm flat cutter)
+GY, GD, FOOT, LIP, SQ = (7.7, 8.6), 1.2, 0.5, 0.4, 0.2                # groove: from, to half-width, depth; strip: foot's height, lip's thickness, squeeze
+BULB = (-284.5, -290.5, -308.6, -311.2)                              # strip's round bulbs, x; 2.0 across, neck 1.5
+
+
+def face(h):
+    """0.5 in front of the line of the bow's face, which the handle side ends on too, at height h"""
+    return C0[0] - U[0] / U[1] * (C0[1] - h) + 0.5
+
+
+def under_(x):
+    """today's underside over the gap (middle plate), its facets smoothed over 2 mm"""
     u = np.array(json.load(open("docs/handles/rear/outline.json", encoding="utf-8"))["under"])
-    x0 = C0[0] - U[0] / U[1] * (C0[1] - 4.5) + 0.5
-    X = np.r_[np.linspace(x0, -298.0, 11), -297.0, -296.0, -294.5, -292.5, -290.0]
-    k = np.ones(5) / 5
-    z = np.interp(X, u[:, 0], np.convolve(np.pad(u[:, 1], 2, mode="reflect", reflect_type="odd"), k, "valid"))      # 2 mm running mean: its facets go
-    z = np.minimum(z, np.interp(X, u[:, 0], u[:, 1])) - GAP
-    z = z - np.interp(X, [-299, -297.5, -295, -294], [0, .12, .12, 0])      # rounds today's corner in the edge there
+    z = np.convolve(np.pad(u[:, 1], 2, mode="reflect", reflect_type="odd"), np.ones(5) / 5, "valid")
+    return np.interp(x, np.r_[u[:, 0], -270.0], np.r_[np.minimum(z, u[:, 1]), -2.5])
+
+
+_X = np.arange(-322.0, -272.0, .05)
+
+
+def edge_z(x):
+    """the filler's top edge: 0.4 under that, its one hollow corner opened so that a disc of KNEE rolls through without coming closer"""
+    u = under_(_X)
+    w = np.clip(np.minimum(_X + 307.0, -290.5 - _X) / 3.0, 0, 1)      # where the strip is a flat band the gap is 0.5 square to the edge, elsewhere 0.4 in height
+    t = u - GAP - w * w * (3 - 2 * w) * (0.52 * np.sqrt(1 + np.gradient(np.convolve(np.pad(u, 20, mode="edge"), np.ones(41) / 41, "valid"), _X) ** 2) - GAP)
+    k = np.arange(-int(KNEE / .05) + 1, int(KNEE / .05))
+    h = np.sqrt(KNEE ** 2 - (k * .05) ** 2)
+    pad = lambda a: np.pad(a, len(k) // 2, mode="reflect", reflect_type="odd")
+    roll = lambda a: np.lib.stride_tricks.sliding_window_view(pad(a), len(k))
+    c = (roll(t) + h).max(1)
+    return np.interp(x, _X, (roll(c) - h).min(1))
+
+
+def filler(soft=False):
+    """keep: closes the hollow over the grip half, in the plane of the half's own flat side (half-width 9.2), 0.4 under today's wavy edge; rear edge parallel to the bow's face"""
+    x0 = face(4.5)
+    X = np.r_[np.linspace(x0, -299.0, 11), np.linspace(-298, -291, 8), np.linspace(-289, FRONT, 4)]
     v = lambda x, h: V(x, 6.0, h)
-    top = [v(a, c) for a, c in zip(X, z)]
-    face = lambda h: C0[0] - U[0] / U[1] * (C0[1] - h) + 0.5           # 0.5 in front of the line of the bow's face, which the handle side ends on too
+    top = [v(a, c) for a, c in zip(X, edge_z(X))]
     rear = [v(face(-4.6), -4.6), top[0]]
-    low = [v(-290.0, -5.0), v(-287.5, -8.0), v(-287.5, -13.2), v(-295.0, -13.0), v(-303.0, -11.6), v(-317.0, -10.6), v(-321.8, -10.4), v(-321.8, -4.6), rear[0]]                # foot: the narrow pocket towards the pin's boss is closed, no cutter enters it
+    low = [v(FRONT, -7.0), v(-287.5, -8.0), v(-287.5, -13.2), v(-295.0, -13.0), v(-303.0, -11.6), v(-317.0, -10.6), v(-321.8, -10.4), v(-321.8, -4.6), rear[0]]                # foot: the narrow pocket towards the pin's boss is closed, no cutter enters it
     f = b.Face(b.Wire([b.Edge.make_spline(top), *[b.Edge.make_line(i, j) for i, j in zip([top[-1]] + low[:-1], low)], b.Edge.make_line(*rear)]))
     s = b.Solid.extrude(f, V(0, FLAT - 6.0, 0))
     c = [e for e in s.edges() for q in [e.bounding_box()] if q.max.Y - q.min.Y > 3 and abs(q.max.X - top[0].X) < .02 and q.min.Z > 2]
     s = s.fillet(1.5, c)
     return s - key_room(7.7)
+
+
+REAR_END, FRONT_END, BAND = -303.4, -294.4, 0.4                      # the groove's two parts end here; between them the strip is a flat band this thick lying in the seam
+
+
+def soft_strip():
+    """soft strip (left side): bed in the filler and strip, straight cuts only. Behind REAR_END a groove open to the inside (the handle's middle stands 0.35 beside it), in front of FRONT_END one open to the
+    outside (the grip wood covers it), in between a flat band without groove: there the key's lip stands inside and the skin is bare outside. Foot on the floor, lip 0.4 leaning outwards, its tip SQ into the
+    middle plate's underside when drawn free; round bulbs snap into pockets through a neck"""
+    slope = np.gradient(edge_z(_X), _X)
+    c = np.sqrt(1 + slope ** 2)
+    g0, g1 = GY
+
+    def loft(X, row):
+        w = [b.Wire.make_polygon([V(x, y, z) for y, z in row(edge_z(x), under_(x), np.interp(x, _X, c))], close=True) for x in X]      # depths are square to the edge
+        return b.Solid.make_loft(w, False)
+
+    def part(X, out, bulbs, bedX):
+        bed = loft(bedX, lambda e, u, k: [(g0 - .1, e - GD * k), (out, e - GD * k), (out, e + 3), (g0 - .1, e + 3)])
+        t = min(out, FLAT) - (0.1 if out > FLAT else 0)                                # foot and bulbs reach to here
+        st = loft(X, lambda e, u, k: [(g0 + .05, e - GD * k), (t, e - GD * k), (t, e - (GD - FOOT) * k), (g0 + .13 + LIP, e - (GD - FOOT) * k), (g1, u + SQ), (g1 - LIP, u + SQ), (g0 + .05, e - (GD - FOOT) * k)])
+        for x in bulbs:
+            n = np.array([-np.interp(x, _X, slope), 1.0]) / np.interp(x, _X, c)
+            m, q = np.array([x, float(edge_z(x))]) - n * (GD + .75), np.array([n[1], -n[0]])
+            cyl = lambda r, a, z: b.Solid.make_cylinder(r, z - a, b.Plane((m[0], a, m[1]), x_dir=(1, 0, 0), z_dir=(0, 1, 0)))
+            nk = lambda w, a, z: prism_xz([tuple(m + q * w), tuple(m + q * w + n), tuple(m - q * w + n), tuple(m - q * w)], a, z)
+            bed = bed + cyl(1.05, g0 - .1, out) + nk(.8, g0 - .1, out)
+            st = st + cyl(1.0, g0 + .05, t) + nk(.75, g0 + .05, t)
+        return bed, st
+    r, f = np.linspace(-315.5, REAR_END, 10), np.r_[FRONT_END, -293.4, -292.2, -291, -288.5, -286, -283.5, FRONT + .6]
+    bed0, s0 = part(np.r_[r[:-1], REAR_END - .2], g1, BULB[2:], r)
+    bed1, s1 = part(np.r_[FRONT_END + .2, f[1:]], FLAT + 1, BULB[:2], f)
+    m = np.r_[REAR_END - .7, np.linspace(REAR_END, FRONT_END, 14), FRONT_END + .7]
+    band = loft(m, lambda e, u, k: [(g0 + .05, e + .02), (g1, e + .02), (g1, e + .02 + BAND * k), (g0 + .05, e + .02 + BAND * k)])
+    a = np.linspace(REAR_END, FRONT_END, 60)
+    print("   seam over the band: gap square to the edge, least and most", ((under_(a) - edge_z(a)) / np.interp(a, _X, c)).min().round(2), ((under_(a) - edge_z(a)) / np.interp(a, _X, c)).max().round(2))
+    web = lambda x0, x1: loft([x0, x1], lambda e, u, k: [(g0 + .07, e - (GD - .03) * k), (g1 - .02, e - (GD - .03) * k), (g1 - .02, e + BAND * k), (g0 + .07, e + BAND * k)])      # joins band and foot
+    s = s0 + web(REAR_END - .9, REAR_END - .2) + band + web(FRONT_END + .2, FRONT_END + .9) + s1
+    box = lambda g: prism_xz([(face(-20) + g, -20), (face(10) + g, 10), (FRONT - .6, 10), (FRONT - .6, -20)], 5, 12)
+    return (bed0, bed1 & prism_xz([(-330, -20), (-330, 20), (FRONT - .5, 20), (FRONT - .5, -20)], 5, 12)), one(s & box(.4))
+
+
+def wood_tip(w):
+    """keep, second version: the grip wood's jag at the junction. Its tip stops at half-width 11.0 while the wood just below goes on to 9.2; here the tip goes on too, on its own skin carried on (quadratic, from today's surface), down to the filler"""
+    fs = [(f, f.bounding_box()) for f in w.faces()]
+    def skin(y, z):
+        x = [p.X for f, q in fs if q.min.Y - .01 <= y <= q.max.Y + .01 and q.min.Z - .01 <= z <= q.max.Z + .01 and q.min.X < -286 for p, _ in f.find_intersection_points(b.Axis((-310, y, z), (1, 0, 0)))]
+        return min(x)
+    ys = np.linspace(11.02, FLAT, 6)
+    row = {}
+    for z in (-7.9, -7.3, -6.5, -5.5, -4.5, -3.7):
+        k = np.array([11.05, 11.7, 12.4, 13.2, 14.0])
+        row[z] = np.array([skin(y, z) for y in ys]) if z < -7.25 else np.polyval(np.polyfit(k, [skin(y, z) for y in k], 2), ys)
+    row[-3.2] = row[-3.7] + (row[-3.7] - row[-4.5]) / .8 * .5
+    wires = []
+    for z, xs in row.items():
+        P = [V(x, y, z) for x, y in zip(xs, ys)]
+        q0, q1 = V(-286.0, FLAT, z), V(-286.0, ys[0], z)
+        wires.append(b.Wire([b.Edge.make_spline(P), b.Edge.make_line(P[-1], q0), b.Edge.make_line(q0, q1), b.Edge.make_line(q1, P[0])]))
+    add = b.Solid.make_loft(wires, False) & prism_xz([(-300, -3.474), (-280, -3.474), (-280, -7.6), (-300, -7.6)], 5, 20)
+    big = max(w.solids(), key=lambda q: q.volume if q.bounding_box().max.Z > -5 else 0)
+    for d in (0, .01, -.01, .02, -.02, .03):                          # a hair along the edge where faces on faces don't join
+        n = one(big + add.moved(b.Location((d, 0, d / 2))))
+        if n.is_valid and n.volume - big.volume > 20:
+            break
+    print("   wood tip: added mm3", round(n.volume - big.volume, 1), "edge x on the filler, low to top", [round(float(v[-1]), 2) for v in row.values()], n.is_valid)
+    return b.Compound([n] + [q for q in w.solids() if q is not big and abs(q.volume - big.volume) > 1])
 
 
 def halves(sh):
@@ -391,6 +485,13 @@ def halves(sh):
             bone = part("HandleBone" + n)
             o["HandleBone" + n] = one((lever_side(bone) if s > 0 else bone) + side(filler(), s))
             print("   added mm3", round(o["HandleBone" + n].volume - bone.volume, 1))
+            if sh.name == "keep" and "soft" in sys.argv:
+                bed, st = soft_strip()
+                o["HandleBone" + n] = one(o["HandleBone" + n] - side(bed[0], s) - side(bed[1], s))
+                o["HandleSeal" + n] = side(st, s)
+            if "smooth" in sys.argv:
+                w = part("HandleWood" + n)
+                o["HandleWood" + n] = side(wood_tip(side(w, s)), s)
         return o
     S_ = shoulder_hybrid(sh) if sh.name == "hybrid" else shoulder(sh)
     soft = sh.name in ("flow", "hybrid")
@@ -490,7 +591,7 @@ def write(d, n, s):
 
 if __name__ == "__main__":
     sh = Shape(sys.argv[1])
-    d = Path("scratch/rear") / sh.name
+    d = Path("scratch/rear") / (sh.name + ("_soft" if "soft" in sys.argv else "_smooth" if "smooth" in sys.argv else ""))
     d.mkdir(exist_ok=True)
     want = sys.argv[2:] or ["sides", "halves", "bow"]
     if "sides" in want:
