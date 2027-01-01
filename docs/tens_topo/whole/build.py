@@ -14,11 +14,18 @@ import numpy as np
 
 from docs.tens_topo import build as B
 from docs.tens_topo import room as R
+from docs.tens_topo import slim as L
 from docs.tens_topo import tip as T
 
 HERE = B.HERE / "whole"
 S = B.S
 SLACK = 0.05                                                     # Fusion refused plugs that touched the mount's holes along a whole cylinder
+
+
+# The wall the hole needs, from the contact solves (judge.json): 21.1 wide beside the hole read 488 MPa, 24.4 wide and 11 ahead 367. Pulled at the flanks beside the axis (u 0, w +-6.5, z 18.4), little at the nose, next to nothing behind.
+# Half outline (along the pull, across it) from the knob's axis: ahead of it the wall of `blend`, which held; behind it drawn in to the sleeve, so that the arm may join as it likes. Only z 13.4 to 19: below, hollows stay free.
+COLLAR, Z_LOW = [(11.0, 0.0), (10.0, 3.4), (8.0, 6.2), (5.0, 9.1), (2.0, 11.2), (0.0, 12.1), (-2.5, 12.2), (-5.5, 10.4), (-7.8, 7.0), (-8.6, 3.4), (-8.8, 0.0)], T.Z_FLOOR
+SWEEP = dict(r0=15.1, r_in=5.0, r_out=9.0, lean=44.0)            # the cable's room behind the knob ends in this hollow, not in an upright wall: that wall gave the sharp ledge Gabriel marked, and our highest stress (fusion/judge.json, z 19.1)
 
 
 @contextmanager
@@ -33,9 +40,24 @@ def hand(h):
         T.S, T.U, T.W = old
 
 
+def collar():
+    """The closed outline, one smooth periodic curve, 48 points."""
+    from scipy.interpolate import splev, splprep
+    q = np.array(COLLAR + [(u, -w) for u, w in COLLAR[-2:0:-1]])
+    c = splprep(np.vstack([q, q[:1]]).T, s=0, per=True)[0]
+    return np.array(splev(np.linspace(0, 1, 48, endpoint=False), c)).T
+
+
 def sleeve(occ, h):
-    with hand(h):
-        return T.sleeve(occ)
+    """The open sleeve of the tip study in a wall shaped by the load; its faces stay apart, so that the same ones can be loaded."""
+    with hand(h) as s:
+        v = T.sleeve(occ)
+        p = [occ.addPoint(*(s + u * T.U + w * T.W), Z_LOW) for u, w in collar()]
+        f = occ.addPlaneSurface([occ.addCurveLoop([occ.addBSpline([*p, p[0]], degree=3)])])
+        c = [e for e in occ.extrude([(2, f)], 0, 0, 19.0 - Z_LOW) if e[0] == 3]
+        c = occ.cut(c, [(3, occ.addCylinder(*s, 8.0, 0, 0, 12.0, T.WALL))])[0]
+        gmsh.option.setNumber("Geometry.OCCUnionUnify", 0)
+        return occ.fuse(v, c)[0]
 
 
 def plug(occ, h):
@@ -49,6 +71,11 @@ def cable(occ, xy, h):
     g = B.grow(g, B.MOVING, 0.05).intersection(B.box(B.X0, B.YM, B.X1 + 1, B.YB + 1))
     with hand(h) as s:
         v = B.prism(occ, B.hand(g, h), B.CABLE_Z, B.ZT) + [(3, occ.addCylinder(*s, B.CABLE_Z, 0, 0, B.ZT - B.CABLE_Z, B.EYE))]
+        old, L.S = L.S, s
+        try:
+            v += L.turned(occ, SWEEP["r0"], B.CABLE_Z, B.ZT, SWEEP["r_in"], SWEEP["r_out"], SWEEP["lean"], B.ZT + 1.0)
+        finally:
+            L.S = old
     return B.inside(occ, B.fuse(occ, v))
 
 
