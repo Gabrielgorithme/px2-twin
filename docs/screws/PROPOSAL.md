@@ -33,7 +33,7 @@ M4 x 10 low heads (2.8 high), their two recesses 0.8 mm deeper and 7.7 wide, the
 |---|---|
 | Overall height | face 1.0 mm further out, heads 3.0 lower: the highest point comes in by **2.0 mm**; about 6.5 g more per side |
 | Metal under the heads | 2.7 mm, 3.5 today; 1.15 mm between rear recess and pin hole |
-| Holder, ringing dry fire (today's load, 5378 N a side), pin hole's mouth | @@RING@@ |
+| Holder, ringing dry fire (today's load, 5378 N a side), pin hole's mouth | 327 and 332 MPa on two meshes, **u 0.72**; today's part 348 MPa, 0.76, on the second of them. A coarser mesh read 398 (0.87): not converged, don't use it |
 | Holder, 25 000 design shots | u 0.67 at both mesh densities, behind the rear head, proposed shape itself (today 0.73) |
 | Screw, 10.9 | u 0.63 at the hardest tightening, 2.4 N.m; head u 0.63 in the ringing dry fire (hand; low heads carry 80 %) |
 | Thread | 7.3 mm into the riser's 8.1 mm hole: nothing to change on the riser. If one bottoms, take 0.5 mm off its tip |
