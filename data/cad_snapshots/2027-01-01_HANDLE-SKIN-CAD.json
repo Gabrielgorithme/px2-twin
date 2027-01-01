@@ -1,0 +1,70 @@
+{
+ "task": "HANDLE-SKIN-CAD",
+ "date": "2027-01-01",
+ "label": "simulated (read from the CAD, SolidWorks 2027)",
+ "approval": "Gabriel 2027-01-01 16:32 \"Yes, put it in\"; sizes docs/handles/skin/CAD.md",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2027-01-01_HANDLE-SKIN-CAD_run2.zip"
+ },
+ "changed_files": {
+  "Components/HandleBowPiece.SLDPRT": {
+   "before": "0957e9540dd2aa64010184e892cd4e11c217133d72be18130b7c696fafff2b2d",
+   "after": "598c85de44c10f0d9c1ca12d415274df68966f35792bf056c4fbe3ca10c42767"
+  },
+  "Components/HandleCheekLeft.SLDPRT": {
+   "before": "ac741ffaf7cfc3127fc6218d203098df7d48103ed6c7cc9b84759233eaf01c95",
+   "after": "a561f38a268b2b92930e97ab8575b994b1ba49ad5120b354b52f33d9c4ab0f77"
+  },
+  "Components/HandleCheekRight.SLDPRT": {
+   "before": "060bbab6b8dc6ceb537119d71af982a2a929ec442392fab7b61771eaa51a6b96",
+   "after": "0ebddca4bfc030e223c1ac02b79d1c40c5cdc1730744c01d73aa6dd2d697e108"
+  },
+  "Components/HandleLeft.SLDPRT": {
+   "before": "703f15c10e3ba7f6e7a2fe9900aefabe31cc4da3ce4805dc25164390d8d4655e",
+   "after": "c52718f8e766c14acf58e434505025f5843f81d3bf3c799a90be0c87b88ffba3"
+  },
+  "Components/HandleRight.SLDPRT": {
+   "before": "fb6bd3f0eb2491beb02eb3f4a034deb302716ec3cf69a5821dcdcc7a4102761e",
+   "after": "ae7ef66395bfa8b245b4332e1a291183805c798023332c4378a98631969b8a8a"
+  },
+  "Components/HandleStock.SLDPRT": {
+   "before": "7990df1b10cff13f813260090931e4b4e029bcd027106ff43f0cc56adb156716",
+   "after": "c185d77461bd4988a98a5104df790ef26ac12e85681999f7e43980eaae3c51ba"
+  }
+ },
+ "new_files": {},
+ "volumes_mm3": {
+  "HandleCheekLeft": {
+   "before": 1802.64,
+   "after": 1826.494,
+   "mass_g": 1.1507
+  },
+  "HandleCheekRight": {
+   "before": 1832.942,
+   "after": 1826.618,
+   "mass_g": 1.1508
+  },
+  "HandleStock": {
+   "before": 16146.813,
+   "after": 16094.283,
+   "mass_g": 43.4546
+  },
+  "HandleLeft": {
+   "before": 15668.896,
+   "after": 15616.369,
+   "mass_g": 42.1642
+  },
+  "HandleRight": {
+   "before": 14767.643,
+   "after": 14715.004,
+   "mass_g": 39.7305
+  },
+  "HandleBowPiece": {
+   "before": 16295.14,
+   "after": 16306.04,
+   "mass_g": 45.82
+  }
+ },
+ "rebuild_errors": 0,
+ "files_compared": 264
+}
