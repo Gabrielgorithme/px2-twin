@@ -34,6 +34,8 @@ Pictures in `C:/PX2work/scratch/handle_rear/`; the reading beside them is the co
 - **And then: "They added too much material at the rear".** Fill only the gap itself; the rear of the lower handle keeps today's slim outline, nothing fuller than today behind it.
 - Show: today and new only, same view as his marked pictures, and one from behind. No long solve before he likes it.
 
+- **12:06, to today's handle with the two changes (`HANDLE-REAR-LOOK_new.png`): "Yes smooth it and add the tpu layer".** The shape is chosen. Left: the jag in the wood smoothed (about 2 mm), the TPU layer in the seam (held, replaceable, lock closes fully, the knock goes through metal), strength, reach, CAD sizes. The wood piece on the flat stays out.
+
 ## Inputs to use, not re-derive
 - Loads, holds and limits of the bow piece and the grip halves: `docs/fe/handle_look/solve.py` and `fe.json`, `docs/handoffs/HANDLE-LOOK.md`, `docs/handoffs/HANDLE-LIP-CAD.md` (halves u 0.71, key 0.75 in the knock: little spare there).
 - Fold: `docs/handles/look/fold.py` (47 positions, exact meshes). Reach of the cutters and set-ups: `docs/handles/look/reach.py`. His edges: `docs/handles/look/his_edges.json`, `run2/lock/6_solidworks.md` (lines of 12-27 and 12-28). Saved shape: `docs/cad/HANDLE-LOOK-CAD/CHANGE_LOG.md`.
