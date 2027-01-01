@@ -655,6 +655,7 @@ def restart(f: Facts, v: Verdict, settings: dict) -> bool:
         n = len(_sw_pids())
         if ok:
             event("restarted", holder=holder, seconds=round(took), sldworks_processes=n)
+            to_the_right_display(os.path.basename(exe))
             log_line("SW_RESTARTED", f"task {holder}: SolidWorks back in {took:.0f} s ({v.why}). "
                                      f"Tell {holder} to re-open its working copy and save nothing from before; unblock it.")
             note_for_gabriel(f"restarted SolidWorks at {_hhmm()}, task {holder}: {v.why} (your 12-14 rule)")
@@ -670,6 +671,19 @@ def restart(f: Facts, v: Verdict, settings: dict) -> bool:
             os.remove(LOCK())
         except OSError:
             pass
+
+
+def to_the_right_display(exe_name: str) -> None:
+    """Gabriel 2027-01-01: agents' programs on the right display, the left one is an OLED. Never fails a restart."""
+    try:
+        here = os.path.dirname(os.path.abspath(__file__))     # python -I leaves the script's own folder out
+        if here not in sys.path:
+            sys.path.append(here)
+        import right_display
+        for line in right_display.move([exe_name]):
+            event("moved_right", window=line)
+    except Exception as exc:                          # noqa: BLE001 - a window in the wrong place is not a failed restart
+        event("moved_right_failed", why=repr(exc)[:200])
 
 
 REPORT_ONCE = {"dialog": "SW_DIALOG", "hung_not_touched": "SW_HUNG_NOT_TOUCHED", "multi": "SW_MULTI",

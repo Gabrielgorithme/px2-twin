@@ -19,6 +19,11 @@
    "mcp__claude_ai_Superhuman_Mail",
    "mcp__claude_ai_Claude_Docs",
    "mcp__claude-in-chrome",
+   "mcp__claude_ai_Gmail",
+   "RemoteTrigger",
+   "CronCreate",
+   "PushNotification",
+   "SavePlugin",
    "--effort",
    "medium"
   ],
@@ -109,6 +114,7 @@
   ],
   "sw_auto_restart": true,
   "sw_max_mem_gb": 6.0,
+  "mem_second_heavy_commit_gb": 14,
   "task_ceiling_s": 10800,
   "audit_ceiling_s": 5400,
   "stall_s": 2700,
@@ -429,7 +435,7 @@
     "One picture: today, optimised and machinable side by side with mass and % of its limit, and an honest comparison; his CAD and the twin unchanged."
    ],
    "est_h": 4,
-   "mem_class": "heavy",
+   "mem_class": "medium",
    "test_budget_min": 5,
    "audit": "full"
   },
@@ -499,16 +505,190 @@
    "audit": "full"
   },
   {
+   "id": "TENS-TIP-CONFIG",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 73,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Both arm tips in SolidWorks as configurations to swap (Gabriel 1 January)",
+   "spec": "run2/specs/TENS-TIP-CONFIG.md",
+   "acceptance": [
+    "Backup made and checked; the part Tensioner has two more configurations, 'Tip B clean' and 'Tip B Fusion'; today's is unchanged, saved active, with the same volume and faces as before.",
+    "On the bow all three swap with knobs, screws and bolt holder in place, 0 errors, 0 new warnings; any new clash listed.",
+    "One SolidWorks picture of the three from the same view; two plain lines on how to swap and go back; what the twin reads is unchanged."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-REAR-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 72,
+   "deps": [
+    "HANDLE-REAR-LOOK",
+    "TENS-TIP-CONFIG"
+   ],
+   "dep_reason": {
+    "HANDLE-REAR-LOOK": "sizes and target solids",
+    "TENS-TIP-CONFIG": "has the bow open and saves it"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The new rear of the handle, the soft strip and the smooth upper wood in SolidWorks (Gabriel 1 January)",
+   "spec": "run2/specs/HANDLE-REAR-CAD.md",
+   "acceptance": [
+    "Backup made and checked; the seven handle parts corrected in their own sketches and the new part HandleSeal drawn, each within 0.05 mm (metal) or 0.1 mm (wood, print) of its target solid; curved faces are single smooth surfaces.",
+    "The bow rebuilds with 0 errors and 0 new warnings, handle down, half way and folded; no new clash but the strip's squeeze; nothing else changed.",
+    "Print file of the strip, holes, glue and cutter in the lists; one before / after picture from the views he approved."
+   ],
+   "est_h": 4,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-SKIN-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 74,
+   "deps": [
+    "HANDLE-SKIN"
+   ],
+   "dep_reason": {
+    "HANDLE-SKIN": "sizes and target solids"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The handle's clean skin in SolidWorks (Gabriel 1 January, after seeing it in 3D)",
+   "spec": "run2/specs/HANDLE-SKIN-CAD.md",
+   "acceptance": [
+    "Backup made and checked; upper woods, metal strip and bow piece ends cut from one clean surface, within 0.05 mm (metal) or 0.1 mm (wood) of their target solids; no kink, pinch or wave in the stripes on the bow, worst spot shown.",
+    "The bow rebuilds with 0 errors and 0 new warnings, handle down, half way and folded; no new clash; nothing else changed; what stays editable is stated.",
+    "One before / after picture from SolidWorks, stripes included."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "SCREW-HEADS-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 72,
+   "deps": [
+    "SCREW-HEADS",
+    "HANDLE-SKIN-CAD"
+   ],
+   "dep_reason": {
+    "SCREW-HEADS": "the sizes",
+    "HANDLE-SKIN-CAD": "has the bow open and saves it"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The sunk screw heads in SolidWorks, all three places (Gabriel 1 January)",
+   "spec": "run2/specs/SCREW-HEADS-CAD.md",
+   "acceptance": [
+    "Backup made and checked; front limb holder, rear limb holder and the bow body's front screw as in docs/screws/SIZES.md, drawn in the existing sketches; every head at or under its surface, measured.",
+    "The bow rebuilds with 0 errors and 0 new warnings; no clash; keys reach; nothing else changed.",
+    "Screw, shopping and cut lists and the press test line agree with the parts; one before / after picture."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-RESYNC-REAR",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 71,
+   "deps": [
+    "HANDLE-REAR-CAD",
+    "HANDLE-SKIN-CAD",
+    "SCREW-HEADS-CAD",
+    "KNURL-REAL"
+   ],
+   "dep_reason": {
+    "HANDLE-REAR-CAD": "the saved parts",
+    "HANDLE-SKIN-CAD": "changes the same handle parts: one read for both",
+    "SCREW-HEADS-CAD": "changes the limb holders: one read for all",
+    "KNURL-REAL": "changes the side woods: one read for all"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py px2_twin/effort/test_effort.py",
+   "title": "The new rear of the handle, its clean skin and the sunk screws reach the twin",
+   "spec": "run2/specs/CAD-RESYNC-REAR.md",
+   "acceptance": [
+    "cad_stale clean, no picture marked older shape for the changed handle parts; their Effort rows on the saved shape; the strip shown and moving with the lower handle.",
+    "Any other shape change since the last read is listed by part; mass of the bow old against new.",
+    "Pins changed only through their test's own path, shown old against new."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-SKIN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 73,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "The handle's visible skin designed like a car body: clean lines first, one surface, edges cut from it (Gabriel 1 January)",
+   "spec": "run2/specs/HANDLE-SKIN.md",
+   "acceptance": [
+    "Every visible curved face of the handle judged by stripes and combs on the bow; faults listed by part and place, good faces left alone.",
+    "One proposal in which the faulty faces come from one master surface with few control points and edges cut from it: no kink, pinch or unmeant wave inside a face or from metal to wood, shown in a picture beside today with the same camera and the worst spot; the shape Gabriel chose is kept.",
+    "Distance to today's surface, wood thickness, fold, strip and reach of the cutters checked; no CAD file changed; sizes for the CAD task written after Gabriel's yes."
+   ],
+   "est_h": 4,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "SCREW-HEADS",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 8,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Fewer protruding screw heads, front limb holder first: a proposal (Gabriel 1 January, low priority)",
+   "spec": "run2/specs/SCREW-HEADS.md",
+   "acceptance": [
+    "Every screw head that stands proud on the bow listed with how far, where and whether it is seen or touched, from the current CAD.",
+    "Front limb holder and the worst others: a flush solution with stock screws, checked for metal left, strength, thread, his cutters and key access, or one line why it stays.",
+    "One picture today against proposed; no CAD file changed; sizes written after Gabriel's yes."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
    "id": "KNURL-REAL",
    "tier": 3,
    "mode": "auto",
    "needs_sw": "edit",
    "priority": 5,
    "deps": [
-    "HANDLE-REAR-LOOK"
+    "HANDLE-REAR-LOOK",
+    "HANDLE-REAR-CAD",
+    "HANDLE-SKIN-CAD"
    ],
    "dep_reason": {
-    "HANDLE-REAR-LOOK": "may change the grip's wood"
+    "HANDLE-REAR-LOOK": "may change the grip's wood",
+    "HANDLE-REAR-CAD": "changes the same wood parts",
+    "HANDLE-SKIN-CAD": "changes the same wood parts"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
    "title": "The wood's knurling drawn as the ball end mill cuts it (Gabriel 1 January, very low priority)",
@@ -521,6 +701,84 @@
    "mem_class": "light",
    "test_budget_min": 10,
    "audit": "light"
+  },
+  {
+   "id": "TENS-BAR-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 72,
+   "deps": [
+    "TENS-TOPO",
+    "CAD-RESYNC-REAR"
+   ],
+   "dep_reason": {
+    "TENS-TOPO": "the final shape and its strength",
+    "CAD-RESYNC-REAR": "is reading the bow with today's bar"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The new cable bar in SolidWorks (Gabriel 1 January, after seeing it in 3D)",
+   "spec": "run2/specs/TENS-BAR-CAD.md",
+   "acceptance": [
+    "Gate met before the edit: wall beside the knob's hole and every other row at 0.85 or under on two densities, for the shape Gabriel approved.",
+    "Backup made and checked; Tensioner holds the new bar within 0.05 mm of its target, the two trial configurations are out, what stays editable is stated; stripes clean.",
+    "The bow rebuilds with 0 errors and 0 new warnings in Load and Preload, knobs, screws and cables in place, no clash, nothing else changed.",
+    "Milling notes, cut and shopping lists agree with the new bar; one before / after picture."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-RESYNC-BAR",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 71,
+   "deps": [
+    "TENS-BAR-CAD"
+   ],
+   "dep_reason": {
+    "TENS-BAR-CAD": "the saved bar"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py px2_twin/effort/test_effort.py",
+   "title": "The new cable bar reaches the twin",
+   "spec": "run2/specs/CAD-RESYNC-BAR.md",
+   "acceptance": [
+    "cad_stale clean, no picture marked older shape for the bar; its Effort rows on the saved shape.",
+    "The cable lies in the knob's groove through the whole cycle, both sides; nothing touches the bar.",
+    "Mass of the bow old against new; pins changed only through their test's own path, shown old against new."
+   ],
+   "est_h": 1.5,
+   "mem_class": "heavy",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-KEY-STATE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 66,
+   "deps": [
+    "CAD-RESYNC-REAR"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-REAR": "the saved handle and its solves"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
+   "title": "Does the handle's key really hold in only one way? (open point of the last audit)",
+   "spec": "run2/specs/HANDLE-KEY-STATE.md",
+   "acceptance": [
+    "The odd mesh solved again with the load in steps, sinking and side of contact reported beside the accepted solves.",
+    "The key pushed towards the second position (play both ways, load off centre): it returns, or the second position is real and its u counts.",
+    "CUT_GATE rows of the key and the hook part say the outcome; the script refuses a solve in the wrong state; his CAD unchanged."
+   ],
+   "est_h": 2.5,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
   }
  ]
 }

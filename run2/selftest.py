@@ -3165,6 +3165,10 @@ def T100_solidworks_lanes_winder_for_read_tasks_memory_class_and_idle_causes():
     st = {"mem_heavy_commit_gb": 6.0}
     assert r2.mem_gate(T("H", mem_class="heavy"), False, 8.0, st) == ""
     assert "another heavy" in r2.mem_gate(T("H", mem_class="heavy"), True, 20.0, st)
+    st2 = dict(st, mem_second_heavy_commit_gb=14)
+    assert r2.mem_gate(T("H", mem_class="heavy"), True, 16.0, st2) == ""
+    assert "another heavy" in r2.mem_gate(T("H", mem_class="heavy"), True, 12.0, st2)
+    assert "another heavy" in r2.mem_gate(T("H", mem_class="heavy"), True, None, st2)
     assert "free commit 3.0 GB" in r2.mem_gate(T("H", mem_class="heavy"), False, 3.0, st)
     assert r2.mem_gate(T("H", mem_class="heavy"), False, None, st) == ""
     assert r2.mem_gate(T("B", mem_class="browser"), True, 0.5, st) == ""

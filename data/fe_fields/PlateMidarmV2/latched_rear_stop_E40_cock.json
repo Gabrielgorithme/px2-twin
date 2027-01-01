@@ -2,8 +2,8 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "PlateMidarmV2#1",
- "mesh_set": "px2_2027-01-01_trim",
- "glb_sha256": "68de8b82eb739e93e0aec4d777e395fe355e3c5444f9eac785f597da2b9f2574",
+ "mesh_set": "px2_2027-01-01_rear",
+ "glb_sha256": "13f4c9607679082813e36b32f923d7dfdd49ec6d57b921658c19cc1d1a254a17",
  "n_vertices": 2947,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
  "vertices_sha256": "f18110f61691b32ec9fa7d0b79ca561744a26866d5dd27dff2e39227c086fc4f",
@@ -94,6 +94,11 @@
  },
  "display_mesh": "dmesh_8db54c070a4a.json",
  "dmesh_not_converged": [],
+ "light_level": {
+  "governing_vm_MPa": 114.09,
+  "light_vm_MPa": 112.69,
+  "reads_low_pct": 1.23
+ },
  "bc_regions": [
   {
    "kind": "held",
@@ -109,6 +114,7 @@
    "n_fe_nodes": 2988,
    "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
    "vertices": [
+    31,
     32,
     33,
     34,
@@ -123,16 +129,20 @@
     43,
     44,
     45,
+    51,
+    55,
     57,
     59,
     63,
     65,
+    67,
     69,
     71,
     75,
     77,
     81,
     83,
+    85,
     87,
     89,
     93,
@@ -141,10 +151,12 @@
     101,
     105,
     107,
+    109,
     111,
     113,
     117,
     119,
+    121,
     122,
     123,
     152,
@@ -229,7 +241,9 @@
     870,
     871,
     872,
+    2684,
     2685,
+    2704,
     2705,
     2706,
     2707,
@@ -243,16 +257,19 @@
     2715,
     2716,
     2717,
+    2721,
     2723,
     2725,
     2729,
     2731,
+    2733,
     2735,
     2737,
     2741,
     2743,
     2747,
     2749,
+    2751,
     2753,
     2755,
     2759,
@@ -261,10 +278,12 @@
     2767,
     2771,
     2773,
+    2775,
     2777,
     2779,
     2783,
     2785,
+    2787,
     2788,
     2789
    ]
@@ -3275,10 +3294,5 @@
     50364
    ]
   }
- ],
- "light_level": {
-  "governing_vm_MPa": 114.09,
-  "light_vm_MPa": 112.69,
-  "reads_low_pct": 1.23
- }
+ ]
 }

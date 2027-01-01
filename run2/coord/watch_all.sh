@@ -19,6 +19,8 @@ D=$(dirname "$0"); MS="$1"; S=/c/PX2work/run2_state
     if [ "$miss" -ge 2 ] && [ ! -f "$M" ]; then date > "$M"
       echo "SW $(date +%H:%M) TUNNEL_DOWN nothing listens on 127.0.0.1:8793: reopen it (README, SolidWorks on Winder)"; fi
     sleep 60; done ) &
+# Windows that hold agents up in Fusion or SolidWorks (Gabriel 2027-01-01): harmless ones are closed, the rest is said once.
+( $PY -I "$D/blocked.py" --watch Fusion360.exe SLDWORKS.exe 2>&1 ) &
 if [ -f "$D/sw_watchdog.py" ]; then
   # The SolidWorks watchdog restarts a hard-crashed SolidWorks itself (Gabriel 12-14) and logs what it did; follow its
   # log. After SW_RESTARTED: relay the new line of run2_state/sw_restarts.md to Gabriel and message the holder task.

@@ -1,0 +1,38 @@
+{
+ "label": "simulated",
+ "outplate": {
+  "name": "resync_rear_outplate_right",
+  "key": "4130e160e638fd45",
+  "nodes": 67939,
+  "peak_vm_MPa": 135.2,
+  "at_B": [
+   -184.807,
+   12.062,
+   9.053
+  ],
+  "u": 0.294,
+  "allowable_MPa": 460.0,
+  "converged": true,
+  "change_pct": 0.7025693894650661,
+  "passes": [
+   [
+    135.0,
+    60067
+   ],
+   [
+    134.2,
+    60171
+   ],
+   [
+    135.2,
+    67939
+   ]
+  ],
+  "unmasked": [
+   null,
+   null
+  ],
+  "equilibrium_ok": true,
+  "warnings": []
+ }
+}

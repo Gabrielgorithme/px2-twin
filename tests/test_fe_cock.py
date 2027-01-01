@@ -34,7 +34,8 @@ STUDIES = (
 )
 
 # Field-only twins of reference solves, on the twin part itself (nodes on the GLB vertices for the field self-check)
-FIELD_ONLY = ("outplate_v2_glb_rear_stop_e40",)
+# CAD-RESYNC-REAR 2027-01-01: the right outer plate is no longer the left one's mirror image, it has a solve and a field of its own
+FIELD_ONLY = ("outplate_v2_glb_rear_stop_e40", "outplate_v2_glb_rear_stop_e40_right")
 
 
 def _entries():
@@ -97,9 +98,10 @@ def test_manifest_entries_and_fields():
     # the twin peak check there (-12.8 %) and waits for Gabriel's approximate tag (export_cock.py SPACER_FIELD_OK)
     # TRIGGER-FIELD 12-23, old -> new: 7 -> 6, PlateSliderV3_M#1 out (its solve is of the plate before the 12-22 rounds)
     # CAD-RESYNC-BOW 12-29, old -> new: 6 -> 5, PlateSliderV3#1 out too (tooth moved; its new field is CARRIAGE-TOOTH-CAD's solve)
-    assert {e["part"] for e in ents} == {"SliderBody_OutPlateV2#1", "PlateArm#1",
+    # CAD-RESYNC-REAR 2027-01-01, old -> new: 5 -> 6, the right outer plate's own entry (it was drawn as the left one's mirror)
+    assert {e["part"] for e in ents} == {"SliderBody_OutPlateV2#1", "MirrorSliderBody_OutPlateV2#1", "PlateArm#1",
                                          "PlateArm_ M#1", "PlateMidarmV2#1", "PlateMidarmV2_M#1"}
-    assert len(ents) == 5
+    assert len(ents) == 6
     top = json.loads((FIELDS / "manifest.json").read_text(encoding="utf-8"))["entries"]
     assert not {e["fe_key"] for e in top} & {e["fe_key"] for e in ents}, "FE-COCK entries belong in manifest.d only"
     for e in ents:
@@ -134,7 +136,8 @@ def test_outplate_governing_peak_is_the_converged_rear_flank():
     e = next(e for e in _entries() if e["part"] == "SliderBody_OutPlateV2#1")
     # BOW-FIELDS 12-29 pin old -> new: the field is solved on the CAD's own round slot (41fc07aec8bffb47), so its rear
     # flank settles and is the governing peak itself, 135.9 MPa (was: masked, 137.86 MPa quoted from the STEP solve above)
-    assert "135.9" in e["governing_peak_note"] and "rear slot flank" in e["governing_peak_note"]
+    # CAD-RESYNC-REAR 2027-01-01 pin old -> new: 135.9 -> 136.2 MPa, solved on the plate with its front screw countersunk
+    assert "136.2" in e["governing_peak_note"] and "rear slot flank" in e["governing_peak_note"]
     # LIMB-TWIN 12-18 pin old -> new: the field is re-solved on the 12-17 plate (aa3c84f446506585); its highest value
     # outside the masked flank is now the boss corner beside the held moved stop hole (inside clamp_skip), and its
     # governing peak the front flank 125.4 MPa (was: "pivot-bore peak 119.1" on e6f80d901bc044cb)
@@ -142,5 +145,6 @@ def test_outplate_governing_peak_is_the_converged_rear_flank():
     # the governing peak outside the masked flank and the held zones is now the lever bore 117.5 MPa (was the front
     # flank 125.4 MPa on aa3c84f446506585, a load-patch edge that reads 108.7 MPa on the new mesh)
     # BOW-FIELDS 12-29 pin old -> new: 24b75513765727be with a masked flank -> 41fc07aec8bffb47 with nothing masked
-    assert e["fe_key"] == "41fc07aec8bffb47" and e["peak_note"].startswith("12-29 plate (41fc07aec8bffb47)")
+    # CAD-RESYNC-REAR 2027-01-01 pin old -> new: 41fc07aec8bffb47 -> 08158abd64daf56e
+    assert e["fe_key"] == "08158abd64daf56e" and e["peak_note"].startswith("2027-01-01 plate (08158abd64daf56e)")
     assert e["not_converged"] == []

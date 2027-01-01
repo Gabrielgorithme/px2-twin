@@ -3213,29 +3213,29 @@
    "check": "window corner by the body and the neighbour window's corner, yield",
    "load": "clamp_N",
    "mode": "scaled",
-   "k": 0.075710784,
+   "k": 0.075833333,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 460.0,
    "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+   "source_file": "docs/cad/CAD-RESYNC-REAR/effort_src.json",
    "source_key": "riser.dry_MPa / riser.dry_clamp_N",
-   "tag": "simulated (his RiserLeft of 12-30 alone, linear; two densities, MPa: window corner by the body 307 / 308; neighbour window's corner 309 / 307; pushes from 30 dry fires on assumed inputs)",
+   "tag": "simulated (his RiserLeft of 2027-01-01 alone, linear; two densities, MPa: window corner by the body 307 / 308; neighbour window's corner 309 / 307; pushes from 30 dry fires on assumed inputs)",
    "valid_for": "the shot and the dry fire only: at the push the limbs' root gives in nine dry fires of ten, 4380 N, set against the 4080 N of limb end load the page has; in a shot the fatigue row governs",
    "active": true,
-   "note": "CAD-RESYNC-RISER: u 0.67 at both corners in nine dry fires of ten (0.91 before the corner by the body went from R3 to R6 on 12-30); 0.74 in the highest of 30. The string's pull alone: the post's push comes at another instant (POST-SWING). The riser taken as following at once. If it rings on its own stiffness with the bow's body held still, 0.80, 0.82 with less damping, about 0.88 at the stiffest assumed (scaled); a bow in the hands is freer, probably lower. The corner by the body is pressed, its neighbour is in tension. The 10 mm pin's hole reads 0.77 with the pin as a smooth push, which reads high there: 0.55 in contact on the shape before",
+   "note": "CAD-RESYNC-REAR: his riser of 2027-01-01, front holes 2.5 for M3; the corners read within 1 MPa of before. u 0.67 at both corners in nine dry fires of ten (0.91 before the corner by the body went from R3 to R6 on 12-30); 0.74 in the highest of 30. The string's pull alone: the post's push comes at another instant (POST-SWING). The riser taken as following at once. If it rings on its own stiffness with the bow's body held still, 0.80, 0.82 with less damping, about 0.88 at the stiffest assumed (scaled); a bow in the hands is freer, probably lower. The corner by the body is pressed, its neighbour is in tension. The 10 mm pin's hole reads 0.77 with the pin as a smooth push, which reads high there: 0.55 in contact on the shape before",
    "derive": {
     "kind": "json_point",
     "stress": [
-     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+     "docs/cad/CAD-RESYNC-REAR/effort_src.json",
      [
       "riser",
       "dry_MPa"
      ]
     ],
     "load": [
-     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+     "docs/cad/CAD-RESYNC-REAR/effort_src.json",
      [
       "riser",
       "dry_clamp_N"
@@ -3259,24 +3259,24 @@
    "allowable": 338.0,
    "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+   "source_file": "docs/cad/CAD-RESYNC-REAR/effort_src.json",
    "source_key": "riser.shot_MPa / riser.shot_clamp_N",
    "tag": "simulated (RISER-CORNER-CAD's four unit solves of the R6 shape in his CAD, two densities, MPa: window corner by the body 101 / 101; neighbour window's corner 107 / 107; pushes from 30 shots of 190 gr at the stiff cord, assumed inputs)",
    "valid_for": "bolt shots, 25 000 cycles: at the push the limbs' root gives in nine shots of ten, 1601 N, set against the 1451 N of limb end load the page has",
    "active": true,
    "bolt_only": true,
-   "note": "CAD-RESYNC-RISER: u 0.38 at the design case (0.48 with the R3 corner), judged at the push of the limbs' root, 1.10 times the limb end's (SHOT-RING). A shot does not make the riser ring up: on its own spring it gets less than held still. Every swing of a shot counted: 0.42 at the likely 2 % damping, 0.41 at 5 %, 0.49 on a riser that does not give. The front 5 mm pin's hole, pushed by the post at another instant, has no row: 0.52, counted 0.53. Bow's body held still; weight and damping assumed",
+   "note": "CAD-RESYNC-REAR: his riser of 2027-01-01, front holes 2.5 for M3; the corners read within 1 MPa of before. u 0.38 at the design case (0.48 with the R3 corner), judged at the push of the limbs' root, 1.10 times the limb end's (SHOT-RING). A shot does not make the riser ring up: on its own spring it gets less than held still. Every swing of a shot counted: 0.42 at the likely 2 % damping, 0.41 at 5 %, 0.49 on a riser that does not give. The front 5 mm pin's hole, pushed by the post at another instant, has no row: 0.52, counted 0.53. Bow's body held still; weight and damping assumed",
    "derive": {
     "kind": "json_point",
     "stress": [
-     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+     "docs/cad/CAD-RESYNC-REAR/effort_src.json",
      [
       "riser",
       "shot_MPa"
      ]
     ],
     "load": [
-     "docs/cad/CAD-RESYNC-RISER/effort_src.json",
+     "docs/cad/CAD-RESYNC-REAR/effort_src.json",
      [
       "riser",
       "shot_clamp_N"
@@ -4038,29 +4038,29 @@
    "check": "mouth of the 10 mm pin's hole, yield",
    "load": "clamp_N",
    "mode": "scaled",
-   "k": 0.074951,
+   "k": 0.064607843,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 460.0,
    "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/dryfire/swing/posts/effort_src.json",
+   "source_file": "docs/cad/CAD-RESYNC-REAR/effort_src.json",
    "source_key": "holder.dry_MPa / holder.dry_clamp_N",
-   "tag": "simulated (joint that can slip, two densities 256 / 267 MPa at 3920 N; friction and screw pull assumed; carried on to 4380 N with all that is added on the pin)",
+   "tag": "simulated (his holder of 2027-01-01, joint that can slip, solved at this push, 264 MPa on one density; two densities 1.4 % apart in the ringing dry fire; friction and screw pull assumed)",
    "valid_for": "the shot and the dry fire only: at the push the limbs' root gives in nine dry fires of ten, 4380 N, set against the 4080 N of limb end load the page has; in a shot the fatigue row governs",
    "active": true,
-   "note": "POST-SWING: u 0.66 in a dry fire (0.60 at the limb end's 4080 N, 0.58 at 3920); 0.83 on the 6061 holder glued and screwed; if the riser rings, 0.80 solved with contact (SHOT-RING, 367 MPa at 5378 N, one density), 0.85 when only scaled",
+   "note": "CAD-RESYNC-REAR: u 0.57 in nine dry fires of ten on the holder with sunk low heads, face 1.0 further out (0.66 before, carried on from a smaller push; here solved at it). If the riser rings: 0.72, solved at 5378 N on two densities (332 / 327 MPa, SCREW-HEADS), 0.76 before",
    "derive": {
     "kind": "json_point",
     "stress": [
-     "docs/dryfire/swing/posts/effort_src.json",
+     "docs/cad/CAD-RESYNC-REAR/effort_src.json",
      [
       "holder",
       "dry_MPa"
      ]
     ],
     "load": [
-     "docs/dryfire/swing/posts/effort_src.json",
+     "docs/cad/CAD-RESYNC-REAR/effort_src.json",
      [
       "holder",
       "dry_clamp_N"
@@ -4078,30 +4078,30 @@
    "check": "outer edge behind the rear screw, steady squeeze and swing, fatigue over 25 000 shots",
    "load": "clamp_N",
    "mode": "scaled",
-   "k": 0.1437684,
+   "k": 0.130872093,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 338.0,
    "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
    "material": "7075-T6",
-   "source_file": "docs/ballistics/shot_ring/effort_src.json",
+   "source_file": "docs/cad/CAD-RESYNC-REAR/effort_src.json",
    "source_key": "holder.shot_fatigue_eq_MPa / holder.shot_clamp_N",
-   "tag": "simulated (joint that can slip, last two densities 1.4 % apart; friction and screw pull assumed; solved at 1608 N along the limbs' root, not solved again)",
-   "valid_for": "bolt shots, 25 000 cycles, at or above 1458 N of limb end, where the root pushes with the solved 1608 N; below, the screws' steady part makes it read low",
+   "tag": "simulated (his holder of 2027-01-01, joint that can slip, two densities 0.2 % apart; friction and screw pull assumed; solved at the design shot's own push, 1898 N along the limbs' root)",
+   "valid_for": "bolt shots, 25 000 cycles, at or above the design case's 1720 N of limb end, where the root pushes with the solved 1898 N; below, the screws' steady part makes it read low",
    "active": true,
    "bolt_only": true,
-   "note": "SHOT-RING: u 0.73 at the design case (0.66 at the limb end's load), judged at the push of the limbs' root, 1.10 times the limb end's; BOW-FINER-CHECKS' solve carried on in a straight line, Goodman, shown as u times 338 MPa. A shot does not make it ring up. Every swing counted: 0.75 at the likely 2 % damping, 0.73 at 5 %, and 0.86 on a riser that does not give, over the 0.85 target; at the shots' own loads, without going up to the design case, 0.65 and 0.74",
+   "note": "CAD-RESYNC-REAR: u 0.67 at the design case on the holder with sunk low heads (0.73 before, carried on from a smaller push), Goodman, shown as u times 338 MPa; judged at the push of the limbs' root, 1.10 times the limb end's. A shot does not make it ring up. Every swing counted, on the holder before: 2 % more at the likely damping, 18 % more on a riser that does not give (SHOT-RING); not solved again on this one",
    "derive": {
     "kind": "json_point",
     "stress": [
-     "docs/ballistics/shot_ring/effort_src.json",
+     "docs/cad/CAD-RESYNC-REAR/effort_src.json",
      [
       "holder",
       "shot_fatigue_eq_MPa"
      ]
     ],
     "load": [
-     "docs/ballistics/shot_ring/effort_src.json",
+     "docs/cad/CAD-RESYNC-REAR/effort_src.json",
      [
       "holder",
       "shot_clamp_N"
@@ -4692,13 +4692,13 @@
    "follow_up": null
   },
   {
-   "part": "Folding handle (grip halves, wood, hinge links, pins, key, lever, cheeks)",
+   "part": "Folding handle (grip halves, wood, hinge links, pins, key, lever, cheeks, soft strip)",
    "cad_products": [
-    "^Handle(Bone(Left|Right)|Wood(Left|Middle|Right)|Cheek(Left|Right)|BowPiece|Key|LinkLong|LinkShort|Lever|PinLong|PinShort|Spacer|Spring)$",
+    "^Handle(Bone(Left|Right)|Wood(Left|Middle|Right)|Cheek(Left|Right)|BowPiece|Key|LinkLong|LinkShort|Lever|PinLong|PinShort|Spacer|Spring|Seal)$",
     "^4x16 Dowel$",
     "^6x20 Dowel M4 Tapped$"
    ],
-   "reason": "loaded by the hand, not by the shot: its strength has its own study (docs/handoffs/HANDLE-EASY-CAD.md), which the shot's loads cannot scale",
+   "reason": "loaded by the hand, not by the shot, so the shot's loads cannot scale it. Solved on the parts saved 2027-01-01, an assumed 400 N knock at the toe (simulated): bow piece u 0.47, left half 0.72, right half 0.68, key 0.77 (docs/cad/CAD-RESYNC-REAR/handle_bow.json, handle_halves.json); the rest in docs/handoffs/HANDLE-EASY-CAD.md. The printed strip carries nothing",
    "follow_up": null
   },
   {

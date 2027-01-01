@@ -1,0 +1,20 @@
+{
+ "label": "simulated geometry, SolidWorks exports; triangles as tools/mesh_pipeline.py makes them (0.05 mm, 0.5 rad)",
+ "old_Left": {
+  "triangles": 3588,
+  "glb_kB": 114
+ },
+ "new_Left": {
+  "triangles": 27352,
+  "glb_kB": 600
+ },
+ "old_Right": {
+  "triangles": 3632,
+  "glb_kB": 114
+ },
+ "new_Right": {
+  "triangles": 27290,
+  "glb_kB": 600
+ },
+ "whole_twin_triangles_today": 352310
+}

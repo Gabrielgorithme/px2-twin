@@ -52,6 +52,32 @@ What the coordinator sees still wrong on it (his eye decides in the end):
 - Bodies and recipe: the worker, `docs/tens_topo/tip/`. Fusion: the coordinator. Free, 3-axis from above and below, and a stiffer one.
 - He sees the natural shapes first (one picture, side by side), then the drawn end follows what he likes in them, with the look points above. The chosen end still passes our own solves, u 0.85 or less.
 
+## Gabriel's pick of the tip (1 January 2027, 12:40; it replaces the cut corners above)
+He chose **"B, cleaned up"**: Fusion's 3-axis shape (`docs/tens_topo/tip/fusion/tip_02_3axis_7075_it18.stl`, numbers in its README) from the picture on the whole bow (`docs/cards/TENS-TOPO_tips_on_bow.png`). What he was told: same flow into the arm, slim nose, smooth faces, a simpler underside. The plain kite sketch in that picture was not picked: it reads as a nut on the arm's end.
+- Keep what makes it B: the arm narrows, swells once round the knob, widest 5 to 10 behind the axis, and runs out in a slim nose about 10 ahead; the top sweeps up into the arm in one curve behind the cable's room.
+- Clean: a few large surfaces, each edge one even line. **No bumps (Gabriel, 12:45: "The curved surface look bumpy on this preview").** Draw real curves and lofts, never a copy of the mesh; check with curvature or reflection lines, and use fine triangles in the pictures so that they show the true surface.
+- Underside: one plain face or one shallow hollow with a ball end mill's radius, whatever looks calmer and mills in the two set-ups of today. Weight is no issue: add metal where a line or the strength needs it.
+- The rest of the bar follows: arm edges, bridge and window in the same language (the window's blob with the tooth is still to be cleaned), one continuous bevel.
+- Order: quick solid, look at it on the bow yourself, redraw, then **one** version to the coordinator with pictures as in `tip/bow_picture.py` (on the bow, close, from below) beside B as it came. Long solves (u 0.85 or less, ringing included) only after his yes.
+
+## Gabriel after comparing both tips in SolidWorks (1 January 2027, about 14:00; it replaces "B, cleaned up" and `swell`)
+**"Keeping B Fusion but 1. Smoothen the sharp red bits 2. Blend it with the existing body : either blend it somehow or re do the study in Fusion for everything at once so it's already blended"**. His two marked pictures: `C:/PX2work/scratch/tip_marks/`.
+- `1_top_ledge.png`: the sharp curved ledge behind the knob, where the top drops to the flat under the cable, over its whole length and out to both sides.
+- `2_underside.png`: the sharp edges on the underside, all round the flat face with the screw seat and down both sides of the tongue that runs back to the arm.
+- His other complaint is the seam: the tip sits on the old arm like a cap, with steps at the sides, top and underside.
+**Two routes, both live.** The coordinator first chose the blend alone; Gabriel, minutes later: **"Yeah but it might be hard to blend don't write off re doing it"**.
+- **Route 1, blend:** the steps below. At most about 1.5 agent-hours for the first honest attempt. Look at it yourself: if the join still reads as a cap on an arm, or needs patches, stop there and say so; no third repair.
+- **Route 2, a new study of the whole bar at once:** get it ready first (about half an hour, before the blend), so that it can start the same day: bodies and loads of the first study (TENS-TOPO-SETUP, mount and side screws fixed) with the tip study's open sleeve, seat and real hole at both knobs instead of the round disc, real neighbours as no-go, both hands or one with a mirror plane, 3-axis from above and below, 4 mm cutter, ball radius where Fusion offers it, and a minimum thickness that his mill likes. Put it in `docs/tens_topo/whole/` with the exact settings. Fusion itself: the coordinator, who reads the cost line first.
+- Start from the raw B as it is in his CAD (`docs/cad/TENS-TIP-CONFIG/fusion_full.step`, on main), not from `swell`: its outline, its sweep and its hollows underneath are what he keeps.
+- One body from the tip to the mount: outline, top, sides and underside run on into the arm with no seam, step or change of bevel; reshape the arm towards the mount as far as that needs. The mount, holes, screw and knob seats and the neighbours' room stay. Window behind the bridge as in `swell` (plain, no tooth).
+- The red edges become soft, broad transitions (a fillet that grows and fades, not a 0.5 mm break). At the ledge mind the cable's room and the knob's seat: round the upper edge, hollow the foot, nothing into the cable. Below: the flat round the screw seat flows into the hollows.
+- No bumps and no dents left over from the mesh: few large surfaces, checked with reflection lines. His mill: 3-axis from above and below, hollows for his 3 mm ball (R1.5 or more, larger where there is room).
+- Before he sees it: the quick checks on one density (plain pull, ringing, the cable's tipping) so that the shape shown can hold; weight is no issue, add metal where a line or the strength needs it. Gap to screw M3x8-1 and to the moving trigger parts over the cycle (the clean one came to 0.50 there, today 1.52).
+- Then one picture to the coordinator: his own two views (close from above behind the knob, straight from below) and one on the bow, raw B beside the blended one. Full solves after his yes; the CAD configuration is a short task of its own.
+
+## Gabriel to the picture of the blend (1 January, about 15:25; the newest)
+**"I don't like the blending it takes away too much from the topological optimization, do a whole optimisation again".** (He wrote "New riser:" before it; the picture he answered was the arm tip's.) So route 2, the whole bar at once in Fusion; the blend is not chosen. What the optimiser finds is the look: its ribs, hollows and sweeps stay visible in the final part. Making it smooth means taking out facets and dents, not the shape. The ring round the knob's hole gets the wall it needs inside the study, so that nothing has to be fattened afterwards.
+
 ## Done when
 The acceptance lines hold.
 
@@ -67,3 +93,27 @@ His SolidWorks CAD and the twin (he decides after the picture); a new mount; mon
 ## Coordinator's notes on Fusion (1 January)
 - Version 2707.1.38. `adsk.sim` has `GenerativeStudy`, milling limits and load cases, but `Simulations.get(doc)` answered None, also in a saved document and with the Simulation workspace open. Let Fusion load fully before the first call (a workspace opened too early breaks the session).
 - `generate()` sends the bodies to Autodesk's cloud; the document must be saved first.
+
+## Newest, 1 January 2027, 19:04: the tip's look is given, Fusion's tip B
+Gabriel, to the whole bar from our own optimiser (broad round arms): **"No it doesn't look like the previous tip I liked. What I'm looking for is the same look at the tip as the version that was ruined by blending"**. Earlier on the same tip: "Keeping B Fusion but 1. Smoothen the sharp red bits 2. Blend it with the existing body".
+
+**What makes that tip** (top row of `docs/cards/TENS-TOPO_blend.png`, `docs/cards/TENS-TIP-CONFIG_three.png` right, his marks in `C:/PX2work/scratch/tip_marks/`). All of it has to be recognisable at a glance, beside the original, same camera:
+- outline like a kite: narrow neck, straight flanks fanning out to the widest point just behind the knob's axis, then a slim nose that stays under the cable;
+- on top the arc-shaped crest behind the knob and the saddle that sweeps from it into the arm;
+- underneath the sculpted part: the raised land round the screw that runs back as one off-centre rib, with a hollow on each side. The blend filled these and lost the look.
+What he wants different from Fusion's file: the sharp edges he marked red become soft rounds (the crest's ledge on top; the land's edge, rib and small facets underneath), and the join to the arm disappears.
+
+**How**
+1. Hold the tip: redraw it as clean surfaces close to the mesh (0.3 mm nearly everywhere outside the rounds he asked for; show the map). No averaging over hollows, rib or crest: a smoother that flattens them is the wrong tool there.
+2. Let our optimiser shape only the arm and root behind it, with the tip's cells fixed, so that the metal runs on from the tip's own flanks, saddle and rib into the mount. Same room, loads and milling rule; the large round where the arm leaves the mount stays.
+3. Strength: the plain wall beside the hole read 488 MPa at this tip's width (yield 460) and 367 at 1.4 mm wider each side (contact solve, one density). Find the metal where it isn't seen first: height, the land, the hollow's floor, the nose's depth. Widen only if nothing else works, as little as needed, keeping the outline's character, and say how much.
+4. **Show before polishing.** First a picture of the redrawn tip on the whole bow beside Fusion's own tip, same cameras as `TENS-TOPO_blend.png` (behind the knob, from below, on the bow), plus the STEP in frame B for the 3D page; then needs_human. Root corner under 0.85 by the plain solve if it can be had in the same session; contact, ringing and shots after his yes.
+Done for this step: he would say "that's the tip I liked", now without sharp edges and growing out of the arm.
+
+## Newest, 1 January 2027, 20:09: almost, the thin bridge comes back
+Gabriel turned `tipb` in 3D and answered **"Almost, I left comments in 3D"**. His one comment, on the spot x -203.7, y -9.5, z 22.8: **"There used to be a thin bridge here that looked cool"**. The rest of the shape he left uncommented: tip and arms stay as they are in `tipb`.
+1. **Bring the thin bridge back:** the slim tie that linked the two arms in front of the mount's nose and left a window behind it, as on `tie` and `swell` (earlier sizes: about 3.0 to 3.2 wide, 4.5 to 4.95 tall, window 5.1 for the 4 mm cutter). It grows out of both arms in one line with their front edges and saddles, thin from above, no stub, no step. Look at how it read on those two pictures first and keep that character; free of trigger, sear, bolt holder and cable over the cycle.
+2. **Clean the surfaces** on top and underneath: hollows, rib and crest stay, the lumps between them go. Stripes in place on the bow, each face and where the tip runs into the arm; he named no ripple because he was told it is not clean yet. Redo until an industrial designer would sign it. Small hollows under R1.5 opened for his 3 mm ball.
+3. **Strength:** root corner to 0.85 or under, then the contact solve for the wall beside the hole (488 MPa at this width before), then ringing and shots, two densities where 0.6 or more. Metal first where it isn't seen (height, land, hollow floor, nose's depth); widen the tip last, as little as needed, and say how much. The bridge may help: say what it carries. Outer plates' gap to 0.3.
+4. Then needs_human with the picture (Fusion's tip / new, same cameras, plus one from above that shows the bridge), the numbers, and `result/<name>_frame_B.step` for the 3D page.
+The STEP's own volume reads 20 076 and 18 376 mm3 in OpenCASCADE for the same solid whose mesh holds 17 853: some faces are oddly parametrised. Fix that before SolidWorks sees it.

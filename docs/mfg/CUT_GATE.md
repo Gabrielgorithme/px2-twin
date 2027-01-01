@@ -2,12 +2,12 @@
 
 30 December 2026. Your CAD as saved today.
 
-**Nothing waits for another study.** 37 of the 65 pieces can be cut now. 28 wait: 26 for something you measure, 2 for something you buy.
+**Nothing waits for another study.** 37 of the 65 pieces can be cut now. 28 wait: 26 for something you measure, 2 for something you buy. The sunk screw heads are in the CAD since 1 January.
 
 ## Ready
 **Bow**
-- Riser halves (they carry the limbs) and the clamp that joins them
-- Rear limb holders
+- Riser halves (they carry the limbs) and the clamp that joins them. Their four front edge holes are M3 now (drill 2.5), not M4
+- Rear limb holders (they press the limb roots down), once you have the 12 mm plate. The 10 mm pin hole only together with the riser
 - Tensioner (cable mount at the front)
 - Bolt guide (rail under the bolt). Cut it after the middle body plates
 - Lever arms, the lever's middle arms, its hand bar
@@ -27,6 +27,7 @@
 | Check the nut's catch (the nut holds the string): key, 3 mm pin, feelers | 5 min | the sear (hook that holds the nut) |
 | Measure the nut that holds your cutter. We planned with 19 mm | 5 min | the grip halves, and the piece behind the bow |
 | Mill the test coupon: hole spacings and one small pocket | an evening | the six body plates, the trigger halves |
+| Measure the first M3 countersunk screws you buy: head width, head height, depth of the hex hole. A head 6.0 wide and 1.75 high sits under the surface; the tallest allowed could stand 0.16 mm out at the limb holders, 0.26 at the body. Filing it down makes the 2 mm hex hole shallower | 5 min | the front limb holders, the countersink in the left outer body plate |
 | Squeeze one printed limb cushion, read the push | an evening | the front limb holders, and the limb posts (posts the limbs press on) |
 | Mill one 5.03 hole in scrap | same evening | the limb posts |
 | Make and stretch both cables, measure them | an evening | the two cable knobs |
@@ -63,7 +64,7 @@ Nothing else to decide.
 | Trigger halves | `TriggerLeft` 63227273<br>`TriggerRight` 41c5845f | 2 | 7075, 6 | 2 each* | 0.50, 600 N latched, two meshes | - | only from today's CAD: an old half touches the lever | **wait: measurement** | coupon (bench sheet 1), an evening |
 | Sear (hook that holds the nut) | `Sear` df766676 | 1 | 7075, 12 | 2 or more* | 0.77, nose pin's hole, 408 N, fatigue, two meshes | - | 28 small steps: r 0.75 corner mill or a ball | **wait: measurement** | nut's catch height, before the nose pin's hole; 5 minutes with key, pin, feelers |
 | Stop bolt's bushes | `EccentricBush` 1199f50b | 2 | 7075, 7 | 1* | 0.02, 200 N on the bolt | - | wall 0.8: light cuts | **ready** | - |
-| Outer body plates | `SliderBody_OutPlateV2` 4100b680<br>`MirrorSliderBody_OutPlateV2` fc779f27 | 2 | 7075, 2 | 1 each* | 0.78, cocking, fatigue; dry fire 0.70 | - | all six body plates drilled and reamed in one stack | **wait: measurement** | coupon, same evening |
+| Outer body plates | `SliderBody_OutPlateV2` d06e6395<br>`MirrorSliderBody_OutPlateV2` 793288fc (front screw sunk, 2027-01-01) | 2 | 7075, 2 | 1 each* | 0.78, cocking, fatigue; dry fire 0.70; edge beside the countersink 0.61, by hand | - | all six body plates drilled and reamed in one stack. **Upper front screw hole: 2.5 through the stack, not 3.2**; M3 in the right outer plate, 3.2 in the others after. Countersink in the left one, **Ø6.2 at most** | **wait: measurement** | coupon, same evening |
 | Middle body plates | `SliderBody_MidPlateV2` 67367131<br>`MirrorSliderBody_MidPlateV2` 3ca2750b | 2 | 7075, 4 | 2 each* | 0.84, dry fire, web behind the guide's pocket, nine in ten | 1.2 mm mill for the guide's pockets; your 1 mm flat also fits (my reading: 1.1 deep, 2 of flute) | fold pocket 2.65 deep, never more; try the block magnet before unclamping | **wait: measurement** | coupon, same evening |
 | Rear spacer plates (between the middle plates) | `SliderBody_MidPlate2` e33c2fd1 | 2 | 7075, 3 | 1 each* | 0.39, latched 517 N, nut pin's hole, against fatigue, by hand from 131 MPa | - | same stack | **wait: measurement** | coupon, same evening |
 | Bolt guide (rail under the bolt) | `BoltGuide` b03a073b | 1 | 6061, 10 | 1 | 0.68, slope's foot, dry fire | - | cut after the middle plates; take the lugs down until a 0.05 feeler goes in and a 0.10 doesn't | **ready** | - |
@@ -77,14 +78,14 @@ Nothing else to decide.
 | Lever's hand bar | `ArmSpacer` 94cd4c0a | 1 | 6061, 10 | 1* | 0.01, hand pull | - | screw holes first, magnet pocket last | **ready** | - |
 | Bolt hold arm (small arm that holds the bolt down) | `BoltHoldArm` e14e2e26 | 1 | 7075, 3 | 1 + hole* | 0.40, dry fire, by hand | - | - | **ready** | - |
 | Bolt hold bracket (bent sheet that carries that arm) | `BoltHoldBracket` 0ff881e6 | 1 | 5052 sheet, 2.5 | 1, then bent* | 0.62, ear, 280 N | - | drill and countersink after bending | **ready** | - |
-| Riser halves (carry the limbs) | `RiserLeft` 252e1078<br>`RiserRight` 5b633df7 | 2 | 7075, 15 | 2 each*, edge holes on the drill press | 0.67, dry fire, both corners, two meshes; 0.80 ringing; 10 mm pin's hole 0.77 | - | post pins' holes in one clamping, under size, then 5H7; R6 corner as drawn | **ready** | - |
+| Riser halves (carry the limbs) | `RiserLeft` 3e2bad7f<br>`RiserRight` 3c5bc850 (front holes M3, 2027-01-01) | 2 | 7075, 15 | 2 each*, edge holes on the drill press | 0.67, dry fire, both corners, two meshes; 0.80 ringing; 10 mm pin's hole 0.77 | - | post pins' holes in one clamping, under size, then 5H7; R6 corner as drawn. Four front edge holes: M3, drill 2.5, 6.0 deep | **ready** | - |
 | Riser clamp (joins the halves) | `RiserClamp` 19e47f8a | 1 | 6061, 10 | 2* | 0.16, dry fire | - | - | **ready** | - |
-| Rear limb holders | `RearLimbHolder` 81465182 | 2 | 7075, 12 | 2 each* | 0.73, shot, fatigue; 0.80 ringing dry fire | - | 10H7 hole for the bought pin: opened through holder and riser together, screwed in place | **ready** | - |
-| Front limb holders | `FrontLimbHolder` 378ab934 | 2 | 7075, 8 | 2 each* | 0.82 to 0.84, hardest cushion, 765 N, two meshes | - | needs M4 x 10 12.9 | **wait: measurement** | cushion press test: at most 765 N per cushion; an evening |
+| Rear limb holders | `RearLimbHolder` 3ddbba1d (1 mm thicker, 2027-01-01) | 2 | 7075, 12 (11.35 thick) | 2 each* | 0.72 ringing dry fire, two meshes; 0.67, shots, fatigue | - | 10H7 hole for the bought pin: opened through holder and riser together, screwed in place with its M4 x 10 low heads | **ready** | - |
+| Front limb holders | `FrontLimbHolder` bbe33f6d (1 mm thicker, 2027-01-01) | 2 | 7075, 8 (7 thick) | 2 each* | 0.73, hardest cushion, 844 N, two meshes; 0.75 weakly tightened | - | needs M3 x 10 countersunk, 10.9 | **wait: measurement** | cushion press test: at most 765 N per cushion, pressed 1.10 mm; an evening |
 | Upper limb posts | `TopCylLimbRetainer` 5346b8b0 | 2 | 6061, 25 | 2 each* | 0.77, dry fire, 1540 N | - | both pin holes and the M5 in one clamping, 5.03 | **wait: measurement** | cushion press test, then the trial 5.03 hole in scrap |
 | Lower limb posts | `BottomCylLimbRetainer` a2e00513 | 2 | 6061, 25 | 2 each* | 0.74, dry fire, 1540 N | - | same; not the same part as the upper | **wait: measurement** | same two |
 | Limb tip clamps, left | `LimbClamp` fee4c49b | 2 | 7075, 20 x 20 x 35 block | 2 + drill press | 0.66, shot and dry fire; small dent in a dry fire accepted | - | pocket 17 deep with 12 of flute: 0.5 steps; axle hole to a hand fit on the axle | **wait: measurement** | thickness and width of the four limbs near the tip, 5 minutes |
-| Limb tip clamps, right | `MirrorLimbClamp` c36a9ba1<br>`MirrorLimbClamp1` 7e96abde | 2 | same | 2 + drill press | same | - | same. One of the two files sits in the folder `SDSliderTest` | **wait: measurement** | same |
+| Limb tip clamps, right | `MirrorLimbClamp` c36a9ba1<br>`MirrorLimbClamp1` a4b3957a (only its colour changed, 2027-01-01) | 2 | same | 2 + drill press | same | - | same. One of the two files sits in the folder `SDSliderTest` | **wait: measurement** | same |
 | Tensioner (cable mount at the front) | `Tensioner` b31c12b5 (knob hole and screw seat changed 2027-01-01) | 1 | 7075, 15 (part 14.0) | 2 | 0.78, dry fire, knob hole's edge (one rough-mesh point, 0.57 on finer ones: KNOB-B-MESH); its hidden low edge reads higher when it rings (Known and left as is) | - | hollow from below with the 3 mm ball; low edges with the 45 degree mill. Knob holes Ø13 x 5.6 from above, 90 degree seat Ø13.6 from below: mill them before the knobs | **ready** | - |
 | Cable knobs (cables hook on them) | `CableKnob` eae1b5c2 (new knob, 2027-01-01) | 2 | 7075, 12 (part 9.9) | 2 each* | 0.80, dry fire, largest knob, 0.02 play | - | seven sizes, Ø19.6 to 22.0; same size both sides; spigot cut to its own hole, 0.02 of play at most | **wait: measurement** | length of your two cables, made and stretched; an evening |
 | Cams | `LeftCam` abcaf9cf<br>`MirrorLeftCam` d41a0e8d | 2 | 7075, 10 | 2 each | shot: string post 0.74 with every swing counted (margin 1.35), 0.68 with one pull; dry fire 1.30 to 1.65: small permanent mark, accepted | - | your D6 R1.5 T-cutter, 3 mm ball, r 0.75 / 0.5 / 0.2 mills. Dot 4.0 x 0.6 on the string side | **ready** | cut last. Your word on the string post first, see the cam line |
@@ -92,16 +93,16 @@ Nothing else to decide.
 ## Folding handle
 | Part (what it is) | CAD file, hash | Pcs | Metal, plate mm | Clampings | Highest load level u | Cutter missing | Note | State | What unblocks it |
 |---|---|---|---|---|---|---|---|---|---|
-| Grip halves | `HandleBoneLeft` 2d9a329d<br>`HandleBoneRight` 74c4885c | 2 | 7075, 20 | 2 each | 0.67 on the finer mesh, 0.78 at one spot of the coarser | T11 long 4 mm | pin holes 8.02 to 8.03, with the bought 8 mm pin as gauge | **wait: measurement** | width of the nut that holds the cutter (planned with 19), 5 minutes |
-| Bow piece (plate behind the bow) | `HandleBowPiece` eb1190d4 | 1 | 7075, block 45 x 45 x 40 | 3 | 0.49, one mesh | T11 long 4 mm | slot 30 deep; same pin gauge | **wait: measurement** | same nut width |
-| Body middle (its hook holds the handle down) | `HandleMiddle` f97bbaf6 | 1 | 7075, 20 | 2 + shared top cut | 0.75 lip, one mesh | - | lip slightly round, 0.25 steps | **ready** | - |
-| Body halves | `HandleLeft` 19e507dd<br>`HandleRight` b5f4e0c1 | 2 | 6061, 16 | 2 each + shared top cut | 0.25, by hand from 69 MPa solved for 7075 | - | top edge of all three cut in one go, bolted | **ready** | - |
-| Key (locks the handle) | `HandleKey` c4a558f9 | 1 | 7075, 20 | 3 + groove | 0.76, one mesh | - | - | **ready** | - |
+| Grip halves | `HandleBoneLeft` 05107510<br>`HandleBoneRight` 9492227b (rear end longer, pockets for the soft strip, 2027-01-01) | 2 | 7075, 20 | 2 each | 0.72 left, 0.68 right (0.70, 0.65 on the finer mesh), solved on these saved parts | T11 long 4 mm | pin holes 8.02 to 8.03, with the bought 8 mm pin as gauge. Strip's pockets and key's slot: `MACHINING_NOTES.md`, "Folding handle". Print and try the soft strip first | **wait: measurement** | width of the nut that holds the cutter (planned with 19), 5 minutes |
+| Bow piece (plate behind the bow) | `HandleBowPiece` 598c85de (rounded ends, clean skin, 2027-01-01) | 1 | 7075, block 50 x 45 x 40 | 3 | 0.47, handle folded and pulled back; 0.45 turned, at the model's own hold. Solved on this saved part, one mesh | T11 long 4 mm | slot 30 deep; same pin gauge. R2 low corner with a 3 mm ball: `MACHINING_NOTES.md`, "Folding handle" | **wait: measurement** | same nut width |
+| Body middle (its hook holds the handle down) | `HandleMiddle` f97bbaf6 | 1 | 7075, 20 | 2 + shared top cut | 0.75 lip, two meshes | - | lip slightly round, 0.25 steps | **ready** | - |
+| Body halves | `HandleLeft` c52718f8<br>`HandleRight` ae7ef663 (clean skin, 2027-01-01) | 2 | 6061, 16 | 2 each + shared top cut | 0.25, by hand from 69 MPa solved for 7075, before the clean skin (53 mm3 less each) | - | top edge of all three cut in one go, bolted. Skin and hidden round: `MACHINING_NOTES.md`, "The clean skin" | **ready** | - |
+| Key (locks the handle) | `HandleKey` c4a558f9 | 1 | 7075, 20 | 3 + groove | 0.77, two meshes | - | - | **ready** | - |
 | Long links | `HandleLinkLong` 0de4e1c7 | 2 | 7075, 6 | 2 each + 1 tilted for the pair | 0.80, two meshes | - | tap M2.5 first, ream 8H7 last; screw holes at 36 degrees, within 2 | **ready** | - |
 | Short link | `HandleLinkShort` 99fc6ea8 | 1 | 7075, 10 | 2 + 1 tilted | 0.71, two meshes | - | leave 0.2 on the flat, file at assembly | **ready** | - |
 | Thumb lever | `HandleLever` 1759fd66 | 1 | 7075, 6 | 1 | 0.43, two meshes, shape of 26 December | - | part 5.8 thick | **ready** | - |
 | Spacers | `HandleSpacer` 30010314 | 3 | 7075, 10 | 1 | not solved: clamped rings | - | 0.4 longer than the short link | **ready** | - |
-| Side woods and cheeks | `HandleWoodLeft` a53cedf3<br>`HandleWoodRight` bf1a9727<br>`HandleCheekLeft` 7887e3af<br>`HandleCheekRight` 73741cdb | 4 | walnut | 1 each | no strength row: wood | - | side woods glued in while the half is clamped | **ready** | - |
+| Side woods and cheeks | `HandleWoodLeft` b35355f3<br>`HandleWoodRight` 380e98cf (tip longer, 2027-01-01)<br>`HandleCheekLeft` a561f38a<br>`HandleCheekRight` 0ebddca4 (clean skin, 2027-01-01) | 4 | walnut | 1 each | no strength row: wood | - | side woods glued in while the half is clamped. Cheeks: leave 0.5, take down with the metal | **ready** | - |
 | Middle wood | `HandleWoodMiddle` 37893404 | 1 | walnut, planed 8.2 | 1 | no strength row: wood | - | holds both springs; glued to the right half only | **wait: bought part** | the two key springs P52, not chosen: their size sets the rooms |
 
 All the handle's metal and reamed parts also need its bought pins on the table. `HandleStock` is the master shape the two body halves are drawn from, not a part to cut.
@@ -165,7 +166,7 @@ All the handle's metal and reamed parts also need its bought pins on the table. 
 | Lever arms; middle arms | `docs/handoffs/BOW-FIELDS.md`; `docs/established/EAR-AND-NECK.md`, `docs/handoffs/BOW-EDITS-CAD.md` |
 | Hold arm, front lock; bracket | `docs/dryfire/hits/README.md`; `docs/established/EAR-AND-NECK.md` |
 | Riser clamp | `docs/dryfire/rejudge/table.md` |
-| Front limb holders; limb posts | `docs/established/FEWER-SCREWS.md`; `docs/handoffs/POST-SWING.md` |
+| Front limb holders; limb posts | `docs/screws/PROPOSAL.md` (front holders since 2027-01-01); `docs/established/FEWER-SCREWS.md`; `docs/handoffs/POST-SWING.md` |
 | Cable knobs | `docs/established/BOW-FINER-CHECKS.md` |
 | Handle: grip halves, hook, key | `docs/handoffs/HANDLE-LOOK-CAD.md`; `docs/established/HANDLE-LIP-CAD.md`, `HANDLE-KEY-SEAT.md` |
 | Handle: links; bow piece; lever; body halves | `docs/handoffs/HANDLE-MILL-PLAN.md`; `docs/established/HANDLE-LOOK-CAD.md`; `docs/handoffs/HANDLE-DESIGN-1.md`; `HANDLE-GRIP.md` |

@@ -1,0 +1,43 @@
+{
+ "task": "TENS-TIP-CONFIG",
+ "date": "2027-01-01",
+ "label": "simulated (read from the CAD, SolidWorks 2027)",
+ "approval": "Gabriel 2027-01-01: \"Make both in cad in sw and have a config to swap temporarily\"; spec run2/specs/TENS-TIP-CONFIG.md",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2027-01-01_PLATE-TRIM-CAD_run2_round2.zip"
+ },
+ "changed_files": {
+  "Components/Tensioner.SLDPRT": {
+   "before": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796",
+   "after": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d"
+  }
+ },
+ "new_files": {},
+ "volumes_mm3": {
+  "Tensioner": {
+   "before": 28001.814,
+   "after": 28001.814,
+   "mass_g": {
+    "before": 78.685,
+    "after": 78.685
+   }
+  }
+ },
+ "new_configurations": {
+  "Tip B clean": {
+   "volume_mm3": 20611.589,
+   "faces": 150,
+   "mass_g": 57.92,
+   "strength": "not checked"
+  },
+  "Tip B Fusion": {
+   "volume_mm3": 17228.869,
+   "faces": 186,
+   "mass_g": 48.41,
+   "strength": "not checked"
+  }
+ },
+ "active_configuration": "Default",
+ "rebuild_errors": 0,
+ "files_compared": 210
+}

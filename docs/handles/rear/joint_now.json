@@ -1,0 +1,85 @@
+{
+ "label": "simulated, geometry from the STEP solids, left side",
+ "columns": [
+  "x",
+  "half-width 0.15 above the seam",
+  "0.15 below it",
+  "step between the skins mm",
+  "angle deg",
+  "angle to the skin 0.95 below it deg"
+ ],
+ "rows": [
+  [
+   -270.0,
+   "one side missing"
+  ],
+  [
+   -276.0,
+   22.73,
+   21.95,
+   0.55,
+   4.2,
+   3.8
+  ],
+  [
+   -282.0,
+   21.9,
+   21.33,
+   0.31,
+   8.1,
+   11.6
+  ],
+  [
+   -286.0,
+   21.28,
+   20.36,
+   0.51,
+   7.7,
+   10.2
+  ],
+  [
+   -289.0,
+   20.27,
+   19.18,
+   0.47,
+   4.6,
+   10.6
+  ],
+  [
+   -292.0,
+   18.19,
+   16.49,
+   0.58,
+   5.8,
+   8.8
+  ],
+  [
+   -295.0,
+   "one side missing"
+  ],
+  [
+   -298.0,
+   "one side missing"
+  ],
+  [
+   -301.0,
+   "one side missing"
+  ],
+  [
+   -304.0,
+   "one side missing"
+  ],
+  [
+   -307.0,
+   "one side missing"
+  ],
+  [
+   -310.0,
+   "one side missing"
+  ],
+  [
+   -311.5,
+   "one side missing"
+  ]
+ ]
+}

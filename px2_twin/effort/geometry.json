@@ -1,6 +1,6 @@
 {
  "format": "px2_effort_geometry",
- "note": "The CAD file and SHA-256 behind every active typed Effort row (rows.json and rows_hand.json), as read 2027-01-01 12:00. python -m px2_twin.cad_stale lists a row when a file differs: re-solve it, or, if the edit does not reach the row, record the new hash with the reason in basis. Pass-through rows (a sim's own stress) are not listed.",
+ "note": "The CAD file and SHA-256 behind every active typed Effort row (rows.json and rows_hand.json), as read 2027-01-01 21:15. python -m px2_twin.cad_stale lists a row when a file differs: re-solve it, or, if the edit does not reach the row, record the new hash with the reason in basis. Pass-through rows (a sim's own stress) are not listed.",
  "rows": {
   "cam_post_neck": {
    "parts": [
@@ -486,31 +486,27 @@
    "parts": [
     {
      "cad": "Components/RiserLeft.SLDPRT",
-     "sha256": "11f65aebe893a0d91880def9cdfdc65efa613e4b181a35bfe338df7bea9c0183",
-     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 252e1078c781"
+     "sha256": "3e2bad7fa8b4cb83a6b30361689599112aa732425b0b03a0bebe3bf7c9617821"
     },
     {
      "cad": "Components/RiserRight.SLDPRT",
-     "sha256": "829129d05acc584d12430274fed9cd0f71a01ee8dcc0d14d0801088547236167",
-     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 5b633df7a860"
+     "sha256": "3c5bc8503b659058a13cb979e1c969b981892697882cf1f7f7cc5144bbe3103d"
     }
    ],
-   "basis": "solved on this save's shape (docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step; the shot on RISER-CORNER-CAD's export, the same solid); the right half is its mirror image"
+   "basis": "solved on this save's shape (docs/cad/CAD-RESYNC-REAR/steps/RiserLeft.step); the right half is its mirror image"
   },
   "riser_window_end_fatigue": {
    "parts": [
     {
      "cad": "Components/RiserLeft.SLDPRT",
-     "sha256": "11f65aebe893a0d91880def9cdfdc65efa613e4b181a35bfe338df7bea9c0183",
-     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 252e1078c781"
+     "sha256": "3e2bad7fa8b4cb83a6b30361689599112aa732425b0b03a0bebe3bf7c9617821"
     },
     {
      "cad": "Components/RiserRight.SLDPRT",
-     "sha256": "829129d05acc584d12430274fed9cd0f71a01ee8dcc0d14d0801088547236167",
-     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 5b633df7a860"
+     "sha256": "3c5bc8503b659058a13cb979e1c969b981892697882cf1f7f7cc5144bbe3103d"
     }
    ],
-   "basis": "solved on this save's shape (docs/cad/CAD-RESYNC-RISER/steps/RiserLeft.step; the shot on RISER-CORNER-CAD's export, the same solid); the right half is its mirror image"
+   "basis": "unit solves of the riser before its four front holes went from 3.3 to 2.5 (2027-01-01); the two corners read within 1.0 MPa on this save, the governing one within 0.2 in the shot (docs/cad/CAD-RESYNC-REAR/effort_src.json riser.corners_before_after_MPa)"
   },
   "midarm_shank": {
    "parts": [
@@ -701,16 +697,16 @@
    "parts": [
     {
      "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
-     "sha256": "5d573c212e83d15559a782df02d94a3dd256205cf6ede158892271bfc40900c5",
+     "sha256": "793288fcccc9f58e31b81775c6fd4586449cc7d19e5d4ffeb246b7aaeacac75e",
      "restamped": "2027-01-01 CAD-RESYNC-TRIM: saved again by Gabriel at 10:21, same shape (docs/cad/CAD-RESYNC-TRIM/compare.json); hash before 7567ac575565"
     },
     {
      "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
-     "sha256": "a0e3440467db06915bcfbabbd77a32af2b5a981c9d157c12bdc2f2a4039641d9",
+     "sha256": "d06e6395e71e01bdaa7f5b2d64ab70734ee89f417b0ea4ac3fe30e6aea9f3f71",
      "restamped": "2027-01-01 CAD-RESYNC-TRIM: saved again by Gabriel at 10:21, same shape (docs/cad/CAD-RESYNC-TRIM/compare.json); hash before ee01bf5d89ad"
     }
    ],
-   "basis": "hand row on the 3 mm hole in the 2.0 outer plate; R0.3 on its outer edge since 12-28 (BOW-EDITS-CAD): at most 18 % more than this row shows, not governing"
+   "basis": "hand row on the 3 mm hole in the 2.0 outer plate; R0.3 on its outer edge since 12-28 (BOW-EDITS-CAD): at most 18 % more than this row shows, not governing. CAD-RESYNC-REAR: the save of 2027-01-01 only changes the front screw's hole (countersink left, 2.5 thread right), which this row does not read"
   },
   "slot_flank_front": {
    "parts": [
@@ -721,7 +717,7 @@
     },
     {
      "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
-     "sha256": "5d573c212e83d15559a782df02d94a3dd256205cf6ede158892271bfc40900c5",
+     "sha256": "793288fcccc9f58e31b81775c6fd4586449cc7d19e5d4ffeb246b7aaeacac75e",
      "restamped": "2027-01-01 CAD-RESYNC-TRIM: saved again by Gabriel at 10:21, same shape (docs/cad/CAD-RESYNC-TRIM/compare.json); hash before 7567ac575565"
     },
     {
@@ -731,11 +727,11 @@
     },
     {
      "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
-     "sha256": "a0e3440467db06915bcfbabbd77a32af2b5a981c9d157c12bdc2f2a4039641d9",
+     "sha256": "d06e6395e71e01bdaa7f5b2d64ab70734ee89f417b0ea4ac3fe30e6aea9f3f71",
      "restamped": "2027-01-01 CAD-RESYNC-TRIM: saved again by Gabriel at 10:21, same shape (docs/cad/CAD-RESYNC-TRIM/compare.json); hash before ee01bf5d89ad"
     }
    ],
-   "basis": "hand row on the slot's flanks, which the edits of 12-28 and 12-29 leave as they were: magnet slot, lower front pin hole, folding pocket and its rim (POSTS-SCREWS-CAD, POCKET-RIM-CAD)"
+   "basis": "hand row on the slot's flanks, which the edits of 12-28 and 12-29 leave as they were: magnet slot, lower front pin hole, folding pocket and its rim (POSTS-SCREWS-CAD, POCKET-RIM-CAD). CAD-RESYNC-REAR: the save of 2027-01-01 only changes the front screw's hole (countersink left, 2.5 thread right), which this row does not read"
   },
   "slot_flank_rear": {
    "parts": [
@@ -746,7 +742,7 @@
     },
     {
      "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
-     "sha256": "5d573c212e83d15559a782df02d94a3dd256205cf6ede158892271bfc40900c5",
+     "sha256": "793288fcccc9f58e31b81775c6fd4586449cc7d19e5d4ffeb246b7aaeacac75e",
      "restamped": "2027-01-01 CAD-RESYNC-TRIM: saved again by Gabriel at 10:21, same shape (docs/cad/CAD-RESYNC-TRIM/compare.json); hash before 7567ac575565"
     },
     {
@@ -756,11 +752,11 @@
     },
     {
      "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
-     "sha256": "a0e3440467db06915bcfbabbd77a32af2b5a981c9d157c12bdc2f2a4039641d9",
+     "sha256": "d06e6395e71e01bdaa7f5b2d64ab70734ee89f417b0ea4ac3fe30e6aea9f3f71",
      "restamped": "2027-01-01 CAD-RESYNC-TRIM: saved again by Gabriel at 10:21, same shape (docs/cad/CAD-RESYNC-TRIM/compare.json); hash before ee01bf5d89ad"
     }
    ],
-   "basis": "hand row on the slot's flanks, which the edits of 12-28 and 12-29 leave as they were: magnet slot, lower front pin hole, folding pocket and its rim (POSTS-SCREWS-CAD, POCKET-RIM-CAD)"
+   "basis": "hand row on the slot's flanks, which the edits of 12-28 and 12-29 leave as they were: magnet slot, lower front pin hole, folding pocket and its rim (POSTS-SCREWS-CAD, POCKET-RIM-CAD). CAD-RESYNC-REAR: the save of 2027-01-01 only changes the front screw's hole (countersink left, 2.5 thread right), which this row does not read"
   },
   "trigger_nut_pin_bending": {
    "parts": [
@@ -821,7 +817,8 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     }
    ],
    "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
@@ -830,7 +827,8 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     }
    ],
    "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
@@ -839,21 +837,19 @@
    "parts": [
     {
      "cad": "Components/RearLimbHolder.SLDPRT",
-     "sha256": "79eeb0359dc87423ba221e44b808c9ae095066e3eed3fe187a3fbeda195a0158",
-     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 814651827332"
+     "sha256": "3ddbba1d8510304c08e874e018d8772a1021c7caa85e20c4c7469e2604077fe0"
     }
    ],
-   "basis": "solved on this save's shape (docs/cad/HOLDER-PINHOLE/RearLimbHolder_new.step)"
+   "basis": "SCREW-HEADS' solved shape against this save: docs/cad/CAD-RESYNC-REAR/holder_shape.json, 99.6 % of its skin within 0.05 mm, one recess edge 0.41 off that carries 35 MPa"
   },
   "rear_holder_fatigue": {
    "parts": [
     {
      "cad": "Components/RearLimbHolder.SLDPRT",
-     "sha256": "79eeb0359dc87423ba221e44b808c9ae095066e3eed3fe187a3fbeda195a0158",
-     "restamped": "2026-12-31 CAD-HASH-2027: saved by SolidWorks 2027, shape shown equal (docs/cad/CAD-HASH-2027/evidence.json); hash before 814651827332"
+     "sha256": "3ddbba1d8510304c08e874e018d8772a1021c7caa85e20c4c7469e2604077fe0"
     }
    ],
-   "basis": "solved on this save's shape (docs/cad/HOLDER-PINHOLE/RearLimbHolder_new.step)"
+   "basis": "SCREW-HEADS' solved shape against this save: docs/cad/CAD-RESYNC-REAR/holder_shape.json, 99.6 % of its skin within 0.05 mm, one recess edge 0.41 off that carries 35 MPa"
   },
   "limbclamp_round": {
    "parts": [
@@ -889,7 +885,8 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     }
    ],
    "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
@@ -928,7 +925,8 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     }
    ],
    "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
@@ -937,7 +935,8 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     }
    ],
    "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
@@ -982,7 +981,8 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
+     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
     }
    ],
    "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"

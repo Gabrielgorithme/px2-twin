@@ -1,0 +1,253 @@
+{
+ "label": "simulated geometry, exact faces",
+ "HandleCheekLeft": {
+  "mm3 before, after": [
+   1803.1,
+   1801.0
+  ],
+  "valid": true,
+  "before": {
+   "-308": {
+    "turns": 0,
+    "hollow mm": 0
+   },
+   "-306": {
+    "turns": 0,
+    "hollow mm": 0
+   },
+   "-304": {
+    "turns": 0,
+    "hollow mm": 0
+   },
+   "-302": {
+    "turns": 1,
+    "hollow mm": 0.007
+   },
+   "-300": {
+    "turns": 2,
+    "hollow mm": 0.077
+   },
+   "-298": {
+    "turns": 3,
+    "hollow mm": 0.148
+   },
+   "-296": {
+    "turns": 3,
+    "hollow mm": 0.125
+   },
+   "-294": {
+    "turns": 1,
+    "hollow mm": 0.123
+   },
+   "-292": {
+    "turns": 3,
+    "hollow mm": 0.066
+   },
+   "-290": {
+    "turns": 3,
+    "hollow mm": 0.039
+   },
+   "-288": {
+    "turns": 4,
+    "hollow mm": 0.017
+   },
+   "-286": {
+    "turns": 4,
+    "hollow mm": 0.018
+   },
+   "-284": {
+    "turns": 2,
+    "hollow mm": 0.016
+   },
+   "-282": {
+    "turns": 2,
+    "hollow mm": 0.033
+   }
+  },
+  "after": {
+   "-308": {
+    "turns": 0,
+    "hollow mm": 0
+   },
+   "-306": {
+    "turns": 0,
+    "hollow mm": 0
+   },
+   "-304": {
+    "turns": 0,
+    "hollow mm": 0
+   },
+   "-302": {
+    "turns": 0,
+    "hollow mm": 0
+   },
+   "-300": {
+    "turns": 2,
+    "hollow mm": 0.105
+   },
+   "-298": {
+    "turns": 1,
+    "hollow mm": 0.02
+   },
+   "-296": {
+    "turns": 1,
+    "hollow mm": 0.031
+   },
+   "-294": {
+    "turns": 2,
+    "hollow mm": 0.02
+   },
+   "-292": {
+    "turns": 1,
+    "hollow mm": 0.016
+   },
+   "-290": {
+    "turns": 1,
+    "hollow mm": 0.011
+   },
+   "-288": {
+    "turns": 3,
+    "hollow mm": 0.012
+   },
+   "-286": {
+    "turns": 3,
+    "hollow mm": 0.025
+   },
+   "-284": {
+    "turns": 3,
+    "hollow mm": 0.052
+   },
+   "-282": {
+    "turns": 2,
+    "hollow mm": 0.043
+   }
+  }
+ },
+ "HandleCheekRight": {
+  "mm3 before, after": [
+   1833.0,
+   1820.7
+  ],
+  "valid": true,
+  "before": {
+   "-308": {
+    "turns": 0,
+    "hollow mm": 0
+   },
+   "-306": {
+    "turns": 0,
+    "hollow mm": 0
+   },
+   "-304": {
+    "turns": 0,
+    "hollow mm": 0
+   },
+   "-302": {
+    "turns": 1,
+    "hollow mm": 0.007
+   },
+   "-300": {
+    "turns": 2,
+    "hollow mm": 0.077
+   },
+   "-298": {
+    "turns": 3,
+    "hollow mm": 0.148
+   },
+   "-296": {
+    "turns": 3,
+    "hollow mm": 0.125
+   },
+   "-294": {
+    "turns": 1,
+    "hollow mm": 0.123
+   },
+   "-292": {
+    "turns": 3,
+    "hollow mm": 0.066
+   },
+   "-290": {
+    "turns": 3,
+    "hollow mm": 0.039
+   },
+   "-288": {
+    "turns": 5,
+    "hollow mm": 0.017
+   },
+   "-286": {
+    "turns": 4,
+    "hollow mm": 0.018
+   },
+   "-284": {
+    "turns": 2,
+    "hollow mm": 0.016
+   },
+   "-282": {
+    "turns": 2,
+    "hollow mm": 0.071
+   }
+  },
+  "after": {
+   "-310": {
+    "turns": 0,
+    "hollow mm": 0
+   },
+   "-308": {
+    "turns": 0,
+    "hollow mm": 0
+   },
+   "-306": {
+    "turns": 0,
+    "hollow mm": 0
+   },
+   "-304": {
+    "turns": 0,
+    "hollow mm": 0
+   },
+   "-302": {
+    "turns": 0,
+    "hollow mm": 0
+   },
+   "-300": {
+    "turns": 4,
+    "hollow mm": 0.107
+   },
+   "-298": {
+    "turns": 3,
+    "hollow mm": 0.017
+   },
+   "-296": {
+    "turns": 3,
+    "hollow mm": 0.024
+   },
+   "-294": {
+    "turns": 2,
+    "hollow mm": 0.017
+   },
+   "-292": {
+    "turns": 1,
+    "hollow mm": 0.011
+   },
+   "-290": {
+    "turns": 3,
+    "hollow mm": 0.007
+   },
+   "-288": {
+    "turns": 3,
+    "hollow mm": 0.013
+   },
+   "-286": {
+    "turns": 3,
+    "hollow mm": 0.025
+   },
+   "-284": {
+    "turns": 3,
+    "hollow mm": 0.032
+   },
+   "-282": {
+    "turns": 3,
+    "hollow mm": 0.031
+   }
+  }
+ }
+}

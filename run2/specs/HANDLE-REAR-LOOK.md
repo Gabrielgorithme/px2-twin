@@ -35,6 +35,7 @@ Pictures in `C:/PX2work/scratch/handle_rear/`; the reading beside them is the co
 - Show: today and new only, same view as his marked pictures, and one from behind. No long solve before he likes it.
 
 - **12:06, to today's handle with the two changes (`HANDLE-REAR-LOOK_new.png`): "Yes smooth it and add the tpu layer".** The shape is chosen. Left: the jag in the wood smoothed (about 2 mm), the TPU layer in the seam (held, replaceable, lock closes fully, the knock goes through metal), strength, reach, CAD sizes. The wood piece on the flat stays out.
+- **12:22, to the picture with the strip: "TPU layer of the handle should go all around to fill the visible gap".** The strip runs round the whole seam, flush, no dark gap. Sides and rear done; in front one clean band, no steps (coordinator).
 
 ## Inputs to use, not re-derive
 - Loads, holds and limits of the bow piece and the grip halves: `docs/fe/handle_look/solve.py` and `fe.json`, `docs/handoffs/HANDLE-LOOK.md`, `docs/handoffs/HANDLE-LIP-CAD.md` (halves u 0.71, key 0.75 in the knock: little spare there).

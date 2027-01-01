@@ -1,0 +1,47 @@
+{
+ "label": "simulated geometry, closed state",
+ "seam edge mm": 231.1,
+ "strip": {
+  "mm3": 1034.1,
+  "box": [
+   -312.9,
+   -22.67,
+   -5.95,
+   -255.0,
+   22.08,
+   4.84
+  ],
+  "pieces over 1 mm3": 1,
+  "crumbs left out mm3": 0.07
+ },
+ "closing force": {
+  "label": "hand calculation, 98A 120 MPa assumed, squeeze 0.1, friction left out, a factor 2 either way",
+  "seam mm, both sides": 225,
+  "of it low (0.4 to 0.75) and high (to 3.7)": [
+   164,
+   61
+  ],
+  "N at the seam": 15.5,
+  "N at the hand": 8.9
+ },
+ "pegs": [
+  {
+   "x y z(top)": [
+    -258.5,
+    6.6,
+    -3.47
+   ],
+   "solid 1.0 round it": 0.998,
+   "other parts mm3": 0.0
+  },
+  {
+   "x y z(top)": [
+    -258.5,
+    -7.4,
+    -3.47
+   ],
+   "solid 1.0 round it": 1.0,
+   "other parts mm3": 0.0
+  }
+ ]
+}

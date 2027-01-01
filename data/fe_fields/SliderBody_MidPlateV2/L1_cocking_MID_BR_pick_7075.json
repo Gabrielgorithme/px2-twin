@@ -2,8 +2,8 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "SliderBody_MidPlateV2#1",
- "mesh_set": "px2_2027-01-01_trim",
- "glb_sha256": "68de8b82eb739e93e0aec4d777e395fe355e3c5444f9eac785f597da2b9f2574",
+ "mesh_set": "px2_2027-01-01_rear",
+ "glb_sha256": "13f4c9607679082813e36b32f923d7dfdd49ec6d57b921658c19cc1d1a254a17",
  "n_vertices": 7541,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
  "vertices_sha256": "2e11cd4f97132c5b6d824aa575df8fb786d1951a623351f725c71da39fb7f9a2",
@@ -174,6 +174,13 @@
  },
  "display_mesh": "dmesh_f4d0f9afbfe6.json",
  "dmesh_not_converged": [],
+ "light_level": {
+  "governing_vm_MPa": 71.47,
+  "light_vm_MPa": 71.38,
+  "reads_low_pct": 0.13,
+  "moving_reads_low_pct_max": 5.61,
+  "n_positions": 387
+ },
  "bc_regions": [
   {
    "kind": "held",
@@ -661,6 +668,7 @@
     2083,
     2084,
     2085,
+    2093,
     2094,
     2095,
     2096,
@@ -681,6 +689,7 @@
     2111,
     2112,
     2113,
+    2114,
     2122,
     2123,
     2124,
@@ -703,6 +712,7 @@
     3393,
     3394,
     3395,
+    3396,
     3404,
     3405,
     3406,
@@ -1176,6 +1186,7 @@
     6430,
     6431,
     6432,
+    6440,
     6441,
     6442,
     6443,
@@ -2789,12 +2800,5 @@
     51642
    ]
   }
- ],
- "light_level": {
-  "governing_vm_MPa": 71.47,
-  "light_vm_MPa": 71.38,
-  "reads_low_pct": 0.13,
-  "moving_reads_low_pct_max": 5.61,
-  "n_positions": 387
- }
+ ]
 }

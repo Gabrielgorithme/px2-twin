@@ -1,0 +1,277 @@
+{
+ "label": "simulated, geometry (meshes of the saved parts and of his upper woods), mm",
+ "rows": [
+  {
+   "side": "Left",
+   "x": -294.5,
+   "side wood": [
+    12.27,
+    -3.48
+   ],
+   "upper wood": [
+    17.23,
+    -1.81
+   ],
+   "strip": [
+    12.0,
+    null
+   ],
+   "step": -4.96
+  },
+  {
+   "side": "Left",
+   "x": -292.5,
+   "side wood": [
+    15.95,
+    -3.47
+   ],
+   "upper wood": [
+    17.41,
+    -3.0
+   ],
+   "strip": [
+    15.77,
+    null
+   ],
+   "step": -1.46
+  },
+  {
+   "side": "Left",
+   "x": -290.5,
+   "side wood": [
+    18.21,
+    -3.47
+   ],
+   "upper wood": [
+    19.22,
+    -3.0
+   ],
+   "strip": [
+    18.03,
+    null
+   ],
+   "step": -1.01
+  },
+  {
+   "side": "Left",
+   "x": -288.5,
+   "side wood": [
+    19.48,
+    -3.47
+   ],
+   "upper wood": [
+    20.45,
+    -2.89
+   ],
+   "strip": [
+    19.34,
+    null
+   ],
+   "step": -0.97
+  },
+  {
+   "side": "Left",
+   "x": -286.5,
+   "side wood": [
+    20.24,
+    -3.47
+   ],
+   "upper wood": [
+    21.05,
+    -3.0
+   ],
+   "strip": [
+    20.19,
+    null
+   ],
+   "step": -0.81
+  },
+  {
+   "side": "Left",
+   "x": -284.5,
+   "side wood": [
+    20.83,
+    -3.47
+   ],
+   "upper wood": [
+    21.52,
+    -3.0
+   ],
+   "strip": [
+    20.81,
+    null
+   ],
+   "step": -0.69
+  },
+  {
+   "side": "Left",
+   "x": -282.5,
+   "side wood": [
+    21.27,
+    -3.47
+   ],
+   "upper wood": [
+    21.8,
+    -3.0
+   ],
+   "strip": [
+    21.23,
+    null
+   ],
+   "step": -0.53
+  },
+  {
+   "side": "Left",
+   "x": -280.5,
+   "side wood": [
+    21.58,
+    -3.47
+   ],
+   "upper wood": [
+    21.9,
+    -3.0
+   ],
+   "strip": [
+    21.52,
+    null
+   ],
+   "step": -0.32
+  },
+  {
+   "side": "Right",
+   "x": -294.5,
+   "side wood": [
+    12.37,
+    -3.48
+   ],
+   "upper wood": [
+    17.33,
+    -1.81
+   ],
+   "strip": [
+    12.1,
+    null
+   ],
+   "step": -4.96
+  },
+  {
+   "side": "Right",
+   "x": -292.5,
+   "side wood": [
+    16.05,
+    -3.47
+   ],
+   "upper wood": [
+    17.51,
+    -3.0
+   ],
+   "strip": [
+    15.87,
+    null
+   ],
+   "step": -1.46
+  },
+  {
+   "side": "Right",
+   "x": -290.5,
+   "side wood": [
+    18.31,
+    -3.47
+   ],
+   "upper wood": [
+    19.32,
+    -3.0
+   ],
+   "strip": [
+    18.13,
+    null
+   ],
+   "step": -1.01
+  },
+  {
+   "side": "Right",
+   "x": -288.5,
+   "side wood": [
+    19.58,
+    -3.47
+   ],
+   "upper wood": [
+    20.57,
+    -2.87
+   ],
+   "strip": [
+    19.44,
+    null
+   ],
+   "step": -0.99
+  },
+  {
+   "side": "Right",
+   "x": -286.5,
+   "side wood": [
+    20.34,
+    -3.47
+   ],
+   "upper wood": [
+    21.15,
+    -3.0
+   ],
+   "strip": [
+    20.29,
+    null
+   ],
+   "step": -0.81
+  },
+  {
+   "side": "Right",
+   "x": -284.5,
+   "side wood": [
+    20.93,
+    -3.47
+   ],
+   "upper wood": [
+    21.62,
+    -3.0
+   ],
+   "strip": [
+    20.91,
+    null
+   ],
+   "step": -0.69
+  },
+  {
+   "side": "Right",
+   "x": -282.5,
+   "side wood": [
+    21.37,
+    -3.47
+   ],
+   "upper wood": [
+    21.9,
+    -3.0
+   ],
+   "strip": [
+    21.33,
+    null
+   ],
+   "step": -0.53
+  },
+  {
+   "side": "Right",
+   "x": -280.5,
+   "side wood": [
+    21.68,
+    -3.47
+   ],
+   "upper wood": [
+    22.0,
+    -3.0
+   ],
+   "strip": [
+    21.61,
+    null
+   ],
+   "step": -0.32
+  }
+ ]
+}

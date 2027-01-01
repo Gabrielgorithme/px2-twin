@@ -153,11 +153,42 @@ Source: MAGNET-DISC, in the CAD since 2026-12-28 (BOW-EDITS-CAD). It replaces th
 
 Source: `docs/handoffs/HOLDER-PINHOLE.md`; shopping list rows P43 and K22, and its "Assembly notes" (tightening).
 
-- **Never finish this hole in the riser alone, or in the holder alone.** Screw the holder on in its place first, both M4 x 8 at 2.4 N·m, dry. Then open the hole to **9.8 through both parts together** and ream it **10H7**, in one go.
+- **Never finish this hole in the riser alone, or in the holder alone.** Screw the holder on in its place first, both M4 x 10 low heads (DIN 7984) at 2.4 N·m, dry. Then open the hole to **9.8 through both parts together** and ream it **10H7**, in one go.
 - At final assembly loosen the screws and tighten them again, with blue threadlocker.
-- Pin: hardened 10 x 16 cut to 12, the maker's end in the riser, the cut end outside, 0.5 mm out of the holder.
+- Pin: hardened 10 x 16 cut to 12.5, the maker's end in the riser, the cut end outside, flush with the holder.
 - Riser and left holder, riser and right holder stay pairs from then on: mark them.
 - The riser's holes for the limb posts' pins are another job: milled under size, then reamed 5H7, both in one set-up. See "Limb posts" below.
+
+## Sunk screw heads (SCREW-HEADS-CAD, in the CAD since 2027-01-01)
+
+Simulated geometry, mm, read from his CAD. Screw heads by catalogue (`assumed`): measure the bought ones first.
+
+- **Front limb holder, 7 thick:** two holes 3.2, two stud holes 3.1, all four countersunk 90 degrees to **Ø6.4** at the outer face.
+- **Riser, four front edge holes:** drill 2.5, 6.0 deep, tap M3. The screw goes 4.5 in.
+- **Rear limb holder, 11.35 thick, out of 12 plate:** recesses Ø7.7, 2.8 deep, for heads 7.0 x 2.8. Deepen a recess, not the plate, if a bought head is taller.
+- **Left outer body plate, upper front: countersink Ø6.2 is the maximum.** 0.60 of metal is left at the edge and a deeper cut thins it quickly. Stop when the head is level; a head of 6.0 x 1.7 stands 0.1 out at Ø6.2: file the head.
+- **Right outer body plate, same hole:** 2.5, tapped M3, no countersink.
+
+## Folding handle: grip halves and bow piece (HANDLE-REAR-CAD, in the CAD since 2027-01-01)
+
+Simulated geometry, mm, read from his CAD. Cutter sizes are the drawing's, not tried.
+
+**Grip halves, `HandleBoneLeft` and `HandleBoneRight`**
+- **Print and try the soft strip (P70) before you cut them, if you can.** Its walls are 0.3 to 0.5 thick and nobody has printed one. If it fails, only the strip's pockets change.
+- Eight small pockets for the strip's pegs, four per half (the foremost one, x -286.0, gets no peg and can be left out): round 2.1, neck 1.7 wide, middle 1.4 under the top edge. **2 mm flat cutter.** The two rear ones of each half are cut from inside, half-width 7.6 to 8.6; the two front ones from outside, 7.6 to 9.2, hidden by the wood. The neck is narrower than the cutter: cut the round first, then open the neck with a smaller cutter or a file.
+- **Key's first slot: each long side in one pass, in the same set-up, from the lip through the new metal. No proud step above the lip.** A step of 0.03 there read 2970 MPa (simulated, a trial shape). The saved CAD has one flat face per side. No relief is drawn.
+- The two holes for the front pegs, 2.0, are **not milled**: drilled by hand at assembly (bench sheet, section 10), after the strip has been tried.
+
+**Bow piece, `HandleBowPiece`**
+- Low corner between the rounded ends and the ears: **R2, with a 3 mm ball end mill,** not a 4 mm one (a cutter the size of the round chatters in the corner). From the side it has to reach 14.3 down past the plate's end: check the free length.
+- The slot's low inside edges stay square. Nothing is filed there.
+- Underside of the two rounded ends: now the handle's clean skin (next block). Same clampings as before.
+
+**The clean skin: upper woods, metal strip of `HandleLeft` and `HandleRight`, bow piece's ends** (HANDLE-SKIN-CAD, in the CAD since 2027-01-01)
+- One surface runs over all three. **Same set-ups as before.** Ball end mill: the tightest hollow is R24, so any ball he has fits; the larger, the smoother. Small steps, finish by hand along the handle.
+- **Leave 0.5 on the wood, glue it in, then take wood and metal down together**, by hand or in one pass: the seam comes out flush.
+- Hidden round on the metal step under the wood, **R2.7, from the rear end 15 long**: 3 mm ball, or a 5 mm ball (R2.5) if it reaches. The wood has the matching R2.7 in its step, 1 mm shorter. If the wood does not sit down, ease the wood there, not the metal: the wood over it is 1.4 at its thinnest.
+- The bow piece's ends are milled by themselves, 0.12 from the wood: don't sand across that gap.
 
 ## Where the other bow parts have their note
 

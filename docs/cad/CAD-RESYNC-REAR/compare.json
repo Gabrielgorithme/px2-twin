@@ -1,0 +1,850 @@
+{
+ "label": "measured from CAD",
+ "n_parts": [
+  134,
+  135
+ ],
+ "n_instances": [
+  209,
+  209
+ ],
+ "only_old": [
+  "LimbCushion",
+  "M3 Nut",
+  "M4x10",
+  "M4x8"
+ ],
+ "only_new": [
+  "HandleSeal@InBow",
+  "LimbCushion@Fitted",
+  "M3x10 Countersunk",
+  "M3x25 Countersunk",
+  "M4x10 LowHead"
+ ],
+ "bow_mass_g": [
+  2031.19,
+  2045.92
+ ],
+ "shape_changes": {
+  "10x12 Dowel": {
+   "volume_mm3": [
+    924.8581,
+    964.128
+   ],
+   "mass_g": [
+    7.121407,
+    7.423786
+   ],
+   "box_mm": [
+    [
+     [
+      -5.0,
+      -5.0,
+      -6.0
+     ],
+     [
+      5.0,
+      5.0,
+      6.0
+     ]
+    ],
+    [
+     [
+      -5.0,
+      -5.0,
+      -6.25
+     ],
+     [
+      5.0,
+      5.0,
+      6.25
+     ]
+    ]
+   ]
+  },
+  "FrontLimbHolder": {
+   "volume_mm3": [
+    2816.0407,
+    3580.1612
+   ],
+   "mass_g": [
+    7.913074,
+    10.060253
+   ],
+   "com_mm": [
+    [
+     0.0,
+     -0.0,
+     2.01678
+    ],
+    [
+     0.0,
+     -0.0,
+     2.51515
+    ]
+   ],
+   "box_mm": [
+    [
+     [
+      -25.0,
+      -8.5,
+      0.0
+     ],
+     [
+      25.0,
+      8.5,
+      6.0
+     ]
+    ],
+    [
+     [
+      -25.0,
+      -8.5,
+      0.0
+     ],
+     [
+      25.0,
+      8.5,
+      7.0
+     ]
+    ]
+   ]
+  },
+  "HandleBoneLeft": {
+   "volume_mm3": [
+    33812.7542,
+    34440.4321
+   ],
+   "mass_g": [
+    95.013839,
+    96.777614
+   ],
+   "com_mm": [
+    [
+     12.46343,
+     7.8368,
+     -49.11567
+    ],
+    [
+     11.86273,
+     7.8352,
+     -48.23074
+    ]
+   ],
+   "box_mm": [
+    [
+     [
+      -61.91,
+      4.1995,
+      -125.5141
+     ],
+     [
+      51.2695,
+      22.1516,
+      15.3638
+     ]
+    ],
+    [
+     [
+      -61.91,
+      4.1995,
+      -125.5141
+     ],
+     [
+      51.2695,
+      22.1516,
+      15.9001
+     ]
+    ]
+   ],
+   "n_cylinders": [
+    11,
+    16
+   ]
+  },
+  "HandleBoneRight": {
+   "volume_mm3": [
+    40584.685,
+    41271.7612
+   ],
+   "mass_g": [
+    114.042965,
+    115.973649
+   ],
+   "com_mm": [
+    [
+     13.98601,
+     -8.69588,
+     -42.10232
+    ],
+    [
+     13.47916,
+     -8.68677,
+     -41.42649
+    ]
+   ],
+   "n_cylinders": [
+    6,
+    11
+   ]
+  },
+  "HandleBowPiece": {
+   "volume_mm3": [
+    15950.3297,
+    16306.0404
+   ],
+   "mass_g": [
+    44.820426,
+    45.819974
+   ],
+   "com_mm": [
+    [
+     12.27461,
+     2e-05,
+     -8.27765
+    ],
+    [
+     12.14235,
+     -0.00036,
+     -7.65913
+    ]
+   ],
+   "box_mm": [
+    [
+     [
+      0.0,
+      -20.3,
+      -28.779
+     ],
+     [
+      41.2,
+      20.3,
+      7.1
+     ]
+    ],
+    [
+     [
+      0.0,
+      -23.55,
+      -28.779
+     ],
+     [
+      41.2,
+      23.55,
+      7.1
+     ]
+    ]
+   ]
+  },
+  "HandleCheekLeft": {
+   "volume_mm3": [
+    1802.6401,
+    1826.4935
+   ],
+   "mass_g": [
+    1.135663,
+    1.150691
+   ],
+   "com_mm": [
+    [
+     5.5677,
+     20.84882,
+     9.49032
+    ],
+    [
+     5.56288,
+     20.86871,
+     9.59453
+    ]
+   ],
+   "box_mm": [
+    [
+     [
+      -13.7236,
+      17.2,
+      -0.0
+     ],
+     [
+      19.7913,
+      23.5,
+      19.5922
+     ]
+    ],
+    [
+     [
+      -13.611,
+      17.2,
+      -0.0
+     ],
+     [
+      19.7913,
+      23.6,
+      19.5922
+     ]
+    ]
+   ]
+  },
+  "HandleCheekRight": {
+   "volume_mm3": [
+    1832.942,
+    1826.6177
+   ],
+   "mass_g": [
+    1.154753,
+    1.150769
+   ],
+   "com_mm": [
+    [
+     5.53021,
+     -20.89293,
+     9.54577
+    ],
+    [
+     5.56242,
+     -20.86862,
+     9.59451
+    ]
+   ],
+   "box_mm": [
+    [
+     [
+      -13.7236,
+      -23.6,
+      -0.0
+     ],
+     [
+      19.7913,
+      -17.2,
+      19.5922
+     ]
+    ],
+    [
+     [
+      -13.6109,
+      -23.6,
+      -0.0
+     ],
+     [
+      19.7913,
+      -17.2,
+      19.5922
+     ]
+    ]
+   ]
+  },
+  "HandleLeft": {
+   "volume_mm3": [
+    15668.8962,
+    15616.3693
+   ],
+   "mass_g": [
+    42.30602,
+    42.164197
+   ],
+   "com_mm": [
+    [
+     18.86017,
+     -9.24816,
+     -7.97571
+    ],
+    [
+     18.85343,
+     -9.32964,
+     -7.94676
+    ]
+   ],
+   "box_mm": [
+    [
+     [
+      13.2212,
+      -63.8342,
+      -22.8527
+     ],
+     [
+      26.2212,
+      28.8055,
+      3.1473
+     ]
+    ],
+    [
+     [
+      13.2212,
+      -63.8342,
+      -22.8527
+     ],
+     [
+      26.2212,
+      28.7728,
+      3.1473
+     ]
+    ]
+   ]
+  },
+  "HandleRight": {
+   "volume_mm3": [
+    14767.643,
+    14715.0035
+   ],
+   "mass_g": [
+    39.872636,
+    39.730509
+   ],
+   "com_mm": [
+    [
+     21.28622,
+     -50.65674,
+     4.36483
+    ],
+    [
+     21.29358,
+     -50.74299,
+     4.39622
+    ]
+   ],
+   "box_mm": [
+    [
+     [
+      13.8603,
+      -105.3493,
+      -10.683
+     ],
+     [
+      26.8603,
+      -12.7097,
+      15.317
+     ]
+    ],
+    [
+     [
+      13.8603,
+      -105.3493,
+      -10.683
+     ],
+     [
+      26.8603,
+      -12.7424,
+      15.317
+     ]
+    ]
+   ]
+  },
+  "HandleStock": {
+   "volume_mm3": [
+    16146.8128,
+    16094.2828
+   ],
+   "mass_g": [
+    43.596394,
+    43.454564
+   ],
+   "com_mm": [
+    [
+     5.60973,
+     19.45191,
+     -11.19606
+    ],
+    [
+     5.6031,
+     19.37153,
+     -11.16821
+    ]
+   ],
+   "box_mm": [
+    [
+     [
+      0.0,
+      -35.0,
+      -26.0
+     ],
+     [
+      13.0,
+      57.9126,
+      0.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      -35.0,
+      -26.0
+     ],
+     [
+      13.0,
+      57.8799,
+      0.0
+     ]
+    ]
+   ]
+  },
+  "HandleWoodLeft": {
+   "volume_mm3": [
+    5532.2114,
+    5612.2335
+   ],
+   "mass_g": [
+    3.485293,
+    3.535707
+   ],
+   "com_mm": [
+    [
+     12.48887,
+     11.24072,
+     -54.69108
+    ],
+    [
+     12.36347,
+     11.22674,
+     -54.24545
+    ]
+   ],
+   "box_mm": [
+    [
+     [
+      -7.8096,
+      9.2,
+      -116.2744
+     ],
+     [
+      45.1163,
+      21.6458,
+      7.7739
+     ]
+    ],
+    [
+     [
+      -8.3162,
+      9.2,
+      -116.2744
+     ],
+     [
+      45.1163,
+      21.6458,
+      7.7739
+     ]
+    ]
+   ]
+  },
+  "HandleWoodRight": {
+   "volume_mm3": [
+    6335.0371,
+    6415.4664
+   ],
+   "mass_g": [
+    3.991073,
+    4.041744
+   ],
+   "com_mm": [
+    [
+     11.71104,
+     -11.35887,
+     -48.45422
+    ],
+    [
+     11.61086,
+     -11.34511,
+     -48.13862
+    ]
+   ],
+   "box_mm": [
+    [
+     [
+      -7.8096,
+      -21.6458,
+      -116.2744
+     ],
+     [
+      45.1163,
+      -9.2,
+      7.7739
+     ]
+    ],
+    [
+     [
+      -8.3162,
+      -21.6458,
+      -116.2744
+     ],
+     [
+      45.1163,
+      -9.2,
+      7.7739
+     ]
+    ]
+   ]
+  },
+  "MirrorSliderBody_OutPlateV2": {
+   "volume_mm3": [
+    7883.3789,
+    7889.6463
+   ],
+   "mass_g": [
+    22.152295,
+    22.169907
+   ],
+   "com_mm": [
+    [
+     -10.68867,
+     118.20347,
+     -1.00124
+    ],
+    [
+     -10.69448,
+     118.30514,
+     -1.00124
+    ]
+   ]
+  },
+  "RearLimbHolder": {
+   "volume_mm3": [
+    12874.4359,
+    14947.2047
+   ],
+   "mass_g": [
+    36.177165,
+    42.001645
+   ],
+   "com_mm": [
+    [
+     17.87609,
+     1.34315,
+     -0.00129
+    ],
+    [
+     17.64578,
+     1.85646,
+     -0.00116
+    ]
+   ],
+   "box_mm": [
+    [
+     [
+      -1.0,
+      -5.85,
+      -34.15
+     ],
+     [
+      33.0,
+      4.5,
+      34.15
+     ]
+    ],
+    [
+     [
+      -1.0,
+      -5.85,
+      -34.15
+     ],
+     [
+      33.0,
+      5.5,
+      34.15
+     ]
+    ]
+   ]
+  },
+  "RiserLeft": {
+   "volume_mm3": [
+    34554.5575,
+    34598.2885
+   ],
+   "mass_g": [
+    97.098307,
+    97.221191
+   ],
+   "com_mm": [
+    [
+     7.572,
+     -45.8948,
+     0.54812
+    ],
+    [
+     7.56152,
+     -45.94124,
+     0.54794
+    ]
+   ]
+  },
+  "RiserRight": {
+   "volume_mm3": [
+    34554.8169,
+    34598.5479
+   ],
+   "mass_g": [
+    97.099036,
+    97.22192
+   ],
+   "com_mm": [
+    [
+     7.57196,
+     45.89464,
+     0.54814
+    ],
+    [
+     7.56147,
+     45.94108,
+     0.54796
+    ]
+   ]
+  },
+  "SliderBody_OutPlateV2": {
+   "volume_mm3": [
+    7883.3789,
+    7868.5348
+   ],
+   "mass_g": [
+    22.152295,
+    22.110583
+   ],
+   "com_mm": [
+    [
+     -10.68867,
+     118.20347,
+     1.00124
+    ],
+    [
+     -10.67487,
+     117.96203,
+     1.00224
+    ]
+   ]
+  }
+ },
+ "moved": {
+  "A. Riser-1/10x12 Dowel-1": {
+   "turn": 0.0,
+   "shift_mm": 0.24148,
+   "largest_move_at_the_part_mm": 0.24148
+  },
+  "A. Riser-1/10x12 Dowel-2": {
+   "turn": 0.0,
+   "shift_mm": 0.24148,
+   "largest_move_at_the_part_mm": 0.24148
+  },
+  "A. Arm-1/3x27 Dowel-1": {
+   "turn": 0.0,
+   "shift_mm": 0.00031,
+   "largest_move_at_the_part_mm": 0.00031
+  },
+  "A. Arm-1/ArmSpacer-1": {
+   "turn": 3.6500000000078137e-06,
+   "shift_mm": 0.00038,
+   "largest_move_at_the_part_mm": 0.00174
+  },
+  "A. Riser-1/FrontLimbHolder-1": {
+   "turn": 0.0,
+   "shift_mm": 0.96593,
+   "largest_move_at_the_part_mm": 0.96593
+  },
+  "A. Riser-1/FrontLimbHolder-2": {
+   "turn": 0.0,
+   "shift_mm": 0.96593,
+   "largest_move_at_the_part_mm": 0.96593
+  },
+  "A. Arm-1/M3x25-1": {
+   "turn": 0.0,
+   "shift_mm": 0.00082,
+   "largest_move_at_the_part_mm": 0.00082
+  },
+  "A. Arm-1/M3x25-2": {
+   "turn": 0.0,
+   "shift_mm": 0.00079,
+   "largest_move_at_the_part_mm": 0.00079
+  },
+  "A. Slider-1/M3x25-1": "on one side only",
+  "A. Arm-1/Magnet 6x2 N52-1": {
+   "turn": 3.679999999999992e-06,
+   "shift_mm": 0.00081,
+   "largest_move_at_the_part_mm": 0.00084
+  },
+  "A. Arm-1/PlateArm-1": {
+   "turn": 3.6500000000078137e-06,
+   "shift_mm": 0.00041,
+   "largest_move_at_the_part_mm": 0.00169
+  },
+  "A. Arm-1/PlateArm_ M-1": {
+   "turn": 3.6500000000078137e-06,
+   "shift_mm": 0.00041,
+   "largest_move_at_the_part_mm": 0.00169
+  },
+  "A. Arm-1/PlateMidarmV2-2": {
+   "turn": 2.5100000000111145e-06,
+   "shift_mm": 0.00013,
+   "largest_move_at_the_part_mm": 0.00069
+  },
+  "A. Arm-1/PlateMidarmV2_M-1": {
+   "turn": 2.5100000000111145e-06,
+   "shift_mm": 8e-05,
+   "largest_move_at_the_part_mm": 0.00083
+  },
+  "A. Slider-1/PlateSliderV3-4": {
+   "turn": 1.2300000000187161e-06,
+   "shift_mm": 6e-05,
+   "largest_move_at_the_part_mm": 0.00015
+  },
+  "A. Slider-1/PlateSliderV3_M-2": {
+   "turn": 1.2300000000187161e-06,
+   "shift_mm": 4e-05,
+   "largest_move_at_the_part_mm": 0.00022
+  },
+  "A. Slider-1/SliderSpacer-1": {
+   "turn": 1.2300000000048383e-06,
+   "shift_mm": 0.00011,
+   "largest_move_at_the_part_mm": 0.00024
+  }
+ },
+ "files_changed": [
+  "Assemblies/A. Handles.SLDASM",
+  "Assemblies/A. Riser.SLDASM",
+  "Assemblies/A. Slider.SLDASM",
+  "Assemblies/PX2.SLDASM",
+  "Components/FrontLimbHolder.SLDPRT",
+  "Components/HandleBoneLeft.SLDPRT",
+  "Components/HandleBoneRight.SLDPRT",
+  "Components/HandleBowPiece.SLDPRT",
+  "Components/HandleCheekLeft.SLDPRT",
+  "Components/HandleCheekRight.SLDPRT",
+  "Components/HandleLeft.SLDPRT",
+  "Components/HandleRight.SLDPRT",
+  "Components/HandleSeal.SLDPRT",
+  "Components/HandleStock.SLDPRT",
+  "Components/HandleWoodLeft.SLDPRT",
+  "Components/HandleWoodRight.SLDPRT",
+  "Components/LimbCushion.SLDPRT",
+  "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+  "Components/RearLimbHolder.SLDPRT",
+  "Components/RiserLeft.SLDPRT",
+  "Components/RiserRight.SLDPRT",
+  "Components/RiserStock.SLDPRT",
+  "Components/SliderBody_OutPlateV2.SLDPRT",
+  "Components/Tensioner.SLDPRT",
+  "Fasteners/10mm/10x12 Dowel.SLDPRT",
+  "Fasteners/M3/M3x10 Countersunk.SLDPRT",
+  "Fasteners/M3/M3x25 Countersunk.SLDPRT",
+  "Fasteners/M4/M4x10 LowHead.SLDPRT",
+  "SDSliderTest/MirrorLimbClamp1.SLDPRT"
+ ],
+ "whats_wrong": [
+  [],
+  []
+ ],
+ "axle": [
+  [
+   -65.3013,
+   85.8678
+  ],
+  [
+   -65.3013,
+   85.8678
+  ]
+ ],
+ "moved_preload": {
+  "A. Slider-1/SearNeedle-9": 0.00102,
+  "A. Riser-1/10x12 Dowel-1": 0.24148,
+  "A. Slider-1/SearNeedle-5": 0.00104,
+  "A. Slider-1/SearNeedle-3": 0.00101,
+  "A. Riser-1/FrontLimbHolder-1": 0.96593,
+  "A. Slider-1/SearNeedle-7": 0.00105,
+  "A. Riser-1/10x12 Dowel-2": 0.24148,
+  "A. Riser-1/FrontLimbHolder-2": 0.96593
+ }
+}

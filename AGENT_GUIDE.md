@@ -40,7 +40,7 @@ Two agents can build two separate sims with **zero file conflicts**:
 5. Optional UI panel: add `px2_twin/web/panels/<your_sim>.js` exporting `render(ctx, result, cycleState)`.
 
 ## 3. Verification
-Always run the full test suite before concluding a change (invoke via `python.exe -m` because Windows Application Control blocks pip `.exe` shims):
+Run the test files your change touches, within your prompt's time limit (invoke via `python.exe -m` because Windows Application Control blocks pip `.exe` shims). The orchestrator runs the full suite.
 ```powershell
-C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest -v
+C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest -v <test files>
 ```
