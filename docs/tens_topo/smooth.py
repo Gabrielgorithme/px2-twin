@@ -14,7 +14,7 @@ from docs.tens_topo import tip as T
 
 OUT = B.G.REPO / "scratch/tens_topo/smooth"
 # pitch: knots; grid: samples; lam: fairness; band: mm left out along the outline, where the mesh rolls over its edge; fair: outline's allowed mean distance; edge: break of the edges; flats: heights that stay planes
-SET = dict(steep=2.5, rim=2.0, pitch=1.5, grid=0.3, lam=0.05, band=0.4, fair=0.08, edge=0.7, flats=(9.0, 17.9, 19.0, 23.0), snap=0.06, bore=8.4, whole=0, hand=1)
+SET = dict(steep=2.5, rim=2.0, pitch=1.5, grid=0.3, lam=0.05, band=0.4, fair=0.08, edge=0.7, flats=(9.0, 17.9, 19.0, 23.0), snap=0.06, bore=8.4, back=0.0, whole=0, hand=1)
 STL = B.HERE / "whole/fusion"                                     # the whole-bar study's outcomes: any <name>.stl there is a shape
 SHAPES = {p.stem: dict(stl=f"whole/fusion/{p.name}", whole=1) for p in sorted(STL.glob("*.stl"))} | {"tip": dict(stl="tip/fusion/tip_02_3axis_7075_it18.stl"), "first": dict(stl="fusion/outcome_02_3axis_7075_it19.stl", whole=1, bore=9.6)}
 
@@ -41,6 +41,7 @@ def fair_ring(q, g):
     """A closed line as one cubic periodic spline: evenly sampled, smoothed."""
     from scipy.interpolate import splev, splprep
     q = np.array(q.segmentize(0.2).coords)[:-1]
+    q = np.roll(q, -int(np.argmax(q[:, 0] + 0.1 * q[:, 1])), 0)      # the seam lies at the front, away from the mount and the plane it is cut at
     d = np.r_[0, np.cumsum(np.hypot(*np.diff(np.vstack([q, q[:1]]), axis=0).T))]
     e = np.linspace(0, d[-1], int(d[-1] / 0.2), endpoint=False)
     r = np.vstack([q, q[:1]])
@@ -318,10 +319,10 @@ def exact(occ, v, g):
         finally:
             T.S = keep
     if g["whole"]:
-        v = occ.cut(v, [(3, occ.addBox(-270, -60, 0, 270 + B.CUT, 120, 50))])[0]
+        v = occ.cut(v, [(3, occ.addBox(-270, -60, 0, 270 + B.CUT - g["back"], 120, 50))])[0]
         for (x, y), q in (B.HOLES["m3_rear"], B.HOLES["m3_front"]):
             v = occ.cut(v, [(3, occ.addCylinder(x, y, 0, 0, 0, 50, q))])[0]
-        v = occ.fuse(occ.cut(B.keep_mount(occ), [(3, occ.addBox(B.CUT, -60, 0, 60, 120, 50))])[0], v)[0]      # only behind x -222.6: ahead of it the strip for the bolt holder is the surfaces' own planes, its holes exact
+        v = occ.fuse(occ.cut(B.keep_mount(occ), [(3, occ.addBox(B.CUT - g["back"], -60, 0, 60, 120, 50))])[0], v)[0]      # only behind x -222.6: ahead of it the strip for the bolt holder is the surfaces' own planes, its holes exact
     return v
 
 
@@ -345,16 +346,35 @@ def fit(name, g):
     lo = eased(np.where(np.isfinite(lo), np.minimum(lo, np.maximum(rim, 9.0)), lo), shape, g, 1)
     hi = eased(hi, shape, g, -1)
     ok = contains_xy(pol.buffer(-g["band"]), *xy.T) & ((n > 0) | hole)
-    if g["whole"]:
+    firm = np.ones(len(xy))
+    if g["whole"]:                                               # behind x -222.6 the mount's own heights and sides, held firmly, so that the surfaces run into it without a step
+        from docs.tens_topo import check as C
+        mount = C.surface("keep_mount")
+        back = lambda q: q.intersection(shbox(-300, -60, B.CUT, 60))  # noqa: E731
+        foot = back(outline(mount, g))
+        foot = Polygon(max(getattr(foot, "geoms", [foot]), key=lambda q: q.area).exterior)
+        pol = pol.difference(shbox(-300, -60, B.CUT, 60)).union(foot.buffer(0.01))
+        pol = max(getattr(pol, "geoms", [pol]), key=lambda q: q.area)
+        k = (xy[:, 0] < B.CUT) & contains_xy(foot, *xy.T)
+        y0, y1 = foot.intersection(shbox(B.CUT - 3, -60, B.CUT, 60)).bounds[1::2]
+        at = np.c_[xy[k][:, 0], np.clip(xy[k][:, 1], y0 + 1.3, y1 - 1.3)]      # its broken edges are not followed: the surfaces end in their own round
+        p, i, _ = mount.ray.intersects_location(np.c_[at, np.zeros(len(at))], np.tile([0, 0, 1.0], (len(at), 1)))
+        a, b = np.full(len(at), np.inf), np.full(len(at), -np.inf)
+        np.minimum.at(a, i, p[:, 2])
+        np.maximum.at(b, i, p[:, 2])
+        k = np.flatnonzero(k)
+        lo[k], hi[k], n[k] = np.where(np.isfinite(a), a, lo[k]), np.where(np.isfinite(b), b, hi[k]), 2
+        firm[k] = 30.0
+        ok = contains_xy(pol.buffer(-g["band"]), *xy.T) & ((n > 0) | hole) & np.isfinite(lo) & np.isfinite(hi)
         ok &= np.min([np.hypot(*(xy - c).T) - q for c, q in B.HOLES.values()], 0) > 0.5
         k = ok & ((xy[:, 1] > B.YM) == (g["hand"] > 0))            # one hand of the mesh, mirrored
         flip = xy[k] * [1, -1] + [0, 2 * B.YM]
-        xy, lo, hi, n, ok = np.vstack([xy[k], flip]), np.tile(lo[k], 2), np.tile(hi[k], 2), np.tile(n[k], 2), np.ones(2 * k.sum(), bool)
+        xy, firm, lo, hi, n, ok = np.vstack([xy[k], flip]), np.tile(firm[k], 2), np.tile(lo[k], 2), np.tile(hi[k], 2), np.tile(n[k], 2), np.ones(2 * k.sum(), bool)
         side = pol.intersection(shbox(-300, B.YM, 0, 100) if g["hand"] > 0 else shbox(-300, -100, 0, B.YM))
         side = max(getattr(side, "geoms", [side]), key=lambda q: q.area)
         pol = side.buffer(0.02).union(scale(side, 1, -1, origin=(0, B.YM)).buffer(0.02))
     box = [(m.bounds[0, i] - 3, m.bounds[1, i] + 3) for i in (0, 1)]
-    r = dict(lo=surface(xy[ok], lo[ok], g, box, upright(xy[ok], lo[ok])), hi=surface(xy[ok], hi[ok], g, box, upright(xy[ok], hi[ok])))
+    r = dict(lo=surface(xy[ok], lo[ok], g, box, firm[ok] * upright(xy[ok], lo[ok])), hi=surface(xy[ok], hi[ok], g, box, firm[ok] * upright(xy[ok], hi[ok])))
     R = [fair_ring(q, g) for q in (pol.exterior, *pol.interiors)]
     r["rings"] = [c for c, _ in R]
     for k in ("lo", "hi"):
