@@ -172,6 +172,13 @@ Simulated geometry, mm, read from his CAD. Cutter sizes are the drawing's, not t
 **Bow piece, `HandleBowPiece`**
 - Low corner between the rounded ends and the ears: **R2, with a 3 mm ball end mill,** not a 4 mm one (a cutter the size of the round chatters in the corner). From the side it has to reach 14.3 down past the plate's end: check the free length.
 - The slot's low inside edges stay square. Nothing is filed there.
+- Underside of the two rounded ends: now the handle's clean skin (next block). Same clampings as before.
+
+**The clean skin: upper woods, metal strip of `HandleLeft` and `HandleRight`, bow piece's ends** (HANDLE-SKIN-CAD, in the CAD since 2027-01-01)
+- One surface runs over all three. **Same set-ups as before.** Ball end mill: the tightest hollow is R24, so any ball he has fits; the larger, the smoother. Small steps, finish by hand along the handle.
+- **Leave 0.5 on the wood, glue it in, then take wood and metal down together**, by hand or in one pass: the seam comes out flush.
+- Hidden round on the metal step under the wood, **R2.7, from the rear end 15 long**: 3 mm ball, or a 5 mm ball (R2.5) if it reaches. The wood has the matching R2.7 in its step, 1 mm shorter. If the wood does not sit down, ease the wood there, not the metal: the wood over it is 1.4 at its thinnest.
+- The bow piece's ends are milled by themselves, 0.12 from the wood: don't sand across that gap.
 
 ## Where the other bow parts have their note
 
