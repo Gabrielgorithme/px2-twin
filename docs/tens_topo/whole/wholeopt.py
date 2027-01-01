@@ -26,7 +26,7 @@ HERE = B.HERE / "whole"
 OUT = B.G.REPO / "scratch/tens_topo/whole"
 X0, Y0, Z0, Z1, LY = B.X0, B.YM, B.ZB, B.ZT, 10.55               # the held side face y 10.5 lies on a plane of nodes
 E0, NU, EMIN, RHO = 71700.0, 0.33, 1e-6, 2.81e-3
-SET = dict(steps=70, rp=3.5, rh=4.0, pen=3.0, start=0.85, move=0.15, beta=16.0, thin=4.0, power=0.35, hard=0.4, card=0, stress=0.0, round=0.0)      # rp, rh: mm over which metal-or-not and the two heights are averaged; thin: least height of metal, mm; stress: weight of the stress term beside the work (card only); hard: part of the run after which the outline is sharpened; round: see behind()
+SET = dict(steps=70, rp=3.5, rh=4.0, pen=3.0, start=0.85, move=0.15, beta=16.0, thin=4.0, power=0.35, hard=0.4, card=0, stress=0.0, round=0.0, tip=0)      # rp, rh: mm over which metal-or-not and the two heights are averaged; thin: least height of metal, mm; stress: weight of the stress term beside the work (card only); hard: part of the run after which the outline is sharpened; round: see behind(); tip: 1 holds Fusion's tip B (tipkept.py) and shapes only what is behind it
 
 
 def cube(hx, hz):
@@ -90,11 +90,13 @@ def grid(n):
     try:
         one = lambda q: share(C.surface(q), n)  # noqa: E731
         keep = np.maximum(one("keep_mount"), one("keep_sleeve_left"))
-        no = np.max([one(q) for q in ("nogo_bow_body", "nogo_cable_left", "nogo_rear_left", "nogo_plug_left", "nogo_hole_m3_front", "nogo_hole_m3_rear")], 0)
+        plug = one("nogo_plug_left")
+        no_tip = np.max([plug, *(one(q) for q in ("nogo_bow_body", "nogo_rear_left", "nogo_hole_m3_front", "nogo_hole_m3_rear"))], 0)
+        no = np.maximum(no_tip, one("nogo_cable_left"))
     finally:
         B.STEP = old
     OUT.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(OUT / f"grid_{n}.npz", keep=keep.astype(np.float32), no=no.astype(np.float32))
+    np.savez_compressed(OUT / f"grid_{n}.npz", keep=keep.astype(np.float32), no=no.astype(np.float32), no_tip=no_tip.astype(np.float32), plug=plug.astype(np.float32))
     print("grid", n, [round(q, 3) for q in axes(n)[:2]], keep.shape, "kept mm3, half", round(keep.sum() * axes(n)[0] ** 2 * axes(n)[1]))
 
 
@@ -203,11 +205,30 @@ def behind(x, y, r):
     return np.where(np.asarray(y) > 10.5, x - line, 9.0)
 
 
-def room(n, round_=0.0):
+def joined(n, low, top):
+    """Behind the held tip: per column the bounds of the top and of the underside, which open up with the way from the tip so that the metal runs on from it; where there must be metal and where none may be."""
+    from docs.tens_topo.whole import tipkept as K
+    a = axes(n)[3]
+    u, hi, lo, wide = K.read(np.stack(np.meshgrid(a[0], a[1], indexing="ij"), -1))
+    d = np.maximum(K.UJ - u, 0)
+    open_, side = 0.06 * d + 0.022 * d**2, 0.08 * d + 0.055 * d**2
+    clip = lambda v: np.clip(v, low, top)  # noqa: E731
+    return dict(must=(u <= K.UJ) & (d < 7) & (wide > side + 0.5) | (a[0] > B.CUT)[:, None] & (a[0] < -201.5)[:, None] & (a[1] < 12)[None], never=(u > K.UJ) | ((d < 16) & (wide < -side)), T=(clip(hi - open_), clip(hi + open_)), L=(clip(lo - open_), clip(lo + open_)))
+
+
+def room(n, round_=0.0, tip=0):
     """Kept share, share the optimiser may fill, and per column the heights between which it is free in one piece."""
     q = np.load(OUT / f"grid_{n}.npz")
     hx, hz, N, a = axes(n)
     keep = q["keep"].astype(float)
+    if tip:                                                      # the tip's own cells; the cable's room is in its shape already
+        from docs.tens_topo.whole import tipkept as K
+        q = dict(q)
+        q["no"] = q["no_tip"]
+        u, hi, lo, wide = K.read(np.stack(np.meshgrid(a[0], a[1], indexing="ij"), -1))
+        z = a[2][None, None]
+        fill = np.clip((np.minimum(hi[:, :, None] - z, z - lo[:, :, None])) / hz + 0.5, 0, 1) * (np.clip(wide / hx + 0.5, 0, 1) * (u > K.UJ))[:, :, None]
+        keep = np.maximum(keep, np.clip(fill - q["plug"], 0, 1))
     may = np.clip(1 - keep - q["no"], 0, 1)
     may[a[0] < B.CUT] = 0                                        # the mount stays his
     if round_:
@@ -241,6 +262,10 @@ def room(n, round_=0.0):
         low = np.minimum(new, np.maximum(top - 1, low))
         may *= np.clip((a[2][None, None] - low[:, :, None]) / hz + 0.5, 0, 1)
     keep[keep < 0.02] = 0
+    if tip:
+        J = joined(n, low, top)
+        may[J["never"]] = 0
+        return keep, may, low, top, J
     return keep, may, low, top
 
 
@@ -249,14 +274,16 @@ def run(name, grams, n, **kw):
     from scipy.signal import fftconvolve
     g = SET | kw
     t0 = time.time()
-    keep, may, low, top = room(n, g["round"])
+    keep, may, low, top, *J = room(n, g["round"], g["tip"])
+    (Ta, Tb), (La, Lb) = (J[0]["T"], J[0]["L"]) if J else ((low, top), (low, top))
+    must = J[0]["must"] & may.any(2) if J else np.zeros(low.shape, bool)
     on = keep + may > 0
     b = body(n, on, g["card"])
     ij = np.argwhere(on)
     col = ij[:, 0] * b.N[1] + ij[:, 1]
     z, k3, m3 = b.a[2][ij[:, 2]], keep[on], may[on]
     dc = may.any(2)                                              # columns to be designed
-    solid = keep.sum(2) * b.hz > 3.0
+    solid = keep.sum(2) * b.hz > (1.0 if J else 3.0)
     goal = (grams / RHO / 2 - keep.sum() * b.cell) / b.cell
     nc = b.N[0] * b.N[1]
     take = lambda v: np.bincount(col, v, nc).reshape(b.N[:2])  # noqa: E731
@@ -272,16 +299,20 @@ def run(name, grams, n, **kw):
         p, dp = (th(.5) + th(q - .5)) / (2 * th(.5)), beta * (1 - th(q - .5) ** 2) / (2 * th(.5))
         s1, s2 = (np.where(dc, cv(np.where(dc, v, 0), Kh) / wh, 0) for v in d[1:])
         span, more = top - low, w - b.hz                         # a soft edge w high: at 1 the last cell is still full
-        T, L = low + s1 * span + (s1 - .5) * more, top - s2 * span - (s2 - .5) * more
+        T, L = Ta + s1 * (Tb - Ta) + (s1 - .5) * more, Lb - s2 * (Lb - La) - (s2 - .5) * more
         mid, need = (T + L) / 2, np.minimum(g["thin"], span) / 2
         slim = T - L < 2 * need
         T, L = np.where(slim, mid + need, T), np.where(slim, mid - need, L)
         up = np.maximum(low - L, 0) - np.maximum(T - top, 0)      # a least wall pushed back into the room
         T, L = np.where(slim, T + up, T), np.where(slim, L + up, L)
         a1, a2 = (T.ravel()[col] - z) / w + .5, (z - L.ravel()[col]) / w + .5      # not yet cut off
-        return p, dp, T, L, np.clip(a1, 0, 1), np.clip(a2, 0, 1), (a1 > 0) & (a1 < 1 + 1e-9), (a2 > 0) & (a2 < 1 + 1e-9), span + more, slim
+        return p, dp, T, L, np.clip(a1, 0, 1), np.clip(a2, 0, 1), (a1 > 0) & (a1 < 1 + 1e-9), (a2 > 0) & (a2 < 1 + 1e-9), (Tb - Ta + more, Lb - La + more), slim
 
+    d[0][must] = 1
     far = (b.a[0][ij[:, 0]] > -226) & (np.hypot(b.a[0][ij[:, 0]] - B.S[0], b.a[1][ij[:, 1]] - B.S[1]) > 9.5)      # the hold's and the pushes' own marks are left out
+    if J:                                                        # the held tip's stress is not the arm's to mend
+        from docs.tens_topo.tip import U
+        far &= (b.a[0][ij[:, 0]] - B.S[0]) * U[0] + (b.a[1][ij[:, 1]] - B.S[1]) * U[1] < -16
 
     def aim(E, rho, full):
         """Log of the work plus `stress` times the mean log of the stress p-norms, with slopes by E and by rho; without a stress term the plain work."""
@@ -296,7 +327,7 @@ def run(name, grams, n, **kw):
         """Work saved and metal spent per unit of each of the three numbers of a column."""
         back = lambda v, K, wt: cv(np.where(dc, take(v), 0) / wt, K)  # noqa: E731
         gs, vs = [], []
-        for a, v, K, wt in ((m3 * pen * P ** (pen - 1) * Dp * c1 * c2, m3 * Dp * c1 * c2, Kp, wp), (m3 * P**pen * e1 * c2 * Li / w, m3 * P * e1 * c2 * Li / w, Kh, wh), (m3 * P**pen * c1 * e2 * Li / w, m3 * P * c1 * e2 * Li / w, Kh, wh)):
+        for a, v, K, wt in ((m3 * pen * P ** (pen - 1) * Dp * c1 * c2, m3 * Dp * c1 * c2, Kp, wp), (m3 * P**pen * e1 * c2 * Li[0] / w, m3 * P * e1 * c2 * Li[0] / w, Kh, wh), (m3 * P**pen * c1 * e2 * Li[1] / w, m3 * P * c1 * e2 * Li[1] / w, Kh, wh)):
             gs.append(np.maximum(back(a * e + v * more, K, wt), clip)), vs.append(np.maximum(back(v, K, wt), 0))
         return np.stack(gs), np.stack(vs)
 
@@ -308,7 +339,7 @@ def run(name, grams, n, **kw):
 
         def at(d, full=False):
             p, dp, T, L, c1, c2, e1, e2, lift, _ = shape(d, beta, w)
-            P, Dp, Li = p.ravel()[col], dp.ravel()[col], lift.ravel()[col]
+            P, Dp, Li = p.ravel()[col], dp.ravel()[col], [v.ravel()[col] for v in lift]
             j, e, more, *_ = aim(EMIN + k3 + m3 * P**pen * c1 * c2, k3 + m3 * P * c1 * c2, True)
             return (j, (m3 * P * c1 * c2).sum()) + ((slopes(e, more, pen, w, P, Dp, c1, c2, e1, e2, Li, -np.inf),) if full else ())
         _, _, (G, V) = at(d, True)
@@ -327,7 +358,7 @@ def run(name, grams, n, **kw):
         w = b.hz * 1.5 + max(0.0, 5.0 - b.hz * 1.5) * np.clip(1 - (f - .15) / .4, 0, 1)
         beta = 1.0 if f < g["hard"] else g["beta"] ** min(1, (f - g["hard"]) / (.9 - g["hard"]))
         p, dp, T, L, c1, c2, e1, e2, lift, slim = shape(d, beta, w)
-        P, Dp, Li = p.ravel()[col], dp.ravel()[col], lift.ravel()[col]
+        P, Dp, Li = p.ravel()[col], dp.ravel()[col], [v.ravel()[col] for v in lift]
         E = EMIN + k3 + m3 * P**pen * c1 * c2
         rho = k3 + m3 * P * c1 * c2
         _, e, more, work, x, high = aim(E, rho, f >= .25)
@@ -341,6 +372,7 @@ def run(name, grams, n, **kw):
             while l1 / l0 > 1 + 1e-5:
                 m = np.sqrt(l0 * l1)
                 new = np.clip(d * ((G / m + eps) / (V + eps)) ** g["power"], np.maximum(.001, d - g["move"]), np.minimum(1, d + g["move"]))
+                new[0][must] = 1
                 new[1:] = np.where(slim, np.maximum(new[1:], d[1:]), new[1:])      # at the least height already
                 q = shape(new, beta, w)
                 l0, l1 = (m, l1) if (m3 * q[0].ravel()[col] * q[4] * q[5]).sum() > goal else (l0, m)
@@ -350,7 +382,7 @@ def run(name, grams, n, **kw):
             print(name, it, "work", work.round(0), "sum", round(work.sum()), "g", round(mass, 1), "grey %", round(100 * grey), "change", round(ch, 2), *(["cells' highest MPa", np.round(high)] if high else []), "|", round(time.time() - t0), "s, peak GB", round(psutil.Process().memory_info().peak_wset / 2**30, 2), flush=True)
             full = np.zeros(b.N)
             full[on] = rho
-            np.savez_compressed(OUT / f"{name}.npz", rho=full.astype(np.float32), p=p, T=T, L=L, low=low, top=top, dc=dc, n=n, grams=mass, work=work, knob=b.knob(x), log=np.array(log), d=d, rp=g["rp"], round=g["round"])
+            np.savez_compressed(OUT / f"{name}.npz", rho=full.astype(np.float32), p=p, T=T, L=L, low=low, top=top, dc=dc, n=n, grams=mass, work=work, knob=b.knob(x), log=np.array(log), d=d, rp=g["rp"], round=g["round"], tip=g["tip"], solid=solid)
 
 
 def weigh(n, *names, card=0):

@@ -19,9 +19,23 @@ STL = B.HERE / "whole/fusion"                                     # the whole-ba
 SHAPES = {p.stem: dict(stl=p.relative_to(B.HERE).as_posix(), whole=1, clear=p.parent.name == "local", **(dict(seat=11.0, lam=2.0, lam_top=0.1, edge=1.25) if p.parent.name == "local" else {})) for p in (*sorted(STL.glob("*.stl")), *sorted((B.HERE / "whole/local").glob("*.stl")))} | {"tip": dict(stl="tip/fusion/tip_02_3axis_7075_it18.stl"), "first": dict(stl="fusion/outcome_02_3axis_7075_it19.stl", whole=1, bore=9.6)}
 
 
-def basis(x, a, b, n):
+def knots(a, b, g, axis):
+    """Evenly `pitch` apart; `fine`: (pitch, ranges along x, ranges along y) where they lie closer."""
+    if not g.get("fine"):
+        return np.linspace(a, b, int(round((b - a) / g["pitch"])) + 1)
+    h, zones = g["fine"][0], g["fine"][1 + axis]
+    k = [a]
+    while k[-1] < b:
+        d = min([max(p - k[-1], k[-1] - q, 0) for p, q in zones])
+        k.append(k[-1] + min(g["pitch"], h + 0.25 * d))
+    k = np.array(k)
+    return a + (k - a) * (b - a) / (k[-1] - a)
+
+
+def basis(x, k):
     from scipy.interpolate import BSpline
-    t = np.r_[[a] * 3, np.linspace(a, b, n + 1), [b] * 3]
+    a, b = k[0], k[-1]
+    t = np.r_[[a] * 3, k, [b] * 3]
     return BSpline.design_matrix(np.clip(x, a, b - 1e-9), t, 3).tocsr(), t
 
 
@@ -62,13 +76,23 @@ def surface(xy, z, g, box, w):
     import scipy.sparse as sp
     from scipy.sparse.linalg import spsolve
     (a, b), (c, d) = box
-    nx, ny = (int(round((q - p) / g["pitch"])) for p, q in box)
-    Bx, tx = basis(xy[:, 0], a, b, nx)
-    By, ty = basis(xy[:, 1], c, d, ny)
+    Bx, tx = basis(xy[:, 0], knots(a, b, g, 0))
+    By, ty = basis(xy[:, 1], knots(c, d, g, 1))
     A = row_kron(Bx, By)
-    kx, ky = nx + 3, ny + 3
-    D = lambda n, k: sp.csr_matrix(np.diff(np.eye(n), k, axis=0))  # noqa: E731
-    P = sp.kron(D(kx, 3).T @ D(kx, 3), sp.eye(ky)) + sp.kron(sp.eye(kx), D(ky, 3).T @ D(ky, 3)) + sp.kron(D(kx, 2).T @ D(kx, 2), D(ky, 1).T @ D(ky, 1)) + sp.kron(D(kx, 1).T @ D(kx, 1), D(ky, 2).T @ D(ky, 2))
+    kx, ky = len(tx) - 4, len(ty) - 4
+
+    def D(t, k):
+        """D'D of the k-th differences; over uneven knots as slopes times pitch^k, each row with its share of the length."""
+        n = len(t) - 4
+        if not g.get("fine"):
+            return (lambda q: q.T @ q)(sp.csr_matrix(np.diff(np.eye(n), k, axis=0)))
+        x, M = np.array([t[i + 1:i + 4].mean() for i in range(n)]), np.eye(n)
+        for j in range(1, k + 1):
+            M = np.diff(M, axis=0) * (j * g["pitch"] / (x[j:] - x[:-j]))[:, None]
+        w = (x[k:] - x[:-k]) / k / g["pitch"]
+        return sp.csr_matrix(M.T @ (w[:, None] * M))
+    I = lambda t: sp.eye(len(t) - 4) if not g.get("fine") else sp.diags(np.maximum(np.gradient([t[i + 1:i + 4].mean() for i in range(len(t) - 4)]) / g["pitch"], 1e-3))  # noqa: E731,E741
+    P = sp.kron(D(tx, 3), I(ty)) + sp.kron(I(tx), D(ty, 3)) + sp.kron(D(tx, 2), D(ty, 1)) + sp.kron(D(tx, 1), D(ty, 2))
     Q = A.multiply(w[:, None]).tocsr()
     k = 1 / (g["grid"] / g["pitch"]) ** 2
     K = A.T @ Q + g["lam"] * k * P + 1e-7 * sp.eye(kx * ky)
@@ -301,6 +325,9 @@ def strips(r, g):
             e = np.where(h < 0.5, 0.85 * e, e)
         e = np.min([np.roll(e[:-1], k) for k in range(-10, 11)], 0)[np.r_[0:n, 0]]
         e = np.convolve(np.r_[e[-31:-1], e, e[1:31]], np.ones(21) / 21, "same")[30:-30]
+        s_ = np.clip((B.CUT + 5.5 - p[:, 0]) / 5.0, 0, 1) if g.get("bevel") else np.zeros(n + 1)      # out of the mount the edge starts as the mount's own bevel and turns round over 5 mm: a step between the two read 480 MPa
+        s_ = s_ * s_ * (3 - 2 * s_)
+        e = e + s_ * ((g.get("bevel") or 0) - e)
         q = p + inward * e[:, None]
         rim = {}
         for k, up in (("hi", -1), ("lo", 1)):
@@ -309,7 +336,10 @@ def strips(r, g):
             zw = z + s * e * 0.55 + up * e                        # where the wall begins
             f = 0.55
             v = lambda xy, z: np.c_[xy, z]  # noqa: E731
-            rim[k] = np.stack([v(q, z), v(q - inward * (f * e)[:, None], z + s * f * e), v(p, zw - up * f * e), v(p, zw)], 1)
+            zw = zw + s_ * (z + up * e - zw)
+            a = np.stack([v(q, z), v(q - inward * (f * e)[:, None], z + s * f * e), v(p, zw - up * f * e), v(p, zw)], 1)
+            b = a[:, :1] + np.linspace(0, 1, 4)[None, :, None] * (a[:, 3:] - a[:, :1])
+            rim[k] = a + s_[:, None, None] * (b - a)
         out.append(dict(rim=rim, inner=q, e=e, wall=rim["hi"][:, 3, 2] - rim["lo"][:, 3, 2], turn=p))
     return out
 
@@ -380,6 +410,61 @@ def exact(occ, v, g):
     return v
 
 
+def joined(raw, d, name, back=0.0):
+    """exact() by OpenCascade itself with a tolerance of 1 um: gmsh's own lost a third of the metal, or crashed, on surfaces with many knots. Volumes are added up afterwards."""
+    from nanocct.BRep import BRep_Builder
+    from nanocct.BRepAlgoAPI import BRepAlgoAPI_Common, BRepAlgoAPI_Cut, BRepAlgoAPI_Fuse
+    from nanocct.BRepCheck import BRepCheck_Analyzer
+    from nanocct.BRepGProp import BRepGProp
+    from nanocct.BRepTools import BRepTools
+    from nanocct.GProp import GProp_GProps
+    from nanocct.NCollection import NCollection_List
+    from nanocct.TopoDS import TopoDS_Shape
+
+    def read(q):
+        v = TopoDS_Shape()
+        BRepTools.Read_s(v, str(q), BRep_Builder())
+        return v
+
+    def mm3(v):
+        q = GProp_GProps()
+        BRepGProp.VolumeProperties_s(v, q, 1e-3)
+        return q.Mass()
+
+    def op(how, a, b):
+        x, y, o = NCollection_List[TopoDS_Shape](), NCollection_List[TopoDS_Shape](), how()
+        x.Append(a), y.Append(b)
+        o.SetArguments(x), o.SetTools(y), o.SetFuzzyValue(1e-3), o.Build()
+        return o.Shape()
+    occ, p = gmsh.model.occ, [d / f"{name}_{k}.brep" for k in ("tools", "mount", "whole")]
+    for h in (1, -1):
+        keep, T.S = T.S, np.array([B.S[0], B.S[1] if h > 0 else 2 * B.YM - B.S[1]])
+        try:
+            T.bore(occ)
+        finally:
+            T.S = keep
+    for k in ("m3_rear", "m3_front"):
+        (x, y), q = B.HOLES[k]
+        occ.addCylinder(x, y, 0, 0, 0, 50, q)
+    occ.addBox(-270, -60, 0, 270 + B.CUT - back, 120, 50)
+    occ.synchronize()
+    gmsh.write(str(p[0]))
+    gmsh.clear()
+    occ.cut(B.keep_mount(occ), [(3, occ.addBox(B.CUT - back, -60, 0, 60, 120, 50))])
+    occ.synchronize()
+    gmsh.write(str(p[1]))
+    gmsh.clear()
+    a, t, m = read(raw), read(p[0]), read(p[1])
+    c = op(BRepAlgoAPI_Cut, a, t)
+    v = op(BRepAlgoAPI_Fuse, c, m)
+    off = mm3(a) - mm3(op(BRepAlgoAPI_Common, a, t)) - mm3(c), mm3(c) + mm3(m) - mm3(v)
+    print("joined mm3", round(mm3(v)), "g", round(mm3(v) * 2.81e-3, 1), "missing in cut and join", np.round(off, 1).tolist(), flush=True)
+    if max(map(abs, off)) > 5 or not BRepCheck_Analyzer(v).IsValid():
+        raise RuntimeError(f"{name}: the join with the mount is not sound")
+    BRepTools.Write_s(v, str(p[2]))
+    return occ.importShapes(str(p[2]))
+
+
 def fit(name, g):
     import trimesh
     from shapely import contains_xy
@@ -387,10 +472,14 @@ def fit(name, g):
     from shapely.geometry import Polygon
     from shapely.geometry import box as shbox
     from shapely.ops import unary_union
-    m = trimesh.load(str(B.HERE / SHAPES[name]["stl"]))
-    m.merge_vertices()
-    xy, lo, hi, n, shape = heights(m, g)
-    pol = outline(m, g)
+    firm = None
+    if g.get("given"):                                           # heights and outline handed over instead of a mesh (whole/tipsolid.py)
+        m, xy, lo, hi, n, shape, pol, firm = g["given"](g)
+    else:
+        m = trimesh.load(str(B.HERE / SHAPES[name]["stl"]))
+        m.merge_vertices()
+        xy, lo, hi, n, shape = heights(m, g)
+        pol = outline(m, g)
     pol = max(getattr(pol, "geoms", [pol]), key=lambda q: q.area)
     knobs = [(B.S[0], B.S[1]), (B.S[0], 2 * B.YM - B.S[1])]
     near = lambda q, d: min(np.hypot(q.centroid.x - a, q.centroid.y - b) for a, b in knobs) < d  # noqa: E731
@@ -400,14 +489,14 @@ def fit(name, g):
     seat = np.min([np.hypot(*(xy - k).T) for k in knobs], 0) < g["seat"]      # the knob's foot stands here: a true plane, where the shape is within 0.5 of it
     hi[seat & (abs(hi - 19) < 0.5)] = 19.0
     if g.get("clear"):
-        lo, tight = clear(lo, hi, xy, shape, g)
+        lo, tight = clear(lo, hi, xy, shape, g, g.get("gap", 0.3))
     rim = np.minimum(hi, 23.8) - g["rim"]
     lo = eased(np.where(np.isfinite(lo), np.minimum(lo, np.maximum(rim, 9.0)), lo), shape, g, 1)
     hi = eased(hi, shape, g, -1)
     ok = contains_xy(pol.buffer(-g["band"]), *xy.T) & ((n > 0) | hole)
-    firm = np.ones(len(xy))
+    firm = np.ones(len(xy)) if firm is None else firm
     if g.get("clear"):
-        firm[tight] = g.get("hold", 8.0)                          # next to the plates the smoothing may not drift
+        firm[tight] = np.maximum(firm[tight], g.get("hold", 8.0))                          # next to the plates the smoothing may not drift
     if g["whole"]:                                               # behind x -222.6 the mount's own heights and sides, held firmly, so that the surfaces run into it without a step
         from docs.tens_topo import check as C
         mount = C.surface("keep_mount")
@@ -438,7 +527,7 @@ def fit(name, g):
     r = dict(lo=surface(xy[ok], lo[ok], g, box, firm[ok] * upright(xy[ok], lo[ok])), hi=surface(xy[ok], hi[ok], g | {"lam": g.get("lam_top", g["lam"])}, box, firm[ok] * upright(xy[ok], hi[ok])))
     if g.get("clear"):
         mount = pol.intersection(shbox(-300, -60, B.CUT, 60))
-        pol = pol.difference(beside(root=g["root"])).union(mount.buffer(0.01)).buffer(-1.3, quad_segs=32).buffer(1.3, quad_segs=32)      # corners wider than the edge round
+        pol = pol.difference(beside(g.get("beside", 0.6), root=g["root"])).union(mount.buffer(0.01)).buffer(-1.3, quad_segs=32).buffer(1.3, quad_segs=32)      # corners wider than the edge round
         if g["root"]:
             corner = unary_union([shbox(B.CUT - 1, q, B.CUT + 2 * g["root"] + 3, q + 12) for q in (B.YM + 8.55, B.YM - 20.55)])
             pol = pol.union(pol.buffer(g["root"], quad_segs=32).buffer(-g["root"], quad_segs=32).intersection(corner)).buffer(0.02)
@@ -470,8 +559,7 @@ def main(name, **kw):
         from nanocct.BRepTools import BRepTools
         raw = str(d / f"{name}_raw.brep")
         BRepTools.Write_s(body, raw)
-        v = occ.importShapes(raw)
-        v = exact(occ, v, g)
+        v = joined(raw, d, name, g["back"]) if g.get("given") else exact(occ, occ.importShapes(raw), g)
         occ.synchronize()
         occ.remove([e for e in gmsh.model.getEntities(3) if e not in v], recursive=True)
         occ.synchronize()
