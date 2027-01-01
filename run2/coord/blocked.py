@@ -22,7 +22,7 @@ PLAIN = {"ok", "close", "fermer"}
 # questions met in real work whose answer changes nothing: (title, words in the text, the button to press). Add one only after reading what each answer does.
 KNOWN = [("FeatureWorks", re.compile(r"recogni|reconnaissance", re.I), {"no", "non"})]      # an imported part opened: it stays as imported (2027-01-01, 17:33)
 # Fusion draws its own boxes: no readable text, no button handles. (title, the open document must start with): Enter presses the marked button, here OK.
-KNOWN_ENTER = [("Convert to configured design", ("PX2_ARM_",))]      # an agent's own test copy gets a configuration table; free, no file of Gabriel's (2027-01-01, 23:01)
+KNOWN_ENTER = [("Convert to configured design", ("PX2_ARM_", "PX2_BOW_"))]      # an agent's own test copy gets a configuration table; free, no file of Gabriel's (2027-01-01, 23:01)
 LOG = os.path.join(os.environ.get("PX2_RUN2_STATE") or "C:/PX2work/run2_state", "blocked_windows.log")
 
 u, k = ctypes.windll.user32, ctypes.windll.kernel32
