@@ -5,7 +5,9 @@ Status: @STATUS@. No CAD file and no twin file touched.
 - **Gabriel's yes (01-01, through the coordinator):** "Yes smooth it and add the tpu layer", then "TPU layer of the handle should go all around to fill the visible gap". Pictures: `docs/cards/HANDLE-REAR-LOOK_final.png` (today against new), `_seam.png` (strip, all sides).
 - **Shape:** bow piece's ends take the handle side's own outline; grip halves carried up in their own side plane, seam 0.4 to 0.5; wood tip smoothed; one printed soft strip round the whole seam, one band in front. Sizes per feature: `docs/handles/rear/CAD.md`; solids: `docs/handles/rear/step/`.
 - **Bow piece: u 0.70 at most** (0.65 on the finer mesh), at the edge of the model's own hold: the model stops holding the face along a sharp line, the real bow supports it softly and has no such line. Away from it u 0.48 or less.
-@HALVES@
+- **Grip halves, key and lip: as today.** Handle down: left half u 0.71, right 0.65, key 0.74, lip 0.75 (today 0.71, 0.66, 0.75, 0.75). Folded: 0.48, 0.20, 0.55; unchanged long link 0.59. The 2975 MPa spot of the earlier versions was my filler, 0.03 proud of the key slot's flank; the slot now runs on in its own planes and the spot is gone.
+- **Strip:** one piece, closing push about 9 N at the hand (hand calculation), held by four snap pegs, two hand-drilled holes and a dab of glue.
+- **Needs its own yes:** the ripple in the upper wood is in today's CAD surface; redrawn on a copy, last row of the picture, separate item in `CAD.md`.
 - **Corrected:** the earlier claim that the bow piece's ends press on the bow with their low edge is wrong. Nothing stands behind them beyond 9.2 sideways, low down, today or new.
 - **Mark 2 ("not machinable")** is on the bow piece; which corner was never confirmed. Most likely the low bevel of the slot, filed by hand until now: it is square in the new shape. 2 mm and 4 mm flat cutters leave nothing standing on that part, nothing is left to file.
 - Audit first: `halves_final5.json`, `balance.json`, `fold_keep_soft.json`.
@@ -19,8 +21,10 @@ Status: @STATUS@. No CAD file and no twin file touched.
 | Bow piece's outer ends, worst case | 80.6 MPa | 460 | 0.18 | simulated, two densities (78.6, 80.6) | same |
 | Bow piece, cocking | 0.40 x knock | 338 | 0.38 | hand calculation | same |
 | Supports of the bow piece against its load | 0.00 % off | 2 % | - | simulated | `balance.json` |
-@ROWS@
-| Metal at the strip's two drilled holes | @PEG@ | 460 | @PEGU@ | simulated, one density, x 3 by hand | `pegs.json` |
+| Left / right grip half, knock, handle down | 328 / 298 MPa | 460 | 0.71 / 0.65 | simulated, @DENS@ | `halves_final5.json`@C@ |
+| Key / lip of the hook, same | 342 / 345 MPa | 460 | 0.74 / 0.75 | simulated, @DENS2@ | same |
+| Left / right half, key, long link, folded | 219 / 91, 254, 273 MPa | 460 | 0.48 / 0.20, 0.55, 0.59 | simulated, one density | `halves_final5.json` |
+| Metal at the strip's two drilled holes | 0.9 MPa | 460 | 0.006 | simulated, one density, x 3 by hand | `pegs.json` |
 | Fold, 47 positions: new overlap | none | none | - | simulated, exact meshes | `docs/handles/rear/fold_keep_soft.json` |
 | Halves to key, least (today) | 0.048 (0.048) mm | as today | - | same | same |
 | Strip against what moves past it | 0.013 mm3 at most | free | - | same, closed shape | `fold_gasket.json` |
