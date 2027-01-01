@@ -5,7 +5,7 @@ Status: ready.
 - One read-only read of the bow (135 parts, 209 instances, rebuild clean, the 244 CAD files identical before and after). Every shape change belongs to HANDLE-REAR-CAD, HANDLE-SKIN-CAD, SCREW-HEADS-CAD or KNURL-REAL; no other was found.
 - Mass of the bow 2031.19 -> 2045.92 g (CAD, not weighed).
 - New mesh set `px2_2027-01-01_rear`. `cad_stale` exits 0: no row behind the CAD, no pending read, no Effort row on an old save.
-- The strip (`HandleSeal`, soft printed part) is shown and moves with the lower handle. The fold stays as free as before: nearest 17.9 mm to the lever, 42.9 to the midarms, 139 to the carriage, same as before.
+- The strip (`HandleSeal`, soft printed part) is shown and moves with the lower handle. The fold stays as free as before: nearest 17.9 mm to the lever, 42.9 to the midarms, 139 to the carriage, same as before. The strip itself passes 0.02 to 0.03 from the handle sides, the middle plates and the right outer plate just as the handle closes (read between sample points; 0.024 in the CAD study), as a seal should.
 - Limb holders, riser halves and outer body plates: pictures and Effort rows on the saved shapes; 91 pictures, none on an older shape. Rear holder u 0.67 in shots, 0.57 in a dry fire (0.73, 0.66 before). Riser unchanged, 0.67.
 - Handle solved again on the saved parts, 400 N knock (assumed): left half 0.72, right 0.68, key 0.77, hook lip 0.75, bow piece 0.47. All under 0.85. Two solves on one mesh settled in a wrong contact state and are not used (u 6.3 at the lip); see Decisions.
 - Auditor first: "To judge", then `holder_shape.json` (holder solves taken over), then the accepts (`sync.py accept`).
