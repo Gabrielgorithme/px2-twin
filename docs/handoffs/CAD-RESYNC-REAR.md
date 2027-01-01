@@ -23,6 +23,7 @@ Status: ready. The merge's five failing tests (`test_fe_riser.py`, `test_fe_cock
 | RiserLeft / Right | 34554.6 -> 34598.3 / 34554.8 -> 34598.6 | same (front holes M3) |
 | SliderBody_OutPlateV2 / its right twin | 7883.4 -> 7868.5 / 7883.4 -> 7889.7 | same (countersink left, thread right) |
 | 10x12 Dowel | 924.9 -> 964.1 | same (12.5 long) |
+| LimbCushion | 2127.6 -> 2105.0 | same (configuration `Fitted`: stud cut flush after fitting; the printed shape is unchanged) |
 | Screws | in: M3x10 and M3x25 countersunk, M4x10 low head; out: M3 nut, M4x10, M4x8 | same |
 
 Front holders sit 0.97 mm further out, their pins 0.24. Everything else moved 0.0017 mm at most (solver noise). Table: `docs/cad/CAD-RESYNC-REAR/compare.json`.
