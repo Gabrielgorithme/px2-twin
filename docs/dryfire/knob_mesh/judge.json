@@ -1,0 +1,427 @@
+{
+ "label": "simulated on assumed loads; u by METHOD.md",
+ "thread": {
+  "smallest": {
+   "first, 0.13 mm": {
+    "u": 0.582,
+    "half_swing_MPa": 33.0,
+    "mean_MPa": 237.6
+   },
+   "first, 0.065 mm": {
+    "u": 0.899,
+    "half_swing_MPa": 65.0,
+    "mean_MPa": 337.1
+   },
+   "last, 0.13 mm": {
+    "u": 0.576,
+    "half_swing_MPa": 20.8,
+    "mean_MPa": 260.5
+   },
+   "last, 0.065 mm": {
+    "u": 0.751,
+    "half_swing_MPa": 31.9,
+    "mean_MPa": 329.4
+   }
+  },
+  "largest": {
+   "first, 0.13 mm": {
+    "u": 0.614,
+    "half_swing_MPa": 36.8,
+    "mean_MPa": 246.4
+   },
+   "first, 0.065 mm": {
+    "u": 0.83,
+    "half_swing_MPa": 33.9,
+    "mean_MPa": 366.8
+   },
+   "last, 0.13 mm": {
+    "u": 0.576,
+    "half_swing_MPa": 35.2,
+    "mean_MPa": 229.6
+   },
+   "last, 0.065 mm": {
+    "u": 0.785,
+    "half_swing_MPa": 37.4,
+    "mean_MPa": 335.7
+   }
+  },
+  "smallest, 1520 N, no ringing": {
+   "first, 0.13 mm": {
+    "u": 0.621,
+    "half_swing_MPa": 42.6,
+    "mean_MPa": 237.5
+   },
+   "first, 0.13 mm, swing x 1.155": {
+    "u": 0.66,
+    "half_swing_MPa": 49.2,
+    "mean_MPa": 244.1
+   },
+   "first, 0.065 mm": {
+    "u": 0.848,
+    "half_swing_MPa": 46.0,
+    "mean_MPa": 350.3
+   },
+   "first, 0.065 mm, swing x 1.155": {
+    "u": 0.89,
+    "half_swing_MPa": 53.2,
+    "mean_MPa": 357.4
+   },
+   "last, 0.13 mm": {
+    "u": 0.534,
+    "half_swing_MPa": 20.8,
+    "mean_MPa": 238.3
+   },
+   "last, 0.13 mm, swing x 1.354": {
+    "u": 0.577,
+    "half_swing_MPa": 28.2,
+    "mean_MPa": 245.2
+   },
+   "last, 0.065 mm": {
+    "u": 0.753,
+    "half_swing_MPa": 43.3,
+    "mean_MPa": 305.9
+   },
+   "last, 0.065 mm, swing x 1.354": {
+    "u": 0.831,
+    "half_swing_MPa": 58.6,
+    "mean_MPa": 314.9
+   }
+  }
+ },
+ "hole's edge": {
+  "smallest": {
+   "0.13 mm": {
+    "u": 0.256,
+    "half_swing_MPa": 38.5,
+    "mean_MPa": 53.5
+   },
+   "0.065 mm": {
+    "u": 0.255,
+    "half_swing_MPa": 38.8,
+    "mean_MPa": 52.5
+   }
+  },
+  "largest": {
+   "0.13 mm": {
+    "u": 0.257,
+    "half_swing_MPa": 39.1,
+    "mean_MPa": 52.6
+   },
+   "0.065 mm": {
+    "u": 0.257,
+    "half_swing_MPa": 39.4,
+    "mean_MPa": 51.8
+   }
+  },
+  "smallest, 1520 N, no ringing": {
+   "0.13 mm": {
+    "u": 0.187,
+    "half_swing_MPa": 27.8,
+    "mean_MPa": 39.6
+   },
+   "0.065 mm": {
+    "u": 0.186,
+    "half_swing_MPa": 28.1,
+    "mean_MPa": 38.4
+   },
+   "at the edge itself": {
+    "u": 0.218,
+    "half_swing_MPa": 26.1,
+    "mean_MPa": 59.9
+   },
+   "at the edge itself, swing x 1.242": {
+    "u": 0.251,
+    "half_swing_MPa": 32.4,
+    "mean_MPa": 63.8
+   }
+  }
+ },
+ "screw": {
+  "smallest": {
+   "pull_N": [
+    4059,
+    4062,
+    4443
+   ],
+   "bending_Nmm": [
+    134,
+    722,
+    811
+   ],
+   "nominal_half_swing_MPa": 31.0,
+   "u_fatigue": 0.121,
+   "dry_nominal_MPa": 284.7,
+   "twist_MPa": 104.8,
+   "u_dry_with_twist": 0.407,
+   "order": "squeeze alone, shot (2070 N, or 1520 N where said), dry fire"
+  },
+  "largest": {
+   "pull_N": [
+    4078,
+    4093,
+    4381
+   ],
+   "bending_Nmm": [
+    23,
+    697,
+    982
+   ],
+   "nominal_half_swing_MPa": 28.7,
+   "u_fatigue": 0.112,
+   "dry_nominal_MPa": 295.1,
+   "twist_MPa": 105.3,
+   "u_dry_with_twist": 0.417,
+   "order": "squeeze alone, shot (2070 N, or 1520 N where said), dry fire"
+  },
+  "smallest, 1520 N, finer whole solves": {
+   "pull_N": [
+    3886,
+    3859,
+    4443
+   ],
+   "bending_Nmm": [
+    332,
+    849,
+    811
+   ],
+   "nominal_half_swing_MPa": 21.0,
+   "u_fatigue": 0.082,
+   "dry_nominal_MPa": 284.7,
+   "twist_MPa": 100.3,
+   "u_dry_with_twist": 0.401,
+   "order": "squeeze alone, shot (2070 N, or 1520 N where said), dry fire"
+  }
+ },
+ "verdict": {
+  "real thread over glued": {
+   "first": {
+    "0.41": 1.0,
+    "0.13": 1.225,
+    "0.065": 1.187
+   },
+   "last": {
+    "0.41": 1.123,
+    "0.13": 1.593,
+    "0.065": 1.501
+   },
+   "bore's corner, D6.4": {
+    "0.41": 2.14,
+    "0.13": 2.375
+   }
+  },
+  "ringing": {
+   "first thread": 1.155,
+   "last thread": 1.354,
+   "hole's edge": 1.242,
+   "screw's seat": 1.358
+  },
+  "dry fire": {
+   "first, smallest": {
+    "MPa": 250.8,
+    "u": 0.545,
+    "glued_two_meshes_MPa": [
+     250.8,
+     239.3
+    ]
+   },
+   "first, largest": {
+    "MPa": 259.7,
+    "u": 0.565,
+    "glued_two_meshes_MPa": [
+     259.7,
+     245.3
+    ]
+   },
+   "last, smallest": {
+    "MPa": 291.6,
+    "u": 0.634,
+    "glued_two_meshes_MPa": [
+     259.6,
+     248.5
+    ]
+   },
+   "last, largest": {
+    "MPa": 283.1,
+    "u": 0.615,
+    "glued_two_meshes_MPa": [
+     252.1,
+     246.2
+    ]
+   },
+   "bore's corner, D6.4, smallest": {
+    "MPa": 315.1,
+    "u": 0.685,
+    "glued_two_meshes_MPa": [
+     145.8,
+     147.2
+    ]
+   },
+   "bore's corner, D6.4, largest": {
+    "MPa": 321.4,
+    "u": 0.699,
+    "glued_two_meshes_MPa": [
+     149.7,
+     150.2
+    ]
+   }
+  },
+  "shots with ringing": {
+   "first": {
+    "u": 0.808,
+    "half_swing_MPa": 60.3,
+    "mean_MPa": 299.0,
+    "u_if_every_shot_pulled_5050_N": 1.118,
+    "largest_over_smallest": 1.055,
+    "u_largest": 0.852
+   },
+   "last": {
+    "u": 0.919,
+    "half_swing_MPa": 44.9,
+    "mean_MPa": 390.6,
+    "u_if_every_shot_pulled_5050_N": 1.608,
+    "largest_over_smallest": 1.0,
+    "u_largest": 0.919
+   },
+   "bore's corner, D6.4": {
+    "u": 0.496,
+    "half_swing_MPa": 42.1,
+    "mean_MPa": 172.7,
+    "u_if_every_shot_pulled_5050_N": 0.784,
+    "largest_over_smallest": 1.055,
+    "u_largest": 0.523
+   }
+  },
+  "first thread in shots if the assumed length were half": 1.114,
+  "bar's hole, shots with ringing": {
+   "swing x": 1.358,
+   "coarse": {
+    "u": 0.578,
+    "half_swing_MPa": 41.9,
+    "mean_MPa": 216.3,
+    "at": [
+     -194.72,
+     39.2,
+     11.5
+    ],
+    "without ringing": 0.515
+   },
+   "fine": {
+    "u": 0.536,
+    "half_swing_MPa": 8.9,
+    "mean_MPa": 264.8,
+    "at": [
+     -186.22,
+     38.84,
+     11.51
+    ],
+    "without ringing": 0.524
+   }
+  },
+  "screw, shots with ringing": {
+   "half_swing_MPa": 31.0,
+   "Ts_N": 1520.0,
+   "u": 0.121
+  }
+ },
+ "verdict, screw's end bevelled": {
+  "real thread over glued": {
+   "first": {
+    "0.41": 1.0,
+    "0.13": 1.02,
+    "0.065": 1.0
+   },
+   "last": {
+    "0.41": 1.0,
+    "0.13": 1.0,
+    "0.065": 1.0
+   },
+   "bore's corner, D6.4": {
+    "0.41": 1.751,
+    "0.13": 2.081
+   }
+  },
+  "ringing": {
+   "first thread": 1.155,
+   "last thread": 1.354,
+   "hole's edge": 1.242,
+   "screw's seat": 1.358
+  },
+  "dry fire": {
+   "first, smallest": {
+    "MPa": 250.8,
+    "u": 0.545,
+    "glued_two_meshes_MPa": [
+     250.8,
+     239.3
+    ]
+   },
+   "first, largest": {
+    "MPa": 259.7,
+    "u": 0.565,
+    "glued_two_meshes_MPa": [
+     259.7,
+     245.3
+    ]
+   },
+   "last, smallest": {
+    "MPa": 259.6,
+    "u": 0.564,
+    "glued_two_meshes_MPa": [
+     259.6,
+     248.5
+    ]
+   },
+   "last, largest": {
+    "MPa": 252.1,
+    "u": 0.548,
+    "glued_two_meshes_MPa": [
+     252.1,
+     246.2
+    ]
+   },
+   "bore's corner, D6.4, smallest": {
+    "MPa": 257.8,
+    "u": 0.56,
+    "glued_two_meshes_MPa": [
+     145.8,
+     147.2
+    ]
+   },
+   "bore's corner, D6.4, largest": {
+    "MPa": 263.0,
+    "u": 0.572,
+    "glued_two_meshes_MPa": [
+     149.7,
+     150.2
+    ]
+   }
+  },
+  "shots with ringing": {
+   "first": {
+    "u": 0.673,
+    "half_swing_MPa": 50.2,
+    "mean_MPa": 248.9,
+    "u_if_every_shot_pulled_5050_N": 0.932,
+    "largest_over_smallest": 1.055,
+    "u_largest": 0.71
+   },
+   "last": {
+    "u": 0.577,
+    "half_swing_MPa": 28.2,
+    "mean_MPa": 245.2,
+    "u_if_every_shot_pulled_5050_N": 1.009,
+    "largest_over_smallest": 1.0,
+    "u_largest": 0.577
+   },
+   "bore's corner, D6.4": {
+    "u": 0.435,
+    "half_swing_MPa": 36.9,
+    "mean_MPa": 151.4,
+    "u_if_every_shot_pulled_5050_N": 0.687,
+    "largest_over_smallest": 1.055,
+    "u_largest": 0.459
+   }
+  },
+  "first thread in shots if the assumed length were half": 0.939
+ }
+}

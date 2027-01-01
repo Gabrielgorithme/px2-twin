@@ -85,7 +85,7 @@ Nothing else to decide.
 | Lower limb posts | `BottomCylLimbRetainer` a2e00513 | 2 | 6061, 25 | 2 each* | 0.74, dry fire, 1540 N | - | same; not the same part as the upper | **wait: measurement** | same two |
 | Limb tip clamps, left | `LimbClamp` fee4c49b | 2 | 7075, 20 x 20 x 35 block | 2 + drill press | 0.66, shot and dry fire; small dent in a dry fire accepted | - | pocket 17 deep with 12 of flute: 0.5 steps; axle hole to a hand fit on the axle | **wait: measurement** | thickness and width of the four limbs near the tip, 5 minutes |
 | Limb tip clamps, right | `MirrorLimbClamp` c36a9ba1<br>`MirrorLimbClamp1` 7e96abde | 2 | same | 2 + drill press | same | - | same. One of the two files sits in the folder `SDSliderTest` | **wait: measurement** | same |
-| Tensioner (cable mount at the front) | `Tensioner` b31c12b5 (knob hole and screw seat changed 2027-01-01) | 1 | 7075, 15 (part 14.0) | 2 | 0.78, dry fire, rear corner, two meshes; its hidden low edge reads higher when it rings (Known and left as is) | - | hollow from below with the 3 mm ball; low edges with the 45 degree mill. Knob holes Ø13 x 5.6 from above, 90 degree seat Ø13.6 from below: mill them before the knobs | **ready** | - |
+| Tensioner (cable mount at the front) | `Tensioner` b31c12b5 (knob hole and screw seat changed 2027-01-01) | 1 | 7075, 15 (part 14.0) | 2 | 0.78, dry fire, knob hole's edge (one rough-mesh point, 0.57 on finer ones: KNOB-B-MESH); its hidden low edge reads higher when it rings (Known and left as is) | - | hollow from below with the 3 mm ball; low edges with the 45 degree mill. Knob holes Ø13 x 5.6 from above, 90 degree seat Ø13.6 from below: mill them before the knobs | **ready** | - |
 | Cable knobs (cables hook on them) | `CableKnob` eae1b5c2 (new knob, 2027-01-01) | 2 | 7075, 12 (part 9.9) | 2 each* | 0.80, dry fire, largest knob, 0.02 play | - | seven sizes, Ø19.6 to 22.0; same size both sides; spigot cut to its own hole, 0.02 of play at most | **wait: measurement** | length of your two cables, made and stretched; an evening |
 | Cams | `LeftCam` abcaf9cf<br>`MirrorLeftCam` d41a0e8d | 2 | 7075, 10 | 2 each | shot: string post 0.74 with every swing counted (margin 1.35), 0.68 with one pull; dry fire 1.30 to 1.65: small permanent mark, accepted | - | your D6 R1.5 T-cutter, 3 mm ball, r 0.75 / 0.5 / 0.2 mills. Dot 4.0 x 0.6 on the string side | **ready** | cut last. Your word on the string post first, see the cam line |
 
@@ -136,7 +136,7 @@ All the handle's metal and reamed parts also need its bought pins on the table. 
 - [ ] Is the r 0.75 corner mill in your drawer, with 3.9 of flute? You named it on 21 December, the library copy doesn't have it.
 
 ## Known and left as is
-- **Tensioner's low edge, dry fire:** 0.97 of yield, 1.09 if the cable pulls half a degree low. A hidden mark under 0.6 mm, no bend (simulated; TENSIONER-EDGE-CAD).
+- **Tensioner's low edge, dry fire:** 0.88 of yield with ringing on knob B's bar, 1.02 if it rings 3 % faster (the bar before read 1.00 and 1.22 in the same runs). At worst a hidden mark, no bend (simulated; KNOB-B-CHECK).
 - **Tensioner's underside** may lightly touch the body plate in a dry fire: it sinks 0.31 to 0.36, the gap is 0.30 (simulated).
 - **Cams, dry fire:** a small permanent mark at both posts, accepted. No bolts under 170 grains.
 - **Cam bearing:** 1.04 of its rating at the hardest shot (simulated load on a catalogue figure), closed by you.
