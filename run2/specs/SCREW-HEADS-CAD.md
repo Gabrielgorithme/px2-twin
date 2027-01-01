@@ -14,6 +14,10 @@ Gabriel, 1 January 2027, 16:19, to "Screw heads sunk into the metal on the limb 
 5. Screw list, shopping list, cut list, milling notes and the press test line in `docs/mfg/CUT_GATE.md` agree with the new parts. Nothing is ordered.
 6. One picture from SolidWorks, before and after, same views.
 
+## From SCREW-HEADS's audit (1 January)
+- RiserStock, both limb holders, both outer body plates and the screw lists must change together. Until then the real parts are protected only by lines in docs/mfg/CUT_GATE.md. docs/mfg/MACHINING_NOTES.md line 156 still tells him to screw the rear holder on with M4 x 8 before reaming; change it to the M4 x 10 low head in the same task.
+- the bow body's M3 x 25 countersunk screw leaves only 0.58 mm of plate at the edge. Its u 0.61 is a hand sum with an assumed factor of 3 and a Ø6.2 countersink. Measure the edge distance (3.68 mm) on his CAD before adding the countersink, and keep Ø6.2 as a maximum on the bench sheet: a deeper cut quickly thins that edge.
+
 ## Lock lines
 `run2/lock/6_solidworks.md`; search the log for the limb holders and the soft pads.
 
