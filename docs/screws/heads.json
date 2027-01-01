@@ -1,0 +1,1198 @@
+{
+ "mesh_set": "px2_2027-01-01_trim",
+ "strings": [
+  "LoadCableM_ext#1",
+  "LoadCableP_ext#1",
+  "LoadPrimaryString_ext#1"
+ ],
+ "rows": [
+  {
+   "screw": "M3x10#1",
+   "head_dir": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "head_top": [
+    -206.0,
+    4.65,
+    35.5
+   ],
+   "head_d": 5.5,
+   "length": 13.0,
+   "proud_median": 9.7,
+   "proud_least": 1.42,
+   "proud_most": 9.7,
+   "directions": 24,
+   "beside": "BoltHoldBracket#1",
+   "open": 0.49,
+   "near_string": 20.7
+  },
+  {
+   "screw": "M4x10#4",
+   "head_dir": [
+    -0.26,
+    -0.97,
+    -0.0
+   ],
+   "head_top": [
+    -283.56,
+    -92.76,
+    23.4
+   ],
+   "head_d": 7.0,
+   "length": 14.0,
+   "proud_median": 4.0,
+   "proud_least": -0.0,
+   "proud_most": 4.0,
+   "directions": 24,
+   "beside": "FrontLimbHolder#2",
+   "open": 1.0,
+   "near_string": 93.0
+  },
+  {
+   "screw": "M4x10#3",
+   "head_dir": [
+    -0.26,
+    -0.97,
+    -0.0
+   ],
+   "head_top": [
+    -275.83,
+    -94.83,
+    23.4
+   ],
+   "head_d": 7.0,
+   "length": 14.0,
+   "proud_median": 4.0,
+   "proud_least": -0.0,
+   "proud_most": 4.0,
+   "directions": 24,
+   "beside": "FrontLimbHolder#2",
+   "open": 1.0,
+   "near_string": 87.6
+  },
+  {
+   "screw": "M4x10#2",
+   "head_dir": [
+    -0.26,
+    0.97,
+    -0.0
+   ],
+   "head_top": [
+    -275.83,
+    94.73,
+    23.4
+   ],
+   "head_d": 7.0,
+   "length": 14.0,
+   "proud_median": 4.0,
+   "proud_least": -0.0,
+   "proud_most": 4.0,
+   "directions": 24,
+   "beside": "FrontLimbHolder#1",
+   "open": 1.0,
+   "near_string": 87.5
+  },
+  {
+   "screw": "M4x10#1",
+   "head_dir": [
+    -0.26,
+    0.97,
+    -0.0
+   ],
+   "head_top": [
+    -283.56,
+    92.66,
+    23.4
+   ],
+   "head_d": 7.0,
+   "length": 14.0,
+   "proud_median": 4.0,
+   "proud_least": -0.0,
+   "proud_most": 4.0,
+   "directions": 24,
+   "beside": "FrontLimbHolder#1",
+   "open": 1.0,
+   "near_string": 93.0
+  },
+  {
+   "screw": "M6x18#2",
+   "head_dir": [
+    -0.92,
+    -0.0,
+    0.39
+   ],
+   "head_top": [
+    -322.96,
+    -15.05,
+    21.62
+   ],
+   "head_d": 10.0,
+   "length": 24.0,
+   "proud_median": 5.15,
+   "proud_least": -1.48,
+   "proud_most": 15.15,
+   "directions": 24,
+   "beside": "HandleBowPiece#1",
+   "open": 0.64,
+   "near_string": 118.3
+  },
+  {
+   "screw": "M6x18#1",
+   "head_dir": [
+    -0.92,
+    -0.0,
+    0.39
+   ],
+   "head_top": [
+    -322.96,
+    14.95,
+    21.62
+   ],
+   "head_d": 10.0,
+   "length": 24.0,
+   "proud_median": 5.15,
+   "proud_least": -1.48,
+   "proud_most": 15.15,
+   "directions": 24,
+   "beside": "HandleBowPiece#1",
+   "open": 0.64,
+   "near_string": 118.3
+  },
+  {
+   "screw": "M4x8#3",
+   "head_dir": [
+    -0.26,
+    -0.97,
+    0.0
+   ],
+   "head_top": [
+    -342.05,
+    -69.84,
+    23.4
+   ],
+   "head_d": 7.0,
+   "length": 12.0,
+   "proud_median": 3.0,
+   "proud_least": 2.5,
+   "proud_most": 3.0,
+   "directions": 24,
+   "beside": "RearLimbHolder#2",
+   "open": 0.99,
+   "near_string": 140.0
+  },
+  {
+   "screw": "M4x8#1",
+   "head_dir": [
+    -0.26,
+    0.97,
+    0.0
+   ],
+   "head_top": [
+    -342.05,
+    69.74,
+    23.4
+   ],
+   "head_d": 7.0,
+   "length": 12.0,
+   "proud_median": 3.0,
+   "proud_least": 2.5,
+   "proud_most": 3.0,
+   "directions": 24,
+   "beside": "RearLimbHolder#1",
+   "open": 0.99,
+   "near_string": 140.1
+  },
+  {
+   "screw": "M4x8#4",
+   "head_dir": [
+    -0.26,
+    -0.97,
+    0.0
+   ],
+   "head_top": [
+    -319.84,
+    -75.8,
+    23.4
+   ],
+   "head_d": 7.0,
+   "length": 12.0,
+   "proud_median": 3.0,
+   "proud_least": 3.0,
+   "proud_most": 4.0,
+   "directions": 24,
+   "beside": "RearLimbHolder#2",
+   "open": 0.98,
+   "near_string": 119.9
+  },
+  {
+   "screw": "M4x8#2",
+   "head_dir": [
+    -0.26,
+    0.97,
+    -0.0
+   ],
+   "head_top": [
+    -319.84,
+    75.7,
+    23.4
+   ],
+   "head_d": 7.0,
+   "length": 12.0,
+   "proud_median": 3.0,
+   "proud_least": 3.0,
+   "proud_most": 4.0,
+   "directions": 24,
+   "beside": "RearLimbHolder#1",
+   "open": 0.98,
+   "near_string": 119.9
+  },
+  {
+   "screw": "M3x25#1",
+   "head_dir": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "head_top": [
+    10.3,
+    15.5,
+    18.0
+   ],
+   "head_d": 5.5,
+   "length": 28.0,
+   "proud_median": 3.0,
+   "proud_least": 3.0,
+   "proud_most": 3.0,
+   "directions": 24,
+   "beside": "SliderBody_OutPlateV2#1",
+   "open": 0.93,
+   "near_string": 68.9
+  },
+  {
+   "screw": "M6x20#1",
+   "head_dir": [
+    -0.92,
+    -0.0,
+    0.39
+   ],
+   "head_top": [
+    -323.74,
+    -0.05,
+    21.96
+   ],
+   "head_d": 10.0,
+   "length": 26.0,
+   "proud_median": 5.77,
+   "proud_least": -2.36,
+   "proud_most": 5.8,
+   "directions": 24,
+   "beside": "HandleBowPiece#1",
+   "open": 0.43,
+   "near_string": 122.5
+  },
+  {
+   "screw": "M4x30#3",
+   "head_dir": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "head_top": [
+    -226.39,
+    17.0,
+    17.67
+   ],
+   "head_d": 7.0,
+   "length": 34.0,
+   "proud_median": 3.83,
+   "proud_least": 1.09,
+   "proud_most": 5.14,
+   "directions": 24,
+   "beside": "HandleLeft#1",
+   "open": 0.6,
+   "near_string": 27.3
+  },
+  {
+   "screw": "M3 Nut#1",
+   "head_dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "head_top": [
+    10.3,
+    -14.9,
+    18.0
+   ],
+   "head_d": 6.25,
+   "length": 2.4,
+   "proud_median": 2.4,
+   "proud_least": 2.4,
+   "proud_most": 2.4,
+   "directions": 24,
+   "beside": "MirrorSliderBody_OutPlateV2#1",
+   "open": 0.93,
+   "near_string": 69.0
+  },
+  {
+   "screw": "M4x6 FlangeButton#1",
+   "head_dir": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "head_top": [
+    -280.77,
+    14.65,
+    -14.72
+   ],
+   "head_d": 9.4,
+   "length": 8.2,
+   "proud_median": 2.2,
+   "proud_least": 2.2,
+   "proud_most": 2.32,
+   "directions": 24,
+   "beside": "HandleLever#1",
+   "open": 0.57,
+   "near_string": 84.7
+  },
+  {
+   "screw": "M2.5x3 SetScrew#3",
+   "head_dir": [
+    -0.93,
+    -0.0,
+    0.35
+   ],
+   "head_top": [
+    -338.22,
+    11.85,
+    -8.96
+   ],
+   "head_d": 2.5,
+   "length": 3.0,
+   "proud_median": 2.28,
+   "proud_least": -2.97,
+   "proud_most": 6.88,
+   "directions": 24,
+   "beside": "HandleLinkLong#1",
+   "open": 0.06,
+   "near_string": 140.8
+  },
+  {
+   "screw": "M2.5x3 SetScrew#4",
+   "head_dir": [
+    -0.93,
+    -0.0,
+    0.35
+   ],
+   "head_top": [
+    -338.22,
+    -11.95,
+    -8.96
+   ],
+   "head_d": 2.5,
+   "length": 3.0,
+   "proud_median": 2.27,
+   "proud_least": -2.97,
+   "proud_most": 6.88,
+   "directions": 24,
+   "beside": "HandleLinkLong#2",
+   "open": 0.06,
+   "near_string": 140.8
+  },
+  {
+   "screw": "M5x50#2",
+   "head_dir": [
+    -0.02,
+    0.02,
+    1.0
+   ],
+   "head_top": [
+    -269.84,
+    -70.01,
+    60.09
+   ],
+   "head_d": 8.76,
+   "length": 55.13,
+   "proud_median": 0.09,
+   "proud_least": -0.05,
+   "proud_most": 0.23,
+   "directions": 24,
+   "beside": "TopCylLimbRetainer#2",
+   "open": 1.0,
+   "near_string": 79.3
+  },
+  {
+   "screw": "M5x50#1",
+   "head_dir": [
+    0.0,
+    -0.02,
+    1.0
+   ],
+   "head_top": [
+    -269.8,
+    69.89,
+    60.09
+   ],
+   "head_d": 8.76,
+   "length": 55.13,
+   "proud_median": 0.09,
+   "proud_least": -0.06,
+   "proud_most": 0.28,
+   "directions": 24,
+   "beside": "TopCylLimbRetainer#1",
+   "open": 1.0,
+   "near_string": 79.2
+  },
+  {
+   "screw": "M4x30#1",
+   "head_dir": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "head_top": [
+    -272.63,
+    -15.6,
+    4.4
+   ],
+   "head_d": 7.0,
+   "length": 34.0,
+   "proud_median": 5.0,
+   "proud_least": 5.0,
+   "proud_most": 5.0,
+   "directions": 24,
+   "beside": "HandleRight#1",
+   "open": 0.01,
+   "near_string": 72.4
+  },
+  {
+   "screw": "M3x3 SetScrew#2",
+   "head_dir": [
+    -0.88,
+    -0.0,
+    -0.47
+   ],
+   "head_top": [
+    -343.44,
+    -0.05,
+    1.72
+   ],
+   "head_d": 3.0,
+   "length": 3.0,
+   "proud_median": 0.09,
+   "proud_least": -2.76,
+   "proud_most": 7.0,
+   "directions": 24,
+   "beside": "HandleLinkShort#1",
+   "open": 0.3,
+   "near_string": 146.2
+  },
+  {
+   "screw": "M3x8#2",
+   "head_dir": [
+    -0.0,
+    -1.0,
+    -0.0
+   ],
+   "head_top": [
+    -54.73,
+    -6.45,
+    -12.53
+   ],
+   "head_d": 5.5,
+   "length": 11.0,
+   "proud_median": 0.0,
+   "proud_least": -1.87,
+   "proud_most": 0.0,
+   "directions": 24,
+   "beside": "PlateMidarmV2_M#1",
+   "open": 0.54,
+   "near_string": 56.3
+  },
+  {
+   "screw": "M2.5x16#1",
+   "head_dir": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "head_top": [
+    3.94,
+    -10.0,
+    14.81
+   ],
+   "head_d": 4.5,
+   "length": 18.5,
+   "proud_median": -2.5,
+   "proud_least": -2.7,
+   "proud_most": -2.5,
+   "directions": 24,
+   "beside": "MirrorSliderBody_OutPlateV2#1",
+   "open": 0.0,
+   "near_string": 70.3
+  },
+  {
+   "screw": "M3x4#1",
+   "head_dir": [
+    -0.0,
+    -1.0,
+    -0.0
+   ],
+   "head_top": [
+    -218.27,
+    -3.75,
+    -34.13
+   ],
+   "head_d": 5.5,
+   "length": 7.0,
+   "proud_median": 0.0,
+   "proud_least": 0.0,
+   "proud_most": 0.06,
+   "directions": 24,
+   "beside": "TriggerRight#1",
+   "open": 0.62,
+   "near_string": 61.0
+  },
+  {
+   "screw": "M3x6#1",
+   "head_dir": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "head_top": [
+    -218.37,
+    -5.25,
+    -12.16
+   ],
+   "head_d": 5.5,
+   "length": 9.0,
+   "proud_median": 0.0,
+   "proud_least": 0.0,
+   "proud_most": 0.0,
+   "directions": 24,
+   "beside": "TriggerRight#1",
+   "open": 0.4,
+   "near_string": 43.1
+  },
+  {
+   "screw": "M2.5x4 SetScrew#2",
+   "head_dir": [
+    0.93,
+    -0.0,
+    -0.35
+   ],
+   "head_top": [
+    -331.67,
+    -11.95,
+    -11.45
+   ],
+   "head_d": 2.5,
+   "length": 4.0,
+   "proud_median": -0.89,
+   "proud_least": -1.99,
+   "proud_most": 0.48,
+   "directions": 24,
+   "beside": "HandlePinLong#2",
+   "open": 0.0,
+   "near_string": 135.1
+  },
+  {
+   "screw": "M2.5x4 SetScrew#1",
+   "head_dir": [
+    0.93,
+    -0.0,
+    -0.35
+   ],
+   "head_top": [
+    -331.67,
+    11.85,
+    -11.45
+   ],
+   "head_d": 2.5,
+   "length": 4.0,
+   "proud_median": -2.34,
+   "proud_least": -2.84,
+   "proud_most": -1.42,
+   "directions": 24,
+   "beside": "HandlePinLong#2",
+   "open": 0.0,
+   "near_string": 135.1
+  },
+  {
+   "screw": "M3x4 SetScrew#1",
+   "head_dir": [
+    -0.88,
+    0.0,
+    -0.47
+   ],
+   "head_top": [
+    -340.8,
+    -0.05,
+    3.14
+   ],
+   "head_d": 3.0,
+   "length": 4.0,
+   "proud_median": -0.56,
+   "proud_least": -2.98,
+   "proud_most": 4.0,
+   "directions": 24,
+   "beside": "HandleLinkShort#1",
+   "open": 0.0,
+   "near_string": 143.5
+  },
+  {
+   "screw": "M3x8#1",
+   "head_dir": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "head_top": [
+    -199.5,
+    0.95,
+    33.3
+   ],
+   "head_d": 5.5,
+   "length": 11.0,
+   "proud_median": 7.8,
+   "proud_least": -3.0,
+   "proud_most": 19.89,
+   "directions": 24,
+   "beside": "BoltHoldArm#1",
+   "open": 0.0,
+   "near_string": 13.7
+  },
+  {
+   "screw": "M3x3 SetScrew#1",
+   "head_dir": [
+    0.88,
+    -0.0,
+    0.47
+   ],
+   "head_top": [
+    -347.88,
+    -0.05,
+    -12.15
+   ],
+   "head_d": 3.0,
+   "length": 3.0,
+   "proud_median": -1.11,
+   "proud_least": -2.71,
+   "proud_most": 0.48,
+   "directions": 24,
+   "beside": "HandlePinShort#2",
+   "open": 0.0,
+   "near_string": 152.9
+  },
+  {
+   "screw": "M3x6 Countersunk#1",
+   "head_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "head_top": [
+    -212.49,
+    -0.05,
+    25.5
+   ],
+   "head_d": 5.5,
+   "length": 6.0,
+   "proud_median": -0.0,
+   "proud_least": -2.32,
+   "proud_most": 0.0,
+   "directions": 24,
+   "beside": "BoltHoldBracket#1",
+   "open": 0.47,
+   "near_string": 24.9
+  },
+  {
+   "screw": "M4 Nut#1",
+   "head_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "head_top": [
+    -226.39,
+    -11.58,
+    17.67
+   ],
+   "head_d": 7.98,
+   "length": 2.75,
+   "proud_median": -1.08,
+   "proud_least": -2.81,
+   "proud_most": -0.98,
+   "directions": 24,
+   "beside": "Tensioner#1",
+   "open": 0.0,
+   "near_string": 29.9
+  },
+  {
+   "screw": "M3x8 Countersunk#1",
+   "head_dir": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "head_top": [
+    -221.15,
+    -0.05,
+    25.5
+   ],
+   "head_d": 5.5,
+   "length": 8.0,
+   "proud_median": -0.0,
+   "proud_least": -2.32,
+   "proud_most": 0.0,
+   "directions": 24,
+   "beside": "BoltHoldBracket#1",
+   "open": 0.55,
+   "near_string": 33.6
+  },
+  {
+   "screw": "M4x30#2",
+   "head_dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "head_top": [
+    -279.3,
+    -15.6,
+    13.0
+   ],
+   "head_d": 7.0,
+   "length": 34.0,
+   "proud_median": 5.0,
+   "proud_least": 5.0,
+   "proud_most": 5.0,
+   "directions": 24,
+   "beside": "HandleRight#1",
+   "open": 0.0,
+   "near_string": 77.4
+  },
+  {
+   "screw": "M4x18#8",
+   "head_dir": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "head_top": [
+    -292.44,
+    -13.55,
+    36.0
+   ],
+   "head_d": 7.0,
+   "length": 22.0,
+   "proud_median": 0.0,
+   "proud_least": -0.0,
+   "proud_most": 0.43,
+   "directions": 24,
+   "beside": "RiserClamp#1",
+   "open": 0.82,
+   "near_string": 91.4
+  },
+  {
+   "screw": "M4x18#7",
+   "head_dir": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "head_top": [
+    -284.44,
+    -4.55,
+    36.0
+   ],
+   "head_d": 7.0,
+   "length": 22.0,
+   "proud_median": 0.0,
+   "proud_least": -0.0,
+   "proud_most": 0.0,
+   "directions": 24,
+   "beside": "RiserClamp#1",
+   "open": 0.83,
+   "near_string": 86.4
+  },
+  {
+   "screw": "M4x18#6",
+   "head_dir": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "head_top": [
+    -262.44,
+    -13.55,
+    36.0
+   ],
+   "head_d": 7.0,
+   "length": 22.0,
+   "proud_median": 0.0,
+   "proud_least": -0.0,
+   "proud_most": 0.16,
+   "directions": 24,
+   "beside": "RiserClamp#1",
+   "open": 0.81,
+   "near_string": 63.1
+  },
+  {
+   "screw": "M4x18#5",
+   "head_dir": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "head_top": [
+    -269.44,
+    -4.55,
+    36.0
+   ],
+   "head_d": 7.0,
+   "length": 22.0,
+   "proud_median": 0.0,
+   "proud_least": -0.0,
+   "proud_most": 0.0,
+   "directions": 24,
+   "beside": "RiserClamp#1",
+   "open": 0.82,
+   "near_string": 72.7
+  },
+  {
+   "screw": "M4x18#4",
+   "head_dir": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "head_top": [
+    -262.44,
+    13.45,
+    36.0
+   ],
+   "head_d": 7.0,
+   "length": 22.0,
+   "proud_median": 0.0,
+   "proud_least": -0.0,
+   "proud_most": 0.14,
+   "directions": 24,
+   "beside": "RiserClamp#1",
+   "open": 0.82,
+   "near_string": 63.1
+  },
+  {
+   "screw": "M4x18#3",
+   "head_dir": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "head_top": [
+    -269.44,
+    4.45,
+    36.0
+   ],
+   "head_d": 7.0,
+   "length": 22.0,
+   "proud_median": 0.0,
+   "proud_least": -0.0,
+   "proud_most": 0.0,
+   "directions": 24,
+   "beside": "RiserClamp#1",
+   "open": 0.82,
+   "near_string": 72.7
+  },
+  {
+   "screw": "M4x18#2",
+   "head_dir": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "head_top": [
+    -284.44,
+    4.45,
+    36.0
+   ],
+   "head_d": 7.0,
+   "length": 22.0,
+   "proud_median": 0.0,
+   "proud_least": -0.0,
+   "proud_most": 0.0,
+   "directions": 24,
+   "beside": "RiserClamp#1",
+   "open": 0.82,
+   "near_string": 86.5
+  },
+  {
+   "screw": "M4x18#1",
+   "head_dir": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "head_top": [
+    -292.44,
+    13.45,
+    36.0
+   ],
+   "head_d": 7.0,
+   "length": 22.0,
+   "proud_median": 0.0,
+   "proud_least": -0.0,
+   "proud_most": 0.43,
+   "directions": 24,
+   "beside": "RiserClamp#1",
+   "open": 0.83,
+   "near_string": 91.4
+  },
+  {
+   "screw": "M4x12 Countersunk#1",
+   "head_dir": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "head_top": [
+    -241.64,
+    5.2,
+    26.95
+   ],
+   "head_d": 7.8,
+   "length": 12.0,
+   "proud_median": -0.05,
+   "proud_least": -0.13,
+   "proud_most": -0.05,
+   "directions": 24,
+   "beside": "RiserLeft#1",
+   "open": 0.64,
+   "near_string": 46.3
+  },
+  {
+   "screw": "M4x12 Countersunk#2",
+   "head_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "head_top": [
+    -241.64,
+    -5.3,
+    26.95
+   ],
+   "head_d": 7.8,
+   "length": 12.0,
+   "proud_median": -0.05,
+   "proud_least": -0.13,
+   "proud_most": -0.05,
+   "directions": 24,
+   "beside": "RiserRight#1",
+   "open": 0.65,
+   "near_string": 46.3
+  },
+  {
+   "screw": "M6x10 Countersunk#2",
+   "head_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "head_top": [
+    -190.49,
+    -38.6,
+    9.25
+   ],
+   "head_d": 11.69,
+   "length": 10.0,
+   "proud_median": -0.25,
+   "proud_least": -0.25,
+   "proud_most": -0.25,
+   "directions": 24,
+   "beside": "Tensioner#1",
+   "open": 0.58,
+   "near_string": 8.0
+  },
+  {
+   "screw": "M6x10 Countersunk#1",
+   "head_dir": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "head_top": [
+    -190.49,
+    38.5,
+    9.25
+   ],
+   "head_d": 11.69,
+   "length": 10.0,
+   "proud_median": -0.25,
+   "proud_least": -0.25,
+   "proud_most": -0.25,
+   "directions": 24,
+   "beside": "Tensioner#1",
+   "open": 0.58,
+   "near_string": 8.0
+  },
+  {
+   "screw": "M5x20 LowHead#3",
+   "head_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "head_top": [
+    -299.25,
+    13.65,
+    -100.13
+   ],
+   "head_d": 8.5,
+   "length": 23.5,
+   "proud_median": -0.27,
+   "proud_least": -0.67,
+   "proud_most": -0.12,
+   "directions": 24,
+   "beside": "HandleBoneLeft#1",
+   "open": 0.87,
+   "near_string": 152.5
+  },
+  {
+   "screw": "M3x25#2",
+   "head_dir": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "head_top": [
+    -8.7,
+    -14.0,
+    -6.76
+   ],
+   "head_d": 5.5,
+   "length": 28.0,
+   "proud_median": -0.38,
+   "proud_least": -0.5,
+   "proud_most": 0.89,
+   "directions": 24,
+   "beside": "PlateArm_ M#1",
+   "open": 0.82,
+   "near_string": 65.2
+  },
+  {
+   "screw": "M5x20 LowHead#1",
+   "head_dir": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "head_top": [
+    -279.77,
+    13.65,
+    -43.37
+   ],
+   "head_d": 8.5,
+   "length": 23.5,
+   "proud_median": -0.45,
+   "proud_least": -0.59,
+   "proud_most": -0.27,
+   "directions": 24,
+   "beside": "HandleBoneLeft#1",
+   "open": 0.71,
+   "near_string": 99.3
+  },
+  {
+   "screw": "M2.5x3 SetScrew#2",
+   "head_dir": [
+    -0.93,
+    0.0,
+    0.35
+   ],
+   "head_top": [
+    -352.28,
+    -11.95,
+    16.81
+   ],
+   "head_d": 2.5,
+   "length": 3.0,
+   "proud_median": -0.81,
+   "proud_least": -0.99,
+   "proud_most": -0.62,
+   "directions": 24,
+   "beside": "HandleLinkLong#2",
+   "open": 0.47,
+   "near_string": 151.5
+  },
+  {
+   "screw": "M2.5x3 SetScrew#1",
+   "head_dir": [
+    -0.93,
+    0.0,
+    0.35
+   ],
+   "head_top": [
+    -352.28,
+    11.85,
+    16.81
+   ],
+   "head_d": 2.5,
+   "length": 3.0,
+   "proud_median": -0.81,
+   "proud_least": -0.99,
+   "proud_most": -0.62,
+   "directions": 24,
+   "beside": "HandleLinkLong#1",
+   "open": 0.47,
+   "near_string": 151.5
+  },
+  {
+   "screw": "M3x25#3",
+   "head_dir": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "head_top": [
+    -14.9,
+    -14.0,
+    -6.8
+   ],
+   "head_d": 5.5,
+   "length": 28.0,
+   "proud_median": -0.5,
+   "proud_least": -0.5,
+   "proud_most": 0.8,
+   "directions": 24,
+   "beside": "PlateArm_ M#1",
+   "open": 0.81,
+   "near_string": 61.4
+  },
+  {
+   "screw": "M5x20 LowHead#2",
+   "head_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "head_top": [
+    -288.75,
+    13.65,
+    -67.8
+   ],
+   "head_d": 8.5,
+   "length": 23.5,
+   "proud_median": -0.95,
+   "proud_least": -1.12,
+   "proud_most": -0.57,
+   "directions": 24,
+   "beside": "HandleBoneLeft#1",
+   "open": 0.7,
+   "near_string": 121.9
+  }
+ ]
+}
