@@ -1,7 +1,7 @@
 {
  "task": "STR-SIZE",
  "date": "2026-12-04",
- "updated": "2026-12-27 CAD-RESYNC-MOUNT: the cable's knob end on the mount of 12-26 (was floor R6, throat 14, slot)",
+ "updated": "2027-01-01 CAD-RESYNC-KNOB: the cable's knob end on KNOB-B-CAD's knob (was floor D15.0, throat 22)",
  "label": "measured (maker datasheet values, DESIGN_LOCK 2) / assumed (retailer and typical material data) / loads simulated (BAL-04); per field in materials.string.provenance and materials.servings.*.provenance",
  "source": "docs/strings/str_size.py; docs/handoffs/STR-SIZE.md",
  "materials": {
@@ -426,7 +426,7 @@
    "centreline_offset_mm": {
     "cam R11 cable disc, groove 3.0 x 1.5": 1.121,
     "cam H1 boss R8 pitch (bottom R6.5), groove 3.0; \u00d86.97 hole inside": 1.182,
-    "CableKnob groove, floor D15.0 (smallest of 15.0 to 17.4), z 19-23 (4.0 wide)": 1.479
+    "CableKnob groove, floor D16.6 (smallest of 16.6 to 19.0), R1.5 at z 21, room z 19.0 to 22.5": 1.479
    },
    "build": {
     "knob_centre_to_cam_throat_mm": 165.32,
@@ -436,21 +436,21 @@
     "R11_effective_radius_mm": 10.621,
     "cam_eye_loop_mm": 53.24,
     "cam_eye_loop_twin_mm": 54.7,
-    "knob_eye_loop_mm": 75.93,
+    "knob_eye_loop_mm": 81.85,
     "knob_eye": {
-     "throat_from_knob_centre_mm": 22.0,
-     "centreline_radius_mm": 8.979,
+     "throat_from_knob_centre_mm": 23.5,
+     "centreline_radius_mm": 9.779,
      "z_B_mm": 21.0,
      "groove_floor_D_mm": [
-      15.0,
-      15.4,
-      15.8,
-      16.2,
       16.6,
       17.0,
-      17.4
+      17.4,
+      17.8,
+      18.2,
+      18.6,
+      19.0
      ],
-     "source": "MOUNT-TAKEUP (docs/strings/knob_size.json, cable_length.json); the CAD's CableKnob"
+     "source": "KNOB-B-CAD (docs/strings/knob_size.json, cable_length.json); the CAD's CableKnob"
     },
     "turns_on_jig": 7,
     "tolerance": "build 0 to +2 mm long, never short; a larger knob takes up 0 to 2.8 mm (the knob sits in a plain hole and cannot slide)",
@@ -464,7 +464,7 @@
      {
       "what": "knob eye loop",
       "thread": "Halo .030",
-      "length_mm": 76,
+      "length_mm": 82,
       "where": "the whole loop round the CableKnob"
      },
      {
@@ -556,14 +556,14 @@
      }
     },
     {
-     "seat": "CableKnob groove, floor D15.0 (smallest of 15.0 to 17.4), z 19-23 (4.0 wide)",
+     "seat": "CableKnob groove, floor D16.6 (smallest of 16.6 to 19.0), R1.5 at z 21, room z 19.0 to 22.5",
      "zone": "loop_knob",
      "serving": "halo_030",
      "strands_at_seat": 7,
      "d_bundle_mm": 1.586,
-     "D_over_d": 9.46,
-     "bend_eff": 0.837,
-     "strength_N": 4889,
+     "D_over_d": 10.47,
+     "bend_eff": 0.845,
+     "strength_N": 4936,
      "d_served_band_mm": [
       2.733,
       2.957,
@@ -582,15 +582,15 @@
       "static_rear_stop_E40": 640
      },
      "sf": {
-      "shot154_E40": 3.17,
-      "dry_E40_EAhi": 2.62,
-      "dry_E40_EA1200": 1.1,
-      "static_rear_stop_E40": 7.64
+      "shot154_E40": 3.2,
+      "dry_E40_EAhi": 2.64,
+      "dry_E40_EA1200": 1.11,
+      "static_rear_stop_E40": 7.71
      },
      "fit": {
-      "width_mm": 4.0,
+      "width_mm": 3.5,
       "d_max_mm": 3.182,
-      "clearance_worst_mm": 0.818,
+      "clearance_worst_mm": 0.318,
       "result": "PASS"
      }
     }

@@ -4731,29 +4731,29 @@
    "file": "Components/CableKnob.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 1.801664,
-   "volume_mm3": 641.1616,
+   "mass_g": 4.601615,
+   "volume_mm3": 1637.5855,
    "density_g_cm3": 2.81,
    "com_mm": [
     0.0,
-    -0.0,
-    2.76613
+    0.0,
+    0.61498
    ],
    "box_mm": [
     [
-     -9.0,
-     -9.0,
-     0.0
+     -9.8,
+     -9.8,
+     -5.4
     ],
     [
-     9.0,
-     9.0,
-     5.0
+     9.8,
+     9.8,
+     4.5
     ]
    ],
    "cylinders": [
     [
-     5.025,
+     2.5,
      0.0,
      0.0,
      0.0,
@@ -4762,7 +4762,7 @@
      1.0
     ],
     [
-     8.0,
+     3.2,
      0.0,
      0.0,
      0.0,
@@ -4771,7 +4771,25 @@
      1.0
     ],
     [
-     9.0,
+     6.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     8.8,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     9.8,
      0.0,
      0.0,
      0.0,
@@ -4817,18 +4835,18 @@
      ]
     }
    ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (place only, under 0.01 mm: the saved mates' rounding)"
+   "source": "2027-01-01 resyncknob read, accepted by CAD-RESYNC-KNOB (judged by KNOB-B-CHECK, drawn by KNOB-B-CAD)"
   },
   "Tensioner": {
    "file": "Components/Tensioner.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 80.160644,
-   "volume_mm3": 28526.9196,
+   "mass_g": 78.685097,
+   "volume_mm3": 28001.8137,
    "density_g_cm3": 2.81,
    "com_mm": [
-    41.14299,
-    -7.35643,
+    40.84563,
+    -7.36687,
     -1e-05
    ],
    "box_mm": [
@@ -4890,7 +4908,7 @@
      1.0
     ],
     [
-     5.05,
+     3.2,
      57.0,
      0.0,
      -38.55,
@@ -4899,7 +4917,25 @@
      -0.0
     ],
     [
-     5.05,
+     3.2,
+     57.0,
+     0.0,
+     38.55,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     6.5,
+     57.0,
+     0.0,
+     -38.55,
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    [
+     6.5,
      57.0,
      0.0,
      38.55,
@@ -4908,7 +4944,7 @@
      0.0
     ]
    ],
-   "read_s": 1.41,
+   "read_s": 0.89,
    "instances": [
     {
      "name": "A. Handles-1/Tensioner-1",
@@ -4928,7 +4964,7 @@
      ]
     }
    ],
-   "source": "2026-12-30 resyncriser read, accepted by CAD-RESYNC-RISER (judged by TENSIONER-EDGE-CAD)"
+   "source": "2027-01-01 resyncknob read, accepted by CAD-RESYNC-KNOB (judged by KNOB-B-CHECK, drawn by KNOB-B-CAD)"
   },
   "M4 Nut": {
    "file": "Fasteners/M4/M4 Nut.SLDPRT",
@@ -7204,27 +7240,27 @@
    "file": "Components/Strings/LoadCableP_ext.SLDPRT",
    "config": "Default",
    "material": "Dyneema (UHMWPE fibre)",
-   "mass_g": 1.182045,
-   "volume_mm3": 1212.3542,
+   "mass_g": 1.321543,
+   "volume_mm3": 1355.4284,
    "density_g_cm3": 0.975,
    "com_mm": [
-    -124.86472,
-    60.94184,
-    20.5972
+    -130.97658,
+    59.37739,
+    21.09234
    ],
    "box_mm": [
     [
-     -199.4535,
-     29.5415,
-     18.5215
+     -201.7453,
+     27.2415,
+     19.5215
     ],
     [
-     -50.1484,
-     96.7055,
-     22.3987
+     -50.2606,
+     97.5108,
+     22.4785
     ]
    ],
-   "read_s": 0.31,
+   "read_s": 0.02,
    "instances": [
     {
      "name": "A. Strings-1/LoadCableP_ext-1",
@@ -7244,7 +7280,7 @@
      ]
     }
    ],
-   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH"
+   "source": "2027-01-01 resyncknob read, accepted by CAD-RESYNC-KNOB (judged by KNOB-B-CHECK, drawn by KNOB-B-CAD)"
   },
   "LoadPrimaryString_ext": {
    "file": "Components/Strings/LoadPrimaryString_ext.SLDPRT",
@@ -7296,27 +7332,27 @@
    "file": "Components/Strings/LoadCableM_ext.SLDPRT",
    "config": "Default",
    "material": "Dyneema (UHMWPE fibre)",
-   "mass_g": 1.181883,
-   "volume_mm3": 1212.188,
+   "mass_g": 1.321385,
+   "volume_mm3": 1355.2667,
    "density_g_cm3": 0.975,
    "com_mm": [
-    -124.86391,
-    -60.98951,
-    20.59719
+    -130.97658,
+    -59.42947,
+    21.09233
    ],
    "box_mm": [
     [
-     -199.4535,
-     -96.7055,
-     18.5215
+     -201.7453,
+     -97.5108,
+     19.5215
     ],
     [
-     -50.1484,
-     -29.6415,
-     22.3987
+     -50.2606,
+     -27.3415,
+     22.4785
     ]
    ],
-   "read_s": 0.37,
+   "read_s": 0.02,
    "instances": [
     {
      "name": "A. Strings-1/LoadCableM_ext-1",
@@ -7336,7 +7372,7 @@
      ]
     }
    ],
-   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH"
+   "source": "2027-01-01 resyncknob read, accepted by CAD-RESYNC-KNOB (judged by KNOB-B-CHECK, drawn by KNOB-B-CAD)"
   },
   "BoltHoldBracket": {
    "file": "Components/BoltHoldBracket.SLDPRT",
@@ -8158,255 +8194,6 @@
     }
    ],
    "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (judged by POSTS-SCREWS-CAD)"
-  },
-  "M8 Washer": {
-   "file": "Fasteners/M8/M8 Washer.SLDPRT",
-   "config": "Default",
-   "material": "Alloy Steel",
-   "mass_g": 6.113363,
-   "volume_mm3": 793.9433,
-   "density_g_cm3": 7.7,
-   "com_mm": [
-    -0.0,
-    0.0,
-    1.0
-   ],
-   "box_mm": [
-    [
-     -12.0,
-     -12.0,
-     0.0
-    ],
-    [
-     12.0,
-     12.0,
-     2.0
-    ]
-   ],
-   "cylinders": [
-    [
-     4.2,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    [
-     12.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "read_s": 0.05,
-   "instances": [
-    {
-     "name": "A. Handles-1/M8 Washer-1",
-     "transform": [
-      -1.0,
-      0.0,
-      -3.45e-06,
-      -0.0,
-      -1.0,
-      0.0,
-      -3.45e-06,
-      0.0,
-      1.0,
-      -190.48673,
-      38.5,
-      7.00026
-     ]
-    },
-    {
-     "name": "A. Handles-1/M8 Washer-2",
-     "transform": [
-      -1.0,
-      0.0,
-      -3.45e-06,
-      0.0,
-      1.0,
-      -0.0,
-      3.45e-06,
-      -0.0,
-      -1.0,
-      -190.48674,
-      -38.6,
-      9.00026
-     ]
-    }
-   ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (place only, under 0.01 mm: the saved mates' rounding)"
-  },
-  "M8x12 Shoulder": {
-   "file": "Fasteners/M8/M8x12 Shoulder.SLDPRT",
-   "config": "Default",
-   "material": "Alloy Steel",
-   "mass_g": 22.625762,
-   "volume_mm3": 2938.4107,
-   "density_g_cm3": 7.7,
-   "com_mm": [
-    0.0,
-    0.0,
-    -11.48369
-   ],
-   "box_mm": [
-    [
-     -8.0,
-     -8.0,
-     -32.0
-    ],
-    [
-     8.0,
-     8.0,
-     0.0
-    ]
-   ],
-   "cylinders": [
-    [
-     4.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    [
-     5.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    [
-     8.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "read_s": 0.12,
-   "instances": [
-    {
-     "name": "A. Handles-1/M8x12 Shoulder-1",
-     "transform": [
-      0.32314088,
-      -0.94635087,
-      1.11e-06,
-      0.94635087,
-      0.32314088,
-      3.26e-06,
-      -3.45e-06,
-      0.0,
-      1.0,
-      -190.48681,
-      38.5,
-      31.00026
-     ]
-    },
-    {
-     "name": "A. Handles-1/M8x12 Shoulder-2",
-     "transform": [
-      -0.32314088,
-      -0.94635087,
-      -1.11e-06,
-      0.94635087,
-      -0.32314088,
-      3.26e-06,
-      -3.45e-06,
-      -0.0,
-      1.0,
-      -190.48681,
-      -38.6,
-      31.00026
-     ]
-    }
-   ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (place only, under 0.01 mm: the saved mates' rounding)"
-  },
-  "M8 Nut": {
-   "file": "Fasteners/M8/M8 Nut.SLDPRT",
-   "config": "Default",
-   "material": "Alloy Steel",
-   "mass_g": 5.824272,
-   "volume_mm3": 756.3989,
-   "density_g_cm3": 7.7,
-   "com_mm": [
-    -0.0,
-    0.0,
-    0.0
-   ],
-   "box_mm": [
-    [
-     -7.4556,
-     -6.5,
-     -3.4
-    ],
-    [
-     7.4556,
-     6.5,
-     3.4
-    ]
-   ],
-   "cylinders": [
-    [
-     3.325,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "read_s": 0.18,
-   "instances": [
-    {
-     "name": "A. Handles-1/M8 Nut-1",
-     "transform": [
-      -1.0,
-      0.0,
-      -3.45e-06,
-      -0.0,
-      -1.0,
-      0.0,
-      -3.45e-06,
-      0.0,
-      1.0,
-      -190.48672,
-      38.5,
-      3.60026
-     ]
-    },
-    {
-     "name": "A. Handles-1/M8 Nut-2",
-     "transform": [
-      -1.0,
-      0.0,
-      -3.45e-06,
-      0.0,
-      1.0,
-      -0.0,
-      3.45e-06,
-      -0.0,
-      -1.0,
-      -190.48672,
-      -38.6,
-      3.60026
-     ]
-    }
-   ],
-   "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (place only, under 0.01 mm: the saved mates' rounding)"
   },
   "HandlePinShort": {
    "file": "Components/HandlePinShort.SLDPRT",
@@ -10437,7 +10224,81 @@
     }
    ],
    "source": "2026-12-29 resyncbow read, accepted by CAD-RESYNC-BOW (guard passed)"
+  },
+  "M6x10 Countersunk": {
+   "file": "Fasteners/M6/M6x10 Countersunk.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 3.095799,
+   "volume_mm3": 402.0519,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    -3.85513
+   ],
+   "box_mm": [
+    [
+     -5.8429,
+     -5.8429,
+     -10.0
+    ],
+    [
+     5.8429,
+     5.8429,
+     0.0
+    ]
+   ],
+   "cylinders": [
+    [
+     3.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.06,
+   "instances": [
+    {
+     "name": "A. Handles-1/M6x10 Countersunk-1",
+     "transform": [
+      -0.32314088,
+      -0.94635087,
+      -1.11e-06,
+      -0.94635087,
+      0.32314088,
+      -3.26e-06,
+      3.45e-06,
+      -0.0,
+      -1.0,
+      -190.48674,
+      38.5,
+      9.25026
+     ]
+    },
+    {
+     "name": "A. Handles-1/M6x10 Countersunk-2",
+     "transform": [
+      0.32314088,
+      -0.94635087,
+      1.11e-06,
+      -0.94635087,
+      -0.32314088,
+      -3.26e-06,
+      3.45e-06,
+      0.0,
+      -1.0,
+      -190.48674,
+      -38.6,
+      9.25026
+     ]
+    }
+   ],
+   "source": "2027-01-01 resyncknob read, accepted by CAD-RESYNC-KNOB (judged by KNOB-B-CHECK, drawn by KNOB-B-CAD)"
   }
  },
- "updated": "2026-12-30"
+ "updated": "2027-01-01"
 }

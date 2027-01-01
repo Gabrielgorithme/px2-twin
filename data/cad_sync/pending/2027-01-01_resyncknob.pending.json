@@ -1,0 +1,39 @@
+{
+ "status": "closed",
+ "date": "2027-01-01",
+ "tag": "resyncknob",
+ "task": "CAD-RESYNC-KNOB",
+ "record": "data/cad_sync/pending/2027-01-01_resyncknob.json",
+ "refused": [
+  "CableKnob",
+  "LoadCableM_ext",
+  "LoadCableP_ext",
+  "M8 Nut",
+  "M8 Washer",
+  "M8x12 Shoulder",
+  "Tensioner"
+ ],
+ "registry_entries": [
+  "CableKnob",
+  "M8x12 Shoulder",
+  "Tensioner"
+ ],
+ "findings": [
+  "CableKnob: mass 1.802 g -> 4.602 g (+155.41 %, over 1 %). No automatic re-validation: needs a task (re-run AS-SIZE-FE's CableKnob lip FE (docs/as_size_fe/) on the new geometry and re-read the anchor positions for drift).",
+  "CableKnob: 3 bore / slot end / pivot moved or gone, e.g. r 5.025 at (0.0, 0.0, 0.0) part frame 3 cylinders -> 0 still in place. Drift reads from this part: post_pos, post_neg, asb_post_pos, asb_post_neg, asb_post_loop. No automatic re-validation: needs a task (re-run AS-SIZE-FE's CableKnob lip FE (docs/as_size_fe/) on the new geometry and re-read the anchor positions for drift).",
+  "LoadCableM_ext: mass 1.182 g -> 1.321 g (+11.80 %, over 1 %). No sim reads it: if the change is meant, accept it with --accept LoadCableM_ext.",
+  "LoadCableP_ext: mass 1.182 g -> 1.322 g (+11.80 %, over 1 %). No sim reads it: if the change is meant, accept it with --accept LoadCableP_ext.",
+  "M8 Nut: part no longer in the CAD present -> absent No automatic re-validation: needs a task (re-run MOUNT-TAKEUP's contact solve (docs/dryfire/parts/takeup.py hole_small, hole_big) with the new screw).",
+  "M8 Washer: part no longer in the CAD present -> absent No automatic re-validation: needs a task (re-run MOUNT-TAKEUP's contact solve (docs/dryfire/parts/takeup.py hole_small, hole_big) with the new screw).",
+  "M8x12 Shoulder: part no longer in the CAD present -> absent No automatic re-validation: needs a task (re-run MOUNT-TAKEUP's contact solve (docs/dryfire/parts/takeup.py hole_small, hole_big) with the new screw).",
+  "Tensioner: mass 80.161 g -> 78.685 g (-1.84 %, over 1 %). Re-validate: python -m tools.cad_sync sim Tensioner.",
+  "Tensioner: 2 bore / slot end / pivot moved or gone, e.g. r 5.05 at (57.0, 0.0, -38.55) part frame 7 cylinders -> 5 still in place. Re-validate: python -m tools.cad_sync sim Tensioner."
+ ],
+ "todo": [],
+ "clear_by": [
+  "re-validate each part (python -m tools.cad_sync sim <part>, or the task its registry recipe names), then: python -m tools.cad_sync accept <parts> --by <task> --record data/cad_sync/pending/2027-01-01_resyncknob.json",
+  "python -m tools.cad_sync pending --close data/cad_sync/pending/2027-01-01_resyncknob.pending.json --by <task> (closes only when the guard on this record passes against the reference)"
+ ],
+ "closed_by": "CAD-RESYNC-KNOB",
+ "closed": "2027-01-01"
+}

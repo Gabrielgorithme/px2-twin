@@ -18,7 +18,7 @@
     "TENS-ROOT2 3D FE (docs/tens_root/root_fe.py, root2.py, report2.json): root and wing at a 154 gr shot E40, rear stop, dry fire to the cam's EA limit",
     "AS-SIZE Tensioner rows restated by TENS-ROOT2 section 7 (slot-end bearing, ligament shear-out, fatigue)",
     "DRY-PAST dry-fire margins past the brace (scaled from TENS-ROOT2's per-kN stresses)",
-    "effort rows (px2_twin/effort/rows.json) and the twin's part map (static)"
+    "effort rows (px2_twin/effort/rows.json: docs/dryfire/knob_b/results.json, joint in contact; ringing docs/dryfire/knob_b/ring.json) and the twin's part map (static)"
    ],
    "drift_keys": [],
    "probes": [
@@ -35,7 +35,7 @@
   "CableKnob": {
    "group": "handle: secondary cable post",
    "used_by": [
-    "AS-SIZE-FE knob lip FE (docs/as_size_fe/)",
+    "KNOB-B-CHECK's contact solve (docs/dryfire/knob_b/results.json), the knob's Effort rows and pictures (docs/cad/CAD-RESYNC-KNOB/knob_solve.json)",
     "drift post_pos / post_neg / asb_post_pos / asb_post_neg / asb_post_loop (anchor positions)",
     "BAL-04 / STR-03 secondary cable geometry (knob at (b))"
    ],
@@ -52,7 +52,7 @@
    ],
    "recipe": {
     "kind": "needs a task",
-    "todo": "re-run AS-SIZE-FE's CableKnob lip FE (docs/as_size_fe/) on the new geometry and re-read the anchor positions for drift"
+    "todo": "re-run docs/dryfire/knob_b/model.py on the new geometry (and docs/cad/CAD-RESYNC-KNOB/knob_solve.py for the rows), and re-read the anchor positions for drift"
    }
   },
   "M6x16 Countersunk": {

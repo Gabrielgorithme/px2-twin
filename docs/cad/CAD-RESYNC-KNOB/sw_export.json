@@ -1,0 +1,73 @@
+{
+ "Tensioner": {
+  "cad": "Components/Tensioner.SLDPRT",
+  "sha256": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796",
+  "mass_props": {
+   "mass_g": 78.685097,
+   "volume_mm3": 28001.8137,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    40.84563,
+    -7.36687,
+    -1e-05
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Chamfer_LowRear",
+    "volume_mm3": 28001.8137
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-KNOB\\steps\\Tensioner.step",
+  "step_ok": true,
+  "step_sha256": "3c73847b54f91f40b93b761c210d1e0fd3c04f8e5048b7d309c9c85118f12fb2"
+ },
+ "CableKnob": {
+  "cad": "Components/CableKnob.SLDPRT",
+  "sha256": "eae1b5c2f7ef2f8584a5b9e2c78339abd15958c6df2a45c403fc227dbbfe877b",
+  "mass_props": {
+   "mass_g": 4.601615,
+   "volume_mm3": 1637.5855,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    0.0,
+    0.0,
+    0.61498
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Cut_Bore",
+    "volume_mm3": 1637.5855
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-KNOB\\steps\\CableKnob.step",
+  "step_ok": true,
+  "step_sha256": "aca06b2597d7973891ad7207df09700cdd70045e288a1576ce8d66a4f0992f41"
+ },
+ "M6x10 Countersunk": {
+  "cad": "Fasteners/M6/M6x10 Countersunk.SLDPRT",
+  "sha256": "e452f5ababe5162d9adab06ad679f160f050d1168304818be252d90a0c44ab63",
+  "mass_props": {
+   "mass_g": 3.095799,
+   "volume_mm3": 402.0519,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    -3.85513
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Cut-Extrude1",
+    "volume_mm3": 402.0519
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w2\\docs\\cad\\CAD-RESYNC-KNOB\\steps\\M6x10 Countersunk.step",
+  "step_ok": true,
+  "step_sha256": "e8b55ca6155a4fd9151c33e87b9f31937327794740a00bd188eb21d9fd41121c"
+ },
+ "_cad_identical_after": true,
+ "_changed": []
+}
