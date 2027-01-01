@@ -462,5 +462,74 @@
    ]
   },
   "warnings": []
+ },
+ "flow bow_folded_35": {
+  "key": "043ec92695ab0db9",
+  "nodes": 118561,
+  "MPa_all": 188,
+  "MPa_away_from_held_edges": 188,
+  "u": 0.41,
+  "u_all": 0.41,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    188,
+    10.0,
+    0.1,
+    5.1
+   ],
+   [
+    184,
+    31.6,
+    7.7,
+    -12.3
+   ],
+   [
+    184,
+    10.0,
+    3.6,
+    3.7
+   ],
+   [
+    180,
+    31.4,
+    4.2,
+    -12.4
+   ],
+   [
+    160,
+    19.5,
+    4.2,
+    -22.1
+   ]
+  ],
+  "outer_end_MPa_highest_median": [
+   63.0,
+   13.1
+  ],
+  "reactions_N": {
+   "FIX0": [
+    -37.0,
+    119.0,
+    9.0
+   ],
+   "FIX1": [
+    1266.0,
+    -0.0,
+    -1256.0
+   ],
+   "FIX2": [
+    1536.0,
+    -119.0,
+    -118.0
+   ],
+   "FIX3": [
+    -2967.0,
+    -4.0,
+    1259.0
+   ]
+  },
+  "warnings": [
+   "equilibrium deviation 7.82% (> 2%): applied (163.8, 2.687e-10, 114.7) N vs total reaction (-152.7, 2.367e-09, -125.7) N (residual (11.11, 2.636e-09, -11.01) N, 15.64 N) \u2014 check if loads overlap fixed "
+  ]
  }
 }

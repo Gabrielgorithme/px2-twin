@@ -23,16 +23,33 @@ _F = json.load(open("docs/handles/rear/flank.json", encoding="utf-8"))
 TOP = 7.1                                                                               # above this the side is flat, half-width 23.45
 
 
-TAU, OVER = (1.2, 0.7) if sys.argv[1:2] == ["hybrid"] or "joint" in sys.argv[0] and "hybrid" in sys.argv else (2.0, 0.0)      # hybrid: narrows from x -290 at the rate today's wood does; flat wall carried 0.7 higher, over a 0.2 dip in today's
+HY = sys.argv[1:2] == ["hybrid"]
+OVER = 0.7 if HY else 0.0                                            # hybrid: flat wall carried 0.7 higher, over a 0.2 dip in today's
+# hybrid: one surface from the wood's front edge to the bow piece: how far the seam's edge lies inside the flat wall. x -284 to -290: today's less its own 0.3 to 0.5 step to the grip wood below
+_D = np.array([(-279, 1.20), (-281, 1.42), (-282.5, 1.75), (-284, 2.13), (-286, 2.71), (-288, 3.30), (-289, 3.72), (-290, 4.10), (-292, 4.38), (-295, 4.48), (-298, 4.52), (-330, 4.52)])[::-1]
+
+
+def pchip(x):
+    """smooth through _D without overshoot (Fritsch-Carlson)"""
+    X, Y = _D.T
+    h, d = np.diff(X), np.diff(_D[:, 1]) / np.diff(X)
+    m = np.r_[d[0], [0 if a * c <= 0 else (3 * (k + l)) / ((2 * l + k) / a + (l + 2 * k) / c) for a, c, k, l in zip(d[:-1], d[1:], h[:-1], h[1:])], d[-1]]
+    i = int(np.clip(np.searchsorted(X, x) - 1, 0, len(h) - 1))
+    t = (x - X[i]) / h[i]
+    return (2 * t ** 3 - 3 * t ** 2 + 1) * Y[i] + (t ** 3 - 2 * t ** 2 + t) * h[i] * m[i] + (3 * t ** 2 - 2 * t ** 3) * Y[i + 1] + (t ** 3 - t ** 2) * h[i] * m[i + 1]
 
 
 def cheek(x):
     """section of the handle's low outside at x: as read at -290, goes on narrowing for 2 to 3 mm and smooths out, then stays"""
+    if HY:
+        h = np.array([0, .7, 1.4, 2.2, 3, 4, 5, 6, TOP])
+        q = np.clip((x + 295) / 10, 0, 1)
+        return list(zip(h, 23.45 - float(pchip(x)) * (1 - h / TOP) ** (1.46 + .24 * q)))
     f = np.clip((XF - x) / 5, 0, 1)
     f = f * f * (3 - 2 * f)
     h, a = np.array(_F["read"][:9]).T                                                   # read, height 0 to 7.1
     sm = 23.45 - 3.82 * (1 - h / TOP) ** 1.45                                           # smooth rows, within 0.15 of the read ones
-    in_ = 0.7 * (1 - h / TOP) ** 1.5 * (1 - np.exp((x - XF) / TAU))
+    in_ = 0.7 * (1 - h / TOP) ** 1.5 * (1 - np.exp((x - XF) / 2))
     y = (1 - f) * a + f * sm - in_
     y[-1] = 23.45
     return list(zip(h, y))
@@ -105,10 +122,10 @@ def side(f, s):
 XS = [-290.0, -291.0, -292.5, -295.0, -298.0, -301.0, -304.5, -308.0, -312.0, -316.0, -320.0]
 
 
-def flank(sh):
+def flank(sh, xs=None):
     """the handle's low outside, one skin through metal and wood: today's round at x -290 carried back along the line"""
     w = []
-    for x in XS:
+    for x in xs or ([-287.0, -288.5] if HY else []) + XS:
         z0 = sh.S(x)
         p = [V(x, y + Y0, z0 + z) for z, y in cheek(x)]
         q = [V(x, CHEEK[-1][1] + Y0, z0 + CHEEK[-1][0] + OVER), V(x, 5 + Y0, z0 + CHEEK[-1][0] + OVER), V(x, 5 + Y0, z0), p[0]]
@@ -138,7 +155,10 @@ def one(x):
 def handle_sides(sh):
     o = {}
     E = flank(sh) & front_of_face()
+    Ef = flank(sh, [-279.0, -281.0, -283.0, -285.0, -287.0, -289.0, -291.0, -293.0]) if HY else None      # overlap of two lofts: same slope at -290
     low = below(sh)
+    if HY:                                                           # the same skin in front of x -290, for the wood only
+        Ef, E = Ef & prism_xz([(XF, -3), (-276, -3), (-276, 4.8), (XF, 4.8)], 5, 40), E & prism_xz([(-330, -20), (XF, -20), (XF, 30), (-330, 30)], 5, 40)
     box = lambda y, z0=-12, z1=30: prism_xz([(-322, z0), (-280, z0), (-280, z1), (-322, z1)], y + Y0, 40)
 
     more = lambda y: prism_xz([(-322, 5.5), (-303, 5.5), (-303, 9.5), (-322, 9.5)], y + Y0, 30) if sh.name == "wedge" else b.Compound([])      # the straight line climbs past the wood's step: wood down to the line there too
@@ -159,13 +179,28 @@ def handle_sides(sh):
     d.mkdir(exist_ok=True)
     if sh.name == "hybrid":
         we = wood_edge(sh)
-        box_, box = box, lambda y, z0=-12, z1=30: box_(y, z0, z1) if y < 17 else box_(y, z0, z1) - we
+        zone = prism_xz([(-330, -12), (-303.5, -12), (-303.5, 5.6), (-330, 5.6)], 5, 40)      # deep seat (17.15) ends at -303.5, shallow one (20.05) behind it: the deep one would be a wedge no cutter enters
+        box_ = box
+
+        def box(y, z0=-12, z1=30):
+            q = box_(y, z0, z1)
+            if y > 17:
+                q = (q - zone if z1 == 5.6 else q + (box_(y, -12, 5.6) & zone)) - we
+            return q
+    if HY:
+        b.export_step(flank(sh, [-279.0, -281.0, -283.0, -285.0, -287.0, -289.0, -291.0, -293.0]), str(d / "Ef.step"))
     for k, q in {"E": flank(sh), "front": front_of_face(), "low": low, "wood": box(17.15, -12, 5.6) + box(20.05, 5.6) + more(17.15), "metal": box(10.55), "plate": box(7.55)}.items():
         b.export_step(q, str(d / f"{k}.step"))
     for s, n in ((1, "Left"), (-1, "Right")):
         body, wood = part("Handle" + n), part("HandleCheek" + n)
         o["Handle" + n] = good(lambda w: (body - side(low, s)) + side(E & (box(10.56) - w), s))
         o["HandleCheek" + n] = good(lambda w: (wood - side(low, s)) + side(E & w, s))
+        if HY:
+            k = o["HandleCheek" + n] & side(prism_xz([(XF, -4), (-276, -4), (-276, 4.8), (XF, 4.8)], 5, 40), s)
+            fp = k
+            for m in (.3, .6):
+                fp = fp + k.moved(b.Location((0, m * s, 0)))
+            o["HandleCheek" + n] = one((o["HandleCheek" + n] - k) + (fp & side(Ef, s)))
         if sh.name == "slim":                                        # the rear end is seen: a metal band closes the wood
             fr, band = front_of_face(-3.0), prism_xz([(-330, -12), (-280, -12), (-280, 40), (-330, 40)], 5, 40)
             band = side(band, s) - fr
@@ -207,11 +242,11 @@ def under(sh, x):
     t = np.array(_T)
     top = y1 * (3 * t ** 2 - 2 * t ** 3) + 9.15 * (1 - 3 * t ** 2 + 2 * t ** 3) + m1 * L * (t ** 3 - t ** 2)
     wz, wy = np.array(WOOD[::-1]).T
-    wood = np.interp(-15 + 12.0 * t, [-15, *wz, -3.0], [9.15, *wy, 19.2])
+    wood = np.interp(-15 + 12.0 * t, [-15, *wz, -3.0], [9.15, *wy, 19.3])
     g = np.clip((XF - x) / 9, 0, 1)
     g = g * g * (3 - 2 * g)
     y = g * top + (1 - g) * wood
-    up = [(S + h, g * v + (1 - g) * (19.2 + 1.0 * h)) for h, v in c[1:3]]
+    up = [(S + h, g * v + (1 - g) * (19.3 + 1.0 * h)) for h, v in c[1:3]]
     return [(root + L * k, v) for k, v in zip(t, y)] + up
 
 
@@ -313,8 +348,12 @@ def seal(sh, swell, wood, t=1.4, w=2.0):
     up = prism_xz([(x, sh.S(x) - GAP - t) for x in xs] + [(xs[-1], 9), (xs[0], 9)], 9.3, 40)
     bed = []
     for q in (swell, wood):
-        k = q & up
+        rear = q is swell and sh.name == "hybrid"
+        k = q & (up + prism_xz([(-318, 0.5), (-311.0, 0.5), (-311.0, 9), (-318, 9)], 7.9, 9.4) if rear else up)
+        k = k & prism_xz([(x, sh.S(x) - GAP - t) for x in xs] + [(xs[-1], 9), (xs[0], 9)], 5, 40)
         keep = k.moved(b.Location((0, -w, 0))) & q.moved(b.Location((0, -w, t / 2))) & q.moved(b.Location((0, -w, t)))      # inner wall straight up, not leaning out over the bed: the cutter comes from the side
+        if rear:
+            keep = keep & prism_xz([(-311.7, -20), (-280, -20), (-280, 20), (-311.7, 20)], 5, 40)             # full width along the rear wall too
         bed += [v for v in (k - keep).solids() if v.volume > 1.0]
     strip = [v + v.moved(b.Location((0, 0, GAP))) for v in bed]
     return bed, strip

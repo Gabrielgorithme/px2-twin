@@ -27,6 +27,10 @@ def save(q, f):
 
 T = {f.stem: man(mesh(f)) for f in (D / "tool").glob("*.step")}
 E = T["E"] ^ T["front"]
+HY = D.name == "hybrid"                                              # one skin in front of x -290 too, for the wood only
+if HY:
+    Ef, E = T["Ef"], E.trim_by_plane((-1, 0, 0), 290.0)
+    R = mf.Manifold.cube((14.0, 40, 8.8)).translate((-290.0, 5, -4.0))
 old = load()
 mir = lambda q: q.mirror((0, 1, 0)).translate((0, -0.1, 0))
 band = None
@@ -40,6 +44,11 @@ for side, n in ((lambda q: q, "Left"), (mir, "Right")):
     for k, add in (("Handle", T["metal"] - T["wood"]), ("HandleCheek", T["wood"])):
         m = old[f"{k}{n}#1"]
         o[k] = (man(trimesh.Trimesh(m.points, m.regular_faces)) - side(T["low"])) + side(E ^ add)
+    if HY:
+        k = o["HandleCheek"] ^ side(R)
+        up = 1 if n == "Left" else -1
+        fp = k + k.translate((0, .3 * up, 0)) + k.translate((0, .6 * up, 0))
+        o["HandleCheek"] = (o["HandleCheek"] - k) + (fp ^ side(Ef))
     if band is not None:
         b = side(band)
         o["Handle"], o["HandleCheek"] = o["Handle"] + (o["HandleCheek"] ^ b), o["HandleCheek"] - b
