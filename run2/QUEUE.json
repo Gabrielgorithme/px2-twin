@@ -390,7 +390,7 @@
   },
   {
    "id": "TENS-TOPO-SETUP",
-   "tier": 1,
+   "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
    "priority": 70,
@@ -410,7 +410,7 @@
   },
   {
    "id": "TENS-TOPO",
-   "tier": 1,
+   "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
    "priority": 68,
