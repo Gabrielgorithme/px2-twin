@@ -77,7 +77,7 @@ def creases(w):
             continue
         x = gmsh.model.getValue(1, e, [np.mean(gmsh.model.getParametrizationBounds(1, e))])
         n = [np.array(gmsh.model.getNormal(f, gmsh.model.getParametrization(2, f, x))) for f in q]
-        if max(v[2] for v in n) < -0.5 and n[0] @ n[1] < 0.9995 and x[2] > 14.5:
+        if max(v[2] for v in n) < -0.5 and n[0] @ n[1] < np.cos(np.radians(10.0)) and x[2] > 14.5:
             out.append((e, np.round(x, 2).tolist(), round(float(np.degrees(np.arccos(min(1, n[0] @ n[1])))), 1)))
     print("creases", out)
     return [q[0] for q in out]
@@ -121,11 +121,13 @@ def rims(w, top):
     return out
 
 
-C1, R1 = np.array([-225.71, 17.507]), 7.99                        # his round between the mount's side and the arm
+C1, R1 = np.array([-225.71, 17.507]), 8.0                        # his round between the mount's side and the arm
 Z_MID = 17.9                                                      # his middle's underside
 XS, YS = -222.6, 9.0                                              # behind / inside of these his bar is untouched
-BASE = dict(nose=13.0, fx=-200.0, fy=14.8, rf=6.0, under=14.0, cone=12.0, step=15.2, ry=12.2, r1=4.0, r2=3.0, lean=45.0, turn=30.0, rx=-213.0, s1=4.5, s_lean=50.0, soft=3.0, ch=1.0, chb=1.0, from_y=16.0)
-NAMES = {"slim": {}, "n14": dict(nose=13.8), "s5": dict(soft=5.0)}
+BASE = dict(nose=13.0, fx=-200.0, fy=14.8, rf=6.0, under=14.0, cone=12.0, step=15.2, ry=12.2, r1=4.0, r2=3.0, lean=45.0, turn=30.0, rx=-213.0, ryt=12.2, s1=4.5, s_lean=50.0, soft=2.5, ch=1.0, cw=0.73, ct=1.05, from_y=16.0, R2=8.0)
+A = dict(turn=38.0, rx=-214.5, ryt=11.9)
+# the pick; the ones tried on the way are in the handoff
+NAMES = {"slim": dict(A, R2=11.0, nose=14.0, soft=4.0, ct=0.73)}
 
 
 def touch(c, r, p_or_c, r2=0.0, side=1, cross=True):
@@ -140,8 +142,9 @@ def touch(c, r, p_or_c, r2=0.0, side=1, cross=True):
 
 def outline(g):
     """The new part of the +y half from above: from the mount's side round the knob to the middle's front edge."""
-    a, b = touch(C1, R1, S, g["nose"], side=-1)                   # rear edge
     start = np.array([XS, C1[1] - np.sqrt(R1**2 - (XS - C1[0]) ** 2)])
+    c2 = start + (C1 - start) * g["R2"] / R1                      # his round, opened to R2 from here on, same direction where they meet
+    a, b = touch(c2, g["R2"], S, g["nose"], side=-1)              # rear edge
     F = np.array([g["fx"], g["fy"]])                              # front corner, rounded by rf
     e, d = touch(S, g["nose"], F, side=1)
     v0, v1 = np.array([-201.44, YS]) - F, d * 0 + e - F
@@ -151,7 +154,7 @@ def outline(g):
     far = S + g["nose"] * ((b - S) + (e - S)) / np.hypot(*((b - S) + (e - S)))
     if (far - S) @ (S - F) < 0:
         far = 2 * S - far
-    return [("arc", start, C1, a), ("line", a, b), ("arc", b, S, far), ("arc", far, S, e), ("line", e, F + k * v1), ("arc", F + k * v1, q, F + k * v0),
+    return [("arc", start, c2, a), ("line", a, b), ("arc", b, S, far), ("arc", far, S, e), ("line", e, F + k * v1), ("arc", F + k * v1, q, F + k * v0),
             ("line", F + k * v0, np.array([-201.44, YS])), ("line", np.array([-201.44, YS]), np.array([XS, YS])), ("line", np.array([XS, YS]), start)]
 
 
@@ -180,7 +183,8 @@ def body(occ, g):
     if g["turn"]:                                                 # at the rear the same ramp, turned about (rx, ry), starts nearer the middle: no arch under the rear edge
         t = occ.copy(low)
         occ.translate(t, -30, 0, 0)
-        occ.rotate(t, g["rx"], g["ry"], 0, 0, 0, 1, np.radians(g["turn"]))
+        occ.translate(t, 0, g["ryt"] - g["ry"], 0)
+        occ.rotate(t, g["rx"], g["ryt"], 0, 0, 0, 1, np.radians(g["turn"]))
         low = occ.intersect(low, t)[0]
     arm = occ.cut(arm, low)[0]
     cut = occ.intersect(occ.copy(old), [box(XS, YS - 0.01, 0, -195, YS, 40)])[0]                 # his middle's own section at y 9 (a slice 0.01 thin), carried on outwards: no step where old and new meet
@@ -205,7 +209,7 @@ def body(occ, g):
         far = occ.fillet([far[0][1]], c, [g["soft"]], removeVolume=True)
         occ.synchronize()
     r = [q for q in rims(far[0][1], False) if abs(q[3][1] - g["from_y"]) > 1e-3 and q[3][0] != -212.0 and q[3][1] > 9.01]
-    far = occ.chamfer([far[0][1]], [q[0] for q in r], [q[2] for q in r], [g["chb"]], removeVolume=True)
+    far = occ.chamfer([far[0][1]], [q[0] for q in r], [q[2] for q in r], [g["cw"], g["ct"]] * len(r), removeVolume=True)     # as wide and as high as his own edge behind x -222.6, so that the two are one run
     w = occ.fuse(old, new + far)[0]
     occ.synchronize()
     return w

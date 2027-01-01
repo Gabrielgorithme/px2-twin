@@ -43,7 +43,7 @@ def main():
         fig.text(x, 0.932, c["name"], ha="center", fontsize=17, weight="bold", color=Q.INK)
         for cam, y in ((top, 0.735), (low, 0.545)):
             ax = fig.add_axes([i / n + 0.005, y, 1 / n - 0.01, 0.185])
-            ax.imshow(Q.shot([(m, Q.BAR)], [cam, tuple(at), (0, 0, 1)], SIZE, 43, flat=True))
+            ax.imshow(Q.shot([(m, Q.BAR)], [cam, tuple(at), (0, 0, 1)], SIZE, 46, flat=True))
             ax.axis("off")
         for k, (s, tone) in enumerate(c["lines"]):
             fig.text(x, 0.515 - 0.027 * k, s, ha="center", fontsize=15 if k < 2 else 12.5, weight="bold" if k < 2 else "normal", color={"good": Q.GOOD, "bad": Q.BAD}.get(tone, Q.INK))

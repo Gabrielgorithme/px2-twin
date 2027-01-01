@@ -23,7 +23,7 @@ REPO, S = B.G.REPO, B.S
 SHAPES = {"today": "docs/dryfire/knob_b/Tensioner_B.step", "slim": "docs/tens_topo/result/Tensioner_slim.step"}
 SHAPES |= {p.stem.removeprefix("Tensioner_"): p.relative_to(REPO).as_posix() for p in sorted((B.HERE / "result").glob("Tensioner_*.step"))}
 # where the mesh is refined beside today's spots: (x, y, z), radius, size coarse, size fine
-HOT: dict[str, list] = {"today": [], "slim": [((-222.0, 10.3, 15.8), 1.5, 0.35, 0.22), ((-219.3, 13.0, 15.4), 1.5, 0.35, 0.22), ((-215.0, 12.8, 17.6), 1.2, 0.5, 0.3), ((-206.5, 33.5, 19.5), 2.5, 0.6, 0.35),
+HOT: dict[str, list] = {"today": [], "slim": [((-222.6, 10.1, 16.8), 1.2, 0.35, 0.2), ((-219.3, 12.4, 17.0), 1.5, 0.35, 0.22), ((-222.0, 10.3, 15.8), 1.5, 0.35, 0.22), ((-219.3, 13.0, 15.4), 1.5, 0.35, 0.22), ((-215.0, 12.8, 17.6), 1.2, 0.5, 0.3), ((-206.5, 33.5, 19.5), 2.5, 0.6, 0.35),
                                               ((-192.0, 21.5, 19.7), 2.5, 0.6, 0.35), ((-220.0, 12.2, 22.3), 2.0, 0.6, 0.35), ((-223.0, 9.5, 22.5), 1.5, 0.6, 0.35)]}
 
 
