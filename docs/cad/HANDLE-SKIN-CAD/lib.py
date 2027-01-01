@@ -51,33 +51,6 @@ def combine(name, main, tools, op):
     print("%5.1f s" % (time.time() - T0), name, mass(d)["volume_mm3"], "bodies", len(body_list()), rebuild(d))
 
 
-def upto(name, sketch, which):
-    """boss from a sketch to a flat face of the part; which(info) picks it: info normal (outward), area"""
-    best = []
-    for b in body_list():
-        for f in b.GetFaces():
-            f = cast(f, "IFace2")
-            if cast(f.GetSurface(), "ISurface").IsPlane():
-                i = {"normal": tuple(f.Normal), "area": f.GetArea()}
-                if which(i):
-                    best.append((i["area"], f))
-    assert best, "no such face"
-    d.ClearSelection2(True)
-    assert d.Extension.SelectByID2(sketch, "SKETCH", 0, 0, 0, False, 0, None, 0)
-    sd = cast(d.SelectionManager, "ISelectionMgr").CreateSelectData()
-    sd.Mark = 1
-    assert cast(max(best, key=lambda q: q[0])[1], "IEntity").Select4(True, sd)
-    fm = cast(d.FeatureManager, "IFeatureManager")
-    for flip in (False, True):
-        f = fm.FeatureExtrusion3(True, False, flip, C.swEndCondUpToSurface, 0, 0, 0, False, False, False, False, 0, 0, False, False, False, False, True, True, True, 0, 0, False)
-        if f is not None:
-            break
-    assert f is not None, ("boss refused", name, whats_wrong(d))
-    cast(f, "IFeature").Name = name
-    d.ClearSelection2(True)
-    print("%5.1f s" % (time.time() - T0), name, mass(d)["volume_mm3"], len(bodies(d)), rebuild(d))
-
-
 def begin(name):
     """the saved file, fresh from disk, in a window straight from OpenDoc6 (run with fast=False). Never ActivateDoc3: it crashed SolidWorks on HandleCheekLeft, 1 January 2027"""
     for x in [cast(v, "IModelDoc2") for v in swApp.GetDocuments() or ()]:
