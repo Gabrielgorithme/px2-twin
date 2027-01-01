@@ -16,7 +16,7 @@ OUT = B.G.REPO / "scratch/tens_topo/smooth"
 # pitch: knots; grid: samples; lam: fairness; band: mm left out along the outline, where the mesh rolls over its edge; fair: outline's allowed mean distance; edge: break of the edges; flats: heights that stay planes
 SET = dict(steep=2.5, rim=2.0, pitch=1.5, grid=0.3, lam=0.05, band=0.4, fair=0.08, edge=0.7, flats=(9.0, 17.9, 19.0, 23.0), snap=0.06, bore=8.4, seat=0.0, root=0.0, back=0.0, whole=0, hand=1)
 STL = B.HERE / "whole/fusion"                                     # the whole-bar study's outcomes: any <name>.stl there is a shape; whole/local holds our own optimiser's
-SHAPES = {p.stem: dict(stl=p.relative_to(B.HERE).as_posix(), whole=1, clear=p.parent.name == "local", **(dict(seat=11.0, lam=2.0, lam_top=0.1) if p.parent.name == "local" else {})) for p in (*sorted(STL.glob("*.stl")), *sorted((B.HERE / "whole/local").glob("*.stl")))} | {"tip": dict(stl="tip/fusion/tip_02_3axis_7075_it18.stl"), "first": dict(stl="fusion/outcome_02_3axis_7075_it19.stl", whole=1, bore=9.6)}
+SHAPES = {p.stem: dict(stl=p.relative_to(B.HERE).as_posix(), whole=1, clear=p.parent.name == "local", **(dict(seat=11.0, lam=2.0, lam_top=0.1, edge=1.25) if p.parent.name == "local" else {})) for p in (*sorted(STL.glob("*.stl")), *sorted((B.HERE / "whole/local").glob("*.stl")))} | {"tip": dict(stl="tip/fusion/tip_02_3axis_7075_it18.stl"), "first": dict(stl="fusion/outcome_02_3axis_7075_it19.stl", whole=1, bore=9.6)}
 
 
 def basis(x, a, b, n):

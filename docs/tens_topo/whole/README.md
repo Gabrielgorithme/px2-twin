@@ -39,3 +39,13 @@ Checked: one solid in each file, no keep body shares volume with another body.
 7. Finest resolution offered. Export STL and, if offered, the smooth body as STEP.
 
 Do not judge the factor at the held side faces' top edge or at the bore's upper edge at the ends of the loaded half: marks of the plain hold and load. Ringing is not in Fusion's answer: judge the result with `../judge.py`.
+
+## Our own optimiser on the same bodies (1 January, Gabriel: "look into" open source programs on this PC)
+Solver: PARDISO, or TOF3D (MIT, `C:/PX2work/tools_ext/tof3d/NOTES.md`) on the graphics card; for the card copy its `tof3d/*.py` to `scratch/tof3d` and use its Python with `PYTHONUTF8=1`.
+1. `python -m docs.tens_topo.whole.wholeopt grid 19`
+2. `python -m docs.tens_topo.whole.wholeopt run own 75 19 card=1 stress=1 round=7 rh=7 rp=5 steps=100 hard=0.55` (about 5 min)
+3. `python -m docs.tens_topo.whole.skin own` -> `local/own.stl`, the optimiser's shape as one surface, nothing drawn
+4. `python -m docs.tens_topo.smooth own keep=1` -> `../result/Tensioner_own.step` (needs `nanocct` in `scratch/ocp`)
+5. `python -m docs.tens_topo.whole.verify <STEP> [element size]`: CalculiX, same hold and pushes; `whole.card`: the picture
+
+The shape in `local/own.stl` was run with 0.1 mm over the plates; `wholeopt.py` now keeps 0.3, so a new run comes out slightly different.

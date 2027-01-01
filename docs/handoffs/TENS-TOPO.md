@@ -1,25 +1,30 @@
-# TENS-TOPO: whole bar optimised again in Fusion with free arm tips; the way from Fusion's mesh to a clean solid is ready
+# TENS-TOPO: whole bar shaped by our own optimiser on this PC; smooth solid and picture ready, its rear corner is still too weak
 
-## Result (session 7, 2027-01-01)
-Status: needs_human (coordinator), waiting for Fusion's files. No shape drawn or solved this session. His CAD and the twin are unchanged.
-- **The blend's underside was not redrawn, on purpose.** The note that asked for it was written at 15:18:18; Gabriel's "I don't like the blending it takes away too much from the topological optimization, do a whole optimisation again" went into the spec at 15:19 (main, 5a7bf9c77). The later word, his, wins.
-- **Fusion's files are not there (16:56):** no `result/` in `C:/PX2work/scratch/whole_bar/`, no new STL under `C:/PX2work`. Fusion lists a saved `PX2_tensioner_whole_free` in `AGENT-PRACTICE`; whether its study ran was not seen. It was not opened: the studies need his screen.
-- **Bodies checked:** the 16 files in `C:/PX2work/scratch/whole_bar/step_free/` have the volumes and boxes of `docs/tens_topo/whole/step/` (computed). The folder `step/` beside it is the older set.
-- **New study, run by the coordinator:** `docs/tens_topo/whole/README.md`. Open sleeves only, nothing forced at the tips (his words), a hollow instead of an upright wall behind the cable's room, factor 2.5, most stiffness at 65 g and 75 g.
-- **Why factor 2.5:** shapes Fusion sized to 367 MPa read 690 to 900 in our linear solve, over yield 460; the one sized to 201 read 350 (simulated, `fusion/judge.json`).
-- **Mesh to clean solid works** (`smooth.py`), tried on a whole Fusion bar (outcome 02): one closed solid, 52 faces, mount and holes exact, tightest hollow R2.15 (3 mm ball fits).
-- **Closeness target not met:** asked for about 0.3 mm nearly everywhere; 20 % of the surface is further off, nearly all of it metal added on steep flanks and the thin bridge. Half is within 0.09, 90 % within 0.49 (computed).
-- Sharp ledges become soft. Broad lumps stay, so stripes still have closed loops. The STEP was not opened in SolidWorks.
-- Nothing tested; all loads assumed.
+## Result (session 8, 2027-01-01)
+Status: needs_human (his look at the shape). His CAD and the twin are unchanged. Everything simulated on assumed loads.
+- **The shape:** `result/Tensioner_own.step`, one closed solid, 73.4 g (today 78.8). Broad arms, two soft ribs under each knob, one round out of the mount. Nothing forced at the tips but the open sleeve.
+- **Not strong enough yet.** Corner where the arm leaves the mount (x -218, y 12, z 18): 484 / 507 MPa on two densities, today's bar 421 / 403 there, yield 460 (plain linear solve). Contact, ringing and shots were not run. Do not say "holds".
+- **Little stiffer than today's:** 4 % less work of the loads (2433 against 2547), knob sinks 0.52 mm against 0.54. The optimiser's raw shape without stress term and corner round was 27 % better; the corner round, the slope beside the plates and the smoothing cost most of that.
+- **Milling:** nothing hidden from above and below (0.02 mm2), thinnest 3.3 mm, tightest hollow R3.15. No CAM made.
+- **Room:** outer plates 0.14 mm (today 0.29): still to be opened to 0.3. Moving parts 1.58 mm or more. Mount faces as today's.
+- **Optimiser:** knob sink agrees with CalculiX within 5 %; work within 4 % on today's bar, 7 % on a new one. Two grids (0.96 and 0.56 mm): same layout, work 1785 and 1755.
+- **Time:** 3.5 min a run at 0.96 mm on the processor, 3 to 6.5 min at 0.56 mm on the graphics card; about 80 min from nothing to this solid. Fusion stood at 52 % after 2 h.
+- **Optimiser's:** outline, hollows, ribs, sweep. **Ours:** the room for an R7 round at the corner, no link between the hands in front, 1.25 mm edge rounds, the smoothing (half the surface within about 0.1 mm of the raw shape; a quarter of the underside's heights off by more than 0.3).
 
 ## Numbers
-| Quantity | Value | Limit | Label | Source |
-|---|---|---|---|---|
-| Smoothed outcome 02 against Fusion's mesh: median / 90 % / 95 % | 0.09 / 0.49 / 0.68 mm | 0.3 aimed | computed | `smooth.py first`, `stripes.py` |
-| The same, metal added / lost by more than 0.3 | 19.2 % / 0.9 % of the surface | none | computed | same |
-| Volume, two ways | 14652 and 14654 mm3 | equal | computed | same |
-| Tightest hollow, top / underside | R2.66 / R2.15 | 1.5 | computed | same |
-| Wall beside the hole, 21.1 / 24.4 mm wide | 488 / 367 MPa | 391 (u 0.85) | simulated, one density, on the blend | `judge.json` contact |
+| Quantity | New | Today | Limit | Label | Source |
+|---|---|---|---|---|---|
+| Mass | 73.4 g | 78.8 g | none | computed | `whole/verify.py` |
+| Corner, elements 2.0 / 1.4 mm | 484 / 507 MPa | 421 / 403 | 391 (u 0.85), yield 460 | simulated, linear, two densities | same |
+| Work of the three load cases, half bar | 2433 | 2547 N mm | none | simulated | same |
+| Knob sinks, ring_down | 0.518 mm | 0.541 mm | none | simulated | same |
+| Same corner, first 75 g shape, no stress term, no round | 1008 MPa | | | simulated, one density | same |
+| R9 round, more stress weight, 78 g | 482 MPa, and 609 at the mount's top edge | | | simulated, one density | not kept |
+| 3 / 6 mm more metal under the corner | 547 / 554 MPa (513 without) | | | simulated, one density | not kept |
+| Cells on the card against PARDISO, today's bar | 2517 / 2517 | | equal | simulated | `wholeopt.py weigh 12` |
+| Slopes against finite differences | within 3 %, with stress within 6 % | | 1 | computed | `wholeopt.py run chk 75 12 check=1 thin=0` |
+
+How: `docs/tens_topo/whole/README.md`, last section. What Fusion has and ours lacks: a real stress limit (ours only weighs stress against stiffness) and its own smooth bodies.
 
 ## Decisions
 - 2027-01-01 Decided (Gabriel, through the coordinator): outcome 02 with the thin tie and a smooth root; looks before weight. The 65 g bar without tie (`slim`) is dropped on looks and kept as fallback.
@@ -45,11 +50,17 @@ Status: needs_human (coordinator), waiting for Fusion's files. No shape drawn or
 - 2027-01-01 Decided: Fusion's factor 2.5 instead of 1.37, and a hollow at the back of the cable's room.
 - 2027-01-01 Decided: a Fusion shape is redrawn as two smooth height surfaces in one faired outline, not as patches: a 3-axis shape is seen whole from above and below. Flanks steeper than 68 degrees are eased by adding metal; rims are about 2 mm high at least.
 - 2027-01-01 Decided (session 7): no more work on the blend; the coordinator's note of 15:18 is older than Gabriel's no.
+- 2027-01-01 Decided (Gabriel, through the coordinator): shape optimisation runs on this PC, not in Fusion; no comparison with Fusion's whole-bar shapes.
+- 2027-01-01 Decided: the milling rule is built into the variables (metal or not, top, underside per column) instead of a filter: no undercut can come up, and the three fields are the surfaces `smooth.py` needs. Least height 4 mm.
+- 2027-01-01 Decided: room for an R7 round where the arm leaves the mount. Left free, the arm hooked behind the handle's nose and left a notch: 1008 MPa.
+- 2027-01-01 Decided: no link between the hands in front of the trigger: one came up half solid and left two pointed stubs.
+- 2027-01-01 Decided: 75 g with stress weight 1 is the shape shown; 65 g and the runs without stress are not cleaned to the end (65 g before the round: 954 MPa at the corner).
+- 2027-01-01 Noted: one 0.7 mm run on the processor took 4.3 GB and was started without the memory gate; stopped after a minute, `wholeopt.py` now goes through the gate by itself.
+
 
 ## Next steps
-0. Coordinator: export the outcomes of `PX2_tensioner_whole_free`, then unblock with a note that the blend note of 15:18 is void (it is still in `rework_notes`).
-1. Fusion's STLs, frame B, into `docs/tens_topo/whole/fusion/<name>.stl` (the coordinator puts them in `C:/PX2work/scratch/whole_bar/result/`). Judge the raw ones first as `fusion.py` does.
-2. `python -m docs.tens_topo.smooth <name> keep=1` -> `result/Tensioner_<name>.step`; then `python -m docs.tens_topo.stripes <png> scratch/tens_topo/smooth/<name>.step <stl> arm`. Closer to the mesh: `lam` down, `steep` up; calmer: `lam` up. It uses `nanocct` from `scratch/ocp` of this worktree.
-3. `judge contact` first: the wall beside the hole is the likely weak spot. Too weak: add metal there only, as little as needed, in the shape's own lines. Then `ring`, `ringpost`, `shot`, two densities where u is 0.6 or more; `fit`, `mill`.
-4. One picture to the coordinator: raw Fusion beside the clean one, his two views and the bow. After his yes: today, optimised, machinable with mass and % of limit, and the honest comparison.
-5. Open the STEP once in SolidWorks (not done; no SolidWorks lane in this task).
+1. His look at `docs/cards/TENS-TOPO_own.png`.
+2. After a yes, the corner first: 507 has to come under today's 403. Tried and not enough: larger round, more metal below, softer edge (the last gave 30 MPa). Not tried: a fuller arm between the corner and the first rib inside the optimiser (least height 7 instead of 4 within 12 mm of the corner), a higher p-norm there, a finer grid at the corner. His mount's waist behind x -222.6 is frozen in the study; freeing it is his call.
+3. Underside 0.3 mm clear of the outer plates (`clear` in `smooth.py`).
+4. Then `judge contact own`, `ring`, `ringpost`, `shot`, two densities where u is 0.6 or more, and the picture with mass and % of limit for today, optimised and machinable.
+5. Open the STEP once in SolidWorks (not done).
