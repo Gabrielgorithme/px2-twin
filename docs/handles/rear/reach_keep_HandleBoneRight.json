@@ -1,0 +1,41 @@
+{
+ "label": "simulated, geometry, 0.2 mm voxels",
+ "part mm3": 14012.1,
+ "cutter radius 1.5: left standing mm3": 1.61,
+ "cutter radius 1.5: where (mm3, x y z ranges, part axes)": [
+  [
+   1.1,
+   [
+    [
+     -320.2,
+     -319.4
+    ],
+    [
+     -9.3,
+     -7.1
+    ],
+    [
+     -4.6,
+     -3.6
+    ]
+   ]
+  ],
+  [
+   0.51,
+   [
+    [
+     -281.0,
+     -280.4
+    ],
+    [
+     -9.3,
+     -7.3
+    ],
+    [
+     -6.0,
+     -5.4
+    ]
+   ]
+  ]
+ ]
+}

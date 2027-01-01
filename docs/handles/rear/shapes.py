@@ -1,6 +1,7 @@
 """HANDLE-REAR-LOOK: the rear of the folding handle drawn as one, three characters -> scratch/rear/<name>/*.step (frame B), *.stl.
 flow: one round line (R 60) under the handle that runs into the bow piece's own low side without a corner; grip halves swell up to it.  wedge: a short round, then one straight line on through the bow piece.  slim: the line of flow, bow piece slimmed to two round ends.
 hybrid (Gabriel 01-01): line and bow piece of flow; one skin through the seam from the grip half to the handle side, and the wood's rear edge runs on across the seam and sweeps back to the bow piece, metal behind it.
+keep (Gabriel 01-01, after the hybrid): today's handle, two changes only. Bow piece's ends take the handle side's own end outline; the grip half's flat side is carried up to the seam. Handle sides and all wood are today's files.
 Frame B mm. Changed: HandleBowPiece, HandleBone L/R, HandleLeft/Right, HandleCheek L/R, HandleMiddle, SliderBody_MidPlate2, HandleWood L/R (tip only).
 Run: PYTHONPATH=scratch/ocp python docs/handles/rear/shapes.py flow|wedge|slim [part ...]"""
 import json
@@ -280,12 +281,12 @@ def shoulder_hybrid(sh, full=False):
     return s - key_room()
 
 
-def key_room():
+def key_room(y=7.95):
     # the key's room (ends at 7.0 either side) stays: the window in the lip, 0.3 deeper than the key
     f = b.Face(b.Wire.make_polygon([V(x, 4 + Y0, z) for x, z in ((-307.95, -7.6), (-307.35, -4.4), (-305.9, -3.95), (-290.9, -7.1), (-289.0, -7.1), (-289.0, -12.95), (-292.5, -12.95), (-306.9, -9.55))], close=True))
     f = f.fillet_2d(1.1, [v for v in f.vertices() if v.X < -306.5 or v.X > -290])
     key = b.Solid.extrude(f, V(0, 3.3, 0))
-    return key + prism_xz([(-325, 0.0), (-285, 0.0), (-285, 12), (-325, 12)], 4, 7.95)
+    return key + prism_xz([(-325, 0.0), (-285, 0.0), (-285, 12), (-325, 12)], 4, y)
 
 
 def shoulder(sh):
@@ -359,8 +360,38 @@ def seal(sh, swell, wood, t=1.4, w=2.0):
     return bed, strip
 
 
+FLAT = 9.15003                                                       # the half's own side plane, so the faces join
+
+
+def filler():
+    """keep: closes the hollow over the grip half, in the plane of the half's own flat side (half-width 9.2), 0.4 under today's wavy edge; the rear edge runs out on the half's own top"""
+    u = np.array(json.load(open("docs/handles/rear/outline.json", encoding="utf-8"))["under"])
+    x0 = C0[0] - U[0] / U[1] * (C0[1] - 4.5) + 0.5
+    X = np.r_[np.linspace(x0, -298.0, 11), -297.0, -296.0, -294.5, -292.5, -290.0]
+    k = np.ones(5) / 5
+    z = np.interp(X, u[:, 0], np.convolve(np.pad(u[:, 1], 2, mode="reflect", reflect_type="odd"), k, "valid"))      # 2 mm running mean: its facets go
+    z = np.minimum(z, np.interp(X, u[:, 0], u[:, 1])) - GAP
+    z = z - np.interp(X, [-299, -297.5, -295, -294], [0, .12, .12, 0])      # rounds today's corner in the edge there
+    v = lambda x, h: V(x, 6.0, h)
+    top = [v(a, c) for a, c in zip(X, z)]
+    face = lambda h: C0[0] - U[0] / U[1] * (C0[1] - h) + 0.5           # 0.5 in front of the line of the bow's face, which the handle side ends on too
+    rear = [v(face(-4.6), -4.6), top[0]]
+    low = [v(-290.0, -5.0), v(-287.5, -8.0), v(-287.5, -13.2), v(-295.0, -13.0), v(-303.0, -11.6), v(-317.0, -10.6), v(-321.8, -10.4), v(-321.8, -4.6), rear[0]]                # foot: the narrow pocket towards the pin's boss is closed, no cutter enters it
+    f = b.Face(b.Wire([b.Edge.make_spline(top), *[b.Edge.make_line(i, j) for i, j in zip([top[-1]] + low[:-1], low)], b.Edge.make_line(*rear)]))
+    s = b.Solid.extrude(f, V(0, FLAT - 6.0, 0))
+    c = [e for e in s.edges() for q in [e.bounding_box()] if q.max.Y - q.min.Y > 3 and abs(q.max.X - top[0].X) < .02 and q.min.Z > 2]
+    s = s.fillet(1.5, c)
+    return s - key_room(7.7)
+
+
 def halves(sh):
     o = {}
+    if sh.name == "keep":
+        for s, n in ((1, "Left"), (-1, "Right")):
+            bone = part("HandleBone" + n)
+            o["HandleBone" + n] = one((lever_side(bone) if s > 0 else bone) + side(filler(), s))
+            print("   added mm3", round(o["HandleBone" + n].volume - bone.volume, 1))
+        return o
     S_ = shoulder_hybrid(sh) if sh.name == "hybrid" else shoulder(sh)
     soft = sh.name in ("flow", "hybrid")
     for s, n in ((1, "Left"), (-1, "Right")):
@@ -385,6 +416,9 @@ def halves(sh):
     return o
 
 
+TOPC = [19.35, (20.7, 6.0), (21.4, 5.0), (22.0, 4.0), (22.55, 3.0), (23.02, 2.0), (23.34, 1.0), (23.45, 0.0)]      # keep: the handle's top corner touches the riser; here 0.5 beside it, like today's bow piece
+
+
 def bow(sh, back=0.5):
     """two wings redrawn to the handle's own rear outline, one even set-back; the core between the ears, nose, slot and holes as today"""
     own = loc("HandleBowPiece-1")                                    # drawn in the part's own exact axes (x out of the face, y sideways, z up it); N, U above are 0.00006 rad off
@@ -406,11 +440,33 @@ def bow(sh, back=0.5):
     ln += [b.Edge.make_line((E, H), (F, H)), b.Edge.make_line((F, H), (F, up))]
     lo = min(e.bounding_box().min.Y for e in ln)
     w = b.Solid.extrude(b.Face(b.Wire(ln)), V(0, 0, T))
-    rim = [e for e in w.faces().sort_by(b.Axis.Z)[-1].edges() if not (e.center().X < F + 0.01 and e.center().Y > lo + 0.01)]
-    w = one(w.chamfer(1.0, None, rim))
+    if sh.name == "keep":                                            # the handle side's own end outline, as read 0.3 in front of the face; underside goes on at the handle's own slope, 0.2 per mm
+        def ring(h, dz, ins=0.0):
+            hi = np.array([(TOPC[0], up)] + TOPC[1:])
+            bt = np.array([(23.45, -9.7), (23.22, -10.65), (22.8, -11.08), (22.0, -11.48), (21.2, -11.69), (20.0, -11.87), (18.4, -11.99)]) + (0, dz)
+
+            def off(k, t0, t1):                                      # inwards by ins
+                t = np.gradient(k, axis=0)
+                t[0], t[-1] = t0, t1
+                t /= np.linalg.norm(t, axis=1)[:, None]
+                return k + np.c_[t[:, 1], -t[:, 0]] * ins
+            hi, bt = off(hi, (1, 0), (0, -1)), off(bt, (0, -1), (-1, 0))
+            q = lambda c: V(c[0], c[1], h)
+            t_, l_ = (E, up - ins), (E, -11.99 + dz + ins)
+            return b.Wire([b.Edge.make_line(q(t_), q(hi[0])), b.Edge.make_spline([q(c) for c in hi]), b.Edge.make_line(q(hi[-1]), q(bt[0])), b.Edge.make_spline([q(c) for c in bt]),
+                           b.Edge.make_line(q(bt[-1]), q(l_)), b.Edge.make_line(q(l_), q(t_))])
+        w = one(b.Solid.make_loft([ring(0, 0), ring(T - 1, -0.2 * (T - 1))], True) + b.Solid.make_loft([ring(T - 1, -0.2 * (T - 1)), ring(T, -0.2 * T, 1.0)], True))
+        w = w - b.Solid.make_box(F - E, 10, 30, b.Plane((E, H, -1)))
+    if sh.name == "keep":
+        lo = -20.0
+    else:
+        rim = [e for e in w.faces().sort_by(b.Axis.Z)[-1].edges() if not (e.center().X < F + 0.01 and e.center().Y > lo + 0.01)]
+        w = one(w.chamfer(1.0, None, rim))
     # R3 from wing to ear, as today
     fil = b.Face(b.Wire([b.Edge.make_line((E, 0, T), (E + 3, 0, T)), b.Edge.make_three_point_arc((E + 3, 0, T), (E + 3 - 3 * np.sqrt(.5), 0, T + 3 - 3 * np.sqrt(.5)), (E, 0, T + 3)), b.Edge.make_line((E, 0, T + 3), (E, 0, T))]))
     fil = b.Solid.extrude(fil, V(0, H - lo - 1, 0)).moved(b.Location((0, lo + 1, 0)))
+    if sh.name == "keep":                                            # its low end: on with the underside, bevelled with the rim
+        fil = fil & poly([(E - 1, -11.99 - .2 * (T - 1), T - 1), (E - 1, -11.99 - .2 * T + 1, T), (E - 1, -11.99 - .2 * T + 1, 30), (E - 1, 30, 30), (E - 1, 30, T - 1)], (6, 0, 0))
     cyl = lambda z, d, h: b.Solid.make_cylinder(d / 2, h, b.Plane((15, 0, z)))
     w = one(one(w + fil) - cyl(-1, 6.6, 30))
     w = one(w - cyl(9.15, 11.0, 30))
