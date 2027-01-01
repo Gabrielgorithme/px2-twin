@@ -62,3 +62,4 @@ Make the files again: `python -m docs.tens_topo.room`, `.build`, `.setup`, `.che
 - `slim.py`, `result/Tensioner_slim.step`: the 65 g bar without a tie, dropped by him on looks, kept as the fallback.
 - `judge.py` -> `judge.json`: plain pull, contact, ringing and shots on any of them; `fit.py` -> `fit.json`: room over the cycle; `mill.py` -> `mill.json`: reach from above and below; `picture.py`: the card.
 - Ringing is read off a model with the knob glued on. The seat's edge at z 19 is the edge of that glue, so its figure there moves 10 % with the mesh: judge the seat in `contact`.
+- `tie.py` also draws three ends that are not round (`result/Tensioner_drop`, `_facet`, `_horn`; picture `ends.py`); `tip.py`, `tip/`: bodies and loads for the arm tip alone; `tipopt.py`: our own coarse density run on them, `tip/density.png`.

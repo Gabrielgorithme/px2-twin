@@ -1,16 +1,13 @@
-# TENS-TOPO: Fusion's shape B drawn for milling, in two versions; the fuller one just meets 0.85, the slim one is at 0.95 at one spot
+# TENS-TOPO: the cable bar drawn from Fusion's shape B; its arm tips are being optimised again, with no round end given
 
-## Result (sessions 1 and 2, 2027-01-01)
-Status: continue. His CAD and the twin are unchanged.
-- **Gabriel has seen both (through the coordinator): they look the same to him, and the perfectly round ends under the knobs must go.** Work goes on from "tie" only; see Next steps. No not-round outline is drawn yet.
-- Fusion ran at no cost; five shapes saved (`docs/tens_topo/fusion/`). Gabriel chose B (outcome 02: slim arms, thin tie), without its sharp recess. In our solver raw B reads 1380 MPa at that recess (u 3.0) and the knob sinks 0.72 mm (today 0.42).
-- B drawn clean (`docs/tens_topo/tie.py`), both solids in `docs/tens_topo/result/`:
-  - **open** (slim arms, open window, nearer to what he chose): 59.9 g, worst u **0.95**, misses 0.85 at one spot, the lower rear edge of the arm's root.
-  - **tie** (fuller arms, small window): 64.3 g, worst u **0.85** at the same spot (0.848 and 0.840 on two meshes): no spare.
-  - Today 78.8 g, u **0.92**. If the parts ring 3 % higher or lower: open 0.96, tie 0.95, today 1.02.
-- So the real gain is 15 to 19 g and, for "tie", a little strength. It is no stiffer: in the contact solve the knob sinks 0.45 mm (tie) and 0.49 (open) against 0.42. Along the cable 0.13 mm against 0.12 in a dry fire: nothing for draw or cable tension.
-- Two set-ups as today, 15 mm stock (14.7 mm used), every face reached, gaps within 0.01 mm of today's.
-- Auditor first: the seat's edge in the ringing model (below), and the 0.85 without margin.
+## Result (session 3, 2027-01-01)
+Status: continue, waiting for Fusion's tip shapes (the coordinator runs them). His CAD and the twin are unchanged.
+- **Gabriel, in order today:** ends not round; of three drawn ends, B (cut corners) is "the least bad"; then: optimise the tips again, "not taking the front cylinder for granted". The drawing of B stopped there.
+- **Bodies and loads for that are ready:** `docs/tens_topo/tip/` (README, `setup.json`, six STEP files). Kept at the tip: only an open sleeve, 1.8 mm of wall round the knob's hole. The knob's push is given as it is: pull on the hole's front wall, foot down in front, screw up.
+- They tell the truth on "tie": highest slices 270, 258, 213 MPa against 275, 258, 210 in the whole contact model (simulated, one density).
+- **Our own coarse run** (`tipopt.py`, `tip/density.png`; simulated, shape only, no stress read): from 2.8 to 4 cm3 the tip is widest 5 to 10 mm behind the knob, narrows past it and ends blunt, 10 to 13 mm in front. Cut from above (4 and 6 cm3) it also opens a slot behind the hole, two legs. Only the fullest free one (6 cm3, as much metal as "tie" has there) turns into a nearly round cup, 16 mm in front. Not fully settled after 36 rounds.
+- The whole-bar figures below still stand: "tie" 64.3 g, u 0.85 (0.84 on the finer mesh), today 78.8 g, u 0.92. No not-round end has had its long solves.
+- Auditor first: `tip.py` `loads()` (the force pair), and the 0.85 without margin.
 
 ## Numbers
 All simulated on assumed loads, nothing tested. u of 460 MPa in a dry fire, of 338 in shots.
@@ -35,6 +32,18 @@ All simulated on assumed loads, nothing tested. u of 460 MPa in a dry fire, of 3
 - **Underside there** cannot go lower than z 17.9 before y 12.5: an outer body plate lies 0.28 mm below (today 0.29). The arms rise 0.7 mm outside the bolt holder's foot instead.
 - **Milling the tie** (advice, not tested): top side first, window and tie walls cut while solid stock is below; then the underside, the cut under the tie last, in thin passes, with a 0.7 mm pad under the tie's top. The window needs a 4 mm cutter on "open", 3 mm on "tie".
 
+## The three not-round ends (ringing, one density, highest u anywhere away from the knob; spot: low rear edge of the arm's root, near (-218.5, 13.1, 17.5))
+| End | g | u as solved | u, frequencies +-3 % |
+|---|---|---|---|
+| A, drop | 63.5 | 0.85 | 0.91 |
+| B, cut corners | 61.8 | 0.88 | 0.89 |
+| C, swept forward | 63.7 | 0.89 | 0.93 |
+| B, tie 3.2 wide, rear edge 13 from the knob's axis | 64.6 | 0.84 | 0.85 |
+| A, the same | 66.9 | 0.83 | 0.88 |
+| C, rear edge 13, tie 3.8 | 67.6 | 0.94 | 0.90 |
+
+Gaps as on "tie", every face reached from above and below (`fit.json`, `mill.json`, the first three rows). On A, B, C the knob's foot is fully supported. Moving the rear edge out helps A and B, not C. `judge.json` ring: `drop`, `facet`, `horn`, `facet_t13`, `drop_r3`, `horn_t13`.
+
 ## Decisions
 - 2027-01-01 Decided (Gabriel, through the coordinator): outcome 02 with the thin tie and a smooth root; looks before weight. The 65 g bar without tie (`slim`) is dropped on looks and kept as fallback.
 - 2027-01-01 Decided: two versions handed in; he asked for slim arms, and the one that holds 0.85 has visibly fuller ones. Coordinator shows both.
@@ -43,26 +52,13 @@ All simulated on assumed loads, nothing tested. u of 460 MPa in a dry fire, of 3
 - 2027-01-01 Decided: his mount, side screw, top face, knob seats and the two nose holes unchanged. Visible edges that changed: arms, tie, window and nose get 1.0 mm breaks outside and 0.6 in the window; lower edge 1.05 x 0.73 as his.
 - 2027-01-01 Noted: `slim` was begun from a shape search of our own while Fusion was still computing; the two versions of B were not.
 - 2027-01-01 Decided (Gabriel, relayed by the coordinator): "Both tensioner option look pretty much the same to me, but I don't like the perfect roundness of the know attach point. Since the required strength isn't radially symmetrical have it done not round". Work on "open" stopped.
+- 2027-01-01 Decided (Gabriel's pick through the coordinator): B, cut corners, over drop and swept; replaced within minutes by his wish for a new optimisation of the tips.
+- 2027-01-01 Decided: tip study held 25 mm behind the knob, not 28: further back the slice runs into the thin bridge.
+- 2027-01-01 Decided: the knob's tipping goes in as a force pair (foot, screw), not a moment: that is what the contact solve shows, and it loads the metal in front.
 
 ## Next steps
-1. From "tie" only: two or three outlines of the end under each knob, different in character. Metal where the pull runs into the arm and the tie, drawn in on the idle side, one continuous line. Knob, seat height, bore and countersink stay; the seat stays supported, or say what overhangs and what it costs. The full text is to be in `run2/specs/TENS-TOPO.md` on main.
-   Where: `tie.py` `outline()` draws the end as two arcs of radius `nose` about the knob's axis S; replace those, and look at the top step (`step`) and the underside (`cone`), which are turned about S too and would still look round.
-2. Quick solids first: STEP and one picture from above and below to the coordinator, before long solves. Then ring, shot, contact on two densities, `fit`, `mill`, the final picture.
-3. Starting point worth taking: "tie" with `root=(-214.0, 2.7), tip=-208.6, rr=1.6, tr=0.9, t2=7.3, tie=3.2` on "open"'s other values (nose 13.5, tie_h 4.95, tu 1.2): 62.0 g, low edge u 0.85 as solved and 0.86 with frequencies +-3 %, against 0.95 for "tie" with +-3 %; highest in the middle 0.83. Simulated, one density, ringing only; not saved as a STEP.
-4. Contact on "tie" was solved at one density only.
-
-## Tried on "open" in session 2 (simulated, one density, ringing, low edge u as solved / +-3 %)
-| Change | g | u |
-|---|---|---|
-| none, drawn again | 59.9 | 0.96 / 0.97 |
-| rear edge further back at the knob (t1 12.5) | 61.5 | 0.98 / 0.95 |
-| tie 3.2 wide, not 2.5 | 60.2 | 0.93 / 0.91 |
-| tie 3.8 wide | 60.4 | 0.90 / 0.96 |
-| tie 3.2, rear round R12 | 60.0 | 0.97 / 0.92 |
-| tie 3.2, arm a little wider (t2 7.0) | 60.4 | 0.92 / 0.92 |
-| tie 3.2, window's root inwards (point 3 above) | 62.0 | 0.85 / 0.86 |
-| the same, t2 7.7 | 62.2 | 0.86 / 0.87 |
-| the same, t1 11.5 | 63.0 | 0.85 / 0.86 |
-
-The spot is pulled along the arm's edge, mostly by the first ringing shape (604 Hz on "open", 644 in the last three rows). A rounded low edge (R1.0) could be drawn but the mesher failed on it: not judged. Most window positions between "open" and the last rows fail in the modeller ("0 pieces", "chamfer"): try geometry alone first, about 2 s each.
-The ringing needs `scratch/settle` (shot_swing, shot_ring) in the worktree: copied from `C:/PX2work/wt2/w5/scratch/settle`.
+1. Fusion's tip shapes from the coordinator (least mass at factor 1.37, free and 3-axis, and a stiffer one). If Fusion is out of reach, `tipopt.py` is the fallback.
+2. Draw the tip after them on "tie"'s arm in `tie.py`: `pointed()` takes the end by its corners (`ENDS`), `step()` makes the rise behind the knob straight. The coordinator's list for a good line (spec, "Gabriel's pick of the ends"): no waist, even rim on the two long sides, broad bevels that run on, a trapezoid window, underside in one line. `blade` and `chisel` in `ENDS` are outlines only: their edge break fails in the modeller (`tie.py` `body`, the lower edge).
+3. Use the wider rear edge (t1 13, tie 3.2): u 0.84 on B, 0.85 with +-3 %.
+4. Picture and STEP to the coordinator before long solves. Then ring, shot and contact at two densities, `fit`, `mill`, the final picture (acceptance: today, optimised, machinable).
+5. Ringing needs `scratch/settle` (shot_swing, shot_ring), copied from `C:/PX2work/wt2/w5/scratch/settle`. Solves side by side: give each its own `judge.OUT`, they all write `judge.json`.
