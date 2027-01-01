@@ -1,0 +1,203 @@
+{
+ "label": "simulated geometry, mm, + added, - taken, against today's surfaces",
+ "HandleCheekLeft": {
+  "new to today": {
+   "added": [
+    0.78,
+    [
+     -305.3,
+     19.2,
+     6.5
+    ]
+   ],
+   "taken": [
+    -0.88,
+    [
+     -311.6,
+     22.5,
+     6.2
+    ]
+   ],
+   "share of spots over 0.5": 0.0217
+  },
+  "today to new": {
+   "added": [
+    1.12,
+    [
+     -302.6,
+     20.0,
+     5.7
+    ]
+   ],
+   "taken": [
+    -0.96,
+    [
+     -313.3,
+     22.8,
+     5.4
+    ]
+   ],
+   "share of spots over 0.5": 0.0376
+  }
+ },
+ "HandleCheekRight": {
+  "new to today": {
+   "added": [
+    0.78,
+    [
+     -309.9,
+     -19.3,
+     6.5
+    ]
+   ],
+   "taken": [
+    -0.87,
+    [
+     -311.7,
+     -22.4,
+     6.1
+    ]
+   ],
+   "share of spots over 0.5": 0.0256
+  },
+  "today to new": {
+   "added": [
+    1.12,
+    [
+     -301.4,
+     -20.1,
+     5.7
+    ]
+   ],
+   "taken": [
+    -0.94,
+    [
+     -313.2,
+     -23.0,
+     5.5
+    ]
+   ],
+   "share of spots over 0.5": 0.0383
+  }
+ },
+ "HandleLeft": {
+  "new to today": {
+   "added": [
+    0.15,
+    [
+     -304.8,
+     10.5,
+     2.1
+    ]
+   ],
+   "taken": [
+    -0.73,
+    [
+     -310.1,
+     19.1,
+     6.4
+    ]
+   ],
+   "share of spots over 0.5": 0.003
+  },
+  "today to new": {
+   "added": [
+    0.15,
+    [
+     -305.8,
+     10.8,
+     2.7
+    ]
+   ],
+   "taken": [
+    -0.65,
+    [
+     -309.5,
+     20.0,
+     6.4
+    ]
+   ],
+   "share of spots over 0.5": 0.0012
+  }
+ },
+ "HandleRight": {
+  "new to today": {
+   "added": [
+    0.16,
+    [
+     -305.6,
+     -10.8,
+     2.4
+    ]
+   ],
+   "taken": [
+    -0.78,
+    [
+     -309.3,
+     -19.3,
+     6.5
+    ]
+   ],
+   "share of spots over 0.5": 0.0038
+  },
+  "today to new": {
+   "added": [
+    0.15,
+    [
+     -306.2,
+     -10.9,
+     2.8
+    ]
+   ],
+   "taken": [
+    -0.67,
+    [
+     -301.0,
+     -20.1,
+     6.4
+    ]
+   ],
+   "share of spots over 0.5": 0.0012
+  }
+ },
+ "HandleBowPiece": {
+  "new to today": {
+   "added": [
+    0.32,
+    [
+     -319.9,
+     17.8,
+     5.6
+    ]
+   ],
+   "taken": [
+    -0.8,
+    [
+     -314.0,
+     22.2,
+     6.2
+    ]
+   ],
+   "share of spots over 0.5": 0.011
+  },
+  "today to new": {
+   "added": [
+    0.32,
+    [
+     -319.8,
+     -17.7,
+     5.9
+    ]
+   ],
+   "taken": [
+    -0.82,
+    [
+     -313.8,
+     22.9,
+     5.7
+    ]
+   ],
+   "share of spots over 0.5": 0.0115
+  }
+ }
+}

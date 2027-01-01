@@ -1,0 +1,361 @@
+{
+ "label": "simulated geometry, mm and degrees",
+ "today": {
+  "handle metal to upper wood": {
+   "stations": 26,
+   "kink at the seam, deg: most, mean, middle value": [
+    56.54,
+    7.3,
+    2.18
+   ],
+   "turn from one side to the other, deg: most, mean": [
+    74.62,
+    7.99
+   ],
+   "step mm: most, mean": [
+    0.263,
+    0.052
+   ],
+   "most turn at": [
+    -303.0,
+    17.1,
+    2.3
+   ]
+  },
+  "bow piece to upper wood": {
+   "stations": 13,
+   "kink at the seam, deg: most, mean, middle value": [
+    12.25,
+    7.66,
+    7.12
+   ],
+   "turn from one side to the other, deg: most, mean": [
+    15.21,
+    7.73
+   ],
+   "step mm: most, mean": [
+    0.106,
+    0.042
+   ],
+   "most turn at": [
+    -313.2,
+    23.3,
+    6.3
+   ]
+  },
+  "bow piece to handle metal": {
+   "stations": 11,
+   "kink at the seam, deg: most, mean, middle value": [
+    10.53,
+    2.44,
+    1.67
+   ],
+   "turn from one side to the other, deg: most, mean": [
+    12.36,
+    2.48
+   ],
+   "step mm: most, mean": [
+    0.053,
+    0.03
+   ],
+   "most turn at": [
+    -314.0,
+    10.7,
+    4.6
+   ]
+  },
+  "along the handle, at heights across: reversals of slope, range deg": {
+   "10": [
+    3,
+    40.1
+   ],
+   "11": [
+    3,
+    37.2
+   ],
+   "12": [
+    3,
+    35.1
+   ],
+   "13": [
+    3,
+    32.6
+   ],
+   "14": [
+    3,
+    30.9
+   ],
+   "15": [
+    5,
+    30.9
+   ],
+   "16": [
+    7,
+    32.9
+   ],
+   "17": [
+    7,
+    31.7
+   ],
+   "18": [
+    5,
+    28.5
+   ]
+  },
+  "wood, back wall in y: share on the seats": 1.0,
+  "wood by height z: least, mean thickness": {
+   "-2": [
+    0.02,
+    4.07
+   ],
+   "0": [
+    0.11,
+    4.66
+   ],
+   "2": [
+    0.04,
+    4.73
+   ],
+   "4": [
+    0.11,
+    5.34
+   ],
+   "6": [
+    3.4,
+    3.4
+   ],
+   "8": [
+    3.4,
+    3.4
+   ],
+   "10": [
+    3.4,
+    3.4
+   ],
+   "12": [
+    3.4,
+    3.4
+   ],
+   "14": [
+    3.4,
+    3.4
+   ]
+  },
+  "wood over the metal corner: least, at x": [
+   1.33,
+   -311.0
+  ]
+ },
+ "new": {
+  "handle metal to upper wood": {
+   "stations": 26,
+   "kink at the seam, deg: most, mean, middle value": [
+    0.02,
+    0.01,
+    0.01
+   ],
+   "turn from one side to the other, deg: most, mean": [
+    0.98,
+    0.57
+   ],
+   "step mm: most, mean": [
+    0.002,
+    0.001
+   ],
+   "most turn at": [
+    -293.0,
+    17.0,
+    -2.8
+   ]
+  },
+  "bow piece to upper wood": {
+   "stations": 13,
+   "kink at the seam, deg: most, mean, middle value": [
+    0.19,
+    0.07,
+    0.05
+   ],
+   "turn from one side to the other, deg: most, mean": [
+    1.05,
+    0.8
+   ],
+   "step mm: most, mean": [
+    0.004,
+    0.001
+   ],
+   "most turn at": [
+    -312.9,
+    23.0,
+    6.9
+   ]
+  },
+  "bow piece to handle metal": {
+   "stations": 11,
+   "kink at the seam, deg: most, mean, middle value": [
+    12.52,
+    1.22,
+    0.11
+   ],
+   "turn from one side to the other, deg: most, mean": [
+    11.79,
+    1.85
+   ],
+   "step mm: most, mean": [
+    0.044,
+    0.008
+   ],
+   "most turn at": [
+    -314.0,
+    10.7,
+    4.7
+   ]
+  },
+  "along the handle, at heights across: reversals of slope, range deg": {
+   "10": [
+    1,
+    34.7
+   ],
+   "11": [
+    1,
+    33.1
+   ],
+   "12": [
+    1,
+    31.3
+   ],
+   "13": [
+    1,
+    29.4
+   ],
+   "14": [
+    1,
+    27.4
+   ],
+   "15": [
+    1,
+    25.2
+   ],
+   "16": [
+    1,
+    22.8
+   ],
+   "17": [
+    1,
+    20.2
+   ],
+   "18": [
+    2,
+    11.5
+   ]
+  },
+  "wood, back wall in y: share on the seats": 0.94,
+  "wood left over hollows: least, at x, z, 5 %": [
+   3.47,
+   -312.5,
+   6.8,
+   3.55
+  ],
+  "wood by height z: least, mean thickness": {
+   "-2": [
+    0.08,
+    3.92
+   ],
+   "0": [
+    0.21,
+    4.52
+   ],
+   "2": [
+    0.06,
+    5.07
+   ],
+   "4": [
+    0.42,
+    5.29
+   ],
+   "6": [
+    3.46,
+    3.67
+   ],
+   "8": [
+    3.5,
+    3.5
+   ],
+   "10": [
+    3.5,
+    3.5
+   ],
+   "12": [
+    3.5,
+    3.5
+   ],
+   "14": [
+    3.5,
+    3.5
+   ]
+  },
+  "wood over the metal corner: least, at x": [
+   1.4,
+   -312.0
+  ]
+ },
+ "HandleCheekLeft: straight through along the width, first wall": {
+  "spots both have": 3587,
+  "only today": 29,
+  "only new": 8,
+  "thinnest today, 1 % and 5 % of spots": [
+   0.76,
+   2.74
+  ],
+  "thinnest new, 1 % and 5 %": [
+   0.81,
+   2.68
+  ],
+  "most lost": [
+   -3.08,
+   "at x, z",
+   -313.5,
+   4.8,
+   "today, new",
+   3.7,
+   0.62
+  ],
+  "thinnest where over 0.2 was lost": [
+   0.09,
+   "today",
+   0.37,
+   "at x, z",
+   -292.5,
+   -3.0
+  ]
+ },
+ "HandleLeft: straight through along the width, first wall": {
+  "spots both have": 6800,
+  "only today": 1,
+  "only new": 8,
+  "thinnest today, 1 % and 5 % of spots": [
+   2.41,
+   3.1
+  ],
+  "thinnest new, 1 % and 5 %": [
+   2.4,
+   2.96
+  ],
+  "most lost": [
+   -5.5,
+   "at x, z",
+   -310.5,
+   4.0,
+   "today, new",
+   6.6,
+   1.1
+  ],
+  "thinnest where over 0.2 was lost": [
+   0.0,
+   "today",
+   1.79,
+   "at x, z",
+   -313.5,
+   4.5
+  ]
+ }
+}
