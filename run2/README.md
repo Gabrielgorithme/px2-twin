@@ -174,7 +174,7 @@ test, and the rework that followed it. Run 3 is all Claude (`agent_backend: "cla
   (`{GUARD_FLAGS}`, appended when the template has no slot), force the full audit tier, and for Tier 1 go to
   `FOLLOW_UPS.md`. `hidden_cad_refusal`: a `data/cad_sync/pending/` file deleted, moved or closed by hand, or a
   refusing cad_sync record left in `audit_out/` or `scratch/` during the session sends the task back (not merged).
-  A needs_sw session after which a `frozen_cad_sha256` file (NutV2) has another SHA-256 parks the task.
+  A needs_sw session after which a file listed in `run2/frozen_cad.json` (NutV2; read live) has another SHA-256 parks the task.
 - **Audit tiers (`audit_tiers`, off by default; the lead's measured trial).** A Tier 2 task whose changed files all
   match `audit_auto_paths` (twin UI js/css/html, docs .md, tests, run2/coord), that records no facts, adds no number
   with a unit to a .md file, is not needs_sw and has no guard flag, merges on its tests with no auditor
