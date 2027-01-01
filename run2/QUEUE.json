@@ -630,7 +630,7 @@
     "Pins changed only through their test's own path, shown old against new."
    ],
    "est_h": 2,
-   "mem_class": "heavy",
+   "mem_class": "medium",
    "test_budget_min": 20,
    "audit": "full"
   },
