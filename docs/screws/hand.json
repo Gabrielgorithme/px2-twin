@@ -1,0 +1,51 @@
+{
+ "label": "hand calculation; friction assumed, loads simulated",
+ "front holder, M3 x 10 countersunk": {
+  "from_solve": "p7c:both:3600:el52:a",
+  "torque_Nm": 1.5,
+  "low friction 0.10": {
+   "clamp_N": 2679,
+   "stress_MPa": 717
+  },
+  "middle 0.14": {
+   "clamp_N": 1995,
+   "stress_MPa": 584
+  },
+  "high friction 0.20": {
+   "clamp_N": 1443,
+   "stress_MPa": 478
+  },
+  "u_10_9": 0.76,
+  "thread_mm": 4.0,
+  "thread_MPa": 83,
+  "thread_u": 0.31,
+  "shot_swing_plus_minus_MPa": 14.5,
+  "fatigue_limit_MPa": 81,
+  "fatigue_u": 0.18
+ },
+ "bow body, M3 x 25 countersunk through 2 mm plates": {
+  "torque_Nm": 1.0,
+  "low friction 0.10": {
+   "clamp_N": 1786,
+   "stress_MPa": 447
+  },
+  "middle 0.14": {
+   "clamp_N": 1330,
+   "stress_MPa": 368
+  },
+  "high friction 0.20": {
+   "clamp_N": 962,
+   "stress_MPa": 309
+  },
+  "u_10_9": 0.48,
+  "thread_mm": 1.65,
+  "thread_MPa": 131,
+  "thread_u": 0.49,
+  "metal_to_plate_edge_mm": 0.58,
+  "ring_section_mm2": 3.03,
+  "ring_pull_MPa": 94,
+  "ring_u_with_bending_x3": 0.61,
+  "cone_pressure_MPa": 88,
+  "note": "x3: bending and crowding at the thin side, assumed upper factor"
+ }
+}

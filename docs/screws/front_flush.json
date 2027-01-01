@@ -1,0 +1,2132 @@
+{
+ "m3r:both:2000:el52:c": {
+  "key": "FS_fab343e2fb1d22ec",
+  "label": "simulated",
+  "nodes": 24192,
+  "material": "7075",
+  "yield_MPa": 460.0,
+  "steps": [
+   {
+    "limb_mm": 0.0,
+    "push_N": 0,
+    "zones": {
+     "hole wall": {
+      "MPa": 101.6,
+      "u": 0.221,
+      "at": [
+       0.0,
+       5.6,
+       -0.4
+      ]
+     },
+     "seat corner": {
+      "MPa": 4.3,
+      "u": 0.009,
+      "at": [
+       5.86,
+       5.61,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 2.2,
+      "u": 0.005,
+      "at": [
+       10.21,
+       8.38,
+       0.71
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 101.6,
+      "u": 0.221,
+      "at": [
+       0.0,
+       5.6,
+       -0.4
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 101.6,
+      "u": 0.221,
+      "at": [
+       0.0,
+       5.6,
+       -0.4
+      ]
+     },
+     "stud recess": {
+      "MPa": 1.0,
+      "u": 0.002,
+      "at": [
+       16.45,
+       0.0,
+       -0.2
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 1103,
+     "side_N": -520,
+     "clamp_under_holder_N": 1103,
+     "shank_MPa_with_bending": 262.7
+    },
+    "arm_tip_moves_mm": 0.0009,
+    "edge_lifts_mm": -0.0004
+   },
+   {
+    "limb_mm": 0.87,
+    "push_N": 575,
+    "zones": {
+     "hole wall": {
+      "MPa": 341.4,
+      "u": 0.742,
+      "at": [
+       0.0,
+       2.4,
+       2.23
+      ]
+     },
+     "seat corner": {
+      "MPa": 151.2,
+      "u": 0.329,
+      "at": [
+       6.25,
+       7.92,
+       2.51
+      ]
+     },
+     "arm corner": {
+      "MPa": 306.1,
+      "u": 0.665,
+      "at": [
+       10.05,
+       0.0,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 227.9,
+      "u": 0.495,
+      "at": [
+       0.0,
+       0.8,
+       -2.0
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 341.4,
+      "u": 0.742,
+      "at": [
+       0.0,
+       2.4,
+       2.23
+      ]
+     },
+     "stud recess": {
+      "MPa": 84.5,
+      "u": 0.184,
+      "at": [
+       17.76,
+       1.53,
+       0.4
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 1254,
+     "side_N": -1304,
+     "clamp_under_holder_N": 679,
+     "shank_MPa_with_bending": 357.1
+    },
+    "arm_tip_moves_mm": 0.2941,
+    "edge_lifts_mm": 0.0212
+   },
+   {
+    "limb_mm": 1.1,
+    "push_N": 753,
+    "zones": {
+     "hole wall": {
+      "MPa": 458.7,
+      "u": 0.997,
+      "at": [
+       -0.0,
+       2.4,
+       2.5
+      ]
+     },
+     "seat corner": {
+      "MPa": 197.3,
+      "u": 0.429,
+      "at": [
+       6.25,
+       7.92,
+       2.51
+      ]
+     },
+     "arm corner": {
+      "MPa": 398.2,
+      "u": 0.866,
+      "at": [
+       10.05,
+       0.0,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 312.5,
+      "u": 0.679,
+      "at": [
+       0.0,
+       0.8,
+       -2.0
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 458.7,
+      "u": 0.997,
+      "at": [
+       -0.0,
+       2.4,
+       2.5
+      ]
+     },
+     "stud recess": {
+      "MPa": 109.4,
+      "u": 0.238,
+      "at": [
+       17.76,
+       1.53,
+       0.4
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 1367,
+     "side_N": -1494,
+     "clamp_under_holder_N": 615,
+     "shank_MPa_with_bending": 407.9
+    },
+    "arm_tip_moves_mm": 0.3872,
+    "edge_lifts_mm": 0.029
+   }
+  ]
+ },
+ "m3r:both:2000:el52:a": {
+  "key": "FS_22fd7c2be850f20f",
+  "label": "simulated",
+  "nodes": 35999,
+  "material": "7075",
+  "yield_MPa": 460.0,
+  "steps": [
+   {
+    "limb_mm": 0.0,
+    "push_N": 0,
+    "zones": {
+     "hole wall": {
+      "MPa": 128.1,
+      "u": 0.278,
+      "at": [
+       0.25,
+       2.42,
+       -0.4
+      ]
+     },
+     "seat corner": {
+      "MPa": 4.6,
+      "u": 0.01,
+      "at": [
+       5.76,
+       5.16,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 2.2,
+      "u": 0.005,
+      "at": [
+       10.21,
+       8.4,
+       0.71
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 128.1,
+      "u": 0.278,
+      "at": [
+       0.25,
+       2.42,
+       -0.4
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 128.1,
+      "u": 0.278,
+      "at": [
+       0.25,
+       2.42,
+       -0.4
+      ]
+     },
+     "stud recess": {
+      "MPa": 1.0,
+      "u": 0.002,
+      "at": [
+       16.45,
+       0.0,
+       -0.2
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 1120,
+     "side_N": -528,
+     "clamp_under_holder_N": 1120,
+     "shank_MPa_with_bending": 261.1
+    },
+    "arm_tip_moves_mm": 0.0011,
+    "edge_lifts_mm": -0.0004
+   },
+   {
+    "limb_mm": 0.87,
+    "push_N": 574,
+    "zones": {
+     "hole wall": {
+      "MPa": 343.9,
+      "u": 0.748,
+      "at": [
+       0.0,
+       2.4,
+       2.27
+      ]
+     },
+     "seat corner": {
+      "MPa": 143.8,
+      "u": 0.313,
+      "at": [
+       6.15,
+       7.44,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 307.8,
+      "u": 0.669,
+      "at": [
+       10.05,
+       0.0,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 227.2,
+      "u": 0.494,
+      "at": [
+       0.0,
+       0.8,
+       -2.0
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 343.9,
+      "u": 0.748,
+      "at": [
+       0.0,
+       2.4,
+       2.27
+      ]
+     },
+     "stud recess": {
+      "MPa": 82.6,
+      "u": 0.18,
+      "at": [
+       17.17,
+       2.57,
+       -2.0
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 1259,
+     "side_N": -1315,
+     "clamp_under_holder_N": 684,
+     "shank_MPa_with_bending": 358.7
+    },
+    "arm_tip_moves_mm": 0.2941,
+    "edge_lifts_mm": 0.0215
+   },
+   {
+    "limb_mm": 1.1,
+    "push_N": 751,
+    "zones": {
+     "hole wall": {
+      "MPa": 462.3,
+      "u": 1.005,
+      "at": [
+       0.0,
+       2.4,
+       2.27
+      ]
+     },
+     "seat corner": {
+      "MPa": 187.5,
+      "u": 0.408,
+      "at": [
+       6.15,
+       7.44,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 400.5,
+      "u": 0.871,
+      "at": [
+       10.05,
+       0.0,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 312.1,
+      "u": 0.679,
+      "at": [
+       0.0,
+       0.8,
+       -2.0
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 462.3,
+      "u": 1.005,
+      "at": [
+       0.0,
+       2.4,
+       2.27
+      ]
+     },
+     "stud recess": {
+      "MPa": 107.5,
+      "u": 0.234,
+      "at": [
+       17.17,
+       2.57,
+       -2.0
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 1369,
+     "side_N": -1502,
+     "clamp_under_holder_N": 618,
+     "shank_MPa_with_bending": 409.2
+    },
+    "arm_tip_moves_mm": 0.3872,
+    "edge_lifts_mm": 0.0293
+   }
+  ]
+ },
+ "m3r:both:3600:el52:c": {
+  "key": "FS_a6cec5ad69fc1c39",
+  "label": "simulated",
+  "nodes": 24225,
+  "material": "7075",
+  "yield_MPa": 460.0,
+  "steps": [
+   {
+    "limb_mm": 0.0,
+    "push_N": 0,
+    "zones": {
+     "hole wall": {
+      "MPa": 192.4,
+      "u": 0.418,
+      "at": [
+       0.89,
+       5.33,
+       -0.4
+      ]
+     },
+     "seat corner": {
+      "MPa": 7.9,
+      "u": 0.017,
+      "at": [
+       5.86,
+       5.61,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 4.0,
+      "u": 0.009,
+      "at": [
+       10.21,
+       8.38,
+       0.71
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 192.4,
+      "u": 0.418,
+      "at": [
+       0.89,
+       5.33,
+       -0.4
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 192.4,
+      "u": 0.418,
+      "at": [
+       0.89,
+       5.33,
+       -0.4
+      ]
+     },
+     "stud recess": {
+      "MPa": 1.8,
+      "u": 0.004,
+      "at": [
+       16.45,
+       0.0,
+       -0.2
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2000,
+     "side_N": -944,
+     "clamp_under_holder_N": 2000,
+     "shank_MPa_with_bending": 477.3
+    },
+    "arm_tip_moves_mm": 0.0012,
+    "edge_lifts_mm": -0.0011
+   },
+   {
+    "limb_mm": 0.87,
+    "push_N": 581,
+    "zones": {
+     "hole wall": {
+      "MPa": 321.6,
+      "u": 0.699,
+      "at": [
+       0.0,
+       2.4,
+       2.23
+      ]
+     },
+     "seat corner": {
+      "MPa": 152.3,
+      "u": 0.331,
+      "at": [
+       6.25,
+       7.92,
+       2.51
+      ]
+     },
+     "arm corner": {
+      "MPa": 313.5,
+      "u": 0.682,
+      "at": [
+       10.05,
+       0.0,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 191.4,
+      "u": 0.416,
+      "at": [
+       0.0,
+       0.8,
+       -2.0
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 321.6,
+      "u": 0.699,
+      "at": [
+       0.0,
+       2.4,
+       2.23
+      ]
+     },
+     "stud recess": {
+      "MPa": 86.4,
+      "u": 0.188,
+      "at": [
+       17.76,
+       1.53,
+       0.4
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2037,
+     "side_N": -1834,
+     "clamp_under_holder_N": 1456,
+     "shank_MPa_with_bending": 533.5
+    },
+    "arm_tip_moves_mm": 0.2872,
+    "edge_lifts_mm": 0.0183
+   },
+   {
+    "limb_mm": 1.1,
+    "push_N": 759,
+    "zones": {
+     "hole wall": {
+      "MPa": 430.8,
+      "u": 0.937,
+      "at": [
+       0.0,
+       2.4,
+       2.23
+      ]
+     },
+     "seat corner": {
+      "MPa": 198.7,
+      "u": 0.432,
+      "at": [
+       6.25,
+       7.92,
+       2.51
+      ]
+     },
+     "arm corner": {
+      "MPa": 407.2,
+      "u": 0.885,
+      "at": [
+       10.05,
+       0.0,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 270.9,
+      "u": 0.589,
+      "at": [
+       0.0,
+       0.8,
+       -2.0
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 430.8,
+      "u": 0.937,
+      "at": [
+       0.0,
+       2.4,
+       2.23
+      ]
+     },
+     "stud recess": {
+      "MPa": 111.6,
+      "u": 0.243,
+      "at": [
+       17.76,
+       1.53,
+       0.4
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2110,
+     "side_N": -2068,
+     "clamp_under_holder_N": 1351,
+     "shank_MPa_with_bending": 571.6
+    },
+    "arm_tip_moves_mm": 0.3796,
+    "edge_lifts_mm": 0.0257
+   }
+  ]
+ },
+ "p65r:both:3600:el52:c": {
+  "key": "FS_6ec7ba6a17cd5606",
+  "label": "simulated",
+  "nodes": 24638,
+  "material": "7075",
+  "yield_MPa": 460.0,
+  "steps": [
+   {
+    "limb_mm": 0.0,
+    "push_N": 0,
+    "zones": {
+     "hole wall": {
+      "MPa": 203.9,
+      "u": 0.443,
+      "at": [
+       0.89,
+       2.67,
+       -0.9
+      ]
+     },
+     "seat corner": {
+      "MPa": 8.9,
+      "u": 0.019,
+      "at": [
+       5.86,
+       5.44,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 4.0,
+      "u": 0.009,
+      "at": [
+       10.21,
+       8.38,
+       0.71
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 203.9,
+      "u": 0.443,
+      "at": [
+       0.89,
+       2.67,
+       -0.9
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 203.9,
+      "u": 0.443,
+      "at": [
+       0.89,
+       2.67,
+       -0.9
+      ]
+     },
+     "stud recess": {
+      "MPa": 1.8,
+      "u": 0.004,
+      "at": [
+       16.45,
+       0.0,
+       0.28
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2111,
+     "side_N": -998,
+     "clamp_under_holder_N": 2111,
+     "shank_MPa_with_bending": 500.3
+    },
+    "arm_tip_moves_mm": 0.0007,
+    "edge_lifts_mm": -0.0013
+   },
+   {
+    "limb_mm": 0.87,
+    "push_N": 617,
+    "zones": {
+     "hole wall": {
+      "MPa": 280.8,
+      "u": 0.61,
+      "at": [
+       0.0,
+       2.4,
+       1.86
+      ]
+     },
+     "seat corner": {
+      "MPa": 129.7,
+      "u": 0.282,
+      "at": [
+       6.22,
+       8.42,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 264.1,
+      "u": 0.574,
+      "at": [
+       10.05,
+       0.0,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 201.9,
+      "u": 0.439,
+      "at": [
+       1.84,
+       4.59,
+       -1.23
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 280.8,
+      "u": 0.61,
+      "at": [
+       0.0,
+       2.4,
+       1.86
+      ]
+     },
+     "stud recess": {
+      "MPa": 72.0,
+      "u": 0.157,
+      "at": [
+       17.17,
+       2.57,
+       -2.5
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2142,
+     "side_N": -1852,
+     "clamp_under_holder_N": 1525,
+     "shank_MPa_with_bending": 546.4
+    },
+    "arm_tip_moves_mm": 0.2129,
+    "edge_lifts_mm": 0.0142
+   },
+   {
+    "limb_mm": 1.1,
+    "push_N": 809,
+    "zones": {
+     "hole wall": {
+      "MPa": 376.9,
+      "u": 0.819,
+      "at": [
+       0.0,
+       2.4,
+       2.18
+      ]
+     },
+     "seat corner": {
+      "MPa": 170.8,
+      "u": 0.371,
+      "at": [
+       6.22,
+       8.42,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 344.2,
+      "u": 0.748,
+      "at": [
+       10.05,
+       0.0,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 235.0,
+      "u": 0.511,
+      "at": [
+       0.0,
+       0.8,
+       -2.5
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 376.9,
+      "u": 0.819,
+      "at": [
+       0.0,
+       2.4,
+       2.18
+      ]
+     },
+     "stud recess": {
+      "MPa": 94.2,
+      "u": 0.205,
+      "at": [
+       17.17,
+       2.57,
+       -2.5
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2203,
+     "side_N": -2082,
+     "clamp_under_holder_N": 1394,
+     "shank_MPa_with_bending": 577.4
+    },
+    "arm_tip_moves_mm": 0.2834,
+    "edge_lifts_mm": 0.0204
+   }
+  ]
+ },
+ "p7c:both:2600:el52:c": {
+  "key": "FS_537d3c54694cdba0",
+  "label": "simulated",
+  "nodes": 25378,
+  "material": "7075",
+  "yield_MPa": 460.0,
+  "steps": [
+   {
+    "limb_mm": 0.0,
+    "push_N": 0,
+    "zones": {
+     "hole wall": {
+      "MPa": 156.7,
+      "u": 0.341,
+      "at": [
+       1.13,
+       5.13,
+       -1.4
+      ]
+     },
+     "seat corner": {
+      "MPa": 7.2,
+      "u": 0.016,
+      "at": [
+       5.86,
+       5.44,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 2.8,
+      "u": 0.006,
+      "at": [
+       10.21,
+       8.38,
+       0.71
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 156.7,
+      "u": 0.341,
+      "at": [
+       1.13,
+       5.13,
+       -1.4
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 156.7,
+      "u": 0.341,
+      "at": [
+       1.13,
+       5.13,
+       -1.4
+      ]
+     },
+     "stud recess": {
+      "MPa": 1.2,
+      "u": 0.003,
+      "at": [
+       16.45,
+       0.0,
+       -0.32
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 1585,
+     "side_N": -750,
+     "clamp_under_holder_N": 1585,
+     "shank_MPa_with_bending": 370.9
+    },
+    "arm_tip_moves_mm": 0.0004,
+    "edge_lifts_mm": -0.0009
+   },
+   {
+    "limb_mm": 0.87,
+    "push_N": 641,
+    "zones": {
+     "hole wall": {
+      "MPa": 252.0,
+      "u": 0.548,
+      "at": [
+       0.0,
+       2.4,
+       1.89
+      ]
+     },
+     "seat corner": {
+      "MPa": 111.3,
+      "u": 0.242,
+      "at": [
+       6.26,
+       7.06,
+       2.51
+      ]
+     },
+     "arm corner": {
+      "MPa": 223.2,
+      "u": 0.485,
+      "at": [
+       10.05,
+       5.78,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 161.0,
+      "u": 0.35,
+      "at": [
+       1.81,
+       3.62,
+       -1.65
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 252.0,
+      "u": 0.548,
+      "at": [
+       0.0,
+       2.4,
+       1.89
+      ]
+     },
+     "stud recess": {
+      "MPa": 68.6,
+      "u": 0.149,
+      "at": [
+       17.76,
+       1.53,
+       0.4
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 1652,
+     "side_N": -1516,
+     "clamp_under_holder_N": 1012,
+     "shank_MPa_with_bending": 405.7
+    },
+    "arm_tip_moves_mm": 0.1641,
+    "edge_lifts_mm": 0.0127
+   },
+   {
+    "limb_mm": 1.1,
+    "push_N": 842,
+    "zones": {
+     "hole wall": {
+      "MPa": 343.2,
+      "u": 0.746,
+      "at": [
+       0.0,
+       2.4,
+       2.2
+      ]
+     },
+     "seat corner": {
+      "MPa": 145.7,
+      "u": 0.317,
+      "at": [
+       6.22,
+       8.42,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 292.8,
+      "u": 0.637,
+      "at": [
+       10.05,
+       5.78,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 216.9,
+      "u": 0.472,
+      "at": [
+       0.0,
+       0.8,
+       -3.0
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 343.2,
+      "u": 0.746,
+      "at": [
+       0.0,
+       2.4,
+       2.2
+      ]
+     },
+     "stud recess": {
+      "MPa": 89.3,
+      "u": 0.194,
+      "at": [
+       17.76,
+       1.53,
+       0.4
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 1723,
+     "side_N": -1710,
+     "clamp_under_holder_N": 881,
+     "shank_MPa_with_bending": 437.1
+    },
+    "arm_tip_moves_mm": 0.2192,
+    "edge_lifts_mm": 0.018
+   }
+  ]
+ },
+ "p7c:both:3600:el52:a": {
+  "key": "FS_9dcb224976c58c28",
+  "label": "simulated",
+  "nodes": 38709,
+  "material": "7075",
+  "yield_MPa": 460.0,
+  "steps": [
+   {
+    "limb_mm": 0.0,
+    "push_N": 0,
+    "zones": {
+     "hole wall": {
+      "MPa": 252.6,
+      "u": 0.549,
+      "at": [
+       1.13,
+       5.13,
+       -1.4
+      ]
+     },
+     "seat corner": {
+      "MPa": 10.2,
+      "u": 0.022,
+      "at": [
+       5.8,
+       5.02,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 4.0,
+      "u": 0.009,
+      "at": [
+       10.21,
+       8.4,
+       0.71
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 252.6,
+      "u": 0.549,
+      "at": [
+       1.13,
+       5.13,
+       -1.4
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 252.6,
+      "u": 0.549,
+      "at": [
+       1.13,
+       5.13,
+       -1.4
+      ]
+     },
+     "stud recess": {
+      "MPa": 1.6,
+      "u": 0.003,
+      "at": [
+       16.45,
+       0.0,
+       -0.67
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2233,
+     "side_N": -1057,
+     "clamp_under_holder_N": 2233,
+     "shank_MPa_with_bending": 523.6
+    },
+    "arm_tip_moves_mm": 0.0005,
+    "edge_lifts_mm": -0.0015
+   },
+   {
+    "limb_mm": 0.87,
+    "push_N": 643,
+    "zones": {
+     "hole wall": {
+      "MPa": 249.9,
+      "u": 0.543,
+      "at": [
+       0.0,
+       2.4,
+       2.05
+      ]
+     },
+     "seat corner": {
+      "MPa": 112.2,
+      "u": 0.244,
+      "at": [
+       6.26,
+       6.75,
+       2.51
+      ]
+     },
+     "arm corner": {
+      "MPa": 221.2,
+      "u": 0.481,
+      "at": [
+       10.05,
+       0.0,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 222.6,
+      "u": 0.484,
+      "at": [
+       1.66,
+       4.38,
+       -1.5
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 249.9,
+      "u": 0.543,
+      "at": [
+       0.0,
+       2.4,
+       2.05
+      ]
+     },
+     "stud recess": {
+      "MPa": 65.2,
+      "u": 0.142,
+      "at": [
+       17.26,
+       1.36,
+       0.45
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2254,
+     "side_N": -1873,
+     "clamp_under_holder_N": 1611,
+     "shank_MPa_with_bending": 569.8
+    },
+    "arm_tip_moves_mm": 0.1607,
+    "edge_lifts_mm": 0.0112
+   },
+   {
+    "limb_mm": 1.1,
+    "push_N": 844,
+    "zones": {
+     "hole wall": {
+      "MPa": 334.0,
+      "u": 0.726,
+      "at": [
+       0.14,
+       2.41,
+       2.12
+      ]
+     },
+     "seat corner": {
+      "MPa": 145.8,
+      "u": 0.317,
+      "at": [
+       6.26,
+       6.75,
+       2.51
+      ]
+     },
+     "arm corner": {
+      "MPa": 288.9,
+      "u": 0.628,
+      "at": [
+       10.05,
+       0.0,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 227.1,
+      "u": 0.494,
+      "at": [
+       1.66,
+       4.38,
+       -1.5
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 334.0,
+      "u": 0.726,
+      "at": [
+       0.14,
+       2.41,
+       2.12
+      ]
+     },
+     "stud recess": {
+      "MPa": 84.9,
+      "u": 0.185,
+      "at": [
+       17.26,
+       1.36,
+       0.45
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2302,
+     "side_N": -2101,
+     "clamp_under_holder_N": 1458,
+     "shank_MPa_with_bending": 598.8
+    },
+    "arm_tip_moves_mm": 0.2149,
+    "edge_lifts_mm": 0.0162
+   }
+  ]
+ },
+ "p7c:both:3600:el52:c": {
+  "key": "FS_51856966ebe8c1b5",
+  "label": "simulated",
+  "nodes": 24957,
+  "material": "7075",
+  "yield_MPa": 460.0,
+  "steps": [
+   {
+    "limb_mm": 0.0,
+    "push_N": 0,
+    "zones": {
+     "hole wall": {
+      "MPa": 221.9,
+      "u": 0.482,
+      "at": [
+       1.13,
+       5.13,
+       -1.4
+      ]
+     },
+     "seat corner": {
+      "MPa": 9.9,
+      "u": 0.021,
+      "at": [
+       5.86,
+       4.93,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 3.9,
+      "u": 0.008,
+      "at": [
+       10.21,
+       8.38,
+       0.71
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 221.9,
+      "u": 0.482,
+      "at": [
+       1.13,
+       5.13,
+       -1.4
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 221.9,
+      "u": 0.482,
+      "at": [
+       1.13,
+       5.13,
+       -1.4
+      ]
+     },
+     "stud recess": {
+      "MPa": 1.7,
+      "u": 0.004,
+      "at": [
+       16.45,
+       0.0,
+       -0.32
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2201,
+     "side_N": -1042,
+     "clamp_under_holder_N": 2200,
+     "shank_MPa_with_bending": 514.9
+    },
+    "arm_tip_moves_mm": 0.0003,
+    "edge_lifts_mm": -0.0015
+   },
+   {
+    "limb_mm": 0.87,
+    "push_N": 644,
+    "zones": {
+     "hole wall": {
+      "MPa": 248.2,
+      "u": 0.54,
+      "at": [
+       0.0,
+       2.4,
+       1.89
+      ]
+     },
+     "seat corner": {
+      "MPa": 113.7,
+      "u": 0.247,
+      "at": [
+       6.22,
+       8.25,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 220.8,
+      "u": 0.48,
+      "at": [
+       10.05,
+       0.0,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 186.3,
+      "u": 0.405,
+      "at": [
+       1.13,
+       5.13,
+       -1.4
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 248.2,
+      "u": 0.54,
+      "at": [
+       0.0,
+       2.4,
+       1.89
+      ]
+     },
+     "stud recess": {
+      "MPa": 69.1,
+      "u": 0.15,
+      "at": [
+       17.76,
+       1.53,
+       0.4
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2229,
+     "side_N": -1845,
+     "clamp_under_holder_N": 1585,
+     "shank_MPa_with_bending": 531.5
+    },
+    "arm_tip_moves_mm": 0.1605,
+    "edge_lifts_mm": 0.011
+   },
+   {
+    "limb_mm": 1.1,
+    "push_N": 846,
+    "zones": {
+     "hole wall": {
+      "MPa": 330.0,
+      "u": 0.717,
+      "at": [
+       0.0,
+       2.4,
+       1.89
+      ]
+     },
+     "seat corner": {
+      "MPa": 149.8,
+      "u": 0.326,
+      "at": [
+       6.22,
+       8.25,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 288.5,
+      "u": 0.627,
+      "at": [
+       10.05,
+       0.0,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 202.6,
+      "u": 0.44,
+      "at": [
+       0.0,
+       0.8,
+       -3.0
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 330.0,
+      "u": 0.717,
+      "at": [
+       0.0,
+       2.4,
+       1.89
+      ]
+     },
+     "stud recess": {
+      "MPa": 89.9,
+      "u": 0.196,
+      "at": [
+       17.76,
+       1.53,
+       0.4
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2279,
+     "side_N": -2071,
+     "clamp_under_holder_N": 1433,
+     "shank_MPa_with_bending": 556.4
+    },
+    "arm_tip_moves_mm": 0.2149,
+    "edge_lifts_mm": 0.0161
+   }
+  ]
+ },
+ "p7r:both:2600:el52:c": {
+  "key": "FS_b539c82abea96b48",
+  "label": "simulated",
+  "nodes": 25243,
+  "material": "7075",
+  "yield_MPa": 460.0,
+  "steps": [
+   {
+    "limb_mm": 0.0,
+    "push_N": 0,
+    "zones": {
+     "hole wall": {
+      "MPa": 149.4,
+      "u": 0.325,
+      "at": [
+       1.33,
+       4.89,
+       -1.4
+      ]
+     },
+     "seat corner": {
+      "MPa": 7.1,
+      "u": 0.016,
+      "at": [
+       5.86,
+       4.93,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 2.8,
+      "u": 0.006,
+      "at": [
+       10.21,
+       8.38,
+       0.71
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 149.4,
+      "u": 0.325,
+      "at": [
+       1.33,
+       4.89,
+       -1.4
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 149.4,
+      "u": 0.325,
+      "at": [
+       1.33,
+       4.89,
+       -1.4
+      ]
+     },
+     "stud recess": {
+      "MPa": 1.3,
+      "u": 0.003,
+      "at": [
+       16.45,
+       0.0,
+       0.33
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 1585,
+     "side_N": -750,
+     "clamp_under_holder_N": 1584,
+     "shank_MPa_with_bending": 370.5
+    },
+    "arm_tip_moves_mm": 0.0004,
+    "edge_lifts_mm": -0.001
+   },
+   {
+    "limb_mm": 0.87,
+    "push_N": 641,
+    "zones": {
+     "hole wall": {
+      "MPa": 251.9,
+      "u": 0.548,
+      "at": [
+       0.0,
+       2.4,
+       2.2
+      ]
+     },
+     "seat corner": {
+      "MPa": 111.0,
+      "u": 0.241,
+      "at": [
+       6.22,
+       0.08,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 220.0,
+      "u": 0.478,
+      "at": [
+       10.05,
+       0.0,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 155.6,
+      "u": 0.338,
+      "at": [
+       0.0,
+       0.8,
+       -3.0
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 251.9,
+      "u": 0.548,
+      "at": [
+       0.0,
+       2.4,
+       2.2
+      ]
+     },
+     "stud recess": {
+      "MPa": 66.3,
+      "u": 0.144,
+      "at": [
+       17.76,
+       1.53,
+       0.37
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 1652,
+     "side_N": -1516,
+     "clamp_under_holder_N": 1011,
+     "shank_MPa_with_bending": 405.5
+    },
+    "arm_tip_moves_mm": 0.1644,
+    "edge_lifts_mm": 0.0126
+   },
+   {
+    "limb_mm": 1.1,
+    "push_N": 842,
+    "zones": {
+     "hole wall": {
+      "MPa": 343.5,
+      "u": 0.747,
+      "at": [
+       0.0,
+       2.4,
+       2.2
+      ]
+     },
+     "seat corner": {
+      "MPa": 145.9,
+      "u": 0.317,
+      "at": [
+       6.22,
+       0.08,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 287.8,
+      "u": 0.626,
+      "at": [
+       10.05,
+       0.0,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 218.7,
+      "u": 0.475,
+      "at": [
+       0.0,
+       0.8,
+       -3.0
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 343.5,
+      "u": 0.747,
+      "at": [
+       0.0,
+       2.4,
+       2.2
+      ]
+     },
+     "stud recess": {
+      "MPa": 86.4,
+      "u": 0.188,
+      "at": [
+       17.76,
+       1.53,
+       0.37
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 1723,
+     "side_N": -1709,
+     "clamp_under_holder_N": 881,
+     "shank_MPa_with_bending": 437.0
+    },
+    "arm_tip_moves_mm": 0.2195,
+    "edge_lifts_mm": 0.0179
+   }
+  ]
+ },
+ "p7r:both:3600:el52:a": {
+  "key": "FS_9e12b49cbc3a3a92",
+  "label": "simulated",
+  "nodes": 38245,
+  "material": "7075",
+  "yield_MPa": 460.0,
+  "steps": [
+   {
+    "limb_mm": 0.0,
+    "push_N": 0,
+    "zones": {
+     "hole wall": {
+      "MPa": 253.1,
+      "u": 0.55,
+      "at": [
+       0.25,
+       2.42,
+       -1.4
+      ]
+     },
+     "seat corner": {
+      "MPa": 10.1,
+      "u": 0.022,
+      "at": [
+       5.78,
+       4.87,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 4.0,
+      "u": 0.009,
+      "at": [
+       10.21,
+       8.4,
+       0.71
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 253.1,
+      "u": 0.55,
+      "at": [
+       0.25,
+       2.42,
+       -1.4
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 253.1,
+      "u": 0.55,
+      "at": [
+       0.25,
+       2.42,
+       -1.4
+      ]
+     },
+     "stud recess": {
+      "MPa": 1.7,
+      "u": 0.004,
+      "at": [
+       16.45,
+       0.0,
+       0.33
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2233,
+     "side_N": -1055,
+     "clamp_under_holder_N": 2233,
+     "shank_MPa_with_bending": 524.3
+    },
+    "arm_tip_moves_mm": 0.0005,
+    "edge_lifts_mm": -0.0015
+   },
+   {
+    "limb_mm": 0.87,
+    "push_N": 642,
+    "zones": {
+     "hole wall": {
+      "MPa": 250.1,
+      "u": 0.544,
+      "at": [
+       0.0,
+       2.4,
+       2.05
+      ]
+     },
+     "seat corner": {
+      "MPa": 111.3,
+      "u": 0.242,
+      "at": [
+       6.15,
+       7.74,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 232.7,
+      "u": 0.506,
+      "at": [
+       10.06,
+       6.18,
+       0.76
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 221.0,
+      "u": 0.481,
+      "at": [
+       1.43,
+       4.73,
+       -1.4
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 250.1,
+      "u": 0.544,
+      "at": [
+       0.0,
+       2.4,
+       2.05
+      ]
+     },
+     "stud recess": {
+      "MPa": 63.1,
+      "u": 0.137,
+      "at": [
+       17.76,
+       1.53,
+       0.37
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2254,
+     "side_N": -1872,
+     "clamp_under_holder_N": 1612,
+     "shank_MPa_with_bending": 571.1
+    },
+    "arm_tip_moves_mm": 0.161,
+    "edge_lifts_mm": 0.0112
+   },
+   {
+    "limb_mm": 1.1,
+    "push_N": 844,
+    "zones": {
+     "hole wall": {
+      "MPa": 333.8,
+      "u": 0.726,
+      "at": [
+       0.0,
+       2.4,
+       2.05
+      ]
+     },
+     "seat corner": {
+      "MPa": 145.8,
+      "u": 0.317,
+      "at": [
+       6.15,
+       7.74,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 305.4,
+      "u": 0.664,
+      "at": [
+       10.06,
+       6.18,
+       0.76
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 216.7,
+      "u": 0.471,
+      "at": [
+       1.69,
+       4.14,
+       -1.5
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 333.8,
+      "u": 0.726,
+      "at": [
+       0.0,
+       2.4,
+       2.05
+      ]
+     },
+     "stud recess": {
+      "MPa": 82.0,
+      "u": 0.178,
+      "at": [
+       17.76,
+       1.53,
+       0.37
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2302,
+     "side_N": -2099,
+     "clamp_under_holder_N": 1458,
+     "shank_MPa_with_bending": 600.4
+    },
+    "arm_tip_moves_mm": 0.2153,
+    "edge_lifts_mm": 0.0162
+   }
+  ]
+ },
+ "p7r:both:3600:el52:c": {
+  "key": "FS_629a3a24f871f98f",
+  "label": "simulated",
+  "nodes": 25083,
+  "material": "7075",
+  "yield_MPa": 460.0,
+  "steps": [
+   {
+    "limb_mm": 0.0,
+    "push_N": 0,
+    "zones": {
+     "hole wall": {
+      "MPa": 208.5,
+      "u": 0.453,
+      "at": [
+       1.13,
+       5.13,
+       -1.4
+      ]
+     },
+     "seat corner": {
+      "MPa": 10.1,
+      "u": 0.022,
+      "at": [
+       6.15,
+       5.61,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 3.9,
+      "u": 0.008,
+      "at": [
+       10.21,
+       8.38,
+       0.71
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 208.5,
+      "u": 0.453,
+      "at": [
+       1.13,
+       5.13,
+       -1.4
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 208.5,
+      "u": 0.453,
+      "at": [
+       1.13,
+       5.13,
+       -1.4
+      ]
+     },
+     "stud recess": {
+      "MPa": 1.8,
+      "u": 0.004,
+      "at": [
+       16.45,
+       0.0,
+       0.33
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2202,
+     "side_N": -1043,
+     "clamp_under_holder_N": 2201,
+     "shank_MPa_with_bending": 515.1
+    },
+    "arm_tip_moves_mm": 0.0003,
+    "edge_lifts_mm": -0.0015
+   },
+   {
+    "limb_mm": 0.87,
+    "push_N": 643,
+    "zones": {
+     "hole wall": {
+      "MPa": 247.4,
+      "u": 0.538,
+      "at": [
+       0.0,
+       2.4,
+       1.89
+      ]
+     },
+     "seat corner": {
+      "MPa": 111.6,
+      "u": 0.243,
+      "at": [
+       6.15,
+       7.48,
+       2.5
+      ]
+     },
+     "arm corner": {
+      "MPa": 220.9,
+      "u": 0.48,
+      "at": [
+       10.05,
+       0.0,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 192.7,
+      "u": 0.419,
+      "at": [
+       1.71,
+       3.81,
+       -1.52
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 247.4,
+      "u": 0.538,
+      "at": [
+       0.0,
+       2.4,
+       1.89
+      ]
+     },
+     "stud recess": {
+      "MPa": 67.0,
+      "u": 0.146,
+      "at": [
+       17.76,
+       1.53,
+       0.37
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2229,
+     "side_N": -1847,
+     "clamp_under_holder_N": 1586,
+     "shank_MPa_with_bending": 531.5
+    },
+    "arm_tip_moves_mm": 0.1608,
+    "edge_lifts_mm": 0.011
+   },
+   {
+    "limb_mm": 1.1,
+    "push_N": 846,
+    "zones": {
+     "hole wall": {
+      "MPa": 328.7,
+      "u": 0.715,
+      "at": [
+       0.0,
+       2.4,
+       1.89
+      ]
+     },
+     "seat corner": {
+      "MPa": 146.8,
+      "u": 0.319,
+      "at": [
+       6.24,
+       8.38,
+       2.51
+      ]
+     },
+     "arm corner": {
+      "MPa": 288.6,
+      "u": 0.627,
+      "at": [
+       10.05,
+       0.0,
+       0.77
+      ]
+     },
+     "countersink and its edge": {
+      "MPa": 200.4,
+      "u": 0.436,
+      "at": [
+       1.92,
+       4.58,
+       -1.8
+      ]
+     },
+     "holder, everywhere": {
+      "MPa": 328.7,
+      "u": 0.715,
+      "at": [
+       0.0,
+       2.4,
+       1.89
+      ]
+     },
+     "stud recess": {
+      "MPa": 87.1,
+      "u": 0.189,
+      "at": [
+       17.76,
+       1.53,
+       0.37
+      ]
+     }
+    },
+    "screw": {
+     "pull_N": 2279,
+     "side_N": -2072,
+     "clamp_under_holder_N": 1434,
+     "shank_MPa_with_bending": 556.4
+    },
+    "arm_tip_moves_mm": 0.2153,
+    "edge_lifts_mm": 0.0161
+   }
+  ]
+ }
+}
