@@ -95,6 +95,7 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
   "Not responding" during an export or a rebuild a task is driving is usually just busy: wait first.
   `sw_watchdog.py` does all of this by itself (table above); by hand only when it reports SW_RESTART_FAILED, SW_MULTI
   or SW_HUNG_NOT_TOUCHED, or is not running.
+- **SolidWorks sits on the right display (Gabriel 2027-01-01, "also put it on the right display").** A restart opens it on the left one: move its main window and the Welcome window over.
 - Clear the selection before a STEP export, or only the selected item is written; check the exported volume.
 - **Signing off a CAD resync (12-22, both skipped once and each cost a merge):** after its audit passes and BEFORE its merge, on its branch:
   the handoff's `cad_sync accept` commands, `pending --close`, then copy the accepted read from `data/cad_sync/pending/<date>_<tag>.json` to
