@@ -181,6 +181,9 @@ def test_last_stack():
     assert len(wd.last_stack(STACK + "'{a:1:2}\ta:b\n" * 20)[0]) == wd.STACK_FRAMES
 
 
+MOVED = []
+
+
 def _fake_restart(monkeypatch, tmp_path):
     """restart() with every process, clock and COM call faked. Returns the ordered list of what it did."""
     state = tmp_path / "state"
@@ -195,6 +198,8 @@ def _fake_restart(monkeypatch, tmp_path):
     monkeypatch.setattr(wd, "start_once_seen", lambda *a: did.append("start") or (True, False))
     monkeypatch.setattr(wd, "com_probe", lambda py: True)
     monkeypatch.setattr(wd.time, "sleep", lambda s: None)
+    MOVED.clear()
+    monkeypatch.setattr(wd, "to_the_right_display", MOVED.append)
     ok = wd.restart(F(crash_pids=[7]), wd.Verdict("crash", "reporter up"), {"sw_exe": str(exe), "sw_python": "py"})
     rows = [json.loads(x) for x in (state / "sw_events.jsonl").read_text().splitlines()]
     return ok, did, next(r for r in rows if r["kind"] == "crash_detected"), state / "sw_crash_logs"
@@ -214,6 +219,31 @@ def test_restart_saves_the_journals_before_the_kill(monkeypatch, tmp_path):
     assert ev["stack"] == ["d3d11:D3DKMTOpenResource", "nvoglv64:DrvPresentBuffers"] and ev["lines_after_stack"] == 0
     assert sorted(p.name for p in logs.iterdir()) == sorted(ev["journals"]) and len(ev["journals"]) == 2
     assert "journal_error" not in ev
+
+
+def test_a_restarted_solidworks_goes_to_the_right_display(monkeypatch, tmp_path):
+    """Gabriel 2027-01-01: the left display is an OLED. A failure there never fails the restart."""
+    real = wd.to_the_right_display
+    monkeypatch.setenv("SW_JOURNAL_DIR", str(tmp_path / "nowhere"))
+    assert _fake_restart(monkeypatch, tmp_path)[0] and MOVED == ["SLDWORKS.exe"]
+    seen = []
+    monkeypatch.setattr(wd, "event", lambda kind, **k: seen.append(kind))
+    for fake, kind in ((lambda names: ["main: (0, 0) -> (2560, 0)"], "moved_right"), (lambda names: 1 / 0, "moved_right_failed")):
+        monkeypatch.setitem(sys.modules, "right_display", type("M", (), {"move": staticmethod(fake)}))
+        real("SLDWORKS.exe")
+        assert seen.pop() == kind and not seen
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="windows of Windows")
+def test_where_a_window_goes():
+    spec = importlib.util.spec_from_file_location("right_display", Path(__file__).parents[1] / "run2/coord/right_display.py")
+    rd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rd)
+    right = (2560, 139, 4480, 1219)
+    assert rd.target((2700, 200, 4000, 1000), right) is None                  # there already, also when it hangs over the edge
+    assert rd.target((2400, 200, 4000, 1000), right) is None
+    assert rd.target((849, 451, 1709, 987), right) == (3090, 411, 860, 536)   # its size kept, in the middle
+    assert rd.target((0, 0, 2560, 1440), right) == (2560, 139, 1920, 1080)    # too big: made to fit
 
 
 @pytest.mark.parametrize("how", ["no journals", "copy denied", "no folder"])
