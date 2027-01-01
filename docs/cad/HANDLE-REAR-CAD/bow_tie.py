@@ -1,8 +1,8 @@
-"""NOT RUN YET (SolidWorks hung, 2027-01-01 15:45). HandleBowPiece: the two end outlines follow the plate's own sizes, so Plate_T, PlateTop_Z and the half-width can be changed.
-Works on a copy, opened WITHOUT a window: on 1 January ActivateDoc3 on the saved part never came back. Nothing here calls activate(), begin() or show().
-One equation at a time, a rebuild and its time after each; then every driving size +/-0.1. The copy is saved only when all pass and state["tie_save"] is set; his own file is a later, separate step.
+"""HandleBowPiece: the two end outlines follow the plate's own sizes, so Plate_T, PlateTop_Z and the half-width can be changed.
+Run with fast=False: the part is opened in a window by OpenDoc6, as a double-click does. Without a window SolidWorks refuses every new equation (Add2 gives -1, even for a plain number). Never ActivateDoc3: it hung on this part on 1 January 2027, 15:45.
+One equation at a time, a rebuild and its time after each; then every driving size +/-0.1. state["tie_save"]: save right after the ties and stop, without the trials (run the trials on a copy first). state["tie_file"]: another file than the copy.
 Half_W@Boss_Plate drives the plate, the ears and both end outlines (all 9.2 today); the driven sizes can then no longer be typed by hand."""
-COPY = r"C:\PX2work\sw_jobs\HANDLE-REAR-CAD\r3\Components\HandleBowPiece.SLDPRT"     # a fresh copy of his file, other than the one that hung
+COPY = state.get("tie_file") or r"C:\PX2work\sw_jobs\HANDLE-REAR-CAD\r4\Components\HandleBowPiece.SLDPRT"
 V0 = 16295.14
 T, TOP, HALF = "Plate_T@Sketch_Plate", "PlateTop_Z@Sketch_Plate", "Half_W@Boss_Plate"
 TIES = [('Plate_T@Plane_EndBack', '"%s"' % T),
@@ -11,7 +11,11 @@ TIES = [('Plate_T@Plane_EndBack', '"%s"' % T),
         ('Half_W_Back@Boss_Plate', '"%s"' % HALF), ('Out_Y@Boss_Ears', '"%s"' % HALF), ('Out_Y_Back@Boss_Ears', '"%s"' % HALF),
         ('Ear_Y@Sketch_EndFace', '"%s"' % HALF), ('Ear_Y@Sketch_EndBack', '"%s"' % HALF)]
 assert swApp.GetOpenDocumentByName(COPY) is None
-with opened(COPY) as d, quiet():
+d = cast(swApp.OpenDoc6(COPY, 1, 0, "", 0, 0)[0], "IModelDoc2")
+qq = quiet()
+qq.__enter__()
+try:
+    assert d.Visible, "run with fast=False"
     mm = lambda n: cast(d.Parameter(n), "IDimension").SystemValue * 1e3
     vol = lambda: mass(d)["volume_mm3"]
 
@@ -32,7 +36,9 @@ with opened(COPY) as d, quiet():
         assert eq.Add2(-1, '"%s" = %s' % (n, right), True) >= 0, ("equation refused", n)
         assert not timed_rebuild("tie " + n) and abs(vol() - V0) < 0.05, n
     bad = []
-    for n in (T, TOP, HALF):
+    if state.get("tie_save"):
+        print(save_verified(d))
+    for n in () if state.get("tie_save") else (T, TOP, HALF):
         v = mm(n)
         for step in (-0.1, 0.1):
             cast(d.Parameter(n), "IDimension").SetSystemValue3((v + step) / 1e3, 1, None)
@@ -42,6 +48,7 @@ with opened(COPY) as d, quiet():
             if wrong or back or abs(vol() - V0) > 0.05:
                 bad.append((n, step, wrong, back, vol() - V0))
     print("FAILS" if bad else "ALL PASS", bad)
-    if state.get("tie_save") and not bad:
-        print(save_verified(d))
+finally:
+    qq.__exit__(None, None, None)
+    swApp.CloseDoc(d.GetTitle())          # what was not saved goes
 result = {"bad": bad}

@@ -35,6 +35,14 @@ Rehearsed on copies (`C:/PX2work/sw_jobs/HANDLE-REAR-CAD/r1`), then run once on 
 ## Not accepted, kept as a record
 The redrawn upper woods: `cheek.py`; copies in `C:/PX2work/sw_jobs/HANDLE-REAR-CAD/cheeks_not_accepted/`. Not in his files.
 
+## Bow piece tied, 2027-01-01 16:25 (`bow_tie.py`)
+Backup: `PX2_backup_2027-01-01_HANDLE-REAR-CAD_run2.zip` (tested, holds the file as it was, 571469fa). Nine equations, no feature or sketch changed, volume 16 295.14 before and after; file now 0957e954. `A. Handles` and `PX2` rebuilt with 0 errors, not saved.
+| Follows | The size that drives it |
+|---|---|
+| `Plate_T@Plane_EndBack`; `Low_Z@Sketch_EndBack` (= `Low_Z@Sketch_EndFace` + 0.2 x) | `Plate_T@Sketch_Plate` |
+| `Top_Z` in `Sketch_EndFace` and `Sketch_EndBack` | `PlateTop_Z@Sketch_Plate` |
+| `Half_W_Back@Boss_Plate`, `Out_Y` and `Out_Y_Back@Boss_Ears`, `Ear_Y` in both end outlines | `Half_W@Boss_Plate` |
+
 ## Which sizes can be changed (tried on copies)
-Yes: `LowFoot_R` 1.8, `Foot_R` 2.8, `TopStart_Y` 19.2, `LowRound_Z` 2.5; halves `PlateEdge_D`, `Under_Edge`, `Hole_D`; woods `PlateEdge_D`.
-**No: on the bow piece, `Plate_T`, `PlateTop_Z`, `Half_W`, `Half_W_Back`, `Out_Y`, `Out_Y_Back`** and their copies in the end outlines: +/-0.1 gives errors, and the part before this task took them (audit, 1 January). Fix written, not run: `bow_tie.py`. Open, see the handoff.
+Bow piece: every size from 0.2 to 60 mm tried at +/-0.1 (`bow_sizes.py`): 83 sizes, 12 follow an equation, 69 rebuild with 0 errors, 2 give an error (`MidRim_C` and `MidRim_C_OtherFace`, which also fail in the part before this task). The script prints 14 FAIL: those 2, and 12 that only meet its 0.05 mm3 return limit, all with the same 0.05 drift carried over the run.
+Halves `PlateEdge_D`, `Under_Edge`, `Hole_D`; woods `PlateEdge_D`: yes.
