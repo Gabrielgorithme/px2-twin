@@ -1,0 +1,3386 @@
+{
+ "as_opened": [
+  "Preload",
+  "Down",
+  "Default"
+ ],
+ "mass_as_opened_g": 2015.0596,
+ "rows": {
+  "Load/Down/Default": {
+   "errors": [],
+   "parts": 216,
+   "bar_g": 78.685,
+   "largest_move_mm": 0.0,
+   "overlaps_mm3": [
+    [
+     "A. Handles-1/HandleMiddle-1",
+     3.2392
+    ],
+    [
+     "A. Handles-1/HandleStock-1",
+     0.603
+    ],
+    [
+     "A. Handles-1/M3x6 Countersunk-5",
+     7.5595
+    ],
+    [
+     "A. Handles-1/M3x8 Countersunk-1",
+     11.8791
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-1",
+     32.3076
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-2",
+     32.3076
+    ],
+    [
+     "A. Riser-1/RiserLeft-1",
+     0.3
+    ],
+    [
+     "A. Riser-1/RiserRight-1",
+     0.3
+    ],
+    [
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     4.0662
+    ],
+    [
+     "A. Slider-1/SliderBody_MidPlateV2-1",
+     4.0662
+    ]
+   ],
+   "gaps_mm": [
+    [
+     0.0,
+     "A. Handles-1/BoltHoldBracket-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-2"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleLeft-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleMiddle-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleRight-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleStock-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x6 Countersunk-5"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x8 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserLeft-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserRight-1"
+    ],
+    [
+     0.0,
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+    ],
+    [
+     0.0,
+     "A. Slider-1/SliderBody_MidPlateV2-1"
+    ],
+    [
+     0.05,
+     "A. Handles-1/M4x30-7"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-1"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/MirrorSliderBody_OutPlateV2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/SliderBody_OutPlateV2-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/LoadCableM_ext-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/LoadCableP_ext-1"
+    ],
+    [
+     0.984,
+     "A. Handles-1/M4 Nut-1"
+    ],
+    [
+     1.082,
+     "A. Slider-1/StopBlock98A-1"
+    ],
+    [
+     1.385,
+     "A. Slider-1/StopPin2x24-3"
+    ],
+    [
+     1.52,
+     "A. Handles-1/M3x8-1"
+    ],
+    [
+     1.9,
+     "A. Slider-1/StopDowel3x24-4"
+    ],
+    [
+     2.15,
+     "A. Slider-1/SearSpring-1"
+    ],
+    [
+     2.503,
+     "A. Slider-1/SafetyBolt-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerA-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerB-1"
+    ],
+    [
+     3.394,
+     "A. Arm-1/PlateArm_ M-1"
+    ],
+    [
+     3.465,
+     "A. Arm-1/PlateArm-1"
+    ],
+    [
+     3.573,
+     "A. Slider-1/EccentricBush-1"
+    ],
+    [
+     3.634,
+     "A. Slider-1/EccentricBush-2"
+    ],
+    [
+     3.824,
+     "A. Slider-1/SafetyDetentWire-1"
+    ],
+    [
+     3.859,
+     "A. Slider-1/TriggerPivotPin-3"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerLeft-1"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerRight-1"
+    ],
+    [
+     4.288,
+     "A. Slider-1/BackerFlatHSS2x4-1"
+    ],
+    [
+     4.971,
+     "A. Slider-1/Sear-1"
+    ],
+    [
+     5.07,
+     "A. Slider-1/StopDowel3x24-2"
+    ],
+    [
+     5.128,
+     "A. Slider-1/SafetyStopBolt-1"
+    ],
+    [
+     5.13,
+     "A. Slider-1/TriggerPivotPin-2"
+    ],
+    [
+     6.0,
+     "A. Arm-1/3x31.4 Dowel-1"
+    ],
+    [
+     7.023,
+     "A. Slider-1/NutStopSleeve-1"
+    ],
+    [
+     9.309,
+     "A. Slider-1/3x10 Dowel-1"
+    ],
+    [
+     9.533,
+     "A. Slider-1/TriggerPivotPin-1"
+    ],
+    [
+     10.142,
+     "A. Slider-1/NutV2-1"
+    ],
+    [
+     14.073,
+     "A. Slider-1/IgliCoating-1"
+    ],
+    [
+     14.139,
+     "A. Slider-1/IgliCoating-6"
+    ],
+    [
+     16.926,
+     "A. Strings-1/LoadPrimaryString_ext-1"
+    ],
+    [
+     18.091,
+     "A. Handles-1/HandleBoneLeft-1"
+    ],
+    [
+     18.091,
+     "A. Handles-1/HandleBoneRight-1"
+    ],
+    [
+     20.916,
+     "Bolt_B250-1"
+    ],
+    [
+     31.359,
+     "A. Riser-1/25mm Limb-2"
+    ],
+    [
+     31.359,
+     "A. Riser-1/25mm Limb-4"
+    ]
+   ]
+  },
+  "Load/Down/Tip B clean": {
+   "errors": [],
+   "parts": 216,
+   "bar_g": 57.919,
+   "largest_move_mm": 0.0,
+   "overlaps_mm3": [
+    [
+     "A. Handles-1/HandleMiddle-1",
+     3.2392
+    ],
+    [
+     "A. Handles-1/HandleStock-1",
+     0.5879
+    ],
+    [
+     "A. Handles-1/M3x6 Countersunk-5",
+     7.5595
+    ],
+    [
+     "A. Handles-1/M3x8 Countersunk-1",
+     11.8791
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-1",
+     32.3076
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-2",
+     32.3076
+    ],
+    [
+     "A. Riser-1/RiserLeft-1",
+     0.3
+    ],
+    [
+     "A. Riser-1/RiserRight-1",
+     0.3
+    ],
+    [
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     4.0662
+    ],
+    [
+     "A. Slider-1/SliderBody_MidPlateV2-1",
+     4.0662
+    ]
+   ],
+   "gaps_mm": [
+    [
+     0.0,
+     "A. Handles-1/BoltHoldBracket-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-2"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleLeft-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleMiddle-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleRight-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleStock-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x6 Countersunk-5"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x8 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserLeft-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserRight-1"
+    ],
+    [
+     0.0,
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+    ],
+    [
+     0.0,
+     "A. Slider-1/SliderBody_MidPlateV2-1"
+    ],
+    [
+     0.05,
+     "A. Handles-1/M4x30-7"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-1"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/MirrorSliderBody_OutPlateV2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/SliderBody_OutPlateV2-1"
+    ],
+    [
+     0.503,
+     "A. Handles-1/M3x8-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/LoadCableM_ext-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/LoadCableP_ext-1"
+    ],
+    [
+     0.984,
+     "A. Handles-1/M4 Nut-1"
+    ],
+    [
+     1.522,
+     "A. Slider-1/StopBlock98A-1"
+    ],
+    [
+     2.15,
+     "A. Slider-1/SearSpring-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerA-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerB-1"
+    ],
+    [
+     3.245,
+     "A. Slider-1/StopPin2x24-3"
+    ],
+    [
+     3.394,
+     "A. Arm-1/PlateArm_ M-1"
+    ],
+    [
+     3.465,
+     "A. Arm-1/PlateArm-1"
+    ],
+    [
+     4.15,
+     "A. Slider-1/StopDowel3x24-4"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerLeft-1"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerRight-1"
+    ],
+    [
+     4.419,
+     "A. Slider-1/BackerFlatHSS2x4-1"
+    ],
+    [
+     4.704,
+     "A. Slider-1/EccentricBush-1"
+    ],
+    [
+     4.704,
+     "A. Slider-1/EccentricBush-2"
+    ],
+    [
+     4.847,
+     "A. Slider-1/Sear-1"
+    ],
+    [
+     5.714,
+     "A. Slider-1/SafetyStopBolt-1"
+    ],
+    [
+     5.725,
+     "A. Slider-1/SafetyBolt-1"
+    ],
+    [
+     6.0,
+     "A. Arm-1/3x31.4 Dowel-1"
+    ],
+    [
+     6.158,
+     "A. Slider-1/NutStopSleeve-1"
+    ],
+    [
+     7.013,
+     "A. Slider-1/TriggerPivotPin-2"
+    ],
+    [
+     7.629,
+     "A. Slider-1/StopDowel3x24-2"
+    ],
+    [
+     8.649,
+     "A. Slider-1/3x10 Dowel-1"
+    ],
+    [
+     8.832,
+     "A. Slider-1/SafetyDetentWire-1"
+    ],
+    [
+     8.948,
+     "A. Slider-1/TriggerPivotPin-3"
+    ],
+    [
+     9.494,
+     "A. Slider-1/NutV2-1"
+    ],
+    [
+     10.413,
+     "A. Slider-1/TriggerPivotPin-1"
+    ],
+    [
+     13.593,
+     "A. Slider-1/IgliCoating-1"
+    ],
+    [
+     13.683,
+     "A. Slider-1/IgliCoating-6"
+    ],
+    [
+     16.877,
+     "A. Strings-1/LoadPrimaryString_ext-1"
+    ],
+    [
+     18.091,
+     "A. Handles-1/HandleBoneLeft-1"
+    ],
+    [
+     18.091,
+     "A. Handles-1/HandleBoneRight-1"
+    ],
+    [
+     19.832,
+     "Bolt_B250-1"
+    ],
+    [
+     34.471,
+     "A. Riser-1/25mm Limb-2"
+    ],
+    [
+     34.471,
+     "A. Riser-1/25mm Limb-4"
+    ]
+   ]
+  },
+  "Load/Down/Tip B Fusion": {
+   "errors": [],
+   "parts": 216,
+   "bar_g": 48.413,
+   "largest_move_mm": 9.999999999843467e-06,
+   "overlaps_mm3": [
+    [
+     "A. Handles-1/HandleMiddle-1",
+     3.2392
+    ],
+    [
+     "A. Handles-1/HandleStock-1",
+     0.5943
+    ],
+    [
+     "A. Handles-1/M3x6 Countersunk-5",
+     7.5595
+    ],
+    [
+     "A. Handles-1/M3x8 Countersunk-1",
+     11.8791
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-1",
+     32.3076
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-2",
+     32.3076
+    ],
+    [
+     "A. Riser-1/RiserLeft-1",
+     0.3
+    ],
+    [
+     "A. Riser-1/RiserRight-1",
+     0.3
+    ],
+    [
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     4.0662
+    ],
+    [
+     "A. Slider-1/SliderBody_MidPlateV2-1",
+     4.0662
+    ]
+   ],
+   "gaps_mm": [
+    [
+     0.0,
+     "A. Handles-1/BoltHoldBracket-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-2"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleLeft-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleMiddle-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleRight-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleStock-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x6 Countersunk-5"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x8 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserLeft-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserRight-1"
+    ],
+    [
+     0.0,
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+    ],
+    [
+     0.0,
+     "A. Slider-1/SliderBody_MidPlateV2-1"
+    ],
+    [
+     0.05,
+     "A. Handles-1/M4x30-7"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-1"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/MirrorSliderBody_OutPlateV2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/SliderBody_OutPlateV2-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/LoadCableM_ext-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/LoadCableP_ext-1"
+    ],
+    [
+     0.984,
+     "A. Handles-1/M4 Nut-1"
+    ],
+    [
+     1.631,
+     "A. Handles-1/M3x8-1"
+    ],
+    [
+     1.732,
+     "A. Slider-1/StopBlock98A-1"
+    ],
+    [
+     2.15,
+     "A. Slider-1/SearSpring-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerA-1"
+    ],
+    [
+     3.153,
+     "A. Slider-1/SearSpringSpacerB-1"
+    ],
+    [
+     3.273,
+     "A. Slider-1/StopPin2x24-3"
+    ],
+    [
+     3.394,
+     "A. Arm-1/PlateArm_ M-1"
+    ],
+    [
+     3.465,
+     "A. Arm-1/PlateArm-1"
+    ],
+    [
+     4.15,
+     "A. Slider-1/StopDowel3x24-4"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerLeft-1"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerRight-1"
+    ],
+    [
+     4.47,
+     "A. Slider-1/BackerFlatHSS2x4-1"
+    ],
+    [
+     4.704,
+     "A. Slider-1/EccentricBush-1"
+    ],
+    [
+     4.704,
+     "A. Slider-1/EccentricBush-2"
+    ],
+    [
+     5.62,
+     "A. Slider-1/Sear-1"
+    ],
+    [
+     5.714,
+     "A. Slider-1/SafetyStopBolt-1"
+    ],
+    [
+     5.725,
+     "A. Slider-1/SafetyBolt-1"
+    ],
+    [
+     6.0,
+     "A. Arm-1/3x31.4 Dowel-1"
+    ],
+    [
+     7.357,
+     "A. Slider-1/NutStopSleeve-1"
+    ],
+    [
+     7.871,
+     "A. Slider-1/TriggerPivotPin-2"
+    ],
+    [
+     8.256,
+     "A. Slider-1/StopDowel3x24-2"
+    ],
+    [
+     8.832,
+     "A. Slider-1/SafetyDetentWire-1"
+    ],
+    [
+     8.996,
+     "A. Slider-1/TriggerPivotPin-3"
+    ],
+    [
+     9.784,
+     "A. Slider-1/3x10 Dowel-1"
+    ],
+    [
+     10.523,
+     "A. Slider-1/NutV2-1"
+    ],
+    [
+     10.649,
+     "A. Slider-1/TriggerPivotPin-1"
+    ],
+    [
+     13.82,
+     "A. Slider-1/IgliCoating-1"
+    ],
+    [
+     13.911,
+     "A. Slider-1/IgliCoating-6"
+    ],
+    [
+     18.057,
+     "A. Strings-1/LoadPrimaryString_ext-1"
+    ],
+    [
+     18.091,
+     "A. Handles-1/HandleBoneLeft-1"
+    ],
+    [
+     18.091,
+     "A. Handles-1/HandleBoneRight-1"
+    ],
+    [
+     19.985,
+     "A. Handles-1/HandleWoodMiddle-1"
+    ],
+    [
+     21.029,
+     "Bolt_B250-1"
+    ],
+    [
+     36.873,
+     "A. Riser-1/25mm Limb-2"
+    ],
+    [
+     36.873,
+     "A. Riser-1/25mm Limb-4"
+    ]
+   ]
+  },
+  "Load/Down/Default again": {
+   "errors": [],
+   "parts": 216,
+   "bar_g": 78.685,
+   "largest_move_mm": 9.999999999843467e-06,
+   "overlaps_mm3": null,
+   "gaps_mm": null
+  },
+  "Load/Folded/Default": {
+   "errors": [],
+   "parts": 216,
+   "bar_g": 78.685,
+   "largest_move_mm": 0.0,
+   "overlaps_mm3": [
+    [
+     "A. Handles-1/HandleMiddle-1",
+     3.2392
+    ],
+    [
+     "A. Handles-1/HandleStock-1",
+     0.603
+    ],
+    [
+     "A. Handles-1/M3x6 Countersunk-5",
+     7.5595
+    ],
+    [
+     "A. Handles-1/M3x8 Countersunk-1",
+     11.8791
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-1",
+     32.3076
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-2",
+     32.3076
+    ],
+    [
+     "A. Riser-1/RiserLeft-1",
+     0.3
+    ],
+    [
+     "A. Riser-1/RiserRight-1",
+     0.3
+    ],
+    [
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     4.0662
+    ],
+    [
+     "A. Slider-1/SliderBody_MidPlateV2-1",
+     4.0662
+    ]
+   ],
+   "gaps_mm": [
+    [
+     0.0,
+     "A. Handles-1/BoltHoldBracket-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-2"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleLeft-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleMiddle-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleRight-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleStock-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x6 Countersunk-5"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x8 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserLeft-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserRight-1"
+    ],
+    [
+     0.0,
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+    ],
+    [
+     0.0,
+     "A. Slider-1/SliderBody_MidPlateV2-1"
+    ],
+    [
+     0.05,
+     "A. Handles-1/M4x30-7"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-1"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/MirrorSliderBody_OutPlateV2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/SliderBody_OutPlateV2-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/LoadCableM_ext-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/LoadCableP_ext-1"
+    ],
+    [
+     0.984,
+     "A. Handles-1/M4 Nut-1"
+    ],
+    [
+     1.082,
+     "A. Slider-1/StopBlock98A-1"
+    ],
+    [
+     1.385,
+     "A. Slider-1/StopPin2x24-3"
+    ],
+    [
+     1.52,
+     "A. Handles-1/M3x8-1"
+    ],
+    [
+     1.9,
+     "A. Slider-1/StopDowel3x24-4"
+    ],
+    [
+     2.15,
+     "A. Slider-1/SearSpring-1"
+    ],
+    [
+     2.503,
+     "A. Slider-1/SafetyBolt-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerA-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerB-1"
+    ],
+    [
+     3.394,
+     "A. Arm-1/PlateArm_ M-1"
+    ],
+    [
+     3.465,
+     "A. Arm-1/PlateArm-1"
+    ],
+    [
+     3.573,
+     "A. Slider-1/EccentricBush-1"
+    ],
+    [
+     3.634,
+     "A. Slider-1/EccentricBush-2"
+    ],
+    [
+     3.824,
+     "A. Slider-1/SafetyDetentWire-1"
+    ],
+    [
+     3.859,
+     "A. Slider-1/TriggerPivotPin-3"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerLeft-1"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerRight-1"
+    ],
+    [
+     4.288,
+     "A. Slider-1/BackerFlatHSS2x4-1"
+    ],
+    [
+     4.971,
+     "A. Slider-1/Sear-1"
+    ],
+    [
+     5.07,
+     "A. Slider-1/StopDowel3x24-2"
+    ],
+    [
+     5.128,
+     "A. Slider-1/SafetyStopBolt-1"
+    ],
+    [
+     5.13,
+     "A. Slider-1/TriggerPivotPin-2"
+    ],
+    [
+     6.0,
+     "A. Arm-1/3x31.4 Dowel-1"
+    ],
+    [
+     7.023,
+     "A. Slider-1/NutStopSleeve-1"
+    ],
+    [
+     9.309,
+     "A. Slider-1/3x10 Dowel-1"
+    ],
+    [
+     9.533,
+     "A. Slider-1/TriggerPivotPin-1"
+    ],
+    [
+     10.142,
+     "A. Slider-1/NutV2-1"
+    ],
+    [
+     14.073,
+     "A. Slider-1/IgliCoating-1"
+    ],
+    [
+     14.139,
+     "A. Slider-1/IgliCoating-6"
+    ],
+    [
+     16.926,
+     "A. Strings-1/LoadPrimaryString_ext-1"
+    ],
+    [
+     20.916,
+     "Bolt_B250-1"
+    ],
+    [
+     31.359,
+     "A. Riser-1/25mm Limb-2"
+    ],
+    [
+     31.359,
+     "A. Riser-1/25mm Limb-4"
+    ]
+   ]
+  },
+  "Load/Folded/Tip B clean": {
+   "errors": [],
+   "parts": 216,
+   "bar_g": 57.919,
+   "largest_move_mm": 1.0000000003174137e-05,
+   "overlaps_mm3": [
+    [
+     "A. Handles-1/HandleMiddle-1",
+     3.2392
+    ],
+    [
+     "A. Handles-1/HandleStock-1",
+     0.5879
+    ],
+    [
+     "A. Handles-1/M3x6 Countersunk-5",
+     7.5595
+    ],
+    [
+     "A. Handles-1/M3x8 Countersunk-1",
+     11.8791
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-1",
+     32.3076
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-2",
+     32.3076
+    ],
+    [
+     "A. Riser-1/RiserLeft-1",
+     0.3
+    ],
+    [
+     "A. Riser-1/RiserRight-1",
+     0.3
+    ],
+    [
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     4.0662
+    ],
+    [
+     "A. Slider-1/SliderBody_MidPlateV2-1",
+     4.0662
+    ]
+   ],
+   "gaps_mm": [
+    [
+     0.0,
+     "A. Handles-1/BoltHoldBracket-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-2"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleLeft-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleMiddle-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleRight-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleStock-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x6 Countersunk-5"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x8 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserLeft-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserRight-1"
+    ],
+    [
+     0.0,
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+    ],
+    [
+     0.0,
+     "A. Slider-1/SliderBody_MidPlateV2-1"
+    ],
+    [
+     0.05,
+     "A. Handles-1/M4x30-7"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-1"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/MirrorSliderBody_OutPlateV2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/SliderBody_OutPlateV2-1"
+    ],
+    [
+     0.503,
+     "A. Handles-1/M3x8-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/LoadCableM_ext-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/LoadCableP_ext-1"
+    ],
+    [
+     0.984,
+     "A. Handles-1/M4 Nut-1"
+    ],
+    [
+     1.522,
+     "A. Slider-1/StopBlock98A-1"
+    ],
+    [
+     2.15,
+     "A. Slider-1/SearSpring-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerA-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerB-1"
+    ],
+    [
+     3.245,
+     "A. Slider-1/StopPin2x24-3"
+    ],
+    [
+     3.394,
+     "A. Arm-1/PlateArm_ M-1"
+    ],
+    [
+     3.465,
+     "A. Arm-1/PlateArm-1"
+    ],
+    [
+     4.15,
+     "A. Slider-1/StopDowel3x24-4"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerLeft-1"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerRight-1"
+    ],
+    [
+     4.419,
+     "A. Slider-1/BackerFlatHSS2x4-1"
+    ],
+    [
+     4.704,
+     "A. Slider-1/EccentricBush-1"
+    ],
+    [
+     4.704,
+     "A. Slider-1/EccentricBush-2"
+    ],
+    [
+     4.847,
+     "A. Slider-1/Sear-1"
+    ],
+    [
+     5.714,
+     "A. Slider-1/SafetyStopBolt-1"
+    ],
+    [
+     5.725,
+     "A. Slider-1/SafetyBolt-1"
+    ],
+    [
+     6.0,
+     "A. Arm-1/3x31.4 Dowel-1"
+    ],
+    [
+     6.158,
+     "A. Slider-1/NutStopSleeve-1"
+    ],
+    [
+     7.013,
+     "A. Slider-1/TriggerPivotPin-2"
+    ],
+    [
+     7.629,
+     "A. Slider-1/StopDowel3x24-2"
+    ],
+    [
+     8.649,
+     "A. Slider-1/3x10 Dowel-1"
+    ],
+    [
+     8.832,
+     "A. Slider-1/SafetyDetentWire-1"
+    ],
+    [
+     8.948,
+     "A. Slider-1/TriggerPivotPin-3"
+    ],
+    [
+     9.494,
+     "A. Slider-1/NutV2-1"
+    ],
+    [
+     10.413,
+     "A. Slider-1/TriggerPivotPin-1"
+    ],
+    [
+     13.593,
+     "A. Slider-1/IgliCoating-1"
+    ],
+    [
+     13.683,
+     "A. Slider-1/IgliCoating-6"
+    ],
+    [
+     16.877,
+     "A. Strings-1/LoadPrimaryString_ext-1"
+    ],
+    [
+     19.832,
+     "Bolt_B250-1"
+    ],
+    [
+     34.471,
+     "A. Riser-1/25mm Limb-2"
+    ],
+    [
+     34.471,
+     "A. Riser-1/25mm Limb-4"
+    ]
+   ]
+  },
+  "Load/Folded/Tip B Fusion": {
+   "errors": [],
+   "parts": 216,
+   "bar_g": 48.413,
+   "largest_move_mm": 1.0000000003174137e-05,
+   "overlaps_mm3": [
+    [
+     "A. Handles-1/HandleMiddle-1",
+     3.2392
+    ],
+    [
+     "A. Handles-1/HandleStock-1",
+     0.5943
+    ],
+    [
+     "A. Handles-1/M3x6 Countersunk-5",
+     7.5595
+    ],
+    [
+     "A. Handles-1/M3x8 Countersunk-1",
+     11.8791
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-1",
+     32.3076
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-2",
+     32.3076
+    ],
+    [
+     "A. Riser-1/RiserLeft-1",
+     0.3
+    ],
+    [
+     "A. Riser-1/RiserRight-1",
+     0.3
+    ],
+    [
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     4.0662
+    ],
+    [
+     "A. Slider-1/SliderBody_MidPlateV2-1",
+     4.0662
+    ]
+   ],
+   "gaps_mm": [
+    [
+     0.0,
+     "A. Handles-1/BoltHoldBracket-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-2"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleLeft-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleMiddle-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleRight-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleStock-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x6 Countersunk-5"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x8 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserLeft-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserRight-1"
+    ],
+    [
+     0.0,
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+    ],
+    [
+     0.0,
+     "A. Slider-1/SliderBody_MidPlateV2-1"
+    ],
+    [
+     0.05,
+     "A. Handles-1/M4x30-7"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-1"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/MirrorSliderBody_OutPlateV2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/SliderBody_OutPlateV2-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/LoadCableM_ext-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/LoadCableP_ext-1"
+    ],
+    [
+     0.984,
+     "A. Handles-1/M4 Nut-1"
+    ],
+    [
+     1.631,
+     "A. Handles-1/M3x8-1"
+    ],
+    [
+     1.732,
+     "A. Slider-1/StopBlock98A-1"
+    ],
+    [
+     2.15,
+     "A. Slider-1/SearSpring-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerA-1"
+    ],
+    [
+     3.153,
+     "A. Slider-1/SearSpringSpacerB-1"
+    ],
+    [
+     3.273,
+     "A. Slider-1/StopPin2x24-3"
+    ],
+    [
+     3.394,
+     "A. Arm-1/PlateArm_ M-1"
+    ],
+    [
+     3.465,
+     "A. Arm-1/PlateArm-1"
+    ],
+    [
+     4.15,
+     "A. Slider-1/StopDowel3x24-4"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerLeft-1"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerRight-1"
+    ],
+    [
+     4.47,
+     "A. Slider-1/BackerFlatHSS2x4-1"
+    ],
+    [
+     4.704,
+     "A. Slider-1/EccentricBush-1"
+    ],
+    [
+     4.704,
+     "A. Slider-1/EccentricBush-2"
+    ],
+    [
+     5.62,
+     "A. Slider-1/Sear-1"
+    ],
+    [
+     5.714,
+     "A. Slider-1/SafetyStopBolt-1"
+    ],
+    [
+     5.725,
+     "A. Slider-1/SafetyBolt-1"
+    ],
+    [
+     6.0,
+     "A. Arm-1/3x31.4 Dowel-1"
+    ],
+    [
+     7.357,
+     "A. Slider-1/NutStopSleeve-1"
+    ],
+    [
+     7.871,
+     "A. Slider-1/TriggerPivotPin-2"
+    ],
+    [
+     8.256,
+     "A. Slider-1/StopDowel3x24-2"
+    ],
+    [
+     8.832,
+     "A. Slider-1/SafetyDetentWire-1"
+    ],
+    [
+     8.996,
+     "A. Slider-1/TriggerPivotPin-3"
+    ],
+    [
+     9.784,
+     "A. Slider-1/3x10 Dowel-1"
+    ],
+    [
+     10.523,
+     "A. Slider-1/NutV2-1"
+    ],
+    [
+     10.649,
+     "A. Slider-1/TriggerPivotPin-1"
+    ],
+    [
+     13.82,
+     "A. Slider-1/IgliCoating-1"
+    ],
+    [
+     13.911,
+     "A. Slider-1/IgliCoating-6"
+    ],
+    [
+     18.057,
+     "A. Strings-1/LoadPrimaryString_ext-1"
+    ],
+    [
+     21.029,
+     "Bolt_B250-1"
+    ],
+    [
+     36.873,
+     "A. Riser-1/25mm Limb-2"
+    ],
+    [
+     36.873,
+     "A. Riser-1/25mm Limb-4"
+    ]
+   ]
+  },
+  "Load/Folded/Default again": {
+   "errors": [],
+   "parts": 216,
+   "bar_g": 78.685,
+   "largest_move_mm": 1.0000000031595846e-05,
+   "overlaps_mm3": null,
+   "gaps_mm": null
+  },
+  "Preload/Down/Default": {
+   "errors": [],
+   "parts": 214,
+   "bar_g": 78.685,
+   "largest_move_mm": 0.0,
+   "overlaps_mm3": [
+    [
+     "A. Handles-1/HandleMiddle-1",
+     3.2392
+    ],
+    [
+     "A. Handles-1/HandleStock-1",
+     0.603
+    ],
+    [
+     "A. Handles-1/M3x6 Countersunk-5",
+     7.5595
+    ],
+    [
+     "A. Handles-1/M3x8 Countersunk-1",
+     11.8791
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-1",
+     32.3079
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-2",
+     32.3079
+    ],
+    [
+     "A. Riser-1/RiserLeft-1",
+     0.3039
+    ],
+    [
+     "A. Riser-1/RiserRight-1",
+     0.3039
+    ],
+    [
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     4.0662
+    ],
+    [
+     "A. Slider-1/SliderBody_MidPlateV2-1",
+     4.0662
+    ]
+   ],
+   "gaps_mm": [
+    [
+     0.0,
+     "A. Handles-1/BoltHoldBracket-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-2"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleLeft-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleMiddle-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleRight-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleStock-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x6 Countersunk-5"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x8 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserLeft-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserRight-1"
+    ],
+    [
+     0.0,
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+    ],
+    [
+     0.0,
+     "A. Slider-1/SliderBody_MidPlateV2-1"
+    ],
+    [
+     0.05,
+     "A. Handles-1/M4x30-7"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-1"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/MirrorSliderBody_OutPlateV2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/SliderBody_OutPlateV2-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/PreloadCableM_ext-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/PreloadCableP_ext-1"
+    ],
+    [
+     0.984,
+     "A. Handles-1/M4 Nut-1"
+    ],
+    [
+     1.082,
+     "A. Slider-1/StopBlock98A-1"
+    ],
+    [
+     1.385,
+     "A. Slider-1/StopPin2x24-3"
+    ],
+    [
+     1.52,
+     "A. Handles-1/M3x8-1"
+    ],
+    [
+     1.9,
+     "A. Slider-1/StopDowel3x24-4"
+    ],
+    [
+     2.15,
+     "A. Slider-1/SearSpring-1"
+    ],
+    [
+     2.503,
+     "A. Slider-1/SafetyBolt-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerA-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerB-1"
+    ],
+    [
+     3.394,
+     "A. Arm-1/PlateArm_ M-1"
+    ],
+    [
+     3.465,
+     "A. Arm-1/PlateArm-1"
+    ],
+    [
+     3.573,
+     "A. Slider-1/EccentricBush-1"
+    ],
+    [
+     3.634,
+     "A. Slider-1/EccentricBush-2"
+    ],
+    [
+     3.824,
+     "A. Slider-1/SafetyDetentWire-1"
+    ],
+    [
+     3.859,
+     "A. Slider-1/TriggerPivotPin-3"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerLeft-1"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerRight-1"
+    ],
+    [
+     4.288,
+     "A. Slider-1/BackerFlatHSS2x4-1"
+    ],
+    [
+     4.971,
+     "A. Slider-1/Sear-1"
+    ],
+    [
+     5.07,
+     "A. Slider-1/StopDowel3x24-2"
+    ],
+    [
+     5.128,
+     "A. Slider-1/SafetyStopBolt-1"
+    ],
+    [
+     5.13,
+     "A. Slider-1/TriggerPivotPin-2"
+    ],
+    [
+     6.0,
+     "A. Arm-1/3x31.4 Dowel-1"
+    ],
+    [
+     7.023,
+     "A. Slider-1/NutStopSleeve-1"
+    ],
+    [
+     9.309,
+     "A. Slider-1/3x10 Dowel-1"
+    ],
+    [
+     9.533,
+     "A. Slider-1/TriggerPivotPin-1"
+    ],
+    [
+     10.142,
+     "A. Slider-1/NutV2-1"
+    ],
+    [
+     14.073,
+     "A. Slider-1/IgliCoating-1"
+    ],
+    [
+     14.139,
+     "A. Slider-1/IgliCoating-6"
+    ],
+    [
+     18.091,
+     "A. Handles-1/HandleBoneLeft-1"
+    ],
+    [
+     18.091,
+     "A. Handles-1/HandleBoneRight-1"
+    ],
+    [
+     40.072,
+     "A. Riser-1/25mm Limb Preload-3"
+    ],
+    [
+     40.072,
+     "A. Riser-1/25mm Limb Preload-4"
+    ]
+   ]
+  },
+  "Preload/Down/Tip B clean": {
+   "errors": [],
+   "parts": 214,
+   "bar_g": 57.919,
+   "largest_move_mm": 0.0,
+   "overlaps_mm3": [
+    [
+     "A. Handles-1/HandleMiddle-1",
+     3.2392
+    ],
+    [
+     "A. Handles-1/HandleStock-1",
+     0.5879
+    ],
+    [
+     "A. Handles-1/M3x6 Countersunk-5",
+     7.5595
+    ],
+    [
+     "A. Handles-1/M3x8 Countersunk-1",
+     11.8791
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-1",
+     32.3079
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-2",
+     32.3079
+    ],
+    [
+     "A. Riser-1/RiserLeft-1",
+     0.3039
+    ],
+    [
+     "A. Riser-1/RiserRight-1",
+     0.3039
+    ],
+    [
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     4.0662
+    ],
+    [
+     "A. Slider-1/SliderBody_MidPlateV2-1",
+     4.0662
+    ]
+   ],
+   "gaps_mm": [
+    [
+     0.0,
+     "A. Handles-1/BoltHoldBracket-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-2"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleLeft-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleMiddle-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleRight-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleStock-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x6 Countersunk-5"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x8 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserLeft-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserRight-1"
+    ],
+    [
+     0.0,
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+    ],
+    [
+     0.0,
+     "A. Slider-1/SliderBody_MidPlateV2-1"
+    ],
+    [
+     0.05,
+     "A. Handles-1/M4x30-7"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-1"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/MirrorSliderBody_OutPlateV2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/SliderBody_OutPlateV2-1"
+    ],
+    [
+     0.503,
+     "A. Handles-1/M3x8-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/PreloadCableM_ext-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/PreloadCableP_ext-1"
+    ],
+    [
+     0.984,
+     "A. Handles-1/M4 Nut-1"
+    ],
+    [
+     1.522,
+     "A. Slider-1/StopBlock98A-1"
+    ],
+    [
+     2.15,
+     "A. Slider-1/SearSpring-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerA-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerB-1"
+    ],
+    [
+     3.245,
+     "A. Slider-1/StopPin2x24-3"
+    ],
+    [
+     3.394,
+     "A. Arm-1/PlateArm_ M-1"
+    ],
+    [
+     3.465,
+     "A. Arm-1/PlateArm-1"
+    ],
+    [
+     4.15,
+     "A. Slider-1/StopDowel3x24-4"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerLeft-1"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerRight-1"
+    ],
+    [
+     4.419,
+     "A. Slider-1/BackerFlatHSS2x4-1"
+    ],
+    [
+     4.704,
+     "A. Slider-1/EccentricBush-1"
+    ],
+    [
+     4.704,
+     "A. Slider-1/EccentricBush-2"
+    ],
+    [
+     4.847,
+     "A. Slider-1/Sear-1"
+    ],
+    [
+     5.714,
+     "A. Slider-1/SafetyStopBolt-1"
+    ],
+    [
+     5.725,
+     "A. Slider-1/SafetyBolt-1"
+    ],
+    [
+     6.0,
+     "A. Arm-1/3x31.4 Dowel-1"
+    ],
+    [
+     6.158,
+     "A. Slider-1/NutStopSleeve-1"
+    ],
+    [
+     7.013,
+     "A. Slider-1/TriggerPivotPin-2"
+    ],
+    [
+     7.629,
+     "A. Slider-1/StopDowel3x24-2"
+    ],
+    [
+     8.649,
+     "A. Slider-1/3x10 Dowel-1"
+    ],
+    [
+     8.832,
+     "A. Slider-1/SafetyDetentWire-1"
+    ],
+    [
+     8.948,
+     "A. Slider-1/TriggerPivotPin-3"
+    ],
+    [
+     9.494,
+     "A. Slider-1/NutV2-1"
+    ],
+    [
+     10.413,
+     "A. Slider-1/TriggerPivotPin-1"
+    ],
+    [
+     13.593,
+     "A. Slider-1/IgliCoating-1"
+    ],
+    [
+     13.683,
+     "A. Slider-1/IgliCoating-6"
+    ],
+    [
+     18.091,
+     "A. Handles-1/HandleBoneLeft-1"
+    ],
+    [
+     18.091,
+     "A. Handles-1/HandleBoneRight-1"
+    ],
+    [
+     42.99,
+     "A. Riser-1/25mm Limb Preload-3"
+    ],
+    [
+     42.99,
+     "A. Riser-1/25mm Limb Preload-4"
+    ]
+   ]
+  },
+  "Preload/Down/Tip B Fusion": {
+   "errors": [],
+   "parts": 214,
+   "bar_g": 48.413,
+   "largest_move_mm": 0.0,
+   "overlaps_mm3": [
+    [
+     "A. Handles-1/HandleMiddle-1",
+     3.2392
+    ],
+    [
+     "A. Handles-1/HandleStock-1",
+     0.5943
+    ],
+    [
+     "A. Handles-1/M3x6 Countersunk-5",
+     7.5595
+    ],
+    [
+     "A. Handles-1/M3x8 Countersunk-1",
+     11.8791
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-1",
+     32.3079
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-2",
+     32.3079
+    ],
+    [
+     "A. Riser-1/RiserLeft-1",
+     0.3039
+    ],
+    [
+     "A. Riser-1/RiserRight-1",
+     0.3039
+    ],
+    [
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     4.0662
+    ],
+    [
+     "A. Slider-1/SliderBody_MidPlateV2-1",
+     4.0662
+    ]
+   ],
+   "gaps_mm": [
+    [
+     0.0,
+     "A. Handles-1/BoltHoldBracket-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-2"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleLeft-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleMiddle-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleRight-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleStock-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x6 Countersunk-5"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x8 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserLeft-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserRight-1"
+    ],
+    [
+     0.0,
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+    ],
+    [
+     0.0,
+     "A. Slider-1/SliderBody_MidPlateV2-1"
+    ],
+    [
+     0.05,
+     "A. Handles-1/M4x30-7"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-1"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/MirrorSliderBody_OutPlateV2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/SliderBody_OutPlateV2-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/PreloadCableM_ext-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/PreloadCableP_ext-1"
+    ],
+    [
+     0.984,
+     "A. Handles-1/M4 Nut-1"
+    ],
+    [
+     1.631,
+     "A. Handles-1/M3x8-1"
+    ],
+    [
+     1.732,
+     "A. Slider-1/StopBlock98A-1"
+    ],
+    [
+     2.15,
+     "A. Slider-1/SearSpring-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerA-1"
+    ],
+    [
+     3.153,
+     "A. Slider-1/SearSpringSpacerB-1"
+    ],
+    [
+     3.273,
+     "A. Slider-1/StopPin2x24-3"
+    ],
+    [
+     3.394,
+     "A. Arm-1/PlateArm_ M-1"
+    ],
+    [
+     3.465,
+     "A. Arm-1/PlateArm-1"
+    ],
+    [
+     4.15,
+     "A. Slider-1/StopDowel3x24-4"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerLeft-1"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerRight-1"
+    ],
+    [
+     4.47,
+     "A. Slider-1/BackerFlatHSS2x4-1"
+    ],
+    [
+     4.704,
+     "A. Slider-1/EccentricBush-1"
+    ],
+    [
+     4.704,
+     "A. Slider-1/EccentricBush-2"
+    ],
+    [
+     5.62,
+     "A. Slider-1/Sear-1"
+    ],
+    [
+     5.714,
+     "A. Slider-1/SafetyStopBolt-1"
+    ],
+    [
+     5.725,
+     "A. Slider-1/SafetyBolt-1"
+    ],
+    [
+     6.0,
+     "A. Arm-1/3x31.4 Dowel-1"
+    ],
+    [
+     7.357,
+     "A. Slider-1/NutStopSleeve-1"
+    ],
+    [
+     7.871,
+     "A. Slider-1/TriggerPivotPin-2"
+    ],
+    [
+     8.256,
+     "A. Slider-1/StopDowel3x24-2"
+    ],
+    [
+     8.832,
+     "A. Slider-1/SafetyDetentWire-1"
+    ],
+    [
+     8.996,
+     "A. Slider-1/TriggerPivotPin-3"
+    ],
+    [
+     9.784,
+     "A. Slider-1/3x10 Dowel-1"
+    ],
+    [
+     10.523,
+     "A. Slider-1/NutV2-1"
+    ],
+    [
+     10.649,
+     "A. Slider-1/TriggerPivotPin-1"
+    ],
+    [
+     13.82,
+     "A. Slider-1/IgliCoating-1"
+    ],
+    [
+     13.911,
+     "A. Slider-1/IgliCoating-6"
+    ],
+    [
+     18.091,
+     "A. Handles-1/HandleBoneLeft-1"
+    ],
+    [
+     18.091,
+     "A. Handles-1/HandleBoneRight-1"
+    ],
+    [
+     19.985,
+     "A. Handles-1/HandleWoodMiddle-1"
+    ],
+    [
+     45.008,
+     "A. Riser-1/25mm Limb Preload-3"
+    ],
+    [
+     45.008,
+     "A. Riser-1/25mm Limb Preload-4"
+    ]
+   ]
+  },
+  "Preload/Down/Default again": {
+   "errors": [],
+   "parts": 214,
+   "bar_g": 78.685,
+   "largest_move_mm": 1.0000000031595846e-05,
+   "overlaps_mm3": null,
+   "gaps_mm": null
+  },
+  "Preload/Folded/Default": {
+   "errors": [],
+   "parts": 214,
+   "bar_g": 78.685,
+   "largest_move_mm": 0.0,
+   "overlaps_mm3": [
+    [
+     "A. Handles-1/HandleMiddle-1",
+     3.2392
+    ],
+    [
+     "A. Handles-1/HandleStock-1",
+     0.603
+    ],
+    [
+     "A. Handles-1/M3x6 Countersunk-5",
+     7.5595
+    ],
+    [
+     "A. Handles-1/M3x8 Countersunk-1",
+     11.8791
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-1",
+     32.3079
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-2",
+     32.3079
+    ],
+    [
+     "A. Riser-1/RiserLeft-1",
+     0.3039
+    ],
+    [
+     "A. Riser-1/RiserRight-1",
+     0.3039
+    ],
+    [
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     4.0662
+    ],
+    [
+     "A. Slider-1/SliderBody_MidPlateV2-1",
+     4.0662
+    ]
+   ],
+   "gaps_mm": [
+    [
+     0.0,
+     "A. Handles-1/BoltHoldBracket-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-2"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleLeft-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleMiddle-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleRight-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleStock-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x6 Countersunk-5"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x8 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserLeft-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserRight-1"
+    ],
+    [
+     0.0,
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+    ],
+    [
+     0.0,
+     "A. Slider-1/SliderBody_MidPlateV2-1"
+    ],
+    [
+     0.05,
+     "A. Handles-1/M4x30-7"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-1"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/MirrorSliderBody_OutPlateV2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/SliderBody_OutPlateV2-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/PreloadCableM_ext-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/PreloadCableP_ext-1"
+    ],
+    [
+     0.984,
+     "A. Handles-1/M4 Nut-1"
+    ],
+    [
+     1.082,
+     "A. Slider-1/StopBlock98A-1"
+    ],
+    [
+     1.385,
+     "A. Slider-1/StopPin2x24-3"
+    ],
+    [
+     1.52,
+     "A. Handles-1/M3x8-1"
+    ],
+    [
+     1.9,
+     "A. Slider-1/StopDowel3x24-4"
+    ],
+    [
+     2.15,
+     "A. Slider-1/SearSpring-1"
+    ],
+    [
+     2.503,
+     "A. Slider-1/SafetyBolt-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerA-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerB-1"
+    ],
+    [
+     3.394,
+     "A. Arm-1/PlateArm_ M-1"
+    ],
+    [
+     3.465,
+     "A. Arm-1/PlateArm-1"
+    ],
+    [
+     3.573,
+     "A. Slider-1/EccentricBush-1"
+    ],
+    [
+     3.634,
+     "A. Slider-1/EccentricBush-2"
+    ],
+    [
+     3.824,
+     "A. Slider-1/SafetyDetentWire-1"
+    ],
+    [
+     3.859,
+     "A. Slider-1/TriggerPivotPin-3"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerLeft-1"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerRight-1"
+    ],
+    [
+     4.288,
+     "A. Slider-1/BackerFlatHSS2x4-1"
+    ],
+    [
+     4.971,
+     "A. Slider-1/Sear-1"
+    ],
+    [
+     5.07,
+     "A. Slider-1/StopDowel3x24-2"
+    ],
+    [
+     5.128,
+     "A. Slider-1/SafetyStopBolt-1"
+    ],
+    [
+     5.13,
+     "A. Slider-1/TriggerPivotPin-2"
+    ],
+    [
+     6.0,
+     "A. Arm-1/3x31.4 Dowel-1"
+    ],
+    [
+     7.023,
+     "A. Slider-1/NutStopSleeve-1"
+    ],
+    [
+     9.309,
+     "A. Slider-1/3x10 Dowel-1"
+    ],
+    [
+     9.533,
+     "A. Slider-1/TriggerPivotPin-1"
+    ],
+    [
+     10.142,
+     "A. Slider-1/NutV2-1"
+    ],
+    [
+     14.073,
+     "A. Slider-1/IgliCoating-1"
+    ],
+    [
+     14.139,
+     "A. Slider-1/IgliCoating-6"
+    ],
+    [
+     40.072,
+     "A. Riser-1/25mm Limb Preload-3"
+    ],
+    [
+     40.072,
+     "A. Riser-1/25mm Limb Preload-4"
+    ]
+   ]
+  },
+  "Preload/Folded/Tip B clean": {
+   "errors": [],
+   "parts": 214,
+   "bar_g": 57.919,
+   "largest_move_mm": 0.0,
+   "overlaps_mm3": [
+    [
+     "A. Handles-1/HandleMiddle-1",
+     3.2392
+    ],
+    [
+     "A. Handles-1/HandleStock-1",
+     0.5879
+    ],
+    [
+     "A. Handles-1/M3x6 Countersunk-5",
+     7.5595
+    ],
+    [
+     "A. Handles-1/M3x8 Countersunk-1",
+     11.8791
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-1",
+     32.3079
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-2",
+     32.3079
+    ],
+    [
+     "A. Riser-1/RiserLeft-1",
+     0.3039
+    ],
+    [
+     "A. Riser-1/RiserRight-1",
+     0.3039
+    ],
+    [
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     4.0662
+    ],
+    [
+     "A. Slider-1/SliderBody_MidPlateV2-1",
+     4.0662
+    ]
+   ],
+   "gaps_mm": [
+    [
+     0.0,
+     "A. Handles-1/BoltHoldBracket-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-2"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleLeft-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleMiddle-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleRight-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleStock-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x6 Countersunk-5"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x8 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserLeft-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserRight-1"
+    ],
+    [
+     0.0,
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+    ],
+    [
+     0.0,
+     "A. Slider-1/SliderBody_MidPlateV2-1"
+    ],
+    [
+     0.05,
+     "A. Handles-1/M4x30-7"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-1"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/MirrorSliderBody_OutPlateV2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/SliderBody_OutPlateV2-1"
+    ],
+    [
+     0.503,
+     "A. Handles-1/M3x8-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/PreloadCableM_ext-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/PreloadCableP_ext-1"
+    ],
+    [
+     0.984,
+     "A. Handles-1/M4 Nut-1"
+    ],
+    [
+     1.522,
+     "A. Slider-1/StopBlock98A-1"
+    ],
+    [
+     2.15,
+     "A. Slider-1/SearSpring-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerA-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerB-1"
+    ],
+    [
+     3.245,
+     "A. Slider-1/StopPin2x24-3"
+    ],
+    [
+     3.394,
+     "A. Arm-1/PlateArm_ M-1"
+    ],
+    [
+     3.465,
+     "A. Arm-1/PlateArm-1"
+    ],
+    [
+     4.15,
+     "A. Slider-1/StopDowel3x24-4"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerLeft-1"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerRight-1"
+    ],
+    [
+     4.419,
+     "A. Slider-1/BackerFlatHSS2x4-1"
+    ],
+    [
+     4.704,
+     "A. Slider-1/EccentricBush-1"
+    ],
+    [
+     4.704,
+     "A. Slider-1/EccentricBush-2"
+    ],
+    [
+     4.847,
+     "A. Slider-1/Sear-1"
+    ],
+    [
+     5.714,
+     "A. Slider-1/SafetyStopBolt-1"
+    ],
+    [
+     5.725,
+     "A. Slider-1/SafetyBolt-1"
+    ],
+    [
+     6.0,
+     "A. Arm-1/3x31.4 Dowel-1"
+    ],
+    [
+     6.158,
+     "A. Slider-1/NutStopSleeve-1"
+    ],
+    [
+     7.013,
+     "A. Slider-1/TriggerPivotPin-2"
+    ],
+    [
+     7.629,
+     "A. Slider-1/StopDowel3x24-2"
+    ],
+    [
+     8.649,
+     "A. Slider-1/3x10 Dowel-1"
+    ],
+    [
+     8.832,
+     "A. Slider-1/SafetyDetentWire-1"
+    ],
+    [
+     8.948,
+     "A. Slider-1/TriggerPivotPin-3"
+    ],
+    [
+     9.494,
+     "A. Slider-1/NutV2-1"
+    ],
+    [
+     10.413,
+     "A. Slider-1/TriggerPivotPin-1"
+    ],
+    [
+     13.593,
+     "A. Slider-1/IgliCoating-1"
+    ],
+    [
+     13.683,
+     "A. Slider-1/IgliCoating-6"
+    ],
+    [
+     42.99,
+     "A. Riser-1/25mm Limb Preload-3"
+    ],
+    [
+     42.99,
+     "A. Riser-1/25mm Limb Preload-4"
+    ]
+   ]
+  },
+  "Preload/Folded/Tip B Fusion": {
+   "errors": [],
+   "parts": 214,
+   "bar_g": 48.413,
+   "largest_move_mm": 0.0,
+   "overlaps_mm3": [
+    [
+     "A. Handles-1/HandleMiddle-1",
+     3.2392
+    ],
+    [
+     "A. Handles-1/HandleStock-1",
+     0.5943
+    ],
+    [
+     "A. Handles-1/M3x6 Countersunk-5",
+     7.5595
+    ],
+    [
+     "A. Handles-1/M3x8 Countersunk-1",
+     11.8791
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-1",
+     32.3079
+    ],
+    [
+     "A. Riser-1/M4x12 Countersunk-2",
+     32.3079
+    ],
+    [
+     "A. Riser-1/RiserLeft-1",
+     0.3039
+    ],
+    [
+     "A. Riser-1/RiserRight-1",
+     0.3039
+    ],
+    [
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     4.0662
+    ],
+    [
+     "A. Slider-1/SliderBody_MidPlateV2-1",
+     4.0662
+    ]
+   ],
+   "gaps_mm": [
+    [
+     0.0,
+     "A. Handles-1/BoltHoldBracket-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/CableKnob-2"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleLeft-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleMiddle-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleRight-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/HandleStock-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x6 Countersunk-5"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M3x8 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Handles-1/M6x10 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/M4x12 Countersunk-2"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserLeft-1"
+    ],
+    [
+     0.0,
+     "A. Riser-1/RiserRight-1"
+    ],
+    [
+     0.0,
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+    ],
+    [
+     0.0,
+     "A. Slider-1/SliderBody_MidPlateV2-1"
+    ],
+    [
+     0.05,
+     "A. Handles-1/M4x30-7"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-1"
+    ],
+    [
+     0.2,
+     "A. Slider-1/SliderBody_MidPlate2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/MirrorSliderBody_OutPlateV2-2"
+    ],
+    [
+     0.23,
+     "A. Slider-1/SliderBody_OutPlateV2-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/PreloadCableM_ext-1"
+    ],
+    [
+     0.522,
+     "A. Strings-1/PreloadCableP_ext-1"
+    ],
+    [
+     0.984,
+     "A. Handles-1/M4 Nut-1"
+    ],
+    [
+     1.631,
+     "A. Handles-1/M3x8-1"
+    ],
+    [
+     1.732,
+     "A. Slider-1/StopBlock98A-1"
+    ],
+    [
+     2.15,
+     "A. Slider-1/SearSpring-1"
+    ],
+    [
+     3.15,
+     "A. Slider-1/SearSpringSpacerA-1"
+    ],
+    [
+     3.153,
+     "A. Slider-1/SearSpringSpacerB-1"
+    ],
+    [
+     3.273,
+     "A. Slider-1/StopPin2x24-3"
+    ],
+    [
+     3.394,
+     "A. Arm-1/PlateArm_ M-1"
+    ],
+    [
+     3.465,
+     "A. Arm-1/PlateArm-1"
+    ],
+    [
+     4.15,
+     "A. Slider-1/StopDowel3x24-4"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerLeft-1"
+    ],
+    [
+     4.213,
+     "A. Slider-1/TriggerRight-1"
+    ],
+    [
+     4.47,
+     "A. Slider-1/BackerFlatHSS2x4-1"
+    ],
+    [
+     4.704,
+     "A. Slider-1/EccentricBush-1"
+    ],
+    [
+     4.704,
+     "A. Slider-1/EccentricBush-2"
+    ],
+    [
+     5.62,
+     "A. Slider-1/Sear-1"
+    ],
+    [
+     5.714,
+     "A. Slider-1/SafetyStopBolt-1"
+    ],
+    [
+     5.725,
+     "A. Slider-1/SafetyBolt-1"
+    ],
+    [
+     6.0,
+     "A. Arm-1/3x31.4 Dowel-1"
+    ],
+    [
+     7.357,
+     "A. Slider-1/NutStopSleeve-1"
+    ],
+    [
+     7.871,
+     "A. Slider-1/TriggerPivotPin-2"
+    ],
+    [
+     8.256,
+     "A. Slider-1/StopDowel3x24-2"
+    ],
+    [
+     8.832,
+     "A. Slider-1/SafetyDetentWire-1"
+    ],
+    [
+     8.996,
+     "A. Slider-1/TriggerPivotPin-3"
+    ],
+    [
+     9.784,
+     "A. Slider-1/3x10 Dowel-1"
+    ],
+    [
+     10.523,
+     "A. Slider-1/NutV2-1"
+    ],
+    [
+     10.649,
+     "A. Slider-1/TriggerPivotPin-1"
+    ],
+    [
+     13.82,
+     "A. Slider-1/IgliCoating-1"
+    ],
+    [
+     13.911,
+     "A. Slider-1/IgliCoating-6"
+    ],
+    [
+     45.008,
+     "A. Riser-1/25mm Limb Preload-3"
+    ],
+    [
+     45.008,
+     "A. Riser-1/25mm Limb Preload-4"
+    ]
+   ]
+  },
+  "Preload/Folded/Default again": {
+   "errors": [],
+   "parts": 214,
+   "bar_g": 78.685,
+   "largest_move_mm": 1.0000000003174137e-05,
+   "overlaps_mm3": null,
+   "gaps_mm": null
+  }
+ }
+}
