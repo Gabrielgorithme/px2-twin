@@ -432,6 +432,51 @@
    "mem_class": "heavy",
    "test_budget_min": 5,
    "audit": "full"
+  },
+  {
+   "id": "PLATE-TRIM-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 72,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The middle plate's rear corner trimmed to the new handle (Gabriel 1 January)",
+   "spec": "run2/specs/PLATE-TRIM-CAD.md",
+   "acceptance": [
+    "Backup made and checked; SliderBody_MidPlate2 saved with its original outline corrected: nothing of the plate shows past the handle parts from the side, behind or below; internal corners R1.1 or more; the plate forward of x -265 unchanged.",
+    "The bow rebuilds with 0 errors and 0 new warnings; every screw, pin and resting face of the plate kept; strength at the handle before against after, no loaded section over 0.85.",
+    "StopBlock98A untouched, his 0.2 mm fillets read and their effect on contact and clearances written; one before / after picture from his two views."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-RESYNC-TRIM",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 71,
+   "deps": [
+    "PLATE-TRIM-CAD"
+   ],
+   "dep_reason": {
+    "PLATE-TRIM-CAD": "the saved plate"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py px2_twin/effort/test_effort.py",
+   "title": "The trimmed plate and his stop block fillets reach the twin",
+   "spec": "run2/specs/CAD-RESYNC-TRIM.md",
+   "acceptance": [
+    "cad_stale clean, no picture marked older shape for the middle plate or the stop block; their Effort rows on the saved shape.",
+    "Any other shape change since the last read is listed by part; mass of the bow old against new.",
+    "Pins changed only through their test's own path, shown old against new."
+   ],
+   "est_h": 2,
+   "mem_class": "heavy",
+   "test_budget_min": 20,
+   "audit": "full"
   }
  ]
 }
