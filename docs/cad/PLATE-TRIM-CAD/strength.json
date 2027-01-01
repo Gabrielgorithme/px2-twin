@@ -1,0 +1,171 @@
+{
+ "_label": "simulated, one density; share 0.5 per plate assumed; latched = 600 N at the nut, mu 0.30; cocking = lever pivot at the rear stop",
+ "latched before": {
+  "fe_key": "193cc77c9454cba2",
+  "whole plate": {
+   "MPa": 150.6,
+   "u": 0.407,
+   "at_B": [
+    -186.46,
+    9.69,
+    14.58
+   ]
+  },
+  "bolt holes (held)": {
+   "MPa": 36.6,
+   "u": 0.099,
+   "at_B": [
+    -278.43,
+    10.5,
+    14.8
+   ]
+  },
+  "handle end, x < -262, outside the bolt holes": {
+   "MPa": 21.1,
+   "u": 0.057,
+   "at_B": [
+    -276.6,
+    10.5,
+    13.9
+   ]
+  },
+  "new lower edge": {
+   "MPa": 10.4,
+   "u": 0.028,
+   "at_B": [
+    -264.31,
+    9.75,
+    -3.38
+   ]
+  },
+  "nodes": 95473,
+  "equilibrium_ok": true,
+  "warnings": []
+ },
+ "latched after": {
+  "fe_key": "698f628ad62a28d6",
+  "whole plate": {
+   "MPa": 150.2,
+   "u": 0.406,
+   "at_B": [
+    -186.45,
+    8.64,
+    14.57
+   ]
+  },
+  "bolt holes (held)": {
+   "MPa": 37.3,
+   "u": 0.101,
+   "at_B": [
+    -278.43,
+    10.5,
+    14.8
+   ]
+  },
+  "handle end, x < -262, outside the bolt holes": {
+   "MPa": 21.3,
+   "u": 0.058,
+   "at_B": [
+    -276.96,
+    8.43,
+    14.7
+   ]
+  },
+  "new lower edge": {
+   "MPa": 16.9,
+   "u": 0.046,
+   "at_B": [
+    -267.25,
+    10.22,
+    -2.53
+   ]
+  },
+  "nodes": 92406,
+  "equilibrium_ok": true,
+  "warnings": []
+ },
+ "cocking before": {
+  "fe_key": "d0408d5fc4a9d510",
+  "whole plate": {
+   "MPa": 63.8,
+   "u": 0.172,
+   "at_B": [
+    -271.06,
+    7.5,
+    3.15
+   ]
+  },
+  "bolt holes (held)": {
+   "MPa": 63.8,
+   "u": 0.172,
+   "at_B": [
+    -271.06,
+    7.5,
+    3.15
+   ]
+  },
+  "handle end, x < -262, outside the bolt holes": {
+   "MPa": 34.0,
+   "u": 0.092,
+   "at_B": [
+    -269.89,
+    9.56,
+    3.77
+   ]
+  },
+  "new lower edge": {
+   "MPa": 20.7,
+   "u": 0.056,
+   "at_B": [
+    -264.31,
+    9.71,
+    -3.38
+   ]
+  },
+  "nodes": 95581,
+  "equilibrium_ok": true,
+  "warnings": []
+ },
+ "cocking after": {
+  "fe_key": "b95a9001fb4fd381",
+  "whole plate": {
+   "MPa": 66.8,
+   "u": 0.181,
+   "at_B": [
+    -271.06,
+    10.5,
+    3.15
+   ]
+  },
+  "bolt holes (held)": {
+   "MPa": 66.8,
+   "u": 0.181,
+   "at_B": [
+    -271.06,
+    10.5,
+    3.15
+   ]
+  },
+  "handle end, x < -262, outside the bolt holes": {
+   "MPa": 35.3,
+   "u": 0.096,
+   "at_B": [
+    -269.83,
+    8.48,
+    3.81
+   ]
+  },
+  "new lower edge": {
+   "MPa": 35.3,
+   "u": 0.095,
+   "at_B": [
+    -267.25,
+    10.22,
+    -2.53
+   ]
+  },
+  "nodes": 92566,
+  "equilibrium_ok": true,
+  "warnings": []
+ }
+}
