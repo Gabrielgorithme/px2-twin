@@ -497,6 +497,30 @@
    "mem_class": "heavy",
    "test_budget_min": 20,
    "audit": "full"
+  },
+  {
+   "id": "KNURL-REAL",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 5,
+   "deps": [
+    "HANDLE-REAR-LOOK"
+   ],
+   "dep_reason": {
+    "HANDLE-REAR-LOOK": "may change the grip's wood"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The wood's knurling drawn as the ball end mill cuts it (Gabriel 1 January, very low priority)",
+   "spec": "run2/specs/KNURL-REAL.md",
+   "acceptance": [
+    "Both side woods show round grooves of the 2 mm ball, parallel passes, 0.8 deep, same pitch and middle lines, still driven by named dimensions; or a plain account of what SolidWorks refuses.",
+    "Rebuild time and triangle count old against new; 0 errors, 0 new warnings; backup checked; one close-up picture old beside new."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "light"
   }
  ]
 }
