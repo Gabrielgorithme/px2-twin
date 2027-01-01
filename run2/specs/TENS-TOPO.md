@@ -52,6 +52,14 @@ What the coordinator sees still wrong on it (his eye decides in the end):
 - Bodies and recipe: the worker, `docs/tens_topo/tip/`. Fusion: the coordinator. Free, 3-axis from above and below, and a stiffer one.
 - He sees the natural shapes first (one picture, side by side), then the drawn end follows what he likes in them, with the look points above. The chosen end still passes our own solves, u 0.85 or less.
 
+## Gabriel's pick of the tip (1 January 2027, 12:40; it replaces the cut corners above)
+He chose **"B, cleaned up"**: Fusion's 3-axis shape (`docs/tens_topo/tip/fusion/tip_02_3axis_7075_it18.stl`, numbers in its README) from the picture on the whole bow (`docs/cards/TENS-TOPO_tips_on_bow.png`). What he was told: same flow into the arm, slim nose, smooth faces, a simpler underside. The plain kite sketch in that picture was not picked: it reads as a nut on the arm's end.
+- Keep what makes it B: the arm narrows, swells once round the knob, widest 5 to 10 behind the axis, and runs out in a slim nose about 10 ahead; the top sweeps up into the arm in one curve behind the cable's room.
+- Clean: a few large surfaces, each edge one even line. **No bumps (Gabriel, 12:45: "The curved surface look bumpy on this preview").** Draw real curves and lofts, never a copy of the mesh; check with curvature or reflection lines, and use fine triangles in the pictures so that they show the true surface.
+- Underside: one plain face or one shallow hollow with a ball end mill's radius, whatever looks calmer and mills in the two set-ups of today. Weight is no issue: add metal where a line or the strength needs it.
+- The rest of the bar follows: arm edges, bridge and window in the same language (the window's blob with the tooth is still to be cleaned), one continuous bevel.
+- Order: quick solid, look at it on the bow yourself, redraw, then **one** version to the coordinator with pictures as in `tip/bow_picture.py` (on the bow, close, from below) beside B as it came. Long solves (u 0.85 or less, ringing included) only after his yes.
+
 ## Done when
 The acceptance lines hold.
 
