@@ -39,6 +39,6 @@ Status: @STATUS@. No CAD file and no twin file touched.
 - 01-01 Decided: strip in one piece laid on from above, so no joint; in front one level lip, not a fill that follows each step.
 - 01-01 Decided: squeeze 0.1 with the 98A on the shopping list; up to 0.2 with 95A or softer.
 - 01-01 Decided: solves recorded as `solved_not_exported` in `data/fe_fields/manifest.d/HANDLE-REAR-LOOK.json`; the twin shows today's parts until the CAD is changed.
-- 01-01 Found, not changed: the ripple in the upper wood is in today's CAD surface; proposal at the end of `CAD.md`.
+- 01-01 Found: the ripple in the upper wood is in today's CAD surface. Redrawn on a copy with the edges kept (`cheek.py`, `step/proposal/`); a separate item in `CAD.md` that needs its own yes.
 
 Build: `PYTHONPATH=scratch/ocp python -W ignore docs/handles/rear/shapes.py keep halves bow smooth soft`, then `seam.py`, `gasket.py`, `fold.py keep_soft`, `fold_gasket.py`, `reach.py keep_soft 1.0` (`PART=HandleBoneLeft`), `fine.py PART now|new`, `card_final.py`, `card_seam.py`. Halves: `REAR_SHAPE=final5 python docs/fe/handle_rear/halves.py downK_left_5 foldedK_left_5 --spot`. New worktree: copy `scratch/rear` and `scratch/ocp` from this one.

@@ -64,8 +64,7 @@ LIP = box(-266.0, -10.5, FRONT, 9.15)
 TOP = -2.27                                                          # the plates' underside at FRONT: the level upper line
 prof = np.array([(-266.0, -5.95), (FRONT, -5.95), (FRONT, TOP), (-264.3, -.001), (-266.0, -.001)])
 ramp = mf.CrossSection([prof], mf.FillRule.EvenOdd).extrude(19.65).rotate([90, 0, 0]).translate([0, 9.15, 0])
-free = prism(box(-260.3, -4.3, -240, 4.2), -7, LEVEL)                # over the middle wood's sloping nose the lower line stays level
-raw = prism(deep.intersection(inn).difference(LIP), -5.95, -.001) + prism(deep.difference(inn).difference(LIP).difference(box(-300, -10.75, -240, -10.49)), -5.95, -1.85) + prism(deep.intersection(box(-300, -10.75, -240, -10.49)), -5.95, -2.995) + ramp + prism(band.difference(wall), -3.48, -2.995) + prism(tongue[0], -3.2, 5.2) + prism(tongue[1], -3.2, 5.2) - free
+raw = prism(deep.intersection(inn).difference(LIP), -5.95, -.001) + prism(deep.difference(inn).difference(LIP).difference(box(-300, -10.75, -240, -10.49)), -5.95, -1.85) + prism(deep.intersection(box(-300, -10.75, -240, -10.49)), -5.95, -2.995) + ramp + prism(band.difference(wall), -3.48, -2.995) + prism(tongue[0], -3.2, 5.2) + prism(tongue[1], -3.2, 5.2)
 for k in LOW + UPP:
     raw = raw - S[k]
 for k in UPP:                                                        # nothing above an upper part's underside
