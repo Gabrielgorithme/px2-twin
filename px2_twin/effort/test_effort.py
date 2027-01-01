@@ -707,10 +707,11 @@ def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     for p in fat:
         if p != "tensioner":
             assert s[p]["row"] in {r["id"] for r in fat[p]}, p  # fatigue is the worse one for each of them
-    # CAD-RESYNC-KNOB: but the Tensioner, whose knob hole is squeezed all the time by the countersunk screw: yield (0.63) is worse than fatigue (0.52)
+    # CAD-RESYNC-KNOB: but the Tensioner, whose knob hole is squeezed all the time by the countersunk screw: yield (0.63) is worse than fatigue (0.58)
+    # KNOB-B-MESH, old -> new, the arm's ringing counted: 0.52 -> 0.58
     assert s["tensioner"]["row"] == "tensioner_hole_edge"
     fatigue = {r["id"]: row_value(r, dc["shot"]["loads"])["u"] for r in fat["tensioner"]}
-    assert round(max(fatigue.values()), 2) == 0.52 and max(fatigue, key=fatigue.get) == "tensioner_hole_edge_fatigue"
+    assert round(max(fatigue.values()), 2) == 0.58 and max(fatigue, key=fatigue.get) == "tensioner_hole_edge_fatigue"
     d = dc["dry_fire"]["parts"]
     # cams 1.40 -> 1.65: the string's peak over 60 ms, 2630 -> 3100 N (STRING-SWING); the others, old -> new: 1.03 -> 1.33 (the upper band; 1.07 with the rope's wrap pressure), 1.44 -> 1.93
     # CAD-RESYNC-MOUNT, the new mount: knob 1.33 -> 0.65, screw 1.93 -> 0.71, Tensioner 1.28 -> 0.85
@@ -727,7 +728,8 @@ def test_knob_screw_fatigue_is_the_parts_table():
     borrowed. CAD-RESYNC-LAST: the page shows SHOT-CORD's reading of the contact solves with the screw loose (u 0.65 at 1520 N);
     the hand upper bound it replaces (0.91 at 1416 N, 0.97 at 1520 N) stays as a reference row. CAD-RESYNC-MOUNT: both were the M6 screw's
     and are reference rows now. CAD-RESYNC-KNOB: the M8 shoulder screw has left the bow with its rows (swing u 0.08, steady core 0.47); the page's are the M6 x 10 countersunk
-    screw's, swing u 0.36, and its steady core stress (0.53) is the worse one."""
+    screw's, swing u 0.12, and its steady core stress (0.53) is the worse one. KNOB-B-MESH, old -> new: swing 0.36 (highest node of the glued core) -> 0.12 (nominal stress,
+    as the limit is meant, ringing counted)."""
     from px2_twin.twin.effort_timeline import answers, design_case
     r = BY_ID["knob_screw_fatigue"]
     assert r["tag"].startswith("assumed (hand, upper bound") and answers(r, dry=False) and not answers(r, dry=True)
@@ -740,7 +742,7 @@ def test_knob_screw_fatigue_is_the_parts_table():
     assert answers(c, dry=False) and not answers(c, dry=True)
     assert round(row_value(c, {"Ts_N": 1520.0})["u"], 2) == 0.65 and round(row_value(r, {"Ts_N": 1520.0})["u"], 2) == 0.97
     dc = design_case()
-    assert answers(m6, dry=False) and not answers(m6, dry=True) and round(row_value(m6, {"Ts_N": 1520.0})["u"], 2) == 0.36
+    assert answers(m6, dry=False) and not answers(m6, dry=True) and round(row_value(m6, {"Ts_N": 1520.0})["u"], 2) == 0.12
     # the squeezed core on yield is the worse of the two in a shot too
     assert {dc[k]["parts"]["knob_screw"]["row"] for k in ("shot", "dry_fire")} == {"knob_screw_b_core"}
 

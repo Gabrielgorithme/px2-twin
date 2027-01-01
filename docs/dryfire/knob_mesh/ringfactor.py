@@ -27,7 +27,8 @@ def places(c):
     kn = np.zeros(len(r), bool)
     kn[c.kn] = True
     return {"first thread": kn & (r < 5.5) & (abs(z - 15.0) < 1.0), "last thread": kn & (r < 5.5) & (abs(z - 18.25) < 1.0),
-            "hole's edge": c.arm & (r < 8.0) & (r > 6.3) & (z > 17.0) & (z < 18.95)}
+            "hole's edge": c.arm & (r < 8.0) & (r > 6.3) & (z > 17.0) & (z < 18.95),
+            "screw's seat": c.arm & (r < 6.0) & (z > 10.0) & (z < 13.0)}
 
 
 def main(names):
