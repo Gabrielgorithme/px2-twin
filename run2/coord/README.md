@@ -86,7 +86,7 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
   restart it. Before a big solve, ask the other workers to hold their browser tests.
 
 ## SolidWorks
-- One job at a time, with a backup first. His unsaved documents are never discarded without his yes. While he edits in
+- One job at a time, with a backup first. His unsaved documents are never discarded without his yes. (Assemblies only: standing yes since 2027-01-01, `lock/6_solidworks.md`.) While he edits in
   SolidWorks, start no SolidWorks work and keep the CAD task parked until he says the part is saved and closed.
 - Hard crash (an SLDEXITAPP window, or SLDWORKS not responding for over ~3 min with no task driving it): restart it
   without asking (Gabriel 12-14), then tell him. Steps: tell the CAD worker to save nothing; stop SLDEXITAPP and the
@@ -113,7 +113,7 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
 - Generative study: a docked window can stop redrawing and look dead: drag it away from the edge. The study offers only
   library materials, not a document's own: take the stock one and scale the safety factor by the two yields. A "keep"
   body and a "no-go" body may not overlap even by rounding: shrink hole plugs by 0.05 mm. Gravity is on by default in
-  every load case. Hidden bodies still count. The preview is local and free: run it before the cloud job.
+  every load case. Hidden bodies still count. Load cases: switch gravity off in the first one, then clone it. In a value box click, Ctrl+A, type: a triple click leaves the old text in. The STEP import joins split round faces again: split them in Fusion by script. The preview is local and free: run it before the cloud job.
 - The mouse wheel zooms in when scrolled down; picking is surer with the camera set by script.
 
 ## SolidWorks on Winder (Gabriel 12-20)
