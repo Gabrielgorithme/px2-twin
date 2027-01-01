@@ -79,7 +79,7 @@ def test_fatigue_rows_answer_for_a_bolt_and_not_for_a_dry_fire():
     fat = {r["id"] for r in all_rows() if r.get("bolt_only")}
     bolt, dry = (effort_block({"samples": [s], "point_results": [], "shot": {"mode": m}}) for m in ("bolt", "dry_fire"))
     assert fat <= set(bolt["sample_rows"][0]) and not fat & set(dry["sample_rows"][0])
-    assert {"cam_cable_foot", "cam_post_neck", "cableknob_m8", "knob_screw_m8_core"} <= set(dry["sample_rows"][0])
+    assert {"cam_cable_foot", "cam_post_neck", "cableknob_b", "knob_screw_b_core"} <= set(dry["sample_rows"][0])
     assert bolt["samples"][0]["cams"]["row"] == "cam_cable_foot_fatigue"
     assert dry["samples"][0]["cams"]["row"] == "cam_cable_foot"
     assert bolt["design_case"]["shot"]["parts"]["cams"]["u"] > bolt["samples"][0]["cams"]["u"]

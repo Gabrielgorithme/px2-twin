@@ -1,0 +1,183 @@
+{
+ "label": "drawn cable against the CAD's mesh, read from the page",
+ "timeline": {
+  "mesh": "px2_2027-01-01",
+  "eye": {
+   "r_mm": 9.779,
+   "throat_mm": 23.5,
+   "loop_mm": 81.85,
+   "dz_mm": -0.21719999999999828,
+   "z_mm": 21,
+   "wrap_deg": 229.18070134188184,
+   "source": "data/string_spec.json runs[cable].build.knob_eye (KNOB-B-CAD: groove floor D16.6, throat 23.5 mm)",
+   "provenance": "assumed (cord radius from STR-SIZE; knob and groove from CAD)"
+  },
+  "samples": 763,
+  "sides": {
+   "left": {
+    "drawn": 763,
+    "not_drawn": 0,
+    "places_measured": 249,
+    "knob": "CableKnob#1",
+    "deepest_mm": {
+     "eye | CableKnob#1": [
+      0.001,
+      [
+       -199.59,
+       34.93,
+       21.0
+      ],
+      "return.rest #0+0"
+     ]
+    },
+    "z": [
+     21.0,
+     21.0
+    ],
+    "off_axis": [
+     0.0,
+     0.0
+    ],
+    "radius": [
+     9.778,
+     9.7791
+    ],
+    "r_drawn": [
+     1.4785,
+     1.4785
+    ],
+    "join": [
+     0.0,
+     0.0
+    ]
+   },
+   "right": {
+    "drawn": 763,
+    "not_drawn": 0,
+    "places_measured": 260,
+    "knob": "CableKnob#2",
+    "deepest_mm": {
+     "eye | CableKnob#2": [
+      0.001,
+      [
+       -199.59,
+       -35.03,
+       21.0
+      ],
+      "return.rest #0+0"
+     ]
+    },
+    "z": [
+     21.0,
+     21.0
+    ],
+    "off_axis": [
+     0.0,
+     0.0
+    ],
+    "radius": [
+     9.778,
+     9.7791
+    ],
+    "r_drawn": [
+     1.4785,
+     1.4785
+    ],
+    "join": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "Play": {
+  "mesh": "px2_2027-01-01",
+  "eye": {
+   "r_mm": 9.779,
+   "throat_mm": 23.5,
+   "loop_mm": 81.85,
+   "dz_mm": -0.21719999999999828,
+   "z_mm": 21,
+   "wrap_deg": 229.18070134188184,
+   "source": "data/string_spec.json runs[cable].build.knob_eye (KNOB-B-CAD: groove floor D16.6, throat 23.5 mm)",
+   "provenance": "assumed (cord radius from STR-SIZE; knob and groove from CAD)"
+  },
+  "samples": 389,
+  "sides": {
+   "left": {
+    "drawn": 389,
+    "not_drawn": 0,
+    "places_measured": 61,
+    "knob": "CableKnob#1",
+    "deepest_mm": {
+     "eye | CableKnob#1": [
+      0.001,
+      [
+       -199.59,
+       34.93,
+       21.0
+      ],
+      "rest"
+     ]
+    },
+    "z": [
+     21.0,
+     21.0
+    ],
+    "off_axis": [
+     0.0,
+     0.0
+    ],
+    "radius": [
+     9.778,
+     9.7791
+    ],
+    "r_drawn": [
+     1.4785,
+     1.4785
+    ],
+    "join": [
+     0.0,
+     0.0
+    ]
+   },
+   "right": {
+    "drawn": 389,
+    "not_drawn": 0,
+    "places_measured": 60,
+    "knob": "CableKnob#2",
+    "deepest_mm": {
+     "eye | CableKnob#2": [
+      0.001,
+      [
+       -199.59,
+       -35.03,
+       21.0
+      ],
+      "rest"
+     ]
+    },
+    "z": [
+     21.0,
+     21.0
+    ],
+    "off_axis": [
+     0.0,
+     0.0
+    ],
+    "radius": [
+     9.778,
+     9.7791
+    ],
+    "r_drawn": [
+     1.4785,
+     1.4785
+    ],
+    "join": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ }
+}

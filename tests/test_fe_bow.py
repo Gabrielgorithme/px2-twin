@@ -100,12 +100,13 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
     # Allowable per ledger #24: fatigue 338 MPa for the loads of every shot, yield 460 MPa for the one-off dry fire.
     # CAD-RESYNC-BOW 12-29: solves of the chamfered Tensioner without its pocket; the three "_m8" fields are superseded.
     # CAD-RESYNC-RISER 12-30: the same three on the Tensioner with its low rear edge broken.
-    allow = {"shot_190gr_1416N_chamfer": (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)"),
-             "latched_580N_chamfer": (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)"),
-             "dry_fire_5050N_chamfer": (460.0, "7075-T6 Sy 460 MPa (rows.json)")}
+    # CAD-RESYNC-KNOB 2027-01-01: the same three on the bar with the flush-screw knob's hole, the shot at the design's 1520 N (was 1416); the "_chamfer" fields are in _archive.
+    allow = {"shot_190gr_1520N_flush": (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)"),
+             "latched_580N_flush": (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)"),
+             "dry_fire_5050N_flush": (460.0, "7075-T6 Sy 460 MPa (rows.json)")}
     assert set(tens_metas) == set(allow)
-    solved = json.loads((REPO / "docs/cad/CAD-RESYNC-RISER/tensioner_solve.json").read_text(encoding="utf-8"))
-    of = {"shot_190gr_1416N_chamfer": "shot", "latched_580N_chamfer": "latched", "dry_fire_5050N_chamfer": "dry"}
+    solved = json.loads((REPO / "docs/cad/CAD-RESYNC-KNOB/bar_solve.json").read_text(encoding="utf-8"))
+    of = {"shot_190gr_1520N_flush": "shot", "latched_580N_flush": "latched", "dry_fire_5050N_flush": "dry"}
     for lc, s in tens_metas.items():
         meta = json.loads((FIELDS_DIR / "Tensioner" / f"{lc}.json").read_bytes())
         assert meta["format"] == "px2.fe_field" and meta["version"] == "1.1"

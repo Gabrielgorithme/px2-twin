@@ -50,7 +50,7 @@ TRIGGER_FACES = "docs/cad/CAD-STALE/trigL_faces_2026-12-29.json"
 # 12-22 and 12-21 files (kept).
 # CAD-RESYNC-MOUNT 12-27: the new cable mount (envelope, +122.6 mm2 of Tensioner) supersedes the 12-25 envelope (kept); its handle is still the one of 12-25.
 # CAD-RESYNC-BOW 12-29: the halves' redrawn tips and web edge, the pads in the sear, the magnet slot and the folding pocket supersede the 12-25 and 12-27 files (kept).
-ENVELOPE = "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-30.json"
+ENVELOPE = "docs/cad/CAD-STALE/trigger_zone_envelope_2027-01-01.json"
 SEAR_REST = "docs/cad/CAD-STALE/sear_rest_2026-12-29.json"
 SEAR_VS_NUT = "docs/cad/CAD-RESYNC-BOW/sear_vs_nut_2026-12-29.json"
 OLD = {"trigger": "docs/cad/CAD-D3/trigL_faces_after.json",

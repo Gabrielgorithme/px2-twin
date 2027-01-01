@@ -105,9 +105,9 @@ SF_SHOT, SF_DRY, CREEP_MAX = 2.5, 1.5, 0.10  # targets (decision 2)
 CAM_DRYFIRE_EA = 266.0  # kN, cam roots R0.2 at (b), E35 (TENS-OPT section 9); 320 in AS-SIZE
 
 # seats: groove bottom radius (contact surface) and wrap; twin pitch radius = bottom + 1.5 (Ø3 cord)
-# the cable knob in his CAD since 12-26 (MOUNT-TAKEUP): smallest groove floor (tightest bend, so the seat judged), the floors
+# the cable knob in his CAD since 2027-01-01 (KNOB-B-CAD): smallest groove floor (tightest bend, so the seat judged), the floors
 # milled to take up cable, the eye's throat from the knob's centre, the groove's mid-plane in frame B
-KNOB_R, KNOB_FLOORS_D, KNOB_THROAT, KNOB_Z = 7.5, (15.0, 15.4, 15.8, 16.2, 16.6, 17.0, 17.4), 22.0, 21.0
+KNOB_R, KNOB_FLOORS_D, KNOB_THROAT, KNOB_Z = 8.3, (16.6, 17.0, 17.4, 17.8, 18.2, 18.6, 19.0), 23.5, 21.0
 SEATS = {
     "primary": [
         # name, zone, contact radius (D/2) or None, carried by the whole bundle (body) or one loop leg, groove width
@@ -125,7 +125,7 @@ SEATS = {
         dict(seat="cam R11 cable disc, groove 3.0 x 1.5", zone="body", R=9.5, part="body", width=3.0, cases=("shot154", "dry", "static")),
         dict(seat="cam H1 boss R8 pitch (bottom R6.5), groove 3.0; Ø6.97 hole inside", zone="loop_cam", R=6.5,
              part="leg", width=3.0, cases=("shot154", "dry", "static")),
-        dict(seat="CableKnob groove, floor D15.0 (smallest of 15.0 to 17.4), z 19-23 (4.0 wide)", zone="loop_knob", R=KNOB_R, part="leg", width=4.0,
+        dict(seat="CableKnob groove, floor D16.6 (smallest of 16.6 to 19.0), R1.5 at z 21, room z 19.0 to 22.5", zone="loop_knob", R=KNOB_R, part="leg", width=3.5,
              cases=("shot154", "dry", "static")),
     ],
 }
@@ -172,7 +172,7 @@ def build_cable(n: int) -> dict:
         cam_eye_loop_mm=round(loop_len(12.0, 6.5 + d_h1 / 2), 2), cam_eye_loop_twin_mm=54.70,
         knob_eye_loop_mm=round(loop_len(KNOB_THROAT, KNOB_R + d_kn / 2), 2),
         knob_eye=dict(throat_from_knob_centre_mm=KNOB_THROAT, centreline_radius_mm=round(KNOB_R + d_kn / 2, 3), z_B_mm=KNOB_Z,
-                      groove_floor_D_mm=list(KNOB_FLOORS_D), source="MOUNT-TAKEUP (docs/strings/knob_size.json, cable_length.json); the CAD's CableKnob"),
+                      groove_floor_D_mm=list(KNOB_FLOORS_D), source="KNOB-B-CAD (docs/strings/knob_size.json, cable_length.json); the CAD's CableKnob"),
         turns_on_jig=n // 2,
         tolerance="build 0 to +2 mm long, never short; a larger knob takes up 0 to 2.8 mm (the knob sits in a plain hole and cannot slide)",
         servings=[dict(what="cam eye loop (H1)", thread="Halo .017", length_mm=round(loop_len(12.0, 6.5 + d_h1 / 2)),
@@ -253,7 +253,7 @@ def main() -> dict:
             build=BUILD[run](n),
             seats=r["rows"]))
     spec = dict(
-        task="STR-SIZE", date="2026-12-04", updated="2026-12-27 CAD-RESYNC-MOUNT: the cable's knob end on the mount of 12-26 (was floor R6, throat 14, slot)",
+        task="STR-SIZE", date="2026-12-04", updated="2027-01-01 CAD-RESYNC-KNOB: the cable's knob end on KNOB-B-CAD's knob (was floor D15.0, throat 22)",
         label="measured (maker datasheet values, DESIGN_LOCK 2) / assumed (retailer and typical material data) / loads "
               "simulated (BAL-04); per field in materials.string.provenance and materials.servings.*.provenance",
         source="docs/strings/str_size.py; docs/handoffs/STR-SIZE.md",

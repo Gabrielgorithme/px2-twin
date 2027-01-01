@@ -390,13 +390,14 @@ _KNOB_EYE: dict | None = None
 
 
 def knob_eye() -> dict:
-    """TWIN-GAB4 item 1: the cable's eye round its CableKnob, from CAD-STR (docs/cad/CAD-STR/string_geometry.json,
-    LoadCableP_ext Path_EyeKnob): groove centreline radius, knob centre to the eye's throat on the span line, the loop
+    """TWIN-GAB4 item 1: the cable's eye round the first CableKnob (floor R6), which the older builds' mesh sets still draw, from CAD-STR
+    as it was for that knob (docs/cad/CAD-STR/string_geometry_2026-12-17.json; string_geometry.json follows the knob in his CAD),
+    LoadCableP_ext Path_EyeKnob: groove centreline radius, knob centre to the eye's throat on the span line, the loop
     length and the eye's z step from the span. The page draws the eye about the knob of its own mesh (follows a CAD
     export); the cam wrap comes from the cam tracks above."""
     global _KNOB_EYE
     if _KNOB_EYE is None:
-        src = Path(__file__).resolve().parents[2] / "docs" / "cad" / "CAD-STR" / "string_geometry.json"
+        src = Path(__file__).resolve().parents[2] / "docs" / "cad" / "CAD-STR" / "string_geometry_2026-12-17.json"
         g = json.loads(src.read_text(encoding="utf-8"))
         part = g["parts"]["LoadCableP_ext"]
         sk = {s["name"]: s for s in part["sketches"]}
@@ -412,27 +413,27 @@ def knob_eye() -> dict:
             "dz_mm": float(eye["z"]) - float(span["z"]),
             "z_mm": float(eye["z"]),  # TWIN-FIX4: the eye's (and the throat's) CAD height, the knob groove mid-plane
             "wrap_deg": 360.0 - 2.0 * math.degrees(math.acos(float(arc["r"]) / d)),
-            "source": "docs/cad/CAD-STR/string_geometry.json LoadCableP_ext (Path_EyeKnob, Path_SpanFree or Path_Span, lengths.knob_eye_loop)",
+            "source": "docs/cad/CAD-STR/string_geometry_2026-12-17.json LoadCableP_ext (Path_EyeKnob, Path_SpanFree or Path_Span, lengths.knob_eye_loop)",
             "provenance": "assumed (CAD-STR cord centreline on the R7.5 x R1.5 knob groove)",
         }
     return _KNOB_EYE
 
 
 def knob_eye_for(build: str) -> dict:
-    """The eye for the knob the build's mesh set draws: CAD-STR's on the old knob; on the mount of 12-26 (its set holds the
-    M8 shoulder screw) string_spec.json's, closed 22 mm out on the larger groove (CAD-RESYNC-MOUNT)."""
+    """The eye for the knob the build's mesh set draws: CAD-STR's on the old knob; on the knob of KNOB-B-CAD (its set holds
+    the M6x10 screw) string_spec.json's: round the floor of the groove, at the groove's height (CAD-RESYNC-KNOB)."""
     old, repo = knob_eye(), Path(__file__).resolve().parents[2]
     index = json.loads((repo / "px2_twin/web/3d/meshes/index.json").read_text(encoding="utf-8"))
     mesh = index.get("builds", {}).get(build, index["default"])
     parts = json.loads((repo / "px2_twin/web/3d/meshes" / mesh / "parts.json").read_text(encoding="utf-8"))["parts"]
-    if not any(p["product"] == "M8x12 Shoulder" for p in parts):
+    if not any(p["product"] == "M6x10 Countersunk" for p in parts):
         return old
     run = next(r for r in json.loads((repo / "data/string_spec.json").read_text(encoding="utf-8"))["runs"] if r["id"] == "cable")
     e = run["build"]["knob_eye"]
     r, d, z = e["centreline_radius_mm"], e["throat_from_knob_centre_mm"], e["z_B_mm"]
     return {"r_mm": r, "throat_mm": d, "loop_mm": run["build"]["knob_eye_loop_mm"], "dz_mm": old["dz_mm"] + z - old["z_mm"], "z_mm": z,
             "wrap_deg": 360.0 - 2.0 * math.degrees(math.acos(r / d)),
-            "source": "data/string_spec.json runs[cable].build.knob_eye (MOUNT-TAKEUP: groove floor D15.0, throat 22 mm)",
+            "source": "data/string_spec.json runs[cable].build.knob_eye (KNOB-B-CAD: groove floor D16.6, throat 23.5 mm)",
             "provenance": "assumed (cord radius from STR-SIZE; knob and groove from CAD)"}
 
 

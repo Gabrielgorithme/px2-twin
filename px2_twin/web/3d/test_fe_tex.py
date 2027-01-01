@@ -57,7 +57,7 @@ def test_fe_tex_files_lf_and_no_external_urls():
 # repeated every shot), as task TENSIONER-FIELD was specified (12-23). Every other 7075 field is judged on yield, 460 MPa.
 # CAD-RESYNC-BOW: the 12-29 shapes' fields; the solid clamps, both carriage plates and the riser halves are on 338 too now.
 FATIGUE_7075_FIELDS = {
-    "Tensioner/shot_190gr_1416N_chamfer", "Tensioner/latched_580N_chamfer",
+    "Tensioner/shot_190gr_1520N_flush", "Tensioner/latched_580N_flush",
     "PlateSliderV3/latched_rear_stop_E37_tooth", "PlateSliderV3_M/latched_rear_stop_E37_tooth",
     *(f"{c}/shot_190gr_E37_axle2020_solid" for c in ("LimbClamp", "LimbClamp_Lower", "MirrorLimbClamp", "MirrorLimbClamp1_Lower")),
     *(f"{r}/{c}_E37_pins" for r in ("RiserLeft", "RiserRight") for c in ("latched", "shot"))}
