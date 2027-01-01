@@ -1339,34 +1339,40 @@
   {
    "part": "SliderBody_MidPlate2#1",
    "load_case": "latched_517_mu030",
-   "fe_key": "55f96d3ee3620c4a",
+   "fe_key": "d0cf44343569c22c",
    "source": {
-    "mesh_set": "px2_2026-12-20"
+    "step": "docs/fe/inputs/SliderBody_MidPlate2_frameB_2027-01-01.step",
+    "sha256": "07fab24204dec047",
+    "volume_mm3": 7224.935,
+    "cad_mm3": 7225.7323
    },
    "shape": {
-    "volume_mm3": 8129.0614,
-    "area_mm2": 6859.7795,
+    "volume_mm3": 7230.1361,
+    "area_mm2": 6159.8809,
     "inertia_mm5": [
-     462387.738,
-     11513856.541,
-     11964050.687
+     327993.338,
+     9474408.37,
+     9791556.504
     ]
    }
   },
   {
    "part": "SliderBody_MidPlate2#2",
    "load_case": "latched_517_mu030",
-   "fe_key": "55f96d3ee3620c4a",
+   "fe_key": "d0cf44343569c22c",
    "source": {
-    "mesh_set": "px2_2026-12-20"
+    "step": "docs/fe/inputs/SliderBody_MidPlate2_frameB_2027-01-01.step",
+    "sha256": "07fab24204dec047",
+    "volume_mm3": 7224.935,
+    "cad_mm3": 7225.7323
    },
    "shape": {
-    "volume_mm3": 8129.0614,
-    "area_mm2": 6859.7795,
+    "volume_mm3": 7230.1361,
+    "area_mm2": 6159.8809,
     "inertia_mm5": [
-     462387.738,
-     11513856.541,
-     11964050.687
+     327993.338,
+     9474408.37,
+     9791556.504
     ]
    }
   },

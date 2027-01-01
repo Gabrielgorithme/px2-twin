@@ -1,0 +1,138 @@
+{
+ "label": "simulated (law estimate)",
+ "source": "docs/sear_cad/flatface_s18.json blocks.real_b2.5",
+ "round_mm": 0.2,
+ "face_mm": [
+  3.75,
+  8.1
+ ],
+ "blocks": {
+  "sharp": {
+   "soft_gent": {
+    "408": {
+     "strain_max": 0.349
+    },
+    "600": {
+     "strain_max": 0.46
+    }
+   },
+   "nominal_gent": {
+    "408": {
+     "strain_max": 0.278
+    },
+    "600": {
+     "strain_max": 0.366
+    }
+   },
+   "stiff_gent": {
+    "408": {
+     "strain_max": 0.216
+    },
+    "600": {
+     "strain_max": 0.284
+    }
+   },
+   "nominal_secant": {
+    "408": {
+     "strain_max": 0.193
+    },
+    "600": {
+     "strain_max": 0.254
+    }
+   },
+   "stiff_secant": {
+    "408": {
+     "strain_max": 0.161
+    },
+    "600": {
+     "strain_max": 0.212
+    }
+   }
+  },
+  "rounds": {
+   "soft_gent": {
+    "408": {
+     "strain_max": 0.34
+    },
+    "600": {
+     "strain_max": 0.449
+    }
+   },
+   "nominal_gent": {
+    "408": {
+     "strain_max": 0.27
+    },
+    "600": {
+     "strain_max": 0.356
+    }
+   },
+   "stiff_gent": {
+    "408": {
+     "strain_max": 0.209
+    },
+    "600": {
+     "strain_max": 0.276
+    }
+   },
+   "nominal_secant": {
+    "408": {
+     "strain_max": 0.187
+    },
+    "600": {
+     "strain_max": 0.247
+    }
+   },
+   "stiff_secant": {
+    "408": {
+     "strain_max": 0.156
+    },
+    "600": {
+     "strain_max": 0.206
+    }
+   }
+  },
+  "strips": {
+   "soft_gent": {
+    "408": {
+     "strain_max": 0.357
+    },
+    "600": {
+     "strain_max": 0.471
+    }
+   },
+   "nominal_gent": {
+    "408": {
+     "strain_max": 0.284
+    },
+    "600": {
+     "strain_max": 0.374
+    }
+   },
+   "stiff_gent": {
+    "408": {
+     "strain_max": 0.221
+    },
+    "600": {
+     "strain_max": 0.291
+    }
+   },
+   "nominal_secant": {
+    "408": {
+     "strain_max": 0.197
+    },
+    "600": {
+     "strain_max": 0.26
+    }
+   },
+   "stiff_secant": {
+    "408": {
+     "strain_max": 0.164
+    },
+    "600": {
+     "strain_max": 0.217
+    }
+   }
+  }
+ },
+ "method_check_sharp_vs_s18_pct": 0.26
+}

@@ -30,8 +30,6 @@ KNOWN_GEOMETRY_DIFF = {
     "Tensioner#1": "coarse twin tessellation of the S-curved tensioner (3,808 triangles) vs the FE solid; symmetric half model drawn whole",
     "SliderBody_OutPlateV2#1": "FE corners off the final CAD plate by up to 0.86 mm (FE-EXPORT)",
     "MirrorSliderBody_OutPlateV2#1": "as SliderBody_OutPlateV2#1",
-    "SliderBody_MidPlate2#1": "FE corners off the final CAD plate by up to 1.62 mm (FE-EXPORT)",
-    "SliderBody_MidPlate2#2": "as SliderBody_MidPlate2#1",
 }
 # TEMPORARY exemptions go here, one per part whose field the page marks "older shape", with the largest distance in mm; once the
 # mark is gone the exemption fails the test below. The knob's two (0.35 mm) ended with CAD-RESYNC-MOUNT's solve of the new knob.
