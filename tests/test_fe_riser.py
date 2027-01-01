@@ -69,7 +69,11 @@ def _bow() -> tuple[set, list[dict]]:
     d = _j(FIELDS / "manifest.d" / "CAD-RESYNC-BOW.json")
     solves = {k: s for k, s in _j(REPO / "docs/cad/CAD-RESYNC-BOW/limb_root.json")["solves"].items() if not k.startswith("riser_")}
     solves |= _j(REPO / "docs/cad/CAD-RESYNC-RISER/riser_solve.json")["cases"]      # CAD-RESYNC-RISER 12-30: the riser halves with the R6 window corner
-    keys = {s["key"] for s in solves.values()}
+    # CAD-RESYNC-REAR 2027-01-01, pins old -> new: the riser (front holes for M3) and the front holder (1 mm thicker, sunk screws) solved again on the saved shapes:
+    # 3d79c53193b349fb, f6c9030001393b6a, e118547e384293da -> 50d505d80d1bc886, f4ecccb2b8f6e02e, a5ff8aa36bc31961; fsb38a46f0a373fe -> fs58282070542c3a
+    rear = REPO / "docs/cad/CAD-RESYNC-REAR"
+    solves = {k: s for k, s in solves.items() if k not in ("latched", "shot", "dry_a", "dry_b", "dry_d")} | _j(rear / "riser_solve.json")["cases"]
+    keys = {s["key"] for s in solves.values()} | {_j(rear / "holder_import.json")["states"]["front"]["fe_key"]}
     return {(q["part"], q["load_case"]) for q in d["supersedes"]}, [e for e in d["entries"] if e["fe_key"] in keys]
 
 
@@ -238,7 +242,9 @@ def test_manifest_and_exported_fields_v11():
     new = [e for e in today["entries"] if e["part"].startswith("RearLimbHolder")]
     ents = [e for e in ents if (e["part"], e["load_case"]) not in gone]
     # CAD-RESYNC-MOUNT 12-27: replaced again by the slipping-joint solves of the 7075 holder with its pin; the 12-25 results are still checked below
-    mount, slip = _j(FIELDS / "manifest.d" / "CAD-RESYNC-MOUNT.json"), _j(REPO / "docs/cad/CAD-RESYNC-MOUNT/holder_import.json")["states"]
+    # CAD-RESYNC-REAR 2027-01-01, pin old -> new: same entries on the holder with its face 1 mm further out: hp60eb495a81a7e9, hpe7767e48ded225 -> hp5822fa758c19b4, hpe78466c654a72a
+    mount, slip = _j(FIELDS / "manifest.d" / "CAD-RESYNC-MOUNT.json"), _j(REPO / "docs/cad/CAD-RESYNC-REAR/holder_import.json")["states"]
+    slip = {k: slip[k] for k in ("dry", "shot")}     # "front" is the front holder: test_limb_root_fields_of_the_12_29_shapes
     assert {(e["part"], e["load_case"]) for e in new} <= {(q["part"], q["load_case"]) for q in mount["supersedes"]}
     now = [e for e in mount["entries"] if e["part"].startswith("RearLimbHolder")]
     assert len(now) == 6 and {e["fe_key"] for e in now} == {s["fe_key"] for s in slip.values()}

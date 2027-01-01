@@ -1145,7 +1145,7 @@
   },
   {
    "assembly": "^A\\. Slider$",
-   "product": "^(SliderBody_MidPlate2|SliderBody_MidPlateV2|SliderBody_OutPlateV2|MirrorSliderBody_MidPlateV2|MirrorSliderBody_OutPlateV2|FrontSpacer|BoltGuide|FrontLock|Magnet 6x2 N52|Magnet 10x3x2 N52|M3x25|M3 Nut|TriggerSpringSupport|IgliCoating)$",
+   "product": "^(SliderBody_MidPlate2|SliderBody_MidPlateV2|SliderBody_OutPlateV2|MirrorSliderBody_MidPlateV2|MirrorSliderBody_OutPlateV2|FrontSpacer|BoltGuide|FrontLock|Magnet 6x2 N52|Magnet 10x3x2 N52|M3x25|M3x25 Countersunk|M3 Nut|TriggerSpringSupport|IgliCoating)$",
    "group": "static",
    "role": null
   },

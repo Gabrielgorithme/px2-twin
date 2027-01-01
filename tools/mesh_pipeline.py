@@ -66,6 +66,7 @@ MATERIAL_RULES: list[tuple[str, str, str | None]] = [
     (r"String\^|Spring\^|^(Load|Preload)(PrimaryString|Cable[PM])_ext$", "dyneema", "Dyneema (UHMWPE fibre)"),
     (r"Limb$|25mm Limb", "gfrp", "GFRP UD glass-epoxy (bow limb)"),
     (r"LimbCushion", "tpu", "TPU 95A"),
+    (r"^HandleSeal$", "tpu", None),  # the folding handle's printed soft strip, 98A (CAD-RESYNC-REAR)
     # trigger small parts (CAD-D5, docs/cad/CAD-D5.md section 3: Alloy Steel; EccentricBush 7075-T6; CAD-SAFE / CAD-E)
     (r"^(StopPin2x24|SafetyStopBolt|SafetyBolt|SafetyDetentWire|DetentWire|TriggerPlunger|TriggerSpring|SearSpring)$", "steel", None),
     (r"^Magnet \d", "steel", None),  # nickel-plated magnets (CAD-RESYNC-BOW)

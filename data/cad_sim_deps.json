@@ -757,7 +757,8 @@
     "HandleLinkLong",
     "HandleLinkShort",
     "HandlePinLong",
-    "HandlePinShort"
+    "HandlePinShort",
+    "HandleSeal"
    ],
    "used_by": [
     "the twin's fold rule and its arm clearance (px2_twin/web/3d/checks/handle_fold.py)",
@@ -931,8 +932,10 @@
    "M3 Nut",
    "M3 Washer",
    "M3x10",
+   "M3x10 Countersunk",
    "M3x16",
    "M3x25",
+   "M3x25 Countersunk",
    "M3x3 SetScrew",
    "M3x4",
    "M3x4 SetScrew",
@@ -943,6 +946,7 @@
    "M4 Nut",
    "M4 Washer",
    "M4x10",
+   "M4x10 LowHead",
    "M4x12 Countersunk",
    "M4x18",
    "M4x30",
@@ -974,6 +978,7 @@
    "DIN6799_EClip_2mm, M2x4 SetScrew": "CAD-E bolt-hold hardware (pivot pin clip, bracket set screw): standard parts with no sizing row; the BOLT-G retention reads the arm, pivot, bracket and spring (registry BoltHoldArm), not these (CAD-SYNC2)",
    "M2x10": "PINS-SIMPLE bolt-hold pivot screw (M2 x 10 socket head, tapped into the BoltHoldBracket ear; replaces the 2x10 Dowel-1 pivot and the DIN 6799 e-clip). Standard part with no sizing row; the pivot position BOLT-G reads is unchanged (registry BoltHoldArm)",
    "M3x10, M3x6 Countersunk, M4x10, M6x18": "standard screws of 12-28 and 12-29 (POSTS-SCREWS-CAD, HANDLE-LOOK-CAD): no sizing row (CAD-RESYNC-BOW)",
+   "M3x10 Countersunk, M3x25 Countersunk, M4x10 LowHead": "sunk screws of 2027-01-01 (SCREW-HEADS-CAD) at the front limb holders, the slider body's front and the rear limb holders; hand checks in docs/screws/hand.json, no sim reads the CAD part (CAD-RESYNC-REAR)",
    "Magnet 10x3x2 N52, Magnet 6x2 N52": "lever and safety magnets (LEVER-MAGNET, MAGNET-DISC): their pull is in those studies, no sim reads the CAD part (CAD-RESYNC-BOW)"
   }
  }

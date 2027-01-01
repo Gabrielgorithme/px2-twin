@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "RiserLeft#1",
- "mesh_set": "px2_2027-01-01_trim",
- "glb_sha256": "68de8b82eb739e93e0aec4d777e395fe355e3c5444f9eac785f597da2b9f2574",
- "n_vertices": 6551,
+ "mesh_set": "px2_2027-01-01_rear",
+ "glb_sha256": "13f4c9607679082813e36b32f923d7dfdd49ec6d57b921658c19cc1d1a254a17",
+ "n_vertices": 6550,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "4633be6c6f913042376a3e1ee48e020cb3c01bf2d25a053405916f4e40be54a7",
+ "vertices_sha256": "887006b7e6cfe8ceb981a514926dcbdeaa9665b91c9ce59e9689e3c3da3089f3",
  "load_case": "shot_E37_pins",
  "case_group": "shot_peak",
  "load_applied": "design shot (190 gr, limb E 37), per limb: post 1308 N, along the limb 582 N, rear holder 392 N, cushion 720 N; hardest cushion (assumed)",
@@ -27,7 +27,7 @@
   "mode": "none",
   "channel": "clamp_N",
   "ref_load_N": 1164.0,
-  "ref_source": "docs/cad/CAD-RESYNC-RISER/riser_solve.json",
+  "ref_source": "docs/cad/CAD-RESYNC-REAR/riser_solve.json",
   "valid_u_max": 1.0,
   "note": "the pushes don't grow together: shown at this load only"
  },
@@ -88,6 +88,7 @@
     4071,
     4072,
     4073,
+    6171,
     6172,
     6173,
     6174,
@@ -114,20 +115,20 @@
     6195,
     6196,
     6197,
-    6198,
+    6201,
     6202,
     6203,
-    6204,
+    6205,
     6206,
-    6207,
+    6210,
     6211,
     6212,
     6213,
     6214,
     6215,
     6216,
-    6217,
-    6219,
+    6218,
+    6226,
     6227,
     6228,
     6229,
@@ -140,7 +141,7 @@
     6236,
     6237,
     6238,
-    6239,
+    6246,
     6247,
     6248,
     6249,
@@ -151,8 +152,7 @@
     6254,
     6255,
     6256,
-    6257,
-    6258
+    6257
    ]
   }
  ],
@@ -166,14 +166,14 @@
  ],
  "tensor_units": "MPa",
  "governing_peak": {
-  "fe_vm_MPa": 192.57,
+  "fe_vm_MPa": 192.69,
   "fe_at_B": [
    -263.78,
    71.425,
    23.421
   ],
-  "twin_vm_MPa": 192.57,
-  "twin_u": 0.5697,
+  "twin_vm_MPa": 192.68,
+  "twin_u": 0.5701,
   "twin_at_B": [
    -263.777,
    71.44,
@@ -181,11 +181,11 @@
   ],
   "sampling": "surface_point",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
-  "nearest_vertex_vm_MPa": 151.51,
-  "nearest_vertex_dist_mm": 2.188
+  "nearest_vertex_vm_MPa": 151.66,
+  "nearest_vertex_dist_mm": 2.187
  },
  "part_max": {
-  "vm_MPa": 155.41,
+  "vm_MPa": 155.57,
   "at_B": [
    -263.962,
    71.485,
@@ -193,13 +193,13 @@
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
- "source_study": "docs/cad/CAD-RESYNC-RISER/riser_solve.py shot: his RiserLeft of 12-30 (window corner R6) alone, linear, pins pressing their holes without friction, the 10 mm pin with 80 % of the push along the limb; two densities, -0.1 %. Left out: the M5's and M4s' own squeeze",
- "fe_case": "resync_riser_shot",
- "fe_key": "f6c9030001393b6a",
+ "source_study": "docs/cad/CAD-RESYNC-REAR/riser_solve.py shot: his RiserLeft of 2027-01-01 (front holes 2.5 for M3) alone, linear, pins pressing their holes without friction, the 10 mm pin with 80 % of the push along the limb; two densities, -0.2 %. Left out: the M5's and the holders' screws' own squeeze. Cushion push as in the solve before; the stiffer front holder takes up to 844 N from the hardest cushion",
+ "fe_case": "resync_riser_shot_0101",
+ "fe_key": "f4ecccb2b8f6e02e",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 2.188,
+  "nearest_vertex_to_fe_peak_mm": 2.187,
   "peak_gap_mm": 0.015,
   "peak_surface_dist_mm": 0.0154,
   "element_size_at_peak_mm": 0.214,
@@ -207,13 +207,22 @@
   "peak_value_diff_pct": -0.0,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
-  "n_matching_points": 45,
-  "n_surface_points": 6522,
-  "max_rel_diff_pct": 0.0,
-  "p95_rel_diff_pct": 0.0,
+  "n_matching_points": 51,
+  "n_surface_points": 6526,
+  "max_rel_diff_pct": 0.04,
+  "p95_rel_diff_pct": 0.03,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.121,
+  "max_vertex_to_fe_mm": 0.189,
   "peak_projection_mode": "bore_wall"
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 155.57,
+  "at_B": [
+   -263.962,
+   71.485,
+   21.2
+  ],
+  "n_masked_vertices": 111
  },
  "bc_regions": [
   {
@@ -223,10 +232,10 @@
    "dofs": "xyz",
    "at_B": [
     -274.434,
-    10.685,
+    10.686,
     23.001
    ],
-   "radius_mm": 40.182,
+   "radius_mm": 40.183,
    "n_fe_nodes": 1448,
    "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
    "vertices": [
@@ -460,6 +469,7 @@
     4135,
     4136,
     4141,
+    6121,
     6122,
     6123,
     6124,
@@ -473,17 +483,18 @@
     6132,
     6133,
     6134,
-    6135,
-    6180,
+    6179,
+    6188,
+    6198,
     6199,
     6200,
     6201,
     6202,
     6203,
     6204,
-    6205,
-    6220,
-    6221
+    6216,
+    6219,
+    6220
    ]
   },
   {
@@ -493,7 +504,7 @@
    "dofs": "xyz",
    "at_B": [
     -271.966,
-    11.406,
+    11.405,
     27.001
    ],
    "radius_mm": 34.121,
@@ -707,24 +718,15 @@
     4178,
     5376,
     5377,
+    6266,
     6267,
     6268,
     6269,
     6270,
     6271,
     6272,
-    6273,
-    6274
+    6273
    ]
   }
- ],
- "unmasked_part_max": {
-  "vm_MPa": 155.41,
-  "at_B": [
-   -263.962,
-   71.485,
-   21.2
-  ],
-  "n_masked_vertices": 111
- }
+ ]
 }

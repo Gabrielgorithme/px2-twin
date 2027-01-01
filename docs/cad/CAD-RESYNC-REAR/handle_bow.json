@@ -1,0 +1,208 @@
+{
+ "label": "simulated, one density unless _fine; limit 460 MPa (7075-T6 yield) once; loads 400 N knock, 150 N sideways assumed",
+ "keep_cad0101 bow_folded_turn": {
+  "key": "9ab8bf91c3cf3256",
+  "nodes": 124667,
+  "MPa_all": 205,
+  "MPa_away_from_held_edges": 198,
+  "u": 0.43,
+  "u_all": 0.45,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    198,
+    30.7,
+    5.9,
+    -18.3
+   ],
+   [
+    186,
+    31.2,
+    8.4,
+    -18.8
+   ],
+   [
+    164,
+    11.6,
+    4.1,
+    -21.9
+   ],
+   [
+    161,
+    37.6,
+    4.9,
+    -15.0
+   ],
+   [
+    153,
+    18.7,
+    4.8,
+    -22.1
+   ]
+  ],
+  "outer_end_MPa_highest_median": [
+   27.6,
+   5.2
+  ],
+  "reactions_N": {
+   "FIX0": [
+    -49.0,
+    103.0,
+    23.0
+   ],
+   "FIX1": [
+    1025.0,
+    0.0,
+    -210.0
+   ],
+   "FIX2": [
+    748.0,
+    -103.0,
+    -326.0
+   ],
+   "FIX3": [
+    -1673.0,
+    11.0,
+    710.0
+   ]
+  },
+  "warnings": [
+   "equilibrium deviation 4.29% (> 2%): applied (-100, -6.257e-11, -173.2) N vs total reaction (108.4, 2.27e-09, 171.5) N (residual (8.404, 2.208e-09, -1.725) N, 8.58 N) \u2014 check if loads overlap fixed DOF"
+  ]
+ },
+ "keep_cad0101 bow_folded_back": {
+  "key": "73d92900bd5b5dac",
+  "nodes": 124498,
+  "MPa_all": 217,
+  "MPa_away_from_held_edges": 217,
+  "u": 0.47,
+  "u_all": 0.47,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    217,
+    10.0,
+    1.7,
+    4.8
+   ],
+   [
+    198,
+    10.0,
+    3.9,
+    3.3
+   ],
+   [
+    195,
+    32.1,
+    8.0,
+    -12.1
+   ],
+   [
+    189,
+    31.4,
+    4.2,
+    -12.4
+   ],
+   [
+    180,
+    0.0,
+    12.3,
+    1.9
+   ]
+  ],
+  "outer_end_MPa_highest_median": [
+   68.5,
+   14.3
+  ],
+  "reactions_N": {
+   "FIX0": [
+    -42.0,
+    132.0,
+    11.0
+   ],
+   "FIX1": [
+    1448.0,
+    -0.0,
+    -1437.0
+   ],
+   "FIX2": [
+    1759.0,
+    -132.0,
+    -140.0
+   ],
+   "FIX3": [
+    -3307.0,
+    -10.0,
+    1404.0
+   ]
+  },
+  "warnings": [
+   "equilibrium deviation 8.36% (> 2%): applied (100, 6.383e-12, 173.2) N vs total reaction (-88.13, 3.522e-09, -185) N (residual (11.87, 3.528e-09, -11.78) N, 16.72 N) \u2014 check if loads overlap fixed DOFs"
+  ]
+ },
+ "keep_cad0101 bow_down": {
+  "key": "acad3c4b7327b002",
+  "nodes": 124525,
+  "MPa_all": 168,
+  "MPa_away_from_held_edges": 126,
+  "u": 0.27,
+  "u_all": 0.37,
+  "highest_MPa_x_y_z_part_axes": [
+   [
+    126,
+    10.0,
+    0.1,
+    -5.1
+   ],
+   [
+    117,
+    10.8,
+    3.6,
+    -21.5
+   ],
+   [
+    113,
+    10.0,
+    3.2,
+    -4.0
+   ],
+   [
+    89,
+    10.0,
+    4.7,
+    -2.0
+   ],
+   [
+    89,
+    19.3,
+    4.9,
+    -22.1
+   ]
+  ],
+  "outer_end_MPa_highest_median": [
+   23.8,
+   3.3
+  ],
+  "reactions_N": {
+   "FIX0": [
+    -42.0,
+    34.0,
+    23.0
+   ],
+   "FIX1": [
+    756.0,
+    0.0,
+    322.0
+   ],
+   "FIX2": [
+    547.0,
+    -34.0,
+    116.0
+   ],
+   "FIX3": [
+    -1500.0,
+    8.0,
+    637.0
+   ]
+  },
+  "warnings": []
+ }
+}

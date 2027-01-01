@@ -120,7 +120,7 @@ NAME_TABLE: list[tuple[str, str, str, str | None]] = [
     # body-fixed parts of the moving sub-assemblies
     (r"^A\. Slider$", r"^(SliderBody_MidPlate2|SliderBody_MidPlateV2|SliderBody_OutPlateV2|"
                       r"MirrorSliderBody_MidPlateV2|MirrorSliderBody_OutPlateV2|FrontSpacer|BoltGuide|FrontLock|"
-                      r"Magnet 6x2 N52|Magnet 10x3x2 N52|M3x25|M3 Nut|TriggerSpringSupport|IgliCoating)$", "static", None),
+                      r"Magnet 6x2 N52|Magnet 10x3x2 N52|M3x25|M3x25 Countersunk|M3 Nut|TriggerSpringSupport|IgliCoating)$", "static", None),
     # anything else inside a moving sub-assembly: reported, stays static
     (r"^(A\. Arm|A\. Cam|MirrorA\. Cam|A\. Slider)$", r".", "unassigned", None),
 ]

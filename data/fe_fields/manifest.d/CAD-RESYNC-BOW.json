@@ -1371,19 +1371,19 @@
    "rotate_B": {
     "R": [
      [
-      3.448e-06,
+      -3.474e-06,
       0.965925825,
       0.258819049
      ],
      [
-      1e-09,
+      -0.0,
       0.258819049,
       -0.965925825
      ],
      [
       -1.0,
-      3.331e-06,
-      8.91e-07
+      -3.356e-06,
+      -8.99e-07
      ]
     ],
     "about": [
@@ -1391,21 +1391,21 @@
      0.0,
      0.0
     ],
-    "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+    "fit": "the part's place in the CAD read data/cad_sync/records/2027-01-01_wholebow_rear.json (exact, not fitted)"
    },
    "translate_B": [
-    -278.65952,
-    89.83527,
-    23.39999
+    -278.91823,
+    90.8012,
+    23.39997
    ],
    "body": 0,
-   "fe_key": "fsb38a46f0a373fe",
-   "load_case": "latched_765N_6mm",
+   "fe_key": "fs58282070542c3a",
+   "load_case": "latched_844N_7mm",
    "case_group": "latched",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
-   "load": "765 N on each cushion, the worst of full draw, shot and dry fire (this load's own: 707 N), hardest cushion (assumed); two M4 at 2.69 kN",
-   "source": "FEWER-SCREWS' contact solve of this shape (pock3_two:both:2690:el52:a, docs/fe/fewer_screws/front_results.json), a quarter completed by its mirror images; two densities, 379 and 388 MPa at the hole's edge. Judged on yield: most of it is the screws' steady squeeze; 25 000 shots between rest and here u 0.50 (hand)",
+   "load": "844 N on each cushion, pressed 1.10 mm, the worst of full draw, shot and dry fire (this load's own, on the softer holder before: 707 N), hardest cushion (assumed); two M3 countersunk at 2.2 kN",
+   "source": "SCREW-HEADS' contact solve of this shape (p7c:both:3600:el52:a, docs/screws/front_flush.json), a quarter completed by its mirror images; two densities, 334 and 330 MPa between the holes, u 0.73. Judged on yield: much of it is the screws' steady squeeze",
    "scaling": {
     "mode": "none",
     "channel": "clamp_N",
@@ -1424,19 +1424,19 @@
      "rotate_B": {
       "R": [
        [
-        -3.448e-06,
+        3.474e-06,
         0.965925825,
         0.258819049
        ],
        [
-        1e-09,
+        -0.0,
         -0.258819049,
         0.965925825
        ],
        [
         1.0,
-        3.331e-06,
-        8.91e-07
+        -3.356e-06,
+        -8.99e-07
        ]
       ],
       "about": [
@@ -1444,12 +1444,12 @@
        0.0,
        0.0
       ],
-      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+      "fit": "the part's place in the CAD read data/cad_sync/records/2027-01-01_wholebow_rear.json (exact, not fitted)"
      },
      "translate_B": [
-      -278.65952,
-      -89.93521,
-      23.39999
+      -278.91823,
+      -90.90114,
+      23.39997
      ]
     }
    ]
@@ -1459,19 +1459,19 @@
    "rotate_B": {
     "R": [
      [
-      3.448e-06,
+      -3.474e-06,
       0.965925825,
       0.258819049
      ],
      [
-      1e-09,
+      -0.0,
       0.258819049,
       -0.965925825
      ],
      [
       -1.0,
-      3.331e-06,
-      8.91e-07
+      -3.356e-06,
+      -8.99e-07
      ]
     ],
     "about": [
@@ -1479,21 +1479,21 @@
      0.0,
      0.0
     ],
-    "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+    "fit": "the part's place in the CAD read data/cad_sync/records/2027-01-01_wholebow_rear.json (exact, not fitted)"
    },
    "translate_B": [
-    -278.65952,
-    89.83527,
-    23.39999
+    -278.91823,
+    90.8012,
+    23.39997
    ],
    "body": 0,
-   "fe_key": "fsb38a46f0a373fe",
-   "load_case": "shot_765N_6mm",
+   "fe_key": "fs58282070542c3a",
+   "load_case": "shot_844N_7mm",
    "case_group": "shot_peak",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
-   "load": "765 N on each cushion, the worst of full draw, shot and dry fire (this load's own: 720 N), hardest cushion (assumed); two M4 at 2.69 kN",
-   "source": "FEWER-SCREWS' contact solve of this shape (pock3_two:both:2690:el52:a, docs/fe/fewer_screws/front_results.json), a quarter completed by its mirror images; two densities, 379 and 388 MPa at the hole's edge. Judged on yield: most of it is the screws' steady squeeze; 25 000 shots between rest and here u 0.50 (hand)",
+   "load": "844 N on each cushion, pressed 1.10 mm, the worst of full draw, shot and dry fire (this load's own, on the softer holder before: 720 N), hardest cushion (assumed); two M3 countersunk at 2.2 kN",
+   "source": "SCREW-HEADS' contact solve of this shape (p7c:both:3600:el52:a, docs/screws/front_flush.json), a quarter completed by its mirror images; two densities, 334 and 330 MPa between the holes, u 0.73. Judged on yield: much of it is the screws' steady squeeze",
    "scaling": {
     "mode": "none",
     "channel": "clamp_N",
@@ -1512,19 +1512,19 @@
      "rotate_B": {
       "R": [
        [
-        -3.448e-06,
+        3.474e-06,
         0.965925825,
         0.258819049
        ],
        [
-        1e-09,
+        -0.0,
         -0.258819049,
         0.965925825
        ],
        [
         1.0,
-        3.331e-06,
-        8.91e-07
+        -3.356e-06,
+        -8.99e-07
        ]
       ],
       "about": [
@@ -1532,12 +1532,12 @@
        0.0,
        0.0
       ],
-      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+      "fit": "the part's place in the CAD read data/cad_sync/records/2027-01-01_wholebow_rear.json (exact, not fitted)"
      },
      "translate_B": [
-      -278.65952,
-      -89.93521,
-      23.39999
+      -278.91823,
+      -90.90114,
+      23.39997
      ]
     }
    ]
@@ -1547,19 +1547,19 @@
    "rotate_B": {
     "R": [
      [
-      3.448e-06,
+      -3.474e-06,
       0.965925825,
       0.258819049
      ],
      [
-      1e-09,
+      -0.0,
       0.258819049,
       -0.965925825
      ],
      [
       -1.0,
-      3.331e-06,
-      8.91e-07
+      -3.356e-06,
+      -8.99e-07
      ]
     ],
     "about": [
@@ -1567,21 +1567,21 @@
      0.0,
      0.0
     ],
-    "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+    "fit": "the part's place in the CAD read data/cad_sync/records/2027-01-01_wholebow_rear.json (exact, not fitted)"
    },
    "translate_B": [
-    -278.65952,
-    89.83527,
-    23.39999
+    -278.91823,
+    90.8012,
+    23.39997
    ],
    "body": 0,
-   "fe_key": "fsb38a46f0a373fe",
-   "load_case": "dry_765N_6mm",
+   "fe_key": "fs58282070542c3a",
+   "load_case": "dry_844N_7mm",
    "case_group": "dry_fire",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
-   "load": "765 N on each cushion, the worst of full draw, shot and dry fire (this load's own: 741 N), hardest cushion (assumed); two M4 at 2.69 kN",
-   "source": "FEWER-SCREWS' contact solve of this shape (pock3_two:both:2690:el52:a, docs/fe/fewer_screws/front_results.json), a quarter completed by its mirror images; two densities, 379 and 388 MPa at the hole's edge. Judged on yield: most of it is the screws' steady squeeze; 25 000 shots between rest and here u 0.50 (hand)",
+   "load": "844 N on each cushion, pressed 1.10 mm, the worst of full draw, shot and dry fire (this load's own, on the softer holder before: 741 N), hardest cushion (assumed); two M3 countersunk at 2.2 kN",
+   "source": "SCREW-HEADS' contact solve of this shape (p7c:both:3600:el52:a, docs/screws/front_flush.json), a quarter completed by its mirror images; two densities, 334 and 330 MPa between the holes, u 0.73. Judged on yield: much of it is the screws' steady squeeze",
    "scaling": {
     "mode": "none",
     "channel": "clamp_N",
@@ -1600,19 +1600,19 @@
      "rotate_B": {
       "R": [
        [
-        -3.448e-06,
+        3.474e-06,
         0.965925825,
         0.258819049
        ],
        [
-        1e-09,
+        -0.0,
         -0.258819049,
         0.965925825
        ],
        [
         1.0,
-        3.331e-06,
-        8.91e-07
+        -3.356e-06,
+        -8.99e-07
        ]
       ],
       "about": [
@@ -1620,12 +1620,12 @@
        0.0,
        0.0
       ],
-      "fit": "the part's place in the CAD read data/cad_sync/records/2026-12-29_resyncbow.json (exact, not fitted)"
+      "fit": "the part's place in the CAD read data/cad_sync/records/2027-01-01_wholebow_rear.json (exact, not fitted)"
      },
      "translate_B": [
-      -278.65952,
-      -89.93521,
-      23.39999
+      -278.91823,
+      -90.90114,
+      23.39997
      ]
     }
    ]
@@ -1633,18 +1633,18 @@
   {
    "part": "RiserLeft#1",
    "body": 0,
-   "fe_key": "3d79c53193b349fb",
+   "fe_key": "50d505d80d1bc886",
    "load_case": "latched_E37_pins",
    "case_group": "latched",
    "allowable_MPa": 338.0,
    "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
    "load": "bow latched, per limb: post 1143 N, along the limb 401 N, rear holder 367 N, cushion 707 N; hardest cushion (assumed)",
-   "source": "docs/cad/CAD-RESYNC-RISER/riser_solve.py latched: his RiserLeft of 12-30 (window corner R6) alone, linear, pins pressing their holes without friction, the 10 mm pin with 80 % of the push along the limb; two densities, -0.0 %. Left out: the M5's and M4s' own squeeze",
+   "source": "docs/cad/CAD-RESYNC-REAR/riser_solve.py latched: his RiserLeft of 2027-01-01 (front holes 2.5 for M3) alone, linear, pins pressing their holes without friction, the 10 mm pin with 80 % of the push along the limb; two densities, -0.1 %. Left out: the M5's and the holders' screws' own squeeze. Cushion push as in the solve before; the stiffer front holder takes up to 844 N from the hardest cushion",
    "scaling": {
     "mode": "none",
     "channel": "clamp_N",
     "ref_load_N": 802.0,
-    "ref_source": "docs/cad/CAD-RESYNC-RISER/riser_solve.json",
+    "ref_source": "docs/cad/CAD-RESYNC-REAR/riser_solve.json",
     "valid_u_max": 1.0,
     "note": "the pushes don't grow together: shown at this load only"
    },
@@ -1674,18 +1674,18 @@
   {
    "part": "RiserLeft#1",
    "body": 0,
-   "fe_key": "f6c9030001393b6a",
+   "fe_key": "f4ecccb2b8f6e02e",
    "load_case": "shot_E37_pins",
    "case_group": "shot_peak",
    "allowable_MPa": 338.0,
    "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
    "load": "design shot (190 gr, limb E 37), per limb: post 1308 N, along the limb 582 N, rear holder 392 N, cushion 720 N; hardest cushion (assumed)",
-   "source": "docs/cad/CAD-RESYNC-RISER/riser_solve.py shot: his RiserLeft of 12-30 (window corner R6) alone, linear, pins pressing their holes without friction, the 10 mm pin with 80 % of the push along the limb; two densities, -0.1 %. Left out: the M5's and M4s' own squeeze",
+   "source": "docs/cad/CAD-RESYNC-REAR/riser_solve.py shot: his RiserLeft of 2027-01-01 (front holes 2.5 for M3) alone, linear, pins pressing their holes without friction, the 10 mm pin with 80 % of the push along the limb; two densities, -0.2 %. Left out: the M5's and the holders' screws' own squeeze. Cushion push as in the solve before; the stiffer front holder takes up to 844 N from the hardest cushion",
    "scaling": {
     "mode": "none",
     "channel": "clamp_N",
     "ref_load_N": 1164.0,
-    "ref_source": "docs/cad/CAD-RESYNC-RISER/riser_solve.json",
+    "ref_source": "docs/cad/CAD-RESYNC-REAR/riser_solve.json",
     "valid_u_max": 1.0,
     "note": "the pushes don't grow together: shown at this load only"
    },
@@ -1715,13 +1715,13 @@
   {
    "part": "RiserLeft#1",
    "body": 0,
-   "fe_key": "e118547e384293da",
+   "fe_key": "a5ff8aa36bc31961",
    "load_case": "dry_E37_pins",
    "case_group": "dry_fire",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
    "load": "one dry fire, the string's pull alone (nine of ten pull less; the post's push comes at another instant), per limb: post 449 N, along the limb 2190 N, rear holder 0 N, cushion 591 N; hardest cushion (assumed)",
-   "source": "docs/cad/CAD-RESYNC-RISER/riser_solve.py dry: his RiserLeft of 12-30 (window corner R6) alone, linear, pins pressing their holes without friction, the 10 mm pin with 80 % of the push along the limb; window corner by the body 307 MPa (finer mesh 308), the neighbour window's corner 309 (307), u 0.67, about 0.80 if the riser rings with the bow's body held still. The 10 mm pin's hole reads high here, the pin being a smooth push: 0.55 in contact on the shape before (docs/handoffs/POST-SWING.md). Left out: the M5's and M4s' own squeeze",
+   "source": "docs/cad/CAD-RESYNC-REAR/riser_solve.py dry: his RiserLeft of 2027-01-01 (front holes 2.5 for M3) alone, linear, pins pressing their holes without friction, the 10 mm pin with 80 % of the push along the limb; window corner by the body 307 MPa (finer mesh 308), the neighbour window's corner 309 (307), u 0.67, about 0.80 if the riser rings with the bow's body held still. The 10 mm pin's hole reads high here, the pin being a smooth push: 0.55 in contact on an earlier shape (docs/handoffs/POST-SWING.md). Left out: the M5's and the holders' screws' own squeeze. Cushion push as in the solve before; the stiffer front holder takes up to 844 N from the hardest cushion",
    "scaling": {
     "mode": "none",
     "channel": "clamp_N",
