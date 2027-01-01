@@ -31,6 +31,7 @@ Pictures in `C:/PX2work/scratch/handle_rear/`; the reading beside them is the co
 ## His answers to the shapes (1 January; the newest wins over the steps below)
 - 11:40, to three shapes: "In the current version the lower handle flows into the upper handle, in A the bow piece flows into the upper handle but upper handle doesn't flow with the lower handle, need a hybrid".
 - **11:55, to the hybrid: "It still doesn't look right, just take the current version and make the bow piece flow in with upper handle and fill the gap at the lower handle junction".** So: start from today's shape and change only these two places. The bow piece's outer ends carry on from today's handle side; the grip halves fill the gap by carrying on today's surfaces up to today's seam. No swell, no new line; wood, seam and grip curve stay as they are. Edge broken; soft strip hidden in the seam; the wood piece only if it follows today's lines.
+- **And then: "They added too much material at the rear".** Fill only the gap itself; the rear of the lower handle keeps today's slim outline, nothing fuller than today behind it.
 - Show: today and new only, same view as his marked pictures, and one from behind. No long solve before he likes it.
 
 ## Inputs to use, not re-derive
