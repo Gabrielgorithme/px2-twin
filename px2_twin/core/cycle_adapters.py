@@ -1564,6 +1564,7 @@ class CycleModel:
                     self._sm_handover(v, nut_ref=v.poses["nut"])  # TWIN-SNAP: the held latched drawing on the nut seat
             elif key == "shot0":
                 v = self._raw(lau, lau.meta.coord_start)
+                self._sm_jaws(v)
             elif key == "end":
                 last = self.segs[-1]
                 v = self._raw(last, last.meta.coord_end)
@@ -1612,6 +1613,8 @@ class CycleModel:
             self._sm_release(seg, c, s)
         elif (ph, nm) == ("return", "rest"):
             self._sm_loop(c, s)
+        elif ph == "launch":
+            self._sm_jaws(s)
         elif ph == "trigger_pull" or (ph, nm) == ("stow", "tilt"):
             car = s.poses.get("carriage")  # BOLT-CARRIAGE: on the rail only where the carriage is under the bolt
             if ph == "trigger_pull" or (car is not None and bolt_carriage.clearance_mm(
@@ -1691,6 +1694,27 @@ class CycleModel:
                            f"puts the centre run on the {held_by.name} seat (teeth seat x {xc:.3f}, nut seat x "
                            f"{'-' if xn is None else f'{xn:.3f}'}; contact {'+'.join(dh['set'])})")
         return (x_h, z_h)
+
+    def _sm_jaws(self, s: CycleSample) -> None:
+        """STRING-JAW: the shot's string drawn round the nut's jaws until the release model's nut lets it go, no further
+        forward at the jaws than that nut's horn allows, then eased onto the sim's own line (cycle_smooth.jaw_half)."""
+        left = s.shapes.get("string_primary_left")
+        if self.gaps is None or left is None or s.scalars.get("time_s") is None:
+            return
+        rel = self.gaps.release(self)
+        nock, T = left.points_B[0], left.points_B[-1]
+        x0 = float(self.shot.out["dry_fire_timeline" if self.shot.mode == "dry_fire" else "timeline"][0]["nock_B"][0])
+        k = cs_mod.jaw_weight(nock[0] - x0, rel.string_x(rel.events["string_clear_ms"]))
+        if k <= 0.0:
+            return
+        opening = rel.at(float(s.scalars["time_s"].value) * 1e3)[0]
+        n = seat("nut")
+        pts = cs_mod.jaw_half(nock, min(nock[0], x0 + rel.horn_x(opening)), T, n.kink_y_B, n.kink_r_mm, k)
+        note = (f"STRING-JAW drawing: round the nut's jaws until they let the string go (weight {k:.3f}), then the sim's "
+                "straight line from the nock to the cam's tangent point; nock, bolt and forces are the sim's; cam wrap not drawn")
+        for side, sg in (("left", 1.0), ("right", -1.0)):
+            sh = s.shapes[f"string_primary_{side}"]
+            s.shapes[f"string_primary_{side}"] = sh.model_copy(update={"points_B": [(x, sg * y, z) for x, y, z in pts], "note": note})
 
     def _sm_handover_channel(self, s: CycleSample, xc: float, cset: list[str]) -> None:
         """STR-HAND: the hand-over channel: contact set, tension and the force on each support, the nut's string
