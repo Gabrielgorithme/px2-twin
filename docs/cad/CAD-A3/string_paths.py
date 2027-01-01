@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 # LeftCam pitch geometry, cam frame (mm), read from the CAD (CAD-A3, PX2 Load, converted back to the cam frame)
 R33_C, R10_C, R6_C, R8_C = (0.4394, -32.5068 + 33.0), (0.4394, -22.5068), None, (-8.1149, 21.3320)
 POST_C = (12.5805, 8.5594)
-TAIL, THROAT_POST, THROAT_H1, THROAT_KNOB = 19.82, 12.0, 12.0, 14.0
+TAIL, THROAT_POST, THROAT_H1, THROAT_KNOB = 19.82, 12.0, 12.0, 23.5      # knob throat 23.5 since KNOB-B-CAD (2027-01-01); 14.0 before
 
 # STR-MODEL: the cords are STR-SIZE's sized cords (data/string_spec.json), not Ø3 cords. Each path radius is the seat's
 # groove bottom + the cord's centreline offset there (the CAD-A3 values were the Ø3 pitch: bottom + 1.5).
@@ -33,11 +33,11 @@ TAIL, THROAT_POST, THROAT_H1, THROAT_KNOB = 19.82, 12.0, 12.0, 14.0
 #   R4.0 primary post (groove bottom R2.5; served loop leg Ø2.117): 2.5 + 1.059 = 3.559 (Ø3: 4.0)
 #   R11 cable disc (bottom R9.5; bare cable Ø2.243): 9.5 + 1.121 = 10.621 (Ø3: 11.0)
 #   H1 boss (bottom R6.5; served cam eye Ø2.363): 6.5 + 1.182 = 7.682 (Ø3: 8.0)
-#   CableKnob (floor R6; served knob eye Ø2.957): 6.0 + 1.479 = 7.479 (Ø3: 7.5)
+#   CableKnob (KNOB-B-CAD: smallest floor R8.3; served knob eye Ø2.957): 8.3 + 1.479 = 9.779 (Ø3: 9.8)
 #   NutV2 (Load): side face |y| 3.3125 with R0.5 roll-out: centreline arc r 0.5 + 1.336 = 1.836 about y 2.8125
 #   (px2_twin/core/string_seat.py), not a corner at 3.3125 + 1.5 with an R2.0 bend; the cord centre in the r2.25 groove
 #   lies 0.164 deeper, i.e. 0.133 mm further forward (along the groove axis -> CAD-A3 cord centre direction).
-# SIZED = False reproduces CAD-A3 / CAD-STR's Ø3 paths exactly.
+# SIZED = False reproduces CAD-A3 / CAD-STR's Ø3 paths exactly, but for the knob eye, which follows the knob in his CAD.
 SIZED = True
 _SPEC = json.loads((HERE.parents[2] / "data" / "string_spec.json").read_text(encoding="utf-8"))
 _OFF = {r["id"]: r["centreline_offset_mm"] for r in _SPEC["runs"]}
@@ -45,7 +45,7 @@ D_PRIM = (1.5 - _OFF["primary"]["cam primary track (R8 hub, R6, R33, R10), groov
 POST_R = (2.5 + _OFF["primary"]["cam R4.0 primary post, groove 3.0, bottom R2.5"]) if SIZED else 4.0
 R11 = (9.5 + _OFF["cable"]["cam R11 cable disc, groove 3.0 x 1.5"]) if SIZED else 11.0
 R_H1 = (6.5 + _OFF["cable"]["cam H1 boss R8 pitch (bottom R6.5), groove 3.0; Ø6.97 hole inside"]) if SIZED else 8.0
-KNOB_R = (6.0 + _OFF["cable"]["CableKnob groove, floor R6, z 18-22 (4.0 wide)"]) if SIZED else 7.5
+KNOB_R = 8.3 + (next(v for k, v in _OFF["cable"].items() if k.startswith("CableKnob groove")) if SIZED else 1.5)
 NUT_OFF = _OFF["primary"]["NutV2 string groove r2.25 (concave) / R0.5 claw roll-out"]
 NUT_SEAT = dict(edge_y=3.3125, edge_r=0.5)  # frozen NutV2 side face and roll-out (string_seat.py)
 NUT_GROOVE_AXIS_B = (-184.105, 25.083)  # NutV2 r2.25 groove axis (x, z) in B, STR-SIZE fit check / TRIG-NUT section 6
@@ -57,11 +57,12 @@ SERVING_MM = {"centre": 100.0, "end": 139.0}  # STR-SIZE build: centre +-50, eac
 # poses read from the CAD after LIMB-PATH 12-17 (STR-REPOSE crown + TPU poses; CAD-A2's were Load (-65.0865, 84.9630)
 # phi 174.60854, Preload (-70.5048, 125.4277) phi 278.74137) (axle B x, y; cam x-axis angle phi deg; groove planes z)
 POSES = {
-    "Load": dict(axle=(-65.3115, 85.7683), phi=174.90244, z_primary=25.4172, z_cable=21.2172, z_knob=20.0,
+    "Load": dict(axle=(-65.3115, 85.7683), phi=174.90244, z_primary=25.4172, z_cable=21.2172, z_knob=21.0,
                  string_x=-183.643, kink_y=3.3125 + 1.5, bend_r=2.0),  # Ø3 nut corner (CAD-A3); SIZED: nut_seat()
-    "Preload": dict(axle=(-71.1480, 127.9890), phi=273.59710, z_primary=25.4499, z_cable=21.2499, z_knob=20.0),
+    "Preload": dict(axle=(-71.1480, 127.9890), phi=273.59710, z_primary=25.4499, z_cable=21.2499, z_knob=21.0),
 }
-KNOBS = {"a": ((-188.187, 27.677), (-188.187, -27.777)), "b": ((-190.496, 38.499), (-190.496, -38.599))}
+KNOBS = {"a": ((-188.187, 27.677), (-188.187, -27.777)), "b": ((-190.496, 38.499), (-190.496, -38.599)),
+         "cad": ((-190.4868, 38.5), (-190.4868, -38.6))}                 # his CAD, read by KNOB-B-CAD
 
 # primary lobe outline in the Load pose (B), CAD-read; converted to the cam frame below
 _LOAD_OUTLINE = [  # (kind, radius, centre, start, end) in wrap order, cord travelling from the nut to the dead end

@@ -72,6 +72,21 @@
     "todo": "re-run AS-SIZE-FE's M6 hand check with the new screw"
    }
   },
+  "M6x10 Countersunk": {
+   "group": "handle: cable knob screw since KNOB-B-CAD (2027-01-01): M6 x 10 countersunk ISO 10642, from below, one in each knob; the M8x12 shoulder screw, M8 nut and washer are out",
+   "used_by": [
+    "KNOB-B-CHECK's contact solve and thread stack-up (docs/dryfire/knob_b/results.json, thread.json)"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "cylinders",
+    "position"
+   ],
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run docs/dryfire/knob_b/model.py and thread.py with the new screw"
+   }
+  },
   "M8x12 Shoulder": {
    "group": "handle: cable knob screw, its nut and washer (shoulder screw 10 x 12, M8, 12.9; replaces the M6x20 countersunk, DRYFIRE-PARTS-CAD 12-25)",
    "also": [

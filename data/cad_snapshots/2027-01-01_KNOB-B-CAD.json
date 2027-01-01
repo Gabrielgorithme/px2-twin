@@ -1,0 +1,103 @@
+{
+ "task": "KNOB-B-CAD",
+ "date": "2027-01-01",
+ "label": "simulated (read from the CAD, SolidWorks 2027)",
+ "approval": "Gabriel 2026-12-31: knob B, \"Goes into CAD\"; the drawn cables on his remark of the same day; spec run2/specs/KNOB-B-CAD.md",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2026-12-31_CAD-HASH-2027_run2.zip"
+ },
+ "changed_files": {
+  "Assemblies/A. Handles.SLDASM": {
+   "before": "35dbd5a338cebb56bad9707dac870a62495781d81c9525d075b3e2453e01bf49",
+   "after": "c157a55241d58e098ebdd8103eabc062af5217427541faba9b2f57deab8bfbf4"
+  },
+  "Components/CableKnob.SLDPRT": {
+   "before": "e073f9dbce8a5281b312ccdc9531c53f25ce43be661d3f7cba562d4ded668a2b",
+   "after": "eae1b5c2f7ef2f8584a5b9e2c78339abd15958c6df2a45c403fc227dbbfe877b"
+  },
+  "Components/Strings/LoadCableM_ext.SLDPRT": {
+   "before": "0855dab175716c9dda46e926b103369a5aca456dd9c555b88a5b0fa9f6fb4ae4",
+   "after": "5ded84d099a9974439fed215107bd26d1966a8c084c0d5934732300e3ab38295"
+  },
+  "Components/Strings/LoadCableP_ext.SLDPRT": {
+   "before": "580dd049509dc7248163256dd69d538baf09e8732d7d5ab74072266796bd6ac0",
+   "after": "5f5075b1393d9e873fa85d3cdcc8c2e3bf737d303853d2bd6db691c276b07f96"
+  },
+  "Components/Strings/PreloadCableM_ext.SLDPRT": {
+   "before": "79d7b096029d06353fc5622f56eea7c99ec0da7442b15909c70af66f87b16ddf",
+   "after": "2549f6049e9e12b40eee74a665bab2902518b5b846d01dbca235185e307e97f4"
+  },
+  "Components/Strings/PreloadCableP_ext.SLDPRT": {
+   "before": "e2436f964467f2b3c989f4bc98c6eb3138fa416630aca03ca214ce9767197bb3",
+   "after": "c0601ac2664fe172b79e7f4bf527aa3f220ec3fac141f55b7291372b6bd8ec2f"
+  },
+  "Components/Tensioner.SLDPRT": {
+   "before": "869af023bb59f4842c06fd77b01e26ee5a172f8a2e65257e27170f085cd68bde",
+   "after": "b31c12b51b854c614ddd640524e0db6689fb9d865f4efcdb16f96ce2f5383796"
+  }
+ },
+ "new_files": {
+  "Fasteners/M6/M6x10 Countersunk.SLDPRT": "e452f5ababe5162d9adab06ad679f160f050d1168304818be252d90a0c44ab63"
+ },
+ "moved_files": {
+  "Fasteners/M8/M8 Nut.SLDPRT": "_archive/KNOB-B-CAD_2027-01-01/Fasteners/M8/M8 Nut.SLDPRT",
+  "Fasteners/M8/M8 Washer.SLDPRT": "_archive/KNOB-B-CAD_2027-01-01/Fasteners/M8/M8 Washer.SLDPRT",
+  "Fasteners/M8/M8x12 Shoulder.SLDPRT": "_archive/KNOB-B-CAD_2027-01-01/Fasteners/M8/M8x12 Shoulder.SLDPRT"
+ },
+ "knob": {
+  "axis_B_mm": [
+   [
+    -190.4868,
+    38.5
+   ],
+   [
+    -190.4868,
+    -38.6
+   ]
+  ],
+  "groove_mid_z_B": 21.0,
+  "groove_floor_D": {
+   "Default": 16.6,
+   "configurations": [
+    17.0,
+    17.4,
+    17.8,
+    18.2,
+    18.6,
+    19.0
+   ]
+  },
+  "top_z_B": 23.5,
+  "spigot_D": 13.0,
+  "play_limit_mm": 0.02
+ },
+ "cables": {
+  "eye_z_B": {
+   "before": 20.0,
+   "after": 21.0
+  },
+  "eye_centreline_R": {
+   "before": 7.48,
+   "after": 9.78
+  },
+  "throat_mm": {
+   "before": 14.0,
+   "after": 23.5
+  }
+ },
+ "volumes_mm3": {
+  "Tensioner": {
+   "before": 28526.92,
+   "after": 28001.814,
+   "mass_g": 78.69
+  },
+  "CableKnob": {
+   "after": 1637.6
+  },
+  "M6x10 Countersunk": {
+   "after": 402.05
+  }
+ },
+ "rebuild_errors": 0,
+ "files_compared": 245
+}

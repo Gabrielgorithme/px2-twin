@@ -1,6 +1,6 @@
-# Making the string and the two cables (one sheet, 2026-12-23; cable length, knob eye, slot and screw updated 2026-12-26 for the new Tensioner)
+# Making the string and the two cables (one sheet, 2026-12-23; cable length, knob eye, sizes and screw updated 2027-01-01 for the new knob)
 
-The plain hole and the knob sizes are in the CAD since 2026-12-26 (Gabriel's yes). Each knob size is a configuration of `CableKnob`: `Default` is Ø15.0, then `Floor_15.4` to `Floor_17.4`.
+The knob with the flush screw is in the CAD since 2027-01-01 (Gabriel's pick, 31 December). Each knob size is a configuration of `CableKnob`: `Default` is Ø16.6, then `Floor_17.0` to `Floor_19.0`. The smallest knob is larger than the old one, so **each cable is 1.8 longer on the same pin** than in earlier copies of this sheet.
 
 For today's design: 1 string and 2 identical cables in Dynaflight 97, Halo .017 and .030 serving. mm unless said. Nothing here has been measured on PX2.
 Labels: **[M]** measured or maker's data, **[S]** simulated, **[C]** computed from assumed cord data, **[A]** assumed (shop practice or judgement). Numbers in brackets like (1) are the sources at the bottom.
@@ -12,8 +12,8 @@ Labels: **[M]** measured or maker's data, **[S]** simulated, **[C]** computed fr
 | | String (1) | Each cable (2) |
 |---|---|---|
 | Strands | **10** = 5 turns round two posts (1) [A] | **14** = 7 turns (1) [A] |
-| Posts, centre to centre | two Ø5 posts, **557.6** [C] | two Ø12 posts, **187.3** (9) [C] |
-| Cord to cut | 5.68 m + 0.2 m for the ends = **5.9 m** [C] | 2.92 m + 0.2 m = **3.1 m** [C] |
+| Posts, centre to centre | two Ø5 posts, **557.6** [C] | two Ø12 posts, **188.7** (9) [C] |
+| Cord to cut | 5.68 m + 0.2 m for the ends = **5.9 m** [C] | 2.94 m + 0.2 m = **3.1 m** [C] |
 | Twist already allowed for in the posts | 2.0 [C] | 0.7 [C] |
 
 - Pull every turn equally hard: a slack strand carries nothing. BCY gives no figure for this cord. Wax it well.
@@ -27,9 +27,9 @@ Labels: **[M]** measured or maker's data, **[S]** simulated, **[C]** computed fr
    |---|---|---|
    | String, both | 36 | Halo .017 |
    | Cable, cam end | 53 | Halo .017 |
-   | Cable, CableKnob end | **76** (9) | Halo .030 |
+   | Cable, CableKnob end | **82** (9) | Halo .030 |
 
-2. Close each throat, where the two legs join. String: 12 from the post centre. Cable: 12 at the cam end (1), **22** at the knob end, measured on the Ø15 pin (9) [C]: the knob is Ø18 now, its groove Ø15 at the bottom. On the cables, bind it with 5 mm of Halo .017.
+2. Close each throat, where the two legs join. String: 12 from the post centre. Cable: 12 at the cam end (1), **23.5** at the knob end, measured with the eye on the Ø16.6 groove floor (9) [C]. **On a Ø15 pin the same eye closes at 25.2.** Closing it at 23.5 on the Ø15 pin makes the eye 3 too short: it would hardly go over the largest knob. On the cables, bind it with 5 mm of Halo .017.
 3. Take one eye off and twist: **string 11 turns, each cable 3 turns, the same in both cables.** This is the low end of BCY's 1/2 to 3/4 turn per inch (3) [A, the maker's advice]. Half turns are fine. Twist in the direction that tightens the serving [A].
 
 ## 3. Bed it: 10 slow pulls
@@ -50,29 +50,36 @@ Labels: **[M]** measured or maker's data, **[S]** simulated, **[C]** computed fr
 ## 4. Set the length
 Measure on the same pins under a **light load: string 3 kg, cable 8 kg** (their tension at rest in the bow, 30 and 80 N (5) [S]).
 
-| Pin centre to pin centre | String, Ø5 pins | Cable, **Ø15 pin (or the Ø15.0 CableKnob)** in its eye, Ø12 pin in the cam eye |
+| Pin centre to pin centre | String, Ø5 pins | Cable, **Ø15 pin** in its eye, Ø12 pin in the cam eye |
 |---|---|---|
-| **Aim** | **553.3 to 555.3** [C] | **178.6 to 180.6** (9) [C] |
+| **Aim** | **553.3 to 555.3** [C] | **180.4 to 182.4** (9) [C] |
 | Still usable | up to 557.3 (+2 per half (1)) | none longer |
-| Too short | under 553.3 | under 178.6 |
+| Too short | under 553.3 | under 180.4 |
 | One turn more shortens it by | **0.37** at 11 turns, 0.5 at 15 [C] | 0.5 at 3 turns [C] |
 
-- With a Ø13 pin in the cable's cam eye (the real boss size), the cable aim is 177.3 to 179.3 (9) [C]. With a Ø12 pin in the knob eye it reads 3.1 more, and only if that throat is closed at exactly 22: use a Ø15 pin.
+- With a Ø13 pin in the cable's cam eye (the real boss size), the cable aim is 179.0 to 181.0 (9) [C]. With a Ø12 pin in the knob eye it reads 3.0 more; on a finished Ø16.6 knob it reads 1.7 less. Both only if the throat is closed as in section 2: use a Ø15 pin.
 - **String a little long: twist in. A little short: twist out.** Stay between 8 and 15 turns: that moves it from 1.0 longer to 1.7 shorter than at 11 turns [C]. Outside that, make it again. More twist leaves the centre strands idle (3).
-- **Cable a little long: leave the twist, use a larger knob.** The knob sits in a plain hole and cannot slide. The eye on a larger knob takes up cable (12) [C]:
+- **Cable a little long: leave the twist, use a larger knob.** The knob sits in a round hole and cannot slide. The eye on a larger knob takes up cable (12) [C]:
 
   | Cable reads (Ø15 pin, Ø12 pin) | Groove floor | Outside / foot |
   |---|---|---|
-  | 178.6 to 179.0 | **Ø15.0** | Ø18.0 / 16.0 |
-  | 179.0 to 179.5 | Ø15.4 | Ø18.4 / 16.4 |
-  | 179.5 to 180.0 | Ø15.8 | Ø18.8 / 16.8 |
-  | 180.0 to 180.4 | Ø16.2 | Ø19.2 / 17.2 |
-  | 180.4 to 180.9 | Ø16.6 | Ø19.6 / 17.6 |
-  | 180.9 to 181.4 | Ø17.0 | Ø20.0 / 18.0 |
-  | 181.4 (after growth) | **Ø17.4, the largest** | Ø20.4 / 18.4 |
+  | 180.4 to 180.8 | **Ø16.6** | Ø19.6 / 17.6 |
+  | 180.8 to 181.3 | Ø17.0 | Ø20.0 / 18.0 |
+  | 181.3 to 181.7 | Ø17.4 | Ø20.4 / 18.4 |
+  | 181.7 to 182.2 | Ø17.8 | Ø20.8 / 18.8 |
+  | 182.2 to 182.7 | Ø18.2 | Ø21.2 / 19.2 |
+  | 182.7 to 183.2 | Ø18.6 | Ø21.6 / 19.6 |
+  | 183.2 (after growth) | **Ø19.0, the largest** | Ø22.0 / 20.0 |
 
   Make the two cables, bed them, measure, then mill one pair of knobs to that row. Mill a pair two rows larger when the cables have grown. In doubt take the smaller knob: a cable left 0.5 long costs about 8 N at the nut, a short one strains the limbs. 0.1 on the diameter is 0.11 to 0.13 of cable.
-- **Past Ø17.4 make the cable again, never add twist to win length.** The sizes cover 2.0 of cable window, 0.1 of bedding left, 0.4 of growth in use, 0.2 of parts and limbs, 2.7 in all [A].
+- **Fit every knob to its own hole: 0.02 of play at most on the diameter.** For every knob ever made, a larger one later too. With more play the screw carries the cable instead of the spigot: in a dry fire the largest knob reads u 0.80 at 0.02 and 0.91 at 0.03, and the smallest yields at one thread at 0.06 (13) [S].
+  How, without a bore gauge:
+  1. Mill the bar's hole first and leave it. It is the gauge. Each side's knob belongs to its own hole: mark them.
+  2. Leave the spigot (Ø13.0) about 0.1 large. Knob clean, no burr, edge of the spigot broken.
+  3. **Creep up on it:** take 0.01 off the diameter, wipe both, try it in its own hole, again and again until it goes in by hand.
+  4. **Right:** it slides in with light finger pressure, dry, right down to its foot, and you feel no rock when you push the knob's rim sideways.
+  5. **Too loose:** it drops in by its own weight, or the rim clicks or rocks from side to side. Make that knob again. Threadlocker, tape or a tighter screw do not replace the fit.
+- **Past Ø19.0 make the cable again, never add twist to win length.** The sizes cover 2.0 of cable window, 0.1 of bedding left, 0.4 of growth in use, 0.2 of parts and limbs, 2.7 in all [A].
 - **Cable too short is the one to avoid:** 1 mm short adds 0.023 % limb strain, to 0.76 % of the 0.77 % allowed (5) [S]. With the string still on the carriage hooks at full draw it is about 0.770 %, so nothing is left there (from the slope, not solved) [S]. Take one turn out (+0.4), or make it again.
 - The two cables should match within 0.3 [A], so both cams turn together.
 - After any change of twist: two more pulls, then measure again.
@@ -85,7 +92,7 @@ Measure on the same pins under a **light load: string 3 kg, cable 8 kg** (their 
 | String ends, from each eye throat | 139 each | Halo .017 | 2.67, never over 2.95 (3.0 cam groove) [C] |
 | Cable between the eyes | none, stays bare | | 2.24; a served one does not fit (1) [C] |
 
-- Thread for everything: about 10 m of Halo .017 and 1.8 m of .030 [C].
+- Thread for everything: about 10 m of Halo .017 and 2 m of .030 [C].
 - Centre too thick: serve it again with less tension (1).
 - Finish with two pulls to the section 3 load and one last length check.
 
@@ -98,7 +105,8 @@ Measure on the same pins under a **light load: string 3 kg, cable 8 kg** (their 
 | String, per half (2 mm in all) | +0.9 | -6 N (-2 %) | -0.3 J (-2 %) |
 
 All (5) [S]. Wider than when new: the cords have grown. Correct the cables first, with a larger pair of knobs (section 4).
-- **Knob screw (M8, 12.9): 10 N·m, on the nut, the head held with its key** (11) [A]. Thread dry or with a drop of the blue threadlocker, no grease. The hole holds the knob, the nut only keeps the joint quiet.
+- **Knob screw (M6 x 10 countersunk, 10.9 or 12.9): 4 N·m, from below, 4 mm hex key** (11) [A], with a drop of the blue threadlocker, no grease. The spigot in its hole holds the knob, the screw only keeps it down. The head ends just inside the bar.
+- **Try each bought screw by hand first** (13): lay it in the bar's seat without the knob and measure how deep its face sits below the bar's underside, `r` (0 to 0.5). Then turn it into the knob alone until it stops, and measure from the spigot's end to the head's face. That must be **4.5 - r or less**. More: the screw jams before it clamps, take another one.
 - **Replace the string and both cables every 500 shots or once a year, and after every dry fire** [A]. That one set lasts 5000 shots has not been shown (STRING-SWING).
 - **A dry fire may break a cable:** it pulls about 5050 N [S], 1.06 times the 4777 N assumed for the knob eye (1) [A]; the other estimate, 7200 N [A], would hold (8). Only a break test can tell. After a dry fire, look for broken strands, then fit a new set all the same.
 - Don't leave it cocked: the cord creeps under a held load (1).
@@ -151,7 +159,7 @@ Have the new string finished before you start. If you have to stop halfway, put 
 ### A stuck axle
 Only on the table, never on the bow. Pull the other clamp and the cam off first. The clamp with the stuck axle has a small hole (2.0) in the bottom of the axle's hole; it comes out behind the nose. Hold the clamp in soft jaws, put a straight punch of 1.9 or less in from behind and push the axle out. Don't grip the axle's round face with pliers: the bearing runs on it. An axle that only came out by force after a shot without a bolt: look for a crack in the clamp; a crack means a new clamp. A small dent where the axle presses is expected.
 
-- **To change only a knob or a cable:** strap to about 250, cable eyes off, tips stay on. Cable eye off first, then the knob's screw. Never undo a knob screw with the cable tight.
+- **To change only a knob or a cable:** strap to about 250, cable eyes off, tips stay on. Cable eye off first, then the knob's screw, from below. A new knob gets the fit check of section 4. Never undo a knob screw with the cable tight.
 - **Never pull a cross pin on a bow that isn't strapped,** and never shoot with a pin missing.
 - **Never shoot without a bolt:** the string or a cable may break, and where its ends fly is not known. The full sentence is in the bench sheet, section 8.
 - Strap sums: `docs/cad/FRONT-SAFE/relax.py` [C]. The room for the tips is checked on the CAD, the method is judged on paper only. **Try it once before the first real change: strap on, one tip off and back on.**
@@ -162,6 +170,7 @@ Only on the table, never on the bow. Pull the other clamp and the cam off first.
 (4) `docs/strings/DRAW-STRETCH/README.md`, limb E 37, cord 222.5 kN. (5) The twin's draw model, build p2_sized, limb E 35: `docs/handoffs/_log/BUILD-STRINGS.md`.
 (6) dropped: it described the old bent slot. (7) `docs/established/STR-MODEL-CAD.md`: at 2.85 only 0.02 is left beside the nut. (8) `docs/dryfire/settle/parts.md`.
 (9) Path measured in his CAD, 165.25 from knob centre to the closed cam eye, both sides, cocked and uncocked within 0.03: `docs/strings/cable_length.py`, `.json`.
-(10) `docs/dryfire/parts/README.md`, last section. (11) Clamp 5.2 to 7.8 kN at a nut factor of 0.24 to 0.16 [A]. A catalogue allows 25 N·m on this screw ([TR Fastenings](https://trfastenings.com/products/knowledgebase/socket-screws/tightening-torques)).
-(12) `docs/strings/knob_size.py`, `.json`: the eye's cord keeps its length, so its throat comes nearer on a larger knob. The eye closed at 22 slips over every size, and its legs open no more on the largest than on the old Ø12 knob.
+(10) `docs/dryfire/parts/README.md`, last section. (11) Clamp 2.8 to 4.2 kN at a nut factor of 0.24 to 0.16 [A].
+(12) `docs/strings/knob_size.py`, `.json`: the eye's cord keeps its length, so its throat comes nearer on a larger knob. The eye closed at 23.5 on the Ø16.6 floor slips over every size (3.4 of slack left on the largest), and its legs open no more on the largest than on the old Ø12 knob.
+(13) `docs/dryfire/knob_b/README.md`: play, screw and thread of this knob.
 Post and pin distances, cord lengths and mm per turn: formulas in the same log as (5). They rest on assumed cord diameters: take mm per turn as ±20 %.
