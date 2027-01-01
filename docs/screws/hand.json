@@ -47,5 +47,15 @@
   "ring_u_with_bending_x3": 0.61,
   "cone_pressure_MPa": 88,
   "note": "x3: bending and crowding at the thin side, assumed upper factor"
+ },
+ "rear holder, M4 x 10 low head 10.9": {
+  "tight_MPa": 594.0,
+  "dry_fire_MPa": 489,
+  "u_10_9": 0.63,
+  "pull_N": 4225,
+  "head_strength_80pct_N": 7305,
+  "head_u": 0.58,
+  "into_riser_mm": 7.3,
+  "hole_mm": 8.1
  }
 }
