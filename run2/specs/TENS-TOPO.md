@@ -23,7 +23,7 @@ He looked at Fusion's five shapes, the worker's first bar and today's bar in 3D.
 - On B: "Pretty good except the sharp recess at the arms root".
 
 So the machinable version is `outcome_02` redrawn clean: slim curved arms, the thin bridge kept (2 mm at least each way; its strength, buckling and milling checked), and the recess where the arm's rear edge meets the mount block, near (-222, +-11), blended in one smooth curve, as large as the side handle's room allows.
-Target u 0.85 as before; arms grow in height before width; mass is free. Stiffness at the knob against today's bar in the same hold, with what it does to cable tension and draw. The 65 g bar stays as the fallback, one line.
+**"Weight is not an issue, aesthetics are"** (Gabriel, 10:10): between shapes that hold, the better looking one wins; metal goes where it looks good, and nothing is cut just to save grams. Target u 0.85 as before; arms grow in height before width. Stiffness at the knob against today's bar in the same hold, with what it does to cable tension and draw. The 65 g bar stays as the fallback, one line.
 The picture shows today / `outcome_02` / the machinable one.
 
 ## Done when
