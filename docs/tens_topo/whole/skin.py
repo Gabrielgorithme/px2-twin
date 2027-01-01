@@ -35,7 +35,7 @@ def field(name):
     hx, hz, N, a = O.axes(int(q["n"]))
     dc = q["dc"]
     keep = O.room(int(q["n"]))[0]
-    K = O.cone(O.SET["rp"], hx)
+    K = O.cone(float(q["rp"]) if "rp" in q else O.SET["rp"], hx)
     f = fftconvolve(np.where(dc, q["d"][0], keep.sum(2) * hz > 3.0) * 1.0, K, "same") / K.sum()      # metal where over 0.5
     near = lambda v: v[tuple(distance_transform_edt(~dc, return_distances=False, return_indices=True))]  # noqa: E731
     x, y, z = np.arange(O.X0 - 1, O.B.X1 + 1, H), O.Y0 + H * (np.arange(int((O.B.YB + 1 - O.Y0) / H)) + 0.5), np.arange(O.Z0 - 1, O.Z1 + 1, H)
@@ -51,6 +51,8 @@ def field(name):
     X = np.stack(np.meshgrid(x, y, z, indexing="ij"), -1).reshape(-1, 3)
     new = np.minimum(np.minimum(p[..., None], T[..., None] - z), z - L[..., None])
     new = np.minimum(new, (x - B.CUT)[:, None, None] + 0.3)
+    if "round" in q and q["round"]:
+        new = np.minimum(new, O.behind(x[:, None], y[None], float(q["round"]))[:, :, None])
     for b in ("nogo_bow_body", "nogo_cable_left", "nogo_rear_left"):
         new = np.minimum(new, far(b, X).reshape(new.shape))
     v = np.maximum(new, np.maximum(-far("keep_mount", X), -far("keep_sleeve_left", X)).reshape(new.shape))

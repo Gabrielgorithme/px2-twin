@@ -16,7 +16,7 @@ OUT = B.G.REPO / "scratch/tens_topo/smooth"
 # pitch: knots; grid: samples; lam: fairness; band: mm left out along the outline, where the mesh rolls over its edge; fair: outline's allowed mean distance; edge: break of the edges; flats: heights that stay planes
 SET = dict(steep=2.5, rim=2.0, pitch=1.5, grid=0.3, lam=0.05, band=0.4, fair=0.08, edge=0.7, flats=(9.0, 17.9, 19.0, 23.0), snap=0.06, bore=8.4, seat=0.0, root=0.0, back=0.0, whole=0, hand=1)
 STL = B.HERE / "whole/fusion"                                     # the whole-bar study's outcomes: any <name>.stl there is a shape; whole/local holds our own optimiser's
-SHAPES = {p.stem: dict(stl=p.relative_to(B.HERE).as_posix(), whole=1, clear=p.parent.name == "local", **(dict(seat=11.0) if p.parent.name == "local" else {})) for p in (*sorted(STL.glob("*.stl")), *sorted((B.HERE / "whole/local").glob("*.stl")))} | {"tip": dict(stl="tip/fusion/tip_02_3axis_7075_it18.stl"), "first": dict(stl="fusion/outcome_02_3axis_7075_it19.stl", whole=1, bore=9.6)}
+SHAPES = {p.stem: dict(stl=p.relative_to(B.HERE).as_posix(), whole=1, clear=p.parent.name == "local", **(dict(seat=11.0, lam=2.0, lam_top=0.1) if p.parent.name == "local" else {})) for p in (*sorted(STL.glob("*.stl")), *sorted((B.HERE / "whole/local").glob("*.stl")))} | {"tip": dict(stl="tip/fusion/tip_02_3axis_7075_it18.stl"), "first": dict(stl="fusion/outcome_02_3axis_7075_it19.stl", whole=1, bore=9.6)}
 
 
 def basis(x, a, b, n):
@@ -115,7 +115,7 @@ def eased(z, shape, g, sign):
     return sign * np.where(np.isfinite(a), o, a).ravel()
 
 
-def clear(lo, hi, xy, shape, g, gap=0.45):
+def clear(lo, hi, xy, shape, g, gap=0.3):
     """The underside kept over the parts in the middle of the bow: metal beside them is taken away down a slope of `steep`, or the easing would fill their room. Their own gaps are in the body already."""
     from docs.tens_topo import check as C
     old, B.STEP = B.STEP, B.HERE / "whole/step"
@@ -136,7 +136,8 @@ def clear(lo, hi, xy, shape, g, gap=0.45):
                 q = np.full(shape, -np.inf)
                 q[max(i, 0):shape[0] + min(i, 0), max(j, 0):shape[1] + min(j, 0)] = a[max(-i, 0):shape[0] + min(-i, 0), max(-j, 0):shape[1] + min(-j, 0)]
                 np.maximum(o, q - g["steep"] * max(0.0, d * g["grid"] - 0.6), out=o)
-    return np.where(np.isfinite(lo), np.maximum(lo, o.ravel()), lo)
+    o = o.ravel()
+    return np.where(np.isfinite(lo), np.maximum(lo, o), lo), np.isfinite(lo) & (o > lo - 0.3) & (o > 9.5)
 
 
 def beside(extra=0.6, root=0.0):
@@ -153,8 +154,10 @@ def beside(extra=0.6, root=0.0):
             R.ZS = np.array(z)
             m = C.surface(n)
             v.append(unary_union(list(R.level(m.vertices, m.faces).values())).buffer(extra))
-            if "rear" in n and root:
+            if "rear" in n:                                      # the mount's side, y 10.5, is not shaved: the handle lies against it
                 from shapely.geometry import box as shbox
+                v[-1] = v[-1].intersection(shbox(-300, 10.5, 0, 100))
+            if "rear" in n and root:
                 v.append(unary_union([translate(v[-1].simplify(0.02), q) for q in np.arange(0, root + 0.1, 0.2)]).intersection(shbox(-300, B.YM + 10.55, 0, 100)))
     finally:
         B.STEP, R.ZS = old, zs
@@ -355,8 +358,9 @@ def solid(r, g):
     for k in ("hi", "lo"):
         c = hollows(r, k, far)
         print(k, "tightest hollow R", c.min().round(2), "at", far[c.argmin()].round(1), "| tighter than 1.5:", round(100 * (c < 1.5).mean(), 2), "%")
-    print("sewn: open edges", sew.NbFreeEdges(), "valid", BRepCheck_Analyzer(v).IsValid(), "mm3", round(p.Mass()))
-    return v
+    good = sew.NbFreeEdges() == 0 and BRepCheck_Analyzer(v).IsValid()
+    print("sewn: open edges", sew.NbFreeEdges(), "valid", good, "mm3", round(p.Mass()))
+    return v, good
 
 
 def exact(occ, v, g):
@@ -396,12 +400,14 @@ def fit(name, g):
     seat = np.min([np.hypot(*(xy - k).T) for k in knobs], 0) < g["seat"]      # the knob's foot stands here: a true plane, where the shape is within 0.5 of it
     hi[seat & (abs(hi - 19) < 0.5)] = 19.0
     if g.get("clear"):
-        lo = clear(lo, hi, xy, shape, g)
+        lo, tight = clear(lo, hi, xy, shape, g)
     rim = np.minimum(hi, 23.8) - g["rim"]
     lo = eased(np.where(np.isfinite(lo), np.minimum(lo, np.maximum(rim, 9.0)), lo), shape, g, 1)
     hi = eased(hi, shape, g, -1)
     ok = contains_xy(pol.buffer(-g["band"]), *xy.T) & ((n > 0) | hole)
     firm = np.ones(len(xy))
+    if g.get("clear"):
+        firm[tight] = g.get("hold", 8.0)                          # next to the plates the smoothing may not drift
     if g["whole"]:                                               # behind x -222.6 the mount's own heights and sides, held firmly, so that the surfaces run into it without a step
         from docs.tens_topo import check as C
         mount = C.surface("keep_mount")
@@ -429,10 +435,10 @@ def fit(name, g):
         side = max(getattr(side, "geoms", [side]), key=lambda q: q.area)
         pol = side.buffer(0.02).union(scale(side, 1, -1, origin=(0, B.YM)).buffer(0.02))
     box = [(m.bounds[0, i] - 3, m.bounds[1, i] + 3) for i in (0, 1)]
-    r = dict(lo=surface(xy[ok], lo[ok], g, box, firm[ok] * upright(xy[ok], lo[ok])), hi=surface(xy[ok], hi[ok], g, box, firm[ok] * upright(xy[ok], hi[ok])))
+    r = dict(lo=surface(xy[ok], lo[ok], g, box, firm[ok] * upright(xy[ok], lo[ok])), hi=surface(xy[ok], hi[ok], g | {"lam": g.get("lam_top", g["lam"])}, box, firm[ok] * upright(xy[ok], hi[ok])))
     if g.get("clear"):
         mount = pol.intersection(shbox(-300, -60, B.CUT, 60))
-        pol = pol.difference(beside(root=g["root"])).union(mount.buffer(0.01)).buffer(-0.5).buffer(0.5)
+        pol = pol.difference(beside(root=g["root"])).union(mount.buffer(0.01)).buffer(-1.3, quad_segs=32).buffer(1.3, quad_segs=32)      # corners wider than the edge round
         if g["root"]:
             corner = unary_union([shbox(B.CUT - 1, q, B.CUT + 2 * g["root"] + 3, q + 12) for q in (B.YM + 8.55, B.YM - 20.55)])
             pol = pol.union(pol.buffer(g["root"], quad_segs=32).buffer(-g["root"], quad_segs=32).intersection(corner)).buffer(0.02)
@@ -451,7 +457,12 @@ def main(name, **kw):
     d = OUT / g.get("out", "")
     d.mkdir(parents=True, exist_ok=True)
     m, r = fit(name, g)
-    body = solid(r, g)
+    for e in (1.0, 0.93, 1.07, 0.86, 1.15):                      # now and then two strips of an edge round touch: a slightly other round then
+        body, good = solid(r, g | {"edge": g["edge"] * e})
+        if good:
+            break
+    else:
+        raise RuntimeError(f"{name}: no valid solid with any of the edge rounds tried")
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
     try:

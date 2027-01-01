@@ -26,7 +26,7 @@ HERE = B.HERE / "whole"
 OUT = B.G.REPO / "scratch/tens_topo/whole"
 X0, Y0, Z0, Z1, LY = B.X0, B.YM, B.ZB, B.ZT, 10.55               # the held side face y 10.5 lies on a plane of nodes
 E0, NU, EMIN, RHO = 71700.0, 0.33, 1e-6, 2.81e-3
-SET = dict(steps=70, rp=3.5, rh=4.0, pen=3.0, start=0.85, move=0.15, beta=16.0, thin=4.0, power=0.35, card=0, stress=0.0)      # rp, rh: mm over which metal-or-not and the two heights are averaged; thin: least height of metal, mm; stress: weight of the stress term beside the work (card only)
+SET = dict(steps=70, rp=3.5, rh=4.0, pen=3.0, start=0.85, move=0.15, beta=16.0, thin=4.0, power=0.35, hard=0.4, card=0, stress=0.0, round=0.0)      # rp, rh: mm over which metal-or-not and the two heights are averaged; thin: least height of metal, mm; stress: weight of the stress term beside the work (card only); hard: part of the run after which the outline is sharpened; round: see behind()
 
 
 def cube(hx, hz):
@@ -195,13 +195,24 @@ def cone(r, h):
     return np.maximum(0, r - np.hypot(i[:, None], i[None]))
 
 
-def room(n):
+def behind(x, y, r):
+    """How far (mm, along x) a place lies ahead of the line where the arm may begin, left hand: a round of radius r out of the mount's side, clear of the handle's nose (x -220.8, y 11), then slowly back to the handle's line. Without it the arm hooks behind that nose and leaves a notch. Nothing is asked of the metal ahead of it."""
+    x1 = -220.5 - np.sqrt(r * r - (r - 0.5) ** 2) + r             # the round's foremost point
+    t = np.clip(np.asarray(y, float) - 10.5, 0, None)
+    line = np.where(t < r, x1 - r + np.sqrt(np.maximum(r * r - (r - np.minimum(t, r)) ** 2, 0)), x1 - 0.045 * (t - r) ** 2)
+    return np.where(np.asarray(y) > 10.5, x - line, 9.0)
+
+
+def room(n, round_=0.0):
     """Kept share, share the optimiser may fill, and per column the heights between which it is free in one piece."""
     q = np.load(OUT / f"grid_{n}.npz")
     hx, hz, N, a = axes(n)
     keep = q["keep"].astype(float)
     may = np.clip(1 - keep - q["no"], 0, 1)
     may[a[0] < B.CUT] = 0                                        # the mount stays his
+    if round_:
+        may[(a[0] > -192)[:, None] & (a[1] < 11.5)[None]] = 0       # no link between the hands in front of the trigger: one came up that never grew solid and left two pointed stubs
+        may *= np.clip(0.5 + behind(a[0][:, None], a[1][None], round_) / hx, 0, 1)[:, :, None]
     may[may < 0.05] = 0
     top, low = np.full(N[:2], Z1), np.full(N[:2], Z0)
     for i, j in np.argwhere((may > 0).any(2)):
@@ -219,6 +230,16 @@ def room(n):
         top[i, j] = z0 + hz * (e[k] - 1 + f[e[k]] + f[e[k] + 1])
     low = np.maximum(low, Z0)
     top = np.maximum(np.minimum(top, Z1), low)
+    if round_:                                                   # beside the plates the underside comes down on a slope of 2.5, not as an upright wall: the finished surface cannot follow one there (smooth.py, clear)
+        over = np.where((low > Z0 + 1) & (top - low > 2) & (a[1][None] < 14), low + 0.3, -np.inf)
+        new, m = low.copy(), int(5 / hx)
+        for i in range(-m, m + 1):
+            for j in range(0, m + 1):
+                q = np.full(N[:2], -np.inf)
+                q[max(i, 0):N[0] + min(i, 0), j:] = over[max(-i, 0):N[0] + min(-i, 0), : N[1] - j]
+                new = np.maximum(new, q - 2.5 * max(0.0, hx * np.hypot(i, j) - 0.6))
+        low = np.minimum(new, np.maximum(top - 1, low))
+        may *= np.clip((a[2][None, None] - low[:, :, None]) / hz + 0.5, 0, 1)
     keep[keep < 0.02] = 0
     return keep, may, low, top
 
@@ -228,7 +249,7 @@ def run(name, grams, n, **kw):
     from scipy.signal import fftconvolve
     g = SET | kw
     t0 = time.time()
-    keep, may, low, top = room(n)
+    keep, may, low, top = room(n, g["round"])
     on = keep + may > 0
     b = body(n, on, g["card"])
     ij = np.argwhere(on)
@@ -304,7 +325,7 @@ def run(name, grams, n, **kw):
         f = it / steps
         pen = min(g["pen"], 1.5 + 6 * f)
         w = b.hz * 1.5 + max(0.0, 5.0 - b.hz * 1.5) * np.clip(1 - (f - .15) / .4, 0, 1)
-        beta = 1.0 if f < .4 else g["beta"] ** min(1, (f - .4) / .45)
+        beta = 1.0 if f < g["hard"] else g["beta"] ** min(1, (f - g["hard"]) / (.9 - g["hard"]))
         p, dp, T, L, c1, c2, e1, e2, lift, slim = shape(d, beta, w)
         P, Dp, Li = p.ravel()[col], dp.ravel()[col], lift.ravel()[col]
         E = EMIN + k3 + m3 * P**pen * c1 * c2
@@ -329,7 +350,7 @@ def run(name, grams, n, **kw):
             print(name, it, "work", work.round(0), "sum", round(work.sum()), "g", round(mass, 1), "grey %", round(100 * grey), "change", round(ch, 2), *(["cells' highest MPa", np.round(high)] if high else []), "|", round(time.time() - t0), "s, peak GB", round(psutil.Process().memory_info().peak_wset / 2**30, 2), flush=True)
             full = np.zeros(b.N)
             full[on] = rho
-            np.savez_compressed(OUT / f"{name}.npz", rho=full.astype(np.float32), p=p, T=T, L=L, low=low, top=top, dc=dc, n=n, grams=mass, work=work, knob=b.knob(x), log=np.array(log), d=d)
+            np.savez_compressed(OUT / f"{name}.npz", rho=full.astype(np.float32), p=p, T=T, L=L, low=low, top=top, dc=dc, n=n, grams=mass, work=work, knob=b.knob(x), log=np.array(log), d=d, rp=g["rp"], round=g["round"])
 
 
 def weigh(n, *names, card=0):

@@ -17,7 +17,7 @@ def mesh(step, h):
     import gmsh
     gmsh.initialize()
     try:
-        for k, v in {"General.Terminal": 0, "General.NumThreads": 3, "Mesh.MeshSizeMax": h, "Mesh.MeshSizeMin": h / 3, "Mesh.MeshSizeFromCurvature": 8, "Mesh.Algorithm3D": 10, "Mesh.Algorithm": 5}.items():
+        for k, v in {"General.Terminal": 0, "General.NumThreads": 3, "Mesh.MeshSizeMax": h, "Mesh.MeshSizeMin": h / 3, "Mesh.MeshSizeFromCurvature": 8, "Mesh.Algorithm3D": 1, "Mesh.Algorithm": 6}.items():
             gmsh.option.setNumber(k, v)
         occ = gmsh.model.occ
         w = [e for e in occ.importShapes(str(step)) if e[0] == 3]
