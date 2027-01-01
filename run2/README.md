@@ -1,15 +1,15 @@
-# Run 2 kit v2 — the architecture on one page (v2.1, audited & Windows-verified)
+# How run2.py works (reference, open the section you need)
 
-For whoever audits or launches this before the run. Originally written 2026-12-02 by Claude; hardened and Windows-verified (`31 / 31` self-tests passing) after pre-run efficiency & results audit. Raw Run 1 specs are preserved in `..\_archive_kit_v2_raw_specs\`.
+Written 2026-12-02, kept up by the tasks that change `run2.py`. To start, watch or stop a run: `run2/coord/README.md`.
 
 ## What it is
 
-One Python process (`run2.py`, stdlib only, about 2,400 lines) on one PC. It starts headless agent sessions, one per piece of work (`claude -p`; the Antigravity CLI backend `agent_backend: "agy"` of 12-06/07 is kept in the code but unused since Run 3: `run2/AGY_PORT.md`), and does everything else itself in code: branches, serialized tests, CAD backups, audits' bookkeeping, merges, retries, circuit breakers, reports. There is no supervisor agent, no lanes, no request files, no board in git.
+One Python process (`run2.py`, stdlib only, about 7,200 lines) on one PC. It starts headless agent sessions, one per piece of work (`claude -p`; the Antigravity CLI backend `agent_backend: "agy"` of 12-06/07 is kept in the code but unused since Run 3: `run2/AGY_PORT.md`), and does everything else itself in code: branches, serialized tests, CAD backups, audits' bookkeeping, merges, retries, circuit breakers, reports. There is no supervisor agent, no lanes, no request files, no board in git.
 
 | Piece | Role |
 |---|---|
-| `QUEUE.json` | 19 tasks, frozen. Each: tier, mode, deps, optional `seed` (a Run 1 branch to continue), targeted tests, at most 5 acceptance lines, explicit `docs/handoffs/<ID>.md` producer/consumer pointers, and a pointer to its spec. |
-| `specs\<ID>.md` | 16 small files: distilled live engineering constraints from Run 1's 477 kB board (`STR-03`, `TRIG-14`, `STR-08`, `TRIG-03`, `TRIG-CHK1`, `TRIG-CHK2` stripped of superseded/contradictory history and Run 1 boilerplate). |
+| `QUEUE.json` | The run's tasks (finished ones go to `run2/queue_archive/`). Each: tier, mode, deps, optional `seed` (a Run 1 branch to continue), targeted tests, at most 5 acceptance lines, explicit `docs/handoffs/<ID>.md` producer/consumer pointers, and a pointer to its spec. |
+| `specs/<ID>.md` | One short file per task, from `specs/_TEMPLATE.md`. |
 | `DESIGN_LOCK.md` | Gabriel's decisions and the hard limits. The only place they live. |
 | `CLAUDE_RUN2.md` | Becomes the repository's `CLAUDE.md`: rules every session reads (subagents restricted to heavy read-only `ops/` searches). |
 | `prompts\builder.md`, `auditor.md` | One prompt per role, filled per task (`auditor.md` inspects `git diff main...HEAD` and `before_tip..HEAD` delta, skips redundant `{TESTS}` re-runs). |
@@ -288,7 +288,7 @@ After a build the task's status is `testing` while the run's targeted tests run.
 | Merge retries for a timeout or a `main` that will not fast-forward | 4, 10 minutes apart |
 | Crash / non-limit dead sessions: retried with a doubling wait, never counted as a verdict | 6 |
 | Usage / rate-limit outages: shared cooldown across workers, never counted as crash or verdict | up to 5 hours (`18000 s`) |
-| Global circuit breakers (`QUEUE.json` `settings`) | `max_cost_usd` (700 in QUEUE.json; code default 0 = off; summed over all of `metrics.jsonl`, all runs; 0 = off in Run 3), `max_denials_abort: 3` consecutive sessions with permission denials |
+| Global circuit breakers (`QUEUE.json` `settings`) | `max_cost_usd` (0 = off, as set now; else summed over all of `metrics.jsonl`, all runs), `max_denials_abort: 3` consecutive sessions with permission denials |
 
 ## Who decides what
 
@@ -297,7 +297,7 @@ After a build the task's status is `testing` while the run's targeted tests run.
 - **A card reaches Gabriel only once the coordinator escalates it (Gabriel 12-17: "If it's not relevant I shouldn't see it"; T93).** Every `needs_human` card (a builder's question, a test or merge failure, a cap, an outage) is first the coordinator's: `NEEDS_GABRIEL.md` lists it as `## <ID> — with the coordinator`, the run sends no notification, and the dashboard shows such cards only as one neutral line ("2 cards with the coordinator"), out of the Needs Gabriel section, its count, title badge and browser alerts. `run2.py escalate <ID> --note "<plain question>"` (an inbox order like `hold` / `unblock`; the note is required) marks the card `"for": "gabriel"`, with `gabriel_question` (the note) and `escalated_at`, and the PC notification goes out then; `NEEDS_GABRIEL.md` shows `## <ID> — needs you (escalated by the coordinator)` and the dashboard shows the card, with the note as its question. An escalate for a task that is not parked is dropped and logged (`inbox_dropped.log`). The answer (`unblock`, `done`, `reopen`) clears the card, so a later park starts with the coordinator again; a card's own `for` / `gabriel_question` / `escalated_at` keys are removed at park, so a builder cannot escalate itself.
 - **Cards from failing tests are readable (12-17, T89).** A card the orchestrator makes from test output (tests fail at merge twice, merge timeouts, builder attempts capped on failing tests) no longer carries the last 900 characters of pytest output. Its `recommendation` reads `Failing tests (N): <ids from pytest's FAILED / ERROR lines>. Cause: <first E line, or the run's own timeout note>. Run: <the run's summary line>`; the fields `failing_tests`, `cause` and `log` (the whole output: `run2_state\logs\tests_failed_*.txt`, `suite_failed_*.txt`, which a failing sharded run now writes too, or `card_<ID>_*.txt`) carry the rest; the options are `unblock (send back to merge)` (`unblock (another builder attempt)` before the audit), `rework`, `done as is`. The builder's rework note keeps the full tail. Other orchestrator cards (git, worktree, SolidWorks) are unchanged.
 - **Rules:** a branch that changes `run2/`, `CLAUDE.md`, `.gitattributes`, or `ops/` is not merged. One test edit is authorised, in `DESIGN_LOCK.md` section 5.
-- **Models:** default is `settings.model` (`claude-opus-5-5`). A task may name a cheaper `model` / `audit_model` (e.g. `claude-sonnet-5-5`) for its first build and first audit; any rework or round 2 runs on the default. On `agent_backend: "agy"` these names are mapped by `agy_cli_models` (Gabriel 12-06: Opus -> `gemini-pro-orchestrator-neon`, Sonnet -> `gemini-4-hydrogen-high`); the names in the queue stay, so switching back is one setting.
+- **Models:** default is `settings.model` (read it in `QUEUE.json`). A task may name a cheaper `model` / `audit_model` (a Sonnet) for its first build and first audit; any rework or round 2 runs on the default. On `agent_backend: "agy"` these names are mapped by `agy_cli_models` (Gabriel 12-06: Opus -> `gemini-pro-orchestrator-neon`, Sonnet -> `gemini-4-hydrogen-high`); the names in the queue stay, so switching back is one setting.
 - **Unused setting:** `handoff_dir` is read by nothing (handoffs are always `docs/handoffs/<ID>.md`).
 
 ## What the self-test proves (Windows 11, Python 3.12, `px2-twin` venv: 40 / 40 on 2026-12-03, coord/flex)
@@ -306,8 +306,7 @@ T01 merge · T02 rejected work never reaches `main` · T03 a task starts from it
 
 ## Remaining known gaps
 
-1. **No real `claude` or SolidWorks MCP session has run under v2 yet:** Step 2 of `..\RUN2_SETUP_BRIEF.md` (the 2-task rehearsal + read-only SolidWorks MCP ping) tests live `claude.exe` and SolidWorks MCP before starting the full run.
-2. **Twin's validation registry (`data/validation.json`)** is not updated automatically at merge; run `python -m px2_twin.core.validation record` afterwards (all `ops/audits/<ID>.<n>.md` files are committed cleanly).
-3. **Push failure is only logged:** work stays safe locally until the next successful push.
+1. **Twin's validation registry (`data/validation.json`)** is not updated automatically at merge; run `python -m px2_twin.core.validation record` afterwards (all `ops/audits/<ID>.<n>.md` files are committed cleanly).
+2. **Push failure is only logged:** work stays safe locally until the next successful push.
 4. **Two strict acceptance checks in `QUEUE.json`** (`TRIG-CHK1` R8 trigger pull `15–30 N` vs `36–39 N` pre-check; `TRIG-22` new iglidur cushion / `1.43 mm` wall) are intentionally kept strict per Gabriel and will park for his sign-off when reached.
 5. **Independence of audits** is bounded (same model family, same repo); independent checks are the pytest suite, hand estimates, and physical measurements.
