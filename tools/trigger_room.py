@@ -1,6 +1,6 @@
 """TRIGGER-TOUCH: room between the cocking lever's mid arms and the trigger at the rear stop, from a twin mesh set or his CAD's triangles.
 
-    python -m tools.trigger_room --mesh px2_2027-01-01_rear
+    python -m tools.trigger_room --mesh px2_2027-01-02
     python -m tools.trigger_room --npz C:/PX2work/sw_jobs/<ID>/tess.npz          # {part: triangles}, stowed, as docs/cad/GUIDE-PAD/tess.py
 
 He pulls the lever hard to the rear stop just after the nut has taken the string. An arm that pushes the trigger then can let the full draw go. The

@@ -1,0 +1,21 @@
+{
+ "label": "Fusion generative design, run by the coordinator's session by screen control on 2027-01-01, document PX2_tensioner_topology in AGENT-PRACTICE; values read from Fusion's windows",
+ "cost": {"row": "Study 1 - Structural Component, Cloud Credits 11", "account": "Account: Education. Required: -. Available: unlimited. Will Remain: -", "prompts": "none for terms, token or purchase, at Generate or when making the meshes"},
+ "preserve": ["keep_mount", "keep_knob_left", "keep_knob_right"],
+ "obstacles": "the 11 nogo bodies of step/, the 5 nogo_hole plugs 0.05 mm smaller in radius (Fusion refused overlaps of 0.0025 to 0.017 mm3)",
+ "hold": "keep_mount's side faces y 10.5 and -10.6, fixed in x, y, z; gravity off",
+ "load_cases_N_a_side": {"ring_up": [3804.1, 3321.3, 160], "ring_down": [3804.1, 3321.3, -60], "dry_level": [3804.1, 3321.3, 0]},
+ "load_on": "the posts' walls, z 20 to 22; y mirrored on the other side",
+ "material": "Fusion's Aluminum 7075: yield 503 MPa, E 71700, 2.81 g/cm3; safety factor 1.37, so 367 MPa = about 460 / 1.25",
+ "objective": "least mass, no starting shape",
+ "methods": {"unrestricted": {}, "3-axis milling": "directions +z and -z, 4 mm cutter, shoulder 40, head 60; no field for a thinnest wall", "2.5-axis": "along z, 4 mm cutter, 2 mm wall"},
+ "outcomes": {
+  "01": {"method": "unrestricted", "sized_for": "7075", "mm3": 17486, "kg": 0.049, "max_MPa": 367.2, "factor": 1.37, "displacement_mm": 1.445, "iteration": 20, "status": "Converged"},
+  "02": {"method": "3-axis", "sized_for": "7075", "mm3": 17709, "kg": 0.050, "max_MPa": 367.2, "factor": 1.37, "displacement_mm": 1.545, "iteration": 19, "status": "Completed", "note": "Gabriel's choice B"},
+  "04": {"method": "2.5-axis", "sized_for": "7075", "mm3": 18238, "kg": 0.051, "max_MPa": 367.2, "factor": 1.37, "displacement_mm": 1.412, "iteration": 40, "status": "Converged"},
+  "06": {"method": "3-axis", "sized_for": "Fusion's 6061", "mm3": 22564, "kg": 0.061, "max_MPa": 200.7, "factor": 1.37, "displacement_mm": 0.741, "iteration": 19, "status": "Completed"},
+  "10": {"method": "unrestricted", "sized_for": "AlSi10Mg", "mm3": 24973, "kg": 0.067, "max_MPa": 175.2, "factor": 1.37, "displacement_mm": 0.607, "iteration": 20, "status": "Converged"}
+ },
+ "not_exported": "3 and 5 (2.5-axis, 7075), 7, 8 and 9: still processing at 09:41",
+ "files": "STL, mm, frame B, posts and filled seats in: take off 9.7 g to compare with a bar that has its knob holes"
+}

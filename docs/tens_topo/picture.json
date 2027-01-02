@@ -1,0 +1,62 @@
+{
+ "title": "Cable bar: today, the computer's shape, the one to mill",
+ "columns": [
+  {
+   "name": "Today",
+   "mesh": "today",
+   "lines": [
+    [
+     "79 g",
+     ""
+    ],
+    [
+     "92 % of its limit",
+     "bad"
+    ],
+    [
+     "cut from both sides",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Fusion's shape",
+   "mesh": "docs/tens_topo/fusion/outcome_02_3axis_7075_it19.stl",
+   "lines": [
+    [
+     "40 g",
+     ""
+    ],
+    [
+     "180 % of its limit or more",
+     "bad"
+    ],
+    [
+     "facets and sharp ledges",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "The one to mill",
+   "mesh": "final",
+   "lines": [
+    [
+     "52 g",
+     ""
+    ],
+    [
+     "91 % of its limit",
+     "bad"
+    ],
+    [
+     "cut from both sides",
+     ""
+    ]
+   ]
+  }
+ ],
+ "on_the_bow": "final",
+ "bow": "The one to mill, on the bow",
+ "foot": "By calculation, nothing tested. Limit: the metal starts to bend for good in an accidental dry fire. Aim: 85 % or less.\nThe new bar misses it on one hidden line in the knob's hole, and is at about 85 % elsewhere. The knobs give a little more than today.\nIts tips and thin bridge come from Fusion, its arms were shaped again on this PC."
+}

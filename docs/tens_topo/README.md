@@ -55,3 +55,14 @@ Written without opening Fusion (out of scope here): menu names may differ.
 9. Afterwards: put the knob's real hole and seat back (`knob_b/README.md`), take the post off, weigh that (the filled seat and post add 2 x about 5 g), then our own solves: joint, ringing, shots.
 
 Make the files again: `python -m docs.tens_topo.room`, `.build`, `.setup`, `.check`.
+
+## TENS-TOPO: what came out
+- `fusion/`: five of Fusion's shapes (STL), `settings.json` (what was set, Fusion's own figures, cost window), `judge.json` (the same shapes in our solver: `fusion.py`).
+- `tie.py`: Gabriel's choice (outcome 02: slim arms, thin tie) drawn so that it can be milled. Two versions in `result/`: `Tensioner_open.step` (slim arms, open window) and `Tensioner_tie.step` (fuller arms).
+- `slim.py`, `result/Tensioner_slim.step`: the 65 g bar without a tie, dropped by him on looks, kept as the fallback.
+- `judge.py` -> `judge.json`: plain pull, contact, ringing and shots on any of them; `fit.py` -> `fit.json`: room over the cycle; `mill.py` -> `mill.json`: reach from above and below; `picture.py`: the card.
+- Ringing is read off a model with the knob glued on. The seat's edge at z 19 is the edge of that glue, so its figure there moves 10 % with the mesh: judge the seat in `contact`.
+- `tie.py` also draws three ends that are not round (`result/Tensioner_drop`, `_facet`, `_horn`; picture `ends.py`); `tip.py`, `tip/`: bodies and loads for the arm tip alone; `tipopt.py`: our own coarse density run on them, `tip/density.png`.
+- **Not chosen** (Gabriel, 1 January: "I don't like the blending it takes away too much from the topological optimization, do a whole optimisation again"): `blend.py`, `result/Tensioner_blend.step`: Fusion's tip B and the arm as one body (Gabriel, 1 January, about 14:00); `blend_picture.py`: his two views, raw B beside it.
+- `whole/`: bodies, loads and settings for one Fusion study of the whole bar with open sleeves, ready to run.
+- `smooth.py`: a Fusion mesh for 3-axis milling as one clean solid that keeps its ribs and hollows; `stripes.py`: reflection stripes, look and distance to the mesh; `smooth_trial.png`: tried on `fusion/outcome_02` (one arm shown).

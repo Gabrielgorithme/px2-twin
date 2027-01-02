@@ -4769,24 +4769,24 @@
    "file": "Components/Tensioner.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 78.685097,
-   "volume_mm3": 28001.8137,
+   "mass_g": 51.547738,
+   "volume_mm3": 18344.3908,
    "density_g_cm3": 2.81,
    "com_mm": [
-    40.84563,
-    -7.36687,
-    -1e-05
+    36.94984,
+    -5.94601,
+    -0.00439
    ],
    "box_mm": [
     [
      -3.2,
-     -14.0,
-     -52.45
+     -14.0883,
+     -49.4922
     ],
     [
-     71.5,
-     0.0,
-     52.45
+     67.6656,
+     0.9055,
+     49.4924
     ]
    ],
    "cylinders": [
@@ -4849,9 +4849,9 @@
      57.0,
      0.0,
      38.55,
-     0.0,
+     -0.0,
      1.0,
-     0.0
+     -0.0
     ],
     [
      6.5,
@@ -4872,27 +4872,27 @@
      0.0
     ]
    ],
-   "read_s": 0.89,
+   "read_s": 0.51,
    "instances": [
     {
      "name": "A. Handles-1/Tensioner-1",
      "transform": [
       1.0,
-      0.0,
-      3.45e-06,
-      -3.45e-06,
+      -0.0,
+      -3.47e-06,
+      3.47e-06,
       0.0,
       1.0,
-      0.0,
+      -0.0,
       -1.0,
       0.0,
-      -247.48679,
+      -247.48668,
       -0.05,
-      23.00006
+      22.99984
      ]
     }
    ],
-   "source": "2027-01-01 resyncknob read, accepted by CAD-RESYNC-KNOB (judged by KNOB-B-CHECK, drawn by KNOB-B-CAD)"
+   "source": "2027-01-02 resyncbar read, accepted by CAD-RESYNC-BAR (TENS-BAR-CAD)"
   },
   "M4 Nut": {
    "file": "Fasteners/M4/M4 Nut.SLDPRT",
@@ -7754,18 +7754,18 @@
    "file": "Components/StopBlock98A.SLDPRT",
    "config": "Default",
    "material": null,
-   "mass_g": 0.166667,
-   "volume_mm3": 166.6665,
+   "mass_g": 0.173401,
+   "volume_mm3": 173.401,
    "density_g_cm3": 1.0,
    "com_mm": [
-    4.46613,
-    8.32291,
-    3.25688
+    4.44997,
+    8.23874,
+    3.27302
    ],
    "box_mm": [
     [
      0.0,
-     6.0,
+     5.5886,
      0.0
     ],
     [
@@ -7775,7 +7775,7 @@
     ]
    ],
    "cylinders": [],
-   "read_s": 0.12,
+   "read_s": 0.24,
    "instances": [
     {
      "name": "A. Slider-1/StopBlock98A-1",
@@ -7795,7 +7795,7 @@
      ]
     }
    ],
-   "source": "2027-01-01 resynctrim read, accepted by CAD-RESYNC-TRIM (PLATE-TRIM-CAD's strength, Gabriel's rounds)"
+   "source": "2027-01-02 resyncbar read, accepted by CAD-RESYNC-BAR (STOP-LIP-CAD)"
   },
   "BackerFlatHSS2x4": {
    "file": "Components/BackerFlatHSS2x4.SLDPRT",

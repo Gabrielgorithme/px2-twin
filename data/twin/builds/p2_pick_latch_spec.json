@@ -5256,8 +5256,8 @@
  "cad_contact": {
   "_label": "measured (CAD export): projections of the CAD meshes along y, true arcs fitted to the export's vertices with the radii read back in SolidWorks (TRIG-INSERT 12-21)",
   "tool": "px2_twin/sims/latch_contact/cad_contact.py",
-  "mesh_set": "latch_2027-01-01_rear",
-  "glb_sha256": "209ebaa8c76374b92f42c7a6b9f59f58400628ae702b35dfe3782b47bacc3ec1",
+  "mesh_set": "latch_2027-01-02",
+  "glb_sha256": "676c61cdaf106268d0617f62804d07dfc2149a8440fdfa1b3cfbf5db195d1026",
   "trigger_ref_deg": 0.0,
   "sear_ref_deg": -2.7905,
   "frames": "relative to the spec pivots_B, B axes; trigger angle 0 = CAD body as exported (twin reference 0); sear angle 0 = CAD body turned by -sear_ref_deg (from the CAD nose dowel)",

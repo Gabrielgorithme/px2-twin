@@ -22,7 +22,7 @@ import numpy as np
 
 DATA = Path(__file__).with_name("bolt_carriage.json")
 # the build caches are keyed by the code, not by this data file: new data needs its hash here, and so a new key
-DATA_SHA256 = "ee0badd6ddd131aa1ea42d94a819f5c8545df939f22c4c439cbbc497e0662845"
+DATA_SHA256 = "a16d3afd008c6e5e9a11fd75b86e2fff4eb5b903cab2fab5de16e13ac7cd5113"
 BOLTS = Path(__file__).resolve().parents[1] / "sims" / "bolt" / "bolts_v1.json"
 HALF_WIDTH_MM = 9.25             # half the bolt's width over its two lower vanes (tip r 10.5 at 60 deg from up)
 AXIS_Z0, AXIS_SLOPE = 26.1073, 0.003043  # the drawn bolt's axis height z = z0 + slope x (bolt sim display_pose, BOLT-NOCK)

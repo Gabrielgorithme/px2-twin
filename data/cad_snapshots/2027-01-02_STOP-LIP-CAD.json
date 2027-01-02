@@ -1,0 +1,29 @@
+{
+ "task": "STOP-LIP-CAD",
+ "date": "2027-01-02",
+ "label": "simulated (read from the CAD, SolidWorks 2027)",
+ "approval": "Gabriel 2027-01-02 on docs/cards/STOP-LIP-CAD_lip.png: \"Yes, put it in\"",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2027-01-01_KNURL-REAL_run2_round2.zip"
+ },
+ "changed_files": {
+  "Components/StopBlock98A.SLDPRT": {
+   "before": "0a837c42bc20c6f40292ae23a8d9fc06fd87de8ea7b8ad2405f6552c2d5e8ef7",
+   "after": "3bf417228a1860348beefc8b7e280d93d36b1d91d7b50ad3d2aa0ca90dfb849c"
+  }
+ },
+ "new_files": {},
+ "volumes_mm3": {
+  "StopBlock98A": {
+   "before": 166.667,
+   "after": 173.401
+  }
+ },
+ "lip_mm": {
+  "Lip_Step": 0.25,
+  "Lip_T": 0.7,
+  "Lip_H": 1.2
+ },
+ "rebuild_errors": 0,
+ "files_compared": 267
+}

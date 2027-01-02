@@ -723,6 +723,65 @@
    "audit": "full"
   },
   {
+   "id": "STOP-98A-CAP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 30,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
+   "title": "Is the rubber stop block really at 0.89 of its limit? (the limit was never sourced)",
+   "spec": "run2/specs/STOP-98A-CAP.md",
+   "acceptance": [
+    "The squash a 98A TPU takes, sourced for 5 000 knocks and for one overload, or said plainly that no source fits.",
+    "The block's strain by a second way at the softest and stiffest 98A; u old against new.",
+    "Over 0.85: the smallest shape change with its room, energy floor and sear angle checked. His CAD unchanged."
+   ],
+   "est_h": 1.5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "KNOB-SCREW-SHOP",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 20,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "A shop page for the two cable knob screws (nothing bought)",
+   "spec": "run2/specs/KNOB-SCREW-SHOP.md",
+   "acceptance": [
+    "P59 has a page that was opened and read, with class, threaded length, pack, price and date, and a spare.",
+    "Said which one is least likely to jam in the knob, and why. Nothing ordered."
+   ],
+   "est_h": 0.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "STOP-LIP-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 60,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
+   "title": "A small lip so that the rubber stop block can't slide out (shown to him first)",
+   "spec": "run2/specs/STOP-LIP-CAD.md",
+   "acceptance": [
+    "Part 1 ends in needs_human with one picture on the bow, old beside new; nothing in his CAD before his yes.",
+    "Energy held with and without the lip at friction 0.3, 0.25, 0.20, 0.15; room to sear and Tensioner over the cycle.",
+    "After a yes: backup, edit, rebuild clean, read back. Bench sheet has the friction check. No limit changed."
+   ],
+   "est_h": 1.5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "TENS-BAR-CAD",
    "tier": 2,
    "mode": "auto",
@@ -740,7 +799,7 @@
    "title": "The new cable bar in SolidWorks (Gabriel 1 January, after seeing it in 3D)",
    "spec": "run2/specs/TENS-BAR-CAD.md",
    "acceptance": [
-    "Gate met before the edit: wall beside the knob's hole and every other row at 0.85 or under on two densities, for the shape Gabriel approved.",
+    "Gate met before the edit, for Tensioner_final.step: edge of the knob holes at 0.91 or under (accepted by Gabriel 2 January), corner at the mount at 0.861 or under, every other row at 0.85 or under.",
     "Backup made and checked; Tensioner holds the new bar within 0.05 mm of its target, the two trial configurations are out, what stays editable is stated; stripes clean.",
     "The bow rebuilds with 0 errors and 0 new warnings in Load and Preload, knobs, screws and cables in place, no clash, nothing else changed.",
     "Milling notes, cut and shopping lists agree with the new bar; one before / after picture."
@@ -758,11 +817,13 @@
    "priority": 71,
    "deps": [
     "TENS-BAR-CAD",
-    "TWIN-CAM-STILL"
+    "TWIN-CAM-STILL",
+    "STOP-LIP-CAD"
    ],
    "dep_reason": {
     "TENS-BAR-CAD": "the saved bar",
-    "TWIN-CAM-STILL": "the map tool with the right cam"
+    "TWIN-CAM-STILL": "the map tool with the right cam",
+    "STOP-LIP-CAD": "one update for both saved parts"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py px2_twin/effort/test_effort.py",
    "title": "The new cable bar reaches the twin",
@@ -800,6 +861,112 @@
    "est_h": 2.5,
    "mem_class": "heavy",
    "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "BAR-TOP-LOAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 73,
+   "deps": [
+    "TENS-TOPO"
+   ],
+   "dep_reason": {
+    "TENS-TOPO": "the final bar and its tip model"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The new cable bar's knob hole at the strongest dry fire, before he mills it",
+   "spec": "run2/specs/BAR-TOP-LOAD.md",
+   "acceptance": [
+    "The hole's upper edge on Tensioner_final.step solved at 5350 N with the least favourable knob size and play, two meshes, beside 5050 N with the fit used so far.",
+    "Worst u against yield stated; above 0.96 handed to the coordinator with the cause and a solved cure; no limit, visible shape or CAD changed.",
+    "The knob screw's shot fatigue and nominal dry fire on the new bar, old against new."
+   ],
+   "est_h": 1.5,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "PLATE-BAR-FIT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 70,
+   "deps": [
+    "TENS-BAR-CAD"
+   ],
+   "dep_reason": {
+    "TENS-BAR-CAD": "the saved bar"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The middle plates and the cable bar are drawn into each other (shown to him first)",
+   "spec": "run2/specs/PLATE-BAR-FIT.md",
+   "acceptance": [
+    "Overlap confirmed on today's files with its depth and place, or shown not to be real; no other clash between the bar and the body plates left unsaid.",
+    "The smallest trim of the plates that clears the bar by 0.3 mm, strength old against new at 0.85 or under, one picture, his yes before any CAD edit.",
+    "After his yes: overlap zero in Load and Preload, 0 errors, nothing else changed, lists up to date."
+   ],
+   "est_h": 1.5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "BAR-FLARE-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 74,
+   "deps": [
+    "BAR-TOP-LOAD",
+    "TENS-BAR-CAD"
+   ],
+   "dep_reason": {
+    "BAR-TOP-LOAD": "the flare and its solid",
+    "TENS-BAR-CAD": "the saved bar"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The longer hidden round in the cable bar's knob holes, in SolidWorks",
+   "spec": "run2/specs/BAR-FLARE-CAD.md",
+   "acceptance": [
+    "Backup checked; the two knob holes carry the flare of BAR-TOP-LOAD within 0.05 mm, sizes named; nothing else of the bar moved.",
+    "The bow rebuilds with 0 errors in Load and Preload, knobs and screws in place; nothing else in his CAD changed.",
+    "Milling note, cut list and the bar's CUT_GATE row agree with it."
+   ],
+   "est_h": 1,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-RESYNC-FIT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 60,
+   "deps": [
+    "BAR-FLARE-CAD",
+    "PLATE-BAR-FIT",
+    "CAD-RESYNC-BAR"
+   ],
+   "dep_reason": {
+    "BAR-FLARE-CAD": "changes the bar",
+    "PLATE-BAR-FIT": "changes the plates",
+    "CAD-RESYNC-BAR": "the mesh set it starts from"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The bar's longer round and the trimmed plates reach the twin",
+   "spec": "run2/specs/CAD-RESYNC-FIT.md",
+   "acceptance": [
+    "New mesh set from one read; only the bar and the two middle plates differ, or every other change is listed.",
+    "Every moving part still moves; the plates clear the bar over the whole cycle; pins shown old against new.",
+    "The export's STEP is named for the Fusion copy; his CAD and the twin's look unchanged."
+   ],
+   "est_h": 1,
+   "mem_class": "heavy",
+   "test_budget_min": 20,
    "audit": "full"
   }
  ]

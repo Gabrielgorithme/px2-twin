@@ -1,0 +1,277 @@
+{
+ "label": "simulated, one density, dry_level; MPa, element means; top = 99th percentile of the slice",
+ "key": "65bcd329302eb897",
+ "whole": "7f9129eb02bac53d",
+ "audit": {
+  "applied_N": [
+   3804.0999999999995,
+   3321.3000000000015,
+   -2.7284841053187847e-12
+  ],
+  "applied_mag_N": 5049.9713365523185,
+  "ref_load_N": 5049.9713365523185,
+  "ref_kind": "applied_resultant",
+  "total_reaction_N": [
+   -3804.1,
+   -3321.3,
+   -1.405024e-07
+  ],
+  "total_reaction_mag_N": 5049.971336552318,
+  "equilibrium_residual_N": [
+   -4.547473508864641e-13,
+   1.3642420526593924e-12,
+   -1.405051284841053e-07
+  ],
+  "equilibrium_error_N": 1.405051284914643e-07,
+  "equilibrium_error_pct": 2.782295564223717e-09,
+  "equilibrium_ok": true,
+  "per_fix": {
+   "FIX0": {
+    "index": 0,
+    "label": "stub's cut face",
+    "dofs": "xyz",
+    "n_nodes": 345,
+    "stabilizer": false,
+    "force_N": [
+     -3804.1,
+     -3321.3,
+     -1.405024e-07
+    ],
+    "mag_N": 5049.971336552318,
+    "pct_of_applied": 99.99999999999997
+   }
+  },
+  "leaking_stabilizers": []
+ },
+ "warnings": [],
+ "whole tie, contact": {
+  "-20 to -15 mm, rear half, low": {
+   "top": 83.0,
+   "mean": 49.0
+  },
+  "-20 to -15 mm, rear half, high": {
+   "top": 275.0,
+   "mean": 119.0
+  },
+  "-20 to -15 mm, front half, low": {
+   "top": 88.0,
+   "mean": 61.0
+  },
+  "-20 to -15 mm, front half, high": {
+   "top": 198.0,
+   "mean": 75.0
+  },
+  "-15 to -10 mm, rear half, low": {
+   "top": 88.0,
+   "mean": 48.0
+  },
+  "-15 to -10 mm, rear half, high": {
+   "top": 258.0,
+   "mean": 110.0
+  },
+  "-15 to -10 mm, front half, low": {
+   "top": 103.0,
+   "mean": 54.0
+  },
+  "-15 to -10 mm, front half, high": {
+   "top": 208.0,
+   "mean": 88.0
+  },
+  "-10 to -5 mm, rear half, low": {
+   "top": 80.0,
+   "mean": 42.0
+  },
+  "-10 to -5 mm, rear half, high": {
+   "top": 210.0,
+   "mean": 98.0
+  },
+  "-10 to -5 mm, front half, low": {
+   "top": 100.0,
+   "mean": 48.0
+  },
+  "-10 to -5 mm, front half, high": {
+   "top": 203.0,
+   "mean": 101.0
+  },
+  "-5 to 0 mm, rear half, low": {
+   "top": 69.0,
+   "mean": 38.0
+  },
+  "-5 to 0 mm, rear half, high": {
+   "top": 183.0,
+   "mean": 71.0
+  },
+  "-5 to 0 mm, front half, low": {
+   "top": 94.0,
+   "mean": 43.0
+  },
+  "-5 to 0 mm, front half, high": {
+   "top": 190.0,
+   "mean": 80.0
+  },
+  "0 to 5 mm, rear half, low": {
+   "top": 67.0,
+   "mean": 36.0
+  },
+  "0 to 5 mm, rear half, high": {
+   "top": 124.0,
+   "mean": 66.0
+  },
+  "0 to 5 mm, front half, low": {
+   "top": 68.0,
+   "mean": 37.0
+  },
+  "0 to 5 mm, front half, high": {
+   "top": 139.0,
+   "mean": 71.0
+  },
+  "5 to 10 mm, rear half, low": {
+   "top": 61.0,
+   "mean": 43.0
+  },
+  "5 to 10 mm, rear half, high": {
+   "top": 93.0,
+   "mean": 59.0
+  },
+  "5 to 10 mm, front half, low": {
+   "top": 57.0,
+   "mean": 40.0
+  },
+  "5 to 10 mm, front half, high": {
+   "top": 103.0,
+   "mean": 60.0
+  },
+  "10 to 15 mm, rear half, low": {
+   "top": 56.0,
+   "mean": 49.0
+  },
+  "10 to 15 mm, rear half, high": {
+   "top": 56.0,
+   "mean": 47.0
+  },
+  "10 to 15 mm, front half, low": {
+   "top": 55.0,
+   "mean": 48.0
+  },
+  "10 to 15 mm, front half, high": {
+   "top": 56.0,
+   "mean": 48.0
+  },
+  "sink_mm": 0.728
+ },
+ "tip alone": {
+  "-20 to -15 mm, rear half, low": {
+   "top": 86.0,
+   "mean": 47.0
+  },
+  "-20 to -15 mm, rear half, high": {
+   "top": 270.0,
+   "mean": 117.0
+  },
+  "-20 to -15 mm, front half, low": {
+   "top": 93.0,
+   "mean": 58.0
+  },
+  "-20 to -15 mm, front half, high": {
+   "top": 188.0,
+   "mean": 73.0
+  },
+  "-15 to -10 mm, rear half, low": {
+   "top": 88.0,
+   "mean": 47.0
+  },
+  "-15 to -10 mm, rear half, high": {
+   "top": 258.0,
+   "mean": 109.0
+  },
+  "-15 to -10 mm, front half, low": {
+   "top": 111.0,
+   "mean": 51.0
+  },
+  "-15 to -10 mm, front half, high": {
+   "top": 205.0,
+   "mean": 89.0
+  },
+  "-10 to -5 mm, rear half, low": {
+   "top": 106.0,
+   "mean": 48.0
+  },
+  "-10 to -5 mm, rear half, high": {
+   "top": 213.0,
+   "mean": 102.0
+  },
+  "-10 to -5 mm, front half, low": {
+   "top": 117.0,
+   "mean": 53.0
+  },
+  "-10 to -5 mm, front half, high": {
+   "top": 212.0,
+   "mean": 105.0
+  },
+  "-5 to 0 mm, rear half, low": {
+   "top": 96.0,
+   "mean": 48.0
+  },
+  "-5 to 0 mm, rear half, high": {
+   "top": 183.0,
+   "mean": 67.0
+  },
+  "-5 to 0 mm, front half, low": {
+   "top": 116.0,
+   "mean": 54.0
+  },
+  "-5 to 0 mm, front half, high": {
+   "top": 199.0,
+   "mean": 76.0
+  },
+  "0 to 5 mm, rear half, low": {
+   "top": 77.0,
+   "mean": 42.0
+  },
+  "0 to 5 mm, rear half, high": {
+   "top": 117.0,
+   "mean": 59.0
+  },
+  "0 to 5 mm, front half, low": {
+   "top": 88.0,
+   "mean": 46.0
+  },
+  "0 to 5 mm, front half, high": {
+   "top": 132.0,
+   "mean": 63.0
+  },
+  "5 to 10 mm, rear half, low": {
+   "top": 51.0,
+   "mean": 34.0
+  },
+  "5 to 10 mm, rear half, high": {
+   "top": 91.0,
+   "mean": 54.0
+  },
+  "5 to 10 mm, front half, low": {
+   "top": 52.0,
+   "mean": 36.0
+  },
+  "5 to 10 mm, front half, high": {
+   "top": 94.0,
+   "mean": 57.0
+  },
+  "10 to 15 mm, rear half, low": {
+   "top": 53.0,
+   "mean": 41.0
+  },
+  "10 to 15 mm, rear half, high": {
+   "top": 56.0,
+   "mean": 44.0
+  },
+  "10 to 15 mm, front half, low": {
+   "top": 55.0,
+   "mean": 42.0
+  },
+  "10 to 15 mm, front half, high": {
+   "top": 60.0,
+   "mean": 47.0
+  },
+  "sink_mm": 0.288
+ }
+}

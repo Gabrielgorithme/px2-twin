@@ -190,13 +190,37 @@ Simulated geometry, mm, read from his CAD. Cutter sizes are the drawing's, not t
 - Hidden round on the metal step under the wood, **R2.7, from the rear end 15 long**: 3 mm ball, or a 5 mm ball (R2.5) if it reaches. The wood has the matching R2.7 in its step, 1 mm shorter. If the wood does not sit down, ease the wood there, not the metal: the wood over it is 1.4 at its thinnest.
 - The bow piece's ends are milled by themselves, 0.12 from the wood: don't sand across that gap.
 
+## The cable bar (Tensioner), new shape of 2 January 2027
+Read from the CAD, no toolpath made. Wait for the go in `docs/mfg/CUT_GATE.md`.
+
+**Plate:** 7075-T6, **16 mm or more**, about 85 x 115 (part 71 x 99, rest is frame; `assumed` margin). The part is 14.99 tall, so 15 leaves nothing to skim. 16 leaves 0.5 a side, 20 is easier to hold.
+
+**Holding (`assumed`, a proposal):** leave a frame of plate round the part with four tabs about 2 thick: two on the mount's straight sides, one outside each tip. Two dowel holes in the frame, drilled in set-up 1, give the place back after the flip. Cut the tabs last, file them flush. The frame stays flat in the vise or on the table, the sculpted faces never get clamped.
+
+| Set-up | What | Cutter |
+|---|---|---|
+| 1, from above | flat top of the mount (the bolt holder sits on it), rough the arms, half of the outline | 4 mm end mill |
+| | window behind the bridge, 5.1 wide | 4 mm end mill |
+| | sculpted top of the arms, fine steps | 3 mm ball |
+| | knob holes: Ø6.4 through, Ø13 flat floor at **9.6 under the mount's top**, which is 5.6 under the arm's top face at the knob (that face is 4.0 under the mount's top). The knob's spigot is 5.4 long: shallower than 5.4 and it bottoms. Floor corner R0.5, not larger | 4 mm end mill, R0.5 corner |
+| | flare at the top of each knob hole: R6 over the top 2.5 (from 4.0 to 6.5 under the mount's top), by small height steps. **Smooth, no step left: this edge carries the most** | 3 mm ball |
+| | edge break of the mount, 1.0 x 45 | 45 degree mill |
+| | two M4 holes: drill 3.3, two M3 holes: drill 2.5 | drills |
+| 2, from below | underside of the mount, rounds R3.5, hollow R12 behind the corner | 3 mm ball |
+| | sculpted underside, rest of the outline | 4 mm end mill, then 3 mm ball |
+| | 90 degree seats for the M6 screws: Ø7.2 at 10.8 under the mount's top, opening to Ø13.6 at 14.0. Above them a short taper, Ø7.2 to Ø6.4 at 9.8 | 45 degree mill; taper with the 3 mm ball |
+| | low edges | 45 degree mill, or 3 mm ball |
+| Drill press | Ø4.1 cross hole through the mount's side, 24.3 from the rear end, 5.33 under the top | drill |
+
+Everything can be reached from above or below, nothing is hidden (computed on the shape). Thinnest place of the arms 2.25; that leaves out the 9 mm round each knob's axis, where the metal between floor and screw seat thins to 0.2 at the edge of the Ø6.4 hole. The hollows were rounded with a ball of 2 to 3 mm radius, so the 3 mm ball (R1.5) fits. The corner at the mount is R8, seen from above.
+
 ## Where the other bow parts have their note
 
 Nothing new here, only the place to look.
 
 | Part | Where |
 |---|---|
-| Tensioner | `docs/cad/TENSIONER-EDGE-CAD/CHANGE_LOG.md`, "Machining": the hollow and the low edge, from below |
+| Tensioner | the section above, "The cable bar" |
 | Cams | Groove cutter and grooves: `docs/cad/CAM-FLOW-CAD/CHANGE_LOG.md`. Rounds and pocket: `docs/cad/CAM-DRYPROOF-CAD/CHANGE_LOG.md`, "Machining". The dot that shows which side is up: `docs/trigger_hw/bench_sheet.md` part 8, step 1. Read the cam line in `docs/mfg/CUT_GATE.md` before you cut |
 | Limb posts | `docs/trigger_hw/bench_sheet.md` part 8, step 7: trial hole first, 5.03, one set-up |
 | Front limb holders | `docs/trigger_hw/bench_sheet.md` part 8, step 4: press test of one cushion before you cut |

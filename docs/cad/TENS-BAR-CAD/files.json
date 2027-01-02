@@ -1,0 +1,16 @@
+{
+ "backup": "PX2_backup_2027-01-02_TENS-BAR-CAD_run2.zip",
+ "files compared": 267,
+ "changed": {
+  "Assemblies/A. Handles.SLDASM": [
+   "a07ce9d54ddd30cf955421c721fb3b5fc78eebc520bca64167c60388bf51c51e",
+   "b8c8e44ef0b41c2cd3dce76266592ea00d97056295cab3788391c8ec87ee3959"
+  ],
+  "Components/Tensioner.SLDPRT": [
+   "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+   "6bccc96a6978de0911558341485bedf303a601e3e56ad83bae5e992f558cbe96"
+  ]
+ },
+ "new": [],
+ "NutV2 unchanged": true
+}

@@ -2,8 +2,8 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "RiserLeft#1",
- "mesh_set": "px2_2027-01-01_rear",
- "glb_sha256": "13f4c9607679082813e36b32f923d7dfdd49ec6d57b921658c19cc1d1a254a17",
+ "mesh_set": "px2_2027-01-02",
+ "glb_sha256": "83ed6e139543542872564ff227292ef7db9f1c52e4e254b5a3cc313013406756",
  "n_vertices": 6550,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
  "vertices_sha256": "887006b7e6cfe8ceb981a514926dcbdeaa9665b91c9ce59e9689e3c3da3089f3",
@@ -213,15 +213,6 @@
   "max_vertex_to_fe_mm": 0.215,
   "peak_projection_mode": "bore_wall",
   "peak_vertex_lifted_from_MPa": 342.1
- },
- "unmasked_part_max": {
-  "vm_MPa": 352.24,
-  "at_B": [
-   -330.428,
-   64.99,
-   18.4
-  ],
-  "n_masked_vertices": 111
  },
  "bc_regions": [
   {
@@ -483,7 +474,6 @@
     6133,
     6134,
     6179,
-    6188,
     6198,
     6199,
     6200,
@@ -491,7 +481,6 @@
     6202,
     6203,
     6204,
-    6216,
     6219
    ]
   },
@@ -726,5 +715,14 @@
     6273
    ]
   }
- ]
+ ],
+ "unmasked_part_max": {
+  "vm_MPa": 352.24,
+  "at_B": [
+   -330.428,
+   64.99,
+   18.4
+  ],
+  "n_masked_vertices": 111
+ }
 }

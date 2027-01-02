@@ -47,8 +47,8 @@ Tap with a bottoming tap (lead of 2 threads at most), stopped 0.2 off the floor.
 A 45 degree bevel at the start of the thread was tried and is worse in the model: leave the step square, or break it by 0.1 only.
 
 ## Check each bought screw by hand, before fitting
-ISO 10642 lets a short screw stay without full thread for up to 3 mm under its head. The knob as drawn takes 2.0 mm at the worst mix of tolerances, so a screw within the standard can jam there before it clamps. The blind end is safe by its dimensions; the head end needs this check.
-1. Lay the screw in the bar's seat, without the knob. Measure how deep its flat face sits below the arm's underside: `r`, 0 to 0.5.
+ISO 10642 lets a short screw stay without full thread for up to 3 mm under its head. The knob as drawn takes 2.0 mm at the worst mix of tolerances, so a screw within the standard can jam there before it clamps. With an ISO 10642 head the blind end is safe by its dimensions and the head end needs this check. With the lower DIN 7991 head of the screw on the list (P59) the screw sits deeper: 0.06 mm is left at the blind end with a 3.3 head, and it can be 0.14 short at 3.1 (computed, `thread.py`; `docs/handoffs/KNOB-SCREW-SHOP.md`). The same check finds both: if every screw stops at the same depth, tap closer to the flat floor.
+1. Lay the screw in the bar's seat, without the knob. Measure how deep its flat face sits below the arm's underside: `r`, 0 to 0.5 (DIN 7991 head: 0.45 to 0.55 at 3.3 high, 0.65 to 0.75 at 3.1).
 2. Turn the screw into the knob alone, by hand, until it stops. Measure from the spigot's end to the head's flat face: `gap`.
 3. **`gap` must be 4.5 - r or less.** Then the screw clamps with at least 0.05 to spare.
 
