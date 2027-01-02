@@ -1,0 +1,142 @@
+{
+ "tie": {
+  "new_mm2": 5100.0,
+  "hidden_from_above_and_below_mm2": 0.0,
+  "thinnest_up_down_mm": 4.5,
+  "at": [
+   -203.9,
+   10.0,
+   23.0
+  ]
+ },
+ "open": {
+  "new_mm2": 4877.4,
+  "hidden_from_above_and_below_mm2": 0.0,
+  "thinnest_up_down_mm": 4.95,
+  "at": [
+   -204.5,
+   10.0,
+   23.0
+  ]
+ },
+ "slim": {
+  "new_mm2": 5185.0,
+  "hidden_from_above_and_below_mm2": 0.0,
+  "thinnest_up_down_mm": 5.1,
+  "at": [
+   -208.8,
+   -11.6,
+   23.0
+  ]
+ },
+ "today": {
+  "new_mm2": 6128.9,
+  "hidden_from_above_and_below_mm2": 0.51,
+  "thinnest_up_down_mm": 5.1,
+  "at": [
+   -213.5,
+   11.9,
+   23.0
+  ]
+ },
+ "drop": {
+  "new_mm2": 5070.9,
+  "hidden_from_above_and_below_mm2": 0.0,
+  "thinnest_up_down_mm": 4.5,
+  "at": [
+   -204.3,
+   9.4,
+   23.0
+  ]
+ },
+ "facet": {
+  "new_mm2": 4889.9,
+  "hidden_from_above_and_below_mm2": 0.0,
+  "thinnest_up_down_mm": 4.5,
+  "at": [
+   -204.3,
+   9.4,
+   23.0
+  ]
+ },
+ "horn": {
+  "new_mm2": 5188.4,
+  "hidden_from_above_and_below_mm2": 0.0,
+  "thinnest_up_down_mm": 4.5,
+  "at": [
+   -203.8,
+   9.3,
+   23.0
+  ]
+ },
+ "swell": {
+  "new_mm2": 4467.1,
+  "hidden_from_above_and_below_mm2": 0.0,
+  "thinnest_up_down_mm": 4.5,
+  "at": [
+   -203.2,
+   10.0,
+   23.0
+  ]
+ },
+ "blend": {
+  "new_mm2": 4488.7,
+  "hidden_from_above_and_below_mm2": 0.0,
+  "thinnest_up_down_mm": 4.5,
+  "at": [
+   -203.9,
+   9.4,
+   23.0
+  ]
+ },
+ "own": {
+  "new_mm2": 7331.7,
+  "hidden_from_above_and_below_mm2": 0.02,
+  "thinnest_up_down_mm": 3.26,
+  "at": [
+   -191.7,
+   -14.3,
+   23.0
+  ]
+ },
+ "tipb": {
+  "new_mm2": 3896.7,
+  "hidden_from_above_and_below_mm2": 0.0,
+  "thinnest_up_down_mm": 1.78,
+  "at": [
+   -204.6,
+   -42.1,
+   19.0
+  ]
+ },
+ "bridge": {
+  "new_mm2": 4285.1,
+  "hidden_from_above_and_below_mm2": 0.0,
+  "thinnest_up_down_mm": 2.25,
+  "at": [
+   -203.8,
+   42.7,
+   19.0
+  ]
+ },
+ "bridge_round": {
+  "new_mm2": 4285.2,
+  "hidden_from_above_and_below_mm2": 0.0,
+  "thinnest_up_down_mm": 2.25,
+  "at": [
+   -203.8,
+   42.7,
+   19.0
+  ]
+ },
+ "final": {
+  "new_mm2": 4285.1,
+  "hidden_from_above_and_below_mm2": 0.0,
+  "thinnest_up_down_mm": 2.25,
+  "at": [
+   -203.8,
+   42.7,
+   19.0
+  ]
+ }
+}
