@@ -1,0 +1,1645 @@
+{
+ "label": "simulated on assumed loads; MPa; specs: knob floor mm, play on the diameter um, screw's cone too high um, cable N : mesh mm : fine flank deg from the pull",
+ "clamp": {
+  "screw's pull with the cable slack, N, read at z 12.6 to 13.9": {
+   "cone 30 um too high": 4186,
+   "cone 18 um too high": 2850,
+   "cone 6.5 um too high": 1498
+  }
+ },
+ "ringing": {
+  "times the swing at once, worst": {
+   "TT_final": {
+    "first thread": 1.14,
+    "last thread": 1.263,
+    "hole's edge": 1.195,
+    "screw's seat": 1.315
+   },
+   "TT_final_fine": {
+    "first thread": 1.145,
+    "last thread": 1.264,
+    "hole's edge": 1.179,
+    "screw's seat": 1.315
+   }
+  }
+ },
+ "screw": {
+  "final bar, floor 16.6, cut-out at 0.0375 mm": {
+   "whole_solves": [
+    "1c03a4bd8c2919c8",
+    "bcb5405de57f8b93",
+    "336aab82cf927157"
+   ],
+   "cut_outs": [
+    "13d109a95e2913e4",
+    "8ae83045a291a2c6",
+    "2e4e23b06eb96d30"
+   ],
+   "pull_N": [
+    3983,
+    3959,
+    4757
+   ],
+   "bending_Nmm": [
+    243,
+    600,
+    92
+   ],
+   "nominal_half_swing_MPa": 33.7,
+   "u_fatigue": 0.132,
+   "dry_nominal_MPa": 243.8,
+   "twist_MPa": 102.8,
+   "u_dry_with_twist": 0.384,
+   "order": "squeeze alone, shot (2070 N, or 1520 N where said), dry fire",
+   "thread_dry_MPa_at_0p41": {
+    "first": 238.2,
+    "last": 252.5
+   }
+  },
+  "final bar, floor 16.6, cut-out at 0.075 mm": {
+   "whole_solves": [
+    "1c03a4bd8c2919c8",
+    "bcb5405de57f8b93",
+    "336aab82cf927157"
+   ],
+   "cut_outs": [
+    "d852d0e9718219ba",
+    "2f10c176b85ff01b",
+    "8900fe3356473f06"
+   ],
+   "pull_N": [
+    4447,
+    4261,
+    4925
+   ],
+   "bending_Nmm": [
+    180,
+    732,
+    273
+   ],
+   "nominal_half_swing_MPa": 40.3,
+   "u_fatigue": 0.157,
+   "dry_nominal_MPa": 266.4,
+   "twist_MPa": 114.8,
+   "u_dry_with_twist": 0.401,
+   "order": "squeeze alone, shot (2070 N, or 1520 N where said), dry fire",
+   "thread_dry_MPa_at_0p41": {
+    "first": 249.5,
+    "last": 258.1
+   }
+  },
+  "final bar, floor 19.0, cut-out at 0.0375 mm": {
+   "whole_solves": [
+    "9e8a954394abdc22",
+    "2b4b7d54fa0c8c6c",
+    "134f22b06e6d8d95"
+   ],
+   "cut_outs": [
+    "37a4707932e9678e",
+    "4b24ec6aee9a2819",
+    "35b1170024f91b65"
+   ],
+   "pull_N": [
+    3974,
+    3976,
+    4725
+   ],
+   "bending_Nmm": [
+    85,
+    911,
+    273
+   ],
+   "nominal_half_swing_MPa": 36.6,
+   "u_fatigue": 0.143,
+   "dry_nominal_MPa": 256.5,
+   "twist_MPa": 102.6,
+   "u_dry_with_twist": 0.386,
+   "order": "squeeze alone, shot (2070 N, or 1520 N where said), dry fire",
+   "thread_dry_MPa_at_0p41": {
+    "first": 244.7,
+    "last": 249.2
+   }
+  },
+  "final bar, floor 19.0, cut-out at 0.075 mm": {
+   "whole_solves": [
+    "9e8a954394abdc22",
+    "2b4b7d54fa0c8c6c",
+    "134f22b06e6d8d95"
+   ],
+   "cut_outs": [
+    "836a1c921318d00b",
+    "3eeea806cfd78ab7",
+    "18753f6383a85781"
+   ],
+   "pull_N": [
+    4532,
+    4313,
+    4895
+   ],
+   "bending_Nmm": [
+    248,
+    864,
+    286
+   ],
+   "nominal_half_swing_MPa": 49.0,
+   "u_fatigue": 0.191,
+   "dry_nominal_MPa": 265.9,
+   "twist_MPa": 117.0,
+   "u_dry_with_twist": 0.406,
+   "order": "squeeze alone, shot (2070 N, or 1520 N where said), dry fire",
+   "thread_dry_MPa_at_0p41": {
+    "first": 254.8,
+    "last": 252.9
+   }
+  },
+  "old bar, floor 16.6, cut-out at 0.0375 mm": {
+   "whole_solves": [
+    "5dc86af4e3d26ea6",
+    "091819c6eb25d9a0",
+    "f72e4d72a1485efa"
+   ],
+   "cut_outs": [
+    "b28569eebd76eb74",
+    "e8cf6edab69092b4",
+    "f32695620095d591"
+   ],
+   "pull_N": [
+    4059,
+    4062,
+    4501
+   ],
+   "bending_Nmm": [
+    134,
+    722,
+    561
+   ],
+   "nominal_half_swing_MPa": 31.0,
+   "u_fatigue": 0.121,
+   "dry_nominal_MPa": 268.0,
+   "twist_MPa": 104.8,
+   "u_dry_with_twist": 0.394,
+   "order": "squeeze alone, shot (2070 N, or 1520 N where said), dry fire",
+   "thread_dry_MPa_at_0p41": {
+    "first": 230.3,
+    "last": 247.1
+   }
+  },
+  "old bar, floor 16.6, cut-out at 0.075 mm": {
+   "whole_solves": [
+    "5dc86af4e3d26ea6",
+    "091819c6eb25d9a0",
+    "f72e4d72a1485efa"
+   ],
+   "cut_outs": [
+    "ad15410269ff9b36",
+    "6f8619d7237feae2",
+    "cf020a2b7e05d9cb"
+   ],
+   "pull_N": [
+    4533,
+    4431,
+    4505
+   ],
+   "bending_Nmm": [
+    105,
+    1026,
+    735
+   ],
+   "nominal_half_swing_MPa": 42.0,
+   "u_fatigue": 0.164,
+   "dry_nominal_MPa": 281.8,
+   "twist_MPa": 117.0,
+   "u_dry_with_twist": 0.403,
+   "order": "squeeze alone, shot (2070 N, or 1520 N where said), dry fire",
+   "thread_dry_MPa_at_0p41": {
+    "first": 240.5,
+    "last": 251.5
+   }
+  },
+  "old bar, floor 19.0, cut-out at 0.0375 mm": {
+   "whole_solves": [
+    "720df052f427d938",
+    "58c62e455bf5cd0d",
+    "b69f8a7784272f94"
+   ],
+   "cut_outs": [
+    "35d4f0ae843c4a4a",
+    "706dafbcced1e533",
+    "488cd6b040db4cb1"
+   ],
+   "pull_N": [
+    4078,
+    4093,
+    4445
+   ],
+   "bending_Nmm": [
+    23,
+    697,
+    878
+   ],
+   "nominal_half_swing_MPa": 28.7,
+   "u_fatigue": 0.112,
+   "dry_nominal_MPa": 290.1,
+   "twist_MPa": 105.3,
+   "u_dry_with_twist": 0.413,
+   "order": "squeeze alone, shot (2070 N, or 1520 N where said), dry fire",
+   "thread_dry_MPa_at_0p41": {
+    "first": 232.5,
+    "last": 241.7
+   }
+  },
+  "old bar, floor 19.0, cut-out at 0.075 mm": {
+   "whole_solves": [
+    "720df052f427d938",
+    "58c62e455bf5cd0d",
+    "b69f8a7784272f94"
+   ],
+   "cut_outs": [
+    "61294a9c085c736d",
+    "73279c672e7a84cf",
+    "15a42d9e51f02747"
+   ],
+   "pull_N": [
+    4608,
+    4431,
+    4521
+   ],
+   "bending_Nmm": [
+    131,
+    796,
+    972
+   ],
+   "nominal_half_swing_MPa": 32.1,
+   "u_fatigue": 0.125,
+   "dry_nominal_MPa": 301.2,
+   "twist_MPa": 118.9,
+   "u_dry_with_twist": 0.423,
+   "order": "squeeze alone, shot (2070 N, or 1520 N where said), dry fire",
+   "thread_dry_MPa_at_0p41": {
+    "first": 248.5,
+    "last": 248.3
+   }
+  }
+ },
+ "tip": {
+  "16.6,20,18,5350:0.15:287": {
+   "key": "12ccd93a0bc215e8",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 50824,
+   "equilibrium_error_pct": 9.556085017747174e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    445.5,
+    283.2,
+    -185.2,
+    34.7,
+    16.56
+   ],
+   "flank at 80 deg": [
+    406.0,
+    80.3,
+    -193.87,
+    44.04,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    420.9,
+    385.2
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    402.9,
+    375.3
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    355.1,
+    344.4
+   ],
+   "hole's floor and screw's seat": [
+    257.0,
+    -188.32,
+    32.38,
+    13.4
+   ],
+   "bar beside the knob": [
+    265.3,
+    -199.54,
+    40.15,
+    19.0
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 349.4,
+   "screw_section": [
+    4242.30664974448,
+    -521.0205593345823,
+    -834.1598323234808,
+    403.08701082594837,
+    695.5233591979729
+   ]
+  },
+  "16.6,20,30,5050:0.075:287": {
+   "key": "cde7152b0e769285",
+   "driver": "336aab82cf927157",
+   "load_fraction": 1.0,
+   "nodes": 56162,
+   "equilibrium_error_pct": 1.211682621320329e-05,
+   "warnings": [],
+   "flank at 280 deg": [
+    417.6,
+    284.2,
+    -185.13,
+    34.8,
+    16.56
+   ],
+   "flank at 80 deg": [
+    356.2,
+    80.0,
+    -193.85,
+    44.06,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    388.4,
+    343.5
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    372.4,
+    336.3
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    332.8,
+    318.3
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 353.4,
+   "screw_section": [
+    4988.358552264439,
+    1022.4941739735192,
+    -377.7690904003268,
+    430.1834304966605,
+    755.9593002862347
+   ]
+  },
+  "16.6,20,30,5050:0.15:287": {
+   "key": "d12c485b85cde7b0",
+   "driver": "336aab82cf927157",
+   "load_fraction": 1.0,
+   "nodes": 50919,
+   "equilibrium_error_pct": 8.473769235116362e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    406.1,
+    284.1,
+    -185.14,
+    34.79,
+    16.5
+   ],
+   "flank at 80 deg": [
+    365.7,
+    80.3,
+    -193.87,
+    44.04,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    385.7,
+    351.3
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    367.5,
+    343.8
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    330.7,
+    322.2
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 353.7,
+   "screw_section": [
+    4825.3703239063425,
+    177.17170258250982,
+    477.4165434187815,
+    444.7467214652752,
+    689.569614468343
+   ]
+  },
+  "16.6,20,30,5350:0.075:287": {
+   "key": "1d9e214207b1a1c2",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 56112,
+   "equilibrium_error_pct": 1.0591392921973877e-05,
+   "warnings": [],
+   "flank at 280 deg": [
+    444.8,
+    284.2,
+    -185.13,
+    34.8,
+    16.56
+   ],
+   "flank at 80 deg": [
+    382.3,
+    80.0,
+    -193.85,
+    44.06,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    415.1,
+    373.0
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    399.4,
+    368.4
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    353.3,
+    350.0
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 382.5,
+   "screw_section": [
+    4995.71072106873,
+    659.2311890711225,
+    -588.1464137197106,
+    445.5515491045991,
+    802.4791456862731
+   ]
+  },
+  "16.6,20,30,5350:0.15:287": {
+   "key": "d4813351eeca6c33",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 50803,
+   "equilibrium_error_pct": 8.426970928500477e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    434.6,
+    282.8,
+    -185.22,
+    34.67,
+    16.5
+   ],
+   "flank at 80 deg": [
+    391.4,
+    80.3,
+    -193.87,
+    44.04,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    414.2,
+    376.1
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    397.5,
+    368.1
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    358.8,
+    344.5
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 367.9,
+   "screw_section": [
+    4992.808065894615,
+    625.7293685714424,
+    -524.7458596854872,
+    436.78386478208034,
+    778.7756228399141
+   ]
+  },
+  "16.6,20,6.5,5350:0.15:287": {
+   "key": "1cd3b373e1999936",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 50874,
+   "equilibrium_error_pct": 8.426970928500477e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    465.2,
+    283.5,
+    -185.18,
+    34.73,
+    16.63
+   ],
+   "flank at 80 deg": [
+    420.8,
+    80.3,
+    -193.87,
+    44.04,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    433.4,
+    400.8
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    420.5,
+    393.0
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    361.8,
+    365.8
+   ],
+   "over 460 MPa, mm into the wall, along z": [
+    0.001,
+    0.068
+   ],
+   "highest_knob_node": 351.9,
+   "screw_section": [
+    3682.681558630604,
+    -1690.4876950869839,
+    -1643.7565782195884,
+    301.8259275606852,
+    557.7921385004788
+   ]
+  },
+  "16.6,2,18,5350:0.075:287": {
+   "key": "b3a2ff96709cf588",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 56619,
+   "equilibrium_error_pct": 9.272167756255683e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    456.3,
+    288.0,
+    -184.9,
+    35.16,
+    16.6
+   ],
+   "flank at 80 deg": [
+    386.6,
+    88.4,
+    -194.62,
+    43.51,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    428.4,
+    375.7
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    418.7,
+    368.7
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    347.8,
+    341.7
+   ],
+   "hole's floor and screw's seat": [
+    237.4,
+    -192.09,
+    41.27,
+    13.4
+   ],
+   "bar beside the knob": [
+    258.5,
+    -199.49,
+    39.59,
+    19.0
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 348.0,
+   "screw_section": [
+    4029.578440783921,
+    -1038.921704570143,
+    -1370.84196439336,
+    119.02223247929838,
+    407.93254018930764
+   ]
+  },
+  "16.6,2,18,5350:0.15:287": {
+   "key": "1a95ddea4102c49a",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 50837,
+   "equilibrium_error_pct": 9.422570211931597e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    452.9,
+    277.9,
+    -185.57,
+    34.23,
+    16.5
+   ],
+   "flank at 80 deg": [
+    404.5,
+    80.3,
+    -193.87,
+    44.04,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    426.1,
+    384.7
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    408.3,
+    374.1
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    349.6,
+    350.1
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 334.8,
+   "screw_section": [
+    4059.7676913286414,
+    -1204.8941095805674,
+    -1375.8338202577443,
+    142.4955653745065,
+    387.13360971386237
+   ]
+  },
+  "16.6,2,18,5350@final~r10h3.5:0.075:287": {
+   "key": "446521ccc76462d3",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 56983,
+   "equilibrium_error_pct": 3.699312851143129e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    430.5,
+    283.2,
+    -185.2,
+    34.7,
+    15.63
+   ],
+   "flank at 80 deg": [
+    429.5,
+    80.0,
+    -193.85,
+    44.06,
+    15.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    400.0,
+    399.5
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    394.4,
+    379.0
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    335.9,
+    335.8
+   ],
+   "hole's floor and screw's seat": [
+    261.7,
+    -192.46,
+    40.97,
+    13.4
+   ],
+   "bar beside the knob": [
+    263.7,
+    -199.37,
+    40.72,
+    19.0
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 343.9,
+   "screw_section": [
+    4408.256374542385,
+    -1151.7682729288956,
+    -1416.1133349551415,
+    276.9364152393517,
+    580.0844833644169
+   ]
+  },
+  "16.6,2,18,5350@final~r10h3.5:0.15:287": {
+   "key": "a7bb75577b033ae4",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 51139,
+   "equilibrium_error_pct": 1.0070151315061653e-05,
+   "warnings": [],
+   "flank at 280 deg": [
+    429.3,
+    280.7,
+    -185.37,
+    34.48,
+    15.68
+   ],
+   "flank at 80 deg": [
+    424.1,
+    71.9,
+    -193.03,
+    44.48,
+    15.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    395.3,
+    396.2
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    390.6,
+    376.3
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    340.8,
+    341.8
+   ],
+   "hole's floor and screw's seat": [
+    354.8,
+    -186.62,
+    33.29,
+    13.4
+   ],
+   "bar beside the knob": [
+    263.2,
+    -199.5,
+    39.62,
+    19.0
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 342.8,
+   "screw_section": [
+    4474.035477496082,
+    -1321.7521105825265,
+    -1443.5636118562848,
+    305.4153417967291,
+    552.0165804954917
+   ]
+  },
+  "16.6,2,18,5350@mu0.1:0.15:287": {
+   "key": "d169b4face06dafe",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 51028,
+   "equilibrium_error_pct": 2.3452337050437533e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    443.8,
+    291.0,
+    -184.73,
+    35.46,
+    16.56
+   ],
+   "flank at 80 deg": [
+    405.1,
+    80.3,
+    -193.87,
+    44.04,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    421.0,
+    384.0
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    410.2,
+    374.0
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    360.4,
+    344.3
+   ],
+   "hole's floor and screw's seat": [
+    299.6,
+    -190.18,
+    32.01,
+    13.4
+   ],
+   "bar beside the knob": [
+    258.8,
+    -189.3,
+    29.53,
+    19.0
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 378.5,
+   "screw_section": [
+    4273.265312824634,
+    -1210.7136279435763,
+    -2041.9064473185276,
+    39.405765300765545,
+    240.25331644579103
+   ]
+  },
+  "16.6,2,30,5350:0.15:287": {
+   "key": "b1015dd851ad7364",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 50943,
+   "equilibrium_error_pct": 5.359474061042627e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    441.3,
+    277.9,
+    -185.57,
+    34.23,
+    16.5
+   ],
+   "flank at 80 deg": [
+    390.0,
+    80.3,
+    -193.87,
+    44.04,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    418.7,
+    373.6
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    394.7,
+    363.4
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    345.7,
+    336.8
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 344.6,
+   "screw_section": [
+    4819.36541185156,
+    -37.631514955422546,
+    -1081.429682310876,
+    199.10924970410267,
+    464.73491679250384
+   ]
+  },
+  "16.6,2,6.5,5350:0.075:287": {
+   "key": "3f5edf3d7be518c3",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 56546,
+   "equilibrium_error_pct": 9.088682122877202e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    470.1,
+    288.0,
+    -184.9,
+    35.16,
+    16.6
+   ],
+   "flank at 80 deg": [
+    397.2,
+    88.4,
+    -194.62,
+    43.51,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    441.4,
+    385.6
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    435.5,
+    378.3
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    352.0,
+    350.7
+   ],
+   "over 460 MPa, mm into the wall, along z": [
+    0.001,
+    0.138
+   ],
+   "highest_knob_node": 413.7,
+   "screw_section": [
+    3568.039184812558,
+    -2305.7906394311135,
+    -2886.778499050941,
+    -21.105590396859903,
+    314.7189729216776
+   ]
+  },
+  "16.6,2,6.5,5350:0.15:287": {
+   "key": "7763c9598a21ee0d",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 50980,
+   "equilibrium_error_pct": 7.709106932975614e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    467.2,
+    283.5,
+    -185.18,
+    34.73,
+    16.63
+   ],
+   "flank at 80 deg": [
+    418.9,
+    80.3,
+    -193.87,
+    44.04,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    438.5,
+    397.3
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    423.0,
+    384.9
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    355.1,
+    356.1
+   ],
+   "over 460 MPa, mm into the wall, along z": [
+    0.001,
+    0.133
+   ],
+   "highest_knob_node": 408.0,
+   "screw_section": [
+    3433.166238538299,
+    -2205.4427751043245,
+    -2572.4020593578916,
+    53.70997449251816,
+    294.0146014219712
+   ]
+  },
+  "16.6,2,6.5,5350@D12:0.15:287": {
+   "key": "8d12b611599b9414",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 48944,
+   "equilibrium_error_pct": 4.826291021123199e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    460.3,
+    281.4,
+    -185.72,
+    34.84,
+    16.63
+   ],
+   "flank at 80 deg": [
+    408.1,
+    80.3,
+    -193.61,
+    43.61,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    420.0,
+    389.2
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    416.6,
+    379.2
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    339.6,
+    348.4
+   ],
+   "hole's floor and screw's seat": [
+    215.6,
+    -189.25,
+    32.88,
+    13.65
+   ],
+   "bar beside the knob": [
+    245.4,
+    -199.49,
+    39.59,
+    19.0
+   ],
+   "over 460 MPa, mm into the wall, along z": [
+    0.001,
+    0.0
+   ],
+   "highest_knob_node": 413.6,
+   "screw_section": [
+    3622.519224863756,
+    -2554.728748355923,
+    -2335.071900919561,
+    21.798085313428032,
+    307.23238347528
+   ]
+  },
+  "16.6,2,6.5,5350@final~r10h3.5:0.075:287": {
+   "key": "add6df6a316ecc21",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 56866,
+   "equilibrium_error_pct": 7.347237140984676e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    442.6,
+    281.2,
+    -185.33,
+    34.52,
+    15.69
+   ],
+   "flank at 80 deg": [
+    440.8,
+    80.0,
+    -193.85,
+    44.06,
+    15.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    408.7,
+    409.6
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    405.6,
+    388.4
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    348.1,
+    323.6
+   ],
+   "hole's floor and screw's seat": [
+    277.4,
+    -188.0,
+    32.64,
+    13.4
+   ],
+   "bar beside the knob": [
+    266.5,
+    -199.37,
+    40.72,
+    19.0
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 415.4,
+   "screw_section": [
+    3998.026273182871,
+    -2327.909645251822,
+    -2826.025024140877,
+    178.5981277659395,
+    480.70699505972755
+   ]
+  },
+  "16.6,2,6.5,5350@final~r10h3.5:0.15:287": {
+   "key": "dab88274172b21a2",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 50880,
+   "equilibrium_error_pct": 5.8863839122621535e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    443.1,
+    280.7,
+    -185.37,
+    34.48,
+    15.68
+   ],
+   "flank at 80 deg": [
+    441.3,
+    71.9,
+    -193.03,
+    44.48,
+    15.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    406.7,
+    412.7
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    402.0,
+    396.7
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    355.1,
+    342.7
+   ],
+   "hole's floor and screw's seat": [
+    334.5,
+    -190.15,
+    32.02,
+    13.4
+   ],
+   "bar beside the knob": [
+    266.3,
+    -199.37,
+    40.72,
+    19.0
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 415.1,
+   "screw_section": [
+    4008.566970515893,
+    -2329.565591388835,
+    -2863.6627200254848,
+    162.36037593406687,
+    473.711202025974
+   ]
+  },
+  "16.6,2,6.5,5350@final~r10h3.5:0.15:75": {
+   "key": "47791e960a217d94",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 51223,
+   "equilibrium_error_pct": 1.0343152388579773e-05,
+   "warnings": [],
+   "flank at 280 deg": [
+    446.5,
+    297.9,
+    -184.42,
+    36.18,
+    15.5
+   ],
+   "flank at 80 deg": [
+    439.5,
+    83.9,
+    -194.23,
+    43.83,
+    15.69
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    424.4,
+    395.4
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    408.5,
+    386.2
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    349.1,
+    334.9
+   ],
+   "hole's floor and screw's seat": [
+    290.5,
+    -186.73,
+    33.21,
+    13.4
+   ],
+   "bar beside the knob": [
+    267.4,
+    -199.37,
+    40.72,
+    19.0
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 414.0,
+   "screw_section": [
+    3926.612826908709,
+    -2504.9680872577624,
+    -2606.4477336378422,
+    277.6138132080162,
+    354.70805063263305
+   ]
+  },
+  "16.6,2,6.5,5350@final~r8h3.2:0.15:287": {
+   "key": "5764c9effea7fb91",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 50489,
+   "equilibrium_error_pct": 9.752184869226118e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    461.9,
+    284.8,
+    -185.09,
+    34.85,
+    15.93
+   ],
+   "flank at 80 deg": [
+    428.9,
+    88.7,
+    -194.64,
+    43.49,
+    15.8
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    421.9,
+    409.3
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    417.5,
+    393.6
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    352.2,
+    332.7
+   ],
+   "over 460 MPa, mm into the wall, along z": [
+    0.001,
+    0.0
+   ],
+   "highest_knob_node": 411.7,
+   "screw_section": [
+    3857.846529076972,
+    -2267.6920025157406,
+    -2830.8345648369223,
+    128.99497891833664,
+    430.8699122875141
+   ]
+  },
+  "16.6,2,6.5,5350@mu0.1:0.15:287": {
+   "key": "f2fc8d6b6ab6673f",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 50912,
+   "equilibrium_error_pct": 8.13525076837931e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    455.8,
+    300.6,
+    -184.31,
+    36.45,
+    16.5
+   ],
+   "flank at 80 deg": [
+    415.7,
+    80.3,
+    -193.87,
+    44.04,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    429.3,
+    394.2
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    420.3,
+    385.0
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    361.4,
+    358.8
+   ],
+   "hole's floor and screw's seat": [
+    256.3,
+    -196.98,
+    38.45,
+    13.4
+   ],
+   "bar beside the knob": [
+    260.6,
+    -189.3,
+    29.53,
+    19.0
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 413.7,
+   "screw_section": [
+    3539.9881944855492,
+    -2109.374009529415,
+    -2609.285378747382,
+    -33.57307916979215,
+    185.47782150922657
+   ]
+  },
+  "19.0,20,30,5350:0.15:287": {
+   "key": "364b67e6f210a88a",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 55261,
+   "equilibrium_error_pct": 6.906551764623361e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    414.7,
+    286.8,
+    -184.97,
+    35.04,
+    16.5
+   ],
+   "flank at 80 deg": [
+    377.1,
+    80.3,
+    -193.87,
+    44.04,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    389.9,
+    360.8
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    372.5,
+    352.7
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    341.5,
+    326.6
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 363.8,
+   "screw_section": [
+    5131.423213379336,
+    1060.7545416780529,
+    -302.08976396932167,
+    473.754029842966,
+    787.0402693588634
+   ]
+  },
+  "19.0,20,6.5,5350:0.15:287": {
+   "key": "45f4d2b0b4b636e7",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 55144,
+   "equilibrium_error_pct": 9.198199462891247e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    453.3,
+    282.1,
+    -185.27,
+    34.6,
+    16.63
+   ],
+   "flank at 80 deg": [
+    410.1,
+    80.3,
+    -193.87,
+    44.04,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    420.4,
+    388.3
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    413.9,
+    377.0
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    356.9,
+    341.0
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 314.8,
+   "screw_section": [
+    3691.613390951992,
+    -1169.821766931436,
+    -1742.6549588652947,
+    327.83526162310943,
+    575.2387509998531
+   ]
+  },
+  "19.0,2,30,5350:0.15:287": {
+   "key": "93d09461cb06226b",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 55118,
+   "equilibrium_error_pct": 8.464213289712041e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    420.5,
+    282.1,
+    -185.27,
+    34.6,
+    16.63
+   ],
+   "flank at 80 deg": [
+    382.3,
+    97.0,
+    -195.32,
+    42.83,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    392.1,
+    369.2
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    377.7,
+    359.8
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    337.6,
+    329.3
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 348.3,
+   "screw_section": [
+    4863.829915361836,
+    140.31449013135844,
+    -1179.087802749817,
+    193.74404769353228,
+    495.035684499091
+   ]
+  },
+  "19.0,2,6.5,5350:0.15:287": {
+   "key": "976b3335d8cbbe7a",
+   "driver": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 54936,
+   "equilibrium_error_pct": 7.381463210886114e-06,
+   "warnings": [],
+   "flank at 280 deg": [
+    459.3,
+    282.1,
+    -185.27,
+    34.6,
+    16.63
+   ],
+   "flank at 80 deg": [
+    411.2,
+    80.3,
+    -193.87,
+    44.04,
+    16.5
+   ],
+   "at 0.065 mm, 280 / 80 deg": [
+    421.1,
+    389.0
+   ],
+   "at 0.13 mm, 280 / 80 deg": [
+    415.3,
+    376.6
+   ],
+   "at 0.41 mm, 280 / 80 deg": [
+    351.4,
+    342.7
+   ],
+   "over 460 MPa, mm into the wall, along z": null,
+   "highest_knob_node": 380.5,
+   "screw_section": [
+    3567.097064537532,
+    -2060.782884737785,
+    -2597.9058977553696,
+    31.5954893054995,
+    330.60940577047444
+   ]
+  }
+ },
+ "whole": {
+  "16.6,20,18,1": {
+   "key": "03482d0083b5e658",
+   "load_fraction": 1.0,
+   "nodes": 71457,
+   "equilibrium_error_pct": 4.2072557767907646e-06,
+   "warnings": [],
+   "knob_moves_mm": [
+    0.001,
+    0.001,
+    -0.003
+   ],
+   "screw_section": [
+    2934.2200097948635,
+    28.666022900928983,
+    28.335990097692715,
+    -1.3421511467172569,
+    41.9582957412834
+   ]
+  },
+  "16.6,20,30,1": {
+   "key": "1c03a4bd8c2919c8",
+   "load_fraction": 1.0,
+   "nodes": 71497,
+   "equilibrium_error_pct": 5.514021054410341e-06,
+   "warnings": [],
+   "knob_moves_mm": [
+    0.001,
+    0.001,
+    -0.005
+   ],
+   "screw_section": [
+    4460.665731531551,
+    570.19233605231,
+    -362.87823465079634,
+    -31.940571394159964,
+    41.118846188516656
+   ]
+  },
+  "16.6,20,30,2070": {
+   "key": "bcb5405de57f8b93",
+   "load_fraction": 1.0,
+   "nodes": 71570,
+   "equilibrium_error_pct": 1.1379030407717303e-05,
+   "warnings": [],
+   "knob_moves_mm": [
+    0.114,
+    -0.017,
+    -0.189
+   ],
+   "screw_section": [
+    4187.135894534809,
+    947.5018116390704,
+    -7.329415014308559,
+    199.77176134941874,
+    369.9217546897155
+   ]
+  },
+  "16.6,20,30,5050": {
+   "key": "336aab82cf927157",
+   "load_fraction": 1.0,
+   "nodes": 71447,
+   "equilibrium_error_pct": 8.668697373541398e-06,
+   "warnings": [],
+   "knob_moves_mm": [
+    0.288,
+    -0.033,
+    -0.451
+   ],
+   "screw_section": [
+    4816.551405629514,
+    583.4987875310152,
+    -289.37834906471727,
+    462.3748693048455,
+    667.610012428483
+   ]
+  },
+  "16.6,20,30,5350": {
+   "key": "d7cf14fee49b43a9",
+   "load_fraction": 1.0,
+   "nodes": 71573,
+   "equilibrium_error_pct": 2.6611143025796884e-06,
+   "warnings": [],
+   "knob_moves_mm": [
+    0.306,
+    -0.034,
+    -0.484
+   ],
+   "screw_section": [
+    4966.510061129718,
+    228.70475299313208,
+    -546.580956139772,
+    469.2715309555973,
+    661.1278077059524
+   ]
+  },
+  "16.6,20,6.5,1": {
+   "key": "1ac0181abebf03c5",
+   "load_fraction": 1.0,
+   "nodes": 71424,
+   "equilibrium_error_pct": 3.6307666861457834e-06,
+   "warnings": [],
+   "knob_moves_mm": [
+    0.0,
+    0.0,
+    -0.002
+   ],
+   "screw_section": [
+    1563.0228721965304,
+    -278.15656176465103,
+    40.897067863646264,
+    -5.279560087956383,
+    6.13657459342576
+   ]
+  },
+  "19.0,20,30,1": {
+   "key": "9e8a954394abdc22",
+   "load_fraction": 1.0,
+   "nodes": 76530,
+   "equilibrium_error_pct": 5.675069305173645e-06,
+   "warnings": [],
+   "knob_moves_mm": [
+    0.001,
+    0.001,
+    -0.003
+   ],
+   "screw_section": [
+    4476.337316203089,
+    -125.72424385022036,
+    18.639646992454516,
+    -7.060528934774551,
+    -3.7817643813793733
+   ]
+  },
+  "19.0,20,30,2070": {
+   "key": "2b4b7d54fa0c8c6c",
+   "load_fraction": 1.0,
+   "nodes": 76578,
+   "equilibrium_error_pct": 1.6445624257386705e-05,
+   "warnings": [],
+   "knob_moves_mm": [
+    0.116,
+    -0.018,
+    -0.189
+   ],
+   "screw_section": [
+    4298.24324153168,
+    662.105951043471,
+    663.4732697085901,
+    264.6523741917433,
+    318.18320663201797
+   ]
+  },
+  "19.0,20,30,5050": {
+   "key": "134f22b06e6d8d95",
+   "load_fraction": 1.0,
+   "nodes": 76570,
+   "equilibrium_error_pct": 3.4069018663674316e-06,
+   "warnings": [],
+   "knob_moves_mm": [
+    0.293,
+    -0.034,
+    -0.452
+   ],
+   "screw_section": [
+    4936.787147200087,
+    984.3371634730688,
+    -76.4017340482826,
+    481.2834473695653,
+    670.5032765133377
+   ]
+  },
+  "19.0,20,30,5350": {
+   "key": "a20ea48078a371d7",
+   "load_fraction": 1.0,
+   "nodes": 76496,
+   "equilibrium_error_pct": 4.950493765951121e-06,
+   "warnings": [],
+   "knob_moves_mm": [
+    0.311,
+    -0.035,
+    -0.477
+   ],
+   "screw_section": [
+    5085.518934116662,
+    860.2851310243434,
+    -193.51250866582572,
+    502.08016630956155,
+    697.9541836244667
+   ]
+  }
+ }
+}
