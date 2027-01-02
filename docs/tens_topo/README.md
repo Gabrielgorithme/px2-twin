@@ -82,10 +82,15 @@ Hole's upper edge on `result/Tensioner_final.step`, highest node, MPa and u of 4
 | 5350 | 19.0 | 0.02 / 0.002 | 1.5, out of his band | 453 / 459 | | 0.99 / 1.00 |
 | Same as the worst, friction 0.1 | | | | 444 | | 0.96 |
 | **Worst, with a longer flare: R10 over 3.5 mm, not R6 over 2.5** | 16.6 | 0.002 | 2.8 | **429** | **431** | **0.94** |
+| **The finished STEP with that flare (`Tensioner_flare.step`), fit so far, 5050 N** | 16.6 | 0.02 | 4.2 | **388** | **388** | **0.84** |
+| **Same STEP, worst fit, 5350 N** | 16.6 | 0.002 | 2.8 | **438 and 441** | **434** | **0.94 to 0.96** |
 | Same flare, 1.5 kN | 16.6 | 0.002 | 1.5 | 443 | 443 | 0.96 |
 
 - **Cause:** the cable (+7 %), then a screw at the weak end of its torque scatter and a tight spigot (+2.5 %). The screw presses the knob's foot on the arm; what friction carries there, the hole does not. Knob size helps when larger.
-- **The longer flare** opens the mouth from D14.1 to D14.3, hidden under the knob's foot (D17.6 at the least). It loads both flanks alike. Make it: `python -m docs.tens_topo.whole.holeround docs/tens_topo/result/Tensioner_final.step 10 3.5 <name>`; same ball end mill, same set-up. Not made, not in the CAD.
+- **The longer flare** opens the mouth from D14.22 to D14.29 on the arm's top, hidden under the knob's foot (D17.6 at the least). It loads both flanks alike. Agreed by the coordinator on 2 January; `result/Tensioner_flare.step` (his part's frame) and `flare_frame_B.step`, made by `python -m docs.tens_topo.whole.holeround docs/tens_topo/result/Tensioner_final.step 10 3.5 flare`. Same ball end mill, same set-up. Not in his CAD yet (BAR-FLARE-CAD).
+- **Only the flares changed** (`flarecheck.py` -> `flarecheck.json`): 0.0004 mm at most anywhere else, 0.12 mm in the flares; 18 357 -> 18 333 mm3, 12 mm3 a side.
+- **Ringing with it, two meshes:** corner at the mount 0.852 / 0.843 (was 0.831 / 0.861), 0.90 with frequencies 3 % off (was 0.89 / 0.90); corner's top 0.81 / 0.82, middle 0.74 / 0.72. Shots: 0.50 / 0.48 (was 0.48 / 0.49), 3 % off 0.58 / 0.64 (was 0.55 / 0.57). `judge.json`, `flare`, `flare_fine`.
+- **How sure:** the same flare at the worst fit was meshed five times with this flank fine (two cut in the model, three on the finished STEP): 429 to 441 MPa. That 3 % is the mesh's scatter, with a spigot that has almost no play; the two finest read 431 and 434. Count on 0.94, 0.96 at most, against 0.99 before.
 - **Tried at 1.5 kN, little gain:** R8 over 3.2 mm (462), spigot and hole D12 (460).
 - **Trap:** the screw's pull must be read with the cable slack. In a dry fire the arm adds 0.6 kN at 4.2 and 2.0 at 1.5, so a loose screw looks tight.
 

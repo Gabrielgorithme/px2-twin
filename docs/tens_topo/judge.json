@@ -27440,6 +27440,170 @@
     "shots": 30,
     "cable_p90_N": 1359
    }
+  },
+  "flare": {
+   "the bar": {
+    "0.02 level": {
+     "one_pull_MPa": 131.0,
+     "u_at_1520_N": 0.434
+    },
+    "0.05 level": {
+     "one_pull_MPa": 119.3,
+     "u_at_1520_N": 0.395
+    },
+    "0.02 0.5 deg down": {
+     "one_pull_MPa": 151.1,
+     "u_at_1520_N": 0.5
+    },
+    "0.05 0.5 deg down": {
+     "one_pull_MPa": 136.1,
+     "u_at_1520_N": 0.45
+    },
+    "shots": 30,
+    "cable_p90_N": 1359
+   },
+   "the bar, frequencies x0.97": {
+    "0.02 level": {
+     "one_pull_MPa": 147.3,
+     "u_at_1520_N": 0.488
+    },
+    "0.05 level": {
+     "one_pull_MPa": 122.5,
+     "u_at_1520_N": 0.405
+    },
+    "0.02 0.5 deg down": {
+     "one_pull_MPa": 173.8,
+     "u_at_1520_N": 0.575
+    },
+    "0.05 0.5 deg down": {
+     "one_pull_MPa": 140.3,
+     "u_at_1520_N": 0.464
+    },
+    "shots": 30,
+    "cable_p90_N": 1359
+   },
+   "the bar, frequencies x1.03": {
+    "0.02 level": {
+     "one_pull_MPa": 130.2,
+     "u_at_1520_N": 0.431
+    },
+    "0.05 level": {
+     "one_pull_MPa": 118.1,
+     "u_at_1520_N": 0.391
+    },
+    "0.02 0.5 deg down": {
+     "one_pull_MPa": 150.0,
+     "u_at_1520_N": 0.496
+    },
+    "0.05 0.5 deg down": {
+     "one_pull_MPa": 133.4,
+     "u_at_1520_N": 0.442
+    },
+    "shots": 30,
+    "cable_p90_N": 1359
+   },
+   "round the knob": {
+    "0.02 level": {
+     "one_pull_MPa": 107.8,
+     "u_at_1520_N": 0.357
+    },
+    "0.05 level": {
+     "one_pull_MPa": 104.6,
+     "u_at_1520_N": 0.346
+    },
+    "0.02 0.5 deg down": {
+     "one_pull_MPa": 108.0,
+     "u_at_1520_N": 0.357
+    },
+    "0.05 0.5 deg down": {
+     "one_pull_MPa": 104.8,
+     "u_at_1520_N": 0.347
+    },
+    "shots": 30,
+    "cable_p90_N": 1359
+   }
+  },
+  "flare_fine": {
+   "the bar": {
+    "0.02 level": {
+     "one_pull_MPa": 125.3,
+     "u_at_1520_N": 0.415
+    },
+    "0.05 level": {
+     "one_pull_MPa": 115.3,
+     "u_at_1520_N": 0.382
+    },
+    "0.02 0.5 deg down": {
+     "one_pull_MPa": 144.1,
+     "u_at_1520_N": 0.477
+    },
+    "0.05 0.5 deg down": {
+     "one_pull_MPa": 130.7,
+     "u_at_1520_N": 0.433
+    },
+    "shots": 30,
+    "cable_p90_N": 1359
+   },
+   "the bar, frequencies x0.97": {
+    "0.02 level": {
+     "one_pull_MPa": 138.4,
+     "u_at_1520_N": 0.458
+    },
+    "0.05 level": {
+     "one_pull_MPa": 118.8,
+     "u_at_1520_N": 0.393
+    },
+    "0.02 0.5 deg down": {
+     "one_pull_MPa": 194.1,
+     "u_at_1520_N": 0.642
+    },
+    "0.05 0.5 deg down": {
+     "one_pull_MPa": 134.8,
+     "u_at_1520_N": 0.446
+    },
+    "shots": 30,
+    "cable_p90_N": 1359
+   },
+   "the bar, frequencies x1.03": {
+    "0.02 level": {
+     "one_pull_MPa": 124.6,
+     "u_at_1520_N": 0.412
+    },
+    "0.05 level": {
+     "one_pull_MPa": 114.5,
+     "u_at_1520_N": 0.379
+    },
+    "0.02 0.5 deg down": {
+     "one_pull_MPa": 143.9,
+     "u_at_1520_N": 0.476
+    },
+    "0.05 0.5 deg down": {
+     "one_pull_MPa": 127.9,
+     "u_at_1520_N": 0.423
+    },
+    "shots": 30,
+    "cable_p90_N": 1359
+   },
+   "round the knob": {
+    "0.02 level": {
+     "one_pull_MPa": 107.0,
+     "u_at_1520_N": 0.354
+    },
+    "0.05 level": {
+     "one_pull_MPa": 103.9,
+     "u_at_1520_N": 0.344
+    },
+    "0.02 0.5 deg down": {
+     "one_pull_MPa": 107.0,
+     "u_at_1520_N": 0.354
+    },
+    "0.05 0.5 deg down": {
+     "one_pull_MPa": 103.9,
+     "u_at_1520_N": 0.344
+    },
+    "shots": 30,
+    "cable_p90_N": 1359
+   }
   }
  },
  "plain": {
