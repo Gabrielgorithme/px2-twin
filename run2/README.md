@@ -271,7 +271,7 @@ After a build the task's status is `testing` while the run's targeted tests run.
 ### Log lines and live.json fields for the next audit
 
 - `ID: old -> new` on every status or hold change (`update_task`); a task that turns `done` is no longer held.
-- `wN free after ID (status)` when a slot frees; `idle wN, ...: deps 3 (A, B, C); held 1 (H); ...` once per change while slots sit free. Codes: `deps`, `dep_merge` (its deps only wait to merge), `held`, `sw_busy`, `sw_halted`, `no_cad`, `manual`, `hand`, `parked`, `retry_after`, `memory`.
+- `wN free after ID (status)` when a slot frees; `idle wN, ...: deps 3 (A, B, C); held 1 (H); ...` once per change while slots sit free. Codes: `deps`, `dep_merge` (its deps only wait to merge), `held`, `sw_busy`, `sw_halted` (a parked `edit` task whose session changed the CAD, or with no record of it; one that only asked first halts nobody: `sw_halters`, 2027-01-02), `no_cad`, `manual`, `hand`, `parked`, `retry_after`, `memory`.
 - `ID: merge lock taken after N s` (the merge-lock wait); `memory wait: ...`; `Dispatching ID (status) -> wN (SolidWorks on Winder, read-only)`.
 - `wN: k process(es) left in the slot after ID killed: ...`: `sweep_slots` (on) kills what still runs with its working folder in a slot its task has left (SolidWorks, the coordinator's toolkit, Claude processes and the 8791 showcase server spared).
 - `live.json`: `idle_workers` (`[{wt, why}]`, why in nothing-ready, dependency, solidworks, memory, merge, held, stopped), `gate` (`{reason: memory|stopped|"", since}`), `active[ID].waiting_for` (`merge` while a merge waits for the merge worktree), `active[ID].sw_lane`, `sw.winder_by`, `sw.testing`, `idle` (the codes above by task), `settings.run_number`.

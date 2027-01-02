@@ -138,5 +138,25 @@
    42.7,
    19.0
   ]
+ },
+ "flare": {
+  "new_mm2": 4285.0,
+  "hidden_from_above_and_below_mm2": 0.0,
+  "thinnest_up_down_mm": 2.25,
+  "at": [
+   -203.8,
+   42.7,
+   19.0
+  ]
+ },
+ "neck": {
+  "new_mm2": 4285.1,
+  "hidden_from_above_and_below_mm2": 0.0,
+  "thinnest_up_down_mm": 2.25,
+  "at": [
+   -203.8,
+   -42.8,
+   19.0
+  ]
  }
 }

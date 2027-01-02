@@ -71,3 +71,11 @@ Trials: a larger round at the corner (12.5) is worse, its lower edge rings highe
    `judge edge` (that study's small cut-out) does not work here: bar and knob are both held by the whole solve's movement, and 3 um of difference between its meshes moves the stress by 25 %.
    With <deg> only that flank is fine: read nothing on the other one.
 4. What the spot is: the arm bends, so the metal beside the hole is stretched, most at the top; where the knob's pressure on the wall ends, a thin line adds to it.
+
+## The neck, where the mount meets the arms (2 January, BAR-NECK)
+1. `python -m docs.tens_topo.whole.neck` -> `../result/Tensioner_neck.step`, `neck_frame_B.step`: the flared bar (`flare_frame_B.step`) with one underside, one outline and one pair of edge breaks through the neck. Sizes are in `LINE` and `NECK`; `NECK["flare"]` holds the knob holes' round. `out=<name>` is a trial, `solid=0` the drawing only (2 s).
+2. `python -m tools.seam_check <step>`: ledges and kinks on the whole part. `python docs/cad/BAR-NECK/check.py`: cuts every 1 to 2 mm, and what moved.
+3. `judge ring neck`, `ring neck_fine`, `ringpost`, `shot`; `whole.gaps today flare neck`; `mill neck`.
+4. For his CAD: `neck plain=1`, then `docs/cad/BAR-NECK/arms.py`; the plate's edge: `docs/cad/BAR-NECK/plate.py`.
+
+Trial: the left outline ending at x -216.5 instead of -218 bends tighter at the corner (R9.7 instead of R10.9): u 0.851 / 0.863, and 0.95 with frequencies 3 % off.

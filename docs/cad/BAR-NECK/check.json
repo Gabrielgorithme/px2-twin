@@ -1,0 +1,279 @@
+{
+ "_label": "computed from the STEP files, mm, degrees, frame B",
+ "old": "flare_frame_B.step",
+ "new": "neck_frame_B.step",
+ "volume": {
+  "old": {
+   "open_edges": 0,
+   "shells_reached": true,
+   "volume_mm3": 18331.4
+  },
+  "new": {
+   "open_edges": 0,
+   "shells_reached": true,
+   "volume_mm3": 18379.4
+  }
+ },
+ "moved": {
+  "new to old, mount": {
+   "most": 0.008,
+   "at": [
+    -226.5,
+    -8.1,
+    13.5
+   ]
+  },
+  "new to old, neck": {
+   "most": 0.785,
+   "at": [
+    -219.9,
+    5.9,
+    17.2
+   ]
+  },
+  "new to old, ahead of it": {
+   "most": 0.01,
+   "at": [
+    -196.9,
+    -39.9,
+    14.4
+   ]
+  },
+  "old to new, mount": {
+   "most": 0.01,
+   "at": [
+    -226.2,
+    3.7,
+    13.6
+   ]
+  },
+  "old to new, neck": {
+   "most": 0.787,
+   "at": [
+    -220.1,
+    -6.1,
+    18.0
+   ]
+  },
+  "old to new, ahead of it": {
+   "most": 0.012,
+   "at": [
+    -196.7,
+    42.0,
+    9.0
+   ]
+  }
+ },
+ "cuts": {
+  "lengthwise, y -8.05": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 37.2,
+    "at": -222.6
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 4.2,
+    "at": -224.7
+   }
+  },
+  "lengthwise, y -6.55": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 39.5,
+    "at": -222.6
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 4.6,
+    "at": -225.9
+   }
+  },
+  "lengthwise, y -5.05": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 39.7,
+    "at": -222.6
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 6.1,
+    "at": -226.4
+   }
+  },
+  "lengthwise, y -3.55": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 36.3,
+    "at": -222.6
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 5.0,
+    "at": -226.0
+   }
+  },
+  "lengthwise, y 3.45": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 36.3,
+    "at": -222.6
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 5.0,
+    "at": -226.0
+   }
+  },
+  "lengthwise, y 4.95": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 39.7,
+    "at": -222.6
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 6.1,
+    "at": -226.4
+   }
+  },
+  "lengthwise, y 6.45": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 39.5,
+    "at": -222.6
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 4.6,
+    "at": -225.9
+   }
+  },
+  "lengthwise, y 7.95": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 37.2,
+    "at": -222.6
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 4.2,
+    "at": -224.7
+   }
+  },
+  "across, x -224.2": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 1.2,
+    "at": -7.5
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 0.3,
+    "at": -0.0
+   }
+  },
+  "across, x -223.2": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 1.1,
+    "at": -4.6
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 0.7,
+    "at": -8.5
+   }
+  },
+  "across, x -222.2": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 1.2,
+    "at": -6.7
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 0.7,
+    "at": 5.8
+   }
+  },
+  "across, x -221.2": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 1.7,
+    "at": 7.2
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 0.6,
+    "at": 6.7
+   }
+  },
+  "across, x -220.2": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 3.1,
+    "at": -5.2
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 0.4,
+    "at": -2.9
+   }
+  },
+  "across, x -219.2": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 1.6,
+    "at": -5.0
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 0.3,
+    "at": 5.8
+   }
+  },
+  "across, x -218.2": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 0.7,
+    "at": 8.2
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 0.2,
+    "at": -5.0
+   }
+  },
+  "across, x -217.2": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 0.3,
+    "at": 6.7
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 0.2,
+    "at": -2.1
+   }
+  },
+  "across, x -216.2": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 0.3,
+    "at": 7.9
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 0.2,
+    "at": 0.6
+   }
+  },
+  "across, x -215.2": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 0.5,
+    "at": 8.1
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 0.3,
+    "at": -8.5
+   }
+  },
+  "across, x -214.2": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 0.6,
+    "at": 8.2
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 0.6,
+    "at": -8.5
+   }
+  },
+  "across, x -213.2": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 0.6,
+    "at": -8.2
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 0.7,
+    "at": -8.2
+   }
+  },
+  "across, x -212.2": {
+   "old": {
+    "turns at most, deg per 0.1 mm": 0.5,
+    "at": -8.5
+   },
+   "new": {
+    "turns at most, deg per 0.1 mm": 0.6,
+    "at": -8.2
+   }
+  }
+ }
+}

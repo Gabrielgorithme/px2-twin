@@ -921,9 +921,12 @@
    "priority": 74,
    "deps": [
     "BAR-TOP-LOAD",
-    "TENS-BAR-CAD"
+    "BAR-NECK",
+    "KNOB-ON-FLARE", "TENS-BAR-CAD"
    ],
    "dep_reason": {
+    "BAR-NECK": "the neck, approved by Gabriel",
+    "KNOB-ON-FLARE": "says which flare goes into the CAD",
     "BAR-TOP-LOAD": "the flare and its solid",
     "TENS-BAR-CAD": "the saved bar"
    },
@@ -967,6 +970,59 @@
    "est_h": 1,
    "mem_class": "heavy",
    "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "KNOB-ON-FLARE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 76,
+   "deps": [
+    "BAR-TOP-LOAD"
+   ],
+   "dep_reason": {
+    "BAR-TOP-LOAD": "its flare and tip models"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The knob's own strength with the longer hidden round in the bar",
+   "spec": "run2/specs/KNOB-ON-FLARE.md",
+   "acceptance": [
+    "Knob and hole's edge solved together at 5350 N at both ends of the fit his build sheet allows, old flare against new, two meshes where u is 0.85 or more.",
+    "One flare named for BAR-FLARE-CAD, with the worst of hole and knob; or the numbers that say why none will do.",
+    "The corner under the knob screw's head read at 5350 N, labelled with its mesh."
+   ],
+   "est_h": 1,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "BAR-NECK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 78,
+   "deps": [
+    "TENS-BAR-CAD",
+    "PLATE-BAR-FIT"
+   ],
+   "dep_reason": {
+    "TENS-BAR-CAD": "the bar as it is in his CAD",
+    "PLATE-BAR-FIT": "the plates' edge under it"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "One clean shape where the cable bar's mount meets its arms (shown to him first)",
+   "spec": "run2/specs/BAR-NECK.md",
+   "acceptance": [
+    "No ledge, hollow or seam at the neck: lengthwise and cross cuts every 1 to 2 mm show one tangent line; edge breaks run through; nothing else of the approved shape moved.",
+    "Even 0.3 mm to the middle plates with the sizes for their sketch; machinable as the rest of the bar.",
+    "Mount corner with ringing 0.87 or under, dry fire and shots on two meshes, plate's edge again.",
+    "Gabriel's yes on one picture before the CAD task starts."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 10,
    "audit": "full"
   }
  ]

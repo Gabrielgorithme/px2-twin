@@ -3132,6 +3132,24 @@ def T99_critical_tasks_merge_first_and_alone_and_priority_orders_dispatch():
 
 
 @test
+def T100B_a_parked_cad_task_halts_solidworks_only_when_the_cad_changed():
+    r2, _ = fast_unit("t100b")
+    tasks = [{"id": "A", "needs_sw": True}, {"id": "B", "needs_sw": True}, {"id": "R", "needs_sw": "read"}]
+    calls = []
+    fp = lambda: calls.append(1) or "now"
+    st = lambda a, b="todo", **x: {"A": dict(status=a, **x), "B": {"status": b}, "R": {"status": "needs_human"}}
+    assert r2.sw_halters(tasks, st("todo"), fp) == [] and not calls, "nothing parked that edits: no walk through the CAD"
+    assert r2.sw_halters(tasks, st("needs_human"), fp) == ["A"] and not calls, "no record of the CAD before: halts"
+    assert r2.sw_halters(tasks, st("needs_human", cad_before="old"), fp) == ["A"], "the CAD changed: halts"
+    s = st("needs_human", cad_before="now")
+    assert r2.sw_halters(tasks, s) == ["A"], "not looked at yet: halts"
+    assert r2.sw_halters(tasks, s, fp) == [], "a question before the edit halts nobody"
+    assert r2.sw_halters(tasks, s, lambda: "changed by B") == [], "still clean after a later task's own edit"
+    assert r2.sw_halters(tasks, st("needs_human", "needs_human", cad_before="now"), fp) == ["B"]
+    assert r2.sw_halters(tasks, st("needs_human", cad_before="now"), lambda: "") == ["A"], "no CAD folder: halts"
+
+
+@test
 def T100_solidworks_lanes_winder_for_read_tasks_memory_class_and_idle_causes():
     import socket
     r2, d = fast_unit("t100")

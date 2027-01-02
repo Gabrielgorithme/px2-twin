@@ -1,0 +1,41 @@
+{
+ "task": "PLATE-BAR-FIT",
+ "date": "2027-01-02",
+ "label": "simulated (read from the CAD, SolidWorks 2027)",
+ "approval": "Gabriel 2027-01-02 10:24: redraw it in the original shape, no piled-on feature; coordinator 10:46: as on the copy, bar unchanged",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2027-01-02_TENS-BAR-CAD_run2_round2.zip"
+ },
+ "changed_files": {
+  "Components/MirrorSliderBody_MidPlateV2.SLDPRT": {
+   "before": "cef848eea07d88440cb2018c3278b2b1435ef0290a2fd50b159afea2429c9eb5",
+   "after": "69a98db2962391ab0251089e12ece0f8e349377eeaaff791f45d911e715f554d"
+  },
+  "Components/SliderBody_MidPlateV2.SLDPRT": {
+   "before": "76f71ffe104f13268ec5effe19d530252526e897cc5bf125aee6b6677248d5a1",
+   "after": "76ce64b9b35208c22bd911fca1b27ab9334f050911835e559b930e2d7aa9fa12"
+  }
+ },
+ "new_files": {},
+ "volumes_mm3": {
+  "SliderBody_MidPlateV2": {
+   "before": 12625.621,
+   "after": 12627.264,
+   "mass_g": 35.483
+  },
+  "MirrorSliderBody_MidPlateV2": {
+   "before": 12625.616,
+   "after": 12627.259,
+   "mass_g": 35.483
+  }
+ },
+ "dimensions": {
+  "Gap@Sketch13": 0.3
+ },
+ "features_removed": [
+  "Fillet7"
+ ],
+ "rebuild_errors": 0,
+ "bow": "docs/cad/PLATE-BAR-FIT/check.json",
+ "files_compared": 262
+}
