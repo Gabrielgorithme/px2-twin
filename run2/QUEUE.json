@@ -944,6 +944,31 @@
    "audit": "full"
   },
   {
+   "id": "TOY-HANDLE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 50,
+   "deps": [
+    "CAD-RESYNC-BAR"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-BAR": "the mesh set and its fold rule"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_handle_fold.py px2_twin/web/3d/test_toy_shell.py",
+   "title": "Grab the folding handle in Play and fold it",
+   "spec": "run2/specs/TOY-HANDLE.md",
+   "acceptance": [
+    "In Play the handle can be dragged both ways on the existing fold rule; let go between the ends, it settles at the nearer one.",
+    "Handle and cocking arm never pass through each other, shown over a grid of both angles.",
+    "Without touching the handle, Play and the timeline give the same poses as before; existing tests unedited; the twin's look unchanged."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-FIT",
    "tier": 2,
    "mode": "auto",
