@@ -50,4 +50,4 @@ All simulated poses on CAD meshes, p2_sized, whole cycle with ring-down; raw out
 - 2027-01-02 Decided: resync command: `CAD-RESYNC-HANDLE.md` already had `--cam-faces`. `docs/twin/HOWTO.md` left it and `--build` out, corrected; `docs/cad/TWIN-13_export.md` updated.
 
 ## Tests
-On the final code: `test_twin_partmap.py` 15 (without its slow one), `test_line_endings.py` 4, `test_cad_sync.py` 32, `test_twin_cushions.py` 24, `test_animate.py` 11, and the page and stress tests in the table above. Not run here: `test_twin_ui.py`, `test_cad_stale.py`.
+On the final code: `test_twin_partmap.py` 15 (without its slow one), `test_line_endings.py` 4, `test_cad_sync.py` 32, `test_cad_stale.py` 17, `test_twin_cushions.py` 24, `test_animate.py` 11, and the page and stress tests in the table above. Not run here: `test_twin_ui.py`.
