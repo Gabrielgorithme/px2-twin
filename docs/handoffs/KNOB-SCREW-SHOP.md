@@ -34,7 +34,7 @@ The DIN column is `docs/dryfire/knob_b/thread.py` `stack()` with HEAD_D 12.6 (6 
 Both shops' photos show a longer screw of the family, with about one thread or less plain under the head. They are not proof for the M6 x 10.
 Standard: [ISO 10642:2019, free sample](https://cdn.standards.iteh.ai/samples/72578/605af3981ef24d9fb6f7219b02304303/ISO-10642-2019.pdf), page 2, note f: a ≤ 2P, measured from the end of the head height k.
 
-Tests: none run, only lists and this page changed. `make_xlsx.py` run to a scratch file: every price matches the CSVs, order H 21.18, grand total 211.71. His Excel copy in OneDrive was not rewritten.
+Tests: `tests/test_line_endings.py` run. `make_xlsx.py` run to a scratch file: every price matches the CSVs, order H 21.18, grand total 211.71. His Excel copy in OneDrive was not rewritten.
 
 ## Decisions
 - 2027-01-02 Decided: P59 from parcel H, Marleva as the spare; alternative: Marleva first; why: four screws for 0.40 € would need their own paid parcel, and the hand check finds a bad screw before it does harm.
