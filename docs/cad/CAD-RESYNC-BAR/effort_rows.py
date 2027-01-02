@@ -4,7 +4,7 @@
 
 Bar, from TENS-TOPO's own solves of the same shape (docs/tens_topo/judge.json), ringing counted in the arm's rows: the knob hole's upper edge in a dry fire (tip, three meshes), corner at the mount (ring, two
 meshes), 30 shots (shot). Two things TENS-TOPO did not solve come from this task's contact solves of the saved bar (bar_solve.py contact): the screw's squeeze alone, and the design shot with the squeeze in it.
-Simulated on assumed inputs."""
+The screw's rows move too: the new, softer bar bends it more (its worst node at the sharp corner under its head, 539 MPa on the bar before). The knob's stay: 1.5 % on the same mesh. Simulated on assumed inputs."""
 import json
 import sys
 from pathlib import Path
@@ -18,7 +18,7 @@ SRC = f"{H}/effort_src.json"
 ROWS, GEOM = (REPO / f"px2_twin/effort/{n}.json" for n in ("rows", "geometry"))
 J = lambda p: json.loads((REPO / p).read_text(encoding="utf-8"))  # noqa: E731
 W = lambda p, d, **k: Path(p).write_text(json.dumps(d, indent=1, **k) + "\n", encoding="utf-8", newline="\n")  # noqa: E731
-SY, SA, SU = 460.0, 338.0, 529.0
+SY, SA, SU, SCREW_SY, SCREW_AMP = 460.0, 338.0, 529.0, 940.0, 256.0
 TIP = ("bridge~r6h2.5@bridge:0.3", "bridge~r6h2.5@bridge:0.15:279", "bridge~r6h2.5@bridge:0.075:287")      # the hole's upper edge with the flare the saved part has
 SWING = 1.358                                                                                            # the arm's ringing on the cable's swing at the hole, KNOB-B-MESH (docs/dryfire/knob_mesh/judge.json "swing x"); the new bar rings x 1.01 there
 
@@ -53,6 +53,34 @@ def goodman():
     return out
 
 
+def screw():
+    """The screw of this bar: its worst node (the squeeze, 1520 N, 5050 N; at 5050 N also in the tip's three cut-outs) and the nominal half swing of a shot, read like docs/dryfire/knob_mesh/judge.py screw()."""
+    import numpy as np
+
+    from docs.dryfire.knob_b import model as K
+    from tools import fe
+    T, core = J("docs/tens_topo/judge.json")["tip"], K.M.CORE
+    top = lambda q: round(float(q["vm"][np.unique(q["tets"][q["body"] == 2])].max()), 1)  # noqa: E731
+    F = {n: K.T.sc.increments(fe.load(J(f"{H}/bar_contact_{n}.json")["key"]))[-1][1] for n in ("clamp", "shot", "dry")}
+
+    def section(q):
+        P = q["nodes"][q["tets"][:, :4]]
+        c, vol, sig = P.mean(1), np.abs(np.linalg.det(P[:, 1:] - P[:, :1])) / 6, q["stress"][q["tets"][:, :4]].mean(1)
+        m = (q["body"] == 2) & (c[:, 2] > 14.2) & (c[:, 2] < 14.95)
+        w, A = vol[m] / vol[m].sum(), np.pi * core**2
+        return np.array([w @ sig[m, 2] * A, *[(w * sig[m, 2]) @ (c[m][:, i] - K.S[i]) * A for i in (0, 1)]])
+
+    def mean_top(q):
+        return round(float(q["vm"][q["tets"][q["body"] == 2][:, :4]].mean(1).max()), 1)
+
+    N = {n: section(q) for n, q in F.items()}
+    d = N["shot"] - N["clamp"]
+    half = (abs(d[0]) / (np.pi * core**2) + np.hypot(d[1], d[2]) / (np.pi * core**3 / 4)) / 2
+    dry = {"whole joint": top(F["dry"]), **{t.rsplit("@", 1)[1]: top(fe.load(T[t]["key"]).fields()) for t in TIP}}
+    return dict(dry_MPa=dry, clamp_MPa=top(F["clamp"]), shot_1520N_MPa=top(F["shot"]), highest_element_mean_MPa={n: mean_top(q) for n, q in F.items()},
+                pull_N_bending_Nmm={n: [round(float(v[0])), round(float(np.hypot(v[1], v[2])))] for n, v in N.items()}, half_swing_1520N_MPa=round(float(half), 1), half_swing_ringing_MPa=round(float(half * SWING), 1))
+
+
 def source():
     T, c = J("docs/tens_topo/judge.json"), {n: J(f"{H}/bar_contact_{n}.json") for n in ("clamp", "shot", "dry")}
     old = J("docs/cad/CAD-RESYNC-KNOB/effort_src.json")["joint"]
@@ -76,9 +104,14 @@ def source():
                         hole_edge_fatigue=dict(at_N_MPa=fat, nodes=g, note="Goodman u times 338 MPa; at 1520 N with the swing x 1.358 for ringing, never under the bar before (same seat, two meshes and a cut-out)")),
              bar=bar, screw_and_knob={n: dict(knob=c[n]["knob"][0], screw=c[n]["screw_all"][0]) for n in c},
              **{"from": "docs/tens_topo/judge.json tip, ring, shot, contact; " + ", ".join(f"bar_contact_{n}.json" for n in c)})
+    w, was = screw(), old["screw_swing"]
+    top5 = max(w["dry_MPa"].values())
+    s["joint"]["screw"] = dict(at_N_MPa=[[0.0, round(max(w["clamp_MPa"], *old["screw"]["clamp_coarse_fine_MPa"], (w["shot_1520N_MPa"] - top5 * x) / (1 - x)), 1)], [5050.0, top5]], **w)
+    s["joint"]["screw_swing"] = dict(Ts_N=1520.0, half_swing_MPa=max(w["half_swing_ringing_MPa"], was["half_swing_MPa"]), this_bar_MPa=w["half_swing_ringing_MPa"], bar_before_MPa=was["half_swing_MPa"], note="nominal stress of the thread's section, swing x 1.358 for ringing; never under the bar before")
     at = lambda q, N: q[0][1] + (q[1][1] - q[0][1]) * (N - q[0][0]) / (q[1][0] - q[0][0])  # noqa: E731
     h = s["joint"]["hole_edge"]["at_N_MPa"]
-    s["table"] = {"tensioner": dict(shot=round(max(at(h, 1520) / SY, fat[0][1] / SA, max(shots), bar["rear_MPa"] * x / SA), 3), dry_fire=round(max(dry, bar["rear_MPa"], bar["low_edge_MPa"]) / SY, 3))}
+    s["table"] = {"tensioner": dict(shot=round(max(at(h, 1520) / SY, fat[0][1] / SA, max(shots), bar["rear_MPa"] * x / SA), 3), dry_fire=round(max(dry, bar["rear_MPa"], bar["low_edge_MPa"]) / SY, 3)),
+                  "knob_screw": dict(shot=round(max(at(s["joint"]["screw"]["at_N_MPa"], 1520) / SCREW_SY, s["joint"]["screw_swing"]["half_swing_MPa"] / SCREW_AMP), 3), dry_fire=round(top5 / SCREW_SY, 3))}
     W(HERE / "effort_src.json", s)
     print(json.dumps(s, indent=1))
 
@@ -107,7 +140,7 @@ def rows():
     three = " / ".join(f"{q[0]:.0f}" for q in e["dry_MPa_three_meshes"].values())
     on("tensioner_hole_edge", "hole_edge",
        tag=f"simulated (the new bar; arm's tip, knob and screw in contact under 5050 N, three meshes: {three} MPa; play 0.02, clamp about 4.2 kN and friction 0.2 assumed; squeeze and shot: whole joint, one density)",
-       note=f"{TASK}: u {e['at_N_MPa'][1][1] / SY:.2f} at 5050 N, {LIMIT}; about 0.96 with the cable at its band's top, 5350 N, by scaling, not solved (TENS-TOPO). 0.78 on the bar before. Hidden under the knob. In a shot the worst place of the hole is the screw's seat")
+       note=f"{TASK}: u {e['at_N_MPa'][1][1] / SY:.2f} at 5050 N, {LIMIT}; about 0.96 with the cable at its band's top, 5350 N, by scaling, not solved (TENS-TOPO). 0.78 on the bar before. Hidden under the knob. In a shot the worst place of the hole is the screw's seat: {e['shot_1520N_MPa'][0]:.0f} MPa in the solve at 1520 N, u {e['shot_1520N_MPa'][0] / SY:.2f}; the straight line reads higher there")
     on("tensioner_hole_edge_fatigue", "hole_edge_fatigue",
        tag=f"simulated (the new bar, joint in contact, squeeze alone and 1520 N, one density: u {g['nodes']['shot']['u']:.2f}, {g['nodes']['shot, ringing']['u']:.2f} with the swing x {SWING} for ringing; never under the bar before, whose screw seat it has)",
        note=f"{TASK}: u {g['at_N_MPa'][0][1] / SA:.2f} at the design case, {g['at_N_MPa'][1][1] / SA:.2f} if every shot pulled 5050 N (Goodman, shown as u times 338 MPa)")
@@ -125,6 +158,15 @@ def rows():
     point("tensioner_low_edge_fatigue", ["shots", "eq_MPa"], ["shots", "Ts_N"], check="the bar's worst place away from the knob, fatigue over 25 000 shots, every swing counted",
           tag=f"simulated ({how.replace('29 dry fires, nine in ten are lower', '30 shots')}; two meshes, u {two(sh['u_two_meshes'])})",
           note=f"{TASK}: u {sh['u']:.2f} at 1520 N, {sh['u_frequencies_3pct_off']:.2f} with the arm's frequencies 3 % off (0.66 and 0.71 on the bar before); shown as u times 338 MPa")
+
+    w, sw = jt["screw"], jt["screw_swing"]
+    u5 = w["at_N_MPa"][1][1] / SCREW_SY
+    on("knob_screw_b_core", "screw",
+       tag=f"simulated (contact solves of the new bar with knob and screw, play 0.02, clamp about 4.2 kN and friction 0.2 assumed; one screw mesh, its worst node, the sharp corner under the head, four solves: {' / '.join(f'{v:.0f}' for v in w['dry_MPa'].values())} MPa)",
+       note=f"{TASK}: u {u5:.2f} at 5050 N, 0.57 on the bar before, which bent the screw less. That node is a sharp corner of the model, its value changes with the mesh; averaged over the worst element {w['highest_element_mean_MPa']['dry']:.0f} MPa, u {w['highest_element_mean_MPa']['dry'] / SCREW_SY:.2f}. In the shot's own solve {w['shot_1520N_MPa']:.0f} MPa, u {w['shot_1520N_MPa'] / SCREW_SY:.2f}, under the line. The model's thread is glued and its hex socket left out (KNOB-B-CHECK)")
+    by["knob_screw_b_fatigue"].update(k=round(sw["half_swing_MPa"] / sw["Ts_N"], 9), source_file=SRC, source_key="joint.screw_swing.half_swing_MPa / joint.screw_swing.Ts_N",
+        derive=dict(kind="json_point", stress=[SRC, ["joint", "screw_swing", "half_swing_MPa"]], load=[SRC, ["joint", "screw_swing", "Ts_N"]]),
+        note=f"{TASK}: half swing of nominal stress at 1520 N, ringing counted: {sw['this_bar_MPa']:.0f} MPa on the new bar (one density), {sw['bar_before_MPa']:.0f} on the bar before; the higher is shown. Nominal, as the limit is meant: the rolled thread's own notch is in it. Loosening over many shots is not solved")
 
     lip = J("docs/fe/stop_block/lip.json")["table"]
     for load in ("408", "600"):
@@ -146,6 +188,7 @@ def rows():
     for load in ("408", "600"):
         geo["rows"][f"sear_stop_block_strain_{load}"] = {"parts": part("StopBlock98A"), "basis": "landing face 3.35 x 8.1 mm flat plus the rounds, unchanged by the lip STOP-LIP-CAD added on the block's back (sketch Sketch_Block); solved in docs/cad/CAD-RESYNC-TRIM/block_strain.json, checked against docs/fe/stop_block/lip.json"}
     W(GEOM, geo)
+    assert {"knob_screw_b_core", "knob_screw_b_fatigue"} <= set(geo["rows"])
     print(json.dumps(tab), {k: (by[k]["k"], by[k].get("offset")) for k in by if k.startswith("tensioner_") and by[k]["active"]})
     print("rows on an older save:", [k for k, v in geo["rows"].items() if any(F.get(p["cad"], {}).get("sha256") != p["sha256"] for p in v["parts"])])
 
