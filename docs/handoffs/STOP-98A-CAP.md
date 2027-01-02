@@ -12,7 +12,7 @@ Status: ready. His CAD, the limits and `rows.json` are unchanged.
 Check first: the coupon-to-rubber conversion (below), and the 65 line.
 
 ## Numbers
-E_c = what the bench coupon reads at 20 %, dry. All block rows: @@MESH@@
+E_c = what the bench coupon reads at 20 %, dry. All block rows: friction 0.3 and a measured printed-95A squeeze curve scaled to the reading (`assumed`), 10 700 nodes; a finer mesh (`finer`) gives the same squash within 1 %. Lip with friction 0.15, other rubbers and frictions: one density.
 
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
