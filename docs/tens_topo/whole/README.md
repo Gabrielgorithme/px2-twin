@@ -63,3 +63,11 @@ The shape in `local/own.stl` was run with 0.1 mm over the plates; `wholeopt.py` 
 4. `judge contact bridge`, `judge ring bridge`, then `ringpost` and `shot`; each also with `bridge_fine`. `whole.gaps bridge`, `mill bridge`.
 
 Trials: a larger round at the corner (12.5) is worse, its lower edge rings higher; a smaller one (9.3) moves it to the top edge. A bevel under 0.95 there makes a sharp spot. Do not run two trials of one name, nor name one with `z` first (the ringing tool reads `_z` as a height).
+
+## The knob hole's upper edge (2 January, the last check before his CAD)
+1. **Final file:** `python -m docs.tens_topo.whole.holeround docs/tens_topo/result/Tensioner_bridge.step 6 2.5 final` -> `../result/Tensioner_final.step` and `final_frame_B.step`. The solid he approved, with both knob holes flared: R6 over the top 2.5 mm, 0.55 wider at the top, in place of the 0.6 bevel. Everything else within 0.01 mm.
+2. **Do not draw `bridge` again for this.** `tipkept solid bridge` run today gives arms up to 0.17 mm off the approved file, cause not found: the STEP is the master. The trials with a wider tip (`bw115`, `bw130`) carry that difference too.
+3. **How the edge is judged:** `judge tip [<shape>[~r<R>[h<from the top>]]@]<solved contact>:<mm>[:<deg>]`. Arm cut 16.5 mm behind the knob, knob, screw and the real 5050 N whole. It gives KNOB-B-MESH's settled values back on today's bar (250 / 256 MPa at 0.41 / 0.13 mm against 250 to 253 / 258 to 261).
+   `judge edge` (that study's small cut-out) does not work here: bar and knob are both held by the whole solve's movement, and 3 um of difference between its meshes moves the stress by 25 %.
+   With <deg> only that flank is fine: read nothing on the other one.
+4. What the spot is: the arm bends, so the metal beside the hole is stretched, most at the top; where the knob's pressure on the wall ends, a thin line adds to it.
