@@ -1,10 +1,10 @@
-# BAR-NECK: the cable bar's neck drawn as one clean shape, waiting for Gabriel's yes
+# BAR-NECK: the cable bar's neck drawn as one clean shape, approved by Gabriel
 
-## Result (session 1, 2027-01-02)
-Status: needs_human (his yes on `docs/cards/BAR-NECK_neck.png`; BAR-FLARE-CAD then builds it).
+## Result (session 2, 2027-01-02)
+Status: ready. Gabriel said yes on `docs/cards/BAR-NECK_neck.png` ("Yes, put it in"); BAR-FLARE-CAD builds it. Shape and numbers are those of session 1.
 - **Ledge and hollow are gone.** The mount's underside runs on as flat, R3.5, 42 degree ramp, R12, flat; the side outline and both edge breaks run through. Redrawn in the arms' own surfaces: nothing stuck on, filled or cut.
 - **Cause:** the optimised underside sat up to 0.8 mm above the mount's own line just ahead of the joint.
-- **Seam check** `tools/seam_check.py` (23 s a part): finds the 0.26 mm ledge at part x 25 in `Tensioner_final.step`, no ledge on the new bar. It still names 2 small kinks (20 degrees, 1.4 mm) where two bevels of his own mount meet, part x 17.9: on the old bar too, left as they are.
+- **Seam check** `tools/seam_check.py` (23 s a part, 62 s with the PC busy; run again in session 2, same answer): finds the 0.26 mm ledge at part x 25 in `Tensioner_final.step`, no ledge on the new bar. It still names 2 small kinks (20 degrees, 1.4 mm) where two bevels of his own mount meet, part x 17.9: on the old bar too, left as they are.
 - **Nothing else moved:** 0.012 mm at most outside the neck. In it up to 0.79 mm, that is the ledge and hollow.
 - **Corner with ringing u 0.837 / 0.808** on two meshes (was 0.852 / 0.843, limit here 0.87). Frequencies 3 % off: 0.914 / 0.909 (was 0.899 / 0.896), under yield, told here because it went up.
 - **Plate:** gap 0.300 to 0.316 mm along the whole edge; two sizes of `Sketch13` change. Its edge u 0.59, as before.
@@ -49,9 +49,8 @@ Milling: along the underside R3.5 is an outside round and R12 a hollow one; the 
 - 2027-01-02 Decided: no separate contact solve at 5050 N; why: the ringing model glues the knob on, and on the approved bar its plain 5050 N answer at the neck is within 3 to 5 % of the contact solve (348 against 358 MPa on top, 246 against 237 below; `judge.json` bridge).
 - 2027-01-02 Decided: nothing registered in `manifest.d`; why: it feeds the twin's pictures, and this shape is not in the twin yet.
 
-## Next steps
-1. His answer. Yes: BAR-FLARE-CAD takes the section above. No: sizes are in `LINE` and `NECK` of `docs/tens_topo/whole/neck.py`, commands in `docs/tens_topo/whole/README.md`.
-2. If KNOB-ON-FLARE names another flare: `python -m docs.tens_topo.whole.neck flare=<R>,<height>`; `Skin_Arms_neck.step` doesn't change.
+- 2027-01-02 Gabriel: yes to the new underside and to the middle plate's edge that follows it. The neck goes into his CAD in BAR-FLARE-CAD, not here: its spec step 4 holds the edit.
 
-## Open for Gabriel
-Are you okay for changing the cable bar's underside (and the middle plate's edge that follows it), so the chopped step is gone? Picture: `docs/cards/BAR-NECK_neck.png`.
+## Next steps
+1. BAR-FLARE-CAD takes "How to build it in SolidWorks" above.
+2. KNOB-ON-FLARE was not finished at this handover. If it names another flare: `python -m docs.tens_topo.whole.neck flare=<R>,<height>`, and the mount's corner once more (0.87 or under); `Skin_Arms_neck.step` doesn't change.
