@@ -183,21 +183,22 @@ def edge(spec):
 
 
 # ---- the same edge on the whole tip: one cut through the arm, so that the pull through the hole is the real one whatever the driver's mesh
-YC = 22.0
+YC, PADZ = 22.0, 9.03                                         # a filling that starts on the bottom face itself does not join
 
 
-def tip_geometry(gmsh, shape, sha="", mouth=0.0, **g):
-    """mouth: radius of a round on the hole's upper edge, instead of the 0.6 bevel."""
+def tip_geometry(gmsh, shape, sha="", mouth=0.0, flare=0.0, pad=0.0, **g):
+    """mouth: radius of a round on the hole's upper edge, instead of the 0.6 bevel, starting `flare` under the top (its own radius if not said; less: a flare); pad: the hollows underneath filled this far from the hole's axis, up to z 16."""
     from docs.dryfire.knob_b import model as K
     occ = gmsh.model.occ
 
     def bar(q):
         w = occ.intersect(half(q, shape), [(3, occ.addBox(-260, YC, 0, 100, 60, 40))])[0]
+        if pad:
+            w = occ.fuse(w, [(3, occ.addCylinder(*K.S, PADZ, 0, 0, 16 - PADZ, pad))])[0]
         if mouth:
-            r, z = K.PICK["spig"] + K.PICK["gap"] + mouth, K.Z1 - mouth
-            off = occ.cut([(3, occ.addCylinder(*K.S, z, 0, 0, mouth + 1, r))], [(3, occ.addTorus(*K.S, z, r, mouth))])[0]
-            inner = [e for e in off if occ.getBoundingBox(*e)[2] < z + 0.01 or len(off) == 1]
-            w = occ.cut(w, inner)[0]
+            r, z = K.PICK["spig"] + K.PICK["gap"] + mouth, K.Z1 - (flare or mouth)
+            at = lambda q: r - np.sqrt(max(mouth**2 - min(q - z, mouth) ** 2, 0))  # noqa: E731
+            w = occ.cut(w, occ.cut([(3, occ.addCylinder(*K.S, z, 0, 0, K.Z1 - z + 0.2, at(K.Z1 + 0.2)))], [(3, occ.addTorus(*K.S, z, r, mouth))])[0])[0]
         return K.M.one(w, "tip")
     old, K.M.bar = K.M.bar, bar
     try:
@@ -222,16 +223,22 @@ def tip(spec):
     from tools import fe
     name, h, *at = spec.split(":")
     shape, _, name = name.rpartition("@")                       # a trial that differs only round the knob may hang on the finished shape's solve
-    shape, _, mouth = shape.partition("~r")
+    shape, _, mouth = shape.partition("~r")                     # ~r1.2, ~r6h2.5 or ~p10.9: a trial change drawn here, not in the STEP
+    mouth, _, deep = mouth.partition("h")
+    shape, _, pad = shape.partition("~p")
     h, shape = float(h), shape or name.removesuffix("_fine").removesuffix("_wall").removesuffix("_spot")
     key = json.loads(K.OUT.read_text(encoding="utf-8"))["P"]["key"] if name == "today" else json.loads(OUT.read_text(encoding="utf-8"))["contact"][name]["key"]
-    c, e = K.case("P"), E.case("small_dry", h, float(at[0]) if at else None)
-    c["name"] = f"TTT_{shape}{mouth and '_r' + mouth.replace('.', 'p')}_{name}_{int(h * 1000)}" + (f"_a{at[0]}" if at else "")
-    c["geometry"] = {"py": "docs.tens_topo.judge:tip_geometry", "cache_tag": "t1", "args": dict(c["geometry"]["args"], shape=shape, sha=sha(shape), **({"mouth": float(mouth)} if mouth else {}))}
+    old, E.ZE = E.ZE, K.Z1 - float(deep or mouth) if mouth else E.ZE     # fine where the hole's wall ends
+    try:
+        c, e = K.case("P"), E.case("small_dry", h, float(at[0]) if at else None)
+    finally:
+        E.ZE = old
+    c["name"] = f"TTT_{shape}{mouth and '_r' + (mouth + 'h' * bool(deep) + deep).replace('.', 'p')}{pad and '_p' + pad.replace('.', 'p')}_{name}_{int(h * 1000)}" + (f"_a{at[0]}" if at else "")
+    c["geometry"] = {"py": "docs.tens_topo.judge:tip_geometry", "cache_tag": "t1", "args": dict(c["geometry"]["args"], shape=shape, sha=sha(shape), **({"mouth": float(mouth)} if mouth else {}), **({"flare": float(deep)} if deep else {}), **({"pad": float(pad)} if pad else {}))}
     c["fix"] = [fe.fix_field(fe.plane("y", YC, body=0), key, body=0)]
     c["fields"], c["refine"] = c["fields"] + e["fields"], e["refine"]
     r = fe.solve(c, where="winder", timeout_s=3000, quiet=True)
-    row = dict(key=r["key"], driver=key, nodes=r["n_nodes"], equilibrium_error_pct=r["reaction_audit"].get("equilibrium_error_pct"), warnings=r["warnings"], **E.read(r["key"]), whole_mouth=mouth_peak(r["key"]))
+    row = dict(key=r["key"], driver=key, nodes=r["n_nodes"], equilibrium_error_pct=r["reaction_audit"].get("equilibrium_error_pct"), warnings=r["warnings"], **({} if mouth else E.read(r["key"])), whole_mouth=mouth_peak(r["key"]))      # E.read samples round the sharp edge: gone with a round
     save("tip", spec, row)
     print(spec, json.dumps(row, default=float), flush=True)
 
