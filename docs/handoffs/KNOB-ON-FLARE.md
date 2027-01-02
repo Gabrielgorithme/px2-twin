@@ -19,7 +19,10 @@ Auditor first: `root` and `ring` in `knobflare.json`, then the 297.9 deg row bel
 | Same, floor 16.6 | 470 | 1.02 | simulated, one density |
 | **Root R0.6, longer flare, floor 19.0, 0.02, 4.2 kN** | **411 / 414 full, 407 / 406 cut-out** | **0.90** | simulated, three densities |
 | Root R0.5 (tolerance's end) | 422 / 422 cut-out | 0.92 | simulated, two densities |
-@@FITS@@
+| Root R0.6, floor 19.0, other ends of the fit: play 0.02 with 2.8 kN; play 0.002 with 4.2 kN | 392; 389 | 0.85 | simulated, one density |
+| Root R0.6, hole's worst fit (16.6, 0.002, 2.8 kN) | 361 | 0.79 | simulated, one density |
+| Root R0.6, knob's worst fit, 5050 N | 392 | 0.85 | simulated, one density |
+| Root R0.6, 25 000 shots with ringing (2070 N), of 338 | half swing 25, mean 193 | 0.46 | simulated, one density |
 | Hole's edge, longer flare, worst fit (16.6, 0.002, 2.8 kN), R0.4 -> R0.6 | 438, 441 / 434 -> 438 | 0.94 to 0.96 | simulated, two densities |
 | Hole's edge with the knob's worst fit, old -> longer flare | 413 to 415 -> 385 to 389 | 0.90 -> 0.85 | simulated, two densities |
 | Spigot's wall where the flare starts, play 0.002, longer flare | 386 / 320 | 0.84 | simulated, two densities, one contact node |
@@ -32,6 +35,8 @@ Auditor first: `root` and `ring` in `knobflare.json`, then the 297.9 deg row bel
 **Fit his build sheet allows** (`BUILD_STRINGS.md` section 4): floor D16.6 to 19.0, play 0 to 0.02 on the diameter, 4 N·m = 2.8 to 4.2 kN. The two ends are opposite: a tight spigot with a weak screw is worst for the hole, 0.02 with a strong screw worst for the knob. CAD read by hash: Tensioner 6bccc96a, CableKnob eae1b5c2, as recorded.
 
 **One row to read with care:** in the two solves that mesh the hole's *other* flank finely, one node at 297.9 deg reads 448 / 450 MPa (u 0.98). Its neighbours are 0.46 mm off there. Where they are 0.1 mm off (four solves of the same STEP) the same spot reads 403 to 409, and the flank's highest is 432 to 441. So 0.96 stands.
+
+**Not solved:** R0.4 at the knob's easier fits with a fine root (read on the coarse mesh only, in `knobflare.json` `knob`); R0.6 on floor 16.6 with the strong screw (with R0.4 it reads 6 % under floor 19.0).
 
 ## Decisions
 - 2027-01-02 Decided: R10 over 3.5 stays; an in-between flare was not solved again: BAR-TOP-LOAD's R8 over 3.2 gave the hole 462 against 443 (467 old), and R0.6 needs the wide mouth. A wider mouth (R7 over 3.5) with R0.8 was started and dropped: the knob at 0.90 no longer governs.
