@@ -26,6 +26,8 @@ SOLVED_2027 = {"Tensioner#1", "CableKnob#1", "CableKnob#2"}
 SOLVED_TRIM = {"SliderBody_MidPlate2#1", "SliderBody_MidPlate2#2"}
 # CAD-RESYNC-REAR: SCREW-HEADS-CAD's sunk screws
 SOLVED_REAR = {"RiserLeft#1", "RiserRight#1", "FrontLimbHolder#1", "FrontLimbHolder#2", "RearLimbHolder#1", "RearLimbHolder#2", "SliderBody_OutPlateV2#1", "MirrorSliderBody_OutPlateV2#1"}
+# CAD-RESYNC-BAR: TENS-BAR-CAD's bar
+SOLVED_BAR = {"Tensioner#1"}
 
 
 def test_every_field_is_a_solve_of_the_part_shown():
@@ -41,17 +43,18 @@ def test_the_exceptions_are_todays_and_marked_on_the_page():
 
 
 @pytest.mark.parametrize("mesh_set, changed, marks_due", [
-    ("px2_2027-01-01_trim", SOLVED_REAR, set(OLDER)),
-    ("px2_2027-01-01", SOLVED_TRIM | SOLVED_REAR, set(OLDER)),
-    ("px2_2026-12-30", SOLVED_2027 | SOLVED_TRIM | SOLVED_REAR, set(OLDER)),
-    ("px2_2026-12-29", SOLVED_1230 | SOLVED_2027 | SOLVED_TRIM | SOLVED_REAR, set(OLDER)),
-    ("px2_2026-12-27", SOLVED_1229 | SOLVED_2027 | SOLVED_TRIM | SOLVED_REAR, set(OLDER)),
-    ("px2_2026-12-22", SOLVED_1229 | SOLVED_2027 | SOLVED_TRIM | SOLVED_REAR, set(OLDER)),
-    ("px2_2026-12-21", SOLVED_1229 | SOLVED_2027 | {"TriggerReleaseBlock#1"} | SOLVED_TRIM | SOLVED_REAR, set(OLDER)),
+    ("px2_2027-01-01_rear", SOLVED_BAR, set(OLDER)),
+    ("px2_2027-01-01_trim", SOLVED_REAR | SOLVED_BAR, set(OLDER)),
+    ("px2_2027-01-01", SOLVED_TRIM | SOLVED_REAR | SOLVED_BAR, set(OLDER)),
+    ("px2_2026-12-30", SOLVED_2027 | SOLVED_TRIM | SOLVED_REAR | SOLVED_BAR, set(OLDER)),
+    ("px2_2026-12-29", SOLVED_1230 | SOLVED_2027 | SOLVED_TRIM | SOLVED_REAR | SOLVED_BAR, set(OLDER)),
+    ("px2_2026-12-27", SOLVED_1229 | SOLVED_2027 | SOLVED_TRIM | SOLVED_REAR | SOLVED_BAR, set(OLDER)),
+    ("px2_2026-12-22", SOLVED_1229 | SOLVED_2027 | SOLVED_TRIM | SOLVED_REAR | SOLVED_BAR, set(OLDER)),
+    ("px2_2026-12-21", SOLVED_1229 | SOLVED_2027 | {"TriggerReleaseBlock#1"} | SOLVED_TRIM | SOLVED_REAR | SOLVED_BAR, set(OLDER)),
 ])
 def test_a_resync_that_changes_a_part_is_caught(mesh_set, changed, marks_due):
     """An earlier mesh set stands in for a changed CAD: exactly the parts solved again since are named, and no part the CAD left
-    alone. 2027-01-01_trim: the riser halves, limb holders and outer plates with sunk screws; 2027-01-01: also the middle plates trimmed that day; 12-30: also the cable mount of 2027-01-01; 12-29: also the two parts saved 12-30 (three with the right half); 12-27 and 12-22: the bow of 12-29; 12-21: also the release block, edited 12-22. A field marked older is back on its own shape in the set it was solved on,
+    alone. 2027-01-01_rear: the cable bar of 2027-01-02, in every earlier set too; 2027-01-01_trim: the riser halves, limb holders and outer plates with sunk screws; 2027-01-01: also the middle plates trimmed that day; 12-30: also the cable mount of 2027-01-01; 12-29: also the two parts saved 12-30 (three with the right half); 12-27 and 12-22: the bow of 12-29; 12-21: also the release block, edited 12-22. A field marked older is back on its own shape in the set it was solved on,
     so its mark is refused there."""
     bad = F.check(mesh_set)
     named = {b.split(" / ")[0] for b in bad if "is of an older shape" in b}
