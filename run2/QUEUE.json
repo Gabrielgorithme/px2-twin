@@ -862,6 +862,31 @@
    "mem_class": "heavy",
    "test_budget_min": 10,
    "audit": "full"
+  },
+  {
+   "id": "BAR-TOP-LOAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 73,
+   "deps": [
+    "TENS-TOPO"
+   ],
+   "dep_reason": {
+    "TENS-TOPO": "the final bar and its tip model"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The new cable bar's knob hole at the strongest dry fire, before he mills it",
+   "spec": "run2/specs/BAR-TOP-LOAD.md",
+   "acceptance": [
+    "The hole's upper edge on Tensioner_final.step solved at 5350 N with the least favourable knob size and play, two meshes, beside 5050 N with the fit used so far.",
+    "Worst u against yield stated; above 0.96 handed to the coordinator with the cause and a solved cure; no limit, visible shape or CAD changed.",
+    "The knob screw's shot fatigue and nominal dry fire on the new bar, old against new."
+   ],
+   "est_h": 1.5,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "full"
   }
  ]
 }
