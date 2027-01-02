@@ -2,13 +2,12 @@
 
 30 December 2026. Your CAD as saved today.
 
-**Nothing waits for another study.** 37 of the 65 pieces can be cut now. 28 wait: 26 for something you measure, 2 for something you buy. The sunk screw heads are in the CAD since 1 January.
+36 of the 65 pieces can be cut now. 29 wait: 26 for something you measure, 2 for something you buy, and the new Tensioner for a last check of ours and a thicker plate (2 January). The sunk screw heads are in the CAD since 1 January.
 
 ## Ready
 **Bow**
 - Riser halves (they carry the limbs) and the clamp that joins them. Their four front edge holes are M3 now (drill 2.5), not M4
 - Rear limb holders (they press the limb roots down), once you have the 12 mm plate. The 10 mm pin hole only together with the riser
-- Tensioner (cable mount at the front)
 - Bolt guide (rail under the bolt). Cut it after the middle body plates
 - Lever arms, the lever's middle arms, its hand bar
 - Bolt hold arm and its bent bracket
@@ -31,6 +30,9 @@
 | Squeeze one printed limb cushion, read the push | an evening | the front limb holders, and the limb posts (posts the limbs press on) |
 | Mill one 5.03 hole in scrap | same evening | the limb posts |
 | Make and stretch both cables, measure them | an evening | the two cable knobs |
+
+## Waiting for us
+- **Tensioner** (cable bar, new shape in the CAD since 2 January). We still check the edge of its knob holes at the strongest dry fire. It also needs plate over 15 mm: see its row.
 
 ## Waiting for a parcel
 - **Sliding tape** (Tyma): then the carriage spacer, cut to what you measure.
@@ -86,7 +88,7 @@ Nothing else to decide.
 | Lower limb posts | `BottomCylLimbRetainer` a2e00513 | 2 | 6061, 25 | 2 each* | 0.74, dry fire, 1540 N | - | same; not the same part as the upper | **wait: measurement** | same two |
 | Limb tip clamps, left | `LimbClamp` fee4c49b | 2 | 7075, 20 x 20 x 35 block | 2 + drill press | 0.66, shot and dry fire; small dent in a dry fire accepted | - | pocket 17 deep with 12 of flute: 0.5 steps; axle hole to a hand fit on the axle | **wait: measurement** | thickness and width of the four limbs near the tip, 5 minutes |
 | Limb tip clamps, right | `MirrorLimbClamp` c36a9ba1<br>`MirrorLimbClamp1` a4b3957a (only its colour changed, 2027-01-01) | 2 | same | 2 + drill press | same | - | same. One of the two files sits in the folder `SDSliderTest` | **wait: measurement** | same |
-| Tensioner (cable mount at the front) | `Tensioner` b31c12b5 (knob hole and screw seat changed 2027-01-01) | 1 | 7075, 15 (part 14.0) | 2 | 0.78, dry fire, knob hole's edge (one rough-mesh point, 0.57 on finer ones: KNOB-B-MESH); its hidden low edge reads higher when it rings (Known and left as is) | - | hollow from below with the 3 mm ball; low edges with the 45 degree mill. Knob holes Ø13 x 5.6 from above, 90 degree seat Ø13.6 from below: mill them before the knobs | **ready** | - |
+| Tensioner (cable bar) | `Tensioner` 6bccc96a (new shape, 2027-01-02) | 1 | 7075, **16 or more** (part 14.99: 15 leaves nothing to skim) | 2, side hole on the drill press | 0.91, dry fire, upper edge of the knob holes, three meshes, accepted by you 2 January for this shape; corner at the mount 0.86 ringing; shots 0.49 | - | cutters, order and holding: `MACHINING_NOTES.md`, "The cable bar". Mill it before the knobs | **wait: our check** | knob hole's edge at the strongest dry fire and the loosest knob fit (BAR-TOP-LOAD); then a plate of 16 or more |
 | Cable knobs (cables hook on them) | `CableKnob` eae1b5c2 (new knob, 2027-01-01) | 2 | 7075, 12 (part 9.9) | 2 each* | 0.80, dry fire, largest knob, 0.02 play | - | seven sizes, Ø19.6 to 22.0; same size both sides; spigot cut to its own hole, 0.02 of play at most | **wait: measurement** | length of your two cables, made and stretched; an evening |
 | Cams | `LeftCam` abcaf9cf<br>`MirrorLeftCam` d41a0e8d | 2 | 7075, 10 | 2 each | shot: string post 0.74 with every swing counted (margin 1.35), 0.68 with one pull; dry fire 1.30 to 1.65: small permanent mark, accepted | - | your D6 R1.5 T-cutter, 3 mm ball, r 0.75 / 0.5 / 0.2 mills. Dot 4.0 x 0.6 on the string side | **ready** | cut last. Your word on the string post first, see the cam line |
 
@@ -126,7 +128,7 @@ All the handle's metal and reamed parts also need its bought pins on the table. 
 
 ## Your bench list
 - [ ] Limbs, near the tip: thickness, width. Pocket = thickness + 0.05 to 0.10, width + 0.10. Their edges must be round (R2.5).
-- [ ] Plates in your box: thickness of each. The carriage needs 6.10 or more, the Tensioner 14.0 plus a skim on both sides, out of your 15.
+- [ ] Plates in your box: thickness of each. The carriage needs 6.10 or more, the Tensioner 16 or more (it is 14.99 tall since 2 January).
 - [ ] Nut's catch: `docs/trigger_hw/bench_sheet.md` part 1, step 4. K is the hex key's true size. K - 3.59 goes in, K - 3.49 doesn't.
 - [ ] Cutter's nut: outside width. 19 or less: go. More: say so before the grip halves.
 - [ ] Coupon: bench sheet part 1. Spacings within 0.03.
@@ -137,8 +139,8 @@ All the handle's metal and reamed parts also need its bought pins on the table. 
 - [ ] Is the r 0.75 corner mill in your drawer, with 3.9 of flute? You named it on 21 December, the library copy doesn't have it.
 
 ## Known and left as is
-- **Tensioner's low edge, dry fire:** 0.88 of yield with ringing on knob B's bar, 1.02 if it rings 3 % faster (the bar before read 1.00 and 1.22 in the same runs). At worst a hidden mark, no bend (simulated; KNOB-B-CHECK).
-- **Tensioner's underside** may lightly touch the body plate in a dry fire: it sinks 0.31 to 0.36, the gap is 0.30 (simulated).
+- **Tensioner, dry fire:** the upper edge of the knob holes, hidden under the knobs, reaches 0.91 of yield, about 0.96 at the cable band's top (scaled, not solved). You accepted it on 2 January. The corner at the mount reads 0.86 ringing, 0.90 if it rings 3 % off. No bend (simulated; `docs/handoffs/TENS-TOPO.md`).
+- **Tensioner's underside** may lightly touch the body plates in a dry fire: the old bar sank 0.31 to 0.36 there. The new one has 0.27 to 0.31 of room over the plates as the slide moves; its own sink there was not read (simulated).
 - **Cams, dry fire:** a small permanent mark at both posts, accepted. No bolts under 170 grains.
 - **Cam bearing:** 1.04 of its rating at the hardest shot (simulated load on a catalogue figure), closed by you.
 - **Middle and outer plates:** in the hardest single dry fires of the simulated crowd they pass 0.85, and two pass 1.0: middle plates 1.02 (worst of 30), outer plates 1.06 (3 of 60 over 1.0). They would bend a little there. The rule judges nine in ten (simulated).
@@ -155,7 +157,8 @@ All the handle's metal and reamed parts also need its bought pins on the table. 
 ## Where the load levels come from
 | Part | Source |
 |---|---|
-| Cams, Tensioner's rows, riser, rear holder, clamps, carriage spacer | `px2_twin/effort/rows.json` at the design loads; `docs/handoffs/SHOT-SWING.md`, `SHOT-RING.md`, `CAD-RESYNC-RISER.md`, `BOW-EDITS-CAD.md` |
+| Tensioner (new shape) | `docs/handoffs/TENS-TOPO.md` |
+| Cams, riser, rear holder, clamps, carriage spacer | `px2_twin/effort/rows.json` at the design loads; `docs/handoffs/SHOT-SWING.md`, `SHOT-RING.md`, `CAD-RESYNC-RISER.md`, `BOW-EDITS-CAD.md` |
 | Release block, trigger halves | `data/fe_fields/manifest.d/TRIGGER-FIELD.json`, `BOW-FIELDS.json` |
 | Sear | `docs/handoffs/SMALL-PARTS.md` |
 | Bushes | `data/fe_fields/manifest.d/CAD-RESYNC-BOW.json` |
