@@ -1,4 +1,4 @@
-"""PLATE-BAR-FIT: least gap between the cable bar and the middle plates' top edge, both sides, before and after the trim -> gap.json (from slice.py's cuts).
+"""PLATE-BAR-FIT: least gap between the cable bar and the middle plates' top edge, both sides, before and after the redraw -> gap.json (from slice.py's cuts).
 The plate is 2 mm thick there, |y| 5.5 to 7.5, with straight walls: gap to its outline, and sideways to its faces. Negative = depth inside the plate."""
 import json
 from pathlib import Path
@@ -32,5 +32,9 @@ for n in ("before", "after"):
         k = g[m].argmin()
         out[f"{n}, {side}"] = {"least": round(float(g[m][k]), 3), "at_B": B[m][k].round(2).tolist(),
                                "by x": {f"{a} to {b}": round(float(g[m & (B[:, 0] >= a) & (B[:, 0] < b)].min()), 3) for a, b in ((-249, -230), (-230, -227), (-227, -222.6), (-222.6, -210), (-210, -199))}}
+    q = Q[(Q[:, 0] > -247) & (Q[:, 0] < -211)][::10]                                  # the widest place: from the plate's edge to the bar, within its 2 mm
+    w = cKDTree(B[(dy == 0) & (B[:, 1] > 0)][:, [0, 2]]).query(q)[0]
+    wide = q[w > 0.35]
+    out[f"{n}, widest"] = {"gap": round(float(w.max()), 3), "at_Bx_Bz": q[w.argmax()].round(2).tolist(), "over 0.35, Bx": [round(float(wide[:, 0].min()), 1), round(float(wide[:, 0].max()), 1)]}
 print(json.dumps(out, indent=1))
 (HERE / "gap.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")

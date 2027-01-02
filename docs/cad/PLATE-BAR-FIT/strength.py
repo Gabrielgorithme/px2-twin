@@ -50,7 +50,7 @@ def case(kind, tag):
         fix = [fe.fix([bore(x) for x in (*LATCH, H.LEVER_C)])]
     if fine:
         refine = [dict(q, h=0.24) if q["h"] == 0.35 else q for q in refine]        # the trimmed edge only
-    return dict(name=f"platebar_{kind}_{tag}" + "_fine" * fine, geometry={"py": "docs.cad.PLATE-BAR-FIT.strength:plate", "cache_tag": "b1", "args": {"step": f"plate_{tag}.step"}},
+    return dict(name=f"platebar_{kind}_{tag}" + "_fine" * fine, geometry={"py": "docs.cad.PLATE-BAR-FIT.strength:plate", "cache_tag": "b1" if tag == "before" else "redraw", "args": {"step": f"plate_{tag}.step"}},
                 material="7075-T6", allowable=ALLOW, converge=False, h=1.6, refine=refine, fix=fix, loads=loads)
 
 

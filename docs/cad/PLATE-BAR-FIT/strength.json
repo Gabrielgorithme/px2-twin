@@ -44,44 +44,44 @@
   "warnings": []
  },
  "latched after": {
-  "fe_key": "f84c1c22ff210bda",
+  "fe_key": "d20b992645c0ca64",
   "the trimmed edge": {
-   "MPa": 209.9,
-   "u": 0.621,
+   "MPa": 198.4,
+   "u": 0.587,
    "at_B": [
-    -226.23,
-    5.97,
-    13.06
+    -226.19,
+    6.31,
+    13.25
    ]
   },
   "stop pin's hole under it": {
-   "MPa": 134.4,
-   "u": 0.398,
+   "MPa": 132.7,
+   "u": 0.393,
    "at_B": [
-    -215.88,
-    5.62,
-    14.19
+    -216.0,
+    5.5,
+    14.2
    ]
   },
   "rear of the plate, outside the pin holes": {
-   "MPa": 209.9,
-   "u": 0.621,
+   "MPa": 198.4,
+   "u": 0.587,
    "at_B": [
-    -226.23,
-    5.97,
-    13.06
+    -226.19,
+    6.31,
+    13.25
    ]
   },
   "pin holes": {
-   "MPa": 205.1,
-   "u": 0.607,
+   "MPa": 204.9,
+   "u": 0.606,
    "at_B": [
     -195.04,
     5.5,
     11.04
    ]
   },
-  "nodes": 138728,
+  "nodes": 139695,
   "equilibrium_ok": true,
   "warnings": []
  },
@@ -128,28 +128,28 @@
   "warnings": []
  },
  "lever after": {
-  "fe_key": "509452d1e7095cb7",
+  "fe_key": "66a9cb18b3671079",
   "the trimmed edge": {
-   "MPa": 33.5,
-   "u": 0.099,
+   "MPa": 32.7,
+   "u": 0.097,
    "at_B": [
-    -224.76,
-    6.71,
-    13.71
+    -224.57,
+    7.13,
+    13.91
    ]
   },
   "stop pin's hole under it": {
-   "MPa": 45.8,
-   "u": 0.136,
+   "MPa": 44.6,
+   "u": 0.132,
    "at_B": [
-    -216.0,
-    6.33,
-    14.2
+    -216.1,
+    6.75,
+    14.19
    ]
   },
   "rear of the plate, outside the pin holes": {
-   "MPa": 65.7,
-   "u": 0.194,
+   "MPa": 64.4,
+   "u": 0.191,
    "at_B": [
     -224.64,
     6.47,
@@ -161,11 +161,11 @@
    "u": 0.32,
    "at_B": [
     -228.83,
-    7.5,
+    5.5,
     7.06
    ]
   },
-  "nodes": 138490,
+  "nodes": 139403,
   "equilibrium_ok": true,
   "warnings": []
  },
@@ -212,10 +212,10 @@
   "warnings": []
  },
  "carriage after": {
-  "fe_key": "916912b9dec93be9",
+  "fe_key": "af0909cdf5be0ecb",
   "the trimmed edge": {
-   "MPa": 5.4,
-   "u": 0.016,
+   "MPa": 5.1,
+   "u": 0.015,
    "at_B": [
     -211.66,
     7.21,
@@ -226,9 +226,9 @@
    "MPa": 4.3,
    "u": 0.013,
    "at_B": [
-    -215.19,
-    7.07,
-    12.61
+    -215.2,
+    6.9,
+    12.59
    ]
   },
   "rear of the plate, outside the pin holes": {
@@ -241,15 +241,15 @@
    ]
   },
   "pin holes": {
-   "MPa": 144.1,
-   "u": 0.426,
+   "MPa": 144.2,
+   "u": 0.427,
    "at_B": [
     -184.5,
     7.5,
     16.2
    ]
   },
-  "nodes": 145715,
+  "nodes": 146725,
   "equilibrium_ok": true,
   "warnings": []
  },
@@ -296,32 +296,32 @@
   "warnings": []
  },
  "latched fine after": {
-  "fe_key": "0c4495eac7c4d53d",
+  "fe_key": "76b00e9915c86fc9",
   "the trimmed edge": {
-   "MPa": 211.8,
-   "u": 0.627,
+   "MPa": 199.2,
+   "u": 0.589,
    "at_B": [
-    -226.38,
-    6.09,
-    13.04
+    -226.18,
+    6.12,
+    13.25
    ]
   },
   "stop pin's hole under it": {
-   "MPa": 139.0,
-   "u": 0.411,
+   "MPa": 136.4,
+   "u": 0.404,
    "at_B": [
-    -215.92,
-    5.69,
-    14.2
+    -216.28,
+    5.59,
+    12.24
    ]
   },
   "rear of the plate, outside the pin holes": {
-   "MPa": 211.8,
-   "u": 0.627,
+   "MPa": 199.2,
+   "u": 0.589,
    "at_B": [
-    -226.38,
-    6.09,
-    13.04
+    -226.18,
+    6.12,
+    13.25
    ]
   },
   "pin holes": {
@@ -333,7 +333,7 @@
     11.04
    ]
   },
-  "nodes": 183402,
+  "nodes": 185302,
   "equilibrium_ok": true,
   "warnings": []
  }
