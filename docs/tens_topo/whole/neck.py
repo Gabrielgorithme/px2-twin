@@ -24,11 +24,11 @@ TRIAL = B.G.REPO / "scratch/neck"
 # flat, top: heights; x0: where the first round leaves the mount's flat; r1, a, r2: first round, ramp's angle in degrees, second round
 LINE = dict(flat=13.5, top=17.9, x0=-226.81, r1=3.5, a=42.0, r2=12.0)
 SIDE = dict(x=-225.687, y=17.5, r=8.0)                            # the mount's side, the handle nose's round (+y hand)
-# joint: mount behind, neck ahead; core_x, core_y: the side view holds behind and between these (half width, from x -217 to -214 down to 7.5, where the arms' underside begins to rise); out_x, out_y: the arm is as approved ahead of and outside these; end: where the outline is the arm's again
+# joint: mount behind, neck ahead; core_x, core_y: the side view holds behind and between these (half width, from x -217 to -214 down to 7.5, where the arms' underside begins to rise); out_x, out_y: the arm is as approved ahead of and outside these; end: where the outline is the arm's again, left and right hand (the approved right hand has a flat and an R7.4 there, so its curve runs further; on the left, ending at -216.5 made R10.9 into R9.7 where the corner carries most: u 0.95 with frequencies 3 % off)
 # pull: how hard the underside is asked to lie as low as the arm's sweep or the side view, whichever is lower, between the two: metal at the corner that carries most
 # top: bevel as (in from the side, height)
 # turn: mm of outline over which they become the arm's round; flare: knob holes' hidden round as radius, from the top (KNOB-ON-FLARE names them)
-NECK = dict(joint=-224.5, core_x=-221.5, core_y=9.5, out_x=-212.5, out_y=17.0, end=-216.5, pull=5.0, top=(1.0, 1.0), turn=8.0, fine=4, flare=(10.0, 3.5), out="")
+NECK = dict(joint=-224.5, core_x=-221.5, core_y=9.5, out_x=-212.5, out_y=17.0, end=(-218.0, -216.5), pull=5.0, top=(1.0, 1.0), turn=8.0, fine=4, flare=(10.0, 3.5), out="")
 
 
 # the mount's own low bevel, read on the solid: way along the side from x -224.5, in from the side, height over the side view. It is still growing at the joint and runs on ahead of it; behind -0.1 only a smooth lead-in, cut away
@@ -145,12 +145,13 @@ def outline(p, hand, g):
     """The outline's points of one hand: the mount's round, then a curve that takes over its place, direction and curvature at the joint and the arm's at `end`. Points keep their x."""
     from scipy.interpolate import BPoly, CubicSpline
     y = hand * (p[:, 1] - B.YM)
-    k = np.flatnonzero((p[:, 0] > g["joint"] - 5) & (p[:, 0] < g["end"] + 4) & (y > 8) & (y < 19))
+    b = g["end"][hand < 0]
+    k = np.flatnonzero((p[:, 0] > g["joint"] - 5) & (p[:, 0] < b + 4) & (y > 8) & (y < 19))
     k = k[np.argsort(p[k, 0])]
     old = CubicSpline(p[k, 0], y[k])
     c = SIDE["y"] - B.YM                                         # both hands are measured from the bar's middle
     arc = lambda x: c - np.sqrt(SIDE["r"] ** 2 - (x - SIDE["x"]) ** 2)  # noqa: E731
-    a, b, h = g["joint"] + 0.3, g["end"], 1e-3
+    a, h = g["joint"] + 0.3, 1e-3
     d = lambda f, x: [float(f(x)), float((f(x + h) - f(x - h)) / 2 / h), float((f(x + h) - 2 * f(x) + f(x - h)) / h**2)]  # noqa: E731
     new = BPoly.from_derivatives([a, b], [d(arc, a), [float(old(b)), float(old(b, 1)), float(old(b, 2))]])
     q = p.copy()
@@ -175,7 +176,7 @@ def strips(r, ring, g, neck):
     """smooth.py's edge sections again with the new surfaces; in the neck the two breaks start as the mount's bevels."""
     p, e0 = ring["wall"][:, 0, :2].copy(), np.hypot(*(ring["hi"][:, 0, :2] - ring["wall"][:, 0, :2]).T)
     if neck:
-        e0[(p[:, 0] < g["end"] + 2) & (abs(p[:, 1]) > 8)] = 0.7
+        e0[(p[:, 0] < -214.5) & (abs(p[:, 1]) > 8)] = 0.7
         for h in (1, -1):
             p = outline(p, h, g)
     from scipy.interpolate import BSpline, PchipInterpolator
@@ -217,7 +218,7 @@ def strips(r, ring, g, neck):
     return rim
 
 
-def body(r, rims):
+def body(r, rims, plain=False):
     Sm.ocp()
     from nanocct import TopoDS
     from nanocct.BRepBuilderAPI import BRepBuilderAPI_MakeSolid, BRepBuilderAPI_Sewing
@@ -239,7 +240,7 @@ def body(r, rims):
     from nanocct.BRepPrimAPI import BRepPrimAPI_MakeCylinder
     from nanocct.gp import gp_Ax2, gp_Dir, gp_Pnt
     (x, z), r0 = B.CROSS                                         # the cross screw's hole reaches 0.16 past the joint
-    v = BRepAlgoAPI_Cut(v, BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(x, -30, z), gp_Dir(0, 1, 0)), r0, 60).Shape()).Shape()
+    v = v if plain else BRepAlgoAPI_Cut(v, BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(x, -30, z), gp_Dir(0, 1, 0)), r0, 60).Shape()).Shape()
     print("sewn: open edges", sew.NbFreeEdges(), "valid", BRepCheck_Analyzer(v).IsValid(), flush=True)
     return v
 
@@ -265,6 +266,8 @@ def main(**kw):
     np.savez(TRIAL / f"{name}.npz", **{f"{k}_{q}": r[k][q] for k in r for q in ("tx", "ty", "C", "G")}, **{f"rim_{k}": v for k, v in rims[0].items()})
     if kw.get("solid", 1) == 0:                                  # the drawing only: a few seconds
         return
+    if kw.get("plain"):                                          # the arms without any hole, for his CAD (docs/cad/BAR-NECK/arms.py)
+        return BRepTools.Write_s(body(r, rims, True), str(TRIAL / f"{name}_plain.brep"))
     v = body(r, rims)
     raw = TRIAL / f"{name}_raw.brep"
     BRepTools.Write_s(v, str(raw))

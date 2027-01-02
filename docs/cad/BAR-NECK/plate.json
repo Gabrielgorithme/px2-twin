@@ -1,0 +1,77 @@
+{
+ "gap": {
+  "_label": "computed from the STEP files, mm",
+  "left": {
+   "least": 0.3,
+   "most, x -246 to -212": 0.316,
+   "most at": [
+    -224.09,
+    7.25,
+    14.74
+   ],
+   "at": [
+    -212.88,
+    7.22,
+    17.9
+   ],
+   "points": 815
+  },
+  "right": {
+   "least": 0.3,
+   "most, x -246 to -212": 0.316,
+   "most at": [
+    -224.11,
+    -6.58,
+    14.72
+   ],
+   "at": [
+    -212.86,
+    -7.44,
+    17.9
+   ],
+   "points": 818
+  }
+ },
+ "sketch": {
+  "_": "Sketch13 of SliderBody_MidPlateV2: every size it has; only Bar_Ramp_A and Bar_Crown_R change",
+  "Gap": 0.3,
+  "Bar_Flat_H": 13.5,
+  "Bar_Top_H": 17.9,
+  "Bar_Round_R": 3.5,
+  "Bar_Round_Y": 9.1,
+  "Bar_Ramp_A": [
+   140.5,
+   138.0
+  ],
+  "Bar_Crown_R": [
+   4.5,
+   12.0
+  ],
+  "plate's edge, frame B x z": {
+   "centre_1": [
+    -226.787,
+    17.0
+   ],
+   "round_1": 3.8,
+   "ramp": [
+    [
+     -224.244,
+     14.176
+    ],
+    [
+     -223.779,
+     14.595
+    ]
+   ],
+   "centre_2": [
+    -215.95,
+    5.9
+   ],
+   "round_2": 11.7,
+   "end": [
+    -215.95,
+    17.6
+   ]
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "_label": "computed from the STEP file, mm",
+ "part's frame, x from to": [
+  21.8,
+  67.666
+ ],
+ "mm3": 17339.2,
+ "faces": 31,
+ "across the joint with his mount, x 21.8": {
+  "points": 99,
+  "direction off, worst, deg": 0.0,
+  "at y z, frame B": [
+   9.11,
+   22.39
+  ]
+ },
+ "off Tensioner_neck.step, holes left out, most": 0.01
+}
