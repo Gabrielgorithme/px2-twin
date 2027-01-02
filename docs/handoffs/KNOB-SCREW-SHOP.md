@@ -5,7 +5,7 @@ Status: ready. Nothing ordered, no sign-in, nothing sent to a shop. No CAD chang
 - **P59 is now [visseriefixations.fr TFHC06/010A10NOEF](https://www.visseriefixations.fr/vis-a-six-pans-creux/tete-fraisee-hexagonale-creuse/acier-10-9-noir/tfhc-m6x10-acier-10-9-noir-ef-din-7991.html)**: 10.9 black, threaded all the way, sold singly, 0.08 € each. It goes in parcel H, which is ordered anyway.
 - **Least likely to jam: the spare, [marleva.net FHC06010B](https://www.marleva.net/2440-13616-vis-fhc-m-6-x-10-classe-10-9.html)**, 10.9 black, 0.10 € each. Its listed head (13.44 x 3.72) is ISO 10642's. In the 2019 edition, Figure 1b, a fully threaded screw has at most 2 threads (2.0 mm) without full thread under the head. The knob takes exactly 2.0 at its worst tolerances, so such a screw just clears: 0.0 to spare.
 - **That is likely, not proven.** Marleva also writes DIN 7991, no shop gives the unthreaded length of the M6 x 10, and the standard's tables are not in the free sample. So the hand check stays for every screw.
-- The P59 screw has the older DIN 7991 head (12 x 3.3). Its page gives no limit for the unthreaded part. It also sits deeper, so less is left at the blind end: 0.06 mm at worst, against 0.13.
+- The P59 screw has the older DIN 7991 head (12 x 3.3). Its page gives no limit for the unthreaded part. It also sits deeper, so less is left at the blind end: 0.06 mm with a full 3.3 head, against 0.13 at worst. A lower head can touch there (0.14 short at 3.1): the hand check finds it.
 - Parcel H 20.86 to 21.18 €, whole list 211.39 to 211.71 € (+ shipping of H, G and F).
 
 Auditor first: the two pages, then the standard's Figure 1b (link below).
@@ -27,7 +27,7 @@ Bricovis uses the same article number as P59, so probably the same screw: no rea
 | Unthreaded length the knob takes | 2.0 mm | 2.0 mm | computed (`thread.py`) |
 | Unthreaded length the standard allows | not found | 2.0 mm (2019); 3.0 in KNOB-B-CHECK | read |
 | Head's face inside the bar | 0.45 to 0.55 mm | 0.03 to 0.48 mm | computed |
-| Spare at the blind end | 0.06 mm | 0.13 mm | computed |
+| Spare at the blind end | 0.06 mm at k 3.3, -0.14 at k 3.1 | 0.13 mm | computed |
 | Thread holding, least | 1.96 mm | 1.54 mm | computed |
 
 The DIN column is `docs/dryfire/knob_b/thread.py` `stack()` with HEAD_D 12.6 (6 + 2 x 3.3) and FLUSH 0, same length tolerance (assumed). 3.3 is the DIN head's greatest height: at 3.1 the blind end would be 0.14 short at worst, and the hand check catches that too.
