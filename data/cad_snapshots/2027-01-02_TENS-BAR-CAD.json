@@ -1,0 +1,39 @@
+{
+ "task": "TENS-BAR-CAD",
+ "date": "2027-01-02",
+ "label": "simulated (read from the CAD, SolidWorks 2027)",
+ "approval": "Gabriel 2027-01-01: \"Yes, last check, then my CAD\"; 2027-01-02: \"Yes, keep this shape\"; spec run2/specs/TENS-BAR-CAD.md",
+ "backup": {
+  "before": "PX2/_backups/PX2_backup_2027-01-02_TENS-BAR-CAD_run2.zip"
+ },
+ "changed_files": {
+  "Assemblies/A. Handles.SLDASM": {
+   "before": "a07ce9d54ddd30cf955421c721fb3b5fc78eebc520bca64167c60388bf51c51e",
+   "after": "b8c8e44ef0b41c2cd3dce76266592ea00d97056295cab3788391c8ec87ee3959"
+  },
+  "Components/Tensioner.SLDPRT": {
+   "before": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
+   "after": "6bccc96a6978de0911558341485bedf303a601e3e56ad83bae5e992f558cbe96"
+  }
+ },
+ "new_files": {},
+ "volumes_mm3": {
+  "Tensioner": {
+   "before": 28001.814,
+   "after": 18344.391,
+   "mass_g": {
+    "before": 78.685,
+    "after": 51.548
+   }
+  }
+ },
+ "configurations_removed": [
+  "Tip B clean",
+  "Tip B Fusion"
+ ],
+ "active_configuration": "Default",
+ "rebuild_errors": 0,
+ "against_target": "docs/cad/TENS-BAR-CAD/compare.json",
+ "bow": "docs/cad/TENS-BAR-CAD/check.json",
+ "files_compared": 267
+}
