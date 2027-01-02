@@ -7,7 +7,7 @@ Status: needs_human (his yes on `docs/cards/BAR-NECK_neck.png`; BAR-FLARE-CAD th
 - **Seam check** `tools/seam_check.py` (23 s a part): finds the 0.26 mm ledge at part x 25 in `Tensioner_final.step`, no ledge on the new bar. It still names 2 small kinks (20 degrees, 1.4 mm) where two bevels of his own mount meet, part x 17.9: on the old bar too, left as they are.
 - **Nothing else moved:** 0.012 mm at most outside the neck. In it up to 0.79 mm, that is the ledge and hollow.
 - **Corner with ringing u 0.837 / 0.808** on two meshes (was 0.852 / 0.843, limit here 0.87). Frequencies 3 % off: 0.914 / 0.909 (was 0.899 / 0.896), under yield, told here because it went up.
-- **Plate:** gap 0.300 to 0.316 mm along the whole edge; two sizes of `Sketch13` change. Edge u PLATE_U.
+- **Plate:** gap 0.300 to 0.316 mm along the whole edge; two sizes of `Sketch13` change. Its edge u 0.59, as before.
 - His CAD was not touched. Flare R10 x 3.5 until KNOB-ON-FLARE names it.
 - Auditor first: `docs/cad/BAR-NECK/check.json`, `docs/tens_topo/judge.json` ring `neck` / `neck_fine`, `arms.json`.
 
@@ -18,7 +18,7 @@ Status: needs_human (his yes on `docs/cards/BAR-NECK_neck.png`; BAR-FLARE-CAD th
 | Moved: mount / neck / ahead of it | 0.010 / 0.787 / 0.012 mm | 0.05 outside the neck | ok | computed | same |
 | Volume | 18 331 -> 18 379 mm3 (+0.13 g) | none | | computed | same |
 | Dry fire 5050 N with ringing, worst corner | 0.837 / 0.808 | 0.87 (yield 460 MPa) | 0.84 | simulated, two meshes | `docs/tens_topo/judge.json` ring |
-| Same, rest of the bar / round the knob | 0.794 / 0.786 | as above | 0.79 | simulated, two meshes | same |
+| Same, middle of the bar / round the knob | 0.794 on the coarse mesh, 0.707 fine / 0.786, 0.777 | as above | 0.79 | simulated, two meshes | same |
 | Same, frequencies 3 % off | 0.914 / 0.909 | 1.0 | 0.91 | simulated, two meshes | same |
 | Shots, 25 000 cycles, worst | 0.505 / 0.471 (was 0.575 / 0.642) | 0.85 | 0.51 | simulated, two meshes | same, shot |
 | Gap bar to `MidPlateV2` and mirror | 0.300 to 0.316 mm | 0.3 even | ok | computed | `docs/cad/BAR-NECK/plate.json` |
@@ -26,7 +26,8 @@ Status: needs_human (his yes on `docs/cards/BAR-NECK_neck.png`; BAR-FLARE-CAD th
 | Same, outer plates; handle halves | 0.29 / 0.34; 0.12 / 0.15 mm (was 0.31 / 0.36; 0.05 / 0.02) | no touch | ok | simulated motion | same |
 | Risers, M3x8, cables | 0.35, 0.42, 0.53 mm | no touch | unchanged | simulated motion | same |
 | Hidden from a cutter above and below; thinnest | 0 mm2; 2.25 mm | 0; as before | ok | computed | `docs/tens_topo/mill.json` |
-PLATE_ROWS
+| Plate's edge, 600 N latched | 199 / 198 MPa (was 198 / 199) | 0.85 x 338 MPa (fatigue, assumed) | 0.59 | simulated, two meshes | `docs/cad/BAR-NECK/plate.json` |
+| Plate's edge, lever at the rear stop / carriage load | 33.1 / 5.1 MPa | same | 0.10 / 0.02 | simulated, one density | same |
 
 `gaps.json` shows -0.17 mm to `MidPlateV2`: the twin still holds the old plate (CAD-RESYNC-FIT); the row above is from the STEP files.
 
@@ -38,14 +39,14 @@ PLATE_ROWS
 5. Check against `docs/tens_topo/result/Tensioner_neck.step` (0.05 mm), then `tools.seam_check` on the STEP exported from his part.
 
 What stays fixed: ramp and R12 of the bar are in the arms' body, not sizes he can type.
-Milling: rounds on the underside are R3.5 and R12 outward and inward of a ramp open to the front, a 6 mm ball end reaches them.
+Milling: along the underside R3.5 is an outside round and R12 a hollow one; the sides' tightest hollow round is R8.0, as on the mount today. Any stock ball end up to 12 mm cuts them with room. No toolpath made.
 
 ## Decisions
 - 2027-01-02 Decided: change the two height surfaces and the outline, read out of the approved STEP; alternative drawing the arms again; why: a redraw today lands up to 0.17 mm off the approved shape.
 - 2027-01-02 Decided: underside R12 after the ramp; why: it lands on the arm's flat without the hollow and leaves the plate one even edge.
 - 2027-01-02 Decided: left outline ends at frame B x -218, right at -216.5; why: with both at -216.5 the left corner bends tighter, 0.95 with frequencies 3 % off.
 - 2027-01-02 Decided: joint stays at 21.8 in his CAD; alternative his sketch through the whole neck; why: ahead of the joint the sides are no longer an extrusion, a sketch there would leave a new seam.
-- 2027-01-02 Decided: no separate contact solve at 5050 N; why: the ringing model carries the same load with the knob in contact.
+- 2027-01-02 Decided: no separate contact solve at 5050 N; why: the ringing model glues the knob on, and on the approved bar its plain 5050 N answer at the neck is within 3 to 5 % of the contact solve (348 against 358 MPa on top, 246 against 237 below; `judge.json` bridge).
 - 2027-01-02 Decided: nothing registered in `manifest.d`; why: it feeds the twin's pictures, and this shape is not in the twin yet.
 
 ## Next steps
