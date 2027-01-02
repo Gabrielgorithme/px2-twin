@@ -5818,6 +5818,7 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
         if not ok_b:
             return park(st, tid, f"{tid}: CAD backup failed before starting", b_msg, park_from=prev)
         cad_zip = b_msg
+        update_task(st, tid, cad_before=cad_fingerprint(settings), cad_clean=None)      # sw_halters: did its session change the CAD?
         if settings.get("sw_auto_restart"):
             ok_sw, sw_msg = ensure_solidworks(settings)
             if not ok_sw:
@@ -6205,7 +6206,7 @@ def write_reports(tasks: list[dict], st: dict, live: bool, cad: bool = True, not
                 "| ID | Tier | Mode | Status | Audits | Title |\n|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n"
                 + "".join(f"\n{x}\n" for x in extra))
     needs = []
-    if any(t.get("needs_sw") is True and st["tasks"][t["id"]]["status"] == "needs_human" for t in tasks):
+    if sw_halters(tasks, st["tasks"]):
         needs.append("# WARNING: All remaining SolidWorks tasks are halted until the parked CAD task below is resolved and CAD state is verified/restored.\n")
     for t in tasks:
         ts = st["tasks"][t["id"]]
@@ -6310,6 +6311,21 @@ def ready_key(t: dict, status: str, downstream: int, q_idx: int, crit: float | N
     of the longest chain through it, index_queue), so order is set by data and `hold` is left for real conflicts;
     then the stage (merge, audit, rework, new), then the number of tasks downstream, then the file order."""
     return (-float(crit if crit is not None else t.get("priority") or 0), STAGE_RANK.get(status, 9), -downstream, q_idx)
+
+
+def sw_halters(tasks: list[dict], states: dict, fingerprint=None) -> list[str]:
+    """Ids of the parked needs_sw "edit" tasks that hold the other SolidWorks tasks back: the CAD may be half-changed.
+    Not one whose last session left the CAD as it found it, e.g. a picture shown to Gabriel before the edit (2027-01-02).
+    `cad_before` is written at its backup; the first look after it parked that finds the CAD still the same sets
+    `cad_clean`, which stays while a later task changes the CAD. No record or no CAD folder: it halts.
+    `fingerprint` (None: only read what is known) is called at most once, and only when a parked task needs it."""
+    parked = [t["id"] for t in tasks if t.get("needs_sw") is True and states[t["id"]]["status"] == "needs_human"]
+    ask = [k for k in parked if states[k].get("cad_before") and states[k].get("cad_clean") is None]
+    if ask and fingerprint:
+        now = fingerprint()
+        for k in ask:
+            states[k]["cad_clean"] = bool(now) and states[k]["cad_before"] == now
+    return [k for k in parked if not states[k].get("cad_clean")]
 
 
 def assign_sw_lanes(cands: list[dict], status, local_busy: bool, winder_ok: bool, winder_busy: bool) -> tuple[list[dict], dict, dict]:
@@ -6543,7 +6559,7 @@ def write_live(Q: dict, st: dict, active: dict, since: dict, args: argparse.Name
             "sw": {"busy_by": users, "winder_by": winder_users(tasks, st, active),
                    "merging": [k for k in active if sw(k) and st["tasks"][k]["status"] in ("merge_queue", "merge_retry")],
                    "testing": [k for k in active if sw(k) and st["tasks"][k]["status"] == "testing"],
-                   "halted_by": [t["id"] for t in tasks if t.get("needs_sw") is True and st["tasks"][t["id"]]["status"] == "needs_human"]},
+                   "halted_by": sw_halters(tasks, st["tasks"])},
             "merge": dict(MERGE_NOW),
             "full_bg": dict(BG_FULL, todo=len((st.get("full_bg") or {}).get("todo") or []),
                             green_sha=(st.get("green_sha") or "")[:10], main_red=list(st.get("main_red") or []),
@@ -6623,7 +6639,8 @@ def run_loop(args: argparse.Namespace) -> int:
         local_busy = bool(sw_users(tasks, st, active))     # one SolidWorks task at a time (builder or auditor, by hand too)
         winder_busy = bool(winder_users(tasks, st, active))
         # a parked task that edits the CAD halts the SolidWorks tasks (the CAD may be half-changed); a "read" one saves nothing
-        sw_halted = any(t.get("needs_sw") is True and st["tasks"][t["id"]]["status"] == "needs_human" for t in tasks)
+        # one whose CAD is still as it was before its session (a question asked before the edit) halts nobody
+        sw_halted = bool(sw_halters(tasks, st["tasks"], lambda: cad_fingerprint(Q["settings"])))
         for t in tasks:
             ts = st["tasks"][t["id"]]
             if t["id"] in active:
