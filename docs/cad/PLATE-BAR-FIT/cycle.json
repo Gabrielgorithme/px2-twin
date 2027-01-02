@@ -1,0 +1,26 @@
+{
+ "label": "simulated motion, twin meshes px2_2027-01-01_rear; mm",
+ "metal added by the redraw": {
+  "area_mm2": 4.71,
+  "x": [
+   -249.0,
+   -217.2
+  ],
+  "z": [
+   13.0,
+   17.6
+  ]
+ },
+ "least distance of each moving part to": {
+  "TriggerRight#1": {
+   "old edge": 0.25,
+   "new edge": 0.25,
+   "added metal": 2.84
+  },
+  "TriggerLeft#1": {
+   "old edge": 0.25,
+   "new edge": 0.25,
+   "added metal": 2.75
+  }
+ }
+}
