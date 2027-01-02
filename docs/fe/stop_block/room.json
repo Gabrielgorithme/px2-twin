@@ -7,5 +7,43 @@
   5.75,
   9.75
  ],
- "least_squash_408_W9.85": 0.297
+ "least_squash_408_W9.85": 0.297,
+ "toe": {
+  "_label": "simulated, CAD meshes px2_2027-01-01_trim",
+  "thick_mm": 0.68,
+  "deep_mm": 1.2,
+  "corners_block_frame": [
+   [
+    6.2,
+    2.99
+   ],
+   [
+    6.755,
+    3.383
+   ],
+   [
+    6.061,
+    4.362
+   ],
+   [
+    5.506,
+    3.968
+   ]
+  ],
+  "least_gap_mm_at_sear_deg": {
+   "Sear#1": [
+    0.35,
+    -1.0
+   ]
+  },
+  "least_gap_mm_while_the_lug_is_on_the_block": {
+   "Sear#1": 1.27
+  },
+  "and_over_the_0.8_mm_longer_end": {
+   "Sear#1": [
+    0.28,
+    1.0
+   ]
+  }
+ }
 }

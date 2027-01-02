@@ -6,8 +6,10 @@ shorter the block's depth gets on the mid plane, at the worst radius. Stretch = 
     python -m docs.fe.stop_block.post"""
 import json
 import math
+import re
 
 import numpy as np
+from scipy.optimize import brentq
 
 from docs.fe.stop_block.squash import CASES, HERE, SHOT, WORK, rot, s
 
@@ -120,16 +122,18 @@ def main():
             continue
         r = cp["coupon_" + n]["E_c_at_20pct"] if n in ("neo", "sheet") else ref
         g = lambda E: min(v["holds_ratio"] for v in K.stop(n, E / r, c).values())
-        d = {"last_deg": float(c[0][-1]), "torque": [round(float(v)) for v in c[1]], "E_c_for_ratio_1.25": round(1.25 * 65.0 / g(65.0), 1) if K.stop(n, 65 / r, c)["600"]["ratio_ends_at"] == "room" else None,
+        d = {"last_deg": float(c[0][-1]), "torque": [round(float(v)) for v in c[1]], "E_c_for_ratio_1.25": round(1.25 * 65.0 / g(65.0), 1),
              "shots": {str(E): K.stop(n, E / r, c) for E in (40.3, soft, 65.0, 111.0, 200.0)}}
+        sq = lambda E: K.stop(n, E / r, c)["408"].get("squash", 1.0) - 0.85 * 0.25
+        d["E_c_for_squash_0.2125_at_408"] = round(brentq(sq, 60, 250), 1) if sq(250) < 0 else None
         out["brick"][n] = d
-        print(n, "1.25 at E_c", d["E_c_for_ratio_1.25"], {E: [(k, v["holds_ratio"], v.get("squash"), v.get("squash_mean"), v.get("stop_deg")) for k, v in s_.items()] for E, s_ in d["shots"].items()})
+        print(n, "1.25 at E_c", d["E_c_for_ratio_1.25"], "0.2125 at", d["E_c_for_squash_0.2125_at_408"], {E: [(k, float(v["holds_ratio"]), v.get("squash"), v.get("squash_mean"), v.get("stop_deg")) for k, v in s_.items()] for E, s_ in d["shots"].items()})
     for n in CASES:
         if not n.startswith("coupon") and (WORK / n / f"{n}.dat").exists():
             b = block(n)
             out["tet_torque"][n] = {"deg": [float(v) for v in b[0]], "torque": [round(float(v)) for v in b[1]], "slid_out_mm": [round(q["bulge_side"], 2) for q in b[3]]}
             print(n, out["tet_torque"][n])
-    (HERE / "squash.json").write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
+    (HERE / "squash.json").write_text(re.sub(r"\[[^\[\]{}]*\]", lambda m: " ".join(m[0].split()), json.dumps(out, indent=1, default=float)) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
