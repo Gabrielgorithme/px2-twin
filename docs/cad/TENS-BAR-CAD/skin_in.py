@@ -1,5 +1,5 @@
 """TENS-BAR-CAD: Skin_Arms.step read once into SolidWorks and kept as a scratch part (sw_jobs), from which edit.py copies the body. Nothing open; once per SolidWorks session: the fifth read in a row crashed it (2027-01-02, SLDMODU.dll)."""
-NEW, OUT = r"C:\PX2work\wt2\w6\docs\cad\TENS-BAR-CAD\Skin_Arms.step", r"C:\PX2work\sw_jobs\TENS-BAR-CAD\out\TB_skin.SLDPRT"
+NEW, OUT = r"C:\PX2work\wt2\w6\docs\cad\TENS-BAR-CAD\Skin_Arms.step", r"C:\PX2work\sw_jobs\TENS-BAR-CAD\out\TB_skin2.SLDPRT"
 assert not docs() and not os.path.exists(OUT)
 k = C.swMultiCAD_Enable3DInterconnect
 was = swApp.GetUserPreferenceToggle(k)
