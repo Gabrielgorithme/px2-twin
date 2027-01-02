@@ -185,3 +185,9 @@ Numbers
 | Gentle ramp from the thin middle to the deep arm | 533 MPa (493 without) | | | simulated, one density | not kept |
 
 How: `docs/tens_topo/whole/README.md`, last section. An optimiser run took 50 s (0.56 mm, graphics card).
+
+## Session 11, 2 January 2027: the last check
+- The fine contact solve begun in session 10 was stopped by the memory limit at half load (13.2 GB). `_wall` (fine at the knob only) and `_spot` (0.4 mm at the two places) replace it: highest element mean 390 and 414.5, after 369.6 coarse. Climbing 6 % a step, hence the tip model.
+- Tip model, worst flank, MPa: approved 445 / 440 / 461; R1.2 397 (mesh not centred on it); R1.5 415 / 432 / 450; flare R6 x 2.5 403 / 416 / 417; hollows filled to 10.9 mm 436; wall 11.5 431; wall 13.0 398; `tie` 306; today 259 (283 at one node of the other flank).
+- Ringing of the wider tips, corner's lower edge: 11.5 mm 0.883 / 0.895 (and 0.917 in the middle, cable half a degree down), 13 mm 0.961 coarse. They carry the redrawn arms' 0.17 mm too.
+- A trial run with `keep=1` wrote over `result/Tensioner_bridge.step` for half a minute; restored from git (SHA-256 dbef42ce...). The solve then under way had read the right file before.

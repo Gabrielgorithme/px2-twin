@@ -24,7 +24,7 @@ def main(out, a, b):
     fig = plt.figure(figsize=(12, 11.2), facecolor=Q.BG)
     fig.text(0.5, 0.965, "Knob hole: edge rounded, hidden under the knob", ha="center", va="center", fontsize=25, weight="bold", color=Q.INK)
     s = (*F.J.S, 18.0)
-    for i, (n, label, u, tone) in enumerate((("bridge", "The one you liked", a, Q.BAD), ("bridge_round", "Final", b, Q.GOOD))):
+    for i, (n, label, u, tone) in enumerate((("bridge", "The one you liked", a, Q.BAD), ("final", "Final", b, Q.INK))):
         m, x = kept(str(RES / f"Tensioner_{n}.step"), P.stepped), 0.02 + 0.49 * i
         fig.text(x + 0.235, 0.915, label, ha="center", va="center", fontsize=20, weight="bold", color=Q.INK)
         fig.text(x + 0.235, 0.875, f"{u} % of its limit", ha="center", va="center", fontsize=20, weight="bold", color=tone)

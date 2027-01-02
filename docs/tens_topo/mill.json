@@ -128,5 +128,15 @@
    42.7,
    19.0
   ]
+ },
+ "final": {
+  "new_mm2": 4285.1,
+  "hidden_from_above_and_below_mm2": 0.0,
+  "thinnest_up_down_mm": 2.25,
+  "at": [
+   -203.8,
+   42.7,
+   19.0
+  ]
  }
 }

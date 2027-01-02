@@ -1,34 +1,35 @@
-# TENS-TOPO: Fusion's tip on a smooth arm with the thin bridge back; ready for his look
+# TENS-TOPO: the bar he chose, hole's edge flared under the knob; no yield, one hidden line over the 0.85 target
 
-## Result (session 10, 2027-01-01)
-Status: needs_human (his look at the shape). His CAD and the twin are unchanged. Everything simulated on assumed loads, nothing tested.
-- **The shape:** `docs/tens_topo/result/Tensioner_bridge.step` (his part's frame), `bridge_frame_B.step` for the 3D page. One closed solid, 51.6 g (today 78.8), 14.99 mm tall: no spare in 15 mm stock. SolidWorks opens it as one body, 18 350 mm3 (ours 18 376).
-- **Thin bridge back** in front of the trigger: 3.0 wide, 4.5 tall, window 5.1 mm, front in line with the arms. **It works hard:** with it cut out the arm's corner goes from 416 to 634 MPa and the knob is pulled 0.45 mm instead of 0.25 (linear, one density, drawing before the last).
-- **Surfaces** redrawn, judged by reflection stripes; crest, land and rib kept. Tightest hollow R1.67.
-- **Corner where the arm leaves the mount, ringing: u 0.844 / 0.849 on two densities, top 0.840 / 0.799** (today 0.92). Target 0.85.
-- **Wall beside the knob's hole, contact: 370 MPa, u 0.80, one density.** Target 391 (0.85 of yield). Finer mesh not finished: the drawing before read 390 / 412 (+6 %), so expect about 390: at the target, not shown to be under it.
-- **30 ordinary shots: u 0.48 / 0.48.**
-- **Tip wider than Fusion's** to get there: 0.8 mm in all at the hole's axis, 2.6 and 4.7 mm 2 and 4 mm in front of it. Nose no longer.
-- **Softer than today:** knob sinks 0.45 mm in contact; 0.66 against 0.54 in the linear solve.
-- **Room over the cycle:** outer plates 0.31 (limit 0.3), middle plates 0.27 (today 0.23), M3x8 0.42 (today 1.52), sear 0.78 (today 0.60), cable 0.53 as today. Arm's top 0.03 proud at the bolt holder's foot.
-- **Milling:** nothing hidden from above and below; thinnest 2.25 mm. Two set-ups.
+## Result (session 11, 2027-01-02)
+Status: needs_human (that line). His CAD and the twin are unchanged. Everything simulated on assumed loads, nothing tested.
+- **The last check failed on the approved file.** The upper edge of the knob's hole reads 445 / 440 / 461 MPa on three meshes: u 1.00 of yield (460) in a 5050 N dry fire. The 0.80 of session 10 was one coarse mesh.
+- **Cure, hidden under the knob's foot:** both holes flared, R6 over the top 2.5 mm, 0.55 wider at the top. Outline, arms, bridge within 0.01 mm of what he approved.
+- **Now 403 / 416 / 417 MPa, settled: u 0.91. No yield; over the 0.85 target** on a thin line where the knob stops pressing: 377 (u 0.82) 0.065 mm into the metal. Metal above and below it: 340, u 0.74.
+- **At the top of the cable band, 5350 N, about 442 by scaling, u 0.96** (not solved).
+- **Corner at the mount, ringing: 0.831 / 0.861** (arms as approved: 0.844 / 0.849): about 0.85, no spare. Frequencies 3 % off: 0.90.
+- **30 shots: 0.48 / 0.49.** Screw 531 of 940 MPa.
+- **Wider tips do not help:** 2 mm more a side still gives 0.87 at the hole, rings the corner at 0.96 and loses the kite.
+- **Files:** `docs/tens_topo/result/Tensioner_final.step` (his part's frame), `final_frame_B.step`. One closed solid, 51.6 g, two set-ups. Not opened in SolidWorks yet.
+- Auditor first: the `tip` model against KNOB-B-MESH on today's bar.
 
 ## Numbers
-| Quantity | Final (`bridge`) coarse / fine | First drawing (`bridge_first`) coarse / fine | Today | Limit | Source in `docs/tens_topo/` |
+| Quantity | Final | Approved (`bridge`) | Today | Limit | Source in `docs/tens_topo/` |
 |---|---|---|---|---|---|
-| Ringing, corner's lower edge, u | 0.844 / 0.849 | 0.816 / 0.803 | 0.924 | 0.85 | `judge.json` ring |
-| Ringing, corner's lower edge, u (frequencies 3 % off) | 0.895 / 0.896 | 0.877 / 0.857 | 1.024 | 1 | `judge.json` ring |
-| Ringing, corner's top, u | 0.840 / 0.799 | 0.866 / 0.829 | 0.752 | 0.85 | `judge.json` ring |
-| Ringing, corner's top, u (frequencies 3 % off) | 0.861 / 0.820 | 0.886 / 0.852 | 0.756 | 1 | `judge.json` ring |
-| Ringing, middle and bridge, u | 0.722 / 0.706 | 0.725 / 0.713 | 0.710 | 0.85 | same |
-| 30 shots, worst of the bar, u | 0.48 / 0.48 | 0.50 / 0.47 | 0.66 | 0.85 | `judge.json` shot |
-| 30 shots, worst of the bar, u (frequencies 3 % off) | 0.56 / 0.65 | 0.56 / 0.52 | 0.71 | 0.85 | `judge.json` shot |
-| Contact, beside the hole, highest element mean, MPa | 370 / not finished | 390 / 412 | 279 (one spot) | 391 | `judge.json` contact |
-| Contact, corner's top, MPa | 358 / not finished | 388 / 378 | 322 | 391 | same |
-| Mass, g (computed) | 51.6 | 51.0 | 78.8 | none | `smooth.py` |
-| Hidden from both sides, mm2 / thinnest, mm (computed) | 0.0 / 2.25 | 0.0 / 2.25 | - / 5.1 | 0 / 2 | `mill.json` |
+| Hole's upper edge, worst flank, 0.3 / 0.15 / 0.075 mm, MPa | 403 / 416 / 417 | 445 / 440 / 461 | 259 | 391 target, 460 yield | `judge.json` tip |
+| Same, 0.065 mm into the metal, MPa | 370 / 379 / 377 | 429 / 422 / 442 | 259 | same | fields of those solves |
+| Same, 0.41 mm into the metal, MPa | 298 | 388 | 251 | same | same |
+| Ringing on top of it at the hole | x 1.01 | x 1.01 | x 0.99 | | `judge.json` ring, glued knob |
+| Corner's lower edge, ringing, coarse / fine, u | 0.831 / 0.861 | 0.844 / 0.849 | 0.924 | 0.85 | `judge.json` ring |
+| Same, frequencies 3 % off, u | 0.890 / 0.901 | 0.895 / 0.896 | 1.024 | 1 | same |
+| Corner's top, u | 0.787 / 0.817 | 0.840 / 0.799 | 0.752 | 0.85 | same |
+| Middle and bridge, u | 0.710 / 0.713 | 0.722 / 0.706 | 0.710 | 0.85 | same |
+| 30 shots, worst of the bar, u; 3 % off | 0.48 / 0.49; 0.55 / 0.57 | 0.48 / 0.48; 0.56 / 0.65 | 0.66; 0.71 | 0.85 | `judge.json` shot |
+| Contact, corner's top, MPa | not solved again, arms the same | 358 / 347 | 322 | 391 | `judge.json` contact |
+| Mass, g (computed) | 51.6 | 51.6 | 78.8 | none | STEP's mesh |
+| Hidden from both sides, mm2 / thinnest, mm (computed) | 0 / 2.25 | 0 / 2.25 | - / 5.1 | 0 / 2 | `mill.json` |
+| Room, mm: outer plates, middle plates, M3x8, sear, cable | as approved | 0.31, 0.27, 0.42, 0.78, 0.53 | 0.29, 0.23, 1.52, 0.60, 0.53 | 0.3 | `whole/gaps.json` |
 
-The odd volume of the last STEP was the reading program's default integration, not the file. u is of yield 460 MPa in a dry fire, of 338 in shots. The first drawing differs only in the wall beside the hole (10.6 against 11.0 mm from the axis). The ringing model glues the knob to the bar: the peak at the glue's edge moves with the mesh (0.77 to 0.97 over the trials) and is not counted; that place is judged by `contact`. How: last section of `docs/tens_topo/whole/README.md`.
+The runs at 0.15 and 0.075 refine one flank and are read only there: single contact nodes on the coarse flank are noisy (up to 476 on the approved bar). The ringing model glues the knob on: its peak at the glue (0.92 / 0.98) is not counted, as before. Fusion's own shape (`outcome_02`): 40 g, at least 826 MPa, 1.8 times yield, linear; the "about 3 times" on the older card was read at the held face's edge. How: last section of `docs/tens_topo/whole/README.md`.
 
 ## Decisions
 - 2027-01-01 Decided (Gabriel, through the coordinator): outcome 02 with the thin tie and a smooth root; looks before weight. The 65 g bar without tie (`slim`) is dropped on looks and kept as fallback.
@@ -69,11 +70,15 @@ The odd volume of the last STEP was the reading program's default integration, n
 - 2027-01-01 Decided: underside 0.2 mm deeper at that corner; no plate stands there.
 - 2027-01-01 Decided: wall beside the knob's hole at least 11.0 mm from its axis, from the axis to 7 mm in front, then straight into Fusion's slim nose. First drawn at 10.6 / 6: 390 and 412 MPa on two meshes, over 391. A full round nose needs less but is round, which he refused.
 - 2027-01-01 Decided: surfaces smoothed harder except at crest, land edge and the flats: reflection stripes judged it, not the plain shading.
+- 2027-01-02 Decided: the hole's edge is judged on the whole tip with the real pull (`judge tip`), three meshes; neither the whole solve (its figure climbs, 370 / 390 / 415) nor KNOB-B-MESH's small cut-out (365 to 456 by the driver's mesh) can settle it.
+- 2027-01-02 Decided: cure is a flare of both knob holes, R6 over the top 2.5 mm, cut into the approved solid. Tried and dropped: R1.5 round (415 / 432 / 450, still climbing), hollows filled (436), tip 0.5 wider a side (431), 2.0 wider (398, and the corner rings at 0.96).
+- 2027-01-02 Decided: the STEP is the master, not the recipe: drawn again today the arms come out up to 0.17 mm different, cause not found.
+
 
 ## Next steps
-1. His look at `docs/cards/TENS-TOPO_bridge.png` and the 3D page (`result/bridge_frame_B.step`).
-2. `python -m docs.tens_topo.judge contact bridge_fine`: was being solved when the session ended (`fe_cache/cfd4d955ecdfb7f6`), so it should only need reading. Over 391: `wall=11.2` in `tipsolid.py`.
-3. After a yes: his CAD is a task of its own.
+1. His answer on the hidden line.
+2. On yes: CAD task of its own, from `result/Tensioner_final.step`; it takes the two trial tips out of `Tensioner.SLDPRT` after its backup. First open the STEP in SolidWorks: one body, about 18 355 mm3.
+3. Cutting the flare: ball end mill, by height steps, in the top set-up.
 
 ## Open for Gabriel
-Are you okay with this Tensioner shape (the bar that holds the two cable knobs)? Picture `docs/cards/TENS-TOPO_bridge.png`.
+Are you okay with one hidden line in the knob hole at 91 % instead of 85 %, to keep the shape you chose? Picture `docs/cards/TENS-TOPO_final.png`. All three side by side: `docs/cards/TENS-TOPO_shapes.png`.
