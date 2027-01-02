@@ -18,8 +18,10 @@ the CAD Load pose, one node per CAD occurrence, frame B mm. For each rigid contr
 ``cad_pose`` is found from mesh features only (pin axes, hole circles, outlines, the limb's straight tip
 segment) and the contract's own reference geometry (the same preset and CAD snapshot fields that
 ``CycleModel.parts()`` publishes). Each part's reference points, placed with ``cad_pose``, are compared with
-the mesh features; a part whose worst point is off by more than ``TOL_MM`` is written ``animated: false`` with
-the reason (the tool does not fail).
+the mesh features; a part whose worst point is off by more than ``TOL_MM`` comes out ``animated: false``. Every rigid
+part must move, so the tool then ends with an error that names the part and its residual, and writes no map
+(TWIN-CAM-STILL: both cams stood still on the page after a map made with an old cam's holes). To keep a part still on
+purpose: ``--allow-still <part> "<reason>"``; the reason is written into the map (``still_allowed``).
 
 A twin build's map (``--build``) also gets the carriage's plastic sliders as three parts of their own, turned along
 their slots (``tools/twin_cushions.py``; CUSHIONS-BACK).
@@ -46,7 +48,11 @@ import numpy as np
 REPO = Path(__file__).resolve().parent.parent
 MESH_DIR = REPO / "data" / "meshes"
 OUT_DIR = REPO / "px2_twin" / "web" / "3d" / "twin"
-CAM_FACES_DEFAULT = REPO / "data" / "cad_exports" / "2026-12-01_CAD-11_raw" / "cad11_cams_allfaces.json"
+# The cam's current export: bearing bore and one post hole. tests/test_twin_partmap.py holds its holes to the last accepted
+# CAD read (data/cad_sync/reference.json), so a cam whose holes move in the CAD asks for a new export here.
+CAM_FACES_DEFAULT = REPO / "data" / "cad_exports" / "2026-12-04_TWIN-13_raw" / "twin13_cams_allfaces.json"
+# The cam of 1 December, two post holes: only for a preset's map without --build (the 2026-11-15 set of cad_baseline).
+CAM_FACES_PRESET = REPO / "data" / "cad_exports" / "2026-12-01_CAD-11_raw" / "cad11_cams_allfaces.json"
 
 TOOL_VERSION = "1.0.0"
 TOL_MM = 0.5            # acceptance: reference points land on mesh features within 0.5 mm
@@ -127,7 +133,7 @@ NAME_TABLE: list[tuple[str, str, str, str | None]] = [
 
 RIGID_XZ = ("lever", "midarm", "carriage", "nut", "sear", "trigger")
 RIGID_XY = ("cam_left", "cam_right", "limb_tip_left", "limb_tip_right")
-RIGID_PARTS = RIGID_XZ + RIGID_XY
+RIGID_PARTS = RIGID_XZ + RIGID_XY   # every one of them must move on the page (still_parts)
 GROUPS = RIGID_PARTS + ("limbs", "string", "static", "unassigned")
 STRING_SHAPES = {"string_primary": ["string_primary_left", "string_primary_right"],
                  "cable_secondary": ["cable_secondary_left", "cable_secondary_right"]}
@@ -547,16 +553,19 @@ def pose_cams(mesh: Mesh, cls: dict, ref: dict, members: dict[str, list[str]]) -
                 circles.append((c, r))
         local = holes[:, :2] * np.array([1.0, sgn])    # the -Y cam is the mirror: local y -> -y (contract)
         guess = place(local, axle[1], sgn * cr["phi_deg"])
-        meas, names = [], []
+        meas, names, free = [], [], list(range(len(circles)))   # a circle takes one hole only
         for (x, y, r), g in zip(holes, guess):
-            cand = [c for c in circles if abs(c[1] - r) < 0.1]
+            cand = [i for i in free if abs(circles[i][1] - r) < 0.1]
             if not cand:
                 break
-            best = min(cand, key=lambda c: np.linalg.norm(c[0] - g))
-            meas.append(best[0])
+            best = min(cand, key=lambda i: np.linalg.norm(circles[i][0] - g))
+            free.remove(best)
+            meas.append(circles[best][0])
             names.append(f"{'bearing bore' if r > 4 else 'post hole'} r {r:g} at local ({x:g}, {y:g})")
         if len(meas) != len(holes):
-            out[part] = _fail(part, nodes, "a reference hole has no circle of that radius in the mesh section")
+            out[part] = _fail(part, nodes, f"the cam faces' hole r {r:g} at ({x:g}, {y:g}) has no circle of its own in the "
+                              f"mesh section ({len(holes)} holes, circles r {sorted(_r(c[1], 2) for c in circles)}): "
+                              "are the cam faces (--cam-faces) those of this mesh's cam?")
             continue
         meas = np.array(meas)
         t, th = procrustes(local, meas)
@@ -694,11 +703,14 @@ def string_diameter(mesh: Mesh, node: str) -> dict:
 # Build the map
 # ---------------------------------------------------------------------------------------------------------
 def build_map(mesh_id: str, preset: str = "cad_baseline", table=NAME_TABLE, mesh_root: Path = MESH_DIR,
-              cam_faces: Path = CAM_FACES_DEFAULT, build: str | None = None) -> dict:
+              cam_faces: Path | None = None, build: str | None = None, allow_still: dict[str, str] | None = None) -> dict:
     """``build``: a twin build (data/twin/builds/<name>.json). The reference geometry is then the build's own:
     its design (``px2_twin.twin.build.build_design``: the preset with the final trigger) and its CAD snapshot,
     the ones ``run_build`` simulates; the map's preset reads ``build:<name>`` like the build's run (TWIN-13).
-    Without it: the preset and the snapshot of the mesh's frame check (the behaviour before TWIN-13)."""
+    Without it: the preset and the snapshot of the mesh's frame check (the behaviour before TWIN-13).
+    ``cam_faces``: default the cam's current export for a build, the cam of 1 December for a preset.
+    ``allow_still``: part -> why it may stand still, written into the map; :func:`still_parts` lists the others."""
+    cam_faces = cam_faces or (CAM_FACES_DEFAULT if build else CAM_FACES_PRESET)
     mesh = Mesh(Path(mesh_root) / mesh_id)
     man = mesh.manifest
     parts = man["parts"]
@@ -789,7 +801,23 @@ def build_map(mesh_id: str, preset: str = "cad_baseline", table=NAME_TABLE, mesh
         from tools import twin_cushions  # noqa: PLC0415
 
         pm = twin_cushions.patch(pm, mesh_id, build, mesh_root=Path(mesh_root))
+    for p, why in (allow_still or {}).items():
+        if p not in RIGID_PARTS or not why.strip():
+            raise ValueError(f"allow_still: {p!r} needs to be one of {RIGID_PARTS}, with a reason")
+        if not pm["parts"][p]["animated"]:
+            pm["parts"][p]["still_allowed"] = why
     return pm
+
+
+def still_parts(pm: dict) -> list[str]:
+    """Parts that must move but stand still in this map, each with its residual and reason ([] = none)."""
+    out = []
+    for p in RIGID_PARTS:
+        q = pm["parts"].get(p) or {}
+        if q.get("animated") is not True and not q.get("still_allowed"):
+            r = q.get("residual_mm")
+            out.append(f"{p}: residual {'none' if r is None else f'{r} mm'}, {q.get('reason') or 'not in the map'}")
+    return out
 
 
 def _dumps(d: dict) -> str:
@@ -831,11 +859,27 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check", action="store_true", help="exit 1 if the committed map differs from a fresh run")
     ap.add_argument("--mesh-root", default=str(MESH_DIR))
     ap.add_argument("--out-dir", default=str(OUT_DIR))
-    ap.add_argument("--cam-faces", default=str(CAM_FACES_DEFAULT),
-                    help="CAD face export of the cam part (bore and post-hole centres in the cam frame)")
+    ap.add_argument("--cam-faces", default=None,
+                    help="CAD face export of the cam part (bore and post-hole centres in the cam frame); default the cam's "
+                         "current export with --build, the cam of 1 December without")
+    ap.add_argument("--allow-still", nargs=2, action="append", default=[], metavar=("PART", "REASON"),
+                    help="let this part stand still; the reason is written into the map")
     a = ap.parse_args(argv)
-    fresh = build_map(a.mesh, a.preset, mesh_root=Path(a.mesh_root), cam_faces=Path(a.cam_faces), build=a.build)
     path = out_path(a.mesh, Path(a.out_dir))
+    allow = dict(a.allow_still)
+    if a.check and path.exists():   # the reasons the committed map gives
+        parts = json.loads(path.read_text(encoding="utf-8"))["parts"]
+        allow = {p: q["still_allowed"] for p, q in parts.items() if q.get("still_allowed")} | allow
+    fresh = build_map(a.mesh, a.preset, mesh_root=Path(a.mesh_root), cam_faces=Path(a.cam_faces) if a.cam_faces else None,
+                      build=a.build, allow_still=allow)
+    still = still_parts(fresh)
+    if still:
+        print(f"ERROR: {a.mesh}: {len(still)} part(s) that must move would stand still on the page"
+              + ("" if a.check else f"; {path.name} not written") + ":")
+        for line in still:
+            print("  " + line)
+        if not a.check:
+            return 1
     if a.check:
         if not path.exists():
             print(f"STALE: {path} does not exist")
@@ -845,6 +889,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"STALE: {path} differs from a fresh run ({len(d)} differences):")
             for line in d[:20]:
                 print("  " + line)
+            return 1
+        if still:
             return 1
         print(f"OK: {path} is up to date")
         return 0

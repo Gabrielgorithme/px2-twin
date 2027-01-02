@@ -703,6 +703,26 @@
    "audit": "light"
   },
   {
+   "id": "TWIN-CAM-STILL",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 90,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_twin_partmap.py tests/test_twin_cushions.py px2_twin/web/3d/test_animate.py px2_twin/web/3d/test_small_movers.py tests/test_twin_ui.py tests/test_cad_sync.py tests/test_cad_stale.py",
+   "title": "The cams turn again on the twin's page (main is red for it)",
+   "spec": "run2/specs/TWIN-CAM-STILL.md",
+   "acceptance": [
+    "test_animate.py green on both builds without touching it; both cams animated, residual under 0.01 mm.",
+    "Everything made from the wrong pose made again, old against new; only what follows from the cams changed.",
+    "The map tool refuses a moving part that comes out still, and a quick test checks the shown set."
+   ],
+   "est_h": 1.0,
+   "mem_class": "medium",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
    "id": "TENS-BAR-CAD",
    "tier": 2,
    "mode": "auto",
@@ -737,10 +757,12 @@
    "needs_sw": "edit",
    "priority": 71,
    "deps": [
-    "TENS-BAR-CAD"
+    "TENS-BAR-CAD",
+    "TWIN-CAM-STILL"
    ],
    "dep_reason": {
-    "TENS-BAR-CAD": "the saved bar"
+    "TENS-BAR-CAD": "the saved bar",
+    "TWIN-CAM-STILL": "the map tool with the right cam"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py px2_twin/effort/test_effort.py",
    "title": "The new cable bar reaches the twin",

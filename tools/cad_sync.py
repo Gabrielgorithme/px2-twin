@@ -540,7 +540,9 @@ def mesh_and_map(rec: dict, date: str, mesh_id: str, cam_faces: str) -> dict:
         out["stop"] = f"frame check {man['frame_check']['status']} ({man['frame_check'].get('distance_mm')} mm)"
         return out
     out["mirror_in_sync"] = mesh_pipeline.main(["--check-mirror"]) == 0
-    twin_partmap.main(["--mesh", mesh_id, "--build", TWIN_BUILD, "--cam-faces", cam_faces])
+    if twin_partmap.main(["--mesh", mesh_id, "--build", TWIN_BUILD, "--cam-faces", cam_faces]) != 0:
+        out["stop"] = "part map not written: a part that must move would stand still (named above)"  # TWIN-CAM-STILL
+        return out
     pm = read_json(twin_partmap.out_path(mesh_id, Path(twin_partmap.OUT_DIR)))
     out["partmap"] = {p: dict(residual_mm=pm["parts"][p]["residual_mm"], animated=pm["parts"][p]["animated"])
                       for p in twin_partmap.RIGID_PARTS}
@@ -775,7 +777,8 @@ def run_sync(args, mode: str) -> int:
         print("\nGuard PASS. Mesh set, part map and viewer skipped (--no-mesh or no STEP in this record).")
         return 0
     mesh_id = args.mesh_id or f"px2_{date}"
-    cam = args.cam_faces or str(EXPORTS_DIR / "2026-12-04_TWIN-13_raw" / "twin13_cams_allfaces.json")
+    from tools.twin_partmap import CAM_FACES_DEFAULT
+    cam = args.cam_faces or str(CAM_FACES_DEFAULT)
     mm = mesh_and_map(rec, date, mesh_id, cam)
     print(f"\nMesh set {mesh_id}: {mm.get('n_parts')} parts, frame check {mm['frame_check']['status']} "
           f"({mm['frame_check'].get('distance_mm')} mm)")
@@ -814,7 +817,7 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--no-mesh", action="store_true", help="stop after the guard")
         p.add_argument("--no-viewer", action="store_true", help="skip the headless viewer check")
         p.add_argument("--mesh-id", help="mesh set id (default px2_<date>)")
-        p.add_argument("--cam-faces", help="cam face export for the part map (default TWIN-13's)")
+        p.add_argument("--cam-faces", help="cam face export for the part map (default twin_partmap's: the cam's current export)")
         p.add_argument("--discard-open", action="store_true", help="drop unsaved changes in open SolidWorks documents")
         p.add_argument("--task", help="the task running this read (named in a pending refusal; default $RUN2_TASK)")
     p = sub.add_parser("replay", help="rebuild a committed mesh set and part map into scratch/ and compare")
