@@ -1,0 +1,2016 @@
+{
+ "_label": "simulated; rubber laws, friction and nu assumed. E_c = what the dry bench coupon (item 7) would read at 20 %",
+ "shots_mJ": {
+  "408": 246.7,
+  "600": 428.1
+ },
+ "room_deg": 15.1,
+ "coupon": {
+  "coupon_printed": {
+   "E_c_at_20pct": 65.6,
+   "E_c_at_5_10_15pct": [
+    86.4,
+    73.0,
+    67.4
+   ]
+  },
+  "coupon_printed_mu05": {
+   "E_c_at_20pct": 47.9,
+   "E_c_at_5_10_15pct": [
+    66.8,
+    55.2,
+    49.5
+   ]
+  },
+  "coupon_printed_mu60": {
+   "E_c_at_20pct": 71.6,
+   "E_c_at_5_10_15pct": [
+    102.5,
+    85.8,
+    78.3
+   ]
+  },
+  "coupon_neo": {
+   "E_c_at_20pct": 191.1,
+   "E_c_at_5_10_15pct": [
+    144.8,
+    157.9,
+    173.5
+   ]
+  },
+  "coupon_sheet": {
+   "E_c_at_20pct": 186.6,
+   "E_c_at_5_10_15pct": [
+    223.8,
+    205.0,
+    187.8
+   ]
+  }
+ },
+ "E_c_of_listed_softest_42.3": 57.9,
+ "law_on_saved_block": {
+  "40.3": {
+   "408": {
+    "strain": 0.361,
+    "stop_deg": -43.43
+   },
+   "600": {
+    "strain": 0.476,
+    "stop_deg": -46.66
+   }
+  },
+  "42.3": {
+   "408": {
+    "strain": 0.353,
+    "stop_deg": -43.19
+   },
+   "600": {
+    "strain": 0.464,
+    "stop_deg": -46.34
+   }
+  },
+  "111.0": {
+   "408": {
+    "strain": 0.218,
+    "stop_deg": -39.42
+   },
+   "600": {
+    "strain": 0.287,
+    "stop_deg": -41.35
+   }
+  },
+  "200.0": {
+   "408": {
+    "strain": 0.162,
+    "stop_deg": -37.88
+   },
+   "600": {
+    "strain": 0.214,
+    "stop_deg": -39.31
+   }
+  }
+ },
+ "brick": {
+  "base": {
+   "last_deg": 15.1,
+   "torque": [
+    0,
+    373,
+    713,
+    1019,
+    1317,
+    1599,
+    1884,
+    2159,
+    2415,
+    2669,
+    2927,
+    3179,
+    3430,
+    3714,
+    4048,
+    4456,
+    4452
+   ],
+   "E_c_for_ratio_1.25": 58.9,
+   "shots": {
+    "40.3": {
+     "408": {
+      "holds_ratio": 1.32,
+      "ratio_ends_at": "cap",
+      "stop_deg": -45.7,
+      "torque_Nmm": 2156,
+      "squash": 0.346,
+      "at_r": 6.623,
+      "squash_mean": 0.231,
+      "stretch": 0.931,
+      "crush": 0.596,
+      "back_sag": 0.84,
+      "bulge_in": 0.401,
+      "bulge_out": 1.316,
+      "bulge_end": 0.707
+     },
+     "600": {
+      "holds_ratio": 0.855,
+      "ratio_ends_at": "room"
+     }
+    },
+    "57.9": {
+     "408": {
+      "holds_ratio": 1.897,
+      "ratio_ends_at": "cap",
+      "stop_deg": -43.54,
+      "torque_Nmm": 2613,
+      "squash": 0.28,
+      "at_r": 6.869,
+      "squash_mean": 0.193,
+      "stretch": 0.681,
+      "crush": 0.501,
+      "back_sag": 0.699,
+      "bulge_in": 0.259,
+      "bulge_out": 1.048,
+      "bulge_end": 0.58
+     },
+     "600": {
+      "holds_ratio": 1.228,
+      "ratio_ends_at": "room",
+      "stop_deg": -46.99,
+      "torque_Nmm": 3445,
+      "squash": 0.383,
+      "at_r": 6.623,
+      "squash_mean": 0.252,
+      "stretch": 1.122,
+      "crush": 0.646,
+      "back_sag": 0.96,
+      "bulge_in": 0.517,
+      "bulge_out": 1.504,
+      "bulge_end": 0.788
+     }
+    },
+    "65.0": {
+     "408": {
+      "holds_ratio": 2.129,
+      "ratio_ends_at": "cap",
+      "stop_deg": -42.93,
+      "torque_Nmm": 2779,
+      "squash": 0.263,
+      "at_r": 6.882,
+      "squash_mean": 0.182,
+      "stretch": 0.62,
+      "crush": 0.47,
+      "back_sag": 0.666,
+      "bulge_in": 0.225,
+      "bulge_out": 0.976,
+      "bulge_end": 0.544
+     },
+     "600": {
+      "holds_ratio": 1.379,
+      "ratio_ends_at": "room",
+      "stop_deg": -46.19,
+      "torque_Nmm": 3615,
+      "squash": 0.36,
+      "at_r": 6.623,
+      "squash_mean": 0.239,
+      "stretch": 0.998,
+      "crush": 0.615,
+      "back_sag": 0.885,
+      "bulge_in": 0.442,
+      "bulge_out": 1.385,
+      "bulge_end": 0.738
+     }
+    },
+    "111.0": {
+     "408": {
+      "holds_ratio": 3.636,
+      "ratio_ends_at": "cap",
+      "stop_deg": -40.57,
+      "torque_Nmm": 3726,
+      "squash": 0.195,
+      "at_r": 6.882,
+      "squash_mean": 0.136,
+      "stretch": 0.411,
+      "crush": 0.337,
+      "back_sag": 0.528,
+      "bulge_in": 0.111,
+      "bulge_out": 0.71,
+      "bulge_end": 0.401
+     },
+     "600": {
+      "holds_ratio": 2.355,
+      "ratio_ends_at": "room",
+      "stop_deg": -43.01,
+      "torque_Nmm": 4782,
+      "squash": 0.265,
+      "at_r": 6.882,
+      "squash_mean": 0.183,
+      "stretch": 0.628,
+      "crush": 0.475,
+      "back_sag": 0.67,
+      "bulge_in": 0.229,
+      "bulge_out": 0.986,
+      "bulge_end": 0.549
+     }
+    },
+    "200.0": {
+     "408": {
+      "holds_ratio": 6.552,
+      "ratio_ends_at": "cap",
+      "stop_deg": -38.65,
+      "torque_Nmm": 5090,
+      "squash": 0.138,
+      "at_r": 6.882,
+      "squash_mean": 0.098,
+      "stretch": 0.262,
+      "crush": 0.242,
+      "back_sag": 0.415,
+      "bulge_in": 0.047,
+      "bulge_out": 0.509,
+      "bulge_end": 0.27
+     },
+     "600": {
+      "holds_ratio": 4.242,
+      "ratio_ends_at": "room",
+      "stop_deg": -40.43,
+      "torque_Nmm": 6600,
+      "squash": 0.191,
+      "at_r": 6.882,
+      "squash_mean": 0.134,
+      "stretch": 0.4,
+      "crush": 0.328,
+      "back_sag": 0.519,
+      "bulge_in": 0.106,
+      "bulge_out": 0.695,
+      "bulge_end": 0.392
+     }
+    }
+   }
+  },
+  "fine": {
+   "last_deg": 15.1,
+   "torque": [
+    0,
+    383,
+    716,
+    1008,
+    1302,
+    1590,
+    1874,
+    2137,
+    2382,
+    2623,
+    2870,
+    3129,
+    3407,
+    3707,
+    4039,
+    4413,
+    4369
+   ],
+   "E_c_for_ratio_1.25": 59.5,
+   "shots": {
+    "40.3": {
+     "408": {
+      "holds_ratio": 1.085,
+      "ratio_ends_at": "cap",
+      "stop_deg": -45.77,
+      "torque_Nmm": 2159,
+      "squash": 0.382,
+      "at_r": 6.799,
+      "squash_mean": 0.241,
+      "stretch": 1.32,
+      "crush": 0.651,
+      "back_sag": 0.872,
+      "bulge_in": 0.503,
+      "bulge_out": 1.166,
+      "bulge_end": 0.661
+     },
+     "600": {
+      "holds_ratio": 0.847,
+      "ratio_ends_at": "room"
+     }
+    },
+    "57.9": {
+     "408": {
+      "holds_ratio": 1.559,
+      "ratio_ends_at": "cap",
+      "stop_deg": -43.59,
+      "torque_Nmm": 2575,
+      "squash": 0.309,
+      "at_r": 6.799,
+      "squash_mean": 0.202,
+      "stretch": 0.925,
+      "crush": 0.558,
+      "back_sag": 0.747,
+      "bulge_in": 0.334,
+      "bulge_out": 0.946,
+      "bulge_end": 0.546
+     },
+     "600": {
+      "holds_ratio": 1.217,
+      "ratio_ends_at": "room",
+      "stop_deg": -47.06,
+      "torque_Nmm": 3460,
+      "squash": 0.423,
+      "at_r": 6.799,
+      "squash_mean": 0.262,
+      "stretch": 1.592,
+      "crush": 0.696,
+      "back_sag": 0.943,
+      "bulge_in": 0.613,
+      "bulge_out": 1.312,
+      "bulge_end": 0.73
+     }
+    },
+    "65.0": {
+     "408": {
+      "holds_ratio": 1.751,
+      "ratio_ends_at": "cap",
+      "stop_deg": -42.98,
+      "torque_Nmm": 2738,
+      "squash": 0.288,
+      "at_r": 6.799,
+      "squash_mean": 0.19,
+      "stretch": 0.829,
+      "crush": 0.527,
+      "back_sag": 0.711,
+      "bulge_in": 0.292,
+      "bulge_out": 0.887,
+      "bulge_end": 0.513
+     },
+     "600": {
+      "holds_ratio": 1.366,
+      "ratio_ends_at": "room",
+      "stop_deg": -46.26,
+      "torque_Nmm": 3628,
+      "squash": 0.398,
+      "at_r": 6.799,
+      "squash_mean": 0.249,
+      "stretch": 1.419,
+      "crush": 0.669,
+      "back_sag": 0.899,
+      "bulge_in": 0.544,
+      "bulge_out": 1.22,
+      "bulge_end": 0.686
+     }
+    },
+    "111.0": {
+     "408": {
+      "holds_ratio": 2.989,
+      "ratio_ends_at": "cap",
+      "stop_deg": -40.59,
+      "torque_Nmm": 3693,
+      "squash": 0.207,
+      "at_r": 6.799,
+      "squash_mean": 0.141,
+      "stretch": 0.515,
+      "crush": 0.391,
+      "back_sag": 0.564,
+      "bulge_in": 0.15,
+      "bulge_out": 0.659,
+      "bulge_end": 0.38
+     },
+     "600": {
+      "holds_ratio": 2.334,
+      "ratio_ends_at": "room",
+      "stop_deg": -43.06,
+      "torque_Nmm": 4711,
+      "squash": 0.291,
+      "at_r": 6.799,
+      "squash_mean": 0.191,
+      "stretch": 0.842,
+      "crush": 0.531,
+      "back_sag": 0.716,
+      "bulge_in": 0.297,
+      "bulge_out": 0.894,
+      "bulge_end": 0.517
+     }
+    },
+    "200.0": {
+     "408": {
+      "holds_ratio": 5.386,
+      "ratio_ends_at": "cap",
+      "stop_deg": -38.66,
+      "torque_Nmm": 5074,
+      "squash": 0.142,
+      "at_r": 6.799,
+      "squash_mean": 0.1,
+      "stretch": 0.317,
+      "crush": 0.296,
+      "back_sag": 0.445,
+      "bulge_in": 0.072,
+      "bulge_out": 0.481,
+      "bulge_end": 0.271
+     },
+     "600": {
+      "holds_ratio": 4.205,
+      "ratio_ends_at": "room",
+      "stop_deg": -40.45,
+      "torque_Nmm": 6546,
+      "squash": 0.202,
+      "at_r": 6.799,
+      "squash_mean": 0.139,
+      "stretch": 0.5,
+      "crush": 0.384,
+      "back_sag": 0.555,
+      "bulge_in": 0.143,
+      "bulge_out": 0.646,
+      "bulge_end": 0.371
+     }
+    }
+   }
+  },
+  "finer": {
+   "stopped_at_deg": 0.0,
+   "torque": [
+    0
+   ]
+  },
+  "mu05": {
+   "last_deg": 15.1,
+   "torque": [
+    0,
+    59,
+    60,
+    91,
+    126,
+    110,
+    111,
+    134,
+    160,
+    181,
+    147,
+    115,
+    100,
+    90,
+    83,
+    77,
+    77
+   ],
+   "E_c_for_ratio_1.25": 1250.0,
+   "shots": {
+    "40.3": {
+     "408": {
+      "holds_ratio": 0.07,
+      "ratio_ends_at": "room"
+     },
+     "600": {
+      "holds_ratio": 0.041,
+      "ratio_ends_at": "room"
+     }
+    },
+    "57.9": {
+     "408": {
+      "holds_ratio": 0.101,
+      "ratio_ends_at": "room"
+     },
+     "600": {
+      "holds_ratio": 0.058,
+      "ratio_ends_at": "room"
+     }
+    },
+    "65.0": {
+     "408": {
+      "holds_ratio": 0.114,
+      "ratio_ends_at": "room"
+     },
+     "600": {
+      "holds_ratio": 0.065,
+      "ratio_ends_at": "room"
+     }
+    },
+    "111.0": {
+     "408": {
+      "holds_ratio": 0.194,
+      "ratio_ends_at": "room"
+     },
+     "600": {
+      "holds_ratio": 0.112,
+      "ratio_ends_at": "room"
+     }
+    },
+    "200.0": {
+     "408": {
+      "holds_ratio": 0.349,
+      "ratio_ends_at": "room"
+     },
+     "600": {
+      "holds_ratio": 0.201,
+      "ratio_ends_at": "room"
+     }
+    }
+   }
+  },
+  "mu60": {
+   "last_deg": 15.1,
+   "torque": [
+    0,
+    523,
+    911,
+    1268,
+    1611,
+    1965,
+    2309,
+    2628,
+    2946,
+    3277,
+    3631,
+    4015,
+    4432,
+    4899,
+    5441,
+    6077,
+    6022
+   ],
+   "E_c_for_ratio_1.25": 46.2,
+   "shots": {
+    "40.3": {
+     "408": {
+      "holds_ratio": 1.267,
+      "ratio_ends_at": "cap",
+      "stop_deg": -44.38,
+      "torque_Nmm": 2461,
+      "squash": 0.354,
+      "at_r": 7.113,
+      "squash_mean": 0.247,
+      "stretch": 0.78,
+      "crush": 0.555,
+      "back_sag": 0.774,
+      "bulge_in": 0.602,
+      "bulge_out": 0.819,
+      "bulge_end": 0.629
+     },
+     "600": {
+      "holds_ratio": 1.09,
+      "ratio_ends_at": "room",
+      "stop_deg": -47.9,
+      "torque_Nmm": 3581,
+      "squash": 0.465,
+      "at_r": 7.113,
+      "squash_mean": 0.313,
+      "stretch": 1.343,
+      "crush": 0.667,
+      "back_sag": 1.002,
+      "bulge_in": 0.909,
+      "bulge_out": 1.189,
+      "bulge_end": 0.854
+     }
+    },
+    "57.9": {
+     "408": {
+      "holds_ratio": 1.82,
+      "ratio_ends_at": "cap",
+      "stop_deg": -42.46,
+      "torque_Nmm": 2910,
+      "squash": 0.292,
+      "at_r": 6.882,
+      "squash_mean": 0.206,
+      "stretch": 0.556,
+      "crush": 0.48,
+      "back_sag": 0.645,
+      "bulge_in": 0.445,
+      "bulge_out": 0.642,
+      "bulge_end": 0.513
+     },
+     "600": {
+      "holds_ratio": 1.566,
+      "ratio_ends_at": "room",
+      "stop_deg": -45.51,
+      "torque_Nmm": 3953,
+      "squash": 0.39,
+      "at_r": 7.113,
+      "squash_mean": 0.27,
+      "stretch": 0.932,
+      "crush": 0.593,
+      "back_sag": 0.85,
+      "bulge_in": 0.695,
+      "bulge_out": 0.931,
+      "bulge_end": 0.696
+     }
+    },
+    "65.0": {
+     "408": {
+      "holds_ratio": 2.043,
+      "ratio_ends_at": "cap",
+      "stop_deg": -41.92,
+      "torque_Nmm": 3084,
+      "squash": 0.274,
+      "at_r": 6.882,
+      "squash_mean": 0.194,
+      "stretch": 0.501,
+      "crush": 0.457,
+      "back_sag": 0.608,
+      "bulge_in": 0.404,
+      "bulge_out": 0.595,
+      "bulge_end": 0.482
+     },
+     "600": {
+      "holds_ratio": 1.758,
+      "ratio_ends_at": "room",
+      "stop_deg": -44.81,
+      "torque_Nmm": 4140,
+      "squash": 0.368,
+      "at_r": 7.113,
+      "squash_mean": 0.256,
+      "stretch": 0.836,
+      "crush": 0.57,
+      "back_sag": 0.803,
+      "bulge_in": 0.637,
+      "bulge_out": 0.861,
+      "bulge_end": 0.654
+     }
+    },
+    "111.0": {
+     "408": {
+      "holds_ratio": 3.49,
+      "ratio_ends_at": "cap",
+      "stop_deg": -39.78,
+      "torque_Nmm": 4113,
+      "squash": 0.202,
+      "at_r": 7.038,
+      "squash_mean": 0.145,
+      "stretch": 0.315,
+      "crush": 0.356,
+      "back_sag": 0.465,
+      "bulge_in": 0.255,
+      "bulge_out": 0.424,
+      "bulge_end": 0.361
+     },
+     "600": {
+      "holds_ratio": 3.002,
+      "ratio_ends_at": "room",
+      "stop_deg": -41.99,
+      "torque_Nmm": 5309,
+      "squash": 0.276,
+      "at_r": 6.882,
+      "squash_mean": 0.196,
+      "stretch": 0.508,
+      "crush": 0.46,
+      "back_sag": 0.613,
+      "bulge_in": 0.409,
+      "bulge_out": 0.601,
+      "bulge_end": 0.486
+     }
+    },
+    "200.0": {
+     "408": {
+      "holds_ratio": 6.288,
+      "ratio_ends_at": "cap",
+      "stop_deg": -38.04,
+      "torque_Nmm": 5604,
+      "squash": 0.143,
+      "at_r": 7.113,
+      "squash_mean": 0.104,
+      "stretch": 0.205,
+      "crush": 0.258,
+      "back_sag": 0.351,
+      "bulge_in": 0.156,
+      "bulge_out": 0.3,
+      "bulge_end": 0.26
+     },
+     "600": {
+      "holds_ratio": 5.41,
+      "ratio_ends_at": "room",
+      "stop_deg": -39.65,
+      "torque_Nmm": 7286,
+      "squash": 0.197,
+      "at_r": 7.076,
+      "squash_mean": 0.142,
+      "stretch": 0.306,
+      "crush": 0.35,
+      "back_sag": 0.457,
+      "bulge_in": 0.247,
+      "bulge_out": 0.415,
+      "bulge_end": 0.354
+     }
+    }
+   }
+  },
+  "neo": {
+   "last_deg": 15.1,
+   "torque": [
+    0,
+    512,
+    1138,
+    1877,
+    2697,
+    3581,
+    4559,
+    5667,
+    6904,
+    8257,
+    9736,
+    11328,
+    13047,
+    14909,
+    16981,
+    19209,
+    19155
+   ],
+   "E_c_for_ratio_1.25": 52.0,
+   "shots": {
+    "40.3": {
+     "408": {
+      "holds_ratio": 1.661,
+      "ratio_ends_at": "cap",
+      "stop_deg": -45.73,
+      "torque_Nmm": 2876,
+      "squash": 0.325,
+      "at_r": 6.623,
+      "squash_mean": 0.231,
+      "stretch": 0.62,
+      "crush": 0.53,
+      "back_sag": 0.857,
+      "bulge_in": 0.301,
+      "bulge_out": 1.056,
+      "bulge_end": 0.705
+     },
+     "600": {
+      "holds_ratio": 0.969,
+      "ratio_ends_at": "room"
+     }
+    },
+    "57.9": {
+     "408": {
+      "holds_ratio": 2.387,
+      "ratio_ends_at": "cap",
+      "stop_deg": -44.05,
+      "torque_Nmm": 3260,
+      "squash": 0.275,
+      "at_r": 6.623,
+      "squash_mean": 0.199,
+      "stretch": 0.486,
+      "crush": 0.456,
+      "back_sag": 0.763,
+      "bulge_in": 0.21,
+      "bulge_out": 0.947,
+      "bulge_end": 0.581
+     },
+     "600": {
+      "holds_ratio": 1.393,
+      "ratio_ends_at": "room",
+      "stop_deg": -46.69,
+      "torque_Nmm": 4690,
+      "squash": 0.353,
+      "at_r": 6.623,
+      "squash_mean": 0.248,
+      "stretch": 0.703,
+      "crush": 0.571,
+      "back_sag": 0.913,
+      "bulge_in": 0.36,
+      "bulge_out": 1.12,
+      "bulge_end": 0.784
+     }
+    },
+    "65.0": {
+     "408": {
+      "holds_ratio": 2.679,
+      "ratio_ends_at": "cap",
+      "stop_deg": -43.56,
+      "torque_Nmm": 3396,
+      "squash": 0.26,
+      "at_r": 6.623,
+      "squash_mean": 0.19,
+      "stretch": 0.45,
+      "crush": 0.434,
+      "back_sag": 0.736,
+      "bulge_in": 0.185,
+      "bulge_out": 0.913,
+      "bulge_end": 0.547
+     },
+     "600": {
+      "holds_ratio": 1.563,
+      "ratio_ends_at": "room",
+      "stop_deg": -46.09,
+      "torque_Nmm": 4869,
+      "squash": 0.336,
+      "at_r": 6.623,
+      "squash_mean": 0.237,
+      "stretch": 0.652,
+      "crush": 0.545,
+      "back_sag": 0.878,
+      "bulge_in": 0.323,
+      "bulge_out": 1.08,
+      "bulge_end": 0.735
+     }
+    },
+    "111.0": {
+     "408": {
+      "holds_ratio": 4.575,
+      "ratio_ends_at": "cap",
+      "stop_deg": -41.53,
+      "torque_Nmm": 4110,
+      "squash": 0.198,
+      "at_r": 6.869,
+      "squash_mean": 0.149,
+      "stretch": 0.311,
+      "crush": 0.344,
+      "back_sag": 0.625,
+      "bulge_in": 0.096,
+      "bulge_out": 0.761,
+      "bulge_end": 0.417
+     },
+     "600": {
+      "holds_ratio": 2.67,
+      "ratio_ends_at": "room",
+      "stop_deg": -43.63,
+      "torque_Nmm": 5860,
+      "squash": 0.263,
+      "at_r": 6.623,
+      "squash_mean": 0.191,
+      "stretch": 0.455,
+      "crush": 0.437,
+      "back_sag": 0.739,
+      "bulge_in": 0.188,
+      "bulge_out": 0.918,
+      "bulge_end": 0.551
+     }
+    },
+    "200.0": {
+     "408": {
+      "holds_ratio": 8.244,
+      "ratio_ends_at": "cap",
+      "stop_deg": -39.71,
+      "torque_Nmm": 5116,
+      "squash": 0.149,
+      "at_r": 6.882,
+      "squash_mean": 0.112,
+      "stretch": 0.227,
+      "crush": 0.257,
+      "back_sag": 0.519,
+      "bulge_in": 0.036,
+      "bulge_out": 0.605,
+      "bulge_end": 0.314
+     },
+     "600": {
+      "holds_ratio": 4.81,
+      "ratio_ends_at": "room",
+      "stop_deg": -41.4,
+      "torque_Nmm": 7230,
+      "squash": 0.194,
+      "at_r": 6.882,
+      "squash_mean": 0.146,
+      "stretch": 0.304,
+      "crush": 0.339,
+      "back_sag": 0.618,
+      "bulge_in": 0.092,
+      "bulge_out": 0.751,
+      "bulge_end": 0.409
+     }
+    }
+   }
+  },
+  "sheet": {
+   "last_deg": 15.1,
+   "torque": [
+    0,
+    763,
+    1688,
+    2601,
+    3421,
+    4161,
+    4946,
+    5804,
+    6739,
+    7733,
+    8801,
+    9929,
+    11126,
+    12447,
+    13919,
+    15549,
+    15570
+   ],
+   "E_c_for_ratio_1.25": 55.3,
+   "shots": {
+    "40.3": {
+     "408": {
+      "holds_ratio": 1.566,
+      "ratio_ends_at": "cap",
+      "stop_deg": -45.7,
+      "torque_Nmm": 2484,
+      "squash": 0.325,
+      "at_r": 6.623,
+      "squash_mean": 0.224,
+      "stretch": 0.739,
+      "crush": 0.532,
+      "back_sag": 0.844,
+      "bulge_in": 0.324,
+      "bulge_out": 1.209,
+      "bulge_end": 0.679
+     },
+     "600": {
+      "holds_ratio": 0.911,
+      "ratio_ends_at": "room"
+     }
+    },
+    "57.9": {
+     "408": {
+      "holds_ratio": 2.25,
+      "ratio_ends_at": "cap",
+      "stop_deg": -43.77,
+      "torque_Nmm": 2858,
+      "squash": 0.267,
+      "at_r": 6.623,
+      "squash_mean": 0.189,
+      "stretch": 0.54,
+      "crush": 0.451,
+      "back_sag": 0.74,
+      "bulge_in": 0.201,
+      "bulge_out": 1.03,
+      "bulge_end": 0.558
+     },
+     "600": {
+      "holds_ratio": 1.308,
+      "ratio_ends_at": "room",
+      "stop_deg": -46.81,
+      "torque_Nmm": 4042,
+      "squash": 0.357,
+      "at_r": 6.623,
+      "squash_mean": 0.242,
+      "stretch": 0.881,
+      "crush": 0.577,
+      "back_sag": 0.907,
+      "bulge_in": 0.41,
+      "bulge_out": 1.32,
+      "bulge_end": 0.752
+     }
+    },
+    "65.0": {
+     "408": {
+      "holds_ratio": 2.526,
+      "ratio_ends_at": "cap",
+      "stop_deg": -43.21,
+      "torque_Nmm": 2994,
+      "squash": 0.25,
+      "at_r": 6.623,
+      "squash_mean": 0.179,
+      "stretch": 0.491,
+      "crush": 0.426,
+      "back_sag": 0.711,
+      "bulge_in": 0.17,
+      "bulge_out": 0.977,
+      "bulge_end": 0.525
+     },
+     "600": {
+      "holds_ratio": 1.469,
+      "ratio_ends_at": "room",
+      "stop_deg": -46.12,
+      "torque_Nmm": 4201,
+      "squash": 0.338,
+      "at_r": 6.623,
+      "squash_mean": 0.231,
+      "stretch": 0.791,
+      "crush": 0.549,
+      "back_sag": 0.868,
+      "bulge_in": 0.355,
+      "bulge_out": 1.249,
+      "bulge_end": 0.707
+     }
+    },
+    "111.0": {
+     "408": {
+      "holds_ratio": 4.314,
+      "ratio_ends_at": "cap",
+      "stop_deg": -40.95,
+      "torque_Nmm": 3750,
+      "squash": 0.18,
+      "at_r": 6.734,
+      "squash_mean": 0.133,
+      "stretch": 0.324,
+      "crush": 0.324,
+      "back_sag": 0.596,
+      "bulge_in": 0.067,
+      "bulge_out": 0.76,
+      "bulge_end": 0.39
+     },
+     "600": {
+      "holds_ratio": 2.508,
+      "ratio_ends_at": "room",
+      "stop_deg": -43.29,
+      "torque_Nmm": 5162,
+      "squash": 0.252,
+      "at_r": 6.623,
+      "squash_mean": 0.18,
+      "stretch": 0.498,
+      "crush": 0.43,
+      "back_sag": 0.715,
+      "bulge_in": 0.174,
+      "bulge_out": 0.985,
+      "bulge_end": 0.529
+     }
+    },
+    "200.0": {
+     "408": {
+      "holds_ratio": 7.772,
+      "ratio_ends_at": "cap",
+      "stop_deg": -39.0,
+      "torque_Nmm": 4957,
+      "squash": 0.127,
+      "at_r": 6.882,
+      "squash_mean": 0.095,
+      "stretch": 0.214,
+      "crush": 0.228,
+      "back_sag": 0.484,
+      "bulge_in": 0.004,
+      "bulge_out": 0.57,
+      "bulge_end": 0.281
+     },
+     "600": {
+      "holds_ratio": 4.519,
+      "ratio_ends_at": "room",
+      "stop_deg": -40.81,
+      "torque_Nmm": 6616,
+      "squash": 0.176,
+      "at_r": 6.788,
+      "squash_mean": 0.131,
+      "stretch": 0.315,
+      "crush": 0.318,
+      "back_sag": 0.589,
+      "bulge_in": 0.061,
+      "bulge_out": 0.747,
+      "bulge_end": 0.383
+     }
+    }
+   }
+  },
+  "toe": {
+   "last_deg": 15.1,
+   "torque": [
+    0,
+    468,
+    858,
+    1182,
+    1487,
+    1777,
+    2066,
+    2341,
+    2599,
+    2858,
+    3121,
+    3395,
+    3662,
+    3942,
+    4270,
+    4676,
+    4672
+   ],
+   "E_c_for_ratio_1.25": 54.6,
+   "shots": {
+    "40.3": {
+     "408": {
+      "holds_ratio": 1.154,
+      "ratio_ends_at": "cap",
+      "stop_deg": -45.13,
+      "torque_Nmm": 2203,
+      "squash": 0.37,
+      "at_r": 6.755,
+      "squash_mean": 0.244,
+      "stretch": 1.18,
+      "crush": 0.639,
+      "back_sag": 0.729,
+      "bulge_in": 0.499,
+      "bulge_out": 1.136,
+      "bulge_end": 0.613
+     },
+     "600": {
+      "holds_ratio": 0.923,
+      "ratio_ends_at": "room"
+     }
+    },
+    "57.9": {
+     "408": {
+      "holds_ratio": 1.658,
+      "ratio_ends_at": "cap",
+      "stop_deg": -43.01,
+      "torque_Nmm": 2663,
+      "squash": 0.301,
+      "at_r": 6.755,
+      "squash_mean": 0.205,
+      "stretch": 0.896,
+      "crush": 0.565,
+      "back_sag": 0.565,
+      "bulge_in": 0.361,
+      "bulge_out": 0.878,
+      "bulge_end": 0.491
+     },
+     "600": {
+      "holds_ratio": 1.326,
+      "ratio_ends_at": "room",
+      "stop_deg": -46.4,
+      "torque_Nmm": 3478,
+      "squash": 0.41,
+      "at_r": 6.755,
+      "squash_mean": 0.265,
+      "stretch": 1.374,
+      "crush": 0.677,
+      "back_sag": 0.835,
+      "bulge_in": 0.594,
+      "bulge_out": 1.299,
+      "bulge_end": 0.692
+     }
+    },
+    "65.0": {
+     "408": {
+      "holds_ratio": 1.862,
+      "ratio_ends_at": "cap",
+      "stop_deg": -42.42,
+      "torque_Nmm": 2835,
+      "squash": 0.282,
+      "at_r": 6.755,
+      "squash_mean": 0.194,
+      "stretch": 0.822,
+      "crush": 0.541,
+      "back_sag": 0.521,
+      "bulge_in": 0.324,
+      "bulge_out": 0.81,
+      "bulge_end": 0.458
+     },
+     "600": {
+      "holds_ratio": 1.489,
+      "ratio_ends_at": "room",
+      "stop_deg": -45.61,
+      "torque_Nmm": 3683,
+      "squash": 0.385,
+      "at_r": 6.755,
+      "squash_mean": 0.252,
+      "stretch": 1.251,
+      "crush": 0.654,
+      "back_sag": 0.768,
+      "bulge_in": 0.534,
+      "bulge_out": 1.197,
+      "bulge_end": 0.642
+     }
+    },
+    "111.0": {
+     "408": {
+      "holds_ratio": 3.179,
+      "ratio_ends_at": "cap",
+      "stop_deg": -40.11,
+      "torque_Nmm": 3826,
+      "squash": 0.206,
+      "at_r": 6.755,
+      "squash_mean": 0.147,
+      "stretch": 0.539,
+      "crush": 0.426,
+      "back_sag": 0.364,
+      "bulge_in": 0.194,
+      "bulge_out": 0.566,
+      "bulge_end": 0.343
+     },
+     "600": {
+      "holds_ratio": 2.542,
+      "ratio_ends_at": "room",
+      "stop_deg": -42.5,
+      "torque_Nmm": 4877,
+      "squash": 0.285,
+      "at_r": 6.755,
+      "squash_mean": 0.196,
+      "stretch": 0.832,
+      "crush": 0.545,
+      "back_sag": 0.527,
+      "bulge_in": 0.329,
+      "bulge_out": 0.819,
+      "bulge_end": 0.462
+     }
+    },
+    "200.0": {
+     "408": {
+      "holds_ratio": 5.728,
+      "ratio_ends_at": "cap",
+      "stop_deg": -38.25,
+      "torque_Nmm": 5282,
+      "squash": 0.144,
+      "at_r": 6.777,
+      "squash_mean": 0.107,
+      "stretch": 0.325,
+      "crush": 0.303,
+      "back_sag": 0.265,
+      "bulge_in": 0.114,
+      "bulge_out": 0.391,
+      "bulge_end": 0.249
+     },
+     "600": {
+      "holds_ratio": 4.58,
+      "ratio_ends_at": "room",
+      "stop_deg": -39.97,
+      "torque_Nmm": 6780,
+      "squash": 0.201,
+      "at_r": 6.755,
+      "squash_mean": 0.144,
+      "stretch": 0.522,
+      "crush": 0.417,
+      "back_sag": 0.356,
+      "bulge_in": 0.187,
+      "bulge_out": 0.552,
+      "bulge_end": 0.336
+     }
+    }
+   }
+  },
+  "toe_mu05": {
+   "stopped_at_deg": 9.0,
+   "torque": [
+    0,
+    301,
+    634,
+    879,
+    1109,
+    1325,
+    1503,
+    1679,
+    1760,
+    1724
+   ]
+  },
+  "toe_mu15": {
+   "last_deg": 15.1,
+   "torque": [
+    0,
+    354,
+    728,
+    1008,
+    1281,
+    1531,
+    1769,
+    2003,
+    2233,
+    2450,
+    2666,
+    2879,
+    3077,
+    3259,
+    3463,
+    3725,
+    3707
+   ],
+   "E_c_for_ratio_1.25": 65.0,
+   "shots": {
+    "40.3": {
+     "408": {
+      "holds_ratio": 0.912,
+      "ratio_ends_at": "cap",
+      "stop_deg": -46.21,
+      "torque_Nmm": 1979,
+      "squash": 0.422,
+      "at_r": 6.755,
+      "squash_mean": 0.26,
+      "stretch": 2.498,
+      "crush": 0.753,
+      "back_sag": 0.923,
+      "bulge_in": 0.232,
+      "bulge_out": 1.546,
+      "bulge_end": 0.718
+     },
+     "600": {
+      "holds_ratio": 0.775,
+      "ratio_ends_at": "room"
+     }
+    },
+    "57.9": {
+     "408": {
+      "holds_ratio": 1.311,
+      "ratio_ends_at": "cap",
+      "stop_deg": -43.89,
+      "torque_Nmm": 2444,
+      "squash": 0.342,
+      "at_r": 6.755,
+      "squash_mean": 0.219,
+      "stretch": 1.745,
+      "crush": 0.685,
+      "back_sag": 0.723,
+      "bulge_in": 0.146,
+      "bulge_out": 1.219,
+      "bulge_end": 0.58
+     },
+     "600": {
+      "holds_ratio": 1.114,
+      "ratio_ends_at": "room",
+      "stop_deg": -47.64,
+      "torque_Nmm": 3116,
+      "squash": 0.469,
+      "at_r": 6.755,
+      "squash_mean": 0.28,
+      "stretch": 3.03,
+      "crush": 0.786,
+      "back_sag": 1.049,
+      "bulge_in": 0.303,
+      "bulge_out": 1.773,
+      "bulge_end": 0.802
+     }
+    },
+    "65.0": {
+     "408": {
+      "holds_ratio": 1.471,
+      "ratio_ends_at": "cap",
+      "stop_deg": -43.24,
+      "torque_Nmm": 2606,
+      "squash": 0.32,
+      "at_r": 6.755,
+      "squash_mean": 0.207,
+      "stretch": 1.566,
+      "crush": 0.662,
+      "back_sag": 0.672,
+      "bulge_in": 0.124,
+      "bulge_out": 1.131,
+      "bulge_end": 0.537
+     },
+     "600": {
+      "holds_ratio": 1.25,
+      "ratio_ends_at": "room",
+      "stop_deg": -46.75,
+      "torque_Nmm": 3294,
+      "squash": 0.439,
+      "at_r": 6.755,
+      "squash_mean": 0.268,
+      "stretch": 2.696,
+      "crush": 0.766,
+      "back_sag": 0.969,
+      "bulge_in": 0.255,
+      "bulge_out": 1.626,
+      "bulge_end": 0.749
+     }
+    },
+    "111.0": {
+     "408": {
+      "holds_ratio": 2.512,
+      "ratio_ends_at": "cap",
+      "stop_deg": -40.73,
+      "torque_Nmm": 3518,
+      "squash": 0.232,
+      "at_r": 6.755,
+      "squash_mean": 0.158,
+      "stretch": 0.954,
+      "crush": 0.546,
+      "back_sag": 0.482,
+      "bulge_in": 0.042,
+      "bulge_out": 0.805,
+      "bulge_end": 0.397
+     },
+     "600": {
+      "holds_ratio": 2.135,
+      "ratio_ends_at": "room",
+      "stop_deg": -43.33,
+      "torque_Nmm": 4482,
+      "squash": 0.323,
+      "at_r": 6.755,
+      "squash_mean": 0.209,
+      "stretch": 1.589,
+      "crush": 0.665,
+      "back_sag": 0.679,
+      "bulge_in": 0.127,
+      "bulge_out": 1.142,
+      "bulge_end": 0.543
+     }
+    },
+    "200.0": {
+     "408": {
+      "holds_ratio": 4.527,
+      "ratio_ends_at": "cap",
+      "stop_deg": -38.71,
+      "torque_Nmm": 4897,
+      "squash": 0.162,
+      "at_r": 6.755,
+      "squash_mean": 0.114,
+      "stretch": 0.551,
+      "crush": 0.409,
+      "back_sag": 0.339,
+      "bulge_in": -0.009,
+      "bulge_out": 0.563,
+      "bulge_end": 0.281
+     },
+     "600": {
+      "holds_ratio": 3.846,
+      "ratio_ends_at": "room",
+      "stop_deg": -40.58,
+      "torque_Nmm": 6232,
+      "squash": 0.227,
+      "at_r": 6.755,
+      "squash_mean": 0.155,
+      "stretch": 0.921,
+      "crush": 0.537,
+      "back_sag": 0.471,
+      "bulge_in": 0.037,
+      "bulge_out": 0.787,
+      "bulge_end": 0.389
+     }
+    }
+   }
+  },
+  "mu15": {
+   "last_deg": 15.1,
+   "torque": [
+    0,
+    139,
+    205,
+    254,
+    304,
+    343,
+    194,
+    239,
+    281,
+    316,
+    281,
+    156,
+    123,
+    106,
+    95,
+    87,
+    86
+   ],
+   "E_c_for_ratio_1.25": 650.0,
+   "shots": {
+    "40.3": {
+     "408": {
+      "holds_ratio": 0.135,
+      "ratio_ends_at": "room"
+     },
+     "600": {
+      "holds_ratio": 0.078,
+      "ratio_ends_at": "room"
+     }
+    },
+    "57.9": {
+     "408": {
+      "holds_ratio": 0.194,
+      "ratio_ends_at": "room"
+     },
+     "600": {
+      "holds_ratio": 0.112,
+      "ratio_ends_at": "room"
+     }
+    },
+    "65.0": {
+     "408": {
+      "holds_ratio": 0.217,
+      "ratio_ends_at": "room"
+     },
+     "600": {
+      "holds_ratio": 0.125,
+      "ratio_ends_at": "room"
+     }
+    },
+    "111.0": {
+     "408": {
+      "holds_ratio": 0.371,
+      "ratio_ends_at": "room"
+     },
+     "600": {
+      "holds_ratio": 0.214,
+      "ratio_ends_at": "room"
+     }
+    },
+    "200.0": {
+     "408": {
+      "holds_ratio": 0.669,
+      "ratio_ends_at": "room"
+     },
+     "600": {
+      "holds_ratio": 0.386,
+      "ratio_ends_at": "room"
+     }
+    }
+   }
+  },
+  "toe_wide": {
+   "last_deg": 15.1,
+   "torque": [
+    0,
+    517,
+    947,
+    1306,
+    1641,
+    1962,
+    2280,
+    2582,
+    2866,
+    3150,
+    3439,
+    3735,
+    4026,
+    4334,
+    4698,
+    5148,
+    5143
+   ],
+   "E_c_for_ratio_1.25": 49.5,
+   "shots": {
+    "40.3": {
+     "408": {
+      "holds_ratio": 1.273,
+      "ratio_ends_at": "cap",
+      "stop_deg": -44.52,
+      "torque_Nmm": 2315,
+      "squash": 0.35,
+      "at_r": 6.755,
+      "squash_mean": 0.231,
+      "stretch": 1.091,
+      "crush": 0.621,
+      "back_sag": 0.697,
+      "bulge_in": 0.469,
+      "bulge_out": 1.061,
+      "bulge_end": 0.588
+     },
+     "600": {
+      "holds_ratio": 1.017,
+      "ratio_ends_at": "room",
+      "stop_deg": -48.37,
+      "torque_Nmm": 3161,
+      "squash": 0.469,
+      "at_r": 6.755,
+      "squash_mean": 0.289,
+      "stretch": 1.656,
+      "crush": 0.727,
+      "back_sag": 1.048,
+      "bulge_in": 0.792,
+      "bulge_out": 1.63,
+      "bulge_end": 0.837
+     }
+    },
+    "57.9": {
+     "408": {
+      "holds_ratio": 1.829,
+      "ratio_ends_at": "cap",
+      "stop_deg": -42.5,
+      "torque_Nmm": 2805,
+      "squash": 0.285,
+      "at_r": 6.755,
+      "squash_mean": 0.193,
+      "stretch": 0.83,
+      "crush": 0.546,
+      "back_sag": 0.541,
+      "bulge_in": 0.34,
+      "bulge_out": 0.821,
+      "bulge_end": 0.473
+     },
+     "600": {
+      "holds_ratio": 1.461,
+      "ratio_ends_at": "room",
+      "stop_deg": -45.73,
+      "torque_Nmm": 3639,
+      "squash": 0.389,
+      "at_r": 6.755,
+      "squash_mean": 0.251,
+      "stretch": 1.271,
+      "crush": 0.66,
+      "back_sag": 0.796,
+      "bulge_in": 0.556,
+      "bulge_out": 1.214,
+      "bulge_end": 0.662
+     }
+    },
+    "65.0": {
+     "408": {
+      "holds_ratio": 2.053,
+      "ratio_ends_at": "cap",
+      "stop_deg": -41.94,
+      "torque_Nmm": 2989,
+      "squash": 0.266,
+      "at_r": 6.755,
+      "squash_mean": 0.182,
+      "stretch": 0.761,
+      "crush": 0.522,
+      "back_sag": 0.499,
+      "bulge_in": 0.305,
+      "bulge_out": 0.758,
+      "bulge_end": 0.444
+     },
+     "600": {
+      "holds_ratio": 1.64,
+      "ratio_ends_at": "room",
+      "stop_deg": -44.97,
+      "torque_Nmm": 3864,
+      "squash": 0.365,
+      "at_r": 6.755,
+      "squash_mean": 0.238,
+      "stretch": 1.157,
+      "crush": 0.636,
+      "back_sag": 0.734,
+      "bulge_in": 0.501,
+      "bulge_out": 1.118,
+      "bulge_end": 0.615
+     }
+    },
+    "111.0": {
+     "408": {
+      "holds_ratio": 3.506,
+      "ratio_ends_at": "cap",
+      "stop_deg": -39.75,
+      "torque_Nmm": 4039,
+      "squash": 0.194,
+      "at_r": 6.755,
+      "squash_mean": 0.138,
+      "stretch": 0.496,
+      "crush": 0.405,
+      "back_sag": 0.348,
+      "bulge_in": 0.182,
+      "bulge_out": 0.531,
+      "bulge_end": 0.338
+     },
+     "600": {
+      "holds_ratio": 2.8,
+      "ratio_ends_at": "room",
+      "stop_deg": -42.01,
+      "torque_Nmm": 5142,
+      "squash": 0.269,
+      "at_r": 6.755,
+      "squash_mean": 0.184,
+      "stretch": 0.77,
+      "crush": 0.526,
+      "back_sag": 0.505,
+      "bulge_in": 0.309,
+      "bulge_out": 0.766,
+      "bulge_end": 0.448
+     }
+    },
+    "200.0": {
+     "408": {
+      "holds_ratio": 6.317,
+      "ratio_ends_at": "cap",
+      "stop_deg": -37.99,
+      "torque_Nmm": 5582,
+      "squash": 0.136,
+      "at_r": 6.885,
+      "squash_mean": 0.101,
+      "stretch": 0.297,
+      "crush": 0.284,
+      "back_sag": 0.255,
+      "bulge_in": 0.109,
+      "bulge_out": 0.369,
+      "bulge_end": 0.246
+     },
+     "600": {
+      "holds_ratio": 5.046,
+      "ratio_ends_at": "room",
+      "stop_deg": -39.62,
+      "torque_Nmm": 7157,
+      "squash": 0.189,
+      "at_r": 6.755,
+      "squash_mean": 0.136,
+      "stretch": 0.48,
+      "crush": 0.397,
+      "back_sag": 0.34,
+      "bulge_in": 0.176,
+      "bulge_out": 0.519,
+      "bulge_end": 0.332
+     }
+    }
+   }
+  },
+  "toe_fine": {
+   "stopped_at_deg": 0.0,
+   "torque": [
+    0
+   ]
+  },
+  "bar5": {
+   "last_deg": 15.1,
+   "torque": [
+    0,
+    329,
+    576,
+    814,
+    1037,
+    1275,
+    1514,
+    1762,
+    1998,
+    2177,
+    2333,
+    2502,
+    2700,
+    2934,
+    3196,
+    3498,
+    3420
+   ],
+   "E_c_for_ratio_1.25": 73.8,
+   "shots": {
+    "40.3": {
+     "408": {
+      "holds_ratio": 1.022,
+      "ratio_ends_at": "cap",
+      "stop_deg": -47.23,
+      "torque_Nmm": 1934,
+      "squash": 0.395,
+      "at_r": 6.0,
+      "squash_mean": 0.224,
+      "stretch": 1.363,
+      "crush": 0.678,
+      "back_sag": 1.223,
+      "bulge_in": -0.144,
+      "bulge_out": 2.01,
+      "bulge_end": 1.019
+     },
+     "600": {
+      "holds_ratio": 0.683,
+      "ratio_ends_at": "room"
+     }
+    },
+    "57.9": {
+     "408": {
+      "holds_ratio": 1.468,
+      "ratio_ends_at": "cap",
+      "stop_deg": -44.77,
+      "torque_Nmm": 2269,
+      "squash": 0.311,
+      "at_r": 6.0,
+      "squash_mean": 0.182,
+      "stretch": 0.988,
+      "crush": 0.571,
+      "back_sag": 0.996,
+      "bulge_in": -0.269,
+      "bulge_out": 1.579,
+      "bulge_end": 0.797
+     },
+     "600": {
+      "holds_ratio": 0.981,
+      "ratio_ends_at": "room"
+     }
+    },
+    "65.0": {
+     "408": {
+      "holds_ratio": 1.648,
+      "ratio_ends_at": "cap",
+      "stop_deg": -44.07,
+      "torque_Nmm": 2421,
+      "squash": 0.285,
+      "at_r": 6.0,
+      "squash_mean": 0.171,
+      "stretch": 0.877,
+      "crush": 0.539,
+      "back_sag": 0.934,
+      "bulge_in": -0.29,
+      "bulge_out": 1.471,
+      "bulge_end": 0.736
+     },
+     "600": {
+      "holds_ratio": 1.101,
+      "ratio_ends_at": "room",
+      "stop_deg": -47.77,
+      "torque_Nmm": 3299,
+      "squash": 0.411,
+      "at_r": 6.0,
+      "squash_mean": 0.233,
+      "stretch": 1.487,
+      "crush": 0.706,
+      "back_sag": 1.274,
+      "bulge_in": -0.101,
+      "bulge_out": 2.121,
+      "bulge_end": 1.069
+     }
+    },
+    "111.0": {
+     "408": {
+      "holds_ratio": 2.815,
+      "ratio_ends_at": "cap",
+      "stop_deg": -41.42,
+      "torque_Nmm": 3385,
+      "squash": 0.197,
+      "at_r": 6.0,
+      "squash_mean": 0.127,
+      "stretch": 0.543,
+      "crush": 0.409,
+      "back_sag": 0.692,
+      "bulge_in": -0.314,
+      "bulge_out": 1.088,
+      "bulge_end": 0.502
+     },
+     "600": {
+      "holds_ratio": 1.88,
+      "ratio_ends_at": "room",
+      "stop_deg": -44.17,
+      "torque_Nmm": 4161,
+      "squash": 0.289,
+      "at_r": 6.0,
+      "squash_mean": 0.172,
+      "stretch": 0.891,
+      "crush": 0.544,
+      "back_sag": 0.942,
+      "bulge_in": -0.288,
+      "bulge_out": 1.485,
+      "bulge_end": 0.744
+     }
+    },
+    "200.0": {
+     "408": {
+      "holds_ratio": 5.071,
+      "ratio_ends_at": "cap",
+      "stop_deg": -39.29,
+      "torque_Nmm": 4534,
+      "squash": 0.123,
+      "at_r": 6.0,
+      "squash_mean": 0.088,
+      "stretch": 0.296,
+      "crush": 0.276,
+      "back_sag": 0.518,
+      "bulge_in": -0.332,
+      "bulge_out": 0.806,
+      "bulge_end": 0.322
+     },
+     "600": {
+      "holds_ratio": 3.388,
+      "ratio_ends_at": "room",
+      "stop_deg": -41.26,
+      "torque_Nmm": 6000,
+      "squash": 0.191,
+      "at_r": 6.0,
+      "squash_mean": 0.125,
+      "stretch": 0.525,
+      "crush": 0.4,
+      "back_sag": 0.679,
+      "bulge_in": -0.315,
+      "bulge_out": 1.067,
+      "bulge_end": 0.488
+     }
+    }
+   }
+  }
+ },
+ "tet_torque": {
+  "printed_h6": {
+   "deg": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0
+   ],
+   "torque": [
+    0,
+    346,
+    709,
+    993,
+    1249,
+    1491,
+    1730,
+    1950,
+    2158,
+    2359,
+    2566
+   ],
+   "slid_out_mm": [
+    0.04,
+    0.09,
+    0.13,
+    0.18,
+    0.22,
+    0.25,
+    0.3,
+    0.34,
+    0.39,
+    0.43
+   ]
+  },
+  "neo_h6": {
+   "deg": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0
+   ],
+   "torque": [
+    0,
+    430,
+    1100,
+    1816,
+    2589,
+    3476,
+    4441,
+    5468
+   ],
+   "slid_out_mm": [
+    0.04,
+    0.08,
+    0.12,
+    0.17,
+    0.21,
+    0.26,
+    0.31
+   ]
+  },
+  "sheet_h6": {
+   "deg": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0
+   ],
+   "torque": [
+    0,
+    529,
+    1509,
+    2344,
+    3131,
+    3889,
+    4611,
+    5229,
+    5682,
+    6579
+   ],
+   "slid_out_mm": [
+    0.03,
+    0.07,
+    0.11,
+    0.15,
+    0.19,
+    0.24,
+    0.29,
+    0.36,
+    0.41
+   ]
+  },
+  "full_dry": {
+   "deg": [
+    0.0,
+    1.0
+   ],
+   "torque": [
+    0,
+    317
+   ],
+   "slid_out_mm": [
+    0.04
+   ]
+  },
+  "full_slip": {
+   "deg": [
+    0.0,
+    1.0
+   ],
+   "torque": [
+    0,
+    78
+   ],
+   "slid_out_mm": [
+    0.02
+   ]
+  },
+  "full_printed": {
+   "deg": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0
+   ],
+   "torque": [
+    0,
+    303,
+    623,
+    941,
+    1230,
+    1497,
+    1739,
+    1939
+   ],
+   "slid_out_mm": [
+    0.04,
+    0.08,
+    0.12,
+    0.17,
+    0.2,
+    0.25,
+    0.3
+   ]
+  }
+ }
+}

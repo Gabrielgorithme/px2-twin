@@ -1,0 +1,11 @@
+{
+ "_label": "simulated room, law estimate",
+ "E_c_MPa": 42.3,
+ "least_squash_408_W8.1": 0.328,
+ "theta_deg": 132.5,
+ "r": [
+  5.75,
+  9.75
+ ],
+ "least_squash_408_W9.85": 0.297
+}
