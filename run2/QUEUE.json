@@ -723,6 +723,45 @@
    "audit": "full"
   },
   {
+   "id": "STOP-98A-CAP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 30,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
+   "title": "Is the rubber stop block really at 0.89 of its limit? (the limit was never sourced)",
+   "spec": "run2/specs/STOP-98A-CAP.md",
+   "acceptance": [
+    "The squash a 98A TPU takes, sourced for 5 000 knocks and for one overload, or said plainly that no source fits.",
+    "The block's strain by a second way at the softest and stiffest 98A; u old against new.",
+    "Over 0.85: the smallest shape change with its room, energy floor and sear angle checked. His CAD unchanged."
+   ],
+   "est_h": 1.5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "KNOB-SCREW-SHOP",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 20,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "A shop page for the two cable knob screws (nothing bought)",
+   "spec": "run2/specs/KNOB-SCREW-SHOP.md",
+   "acceptance": [
+    "P59 has a page that was opened and read, with class, threaded length, pack, price and date, and a spare.",
+    "Said which one is least likely to jam in the knob, and why. Nothing ordered."
+   ],
+   "est_h": 0.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
    "id": "TENS-BAR-CAD",
    "tier": 2,
    "mode": "auto",
