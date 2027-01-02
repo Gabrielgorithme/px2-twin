@@ -4,7 +4,7 @@
     python -m docs.tens_topo.knobflare thread <mm> <tip spec> ...      first and last thread cut out of it, KNOB-B-MESH's method (thread.py): the settled figure is the one 0.41 mm deep
     python -m docs.tens_topo.knobflare head <mm> <radius> <tip spec> ...    corner under the screw's head cut out of it, sharp (0) or with the standard's least radius
     python -m docs.tens_topo.knobflare root <mm> <tip spec> ...        the same tip solved again with the front of the spigot's R0.4 root meshed at <mm> as well (kept in topload's rows as <spec>+root<mm>)
-    python -m docs.tens_topo.knobflare ring <mm> <solved root spec>[/R0.6 | /R0.5T2] ...      the root alone, cut out of that solve inside the foot's contact: linear, seconds; for ranking rounds
+    python -m docs.tens_topo.knobflare ring <mm> <solved root spec>[/R0.6 | /R0.5T2] ...      the root alone, cut out of that solve inside the foot's contact: linear, seconds; for ranking rounds under one driver. A strength figure only if the driver has the same round (0 to 2 % off; else 5 to 9 %)
     python -m docs.tens_topo.knobflare shot <root spec, squeeze alone> <same, 2070 N>      fatigue at the spigot's root: 2070 N is the 1520 N shot with more ringing than any place shows
     python -m docs.tens_topo.knobflare knobs      STEP of the smallest and largest knob with the R0.6 root, on their own axis as knob_b/export.py's
 -> scratch/knobflare/*.json; `gather` -> knobflare.json"""

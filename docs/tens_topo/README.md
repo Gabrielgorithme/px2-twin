@@ -106,4 +106,4 @@ Knob and hole's edge in the same tip solves, 5350 N; `knobflare.py` -> `knobflar
 
 - The knob's weakest place is this round, in tension on the side the cable pulls to. A mesh of 0.8 mm there reads 396 and hides it; 0.15 mm is enough (0.08 and 0.05 agree within 2 %).
 - The longer flare stays and the knob's round goes to R0.6: worst of hole and knob u 0.96. The hole does not change with the round.
-- `knobflare.py ring` cuts that round out of a finished solve: seconds, and within 1 MPa of the full solve. Use it to rank shapes.
+- `knobflare.py ring` cuts that round out of a finished solve, in seconds. It ranks shapes under one driver. It gives a strength figure only when its driver was solved with the same round: then 0 to 2 % off the full solve (491 / 492, 465 / 457, 407 / 411 MPa). With a driver of another round it is 5 to 9 % off, either way (R0.6 from R0.4's: 446 against 411; R0.5 from R0.6's: 422 against 444.5).
