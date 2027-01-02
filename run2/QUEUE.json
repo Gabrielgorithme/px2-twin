@@ -912,6 +912,62 @@
    "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
+  },
+  {
+   "id": "BAR-FLARE-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 74,
+   "deps": [
+    "BAR-TOP-LOAD",
+    "TENS-BAR-CAD"
+   ],
+   "dep_reason": {
+    "BAR-TOP-LOAD": "the flare and its solid",
+    "TENS-BAR-CAD": "the saved bar"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The longer hidden round in the cable bar's knob holes, in SolidWorks",
+   "spec": "run2/specs/BAR-FLARE-CAD.md",
+   "acceptance": [
+    "Backup checked; the two knob holes carry the flare of BAR-TOP-LOAD within 0.05 mm, sizes named; nothing else of the bar moved.",
+    "The bow rebuilds with 0 errors in Load and Preload, knobs and screws in place; nothing else in his CAD changed.",
+    "Milling note, cut list and the bar's CUT_GATE row agree with it."
+   ],
+   "est_h": 1,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-RESYNC-FIT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 60,
+   "deps": [
+    "BAR-FLARE-CAD",
+    "PLATE-BAR-FIT",
+    "CAD-RESYNC-BAR"
+   ],
+   "dep_reason": {
+    "BAR-FLARE-CAD": "changes the bar",
+    "PLATE-BAR-FIT": "changes the plates",
+    "CAD-RESYNC-BAR": "the mesh set it starts from"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The bar's longer round and the trimmed plates reach the twin",
+   "spec": "run2/specs/CAD-RESYNC-FIT.md",
+   "acceptance": [
+    "New mesh set from one read; only the bar and the two middle plates differ, or every other change is listed.",
+    "Every moving part still moves; the plates clear the bar over the whole cycle; pins shown old against new.",
+    "The export's STEP is named for the Fusion copy; his CAD and the twin's look unchanged."
+   ],
+   "est_h": 1,
+   "mem_class": "heavy",
+   "test_budget_min": 20,
+   "audit": "full"
   }
  ]
 }
