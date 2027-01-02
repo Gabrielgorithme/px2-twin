@@ -3,7 +3,8 @@
     python -m docs.tens_topo.whole.holeround <Tensioner_x.step> <radius> <from the top> <name>     -> result/Tensioner_<name>.step (his part's frame), result/<name>_frame_B.step
 
 The flare: an arc of <radius> that leaves the hole's wall smoothly <from the top> under the arm's top. The knob's foot covers it. The knob then stops pressing on the wall lower down, where the bending arm stretches it less (judge.py tip).
-Final: 6 2.5 -> 0.55 mm wider at the top; a plain R1.5 round (1.5 1.5) was tried first and is weaker."""
+`final`: 6 2.5 -> 0.55 mm wider at the top; a plain R1.5 round (1.5 1.5) was tried first and is weaker. `flare` (BAR-TOP-LOAD): 10 3.5, cut from `final`.
+The kernel's mm3 printed here is not exact on the sculpted faces: use docs/tens_topo/flarecheck.py."""
 import sys
 
 import gmsh
