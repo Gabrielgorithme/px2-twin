@@ -1,0 +1,474 @@
+{
+ "_label": "simulated; rubber law and friction assumed; no hook in the model (it only helps, until spacer A stops it).",
+ "coupon_reads_MPa": {
+  "0.3": 65.6,
+  "0.25": 62.2,
+  "0.2": 58.5,
+  "0.15": 54.9
+ },
+ "table": {
+  "fine (friction 0.3)": {
+   "solved_to_deg": 15.1,
+   "torque_Nmm": [ 0, 383, 716, 1008, 1302, 1590, 1874, 2137, 2382, 2623, 2870, 3129, 3407, 3707, 4039, 4413, 4369 ],
+   "dry": {
+    "408": {
+     "holds_ratio": 1.751,
+     "ratio_ends_at": "cap",
+     "stop_deg": -42.98,
+     "squash": 0.288,
+     "stretch": 0.829,
+     "bulge_in": 0.292,
+     "bulge_out": 0.887
+    },
+    "600": {
+     "holds_ratio": 1.366,
+     "ratio_ends_at": "room",
+     "stop_deg": -46.26,
+     "squash": 0.398,
+     "stretch": 1.419,
+     "bulge_in": 0.544,
+     "bulge_out": 1.22
+    }
+   },
+   "same": {
+    "408": {
+     "holds_ratio": 1.751,
+     "ratio_ends_at": "cap",
+     "stop_deg": -42.98,
+     "squash": 0.288,
+     "stretch": 0.829,
+     "bulge_in": 0.292,
+     "bulge_out": 0.887
+    },
+    "600": {
+     "holds_ratio": 1.366,
+     "ratio_ends_at": "room",
+     "stop_deg": -46.26,
+     "squash": 0.398,
+     "stretch": 1.419,
+     "bulge_in": 0.544,
+     "bulge_out": 1.22
+    }
+   },
+   "reading_for_x1.25_MPa": 59.5
+  },
+  "now_25 (friction 0.25)": {
+   "solved_to_deg": 15.1,
+   "torque_Nmm": [ 0, 302, 594, 852, 1102, 1369, 1646, 1915, 2152, 2372, 2582, 2798, 3036, 3304, 3607, 3951, 3917 ],
+   "dry": {
+    "408": {
+     "holds_ratio": 1.982,
+     "ratio_ends_at": "cap",
+     "stop_deg": -43.66,
+     "squash": 0.27,
+     "stretch": 0.788,
+     "bulge_in": 0.021,
+     "bulge_out": 1.14
+    },
+    "600": {
+     "holds_ratio": 1.212,
+     "ratio_ends_at": "room",
+     "stop_deg": -47.1,
+     "squash": 0.372,
+     "stretch": 1.376,
+     "bulge_in": 0.253,
+     "bulge_out": 1.561
+    }
+   },
+   "same": {
+    "408": {
+     "holds_ratio": 2.091,
+     "ratio_ends_at": "cap",
+     "stop_deg": -43.37,
+     "squash": 0.261,
+     "stretch": 0.75,
+     "bulge_in": 0.008,
+     "bulge_out": 1.109
+    },
+    "600": {
+     "holds_ratio": 1.279,
+     "ratio_ends_at": "room",
+     "stop_deg": -46.73,
+     "squash": 0.361,
+     "stretch": 1.291,
+     "bulge_in": 0.221,
+     "bulge_out": 1.507
+    }
+   },
+   "reading_for_x1.25_MPa": 67.0
+  },
+  "now_20 (friction 0.2)": {
+   "solved_to_deg": 6.0,
+   "torque_Nmm": [ 0, 220, 420, 603, 768, 937, 1092 ]
+  },
+  "now_15 (friction 0.15)": {
+   "solved_to_deg": 7.0,
+   "torque_Nmm": [ 0, 152, 279, 400, 513, 503, 394, 511 ]
+  },
+  "coarse_25 (friction 0.25)": {
+   "solved_to_deg": 15.1,
+   "torque_Nmm": [ 0, 279, 582, 832, 1057, 1311, 1568, 1819, 2062, 2285, 2498, 2702, 2903, 3130, 3406, 3740, 3709 ],
+   "dry": {
+    "408": {
+     "holds_ratio": 1.974,
+     "ratio_ends_at": "cap",
+     "stop_deg": -43.88,
+     "squash": 0.26,
+     "stretch": 0.645,
+     "bulge_in": -0.128,
+     "bulge_out": 1.33
+    },
+    "600": {
+     "holds_ratio": 1.159,
+     "ratio_ends_at": "room",
+     "stop_deg": -47.41,
+     "squash": 0.372,
+     "stretch": 1.75,
+     "bulge_in": 0.066,
+     "bulge_out": 1.876
+    }
+   },
+   "same": {
+    "408": {
+     "holds_ratio": 2.083,
+     "ratio_ends_at": "cap",
+     "stop_deg": -43.59,
+     "squash": 0.251,
+     "stretch": 0.591,
+     "bulge_in": -0.138,
+     "bulge_out": 1.291
+    },
+    "600": {
+     "holds_ratio": 1.222,
+     "ratio_ends_at": "room",
+     "stop_deg": -47.03,
+     "squash": 0.36,
+     "stretch": 1.596,
+     "bulge_in": 0.035,
+     "bulge_out": 1.806
+    }
+   },
+   "reading_for_x1.25_MPa": 70.1
+  },
+  "coarse_20 (friction 0.2)": {
+   "solved_to_deg": 15.1,
+   "torque_Nmm": [ 0, 197, 374, 521, 651, 743, 612, 402, 446, 510, 561, 224, 147, 121, 107, 96, 94 ],
+   "dry": {
+    "408": {
+     "holds_ratio": 0.399,
+     "ratio_ends_at": "room"
+    },
+    "600": {
+     "holds_ratio": 0.23,
+     "ratio_ends_at": "room"
+    }
+   },
+   "same": {
+    "408": {
+     "holds_ratio": 0.447,
+     "ratio_ends_at": "room"
+    },
+    "600": {
+     "holds_ratio": 0.258,
+     "ratio_ends_at": "room"
+    }
+   },
+   "reading_for_x1.25_MPa": 353.3
+  },
+  "coarse_15 (friction 0.15)": {
+   "solved_to_deg": 15.1,
+   "torque_Nmm": [ 0, 139, 205, 254, 304, 343, 194, 239, 281, 316, 281, 156, 123, 106, 95, 87, 86 ],
+   "dry": {
+    "408": {
+     "holds_ratio": 0.217,
+     "ratio_ends_at": "room"
+    },
+    "600": {
+     "holds_ratio": 0.125,
+     "ratio_ends_at": "room"
+    }
+   },
+   "same": {
+    "408": {
+     "holds_ratio": 0.26,
+     "ratio_ends_at": "room"
+    },
+    "600": {
+     "holds_ratio": 0.15,
+     "ratio_ends_at": "room"
+    }
+   },
+   "reading_for_x1.25_MPa": 650.0
+  },
+  "toe_fine (friction 0.3)": {
+   "solved_to_deg": 15.1,
+   "torque_Nmm": [ 0, 463, 849, 1172, 1472, 1760, 2041, 2301, 2546, 2789, 3036, 3296, 3570, 3865, 4183, 4531, 4488 ],
+   "dry": {
+    "408": {
+     "holds_ratio": 1.674,
+     "ratio_ends_at": "cap",
+     "stop_deg": -42.49,
+     "squash": 0.297,
+     "stretch": 0.895,
+     "bulge_in": 0.379,
+     "bulge_out": 0.747
+    },
+    "600": {
+     "holds_ratio": 1.458,
+     "ratio_ends_at": "room",
+     "stop_deg": -45.74,
+     "squash": 0.408,
+     "stretch": 1.466,
+     "bulge_in": 0.633,
+     "bulge_out": 1.063
+    }
+   },
+   "same": {
+    "408": {
+     "holds_ratio": 1.674,
+     "ratio_ends_at": "cap",
+     "stop_deg": -42.49,
+     "squash": 0.297,
+     "stretch": 0.895,
+     "bulge_in": 0.379,
+     "bulge_out": 0.747
+    },
+    "600": {
+     "holds_ratio": 1.458,
+     "ratio_ends_at": "room",
+     "stop_deg": -45.74,
+     "squash": 0.408,
+     "stretch": 1.466,
+     "bulge_in": 0.633,
+     "bulge_out": 1.063
+    }
+   },
+   "reading_for_x1.25_MPa": 55.7
+  },
+  "lip_25 (friction 0.25)": {
+   "solved_to_deg": 15.1,
+   "torque_Nmm": [ 0, 433, 816, 1129, 1420, 1695, 1964, 2217, 2447, 2676, 2912, 3157, 3414, 3685, 3967, 4269, 4219 ],
+   "dry": {
+    "408": {
+     "holds_ratio": 1.717,
+     "ratio_ends_at": "cap",
+     "stop_deg": -42.69,
+     "squash": 0.295,
+     "stretch": 1.105,
+     "bulge_in": 0.323,
+     "bulge_out": 0.835
+    },
+    "600": {
+     "holds_ratio": 1.394,
+     "ratio_ends_at": "room",
+     "stop_deg": -46.02,
+     "squash": 0.402,
+     "stretch": 1.636,
+     "bulge_in": 0.561,
+     "bulge_out": 1.197
+    }
+   },
+   "same": {
+    "408": {
+     "holds_ratio": 1.811,
+     "ratio_ends_at": "cap",
+     "stop_deg": -42.42,
+     "squash": 0.286,
+     "stretch": 1.06,
+     "bulge_in": 0.305,
+     "bulge_out": 0.807
+    },
+    "600": {
+     "holds_ratio": 1.47,
+     "ratio_ends_at": "room",
+     "stop_deg": -45.66,
+     "squash": 0.391,
+     "stretch": 1.586,
+     "bulge_in": 0.532,
+     "bulge_out": 1.156
+    }
+   },
+   "reading_for_x1.25_MPa": 58.3
+  },
+  "lip_20 (friction 0.2)": {
+   "solved_to_deg": 15.1,
+   "torque_Nmm": [ 0, 396, 776, 1075, 1356, 1617, 1874, 2122, 2348, 2567, 2787, 3008, 3221, 3440, 3690, 3984, 3959 ],
+   "dry": {
+    "408": {
+     "holds_ratio": 1.655,
+     "ratio_ends_at": "cap",
+     "stop_deg": -42.94,
+     "squash": 0.297,
+     "stretch": 1.396,
+     "bulge_in": 0.252,
+     "bulge_out": 0.935
+    },
+    "600": {
+     "holds_ratio": 1.32,
+     "ratio_ends_at": "room",
+     "stop_deg": -46.37,
+     "squash": 0.411,
+     "stretch": 2.166,
+     "bulge_in": 0.463,
+     "bulge_out": 1.331
+    }
+   },
+   "same": {
+    "408": {
+     "holds_ratio": 1.856,
+     "ratio_ends_at": "cap",
+     "stop_deg": -42.35,
+     "squash": 0.278,
+     "stretch": 1.273,
+     "bulge_in": 0.22,
+     "bulge_out": 0.869
+    },
+    "600": {
+     "holds_ratio": 1.48,
+     "ratio_ends_at": "room",
+     "stop_deg": -45.57,
+     "squash": 0.385,
+     "stretch": 1.978,
+     "bulge_in": 0.41,
+     "bulge_out": 1.235
+    }
+   },
+   "reading_for_x1.25_MPa": 61.6
+  },
+  "lip_15 (friction 0.15)": {
+   "solved_to_deg": 15.1,
+   "torque_Nmm": [ 0, 356, 727, 1005, 1277, 1529, 1773, 2007, 2220, 2412, 2605, 2803, 3004, 3205, 3409, 3638, 3612 ],
+   "dry": {
+    "408": {
+     "holds_ratio": 1.471,
+     "ratio_ends_at": "cap",
+     "stop_deg": -43.27,
+     "squash": 0.318,
+     "stretch": 1.816,
+     "bulge_in": 0.161,
+     "bulge_out": 1.063
+    },
+    "600": {
+     "holds_ratio": 1.233,
+     "ratio_ends_at": "room",
+     "stop_deg": -46.84,
+     "squash": 0.44,
+     "stretch": 2.944,
+     "bulge_in": 0.325,
+     "bulge_out": 1.489
+    }
+   },
+   "same": {
+    "408": {
+     "holds_ratio": 1.76,
+     "ratio_ends_at": "cap",
+     "stop_deg": -42.32,
+     "squash": 0.285,
+     "stretch": 1.561,
+     "bulge_in": 0.123,
+     "bulge_out": 0.954
+    },
+    "600": {
+     "holds_ratio": 1.476,
+     "ratio_ends_at": "room",
+     "stop_deg": -45.56,
+     "squash": 0.397,
+     "stretch": 2.503,
+     "bulge_in": 0.26,
+     "bulge_out": 1.331
+    }
+   },
+   "reading_for_x1.25_MPa": 65.9
+  },
+  "loose_20 (friction 0.2)": {
+   "solved_to_deg": 15.1,
+   "torque_Nmm": [ 0, 224, 519, 863, 1170, 1449, 1714, 1969, 2200, 2405, 2605, 2811, 3024, 3250, 3487, 3743, 3707 ],
+   "dry": {
+    "408": {
+     "holds_ratio": 1.687,
+     "ratio_ends_at": "cap",
+     "stop_deg": -43.57,
+     "squash": 0.294,
+     "stretch": 1.352,
+     "bulge_in": 0.101,
+     "bulge_out": 1.062
+    },
+    "600": {
+     "holds_ratio": 1.209,
+     "ratio_ends_at": "room",
+     "stop_deg": -47.06,
+     "squash": 0.406,
+     "stretch": 2.149,
+     "bulge_in": 0.338,
+     "bulge_out": 1.456
+    }
+   },
+   "same": {
+    "408": {
+     "holds_ratio": 1.892,
+     "ratio_ends_at": "cap",
+     "stop_deg": -42.98,
+     "squash": 0.275,
+     "stretch": 1.219,
+     "bulge_in": 0.067,
+     "bulge_out": 0.999
+    },
+    "600": {
+     "holds_ratio": 1.356,
+     "ratio_ends_at": "room",
+     "stop_deg": -46.25,
+     "squash": 0.381,
+     "stretch": 1.966,
+     "bulge_in": 0.278,
+     "bulge_out": 1.356
+    }
+   },
+   "reading_for_x1.25_MPa": 67.2
+  },
+  "loose_15 (friction 0.15)": {
+   "solved_to_deg": 15.1,
+   "torque_Nmm": [ 0, 169, 462, 809, 1096, 1358, 1602, 1841, 2068, 2270, 2462, 2644, 2823, 3016, 3226, 3451, 3419 ],
+   "dry": {
+    "408": {
+     "holds_ratio": 1.485,
+     "ratio_ends_at": "cap",
+     "stop_deg": -43.95,
+     "squash": 0.313,
+     "stretch": 1.81,
+     "bulge_in": 0.011,
+     "bulge_out": 1.188
+    },
+    "600": {
+     "holds_ratio": 1.127,
+     "ratio_ends_at": "room",
+     "stop_deg": -47.57,
+     "squash": 0.438,
+     "stretch": 2.964,
+     "bulge_in": 0.208,
+     "bulge_out": 1.621
+    }
+   },
+   "same": {
+    "408": {
+     "holds_ratio": 1.777,
+     "ratio_ends_at": "cap",
+     "stop_deg": -43.0,
+     "squash": 0.28,
+     "stretch": 1.545,
+     "bulge_in": -0.026,
+     "bulge_out": 1.084
+    },
+    "600": {
+     "holds_ratio": 1.349,
+     "ratio_ends_at": "room",
+     "stop_deg": -46.27,
+     "squash": 0.394,
+     "stretch": 2.529,
+     "bulge_in": 0.117,
+     "bulge_out": 1.449
+    }
+   },
+   "reading_for_x1.25_MPa": 72.1
+  }
+ }
+}
