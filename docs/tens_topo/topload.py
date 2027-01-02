@@ -21,6 +21,7 @@ from docs.tens_topo import judge as J
 B, P, S, REPO = J.B, J.P, J.S, J.REPO
 OUT, TMP = B.HERE / "topload.json", REPO / "scratch/topload"
 RH, ZF = 6.51, 16.5                                              # the hole as drawn; where its flare starts
+LONG = 15.5                                                     # where the flare of Tensioner_flare.step starts
 SHAPE = "final"
 WHERE = os.environ.get("TOPLOAD_WHERE", "winder")              # or local: a second lane, behind tools/fe's memory gate
 
@@ -80,18 +81,20 @@ def tip_case(spec):
     from docs.dryfire.knob_mesh import edge as E
     from tools import fe
     fit, h, *at = spec.split(":")
-    fit, _, trial = fit.partition("@")                           # @bridge~r8h3: another flare, cut here into that STEP; @mu0.1: friction at all three contacts; @D12: hole and spigot that much slimmer (12.02 in the bar)
+    fit, _, trial = fit.partition("@")                           # @bridge~r8h3: another flare, cut here into that STEP; @flare: the STEP that has it; @mu0.1: friction at all three contacts; @D12: hole and spigot that much slimmer (12.02 in the bar)
     c, Ts, shape, flare = joint(fit), fit.split(",")[3], SHAPE, {}
     if trial.startswith("mu"):
         c["contacts"] = [dict(q, mu=float(trial[2:])) for q in c["contacts"]]
     elif trial.startswith("D"):
         rh = float(trial[1:]) / 2 + 0.01
         c, flare = joint(fit, rh), {"hole": rh, "mouth": 6.0, "flare": 2.5}
+    elif trial == "flare":                                       # the finished STEP with the longer flare, nothing cut here
+        shape = trial
     elif trial:
         shape, rh = trial.split("~r")
         flare = dict(zip(("mouth", "flare"), map(float, rh.split("h"))))
     key = fe.case_key(whole_case(f"16.6,20,30,{Ts}"))
-    old, E.ZE, E.RH = (E.ZE, E.RH), 19.0 - flare.get("flare", 19.0 - ZF), flare.get("hole", RH)
+    old, E.ZE, E.RH = (E.ZE, E.RH), LONG if shape == "flare" else 19.0 - flare.get("flare", 19.0 - ZF), flare.get("hole", RH)
     try:
         e = E.case("small_dry", float(h), float(at[0]) if at else None)
     finally:
@@ -158,7 +161,7 @@ def tip(spec):
     c = tip_case(spec)
     r = fe.solve(c, where=WHERE, timeout_s=3600, quiet=True)
     t, f = last(r)
-    put("tip", spec, dict(key=r["key"], driver=c["fix"][0]["field_key"], load_fraction=t, nodes=r["n_nodes"], equilibrium_error_pct=r["reaction_audit"].get("equilibrium_error_pct"), warnings=r["warnings"], **read_hole(f, 19.0 - c["geometry"]["args"].get("flare", 19.0 - ZF), c["geometry"]["args"].get("hole", RH)),
+    put("tip", spec, dict(key=r["key"], driver=c["fix"][0]["field_key"], load_fraction=t, nodes=r["n_nodes"], equilibrium_error_pct=r["reaction_audit"].get("equilibrium_error_pct"), warnings=r["warnings"], **read_hole(f, LONG if c["geometry"]["args"]["shape"] == "flare" else 19.0 - c["geometry"]["args"].get("flare", 19.0 - ZF), c["geometry"]["args"].get("hole", RH)),
                           highest_knob_node=round(float(f["vm"][np.unique(f["tets"][f["body"] == 1])].max()), 1), screw_section=screw_section(f)))
 
 
