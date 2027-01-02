@@ -33,3 +33,6 @@ The acceptance lines hold.
 
 ## Out of scope; stop and park if
 New studies. A shape change that nobody made on purpose.
+
+## Also (2027-01-02)
+`StopBlock98A` may have got a lip (STOP-LIP-CAD, `docs/handoffs/STOP-LIP-CAD.md`): take it in the same read, its clearance to the sear and the new bar, its strain rows. Parts made with the map tool: its default is now the right cam.

@@ -762,6 +762,26 @@
    "audit": "full"
   },
   {
+   "id": "STOP-LIP-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 60,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
+   "title": "A small lip so that the rubber stop block can't slide out (shown to him first)",
+   "spec": "run2/specs/STOP-LIP-CAD.md",
+   "acceptance": [
+    "Part 1 ends in needs_human with one picture on the bow, old beside new; nothing in his CAD before his yes.",
+    "Energy held with and without the lip at friction 0.3, 0.25, 0.20, 0.15; room to sear and Tensioner over the cycle.",
+    "After a yes: backup, edit, rebuild clean, read back. Bench sheet has the friction check. No limit changed."
+   ],
+   "est_h": 1.5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "TENS-BAR-CAD",
    "tier": 2,
    "mode": "auto",
@@ -797,11 +817,13 @@
    "priority": 71,
    "deps": [
     "TENS-BAR-CAD",
-    "TWIN-CAM-STILL"
+    "TWIN-CAM-STILL",
+    "STOP-LIP-CAD"
    ],
    "dep_reason": {
     "TENS-BAR-CAD": "the saved bar",
-    "TWIN-CAM-STILL": "the map tool with the right cam"
+    "TWIN-CAM-STILL": "the map tool with the right cam",
+    "STOP-LIP-CAD": "one update for both saved parts"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py px2_twin/effort/test_effort.py",
    "title": "The new cable bar reaches the twin",
