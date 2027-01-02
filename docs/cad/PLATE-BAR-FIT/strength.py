@@ -1,11 +1,11 @@
-"""PLATE-BAR-FIT: the inner middle plate (MidPlateV2) beside the cable bar, before against after the trim -> strength.json. Simulated, linear elastic, one density.
+"""PLATE-BAR-FIT: the inner middle plate (MidPlateV2) beside the cable bar, before against after the trim -> strength.json. Simulated, linear elastic; one density, two for the latched load (u over 0.6).
 
 Three loads, on the plate alone (the loads of its last studies and of the plate beside it):
   latched   600 N at the nut, friction 0.30: the three latch pins push on their holes (PLATE-TRIM-CAD). Held behind the trimmed edge, x < -245, so the
             whole push of one side goes through the trimmed part (share 0.5 per side on this one plate of three: assumed, upper bound)
   lever     the lever's pivot at the rear stop (PLATE-TRIM-CAD), same share, held at the three latch pin holes: again all of it goes past the edge
   carriage  MID-BR's cocking load, held at the four rear holes, the case of the plate's own picture (CAD-RESYNC-BOW/plate_solve.py), without the outer plate
-    python docs/cad/PLATE-BAR-FIT/strength.py            (six solves, two at a time)"""
+    python docs/cad/PLATE-BAR-FIT/strength.py            (eight solves, two at a time)"""
 import json
 import subprocess
 import sys
@@ -32,6 +32,7 @@ def plate(gmsh, step=""):
 
 
 def case(kind, tag):
+    kind, fine = kind.split(" ")[0], "fine" in kind
     at = lambda c, r, h: dict(at=[c[0], 6.5, c[1]], r=r, h=h)  # noqa: E731
     refine = [at(c, 3.0, 0.4) for c in (*LATCH, H.LEVER_C)] + [at(c, 3.0, 0.35) for c in ((-226.5, 13.3), (-223.5, 14.8), (-219.5, 17.0), (-216.0, 14.5))]
     if kind == "latched":
@@ -47,7 +48,9 @@ def case(kind, tag):
         loads = [{**q, "on": {k: v for k, v in q["on"].items() if k != "body"}} for q in c["loads"]]
         refine += [b for b in c["refine"] if b["r"] == 2.5]
         fix = [fe.fix([bore(x) for x in (*LATCH, H.LEVER_C)])]
-    return dict(name=f"platebar_{kind}_{tag}", geometry={"py": "docs.cad.PLATE-BAR-FIT.strength:plate", "cache_tag": "b1", "args": {"step": f"plate_{tag}.step"}},
+    if fine:
+        refine = [dict(q, h=0.24) if q["h"] == 0.35 else q for q in refine]        # the trimmed edge only
+    return dict(name=f"platebar_{kind}_{tag}" + "_fine" * fine, geometry={"py": "docs.cad.PLATE-BAR-FIT.strength:plate", "cache_tag": "b1", "args": {"step": f"plate_{tag}.step"}},
                 material="7075-T6", allowable=ALLOW, converge=False, h=1.6, refine=refine, fix=fix, loads=loads)
 
 
@@ -63,12 +66,12 @@ def post(r):
 
 
 if __name__ == "__main__":
-    J = [(k, t) for k in ("latched", "lever", "carriage") for t in ("before", "after")]
+    J = [(k, t) for k in ("latched", "lever", "carriage", "latched fine") for t in ("before", "after")]
     if len(sys.argv) > 1:                                     # one case in a process of its own: gmsh is not thread safe
         print(json.dumps(post(fe.solve(case(*J[int(sys.argv[1])]), quiet=True))))
         sys.exit()
-    out = {"_allowable": f"7075-T6 fatigue at 25 000 cycles, {ALLOW:g} MPa, assumed (px2_twin/core/allowables.py)", "_label": "simulated, one density; loads and holds: strength.py"}
-    for i in range(0, 6, 2):
+    out = {"_allowable": f"7075-T6 fatigue at 25 000 cycles, {ALLOW:g} MPa, assumed (px2_twin/core/allowables.py)", "_label": "simulated, one density, latched also on a finer mesh; loads and holds: strength.py"}
+    for i in range(0, len(J), 2):
         ps = [subprocess.Popen([sys.executable, __file__, str(j)], stdout=subprocess.PIPE, text=True, cwd=REPO) for j in (i, i + 1)]
         for (k, t), p in zip(J[i:i + 2], ps):
             o = p.communicate()[0]
