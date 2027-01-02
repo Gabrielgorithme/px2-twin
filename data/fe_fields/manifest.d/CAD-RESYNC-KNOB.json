@@ -51,18 +51,18 @@
    "part": "Tensioner#1",
    "sym_y": -0.05,
    "body": 0,
-   "fe_key": "e6efa82429366918",
+   "fe_key": "4c7db2dbd3a583d2",
    "load_case": "shot_190gr_1520N_flush",
    "case_group": "shot_peak",
    "allowable_MPa": 338.0,
    "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
    "load": "cable 1520 N, direction [0.753, 0.658], the design shot (190 gr, limb E 37); solved on the bar alone",
-   "source": "the bar alone, linear, on his part of 12-31, docs/cad/CAD-RESYNC-KNOB/bar_solve.py shot; one density",
+   "source": "the bar alone, linear, on his part of 2027-01-02 (TENS-BAR-CAD), docs/cad/CAD-RESYNC-BAR/bar_solve.py alone shot; two meshes, 74 000 and 120 000 nodes",
    "scaling": {
     "mode": "linear",
     "channel": "Ts_N",
     "ref_load_N": 1520.0,
-    "ref_source": "docs/cad/CAD-RESYNC-KNOB/bar_solve.json",
+    "ref_source": "docs/cad/CAD-RESYNC-BAR/bar_alone.json",
     "ratio_check": null,
     "valid_u_max": 1.0,
     "note": "linear elastic, away from the knob joint"
@@ -76,7 +76,7 @@
       9.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "knob joint (1 of 3), -y side",
@@ -86,7 +86,7 @@
       9.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "knob joint (2 of 3), +y side",
@@ -96,7 +96,7 @@
       14.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "knob joint (2 of 3), -y side",
@@ -106,7 +106,7 @@
       14.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "knob joint (3 of 3), +y side",
@@ -116,7 +116,7 @@
       19.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "knob joint (3 of 3), -y side",
@@ -126,7 +126,7 @@
       19.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "edge of the held face, +y side",
@@ -203,18 +203,18 @@
    "part": "Tensioner#1",
    "sym_y": -0.05,
    "body": 0,
-   "fe_key": "a1c6e100e56c1292",
+   "fe_key": "566be58496f675e9",
    "load_case": "latched_580N_flush",
    "case_group": "latched",
    "allowable_MPa": 338.0,
    "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
    "load": "cable 580 N, direction [0.904, 0.427], bow latched; solved on the bar alone",
-   "source": "the bar alone, linear, on his part of 12-31, docs/cad/CAD-RESYNC-KNOB/bar_solve.py latched; one density",
+   "source": "the bar alone, linear, on his part of 2027-01-02 (TENS-BAR-CAD), docs/cad/CAD-RESYNC-BAR/bar_solve.py alone latched; two meshes, 74 000 and 120 000 nodes",
    "scaling": {
     "mode": "linear",
     "channel": "Ts_N",
     "ref_load_N": 579.64,
-    "ref_source": "docs/cad/CAD-RESYNC-KNOB/bar_solve.json",
+    "ref_source": "docs/cad/CAD-RESYNC-BAR/bar_alone.json",
     "ratio_check": null,
     "valid_u_max": 1.0,
     "note": "linear elastic, away from the knob joint"
@@ -228,7 +228,7 @@
       9.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "knob joint (1 of 3), -y side",
@@ -238,7 +238,7 @@
       9.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "knob joint (2 of 3), +y side",
@@ -248,7 +248,7 @@
       14.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "knob joint (2 of 3), -y side",
@@ -258,7 +258,7 @@
       14.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "knob joint (3 of 3), +y side",
@@ -268,7 +268,7 @@
       19.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "knob joint (3 of 3), -y side",
@@ -278,7 +278,7 @@
       19.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "edge of the held face, +y side",
@@ -355,18 +355,18 @@
    "part": "Tensioner#1",
    "sym_y": -0.05,
    "body": 0,
-   "fe_key": "fb74d153a3bcf698",
+   "fe_key": "c2d0c1cae70ae55f",
    "load_case": "dry_fire_5050N_flush",
    "case_group": "dry_fire",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
    "load": "cable 5050 N, direction [0.753, 0.658], one dry fire (rule 28); solved on the bar alone",
-   "source": "the bar alone, linear, on his part of 12-31, docs/cad/CAD-RESYNC-KNOB/bar_solve.py dry; one density. Rear corner 323 MPa here, 322 in the contact solve of the whole joint (u 0.70). Low edge 269 here, the arm held by its sides and following at once; held on the riser's lip and ringing u 0.88 in nine dry fires of ten, 0.83 to 1.02 with the cable's angle and the arm's frequencies (Effort row tensioner_low_edge)",
+   "source": "the bar alone, linear, on his part of 2027-01-02 (TENS-BAR-CAD), docs/cad/CAD-RESYNC-BAR/bar_solve.py alone dry; two meshes, 74 000 and 120 000 nodes. Corner at the mount, top edge 352 MPa here, 346 in the contact solve of the whole joint; lower edge 238 here, the arm following at once. With the arm ringing u 0.82 at the top edge and 0.86 at the lower one, 0.90 with the arm's frequencies 3 % off (Effort rows tensioner_rear_corner, tensioner_low_edge)",
    "scaling": {
     "mode": "linear",
     "channel": "Ts_N",
     "ref_load_N": 5050.0,
-    "ref_source": "docs/cad/CAD-RESYNC-KNOB/bar_solve.json",
+    "ref_source": "docs/cad/CAD-RESYNC-BAR/bar_alone.json",
     "ratio_check": null,
     "valid_u_max": 1.0,
     "note": "linear elastic, away from the knob joint"
@@ -380,7 +380,7 @@
       9.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "knob joint (1 of 3), -y side",
@@ -390,7 +390,7 @@
       9.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "knob joint (2 of 3), +y side",
@@ -400,7 +400,7 @@
       14.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "knob joint (2 of 3), -y side",
@@ -410,7 +410,7 @@
       14.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "knob joint (3 of 3), +y side",
@@ -420,7 +420,7 @@
       19.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "knob joint (3 of 3), -y side",
@@ -430,7 +430,7 @@
       19.0
      ],
      "radius_mm": 13.0,
-     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)"
+     "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)"
     },
     {
      "where": "edge of the held face, +y side",

@@ -27,7 +27,6 @@ sys.path.insert(0, str(V3D / "checks"))
 # FE body known to differ from the twin part (FE-EXPORT coverage table, display_mesh_note): the position limits are
 # reported for these, not asserted. Their median distance is still asserted (pose).
 KNOWN_GEOMETRY_DIFF = {
-    "Tensioner#1": "coarse twin tessellation of the S-curved tensioner (3,808 triangles) vs the FE solid; symmetric half model drawn whole",
     "SliderBody_OutPlateV2#1": "FE corners off the final CAD plate by up to 0.86 mm (FE-EXPORT)",
     "MirrorSliderBody_OutPlateV2#1": "as SliderBody_OutPlateV2#1",
 }

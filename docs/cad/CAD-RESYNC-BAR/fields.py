@@ -42,7 +42,7 @@ def entries():
         k = KIND[e["load_case"]]
         q = bar[k]
         e["fe_key"] = q["key"]
-        e["source"] = f"the bar alone, linear, on his part of 2027-01-02 (TENS-BAR-CAD), {H}/bar_solve.py alone {k}; one density"
+        e["source"] = f"the bar alone, linear, on his part of 2027-01-02 (TENS-BAR-CAD), {H}/bar_solve.py alone {k}; two meshes, 74 000 and 120 000 nodes"
         if k == "dry":
             top, low = (q["places"][n][0][0] for n in ("corner, top", "corner, low"))
             e["source"] += (f". Corner at the mount, top edge {top:.0f} MPa here, {b['contact_top_MPa']:.0f} in the contact solve of the whole joint; lower edge {low:.0f} here, the arm following at once. "

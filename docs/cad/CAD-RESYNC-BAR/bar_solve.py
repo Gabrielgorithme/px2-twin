@@ -1,4 +1,4 @@
-"""CAD-RESYNC-BAR: the new bar as saved in his CAD (steps/Tensioner.step), two kinds of solve. Simulated on assumed loads, one density.
+"""CAD-RESYNC-BAR: the new bar as saved in his CAD (steps/Tensioner.step), two kinds of solve. Simulated on assumed loads; contact on one density.
 
   alone     the bar by itself, linear, under the dry fire's, the design shot's and the latched cable: the twin's stress pictures (a linear solve is the only kind the page can scale with the cable).
             CAD-RESYNC-KNOB/bar_solve.py's recipe, hold and loads; the mesh finer at the new bar's hot places (docs/tens_topo/judge.py HOT).
@@ -19,7 +19,7 @@ import numpy as np  # noqa: E402
 
 STEP = HERE / "steps/Tensioner.step"
 SHA = hashlib.sha256(STEP.read_bytes()).hexdigest()
-H_ALONE = 1.05                                                    # at 1.6 the straight elements left the curved arm by up to 0.6 mm, over the twin picture's 0.5 mm check; its peaks are kept in bar_alone_h1p6.json
+H_ALONE, CURV = 1.3, 6   # at 1.6 and no curvature the straight elements left the rounds by up to 0.6 mm, over the twin picture's 0.5 mm check; its peaks are kept in bar_alone_h1p6.json
 TS = {"dry": 5050.0, "shot": 1520.0, "latched": 579.64, "clamp": 1.0}
 
 
@@ -85,7 +85,7 @@ def alone():
         loads = [fe.force(fe.plane("z", 19.0, body=0, ball=[float(q[0]), float(q[1]), 19.0, 4.0], centroid=True), [*(TS[n] / 2 * d), -s * push]) for s, q in balls.items()]
         base = K.T.case("x", **K.DR.CASES["drawn"])
         hot = [dict(at=list(a), r=r, h=h) for a, r, h, _ in J.HOT["tipb"]] + [dict(at=[-216.4, 14.4, 23.0], r=2.5, h=0.5), dict(at=[-201.8, 7.0, 18.9], r=2.0, h=0.4), dict(at=[-204.0, 38.0, 19.0], r=3.0, h=0.6), dict(at=[-191.5, 24.9, 19.0], r=3.0, h=0.6)]
-        r = fe.solve(dict(name=f"CRB_bar_{n}", material=base["material"][0], fix=json.loads(json.dumps(base["fix"])), loads=loads, h=H_ALONE, curvature=0, converge=False, second_order_linear=1, high_order_optimize=0,
+        r = fe.solve(dict(name=f"CRB_bar_{n}", material=base["material"][0], fix=json.loads(json.dumps(base["fix"])), loads=loads, h=H_ALONE, curvature=CURV, converge=False, second_order_linear=1, high_order_optimize=0,
                           refine=[dict(at=[*map(float, S), z], r=10.0, h=0.9) for z in (11.0, 16.0)] + hot, peak_in={"box": [[-229, 0, 8], [-197, 25, 25]]},
                           geometry={"py": f"docs.cad.{HERE.name}.bar_solve:arm_build", "cache_tag": "b1", "args": {"sha": SHA[:16]}}), where="local", timeout_s=1800, quiet=True)
         f = fe.load(r["key"]).fields()

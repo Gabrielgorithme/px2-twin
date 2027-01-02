@@ -27,7 +27,7 @@
   "mode": "linear",
   "channel": "Ts_N",
   "ref_load_N": 1520.0,
-  "ref_source": "docs/cad/CAD-RESYNC-KNOB/bar_solve.json",
+  "ref_source": "docs/cad/CAD-RESYNC-BAR/bar_alone.json",
   "ratio_check": null,
   "valid_u_max": 1.0,
   "note": "linear elastic, away from the knob joint"
@@ -41,7 +41,7 @@
     9.0
    ],
    "radius_mm": 13.0,
-   "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)",
+   "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)",
    "vertices": [
     945,
     946,
@@ -3391,7 +3391,7 @@
     9.0
    ],
    "radius_mm": 13.0,
-   "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)",
+   "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)",
    "vertices": [
     0,
     1,
@@ -6778,7 +6778,7 @@
     14.0
    ],
    "radius_mm": 13.0,
-   "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)",
+   "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)",
    "vertices": [
     945,
     946,
@@ -10953,7 +10953,7 @@
     14.0
    ],
    "radius_mm": 13.0,
-   "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)",
+   "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)",
    "vertices": [
     0,
     1,
@@ -15117,7 +15117,7 @@
     19.0
    ],
    "radius_mm": 13.0,
-   "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)",
+   "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)",
    "vertices": [
     945,
     946,
@@ -18308,7 +18308,7 @@
     19.0
    ],
    "radius_mm": 13.0,
-   "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-KNOB/effort_src.json: 357 MPa, u 0.78 in a dry fire, u 0.52 over 25 000 shots)",
+   "note": "the bar alone: the screw's steady squeeze round the hole is not in this solve; judged in contact (docs/cad/CAD-RESYNC-BAR/effort_src.json: 417 MPa, u 0.91 in a dry fire, over the 0.85 target and accepted by Gabriel on 2 January 2027; u 0.58 over 25 000 shots)",
    "vertices": [
     0,
     1,
@@ -21555,53 +21555,53 @@
  ],
  "tensor_units": "MPa",
  "governing_peak": {
-  "fe_vm_MPa": 107.17,
+  "fe_vm_MPa": 105.91,
   "fe_at_B": [
-   -218.398,
-   12.259,
-   22.803
+   -216.976,
+   13.706,
+   23.119
   ],
-  "twin_vm_MPa": 107.17,
-  "twin_u": 0.3171,
+  "twin_vm_MPa": 105.91,
+  "twin_u": 0.3133,
   "twin_at_B": [
-   -218.373,
-   12.299,
-   22.896
+   -217.022,
+   13.711,
+   23.101
   ],
   "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 130.99,
+  "vm_MPa": 131.08,
   "at_B": [
-   -183.468,
-   -39.682,
-   19.0
+   -183.753,
+   -39.418,
+   18.322
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
- "source_study": "the bar alone, linear, on his part of 12-31, docs/cad/CAD-RESYNC-KNOB/bar_solve.py shot; one density",
+ "source_study": "the bar alone, linear, on his part of 2027-01-02 (TENS-BAR-CAD), docs/cad/CAD-RESYNC-BAR/bar_solve.py alone shot; two meshes, 74 000 and 120 000 nodes",
  "fe_case": "CRB_bar_shot",
- "fe_key": "e6efa82429366918",
+ "fe_key": "4c7db2dbd3a583d2",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 0.105,
+  "nearest_vertex_to_fe_peak_mm": 0.049,
   "peak_gap_mm": 0.0,
-  "peak_surface_dist_mm": 0.0484,
-  "element_size_at_peak_mm": 0.67,
+  "peak_surface_dist_mm": 0.0294,
+  "element_size_at_peak_mm": 0.477,
   "peak_within_one_element": true,
   "peak_value_diff_pct": 0.0,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": true,
-  "n_matching_points": 69,
-  "n_surface_points": 14192,
-  "max_rel_diff_pct": 0.31,
-  "p95_rel_diff_pct": 0.15,
-  "median_vertex_to_fe_mm": 0.0056,
-  "max_vertex_to_fe_mm": 0.679,
+  "n_matching_points": 67,
+  "n_surface_points": 16384,
+  "max_rel_diff_pct": 0.32,
+  "p95_rel_diff_pct": 0.16,
+  "median_vertex_to_fe_mm": 0.0024,
+  "max_vertex_to_fe_mm": 0.34,
   "peak_projection_mode": "bore_wall",
-  "peak_vertex_lifted_from_MPa": 105.0
+  "peak_vertex_lifted_from_MPa": 105.84
  },
  "bc_regions": [
   {
@@ -21610,12 +21610,12 @@
    "fix": "FIX1",
    "dofs": "xyz",
    "at_B": [
-    -240.23,
+    -240.034,
     10.5,
-    17.641
+    17.831
    ],
-   "radius_mm": 11.526,
-   "n_fe_nodes": 465,
+   "radius_mm": 11.44,
+   "n_fe_nodes": 610,
    "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
    "vertices": [
     13387,
@@ -21702,11 +21702,11 @@
   }
  ],
  "unmasked_part_max": {
-  "vm_MPa": 107.17,
+  "vm_MPa": 105.91,
   "at_B": [
-   -218.373,
-   12.299,
-   22.896
+   -217.022,
+   13.711,
+   23.101
   ],
   "n_masked_vertices": 8536
  }
