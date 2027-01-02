@@ -778,7 +778,7 @@ def test_the_cam_turns_on_its_needle_bearing_and_the_knob_on_its_m6x20():
     r = BY_ID["cam_needle_bearing"]
     line = next(x for x in (REPO / r["source_file"]).read_text(encoding="utf-8").splitlines() if x.startswith("| **Koyo (JTEKT) HK0608**"))
     assert float(re.search(r"\*\*([\d.]+) / ", line).group(1)) * 1000 == r["allowable"]
-    nodes = _json("px2_twin/web/3d/twin/partmap_px2_2027-01-01_rear.json")
+    nodes = _json("px2_twin/web/3d/twin/partmap_px2_2027-01-02.json")
     assert '"HK0608#1"' in json.dumps(nodes) and any(re.search(p, "HK0608") for p in r["cad_products"])
     dc = design_case()
     got = {c: dc[c]["parts"]["cam_bearing"] for c in ("shot", "dry_fire")}
