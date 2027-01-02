@@ -25,7 +25,7 @@ Heights on the knob are from its foot (the face that sits on the arm), up positi
 | Groove | R1.5, middle at +2.0 | +-0.05 | his T-cutter D6 R1.5, one pass |
 | Top | +4.5, edge 0.3 x 45 deg | +-0.1 | as on the picture |
 | Spigot | D13.0, 5.4 long, end broken 0.7 x 45 deg | **cut to its hole: 0.02 play on the diameter at most** (coordinator, 2027-01-01; was 0.03); length 0 / **-0.05** | more play makes the screw carry the cable: knob in a dry fire u 0.80 at 0.02, 0.91 at 0.03 (largest knob), over yield at 0.06; it must not touch the hole's floor |
-| Spigot's root | R0.4 | 0 / -0.1 | clears the hole's 0.6 edge break |
+| Spigot's root | **R0.6, with the bar's longer flare only** (R0.4 in his CAD until BAR-FLARE-CAD) | 0 / **-0.05** | R0.4 yields in the strongest dry fire, 5350 N: u 1.08, R0.5 0.97, R0.55 0.93, R0.6 0.90 (KNOB-ON-FLARE, 2027-01-02). It ends at D14.2, the longer flare's mouth is D14.29. Larger, or on a bar with the old mouth (D14.22), the knob can stand on its round and not on its foot |
 | Free bore for the screw | D6.4, from the spigot's end, 1.4 deep; **1.9 at most**, only if no bought screw passes the hand check below | +-0.1; the 1.9 is 0 / -0.1 | room for the part under the screw's head that has no thread |
 | Tap hole | D5.0, **flat floor**, 8.6 deep from the spigot's end | **+-0.05** | 1.3 mm of metal left under the top, 1.1 with top, spigot and hole all at their worst |
 | Thread | M6, full to at least 6.35 from the spigot's end | | longest screw reaches 6.22, in the thinnest arm |
