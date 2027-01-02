@@ -2,11 +2,8 @@
 
 BAR-TOP-LOAD solved the strongest dry fire (5350 N) with the worst fit his build sheet allows: the knob holes' upper edge reads u 0.99 of yield on the saved bar, and 0.94 with the flare R10 over 3.5 mm instead of R6 over 2.5. Gabriel was told 0.96 at worst. Standing rule (Gabriel 12-21): a hidden shape change that buys strength and is not harder to machine goes into his CAD with a backup, and he is shown it after.
 
-## Gate, before SolidWorks is opened
-Gabriel, 2 January 2027, 12:27, to the redrawn neck and the plates' edge (`docs/cards/BAR-NECK_neck.png`), "Put both in your CAD?": **"Yes, put it in"**. BAR-NECK's audit then found the worst case on the worst case unsolved: the mount corner at 5350 N, half a degree down, with the frequencies 3 % off. By hand scaling 0.97 of yield, 0.99 for that row's highest stress.
-- Solve it on the final solid (neck + KNOB-ON-FLARE's flare), two meshes, with `docs/tens_topo/judge.py` ring. Say beside it what the old neck reads in the same case.
-- Under 1.0 on both: go on, and record it as the combined worst case.
-- 1.0 or over on either: no CAD. Geometry first (more metal or a larger round at that corner, as one line, no patch), solve again; a shape that looks different goes back to Gabriel with a picture.
+## Gabriel's yes
+2 January 2027, 12:27, to the redrawn neck and the plates' edge (`docs/cards/BAR-NECK_neck.png`), "Put both in your CAD?": **"Yes, put it in"**. The corner with everything at its worst at once (5350 N and frequencies 3 % off: 0.97 to 0.99 by scaling) needs no solve: worst cases are not stacked (DESIGN_LOCK, 2 January). On its own each stays at 0.91 or about 0.89, no yield.
 
 ## Steps
 1. Input: the flare that KNOB-ON-FLARE names (its handoff), and BAR-TOP-LOAD's handoff. If its sizes differ from the ones below, its sizes win. How the bar is built in SolidWorks, and its rehearsal scripts: `docs/handoffs/TENS-BAR-CAD.md`, `docs/cad/TENS-BAR-CAD/`.

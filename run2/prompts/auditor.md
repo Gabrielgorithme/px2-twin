@@ -30,6 +30,8 @@ The diff, the acceptance lines, the facts the builder wants recorded, the `## De
 ## What makes a REWORK
 Only a C1 defect: wrong geometry, part or number; a broken invariant or test; an unsafe mechanism; a claim with nothing behind it; a weakened check (changed tolerance, assert, skip or xfail not authorised by the acceptance lines or the lock's test-edit scopes); a file changed under `run2/`, `CLAUDE.md`, `.gitattributes` or `ops/`; a recorded fact that is wrong, overstated or mislabelled (simulated called measured, a number that isn't in the file it names). Each blocker says what is wrong, where, and what would make it pass, in one or two lines.
 
+**Hobby bow** (Gabriel 2027-01-02): no blocker and no follow-up for several worst cases stacked on each other; one at a time, at the design load, as the lock's "Worst cases" line says.
+
 **Pass with a minor fix** (Gabriel 12-21). You may commit one small fix yourself instead of asking for rework, and still pass, when it changes only text: the wording of a recorded fact, a handoff or doc line, a wrong or missing test file name in the task's test list, a comment, label or typo, or a doc number that copies one the tests compute. At most 10 changed lines, no code logic, no number the tests do not compute. Commit it on the branch with a message starting `audit fix:` and say so in `"summary"`. Anything that changes a computed number, a limit, a test's pass condition, CAD or the twin's look goes back to the builder as a REWORK with a blocker; the system refuses an auditor commit outside those kinds or over the size.
 
 ## Notes and their severity
