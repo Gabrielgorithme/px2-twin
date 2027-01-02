@@ -106,6 +106,11 @@ Source: PLATE-CAD and GUIDE-LUG, 2026-12-26 (CAD read back; stresses simulated o
 - Guide's top, where the flat rear strip runs into the 20 degree slope: **one long R20 round** (R2.0 before 12-27), 7 mm long. Contour it with the slope, same ball end mill,
   same set-up. No step or tight corner there: with R2.0 it was over the strength target in a dry fire (u 0.90).
 
+**Top edge under the cable bar (redrawn 2027-01-02, PLATE-BAR-FIT).** Both large middle plates, part of the outline, same set-up, no new tool: flat, round R3.8, straight ramp, round R4.2, flat.
+- The inside round is R3.8: a 4 mm end mill follows it with room to spare.
+- It clears the bar by 0.30 as drawn. **Don't leave metal there:** 0.1 too high still goes together, 0.3 touches. On the bench a 0.20 feeler goes in all along, both sides.
+- Plates cut from older files hit the bar by 0.5: don't use them.
+
 ## Limb tip clamps (four: two left, two right), 7075-T6 (in the CAD since 2026-12-28)
 
 **Measure the real limbs first, all four, thickness and width near the tip, then cut the pockets.** Pocket = thickness + 0.05 to 0.10, width + 0.10. Drawn 5.10 x 30.10 for a limb of 5.00 x 30.0. The old plastic spacer forgave a limb that was not 30.0 wide; the closed pocket doesn't. A limb that ends up loose: a 0.05 metal shim on the flat wall away from the axle.
