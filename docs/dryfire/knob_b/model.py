@@ -22,9 +22,9 @@ TOP, ZG = 23.5, 21.0
 PICK = dict(floor=16.6, spig=6.5, deep=5.6, gap=0.01, neck=15.0, seat=13.6, face=9.25, long=10.0, blind=22.2, delta=0.03, brk=0.3)
 
 
-def knob(gmsh, floor, spig, deep, gap, neck, seat, face, long, blind, delta, brk, zg=ZG, lead=0.0, sha=""):
+def knob(gmsh, floor, spig, deep, gap, neck, seat, face, long, blind, delta, brk, zg=ZG, lead=0.0, root=0.4, tall=0.0, sha=""):
     """floor: groove floor's diameter; spig: spigot's radius; deep: its hole's depth from the arm's top; gap: radial play; neck: bored D6.4 below this height, threaded above; seat: 90 degree seat's diameter at the underside;
-    face: height of the screw head's face; long: screw's length; blind: flat floor of the thread's hole; delta: the screw's cone drawn this much too high = its pull; brk: edge break on the knob's top; zg: height of the groove's middle; lead: the thread starts with a 45 degree bevel instead of a square step (tried: worse, a feather edge)."""
+    face: height of the screw head's face; long: screw's length; blind: flat floor of the thread's hole; delta: the screw's cone drawn this much too high = its pull; brk: edge break on the knob's top; zg: height of the groove's middle; root: round where the spigot meets the foot (KNOB-ON-FLARE: 0.4 is too sharp); tall: a wider arc of this radius runs from the spigot into that round, its width over the spigot then root + 0.1; lead: the thread starts with a 45 degree bevel instead of a square step (tried: worse, a feather edge)."""
     occ = gmsh.model.occ
     cyl = lambda z0, z1, r: (3, occ.addCylinder(*S, z0, 0, 0, z1 - z0, r))  # noqa: E731
     cone = lambda z0, z1, r0, r1: (3, occ.addCone(*S, z0, 0, 0, z1 - z0, r0, r1))  # noqa: E731
@@ -41,7 +41,21 @@ def knob(gmsh, floor, spig, deep, gap, neck, seat, face, long, blind, delta, brk
     M.one(w, "bar")
     r, rf, zs = floor / 2 + 1.5, floor / 2 + 0.5, zh + 0.2       # the spigot stops 0.2 above the hole's floor, so the foot sits
     k, _ = occ.fuse([cyl(Z1, TOP, r)], [cyl(zs, Z1 + 1, spig)])
-    fil, _ = occ.cut([cyl(Z1 - 0.4, Z1 + 0.5, spig + 0.4)], [(3, occ.addTorus(*S, Z1 - 0.4, spig + 0.4, 0.4)), cyl(Z1 - 2, Z1 + 2, spig - 0.3)])
+    if tall:
+        c = (tall - root - 0.1) / (tall - root)                  # cosine of the wide arc's sweep
+        n, w1 = np.sqrt(1 - c * c), root + 0.1
+        z1 = Z1 - root
+        zt = z1 - (tall - root) * n                              # where it leaves the spigot
+        px = lambda q, z: occ.addPoint(S[0] + q, S[1], z)  # noqa: E731
+        pt = [px(spig - 0.3, zt), px(spig, zt), px(spig + tall * (1 - c), zt + tall * n), px(spig + w1, Z1), px(spig + w1, Z1 + 0.5), px(spig - 0.3, Z1 + 0.5)]
+        ln = [occ.addLine(pt[0], pt[1]), occ.addCircleArc(pt[1], px(spig + tall, zt), pt[2]), occ.addCircleArc(pt[2], px(spig + w1, z1), pt[3]), occ.addLine(pt[3], pt[4]), occ.addLine(pt[4], pt[5]), occ.addLine(pt[5], pt[0])]
+        q = occ.revolve([(2, occ.addPlaneSurface([occ.addCurveLoop(ln)]))], *S, 0, 0, 0, 1, np.pi)
+        half = [e for e in q if e[0] == 3]
+        other = occ.copy(half)
+        occ.rotate(other, *S, 0, 0, 0, 1, np.pi)
+        fil = half + other
+    else:
+        fil, _ = occ.cut([cyl(Z1 - root, Z1 + 0.5, spig + root)], [(3, occ.addTorus(*S, Z1 - root, spig + root, root)), cyl(Z1 - 2, Z1 + 2, spig - 0.3)])
     k, _ = occ.fuse(k, fil)
     b = T.band(r, rf)
     for z0, z1 in ((-b, b), (b, 2.0), (-2.0, -b)):               # in bands: the rope's pressure stops on an edge of the mesh

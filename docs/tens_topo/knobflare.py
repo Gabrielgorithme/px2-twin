@@ -3,6 +3,8 @@
     python -m docs.tens_topo.knobflare read [<tip spec> ...]     the knob by places, out of a solved tip
     python -m docs.tens_topo.knobflare thread <mm> <tip spec> ...      first and last thread cut out of it, KNOB-B-MESH's method (thread.py): the settled figure is the one 0.41 mm deep
     python -m docs.tens_topo.knobflare head <mm> <radius> <tip spec> ...    corner under the screw's head cut out of it, sharp (0) or with the standard's least radius
+    python -m docs.tens_topo.knobflare root <mm> <tip spec> ...        the same tip solved again with the front of the spigot's R0.4 root meshed at <mm> as well (kept in topload's rows as <spec>+root<mm>)
+    python -m docs.tens_topo.knobflare ring <mm> <solved root spec>[/R0.6 | /R0.5T2] ...      the root alone, cut out of that solve inside the foot's contact: linear, seconds; for ranking rounds
 -> scratch/knobflare/*.json; `gather` -> knobflare.json"""
 from __future__ import annotations
 
@@ -70,6 +72,77 @@ def thread(h, spec):
     put("thread", f"{spec} cut-out {h}", dict(key=r["key"], driver=TH.DRIVERS[n][0], nodes=r["n_nodes"], warnings=r["warnings"], **TH.read(r["key"])))
 
 
+ROOT = 314.0                                                     # deg from the pull: the middle of the root's high arc, both flares
+
+
+def root(h, spec):
+    """spec: a tip spec, with +R0.6 or +R0.5T2 behind it for another round at the spigot's root (knob_b/model.py: root, tall)."""
+    from tools import fe
+    spec0, _, R = spec.partition("+R")
+    h, c = float(h), TL.tip_case(spec0)
+    if R:
+        R, _, tall = R.partition("T")
+        c["geometry"]["args"] |= dict(root=float(R), **({"tall": float(tall)} if tall else {}))
+        c["name"] += f"_R{R}T{tall}".replace(".", "p")
+    D = np.asarray(TL.J.P.M.D)
+    a = np.arctan2(D[1], D[0]) + np.radians(ROOT)
+    p = S + 6.68 * np.array([np.cos(a), np.sin(a)])
+    rr = f"Sqrt((x-({S[0]}))^2+(y-({S[1]}))^2)"
+    c["name"] += f"_root{int(h * 1000)}"
+    c["fields"] = c["fields"] + [f"{h} + 0.25*Max(0, Sqrt(({rr}-6.68)^2+(z-18.8)^2)-0.25) + 0.25*Max(0, Sqrt((x-({p[0]}))^2+(y-({p[1]}))^2)-1.5)"]
+    c["refine"] = c["refine"] + [dict(at=[float(p[0]), float(p[1]), 18.8], r=0.0, h=h)]
+    r = fe.solve(c, where=TL.WHERE, timeout_s=3600, quiet=True)
+    t, f = TL.last(r)
+    g = c["geometry"]["args"]
+    TL.put("tip", f"{spec}+root{h}", dict(key=r["key"], driver=c["fix"][0]["field_key"], load_fraction=t, nodes=r["n_nodes"], equilibrium_error_pct=r["reaction_audit"].get("equilibrium_error_pct"), warnings=r["warnings"],
+                                          **TL.read_hole(f, TL.LONG if g["shape"] == "flare" else 19.0 - g.get("flare", 19.0 - TL.ZF)), knob=knob_read(f), highest_knob_node=round(float(f["vm"][np.unique(f["tets"][f["body"] == 1])].max()), 1), screw_section=TL.screw_section(f)))
+
+
+def ring_geometry(gmsh, root=0.4, tall=0.0):
+    from docs.dryfire.knob_b import model as K
+    occ = gmsh.model.occ
+    old, K.M.bar = K.M.bar, lambda q: [(3, q.model.occ.addBox(*(S - 15), K.Z0, 30, 30, K.Z1 - K.Z0))]
+    try:
+        K.knob(gmsh, **dict(K.PICK, root=root, tall=tall))
+    finally:
+        K.M.bar = old
+    v = [e for e in gmsh.model.getEntities(3)]
+    knob = max(v, key=lambda e: gmsh.model.getBoundingBox(*e)[5])
+    occ.remove([e for e in v if e != knob], recursive=True)
+    q = occ.intersect([knob], occ.cut([(3, occ.addCylinder(*S, RZ0, 0, 0, RZ1 - RZ0, RO))], [(3, occ.addCylinder(*S, 10, 0, 0, 15, RI))])[0])[0]
+    K.M.one(q, "ring")
+    occ.synchronize()
+
+
+RI, RO, RZ0, RZ1 = 5.0, 7.13, 16.9, 20.2                         # inside the mouth (7.145) and above the wall: nothing touches the ring
+
+
+def ring(h, spec):
+    from tools import fe
+    from docs.dryfire.knob_mesh import edge as E
+    h = float(h)
+    q, _, R = spec.partition("/R")
+    key = rows()[q]["key"]
+    R, _, tall = (R or "0.4").partition("T")
+    g = dict(root=float(R), tall=float(tall or 0))
+    D = np.asarray(TL.J.P.M.D)
+    a = np.arctan2(D[1], D[0]) + np.radians(ROOT)
+    p = S + 6.6 * np.array([np.cos(a), np.sin(a)])
+    rr = f"Sqrt((x-({S[0]}))^2+(y-({S[1]}))^2)"
+    al = {"name": "7075-T6", "E": 71700.0, "nu": 0.33, "Sy": 460.0}
+    cut = [fe.plane("z", RZ0, body=0), fe.plane("z", RZ1, body=0), fe.cyl([*S, 0], [0, 0, 1], RI, tol=0.02, body=0), fe.cyl([*S, 0], [0, 0, 1], RO, tol=0.005, body=0, box=[[-260, 0, 19.0], [-170, 60, RZ1]])]
+    c = dict(name=f"KOF_ring_{TL.J.hashlib.sha256(spec.encode()).hexdigest()[:10]}_{int(h * 1000)}", h=0.6, curvature=0, converge=False, second_order_linear=1, high_order_optimize=0, loads=[], material=al,
+             fields=[f"{h} + 0.25*Max(0, Sqrt(({rr}-6.65)^2+0.15*(z-18.7)^2)-0.3) + 0.15*Max(0, Sqrt((x-({p[0]}))^2+(y-({p[1]}))^2)-2)"], refine=[dict(at=[float(p[0]), float(p[1]), 18.8], r=0.0, h=h)],
+             geometry={"py": "docs.tens_topo.knobflare:ring_geometry", "cache_tag": "r1", "args": g}, fix=[fe.fix_field(q, key, body=1) for q in cut])
+    r = fe.solve(c, where="local", timeout_s=600, quiet=True)
+    f = np.load(__import__("tools.fe.case", fromlist=["settings"]).settings()["cache"] / r["key"] / "fields.npz")
+    X, v = f["nodes"], TL.P.vm(f["stress"])
+    rad = np.hypot(*(X[:, :2] - S).T)
+    m = np.flatnonzero((rad > 6.2) & (X[:, 2] > 17.4) & (X[:, 2] < 19.3) & (np.hypot(rad - RO, X[:, 2] - 19.0) > 0.2))   # not the corner the cut itself makes
+    k = m[v[m].argmax()]
+    put("ring", f"{spec} mesh {h}", dict(key=r["key"], driver=key, nodes=len(X), warnings=r["warnings"], peak=round(float(v[k]), 1), at=X[k].round(2).tolist(), radius=round(float(rad[k]), 2), deg_from_pull=E.angle(X[k])))
+
+
 ZH0, ZH1 = 12.3, 14.6                                            # above the seat's contact, below the first thread
 
 
@@ -99,7 +172,7 @@ def head(h, radius, spec):
     d = g["nodes"][on[g["vm"][on].argmax()], :2] - S
     hot = S + 2.53 * d / np.hypot(*d)
     rr = f"Sqrt((x-({S[0]}))^2+(y-({S[1]}))^2)"
-    c = dict(name=f"KOF_head_{TL.label(spec).replace('/', '_')}_{int(h * 1000)}_{int(radius * 100)}", h=0.5, curvature=0, converge=False, second_order_linear=1, high_order_optimize=0, loads=[],
+    c = dict(name=f"KOF_head_{TL.J.hashlib.sha256(spec.encode()).hexdigest()[:10]}_{int(h * 1000)}_{int(radius * 100)}", h=0.5, curvature=0, converge=False, second_order_linear=1, high_order_optimize=0, loads=[],
              refine=[dict(at=[float(hot[0]), float(hot[1]), a - 3.0], r=0.0, h=h)],
              fields=[f"{h} + 0.25*Max(0, Sqrt(({rr}-{2.53 + radius / 2})^2+(z-{a - 3.0 + radius / 2})^2)-{max(radius, 0.05)}) + 0.15*Max(0, Sqrt((x-({hot[0]}))^2+(y-({hot[1]}))^2)-0.6)"],
              geometry={"py": "docs.tens_topo.knobflare:head_geometry", "cache_tag": "h1", "args": dict(a=a, radius=radius)}, material={"name": "steel 10.9", "E": 210000.0, "nu": 0.30, "Sy": 940.0},
@@ -142,7 +215,7 @@ def main():
     if what == "gather":
         return gather()
     if what != "read":
-        n = {"thread": 1, "head": 2}[what]
+        n = {"thread": 1, "root": 1, "ring": 1, "head": 2}[what]
         for q in a[n:]:
             globals()[what](*a[:n], q)
         return None
