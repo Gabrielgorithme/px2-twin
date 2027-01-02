@@ -95,3 +95,15 @@ Hole's upper edge on `result/Tensioner_final.step`, highest node, MPa and u of 4
 - **Trap:** the screw's pull must be read with the cable slack. In a dry fire the arm adds 0.6 kN at 4.2 and 2.0 at 1.5, so a loose screw looks tight.
 
 Knob's screw, KNOB-B-MESH's method on both bars (cut-out at 0.0375 mm): shots with ringing u 0.12 -> 0.13 (floor 16.6), 0.11 -> 0.14 (19.0); dry fire 5050 N with twist 0.39 -> 0.38, 0.41 -> 0.39. On the 0.075 mm cut-out the shots read higher: 0.16 -> 0.16 and 0.13 -> 0.19. So no change on the smallest knob, a small real rise on the largest, all under 0.2; the dry fire is no worse. Ringing at the joint on this bar: at most x 1.32 (old 1.36).
+
+## The knob on the longer flare (KNOB-ON-FLARE, 2 January 2027)
+Knob and hole's edge in the same tip solves, 5350 N; `knobflare.py` -> `knobflare.json`. Simulated on assumed loads. Worst fit for the knob: play 0.02, 4.2 kN, floor 19.0 (the hole's worst is the opposite: no play, 2.8 kN, floor 16.6).
+
+| Spigot's root, where it meets the foot | Old flare | Longer flare, R10 over 3.5 |
+|---|---|---|
+| R0.4, as in his CAD | 457 to 465 MPa, u 1.01 | 491 to 498, **u 1.08** |
+| R0.6 | 0.01 a side of room (mouth D14.22): not buildable | 406 to 414, **u 0.90** |
+
+- The knob's weakest place is this round, in tension on the side the cable pulls to. A mesh of 0.8 mm there reads 396 and hides it; 0.15 mm is enough (0.08 and 0.05 agree within 2 %).
+- The longer flare stays and the knob's round goes to R0.6: worst of hole and knob u 0.96. The hole does not change with the round.
+- `knobflare.py ring` cuts that round out of a finished solve: seconds, and within 1 MPa of the full solve. Use it to rank shapes.

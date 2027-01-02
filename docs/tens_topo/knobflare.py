@@ -5,6 +5,8 @@
     python -m docs.tens_topo.knobflare head <mm> <radius> <tip spec> ...    corner under the screw's head cut out of it, sharp (0) or with the standard's least radius
     python -m docs.tens_topo.knobflare root <mm> <tip spec> ...        the same tip solved again with the front of the spigot's R0.4 root meshed at <mm> as well (kept in topload's rows as <spec>+root<mm>)
     python -m docs.tens_topo.knobflare ring <mm> <solved root spec>[/R0.6 | /R0.5T2] ...      the root alone, cut out of that solve inside the foot's contact: linear, seconds; for ranking rounds
+    python -m docs.tens_topo.knobflare shot <root spec, squeeze alone> <same, 2070 N>      fatigue at the spigot's root: 2070 N is the 1520 N shot with more ringing than any place shows
+    python -m docs.tens_topo.knobflare knobs      STEP of the smallest and largest knob with the R0.6 root, on their own axis as knob_b/export.py's
 -> scratch/knobflare/*.json; `gather` -> knobflare.json"""
 from __future__ import annotations
 
@@ -66,7 +68,7 @@ def put(kind, name, row):
 def thread(h, spec):
     from docs.dryfire.knob_mesh import thread as TH
     from tools import fe
-    n = "kof_" + TL.label(spec)
+    n = "kof_" + TL.J.hashlib.sha256(spec.encode()).hexdigest()[:10]
     TH.DRIVERS[n] = (rows()[spec]["key"], dict(floor=float(spec.split(",")[0])))
     r = fe.solve(TH.case(n, float(h)), where="local", timeout_s=1500, quiet=True)
     put("thread", f"{spec} cut-out {h}", dict(key=r["key"], driver=TH.DRIVERS[n][0], nodes=r["n_nodes"], warnings=r["warnings"], **TH.read(r["key"])))
@@ -201,19 +203,52 @@ def head(h, radius, spec):
                                                        nominal_MPa=round(pull / A + 4 * M / (np.pi * 2.53**3), 1), MPa_at_depth_mm={str(q): round(float(e), 1) for q, e in zip(dep, TL.P.vm(s))}))
 
 
+def shot(a, b):
+    from docs.dryfire.knob_mesh import judge as KJ
+    from docs.dryfire.knob_mesh.thread import stress_at
+    f, g = load(rows()[a]["key"]), load(rows()[b]["key"])
+    X = g["nodes"][np.unique(g["tets"][g["body"] == 1])]
+    o = {}
+    for k in ("spigot's root and foot", "spigot's wall"):
+        P = X[places(X)[k]]
+        from tools.fe.twin import interpolate
+        p, off = interpolate(f["nodes"], f["tets"][f["body"] == 1], f["stress"].astype(float), P)
+        q, _ = interpolate(g["nodes"], g["tets"][g["body"] == 1], g["stress"].astype(float), P)
+        o[k] = KJ.goodman(p, q) | {"farthest point moved onto the other mesh, mm": round(float(off.max()), 4)}
+    put("shot", b, dict(squeeze=rows()[a]["key"], shot=rows()[b]["key"], **o))
+
+
+def knobs():
+    import gmsh
+    from docs.dryfire.knob_b import export as X
+    for name, floor in (("smallest_D16.6", 16.6), ("largest_D19.0", 19.0)):
+        occ, ids = X.start(dict(floor=floor, root=0.6))
+        try:
+            occ.remove([(3, ids[0]), (3, ids[2])], recursive=True)
+            occ.translate([(3, ids[1])], -S[0], -S[1], -X.B.Z1)
+            occ.synchronize()
+            p = X.B.HERE / f"CableKnob_{name}_root0.6.step"
+            gmsh.write(str(p))
+        finally:
+            gmsh.finalize()
+        p.write_bytes(p.read_bytes().replace(b"\r\n", b"\n"))
+        r, was = X.read(p), X.read(X.B.HERE / f"CableKnob_{name}.step")
+        put("step", p.name, dict(bodies=r["bodies"], mm3=r["mm3"], mm3_with_R0p4=was["mm3"], box=r["box"], box_with_R0p4=was["box"]))
+
+
 def gather():
     d = {"label": "simulated on assumed loads; MPa; specs as topload.json's tip"}
     for p in sorted(TMP.glob("*.json")):
         q = json.loads(p.read_text(encoding="utf-8"))
         d.setdefault(q["kind"], {})[q["name"]] = q["row"]
-    d["knob"] = {k: dict(key=v["key"], hole=max(v["flank at 280 deg"][0], v["flank at 80 deg"][0]), **knob_read(load(v["key"]))) for k, v in rows().items() if ",5350" in k or "@flare" in k}
+    d["knob"] = {k: dict(key=v["key"], hole=max(v["flank at 280 deg"][0], v["flank at 80 deg"][0]), **knob_read(load(v["key"]))) for k, v in rows().items() if (",5350" in k or "@flare" in k) and ",1@" not in k}
     OUT.write_text(json.dumps(d, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
 
 
 def main():
     what, a = sys.argv[1], sys.argv[2:]
-    if what == "gather":
-        return gather()
+    if what in ("gather", "shot", "knobs"):
+        return globals()[what](*a)
     if what != "read":
         n = {"thread": 1, "root": 1, "ring": 1, "head": 2}[what]
         for q in a[n:]:
