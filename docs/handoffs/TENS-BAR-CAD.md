@@ -1,6 +1,6 @@
 # TENS-BAR-CAD: the new cable bar is in his SolidWorks
 
-## Result (session 1, 2027-01-02)
+## Result (session 2, 2027-01-02)
 Status: ready.
 - **In his CAD:** `Tensioner.SLDPRT` is the bar he approved, 51.5 g (was 78.7). The two trial configurations are out. Also saved: `A. Handles.SLDASM`, two mates put on the new bar. The other 265 CAD files are unchanged, `NutV2` too.
 - **Gate met** before the edit: knob hole's edge 0.91 (accepted), corner 0.831 / 0.861, other rows at most 0.82 (simulated, TENS-TOPO).
@@ -9,6 +9,7 @@ Status: ready.
 - **Editable by a size:** mount, screw holes, corner round, edge break, knob holes and seats, cross screw, taps. **Not:** arms, tips, bridge, window (one fixed body).
 - **Lists:** the bar needs plate of 16 mm or more; "ready" became "wait: our check" (BAR-TOP-LOAD).
 - **Not mine, still there:** the two `SliderBody_MidPlateV2` plates cut 3.43 mm3 each into the bar's underside (4.07 with the old bar).
+- **Rework after the audit:** the milling note put the knob holes' floor at 9.1 under the mount's top; it is 9.6 (5.6 under the arm's top at the knob). Every other size there was read again on the saved part: none wrong; the screw seats' depths were missing and are in. CAD untouched.
 - SolidWorks crashed once, on copies only (Decisions).
 - Picture: `docs/cards/TENS-BAR-CAD_before_after.png`. Auditor first: `compare.json`, `check.json`, and the one-body choice below.
 
