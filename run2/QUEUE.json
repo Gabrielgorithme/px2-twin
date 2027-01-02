@@ -887,6 +887,31 @@
    "mem_class": "medium",
    "test_budget_min": 5,
    "audit": "full"
+  },
+  {
+   "id": "PLATE-BAR-FIT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 70,
+   "deps": [
+    "TENS-BAR-CAD"
+   ],
+   "dep_reason": {
+    "TENS-BAR-CAD": "the saved bar"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The middle plates and the cable bar are drawn into each other (shown to him first)",
+   "spec": "run2/specs/PLATE-BAR-FIT.md",
+   "acceptance": [
+    "Overlap confirmed on today's files with its depth and place, or shown not to be real; no other clash between the bar and the body plates left unsaid.",
+    "The smallest trim of the plates that clears the bar by 0.3 mm, strength old against new at 0.85 or under, one picture, his yes before any CAD edit.",
+    "After his yes: overlap zero in Load and Preload, 0 errors, nothing else changed, lists up to date."
+   ],
+   "est_h": 1.5,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
   }
  ]
 }
