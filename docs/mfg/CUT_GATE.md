@@ -95,9 +95,9 @@ Nothing else to decide.
 |---|---|---|---|---|---|---|---|---|---|
 | Grip halves | `HandleBoneLeft` 05107510<br>`HandleBoneRight` 9492227b (rear end longer, pockets for the soft strip, 2027-01-01) | 2 | 7075, 20 | 2 each | 0.72 left, 0.68 right (0.70, 0.65 on the finer mesh), solved on these saved parts | T11 long 4 mm | pin holes 8.02 to 8.03, with the bought 8 mm pin as gauge. Strip's pockets and key's slot: `MACHINING_NOTES.md`, "Folding handle". Print and try the soft strip first | **wait: measurement** | width of the nut that holds the cutter (planned with 19), 5 minutes |
 | Bow piece (plate behind the bow) | `HandleBowPiece` 598c85de (rounded ends, clean skin, 2027-01-01) | 1 | 7075, block 50 x 45 x 40 | 3 | 0.47, handle folded and pulled back; 0.45 turned, at the model's own hold. Solved on this saved part, one mesh | T11 long 4 mm | slot 30 deep; same pin gauge. R2 low corner with a 3 mm ball: `MACHINING_NOTES.md`, "Folding handle" | **wait: measurement** | same nut width |
-| Body middle (its hook holds the handle down) | `HandleMiddle` f97bbaf6 | 1 | 7075, 20 | 2 + shared top cut | 0.75 lip, two meshes | - | lip slightly round, 0.25 steps | **ready** | - |
+| Body middle (its hook holds the handle down) | `HandleMiddle` f97bbaf6 | 1 | 7075, 20 | 2 + shared top cut | 0.75 lip, two meshes | - | lip slightly round, 0.25 steps. The key can't settle on the lip's front edge: the 6.3 of one solve was the solver's mistake (simulated) | **ready** | - |
 | Body halves | `HandleLeft` c52718f8<br>`HandleRight` ae7ef663 (clean skin, 2027-01-01) | 2 | 6061, 16 | 2 each + shared top cut | 0.25, by hand from 69 MPa solved for 7075, before the clean skin (53 mm3 less each) | - | top edge of all three cut in one go, bolted. Skin and hidden round: `MACHINING_NOTES.md`, "The clean skin" | **ready** | - |
-| Key (locks the handle) | `HandleKey` c4a558f9 | 1 | 7075, 20 | 3 + groove | 0.77, two meshes | - | - | **ready** | - |
+| Key (locks the handle) | `HandleKey` c4a558f9 | 1 | 7075, 20 | 3 + groove | 0.77, two meshes | - | holds in one way only: pushed the other way under the whole knock, it comes back (simulated). The 2.9 of one solve was the solver's mistake | **ready** | - |
 | Long links | `HandleLinkLong` 0de4e1c7 | 2 | 7075, 6 | 2 each + 1 tilted for the pair | 0.80, two meshes | - | tap M2.5 first, ream 8H7 last; screw holes at 36 degrees, within 2 | **ready** | - |
 | Short link | `HandleLinkShort` 99fc6ea8 | 1 | 7075, 10 | 2 + 1 tilted | 0.71, two meshes | - | leave 0.2 on the flat, file at assembly | **ready** | - |
 | Thumb lever | `HandleLever` 1759fd66 | 1 | 7075, 6 | 1 | 0.43, two meshes, shape of 26 December | - | part 5.8 thick | **ready** | - |
@@ -168,7 +168,7 @@ All the handle's metal and reamed parts also need its bought pins on the table. 
 | Riser clamp | `docs/dryfire/rejudge/table.md` |
 | Front limb holders; limb posts | `docs/screws/PROPOSAL.md` (front holders since 2027-01-01); `docs/established/FEWER-SCREWS.md`; `docs/handoffs/POST-SWING.md` |
 | Cable knobs | `docs/established/BOW-FINER-CHECKS.md` |
-| Handle: grip halves, hook, key | `docs/handoffs/HANDLE-LOOK-CAD.md`; `docs/established/HANDLE-LIP-CAD.md`, `HANDLE-KEY-SEAT.md` |
+| Handle: grip halves, hook, key | `docs/handoffs/HANDLE-LOOK-CAD.md`; `docs/established/HANDLE-LIP-CAD.md`, `HANDLE-KEY-SEAT.md`; `docs/handoffs/HANDLE-KEY-STATE.md` |
 | Handle: links; bow piece; lever; body halves | `docs/handoffs/HANDLE-MILL-PLAN.md`; `docs/established/HANDLE-LOOK-CAD.md`; `docs/handoffs/HANDLE-DESIGN-1.md`; `HANDLE-GRIP.md` |
 
 ## Leftovers: paper to tidy, no part stops for it
