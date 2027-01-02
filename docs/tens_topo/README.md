@@ -89,4 +89,4 @@ Hole's upper edge on `result/Tensioner_final.step`, highest node, MPa and u of 4
 - **Tried at 1.5 kN, little gain:** R8 over 3.2 mm (462), spigot and hole D12 (460).
 - **Trap:** the screw's pull must be read with the cable slack. In a dry fire the arm adds 0.6 kN at 4.2 and 2.0 at 1.5, so a loose screw looks tight.
 
-Knob's screw, KNOB-B-MESH's method on both bars (cut-out at 0.0375 mm): shots with ringing u 0.12 -> 0.13 (floor 16.6), 0.11 -> 0.14 (19.0); dry fire 5050 N with twist 0.39 -> 0.38, 0.41 -> 0.39. Old and new lie within the scatter of the two meshes. Ringing at the joint on this bar: at most x 1.32 (old 1.36).
+Knob's screw, KNOB-B-MESH's method on both bars (cut-out at 0.0375 mm): shots with ringing u 0.12 -> 0.13 (floor 16.6), 0.11 -> 0.14 (19.0); dry fire 5050 N with twist 0.39 -> 0.38, 0.41 -> 0.39. On the 0.075 mm cut-out the shots read higher: 0.16 -> 0.16 and 0.13 -> 0.19. So no change on the smallest knob, a small real rise on the largest, all under 0.2; the dry fire is no worse. Ringing at the joint on this bar: at most x 1.32 (old 1.36).

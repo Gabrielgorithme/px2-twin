@@ -7,7 +7,7 @@ Status: needs_human (coordinator). No CAD, limit, STEP or visible shape changed.
 - **Cure, solved:** the flare R10 over 3.5 mm instead of R6 over 2.5: **429 / 431 MPa, u 0.94**, both flanks alike. Mouth D14.1 -> D14.3, under the knob's foot; same cutter, same set-up.
 - **Torque alone is no cure:** even at 4.2 kN the hole reads 0.96 to 0.97, and more torque overloads the knob's thread (0.92 at 4.9 kN, KNOB-B-CHECK).
 - **A loose screw (1.5 kN) yields a skin under 0.07 mm deep:** 467 / 470, u 1.02. Line added in `BUILD_STRINGS.md`.
-- **Knob's screw on this bar:** shot fatigue 0.12 -> 0.13, largest knob 0.11 -> 0.14; dry fire 0.39 -> 0.38, 0.41 -> 0.39. Far from any limit.
+- **Knob's screw on this bar:** shot fatigue 0.12 -> 0.13, largest knob 0.11 -> 0.14; dry fire 0.39 -> 0.38, 0.41 -> 0.39. At most 0.19 and 0.41 on either mesh: far from any limit.
 Auditor first: the screw pull is read with the cable slack (`topload.json`, clamp), since it decides which row is "worst".
 
 ## Numbers
@@ -21,7 +21,7 @@ Full table: `docs/tens_topo/README.md`, last section. Source of every row: `docs
 | Worst fit, friction 0.1 instead of 0.2 | 444 MPa | same | 0.96 | simulated, one density |
 | Screw pull at 4 N·m, modelled ends | 4.19 and 2.85 kN | | | simulated; band 2.8 to 4.2 assumed |
 | Screw pull in the 5350 N dry fire, strongest | 4.8 kN | 8.4 strips the thread | 0.57 | simulated / computed |
-| Screw, shots with ringing, old -> new, floor 16.6; 19.0 | 31 -> 34; 29 -> 37 MPa half swing | 256 | 0.12 -> 0.13; 0.11 -> 0.14 | simulated; 0.15 to 0.16 on the coarser cut-out |
+| Screw, shots with ringing, old -> new, floor 16.6; 19.0 | 31 -> 34; 29 -> 37 MPa half swing | 256 | 0.12 -> 0.13; 0.11 -> 0.14 | simulated; coarser cut-out 0.16 -> 0.16; 0.13 -> 0.19 |
 | Screw, dry fire 5050 N with twist, same | 268 -> 244; 290 -> 257 MPa nominal | 940 | 0.39 -> 0.38; 0.41 -> 0.39 | simulated |
 | Ringing at the joint on this bar, worst place | x 1.32 (old 1.36) | | | simulated, two meshes |
 
