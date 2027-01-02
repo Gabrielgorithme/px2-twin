@@ -1,0 +1,288 @@
+{
+ "label": "simulated on assumed inputs (play 0.02, clamp about 4.2 kN, friction 0.2, 2 % damping); MPa, N per side",
+ "step_sha256": "d492983a2482f2d7114303e2422d85a88785a398222a96d97f0e52a70a754e70",
+ "joint": {
+  "hole_edge": {
+   "at_N_MPa": [
+    [
+     0.0,
+     258.5
+    ],
+    [
+     5050.0,
+     417.1
+    ]
+   ],
+   "dry_MPa_three_meshes": {
+    "bridge:0.3": [
+     403.0,
+     -185.02,
+     34.97,
+     16.5
+    ],
+    "bridge:0.15:279": [
+     415.6,
+     -184.82,
+     35.31,
+     16.5
+    ],
+    "bridge:0.075:287": [
+     417.1,
+     -185.13,
+     34.8,
+     16.56
+    ]
+   },
+   "clamp_MPa": [
+    258.5,
+    [
+     -185.2,
+     38.0,
+     10.5
+    ]
+   ],
+   "shot_1520N_MPa": [
+    252.5,
+    [
+     -185.2,
+     38.0,
+     10.5
+    ]
+   ],
+   "dry_whole_solve_MPa": [
+    375.3,
+    [
+     -185.3,
+     34.6,
+     16.8
+    ]
+   ]
+  },
+  "hole_edge_fatigue": {
+   "at_N_MPa": [
+    [
+     1520.0,
+     195.4
+    ],
+    [
+     5050.0,
+     367.7
+    ]
+   ],
+   "nodes": {
+    "shot": {
+     "u": 0.5148,
+     "half_swing_MPa": 7.9,
+     "mean_MPa": 255.4,
+     "at": [
+      -185.22,
+      38.01,
+      10.48
+     ]
+    },
+    "shot, ringing": {
+     "u": 0.5522,
+     "half_swing_MPa": 69.3,
+     "mean_MPa": 144.5,
+     "at": [
+      -196.2,
+      40.36,
+      13.4
+     ]
+    },
+    "dry": {
+     "u": 1.088,
+     "half_swing_MPa": 175.4,
+     "mean_MPa": 201.9,
+     "at": [
+      -185.29,
+      34.61,
+      16.85
+     ]
+    },
+    "dry, ringing": {
+     "u": 1.4576,
+     "half_swing_MPa": 238.2,
+     "mean_MPa": 263.7,
+     "at": [
+      -185.29,
+      34.61,
+      16.85
+     ]
+    }
+   },
+   "note": "Goodman u times 338 MPa; at 1520 N with the swing x 1.358 for ringing, never under the bar before (same seat, two meshes and a cut-out)"
+  },
+  "screw": {
+   "at_N_MPa": [
+    [
+     0.0,
+     474.8
+    ],
+    [
+     5050.0,
+     787.5
+    ]
+   ],
+   "dry_MPa": {
+    "whole joint": 741.1,
+    "bridge:0.3": 787.5,
+    "bridge:0.15:279": 765.7,
+    "bridge:0.075:287": 775.1
+   },
+   "clamp_MPa": 444.1,
+   "shot_1520N_MPa": 449.8,
+   "highest_element_mean_MPa": {
+    "clamp": 272.1,
+    "shot": 281.2,
+    "dry": 455.0
+   },
+   "pull_N_bending_Nmm": {
+    "clamp": [
+     4465,
+     876
+    ],
+    "shot": [
+     4347,
+     1049
+    ],
+    "dry": [
+     4828,
+     963
+    ]
+   },
+   "half_swing_1520N_MPa": 32.8,
+   "half_swing_ringing_MPa": 44.5
+  },
+  "screw_swing": {
+   "Ts_N": 1520.0,
+   "half_swing_MPa": 44.5,
+   "this_bar_MPa": 44.5,
+   "bar_before_MPa": 31.0,
+   "note": "nominal stress of the thread's section, swing x 1.358 for ringing; never under the bar before"
+  }
+ },
+ "bar": {
+  "Ts_N": 5050.0,
+  "ring_low_u": 0.861,
+  "ring_top_u": 0.817,
+  "ring_u": {
+   "corner, low": [
+    0.831,
+    0.861
+   ],
+   "corner, top": [
+    0.787,
+    0.817
+   ],
+   "middle": [
+    0.71,
+    0.713
+   ]
+  },
+  "ring_u_frequencies_3pct_off": {
+   "corner, low": [
+    0.89,
+    0.901
+   ],
+   "corner, top": [
+    0.806,
+    0.838
+   ],
+   "middle": [
+    0.723,
+    0.725
+   ]
+  },
+  "low_edge_MPa": 396.1,
+  "rear_MPa": 375.8,
+  "at_once_low_MPa": [
+   241.0,
+   249.0
+  ],
+  "contact_top_MPa": 346.4,
+  "contact_top_all_MPa": [
+   346.4,
+   358.0,
+   347.3,
+   372.4
+  ],
+  "shots": {
+   "Ts_N": 1520.0,
+   "u": 0.488,
+   "u_two_meshes": [
+    0.48,
+    0.488
+   ],
+   "u_frequencies_3pct_off": 0.572,
+   "eq_MPa": 164.9
+  }
+ },
+ "screw_and_knob": {
+  "clamp": {
+   "knob": [
+    267.0,
+    [
+     -188.0,
+     38.0,
+     15.0
+    ]
+   ],
+   "screw": [
+    444.1,
+    [
+     -188.1,
+     37.8,
+     13.0
+    ]
+   ]
+  },
+  "shot": {
+   "knob": [
+    302.5,
+    [
+     -188.0,
+     38.0,
+     15.0
+    ]
+   ],
+   "screw": [
+    449.8,
+    [
+     -192.1,
+     36.6,
+     12.8
+    ]
+   ]
+  },
+  "dry": {
+   "knob": [
+    358.3,
+    [
+     -188.1,
+     39.3,
+     18.0
+    ]
+   ],
+   "screw": [
+    741.1,
+    [
+     -192.1,
+     36.6,
+     12.8
+    ]
+   ]
+  }
+ },
+ "from": "docs/tens_topo/judge.json tip, ring, shot, contact; bar_contact_clamp.json, bar_contact_shot.json, bar_contact_dry.json",
+ "table": {
+  "tensioner": {
+   "shot": 0.666,
+   "dry_fire": 0.907
+  },
+  "knob_screw": {
+   "shot": 0.605,
+   "dry_fire": 0.838
+  }
+ }
+}

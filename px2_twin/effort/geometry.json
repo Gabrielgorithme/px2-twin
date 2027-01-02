@@ -1,6 +1,6 @@
 {
  "format": "px2_effort_geometry",
- "note": "The CAD file and SHA-256 behind every active typed Effort row (rows.json and rows_hand.json), as read 2027-01-01 21:15. python -m px2_twin.cad_stale lists a row when a file differs: re-solve it, or, if the edit does not reach the row, record the new hash with the reason in basis. Pass-through rows (a sim's own stress) are not listed.",
+ "note": "The CAD file and SHA-256 behind every active typed Effort row (rows.json and rows_hand.json), as read 2027-01-02 09:19. python -m px2_twin.cad_stale lists a row when a file differs: re-solve it, or, if the edit does not reach the row, record the new hash with the reason in basis. Pass-through rows (a sim's own stress) are not listed.",
  "rows": {
   "cam_post_neck": {
    "parts": [
@@ -468,19 +468,19 @@
    "parts": [
     {
      "cad": "Components/StopBlock98A.SLDPRT",
-     "sha256": "0a837c42bc20c6f40292ae23a8d9fc06fd87de8ea7b8ad2405f6552c2d5e8ef7"
+     "sha256": "3bf417228a1860348beefc8b7e280d93d36b1d91d7b50ad3d2aa0ca90dfb849c"
     }
    ],
-   "basis": "landing face 3.35 x 8.1 mm flat plus the rounds, as read by PLATE-TRIM-CAD on this save; solved in docs/cad/CAD-RESYNC-TRIM/block_strain.json"
+   "basis": "landing face 3.35 x 8.1 mm flat plus the rounds, unchanged by the lip STOP-LIP-CAD added on the block's back (sketch Sketch_Block); solved in docs/cad/CAD-RESYNC-TRIM/block_strain.json, checked against docs/fe/stop_block/lip.json"
   },
   "sear_stop_block_strain_600": {
    "parts": [
     {
      "cad": "Components/StopBlock98A.SLDPRT",
-     "sha256": "0a837c42bc20c6f40292ae23a8d9fc06fd87de8ea7b8ad2405f6552c2d5e8ef7"
+     "sha256": "3bf417228a1860348beefc8b7e280d93d36b1d91d7b50ad3d2aa0ca90dfb849c"
     }
    ],
-   "basis": "landing face 3.35 x 8.1 mm flat plus the rounds, as read by PLATE-TRIM-CAD on this save; solved in docs/cad/CAD-RESYNC-TRIM/block_strain.json"
+   "basis": "landing face 3.35 x 8.1 mm flat plus the rounds, unchanged by the lip STOP-LIP-CAD added on the block's back (sketch Sketch_Block); solved in docs/cad/CAD-RESYNC-TRIM/block_strain.json, checked against docs/fe/stop_block/lip.json"
   },
   "riser_window_end": {
    "parts": [
@@ -817,21 +817,19 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
-     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
+     "sha256": "6bccc96a6978de0911558341485bedf303a601e3e56ad83bae5e992f558cbe96"
     }
    ],
-   "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
+   "basis": "TENS-TOPO's solves of Tensioner_final.step (ringing, shots) and of the same tip (hole); the saved bar is within 0.021 mm of it, but for the knob holes' hidden floor corner, 0.22 mm, R0.5 where the target is sharp and the solved model has the R0.5 (docs/cad/TENS-BAR-CAD/compare.json); squeeze and shot solved on this save (docs/cad/CAD-RESYNC-BAR/steps/Tensioner.step)"
   },
   "tensioner_hole_edge_fatigue": {
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
-     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
+     "sha256": "6bccc96a6978de0911558341485bedf303a601e3e56ad83bae5e992f558cbe96"
     }
    ],
-   "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
+   "basis": "TENS-TOPO's solves of Tensioner_final.step (ringing, shots) and of the same tip (hole); the saved bar is within 0.021 mm of it, but for the knob holes' hidden floor corner, 0.22 mm, R0.5 where the target is sharp and the solved model has the R0.5 (docs/cad/TENS-BAR-CAD/compare.json); squeeze and shot solved on this save (docs/cad/CAD-RESYNC-BAR/steps/Tensioner.step)"
   },
   "rear_holder_dry": {
    "parts": [
@@ -885,11 +883,10 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
-     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
+     "sha256": "6bccc96a6978de0911558341485bedf303a601e3e56ad83bae5e992f558cbe96"
     }
    ],
-   "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
+   "basis": "TENS-TOPO's solves of Tensioner_final.step (ringing, shots) and of the same tip (hole); the saved bar is within 0.021 mm of it, but for the knob holes' hidden floor corner, 0.22 mm, R0.5 where the target is sharp and the solved model has the R0.5 (docs/cad/TENS-BAR-CAD/compare.json); squeeze and shot solved on this save (docs/cad/CAD-RESYNC-BAR/steps/Tensioner.step)"
   },
   "slider_lane_corner_fatigue": {
    "parts": [
@@ -925,21 +922,19 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
-     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
+     "sha256": "6bccc96a6978de0911558341485bedf303a601e3e56ad83bae5e992f558cbe96"
     }
    ],
-   "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
+   "basis": "TENS-TOPO's solves of Tensioner_final.step (ringing, shots) and of the same tip (hole); the saved bar is within 0.021 mm of it, but for the knob holes' hidden floor corner, 0.22 mm, R0.5 where the target is sharp and the solved model has the R0.5 (docs/cad/TENS-BAR-CAD/compare.json); squeeze and shot solved on this save (docs/cad/CAD-RESYNC-BAR/steps/Tensioner.step)"
   },
   "tensioner_low_edge_fatigue": {
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
-     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
+     "sha256": "6bccc96a6978de0911558341485bedf303a601e3e56ad83bae5e992f558cbe96"
     }
    ],
-   "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
+   "basis": "TENS-TOPO's solves of Tensioner_final.step (ringing, shots) and of the same tip (hole); the saved bar is within 0.021 mm of it, but for the knob holes' hidden floor corner, 0.22 mm, R0.5 where the target is sharp and the solved model has the R0.5 (docs/cad/TENS-BAR-CAD/compare.json); squeeze and shot solved on this save (docs/cad/CAD-RESYNC-BAR/steps/Tensioner.step)"
   },
   "cableknob_b": {
    "parts": [
@@ -981,11 +976,10 @@
    "parts": [
     {
      "cad": "Components/Tensioner.SLDPRT",
-     "sha256": "417cdd8490d8d146a629c4e948f6b262e23eccca06555a0494285be9ac5e662d",
-     "restamped": "2027-01-01 TENS-TIP-CONFIG: saved with two more configurations, today's shape the same (docs/cad/TENS-TIP-CONFIG/readback.json); hash before b31c12b51b85"
+     "sha256": "6bccc96a6978de0911558341485bedf303a601e3e56ad83bae5e992f558cbe96"
     }
    ],
-   "basis": "solved on the bar of 12-30 with KNOB-B-CHECK's hole, seat and spigot bore cut in it, the shape this save has (docs/dryfire/knob_b/model.py; docs/cad/KNOB-B-CAD)"
+   "basis": "TENS-TOPO's solves of Tensioner_final.step (ringing, shots) and of the same tip (hole); the saved bar is within 0.021 mm of it, but for the knob holes' hidden floor corner, 0.22 mm, R0.5 where the target is sharp and the solved model has the R0.5 (docs/cad/TENS-BAR-CAD/compare.json); squeeze and shot solved on this save (docs/cad/CAD-RESYNC-BAR/steps/Tensioner.step)"
   }
  }
 }

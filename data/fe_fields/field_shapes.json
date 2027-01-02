@@ -1433,54 +1433,54 @@
   {
    "part": "Tensioner#1",
    "load_case": "dry_fire_5050N_flush",
-   "fe_key": "3e22c752952f4bc8",
+   "fe_key": "c2d0c1cae70ae55f",
    "source": {
-    "mesh_set": "px2_2027-01-01",
-    "note": "solved on docs/cad/CAD-RESYNC-KNOB/steps/Tensioner.step, the saved part"
+    "mesh_set": "px2_2027-01-02",
+    "note": "solved on docs/cad/CAD-RESYNC-BAR/steps/Tensioner.step, the saved part"
    },
    "shape": {
-    "volume_mm3": 28003.7978,
-    "area_mm2": 10668.2631,
+    "volume_mm3": 18365.815,
+    "area_mm2": 8826.1698,
     "inertia_mm5": [
-     9092625.453,
-     23614778.706,
-     32103160.096
+     6743378.996,
+     11727141.567,
+     18118230.782
     ]
    }
   },
   {
    "part": "Tensioner#1",
    "load_case": "latched_580N_flush",
-   "fe_key": "7f83a145931cf784",
+   "fe_key": "566be58496f675e9",
    "source": {
-    "mesh_set": "px2_2027-01-01",
-    "note": "solved on docs/cad/CAD-RESYNC-KNOB/steps/Tensioner.step, the saved part"
+    "mesh_set": "px2_2027-01-02",
+    "note": "solved on docs/cad/CAD-RESYNC-BAR/steps/Tensioner.step, the saved part"
    },
    "shape": {
-    "volume_mm3": 28003.7978,
-    "area_mm2": 10668.2631,
+    "volume_mm3": 18365.815,
+    "area_mm2": 8826.1698,
     "inertia_mm5": [
-     9092625.453,
-     23614778.706,
-     32103160.096
+     6743378.996,
+     11727141.567,
+     18118230.782
     ]
    }
   },
   {
    "part": "Tensioner#1",
    "load_case": "shot_190gr_1520N_flush",
-   "fe_key": "e53f83179622718e",
+   "fe_key": "4c7db2dbd3a583d2",
    "source": {
-    "mesh_set": "px2_2027-01-01",
-    "note": "solved on docs/cad/CAD-RESYNC-KNOB/steps/Tensioner.step, the saved part"
+    "mesh_set": "px2_2027-01-02",
+    "note": "solved on docs/cad/CAD-RESYNC-BAR/steps/Tensioner.step, the saved part"
    },
    "shape": {
-    "volume_mm3": 28003.7978,
-    "area_mm2": 10668.2631,
+    "volume_mm3": 18365.815,
+    "area_mm2": 8826.1698,
     "inertia_mm5": [
-     9092625.453,
-     23614778.706,
-     32103160.096
+     6743378.996,
+     11727141.567,
+     18118230.782
     ]
    }
   },

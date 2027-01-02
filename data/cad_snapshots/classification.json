@@ -127,7 +127,8 @@
   "2026-12-30_CAD-SYNC_export.json": "not a CAD reading of twin parameters: CAD-SYNC frame-check reference for tools/mesh_pipeline.py --snapshot (Load-pose cam axle measured in SolidWorks for the export of the same date); drift reads nothing from it",
   "2027-01-01_CAD-SYNC_export.json": "not a CAD reading of twin parameters: CAD-SYNC frame-check reference for tools/mesh_pipeline.py --snapshot (Load-pose cam axle measured in SolidWorks for the export of the same date); drift reads nothing from it",
   "2027-01-01_TRIM_CAD-SYNC_export.json": "not a CAD reading of twin parameters: CAD-SYNC frame-check reference for tools/mesh_pipeline.py --snapshot (Load-pose cam axle measured in SolidWorks for the export of the same date); drift reads nothing from it",
-  "2027-01-01_REAR_CAD-SYNC_export.json": "not a CAD reading of twin parameters: CAD-SYNC frame-check reference for tools/mesh_pipeline.py --snapshot (Load-pose cam axle measured in SolidWorks for the export of the same date); drift reads nothing from it"
+  "2027-01-01_REAR_CAD-SYNC_export.json": "not a CAD reading of twin parameters: CAD-SYNC frame-check reference for tools/mesh_pipeline.py --snapshot (Load-pose cam axle measured in SolidWorks for the export of the same date); drift reads nothing from it",
+  "2027-01-02_CAD-SYNC_export.json": "not a CAD reading of twin parameters: CAD-SYNC frame-check reference for tools/mesh_pipeline.py --snapshot (Load-pose cam axle measured in SolidWorks for the export of the same date); drift reads nothing from it"
  },
  "exports": {
   "2026-11-30_v1": "read (CAD-01 pack): transforms.json + meshes (slider, carriage plate and limb extents), mass_properties.json (material assignments, limb density)",
@@ -155,6 +156,7 @@
   "2026-12-30_CAD-RESYNC-RISER_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
   "2027-01-01_CAD-RESYNC-KNOB_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
   "2027-01-01_CAD-RESYNC-TRIM_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
-  "2027-01-01_CAD-RESYNC-REAR_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json"
+  "2027-01-01_CAD-RESYNC-REAR_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json",
+  "2027-01-02_CAD-RESYNC-BAR_raw": "not read by drift: cad_sync's whole-assembly STEP copy, the source of the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json"
  }
 }

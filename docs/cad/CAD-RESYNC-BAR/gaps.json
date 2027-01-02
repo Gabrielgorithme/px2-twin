@@ -1,0 +1,213 @@
+{
+ "label": "simulated motion, twin meshes; mm; negative: inside",
+ "mesh_set": "px2_2027-01-02",
+ "gaps": {
+  "BoltHoldBracket#1": {
+   "moves": false,
+   "mm": -0.03,
+   "at": [
+    -211.4,
+    9.9,
+    23.0
+   ]
+  },
+  "HandleRight#1": {
+   "moves": false,
+   "mm": 0.02,
+   "at": [
+    -221.9,
+    -10.6,
+    21.0
+   ]
+  },
+  "HandleLeft#1": {
+   "moves": false,
+   "mm": 0.06,
+   "at": [
+    -221.9,
+    10.5,
+    21.0
+   ]
+  },
+  "SliderBody_MidPlateV2#1": {
+   "moves": false,
+   "mm": 0.18,
+   "at": [
+    -222.0,
+    7.1,
+    16.5
+   ]
+  },
+  "MirrorSliderBody_MidPlateV2#1": {
+   "moves": false,
+   "mm": 0.23,
+   "at": [
+    -221.9,
+    -6.1,
+    16.5
+   ]
+  },
+  "SliderBody_MidPlate2#1": {
+   "moves": false,
+   "mm": 0.27,
+   "at": [
+    -218.2,
+    10.5,
+    17.3
+   ]
+  },
+  "SliderBody_OutPlateV2#1": {
+   "moves": false,
+   "mm": 0.31,
+   "at": [
+    -213.8,
+    12.5,
+    17.6
+   ]
+  },
+  "SliderBody_MidPlate2#2": {
+   "moves": false,
+   "mm": 0.31,
+   "at": [
+    -218.2,
+    -10.5,
+    17.3
+   ]
+  },
+  "RiserRight#1": {
+   "moves": false,
+   "mm": 0.36,
+   "at": [
+    -243.5,
+    -4.4,
+    23.4
+   ]
+  },
+  "HandleMiddle#1": {
+   "moves": false,
+   "mm": 0.36,
+   "at": [
+    -250.6,
+    3.2,
+    15.3
+   ]
+  },
+  "MirrorSliderBody_OutPlateV2#1": {
+   "moves": false,
+   "mm": 0.36,
+   "at": [
+    -213.8,
+    -12.5,
+    17.6
+   ]
+  },
+  "RiserLeft#1": {
+   "moves": false,
+   "mm": 0.39,
+   "at": [
+    -242.5,
+    0.2,
+    23.4
+   ]
+  },
+  "M3x8#1": {
+   "moves": false,
+   "mm": 0.42,
+   "at": [
+    -201.0,
+    1.0,
+    22.3
+   ]
+  },
+  "LoadCableP_ext#1": {
+   "moves": false,
+   "mm": 0.53,
+   "at": [
+    -197.6,
+    31.6,
+    19.5
+   ]
+  },
+  "LoadCableM_ext#1": {
+   "moves": false,
+   "mm": 0.53,
+   "at": [
+    -197.7,
+    -31.7,
+    19.5
+   ]
+  },
+  "Sear#1": {
+   "moves": true,
+   "mm": 0.78,
+   "at": [
+    -201.2,
+    1.8,
+    18.0
+   ]
+  },
+  "StopBlock98A#1": {
+   "moves": false,
+   "mm": 1.57,
+   "at": [
+    -201.8,
+    2.6,
+    17.0
+   ]
+  },
+  "PlateArm_ M#1": {
+   "moves": true,
+   "mm": 2.0,
+   "at": [
+    -248.5,
+    -12.6,
+    14.1
+   ]
+  },
+  "PlateArm#1": {
+   "moves": true,
+   "mm": 2.1,
+   "at": [
+    -248.5,
+    12.6,
+    14.1
+   ]
+  },
+  "SearSpring#1": {
+   "moves": false,
+   "mm": 2.15,
+   "at": [
+    -210.5,
+    -0.5,
+    15.8
+   ]
+  },
+  "TriggerRight#1": {
+   "moves": true,
+   "mm": 2.22,
+   "at": [
+    -224.3,
+    -4.1,
+    11.9
+   ]
+  },
+  "TriggerLeft#1": {
+   "moves": true,
+   "mm": 2.22,
+   "at": [
+    -224.3,
+    2.0,
+    11.9
+   ]
+  },
+  "StopPin2x24#1": {
+   "moves": false,
+   "mm": 2.52,
+   "at": [
+    -216.0,
+    12.3,
+    14.2
+   ]
+  }
+ }
+}

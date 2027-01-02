@@ -101,11 +101,12 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
     # CAD-RESYNC-BOW 12-29: solves of the chamfered Tensioner without its pocket; the three "_m8" fields are superseded.
     # CAD-RESYNC-RISER 12-30: the same three on the Tensioner with its low rear edge broken.
     # CAD-RESYNC-KNOB 2027-01-01: the same three on the bar with the flush-screw knob's hole, the shot at the design's 1520 N (was 1416); the "_chamfer" fields are in _archive.
+    # CAD-RESYNC-BAR 2027-01-02: the same three on the lighter bar saved that day; the ones of the bar before are in _archive.
     allow = {"shot_190gr_1520N_flush": (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)"),
              "latched_580N_flush": (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)"),
              "dry_fire_5050N_flush": (460.0, "7075-T6 Sy 460 MPa (rows.json)")}
     assert set(tens_metas) == set(allow)
-    solved = json.loads((REPO / "docs/cad/CAD-RESYNC-KNOB/bar_solve.json").read_text(encoding="utf-8"))
+    solved = json.loads((REPO / "docs/cad/CAD-RESYNC-BAR/bar_alone.json").read_text(encoding="utf-8"))
     of = {"shot_190gr_1520N_flush": "shot", "latched_580N_flush": "latched", "dry_fire_5050N_flush": "dry"}
     for lc, s in tens_metas.items():
         meta = json.loads((FIELDS_DIR / "Tensioner" / f"{lc}.json").read_bytes())
@@ -125,8 +126,9 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
         # shown peak = solved peak within 0.1 %: the written colours, outside the regions marked not judged
         row, skip = solved[of[lc]], [v for n in meta["not_converged"] for v in n["vertices"]]
         assert meta["fe_key"] == row["key"] and meta["scaling"]["ref_load_N"] == row["Ts_N"]
-        # outside the knob joint the arm peaks at its rear corner in the shot and the dry fire (the pocket is gone), lower on the arm when latched
-        peak = row["max_vm_MPa"]["rear corner"] if of[lc] != "latched" else row["max_vm_MPa"]["highest away from the joint"][0]
+        # outside the knob joint the arm peaks at the top edge of its corner at the mount, in all three (CAD-RESYNC-BAR's lighter bar; lower on the arm when latched before)
+        peak = row["places"]["corner, top"][0][0]
+        assert peak == max(v[0][0] for k, v in row["places"].items() if k != "round the knob")
         assert meta["governing_peak"]["fe_vm_MPa"] == pytest.approx(peak, abs=0.06)
         assert np.delete(vm.astype(float), skip).max() == pytest.approx(meta["governing_peak"]["fe_vm_MPa"], rel=1e-3)
 
