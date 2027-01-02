@@ -357,15 +357,15 @@
    "reason": null
   },
   "cam_left": {
-   "animated": false,
+   "animated": true,
    "nodes": [
     "LeftCam#1"
    ],
    "n_nodes": 1,
    "cad_pose": {
     "origin_B": [
-     -62.6031,
-     76.2886,
+     -65.3011,
+     85.8679,
      23.279
     ],
     "axis_B": [
@@ -373,7 +373,7 @@
      0.0,
      1.0
     ],
-    "angle_deg": -132.831
+    "angle_deg": 174.9024
    },
    "method": "rigid fit of the cam's through holes (CAD-11 part-frame centres) to the hole circles of the mesh section at the axle z; angle = cam phi",
    "reference_points": [
@@ -381,70 +381,57 @@
      "point": "post hole r 3.5 at local (-8.1149, 21.332)",
      "feature": "LeftCam#1",
      "placed": [
-      -41.4422,
-      67.7375
+      -59.1137,
+      63.8992
      ],
      "mesh": [
       -59.1137,
       63.8994
      ],
-     "residual_mm": 18.0835
+     "residual_mm": 0.0001
     },
     {
      "point": "bearing bore r 5 at local (0, 0)",
      "feature": "LeftCam#1",
      "placed": [
-      -62.6031,
-      76.2886
+      -65.3011,
+      85.8679
      ],
      "mesh": [
       -65.3011,
       85.8678
      ],
-     "residual_mm": 9.9518
-    },
-    {
-     "point": "post hole r 3.5 at local (16.3513, -7.8594)",
-     "feature": "LeftCam#1",
-     "placed": [
-      -79.4831,
-      69.6403
-     ],
-     "mesh": [
-      -59.1137,
-      63.8994
-     ],
-     "residual_mm": 21.163
+     "residual_mm": 0.0001
     },
     {
      "point": "axle pin axis (the contract's cam origin)",
      "feature": "6X25#1",
      "placed": [
-      -62.6031,
-      76.2886
+      -65.3011,
+      85.8679
      ],
      "mesh": [
       -65.3014,
       85.8678
      ],
-     "residual_mm": 9.9519
+     "residual_mm": 0.0003
     }
    ],
-   "residual_mm": 21.163,
-   "reason": "worst reference point 21.163 mm off the mesh feature (> 0.5 mm)",
+   "residual_mm": 0.0003,
+   "reason": null,
    "snapshot_phi_deg": 79.9212,
-   "phi_minus_snapshot_deg": -212.7522
+   "phi_minus_snapshot_deg": 94.9812
   },
   "cam_right": {
-   "animated": false,
+   "animated": true,
    "nodes": [
     "MirrorLeftCam#1"
    ],
    "n_nodes": 1,
    "cad_pose": {
     "origin_B": [
-     -62.6031,
-     -76.3886,
+     -65.3011,
+     -85.9678,
      23.279
     ],
     "axis_B": [
@@ -452,7 +439,7 @@
      0.0,
      1.0
     ],
-    "angle_deg": 132.8309
+    "angle_deg": -174.9025
    },
    "method": "rigid fit of the cam's through holes (CAD-11 part-frame centres) to the hole circles of the mesh section at the axle z; angle = cam phi",
    "reference_points": [
@@ -460,59 +447,46 @@
      "point": "post hole r 3.5 at local (-8.1149, 21.332)",
      "feature": "MirrorLeftCam#1",
      "placed": [
-      -41.4422,
-      -67.8375
+      -59.1137,
+      -63.9991
      ],
      "mesh": [
       -59.1137,
       -63.9993
      ],
-     "residual_mm": 18.0835
+     "residual_mm": 0.0002
     },
     {
      "point": "bearing bore r 5 at local (0, 0)",
      "feature": "MirrorLeftCam#1",
      "placed": [
-      -62.6031,
-      -76.3886
+      -65.3011,
+      -85.9678
      ],
      "mesh": [
       -65.3011,
       -85.9676
      ],
-     "residual_mm": 9.9518
-    },
-    {
-     "point": "post hole r 3.5 at local (16.3513, -7.8594)",
-     "feature": "MirrorLeftCam#1",
-     "placed": [
-      -79.4832,
-      -69.7402
-     ],
-     "mesh": [
-      -59.1137,
-      -63.9993
-     ],
-     "residual_mm": 21.163
+     "residual_mm": 0.0002
     },
     {
      "point": "axle pin axis (the contract's cam origin)",
      "feature": "Mirror6X25#1",
      "placed": [
-      -62.6031,
-      -76.3886
+      -65.3011,
+      -85.9678
      ],
      "mesh": [
       -65.3014,
       -85.9678
      ],
-     "residual_mm": 9.952
+     "residual_mm": 0.0003
     }
    ],
-   "residual_mm": 21.163,
-   "reason": "worst reference point 21.163 mm off the mesh feature (> 0.5 mm)",
+   "residual_mm": 0.0003,
+   "reason": null,
    "snapshot_phi_deg": -79.9212,
-   "phi_minus_snapshot_deg": 212.7521
+   "phi_minus_snapshot_deg": -94.9813
   },
   "limb_tip_left": {
    "animated": true,

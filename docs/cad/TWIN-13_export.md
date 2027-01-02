@@ -103,8 +103,9 @@ PY -m tools.twin_partmap --mesh px2_<date> --build p2_pick \
 - `unassigned` must be 0. A new or renamed CAD part goes in `NAME_TABLE` (`tools/twin_partmap.py`): its group
   (which contract part it rides with) from the CAD change logs. Rows for old names stay, so older exports map the
   same.
-- Every rigid part `animated True` with residual ≤ 0.5 mm, or listed `animated False` with its reason in the
-  handoff. Never raise the tolerance. On 2026-12-04 only the trigger is static: the build's trigger outline
+- Every rigid part `animated True` with residual ≤ 0.5 mm; otherwise the tool ends with an error and writes no map.
+  A part may stand still only with `--allow-still <part> "<reason>"`, also named in the handoff. `--cam-faces` can be
+  left out while the cam's holes are those of its current export (the tool's default with `--build`). Never raise the tolerance. On 2026-12-04 only the trigger is static: the build's trigger outline
   (TRIG-FIX profile) and the drawn halves differ by up to 1.6 mm at the finger and rear. They agree to 0.48 mm at
   the release block.
 - Adding table rows changes the `name_table` field recorded in the older maps: regenerate them
