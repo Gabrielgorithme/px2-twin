@@ -1,4 +1,4 @@
-# PX2: what to buy (29 December 2026, cable knobs changed 1 January 2027)
+# PX2: what to buy (29 December 2026, cable knobs changed 1 January 2027, their screws priced 2 January)
 
 Counted against your CAD as saved on 29 December, 01:12, whole bow. Nothing has been bought, put in a cart or ordered.
 Paper tidied on 30 December: see "What changed on 30 December". No price or total changed.
@@ -10,11 +10,11 @@ Prices include VAT. Buy from the tables on this page; the details of each line a
 | Order | Shop | What | Goods | Shipping | You pay |
 |---|---|---|---|---|---|
 | B | Amazon.fr | Trigger spring P01, sear spring P02, wire 1.0 and 0.8 mm P06 P05, threadlocker C02, steel flat P42 | 79.42 | free | **79.42 €** |
-| H | visseriefixations.fr (France) | **Pins:** 1.5 x 10 (4), 2 x 24 (4), 3 x 8 (5), 3 x 10 (6), 3 x 24 (6), 3 x 32 (2), 4 x 16 (2), 4 x 24 (2), 5 x 36 (5), 8 x 18 (3), 10 x 16 (4). **Pins with a thread inside:** 6 x 20 (2), 8 x 30 (3). **Screws:** M6 x 18 (4), M5 x 20 low head (5), M4 x 6 flanged (3), set screws M2.5 x 3 (10), M2.5 x 4 (5), M3 x 3 (10), M3 x 4 (5). **Clips:** 2.3 (10), 4 (10) | 20.86 | by weight, only shown at checkout | **20.86 €** + shipping |
+| H | visseriefixations.fr (France) | **Pins:** 1.5 x 10 (4), 2 x 24 (4), 3 x 8 (5), 3 x 10 (6), 3 x 24 (6), 3 x 32 (2), 4 x 16 (2), 4 x 24 (2), 5 x 36 (5), 8 x 18 (3), 10 x 16 (4). **Pins with a thread inside:** 6 x 20 (2), 8 x 30 (3). **Screws:** M6 x 18 (4), M6 x 10 countersunk (4), M5 x 20 low head (5), M4 x 6 flanged (3), set screws M2.5 x 3 (10), M2.5 x 4 (5), M3 x 3 (10), M3 x 4 (5). **Clips:** 2.3 (10), 4 (10) | 21.18 | by weight, only shown at checkout | **21.18 €** + shipping |
 | G | Scholz Mechanik (Germany) | Punch 6 x 100 for the cam axles P17 (1), ejector pins 3 x 100 P56 (2) and 5 x 100 P57 (2) | 57.95 | not shown | **57.95 €** + shipping |
 | I | supermagnete.fr | Block magnets 10 x 3 x 2 P55 (10), disc magnets 6 x 2 P53 (10) | 8.90 | 6.90 | **26.90 €**: the shop wants at least 20 of goods |
 | F | filament2print.com (Spain) | Flexfill 98A filament P40 (1 spool) | 26.26 | not read | **26.26 €** + shipping |
-| | **Total** | | 193.39 | | **211.39 € + shipping of H, G and F** |
+| | **Total** | | 193.71 | | **211.71 € + shipping of H, G and F** |
 
 **Also needed, but no price could be read, so not in the total:**
 
@@ -24,7 +24,6 @@ Prices include VAT. Buy from the tables on this page; the details of each line a
 | E | norelem.fr (France) | Drill bush 4 x 7 x 8 P36 (2), for the sear roller |
 | - | no shop fixed yet | Safety bolt: steel tube 4 x 1 P28, M2.5 threaded rod P29 |
 | - | Tyma (Czech Republic) | [PTFE glass-cloth tape with glue](https://www.tyma.eu/products/tfs-25-59-490-0-25-122-mm-self-adhesive/), 0.25 x 122 mm, 1 m (P60), for the carriage: 11.52 €, shipping to France not shown. Replaces the four W300 plastic sheets: don't buy those |
-| - | no shop fixed yet | **Cable knob screws: M6 x 10 countersunk, hex socket, ISO 10642, 10.9 or 12.9, fully threaded (P59): buy 4.** A standard size, sold by several shops; no French page read yet |
 | - | no price read | 7075-T6 plate, 12 mm, 100 x 100 (P45), for the four limb holders. Its size is final, ready to buy |
 | - | not sourced | **Folding handle:** 7075-T6 plate (P44, P46), a 7075-T6 **block** for the piece behind the bow (P61), 6061-T6 plate 16 mm for the two body halves (P62), walnut (P47) |
 | - | not sourced | **Look in your box first, not listed before:** the bow's own metal (P63, P64), limbs (P65), rod for the bolts (P66), string cord (P67), slider pads (P68), TPU for the limb cushions (P69). Details in "Not listed before" |
@@ -40,12 +39,16 @@ Prices include VAT. Buy from the tables on this page; the details of each line a
 | P52 | Two small springs for the handle's key | Not chosen yet. The push asked for (about 20 N together) is enough: 9 to 17 times the drag (hand calculation, inputs assumed; HANDLE-KEY-SEAT) |
 | T11 | Long 4 mm end mill | Its size is settled, but you only need it when you machine the handle |
 
+## What changed on 2 January
+
+- **The cable knob screws (P59) have a shop:** parcel H, 4 at 0.08, so 0.32 € more. Counted total 211.39 € before, 211.71 € now. Nothing was ordered.
+
 ## What changed on 1 January
 
 - **Sunk screw heads (Gabriel: "All three places", in the CAD since 1 January):** front limb holders on four M3 x 10 countersunk (K10), rear ones on four M4 x 10 low heads (K22), the bow body's front screw is an M3 x 25 countersunk (K33) without a nut. Out: M4 x 8 and M4 x 10 socket heads, one M3 x 25 socket, the M3 nut (K09). The rear holders' pins are cut to 12.5, flush (P43). Both pairs of holders are 1 mm thicker and still come out of the 12 mm plate (P45). If your kits have none of the screws: 7.86 € instead of 6.78 €.
 - **Cable knobs (Gabriel's pick of 31 December, in the CAD since 1 January):** out are the shoulder screws (P59 before), the large washers (K23) and the M8 nuts (K32). In are two M6 x 10 countersunk screws, one from below in each knob: 4 N·m.
 - **The knobs' metal is now over 10 mm thick, so 12** (P63): the knob has a spigot under it and is 9.9 tall in all. Before, 6 was enough.
-- No new price: the M6 x 10 has none yet.
+- The M6 x 10 had no price that day; it has one since 2 January.
 
 ## What changed on 30 December
 
@@ -86,7 +89,7 @@ Total in the basket: 9.08 + 28.58 + 7.55 + 8.00 + 6.95 + 19.26 = **79.42 €** (
 
 ## Order H: visseriefixations.fr (France): pins, handle screws, clips
 
-Read on the product pages on 29 December. Everything is sold by the piece. "Available within 10 days" is the shop's own wording: count on up to ten days.
+Read on the product pages on 29 December (P59 on 2 January). Everything is sold by the piece. "Available within 10 days" is the shop's own wording: count on up to ten days.
 Shipping goes by weight and only shows at checkout; free from 150 €. The shop's header sells to private buyers, its terms speak of professionals.
 All pins are ground to m6 and hardened; for the 6 x 20 and 8 x 30 the page does not state the hardness. Screws your kits lack can go in the same parcel (prices under "Screws from your kits").
 
@@ -108,8 +111,12 @@ All pins are ground to m6 and hardened; for the 6 x 20 and 8 x 30 the page does 
 | F07 | **M6 screws of the handle's bow piece: M6x18 (outer two), M6x20 (middle)** | They hold the bow piece of the folding handle on the bow body. The M6x18 go outside, the M6x20 in the middle: don't swap them. | ISO 4762 / DIN 912, 12.9 black: M6x18 x2, M6x20 x1 | 2 + 1 / 4 of M6x18 (M6x20 from your kits) | [page](https://www.visseriefixations.fr/vis-a-six-pans-creux/tete-cylindrique-hexagonale-creuse/acier-12-9-noir/tchc-acier-12-9-noir-filetage-total-din-912/tchc-m6x18-acier-12-9-noir-ef-din-912.html) | per piece, 0.14 each; 8,018 available within 10 days | 0.56 |
 | F08 | **Small screws of the folding handle** | Three M5 clamp the two grip halves; nine set screws hold the hinge pins; one M4 holds the lever. | M5x20 low head DIN 7984 x3 (goes 5.6 mm into the thread, hole now 7.8 deep); set screws, flat end, DIN 913 45H black: M2.5x3 x4, M2.5x4 x2, M3x3 x2, M3x4 x1 (HANDLE-EASY-CAD 12-28; they replace M3x3 x4 and M3x5 x2); M4x6 flanged button head ISO 7380-2 x1 | 13 / 38, spares included | [page 1](https://www.visseriefixations.fr/vis-a-six-pans-creux/sans-tete-hexagonale-creuse/bout-plat/sthc-bout-plat-acier-14-9-noir-din-913/sthc-plat-m2-5x3-noir-din-913.html), [page 2](https://www.visseriefixations.fr/vis-a-six-pans-creux/sans-tete-hexagonale-creuse/bout-plat/sthc-bout-plat-acier-14-9-noir-din-913/sthc-plat-m2-5x4-noir-din-913.html), [page 3](https://www.visseriefixations.fr/vis-a-six-pans-creux/sans-tete-hexagonale-creuse/bout-plat/sthc-bout-plat-acier-14-9-noir-din-913/sthc-plat-m3x3-noir-din-913.html), [page 4](https://www.visseriefixations.fr/vis-a-six-pans-creux/sans-tete-hexagonale-creuse/bout-plat/sthc-bout-plat-acier-14-9-noir-din-913/sthc-plat-m3x4-noir-din-913.html), [page 5](https://www.visseriefixations.fr/vis-a-six-pans-creux/tete-cylindrique-hexagonale-creuse-avec-tete-basse/vis-a-tete-cylindrique-hexagonale-creuse-tete-basse-acier-10-9-noir-filetage-total-din-7984/tchc-tete-basse-m5x20-acier-10-9-noir-ef-din-7984.html), [page 6](https://www.visseriefixations.fr/vis-a-six-pans-creux/tete-bombee-hexagonale-creuse-a-embase/tbhc-a-embase-acier-10-9-noir/tbhc-embase-m4x6-acier-10-9-noir.html) | per piece: M2.5x3 0.28, M2.5x4 0.31, M3x3 0.05, M3x4 0.05, M5x20 low head 0.43 (10.9 black), M4x6 flanged 0.10 (10.9 black); all marked available | 7.55 |
 | P58 | **E-clips DIN 6799, 2.3 and 4** | Hold the two carriage pins on the right. | DIN 6799 size 2.3 (3 mm pin) and 4 (5 mm pin) | 1 + 1 / 10 + 10 | [page 1](https://www.visseriefixations.fr/circlips/collier-d-epaulement/acier-noir/collier-d-epaulement-0-2-3-pour-arbre-0-3-a-4-acier-din-6799-95396-95396.html), [page 2](https://www.visseriefixations.fr/circlips/collier-d-epaulement/acier-noir/collier-d-epaulement-pour-arbre-0-5-a-0-7-noir-din-6799-52269-52269.html) | per piece; 8,800 and 15,440 available within 10 days | 0.70 |
+| P59 | **Countersunk screw M6 x 10, 10.9 or 12.9 (cable knobs, K17)** | They hold the two cable knobs on the Tensioner, from below. Two new ones after any dry fire. | ISO 10642 (DIN 7991), hex socket, 90 degree head, fully threaded, with a bevelled end. 4 N·m (see Assembly notes). Each one is tried by hand before fitting. Keep its bevelled end as bought: never saw or file it flat. The page: 10.9 black, DIN 7991, threaded all the way, 10 long with the head | 2 / 4 (2 for after a dry fire) | [page](https://www.visseriefixations.fr/vis-a-six-pans-creux/tete-fraisee-hexagonale-creuse/acier-10-9-noir/tfhc-m6x10-acier-10-9-noir-ef-din-7991.html) | per piece, 0.08 each; 15,995 available within 10 days | 0.32 |
 
-Total: **20.86 €** + shipping (not read).
+Total: **21.18 €** + shipping (not read).
+
+**P59, if the first four screws fail the hand check:** order the spare, [marleva.net FHC06010B](https://www.marleva.net/2440-13616-vis-fhc-m-6-x-10-classe-10-9.html): 10.9 black, threaded all the way, 0.10 each, 4 for 0.40, in stock, own shipping (by weight, not read). By its listed sizes it is the least likely to jam in the knob. It isn't first because it needs a parcel of its own.
+**P59's head sits about 0.5 deep in the bar's seat**, up to about 0.6 is normal. The rule of the hand check stays 4.5 - r.
 
 ## Order G: Scholz Mechanik (Germany): cam axles and carriage pins
 
@@ -212,7 +219,6 @@ No price read for any of these, so none is in the total. I don't know what you a
 
 | ID | Part | What it is for | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
 |---|---|---|---|---|---|---|---|
-| P59 | **Countersunk screw M6 x 10, 10.9 or 12.9 (cable knobs, K17)** | They hold the two cable knobs on the Tensioner, from below. Two new ones after any dry fire. | ISO 10642 (DIN 7991), hex socket, 90 degree head, fully threaded, with a bevelled end. 4 N·m (see Assembly notes). Each one is tried by hand before fitting. Keep its bevelled end as bought: never saw or file it flat | 2 / 4 (2 for after a dry fire) | - | - | not read |
 | P63 | **The bow's own 7075-T6 plate** | Every 7075 part of the bow except the rear limb holders (P45). | Thickness, with the parts: 2 (outer body plates); 3 (rear spacer plates, release block, bolt hold arm); 4 (middle body plates); over 6.10, or 8 (carriage plates: measure first); 6 (trigger halves); 8 (the lever's middle arms); over 10, so 12 (cable knobs, 9.9 tall with their spigot); 10 (cams, carriage spacer); 12 (sear); 15 (lever arms, riser halves, Tensioner); 20 (limb tip clamps, four blocks of 20 x 20 x 35). The front limb holders come out of P45's offcut, the stop bolt's two small bushes out of any offcut of 7 or more. Thicknesses: docs/mfg/CUT_GATE.md, assumed from the part's size. | 1 set / what your box lacks | - | - | not read |
 | P64 | **The bow's own 6061-T6, and one piece of 5052 sheet** | The softer metal of the bow. | 6061: 3 (front spacers), 8 (front lock), 10 (bolt guide, riser clamp, the lever's hand bar), 25 (the four limb posts). 5052 sheet 2.5: the bolt hold bracket, bent. Thicknesses: docs/mfg/CUT_GATE.md, assumed from the part's size. | 1 set / what your box lacks | - | - | not read |
 | P65 | **Limbs, glass strip 30 x 5** | The bow's four springs. | Glass fibre strip 30 x 5 with full round edges (R2.5). Square edges do not go into the tip clamps. Same section as the 30 x 5 blank measured on 9 December. Length: read it in the CAD. | 4 / what your box lacks | - | - | not read |
