@@ -1,0 +1,395 @@
+{
+ "label": "CAD read in SolidWorks, mm and mm3",
+ "errors on opening": [
+  [],
+  []
+ ],
+ "rows": {
+  "Load": {
+   "errors and warnings": [
+    [],
+    []
+   ],
+   "handle": "Down",
+   "parts": [
+    216,
+    216
+   ],
+   "parts missing or new": [],
+   "parts moved over 0.001": [],
+   "parts turned": [],
+   "constraint status": [
+    {
+     "A. Handles-1/Tensioner-1": 3,
+     "A. Slider-1/SliderBody_MidPlateV2-1": 3,
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2": 3
+    },
+    {
+     "A. Handles-1/Tensioner-1": 3,
+     "A. Slider-1/SliderBody_MidPlateV2-1": 3,
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2": 3
+    }
+   ],
+   "around": {
+    "A. Handles-1/Tensioner-1": {
+     "overlaps before, after": {
+      "A. Handles-1/BoltHoldBracket-1": [
+       0.0,
+       0.0
+      ],
+      "A. Handles-1/HandleMiddle-1": [
+       3.2392,
+       3.2392
+      ],
+      "A. Handles-1/HandleStock-1": [
+       0.2471,
+       0.2471
+      ],
+      "A. Handles-1/M3x6 Countersunk-5": [
+       7.5597,
+       7.5597
+      ],
+      "A. Handles-1/M3x8 Countersunk-1": [
+       11.7666,
+       11.7666
+      ],
+      "A. Riser-1/M4x12 Countersunk-1": [
+       32.3076,
+       32.3076
+      ],
+      "A. Riser-1/M4x12 Countersunk-2": [
+       32.3076,
+       32.3076
+      ],
+      "A. Riser-1/RiserLeft-1": [
+       0.3,
+       0.3
+      ],
+      "A. Riser-1/RiserRight-1": [
+       0.3,
+       0.3
+      ],
+      "A. Slider-1/MirrorSliderBody_MidPlateV2-2": [
+       3.4304,
+       0
+      ],
+      "A. Slider-1/SliderBody_MidPlateV2-1": [
+       3.4307,
+       0
+      ]
+     },
+     "gaps that changed": {
+      "A. Slider-1/MirrorSliderBody_MidPlateV2-2": [
+       0.0,
+       0.298
+      ],
+      "A. Slider-1/SliderBody_MidPlateV2-1": [
+       0.0,
+       0.298
+      ]
+     },
+     "gaps read": 85
+    },
+    "A. Slider-1/SliderBody_MidPlateV2-1": {
+     "overlaps before, after": {
+      "A. Handles-1/HandleSeal-1": [
+       0.0022,
+       0.0022
+      ],
+      "A. Handles-1/Tensioner-1": [
+       3.4307,
+       0
+      ],
+      "A. Slider-1/2x1 Oblong Slider Trimmed-1": [
+       0.3717,
+       0.3717
+      ],
+      "A. Slider-1/4.3x0 Oblong Slider-2": [
+       0.0063,
+       0.0063
+      ],
+      "A. Slider-1/BackerFlatHSS2x4-1": [
+       0.0,
+       0.0
+      ]
+     },
+     "gaps that changed": {
+      "A. Handles-1/M3x8 Countersunk-1": [
+       4.097,
+       4.096
+      ],
+      "A. Handles-1/M4x30-7": [
+       1.235,
+       2.061
+      ],
+      "A. Handles-1/Tensioner-1": [
+       0.0,
+       0.298
+      ],
+      "A. Riser-1/M4x12 Countersunk-1": [
+       1.95,
+       1.75
+      ],
+      "A. Riser-1/RiserClamp-1": [
+       14.0,
+       13.8
+      ],
+      "A. Riser-1/RiserLeft-1": [
+       8.669,
+       8.544
+      ]
+     },
+     "gaps read": 83
+    },
+    "A. Slider-1/MirrorSliderBody_MidPlateV2-2": {
+     "overlaps before, after": {
+      "A. Handles-1/HandleSeal-1": [
+       0.0022,
+       0.0022
+      ],
+      "A. Handles-1/Tensioner-1": [
+       3.4304,
+       0
+      ],
+      "A. Slider-1/4.3x0 Oblong Slider-3": [
+       0.0063,
+       0.0063
+      ],
+      "A. Slider-1/BackerFlatHSS2x4-1": [
+       0.0,
+       0.0
+      ],
+      "A. Slider-1/FrontSpacer-2": [
+       0.0014,
+       0.0014
+      ],
+      "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2": [
+       0.3717,
+       0.3717
+      ]
+     },
+     "gaps that changed": {
+      "A. Handles-1/M3x8 Countersunk-1": [
+       3.998,
+       3.997
+      ],
+      "A. Handles-1/M4x30-7": [
+       1.235,
+       2.061
+      ],
+      "A. Handles-1/Tensioner-1": [
+       0.0,
+       0.298
+      ],
+      "A. Riser-1/M4x12 Countersunk-2": [
+       1.95,
+       1.75
+      ],
+      "A. Riser-1/RiserClamp-1": [
+       14.0,
+       13.8
+      ],
+      "A. Riser-1/RiserRight-1": [
+       8.617,
+       8.492
+      ]
+     },
+     "gaps read": 80
+    }
+   }
+  },
+  "Preload": {
+   "errors and warnings": [
+    [],
+    []
+   ],
+   "handle": "Down",
+   "parts": [
+    214,
+    214
+   ],
+   "parts missing or new": [],
+   "parts moved over 0.001": [],
+   "parts turned": [],
+   "constraint status": [
+    {
+     "A. Handles-1/Tensioner-1": 2,
+     "A. Slider-1/SliderBody_MidPlateV2-1": 3,
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2": 3
+    },
+    {
+     "A. Handles-1/Tensioner-1": 2,
+     "A. Slider-1/SliderBody_MidPlateV2-1": 3,
+     "A. Slider-1/MirrorSliderBody_MidPlateV2-2": 3
+    }
+   ],
+   "around": {
+    "A. Handles-1/Tensioner-1": {
+     "overlaps before, after": {
+      "A. Handles-1/BoltHoldBracket-1": [
+       0.0,
+       0.0
+      ],
+      "A. Handles-1/HandleMiddle-1": [
+       3.2392,
+       3.2392
+      ],
+      "A. Handles-1/HandleStock-1": [
+       0.2471,
+       0.2471
+      ],
+      "A. Handles-1/M3x6 Countersunk-5": [
+       7.5597,
+       7.5597
+      ],
+      "A. Handles-1/M3x8 Countersunk-1": [
+       11.7666,
+       11.7666
+      ],
+      "A. Riser-1/M4x12 Countersunk-1": [
+       32.3079,
+       32.3079
+      ],
+      "A. Riser-1/M4x12 Countersunk-2": [
+       32.3079,
+       32.3079
+      ],
+      "A. Riser-1/RiserLeft-1": [
+       0.3039,
+       0.3039
+      ],
+      "A. Riser-1/RiserRight-1": [
+       0.3039,
+       0.3039
+      ],
+      "A. Slider-1/MirrorSliderBody_MidPlateV2-2": [
+       3.4304,
+       0
+      ],
+      "A. Slider-1/SliderBody_MidPlateV2-1": [
+       3.4307,
+       0
+      ]
+     },
+     "gaps that changed": {
+      "A. Slider-1/MirrorSliderBody_MidPlateV2-2": [
+       0.0,
+       0.298
+      ],
+      "A. Slider-1/SliderBody_MidPlateV2-1": [
+       0.0,
+       0.298
+      ]
+     },
+     "gaps read": 83
+    },
+    "A. Slider-1/SliderBody_MidPlateV2-1": {
+     "overlaps before, after": {
+      "A. Handles-1/HandleSeal-1": [
+       0.0022,
+       0.0022
+      ],
+      "A. Handles-1/Tensioner-1": [
+       3.4307,
+       0
+      ],
+      "A. Slider-1/2x1 Oblong Slider Trimmed-1": [
+       0.3717,
+       0.3717
+      ],
+      "A. Slider-1/4.3x0 Oblong Slider-2": [
+       0.0061,
+       0.0061
+      ],
+      "A. Slider-1/BackerFlatHSS2x4-1": [
+       0.0,
+       0.0
+      ]
+     },
+     "gaps that changed": {
+      "A. Handles-1/M3x8 Countersunk-1": [
+       4.097,
+       4.096
+      ],
+      "A. Handles-1/M4x30-7": [
+       1.235,
+       2.061
+      ],
+      "A. Handles-1/Tensioner-1": [
+       0.0,
+       0.298
+      ],
+      "A. Riser-1/M4x12 Countersunk-1": [
+       1.95,
+       1.75
+      ],
+      "A. Riser-1/RiserClamp-1": [
+       14.0,
+       13.8
+      ],
+      "A. Riser-1/RiserLeft-1": [
+       8.669,
+       8.544
+      ]
+     },
+     "gaps read": 80
+    },
+    "A. Slider-1/MirrorSliderBody_MidPlateV2-2": {
+     "overlaps before, after": {
+      "A. Handles-1/HandleSeal-1": [
+       0.0022,
+       0.0022
+      ],
+      "A. Handles-1/Tensioner-1": [
+       3.4304,
+       0
+      ],
+      "A. Slider-1/4.3x0 Oblong Slider-3": [
+       0.0061,
+       0.0061
+      ],
+      "A. Slider-1/BackerFlatHSS2x4-1": [
+       0.0,
+       0.0
+      ],
+      "A. Slider-1/FrontSpacer-2": [
+       0.0014,
+       0.0014
+      ],
+      "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2": [
+       0.3717,
+       0.3717
+      ]
+     },
+     "gaps that changed": {
+      "A. Handles-1/M3x8 Countersunk-1": [
+       3.998,
+       3.997
+      ],
+      "A. Handles-1/M4x30-7": [
+       1.235,
+       2.061
+      ],
+      "A. Handles-1/Tensioner-1": [
+       0.0,
+       0.298
+      ],
+      "A. Riser-1/M4x12 Countersunk-2": [
+       1.95,
+       1.75
+      ],
+      "A. Riser-1/RiserClamp-1": [
+       14.0,
+       13.8
+      ],
+      "A. Riser-1/RiserRight-1": [
+       8.617,
+       8.492
+      ]
+     },
+     "gaps read": 77
+    }
+   }
+  }
+ }
+}
