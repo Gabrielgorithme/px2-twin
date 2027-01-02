@@ -1,0 +1,66 @@
+{
+ "_label": "simulated, rigid, CAD meshes px2_2027-01-01_rear; mm",
+ "cad_hash_same_as_mesh": {
+  "StopBlock98A": true,
+  "BackerFlatHSS2x4": true,
+  "Sear": true,
+  "SearSpringSpacerA": true,
+  "SearSpring": true,
+  "Tensioner": true,
+  "TriggerLeft": true,
+  "TriggerRight": true,
+  "NutV2": true
+ },
+ "least_gap_of_the_lip": {
+  "Sear, turned -5 to 48.5 deg": [
+   0.35,
+   -3.0
+  ],
+  "Sear#1": [
+   0.35,
+   "at -5.3 deg"
+  ],
+  "Sear, while its lug presses the block (33.5 deg on)": [
+   1.27,
+   48.5
+  ],
+  "TriggerRight#1": [
+   4.05,
+   "at -0.0 deg"
+  ],
+  "TriggerLeft#1": [
+   4.05,
+   "at -0.0 deg"
+  ],
+  "SearSpring#1": [
+   4.38,
+   "fixed"
+  ],
+  "3x10 Dowel#5": [
+   4.81,
+   "at 40.1 deg"
+  ],
+  "TriggerPivotPin#2": [
+   5.3,
+   "fixed"
+  ],
+  "Tensioner#1": [
+   5.31,
+   "fixed"
+  ],
+  "SearSpringSpacerA#1": [
+   5.38,
+   "fixed"
+  ]
+ },
+ "tensioner": {
+  "saved": {
+   "to_lip": 5.31,
+   "to_block_outer_side": 1.06
+  },
+  "TENS-TOPO final": {
+   "to_lip": 5.9,
+   "to_block_outer_side": 1.5
+  }
+ }
+}
