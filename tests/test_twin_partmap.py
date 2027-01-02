@@ -270,3 +270,66 @@ def test_reference_geometry_is_the_contracts_parts():
     assert tuple(parts["limb_tip_left"]["axle_offset_local"]) == tuple(ref["limb"]["axle_offset_local"])
     assert list(parts["limbs"]["z_centres_B"]) == list(ref["limb"]["z_centres_B"])
     assert sorted(set(parts) - {"limbs", "string", "bolt"}) == sorted(tp.RIGID_PARTS)
+
+
+# --- TWIN-CAM-STILL: no part that must move may stand still on the page ----------------------------------------
+INDEX = json.loads((ROOT / "px2_twin/web/3d/meshes/index.json").read_text(encoding="utf-8"))
+SHOWN = sorted(set(INDEX["builds"].values()) | {INDEX["default"]})
+# The one part left still in a shown set, older than this check: the page turns it by the simulated trigger angle instead
+# (viewer.js useDisplayDrivers), because the build's trigger outline differs from the drawn halves (TWIN-13).
+KNOWN_STILL = {"px2_2026-12-14": {"trigger"}}
+
+
+@pytest.mark.parametrize("mesh_id", SHOWN)
+def test_every_part_that_must_move_moves_in_the_shown_sets(mesh_id):
+    pm = json.loads(tp.out_path(mesh_id).read_text(encoding="utf-8"))
+    still = {line.split(":")[0] for line in tp.still_parts(pm)}
+    assert still == KNOWN_STILL.get(mesh_id, set()), tp.still_parts(pm)
+    for p in ("cam_left", "cam_right"):
+        assert pm["parts"][p]["residual_mm"] < 0.01, p
+
+
+def test_default_cam_faces_are_the_current_cad_cam():
+    """The holes the map fits are those of the last accepted CAD read: a cam redrawn with other holes needs a new export."""
+    ref = json.loads((ROOT / "data/cad_sync/reference.json").read_text(encoding="utf-8"))["parts"]["LeftCam"]
+    cad = sorted((x, y, r) for r, x, y, _z, _ax, _ay, az in ref["cylinders"] if abs(az) == 1.0 and r in (3.5, 5.0))
+    holes = tp.reference_geometry("cad_baseline", "2026-11-29_baseline", tp.CAM_FACES_DEFAULT)["cam"]["holes_local"]
+    assert len(holes) == len(cad) == 2
+    assert np.allclose(holes, cad, atol=0.005)
+
+
+def test_a_part_left_still_stops_the_tool(tmp_path, capsys, monkeypatch):
+    """The mistake of CAD-RESYNC-REAR: the shown set mapped with the two post holes of the cam of 1 December."""
+    from px2_twin.twin import build as tb
+
+    mesh_id = INDEX["builds"]["p2_sized"]
+    # to stay quick: the design solved once, and the trigger group's outline fit (10 s, not what is tested) from the map
+    monkeypatch.setattr(tb, "build_design", lambda defn, _d=tb.build_design(tb.load_definition("p2_sized")): _d)
+    done = json.loads(tp.out_path(mesh_id).read_text(encoding="utf-8"))["parts"]
+    monkeypatch.setattr(tp, "pose_latch", lambda *a: {p: copy.deepcopy(done[p]) for p in ("nut", "sear", "trigger")})
+    args = ["--mesh", mesh_id, "--build", "p2_sized", "--out-dir", str(tmp_path)]
+    out = tmp_path / f"partmap_{mesh_id}.json"
+    old = ["--cam-faces", str(tp.CAM_FACES_PRESET)]
+    assert tp.main(args + old) == 1 and not out.exists()
+    said = capsys.readouterr().out
+    assert "cam_left: residual" in said and "cam_right: residual" in said and "no circle of its own" in said
+    # allowed by name, with a reason that lands in the map; a check then takes the map's own reasons
+    why = [x for p in ("cam_left", "cam_right") for x in ("--allow-still", p, "test")]
+    assert tp.main(args + old + why) == 0
+    m = json.loads(out.read_text(encoding="utf-8"))
+    assert m["parts"]["cam_left"]["still_allowed"] == "test" and m["parts"]["cam_left"]["animated"] is False
+    assert tp.main(args + old + ["--check"]) == 0
+    with pytest.raises(ValueError):
+        tp.build_map(mesh_id, build="p2_sized", allow_still={"cam_left": " "})
+    # and the default cam faces make the committed map
+    capsys.readouterr()
+    assert tp.main(["--mesh", mesh_id, "--build", "p2_sized", "--check"]) == 0
+
+
+def test_a_residual_over_the_tolerance_is_named():
+    pm = {"parts": {p: {"animated": True} for p in tp.RIGID_PARTS}}
+    assert tp.still_parts(pm) == []
+    pm["parts"]["nut"] = {"animated": False, "residual_mm": 21.163, "reason": "worst reference point off"}
+    assert tp.still_parts(pm) == ["nut: residual 21.163 mm, worst reference point off"]
+    del pm["parts"]["sear"]
+    assert len(tp.still_parts(pm)) == 2

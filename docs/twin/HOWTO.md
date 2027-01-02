@@ -140,7 +140,8 @@ CAD nodes are the lever, carriage, cams and so on and where each one sits in the
    `tools/mesh_pipeline.py` (`material_for`); a new part name may need a rule.
 3. Rebuild the part map for the new mesh id:
    ```
-   python -m tools.twin_partmap --mesh <id>                    # writes px2_twin/web/3d/twin/partmap_<id>.json
+   python -m tools.twin_partmap --mesh <id> --build p2_sized   # a CAD resync: writes px2_twin/web/3d/twin/partmap_<id>.json
+   python -m tools.twin_partmap --mesh <id>                    # an old export of cad_baseline
    python -m tools.twin_partmap --mesh <id> --preset <preset>  # when the export is another build than cad_baseline
    python -m tools.twin_partmap --mesh <id> --check            # exit 1 if the committed map is stale
    ```
@@ -150,8 +151,11 @@ CAD nodes are the lever, carriage, cams and so on and where each one sits in the
    that map: `python px2_twin/web/3d/checks/small_movers.py --mesh <id>` writes `twin/movers_rule_<id>.json`. Without it
    they stand still again; `px2_twin/web/3d/test_small_movers.py` fails for a served set that has none.
    Renamed parts in the new export: edit `NAME_TABLE` in `tools/twin_partmap.py` (the only place CAD names live).
-   A part the tool cannot place within its tolerance is written `animated: false` with the reason and shows
-   `not animated` in the tree; it does not fail.
+   With `--build` the cam's holes come from its current export (`CAM_FACES_DEFAULT` in the tool); after a CAD change
+   that moves them, export the cam's faces again and set it there, or pass `--cam-faces <file>`.
+   If a part that must move (lever, midarm, carriage, nut, sear, trigger, cams, limb tips) cannot be placed within the
+   tolerance, the tool names it with its residual, writes no map and ends with an error. `--allow-still <part> "<reason>"`
+   lets it stand still and writes the reason into the map.
 4. Check: `python -m pytest -q px2_twin/web/3d tests/test_twin_partmap.py`, then open the viewer; the badge says
    `geometry: CAD of <date> (mesh set <id>) matches this build` when the map's preset is the one shown.
 5. Commit `data/meshes/<id>/`, `px2_twin/web/3d/meshes/` and the part map together (the served copy is committed on
