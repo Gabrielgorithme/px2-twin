@@ -1021,7 +1021,7 @@
     "Gabriel's yes on one picture before the CAD task starts."
    ],
    "est_h": 2,
-   "mem_class": "heavy",
+   "mem_class": "light",
    "test_budget_min": 10,
    "audit": "full"
   }

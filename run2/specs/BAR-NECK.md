@@ -15,5 +15,8 @@ His rules: visible shapes are designed, not patched (DESIGN_LOCK, rule 2): the f
 7. Output: STEP in his part's frame and in frame B, and how to build the neck in SolidWorks as his own sketch and features, so that it stays editable (arms may stay one body, the neck may not hide a seam in it).
 8. Then stop as `needs_human` with one picture: close-up of the underside now against new, shaded, plus the same lengthwise cut with the plate. Gabriel sees it before anything goes into his CAD.
 
+## Order
+Draw first and look at it (steps 1 to 4), which needs little memory. Solves only through `python -m tools.fe.pyjob`, which waits for room: KNOB-ON-FLARE is solving at the same time.
+
 ## Don't
 His CAD, `NutV2`, any limit. No new optimisation of the arms.
