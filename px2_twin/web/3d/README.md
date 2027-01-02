@@ -181,6 +181,9 @@ Controls
 - Mouse or one finger on the lever or the trigger: grab, drag, let go. A finger may land up to 22 px beside the
   part (44 px touch targets). One finger anywhere else orbits, two fingers zoom and pan, as on the timeline. The cursor
   shows a hand over a part you can grab and a closed hand while you hold it; the part keeps its usual outline.
+- The folding handle too: drag its grip to fold it or bring it down. Let go between the ends, it goes to the nearer one;
+  with the lever out it stops before the lever. Folded by hand, it stays folded until you unfold it or press Reset.
+  Untouched, the lever's swing folds it, as on the timeline. A display rule: no force and no hand feel is simulated.
 - Strip buttons: **Reset** (back to rest, lever stowed), **Half draw** (lever held at half the draw), **Cocked**
   (latched, lever stowed), **Ready** (cocked with the chosen bolt on the rail). They are teleports, not motions.
 - Keys: **Escape** lets go of the part you hold (otherwise Escape does what it did), **R** resets to rest. The
@@ -219,7 +222,7 @@ python -m pytest -q px2_twin/web/3d/test_toy_trigger.py px2_twin/web/3d/test_toy
 Files: `toy/` (loaded only in Play): `core.js` (clock, events, replay), `lever.js`, `latch.js`, `trigger.js` (the live
 models), `tables.js`, `linkage.js`, `live_sample.js`, `input.js` (grab, the 44 px pad), `mode.js` (enter / leave,
 strip, frame loop, `PX2V.toy`), `polish_play.js` (keys, hint, haptic, session, link), `gauge.js`,
-`trigger_gauge.js`, `shot_play.js` / `replay.js` / `shot_live.js` (the shot), `loads.js` (effort rows), `arrows.js` (the
+`trigger_gauge.js`, `handle.js` (the folding handle by its grip), `shot_play.js` / `replay.js` / `shot_live.js` (the shot), `loads.js` (effort rows), `arrows.js` (the
 timeline's string, cable, nut and latch arrows in Play), `toy.css`.
 `PX2V.toy` adds for TOY-POLISH: `session()` (the session as JSON text), `replaySession(text, { apply })` (null per
 core = bit for bit), `link()`, `settings()`, `hitTest(x, y)`, `hint()`, `haptic`.

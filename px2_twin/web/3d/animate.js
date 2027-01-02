@@ -1750,7 +1750,7 @@ export class Animator {
   }
 
   applyRule(d) {
-    const a = this.rigid[d.driver]?.angle;
+    const a = d.over ? d.over(this.rigid[d.driver]?.angle) : this.rigid[d.driver]?.angle; // over: TOY-HANDLE, in Play only
     d.driverDeg = typeof a === "number" ? a : null;
     d.deg = d.driverDeg === null ? null : this.ruleAngle(d, d.driverDeg);
     if (d.deg === null) d.M.identity();
@@ -1858,7 +1858,7 @@ export class Animator {
         out[p.node] = r.animated && r.displayRule ? { kind: "rule", part: r.id, reason: r.displayRule } : r.animated ? { kind: "rigid", part: r.id } : r.display ? { kind: "display", part: r.id, reason: r.display.note } : { kind: "static_na", part: r.id, reason: r.reason };
       }
     }
-    for (const d of Object.values(this.rules)) for (const p of d.nodes) out[p.node] = { kind: "rule", part: d.id, reason: d.rule.rule };
+    for (const d of Object.values(this.rules)) for (const p of d.nodes) out[p.node] = { kind: "rule", part: d.id, reason: d.overNote ? `${d.rule.rule}. ${d.overNote}` : d.rule.rule };
     for (const d of Object.values(this.movers)) for (const p of d.nodes) out[p.node] = { kind: "rule", part: d.id, reason: d.rule };
     for (const lb of Object.values(this.limbs)) out[lb.node] = { kind: "bends", part: lb.sid };
     for (const tb of Object.values(this.tubes)) {

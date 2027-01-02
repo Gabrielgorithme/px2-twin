@@ -46,6 +46,9 @@ Controls
 - Mouse or one finger on the lever or the trigger: grab, drag, let go. A finger may land up to 22 px beside the
   part (44 px touch targets). One finger anywhere else orbits, two fingers zoom and pan, as on the timeline. The cursor
   shows a hand over a part you can grab and a closed hand while you hold it; the part keeps its usual outline.
+- The folding handle too: drag its grip to fold it or bring it down. Let go between the ends, it goes to the nearer one;
+  with the lever out it stops before the lever. Folded by hand, it stays folded until you unfold it or press Reset.
+  Untouched, the lever's swing folds it, as on the timeline. A display rule: no force and no hand feel is simulated.
 - Strip buttons: **Reset** (back to rest, lever stowed), **Half draw** (lever held at half the draw), **Cocked**
   (latched, lever stowed), **Ready** (cocked with the chosen bolt on the rail). They are teleports, not motions.
 - **real time** (strip, beside the launch time): one click puts the lever, the trigger and the shot at 1× (real

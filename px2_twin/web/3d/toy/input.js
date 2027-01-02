@@ -24,6 +24,18 @@ const PAD_RINGS = [8, 15, 22];
 const PAD_DIRS = 16; // |cos| between the view ray and the plane normal below which the plane is edge-on
 const DEG = 180 / Math.PI;
 
+// the first thing `probe(x, y)` finds on the pad's rings around a press (TOY-HANDLE uses the same pad)
+export function padSearch(x, y, probe) {
+  for (const r of PAD_RINGS) {
+    for (let k = 0; k < PAD_DIRS; k++) {
+      const a = (2 * Math.PI * k) / PAD_DIRS;
+      const hit = probe(x + r * Math.cos(a), y + r * Math.sin(a));
+      if (hit) return hit;
+    }
+  }
+  return null;
+}
+
 export function wireGrab({ host, canvas, camera, controls, pickAt, leverNodes, linkage, onGrab, onTarget, onRelease, onHover, isOther = () => false }) {
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
@@ -54,14 +66,10 @@ export function wireGrab({ host, canvas, camera, controls, pickAt, leverNodes, l
       return hits.length ? { point: hits[0].point, padded: false } : null;
     }
     if (!leverNodes().length || isOther(node, x, y)) return null;
-    for (const r of PAD_RINGS) {
-      for (let k = 0; k < PAD_DIRS; k++) {
-        const a = (2 * Math.PI * k) / PAD_DIRS;
-        const hits = toNdc({ clientX: x + r * Math.cos(a), clientY: y + r * Math.sin(a) }).intersectObjects(meshes, false);
-        if (hits.length) return { point: hits[0].point, padded: true };
-      }
-    }
-    return null;
+    return padSearch(x, y, (px, py) => {
+      const hits = toNdc({ clientX: px, clientY: py }).intersectObjects(meshes, false);
+      return hits.length ? { point: hits[0].point, padded: true } : null;
+    });
   }
 
   function onDown(e) {
@@ -128,7 +136,10 @@ export function wireGrab({ host, canvas, camera, controls, pickAt, leverNodes, l
       if (t !== null) onTarget(Math.min(linkage.hi, Math.max(linkage.lo, t)));
       return;
     }
-    if (!e.buttons && onHover) onHover(isLever(pickAt(e.clientX, e.clientY)));
+    if (!e.buttons && onHover) {
+      const node = pickAt(e.clientX, e.clientY);
+      onHover(isLever(node), node);
+    }
   }
 
   function onUp(e) {
