@@ -1,0 +1,47 @@
+{
+ "part": "docs/tens_topo/result/Tensioner_neck.step",
+ "found": [
+  {
+   "what": "kink",
+   "most": 20.2,
+   "unit": "degrees",
+   "at": [
+    17.87,
+    -0.83,
+    -10.38
+   ],
+   "from": [
+    17.7,
+    -0.8,
+    -10.4
+   ],
+   "to": [
+    17.9,
+    -0.2,
+    -9.7
+   ],
+   "long_mm": 1.4
+  },
+  {
+   "what": "kink",
+   "most": 20.2,
+   "unit": "degrees",
+   "at": [
+    17.87,
+    -0.83,
+    10.38
+   ],
+   "from": [
+    17.7,
+    -0.8,
+    9.7
+   ],
+   "to": [
+    17.9,
+    -0.2,
+    10.4
+   ],
+   "long_mm": 1.4
+  }
+ ]
+}
