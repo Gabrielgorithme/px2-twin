@@ -1,15 +1,13 @@
-# TENS-TOPO: the bar he chose, hole's edge flared under the knob; no yield, one hidden line over the 0.85 target
+# TENS-TOPO: the bar he chose, ready for his CAD; no yield, one hidden line at 0.91 that he accepted
 
-## Result (session 11, 2027-01-02)
-Status: needs_human (that line). His CAD and the twin are unchanged. Everything simulated on assumed loads, nothing tested.
-- **The last check failed on the approved file.** The upper edge of the knob's hole reads 445 / 440 / 461 MPa on three meshes: u 1.00 of yield (460) in a 5050 N dry fire. The 0.80 of session 10 was one coarse mesh.
-- **Cure, hidden under the knob's foot:** both holes flared, R6 over the top 2.5 mm, 0.55 wider at the top. Outline, arms, bridge within 0.01 mm of what he approved.
-- **Now 403 / 416 / 417 MPa, settled: u 0.91. No yield; over the 0.85 target** on a thin line where the knob stops pressing: 377 (u 0.82) 0.065 mm into the metal. Metal above and below it: 340, u 0.74.
-- **At the top of the cable band, 5350 N, about 442 by scaling, u 0.96** (not solved).
-- **Corner at the mount, ringing: 0.831 / 0.861** (arms as approved: 0.844 / 0.849): about 0.85, no spare. Frequencies 3 % off: 0.90.
+## Result (session 12, 2027-01-02)
+Status: ready. Gabriel, 2027-01-02 08:10: "Yes, keep this shape". His CAD and the twin are unchanged here; the CAD edit is TENS-BAR-CAD. Everything is simulated on assumed loads, nothing tested.
+- **Shape:** `docs/tens_topo/result/Tensioner_final.step` (his part's frame), `final_frame_B.step`. One closed valid solid, 18 354 mm3, 51.6 g (today 78.8), 14.99 tall, two set-ups.
+- **Over the 0.85 target, accepted:** upper edge of the knob's hole, 5050 N dry fire: 403 / 416 / 417 MPa on three meshes, u 0.91 of yield (460). At the cable band's top, 5350 N, about 0.96 by scaling, not solved. He was told 91 and 96 %.
+- **Not in his question:** corner at the mount, ringing, 0.831 / 0.861 on two meshes (3.6 % apart): at the target, the finer one just over. Frequencies 3 % off: 0.90. Today's bar there: 0.92 and 1.02.
 - **30 shots: 0.48 / 0.49.** Screw 531 of 940 MPa.
-- **Wider tips do not help:** 2 mm more a side still gives 0.87 at the hole, rings the corner at 0.96 and loses the kite.
-- **Files:** `docs/tens_topo/result/Tensioner_final.step` (his part's frame), `final_frame_B.step`. One closed solid, 51.6 g, two set-ups. Not opened in SolidWorks yet.
+- **Honest comparison:** a third lighter and better at the corner, but worse at the knob's hole than today (417 against 259 MPa). The gain is looks and mass, not strength.
+- **This session, no new solve:** the STEP's "odd volume" is only OpenCASCADE's quick reading (18 878 / 18 658); with a tolerance it gives 18 354 in both frames, like the mesh. The three-shapes picture had its footnote cut off: redrawn, and 91 % now red like today's 92 %.
 - Auditor first: the `tip` model against KNOB-B-MESH on today's bar.
 
 ## Numbers
@@ -73,12 +71,11 @@ The runs at 0.15 and 0.075 refine one flank and are read only there: single cont
 - 2027-01-02 Decided: the hole's edge is judged on the whole tip with the real pull (`judge tip`), three meshes; neither the whole solve (its figure climbs, 370 / 390 / 415) nor KNOB-B-MESH's small cut-out (365 to 456 by the driver's mesh) can settle it.
 - 2027-01-02 Decided: cure is a flare of both knob holes, R6 over the top 2.5 mm, cut into the approved solid. Tried and dropped: R1.5 round (415 / 432 / 450, still climbing), hollows filled (436), tip 0.5 wider a side (431), 2.0 wider (398, and the corner rings at 0.96).
 - 2027-01-02 Decided: the STEP is the master, not the recipe: drawn again today the arms come out up to 0.17 mm different, cause not found.
-
+- 2027-01-02 Decided (Gabriel, 08:10, "Yes, keep this shape"): the hidden line at 0.91 (0.96 at the band's top) stays, for this shape only. The 0.85 target itself is not changed.
 
 ## Next steps
-1. His answer on the hidden line.
-2. On yes: CAD task of its own, from `result/Tensioner_final.step`; it takes the two trial tips out of `Tensioner.SLDPRT` after its backup. First open the STEP in SolidWorks: one body, about 18 355 mm3.
-3. Cutting the flare: ball end mill, by height steps, in the top set-up.
-
-## Open for Gabriel
-Are you okay with one hidden line in the knob hole at 91 % instead of 85 %, to keep the shape you chose? Picture `docs/cards/TENS-TOPO_final.png`. All three side by side: `docs/cards/TENS-TOPO_shapes.png`.
+None here. For the coordinator, before TENS-BAR-CAD starts:
+1. Its gate asks for every row at 0.85 or under. His yes covers the hole's edge; the corner's 0.861 (finer mesh) and 0.90 (3 % off) were not in the question.
+2. It names `TENS-TOPO_bridge.png` as the approved look: `final` is that solid with both knob holes flared, hidden under the knobs, the rest within 0.01 mm.
+3. Compare SolidWorks' volume with 18 354 mm3, at its high accuracy setting. Not opened in SolidWorks yet.
+4. Flare: ball end mill, by height steps, in the top set-up.
