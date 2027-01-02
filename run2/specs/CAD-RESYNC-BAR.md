@@ -20,7 +20,7 @@ None beyond the standing rules.
 - Must not change: his CAD, the twin's look
 
 ## Numeric rules
-Design target 0.85, simulated.
+Design target 0.85, simulated. The edge of the bar's knob holes shows 0.91 in a dry fire, accepted by Gabriel on 2 January 2027: show it as it is, with the quiet marker.
 
 ## Done when
 The acceptance lines hold.

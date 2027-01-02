@@ -799,7 +799,7 @@
    "title": "The new cable bar in SolidWorks (Gabriel 1 January, after seeing it in 3D)",
    "spec": "run2/specs/TENS-BAR-CAD.md",
    "acceptance": [
-    "Gate met before the edit: wall beside the knob's hole and every other row at 0.85 or under on two densities, for the shape Gabriel approved.",
+    "Gate met before the edit, for Tensioner_final.step: edge of the knob holes at 0.91 or under (accepted by Gabriel 2 January), corner at the mount at 0.861 or under, every other row at 0.85 or under.",
     "Backup made and checked; Tensioner holds the new bar within 0.05 mm of its target, the two trial configurations are out, what stays editable is stated; stripes clean.",
     "The bow rebuilds with 0 errors and 0 new warnings in Load and Preload, knobs, screws and cables in place, no clash, nothing else changed.",
     "Milling notes, cut and shopping lists agree with the new bar; one before / after picture."

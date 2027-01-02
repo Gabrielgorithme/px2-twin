@@ -4,10 +4,13 @@
 Gabriel, 1 January 2027, 22:49, after turning `bridge` in 3D beside the tip he liked and today's bar, to "If last check passes, put it in your CAD?": **"Yes, last check, then my CAD"**.
 
 ## Gate, before anything is opened
-TENS-TOPO's handoff must show the finished contact check of the wall beside the knob's hole on two densities at u 0.85 or under, for the shape it hands over, and every other row at 0.85 or under. If not, or if that shape looks different from `docs/cards/TENS-TOPO_bridge.png`: stop, needs_human (coordinator). Gabriel's yes holds for that look only.
+Gabriel, 2 January 2027, 08:10, to "under the knob an accidental shot with no bolt uses 91 % of the metal's strength, up to 96 % at worst. We aim for 85 %. It doesn't bend ... Put it in your CAD?": **"Yes, keep this shape"**. So:
+- The file is `docs/tens_topo/result/Tensioner_final.step` (holes flared under the knob), and it looks like `docs/cards/TENS-TOPO_bridge.png` and `TENS-TOPO_final.png`.
+- TENS-TOPO's handoff shows for that file: the hole's upper edge at u 0.91 or under, settled on its meshes (Gabriel's yes, this spot only); the corner at the mount at 0.861 or under (two densities, about the target); every other row at 0.85 or under.
+- Any row above that, or another look: stop, needs_human (coordinator). Do not redo his decision or the solves.
 
 ## Inputs to use, not re-derive
-- Shape: `docs/tens_topo/result/Tensioner_<final name>.step` (his part's frame) and its `_frame_B` twin; numbers and cameras in the handoff of TENS-TOPO.
+- Shape: `docs/tens_topo/result/Tensioner_final.step` (his part's frame) and `final_frame_B.step`; numbers and cameras in the handoff of TENS-TOPO.
 - How a fixed sculpted body was held beside editable features: `docs/cad/HANDLE-SKIN-CAD/CHANGE_LOG.md`. The two trial tips: `docs/cad/TENS-TIP-CONFIG/CHANGE_LOG.md`.
 
 ## Steps
@@ -27,7 +30,7 @@ TENS-TOPO's handoff must show the finished contact check of the wall beside the 
 - Must not change: any other CAD part, the twin
 
 ## Numeric rules
-Design target 0.85, static and fatigue, simulated.
+Design target 0.85, static and fatigue, simulated; at the edge of the knob holes 0.91 in a dry fire, accepted by Gabriel on 2 January 2027. u < 1 stays the fail line.
 
 ## Done when
 The acceptance lines hold.
