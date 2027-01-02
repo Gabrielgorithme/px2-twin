@@ -102,7 +102,9 @@ Knob and hole's edge in the same tip solves, 5350 N; `knobflare.py` -> `knobflar
 | Spigot's root, where it meets the foot | Old flare | Longer flare, R10 over 3.5 |
 |---|---|---|
 | R0.4, as in his CAD | 457 to 465 MPa, u 1.01 | 491 to 498, **u 1.08** |
-| R0.6 | 0.01 a side of room (mouth D14.22): not buildable | 406 to 414, **u 0.90** |
+| R0.5: too small, over the hole's 0.96 | | 443 to 445, u 0.97 |
+| R0.55, the smallest his tolerance allows (0 / -0.05) | | 427, u 0.93 |
+| R0.6 | 0.01 a side of room (mouth D14.22): not buildable | 411 to 414, **u 0.90** |
 
 - The knob's weakest place is this round, in tension on the side the cable pulls to. A mesh of 0.8 mm there reads 396 and hides it; 0.15 mm is enough (0.08 and 0.05 agree within 2 %).
 - The longer flare stays and the knob's round goes to R0.6: worst of hole and knob u 0.96. The hole does not change with the round.

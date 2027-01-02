@@ -1,14 +1,14 @@
 # KNOB-ON-FLARE: the longer flare stays; the knob needs a bigger hidden round (R0.6, not R0.4) with it, or it yields
 
-## Result (session 1, 2027-01-02)
+## Result (session 1, rework 1, 2027-01-02)
 Status: ready. No CAD, limit or visible shape changed. All simulated on assumed loads, 5350 N unless said.
 - **The knob's weak spot is not the thread. It is the small round where the spigot meets the foot (R0.4).** Earlier meshes (about 0.8 mm there) hid it. Meshed at 0.15, 0.08 and 0.05 mm, largest knob, play 0.02, 4.2 kN of screw pull: **498 / 492 / 491 MPa on the longer flare, u 1.08, over yield**; 457 / 465 on the old one, u 1.01. So his knob as drawn is at yield with either flare, and the longer flare costs it 6 %.
-- **Cure, hidden, one size in the knob: R0.6.** Full solves 411 / 414, cut-outs 407 / 406: **u 0.90**. At the small end of its tolerance (R0.5): 422, u 0.92. The longer flare makes the room: its mouth is D14.29, the round ends at D14.2. The old mouth (D14.22) leaves 0.01 a side, less than his tolerances.
-- **For BAR-FLARE-CAD: the flare of BAR-TOP-LOAD stands, R10 over 3.5** (`docs/tens_topo/result/Tensioner_flare.step`), **and `CableKnob` gets `Root_R` 0.4 -> 0.6** (feature `Fillet_SpigotRoot`), 0 / -0.1. Target solids: `docs/dryfire/knob_b/CableKnob_*_root0.6.step`. Both together, never R0.6 on a bar with the old mouth: the knob could stand on its round.
-- **Worst of the two then: hole u 0.94 to 0.96, knob 0.90.** The hole does not feel the new round (438 before and after). No new flare, so the mount's corner keeps 0.852 / 0.843.
+- **Cure, hidden, one size in the knob: R0.6.** Full solves 411 / 414: **u 0.90**. **Tolerance 0 / -0.05** (was -0.1): at its small end, R0.55, 427 / 427, **u 0.93**. R0.5 reads 445 / 443, u 0.97, over the 0.96 Gabriel was told, so it is out. The longer flare makes the room: its mouth is D14.29, the round ends at D14.2. The old mouth (D14.22) leaves 0.01 a side, less than his tolerances.
+- **For BAR-FLARE-CAD: the flare of BAR-TOP-LOAD stands, R10 over 3.5** (`docs/tens_topo/result/Tensioner_flare.step`), **and `CableKnob` gets `Root_R` 0.4 -> 0.6** (feature `Fillet_SpigotRoot`), 0 / -0.05. Target solids: `docs/dryfire/knob_b/CableKnob_*_root0.6.step`. Both together, never R0.6 on a bar with the old mouth: the knob could stand on its round.
+- **Worst of the two then: hole u 0.94 to 0.96, knob 0.90, 0.93 at its smallest round.** The hole does not feel the new round (438 before and after). No new flare, so the mount's corner keeps 0.852 / 0.843.
 - **Thread: settled, u 0.66 at most** (was 0.60 on the old flare).
 - **Corner under the screw's head: nominal u 0.44.** With the standard's least round (R0.25) its skin reads 1625 MPa on two meshes, over 940 only 0.05 mm deep. See Decisions.
-Auditor first: `root` and `ring` in `knobflare.json`, then the 297.9 deg row below.
+Auditor first: the `+R0.55+root` and `+R0.5+root` rows under `knob` in `knobflare.json`.
 
 ## Numbers
 `docs/tens_topo/knobflare.py` -> `knobflare.json`, rows of the solves in `topload.json`. Pull = screw with the cable slack. u of 460 MPa, screw of 940.
@@ -18,7 +18,8 @@ Auditor first: `root` and `ring` in `knobflare.json`, then the 297.9 deg row bel
 | Same, longer flare | 498 / 492 full, 491 / 491 cut-out at 0.08 / 0.05 | 1.08 / 1.07 | simulated, three densities |
 | Same, floor 16.6 | 470 | 1.02 | simulated, one density |
 | **Root R0.6, longer flare, floor 19.0, 0.02, 4.2 kN** | **411 / 414 full, 407 / 406 cut-out** | **0.90** | simulated, three densities |
-| Root R0.5 (tolerance's end) | 422 / 422 cut-out | 0.92 | simulated, two densities |
+| **Root R0.55 (tolerance's end), same fit** | **427 / 427 full** | **0.93** | simulated, two densities |
+| Root R0.5, same fit: not allowed | 445 / 443 full | 0.97 | simulated, two densities |
 | Root R0.6, floor 19.0, other ends of the fit: play 0.02 with 2.8 kN; play 0.002 with 4.2 kN | 392; 389 | 0.85 | simulated, one density |
 | Root R0.6, hole's worst fit (16.6, 0.002, 2.8 kN) | 361 | 0.79 | simulated, one density |
 | Root R0.6, knob's worst fit, 5050 N | 392 | 0.85 | simulated, one density |
@@ -41,10 +42,11 @@ Auditor first: `root` and `ring` in `knobflare.json`, then the 297.9 deg row bel
 ## Decisions
 - 2027-01-02 Decided: R10 over 3.5 stays; an in-between flare was not solved again: BAR-TOP-LOAD's R8 over 3.2 gave the hole 462 against 443 (467 old), and R0.6 needs the wide mouth. A wider mouth (R7 over 3.5) with R0.8 was started and dropped: the knob at 0.90 no longer governs.
 - 2027-01-02 Decided: two-arc rounds (R2 or R4 into R0.5, R3 into R0.3) ruled out on the cut-out: 495 to 551 against 446 for a plain R0.6, same driver. The foot's end of the round is the hot one.
-- 2027-01-02 Decided: the cut-out `ring` is trusted for the root: it gives 491.4 where the full solve gives 491.9.
+- 2027-01-02 Decided (rework): the cut-out `ring` only ranks shapes under one driver. It gives a strength figure only when its driver has the same round: 0 to 2 % off the full solve (491 / 492, 465 / 457, 407 / 411). With a driver of another round it is 5 to 9 % off: the 422 first given for R0.5 was such a figure, the full solve gives 445.
+- 2027-01-02 Decided (rework): `Root_R` 0 / -0.05, not 0 / -0.1: R0.5 would make the knob the worst place (0.97). 0.05 is what the knob's groove and floor already ask.
 - 2027-01-02 Decided: the thread is judged 0.41 mm deep, as KNOB-B-MESH does (glued edge, endless peak).
 - 2027-01-02 Decided: the screw passes on its nominal stress, as VDI 2230 judges screws and KNOB-B-MESH did. The sharp corner of the old reading climbs without end (1808, 2549 MPa), so the 788 MPa meant nothing. R0.25 is ISO 10642:1997 table 1, least r for M6. A skin of 0.05 mm yields once in such a dry fire; that is stated, not hidden.
 - 2027-01-02 Decided: R0.6 is offered as part of BAR-FLARE-CAD under Gabriel's rule of 12-21 (hidden, no harder to machine: his least inner round is R0.6).
 
 ## Next steps
-None here. BAR-FLARE-CAD: the flare, `Root_R` 0.6, and in its milling note and string sheet: round of 0.6 at most, the foot must sit flat.
+None here. BAR-FLARE-CAD: the flare, `Root_R` 0.6 (0 / -0.05), and in its milling note and string sheet: round of 0.6 at most, the foot must sit flat.
